@@ -1,0 +1,1677 @@
+{
+ "what": "Pennsylvania drafting-conventions sample (PLAN-A, D-291): 30 official bills from palegis.us, segments verbatim from each bill's extracted text (text_sha256). Built by pipeline/law/drafting_sample.py; public record (official legislative text).",
+ "snapshot_date": "2026-10-25",
+ "source": "palegis",
+ "terms_checked": "2026-10-18",
+ "terms_unchanged": true,
+ "robots_sha256": "7428b8dee10f5bd4168c00fd6b2537a5e8a8776e9474fcb407dc706eeed3e4ce",
+ "selection_log": [
+  "Act 2024-14 (SB 945): skipped, 828,598 characters",
+  "Act 2024-16 (SB 1111): skipped, chamber full",
+  "Act 2024-18 (SB 37): skipped, chamber full"
+ ],
+ "bills": [
+  {
+   "id": "PA:2021:Act97",
+   "bill": "SB 208",
+   "chamber": "S",
+   "enacted": true,
+   "version": "Act 2021-97",
+   "target": "act",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2021&ActNum=0097.&SessInd=0",
+   "document_sha256": "3e3cc167663c1891b4a1769d51d7dc22799f67094a1dadb731ac8dea1da0bf41",
+   "text_sha256": "61431cb291ef1543bdc8e643f9d7ac8f1247bd9df7e3a9e1275073dfe4a3e723",
+   "chars": 4646,
+   "role": "compile",
+   "segments": {
+    "head": "AN ACT Amending the act of July 31, 1968 (P.L.805, No.247), entitled \"An act to empower cities of the second class A, and third class, boroughs, incorporated towns, townships of the first and second classes including those within a county of the second class and counties of the second through eighth classes, individually or jointly, to plan their development and to govern the same by zoning, subdivision and land development ordinances, planned residential development and other ordinances, by official maps, by the reservation of certain land for future public purpose and by the acquisition of such land; to promote the conservation of energy through the use of planning practices and to promote the effective utilization of renewable energy sources; providing for the establishment of planning commissions, planning departments, planning committees and zoning hearing boards, authorizing them to charge fees, make inspections and hold public hearings; providing for mediation; providing for transferable development rights; providing for appropriations, appeals to courts and penalties for violations; and repealing acts and parts of acts,\" in subdivision and land development, further providin",
+    "head_end": "thereof prerequisite to final plat approval. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Section 509(f), (h) and (j) of the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, are amended to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect in 60 days.",
+    "windows": {
+     "deletion_brackets": [
+      "[or] to an amount not exceeding 110% of the cost of completing the required improvements as reestablished on or about the expiration of the preceding one-year period by using the above bidding procedu",
+      "[final] release at the time of completion and certification by its"
+     ],
+     "omission_marker": [
+      "* * * (f) The amount of financial security to be posted for the completion of the required improvements shall be equal to 110% of the cost of completion estimated as of 90 days following the date sche",
+      "* * * (h) If the party posting the financial security requires more than one year from the date of posting of the financial security to complete the required improvements, the amount of financial secu",
+      "* * * (j) As the work of installing the required improvements proceeds, the party posting the financial security may request the governing body to release or authorize the release, from time to time, "
+     ],
+     "act_section_head": [
+      "Section 509. Completion of Improvements or"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 2,
+     "subsection_heading": 0,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 0,
+     "omission_marker": 4,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 0,
+     "act_section_head": 1,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act44",
+   "bill": "HB 1477",
+   "chamber": "H",
+   "enacted": true,
+   "version": "Act 2024-44",
+   "target": "act",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0044.&SessInd=0",
+   "document_sha256": "e81341a8143a523a81fa5254980bad29513f7e7c4b070d120d0f8340488511a6",
+   "text_sha256": "a95114efb0ac731d9ea13f2aaaa662120b3aa05b669642a5d50bd4ac0e3aabeb",
+   "chars": 3465,
+   "role": "compile",
+   "segments": {
+    "head": "AN ACT Amending the act of July 31, 1968 (P.L.805, No.247), entitled \"An act to empower cities of the second class A, and third class, boroughs, incorporated towns, townships of the first and second classes including those within a county of the second class and counties of the second through eighth classes, individually or jointly, to plan their development and to govern the same by zoning, subdivision and land development ordinances, planned residential development and other ordinances, by official maps, by the reservation of certain land for future public purpose and by the acquisition of such land; to promote the conservation of energy through the use of planning practices and to promote the effective utilization of renewable energy sources; providing for the establishment of planning commissions, planning departments, planning committees and zoning hearing boards, authorizing them to charge fees, make inspections and hold public hearings; providing for mediation; providing for transferable development rights; providing for appropriations, appeals to courts and penalties for violations; and repealing acts and parts of acts,\" in general provisions, providing for certain transmit",
+    "head_end": "of renewable energy sources; providing for the establishment of planning commissions, planning departments, planning committees and zoning hearing boards, authorizing them to charge fees, make inspections and hold public hearings; providing for mediation; providing for transferable development rights; providing for appropriations, appeals to courts and penalties for violations; and repealing acts and parts of acts,\" in general provisions, providing for certain transmittals and submissions to governmental bodies. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. The act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, is amended by adding a section to read:"
+    ],
+    "last_section": "Section 3. This act shall take effect in 60 days.",
+    "windows": {
+     "act_section_head": [
+      "Section 110. Certain Transmittals and Submissions to Governmental Bodies.--If this act requires a municipality, including a county, to forward, send or submit a proposed comprehensive plan or amendmen"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 0,
+     "subsection_heading": 0,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 0,
+     "omission_marker": 0,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 0,
+     "act_section_head": 1,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2026:Act58",
+   "bill": "SB 1287",
+   "chamber": "S",
+   "enacted": true,
+   "version": "Act 2026-58",
+   "target": "act",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&ActNum=0058.&SessInd=0",
+   "document_sha256": "0a33613331a86e8d579f4d57ce01569cdbfca7c0715bbbdf955ffe7640976726",
+   "text_sha256": "c111713dc8586ed9a616d031dea461590edad2dd9b565c7c1dd2be152638cf21",
+   "chars": 2612,
+   "role": "compile",
+   "segments": {
+    "head": "AN ACT Amending the act of July 31, 1968 (P.L.805, No.247), entitled \"An act to empower cities of the second class A, and third class, boroughs, incorporated towns, townships of the first and second classes including those within a county of the second class and counties of the second through eighth classes, individually or jointly, to plan their development and to govern the same by zoning, subdivision and land development ordinances, planned residential development and other ordinances, by official maps, by the reservation of certain land for future public purpose and by the acquisition of such land; to promote the conservation of energy through the use of planning practices and to promote the effective utilization of renewable energy sources; providing for the establishment of planning commissions, planning departments, planning committees and zoning hearing boards, authorizing them to charge fees, make inspections and hold public hearings; providing for mediation; providing for transferable development rights; providing for appropriations, appeals to courts and penalties for violations; and repealing acts and parts of acts,\" in subdivision and land development, further providin",
+    "head_end": "he effective utilization of renewable energy sources; providing for the establishment of planning commissions, planning departments, planning committees and zoning hearing boards, authorizing them to charge fees, make inspections and hold public hearings; providing for mediation; providing for transferable development rights; providing for appropriations, appeals to courts and penalties for violations; and repealing acts and parts of acts,\" in subdivision and land development, further providing for water supply. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Section 503.1 of the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, is amended to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect in 60 days.",
+    "windows": {
+     "act_section_head": [
+      "Section 503.1. Water Supply.--Every ordinance adopted pursuant to this article shall include a provision that, if water is to be provided by means other than by private wells owned and maintained by t"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 0,
+     "subsection_heading": 0,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 0,
+     "omission_marker": 0,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 0,
+     "act_section_head": 1,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act1",
+   "bill": "SB 146",
+   "chamber": "S",
+   "enacted": true,
+   "version": "Act 2024-1",
+   "target": "pacs",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0001.&SessInd=0",
+   "document_sha256": "362183097f3a6ccff4eb0d76ee9a91f6ddbcdd221d58dda2c7523d9999e16a0b",
+   "text_sha256": "2af4424edb2477e58d6a977d0488775dac5dc923631e3f1bfbaa6430529341d8",
+   "chars": 1151,
+   "role": "holdout",
+   "segments": {
+    "head": "AN ACT Amending Title 30 (Fish) of the Pennsylvania Consolidated Statutes, in fishing licenses, further providing for exemptions from license requirements. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "AN ACT Amending Title 30 (Fish) of the Pennsylvania Consolidated Statutes, in fishing licenses, further providing for exemptions from license requirements. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Section 2709(e) of Title 30 of the Pennsylvania Consolidated Statutes is amended to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect in 60 days.",
+    "windows": {
+     "deletion_brackets": [
+      "[educational] program provided that the program meets the standards established by the executive director and is under the direct supervision of an instructor who possesses a valid fishing license and"
+     ],
+     "omission_marker": [
+      "* * * (e) Participants in educational and therapeutic recreation programs.--A participant in an educational or therapeutic recreation program shall not be required to possess a fishing license while p",
+      "* * * Section 2. This act shall take effect in 60 days. APPROVED--The 28th day of March, A.D. 2024. JOSH SHAPIRO"
+     ],
+     "pacs_section_head": [
+      "§ 2709. Exemptions from license requirements. * * * (e) Participants in educational and therapeutic recreation programs.--A participant in an educational or therapeutic recreation program shall not be"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 1,
+     "subsection_heading": 0,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 0,
+     "omission_marker": 2,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 1,
+     "act_section_head": 0,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act2",
+   "bill": "SB 753",
+   "chamber": "S",
+   "enacted": true,
+   "version": "Act 2024-2",
+   "target": "pacs",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0002.&SessInd=0",
+   "document_sha256": "e75287bc4f7099113e199170c4fc1d79af99ab6fad56ab9b4016f6bdbb4cd674",
+   "text_sha256": "5d32fef1f313531a2bfd0a60657e0325986a9d03fa33e128e8bb73e2b94caf43",
+   "chars": 18217,
+   "role": "compile",
+   "segments": {
+    "head": "AN ACT Amending Title 8 (Boroughs and Incorporated Towns) of the Pennsylvania Consolidated Statutes, in associations and organizations, further providing for associations and organizations for mayors; in elections of officers, further providing for eligibility, for officers elected and for decrease in number of members of council; in powers, duties and rights of appointed officers and employees, further providing for appointments and incompatible offices and for police serving under cooperative agreement or contract; in corporate powers, further providing for specific powers; in taxation and finance, further providing for investment of funds; providing for solid waste collection and disposition; in ordinances, further providing for ordinances and resolutions and for publication; and making an editorial change. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "umber of members of council; in powers, duties and rights of appointed officers and employees, further providing for appointments and incompatible offices and for police serving under cooperative agreement or contract; in corporate powers, further providing for specific powers; in taxation and finance, further providing for investment of funds; providing for solid waste collection and disposition; in ordinances, further providing for ordinances and resolutions and for publication; and making an editorial change. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Sections 704(a) and (b), 801(a), 806(a)(4), 818, 1104(c), 1122(a) and 1202(8) of Title 8 of the Pennsylvania Consolidated Statutes are amended to read:",
+     "Section 2. Section 1316(c) of Title 8 is amended by adding a paragraph to read:",
+     "Section 3. Title 8 is amended by adding a chapter to read:",
+     "Section 4. Sections 3301.1(b)(2) and 3301.2(a) of Title 8 are amended to read:"
+    ],
+    "last_section": "Section 5. This act shall take effect in 60 days.",
+    "windows": {
+     "deletion_brackets": [
+      "[a] any mayors' association[, and council] in Pennsylvania. Council shall pay reasonable dues [of up to] not to exceed $100 [for each mayor belonging to the mayors' association] if requested by the ma",
+      "[, and council] in Pennsylvania. Council shall pay reasonable dues [of up to] not to exceed $100 [for each mayor belonging to the mayors' association] if requested by the mayor . The mayor may attend ",
+      "[of up to] not to exceed $100 [for each mayor belonging to the mayors' association] if requested by the mayor . The mayor may attend the annual meeting of the mayors' association, which shall be held "
+     ],
+     "subsection_heading": [
+      "(a) Authorization.--A mayor may join [a] any mayors' association[, and council] in Pennsylvania. Council shall pay reasonable dues [of up to] not to exceed $100 [for each mayor belonging to the mayors",
+      "(b) Expenses.--A mayor [may] shall , if requested, receive the following expenses for attending the annual meeting under subsection (a): (1) The registration fee. (2) Lodging, meals and mileage for us",
+      "(a) Residency.--The following shall apply: (1) [Except as provided under subsection (c), only] Only registered electors of the borough shall be eligible to elective borough offices. (2) [Before] Excep"
+     ],
+     "definitions_lead": [
+      "The following words and phrases when used in this chapter shall have the meanings given to them in this section unless the context clearly indicates otherwise: \"Municipal authority.\" A body politic an"
+     ],
+     "definition_period_form": [
+      "\"Municipal authority.\" A body politic and corporate created under 53 Pa.C.S. Ch. 56 (relating to municipal authorities). \"Municipal waste.\" As defined in section 103 of the act of July 28, 1988 (P.L.5",
+      "\"Municipal waste.\" As defined in section 103 of the act of July 28, 1988 (P.L.556, No.101), known as the Municipal Waste Planning, Recycling and Waste Reduction Act. § 25B02. Accumulation of municipal"
+     ],
+     "omission_marker": [
+      "* * * § 801. Eligibility. (a) Residency.--The following shall apply: (1) [Except as provided under subsection (c), only] Only registered electors of the borough shall be eligible to elective borough o",
+      "* * * § 806. Officers elected. (a) Officers.--The electors of the borough may elect: * * * (4) [As follows: (i)] Except as provided [under subparagraph (ii)] in section 818 (relating to change in numb",
+      "* * * (4) [As follows: (i)] Except as provided [under subparagraph (ii)] in section 818 (relating to change in number of members of council) , in boroughs not divided into wards, seven members of coun"
+     ],
+     "pacs_section_head": [
+      "§ 704. Associations and organizations for mayors. (a) Authorization.--A mayor may join [a] any mayors' association[, and council] in Pennsylvania. Council shall pay reasonable dues [of up to] not to e",
+      "§ 801. Eligibility. (a) Residency.--The following shall apply: (1) [Except as provided under subsection (c), only] Only registered electors of the borough shall be eligible to elective borough offices",
+      "§ 806. Officers elected. (a) Officers.--The electors of the borough may elect: * * * (4) [As follows: (i)] Except as provided [under subparagraph (ii)] in section 818 (relating to change in number of "
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 18,
+     "subsection_heading": 20,
+     "definitions_lead": 1,
+     "definition_comma_form": 0,
+     "definition_period_form": 2,
+     "omission_marker": 16,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 17,
+     "act_section_head": 0,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act3",
+   "bill": "HB 1234",
+   "chamber": "H",
+   "enacted": true,
+   "version": "Act 2024-3",
+   "target": "pacs",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0003.&SessInd=0",
+   "document_sha256": "1aca411711de631c5f829491843d576fc89a2ef6d3833a807c0af9e6aaf6b625",
+   "text_sha256": "bb89f7c0e24fc415b01012cf396883bd3493b3047c2402ce7239d9d771d47b8a",
+   "chars": 5513,
+   "role": "compile",
+   "segments": {
+    "head": "AN ACT Amending Title 11 (Cities) of the Pennsylvania Consolidated Statutes, in city administrator, further providing for appointment of city administrator, for employment agreement, for residency and elective city office and for powers and duties; and, in accounts and finances, further providing for powers and duties of chief fiscal officer. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "AN ACT Amending Title 11 (Cities) of the Pennsylvania Consolidated Statutes, in city administrator, further providing for appointment of city administrator, for employment agreement, for residency and elective city office and for powers and duties; and, in accounts and finances, further providing for powers and duties of chief fiscal officer. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Sections 112A02, 112A03, 112A04, 112A05(b)(4) and 11802(a) of Title 11 of the Pennsylvania Consolidated Statutes are amended to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect in 60 days.",
+    "windows": {
+     "deletion_brackets": [
+      "[an individual to be] a city administrator shall be by a majority vote of all the members of council. (b) Selection.--Council shall select a city administrator on the basis of executive and administra",
+      "[employment] agreement may set forth the terms and conditions of employment. The [employment] agreement shall remain in effect for a specified period terminating not later than two years after the eff",
+      "[employment] agreement shall remain in effect for a specified period terminating not later than two years after the effective date of the [employment] agreement or the date of the organizational meeti"
+     ],
+     "subsection_heading": [
+      "(a) Appointment.--In a city that has established an office of city administrator, council shall appoint an individual , partnership, limited partnership, an association or professional corporation to ",
+      "(b) Selection.--Council shall select a city administrator on the basis of executive and administrative qualifications, education and experience and may give special consideration to applicants with tr",
+      "(a) Agreement.--Council may enter into an employment or professional services agreement with the city administrator. The [employment] agreement may set forth the terms and conditions of employment. Th"
+     ],
+     "omission_marker": [
+      "* * * (b) Specific powers.--The powers and duties conferred upon a city administrator by council may include the following: * * * (4) [Designating] If the city administrator is an individual, designat",
+      "* * * (4) [Designating] If the city administrator is an individual, designating a qualified administrative officer of the city to perform the city administrator's duties during the city administrator'",
+      "* * * § 11802. Powers and duties of chief fiscal officer. (a) Appointment.--Council shall appoint a chief fiscal officer. In filling the position of chief fiscal officer, council may appoint the direc"
+     ],
+     "applicability": [
+      "shall apply to all officers and employees who directly provide services as required or authorized by the agreement. § 112A05. Powers and duties. * * * (b) Specific powers.--The powers and duties confe"
+     ],
+     "pacs_section_head": [
+      "§ 112A02. Appointment of city administrator. (a) Appointment.--In a city that has established an office of city administrator, council shall appoint an individual , partnership, limited partnership, a",
+      "§ 112A03. Employment or professional services agreement. (a) Agreement.--Council may enter into an employment or professional services agreement with the city administrator. The [employment] agreement",
+      "§ 112A04. Residency and elective city office. (a) Residence of city administrator who is an individual.-- At the time an individual is appointed to fill the office of city administrator, the appointee"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 11,
+     "subsection_heading": 9,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 0,
+     "omission_marker": 4,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 1,
+     "pacs_section_head": 5,
+     "act_section_head": 0,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act4",
+   "bill": "HB 1564",
+   "chamber": "H",
+   "enacted": true,
+   "version": "Act 2024-4",
+   "target": "act",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0004.&SessInd=0",
+   "document_sha256": "a99753015383a39f46364298917caf43eaf2480cedc6d515e430e0f6f8e2fab9",
+   "text_sha256": "9912f08f64b8ac8e337ee72d9196d8edf16b87534f98d8a70f6e2c36429c2f4a",
+   "chars": 23230,
+   "role": "compile",
+   "segments": {
+    "head": "AN ACT Amending the act of July 9, 1987 (P.L.220, No.39), entitled \"An act licensing and regulating the practice of social work; providing penalties; and making an appropriation,\" further providing for definitions, for license required, for State Board of Social Workers, Marriage and Family Therapists and Professional Counselors, for powers and functions of board, for qualifications for license, for procedures for licensing, for reciprocity, for endorsement of out-of-State licenses and for reinstatement of license; providing for restrictions on use of title \"Licensed Associate Marriage and Family Therapist\" and for restrictions on the use of title \"Licensed Associate Professional Counselor\"; further providing for license renewal and records and fees and for unlawful practice; and providing for effect of associate licensure. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "l Counselors, for powers and functions of board, for qualifications for license, for procedures for licensing, for reciprocity, for endorsement of out-of-State licenses and for reinstatement of license; providing for restrictions on use of title \"Licensed Associate Marriage and Family Therapist\" and for restrictions on the use of title \"Licensed Associate Professional Counselor\"; further providing for license renewal and records and fees and for unlawful practice; and providing for effect of associate licensure. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Section 3 of the act of July 9, 1987 (P.L.220, No.39), known as the Social Workers, Marriage and Family Therapists and Professional Counselors Act, is amended by adding definitions to read:",
+     "Section 2. Sections 4, 5(l) and 6(2) and (3) of the act are amended to read:",
+     "Section 3. Section 7(a)(1), (d)(1), (e)(1), (f)(1) and (g)(1) of the act are amended and the section is amended by adding subsections to read:",
+     "Section 4. Sections 8(b), 10(a), 10.1(a)(1), (b)(1) and (c)(1) and 12 of the act are amended to read:",
+     "Section 5. The act is amended by adding sections to read:",
+     "Section 6. Sections 18(b) and 20(a) of the act are amended to read:",
+     "Section 7. The act is amended by adding a section to read:"
+    ],
+    "last_section": "Section 9. This act shall take effect immediately.",
+    "windows": {
+     "deletion_brackets": [
+      "[himself or herself] oneself forth as a licensed bachelor social worker, licensed social worker, licensed clinical social worker, licensed associate marriage and family therapist, licensed marriage an",
+      "[himself or herself] oneself out as a licensed bachelor social worker, a licensed social worker, a licensed clinical social worker, a licensed associate marriage and family therapist, a licensed marri",
+      "[himself or herself] oneself out as a licensed bachelor social worker, licensed social worker, licensed clinical social worker, licensed associate marriage and family therapist, marriage and family th"
+     ],
+     "subsection_heading": [
+      "(l) Operating procedures.--The board shall meet within 30 days after the appointment of its new members and set up operating procedures and develop application forms for licensing clinical social work",
+      "(a) Social work license.--An applicant shall be qualified for a license to hold oneself out as a licensed social worker, provided he or she submits proof satisfactory to the board that: (1) He or she ",
+      "(d) Clinical social work license.--An applicant shall be qualified for a license to hold oneself out as a licensed clinical social worker if the applicant submits proof satisfactory to the board that "
+     ],
+     "definitions_lead": [
+      "The following words and phrases when used in this act shall have the meanings given to them in this section unless the context clearly indicates otherwise: * * * \"Licensed associate marriage and famil"
+     ],
+     "definition_period_form": [
+      "\"Licensed associate professional counselor.\" An individual licensed as an associate professional counselor under this act who is obtaining supervised clinical experience for the purpose of becoming a ",
+      "\"Licensed Associate Professional Counselor.\" Only individuals who have received licenses as licensed associate professional counselors under this act may style themselves as licensed associate profess"
+     ],
+     "omission_marker": [
+      "* * * \"Licensed associate marriage and family therapist.\" An individual licensed as an associate marriage and family therapist under this act who is obtaining supervised clinical experience for the pu",
+      "* * * \"Practice of associate marriage and family therapy.\" The professional application of psychotherapeutic and family system theories and techniques to the evaluation, assessment, diagnosis and trea",
+      "* * * Section 2. Sections 4, 5(l) and 6(2) and (3) of the act are amended to read: Section 4. License required. It shall be unlawful for any person to hold [himself or herself] oneself forth as a lice"
+     ],
+     "construction": [
+      "Nothing in this section shall be construed to prohibit a licensed associate marriage and family therapist from taking the required examination under subsection (e)(4) during the time between graduatio"
+     ],
+     "act_section_head": [
+      "Section 3. Definitions. The following words and phrases when used in this act shall have the meanings given to them in this section unless the context clearly indicates otherwise: * * * \"Licensed asso",
+      "Section 4. License required. It shall be unlawful for any person to hold [himself or herself] oneself forth as a licensed bachelor social worker, licensed social worker, licensed clinical social worke",
+      "Section 5. State Board of Social Workers, Marriage and Family Therapists and Professional Counselors. * * * (l) Operating procedures.--The board shall meet within 30 days after the appointment of its "
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 3,
+     "subsection_heading": 13,
+     "definitions_lead": 1,
+     "definition_comma_form": 0,
+     "definition_period_form": 2,
+     "omission_marker": 19,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 1,
+     "applicability": 0,
+     "pacs_section_head": 0,
+     "act_section_head": 14,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act5",
+   "bill": "HB 1295",
+   "chamber": "H",
+   "enacted": true,
+   "version": "Act 2024-5",
+   "target": "pacs",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0005.&SessInd=0",
+   "document_sha256": "a82f016dc99f1ee8284beda7724dac675a32790675fd5b8698f427d7804e6455",
+   "text_sha256": "6b5cc72cb1e659c8f5a43b3f76737afa6ca94f8ee2a357fa0296eb0ee04250d9",
+   "chars": 3011,
+   "role": "holdout",
+   "segments": {
+    "head": "AN ACT Amending Title 63 (Professions and Occupations (State Licensed)) of the Pennsylvania Consolidated Statutes, in powers and duties, further providing for hearing examiners. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "AN ACT Amending Title 63 (Professions and Occupations (State Licensed)) of the Pennsylvania Consolidated Statutes, in powers and duties, further providing for hearing examiners. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Section 3105(b) of Title 63 of the Pennsylvania Consolidated Statutes is amended and the section is amended by adding a subsection to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect in 60 days.",
+    "windows": {
+     "deletion_brackets": [
+      "[All proceedings shall be] A hearing in a disciplinary matter under this title shall comply with the following: (1) Be conducted in accordance with the provisions of 2 Pa.C.S. (relating to administrat"
+     ],
+     "subsection_heading": [
+      "(b) Regulations.--The commissioner, after consultation with the licensing boards and commissions, shall have the power to promulgate regulations specifying the procedural rules to be followed by heari",
+      "(e) Definitions.--As used in this section, the following words and phrases shall have the meanings given to them in this subsection unless the context clearly indicates otherwise: \"Communication techn"
+     ],
+     "definition_period_form": [
+      "\"Communication technology.\" An electronic device or process that: (1) Allows a hearing examiner and a remotely located individual to communicate with each other simultaneously by sight and sound. (2) "
+     ],
+     "omission_marker": [
+      "* * * (b) Regulations.--The commissioner, after consultation with the licensing boards and commissions, shall have the power to promulgate regulations specifying the procedural rules to be followed by",
+      "* * * (e) Definitions.--As used in this section, the following words and phrases shall have the meanings given to them in this subsection unless the context clearly indicates otherwise: \"Communication"
+     ],
+     "pacs_section_head": [
+      "§ 3105. Hearing examiners. * * * (b) Regulations.--The commissioner, after consultation with the licensing boards and commissions, shall have the power to promulgate regulations specifying the procedu"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 1,
+     "subsection_heading": 2,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 1,
+     "omission_marker": 2,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 1,
+     "act_section_head": 0,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act6",
+   "bill": "HB 1795",
+   "chamber": "H",
+   "enacted": true,
+   "version": "Act 2024-6",
+   "target": "act",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0006.&SessInd=0",
+   "document_sha256": "822422407c0035c050a0a4d03e51a9ff8ef8337acaf10772a5ddb54751db9cfe",
+   "text_sha256": "7387c06af2ba73e1f1f09965985721def3bb031f9d5f921bfaedc8e5ce9843f6",
+   "chars": 2017,
+   "role": "compile",
+   "segments": {
+    "head": "AN ACT Amending the act of September 26, 1951 (P.L.1539, No.389), entitled \"An act defining clinical laboratory; regulating the operation of the same; requiring such laboratories to obtain permits, and to be operated under the direct supervision of qualified persons; imposing certain duties upon the Department of Health; and providing penalties,\" further providing for definitions and for exemptions. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "AN ACT Amending the act of September 26, 1951 (P.L.1539, No.389), entitled \"An act defining clinical laboratory; regulating the operation of the same; requiring such laboratories to obtain permits, and to be operated under the direct supervision of qualified persons; imposing certain duties upon the Department of Health; and providing penalties,\" further providing for definitions and for exemptions. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Section 2 of the act of September 26, 1951 (P.L.1539, No.389), known as The Clinical Laboratory Act, is amended by adding definitions to read:",
+     "Section 2. Section 13 of the act is amended to read:"
+    ],
+    "last_section": "Section 3. This act shall take effect in 60 days.",
+    "windows": {
+     "deletion_brackets": [
+      "[any] : (1) Any laboratory or laboratories maintained and operated by the Federal government[; nor to any] . (2) Any laboratory or laboratories maintained and operated purely for research or teaching ",
+      "[; nor to any] . (2) Any laboratory or laboratories maintained and operated purely for research or teaching purposes. (3) Any source plasma donation center that performs only hematocrit and total prot"
+     ],
+     "definitions_lead": [
+      "The following words and phrases when used in this act shall have the meanings given to them in this section unless the context clearly indicates otherwise: * * * \"Plasma.\" The fluid portion of human b"
+     ],
+     "definition_period_form": [
+      "\"Plasma.\" The fluid portion of human blood. \"Plasmapheresis.\" A procedure in which, during a single visit to a facility, blood is removed from an individual, the source plasma is separated from the fo",
+      "\"Plasmapheresis.\" A procedure in which, during a single visit to a facility, blood is removed from an individual, the source plasma is separated from the formed elements and at least the red blood cel",
+      "\"Source plasma donation center.\" A facility where plasma is collected by plasmapheresis and used as a source material for further manufacturing use. The term does not include single donor plasma produ"
+     ],
+     "omission_marker": [
+      "* * * \"Plasma.\" The fluid portion of human blood. \"Plasmapheresis.\" A procedure in which, during a single visit to a facility, blood is removed from an individual, the source plasma is separated from ",
+      "* * * Section 2. Section 13 of the act is amended to read: Section 13. Exemptions.--This act shall not include nor apply to [any] : (1) Any laboratory or laboratories maintained and operated by the Fe"
+     ],
+     "act_section_head": [
+      "Section 2. Definitions.--The following words and phrases when used in this act shall have the meanings given to them in this section unless the context clearly indicates otherwise: * * * \"Plasma.\" The",
+      "Section 13. Exemptions.--This act shall not include nor apply to [any] : (1) Any laboratory or laboratories maintained and operated by the Federal government[; nor to any] . (2) Any laboratory or labo"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 2,
+     "subsection_heading": 0,
+     "definitions_lead": 1,
+     "definition_comma_form": 0,
+     "definition_period_form": 3,
+     "omission_marker": 2,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 0,
+     "act_section_head": 2,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act7",
+   "bill": "SB 45",
+   "chamber": "S",
+   "enacted": true,
+   "version": "Act 2024-7",
+   "target": "act",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0007.&SessInd=0",
+   "document_sha256": "918735a4dd9e9a9573cb7c6af52b470570cb886ef63fcef8f6d27f4354fba896",
+   "text_sha256": "4610b79f308f9c068e142351b56929a384dc90ac3721a906d028de27aa62945f",
+   "chars": 2226,
+   "role": "holdout",
+   "segments": {
+    "head": "AN ACT Amending the act of October 25, 2012 (P.L.1618, No.197), entitled \"An act providing for the National Human Trafficking Resource Center Hotline Notification Act; imposing duties on the Department of Labor and Industry; and prescribing penalties,\" further providing for victim services. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "AN ACT Amending the act of October 25, 2012 (P.L.1618, No.197), entitled \"An act providing for the National Human Trafficking Resource Center Hotline Notification Act; imposing duties on the Department of Labor and Industry; and prescribing penalties,\" further providing for victim services. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Section 9 of the act of October 25, 2012 (P.L.1618, No.197), known as the National Human Trafficking Resource Center Hotline Notification Act, is amended to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect in 60 days.",
+    "windows": {
+     "subsection_heading": [
+      "(a) Development of plan.--To the extent that Federal or State funds are available, the Pennsylvania Commission on Crime and Delinquency shall develop a plan for a coordinated response system, in consu",
+      "(b) Condition.--Housing services provided under subsection (a)(1) must ensure that, to the extent possible, the victim of human trafficking is not held in a detention facility. Section 2. This act sha"
+     ],
+     "act_section_head": [
+      "Section 9. Victim services. (a) Development of plan.--To the extent that Federal or State funds are available, the Pennsylvania Commission on Crime and Delinquency shall develop a plan for a coordinat"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 0,
+     "subsection_heading": 2,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 0,
+     "omission_marker": 0,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 0,
+     "act_section_head": 1,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act8",
+   "bill": "SB 55",
+   "chamber": "S",
+   "enacted": true,
+   "version": "Act 2024-8",
+   "target": "pacs",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0008.&SessInd=0",
+   "document_sha256": "e0243271d22a56d513f976d1e176ddfdaaed9ec8e9824b8f1a93bfc22f907e72",
+   "text_sha256": "056a9ab1338df6c4263197ab84ca46573e1fdf85bdb37bdd2bb9e075696d3703",
+   "chars": 19151,
+   "role": "compile",
+   "segments": {
+    "head": "AN ACT Amending Titles 23 (Domestic Relations) and 42 (Judiciary and Judicial Procedure) of the Pennsylvania Consolidated Statutes, in child custody, further providing for definitions, for award of custody, for factors to consider when awarding custody, for consideration of criminal conviction, for guardian ad litem for child, for counsel for child and for award of counsel fees, costs and expenses; and, in Administrative Office of Pennsylvania Courts, providing for child abuse and domestic abuse education and training program for judges and court personnel. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": " and 42 (Judiciary and Judicial Procedure) of the Pennsylvania Consolidated Statutes, in child custody, further providing for definitions, for award of custody, for factors to consider when awarding custody, for consideration of criminal conviction, for guardian ad litem for child, for counsel for child and for award of counsel fees, costs and expenses; and, in Administrative Office of Pennsylvania Courts, providing for child abuse and domestic abuse education and training program for judges and court personnel. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. The General Assembly finds and declares as follows:",
+     "Section 2. The definition of \"abuse\" in section 5322(a) of Title 23 of the Pennsylvania Consolidated Statutes is amended and the subsection is amended by adding definitions to read:",
+     "Section 3. Sections 5323(e), 5328(a), 5329(a) and 5334(c) of Title 23 are amended and the sections are amended by adding subsections to read:",
+     "Section 4. Sections 5335(b) and 5339 of Title 23 are amended to read:",
+     "Section 5. Title 42 is amended by adding a section to read:"
+    ],
+    "last_section": "Section 6. This act shall take effect in 120 days.",
+    "windows": {
+     "deletion_brackets": [
+      "[section 5328(a)(2)] sections 5328, 5329 (relating to consideration of criminal conviction), 5329.1 (relating to consideration of child abuse and involvement with protective services) and 5330 (relati",
+      "[that there is an ongoing] a history of abuse of the child or a household member by a party or a present risk of harm to the child or an abused party and awards any form of custody to a party who comm",
+      "[designed] , restrictions or safeguards as reasonably necessary to protect the child or the abused party. (ii) The reason for imposing the safety conditions, restrictions or safeguards, including an e"
+     ],
+     "subsection_heading": [
+      "(a) This chapter.--The following words and phrases when used in this chapter shall have the meanings given to them in this subsection unless the context clearly indicates otherwise: \"Abuse.\" As follow",
+      "(e) Safety conditions.-- (1) After considering the factors under [section 5328(a)(2)] sections 5328, 5329 (relating to consideration of criminal conviction), 5329.1 (relating to consideration of child",
+      "(a) Factors.--In ordering any form of custody, the court shall determine the best interest of the child by considering all relevant factors, giving substantial weighted consideration to [those] the fa"
+     ],
+     "definitions_lead": [
+      "The following words and phrases when used in this chapter shall have the meanings given to them in this subsection unless the context clearly indicates otherwise: \"Abuse.\" As follows: (1) As defined i"
+     ],
+     "definition_period_form": [
+      "\"Abuse.\" As follows: (1) As defined in section 6102 (relating to definitions). The term includes the crime of stalking pursuant to 18 Pa.C.S. § 2709.1 (relating to stalking). (2) The term does not inc",
+      "\"Household member.\" A spouse or an individual who has been a spouse, an individual living as a spouse or who lived as a spouse, a parent or child, another individual related by consanguinity or affini",
+      "\"Professional supervised physical custody.\" Custodial time during which a professional, with education and training on the dynamics of domestic violence, sexual assault, child abuse, trauma and the im"
+     ],
+     "omission_marker": [
+      "* * * \"Household member.\" A spouse or an individual who has been a spouse, an individual living as a spouse or who lived as a spouse, a parent or child, another individual related by consanguinity or ",
+      "* * * \"Nonprofessional supervised physical custody.\" Custodial time during which an adult, designated by the court or agreed upon by the parties, monitors the interaction between the child and the ind",
+      "* * * \"Professional supervised physical custody.\" Custodial time during which a professional, with education and training on the dynamics of domestic violence, sexual assault, child abuse, trauma and "
+     ],
+     "pacs_section_head": [
+      "§ 5322. Definitions. (a) This chapter.--The following words and phrases when used in this chapter shall have the meanings given to them in this subsection unless the context clearly indicates otherwis",
+      "§ 5323. Award of custody. * * * (e) Safety conditions.-- (1) After considering the factors under [section 5328(a)(2)] sections 5328, 5329 (relating to consideration of criminal conviction), 5329.1 (re",
+      "§ 5328. Factors to consider when awarding custody. (a) Factors.--In ordering any form of custody, the court shall determine the best interest of the child by considering all relevant factors, giving s"
+     ],
+     "findings": [
+      "finds and declares as follows: (1) The Commonwealth has a duty to protect all children in this Commonwealth, and all three branches of the State government play important roles in fulfilling that duty"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 12,
+     "subsection_heading": 10,
+     "definitions_lead": 1,
+     "definition_comma_form": 0,
+     "definition_period_form": 5,
+     "omission_marker": 14,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 8,
+     "act_section_head": 0,
+     "general_repeal": 0,
+     "findings": 1
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act9",
+   "bill": "SB 115",
+   "chamber": "S",
+   "enacted": true,
+   "version": "Act 2024-9",
+   "target": "act",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0009.&SessInd=0",
+   "document_sha256": "7bf8acb0b57276e8b637f3f5c82ceca6f38c2f64eefe431124b4899884f7c4a3",
+   "text_sha256": "164e8199626579ca6776958a67b7effc9caa491649e65e5f306f20708c86c7c3",
+   "chars": 3753,
+   "role": "compile",
+   "segments": {
+    "head": "AN ACT Amending the act of July 7, 2008 (P.L.654, No.55), entitled \"An act providing for bituminous coal mines; and making a repeal,\" in diesel-powered equipment, further providing for schedule of maintenance. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "AN ACT Amending the act of July 7, 2008 (P.L.654, No.55), entitled \"An act providing for bituminous coal mines; and making a repeal,\" in diesel-powered equipment, further providing for schedule of maintenance. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Section 416 of the act of July 7, 2008 (P.L.654, No.55), known as the Bituminous Coal Mine Safety Act, is amended to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect in 60 days.",
+    "windows": {
+     "subsection_heading": [
+      "(a) Required maintenance.-- At intervals not exceeding 100 hours of",
+      "(b) Waiver.--Requests to extend the"
+     ],
+     "act_section_head": [
+      "Section 416. Schedule of maintenance. (a) Required maintenance.-- At intervals not exceeding 100 hours of"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 0,
+     "subsection_heading": 2,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 0,
+     "omission_marker": 0,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 0,
+     "act_section_head": 1,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act10",
+   "bill": "SB 740",
+   "chamber": "S",
+   "enacted": true,
+   "version": "Act 2024-10",
+   "target": "act",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0010.&SessInd=0",
+   "document_sha256": "35a54838afd74df8634df84ea74b5ab219dff75d8800e578f558e64c8397596d",
+   "text_sha256": "527b9fa5f7f2234e56d6c4e8049dac9a64a838eebff50cb575176a6aedc5df80",
+   "chars": 2295,
+   "role": "compile",
+   "segments": {
+    "head": "AN ACT Amending the act of May 1, 1933 (P.L.103, No.69), entitled \"An act concerning townships of the second class; and amending, revising, consolidating and changing the law relating thereto,\" in auditors and accountants, further providing for auditor's compensation. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "AN ACT Amending the act of May 1, 1933 (P.L.103, No.69), entitled \"An act concerning townships of the second class; and amending, revising, consolidating and changing the law relating thereto,\" in auditors and accountants, further providing for auditor's compensation. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Section 902(a) of the act of May 1, 1933 (P.L.103, No.69), known as The Second Class Township Code, is amended and the section is amended by adding subsections to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect immediately.",
+    "windows": {
+     "deletion_brackets": [
+      "[one thousand dollars ($1,000)] one thousand eight hundred dollars ($1,800) for completing the annual audit, settlement and adjustment. No auditor in a township having a population in excess of ten th",
+      "[two thousand dollars ($2,000)] three thousand five hundred dollars ($3,500) for completing the annual audit, settlement and adjustment. (a.1) The board of supervisors may, by adoption of a resolution"
+     ],
+     "omission_marker": [
+      "* * * (b.1) The board of supervisors may, by adoption of a resolution, increase the rate of compensation for each auditor under subsection (b) to an amount not greater than eighteen dollars ($18) per ",
+      "* * * Section 2. This act shall take effect immediately. APPROVED--The 15th day of April, A.D. 2024. JOSH SHAPIRO"
+     ],
+     "act_section_head": [
+      "Section 902. Auditor's Compensation.--(a) Each auditor shall receive ten dollars ($10) for each hour necessarily employed in the duties of the office upon presentation to the board of supervisors of a"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 2,
+     "subsection_heading": 0,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 0,
+     "omission_marker": 2,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 0,
+     "act_section_head": 1,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act11",
+   "bill": "HB 358",
+   "chamber": "H",
+   "enacted": true,
+   "version": "Act 2024-11",
+   "target": "pacs",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0011.&SessInd=0",
+   "document_sha256": "89e0662432f1bbe6545c229efa998a6ad0e22415a08dc5e193516256bfb2adf2",
+   "text_sha256": "86d1cc5795aa6bb0a968199e233f3a9482411da5e94a547637796360d848d60a",
+   "chars": 6217,
+   "role": "compile",
+   "segments": {
+    "head": "AN ACT Amending Title 35 (Health and Safety) of the Pennsylvania Consolidated Statutes, providing for awards to first responders. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "AN ACT Amending Title 35 (Health and Safety) of the Pennsylvania Consolidated Statutes, providing for awards to first responders. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Title 35 of the Pennsylvania Consolidated Statutes is amended by adding a chapter to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect in 60 days.",
+    "windows": {
+     "subsection_heading": [
+      "(a) Composition.--The award shall consist of a plaque and a medal. (b) Presentation.--The Governor or the Governor's designee shall present an award to a first responder approved by the committee or s",
+      "(b) Presentation.--The Governor or the Governor's designee shall present an award to a first responder approved by the committee or surviving next of kin during a public ceremony held on, or as near a",
+      "(c) Committee.--The award shall be administered by a committee in accordance with the following: (1) The committee shall consist of: (i) The State Fire Commissioner. (ii) The Director of the Pennsylva"
+     ],
+     "definitions_lead": [
+      "The following words and phrases when used in this chapter shall have the meanings given to them in this section unless the context clearly indicates otherwise: \"Award.\" The Keystone First Responder Aw"
+     ],
+     "definition_period_form": [
+      "\"Award.\" The Keystone First Responder Award awarded under this subchapter. \"Emergency medical services provider.\" As defined in section 8103 (relating to definitions). \"First responder.\" Any of the fo",
+      "\"Emergency medical services provider.\" As defined in section 8103 (relating to definitions). \"First responder.\" Any of the following: (1) An emergency medical services provider, firefighter or member ",
+      "\"First responder.\" Any of the following: (1) An emergency medical services provider, firefighter or member of a rescue company. (2) A peace officer. (3) A 911 dispatcher. (4) A coroner or medical exam"
+     ],
+     "pacs_section_head": [
+      "§ 79C11. Definitions. The following words and phrases when used in this chapter shall have the meanings given to them in this section unless the context clearly indicates otherwise: \"Award.\" The Keyst",
+      "§ 79C12. Keystone First Responder Award. (a) Composition.--The award shall consist of a plaque and a medal. (b) Presentation.--The Governor or the Governor's designee shall present an award to a first",
+      "§ 79C13. Recipients. (a) Recipient.--An award may be awarded to any of the following: (1) A first responder who suffers a career-ending injury in the line of duty. (2) The surviving next of kin of a f"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 0,
+     "subsection_heading": 10,
+     "definitions_lead": 1,
+     "definition_comma_form": 0,
+     "definition_period_form": 5,
+     "omission_marker": 0,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 3,
+     "act_section_head": 0,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act12",
+   "bill": "HB 917",
+   "chamber": "H",
+   "enacted": true,
+   "version": "Act 2024-12",
+   "target": "pacs",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0012.&SessInd=0",
+   "document_sha256": "84266082b6dc8014a5e588a5a34db55730b8844c75d9de5e72b95559153ab5b1",
+   "text_sha256": "38d27829a26dbf79db93bd1244b0eda51e3efc9bf84568ebe457c117209add7a",
+   "chars": 30401,
+   "role": "holdout",
+   "segments": {
+    "head": "AN ACT Amending Title 42 (Judiciary and Judicial Procedure) of the Pennsylvania Consolidated Statutes, adopting the Uniform Family Law Arbitration Act. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "AN ACT Amending Title 42 (Judiciary and Judicial Procedure) of the Pennsylvania Consolidated Statutes, adopting the Uniform Family Law Arbitration Act. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Chapter 73 of Title 42 of the Pennsylvania Consolidated Statutes is amended by adding a subchapter to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect in 60 days.",
+    "windows": {
+     "subsection_heading": [
+      "(a) Coverage.--Except as set forth in subsection (b), this subchapter governs arbitration of a family law dispute. (b) Exceptions.--This subchapter does not authorize an arbitrator to make an award wh",
+      "(b) Exceptions.--This subchapter does not authorize an arbitrator to make an award which: (1) grants a divorce or annulment; (2) terminates parental rights; (3) grants an adoption or a guardianship of",
+      "(a) Revised Statutory Arbitration Act.-- (1) Subject to paragraph (2), the law applicable to arbitration is Subchapter A.1 (relating to revised statutory arbitration). (2) If there is a conflict betwe"
+     ],
+     "definitions_lead": [
+      "The following words and phrases when used in this subchapter shall have the meanings given to them in this section unless the context clearly indicates otherwise: \"Arbitration agreement.\" An agreement"
+     ],
+     "definition_period_form": [
+      "\"Arbitration agreement.\" An agreement which subjects a family law dispute to arbitration. \"Arbitration organization.\" An association, agency, board, commission or other entity which is neutral and ini",
+      "\"Arbitration organization.\" An association, agency, board, commission or other entity which is neutral and initiates, sponsors or administers an arbitration or is involved in the selection of an arbit",
+      "\"Arbitrator.\" An individual selected or appointed, alone or with others, to make an award in a family law dispute which is subject to an arbitration agreement. \"Award.\" Any interim award, temporary or"
+     ],
+     "pacs_section_head": [
+      "§ 7371. Short title of subchapter. This subchapter shall be known and may be cited as the Uniform Family Law Arbitration Act. § 7372. Definitions. The following words and phrases when used in this sub",
+      "§ 7372. Definitions. The following words and phrases when used in this subchapter shall have the meanings given to them in this section unless the context clearly indicates otherwise: \"Arbitration agr",
+      "§ 7373. Scope of subchapter. (a) Coverage.--Except as set forth in subsection (b), this subchapter governs arbitration of a family law dispute. (b) Exceptions.--This subchapter does not authorize an a"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 0,
+     "subsection_heading": 67,
+     "definitions_lead": 1,
+     "definition_comma_form": 0,
+     "definition_period_form": 14,
+     "omission_marker": 0,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 28,
+     "act_section_head": 0,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act13",
+   "bill": "SB 709",
+   "chamber": "S",
+   "enacted": true,
+   "version": "Act 2024-13",
+   "target": "pacs",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0013.&SessInd=0",
+   "document_sha256": "cdeaa8a7607e62ec9f7304739ed7ff6a2b5e1967c11e8d670018adb843cedbb6",
+   "text_sha256": "cad97c76570b0195ea213c20386dce9f7d4f247b4f6f76e5d33f8c46544dde6e",
+   "chars": 1558,
+   "role": "holdout",
+   "segments": {
+    "head": "AN ACT Amending Title 34 (Game) of the Pennsylvania Consolidated Statutes, in game or wildlife protection, further providing for the offense of unlawful taking and possession of protected birds and for endangered or threatened species. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "AN ACT Amending Title 34 (Game) of the Pennsylvania Consolidated Statutes, in game or wildlife protection, further providing for the offense of unlawful taking and possession of protected birds and for endangered or threatened species. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Sections 2164(d) and 2167(d) of Title 34 of the Pennsylvania Consolidated Statutes are amended by adding paragraphs to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect in 60 days.",
+    "windows": {
+     "subsection_heading": [
+      "(d) Penalties.-- * * * (3) Notwithstanding paragraphs (1) and (2), a violation of this section relating to birds listed under 16 U.S.C. § 668 (relating to bald and golden eagles) that results in the k",
+      "(d) Penalties.--A violation of this section shall be graded as follows: * * * (4) In addition to any other penalty, a violation of subsection (b) that results in the killing of a protected bird listed"
+     ],
+     "omission_marker": [
+      "* * * (d) Penalties.-- * * * (3) Notwithstanding paragraphs (1) and (2), a violation of this section relating to birds listed under 16 U.S.C. § 668 (relating to bald and golden eagles) that results in",
+      "* * * (3) Notwithstanding paragraphs (1) and (2), a violation of this section relating to birds listed under 16 U.S.C. § 668 (relating to bald and golden eagles) that results in the killing of a bald ",
+      "* * * § 2167. Endangered or threatened species. * * * (d) Penalties.--A violation of this section shall be graded as follows: * * * (4) In addition to any other penalty, a violation of subsection (b) "
+     ],
+     "pacs_section_head": [
+      "§ 2164. Unlawful taking and possession of protected birds. * * * (d) Penalties.-- * * * (3) Notwithstanding paragraphs (1) and (2), a violation of this section relating to birds listed under 16 U.S.C.",
+      "§ 2167. Endangered or threatened species. * * * (d) Penalties.--A violation of this section shall be graded as follows: * * * (4) In addition to any other penalty, a violation of subsection (b) that r"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 0,
+     "subsection_heading": 2,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 0,
+     "omission_marker": 5,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 2,
+     "act_section_head": 0,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act15",
+   "bill": "SB 979",
+   "chamber": "S",
+   "enacted": true,
+   "version": "Act 2024-15",
+   "target": "pacs",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0015.&SessInd=0",
+   "document_sha256": "04e72c2b6c05700983da3374901dc98ec989dbdce4dc25a982ec9737050bbf28",
+   "text_sha256": "583c1821e084298a0ff805fee4880f8e2cb57d0145d0e4c98ef7423b0d9d3add",
+   "chars": 957,
+   "role": "compile",
+   "segments": {
+    "head": "AN ACT Amending Title 3 (Agriculture) of the Pennsylvania Consolidated Statutes, in domestic animals, providing for posted notice with information on dangerous transmissible diseases. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "AN ACT Amending Title 3 (Agriculture) of the Pennsylvania Consolidated Statutes, in domestic animals, providing for posted notice with information on dangerous transmissible diseases. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Title 3 of the Pennsylvania Consolidated Statutes is amended by adding a section to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect immediately.",
+    "windows": {
+     "pacs_section_head": [
+      "§ 2336. Posted notice with information on dangerous transmissible diseases. The department may require a dealer, agent or person that offers a domestic animal, commercial feed or pet food for sale to "
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 0,
+     "subsection_heading": 0,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 0,
+     "omission_marker": 0,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 1,
+     "act_section_head": 0,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act17",
+   "bill": "HB 1661",
+   "chamber": "H",
+   "enacted": true,
+   "version": "Act 2024-17",
+   "target": "act",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0017.&SessInd=0",
+   "document_sha256": "8db21cd6c628d4e42765f8650bfb7b9c0b1a54458e3fc81b65d49d2673b0d143",
+   "text_sha256": "5f5fa15b65932b45b43af271521634f51f1e3a8ed9a4dd9e0a534b78bbe58f0a",
+   "chars": 4165,
+   "role": "compile",
+   "segments": {
+    "head": "AN ACT Amending the act of April 14, 1972 (P.L.233, No.64), entitled \"An act relating to the manufacture, sale and possession of controlled substances, other drugs, devices and cosmetics; conferring powers on the courts and the secretary and Department of Health, and a newly created Pennsylvania Drug, Device and Cosmetic Board; establishing schedules of controlled substances; providing penalties; requiring registration of persons engaged in the drug trade and for the revocation or suspension of certain licenses and registrations; and repealing an act,\" further providing for schedules of controlled substances; and providing for secure storage of xylazine. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "ances, other drugs, devices and cosmetics; conferring powers on the courts and the secretary and Department of Health, and a newly created Pennsylvania Drug, Device and Cosmetic Board; establishing schedules of controlled substances; providing penalties; requiring registration of persons engaged in the drug trade and for the revocation or suspension of certain licenses and registrations; and repealing an act,\" further providing for schedules of controlled substances; and providing for secure storage of xylazine. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Section 4(3) of the act of April 14, 1972 (P.L.233, No.64), known as The Controlled Substance, Drug, Device and Cosmetic Act, is amended by adding subclauses to read:",
+     "Section 2. The act is amended by adding a section to read:"
+    ],
+    "last_section": "Section 3. This act shall take effect immediately.",
+    "windows": {
+     "omission_marker": [
+      "* * * (3) Schedule III--In determining that a substance comes within this schedule, the secretary shall find: a potential for abuse less than the substances listed in Schedules I and II; well document",
+      "* * * (x) Xylazine, including any of the following substances, their salts, isomers and salts of isomers whenever the existence of the salts, isomers and salts of isomers is possible within the specif",
+      "* * * Section 2. The act is amended by adding a section to read: Section 13.9. Secure Storage of Xylazine.--A practitioner who is a veterinarian shall comply with the provisions of section 4(a)(5) of "
+     ],
+     "act_section_head": [
+      "Section 4. Schedules of Controlled Substances.--The following schedules include the controlled substances listed or to be listed by whatever official name, common or usual name, chemical name, or trad",
+      "Section 13.9. Secure Storage of Xylazine.--A practitioner who is a veterinarian shall comply with the provisions of section 4(a)(5) of the act of September 27, 1961 (P.L.1700, No.699), known as the \"P"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 0,
+     "subsection_heading": 0,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 0,
+     "omission_marker": 3,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 0,
+     "act_section_head": 2,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act19",
+   "bill": "HB 660",
+   "chamber": "H",
+   "enacted": true,
+   "version": "Act 2024-19",
+   "target": "pacs",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0019.&SessInd=0",
+   "document_sha256": "3f32f0b43523aab68977485e7f4bc059b6be47b0a0426d4b0eb08e54fc603c5f",
+   "text_sha256": "168a60ec5011ed7d5886ac2880619b52f4e77b75047a85898fbf501cfddaf78b",
+   "chars": 18917,
+   "role": "compile",
+   "segments": {
+    "head": "AN ACT Amending Title 40 (Insurance) of the Pennsylvania Consolidated Statutes, in regulation of insurers and related persons generally, providing for pet insurance; and imposing penalties. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "AN ACT Amending Title 40 (Insurance) of the Pennsylvania Consolidated Statutes, in regulation of insurers and related persons generally, providing for pet insurance; and imposing penalties. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Part II of Title 40 of the Pennsylvania Consolidated Statutes is amended by adding a chapter to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect in 180 days.",
+    "windows": {
+     "subsection_heading": [
+      "(a) Purpose.--The purpose of this chapter is to create a comprehensive legal framework for the sale, solicitation and negotiation of pet insurance policies in this Commonwealth. (b) Applicability.--Th",
+      "(b) Applicability.--This chapter applies to a pet insurance policy that is: (1) sold, solicited or negotiated in this Commonwealth and issued to a resident of this Commonwealth; or (2) delivered or is",
+      "(a) Terms.--If a pet insurer uses any of the terms in section 4702 (relating to definitions) in a pet insurance policy, the definition under section 4702 shall apply and the pet insurer shall include "
+     ],
+     "definitions_lead": [
+      "The following words and phrases when used in this chapter shall have the meanings given to them in this section unless the context clearly indicates otherwise: \"Chronic condition.\" A condition that ca"
+     ],
+     "definition_period_form": [
+      "\"Chronic condition.\" A condition that can be treated or managed, but not cured. \"Commissioner.\" The Insurance Commissioner of the Commonwealth. \"Congenital anomaly or disorder.\" A condition that is pr",
+      "\"Commissioner.\" The Insurance Commissioner of the Commonwealth. \"Congenital anomaly or disorder.\" A condition that is present from birth, whether inherited or caused by the environment, which may caus",
+      "\"Congenital anomaly or disorder.\" A condition that is present from birth, whether inherited or caused by the environment, which may cause or contribute to illness or disease. \"Hereditary disorder.\" An"
+     ],
+     "pacs_section_head": [
+      "§ 4701. Purpose and scope of chapter. (a) Purpose.--The purpose of this chapter is to create a comprehensive legal framework for the sale, solicitation and negotiation of pet insurance policies in thi",
+      "§ 4702. Definitions. The following words and phrases when used in this chapter shall have the meanings given to them in this section unless the context clearly indicates otherwise: \"Chronic condition.",
+      "§ 4703. Use of definitions in pet insurance policy. (a) Terms.--If a pet insurer uses any of the terms in section 4702 (relating to definitions) in a pet insurance policy, the definition under section"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 0,
+     "subsection_heading": 26,
+     "definitions_lead": 1,
+     "definition_comma_form": 0,
+     "definition_period_form": 16,
+     "omission_marker": 0,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 11,
+     "act_section_head": 0,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2024:Act20",
+   "bill": "HB 1419",
+   "chamber": "H",
+   "enacted": true,
+   "version": "Act 2024-20",
+   "target": "pacs",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&ActNum=0020.&SessInd=0",
+   "document_sha256": "dfa2fc37369f449e0d8c115ad349390045a42d6d9b54e67f007d87d0cba8266d",
+   "text_sha256": "0149222376278f42ba16066a2087f7801284902b4eaf08c0fc5fb0a1dca7b9fc",
+   "chars": 833,
+   "role": "holdout",
+   "segments": {
+    "head": "AN ACT Amending Title 15 (Corporations and Unincorporated Associations) of the Pennsylvania Consolidated Statutes, in foreign associations, further providing for termination of registration. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "AN ACT Amending Title 15 (Corporations and Unincorporated Associations) of the Pennsylvania Consolidated Statutes, in foreign associations, further providing for termination of registration. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Section 419(e) of Title 15 of the Pennsylvania Consolidated Statutes is amended to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect immediately.",
+    "windows": {
+     "deletion_brackets": [
+      "[January 3, 2026] January 4, 2027 . Section 2. This act shall take effect immediately. APPROVED--The 10th day of June, A.D. 2024. JOSH SHAPIRO"
+     ],
+     "subsection_heading": [
+      "(e) Transitional provision.--Subsection (a)(3) shall apply with respect to annual reports due on or after [January 3, 2026] January 4, 2027 . Section 2. This act shall take effect immediately. APPROVE"
+     ],
+     "omission_marker": [
+      "* * * (e) Transitional provision.--Subsection (a)(3) shall apply with respect to annual reports due on or after [January 3, 2026] January 4, 2027 . Section 2. This act shall take effect immediately. A"
+     ],
+     "pacs_section_head": [
+      "§ 419. Termination of registration. * * * (e) Transitional provision.--Subsection (a)(3) shall apply with respect to annual reports due on or after [January 3, 2026] January 4, 2027 . Section 2. This "
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 1,
+     "subsection_heading": 1,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 0,
+     "omission_marker": 1,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 1,
+     "act_section_head": 0,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2025-2026:HB2186:PN 2842",
+   "bill": "HB 2186",
+   "chamber": "H",
+   "enacted": false,
+   "version": "PN 2842",
+   "target": "pacs",
+   "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2186/PN2842",
+   "page_url": "https://www.palegis.us/legislation/bills/2025/hb2186",
+   "page_sha256": "6eb393198d2dfc747bed89b62fc1ffab017aefd51bd038c0fefb0b8dc17c16dc",
+   "document_sha256": "888f59d75bf066167587191d51059dd730d3629b03a8a1dadb64a9a9f7947f25",
+   "text_sha256": "398a7640e90f6f7dec3d55fce644605b3c2316705826eb2bf4800239773a8fa3",
+   "chars": 8936,
+   "role": "compile",
+   "segments": {
+    "head": "Amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, providing for accessory dwelling units. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "Amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, providing for accessory dwelling units. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Title 53 of the Pennsylvania Consolidated Statutes is amended by adding a chapter to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect in 60 days.",
+    "windows": {
+     "subsection_heading": [
+      "(a) Process.--The following application process shall apply for an accessory dwelling unit: (1) A permit application for an accessory dwelling unit shall be considered and approved without discretiona",
+      "(b) Denial of application.--If a municipality denies an application for an accessory dwelling unit, the municipality shall return in writing a full set of comments to the applicant with a list of item"
+     ],
+     "definitions_lead": [
+      "The following words and phrases when used in this chapter shall have the meanings given to them in this section unless the context clearly indicates otherwise: \"Accessory dwelling unit.\" (1) A residen"
+     ],
+     "definition_period_form": [
+      "\"Accessory dwelling unit.\" (1) A residential living unit: (i) on a parcel or lot on which a single-family dwelling is present or may be constructed; (ii) that provides complete independent living faci",
+      "\"Dwelling unit.\" A residential living unit that provides complete independent living facilities for one or more individuals and includes permanent provisions for living, sleeping, eating, cooking and ",
+      "\"Municipality.\" A city, borough, incorporated town, township, home rule municipality, optional plan municipality or optional charter municipality, located in this Commonwealth. \"Planned community.\" As"
+     ],
+     "applicability": [
+      "shall apply to an accessory dwelling unit: (1) A municipality may not establish a minimum net floor area for an accessory dwelling unit of more than 150 square feet. (2) A municipality may establish a"
+     ],
+     "pacs_section_head": [
+      "§ 6301. Definitions. The following words and phrases when used in this chapter shall have the meanings given to them in this section unless the context clearly indicates otherwise: \"Accessory dwelling",
+      "§ 6302. Permitted use by right. An accessory dwelling unit shall be a permitted use by right in every municipality in which a single-family detached dwelling unit is a permitted use, except that the p",
+      "§ 6303. Adoption of ordinance. A municipality shall adopt an ordinance to permit the development of at least one accessory dwelling unit for each single-family detached dwelling unit, subject to reaso"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 0,
+     "subsection_heading": 2,
+     "definitions_lead": 1,
+     "definition_comma_form": 0,
+     "definition_period_form": 6,
+     "omission_marker": 0,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 1,
+     "pacs_section_head": 7,
+     "act_section_head": 0,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2025-2026:HB2185:PN 2841",
+   "bill": "HB 2185",
+   "chamber": "H",
+   "enacted": false,
+   "version": "PN 2841",
+   "target": "pacs",
+   "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2185/PN2841",
+   "page_url": "https://www.palegis.us/legislation/bills/2025/hb2185",
+   "page_sha256": "2557aa6404a5c665dd6ff82d5c7229a9805570f5620b5446eb16c040a9255a5b",
+   "document_sha256": "79c0386a80bdbd262c5af3bb008b8fc7eae0a350746e6308d64dd50052e9c611",
+   "text_sha256": "f3a9855ed2e3bfe6eb4f4b464945b2f03ee96adbaf25c8a92aad5de7c681d568",
+   "chars": 8730,
+   "role": "compile",
+   "segments": {
+    "head": "Amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, providing for special provisions relating to ordinances. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "Amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, providing for special provisions relating to ordinances. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Part I of Title 53 of the Pennsylvania Consolidated Statutes is amended by adding a chapter to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect in 180 days.",
+    "windows": {
+     "subsection_heading": [
+      "(a) Permitted use by right.--A zoning ordinance of a municipality shall allow duplex housing, triplex housing or quadplex housing as a permitted use by right on any lot on which a single-family reside",
+      "(b) Planning agency review.-- (1) A municipality may petition the appropriate county or regional planning agency to review a proposed development permitted under subsection (a) and the impact the prop",
+      "(c) Proof of concurrency.--A municipality may require an applicant to demonstrate proof of concurrency before issuing a permit for a proposed duplex housing, triplex housing or quadplex housing develo"
+     ],
+     "definitions_lead": [
+      "The following words and phrases when used in this chapter shall have the meanings given to them in this section unless the context clearly indicates otherwise: \"Application.\" A proposed subdivision ap"
+     ],
+     "definition_period_form": [
+      "\"Application.\" A proposed subdivision application, zoning permit application, building permit application or other application required by a municipality to provide duplex housing, triplex housing or ",
+      "\"Concurrency.\" The capacity of a municipality's infrastructure to accommodate a proposed development permitted under section 602(a). The term includes capacity of water and sewer systems, storm water ",
+      "\"Duplex housing.\" A residential building with two dwelling units separated by a horizontal or vertical wall. \"Dwelling unit.\" A single unit providing complete, independent living facilities for one or"
+     ],
+     "construction": [
+      "Nothing in this section shall be construed to affect a municipality's authority to apply regulations that are generally applicable to other projects in the municipality related to sewer and water acce"
+     ],
+     "applicability": [
+      "shall apply to all of the following: (1) Duplex housing in a municipality with a population of at least 5,000 residents as of the most recent Federal decennial census or in a municipality zoning distr"
+     ],
+     "pacs_section_head": [
+      "§ 601. Definitions. The following words and phrases when used in this chapter shall have the meanings given to them in this section unless the context clearly indicates otherwise: \"Application.\" A pro",
+      "§ 602. Duplex, triplex and quadplex housing zoning ordinances. (a) Permitted use by right.--A zoning ordinance of a municipality shall allow duplex housing, triplex housing or quadplex housing as a pe",
+      "§ 603. Limitations on duplex, triplex and quadplex housing regulation approvals and exactions. (a) Prohibited regulations.--A municipality may not adopt or enforce a zoning, subdivision or design regu"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 0,
+     "subsection_heading": 11,
+     "definitions_lead": 1,
+     "definition_comma_form": 0,
+     "definition_period_form": 8,
+     "omission_marker": 0,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 1,
+     "applicability": 1,
+     "pacs_section_head": 3,
+     "act_section_head": 0,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2025-2026:HB2155:PN 2789",
+   "bill": "HB 2155",
+   "chamber": "H",
+   "enacted": false,
+   "version": "PN 2789",
+   "target": "pacs",
+   "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2155/PN2789",
+   "page_url": "https://www.palegis.us/legislation/bills/2025/hb2155",
+   "page_sha256": "79b6f1aefbf05be057fa0e3ae81da08167ed02b3ac477465ff13dfd19b0c6d57",
+   "document_sha256": "26a966bfef807776f697d92a2b352bbb204e2b8c9d46febc5ad55687e3f59fc1",
+   "text_sha256": "8c3ab28d2294bd873036a64a32220179a8490c4ec73aa936d86f298923c6d90c",
+   "chars": 1356,
+   "role": "holdout",
+   "segments": {
+    "head": "Amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, in prohibition options, providing for prohibitions on parking limitations; and making editorial changes. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "Amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, in prohibition options, providing for prohibitions on parking limitations; and making editorial changes. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Chapter 5 heading of Title 53 of the Pennsylvania Consolidated Statutes is amended to read:",
+     "Section 2. Chapter 5 of Title 53 is amended by adding a subchapter heading immediately after the Chapter 5 heading to read:",
+     "Section 3. Chapter 5 of Title 53 is amended by adding a subchapter to read:"
+    ],
+    "last_section": "Section 4. This act shall take effect in one year.",
+    "windows": {
+     "deletion_brackets": [
+      "[PROHIBITION OPTIONS] MUNICIPAL PROHIBITIONS Section 2. Chapter 5 of Title 53 is amended by adding a subchapter heading immediately after the Chapter 5 heading to read: SUBCHAPTER A PROHIBITION OPTION"
+     ],
+     "pacs_section_head": [
+      "§ 511. Parking minimums. Except as required by the Americans with Disabilities Act of 1990 (Public Law 101-336, 104 Stat. 327), a county, city, borough, incorporated town, township, home rule municipa"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 1,
+     "subsection_heading": 0,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 0,
+     "omission_marker": 0,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 1,
+     "act_section_head": 0,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2025-2026:HB2109:PN 2728",
+   "bill": "HB 2109",
+   "chamber": "H",
+   "enacted": false,
+   "version": "PN 2728",
+   "target": "pacs",
+   "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2109/PN2728",
+   "page_url": "https://www.palegis.us/legislation/bills/2025/hb2109",
+   "page_sha256": "771d1925903dff480e38312b8c54f1efb978ce14d0a12a0c7adccb784316fa06",
+   "document_sha256": "4711a30afb18ee9e3e99be157021283c50d049dc92b4ec108c3d1e7429c499a4",
+   "text_sha256": "7efd604de29c2af44429ef11357169a0abcf14aaf106b38934ac3741a840eb01",
+   "chars": 1475,
+   "role": "compile",
+   "segments": {
+    "head": "Amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, in preemptions, providing for prohibiting occupancy limits. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "Amending Title 53 (Municipalities Generally) of the Pennsylvania Consolidated Statutes, in preemptions, providing for prohibiting occupancy limits. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Title 53 of the Pennsylvania Consolidated Statutes is amended by adding a section to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect in 60 days.",
+    "windows": {
+     "subsection_heading": [
+      "(a) Prohibition.--A local government unit may not limit the number of individuals who may live together in a single dwelling based on familial relationship and may limit the number of individuals who ",
+      "(b) Definitions.--As used in this section, the following words and phrases shall have the meanings given to them in this subsection unless the context clearly indicates otherwise: \"Familial relationsh"
+     ],
+     "definition_period_form": [
+      "\"Familial relationship.\" An individual's connection to one or more other individuals through blood, marriage, adoption or foster care. \"Local government unit.\" A county, city, borough, incorporated to",
+      "\"Local government unit.\" A county, city, borough, incorporated town, township, home rule municipality, optional plan municipality or optional charter municipality in this Commonwealth. Section 2. This"
+     ],
+     "pacs_section_head": [
+      "§ 307. Prohibiting occupancy limits. (a) Prohibition.--A local government unit may not limit the number of individuals who may live together in a single dwelling based on familial relationship and may"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 0,
+     "subsection_heading": 2,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 2,
+     "omission_marker": 0,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 1,
+     "act_section_head": 0,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2025-2026:SB1346:PN 1747",
+   "bill": "SB 1346",
+   "chamber": "S",
+   "enacted": false,
+   "version": "PN 1747",
+   "target": "act",
+   "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1346/PN1747",
+   "page_url": "https://www.palegis.us/legislation/bills/2025/sb1346",
+   "page_sha256": "1f42f107e001742a6d737bf3d5c1ddbe8704469a8e1f9c65069a7bda663d9eeb",
+   "document_sha256": "c7124ab0958b3366a49a0a5c17ca300d6bf0cd26d0967b57f85babe8b71f9e76",
+   "text_sha256": "b0e3cedbae215bf21d3a51add0c28ae88142d931e2a96b5c3536c6042db3dad5",
+   "chars": 9326,
+   "role": "compile",
+   "segments": {
+    "head": "Amending the act of July 31, 1968 (P.L.805, No.247), entitled \"An act to empower cities of the second class A, and third class, boroughs, incorporated towns, townships of the first and second classes including those within a county of the second class and counties of the second through eighth classes, individually or jointly, to plan their development and to govern the same by zoning, subdivision and land development ordinances, planned residential development and other ordinances, by official maps, by the reservation of certain land for future public purpose and by the acquisition of such land; to promote the conservation of energy through the use of planning practices and to promote the effective utilization of renewable energy sources; providing for the establishment of planning commissions, planning departments, planning committees and zoning hearing boards, authorizing them to charge fees, make inspections and hold public hearings; providing for mediation; providing for transferable development rights; providing for appropriations, appeals to courts and penalties for violations; and repealing acts and parts of acts,\" in general provisions, further providing for definitions; in",
+    "head_end": "rge fees, make inspections and hold public hearings; providing for mediation; providing for transferable development rights; providing for appropriations, appeals to courts and penalties for violations; and repealing acts and parts of acts,\" in general provisions, further providing for definitions; in subdivision and land development, further providing for contents of subdivision and land development ordinance; and, in zoning, further providing for ordinance provisions and providing for accessory dwelling units. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Section 107(a) of the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, is amended by adding definitions to read:",
+     "Section 2. Section 503 of the act is amended by adding a paragraph to read:",
+     "Section 3. Section 603(l) of the act is amended and the section is amended by adding a subsection to read:",
+     "Section 4. The act is amended by adding a section to read:"
+    ],
+    "last_section": "Section 5. This act shall take effect in 60 days.",
+    "windows": {
+     "deletion_brackets": [
+      "[common interest ownership] planned community. (m) Accessory dwelling units under section 603.2 shall be a permitted use by right in all zoning districts in every municipality where single- family det"
+     ],
+     "definitions_lead": [
+      "The following words and phrases when used in this act shall have the meanings given to them in this subsection unless the context clearly indicates otherwise: \"Accessory dwelling unit,\" a residential "
+     ],
+     "definition_comma_form": [
+      "\"Accessory dwelling unit,\" a residential living unit on the same parcel or lot on which a single-family dwelling is present or may be constructed that provides complete independent living facilities f",
+      "\"Dwelling unit,\" a residential living unit that provides co mplete independent living facilities for one or more persons and includes permanent provisions for living, sleeping, eating, cooking and san",
+      "\"Recreational vehicle,\" a vehicle such as a bus, motor home or pickup truck with an attached camper. * * * Section 2. Section 503 of the act is amended by adding a paragraph to read: Section 503. Cont"
+     ],
+     "omission_marker": [
+      "* * * \"Dwelling unit,\" a residential living unit that provides co mplete independent living facilities for one or more persons and includes permanent provisions for living, sleeping, eating, cooking a",
+      "* * * \"Recreational vehicle,\" a vehicle such as a bus, motor home or pickup truck with an attached camper. * * * Section 2. Section 503 of the act is amended by adding a paragraph to read: Section 503",
+      "* * * Section 2. Section 503 of the act is amended by adding a paragraph to read: Section 503. Contents of Subdivision and Land Development Ordinance.--The subdivision and land development ordinance m"
+     ],
+     "act_section_head": [
+      "Section 107. Definitions.--(a) The following words and phrases when used in this act shall have the meanings given to them in this subsection unless the context clearly indicates otherwise: \"Accessory",
+      "Section 503. Contents of Subdivision and Land Development Ordinance.--The subdivision and land development ordinance may include, but need not be limited to: * * * (4.2) Provisions for ensuring that a",
+      "Section 603. Ordinance Provisions.--* * * (l) Zoning ordinances shall permit no-impact home-based businesses in all residential zones of the municipality as a use permitted by right, except that such "
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 1,
+     "subsection_heading": 0,
+     "definitions_lead": 1,
+     "definition_comma_form": 3,
+     "definition_period_form": 0,
+     "omission_marker": 6,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 0,
+     "act_section_head": 4,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2025-2026:HB2184:PN 2840",
+   "bill": "HB 2184",
+   "chamber": "H",
+   "enacted": false,
+   "version": "PN 2840",
+   "target": "pacs",
+   "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2184/PN2840",
+   "page_url": "https://www.palegis.us/legislation/bills/2025/hb2184",
+   "page_sha256": "730b427d2eb4a643eb4e6013349a3e16ddbfcd118da0488dce5cfa73fb6eee9d",
+   "document_sha256": "fd8d23280ac951a69c8eb1312494e5c16f3745397a83747cb4026de98636c987",
+   "text_sha256": "24de87a70d43a703d4475a69371fc0f179745fe9b31c7f35ab5f2699946bf160",
+   "chars": 5386,
+   "role": "holdout",
+   "segments": {
+    "head": "Amending Title 66 (Public Utilities) of the Pennsylvania Consolidated Statutes, in general provisions, further providing for definitions; in powers and duties, providing for public interest; and, in rates and distribution systems, further providing for rates to be just and reasonable, for voluntary changes in rates and for rates fixed on complaint and investigation of costs of production. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "Amending Title 66 (Public Utilities) of the Pennsylvania Consolidated Statutes, in general provisions, further providing for definitions; in powers and duties, providing for public interest; and, in rates and distribution systems, further providing for rates to be just and reasonable, for voluntary changes in rates and for rates fixed on complaint and investigation of costs of production. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Section 102 of Title 66 of the Pennsylvania Consolidated Statutes is amended by adding a definition to read:",
+     "Section 2. Title 66 is amended by adding a section to read:",
+     "Section 3. Sections 1301(a), 1308(a) and 1309(a) of Title 66 are amended to read:"
+    ],
+    "last_section": "Section 4. This act shall take effect in 60 days.",
+    "windows": {
+     "subsection_heading": [
+      "(a) Public interest findings.--When making a decision regarding a utility, the commission shall use the following to determine whether the decision is in the public interest: (1) The affordability of ",
+      "(b) Documentation.--The commission shall include public interest findings under subsection (a) in all decisions relating to public utilities. Section 3. Sections 1301(a), 1308(a) and 1309(a) of Title ",
+      "(a) Regulation.--Every rate made, demanded, or received by any public utility, or by any two or more public utilities jointly, shall be just and reasonable, consistent with the public interest and in "
+     ],
+     "definition_period_form": [
+      "\"Public interest.\" Factors used to determine public interest by the commission under section 531 (relating to public interest). * * * Section 2. Title 66 is amended by adding a section to read: § 531."
+     ],
+     "omission_marker": [
+      "* * * \"Public interest.\" Factors used to determine public interest by the commission under section 531 (relating to public interest). * * * Section 2. Title 66 is amended by adding a section to read: ",
+      "* * * Section 2. Title 66 is amended by adding a section to read: § 531. Public interest. (a) Public interest findings.--When making a decision regarding a utility, the commission shall use the follow",
+      "* * * § 1308. Voluntary changes in rates. (a) General rule.--Unless the commission otherwise orders, no public utility shall make any change in any existing and duly established rate, except after 60 "
+     ],
+     "pacs_section_head": [
+      "§ 102. Definitions. Subject to additional definitions contained in subsequent provisions of this part which are applicable to specific provisions of this part, the following words and phrases when use",
+      "§ 531. Public interest. (a) Public interest findings.--When making a decision regarding a utility, the commission shall use the following to determine whether the decision is in the public interest: (",
+      "§ 1301. Rates to be just and reasonable. (a) Regulation.--Every rate made, demanded, or received by any public utility, or by any two or more public utilities jointly, shall be just and reasonable, co"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 0,
+     "subsection_heading": 5,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 1,
+     "omission_marker": 5,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 5,
+     "act_section_head": 0,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2025-2026:SB1345:PN 1766",
+   "bill": "SB 1345",
+   "chamber": "S",
+   "enacted": false,
+   "version": "PN 1766",
+   "target": "act",
+   "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1345/PN1766",
+   "page_url": "https://www.palegis.us/legislation/bills/2025/sb1345",
+   "page_sha256": "5f09f57cf25fc270d3915b6abc33f0b058725191acf1bb7f568d5166ca4023c2",
+   "document_sha256": "4e65a1906193fdb03c6eff6e623cec0e8a4a5c2d12a5a6de4686803ba6f65432",
+   "text_sha256": "d7f72aae9a9e522d1249be428605f1f7d18db75c8fc70433351790f81d7ac264",
+   "chars": 6582,
+   "role": "holdout",
+   "segments": {
+    "head": "Amending the act of July 31, 1968 (P.L.805, No.247), entitled \"An act to empower cities of the second class A, and third class, boroughs, incorporated towns, townships of the first and second classes including those within a county of the second class and counties of the second through eighth classes, individually or jointly, to plan their development and to govern the same by zoning, subdivision and land development ordinances, planned residential development and other ordinances, by official maps, by the reservation of certain land for future public purpose and by the acquisition of such land; to promote the conservation of energy through the use of planning practices and to promote the effective utilization of renewable energy sources; providing for the establishment of planning commissions, planning departments, planning committees and zoning hearing boards, authorizing them to charge fees, make inspections and hold public hearings; providing for mediation; providing for transferable development rights; providing for appropriations, appeals to courts and penalties for violations; and repealing acts and parts of acts,\" in zoning, providing for optional moratorium on filing or co",
+    "head_end": "ces; providing for the establishment of planning commissions, planning departments, planning committees and zoning hearing boards, authorizing them to charge fees, make inspections and hold public hearings; providing for mediation; providing for transferable development rights; providing for appropriations, appeals to courts and penalties for violations; and repealing acts and parts of acts,\" in zoning, providing for optional moratorium on filing or consideration of new applications for high impact data centers. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. The act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, is amended by adding a section to read:",
+     "Section 622. Optional Moratorium on Filing or Consideration of New Applications for High Impact Data Centers.--(a) A municipality may impose by ordinance a temporary moratorium prohibiting the filing or consideration of documents relating to high impact data centers as follows:"
+    ],
+    "last_section": "Section 2. This act shall take effect immediately.",
+    "windows": {
+     "definition_period_form": [
+      "\"Critical IT load.\" The aggregate electrical power drawn by information technology equipment under normal operating conditions at steady state, exclusive of a non-information technology building load.",
+      "\"Data center.\" A facility or group of facilities that is used to house and operate equipment that: (1) receives, stores, aggregates, manages, processes, transforms, retrieves, researches or transmits ",
+      "\"High impact data center.\" A facility or group of facilities that: (1) is a data center; (2) consists of one or more parcels in this Commonwealth, along with the buildings, substations and other infra"
+     ],
+     "act_section_head": [
+      "Section 622. Optional Moratorium on Filing or Consideration of New Applications for High Impact Data Centers.--(a) A municipality may impose by ordinance a temporary moratorium prohibiting the filing "
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 0,
+     "subsection_heading": 0,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 3,
+     "omission_marker": 0,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 0,
+     "act_section_head": 1,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2025-2026:SB1344:PN 1765",
+   "bill": "SB 1344",
+   "chamber": "S",
+   "enacted": false,
+   "version": "PN 1765",
+   "target": "act",
+   "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1344/PN1765",
+   "page_url": "https://www.palegis.us/legislation/bills/2025/sb1344",
+   "page_sha256": "9b6d09d9a7ee320e94a0d637c4e7ec56cd627b368c474ab0bd0ac791913a3379",
+   "document_sha256": "fed628762372172c050949d10f72a8ce15840b914cdd4ecd6e80288ad7bae4de",
+   "text_sha256": "fca8ed27d4528d2cbd8c098cd9aba81a4facf338cecd0ff0ce88204031d9acfa",
+   "chars": 31932,
+   "role": "holdout",
+   "segments": {
+    "head": "Amending the act of March 4, 1971 (P.L.6, No.2), entitled \"An act relating to tax reform and State taxation by codifying and enumerating certain subjects of taxation and imposing taxes thereon; providing procedures for the payment, collection, administration and enforcement thereof; providing for tax credits in certain cases; conferring powers and imposing duties upon the Department of Revenue, certain employers, fiduciaries, individuals, persons, corporations and other entities; prescribing crimes, offenses and penalties,\" repealing provisions relating to computer data center equipment incentive program; in general provisions, providing for transfer of tax from certain sale of computer data equipment; and establishing a restricted account in the Motor License Fund. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "and enforcement thereof; providing for tax credits in certain cases; conferring powers and imposing duties upon the Department of Revenue, certain employers, fiduciaries, individuals, persons, corporations and other entities; prescribing crimes, offenses and penalties,\" repealing provisions relating to computer data center equipment incentive program; in general provisions, providing for transfer of tax from certain sale of computer data equipment; and establishing a restricted account in the Motor License Fund. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Article XXIX-D of the act of March 4, 1971 (P.L.6, No.2), known as the Tax Reform Code of 1971, is repealed:",
+     "Section 2. The act is amended by adding a section to read:"
+    ],
+    "last_section": "Section 3. This act shall take effect in 60 days.",
+    "windows": {
+     "subsection_heading": [
+      "(a) Application.--Beginning July 1, 2017, an owner or operator or qualified tenant of a computer data center certified under this article may apply for a tax refund of taxes paid under Article II upon",
+      "(b) Applicability.--Taxes paid under Article II during the qualification period shall be eligible for a refund under this article. (c) Exclusions.--The following do not qualify for a tax refund: (1) C",
+      "(c) Exclusions.--The following do not qualify for a tax refund: (1) Computer data center equipment used by the computer data center to: (i) generate electricity for resale purposes to a power utility,"
+     ],
+     "definitions_lead": [
+      "The following words and phrases when used in this article shall have the meanings given to them in this section unless the context clearly indicates otherwise: \"Blockchain.\" A distributed ledger techn"
+     ],
+     "definition_period_form": [
+      "\"Blockchain.\" A distributed ledger technology in which the data is: (1) shared across a network that creates a digital ledger of verified transactions or information among network participants; and (2",
+      "\"Computer data center.\" All or part of a facility that may be composed of one or more businesses, owners or tenants, that is or will be predominantly used to house working servers or similar data stor",
+      "\"Computer data center equipment.\" Equipment that is used to outfit, operate or benefit a computer data center and component parts, installations, refreshments, replacements and upgrades to the equipme"
+     ],
+     "repeal": [
+      "repealed: [ARTICLE XXIX-D COMPUTER DATA CENTER EQUIPMENT INCENTIVE PROGRAM SUBARTICLE A PRELIMINARY PROVISIONS Section 2901-D. Definitions. The following words and phrases when used in this article sh"
+     ],
+     "act_section_head": [
+      "Section 2901-D. Definitions. The following words and phrases when used in this article shall have the meanings given to them in this section unless the context clearly indicates otherwise: \"Blockchain",
+      "Section 2911-D. Sales and use tax refund. (a) Application.--Beginning July 1, 2017, an owner or operator or qualified tenant of a computer data center certified under this article may apply for a tax ",
+      "Section 2912-D. Application for certification. To be considered for a certification, an owner or operator of a computer data center shall submit to the department an application on a form prescribed b"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 0,
+     "subsection_heading": 43,
+     "definitions_lead": 1,
+     "definition_comma_form": 0,
+     "definition_period_form": 16,
+     "omission_marker": 0,
+     "severability": 0,
+     "repeal": 1,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 0,
+     "act_section_head": 28,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2025-2026:SB1343:PN 1742",
+   "bill": "SB 1343",
+   "chamber": "S",
+   "enacted": false,
+   "version": "PN 1742",
+   "target": "act",
+   "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1343/PN1742",
+   "page_url": "https://www.palegis.us/legislation/bills/2025/sb1343",
+   "page_sha256": "29a056ceecd55b413f56f939dab9435704ce7bae1caa1100a0e9d6b4790e5f63",
+   "document_sha256": "67c8c8462245457c857b76eef2599f98658d52b94f6ad9190eb54a2fcb2eb792",
+   "text_sha256": "69e345f314785d892fb952d4830251769a453bd5bee452baba01f85680befce7",
+   "chars": 9238,
+   "role": "compile",
+   "segments": {
+    "head": "Amending the act of March 10, 1949 (P.L.30, No.14), entitled \"An act relating to the public school system, including certain provisions applicable as well to private and parochial schools; amending, revising, consolidating and changing the laws relating thereto,\" in career and technical education, establishing the Commission for Career and Technical Education Excellence and further providing for career and technical education equipment grants; and, in community colleges, providing for building and construction trades pre- apprenticeship initiatives and establishing the Building and Construction Trades Pre-Apprenticeship Grant Program. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "provisions applicable as well to private and parochial schools; amending, revising, consolidating and changing the laws relating thereto,\" in career and technical education, establishing the Commission for Career and Technical Education Excellence and further providing for career and technical education equipment grants; and, in community colleges, providing for building and construction trades pre- apprenticeship initiatives and establishing the Building and Construction Trades Pre-Apprenticeship Grant Program. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. The act of March 10, 1949 (P.L.30, No.14), known as the Public School Code of 1949, is amended by adding a section to read:",
+     "Section 2. Section 1855(b.1) introductory paragraph of the act is amended and the section is amended by adding a subsection to read:",
+     "Section 3. The act is amended by adding a section to read:"
+    ],
+    "last_section": "Section 4. This act shall take effect immediately.",
+    "windows": {
+     "deletion_brackets": [
+      "[A] Except as provided under subsection (b.2), a piece of equipment purchased with money from the grant program must satisfy the following criteria: * * * (b.1) Grants awarded under this section may b"
+     ],
+     "omission_marker": [
+      "* * * (b.1) [A] Except as provided under subsection (b.2), a piece of equipment purchased with money from the grant program must satisfy the following criteria: * * * (b.1) Grants awarded under this s",
+      "* * * (b.1) Grants awarded under this section may be used to purchase equipment for operating a building and construction trades youth camp or building and construction trades pre- apprenticeship prog",
+      "* * * Section 3. The act is amended by adding a section to read: Section 1919-A. Building and Construction Trades Pre- Apprenticeship Initiatives.-- (a) Each community college in this Commonwealth sha"
+     ],
+     "act_section_head": [
+      "Section 1802.1. Commission for Career and Technical Education Excellence.-- (a) The Commission for Career and Technical Education Excellence is established as a departmental administrative commission ",
+      "Section 1855. Career and Technical Education Equipment Grants.--* * * (b.1) [A] Except as provided under subsection (b.2), a piece of equipment purchased with money from the grant program must satisfy",
+      "Section 1919-A. Building and Construction Trades Pre- Apprenticeship Initiatives.-- (a) Each community college in this Commonwealth shall establish and offer to seventh and eighth grade students in th"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 1,
+     "subsection_heading": 0,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 0,
+     "omission_marker": 3,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 0,
+     "act_section_head": 3,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  },
+  {
+   "id": "PA:2025-2026:SB1342:PN 1737",
+   "bill": "SB 1342",
+   "chamber": "S",
+   "enacted": false,
+   "version": "PN 1737",
+   "target": "act",
+   "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1342/PN1737",
+   "page_url": "https://www.palegis.us/legislation/bills/2025/sb1342",
+   "page_sha256": "66ee845a170c51f24ac13e79c6ee9cd632a2e4f31ec53bb4959ce95381912be9",
+   "document_sha256": "ccf99d2782d44b71c130da574d012fc39d3513d81c85e26a5d80bb1886855786",
+   "text_sha256": "1b0ea61378bfb4d4b45a19409ffc900c2b1b1838249b7d2c8cfe2207d0da16aa",
+   "chars": 4664,
+   "role": "compile",
+   "segments": {
+    "head": "Amending the act of May 17, 1921 (P.L.682, No.284), entitled \"An act relating to insurance; amending, revising, and consolidating the law providing for the incorporation of insurance companies, and the regulation, supervision, and protection of home and foreign insurance companies, Lloyds associations, reciprocal and inter-insurance exchanges, and fire insurance rating bureaus, and the regulation and supervision of insurance carried by such companies, associations, and exchanges, including insurance carried by the State Workmen's Insurance Fund; providing penalties; and repealing existing laws,\" in casualty insurance, further providing for billing. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "head_end": "roviding for the incorporation of insurance companies, and the regulation, supervision, and protection of home and foreign insurance companies, Lloyds associations, reciprocal and inter-insurance exchanges, and fire insurance rating bureaus, and the regulation and supervision of insurance carried by such companies, associations, and exchanges, including insurance carried by the State Workmen's Insurance Fund; providing penalties; and repealing existing laws,\" in casualty insurance, further providing for billing. The General Assembly of the Commonwealth of Pennsylvania hereby enacts as follows:",
+    "leads": [
+     "Section 1. Section 635.7(b), (d), (e) and (g) of the act of May 17, 1921 (P.L.682, No.284), known as The Insurance Company Law of 1921, are amended and the section is amended by adding subsections to read:"
+    ],
+    "last_section": "Section 2. This act shall take effect in 60 days.",
+    "windows": {
+     "deletion_brackets": [
+      "[that submits a form under this section] may solicit donations or memberships or conduct",
+      "[(d)] (b.2)(3). A violation of this section shall be considered a violation of the act of December 17, 1968 (P.L.1224, No.387), known as the \"Unfair Trade Practices and Consumer Protection Law.\" * * *"
+     ],
+     "omission_marker": [
+      "* * * [(b) An insurer must reimburse a nonnetwork EMS agency under the following: (1) The EMS agency has submitted a completed standardized form to the department requesting nonnetwork direct reimburs",
+      "* * * [(d) Where an insurer has reimbursed a nonnetwork EMS agency at the same rate it has established for a network EMS agency, the EMS agency may not bill the insured directly or indirectly or other",
+      "* * * [(g) This section shall apply only to an EMS agency that is a nonnetwork provider and provides emergency medical services, unless preempted by Federal law.] * * * Section 2. This act shall take "
+     ],
+     "act_section_head": [
+      "Section 635.7. Billing.--* * * [(b) An insurer must reimburse a nonnetwork EMS agency under the following: (1) The EMS agency has submitted a completed standardized form to the department requesting n"
+     ]
+    },
+    "counts": {
+     "deletion_brackets": 2,
+     "subsection_heading": 0,
+     "definitions_lead": 0,
+     "definition_comma_form": 0,
+     "definition_period_form": 0,
+     "omission_marker": 4,
+     "severability": 0,
+     "repeal": 0,
+     "construction": 0,
+     "applicability": 0,
+     "pacs_section_head": 0,
+     "act_section_head": 1,
+     "general_repeal": 0,
+     "findings": 0
+    }
+   }
+  }
+ ]
+}

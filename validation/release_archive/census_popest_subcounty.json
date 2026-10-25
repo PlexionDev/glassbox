@@ -1,0 +1,7 @@
+{
+  "source_id": "census_popest_subcounty",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"census_popest_subcounty","file":"sub-est2025_42.csv","url":"https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_42.csv","downloaded_at":"2026-10-25T19:51:15.296087+00:00","download_date":"2026-10-25","date_basis":"recorded at acquisition","archived_at":"2026-10-25T19:51:15.296121+00:00","sha256":"fa8c769b8d892d73685f056dda066b15a067745081d1a355d99ee51032c75c1a","bytes":563139,"archive_path":"census_popest_subcounty/2026-10-25/sub-est2025_42.csv","release_label":"#c74664f95b","publisher_last_modified":"Thu, 14 May 2026 12:45:32 GMT","terms_basis":"#2c06f0d6da"}
+  ]
+}

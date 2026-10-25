@@ -1,0 +1,360 @@
+{
+ "schema_version": 1,
+ "kind": "glassbox.drafting_conventions",
+ "state": "PA",
+ "compiled": "2026-10-25",
+ "compiled_by": "AI agents during development (docs/AI-USE-LOG.md), from official texts only; rules in Glassbox's own words",
+ "review": {
+  "status": "compiled; awaiting the project lead's spot check",
+  "note": "packages/law/data/drafting/REVIEW.md",
+  "spot_check": "packages/law/data/drafting/SPOT-CHECK.md"
+ },
+ "threshold": 0.8,
+ "profile": "local_ordinance",
+ "coverage_tier": "observed",
+ "coverage_note": "Enabling-statute rules (MPC §§ 609, 610; Borough Code) plus 10 adopted Pittsburgh zoning ordinances; other classes not compiled.",
+ "sources": [
+  {
+   "id": "palegis",
+   "status": "automated",
+   "public_record": true
+  },
+  {
+   "id": "legistar_webapi",
+   "status": "automated",
+   "public_record": true,
+   "terms_unchanged": true
+  },
+  {
+   "id": "legistar_webapi:phila",
+   "status": "not_used",
+   "public_record": true,
+   "note": "Philadelphia (phila): the API answers HTTP 403 'Token is required'; keyless sources only."
+  }
+ ],
+ "sample": {
+  "fixture": "packages/law/fixtures/drafting/pa_local_sample.json",
+  "statutes": "packages/law/fixtures/drafting/pa_local_statutes.json",
+  "selection": "pipeline/law/drafting_local.py (rule in its docstring)",
+  "ordinances": [
+   {
+    "id": "PA:Pittsburgh:2025-2224",
+    "cite": "Pittsburgh ordinance 2025-2224 (enactment 30, 2026-09-29)",
+    "role": "compile"
+   },
+   {
+    "id": "PA:Pittsburgh:2026-0513",
+    "cite": "Pittsburgh ordinance 2026-0513 (enactment 27, 2026-07-21)",
+    "role": "compile"
+   },
+   {
+    "id": "PA:Pittsburgh:2025-2250",
+    "cite": "Pittsburgh ordinance 2025-2250 (enactment 18, 2026-06-09)",
+    "role": "compile"
+   },
+   {
+    "id": "PA:Pittsburgh:2025-1993",
+    "cite": "Pittsburgh ordinance 2025-1993 (enactment 16, 2026-06-02)",
+    "role": "compile"
+   },
+   {
+    "id": "PA:Pittsburgh:2025-2385",
+    "cite": "Pittsburgh ordinance 2025-2385 (enactment 4, 2026-02-24)",
+    "role": "compile"
+   },
+   {
+    "id": "PA:Pittsburgh:2024-0959",
+    "cite": "Pittsburgh ordinance 2024-0959 (enactment 1, 2026-01-27)",
+    "role": "compile"
+   },
+   {
+    "id": "PA:Pittsburgh:2025-2149",
+    "cite": "Pittsburgh ordinance 2025-2149 (enactment 34, 2025-11-18)",
+    "role": "compile"
+   },
+   {
+    "id": "PA:Pittsburgh:2025-1417",
+    "cite": "Pittsburgh ordinance 2025-1417 (enactment 31, 2025-10-28)",
+    "role": "compile"
+   },
+   {
+    "id": "PA:Pittsburgh:2025-1938",
+    "cite": "Pittsburgh ordinance 2025-1938 (enactment 29, 2025-10-21)",
+    "role": "compile"
+   },
+   {
+    "id": "PA:Pittsburgh:2024-1214",
+    "cite": "Pittsburgh ordinance 2024-1214 (enactment 23, 2025-09-03)",
+    "role": "compile"
+   }
+  ]
+ },
+ "rules": [
+  {
+   "id": "pa_local_ordaining_clause",
+   "area": "ordaining_clause",
+   "kind": "convention",
+   "rule": "After the title, the ordinance states that the governing body enacts it. Pittsburgh's form names the Council and the City; the wording differs by class and charter, so the generator fills it from the municipality.",
+   "form": "The {governing_body} of the {municipality} hereby enacts as follows:",
+   "field": "ordaining",
+   "mode": "some",
+   "pattern": "hereby enacts as follows:$",
+   "observed": {
+    "compile": [
+     8,
+     10
+    ],
+    "holdout": [
+     0,
+     0
+    ]
+   },
+   "evidence": [
+    {
+     "source": "PA:Pittsburgh:2025-2224",
+     "cite": "Pittsburgh ordinance 2025-2224 (enactment 30, 2026-09-29)",
+     "quote": "hereby enacts as follows:"
+    }
+   ]
+  },
+  {
+   "id": "pa_local_sections_numbered",
+   "area": "section_numbering",
+   "kind": "convention",
+   "rule": "Ordinance sections are numbered 'Section 1.', 'Section 2.' and so on.",
+   "form": "Section {n}.",
+   "field": "sections",
+   "mode": "every",
+   "pattern": "^Section \\d+\\.",
+   "observed": {
+    "compile": [
+     10,
+     10
+    ],
+    "holdout": [
+     0,
+     0
+    ]
+   },
+   "evidence": [
+    {
+     "source": "PA:Pittsburgh:2025-2224",
+     "cite": "Pittsburgh ordinance 2025-2224 (enactment 30, 2026-09-29)",
+     "quote": "Section 1. The Pittsburgh Code, Title Nine: Zoning Code, Article I: Introduction"
+    }
+   ]
+  },
+  {
+   "id": "pa_local_operative_names_code",
+   "area": "operative",
+   "kind": "convention",
+   "rule": "The operative section names the local code by title, article, chapter and section, and says it 'is hereby amended' (or supplemented) as follows.",
+   "form": "Section 1. The {code_name}, {title}, {article}, {chapter}, {section}, is hereby amended as follows:",
+   "field": "sections_first",
+   "mode": "some",
+   "pattern": "is hereby (?:[Aa]mended|supplemented)",
+   "observed": {
+    "compile": [
+     10,
+     10
+    ],
+    "holdout": [
+     0,
+     0
+    ]
+   },
+   "evidence": [
+    {
+     "source": "PA:Pittsburgh:2025-2224",
+     "cite": "Pittsburgh ordinance 2025-2224 (enactment 30, 2026-09-29)",
+     "quote": "is hereby amended to rezone three properties located on or about Winchester"
+    }
+   ]
+  },
+  {
+   "id": "pa_local_repealer",
+   "area": "repealer",
+   "kind": "variant",
+   "rule": "Half of the sampled ordinances repeal inconsistent ordinances or resolutions, usually to the extent of the conflict; some head that section 'Repealer.' The generated ordinance always carries a repealer limited to the inconsistency.",
+   "forms": [
+    {
+     "id": "repealer_present",
+     "field": "sections",
+     "mode": "some",
+     "pattern": "[Rr]epealed",
+     "observed": {
+      "compile": [
+       5,
+       10
+      ],
+      "holdout": [
+       0,
+       0
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:Pittsburgh:2025-2224",
+       "cite": "Pittsburgh ordinance 2025-2224 (enactment 30, 2026-09-29)",
+       "quote": "repealed so far as the same affects this Resolution."
+      }
+     ]
+    },
+    {
+     "id": "repealer_headed",
+     "field": "sections",
+     "mode": "some",
+     "pattern": "^Section \\d+\\. Repealer\\.",
+     "observed": {
+      "compile": [
+       3,
+       10
+      ],
+      "holdout": [
+       0,
+       0
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:Pittsburgh:2026-0513",
+       "cite": "Pittsburgh ordinance 2026-0513 (enactment 27, 2026-07-21)",
+       "quote": "Section 2. Repealer. All ordinances and parts of ordinances, inconsistent with the"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pa_local_severability",
+   "area": "severability",
+   "kind": "variant",
+   "rule": "Some ordinances carry a severability ('Savings Clause') section. The generated ordinance includes one (local practice differs from state acts, which rely on 1 Pa.C.S. § 1925).",
+   "forms": [
+    {
+     "id": "savings_clause_present",
+     "field": "sections",
+     "mode": "some",
+     "pattern": "[Ss]avings [Cc]lause|[Ss]everab|invalid",
+     "observed": {
+      "compile": [
+       3,
+       10
+      ],
+      "holdout": [
+       0,
+       0
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:Pittsburgh:2026-0513",
+       "cite": "Pittsburgh ordinance 2026-0513 (enactment 27, 2026-07-21)",
+       "quote": "Savings Clause. If any section or provision or parts hereof in this"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pa_local_effective_date",
+   "area": "effective_date",
+   "kind": "variant",
+   "rule": "Where stated, the effective date is the last section. Most of the sampled Pittsburgh ordinances state none; the generated ordinance always states one.",
+   "forms": [
+    {
+     "id": "effective_date_present",
+     "field": "sections",
+     "mode": "some",
+     "pattern": "[Ee]ffective [Dd]ate|full force and effect|take effect",
+     "observed": {
+      "compile": [
+       3,
+       10
+      ],
+      "holdout": [
+       0,
+       0
+      ]
+     },
+     "evidence": [
+      {
+       "source": "PA:Pittsburgh:2026-0513",
+       "cite": "Pittsburgh ordinance 2026-0513 (enactment 27, 2026-07-21)",
+       "quote": "Effective Date. This ordinance shall be in full force and effect from"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pa_local_hearing",
+   "area": "enactment_procedure",
+   "kind": "statute",
+   "rule": "Before voting on a zoning ordinance amendment the governing body holds a public hearing on public notice (MPC § 609(b)).",
+   "evidence": [
+    {
+     "source": "MPC § 609(b)(1)",
+     "cite": "MPC § 609(b)(1)",
+     "quote": "the governing body shall hold a public hearing thereon, pursuant to public notice,"
+    }
+   ]
+  },
+  {
+   "id": "pa_local_publication",
+   "area": "enactment_procedure",
+   "kind": "statute",
+   "rule": "The proposed zoning ordinance or amendment is published once in a newspaper of general circulation, 7 to 60 days before passage, in full or by title and a brief summary prepared by the municipal solicitor (MPC § 610(a)).",
+   "evidence": [
+    {
+     "source": "MPC § 610(a)",
+     "cite": "MPC § 610(a)",
+     "quote": "not more than 60 days nor less than 7 days prior to passage."
+    }
+   ]
+  },
+  {
+   "id": "pa_local_borough_ordinance",
+   "area": "enactment_procedure",
+   "kind": "statute",
+   "rule": "In a borough every legislative act of council is by ordinance, and the proposed ordinance is published before the vote with a summary prepared by the borough solicitor (8 Pa.C.S. §§ 3301.1, 3301.2, as amended by Act 2024-2).",
+   "evidence": [
+    {
+     "source": "8 Pa.C.S. § 3301.1(b) (Act 2024-2)",
+     "cite": "8 Pa.C.S. § 3301.1(b) (Act 2024-2)",
+     "quote": "Every legislative act of council must be by ordinance."
+    }
+   ]
+  },
+  {
+   "id": "pa_local_other_classes",
+   "area": "sources",
+   "kind": "limited",
+   "rule": "The ordaining and enactment rules of townships (first and second class), third class cities, counties and home rule charters are not compiled yet; the generator leaves the ordaining clause and the enactment record as slots for the clerk and solicitor."
+  },
+  {
+   "id": "pa_local_no_floor_clause",
+   "area": "floor_clause",
+   "kind": "project_template",
+   "decision": "D-291",
+   "rule": "A local ordinance carries no floor clause: a local law cannot preempt other local law. The solicitor caveat takes the counsel caveat's place.",
+   "form": ""
+  },
+  {
+   "id": "pa_local_solicitor_caveat",
+   "area": "counsel_caveat",
+   "kind": "project_template",
+   "decision": "D-291",
+   "rule": "Every generated ordinance carries the solicitor caveat in its header and footer.",
+   "form": "Starting draft generated by Glassbox for review by the municipal solicitor. Not legal advice. Whether this ordinance is consistent with the Municipalities Planning Code, the municipality's class code or home rule charter, and any state law that applies is a question for the solicitor."
+  },
+  {
+   "id": "pa_local_template",
+   "area": "template",
+   "kind": "project_template",
+   "decision": "D-291",
+   "rule": "Ordinance skeleton the generator fills. No dashes of any kind in its text.",
+   "form": "ORDINANCE NO. {number}\nAN ORDINANCE OF THE {municipality_class} OF {municipality}, {county} COUNTY, PENNSYLVANIA, AMENDING THE {zoning_ordinance_title} TO {purpose_phrase}.\nThe {governing_body} of the {municipality} hereby enacts as follows:\nSection 1. {operative_text}\nSection 2. Repealer. Ordinances or parts of ordinances inconsistent with this ordinance are repealed to the extent of the inconsistency.\nSection 3. Severability. If a provision of this ordinance is held invalid, the remaining provisions remain in effect.\nSection 4. Effective date. This ordinance takes effect {effective_phrase}.\nEnacted {date}. Attest: {clerk}. Advertised: {advertisement_dates}."
+  }
+ ]
+}

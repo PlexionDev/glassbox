@@ -1,0 +1,685 @@
+{
+ "about": "40 facts drawn with seed 291, stratified by geography; each re-read from Census's own file by an independent reader (tools/brief_check.py). Column 'paul_data_census_gov' is for Paul's reading of the same table on data.census.gov by hand.",
+ "facts": [
+  {
+   "file": "state/42",
+   "geo_id": "0400000US42",
+   "name": "Pennsylvania",
+   "key": "population",
+   "table": "B01003",
+   "line": 1,
+   "value": 13018639,
+   "moe": 0.0,
+   "status": "controlled",
+   "independent_reread": [
+    13018639.0,
+    0.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "state/42",
+   "geo_id": "0400000US42",
+   "name": "Pennsylvania",
+   "key": "median_age",
+   "table": "B01002",
+   "line": 1,
+   "value": 40.9,
+   "moe": 0.2,
+   "status": "ok",
+   "independent_reread": [
+    40.9,
+    0.2
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "state/42",
+   "geo_id": "0400000US42",
+   "name": "Pennsylvania",
+   "key": "owner_occupied",
+   "table": "B25003",
+   "line": 2,
+   "value": 3656971,
+   "moe": 15249.0,
+   "status": "ok",
+   "independent_reread": [
+    3656971.0,
+    15249.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "county/42121",
+   "geo_id": "0500000US42121",
+   "name": "Venango County",
+   "key": "population",
+   "table": "B01003",
+   "line": 1,
+   "value": 49801,
+   "moe": 0.0,
+   "status": "controlled",
+   "independent_reread": [
+    49801.0,
+    0.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "county/42129",
+   "geo_id": "0500000US42129",
+   "name": "Westmoreland County",
+   "key": "median_rent_share_of_income",
+   "table": "B25071",
+   "line": 1,
+   "value": 26.8,
+   "moe": 0.6,
+   "status": "ok",
+   "independent_reread": [
+    26.8,
+    0.6
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "county/42023",
+   "geo_id": "0500000US42023",
+   "name": "Cameron County",
+   "key": "median_owner_costs_no_mortgage",
+   "table": "B25088",
+   "line": 3,
+   "value": 460,
+   "moe": 21.0,
+   "status": "ok",
+   "independent_reread": [
+    460.0,
+    21.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "county/42099",
+   "geo_id": "0500000US42099",
+   "name": "Perry County",
+   "key": "median_age",
+   "table": "B01002",
+   "line": 1,
+   "value": 43.8,
+   "moe": 0.2,
+   "status": "ok",
+   "independent_reread": [
+    43.8,
+    0.2
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "county/42123",
+   "geo_id": "0500000US42123",
+   "name": "Warren County",
+   "key": "population",
+   "table": "B01003",
+   "line": 1,
+   "value": 37920,
+   "moe": 0.0,
+   "status": "controlled",
+   "independent_reread": [
+    37920.0,
+    0.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "house/031",
+   "geo_id": "620L900US42031",
+   "name": "House District 31",
+   "key": "median_gross_rent",
+   "table": "B25064",
+   "line": 1,
+   "value": 2170,
+   "moe": 103.0,
+   "status": "ok",
+   "independent_reread": [
+    2170.0,
+    103.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "house/189",
+   "geo_id": "620L900US42189",
+   "name": "House District 189",
+   "key": "owner_occupied",
+   "table": "B25003",
+   "line": 2,
+   "value": 17872,
+   "moe": 713.0,
+   "status": "ok",
+   "independent_reread": [
+    17872.0,
+    713.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "house/148",
+   "geo_id": "620L900US42148",
+   "name": "House District 148",
+   "key": "population",
+   "table": "B01003",
+   "line": 1,
+   "value": 64402,
+   "moe": 1156.0,
+   "status": "ok",
+   "independent_reread": [
+    64402.0,
+    1156.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "house/069",
+   "geo_id": "620L900US42069",
+   "name": "House District 69",
+   "key": "median_owner_costs_mortgage",
+   "table": "B25088",
+   "line": 2,
+   "value": 1290,
+   "moe": 38.0,
+   "status": "ok",
+   "independent_reread": [
+    1290.0,
+    38.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "house/192",
+   "geo_id": "620L900US42192",
+   "name": "House District 192",
+   "key": "median_owner_costs_no_mortgage",
+   "table": "B25088",
+   "line": 3,
+   "value": 576,
+   "moe": 36.0,
+   "status": "ok",
+   "independent_reread": [
+    576.0,
+    36.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "house/203",
+   "geo_id": "620L900US42203",
+   "name": "House District 203",
+   "key": "median_household_income",
+   "table": "B19013",
+   "line": 1,
+   "value": 59705,
+   "moe": 4562.0,
+   "status": "ok",
+   "independent_reread": [
+    59705.0,
+    4562.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "house/053",
+   "geo_id": "620L900US42053",
+   "name": "House District 53",
+   "key": "household_size",
+   "table": "B25010",
+   "line": 1,
+   "value": 2.59,
+   "moe": 0.06,
+   "status": "ok",
+   "independent_reread": [
+    2.59,
+    0.06
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "house/067",
+   "geo_id": "620L900US42067",
+   "name": "House District 67",
+   "key": "household_size_renter",
+   "table": "B25010",
+   "line": 3,
+   "value": 2.14,
+   "moe": 0.1,
+   "status": "ok",
+   "independent_reread": [
+    2.14,
+    0.1
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "house/150",
+   "geo_id": "620L900US42150",
+   "name": "House District 150",
+   "key": "median_age",
+   "table": "B01002",
+   "line": 1,
+   "value": 41.7,
+   "moe": 1.4,
+   "status": "ok",
+   "independent_reread": [
+    41.7,
+    1.4
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "house/174",
+   "geo_id": "620L900US42174",
+   "name": "House District 174",
+   "key": "median_value",
+   "table": "B25077",
+   "line": 1,
+   "value": 292800,
+   "moe": 8099.0,
+   "status": "ok",
+   "independent_reread": [
+    292800.0,
+    8099.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "senate/044",
+   "geo_id": "610U900US42044",
+   "name": "Senate District 44",
+   "key": "household_size",
+   "table": "B25010",
+   "line": 1,
+   "value": 2.59,
+   "moe": 0.03,
+   "status": "ok",
+   "independent_reread": [
+    2.59,
+    0.03
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "senate/040",
+   "geo_id": "610U900US42040",
+   "name": "Senate District 40",
+   "key": "median_owner_costs_mortgage",
+   "table": "B25088",
+   "line": 2,
+   "value": 1755,
+   "moe": 33.0,
+   "status": "ok",
+   "independent_reread": [
+    1755.0,
+    33.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "senate/017",
+   "geo_id": "610U900US42017",
+   "name": "Senate District 17",
+   "key": "median_household_income",
+   "table": "B19013",
+   "line": 1,
+   "value": 118274,
+   "moe": 2928.0,
+   "status": "ok",
+   "independent_reread": [
+    118274.0,
+    2928.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "senate/022",
+   "geo_id": "610U900US42022",
+   "name": "Senate District 22",
+   "key": "households",
+   "table": "B11001",
+   "line": 1,
+   "value": 103119,
+   "moe": 1075.0,
+   "status": "ok",
+   "independent_reread": [
+    103119.0,
+    1075.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "senate/028",
+   "geo_id": "610U900US42028",
+   "name": "Senate District 28",
+   "key": "median_value",
+   "table": "B25077",
+   "line": 1,
+   "value": 258100,
+   "moe": 3910.0,
+   "status": "ok",
+   "independent_reread": [
+    258100.0,
+    3910.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "municipality/4201560184",
+   "geo_id": "0600000US4201560184",
+   "name": "Pike township",
+   "key": "population",
+   "table": "B01003",
+   "line": 1,
+   "value": 695,
+   "moe": 197.0,
+   "status": "ok",
+   "independent_reread": [
+    695.0,
+    197.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "municipality/4202504048",
+   "geo_id": "0600000US4202504048",
+   "name": "Banks township",
+   "key": "vacant_units",
+   "table": "B25002",
+   "line": 3,
+   "value": 123,
+   "moe": 56.0,
+   "status": "ok",
+   "independent_reread": [
+    123.0,
+    56.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "municipality/4212720576",
+   "geo_id": "0600000US4212720576",
+   "name": "Dyberry township",
+   "key": "households",
+   "table": "B11001",
+   "line": 1,
+   "value": 543,
+   "moe": 66.0,
+   "status": "ok",
+   "independent_reread": [
+    543.0,
+    66.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "municipality/4211556008",
+   "geo_id": "0600000US4211556008",
+   "name": "Oakland borough",
+   "key": "median_age",
+   "table": "B01002",
+   "line": 1,
+   "value": 34.6,
+   "moe": 4.3,
+   "status": "ok",
+   "independent_reread": [
+    34.6,
+    4.3
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "municipality/4203329632",
+   "geo_id": "0600000US4203329632",
+   "name": "Glen Hope borough",
+   "key": "median_gross_rent",
+   "table": "B25064",
+   "line": 1,
+   "value": null,
+   "moe": null,
+   "status": "not_available",
+   "independent_reread": [
+    null,
+    null
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "municipality/4207183256",
+   "geo_id": "0600000US4207183256",
+   "name": "West Lampeter township",
+   "key": "median_age",
+   "table": "B01002",
+   "line": 1,
+   "value": 47.6,
+   "moe": 2.7,
+   "status": "ok",
+   "independent_reread": [
+    47.6,
+    2.7
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "municipality/4201107960",
+   "geo_id": "0600000US4201107960",
+   "name": "Boyertown borough",
+   "key": "vacant_units",
+   "table": "B25002",
+   "line": 3,
+   "value": 143,
+   "moe": 108.0,
+   "status": "ok",
+   "independent_reread": [
+    143.0,
+    108.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "municipality/4207727008",
+   "geo_id": "0600000US4207727008",
+   "name": "Fountain Hill borough",
+   "key": "housing_units",
+   "table": "B25001",
+   "line": 1,
+   "value": 1936,
+   "moe": 143.0,
+   "status": "ok",
+   "independent_reread": [
+    1936.0,
+    143.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "municipality/4201156672",
+   "geo_id": "0600000US4201156672",
+   "name": "Oley township",
+   "key": "median_household_income",
+   "table": "B19013",
+   "line": 1,
+   "value": 90750,
+   "moe": 13219.0,
+   "status": "ok",
+   "independent_reread": [
+    90750.0,
+    13219.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "municipality/4210783408",
+   "geo_id": "0600000US4210783408",
+   "name": "West Mahanoy township",
+   "key": "renter_occupied",
+   "table": "B25003",
+   "line": 3,
+   "value": 93,
+   "moe": 76.0,
+   "status": "ok",
+   "independent_reread": [
+    93.0,
+    76.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "municipality/4200765392",
+   "geo_id": "0600000US4200765392",
+   "name": "Rochester borough",
+   "key": "renter_occupied",
+   "table": "B25003",
+   "line": 3,
+   "value": 990,
+   "moe": 207.0,
+   "status": "ok",
+   "independent_reread": [
+    990.0,
+    207.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "municipality/4205148616",
+   "geo_id": "0600000US4205148616",
+   "name": "Menallen township",
+   "key": "median_rent_share_of_income",
+   "table": "B25071",
+   "line": 1,
+   "value": 39.8,
+   "moe": 45.9,
+   "status": "ok",
+   "independent_reread": [
+    39.8,
+    45.9
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "municipality/4204172336",
+   "geo_id": "0600000US4204172336",
+   "name": "South Middleton township",
+   "key": "household_size_owner",
+   "table": "B25010",
+   "line": 2,
+   "value": 2.5,
+   "moe": 0.16,
+   "status": "ok",
+   "independent_reread": [
+    2.5,
+    0.16
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "municipality/4202953608",
+   "geo_id": "0600000US4202953608",
+   "name": "New Garden township",
+   "key": "median_owner_costs_no_mortgage",
+   "table": "B25088",
+   "line": 3,
+   "value": 1103,
+   "moe": 98.0,
+   "status": "ok",
+   "independent_reread": [
+    1103.0,
+    98.0
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "municipality/4206780568",
+   "geo_id": "0600000US4206780568",
+   "name": "Walker township",
+   "key": "household_size_renter",
+   "table": "B25010",
+   "line": 3,
+   "value": 2.45,
+   "moe": 0.39,
+   "status": "ok",
+   "independent_reread": [
+    2.45,
+    0.39
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "county/42069",
+   "geo_id": "0500000US42069",
+   "name": "Lackawanna County",
+   "key": "history 2024 single-family",
+   "table": "BPS",
+   "line": 2024,
+   "value": 204,
+   "moe": null,
+   "status": "ok",
+   "independent_reread": [
+    204,
+    null
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  },
+  {
+   "file": "county/42115",
+   "geo_id": "0500000US42115",
+   "name": "Susquehanna County",
+   "key": "history 2024 single-family",
+   "table": "BPS",
+   "line": 2024,
+   "value": 66,
+   "moe": null,
+   "status": "ok",
+   "independent_reread": [
+    66,
+    null
+   ],
+   "match": true,
+   "paul_data_census_gov": null
+  }
+ ]
+}

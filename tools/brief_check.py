@@ -476,11 +476,207 @@ def panel_problems(root: Path) -> list[str]:
     return out
 
 
+# --------------------------------------------------------------------------- place data knowledge base (D-291)
+
+PLACES = "app/public/bundles/pa/places"
+PLACE_STATUSES = {"ok", "controlled", "open_interval", "no_margin", "not_available"}
+PLACE_VS = {"higher", "lower", "not_different", "not_available", "not_compared", "is_state"}
+_ACS_ROWS: dict = {}
+
+
+def _sha256_file(p: Path) -> str:
+    h = hashlib.sha256()
+    with p.open("rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def _acs_rows(path: Path, state: str = "42") -> dict:
+    """GEO_ID -> {column: text} for one state's rows of a Summary File table (read once per run). Written apart from
+    the generator (pipeline/kb_place_data.py), as the rest of this check is."""
+    key = str(path)
+    if key not in _ACS_ROWS:
+        rows = {}
+        with path.open(encoding="utf-8") as f:
+            cols = f.readline().rstrip("\r\n").split("|")
+            for line in f:
+                gid = line[: line.find("|")]
+                if gid[9:11] == state and gid[:9] in ("0400000US", "0500000US", "0600000US", "610U900US", "620L900US"):
+                    rows[gid] = dict(zip(cols, line.rstrip("\r\n").split("|")))
+        _ACS_ROWS[key] = rows
+    return _ACS_ROWS[key]
+
+
+def _acs_value(text: str):
+    t = text.strip()
+    try:
+        x = float(t)
+    except ValueError:
+        return None
+    return None if x <= -100000000 else x
+
+
+def acs_cell(root: Path, rel: str, geo_id: str, table: str, line: int):
+    """[estimate, margin] as Census's file gives them: an annotated estimate is None; a controlled margin
+    (-555555555) is 0; any other annotated margin is None."""
+    row = _acs_rows(root / rel).get(geo_id)
+    if row is None:
+        return [None, None]
+    e = _acs_value(row.get(f"{table.upper()}_E{line:03d}", ""))
+    mt = row.get(f"{table.upper()}_M{line:03d}", "").strip()
+    m = 0.0 if mt == "-555555555" else _acs_value(mt)
+    return [e, None if e is None else m]
+
+
+def bps_county_cell(root: Path, s: dict):
+    """Single-family units for a county and year from Census's county file (spot checks)."""
+    y, county = s["line"], s["geo_id"][-5:]
+    d = root / ("data/raw/census_bps_county_1990s" if y < 2000 else "data/raw/census_bps_county")
+    for line in (d / f"co{y}a.txt").read_text(encoding="latin-1").splitlines():
+        f = [x.strip() for x in line.split(",")]
+        if len(f) >= 17 and f[0].isdigit() and f[1].zfill(2) + f[2].zfill(3) == county:
+            return [int(f[7]), None]
+    return [None, None]
+
+
+def _round_like(kind: str, x: float):
+    return round(x, 4) if kind == "share" else int(round(x)) if kind in ("count", "dollars") else round(x, 2)
+
+
+def _derived(root: Path, src: dict, sources: dict, geo: str, f: dict):
+    """Recompute a share or ratio from its published cells (ACS Handbook formulas)."""
+    t = f["src"].split(":")[1]
+    def c(table, ln):
+        return acs_cell(root, sources[f"acs:{table}"]["file"], geo, table, ln)
+    nums = [c(t, ln) for ln in f["num"]]
+    dens = []
+    for d in f["den"]:
+        if isinstance(d, str):
+            tt, ln = d.split(":")
+            dens.append((1, c(tt, int(ln))))
+        else:
+            dens.append((1 if d > 0 else -1, c(t, abs(d))))
+    if any(x[0] is None or x[1] is None for x in nums + [y for _, y in dens]):
+        return None
+    def rss(parts):
+        nz = [m for e, m in parts if e != 0]
+        z = [m for e, m in parts if e == 0]
+        return math.sqrt(sum(m * m for m in nz) + (max(z) ** 2 if z else 0.0))
+    x, mx = sum(n[0] for n in nums), rss(nums)
+    y, my = sum(s_ * d[0] for s_, d in dens), rss([d for _, d in dens])
+    if y <= 0:
+        return None
+    r = x / y
+    rad = mx * mx - r * r * my * my
+    m = math.sqrt(rad if (rad >= 0 and f["f"] == "share") else mx * mx + r * r * my * my) / y
+    return [_round_like(f["kind"], r), round(m, 4 if f["kind"] == "share" else 2)]
+
+
+def place_problems(root: Path) -> tuple[list[str], int]:
+    """The place data knowledge base (pipeline/kb_place_data.py, D-291): every value is checked against Census's own
+    files wherever they are present with the recorded SHA-256 (ACS cells and the shares and means derived from them;
+    BPS county and state history against the county files); everywhere, every value has a known source and status,
+    "not available" carries a reason and no number, and each comparison with the state follows from the values and
+    margins shown. Returns (problems, numbers checked)."""
+    idx_path = root / PLACES / "index.json"
+    if not idx_path.is_file():
+        return [], 0
+    idx = json.loads(idx_path.read_text())
+    sources = idx["sources"]
+    present = {}
+    for k, s in sources.items():
+        if "file" in s:
+            p = root / s["file"]
+            present[k] = p.is_file() and _sha256_file(p) == s["sha256"]
+    probs: list[str] = []
+    n = 0
+    county_files = {}
+    specs = idx["facts"]
+    state_path = root / PLACES / f"state/{idx['state']}.json"
+    state_vals = ({f["fact"]: f for sec in json.loads(state_path.read_text())["sections"].values() for f in sec}
+                  if state_path.is_file() else {})
+    for k in idx["files"]:
+        path = root / PLACES / f"{k}.json"
+        if not path.is_file():
+            probs.append(f"{PLACES}/{k}.json listed in the index but missing")
+            continue
+        doc = json.loads(path.read_text())
+        geo = doc["geo"]["id"]
+        for sec in doc["sections"].values():
+            for raw in sec:
+                if raw.get("fact") not in specs:
+                    probs.append(f"{PLACES}/{k}.json: fact {raw.get('fact')!r} not described in the index")
+                    continue
+                st = state_vals.get(raw["fact"], {})
+                f = {**specs[raw["fact"]], "status": "ok", "vs": "not_compared", **raw, "key": raw["fact"],
+                     "st": st.get("v"), "st_moe": st.get("moe")}
+                where = f"{PLACES}/{k}.json {f['key']}"
+                if f["status"] not in PLACE_STATUSES:
+                    probs.append(f"{where}: unknown status {f['status']!r}")
+                if f["status"] == "not_available":
+                    if f.get("v") is not None or not f.get("reason"):
+                        probs.append(f"{where}: not available needs a reason and no value")
+                    continue
+                if f.get("v") is None:
+                    probs.append(f"{where}: status {f['status']} without a value")
+                    continue
+                srcs = f["src"].split(",")
+                if any(s_ not in sources for s_ in srcs):
+                    probs.append(f"{where}: unknown source {f['src']!r}")
+                if "vs" in f and f["vs"] not in PLACE_VS:
+                    probs.append(f"{where}: unknown comparison {f['vs']!r}")
+                if f.get("vs") in ("higher", "lower", "not_different") and f.get("moe") is not None and f.get("st_moe") is not None:
+                    se = math.hypot(f["moe"], f["st_moe"]) / 1.645
+                    d = f["v"] - f["st"]
+                    want = ("higher" if d > 1.645 * se else "lower" if d < -1.645 * se else "not_different") if se else (
+                        "higher" if d > 0 else "lower" if d < 0 else "not_different")
+                    if want != f["vs"]:
+                        probs.append(f"{where}: comparison {f['vs']} does not follow from the values ({want})")
+                if f["src"].startswith("acs:") and present.get(f["src"]):
+                    t = f["src"].split(":")[1]
+                    got = (acs_cell(root, sources[f["src"]]["file"], geo, t, f["num"][0]) if f["f"] == "cell"
+                           else _derived(root, sources[f["src"]], sources, geo, f))
+                    if got is not None and f["f"] == "cell":
+                        got = [_round_like(f["kind"], got[0]) if f["kind"] in ("count", "dollars") else got[0],
+                               None if got[1] is None else round(got[1], 2)]
+                    if got is None or got[0] != f["v"] or (got[1] is not None and got[1] != f.get("moe")):
+                        probs.append(f"{where}: {f['v']} (margin {f.get('moe')}) differs from Census's file ({got})")
+                    n += 1
+        h = doc.get("history", {})
+        if doc["geo"]["kind"] in ("county", "state") and h.get("status") == "ok":
+            county_files[doc["geo"]["code"]] = h
+    if all(present.get(k) is not False for k in ("bps",)) and county_files:
+        bps = sources.get("bps", {}).get("files", {})
+        ok_files = all((root / v["county"]).is_file() and _sha256_file(root / v["county"]) == v["county_sha256"] for v in bps.values())
+        if ok_files:
+            tot = {}
+            for y, v in bps.items():
+                for line in (root / v["county"]).read_text(encoding="latin-1").splitlines():
+                    f = [x.strip() for x in line.split(",")]
+                    if len(f) >= 17 and f[0].isdigit() and f[1].zfill(2) == "42":
+                        u = [int(f[i]) for i in (7, 10, 13, 16)]
+                        tot[("42" + f[2].zfill(3), y)] = [u[0], u[1] + u[2], u[3]]
+            years = [str(y) for y in idx["years"]]
+            for code, h in county_files.items():
+                for i, y in enumerate(years):
+                    want = (tot.get((code, y)) if len(code) == 5 else
+                            [sum(v[j] for (c, yy), v in tot.items() if yy == y) for j in range(3)])
+                    have = [h[t][i] for t in ("1", "2-4", "5+")]
+                    if want != have:
+                        probs.append(f"{PLACES} {code} history {y}: {have} differs from the BPS county files ({want})")
+                    n += 3
+    return probs, n
+
+
 def check_tree(root: Path) -> tuple[list[str], dict]:
     gen = root / GENERATED
     problems: list[str] = []
     stats = {"files": 0, "numbers": 0, "pdfs": 0}
     cache: dict = {}
+    pp, pn = place_problems(root)
+    problems += pp
+    stats["numbers"] += pn
     for rel in CHECKED_DOCS + ANCHORED_DOCS + RECORD_DOCS:
         path = root / rel
         if not path.is_file():  # a test tree without the deliverables; the repository's own are checked by tests

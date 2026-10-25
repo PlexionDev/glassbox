@@ -1,0 +1,1184 @@
+{
+ "identities": {
+  "b25003 owner + renter = total": {
+   "geographies": 2894,
+   "failures": 0,
+   "examples": []
+  },
+  "b25002 occupied = b25003 total": {
+   "geographies": 2894,
+   "failures": 0,
+   "examples": []
+  },
+  "b25002 occupied + vacant = total": {
+   "geographies": 2894,
+   "failures": 0,
+   "examples": []
+  },
+  "b25001 total = b25002 total": {
+   "geographies": 2894,
+   "failures": 0,
+   "examples": []
+  },
+  "b01001 total = b01003 total": {
+   "geographies": 2894,
+   "failures": 0,
+   "examples": []
+  },
+  "b01001 male + female = total": {
+   "geographies": 2894,
+   "failures": 0,
+   "examples": []
+  },
+  "b19001 brackets = total": {
+   "geographies": 2894,
+   "failures": 0,
+   "examples": []
+  },
+  "b19001 total = b11001 households": {
+   "geographies": 2894,
+   "failures": 0,
+   "examples": []
+  },
+  "b25024 types = total": {
+   "geographies": 2894,
+   "failures": 0,
+   "examples": []
+  },
+  "b25034 periods = total": {
+   "geographies": 2894,
+   "failures": 0,
+   "examples": []
+  }
+ },
+ "additivity": {
+  "population: county sum to the state": {
+   "parts": 67,
+   "sum": 13018639,
+   "state": 13018639,
+   "difference": 0,
+   "combined_moe": 0.0,
+   "result": "exact"
+  },
+  "population: house sum to the state": {
+   "parts": 203,
+   "sum": 13018639,
+   "state": 13018639,
+   "difference": 0,
+   "combined_moe": 19786.4,
+   "result": "exact"
+  },
+  "population: senate sum to the state": {
+   "parts": 50,
+   "sum": 13018639,
+   "state": 13018639,
+   "difference": 0,
+   "combined_moe": 15268.2,
+   "result": "exact"
+  },
+  "population: municipalities sum to their county": {
+   "groups": 67,
+   "exact": 67,
+   "within_combined_margin": 0,
+   "outside": []
+  },
+  "households: county sum to the state": {
+   "parts": 67,
+   "sum": 5274853,
+   "state": 5274853,
+   "difference": 0,
+   "combined_moe": 10425.2,
+   "result": "exact"
+  },
+  "households: house sum to the state": {
+   "parts": 203,
+   "sum": 5274853,
+   "state": 5274853,
+   "difference": 0,
+   "combined_moe": 13467.5,
+   "result": "exact"
+  },
+  "households: senate sum to the state": {
+   "parts": 50,
+   "sum": 5274853,
+   "state": 5274853,
+   "difference": 0,
+   "combined_moe": 12473.3,
+   "result": "exact"
+  },
+  "households: municipalities sum to their county": {
+   "groups": 67,
+   "exact": 67,
+   "within_combined_margin": 0,
+   "outside": []
+  },
+  "housing_units: county sum to the state": {
+   "parts": 67,
+   "sum": 5806452,
+   "state": 5806452,
+   "difference": 0,
+   "combined_moe": 1187.9,
+   "result": "exact"
+  },
+  "housing_units: house sum to the state": {
+   "parts": 203,
+   "sum": 5806452,
+   "state": 5806452,
+   "difference": 0,
+   "combined_moe": 10031.7,
+   "result": "exact"
+  },
+  "housing_units: senate sum to the state": {
+   "parts": 50,
+   "sum": 5806452,
+   "state": 5806452,
+   "difference": 0,
+   "combined_moe": 7850.4,
+   "result": "exact"
+  },
+  "housing_units: municipalities sum to their county": {
+   "groups": 67,
+   "exact": 67,
+   "within_combined_margin": 0,
+   "outside": []
+  },
+  "occupied_units: county sum to the state": {
+   "parts": 67,
+   "sum": 5274853,
+   "state": 5274853,
+   "difference": 0,
+   "combined_moe": 10425.2,
+   "result": "exact"
+  },
+  "occupied_units: house sum to the state": {
+   "parts": 203,
+   "sum": 5274853,
+   "state": 5274853,
+   "difference": 0,
+   "combined_moe": 13467.5,
+   "result": "exact"
+  },
+  "occupied_units: senate sum to the state": {
+   "parts": 50,
+   "sum": 5274853,
+   "state": 5274853,
+   "difference": 0,
+   "combined_moe": 12473.3,
+   "result": "exact"
+  },
+  "occupied_units: municipalities sum to their county": {
+   "groups": 67,
+   "exact": 67,
+   "within_combined_margin": 0,
+   "outside": []
+  },
+  "owner_occupied: county sum to the state": {
+   "parts": 67,
+   "sum": 3656971,
+   "state": 3656971,
+   "difference": 0,
+   "combined_moe": 17453.8,
+   "result": "exact"
+  },
+  "owner_occupied: house sum to the state": {
+   "parts": 203,
+   "sum": 3656971,
+   "state": 3656971,
+   "difference": 0,
+   "combined_moe": 18047.9,
+   "result": "exact"
+  },
+  "owner_occupied: senate sum to the state": {
+   "parts": 50,
+   "sum": 3656971,
+   "state": 3656971,
+   "difference": 0,
+   "combined_moe": 17738.1,
+   "result": "exact"
+  },
+  "owner_occupied: municipalities sum to their county": {
+   "groups": 67,
+   "exact": 67,
+   "within_combined_margin": 0,
+   "outside": []
+  },
+  "renter_occupied: county sum to the state": {
+   "parts": 67,
+   "sum": 1617882,
+   "state": 1617882,
+   "difference": 0,
+   "combined_moe": 13237.9,
+   "result": "exact"
+  },
+  "renter_occupied: house sum to the state": {
+   "parts": 203,
+   "sum": 1617882,
+   "state": 1617882,
+   "difference": 0,
+   "combined_moe": 13792.9,
+   "result": "exact"
+  },
+  "renter_occupied: senate sum to the state": {
+   "parts": 50,
+   "sum": 1617882,
+   "state": 1617882,
+   "difference": 0,
+   "combined_moe": 13618.4,
+   "result": "exact"
+  },
+  "renter_occupied: municipalities sum to their county": {
+   "groups": 67,
+   "exact": 67,
+   "within_combined_margin": 0,
+   "outside": []
+  },
+  "vacant_units: county sum to the state": {
+   "parts": 67,
+   "sum": 531599,
+   "state": 531599,
+   "difference": 0,
+   "combined_moe": 10517.2,
+   "result": "exact"
+  },
+  "vacant_units: house sum to the state": {
+   "parts": 203,
+   "sum": 531599,
+   "state": 531599,
+   "difference": 0,
+   "combined_moe": 10500.0,
+   "result": "exact"
+  },
+  "vacant_units: senate sum to the state": {
+   "parts": 50,
+   "sum": 531599,
+   "state": 531599,
+   "difference": 0,
+   "combined_moe": 10517.9,
+   "result": "exact"
+  },
+  "vacant_units: municipalities sum to their county": {
+   "groups": 67,
+   "exact": 67,
+   "within_combined_margin": 0,
+   "outside": []
+  },
+  "population_2020: county sum to the state": {
+   "parts": 67,
+   "sum": 13002700,
+   "state": 13002700,
+   "difference": 0,
+   "combined_moe": 0.0,
+   "result": "exact"
+  },
+  "population_2020: house sum to the state": {
+   "parts": 203,
+   "sum": 13002700,
+   "state": 13002700,
+   "difference": 0,
+   "combined_moe": 0.0,
+   "result": "exact"
+  },
+  "population_2020: senate sum to the state": {
+   "parts": 50,
+   "sum": 13002700,
+   "state": 13002700,
+   "difference": 0,
+   "combined_moe": 0.0,
+   "result": "exact"
+  },
+  "population_2020: municipalities sum to their county": {
+   "groups": 67,
+   "exact": 67,
+   "within_combined_margin": 0,
+   "outside": []
+  },
+  "housing_units_2020: county sum to the state": {
+   "parts": 67,
+   "sum": 5742828,
+   "state": 5742828,
+   "difference": 0,
+   "combined_moe": 0.0,
+   "result": "exact"
+  },
+  "housing_units_2020: house sum to the state": {
+   "parts": 203,
+   "sum": 5742828,
+   "state": 5742828,
+   "difference": 0,
+   "combined_moe": 0.0,
+   "result": "exact"
+  },
+  "housing_units_2020: senate sum to the state": {
+   "parts": 50,
+   "sum": 5742828,
+   "state": 5742828,
+   "difference": 0,
+   "combined_moe": 0.0,
+   "result": "exact"
+  },
+  "housing_units_2020: municipalities sum to their county": {
+   "groups": 67,
+   "exact": 67,
+   "within_combined_margin": 0,
+   "outside": []
+  },
+  "occupied_units_2020: county sum to the state": {
+   "parts": 67,
+   "sum": 5210598,
+   "state": 5210598,
+   "difference": 0,
+   "combined_moe": 0.0,
+   "result": "exact"
+  },
+  "occupied_units_2020: house sum to the state": {
+   "parts": 203,
+   "sum": 5210598,
+   "state": 5210598,
+   "difference": 0,
+   "combined_moe": 0.0,
+   "result": "exact"
+  },
+  "occupied_units_2020: senate sum to the state": {
+   "parts": 50,
+   "sum": 5210598,
+   "state": 5210598,
+   "difference": 0,
+   "combined_moe": 0.0,
+   "result": "exact"
+  },
+  "occupied_units_2020: municipalities sum to their county": {
+   "groups": 67,
+   "exact": 67,
+   "within_combined_margin": 0,
+   "outside": []
+  },
+  "population_2010: county sum to the state": {
+   "parts": 67,
+   "sum": 12702379,
+   "state": 12702379,
+   "difference": 0,
+   "combined_moe": 0.0,
+   "result": "exact"
+  },
+  "population_2010: municipalities sum to their county": {
+   "groups": 67,
+   "exact": 63,
+   "within_combined_margin": 0,
+   "outside": [
+    {
+     "parent": "42011",
+     "sum": 411100,
+     "parent_value": 411442,
+     "combined_moe": 0.0
+    },
+    {
+     "parent": "42033",
+     "sum": 81566,
+     "parent_value": 81642,
+     "combined_moe": 0.0
+    }
+   ]
+  },
+  "housing_units_2010: county sum to the state": {
+   "parts": 67,
+   "sum": 5567315,
+   "state": 5567315,
+   "difference": 0,
+   "combined_moe": 0.0,
+   "result": "exact"
+  },
+  "housing_units_2010: municipalities sum to their county": {
+   "groups": 67,
+   "exact": 63,
+   "within_combined_margin": 0,
+   "outside": [
+    {
+     "parent": "42011",
+     "sum": 164678,
+     "parent_value": 164827,
+     "combined_moe": 0.0
+    },
+    {
+     "parent": "42033",
+     "sum": 38599,
+     "parent_value": 38644,
+     "combined_moe": 0.0
+    }
+   ]
+  },
+  "population_estimate_2025: county sum to the state": {
+   "parts": 67,
+   "sum": 13059432,
+   "state": 13059432,
+   "difference": 0,
+   "combined_moe": 0.0,
+   "result": "exact"
+  },
+  "population_estimate_2025: municipalities sum to their county": {
+   "groups": 67,
+   "exact": 65,
+   "within_combined_margin": 0,
+   "outside": []
+  }
+ },
+ "margins": {
+  "acs_facts": 124442,
+  "county_caution": 116,
+  "county_low": 28,
+  "county_reliable": 2737,
+  "house_caution": 574,
+  "house_low": 181,
+  "house_not_rated": 5,
+  "house_reliable": 7969,
+  "municipality_caution": 28928,
+  "municipality_low": 24706,
+  "municipality_not_rated": 7462,
+  "municipality_reliable": 49543,
+  "senate_caution": 23,
+  "senate_low": 8,
+  "senate_reliable": 2119,
+  "state_reliable": 43,
+  "status_controlled": 76,
+  "status_not_available": 1074,
+  "status_ok": 123150,
+  "status_open_interval": 142
+ },
+ "history": {
+  "house sum against state (county files)": {
+   "by_year": {
+    "1990": {
+     "sum": 10361,
+     "state": 37244,
+     "gap": -26883
+    },
+    "1991": {
+     "sum": 8650,
+     "state": 35986,
+     "gap": -27336
+    },
+    "1992": {
+     "sum": 38915,
+     "state": 39889,
+     "gap": -974
+    },
+    "1993": {
+     "sum": 40816,
+     "state": 41741,
+     "gap": -925
+    },
+    "1994": {
+     "sum": 39122,
+     "state": 40210,
+     "gap": -1088
+    },
+    "1995": {
+     "sum": 35572,
+     "state": 36250,
+     "gap": -678
+    },
+    "1996": {
+     "sum": 37033,
+     "state": 37895,
+     "gap": -862
+    },
+    "1997": {
+     "sum": 39021,
+     "state": 39881,
+     "gap": -860
+    },
+    "1998": {
+     "sum": 40591,
+     "state": 41616,
+     "gap": -1025
+    },
+    "1999": {
+     "sum": 41750,
+     "state": 42662,
+     "gap": -912
+    },
+    "2000": {
+     "sum": 40146,
+     "state": 41076,
+     "gap": -930
+    },
+    "2001": {
+     "sum": 40489,
+     "state": 41403,
+     "gap": -914
+    },
+    "2002": {
+     "sum": 43864,
+     "state": 45119,
+     "gap": -1255
+    },
+    "2003": {
+     "sum": 46191,
+     "state": 47341,
+     "gap": -1150
+    },
+    "2004": {
+     "sum": 49533,
+     "state": 49665,
+     "gap": -132
+    },
+    "2005": {
+     "sum": 44543,
+     "state": 44525,
+     "gap": 18
+    },
+    "2006": {
+     "sum": 39116,
+     "state": 39128,
+     "gap": -12
+    },
+    "2007": {
+     "sum": 33672,
+     "state": 33665,
+     "gap": 7
+    },
+    "2008": {
+     "sum": 24579,
+     "state": 24577,
+     "gap": 2
+    },
+    "2009": {
+     "sum": 18264,
+     "state": 18275,
+     "gap": -11
+    },
+    "2010": {
+     "sum": 19753,
+     "state": 19740,
+     "gap": 13
+    },
+    "2011": {
+     "sum": 14991,
+     "state": 14967,
+     "gap": 24
+    },
+    "2012": {
+     "sum": 18811,
+     "state": 18796,
+     "gap": 15
+    },
+    "2013": {
+     "sum": 21697,
+     "state": 21650,
+     "gap": 47
+    },
+    "2014": {
+     "sum": 25110,
+     "state": 25059,
+     "gap": 51
+    },
+    "2015": {
+     "sum": 22855,
+     "state": 22854,
+     "gap": 1
+    },
+    "2016": {
+     "sum": 23299,
+     "state": 23303,
+     "gap": -4
+    },
+    "2017": {
+     "sum": 22592,
+     "state": 22584,
+     "gap": 8
+    },
+    "2018": {
+     "sum": 23321,
+     "state": 23325,
+     "gap": -4
+    },
+    "2019": {
+     "sum": 23535,
+     "state": 23539,
+     "gap": -4
+    },
+    "2020": {
+     "sum": 25709,
+     "state": 25706,
+     "gap": 3
+    },
+    "2021": {
+     "sum": 47896,
+     "state": 47894,
+     "gap": 2
+    },
+    "2022": {
+     "sum": 28146,
+     "state": 28149,
+     "gap": -3
+    },
+    "2023": {
+     "sum": 25318,
+     "state": 25320,
+     "gap": -2
+    },
+    "2024": {
+     "sum": 24811,
+     "state": 24810,
+     "gap": 1
+    },
+    "2025": {
+     "sum": 25709,
+     "state": 25709,
+     "gap": 0
+    }
+   }
+  },
+  "senate sum against state (county files)": {
+   "by_year": {
+    "1990": {
+     "sum": 10388,
+     "state": 37244,
+     "gap": -26856
+    },
+    "1991": {
+     "sum": 8670,
+     "state": 35986,
+     "gap": -27316
+    },
+    "1992": {
+     "sum": 38913,
+     "state": 39889,
+     "gap": -976
+    },
+    "1993": {
+     "sum": 40812,
+     "state": 41741,
+     "gap": -929
+    },
+    "1994": {
+     "sum": 39112,
+     "state": 40210,
+     "gap": -1098
+    },
+    "1995": {
+     "sum": 35579,
+     "state": 36250,
+     "gap": -671
+    },
+    "1996": {
+     "sum": 37040,
+     "state": 37895,
+     "gap": -855
+    },
+    "1997": {
+     "sum": 39015,
+     "state": 39881,
+     "gap": -866
+    },
+    "1998": {
+     "sum": 40575,
+     "state": 41616,
+     "gap": -1041
+    },
+    "1999": {
+     "sum": 41742,
+     "state": 42662,
+     "gap": -920
+    },
+    "2000": {
+     "sum": 40142,
+     "state": 41076,
+     "gap": -934
+    },
+    "2001": {
+     "sum": 40494,
+     "state": 41403,
+     "gap": -909
+    },
+    "2002": {
+     "sum": 43875,
+     "state": 45119,
+     "gap": -1244
+    },
+    "2003": {
+     "sum": 46198,
+     "state": 47341,
+     "gap": -1143
+    },
+    "2004": {
+     "sum": 49536,
+     "state": 49665,
+     "gap": -129
+    },
+    "2005": {
+     "sum": 44524,
+     "state": 44525,
+     "gap": -1
+    },
+    "2006": {
+     "sum": 39134,
+     "state": 39128,
+     "gap": 6
+    },
+    "2007": {
+     "sum": 33665,
+     "state": 33665,
+     "gap": 0
+    },
+    "2008": {
+     "sum": 24577,
+     "state": 24577,
+     "gap": 0
+    },
+    "2009": {
+     "sum": 18277,
+     "state": 18275,
+     "gap": 2
+    },
+    "2010": {
+     "sum": 19743,
+     "state": 19740,
+     "gap": 3
+    },
+    "2011": {
+     "sum": 14985,
+     "state": 14967,
+     "gap": 18
+    },
+    "2012": {
+     "sum": 18816,
+     "state": 18796,
+     "gap": 20
+    },
+    "2013": {
+     "sum": 21707,
+     "state": 21650,
+     "gap": 57
+    },
+    "2014": {
+     "sum": 25115,
+     "state": 25059,
+     "gap": 56
+    },
+    "2015": {
+     "sum": 22858,
+     "state": 22854,
+     "gap": 4
+    },
+    "2016": {
+     "sum": 23302,
+     "state": 23303,
+     "gap": -1
+    },
+    "2017": {
+     "sum": 22575,
+     "state": 22584,
+     "gap": -9
+    },
+    "2018": {
+     "sum": 23324,
+     "state": 23325,
+     "gap": -1
+    },
+    "2019": {
+     "sum": 23537,
+     "state": 23539,
+     "gap": -2
+    },
+    "2020": {
+     "sum": 25712,
+     "state": 25706,
+     "gap": 6
+    },
+    "2021": {
+     "sum": 47897,
+     "state": 47894,
+     "gap": 3
+    },
+    "2022": {
+     "sum": 28142,
+     "state": 28149,
+     "gap": -7
+    },
+    "2023": {
+     "sum": 25319,
+     "state": 25320,
+     "gap": -1
+    },
+    "2024": {
+     "sum": 24809,
+     "state": 24810,
+     "gap": -1
+    },
+    "2025": {
+     "sum": 25700,
+     "state": 25709,
+     "gap": -9
+    }
+   }
+  },
+  "municipality sum against state (county files)": {
+   "by_year": {
+    "1990": {
+     "sum": 10072,
+     "state": 37244,
+     "gap": -27172
+    },
+    "1991": {
+     "sum": 8484,
+     "state": 35986,
+     "gap": -27502
+    },
+    "1992": {
+     "sum": 37349,
+     "state": 39889,
+     "gap": -2540
+    },
+    "1993": {
+     "sum": 39127,
+     "state": 41741,
+     "gap": -2614
+    },
+    "1994": {
+     "sum": 37217,
+     "state": 40210,
+     "gap": -2993
+    },
+    "1995": {
+     "sum": 33717,
+     "state": 36250,
+     "gap": -2533
+    },
+    "1996": {
+     "sum": 35236,
+     "state": 37895,
+     "gap": -2659
+    },
+    "1997": {
+     "sum": 37255,
+     "state": 39881,
+     "gap": -2626
+    },
+    "1998": {
+     "sum": 38767,
+     "state": 41616,
+     "gap": -2849
+    },
+    "1999": {
+     "sum": 39741,
+     "state": 42662,
+     "gap": -2921
+    },
+    "2000": {
+     "sum": 38176,
+     "state": 41076,
+     "gap": -2900
+    },
+    "2001": {
+     "sum": 38637,
+     "state": 41403,
+     "gap": -2766
+    },
+    "2002": {
+     "sum": 41881,
+     "state": 45119,
+     "gap": -3238
+    },
+    "2003": {
+     "sum": 44340,
+     "state": 47341,
+     "gap": -3001
+    },
+    "2004": {
+     "sum": 47360,
+     "state": 49665,
+     "gap": -2305
+    },
+    "2005": {
+     "sum": 42726,
+     "state": 44525,
+     "gap": -1799
+    },
+    "2006": {
+     "sum": 37417,
+     "state": 39128,
+     "gap": -1711
+    },
+    "2007": {
+     "sum": 32250,
+     "state": 33665,
+     "gap": -1415
+    },
+    "2008": {
+     "sum": 23240,
+     "state": 24577,
+     "gap": -1337
+    },
+    "2009": {
+     "sum": 17288,
+     "state": 18275,
+     "gap": -987
+    },
+    "2010": {
+     "sum": 18684,
+     "state": 19740,
+     "gap": -1056
+    },
+    "2011": {
+     "sum": 14364,
+     "state": 14967,
+     "gap": -603
+    },
+    "2012": {
+     "sum": 18154,
+     "state": 18796,
+     "gap": -642
+    },
+    "2013": {
+     "sum": 20900,
+     "state": 21650,
+     "gap": -750
+    },
+    "2014": {
+     "sum": 24279,
+     "state": 25059,
+     "gap": -780
+    },
+    "2015": {
+     "sum": 22114,
+     "state": 22854,
+     "gap": -740
+    },
+    "2016": {
+     "sum": 22364,
+     "state": 23303,
+     "gap": -939
+    },
+    "2017": {
+     "sum": 21773,
+     "state": 22584,
+     "gap": -811
+    },
+    "2018": {
+     "sum": 22502,
+     "state": 23325,
+     "gap": -823
+    },
+    "2019": {
+     "sum": 22766,
+     "state": 23539,
+     "gap": -773
+    },
+    "2020": {
+     "sum": 24861,
+     "state": 25706,
+     "gap": -845
+    },
+    "2021": {
+     "sum": 46774,
+     "state": 47894,
+     "gap": -1120
+    },
+    "2022": {
+     "sum": 27085,
+     "state": 28149,
+     "gap": -1064
+    },
+    "2023": {
+     "sum": 24428,
+     "state": 25320,
+     "gap": -892
+    },
+    "2024": {
+     "sum": 23655,
+     "state": 24810,
+     "gap": -1155
+    },
+    "2025": {
+     "sum": 24635,
+     "state": 25709,
+     "gap": -1074
+    }
+   }
+  },
+  "county sum against state (county files)": {
+   "by_year": {
+    "1990": {
+     "sum": 37244,
+     "state": 37244,
+     "gap": 0
+    },
+    "1991": {
+     "sum": 35986,
+     "state": 35986,
+     "gap": 0
+    },
+    "1992": {
+     "sum": 39889,
+     "state": 39889,
+     "gap": 0
+    },
+    "1993": {
+     "sum": 41741,
+     "state": 41741,
+     "gap": 0
+    },
+    "1994": {
+     "sum": 40210,
+     "state": 40210,
+     "gap": 0
+    },
+    "1995": {
+     "sum": 36250,
+     "state": 36250,
+     "gap": 0
+    },
+    "1996": {
+     "sum": 37895,
+     "state": 37895,
+     "gap": 0
+    },
+    "1997": {
+     "sum": 39881,
+     "state": 39881,
+     "gap": 0
+    },
+    "1998": {
+     "sum": 41616,
+     "state": 41616,
+     "gap": 0
+    },
+    "1999": {
+     "sum": 42662,
+     "state": 42662,
+     "gap": 0
+    },
+    "2000": {
+     "sum": 41076,
+     "state": 41076,
+     "gap": 0
+    },
+    "2001": {
+     "sum": 41403,
+     "state": 41403,
+     "gap": 0
+    },
+    "2002": {
+     "sum": 45119,
+     "state": 45119,
+     "gap": 0
+    },
+    "2003": {
+     "sum": 47341,
+     "state": 47341,
+     "gap": 0
+    },
+    "2004": {
+     "sum": 49665,
+     "state": 49665,
+     "gap": 0
+    },
+    "2005": {
+     "sum": 44525,
+     "state": 44525,
+     "gap": 0
+    },
+    "2006": {
+     "sum": 39128,
+     "state": 39128,
+     "gap": 0
+    },
+    "2007": {
+     "sum": 33665,
+     "state": 33665,
+     "gap": 0
+    },
+    "2008": {
+     "sum": 24577,
+     "state": 24577,
+     "gap": 0
+    },
+    "2009": {
+     "sum": 18275,
+     "state": 18275,
+     "gap": 0
+    },
+    "2010": {
+     "sum": 19740,
+     "state": 19740,
+     "gap": 0
+    },
+    "2011": {
+     "sum": 14967,
+     "state": 14967,
+     "gap": 0
+    },
+    "2012": {
+     "sum": 18796,
+     "state": 18796,
+     "gap": 0
+    },
+    "2013": {
+     "sum": 21650,
+     "state": 21650,
+     "gap": 0
+    },
+    "2014": {
+     "sum": 25059,
+     "state": 25059,
+     "gap": 0
+    },
+    "2015": {
+     "sum": 22854,
+     "state": 22854,
+     "gap": 0
+    },
+    "2016": {
+     "sum": 23303,
+     "state": 23303,
+     "gap": 0
+    },
+    "2017": {
+     "sum": 22584,
+     "state": 22584,
+     "gap": 0
+    },
+    "2018": {
+     "sum": 23325,
+     "state": 23325,
+     "gap": 0
+    },
+    "2019": {
+     "sum": 23539,
+     "state": 23539,
+     "gap": 0
+    },
+    "2020": {
+     "sum": 25706,
+     "state": 25706,
+     "gap": 0
+    },
+    "2021": {
+     "sum": 47894,
+     "state": 47894,
+     "gap": 0
+    },
+    "2022": {
+     "sum": 28149,
+     "state": 28149,
+     "gap": 0
+    },
+    "2023": {
+     "sum": 25320,
+     "state": 25320,
+     "gap": 0
+    },
+    "2024": {
+     "sum": 24810,
+     "state": 24810,
+     "gap": 0
+    },
+    "2025": {
+     "sum": 25709,
+     "state": 25709,
+     "gap": 0
+    }
+   }
+  }
+ }
+}

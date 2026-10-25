@@ -118,7 +118,7 @@ banned_copy_patterns:
   - '\bsmart\w*'
 # Where user-facing copy lives: docs, assumptions (shown in the app), the data
 # catalog, CLI output, model module headers (shown in "Show the math"), the app.
-copy_scan_globs: ["*.md", "docs/**/*.md", "docs/generated/**/*.html", "data-catalog/**/*.md", "data-catalog/*.json", "assumptions/*.yaml", "cli/**/*.ts", "model/**/*.ts", "app/**/*", "packages/**/*.md", "packages/**/*.ts", "packages/**/*.json"]  # packages/: the law package (D-186)
+copy_scan_globs: ["*.md", "docs/**/*.md", "docs/generated/**/*.html", "data-catalog/**/*.md", "data-catalog/*.json", "assumptions/*.yaml", "cli/**/*.ts", "model/**/*.ts", "app/**/*", "packages/**/*.md", "packages/**/*.ts", "packages/**/*.json", "knowledge/**/*.md", "knowledge/**/*.json"]  # packages/: the law package (D-186); knowledge/: generator knowledge bases, strict copy (D-291)
 # Files that state the rule, and organizer template text we keep verbatim.
 copy_exempt: ["CLAUDE.md", "RULES-GATE.md", "SUBMISSION_CHECKLIST.md", "SECURITY.md", "docs/CHALLENGE_SPEC.md", "docs/REPO_SETUP_GUIDE.md", "docs/PRESENTATION_GUIDE.md", "data/DATA_SOURCES.md", "data/README.md", "tools/rules/config.yaml", "app/package-lock.json"]
 # Exact third-party names we must quote as published (dataset titles, agency names).
