@@ -1,0 +1,1181 @@
+{
+ "note": "Sources for the economics style guide (GENERATORS-SPEC Part 1, Agent B; Paul's rulings D-291). Ids L01 to L30 follow the approved plan; L29 was dropped. Only sources read in full or by abstract carry traces; metadata-only sources are verified to exist and kept as reserves. No source text is stored in the repo; private reading copies sit outside it. Zero quotes.",
+ "compiled": "2026-10-25",
+ "access_sources": [
+  {
+   "id": "crossref_rest",
+   "publisher": "Crossref (DOI registration agency), REST API",
+   "hosts": [
+    "api.crossref.org"
+   ],
+   "terms_hosts": [
+    "www.crossref.org"
+   ],
+   "access": "automated",
+   "robots_url": "https://api.crossref.org/robots.txt",
+   "robots_result": "404, no rules; no AI-agent block (checked 2026-10-25)",
+   "terms_url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+   "terms_anchor": "No sign-up is required to use the REST API",
+   "terms_end": "Quick start",
+   "terms_page_sha256": "35d5a857f05704a6bcb3027bc4f605775a8830e14642ede118ea29cc79abc4fc",
+   "terms_checked": "2026-10-25",
+   "terms_summary": "Crossref states that almost none of its metadata is subject to copyright and may be used for any purpose; abstracts may be the publisher's or author's copyright (read only, never copied). doi.org itself was not used: its robots rules redirect to another host, so the guard treats them as unreadable.",
+   "quote_allowed": false
+  }
+ ],
+ "sources": [
+  {
+   "id": "L01",
+   "bib_id": "gmp2023_auckland",
+   "in_repo": "validation/evidence/k10_tod_upzoning.json",
+   "short": "Greenaway-McGrevy and Phillips 2023",
+   "authors": "Greenaway-McGrevy, R.; Phillips, P.C.B.",
+   "year": 2023,
+   "title": "The impact of upzoning on housing construction in Auckland",
+   "venue": "Journal of Urban Economics 136:103555",
+   "working_paper": "Univ. of Auckland EPC WP 006",
+   "doi": "10.1016/j.jue.2023.103555",
+   "access": "open_wp",
+   "read": {
+    "basis": "full_text",
+    "version_read": "Economic Policy Centre WP 006 (May 2023), the accepted version",
+    "cache_files": [
+     "fulltext/L01.txt"
+    ],
+    "terms_basis": "University of Auckland copyright page read 2026-10-25: material may be used for non-commercial private research and study",
+    "free_version": "EPC WP 006"
+   },
+   "school": "supply_constraint",
+   "estimate_type": "reduced_form",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)impact of upzoning on housing construction in Auckland",
+     "Greenaway-McGrevy",
+     "(?i)Journal of Urban Economics"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1016/j.jue.2023.103555",
+    "date": "2026-10-25",
+    "page_sha256": "04a826b18c5262401e3060f3e4ed6da5733c8f4c2bd1cfe1b42272e4f325ef65",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L02",
+   "bib_id": "gm2023_auckland_update",
+   "in_repo": "validation/evidence/k10_tod_upzoning.json",
+   "short": "Greenaway-McGrevy 2023",
+   "authors": "Greenaway-McGrevy, R.",
+   "year": 2023,
+   "title": "The impact of upzoning on housing construction in Auckland: extensions",
+   "venue": "Economic Policy Centre Working Paper 015, University of Auckland",
+   "working_paper": null,
+   "doi": null,
+   "access": "open",
+   "read": {
+    "basis": "full_text",
+    "version_read": "EPC WP 015",
+    "cache_files": [
+     "fulltext/L02.txt"
+    ],
+    "terms_basis": "University of Auckland copyright page read 2026-10-25: material may be used for non-commercial private research and study"
+   },
+   "school": "supply_constraint",
+   "estimate_type": "reduced_form",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verified": {
+    "status": "verified",
+    "method": "repo record (verified by an earlier agent; no DOI to re-check)",
+    "date": "2026-10-17",
+    "record": "validation/evidence/k10_tod_upzoning.json"
+   }
+  },
+  {
+   "id": "L03",
+   "bib_id": "freemark2020_chicago",
+   "in_repo": "validation/evidence/k10_tod_upzoning.json",
+   "short": "Freemark 2020",
+   "authors": "Freemark, Y.",
+   "year": 2020,
+   "title": "Upzoning Chicago: impacts of a zoning reform on property values and housing construction",
+   "venue": "Urban Affairs Review 56(3):758-789",
+   "working_paper": null,
+   "doi": "10.1177/1078087418824672",
+   "access": "paywalled",
+   "read": {
+    "basis": "abstract",
+    "version_read": "published abstract (Crossref record)",
+    "cache_files": [
+     "crossref/L03.json"
+    ],
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied"
+   },
+   "school": "sceptical_or_mixed",
+   "estimate_type": "reduced_form",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Upzoning Chicago",
+     "Freemark",
+     "(?i)Urban Affairs Review"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1177/1078087418824672",
+    "date": "2026-10-25",
+    "page_sha256": "e2f6c62bbe86fa5fc09ef06ec77a1966f7258bcd58335fb9f88662f787c1e8d5",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L04",
+   "bib_id": "asquith2023_restat",
+   "in_repo": "validation/evidence/k12_w6_rent_price.json",
+   "short": "Asquith, Mast and Reed 2023",
+   "authors": "Asquith, B.J.; Mast, E.; Reed, D.",
+   "year": 2023,
+   "title": "Local effects of large new apartment buildings in low-income areas",
+   "venue": "Review of Economics and Statistics 105(2):359-375",
+   "working_paper": null,
+   "doi": "10.1162/rest_a_01055",
+   "access": "open_wp",
+   "read": {
+    "basis": "abstract",
+    "version_read": "published abstract (Crossref record); the Upjohn working paper sits on a host whose terms are Elsevier's site terms, so it was not fetched",
+    "cache_files": [
+     "crossref/L04.json"
+    ],
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied"
+   },
+   "school": "supply_constraint",
+   "estimate_type": "reduced_form",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Local Effects of Large New Apartment Buildings",
+     "Asquith",
+     "(?i)Review of Economics and Statistics"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1162/rest_a_01055",
+    "date": "2026-10-25",
+    "page_sha256": "38d578d12f04f918072b2aa72bfb3014a5e37b79685c8ed8a7517c880b4b6397",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L05",
+   "bib_id": "mast2023_jue_chains",
+   "in_repo": "validation/evidence/k12_w6_rent_price.json",
+   "short": "Mast 2023",
+   "authors": "Mast, E.",
+   "year": 2023,
+   "title": "JUE Insight: The effect of new market-rate housing construction on the low-income housing market",
+   "venue": "Journal of Urban Economics 133:103383",
+   "working_paper": null,
+   "doi": "10.1016/j.jue.2021.103383",
+   "access": "open_wp",
+   "read": {
+    "basis": "metadata_only",
+    "version_read": "none: no abstract in the Crossref record; the working paper host was not fetched (Elsevier site terms)",
+    "cache_files": [],
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied"
+   },
+   "school": "supply_constraint",
+   "estimate_type": "simulation",
+   "role": "reserve",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)market-rate housing construction",
+     "Mast",
+     "(?i)Journal of Urban Economics"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1016/j.jue.2021.103383",
+    "date": "2026-10-25",
+    "page_sha256": "8d1036e2dc628c8f7b39ba0f1fb6b560a9479428682a85d8da7d695ed74c7176",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L06",
+   "bib_id": "saiz_2010",
+   "in_repo": "validation/evidence/k01_output_response.json",
+   "short": "Saiz 2010",
+   "authors": "Saiz, A.",
+   "year": 2010,
+   "title": "The geographic determinants of housing supply",
+   "venue": "Quarterly Journal of Economics 125(3):1253-1296",
+   "working_paper": null,
+   "doi": "10.1162/qjec.2010.125.3.1253",
+   "access": "paywalled",
+   "read": {
+    "basis": "metadata_only",
+    "version_read": "none: no abstract in the Crossref record",
+    "cache_files": [],
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied"
+   },
+   "school": "supply_constraint",
+   "estimate_type": "reduced_form",
+   "role": "reserve",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Geographic Determinants of Housing Supply",
+     "Saiz",
+     "(?i)Quarterly Journal of Economics"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1162/qjec.2010.125.3.1253",
+    "date": "2026-10-25",
+    "page_sha256": "63400ff55f1e1fd40551bd41160b9098662624df413698219b527614d247c181",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L07",
+   "bib_id": "S10",
+   "in_repo": "docs/LITERATURE-BENCHMARKS.md (S10)",
+   "short": "Glaeser and Gyourko 2018",
+   "authors": "Glaeser, E.; Gyourko, J.",
+   "year": 2018,
+   "title": "The economic implications of housing supply",
+   "venue": "Journal of Economic Perspectives 32(1):3-30",
+   "working_paper": "NBER WP 23833",
+   "doi": "10.1257/jep.32.1.3",
+   "access": "open_wp",
+   "read": {
+    "basis": "abstract",
+    "version_read": "published abstract (Crossref) and NBER WP 23833 landing abstract; the AEA site blocks AI agents, so the free JEP text was not fetched",
+    "cache_files": [
+     "crossref/L07.json",
+     "landing/L07.txt"
+    ],
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied; NBER landing page (robots allow, no AI-agent block); NBER's terms page sits on www2.nber.org, whose robots rules return 403, so its terms could not be read through the guard; abstract read once, not stored in the repo, not quoted"
+   },
+   "school": "supply_constraint",
+   "estimate_type": "review",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Economic Implications of Housing Supply",
+     "Glaeser",
+     "(?i)Journal of Economic Perspectives"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1257/jep.32.1.3",
+    "date": "2026-10-25",
+    "page_sha256": "41937994ba11f2329d2b6322b7babdafbd383e4bdae7d2d1e9e1e05fed4071b6",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L08",
+   "bib_id": "ggmn_2014_coastal",
+   "in_repo": "validation/evidence/k11_trend_persistence.json",
+   "short": "Glaeser, Gyourko, Morales and Nathanson 2014",
+   "authors": "Glaeser, E.L.; Gyourko, J.; Morales, E.; Nathanson, C.G.",
+   "year": 2014,
+   "title": "Housing dynamics: an urban approach",
+   "venue": "Journal of Urban Economics 81:45-56",
+   "working_paper": null,
+   "doi": "10.1016/j.jue.2014.02.003",
+   "access": "open_wp",
+   "read": {
+    "basis": "full_text",
+    "version_read": "author-posted copy of the published article (Wharton faculty page)",
+    "cache_files": [
+     "fulltext/L08.txt"
+    ],
+    "terms_basis": "Author-posted copy; no terms page found; read privately, not stored in the repo, not quoted",
+    "free_version": "Wharton faculty page"
+   },
+   "school": "supply_constraint",
+   "estimate_type": "structural",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Housing dynamics: An urban approach",
+     "Nathanson",
+     "(?i)Journal of Urban Economics"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1016/j.jue.2014.02.003",
+    "date": "2026-10-25",
+    "page_sha256": "8ad3369cc4ea9184e53913d0ed0850ead09d9b5da8f56e6c816f1472031b1084",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L09",
+   "bib_id": "baum_snow_han_2024",
+   "in_repo": "validation/evidence/k01_output_response.json",
+   "short": "Baum-Snow and Han 2024",
+   "authors": "Baum-Snow, N.; Han, L.",
+   "year": 2024,
+   "title": "The microgeography of housing supply",
+   "venue": "Journal of Political Economy 132(6):1897-1946",
+   "working_paper": null,
+   "doi": "10.1086/728110",
+   "access": "paywalled",
+   "read": {
+    "basis": "metadata_only",
+    "version_read": "none: no abstract in the Crossref record and no free version fetched",
+    "cache_files": [],
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied"
+   },
+   "school": "supply_constraint",
+   "estimate_type": "reduced_form",
+   "role": "reserve",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Microgeography of Housing Supply",
+     "Baum-Snow",
+     "(?i)Journal of Political Economy"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1086/728110",
+    "date": "2026-10-25",
+    "page_sha256": "8a2a57a62ef6bfb086c5e3bc93219f31a029f7dd70d5202c8efb16504271241f",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L10",
+   "bib_id": "buchler_lutz2024_zurich",
+   "in_repo": "validation/evidence/k10_tod_upzoning.json",
+   "short": "Buchler and Lutz 2024",
+   "authors": "Büchler, S.; Lutz, E.",
+   "year": 2024,
+   "title": "Making housing affordable? The local effects of relaxing land-use regulation",
+   "venue": "Journal of Urban Economics 143:103689",
+   "working_paper": null,
+   "doi": "10.1016/j.jue.2024.103689",
+   "access": "paywalled",
+   "read": {
+    "basis": "metadata_only",
+    "version_read": "none: no abstract in the Crossref record; SSRN not fetched",
+    "cache_files": [],
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied"
+   },
+   "school": "supply_constraint",
+   "estimate_type": "reduced_form",
+   "role": "reserve",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Making housing affordable",
+     "Lutz",
+     "(?i)Journal of Urban Economics"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1016/j.jue.2024.103689",
+    "date": "2026-10-25",
+    "page_sha256": "dfdc02786345c5d058044af660286afe1e94d9b69b5cffdbaed1a004a04157e1",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L11",
+   "bib_id": "stacy2023_landuse_reforms",
+   "in_repo": "validation/evidence/k10_tod_upzoning.json",
+   "short": "Stacy et al. 2023",
+   "authors": "Stacy, C.; Davis, C.; Freemark, Y.S.; Lo, L.; MacDonald, G.; Zheng, V.; Pendall, R.",
+   "year": 2023,
+   "title": "Land-use reforms and housing costs: does allowing for increased density lead to greater affordability?",
+   "venue": "Urban Studies 60(14):2919-2940",
+   "working_paper": null,
+   "doi": "10.1177/00420980231159500",
+   "access": "paywalled",
+   "read": {
+    "basis": "abstract",
+    "version_read": "published abstract (Crossref record); the publisher host's robots rules were unreadable (403), so no text was fetched",
+    "cache_files": [
+     "crossref/L11.json"
+    ],
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied"
+   },
+   "school": "sceptical_or_mixed",
+   "estimate_type": "reduced_form",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Land-use reforms and housing costs",
+     "Stacy",
+     "(?i)Urban Studies"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1177/00420980231159500",
+    "date": "2026-10-25",
+    "page_sha256": "f8c13d393fe41cb71f353817201918f1fb3cfc784d68f765481fa4e346c0789a",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L12",
+   "bib_id": "anagol2021_saopaulo",
+   "in_repo": "validation/evidence/k10_tod_upzoning.json",
+   "short": "Anagol, Ferreira and Rexer 2021",
+   "authors": "Anagol, S.; Ferreira, F.; Rexer, J.",
+   "year": 2021,
+   "title": "Estimating the economic value of zoning reform",
+   "venue": "NBER Working Paper 29440 (revised March 2023)",
+   "working_paper": null,
+   "doi": "10.3386/w29440",
+   "access": "open",
+   "read": {
+    "basis": "abstract",
+    "version_read": "NBER WP 29440 landing abstract",
+    "cache_files": [
+     "landing/L12.txt"
+    ],
+    "terms_basis": "NBER landing page (robots allow, no AI-agent block); NBER's terms page sits on www2.nber.org, whose robots rules return 403, so its terms could not be read through the guard; abstract read once, not stored in the repo, not quoted"
+   },
+   "school": "supply_constraint",
+   "estimate_type": "reduced_form_and_structural",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Estimating the Economic Value of Zoning Reform",
+     "Anagol"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.3386/w29440",
+    "date": "2026-10-25",
+    "page_sha256": "beff6a31376681e40bec738ce69ff1109f3c63c61db6532b16d37956bc61fbdb",
+    "patterns_matched": 2
+   }
+  },
+  {
+   "id": "L13",
+   "bib_id": "liao2023_nyc",
+   "in_repo": "validation/evidence/k10_tod_upzoning.json",
+   "short": "Liao 2023",
+   "authors": "Liao, H.-L.",
+   "year": 2023,
+   "title": "The effect of rezoning on local housing supply and demand: evidence from New York City",
+   "venue": "Job market paper; SSRN 4886140",
+   "working_paper": null,
+   "doi": null,
+   "access": "open",
+   "read": {
+    "basis": "full_text",
+    "version_read": "author-posted job market paper",
+    "cache_files": [
+     "fulltext/L13.txt"
+    ],
+    "terms_basis": "Author-posted copy; no terms page found; read privately, not stored in the repo, not quoted"
+   },
+   "school": "sceptical_or_mixed",
+   "estimate_type": "reduced_form",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verified": {
+    "status": "verified",
+    "method": "repo record (verified by an earlier agent; no DOI to re-check)",
+    "date": "2026-10-17",
+    "record": "validation/evidence/k10_tod_upzoning.json"
+   }
+  },
+  {
+   "id": "L14",
+   "bib_id": "paciorek_2013",
+   "in_repo": "validation/evidence/k01_output_response.json",
+   "short": "Paciorek 2013",
+   "authors": "Paciorek, A.",
+   "year": 2013,
+   "title": "Supply constraints and housing market dynamics",
+   "venue": "Journal of Urban Economics 77:11-26",
+   "working_paper": "FEDS 2012-01",
+   "doi": "10.1016/j.jue.2013.04.001",
+   "access": "open_wp",
+   "read": {
+    "basis": "full_text",
+    "version_read": "FEDS 2012-01 working paper",
+    "cache_files": [
+     "fulltext/L14.txt"
+    ],
+    "terms_basis": "Federal Reserve Board website: public domain unless otherwise indicated (disclaimer page read through the guard 2026-10-25)",
+    "free_version": "FEDS 2012-01"
+   },
+   "school": "supply_constraint",
+   "estimate_type": "structural",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Supply constraints and housing market dynamics",
+     "Paciorek",
+     "(?i)Journal of Urban Economics"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1016/j.jue.2013.04.001",
+    "date": "2026-10-25",
+    "page_sha256": "5a4c66ae169ef8834a9506cb8e4dd633a2374de8eac3c79cc3c3e2d975bd3c44",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L15",
+   "bib_id": "anenberg_kung2018_feds",
+   "in_repo": "validation/evidence/k12_w6_rent_price.json",
+   "short": "Anenberg and Kung 2018",
+   "authors": "Anenberg, E.; Kung, E.",
+   "year": 2018,
+   "title": "Can more housing supply solve the affordability crisis? Evidence from a neighborhood choice model",
+   "venue": "Finance and Economics Discussion Series 2018-035, Federal Reserve Board",
+   "working_paper": null,
+   "doi": null,
+   "access": "open",
+   "read": {
+    "basis": "full_text",
+    "version_read": "FEDS 2018-035",
+    "cache_files": [
+     "fulltext/L15.txt"
+    ],
+    "terms_basis": "Federal Reserve Board website: public domain unless otherwise indicated (disclaimer page read through the guard 2026-10-25)"
+   },
+   "school": "sceptical_or_mixed",
+   "estimate_type": "structural",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verified": {
+    "status": "verified",
+    "method": "repo record (verified by an earlier agent; no DOI to re-check)",
+    "date": "2026-10-17",
+    "record": "validation/evidence/k12_w6_rent_price.json"
+   }
+  },
+  {
+   "id": "L16",
+   "bib_id": "li2022_nyc_rent",
+   "in_repo": "validation/evidence/k12_w6_rent_price.json",
+   "short": "Li 2022",
+   "authors": "Li, X.",
+   "year": 2022,
+   "title": "Do new housing units in your backyard raise your rents?",
+   "venue": "Journal of Economic Geography 22(6):1309-1352",
+   "working_paper": null,
+   "doi": "10.1093/jeg/lbab034",
+   "access": "paywalled",
+   "read": {
+    "basis": "abstract",
+    "version_read": "published abstract (Crossref record)",
+    "cache_files": [
+     "crossref/L16.json"
+    ],
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied"
+   },
+   "school": "supply_constraint",
+   "estimate_type": "reduced_form",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Do new housing units in your backyard raise your rents",
+     "Li",
+     "(?i)Journal of Economic Geography"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1093/jeg/lbab034",
+    "date": "2026-10-25",
+    "page_sha256": "6ff15b2f1d2f0164fb3728d118d76e083816a702fadcfedf3f8c805a2c4789f7",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L17",
+   "bib_id": "hess_rehler2021_mixeduse",
+   "in_repo": "validation/evidence/k03_parking_supply.json",
+   "short": "Hess and Rehler 2021",
+   "authors": "Hess, D.B.; Rehler, J.",
+   "year": 2021,
+   "title": "Minus minimums: development response to the removal of minimum parking requirements in Buffalo (NY)",
+   "venue": "Journal of the American Planning Association 87(3):396-408",
+   "working_paper": null,
+   "doi": "10.1080/01944363.2020.1864225",
+   "access": "paywalled",
+   "read": {
+    "basis": "metadata_only",
+    "version_read": "none: no abstract in the Crossref record",
+    "cache_files": [],
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied"
+   },
+   "school": "policy_report",
+   "estimate_type": "descriptive",
+   "role": "reserve",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Minus Minimums",
+     "Hess",
+     "(?i)American Planning Association"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1080/01944363.2020.1864225",
+    "date": "2026-10-25",
+    "page_sha256": "c0609e9871f24bca28f0f5aadb0e4dc839a610a3c7a91dcc2433671410c3fef1",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L18",
+   "bib_id": "marantz_elmendorf_kim_furman_adu_rate",
+   "in_repo": "validation/evidence/k04_adu_transfer.json",
+   "short": "Marantz, Elmendorf and Kim 2023",
+   "authors": "Marantz, N.J.; Elmendorf, C.S.; Kim, Y.B.",
+   "year": 2023,
+   "title": "Evaluating California's accessory dwelling unit reforms: preliminary evidence and lessons for state governments",
+   "venue": "NYU Furman Center, Learning from Land Use Reforms series",
+   "working_paper": null,
+   "doi": null,
+   "access": "open",
+   "read": {
+    "basis": "metadata_only",
+    "version_read": "none in this compile: the host's robots rules redirect, so the guard refused it",
+    "cache_files": [],
+    "terms_basis": "Author-posted copy; no terms page found; read privately, not stored in the repo, not quoted"
+   },
+   "school": "policy_report",
+   "estimate_type": "descriptive",
+   "role": "reserve",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verified": {
+    "status": "verified",
+    "method": "repo record (verified by an earlier agent; no DOI to re-check)",
+    "date": "2026-10-17",
+    "record": "validation/evidence/k04_adu_transfer.json"
+   }
+  },
+  {
+   "id": "L19",
+   "bib_id": "gyourko_molloy_2015",
+   "in_repo": null,
+   "short": "Gyourko and Molloy 2015",
+   "authors": "Gyourko, J.; Molloy, R.",
+   "year": 2015,
+   "title": "Regulation and housing supply",
+   "venue": "Handbook of Regional and Urban Economics, vol. 5, ch. 19, pp. 1289-1337",
+   "working_paper": "NBER WP 20536",
+   "doi": "10.1016/B978-0-444-59531-7.00019-3",
+   "access": "open_wp",
+   "read": {
+    "basis": "abstract",
+    "version_read": "NBER WP 20536 landing abstract",
+    "cache_files": [
+     "landing/L19.txt"
+    ],
+    "terms_basis": "NBER landing page (robots allow, no AI-agent block); NBER's terms page sits on www2.nber.org, whose robots rules return 403, so its terms could not be read through the guard; abstract read once, not stored in the repo, not quoted"
+   },
+   "school": "supply_constraint",
+   "estimate_type": "review",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Regulation and Housing Supply",
+     "(?i)Handbook of Regional and Urban Economics",
+     "1289-1337"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1016/B978-0-444-59531-7.00019-3",
+    "date": "2026-10-25",
+    "page_sha256": "cfae83e6a3e9b7048835ec6a4a9a3e7e8991e50157ddeea83281ae0c7a1b9395",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L20",
+   "bib_id": "gyourko_hartley_krimmel_2021",
+   "in_repo": null,
+   "short": "Gyourko, Hartley and Krimmel 2021",
+   "authors": "Gyourko, J.; Hartley, J.S.; Krimmel, J.",
+   "year": 2021,
+   "title": "The local residential land use regulatory environment across U.S. housing markets: evidence from a new Wharton index",
+   "venue": "Journal of Urban Economics 124:103337",
+   "working_paper": "NBER WP 26573",
+   "doi": "10.1016/j.jue.2021.103337",
+   "access": "open_wp",
+   "read": {
+    "basis": "abstract",
+    "version_read": "NBER WP 26573 landing abstract. Its index data are not used as an input",
+    "cache_files": [
+     "landing/L20.txt"
+    ],
+    "terms_basis": "NBER landing page (robots allow, no AI-agent block); NBER's terms page sits on www2.nber.org, whose robots rules return 403, so its terms could not be read through the guard; abstract read once, not stored in the repo, not quoted"
+   },
+   "school": "supply_constraint",
+   "estimate_type": "measurement",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)local residential land use regulatory environment",
+     "Krimmel",
+     "(?i)Journal of Urban Economics"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1016/j.jue.2021.103337",
+    "date": "2026-10-25",
+    "page_sha256": "73730ceb931dadb9a9c3c8391bf46ce01e61243adb8c0065a40e1187dace92b9",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L21",
+   "bib_id": "molloy_nathanson_paciorek_2022",
+   "in_repo": null,
+   "short": "Molloy, Nathanson and Paciorek 2022",
+   "authors": "Molloy, R.; Nathanson, C.G.; Paciorek, A.",
+   "year": 2022,
+   "title": "Housing supply and affordability: evidence from rents, housing consumption and household location",
+   "venue": "Journal of Urban Economics 129:103427",
+   "working_paper": "FEDS 2020-044",
+   "doi": "10.1016/j.jue.2022.103427",
+   "access": "open_wp",
+   "read": {
+    "basis": "full_text",
+    "version_read": "FEDS 2020-044 working paper",
+    "cache_files": [
+     "fulltext/L21.txt"
+    ],
+    "terms_basis": "Federal Reserve Board website: public domain unless otherwise indicated (disclaimer page read through the guard 2026-10-25)",
+    "free_version": "FEDS 2020-044"
+   },
+   "school": "sceptical_or_mixed",
+   "estimate_type": "structural_and_reduced_form",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Housing supply and affordability: Evidence from rents",
+     "Molloy",
+     "(?i)Journal of Urban Economics"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1016/j.jue.2022.103427",
+    "date": "2026-10-25",
+    "page_sha256": "55863708df2cbe6ebde84779d783eb7ec57fac1d507d4e3093032130c1a8e852",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L22",
+   "bib_id": "been_ellen_oregan_2019",
+   "in_repo": null,
+   "short": "Been, Ellen and O'Regan 2019",
+   "authors": "Been, V.; Ellen, I.G.; O'Regan, K.",
+   "year": 2019,
+   "title": "Supply skepticism: housing supply and affordability",
+   "venue": "Housing Policy Debate 29(1):25-40",
+   "working_paper": null,
+   "doi": "10.1080/10511482.2018.1476899",
+   "access": "paywalled",
+   "read": {
+    "basis": "metadata_only",
+    "version_read": "none: no abstract in the Crossref record; the free author version's host refused the guard",
+    "cache_files": [],
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied"
+   },
+   "school": "supply_constraint",
+   "estimate_type": "review",
+   "role": "reserve",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Supply Skepticism",
+     "Been",
+     "(?i)Housing Policy Debate"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1080/10511482.2018.1476899",
+    "date": "2026-10-25",
+    "page_sha256": "2a35eb7a6cc1c8aa93ee6606e17b4993527a94fdead5a311ce98faf4efd58112",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L23",
+   "bib_id": "rodriguez_pose_storper_2020",
+   "in_repo": null,
+   "short": "Rodriguez-Pose and Storper 2020",
+   "authors": "Rodríguez-Pose, A.; Storper, M.",
+   "year": 2020,
+   "title": "Housing, urban growth and inequalities: the limits to deregulation and upzoning in reducing economic and spatial inequality",
+   "venue": "Urban Studies 57(2):223-248",
+   "working_paper": null,
+   "doi": "10.1177/0042098019859458",
+   "access": "paywalled",
+   "read": {
+    "basis": "abstract",
+    "version_read": "published abstract (Crossref record); the publisher host refused the guard",
+    "cache_files": [
+     "crossref/L23.json"
+    ],
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied"
+   },
+   "school": "sceptical_or_mixed",
+   "estimate_type": "review",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)limits to deregulation and upzoning",
+     "Storper",
+     "(?i)Urban Studies"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1177/0042098019859458",
+    "date": "2026-10-25",
+    "page_sha256": "b17f8c3756ab825f36f5c9819733b561e018b44efd71c5e234ef7ce998814864",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L24",
+   "bib_id": "hsieh_moretti_2019",
+   "in_repo": null,
+   "short": "Hsieh and Moretti 2019",
+   "authors": "Hsieh, C.-T.; Moretti, E.",
+   "year": 2019,
+   "title": "Housing constraints and spatial misallocation",
+   "venue": "American Economic Journal: Macroeconomics 11(2):1-39",
+   "working_paper": "NBER WP 21154",
+   "doi": "10.1257/mac.20170388",
+   "access": "open_wp",
+   "read": {
+    "basis": "abstract",
+    "version_read": "published abstract (Crossref) and NBER WP 21154 landing abstract; the two report different aggregate figures, so the published version is cited",
+    "cache_files": [
+     "crossref/L24.json",
+     "landing/L24.txt"
+    ],
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied; NBER landing page (robots allow, no AI-agent block); NBER's terms page sits on www2.nber.org, whose robots rules return 403, so its terms could not be read through the guard; abstract read once, not stored in the repo, not quoted"
+   },
+   "school": "supply_constraint",
+   "estimate_type": "structural",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Housing Constraints and Spatial Misallocation",
+     "Moretti",
+     "(?i)Macroeconomics"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1257/mac.20170388",
+    "date": "2026-10-25",
+    "page_sha256": "b4a6b68840a05a0d9a07fefda20ac0f052bbb35d4beeb8de20972da8b8eee9bc",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L25",
+   "bib_id": "abadie_2021",
+   "in_repo": null,
+   "short": "Abadie 2021",
+   "authors": "Abadie, A.",
+   "year": 2021,
+   "title": "Using synthetic controls: feasibility, data requirements, and methodological aspects",
+   "venue": "Journal of Economic Literature 59(2):391-425",
+   "working_paper": null,
+   "doi": "10.1257/jel.20191450",
+   "access": "paywalled",
+   "read": {
+    "basis": "abstract",
+    "version_read": "published abstract (Crossref record)",
+    "cache_files": [
+     "crossref/L25.json"
+    ],
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied"
+   },
+   "school": "methods",
+   "estimate_type": "methods",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Using Synthetic Controls",
+     "Abadie",
+     "(?i)Journal of Economic Literature"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1257/jel.20191450",
+    "date": "2026-10-25",
+    "page_sha256": "8c0a626d2258a65ff50fee416762abc761d822c303803e7975db1e2706d6fe87",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L26",
+   "bib_id": "roth_santanna_bilinski_poe_2023",
+   "in_repo": null,
+   "short": "Roth et al. 2023",
+   "authors": "Roth, J.; Sant'Anna, P.H.C.; Bilinski, A.; Poe, J.",
+   "year": 2023,
+   "title": "What's trending in difference-in-differences? A synthesis of the recent econometrics literature",
+   "venue": "Journal of Econometrics 235(2):2218-2244",
+   "working_paper": "arXiv 2201.01194",
+   "doi": "10.1016/j.jeconom.2023.03.008",
+   "access": "open_wp",
+   "read": {
+    "basis": "full_text",
+    "version_read": "arXiv 2201.01194 v3",
+    "cache_files": [
+     "fulltext/L26.txt"
+    ],
+    "terms_basis": "arXiv API terms read 2026-10-25: metadata CC0; e-prints may not be stored and served from our servers (a private reading copy is not served)",
+    "free_version": "arXiv 2201.01194"
+   },
+   "school": "methods",
+   "estimate_type": "methods",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)trending in difference-in-differences",
+     "Roth",
+     "(?i)Journal of Econometrics"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1016/j.jeconom.2023.03.008",
+    "date": "2026-10-25",
+    "page_sha256": "779be7d567ac6db70b3f356d00ae5816deba4bf7f08e0410deba10bb0d75b561",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L27",
+   "bib_id": "manski_2011",
+   "in_repo": null,
+   "short": "Manski 2011",
+   "authors": "Manski, C.F.",
+   "year": 2011,
+   "title": "Policy analysis with incredible certitude",
+   "venue": "Economic Journal 121(554):F261-F289",
+   "working_paper": "NBER WP 16207",
+   "doi": "10.1111/j.1468-0297.2011.02457.x",
+   "access": "open_wp",
+   "read": {
+    "basis": "abstract",
+    "version_read": "NBER WP 16207 landing abstract",
+    "cache_files": [
+     "landing/L27.txt"
+    ],
+    "terms_basis": "NBER landing page (robots allow, no AI-agent block); NBER's terms page sits on www2.nber.org, whose robots rules return 403, so its terms could not be read through the guard; abstract read once, not stored in the repo, not quoted"
+   },
+   "school": "methods",
+   "estimate_type": "methods",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Policy Analysis with Incredible Certitude",
+     "Manski",
+     "(?i)Economic Journal"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1111/j.1468-0297.2011.02457.x",
+    "date": "2026-10-25",
+    "page_sha256": "61e14e41f9906f9c1204cf2bf2d51af5b1d314e7bdbb67b8fdf3d2d9e786da0c",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L28",
+   "bib_id": "angrist_pischke_2010",
+   "in_repo": null,
+   "short": "Angrist and Pischke 2010",
+   "authors": "Angrist, J.D.; Pischke, J.-S.",
+   "year": 2010,
+   "title": "The credibility revolution in empirical economics: how better research design is taking the con out of econometrics",
+   "venue": "Journal of Economic Perspectives 24(2):3-30",
+   "working_paper": "NBER WP 15794",
+   "doi": "10.1257/jep.24.2.3",
+   "access": "open_wp",
+   "read": {
+    "basis": "abstract",
+    "version_read": "published abstract (Crossref) and NBER WP 15794 landing abstract",
+    "cache_files": [
+     "crossref/L28.json",
+     "landing/L28.txt"
+    ],
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied; NBER landing page (robots allow, no AI-agent block); NBER's terms page sits on www2.nber.org, whose robots rules return 403, so its terms could not be read through the guard; abstract read once, not stored in the repo, not quoted"
+   },
+   "school": "methods",
+   "estimate_type": "methods",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Credibility Revolution in Empirical Economics",
+     "Angrist",
+     "(?i)Journal of Economic Perspectives"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1257/jep.24.2.3",
+    "date": "2026-10-25",
+    "page_sha256": "46878cb009d254e16e20df74ab5fa4af6b8450a496cc582754bcade6894b37a0",
+    "patterns_matched": 3
+   }
+  },
+  {
+   "id": "L30",
+   "bib_id": "favilukis_mabille_vannieuwerburgh_2023",
+   "in_repo": null,
+   "short": "Favilukis, Mabille and Van Nieuwerburgh 2023",
+   "authors": "Favilukis, J.; Mabille, P.; Van Nieuwerburgh, S.",
+   "year": 2023,
+   "title": "Affordable housing and city welfare",
+   "venue": "Review of Economic Studies 90(1):293-330",
+   "working_paper": "NBER WP 25906",
+   "doi": "10.1093/restud/rdac024",
+   "access": "open_wp",
+   "read": {
+    "basis": "abstract",
+    "version_read": "published abstract (Crossref) and NBER WP 25906 landing abstract",
+    "cache_files": [
+     "crossref/L30.json",
+     "landing/L30.txt"
+    ],
+    "terms_basis": "Crossref REST API terms excerpt (see access_sources); abstracts may be the publisher's copyright, so read only, never copied; NBER landing page (robots allow, no AI-agent block); NBER's terms page sits on www2.nber.org, whose robots rules return 403, so its terms could not be read through the guard; abstract read once, not stored in the repo, not quoted"
+   },
+   "school": "sceptical_or_mixed",
+   "estimate_type": "structural",
+   "role": "traced",
+   "quote": null,
+   "last_checked": "2026-10-25",
+   "verify": {
+    "patterns": [
+     "(?i)Affordable Housing and City Welfare",
+     "Favilukis",
+     "(?i)Review of Economic Studies"
+    ]
+   },
+   "verified": {
+    "status": "verified",
+    "method": "Crossref DOI registration record read through the citation gate and download guard",
+    "url": "https://api.crossref.org/works/10.1093/restud/rdac024",
+    "date": "2026-10-25",
+    "page_sha256": "3f4869e7cbca742b338edaa1a0b26556fc6dc27306d78bcf5744385e74c48ff2",
+    "patterns_matched": 3
+   }
+  }
+ ],
+ "dropped": [
+  {
+   "citation": "Leamer, E.E. (1983). Let's take the con out of econometrics. American Economic Review 73(1):31-43",
+   "reason": "no DOI registration record at Crossref and the JSTOR landing page is closed to AI agents by its robots rules, so it could not be verified through the guard"
+  }
+ ]
+}
