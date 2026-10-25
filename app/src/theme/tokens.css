@@ -43,7 +43,8 @@
 /*
  * Hero prototype tokens (docs/HERO-PROTOTYPE.md, /hero-prototype/): matched to the target frame
  * docs/glassbox_static_hero.png (cool light surfaces, cobalt accent, navy primary, white cards).
- * Map colours are flat natural colours (no terrain or land-cover layer yet; docs/HERO-PROTOTYPE-SOURCES.md).
+ * Map: NLCD land cover in the natural palette of terrain-palette.json with USGS shaded relief, painted under these
+ * flat colours' boundaries (docs/HERO-PROTOTYPE-SOURCES.md); --hero-land is the fallback when the images are absent.
  */
 :root {
   --hero-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
@@ -76,6 +77,7 @@
   --hero-land: #b8cba1;
   --hero-land-dim: #cad5bf;
   --hero-land-focus: #a7c18c;
+  --hero-veil: #eef2f4;
   --hero-state-line: #ffffff;
   --hero-county-line: #f4f8f0;
   --hero-inset-frame: #7d9bb0;

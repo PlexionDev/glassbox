@@ -38,3 +38,12 @@ hosts:
     used_by: pipeline/rules_register.py (P3, D-248; Pennsylvania Construction Code Act, Act 45 of 1999 as amended)
     terms_basis: "as reviewed for the law corpus (pipeline/law/sources.json palegis, Legal Notices 2026-10-18): no clause restricts automated access or reuse; official legislative text"
 
+  - host: elevation.nationalmap.gov
+    used_by: pipeline/hero_sources.py (hero prototype, docs/HERO-PROTOTYPE.md; USGS 3DEP elevation rendered as a hillshade by the 3DEPElevation ImageServer exportImage operation, two downsampled images)
+    terms_basis: "U.S. Geological Survey, 3D Elevation Program: U.S. Government work in the public domain (17 U.S.C. 105; USGS 'Copyrights and Credits', www.usgs.gov/information-policies-and-instructions/copyrights-and-credits, checked 2026-10-24); keyless public ArcGIS REST service; robots.txt checked by the guard"
+  - host: www.mrlc.gov
+    used_by: pipeline/hero_sources.py (hero prototype; NLCD land cover rendered by the MRLC GeoServer WMS GetMap operation, two downsampled images)
+    terms_basis: "Multi-Resolution Land Characteristics Consortium, National Land Cover Database: U.S. Government work in the public domain (USGS data; 'NLCD data are in the public domain and can be used without restriction', www.mrlc.gov/data, checked 2026-10-24); keyless public OGC service; robots.txt checked by the guard"
+  - host: prd-tnm.s3.amazonaws.com
+    used_by: pipeline/hero_sources.py (hero prototype; USGS 3D Elevation Program staged products of The National Map, read for a downsampled hillshade)
+    terms_basis: "U.S. Geological Survey, The National Map staged products (3D Elevation Program): U.S. Government work in the public domain (17 U.S.C. 105; USGS 'Copyrights and Credits', checked 2026-10-24); public anonymous bucket that The National Map download pages link to; no robots file (404)"

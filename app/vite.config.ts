@@ -53,8 +53,8 @@ export default defineConfig({
   base: process.env.VITE_BASE ?? "/",
   esbuild: { jsx: "automatic" },
   plugins: [noInspection(), maplibreWorker(), maplibreWorkerDev()],
-  // The hero prototype reads HB 2185's county figures from its committed run file (docs/generated/runs).
-  server: { fs: { allow: [searchForWorkspaceRoot(root), realpathSync(join(root, "node_modules")), join(root, "..", "docs", "generated", "runs")] } },
+  // Dev server: the app's own dependencies may be a symlinked folder (git worktrees); allow their real path.
+  server: { fs: { allow: [searchForWorkspaceRoot(root), realpathSync(join(root, "node_modules"))] } },
   build: {
     outDir: "dist",
     emptyOutDir: true,

@@ -19,7 +19,7 @@ export function heroMapColors() {
   const t = (n: string) => token(`--hero-${n}`);
   return {
     water: t("water"), land: t("land"), landDim: t("land-dim"), landFocus: t("land-focus"), stateLine: t("state-line"),
-    countyLine: t("county-line"), insetFrame: t("inset-frame"), tint: t("tint"), notReached: t("not-reached"), focus: t("cobalt"),
+    countyLine: t("county-line"), insetFrame: t("inset-frame"), veil: t("veil"), tint: t("tint"), notReached: t("not-reached"), focus: t("cobalt"),
     accessory: t("col-accessory"), middle: t("col-middle"), baseline: t("col-baseline"), light: t("col-light"),
   };
 }

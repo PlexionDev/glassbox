@@ -1,16 +1,15 @@
 /**
  * Home page hero prototype (docs/HERO-PROTOTYPE.md), /hero-prototype/: one full-width view that changes in place.
  *
- * What: a 3D bird's-eye MapLibre map (no basemap, no tile server: Census boundaries from app/public/hero/geo.json and
- *       the district bundle) with extruded columns, a top bar (State, Bill, Economy, Full result), the answer card,
+ * What: a 3D bird's-eye MapLibre map (no basemap, no tile server: Census boundaries and terrain images from app/public/hero) with extruded columns, a top bar (State, Bill, Economy, Full result), the answer card,
  *       the layer toggle and legend. The sequence: national view at rest with a slow drift and the current-law
  *       baseline columns where a committed result exists; choosing Pennsylvania flies the camera in (1 s, eased),
  *       fades the national columns and draws the county lines; choosing a bill tints the areas, raises one column per
  *       area to its median added homes (1 s, staggered west to east) and slides the answer card in. Changing the bill,
  *       economy or level re-runs the last two steps without reloading. Reduced motion jumps to the final state.
  * Why:  so Paul can react to the real motion with real freeze-3 figures (lib/hero.ts reads them; nothing is invented).
- * Inputs: bundles/pa (answers, districts), bundles/nh (answers, baseline only), hero/geo.json, and HB 2185's committed
- *       run file for its counties (docs/generated/runs/pa_hb2185.json).
+ * Inputs: bundles/pa (answers, districts), bundles/hero.json (baselines and county figures copied from the committed
+ *       freeze-3 run files), hero/geo.json (Census 1:500,000 boundaries) and hero/terrain/ (NLCD land cover, USGS relief).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GeoJSONSource, Map as MlMap, MapMouseEvent } from "maplibre-gl";
@@ -20,17 +19,15 @@ import { fetchReader, loadBundle } from "../../../lib/loader.ts";
 import { formatCount } from "../../../lib/stats.ts";
 import {
   HERO_BILLS, HOUSING_TYPE_LABEL, LEVELS, areaSet, billName, billWhat, columnFootprint, columnRadiusKm, heroAnswer, housingType, labelPoint, levelMax, scaleText,
-  type AreaSet, type Level, type RunCountyFile,
+  type AreaSet, type HeroBundle, type Level,
 } from "../../../lib/hero.ts";
 import { heroMapColors } from "../../theme/map-colors.ts";
 import { useAnswers } from "../useAnswers.ts";
 import { readParam, writeParams } from "../url.ts";
 import { HeroPanel } from "./HeroPanel.tsx";
 import { FindDialog, HowDialog } from "./HeroDialogs.tsx";
-import hb2185RunText from "../../../../docs/generated/runs/pa_hb2185.json?raw";
 
 const BASE = import.meta.env.BASE_URL;
-const HB2185_RUN = JSON.parse(hb2185RunText) as RunCountyFile;
 const PA_BOUNDS: [[number, number], [number, number]] = [[-80.52, 39.72], [-74.69, 42.27]];
 const US_BOUNDS: [[number, number], [number, number]] = [[-124.8, 21.0], [-66.9, 49.4]];
 /** Height of the tallest column at each level (metres); one linear scale per level for every bill. */
@@ -43,7 +40,9 @@ type GProps = Record<string, unknown>;
 type GGeom = { type: string; coordinates: any }; // eslint-disable-line @typescript-eslint/no-explicit-any
 type GFeature = { type: "Feature"; id?: number; properties: GProps; geometry: GGeom };
 type GFC = { type: "FeatureCollection"; features: GFeature[] };
-type Geo = { land: GFC; outlines: GFC; counties: GFC };
+type Geo = { land: GFC; mask: GFC; counties: GFC; districts: { house: GFC; senate: GFC } };
+type TerrainImage = { file: string };
+type Terrain = { views: Record<string, { corners: number[][]; landcover: TerrainImage; relief: TerrainImage }> };
 type Tip = { x: number; y: number; title: string; lines: string[]; pinned?: boolean } | null;
 
 /** Positions the tooltip at the pointer (geometry only; its look is in hero.css). */
@@ -85,6 +84,8 @@ export function HeroPrototype() {
   const nh = useAnswers("nh");
   const [bundle, setBundle] = useState<Bundle | null>(null);
   const [geo, setGeo] = useState<Geo | null>(null);
+  const [hero, setHero] = useState<HeroBundle | null>(null);
+  const [terrain, setTerrain] = useState<Terrain | null | false>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [sel, setSel] = useState<StateSel>(initialSel);
   const [billId, setBillId] = useState<string | null>(initialBill);
@@ -107,6 +108,9 @@ export function HeroPrototype() {
     let live = true;
     loadBundle(fetchReader(`${BASE}bundles/pa/districts`)).then((b) => live && setBundle(b)).catch((e: unknown) => live && setLoadError(String(e)));
     fetchReader(`${BASE}hero`).json("geo.json").then((g) => live && setGeo(g as Geo)).catch((e: unknown) => live && setLoadError(String(e)));
+    fetchReader(`${BASE}bundles`).json("hero.json").then((h) => live && setHero(h as HeroBundle)).catch((e: unknown) => live && setLoadError(String(e)));
+    // Terrain images are styling only: without them the map draws flat natural colours.
+    fetchReader(`${BASE}hero`).json("terrain/terrain.json").then((t) => live && setTerrain(t as Terrain)).catch(() => live && setTerrain(false));
     const t = window.setTimeout(() => live && setPosterShown(true), 4000);
     return () => { live = false; window.clearTimeout(t); };
   }, []);
@@ -123,10 +127,9 @@ export function HeroPrototype() {
   const areaGeo = useMemo(() => {
     const out: Record<Level, GFC> = { counties: { type: "FeatureCollection", features: [] }, house: { type: "FeatureCollection", features: [] }, senate: { type: "FeatureCollection", features: [] } };
     if (geo) out.counties.features = geo.counties.features.map((f) => ({ ...f, properties: { id: f.properties.geoid, name: f.properties.name } }));
-    if (bundle?.geometry) for (const ch of ["house", "senate"] as const)
-      out[ch].features = bundle.geometry.features.filter((f) => f.properties.chamber === ch).map((f) => ({ type: "Feature", geometry: f.geometry as GGeom, properties: { id: f.properties.district, name: f.properties.name } }));
+    if (geo) for (const ch of ["house", "senate"] as const) out[ch].features = geo.districts[ch].features;
     return out;
-  }, [geo, bundle]);
+  }, [geo]);
   const points = useMemo(() => {
     const out: Record<Level, Map<string, { lon: number; lat: number; km2: number }>> = { counties: new Map(), house: new Map(), senate: new Map() };
     for (const l of ["counties", "house", "senate"] as const) for (const f of areaGeo[l].features) out[l].set(String(f.properties.id), labelPoint(f.geometry as { type: string; coordinates: unknown }));
@@ -137,30 +140,37 @@ export function HeroPrototype() {
   // ---------------------------------------------------------------- figures (all read from the committed outputs)
   const sets = useMemo(() => {
     if (!answers) return null;
-    const mk = (c: Choice, e: Economy, l: Level) => areaSet(answers, c, e, l, bundle, HB2185_RUN, countyNames);
+    const mk = (c: Choice, e: Economy, l: Level) => areaSet(answers, c, e, l, bundle, hero, countyNames);
     const max: Record<Level, number> = { counties: 0, house: 0, senate: 0 };
     for (const l of ["counties", "house", "senate"] as const) max[l] = levelMax(bills.map((c) => mk(c, "typical", l)));
     return { mk, max };
-  }, [answers, bundle, bills, countyNames]);
+  }, [answers, bundle, hero, bills, countyNames]);
   const areas = choice && sets ? sets.mk(choice, econ, level) : null;
   const answer = choice && answers ? heroAnswer(answers, choice, econ) : null;
   const htype = choice ? housingType(choice) : null;
   const levelLabel = LEVELS.find((l) => l.id === level)!;
-  const baselines = useMemo(() => {
-    const out: { abbr: string; name: string; p50: number; p10: number; p90: number; years: number[] }[] = [];
-    for (const a of [pa.answers, nh.answers]) if (a) out.push({ abbr: a.state_abbr, name: a.state, ...a.context.baseline_five_year, years: a.forecast_years });
-    return out;
-  }, [pa.answers, nh.answers]);
+  const baselines = useMemo(() => (hero?.baselines ?? []).map((b) => ({ ...b, years: b.forecast_years })), [hero]);
 
   // ---------------------------------------------------------------- map creation
   useEffect(() => {
-    if (!el.current || !geo) return;
+    if (!el.current || !geo || terrain === null) return;
     let dead = false;
     void import("maplibre-gl").then((maplibregl) => {
       maplibregl.setWorkerUrl(`${BASE}vendor/maplibre-gl-worker.mjs`);
       if (dead || !el.current) return;
       const c = heroMapColors();
       const empty: GFC = { type: "FeatureCollection", features: [] };
+      // Terrain (pipeline/hero_terrain.py): NLCD land cover in the theme's natural palette, USGS shaded relief over it;
+      // the national images first, Pennsylvania's sharper ones above; the mask layer hides them outside the land.
+      const views = terrain ? Object.entries(terrain.views).sort(([a], [b]) => (a === "us" ? -1 : b === "us" ? 1 : 0)) : [];
+      const rasterSources: Record<string, unknown> = {};
+      const rasterLayers: unknown[] = [];
+      for (const kind of ["landcover", "relief"] as const) for (const [name, v] of views) {
+        rasterSources[`${name}-${kind}`] = { type: "image", url: `${BASE}hero/terrain/${v[kind].file}`, coordinates: v.corners };
+        rasterLayers.push({ id: `${name}-${kind}`, type: "raster", source: `${name}-${kind}`, paint: kind === "relief"
+          ? { "raster-opacity": 0.42, "raster-fade-duration": 0, "raster-resampling": "linear" }
+          : { "raster-opacity": 1, "raster-fade-duration": 0, "raster-resampling": "linear" } });
+      }
       const insetFrames: GFC = { type: "FeatureCollection", features: geo.land.features.filter((f) => f.properties.inset).map((f) => {
         let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
         for (const poly of (f.geometry.coordinates as number[][][][])) for (const [x, y] of poly[0]!) { x0 = Math.min(x0, x!); x1 = Math.max(x1, x!); y0 = Math.min(y0, y!); y1 = Math.max(y1, y!); }
@@ -177,20 +187,23 @@ export function HeroPrototype() {
         style: {
           version: 8,
           sources: {
-            land: { type: "geojson", data: geo.land }, outlines: { type: "geojson", data: geo.outlines }, counties: { type: "geojson", data: geo.counties },
+            land: { type: "geojson", data: geo.land }, mask: { type: "geojson", data: geo.mask }, counties: { type: "geojson", data: geo.counties },
+            ...rasterSources,
             insets: { type: "geojson", data: insetFrames }, areas: { type: "geojson", data: empty }, cols: { type: "geojson", data: empty }, natcols: { type: "geojson", data: empty },
           },
           layers: [
             { id: "water", type: "background", paint: { "background-color": c.water } },
-            { id: "land", type: "fill", source: "land", paint: { "fill-color": c.land, "fill-color-transition": { duration: 800 } } },
-            { id: "land-focus", type: "fill", source: "land", filter: ["==", ["get", "abbr"], "PA"], paint: { "fill-color": c.landFocus, "fill-opacity": 0, "fill-opacity-transition": { duration: 800 } } },
+            { id: "land", type: "fill", source: "land", paint: { "fill-color": c.land } },
+            ...rasterLayers,
+            { id: "mask", type: "fill", source: "mask", paint: { "fill-color": c.water } },
+            { id: "land-dim", type: "fill", source: "land", filter: ["!=", ["get", "abbr"], "PA"], paint: { "fill-color": c.veil, "fill-opacity": 0, "fill-opacity-transition": { duration: 800 } } },
             { id: "area-tint", type: "fill", source: "areas", paint: { "fill-color": ["case", ["==", ["get", "reached"], 0], c.notReached, c.tint], "fill-opacity": 0 } },
             { id: "county-lines", type: "line", source: "counties", paint: { "line-color": c.countyLine, "line-width": 1, "line-opacity": 0, "line-opacity-transition": { duration: 700 } } },
             { id: "area-lines", type: "line", source: "areas", paint: { "line-color": c.countyLine, "line-width": 0.8, "line-opacity": 0, "line-opacity-transition": { duration: 400 } } },
-            { id: "state-lines", type: "line", source: "outlines", paint: { "line-color": c.stateLine, "line-width": ["interpolate", ["linear"], ["zoom"], 3, 1.1, 7, 2.2], "line-opacity": 0.95 } },
+            { id: "state-lines", type: "line", source: "land", paint: { "line-color": c.stateLine, "line-width": ["interpolate", ["linear"], ["zoom"], 3, 1.1, 7, 2.2], "line-opacity": 0.95 } },
             { id: "inset-frames", type: "line", source: "insets", paint: { "line-color": c.insetFrame, "line-width": 1, "line-dasharray": [3, 2], "line-opacity": 0.8, "line-opacity-transition": { duration: 500 } } },
-            { id: "focus-glow", type: "line", source: "outlines", filter: ["==", ["get", "abbr"], "PA"], paint: { "line-color": c.focus, "line-width": 10, "line-blur": 8, "line-opacity": 0, "line-opacity-transition": { duration: 700 } } },
-            { id: "focus-line", type: "line", source: "outlines", filter: ["==", ["get", "abbr"], "PA"], paint: { "line-color": c.focus, "line-width": 2.6, "line-opacity": 0, "line-opacity-transition": { duration: 700 } } },
+            { id: "focus-glow", type: "line", source: "land", filter: ["==", ["get", "abbr"], "PA"], paint: { "line-color": c.focus, "line-width": 10, "line-blur": 8, "line-opacity": 0, "line-opacity-transition": { duration: 700 } } },
+            { id: "focus-line", type: "line", source: "land", filter: ["==", ["get", "abbr"], "PA"], paint: { "line-color": c.focus, "line-width": 2.6, "line-opacity": 0, "line-opacity-transition": { duration: 700 } } },
             { id: "area-hit", type: "fill", source: "areas", paint: { "fill-color": c.tint, "fill-opacity": 0 } },
             { id: "natcols", type: "fill-extrusion", source: "natcols", paint: { "fill-extrusion-color": c.baseline, "fill-extrusion-height": ["get", "h"], "fill-extrusion-opacity": 0.92, "fill-extrusion-opacity-transition": { duration: 500 }, "fill-extrusion-vertical-gradient": true } },
             { id: "cols", type: "fill-extrusion", source: "cols", paint: { "fill-extrusion-color": ["get", "color"], "fill-extrusion-height": 0, "fill-extrusion-height-transition": { duration: 0 }, "fill-extrusion-opacity": 0.96, "fill-extrusion-vertical-gradient": true } },
@@ -222,7 +235,7 @@ export function HeroPrototype() {
       map.current = null;
       setMapReady(false);
     };
-  }, [geo]);
+  }, [geo, terrain]);
 
   // National columns: the current-law five-year baseline where a committed result exists (Pennsylvania, New Hampshire).
   useEffect(() => {
@@ -287,7 +300,7 @@ export function HeroPrototype() {
         setPanelShown(false);
         const ok = await tween(T.lower, g, (p) => {
           m.setPaintProperty("cols", "fill-extrusion-height", heightExpr(1 - p) as never);
-          m.setPaintProperty("area-tint", "fill-opacity", ["*", 1 - p, ["+", 0.08, ["*", 0.34, ["get", "t"]]]] as never);
+          m.setPaintProperty("area-tint", "fill-opacity", ["*", 1 - p, ["+", 0.04, ["*", 0.22, ["get", "t"]]]] as never);
         });
         shown.current.colsUp = false;
         return ok;
@@ -295,8 +308,7 @@ export function HeroPrototype() {
       if (sel === "US") {
         if (!(await lower())) return;
         setPanelShown(false);
-        m.setPaintProperty("land", "fill-color", c.land);
-        m.setPaintProperty("land-focus", "fill-opacity", 0);
+        m.setPaintProperty("land-dim", "fill-opacity", 0);
         for (const l of ["focus-line", "focus-glow", "county-lines", "area-lines"]) m.setPaintProperty(l, "line-opacity", 0);
         m.setPaintProperty("inset-frames", "line-opacity", 0.8);
         m.setLayoutProperty("natcols", "visibility", "visible");
@@ -312,8 +324,7 @@ export function HeroPrototype() {
         setStatus("Focusing on Pennsylvania");
         m.setPaintProperty("natcols", "fill-extrusion-opacity", 0);
         m.setPaintProperty("inset-frames", "line-opacity", 0);
-        m.setPaintProperty("land", "fill-color", c.landDim);
-        m.setPaintProperty("land-focus", "fill-opacity", 1);
+        m.setPaintProperty("land-dim", "fill-opacity", 0.5);
         m.setPaintProperty("focus-line", "line-opacity", 1);
         m.setPaintProperty("focus-glow", "line-opacity", 0.55);
         m.setPaintProperty("county-lines", "line-opacity", 0.9);
@@ -345,7 +356,7 @@ export function HeroPrototype() {
       shown.current = { sel: "PA", key, colsUp: true };
       if (set.figures.size > 0) {
         setStatus(`Raising added homes by ${levelLabel.one}`);
-        if (!(await tween(T.tint, g, (p) => m.setPaintProperty("area-tint", "fill-opacity", ["*", p, ["+", 0.08, ["*", 0.34, ["get", "t"]]]] as never)))) return;
+        if (!(await tween(T.tint, g, (p) => m.setPaintProperty("area-tint", "fill-opacity", ["*", p, ["+", 0.04, ["*", 0.22, ["get", "t"]]]] as never)))) return;
         if (!(await tween(T.rise, g, (p) => m.setPaintProperty("cols", "fill-extrusion-height", heightExpr(p) as never)))) return;
         setStatus(null);
       }

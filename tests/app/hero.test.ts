@@ -7,12 +7,14 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { parseAnswers, type AnswersFile } from "../../app/lib/answers.ts";
 import { loadBundle } from "../../app/lib/loader.ts";
-import { areaSet, heroAnswer, housingType, labelPoint, levelMax, plain, type RunCountyFile } from "../../app/lib/hero.ts";
+import { areaSet, heroAnswer, housingType, labelPoint, levelMax, plain, type HeroBundle } from "../../app/lib/hero.ts";
+import { buildHero, pointer } from "../../app/scripts/build-hero-bundles.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PA = join(ROOT, "app", "public", "bundles", "pa");
 const a: AnswersFile = parseAnswers(JSON.parse(readFileSync(join(PA, "answers.json"), "utf8")));
-const run = JSON.parse(readFileSync(join(ROOT, "docs", "generated", "runs", "pa_hb2185.json"), "utf8")) as RunCountyFile;
+const run = JSON.parse(readFileSync(join(ROOT, "app", "public", "bundles", "hero.json"), "utf8")) as HeroBundle;
+const runFile = (rel: string) => JSON.parse(readFileSync(join(ROOT, rel), "utf8"));
 const geo = JSON.parse(readFileSync(join(ROOT, "app", "public", "hero", "geo.json"), "utf8"));
 const names = new Map<string, string>(geo.counties.features.map((f: { properties: { geoid: string; name: string } }) => [f.properties.geoid, f.properties.name]));
 const choice = (id: string) => a.choices.find((c) => c.id === id)!;
@@ -44,15 +46,34 @@ test("D-287: the sensitivity note is beside HB 2185 exactly as committed; the AD
   assert.equal(adu.caveats[0], plain(choice("hb2186").limits[0]!));
 });
 
-test("HB 2185 counties come from its committed run file only when it is the bundle's result", () => {
+test("hero bundle: every number equals the committed run file value at its JSON Pointer (as R14 does for the briefs)", () => {
+  let n = 0;
+  for (const bl of run.baselines) {
+    const q = pointer(runFile(bl.file), bl.pointer) as { p10: number; p50: number; p90: number };
+    assert.deepEqual([bl.p10, bl.p50, bl.p90], [q.p10, q.p50, q.p90], bl.abbr); n += 3;
+  }
+  for (const bill of Object.values(run.counties.PA!)) for (const e of ["typical", "expansion", "downturn"] as const) {
+    const k = bill[e];
+    if (!k) continue;
+    const doc = runFile(k.file);
+    for (const r of k.rows) { const q = pointer(doc, r.pointer) as { p10: number; p50: number; p90: number }; assert.deepEqual([r.p10, r.p50, r.p90], [q.p10, q.p50, q.p90], r.pointer); n += 3; }
+  }
+  assert.ok(n > 400);
+  assert.deepEqual(JSON.parse(JSON.stringify(buildHero())), run, "hero.json is what the builder writes from the committed files (rebuild: node app/scripts/build-hero-bundles.ts)");
+});
+
+test("hero bundle: blanks where the run files carry nothing; baselines only where a run file is committed", () => {
+  assert.deepEqual(run.baselines.map((b) => b.abbr).sort(), ["NH", "PA"]);
+  assert.equal(run.baselines.length + run.baselines_missing.length, 51);
+  assert.equal(run.counties.PA!.hb2186!.typical, null);
+  assert.equal(run.counties.PA!.sb1346!.typical, null);
+  assert.equal(run.counties.PA!.hb2185!.typical!.rows.length, 67);
+  assert.equal(run.counties.PA!.hb2185!.downturn, null);
   const s = areaSet(a, choice("hb2185"), "typical", "counties", null, run, names);
   assert.equal(s.figures.size, 67);
   assert.equal(s.gap, null);
-  const allegheny = s.figures.get("42003")!;
-  assert.deepEqual(allegheny.q, run.scenarios.find((x) => x.scenario === "missing_middle_benchmark")!.counties!.find((k) => k.geoid === "42003")!.five_year_total);
-  const tampered = structuredClone(run);
-  tampered.scenarios.find((x) => x.scenario === "missing_middle_benchmark")!.increment_vs_baseline!.five_year_total.p50 += 1;
-  assert.equal(areaSet(a, choice("hb2185"), "typical", "counties", null, tampered, names).figures.size, choice("hb2185").top_counties.length);
+  assert.equal(areaSet(a, choice("hb2185"), "expansion", "counties", null, run, names).figures.size, 67);
+  assert.equal(areaSet(a, choice("hb2185"), "downturn", "counties", null, run, names).figures.size, 0);
 });
 
 test("ADU bills: every district from the district bundle, counties only where the outputs have them, nothing under downturn", async () => {
@@ -78,17 +99,24 @@ test("housing types are only those the outputs split", () => {
   assert.equal(housingType(choice("hb2185")), "middle");
 });
 
-test("geometry: counties and states only (no parcel layer), label points inside Pennsylvania", () => {
+test("geometry: Census 1:500,000 states, counties and districts only (no parcel layer); terrain images are local", () => {
   assert.equal(geo.counties.features.length, 67);
   assert.equal(geo.land.features.length, 51);
-  assert.equal(geo.source.license, "Public domain (U.S. Government work, 17 U.S.C. 105)");
+  assert.equal(geo.districts.house.features.length, 203);
+  assert.equal(geo.districts.senate.features.length, 50);
+  assert.equal(geo.license, "Public domain (U.S. Government work, 17 U.S.C. 105)");
+  assert.ok(geo.sources.every((s: { file: string }) => /^cb_2024_.*_500k\.zip$/.test(s.file)));
+  assert.deepEqual(Object.keys(geo).filter((k) => /parcel/i.test(k)), []);
+  const t = JSON.parse(readFileSync(join(ROOT, "app", "public", "hero", "terrain", "terrain.json"), "utf8"));
+  for (const v of Object.values(t.views) as { landcover: { file: string; bytes: number }; relief: { file: string; bytes: number } }[])
+    for (const img of [v.landcover, v.relief]) assert.ok(img.bytes < 2_500_000 && readFileSync(join(ROOT, "app", "public", "hero", "terrain", img.file)).length === img.bytes, img.file);
   const p = labelPoint(geo.land.features.find((f: { properties: { abbr: string } }) => f.properties.abbr === "PA").geometry);
   assert.ok(p.lon > -80.52 && p.lon < -74.69 && p.lat > 39.72 && p.lat < 42.27);
 });
 
 test("hero source: no en or em dashes, no banned words, no parcel layer", () => {
   const dir = join(ROOT, "app", "src", "components", "hero");
-  const files = [...readdirSync(dir).map((f) => join(dir, f)), join(ROOT, "app", "lib", "hero.ts"), join(ROOT, "app", "hero-prototype", "index.html")];
+  const files = [...readdirSync(dir).map((f) => join(dir, f)), join(ROOT, "app", "lib", "hero.ts"), join(ROOT, "app", "scripts", "build-hero-bundles.ts"), join(ROOT, "app", "hero-prototype", "index.html")];
   for (const f of files) {
     const s = readFileSync(f, "utf8");
     assert.doesNotMatch(s, /[–—]/, f);

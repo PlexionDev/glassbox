@@ -3,9 +3,8 @@
  *
  * What: picks the figures the hero shows from the committed freeze-3 outputs and turns them into on-screen text:
  *       the state answer (app/public/bundles/<abbr>/answers.json, read with lib/answers.ts), district figures
- *       (app/public/bundles/pa/districts, read with lib/loader.ts) and, for HB 2185's counties, the committed run file
- *       docs/generated/runs/pa_hb2185.json (only after its statewide range matches the bundle's, so both are the same
- *       result). It also places one column per area (label point and radius) and sets the column height scale.
+ *       (app/public/bundles/pa/districts, read with lib/loader.ts) and the hero bundle (app/public/bundles/hero.json:
+ *       baselines and county figures copied from the committed freeze-3 run files with their JSON Pointers). It also places one column per area (label point and radius) and sets the column height scale.
  * Why:  no invented numbers. Every figure is read, never computed: where the outputs have no figure for an area, a
  *       level or an economy, the hero shows nothing there and says so (AreaSet.gap).
  * Inputs/outputs: plain JSON values; no I/O.
@@ -60,10 +59,14 @@ export interface AreaSet {
   gap: string | null;
 }
 
-/** The committed run file's county figures (docs/generated/runs/pa_hb2185.json; only the fields read here). */
-export interface RunCountyFile {
-  run_id: string;
-  scenarios: { scenario: string; counties?: { geoid: string; name: string; five_year_total: Quant }[]; increment_vs_baseline?: { five_year_total: Quant } }[];
+/** The hero bundle (app/public/bundles/hero.json, app/scripts/build-hero-bundles.ts; only the fields read here). */
+export interface HeroCountyRow { geoid: string; name: string; p10: number; p50: number; p90: number; pointer: string }
+export interface HeroCounties { file: string; run_id: string; pointer: string; rows: HeroCountyRow[] }
+export interface HeroBaseline { abbr: string; name: string; file: string; run_id: string; pointer: string; p10: number; p50: number; p90: number; forecast_years: number[] }
+export interface HeroBundle {
+  baselines: HeroBaseline[];
+  baselines_missing: { abbr: string; name: string; reason: string }[];
+  counties: Record<string, Record<string, Partial<Record<Economy, HeroCounties | null>> & { notes: string[] }>>;
 }
 
 /** Area figures exist for the typical economy only; expansion reuses them where the run says the increment does not move. */
@@ -72,20 +75,16 @@ function economyGap(c: Choice, e: Economy): string | null {
   return `Area figures under a ${e} economy are not in the committed outputs, so no columns are drawn; the statewide answer is shown.`;
 }
 
-export function areaSet(a: AnswersFile, c: Choice, e: Economy, level: Level, b: Bundle | null, runFile: RunCountyFile | null, countyNames: Map<string, string>): AreaSet {
+export function areaSet(a: AnswersFile, c: Choice, e: Economy, level: Level, b: Bundle | null, hero: HeroBundle | null, countyNames: Map<string, string>): AreaSet {
   const figures = new Map<string, AreaFigure>();
-  const eg = economyGap(c, e);
   const label = LEVELS.find((l) => l.id === level)!.label.toLowerCase();
+  const eg = level === "counties" && hero?.counties[a.state_abbr]?.[c.id]?.[e] ? null : economyGap(c, e);
   if (eg) return { level, figures, source: "", gap: eg };
   if (level === "counties") {
-    const sc = runFile?.scenarios.find((s) => s.scenario === c.scenario);
-    const state = sc?.increment_vs_baseline?.five_year_total;
-    const typical = c.conditions.typical!.five_year;
-    // Use the run file only when it is the same result as the bundle's (statewide P10, P50, P90 equal).
-    if (c.id === "hb2185" && sc?.counties && state && state.p10 === typical.p10 && state.p50 === typical.p50 && state.p90 === typical.p90) {
-      for (const k of sc.counties) figures.set(k.geoid, { id: k.geoid, name: k.name, q: k.five_year_total, reached: true });
-      const i = runFile!.scenarios.indexOf(sc);
-      return { level, figures, source: `docs/generated/runs/pa_hb2185.json (run ${runFile!.run_id}), /scenarios/${i}/counties`, gap: null };
+    const k = hero?.counties[a.state_abbr]?.[c.id]?.[e];
+    if (k) {
+      for (const r of k.rows) figures.set(r.geoid, { id: r.geoid, name: r.name, q: { p10: r.p10, p50: r.p50, p90: r.p90 }, reached: true });
+      return { level, figures, source: `${k.file} (run ${k.run_id}), ${k.pointer}`, gap: null };
     }
     const byName = new Map([...countyNames].map(([g, n]) => [n, g]));
     for (const t of c.top_counties) {
@@ -94,7 +93,7 @@ export function areaSet(a: AnswersFile, c: Choice, e: Economy, level: Level, b: 
     }
     return {
       level, figures, source: `app/public/bundles/${a.state_abbr.toLowerCase()}/answers.json, choices[${c.id}].top_counties (run ${a.runs[c.run]?.run_id ?? ""})`,
-      gap: `The committed outputs give county figures for ${billName(c)} in its top ${c.top_counties.length} counties only; House and Senate districts cover every area.`,
+      gap: `The committed run files give county figures for ${billName(c)} in its top ${c.top_counties.length} counties only; House and Senate districts cover every area.`,
     };
   }
   const chamber: Chamber = level;

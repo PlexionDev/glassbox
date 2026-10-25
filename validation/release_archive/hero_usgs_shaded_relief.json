@@ -1,0 +1,7 @@
+{
+  "source_id": "hero_usgs_shaded_relief",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"hero_usgs_shaded_relief","file":"srgy48i200a_nt00311.tar.gz","url":"https://prd-tnm.s3.amazonaws.com/StagedProducts/Small-scale/data/Elevation/srgy48i200a_nt00311.tar.gz","downloaded_at":"2026-10-25T01:39:21.624183+00:00","download_date":"2026-10-25","date_basis":"recorded at acquisition","archived_at":"2026-10-25T01:39:21.624276+00:00","sha256":"5d41455cff494e7cf5af09c51c83797e51bad8df9c03e982dbd4cff33ff66b28","bytes":174027132,"archive_path":"hero_usgs_shaded_relief/2026-10-25/srgy48i200a_nt00311.tar.gz","release_label":null,"publisher_last_modified":"Wed, 09 Dec 2015 16:05:58 GMT","terms_basis":"#d1dcd1cd3e","checks":[]}
+  ]
+}

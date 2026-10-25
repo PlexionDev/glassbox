@@ -1,0 +1,8 @@
+{
+  "source_id": "hero_nlcd",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"hero_nlcd","file":"nlcd_2021_pa_2400x1468.png","url":"https://www.mrlc.gov/geoserver/mrlc_display/wms?service=WMS&version=1.1.1&request=GetMap&layers=NLCD_2021_Land_Cover_L48&styles=&srs=EPSG:3857&bbox=-9061406.6,4750360.5,-8193114.5,5281579.2&width=2400&height=1468&format=image/png8&transparent=true","downloaded_at":"2026-10-25T01:40:32.449742+00:00","download_date":"2026-10-25","date_basis":"recorded at acquisition","archived_at":"2026-10-25T01:40:32.449769+00:00","sha256":"f816c469bcaba44beda2e7ee3fb60c295f6fbddee35dfd50b619088e5549545c","bytes":923664,"archive_path":"hero_nlcd/2026-10-25/nlcd_2021_pa_2400x1468.png","release_label":null,"publisher_last_modified":null,"terms_basis":"#5140a01b84"},
+    {"source_id":"hero_nlcd","file":"nlcd_2021_us_2400x1333.png","url":"https://www.mrlc.gov/geoserver/mrlc_display/wms?service=WMS&version=1.1.1&request=GetMap&layers=NLCD_2021_Land_Cover_L48&styles=&srs=EPSG:3857&bbox=-13914936.3,2777798.0,-7436142.0,6377288.9&width=2400&height=1333&format=image/png8&transparent=true","downloaded_at":"2026-10-25T01:40:29.610662+00:00","download_date":"2026-10-25","date_basis":"recorded at acquisition","archived_at":"2026-10-25T01:40:29.610689+00:00","sha256":"e312b019449b3c1c8bba830d463fc38959f2e6db864b2c164a24f759e34036d9","bytes":725808,"archive_path":"hero_nlcd/2026-10-25/nlcd_2021_us_2400x1333.png","release_label":null,"publisher_last_modified":null,"terms_basis":"#5140a01b84"}
+  ]
+}
