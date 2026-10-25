@@ -1,0 +1,192 @@
+/**
+ * Workspace (docs/GLASSBOX-DASHBOARD-SPEC.md Sections 2 and 3): the view state, its URL, and the series the timeline and
+ * the five-year panel show for a geography, policy and economy.
+ *
+ * What: reads app/public/bundles/pa/history.json (Census BPS permits by type, pipeline/workspace_history.py) and
+ *       app/public/bundles/pa/workspace.json (freeze-3 forecast cites, app/scripts/build-workspace.ts). Every figure is
+ *       read as stored; where a file has no figure the result is null and the screen says "not available". The only
+ *       arithmetic is display arithmetic on history counts (a year's total over its building types, a district's
+ *       unplaced count over its counties), stated where shown.
+ * Inputs/outputs: plain JSON values; no I/O.
+ */
+import type { Economy } from "./answers.ts";
+
+export type GeoKind = "state" | "county" | "house" | "senate";
+export const GEO_KINDS: { id: GeoKind; label: string; one: string }[] = [
+  { id: "state", label: "State", one: "state" },
+  { id: "county", label: "County", one: "county" },
+  { id: "house", label: "House district", one: "House district" },
+  { id: "senate", label: "Senate district", one: "Senate district" },
+];
+export type PolicyId = "current" | "hb2186" | "sb1346" | "hb2185";
+export const POLICIES: PolicyId[] = ["current", "hb2186", "sb1346", "hb2185"];
+export const FIRST_YEAR = 1990;
+
+export interface Geo { kind: GeoKind; id: string | null }
+export interface View { state: string; geo: Geo; policy: PolicyId; economy: Economy; from: number; to: number }
+
+export type Q = [number, number, number];
+export interface Cite { run: string; ptr: string; q: Q | Q[] }
+type Five = Partial<Record<Economy, Cite | null>>;
+
+export interface HistoryFile {
+  years: number[];
+  types: Record<string, string>;
+  adu: string;
+  state_method: string;
+  district_method: string;
+  files: Record<string, { county: string; place: string }>;
+  state: Record<string, (number | null)[]>;
+  counties: Record<string, { name: string } & Record<string, (number | null)[]>>;
+  districts: Record<"house" | "senate", Record<string, Record<string, number[]>>>;
+  unplaced_by_county: Record<string, number[]>;
+  district_counties: Record<"house" | "senate", Record<string, string[]>>;
+}
+export interface WorkspaceFile {
+  forecast_years: number[];
+  runs: Record<string, { path: string; run_id: string; sha256: string; command: string }>;
+  state: { current: { by_year: Cite | null; five_year: Five }; policy: Record<string, { added_by_year: Cite | null; added_five_year: Five; with_policy_five_year: Five }> };
+  counties: Record<string, { name: string; current: { by_year: Cite | null; five_year: Cite | null }; policy: Record<string, Five> }>;
+  districts: Record<"house" | "senate", Record<string, { current: { five_year: Cite | null }; policy: Record<string, Five & { reached?: boolean }> }>>;
+}
+
+// ---------------------------------------------------------------- URL
+
+export function parseView(search: string, lastYear: number): View {
+  const p = new URLSearchParams(search);
+  const [k, id] = (p.get("geo") ?? "state").split(":");
+  const kind = (GEO_KINDS.some((g) => g.id === k) ? k : "state") as GeoKind;
+  const policy = (POLICIES as string[]).includes(p.get("policy") ?? "") ? (p.get("policy") as PolicyId) : "current";
+  const economy = (["typical", "expansion", "downturn"].includes(p.get("economy") ?? "") ? p.get("economy") : "typical") as Economy;
+  const from = Number(p.get("from")) || FIRST_YEAR;
+  const to = Number(p.get("to")) || lastYear;
+  return { state: "PA", geo: { kind, id: kind === "state" ? null : id ?? null }, policy, economy, from: Math.max(FIRST_YEAR, Math.min(from, to - 3)), to: Math.min(lastYear, Math.max(to, from + 3)) };
+}
+
+export function viewQuery(v: View, lastYear: number): string {
+  const p = new URLSearchParams();
+  p.set("state", v.state);
+  p.set("geo", v.geo.kind === "state" || !v.geo.id ? "state" : `${v.geo.kind}:${v.geo.id}`);
+  if (v.policy !== "current") p.set("policy", v.policy);
+  if (v.economy !== "typical") p.set("economy", v.economy);
+  if (v.from !== FIRST_YEAR) p.set("from", String(v.from));
+  if (v.to !== lastYear) p.set("to", String(v.to));
+  return `?${p.toString()}`;
+}
+
+// ---------------------------------------------------------------- series
+
+export interface HistorySeries {
+  years: number[];
+  byType: Record<string, (number | null)[]>;
+  /** District series only: homes in the district's counties that could not be placed, per year (null elsewhere). */
+  unplaced: number[] | null;
+  method: string;
+  source: (year: number) => string;
+}
+
+export function historyFor(h: HistoryFile, geo: Geo): HistorySeries | null {
+  const source = (y: number) => {
+    const f = h.files[String(y)];
+    return geo.kind === "house" || geo.kind === "senate" ? `Census BPS place file ${f?.place.split("/").pop() ?? ""}, allocated to districts (E-181 location basis)` : `Census BPS county file ${f?.county.split("/").pop() ?? ""}`;
+  };
+  if (geo.kind === "state") return { years: h.years, byType: h.state, unplaced: null, method: h.state_method, source };
+  if (!geo.id) return null;
+  if (geo.kind === "county") {
+    const c = h.counties[geo.id];
+    if (!c) return null;
+    const byType = Object.fromEntries(Object.keys(h.types).map((t) => [t, c[t] as (number | null)[]]));
+    return { years: h.years, byType, unplaced: null, method: "county file", source };
+  }
+  const d = h.districts[geo.kind][geo.id];
+  if (!d) return null;
+  const cs = h.district_counties[geo.kind][geo.id] ?? [];
+  const unplaced = h.years.map((_, i) => cs.reduce((s, c) => s + (h.unplaced_by_county[c]?.[i] ?? 0), 0));
+  return { years: h.years, byType: d, unplaced, method: h.district_method, source };
+}
+
+export interface ForecastSeries {
+  years: number[];
+  currentByYear: Cite | null;
+  currentFive: Cite | null;
+  addedByYear: Cite | null;
+  addedFive: Cite | null;
+  withPolicyFive: Cite | null;
+  /** District and bill: false where the bill reaches no home in the district. */
+  reached: boolean | null;
+}
+
+export function forecastFor(w: WorkspaceFile, geo: Geo, policy: PolicyId, economy: Economy): ForecastSeries | null {
+  const years = w.forecast_years;
+  const typical = economy === "typical";
+  if (geo.kind === "state") {
+    const p = policy === "current" ? null : w.state.policy[policy];
+    return {
+      years,
+      currentByYear: typical ? w.state.current.by_year : null,
+      currentFive: w.state.current.five_year[economy] ?? null,
+      addedByYear: p && typical ? p.added_by_year : null,
+      addedFive: p ? p.added_five_year[economy] ?? null : null,
+      withPolicyFive: p ? p.with_policy_five_year[economy] ?? null : null,
+      reached: null,
+    };
+  }
+  if (!geo.id) return null;
+  if (geo.kind === "county") {
+    const c = w.counties[geo.id];
+    if (!c) return null;
+    return {
+      years,
+      currentByYear: typical ? c.current.by_year : null,
+      currentFive: typical ? c.current.five_year : null,
+      addedByYear: null,
+      addedFive: policy === "current" ? null : c.policy[policy]?.[economy] ?? null,
+      withPolicyFive: null,
+      reached: null,
+    };
+  }
+  const d = w.districts[geo.kind][geo.id];
+  if (!d) return null;
+  const p = policy === "current" ? null : d.policy[policy];
+  return {
+    years,
+    currentByYear: null,
+    currentFive: typical ? d.current.five_year : null,
+    addedByYear: null,
+    addedFive: p ? p[economy] ?? null : null,
+    withPolicyFive: null,
+    reached: p ? p.reached ?? null : null,
+  };
+}
+
+export const series = (c: Cite | null): Q[] | null => (c && Array.isArray(c.q[0]) ? (c.q as Q[]) : null);
+export const triple = (c: Cite | null): Q | null => (c && !Array.isArray(c.q[0]) ? (c.q as Q) : null);
+
+export function citeSource(w: WorkspaceFile, c: Cite | null): string {
+  if (!c) return "";
+  const r = w.runs[c.run];
+  return r ? `freeze-3 run ${r.run_id}, ${c.ptr}` : c.ptr;
+}
+
+/** A year's history total over its building types; null when any type is missing that year. */
+export function yearTotal(h: HistorySeries, i: number): number | null {
+  let s = 0;
+  for (const v of Object.values(h.byType)) {
+    const x = v[i];
+    if (x === null || x === undefined) return null;
+    s += x;
+  }
+  return s;
+}
+
+export function geoName(h: HistoryFile, geo: Geo, districtNames: Record<string, string>): string {
+  if (geo.kind === "state") return "Pennsylvania";
+  if (!geo.id) return "";
+  if (geo.kind === "county") return h.counties[geo.id]?.name ?? geo.id;
+  return districtNames[`${geo.kind}:${geo.id}`] ?? `${geo.kind === "house" ? "State House" : "State Senate"} District ${Number(geo.id)}`;
+}
+
+/** On-screen text has no en or em dashes. */
+export function plainText(s: string): string {
+  return s.replace(/(\d)\s*[\u2013\u2014]\s*(\d)/g, "$1 to $2").replace(/\s*[\u2013\u2014]\s*/g, ", ");
+}

@@ -87,6 +87,18 @@
   --hero-col-middle: #f0a12c;
   --hero-col-baseline: #50627a;
   --hero-col-light: #f7fbff;
+
+  /* workspace timeline (placeholder theme) */
+  --ws-type-1: #8fb0d9;
+  --ws-type-24: #e3a857;
+  --ws-type-5: #6b7fa8;
+  --ws-band: rgba(47, 99, 230, 0.16);
+  --ws-band-strong: rgba(47, 99, 230, 0.35);
+  --ws-median: #1d3f9e;
+  --ws-added: rgba(32, 140, 96, 0.35);
+  --ws-added-strong: #1d8a5c;
+  --ws-gap: rgba(93, 110, 130, 0.12);
+  --ws-brush: rgba(47, 99, 230, 0.12);
 }
 @media (prefers-color-scheme: dark) {
   :root {
