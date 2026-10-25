@@ -1225,3 +1225,5 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-25 | Claude Code / Claude Opus 5.5 | Merged builder economics spec | Branch reviewed; tests and golden green on the merge |
 | 2026-10-25 | Claude Code / Claude Opus 5.5 | Added docs/GLASSBOX-ACCURACY-SPEC.md from Paul's spec; one wording substitution required by R13 | Diffed against the source; Rules Gate passes |
 | 2026-10-25 | Claude Code / Claude Opus 5.5 | Merged accuracy spec | Branch reviewed; tests and golden green on the merge |
+| 2026-10-25 | Claude Code / Claude Opus 5.5 | Added docs/GENERATORS-SPEC.md from Paul's spec; one wording substitution required by R19 | Diffed against the source; Rules Gate passes |
+| 2026-10-25 | Claude Code / Claude Opus 5.5 | Merged generators spec | Branch reviewed; tests and golden green on the merge |
