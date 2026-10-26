@@ -1,0 +1,742 @@
+{
+ "experiment": "E-187",
+ "amendment": 3,
+ "date": "2026-10-26",
+ "decision": "D-310",
+ "ruling": "Paul (2026-10-26), verbatim: \"Redirects: (b), follow up to 5 redirects within the same organisation's domain, log every hop, refuse any that leave it; this only lets the survey read terms, not admit states. 2. Colorado: (b), keep it out. 3. DC: (c), count it as defined, but any pass must also hold with DC left out; disclose it as a single-county state.\"",
+ "kind": "dated amendment before scoring: Nebraska added (survey under D-310) and the DC rule (D-310)",
+ "built_by": "validation/accuracy/partc_multistate_amendment3.py",
+ "registration": "validation/accuracy/partC_multistate_registration_DRAFT.json",
+ "registration_sha256": "421466115f5dcb53a25962a63f1bd8a831624557f2d1024f84c29e20041cc652",
+ "registration_commit": "94280f0b6be59886374906b9141aaf53c6b83d8a",
+ "amends": [
+  "validation/accuracy/e187_amendment_1.json",
+  "validation/accuracy/e187_amendment_2.json"
+ ],
+ "amendment_2_sha256": "d47220e177b50856a214833097faf5f9bf919c23a01ef44000a08ea16584f7eb",
+ "registration_unchanged": true,
+ "nothing_scored": true,
+ "outcomes_read": false,
+ "outcomes_note": "Survey reads (terms, licence, metadata, field lists, code table and count queries) only; no NE record is requested before this amendment is pushed. No outcome, year-built value or recent-construction field read; no gated file opened.",
+ "states_added": {
+  "NE": {
+   "why": "clears the bar: disclaimer-only terms (OCIO item licenseInfo), a keyless layer reachable once the guard follows gis.ne.gov's robots.txt redirect within ne.gov (D-310; the hop is logged), a land-use field (Property_Parcel_Type; code table: Title 350 Chapter 10 section 005.02) and a lot-size field. 93 counties: 91 at P1 or P2; Lancaster (no parcel type) and Sioux (use 0.91) below the use cut-off; 15 flagged by D-042 (0.31 to 0.75) and kept out; 76 usable",
+   "acquisition": {
+    "state": "NE",
+    "state_fips": "31",
+    "service": "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0",
+    "geometry": "none requested (returnGeometry=false)",
+    "max_record_count": 2000,
+    "terms_class": "disclaimer-only",
+    "terms_quote": "This information is for general use and analysis, but the authority of this information lies with the counties.",
+    "lot_size": {
+     "field": "GIS_Acres",
+     "fallback": [
+      "Acres_Deeded",
+      "Shape__Area"
+     ],
+     "kind": "acres (GIS), else deeded acres, else the polygon area attribute (geometry fallback, flagged)",
+     "nonnull": "GIS_Acres > 0 OR Acres_Deeded > 0 OR Shape__Area > 0"
+    },
+    "residential": {
+     "where": "Property_Parcel_Type = '01' AND Property_Parcel_Status = '01'",
+     "definition": "single_unit_any",
+     "basis": "Nebraska Title 350 Chapter 10 section 005.02 property classification code: parcel type 1 Single Family, status 1 Improved"
+    },
+    "fields_kept": [
+     "State_PID",
+     "Parcel_ID",
+     "County_ID",
+     "GIS_Acres",
+     "Acres_Deeded",
+     "Shape__Area",
+     "Land_Value",
+     "Improvements_Value",
+     "Other_Impr_Value",
+     "Ag_Land_Value",
+     "Total_Assessed_Value",
+     "Classification_Code",
+     "Property_Parcel_Status",
+     "Property_Parcel_Type",
+     "Property_SubClass",
+     "Parcel_Size",
+     "Zoning",
+     "ImpSF"
+    ],
+    "fields_gated": [
+     "BuildingYear"
+    ],
+    "never_requested": [
+     "Situs_Address",
+     "Ph_ address fields",
+     "GeoCode",
+     "Legal_Description",
+     "Twn",
+     "Sect",
+     "Rng",
+     "Qrt",
+     "Subdivision",
+     "ASSRLOC",
+     "Location",
+     "City_Size",
+     "Ownership_Type",
+     "TAXDIST",
+     "School_District fields",
+     "Source_Document",
+     "Sales_Date",
+     "Sales_Value",
+     "Sale_Useability",
+     "CAMAUpdate",
+     "ShapeUpdate",
+     "Parcel_URL",
+     "RCN",
+     "QualImp",
+     "CondImp",
+     "Neighborhood",
+     "Irrigation_Type"
+    ],
+    "counties": [
+     {
+      "geoid": "31001",
+      "county": "Adams County",
+      "tier": "P1",
+      "where": "County_ID = '001'",
+      "parcels_survey": 17676
+     },
+     {
+      "geoid": "31003",
+      "county": "Antelope County",
+      "tier": "P1",
+      "where": "County_ID = '003'",
+      "parcels_survey": 7711
+     },
+     {
+      "geoid": "31011",
+      "county": "Boone County",
+      "tier": "P1",
+      "where": "County_ID = '011'",
+      "parcels_survey": 6077
+     },
+     {
+      "geoid": "31013",
+      "county": "Box Butte County",
+      "tier": "P1",
+      "where": "County_ID = '013'",
+      "parcels_survey": 8098
+     },
+     {
+      "geoid": "31015",
+      "county": "Boyd County",
+      "tier": "P2",
+      "where": "County_ID = '015'",
+      "parcels_survey": 3840
+     },
+     {
+      "geoid": "31017",
+      "county": "Brown County",
+      "tier": "P1",
+      "where": "County_ID = '017'",
+      "parcels_survey": 5053
+     },
+     {
+      "geoid": "31019",
+      "county": "Buffalo County",
+      "tier": "P1",
+      "where": "County_ID = '019'",
+      "parcels_survey": 26156
+     },
+     {
+      "geoid": "31021",
+      "county": "Burt County",
+      "tier": "P2",
+      "where": "County_ID = '021'",
+      "parcels_survey": 7214
+     },
+     {
+      "geoid": "31023",
+      "county": "Butler County",
+      "tier": "P1",
+      "where": "County_ID = '023'",
+      "parcels_survey": 8626
+     },
+     {
+      "geoid": "31025",
+      "county": "Cass County",
+      "tier": "P1",
+      "where": "County_ID = '025'",
+      "parcels_survey": 21429
+     },
+     {
+      "geoid": "31027",
+      "county": "Cedar County",
+      "tier": "P1",
+      "where": "County_ID = '027'",
+      "parcels_survey": 8811
+     },
+     {
+      "geoid": "31029",
+      "county": "Chase County",
+      "tier": "P1",
+      "where": "County_ID = '029'",
+      "parcels_survey": 5000
+     },
+     {
+      "geoid": "31033",
+      "county": "Cheyenne County",
+      "tier": "P1",
+      "where": "County_ID = '033'",
+      "parcels_survey": 9234
+     },
+     {
+      "geoid": "31035",
+      "county": "Clay County",
+      "tier": "P2",
+      "where": "County_ID = '035'",
+      "parcels_survey": 7686
+     },
+     {
+      "geoid": "31037",
+      "county": "Colfax County",
+      "tier": "P1",
+      "where": "County_ID = '037'",
+      "parcels_survey": 8410
+     },
+     {
+      "geoid": "31039",
+      "county": "Cuming County",
+      "tier": "P1",
+      "where": "County_ID = '039'",
+      "parcels_survey": 8898
+     },
+     {
+      "geoid": "31041",
+      "county": "Custer County",
+      "tier": "P2",
+      "where": "County_ID = '041'",
+      "parcels_survey": 15494
+     },
+     {
+      "geoid": "31043",
+      "county": "Dakota County",
+      "tier": "P1",
+      "where": "County_ID = '043'",
+      "parcels_survey": 10142
+     },
+     {
+      "geoid": "31045",
+      "county": "Dawes County",
+      "tier": "P1",
+      "where": "County_ID = '045'",
+      "parcels_survey": 7422
+     },
+     {
+      "geoid": "31047",
+      "county": "Dawson County",
+      "tier": "P1",
+      "where": "County_ID = '047'",
+      "parcels_survey": 16131
+     },
+     {
+      "geoid": "31049",
+      "county": "Deuel County",
+      "tier": "P1",
+      "where": "County_ID = '049'",
+      "parcels_survey": 2463
+     },
+     {
+      "geoid": "31051",
+      "county": "Dixon County",
+      "tier": "P1",
+      "where": "County_ID = '051'",
+      "parcels_survey": 6201
+     },
+     {
+      "geoid": "31053",
+      "county": "Dodge County",
+      "tier": "P1",
+      "where": "County_ID = '053'",
+      "parcels_survey": 21049
+     },
+     {
+      "geoid": "31055",
+      "county": "Douglas County",
+      "tier": "P1",
+      "where": "County_ID = '055'",
+      "parcels_survey": 216651
+     },
+     {
+      "geoid": "31057",
+      "county": "Dundy County",
+      "tier": "P2",
+      "where": "County_ID = '057'",
+      "parcels_survey": 3811
+     },
+     {
+      "geoid": "31059",
+      "county": "Fillmore County",
+      "tier": "P1",
+      "where": "County_ID = '059'",
+      "parcels_survey": 6925
+     },
+     {
+      "geoid": "31061",
+      "county": "Franklin County",
+      "tier": "P2",
+      "where": "County_ID = '061'",
+      "parcels_survey": 5414
+     },
+     {
+      "geoid": "31065",
+      "county": "Furnas County",
+      "tier": "P2",
+      "where": "County_ID = '065'",
+      "parcels_survey": 6923
+     },
+     {
+      "geoid": "31067",
+      "county": "Gage County",
+      "tier": "P1",
+      "where": "County_ID = '067'",
+      "parcels_survey": 17795
+     },
+     {
+      "geoid": "31069",
+      "county": "Garden County",
+      "tier": "P1",
+      "where": "County_ID = '069'",
+      "parcels_survey": 4576
+     },
+     {
+      "geoid": "31071",
+      "county": "Garfield County",
+      "tier": "P1",
+      "where": "County_ID = '071'",
+      "parcels_survey": 2685
+     },
+     {
+      "geoid": "31077",
+      "county": "Greeley County",
+      "tier": "P1",
+      "where": "County_ID = '077'",
+      "parcels_survey": 3490
+     },
+     {
+      "geoid": "31079",
+      "county": "Hall County",
+      "tier": "P1",
+      "where": "County_ID = '079'",
+      "parcels_survey": 28913
+     },
+     {
+      "geoid": "31081",
+      "county": "Hamilton County",
+      "tier": "P1",
+      "where": "County_ID = '081'",
+      "parcels_survey": 8241
+     },
+     {
+      "geoid": "31083",
+      "county": "Harlan County",
+      "tier": "P1",
+      "where": "County_ID = '083'",
+      "parcels_survey": 4883
+     },
+     {
+      "geoid": "31087",
+      "county": "Hitchcock County",
+      "tier": "P1",
+      "where": "County_ID = '087'",
+      "parcels_survey": 4298
+     },
+     {
+      "geoid": "31089",
+      "county": "Holt County",
+      "tier": "P1",
+      "where": "County_ID = '089'",
+      "parcels_survey": 12835
+     },
+     {
+      "geoid": "31091",
+      "county": "Hooker County",
+      "tier": "P1",
+      "where": "County_ID = '091'",
+      "parcels_survey": 1901
+     },
+     {
+      "geoid": "31093",
+      "county": "Howard County",
+      "tier": "P1",
+      "where": "County_ID = '093'",
+      "parcels_survey": 6110
+     },
+     {
+      "geoid": "31095",
+      "county": "Jefferson County",
+      "tier": "P1",
+      "where": "County_ID = '095'",
+      "parcels_survey": 7634
+     },
+     {
+      "geoid": "31097",
+      "county": "Johnson County",
+      "tier": "P2",
+      "where": "County_ID = '097'",
+      "parcels_survey": 4967
+     },
+     {
+      "geoid": "31099",
+      "county": "Kearney County",
+      "tier": "P1",
+      "where": "County_ID = '099'",
+      "parcels_survey": 5826
+     },
+     {
+      "geoid": "31101",
+      "county": "Keith County",
+      "tier": "P1",
+      "where": "County_ID = '101'",
+      "parcels_survey": 9408
+     },
+     {
+      "geoid": "31105",
+      "county": "Kimball County",
+      "tier": "P1",
+      "where": "County_ID = '105'",
+      "parcels_survey": 4724
+     },
+     {
+      "geoid": "31111",
+      "county": "Lincoln County",
+      "tier": "P1",
+      "where": "County_ID = '111'",
+      "parcels_survey": 23404
+     },
+     {
+      "geoid": "31115",
+      "county": "Loup County",
+      "tier": "P2",
+      "where": "County_ID = '115'",
+      "parcels_survey": 1880
+     },
+     {
+      "geoid": "31119",
+      "county": "Madison County",
+      "tier": "P1",
+      "where": "County_ID = '119'",
+      "parcels_survey": 19462
+     },
+     {
+      "geoid": "31121",
+      "county": "Merrick County",
+      "tier": "P1",
+      "where": "County_ID = '121'",
+      "parcels_survey": 7023
+     },
+     {
+      "geoid": "31123",
+      "county": "Morrill County",
+      "tier": "P1",
+      "where": "County_ID = '123'",
+      "parcels_survey": 7459
+     },
+     {
+      "geoid": "31125",
+      "county": "Nance County",
+      "tier": "P1",
+      "where": "County_ID = '125'",
+      "parcels_survey": 4666
+     },
+     {
+      "geoid": "31127",
+      "county": "Nemaha County",
+      "tier": "P2",
+      "where": "County_ID = '127'",
+      "parcels_survey": 6683
+     },
+     {
+      "geoid": "31129",
+      "county": "Nuckolls County",
+      "tier": "P2",
+      "where": "County_ID = '129'",
+      "parcels_survey": 6164
+     },
+     {
+      "geoid": "31131",
+      "county": "Otoe County",
+      "tier": "P1",
+      "where": "County_ID = '131'",
+      "parcels_survey": 12548
+     },
+     {
+      "geoid": "31133",
+      "county": "Pawnee County",
+      "tier": "P2",
+      "where": "County_ID = '133'",
+      "parcels_survey": 4259
+     },
+     {
+      "geoid": "31135",
+      "county": "Perkins County",
+      "tier": "P1",
+      "where": "County_ID = '135'",
+      "parcels_survey": 4747
+     },
+     {
+      "geoid": "31137",
+      "county": "Phelps County",
+      "tier": "P1",
+      "where": "County_ID = '137'",
+      "parcels_survey": 7664
+     },
+     {
+      "geoid": "31139",
+      "county": "Pierce County",
+      "tier": "P1",
+      "where": "County_ID = '139'",
+      "parcels_survey": 6473
+     },
+     {
+      "geoid": "31141",
+      "county": "Platte County",
+      "tier": "P1",
+      "where": "County_ID = '141'",
+      "parcels_survey": 19851
+     },
+     {
+      "geoid": "31143",
+      "county": "Polk County",
+      "tier": "P1",
+      "where": "County_ID = '143'",
+      "parcels_survey": 5724
+     },
+     {
+      "geoid": "31145",
+      "county": "Red Willow County",
+      "tier": "P1",
+      "where": "County_ID = '145'",
+      "parcels_survey": 8686
+     },
+     {
+      "geoid": "31147",
+      "county": "Richardson County",
+      "tier": "P1",
+      "where": "County_ID = '147'",
+      "parcels_survey": 9616
+     },
+     {
+      "geoid": "31149",
+      "county": "Rock County",
+      "tier": "P2",
+      "where": "County_ID = '149'",
+      "parcels_survey": 3291
+     },
+     {
+      "geoid": "31151",
+      "county": "Saline County",
+      "tier": "P1",
+      "where": "County_ID = '151'",
+      "parcels_survey": 10847
+     },
+     {
+      "geoid": "31153",
+      "county": "Sarpy County",
+      "tier": "P1",
+      "where": "County_ID = '153'",
+      "parcels_survey": 76709
+     },
+     {
+      "geoid": "31155",
+      "county": "Saunders County",
+      "tier": "P1",
+      "where": "County_ID = '155'",
+      "parcels_survey": 17923
+     },
+     {
+      "geoid": "31157",
+      "county": "Scotts Bluff County",
+      "tier": "P1",
+      "where": "County_ID = '157'",
+      "parcels_survey": 21443
+     },
+     {
+      "geoid": "31159",
+      "county": "Seward County",
+      "tier": "P1",
+      "where": "County_ID = '159'",
+      "parcels_survey": 11461
+     },
+     {
+      "geoid": "31161",
+      "county": "Sheridan County",
+      "tier": "P1",
+      "where": "County_ID = '161'",
+      "parcels_survey": 8802
+     },
+     {
+      "geoid": "31167",
+      "county": "Stanton County",
+      "tier": "P1",
+      "where": "County_ID = '167'",
+      "parcels_survey": 5943
+     },
+     {
+      "geoid": "31169",
+      "county": "Thayer County",
+      "tier": "P1",
+      "where": "County_ID = '169'",
+      "parcels_survey": 5904
+     },
+     {
+      "geoid": "31171",
+      "county": "Thomas County",
+      "tier": "P2",
+      "where": "County_ID = '171'",
+      "parcels_survey": 1722
+     },
+     {
+      "geoid": "31175",
+      "county": "Valley County",
+      "tier": "P2",
+      "where": "County_ID = '175'",
+      "parcels_survey": 4752
+     },
+     {
+      "geoid": "31177",
+      "county": "Washington County",
+      "tier": "P1",
+      "where": "County_ID = '177'",
+      "parcels_survey": 13248
+     },
+     {
+      "geoid": "31179",
+      "county": "Wayne County",
+      "tier": "P1",
+      "where": "County_ID = '179'",
+      "parcels_survey": 6400
+     },
+     {
+      "geoid": "31181",
+      "county": "Webster County",
+      "tier": "P2",
+      "where": "County_ID = '181'",
+      "parcels_survey": 4689
+     },
+     {
+      "geoid": "31185",
+      "county": "York County",
+      "tier": "P2",
+      "where": "County_ID = '185'",
+      "parcels_survey": 10503
+     }
+    ],
+    "parcels_survey": 966777
+   },
+   "outcomes_already_seen": "county permit totals in the test window read in the national baseline back-tests (E-058, E-108b, E-117); no Nebraska case or retrocast"
+  }
+ },
+ "states_not_added": {
+  "IN": "robots.txt redirects within in.gov (4 hops, logged) to the portal home page, an HTML page: unreadable, refused",
+  "IA": "robots read after one same-domain redirect, but the parcel service is not started and no other parcel service is listed",
+  "CO": "Paul (D-310): keep it out; terms that are not clearly open stay out (no-resale clause)",
+  "MA, OH": "still unreachable (MA robots HTTP 502; Ohio hosts HTTP 500 or no answer)"
+ },
+ "dc_rule": {
+  "rule": "DC (FIPS 11) counts as a state, as protocol v2.3 defines states by FIPS code; any PASS must also hold with DC left out: every gating component is scored with and without DC's rows and passes only if both pass. DC is disclosed as a single-county state (one county-equivalent, 11001) in the plan and in every E-187 report",
+  "adequacy_with_dc": {
+   "states": 9,
+   "counties": 246,
+   "rows": 15724,
+   "pass_possible_gated_design": false,
+   "components": {
+    "time_series": {
+     "independent_periods": {
+      "have": 4,
+      "need": 4
+     },
+     "macro_episodes_covered": {
+      "have": 4,
+      "need": 3
+     },
+     "states": {
+      "have": 9,
+      "need": 10
+     },
+     "rows": {
+      "have": 15724,
+      "need": 200
+     }
+    },
+    "calibration_pooled": {
+     "rows": {
+      "have": 15724,
+      "need": 100
+     },
+     "clusters": {
+      "have": 9,
+      "need": 10
+     },
+     "independent_periods": {
+      "have": 4,
+      "need": 3
+     }
+    }
+   }
+  },
+  "adequacy_without_dc": {
+   "states": 8,
+   "counties": 245,
+   "rows": 15660,
+   "pass_possible_gated_design": false,
+   "components": {
+    "time_series": {
+     "independent_periods": {
+      "have": 4,
+      "need": 4
+     },
+     "macro_episodes_covered": {
+      "have": 4,
+      "need": 3
+     },
+     "states": {
+      "have": 8,
+      "need": 10
+     },
+     "rows": {
+      "have": 15660,
+      "need": 200
+     }
+    },
+    "calibration_pooled": {
+     "rows": {
+      "have": 15660,
+      "need": 100
+     },
+     "clusters": {
+      "have": 8,
+      "need": 10
+     },
+     "independent_periods": {
+      "have": 4,
+      "need": 3
+     }
+    }
+   }
+  }
+ },
+ "universe_after": {
+  "states": 9,
+  "counties": 246,
+  "counties_by_state": {
+   "11": 1,
+   "24": 22,
+   "27": 29,
+   "31": 76,
+   "34": 4,
+   "36": 33,
+   "37": 31,
+   "42": 11,
+   "55": 39
+  }
+ },
+ "gate_after": "report_only: 9 states with DC (8 without) against 10; pass_possible for the gated design False with DC and False without"
+}

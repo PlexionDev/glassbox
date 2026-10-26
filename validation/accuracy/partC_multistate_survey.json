@@ -4563,7 +4563,7 @@
    "named": false,
    "layer": "Parcel Boundaries of Indiana Current (IndianaMap)",
    "service": "https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_Current/FeatureServer/0",
-   "reachable": "no: the guard refused gisdata.in.gov (its robots.txt redirected while being read); gis.in.gov did not answer",
+   "reachable": "no: re-read under D-310 (redirects followed within in.gov, every hop logged): gisdata.in.gov/robots.txt redirects in 4 hops to the portal home page, an HTML page, so the robots rules are unreadable and the guard refuses (2026-10-26); gis.in.gov did not answer",
    "terms_class": "disclaimer-only",
    "terms_quote": "This product is provided \"AS IS\"",
    "fields": null,
@@ -5316,7 +5316,7 @@
    "layer": "Colorado Public Parcels (OIT GIS)",
    "service": "https://gis.colorado.gov/public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/FeatureServer/0",
    "reachable": "yes (gis.colorado.gov: robots allow the project User-Agent)",
-   "terms_class": "needs ruling",
+   "terms_class": "restricted (D-310)",
    "terms_quote": "Resale of this data is strictly forbidden.",
    "fields": "landSqft and landAcres (lot), landUseCde (use), apprValTot (total only); no land and building split, no year built",
    "coverage": "counties that share with the state",
@@ -5324,7 +5324,7 @@
    "counties_in_layer": null,
    "usable_counties": 0,
    "qualifies": false,
-   "why": "terms needs ruling",
+   "why": "terms restricted (D-310)",
    "counties": {}
   },
   {
@@ -5385,19 +5385,1901 @@
    "state": "NE",
    "state_fips": "31",
    "named": false,
-   "layer": "Nebraska Statewide Parcels External",
+   "layer": "Nebraska Statewide Parcels (OCIO, from county CAMA and GIS), StatewideParcelsExternal",
    "service": "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0",
-   "reachable": "no: the guard refused gis.ne.gov (its robots.txt redirected while being read)",
-   "terms_class": "not read",
-   "terms_quote": null,
-   "fields": null,
-   "coverage": null,
-   "vintage": null,
-   "counties_in_layer": null,
-   "usable_counties": 0,
-   "qualifies": false,
-   "why": "not reachable through the guard (terms not read)",
-   "counties": {}
+   "reachable": "yes under D-310: gis.ne.gov/robots.txt redirects once within ne.gov (to /portal/home/robots.txt; hop logged), whose rules allow the project User-Agent; keyless",
+   "terms_class": "disclaimer-only",
+   "terms_quote": "This information is for general use and analysis, but the authority of this information lies with the counties.",
+   "fields": {
+    "lot_size": "GIS_Acres",
+    "land_value": "Land_Value",
+    "building_value": "Improvements_Value",
+    "use": "Property_Parcel_Type",
+    "year_built": "BuildingYear"
+   },
+   "coverage": "all 93 counties",
+   "vintage": "2025 (statewide parcel dataset for 2025 parcels)",
+   "counties_in_layer": 93,
+   "usable_counties": 76,
+   "qualifies": true,
+   "why": "clear terms, reachable keyless layer, land-use and lot-size fields; 76 counties usable (P2 or better, D-042 sanity not flagged)",
+   "counties": {
+    "31001": {
+     "county": "Adams County",
+     "parcels": 17676,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.993,
+      "building_value": 1.0,
+      "use": 0.9975,
+      "year_built": 0.9874
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 10325,
+      "acs_homes": 10678.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9867,
+      "status": "pass"
+     }
+    },
+    "31003": {
+     "county": "Antelope County",
+     "parcels": 7711,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.997,
+      "year_built": 0.9291
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 2327,
+      "acs_homes": 2883.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8236,
+      "status": "pass"
+     }
+    },
+    "31005": {
+     "county": "Arthur County",
+     "parcels": 1118,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9902,
+      "year_built": 0.9612
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 103,
+      "acs_homes": 195.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.539,
+      "status": "flagged"
+     },
+     "kept_out": "D-042 sanity flagged (outside +/-25%); kept out until explained"
+    },
+    "31007": {
+     "county": "Banner County",
+     "parcels": 1866,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9925,
+      "year_built": 0.8447
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 103,
+      "acs_homes": 343.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.3064,
+      "status": "flagged"
+     },
+     "kept_out": "D-042 sanity flagged (outside +/-25%); kept out until explained"
+    },
+    "31009": {
+     "county": "Blaine County",
+     "parcels": 1693,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9864,
+      "year_built": 0.8661
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 127,
+      "acs_homes": 241.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.5377,
+      "status": "flagged"
+     },
+     "kept_out": "D-042 sanity flagged (outside +/-25%); kept out until explained"
+    },
+    "31011": {
+     "county": "Boone County",
+     "parcels": 6077,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.999,
+      "building_value": 1.0,
+      "use": 0.9972,
+      "year_built": 0.925
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 1907,
+      "acs_homes": 2334.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8337,
+      "status": "pass"
+     }
+    },
+    "31013": {
+     "county": "Box Butte County",
+     "parcels": 8098,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9998,
+      "year_built": 0.9371
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 3689,
+      "acs_homes": 4031.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9338,
+      "status": "pass"
+     }
+    },
+    "31015": {
+     "county": "Boyd County",
+     "parcels": 3840,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9914,
+      "year_built": 0.8444
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 771,
+      "acs_homes": 1004.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.7836,
+      "status": "pass"
+     }
+    },
+    "31017": {
+     "county": "Brown County",
+     "parcels": 5053,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9986,
+      "year_built": 0.9123
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 1288,
+      "acs_homes": 1391.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9448,
+      "status": "pass"
+     }
+    },
+    "31019": {
+     "county": "Buffalo County",
+     "parcels": 26156,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9914,
+      "year_built": 0.9834
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 14111,
+      "acs_homes": 15365.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9371,
+      "status": "pass"
+     }
+    },
+    "31021": {
+     "county": "Burt County",
+     "parcels": 7214,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.7872,
+      "building_value": 1.0,
+      "use": 0.9981,
+      "year_built": 0.9481
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 2679,
+      "acs_homes": 2784.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9819,
+      "status": "pass"
+     }
+    },
+    "31023": {
+     "county": "Butler County",
+     "parcels": 8626,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9991,
+      "year_built": 0.9267
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 2812,
+      "acs_homes": 3453.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.831,
+      "status": "pass"
+     }
+    },
+    "31025": {
+     "county": "Cass County",
+     "parcels": 21429,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9992,
+      "building_value": 1.0,
+      "use": 0.9973,
+      "year_built": 0.9474
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 10356,
+      "acs_homes": 10714.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9863,
+      "status": "pass"
+     }
+    },
+    "31027": {
+     "county": "Cedar County",
+     "parcels": 8811,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9998,
+      "year_built": 0.9406
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 2743,
+      "acs_homes": 3547.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.7891,
+      "status": "pass"
+     }
+    },
+    "31029": {
+     "county": "Chase County",
+     "parcels": 5000,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9986,
+      "building_value": 1.0,
+      "use": 0.9982,
+      "year_built": 0.9533
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 1391,
+      "acs_homes": 1690.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8399,
+      "status": "pass"
+     }
+    },
+    "31031": {
+     "county": "Cherry County",
+     "parcels": 15707,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9976,
+      "year_built": 0.9138
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 1810,
+      "acs_homes": 2472.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.7471,
+      "status": "flagged"
+     },
+     "kept_out": "D-042 sanity flagged (outside +/-25%); kept out until explained"
+    },
+    "31033": {
+     "county": "Cheyenne County",
+     "parcels": 9234,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9938,
+      "year_built": 0.9524
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 3737,
+      "acs_homes": 3750.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 1.0169,
+      "status": "pass"
+     }
+    },
+    "31035": {
+     "county": "Clay County",
+     "parcels": 7686,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9999,
+      "year_built": 0.8527
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 2532,
+      "acs_homes": 2518.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 1.0261,
+      "status": "pass"
+     }
+    },
+    "31037": {
+     "county": "Colfax County",
+     "parcels": 8410,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9993,
+      "building_value": 1.0,
+      "use": 0.9961,
+      "year_built": 0.9425
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 2972,
+      "acs_homes": 3299.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9193,
+      "status": "pass"
+     }
+    },
+    "31039": {
+     "county": "Cuming County",
+     "parcels": 8898,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.988,
+      "year_built": 0.9576
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 2640,
+      "acs_homes": 3537.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.7616,
+      "status": "pass"
+     }
+    },
+    "31041": {
+     "county": "Custer County",
+     "parcels": 15494,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9997,
+      "building_value": 1.0,
+      "use": 0.9942,
+      "year_built": 0.885
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 3878,
+      "acs_homes": 4772.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8292,
+      "status": "pass"
+     }
+    },
+    "31043": {
+     "county": "Dakota County",
+     "parcels": 10142,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9998,
+      "building_value": 1.0,
+      "use": 0.9978,
+      "year_built": 0.973
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 5551,
+      "acs_homes": 5594.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 1.0126,
+      "status": "pass"
+     }
+    },
+    "31045": {
+     "county": "Dawes County",
+     "parcels": 7422,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9993,
+      "year_built": 0.9452
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 2735,
+      "acs_homes": 3034.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9198,
+      "status": "pass"
+     }
+    },
+    "31047": {
+     "county": "Dawson County",
+     "parcels": 16131,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9992,
+      "building_value": 1.0,
+      "use": 0.9973,
+      "year_built": 0.9537
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 7278,
+      "acs_homes": 7693.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9654,
+      "status": "pass"
+     }
+    },
+    "31049": {
+     "county": "Deuel County",
+     "parcels": 2463,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9959,
+      "year_built": 0.9529
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 764,
+      "acs_homes": 934.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8347,
+      "status": "pass"
+     }
+    },
+    "31051": {
+     "county": "Dixon County",
+     "parcels": 6201,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9931,
+      "year_built": 0.9576
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 1865,
+      "acs_homes": 2279.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.835,
+      "status": "pass"
+     }
+    },
+    "31053": {
+     "county": "Dodge County",
+     "parcels": 21049,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9898,
+      "year_built": 0.9895
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 12585,
+      "acs_homes": 13119.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9789,
+      "status": "pass"
+     }
+    },
+    "31055": {
+     "county": "Douglas County",
+     "parcels": 216651,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9975,
+      "building_value": 1.0,
+      "use": 0.9993,
+      "year_built": 1.0
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 176817,
+      "acs_homes": 175155.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 1.0301,
+      "status": "pass"
+     }
+    },
+    "31057": {
+     "county": "Dundy County",
+     "parcels": 3811,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9987,
+      "building_value": 1.0,
+      "use": 0.9987,
+      "year_built": 0.8813
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 758,
+      "acs_homes": 870.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.889,
+      "status": "pass"
+     }
+    },
+    "31059": {
+     "county": "Fillmore County",
+     "parcels": 6925,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9908,
+      "year_built": 0.9412
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 2328,
+      "acs_homes": 2464.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9641,
+      "status": "pass"
+     }
+    },
+    "31061": {
+     "county": "Franklin County",
+     "parcels": 5414,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9963,
+      "year_built": 0.8434
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 1354,
+      "acs_homes": 1416.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9757,
+      "status": "pass"
+     }
+    },
+    "31063": {
+     "county": "Frontier County",
+     "parcels": 4246,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9987,
+      "building_value": 1.0,
+      "use": 0.9927,
+      "year_built": 0.9529
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 764,
+      "acs_homes": 1109.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.703,
+      "status": "flagged"
+     },
+     "kept_out": "D-042 sanity flagged (outside +/-25%); kept out until explained"
+    },
+    "31065": {
+     "county": "Furnas County",
+     "parcels": 6923,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9923,
+      "year_built": 0.8951
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 2155,
+      "acs_homes": 2217.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9919,
+      "status": "pass"
+     }
+    },
+    "31067": {
+     "county": "Gage County",
+     "parcels": 17795,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9985,
+      "building_value": 1.0,
+      "use": 0.9999,
+      "year_built": 0.9551
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 8177,
+      "acs_homes": 8963.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9309,
+      "status": "pass"
+     }
+    },
+    "31069": {
+     "county": "Garden County",
+     "parcels": 4576,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9972,
+      "year_built": 0.9132
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 876,
+      "acs_homes": 1071.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8346,
+      "status": "pass"
+     }
+    },
+    "31071": {
+     "county": "Garfield County",
+     "parcels": 2685,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9759,
+      "building_value": 1.0,
+      "use": 0.9959,
+      "year_built": 0.9574
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 705,
+      "acs_homes": 822.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8752,
+      "status": "pass"
+     }
+    },
+    "31073": {
+     "county": "Gosper County",
+     "parcels": 3090,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9783,
+      "year_built": 0.9245
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 583,
+      "acs_homes": 1077.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.5524,
+      "status": "flagged"
+     },
+     "kept_out": "D-042 sanity flagged (outside +/-25%); kept out until explained"
+    },
+    "31075": {
+     "county": "Grant County",
+     "parcels": 1732,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9931,
+      "year_built": 0.875
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 176,
+      "acs_homes": 367.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.4894,
+      "status": "flagged"
+     },
+     "kept_out": "D-042 sanity flagged (outside +/-25%); kept out until explained"
+    },
+    "31077": {
+     "county": "Greeley County",
+     "parcels": 3490,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9983,
+      "year_built": 0.9057
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 859,
+      "acs_homes": 1060.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8269,
+      "status": "pass"
+     }
+    },
+    "31079": {
+     "county": "Hall County",
+     "parcels": 28913,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9999,
+      "building_value": 1.0,
+      "use": 0.9728,
+      "year_built": 0.9853
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 18131,
+      "acs_homes": 17949.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 1.0308,
+      "status": "pass"
+     }
+    },
+    "31081": {
+     "county": "Hamilton County",
+     "parcels": 8241,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9994,
+      "year_built": 0.96
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 3628,
+      "acs_homes": 3689.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 1.0035,
+      "status": "pass"
+     }
+    },
+    "31083": {
+     "county": "Harlan County",
+     "parcels": 4883,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9903,
+      "building_value": 1.0,
+      "use": 0.9926,
+      "year_built": 0.9454
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 1647,
+      "acs_homes": 1410.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 1.1919,
+      "status": "pass"
+     }
+    },
+    "31085": {
+     "county": "Hayes County",
+     "parcels": 2519,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9913,
+      "year_built": 0.893
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 215,
+      "acs_homes": 419.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.5236,
+      "status": "flagged"
+     },
+     "kept_out": "D-042 sanity flagged (outside +/-25%); kept out until explained"
+    },
+    "31087": {
+     "county": "Hitchcock County",
+     "parcels": 4298,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9974,
+      "year_built": 0.9341
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 1184,
+      "acs_homes": 1321.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9146,
+      "status": "pass"
+     }
+    },
+    "31089": {
+     "county": "Holt County",
+     "parcels": 12835,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9965,
+      "building_value": 1.0,
+      "use": 0.9986,
+      "year_built": 0.9361
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 3414,
+      "acs_homes": 4266.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8166,
+      "status": "pass"
+     }
+    },
+    "31091": {
+     "county": "Hooker County",
+     "parcels": 1901,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9837,
+      "year_built": 0.9288
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 351,
+      "acs_homes": 383.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9352,
+      "status": "pass"
+     }
+    },
+    "31093": {
+     "county": "Howard County",
+     "parcels": 6110,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9987,
+      "year_built": 0.9099
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 2263,
+      "acs_homes": 2660.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8681,
+      "status": "pass"
+     }
+    },
+    "31095": {
+     "county": "Jefferson County",
+     "parcels": 7634,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9756,
+      "year_built": 0.9331
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 3021,
+      "acs_homes": 3088.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9983,
+      "status": "pass"
+     }
+    },
+    "31097": {
+     "county": "Johnson County",
+     "parcels": 4967,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.7576,
+      "building_value": 1.0,
+      "use": 0.9811,
+      "year_built": 0.9617
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 1514,
+      "acs_homes": 1817.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8502,
+      "status": "pass"
+     }
+    },
+    "31099": {
+     "county": "Kearney County",
+     "parcels": 5826,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9887,
+      "year_built": 0.9524
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 2437,
+      "acs_homes": 2752.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9036,
+      "status": "pass"
+     }
+    },
+    "31101": {
+     "county": "Keith County",
+     "parcels": 9408,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9934,
+      "building_value": 1.0,
+      "use": 0.9969,
+      "year_built": 0.9308
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 3946,
+      "acs_homes": 3936.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 1.023,
+      "status": "pass"
+     }
+    },
+    "31103": {
+     "county": "Keya Paha County",
+     "parcels": 2579,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.995,
+      "building_value": 1.0,
+      "use": 0.9977,
+      "year_built": 0.855
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 200,
+      "acs_homes": 428.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.4768,
+      "status": "flagged"
+     },
+     "kept_out": "D-042 sanity flagged (outside +/-25%); kept out until explained"
+    },
+    "31105": {
+     "county": "Kimball County",
+     "parcels": 4724,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9958,
+      "year_built": 0.906
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 1563,
+      "acs_homes": 1533.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 1.0404,
+      "status": "pass"
+     }
+    },
+    "31107": {
+     "county": "Knox County",
+     "parcels": 12312,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9982,
+      "year_built": 0.9216
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 2693,
+      "acs_homes": 3902.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.7042,
+      "status": "flagged"
+     },
+     "kept_out": "D-042 sanity flagged (outside +/-25%); kept out until explained"
+    },
+    "31109": {
+     "county": "Lancaster County",
+     "parcels": 121664,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9405,
+      "building_value": 1.0,
+      "use": 0.0,
+      "year_built": 0.8091
+     },
+     "tier": "not usable",
+     "sanity": {
+      "residential": 0,
+      "acs_homes": 93325.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.0,
+      "status": "flagged"
+     }
+    },
+    "31111": {
+     "county": "Lincoln County",
+     "parcels": 23404,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9999,
+      "building_value": 1.0,
+      "use": 0.996,
+      "year_built": 0.9778
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 11212,
+      "acs_homes": 12899.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.887,
+      "status": "pass"
+     }
+    },
+    "31113": {
+     "county": "Logan County",
+     "parcels": 1543,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9961,
+      "year_built": 0.9356
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 202,
+      "acs_homes": 310.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.6649,
+      "status": "flagged"
+     },
+     "kept_out": "D-042 sanity flagged (outside +/-25%); kept out until explained"
+    },
+    "31115": {
+     "county": "Loup County",
+     "parcels": 1880,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9963,
+      "year_built": 0.8328
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 335,
+      "acs_homes": 358.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9549,
+      "status": "pass"
+     }
+    },
+    "31117": {
+     "county": "McPherson County",
+     "parcels": 1655,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9946,
+      "year_built": 0.8072
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 83,
+      "acs_homes": 259.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.327,
+      "status": "flagged"
+     },
+     "kept_out": "D-042 sanity flagged (outside +/-25%); kept out until explained"
+    },
+    "31119": {
+     "county": "Madison County",
+     "parcels": 19462,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9088,
+      "building_value": 1.0,
+      "use": 0.9977,
+      "year_built": 0.9779
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 11338,
+      "acs_homes": 11030.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 1.0489,
+      "status": "pass"
+     }
+    },
+    "31121": {
+     "county": "Merrick County",
+     "parcels": 7023,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.998,
+      "year_built": 0.9479
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 3051,
+      "acs_homes": 3205.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9714,
+      "status": "pass"
+     }
+    },
+    "31123": {
+     "county": "Morrill County",
+     "parcels": 7459,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9981,
+      "year_built": 0.9037
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 1557,
+      "acs_homes": 2003.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.7932,
+      "status": "pass"
+     }
+    },
+    "31125": {
+     "county": "Nance County",
+     "parcels": 4666,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9987,
+      "year_built": 0.9161
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 1347,
+      "acs_homes": 1502.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9151,
+      "status": "pass"
+     }
+    },
+    "31127": {
+     "county": "Nemaha County",
+     "parcels": 6683,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.7843,
+      "building_value": 1.0,
+      "use": 0.9949,
+      "year_built": 0.9651
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 2494,
+      "acs_homes": 2652.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9596,
+      "status": "pass"
+     }
+    },
+    "31129": {
+     "county": "Nuckolls County",
+     "parcels": 6164,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9994,
+      "building_value": 1.0,
+      "use": 0.9963,
+      "year_built": 0.8843
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 1694,
+      "acs_homes": 2067.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8363,
+      "status": "pass"
+     }
+    },
+    "31131": {
+     "county": "Otoe County",
+     "parcels": 12548,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9701,
+      "building_value": 1.0,
+      "use": 0.9938,
+      "year_built": 0.968
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 5819,
+      "acs_homes": 6076.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9772,
+      "status": "pass"
+     }
+    },
+    "31133": {
+     "county": "Pawnee County",
+     "parcels": 4259,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9979,
+      "year_built": 0.8809
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 974,
+      "acs_homes": 1281.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.7759,
+      "status": "pass"
+     }
+    },
+    "31135": {
+     "county": "Perkins County",
+     "parcels": 4747,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9962,
+      "year_built": 0.9293
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 1047,
+      "acs_homes": 1215.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8793,
+      "status": "pass"
+     }
+    },
+    "31137": {
+     "county": "Phelps County",
+     "parcels": 7664,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9923,
+      "year_built": 0.9597
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 3254,
+      "acs_homes": 3308.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 1.0038,
+      "status": "pass"
+     }
+    },
+    "31139": {
+     "county": "Pierce County",
+     "parcels": 6473,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9978,
+      "year_built": 0.9545
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 2550,
+      "acs_homes": 2928.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8887,
+      "status": "pass"
+     }
+    },
+    "31141": {
+     "county": "Platte County",
+     "parcels": 19851,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.998,
+      "year_built": 0.9706
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 11009,
+      "acs_homes": 11563.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9715,
+      "status": "pass"
+     }
+    },
+    "31143": {
+     "county": "Polk County",
+     "parcels": 5724,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9984,
+      "year_built": 0.9352
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 1960,
+      "acs_homes": 2215.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9029,
+      "status": "pass"
+     }
+    },
+    "31145": {
+     "county": "Red Willow County",
+     "parcels": 8686,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9911,
+      "year_built": 0.9436
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 4097,
+      "acs_homes": 4230.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9883,
+      "status": "pass"
+     }
+    },
+    "31147": {
+     "county": "Richardson County",
+     "parcels": 9616,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9929,
+      "year_built": 0.918
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 3489,
+      "acs_homes": 3753.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9486,
+      "status": "pass"
+     }
+    },
+    "31149": {
+     "county": "Rock County",
+     "parcels": 3291,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9983,
+      "building_value": 1.0,
+      "use": 0.9988,
+      "year_built": 0.8817
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 575,
+      "acs_homes": 711.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8252,
+      "status": "pass"
+     }
+    },
+    "31151": {
+     "county": "Saline County",
+     "parcels": 10847,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9975,
+      "year_built": 0.9416
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 4570,
+      "acs_homes": 4893.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.953,
+      "status": "pass"
+     }
+    },
+    "31153": {
+     "county": "Sarpy County",
+     "parcels": 76709,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 1.0,
+      "year_built": 0.9949
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 60150,
+      "acs_homes": 60048.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 1.0221,
+      "status": "pass"
+     }
+    },
+    "31155": {
+     "county": "Saunders County",
+     "parcels": 17923,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9553,
+      "building_value": 1.0,
+      "use": 0.9984,
+      "year_built": 0.9849
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 8358,
+      "acs_homes": 9210.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.926,
+      "status": "pass"
+     }
+    },
+    "31157": {
+     "county": "Scotts Bluff County",
+     "parcels": 21443,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9939,
+      "year_built": 0.9731
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 12355,
+      "acs_homes": 13081.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9638,
+      "status": "pass"
+     }
+    },
+    "31159": {
+     "county": "Seward County",
+     "parcels": 11461,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9346,
+      "building_value": 1.0,
+      "use": 0.9974,
+      "year_built": 0.9703
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 5692,
+      "acs_homes": 6035.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9624,
+      "status": "pass"
+     }
+    },
+    "31161": {
+     "county": "Sheridan County",
+     "parcels": 8802,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9995,
+      "building_value": 1.0,
+      "use": 0.9986,
+      "year_built": 0.9113
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 1827,
+      "acs_homes": 2390.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.78,
+      "status": "pass"
+     }
+    },
+    "31163": {
+     "county": "Sherman County",
+     "parcels": 4015,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.999,
+      "building_value": 1.0,
+      "use": 0.9893,
+      "year_built": 0.8949
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 1018,
+      "acs_homes": 1412.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.7357,
+      "status": "flagged"
+     },
+     "kept_out": "D-042 sanity flagged (outside +/-25%); kept out until explained"
+    },
+    "31165": {
+     "county": "Sioux County",
+     "parcels": 5135,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9131,
+      "year_built": 0.8924
+     },
+     "tier": "not usable",
+     "sanity": {
+      "residential": 288,
+      "acs_homes": 618.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.4755,
+      "status": "flagged"
+     }
+    },
+    "31167": {
+     "county": "Stanton County",
+     "parcels": 5943,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9995,
+      "building_value": 1.0,
+      "use": 0.9938,
+      "year_built": 0.9616
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 1903,
+      "acs_homes": 2272.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8547,
+      "status": "pass"
+     }
+    },
+    "31169": {
+     "county": "Thayer County",
+     "parcels": 5904,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9012,
+      "building_value": 1.0,
+      "use": 0.9997,
+      "year_built": 0.9298
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 2236,
+      "acs_homes": 2371.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.9623,
+      "status": "pass"
+     }
+    },
+    "31171": {
+     "county": "Thomas County",
+     "parcels": 1722,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9959,
+      "year_built": 0.8159
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 315,
+      "acs_homes": 329.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.977,
+      "status": "pass"
+     }
+    },
+    "31173": {
+     "county": "Thurston County",
+     "parcels": 5215,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9992,
+      "building_value": 1.0,
+      "use": 0.9935,
+      "year_built": 0.9247
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 1289,
+      "acs_homes": 1905.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.6904,
+      "status": "flagged"
+     },
+     "kept_out": "D-042 sanity flagged (outside +/-25%); kept out until explained"
+    },
+    "31175": {
+     "county": "Valley County",
+     "parcels": 4752,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9916,
+      "year_built": 0.8955
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 1531,
+      "acs_homes": 1838.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.85,
+      "status": "pass"
+     }
+    },
+    "31177": {
+     "county": "Washington County",
+     "parcels": 13248,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9936,
+      "year_built": 0.9787
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 6009,
+      "acs_homes": 7410.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8275,
+      "status": "pass"
+     }
+    },
+    "31179": {
+     "county": "Wayne County",
+     "parcels": 6400,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9992,
+      "year_built": 0.9641
+     },
+     "tier": "P1",
+     "sanity": {
+      "residential": 2701,
+      "acs_homes": 3080.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8948,
+      "status": "pass"
+     }
+    },
+    "31181": {
+     "county": "Webster County",
+     "parcels": 4689,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 1.0,
+      "building_value": 1.0,
+      "use": 0.9932,
+      "year_built": 0.8868
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 1378,
+      "acs_homes": 1598.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.8799,
+      "status": "pass"
+     }
+    },
+    "31183": {
+     "county": "Wheeler County",
+     "parcels": 2032,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.9967,
+      "building_value": 1.0,
+      "use": 0.999,
+      "year_built": 0.7674
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 301,
+      "acs_homes": 465.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.6605,
+      "status": "flagged"
+     },
+     "kept_out": "D-042 sanity flagged (outside +/-25%); kept out until explained"
+    },
+    "31185": {
+     "county": "York County",
+     "parcels": 10503,
+     "shares": {
+      "lot_size": 1.0,
+      "land_value": 0.8454,
+      "building_value": 1.0,
+      "use": 0.9955,
+      "year_built": 0.9766
+     },
+     "tier": "P2",
+     "sanity": {
+      "residential": 4710,
+      "acs_homes": 5054.0,
+      "k": 0.98,
+      "acs_measure": "1-unit detached + attached",
+      "ratio": 0.951,
+      "status": "pass"
+     }
+    }
+   }
   },
   {
    "state": "IA",
@@ -5405,7 +7287,7 @@
    "named": false,
    "layer": "Iowa parcels (Iowa HSEMD, Public/parcels_da)",
    "service": "https://eoc.iowa.gov/arcgis/rest/services/Public/parcels_da/MapServer/0",
-   "reachable": "no: the guard refused eoc.iowa.gov (its robots.txt redirected while being read)",
+   "reachable": "no layer: re-read under D-310 (eoc.iowa.gov/robots.txt redirects once within iowa.gov; hop logged; rules read), but the parcel service answers 'Service Public/parcels_da/MapServer not started' and the Public folder lists no parcel service (2026-10-26)",
    "terms_class": "not read",
    "terms_quote": null,
    "fields": null,
@@ -13898,6 +15780,1048 @@
     "27141": 33234,
     "27157": 9791,
     "27163": 96639
+   }
+  },
+  "NE": {
+   "total": 1154898,
+   "by_county_total": {
+    "001": 17676,
+    "003": 7711,
+    "005": 1118,
+    "007": 1866,
+    "009": 1693,
+    "011": 6077,
+    "013": 8098,
+    "015": 3840,
+    "017": 5053,
+    "019": 26156,
+    "021": 7214,
+    "023": 8626,
+    "025": 21429,
+    "027": 8811,
+    "029": 5000,
+    "031": 15707,
+    "033": 9234,
+    "035": 7686,
+    "037": 8410,
+    "039": 8898,
+    "041": 15494,
+    "043": 10142,
+    "045": 7422,
+    "047": 16131,
+    "049": 2463,
+    "051": 6201,
+    "053": 21049,
+    "055": 216651,
+    "057": 3811,
+    "059": 6925,
+    "061": 5414,
+    "063": 4246,
+    "065": 6923,
+    "067": 17795,
+    "069": 4576,
+    "071": 2685,
+    "073": 3090,
+    "075": 1732,
+    "077": 3490,
+    "079": 28913,
+    "081": 8241,
+    "083": 4883,
+    "085": 2519,
+    "087": 4298,
+    "089": 12835,
+    "091": 1901,
+    "093": 6110,
+    "095": 7634,
+    "097": 4967,
+    "099": 5826,
+    "101": 9408,
+    "103": 2579,
+    "105": 4724,
+    "107": 12312,
+    "109": 121664,
+    "111": 23404,
+    "113": 1543,
+    "115": 1880,
+    "117": 1655,
+    "119": 19462,
+    "121": 7023,
+    "123": 7459,
+    "125": 4666,
+    "127": 6683,
+    "129": 6164,
+    "131": 12548,
+    "133": 4259,
+    "135": 4747,
+    "137": 7664,
+    "139": 6473,
+    "141": 19851,
+    "143": 5724,
+    "145": 8686,
+    "147": 9616,
+    "149": 3291,
+    "151": 10847,
+    "153": 76709,
+    "155": 17923,
+    "157": 21443,
+    "159": 11461,
+    "161": 8802,
+    "163": 4015,
+    "165": 5135,
+    "167": 5943,
+    "169": 5904,
+    "171": 1722,
+    "173": 5215,
+    "175": 4752,
+    "177": 13248,
+    "179": 6400,
+    "181": 4689,
+    "183": 2032,
+    "185": 10503
+   },
+   "by_county_nonnull_lot_size": {
+    "001": 17676,
+    "003": 7711,
+    "005": 1118,
+    "007": 1866,
+    "009": 1693,
+    "011": 6077,
+    "013": 8098,
+    "015": 3840,
+    "017": 5053,
+    "019": 26156,
+    "021": 7214,
+    "023": 8626,
+    "025": 21429,
+    "027": 8811,
+    "029": 5000,
+    "031": 15707,
+    "033": 9234,
+    "035": 7686,
+    "037": 8410,
+    "039": 8898,
+    "041": 15494,
+    "043": 10142,
+    "045": 7422,
+    "047": 16131,
+    "049": 2463,
+    "051": 6201,
+    "053": 21049,
+    "055": 216651,
+    "057": 3811,
+    "059": 6925,
+    "061": 5414,
+    "063": 4246,
+    "065": 6923,
+    "067": 17795,
+    "069": 4576,
+    "071": 2685,
+    "073": 3090,
+    "075": 1732,
+    "077": 3490,
+    "079": 28913,
+    "081": 8241,
+    "083": 4883,
+    "085": 2519,
+    "087": 4298,
+    "089": 12835,
+    "091": 1901,
+    "093": 6110,
+    "095": 7634,
+    "097": 4967,
+    "099": 5826,
+    "101": 9408,
+    "103": 2579,
+    "105": 4724,
+    "107": 12312,
+    "109": 121664,
+    "111": 23404,
+    "113": 1543,
+    "115": 1880,
+    "117": 1655,
+    "119": 19462,
+    "121": 7023,
+    "123": 7459,
+    "125": 4666,
+    "127": 6683,
+    "129": 6164,
+    "131": 12548,
+    "133": 4259,
+    "135": 4747,
+    "137": 7664,
+    "139": 6473,
+    "141": 19851,
+    "143": 5724,
+    "145": 8686,
+    "147": 9616,
+    "149": 3291,
+    "151": 10847,
+    "153": 76709,
+    "155": 17923,
+    "157": 21443,
+    "159": 11461,
+    "161": 8802,
+    "163": 4015,
+    "165": 5135,
+    "167": 5943,
+    "169": 5904,
+    "171": 1722,
+    "173": 5215,
+    "175": 4752,
+    "177": 13248,
+    "179": 6400,
+    "181": 4689,
+    "183": 2032,
+    "185": 10503
+   },
+   "by_county_nonnull_land_value": {
+    "001": 12724,
+    "003": 7511,
+    "005": 1105,
+    "007": 1660,
+    "009": 1641,
+    "011": 5758,
+    "013": 8004,
+    "015": 3640,
+    "017": 4725,
+    "019": 23746,
+    "021": 2868,
+    "023": 7920,
+    "025": 19738,
+    "027": 8426,
+    "029": 1955,
+    "031": 14822,
+    "033": 8878,
+    "035": 7175,
+    "037": 7872,
+    "039": 8546,
+    "041": 14984,
+    "043": 9905,
+    "045": 7384,
+    "047": 14786,
+    "049": 2436,
+    "051": 5566,
+    "053": 16233,
+    "055": 208227,
+    "057": 3752,
+    "059": 6538,
+    "061": 4904,
+    "063": 1178,
+    "065": 6210,
+    "067": 16488,
+    "069": 4511,
+    "071": 1053,
+    "073": 2846,
+    "075": 1635,
+    "077": 3306,
+    "079": 26600,
+    "081": 7921,
+    "083": 2272,
+    "085": 2497,
+    "087": 4095,
+    "089": 4937,
+    "091": 1860,
+    "093": 6100,
+    "095": 7131,
+    "097": 1634,
+    "099": 5477,
+    "101": 8521,
+    "103": 2488,
+    "105": 4324,
+    "107": 11715,
+    "109": 114425,
+    "111": 15351,
+    "113": 1531,
+    "115": 1745,
+    "117": 1597,
+    "119": 13253,
+    "121": 6690,
+    "123": 7031,
+    "125": 4151,
+    "127": 2897,
+    "129": 5514,
+    "131": 7330,
+    "133": 4027,
+    "135": 4521,
+    "137": 6805,
+    "139": 6258,
+    "141": 19071,
+    "143": 5331,
+    "145": 8058,
+    "147": 9146,
+    "149": 3170,
+    "151": 9868,
+    "153": 75141,
+    "155": 10088,
+    "157": 20340,
+    "159": 6639,
+    "161": 8085,
+    "163": 3502,
+    "165": 4458,
+    "167": 5541,
+    "169": 2794,
+    "171": 1710,
+    "173": 5104,
+    "175": 4269,
+    "177": 12521,
+    "179": 6006,
+    "181": 4601,
+    "183": 1945,
+    "185": 5538
+   },
+   "by_county_nonnull_building_value": {
+    "001": 17676,
+    "003": 7711,
+    "005": 1118,
+    "007": 1866,
+    "009": 1693,
+    "011": 6077,
+    "013": 8098,
+    "015": 3840,
+    "017": 5053,
+    "019": 26156,
+    "021": 7214,
+    "023": 8626,
+    "025": 21429,
+    "027": 8811,
+    "029": 5000,
+    "031": 15707,
+    "033": 9234,
+    "035": 7686,
+    "037": 8410,
+    "039": 8898,
+    "041": 15494,
+    "043": 10142,
+    "045": 7422,
+    "047": 16131,
+    "049": 2463,
+    "051": 6201,
+    "053": 21049,
+    "055": 216651,
+    "057": 3811,
+    "059": 6925,
+    "061": 5414,
+    "063": 4246,
+    "065": 6923,
+    "067": 17795,
+    "069": 4576,
+    "071": 2685,
+    "073": 3090,
+    "075": 1732,
+    "077": 3490,
+    "079": 28913,
+    "081": 8241,
+    "083": 4883,
+    "085": 2519,
+    "087": 4298,
+    "089": 12835,
+    "091": 1901,
+    "093": 6110,
+    "095": 7634,
+    "097": 4967,
+    "099": 5826,
+    "101": 9408,
+    "103": 2579,
+    "105": 4724,
+    "107": 12312,
+    "109": 121664,
+    "111": 23404,
+    "113": 1543,
+    "115": 1880,
+    "117": 1655,
+    "119": 19462,
+    "121": 7023,
+    "123": 7459,
+    "125": 4666,
+    "127": 6683,
+    "129": 6164,
+    "131": 12548,
+    "133": 4259,
+    "135": 4747,
+    "137": 7664,
+    "139": 6473,
+    "141": 19851,
+    "143": 5724,
+    "145": 8686,
+    "147": 9616,
+    "149": 3291,
+    "151": 10847,
+    "153": 76709,
+    "155": 17923,
+    "157": 21443,
+    "159": 11461,
+    "161": 8802,
+    "163": 4015,
+    "165": 5135,
+    "167": 5943,
+    "169": 5904,
+    "171": 1722,
+    "173": 5215,
+    "175": 4752,
+    "177": 13248,
+    "179": 6400,
+    "181": 4689,
+    "183": 2032,
+    "185": 10503
+   },
+   "by_county_nonnull_use": {
+    "001": 17631,
+    "003": 7688,
+    "005": 1107,
+    "007": 1852,
+    "009": 1670,
+    "011": 6060,
+    "013": 8096,
+    "015": 3807,
+    "017": 5046,
+    "019": 25931,
+    "021": 7200,
+    "023": 8618,
+    "025": 21371,
+    "027": 8809,
+    "029": 4991,
+    "031": 15670,
+    "033": 9177,
+    "035": 7685,
+    "037": 8377,
+    "039": 8791,
+    "041": 15404,
+    "043": 10120,
+    "045": 7417,
+    "047": 16088,
+    "049": 2453,
+    "051": 6158,
+    "053": 20834,
+    "055": 216510,
+    "057": 3806,
+    "059": 6861,
+    "061": 5394,
+    "063": 4215,
+    "065": 6870,
+    "067": 17793,
+    "069": 4563,
+    "071": 2674,
+    "073": 3023,
+    "075": 1720,
+    "077": 3484,
+    "079": 28126,
+    "081": 8236,
+    "083": 4847,
+    "085": 2497,
+    "087": 4287,
+    "089": 12817,
+    "091": 1870,
+    "093": 6102,
+    "095": 7448,
+    "097": 4873,
+    "099": 5760,
+    "101": 9379,
+    "103": 2573,
+    "105": 4704,
+    "107": 12290,
+    "111": 23310,
+    "113": 1537,
+    "115": 1873,
+    "117": 1646,
+    "119": 19417,
+    "121": 7009,
+    "123": 7445,
+    "125": 4660,
+    "127": 6649,
+    "129": 6141,
+    "131": 12470,
+    "133": 4250,
+    "135": 4729,
+    "137": 7605,
+    "139": 6459,
+    "141": 19811,
+    "143": 5715,
+    "145": 8609,
+    "147": 9548,
+    "149": 3287,
+    "151": 10820,
+    "153": 76709,
+    "155": 17894,
+    "157": 21313,
+    "159": 11431,
+    "161": 8790,
+    "163": 3972,
+    "165": 4689,
+    "167": 5906,
+    "169": 5902,
+    "171": 1715,
+    "173": 5181,
+    "175": 4712,
+    "177": 13163,
+    "179": 6395,
+    "181": 4657,
+    "183": 2030,
+    "185": 10456
+   },
+   "by_county_nonnull_year_built": {
+    "001": 12281,
+    "003": 3392,
+    "005": 221,
+    "007": 303,
+    "009": 304,
+    "011": 2634,
+    "013": 4427,
+    "015": 1193,
+    "017": 1910,
+    "019": 18344,
+    "021": 3339,
+    "023": 3723,
+    "025": 12018,
+    "027": 3658,
+    "029": 1990,
+    "031": 3015,
+    "033": 4560,
+    "035": 3118,
+    "037": 3885,
+    "039": 4139,
+    "041": 5393,
+    "043": 6478,
+    "045": 3635,
+    "047": 9086,
+    "049": 1100,
+    "051": 2594,
+    "053": 14586,
+    "055": 190803,
+    "057": 1137,
+    "059": 2898,
+    "061": 1710,
+    "063": 1378,
+    "065": 2582,
+    "067": 9852,
+    "069": 1261,
+    "071": 1125,
+    "073": 1001,
+    "075": 309,
+    "077": 1312,
+    "079": 22012,
+    "081": 4214,
+    "083": 2123,
+    "085": 511,
+    "087": 1557,
+    "089": 5102,
+    "091": 463,
+    "093": 2989,
+    "095": 3717,
+    "097": 2204,
+    "099": 2906,
+    "101": 4571,
+    "103": 512,
+    "105": 2039,
+    "107": 4509,
+    "109": 98437,
+    "111": 14328,
+    "113": 376,
+    "115": 481,
+    "117": 196,
+    "119": 13431,
+    "121": 3715,
+    "123": 2372,
+    "125": 1692,
+    "127": 3304,
+    "129": 2342,
+    "131": 7115,
+    "133": 1563,
+    "135": 1459,
+    "137": 4022,
+    "139": 3339,
+    "141": 12795,
+    "143": 2481,
+    "145": 4797,
+    "147": 4197,
+    "149": 889,
+    "151": 5414,
+    "153": 61222,
+    "155": 10295,
+    "157": 14833,
+    "159": 6934,
+    "161": 2790,
+    "163": 1546,
+    "165": 693,
+    "167": 2531,
+    "169": 2803,
+    "171": 447,
+    "173": 1601,
+    "175": 2030,
+    "177": 8132,
+    "179": 3379,
+    "181": 1905,
+    "183": 514,
+    "185": 5935
+   },
+   "by_county_residential": {
+    "001": 10325,
+    "003": 2327,
+    "005": 103,
+    "007": 103,
+    "009": 127,
+    "011": 1907,
+    "013": 3689,
+    "015": 771,
+    "017": 1288,
+    "019": 14111,
+    "021": 2679,
+    "023": 2812,
+    "025": 10356,
+    "027": 2743,
+    "029": 1391,
+    "031": 1810,
+    "033": 3737,
+    "035": 2532,
+    "037": 2972,
+    "039": 2640,
+    "041": 3878,
+    "043": 5551,
+    "045": 2735,
+    "047": 7278,
+    "049": 764,
+    "051": 1865,
+    "053": 12585,
+    "055": 176817,
+    "057": 758,
+    "059": 2328,
+    "061": 1354,
+    "063": 764,
+    "065": 2155,
+    "067": 8177,
+    "069": 876,
+    "071": 705,
+    "073": 583,
+    "075": 176,
+    "077": 859,
+    "079": 18131,
+    "081": 3628,
+    "083": 1647,
+    "085": 215,
+    "087": 1184,
+    "089": 3414,
+    "091": 351,
+    "093": 2263,
+    "095": 3021,
+    "097": 1514,
+    "099": 2437,
+    "101": 3946,
+    "103": 200,
+    "105": 1563,
+    "107": 2693,
+    "111": 11212,
+    "113": 202,
+    "115": 335,
+    "117": 83,
+    "119": 11338,
+    "121": 3051,
+    "123": 1557,
+    "125": 1347,
+    "127": 2494,
+    "129": 1694,
+    "131": 5819,
+    "133": 974,
+    "135": 1047,
+    "137": 3254,
+    "139": 2550,
+    "141": 11009,
+    "143": 1960,
+    "145": 4097,
+    "147": 3489,
+    "149": 575,
+    "151": 4570,
+    "153": 60150,
+    "155": 8358,
+    "157": 12355,
+    "159": 5692,
+    "161": 1827,
+    "163": 1018,
+    "165": 288,
+    "167": 1903,
+    "169": 2236,
+    "171": 315,
+    "173": 1289,
+    "175": 1531,
+    "177": 6009,
+    "179": 2701,
+    "181": 1378,
+    "183": 301,
+    "185": 4710
+   },
+   "by_county_residential_nonnull_lot_size": {
+    "001": 10325,
+    "003": 2327,
+    "005": 103,
+    "007": 103,
+    "009": 127,
+    "011": 1907,
+    "013": 3689,
+    "015": 771,
+    "017": 1288,
+    "019": 14111,
+    "021": 2679,
+    "023": 2812,
+    "025": 10356,
+    "027": 2743,
+    "029": 1391,
+    "031": 1810,
+    "033": 3737,
+    "035": 2532,
+    "037": 2972,
+    "039": 2640,
+    "041": 3878,
+    "043": 5551,
+    "045": 2735,
+    "047": 7278,
+    "049": 764,
+    "051": 1865,
+    "053": 12585,
+    "055": 176817,
+    "057": 758,
+    "059": 2328,
+    "061": 1354,
+    "063": 764,
+    "065": 2155,
+    "067": 8177,
+    "069": 876,
+    "071": 705,
+    "073": 583,
+    "075": 176,
+    "077": 859,
+    "079": 18131,
+    "081": 3628,
+    "083": 1647,
+    "085": 215,
+    "087": 1184,
+    "089": 3414,
+    "091": 351,
+    "093": 2263,
+    "095": 3021,
+    "097": 1514,
+    "099": 2437,
+    "101": 3946,
+    "103": 200,
+    "105": 1563,
+    "107": 2693,
+    "111": 11212,
+    "113": 202,
+    "115": 335,
+    "117": 83,
+    "119": 11338,
+    "121": 3051,
+    "123": 1557,
+    "125": 1347,
+    "127": 2494,
+    "129": 1694,
+    "131": 5819,
+    "133": 974,
+    "135": 1047,
+    "137": 3254,
+    "139": 2550,
+    "141": 11009,
+    "143": 1960,
+    "145": 4097,
+    "147": 3489,
+    "149": 575,
+    "151": 4570,
+    "153": 60150,
+    "155": 8358,
+    "157": 12355,
+    "159": 5692,
+    "161": 1827,
+    "163": 1018,
+    "165": 288,
+    "167": 1903,
+    "169": 2236,
+    "171": 315,
+    "173": 1289,
+    "175": 1531,
+    "177": 6009,
+    "179": 2701,
+    "181": 1378,
+    "183": 301,
+    "185": 4710
+   },
+   "by_county_residential_nonnull_land_value": {
+    "001": 10253,
+    "003": 2327,
+    "005": 103,
+    "007": 103,
+    "009": 127,
+    "011": 1905,
+    "013": 3689,
+    "015": 771,
+    "017": 1288,
+    "019": 14111,
+    "021": 2109,
+    "023": 2812,
+    "025": 10348,
+    "027": 2743,
+    "029": 1389,
+    "031": 1810,
+    "033": 3737,
+    "035": 2532,
+    "037": 2970,
+    "039": 2640,
+    "041": 3877,
+    "043": 5550,
+    "045": 2735,
+    "047": 7272,
+    "049": 764,
+    "051": 1865,
+    "053": 12585,
+    "055": 176383,
+    "057": 757,
+    "059": 2328,
+    "061": 1354,
+    "063": 763,
+    "065": 2155,
+    "067": 8165,
+    "069": 876,
+    "071": 688,
+    "073": 583,
+    "075": 176,
+    "077": 859,
+    "079": 18129,
+    "081": 3628,
+    "083": 1631,
+    "085": 215,
+    "087": 1184,
+    "089": 3402,
+    "091": 351,
+    "093": 2263,
+    "095": 3021,
+    "097": 1147,
+    "099": 2437,
+    "101": 3920,
+    "103": 199,
+    "105": 1563,
+    "107": 2693,
+    "111": 11211,
+    "113": 202,
+    "115": 335,
+    "117": 83,
+    "119": 10304,
+    "121": 3051,
+    "123": 1557,
+    "125": 1347,
+    "127": 1956,
+    "129": 1693,
+    "131": 5645,
+    "133": 974,
+    "135": 1047,
+    "137": 3254,
+    "139": 2550,
+    "141": 11009,
+    "143": 1960,
+    "145": 4097,
+    "147": 3489,
+    "149": 574,
+    "151": 4570,
+    "153": 60150,
+    "155": 7984,
+    "157": 12355,
+    "159": 5320,
+    "161": 1826,
+    "163": 1017,
+    "165": 288,
+    "167": 1902,
+    "169": 2015,
+    "171": 315,
+    "173": 1288,
+    "175": 1531,
+    "177": 6009,
+    "179": 2701,
+    "181": 1378,
+    "183": 300,
+    "185": 3982
+   },
+   "by_county_residential_nonnull_building_value": {
+    "001": 10325,
+    "003": 2327,
+    "005": 103,
+    "007": 103,
+    "009": 127,
+    "011": 1907,
+    "013": 3689,
+    "015": 771,
+    "017": 1288,
+    "019": 14111,
+    "021": 2679,
+    "023": 2812,
+    "025": 10356,
+    "027": 2743,
+    "029": 1391,
+    "031": 1810,
+    "033": 3737,
+    "035": 2532,
+    "037": 2972,
+    "039": 2640,
+    "041": 3878,
+    "043": 5551,
+    "045": 2735,
+    "047": 7278,
+    "049": 764,
+    "051": 1865,
+    "053": 12585,
+    "055": 176817,
+    "057": 758,
+    "059": 2328,
+    "061": 1354,
+    "063": 764,
+    "065": 2155,
+    "067": 8177,
+    "069": 876,
+    "071": 705,
+    "073": 583,
+    "075": 176,
+    "077": 859,
+    "079": 18131,
+    "081": 3628,
+    "083": 1647,
+    "085": 215,
+    "087": 1184,
+    "089": 3414,
+    "091": 351,
+    "093": 2263,
+    "095": 3021,
+    "097": 1514,
+    "099": 2437,
+    "101": 3946,
+    "103": 200,
+    "105": 1563,
+    "107": 2693,
+    "111": 11212,
+    "113": 202,
+    "115": 335,
+    "117": 83,
+    "119": 11338,
+    "121": 3051,
+    "123": 1557,
+    "125": 1347,
+    "127": 2494,
+    "129": 1694,
+    "131": 5819,
+    "133": 974,
+    "135": 1047,
+    "137": 3254,
+    "139": 2550,
+    "141": 11009,
+    "143": 1960,
+    "145": 4097,
+    "147": 3489,
+    "149": 575,
+    "151": 4570,
+    "153": 60150,
+    "155": 8358,
+    "157": 12355,
+    "159": 5692,
+    "161": 1827,
+    "163": 1018,
+    "165": 288,
+    "167": 1903,
+    "169": 2236,
+    "171": 315,
+    "173": 1289,
+    "175": 1531,
+    "177": 6009,
+    "179": 2701,
+    "181": 1378,
+    "183": 301,
+    "185": 4710
+   },
+   "by_county_residential_nonnull_year_built": {
+    "001": 10195,
+    "003": 2162,
+    "005": 99,
+    "007": 87,
+    "009": 110,
+    "011": 1764,
+    "013": 3457,
+    "015": 651,
+    "017": 1175,
+    "019": 13877,
+    "021": 2540,
+    "023": 2606,
+    "025": 9811,
+    "027": 2580,
+    "029": 1326,
+    "031": 1654,
+    "033": 3559,
+    "035": 2159,
+    "037": 2801,
+    "039": 2528,
+    "041": 3432,
+    "043": 5401,
+    "045": 2585,
+    "047": 6941,
+    "049": 728,
+    "051": 1786,
+    "053": 12453,
+    "055": 176817,
+    "057": 668,
+    "059": 2191,
+    "061": 1142,
+    "063": 728,
+    "065": 1929,
+    "067": 7810,
+    "069": 800,
+    "071": 675,
+    "073": 539,
+    "075": 154,
+    "077": 778,
+    "079": 17865,
+    "081": 3483,
+    "083": 1557,
+    "085": 192,
+    "087": 1106,
+    "089": 3196,
+    "091": 326,
+    "093": 2059,
+    "095": 2819,
+    "097": 1456,
+    "099": 2321,
+    "101": 3673,
+    "103": 171,
+    "105": 1416,
+    "107": 2482,
+    "111": 10963,
+    "113": 189,
+    "115": 279,
+    "117": 67,
+    "119": 11087,
+    "121": 2892,
+    "123": 1407,
+    "125": 1234,
+    "127": 2407,
+    "129": 1498,
+    "131": 5633,
+    "133": 858,
+    "135": 973,
+    "137": 3123,
+    "139": 2434,
+    "141": 10685,
+    "143": 1833,
+    "145": 3866,
+    "147": 3203,
+    "149": 507,
+    "151": 4303,
+    "153": 59846,
+    "155": 8232,
+    "157": 12023,
+    "159": 5523,
+    "161": 1665,
+    "163": 911,
+    "165": 257,
+    "167": 1830,
+    "169": 2079,
+    "171": 257,
+    "173": 1192,
+    "175": 1371,
+    "177": 5881,
+    "179": 2604,
+    "181": 1222,
+    "183": 231,
+    "185": 4600
    }
   }
  }

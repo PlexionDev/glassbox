@@ -113,3 +113,72 @@ In all: 13,251,871 rows, 8,778 requests, about 5.1 GiB fetched (no state above 2
 **Counties kept out by the pre-registered D-042 rule:** 36 in NC and 18 in MN, flagged by the approximate use-text rule, are kept out until explained, as in Pennsylvania. With them out, the usable universe is 142 counties (PA 11, WI 39, NJ 4, NC 14, MD 22, NY 32, DC 1, MN 19) in the same 8 states, so the protocol's state count and E-187's report-only status are unchanged. Explaining the NC and MN rule misses (most are counties whose use code the text rule cannot read, not missing parcels) is a decision for Paul (§6, item 5).
 
 **Decision for Paul (added to section 6), item 5. NC and MN counties flagged by the approximate residential rule** (§7): accept a per-county code list reviewed by hand (D-136 permits a rule applied the same way everywhere, not a per-county exception), or keep them out.
+
+## 8. Amendment 1 (dated, before any score): the D-042 residential-use mapping
+
+`validation/accuracy/e187_amendment_1.json` was pushed at 2026-10-26T15:14:01Z (commit c4059fde; SHA-256 d8da882d2ce1159afecb4095203b11c717c18892117a50d6191bdd5fcbcce8d1) before the sanity check was run again. The registration file is unchanged and nothing is scored. The new rules come from the layers' code descriptions and field documentation only, with no outcome, year-built or recent-construction field:
+- **NC:** a use description naming a residence or dwelling, without vacant, lot, condominium, mobile, multi-unit, commercial, exempt or agricultural words, and building value above 0.
+- **MN:** the same on the use class and dwelling type, with class 1a, 4bb and seasonal 4c12 included (ACS counts seasonal homes).
+- **NY:** ORPTS class 260 (seasonal residences) added for every county, and MapPLUTO detached one-family building classes for the five NYC boroughs.
+- **WI is unchanged:** its 11 flagged counties fall short for a different cause (homes on agricultural or other classes), not an unread code.
+
+**Results (rule applied to every county of the state):**
+
+| State | Pass before | Pass now | Admitted | Lost | Still out, with reason |
+|---|---|---|---|---|---|
+| NC | 14 of 50 | 31 of 50 | 18 | Camden (no building value) | Cherokee, Duplin, Mitchell, Surry (no use description the rule reads: only "Vacant"/"Improved" or numeric codes); Camden, Halifax, Sampson, Union (no building value in the layer); Columbus (0.32) and Hertford (0.04) (residence classes not separable); Bladen (0.735); Bertie, Greene, Lincoln, Montgomery, Pender, Rutherford, Warren, Wilson (1.26 to 1.64: residential classes include other improved parcels) |
+| MN | 19 of 37 | 23 of 37 | 10 | Fillmore, McLeod, Mille Lacs, Otter Tail, Waseca, Wright (no building value) | Crow Wing, Houston, Itasca, Jackson, Koochiching, Lake of the Woods (numeric county codes, no code table in the layer); Morrison (no building value); Aitkin (1.28) |
+| NY | 32 of 32 | 33 of 33 | Hamilton (1.009; acquired after its count check, 12,947 rows) | none | Bronx 0.35, Kings 0.45, New York 0.03, Queens 0.68, Richmond 0.71 (count-query check under the D-042 NYC classes; most one-family homes there are not detached) |
+
+**Usable universe now:** 164 counties in the same 8 states: PA 11, WI 39, NJ 4, NC 31, MD 22, NY 33, DC 1, MN 23. The state count, pass_possible (false) and report-only status are unchanged.
+
+MA and OH were re-tried through the guard at 15:01Z, 15:16Z and 15:36Z: MA robots.txt HTTP 502, Ohio HTTP 500 or no answer each time, so neither could be surveyed.
+
+The building-value condition removed seven counties that passed before. Whether to apply it only where a county publishes building values would need a second dated amendment, so it is left as a decision (§6).
+
+## 9. Amendment 2 (dated, before any score): building values only where published
+
+`validation/accuracy/e187_amendment_2.json` was pushed at 2026-10-26T15:38:46Z (commit 94d98295; SHA-256 d47220e177b50856a214833097faf5f9bf919c23a01ef44000a08ea16584f7eb) before the re-run. In NC and MN the building-value condition now applies only where the county's layer publishes building values (at least 1% of its records above 0); elsewhere amendment 1's use-text rule applies alone. Nothing else changed; no outcome, year-built or recent-construction field was read and no gated file was opened.
+
+| State | Pass before | Pass now | Admitted | Lost | Still out |
+|---|---|---|---|---|---|
+| NC | 31 | 31 | none | none | 19: the four counties without building values now count too many (Camden 1.26, Halifax 2.27, Sampson 1.53, Union 1.29: their residential classes include vacant lots); the other 15 as in section 8 |
+| MN | 23 | 29 | Fillmore 0.949, McLeod 1.010, Mille Lacs 1.157, Morrison 0.852, Waseca 0.979, Wright 1.122 | none | 8: Otter Tail 1.29 and Aitkin 1.28 (above the band); Crow Wing, Houston, Itasca, Jackson, Koochiching, Lake of the Woods (numeric codes without a code table) |
+
+**Usable universe now:** 170 counties in 8 states: PA 11, WI 39, NJ 4, NC 31, MD 22, NY 33, DC 1, MN 29. E-187 stays report-only.
+
+## 10. D-310: guard redirects, Nebraska, Iowa, Indiana, Colorado and DC (amendment 3)
+
+**Paul (2026-10-26), verbatim:** "Redirects: (b), follow up to 5 redirects within the same organisation's domain, log every hop, refuse any that leave it; this only lets the survey read terms, not admit states. 2. Colorado: (b), keep it out. 3. DC: (c), count it as defined, but any pass must also hold with DC left out; disclose it as a single-county state."
+
+**Guard change** (`pipeline/source_access.py`):
+- A robots.txt that redirects is now followed by hand for up to 5 hops.
+- Each hop must stay within the same organisation's domain. That is the registrable domain; with no public-suffix library in the dependencies, the rule is the last two labels, or three under a two-letter country code with a generic second level, or four under a US locality suffix.
+- Each hop must be https (http to https on the same host is allowed).
+- Every hop is logged to `outputs/logs/robots_redirects.jsonl`.
+- A hop that leaves the domain, a downgrade, or a sixth hop is refused.
+- The survey reads terms pages the same way (`pipeline/partc_multistate_survey.py`), recording each hop in the evidence file. A state is still admitted only if it clears the bar.
+
+**Re-survey of the three states refused before:**
+- **Nebraska qualifies.**
+  - gis.ne.gov/robots.txt redirects once within ne.gov, and the rules allow the project User-Agent.
+  - Terms are disclaimer-only: "This information is for general use and analysis, but the authority of this information lies with the counties."
+  - Fields: GIS_Acres (lot size), Land_Value, Improvements_Value, Property_Parcel_Type (use; code table in Title 350 Chapter 10 section 005.02) and BuildingYear (gated). Vintage 2025.
+  - 93 counties. Lancaster has no parcel type and Sioux's use share is 0.91, so both fall below the use cut-off. 15 western and Sandhills counties are flagged by D-042 (0.31 to 0.75) and kept out. That leaves 76 usable counties, with D-042 ratios 0.76 to 1.19 under the code table's single-family improved clause.
+- **Indiana does not qualify.** Its robots.txt redirects within in.gov in 4 hops to the portal home page, an HTML page, so the rules are unreadable and the guard refuses.
+- **Iowa does not qualify.** Its robots.txt is read after one same-domain redirect, but the parcel service answers "not started" and no other parcel service is listed.
+
+**Colorado** is recorded as out: terms that are not clearly open stay out (D-310).
+
+**DC** counts as a state, as protocol v2.3 defines states. Any PASS must also hold with DC left out: each gating component is scored with and without DC's rows and passes only if both pass. DC is a single-county state (one county-equivalent, 11001), and every E-187 report says so.
+
+**Amendment 3** (`validation/accuracy/e187_amendment_3.json`, built by `validation/accuracy/partc_multistate_amendment3.py`) adds Nebraska's acquisition entry (same field lists, rules and stops) and the DC rule. It was pushed before any Nebraska record was requested.
+- **Universe:** 246 counties in 9 states (PA 11, WI 39, NJ 4, NC 31, MD 22, NY 33, DC 1, MN 29, NE 76).
+- **Against 10:** 9 states with DC, 8 without.
+- **Gate:** pass_possible false for the gated design either way, so E-187 stays report-only.
+
+**Nebraska acquisition (after amendment 3 was pushed):**
+- 966,777 rows, equal to the survey in all 76 counties.
+- 1,040 requests; 486.3 MiB fetched, 37.3 MiB stored; year built gated.
+- No refusal, acceptance step or terms change.
+- D-042 by county: 76 of 76 pass (0.762 to 1.192).

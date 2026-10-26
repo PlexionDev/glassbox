@@ -266,7 +266,7 @@ states:
   layer:
     name: "Parcel Boundaries of Indiana Current (IndianaMap)"
     service: https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_Current/FeatureServer/0
-  reachable: "no: the guard refused gisdata.in.gov (its robots.txt redirected while being read); gis.in.gov did not answer"
+  reachable: "no: re-read under D-310 (redirects followed within in.gov, every hop logged): gisdata.in.gov/robots.txt redirects in 4 hops to the portal home page, an HTML page, so the robots rules are unreadable and the guard refuses (2026-10-26); gis.in.gov did not answer"
   terms_class: disclaimer-only
   terms_quote: "This product is provided \"AS IS\""
   counts: false
@@ -309,9 +309,9 @@ states:
     service: https://gis.colorado.gov/public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/FeatureServer/0
     terms_url: https://www.arcgis.com/sharing/rest/content/items/55234e04218f47c9868900e439fcbd5a?f=json
   reachable: "yes (gis.colorado.gov: robots allow the project User-Agent)"
-  terms_class: needs ruling
+  terms_class: restricted (D-310)
   terms_quote: "Resale of this data is strictly forbidden."
-  terms_basis: "item licenseInfo: as-is; commercial use allowed with attribution; resale forbidden. A no-resale clause limits redistribution, so it is sent to Paul rather than read as clear (plan section 3)"
+  terms_basis: "item licenseInfo: as-is; commercial use allowed with attribution; resale forbidden. A no-resale clause limits redistribution; Paul (D-310): 'Colorado: (b), keep it out' (terms that are not clearly open stay out)"
   fields_from_layer: "landSqft and landAcres (lot), landUseCde (use), apprValTot (total only); no land and building split, no year built"
   coverage: "counties that share with the state"
   counts: false
@@ -338,14 +338,37 @@ states:
   counts: false
 - state: NE
   state_fips: '31'
-  layer: {name: "Nebraska Statewide Parcels External", service: https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0}
-  reachable: "no: the guard refused gis.ne.gov (its robots.txt redirected while being read)"
-  terms_class: not read
-  counts: false
+  named: false
+  layer:
+    name: "Nebraska Statewide Parcels (OCIO, from county CAMA and GIS), StatewideParcelsExternal"
+    service: https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0
+    terms_url: https://gis.ne.gov/portal/sharing/rest/content/items/7075c70fd53449d58f26642852234b2d?f=json
+    code_table_url: https://revenue.nebraska.gov/sites/revenue.nebraska.gov/files/doc/legal/regs/pad/Chapter10_Real_Property_10-26-2014.pdf
+    geometry: polygon (not requested; GIS_Acres gives the size)
+    county_field: County_ID
+    county_key: fips3
+    max_record_count: 2000
+  reachable: "yes under D-310: gis.ne.gov/robots.txt redirects once within ne.gov (to /portal/home/robots.txt; hop logged), whose rules allow the project User-Agent; keyless"
+  terms_class: disclaimer-only
+  terms_quote: "This information is for general use and analysis, but the authority of this information lies with the counties."
+  terms_basis: "licenseInfo of the OCIO's own item for the service on the state portal: general use and analysis, authority with the counties; no restriction, click-through or login"
+  vintage: "2025 (statewide parcel dataset for 2025 parcels)"
+  coverage: "all 93 counties"
+  fields:
+    lot_size: {field: GIS_Acres, fallback: [Acres_Deeded, Shape__Area], kind: "acres (GIS), else deeded acres, else the polygon area attribute (geometry fallback, flagged)", nonnull: "GIS_Acres > 0 OR Acres_Deeded > 0 OR Shape__Area > 0"}
+    land_value: {field: Land_Value, nonnull: "Land_Value > 0"}
+    building_value: {field: Improvements_Value, nonnull: "Improvements_Value IS NOT NULL"}
+    use: {field: Property_Parcel_Type, nonnull: "CHAR_LENGTH(Property_Parcel_Type) > 0"}
+    year_built: {field: BuildingYear, nonnull: "CHAR_LENGTH(BuildingYear) > 0", gated: true}
+  extra_fields: [Classification_Code, Property_Parcel_Status, Property_SubClass, Location, City_Size, Parcel_Size, Zoning, Total_Assessed_Value, Ag_Land_Value, ImpSF]
+  personal_fields_present: [Situs_Address and its parts, Ph_ fields, Legal_Description, Parcel_URL]
+  never_requested_construction: [Sales_Date, Sales_Value, Sale_Useability, Source_Document, CAMAUpdate, ShapeUpdate, RCN, QualImp, CondImp]
+  residential: {where: "Property_Parcel_Type = '01' AND Property_Parcel_Status = '01'", definition: single_unit_any, basis: "Nebraska Title 350 Chapter 10 section 005.02 property classification code: parcel type 1 Single Family, status 1 Improved"}
+  counts: true
 - state: IA
   state_fips: '19'
   layer: {name: "Iowa parcels (Iowa HSEMD, Public/parcels_da)", service: https://eoc.iowa.gov/arcgis/rest/services/Public/parcels_da/MapServer/0}
-  reachable: "no: the guard refused eoc.iowa.gov (its robots.txt redirected while being read)"
+  reachable: "no layer: re-read under D-310 (eoc.iowa.gov/robots.txt redirects once within iowa.gov; hop logged; rules read), but the parcel service answers 'Service Public/parcels_da/MapServer not started' and the Public folder lists no parcel service (2026-10-26)"
   terms_class: not read
   counts: false
 - state: TN

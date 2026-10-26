@@ -32,7 +32,6 @@ from pathlib import Path
 import yaml
 
 from pipeline import bandwidth, source_access
-from pipeline.http import fetch_bytes
 
 ROOT = Path(__file__).resolve().parent.parent
 CANDIDATES = ROOT / "validation/accuracy/partC_multistate_candidates.yaml"
@@ -56,23 +55,30 @@ def _evidence() -> dict:
     return json.loads(EVIDENCE.read_text()) if EVIDENCE.exists() else {"decision": "D-306", "fetches": {}}
 
 
-def get(url: str, ev: dict | None = None) -> dict:
-    """One request through the guard, cached by URL. Returns {status, sha256, bytes, at, body?, refused?, error?}."""
+def get(url: str, ev: dict | None = None, *, again: bool = False) -> dict:
+    """One request through the guard, cached by URL. Returns {status, sha256, bytes, at, body?, refused?, error?}.
+    again=True reads a refused URL again after a guard change (D-310); the earlier answer is kept under `earlier`."""
     ev = ev if ev is not None else _evidence()
     path = CACHE / _sha(url.encode())
     old = ev["fetches"].get(url) or {}
+    if again and old and "sha256" not in old:
+        prior = {k: v for k, v in old.items() if k != "earlier"}
+        ev["fetches"][url] = {"earlier": [*old.get("earlier", []), prior]}
+        old = {}
     if (path.exists() and "sha256" in old) or "refused" in old or old.get("status") in (400, 403, 404, 410):
         r = dict(old)
         if path.exists():
             r["body"] = path.read_bytes()
         return r
     host = urllib.parse.urlparse(url).hostname or ""
-    r: dict = {"at": _now()}
+    r: dict = {"at": _now(), **({"earlier": ev["fetches"][url]["earlier"]} if "earlier" in (ev["fetches"].get(url) or {}) else {})}
     b = None
     try:
         source_access.register_gated([host], BASIS)
         with bandwidth.source(SOURCE):
-            b = fetch_bytes(url, timeout=90)
+            b, hops = _fetch_within_organisation(url)
+        if hops:
+            r["redirects"] = hops
         r.update(status=200, sha256=_sha(b), bytes=len(b))
         CACHE.mkdir(parents=True, exist_ok=True)
         path.write_bytes(b)
@@ -87,6 +93,39 @@ def get(url: str, ev: dict | None = None) -> dict:
     if b is not None:
         r["body"] = b
     return r
+
+
+def _fetch_within_organisation(url: str) -> tuple[bytes, list[dict]]:
+    """GET through the guard, following a redirect by hand for up to 5 hops within the same organisation's domain
+    (D-310: the survey may read terms this way; it admits no state). Each hop's host is registered on the survey's
+    basis and passes the guard (robots, the AI-agent rule) before it is read; every hop is returned for the evidence
+    file; a hop that leaves the domain or a longer chain is refused."""
+    from urllib.parse import urljoin
+
+    from pipeline import release_archive
+    from pipeline.http import open_url
+    origin = urllib.parse.urlparse(url).hostname or ""
+    hops: list[dict] = []
+    cur = url
+    while True:
+        try:
+            with open_url(cur, timeout=90, follow_redirects=False) as resp:
+                body = resp.read()
+            release_archive.on_fetch(cur, body, bandwidth.current_source())  # as pipeline.http.fetch_bytes() does
+            return body, hops
+        except urllib.error.HTTPError as e:
+            loc = e.headers.get("Location") if e.headers else None
+            if e.code not in (301, 302, 303, 307, 308) or not loc:
+                raise
+            nxt = urljoin(cur, loc)
+            nh = urllib.parse.urlparse(nxt).hostname or ""
+            why = ("more than 5 redirects" if len(hops) >= source_access.MAX_REDIRECTS else
+                   None if source_access.same_organisation(origin, nh) else "leaves the organisation's domain")
+            hops.append({"from": cur, "to": nxt, "verdict": f"refused: {why}" if why else "followed"})
+            if why:
+                raise source_access.AccessRefused(f"{url}: redirect refused ({why}: {nxt}); hops {hops}") from e
+            source_access.register_gated([nh], BASIS)
+            cur = nxt
 
 
 def count(service: str, where: str = "1=1", ev: dict | None = None) -> int | None:
@@ -116,9 +155,15 @@ def group_counts(service: str, field: str, where: str = "1=1", ev: dict | None =
             feats = d["features"]
         except (KeyError, ValueError, TypeError):
             return out or None
+        new = 0
         for ft in feats:
             a = {k.lower(): v for k, v in ft["attributes"].items()}
-            out[str(a.get(field.lower()))] = int(a.get("n") or 0)
+            key = str(a.get(field.lower()))
+            new += key not in out
+            out[key] = int(a.get("n") or 0)
+        if not new:  # a server that ignores resultOffset for statistics repeats its page: stop, the counts are partial
+            out["__partial__"] = 1
+            return out
         if len(feats) < 1000 or not d.get("exceededTransferLimit", len(feats) == 1000):
             return out
         off += len(feats)
@@ -298,8 +343,8 @@ def build() -> dict:
 
 def main(argv: list[str]) -> int:
     cmd = argv[0] if argv else ""
-    if cmd == "get":
-        r = get(argv[1])
+    if cmd in ("get", "get-again"):
+        r = get(argv[1], again=cmd == "get-again")
         body = r.pop("body", b"")
         print(json.dumps(r))
         print(body[: int(argv[2]) if len(argv) > 2 else 4000].decode("utf-8", errors="replace"))

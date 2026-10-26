@@ -16,7 +16,9 @@ What:   pipeline.http.open_url() calls check(url) before every request (robots.t
              with its SHA-256 (validation/release_archive_manifest.json, source BLS_SNAPSHOT_SOURCE) is refused, so
              no fetch can replace or differ from the archived snapshot. Nothing else from bls.gov.
           3. Robots. The host's robots.txt is read once per process (a 404 means no rules; any other failure or an HTML
-             answer means unreadable and refused: stricter than RFC 9309, which treats every 4xx as no rules) and the URL must be allowed for the project User-Agent. The one exception
+             answer means unreadable and refused: stricter than RFC 9309, which treats every 4xx as no rules) and the URL must be allowed for the project User-Agent. D-310: a robots.txt that redirects is followed by
+             hand for up to 5 hops within the same organisation's domain (registrable domain), each hop logged to
+             outputs/logs/robots_redirects.jsonl; a hop that leaves the domain or is not https, or a longer chain, is refused. The one exception
              is rule 2's documented BLS data products, which BLS's open-data page invites programs to retrieve while
              data.bls.gov/robots.txt disallows every path: allowed by Paul's ruling (D-217), recorded in provenance.
           4. AI-agent rule and Crawl-delay (H24, D-272). The rule the law corpus and the citation check apply (D-198,
@@ -168,24 +170,89 @@ def register_gated(hosts, basis: str) -> None:
             _GATED[h] = basis
 
 
+# D-310 (Paul, 2026-10-26): "Redirects: (b), follow up to 5 redirects within the same organisation's domain, log every
+# hop, refuse any that leave it; this only lets the survey read terms, not admit states." The organisation's domain is
+# the registrable domain (eTLD+1). No public-suffix library is in the dependencies, so the rule is: the last two labels
+# of the host (in.gov, iowa.gov, ne.gov), or the last three when the host ends in a two-letter country code whose
+# second-level label is a generic one (co.uk, gov.au), or in a US locality suffix (state.mn.us, k12.pa.us: four labels).
+MAX_REDIRECTS = 5
+REDIRECT_LOG = ROOT / "outputs/logs/robots_redirects.jsonl"
+_GENERIC_SLD = {"co", "com", "org", "net", "gov", "edu", "ac", "mil", "nic", "ltd", "plc", "sch", "or", "ne", "go"}
+_APPROVED_HOPS: set[str] = set()
+_HOPS_LOCK = __import__("threading").Lock()
+
+
+def registrable_domain(host: str) -> str:
+    """The organisation's domain of a host under the rule above (lowercase, no port)."""
+    labels = (host or "").lower().rstrip(".").split(".")
+    if len(labels) >= 4 and labels[-1] == "us" and len(labels[-2]) == 2:
+        return ".".join(labels[-4:])  # state.mn.us style: agency.state.mn.us
+    if len(labels) >= 3 and len(labels[-1]) == 2 and labels[-2] in _GENERIC_SLD:
+        return ".".join(labels[-3:])
+    return ".".join(labels[-2:])
+
+
+def same_organisation(a: str, b: str) -> bool:
+    return registrable_domain(a) == registrable_domain(b)
+
+
+def _log_hop(start: str, frm: str, to: str, n: int, verdict: str) -> None:
+    """Every hop of a robots.txt redirect chain, allowed or refused (D-310): outputs/logs/robots_redirects.jsonl."""
+    import datetime as dt
+    REDIRECT_LOG.parent.mkdir(parents=True, exist_ok=True)
+    rec = {"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "start": start, "hop": n, "from": frm, "to": to,
+           "verdict": verdict}
+    with REDIRECT_LOG.open("a") as f:
+        f.write(json.dumps(rec) + "\n")
+
+
 def _robots_text(robots_url: str) -> str | None:
-    """robots.txt body; None = 404 (no rules). Raises AccessRefused when unreadable."""
-    from pipeline.http import fetch_bytes
+    """robots.txt body; None = 404 (no rules). Raises AccessRefused when unreadable. A redirect is followed by hand, up
+    to MAX_REDIRECTS hops, each to an https URL of the same organisation's domain, each hop logged; a hop that leaves
+    the domain, a downgrade to http or a longer chain is refused (D-310)."""
+    from urllib.parse import urljoin
+    from pipeline.http import open_url
+    origin = urlparse(robots_url).hostname or ""
+    url, hop, approved = robots_url, 0, []
     try:
-        body = fetch_bytes(robots_url, timeout=30)
+        while True:
+            try:
+                with open_url(url, timeout=30, follow_redirects=False) as r:
+                    body = r.read()
+                break
+            except urllib.error.HTTPError as e:
+                loc = e.headers.get("Location") if e.headers else None
+                if e.code not in (301, 302, 303, 307, 308) or not loc:
+                    raise
+                nxt = urljoin(url, loc)
+                hop += 1
+                p = urlparse(nxt)
+                why = (f"more than {MAX_REDIRECTS} redirects" if hop > MAX_REDIRECTS else
+                       "leaves the organisation's domain" if not same_organisation(origin, p.hostname or "") else
+                       "not https" if p.scheme != "https" else None)
+                _log_hop(robots_url, url, nxt, hop, f"refused: {why}" if why else "followed")
+                if why:
+                    raise AccessRefused(f"{robots_url}: robots redirect refused ({why}: {nxt})") from e
+                with _HOPS_LOCK:
+                    _APPROVED_HOPS.add(nxt)
+                approved.append(nxt)
+                url = nxt
     except urllib.error.HTTPError as e:
         if e.code == 404:
             return None
         if e.code >= 500:
             raise RobotsUnavailable(f"{robots_url}: robots unavailable (HTTP {e.code}); try again later") from e
         raise AccessRefused(f"{robots_url}: robots unreadable (HTTP {e.code})") from e
-    except AccessRefused:  # e.g. robots.txt redirected to an unregistered host: a definitive refusal
+    except AccessRefused:
         raise
     except Exception as e:  # a bandwidth stop or a network failure: not a refusal; never cached, the run fails
         from pipeline import bandwidth
         if isinstance(e, bandwidth.BandwidthStop):
             raise
         raise RobotsUnavailable(f"{robots_url}: robots unavailable ({type(e).__name__}); try again later") from e
+    finally:
+        with _HOPS_LOCK:
+            _APPROVED_HOPS.difference_update(approved)
     text = body.decode("utf-8", errors="replace")
     if re.search(r"(?i)<html|<!doctype", text[:500]):
         raise AccessRefused(f"{robots_url}: robots unreadable (an HTML page)")
@@ -294,4 +361,7 @@ def is_robots_fetch(url: str) -> bool:
     p = urlparse(url)
     if denied_reason(p.hostname):
         return False  # a denied host's robots.txt goes through check(), which refuses it
+    with _HOPS_LOCK:
+        if url in _APPROVED_HOPS:  # a hop of a robots redirect chain that _robots_text() approved (D-310)
+            return True
     return p.path == "/robots.txt" and not p.query and not p.params and not p.fragment and p.scheme == "https"
