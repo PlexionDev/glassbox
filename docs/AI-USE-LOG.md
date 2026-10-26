@@ -1306,3 +1306,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-10-26 | Claude Code / Claude Opus 5.5 | Merged D-314 cost-gap analysis | Branch reviewed; tests and golden green on the merge |
 | 2026-10-26 | Claude Code / Claude Opus 5.5 | D-313: E-187 amendment 4 (10 states needed excluding DC), MA and OH retry log, survey of further states (NH needs ruling; ME token; OR no queries; NV restricted; others none found) | Pushed before any further acquisition; protocol minimums read from validation/protocol_v2.json; Rules Gate |
 | 2026-10-26 | Claude Code / Claude Opus 5.5 | D-313 records: decision entry, plan section 11, MA and OH retries at 17:50Z and 18:10Z | make test, protocol check and scan, Rules Gate |
+| 2026-10-26 | Claude Code / Claude Opus 5.5 | DECISIONS.md: D-313 placed before D-314 after the merge (order only) | Diff shows two lines swapped; Rules Gate |
