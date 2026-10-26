@@ -27,7 +27,8 @@ def q(p10, p25, p50, p75, p90):
 
 
 def test_protocol_file_declares_the_approved_thresholds():
-    assert PROTO["version"] == "2.2" and PROTO["decision"] == "D-260" and PROTO["amended_by"].startswith("D-294")
+    assert PROTO["version"] == "2.3" and PROTO["decision"] == "D-260" and PROTO["amended_by"].startswith("D-294")
+    assert "D-303" in PROTO["amended_by"]
     assert "D-297" in PROTO["amended_by"] and PROTO["eligible_lot_test"]["decision"].startswith("D-297")
     assert PROTO["calibration"]["target_80"] == [0.75, 0.85]
     assert PROTO["response_gate"]["min_gain"] == 0.05
@@ -60,6 +61,34 @@ def test_sealing_lists_match_the_repository_rules():
     audited = {e["id"]: e["status"] for e in PROTO["reform_episode_catalog"]["episodes"]
                if e["id"] in ("wa_seattle_adu_2019", "wa_hb1110_2023", "charlotte_udo_2023")}
     assert audited == {"wa_seattle_adu_2019": "seen", "wa_hb1110_2023": "seen", "charlotte_udo_2023": "seen"}
+    # D-303: the back-test rule applied to the seven remaining candidates labels all seven seen; none is left
+    cat = {e["id"]: e for e in PROTO["reform_episode_catalog"]["episodes"]}
+    for i in SEVEN:
+        assert cat[i]["status"] == "seen" and cat[i]["note"].startswith("audit D-303"), i
+    assert not [e for e in cat.values() if e["status"] in ("candidate", "candidate_qualified")]
+    eho = PROTO["reform_episode_catalog"]["eligible_held_out"]
+    assert (eho["count"], eho["states"], eho["decision"]) == (0, 0, "D-303")
+
+
+SEVEN = ["hi_adu_2015", "buffalo_green_code_2017", "vt_act179_2020", "ut_hb82_2021", "bloomington_plexes_2021",
+         "or_sb1051_2018", "ct_pa21_29_2021"]
+
+
+def test_the_seven_are_covered_by_a_fitted_backtest_window():
+    """D-303: each relabelled episode's area has county rows in the baseline back-test at an origin whose five-year
+    window contains a post-reform year. Reads origins and geography codes only, never a value."""
+    bt = json.loads((P.ROOT / "validation/baseline_backtest.json").read_text())
+    have = {(r["o"], str(r["g"]), str(r["s"])) for r in bt["rows"]}
+    area = {"hi_adu_2015": lambda g, s: s == "15", "buffalo_green_code_2017": lambda g, s: g == "36029",
+            "vt_act179_2020": lambda g, s: s == "50", "ut_hb82_2021": lambda g, s: s == "49",
+            "bloomington_plexes_2021": lambda g, s: g == "18105",
+            "or_sb1051_2018": lambda g, s: s == "41" and g != "41051", "ct_pa21_29_2021": lambda g, s: s == "09"}
+    cat = {e["id"]: e for e in PROTO["reform_episode_catalog"]["episodes"]}
+    for i in SEVEN:
+        ry = cat[i]["reform_year"]
+        hits = [o for o in bt["settings"]["origins"] if set(range(o + 1, o + 6)) & set(range(ry + 1, 2026))
+                and any(oo == o and area[i](g, s) for oo, g, s in have)]
+        assert hits and {2018, 2019} <= set(hits), i
 
 
 def test_registrations_are_checked_against_the_protocol_version_they_cite():
@@ -330,14 +359,19 @@ def test_adequacy_reads_structure_only():
 
 
 def test_adequacy_of_todays_catalog_for_the_response_comparison():
-    """The repository's reform catalog: at most 7 eligible held-out episodes, below the minimum of 8 (D-260 report)."""
+    """The repository's reform catalog under version 2.3 (D-303): no eligible held-out episode, so the reform-episode
+    minimum is unmet, 0 of 8; holding out the seven former candidates leaves them all out as seen."""
     reg = good_reg()
     eligible = [e for e in PROTO["reform_episode_catalog"]["episodes"] if e["status"] in ("candidate", "candidate_qualified")]
-    reg["holdout"]["episodes"] = [e | {"post_years": list(range(e["reform_year"] + 1, 2026)),
-                                       "qualification": e.get("note", "")} for e in eligible]
+    assert eligible == [] and PROTO["reform_episode_catalog"]["eligible_held_out"]["count"] == 0
+    seven = [e for e in PROTO["reform_episode_catalog"]["episodes"] if e["id"] in SEVEN]
+    reg["holdout"]["episodes"] = [e | {"post_years": list(range(e["reform_year"] + 1, 2026))} for e in seven]
     res = P.adequacy(reg)
     ep = next(c for c in res["components"] if c["component"] == "reform_episodes")
-    assert ep["counts"]["held_out_episodes"] == {"have": 7, "need": 8} and res["pass_possible"] is False
+    assert ep["counts"]["held_out_episodes"] == {"have": 0, "need": 8} and ep["can_meet_minimums"] is False
+    assert res["pass_possible"] is False
+    assert sum("status seen cannot be held out" in n for n in ep["notes"]) == 7
+    assert any("seen" in e for e in P.check_registration(reg))
 
 
 
@@ -477,6 +511,20 @@ def test_version_2_1_is_archived_and_its_registrations_still_verify():
     reg = good_reg() | {"protocol_version": "2.1", "protocol_sha256": sha}
     reg.pop("adequacy", None)
     assert not [e for e in P.check_registration(reg) if "protocol" in e and ("version" in e or "SHA" in e)]
+
+
+def test_version_2_2_is_archived_and_the_three_registrations_verify_against_their_versions():
+    """D-303: version 2.3 archives 2.2 byte for byte; E-181 (2.0), E-184 (2.1) and E-185 (2.2) verify against them."""
+    import hashlib
+    arch = P.ROOT / "validation/protocol_archive/protocol_v2_2.2_a894f5ed.json"
+    sha = hashlib.sha256(arch.read_bytes()).hexdigest()
+    assert sha == "a894f5ed57aaba549c1ff22eec6854fb1756dffc3720579b210f746a02de102c"
+    old = json.loads(arch.read_text())
+    assert old["version"] == "2.2" and "eligible_held_out" not in old["reform_episode_catalog"]
+    assert {e["id"]: e["status"] for e in old["reform_episode_catalog"]["episodes"]}["hi_adu_2015"] == "candidate"
+    for exp, ver in (("e181", "2.0"), ("e184", "2.1"), ("e185", "2.2")):
+        reg = json.loads((P.ROOT / f"validation/registrations/{exp}_registration.json").read_text())
+        assert reg["protocol_version"] == ver and P.check_registration(reg) == [], exp
 
 
 def test_e185_registration_is_checked_under_2_2_and_unscored():

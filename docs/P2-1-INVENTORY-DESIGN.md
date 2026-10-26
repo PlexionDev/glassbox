@@ -90,7 +90,7 @@ No new data or source. Every input above is already read by production: eligibil
 
 - **Tests.** Automated: repeat adds nothing; order does not matter; incompatible projects cannot share a site; lawful sequences stay possible; package effects come from the combined run; exact null recovery; lots conserved.
 - **Adequacy check (protocol v2, counts only).** For a reform-episode comparison, PASS is impossible:
-  - 7 eligible held-out episodes against a minimum of 8;
+  - 7 eligible held-out episodes against a minimum of 8 (0 of 8 under protocol 2.3, D-303: all seven are `seen`);
   - 7 states;
   - 2 five-year blocks;
   - 2 independent periods.

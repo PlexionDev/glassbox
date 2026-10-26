@@ -49,7 +49,8 @@ SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/exp
                    "validation/input_medians.json",  # D-230: stated central values beside their draw medians
                    "validation/sweep/judge_sweep.json",  # D-236: the judge sweep report
                    "validation/revision1/sensitivity.json",  # D-287: the Census-basis sensitivity beside missing-middle results
-                   "validation/accuracy/truth_terms_review.json")  # D-302: the known terms limitation (limit 67, Part A registration)
+                   "validation/accuracy/truth_terms_review.json",  # D-302: the known terms limitation (limit 67, Part A registration)
+                   "validation/protocol_v2.json")  # D-303: the held-out episode count and minimum in limit 51
 # Deliverables outside docs/generated/ (Paul, 2026-10-19: remaining documents; numbers anchored for R14). CHECKED_DOCS are checked like a brief (every
 # digit anchored). ANCHORED_DOCS carry many cited records, dates and section numbers, so only their anchors are checked:
 # each anchor must match its source, and digits outside anchors are not read.
