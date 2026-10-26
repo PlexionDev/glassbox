@@ -91,3 +91,15 @@ def test_d302_not_allowed_counties():
     cat = {r["id"]: r for r in json.loads((ROOT / "data-catalog/catalog.json").read_text())}
     for c in five:
         assert "D-302" in cat[f"PA-parcels-{c.lower()}"]["notes"], c
+
+
+def test_d304_franklin_not_allowed():
+    """D-304: Franklin is not allowed for Part C (sold under signed terms); it was not usable, so 11 counties stay usable."""
+    by = {r["county"]: r for r in AUDIT["counties"]}
+    assert {c for c, r in by.items() if r["tier"] == A.NOT_ALLOWED_304} == {"Franklin"} == set(AUDIT["not_allowed_d304"]["counties"])
+    assert "before the ruling: not usable" in by["Franklin"]["reason"] and "signed terms" in by["Franklin"]["reason"]
+    assert AUDIT["totals"][A.NOT_ALLOWED_304] == 1 and len(AUDIT["usable"]) == 11
+    assert sum(AUDIT["totals"].values()) == 67
+    cat = {r["id"]: r for r in json.loads((ROOT / "data-catalog/catalog.json").read_text())}
+    row = cat["PA-parcels-franklin"]
+    assert "D-304" in row["notes"] and row["status"] == "restricted_not_used" and row["license_ok"] == "no"

@@ -462,7 +462,7 @@ Metadata only: no dataset was downloaded and no record values were stored. `lice
 | `PA-parcels-erie` | parcels | [Erie County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1742) | Erie County | arcgis_rest | 11,273 | yes | yes | no | T3 |
 | `PA-parcels-fayette` | parcels | [Fayette County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2627) | Fayette County | arcgis_rest | 7,800 | yes | yes | no | T3 |
 | `PA-parcels-forest` | parcels | [Forest County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2647) | Forest County | arcgis_rest | 1,132 | yes | yes | yes | T3 |
-| `PA-parcels-franklin` | parcels | [Franklin County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1794) | Franklin County | arcgis_rest |  | unknown | yes | yes | T3 |
+| `PA-parcels-franklin` | parcels | [Franklin County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1794) | Franklin County | arcgis_rest |  | no | yes | yes | T3 |
 | `PA-parcels-fulton` | parcels | [Fulton County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2067) | Fulton County | arcgis_rest | 2,031 | yes | yes | no | T3 |
 | `PA-parcels-greene` | parcels | [Greene County Parcels](https://www.arcgis.com/home/item.html?id=309facd1e6724990ac7ed8eee8a80e69) | Greene County | arcgis_rest | 3,076 | restricted | yes | no | T3 |
 | `PA-parcels-huntingdon` | parcels | [Huntingdon County Parcels](https://www.arcgis.com/home/item.html?id=abb199124cbb4b6b8808afaf3eb4b62a) | Huntingdon County | arcgis_rest | 3,012 | unknown | yes | yes | T3 |

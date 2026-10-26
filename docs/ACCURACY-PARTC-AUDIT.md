@@ -33,7 +33,7 @@ Field cells: the non-null share among residential parcels (use: among all parcel
 | Erie | PASDA | disclaimer-only | no | no | no | no | no | 2026-03 | not usable | not run |
 | Fayette | PASDA | open | no | no | no | no | no | 2026-02 | not usable | not run |
 | Forest | PASDA | open | 1.000 | 1.000 | 0.994 | 0.996 | no | 2026-02 | P2 | pass (1.10) |
-| Franklin | PASDA | needs ruling | listed | no | no | listed | listed | 2026-06 | not usable | not run |
+| Franklin | PASDA | needs ruling | listed | no | no | listed | listed | 2026-06 | not allowed (D-304) | not run |
 | Fulton | PASDA | open | no | no | no | no | no | 2021-10 | not usable | not run |
 | Greene | Greene County ArcGIS Online hosted TaxParcels | restricted | no | no | no | no | no | n/a | not usable | not run |
 | Huntingdon | Huntingdon County ArcGIS Online hosted Property_Lines | unknown | no | no | no | no | no | n/a | not usable | not run |
@@ -74,6 +74,6 @@ Field cells: the non-null share among residential parcels (use: among all parcel
 | Wyoming | PASDA | restricted | listed | listed | listed | listed | listed | 2024-05 | not usable | not run |
 | York | PASDA York parcels 2022-09 | restricted | no | no | no | no | no | n/a | not usable | not run |
 
-**Totals:** P1 2, P2 9, not usable 51, not allowed (D-302) 5 (of 67).
+**Totals:** P1 2, P2 9, not usable 50, not allowed (D-302) 5, not allowed (D-304) 1 (of 67).
 
 **Usable (11):** Adams, Bedford, Bradford, Bucks, Butler, Cumberland, Forest, Indiana, Montgomery, Philadelphia, Venango.
