@@ -146,3 +146,33 @@ The building-value condition removed seven counties that passed before. Whether 
 | MN | 23 | 29 | Fillmore 0.949, McLeod 1.010, Mille Lacs 1.157, Morrison 0.852, Waseca 0.979, Wright 1.122 | none | 8: Otter Tail 1.29 and Aitkin 1.28 (above the band); Crow Wing, Houston, Itasca, Jackson, Koochiching, Lake of the Woods (numeric codes without a code table) |
 
 **Usable universe now:** 170 counties in 8 states: PA 11, WI 39, NJ 4, NC 31, MD 22, NY 33, DC 1, MN 29. E-187 stays report-only.
+
+## 10. D-310: guard redirects, Nebraska, Iowa, Indiana, Colorado and DC (amendment 3)
+
+**Paul (2026-10-26), verbatim:** "Redirects: (b), follow up to 5 redirects within the same organisation's domain, log every hop, refuse any that leave it; this only lets the survey read terms, not admit states. 2. Colorado: (b), keep it out. 3. DC: (c), count it as defined, but any pass must also hold with DC left out; disclose it as a single-county state."
+
+**Guard change** (`pipeline/source_access.py`):
+- A robots.txt that redirects is now followed by hand for up to 5 hops.
+- Each hop must stay within the same organisation's domain. That is the registrable domain; with no public-suffix library in the dependencies, the rule is the last two labels, or three under a two-letter country code with a generic second level, or four under a US locality suffix.
+- Each hop must be https (http to https on the same host is allowed).
+- Every hop is logged to `outputs/logs/robots_redirects.jsonl`.
+- A hop that leaves the domain, a downgrade, or a sixth hop is refused.
+- The survey reads terms pages the same way (`pipeline/partc_multistate_survey.py`), recording each hop in the evidence file. A state is still admitted only if it clears the bar.
+
+**Re-survey of the three states refused before:**
+- **Nebraska qualifies.**
+  - gis.ne.gov/robots.txt redirects once within ne.gov, and the rules allow the project User-Agent.
+  - Terms are disclaimer-only: "This information is for general use and analysis, but the authority of this information lies with the counties."
+  - Fields: GIS_Acres (lot size), Land_Value, Improvements_Value, Property_Parcel_Type (use; code table in Title 350 Chapter 10 section 005.02) and BuildingYear (gated). Vintage 2025.
+  - 93 counties. Lancaster has no parcel type and Sioux's use share is 0.91, so both fall below the use cut-off. 15 western and Sandhills counties are flagged by D-042 (0.31 to 0.75) and kept out. That leaves 76 usable counties, with D-042 ratios 0.76 to 1.19 under the code table's single-family improved clause.
+- **Indiana does not qualify.** Its robots.txt redirects within in.gov in 4 hops to the portal home page, an HTML page, so the rules are unreadable and the guard refuses.
+- **Iowa does not qualify.** Its robots.txt is read after one same-domain redirect, but the parcel service answers "not started" and no other parcel service is listed.
+
+**Colorado** is recorded as out: terms that are not clearly open stay out (D-310).
+
+**DC** counts as a state, as protocol v2.3 defines states. Any PASS must also hold with DC left out: each gating component is scored with and without DC's rows and passes only if both pass. DC is a single-county state (one county-equivalent, 11001), and every E-187 report says so.
+
+**Amendment 3** (`validation/accuracy/e187_amendment_3.json`, built by `validation/accuracy/partc_multistate_amendment3.py`) adds Nebraska's acquisition entry (same field lists, rules and stops) and the DC rule. It was pushed before any Nebraska record was requested.
+- **Universe:** 246 counties in 9 states (PA 11, WI 39, NJ 4, NC 31, MD 22, NY 33, DC 1, MN 29, NE 76).
+- **Against 10:** 9 states with DC, 8 without.
+- **Gate:** pass_possible false for the gated design either way, so E-187 stays report-only.

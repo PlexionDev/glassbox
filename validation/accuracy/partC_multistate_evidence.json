@@ -13,6 +13,10 @@
    "at": "2026-10-26T12:31:35+00:00",
    "error": "RobotsUnavailable: https://arcgisserver.digital.mass.gov/robots.txt: robots unavailable (HTTP 502); try again later"
   },
+  "https://cio.nebraska.gov/gis/": {
+   "at": "2026-10-26T15:55:50+00:00",
+   "status": 404
+  },
   "https://data.geographic.texas.gov/": {
    "at": "2026-10-26T12:17:47+00:00",
    "refused": "https://data.geographic.texas.gov/robots.txt: robots unreadable (HTTP 403)"
@@ -232,8 +236,22 @@
    "status": 200
   },
   "https://eoc.iowa.gov/arcgis/rest/services/Public/parcels_da/MapServer/0?f=json": {
-   "at": "2026-10-26T12:27:34+00:00",
-   "refused": "https://eoc.iowa.gov/robots.txt: redirected while being read"
+   "at": "2026-10-26T15:54:25+00:00",
+   "bytes": 96,
+   "earlier": [
+    {
+     "at": "2026-10-26T12:27:34+00:00",
+     "refused": "https://eoc.iowa.gov/robots.txt: redirected while being read"
+    }
+   ],
+   "sha256": "370cf328296a77943dbb7a25dde030d121f5d70e4c2275169b80462b2849ef78",
+   "status": 200
+  },
+  "https://eoc.iowa.gov/arcgis/rest/services/Public?f=json": {
+   "at": "2026-10-26T15:54:44+00:00",
+   "bytes": 1206,
+   "sha256": "ecf879f0034762f41f0568cdba1b03a7dd009749326f9432f2d26943025cae8b",
+   "status": 200
   },
   "https://feature.geographic.texas.gov/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22objectid%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=fips&f=json": {
    "at": "2026-10-26T12:29:51+00:00",
@@ -371,17 +389,169 @@
    "at": "2026-10-26T12:28:11+00:00",
    "error": "RobotsUnavailable: https://gis.in.gov/robots.txt: robots unavailable (URLError); try again later"
   },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=%28Property_Parcel_Type+%3D+%2701%27+AND+Property_Parcel_Status+%3D+%2701%27%29+AND+%28CHAR_LENGTH%28BuildingYear%29+%3E+0%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22County_ID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=County_ID&orderByFields=County_ID&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T16:10:52+00:00",
+   "bytes": 4263,
+   "sha256": "a1604757c6814e28d8f194541e3f24c953450bc2bb7d67b6e210fbe6e7f9eeea",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=%28Property_Parcel_Type+%3D+%2701%27+AND+Property_Parcel_Status+%3D+%2701%27%29+AND+%28GIS_Acres+%3E+0+OR+Acres_Deeded+%3E+0+OR+Shape__Area+%3E+0%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22County_ID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=County_ID&orderByFields=County_ID&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T16:10:37+00:00",
+   "bytes": 4268,
+   "sha256": "db4c97c4945d7be99b0d7dc5dcaa3593803e1a723883be70b655b048005e7b8c",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=%28Property_Parcel_Type+%3D+%2701%27+AND+Property_Parcel_Status+%3D+%2701%27%29+AND+%28Improvements_Value+IS+NOT+NULL%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22County_ID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=County_ID&orderByFields=County_ID&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T16:10:50+00:00",
+   "bytes": 4268,
+   "sha256": "db4c97c4945d7be99b0d7dc5dcaa3593803e1a723883be70b655b048005e7b8c",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=%28Property_Parcel_Type+%3D+%2701%27+AND+Property_Parcel_Status+%3D+%2701%27%29+AND+%28Land_Value+%3E+0%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22County_ID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=County_ID&orderByFields=County_ID&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T16:10:49+00:00",
+   "bytes": 4268,
+   "sha256": "a23895eae021921adc562c262ab90e9cace885c3f649146000a80303ab8db729",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22Classification_Code%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=Classification_Code&orderByFields=Classification_Code&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T15:56:06+00:00",
+   "bytes": 121534,
+   "sha256": "63095295e6d5b52086b94431a0d56fed8c42f634d773c5bee24e6827912a0d30",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22Classification_Code%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=Classification_Code&orderByFields=Classification_Code&resultOffset=2000&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T16:08:46+00:00",
+   "bytes": 121534,
+   "sha256": "63095295e6d5b52086b94431a0d56fed8c42f634d773c5bee24e6827912a0d30",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22County_ID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=County_ID&orderByFields=County_ID&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T15:56:05+00:00",
+   "bytes": 4351,
+   "sha256": "207f39352311828f575c5b26136458036137268215a3be34e56758887f685d89",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22Location%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=Location&orderByFields=Location&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T16:08:44+00:00",
+   "bytes": 439,
+   "sha256": "45fa5e6b1f1a3b08f0b73b3c0bf3954fada52e5f1fb91444fbc8748b2c3d73d4",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22Property_Parcel_Status%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=Property_Parcel_Status&orderByFields=Property_Parcel_Status&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T16:08:42+00:00",
+   "bytes": 616,
+   "sha256": "f7b0cfbbfa1b0fab60922081aa1d0d251aa36e574aa7e672207ff6299da87c8d",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22Property_Parcel_Type%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=Property_Parcel_Type&orderByFields=Property_Parcel_Type&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T16:08:39+00:00",
+   "bytes": 1031,
+   "sha256": "35d64052ab6d7b35407e0bb06605d48d8770c88f6c0976a73bdf393fdb5410a4",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22Property_SubClass%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=Property_SubClass&orderByFields=Property_SubClass&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T16:08:45+00:00",
+   "bytes": 469,
+   "sha256": "23fed9354629a9c90f9af837ad4dc280a900c8a59c907eac4e80afe19fcf0d57",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T15:56:02+00:00",
+   "bytes": 17,
+   "sha256": "8a7364296bff831a2b06abb535166d5229b0ac890c10c8ea0f57abcf8297a7e5",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=CHAR_LENGTH%28BuildingYear%29+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22County_ID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=County_ID&orderByFields=County_ID&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T16:10:34+00:00",
+   "bytes": 4324,
+   "sha256": "c7bca7b5c60f23e2ecb1f41c413a3c6ff897b49b1eb24ef0b4eb953c46a8a3e4",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=CHAR_LENGTH%28Property_Parcel_Type%29+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22County_ID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=County_ID&orderByFields=County_ID&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T16:10:33+00:00",
+   "bytes": 4305,
+   "sha256": "6d9b69fe858418b85831af25806e1ef9e5e2f5fd22fd5dd7fbdaa633fd1d707c",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=GIS_Acres+%3E+0+OR+Acres_Deeded+%3E+0+OR+Shape__Area+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22County_ID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=County_ID&orderByFields=County_ID&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T16:10:02+00:00",
+   "bytes": 4351,
+   "sha256": "207f39352311828f575c5b26136458036137268215a3be34e56758887f685d89",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=Improvements_Value+IS+NOT+NULL&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22County_ID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=County_ID&orderByFields=County_ID&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T16:10:32+00:00",
+   "bytes": 4351,
+   "sha256": "207f39352311828f575c5b26136458036137268215a3be34e56758887f685d89",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=Land_Value+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22County_ID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=County_ID&orderByFields=County_ID&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T16:10:30+00:00",
+   "bytes": 4345,
+   "sha256": "c8169b98262dd32bb759d6c3f20c80261f6bf8f5a56fcb98087034c235d3fc0c",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=Property_Parcel_Type+%3D+%2701%27+AND+Property_Parcel_Status+%3D+%2701%27&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22County_ID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=County_ID&orderByFields=County_ID&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T16:10:35+00:00",
+   "bytes": 4268,
+   "sha256": "db4c97c4945d7be99b0d7dc5dcaa3593803e1a723883be70b655b048005e7b8c",
+   "status": 200
+  },
   "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0?f=json": {
-   "at": "2026-10-26T12:27:34+00:00",
-   "refused": "https://gis.ne.gov/robots.txt: redirected while being read"
+   "at": "2026-10-26T15:54:23+00:00",
+   "bytes": 15910,
+   "earlier": [
+    {
+     "at": "2026-10-26T12:27:34+00:00",
+     "refused": "https://gis.ne.gov/robots.txt: redirected while being read"
+    }
+   ],
+   "sha256": "4196a4192ec2a20849dc42c181ec51f613c3dab2a0a0eddffd115f6059d5b437",
+   "status": 200
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer?f=json": {
+   "at": "2026-10-26T15:55:00+00:00",
+   "bytes": 3535,
+   "sha256": "92c246825728e8d17b5ce95585a44ddafa2db818d5271ef833243f4ccb79377b",
+   "status": 200
+  },
+  "https://gis.ne.gov/portal/sharing/rest/content/items/7075c70fd53449d58f26642852234b2d?f=json": {
+   "at": "2026-10-26T15:55:47+00:00",
+   "bytes": 2165,
+   "sha256": "e1eb842b1b70637dfcc1e7561800b702e56f024dc428326050b46750f19f0b1a",
+   "status": 200
+  },
+  "https://gis.ne.gov/portal/sharing/rest/search?q=parcels&f=json&num=20": {
+   "at": "2026-10-26T15:55:26+00:00",
+   "bytes": 53467,
+   "sha256": "ee1bcd5e01387c5e18907f20b017ed98835c1a190441722c2866656311fd6dc0",
+   "status": 200
+  },
+  "https://gis.ne.gov/portal/sharing/rest/search?q=parcels&f=json&num=20&start=1": {
+   "at": "2026-10-26T15:55:36+00:00",
+   "bytes": 53467,
+   "sha256": "ee1bcd5e01387c5e18907f20b017ed98835c1a190441722c2866656311fd6dc0",
+   "status": 200
+  },
+  "https://gis.ne.gov/portal/sharing/rest/search?q=parcels&f=json&num=20&start=21": {
+   "at": "2026-10-26T15:55:39+00:00",
+   "bytes": 20584,
+   "sha256": "e0b82fdb8ad14d9d02793d870f8c86dac1c7be96c65006bb0d8530c159a9b635",
+   "status": 200
   },
   "https://gis.ohiodnr.gov/arcgis/rest/services/OIT_Services/odnr_landbase_v2/MapServer/4?f=json": {
    "at": "2026-10-26T12:20:30+00:00",
    "refused": "https://gis.ohiodnr.gov/arcgis/rest/services/OIT_Services/odnr_landbase_v2/MapServer/4?f=json: disallowed by https://gis.ohiodnr.gov/robots.txt for the project User-Agent"
   },
   "https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_Current/FeatureServer/0?f=json": {
-   "at": "2026-10-26T12:18:47+00:00",
-   "refused": "https://gisdata.in.gov:443/robots.txt: redirected while being read"
+   "at": "2026-10-26T15:54:20+00:00",
+   "earlier": [
+    {
+     "at": "2026-10-26T12:18:47+00:00",
+     "refused": "https://gisdata.in.gov:443/robots.txt: redirected while being read"
+    }
+   ],
+   "refused": "https://gisdata.in.gov/robots.txt: robots unreadable (an HTML page)"
   },
   "https://gisdata.mn.gov/api/3/action/package_show?id=plan-parcels-open": {
    "at": "2026-10-26T12:23:57+00:00",
@@ -839,6 +1009,37 @@
    "sha256": "bb4242ef5cde37e75683cc595e14cf1fc5248110a60da5b20becea21c189a03e",
    "status": 200
   },
+  "https://revenue.nebraska.gov/PAD": {
+   "at": "2026-10-26T16:08:59+00:00",
+   "bytes": 103713,
+   "sha256": "6e0f7c7e2c8fd6b084e69970382ca40f4894c0ba2df510f48a59ac56480c5291",
+   "status": 200
+  },
+  "https://revenue.nebraska.gov/PAD/assessor": {
+   "at": "2026-10-26T16:09:12+00:00",
+   "bytes": 154876,
+   "sha256": "e69afb20ca694e353414bc7e7c3a6705ae2d1a854837f8b6d9eed86bc6de7625",
+   "status": 200
+  },
+  "https://revenue.nebraska.gov/PAD/legal-information/regulations-title-350": {
+   "at": "2026-10-26T16:09:10+00:00",
+   "bytes": 64963,
+   "sha256": "4306fbd3d00f1de93f545ebec64913bfdab1f54b08674b9ecf6154822c7f069e",
+   "status": 200
+  },
+  "https://revenue.nebraska.gov/sites/revenue.nebraska.gov/files/doc/legal/regs/pad/Chapter10_Real_Property_10-26-2014.pdf": {
+   "at": "2026-10-26T16:09:19+00:00",
+   "bytes": 273724,
+   "redirects": [
+    {
+     "from": "https://revenue.nebraska.gov/sites/revenue.nebraska.gov/files/doc/legal/regs/pad/Chapter10_Real_Property_10-26-2014.pdf",
+     "to": "https://revenue.nebraska.gov/sites/default/files/doc/legal/regs/pad/Chapter10_Real_Property_10-26-2014.pdf",
+     "verdict": "followed"
+    }
+   ],
+   "sha256": "e925f28394299a121ffdbf99ec861897156029401dd06db2b41caac96cd1b3d5",
+   "status": 200
+  },
   "https://risegis.ri.gov/hosting/rest/services/RIDEM/Tax_Parcels/MapServer/0?f=json": {
    "at": "2026-10-26T12:27:39+00:00",
    "bytes": 4393,
@@ -1151,6 +1352,24 @@
    "sha256": "6262cd32db527ea2ca20aec972085379530105b23794aebed7a642f2e821084e",
    "status": 200
   },
+  "https://www.arcgis.com/sharing/rest/search?q=Nebraska+parcels&f=json&num=25": {
+   "at": "2026-10-26T15:55:25+00:00",
+   "bytes": 90802,
+   "sha256": "ccd1485b227e580b6ce70c9a871b840f7240da7a3cde1d9a66551ffbc8c5d0d3",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Nebraska+parcels+OCIO+NebraskaMAP&f=json&num=25": {
+   "at": "2026-10-26T15:55:13+00:00",
+   "bytes": 58,
+   "sha256": "140334288acf64e9ecd4c40b8f666a21ecc5aefacb4045797857f685ef9a905f",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Nebraska+statewide+parcels&f=json&num=25": {
+   "at": "2026-10-26T15:54:58+00:00",
+   "bytes": 24433,
+   "sha256": "57cac82740250642624b2b8ffdc0faf63f39948577fa09a2010fec6239f91c50",
+   "status": 200
+  },
   "https://www.arcgis.com/sharing/rest/search?q=Ohio+statewide+parcels&f=json&num=25": {
    "at": "2026-10-26T12:19:19+00:00",
    "bytes": 95716,
@@ -1197,6 +1416,12 @@
    "at": "2026-10-26T12:26:49+00:00",
    "bytes": 99316,
    "sha256": "0ddaf1e8c5d7d24b2588e48ac2f7b5fe4efaee21d70c596a7fff7afe7598faf5",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=gis.ne.gov+parcels&f=json&num=25": {
+   "at": "2026-10-26T15:55:15+00:00",
+   "bytes": 236987,
+   "sha256": "ce5367086d3c26df3bdf3bbed6b485fc56ce98ae8489eba5c8ab18afb4c55dac",
    "status": 200
   },
   "https://www.arcgis.com/sharing/rest/search?q=owner%3AUtahAGRC+parcels+LIR&f=json&num=25": {
@@ -1247,6 +1472,12 @@
    "sha256": "37b8062ff9dedfed7888b6a0e8d00eca70b2b270c1fd2792c609b50c654b1988",
    "status": 200
   },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Statewide+Parcels%22+Nebraska&f=json&num=25": {
+   "at": "2026-10-26T15:55:11+00:00",
+   "bytes": 58,
+   "sha256": "140334288acf64e9ecd4c40b8f666a21ecc5aefacb4045797857f685ef9a905f",
+   "status": 200
+  },
   "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Statewide+Parcels%22+Wisconsin&f=json&num=25": {
    "at": "2026-10-26T12:13:36+00:00",
    "bytes": 48960,
@@ -1295,11 +1526,21 @@
    "sha256": "140334288acf64e9ecd4c40b8f666a21ecc5aefacb4045797857f685ef9a905f",
    "status": 200
   },
+  "https://www.arcgis.com/sharing/rest/search?q=url%3A%22StatewideParcelsExternal%22&f=json&num=25": {
+   "at": "2026-10-26T15:54:47+00:00",
+   "bytes": 58,
+   "sha256": "140334288acf64e9ecd4c40b8f666a21ecc5aefacb4045797857f685ef9a905f",
+   "status": 200
+  },
   "https://www.nconemap.gov/pages/parcels": {
    "at": "2026-10-26T12:12:37+00:00",
    "bytes": 80854,
    "sha256": "305b8a6f35792fa9bbe159906c72be38fa9e4b0d2590760352a8d432454b2aa8",
    "status": 200
+  },
+  "https://www.nebraska.gov/disclaimer.html": {
+   "at": "2026-10-26T15:55:52+00:00",
+   "status": 404
   },
   "https://www.nj.gov/nj/legal.html": {
    "at": "2026-10-26T12:15:58+00:00",

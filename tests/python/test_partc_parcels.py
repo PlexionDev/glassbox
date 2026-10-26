@@ -189,3 +189,10 @@ def test_amendment_1_rules_read_county_codes():
     assert not mn({"useclass1": "Residential 1-3 Units Previously SRR", "dwell_type": "", "emv_bldg": "1"})
     assert not mn({"useclass1": "201", "dwell_type": "", "emv_bldg": "1"})
     assert P.ms_rule("NY", "36081")["where"].startswith("BLDG_STYLE") and "'260'" in P.ms_rule("NY", "36001")["where"]
+
+
+def test_amendment_3_adds_nebraska_with_the_same_rules():
+    plan = P.ms_plan()
+    assert "NE" in plan and plan["NE"]["fields_gated"] == ["BuildingYear"]
+    assert P.ms_rule("NE")["where"] == "Property_Parcel_Type = '01' AND Property_Parcel_Status = '01'"
+    assert not [c for c in plan["NE"]["counties"] if c["geoid"][:2] != "31"]

@@ -67,6 +67,7 @@ MS_BASIS = "Part C multistate acquisition: non-personal fields only, records loc
 MS_SURVEY_CACHE = ROOT / "data/partc_multistate_survey"
 MS_AMEND = ROOT / "validation/accuracy/e187_amendment_1.json"  # dated pre-score amendment: the D-042 residential mapping
 MS_AMEND2 = ROOT / "validation/accuracy/e187_amendment_2.json"  # building-value condition only where published
+MS_AMEND3 = ROOT / "validation/accuracy/e187_amendment_3.json"  # D-310: states added after the guard change (NE)
 MS_AMEND_CHECK = ROOT / "validation/accuracy/e187_amendment_1_sanity.json"  # its count-query check (counties to acquire)
 MAX_STATE_FETCH = 2 << 30  # D-306: report before fetching about 2 GB for one state
 MAX_TOTAL_FETCH = 10 << 30  # D-306: or 10 GB in all
@@ -75,7 +76,7 @@ MAX_TOTAL_FETCH = 10 << 30  # D-306: or 10 GB in all
 PERSONAL = re.compile(r"(?i)(owner|^own\d|care_?of|careof|name|addr|mail|grantor|grantee|buyer|seller|situs|street|"
                       r"house_?num|^location|zip|city|phone|email|sale)")
 # Fields the gated pass may carry: year built only.
-YEAR_FIELD = re.compile(r"(?i)^(year_?built(_estimate)?|year_blt|century_bu|yr_constr|structyear|yearblt|yr_blt)$")
+YEAR_FIELD = re.compile(r"(?i)^(year_?built(_estimate)?|year_blt|century_bu|yr_constr|structyear|yearblt|yr_blt|buildingyear)$")
 
 
 class Stop(RuntimeError):
@@ -393,6 +394,9 @@ def ms_plan() -> dict[str, dict]:
     """State -> its acquisition entry in the E-187 draft registration (fixed and pushed before any record), with the
     counties amendment 1 admits once its count-query sanity check passed (same field lists, gate and stops)."""
     plan = {a["state"]: a for a in json.loads(MS_DRAFT.read_text())["acquisition_multistate"]}
+    if MS_AMEND3.exists():  # states added by amendment 3, pushed before any of their records (D-310)
+        for st, v in json.loads(MS_AMEND3.read_text())["states_added"].items():
+            plan[st] = v["acquisition"]
     if MS_AMEND.exists() and MS_AMEND_CHECK.exists():
         passed = {g for g, v in json.loads(MS_AMEND_CHECK.read_text())["counties"].items() if v["status"] == "pass"}
         for st, extra in json.loads(MS_AMEND.read_text()).get("acquisition_added_counties", {}).items():

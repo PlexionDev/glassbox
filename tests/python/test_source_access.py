@@ -121,16 +121,16 @@ def test_every_planned_url_of_every_data_source_passes_or_is_a_named_refusal(mon
 def test_a_bandwidth_stop_or_network_failure_is_not_a_refusal(monkeypatch):
     from pipeline import bandwidth
 
-    def stop(url, timeout=30):
+    def stop(url, timeout=30, **k):
         raise bandwidth.BandwidthStop("per-run cap")
-    monkeypatch.setattr("pipeline.http.fetch_bytes", stop)
+    monkeypatch.setattr("pipeline.http.open_url", stop)
     with pytest.raises(bandwidth.BandwidthStop):
         A.check("https://www2.census.gov/econ/bps/County/co2020a.txt")
     assert not A._ROBOTS  # not cached
 
-    def down(url, timeout=30):
+    def down(url, timeout=30, **k):
         raise OSError("connection reset")
-    monkeypatch.setattr("pipeline.http.fetch_bytes", down)
+    monkeypatch.setattr("pipeline.http.open_url", down)
     with pytest.raises(A.RobotsUnavailable):
         A.check("https://www2.census.gov/econ/bps/County/co2020a.txt")
     assert not A._ROBOTS
@@ -299,3 +299,81 @@ def test_d296_robots_still_apply_to_the_snapshot_files(_empty_archive, monkeypat
     monkeypatch.setattr(A, "_robots_text", lambda u: "User-agent: *\nDisallow: /pub/\n")
     with pytest.raises(A.AccessRefused, match="disallowed"):
         A.check(SNAP)
+
+
+# --------------------------------------------------------------------------- D-310: robots redirects within the organisation
+
+
+class _Resp:
+    def __init__(self, body):
+        self.body = body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def read(self):
+        return self.body
+
+
+def _chain(monkeypatch, tmp_path, hops: dict[str, str], final: str = "User-agent: *\nDisallow: /private/\n"):
+    """open_url replaced: each URL in `hops` answers 302 to its value; any other URL answers the final body."""
+    import email.message
+    seen = []
+
+    def fake(url, timeout, follow_redirects=True, **k):
+        assert follow_redirects is False
+        seen.append(url)
+        if url in hops:
+            h = email.message.Message()
+            h["Location"] = hops[url]
+            raise urllib.error.HTTPError(url, 302, "Found", h, None)
+        return _Resp(final.encode())
+    monkeypatch.setattr(http, "open_url", fake)
+    monkeypatch.setattr(A, "REDIRECT_LOG", tmp_path / "redirects.jsonl")
+    return seen
+
+
+def test_registrable_domain_rule():
+    assert A.registrable_domain("gisdata.in.gov") == "in.gov" == A.registrable_domain("www.in.gov")
+    assert A.registrable_domain("a.b.example.co.uk") == "example.co.uk"
+    assert A.registrable_domain("gis.dnr.state.mn.us") == "dnr.state.mn.us"
+    assert not A.same_organisation("gisdata.in.gov", "in.gov.example.org")
+    assert not A.same_organisation("eoc.iowa.gov", "gis.ne.gov")
+
+
+def test_same_domain_redirect_chain_is_followed_and_logged(monkeypatch, tmp_path):
+    seen = _chain(monkeypatch, tmp_path, {"https://gisdata.in.gov/robots.txt": "https://www.in.gov/robots.txt",
+                                          "https://www.in.gov/robots.txt": "/core/robots.txt"})
+    text = A._robots_text("https://gisdata.in.gov/robots.txt")
+    assert "Disallow: /private/" in text
+    assert seen[-1] == "https://www.in.gov/core/robots.txt"
+    log = [__import__("json").loads(x) for x in (tmp_path / "redirects.jsonl").read_text().splitlines()]
+    assert [x["verdict"] for x in log] == ["followed", "followed"] and log[1]["to"] == "https://www.in.gov/core/robots.txt"
+    assert not A.is_robots_fetch("https://www.in.gov/core/robots.txt")  # the approval ends with the read
+
+
+def test_cross_domain_redirect_is_refused_and_logged(monkeypatch, tmp_path):
+    _chain(monkeypatch, tmp_path, {"https://gis.ne.gov/robots.txt": "https://elsewhere.example.com/robots.txt"})
+    with pytest.raises(A.AccessRefused, match="leaves the organisation"):
+        A._robots_text("https://gis.ne.gov/robots.txt")
+    assert "refused" in (tmp_path / "redirects.jsonl").read_text()
+
+
+def test_more_than_five_redirects_are_refused(monkeypatch, tmp_path):
+    hops = {f"https://eoc.iowa.gov/r{i}": f"https://eoc.iowa.gov/r{i + 1}" for i in range(7)}
+    hops["https://eoc.iowa.gov/robots.txt"] = "https://eoc.iowa.gov/r0"
+    _chain(monkeypatch, tmp_path, hops)
+    with pytest.raises(A.AccessRefused, match="more than 5"):
+        A._robots_text("https://eoc.iowa.gov/robots.txt")
+    assert len((tmp_path / "redirects.jsonl").read_text().splitlines()) == 6
+
+
+def test_http_to_https_on_the_same_host_is_followed_but_not_a_downgrade(monkeypatch, tmp_path):
+    _chain(monkeypatch, tmp_path, {"http://gis.ne.gov/robots.txt": "https://gis.ne.gov/robots.txt"})
+    assert A._robots_text("http://gis.ne.gov/robots.txt")
+    _chain(monkeypatch, tmp_path, {"https://gis.ne.gov/robots.txt": "http://gis.ne.gov/robots.txt"})
+    with pytest.raises(A.AccessRefused, match="not https"):
+        A._robots_text("https://gis.ne.gov/robots.txt")
