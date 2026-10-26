@@ -1731,7 +1731,7 @@
   "scriptable": "yes",
   "useful_for": "unit changes and ADU flags by permit, with zone",
   "tier_contribution": "T4",
-  "notes": "D-107: no licence in the dataset metadata (license null) for this LADBS dataset or its 2010–2019 companion (dyxf-7hc4); no site-wide terms page found on data.lacity.org; community views of the same data carry CC BY 4.0 set by their (non-city) owners, which does not license the source. Fields identify ADUs (adu_changed, junior_adu) and unit changes (du_changed). NOT USED until the City confirms terms (Paul).",
+  "notes": "D-107: no licence in the dataset metadata (license null) for this LADBS dataset or its 2010\u20132019 companion (dyxf-7hc4); no site-wide terms page found on data.lacity.org; community views of the same data carry CC BY 4.0 set by their (non-city) owners, which does not license the source. Fields identify ADUs (adu_changed, junior_adu) and unit changes (du_changed). NOT USED until the City confirms terms (Paul).",
   "checked_at": "2026-10-17",
   "agent": "stageD-w2 (D-107)"
  },
@@ -1759,7 +1759,7 @@
   "scriptable": "yes",
   "useful_for": "units existing/proposed per permit",
   "tier_contribution": "T4",
-  "notes": "D-107: adapter adapters/city_permits/san_francisco.py (issue years up to 2023 only; 2024–2025 are the D-082 ADU final test set). ADU flag + existing/proposed units; JADU not identified.",
+  "notes": "D-107: adapter adapters/city_permits/san_francisco.py (issue years up to 2023 only; 2024\u20132025 are the D-082 ADU final test set). ADU flag + existing/proposed units; JADU not identified.",
   "checked_at": "2026-10-17",
   "agent": "stageD-w2 (D-107)"
  },
@@ -5791,8 +5791,8 @@
   "scriptable": "yes",
   "useful_for": "use/zoning per parcel, building attributes, value",
   "tier_contribution": "T3",
-  "notes": "Point layer, one per OPA account; has zoning code + units-related fields. PII fields: owner_1, owner_2, mailing_address_1/2, mailing_care_of, mailing_street. Drop on ingest. Count note: 0.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Point layer, one per OPA account; has zoning code + units-related fields. PII fields: owner_1, owner_2, mailing_address_1/2, mailing_care_of, mailing_street. Drop on ingest. Count note: 0. D-301 Part C audit (2026-10-25): P1; source OpenDataPhilly: OPA properties (opa_properties_public, Carto SQL); terms open; all five fields pass; vintage within 3 years (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -6379,8 +6379,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "Count note: 8.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "Count note: 8. D-301 Part C audit (2026-10-25): P2; source PASDA; terms open; P1 fails on land_value, building_value, year_built (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6407,8 +6407,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "Weekly; zip 115 MB. Also building footprints layer 11 (601,869). WPRDC copy license not specified. Count note: 4.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "Weekly; zip 115 MB. Also building footprints layer 11 (601,869). WPRDC copy license not specified. Count note: 4. D-301 Part C audit (2026-10-25): not usable; source Allegheny County GIS (county's own open data, outside WPRDC); terms disclaimer-only; fields: no use (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6430,13 +6430,13 @@
   "key_fields": "",
   "has_pii": "unknown",
   "license": "GIS data purchased via request form (third-party county guide; unverified)",
-  "license_ok": "no",
-  "status": "restricted_not_used",
+  "license_ok": "unknown",
+  "status": "pending_terms",
   "scriptable": "no",
   "useful_for": "",
   "tier_contribution": "R",
-  "notes": "No official online GIS service found; one AGOL \"Armstrong County Parcels\" item by a non-county owner (provenance unknown, URL invalid). Not on PASDA.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "No official online GIS service found; one AGOL \"Armstrong County Parcels\" item by a non-county owner (provenance unknown, URL invalid). Not on PASDA. D-301 Part C audit (2026-10-25): not usable; source Armstrong County website; terms unknown; not checked: no official parcel source found (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6463,8 +6463,8 @@
   "scriptable": "no",
   "useful_for": "",
   "tier_contribution": "R",
-  "notes": "PA AgMaps points to vendor-hosted InfoAtlas MapServer which is \"not started\". Not on PASDA.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "PA AgMaps points to vendor-hosted InfoAtlas MapServer which is \"not started\". Not on PASDA. D-301 Part C audit (2026-10-25): not usable; source Beaver County GIS Data Distribution Procedure; terms restricted; not checked: restricted (fee, purchaser-only) (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6491,8 +6491,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "2023-07 vintage. PII fields: Name,OWNER_NAME,OWNER_NA_1,OWNER_ADDR,OWNER_AD_1,OWNER_AD_2. Count note: 5.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "2023-07 vintage. PII fields: Name,OWNER_NAME,OWNER_NA_1,OWNER_ADDR,OWNER_AD_1,OWNER_AD_2. Count note: 5. D-301 Part C audit (2026-10-25): P2; source PASDA; terms disclaimer-only; P1 fails on vintage (older than 3 years) (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6519,8 +6519,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "PII fields: NAME1,FULLMAILAD,SITEADDRES. Count note: 8.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "PII fields: NAME1,FULLMAILAD,SITEADDRES. Count note: 8. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms restricted; terms restricted (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6547,8 +6547,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "Count note: 8.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "Count note: 8. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms disclaimer-only; fields: no use (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6575,8 +6575,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "PII fields: NAME,ADDRESS. Count note: 5.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "PII fields: NAME,ADDRESS. Count note: 5. D-301 Part C audit (2026-10-25): P2; source PASDA; terms open; P1 fails on land_value, building_value, year_built (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6603,8 +6603,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "PII fields: ADDRESS,OWNER1,OWNER2,CARE_OF. Count note: 6.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "PII fields: ADDRESS,OWNER1,OWNER2,CARE_OF. Count note: 6. D-301 Part C audit (2026-10-25): P2; source PASDA; terms open; P1 fails on year_built (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6631,8 +6631,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "2023-04 vintage. PII fields: Own1,Paddr1,Paddr2,Paddr3. Count note: 4.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "2023-04 vintage. PII fields: Own1,Paddr1,Paddr2,Paddr3. Count note: 4. D-301 Part C audit (2026-10-25): P2; source PASDA; terms disclaimer-only; P1 fails on year_built and vintage; lot size from geometry area (flagged fallback, plan \u00a72) (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6659,8 +6659,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "Count note: 0.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "Count note: 0. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms disclaimer-only; fields: no use (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6687,8 +6687,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "County republishes under new URL periodically (older 07132023 URL now invalid). PII fields: OwnerAddr1,OwnerName1,OwnerName2,OwnerAddr2,OwnerAddr3,OwnerCity. Count note: 5.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "County republishes under new URL periodically (older 07132023 URL now invalid). PII fields: OwnerAddr1,OwnerName1,OwnerName2,OwnerAddr2,OwnerAddr3,OwnerCity. Count note: 5. D-301 Part C audit (2026-10-25): not usable; source Cameron County ArcGIS Online hosted parcels; terms unknown; not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6710,13 +6710,13 @@
   "key_fields": "OBJECTID,carbongis.GISADMIN.CountyParcelUpdate.AREA,PERIMETER,P7_,P7_ID,ACCOUNT,ACCODE,PIN",
   "has_pii": "yes",
   "license": "County disclaimer (as-is, no liability) on ArcGIS item/hub",
-  "license_ok": "yes",
-  "status": "usable",
+  "license_ok": "unknown",
+  "status": "pending_terms",
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "Not on PASDA parcels; county server. PII fields: Owner,OwnerOld,SecondOwner,Address1,Address2,Address3. Count note: 5.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "Not on PASDA parcels; county server. PII fields: Owner,OwnerOld,SecondOwner,Address1,Address2,Address3. Count note: 5. D-301 Part C audit (2026-10-25): not usable; source Carbon County GIS server; terms unknown; terms unknown (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6738,13 +6738,13 @@
   "key_fields": "TAXIDNUM,MAP_ACRES,CAMA_ACRES,LOT,LOCATION,OBJECTID_1,OBJECTID,PARCEL_TYP",
   "has_pii": "no",
   "license": "Disclaimer-only FGDC Use_Constraints on PASDA (as-is, no warranty)",
-  "license_ok": "yes",
-  "status": "usable",
+  "license_ok": "unknown",
+  "status": "pending_terms",
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "Count note: 1.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "Count note: 1. D-301 Part C audit (2026-10-25): not usable; source Centre County OpenData MapServer (ParcelsPlus); terms needs ruling; terms needs ruling (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6771,8 +6771,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "Conflicting terms; treat as restricted. PII fields: LOC_ADDRES,NO_ADDR_CO,OWN1,OWN2,ADDR1,ADDR2. Count note: 7.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "Conflicting terms; treat as restricted. PII fields: LOC_ADDRES,NO_ADDR_CO,OWN1,OWN2,ADDR1,ADDR2. Count note: 7. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms restricted; terms restricted (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6799,8 +6799,8 @@
   "scriptable": "no",
   "useful_for": "",
   "tier_contribution": "none",
-  "notes": "County server gis.co.clarion.pa.us failed DNS resolution at check time; parcel viewer exists. Unverified.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "County server gis.co.clarion.pa.us failed DNS resolution at check time; parcel viewer exists. Unverified. D-301 Part C audit (2026-10-25): not usable; source Clarion County GIS server; terms unknown; not checked: not reachable: gis.co.clarion.pa.us does not resolve (DNS); not on PASDA (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6827,8 +6827,8 @@
   "scriptable": "no",
   "useful_for": "",
   "tier_contribution": "none",
-  "notes": "County server clearfieldco.org/arcgis returned HTTP 500 at check time. Unverified.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "County server clearfieldco.org/arcgis returned HTTP 500 at check time. Unverified. D-301 Part C audit (2026-10-25): not usable; source Clearfield County GIS server; terms unknown; not checked: not reachable: clearfieldco.org/robots.txt answers HTTP 500 (guard: robots unavailable); not on PASDA (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6855,8 +6855,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "Service in \"Testing\" folder; includes ZONING attribute. PII fields: ADDRESS,OwnerName,MailName1,MailName2,AddressLin,AddressL_1. Count note: 9.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "Service in \"Testing\" folder; includes ZONING attribute. PII fields: ADDRESS,OwnerName,MailName1,MailName2,AddressLin,AddressL_1. Count note: 9. D-301 Part C audit (2026-10-25): not usable; source Clinton County GIS server (Testing folder); terms unknown; terms unknown (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6883,8 +6883,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "2024-02 vintage. Count note: 9.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "2024-02 vintage. Count note: 9. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms open; fields: no use and lot_size (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6906,13 +6906,13 @@
   "key_fields": "CAMA_PIN,OBJECTID_1,OBJECTID,SEC_MUNI_N,PID,REM_BLDG_N,REM_USRFLD,LONGITUDE_",
   "has_pii": "no",
   "license": "Disclaimer-only FGDC Use_Constraints on PASDA (as-is, no warranty)",
-  "license_ok": "yes",
-  "status": "usable",
+  "license_ok": "unknown",
+  "status": "pending_terms",
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "Count note: 9.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "Count note: 9. D-301 Part C audit (2026-10-25): not usable; source Crawford County CivQuest_Public MapServer; terms needs ruling; terms needs ruling (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6939,8 +6939,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "Count note: 7.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "Count note: 7. D-301 Part C audit (2026-10-25): P1; source Cumberland County Property Assessment MapServer; terms disclaimer-only; all five fields pass; vintage within 3 years (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6962,13 +6962,13 @@
   "key_fields": "OBJECTID,MAP,PID,MUNICIPALI,LOT,CREATED_ON,SUBDIVIDED,PARENT_PAR",
   "has_pii": "yes",
   "license": "Disclaimer-only FGDC Use_Constraints on PASDA (as-is, no warranty) (reference use only)",
-  "license_ok": "yes",
-  "status": "usable",
+  "license_ok": "unknown",
+  "status": "pending_terms",
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "PASDA copy 2022-05 vintage. PII fields: last_name,first_name,address1,address2. Count note: 4.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "PASDA copy 2022-05 vintage. PII fields: last_name,first_name,address1,address2. Count note: 4. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms needs ruling; terms needs ruling (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -6995,8 +6995,8 @@
   "scriptable": "no",
   "useful_for": "",
   "tier_contribution": "none",
-  "notes": "County assessment parcel service listed by PA AgMaps (dcgis.co.delaware.pa.us AssessmentViewer_Parcels) was network-unreachable from here; county says parcel data via Board of Assessment. Unverified.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "County assessment parcel service listed by PA AgMaps (dcgis.co.delaware.pa.us AssessmentViewer_Parcels) was network-unreachable from here; county says parcel data via Board of Assessment. Unverified. D-301 Part C audit (2026-10-25): not usable; source Delaware County Parcels_Public_Access; terms unknown; terms unknown (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -7023,8 +7023,8 @@
   "scriptable": "no",
   "useful_for": "",
   "tier_contribution": "none",
-  "notes": "No public parcel service or download found (AGOL, PASDA, county IT/GIS page). Only paid aggregators.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "No public parcel service or download found (AGOL, PASDA, county IT/GIS page). Only paid aggregators. D-301 Part C audit (2026-10-25): not usable; source Elk County IT/GIS page; terms unknown; not checked: no official parcel source found (not on PASDA; no county service found) (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -7051,8 +7051,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "Count note: 2.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "Count note: 2. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms disclaimer-only; fields: no use and lot_size (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -7079,8 +7079,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "Count note: 7.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "Count note: 7. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms open; fields: no use and lot_size (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -7107,8 +7107,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "PII fields: OWNER1,ADDR1,ADDR2,GRANTOR,OWNER2_BOO,OWNER2_PAG. Count note: 0.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "PII fields: OWNER1,ADDR1,ADDR2,GRANTOR,OWNER2_BOO,OWNER2_PAG. Count note: 0. D-301 Part C audit (2026-10-25): P2; source PASDA; terms open; P1 fails on year_built (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -7130,13 +7130,13 @@
   "key_fields": "OBJECTID,Name,Type,Historical,SystemEndD,Conveyance,Conveyan_1,SimConDivT",
   "has_pii": "yes",
   "license": "PASDA metadata Use_Constraints: None",
-  "license_ok": "yes",
-  "status": "usable",
+  "license_ok": "unknown",
+  "status": "pending_terms",
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "Count query timed out; PASDA statewide layer has 69,390 Franklin parcels. PII fields: Name,OWNER_FNAM,OWNER_LNAM,OWNER_ADDR,OWNER_AD_1,OWNER_CITY.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "Count query timed out; PASDA statewide layer has 69,390 Franklin parcels. PII fields: Name,OWNER_FNAM,OWNER_LNAM,OWNER_ADDR,OWNER_AD_1,OWNER_CITY. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms needs ruling; terms needs ruling (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -7163,8 +7163,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "2021-10 vintage. Count note: 3.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "2021-10 vintage. Count note: 3. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms open; fields: no use and lot_size (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -7191,8 +7191,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "Public geometry service (TAXIDNUM, LAND_USE) exists despite sales policy. Count note: 2.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "Public geometry service (TAXIDNUM, LAND_USE) exists despite sales policy. Count note: 2. D-301 Part C audit (2026-10-25): not usable; source Greene County ArcGIS Online hosted TaxParcels; terms restricted; not checked: restricted (bulk parcels sold); host also refused (services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround) (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -7219,8 +7219,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "County mapping dept AGOL, ParcelsWithCAMA; export formats enabled. PII fields: Owner_Name,Owner_Addr,Owner_Ad_1,Owner_Ad_2,Owner_Ad_3,Owner_Ad_4. Count note: 2.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "County mapping dept AGOL, ParcelsWithCAMA; export formats enabled. PII fields: Owner_Name,Owner_Addr,Owner_Ad_1,Owner_Ad_2,Owner_Ad_3,Owner_Ad_4. Count note: 2. D-301 Part C audit (2026-10-25): not usable; source Huntingdon County ArcGIS Online hosted Property_Lines; terms unknown; not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -7247,8 +7247,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "2023-11 vintage. PII fields: LAST_NAME,CARE_OF,ADDRESS_1,ADDRESS_2,FIRST_NAME,A911_Addre. Count note: 3.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "2023-11 vintage. PII fields: LAST_NAME,CARE_OF,ADDRESS_1,ADDRESS_2,FIRST_NAME,A911_Addre. Count note: 3. D-301 Part C audit (2026-10-25): P2; source PASDA; terms open; P1 fails on year_built (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -7275,8 +7275,8 @@
   "scriptable": "no",
   "useful_for": "",
   "tier_contribution": "none",
-  "notes": "No public parcel service or download found (AGOL search, PASDA). County site lists a GIS office; an ArcGIS Experience viewer referenced by a third party not confirmed.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "No public parcel service or download found (AGOL search, PASDA). County site lists a GIS office; an ArcGIS Experience viewer referenced by a third party not confirmed. D-301 Part C audit (2026-10-25): not usable; source Jefferson County website; terms unknown; not checked: no official parcel source found (not on PASDA; the only ArcGIS item found belongs to a regional planning organisation, not the county) (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -7303,8 +7303,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "PII fields: Owners_Nam,Owners_N_1,Owners_N_2,Care_Of,Billing_Ad,Billing__1. Count note: 4.",
-  "checked_at": "2026-10-15T01:10:00Z",
+  "notes": "PII fields: Owners_Nam,Owners_N_1,Owners_N_2,Care_Of,Billing_Ad,Billing__1. Count note: 4. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms restricted; terms restricted (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-a"
  },
  {
@@ -7331,8 +7331,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Public viewer MapServer; no county open-data terms or sale policy found. PII: OWNERNAME, ADDRESS, CITYSTATE, ZIPCODE. Count note: 7.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Public viewer MapServer; no county open-data terms or sale policy found. PII: OWNERNAME, ADDRESS, CITYSTATE, ZIPCODE. Count note: 7. D-301 Part C audit (2026-10-25): not usable; source Lackawanna County GISViewer MapServer; terms unknown; terms unknown (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7354,13 +7354,13 @@
   "key_fields": "ACCOUNT",
   "has_pii": "no",
   "license": "PASDA metadata use constraints (disclaimer): The Originator, Publisher and Distributor exclude any and all implied warranties and make no warranty or repre",
-  "license_ok": "yes",
-  "status": "usable",
+  "license_ok": "restricted",
+  "status": "restricted_not_used",
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Geometry + ACCOUNT only (202609). County Hub FeatureServer Parcels_HUBnew (188,985; disclaimer-only license) adds LANDUSECD, assessment; PII OWNER_NAME, OWNERADD1-3. Also zip/GeoJSON download on PASDA. Count note: 0.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Geometry + ACCOUNT only (202609). County Hub FeatureServer Parcels_HUBnew (188,985; disclaimer-only license) adds LANDUSECD, assessment; PII OWNER_NAME, OWNERADD1-3. Also zip/GeoJSON download on PASDA. Count note: 0. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms restricted; terms restricted (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7415,8 +7415,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Public MapServer, maxRecordCount 1000. PII: PRIMARY_OWNER, ADDRESS1, ADDRESS2, CITY, ZIP. Count note: 9.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Public MapServer, maxRecordCount 1000. PII: PRIMARY_OWNER, ADDRESS1, ADDRESS2, CITY, ZIP. Count note: 9. D-301 Part C audit (2026-10-25): not usable; source Lawrence County TaxParcelCAMA MapServer; terms unknown; terms unknown (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7443,8 +7443,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "R",
-  "notes": "Blocker: bulk data by paid request form. A proxied viewer MapServer exists (count shown) but bulk use not licensed. PII: OWNER, MAILING_AD, CITY, ZIP_CODE. Count note: 3.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Blocker: bulk data by paid request form. A proxied viewer MapServer exists (count shown) but bulk use not licensed. PII: OWNER, MAILING_AD, CITY, ZIP_CODE. Count note: 3. D-301 Part C audit (2026-10-25): not usable; source Lebanon County GIS data request form; terms restricted; not checked: restricted (sold by request form) (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7471,8 +7471,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Stale vintage 202108. Also zip/GeoJSON download on PASDA. Count note: 4.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Stale vintage 202108. Also zip/GeoJSON download on PASDA. Count note: 4. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms open; fields: no use and lot_size (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7527,8 +7527,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "R",
-  "notes": "Blocker: GIS data via request/T&C forms and fees. Public viewer MapServer exists. PII: PUB_OWNER, PUB_CareOf. Count note: 5.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Blocker: GIS data via request/T&C forms and fees. Public viewer MapServer exists. PII: PUB_OWNER, PUB_CareOf. Count note: 5. D-301 Part C audit (2026-10-25): not usable; source Luzerne County GIS/Mapping; terms restricted; not checked: restricted (fee and terms form) (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7555,8 +7555,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Vintage 202603. County MapServer gis.lyco.org/.../Parcels/MapServer/4 (51,454) adds owner PII (FULL_NAME, OWNER_ADD). Also zip/GeoJSON download on PASDA. Count note: 9.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Vintage 202603. County MapServer gis.lyco.org/.../Parcels/MapServer/4 (51,454) adds owner PII (FULL_NAME, OWNER_ADD). Also zip/GeoJSON download on PASDA. Count note: 9. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms open; fields: no use (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7583,8 +7583,8 @@
   "scriptable": "no",
   "useful_for": "",
   "tier_contribution": "none",
-  "notes": "Unverified: service referenced by PA AgMaps item but requests timed out (4 tries). Not on PASDA.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Unverified: service referenced by PA AgMaps item but requests timed out (4 tries). Not on PASDA. D-301 Part C audit (2026-10-25): not usable; source McKean County GIS server; terms unknown; not checked: not reachable: gismaps.mckeancountypa.org timed out; the county GIS page redirects to a CMS host not read; not on PASDA (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7611,8 +7611,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Vintage 202603. PII: Comb_Owner, Comb_Own_1. Also zip/GeoJSON download on PASDA. Count note: 6.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Vintage 202603. PII: Comb_Owner, Comb_Own_1. Also zip/GeoJSON download on PASDA. Count note: 6. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms disclaimer-only; fields: no use (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7639,8 +7639,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Vintage 202509. County-hosted pvUpdates_View requires token. Also zip/GeoJSON download on PASDA. Count note: 5.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Vintage 202509. County-hosted pvUpdates_View requires token. Also zip/GeoJSON download on PASDA. Count note: 5. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms disclaimer-only; fields: no use (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7667,8 +7667,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Geometry + map number only; vintage 202203 (stale). Also zip/GeoJSON download on PASDA. Count note: 9.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Geometry + map number only; vintage 202203 (stale). Also zip/GeoJSON download on PASDA. Count note: 9. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms open; fields: no use and lot_size (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7695,8 +7695,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry + units + land use code",
   "tier_contribution": "T3",
-  "notes": "Vintage 202512, monthly per metadata. Has LIV_UNITS + LAND_USE. PII: OWN1, OWN2, CAREOF, ADDR1-3, ZIP1_ZIP2. Also zip/GeoJSON download on PASDA. Count note: 2.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Vintage 202512, monthly per metadata. Has LIV_UNITS + LAND_USE. PII: OWN1, OWN2, CAREOF, ADDR1-3, ZIP1_ZIP2. Also zip/GeoJSON download on PASDA. Count note: 2. D-301 Part C audit (2026-10-25): P2; source PASDA; terms open; P1 fails on land_value, building_value (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7723,8 +7723,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Vintage 202402. Also zip/GeoJSON download on PASDA. Count note: 3.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Vintage 202402. Also zip/GeoJSON download on PASDA. Count note: 3. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms open; fields: no use and lot_size (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7751,8 +7751,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Public MapServer, maxRecordCount 1000. LVPC zoning/land use only as PDF maps. PII: OWNERS_NAME_1/2, MAIL_ADDRESS_1-3. Count note: 2.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Public MapServer, maxRecordCount 1000. LVPC zoning/land use only as PDF maps. PII: OWNERS_NAME_1/2, MAIL_ADDRESS_1-3. Count note: 2. D-301 Part C audit (2026-10-25): not usable; source Northampton County Land_Records_LGM MapServer; terms unknown; terms unknown (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7779,8 +7779,8 @@
   "scriptable": "no",
   "useful_for": "",
   "tier_contribution": "none",
-  "notes": "Unverified: service returned empty responses; not on PASDA.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Unverified: service returned empty responses; not on PASDA. D-301 Part C audit (2026-10-25): not usable; source Northumberland County GIS server; terms unknown; not checked: not reachable: the server's TLS certificate chain does not verify; not on PASDA (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7789,7 +7789,7 @@
   "geography_level": "statewide",
   "coverage": "partial; ~4.40M parcels, counties added as available",
   "data_type": "parcels",
-  "title": "Pennsylvania Parcels (Available) — PASDA compiled",
+  "title": "Pennsylvania Parcels (Available) \u2014 PASDA compiled",
   "publisher": "Penn State PASDA (compiled from county submissions)",
   "landing_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1696",
   "access_url": "https://apps.pasda.psu.edu/arcgis/rest/services/PA_Parcels/MapServer/1",
@@ -7835,8 +7835,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Vintage 202108 (stale). Also zip/GeoJSON download on PASDA. Count note: 1.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Vintage 202108 (stale). Also zip/GeoJSON download on PASDA. Count note: 1. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms open; fields: no use and lot_size (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7891,8 +7891,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Public MapServer. PII: Name, Addr1, Addr2, City, Zipcode, Grantor. Count note: 5.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Public MapServer. PII: Name, Addr1, Addr2, City, Zipcode, Grantor. Count note: 5. D-301 Part C audit (2026-10-25): not usable; source Pike County PikeCo_Parcels MapServer; terms unknown; not checked: guard refused: robots.txt redirects to a viewer page on the same host (unreadable rules) (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7919,8 +7919,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "R",
-  "notes": "Blocker: paid agreement forbids redistribution. Public viewer MapServer exists. PII: Owner_Name_1/2, Owner_Address_1, Owner_City, Owner_Zip. Count note: 7.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Blocker: paid agreement forbids redistribution. Public viewer MapServer exists. PII: Owner_Name_1/2, Owner_Address_1, Owner_City, Owner_Zip. Count note: 7. D-301 Part C audit (2026-10-25): not usable; source Potter County GIS data request terms; terms restricted; not checked: restricted (licence agreement, internal use) (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7947,8 +7947,8 @@
   "scriptable": "no",
   "useful_for": "",
   "tier_contribution": "R",
-  "notes": "Blocker: bulk parcels sold; AGOL item for Schuylkill parcels returned Invalid URL. Not on PASDA.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Blocker: bulk parcels sold; AGOL item for Schuylkill parcels returned Invalid URL. Not on PASDA. D-301 Part C audit (2026-10-25): not usable; source Schuylkill County; terms restricted; not checked: county site robots disallow; hosted service refused (services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround) (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -7975,8 +7975,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Vintage 202605. Also zip/GeoJSON download on PASDA. Count note: 2.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Vintage 202605. Also zip/GeoJSON download on PASDA. Count note: 2. D-301 Part C audit (2026-10-25): not usable; source Snyder County land records (Union County GIS server); terms unknown; terms unknown (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -8003,8 +8003,8 @@
   "scriptable": "no",
   "useful_for": "",
   "tier_contribution": "none",
-  "notes": "No PASDA dataset and no official PA REST service found; AGOL \"Somerset County Parcels\" hits are Somerset NJ (PAMS_PIN, EPSG:3424). Status unverified.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "No PASDA dataset and no official PA REST service found; AGOL \"Somerset County Parcels\" hits are Somerset NJ (PAMS_PIN, EPSG:3424). Status unverified. D-301 Part C audit (2026-10-25): not usable; source none; terms unknown; not checked: no official parcel source found (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -8031,8 +8031,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Hosted FS, item modified 2026-04. Publisher identity inferred from owner name (unverified). Count note: 7.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Hosted FS, item modified 2026-04. Publisher identity inferred from owner name (unverified). Count note: 7. D-301 Part C audit (2026-10-25): not usable; source Sullivan County ArcGIS Online hosted parcels; terms unknown; not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -8059,8 +8059,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Hosted FS; publisher unverified. PII: LAST_NAME, FIRST_NAME, ADDRESS_2, CITY, ZIP. Count note: 5.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Hosted FS; publisher unverified. PII: LAST_NAME, FIRST_NAME, ADDRESS_2, CITY, ZIP. Count note: 5. D-301 Part C audit (2026-10-25): not usable; source Susquehanna parcels (ArcGIS Online, state AgMaps item); terms unknown; not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -8087,8 +8087,8 @@
   "scriptable": "no",
   "useful_for": "",
   "tier_contribution": "R",
-  "notes": "Blocker: fee + data agreement. No PASDA or public REST found.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Blocker: fee + data agreement. No PASDA or public REST found. D-301 Part C audit (2026-10-25): not usable; source Tioga County GIS fee schedule; terms restricted; not checked: restricted (fee and data agreement) (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -8115,8 +8115,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Vintage 202605; field \"Name\" may hold owner name (unverified). Also zip/GeoJSON download on PASDA. Count note: 5.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Vintage 202605; field \"Name\" may hold owner name (unverified). Also zip/GeoJSON download on PASDA. Count note: 5. D-301 Part C audit (2026-10-25): not usable; source Union County land records (county GIS server); terms unknown; terms unknown (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -8143,8 +8143,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Vintage 202306. Also zip/GeoJSON download on PASDA. Count note: 9.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Vintage 202306. Also zip/GeoJSON download on PASDA. Count note: 9. D-301 Part C audit (2026-10-25): P2; source PASDA; terms open; P1 fails on land_value, building_value, year_built and vintage (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -8171,8 +8171,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Vintage 202003 (stale); includes a ZONING attribute per parcel. Also zip/GeoJSON download on PASDA. Count note: 4.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Vintage 202003 (stale); includes a ZONING attribute per parcel. Also zip/GeoJSON download on PASDA. Count note: 4. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms open; fields: no use and lot_size (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -8194,13 +8194,13 @@
   "key_fields": "PIN,MCN,parcel_acres,legdat_adrstr",
   "has_pii": "yes",
   "license": "PASDA metadata: accept-by-use county terms + disclaimer: The use of data from Washington County indicates the acceptance of and agreement to be leg",
-  "license_ok": "yes",
-  "status": "usable",
+  "license_ok": "unknown",
+  "status": "pending_terms",
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Vintage 20260816. PII: owndat_own1, owndat_own2, owndat_addr1/2, owndat_cityname, owndat_zip1. Also zip/GeoJSON download on PASDA. Count note: 9.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Vintage 20260816. PII: owndat_own1, owndat_own2, owndat_addr1/2, owndat_cityname, owndat_zip1. Also zip/GeoJSON download on PASDA. Count note: 9. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms needs ruling; terms needs ruling (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -8227,8 +8227,8 @@
   "scriptable": "no",
   "useful_for": "",
   "tier_contribution": "R",
-  "notes": "Blocker: sold by request. No PASDA or public REST found (AGOL \"Parcels_Wayne\" is another state).",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Blocker: sold by request. No PASDA or public REST found (AGOL \"Parcels_Wayne\" is another state). D-301 Part C audit (2026-10-25): not usable; source Wayne County Planning/GIS mapping services; terms restricted; not checked: restricted (sold by request) (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -8255,8 +8255,8 @@
   "scriptable": "no",
   "useful_for": "",
   "tier_contribution": "R",
-  "notes": "Blocker: sold per parcel; vendor-hosted FS item restricts access to authorized personnel. Not counted.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Blocker: sold per parcel; vendor-hosted FS item restricts access to authorized personnel. Not counted. D-301 Part C audit (2026-10-25): not usable; source Westmoreland County GIS fee schedule; terms restricted; not checked: county site robots unreadable (403); vendor-hosted service excluded (plan \u00a71) (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -8283,8 +8283,8 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "Vintage 202405. PII: Owner, Owner_2, Mailing_Ad, Mailing__1. County AGOL WyomingCountyParcels (16,772) similar. Also zip/GeoJSON download on PASDA. Count note: 8.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "Vintage 202405. PII: Owner, Owner_2, Mailing_Ad, Mailing__1. County AGOL WyomingCountyParcels (16,772) similar. Also zip/GeoJSON download on PASDA. Count note: 8. D-301 Part C audit (2026-10-25): not usable; source PASDA; terms restricted; terms restricted (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -8306,13 +8306,13 @@
   "key_fields": "PIDN,CLASS,LUC,ACRES,NUM_STORIE,YRBLT,APRTOTAL",
   "has_pii": "yes",
   "license": "PASDA metadata use constraints (disclaimer): THE DATA AND METADATA HAS BEEN DEVELOPED SOLELY FOR INTERNAL USE BY YORK COUNTY PLANNING COMMISSION AND YORK C",
-  "license_ok": "yes",
-  "status": "usable",
+  "license_ok": "restricted",
+  "status": "restricted_not_used",
   "scriptable": "yes",
   "useful_for": "parcel geometry",
   "tier_contribution": "T3",
-  "notes": "PASDA vintage 202209. Live YCPC OPEN_DATA MapServer arcweb1.ycpc.org/.../OPEN_DATA/Parcels/MapServer/0 = 176,435. PII: OWNER_FULL, OWN_NAME1/2, MAIL_ADDR_FULL, MAIL_ADDR1-3, PREV_OWNER. Also zip/GeoJSON download on PASDA. Count note: 6.",
-  "checked_at": "2026-10-15T01:19:08Z",
+  "notes": "PASDA vintage 202209. Live YCPC OPEN_DATA MapServer arcweb1.ycpc.org/.../OPEN_DATA/Parcels/MapServer/0 = 176,435. PII: OWNER_FULL, OWN_NAME1/2, MAIL_ADDR_FULL, MAIL_ADDR1-3, PREV_OWNER. Also zip/GeoJSON download on PASDA. Count note: 6. D-301 Part C audit (2026-10-25): not usable; source PASDA York parcels 2022-09; terms restricted; not checked: not allowed (D-297, D-299) (validation/accuracy/partC_coverage_audit.json).",
+  "checked_at": "2026-10-25",
   "agent": "pa-b"
  },
  {
@@ -9095,7 +9095,7 @@
   "scriptable": "yes",
   "useful_for": "compiled zoning + permitted housing types",
   "tier_contribution": "T3",
-  "notes": "Countywide compiled zoning with generalized code + adoption date. PASDA 2022 copy (layer 36, 1,686) adds USE_SINGLE/USE_TWO_FA/USE_MULTI_ and MIN_LOT_SI, MAX_BLDG_H. maxRecordCount 1000. Count note: 3. Use constraint: developed solely for internal use by York County — restricted until confirmed in writing (D-047).",
+  "notes": "Countywide compiled zoning with generalized code + adoption date. PASDA 2022 copy (layer 36, 1,686) adds USE_SINGLE/USE_TWO_FA/USE_MULTI_ and MIN_LOT_SI, MAX_BLDG_H. maxRecordCount 1000. Count note: 3. Use constraint: developed solely for internal use by York County \u2014 restricted until confirmed in writing (D-047).",
   "checked_at": "2026-10-15T01:19:08Z",
   "agent": "pa-b"
  },
@@ -10243,7 +10243,7 @@
   "scriptable": "yes",
   "useful_for": "unit-level permit issuance for a large Texas city, validates BPS",
   "tier_contribution": "T4",
-  "notes": "D-107: adapter adapters/city_permits/austin.py (building permits; Census building classes incl. R-102 secondary apartment; ADU flag server-side from the description). Outcome years 2024–2025 read only after austin_home_2023 was scored.",
+  "notes": "D-107: adapter adapters/city_permits/austin.py (building permits; Census building classes incl. R-102 secondary apartment; ADU flag server-side from the description). Outcome years 2024\u20132025 read only after austin_home_2023 was scored.",
   "checked_at": "2026-10-17",
   "agent": "stageD-w2 (D-107)"
  },
@@ -11027,7 +11027,7 @@
   "scriptable": "yes",
   "useful_for": "permit-level truth (W2): ADUs, conversions, units",
   "tier_contribution": "none",
-  "notes": "D-107: catalogued, no adapter yet (ADU and unit columns are not in the data dictionary; coverage of the newer permitting system starts in the 2020s). San Diego County is a tuning county; 2024–2025 are the D-082 final test set.",
+  "notes": "D-107: catalogued, no adapter yet (ADU and unit columns are not in the data dictionary; coverage of the newer permitting system starts in the 2020s). San Diego County is a tuning county; 2024\u20132025 are the D-082 final test set.",
   "checked_at": "2026-10-17",
   "agent": "stageD-w2 (D-107)"
  },
@@ -11119,7 +11119,7 @@
   "id": "PA-permits-pgh-archive",
   "state": "PA",
   "geography_level": "municipal",
-  "coverage": "full; City of Pittsburgh (parsed June 2019–Apr 2023)",
+  "coverage": "full; City of Pittsburgh (parsed June 2019\u2013Apr 2023)",
   "data_type": "permits",
   "title": "City of Pittsburgh Building Permit Summary (monthly archive)",
   "publisher": "City of Pittsburgh PLI via WPRDC",
@@ -11139,7 +11139,7 @@
   "scriptable": "yes",
   "useful_for": "permit-level truth (W2): ADUs, conversions, units",
   "tier_contribution": "none",
-  "notes": "D-299 (Paul, 2026-10-25): dropped from use; WPRDC kept out (its site data-use agreement needs click-through acceptance and adds an indemnity clause); Census BPS remains the Pittsburgh source; no published result or score depended on it. D-107: adapter adapters/city_permits/pittsburgh.py (kept for its parsing tests; the loader refuses it). Only the structured layouts (June 2019–Apr 2023) are parsed; 2013–May 2019 files are print-report layouts and 38 months are .xls. No unit field. Resource download paths are allowed by robots.txt (crawl-delay 10).",
+  "notes": "D-299 (Paul, 2026-10-25): dropped from use; WPRDC kept out (its site data-use agreement needs click-through acceptance and adds an indemnity clause); Census BPS remains the Pittsburgh source; no published result or score depended on it. D-107: adapter adapters/city_permits/pittsburgh.py (kept for its parsing tests; the loader refuses it). Only the structured layouts (June 2019\u2013Apr 2023) are parsed; 2013\u2013May 2019 files are print-report layouts and 38 months are .xls. No unit field. Resource download paths are allowed by robots.txt (crawl-delay 10).",
   "checked_at": "2026-10-17",
   "agent": "stageD-w2 (D-107)"
  },
@@ -11251,7 +11251,7 @@
   "license_ok": "restricted",
   "status": "restricted_not_used",
   "scriptable": "no",
-  "useful_for": "municipal zoning text (ADU, duplex rules) — not used",
+  "useful_for": "municipal zoning text (ADU, duplex rules) \u2014 not used",
   "tier_contribution": "none",
   "notes": "Checked 2026-10-17 for W4 (D-109): terms page, help pages and code pages return HTTP 403 to automated clients; robots.txt disallows several crawlers entirely. Full terms could not be read, so the code text is not scraped or used as a source. The local implementation tracker cites only the municipality's own website or ordinance PDFs; an ordinance number stated on a municipal page may be recorded. The D-054 fee sample met the same block."
  },
@@ -11279,7 +11279,7 @@
   "license_ok": "unknown",
   "status": "pending_terms",
   "scriptable": "no",
-  "useful_for": "municipal zoning text — not used until its terms are read",
+  "useful_for": "municipal zoning text \u2014 not used until its terms are read",
   "tier_contribution": "none",
   "notes": "Checked 2026-10-17 for W4 (D-109). Not opened by the tracker research; robots.txt also 403. Pittsburgh's zoning code is hosted here; Pittsburgh rules were taken from the City's own pages and council legislation records instead."
  },
@@ -11307,7 +11307,7 @@
   "license_ok": "unknown",
   "status": "pending_terms",
   "scriptable": "no",
-  "useful_for": "municipal zoning text — not used until its terms are read",
+  "useful_for": "municipal zoning text \u2014 not used until its terms are read",
   "tier_contribution": "none",
   "notes": "Checked 2026-10-17 for W4 (D-109). Not opened by the tracker research. Philadelphia's code is hosted here; Philadelphia rules were taken from phila.gov and City Council legislation records instead."
  },
@@ -11363,7 +11363,7 @@
   "license_ok": "unknown",
   "status": "pending_terms",
   "scriptable": "no",
-  "useful_for": "municipal zoning maps and text — not used until its terms are read",
+  "useful_for": "municipal zoning maps and text \u2014 not used until its terms are read",
   "tier_contribution": "none",
   "notes": "Checked 2026-10-17 for W4 (D-109): linked from some Pennsylvania township sites (e.g. Tredyffrin, East Hempfield); not opened, like eCode360 from the same publisher."
  },

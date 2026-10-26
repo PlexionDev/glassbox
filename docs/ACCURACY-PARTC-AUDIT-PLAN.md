@@ -1,6 +1,6 @@
 # ACCURACY-PARTC-AUDIT-PLAN.md: plan for the Part C parcel coverage audit (PA, 67 counties)
 
-**Status (2026-10-25, D-290; Paul's rulings D-297).** Decisions 2 to 5 in §7 are ruled (recommendations 11 to 14 of the accuracy set), with clarification 2 on record-level data written into §3. Decision 1 (the audit method and output) was not among the items put to Paul and stays open. **The audit has not been run.** No parcel record, owner field or data file was downloaded. A dry check read five terms and metadata pages (three counties) through the source guard (§6), and the D-297 WPRDC check read one more (§6).
+**Status (2026-10-25, D-290; Paul's rulings D-297).** Decisions 2 to 5 in §7 are ruled (recommendations 11 to 14 of the accuracy set), with clarification 2 on record-level data written into §3. Decision 1 (the audit method and output) was not among the items put to Paul and stays open. **Decision 1 approved and the audit run on 2026-10-25 (D-301): results in `docs/ACCURACY-PARTC-AUDIT-REPORT.md`.** The paragraph below describes the state before the run. No parcel record, owner field or data file was downloaded. A dry check read five terms and metadata pages (three counties) through the source guard (§6), and the D-297 WPRDC check read one more (§6).
 
 **Goal (spec Part C.1).** For each of PA's 67 counties, record:
 - whether open parcel and assessment data exist;
@@ -167,7 +167,7 @@ Access therefore needs a click-through acceptance step, so under D-297 WPRDC is 
 
 ## 7. Decisions for Paul (D-290) and rulings (Paul, 2026-10-25, D-297)
 
-1. Approve the audit method (§1-§2) and output (§4). **Open:** not among the items put to Paul.
+1. Approve the audit method (§1-§2) and output (§4). **Approved (Paul, 2026-10-25, D-301); the audit was run: `docs/ACCURACY-PARTC-AUDIT-REPORT.md`.**
 2. The usable tiers and cut-offs (§3). **Approved.** Clarification 2 added: record-level parcel data in Part C only where a county's open data and terms allow, as this audit decides; kept local, never committed, non-personal fields only, no owner names (§3).
 3. Per-dataset terms bases in `pipeline/access_extra.yaml`. **Approved and done:** `datasets:` rows for the three datasets checked so far (Allegheny, Montgomery and York).
 4. WPRDC's site data-use agreement. **Ruling:** accepted only if no click-through is needed; otherwise back to Paul. **Checked: a click-through is needed, so it goes back to Paul (needs Paul's ruling).**
