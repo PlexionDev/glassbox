@@ -76,3 +76,851 @@ datasets:
     terms_basis: "FGDC metadata of the Parcels 2022-09 release on PASDA: use constraints state internal county use; Purpose as quoted"
     ruling: "D-297: not allowed; no contact with the county; excluded from Part A and Part C; its D-042 truth row is held for Paul because freeze-3 records depend on it"
     allowed: false
+  # D-301 (Part C coverage audit, 2026-10-25): one row per further dataset checked; the three rows above are unchanged.
+  - dataset: PA-parcels-adams-pasda
+    county_geoid: '42001'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1918
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=AdamsCounty_Parcels202610.xml
+    terms_read_at: '2026-10-25'
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: P2 (P1 fails on land_value, building_value, year_built)'
+    allowed: true
+  - dataset: PA-parcels-allegheny-county
+    county_geoid: '42003'
+    host: gisdata.alleghenycounty.us
+    url: https://www.arcgis.com/home/item.html?id=ebc3eb6a71dc4a60839b6eb80fa176aa
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/ebc3eb6a71dc4a60839b6eb80fa176aa?f=json
+    terms_read_at: '2026-10-25'
+    terms_class: disclaimer-only
+    terms_quote: the data is for informational purposes only
+    terms_basis: 'ArcGIS item licenseInfo of the county''s ''Allegheny County Parcel Boundaries'' item: use constraints are as-is and no-reliance language only'
+    ruling: 'D-301 audit: not usable (fields: no use)'
+    allowed: true
+  - dataset: PA-parcels-allegheny-pasda
+    county_geoid: '42003'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1214
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=AlleghenyCounty_Parcels20261019.xml
+    terms_read_at: '2026-10-25'
+    terms_class: disclaimer-only
+    terms_quote: the data is for informational purposes only
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use)'
+    allowed: true
+  - dataset: PA-parcels-armstrong-county
+    county_geoid: '42005'
+    host: www.co.armstrong.pa.us
+    url: https://www.co.armstrong.pa.us
+    terms_url: https://www.co.armstrong.pa.us
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: 'County home page read: no GIS data, terms or sale policy found; not on PASDA; the only ArcGIS items found belong to non-county owners'
+    ruling: 'D-301 audit: not usable (not checked: no official parcel source found)'
+    allowed: false
+  - dataset: PA-parcels-beaver-county
+    county_geoid: '42007'
+    host: beavercountypa.gov
+    url: https://beavercountypa.gov/getmedia/0180d3ff-552a-49cc-a037-ab6e074a625a/GIS_DataDistribution.pdf
+    terms_url: https://beavercountypa.gov/getmedia/0180d3ff-552a-49cc-a037-ab6e074a625a/GIS_DataDistribution.pdf
+    terms_read_at: '2026-10-25'
+    terms_class: restricted
+    terms_quote: available ... to the public for a fee
+    terms_basis: Fee ($5,000 for the county database); purchaser-only use; no duplication or transfer
+    ruling: 'D-301 audit: not usable (not checked: restricted (fee, purchaser-only))'
+    allowed: false
+  - dataset: PA-parcels-bedford-pasda
+    county_geoid: '42009'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1695
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BedfordCountyParcels202307.xml
+    terms_read_at: '2026-10-25'
+    terms_class: disclaimer-only
+    terms_quote: the data is for informational purposes only
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: P2 (P1 fails on vintage (older than 3 years))'
+    allowed: true
+  - dataset: PA-parcels-berks-pasda
+    county_geoid: '42011'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2251
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BerksCounty_Parcels202601.xml
+    terms_read_at: '2026-10-25'
+    terms_class: restricted
+    terms_quote: may NOT be copied, redistributed, resold, transferred, leased
+    terms_basis: 'FGDC Use_Constraints carry the Berks General Terms of Use: county property; original-format data may not be copied, redistributed, resold or transferred; derived products must cite the county; as-is'
+    ruling: 'D-301 audit: not usable (terms restricted)'
+    allowed: false
+  - dataset: PA-parcels-blair-pasda
+    county_geoid: '42013'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2037
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BlairCounty_Parcels202606.xml
+    terms_read_at: '2026-10-25'
+    terms_class: disclaimer-only
+    terms_quote: The data is provided AS IS
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use)'
+    allowed: true
+  - dataset: PA-parcels-blair-county
+    county_geoid: '42013'
+    host: gis.blaircountypa.gov
+    url: https://gis.blaircountypa.gov/server/rest/services/CoB_Web/Parcels_Basic_External/MapServer/0
+    terms_url: ''
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: not reached
+    ruling: 'D-301 audit: not usable (not checked: not reachable: the server''s TLS certificate chain does not verify (incomplete chain); verification is never switched off)'
+    allowed: false
+  - dataset: PA-parcels-bradford-pasda
+    county_geoid: '42015'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1916
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BradfordCounty_Parcels202511.xml
+    terms_read_at: '2026-10-25'
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: P2 (P1 fails on land_value, building_value, year_built)'
+    allowed: true
+  - dataset: PA-parcels-bucks-pasda
+    county_geoid: '42017'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2084
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BucksCountyParcels202605.xml
+    terms_read_at: '2026-10-25'
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: P2 (P1 fails on year_built)'
+    allowed: true
+  - dataset: PA-parcels-butler-pasda
+    county_geoid: '42019'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1378
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ButlerCounty_Parcels202304.xml
+    terms_read_at: '2026-10-25'
+    terms_class: disclaimer-only
+    terms_quote: intended for informational purposes only
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: "D-301 audit: P2 (P1 fails on year_built and vintage; lot size from geometry area (flagged fallback, plan \xA72))"
+    allowed: true
+  - dataset: PA-parcels-cambria-pasda
+    county_geoid: '42021'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2168
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CambriaCounty_Parcels202501.xml
+    terms_read_at: '2026-10-25'
+    terms_class: disclaimer-only
+    terms_quote: the data is for informational purposes only
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use)'
+    allowed: true
+  - dataset: PA-parcels-cameron-county
+    county_geoid: '42023'
+    host: services5.arcgis.com
+    url: https://www.arcgis.com/home/item.html?id=8b5ec8a907c94811ad781a33c14f3428
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/8b5ec8a907c94811ad781a33c14f3428?f=json
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: Item licenseInfo and accessInformation are empty
+    ruling: 'D-301 audit: not usable (not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround)'
+    allowed: false
+  - dataset: PA-parcels-carbon-county
+    county_geoid: '42025'
+    host: gis.carboncounty.com
+    url: https://gis.carboncounty.com/arcgis/rest/services/Parcels_Universal/MapServer/0
+    terms_url: https://carboncounty.com/services/geographical_information_systems_mapping/
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: The county GIS page redirects to its CMS host, whose robots.txt disallows the project User-Agent; the service carries no licence text; no hub licence found
+    ruling: 'D-301 audit: not usable (terms unknown)'
+    allowed: false
+  - dataset: PA-parcels-centre-county
+    county_geoid: '42027'
+    host: gissites4.centrecountypa.gov
+    url: https://gissites4.centrecountypa.gov/arcgis/rest/services/OpenData/MapServer/0
+    terms_url: https://www.centrecountypa.gov/204/Data-Policy
+    terms_read_at: '2026-10-25'
+    terms_class: needs ruling
+    terms_quote: required to read and accept the terms and conditions of the ... License Agreement
+    terms_basis: 'County GIS Data Policy: all users of county GIS data, whatever the media, must accept a GIS Data License Agreement that is not published online; digital data are otherwise sold per a cost sheet; the open-data site lists parcels as a web service only'
+    ruling: 'D-301 audit: not usable (terms needs ruling)'
+    allowed: false
+  - dataset: PA-parcels-centre-pasda
+    county_geoid: '42027'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1276
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CentreCounty_Parcels202501.xml
+    terms_read_at: '2026-10-25'
+    terms_class: disclaimer-only
+    terms_quote: hereby disclaims any and all liability
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use)'
+    allowed: true
+  - dataset: PA-parcels-chester-pasda
+    county_geoid: '42029'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1694
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ChesterCounty_Parcels202610.xml
+    terms_read_at: '2026-10-25'
+    terms_class: restricted
+    terms_quote: Attribution-NonCommercial-ShareAlike (county's own parcels item)
+    terms_basis: 'PASDA FGDC Use_Constraints: None; but the county''s own ArcGIS parcels item (743f6f125f1e41589c0c9841d65a0ade) is licensed CC BY-NC-SA (non-commercial), and the county GIS Access Policy (as recorded in the 2026-10-14 catalog) bars sharing without written consent'
+    ruling: 'D-301 audit: not usable (terms restricted)'
+    allowed: false
+  - dataset: PA-parcels-clarion-county
+    county_geoid: '42031'
+    host: gis.co.clarion.pa.us
+    url: https://gis.co.clarion.pa.us/hosting/rest/services/Parcel_CAMA_/FeatureServer/0
+    terms_url: ''
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: not reached
+    ruling: 'D-301 audit: not usable (not checked: not reachable: gis.co.clarion.pa.us does not resolve (DNS); not on PASDA)'
+    allowed: false
+  - dataset: PA-parcels-clearfield-county
+    county_geoid: '42033'
+    host: clearfieldco.org
+    url: https://clearfieldco.org/arcgis/rest/services/PV3/MapServer/6
+    terms_url: ''
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: not reached
+    ruling: 'D-301 audit: not usable (not checked: not reachable: clearfieldco.org/robots.txt answers HTTP 500 (guard: robots unavailable); not on PASDA)'
+    allowed: false
+  - dataset: PA-parcels-clinton-county
+    county_geoid: '42035'
+    host: maps.clintoncountypa.gov
+    url: https://maps.clintoncountypa.gov/arcgis/rest/services/Testing/PARCELS417/MapServer/0
+    terms_url: https://www.clintoncountypa.gov/
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: County website robots.txt answers HTTP 403 (terms pages unreadable through the guard); the state AgMaps item for the service has no licence
+    ruling: 'D-301 audit: not usable (terms unknown)'
+    allowed: false
+  - dataset: PA-parcels-columbia-pasda
+    county_geoid: '42037'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2554
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ColumbiaCounty_TaxParcels202402.xml
+    terms_read_at: '2026-10-25'
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use and lot_size)'
+    allowed: true
+  - dataset: PA-parcels-crawford-county
+    county_geoid: '42039'
+    host: gis.crawfordcountypa.net
+    url: https://www.arcgis.com/home/item.html?id=465fbb3560d743d9a4965711a75d6623
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/465fbb3560d743d9a4965711a75d6623?f=json
+    terms_read_at: '2026-10-25'
+    terms_class: needs ruling
+    terms_quote: Upon using any of the data ... you agree to the following disclaimer
+    terms_basis: 'County open-data item: use binds the user to a linked GIS Web/Data Disclaimer whose PDF returned HTTP 404, so its text was not read; the service description says it holds the unrestricted version; the full dataset is sold at cost (assessment page, data-set pricing)'
+    ruling: 'D-301 audit: not usable (terms needs ruling)'
+    allowed: false
+  - dataset: PA-parcels-crawford-pasda
+    county_geoid: '42039'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1727
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CrawfordCounty_Parcels202403.xml
+    terms_read_at: '2026-10-25'
+    terms_class: disclaimer-only
+    terms_quote: Crawford County, PA GIS Web/Data Disclaimer
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use and lot_size)'
+    allowed: true
+  - dataset: PA-parcels-cumberland-county
+    county_geoid: '42041'
+    host: gis.ccpa.net
+    url: https://gis.ccpa.net/arcgiswebadaptor/rest/services/Property_Assessment/Parcels_Basemap/MapServer/42
+    terms_url: https://www.cumberlandcountypa.gov/394
+    terms_read_at: '2026-10-25'
+    terms_class: disclaimer-only
+    terms_quote: ASSUMES NO LIABILITY ARISING FROM USE OF THESE MAPS OR DATA
+    terms_basis: County GIS web-mapping page disclaimer (public information service; as-is; no liability); the county's open-data 'Tax Parcels' item (6ce565f2f9c04cfaab1e63dc6663ff15) carries the same disclaimer as its licence; packaged countywide data are also sold by Property Mapping
+    ruling: 'D-301 audit: P1 (all five fields pass; vintage within 3 years)'
+    allowed: true
+  - dataset: PA-parcels-cumberland-pasda
+    county_geoid: '42041'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2026
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CumberlandCounty_TaxParcels202601.xml
+    terms_read_at: '2026-10-25'
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use and lot_size)'
+    allowed: true
+  - dataset: PA-parcels-dauphin-pasda
+    county_geoid: '42043'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1789
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=DauphinCountyParcels202205.xml
+    terms_read_at: '2026-10-25'
+    terms_class: needs ruling
+    terms_quote: For reference use only.
+    terms_basis: 'FGDC Use_Constraints: reference use only, plus no-warranty language; Purpose: graphical representation for basemapping, thematic mapping and analysis'
+    ruling: 'D-301 audit: not usable (terms needs ruling)'
+    allowed: false
+  - dataset: PA-parcels-delaware-county
+    county_geoid: '42045'
+    host: gis.delcopa.gov
+    url: https://www.arcgis.com/home/item.html?id=7a109051917e46939a0b2051afddd5a6
+    terms_url: https://www.delcopa.gov/terms
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: County site terms page read (no data licence text found in it); the parcels item has no licence
+    ruling: 'D-301 audit: not usable (terms unknown)'
+    allowed: false
+  - dataset: PA-parcels-elk-county
+    county_geoid: '42047'
+    host: countyofelkpa.gov
+    url: https://countyofelkpa.gov/elk-county-offices/it-gis/current-projects
+    terms_url: https://countyofelkpa.gov/elk-county-offices/it-gis/current-projects
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: 'County IT/GIS page read: no parcel data or terms'
+    ruling: 'D-301 audit: not usable (not checked: no official parcel source found (not on PASDA; no county service found))'
+    allowed: false
+  - dataset: PA-parcels-erie-pasda
+    county_geoid: '42049'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1742
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ErieCountyParcels202603.xml
+    terms_read_at: '2026-10-25'
+    terms_class: disclaimer-only
+    terms_quote: the data is for informational purposes only
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use and lot_size)'
+    allowed: true
+  - dataset: PA-parcels-erie-county
+    county_geoid: '42049'
+    host: gis.eriecountypa.gov
+    url: https://gis.eriecountypa.gov/server/rest/services/Hosted/TaxParcel049_Final_WFL1/FeatureServer/1
+    terms_url: ''
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: not reached
+    ruling: 'D-301 audit: not usable (not checked: guard refused: robots.txt redirects within the host while being read)'
+    allowed: false
+  - dataset: PA-parcels-fayette-pasda
+    county_geoid: '42051'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2627
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FayetteCounty_Parcels_region202602.xml
+    terms_read_at: '2026-10-25'
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use and lot_size)'
+    allowed: true
+  - dataset: PA-parcels-forest-pasda
+    county_geoid: '42053'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2647
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ForestCounty_Parcels202602.xml
+    terms_read_at: '2026-10-25'
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: P2 (P1 fails on year_built)'
+    allowed: true
+  - dataset: PA-parcels-franklin-pasda
+    county_geoid: '42055'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1794
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FranklinCountyParcels202606.xml
+    terms_read_at: '2026-10-25'
+    terms_class: needs ruling
+    terms_quote: 'Use_Constraints: None (PASDA); county sells its GIS data under signed terms'
+    terms_basis: 'PASDA FGDC Access and Use_Constraints: None; but the county GIS page offers its GIS data for personal and business use only by purchase with a signed Terms and Conditions of Use (free for academic use), and the county''s ArcGIS item reads ''use only by written permission'' (D-042 record)'
+    ruling: 'D-301 audit: not usable (terms needs ruling)'
+    allowed: false
+  - dataset: PA-parcels-fulton-pasda
+    county_geoid: '42057'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2067
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FultonCounty_Parcels202110.xml
+    terms_read_at: '2026-10-25'
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use and lot_size)'
+    allowed: true
+  - dataset: PA-parcels-greene-county
+    county_geoid: '42059'
+    host: services7.arcgis.com
+    url: https://www.arcgis.com/home/item.html?id=309facd1e6724990ac7ed8eee8a80e69
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/309facd1e6724990ac7ed8eee8a80e69?f=json
+    terms_read_at: '2026-10-25'
+    terms_class: restricted
+    terms_quote: Bulk parcel layer sales and tax maps
+    terms_basis: 'Item licenseInfo: the county sells the bulk parcel layer and multi-layer query datasets'
+    ruling: 'D-301 audit: not usable (not checked: restricted (bulk parcels sold); host also refused (services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround))'
+    allowed: false
+  - dataset: PA-parcels-huntingdon-county
+    county_geoid: '42061'
+    host: services3.arcgis.com
+    url: https://www.arcgis.com/home/item.html?id=abb199124cbb4b6b8808afaf3eb4b62a
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/abb199124cbb4b6b8808afaf3eb4b62a?f=json
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: Item has no licence text
+    ruling: 'D-301 audit: not usable (not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround)'
+    allowed: false
+  - dataset: PA-parcels-indiana-pasda
+    county_geoid: '42063'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1943
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=IndianaCountyParcels202311.xml
+    terms_read_at: '2026-10-25'
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: P2 (P1 fails on year_built)'
+    allowed: true
+  - dataset: PA-parcels-jefferson-county
+    county_geoid: '42065'
+    host: www.jeffersoncountypa.gov
+    url: https://www.jeffersoncountypa.gov/
+    terms_url: https://www.jeffersoncountypa.gov/
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: 'County home page read: no GIS data or terms found'
+    ruling: 'D-301 audit: not usable (not checked: no official parcel source found (not on PASDA; the only ArcGIS item found belongs to a regional planning organisation, not the county))'
+    allowed: false
+  - dataset: PA-parcels-juniata-pasda
+    county_geoid: '42067'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=457
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=JuniataCountyParcels202408.xml
+    terms_read_at: '2026-10-25'
+    terms_class: restricted
+    terms_quote: For educational/demonstration purposes only.
+    terms_basis: 'FGDC Use_Constraints: educational and demonstration use only; no redistribution for commercial profit; no reproduction or redistribution without permission; as-is'
+    ruling: 'D-301 audit: not usable (terms restricted)'
+    allowed: false
+  - dataset: PA-parcels-lackawanna-county
+    county_geoid: '42069'
+    host: gis.lackawannacounty.org
+    url: https://gis.lackawannacounty.org/arcgis/rest/services/GISViewer/Parcels/MapServer/0
+    terms_url: https://www.lackawannacounty.org
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: County website redirects to its CMS host, whose robots.txt disallows the project User-Agent; the county's ArcGIS item for the service has no licence
+    ruling: 'D-301 audit: not usable (terms unknown)'
+    allowed: false
+  - dataset: PA-parcels-lancaster-pasda
+    county_geoid: '42071'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2215
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=LancasterCountyParcels202609.xml
+    terms_read_at: '2026-10-25'
+    terms_class: restricted
+    terms_quote: Intended for illustration and demonstration purposes only.
+    terms_basis: 'FGDC Use_Constraints: as-is; not to be redistributed for commercial profit; reproduction or redistribution without permission forbidden; Purpose: illustration and demonstration only'
+    ruling: 'D-301 audit: not usable (terms restricted)'
+    allowed: false
+  - dataset: PA-parcels-lawrence-county
+    county_geoid: '42073'
+    host: gis.leoc.net
+    url: https://gis.leoc.net:6443/arcgis/rest/services/LAWRENCEGIS/TaxParcelCAMA/MapServer/1
+    terms_url: https://lawrencecountypa.gov/
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: 'County home page read: GIS search links only (county ArcGIS Online organisation and a property-search vendor); no data terms found; the service has no licence text'
+    ruling: 'D-301 audit: not usable (terms unknown)'
+    allowed: false
+  - dataset: PA-parcels-lebanon-county
+    county_geoid: '42075'
+    host: www.lebanoncountypa.gov
+    url: https://www.lebanoncountypa.gov/getmedia/c45d151b-f681-4a40-8279-b5a40581e8cf/LebCo_GIS_Countywide_DataRequestForm.pdf
+    terms_url: https://www.lebanoncountypa.gov/getmedia/c45d151b-f681-4a40-8279-b5a40581e8cf/LebCo_GIS_Countywide_DataRequestForm.pdf
+    terms_read_at: '2026-10-25'
+    terms_class: restricted
+    terms_quote: Land Base Data Set ($700.00) - County Wide - Parcels
+    terms_basis: "Bulk parcels sold by request form; the viewer service is proxied through utility.arcgis.com (excluded, plan \xA71)"
+    ruling: 'D-301 audit: not usable (not checked: restricted (sold by request form))'
+    allowed: false
+  - dataset: PA-parcels-lehigh-pasda
+    county_geoid: '42077'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2065
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=LehighCounty_Parcels202108.xml
+    terms_read_at: '2026-10-25'
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use and lot_size)'
+    allowed: true
+  - dataset: PA-parcels-lehigh-county
+    county_geoid: '42077'
+    host: services1.arcgis.com
+    url: https://www.arcgis.com/home/item.html?id=2a45759ec4fb4a9fbd1d75d6d43fc4b5
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/2a45759ec4fb4a9fbd1d75d6d43fc4b5?f=json
+    terms_read_at: '2026-10-25'
+    terms_class: restricted
+    terms_quote: For use in Lehigh County Domains only
+    terms_basis: Item licenseInfo
+    ruling: 'D-301 audit: not usable (not checked: restricted; host also refused (robots 403))'
+    allowed: false
+  - dataset: PA-parcels-luzerne-county
+    county_geoid: '42079'
+    host: gis.luzernecounty.org
+    url: https://gis.luzernecounty.org/server/rest/services/PublicMap/MapServer/1
+    terms_url: https://www.luzernecounty.org/1229/How-do-I-get-GIS-Data
+    terms_read_at: '2026-10-25'
+    terms_class: restricted
+    terms_quote: Fill out the GIS Terms and Conditions 2026 form.
+    terms_basis: GIS data by data request form, a terms-and-conditions form and the 2026 fee schedule; a subscription portal sits beside the free viewer
+    ruling: 'D-301 audit: not usable (not checked: restricted (fee and terms form))'
+    allowed: false
+  - dataset: PA-parcels-lycoming-pasda
+    county_geoid: '42081'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1278
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=LycomingCountyParcels202603.xml
+    terms_read_at: '2026-10-25'
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use)'
+    allowed: true
+  - dataset: PA-parcels-lycoming-county
+    county_geoid: '42081'
+    host: gis.lyco.org
+    url: https://gis.lyco.org/arcgis/rest/services/Parcels/MapServer/4
+    terms_url: https://www.lyco.org/
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: County site redirects to a new host (lycomingcountypa.gov) that the audit did not read; the service has no licence text
+    ruling: 'D-301 audit: not usable (terms unknown)'
+    allowed: false
+  - dataset: PA-parcels-mckean-county
+    county_geoid: '42083'
+    host: gismaps.mckeancountypa.org
+    url: https://gismaps.mckeancountypa.org/arcgis/rest/services/BPV2_Parcels/MapServer/0
+    terms_url: https://www.mckeancountypa.gov/departments/gis/
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: not reached
+    ruling: 'D-301 audit: not usable (not checked: not reachable: gismaps.mckeancountypa.org timed out; the county GIS page redirects to a CMS host not read; not on PASDA)'
+    allowed: false
+  - dataset: PA-parcels-mercer-pasda
+    county_geoid: '42085'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1793
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MercerCounty_TaxParcels202603.xml
+    terms_read_at: '2026-10-25'
+    terms_class: disclaimer-only
+    terms_quote: the data is for informational purposes only
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use)'
+    allowed: true
+  - dataset: PA-parcels-mercer-county
+    county_geoid: '42085'
+    host: gis.mercercountypa.gov
+    url: https://gis.mercercountypa.gov/mercserver/rest/services/Land_Records_Publishing/MapServer/2
+    terms_url: https://www.mercercountypa.gov/GIS/Forms/Mercer.County.GIS.Data.Request.Form.pdf
+    terms_read_at: '2026-10-25'
+    terms_class: restricted
+    terms_quote: personal, or in the case of business, internal use of the licensed data
+    terms_basis: 'County GIS Data Request terms: parcels with CAMA are sold; signed agreement; no copying or redistribution'
+    ruling: 'D-301 audit: not usable (not checked: restricted (sold, signed internal-use agreement))'
+    allowed: false
+  - dataset: PA-parcels-mifflin-pasda
+    county_geoid: '42087'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1791
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MifflinCountyParcels202509.xml
+    terms_read_at: '2026-10-25'
+    terms_class: disclaimer-only
+    terms_quote: the data is for informational purposes only
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use)'
+    allowed: true
+  - dataset: PA-parcels-mifflin-county
+    county_geoid: '42087'
+    host: gis.mifflincountypa.gov
+    url: https://gis.mifflincountypa.gov/arcgis/rest/services/Hosted/parcels_101326/FeatureServer/0
+    terms_url: ''
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: not reached
+    ruling: 'D-301 audit: not usable (not checked: service answers ''Service not found'' (moved or removed))'
+    allowed: false
+  - dataset: PA-parcels-monroe-pasda
+    county_geoid: '42089'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2024
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MonroeCounty_Parcels202203.xml
+    terms_read_at: '2026-10-25'
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use and lot_size)'
+    allowed: true
+  - dataset: PA-parcels-montour-pasda
+    county_geoid: '42093'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2558
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MontourCounty_TaxParcels202402.xml
+    terms_read_at: '2026-10-25'
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use and lot_size)'
+    allowed: true
+  - dataset: PA-parcels-northampton-county
+    county_geoid: '42095'
+    host: gis.northamptoncounty.org
+    url: https://gis.northamptoncounty.org/arcgisweb/rest/services/Assessment_Services/Land_Records_LGM/MapServer/0
+    terms_url: https://northamptoncounty.org/
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: County website not reachable through the guard (TLS hostname mismatch on www, robots unavailable without it); the service has no licence text
+    ruling: 'D-301 audit: not usable (terms unknown)'
+    allowed: false
+  - dataset: PA-parcels-northumberland-county
+    county_geoid: '42097'
+    host: gis.norrycopa.net
+    url: https://gis.norrycopa.net/arcgis/rest/services/Parcels/MapServer/2
+    terms_url: ''
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: not reached
+    ruling: 'D-301 audit: not usable (not checked: not reachable: the server''s TLS certificate chain does not verify; not on PASDA)'
+    allowed: false
+  - dataset: PA-parcels-perry-pasda
+    county_geoid: '42099'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1910
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=PerryCountyParcels202108.xml
+    terms_read_at: '2026-10-25'
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use and lot_size)'
+    allowed: true
+  - dataset: PA-parcels-philadelphia-opendataphilly
+    county_geoid: '42101'
+    host: phl.carto.com
+    url: https://opendataphilly.org/datasets/philadelphia-properties-and-assessment-history/
+    terms_url: https://opendataphilly.org/datasets/philadelphia-properties-and-assessment-history/
+    terms_read_at: '2026-10-25'
+    terms_class: open
+    terms_quote: Browsing City data on this site constitutes acceptance of the license
+    terms_basis: "City of Philadelphia License (plan \xA73 class open): as-is, hold-harmless and City reserves rights; acceptance is by browsing, with no click-through step"
+    ruling: 'D-301 audit: P1 (all five fields pass; vintage within 3 years)'
+    allowed: true
+  - dataset: PA-parcels-philadelphia-pasda
+    county_geoid: '42101'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=462
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=Philadelphia_DOR_Parcels_202402.xml
+    terms_read_at: '2026-10-25'
+    terms_class: restricted
+    terms_quote: granted to City of Philadelphia employees and those who are given special permission
+    terms_basis: 'FGDC Access_Constraints: City employees and those given special permission only; Use_Constraints as-is'
+    ruling: 'D-301 audit: not usable (terms restricted)'
+    allowed: false
+  - dataset: PA-parcels-pike-county
+    county_geoid: '42103'
+    host: gis.pikepa.org
+    url: https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/1
+    terms_url: ''
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: not reached
+    ruling: 'D-301 audit: not usable (not checked: guard refused: robots.txt redirects to a viewer page on the same host (unreadable rules))'
+    allowed: false
+  - dataset: PA-parcels-potter-county
+    county_geoid: '42105'
+    host: maps.pottercountypa.net
+    url: https://maps.pottercountypa.net/arcgis/rest/services/TaxParcel/TaxParcels/MapServer/0
+    terms_url: https://pottercountypa.gov/Documents/Departments/GIS%20Planning%20Community%20Development/GIS/GIS_Assessment_Agreement.pdf?t=202602050817430
+    terms_read_at: '2026-10-25'
+    terms_class: restricted
+    terms_quote: personal, or in the case of business, internal use of the licensed data
+    terms_basis: 'Data request form and licence: internal use only; no copying or redistribution'
+    ruling: 'D-301 audit: not usable (not checked: restricted (licence agreement, internal use))'
+    allowed: false
+  - dataset: PA-parcels-schuylkill-county
+    county_geoid: '42107'
+    host: services1.arcgis.com
+    url: https://services1.arcgis.com/5X0VJhfr7n6bBVwH/arcgis/rest/services/Parcels/FeatureServer/0
+    terms_url: https://www.co.schuylkill.pa.us
+    terms_read_at: '2026-10-25'
+    terms_class: restricted
+    terms_quote: ''
+    terms_basis: County website robots.txt disallows the project User-Agent; the 2026-10-14 catalog recorded bulk parcels as sold; the hosted service is on services1.arcgis.com
+    ruling: 'D-301 audit: not usable (not checked: county site robots disallow; hosted service refused (services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround))'
+    allowed: false
+  - dataset: PA-parcels-snyder-county
+    county_geoid: '42109'
+    host: gis.unionco.org
+    url: https://gis.unionco.org/server/rest/services/LandRecords/Snyder_Land_Records_3_6_26_Update/MapServer/1
+    terms_url: https://www.snydercounty.org/community-resources/geographic-info-system-gis/
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: County GIS page links the shared Union County GIS viewer and hub only; no data terms found; the service has no licence text
+    ruling: 'D-301 audit: not usable (terms unknown)'
+    allowed: false
+  - dataset: PA-parcels-snyder-pasda
+    county_geoid: '42109'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1975
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=SnyderCounty_ParcelPoly202605.xml
+    terms_read_at: '2026-10-25'
+    terms_class: disclaimer-only
+    terms_quote: PASDA distribution liability only (no county use constraints)
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use and lot_size)'
+    allowed: true
+  - dataset: PA-parcels-sullivan-county
+    county_geoid: '42113'
+    host: services.arcgis.com
+    url: https://www.arcgis.com/home/item.html?id=4b99cf7c9f1d4d2f80f8b925c8053e46
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/4b99cf7c9f1d4d2f80f8b925c8053e46?f=json
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: Item has no licence text
+    ruling: 'D-301 audit: not usable (not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround)'
+    allowed: false
+  - dataset: PA-parcels-susquehanna-county
+    county_geoid: '42115'
+    host: services5.arcgis.com
+    url: https://www.arcgis.com/home/item.html?id=82849f70aa0949fa829b33226842cb2c
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/82849f70aa0949fa829b33226842cb2c?f=json
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: Item has no licence text; publisher not confirmed
+    ruling: 'D-301 audit: not usable (not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround)'
+    allowed: false
+  - dataset: PA-parcels-tioga-county
+    county_geoid: '42117'
+    host: tiogacountypa.us
+    url: https://tiogacountypa.us/Departments/GIS/Fee-Schedule
+    terms_url: https://tiogacountypa.us/Departments/GIS/Fee-Schedule
+    terms_read_at: '2026-10-25'
+    terms_class: restricted
+    terms_quote: Data Agreement must be filled out when buying data.
+    terms_basis: Entire county parcel data sold ($500, no ownership information) with a data agreement
+    ruling: 'D-301 audit: not usable (not checked: restricted (fee and data agreement))'
+    allowed: false
+  - dataset: PA-parcels-union-county
+    county_geoid: '42119'
+    host: gis.unionco.org
+    url: https://gis.unionco.org/server/rest/services/LandRecords/Union_Land_Records_3_6_26_Update/MapServer/9
+    terms_url: https://www.unioncountypa.org/
+    terms_read_at: '2026-10-25'
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: County home page links the county GIS hub only; no data terms found; the service has no licence text
+    ruling: 'D-301 audit: not usable (terms unknown)'
+    allowed: false
+  - dataset: PA-parcels-union-pasda
+    county_geoid: '42119'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1993
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=UnionCounty_TaxParcels202605.xml
+    terms_read_at: '2026-10-25'
+    terms_class: disclaimer-only
+    terms_quote: PASDA distribution liability only (no county use constraints)
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use and lot_size)'
+    allowed: true
+  - dataset: PA-parcels-venango-pasda
+    county_geoid: '42121'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1998
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=VenangoParcels202306.xml
+    terms_read_at: '2026-10-25'
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: P2 (P1 fails on land_value, building_value, year_built and vintage)'
+    allowed: true
+  - dataset: PA-parcels-warren-pasda
+    county_geoid: '42123'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1949
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=WarrenCounty_TaxParcels202003.xml
+    terms_read_at: '2026-10-25'
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    ruling: 'D-301 audit: not usable (fields: no use and lot_size)'
+    allowed: true
+  - dataset: PA-parcels-washington-pasda
+    county_geoid: '42125'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1928
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=WashingtonCounty_Parcels20260816.xml
+    terms_read_at: '2026-10-25'
+    terms_class: needs ruling
+    terms_quote: use ... indicates the acceptance of and agreement to be legally bound
+    terms_basis: 'FGDC Use_Constraints: using the data is acceptance of binding county terms (accept-by-use, no click-through); informational purposes only; no liability; the user indemnifies the county if it passes the data to a third party'
+    ruling: 'D-301 audit: not usable (terms needs ruling)'
+    allowed: false
+  - dataset: PA-parcels-wayne-county
+    county_geoid: '42127'
+    host: aging.waynecountypa.gov
+    url: https://aging.waynecountypa.gov/303/Mapping-Services
+    terms_url: https://aging.waynecountypa.gov/303/Mapping-Services
+    terms_read_at: '2026-10-25'
+    terms_class: restricted
+    terms_quote: reproduce the County's raw geospatial data for sale in digital format
+    terms_basis: Digital data sold by request
+    ruling: 'D-301 audit: not usable (not checked: restricted (sold by request))'
+    allowed: false
+  - dataset: PA-parcels-westmoreland-county
+    county_geoid: '42129'
+    host: www.westmorelandcountypa.gov
+    url: https://www.westmorelandcountypa.gov/144/GIS-Fee-Schedule
+    terms_url: https://www.westmorelandcountypa.gov/144/GIS-Fee-Schedule
+    terms_read_at: '2026-10-25'
+    terms_class: restricted
+    terms_quote: ''
+    terms_basis: County website robots.txt answers HTTP 403 (not re-read); the 2026-10-14 catalog recorded parcels sold per parcel and a vendor-hosted service for authorized personnel only
+    ruling: "D-301 audit: not usable (not checked: county site robots unreadable (403); vendor-hosted service excluded (plan \xA71))"
+    allowed: false
+  - dataset: PA-parcels-wyoming-pasda
+    county_geoid: '42131'
+    host: mapservices.pasda.psu.edu
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2056
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=WyomingCounty_Parcels202405.xml
+    terms_read_at: '2026-10-25'
+    terms_class: restricted
+    terms_quote: shall not be sold, distributed, or transmitted to any other person
+    terms_basis: 'PASDA FGDC Use_Constraints: display purposes only, and refers to the county''s distribution restrictions; the county GIS Disclaimer (2021 PDF) applies to all data acquisitions: sole use of the acquirer, no sale, distribution or transmission in original format without consent; data sold to private users'
+    ruling: 'D-301 audit: not usable (terms restricted)'
+    allowed: false
