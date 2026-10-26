@@ -1,0 +1,8 @@
+{
+  "source_id": "census_econ_census_construction",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"census_econ_census_construction","file":"EC1723BASIC.zip","url":"https://www2.census.gov/programs-surveys/economic-census/data/2017/sector23/EC1723BASIC.zip","downloaded_at":"2026-10-26T14:19:43.041723+00:00","download_date":"2026-10-26","date_basis":"recorded at acquisition","archived_at":"2026-10-26T14:19:43.041747+00:00","sha256":"81d5545bace7bad46127c60576aaa00f5dbcd9576a456780889784525fb57f0e","bytes":455204,"archive_path":"census_econ_census_construction/2026-10-26/EC1723BASIC.zip","release_label":"#42284e0be1","publisher_last_modified":"Thu, 27 May 2021 11:00:03 GMT","terms_basis":"#f6682a7683"},
+    {"source_id":"census_econ_census_construction","file":"EC2223BASIC.zip","url":"https://www2.census.gov/programs-surveys/economic-census/data/2022/sector23/EC2223BASIC.zip","downloaded_at":"2026-10-26T14:19:44.073438+00:00","download_date":"2026-10-26","date_basis":"recorded at acquisition","archived_at":"2026-10-26T14:19:44.073464+00:00","sha256":"a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e","bytes":486485,"archive_path":"census_econ_census_construction/2026-10-26/EC2223BASIC.zip","release_label":"#42284e0be1","publisher_last_modified":"Thu, 05 Dec 2024 12:00:03 GMT","terms_basis":"#f6682a7683"}
+  ]
+}

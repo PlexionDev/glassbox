@@ -1,0 +1,9 @@
+{
+  "source_id": "builder_econ_pums",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"builder_econ_pums","file":"2010_Census_Tract_to_2010_PUMA.txt","url":"https://www2.census.gov/geo/docs/maps-data/data/rel/2010_Census_Tract_to_2010_PUMA.txt","downloaded_at":"2026-10-26T14:19:42.129919+00:00","download_date":"2026-10-26","date_basis":"recorded at acquisition","archived_at":"2026-10-26T14:19:42.129942+00:00","sha256":"3874b04b00b38d4b31d41de6fa799a9587778e9ade1a6ab10b02bb03a7f5a5ec","bytes":1481853,"archive_path":"builder_econ_pums/2026-10-26/2010_Census_Tract_to_2010_PUMA.txt","release_label":"#b770fa1af4","publisher_last_modified":"Mon, 27 Jan 2014 14:36:59 GMT","terms_basis":"#f6682a7683"},
+    {"source_id":"builder_econ_pums","file":"2017_csv_hmn.zip","url":"https://www2.census.gov/programs-surveys/acs/data/pums/2017/5-Year/csv_hmn.zip","downloaded_at":"2026-10-26T14:18:44.078759+00:00","download_date":"2026-10-26","date_basis":"recorded at acquisition","archived_at":"2026-10-26T14:18:44.078789+00:00","sha256":"dbb9d2f7d1a37b08ca7a579a6a2ea1935d1671456fc82665ca0b79c7ccd9716f","bytes":18912853,"archive_path":"builder_econ_pums/2026-10-26/2017_csv_hmn.zip","release_label":"#b770fa1af4","publisher_last_modified":"Thu, 31 Jan 2019 17:54:44 GMT","terms_basis":"#f6682a7683"},
+    {"source_id":"builder_econ_pums","file":"2021_csv_htx.zip","url":"https://www2.census.gov/programs-surveys/acs/data/pums/2021/5-Year/csv_htx.zip","downloaded_at":"2026-10-26T14:19:39.328926+00:00","download_date":"2026-10-26","date_basis":"recorded at acquisition","archived_at":"2026-10-26T14:19:39.328954+00:00","sha256":"f85ea78cc1e5cae7ed1bb8d4287058a438eed8417c389307c4a2fed2dc76356f","bytes":71618117,"archive_path":"builder_econ_pums/2026-10-26/2021_csv_htx.zip","release_label":"#b770fa1af4","publisher_last_modified":"Thu, 22 Dec 2022 16:37:32 GMT","terms_basis":"#f6682a7683"}
+  ]
+}

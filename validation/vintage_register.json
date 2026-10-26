@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 525,
+  "inputs_registered": 551,
   "inputs_used_by_tests": 395,
   "used_dated": 395,
   "used_undated": 0,
-  "registered_dated": 525,
+  "registered_dated": 551,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -13424,6 +13424,226 @@
    "release_date": "2026-10-14",
    "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
   },
+  "param:rb_accessibility_4p_share": {
+   "id": "param:rb_accessibility_4p_share",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_commercial_dscr": {
+   "id": "param:rb_commercial_dscr",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "rule",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_commercial_ltv": {
+   "id": "param:rb_commercial_ltv",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "rule",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_hold_years": {
+   "id": "param:rb_hold_years",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_ibc_step_share": {
+   "id": "param:rb_ibc_step_share",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_land_surplus_share": {
+   "id": "param:rb_land_surplus_share",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_landowner_transfer_ratio": {
+   "id": "param:rb_landowner_transfer_ratio",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_lihtc_credit_price": {
+   "id": "param:rb_lihtc_credit_price",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_lihtc_present_value_share": {
+   "id": "param:rb_lihtc_present_value_share",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "rule",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_nonprofit_dscr": {
+   "id": "param:rb_nonprofit_dscr",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_patient_hold_years": {
+   "id": "param:rb_patient_hold_years",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_premium_nonprofit": {
+   "id": "param:rb_premium_nonprofit",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_premium_owner_occupant": {
+   "id": "param:rb_premium_owner_occupant",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_premium_patient_2_4": {
+   "id": "param:rb_premium_patient_2_4",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_realistic_type_share": {
+   "id": "param:rb_realistic_type_share",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "rule",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_rental_income_credit": {
+   "id": "param:rb_rental_income_credit",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_self_perform_saving_factor": {
+   "id": "param:rb_self_perform_saving_factor",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_selling_cost": {
+   "id": "param:rb_selling_cost",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_shrink_n0": {
+   "id": "param:rb_shrink_n0",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_sprinkler_13r_per_unit": {
+   "id": "param:rb_sprinkler_13r_per_unit",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
   "param:risk_premium_small_builder": {
    "id": "param:risk_premium_small_builder",
    "kind": "parameter",
@@ -14532,6 +14752,26 @@
    "release_date": "2026-03-09",
    "release_basis": "stated in the version string (pipeline/sources.yaml)"
   },
+  "source:builder_econ_acs": {
+   "id": "source:builder_econ_acs",
+   "kind": "time_series",
+   "class": "as_of_vintage",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/",
+   "version": "ACS 2020-2024, 2017-2021 and 2013-2017 5-year releases (the releases public at the PA 2025, Austin 2022 and Minneapolis 2018 origins)",
+   "access_date": "2026-10-26",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_rule": "the release public on each origin's information date is used (pipeline/retrocast.py and the source's version string)"
+  },
+  "source:builder_econ_pums": {
+   "id": "source:builder_econ_pums",
+   "kind": "time_series",
+   "class": "as_of_vintage",
+   "url": "https://www2.census.gov/programs-surveys/acs/data/pums/",
+   "version": "ACS 2013-2017 and 2017-2021 5-year PUMS; 2010 tract to PUMA relationship file",
+   "access_date": "2026-10-26",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_rule": "the release public on each origin's information date is used (pipeline/retrocast.py and the source's version string)"
+  },
   "source:census_2000_national_age": {
    "id": "source:census_2000_national_age",
    "kind": "time_series",
@@ -14728,6 +14968,16 @@
    "release_latest": "2026-10-15",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
+  "source:census_econ_census_construction": {
+   "id": "source:census_econ_census_construction",
+   "kind": "time_series",
+   "class": "as_of_vintage",
+   "url": "https://www2.census.gov/programs-surveys/economic-census/data/",
+   "version": "2017 and 2022 Economic Census, sector 23 basic statistics",
+   "access_date": "2026-10-26",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_rule": "the release public on each origin's information date is used (pipeline/retrocast.py and the source's version string)"
+  },
   "source:census_gazetteer_counties": {
    "id": "source:census_gazetteer_counties",
    "kind": "time_series",
@@ -14757,6 +15007,16 @@
    "url": "https://www.census.gov/housing/hvs/data/prevann.html",
    "version": "The annual report public on each back-test start year's information date (start year o uses report o), on each tuning retrocast's as-of date, and report 2025 for headline runs",
    "access_date": "2026-10-17",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_rule": "the release public on each origin's information date is used (pipeline/retrocast.py and the source's version string)"
+  },
+  "source:census_nonemployer_county": {
+   "id": "source:census_nonemployer_county",
+   "kind": "time_series",
+   "class": "as_of_vintage",
+   "url": "https://www2.census.gov/programs-surveys/nonemployer-statistics/datasets/",
+   "version": "Nonemployer Statistics 2016, 2020 and 2022 (the years public at the Minneapolis 2018, Austin 2022 and PA 2025 origins)",
+   "access_date": "2026-10-26",
    "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
    "release_rule": "the release public on each origin's information date is used (pipeline/retrocast.py and the source's version string)"
   },
@@ -14849,6 +15109,16 @@
    "release_latest": "2026-10-15",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
+  "source:census_rhfs_puf": {
+   "id": "source:census_rhfs_puf",
+   "kind": "time_series",
+   "class": "as_of_vintage",
+   "url": "https://www2.census.gov/programs-surveys/rhfs/data/public-use-files/",
+   "version": "RHFS 2015 (final, 2026-10-16 posting) and 2021 (version 1.1)",
+   "access_date": "2026-10-26",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_rule": "the release public on each origin's information date is used (pipeline/retrocast.py and the source's version string)"
+  },
   "source:census_sld_bef": {
    "id": "source:census_sld_bef",
    "kind": "time_series",
@@ -14906,6 +15176,18 @@
    "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
    "release_date": "2012-12-31",
    "release_basis": "stated in the version string (pipeline/sources.yaml)"
+  },
+  "source:cfpb_hmda_public": {
+   "id": "source:cfpb_hmda_public",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv",
+   "version": "HMDA public loan/application register data as served by the data browser API on the access date",
+   "access_date": "2026-10-26",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2025-01-01",
+   "release_latest": "2026-10-26",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
   "source:city_permits_austin": {
    "id": "source:city_permits_austin",

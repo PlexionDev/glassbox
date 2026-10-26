@@ -2,6 +2,8 @@
 
 **Status (2026-10-25): registered as E-184 under protocol v2.1, nothing scored (D-295).** D-289 wrote the plan; D-293 applied Paul's R1 rulings; D-294 made protocol v2.1 (WA, NC, MI and MT no longer masked); D-295 approved the thresholds and downloads 13 and 14 and registered the test. The registration is `validation/registrations/e184_registration.json`. No model code, model number, golden, assumption or production output changed. Nothing was scored and nothing was downloaded. The score runs once, after R2 and R3, on the frozen layer. Later the same day, D-296 allowed one frozen BLS CPI and PPI snapshot for download item 12, fetched once and archived with SHA-256 (validation/release_archive/bls_cpi_ppi_snapshot.json).
 
+**R2 and R3 (2026-10-26, D-308, D-309):** built as a next-version module; G0 fails after R2 (8 of 35) and passes after R3 (29 of 35, resting on the patient holder's rent growth). Record: docs/BUILDER-ECONOMICS-R2-R3.md. E-184 not scored.
+
 **Paul's R1 rulings (2026-10-25, D-293), verbatim:** "include WA, NC, MI and MT except Raleigh, Grand Rapids and the Spokane and Montana reserve seals; fit on 1995 to 2009; approve the incremental benchmark, the separation metrics and the 12 downloads; list the section 5 thresholds in plain terms before I approve them."
 - **Approved:** the universe with WA, NC, MI and MT (§4.1); the fit on outcome years 1995-2009 (§4.3); S3 in its incremental form (§5); the separation metrics added to protocol v2 (§4.4); the 12 downloads (§3.3).
 - **Approved later (D-295):** the thresholds G0, S1, S2, S3, C1, C2 and NI as written (§5; plain terms in §5.1); download items 13 and 14 (§3.3).
