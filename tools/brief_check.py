@@ -94,7 +94,9 @@ LITERALS: dict[str, object] = {
             # D-287: the Census-basis sensitivity note beside missing-middle and HB 2185 results
             "D-287", "HB 2185", "D-281",
             # D-302: the known terms limitation (limit 67) in Model and Assumptions and the Part A registration
-            "model-freeze-3", "D-042", "D-299", "D-302", "limit 67", "limit 68", "docs/MODEL-V2-SPEC.md"},
+            "model-freeze-3", "D-042", "D-299", "D-302", "limit 67", "limit 68", "docs/MODEL-V2-SPEC.md",
+            # D-304: Franklin's Part C ruling in limit 67
+            "D-304"},
     # D-222: digit runs inside Model and Assumptions limit titles quoted in briefs (limit 3: "No cost step for 3–6 home buildings")
     # and the scored measure's building size ("2–4 unit buildings").
     "lim": {"3–6", "2–4"},

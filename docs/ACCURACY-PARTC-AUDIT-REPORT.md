@@ -1,8 +1,10 @@
-# ACCURACY-PARTC-AUDIT-REPORT.md: Part C parcel coverage audit, Pennsylvania, summary (D-301, D-302)
+# ACCURACY-PARTC-AUDIT-REPORT.md: Part C parcel coverage audit, Pennsylvania, summary (D-301, D-302, D-304)
 
 **Status (2026-10-25).** Paul approved the method and output of `docs/ACCURACY-PARTC-AUDIT-PLAN.md` (decision 1) and started the audit (D-301). All 67 counties have a row. This is a terms, metadata and field-list audit with count-only queries. No parcel record, geometry, owner value or address was requested or kept, no agreement was accepted, and no county was contacted.
 
 **Ruling (D-302, 2026-10-26).** Paul: "Allegheny, Centre, Crawford, Dauphin and Washington are not allowed for Part C". The five carry the tier "not allowed (D-302)" in the JSON, the generated table and their catalog rows. None of them was usable before the ruling, so the usable list is unchanged: 11 counties.
+
+**Ruling (D-304, 2026-10-26).** Paul: "Franklin is not allowed for Part C, consistent with the other counties sold under signed terms". Franklin carries the tier "not allowed (D-304)" in the JSON, the generated table and its catalog row (PA-parcels-franklin: restricted_not_used, licence_ok no). It was not usable before the ruling (needs ruling), so the usable list is unchanged: 11 counties. No county needs a Part C terms ruling now.
 
 **Files.**
 - `validation/accuracy/partC_coverage_audit.json`: the plan §4 output, one object per county (candidates, terms class, fields with non-null shares, vintage, tier, sanity check, evidence).
@@ -22,8 +24,9 @@
 |---|---|---|
 | P1, full pro forma | Cumberland, Philadelphia | 2 |
 | P2, physical fit only | Adams, Bedford, Bradford, Bucks, Butler, Forest, Indiana, Montgomery, Venango | 9 |
-| Not usable | the other 51 (below) | 51 |
+| Not usable | the other 50 (below) | 50 |
 | Not allowed (D-302) | Allegheny, Centre, Crawford, Dauphin, Washington | 5 |
+| Not allowed (D-304) | Franklin | 1 |
 
 **Usable for parcel-level work (11 counties).**
 - **Cumberland (P1).** The county's own property-assessment service on gis.ccpa.net. The county GIS page carries a disclaimer-only text, and the county's open-data item uses the same text as its licence. All five fields are at least 0.98; the latest edit is 2026-10-23. Sanity ratio 1.08. The open-data copy itself sits on ArcGIS Online, which the guard refuses (§4).
@@ -38,13 +41,15 @@
 
 **Not allowed (5, D-302).** Allegheny (before the ruling: terms clear but no use field; WPRDC kept out, D-299), and Centre, Crawford, Dauphin and Washington (before the ruling: needs Paul's ruling, §2).
 
-**Not usable (51), by first reason.**
+**Not allowed (1, D-304).** Franklin (before the ruling: needs Paul's ruling, §2): the county sells its GIS data under a signed Terms and Conditions of Use.
+
+**Not usable (50), by first reason.**
 - **Terms clear but the fields fail (14).** No land-use or class field in the published layer: Blair, Cambria, Columbia, Erie, Fayette, Fulton, Lehigh, Lycoming, Mercer, Mifflin, Monroe, Montour, Perry, Warren.
 - **Restricted (15).**
   - Fee, request form or agreement: Beaver, Lebanon, Luzerne, Potter, Tioga, Wayne, Westmoreland, Greene, Schuylkill.
   - No redistribution, non-commercial or internal-use terms: Berks, Chester, Juniata, Lancaster, Wyoming.
   - York: not allowed (D-297, D-299).
-- **Needs Paul's ruling (1).** Franklin (§2). Centre, Crawford, Dauphin and Washington were ruled not allowed (D-302).
+- **Needs Paul's ruling (0).** Franklin was ruled not allowed (D-304); Centre, Crawford, Dauphin and Washington were ruled not allowed (D-302).
 - **Terms clear but no residential clause (1).** Carbon: its terms are disclaimer-only, confirmed (D-302) from the county GIS organisation's ArcGIS Online item for the service, but LandUseCode has no published code table, so D-042 defined no residential clause and the plan §3 count queries cannot be run.
 - **Terms unknown (7).** No terms were found on any source read, so not usable under plan §3: Clinton, Delaware, Lackawanna, Lawrence, Northampton, Snyder, Union. Five of them publish rich county assessment services (§3).
 - **Not reachable (9).** Cameron, Clarion, Clearfield, Huntingdon, McKean, Northumberland, Pike, Sullivan, Susquehanna (§4).
@@ -52,7 +57,7 @@
 
 ## 2. Counties needing Paul's ruling
 
-No count query was run for these (plan §2: counts only where the terms clear). **D-302 (2026-10-26):** Centre, Crawford, Dauphin and Washington are not allowed for Part C, and so is Allegheny; Franklin's ruling is still open. The readings below are kept as the record the ruling was made on.
+No count query was run for these (plan §2: counts only where the terms clear). **D-302 (2026-10-26):** Centre, Crawford, Dauphin and Washington are not allowed for Part C, and so is Allegheny. **D-304 (2026-10-26):** Franklin is not allowed for Part C either, consistent with the other counties sold under signed terms. The readings below are kept as the record the ruling was made on.
 
 1. **Centre.** The county GIS Data Policy says every user of county GIS data must accept a GIS Data License Agreement, which is not published online. Digital data are otherwise sold from a cost sheet. If allowed, the OpenData parcels layer could reach P2 at most (total value only, no year built).
 2. **Crawford.** The county open-data item says "Upon using any of the data ... you agree to the following disclaimer". The linked disclaimer PDF returns HTTP 404, so its text was not read. The public service describes itself as the unrestricted version, and the full dataset is sold at cost. If allowed, the fields could reach P2 (no year built).
@@ -101,6 +106,7 @@ They stay "unknown", and not usable, until terms are found on the county's own p
 The catalog rows changed status as follows:
 - Carbon, Centre, Crawford, Dauphin, Franklin and Washington: usable to pending_terms.
 - Centre, Crawford, Dauphin and Washington: pending_terms to restricted_not_used, licence_ok no (D-302); Allegheny's PASDA parcels row keeps its disclaimer-only status, with the D-302 note.
+- Franklin: pending_terms to restricted_not_used, licence_ok no, with a D-304 note.
 - Armstrong: restricted_not_used to pending_terms.
 - Lancaster and York: usable to restricted_not_used.
 

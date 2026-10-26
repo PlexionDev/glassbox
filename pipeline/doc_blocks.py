@@ -15,7 +15,8 @@ What:   Rewrites the blocks between `<!-- gen:<name> start -->` and `<!-- gen:<n
           ma_retrocasts      the retrocast summary (validation/calibration_card.json): every scored case, inside or
                              outside its 80% range, and the ratio of the central estimate to the outcome;
           ma_terms_limit     limit 67 (D-302): the Pennsylvania truth rows whose terms do not clear, disclosed together
-                             as one known terms limitation: each row's terms (paraphrased), its freeze-3 role and the
+                             as one known terms limitation: each row's terms (paraphrased), its freeze-3 role, any Part C
+                             ruling on its county (D-304, from validation/accuracy/partC_coverage_audit.json) and the
                              combined diagnostic (validation/accuracy/truth_terms_review.json);
           parta_terms        the same limitation in docs/ACCURACY-PARTA-REGISTRATION.md;
           v2_truth_terms     the next version's truth-set item in docs/MODEL-V2-SPEC.md (Status and future work): the rows it
@@ -228,14 +229,25 @@ def terms_role(c: Ctx, i: int) -> list:
     return out
 
 
+PARTC_AUDIT = ROOT / "validation/accuracy/partC_coverage_audit.json"  # D-304: Part C rulings on truth-row counties
+
+
+def partc_d304() -> set[str]:
+    """Counties ruled not allowed for Part C by D-304 (sold under signed terms), from the coverage audit."""
+    return set(json.loads(PARTC_AUDIT.read_text())["not_allowed_d304"]["counties"])
+
+
 def terms_rows(c: Ctx) -> list:
     items = c.s["terms"].v("/known_terms_limitation/items")
+    d304 = partc_d304()
     segs: list = []
     for i, r in enumerate(items):
         p = f"/known_terms_limitation/items/{i}"
         segs += [c.text("terms", p + "/county"), " (", c.text("terms", p + "/terms_class"),
                  *([", unchecked at the first review"] if r["class_at_first_review"] == "unchecked" else []), "): ",
-                 c.text("terms", p + "/terms_say"), "; it ", *terms_role(c, i), ". "]
+                 c.text("terms", p + "/terms_say"), "; it ", *terms_role(c, i),
+                 *(["; Part C ruling: not allowed, as the county sells its data under signed terms (", Lit("ref", "D-304"), ")"]
+                   if r["county"] in d304 else []), ". "]
     return segs
 
 

@@ -51,7 +51,11 @@ P1_SINCE, P2_SINCE = "2023-10-25", "2021-10-25"  # plan §3 vintage: published w
 # tier, whatever its candidates' tiers; none of the five was usable before the ruling.
 NOT_ALLOWED_D302 = {"42003": "Allegheny", "42027": "Centre", "42039": "Crawford", "42043": "Dauphin", "42125": "Washington"}
 NOT_ALLOWED = "not allowed (D-302)"
-TIERS = ("P1", "P2", "not usable", NOT_ALLOWED)
+# D-304 (Paul, 2026-10-26): "Franklin is not allowed for Part C, consistent with the other counties sold under signed
+# terms". The county sells its GIS data under a signed Terms and Conditions of Use; it was not usable before the ruling.
+NOT_ALLOWED_D304 = {"42055": "Franklin"}
+NOT_ALLOWED_304 = "not allowed (D-304)"
+TIERS = ("P1", "P2", "not usable", NOT_ALLOWED, NOT_ALLOWED_304)
 
 
 def _sha(b: bytes) -> str:
@@ -400,13 +404,20 @@ def build() -> dict:
             if tier_final != "not usable" or co["county"] != NOT_ALLOWED_D302[g]:
                 raise SystemExit(f"{co['county']}: D-302 not-allowed county was {tier_final}; the ruling assumed none was usable")
             tier_final, reason = NOT_ALLOWED, f"not allowed for Part C (D-302, Paul 2026-10-26); before the ruling: not usable ({reason})"
+        if g in NOT_ALLOWED_D304:
+            if tier_final != "not usable" or co["county"] != NOT_ALLOWED_D304[g]:
+                raise SystemExit(f"{co['county']}: D-304 not-allowed county was {tier_final}; the ruling assumed it was not usable")
+            tier_final, reason = NOT_ALLOWED_304, ("not allowed for Part C (D-304, Paul 2026-10-26: sold under signed terms, consistent "
+                                                   f"with the other counties sold under signed terms); before the ruling: not usable ({reason})")
         rows.append({"geoid": g, "county": co["county"], "candidates": cs, "chosen": best[1], "tier": tier_final,
                      "reason": reason, "checked_at": cand["read_at"]})
-    out = {"description": "Part C parcel coverage audit, Pennsylvania (plan docs/ACCURACY-PARTC-AUDIT-PLAN.md §4; D-290, D-297, D-301, D-302). Terms, metadata and count queries only: no parcel record, owner value or address appears here. Evidence SHA-256 values are of the bytes as fetched, the same bytes the release archive keeps.",
+    out = {"description": "Part C parcel coverage audit, Pennsylvania (plan docs/ACCURACY-PARTC-AUDIT-PLAN.md §4; D-290, D-297, D-301, D-302, D-304). Terms, metadata and count queries only: no parcel record, owner value or address appears here. Evidence SHA-256 values are of the bytes as fetched, the same bytes the release archive keeps.",
            "audited_at": cand["read_at"], "k_detached": K_DETACHED, "k_single_unit": K_SINGLE_UNIT, "sanity_band": SANITY_BAND,
            "counties": rows, "totals": {t: sum(r["tier"] == t for r in rows) for t in TIERS},
            "not_allowed_d302": {"ruling": "Allegheny, Centre, Crawford, Dauphin and Washington are not allowed for Part C (Paul, 2026-10-26, D-302)",
                                 "counties": sorted(NOT_ALLOWED_D302.values())},
+           "not_allowed_d304": {"ruling": "Franklin is not allowed for Part C, consistent with the other counties sold under signed terms (Paul, 2026-10-26, D-304)",
+                                "counties": sorted(NOT_ALLOWED_D304.values())},
            "usable": sorted(r["county"] for r in rows if r["tier"] in ("P1", "P2"))}
     return out
 
@@ -456,7 +467,7 @@ def doc(out: dict) -> str:
         L.append(f"| {r['county']} | {c['source']} | {c['terms_class']} | " + " | ".join(_cell(c["fields"].get(t)) for t in LABEL)
                  + f" | {c['vintage'] or 'n/a'} | {r['tier']} | {san} |")
     t = out["totals"]
-    L += ["", f"**Totals:** P1 {t['P1']}, P2 {t['P2']}, not usable {t['not usable']}, {NOT_ALLOWED} {t[NOT_ALLOWED]} (of {len(out['counties'])}).",
+    L += ["", f"**Totals:** P1 {t['P1']}, P2 {t['P2']}, not usable {t['not usable']}, {NOT_ALLOWED} {t[NOT_ALLOWED]}, {NOT_ALLOWED_304} {t[NOT_ALLOWED_304]} (of {len(out['counties'])}).",
           "", f"**Usable ({len(out['usable'])}):** {', '.join(out['usable'])}.", ""]
     return "\n".join(L)
 
