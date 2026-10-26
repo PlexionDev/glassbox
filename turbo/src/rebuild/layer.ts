@@ -61,8 +61,12 @@ export interface RCounty {
   loanLimit: { u2: number; u3: number; u4: number } | null;
   /** FHA minimum cash investment share in force at the origin (register: 3.5% from 2008-07-30, 3% before). */
   fhaDownShare: number;
-  /** Nominal rent growth for the patient holder: 10-year trailing mean of BLS CPI rent of primary residence. */
-  rentGrowth: number;
+  /** D-311 aging: slope b (per year of age, at most 0) of log median gross rent on band age across the three newest
+   *  year-built bands of the state's own B25111 row; a held unit's rent at age a is max(rentFloor, rent0 x exp(b a)). */
+  ageGradient: number;
+  /** D-311 aging floor: the all-stock rent of the product as a multiple of medianRent (the PUMS product adjustment for
+   *  2 and 3-4 units, 1 for 5+): the premium ages away, the product's all-stock level stays. */
+  rentFloor: { u2: number; u34: number; u5p: number };
   /** Economic Census general-contractor overhead and profit share of value of residential building work. */
   gcShare: number;
   /** Code line: smallest non-townhouse building under the building code (3 in PA; 3 elsewhere, judgment). */
@@ -80,6 +84,8 @@ export interface RDraw {
   /** fix 2/3: multiplicative draws on the rent and value premiums (lognormal by their posterior spread, loaded on z). */
   rentDraw: number; valueDraw: number;
   sigmaL: number; sellingCost: number; holdYears: number; pOwnerOccupant: number; rentalCredit: number;
+  /** D-311: nominal rent growth inside the IRR, rb_rent_growth, fixed at 0 for every type (yield-basis hurdles). */
+  rentGrowth: number;
   selfPerformFactor: number; pPatient: number; patientHoldYears: number; pNonprofit: number; nonprofitDscr: number;
   lihtcPvShare: number; creditPrice: number; commercialLtv: number; commercialDscr: number;
   ibcStep: number; sprinklerPerUnit: number; accessibility4p: number;
@@ -218,8 +224,14 @@ export function evaluate(o: ROption, cell: Cell, t: BuilderType, c: RCounty, d: 
     const taxExcess = Math.max(0, c.ptaxRate - d.ptaxReference) * (hard + soft + fees + parking + land);
     const noi = gross * (1 - d.opexShare) - taxExcess;
     lines.rent_per_unit_month = rent; lines.noi_year = noi;
+    // D-311 aging: the new-unit premium ages along the state's year-built gradient down to the product's all-stock
+    // rent (the nonprofit's restricted-rent proxy is already all-stock, so it does not age)
+    const floor = c.medianRent * (u === 2 ? c.rentFloor.u2 : u <= 4 ? c.rentFloor.u34 : c.rentFloor.u5p);
+    const b = Math.min(0, c.ageGradient);
+    const noiAt = (age: number) => (t === "nonprofit" ? noi : u * Math.max(floor, rent * Math.exp(b * age)) * 12 * (1 - d.opexShare) - taxExcess);
+    lines.rent_per_unit_month_at_10_years = t === "nonprofit" ? rent : Math.max(floor, rent * Math.exp(b * 10));
     const patient = t === "patient_holder";
-    flows = holdFlows(cost, s, noi, patient ? d.patientHoldYears : d.holdYears, patient ? c.rentGrowth : 0, H);
+    flows = holdFlows(cost, s, noiAt, patient ? d.patientHoldYears : d.holdYears, d.rentGrowth, H);
     // ---- financing gates (they never change R; fix 1 test b)
     if (t === "owner_occupant") {
       if (u > 4) return no("owner-occupants use residential mortgages, 1-4 units only (12 U.S.C. 1709)");

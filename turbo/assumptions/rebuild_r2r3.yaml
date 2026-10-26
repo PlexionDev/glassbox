@@ -74,6 +74,16 @@ parameters:
     rationale: "R3 small self-performing builder."
     evidence: judgment
     last_reviewed: 2026-10-26
+  - id: rb_rent_growth
+    label: "Nominal rent growth counted inside the IRR, every builder type"
+    value: 0
+    distribution: { type: fixed }
+    units: decimal a year
+    source: "Rule, D-311 (Paul, 2026-10-26): every builder type on the yield basis of the approved hurdles"
+    citation: "The T1 premiums are yield-on-cost hurdles built by subtracting 2-3 points of expected NOI growth from an IRR premium (docs/TURBO-T1-RANGES.md, Duca and Ling anchor), so growth is already inside the premium and is not added to the IRR."
+    rationale: "Growth counted once (independent review of D-309)."
+    evidence: rule
+    last_reviewed: 2026-10-26
   - id: rb_premium_patient_2_4
     label: "Patient long-term holder premium over the 10-year Treasury, 2-4 units"
     value: 0.03
@@ -90,7 +100,7 @@ parameters:
     distribution: { type: triangular, min: 20, mode: 25, max: 30 }
     units: years
     source: "Judgment, docs/BUILDER-ECONOMICS-R1.md §2.3 (pending Paul)"
-    citation: "R1 §2.1: hold 20-30 years with rent growth from the BLS CPI rent index (10-year trailing mean at the origin)."
+    citation: "R1 §2.1 hold 20-30 years. D-311: no rent growth inside the IRR (rb_rent_growth 0); the new-unit premium ages along the B25111 gradient."
     rationale: "R3 patient holder."
     evidence: judgment
     last_reviewed: 2026-10-26

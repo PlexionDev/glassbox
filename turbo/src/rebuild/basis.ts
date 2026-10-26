@@ -75,13 +75,16 @@ export function saleFlows(c: DevCost, s: Schedule, revenue: number): number[] {
   return f;
 }
 
-/** A hold: development flows, NOI monthly from completion for `holdYears` (growing at `growth` a year), and a
- *  reversion of the next year's NOI capitalised at `capRate` at the end of the hold. */
-export function holdFlows(c: DevCost, s: Schedule, noiYear: number, holdYears: number, growth: number, capRate: number): number[] {
+/** A hold: development flows, NOI monthly from completion for `holdYears`, and a reversion of the NOI at the end of the
+ *  hold capitalised at `capRate`. `noiAt(age)` gives the yearly NOI at an age in years since completion (D-311: the
+ *  new-unit rent ages along the release's year-built gradient); `growth` is nominal rent growth, 0 for every type
+ *  because the hurdles are on the yield basis (D-311, rb_rent_growth). */
+export function holdFlows(c: DevCost, s: Schedule, noiAt: number | ((age: number) => number), holdYears: number, growth: number, capRate: number): number[] {
+  const at = typeof noiAt === "number" ? () => noiAt : noiAt;
   const start = s.approval + s.construction, months = Math.round(holdYears * 12);
   const f = devFlows(c, s, start + months + 1);
-  for (let t = 1; t <= months; t++) f[start + t]! += (noiYear / 12) * Math.pow(1 + growth, (t - 1) / 12);
-  f[start + months]! += (noiYear * Math.pow(1 + growth, months / 12)) / capRate;
+  for (let t = 1; t <= months; t++) f[start + t]! += (at((t - 1) / 12) / 12) * Math.pow(1 + growth, (t - 1) / 12);
+  f[start + months]! += (at(months / 12) * Math.pow(1 + growth, months / 12)) / capRate;
   return f;
 }
 
