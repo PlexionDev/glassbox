@@ -1,0 +1,44 @@
+{
+ "experiment": "E-187",
+ "amendment": 4,
+ "date": "2026-10-26",
+ "decision": "D-313",
+ "kind": "dated amendment before scoring: states the 10-state requirement for the scoring without DC",
+ "ruling": "Paul (2026-10-26), verbatim: \"On E-187: since passes must also hold without DC, confirm that a full pass needs 10 states excluding DC; keep retrying Massachusetts and Ohio periodically and report any further open statewide parcel layers.\"",
+ "registration": "validation/accuracy/partC_multistate_registration_DRAFT.json",
+ "registration_sha256": "421466115f5dcb53a25962a63f1bd8a831624557f2d1024f84c29e20041cc652",
+ "amends": "validation/accuracy/e187_amendment_3.json",
+ "amendment_3_sha256": "7807e239103f7e07c1fb7c40dfa46554a25ce89fcae51c4aa793f65c79ed0138",
+ "registration_unchanged": true,
+ "nothing_scored": true,
+ "outcomes_read": false,
+ "confirmation": {
+  "reading_of_amendment_3": "amendment 3 says any PASS must also hold with DC left out, and every gating component is scored with and without DC's rows; it did not say in words that the scoring without DC must itself meet the protocol's minimum counts. This amendment says it",
+  "protocol_minimums": {
+   "time_series_states": 10,
+   "calibration_group_clusters": 10,
+   "adequacy_rule": "a registration whose adequacy check says a PASS is impossible fails the registration check: it could only end INSUFFICIENT EVIDENCE (the lesson of P2 item 7, D-251)"
+  },
+  "rule": "the scoring without DC is a scoring in its own right: protocol v2.3's adequacy check applies to it unchanged, so its time-series component needs at least 10 states and its pooled calibration at least 10 clusters (states) without DC. A full PASS of E-187 therefore needs at least 10 states excluding DC (11 counting DC); with fewer, the without-DC scoring can only end INSUFFICIENT EVIDENCE, so E-187 cannot PASS and stays report-only",
+  "current_count": {
+   "excluding_dc": 8,
+   "including_dc": 9,
+   "states_excluding_dc": [
+    "PA",
+    "WI",
+    "NJ",
+    "NC",
+    "MD",
+    "NY",
+    "MN",
+    "NE"
+   ],
+   "needed_excluding_dc": 10,
+   "pass_possible_gated_design": {
+    "with_dc": false,
+    "without_dc": false
+   }
+  }
+ },
+ "gate_after": "report_only: 8 states excluding DC against the 10 needed"
+}

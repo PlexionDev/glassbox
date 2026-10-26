@@ -2,7 +2,7 @@
   "what": "Release archive manifest (Paul, 2026-10-21): every raw file as fetched; bytes under data/archive/ (git-ignored). docs/RELEASE-ARCHIVE.md.",
   "release_fields": "source_id, file, url, downloaded_at (UTC; null when unknown), download_date, date_basis, archived_at, sha256, bytes, archive_path (under data/archive/), release_label (sources.yaml version), publisher_last_modified, terms_basis, checks (later dates the same bytes were fetched again: unchanged since download_date), note",
   "sources": {
-    "__main__": {"shards":["release_archive/__main__.json"],"releases":27,"files":24,"stored_bytes":1282795,"undated":0,"first":"2026-10-25","last":"2026-10-26"},
+    "__main__": {"shards":["release_archive/__main__.json"],"releases":29,"files":26,"stored_bytes":1283306,"undated":0,"first":"2026-10-25","last":"2026-10-26"},
     "acs_pums_1yr_insp": {"shards":["release_archive/acs_pums_1yr_insp.json"],"releases":3,"files":3,"stored_bytes":499519584,"undated":3,"first":"2026-10-21","last":"2026-10-21"},
     "ak_leg": {"shards":["release_archive/ak_leg.json"],"releases":1,"files":1,"stored_bytes":18525,"undated":0,"first":"2026-10-18","last":"2026-10-18"},
     "az_leg": {"shards":["release_archive/az_leg.json"],"releases":6,"files":6,"stored_bytes":32806,"undated":0,"first":"2026-10-18","last":"2026-10-18"},
@@ -106,7 +106,7 @@
     "or_leg": {"shards":["release_archive/or_leg.json"],"releases":6,"files":5,"stored_bytes":2072453,"undated":0,"first":"2026-10-18","last":"2026-10-23"},
     "palegis": {"shards":["release_archive/palegis.json"],"releases":85,"files":56,"stored_bytes":21886860,"undated":0,"first":"2026-10-18","last":"2026-10-25"},
     "partc_coverage_audit": {"shards":["release_archive/partc_coverage_audit.json"],"releases":361,"files":361,"stored_bytes":16383711,"undated":0,"first":"2026-10-25","last":"2026-10-25"},
-    "partc_multistate_survey": {"shards":["release_archive/partc_multistate_survey.json"],"releases":682,"files":682,"stored_bytes":60428853,"undated":0,"first":"2026-10-26","last":"2026-10-26"},
+    "partc_multistate_survey": {"shards":["release_archive/partc_multistate_survey.json"],"releases":738,"files":738,"stored_bytes":66159940,"undated":0,"first":"2026-10-26","last":"2026-10-26"},
     "partc_parcels": {"shards":["release_archive/partc_parcels.json"],"releases":926,"files":926,"stored_bytes":822979628,"undated":0,"first":"2026-10-26","last":"2026-10-26"},
     "partc_parcels_dc": {"shards":["release_archive/partc_parcels_dc.json"],"releases":70,"files":70,"stored_bytes":29599973,"undated":0,"first":"2026-10-26","last":"2026-10-26"},
     "partc_parcels_md": {"shards":["release_archive/partc_parcels_md.json"],"releases":1070,"files":1070,"stored_bytes":967784274,"undated":0,"first":"2026-10-26","last":"2026-10-26"},

@@ -5,6 +5,12 @@
    "at": "2026-10-26T12:17:39+00:00",
    "error": "RobotsUnavailable: https://api.geographic.texas.gov/robots.txt: robots unavailable (HTTP 500); try again later"
   },
+  "https://arcgis.water.nv.gov/arcgis/rest/services/BaseLayers/County_Parcels_in_Nevada/MapServer/0?f=json": {
+   "at": "2026-10-26T17:28:48+00:00",
+   "bytes": 6133,
+   "sha256": "284a79028c7490be1b18cf832b017fa576a0447ddf8648909aa5207c4704b373",
+   "status": 200
+  },
   "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassachusettsPropertyTaxParcels/FeatureServer/0?f=json": {
    "at": "2026-10-26T15:01:15+00:00",
    "error": "RobotsUnavailable: https://arcgisserver.digital.mass.gov/robots.txt: robots unavailable (HTTP 502); try again later"
@@ -385,9 +391,25 @@
    "sha256": "482a8416eee96f44de42246b3879f26ff6ad579dd8875c8bfa05a68f58712884",
    "status": 200
   },
+  "https://gis.idaho.gov/ArcGIS/rest/services/Parcels/MapServer?f=json": {
+   "at": "2026-10-26T17:28:42+00:00",
+   "status": 404
+  },
   "https://gis.in.gov/arcgis/rest/services/DOT/CountyParcels/MapServer/0?f=json": {
    "at": "2026-10-26T12:28:11+00:00",
    "error": "RobotsUnavailable: https://gis.in.gov/robots.txt: robots unavailable (URLError); try again later"
+  },
+  "https://gis.maine.gov/arcgis/rest/services/PlanningCadastre/Maine_Parcels_Organized_Towns/MapServer/0?f=json": {
+   "at": "2026-10-26T17:27:29+00:00",
+   "bytes": 65,
+   "sha256": "b316b63c6219b7b3d4efceac6d9a135a42ad0b33b24dfee878b68789f7b42717",
+   "status": 200
+  },
+  "https://gis.maine.gov/arcgis/rest/services/PlanningCadastre?f=json": {
+   "at": "2026-10-26T17:27:38+00:00",
+   "bytes": 62,
+   "sha256": "ca1489e43448fa7e2b5cb79548c3678ce3c1e15a56308b1b841aea42ae4de860",
+   "status": 200
   },
   "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=%28Property_Parcel_Type+%3D+%2701%27+AND+Property_Parcel_Status+%3D+%2701%27%29+AND+%28CHAR_LENGTH%28BuildingYear%29+%3E+0%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22County_ID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=County_ID&orderByFields=County_ID&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
    "at": "2026-10-26T16:10:52+00:00",
@@ -537,6 +559,12 @@
    "at": "2026-10-26T15:55:39+00:00",
    "bytes": 20584,
    "sha256": "e0b82fdb8ad14d9d02793d870f8c86dac1c7be96c65006bb0d8530c159a9b635",
+   "status": 200
+  },
+  "https://gis.odf.oregon.gov/ags1/rest/services/WebMercator/TaxlotsDisplay/MapServer?f=json": {
+   "at": "2026-10-26T17:28:40+00:00",
+   "bytes": 10748,
+   "sha256": "23e8f5104b3d5afb76f778475183dfab19a3dd02bb054e2e31c15f1373095628",
    "status": 200
   },
   "https://gis.ohiodnr.gov/arcgis/rest/services/OIT_Services/odnr_landbase_v2/MapServer/4?f=json": {
@@ -790,16 +818,52 @@
    "status": 200
   },
   "https://maps.ohio.gov/arcgis/rest/services/Hosted?f=json": {
-   "at": "2026-10-26T12:20:16+00:00",
-   "status": 500
+   "at": "2026-10-26T17:26:36+00:00",
+   "bytes": 11366,
+   "earlier": [
+    {
+     "at": "2026-10-26T12:20:16+00:00",
+     "status": 500
+    }
+   ],
+   "sha256": "6beeba9b83274f37cfa2a730b37b36faf684a83a6184da6ea0b0238827d1c023",
+   "status": 200
+  },
+  "https://maps.ohio.gov/arcgis/rest/services/OGRIP?f=json": {
+   "at": "2026-10-26T17:26:33+00:00",
+   "bytes": 344,
+   "sha256": "466203403822eac19d2aebbff2d8023ded035198b2a703c360200397b999a0e1",
+   "status": 200
   },
   "https://maps.ohio.gov/arcgis/rest/services/Statewide_Parcels_2022/MapServer/0?f=json": {
-   "at": "2026-10-26T15:01:15+00:00",
-   "status": 500
+   "at": "2026-10-26T17:26:43+00:00",
+   "bytes": 62,
+   "earlier": [
+    {
+     "at": "2026-10-26T15:01:15+00:00",
+     "status": 500
+    }
+   ],
+   "sha256": "ca1489e43448fa7e2b5cb79548c3678ce3c1e15a56308b1b841aea42ae4de860",
+   "status": 200
+  },
+  "https://maps.ohio.gov/arcgis/rest/services/Tax?f=json": {
+   "at": "2026-10-26T17:26:34+00:00",
+   "bytes": 92,
+   "sha256": "faf1185352fdb8e2573e3631df5a75323d877ddafd9a0ec63150d87d2d2c5953",
+   "status": 200
   },
   "https://maps.ohio.gov/arcgis/rest/services?f=json": {
-   "at": "2026-10-26T12:45:57+00:00",
-   "status": 500
+   "at": "2026-10-26T17:26:27+00:00",
+   "bytes": 449,
+   "earlier": [
+    {
+     "at": "2026-10-26T12:45:57+00:00",
+     "status": 500
+    }
+   ],
+   "sha256": "e86d6ebd78b3641541a895b37c29e6d575f30bcdd2c991dfe06b24e31a009dc0",
+   "status": 200
   },
   "https://maps.vcgi.vermont.gov/arcgis/rest/services/EGC_services?f=json": {
    "at": "2026-10-26T12:12:08+00:00",
@@ -1007,6 +1071,30 @@
    "at": "2026-10-26T12:25:46+00:00",
    "bytes": 42338,
    "sha256": "bb4242ef5cde37e75683cc595e14cf1fc5248110a60da5b20becea21c189a03e",
+   "status": 200
+  },
+  "https://nhgeodata.unh.edu/hosting/rest/services/Hosted/CAD_ParcelMosaic/FeatureServer/0?f=json": {
+   "at": "2026-10-26T17:27:40+00:00",
+   "bytes": 8822,
+   "sha256": "ae0c274ca9465f3f9e741b7857a6e90608ae5cd30c6e7f4ee710b97606829f07",
+   "status": 200
+  },
+  "https://nhgeodata.unh.edu/hosting/rest/services/Hosted/CAD_ParcelMosaic/FeatureServer/1?f=json": {
+   "at": "2026-10-26T17:27:51+00:00",
+   "bytes": 9810,
+   "sha256": "f38c295b9f93dc5a3b3970f8784225973eba2a3e7bd835427368c13f53d6ba78",
+   "status": 200
+  },
+  "https://nhgeodata.unh.edu/hosting/rest/services/Hosted/CAD_ParcelMosaic/FeatureServer?f=json": {
+   "at": "2026-10-26T17:27:50+00:00",
+   "bytes": 3063,
+   "sha256": "fa494a27559817d56139e174bc39a8fc0b4d0c066599cfb2d32a772b1fc50450",
+   "status": 200
+  },
+  "https://nhgeodata.unh.edu/nhgeodata/rest/services/CAD/ParcelMosiac/MapServer/0?f=json": {
+   "at": "2026-10-26T17:27:31+00:00",
+   "bytes": 65,
+   "sha256": "b316b63c6219b7b3d4efceac6d9a135a42ad0b33b24dfee878b68789f7b42717",
    "status": 200
   },
   "https://revenue.nebraska.gov/PAD": {
@@ -1286,6 +1374,132 @@
    "sha256": "76adcb93414bd60c14bf77cabcd6ff095d66130162cce1c5db636d74ab1ca020",
    "status": 200
   },
+  "https://www.arcgis.com/sharing/rest/search?q=%22Alabama%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:13+00:00",
+   "bytes": 23768,
+   "sha256": "3c2a48ac8200b313eaf2a5ca0add09f15f5027e46b732422cb4d2209e0f7966a",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22Alaska%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:30+00:00",
+   "bytes": 359268,
+   "sha256": "13315bba2e822ee4bad211d665d6b412f20b8e07ff06d02eca2866357861ac1a",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22Arizona%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:27:22+00:00",
+   "bytes": 86420,
+   "sha256": "98bb3f40c9fc0e5e198f19407674441f5e6b17bbf2a42c599d161537181c3cc8",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22California%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:32+00:00",
+   "bytes": 1102140,
+   "sha256": "963776e7a7e6f0e9eb3c65c8d43581efe9da116b1b706f26c265ea59df55db08",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22Georgia%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:27:20+00:00",
+   "bytes": 46059,
+   "sha256": "5644164face5c97e1491afa06465e174d4cced752d59c93a2e9111caf291dd57",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22Idaho%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:03+00:00",
+   "bytes": 112995,
+   "sha256": "63b1b9498877f2d30bf49042376f57db465dac24c4e7113f33d2f9ea5d7fa33f",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22Kansas%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:05+00:00",
+   "bytes": 28098,
+   "sha256": "b0d9aa60ea5a8564ec4a0e376b035434f5f66dbb4e8861414a7671c05e51d729",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22Kentucky%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:27:14+00:00",
+   "bytes": 17554,
+   "sha256": "48e693202580dc2e0ccf1efa496658169acbf3f5d075f5e11993995d2ef70bf2",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22Louisiana%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:11+00:00",
+   "bytes": 34568,
+   "sha256": "d9ec52fee89afecfe9049fdd8a65832bc6296f54f71469dd29fd6d87ed3d1e98",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22Maine%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:27:09+00:00",
+   "bytes": 617994,
+   "sha256": "a8cdd81d786e909e9cd967615a10390a475c7e3dda04967bd9aa90ea3a5dfe78",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22Michigan%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:27:16+00:00",
+   "bytes": 26126,
+   "sha256": "bed08e61198a6b529ec3852cc07e94f49f2fa30dbdbaf5abbf9457bc707c5afd",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22Mississippi%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:09+00:00",
+   "bytes": 65652,
+   "sha256": "63c0f138c865cf32d0b78828e358a8577705c37a542efe91dd952f2548547f8b",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22Nevada%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:28+00:00",
+   "bytes": 131497,
+   "sha256": "93688d87741c8a26fac15691eb5448698b6fa120e33fcc1ea2e7bf349346921f",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22New+Hampshire%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:27:12+00:00",
+   "bytes": 158390,
+   "sha256": "840147f5131059a1cf5b1a4a9aed377d2f3969300a2a3f91e837c354cfcb1149",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22New+Mexico%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:26+00:00",
+   "bytes": 101295,
+   "sha256": "308a5c5606f81e8529b8003e7145f91e58a6e37d8b369dd9ad8139a714ab5992",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22North+Dakota%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:19+00:00",
+   "bytes": 88710,
+   "sha256": "abf759ac856e351120a3c876dfa9ed2518d889828117516927ef7fcf4c87ec88",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22Oklahoma%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:07+00:00",
+   "bytes": 20064,
+   "sha256": "17d1bea4f06ce18959e0a7d84c55067b9dcb8289a56c05a61da0a55bda0213e1",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22Oregon%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:00+00:00",
+   "bytes": 138832,
+   "sha256": "79f80bbf176fd243ea1579bb67c0374f417d7a0afff8a91c8485f54d5f3e53a0",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22South+Carolina%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:27:18+00:00",
+   "bytes": 39591,
+   "sha256": "705b96c93a67f2f361ec922a325d0168cb6e2c3ab85f3f70319ce0f4b9643086",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22South+Dakota%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:22+00:00",
+   "bytes": 23304,
+   "sha256": "dd1802d6bdc0a2aa884aa71832035361e002e6a6a2016850bfc91f9a04cf5344",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=%22Wyoming%22+statewide+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:24+00:00",
+   "bytes": 80095,
+   "sha256": "59700e8928ef4c819168b39f160f18d720d18f0112502b6d15ccf2f263b6bc62",
+   "status": 200
+  },
   "https://www.arcgis.com/sharing/rest/search?q=Colorado+statewide+parcels&f=json&num=25": {
    "at": "2026-10-26T12:23:00+00:00",
    "bytes": 157688,
@@ -1424,6 +1638,12 @@
    "sha256": "ce5367086d3c26df3bdf3bbed6b485fc56ce98ae8489eba5c8ab18afb4c55dac",
    "status": 200
   },
+  "https://www.arcgis.com/sharing/rest/search?q=owner%3ANHGRANIT+parcel&f=json&num=25": {
+   "at": "2026-10-26T17:27:52+00:00",
+   "bytes": 38447,
+   "sha256": "cab76ef7bf9e03d8c4acb32a1049a4dd3c64e69205898399badea9cb2ab1567a",
+   "status": 200
+  },
   "https://www.arcgis.com/sharing/rest/search?q=owner%3AUtahAGRC+parcels+LIR&f=json&num=25": {
    "at": "2026-10-26T12:15:14+00:00",
    "bytes": 325840,
@@ -1442,10 +1662,82 @@
    "sha256": "4ab92004caa48cb33ebd7e7db961b81225d641b6931150ff3699c2ee6bbe8a5f",
    "status": 200
   },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Alabama%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:14+00:00",
+   "bytes": 39272,
+   "sha256": "c39f4ea9a9c9761422d9e39e18ef945d9194d9af2c216ba06db5e76496e5a345",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Alaska%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:31+00:00",
+   "bytes": 243418,
+   "sha256": "58c5f9e5725cc1d179925f87d925f4effcdf7d2ca934f1b5016213d586c32d0e",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Arizona%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:27:23+00:00",
+   "bytes": 162440,
+   "sha256": "c2f85c3ae14e291686d4612f21fe6f68dfc67923a0ae263c7e9a64442105b4b0",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22California%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:33+00:00",
+   "bytes": 618638,
+   "sha256": "8ee2228b5e4eabdea25f22efaea3a1dfc7c8544a68395af88f9577e04389dbf3",
+   "status": 200
+  },
   "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Current+Parcels%22+Washington+owner%3AWAGeoportal+OR+owner%3AWaTech&f=json&num=25": {
    "at": "2026-10-26T12:21:12+00:00",
    "bytes": 30854,
    "sha256": "4962829caf9f2cd7d7b9a48ef834b6a6f07f08a5baf0cc9bb2600252feed8c32",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Georgia%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:27:21+00:00",
+   "bytes": 95857,
+   "sha256": "12ad2eb1fbcab5425cef6873313c9c67833a6c954e3681cb8ff81b3d71f7f369",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Idaho%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:04+00:00",
+   "bytes": 58643,
+   "sha256": "e9ddbcb0a1cbc4989da01414e67d99e693ae47a4b603c776334068ca900ca758",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Kansas%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:06+00:00",
+   "bytes": 35249,
+   "sha256": "757498aa1ce95265dac7b34f5bf5f220db4c9c3dc686b1c6878351197178c33f",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Kentucky%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:27:15+00:00",
+   "bytes": 11979,
+   "sha256": "70420ba2696766971dc00df3e9f40029409153e47bab7cd74f7e3d70a159e6a4",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Louisiana%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:12+00:00",
+   "bytes": 13651,
+   "sha256": "9efab5cfe5c9c8cfd757b58c83725e30f98cf1b619515983fa3489e9ac6675d9",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Maine%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:27:11+00:00",
+   "bytes": 196748,
+   "sha256": "fa7fb71e5adb7365421bdcddf9f044b67f58103b3761fa4cf21415cb8797b8bc",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Michigan%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:27:17+00:00",
+   "bytes": 168297,
+   "sha256": "0fb5876626649be42cd055ba299c72e2e040438ea519023b110afe034a8f11f3",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Mississippi%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:10+00:00",
+   "bytes": 64599,
+   "sha256": "ba9a82514ad3b8b2a45586284fdf2d58c4977075de8484cb26c4f2994ffd2250",
    "status": 200
   },
   "https://www.arcgis.com/sharing/rest/search?q=title%3A%22NC1Map%20Parcels%22&f=json&num=10": {
@@ -1454,10 +1746,46 @@
    "sha256": "49f2c6f8bd326533ae6cf8b0c37a4950e3a4b6211876820cb3778ce43e661e28",
    "status": 200
   },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Nevada%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:29+00:00",
+   "bytes": 86724,
+   "sha256": "3c03f998c31925074b0fd8430e52a842234fd23781428f6ce6993c94bab91a60",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22New+Hampshire%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:27:13+00:00",
+   "bytes": 85529,
+   "sha256": "5b5e82f6ca3bcd4dcd7b13401917f8e9ab8a5410749c5366aed70c648795eb43",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22New+Mexico%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:27+00:00",
+   "bytes": 174173,
+   "sha256": "98b90aececbecc44cb5ebb7ccdb51ab8dcabe80e635981ea10b61f50595ff091",
+   "status": 200
+  },
   "https://www.arcgis.com/sharing/rest/search?q=title%3A%22North+Carolina+Parcels%22+OR+title%3A%22NC+Parcels%22&f=json&num=25": {
    "at": "2026-10-26T12:12:58+00:00",
    "bytes": 92911,
    "sha256": "841fdf03f7fc0176e6c9dda30f6480fe012fd6fc56b5da02f1e1fb26404ada50",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22North+Dakota%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:21+00:00",
+   "bytes": 8471,
+   "sha256": "e44192addfe18d5cb32fb752991bccf1966c7bafa49e86b9ba2af112283a8bc8",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Oklahoma%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:08+00:00",
+   "bytes": 20489,
+   "sha256": "585baa140054adf9e1571197e560bec9dad2848d193fe08057e51cdcb3b8c15a",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Oregon%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:02+00:00",
+   "bytes": 141436,
+   "sha256": "67338b646183f930e4bd727bb3c492dbafeb85ee750d3c1890736d264dda0514",
    "status": 200
   },
   "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Parcels+and+MOD-IV+Composite%22&f=json&num=25": {
@@ -1470,6 +1798,18 @@
    "at": "2026-10-26T12:14:15+00:00",
    "bytes": 41384,
    "sha256": "37b8062ff9dedfed7888b6a0e8d00eca70b2b270c1fd2792c609b50c654b1988",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22South+Carolina%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:27:19+00:00",
+   "bytes": 10867,
+   "sha256": "51c8d6fb5ce447050e420d63fda3477ab2fe04e1e2ab91e95a954901cdf7d465",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22South+Dakota%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:23+00:00",
+   "bytes": 4677,
+   "sha256": "26562e38ec92f2ab1394b1d4669a60af3df6303bcf58c9659dd802ec039505d9",
    "status": 200
   },
   "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Statewide+Parcels%22+Nebraska&f=json&num=25": {
@@ -1488,6 +1828,12 @@
    "at": "2026-10-26T12:13:40+00:00",
    "bytes": 32561,
    "sha256": "8e5b09b990f08ef548f096fc0fb79db15ebbfe0a9d92cb81985a200cdca38721",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Wyoming%22+parcels+type%3A%28%22Feature+Service%22+OR+%22Map+Service%22%29&f=json&num=100": {
+   "at": "2026-10-26T17:28:25+00:00",
+   "bytes": 97982,
+   "sha256": "812d4e47b94cc7dada94ebf5ec3dd4e4ba9cd9e5c83aa80d49fcd7828fbd563e",
    "status": 200
   },
   "https://www.arcgis.com/sharing/rest/search?q=title%3A%22statewide+parcel%22+type%3A%22Map+Service%22&f=json&num=100&start=1": {
