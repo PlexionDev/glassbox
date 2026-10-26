@@ -194,7 +194,7 @@ async function main(): Promise<void> {
         ...(st === "WA" ? { why_not_used: "mixed measures (new attached and detached units), two places in one county; outside the E-065 primary set too" } : {}) }];
     })),
     sealed_place_rows_dropped: sealedPlaceRows,
-    sources: "Oregon DLCD HB 4006 permitted-and-produced reports (cities of 10,000+); New Hampshire town annual reports (permits issued). Place-level rows are not committed while their terms are confirmed.",
+    sources: "Oregon DLCD HB 4006 permitted-and-produced reports (cities of 10,000+); New Hampshire town annual reports (permits issued). Place-level rows are not committed: Oregon's terms did not clear and New Hampshire's town sources were not recorded (D-283).",
   };
   writeFileSync(opts.out!, JSON.stringify({ ...result, beta }, null, 1) + "\n");
   if (opts.details) {
@@ -263,7 +263,7 @@ async function main(): Promise<void> {
     }, null, 1) + "\n");
   }
   if (opts["e106-locked-test"]) {
-    // E-106 (D-144), REGISTERED, NOT YET RUN: California year-to-year term tested on the locked 2024-2025 county-years
+    // E-106 (D-144), REGISTERED; RECORDED AS NOT RUN (D-283: inputs not available under cleared terms): California year-to-year term tested on the locked 2024-2025 county-years
     // of the tuning counties. Refuses unless the locked set has been scored once with the frozen model
     // (validation/final_accuracy.json exists, D-057/D-082) and E-106 is still unscored. Fit (frozen model, tuning only):
     // type levels and each county's shrinkage from its 2022-2023 rows, w = (P + 0.5) ÷ (P + 0.5 + 1/s²) for the

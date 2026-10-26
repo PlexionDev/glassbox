@@ -40,4 +40,4 @@ All sources are public domain (U.S. Government work, 17 U.S.C. 105). ACS is the 
 
 ## Not built yet
 
-CPI (the source guard refuses bls.gov outside QCEW, D-217; ruling awaited, D-291); HUD FMR and CHAS (huduser.gov needs a terms basis); BEA personal income; 1990 and 2000 censuses; intercensal estimates; 2015 to 2019 ACS margins for trends; value and rent brackets (B25063, B25075) and B25127. Other states: same code, after Pennsylvania's review.
+CPI (the source guard refused bls.gov outside QCEW, D-217, D-291; ruled by D-296: one frozen CPI and PPI snapshot, archived with SHA-256, not yet used in place data); HUD FMR and CHAS (huduser.gov needs a terms basis); BEA personal income; 1990 and 2000 censuses; intercensal estimates; 2015 to 2019 ACS margins for trends; value and rent brackets (B25063, B25075) and B25127. Other states: same code, after Pennsylvania's review.

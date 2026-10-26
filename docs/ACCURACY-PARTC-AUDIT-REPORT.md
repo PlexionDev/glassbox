@@ -54,7 +54,7 @@ No count query was run for these (plan §2: counts only where the terms clear).
 4. **Franklin.** The PASDA copy states no access or use constraints. The county GIS page, however, offers its GIS data for personal and business use only by purchase, under a signed Terms and Conditions of Use (free for academic use). If allowed: P2 at least (year built present; the land and building value fields are not documented).
 5. **Washington.** The PASDA metadata says use of the data is acceptance of binding county terms, with no click-through. The user also indemnifies the county if it passes the data on. A ruling would not change the tier: the layer has no use field.
 
-Still open from D-297: **WPRDC (Allegheny)**, which needs a click-through, so it is not accepted. No Allegheny County publication of assessment fields outside WPRDC was found. The county's own open-data parcels (gisdata.alleghenycounty.us, disclaimer-only) carry boundaries and acreage only.
+**WPRDC (Allegheny)** needs a click-through, so it is not accepted (D-297), and Paul has since ruled to keep it out (D-299). No Allegheny County publication of assessment fields outside WPRDC was found. The county's own open-data parcels (gisdata.alleghenycounty.us, disclaimer-only) carry boundaries and acreage only.
 
 ## 3. Terms unknown, with rich fields (no contact made)
 
@@ -87,7 +87,7 @@ They stay "unknown", and not usable, until terms are found on the county's own p
 - **Dauphin, Franklin, Washington, Centre, Crawford: open/disclaimer to needs ruling** (§2).
 - **Carbon, Snyder, Union: open/disclaimer to unknown** for the county services. The PASDA copies stay disclaimer-only but carry no use field.
 - **Armstrong: restricted (unverified) to unknown.** No county GIS source was found.
-- **Allegheny: WPRDC to needs Paul's ruling** (D-297). The county's own boundaries are disclaimer-only.
+- **Allegheny: WPRDC to kept out** (D-297, D-299). The county's own boundaries are disclaimer-only.
 - **Read as restricted:** Luzerne, Potter, Lebanon, Tioga, Wayne, Westmoreland and Beaver. The catalog listed their licence class as open/disclaimer, with parcels blocked; their sale terms, forms or agreements read as restricted, and the parcels stay blocked.
 - **Mercer.** The county's CAMA service is restricted (sold under a signed internal-use agreement). The PASDA copy is disclaimer-only, with fields redacted.
 - **New source: Cumberland's county assessment service** (P1).

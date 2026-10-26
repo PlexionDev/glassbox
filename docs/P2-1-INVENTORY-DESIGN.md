@@ -1,6 +1,6 @@
 # P2-1-INVENTORY-DESIGN.md: shared site inventory (MODEL-V2-SPEC §P2 item 1)
 
-**Status (2026-10-25, D-288): applied as Phase B, a disclosed post-freeze accounting fix.** Paul kept J1-J5 at the defaults in §6. The ledger is model/src/siteInventory.ts; it runs for the all-ADU-types headline (the only published result that combines levers on the same lots), and the city retrocasts report the J5 package rule as a labelled diagnostic only. Single-lever results are unchanged. The original design checkpoint (2026-10-21) follows; §7's registration note still holds for any validated adoption.
+**Status (2026-10-25, D-288): applied as Phase B, a disclosed post-freeze accounting fix; approved as is, including J5, with published briefs, bundles, lenses and bill results regenerated (D-292; validation/phaseB/before_after.md).** Paul kept J1-J5 at the defaults in §6. The ledger is model/src/siteInventory.ts; it runs for the all-ADU-types headline (the only published result that combines levers on the same lots), and the city retrocasts report the J5 package rule as a labelled diagnostic only. Single-lever results are unchanged. The original design checkpoint (2026-10-21) follows; §7's registration note still holds for any validated adoption.
 
 **Why.** Today each lever draws its own eligible sites. Its effect is computed alone, and combined results are summed. Two examples:
 - The ADU and missing-middle benchmarks both start from `lotsWithRoom` (model/src/benchmarks.ts:209, 505, 691).

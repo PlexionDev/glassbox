@@ -80,6 +80,8 @@ masked_view: >-
   For a no-inspection state (D-157: WA, NC, MI, MT) no run file is read and no lens is computed: every result shows
   "withheld until the no-inspection rule lifts (D-157)" until the fresh cases are scored and Paul lifts the masking
   (D-237 amendment). When computed, a masked state's lenses show pass or fail only: pass = green or yellow, fail = red.
+  The masking was lifted for WA, NC, MI and MT after the fresh cases were scored (D-284), so the list
+  (masked-states.json) is empty and this view applies only to a state added to it later.
 
 rollup:
   rule: >-

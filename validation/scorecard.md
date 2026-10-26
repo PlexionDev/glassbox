@@ -1,6 +1,6 @@
 # Model scorecard
 
-Generated 2026-10-24T11:48:27 by `make scorecard`. State runs: 42 9d4ada5781cd, 33 9369a2556b88. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
+Generated 2026-10-25T19:48:28 by `make scorecard`. State runs: 42 4462fad1eea4, 33 f4673bac3234. Targets are aims, not promises (docs/TUNING-PROGRAM.md §2); every metric is listed, measured or not.
 
 | Area | Metric | Target | Value | Status | Source |
 |---|---|---|---|---|---|
@@ -45,9 +45,10 @@ Generated 2026-10-24T11:48:27 by `make scorecard`. State runs: 42 9d4ada5781cd, 
 | Internal consistency | Golden runs reproduce exactly (same seed = same result) | 100% pass | 10/10 | meets | validation/golden/status_<mode>.json |
 | Internal consistency | Invariants and Σ counties = state (draw level) | 100% pass | see `make test` | reported | tests/model (economic invariants, aggregation tests) |
 | Internal consistency | Σ districts = state | 100% pass | — | not yet measured | Phase 4 (district crosswalks) |
-| Speed | Full state build, command line (production draws, sensitivity panel computed) | PA build < 2 min (Paul, D-064 amendment) | 33.3 | meets | outputs/profile/profile_<fips>.json (`make profile`) |
-| Speed | Slider recompute | ≤ 300 ms (stretch ≤ 100 ms) | — | not yet measured | node cli/run.ts --live |
+| Speed | Full state build, command line (production draws, sensitivity panel computed) | PA build < 2 min (Paul, D-064 amendment) | 34.3 | meets | outputs/profile/profile_<fips>.json (`make profile`) |
+| Speed | Live state run (1,000 draws, cached sensitivity panel) | ≤ 5 s | 10.3 | misses | outputs/live/profile_<fips>.json (`node cli/run.ts --live`) |
+| Speed | Slider recompute: one scenario after moving one assumption (live draws, caches warm) | ≤ 300 ms (stretch ≤ 100 ms) | 74 | meets | outputs/live/profile_<fips>.json |
 | Internal consistency | Stress tests: outputs move the right way and stay plausible (PA, NH) | 100% pass | 14/14 | meets | validation/stress_tests.md |
 | All-states health | Every scenario × every state runs with no impossible values (live draws) | 51/51 | 51/51 | meets | validation/all_states_health.json (`make all-states`) |
 
-Summary: 16 meets, 3 misses, 22 reported, 4 not yet measured.
+Summary: 17 meets, 4 misses, 22 reported, 3 not yet measured.

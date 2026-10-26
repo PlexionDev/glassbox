@@ -131,7 +131,7 @@ Each parameter in assumptions/*.yaml that has a literature table carries an `evi
 
 # 3. Data Sources and Cleaning Steps
 
-**In plain terms.** Every input is public and needs no key, account or fee. Data are downloaded from the publisher when the model is built; only small extracts for offline tests are committed. Each download is recorded with its URL, size, SHA-256 checksum and fetch time (data/processed/provenance.json; Rules Gate R6/R7). Full provenance and licences: docs/DATA_PROVENANCE.md and pipeline/sources.yaml (57 registered sources for the model and its validation, plus the sentiment family's and the law corpus's own registries, below).
+**In plain terms.** Every input is public and needs no key, account or fee. Data are downloaded from the publisher when the model is built; only small extracts for offline tests are committed. Each download is recorded with its URL, size, SHA-256 checksum and fetch time (data/processed/provenance.json; Rules Gate R6/R7). Full provenance and licences: docs/DATA_PROVENANCE.md and pipeline/sources.yaml (65 registered sources for the model and its validation, plus the sentiment family's and the law corpus's own registries, below).
 
 **Main sources** (docs/DATA_PROVENANCE.md, "Dataset Inventory"):
 
@@ -250,7 +250,7 @@ Further reforms run only with a flag, each with its own evidence grade and likel
 
 # 5. Limitations and Known Edge Cases
 
-**In plain terms.** The model is simpler than the real world. The list below gives the limits that matter most for reading a result, each with the way it likely leans: **over** (too high), **under** (too low) or **unknown**. The full register of 62 numbered limits, the lever limits table and the clause-by-clause bill tables are in docs/MODEL_AND_ASSUMPTIONS.md, "Limitations and Known Edge Cases".
+**In plain terms.** The model is simpler than the real world. The list below gives the limits that matter most for reading a result, each with the way it likely leans: **over** (too high), **under** (too low) or **unknown**. The full register of 68 numbered limits, the lever limits table and the clause-by-clause bill tables are in docs/MODEL_AND_ASSUMPTIONS.md, "Limitations and Known Edge Cases".
 
 **What the tool does not measure.** Rents and prices are only an indirect, literature-based range; displacement, tenure, neighborhood and fiscal effects are not estimated. More permits is not the same as more affordable homes: a reform that adds homes may or may not lower rents or prices for a given household. **Supply alone is not an affordability policy**: the tool counts homes only, and questions about who can afford them need other tools and other data.
 
@@ -338,7 +338,7 @@ Several top inputs are judgment values (share of projects that pay today; land s
 
 # 7. Validation: How Well Has It Done?
 
-**In plain terms.** Glassbox has been tested in four ways: on past years with no reform (back-tests), on past reforms back-tested on revised historical data (retrocasts), against landmark published studies (literature benchmarks), and against eight "humming" criteria. All back-tests use revised historical data: some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (P4 vintage audit, D-245). The baseline is well tested; reform effects much less so. Every reform case scored so far was used during tuning, so **none is yet an independent test**. Two fresh cases, Raleigh and Grand Rapids, have been chosen with their outcomes kept sealed and will be pre-registered from the frozen model and scored once [updates at freeze] (D-078; TUNING-PROGRAM freeze criterion 10).
+**In plain terms.** Glassbox has been tested in four ways: on past years with no reform (back-tests), on past reforms back-tested on revised historical data (retrocasts), against landmark published studies (literature benchmarks), and against eight "humming" criteria. All back-tests use revised historical data: some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (P4 vintage audit, D-245). The baseline is well tested; reform effects much less so. Every reform case scored so far was used during tuning, so **none is yet an independent test**. Two fresh cases, Raleigh and Grand Rapids, were chosen with their outcomes kept sealed (D-078), pre-registered from model-freeze-3 and scored once: both fail, running high, and both effect estimates are inconclusive (D-281; TUNING-PROGRAM freeze criterion 10).
 
 ## 7.1 Baseline back-test [updates at freeze]
 
@@ -410,7 +410,7 @@ Two scoring rules were added on 2026-10-18. The older-owner release rows of crit
 
 ## 7.6 Calibration card [updates at freeze]
 
-The calibration card (validation/calibration_card.json) collects the retrocast table with tuning and fresh cases marked, the baseline cycle statement ("The baseline does not anticipate turns in the housing cycle") with its plain bias disclosure (the expansion-period and full-cycle figures, each with its start years, generated from validation/baseline_cycle_bias.json), the lock-in omission, the exploratory checks (E-065 labelled exploratory, not confirmatory) and the literature benchmarks. The published card is rendered from it at the freeze, after the locked county test set is scored once (`make final-accuracy`) and the fresh cases are scored.
+The calibration card (validation/calibration_card.json) collects the retrocast table with tuning and fresh cases marked, the baseline cycle statement ("The baseline does not anticipate turns in the housing cycle") with its plain bias disclosure (the expansion-period and full-cycle figures, each with its start years, generated from validation/baseline_cycle_bias.json), the lock-in omission, the exploratory checks (E-065 labelled exploratory, not confirmatory) and the literature benchmarks. The locked test set was scored once at model-freeze-3 (`make final-accuracy`; the locked ADU set passes within its registered band, observed divided by estimated 0.688, D-282), the fresh cases were scored (D-281), and the card was approved for the repository (D-285).
 
 ---
 

@@ -1,11 +1,12 @@
 # BUILDER-ECONOMICS-R1.md: plan and registration for the builder economics rebuild (R1)
 
-**Status (2026-10-25): registered as E-184 under protocol v2.1, nothing scored (D-295).** D-289 wrote the plan; D-293 applied Paul's R1 rulings; D-294 made protocol v2.1 (WA, NC, MI and MT no longer masked); D-295 approved the thresholds and downloads 13 and 14 and registered the test. The registration is `validation/registrations/e184_registration.json`. No model code, model number, golden, assumption or production output changed. Nothing was scored and nothing was downloaded. The score runs once, after R2 and R3, on the frozen layer.
+**Status (2026-10-25): registered as E-184 under protocol v2.1, nothing scored (D-295).** D-289 wrote the plan; D-293 applied Paul's R1 rulings; D-294 made protocol v2.1 (WA, NC, MI and MT no longer masked); D-295 approved the thresholds and downloads 13 and 14 and registered the test. The registration is `validation/registrations/e184_registration.json`. No model code, model number, golden, assumption or production output changed. Nothing was scored and nothing was downloaded. The score runs once, after R2 and R3, on the frozen layer. Later the same day, D-296 allowed one frozen BLS CPI and PPI snapshot for download item 12, fetched once and archived with SHA-256 (validation/release_archive/bls_cpi_ppi_snapshot.json).
 
 **Paul's R1 rulings (2026-10-25, D-293), verbatim:** "include WA, NC, MI and MT except Raleigh, Grand Rapids and the Spokane and Montana reserve seals; fit on 1995 to 2009; approve the incremental benchmark, the separation metrics and the 12 downloads; list the section 5 thresholds in plain terms before I approve them."
 - **Approved:** the universe with WA, NC, MI and MT (§4.1); the fit on outcome years 1995-2009 (§4.3); S3 in its incremental form (§5); the separation metrics added to protocol v2 (§4.4); the 12 downloads (§3.3).
 - **Approved later (D-295):** the thresholds G0, S1, S2, S3, C1, C2 and NI as written (§5; plain terms in §5.1); download items 13 and 14 (§3.3).
-- **Still pending:** the judgment ranges (§2.3), reported as sensitivities; a route for download item 12, which the source guard refuses (§3.3).
+- **Still pending:** the judgment ranges (§2.3), reported as sensitivities.
+- **Ruled later (D-296):** the route for download item 12: one named exception to D-217, a single frozen BLS CPI and PPI snapshot (CUUR0000SEHA; WPUSI012011 rebased to WPUIP231100 at December 2014), archived with SHA-256 (§3.3).
 - **Registration check:** under protocol v2.1 (D-294) WA, NC, MI and MT are no longer masked, so the registration needs no override; the Raleigh and Grand Rapids case counties are sealed by the protocol and listed in `test_set.excluded_counties` (§4.6).
 
 **What this covers.** Phase R1 of docs/BUILDER-ECONOMICS-REBUILD.md:
@@ -151,7 +152,7 @@ Gate G0 (§5) must pass before R4. This uses development data that P1 already re
 | FHFA: HPI, land values (county, tract), conforming limits 2015-2026, National Mortgage Database | Values, land, limits, mortgage spread | Yes | Public domain / no posted terms (catalog usable), ok |
 | U.S. Treasury yields | Hurdle | Yes (1990-2025) | Public domain, ok |
 | BLS: PPI residential inputs, QCEW, LAUS | Cost dollar year, wages | Yes (PPI from 2015) | Public domain, ok |
-| BLS: CPI rent of primary residence; PPI before 2015 | Rent dollar year and growth; cost index for 1994-2014 | **Download needed** (the repository's BLS method) | Public domain, ok. **The source guard refuses the BLS flat-file host** (D-291: only the QCEW open-data files pass on bls.gov, D-217), so item 12 cannot be fetched as approved until Paul rules on a route |
+| BLS: CPI rent of primary residence; PPI before 2015 | Rent dollar year and growth; cost index for 1994-2014 | **Download needed** (the repository's BLS method) | Public domain, ok. The source guard refused the BLS flat-file host (D-291: only the QCEW open-data files pass on bls.gov, D-217) until D-296 named one exception: a single frozen CPI and PPI snapshot, fetched once and archived with SHA-256 |
 | NLCD | Developable land, if a greenfield step is added (not in R2 scope) | Yes (hero_nlcd) | Public domain, ok |
 | County assessor data | Land checks | Not used | Only where terms allow aggregate use. None is cleared today: Cook, Cobb and others are pending_terms and Maricopa is restricted. Allegheny is only via WPRDC with its licence read first |
 
@@ -167,7 +168,7 @@ Gate G0 (§5) must pass before R4. This uses development data that P1 already re
 
 ### 3.3 Download list
 
-**Items 1-12 approved by Paul (D-293).** Nothing has been downloaded yet. Each item goes through the guard and the release archive:
+**Items 1-12 approved by Paul (D-293).** Apart from item 12 (fetched once as the D-296 snapshot), nothing had been downloaded when this was written (D-295). Each item goes through the guard and the release archive:
 1. ACS 5-year place and MCD tables, 2009 to 2024 releases;
 2. Census 2000 SF3;
 3. earlier ACS PUMS releases;
@@ -179,7 +180,7 @@ Gate G0 (§5) must pass before R4. This uses development data that P1 already re
 9. Gazetteer and TIGER files for places and MCDs;
 10. HMDA public data 2018-2024 (new host);
 11. the HUD LIHTC database (guard check first);
-12. BLS CPI rent and the earlier PPI. **Guard note:** the guard refused the BLS flat-file host under D-217 when D-291 asked for CPI, so this item waits for Paul's ruling on a route; the dollar-year step (fix 3) has no index before 2015 until then.
+12. BLS CPI rent and the earlier PPI. **Guard note:** the guard refused the BLS flat-file host under D-217 when D-291 asked for CPI; Paul then ruled a route (D-296): a single frozen snapshot of CUUR0000SEHA and WPUSI012011 (rebased to WPUIP231100 at December 2014), so the dollar-year step (fix 3) has an index before 2015.
 
 **Items 13-14: needed by the 1995-2009 fit, added after the 12 (D-293), approved by Paul (D-295).** Origins 1994-2001 come before Census 2000 SF3 was published, and the population-growth benchmark at those origins needs 1990s estimates:
 

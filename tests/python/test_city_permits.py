@@ -207,7 +207,7 @@ def test_city_permit_sources_stay_out_of_make_data():
     assert not [s for s in load_sources() if s.get("city_permits_only")]
     import yaml
     from pathlib import Path
-    ids = {s["id"] for s in yaml.safe_load(Path("pipeline/sources.yaml").read_text())["sources"] if s.get("city_permits_only")}
+    ids = {s["id"] for s in yaml.safe_load(Path("pipeline/sources.yaml").read_text())["sources"] if s.get("city_permits_only") and not s.get("disabled")}
     assert ids == {CP.adapter(c).CITY["source_id"] for c in CP.ADAPTERS}
 
 
@@ -232,3 +232,15 @@ def test_whole_file_sources_gate_every_year_they_hold(monkeypatch):
 
 def test_minneapolis_adu_filter_skips_adult():
     assert "'% ADU%'" not in minneapolis.ADU_WHERE and "'ADU%'" not in minneapolis.ADU_WHERE
+
+
+def test_pittsburgh_is_dropped_from_use():
+    """D-299: city_permits_pittsburgh (WPRDC) is refused by the loader and disabled in the registry; the host is not cleared."""
+    import yaml
+    from pipeline import source_access
+    assert "pittsburgh" not in CP.ADAPTERS and "D-299" in CP.DROPPED["pittsburgh"]
+    with pytest.raises(SystemExit, match="dropped from use"):
+        CP.adapter("pittsburgh")
+    src = next(s for s in yaml.safe_load((CP.ROOT / "pipeline/sources.yaml").read_text())["sources"] if s["id"] == "city_permits_pittsburgh")
+    assert src["license_status"] == "not-usable" and "D-299" in src["disabled"]
+    assert not [b for b in source_access._recorded().get("data.wprdc.org", []) if "city_permits_pittsburgh" in b]

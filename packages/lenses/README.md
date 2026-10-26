@@ -18,7 +18,7 @@ The checks are calculated from documented thresholds. They do not forecast, and 
 - **V5:** the public impact summary on top of every state-level result.
 - **V6:** the published lens results, read by the briefs and the app.
 - **V7:** validation, in `docs/LENSES-VALIDATION.md`.
-- **V8 (machinery):** every state and DC, with coverage per lens. The no-inspection states stay withheld until masking is lifted.
+- **V8 (machinery):** every state and DC, with coverage per lens. Masking was lifted for WA, NC, MI and MT (D-284), so no state is withheld today.
 - **V9 (not built):** the turbocharger hookup. The developer-choice layer was shelved after T3 and T3b failed (E-174, E-178, D-240), so Money and Builder stay on interim basis.
 
 ## Separation rules (LENSES-MOTOR-BUILD.md §4)
@@ -40,7 +40,7 @@ The checks are calculated from documented thresholds. They do not forecast, and 
 - **Partial inputs:**
   - Money and Builder are labeled **"interim basis"** until the developer-choice layer is adopted.
   - Rules is labeled **"limited"** when the state has no law-package reach or loophole output.
-  - For a no-inspection state (D-157, `masked-states.json`), no run file is read and no lens is computed: results show **"withheld until the no-inspection rule lifts (D-157)"**. After the rule lifts, a lens shows pass/fail only.
+  - For a no-inspection state (D-157, `masked-states.json`), no run file is read and no lens is computed: results show **"withheld until the no-inspection rule lifts (D-157)"**. After the rule lifts, a lens shows pass/fail only. The list has been empty since D-284.
 - **Model goldens unchanged.** `tests/golden.test.ts` runs the offline golden check in two copies of the repo, one with this package and one without. Both copies must match the committed goldens, and their run files must be byte-identical.
 
 ## Threshold register (V2)
@@ -145,7 +145,7 @@ Nothing in the validation changes a threshold.
 
 `make lenses-all-states` makes one run per state with `node cli/run.ts --state <fips>` into `outputs/lenses/states/<fips>/`, then runs `node packages/lenses/src/cli.ts all-states`. That writes `outputs/lenses/all_states.json` with each state's five benchmark reforms at state level: the strip, the bottleneck, and each lens's coverage (its basis, and how many applicable checks had an input).
 
-- **No-inspection states (WA, NC, MI, MT; D-157):** never run. They are listed as withheld before any path is formed. They will be reviewed after the fresh cases are scored and Paul lifts the masking.
+- **No-inspection states (D-157):** never run. They are listed as withheld before any path is formed. The masking of WA, NC, MI and MT was lifted after the fresh cases were scored (D-284), so the list is empty and those states run like the others.
 - **Rules:** "limited" outside PA and NH, because the law package has no other state yet.
 
 ## Market balance (D-246)
