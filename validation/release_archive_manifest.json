@@ -2,7 +2,7 @@
   "what": "Release archive manifest (Paul, 2026-10-21): every raw file as fetched; bytes under data/archive/ (git-ignored). docs/RELEASE-ARCHIVE.md.",
   "release_fields": "source_id, file, url, downloaded_at (UTC; null when unknown), download_date, date_basis, archived_at, sha256, bytes, archive_path (under data/archive/), release_label (sources.yaml version), publisher_last_modified, terms_basis, checks (later dates the same bytes were fetched again: unchanged since download_date), note",
   "sources": {
-    "__main__": {"shards":["release_archive/__main__.json"],"releases":28,"files":25,"stored_bytes":1283244,"undated":0,"first":"2026-10-25","last":"2026-10-26"},
+    "__main__": {"shards":["release_archive/__main__.json"],"releases":29,"files":26,"stored_bytes":1283306,"undated":0,"first":"2026-10-25","last":"2026-10-26"},
     "acs_pums_1yr_insp": {"shards":["release_archive/acs_pums_1yr_insp.json"],"releases":3,"files":3,"stored_bytes":499519584,"undated":3,"first":"2026-10-21","last":"2026-10-21"},
     "ak_leg": {"shards":["release_archive/ak_leg.json"],"releases":1,"files":1,"stored_bytes":18525,"undated":0,"first":"2026-10-18","last":"2026-10-18"},
     "az_leg": {"shards":["release_archive/az_leg.json"],"releases":6,"files":6,"stored_bytes":32806,"undated":0,"first":"2026-10-18","last":"2026-10-18"},

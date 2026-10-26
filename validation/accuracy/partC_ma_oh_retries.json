@@ -45,6 +45,51 @@
    "at": "2026-10-26T17:26:30+00:00",
    "url": "https://maps.ohio.gov/arcgis/rest/services/Statewide_Parcels_2022/MapServer/0?f=json",
    "result": "answers 'Token Required' (a login, not accepted); no other parcel service in the OGRIP, Tax or Hosted folders"
+  },
+  {
+   "at": "2026-10-26T17:50:02+00:00",
+   "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassachusettsPropertyTaxParcels/FeatureServer/0?f=json",
+   "result": "RobotsUnavailable: https://arcgisserver.digital.mass.gov/robots.txt: robots unavailable (HTTP 502); try again later"
+  },
+  {
+   "at": "2026-10-26T17:50:03+00:00",
+   "url": "https://maps.ohio.gov/arcgis/rest/services?f=json",
+   "result": "reachable (449 bytes)"
+  },
+  {
+   "at": "2026-10-26T17:50:05+00:00",
+   "url": "https://geo1.oit.ohio.gov/arcgis/rest/services?f=json",
+   "result": "RobotsUnavailable: https://geo1.oit.ohio.gov/robots.txt: robots unavailable (URLError); try again later"
+  },
+  {
+   "at": "2026-10-26T17:50:35+00:00",
+   "url": "https://geo.oit.ohio.gov/arcgis/rest/services?f=json",
+   "result": "RobotsUnavailable: https://geo.oit.ohio.gov/robots.txt: robots unavailable (URLError); try again later"
+  },
+  {
+   "at": "2026-10-26T18:10:19+00:00",
+   "url": "https://maps.ohio.gov/arcgis/rest/services/Statewide_Parcels_2022/MapServer/0?f=json",
+   "result": "answered (62 bytes): {\"error\":{\"code\":499,\"message\":\"Token Required\",\"details\":[]}}"
+  },
+  {
+   "at": "2026-10-26T18:10:21+00:00",
+   "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassachusettsPropertyTaxParcels/FeatureServer/0?f=json",
+   "result": "RobotsUnavailable: https://arcgisserver.digital.mass.gov/robots.txt: robots unavailable (HTTP 502); try again later"
+  },
+  {
+   "at": "2026-10-26T18:10:21+00:00",
+   "url": "https://maps.ohio.gov/arcgis/rest/services?f=json",
+   "result": "answered (449 bytes): {\"currentVersion\":11.5,\"folders\":[\"Accela\",\"connectohio\",\"Education\",\"gptasks\",\""
+  },
+  {
+   "at": "2026-10-26T18:10:22+00:00",
+   "url": "https://geo1.oit.ohio.gov/arcgis/rest/services?f=json",
+   "result": "RobotsUnavailable: https://geo1.oit.ohio.gov/robots.txt: robots unavailable (URLError); try again later"
+  },
+  {
+   "at": "2026-10-26T18:10:52+00:00",
+   "url": "https://geo.oit.ohio.gov/arcgis/rest/services?f=json",
+   "result": "RobotsUnavailable: https://geo.oit.ohio.gov/robots.txt: robots unavailable (URLError); try again later"
   }
  ]
 }

@@ -182,3 +182,27 @@ The building-value condition removed seven counties that passed before. Whether 
 - 1,040 requests; 486.3 MiB fetched, 37.3 MiB stored; year built gated.
 - No refusal, acceptance step or terms change.
 - D-042 by county: 76 of 76 pass (0.762 to 1.192).
+
+## 11. D-313: ten states excluding DC, MA and OH retries, further states (amendment 4)
+
+**Paul (2026-10-26), verbatim:** "On E-187: since passes must also hold without DC, confirm that a full pass needs 10 states excluding DC; keep retrying Massachusetts and Ohio periodically and report any further open statewide parcel layers."
+
+**Confirmed (amendment 4, `validation/accuracy/e187_amendment_4.json`).**
+- The scoring without DC is a scoring in its own right, so protocol 2.3's adequacy minimums apply to it unchanged: 10 states for the time-series component and 10 clusters for pooled calibration.
+- A full PASS therefore needs 10 states excluding DC (11 counting DC).
+- Amendment 3 implied this without saying it in words. Amendment 4 says it, and was pushed at 2026-10-26T17:29:57Z (commit 9492f6d1; SHA-256 1b72a1e3f261ae3868344478b0ea66cd64f9d335c8c7019314c35dce551193c2).
+- **Current count:** 8 states excluding DC (PA, WI, NJ, NC, MD, NY, MN, NE), 9 with DC. pass_possible is false either way; E-187 stays report-only.
+
+**MA and OH retries** (`validation/accuracy/partC_ma_oh_retries.json`, one row per attempt):
+- **MA:** robots.txt answered HTTP 502 every time (this run: 17:25Z, 17:50Z and 18:10Z).
+- **OH:** maps.ohio.gov answered again from 17:25Z, but its statewide parcel service answers "Token Required" (a login, not accepted). There is no other parcel service in its folders, and geo1 and geo.oit.ohio.gov still do not answer.
+
+**Further states** (same bar, same guard):
+- **New Hampshire:** the parcel mosaic is reachable and carries a state land-use code and polygon area. Its licence says the data are "for estimation/planning purposes only", a purpose statement of the kind the audit plan sends for a ruling. It is not clearly open, so it stays out (D-310), and it is listed for Paul.
+- **Maine:** the cadastral folder needs a token.
+- **Oregon:** the tax-lot service offers maps only, with no queries.
+- **Nevada:** restricted ("cannot be shared outside the department") and has no use field.
+- **Idaho:** the service answers HTTP 404.
+- **Alaska and California:** found only on ArcGIS Online.
+- **Kansas, Kentucky, Michigan, South Carolina, Georgia, Arizona, Oklahoma, Mississippi, Louisiana, Alabama, North Dakota, South Dakota, Wyoming and New Mexico:** no open statewide parcel service on a state host. Arizona's statewide layer is a commercial vendor's cache and Mississippi's copy is a private firm's; both are out.
+- **No new state qualifies.** Montana (sealed from 2024), Spokane and the excluded counties and tuning markets were not used.

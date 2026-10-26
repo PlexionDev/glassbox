@@ -469,6 +469,6 @@ states:
 - state: KY, MI, SC, GA, AZ, OK, MS, LA, AL, ND, SD, WY, NM
   state_fips: "21,26,45,13,04,40,28,22,01,38,46,56,35"
   layer: {name: "none found"}
-  reachable: "no open statewide parcel service found on a state host (ArcGIS Online search, 2026-10-26); AZ's statewide layer is a commercial vendor cache and MS's copy is an engineering firm's, both out (no commercial aggregators); WY only county services"
+  reachable: "no open statewide parcel service found on a state host (ArcGIS Online search, 2026-10-26); AZ's statewide layer is a commercial vendor cache and MS's copy is a private firm's, both out (no commercial aggregators); WY only county services"
   terms_class: not read
   counts: false
