@@ -1,0 +1,3635 @@
+{
+ "label": "diagnostic, not applied",
+ "what": "terms class of every row of the D-042 lot-count truth set (validation/eligible_lots_truth.json), the freeze-3 role of each row that does not clear, and the eligible-lot validation (pipeline/eligible_lots.validate, tuning split, no --final) without (a) the restricted rows and (b) the restricted, needs-ruling and unchecked rows",
+ "script": "validation/accuracy/truth_terms_review.py",
+ "inputs": [
+  "validation/eligible_lots_truth.json",
+  "validation/eligible_lots_validation.json",
+  "validation/final_accuracy.json (n of the scored locked lot-count and lot-room units only)",
+  "data-catalog/catalog.json",
+  "pipeline/access_extra.yaml",
+  "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+  "data/processed/acs5_housing.parquet",
+  "data/processed/county_land_area.parquet"
+ ],
+ "classes": {
+  "clear": "open licence or disclaimer-only",
+  "restricted": "terms bar our use (internal use, illustration only, written permission, sold under a signed agreement)",
+  "needs ruling": "terms that need Paul's ruling (click-through or login, reference use only, unpublished licence, unread disclaimer, indemnity on pass-on)",
+  "unchecked": "the terms of the service the row was counted from have not been read"
+ },
+ "before_reproduces_committed": true,
+ "rows_total": 436,
+ "counts": {
+  "pennsylvania": {
+   "clear": 19,
+   "restricted": 5,
+   "needs ruling": 5,
+   "unchecked": 6
+  },
+  "other_states": {
+   "clear": 401,
+   "restricted": 0,
+   "needs ruling": 0,
+   "unchecked": 0
+  },
+  "all": {
+   "clear": 420,
+   "restricted": 5,
+   "needs ruling": 5,
+   "unchecked": 6
+  }
+ },
+ "rows_other_states": 401,
+ "rows_pennsylvania": 35,
+ "differences_from_the_request": [
+  "Mercer (42085) is restricted, not unchecked: the Part C entry for the service the row was counted from (Land_Records_Publishing) is restricted",
+  "Cumberland (42041) is clear, not unchecked: the Part C entry for the service the row was counted from (Parcels_Basemap/42) is disclaimer-only",
+  "Carbon (42025) is unchecked: the Part C entry for its county server is unknown; the row holds no counts",
+  "Lancaster (42071) and Washington (42125) rows were counted from county layers the audit did not read; their classes come from the audit's PASDA entries for the same county parcels, as the request gave"
+ ],
+ "scored_locked_units_check": {
+  "lot_count": 49,
+  "lot_room": 43,
+  "source": "validation/final_accuracy.json eligible_lots.all.n and lot_room.all.n"
+ },
+ "removal_sets": {
+  "a_restricted": [
+   "42021",
+   "42055",
+   "42071",
+   "42085",
+   "42133"
+  ],
+  "b_restricted_needs_ruling_unchecked": [
+   "42003",
+   "42013",
+   "42021",
+   "42025",
+   "42027",
+   "42039",
+   "42043",
+   "42049",
+   "42055",
+   "42071",
+   "42085",
+   "42087",
+   "42109",
+   "42119",
+   "42125",
+   "42133"
+  ]
+ },
+ "before": {
+  "lot_count_tuning_counties": 193,
+  "lot_count_tuning_by_class": {
+   "rural": 112,
+   "suburban": 73,
+   "urban": 8
+  },
+  "lot_count_states": 9,
+  "chosen_model": "density_class",
+  "hide_one_county_typical_abs": {
+   "all": 0.0491,
+   "rural": 0.0652,
+   "suburban": 0.0324,
+   "urban": 0.1112
+  },
+  "hide_one_county_p10_all": -0.1184,
+  "hide_one_county_p90_all": 0.1283,
+  "hide_one_state_typical_abs": {
+   "all": 0.0584,
+   "rural": 0.0884,
+   "suburban": 0.0343,
+   "urban": 0.1112
+  },
+  "eligible_k_rural": 0.9034,
+  "eligible_k_suburban": 0.9594,
+  "eligible_k_urban": 0.9007,
+  "between_state_variance": 0.006472,
+  "within_state_pool_by_class": {
+   "rural": 112,
+   "suburban": 73,
+   "urban": 8
+  },
+  "smallest_hide_one_state_pool_by_class": {
+   "rural": 57,
+   "suburban": 59,
+   "urban": 6
+  },
+  "lot_room_n_with_acreage": 242,
+  "lot_room_tuning_by_class": {
+   "rural": 113,
+   "suburban": 77,
+   "urban": 9
+  },
+  "lot_room_smallest_hide_one_state_pool_by_class": {
+   "rural": 59,
+   "suburban": 63,
+   "urban": 7
+  },
+  "lot_room_chosen_model": "log_density_pre1940",
+  "lot_room_coefficients": [
+   5.18037,
+   -0.35585,
+   -3.42256
+  ],
+  "lot_room_hide_one_county_typical_abs_all": 0.0227,
+  "single_unit_n_train": 37,
+  "single_unit_ratio": 0.8738,
+  "single_unit_hide_one_county_typical_abs_all": 0.0543
+ },
+ "after": {
+  "a_restricted": {
+   "lot_count_tuning_counties": 192,
+   "lot_count_tuning_by_class": {
+    "rural": 112,
+    "suburban": 72,
+    "urban": 8
+   },
+   "lot_count_states": 9,
+   "chosen_model": "density_class",
+   "hide_one_county_typical_abs": {
+    "all": 0.0491,
+    "rural": 0.0652,
+    "suburban": 0.0314,
+    "urban": 0.1112
+   },
+   "hide_one_county_p10_all": -0.1185,
+   "hide_one_county_p90_all": 0.1283,
+   "hide_one_state_typical_abs": {
+    "all": 0.0586,
+    "rural": 0.0884,
+    "suburban": 0.0349,
+    "urban": 0.1112
+   },
+   "eligible_k_rural": 0.9034,
+   "eligible_k_suburban": 0.9603,
+   "eligible_k_urban": 0.9007,
+   "between_state_variance": 0.006506,
+   "within_state_pool_by_class": {
+    "rural": 112,
+    "suburban": 72,
+    "urban": 8
+   },
+   "smallest_hide_one_state_pool_by_class": {
+    "rural": 57,
+    "suburban": 58,
+    "urban": 6
+   },
+   "lot_room_n_with_acreage": 241,
+   "lot_room_tuning_by_class": {
+    "rural": 113,
+    "suburban": 77,
+    "urban": 9
+   },
+   "lot_room_smallest_hide_one_state_pool_by_class": {
+    "rural": 59,
+    "suburban": 63,
+    "urban": 7
+   },
+   "lot_room_chosen_model": "log_density_pre1940",
+   "lot_room_coefficients": [
+    5.18037,
+    -0.35585,
+    -3.42256
+   ],
+   "lot_room_hide_one_county_typical_abs_all": 0.0227,
+   "single_unit_n_train": 36,
+   "single_unit_ratio": 0.8742,
+   "single_unit_hide_one_county_typical_abs_all": 0.0624
+  },
+  "b_restricted_needs_ruling_unchecked": {
+   "lot_count_tuning_counties": 190,
+   "lot_count_tuning_by_class": {
+    "rural": 112,
+    "suburban": 71,
+    "urban": 7
+   },
+   "lot_count_states": 9,
+   "chosen_model": "density_class",
+   "hide_one_county_typical_abs": {
+    "all": 0.0495,
+    "rural": 0.0652,
+    "suburban": 0.0303,
+    "urban": 0.1094
+   },
+   "hide_one_county_p10_all": -0.1183,
+   "hide_one_county_p90_all": 0.1275,
+   "hide_one_state_typical_abs": {
+    "all": 0.0584,
+    "rural": 0.0884,
+    "suburban": 0.033,
+    "urban": 0.1033
+   },
+   "eligible_k_rural": 0.9034,
+   "eligible_k_suburban": 0.9619,
+   "eligible_k_urban": 0.8906,
+   "between_state_variance": 0.006571,
+   "within_state_pool_by_class": {
+    "rural": 112,
+    "suburban": 71,
+    "urban": 7
+   },
+   "smallest_hide_one_state_pool_by_class": {
+    "rural": 57,
+    "suburban": 57,
+    "urban": 5
+   },
+   "lot_room_n_with_acreage": 239,
+   "lot_room_tuning_by_class": {
+    "rural": 113,
+    "suburban": 76,
+    "urban": 8
+   },
+   "lot_room_smallest_hide_one_state_pool_by_class": {
+    "rural": 59,
+    "suburban": 62,
+    "urban": 6
+   },
+   "lot_room_chosen_model": "log_density_pre1940",
+   "lot_room_coefficients": [
+    5.12958,
+    -0.34614,
+    -3.33914
+   ],
+   "lot_room_hide_one_county_typical_abs_all": 0.0219,
+   "single_unit_n_train": 32,
+   "single_unit_ratio": 0.8598,
+   "single_unit_hide_one_county_typical_abs_all": 0.0564
+  }
+ },
+ "set_a_matches_york_diagnostic": true,
+ "minimum_class_pool": {
+  "value": 5,
+  "used_by": "pipeline/eligible_lots.pooled_holdout_ranges, pipeline/e119_lots.MIN_POOL and pipeline/humming.loo_rows, where a held-out unit is scored only when its density class pool has at least 5 errors"
+ },
+ "at_risk": {
+  "before": [],
+  "a_restricted": [],
+  "b_restricted_needs_ruling_unchecked": [
+   "urban lot-count pool with one state held out 5, at the minimum of 5"
+  ]
+ },
+ "non_clear_rows": [
+  {
+   "geoid": "42003",
+   "county": "Allegheny",
+   "state": "PA",
+   "source_id": "PA-assessment-allegheny",
+   "truth_file_terms": "open or disclaimer-only",
+   "terms_class": "needs ruling",
+   "source_used": "WPRDC property-assessments datastore",
+   "basis": "access_extra.yaml PA-assessment-allegheny: needs ruling, click-through ('You must agree to the terms below to access the site.'); D-297, Paul's ruling pending",
+   "evidence": "validation/eligible_lots_truth.json or pipeline/access_extra.yaml",
+   "freeze3": {
+    "own_eligible_lots_from_truth": true,
+    "own_lot_room_from_truth": true,
+    "density_class": "urban",
+    "special_case_group": null,
+    "lot_count_fit": true,
+    "eligible_k": "eligible_k_urban",
+    "between_state_variance": true,
+    "lot_room_fit": true,
+    "lot_size_cap_bins": true,
+    "single_unit_check": false,
+    "locked_lot_count_scored_freeze3": false,
+    "locked_lot_room_scored_freeze3": false,
+    "locked_single_unit_unscored": false
+   }
+  },
+  {
+   "geoid": "42013",
+   "county": "Blair",
+   "state": "PA",
+   "source_id": "Blair Parcels_Basic_External (county; not in catalog)",
+   "truth_file_terms": "county server: terms not yet checked",
+   "terms_class": "unchecked",
+   "source_used": "Blair County GIS server (Parcels_Basic_External)",
+   "basis": "Part C county-server entry: unknown (not reachable: TLS chain does not verify); truth file: terms not yet checked",
+   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+   "freeze3": {
+    "own_eligible_lots_from_truth": false,
+    "own_lot_room_from_truth": false,
+    "density_class": "suburban",
+    "special_case_group": null,
+    "lot_count_fit": false,
+    "eligible_k": null,
+    "between_state_variance": false,
+    "lot_room_fit": false,
+    "lot_size_cap_bins": false,
+    "single_unit_check": true,
+    "locked_lot_count_scored_freeze3": false,
+    "locked_lot_room_scored_freeze3": false,
+    "locked_single_unit_unscored": false
+   }
+  },
+  {
+   "geoid": "42021",
+   "county": "Cambria",
+   "state": "PA",
+   "source_id": "Cambria GIS_Layers/8 Surface Owners (county AGOL; not in catalog)",
+   "truth_file_terms": "restricted",
+   "terms_class": "restricted",
+   "source_used": "Cambria county AGOL (Surface Owners)",
+   "basis": "truth file: restricted (item says use of the service is restricted)",
+   "evidence": "validation/eligible_lots_truth.json or pipeline/access_extra.yaml",
+   "freeze3": {
+    "own_eligible_lots_from_truth": false,
+    "own_lot_room_from_truth": false,
+    "density_class": null,
+    "special_case_group": null,
+    "lot_count_fit": false,
+    "eligible_k": null,
+    "between_state_variance": false,
+    "lot_room_fit": false,
+    "lot_size_cap_bins": false,
+    "single_unit_check": false,
+    "locked_lot_count_scored_freeze3": false,
+    "locked_lot_room_scored_freeze3": false,
+    "locked_single_unit_unscored": false
+   }
+  },
+  {
+   "geoid": "42025",
+   "county": "Carbon",
+   "state": "PA",
+   "source_id": "PA-parcels-carbon",
+   "truth_file_terms": "open or disclaimer-only",
+   "terms_class": "unchecked",
+   "source_used": "Carbon County GIS server (Parcels_Universal)",
+   "basis": "Part C county-server entry: unknown (robots.txt disallows the project User-Agent; no licence text found); the catalog recorded a county disclaimer the audit could not confirm",
+   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+   "freeze3": {
+    "own_eligible_lots_from_truth": false,
+    "own_lot_room_from_truth": false,
+    "density_class": null,
+    "special_case_group": null,
+    "lot_count_fit": false,
+    "eligible_k": null,
+    "between_state_variance": false,
+    "lot_room_fit": false,
+    "lot_size_cap_bins": false,
+    "single_unit_check": false,
+    "locked_lot_count_scored_freeze3": false,
+    "locked_lot_room_scored_freeze3": false,
+    "locked_single_unit_unscored": false
+   }
+  },
+  {
+   "geoid": "42027",
+   "county": "Centre",
+   "state": "PA",
+   "source_id": "Centre OpenData/0 ParcelsPlus (county; not in catalog)",
+   "truth_file_terms": "county server: terms not yet checked",
+   "terms_class": "needs ruling",
+   "source_used": "Centre County OpenData MapServer (ParcelsPlus)",
+   "basis": "Part C county-server entry: needs ruling (an unpublished GIS Data License Agreement must be accepted)",
+   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+   "freeze3": {
+    "own_eligible_lots_from_truth": false,
+    "own_lot_room_from_truth": false,
+    "density_class": "rural",
+    "special_case_group": null,
+    "lot_count_fit": false,
+    "eligible_k": null,
+    "between_state_variance": false,
+    "lot_room_fit": false,
+    "lot_size_cap_bins": false,
+    "single_unit_check": true,
+    "locked_lot_count_scored_freeze3": false,
+    "locked_lot_room_scored_freeze3": false,
+    "locked_single_unit_unscored": false
+   }
+  },
+  {
+   "geoid": "42039",
+   "county": "Crawford",
+   "state": "PA",
+   "source_id": "Crawford CivQuest_Public/1 (county; not in catalog)",
+   "truth_file_terms": "county server: terms not yet checked",
+   "terms_class": "needs ruling",
+   "source_used": "Crawford County CivQuest_Public MapServer",
+   "basis": "Part C county-server entry: needs ruling (use binds the user to a disclaimer whose PDF returned HTTP 404)",
+   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+   "freeze3": {
+    "own_eligible_lots_from_truth": false,
+    "own_lot_room_from_truth": false,
+    "density_class": null,
+    "special_case_group": null,
+    "lot_count_fit": false,
+    "eligible_k": null,
+    "between_state_variance": false,
+    "lot_room_fit": false,
+    "lot_size_cap_bins": false,
+    "single_unit_check": false,
+    "locked_lot_count_scored_freeze3": false,
+    "locked_lot_room_scored_freeze3": false,
+    "locked_single_unit_unscored": false
+   }
+  },
+  {
+   "geoid": "42043",
+   "county": "Dauphin",
+   "state": "PA",
+   "source_id": "PA-parcels-dauphin",
+   "truth_file_terms": "open or disclaimer-only",
+   "terms_class": "needs ruling",
+   "source_used": "PASDA Dauphin parcels",
+   "basis": "Part C PASDA entry: needs ruling ('For reference use only.')",
+   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+   "freeze3": {
+    "own_eligible_lots_from_truth": false,
+    "own_lot_room_from_truth": false,
+    "density_class": "suburban",
+    "special_case_group": null,
+    "lot_count_fit": false,
+    "eligible_k": null,
+    "between_state_variance": false,
+    "lot_room_fit": false,
+    "lot_size_cap_bins": false,
+    "single_unit_check": true,
+    "locked_lot_count_scored_freeze3": false,
+    "locked_lot_room_scored_freeze3": false,
+    "locked_single_unit_unscored": false
+   }
+  },
+  {
+   "geoid": "42049",
+   "county": "Erie",
+   "state": "PA",
+   "source_id": "Erie TaxParcel049_Final_WFL1/1 (county; not in catalog)",
+   "truth_file_terms": "county server: terms not yet checked",
+   "terms_class": "unchecked",
+   "source_used": "Erie County GIS server (TaxParcel049_Final_WFL1)",
+   "basis": "Part C county-server entry: unknown (guard refused: robots.txt redirects within the host); truth file: terms not yet checked",
+   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+   "freeze3": {
+    "own_eligible_lots_from_truth": true,
+    "own_lot_room_from_truth": true,
+    "density_class": "suburban",
+    "special_case_group": null,
+    "lot_count_fit": true,
+    "eligible_k": "eligible_k_suburban",
+    "between_state_variance": true,
+    "lot_room_fit": true,
+    "lot_size_cap_bins": true,
+    "single_unit_check": false,
+    "locked_lot_count_scored_freeze3": false,
+    "locked_lot_room_scored_freeze3": false,
+    "locked_single_unit_unscored": false
+   }
+  },
+  {
+   "geoid": "42055",
+   "county": "Franklin",
+   "state": "PA",
+   "source_id": "FC_TaxRecords (county; not in catalog)",
+   "truth_file_terms": "restricted",
+   "terms_class": "restricted",
+   "source_used": "Franklin county FC_TaxRecords",
+   "basis": "truth file: restricted (use only by written permission of the county GIS Director)",
+   "evidence": "validation/eligible_lots_truth.json or pipeline/access_extra.yaml",
+   "freeze3": {
+    "own_eligible_lots_from_truth": false,
+    "own_lot_room_from_truth": false,
+    "density_class": null,
+    "special_case_group": null,
+    "lot_count_fit": false,
+    "eligible_k": null,
+    "between_state_variance": false,
+    "lot_room_fit": false,
+    "lot_size_cap_bins": false,
+    "single_unit_check": false,
+    "locked_lot_count_scored_freeze3": false,
+    "locked_lot_room_scored_freeze3": false,
+    "locked_single_unit_unscored": false
+   }
+  },
+  {
+   "geoid": "42071",
+   "county": "Lancaster",
+   "state": "PA",
+   "source_id": "PA-parcels-lancaster-hub",
+   "truth_file_terms": "open or disclaimer-only",
+   "terms_class": "restricted",
+   "source_used": "Lancaster county hub layer (Parcels_HUBnew)",
+   "basis": "Part C PASDA entry for Lancaster's parcels: restricted (no redistribution without permission; 'Intended for illustration and demonstration purposes only.'); the hub item the row was counted from shows a warranty disclaimer only and was not audited",
+   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+   "freeze3": {
+    "own_eligible_lots_from_truth": false,
+    "own_lot_room_from_truth": false,
+    "density_class": "suburban",
+    "special_case_group": null,
+    "lot_count_fit": false,
+    "eligible_k": null,
+    "between_state_variance": false,
+    "lot_room_fit": false,
+    "lot_size_cap_bins": false,
+    "single_unit_check": true,
+    "locked_lot_count_scored_freeze3": false,
+    "locked_lot_room_scored_freeze3": false,
+    "locked_single_unit_unscored": false
+   }
+  },
+  {
+   "geoid": "42085",
+   "county": "Mercer",
+   "state": "PA",
+   "source_id": "Mercer Land_Records_Publishing (county; not in catalog)",
+   "truth_file_terms": "county server: terms not yet checked",
+   "terms_class": "restricted",
+   "source_used": "Mercer County Land_Records_Publishing MapServer",
+   "basis": "Part C county-server entry for the same service: restricted (county GIS data request terms: sold, signed agreement, 'personal, or in the case of business, internal use of the licensed data'); truth file still says terms not yet checked",
+   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+   "freeze3": {
+    "own_eligible_lots_from_truth": false,
+    "own_lot_room_from_truth": false,
+    "density_class": "suburban",
+    "special_case_group": null,
+    "lot_count_fit": false,
+    "eligible_k": null,
+    "between_state_variance": false,
+    "lot_room_fit": false,
+    "lot_size_cap_bins": false,
+    "single_unit_check": true,
+    "locked_lot_count_scored_freeze3": false,
+    "locked_lot_room_scored_freeze3": false,
+    "locked_single_unit_unscored": false
+   }
+  },
+  {
+   "geoid": "42087",
+   "county": "Mifflin",
+   "state": "PA",
+   "source_id": "Mifflin hosted parcels_101326 (county; not in catalog)",
+   "truth_file_terms": "county server: terms not yet checked",
+   "terms_class": "unchecked",
+   "source_used": "Mifflin County hosted parcels (parcels_101326)",
+   "basis": "Part C county-server entry: unknown (service not found); truth file: terms not yet checked",
+   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+   "freeze3": {
+    "own_eligible_lots_from_truth": false,
+    "own_lot_room_from_truth": false,
+    "density_class": "rural",
+    "special_case_group": null,
+    "lot_count_fit": false,
+    "eligible_k": null,
+    "between_state_variance": false,
+    "lot_room_fit": false,
+    "lot_size_cap_bins": false,
+    "single_unit_check": false,
+    "locked_lot_count_scored_freeze3": false,
+    "locked_lot_room_scored_freeze3": false,
+    "locked_single_unit_unscored": true
+   }
+  },
+  {
+   "geoid": "42109",
+   "county": "Snyder",
+   "state": "PA",
+   "source_id": "Snyder_Land_Records (on Union County server; not in catalog)",
+   "truth_file_terms": "county server: terms not yet checked",
+   "terms_class": "unchecked",
+   "source_used": "Snyder land records (Union County GIS server)",
+   "basis": "Part C county-server entry: unknown; truth file: terms not yet checked",
+   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+   "freeze3": {
+    "own_eligible_lots_from_truth": false,
+    "own_lot_room_from_truth": false,
+    "density_class": "rural",
+    "special_case_group": null,
+    "lot_count_fit": false,
+    "eligible_k": null,
+    "between_state_variance": false,
+    "lot_room_fit": false,
+    "lot_size_cap_bins": false,
+    "single_unit_check": true,
+    "locked_lot_count_scored_freeze3": false,
+    "locked_lot_room_scored_freeze3": false,
+    "locked_single_unit_unscored": false
+   }
+  },
+  {
+   "geoid": "42119",
+   "county": "Union",
+   "state": "PA",
+   "source_id": "Union_Land_Records (county; not in catalog)",
+   "truth_file_terms": "county server: terms not yet checked",
+   "terms_class": "unchecked",
+   "source_used": "Union land records (Union County GIS server)",
+   "basis": "Part C county-server entry: unknown; truth file: terms not yet checked",
+   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+   "freeze3": {
+    "own_eligible_lots_from_truth": false,
+    "own_lot_room_from_truth": false,
+    "density_class": "rural",
+    "special_case_group": null,
+    "lot_count_fit": false,
+    "eligible_k": null,
+    "between_state_variance": false,
+    "lot_room_fit": false,
+    "lot_size_cap_bins": false,
+    "single_unit_check": true,
+    "locked_lot_count_scored_freeze3": false,
+    "locked_lot_room_scored_freeze3": false,
+    "locked_single_unit_unscored": false
+   }
+  },
+  {
+   "geoid": "42125",
+   "county": "Washington",
+   "state": "PA",
+   "source_id": "Parcels_Tyler_Viewer (county AGOL; not in catalog)",
+   "truth_file_terms": "county server: terms not yet checked",
+   "terms_class": "needs ruling",
+   "source_used": "Washington county AGOL (Parcels_Tyler_Viewer)",
+   "basis": "Part C PASDA entry for Washington's parcels: needs ruling (accept-by-use terms; the user indemnifies the county if it passes the data on); the county AGOL layer the row was counted from was not audited",
+   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+   "freeze3": {
+    "own_eligible_lots_from_truth": false,
+    "own_lot_room_from_truth": false,
+    "density_class": null,
+    "special_case_group": null,
+    "lot_count_fit": false,
+    "eligible_k": null,
+    "between_state_variance": false,
+    "lot_room_fit": false,
+    "lot_size_cap_bins": false,
+    "single_unit_check": false,
+    "locked_lot_count_scored_freeze3": false,
+    "locked_lot_room_scored_freeze3": false,
+    "locked_single_unit_unscored": false
+   }
+  },
+  {
+   "geoid": "42133",
+   "county": "York",
+   "state": "PA",
+   "source_id": "PA-parcels-york",
+   "truth_file_terms": "open or disclaimer-only",
+   "terms_class": "restricted",
+   "source_used": "PASDA York parcels 2022-09",
+   "basis": "access_extra.yaml PA-parcels-york: restricted ('Intended for illustration and demonstration purposes only'); D-297, D-299",
+   "evidence": "validation/eligible_lots_truth.json or pipeline/access_extra.yaml",
+   "freeze3": {
+    "own_eligible_lots_from_truth": true,
+    "own_lot_room_from_truth": true,
+    "density_class": "suburban",
+    "special_case_group": null,
+    "lot_count_fit": true,
+    "eligible_k": "eligible_k_suburban",
+    "between_state_variance": true,
+    "lot_room_fit": false,
+    "lot_size_cap_bins": false,
+    "single_unit_check": false,
+    "locked_lot_count_scored_freeze3": false,
+    "locked_lot_room_scored_freeze3": true,
+    "locked_single_unit_unscored": false
+   }
+  }
+ ],
+ "clear_rows": [
+  {
+   "geoid": "09110",
+   "county": "Capitol Planning Region",
+   "state": "CT",
+   "source_used": "CT-parcels-cama",
+   "basis": "catalog: CC0-1.0"
+  },
+  {
+   "geoid": "09120",
+   "county": "Greater Bridgeport Planning Region",
+   "state": "CT",
+   "source_used": "CT-parcels-cama",
+   "basis": "catalog: CC0-1.0"
+  },
+  {
+   "geoid": "09130",
+   "county": "Lower Connecticut River Valley Planning Region",
+   "state": "CT",
+   "source_used": "CT-parcels-cama",
+   "basis": "catalog: CC0-1.0"
+  },
+  {
+   "geoid": "09140",
+   "county": "Naugatuck Valley Planning Region",
+   "state": "CT",
+   "source_used": "CT-parcels-cama",
+   "basis": "catalog: CC0-1.0"
+  },
+  {
+   "geoid": "09150",
+   "county": "Northeastern Connecticut Planning Region",
+   "state": "CT",
+   "source_used": "CT-parcels-cama",
+   "basis": "catalog: CC0-1.0"
+  },
+  {
+   "geoid": "09160",
+   "county": "Northwest Hills Planning Region",
+   "state": "CT",
+   "source_used": "CT-parcels-cama",
+   "basis": "catalog: CC0-1.0"
+  },
+  {
+   "geoid": "09170",
+   "county": "South Central Connecticut Planning Region",
+   "state": "CT",
+   "source_used": "CT-parcels-cama",
+   "basis": "catalog: CC0-1.0"
+  },
+  {
+   "geoid": "09180",
+   "county": "Southeastern Connecticut Planning Region",
+   "state": "CT",
+   "source_used": "CT-parcels-cama",
+   "basis": "catalog: CC0-1.0"
+  },
+  {
+   "geoid": "09190",
+   "county": "Western Connecticut Planning Region",
+   "state": "CT",
+   "source_used": "CT-parcels-cama",
+   "basis": "catalog: CC0-1.0"
+  },
+  {
+   "geoid": "11001",
+   "county": "District of Columbia",
+   "state": "DC",
+   "source_used": "DC-parcels-ownerpoly",
+   "basis": "catalog: CC BY 4.0 (DC Open Data items)"
+  },
+  {
+   "geoid": "18001",
+   "county": "Adams",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18003",
+   "county": "Allen",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18005",
+   "county": "Bartholomew",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18007",
+   "county": "Benton",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18009",
+   "county": "Blackford",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18011",
+   "county": "Boone",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18013",
+   "county": "Brown",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18015",
+   "county": "Carroll",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18017",
+   "county": "Cass",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18019",
+   "county": "Clark",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18021",
+   "county": "Clay",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18023",
+   "county": "Clinton",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18025",
+   "county": "Crawford",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18027",
+   "county": "Daviess",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18029",
+   "county": "Dearborn",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18031",
+   "county": "Decatur",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18033",
+   "county": "DeKalb",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18035",
+   "county": "Delaware",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18037",
+   "county": "Dubois",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18039",
+   "county": "Elkhart",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18041",
+   "county": "Fayette",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18043",
+   "county": "Floyd",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18045",
+   "county": "Fountain",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18047",
+   "county": "Franklin",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18049",
+   "county": "Fulton",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18051",
+   "county": "Gibson",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18053",
+   "county": "Grant",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18055",
+   "county": "Greene",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18057",
+   "county": "Hamilton",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18059",
+   "county": "Hancock",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18061",
+   "county": "Harrison",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18063",
+   "county": "Hendricks",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18065",
+   "county": "Henry",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18067",
+   "county": "Howard",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18069",
+   "county": "Huntington",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18071",
+   "county": "Jackson",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18073",
+   "county": "Jasper",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18075",
+   "county": "Jay",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18077",
+   "county": "Jefferson",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18079",
+   "county": "Jennings",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18081",
+   "county": "Johnson",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18083",
+   "county": "Knox",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18085",
+   "county": "Kosciusko",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18087",
+   "county": "LaGrange",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18089",
+   "county": "Lake",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18091",
+   "county": "LaPorte",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18093",
+   "county": "Lawrence",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18095",
+   "county": "Madison",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18097",
+   "county": "Marion",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18099",
+   "county": "Marshall",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18101",
+   "county": "Martin",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18103",
+   "county": "Miami",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18105",
+   "county": "Monroe",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18107",
+   "county": "Montgomery",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18109",
+   "county": "Morgan",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18111",
+   "county": "Newton",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18113",
+   "county": "Noble",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18115",
+   "county": "Ohio",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18117",
+   "county": "Orange",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18119",
+   "county": "Owen",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18121",
+   "county": "Parke",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18123",
+   "county": "Perry",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18125",
+   "county": "Pike",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18127",
+   "county": "Porter",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18129",
+   "county": "Posey",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18131",
+   "county": "Pulaski",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18133",
+   "county": "Putnam",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18135",
+   "county": "Randolph",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18137",
+   "county": "Ripley",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18139",
+   "county": "Rush",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18141",
+   "county": "St. Joseph",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18143",
+   "county": "Scott",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18145",
+   "county": "Shelby",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18147",
+   "county": "Spencer",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18149",
+   "county": "Starke",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18151",
+   "county": "Steuben",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18153",
+   "county": "Sullivan",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18155",
+   "county": "Switzerland",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18157",
+   "county": "Tippecanoe",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18159",
+   "county": "Tipton",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18161",
+   "county": "Union",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18163",
+   "county": "Vanderburgh",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18165",
+   "county": "Vermillion",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18167",
+   "county": "Vigo",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18169",
+   "county": "Wabash",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18171",
+   "county": "Warren",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18173",
+   "county": "Warrick",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18175",
+   "county": "Washington",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18177",
+   "county": "Wayne",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18179",
+   "county": "Wells",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18181",
+   "county": "White",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "18183",
+   "county": "Whitley",
+   "state": "IN",
+   "source_used": "IN-parcels-statewide",
+   "basis": "catalog: Citation requested not required; as-is liability disclaimer (item licenseInfo); GeoService links open, no account"
+  },
+  {
+   "geoid": "24001",
+   "county": "Allegany",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24003",
+   "county": "Anne Arundel",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24005",
+   "county": "Baltimore County",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24009",
+   "county": "Calvert",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24011",
+   "county": "Caroline",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24013",
+   "county": "Carroll",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24015",
+   "county": "Cecil",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24017",
+   "county": "Charles",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24019",
+   "county": "Dorchester",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24021",
+   "county": "Frederick",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24023",
+   "county": "Garrett",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24025",
+   "county": "Harford",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24027",
+   "county": "Howard",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24029",
+   "county": "Kent",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24031",
+   "county": "Montgomery",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24033",
+   "county": "Prince George's",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24035",
+   "county": "Queen Anne's",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24037",
+   "county": "St. Mary's",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24039",
+   "county": "Somerset",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24041",
+   "county": "Talbot",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24043",
+   "county": "Washington",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24045",
+   "county": "Wicomico",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24047",
+   "county": "Worcester",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "24510",
+   "county": "Baltimore city",
+   "state": "MD",
+   "source_used": "MD-parcels-imap-boundaries",
+   "basis": "catalog: MD iMAP as-is disclaimer"
+  },
+  {
+   "geoid": "25001",
+   "county": "Barnstable",
+   "state": "MA",
+   "source_used": "MA-parcels-massgis-l3",
+   "basis": "catalog: disclaimer only (not authoritative boundaries)"
+  },
+  {
+   "geoid": "25003",
+   "county": "Berkshire",
+   "state": "MA",
+   "source_used": "MA-parcels-massgis-l3",
+   "basis": "catalog: disclaimer only (not authoritative boundaries)"
+  },
+  {
+   "geoid": "25005",
+   "county": "Bristol",
+   "state": "MA",
+   "source_used": "MA-parcels-massgis-l3",
+   "basis": "catalog: disclaimer only (not authoritative boundaries)"
+  },
+  {
+   "geoid": "25007",
+   "county": "Dukes",
+   "state": "MA",
+   "source_used": "MA-parcels-massgis-l3",
+   "basis": "catalog: disclaimer only (not authoritative boundaries)"
+  },
+  {
+   "geoid": "25009",
+   "county": "Essex",
+   "state": "MA",
+   "source_used": "MA-parcels-massgis-l3",
+   "basis": "catalog: disclaimer only (not authoritative boundaries)"
+  },
+  {
+   "geoid": "25011",
+   "county": "Franklin",
+   "state": "MA",
+   "source_used": "MA-parcels-massgis-l3",
+   "basis": "catalog: disclaimer only (not authoritative boundaries)"
+  },
+  {
+   "geoid": "25013",
+   "county": "Hampden",
+   "state": "MA",
+   "source_used": "MA-parcels-massgis-l3",
+   "basis": "catalog: disclaimer only (not authoritative boundaries)"
+  },
+  {
+   "geoid": "25015",
+   "county": "Hampshire",
+   "state": "MA",
+   "source_used": "MA-parcels-massgis-l3",
+   "basis": "catalog: disclaimer only (not authoritative boundaries)"
+  },
+  {
+   "geoid": "25017",
+   "county": "Middlesex",
+   "state": "MA",
+   "source_used": "MA-parcels-massgis-l3",
+   "basis": "catalog: disclaimer only (not authoritative boundaries)"
+  },
+  {
+   "geoid": "25019",
+   "county": "Nantucket",
+   "state": "MA",
+   "source_used": "MA-parcels-massgis-l3",
+   "basis": "catalog: disclaimer only (not authoritative boundaries)"
+  },
+  {
+   "geoid": "25021",
+   "county": "Norfolk",
+   "state": "MA",
+   "source_used": "MA-parcels-massgis-l3",
+   "basis": "catalog: disclaimer only (not authoritative boundaries)"
+  },
+  {
+   "geoid": "25023",
+   "county": "Plymouth",
+   "state": "MA",
+   "source_used": "MA-parcels-massgis-l3",
+   "basis": "catalog: disclaimer only (not authoritative boundaries)"
+  },
+  {
+   "geoid": "25025",
+   "county": "Suffolk",
+   "state": "MA",
+   "source_used": "MA-parcels-massgis-l3",
+   "basis": "catalog: disclaimer only (not authoritative boundaries)"
+  },
+  {
+   "geoid": "25027",
+   "county": "Worcester",
+   "state": "MA",
+   "source_used": "MA-parcels-massgis-l3",
+   "basis": "catalog: disclaimer only (not authoritative boundaries)"
+  },
+  {
+   "geoid": "34001",
+   "county": "Atlantic",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34003",
+   "county": "Bergen",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34005",
+   "county": "Burlington",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34007",
+   "county": "Camden",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34009",
+   "county": "Cape May",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34011",
+   "county": "Cumberland",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34013",
+   "county": "Essex",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34015",
+   "county": "Gloucester",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34017",
+   "county": "Hudson",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34019",
+   "county": "Hunterdon",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34021",
+   "county": "Mercer",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34023",
+   "county": "Middlesex",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34025",
+   "county": "Monmouth",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34027",
+   "county": "Morris",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34029",
+   "county": "Ocean",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34031",
+   "county": "Passaic",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34033",
+   "county": "Salem",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34035",
+   "county": "Somerset",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34037",
+   "county": "Sussex",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34039",
+   "county": "Union",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "34041",
+   "county": "Warren",
+   "state": "NJ",
+   "source_used": "NJ-parcels-modiv-composite",
+   "basis": "catalog: disclaimer + acknowledgement requested; NJ legal statement"
+  },
+  {
+   "geoid": "36001",
+   "county": "Albany",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36005",
+   "county": "Bronx",
+   "state": "NY",
+   "source_used": "NY-parcels-nyc-pluto",
+   "basis": "catalog: NYC Open Data Terms of Use (no license field on view)"
+  },
+  {
+   "geoid": "36007",
+   "county": "Broome",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36011",
+   "county": "Cayuga",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36013",
+   "county": "Chautauqua",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36023",
+   "county": "Cortland",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36029",
+   "county": "Erie",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36037",
+   "county": "Genesee",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36039",
+   "county": "Greene",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36041",
+   "county": "Hamilton",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36047",
+   "county": "Kings (Brooklyn)",
+   "state": "NY",
+   "source_used": "NY-parcels-nyc-pluto",
+   "basis": "catalog: NYC Open Data Terms of Use (no license field on view)"
+  },
+  {
+   "geoid": "36049",
+   "county": "Lewis",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36051",
+   "county": "Livingston",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36057",
+   "county": "Montgomery",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36061",
+   "county": "New York (Manhattan)",
+   "state": "NY",
+   "source_used": "NY-parcels-nyc-pluto",
+   "basis": "catalog: NYC Open Data Terms of Use (no license field on view)"
+  },
+  {
+   "geoid": "36065",
+   "county": "Oneida",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36067",
+   "county": "Onondaga",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36069",
+   "county": "Ontario",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36071",
+   "county": "Orange",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36075",
+   "county": "Oswego",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36077",
+   "county": "Otsego",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36079",
+   "county": "Putnam",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36081",
+   "county": "Queens",
+   "state": "NY",
+   "source_used": "NY-parcels-nyc-pluto",
+   "basis": "catalog: NYC Open Data Terms of Use (no license field on view)"
+  },
+  {
+   "geoid": "36083",
+   "county": "Rensselaer",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36085",
+   "county": "Richmond (Staten Island)",
+   "state": "NY",
+   "source_used": "NY-parcels-nyc-pluto",
+   "basis": "catalog: NYC Open Data Terms of Use (no license field on view)"
+  },
+  {
+   "geoid": "36087",
+   "county": "Rockland",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36089",
+   "county": "St. Lawrence",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36097",
+   "county": "Schuyler",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36101",
+   "county": "Steuben",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36103",
+   "county": "Suffolk",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36105",
+   "county": "Sullivan",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36107",
+   "county": "Tioga",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36109",
+   "county": "Tompkins",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36111",
+   "county": "Ulster",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36113",
+   "county": "Warren",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36117",
+   "county": "Wayne",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36119",
+   "county": "Westchester",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "36121",
+   "county": "Wyoming",
+   "state": "NY",
+   "source_used": "NY-parcels-nys-public",
+   "basis": "catalog: public for listed counties; others must be obtained from counties"
+  },
+  {
+   "geoid": "39001",
+   "county": "Adams",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39003",
+   "county": "Allen",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39005",
+   "county": "Ashland",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39007",
+   "county": "Ashtabula",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39009",
+   "county": "Athens",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39011",
+   "county": "Auglaize",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39013",
+   "county": "Belmont",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39017",
+   "county": "Butler",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39019",
+   "county": "Carroll",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39021",
+   "county": "Champaign",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39025",
+   "county": "Clermont",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39027",
+   "county": "Clinton",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39029",
+   "county": "Columbiana",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39033",
+   "county": "Crawford",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39035",
+   "county": "Cuyahoga",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39037",
+   "county": "Darke",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39039",
+   "county": "Defiance",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39041",
+   "county": "Delaware",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39043",
+   "county": "Erie",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39047",
+   "county": "Fayette",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39049",
+   "county": "Franklin",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39051",
+   "county": "Fulton",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39053",
+   "county": "Gallia",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39055",
+   "county": "Geauga",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39057",
+   "county": "Greene",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39059",
+   "county": "Guernsey",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39061",
+   "county": "Hamilton",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39063",
+   "county": "Hancock",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39067",
+   "county": "Harrison",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39069",
+   "county": "Henry",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39071",
+   "county": "Highland",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39075",
+   "county": "Holmes",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39077",
+   "county": "Huron",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39081",
+   "county": "Jefferson",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39083",
+   "county": "Knox",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39085",
+   "county": "Lake",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39087",
+   "county": "Lawrence",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39089",
+   "county": "Licking",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39091",
+   "county": "Logan",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39093",
+   "county": "Lorain",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39097",
+   "county": "Madison",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39099",
+   "county": "Mahoning",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39101",
+   "county": "Marion",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39103",
+   "county": "Medina",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39107",
+   "county": "Mercer",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39109",
+   "county": "Miami",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39111",
+   "county": "Monroe",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39115",
+   "county": "Morgan",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39117",
+   "county": "Morrow",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39121",
+   "county": "Noble",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39125",
+   "county": "Paulding",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39127",
+   "county": "Perry",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39129",
+   "county": "Pickaway",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39133",
+   "county": "Portage",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39137",
+   "county": "Putnam",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39139",
+   "county": "Richland",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39141",
+   "county": "Ross",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39143",
+   "county": "Sandusky",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39145",
+   "county": "Scioto",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39147",
+   "county": "Seneca",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39149",
+   "county": "Shelby",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39151",
+   "county": "Stark",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39155",
+   "county": "Trumbull",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39157",
+   "county": "Tuscarawas",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39159",
+   "county": "Union",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39161",
+   "county": "Van Wert",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39167",
+   "county": "Washington",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39169",
+   "county": "Wayne",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39171",
+   "county": "Williams",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39173",
+   "county": "Wood",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "39175",
+   "county": "Wyandot",
+   "state": "OH",
+   "source_used": "OH-parcels-statewide",
+   "basis": "catalog: Disclaimer-only 'as is' public-use statement (item licenseInfo); no use restrictions found"
+  },
+  {
+   "geoid": "42001",
+   "county": "Adams",
+   "state": "PA",
+   "source_used": "PASDA Adams parcels",
+   "basis": "Part C PASDA entry: open (Access_Constraints: None; Use_Constraints: None)"
+  },
+  {
+   "geoid": "42009",
+   "county": "Bedford",
+   "state": "PA",
+   "source_used": "PASDA Bedford parcels",
+   "basis": "Part C PASDA entry: disclaimer-only"
+  },
+  {
+   "geoid": "42015",
+   "county": "Bradford",
+   "state": "PA",
+   "source_used": "PASDA Bradford parcels",
+   "basis": "Part C PASDA entry: open"
+  },
+  {
+   "geoid": "42017",
+   "county": "Bucks",
+   "state": "PA",
+   "source_used": "PASDA Bucks parcels",
+   "basis": "Part C PASDA entry: open"
+  },
+  {
+   "geoid": "42019",
+   "county": "Butler",
+   "state": "PA",
+   "source_used": "PASDA Butler parcels",
+   "basis": "Part C PASDA entry: disclaimer-only"
+  },
+  {
+   "geoid": "42037",
+   "county": "Columbia",
+   "state": "PA",
+   "source_used": "PASDA Columbia parcels",
+   "basis": "Part C PASDA entry: open"
+  },
+  {
+   "geoid": "42041",
+   "county": "Cumberland",
+   "state": "PA",
+   "source_used": "Cumberland County Property Assessment MapServer (Parcels_Basemap/42)",
+   "basis": "Part C county-server entry for the same service: disclaimer-only ('ASSUMES NO LIABILITY ARISING FROM USE OF THESE MAPS OR DATA'); truth file still says terms not yet checked"
+  },
+  {
+   "geoid": "42051",
+   "county": "Fayette",
+   "state": "PA",
+   "source_used": "PASDA Fayette parcels",
+   "basis": "Part C PASDA entry: open"
+  },
+  {
+   "geoid": "42053",
+   "county": "Forest",
+   "state": "PA",
+   "source_used": "PASDA Forest parcels",
+   "basis": "Part C PASDA entry: open"
+  },
+  {
+   "geoid": "42057",
+   "county": "Fulton",
+   "state": "PA",
+   "source_used": "PASDA Fulton parcels",
+   "basis": "Part C PASDA entry: open"
+  },
+  {
+   "geoid": "42063",
+   "county": "Indiana",
+   "state": "PA",
+   "source_used": "PASDA Indiana parcels",
+   "basis": "Part C PASDA entry: open"
+  },
+  {
+   "geoid": "42081",
+   "county": "Lycoming",
+   "state": "PA",
+   "source_used": "PASDA Lycoming parcels",
+   "basis": "Part C PASDA entry: open"
+  },
+  {
+   "geoid": "42089",
+   "county": "Monroe",
+   "state": "PA",
+   "source_used": "PASDA Monroe parcels",
+   "basis": "Part C PASDA entry: open"
+  },
+  {
+   "geoid": "42091",
+   "county": "Montgomery",
+   "state": "PA",
+   "source_used": "PASDA Montgomery parcels",
+   "basis": "access_extra.yaml PA-parcels-montgomery: open"
+  },
+  {
+   "geoid": "42093",
+   "county": "Montour",
+   "state": "PA",
+   "source_used": "PASDA Montour parcels",
+   "basis": "Part C PASDA entry: open"
+  },
+  {
+   "geoid": "42099",
+   "county": "Perry",
+   "state": "PA",
+   "source_used": "PASDA Perry parcels",
+   "basis": "Part C PASDA entry: open"
+  },
+  {
+   "geoid": "42101",
+   "county": "Philadelphia",
+   "state": "PA",
+   "source_used": "OpenDataPhilly OPA properties (City of Philadelphia)",
+   "basis": "Part C OpenDataPhilly entry: open (City of Philadelphia License; acceptance by browsing, no click-through step)"
+  },
+  {
+   "geoid": "42121",
+   "county": "Venango",
+   "state": "PA",
+   "source_used": "PASDA Venango parcels",
+   "basis": "Part C PASDA entry: open"
+  },
+  {
+   "geoid": "42123",
+   "county": "Warren",
+   "state": "PA",
+   "source_used": "PASDA Warren parcels",
+   "basis": "Part C PASDA entry: open"
+  },
+  {
+   "geoid": "49011",
+   "county": "Davis",
+   "state": "UT",
+   "source_used": "UT-housing_inventory-hui",
+   "basis": "catalog: UGRC as-is disclaimer"
+  },
+  {
+   "geoid": "49035",
+   "county": "Salt Lake",
+   "state": "UT",
+   "source_used": "UT-housing_inventory-hui",
+   "basis": "catalog: UGRC as-is disclaimer"
+  },
+  {
+   "geoid": "49045",
+   "county": "Tooele",
+   "state": "UT",
+   "source_used": "UT-housing_inventory-hui",
+   "basis": "catalog: UGRC as-is disclaimer"
+  },
+  {
+   "geoid": "49049",
+   "county": "Utah",
+   "state": "UT",
+   "source_used": "UT-housing_inventory-hui",
+   "basis": "catalog: UGRC as-is disclaimer"
+  },
+  {
+   "geoid": "49053",
+   "county": "Washington",
+   "state": "UT",
+   "source_used": "UT-housing_inventory-hui",
+   "basis": "catalog: UGRC as-is disclaimer"
+  },
+  {
+   "geoid": "49057",
+   "county": "Weber",
+   "state": "UT",
+   "source_used": "UT-housing_inventory-hui",
+   "basis": "catalog: UGRC as-is disclaimer"
+  },
+  {
+   "geoid": "50001",
+   "county": "Addison",
+   "state": "VT",
+   "source_used": "VT-parcels-vcgi",
+   "basis": "catalog: VCGI disclaimer (planning only)"
+  },
+  {
+   "geoid": "50003",
+   "county": "Bennington",
+   "state": "VT",
+   "source_used": "VT-parcels-vcgi",
+   "basis": "catalog: VCGI disclaimer (planning only)"
+  },
+  {
+   "geoid": "50005",
+   "county": "Caledonia",
+   "state": "VT",
+   "source_used": "VT-parcels-vcgi",
+   "basis": "catalog: VCGI disclaimer (planning only)"
+  },
+  {
+   "geoid": "50007",
+   "county": "Chittenden",
+   "state": "VT",
+   "source_used": "VT-parcels-vcgi",
+   "basis": "catalog: VCGI disclaimer (planning only)"
+  },
+  {
+   "geoid": "50009",
+   "county": "Essex",
+   "state": "VT",
+   "source_used": "VT-parcels-vcgi",
+   "basis": "catalog: VCGI disclaimer (planning only)"
+  },
+  {
+   "geoid": "50011",
+   "county": "Franklin",
+   "state": "VT",
+   "source_used": "VT-parcels-vcgi",
+   "basis": "catalog: VCGI disclaimer (planning only)"
+  },
+  {
+   "geoid": "50013",
+   "county": "Grand Isle",
+   "state": "VT",
+   "source_used": "VT-parcels-vcgi",
+   "basis": "catalog: VCGI disclaimer (planning only)"
+  },
+  {
+   "geoid": "50015",
+   "county": "Lamoille",
+   "state": "VT",
+   "source_used": "VT-parcels-vcgi",
+   "basis": "catalog: VCGI disclaimer (planning only)"
+  },
+  {
+   "geoid": "50017",
+   "county": "Orange",
+   "state": "VT",
+   "source_used": "VT-parcels-vcgi",
+   "basis": "catalog: VCGI disclaimer (planning only)"
+  },
+  {
+   "geoid": "50019",
+   "county": "Orleans",
+   "state": "VT",
+   "source_used": "VT-parcels-vcgi",
+   "basis": "catalog: VCGI disclaimer (planning only)"
+  },
+  {
+   "geoid": "50021",
+   "county": "Rutland",
+   "state": "VT",
+   "source_used": "VT-parcels-vcgi",
+   "basis": "catalog: VCGI disclaimer (planning only)"
+  },
+  {
+   "geoid": "50023",
+   "county": "Washington",
+   "state": "VT",
+   "source_used": "VT-parcels-vcgi",
+   "basis": "catalog: VCGI disclaimer (planning only)"
+  },
+  {
+   "geoid": "50025",
+   "county": "Windham",
+   "state": "VT",
+   "source_used": "VT-parcels-vcgi",
+   "basis": "catalog: VCGI disclaimer (planning only)"
+  },
+  {
+   "geoid": "50027",
+   "county": "Windsor",
+   "state": "VT",
+   "source_used": "VT-parcels-vcgi",
+   "basis": "catalog: VCGI disclaimer (planning only)"
+  },
+  {
+   "geoid": "53001",
+   "county": "Adams",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53003",
+   "county": "Asotin",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53005",
+   "county": "Benton",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53007",
+   "county": "Chelan",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53009",
+   "county": "Clallam",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53011",
+   "county": "Clark",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53013",
+   "county": "Columbia",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53015",
+   "county": "Cowlitz",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53017",
+   "county": "Douglas",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53019",
+   "county": "Ferry",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53021",
+   "county": "Franklin",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53023",
+   "county": "Garfield",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53025",
+   "county": "Grant",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53027",
+   "county": "Grays Harbor",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53029",
+   "county": "Island",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53031",
+   "county": "Jefferson",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53033",
+   "county": "King",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53035",
+   "county": "Kitsap",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53037",
+   "county": "Kittitas",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53039",
+   "county": "Klickitat",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53041",
+   "county": "Lewis",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53043",
+   "county": "Lincoln",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53045",
+   "county": "Mason",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53047",
+   "county": "Okanogan",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53049",
+   "county": "Pacific",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53051",
+   "county": "Pend Oreille",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53053",
+   "county": "Pierce",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53055",
+   "county": "San Juan",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53057",
+   "county": "Skagit",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53059",
+   "county": "Skamania",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53061",
+   "county": "Snohomish",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53063",
+   "county": "Spokane",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53065",
+   "county": "Stevens",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53067",
+   "county": "Thurston",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53069",
+   "county": "Wahkiakum",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53071",
+   "county": "Walla Walla",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53073",
+   "county": "Whatcom",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53075",
+   "county": "Whitman",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "53077",
+   "county": "Yakima",
+   "state": "WA",
+   "source_used": "WA-parcels-state",
+   "basis": "catalog: Item licenseInfo is a disclaimer-only (no warranty, no liability); no use restriction found"
+  },
+  {
+   "geoid": "55001",
+   "county": "Adams",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55003",
+   "county": "Ashland",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55005",
+   "county": "Barron",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55007",
+   "county": "Bayfield",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55009",
+   "county": "Brown",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55011",
+   "county": "Buffalo",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55013",
+   "county": "Burnett",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55015",
+   "county": "Calumet",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55017",
+   "county": "Chippewa",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55019",
+   "county": "Clark",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55021",
+   "county": "Columbia",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55023",
+   "county": "Crawford",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55025",
+   "county": "Dane",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55027",
+   "county": "Dodge",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55029",
+   "county": "Door",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55031",
+   "county": "Douglas",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55033",
+   "county": "Dunn",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55035",
+   "county": "Eau Claire",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55037",
+   "county": "Florence",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55039",
+   "county": "Fond du Lac",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55041",
+   "county": "Forest",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55043",
+   "county": "Grant",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55045",
+   "county": "Green",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55047",
+   "county": "Green Lake",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55049",
+   "county": "Iowa",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55051",
+   "county": "Iron",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55053",
+   "county": "Jackson",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55055",
+   "county": "Jefferson",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55057",
+   "county": "Juneau",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55059",
+   "county": "Kenosha",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55061",
+   "county": "Kewaunee",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55063",
+   "county": "La Crosse",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55065",
+   "county": "Lafayette",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55067",
+   "county": "Langlade",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55069",
+   "county": "Lincoln",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55071",
+   "county": "Manitowoc",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55073",
+   "county": "Marathon",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55075",
+   "county": "Marinette",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55077",
+   "county": "Marquette",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55078",
+   "county": "Menominee",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55079",
+   "county": "Milwaukee",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55081",
+   "county": "Monroe",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55083",
+   "county": "Oconto",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55085",
+   "county": "Oneida",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55087",
+   "county": "Outagamie",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55089",
+   "county": "Ozaukee",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55091",
+   "county": "Pepin",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55093",
+   "county": "Pierce",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55095",
+   "county": "Polk",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55097",
+   "county": "Portage",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55099",
+   "county": "Price",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55101",
+   "county": "Racine",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55103",
+   "county": "Richland",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55105",
+   "county": "Rock",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55107",
+   "county": "Rusk",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55109",
+   "county": "St. Croix",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55111",
+   "county": "Sauk",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55113",
+   "county": "Sawyer",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55115",
+   "county": "Shawano",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55117",
+   "county": "Sheboygan",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55119",
+   "county": "Taylor",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55121",
+   "county": "Trempealeau",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55123",
+   "county": "Vernon",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55125",
+   "county": "Vilas",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55127",
+   "county": "Walworth",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55129",
+   "county": "Washburn",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55131",
+   "county": "Washington",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55133",
+   "county": "Waukesha",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55135",
+   "county": "Waupaca",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55137",
+   "county": "Waushara",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55139",
+   "county": "Winnebago",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  },
+  {
+   "geoid": "55141",
+   "county": "Wood",
+   "state": "WI",
+   "source_used": "WI-parcels-v12",
+   "basis": "catalog: 'free for public consumption' + no-warranty disclaimer"
+  }
+ ],
+ "not_changed": "freeze-3 records, validation/eligible_lots_truth.json, the locked set, registered scores, assumptions/eligibility.yaml and validation/eligible_lots_validation.json"
+}
