@@ -66,6 +66,7 @@ MS_MANIFEST = ROOT / "validation/accuracy/partC_multistate_manifest.json"
 MS_BASIS = "Part C multistate acquisition: non-personal fields only, records local (D-306; E-187 draft registration)"
 MS_SURVEY_CACHE = ROOT / "data/partc_multistate_survey"
 MS_AMEND = ROOT / "validation/accuracy/e187_amendment_1.json"  # dated pre-score amendment: the D-042 residential mapping
+MS_AMEND2 = ROOT / "validation/accuracy/e187_amendment_2.json"  # building-value condition only where published
 MS_AMEND_CHECK = ROOT / "validation/accuracy/e187_amendment_1_sanity.json"  # its count-query check (counties to acquire)
 MAX_STATE_FETCH = 2 << 30  # D-306: report before fetching about 2 GB for one state
 MAX_TOTAL_FETCH = 10 << 30  # D-306: or 10 GB in all
@@ -567,6 +568,17 @@ def _record_rule(rule: dict):
     return ok
 
 
+def _publishes(geoid: str, field: str, share: float = 0.01) -> bool:
+    """E-187 amendment 2: the county's layer publishes building values when at least 1% of its records carry one above 0."""
+    n = k = 0
+    with gzip.open(DATA / geoid / "parcels.csv.gz", "rt", newline="") as f:
+        for row in csv.DictReader(f):
+            n += 1
+            v = row.get(field) or ""
+            k += bool(re.fullmatch(r"-?\d+(\.\d+)?", v)) and float(v) > 0
+    return n > 0 and k / n >= share
+
+
 def sanity_state(state: str) -> dict:
     """D-042 by county on the records: residential parcels against ACS 1-unit homes x k, within 25%."""
     import polars as pl
@@ -578,6 +590,10 @@ def sanity_state(state: str) -> dict:
         if not c.get("file"):
             continue
         rule = ms_rule(state, g)
+        if MS_AMEND2.exists() and state in json.loads(MS_AMEND2.read_text())["rule"]["states"] and rule.get("improved_field"):
+            rule = {**rule, "building_values_published": _publishes(g, rule["improved_field"])}
+            if not rule["building_values_published"]:
+                rule.pop("improved_field")
         ok = _record_rule(rule)
         single = rule["definition"] != "single_family_detached"
         n = total = 0
@@ -590,7 +606,8 @@ def sanity_state(state: str) -> dict:
         ratio = n / (homes * k)
         out[g] = {"residential_parcels": n, "records": total, "acs_homes": homes, "k": k, "ratio": round(ratio, 4),
                   "status": "pass" if abs(ratio - 1) <= 0.25 else "flagged",
-                  "rule": "E-187 amendment 1" if MS_AMEND.exists() and state in json.loads(MS_AMEND.read_text())["rules"] else "registration",
+                  **({"building_values_published": rule["building_values_published"]} if "building_values_published" in rule else {}),
+                  "rule": ("E-187 amendments 1 and 2" if "building_values_published" in rule else "E-187 amendment 1") if MS_AMEND.exists() and state in json.loads(MS_AMEND.read_text())["rules"] else "registration",
                   **({"approximate": rule["basis"]} if "include" in rule else {})}
     return out
 
