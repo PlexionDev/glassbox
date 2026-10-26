@@ -250,7 +250,7 @@ Further reforms run only with a flag, each with its own evidence grade and likel
 
 # 5. Limitations and Known Edge Cases
 
-**In plain terms.** The model is simpler than the real world. The list below gives the limits that matter most for reading a result, each with the way it likely leans: **over** (too high), **under** (too low) or **unknown**. The full register of 68 numbered limits, the lever limits table and the clause-by-clause bill tables are in docs/MODEL_AND_ASSUMPTIONS.md, "Limitations and Known Edge Cases".
+**In plain terms.** The model is simpler than the real world. The list below gives the limits that matter most for reading a result, each with the way it likely leans: **over** (too high), **under** (too low) or **unknown**. The full register of 69 numbered limits, the lever limits table and the clause-by-clause bill tables are in docs/MODEL_AND_ASSUMPTIONS.md, "Limitations and Known Edge Cases".
 
 **What the tool does not measure.** Rents and prices are only an indirect, literature-based range; displacement, tenure, neighborhood and fiscal effects are not estimated. More permits is not the same as more affordable homes: a reform that adds homes may or may not lower rents or prices for a given household. **Supply alone is not an affordability policy**: the tool counts homes only, and questions about who can afford them need other tools and other data.
 

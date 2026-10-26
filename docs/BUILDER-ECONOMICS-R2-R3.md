@@ -1,6 +1,6 @@
 # BUILDER-ECONOMICS-R2-R3.md: bug fixes (R2) and builder types (R3), next version
 
-**Status (2026-10-26): R2 and R3 built as a separate, labelled next-version module; G0 rerun on development data after each; E-184 and E-186 not scored.** Paul's ruling (2026-10-26), verbatim: "Wait to score E-186 until R2 and R3 pass; don't spend its single score on freeze-3's known-defective economics. ... Make R2 and R3 the priority path." Decisions: D-308 (R2), D-309 (R3).
+**Status (2026-10-26): fail path taken (D-312).** G0 failed: 15 of 35 against 18 (D-311); the earlier 29 of 35 (D-309) is withdrawn. The builder view stays hidden, shared lots keep the neutral allocation, and E-184 and E-186 are held unscored. Disclosed as Model and Assumptions limit 69. R2 and R3 are built as a separate, labelled next-version module, and G0 was rerun on development data. Paul's ruling (2026-10-26), verbatim: "Wait to score E-186 until R2 and R3 pass; don't spend its single score on freeze-3's known-defective economics. ... Make R2 and R3 the priority path." Decisions: D-308 (R2), D-309 (R3).
 
 **Safety.**
 - Freeze-3, production, goldens and published runs do not read the new code. It lives in `turbo/src/rebuild/` (next version), with its terms in `turbo/assumptions/rebuild_r2r3.yaml`. A test scans `model/`, `cli/`, `app/lib/` and `turbo/src/` and fails if anything outside `rebuild/` imports it.

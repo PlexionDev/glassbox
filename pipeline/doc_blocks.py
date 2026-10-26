@@ -14,6 +14,9 @@ What:   Rewrites the blocks between `<!-- gen:<name> start -->` and `<!-- gen:<n
                              so a figure typed by hand cannot go stale when the runs are remade;
           ma_retrocasts      the retrocast summary (validation/calibration_card.json): every scored case, inside or
                              outside its 80% range, and the ratio of the central estimate to the outcome;
+          ma_builder_g0      limit 69 (D-312): the builder-economics rebuild's failed reality check (E-184 gate G0), the
+                             withdrawn earlier result and why (D-311), the hidden builder view, E-184 and E-186 held
+                             (validation/builder_econ/g0_after_r3_d311.json, g0_after_r3.json);
           ma_terms_limit     limit 67 (D-302): the Pennsylvania truth rows whose terms do not clear, disclosed together
                              as one known terms limitation: each row's terms (paraphrased), its freeze-3 role, any Part C
                              ruling on its county (D-304, from validation/accuracy/partC_coverage_audit.json) and the
@@ -50,7 +53,9 @@ SOURCES = {"hum": "validation/humming.json", "card": "validation/calibration_car
            "run": "docs/generated/runs/pa.json", "nh": "docs/generated/runs/nh.json", "hb2186": "docs/generated/runs/pa_hb2186.json",
            "sb1346": "docs/generated/runs/pa_sb1346.json", "hb2185": "docs/generated/runs/pa_hb2185.json", "levers": "docs/generated/runs/pa_levers.json",
            "rev1": "validation/revision1/sensitivity.json",  # D-287: the Census-basis sensitivity note
-           "terms": "validation/accuracy/truth_terms_review.json"}  # D-302: the known terms limitation (limit 67)
+           "terms": "validation/accuracy/truth_terms_review.json",  # D-302: the known terms limitation (limit 67)
+           # D-312: the builder-economics reality check (limit 69): the G0 rerun under D-311 and the withdrawn D-309 run
+           "g0": "validation/builder_econ/g0_after_r3_d311.json", "g0old": "validation/builder_econ/g0_after_r3.json"}
 CASE_NAMES = {"ca_adu_2017": "California ADU laws", "mpls_2040_2019": "Minneapolis's citywide plan (three homes and parking)",
               "nh_adu_2017": "New Hampshire ADU law", "portland_rip_2020": "Portland Residential Infill Project",
               "houston_lot_size_2013": "Houston minimum lot size", "austin_home_2023": "Austin HOME"}
@@ -300,6 +305,27 @@ def ma_terms_limit(c: Ctx) -> str:
     return md(segs)
 
 
+def ma_builder_g0(c: Ctx) -> str:
+    g = c.s["g0"]
+    if g.v("/g0/pass"):
+        raise SystemExit("validation/builder_econ/g0_after_r3_d311.json records a G0 pass: limit 69 (D-312) states a failure; rewrite it")
+    both = g.v("/g0/mpls_2018_clears") and g.v("/g0/austin_2022_clears")
+    segs: list = ["The builder-economics rebuild, a separate next version that ", F3, " does not read (docs/BUILDER-ECONOMICS-REBUILD.md), failed its "
+                  "pre-registered reality check, gate ", Lit("ref", "G0"), " of ", Lit("ref", "E-184"), " (threshold approved in ", Lit("ref", "D-295"),
+                  "): at the central draw, at least one realistic builder type earned its required return on at least one kind of lot in ",
+                  c.n("g0", "/g0/pa_cleared_central", "int"), " of the ", c.n("g0", "/g0/pa_counties_with_2_4_permits", "int"),
+                  " Pennsylvania counties that issued ", Lit("lim", "2-4"), " unit permits in the latest three years, against ",
+                  c.n("g0", "/g0/threshold", "int"), " required. ",
+                  "The two retrocast origins, Minneapolis and Austin, " + ("both cleared" if both else "did not both clear") + "; the clearing share was ",
+                  c.n("g0", "/g0/clearing_share_without", "pct", dp=1), " in counties without such permits and ",
+                  c.n("g0", "/g0/clearing_share_with", "pct", dp=1), " in counties with them. An earlier result of ",
+                  c.n("g0old", "/g0/pa_cleared_central", "int"), " of ", c.n("g0old", "/g0/pa_counties_with_2_4_permits", "int"),
+                  " counties was withdrawn: the patient long-term holder counted rent growth twice, once inside its yield-basis hurdle and again "
+                  "in its return (", Lit("ref", "D-311"), "). The builder view stays hidden and shared lots keep the neutral allocation rule; ",
+                  Lit("ref", "E-184"), " and ", Lit("ref", "E-186"), " are held unscored (", Lit("ref", "D-312"), ")."]
+    return md(segs)
+
+
 def parta_terms(c: Ctx) -> str:
     segs: list = ["As of ", F3, ", ", c.n("terms", "/known_terms_limitation/rows", "int"), " Pennsylvania rows of the ", Lit("ref", "D-042"),
                   " lot-count truth set are disclosed together as one known terms limitation (Model and Assumptions ", Lit("ref", "limit 67"), "; ",
@@ -412,7 +438,7 @@ def _w(n: int) -> str:
 
 BLOCKS = {OVERVIEW: {**{name: run_id_block(src) for name, src in RUN_ID_BLOCKS.items()}, "overview_humming": overview_humming, "overview_range": overview_range, "overview_read": overview_read,
                      "overview_sobol": overview_sobol, "overview_mm_sensitivity": overview_mm_sensitivity},
-          MA: {"ma_retrocasts": ma_retrocasts, "ma_terms_limit": ma_terms_limit},
+          MA: {"ma_retrocasts": ma_retrocasts, "ma_terms_limit": ma_terms_limit, "ma_builder_g0": ma_builder_g0},
           PARTA: {"parta_terms": parta_terms},
           V2SPEC: {"v2_truth_terms": v2_truth_terms}}
 

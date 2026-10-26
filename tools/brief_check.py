@@ -50,6 +50,7 @@ SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/exp
                    "validation/sweep/judge_sweep.json",  # D-236: the judge sweep report
                    "validation/revision1/sensitivity.json",  # D-287: the Census-basis sensitivity beside missing-middle results
                    "validation/accuracy/truth_terms_review.json",  # D-302: the known terms limitation (limit 67, Part A registration)
+                   "validation/builder_econ/",  # D-312: the builder-economics reality check (limit 69)
                    "validation/protocol_v2.json")  # D-303: the held-out episode count and minimum in limit 51
 # Deliverables outside docs/generated/ (Paul, 2026-10-19: remaining documents; numbers anchored for R14). CHECKED_DOCS are checked like a brief (every
 # digit anchored). ANCHORED_DOCS carry many cited records, dates and section numbers, so only their anchors are checked:
@@ -96,10 +97,12 @@ LITERALS: dict[str, object] = {
             # D-302: the known terms limitation (limit 67) in Model and Assumptions and the Part A registration
             "model-freeze-3", "D-042", "D-299", "D-302", "limit 67", "limit 68", "docs/MODEL-V2-SPEC.md",
             # D-304: Franklin's Part C ruling in limit 67
-            "D-304"},
+            "D-304",
+            # D-312: the builder-economics reality check (limit 69)
+            "G0", "E-184", "E-186", "D-295", "D-311", "D-312", "limit 69"},
     # D-222: digit runs inside Model and Assumptions limit titles quoted in briefs (limit 3: "No cost step for 3–6 home buildings")
     # and the scored measure's building size ("2–4 unit buildings").
-    "lim": {"3–6", "2–4"},
+    "lim": {"3–6", "2–4", "2-4"},  # D-312: limit 69 uses a hyphen (no dashes in new text)
 }
 
 # Text fields whose quoted strings may contain digits (identifiers, vintages, and the run's own labels, notes and
