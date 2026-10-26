@@ -1771,3 +1771,118 @@ sources:
       WPUSI012011 covers materials for all construction, not net inputs to new residential construction, and
       excludes energy and services that WPUIP231100 includes. CPI-U series are national. Values are as published on
       2026-10-25; later BLS revisions are not picked up (frozen).
+
+  # --- Builder economics rebuild R2 and R3 (docs/BUILDER-ECONOMICS-R1.md section 3.3, downloads approved D-293 and
+  # D-295). `builder_econ_only`: fetched by `python -m pipeline.builder_econ_fetch` through pipeline.http (terms and
+  # robots guard, bandwidth, release archive); never by `make data`.
+  - id: builder_econ_acs
+    name: American Community Survey 5-year, rent and value by year built and tenure by year built by units (B25111, B25107, B25127), for the rebuilt builder layer's development origins
+    publisher: U.S. Census Bureau
+    builder_econ_only: true
+    url: https://www2.census.gov/programs-surveys/acs/summary_file/
+    files: "2024/table-based-SF/data/5YRData/acsdt5y2024-{b25111,b25127}.dat; 2021/table-based-SF/data/5YRData/acsdt5y2021-{b25111,b25107,b25127}.dat; 2017/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt and 2017/data/5_year_seq_by_state/Minnesota/All_Geographies_Not_Tracts_Block_Groups/{g20175mn.csv,20175mn0109000.zip,20175mn0112000.zip}"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "ACS 2020-2024, 2017-2021 and 2013-2017 5-year releases (the releases public at the PA 2025, Austin 2022 and Minneapolis 2018 origins)"
+    access_date: 2026-10-26
+    access_method: http_download
+    cleaning: >-
+      County (050) and state (040) rows only; estimates and margins as published; Census annotation codes become
+      missing, never a number. Sequence-file cells are located from the release's own lookup file and each label is
+      checked before use.
+    limitations: >-
+      Survey estimates with sampling error. Year-built bands differ by release (2014 or later in 2013-2017, 2020 or
+      later from 2020-2024). Medians are published only where enough renters or owners are sampled.
+
+  - id: builder_econ_pums
+    name: ACS PUMS 5-year housing records (MN 2013-2017, TX 2017-2021) and the Census 2010 tract to 2010 PUMA relationship file, for the 2-4 unit new-building rent and value ratios
+    publisher: U.S. Census Bureau
+    builder_econ_only: true
+    url: https://www2.census.gov/programs-surveys/acs/data/pums/
+    files: "2017/5-Year/csv_hmn.zip; 2021/5-Year/csv_htx.zip; https://www2.census.gov/geo/docs/maps-data/data/rel/2010_Census_Tract_to_2010_PUMA.txt (PA 2020-2024 PUMS and the 2020 relationship file are census_pums_bedrooms)"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105); PUMS protects confidentiality by design, only aggregates are published here
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "ACS 2013-2017 and 2017-2021 5-year PUMS; 2010 tract to PUMA relationship file"
+    access_date: 2026-10-26
+    access_method: http_download
+    cleaning: >-
+      Renter-occupied units paying cash rent and owner-occupied units, weighted by WGTP; only weighted medians by
+      state and PUMA, by units in structure and year built, are kept. Individual records are never stored.
+    limitations: >-
+      New 2-4 unit buildings are few in any PUMA, so PUMA ratios are shrunk to the state; a PUMA spanning counties is
+      divided by tract counts.
+
+  - id: census_econ_census_construction
+    name: Economic Census, construction sector basic statistics (2017 and 2022), for the general-contractor overhead and profit share of residential building
+    publisher: U.S. Census Bureau
+    builder_econ_only: true
+    url: https://www2.census.gov/programs-surveys/economic-census/data/
+    files: "2017/sector23/EC1723BASIC.zip; 2022/sector23/EC2223BASIC.zip"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "2017 and 2022 Economic Census, sector 23 basic statistics"
+    access_date: 2026-10-26
+    access_method: http_download
+    cleaning: >-
+      NAICS 236115, 236116 and 236118 rows for the United States and states; value of construction work, value of
+      construction work subcontracted out, cost of materials and payroll as published.
+    limitations: >-
+      Establishment-level accounts of all general contractors of each kind, not of small builders only; a ratio from
+      them is a population average, not a margin of any one builder.
+
+  - id: census_nonemployer_county
+    name: Nonemployer Statistics, county files (2016, 2020, 2022), residential building construction (NAICS 2361)
+    publisher: U.S. Census Bureau
+    builder_econ_only: true
+    url: https://www2.census.gov/programs-surveys/nonemployer-statistics/datasets/
+    files: "{2016,2020,2022}/historical-datasets/nonemp{yy}co.zip"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Nonemployer Statistics 2016, 2020 and 2022 (the years public at the Minneapolis 2018, Austin 2022 and PA 2025 origins)"
+    access_date: 2026-10-26
+    access_method: http_download
+    cleaning: >-
+      NAICS 2361 rows by county; establishments as published (noise-infused counts, flags kept).
+    limitations: >-
+      Nonemployer counts come from tax records and include part-time and inactive filers; NAICS 2361 mixes new
+      building and remodelling.
+
+  - id: census_rhfs_puf
+    name: Rental Housing Finance Survey public use files (2015, 2021), with codebooks, for owner type and holding period of small rental properties
+    publisher: U.S. Census Bureau and U.S. Department of Housing and Urban Development
+    builder_econ_only: true
+    url: https://www2.census.gov/programs-surveys/rhfs/data/public-use-files/
+    files: "2015/rhfspuf2015final_10162026.csv; 2015/2015-RHFS-Codebook-Version-3-1.pdf; 2021/rhfspuf2021_v1_1.csv; 2021/Codebook-Version-1.pdf"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "RHFS 2015 (final, 2026-10-16 posting) and 2021 (version 1.1)"
+    access_date: 2026-10-26
+    access_method: http_download
+    cleaning: >-
+      Properties with 2-4 units; weighted shares by owner type and years since acquisition, nationally; individual
+      records are never stored.
+    limitations: >-
+      National survey of rental properties; the public files carry no county, so the share is national.
+
+  - id: cfpb_hmda_public
+    name: HMDA public loan data, owner-occupied 2-4 unit home purchase loans, Pennsylvania 2018-2024 (cross-check of loan-to-value)
+    publisher: Consumer Financial Protection Bureau, for the Federal Financial Institutions Examination Council
+    builder_econ_only: true
+    url: https://ffiec.cfpb.gov/v2/data-browser-api/view/csv
+    files: "?states=PA&years={2018..2024}&total_units=2,3,4&loan_purposes=1"
+    license: U.S. Government work (17 U.S.C. 105); the data browser API documentation states no terms of use or restriction on automated access
+    license_status: ok
+    terms_url: https://ffiec.cfpb.gov/documentation/api/data-browser/
+    version: "HMDA public loan/application register data as served by the data browser API on the access date"
+    access_date: 2026-10-26
+    access_method: api_no_key
+    cleaning: >-
+      Originated loans (action taken 1) for a principal residence (occupancy type 1); only weighted summaries of
+      combined loan-to-value and loan type by number of units are kept; loan rows are never committed.
+    limitations: >-
+      HMDA starts carrying total units and loan-to-value in 2018; loans from non-reporting lenders are absent.
