@@ -22,7 +22,8 @@ Inputs: validation/baseline_humming_rows.json (calibration cells and state rows 
         validation/sensitivity_sobol.json, validation/stress_tests.json, validation/locked_test_set.json (the list of
         locked units only; no outcome is read), levers/*.yaml.
         Sealed county-years (D-087) were dropped by the back-test at load; no Raleigh, Grand Rapids, Spokane or Montana
-        outcome and no locked-test outcome is read here (for the fresh cases only the existence of a score.json is checked).
+        outcome and no locked-test outcome is read here before scoring; once scored, the fresh cases' recorded
+        score.json (D-281) and the calibration card's locked-set summary (D-282) are read.
 Output: validation/humming.json, docs/HUMMING.md, docs/humming/calibration.svg, docs/humming/pit.svg.
         Deterministic: no timestamp; bootstraps are seeded.
 Method: Central L% range = the draws' quantiles (1 - L)/2 and (1 + L)/2 (as p10/p90 for 80%). PIT = (draws below the
@@ -661,12 +662,27 @@ def criterion_1(hr, lots, rel, e056, card, fresh, locked, cq, ev) -> dict:
     retro, cases = retro_rows(card)
     fresh_ids = [c["id"] for c in fresh["cases"]]
     scored = [i for i in fresh_ids if (V / f"retrocasts/{i}/score.json").exists()]
-    fresh_row = _row("retrocast (fresh)", "case window", "Raleigh, Grand Rapids", "validation/retrocasts/fresh_cases.json", len(scored),
-                     len(scored), None, None, gating=True, status80=NYM, status50=NYM,
-                     note="not yet scored: pre-registered from the freeze candidate in Stage E (D-078); outcomes sealed")
-    locked_row = _row("locked test set", "-", "locked test set: not yet scored (D-057, D-082)", "validation/locked_test_set.json", None, None,
-                      None, None, gating=True, status80=NYM, status50=NYM,
-                      note=f"{sum(len(v) for v in locked['locked'].values())} locked units listed; outcomes never read; scored once by make final-accuracy")
+    if scored and len(scored) == len(fresh_ids):  # D-281: both scored once at model-freeze-3; coverage from the recorded scores
+        sc = [_load(f"validation/retrocasts/{i}/score.json") for i in fresh_ids]
+        inside = "; ".join(f"{i}: {'inside' if s['inside_80pct'] else 'outside'} its 80% range, {'inside' if s['inside_50pct'] else 'outside'} its 50% range"
+                           for i, s in zip(fresh_ids, sc))
+        fresh_row = _row("retrocast (fresh)", "case window", "Raleigh, Grand Rapids", "validation/retrocasts/<case>/score.json", len(scored),
+                         len(scored), sum(bool(s["inside_80pct"]) for s in sc) / len(sc), sum(bool(s["inside_50pct"]) for s in sc) / len(sc),
+                         gating=True, note=f"scored once each at model-freeze-3 (D-281): {inside}; two cases only, so each coverage is one of 0, 0.5 or 1")
+    else:
+        fresh_row = _row("retrocast (fresh)", "case window", "Raleigh, Grand Rapids", "validation/retrocasts/fresh_cases.json", len(scored),
+                         len(scored), None, None, gating=True, status80=NYM, status50=NYM,
+                         note="not yet scored: pre-registered from the freeze candidate in Stage E (D-078); outcomes sealed")
+    lt = card.get("locked_test_set") or {}
+    if lt.get("adu_uptake"):  # D-282: scored once at model-freeze-3; the registered rule is a ratio band, not a range coverage
+        locked_row = _row("locked test set", "-", "locked test set: scored once at model-freeze-3 (D-282)", "validation/calibration_card.json (locked_test_set)",
+                          None, None, None, None, gating=False, status80=NYM, status50=NYM,
+                          note=f"locked ADU set: {lt['adu_uptake']['result']}; other families: {lt.get('other_families', '')}; "
+                               "no range-coverage rule is registered for the locked set, so it does not set this criterion")
+    else:
+        locked_row = _row("locked test set", "-", "locked test set: not yet scored (D-057, D-082)", "validation/locked_test_set.json", None, None,
+                          None, None, gating=True, status80=NYM, status50=NYM,
+                          note=f"{sum(len(v) for v in locked['locked'].values())} locked units listed; outcomes never read; scored once by make final-accuracy")
     rows = bt_rows + [city_backtest_row(e056, cq)] + loo_rows(lots) + release_rows(rel) + retro + [fresh_row, locked_row]
     for r in rows:  # D-243: both standards beside the status as scored
         if r["coverage_80"] is not None or r["coverage_50"] is not None:
@@ -1183,7 +1199,7 @@ def markdown(doc: dict) -> str:
                  f"{std_short(r['standards'], '80') if r.get('standards') else '-'} | {std_short(r['standards'], '50') if r.get('standards') else '-'} |")
     o += ["", "Notes on rows:", ""]
     o += [f"- {r['level']}, {r['breakdown']}: {r['note']}" for r in c1["rows"] if r["note"]]
-    o += ["", "Not yet measurable: " + "; ".join(c1["not_yet_measurable"]) + ".", ""]
+    o += ["", ("Not yet measurable: " + "; ".join(c1["not_yet_measurable"]) + ".") if c1["not_yet_measurable"] else "Not yet measurable: none (every gating row is scored).", ""]
     ev = c1["eval_breakdowns"]
     o += ["### Coverage and weighted interval score by horizon, county size, county type and cycle phase (D-207; reported, not gating)", "",
           f"WIS: {ev['wis_definition']}. Intervals: {ev['ci']}. Excluded: {ev['excluded']}.", ""]
@@ -1334,7 +1350,8 @@ def build() -> dict:
         if c["id"] in VINTAGE_LABELLED:
             c["vintage"] = VINTAGE_LABEL.format(what=VINTAGE_WHAT[c["id"]])
     retro_q = [f"validation/retrocasts/{r['case']}/quantiles.json" for r in card["retrocasts"] if (V / f"retrocasts/{r['case']}/quantiles.json").exists()]
-    files = INPUTS + retro_q + sorted(f"levers/{f}.yaml" for fs in P1_LEVERS.values() for f in fs)
+    fresh_scores = [f"validation/retrocasts/{c['id']}/score.json" for c in fresh["cases"] if (V / f"retrocasts/{c['id']}/score.json").exists()]  # D-281
+    files = INPUTS + retro_q + fresh_scores + sorted(f"levers/{f}.yaml" for fs in P1_LEVERS.values() for f in fs)
     return {"description": "Humming criteria report (docs/TUNING-PROGRAM.md; D-143): each criterion met, not met (with the number and gap) or not yet measurable (with the reason).",
             "decision": "D-143", "statuses": [MET, NOT_MET, NYM], "criteria": crits,
             "summary": {k: sum(c["status"] == k for c in crits) for k in (MET, NOT_MET, NYM)},

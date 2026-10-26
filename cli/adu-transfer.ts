@@ -194,7 +194,7 @@ async function main(): Promise<void> {
         ...(st === "WA" ? { why_not_used: "mixed measures (new attached and detached units), two places in one county; outside the E-065 primary set too" } : {}) }];
     })),
     sealed_place_rows_dropped: sealedPlaceRows,
-    sources: "Oregon DLCD HB 4006 permitted-and-produced reports (cities of 10,000+); New Hampshire town annual reports (permits issued). Place-level rows are not committed while their terms are confirmed.",
+    sources: "Oregon DLCD HB 4006 permitted-and-produced reports (cities of 10,000+); New Hampshire town annual reports (permits issued). Place-level rows are not committed: Oregon's terms did not clear and New Hampshire's town sources were not recorded (D-283).",
   };
   writeFileSync(opts.out!, JSON.stringify({ ...result, beta }, null, 1) + "\n");
   if (opts.details) {

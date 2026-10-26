@@ -4,13 +4,13 @@ Not fitted. The baseline omits mortgage-rate lock-in (E-129, D-162). Settings fr
 
 | State | Setting | Net homes 2027–2031 | Released by older owners | Long-range balance 2027–2040 | Long-range flag |
 |---|---|---|---|---|---|
-| Pennsylvania | none | 166,258 (148,664–196,983) | 227,397 (196,059–263,113) | 365,838 (285,195–483,497) | likely surplus before 2030 |
-| Pennsylvania | mild | 167,626 (149,875–198,671), +1,368 | 218,392 (188,295–252,694), -9,005 | 362,597 (281,078–479,618), -3,241 | likely surplus before 2030 |
-| Pennsylvania | central | 170,356 (152,304–202,047), +4,098 | 205,226 (176,943–237,459), -22,171 | 358,782 (277,056–476,533), -7,056 | likely surplus before 2030 |
-| Pennsylvania | strong | 173,121 (154,727–205,424), +6,863 | 188,284 (162,336–217,857), -39,113 | 354,716 (272,840–473,573), -11,122 | likely surplus before 2030 |
-| New Hampshire | none | 25,887 (20,600–37,604) | 24,024 (20,669–27,897) | 37,272 (12,922–72,209) | likely surplus before 2030 |
-| New Hampshire | mild | 26,153 (20,813–37,988), +266 | 23,073 (19,851–26,792), -951 | 37,096 (12,668–72,384), -176 | likely surplus before 2030 |
-| New Hampshire | central | 26,686 (21,239–38,755), +799 | 21,682 (18,654–25,177), -2,342 | 37,032 (12,701–72,944), -240 | likely surplus before 2030 |
-| New Hampshire | strong | 27,219 (21,665–39,523), +1,332 | 19,892 (17,114–23,099), -4,132 | 37,438 (12,711–73,538), +166 | likely surplus before 2030 |
+| Pennsylvania | none | 166,258 (148,664–196,983) | 211,352 (179,094–250,522) | 365,838 (285,195–483,497) | likely surplus before 2030 |
+| Pennsylvania | mild | 167,626 (149,875–198,671), +1,368 | 202,982 (172,002–240,601), -8,370 | 362,886 (281,464–480,160), -2,952 | likely surplus before 2030 |
+| Pennsylvania | central | 170,356 (152,304–202,047), +4,098 | 190,745 (161,633–226,096), -20,607 | 359,503 (278,078–477,623), -6,335 | likely surplus before 2030 |
+| Pennsylvania | strong | 173,121 (154,727–205,424), +6,863 | 174,999 (148,290–207,432), -36,353 | 356,251 (274,523–475,940), -9,587 | likely surplus before 2030 |
+| New Hampshire | none | 25,887 (20,600–37,604) | 21,996 (18,323–27,204) | 37,272 (12,922–72,209) | likely surplus before 2030 |
+| New Hampshire | mild | 26,153 (20,813–37,988), +266 | 21,125 (17,598–26,127), -871 | 37,131 (12,633–72,421), -141 | likely surplus before 2030 |
+| New Hampshire | central | 26,686 (21,239–38,755), +799 | 19,852 (16,537–24,552), -2,144 | 37,296 (12,681–73,044), +24 | likely surplus before 2030 |
+| New Hampshire | strong | 27,219 (21,665–39,523), +1,332 | 18,213 (15,172–22,525), -3,783 | 37,587 (12,969–73,768), +315 | likely surplus before 2030 |
 
-Changes are P50 differences from the unstressed run (same seed). Masked states (D-157), pass/fail only: WA pass, NC pass, MI pass, MT pass.
+Changes are P50 differences from the unstressed run (same seed). No state is on the no-inspection list (D-284), so none is run as pass/fail only.

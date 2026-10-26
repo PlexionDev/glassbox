@@ -5,7 +5,7 @@ What:   Runs PA and NH at live draws without the stress and with `--stress-locki
         slower older-owner releases (D-062 release rates down) and a partial shift of demand to new construction
         (baseline permits up). Reports, for each setting, five-year net homes, homes released by older owners and the
         long-range view's state balance to 2040 with its flag, and the change from the unstressed run; the effect range
-        is mild..strong. Masked states (WA, NC, MI, MT; D-157) are run but reported as pass/fail only: pass = the stress
+        is mild..strong. States on the no-inspection list (validation/no_inspection.json, D-157; empty since D-284) are run but reported as pass/fail only: pass = the stress
         moves net homes up and releases down at every setting, the long-range block runs, and the run labels itself.
 Why:    E-129 (D-162) could not test lock-in out of sample, so the baseline omits it; this shows how much it could matter.
 Output: validation/stress_lockin.json and .md (PA and NH figures; masked states pass/fail only)
@@ -19,10 +19,12 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from pipeline import no_inspection
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "outputs/stress_lockin"
 SHOWN = {"42": "Pennsylvania", "33": "New Hampshire"}
-MASKED = {"53": "WA", "37": "NC", "26": "MI", "30": "MT"}
+MASKED = {s["fips"]: s["abbr"] for s in no_inspection.rule()["states"]}  # D-157 list (validation/no_inspection.json; empty since D-284)
 LEVELS = ["mild", "central", "strong"]
 LABEL = "stress scenario, not a forecast"
 
@@ -85,8 +87,9 @@ def main() -> int:
         for lv in LEVELS:
             x, d = s["stressed"][lv], s["change_p50"][lv]
             md.append(f"| {s['name']} | {lv} | {f(x['net_homes_2027_2031'])}, {d['net_homes_2027_2031']:+,} | {f(x['released_by_older_owners_2027_2031'])}, {d['released_by_older_owners_2027_2031']:+,} | {f(x['long_range_balance_2027_2040'])}, {d['long_range_balance_2027_2040']:+,} | {x['long_range_status']} |")
-    md += ["", "Changes are P50 differences from the unstressed run (same seed). Masked states (D-157), pass/fail only: "
-           + ", ".join(f"{k} {v}" for k, v in doc["masked_states_pass_fail"].items()) + ".", ""]
+    masked_txt = (" Masked states (D-157), pass/fail only: " + ", ".join(f"{k} {v}" for k, v in doc["masked_states_pass_fail"].items()) + "."
+                  if doc["masked_states_pass_fail"] else " No state is on the no-inspection list (D-284), so none is run as pass/fail only.")
+    md += ["", "Changes are P50 differences from the unstressed run (same seed)." + masked_txt, ""]
     (ROOT / "validation/stress_lockin.md").write_text("\n".join(md))
     print("\n".join(md))
     return 0 if doc["passed"] else 1
