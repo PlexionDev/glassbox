@@ -7,7 +7,27 @@
 - `turbo/src/options.ts` (T1) is unchanged.
 - Leakage: the only reader of BPS place rows is `pipeline/e184_place_reader.py`. Before E-184 records a scoring commit, it refuses permit values for outcome years 2010 on. It refuses before any file opens, and it is tested. R2 and R3 read no BPS place row at all. County permits are read only for PA (the P1 split into the 35 counties with 2-4 permits in 2023-2025 and the rest) and in the Minneapolis and Austin as-of folders, all development data already seen in P1. No parameter is set from any permit outcome.
 
-## Bottom line
+## Correction D-311 (2026-10-26): G0 after R3 now FAILS, 15 of 35
+An independent review found that the D-309 pass counted rent growth twice. The patient holder's IRR added 4.28% a year of growth on top of a yield-basis premium that already has growth subtracted. That 4.28% is the U.S. city-average CPI rent series, not a PA figure. Paul ruled (D-311, recorded and pushed before any code change):
+- every type is on the yield basis, with rb_rent_growth fixed at 0;
+- the new-unit premium ages along the state's own B25111 gradient down to the product's all-stock rent, with no repair reserve;
+- the patient-holder share uses (ii), the RHFS holding-period share labelled judgment with a range, because no source records who builds 2-4 unit buildings with 100 or more records.
+
+**G0 rerun once** (`validation/builder_econ/g0_after_r3_d311.json`):
+
+| | Result | Threshold |
+|---|---|---|
+| PA counties with 2-4 permits clearing, central draw | **15 of 35** | 18 |
+| … by type | self-performing 15, existing landowner 7, developer 7, owner-occupant 1, patient holder 1, nonprofit 0 | |
+| … in half of 400 draws / in any draw | 9 / 22 | |
+| Minneapolis 2018 | clears (1.26, self-performing condominium) | must clear |
+| Austin 2022 | clears (1.03, existing landowner condominium) | must clear |
+| Clearing share, without vs with 2-4 permits | 0.00 vs 0.43 | lower without |
+| **G0** | **FAIL** | |
+
+The for-sale condominium path carries what clears: sales alone clear 15 counties, rentals alone 1. The median rent multiple still needed on rentals is 1.63. With aging off, 16 counties clear. Sections 2 and 3 below keep the D-309 figures as superseded history. `validation/builder_econ/g0_after_r3.json` is the superseded D-309 run, and `g0_after_r2.json` was run before D-311.
+
+## Bottom line (D-309, superseded by D-311 above)
 - **R2 is built, with a test for each of the six fixes, and E-184's G0 gate fails after R2:** 8 of the 35 PA counties with 2-4 permits clear (18 needed). Minneapolis 2018 and Austin 2022 clear, and no PA county without 2-4 permits clears (0 of 19).
 - **R3 is built: six builder types with sourced or labelled parameters and a share by place. After R3, G0 passes:** 29 of 35 counties clear, both origins clear, and the clearing share where nothing was built is lower (0.47 against 0.83).
 - **The R3 pass is fragile.** It rests on the patient long-term holder (all 29 counties clear through it), whose IRR counts nominal rent growth (BLS CPI rent, 4.3% a year over 2015-2025 at the PA origin). With growth at 0, 16 of 35 clear, which would fail. E-184 is not scored; E-186 waits for Paul.
@@ -45,7 +65,7 @@ An isolation test fails if any file in `model/`, `cli/`, `app/lib/` or `turbo/sr
 | Owner-occupant 2-4 | Market land; BPS valuation (contractor margin included); 10-year hold | T + p_oo, judgment 1.0-2.0-3.5 | FHA: 3.5% minimum cash (register), county FHA limit (FHFA conforming where FHA is not in the register: Minneapolis 2018, Austin 2022, labelled); 3-4 self-sufficiency; rental credit judgment 0.5-0.75-0.75 | ACS B25127 owner-occupied share of 2-4 homes in the newest bands, shrunk to the state (n0 = 200) × qualifying share at the duplex cost. PA median 0.02 |
 | Existing landowner | Opportunity cost, selling cost judgment 5-6-8% | Product premium (T1) | none sourced for 1-4 investors | SOC region contractor-built share of single-family starts, mean of origin −2 to origin × transfer judgment 0.5-0.75-1.0. NE 2023-2025: 0.241 → 0.181 |
 | Small self-performing | Hard cost × (1 − GC share × factor); GC share = Economic Census gross operating surplus ÷ receipts, NAICS 236115+236116 (2017: 8.6%; 2022: 11.7%); factor judgment 0.5-1.0-1.5 | Product premium | none sourced | SOC region owner-built share × county Nonemployer NAICS 2361 establishments per home ÷ state. NE: 0.103 × county ratio |
-| Patient holder | Market land; hold judgment 20-30 years; nominal rent growth = 10-year mean of CPI rent (PA 4.28%, MN 2.76%, TX 3.58%) | T + judgment 2.0-3.0-4.0 | none | RHFS national share of 2-4 rental properties owned by individuals and acquired over 10 years before the survey: 2015 0.427 (193 properties), 2021 0.395 (318) |
+| Patient holder | Market land; hold judgment 20-30 years; D-311: no rent growth (the 10-year mean of CPI rent, U.S. city average: 4.28% to 2025, 2.76% to 2018, 3.58% to 2022, is reported only) | T + judgment 2.0-3.0-4.0 | none | RHFS national share of 2-4 rental properties owned by individuals and acquired over 10 years before the survey: 2015 0.427 (193 properties), 2021 0.395 (318) |
 | Professional developer | Market land with σ_L; full valuation; soft cost incl. fee | T1 premiums by product | 5+: 80% loan-to-value (12 CFR 34 App. A), 1.25 coverage (12 CFR 43.17) | Residual |
 | Nonprofit | LIHTC equity = 0.70 (26 U.S.C. 42(b)) × basis × price (judgment 0.75-0.85-0.95); rent at the all-stock median (judgment proxy) | T + judgment 0-0.5-1.5 | coverage judgment 1.10-1.15-1.25 | County LIHTC homes in 2-4 unit projects placed in service in the prior decade ÷ B25127 2-4 homes in the newest bands. **0 in all three development states** (no 2-4 unit LIHTC project in the windows; the records end in 2019-2021) |
 

@@ -75,10 +75,11 @@ def table_based(path: Path, state: str) -> dict[str, dict[str, float | None]]:
     with path.open(encoding="latin-1") as f:
         cols = f.readline().rstrip("\r\n").split("|")
         for line in f:
-            if not line.startswith(f"0500000US{state}"):
+            if not (line.startswith(f"0500000US{state}") or line.startswith(f"0400000US{state}|")):
                 continue
             v = line.rstrip("\r\n").split("|")
-            out[v[0][9:]] = {c.split("_", 1)[1]: num(x) for c, x in zip(cols[1:], v[1:])}
+            key = "state" if v[0].startswith("04") else v[0][9:]
+            out[key] = {c.split("_", 1)[1]: num(x) for c, x in zip(cols[1:], v[1:])}
     return out
 
 
@@ -101,6 +102,8 @@ def seq_tables(raw: Path, release: int, ab: str, tables: tuple[str, ...]) -> tup
         for r in csv.reader(f):
             if r[2] == "050" and r[3] == "00":
                 geo[r[4]] = r[48].split("US")[1]
+            elif r[2] == "040" and r[3] == "00":
+                geo[r[4]] = "state"
     out: dict[str, dict] = {}
     for t, i in info.items():
         name = f"{release}5{ab}{i['seq']:04d}000.zip"
@@ -158,6 +161,17 @@ def age_zero(meds: list[float | None], ages: list[float]) -> float | None:
     return meds[0] * math.exp(-slope * ages[0]) if slope < 0 else meds[0]
 
 
+def age_gradient(meds: list[float | None], ages: list[float]) -> float:
+    """D-311: slope of log median on band age over the three newest bands (revenue.ts ageZero's fit), at most 0."""
+    pts = [(a, math.log(m)) for a, m in zip(ages[:3], meds[:3]) if m and m > 0]
+    if len(pts) < 2:
+        return 0.0
+    ma, my = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+    sxx = sum((p[0] - ma) ** 2 for p in pts)
+    slope = sum((p[0] - ma) * (p[1] - my) for p in pts) / sxx if sxx > 0 else 0.0
+    return min(0.0, slope)
+
+
 def eb_shrink(rows: dict[str, tuple[float | None, float]]) -> tuple[dict[str, dict], float, float]:
     """revenue.ts shrink(): precision shrinkage of log premiums to the state; no estimate -> the state mean."""
     ok = {g: (x, s) for g, (x, s) in rows.items() if x is not None and s and s > 0 and math.isfinite(s)}
@@ -182,6 +196,8 @@ def premiums(t: dict[str, dict], table: str, release: int, bands: list) -> tuple
     ages = [band_age(release, lo, hi) for lo, hi in bands]
     rows = {}
     for g, d in t[table].items():
+        if g == "state":
+            continue
         allm = d.get("E001")
         meds = [d.get(f"E{i:03d}") for i in range(2, 2 + len(bands))]
         a0 = age_zero(meds, ages)
@@ -192,7 +208,10 @@ def premiums(t: dict[str, dict], table: str, release: int, bands: list) -> tuple
         se = math.hypot(mm / 1.645 / m0 if mm else float("nan"), (d.get("M001") or 0) / 1.645 / allm)
         rows[g] = (math.log(a0 / allm), se)
     out, mean, tau2 = eb_shrink(rows)
-    return out, {"state_log_premium": mean, "state_premium": math.exp(mean), "tau2": tau2, "band_ages": ages}
+    st = t[table].get("state", {})
+    smeds = [st.get(f"E{i:03d}") for i in range(2, 2 + len(bands))]
+    return out, {"state_log_premium": mean, "state_premium": math.exp(mean), "tau2": tau2, "band_ages": ages,
+                 "state_row_medians": smeds, "state_age_gradient": age_gradient(smeds, ages)}
 
 
 # --------------------------------------------------------------------------------------------- PUMS ratios
@@ -342,7 +361,21 @@ def rhfs_share(year: int) -> dict:
             n += 1
             if own == 1 and acq >= RHFS_OLD[year]:
                 num_t += w
-    return {"year": year, "file": name, "share": num_t / den if den else None, "properties": n,
+    lo_w = lo_den = 0.0  # D-311: among 2-4 unit properties with OWNENT and HOWACQ reported
+    with (RAW / "census_rhfs_puf" / name).open(encoding="latin-1", newline="") as f:
+        for row in csv.DictReader(f):
+            try:
+                cat, own, how, w = int(row["NUMCAT_R"]), int(row["OWNENT"]), int(row["HOWACQ"]), float(row["WEIGHT"])
+            except (KeyError, ValueError):
+                continue
+            if cat == 1 and own > 0 and how > 0:
+                lo_den += w
+                lo_w += w if (own == 1 and how == 1) else 0.0
+    share = num_t / den if den else None
+    return {"year": year, "file": name, "share": share, "properties": n,
+            "label": "judgment (D-311 (ii)): the holding-period share stands in for who builds; no source records the builder type of new 2-4 unit buildings with 100 or more records",
+            "range": {"min": lo_w / lo_den if lo_den else None, "mode": share, "max": share,
+                      "min_definition": "weighted share of 2-4 unit rental properties whose current individual owner developed them (OWNENT 1, HOWACQ 1): a sourced lower bound on individuals who build and hold"},
             "definition": "OWNENT 1 (individual investor) and YRPROPACQ_R acquired more than 10 years before the survey, among 2-4 unit properties (NUMCAT_R 01)"}
 
 
@@ -405,7 +438,8 @@ def rent_growth(origin: int) -> dict:
         (pl.col("series_id") == "CUUR0000SEHA") & (pl.col("period") == "M13"))
     lv = dict(zip(c["year"].to_list(), c["value"].to_list()))
     g = (lv[origin] / lv[origin - 10]) ** 0.1 - 1
-    return {"series": "CUUR0000SEHA annual average (data/frozen/bls_cpi_ppi, D-296)", "years": [origin - 10, origin], "growth": g}
+    return {"series": "CUUR0000SEHA: CPI-U rent of primary residence, U.S. city average, all urban consumers, annual average (data/frozen/bls_cpi_ppi, D-296); a national series, not a state figure",
+            "years": [origin - 10, origin], "growth": g, "use": "reported only; not an input (D-311: rb_rent_growth is 0 for every type)"}
 
 
 def hmda_crosscheck() -> dict:
@@ -478,6 +512,8 @@ def build_case(cid: str, case: dict) -> dict:
     own_new, tot_new = {}, {}
     nb = len(meta["bands"]["b25127_newest"])
     for g, d in t["b25127"].items():
+        if g == "state":
+            continue
         o = sum(d.get(f"E{5 + 7 * i:03d}") or 0 for i in range(nb))
         rr = sum(d.get(f"E{48 + 7 * i:03d}") or 0 for i in range(nb))
         own_new[g], tot_new[g] = o, o + rr
@@ -507,11 +543,22 @@ def build_case(cid: str, case: dict) -> dict:
             "pums": {"release": pr["release"], "year_built_field": pr["year_built_field"], "new_years": NEW_YEARS, "product_adjustments": adj,
                      "state_medians": pr["pumas"]["state"]},
             "nonemployer": nmeta, "lihtc": lmeta, "soc": soc_shares(case["state"], case["origin"]), "rhfs": rhfs_share(case["rhfs"]),
-            "rent_growth": rent_growth(case["origin"]), "gc": {"year": case["gc_year"], "share": GC[case["gc_year"]]["gross_operating_surplus_share"], "note": case.get("gc_note")},
+            "us_city_average_cpi_rent_growth": rent_growth(case["origin"]),
+            "rent_age_gradient": rmeta["state_age_gradient"],
+            "rent_floor": {"u2": adj["rent_u2"]["adjustment"], "u34": adj["rent_u34"]["adjustment"], "u5p": 1.0},
+            "patient_share_search": PATIENT_SEARCH, "gc": {"year": case["gc_year"], "share": GC[case["gc_year"]]["gross_operating_surplus_share"], "note": case.get("gc_note")},
             "counties": counties}
 
 
 GC: dict = {}
+PATIENT_SEARCH = {
+    "rule": "D-311 (i): a public file recording the builder or developer type of new 2-4 unit buildings with at least 100 sample records; otherwise (ii)",
+    "searched": [
+        {"source": "Survey of Construction public use file (download item 5)", "finding": "new single-family houses only (socmicro_info.pdf: houses built for sale, contractor-built, owner-built, built for rent); no 2-4 unit buildings"},
+        {"source": "Rental Housing Finance Survey PUF 2015, 2021 (HOWACQ 1: purchased the land then developed)", "finding": "15 (2015) and 17 (2021) 2-4 unit properties developed by their current owner, of any age; year built of the building is recorded only for multi-building properties; under 100 records"},
+        {"source": "American Housing Survey", "finding": "not downloaded; it surveys occupied homes and their occupants, not the builder type of new 2-4 unit buildings"},
+        {"source": "Nonemployer Statistics and County Business Patterns (NAICS 2361)", "finding": "counts of builders, not who builds 2-4 unit buildings"}],
+    "result": "(ii) used: RHFS holding-period share, labelled judgment, with the D-311 range"}
 
 
 def main() -> int:

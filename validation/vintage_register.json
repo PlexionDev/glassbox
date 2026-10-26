@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 551,
+  "inputs_registered": 552,
   "inputs_used_by_tests": 395,
   "used_dated": 395,
   "used_undated": 0,
-  "registered_dated": 551,
+  "registered_dated": 552,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -13588,6 +13588,18 @@
    "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
    "release_date": "2026-10-26",
    "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:rb_rent_growth": {
+   "id": "param:rb_rent_growth",
+   "kind": "parameter",
+   "file": "turbo/assumptions/rebuild_r2r3.yaml",
+   "evidence_grade": "rule",
+   "url": null,
+   "set_in_repository": "2026-10-26",
+   "archive": "turbo/assumptions/rebuild_r2r3.yaml (git history)",
+   "cited_year_without_url": 2026,
+   "release_date": "2026-10-26",
+   "release_basis": "value set in this repository (last_reviewed); its citation names 2026 but gives no URL"
   },
   "param:rb_rental_income_credit": {
    "id": "param:rb_rental_income_credit",
