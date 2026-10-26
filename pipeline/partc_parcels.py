@@ -2,8 +2,8 @@
 
 What:   Acquires each usable county's parcel records (docs/ACCURACY-PARTC-PLAN.md section 10), as the coverage audit
         allows them at record level (D-297 clarification 2, D-301, D-302, D-304):
-          - only the non-personal fields listed in the draft registration (validation/accuracy/partC_registration_DRAFT.json
-            `acquisition`) are requested, by ArcGIS outFields or the Carto SELECT list, so owner, mailing and sale-party
+          - only the non-personal fields listed in the registration (validation/registrations/e186_registration.json
+            `acquisition`; the draft until D-305) are requested, by ArcGIS outFields or the Carto SELECT list, so owner, mailing and sale-party
             fields never leave the server; keep_fields() also filters at write time and refuses any listed name that
             looks personal (tested);
           - polygons are read in memory only and reduced to a centroid and an area in square feet; no polygon is written;
@@ -15,7 +15,7 @@ What:   Acquires each usable county's parcel records (docs/ACCURACY-PARTC-PLAN.m
 Never:  no owner, mailing or sale-party name or address; no login, token, form or click-through; no record committed.
 Stops:  a refusal by the guard, an HTTP 401/403, a token or login answer, or a stored county over 2 GB stops that
         county; the stop is written to the manifest and reported.
-Inputs: validation/accuracy/partC_registration_DRAFT.json (fields, services), validation/accuracy/partC_coverage_audit.json
+Inputs: validation/registrations/e186_registration.json (fields, services; the draft until D-305), validation/accuracy/partC_coverage_audit.json
         (residential clauses and ACS figures for the D-042 sanity check).
 Output: data/partc_parcels/<geoid>/parcels.csv.gz and data/partc_parcels/gated/<geoid>_year_built.csv.gz (git-ignored);
         validation/accuracy/partC_parcels_manifest.json (rows, fields, bytes, SHA-256 of every page and file, sanity).
@@ -39,7 +39,7 @@ import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DRAFT = ROOT / "validation/accuracy/partC_registration_DRAFT.json"
+DRAFT = ROOT / "validation/registrations/e186_registration.json"  # the draft, registered as E-186 by D-305
 REGISTERED = ROOT / "validation/registrations/e186_registration.json"  # exists only once E-186 is registered
 AUDIT = ROOT / "validation/accuracy/partC_coverage_audit.json"
 MANIFEST = ROOT / "validation/accuracy/partC_parcels_manifest.json"

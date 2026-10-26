@@ -1,12 +1,19 @@
 {
- "status": "DRAFT, not registered and not in force (D-304). E-186 is reserved, not opened, and not entered in validation/experiments.json. Every threshold below is proposed and waits for Paul's approval; nothing is scored, and no test-window outcome or year-built value at or after the window start is read before the single registered score.",
+ "status": "REGISTERED as E-186 (D-305) under protocol v2.3, report only, nothing scored. Thresholds H0 to H4 approved as written by Paul (D-305); they are reported as if gating, but the result carries no PASS, because the protocol's adequacy check cannot be met with 1 state (the independence unit is not amended, D-305 item 1). The hybrid parcel-level approach is labelled \"not validated\" whatever the result, and nothing is adopted. Result label: \"tested on outcomes already seen in part; report only\". Plan: docs/ACCURACY-PARTC-PLAN.md. Scored once, as written below; year built at or after 2010 stays withheld until this file records `scoring_commit`.",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.3",
  "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
  "experiment": "E-186",
- "registered": null,
- "decision": "D-304 (draft); D-290, D-297, D-301, D-302 (coverage audit and rulings)",
+ "registered": "2026-10-26",
+ "decision": "D-305 (registration, report only; thresholds approved); D-304 (draft and acquisition); D-290, D-297, D-301, D-302 (coverage audit and rulings)",
  "ruling": "Paul (2026-10-26), verbatim: \"Franklin is not allowed for Part C, consistent with the other counties sold under signed terms; record it with limit 67. Proceed with the Part C coverage work on the 11 usable counties.\"",
+ "ruling_d305": "Paul (2026-10-26), verbatim: \"1. E-186: run it report-only now and label the hybrid \"not validated\"; do not amend the protocol's independence unit. ... 2. Approve thresholds H0 to H4 as written. 3. Keep Cumberland usable; record the distinction from Franklin.\"",
+ "approved": [
+  "report-only E-186; the protocol's independence unit (states) is not amended (D-305 item 1)",
+  "the hybrid is labelled \"not validated\" everywhere it appears (D-305 item 1)",
+  "thresholds H0 to H4 as written (D-305 item 2); R1 to R3 and S1 stay report only",
+  "Cumberland stays usable, distinct from Franklin (D-305 item 3)"
+ ],
  "spec": "docs/GLASSBOX-ACCURACY-SPEC.md Part C steps 2 to 5; plan docs/ACCURACY-PARTC-PLAN.md",
  "title": "Part C hybrid parcel-level approach: in the 11 usable Pennsylvania counties, does the parcel-level approach estimate permits by building size in held-out later years better than the lot-class approach on the same parcels, and do lot-class relationships calibrated on parcel counties transfer to a hidden county?",
  "label": "historical_forecast",
@@ -14,7 +21,9 @@
  "vintage_label": "revised-history diagnostic",
  "vintage_note": "The parcel files are current releases (2023-04 to 2026-10), after every test origin; values and uses describe today's parcels, not the parcels at each origin (plan section 4). Origin-dated county series are used for levels wherever a dated release exists.",
  "gate": "report_only",
- "gate_note": "This draft is report_only because protocol v2.3's adequacy check says a PASS is impossible for the gated design (adequacy_gated_design below: 1 state where the time-series and calibration components need 10). Registering the gated design as written would fail the registration check. The choice (a protocol amendment counting counties as clusters for within-state parcel tests, or a report-only test under which the hybrid cannot be adopted) is Paul's (plan section 7).",
+ "gate_note": "report_only by Paul's ruling (D-305 item 1). Protocol v2.3's adequacy check says a PASS is impossible for the gated design (adequacy_gated_design below: 1 state where the time-series and calibration components need 10), and the protocol's independence unit is not amended, so no protocol v2.4 is made. H0 to H4 are computed and reported as if gating with their approved thresholds and the protocol's combine rule, but the combined outcome is reported as FAIL, INSUFFICIENT EVIDENCE, or 'thresholds met, no PASS (report only)'; it is never a PASS, and nothing is adopted.",
+ "result_label": "tested on outcomes already seen in part; report only",
+ "hybrid_label": "not validated",
  "scoreboards": [
   "A"
  ],
@@ -148,7 +157,7 @@
   "withheld_fields": "year built in the gated file only; fields that encode recent construction (remodel year, effective age, age group, change and edit dates, sale dates, condition codes that mark new construction) are never requested"
  },
  "parcel_hybrid_test": {
-  "status": "proposed, waiting for Paul's approval; none in force",
+  "status": "approved (D-305): H0 to H4 thresholds approved as written, reported as if gating; R1 to R3 and S1 report only. The result carries no PASS (report only; protocol adequacy not met with 1 state)",
   "components": [
    {
     "id": "H0_reality_check",
@@ -198,9 +207,9 @@
     "rule": "report only: each judgment value in the plan (lot-size bins, land-value terciles, the shared-lot rule's scaling) at its low, central and high setting, one at a time"
    }
   ],
-  "combine": "FAIL if any gating component fails; otherwise INSUFFICIENT EVIDENCE if any lacks evidence; otherwise PASS (protocol v2)",
-  "adoption": "the hybrid is adopted for the next version only on PASS; otherwise lot-class estimates stay, the parcel results are shown as a labelled diagnostic, and the comparison is disclosed",
-  "calibration_label_56": "for the 56 counties without parcel-level data, the lot-class relationships carry ranges widened by the H4 hide-one-county error and the label 'calibrated on 11 parcel-level counties (estimated from proxy)'"
+  "combine": "protocol v2's rule, reported only: FAIL if any of H0 to H4 fails; otherwise INSUFFICIENT EVIDENCE if any lacks evidence; otherwise 'thresholds met, no PASS (report only)'. Never PASS (D-305)",
+  "adoption": "none (D-305): report only, so the hybrid is not adopted whatever the result; lot-class estimates stay, the parcel results are shown as a diagnostic labelled \"not validated\", and the comparison is disclosed",
+  "calibration_label_56": "not applied while E-186 is report only (D-305): the 56 counties keep the uncalibrated lot-class estimate. Drafted label, kept for reference: 'calibrated on 11 parcel-level counties (estimated from proxy)', with ranges widened by the H4 hide-one-county error"
  },
  "builder_layer_interface": {
   "status": "waits for R2 and R3 of docs/BUILDER-ECONOMICS-REBUILD.md (not built). E-186 is scored only after the builder layer is frozen; the choice per parcel follows the builder layer's probabilities only if E-184 passes, otherwise the neutral shared-lot rule",
@@ -972,5 +981,20 @@
    ]
   },
   "reading": "with counties as clusters every gating component could meet its minimums, with one county to spare (11 of 10); losing any county at acquisition makes a PASS impossible; the class groups (rural 5, suburban 5, urban 1) stay below 10 and would report INSUFFICIENT EVIDENCE; the P1 pro forma (2 counties) can only be reported"
+ },
+ "leakage_disclosure": {
+  "label": "tested on outcomes already seen in part; report only",
+  "summary": "Pennsylvania permit outcomes, including outcomes by building size, in these counties were read before this registration. No parameter of E-186 is set from test-window permits, but the test is not blind.",
+  "sources_read": "docs/DECISIONS.md, docs/AI-USE-LOG.md, docs/P1-TRACE-AUDIT.md, docs/BUILDER-ECONOMICS-R1.md, validation/registrations/e184_registration.json, the geography codes and origins of validation/baseline_backtest.json (no value read), docs/generated/pa-*/ (file list only), and the private history audit of 2026-10-21; no sealed or locked path or its history was opened",
+  "known_seen": [
+   "P1 trace and bug audit (docs/P1-TRACE-AUDIT.md, 2026-10-21, item 10 reality check): the 35 Pennsylvania counties, not locked, with 2-4 unit permits in 2023-2025 (BPS) were identified from their permit counts; Montgomery is named in it (best margin); Dauphin's 3-4 unit buildings in 2023-2025 were read (Dauphin is not one of the 11). Which of the 11 counties are among the 35 is not listed in the records read, so all 11 are treated as possibly seen for 2023-2025 by building size",
+   "E-184 (validation/registrations/e184_registration.json, docs/BUILDER-ECONOMICS-R1.md section 5 G0 and section 6 risk 1): Pennsylvania is development data; G0 uses the same 35 counties and their 2023-2025 2-4 permits",
+   "T3, the choice layer (shelved by E-178), run on Pennsylvania in the P1 audit as a diagnostic",
+   "Freeze-3 baseline back-test (validation/baseline_backtest.json): rows for all 11 counties at origins 2010, 2011, 2012, 2013, 2014, 2016, 2018 and 2019 (88 county-origin rows, counted from geography codes and origins only), with five-year outcome windows from 2011-2015 to 2020-2024; these hold total permits, not counts by building size, and their values were read in development",
+   "The private history audit (2026-10-21) lists back-test and benchmark row files among the records that hold county outcomes (its class S1), including validation/baseline_backtest.json",
+   "The Pennsylvania briefs and bill runs (docs/generated/pa-*/, 15 briefs including pa-missing-middle for 2-4 unit buildings) report results from the baseline, which was fitted on county permits",
+   "Plan section 7.2: the 176 county-years of the test window were counted from the geoid and year columns only; no permit column was read for this registration"
+  ],
+  "not_seen": "No year-built value at or after 2010 (reader gate); no test-window outcome was read for this registration"
  }
 }

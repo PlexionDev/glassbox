@@ -6939,7 +6939,7 @@
   "scriptable": "yes",
   "useful_for": "parcel geometry/attributes",
   "tier_contribution": "T3",
-  "notes": "Count note: 7. D-301 Part C audit (2026-10-25): P1; source Cumberland County Property Assessment MapServer; terms disclaimer-only; all five fields pass; vintage within 3 years (validation/accuracy/partC_coverage_audit.json).",
+  "notes": "Count note: 7. D-301 Part C audit (2026-10-25): P1; source Cumberland County Property Assessment MapServer; terms disclaimer-only; all five fields pass; vintage within 3 years (validation/accuracy/partC_coverage_audit.json). D-305 (2026-10-26): Cumberland stays usable for Part C. The county publishes its own parcel service (gis.ccpa.net) with a disclaimer only; that it also sells packaged countywide data does not restrict that free county service. Franklin differs: its free copy was on PASDA, a third-party host, while the county itself licenses the same data only under signed terms, so Franklin is not allowed (D-304).",
   "checked_at": "2026-10-25",
   "agent": "pa-a"
  },

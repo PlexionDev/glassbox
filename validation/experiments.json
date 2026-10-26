@@ -6598,6 +6598,32 @@
     "does_not_change": "the registration file (validation/registrations/e185_registration.json, unchanged, SHA-256 in the amendment), any gating component (A1 to A4) or threshold, the split, seed, sample sizes, central values or any freeze-3 value; S1 is report-only",
     "recorded_before_scoring": true
    }
+  },
+  {
+   "id": "E-186",
+   "date": "2026-10-26",
+   "stage": "Accuracy spec Part C: parcel-level versus lot-class comparison (D-304; Paul 2026-10-26, D-305)",
+   "title": "Part C hybrid parcel-level approach against the lot-class approach on the same parcels in the 11 usable Pennsylvania counties: county permits by building size in held-out years 2010-2025, and transfer of lot-class relationships to a hidden county (report only)",
+   "hypothesis": "Paul (2026-10-26): '1. E-186: run it report-only now and label the hybrid \"not validated\"; do not amend the protocol's independence unit. ... 2. Approve thresholds H0 to H4 as written.' Going parcel by parcel estimates county permits by building size better than lot classes on the same parcels, and lot-class relationships fitted on parcel counties transfer to a county left out.",
+   "role": "test",
+   "change": "None. Report only (D-305): the hybrid is labelled \"not validated\" and is not adopted whatever the result. See validation/registrations/e186_registration.json and docs/ACCURACY-PARTC-PLAN.md.",
+   "decisions": "D-304, D-305",
+   "expected": "Rows 704 (11 counties x 16 test years x 4 building types; origins 2009-2024, horizon 1); fit on outcome years 1995-2009 only. H0 fit-window single-unit total within 25%; H1 WIS deterioration upper bound below 1%; H2 mean WIS gain at least 5% with lower bound above 0 and above 0 leaving out each macro episode; H3 80% coverage in [0.75, 0.85]; H4 hide-one-county median absolute log ratio at most 0.15 and 80% coverage in [0.65, 0.95] in at least 10 counties. R1 to R3 and S1 report only.",
+   "rule": "Report only (D-305): H0 to H4 are computed with their approved thresholds and protocol v2's combine rule and reported as if gating, but the result carries no PASS (protocol v2.3 adequacy cannot be met with 1 state; independence unit not amended): FAIL, INSUFFICIENT EVIDENCE, or 'thresholds met, no PASS (report only)'. Labelled 'tested on outcomes already seen in part; report only'. Scored once; nothing changed after the score.",
+   "registered": "2026-10-26",
+   "protocol": "validation/protocol_v2.json",
+   "registration": "validation/registrations/e186_registration.json",
+   "decision": "pending",
+   "pre_registration": {
+    "commit": "55ac49424966f6f3e43195e1ea40f6b78250d44e",
+    "branch": "stageC/parcel-work",
+    "pushed": "2026-10-26T12:23:02Z",
+    "path": "validation/registrations/e186_registration.json",
+    "registration_sha256": "c00b5abc7c35550f7f3a959b3c07ce94a9dd920a0888843939eb2f7f488d463b",
+    "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+    "p10_p50_p90": "not applicable"
+   },
+   "note": "Not scored (2026-10-26): the registration cannot be run as written, so the run stopped before any scoring step, with nothing improvised. (1) The registration scores E-186 only after the builder layer is frozen (builder_layer_interface.status), and the candidate's per-parcel pro forma, the benchmark's 'same steps and economics', R1 and R2 (residual land value) call that layer; R2 and R3 of docs/BUILDER-ECONOMICS-REBUILD.md are not built and E-184 is unscored (decision pending). (2) No E-186 scoring code exists, and the registration leaves open choices that scoring needs: the form of the one national uptake per feasible parcel-option, how the 80% ranges of H3 and H4 are made, and which options are legal on each parcel at each origin. Fixing them now would be design made at scoring time. The year-built gate was not lifted (no scoring_commit), no test-window outcome was read, and no results file was written. Paul's ruling says 'run it report-only now'; the registration's own timing waits for the builder layer, so how to proceed is Paul's call: score as registered after R2 and R3, or a pre-score amendment (as E-185's) that fixes the open choices, pushed before scoring."
   }
  ]
 }

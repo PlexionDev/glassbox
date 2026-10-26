@@ -1,6 +1,17 @@
 # ACCURACY-PARTC-PLAN.md: Part C parcel-level plan and draft registration (E-186), 11 Pennsylvania counties
 
-**Status (2026-10-26, D-304).** This is the design for spec Part C steps 2 to 5 (`docs/GLASSBOX-ACCURACY-SPEC.md`), written and pushed before any parcel record is acquired. The draft registration is `validation/accuracy/partC_registration_DRAFT.json`. **Nothing here is in force:** E-186 is reserved, not opened and not entered in `validation/experiments.json`, and every threshold in §8 waits for Paul's approval. No model code, model number, freeze-3 record or registered score changes.
+**Status (2026-10-26, D-305): E-186 registered, report only, nothing scored.** Paul ruled (verbatim): "1. E-186: run it report-only now and label the hybrid "not validated"; do not amend the protocol's independence unit. ... 2. Approve thresholds H0 to H4 as written. 3. Keep Cumberland usable; record the distinction from Franklin."
+- The draft is now `validation/registrations/e186_registration.json` (protocol 2.3), with the entry E-186 in `validation/experiments.json`.
+- H0 to H4 (§8) are approved as written. They are reported as if gating, but the result carries no PASS: the protocol's adequacy check cannot be met with 1 state, and the independence unit is not amended (no protocol v2.4; §11 decision 1 is settled as option b).
+- The hybrid parcel-level approach is labelled **"not validated"** wherever it appears, and nothing is adopted. The result is labelled "tested on outcomes already seen in part; report only"; the registration lists what was seen (`leakage_disclosure`).
+- Cumberland stays usable, distinct from Franklin (audit report, D-305).
+- **Pre-registration record:** commit 55ac49424966f6f3e43195e1ea40f6b78250d44e, branch stageC/parcel-work, pushed 2026-10-26T12:23:02Z, path `validation/registrations/e186_registration.json`, registration SHA-256 c00b5abc7c35550f7f3a959b3c07ce94a9dd920a0888843939eb2f7f488d463b, protocol SHA-256 383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002, P10/P50/P90: not applicable.
+- **Run: stopped, not scored.** The registration cannot be run as written:
+  - it scores E-186 only after the builder layer is frozen (§4), and R2 and R3 are not built (E-184 unscored);
+  - no scoring code exists, and the uptake form, the way the 80% ranges of H3 and H4 are made, and the legal options per parcel at each origin are not fixed in it.
+  - The year-built gate stays closed and no test-window outcome was read. Next step is Paul's: score as registered after R2 and R3, or a pre-score amendment that fixes the open choices, pushed before scoring.
+
+**Earlier status (2026-10-26, D-304), kept as written then.** This is the design for spec Part C steps 2 to 5 (`docs/GLASSBOX-ACCURACY-SPEC.md`), written and pushed before any parcel record is acquired. The draft registration is `validation/accuracy/partC_registration_DRAFT.json`. **Nothing here is in force:** E-186 is reserved, not opened and not entered in `validation/experiments.json`, and every threshold in §8 waits for Paul's approval. No model code, model number, freeze-3 record or registered score changes.
 
 **Paul's ruling (2026-10-26, D-304), verbatim:** "Franklin is not allowed for Part C, consistent with the other counties sold under signed terms; record it with limit 67. Proceed with the Part C coverage work on the 11 usable counties."
 - Franklin carries the tier "not allowed (D-304)" in `validation/accuracy/partC_coverage_audit.json`, the generated table `docs/ACCURACY-PARTC-AUDIT.md`, the audit report and its catalog row (`PA-parcels-franklin`: restricted_not_used, licence_ok no).
@@ -157,7 +168,7 @@ The combine rule is protocol v2's: FAIL if any gating component fails; otherwise
 ## 9. Adequacy check (protocol v2.3, counts only)
 
 ```
-uv run --frozen python -m pipeline.protocol_v2 check validation/accuracy/partC_registration_DRAFT.json
+uv run --frozen python -m pipeline.protocol_v2 check validation/registrations/e186_registration.json
 ```
 
 **As written, a PASS is not possible.** The protocol's own adequacy function was run on the draft with the gated design (gate noninferiority, calibration gating on). It is stored in the draft as `adequacy_gated_design`.

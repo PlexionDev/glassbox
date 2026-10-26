@@ -1,10 +1,12 @@
-# ACCURACY-PARTC-AUDIT-REPORT.md: Part C parcel coverage audit, Pennsylvania, summary (D-301, D-302, D-304)
+# ACCURACY-PARTC-AUDIT-REPORT.md: Part C parcel coverage audit, Pennsylvania, summary (D-301, D-302, D-304, D-305)
 
 **Status (2026-10-25).** Paul approved the method and output of `docs/ACCURACY-PARTC-AUDIT-PLAN.md` (decision 1) and started the audit (D-301). All 67 counties have a row. This is a terms, metadata and field-list audit with count-only queries. No parcel record, geometry, owner value or address was requested or kept, no agreement was accepted, and no county was contacted.
 
 **Ruling (D-302, 2026-10-26).** Paul: "Allegheny, Centre, Crawford, Dauphin and Washington are not allowed for Part C". The five carry the tier "not allowed (D-302)" in the JSON, the generated table and their catalog rows. None of them was usable before the ruling, so the usable list is unchanged: 11 counties.
 
 **Ruling (D-304, 2026-10-26).** Paul: "Franklin is not allowed for Part C, consistent with the other counties sold under signed terms". Franklin carries the tier "not allowed (D-304)" in the JSON, the generated table and its catalog row (PA-parcels-franklin: restricted_not_used, licence_ok no). It was not usable before the ruling (needs ruling), so the usable list is unchanged: 11 counties. No county needs a Part C terms ruling now.
+
+**Ruling (D-305, 2026-10-26).** Paul: "Keep Cumberland usable; record the distinction from Franklin." The distinction: Cumberland County publishes its own open parcel service (gis.ccpa.net) with a disclaimer only. That the county also sells packaged countywide data does not restrict that free county service. Franklin's free copy was on PASDA, a third-party host, while the county itself licenses the same data only under signed terms. So Franklin is not allowed (D-304) and Cumberland stays usable. The same note is in Cumberland's catalog row (PA-parcels-cumberland).
 
 **Files.**
 - `validation/accuracy/partC_coverage_audit.json`: the plan §4 output, one object per county (candidates, terms class, fields with non-null shares, vintage, tier, sanity check, evidence).
@@ -29,7 +31,7 @@
 | Not allowed (D-304) | Franklin | 1 |
 
 **Usable for parcel-level work (11 counties).**
-- **Cumberland (P1).** The county's own property-assessment service on gis.ccpa.net. The county GIS page carries a disclaimer-only text, and the county's open-data item uses the same text as its licence. All five fields are at least 0.98; the latest edit is 2026-10-23. Sanity ratio 1.08. The open-data copy itself sits on ArcGIS Online, which the guard refuses (§4).
+- **Cumberland (P1).** The county's own property-assessment service on gis.ccpa.net. The county GIS page carries a disclaimer-only text, and the county's open-data item uses the same text as its licence. All five fields are at least 0.98; the latest edit is 2026-10-23. Sanity ratio 1.08. The open-data copy itself sits on ArcGIS Online, which the guard refuses (§4). The county also sells packaged countywide data; that sale does not restrict its free service, which is what Part C reads (D-305: the distinction from Franklin, whose county licenses its data only under signed terms).
 - **Philadelphia (P1).** OpenDataPhilly OPA properties, queried by Carto SQL counts. City of Philadelphia License, which the plan classes as open; acceptance is by browsing, with no click-through. All five fields are at least 0.998. The sanity ratio of 0.46 is flagged but explained: Philadelphia is rowhouse-dominant and ACS over-reports detached homes (D-042 found 0.43).
 - **The nine P2 counties.**
   - Adams, Bradford and Venango: use and lot size only.
