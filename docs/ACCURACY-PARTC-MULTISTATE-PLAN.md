@@ -176,3 +176,9 @@ The building-value condition removed seven counties that passed before. Whether 
 - **Universe:** 246 counties in 9 states (PA 11, WI 39, NJ 4, NC 31, MD 22, NY 33, DC 1, MN 29, NE 76).
 - **Against 10:** 9 states with DC, 8 without.
 - **Gate:** pass_possible false for the gated design either way, so E-187 stays report-only.
+
+**Nebraska acquisition (after amendment 3 was pushed):**
+- 966,777 rows, equal to the survey in all 76 counties.
+- 1,040 requests; 486.3 MiB fetched, 37.3 MiB stored; year built gated.
+- No refusal, acceptance step or terms change.
+- D-042 by county: 76 of 76 pass (0.762 to 1.192).
