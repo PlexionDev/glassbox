@@ -444,7 +444,8 @@
       "acs_homes": 39744.0,
       "k": 0.93,
       "ratio": 0.8588,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     }
    },
@@ -1164,7 +1165,8 @@
       "acs_homes": 45187.0,
       "k": 0.98,
       "ratio": 0.8906,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "34027": {
@@ -3367,7 +3369,8 @@
       "acs_homes": 147108.0,
       "k": 0.98,
       "ratio": 1.0005,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "34033": {
@@ -3794,7 +3797,8 @@
       "acs_homes": 22104.0,
       "k": 0.98,
       "ratio": 0.8918,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "34039": {
@@ -5625,7 +5629,8 @@
       "acs_homes": 115958.0,
       "k": 0.98,
       "ratio": 0.9495,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     }
    },
@@ -5881,13 +5886,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 51740,
+      "residential_parcels": 53279,
       "records": 79495,
       "acs_homes": 53060.0,
       "k": 0.98,
-      "ratio": 0.995,
+      "ratio": 1.0246,
       "status": "pass",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37015": {
@@ -5961,13 +5967,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 8949,
       "records": 18788,
       "acs_homes": 5994.0,
       "k": 0.98,
-      "ratio": 0.0,
+      "ratio": 1.5235,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37017": {
@@ -6077,13 +6084,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 6852,
       "records": 34161,
       "acs_homes": 9512.0,
       "k": 0.98,
-      "ratio": 0.0,
+      "ratio": 0.7351,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37019": {
@@ -6481,13 +6489,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 92428,
+      "residential_parcels": 77650,
       "records": 151753,
       "acs_homes": 72886.0,
       "k": 0.98,
-      "ratio": 1.294,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.0871,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37021": {
@@ -6837,13 +6846,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 70247,
       "records": 134741,
       "acs_homes": 89789.0,
       "k": 0.98,
-      "ratio": 0.0,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 0.7983,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37023": {
@@ -7013,13 +7023,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 32343,
+      "residential_parcels": 32220,
       "records": 59374,
       "acs_homes": 29025.0,
       "k": 0.98,
-      "ratio": 1.1371,
+      "ratio": 1.1327,
       "status": "pass",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37029": {
@@ -7069,13 +7080,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 4175,
+      "residential_parcels": 0,
       "records": 7955,
       "acs_homes": 3499.0,
       "k": 0.98,
-      "ratio": 1.2175,
-      "status": "pass",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 0.0,
+      "status": "flagged",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37039": {
@@ -7203,7 +7215,8 @@
       "k": 0.98,
       "ratio": 0.0,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37047": {
@@ -7361,13 +7374,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 4689,
       "records": 51709,
       "acs_homes": 14762.0,
       "k": 0.98,
-      "ratio": 0.0,
+      "ratio": 0.3241,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37049": {
@@ -7537,13 +7551,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 34717,
+      "residential_parcels": 35208,
       "records": 59840,
       "acs_homes": 36049.0,
       "k": 0.98,
-      "ratio": 0.9827,
+      "ratio": 0.9966,
       "status": "pass",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37051": {
@@ -7917,13 +7932,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 93644,
       "records": 140513,
       "acs_homes": 96503.0,
       "k": 0.98,
-      "ratio": 0.0,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 0.9902,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37053": {
@@ -8021,13 +8037,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 17486,
       "records": 27885,
       "acs_homes": 14992.0,
       "k": 0.98,
-      "ratio": 0.0,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.1902,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37055": {
@@ -8161,13 +8178,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 29594,
       "records": 40483,
       "acs_homes": 28483.0,
       "k": 0.98,
-      "ratio": 0.0,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.0602,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37061": {
@@ -8307,7 +8325,8 @@
       "k": 0.98,
       "ratio": 0.0,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37065": {
@@ -8417,13 +8436,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 22340,
+      "residential_parcels": 17649,
       "records": 31591,
       "acs_homes": 15386.0,
       "k": 0.98,
-      "ratio": 1.4816,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.1705,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37067": {
@@ -8857,13 +8877,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 117525,
+      "residential_parcels": 115120,
       "records": 166755,
       "acs_homes": 124749.0,
       "k": 0.98,
-      "ratio": 0.9613,
+      "ratio": 0.9416,
       "status": "pass",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37071": {
@@ -9177,13 +9198,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 73382,
+      "residential_parcels": 77179,
       "records": 117252,
       "acs_homes": 77839.0,
       "k": 0.98,
-      "ratio": 0.962,
+      "ratio": 1.0118,
       "status": "pass",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37079": {
@@ -9245,13 +9267,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 7299,
       "records": 12720,
       "acs_homes": 4551.0,
       "k": 0.98,
-      "ratio": 0.0,
+      "ratio": 1.6366,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37081": {
@@ -9817,13 +9840,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 166058,
       "records": 222443,
       "acs_homes": 163156.0,
       "k": 0.98,
-      "ratio": 0.0,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.0386,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37083": {
@@ -9951,7 +9975,8 @@
       "k": 0.98,
       "ratio": 0.0,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37085": {
@@ -10181,13 +10206,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 31151,
+      "residential_parcels": 44518,
       "records": 84508,
       "acs_homes": 40665.0,
       "k": 0.98,
-      "ratio": 0.7817,
+      "ratio": 1.1171,
       "status": "pass",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37089": {
@@ -10405,13 +10431,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 39989,
+      "residential_parcels": 42688,
       "records": 75373,
       "acs_homes": 42789.0,
       "k": 0.98,
-      "ratio": 0.9536,
+      "ratio": 1.018,
       "status": "pass",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37091": {
@@ -10485,13 +10512,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 250,
       "records": 16102,
       "acs_homes": 6574.0,
       "k": 0.98,
-      "ratio": 0.0,
+      "ratio": 0.0388,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37097": {
@@ -10781,13 +10809,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 91775,
+      "residential_parcels": 75955,
       "records": 109254,
       "acs_homes": 62991.0,
       "k": 0.98,
-      "ratio": 1.4867,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.2304,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37101": {
@@ -11125,13 +11154,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 76689,
+      "residential_parcels": 80585,
       "records": 125583,
       "acs_homes": 72010.0,
       "k": 0.98,
-      "ratio": 1.0867,
+      "ratio": 1.1419,
       "status": "pass",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37109": {
@@ -11301,13 +11331,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 38702,
       "records": 56862,
       "acs_homes": 30164.0,
       "k": 0.98,
-      "ratio": 0.0,
+      "ratio": 1.3092,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37119": {
@@ -12401,13 +12432,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 308736,
+      "residential_parcels": 325108,
       "records": 442287,
       "acs_homes": 319979.0,
       "k": 0.98,
-      "ratio": 0.9846,
+      "ratio": 1.0368,
       "status": "pass",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37121": {
@@ -12487,7 +12519,8 @@
       "k": 0.98,
       "ratio": 0.0,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37123": {
@@ -12597,13 +12630,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 12581,
       "records": 30283,
       "acs_homes": 9728.0,
       "k": 0.98,
-      "ratio": 0.0,
+      "ratio": 1.3197,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37125": {
@@ -12821,13 +12855,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 44370,
       "records": 76657,
       "acs_homes": 38719.0,
       "k": 0.98,
-      "ratio": 0.0,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.1693,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37127": {
@@ -12997,13 +13032,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 33692,
       "records": 55717,
       "acs_homes": 29919.0,
       "k": 0.98,
-      "ratio": 0.0,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.1491,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37129": {
@@ -13281,13 +13317,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 670,
+      "residential_parcels": 83403,
       "records": 103489,
       "acs_homes": 80389.0,
       "k": 0.98,
-      "ratio": 0.0085,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.0587,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37139": {
@@ -13373,13 +13410,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 15580,
       "records": 22788,
       "acs_homes": 12944.0,
       "k": 0.98,
-      "ratio": 0.0,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.2282,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37141": {
@@ -13549,13 +13587,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 35364,
       "records": 55025,
       "acs_homes": 23341.0,
       "k": 0.98,
-      "ratio": 0.0,
+      "ratio": 1.546,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37145": {
@@ -13653,13 +13692,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 16924,
       "records": 28272,
       "acs_homes": 13972.0,
       "k": 0.98,
-      "ratio": 0.0,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.236,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37147": {
@@ -13889,13 +13929,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 50671,
+      "residential_parcels": 50751,
       "records": 80993,
       "acs_homes": 47646.0,
       "k": 0.98,
-      "ratio": 1.0852,
+      "ratio": 1.0869,
       "status": "pass",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37151": {
@@ -14125,13 +14166,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 46252,
+      "residential_parcels": 47295,
       "records": 80940,
       "acs_homes": 44430.0,
       "k": 0.98,
-      "ratio": 1.0623,
+      "ratio": 1.0862,
       "status": "pass",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37157": {
@@ -14301,13 +14343,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 28873,
+      "residential_parcels": 32877,
       "records": 56362,
       "acs_homes": 31891.0,
       "k": 0.98,
-      "ratio": 0.9238,
+      "ratio": 1.052,
       "status": "pass",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37161": {
@@ -14477,13 +14520,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 33105,
+      "residential_parcels": 30319,
       "records": 57599,
       "acs_homes": 24296.0,
       "k": 0.98,
-      "ratio": 1.3904,
+      "ratio": 1.2734,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37163": {
@@ -14647,7 +14691,8 @@
       "k": 0.98,
       "ratio": 0.0,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37167": {
@@ -14781,13 +14826,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 27770,
       "records": 44171,
       "acs_homes": 23018.0,
       "k": 0.98,
-      "ratio": 0.0,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.2311,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37169": {
@@ -14897,13 +14943,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 20295,
+      "residential_parcels": 17886,
       "records": 31982,
       "acs_homes": 15105.0,
       "k": 0.98,
-      "ratio": 1.371,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.2083,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37171": {
@@ -15043,7 +15090,8 @@
       "k": 0.98,
       "ratio": 0.0,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37179": {
@@ -15363,7 +15411,8 @@
       "k": 0.98,
       "ratio": 0.0,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37181": {
@@ -15461,13 +15510,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 14565,
       "records": 26547,
       "acs_homes": 12609.0,
       "k": 0.98,
-      "ratio": 0.0,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.1787,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37185": {
@@ -15553,13 +15603,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 9966,
       "records": 23477,
       "acs_homes": 6342.0,
       "k": 0.98,
-      "ratio": 0.0,
+      "ratio": 1.6035,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37189": {
@@ -15705,13 +15756,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 21274,
+      "residential_parcels": 22507,
       "records": 47388,
       "acs_homes": 21955.0,
       "k": 0.98,
-      "ratio": 0.9888,
+      "ratio": 1.0461,
       "status": "pass",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37191": {
@@ -15917,13 +15969,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 54061,
+      "residential_parcels": 34890,
       "records": 70711,
       "acs_homes": 33466.0,
       "k": 0.98,
-      "ratio": 1.6484,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.0638,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37195": {
@@ -16057,13 +16110,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 30517,
       "records": 43308,
       "acs_homes": 24640.0,
       "k": 0.98,
-      "ratio": 0.0,
+      "ratio": 1.2638,
       "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     },
     "37197": {
@@ -16161,13 +16215,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 11435,
       "records": 28320,
       "acs_homes": 12385.0,
       "k": 0.98,
-      "ratio": 0.0,
-      "status": "flagged",
-      "approximate": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 0.9421,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
      }
     }
    },
@@ -16211,7 +16266,7 @@
   "NY": {
    "state": "NY",
    "service": "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1",
-   "started_at": "2026-10-26T12:57:07+00:00",
+   "started_at": "2026-10-26T15:14:53+00:00",
    "source_label": "partc_parcels_ny",
    "counties": {
     "36001": {
@@ -16273,12 +16328,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 74209,
+      "residential_parcels": 74551,
       "records": 112804,
       "acs_homes": 73113.0,
       "k": 0.93,
-      "ratio": 1.0914,
-      "status": "pass"
+      "ratio": 1.0964,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36007": {
@@ -16328,12 +16384,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 51963,
+      "residential_parcels": 52586,
       "records": 85058,
       "acs_homes": 56039.0,
       "k": 0.93,
-      "ratio": 0.9971,
-      "status": "pass"
+      "ratio": 1.009,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36011": {
@@ -16371,12 +16428,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 22183,
+      "residential_parcels": 23350,
       "records": 39127,
       "acs_homes": 24610.0,
       "k": 0.93,
-      "ratio": 0.9692,
-      "status": "pass"
+      "ratio": 1.0202,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36013": {
@@ -16426,12 +16484,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 41561,
+      "residential_parcels": 43548,
       "records": 88396,
       "acs_homes": 45437.0,
       "k": 0.93,
-      "ratio": 0.9835,
-      "status": "pass"
+      "ratio": 1.0306,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36023": {
@@ -16469,12 +16528,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 12049,
+      "residential_parcels": 12436,
       "records": 22662,
       "acs_homes": 13047.0,
       "k": 0.93,
-      "ratio": 0.993,
-      "status": "pass"
+      "ratio": 1.0249,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36029": {
@@ -16596,12 +16656,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 245584,
+      "residential_parcels": 246071,
       "records": 370424,
       "acs_homes": 259666.0,
       "k": 0.93,
-      "ratio": 1.017,
-      "status": "pass"
+      "ratio": 1.019,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36037": {
@@ -16639,12 +16700,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 16366,
+      "residential_parcels": 16452,
       "records": 28266,
       "acs_homes": 17910.0,
       "k": 0.93,
-      "ratio": 0.9826,
-      "status": "pass"
+      "ratio": 0.9877,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36039": {
@@ -16682,12 +16744,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 19739,
+      "residential_parcels": 20142,
       "records": 38418,
       "acs_homes": 21827.0,
       "k": 0.93,
-      "ratio": 0.9724,
-      "status": "pass"
+      "ratio": 0.9923,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36049": {
@@ -16725,12 +16788,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 8714,
+      "residential_parcels": 11286,
       "records": 24688,
       "acs_homes": 12203.0,
       "k": 0.93,
-      "ratio": 0.7678,
-      "status": "pass"
+      "ratio": 0.9945,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36051": {
@@ -16768,12 +16832,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 17535,
+      "residential_parcels": 17919,
       "records": 28780,
       "acs_homes": 19425.0,
       "k": 0.93,
-      "ratio": 0.9706,
-      "status": "pass"
+      "ratio": 0.9919,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36057": {
@@ -16811,12 +16876,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 12230,
+      "residential_parcels": 12298,
       "records": 25260,
       "acs_homes": 13360.0,
       "k": 0.93,
-      "ratio": 0.9843,
-      "status": "pass"
+      "ratio": 0.9898,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36065": {
@@ -16878,12 +16944,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 60128,
+      "residential_parcels": 61962,
       "records": 105058,
       "acs_homes": 66435.0,
       "k": 0.93,
-      "ratio": 0.9732,
-      "status": "pass"
+      "ratio": 1.0029,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36067": {
@@ -16957,12 +17024,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 133475,
+      "residential_parcels": 134058,
       "records": 181909,
       "acs_homes": 134966.0,
       "k": 0.93,
-      "ratio": 1.0634,
-      "status": "pass"
+      "ratio": 1.068,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36069": {
@@ -17012,12 +17080,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 34365,
+      "residential_parcels": 35032,
       "records": 51318,
       "acs_homes": 35655.0,
       "k": 0.93,
-      "ratio": 1.0364,
-      "status": "pass"
+      "ratio": 1.0565,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36071": {
@@ -17079,12 +17148,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 104145,
+      "residential_parcels": 104572,
       "records": 145694,
       "acs_homes": 91265.0,
       "k": 0.93,
-      "ratio": 1.227,
-      "status": "pass"
+      "ratio": 1.232,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36075": {
@@ -17134,12 +17204,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 33684,
+      "residential_parcels": 36186,
       "records": 59567,
       "acs_homes": 37432.0,
       "k": 0.93,
-      "ratio": 0.9676,
-      "status": "pass"
+      "ratio": 1.0395,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36077": {
@@ -17177,12 +17248,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 17871,
+      "residential_parcels": 19029,
       "records": 39706,
       "acs_homes": 20269.0,
       "k": 0.93,
-      "ratio": 0.9481,
-      "status": "pass"
+      "ratio": 1.0095,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36079": {
@@ -17220,12 +17292,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 31779,
+      "residential_parcels": 31850,
       "records": 42291,
       "acs_homes": 29695.0,
       "k": 0.93,
-      "ratio": 1.1507,
-      "status": "pass"
+      "ratio": 1.1533,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36083": {
@@ -17275,12 +17348,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 40963,
+      "residential_parcels": 41543,
       "records": 64346,
       "acs_homes": 41772.0,
       "k": 0.93,
-      "ratio": 1.0544,
-      "status": "pass"
+      "ratio": 1.0694,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36087": {
@@ -17330,12 +17404,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 65030,
+      "residential_parcels": 65031,
       "records": 92620,
       "acs_homes": 62473.0,
       "k": 0.93,
       "ratio": 1.1193,
-      "status": "pass"
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36089": {
@@ -17385,12 +17460,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 31323,
+      "residential_parcels": 35544,
       "records": 67717,
       "acs_homes": 37313.0,
       "k": 0.93,
-      "ratio": 0.9027,
-      "status": "pass"
+      "ratio": 1.0243,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36097": {
@@ -17428,12 +17504,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 6366,
+      "residential_parcels": 6943,
       "records": 13274,
       "acs_homes": 6774.0,
       "k": 0.93,
-      "ratio": 1.0105,
-      "status": "pass"
+      "ratio": 1.1021,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36101": {
@@ -17483,12 +17560,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 29315,
+      "residential_parcels": 31282,
       "records": 55384,
       "acs_homes": 32154.0,
       "k": 0.93,
-      "ratio": 0.9803,
-      "status": "pass"
+      "ratio": 1.0461,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36103": {
@@ -17658,12 +17736,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 433402,
+      "residential_parcels": 437904,
       "records": 586600,
       "acs_homes": 462916.0,
       "k": 0.93,
-      "ratio": 1.0067,
-      "status": "pass"
+      "ratio": 1.0172,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36105": {
@@ -17713,12 +17792,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 31809,
+      "residential_parcels": 34280,
       "records": 67340,
       "acs_homes": 34837.0,
       "k": 0.93,
-      "ratio": 0.9818,
-      "status": "pass"
+      "ratio": 1.0581,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36107": {
@@ -17756,12 +17836,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 14451,
+      "residential_parcels": 14619,
       "records": 26133,
       "acs_homes": 15428.0,
       "k": 0.93,
-      "ratio": 1.0072,
-      "status": "pass"
+      "ratio": 1.0189,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36109": {
@@ -17799,12 +17880,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 19086,
+      "residential_parcels": 19239,
       "records": 35369,
       "acs_homes": 23973.0,
       "k": 0.93,
-      "ratio": 0.8561,
-      "status": "pass"
+      "ratio": 0.8629,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36111": {
@@ -17854,12 +17936,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 55167,
+      "residential_parcels": 55997,
       "records": 88260,
       "acs_homes": 58608.0,
       "k": 0.93,
-      "ratio": 1.0121,
-      "status": "pass"
+      "ratio": 1.0274,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36113": {
@@ -17897,12 +17980,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 25530,
+      "residential_parcels": 27652,
       "records": 45869,
       "acs_homes": 28873.0,
       "k": 0.93,
-      "ratio": 0.9508,
-      "status": "pass"
+      "ratio": 1.0298,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36117": {
@@ -17940,12 +18024,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 28792,
+      "residential_parcels": 29757,
       "records": 43900,
       "acs_homes": 31853.0,
       "k": 0.93,
-      "ratio": 0.9719,
-      "status": "pass"
+      "ratio": 1.0045,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36119": {
@@ -18043,12 +18128,13 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 165366,
+      "residential_parcels": 165498,
       "records": 258145,
       "acs_homes": 171116.0,
       "k": 0.93,
-      "ratio": 1.0391,
-      "status": "pass"
+      "ratio": 1.04,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     },
     "36121": {
@@ -18086,12 +18172,57 @@
      "gated_key": "OBJECTID",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 12031,
+      "residential_parcels": 12873,
       "records": 23530,
       "acs_homes": 13785.0,
       "k": 0.93,
-      "ratio": 0.9385,
-      "status": "pass"
+      "ratio": 1.0041,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
+     }
+    },
+    "36041": {
+     "county": "Hamilton County",
+     "where": "COUNTY_NAME = 'Hamilton'",
+     "parcels_survey": 12947,
+     "pages": [
+      {
+       "after": -1,
+       "sha256": "c57b8375fe38c980629446c0e88c0f125131c39dee4f77a103295c6a9e56cbfc",
+       "bytes": 4740400,
+       "rows": 12947
+      }
+     ],
+     "gated_pages": [
+      {
+       "after": -1,
+       "sha256": "5262f98eb73778405483cf80d935290c4ec83dc6f424e54c846a6cc0fa929b05",
+       "bytes": 634702,
+       "rows": 12947
+      }
+     ],
+     "file": {
+      "path": "data/partc_parcels/36041/parcels.csv.gz",
+      "rows": 12947,
+      "bytes": 356865,
+      "sha256": "1f18e06af4957bf9d0bac35e997772f62925bef6304c52d0420ec6dee4ecb4e5"
+     },
+     "gated_file": {
+      "path": "data/partc_parcels/gated/36041_year_built.csv.gz",
+      "rows": 12947,
+      "bytes": 41155,
+      "sha256": "c10529353926921e840ad5d46990c9ee8c555ca6da64eda303c9eebdbb85ffa4"
+     },
+     "gated_key": "OBJECTID",
+     "rows_match_survey": true,
+     "sanity": {
+      "residential_parcels": 6232,
+      "records": 12947,
+      "acs_homes": 6640.0,
+      "k": 0.93,
+      "ratio": 1.0092,
+      "status": "pass",
+      "rule": "E-187 amendment 1"
      }
     }
    },
@@ -18117,16 +18248,15 @@
    "fields_gated": [
     "YR_BLT"
    ],
-   "pages": 148,
+   "pages": 150,
    "object_id_field": "OBJECTID",
    "fields_missing": [],
    "max_record_count": 50000,
-   "fetch_estimate_bytes": 1618117787,
    "status": "acquired",
-   "finished_at": "2026-10-26T14:08:12+00:00",
-   "bytes_fetched": 1224221134,
-   "rows": 2957913,
-   "bytes_stored": 76944094
+   "finished_at": "2026-10-26T15:15:14+00:00",
+   "bytes_fetched": 1229596236,
+   "rows": 2970860,
+   "bytes_stored": 77342114
   },
   "WI": {
    "state": "WI",
@@ -18790,7 +18920,8 @@
       "acs_homes": 81105.0,
       "k": 0.98,
       "ratio": 0.9783,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55011": {
@@ -18963,7 +19094,8 @@
       "acs_homes": 5380.0,
       "k": 0.98,
       "ratio": 0.8049,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55015": {
@@ -19166,7 +19298,8 @@
       "acs_homes": 18197.0,
       "k": 0.98,
       "ratio": 0.9685,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55021": {
@@ -19453,7 +19586,8 @@
       "acs_homes": 21566.0,
       "k": 0.98,
       "ratio": 0.8902,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55027": {
@@ -19764,7 +19898,8 @@
       "acs_homes": 29003.0,
       "k": 0.98,
       "ratio": 0.8851,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55031": {
@@ -20075,7 +20210,8 @@
       "acs_homes": 17747.0,
       "k": 0.98,
       "ratio": 0.8321,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55037": {
@@ -20176,7 +20312,8 @@
       "acs_homes": 4044.0,
       "k": 0.98,
       "ratio": 0.8955,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55041": {
@@ -20325,7 +20462,8 @@
       "acs_homes": 7544.0,
       "k": 0.98,
       "ratio": 0.9521,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55043": {
@@ -20642,7 +20780,8 @@
       "acs_homes": 17157.0,
       "k": 0.98,
       "ratio": 0.8362,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55045": {
@@ -20839,7 +20978,8 @@
       "acs_homes": 13232.0,
       "k": 0.98,
       "ratio": 0.8585,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55047": {
@@ -20982,7 +21122,8 @@
       "acs_homes": 8799.0,
       "k": 0.98,
       "ratio": 0.9605,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55051": {
@@ -21113,7 +21254,8 @@
       "acs_homes": 5066.0,
       "k": 0.98,
       "ratio": 1.018,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55055": {
@@ -21406,7 +21548,8 @@
       "acs_homes": 27792.0,
       "k": 0.98,
       "ratio": 0.9495,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55057": {
@@ -21621,7 +21764,8 @@
       "acs_homes": 10448.0,
       "k": 0.98,
       "ratio": 1.0379,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55059": {
@@ -22058,7 +22202,8 @@
       "acs_homes": 51097.0,
       "k": 0.98,
       "ratio": 1.0518,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55063": {
@@ -22405,7 +22550,8 @@
       "acs_homes": 35487.0,
       "k": 0.98,
       "ratio": 0.9751,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55065": {
@@ -22560,7 +22706,8 @@
       "acs_homes": 6206.0,
       "k": 0.98,
       "ratio": 0.7567,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55067": {
@@ -22763,7 +22910,8 @@
       "acs_homes": 10010.0,
       "k": 0.98,
       "ratio": 0.9662,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55071": {
@@ -23086,7 +23234,8 @@
       "acs_homes": 29005.0,
       "k": 0.98,
       "ratio": 0.978,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55073": {
@@ -23613,7 +23762,8 @@
       "acs_homes": 47582.0,
       "k": 0.98,
       "ratio": 0.8757,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55075": {
@@ -23984,7 +24134,8 @@
       "acs_homes": 24000.0,
       "k": 0.98,
       "ratio": 0.9693,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55078": {
@@ -24037,7 +24188,8 @@
       "acs_homes": 1968.0,
       "k": 0.98,
       "ratio": 0.7954,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55079": {
@@ -25746,7 +25898,8 @@
       "acs_homes": 211588.0,
       "k": 0.98,
       "ratio": 1.1959,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55081": {
@@ -26009,7 +26162,8 @@
       "acs_homes": 15283.0,
       "k": 0.98,
       "ratio": 0.7503,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55083": {
@@ -26290,7 +26444,8 @@
       "acs_homes": 19930.0,
       "k": 0.98,
       "ratio": 0.9889,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55085": {
@@ -26667,7 +26822,8 @@
       "acs_homes": 26251.0,
       "k": 0.98,
       "ratio": 1.0518,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55093": {
@@ -26864,7 +27020,8 @@
       "acs_homes": 13449.0,
       "k": 0.98,
       "ratio": 0.8353,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55101": {
@@ -27397,7 +27554,8 @@
       "acs_homes": 64043.0,
       "k": 0.98,
       "ratio": 1.0356,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55105": {
@@ -27858,7 +28016,8 @@
       "acs_homes": 56100.0,
       "k": 0.98,
       "ratio": 1.0187,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55107": {
@@ -28055,7 +28214,8 @@
       "acs_homes": 7322.0,
       "k": 0.98,
       "ratio": 0.7946,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55109": {
@@ -28408,7 +28568,8 @@
       "acs_homes": 31980.0,
       "k": 0.98,
       "ratio": 0.971,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55111": {
@@ -28737,7 +28898,8 @@
       "acs_homes": 22750.0,
       "k": 0.98,
       "ratio": 0.9778,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55113": {
@@ -29018,7 +29180,8 @@
       "acs_homes": 14339.0,
       "k": 0.98,
       "ratio": 0.836,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55115": {
@@ -29287,7 +29450,8 @@
       "acs_homes": 16781.0,
       "k": 0.98,
       "ratio": 0.8771,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55121": {
@@ -29514,7 +29678,8 @@
       "acs_homes": 10398.0,
       "k": 0.98,
       "ratio": 0.8312,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55131": {
@@ -29921,7 +30086,8 @@
       "acs_homes": 45845.0,
       "k": 0.98,
       "ratio": 1.0185,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55133": {
@@ -30928,7 +31094,8 @@
       "acs_homes": 131963.0,
       "k": 0.98,
       "ratio": 1.0561,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55139": {
@@ -31437,7 +31604,8 @@
       "acs_homes": 53923.0,
       "k": 0.98,
       "ratio": 1.0317,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "55141": {
@@ -31742,7 +31910,8 @@
       "acs_homes": 26641.0,
       "k": 0.98,
       "ratio": 0.9476,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     }
    },
@@ -32066,13 +32235,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 6693,
+      "residential_parcels": 14990,
       "records": 43024,
       "acs_homes": 11954.0,
       "k": 0.98,
-      "ratio": 0.5713,
+      "ratio": 1.2796,
       "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27003": {
@@ -32950,13 +33120,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 120989,
+      "residential_parcels": 119377,
       "records": 140221,
       "acs_homes": 115444.0,
       "k": 0.98,
-      "ratio": 1.0694,
+      "ratio": 1.0552,
       "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27019": {
@@ -33270,13 +33441,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 37578,
+      "residential_parcels": 37301,
       "records": 47886,
       "acs_homes": 36086.0,
       "k": 0.98,
-      "ratio": 1.0626,
+      "ratio": 1.0548,
       "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27021": {
@@ -33614,13 +33786,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 11862,
+      "residential_parcels": 24989,
       "records": 51689,
       "acs_homes": 21533.0,
       "k": 0.98,
-      "ratio": 0.5621,
-      "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.1842,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27025": {
@@ -33826,13 +33999,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 19886,
+      "residential_parcels": 19316,
       "records": 29949,
       "acs_homes": 20025.0,
       "k": 0.98,
-      "ratio": 1.0133,
+      "ratio": 0.9843,
       "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27027": {
@@ -34050,13 +34224,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 18687,
+      "residential_parcels": 18304,
       "records": 31368,
       "acs_homes": 18942.0,
       "k": 0.98,
-      "ratio": 1.0067,
+      "ratio": 0.986,
       "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27029": {
@@ -34142,13 +34317,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 3073,
+      "residential_parcels": 2915,
       "records": 9778,
       "acs_homes": 3536.0,
       "k": 0.98,
-      "ratio": 0.8868,
+      "ratio": 0.8412,
       "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27031": {
@@ -34258,13 +34434,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 2034,
+      "residential_parcels": 4660,
       "records": 12695,
       "acs_homes": 5533.0,
       "k": 0.98,
-      "ratio": 0.3751,
-      "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 0.8594,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27035": {
@@ -34764,7 +34941,8 @@
       "k": 0.98,
       "ratio": 0.0,
       "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27037": {
@@ -35726,13 +35904,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 124654,
       "records": 154315,
       "acs_homes": 135101.0,
       "k": 0.98,
-      "ratio": 0.0,
-      "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 0.9415,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27045": {
@@ -35890,13 +36069,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 7648,
+      "residential_parcels": 0,
       "records": 20917,
       "acs_homes": 8466.0,
       "k": 0.98,
-      "ratio": 0.9218,
-      "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 0.0,
+      "status": "flagged",
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27055": {
@@ -36036,7 +36216,8 @@
       "k": 0.98,
       "ratio": 0.0,
       "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27059": {
@@ -36206,13 +36387,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 2197,
+      "residential_parcels": 13872,
       "records": 23889,
       "acs_homes": 14995.0,
       "k": 0.98,
-      "ratio": 0.1495,
-      "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 0.944,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27061": {
@@ -36736,7 +36918,8 @@
       "k": 0.98,
       "ratio": 0.0,
       "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27063": {
@@ -36840,7 +37023,8 @@
       "k": 0.98,
       "ratio": 0.0,
       "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27071": {
@@ -37208,7 +37392,8 @@
       "k": 0.98,
       "ratio": 0.0,
       "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27075": {
@@ -37522,13 +37707,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 4584,
+      "residential_parcels": 7487,
       "records": 47116,
       "acs_homes": 6587.0,
       "k": 0.98,
-      "ratio": 0.7101,
-      "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.1598,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27077": {
@@ -37620,7 +37806,8 @@
       "k": 0.98,
       "ratio": 0.0,
       "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27085": {
@@ -37778,13 +37965,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 12401,
+      "residential_parcels": 0,
       "records": 20467,
       "acs_homes": 12362.0,
       "k": 0.98,
-      "ratio": 1.0236,
-      "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 0.0,
+      "status": "flagged",
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27095": {
@@ -37942,13 +38130,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 8219,
+      "residential_parcels": 0,
       "records": 20928,
       "acs_homes": 10290.0,
       "k": 0.98,
-      "ratio": 0.815,
-      "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 0.0,
+      "status": "flagged",
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27097": {
@@ -38166,13 +38355,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 1270,
+      "residential_parcels": 0,
       "records": 30117,
       "acs_homes": 13834.0,
       "k": 0.98,
-      "ratio": 0.0937,
+      "ratio": 0.0,
       "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27099": {
@@ -38342,13 +38532,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 13336,
       "records": 22956,
       "acs_homes": 14123.0,
       "k": 0.98,
-      "ratio": 0.0,
-      "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 0.9635,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27109": {
@@ -38830,13 +39021,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 54245,
+      "residential_parcels": 53262,
       "records": 75579,
       "acs_homes": 51087.0,
       "k": 0.98,
-      "ratio": 1.0835,
+      "ratio": 1.0639,
       "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27111": {
@@ -39270,13 +39462,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 22904,
+      "residential_parcels": 0,
       "records": 67033,
       "acs_homes": 30489.0,
       "k": 0.98,
-      "ratio": 0.7666,
-      "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 0.0,
+      "status": "flagged",
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27117": {
@@ -39362,13 +39555,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 3490,
+      "residential_parcels": 3267,
       "records": 8359,
       "acs_homes": 3811.0,
       "k": 0.98,
-      "ratio": 0.9345,
+      "ratio": 0.8748,
       "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27123": {
@@ -40438,13 +40632,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 142411,
+      "residential_parcels": 130118,
       "records": 172178,
       "acs_homes": 137843.0,
       "k": 0.98,
-      "ratio": 1.0542,
+      "ratio": 0.9632,
       "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27131": {
@@ -40650,13 +40845,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 2322,
+      "residential_parcels": 18566,
       "records": 28166,
       "acs_homes": 19501.0,
       "k": 0.98,
-      "ratio": 0.1215,
-      "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 0.9715,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27137": {
@@ -41810,13 +42006,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 77968,
+      "residential_parcels": 81780,
       "records": 186455,
       "acs_homes": 78212.0,
       "k": 0.98,
-      "ratio": 1.0172,
+      "ratio": 1.067,
       "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27139": {
@@ -42214,13 +42411,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 49714,
+      "residential_parcels": 49224,
       "records": 61696,
       "acs_homes": 49212.0,
       "k": 0.98,
-      "ratio": 1.0308,
+      "ratio": 1.0207,
       "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27141": {
@@ -42522,13 +42720,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 32357,
+      "residential_parcels": 32889,
       "records": 44573,
       "acs_homes": 31700.0,
       "k": 0.98,
-      "ratio": 1.0416,
+      "ratio": 1.0587,
       "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27145": {
@@ -42998,13 +43197,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 45025,
+      "residential_parcels": 46022,
       "records": 73181,
       "acs_homes": 48059.0,
       "k": 0.98,
-      "ratio": 0.956,
+      "ratio": 0.9772,
       "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27147": {
@@ -43162,13 +43362,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 11816,
+      "residential_parcels": 11723,
       "records": 20207,
       "acs_homes": 12717.0,
       "k": 0.98,
-      "ratio": 0.9481,
+      "ratio": 0.9406,
       "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27157": {
@@ -43302,13 +43503,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 8333,
       "records": 17323,
       "acs_homes": 8469.0,
       "k": 0.98,
-      "ratio": 0.0,
-      "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 1.004,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27161": {
@@ -43418,13 +43620,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 6391,
+      "residential_parcels": 0,
       "records": 12327,
       "acs_homes": 6648.0,
       "k": 0.98,
-      "ratio": 0.981,
-      "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 0.0,
+      "status": "flagged",
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27163": {
@@ -44170,13 +44373,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 88300,
       "records": 119096,
       "acs_homes": 90927.0,
       "k": 0.98,
-      "ratio": 0.0,
-      "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 0.9909,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27169": {
@@ -44358,13 +44562,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 0,
+      "residential_parcels": 12624,
       "records": 25538,
       "acs_homes": 15149.0,
       "k": 0.98,
-      "ratio": 0.0,
-      "status": "flagged",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 0.8503,
+      "status": "pass",
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     },
     "27171": {
@@ -44846,13 +45051,14 @@
      "gated_key": "objectid",
      "rows_match_survey": true,
      "sanity": {
-      "residential_parcels": 51933,
+      "residential_parcels": 0,
       "records": 75691,
       "acs_homes": 50123.0,
       "k": 0.98,
-      "ratio": 1.0573,
-      "status": "pass",
-      "approximate": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+      "ratio": 0.0,
+      "status": "flagged",
+      "rule": "E-187 amendment 1",
+      "approximate": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
      }
     }
    },
@@ -45171,7 +45377,8 @@
       "acs_homes": 23424.0,
       "k": 0.93,
       "ratio": 1.0442,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24003": {
@@ -46558,7 +46765,8 @@
       "acs_homes": 140466.0,
       "k": 0.93,
       "ratio": 1.0508,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24005": {
@@ -48413,7 +48621,8 @@
       "acs_homes": 165700.0,
       "k": 0.93,
       "ratio": 1.0405,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24011": {
@@ -48552,7 +48761,8 @@
       "acs_homes": 10481.0,
       "k": 0.93,
       "ratio": 1.1074,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24013": {
@@ -49003,7 +49213,8 @@
       "acs_homes": 52324.0,
       "k": 0.93,
       "ratio": 1.0587,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24015": {
@@ -49334,7 +49545,8 @@
       "acs_homes": 31646.0,
       "k": 0.93,
       "ratio": 1.0301,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24017": {
@@ -49809,7 +50021,8 @@
       "acs_homes": 44924.0,
       "k": 0.93,
       "ratio": 1.0834,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24019": {
@@ -49984,7 +50197,8 @@
       "acs_homes": 12059.0,
       "k": 0.93,
       "ratio": 1.1278,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24021": {
@@ -50675,7 +50889,8 @@
       "acs_homes": 65451.0,
       "k": 0.93,
       "ratio": 1.0627,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24023": {
@@ -50898,7 +51113,8 @@
       "acs_homes": 14922.0,
       "k": 0.93,
       "ratio": 1.0608,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24025": {
@@ -51553,7 +51769,8 @@
       "acs_homes": 63407.0,
       "k": 0.93,
       "ratio": 1.0427,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24027": {
@@ -52256,7 +52473,8 @@
       "acs_homes": 62770.0,
       "k": 0.93,
       "ratio": 1.0678,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24029": {
@@ -52371,7 +52589,8 @@
       "acs_homes": 8395.0,
       "k": 0.93,
       "ratio": 1.0497,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24031": {
@@ -54502,7 +54721,8 @@
       "acs_homes": 189308.0,
       "k": 0.93,
       "ratio": 1.0561,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24033": {
@@ -56393,7 +56613,8 @@
       "acs_homes": 179920.0,
       "k": 0.93,
       "ratio": 1.0667,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24035": {
@@ -56592,7 +56813,8 @@
       "acs_homes": 17885.0,
       "k": 0.93,
       "ratio": 1.1337,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24037": {
@@ -56935,7 +57157,8 @@
       "acs_homes": 33621.0,
       "k": 0.93,
       "ratio": 1.0657,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24039": {
@@ -57074,7 +57297,8 @@
       "acs_homes": 7967.0,
       "k": 0.93,
       "ratio": 0.9798,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24041": {
@@ -57237,7 +57461,8 @@
       "acs_homes": 15376.0,
       "k": 0.93,
       "ratio": 1.0562,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24043": {
@@ -57640,7 +57865,8 @@
       "acs_homes": 40335.0,
       "k": 0.93,
       "ratio": 1.0504,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24045": {
@@ -57959,7 +58185,8 @@
       "acs_homes": 30869.0,
       "k": 0.93,
       "ratio": 1.0489,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     },
     "24047": {
@@ -58398,7 +58625,8 @@
       "acs_homes": 24366.0,
       "k": 0.93,
       "ratio": 1.0307,
-      "status": "pass"
+      "status": "pass",
+      "rule": "registration"
      }
     }
    },

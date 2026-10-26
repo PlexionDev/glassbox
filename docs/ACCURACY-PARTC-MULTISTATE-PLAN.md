@@ -113,3 +113,25 @@ In all: 13,251,871 rows, 8,778 requests, about 5.1 GiB fetched (no state above 2
 **Counties kept out by the pre-registered D-042 rule:** 36 in NC and 18 in MN, flagged by the approximate use-text rule, are kept out until explained, as in Pennsylvania. With them out, the usable universe is 142 counties (PA 11, WI 39, NJ 4, NC 14, MD 22, NY 32, DC 1, MN 19) in the same 8 states, so the protocol's state count and E-187's report-only status are unchanged. Explaining the NC and MN rule misses (most are counties whose use code the text rule cannot read, not missing parcels) is a decision for Paul (§6, item 5).
 
 **Decision for Paul (added to section 6), item 5. NC and MN counties flagged by the approximate residential rule** (§7): accept a per-county code list reviewed by hand (D-136 permits a rule applied the same way everywhere, not a per-county exception), or keep them out.
+
+## 8. Amendment 1 (dated, before any score): the D-042 residential-use mapping
+
+`validation/accuracy/e187_amendment_1.json` was pushed at 2026-10-26T15:14:01Z (commit c4059fde; SHA-256 d8da882d2ce1159afecb4095203b11c717c18892117a50d6191bdd5fcbcce8d1) before the sanity check was run again. The registration file is unchanged and nothing is scored. The new rules come from the layers' code descriptions and field documentation only, with no outcome, year-built or recent-construction field:
+- **NC:** a use description naming a residence or dwelling, without vacant, lot, condominium, mobile, multi-unit, commercial, exempt or agricultural words, and building value above 0.
+- **MN:** the same on the use class and dwelling type, with class 1a, 4bb and seasonal 4c12 included (ACS counts seasonal homes).
+- **NY:** ORPTS class 260 (seasonal residences) added for every county, and MapPLUTO detached one-family building classes for the five NYC boroughs.
+- **WI is unchanged:** its 11 flagged counties fall short for a different cause (homes on agricultural or other classes), not an unread code.
+
+**Results (rule applied to every county of the state):**
+
+| State | Pass before | Pass now | Admitted | Lost | Still out, with reason |
+|---|---|---|---|---|---|
+| NC | 14 of 50 | 31 of 50 | 18 | Camden (no building value) | Cherokee, Duplin, Mitchell, Surry (no use description the rule reads: only "Vacant"/"Improved" or numeric codes); Camden, Halifax, Sampson, Union (no building value in the layer); Columbus (0.32) and Hertford (0.04) (residence classes not separable); Bladen (0.735); Bertie, Greene, Lincoln, Montgomery, Pender, Rutherford, Warren, Wilson (1.26 to 1.64: residential classes include other improved parcels) |
+| MN | 19 of 37 | 23 of 37 | 10 | Fillmore, McLeod, Mille Lacs, Otter Tail, Waseca, Wright (no building value) | Crow Wing, Houston, Itasca, Jackson, Koochiching, Lake of the Woods (numeric county codes, no code table in the layer); Morrison (no building value); Aitkin (1.28) |
+| NY | 32 of 32 | 33 of 33 | Hamilton (1.009; acquired after its count check, 12,947 rows) | none | Bronx 0.35, Kings 0.45, New York 0.03, Queens 0.68, Richmond 0.71 (count-query check under the D-042 NYC classes; most one-family homes there are not detached) |
+
+**Usable universe now:** 164 counties in the same 8 states: PA 11, WI 39, NJ 4, NC 31, MD 22, NY 33, DC 1, MN 23. The state count, pass_possible (false) and report-only status are unchanged.
+
+MA and OH were re-tried through the guard at 15:01Z, 15:16Z and 15:36Z: MA robots.txt HTTP 502, Ohio HTTP 500 or no answer each time, so neither could be surveyed.
+
+The building-value condition removed seven counties that passed before. Whether to apply it only where a county publishes building values would need a second dated amendment, so it is left as a decision (§6).

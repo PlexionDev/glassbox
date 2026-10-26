@@ -391,6 +391,42 @@
    "at": "2026-10-26T12:21:36+00:00",
    "refused": "https://gisservicemt.gov/robots.txt: robots unreadable (an HTML page)"
   },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=%28COUNTY_NAME+%3D+%27Bronx%27%29+AND+%28BLDG_STYLE+IN+%28%27A0%27%2C%27A1%27%2C%27A2%27%2C%27A3%27%2C%27A6%27%2C%27A7%27%29%29&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T15:14:10+00:00",
+   "bytes": 15,
+   "sha256": "a18402ede5251f82bcd697e85f23ab3873440f51aea1f5863d59b576283e4b5d",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=%28COUNTY_NAME+%3D+%27Hamilton%27%29+AND+%28PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27260%27%29%29&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T15:14:17+00:00",
+   "bytes": 14,
+   "sha256": "b8e2b1bc905901f5d3750b695929890db418b7b2690231544a90de66d1600fd2",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=%28COUNTY_NAME+%3D+%27Kings%27%29+AND+%28BLDG_STYLE+IN+%28%27A0%27%2C%27A1%27%2C%27A2%27%2C%27A3%27%2C%27A6%27%2C%27A7%27%29%29&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T15:14:24+00:00",
+   "bytes": 15,
+   "sha256": "b8bf061aa3955788d28099dee2ee62744a97efdbd89a1177fda12aa988b86139",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=%28COUNTY_NAME+%3D+%27NewYork%27%29+AND+%28BLDG_STYLE+IN+%28%27A0%27%2C%27A1%27%2C%27A2%27%2C%27A3%27%2C%27A6%27%2C%27A7%27%29%29&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T15:14:30+00:00",
+   "bytes": 13,
+   "sha256": "84f36e49edb9be46123df17545461830b9c33f7e6c342b82024a85154653eaaa",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=%28COUNTY_NAME+%3D+%27Queens%27%29+AND+%28BLDG_STYLE+IN+%28%27A0%27%2C%27A1%27%2C%27A2%27%2C%27A3%27%2C%27A6%27%2C%27A7%27%29%29&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T15:14:37+00:00",
+   "bytes": 16,
+   "sha256": "82fdfc61b44fb6a10d29fe48990b5247190cdee2c976702ca5f8ac0ba13f74a1",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=%28COUNTY_NAME+%3D+%27Richmond%27%29+AND+%28BLDG_STYLE+IN+%28%27A0%27%2C%27A1%27%2C%27A2%27%2C%27A3%27%2C%27A6%27%2C%27A7%27%29%29&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T15:14:42+00:00",
+   "bytes": 15,
+   "sha256": "752ab6efcdc34fd461ba679287a8f7d10a2c1f860967ae74fda6d8413cd8c4db",
+   "status": 200
+  },
   "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=%28PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27240%27%2C%27241%27%2C%27250%27%29%29+AND+%28CALC_ACRES+%3E+0%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22COUNTY_NAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=COUNTY_NAME&orderByFields=COUNTY_NAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
    "at": "2026-10-26T12:44:38+00:00",
    "bytes": 1997,
