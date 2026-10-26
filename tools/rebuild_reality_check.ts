@@ -86,7 +86,7 @@ async function runCase(id: keyof typeof CASES) {
       hardVsValuation: i === null ? hvDist.value : hvD[i]!, ownerMortgageSpread: t("t1_owner_mortgage_spread"), ownerPaymentToIncome: t("t1_owner_payment_to_income"),
       constructionSpread: t("construction_rate_spread"), rentDraw: i === null ? 1 : rentD[i]!, valueDraw: i === null ? 1 : valD[i]!,
       sigmaL: r("rb_land_surplus_share"), sellingCost: r("rb_selling_cost"), holdYears: r("rb_hold_years"), pOwnerOccupant: r("rb_premium_owner_occupant"),
-      rentalCredit: r("rb_rental_income_credit"), selfPerformFactor: r("rb_self_perform_saving_factor"), pPatient: r("rb_premium_patient_2_4"),
+      rentalCredit: r("rb_rental_income_credit"), rentGrowth: r("rb_rent_growth"), selfPerformFactor: r("rb_self_perform_saving_factor"), pPatient: r("rb_premium_patient_2_4"),
       patientHoldYears: r("rb_patient_hold_years"), pNonprofit: r("rb_premium_nonprofit"), nonprofitDscr: r("rb_nonprofit_dscr"), lihtcPvShare: r("rb_lihtc_present_value_share"),
       creditPrice: r("rb_lihtc_credit_price"), commercialLtv: r("rb_commercial_ltv"), commercialDscr: r("rb_commercial_dscr"), ibcStep: r("rb_ibc_step_share"),
       sprinklerPerUnit: r("rb_sprinkler_13r_per_unit"), accessibility4p: r("rb_accessibility_4p_share") };
@@ -119,7 +119,7 @@ async function runCase(id: keyof typeof CASES) {
       incomeMedian: c.base.incomeMedian, incomeP80: c.base.incomeP80,
       rentPremium: { u2: xi.rent_premium_u2, u34: xi.rent_premium_u34, u5p: xi.rent_premium_5p },
       valuePremium: { sf: xi.value_premium_sf, attached: xi.value_premium_attached },
-      loanLimit: limits, fhaDownShare: 0.035, rentGrowth: X.rent_growth.growth, gcShare: X.gc.share, buildingCodeFrom: 3 });
+      loanLimit: limits, fhaDownShare: 0.035, ageGradient: X.rent_age_gradient, rentFloor: X.rent_floor, gcShare: X.gc.share, buildingCodeFrom: 3 });
     const cc = rc(fee0);
     // ---- mix (fix 6; R3 shares): qualifying share at the central duplex owner-occupant case on a room vacant lot
     const vr: Cell = { lot: "room", existing: "vacant" };
@@ -171,7 +171,7 @@ async function runCase(id: keyof typeof CASES) {
       hard_cost_x0_85: evalDraw(cc, { ...central, hardVsValuation: 0.85 }).clears,
       rentals_only: evalDraw(cc, central, rental).clears,
       sales_only: evalDraw(cc, central, (o) => o.endsWith("_sale")).clears,
-      patient_rent_growth_0: evalDraw({ ...cc, rentGrowth: 0 }, central).clears,
+      rent_aging_off: evalDraw({ ...cc, ageGradient: 0 }, central).clears,
       patient_premium_at_range_max: evalDraw(cc, { ...central, pPatient: 0.04 }).clears,
       owner_occupant_premium_at_range_max: evalDraw(cc, { ...central, pOwnerOccupant: 0.035 }).clears,
       self_perform_saving_x0_5: evalDraw(cc, { ...central, selfPerformFactor: 0.5 }).clears,
@@ -198,12 +198,14 @@ async function runCase(id: keyof typeof CASES) {
         gate_pass_share_owner_occupant_4: r4(gatePass("fourplex_rent", "owner_occupant")), why_5p_infeasible_central: f5.feasible ? null : f5.why },
       code_line: { ratio_3_4_to_2_unit_valuation_per_home: r4(c.base.hardPerUnit.u34 / c.base.hardPerUnit.u2) } });
   }
-  return { case: id, state: C.state, origin: T1.lastYear, cost_dollar_year: costYear, treasury: T1.T0, counties: results };
+  return { case: id, state: C.state, origin: T1.lastYear, cost_dollar_year: costYear, treasury: T1.T0, rent_age_gradient: X.rent_age_gradient,
+    patient_share: STAGE === "r3" ? { value: X.rhfs.share, label: X.rhfs.label, range: X.rhfs.range } : null, counties: results };
 }
 
 async function main() {
   const out: Record<string, unknown> = { stage: STAGE, label: "NEXT VERSION, development data only (E-184 gate G0); not freeze-3, not production",
     draw: `central (every parameter at its stated central value; fee z = 0) and ${DRAWS} draws (seed ${SEED})`, rho: inputs.rho.rho,
+    rules: "D-311: every type at rent growth 0 (yield-basis hurdles); new-unit premium aged along the state B25111 gradient to the product's all-stock rent; patient share (ii) judgment with range",
     types: STAGE === "r2" ? R2_TYPES : BUILDER_TYPES, realistic_min_share: rbv("rb_realistic_type_share") };
   const cases: Record<string, Awaited<ReturnType<typeof runCase>>> = {};
   for (const id of Object.keys(CASES) as (keyof typeof CASES)[]) cases[id] = await runCase(id);

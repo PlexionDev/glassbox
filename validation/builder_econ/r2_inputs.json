@@ -137,7 +137,14 @@
      7.5,
      17.5,
      27.5
-    ]
+    ],
+    "state_row_medians": [
+     1856.0,
+     1721.0,
+     1492.0,
+     1254.0
+    ],
+    "state_age_gradient": -0.012939979973338052
    },
    "value_b25107": {
     "state_log_premium": 0.5463922344207658,
@@ -148,7 +155,14 @@
      7.5,
      17.5,
      27.5
-    ]
+    ],
+    "state_row_medians": [
+     478400.0,
+     430500.0,
+     376000.0,
+     336600.0
+    ],
+    "state_age_gradient": -0.01412481270171306
    },
    "owner_occupied_state_share": 0.12476324311113826,
    "pums": {
@@ -245,15 +259,51 @@
     "file": "2021_rhfspuf2021_v1_1.csv",
     "share": 0.39505817634799095,
     "properties": 318,
+    "label": "judgment (D-311 (ii)): the holding-period share stands in for who builds; no source records the builder type of new 2-4 unit buildings with 100 or more records",
+    "range": {
+     "min": 0.020515638399044026,
+     "mode": 0.39505817634799095,
+     "max": 0.39505817634799095,
+     "min_definition": "weighted share of 2-4 unit rental properties whose current individual owner developed them (OWNENT 1, HOWACQ 1): a sourced lower bound on individuals who build and hold"
+    },
     "definition": "OWNENT 1 (individual investor) and YRPROPACQ_R acquired more than 10 years before the survey, among 2-4 unit properties (NUMCAT_R 01)"
    },
-   "rent_growth": {
-    "series": "CUUR0000SEHA annual average (data/frozen/bls_cpi_ppi, D-296)",
+   "us_city_average_cpi_rent_growth": {
+    "series": "CUUR0000SEHA: CPI-U rent of primary residence, U.S. city average, all urban consumers, annual average (data/frozen/bls_cpi_ppi, D-296); a national series, not a state figure",
     "years": [
      2015,
      2025
     ],
-    "growth": 0.0427888528058038
+    "growth": 0.0427888528058038,
+    "use": "reported only; not an input (D-311: rb_rent_growth is 0 for every type)"
+   },
+   "rent_age_gradient": -0.012939979973338052,
+   "rent_floor": {
+    "u2": 0.9648456570134597,
+    "u34": 0.9967541482109936,
+    "u5p": 1.0
+   },
+   "patient_share_search": {
+    "rule": "D-311 (i): a public file recording the builder or developer type of new 2-4 unit buildings with at least 100 sample records; otherwise (ii)",
+    "searched": [
+     {
+      "source": "Survey of Construction public use file (download item 5)",
+      "finding": "new single-family houses only (socmicro_info.pdf: houses built for sale, contractor-built, owner-built, built for rent); no 2-4 unit buildings"
+     },
+     {
+      "source": "Rental Housing Finance Survey PUF 2015, 2021 (HOWACQ 1: purchased the land then developed)",
+      "finding": "15 (2015) and 17 (2021) 2-4 unit properties developed by their current owner, of any age; year built of the building is recorded only for multi-building properties; under 100 records"
+     },
+     {
+      "source": "American Housing Survey",
+      "finding": "not downloaded; it surveys occupied homes and their occupants, not the builder type of new 2-4 unit buildings"
+     },
+     {
+      "source": "Nonemployer Statistics and County Business Patterns (NAICS 2361)",
+      "finding": "counts of builders, not who builds 2-4 unit buildings"
+     }
+    ],
+    "result": "(ii) used: RHFS holding-period share, labelled judgment, with the D-311 range"
    },
    "gc": {
     "year": 2022,
@@ -1313,7 +1363,14 @@
      3.5,
      10.5,
      20.5
-    ]
+    ],
+    "state_row_medians": [
+     1391.0,
+     1144.0,
+     1136.0,
+     980.0
+    ],
+    "state_age_gradient": -0.016839841740411907
    },
    "value_b25107": {
     "state_log_premium": 0.6524246090362048,
@@ -1324,7 +1381,14 @@
      3.5,
      10.5,
      20.5
-    ]
+    ],
+    "state_row_medians": [
+     387500.0,
+     331700.0,
+     249500.0,
+     244300.0
+    ],
+    "state_age_gradient": -0.043433090252338616
    },
    "owner_occupied_state_share": 0.20879979172090601,
    "pums": {
@@ -1421,15 +1485,51 @@
     "file": "2015_rhfspuf2015final_10162026.csv",
     "share": 0.426617868661192,
     "properties": 193,
+    "label": "judgment (D-311 (ii)): the holding-period share stands in for who builds; no source records the builder type of new 2-4 unit buildings with 100 or more records",
+    "range": {
+     "min": 0.030338151637115,
+     "mode": 0.426617868661192,
+     "max": 0.426617868661192,
+     "min_definition": "weighted share of 2-4 unit rental properties whose current individual owner developed them (OWNENT 1, HOWACQ 1): a sourced lower bound on individuals who build and hold"
+    },
     "definition": "OWNENT 1 (individual investor) and YRPROPACQ_R acquired more than 10 years before the survey, among 2-4 unit properties (NUMCAT_R 01)"
    },
-   "rent_growth": {
-    "series": "CUUR0000SEHA annual average (data/frozen/bls_cpi_ppi, D-296)",
+   "us_city_average_cpi_rent_growth": {
+    "series": "CUUR0000SEHA: CPI-U rent of primary residence, U.S. city average, all urban consumers, annual average (data/frozen/bls_cpi_ppi, D-296); a national series, not a state figure",
     "years": [
      2008,
      2018
     ],
-    "growth": 0.027565138023746272
+    "growth": 0.027565138023746272,
+    "use": "reported only; not an input (D-311: rb_rent_growth is 0 for every type)"
+   },
+   "rent_age_gradient": -0.016839841740411907,
+   "rent_floor": {
+    "u2": 0.9936246997135925,
+    "u34": 1.0,
+    "u5p": 1.0
+   },
+   "patient_share_search": {
+    "rule": "D-311 (i): a public file recording the builder or developer type of new 2-4 unit buildings with at least 100 sample records; otherwise (ii)",
+    "searched": [
+     {
+      "source": "Survey of Construction public use file (download item 5)",
+      "finding": "new single-family houses only (socmicro_info.pdf: houses built for sale, contractor-built, owner-built, built for rent); no 2-4 unit buildings"
+     },
+     {
+      "source": "Rental Housing Finance Survey PUF 2015, 2021 (HOWACQ 1: purchased the land then developed)",
+      "finding": "15 (2015) and 17 (2021) 2-4 unit properties developed by their current owner, of any age; year built of the building is recorded only for multi-building properties; under 100 records"
+     },
+     {
+      "source": "American Housing Survey",
+      "finding": "not downloaded; it surveys occupied homes and their occupants, not the builder type of new 2-4 unit buildings"
+     },
+     {
+      "source": "Nonemployer Statistics and County Business Patterns (NAICS 2361)",
+      "finding": "counts of builders, not who builds 2-4 unit buildings"
+     }
+    ],
+    "result": "(ii) used: RHFS holding-period share, labelled judgment, with the D-311 range"
    },
    "gc": {
     "year": 2017,
@@ -2789,7 +2889,14 @@
      4.5,
      14.5,
      24.5
-    ]
+    ],
+    "state_row_medians": [
+     1444.0,
+     1403.0,
+     1300.0,
+     1182.0
+    ],
+    "state_age_gradient": -0.007527055089658896
    },
    "value_b25107": {
     "state_log_premium": 0.38319920827381776,
@@ -2800,7 +2907,14 @@
      4.5,
      14.5,
      24.5
-    ]
+    ],
+    "state_row_medians": [
+     337900.0,
+     294400.0,
+     246300.0,
+     227500.0
+    ],
+    "state_age_gradient": -0.02167284899056701
    },
    "owner_occupied_state_share": 0.05294759825327511,
    "pums": {
@@ -2897,15 +3011,51 @@
     "file": "2021_rhfspuf2021_v1_1.csv",
     "share": 0.39505817634799095,
     "properties": 318,
+    "label": "judgment (D-311 (ii)): the holding-period share stands in for who builds; no source records the builder type of new 2-4 unit buildings with 100 or more records",
+    "range": {
+     "min": 0.020515638399044026,
+     "mode": 0.39505817634799095,
+     "max": 0.39505817634799095,
+     "min_definition": "weighted share of 2-4 unit rental properties whose current individual owner developed them (OWNENT 1, HOWACQ 1): a sourced lower bound on individuals who build and hold"
+    },
     "definition": "OWNENT 1 (individual investor) and YRPROPACQ_R acquired more than 10 years before the survey, among 2-4 unit properties (NUMCAT_R 01)"
    },
-   "rent_growth": {
-    "series": "CUUR0000SEHA annual average (data/frozen/bls_cpi_ppi, D-296)",
+   "us_city_average_cpi_rent_growth": {
+    "series": "CUUR0000SEHA: CPI-U rent of primary residence, U.S. city average, all urban consumers, annual average (data/frozen/bls_cpi_ppi, D-296); a national series, not a state figure",
     "years": [
      2012,
      2022
     ],
-    "growth": 0.035821521519083355
+    "growth": 0.035821521519083355,
+    "use": "reported only; not an input (D-311: rb_rent_growth is 0 for every type)"
+   },
+   "rent_age_gradient": -0.007527055089658896,
+   "rent_floor": {
+    "u2": 1.0035729667131108,
+    "u34": 0.9851889455861967,
+    "u5p": 1.0
+   },
+   "patient_share_search": {
+    "rule": "D-311 (i): a public file recording the builder or developer type of new 2-4 unit buildings with at least 100 sample records; otherwise (ii)",
+    "searched": [
+     {
+      "source": "Survey of Construction public use file (download item 5)",
+      "finding": "new single-family houses only (socmicro_info.pdf: houses built for sale, contractor-built, owner-built, built for rent); no 2-4 unit buildings"
+     },
+     {
+      "source": "Rental Housing Finance Survey PUF 2015, 2021 (HOWACQ 1: purchased the land then developed)",
+      "finding": "15 (2015) and 17 (2021) 2-4 unit properties developed by their current owner, of any age; year built of the building is recorded only for multi-building properties; under 100 records"
+     },
+     {
+      "source": "American Housing Survey",
+      "finding": "not downloaded; it surveys occupied homes and their occupants, not the builder type of new 2-4 unit buildings"
+     },
+     {
+      "source": "Nonemployer Statistics and County Business Patterns (NAICS 2361)",
+      "finding": "counts of builders, not who builds 2-4 unit buildings"
+     }
+    ],
+    "result": "(ii) used: RHFS holding-period share, labelled judgment, with the D-311 range"
    },
    "gc": {
     "year": 2017,

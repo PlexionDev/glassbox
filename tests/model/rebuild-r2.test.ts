@@ -15,11 +15,11 @@ import type { Cell } from "../../turbo/src/options.ts";
 const c: RCounty = { geoid: "99001", state: "42", dollarYear: 2024, medianValue: 250000, medianRent: 1200, ptaxRate: 0.015,
   hardPerUnit: { u1: 300000, u2: 160000, u34: 150000, u5p: 120000 }, landPerSqft: 4, roomLotSqft: 9000, feePerUnit: 6000, incomeMedian: 80000, incomeP80: 140000,
   rentPremium: { u2: 1.5, u34: 1.45, u5p: 1.4 }, valuePremium: { sf: 1.8, attached: 1.75 },
-  loanLimit: { u2: 800000, u3: 950000, u4: 1100000 }, fhaDownShare: 0.035, rentGrowth: 0.03, gcShare: 0.15, buildingCodeFrom: 3 };
+  loanLimit: { u2: 800000, u3: 950000, u4: 1100000 }, fhaDownShare: 0.035, ageGradient: -0.013, rentFloor: { u2: 0.97, u34: 1, u5p: 1 }, gcShare: 0.15, buildingCodeFrom: 3 };
 const d: RDraw = { treasury: 0.0429, treasury0: 0.0429, k: 0.75, softCostShare: 0.215, opexShare: 0.32, ptaxReference: 0.0105, parkingPerUnit: 1.5,
   parkingCostPerSpace: 10000, approvalMonths: 2.5, months: { sf: 9, u2_4: 12, u5_19: 18, sale: 3 }, premium: { sf_sale: 0.045, u2_4: 0.0475, u5_19: 0.0525 },
   demolition: 25000, oldHomePriceRatio: 0.8, smallLotSqft: 4000, hardVsValuation: 1, ownerMortgageSpread: 0.02, ownerPaymentToIncome: 0.28, constructionSpread: 0.03,
-  rentDraw: 1, valueDraw: 1, sigmaL: 0.5, sellingCost: 0.06, holdYears: 10, pOwnerOccupant: 0.02, rentalCredit: 0.75, selfPerformFactor: 1, pPatient: 0.03,
+  rentDraw: 1, valueDraw: 1, sigmaL: 0.5, sellingCost: 0.06, holdYears: 10, pOwnerOccupant: 0.02, rentalCredit: 0.75, rentGrowth: 0, selfPerformFactor: 1, pPatient: 0.03,
   patientHoldYears: 25, pNonprofit: 0.005, nonprofitDscr: 1.15, lihtcPvShare: 0.7, creditPrice: 0.85, commercialLtv: 0.8, commercialDscr: 1.25,
   ibcStep: 0.05, sprinklerPerUnit: 6000, accessibility4p: 0.005 };
 const vacantRoom: Cell = { lot: "room", existing: "vacant" };
@@ -225,7 +225,7 @@ test("R3: each type's own terms (self-performing cost, patient growth and horizo
   const sp = evaluate("duplex_rent", vacantRoom, "self_performing", c, d, ctx);
   assert.ok(Math.abs(sp.lines.hard_cost! - dev.lines.hard_cost! * (1 - c.gcShare)) < 1e-6);
   const pat = evaluate("duplex_rent", vacantRoom, "patient_holder", c, d, ctx);
-  assert.ok(pat.flows.length > dev.flows.length && pat.R! > dev.R!, "longer hold with rent growth");
+  assert.ok(pat.flows.length > dev.flows.length && pat.H < dev.H, "longer hold and a lower yield premium, no growth (D-311)");
   const np = evaluate("duplex_rent", vacantRoom, "nonprofit", { ...c, medianRent: 2500 }, d, ctx);
   assert.ok(np.lines.lihtc_equity! > 0);
   assert.equal(evaluate("duplex_rent", vacantRoom, "owner_occupant", c, d, ctx).H, d.treasury + d.pOwnerOccupant);
@@ -238,6 +238,50 @@ test("R3: the financing line: 4 units residential with no commercial gate; 5+ co
   assert.ok(r.lines.commercial_debt_service! > 0);
   assert.equal(evaluate("fourplex_rent", vacantRoom, "professional_developer", c, d, ctx).lines.commercial_debt_service, undefined);
   assert.equal(UNITS.u5_19_rent > 4, true);
+});
+
+// ---------------------------------------------------------------- D-311: yield basis, aging, labelled share
+test("D-311 basis: no type counts rent growth on its yield-basis hurdle (rb_rent_growth fixed at 0)", async () => {
+  const { parse } = await import("yaml");
+  const p = (parse(readFileSync("turbo/assumptions/rebuild_r2r3.yaml", "utf8")) as { parameters: { id: string; value: number; distribution: { type: string } }[] }).parameters.find((x) => x.id === "rb_rent_growth")!;
+  assert.equal(p.value, 0);
+  assert.equal(p.distribution.type, "fixed");
+  const flat = { ...c, ageGradient: 0 };
+  for (const t of BUILDER_TYPES) for (const o of TYPE_OPTIONS[t]) {
+    if (!o.endsWith("_rent")) continue;
+    const r = evaluate(o, vacantRoom, t, flat, d, ctx);
+    if (!r.feasible) continue;
+    const start = schedule(d.approvalMonths, o === "u5_19_rent" ? d.months.u5_19 : d.months.u2_4, 0);
+    const first = r.flows[start.approval + start.construction + 1]!, later = r.flows[r.flows.length - 2]!;
+    assert.ok(Math.abs(first - later) < 1e-6, `${t} ${o}: NOI grows on a yield-basis hurdle`);
+  }
+});
+
+test("D-311 aging: the new-unit premium ages along the gradient down to the product's all-stock rent, never below", () => {
+  const r = evaluate("duplex_rent", vacantRoom, "professional_developer", c, d, ctx);
+  const start = schedule(d.approvalMonths, d.months.u2_4, 0), s0 = start.approval + start.construction;
+  const m1 = r.flows[s0 + 1]!, m60 = r.flows[s0 + 61]!;
+  assert.ok(m60 < m1, "rent falls with age");
+  const rent0 = c.medianRent * c.rentPremium.u2, floor = c.medianRent * c.rentFloor.u2;
+  assert.ok(Math.abs(r.lines.rent_per_unit_month_at_10_years! - Math.max(floor, rent0 * Math.exp(c.ageGradient * 10))) < 1e-9);
+  const old = evaluate("duplex_rent", vacantRoom, "patient_holder", { ...c, ageGradient: -0.5 }, d, ctx);
+  const tail = old.flows[old.flows.length - 2]!;
+  const taxExcess = (c.ptaxRate - d.ptaxReference) * (old.lines.total_capital! - old.lines.demolition!);
+  assert.ok(Math.abs(tail - (2 * floor * 12 * (1 - d.opexShare) - taxExcess) / 12) < 1e-6, "floored at the all-stock rent");
+  const none = evaluate("duplex_rent", vacantRoom, "professional_developer", { ...c, ageGradient: 0.05 }, d, ctx);
+  assert.ok(Math.abs(none.flows[s0 + 1]! - none.flows[s0 + 61]!) < 1e-6, "a rising gradient is not used");
+});
+
+test("D-311 share: the patient-holder share is labelled judgment with its range, after the sourced search", () => {
+  const x = JSON.parse(readFileSync("validation/builder_econ/r2_inputs.json", "utf8"));
+  for (const k of ["pa_2025", "mpls_2018", "austin_2022"]) {
+    const c0 = x.cases[k];
+    assert.match(c0.rhfs.label, /^judgment/);
+    assert.ok(c0.rhfs.range.min > 0 && c0.rhfs.range.min < c0.rhfs.range.mode && c0.rhfs.range.mode === c0.rhfs.range.max && c0.rhfs.range.max === c0.rhfs.share);
+    assert.ok(c0.patient_share_search.searched.length >= 3 && /\(ii\)/.test(c0.patient_share_search.result));
+    assert.match(c0.us_city_average_cpi_rent_growth.series, /U\.S\. city average/);
+    assert.ok(c0.rent_age_gradient <= 0);
+  }
 });
 
 // ---------------------------------------------------------------- isolation: production and freeze-3 never read the rebuild
