@@ -1,0 +1,81 @@
+{
+ "experiment": "E-186",
+ "amendment": 1,
+ "kind": "dated amendment before scoring (three unspecified scoring details only)",
+ "date": "2026-10-26",
+ "decision": "D-307",
+ "ruling": "Paul (2026-10-26), verbatim: \"Wait to score E-186 until R2 and R3 pass; don't spend its single score on freeze-3's known-defective economics. Now, before any score, push a dated amendment that fixes the three unspecified details (the form of the national uptake rate, how the 80% ranges are built, and the legal options per parcel at each starting year), keeping the registered dependence on the rebuilt builder layer.\"",
+ "registration": "validation/registrations/e186_registration.json",
+ "registration_sha256": "c00b5abc7c35550f7f3a959b3c07ce94a9dd920a0888843939eb2f7f488d463b",
+ "registration_commit": "55ac49424966f6f3e43195e1ea40f6b78250d44e",
+ "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+ "registration_unchanged": true,
+ "nothing_scored": true,
+ "outcomes_read": false,
+ "outcomes_note": "Written from code, assumption files, decision records and the registration only. No test-window outcome, no fit-window permit value and no year-built value was read; the year-built gate stays closed (no scoring_commit).",
+ "scoring_condition": "unchanged and restated: E-186 is scored once, only after R2 and R3 of docs/BUILDER-ECONOMICS-REBUILD.md pass (D-307), on the frozen rebuilt builder layer (registration builder_layer_interface). Freeze-3's T1/T2 economics are never used for the score.",
+ "details": [
+  {
+   "id": "uptake_form",
+   "question": "the form of the one national uptake per feasible parcel-option (registration candidate and benchmark; plan section 7.1)",
+   "fixed": {
+    "form": "expected units(county c, building type b, outcome year o+1) = A_k,b x E_k,c,b,o, the lot-class model's uptake form: level x pencil share x exposure (cli/calibrate-sigma.ts Method and levels(); D-051, D-057), here with one level per building type for every county",
+    "exposure": "E_k,c,b,o = the sum over parcels (candidate) or over lot classes times their parcel counts (benchmark, plan section 6) of legal(b, o) x fits(b) x q(b, o), where legal is detail 3, fits is Part A step 3 at the E-185 central judgment values, and q is the frozen builder layer's pencil share for option b at origin o where the registration runs the pro forma (P1 fields), otherwise 1 (physical fit only, plan section 1); the neutral shared-lot rule (D-288, model/src/siteInventory.ts) then caps each parcel's combined yearly rate at the parcel, as the registration says",
+    "level": "A_k,b = (sum of BPS units of type b over the fit counties and outcome years 1995-2009) / (sum of E_k,c,b,o over the same rows, o = outcome year - 1): the closed-form Poisson maximum-likelihood level of cli/calibrate-sigma.ts levels() with a single level ('all'), fitted separately for each approach k and each type b",
+    "national": "one level per building type, the same for every county: no county-type split and no home-value term (the registration's 'one national uptake'); the level is in units, so no units-per-building factor enters",
+    "fit_rows": "outcome years 1995-2009 only (origins 1994-2008), all 11 counties. The uptake fit is not a fit of the eligible_lots, lot_room or demand family, so the registration's lock rule removes no county from it; the lot-class relationships of plan section 6 keep their lock exclusions unchanged"
+   },
+   "sources": [
+    "cli/calibrate-sigma.ts (header Method; levels() closed form)",
+    "D-051, D-057 (uptake level per eligible lot, Poisson fit)",
+    "docs/BUILDER-ECONOMICS-R1.md section 4.3 (national uptake per lot fitted on 1995-2009 only)",
+    "D-288 and model/src/siteInventory.ts (shared-lot rule)"
+   ]
+  },
+  {
+   "id": "ranges_80",
+   "question": "how the 80% ranges of H3 and H4 (and the quantiles WIS needs) are built",
+   "fixed": {
+    "draws": 5000,
+    "draws_source": "assumptions/baseline.yaml `draws` (production count)",
+    "seed": 20261026,
+    "seed_source": "the registration's seed",
+    "per_draw": "(a) every assumption parameter drawn from its stated distribution by the model's sampler (drawParameters), including the frozen builder layer's own parameter draws; (b) the uptake levels A_k,b refitted on a county bootstrap of the 11 counties' fit-window rows (counties resampled with replacement, as cli/calibrate-sigma.ts resamples tuning counties); judgment values at their central settings (S1 moves them one at a time, report only)",
+    "quantiles": "type-7 quantiles of the draws (model/src/stats.ts quantile and quantiles) at the protocol's required levels 0.1, 0.25, 0.5, 0.75 and 0.9 (validation/protocol_v2.json scores.quantiles_required); the 80% range is P10 to P90; WIS on log(units + 1) as the protocol defines it",
+    "pairing": "both approaches use the same draws (same parameter draws and the same bootstrap county picks in each draw), so losses are paired",
+    "h4": "the hidden county's lot-class estimate uses the same draws, with the lot-class relationships and the uptake refitted without that county in each draw"
+   },
+   "sources": [
+    "assumptions/baseline.yaml (draws 5000)",
+    "model/src/stats.ts (type-7 quantiles, QUANTILE_LEVELS)",
+    "validation/protocol_v2.json scores (WIS, quantiles_required, coverage_80)",
+    "cli/calibrate-sigma.ts (county bootstrap of the uptake fit)"
+   ]
+  },
+  {
+   "id": "legal_options",
+   "question": "which options are legal on each parcel at each origin (2009-2024 for the test, 1994-2008 for the fit)",
+   "fixed": {
+    "scenario": "current law only: the registration names no policy scenario",
+    "options": "new buildings of 1, 2, 3-4 and 5+ units, the outcome's building types",
+    "state_law": "Pennsylvania enacted no zoning or permitting statute that changes these options in 1994-2024 (D-268 diagnosis: production's Pennsylvania current law moves nothing); the law package's reach map covers bills only (HB 2186, SB 1346, HB 2185, none enacted; packages/law/README.md), so it reaches no parcel at any origin and no lever is on",
+    "dated_rules": "code, accessibility and lending rules in force at each origin come from the dated rules register (validation/rules_register.json through turbo/src/rules.ts, D-248), as the builder layer reads them; a rule unknown on a date stays unknown, never assumed",
+    "one_unit": "by right on every residential parcel and residential vacant land parcel (use by the D-042 residential clause)",
+    "two_and_3_4": "local zoning status unknown, treated as by right, the same everywhere (turbo/assumptions/t2_zoning_status.json defaults: duplex and fourplex unknown; the 'unknown as by right' case, as E-184 uses it, docs/BUILDER-ECONOMICS-R1.md section 4.1; D-136)",
+    "five_plus": "on ordinary single-family parcels: a relief path (D-242), whose odds must be evidence-based and set before scoring; no evidence-based odds exist in the repository (T2 category 2: out of the choice set and reported, turbo/assumptions/t2_zoning_status.json), so 5+ is out of the choice set there and the count of such parcels is reported. Elsewhere 5+ is legal only where the parcel's existing use is already multi-family residential of 5+ units by its county use code",
+    "same_for_both": "the same legal set enters the parcel-level and lot-class approaches"
+   },
+   "sources": [
+    "D-268 (Pennsylvania current law)",
+    "packages/law/README.md (reach map: bills only)",
+    "validation/rules_register.json, turbo/src/rules.ts (D-248)",
+    "turbo/assumptions/t2_zoning_status.json (D-240)",
+    "docs/BUILDER-ECONOMICS-R1.md section 4.1 (E-184 zoning treatment)",
+    "D-242 (5+ relief path)",
+    "D-136 (no place-specific rule)"
+   ]
+  }
+ ],
+ "does_not_change": "the registration file (unchanged, SHA-256 above), its dependence on the rebuilt builder layer, H0 to H4 and their thresholds, R1 to R3 and S1, the window, fit years, seed, universe, groups, gate (report only), labels ('not validated'; 'tested on outcomes already seen in part; report only'), the leakage rules, and every freeze-3 record, registered score and model code",
+ "recorded_before_scoring": true
+}

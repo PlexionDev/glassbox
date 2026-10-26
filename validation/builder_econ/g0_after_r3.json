@@ -1,0 +1,5142 @@
+{
+ "stage": "r3",
+ "label": "NEXT VERSION, development data only (E-184 gate G0); not freeze-3, not production",
+ "draw": "central (every parameter at its stated central value; fee z = 0) and 400 draws (seed 20261020)",
+ "rho": {
+  "rent": 0.7497,
+  "value": 0.8801,
+  "hard": 0.4077,
+  "land": 0.7412
+ },
+ "types": [
+  "owner_occupant",
+  "existing_landowner",
+  "self_performing",
+  "patient_holder",
+  "professional_developer",
+  "nonprofit"
+ ],
+ "realistic_min_share": 0.05,
+ "g0": {
+  "pa_counties_with_2_4_permits": 35,
+  "pa_cleared_central": 29,
+  "threshold": 18,
+  "pa_cleared_by_type": {
+   "owner_occupant": 1,
+   "existing_landowner": 8,
+   "self_performing": 15,
+   "patient_holder": 29,
+   "professional_developer": 8,
+   "nonprofit": 0
+  },
+  "pa_cleared_in_half_of_draws": 26,
+  "pa_cleared_in_any_draw": 33,
+  "pa_without_2_4_permits": 19,
+  "clearing_share_with": 0.8286,
+  "clearing_share_without": 0.4737,
+  "lower_where_none_built": true,
+  "mpls_2018_clears": true,
+  "mpls_best_margin": 1.2568,
+  "austin_2022_clears": true,
+  "austin_best_margin": 1.0272,
+  "median_best_margin_pa_built": 0.2657,
+  "median_rent_multiple_needed_pa_built_rentals": 0.8187,
+  "pa_built_clearing_when_one_input_moves": {
+   "premium_2_4_at_range_min": 29,
+   "land_surplus_share_0": 29,
+   "hard_cost_x0_85": 32,
+   "rentals_only": 29,
+   "sales_only": 15,
+   "patient_rent_growth_0": 16,
+   "patient_premium_at_range_max": 20,
+   "owner_occupant_premium_at_range_max": 29,
+   "self_perform_saving_x0_5": 29
+  },
+  "pa_none_clearing_when_one_input_moves": {
+   "premium_2_4_at_range_min": 9,
+   "land_surplus_share_0": 9,
+   "hard_cost_x0_85": 17,
+   "rentals_only": 9,
+   "sales_only": 0,
+   "patient_rent_growth_0": 1,
+   "patient_premium_at_range_max": 4,
+   "owner_occupant_premium_at_range_max": 9,
+   "self_perform_saving_x0_5": 9
+  },
+  "pass": true
+ },
+ "cases": {
+  "pa_2025": {
+   "case": "pa_2025",
+   "state": "42",
+   "origin": 2025,
+   "cost_dollar_year": 2024,
+   "treasury": 0.04293212851405622,
+   "counties": [
+    {
+     "geoid": "42001",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0203,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1525,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2513
+      },
+      "3-4": {
+       "owner_occupant": 0.0203,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1525,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2513
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.2072,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.079,
+     "pencil_share_mean_400": 0.0826,
+     "share_of_draws_clearing": 0.8375,
+     "rent_multiple_needed_rentals": 0.8041,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1115,
+      "rent_premium_u2": 1.2003,
+      "rent_premium_u34": 1.24,
+      "new_2_4_rent_u34": 1383,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 1.7493,
+      "fee": 12077,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.0832,
+      "qualifying_share_duplex": 0.2442
+     },
+     "financing_line": {
+      "capital_per_home_4": 210625,
+      "owner_occupant_equity_per_home_4_fha": 7372,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35869,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.0025,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42003",
+     "units_2_4_last3": 64,
+     "with_2_4_permits": true,
+     "density_class": "urban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0295,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0694,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3252
+      },
+      "3-4": {
+       "owner_occupant": 0.0295,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0694,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3252
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "self_performing",
+      "patient_holder"
+     ],
+     "best_margin_central": 0.8552,
+     "best_at": "self_performing fourplex_sale small/vacant",
+     "pencil_share_central": 0.4089,
+     "pencil_share_mean_400": 0.2194,
+     "share_of_draws_clearing": 0.9625,
+     "rent_multiple_needed_rentals": 0.7444,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": true,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1153,
+      "rent_premium_u2": 1.382,
+      "rent_premium_u34": 1.4277,
+      "new_2_4_rent_u34": 1646,
+      "hard_u2": 162951,
+      "hard_u34": 155188,
+      "land_per_sqft": 3.7098,
+      "fee": 5146,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1107,
+      "qualifying_share_duplex": 0.2664
+     },
+     "financing_line": {
+      "capital_per_home_4": 218819,
+      "owner_occupant_equity_per_home_4_fha": 7659,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 27875,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.48,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": null
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.9524
+     }
+    },
+    {
+     "geoid": "42007",
+     "units_2_4_last3": 16,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0419,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0875,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2948
+      },
+      "3-4": {
+       "owner_occupant": 0.0419,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0875,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2948
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.0913,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.079,
+     "pencil_share_mean_400": 0.0516,
+     "share_of_draws_clearing": 0.5775,
+     "rent_multiple_needed_rentals": 0.913,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 890,
+      "rent_premium_u2": 1.4025,
+      "rent_premium_u34": 1.4489,
+      "new_2_4_rent_u34": 1290,
+      "hard_u2": 153239,
+      "hard_u34": 148485,
+      "land_per_sqft": 1.3177,
+      "fee": 11899,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1892,
+      "qualifying_share_duplex": 0.2215
+     },
+     "financing_line": {
+      "capital_per_home_4": 213716,
+      "owner_occupant_equity_per_home_4_fha": 7480,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 39056,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.969
+     }
+    },
+    {
+     "geoid": "42009",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0213,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1259,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.277
+      },
+      "3-4": {
+       "owner_occupant": 0.0213,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1259,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.277
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": false,
+     "types_clearing_central": [],
+     "best_margin_central": -0.0022,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0,
+     "pencil_share_mean_400": 0.0169,
+     "share_of_draws_clearing": 0.24,
+     "rent_multiple_needed_rentals": 1.0023,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": false,
+      "land_surplus_share_0": false,
+      "hard_cost_x0_85": true,
+      "rentals_only": false,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": false,
+      "self_perform_saving_x0_5": false
+     },
+     "inputs": {
+      "median_rent": 784,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1040,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 0.652,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1134,
+      "qualifying_share_duplex": 0.1876
+     },
+     "financing_line": {
+      "capital_per_home_4": 205035,
+      "owner_occupant_equity_per_home_4_fha": 7176,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35611,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42011",
+     "units_2_4_last3": 102,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0073,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1133,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3036
+      },
+      "3-4": {
+       "owner_occupant": 0.0073,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1133,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3036
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "existing_landowner",
+      "self_performing",
+      "patient_holder",
+      "professional_developer"
+     ],
+     "best_margin_central": 1.235,
+     "best_at": "self_performing fourplex_sale small/vacant",
+     "pencil_share_central": 0.1985,
+     "pencil_share_mean_400": 0.1532,
+     "share_of_draws_clearing": 0.975,
+     "rent_multiple_needed_rentals": 0.6965,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": true,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1181,
+      "rent_premium_u2": 1.3209,
+      "rent_premium_u34": 1.3646,
+      "new_2_4_rent_u34": 1612,
+      "hard_u2": 124594,
+      "hard_u34": 155405,
+      "land_per_sqft": 2.3554,
+      "fee": 12077,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.0219,
+      "qualifying_share_duplex": 0.333
+     },
+     "financing_line": {
+      "capital_per_home_4": 225469,
+      "owner_occupant_equity_per_home_4_fha": 7891,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 29231,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.2975,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": null
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 1.2473
+     }
+    },
+    {
+     "geoid": "42013",
+     "units_2_4_last3": 68,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0052,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0878,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3311
+      },
+      "3-4": {
+       "owner_occupant": 0.0052,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0878,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3311
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.4809,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.3951,
+     "pencil_share_mean_400": 0.3895,
+     "share_of_draws_clearing": 1,
+     "rent_multiple_needed_rentals": 0.5496,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 885,
+      "rent_premium_u2": 1.7804,
+      "rent_premium_u34": 1.8393,
+      "new_2_4_rent_u34": 1628,
+      "hard_u2": 208010,
+      "hard_u34": 117954,
+      "land_per_sqft": 1.017,
+      "fee": 12077,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.045,
+      "qualifying_share_duplex": 0.1164
+     },
+     "financing_line": {
+      "capital_per_home_4": 179165,
+      "owner_occupant_equity_per_home_4_fha": 6271,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 26876,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.7,
+      "gate_pass_share_owner_occupant_4": 0.0675,
+      "why_5p_infeasible_central": null
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.5671
+     }
+    },
+    {
+     "geoid": "42015",
+     "units_2_4_last3": 4,
+     "with_2_4_permits": true,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0193,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1498,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2551
+      },
+      "3-4": {
+       "owner_occupant": 0.0193,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1498,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2551
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.1176,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.079,
+     "pencil_share_mean_400": 0.0695,
+     "share_of_draws_clearing": 0.6675,
+     "rent_multiple_needed_rentals": 0.8811,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 901,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1195,
+      "hard_u2": 142372,
+      "hard_u34": 141638,
+      "land_per_sqft": 0.8035,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.084,
+      "qualifying_share_duplex": 0.2294
+     },
+     "financing_line": {
+      "capital_per_home_4": 206220,
+      "owner_occupant_equity_per_home_4_fha": 7218,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 37732,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.9948
+     }
+    },
+    {
+     "geoid": "42019",
+     "units_2_4_last3": 116,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.1117,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1024,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.21
+      },
+      "3-4": {
+       "owner_occupant": 0.1117,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1024,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.21
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "owner_occupant",
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "owner_occupant",
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "owner_occupant",
+      "existing_landowner",
+      "self_performing",
+      "patient_holder",
+      "professional_developer"
+     ],
+     "best_margin_central": 0.6543,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.4417,
+     "pencil_share_mean_400": 0.4183,
+     "share_of_draws_clearing": 1,
+     "rent_multiple_needed_rentals": 0.4487,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": true,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1041,
+      "rent_premium_u2": 1.6973,
+      "rent_premium_u34": 1.7535,
+      "new_2_4_rent_u34": 1825,
+      "hard_u2": 137811,
+      "hard_u34": 105750,
+      "land_per_sqft": 2.1878,
+      "fee": 11923,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.2947,
+      "qualifying_share_duplex": 0.379
+     },
+     "financing_line": {
+      "capital_per_home_4": 168487,
+      "owner_occupant_equity_per_home_4_fha": 5897,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 48766,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.0025,
+      "gate_pass_share_owner_occupant_4": 0.4075,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.7674
+     }
+    },
+    {
+     "geoid": "42021",
+     "units_2_4_last3": 7,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0112,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.066,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.347
+      },
+      "3-4": {
+       "owner_occupant": 0.0112,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.066,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.347
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.0716,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.079,
+     "pencil_share_mean_400": 0.0573,
+     "share_of_draws_clearing": 0.495,
+     "rent_multiple_needed_rentals": 0.929,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 739,
+      "rent_premium_u2": 1.4901,
+      "rent_premium_u34": 1.5394,
+      "new_2_4_rent_u34": 1138,
+      "hard_u2": 158021,
+      "hard_u34": 137305,
+      "land_per_sqft": 1.1226,
+      "fee": 12077,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.068,
+      "qualifying_share_duplex": 0.1652
+     },
+     "financing_line": {
+      "capital_per_home_4": 199568,
+      "owner_occupant_equity_per_home_4_fha": 6985,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35483,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8689
+     }
+    },
+    {
+     "geoid": "42023",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.011,
+       "existing_landowner": 0.1808,
+       "self_performing": 0,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.4131
+      },
+      "3-4": {
+       "owner_occupant": 0.011,
+       "existing_landowner": 0.1808,
+       "self_performing": 0,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.4131
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": false,
+     "types_clearing_central": [],
+     "best_margin_central": -0.3062,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0,
+     "pencil_share_mean_400": 0,
+     "share_of_draws_clearing": 0.0025,
+     "rent_multiple_needed_rentals": 1.2891,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": false,
+      "land_surplus_share_0": false,
+      "hard_cost_x0_85": false,
+      "rentals_only": false,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": false,
+      "self_perform_saving_x0_5": false
+     },
+     "inputs": {
+      "median_rent": 689,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 914,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 1.1329,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1248,
+      "qualifying_share_duplex": 0.0884
+     },
+     "financing_line": {
+      "capital_per_home_4": 206647,
+      "owner_occupant_equity_per_home_4_fha": 7233,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35719,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42025",
+     "units_2_4_last3": 10,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0473,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0883,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2886
+      },
+      "3-4": {
+       "owner_occupant": 0.0473,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0883,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2886
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.1282,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.079,
+     "pencil_share_mean_400": 0.0671,
+     "share_of_draws_clearing": 0.6825,
+     "rent_multiple_needed_rentals": 0.8798,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 994,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1318,
+      "hard_u2": 153927,
+      "hard_u34": 144557,
+      "land_per_sqft": 0.8838,
+      "fee": 12077,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.2297,
+      "qualifying_share_duplex": 0.2058
+     },
+     "financing_line": {
+      "capital_per_home_4": 207317,
+      "owner_occupant_equity_per_home_4_fha": 7256,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 37800,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.9391
+     }
+    },
+    {
+     "geoid": "42027",
+     "units_2_4_last3": 118,
+     "with_2_4_permits": true,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0221,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1027,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2995
+      },
+      "3-4": {
+       "owner_occupant": 0.0221,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1027,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2995
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "existing_landowner",
+      "self_performing",
+      "patient_holder",
+      "professional_developer"
+     ],
+     "best_margin_central": 1.2449,
+     "best_at": "self_performing fourplex_sale small/vacant",
+     "pencil_share_central": 0.1598,
+     "pencil_share_mean_400": 0.1665,
+     "share_of_draws_clearing": 0.97,
+     "rent_multiple_needed_rentals": 0.7305,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": true,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1207,
+      "rent_premium_u2": 1.3096,
+      "rent_premium_u34": 1.3529,
+      "new_2_4_rent_u34": 1633,
+      "hard_u2": 154919,
+      "hard_u34": 163503,
+      "land_per_sqft": 2.7296,
+      "fee": 13407,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.0878,
+      "qualifying_share_duplex": 0.2513
+     },
+     "financing_line": {
+      "capital_per_home_4": 241681,
+      "owner_occupant_equity_per_home_4_fha": 8459,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 45886,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 1.0554
+     }
+    },
+    {
+     "geoid": "42033",
+     "units_2_4_last3": 10,
+     "with_2_4_permits": true,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0451,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0954,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2837
+      },
+      "3-4": {
+       "owner_occupant": 0.0451,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0954,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2837
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": false,
+     "types_clearing_central": [],
+     "best_margin_central": -0.0066,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0,
+     "pencil_share_mean_400": 0.0176,
+     "share_of_draws_clearing": 0.225,
+     "rent_multiple_needed_rentals": 1.0068,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": false,
+      "land_surplus_share_0": false,
+      "hard_cost_x0_85": true,
+      "rentals_only": false,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": false,
+      "self_perform_saving_x0_5": false
+     },
+     "inputs": {
+      "median_rent": 791,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1049,
+      "hard_u2": 146217,
+      "hard_u34": 141638,
+      "land_per_sqft": 1.2029,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.2586,
+      "qualifying_share_duplex": 0.1743
+     },
+     "financing_line": {
+      "capital_per_home_4": 206992,
+      "owner_occupant_equity_per_home_4_fha": 7245,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 32586,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.9687
+     }
+    },
+    {
+     "geoid": "42035",
+     "units_2_4_last3": 2,
+     "with_2_4_permits": true,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.012,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1017,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3105
+      },
+      "3-4": {
+       "owner_occupant": 0.012,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1017,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3105
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": false,
+     "types_clearing_central": [],
+     "best_margin_central": -0.6491,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0,
+     "pencil_share_mean_400": 0,
+     "share_of_draws_clearing": 0,
+     "rent_multiple_needed_rentals": 1.7,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": false,
+      "land_surplus_share_0": false,
+      "hard_cost_x0_85": false,
+      "rentals_only": false,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": false,
+      "self_perform_saving_x0_5": false
+     },
+     "inputs": {
+      "median_rent": 820,
+      "rent_premium_u2": 0.7445,
+      "rent_premium_u34": 0.7691,
+      "new_2_4_rent_u34": 631,
+      "hard_u2": 151958,
+      "hard_u34": 141638,
+      "land_per_sqft": 1.0147,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.0701,
+      "qualifying_share_duplex": 0.1717
+     },
+     "financing_line": {
+      "capital_per_home_4": 206402,
+      "owner_occupant_equity_per_home_4_fha": 7224,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35702,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.9321
+     }
+    },
+    {
+     "geoid": "42037",
+     "units_2_4_last3": 5,
+     "with_2_4_permits": true,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0165,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0979,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3097
+      },
+      "3-4": {
+       "owner_occupant": 0.0165,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0979,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3097
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.1002,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.079,
+     "pencil_share_mean_400": 0.0582,
+     "share_of_draws_clearing": 0.63,
+     "rent_multiple_needed_rentals": 0.8986,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 943,
+      "rent_premium_u2": 1.2925,
+      "rent_premium_u34": 1.3353,
+      "new_2_4_rent_u34": 1259,
+      "hard_u2": 159083,
+      "hard_u34": 153004,
+      "land_per_sqft": 1.0422,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.0894,
+      "qualifying_share_duplex": 0.1847
+     },
+     "financing_line": {
+      "capital_per_home_4": 220143,
+      "owner_occupant_equity_per_home_4_fha": 7705,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35698,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.9618
+     }
+    },
+    {
+     "geoid": "42039",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0309,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1885,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2048
+      },
+      "3-4": {
+       "owner_occupant": 0.0309,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1885,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2048
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": false,
+     "types_clearing_central": [],
+     "best_margin_central": -0.5815,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0,
+     "pencil_share_mean_400": 0,
+     "share_of_draws_clearing": 0,
+     "rent_multiple_needed_rentals": 1.5872,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": false,
+      "land_surplus_share_0": false,
+      "hard_cost_x0_85": false,
+      "rentals_only": false,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": false,
+      "self_perform_saving_x0_5": false
+     },
+     "inputs": {
+      "median_rent": 802,
+      "rent_premium_u2": 0.851,
+      "rent_premium_u34": 0.8792,
+      "new_2_4_rent_u34": 705,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 1.2925,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.2356,
+      "qualifying_share_duplex": 0.1311
+     },
+     "financing_line": {
+      "capital_per_home_4": 208292,
+      "owner_occupant_equity_per_home_4_fha": 7290,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35828,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42041",
+     "units_2_4_last3": 81,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0179,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0974,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3088
+      },
+      "3-4": {
+       "owner_occupant": 0.0179,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0974,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3088
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "existing_landowner",
+      "self_performing",
+      "patient_holder",
+      "professional_developer"
+     ],
+     "best_margin_central": 1.6746,
+     "best_at": "self_performing fourplex_sale small/vacant",
+     "pencil_share_central": 0.5321,
+     "pencil_share_mean_400": 0.3403,
+     "share_of_draws_clearing": 0.9975,
+     "rent_multiple_needed_rentals": 0.7424,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": true,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1249,
+      "rent_premium_u2": 1.3624,
+      "rent_premium_u34": 1.4074,
+      "new_2_4_rent_u34": 1758,
+      "hard_u2": 159480,
+      "hard_u34": 166888,
+      "land_per_sqft": 2.9683,
+      "fee": 12077,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.0731,
+      "qualifying_share_duplex": 0.2445
+     },
+     "financing_line": {
+      "capital_per_home_4": 253885,
+      "owner_occupant_equity_per_home_4_fha": 8886,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 38265,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.09,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 1.0465
+     }
+    },
+    {
+     "geoid": "42043",
+     "units_2_4_last3": 96,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0173,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0781,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3288
+      },
+      "3-4": {
+       "owner_occupant": 0.0173,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0781,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3288
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "existing_landowner",
+      "self_performing",
+      "patient_holder",
+      "professional_developer"
+     ],
+     "best_margin_central": 1.4122,
+     "best_at": "self_performing fourplex_sale small/vacant",
+     "pencil_share_central": 0.5126,
+     "pencil_share_mean_400": 0.2999,
+     "share_of_draws_clearing": 0.9925,
+     "rent_multiple_needed_rentals": 0.682,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": true,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1217,
+      "rent_premium_u2": 1.3742,
+      "rent_premium_u34": 1.4197,
+      "new_2_4_rent_u34": 1728,
+      "hard_u2": 137813,
+      "hard_u34": 160229,
+      "land_per_sqft": 2.8283,
+      "fee": 12556,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.061,
+      "qualifying_share_duplex": 0.2842
+     },
+     "financing_line": {
+      "capital_per_home_4": 234048,
+      "owner_occupant_equity_per_home_4_fha": 8192,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 36536,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.08,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 1.1627
+     }
+    },
+    {
+     "geoid": "42045",
+     "units_2_4_last3": 14,
+     "with_2_4_permits": true,
+     "density_class": "urban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0226,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.092,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3096
+      },
+      "3-4": {
+       "owner_occupant": 0.0226,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.092,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3096
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "existing_landowner",
+      "self_performing",
+      "patient_holder",
+      "professional_developer"
+     ],
+     "best_margin_central": 1.8211,
+     "best_at": "self_performing fourplex_sale small/vacant",
+     "pencil_share_central": 0.3067,
+     "pencil_share_mean_400": 0.2723,
+     "share_of_draws_clearing": 0.9975,
+     "rent_multiple_needed_rentals": 0.7218,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": true,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1372,
+      "rent_premium_u2": 1.2772,
+      "rent_premium_u34": 1.3195,
+      "new_2_4_rent_u34": 1810,
+      "hard_u2": 165901,
+      "hard_u34": 148936,
+      "land_per_sqft": 6.1387,
+      "fee": 5844,
+      "loan_limits": {
+       "u2": 761150,
+       "u3": 920050,
+       "u4": 1143400
+      },
+      "owner_occupied_2_4_new_share": 0.0837,
+      "qualifying_share_duplex": 0.2698
+     },
+     "financing_line": {
+      "capital_per_home_4": 221554,
+      "owner_occupant_equity_per_home_4_fha": 7754,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 39793,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.0125,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8977
+     }
+    },
+    {
+     "geoid": "42047",
+     "units_2_4_last3": 8,
+     "with_2_4_permits": true,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0149,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0706,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3386
+      },
+      "3-4": {
+       "owner_occupant": 0.0149,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0706,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3386
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": false,
+     "types_clearing_central": [],
+     "best_margin_central": -0.1481,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0,
+     "pencil_share_mean_400": 0.0022,
+     "share_of_draws_clearing": 0.05,
+     "rent_multiple_needed_rentals": 1.151,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": false,
+      "land_surplus_share_0": false,
+      "hard_cost_x0_85": false,
+      "rentals_only": false,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": false,
+      "self_perform_saving_x0_5": false
+     },
+     "inputs": {
+      "median_rent": 719,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 954,
+      "hard_u2": 165746,
+      "hard_u34": 141638,
+      "land_per_sqft": 0.8701,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1217,
+      "qualifying_share_duplex": 0.1228
+     },
+     "financing_line": {
+      "capital_per_home_4": 205246,
+      "owner_occupant_equity_per_home_4_fha": 7184,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35625,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8545
+     }
+    },
+    {
+     "geoid": "42049",
+     "units_2_4_last3": 8,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0089,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0944,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3209
+      },
+      "3-4": {
+       "owner_occupant": 0.0089,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0944,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3209
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.0505,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.079,
+     "pencil_share_mean_400": 0.0309,
+     "share_of_draws_clearing": 0.405,
+     "rent_multiple_needed_rentals": 0.9533,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 904,
+      "rent_premium_u2": 1.3239,
+      "rent_premium_u34": 1.3677,
+      "new_2_4_rent_u34": 1236,
+      "hard_u2": 151626,
+      "hard_u34": 141638,
+      "land_per_sqft": 1.6253,
+      "fee": 12156,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.0469,
+      "qualifying_share_duplex": 0.1907
+     },
+     "financing_line": {
+      "capital_per_home_4": 205581,
+      "owner_occupant_equity_per_home_4_fha": 7195,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 44283,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.9341
+     }
+    },
+    {
+     "geoid": "42053",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0109,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0202,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.393
+      },
+      "3-4": {
+       "owner_occupant": 0.0109,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0202,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.393
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.0344,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.079,
+     "pencil_share_mean_400": 0.0343,
+     "share_of_draws_clearing": 0.3575,
+     "rent_multiple_needed_rentals": 0.9642,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 817,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1084,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 1.1329,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.115,
+      "qualifying_share_duplex": 0.0951
+     },
+     "financing_line": {
+      "capital_per_home_4": 206647,
+      "owner_occupant_equity_per_home_4_fha": 7233,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35719,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42055",
+     "units_2_4_last3": 139,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0223,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1145,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2874
+      },
+      "3-4": {
+       "owner_occupant": 0.0223,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1145,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2874
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.2153,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.0821,
+     "pencil_share_mean_400": 0.1129,
+     "share_of_draws_clearing": 0.8975,
+     "rent_multiple_needed_rentals": 0.7883,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1093,
+      "rent_premium_u2": 1.2563,
+      "rent_premium_u34": 1.2978,
+      "new_2_4_rent_u34": 1419,
+      "hard_u2": 173599,
+      "hard_u34": 151443,
+      "land_per_sqft": 1.8182,
+      "fee": 12077,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1132,
+      "qualifying_share_duplex": 0.1972
+     },
+     "financing_line": {
+      "capital_per_home_4": 220639,
+      "owner_occupant_equity_per_home_4_fha": 7722,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 25324,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.46,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": null
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8724
+     }
+    },
+    {
+     "geoid": "42057",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0225,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.209,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.1927
+      },
+      "3-4": {
+       "owner_occupant": 0.0225,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.209,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.1927
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.0274,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.0023,
+     "pencil_share_mean_400": 0.0199,
+     "share_of_draws_clearing": 0.35,
+     "rent_multiple_needed_rentals": 0.9714,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 809,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1073,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 0.6818,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1171,
+      "qualifying_share_duplex": 0.1922
+     },
+     "financing_line": {
+      "capital_per_home_4": 207250,
+      "owner_occupant_equity_per_home_4_fha": 7254,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35759,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42061",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0211,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1036,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2995
+      },
+      "3-4": {
+       "owner_occupant": 0.0211,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1036,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2995
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.1188,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.079,
+     "pencil_share_mean_400": 0.0716,
+     "share_of_draws_clearing": 0.6725,
+     "rent_multiple_needed_rentals": 0.8789,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 810,
+      "rent_premium_u2": 1.4181,
+      "rent_premium_u34": 1.465,
+      "new_2_4_rent_u34": 1187,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 0.7805,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1109,
+      "qualifying_share_duplex": 0.1902
+     },
+     "financing_line": {
+      "capital_per_home_4": 205913,
+      "owner_occupant_equity_per_home_4_fha": 7207,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35670,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42063",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0139,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1118,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2985
+      },
+      "3-4": {
+       "owner_occupant": 0.0139,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1118,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2985
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": false,
+     "types_clearing_central": [],
+     "best_margin_central": -0.0931,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0,
+     "pencil_share_mean_400": 0.0052,
+     "share_of_draws_clearing": 0.0925,
+     "rent_multiple_needed_rentals": 1.0891,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": false,
+      "land_surplus_share_0": false,
+      "hard_cost_x0_85": true,
+      "rentals_only": false,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": false,
+      "self_perform_saving_x0_5": false
+     },
+     "inputs": {
+      "median_rent": 800,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1061,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 0.9757,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.0921,
+      "qualifying_share_duplex": 0.1506
+     },
+     "financing_line": {
+      "capital_per_home_4": 205713,
+      "owner_occupant_equity_per_home_4_fha": 7200,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35656,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42065",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0181,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1725,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2336
+      },
+      "3-4": {
+       "owner_occupant": 0.0181,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1725,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2336
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": false,
+     "types_clearing_central": [],
+     "best_margin_central": -0.0445,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0,
+     "pencil_share_mean_400": 0.0106,
+     "share_of_draws_clearing": 0.1725,
+     "rent_multiple_needed_rentals": 1.0472,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": false,
+      "land_surplus_share_0": false,
+      "hard_cost_x0_85": true,
+      "rentals_only": false,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": false,
+      "self_perform_saving_x0_5": false
+     },
+     "inputs": {
+      "median_rent": 750,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 995,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 0.5601,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1085,
+      "qualifying_share_duplex": 0.1666
+     },
+     "financing_line": {
+      "capital_per_home_4": 203792,
+      "owner_occupant_equity_per_home_4_fha": 7133,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35528,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42067",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0225,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1223,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2793
+      },
+      "3-4": {
+       "owner_occupant": 0.0225,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1223,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2793
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": false,
+     "types_clearing_central": [],
+     "best_margin_central": -0.037,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0,
+     "pencil_share_mean_400": 0.0103,
+     "share_of_draws_clearing": 0.185,
+     "rent_multiple_needed_rentals": 1.0391,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": false,
+      "land_surplus_share_0": false,
+      "hard_cost_x0_85": true,
+      "rentals_only": false,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": false,
+      "self_perform_saving_x0_5": false
+     },
+     "inputs": {
+      "median_rent": 756,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1003,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 0.6038,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.12,
+      "qualifying_share_duplex": 0.1877
+     },
+     "financing_line": {
+      "capital_per_home_4": 205258,
+      "owner_occupant_equity_per_home_4_fha": 7184,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35626,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42069",
+     "units_2_4_last3": 126,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0151,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0945,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3146
+      },
+      "3-4": {
+       "owner_occupant": 0.0151,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0945,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3146
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.3211,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.3951,
+     "pencil_share_mean_400": 0.2166,
+     "share_of_draws_clearing": 0.955,
+     "rent_multiple_needed_rentals": 0.7129,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1007,
+      "rent_premium_u2": 1.3349,
+      "rent_premium_u34": 1.379,
+      "new_2_4_rent_u34": 1389,
+      "hard_u2": 187806,
+      "hard_u34": 118246,
+      "land_per_sqft": 1.7769,
+      "fee": 12077,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.0997,
+      "qualifying_share_duplex": 0.1518
+     },
+     "financing_line": {
+      "capital_per_home_4": 178062,
+      "owner_occupant_equity_per_home_4_fha": 6232,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 37009,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.6296
+     }
+    },
+    {
+     "geoid": "42071",
+     "units_2_4_last3": 123,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0158,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1128,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2956
+      },
+      "3-4": {
+       "owner_occupant": 0.0158,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1128,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2956
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "self_performing",
+      "patient_holder"
+     ],
+     "best_margin_central": 0.758,
+     "best_at": "self_performing fourplex_sale small/vacant",
+     "pencil_share_central": 0.4176,
+     "pencil_share_mean_400": 0.3462,
+     "share_of_draws_clearing": 1,
+     "rent_multiple_needed_rentals": 0.5913,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": true,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1357,
+      "rent_premium_u2": 1.3587,
+      "rent_premium_u34": 1.4036,
+      "new_2_4_rent_u34": 1905,
+      "hard_u2": 151840,
+      "hard_u34": 142874,
+      "land_per_sqft": 3.0739,
+      "fee": 12077,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.054,
+      "qualifying_share_duplex": 0.2925
+     },
+     "financing_line": {
+      "capital_per_home_4": 213995,
+      "owner_occupant_equity_per_home_4_fha": 7490,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 48530,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.0025,
+      "gate_pass_share_owner_occupant_4": 0.0075,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.941
+     }
+    },
+    {
+     "geoid": "42075",
+     "units_2_4_last3": 34,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.04,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0905,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2937
+      },
+      "3-4": {
+       "owner_occupant": 0.04,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0905,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2937
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "self_performing",
+      "patient_holder"
+     ],
+     "best_margin_central": 0.5541,
+     "best_at": "self_performing fourplex_sale small/vacant",
+     "pencil_share_central": 0.1029,
+     "pencil_share_mean_400": 0.1424,
+     "share_of_draws_clearing": 0.9825,
+     "rent_multiple_needed_rentals": 0.6847,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": true,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1110,
+      "rent_premium_u2": 1.2818,
+      "rent_premium_u34": 1.3241,
+      "new_2_4_rent_u34": 1470,
+      "hard_u2": 117104,
+      "hard_u34": 141638,
+      "land_per_sqft": 2.4587,
+      "fee": 12077,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.115,
+      "qualifying_share_duplex": 0.348
+     },
+     "financing_line": {
+      "capital_per_home_4": 209543,
+      "owner_occupant_equity_per_home_4_fha": 7334,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 38022,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.0025,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 1.2095
+     }
+    },
+    {
+     "geoid": "42079",
+     "units_2_4_last3": 49,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0084,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0928,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3229
+      },
+      "3-4": {
+       "owner_occupant": 0.0084,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0928,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3229
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.2187,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.2205,
+     "pencil_share_mean_400": 0.151,
+     "share_of_draws_clearing": 0.845,
+     "rent_multiple_needed_rentals": 0.7984,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1004,
+      "rent_premium_u2": 1.3558,
+      "rent_premium_u34": 1.4006,
+      "new_2_4_rent_u34": 1406,
+      "hard_u2": 149742,
+      "hard_u34": 138820,
+      "land_per_sqft": 1.5955,
+      "fee": 12077,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.0399,
+      "qualifying_share_duplex": 0.21
+     },
+     "financing_line": {
+      "capital_per_home_4": 201284,
+      "owner_occupant_equity_per_home_4_fha": 7045,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 49084,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.9271
+     }
+    },
+    {
+     "geoid": "42081",
+     "units_2_4_last3": 4,
+     "with_2_4_permits": true,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0076,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0944,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3222
+      },
+      "3-4": {
+       "owner_occupant": 0.0076,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0944,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3222
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.0628,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.079,
+     "pencil_share_mean_400": 0.031,
+     "share_of_draws_clearing": 0.46,
+     "rent_multiple_needed_rentals": 0.9386,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 913,
+      "rent_premium_u2": 1.2546,
+      "rent_premium_u34": 1.2961,
+      "new_2_4_rent_u34": 1183,
+      "hard_u2": 153254,
+      "hard_u34": 141638,
+      "land_per_sqft": 1.421,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.0433,
+      "qualifying_share_duplex": 0.1749
+     },
+     "financing_line": {
+      "capital_per_home_4": 207568,
+      "owner_occupant_equity_per_home_4_fha": 7265,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35780,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.9242
+     }
+    },
+    {
+     "geoid": "42085",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0247,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1133,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2862
+      },
+      "3-4": {
+       "owner_occupant": 0.0247,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1133,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2862
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.0422,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.079,
+     "pencil_share_mean_400": 0.0313,
+     "share_of_draws_clearing": 0.39,
+     "rent_multiple_needed_rentals": 0.9574,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 843,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1118,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 0.7874,
+      "fee": 12077,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.136,
+      "qualifying_share_duplex": 0.1816
+     },
+     "financing_line": {
+      "capital_per_home_4": 204386,
+      "owner_occupant_equity_per_home_4_fha": 7153,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35757,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42087",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0161,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1132,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2949
+      },
+      "3-4": {
+       "owner_occupant": 0.0161,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1132,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2949
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": false,
+     "types_clearing_central": [],
+     "best_margin_central": -0.0481,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0,
+     "pencil_share_mean_400": 0.0093,
+     "share_of_draws_clearing": 0.16,
+     "rent_multiple_needed_rentals": 1.0464,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": false,
+      "land_surplus_share_0": false,
+      "hard_cost_x0_85": true,
+      "rentals_only": false,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": false,
+      "self_perform_saving_x0_5": false
+     },
+     "inputs": {
+      "median_rent": 822,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1090,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 0.8586,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1183,
+      "qualifying_share_duplex": 0.136
+     },
+     "financing_line": {
+      "capital_per_home_4": 205087,
+      "owner_occupant_equity_per_home_4_fha": 7178,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35615,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42089",
+     "units_2_4_last3": 5,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0252,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1415,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2575
+      },
+      "3-4": {
+       "owner_occupant": 0.0252,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1415,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2575
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.3972,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.3951,
+     "pencil_share_mean_400": 0.2815,
+     "share_of_draws_clearing": 0.9975,
+     "rent_multiple_needed_rentals": 0.6601,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1393,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1848,
+      "hard_u2": 157208,
+      "hard_u34": 145852,
+      "land_per_sqft": 0.7392,
+      "fee": 12274,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.0935,
+      "qualifying_share_duplex": 0.2692
+     },
+     "financing_line": {
+      "capital_per_home_4": 210123,
+      "owner_occupant_equity_per_home_4_fha": 7354,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 38212,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.065,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.9278
+     }
+    },
+    {
+     "geoid": "42091",
+     "units_2_4_last3": 119,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.031,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1077,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2855
+      },
+      "3-4": {
+       "owner_occupant": 0.031,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1077,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2855
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "existing_landowner",
+      "self_performing",
+      "patient_holder",
+      "professional_developer"
+     ],
+     "best_margin_central": 1.6424,
+     "best_at": "self_performing fourplex_sale small/vacant",
+     "pencil_share_central": 0.5099,
+     "pencil_share_mean_400": 0.4382,
+     "share_of_draws_clearing": 1,
+     "rent_multiple_needed_rentals": 0.5651,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": true,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1683,
+      "rent_premium_u2": 1.3973,
+      "rent_premium_u34": 1.4436,
+      "new_2_4_rent_u34": 2429,
+      "hard_u2": 156625,
+      "hard_u34": 171928,
+      "land_per_sqft": 5.4339,
+      "fee": 12082,
+      "loan_limits": {
+       "u2": 761150,
+       "u3": 920050,
+       "u4": 1143400
+      },
+      "owner_occupied_2_4_new_share": 0.0799,
+      "qualifying_share_duplex": 0.3879
+     },
+     "financing_line": {
+      "capital_per_home_4": 262421,
+      "owner_occupant_equity_per_home_4_fha": 9185,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 47443,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.2725,
+      "gate_pass_share_owner_occupant_4": 0.04,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 1.0977
+     }
+    },
+    {
+     "geoid": "42095",
+     "units_2_4_last3": 93,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0231,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0917,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3094
+      },
+      "3-4": {
+       "owner_occupant": 0.0231,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0917,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3094
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "existing_landowner",
+      "self_performing",
+      "patient_holder",
+      "professional_developer"
+     ],
+     "best_margin_central": 1.6211,
+     "best_at": "self_performing fourplex_sale small/vacant",
+     "pencil_share_central": 0.5114,
+     "pencil_share_mean_400": 0.4573,
+     "share_of_draws_clearing": 1,
+     "rent_multiple_needed_rentals": 0.5688,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": true,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1395,
+      "rent_premium_u2": 1.484,
+      "rent_premium_u34": 1.5331,
+      "new_2_4_rent_u34": 2139,
+      "hard_u2": 167394,
+      "hard_u34": 145093,
+      "land_per_sqft": 2.7319,
+      "fee": 12296,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.0902,
+      "qualifying_share_duplex": 0.256
+     },
+     "financing_line": {
+      "capital_per_home_4": 219027,
+      "owner_occupant_equity_per_home_4_fha": 7666,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 34434,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.7,
+      "gate_pass_share_owner_occupant_4": 0.095,
+      "why_5p_infeasible_central": null
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8668
+     }
+    },
+    {
+     "geoid": "42097",
+     "units_2_4_last3": 10,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0171,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1082,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2988
+      },
+      "3-4": {
+       "owner_occupant": 0.0171,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1082,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2988
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": false,
+     "types_clearing_central": [],
+     "best_margin_central": -0.3988,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0,
+     "pencil_share_mean_400": 0,
+     "share_of_draws_clearing": 0,
+     "rent_multiple_needed_rentals": 1.4369,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": false,
+      "land_surplus_share_0": false,
+      "hard_cost_x0_85": false,
+      "rentals_only": false,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": false,
+      "self_perform_saving_x0_5": false
+     },
+     "inputs": {
+      "median_rent": 806,
+      "rent_premium_u2": 0.881,
+      "rent_premium_u34": 0.9101,
+      "new_2_4_rent_u34": 734,
+      "hard_u2": 149783,
+      "hard_u34": 141638,
+      "land_per_sqft": 1.1662,
+      "fee": 12077,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.091,
+      "qualifying_share_duplex": 0.1881
+     },
+     "financing_line": {
+      "capital_per_home_4": 204908,
+      "owner_occupant_equity_per_home_4_fha": 7172,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35488,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.9456
+     }
+    },
+    {
+     "geoid": "42099",
+     "units_2_4_last3": 15,
+     "with_2_4_permits": true,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0422,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1783,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2037
+      },
+      "3-4": {
+       "owner_occupant": 0.0422,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1783,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2037
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "self_performing",
+      "patient_holder"
+     ],
+     "best_margin_central": 0.7422,
+     "best_at": "self_performing duplex_sale small/vacant",
+     "pencil_share_central": 0.0389,
+     "pencil_share_mean_400": 0.0322,
+     "share_of_draws_clearing": 0.53,
+     "rent_multiple_needed_rentals": 0.9717,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": true,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 874,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1159,
+      "hard_u2": 159770,
+      "hard_u34": 148413,
+      "land_per_sqft": 0.7759,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1856,
+      "qualifying_share_duplex": 0.2272
+     },
+     "financing_line": {
+      "capital_per_home_4": 215000,
+      "owner_occupant_equity_per_home_4_fha": 7525,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35727,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.9289
+     }
+    },
+    {
+     "geoid": "42101",
+     "units_2_4_last3": 1537,
+     "with_2_4_permits": true,
+     "density_class": "urban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0382,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0969,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.289
+      },
+      "3-4": {
+       "owner_occupant": 0.0382,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0969,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.289
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "self_performing",
+      "patient_holder"
+     ],
+     "best_margin_central": 0.7586,
+     "best_at": "self_performing fourplex_sale small/vacant",
+     "pencil_share_central": 0.4144,
+     "pencil_share_mean_400": 0.408,
+     "share_of_draws_clearing": 1,
+     "rent_multiple_needed_rentals": 0.5481,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": true,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1397,
+      "rent_premium_u2": 1.3215,
+      "rent_premium_u34": 1.3653,
+      "new_2_4_rent_u34": 1907,
+      "hard_u2": 157750,
+      "hard_u34": 134140,
+      "land_per_sqft": 20.3696,
+      "fee": 1932,
+      "loan_limits": {
+       "u2": 761150,
+       "u3": 920050,
+       "u4": 1143400
+      },
+      "owner_occupied_2_4_new_share": 0.1907,
+      "qualifying_share_duplex": 0.2005
+     },
+     "financing_line": {
+      "capital_per_home_4": 205374,
+      "owner_occupant_equity_per_home_4_fha": 7188,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 34760,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.5,
+      "gate_pass_share_owner_occupant_4": 0.1175,
+      "why_5p_infeasible_central": null
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8503
+     }
+    },
+    {
+     "geoid": "42103",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0191,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1262,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2789
+      },
+      "3-4": {
+       "owner_occupant": 0.0191,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1262,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2789
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "self_performing",
+      "patient_holder"
+     ],
+     "best_margin_central": 0.5705,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.3959,
+     "pencil_share_mean_400": 0.3996,
+     "share_of_draws_clearing": 1,
+     "rent_multiple_needed_rentals": 0.5164,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1378,
+      "rent_premium_u2": 1.5028,
+      "rent_premium_u34": 1.5525,
+      "new_2_4_rent_u34": 2139,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 0.8609,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 1548975,
+       "u3": 1872225,
+       "u4": 2326875
+      },
+      "owner_occupied_2_4_new_share": 0.0667,
+      "qualifying_share_duplex": 0.2862
+     },
+     "financing_line": {
+      "capital_per_home_4": 206643,
+      "owner_occupant_equity_per_home_4_fha": 7233,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35718,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.6525,
+      "gate_pass_share_owner_occupant_4": 0.225,
+      "why_5p_infeasible_central": null
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42105",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0202,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0999,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3041
+      },
+      "3-4": {
+       "owner_occupant": 0.0202,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0999,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3041
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": false,
+     "types_clearing_central": [],
+     "best_margin_central": -0.0071,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0,
+     "pencil_share_mean_400": 0.018,
+     "share_of_draws_clearing": 0.2275,
+     "rent_multiple_needed_rentals": 1.0072,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": false,
+      "land_surplus_share_0": false,
+      "hard_cost_x0_85": true,
+      "rentals_only": false,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": false,
+      "self_perform_saving_x0_5": false
+     },
+     "inputs": {
+      "median_rent": 809,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1073,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 0.3834,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1248,
+      "qualifying_share_duplex": 0.1618
+     },
+     "financing_line": {
+      "capital_per_home_4": 203018,
+      "owner_occupant_equity_per_home_4_fha": 7106,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35477,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42107",
+     "units_2_4_last3": 8,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0206,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0757,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3278
+      },
+      "3-4": {
+       "owner_occupant": 0.0206,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0757,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.3278
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": false,
+     "types_clearing_central": [],
+     "best_margin_central": -0.0415,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0,
+     "pencil_share_mean_400": 0.0108,
+     "share_of_draws_clearing": 0.17,
+     "rent_multiple_needed_rentals": 1.0405,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": false,
+      "land_surplus_share_0": false,
+      "hard_cost_x0_85": true,
+      "rentals_only": false,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": false,
+      "self_perform_saving_x0_5": false
+     },
+     "inputs": {
+      "median_rent": 876,
+      "rent_premium_u2": 1.1242,
+      "rent_premium_u34": 1.1614,
+      "new_2_4_rent_u34": 1017,
+      "hard_u2": 158021,
+      "hard_u34": 131798,
+      "land_per_sqft": 1.0813,
+      "fee": 12077,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1094,
+      "qualifying_share_duplex": 0.1886
+     },
+     "financing_line": {
+      "capital_per_home_4": 191188,
+      "owner_occupant_equity_per_home_4_fha": 6692,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 30204,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8341
+     }
+    },
+    {
+     "geoid": "42109",
+     "units_2_4_last3": 4,
+     "with_2_4_permits": true,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0272,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1805,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2165
+      },
+      "3-4": {
+       "owner_occupant": 0.0272,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1805,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2165
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.1399,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.079,
+     "pencil_share_mean_400": 0.0698,
+     "share_of_draws_clearing": 0.72,
+     "rent_multiple_needed_rentals": 0.8598,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 929,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1232,
+      "hard_u2": 151342,
+      "hard_u34": 141638,
+      "land_per_sqft": 1.1433,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1406,
+      "qualifying_share_duplex": 0.1934
+     },
+     "financing_line": {
+      "capital_per_home_4": 207718,
+      "owner_occupant_equity_per_home_4_fha": 7270,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35790,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.9359
+     }
+    },
+    {
+     "geoid": "42111",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0187,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1055,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2999
+      },
+      "3-4": {
+       "owner_occupant": 0.0187,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1055,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2999
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": false,
+     "types_clearing_central": [],
+     "best_margin_central": -0.0428,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0,
+     "pencil_share_mean_400": 0.0094,
+     "share_of_draws_clearing": 0.1775,
+     "rent_multiple_needed_rentals": 1.0453,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": false,
+      "land_surplus_share_0": false,
+      "hard_cost_x0_85": true,
+      "rentals_only": false,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": false,
+      "self_perform_saving_x0_5": false
+     },
+     "inputs": {
+      "median_rent": 753,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 999,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 0.9803,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1113,
+      "qualifying_share_duplex": 0.1681
+     },
+     "financing_line": {
+      "capital_per_home_4": 206414,
+      "owner_occupant_equity_per_home_4_fha": 7224,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35703,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42113",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0251,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.159,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.24
+      },
+      "3-4": {
+       "owner_occupant": 0.0251,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.159,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.24
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": false,
+     "types_clearing_central": [],
+     "best_margin_central": -0.0156,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0,
+     "pencil_share_mean_400": 0.0141,
+     "share_of_draws_clearing": 0.215,
+     "rent_multiple_needed_rentals": 1.0165,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": false,
+      "land_surplus_share_0": false,
+      "hard_cost_x0_85": true,
+      "rentals_only": false,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": false,
+      "self_perform_saving_x0_5": false
+     },
+     "inputs": {
+      "median_rent": 775,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1028,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 1.1329,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1248,
+      "qualifying_share_duplex": 0.2014
+     },
+     "financing_line": {
+      "capital_per_home_4": 206647,
+      "owner_occupant_equity_per_home_4_fha": 7233,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35719,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42117",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.021,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1127,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2905
+      },
+      "3-4": {
+       "owner_occupant": 0.021,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1127,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2905
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.0672,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.079,
+     "pencil_share_mean_400": 0.0378,
+     "share_of_draws_clearing": 0.4725,
+     "rent_multiple_needed_rentals": 0.9321,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 863,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1145,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 0.7759,
+      "fee": 12940,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1173,
+      "qualifying_share_duplex": 0.1789
+     },
+     "financing_line": {
+      "capital_per_home_4": 206416,
+      "owner_occupant_equity_per_home_4_fha": 7225,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35703,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42121",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0169,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.114,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2933
+      },
+      "3-4": {
+       "owner_occupant": 0.0169,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.114,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2933
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.1676,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.3951,
+     "pencil_share_mean_400": 0.158,
+     "share_of_draws_clearing": 0.7825,
+     "rent_multiple_needed_rentals": 0.8286,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 795,
+      "rent_premium_u2": 1.6102,
+      "rent_premium_u34": 1.6634,
+      "new_2_4_rent_u34": 1322,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 0.5946,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1035,
+      "qualifying_share_duplex": 0.1628
+     },
+     "financing_line": {
+      "capital_per_home_4": 205750,
+      "owner_occupant_equity_per_home_4_fha": 7201,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 37278,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42123",
+     "units_2_4_last3": 4,
+     "with_2_4_permits": true,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0192,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.08,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.325
+      },
+      "3-4": {
+       "owner_occupant": 0.0192,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.08,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.325
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": false,
+     "types_clearing_central": [],
+     "best_margin_central": -0.1069,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0,
+     "pencil_share_mean_400": 0.0052,
+     "share_of_draws_clearing": 0.08,
+     "rent_multiple_needed_rentals": 1.107,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": false,
+      "land_surplus_share_0": false,
+      "hard_cost_x0_85": true,
+      "rentals_only": false,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": false,
+      "self_perform_saving_x0_5": false
+     },
+     "inputs": {
+      "median_rent": 755,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1001,
+      "hard_u2": 154372,
+      "hard_u34": 141638,
+      "land_per_sqft": 0.5051,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1248,
+      "qualifying_share_duplex": 0.1539
+     },
+     "financing_line": {
+      "capital_per_home_4": 203270,
+      "owner_occupant_equity_per_home_4_fha": 7114,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 57236,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.9175
+     }
+    },
+    {
+     "geoid": "42125",
+     "units_2_4_last3": 66,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0327,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0933,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2981
+      },
+      "3-4": {
+       "owner_occupant": 0.0327,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.0933,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2981
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "self_performing",
+      "patient_holder"
+     ],
+     "best_margin_central": 0.2657,
+     "best_at": "self_performing duplex_sale small/vacant",
+     "pencil_share_central": 0.0803,
+     "pencil_share_mean_400": 0.0911,
+     "share_of_draws_clearing": 0.8225,
+     "rent_multiple_needed_rentals": 0.8187,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": true,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 949,
+      "rent_premium_u2": 1.2781,
+      "rent_premium_u34": 1.3204,
+      "new_2_4_rent_u34": 1253,
+      "hard_u2": 151626,
+      "hard_u34": 137233,
+      "land_per_sqft": 1.8595,
+      "fee": 12140,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1155,
+      "qualifying_share_duplex": 0.2832
+     },
+     "financing_line": {
+      "capital_per_home_4": 202892,
+      "owner_occupant_equity_per_home_4_fha": 7101,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 40806,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.9051
+     }
+    },
+    {
+     "geoid": "42127",
+     "units_2_4_last3": 0,
+     "with_2_4_permits": false,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0135,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1518,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2589
+      },
+      "3-4": {
+       "owner_occupant": 0.0135,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1518,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2589
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.2129,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.079,
+     "pencil_share_mean_400": 0.0977,
+     "share_of_draws_clearing": 0.84,
+     "rent_multiple_needed_rentals": 0.7965,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1038,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1377,
+      "hard_u2": 158021,
+      "hard_u34": 141638,
+      "land_per_sqft": 1.3361,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.077,
+      "qualifying_share_duplex": 0.1748
+     },
+     "financing_line": {
+      "capital_per_home_4": 209449,
+      "owner_occupant_equity_per_home_4_fha": 7331,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35905,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.0025,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8963
+     }
+    },
+    {
+     "geoid": "42131",
+     "units_2_4_last3": 4,
+     "with_2_4_permits": true,
+     "density_class": "rural",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0218,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1033,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.299
+      },
+      "3-4": {
+       "owner_occupant": 0.0218,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.1033,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.299
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "patient_holder"
+     ],
+     "best_margin_central": 0.1358,
+     "best_at": "patient_holder fourplex_rent small/vacant",
+     "pencil_share_central": 0.079,
+     "pencil_share_mean_400": 0.06,
+     "share_of_draws_clearing": 0.69,
+     "rent_multiple_needed_rentals": 0.8691,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": false,
+      "patient_rent_growth_0": false,
+      "patient_premium_at_range_max": false,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 943,
+      "rent_premium_u2": 1.2839,
+      "rent_premium_u34": 1.3264,
+      "new_2_4_rent_u34": 1251,
+      "hard_u2": 158021,
+      "hard_u34": 138598,
+      "land_per_sqft": 0.955,
+      "fee": 12939,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.1099,
+      "qualifying_share_duplex": 0.1987
+     },
+     "financing_line": {
+      "capital_per_home_4": 204782,
+      "owner_occupant_equity_per_home_4_fha": 7167,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 55879,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 0.8771
+     }
+    },
+    {
+     "geoid": "42133",
+     "units_2_4_last3": 93,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0239,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.115,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2854
+      },
+      "3-4": {
+       "owner_occupant": 0.0239,
+       "existing_landowner": 0.1808,
+       "self_performing": 0.115,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.2854
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "self_performing",
+      "patient_holder"
+     ],
+     "best_margin_central": 0.3586,
+     "best_at": "self_performing fourplex_sale small/vacant",
+     "pencil_share_central": 0.0805,
+     "pencil_share_mean_400": 0.0314,
+     "share_of_draws_clearing": 0.56,
+     "rent_multiple_needed_rentals": 0.9398,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": true,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1193,
+      "rent_premium_u2": 1.1696,
+      "rent_premium_u34": 1.2083,
+      "new_2_4_rent_u34": 1441,
+      "hard_u2": 157775,
+      "hard_u34": 168615,
+      "land_per_sqft": 2.0179,
+      "fee": 12077,
+      "loan_limits": {
+       "u2": 671200,
+       "u3": 811275,
+       "u4": 1008300
+      },
+      "owner_occupied_2_4_new_share": 0.0976,
+      "qualifying_share_duplex": 0.2444
+     },
+     "financing_line": {
+      "capital_per_home_4": 241736,
+      "owner_occupant_equity_per_home_4_fha": 8461,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 35194,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.0025,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 1.0687
+     }
+    }
+   ]
+  },
+  "mpls_2018": {
+   "case": "mpls_2018",
+   "state": "27",
+   "origin": 2018,
+   "cost_dollar_year": 2017,
+   "treasury": 0.029112449799196787,
+   "counties": [
+    {
+     "geoid": "27053",
+     "units_2_4_last3": 149,
+     "with_2_4_permits": true,
+     "density_class": "urban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0,
+       "existing_landowner": 0.1745,
+       "self_performing": 0.0695,
+       "patient_holder": 0.4266,
+       "nonprofit": 0,
+       "professional_developer": 0.3294
+      },
+      "3-4": {
+       "owner_occupant": 0,
+       "existing_landowner": 0.1745,
+       "self_performing": 0.0695,
+       "patient_holder": 0.4266,
+       "nonprofit": 0,
+       "professional_developer": 0.3294
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "existing_landowner",
+       "self_performing",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "existing_landowner",
+      "self_performing",
+      "patient_holder",
+      "professional_developer"
+     ],
+     "best_margin_central": 1.2568,
+     "best_at": "self_performing fourplex_sale small/vacant",
+     "pencil_share_central": 0.1241,
+     "pencil_share_mean_400": 0.0687,
+     "share_of_draws_clearing": 0.8775,
+     "rent_multiple_needed_rentals": 0.9781,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": true,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1031,
+      "rent_premium_u2": 1.5018,
+      "rent_premium_u34": 1.5114,
+      "new_2_4_rent_u34": 1558,
+      "hard_u2": 204014,
+      "hard_u34": 214049,
+      "land_per_sqft": 6.3903,
+      "fee": 5906,
+      "loan_limits": {
+       "u2": 580150,
+       "u3": 701250,
+       "u4": 871450
+      },
+      "owner_occupied_2_4_new_share": 0.1927,
+      "qualifying_share_duplex": 0
+     },
+     "financing_line": {
+      "capital_per_home_4": 302865,
+      "owner_occupant_equity_per_home_4_fha": 10600,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 49249,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 1.0492
+     }
+    }
+   ]
+  },
+  "austin_2022": {
+   "case": "austin_2022",
+   "state": "48",
+   "origin": 2022,
+   "cost_dollar_year": 2021,
+   "treasury": 0.029505622489959835,
+   "counties": [
+    {
+     "geoid": "48453",
+     "units_2_4_last3": 1075,
+     "with_2_4_permits": true,
+     "density_class": "suburban",
+     "mix": {
+      "2": {
+       "owner_occupant": 0.0628,
+       "existing_landowner": 0.0801,
+       "self_performing": 0.0342,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.4278
+      },
+      "3-4": {
+       "owner_occupant": 0.0628,
+       "existing_landowner": 0.0801,
+       "self_performing": 0.0342,
+       "patient_holder": 0.3951,
+       "nonprofit": 0,
+       "professional_developer": 0.4278
+      }
+     },
+     "realistic_types": {
+      "2": [
+       "owner_occupant",
+       "existing_landowner",
+       "patient_holder",
+       "professional_developer"
+      ],
+      "3-4": [
+       "owner_occupant",
+       "existing_landowner",
+       "patient_holder",
+       "professional_developer"
+      ]
+     },
+     "clears_central": true,
+     "types_clearing_central": [
+      "owner_occupant",
+      "existing_landowner",
+      "patient_holder",
+      "professional_developer"
+     ],
+     "best_margin_central": 1.0272,
+     "best_at": "existing_landowner fourplex_sale small/vacant",
+     "pencil_share_central": 0.2104,
+     "pencil_share_mean_400": 0.1893,
+     "share_of_draws_clearing": 1,
+     "rent_multiple_needed_rentals": 0.5924,
+     "drivers_clear_central": {
+      "premium_2_4_at_range_min": true,
+      "land_surplus_share_0": true,
+      "hard_cost_x0_85": true,
+      "rentals_only": true,
+      "sales_only": true,
+      "patient_rent_growth_0": true,
+      "patient_premium_at_range_max": true,
+      "owner_occupant_premium_at_range_max": true,
+      "self_perform_saving_x0_5": true
+     },
+     "inputs": {
+      "median_rent": 1422,
+      "rent_premium_u2": 1.1744,
+      "rent_premium_u34": 1.1529,
+      "new_2_4_rent_u34": 1639,
+      "hard_u2": 89129,
+      "hard_u34": 170975,
+      "land_per_sqft": 12.0185,
+      "fee": 15991,
+      "loan_limits": {
+       "u2": 828700,
+       "u3": 1001650,
+       "u4": 1244850
+      },
+      "owner_occupied_2_4_new_share": 0.1841,
+      "qualifying_share_duplex": 0.341
+     },
+     "financing_line": {
+      "capital_per_home_4": 286213,
+      "owner_occupant_equity_per_home_4_fha": 10017,
+      "investor_equity_per_home_4": "not sourced (register: construction_vs_permanent_loan_terms); no 1-4 investor gate is applied",
+      "equity_per_home_5p_at_80pct": 38667,
+      "premium_4": 0.0475,
+      "premium_5p": 0.0525,
+      "gate_pass_share_5p": 0.075,
+      "gate_pass_share_owner_occupant_4": 0,
+      "why_5p_infeasible_central": "5+ commercial loan: NOI below 1.25 x debt service at 0.8 loan-to-value (12 CFR 43.17; 12 CFR 34 App. A)"
+     },
+     "code_line": {
+      "ratio_3_4_to_2_unit_valuation_per_home": 1.9183
+     }
+    }
+   ]
+  }
+ }
+}

@@ -71,10 +71,11 @@ def test_reader_has_no_count_of_withheld_values():
     assert not [n for n in dir(P) if "withheld" in n.lower() or n.lower().startswith("count")]
 
 
-def test_window_matches_the_draft_registration():
+def test_window_matches_the_registration():
     reg = json.loads(P.DRAFT.read_text())
+    assert P.DRAFT == P.REGISTERED  # the draft became the registration (D-305)
     assert reg["window"]["start"] == P.WINDOW_START == min(reg["test_set"]["origins"]) + 1
-    assert reg["experiment"] == "E-186" and reg["registered"] is None and reg["gate"] == "report_only"
+    assert reg["experiment"] == "E-186" and reg["registered"] == "2026-10-26" and reg["gate"] == "report_only"
 
 
 def test_square_area_and_centroid():
