@@ -6607,7 +6607,7 @@
    "hypothesis": "Paul (2026-10-26): '1. E-186: run it report-only now and label the hybrid \"not validated\"; do not amend the protocol's independence unit. ... 2. Approve thresholds H0 to H4 as written.' Going parcel by parcel estimates county permits by building size better than lot classes on the same parcels, and lot-class relationships fitted on parcel counties transfer to a county left out.",
    "role": "test",
    "change": "None. Report only (D-305): the hybrid is labelled \"not validated\" and is not adopted whatever the result. See validation/registrations/e186_registration.json and docs/ACCURACY-PARTC-PLAN.md.",
-   "decisions": "D-304, D-305",
+   "decisions": "D-304, D-305, D-307",
    "expected": "Rows 704 (11 counties x 16 test years x 4 building types; origins 2009-2024, horizon 1); fit on outcome years 1995-2009 only. H0 fit-window single-unit total within 25%; H1 WIS deterioration upper bound below 1%; H2 mean WIS gain at least 5% with lower bound above 0 and above 0 leaving out each macro episode; H3 80% coverage in [0.75, 0.85]; H4 hide-one-county median absolute log ratio at most 0.15 and 80% coverage in [0.65, 0.95] in at least 10 counties. R1 to R3 and S1 report only.",
    "rule": "Report only (D-305): H0 to H4 are computed with their approved thresholds and protocol v2's combine rule and reported as if gating, but the result carries no PASS (protocol v2.3 adequacy cannot be met with 1 state; independence unit not amended): FAIL, INSUFFICIENT EVIDENCE, or 'thresholds met, no PASS (report only)'. Labelled 'tested on outcomes already seen in part; report only'. Scored once; nothing changed after the score.",
    "registered": "2026-10-26",
@@ -6623,7 +6623,20 @@
     "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
     "p10_p50_p90": "not applicable"
    },
-   "note": "Not scored (2026-10-26): the registration cannot be run as written, so the run stopped before any scoring step, with nothing improvised. (1) The registration scores E-186 only after the builder layer is frozen (builder_layer_interface.status), and the candidate's per-parcel pro forma, the benchmark's 'same steps and economics', R1 and R2 (residual land value) call that layer; R2 and R3 of docs/BUILDER-ECONOMICS-REBUILD.md are not built and E-184 is unscored (decision pending). (2) No E-186 scoring code exists, and the registration leaves open choices that scoring needs: the form of the one national uptake per feasible parcel-option, how the 80% ranges of H3 and H4 are made, and which options are legal on each parcel at each origin. Fixing them now would be design made at scoring time. The year-built gate was not lifted (no scoring_commit), no test-window outcome was read, and no results file was written. Paul's ruling says 'run it report-only now'; the registration's own timing waits for the builder layer, so how to proceed is Paul's call: score as registered after R2 and R3, or a pre-score amendment (as E-185's) that fixes the open choices, pushed before scoring."
+   "note": "Waiting on R2 and R3 (D-307): E-186 is scored once, only after R2 and R3 of docs/BUILDER-ECONOMICS-REBUILD.md pass, on the frozen rebuilt builder layer; freeze-3's economics are not used. Amendment 1 (validation/accuracy/e186_amendment_1.json) fixes the uptake form, the 80% range method and the legal options per parcel at each origin, before any score. Not scored; the year-built gate stays closed; no test-window outcome read. Earlier (D-305): the run was stopped because the registration could not be run as written.",
+   "amendment_before_score": {
+    "date": "2026-10-26",
+    "file": "validation/accuracy/e186_amendment_1.json",
+    "sha256": "c2f6affd19f1b1c8cd88c340a1f584d54c6710390478b23e979a768f1cae9005",
+    "why": "D-307 (Paul, 2026-10-26): fix the three unspecified scoring details before any score, keeping the dependence on the rebuilt builder layer",
+    "what": [
+     "uptake: units = A x exposure, one level per building type for every county, closed-form Poisson level fitted on outcome years 1995-2009 only (cli/calibrate-sigma.ts levels(), D-051, D-057; national uptake per lot as in E-184)",
+     "80% ranges: 5,000 draws (assumptions/baseline.yaml), seed 20261026 (registration), parameter draws plus a county bootstrap of the uptake fit, type-7 quantiles at 0.1, 0.25, 0.5, 0.75, 0.9 (model/src/stats.ts; protocol quantiles_required), same draws for both approaches",
+     "legal options: current law only; no enacted Pennsylvania statute and no law-package reach at any origin (D-268); dated rules from the rules register (D-248); 1 unit by right; 2 and 3-4 unknown status as by right (T2 status file, E-184 section 4.1); 5+ on single-family parcels a D-242 relief path with no evidence-based odds, so out of the choice set and counted, else only on existing 5+ multi-family parcels"
+    ],
+    "does_not_change": "the registration file (validation/registrations/e186_registration.json, unchanged, SHA-256 c00b5abc7c35550f7f3a959b3c07ce94a9dd920a0888843939eb2f7f488d463b in the amendment), its builder-layer dependence, H0 to H4 and thresholds, R1 to R3 and S1, window, seed, universe, gate, labels and leakage rules",
+    "recorded_before_scoring": true
+   }
   }
  ]
 }
