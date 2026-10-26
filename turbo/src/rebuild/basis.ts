@@ -18,20 +18,24 @@ export const BASIS = "unlevered_irr_monthly_flows" as const;
 /** Monthly rate equivalent to an annual rate. */
 export const monthly = (annual: number) => Math.pow(1 + annual, 1 / 12) - 1;
 
-export function npv(flows: readonly number[], annual: number): number {
-  const i = monthly(annual);
-  let v = 0;
-  for (let t = 0; t < flows.length; t++) v += flows[t]! / Math.pow(1 + i, t);
+const pv = (flows: readonly number[], i: number) => {
+  const k = 1 / (1 + i);
+  let v = 0, df = 1;
+  for (let t = 0; t < flows.length; t++) { v += flows[t]! * df; df *= k; }
   return v;
+};
+
+export function npv(flows: readonly number[], annual: number): number {
+  return pv(flows, monthly(annual));
 }
 
 /** Unlevered IRR, annualised as (1 + i)^12 − 1; null when the flows have no sign change in [−99%, +100%] a month. */
 export function irr(flows: readonly number[]): number | null {
-  const f = (i: number) => { let v = 0; for (let t = 0; t < flows.length; t++) v += flows[t]! / Math.pow(1 + i, t); return v; };
+  const f = (i: number) => pv(flows, i);
   let lo = -0.99, hi = 1;
   let flo = f(lo);
   if (!(flo * f(hi) <= 0)) return null;
-  for (let k = 0; k < 200; k++) {
+  for (let k = 0; k < 64; k++) { // bracket width 1.99 / 2^64: far below 1e-12 a month
     const mid = (lo + hi) / 2, fm = f(mid);
     if (flo * fm <= 0) hi = mid; else { lo = mid; flo = fm; }
   }

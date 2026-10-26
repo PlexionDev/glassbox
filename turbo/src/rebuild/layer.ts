@@ -54,8 +54,8 @@ export interface RCounty {
    *  3-4 units times the state PUMS product adjustment (revenue.ts). */
   rentPremium: { u2: number; u34: number; u5p: number };
   /** fix 3: value multipliers on medianValue: a new single-family home (B25107 age zero) and a new attached unit (the
-   *  same, times the PUMS ratio of new attached to all new owner units), the per-unit price of townhouses and of the
-   *  units of a 2-4 unit building sold as a condominium. */
+   *  same, times the PUMS ratio of new attached to all new owner units), the per-unit price of a townhouse. Condominium
+   *  units are priced in revenueOf(). */
   valuePremium: { sf: number; attached: number };
   /** Residential loan limits by units in this year (FHA where in the register, else the conforming limit, labelled). */
   loanLimit: { u2: number; u3: number; u4: number } | null;
@@ -143,7 +143,14 @@ const months = (o: ROption, d: RDraw) => (o === "sf_sale" || o === "townhouse_sa
 export function revenueOf(o: ROption, c: RCounty, d: RDraw): number {
   const u = UNITS[o];
   if (o === "sf_sale") return c.medianValue * c.valuePremium.sf * d.valueDraw;
-  if (SALE(o)) return u * c.medianValue * c.valuePremium.attached * d.valueDraw; // townhouses and condominium units
+  if (o === "townhouse_sale") return u * c.medianValue * c.valuePremium.attached * d.valueDraw;
+  // Condominium units of a 2-4 unit building: the new single-family value scaled by the product's valuation per home
+  // over the single-family one (judgment: new units sell at the county's value-to-construction-value ratio of new
+  // single-family homes; this matches the price to the smaller product, P1 fix 9). The triplex uses the duplex valuation.
+  if (SALE(o)) {
+    const perUnit = u === 2 || u === 3 ? c.hardPerUnit.u2 : c.hardPerUnit.u34;
+    return u * c.medianValue * c.valuePremium.sf * (perUnit / c.hardPerUnit.u1) * d.valueDraw;
+  }
   if (o === "u5_19_rent") return c.medianRent * c.rentPremium.u5p * d.rentDraw;
   return c.medianRent * (u === 2 ? c.rentPremium.u2 : c.rentPremium.u34) * d.rentDraw;
 }
