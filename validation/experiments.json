@@ -6569,7 +6569,8 @@
    "registered": "2026-10-25",
    "protocol": "validation/protocol_v2.json",
    "registration": "validation/registrations/e184_registration.json",
-   "decision": "pending"
+   "decision": "pending",
+   "amendment_d312": "Recorded 2026-10-26 after D-312 (Paul: \"Take the fail path now: disclose the G0 failure (15 of 35 against 18) with the withdrawn 29 of 35 and why; keep the builder view hidden and the neutral shared-lot rule; E-184 and E-186 stay unscored.\"). Gate G0, run on development data before R4, failed: 15 of 35 PA counties with 2-4 permits cleared against 18 required. Minneapolis 2018 and Austin 2022 cleared; the clearing share was 0.00 without permits and 0.43 with (validation/builder_econ/g0_after_r3_d311.json). An earlier 29 of 35 (D-309) was withdrawn: the patient holder counted rent growth twice (D-311). E-184 is held unscored: no test-window outcome was read and no score computed. The builder view stays hidden and shared lots keep the neutral rule. The decision stays pending; the registration is unchanged."
   },
   {
    "id": "E-185",
@@ -6636,7 +6637,8 @@
     ],
     "does_not_change": "the registration file (validation/registrations/e186_registration.json, unchanged, SHA-256 c00b5abc7c35550f7f3a959b3c07ce94a9dd920a0888843939eb2f7f488d463b in the amendment), its builder-layer dependence, H0 to H4 and thresholds, R1 to R3 and S1, window, seed, universe, gate, labels and leakage rules",
     "recorded_before_scoring": true
-   }
+   },
+   "amendment_d312": "Recorded 2026-10-26 after D-312 (Paul: \"Take the fail path now: disclose the G0 failure (15 of 35 against 18) with the withdrawn 29 of 35 and why; keep the builder view hidden and the neutral shared-lot rule; E-184 and E-186 stay unscored.\"). The builder layer E-186 waits for (D-305, D-307) failed its reality check (E-184 gate G0, 15 of 35 against 18; D-311), so E-186 stays unscored. The registration is unchanged and the decision stays pending."
   }
  ]
 }

@@ -1,0 +1,67 @@
+{
+ "label": "disclosed analysis, not a validated forecast; illustrative (D-314): public benchmarks beside the cost-gap analysis",
+ "made_by": "pipeline/cost_gap_benchmarks.py",
+ "rhfs_2021_2_4_units": {
+  "file": "data/raw/census_rhfs_puf/2021_rhfspuf2021_v1_1.csv (RHFS 2021 PUF v1.1, 2020 accounts)",
+  "properties": 314,
+  "opex_excl_tax_share_of_rent": 0.1704,
+  "income_before_tax_over_market_value": 0.062,
+  "properties_with_value": 294
+ },
+ "bps_vs_soc_northeast": {
+  "source": "validation/cost_floor_check.json",
+  "allegheny": {
+   "at_2265_sqft_vs_median": 0.76,
+   "at_2569_sqft_vs_median": 0.68,
+   "at_2265_sqft_vs_average": 0.57,
+   "at_2569_sqft_vs_average": 0.51
+  },
+  "york": {
+   "at_2265_sqft_vs_median": 0.61,
+   "at_2569_sqft_vs_median": 0.54,
+   "at_2265_sqft_vs_average": 0.46,
+   "at_2569_sqft_vs_average": 0.4
+  }
+ },
+ "hmda_pa_owner_occupied_2_4": {
+  "state": "42",
+  "years": {
+   "2018": {
+    "loans": 1908,
+    "median_cltv": 96.5,
+    "fha_share": 0.5330188679245284
+   },
+   "2019": {
+    "loans": 2190,
+    "median_cltv": 96.5,
+    "fha_share": 0.49817351598173515
+   },
+   "2020": {
+    "loans": 2289,
+    "median_cltv": 96.5,
+    "fha_share": 0.5242463958060288
+   },
+   "2021": {
+    "loans": 3078,
+    "median_cltv": 96.5,
+    "fha_share": 0.50454840805718
+   },
+   "2022": {
+    "loans": 2445,
+    "median_cltv": 95.0,
+    "fha_share": 0.47402862985685074
+   },
+   "2023": {
+    "loans": 2035,
+    "median_cltv": 95.0,
+    "fha_share": 0.4668304668304668
+   },
+   "2024": {
+    "loans": 2269,
+    "median_cltv": 95.0,
+    "fha_share": 0.34376377258704277
+   }
+  },
+  "use": "cross-check of the owner-occupant financing gate (FHA 3.5% minimum cash; register fha_minimum_cash_investment); not read by the layer"
+ }
+}

@@ -89,7 +89,7 @@ For the selected geography and policy, always paired with ranges:
 7. **Accuracy:** how well tested this kind of result is, from the calibration card, charted honestly.
 
 ## 9. Builder view
-Shows, for each kind of lot, the probability a builder chooses each option (nothing, ADU, duplex, triplex, fourplex, larger), and why (payoff, financing line at 5+ units, code line at 3+ units, local market). This depends on the developer-choice layer, which is currently shelved as unvalidated. **Until it passes validation, show it labelled "illustrative, not validated,"** or hide it; Paul decides which, and whether rebuilding it is part of this work.
+Shows, for each kind of lot, the probability a builder chooses each option (nothing, ADU, duplex, triplex, fourplex, larger), and why (payoff, financing line at 5+ units, code line at 3+ units, local market). This depends on the developer-choice layer, which is currently shelved as unvalidated. **Until it passes validation, show it labelled "illustrative, not validated,"** or hide it; Paul decides which, and whether rebuilding it is part of this work. **Status (2026-10-26, D-312): hidden.** The builder-economics rebuild failed its pre-registered reality check (E-184 gate G0: 15 of 35 against 18; an earlier 29 of 35 withdrawn, D-311). The builder view stays hidden, and shared lots keep the neutral allocation (Model and Assumptions limit 69).
 
 ## 10. Analyst settings and local data
 **Settings for known gaps,** each with plain explanation, official default and source, evidence strength, realistic range, and live effect: share of owners who build (uptake), share of lots the reform covers, construction costs, new-home rents and prices, approval odds for relief cases, actual fees, financing terms, lot ownership mix.

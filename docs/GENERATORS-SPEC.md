@@ -72,6 +72,13 @@ Reads like a strong working paper.
 
 **Done when:** a study generates for the PA state level and one district, passes the trap checklist automatically, and every number, citation and legal reference traces to its source.
 
+### Proposed addition (D-314; specification only, not built): the 2-4 unit cost gap
+This is disclosed analysis, not a validated forecast; it is illustrative. docs/COST-GAP-2-4.md gives, by Pennsylvania county, the cost per home of a new 2-4 unit building, its new-unit rent, the required yield and the gap, each with a range. The two generators would show it as follows:
+- **Place study (Part 3):** an illustrative panel per county. It shows the cost stack, the rent, the yield and the gap, and the share of the gap that a fee change, a property-tax abatement or an up-front amount per home would close. It links to Model and Assumptions limit 69.
+- **Economic study (Part 4):** the illustrative cost of closing the gap over a reform's reached lots. It is never shown as homes added, and never placed inside a forecast or a baseline.
+
+The wording stays neutral, with no recommendation. Any estimate from the builder layer needs a re-specified test registered fresh first. No generator code exists for this yet.
+
 ## Part 5: quality checks on every output
 - **Number check:** every figure matches its run.
 - **Citation check:** every reference exists in the verified bibliography.
