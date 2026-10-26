@@ -1,4 +1,6 @@
 # BUILDER-ECONOMICS-REBUILD.md
+**Status (2026-10-26): fail path taken (D-312).** R1 to R3 are done. The pre-registered reality check (E-184 gate G0) failed: 15 of 35 PA counties against 18 (D-311). An earlier 29 of 35 was withdrawn because the patient holder counted rent growth twice. So, per "If it fails" below, the builder view stays hidden and shared lots keep the neutral allocation. E-184 and E-186 are held unscored. The failure is disclosed as Model and Assumptions limit 69; record: docs/BUILDER-ECONOMICS-R2-R3.md.
+
 Rebuild Glassbox's builder economics (the pro forma and developer-choice layer) so it reflects who actually builds and why, then test it against where housing is really built. If it passes, it becomes the choice rule for shared lots and the builder view returns. Paul considers this the winning feature.
 
 ## Ground rules
