@@ -924,3 +924,79 @@ datasets:
     terms_basis: 'PASDA FGDC Use_Constraints: display purposes only, and refers to the county''s distribution restrictions; the county GIS Disclaimer (2021 PDF) applies to all data acquisitions: sole use of the acquirer, no sale, distribution or transmission in original format without consent; data sold to private users'
     ruling: 'D-301 audit: not usable (terms restricted)'
     allowed: false
+  # D-302 (Paul, 2026-10-26): terms reading of the six D-042 truth rows left unchecked by the terms review, through the
+  # source guard (validation/accuracy/truth_unchecked_terms.py; evidence validation/accuracy/truth_unchecked_terms_evidence.json).
+  # Terms, licence and metadata pages only. review_class is the truth terms review's class; only "clear" keeps the row
+  # in the next version. The D-301 rows for the same services above are unchanged.
+  - dataset: PA-truth-blair-county
+    county_geoid: '42013'
+    host: gis.blaircountypa.gov
+    url: https://gis.blaircountypa.gov/server/rest/services/CoB_Web/Parcels_Basic_External/MapServer/0
+    terms_url: ''
+    terms_read_at: '2026-10-26'
+    terms_class: unknown
+    review_class: not reachable
+    terms_quote: ''
+    terms_basis: The guard could not read the server's robots.txt (TLS certificate chain does not verify; verification is never switched off), as on 2026-10-25; no ArcGIS Online item for the service
+    ruling: 'D-302: not clear, so excluded from the next version; freeze-3 keeps the row (single-unit check only) and discloses it in limit 67'
+    allowed: false
+  - dataset: PA-truth-carbon-county
+    county_geoid: '42025'
+    host: gis.carboncounty.com
+    url: https://gis.carboncounty.com/arcgis/rest/services/Parcels_Universal/MapServer/0
+    terms_url: https://www.arcgis.com/home/item.html?id=1a19ee2da86b4d1a992950627690475a
+    terms_read_at: '2026-10-26'
+    terms_class: disclaimer-only
+    review_class: clear
+    terms_quote: THE COUNTY AND THE MAPPING COMPANIES ASSUME NO LEGAL RESPONSIBILITY
+    terms_basis: 'licenseInfo of the Carbon County GIS organisation''s ArcGIS Online item for this map service: consult the primary records, no legal responsibility; the service metadata has no licence text; the county web page stays refused by robots (not worked around)'
+    ruling: 'D-302: clear, so kept in the next version; the row holds no counts (no truth definition), so nothing in freeze-3 or the next version depends on it'
+    allowed: true
+  - dataset: PA-truth-erie-county
+    county_geoid: '42049'
+    host: gis.eriecountypa.gov
+    url: https://gis.eriecountypa.gov/server/rest/services/Hosted/TaxParcel049_Final_WFL1/FeatureServer/1
+    terms_url: ''
+    terms_read_at: '2026-10-26'
+    terms_class: unknown
+    review_class: not reachable
+    terms_quote: ''
+    terms_basis: 'Guard refused: robots.txt redirects while being read, as on 2026-10-25; no ArcGIS Online item for the service'
+    ruling: 'D-302: not clear, so excluded from the next version; freeze-3 keeps the row and discloses it in limit 67'
+    allowed: false
+  - dataset: PA-truth-mifflin-county
+    county_geoid: '42087'
+    host: gis.mifflincountypa.gov
+    url: https://gis.mifflincountypa.gov/arcgis/rest/services/Hosted/parcels_101326/FeatureServer/0
+    terms_url: ''
+    terms_read_at: '2026-10-26'
+    terms_class: unknown
+    review_class: not reachable
+    terms_quote: ''
+    terms_basis: The service answers 'Service not found' and is not in the server's Hosted folder listing; no ArcGIS Online item for it
+    ruling: 'D-302: not clear, so excluded from the next version; freeze-3 keeps the row (a locked single-unit unit, never scored) and discloses it in limit 67'
+    allowed: false
+  - dataset: PA-truth-snyder-county
+    county_geoid: '42109'
+    host: gis.unionco.org
+    url: https://gis.unionco.org/server/rest/services/LandRecords/Snyder_Land_Records_3_6_26_Update/MapServer/1
+    terms_url: ''
+    terms_read_at: '2026-10-26'
+    terms_class: unknown
+    review_class: needs ruling
+    terms_quote: ''
+    terms_basis: 'No terms found: service and layer metadata carry no copyright, licence or description text; the county GIS page read on 2026-10-25 gives no data terms (its robots.txt was unavailable on 2026-10-26); no ArcGIS Online item covers the service'
+    ruling: 'D-302: not clear, so excluded from the next version; freeze-3 keeps the row (single-unit check only) and discloses it in limit 67'
+    allowed: false
+  - dataset: PA-truth-union-county
+    county_geoid: '42119'
+    host: gis.unionco.org
+    url: https://gis.unionco.org/server/rest/services/LandRecords/Union_Land_Records_3_6_26_Update/MapServer/9
+    terms_url: https://www.arcgis.com/home/item.html?id=8981be43363f40ffac3155f4894956be
+    terms_read_at: '2026-10-26'
+    terms_class: unknown
+    review_class: needs ruling
+    terms_quote: ''
+    terms_basis: 'No terms found: service and layer metadata carry no copyright, licence or description text; none of the county GIS organisation''s public ArcGIS Online items covers the service; its open-data hub item carries CC-BY-SA but its catalogue lists only a request form'
+    ruling: 'D-302: not clear, so excluded from the next version; freeze-3 keeps the row (single-unit check only) and discloses it in limit 67'
+    allowed: false

@@ -64,7 +64,18 @@ def test_labels_counts_and_before_figures():
     assert d["rows_pennsylvania"] == sum(1 for r in truth if r["state"] == "PA") == sum(d["counts"]["pennsylvania"].values())
     assert {r["geoid"] for r in d["non_clear_rows"]} | {r["geoid"] for r in d["clear_rows"]} == {r["geoid"] for r in truth}
     assert set(d["removal_sets"]["a_restricted"]) == {r["geoid"] for r in d["non_clear_rows"] if r["terms_class"] == "restricted"}
-    assert set(d["removal_sets"]["b_restricted_needs_ruling_unchecked"]) == {r["geoid"] for r in d["non_clear_rows"]}
+    # D-302: (b) is the 16 rows that did not clear at the first review (the non-clear rows and the six read for D-302);
+    # (c), the next version's removal set, is every row not clear after that reading
+    read = {r["geoid"] for r in d["d302_reading"]["rows"]}
+    assert len(read) == 6 and all(r["terms_class"] in ("clear", "restricted", "needs ruling", "not reachable") for r in d["d302_reading"]["rows"])
+    assert set(d["removal_sets"]["b_restricted_needs_ruling_unchecked"]) == {r["geoid"] for r in d["non_clear_rows"]} | read
+    assert len(d["removal_sets"]["b_restricted_needs_ruling_unchecked"]) == 16 == d["known_terms_limitation"]["rows"]
+    assert set(d["removal_sets"]["c_next_version"]) == {r["geoid"] for r in d["non_clear_rows"]}
+    assert d["next_version"]["label"] == "diagnostic, not applied"
+    assert {x["geoid"] for x in d["known_terms_limitation"]["items"] if x["in_next_version"]} == set(d["d302_reading"]["kept_in_next_version"])
+    c = d["after"]["c_next_version"]
+    flagged = [k for k, n in c["smallest_hide_one_state_pool_by_class"].items() if n == d["minimum_class_pool"]["value"]]
+    assert len(flagged) == len(d["next_version"]["validation_flags"])
     # before = the committed freeze-3 validation and assumptions (unchanged)
     v = json.loads((ROOT / "validation/eligible_lots_validation.json").read_text())
     b = d["before"]

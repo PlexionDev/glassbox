@@ -69,26 +69,31 @@ def test_value_gap_method_text_matches_the_code():
     assert "/ bpsShare[d]!" in code and "builder net profit" not in method
 
 
-def test_york_disclosure_figures_match_the_diagnostic_file():
-    """D-299 item 1: the York figures in the limits, the Part A registration and the calibration card are read from
-    validation/accuracy/york_removal_diagnostic.json (diagnostic, not applied)."""
-    dg = _j("validation/accuracy/york_removal_diagnostic.json")
-    assert dg["label"] == "diagnostic, not applied" and dg["before_reproduces_committed"] is True
-    b, a = dg["before"], dg["after_without_york"]
+def test_known_terms_limitation_figures_match_the_review_file():
+    """D-299 item 1, D-302: the 16 Pennsylvania truth rows whose terms do not clear are disclosed together as one known
+    terms limitation (limit 67, the Part A registration, the calibration card), every figure generated from
+    validation/accuracy/truth_terms_review.json (diagnostic, not applied; pipeline/doc_blocks.py)."""
+    from pipeline import doc_blocks
+    t = _j("validation/accuracy/truth_terms_review.json")
+    assert t["label"] == "diagnostic, not applied" and t["before_reproduces_committed"] is True
+    b = t["before"]
     committed = _j("validation/eligible_lots_validation.json")["lot_count"]
-    assert b["hide_one_county_typical_abs_all"] == committed["train_leave_one_out"]["all"]["typical_abs"]
-    pc, pc2 = (lambda x: f"{x * 100:.1f}%"), (lambda x: f"{x * 100:.2f}%")
-    fig = (f"hide-one-county typical error {pc(b['hide_one_county_typical_abs_all'])} before and {pc(a['hide_one_county_typical_abs_all'])} after; "
-           f"suburban counties {pc2(b['hide_one_county_typical_abs_suburban'])} to {pc2(a['hide_one_county_typical_abs_suburban'])}; "
-           f"hiding a whole state {pc2(b['hide_one_state_typical_abs_all'])} to {pc2(a['hide_one_state_typical_abs_all'])}; "
-           f"eligible_k_suburban {b['eligible_k_suburban']} to {a['eligible_k_suburban']}; "
-           f"lot-count tuning counties {b['lot_count_tuning_counties']} to {a['lot_count_tuning_counties']}")
-    for doc in ("docs/MODEL_AND_ASSUMPTIONS.md", "docs/ACCURACY-PARTA-REGISTRATION.md"):
-        assert fig in (ROOT / doc).read_text(), doc
-    york = _j("validation/calibration_card.json")["known_terms_problems"]["items"][0]
-    d = york["diagnostic_not_applied"]
-    assert d["source"] == "validation/accuracy/york_removal_diagnostic.json"
-    assert all(d["before"][k] == b[k] and d["after_without_york"][k] == a[k] for k in d["before"])
+    assert b["hide_one_county_typical_abs"]["all"] == committed["train_leave_one_out"]["all"]["typical_abs"]
+    for doc, block in (("docs/MODEL_AND_ASSUMPTIONS.md", "ma_terms_limit"), ("docs/ACCURACY-PARTA-REGISTRATION.md", "parta_terms")):
+        text = (ROOT / doc).read_text()
+        body = text[text.index(f"<!-- gen:{block} start -->"):text.index(f"<!-- gen:{block} end -->")]
+        assert 'data-src="terms" data-path="/after/c_next_version/eligible_k_suburban"' in body, doc
+        assert "Massachusetts" in body and "York" in text, doc
+    ma = (ROOT / "docs/MODEL_AND_ASSUMPTIONS.md").read_text()
+    for r in t["known_terms_limitation"]["items"]:
+        assert f">{r['county']}</span> (" in ma, r["county"]
+    card = _j("validation/calibration_card.json")["known_terms_problems"]
+    assert card == doc_blocks.card_known_terms(t)
+    item = card["items"][0]
+    assert len(item["rows"]) == 16 and item["limit"] == "docs/MODEL_AND_ASSUMPTIONS.md limit 67"
+    # the restricted-rows figures are York's alone (the York diagnostic)
+    y = _j("validation/accuracy/york_removal_diagnostic.json")["after_without_york"]
+    assert item["diagnostic_not_applied"]["after_without_restricted"]["eligible_k_suburban"] == y["eligible_k_suburban"]
     import yaml
-    k = next(p for p in yaml.safe_load((ROOT / "assumptions/eligibility.yaml").read_text())["parameters"] if p["id"] == "eligible_k_suburban")
-    assert k["value"] == b["eligible_k_suburban"]  # freeze-3 value unchanged
+    params = {p["id"]: p["value"] for p in yaml.safe_load((ROOT / "assumptions/eligibility.yaml").read_text())["parameters"]}
+    assert all(params[f"eligible_k_{c}"] == b[f"eligible_k_{c}"] for c in ("rural", "suburban", "urban"))  # freeze-3 values unchanged

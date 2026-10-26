@@ -1,5 +1,5 @@
 {
- "description": "Part C parcel coverage audit, Pennsylvania (plan docs/ACCURACY-PARTC-AUDIT-PLAN.md \u00a74; D-290, D-297, D-301). Terms, metadata and count queries only: no parcel record, owner value or address appears here. Evidence SHA-256 values are of the bytes as fetched, the same bytes the release archive keeps.",
+ "description": "Part C parcel coverage audit, Pennsylvania (plan docs/ACCURACY-PARTC-AUDIT-PLAN.md \u00a74; D-290, D-297, D-301, D-302). Terms, metadata and count queries only: no parcel record, owner value or address appears here. Evidence SHA-256 values are of the bytes as fetched, the same bytes the release archive keeps.",
  "audited_at": "2026-10-25",
  "k_detached": 0.93,
  "k_single_unit": 0.98,
@@ -224,8 +224,8 @@
     }
    ],
    "chosen": 0,
-   "tier": "not usable",
-   "reason": "fields: no use",
+   "tier": "not allowed (D-302)",
+   "reason": "not allowed for Part C (D-302, Paul 2026-10-26); before the ruling: not usable (fields: no use)",
    "checked_at": "2026-10-25"
   },
   {
@@ -1151,8 +1151,8 @@
     }
    ],
    "chosen": 0,
-   "tier": "not usable",
-   "reason": "terms needs ruling",
+   "tier": "not allowed (D-302)",
+   "reason": "not allowed for Part C (D-302, Paul 2026-10-26); before the ruling: not usable (terms needs ruling)",
    "checked_at": "2026-10-25"
   },
   {
@@ -1557,8 +1557,8 @@
     }
    ],
    "chosen": 0,
-   "tier": "not usable",
-   "reason": "terms needs ruling",
+   "tier": "not allowed (D-302)",
+   "reason": "not allowed for Part C (D-302, Paul 2026-10-26); before the ruling: not usable (terms needs ruling)",
    "checked_at": "2026-10-25"
   },
   {
@@ -1774,8 +1774,8 @@
     }
    ],
    "chosen": 0,
-   "tier": "not usable",
-   "reason": "terms needs ruling",
+   "tier": "not allowed (D-302)",
+   "reason": "not allowed for Part C (D-302, Paul 2026-10-26); before the ruling: not usable (terms needs ruling)",
    "checked_at": "2026-10-25"
   },
   {
@@ -4668,8 +4668,8 @@
     }
    ],
    "chosen": 0,
-   "tier": "not usable",
-   "reason": "terms needs ruling",
+   "tier": "not allowed (D-302)",
+   "reason": "not allowed for Part C (D-302, Paul 2026-10-26); before the ruling: not usable (terms needs ruling)",
    "checked_at": "2026-10-25"
   },
   {
@@ -4893,6 +4893,30 @@
  "totals": {
   "P1": 2,
   "P2": 9,
-  "not usable": 56
- }
+  "not usable": 51,
+  "not allowed (D-302)": 5
+ },
+ "not_allowed_d302": {
+  "ruling": "Allegheny, Centre, Crawford, Dauphin and Washington are not allowed for Part C (Paul, 2026-10-26, D-302)",
+  "counties": [
+   "Allegheny",
+   "Centre",
+   "Crawford",
+   "Dauphin",
+   "Washington"
+  ]
+ },
+ "usable": [
+  "Adams",
+  "Bedford",
+  "Bradford",
+  "Bucks",
+  "Butler",
+  "Cumberland",
+  "Forest",
+  "Indiana",
+  "Montgomery",
+  "Philadelphia",
+  "Venango"
+ ]
 }

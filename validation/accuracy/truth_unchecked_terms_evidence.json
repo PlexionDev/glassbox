@@ -1,0 +1,168 @@
+{
+ "basis": "D-302 terms reading of the six unchecked D-042 truth rows: terms, licence and metadata pages only",
+ "decision": "D-302",
+ "fetches": {
+  "https://carboncounty.com/services/geographical_information_systems_mapping/": {
+   "at": "2026-10-26T00:46:39+00:00",
+   "refused": "https://cms5.revize.com/revize/carboncounty/robots.txt: host cms5.revize.com has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+  },
+  "https://gis.blaircountypa.gov/server/rest/services/CoB_Web/Parcels_Basic_External/MapServer/0?f=json": {
+   "at": "2026-10-26T00:46:34+00:00",
+   "error": "RobotsUnavailable: https://gis.blaircountypa.gov/robots.txt: robots unavailable (URLError); try again later"
+  },
+  "https://gis.blaircountypa.gov/server/rest/services/CoB_Web/Parcels_Basic_External/MapServer?f=json": {
+   "at": "2026-10-26T00:46:35+00:00",
+   "error": "RobotsUnavailable: https://gis.blaircountypa.gov/robots.txt: robots unavailable (URLError); try again later"
+  },
+  "https://gis.carboncounty.com/arcgis/rest/services/Parcels_Universal/MapServer/0?f=json": {
+   "at": "2026-10-26T00:46:36+00:00",
+   "bytes": 12173,
+   "sha256": "d1c2ccf21ca1266c2f1ad9d0520c66729f9030b7888fb7a78f7ee1a55739f0c0",
+   "status": 200
+  },
+  "https://gis.carboncounty.com/arcgis/rest/services/Parcels_Universal/MapServer?f=json": {
+   "at": "2026-10-26T00:46:38+00:00",
+   "bytes": 1419,
+   "sha256": "35c368889224fc59501f01cbd6d2fb94b34e4b5cdecbf544060635c5451659e6",
+   "status": 200
+  },
+  "https://gis.eriecountypa.gov/server/rest/services/Hosted/TaxParcel049_Final_WFL1/FeatureServer/1?f=json": {
+   "at": "2026-10-26T00:46:39+00:00",
+   "refused": "https://gis.eriecountypa.gov/robots.txt: redirected while being read"
+  },
+  "https://gis.eriecountypa.gov/server/rest/services/Hosted/TaxParcel049_Final_WFL1/FeatureServer?f=json": {
+   "at": "2026-10-26T00:46:40+00:00",
+   "refused": "https://gis.eriecountypa.gov/robots.txt: redirected while being read"
+  },
+  "https://gis.mifflincountypa.gov/arcgis/rest/services/Hosted/parcels_101326/FeatureServer/0?f=json": {
+   "at": "2026-10-26T00:46:40+00:00",
+   "bytes": 65,
+   "sha256": "3a5833b82cbe6a06a47c30047d94be886deda8a57843ae0e2bc6ec4d67f54fef",
+   "status": 200
+  },
+  "https://gis.mifflincountypa.gov/arcgis/rest/services/Hosted?f=json": {
+   "at": "2026-10-26T00:46:41+00:00",
+   "bytes": 3402,
+   "sha256": "3a38dd709b5a2f0718b93fc353792975d275e8bc877c4b0f42f96f7d02a08b84",
+   "status": 200
+  },
+  "https://gis.unionco.org/server/rest/services/LandRecords/Snyder_Land_Records_3_6_26_Update/MapServer/1?f=json": {
+   "at": "2026-10-26T00:46:42+00:00",
+   "bytes": 8744,
+   "sha256": "3b4c3a63b286afea830162abd9c3abdc30bd8bc48155a08bb2380bf84bc7cfbf",
+   "status": 200
+  },
+  "https://gis.unionco.org/server/rest/services/LandRecords/Snyder_Land_Records_3_6_26_Update/MapServer?f=json": {
+   "at": "2026-10-26T00:46:44+00:00",
+   "bytes": 2506,
+   "sha256": "883418ad920c56f9081ca4c7a5908c09a297d8aef02b20aeb66e0270b60f2549",
+   "status": 200
+  },
+  "https://gis.unionco.org/server/rest/services/LandRecords/Union_Land_Records_3_6_26_Update/MapServer/9?f=json": {
+   "at": "2026-10-26T00:46:45+00:00",
+   "bytes": 7898,
+   "sha256": "f759ba071e9429290697252d001527aeacfa9c2571d1e99c2f0028a19a965423",
+   "status": 200
+  },
+  "https://gis.unionco.org/server/rest/services/LandRecords/Union_Land_Records_3_6_26_Update/MapServer?f=json": {
+   "at": "2026-10-26T00:46:46+00:00",
+   "bytes": 2959,
+   "sha256": "04a37f6e7b5877a1e0986ef14e507b13f2c84a4f6fdc0f41b279489b7334a422",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/content/items/08c79ef4ef78486ab018ded8d2a990ef?f=json": {
+   "at": "2026-10-26T00:47:38+00:00",
+   "bytes": 2193,
+   "sha256": "e1c5987052737e4f05ee8f84b1fca518c1743036e39fcb5973c2632dc019db0e",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/content/items/1a19ee2da86b4d1a992950627690475a?f=json": {
+   "at": "2026-10-26T00:47:36+00:00",
+   "bytes": 2431,
+   "sha256": "d430d06aa1182ffe86dac45e6ba03eec618428ab8614441d3c53a98980221257",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/content/items/8981be43363f40ffac3155f4894956be/data?f=json": {
+   "at": "2026-10-26T00:48:40+00:00",
+   "bytes": 13272,
+   "sha256": "944f215b82d5a961182dfb6240be3dbd4ca0d01dc04ee7230f4d12aab42dc855",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/content/items/8981be43363f40ffac3155f4894956be?f=json": {
+   "at": "2026-10-26T00:48:38+00:00",
+   "bytes": 1357,
+   "sha256": "43da10b46c62a164d9cb05da3cb87c9e62d8adbf85ccebf8a6ae2c23f2072c28",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/portals/dbmvQjTMiMGbWCNp?f=json": {
+   "at": "2026-10-26T00:47:49+00:00",
+   "bytes": 18354,
+   "sha256": "299ca3205e0981e9238d08b248638d0adc3d7df91dc2be890ba6e7d8af857669",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Erie%20County%20Pennsylvania%20tax%20parcels&num=25&f=json": {
+   "at": "2026-10-26T00:49:08+00:00",
+   "bytes": 2751,
+   "sha256": "4718f3569cf161a68d974abbd3db736dfbc31ee32923ebc9b83937b3924ff4d7",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Parcels_Basic_External&num=20&f=json": {
+   "at": "2026-10-26T00:47:16+00:00",
+   "bytes": 65184,
+   "sha256": "7027db82f0c2ba4acc9315ad75f9eaa2da37c1aefc293d1b2229c050ef369fc1",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Parcels_Universal%20Carbon&num=20&f=json": {
+   "at": "2026-10-26T00:47:17+00:00",
+   "bytes": 140507,
+   "sha256": "03a0cb61b88d42c4996b5275b32a3eff1c8b2de71160b96b3bfa2cff70db3def",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Snyder_Land_Records&num=20&f=json": {
+   "at": "2026-10-26T00:47:15+00:00",
+   "bytes": 44169,
+   "sha256": "b6d7326858df6278d81875e66e8761ade1ffa0fc3e268546863fccd45cd043b4",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=TaxParcel049_Final_WFL1&num=20&f=json": {
+   "at": "2026-10-26T00:47:16+00:00",
+   "bytes": 58,
+   "sha256": "64bc9c2fda8a2e99b1e14ae1f24ebbd800ea89e70ca5ceeb6f69de830a09190c",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Union_Land_Records&num=20&f=json": {
+   "at": "2026-10-26T00:47:12+00:00",
+   "bytes": 323242,
+   "sha256": "2b6f8a22d4d77474ffbfff37c2468b0ea61af068e2d041fd1224038a6d883cc9",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=group%3A067ef3aa0da4481083d9d50f54eecdcc&num=100&f=json": {
+   "at": "2026-10-26T00:48:48+00:00",
+   "bytes": 1617,
+   "sha256": "dbd3c5ca93929c11191f0debf31be7d79648689e07669c4448be89458fb73753",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=orgid%3AoX0kbxItOpLtURFa&num=100&f=json": {
+   "at": "2026-10-26T00:47:51+00:00",
+   "bytes": 157485,
+   "sha256": "1f2814ad9a105c7b6294e9ab3d5d02bcc92b8286135b8a52194b7fa363afbe98",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=parcels_101326&num=20&f=json": {
+   "at": "2026-10-26T00:47:18+00:00",
+   "bytes": 58,
+   "sha256": "64bc9c2fda8a2e99b1e14ae1f24ebbd800ea89e70ca5ceeb6f69de830a09190c",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=url%3Agis.eriecountypa.gov&num=50&f=json": {
+   "at": "2026-10-26T00:49:05+00:00",
+   "bytes": 58,
+   "sha256": "94ba666d85d1cd9bf99d19e9eea2b30cff17f48ae6c0a7814f4d484e45bff351",
+   "status": 200
+  },
+  "https://www.snydercounty.org/community-resources/geographic-info-system-gis/": {
+   "at": "2026-10-26T00:46:45+00:00",
+   "error": "RobotsUnavailable: https://www.snydercounty.org/robots.txt: robots unavailable (URLError); try again later"
+  }
+ }
+}

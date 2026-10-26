@@ -1,6 +1,7 @@
 {
  "label": "diagnostic, not applied",
- "what": "terms class of every row of the D-042 lot-count truth set (validation/eligible_lots_truth.json), the freeze-3 role of each row that does not clear, and the eligible-lot validation (pipeline/eligible_lots.validate, tuning split, no --final) without (a) the restricted rows and (b) the restricted, needs-ruling and unchecked rows",
+ "what": "terms class of every row of the D-042 lot-count truth set (validation/eligible_lots_truth.json), the freeze-3 role of each row that does not clear, and the eligible-lot validation (pipeline/eligible_lots.validate, tuning split, no --final) without (a) the restricted rows, (b) the 16 rows that did not clear at the first review and (c) the next version's removal set (D-302)",
+ "decision": "D-302 (Paul, 2026-10-26): freeze-3 keeps all 16 rows and discloses them together as one known terms limitation; the next version, shown beside freeze-3, keeps only rows with clear terms; the six unchecked rows were read through the source guard and kept only if they clear",
  "script": "validation/accuracy/truth_terms_review.py",
  "inputs": [
   "validation/eligible_lots_truth.json",
@@ -16,28 +17,28 @@
   "clear": "open licence or disclaimer-only",
   "restricted": "terms bar our use (internal use, illustration only, written permission, sold under a signed agreement)",
   "needs ruling": "terms that need Paul's ruling (click-through or login, reference use only, unpublished licence, unread disclaimer, indemnity on pass-on)",
-  "unchecked": "the terms of the service the row was counted from have not been read"
+  "not reachable": "the terms of the service the row was counted from could not be read through the source guard (refused, failing or gone)"
  },
  "before_reproduces_committed": true,
  "rows_total": 436,
  "counts": {
   "pennsylvania": {
-   "clear": 19,
+   "clear": 20,
    "restricted": 5,
-   "needs ruling": 5,
-   "unchecked": 6
+   "needs ruling": 7,
+   "not reachable": 3
   },
   "other_states": {
    "clear": 401,
    "restricted": 0,
    "needs ruling": 0,
-   "unchecked": 0
+   "not reachable": 0
   },
   "all": {
-   "clear": 420,
+   "clear": 421,
    "restricted": 5,
-   "needs ruling": 5,
-   "unchecked": 6
+   "needs ruling": 7,
+   "not reachable": 3
   }
  },
  "rows_other_states": 401,
@@ -48,6 +49,50 @@
   "Carbon (42025) is unchecked: the Part C entry for its county server is unknown; the row holds no counts",
   "Lancaster (42071) and Washington (42125) rows were counted from county layers the audit did not read; their classes come from the audit's PASDA entries for the same county parcels, as the request gave"
  ],
+ "d302_reading": {
+  "rows": [
+   {
+    "geoid": "42013",
+    "county": "Blair",
+    "terms_class": "not reachable",
+    "basis": "D-302 reading (PA-truth-blair-county): not reachable; the guard could not read the server's robots.txt (its TLS certificate chain does not verify; verification is never switched off) on 2026-10-25 (D-301) and 2026-10-26, so no terms page could be read; no ArcGIS Online item for the service"
+   },
+   {
+    "geoid": "42025",
+    "county": "Carbon",
+    "terms_class": "clear",
+    "basis": "D-302 reading (PA-truth-carbon-county): disclaimer-only; the county GIS organisation's ArcGIS Online item for this service gives a no-liability notice only ('THE COUNTY AND THE MAPPING COMPANIES ASSUME NO LEGAL RESPONSIBILITY'); the county web page stays refused by robots; the row holds no counts"
+   },
+   {
+    "geoid": "42049",
+    "county": "Erie",
+    "terms_class": "not reachable",
+    "basis": "D-302 reading (PA-truth-erie-county): not reachable; the guard refuses the host because its robots.txt redirects while being read (2026-10-25, D-301, and 2026-10-26); no ArcGIS Online item for the service"
+   },
+   {
+    "geoid": "42087",
+    "county": "Mifflin",
+    "terms_class": "not reachable",
+    "basis": "D-302 reading (PA-truth-mifflin-county): not reachable; the service answers 'Service not found' and is not in the server's Hosted folder listing (2026-10-26), so its terms cannot be read; no ArcGIS Online item for it"
+   },
+   {
+    "geoid": "42109",
+    "county": "Snyder",
+    "terms_class": "needs ruling",
+    "basis": "D-302 reading (PA-truth-snyder-county): needs ruling; no terms found: the service and layer metadata carry no copyright, licence or description text, the county GIS page read for D-301 gives no data terms, and no ArcGIS Online item covers the service"
+   },
+   {
+    "geoid": "42119",
+    "county": "Union",
+    "terms_class": "needs ruling",
+    "basis": "D-302 reading (PA-truth-union-county): needs ruling; no terms found: the service and layer metadata carry no copyright, licence or description text, and none of the county GIS organisation's public ArcGIS Online items covers the service; its open-data hub carries CC-BY-SA but lists only a request form"
+   }
+  ],
+  "evidence": "D-302 reading: validation/accuracy/truth_unchecked_terms_evidence.json (made by validation/accuracy/truth_unchecked_terms.py) and pipeline/access_extra.yaml",
+  "kept_in_next_version": [
+   "42025"
+  ]
+ },
  "scored_locked_units_check": {
   "lot_count": 49,
   "lot_room": 43,
@@ -66,6 +111,23 @@
    "42013",
    "42021",
    "42025",
+   "42027",
+   "42039",
+   "42043",
+   "42049",
+   "42055",
+   "42071",
+   "42085",
+   "42087",
+   "42109",
+   "42119",
+   "42125",
+   "42133"
+  ],
+  "c_next_version": [
+   "42003",
+   "42013",
+   "42021",
    "42027",
    "42039",
    "42043",
@@ -116,6 +178,11 @@
    "rural": 57,
    "suburban": 59,
    "urban": 6
+  },
+  "smallest_hide_one_state_pool_held_out_state_by_class": {
+   "rural": "IN",
+   "suburban": "IN",
+   "urban": "MA"
   },
   "lot_room_n_with_acreage": 242,
   "lot_room_tuning_by_class": {
@@ -177,6 +244,11 @@
     "suburban": 58,
     "urban": 6
    },
+   "smallest_hide_one_state_pool_held_out_state_by_class": {
+    "rural": "IN",
+    "suburban": "IN",
+    "urban": "MA"
+   },
    "lot_room_n_with_acreage": 241,
    "lot_room_tuning_by_class": {
     "rural": 113,
@@ -236,6 +308,75 @@
     "suburban": 57,
     "urban": 5
    },
+   "smallest_hide_one_state_pool_held_out_state_by_class": {
+    "rural": "IN",
+    "suburban": "IN",
+    "urban": "MA"
+   },
+   "lot_room_n_with_acreage": 239,
+   "lot_room_tuning_by_class": {
+    "rural": 113,
+    "suburban": 76,
+    "urban": 8
+   },
+   "lot_room_smallest_hide_one_state_pool_by_class": {
+    "rural": 59,
+    "suburban": 62,
+    "urban": 6
+   },
+   "lot_room_chosen_model": "log_density_pre1940",
+   "lot_room_coefficients": [
+    5.12958,
+    -0.34614,
+    -3.33914
+   ],
+   "lot_room_hide_one_county_typical_abs_all": 0.0219,
+   "single_unit_n_train": 32,
+   "single_unit_ratio": 0.8598,
+   "single_unit_hide_one_county_typical_abs_all": 0.0564
+  },
+  "c_next_version": {
+   "lot_count_tuning_counties": 190,
+   "lot_count_tuning_by_class": {
+    "rural": 112,
+    "suburban": 71,
+    "urban": 7
+   },
+   "lot_count_states": 9,
+   "chosen_model": "density_class",
+   "hide_one_county_typical_abs": {
+    "all": 0.0495,
+    "rural": 0.0652,
+    "suburban": 0.0303,
+    "urban": 0.1094
+   },
+   "hide_one_county_p10_all": -0.1183,
+   "hide_one_county_p90_all": 0.1275,
+   "hide_one_state_typical_abs": {
+    "all": 0.0584,
+    "rural": 0.0884,
+    "suburban": 0.033,
+    "urban": 0.1033
+   },
+   "eligible_k_rural": 0.9034,
+   "eligible_k_suburban": 0.9619,
+   "eligible_k_urban": 0.8906,
+   "between_state_variance": 0.006571,
+   "within_state_pool_by_class": {
+    "rural": 112,
+    "suburban": 71,
+    "urban": 7
+   },
+   "smallest_hide_one_state_pool_by_class": {
+    "rural": 57,
+    "suburban": 57,
+    "urban": 5
+   },
+   "smallest_hide_one_state_pool_held_out_state_by_class": {
+    "rural": "IN",
+    "suburban": "IN",
+    "urban": "MA"
+   },
    "lot_room_n_with_acreage": 239,
    "lot_room_tuning_by_class": {
     "rural": 113,
@@ -269,6 +410,405 @@
   "a_restricted": [],
   "b_restricted_needs_ruling_unchecked": [
    "urban lot-count pool with one state held out 5, at the minimum of 5"
+  ],
+  "c_next_version": [
+   "urban lot-count pool with one state held out 5, at the minimum of 5"
+  ]
+ },
+ "next_version": {
+  "label": "diagnostic, not applied",
+  "removal_set": "c_next_version",
+  "removed": 15,
+  "kept_of_the_16": [
+   "42025"
+  ],
+  "same_figures_as_all_16": true,
+  "validation_flags": [
+   "the urban lot-count class sits at the minimum pool of 5 when a state is held out (Massachusetts)"
+  ],
+  "at_risk": [
+   "urban lot-count pool with one state held out 5, at the minimum of 5"
+  ],
+  "flag_rows": [
+   {
+    "class": "urban",
+    "pool": 5,
+    "held_out_state": "Massachusetts"
+   }
+  ]
+ },
+ "known_terms_limitation": {
+  "rows": 16,
+  "disclosed_in": "Model and Assumptions limit 67 (docs/MODEL_AND_ASSUMPTIONS.md), the calibration card's known_terms_problems (validation/calibration_card.json) and docs/ACCURACY-PARTA-REGISTRATION.md",
+  "items": [
+   {
+    "geoid": "42003",
+    "county": "Allegheny",
+    "terms_class": "needs ruling",
+    "class_at_first_review": "needs ruling",
+    "terms_say": "the data portal shows a data-use agreement that must be accepted by click-through before access, with an indemnity clause",
+    "in_next_version": false,
+    "freeze3": {
+     "own_eligible_lots_from_truth": true,
+     "own_lot_room_from_truth": true,
+     "density_class": "urban",
+     "special_case_group": null,
+     "lot_count_fit": true,
+     "eligible_k": "eligible_k_urban",
+     "between_state_variance": true,
+     "lot_room_fit": true,
+     "lot_size_cap_bins": true,
+     "single_unit_check": false,
+     "locked_lot_count_scored_freeze3": false,
+     "locked_lot_room_scored_freeze3": false,
+     "locked_single_unit_unscored": false
+    }
+   },
+   {
+    "geoid": "42013",
+    "county": "Blair",
+    "terms_class": "not reachable",
+    "class_at_first_review": "unchecked",
+    "terms_say": "not read: the county server could not be reached through the source guard (its certificate chain does not verify)",
+    "in_next_version": false,
+    "freeze3": {
+     "own_eligible_lots_from_truth": false,
+     "own_lot_room_from_truth": false,
+     "density_class": "suburban",
+     "special_case_group": null,
+     "lot_count_fit": false,
+     "eligible_k": null,
+     "between_state_variance": false,
+     "lot_room_fit": false,
+     "lot_size_cap_bins": false,
+     "single_unit_check": true,
+     "locked_lot_count_scored_freeze3": false,
+     "locked_lot_room_scored_freeze3": false,
+     "locked_single_unit_unscored": false
+    }
+   },
+   {
+    "geoid": "42021",
+    "county": "Cambria",
+    "terms_class": "restricted",
+    "class_at_first_review": "restricted",
+    "terms_say": "the county item says use of the service is restricted",
+    "in_next_version": false,
+    "freeze3": {
+     "own_eligible_lots_from_truth": false,
+     "own_lot_room_from_truth": false,
+     "density_class": null,
+     "special_case_group": null,
+     "lot_count_fit": false,
+     "eligible_k": null,
+     "between_state_variance": false,
+     "lot_room_fit": false,
+     "lot_size_cap_bins": false,
+     "single_unit_check": false,
+     "locked_lot_count_scored_freeze3": false,
+     "locked_lot_room_scored_freeze3": false,
+     "locked_single_unit_unscored": false
+    }
+   },
+   {
+    "geoid": "42025",
+    "county": "Carbon",
+    "terms_class": "clear",
+    "class_at_first_review": "unchecked",
+    "terms_say": "a no-liability notice only, on the county's own item for the service (read for this ruling, so the row now clears)",
+    "in_next_version": true,
+    "freeze3": {
+     "own_eligible_lots_from_truth": false,
+     "own_lot_room_from_truth": false,
+     "density_class": null,
+     "special_case_group": null,
+     "lot_count_fit": false,
+     "eligible_k": null,
+     "between_state_variance": false,
+     "lot_room_fit": false,
+     "lot_size_cap_bins": false,
+     "single_unit_check": false,
+     "locked_lot_count_scored_freeze3": false,
+     "locked_lot_room_scored_freeze3": false,
+     "locked_single_unit_unscored": false
+    }
+   },
+   {
+    "geoid": "42027",
+    "county": "Centre",
+    "terms_class": "needs ruling",
+    "class_at_first_review": "needs ruling",
+    "terms_say": "use requires accepting a county data licence agreement that is not published",
+    "in_next_version": false,
+    "freeze3": {
+     "own_eligible_lots_from_truth": false,
+     "own_lot_room_from_truth": false,
+     "density_class": "rural",
+     "special_case_group": null,
+     "lot_count_fit": false,
+     "eligible_k": null,
+     "between_state_variance": false,
+     "lot_room_fit": false,
+     "lot_size_cap_bins": false,
+     "single_unit_check": true,
+     "locked_lot_count_scored_freeze3": false,
+     "locked_lot_room_scored_freeze3": false,
+     "locked_single_unit_unscored": false
+    }
+   },
+   {
+    "geoid": "42039",
+    "county": "Crawford",
+    "terms_class": "needs ruling",
+    "class_at_first_review": "needs ruling",
+    "terms_say": "use binds the user to a county disclaimer whose document could not be found",
+    "in_next_version": false,
+    "freeze3": {
+     "own_eligible_lots_from_truth": false,
+     "own_lot_room_from_truth": false,
+     "density_class": null,
+     "special_case_group": null,
+     "lot_count_fit": false,
+     "eligible_k": null,
+     "between_state_variance": false,
+     "lot_room_fit": false,
+     "lot_size_cap_bins": false,
+     "single_unit_check": false,
+     "locked_lot_count_scored_freeze3": false,
+     "locked_lot_room_scored_freeze3": false,
+     "locked_single_unit_unscored": false
+    }
+   },
+   {
+    "geoid": "42043",
+    "county": "Dauphin",
+    "terms_class": "needs ruling",
+    "class_at_first_review": "needs ruling",
+    "terms_say": "the metadata limits the data to reference use",
+    "in_next_version": false,
+    "freeze3": {
+     "own_eligible_lots_from_truth": false,
+     "own_lot_room_from_truth": false,
+     "density_class": "suburban",
+     "special_case_group": null,
+     "lot_count_fit": false,
+     "eligible_k": null,
+     "between_state_variance": false,
+     "lot_room_fit": false,
+     "lot_size_cap_bins": false,
+     "single_unit_check": true,
+     "locked_lot_count_scored_freeze3": false,
+     "locked_lot_room_scored_freeze3": false,
+     "locked_single_unit_unscored": false
+    }
+   },
+   {
+    "geoid": "42049",
+    "county": "Erie",
+    "terms_class": "not reachable",
+    "class_at_first_review": "unchecked",
+    "terms_say": "not read: the source guard refuses the county server because its robots file redirects",
+    "in_next_version": false,
+    "freeze3": {
+     "own_eligible_lots_from_truth": true,
+     "own_lot_room_from_truth": true,
+     "density_class": "suburban",
+     "special_case_group": null,
+     "lot_count_fit": true,
+     "eligible_k": "eligible_k_suburban",
+     "between_state_variance": true,
+     "lot_room_fit": true,
+     "lot_size_cap_bins": true,
+     "single_unit_check": false,
+     "locked_lot_count_scored_freeze3": false,
+     "locked_lot_room_scored_freeze3": false,
+     "locked_single_unit_unscored": false
+    }
+   },
+   {
+    "geoid": "42055",
+    "county": "Franklin",
+    "terms_class": "restricted",
+    "class_at_first_review": "restricted",
+    "terms_say": "use only with the written permission of the county GIS director",
+    "in_next_version": false,
+    "freeze3": {
+     "own_eligible_lots_from_truth": false,
+     "own_lot_room_from_truth": false,
+     "density_class": null,
+     "special_case_group": null,
+     "lot_count_fit": false,
+     "eligible_k": null,
+     "between_state_variance": false,
+     "lot_room_fit": false,
+     "lot_size_cap_bins": false,
+     "single_unit_check": false,
+     "locked_lot_count_scored_freeze3": false,
+     "locked_lot_room_scored_freeze3": false,
+     "locked_single_unit_unscored": false
+    }
+   },
+   {
+    "geoid": "42071",
+    "county": "Lancaster",
+    "terms_class": "restricted",
+    "class_at_first_review": "restricted",
+    "terms_say": "no redistribution without permission, and for illustration and demonstration only (the county's parcels on PASDA)",
+    "in_next_version": false,
+    "freeze3": {
+     "own_eligible_lots_from_truth": false,
+     "own_lot_room_from_truth": false,
+     "density_class": "suburban",
+     "special_case_group": null,
+     "lot_count_fit": false,
+     "eligible_k": null,
+     "between_state_variance": false,
+     "lot_room_fit": false,
+     "lot_size_cap_bins": false,
+     "single_unit_check": true,
+     "locked_lot_count_scored_freeze3": false,
+     "locked_lot_room_scored_freeze3": false,
+     "locked_single_unit_unscored": false
+    }
+   },
+   {
+    "geoid": "42085",
+    "county": "Mercer",
+    "terms_class": "restricted",
+    "class_at_first_review": "restricted",
+    "terms_say": "the county sells its data under a signed agreement for personal or internal business use",
+    "in_next_version": false,
+    "freeze3": {
+     "own_eligible_lots_from_truth": false,
+     "own_lot_room_from_truth": false,
+     "density_class": "suburban",
+     "special_case_group": null,
+     "lot_count_fit": false,
+     "eligible_k": null,
+     "between_state_variance": false,
+     "lot_room_fit": false,
+     "lot_size_cap_bins": false,
+     "single_unit_check": true,
+     "locked_lot_count_scored_freeze3": false,
+     "locked_lot_room_scored_freeze3": false,
+     "locked_single_unit_unscored": false
+    }
+   },
+   {
+    "geoid": "42087",
+    "county": "Mifflin",
+    "terms_class": "not reachable",
+    "class_at_first_review": "unchecked",
+    "terms_say": "not read: the county service the row was counted from no longer exists",
+    "in_next_version": false,
+    "freeze3": {
+     "own_eligible_lots_from_truth": false,
+     "own_lot_room_from_truth": false,
+     "density_class": "rural",
+     "special_case_group": null,
+     "lot_count_fit": false,
+     "eligible_k": null,
+     "between_state_variance": false,
+     "lot_room_fit": false,
+     "lot_size_cap_bins": false,
+     "single_unit_check": false,
+     "locked_lot_count_scored_freeze3": false,
+     "locked_lot_room_scored_freeze3": false,
+     "locked_single_unit_unscored": true
+    }
+   },
+   {
+    "geoid": "42109",
+    "county": "Snyder",
+    "terms_class": "needs ruling",
+    "class_at_first_review": "unchecked",
+    "terms_say": "no terms found: no licence, disclaimer or terms on the service, its metadata, the county page or the county's online items",
+    "in_next_version": false,
+    "freeze3": {
+     "own_eligible_lots_from_truth": false,
+     "own_lot_room_from_truth": false,
+     "density_class": "rural",
+     "special_case_group": null,
+     "lot_count_fit": false,
+     "eligible_k": null,
+     "between_state_variance": false,
+     "lot_room_fit": false,
+     "lot_size_cap_bins": false,
+     "single_unit_check": true,
+     "locked_lot_count_scored_freeze3": false,
+     "locked_lot_room_scored_freeze3": false,
+     "locked_single_unit_unscored": false
+    }
+   },
+   {
+    "geoid": "42119",
+    "county": "Union",
+    "terms_class": "needs ruling",
+    "class_at_first_review": "unchecked",
+    "terms_say": "no terms found: no licence, disclaimer or terms on the service, its metadata or the county's online items (its open-data hub licence does not cover this service)",
+    "in_next_version": false,
+    "freeze3": {
+     "own_eligible_lots_from_truth": false,
+     "own_lot_room_from_truth": false,
+     "density_class": "rural",
+     "special_case_group": null,
+     "lot_count_fit": false,
+     "eligible_k": null,
+     "between_state_variance": false,
+     "lot_room_fit": false,
+     "lot_size_cap_bins": false,
+     "single_unit_check": true,
+     "locked_lot_count_scored_freeze3": false,
+     "locked_lot_room_scored_freeze3": false,
+     "locked_single_unit_unscored": false
+    }
+   },
+   {
+    "geoid": "42125",
+    "county": "Washington",
+    "terms_class": "needs ruling",
+    "class_at_first_review": "needs ruling",
+    "terms_say": "accept-by-use terms under which the user indemnifies the county if the data are passed on (the county's parcels on PASDA)",
+    "in_next_version": false,
+    "freeze3": {
+     "own_eligible_lots_from_truth": false,
+     "own_lot_room_from_truth": false,
+     "density_class": null,
+     "special_case_group": null,
+     "lot_count_fit": false,
+     "eligible_k": null,
+     "between_state_variance": false,
+     "lot_room_fit": false,
+     "lot_size_cap_bins": false,
+     "single_unit_check": false,
+     "locked_lot_count_scored_freeze3": false,
+     "locked_lot_room_scored_freeze3": false,
+     "locked_single_unit_unscored": false
+    }
+   },
+   {
+    "geoid": "42133",
+    "county": "York",
+    "terms_class": "restricted",
+    "class_at_first_review": "restricted",
+    "terms_say": "developed for internal county use, for illustration and demonstration purposes only",
+    "in_next_version": false,
+    "freeze3": {
+     "own_eligible_lots_from_truth": true,
+     "own_lot_room_from_truth": true,
+     "density_class": "suburban",
+     "special_case_group": null,
+     "lot_count_fit": true,
+     "eligible_k": "eligible_k_suburban",
+     "between_state_variance": true,
+     "lot_room_fit": false,
+     "lot_size_cap_bins": false,
+     "single_unit_check": false,
+     "locked_lot_count_scored_freeze3": false,
+     "locked_lot_room_scored_freeze3": true,
+     "locked_single_unit_unscored": false
+    }
+   }
   ]
  },
  "non_clear_rows": [
@@ -304,10 +844,10 @@
    "state": "PA",
    "source_id": "Blair Parcels_Basic_External (county; not in catalog)",
    "truth_file_terms": "county server: terms not yet checked",
-   "terms_class": "unchecked",
+   "terms_class": "not reachable",
    "source_used": "Blair County GIS server (Parcels_Basic_External)",
-   "basis": "Part C county-server entry: unknown (not reachable: TLS chain does not verify); truth file: terms not yet checked",
-   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+   "basis": "D-302 reading (PA-truth-blair-county): not reachable; the guard could not read the server's robots.txt (its TLS certificate chain does not verify; verification is never switched off) on 2026-10-25 (D-301) and 2026-10-26, so no terms page could be read; no ArcGIS Online item for the service",
+   "evidence": "D-302 reading: validation/accuracy/truth_unchecked_terms_evidence.json (made by validation/accuracy/truth_unchecked_terms.py) and pipeline/access_extra.yaml",
    "freeze3": {
     "own_eligible_lots_from_truth": false,
     "own_lot_room_from_truth": false,
@@ -334,32 +874,6 @@
    "source_used": "Cambria county AGOL (Surface Owners)",
    "basis": "truth file: restricted (item says use of the service is restricted)",
    "evidence": "validation/eligible_lots_truth.json or pipeline/access_extra.yaml",
-   "freeze3": {
-    "own_eligible_lots_from_truth": false,
-    "own_lot_room_from_truth": false,
-    "density_class": null,
-    "special_case_group": null,
-    "lot_count_fit": false,
-    "eligible_k": null,
-    "between_state_variance": false,
-    "lot_room_fit": false,
-    "lot_size_cap_bins": false,
-    "single_unit_check": false,
-    "locked_lot_count_scored_freeze3": false,
-    "locked_lot_room_scored_freeze3": false,
-    "locked_single_unit_unscored": false
-   }
-  },
-  {
-   "geoid": "42025",
-   "county": "Carbon",
-   "state": "PA",
-   "source_id": "PA-parcels-carbon",
-   "truth_file_terms": "open or disclaimer-only",
-   "terms_class": "unchecked",
-   "source_used": "Carbon County GIS server (Parcels_Universal)",
-   "basis": "Part C county-server entry: unknown (robots.txt disallows the project User-Agent; no licence text found); the catalog recorded a county disclaimer the audit could not confirm",
-   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
    "freeze3": {
     "own_eligible_lots_from_truth": false,
     "own_lot_room_from_truth": false,
@@ -460,10 +974,10 @@
    "state": "PA",
    "source_id": "Erie TaxParcel049_Final_WFL1/1 (county; not in catalog)",
    "truth_file_terms": "county server: terms not yet checked",
-   "terms_class": "unchecked",
+   "terms_class": "not reachable",
    "source_used": "Erie County GIS server (TaxParcel049_Final_WFL1)",
-   "basis": "Part C county-server entry: unknown (guard refused: robots.txt redirects within the host); truth file: terms not yet checked",
-   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+   "basis": "D-302 reading (PA-truth-erie-county): not reachable; the guard refuses the host because its robots.txt redirects while being read (2026-10-25, D-301, and 2026-10-26); no ArcGIS Online item for the service",
+   "evidence": "D-302 reading: validation/accuracy/truth_unchecked_terms_evidence.json (made by validation/accuracy/truth_unchecked_terms.py) and pipeline/access_extra.yaml",
    "freeze3": {
     "own_eligible_lots_from_truth": true,
     "own_lot_room_from_truth": true,
@@ -564,10 +1078,10 @@
    "state": "PA",
    "source_id": "Mifflin hosted parcels_101326 (county; not in catalog)",
    "truth_file_terms": "county server: terms not yet checked",
-   "terms_class": "unchecked",
+   "terms_class": "not reachable",
    "source_used": "Mifflin County hosted parcels (parcels_101326)",
-   "basis": "Part C county-server entry: unknown (service not found); truth file: terms not yet checked",
-   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+   "basis": "D-302 reading (PA-truth-mifflin-county): not reachable; the service answers 'Service not found' and is not in the server's Hosted folder listing (2026-10-26), so its terms cannot be read; no ArcGIS Online item for it",
+   "evidence": "D-302 reading: validation/accuracy/truth_unchecked_terms_evidence.json (made by validation/accuracy/truth_unchecked_terms.py) and pipeline/access_extra.yaml",
    "freeze3": {
     "own_eligible_lots_from_truth": false,
     "own_lot_room_from_truth": false,
@@ -590,10 +1104,10 @@
    "state": "PA",
    "source_id": "Snyder_Land_Records (on Union County server; not in catalog)",
    "truth_file_terms": "county server: terms not yet checked",
-   "terms_class": "unchecked",
+   "terms_class": "needs ruling",
    "source_used": "Snyder land records (Union County GIS server)",
-   "basis": "Part C county-server entry: unknown; truth file: terms not yet checked",
-   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+   "basis": "D-302 reading (PA-truth-snyder-county): needs ruling; no terms found: the service and layer metadata carry no copyright, licence or description text, the county GIS page read for D-301 gives no data terms, and no ArcGIS Online item covers the service",
+   "evidence": "D-302 reading: validation/accuracy/truth_unchecked_terms_evidence.json (made by validation/accuracy/truth_unchecked_terms.py) and pipeline/access_extra.yaml",
    "freeze3": {
     "own_eligible_lots_from_truth": false,
     "own_lot_room_from_truth": false,
@@ -616,10 +1130,10 @@
    "state": "PA",
    "source_id": "Union_Land_Records (county; not in catalog)",
    "truth_file_terms": "county server: terms not yet checked",
-   "terms_class": "unchecked",
+   "terms_class": "needs ruling",
    "source_used": "Union land records (Union County GIS server)",
-   "basis": "Part C county-server entry: unknown; truth file: terms not yet checked",
-   "evidence": "Part C coverage audit (D-301), stageC/coverage-audit at 9ab3272f: validation/accuracy/partC_coverage_audit.json and pipeline/access_extra.yaml datasets",
+   "basis": "D-302 reading (PA-truth-union-county): needs ruling; no terms found: the service and layer metadata carry no copyright, licence or description text, and none of the county GIS organisation's public ArcGIS Online items covers the service; its open-data hub carries CC-BY-SA but lists only a request form",
+   "evidence": "D-302 reading: validation/accuracy/truth_unchecked_terms_evidence.json (made by validation/accuracy/truth_unchecked_terms.py) and pipeline/access_extra.yaml",
    "freeze3": {
     "own_eligible_lots_from_truth": false,
     "own_lot_room_from_truth": false,
@@ -2614,6 +3128,13 @@
    "state": "PA",
    "source_used": "PASDA Butler parcels",
    "basis": "Part C PASDA entry: disclaimer-only"
+  },
+  {
+   "geoid": "42025",
+   "county": "Carbon",
+   "state": "PA",
+   "source_used": "Carbon County GIS server (Parcels_Universal)",
+   "basis": "D-302 reading (PA-truth-carbon-county): disclaimer-only; the county GIS organisation's ArcGIS Online item for this service gives a no-liability notice only ('THE COUNTY AND THE MAPPING COMPANIES ASSUME NO LEGAL RESPONSIBILITY'); the county web page stays refused by robots; the row holds no counts"
   },
   {
    "geoid": "42037",
