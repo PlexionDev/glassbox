@@ -983,14 +983,11 @@
      "dataset_url": "https://gis.carboncounty.com/arcgis/rest/services/Parcels_Universal/MapServer/0",
      "metadata_url": null,
      "service_url": "https://gis.carboncounty.com/arcgis/rest/services/Parcels_Universal/MapServer/0",
-     "terms_class": "unknown",
-     "terms_quote": "",
-     "terms_basis": "The county GIS page redirects to its CMS host, whose robots.txt disallows the project User-Agent; the service carries no licence text; no hub licence found",
-     "terms_url": "https://carboncounty.com/services/geographical_information_systems_mapping/",
-     "terms_evidence": {
-      "at": "2026-10-25T23:21:48+00:00",
-      "refused": "https://cms5.revize.com/revize/carboncounty/robots.txt: host cms5.revize.com has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
-     },
+     "terms_class": "disclaimer-only",
+     "terms_quote": "THE COUNTY AND THE MAPPING COMPANIES ASSUME NO LEGAL RESPONSIBILITY",
+     "terms_basis": "Disclaimer-only, confirmed (D-302): licenseInfo of the Carbon County GIS organisation's ArcGIS Online item for this map service (read 2026-10-26, validation/accuracy/truth_unchecked_terms_evidence.json, pipeline/access_extra.yaml PA-truth-carbon-county); the county GIS page stays refused by robots (not worked around); the service carries no licence text",
+     "terms_url": "https://www.arcgis.com/home/item.html?id=1a19ee2da86b4d1a992950627690475a",
+     "terms_evidence": null,
      "metadata_evidence": null,
      "service_evidence": {
       "at": "2026-10-25T23:17:07+00:00",
@@ -1029,17 +1026,17 @@
      ],
      "counts": null,
      "tier": "not usable",
-     "reason": "terms unknown",
-     "notes": "Terms not found, so not usable; no count query run",
+     "reason": "no residential clause for the count queries (D-042 defined none)",
+     "notes": "Terms disclaimer-only, confirmed (D-302); still not usable: LandUseCode has no published code table, so D-042 defined no residential clause and the plan \u00a73 count queries cannot be run; no count query run",
      "sanity": {
       "status": "not run",
-      "reason": "terms unknown"
+      "reason": "no residential clause for the count queries (D-042 defined none)"
      }
     }
    ],
    "chosen": 0,
    "tier": "not usable",
-   "reason": "terms unknown",
+   "reason": "no residential clause for the count queries (D-042 defined none)",
    "checked_at": "2026-10-25"
   },
   {

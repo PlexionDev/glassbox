@@ -18,7 +18,7 @@ Field cells: the non-null share among residential parcels (use: among all parcel
 | Butler | PASDA | disclaimer-only | 1.000 | 1.000 | 0.998 | 0.989 | no | 2023-04 | P2 | pass (1.01) |
 | Cambria | PASDA | disclaimer-only | listed | no | no | no | no | 2025-01 | not usable | not run |
 | Cameron | Cameron County ArcGIS Online hosted parcels | unknown | no | no | no | no | no | 2025-09 | not usable | not run |
-| Carbon | Carbon County GIS server | unknown | listed | listed | listed | listed | no | n/a | not usable | not run |
+| Carbon | Carbon County GIS server | disclaimer-only | listed | listed | listed | listed | no | n/a | not usable | not run |
 | Centre | Centre County OpenData MapServer (ParcelsPlus) | needs ruling | listed | no | no | listed | no | n/a | not allowed (D-302) | not run |
 | Chester | PASDA | restricted | listed | listed | listed | listed | no | 2026-10 | not usable | not run |
 | Clarion | Clarion County GIS server | unknown | no | no | no | no | no | n/a | not usable | not run |

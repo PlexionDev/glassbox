@@ -437,7 +437,7 @@ Metadata only: no dataset was downloaded and no record values were stored. `lice
 | `PA-other-penndot-munis` | other | [PennDOT Pa Municipalities (via PASDA)](https://www.pasda.psu.edu/) | PennDOT | arcgis_rest | 256 | unknown | yes | no | none |
 | `PA-parcels-adams` | parcels | [Adams County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1918) | Adams County | arcgis_rest | 4,690 | yes | yes | no | T3 |
 | `PA-parcels-allegheny` | parcels | [Allegheny County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1214) | Allegheny County | arcgis_rest | 58,704 | yes | yes | no | T3 |
-| `PA-parcels-armstrong` | parcels | [Armstrong County Parcels](https://www.co.armstrong.pa.us) | Armstrong County | request_form |  | no | no | unknown | R |
+| `PA-parcels-armstrong` | parcels | [Armstrong County Parcels](https://www.co.armstrong.pa.us) | Armstrong County | request_form |  | unknown | no | unknown | R |
 | `PA-parcels-beaver` | parcels | [Beaver County Parcels](https://beavercountypa.gov/getmedia/0180d3ff-552a-49cc-a037-ab6e074a625a/GIS_DataDistribution.pdf) | Beaver County | request_form |  | no | no | unknown | R |
 | `PA-parcels-bedford` | parcels | [Bedford County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1695) | Bedford County | arcgis_rest | 3,422 | yes | yes | yes | T3 |
 | `PA-parcels-berks` | parcels | [Berks County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2251) | Berks County | arcgis_rest | 15,683 | restricted | yes | yes | T3 |
@@ -448,21 +448,21 @@ Metadata only: no dataset was downloaded and no record values were stored. `lice
 | `PA-parcels-cambria` | parcels | [Cambria County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2168) | Cambria County | arcgis_rest | 8,506 | yes | yes | no | T3 |
 | `PA-parcels-cameron` | parcels | [Cameron County Parcels](https://www.arcgis.com/home/item.html?id=8b5ec8a907c94811ad781a33c14f3428) | Cameron County | arcgis_rest | 542 | unknown | yes | yes | T3 |
 | `PA-parcels-carbon` | parcels | [Carbon County Parcels](https://carbon-county-open-data-portal-carbongis.hub.arcgis.com) | Carbon County | arcgis_rest | 4,866 | yes | yes | yes | T3 |
-| `PA-parcels-centre` | parcels | [Centre County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1276) | Centre County | arcgis_rest | 6,203 | yes | yes | no | T3 |
+| `PA-parcels-centre` | parcels | [Centre County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1276) | Centre County | arcgis_rest | 6,203 | no | yes | no | T3 |
 | `PA-parcels-chester` | parcels | [Chester County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1694) | Chester County | arcgis_rest | 19,476 | restricted | yes | yes | T3 |
 | `PA-parcels-clarion` | parcels | [Clarion County Parcels](https://gis.co.clarion.pa.us/hosting/rest/services/Parcel_CAMA_/FeatureServer/0) | Clarion County | arcgis_rest |  | unknown | no | unknown | none |
 | `PA-parcels-clearfield` | parcels | [Clearfield County Parcels](https://clearfieldco.org/arcgis/rest/services/PV3/MapServer/6) | Clearfield County | arcgis_rest |  | unknown | no | unknown | none |
 | `PA-parcels-clinton` | parcels | [Clinton County Parcels](https://www.arcgis.com/home/item.html?id=84e63ee51d8b4689a858d5509455f8ee) | Clinton County | arcgis_rest | 3,335 | unknown | yes | yes | T3 |
 | `PA-parcels-columbia` | parcels | [Columbia County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2554) | Columbia County | arcgis_rest | 3,424 | yes | yes | no | T3 |
-| `PA-parcels-crawford` | parcels | [Crawford County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1727) | Crawford County | arcgis_rest | 5,920 | yes | yes | no | T3 |
+| `PA-parcels-crawford` | parcels | [Crawford County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1727) | Crawford County | arcgis_rest | 5,920 | no | yes | no | T3 |
 | `PA-parcels-cumberland` | parcels | [Cumberland County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2026) | Cumberland County | arcgis_rest | 10,474 | yes | yes | no | T3 |
-| `PA-parcels-dauphin` | parcels | [Dauphin County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1789) | Dauphin County | arcgis_rest | 11,676 | yes | yes | yes | T3 |
+| `PA-parcels-dauphin` | parcels | [Dauphin County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1789) | Dauphin County | arcgis_rest | 11,676 | no | yes | yes | T3 |
 | `PA-parcels-delaware` | parcels | [Delaware County Parcels](https://delcopa.gov/odmi/data.html) | Delaware County | arcgis_rest |  | unknown | no | unknown | none |
 | `PA-parcels-elk` | parcels | [Elk County Parcels](https://countyofelkpa.gov/elk-county-offices/it-gis/current-projects) | Elk County | none |  | unknown | no | unknown | none |
 | `PA-parcels-erie` | parcels | [Erie County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1742) | Erie County | arcgis_rest | 11,273 | yes | yes | no | T3 |
 | `PA-parcels-fayette` | parcels | [Fayette County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2627) | Fayette County | arcgis_rest | 7,800 | yes | yes | no | T3 |
 | `PA-parcels-forest` | parcels | [Forest County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2647) | Forest County | arcgis_rest | 1,132 | yes | yes | yes | T3 |
-| `PA-parcels-franklin` | parcels | [Franklin County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1794) | Franklin County | arcgis_rest |  | yes | yes | yes | T3 |
+| `PA-parcels-franklin` | parcels | [Franklin County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1794) | Franklin County | arcgis_rest |  | unknown | yes | yes | T3 |
 | `PA-parcels-fulton` | parcels | [Fulton County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2067) | Fulton County | arcgis_rest | 2,031 | yes | yes | no | T3 |
 | `PA-parcels-greene` | parcels | [Greene County Parcels](https://www.arcgis.com/home/item.html?id=309facd1e6724990ac7ed8eee8a80e69) | Greene County | arcgis_rest | 3,076 | restricted | yes | no | T3 |
 | `PA-parcels-huntingdon` | parcels | [Huntingdon County Parcels](https://www.arcgis.com/home/item.html?id=abb199124cbb4b6b8808afaf3eb4b62a) | Huntingdon County | arcgis_rest | 3,012 | unknown | yes | yes | T3 |
@@ -470,7 +470,7 @@ Metadata only: no dataset was downloaded and no record values were stored. `lice
 | `PA-parcels-jefferson` | parcels | [Jefferson County Parcels](https://www.jeffersoncountypa.gov/) | Jefferson County | none |  | unknown | no | unknown | none |
 | `PA-parcels-juniata` | parcels | [Juniata County Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=457) | Juniata County | arcgis_rest | 1,362 | restricted | yes | yes | T3 |
 | `PA-parcels-lackawanna` | parcels | [Lackawanna County Parcels (GIS viewer service)](https://www.arcgis.com/home/item.html?id=3603177b799147a48eaa370cbfabf51a) | Lackawanna County GIS | arcgis_rest | 10,315 | unknown | yes | yes | T3 |
-| `PA-parcels-lancaster` | parcels | [Lancaster County - Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2215) | Lancaster County (via PASDA) | arcgis_rest | 18,899 | yes | yes | no | T3 |
+| `PA-parcels-lancaster` | parcels | [Lancaster County - Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2215) | Lancaster County (via PASDA) | arcgis_rest | 18,899 | restricted | yes | no | T3 |
 | `PA-parcels-lancaster-hub` | parcels | [Lancaster County Parcels (County GIS Hub)](https://lancastercountypa.gov/1215/GIS-Data) | Lancaster County GIS | arcgis_rest | 18,898 | yes | yes | yes | T3 |
 | `PA-parcels-lawrence` | parcels | [Lawrence County Tax Parcels CAMA](https://gis.leoc.net:6443/arcgis/rest/services/LAWRENCEGIS/TaxParcelCAMA/MapServer) | Lawrence County GIS | arcgis_rest | 5,873 | unknown | yes | yes | T3 |
 | `PA-parcels-lebanon` | parcels | [Lebanon County Tax Parcels](https://www.lebanoncountypa.gov/getmedia/c45d151b-f681-4a40-8279-b5a40581e8cf/LebCo_GIS_Countywide_DataRequestForm.pdf) | Lebanon County GIS | request_form | 5,438 | no | yes | yes | R |
@@ -500,14 +500,14 @@ Metadata only: no dataset was downloaded and no record values were stored. `lice
 | `PA-parcels-union` | parcels | [Union County - Tax Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1993) | Union County (via PASDA) | arcgis_rest | 2,040 | unknown | yes | unknown | T3 |
 | `PA-parcels-venango` | parcels | [Venango County - Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1998) | Venango County (via PASDA) | arcgis_rest | 3,847 | yes | yes | no | T3 |
 | `PA-parcels-warren` | parcels | [Warren County - Tax Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1949) | Warren County (via PASDA) | arcgis_rest | 3,123 | yes | yes | no | T3 |
-| `PA-parcels-washington` | parcels | [Washington County - Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1928) | Washington County (via PASDA) | arcgis_rest | 12,194 | yes | yes | yes | T3 |
+| `PA-parcels-washington` | parcels | [Washington County - Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1928) | Washington County (via PASDA) | arcgis_rest | 12,194 | no | yes | yes | T3 |
 | `PA-parcels-wayne` | parcels | [Wayne County (PA) parcels](https://aging.waynecountypa.gov/303/Mapping-Services) | Wayne County Planning/GIS | request_form |  | no | no | unknown | R |
 | `PA-parcels-westmoreland` | parcels | [Westmoreland County parcels](https://www.westmorelandcountypa.gov/144/GIS-Fee-Schedule) | Westmoreland County GIS/Tax Mapping | request_form |  | no | no | yes | R |
 | `PA-parcels-wyoming` | parcels | [Wyoming County - Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2056) | Wyoming County (via PASDA) | arcgis_rest | 1,668 | restricted | yes | yes | T3 |
-| `PA-parcels-york` | parcels | [York County - Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1783) | York County (via PASDA) | arcgis_rest | 17,406 | yes | yes | yes | T3 |
+| `PA-parcels-york` | parcels | [York County - Parcels](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1783) | York County (via PASDA) | arcgis_rest | 17,406 | restricted | yes | yes | T3 |
 | `PA-permits-pgh-pli` | permits | [PLI Permits (2019-present)](https://data.wprdc.org/dataset/pli-permits) | City of Pittsburgh via WPRDC | ckan |  | yes | yes | yes | none |
 | `PA-permits-phila-li` | permits | [L&I Building & Zoning Permits 2007-present](https://opendataphilly.org/datasets/licenses-and-inspections-building-and-zoning-permits/) | City of Philadelphia L&I | api |  | unknown | yes | unknown | none |
-| `PA-permits-philadelphia-li` | permits | [Philadelphia L&I Building and Zoning Permits](https://opendataphilly.org/datasets/licenses-and-inspections-building-permits/) | City of Philadelphia, Dept. of Licenses and Inspections | arcgis_rest | 93,829 | yes | yes | yes | T3 |
+| `PA-permits-philadelphia-li` | permits | [Philadelphia L&I Building and Zoning Permits](https://opendataphilly.org/datasets/licenses-and-inspections-building-permits/) | City of Philadelphia, Dept. of Licenses and Inspections | arcgis_rest | 93,829 | unknown | yes | yes | T3 |
 | `PA-permits-statewide-none` | permits | [No statewide PA building permit dataset found (UCC enforced locally)](https://www.dli.pa.gov/ucc) | PA L&I | none |  | unknown | no | no | none |
 | `PA-transit-lanta` | transit | [LANTA GTFS](https://mobilitydatabase.org/feeds/gtfs/mdb-506) | LANTA | direct_download |  | unknown | yes | no | none |
 | `PA-transit-prt` | transit | [Pittsburgh Regional Transit GTFS (WPRDC archive)](https://data.wprdc.org/dataset/gtfs-archive) | Pittsburgh Regional Transit via WPRDC | ckan |  | yes | yes | no | none |
@@ -533,7 +533,7 @@ Metadata only: no dataset was downloaded and no record values were stored. `lice
 | `PA-zoning-venango` | zoning | [Venango County Zoning](https://www.arcgis.com/home/item.html?id=4604a27f264e403cb6d0998fba821b6b) | Venango County Regional Planning Commission | arcgis_rest | 23 | unknown | yes | no | T3 |
 | `PA-zoning-wprdc-alle-ordinances` | zoning | [Allegheny County Municipal Land Use Ordinances](https://data.wprdc.org/dataset/allegheny-county-municipal-land-use-ordinances) | Allegheny County Economic Development via WPRDC | ckan |  | yes | yes | unknown | T3 |
 | `PA-zoning-wyoming-munis` | zoning | [Wyoming County municipal zoning (Benton, Factoryville, Tunkhannock)](https://www.arcgis.com/home/item.html?id=f8bf06d88794448e97a51d08e611d366) | Wyoming County GIS | arcgis_hub |  | unknown | yes | no | T3 |
-| `PA-zoning-york` | zoning | [York County Zoning (YCPC Open Data)](https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/Zoning/MapServer/0) | York County Planning Commission | arcgis_rest | 170 | yes | yes | no | T3 |
+| `PA-zoning-york` | zoning | [York County Zoning (YCPC Open Data)](https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/Zoning/MapServer/0) | York County Planning Commission | arcgis_rest | 170 | restricted | yes | no | T3 |
 
 ## RI — Rhode Island
 

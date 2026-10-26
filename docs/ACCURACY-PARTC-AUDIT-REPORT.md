@@ -45,7 +45,8 @@
   - No redistribution, non-commercial or internal-use terms: Berks, Chester, Juniata, Lancaster, Wyoming.
   - York: not allowed (D-297, D-299).
 - **Needs Paul's ruling (1).** Franklin (§2). Centre, Crawford, Dauphin and Washington were ruled not allowed (D-302).
-- **Terms unknown (8).** No terms were found on any source read, so not usable under plan §3: Carbon, Clinton, Delaware, Lackawanna, Lawrence, Northampton, Snyder, Union. Six of them publish rich county assessment services (§3).
+- **Terms clear but no residential clause (1).** Carbon: its terms are disclaimer-only, confirmed (D-302) from the county GIS organisation's ArcGIS Online item for the service, but LandUseCode has no published code table, so D-042 defined no residential clause and the plan §3 count queries cannot be run.
+- **Terms unknown (7).** No terms were found on any source read, so not usable under plan §3: Clinton, Delaware, Lackawanna, Lawrence, Northampton, Snyder, Union. Five of them publish rich county assessment services (§3).
 - **Not reachable (9).** Cameron, Clarion, Clearfield, Huntingdon, McKean, Northumberland, Pike, Sullivan, Susquehanna (§4).
 - **No official parcel source found (4).** Armstrong, Elk, Jefferson, Somerset.
 
@@ -63,7 +64,7 @@ No count query was run for these (plan §2: counts only where the terms clear). 
 
 ## 3. Terms unknown, with rich fields (no contact made)
 
-Northampton, Lawrence, Carbon, Lackawanna, Snyder and Union publish county assessment services carrying most of the five fields. Clinton carries values and acreage but no use field, and Delaware's layer carries boundaries only. None of these eight showed terms on any page the audit could read:
+Northampton, Lawrence, Carbon, Lackawanna, Snyder and Union publish county assessment services carrying most of the five fields. Clinton carries values and acreage but no use field, and Delaware's layer carries boundaries only. None of these eight showed terms on any page the audit could read (Carbon's terms were later confirmed disclaimer-only from its ArcGIS Online item, D-302; see §1):
 - Carbon's and Lackawanna's county sites redirect to a CMS host whose robots.txt disallows the project User-Agent.
 - Clinton's site answers robots.txt with HTTP 403.
 - Northampton's site fails TLS hostname checks.
@@ -90,7 +91,7 @@ They stay "unknown", and not usable, until terms are found on the county's own p
 - **Lancaster: open/disclaimer to restricted.** The PASDA metadata bars reproduction or redistribution without permission and states an illustration-and-demonstration-only purpose.
 - **York: to not allowed** (D-297).
 - **Dauphin, Franklin, Washington, Centre, Crawford: open/disclaimer to needs ruling** (§2).
-- **Carbon, Snyder, Union: open/disclaimer to unknown** for the county services. The PASDA copies stay disclaimer-only but carry no use field.
+- **Carbon, Snyder, Union: open/disclaimer to unknown** for the county services. The PASDA copies stay disclaimer-only but carry no use field. Carbon's county service: back to disclaimer-only, confirmed (D-302); still not usable (no residential clause).
 - **Armstrong: restricted (unverified) to unknown.** No county GIS source was found.
 - **Allegheny: WPRDC to kept out** (D-297, D-299). The county's own boundaries are disclaimer-only.
 - **Read as restricted:** Luzerne, Potter, Lebanon, Tioga, Wayne, Westmoreland and Beaver. The catalog listed their licence class as open/disclaimer, with parcels blocked; their sale terms, forms or agreements read as restricted, and the parcels stay blocked.

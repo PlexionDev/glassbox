@@ -330,6 +330,8 @@ def tier(c: dict, n: dict | None) -> tuple[str, str, dict]:
     f = c.get("fields") or {}
     if "use" not in f or "lot_size" not in f:
         return "not usable", "fields: no " + " and ".join(x for x in ("use", "lot_size") if x not in f), {}
+    if not n and not c.get("residential"):
+        return "not usable", "no residential clause for the count queries (D-042 defined none)", {}
     if not n or n.get("total") in (None, 0) or not n.get("residential"):
         return "not usable", "count queries did not answer", {}
     sh = {"use": round(n["use_present"] / n["total"], 4)}
