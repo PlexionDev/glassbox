@@ -135,3 +135,14 @@ In all: 13,251,871 rows, 8,778 requests, about 5.1 GiB fetched (no state above 2
 MA and OH were re-tried through the guard at 15:01Z, 15:16Z and 15:36Z: MA robots.txt HTTP 502, Ohio HTTP 500 or no answer each time, so neither could be surveyed.
 
 The building-value condition removed seven counties that passed before. Whether to apply it only where a county publishes building values would need a second dated amendment, so it is left as a decision (§6).
+
+## 9. Amendment 2 (dated, before any score): building values only where published
+
+`validation/accuracy/e187_amendment_2.json` was pushed at 2026-10-26T15:38:46Z (commit 94d98295; SHA-256 d47220e177b50856a214833097faf5f9bf919c23a01ef44000a08ea16584f7eb) before the re-run. In NC and MN the building-value condition now applies only where the county's layer publishes building values (at least 1% of its records above 0); elsewhere amendment 1's use-text rule applies alone. Nothing else changed; no outcome, year-built or recent-construction field was read and no gated file was opened.
+
+| State | Pass before | Pass now | Admitted | Lost | Still out |
+|---|---|---|---|---|---|
+| NC | 31 | 31 | none | none | 19: the four counties without building values now count too many (Camden 1.26, Halifax 2.27, Sampson 1.53, Union 1.29: their residential classes include vacant lots); the other 15 as in section 8 |
+| MN | 23 | 29 | Fillmore 0.949, McLeod 1.010, Mille Lacs 1.157, Morrison 0.852, Waseca 0.979, Wright 1.122 | none | 8: Otter Tail 1.29 and Aitkin 1.28 (above the band); Crow Wing, Houston, Itasca, Jackson, Koochiching, Lake of the Woods (numeric codes without a code table) |
+
+**Usable universe now:** 170 counties in 8 states: PA 11, WI 39, NJ 4, NC 31, MD 22, NY 33, DC 1, MN 29. E-187 stays report-only.
