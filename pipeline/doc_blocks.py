@@ -55,7 +55,8 @@ SOURCES = {"hum": "validation/humming.json", "card": "validation/calibration_car
            "rev1": "validation/revision1/sensitivity.json",  # D-287: the Census-basis sensitivity note
            "terms": "validation/accuracy/truth_terms_review.json",  # D-302: the known terms limitation (limit 67)
            # D-312: the builder-economics reality check (limit 69): the G0 rerun under D-311 and the withdrawn D-309 run
-           "g0": "validation/builder_econ/g0_after_r3_d311.json", "g0old": "validation/builder_econ/g0_after_r3.json"}
+           "g0": "validation/builder_econ/g0_after_r3_d311.json", "g0old": "validation/builder_econ/g0_after_r3.json",
+           "diag": "validation/builder_econ/diagnosis_ranking.json"}  # D-314: finding (c), diagnostic, development data, not a test
 CASE_NAMES = {"ca_adu_2017": "California ADU laws", "mpls_2040_2019": "Minneapolis's citywide plan (three homes and parking)",
               "nh_adu_2017": "New Hampshire ADU law", "portland_rip_2020": "Portland Residential Infill Project",
               "houston_lot_size_2013": "Houston minimum lot size", "austin_home_2023": "Austin HOME"}
@@ -322,7 +323,16 @@ def ma_builder_g0(c: Ctx) -> str:
                   c.n("g0old", "/g0/pa_cleared_central", "int"), " of ", c.n("g0old", "/g0/pa_counties_with_2_4_permits", "int"),
                   " counties was withdrawn: the patient long-term holder counted rent growth twice, once inside its yield-basis hurdle and again "
                   "in its return (", Lit("ref", "D-311"), "). The builder view stays hidden and shared lots keep the neutral allocation rule; ",
-                  Lit("ref", "E-184"), " and ", Lit("ref", "E-186"), " are held unscored (", Lit("ref", "D-312"), ")."]
+                  Lit("ref", "E-184"), " and ", Lit("ref", "E-186"), " are held unscored (", Lit("ref", "D-312"), "). ",
+                  "Two corrections are recorded as future work and not applied: on the yield basis the hurdle already prices a building's age, so "
+                  "the new-unit rent would not be aged again; and the owner-occupant share would count buildings, not units, with no second "
+                  "qualifying factor on top of the mortgage rules. Two other possible corrections (the developer fee inside soft cost and "
+                  "structured-rate parking for small buildings) are not pursued now. On development data, the layer's ranking adds nothing "
+                  "measurable beyond county size (diagnostic, not a test): the best margin separates counties that built ",
+                  Lit("lim", "2-4"), " unit buildings from those that did not with an area under the curve of ",
+                  c.n("diag", "/auc_best_margin", "dp2", dp=2), ", against ", c.n("diag", "/auc_log_housing_units", "dp2", dp=2),
+                  " for county size alone, and adding it to size gives a likelihood-ratio p of ", c.n("diag", "/lr_p_value", "dp2", dp=2),
+                  ". Any future builder layer needs a re-specified test registered fresh (", Lit("ref", "D-314"), ")."]
     return md(segs)
 
 

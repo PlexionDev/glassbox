@@ -1,0 +1,6884 @@
+{
+ "label": "disclosed analysis, not a validated forecast; illustrative (D-314). Next-version builder layer after D-311, unchanged; not freeze-3; not a registered test",
+ "made_by": "tools/cost_gap_pa.ts",
+ "origin": 2025,
+ "dollar_year": 2024,
+ "treasury_10y": 0.0429,
+ "draws": 400,
+ "seed": 20261020,
+ "measure": "fourplex (and duplex) built for rent by a professional developer on a small vacant lot (under 5,000 sq ft), market land with the multi-unit surplus share",
+ "counties_in_state": 67,
+ "counties_covered": 54,
+ "locked_demand_left_out": [
+  {
+   "geoid": "42005",
+   "county": "Armstrong"
+  },
+  {
+   "geoid": "42017",
+   "county": "Bucks"
+  },
+  {
+   "geoid": "42029",
+   "county": "Chester"
+  },
+  {
+   "geoid": "42031",
+   "county": "Clarion"
+  },
+  {
+   "geoid": "42051",
+   "county": "Fayette"
+  },
+  {
+   "geoid": "42059",
+   "county": "Greene"
+  },
+  {
+   "geoid": "42073",
+   "county": "Lawrence"
+  },
+  {
+   "geoid": "42077",
+   "county": "Lehigh"
+  },
+  {
+   "geoid": "42083",
+   "county": "McKean"
+  },
+  {
+   "geoid": "42093",
+   "county": "Montour"
+  },
+  {
+   "geoid": "42115",
+   "county": "Susquehanna"
+  },
+  {
+   "geoid": "42119",
+   "county": "Union"
+  },
+  {
+   "geoid": "42129",
+   "county": "Westmoreland"
+  }
+ ],
+ "missing_inputs": [],
+ "units_per_2_4_building_pa_recent": 2.6416,
+ "terms_central": {
+  "soft_cost_share": 0.215,
+  "opex_vacancy_share": 0.32,
+  "parking_spaces_per_home": 1.5,
+  "parking_cost_per_space": 10000,
+  "premium_2_4": {
+   "low": 0.03,
+   "central": 0.0475,
+   "high": 0.07
+  },
+  "hard_cost_vs_valuation": {
+   "low": 0.85,
+   "high": 1.15
+  },
+  "rent_age_gradient": -0.0129,
+  "land_surplus_share": 0.5
+ },
+ "builders_carrying_feasible_cases": {
+  "sales_only_counties": 15,
+  "rentals_only_counties": 1,
+  "by_type": {
+   "owner_occupant": 1,
+   "existing_landowner": 7,
+   "self_performing": 15,
+   "patient_holder": 1,
+   "professional_developer": 7,
+   "nonprofit": 0
+  },
+  "source": "validation/builder_econ/g0_after_r3_d311.json"
+ },
+ "median_county": {
+  "fourplex_cost_per_home": 201007.5,
+  "fourplex_cost_p10": 193621,
+  "fourplex_cost_p90": 251160,
+  "hard": 141638,
+  "soft": 30452,
+  "parking": 15000,
+  "fees": 12939,
+  "land": 1133,
+  "rent": 1243.5,
+  "rent_p10": 1176,
+  "rent_p90": 1361,
+  "condo_value": 158741,
+  "required_yield": 0.0904,
+  "required_yield_low": 0.0729,
+  "required_yield_high": 0.1129,
+  "noi_yield_on_cost": 0.0477,
+  "gap_rent_multiple": 2.2442,
+  "gap_rent_multiple_low_yield": 1.8303,
+  "gap_rent_multiple_high_yield": 2.7707,
+  "shortfall": 100086.5,
+  "shortfall_low_yield": 80527.5,
+  "shortfall_high_yield": 117155,
+  "share_30y_abatement": 0.2439,
+  "share_10y_abatement": 0.1527,
+  "share_fee_waiver": 0.1131,
+  "rule1_gap_rent_multiple": 2.0624,
+  "rule1_shortfall": 91841,
+  "rule2_owner_share_as_run": 0.0205,
+  "rule2_owner_share_by_buildings": 0.2896
+ },
+ "counties_closed_by_full_abatement_within_30_years": 1,
+ "counties_abatement_never_closes_within_30_years": 53,
+ "counties_with_no_gap": 0,
+ "counties": [
+  {
+   "geoid": "42001",
+   "county": "Adams",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 1749,
+     "total": 200916
+    },
+    "cost_per_home_range": {
+     "p10": 194047,
+     "p50": 217250,
+     "p90": 248836
+    },
+    "rent_per_home_month": {
+     "central": 1383,
+     "p10": 1308,
+     "p90": 1513,
+     "median_gross_rent_all_stock": 1115
+    },
+    "condo_value_per_home": {
+     "central": 188337,
+     "p10": 175697,
+     "p90": 201048,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0534,
+    "margin_central": -3.9274,
+    "gap_rent_multiple": {
+     "central": 1.8637,
+     "at_low_yield": 1.5203,
+     "at_high_yield": 2.3015
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 89441,
+     "at_low_yield": 66856,
+     "at_high_yield": 107306
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 89441,
+     "property_tax_rate": 0.0133,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1795,
+     "share_closed_by_30_year_full_abatement": 0.2869,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.1308
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.7128,
+     "gap_value_shortfall_per_home": 80158
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 3499,
+     "total": 222571
+    },
+    "cost_per_home_range": {
+     "p10": 214528,
+     "p50": 238937,
+     "p90": 271901
+    },
+    "rent_per_home_month": {
+     "central": 1338,
+     "p10": 1266,
+     "p90": 1465,
+     "median_gross_rent_all_stock": 1115
+    },
+    "condo_value_per_home": {
+     "central": 210122,
+     "p10": 196020,
+     "p90": 224303,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0463,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 113897,
+     "at_low_yield": 92520,
+     "at_high_yield": 130672
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 113897,
+     "property_tax_rate": 0.0133,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1562,
+     "share_closed_by_30_year_full_abatement": 0.2495,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.1027
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 104911
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0203,
+    "by_buildings_no_second_qualification": 0.2198
+   }
+  },
+  {
+   "geoid": "42003",
+   "county": "Allegheny",
+   "density_class": "urban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 155188,
+     "soft": 33366,
+     "parking": 15000,
+     "fees": 5146,
+     "land": 3710,
+     "total": 212410
+    },
+    "cost_per_home_range": {
+     "p10": 205195,
+     "p50": 227926,
+     "p90": 258482
+    },
+    "rent_per_home_month": {
+     "central": 1646,
+     "p10": 1557,
+     "p90": 1802,
+     "median_gross_rent_all_stock": 1153
+    },
+    "condo_value_per_home": {
+     "central": 222788,
+     "p10": 207836,
+     "p90": 237824,
+     "condo_margin_central": -0.3951
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0586,
+    "margin_central": -1.93,
+    "gap_rent_multiple": {
+     "central": 1.6756,
+     "at_low_yield": 1.3729,
+     "at_high_yield": 2.0615
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 84719,
+     "at_low_yield": 58383,
+     "at_high_yield": 105658
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 84719,
+     "property_tax_rate": 0.0152,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.2291,
+     "share_closed_by_30_year_full_abatement": 0.366,
+     "fees_per_home": 5146,
+     "share_closed_by_full_fee_waiver": 0.06
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.5399,
+     "gap_value_shortfall_per_home": 73666
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 162951,
+     "soft": 35034,
+     "parking": 15000,
+     "fees": 5146,
+     "land": 7420,
+     "total": 225551
+    },
+    "cost_per_home_range": {
+     "p10": 218169,
+     "p50": 240969,
+     "p90": 272750
+    },
+    "rent_per_home_month": {
+     "central": 1593,
+     "p10": 1507,
+     "p90": 1744,
+     "median_gross_rent_all_stock": 1153
+    },
+    "condo_value_per_home": {
+     "central": 233932,
+     "p10": 218232,
+     "p90": 249720,
+     "condo_margin_central": -0.6834
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.053,
+    "margin_central": -5.5152,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 101938,
+     "at_low_yield": 76861,
+     "at_high_yield": 121792
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 101938,
+     "property_tax_rate": 0.0152,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.2022,
+     "share_closed_by_30_year_full_abatement": 0.323,
+     "fees_per_home": 5146,
+     "share_closed_by_full_fee_waiver": 0.0499
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 91239
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0295,
+    "by_buildings_no_second_qualification": 0.2925
+   }
+  },
+  {
+   "geoid": "42007",
+   "county": "Beaver",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 148485,
+     "soft": 31924,
+     "parking": 15000,
+     "fees": 11899,
+     "land": 1318,
+     "total": 208626
+    },
+    "cost_per_home_range": {
+     "p10": 201088,
+     "p50": 224858,
+     "p90": 257041
+    },
+    "rent_per_home_month": {
+     "central": 1290,
+     "p10": 1220,
+     "p90": 1411,
+     "median_gross_rent_all_stock": 890
+    },
+    "condo_value_per_home": {
+     "central": 170542,
+     "p10": 159096,
+     "p90": 182052,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0468,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.2246,
+     "at_low_yield": 1.8186,
+     "at_high_yield": 2.7429
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 105888,
+     "at_low_yield": 85699,
+     "at_high_yield": 121730
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 105888,
+     "property_tax_rate": 0.0142,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1682,
+     "share_closed_by_30_year_full_abatement": 0.2687,
+     "fees_per_home": 11899,
+     "share_closed_by_full_fee_waiver": 0.1099
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.0444,
+     "gap_value_shortfall_per_home": 97230
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 153239,
+     "soft": 32946,
+     "parking": 15000,
+     "fees": 11899,
+     "land": 2635,
+     "total": 215720
+    },
+    "cost_per_home_range": {
+     "p10": 207867,
+     "p50": 231970,
+     "p90": 264531
+    },
+    "rent_per_home_month": {
+     "central": 1248,
+     "p10": 1181,
+     "p90": 1366,
+     "median_gross_rent_all_stock": 890
+    },
+    "condo_value_per_home": {
+     "central": 176002,
+     "p10": 164190,
+     "p90": 187880,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0436,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 116049,
+     "at_low_yield": 96771,
+     "at_high_yield": 131109
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 116049,
+     "property_tax_rate": 0.0142,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1587,
+     "share_closed_by_30_year_full_abatement": 0.2535,
+     "fees_per_home": 11899,
+     "share_closed_by_full_fee_waiver": 0.1003
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 107667
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0419,
+    "by_buildings_no_second_qualification": 0.4997
+   }
+  },
+  {
+   "geoid": "42009",
+   "county": "Bedford",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 652,
+     "total": 200682
+    },
+    "cost_per_home_range": {
+     "p10": 193240,
+     "p50": 218159,
+     "p90": 250910
+    },
+    "rent_per_home_month": {
+     "central": 1040,
+     "p10": 984,
+     "p90": 1138,
+     "median_gross_rent_all_stock": 784
+    },
+    "condo_value_per_home": {
+     "central": 148296,
+     "p10": 138344,
+     "p90": 158305,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0423,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.635,
+     "at_low_yield": 2.1322,
+     "at_high_yield": 3.277
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 109624,
+     "at_low_yield": 92089,
+     "at_high_yield": 123289
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 109624,
+     "property_tax_rate": 0.0081,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.089,
+     "share_closed_by_30_year_full_abatement": 0.1422,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.111
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.4215,
+     "gap_value_shortfall_per_home": 102642
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1304,
+     "total": 221239
+    },
+    "cost_per_home_range": {
+     "p10": 212723,
+     "p50": 238928,
+     "p90": 270931
+    },
+    "rent_per_home_month": {
+     "central": 1007,
+     "p10": 952,
+     "p90": 1102,
+     "median_gross_rent_all_stock": 784
+    },
+    "condo_value_per_home": {
+     "central": 165450,
+     "p10": 154346,
+     "p90": 176616,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0371,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 131540,
+     "at_low_yield": 114848,
+     "at_high_yield": 144415
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 131540,
+     "property_tax_rate": 0.0081,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.0818,
+     "share_closed_by_30_year_full_abatement": 0.1306,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0925
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 124781
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0213,
+    "by_buildings_no_second_qualification": 0.2996
+   }
+  },
+  {
+   "geoid": "42011",
+   "county": "Berks",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 155405,
+     "soft": 33412,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 2355,
+     "total": 218250
+    },
+    "cost_per_home_range": {
+     "p10": 210934,
+     "p50": 234566,
+     "p90": 267349
+    },
+    "rent_per_home_month": {
+     "central": 1612,
+     "p10": 1524,
+     "p90": 1764,
+     "median_gross_rent_all_stock": 1181
+    },
+    "condo_value_per_home": {
+     "central": 244478,
+     "p10": 228070,
+     "p90": 260977,
+     "condo_margin_central": 0.5147
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0543,
+    "margin_central": -3.3749,
+    "gap_rent_multiple": {
+     "central": 1.8044,
+     "at_low_yield": 1.4858,
+     "at_high_yield": 2.2101
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 95949,
+     "at_low_yield": 71162,
+     "at_high_yield": 115574
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 95949,
+     "property_tax_rate": 0.0165,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.2258,
+     "share_closed_by_30_year_full_abatement": 0.3608,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.1016
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.6582,
+     "gap_value_shortfall_per_home": 85128
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 124594,
+     "soft": 26788,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 4711,
+     "total": 183169
+    },
+    "cost_per_home_range": {
+     "p10": 178791,
+     "p50": 199449,
+     "p90": 229723
+    },
+    "rent_per_home_month": {
+     "central": 1560,
+     "p10": 1475,
+     "p90": 1707,
+     "median_gross_rent_all_stock": 1181
+    },
+    "condo_value_per_home": {
+     "central": 196007,
+     "p10": 182852,
+     "p90": 209235,
+     "condo_margin_central": -0.041
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0635,
+    "margin_central": -1.3508,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": 1.8974
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 64885,
+     "at_low_yield": 40126,
+     "at_high_yield": 84652
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 64885,
+     "property_tax_rate": 0.0165,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.2803,
+     "share_closed_by_30_year_full_abatement": 0.4478,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.114
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 54411
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0073,
+    "by_buildings_no_second_qualification": 0.0579
+   }
+  },
+  {
+   "geoid": "42013",
+   "county": "Blair",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 117954,
+     "soft": 25360,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 1017,
+     "total": 171408
+    },
+    "cost_per_home_range": {
+     "p10": 168149,
+     "p50": 188710,
+     "p90": 217832
+    },
+    "rent_per_home_month": {
+     "central": 1628,
+     "p10": 1540,
+     "p90": 1782,
+     "median_gross_rent_all_stock": 885
+    },
+    "condo_value_per_home": {
+     "central": 101317,
+     "p10": 94517,
+     "p90": 108155,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0773,
+    "margin_central": -0.5671,
+    "gap_rent_multiple": {
+     "central": 1.598,
+     "at_low_yield": 1.2926,
+     "at_high_yield": 1.9889
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 37671,
+     "at_low_yield": 22590,
+     "at_high_yield": 60893
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 37671,
+     "property_tax_rate": 0.0107,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.2934,
+     "share_closed_by_30_year_full_abatement": 0.4688,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.2069
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.4685,
+     "gap_value_shortfall_per_home": 31546
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 208010,
+     "soft": 44722,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 2034,
+     "total": 281843
+    },
+    "cost_per_home_range": {
+     "p10": 275155,
+     "p50": 300036,
+     "p90": 334389
+    },
+    "rent_per_home_month": {
+     "central": 1576,
+     "p10": 1490,
+     "p90": 1725,
+     "median_gross_rent_all_stock": 885
+    },
+    "condo_value_per_home": {
+     "central": 178671,
+     "p10": 166680,
+     "p90": 190729,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0454,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 145825,
+     "at_low_yield": 146776,
+     "at_high_yield": 166718
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 145825,
+     "property_tax_rate": 0.0107,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1246,
+     "share_closed_by_30_year_full_abatement": 0.1992,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.0288
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 144854
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0057,
+    "by_buildings_no_second_qualification": 0.119
+   }
+  },
+  {
+   "geoid": "42015",
+   "county": "Bradford",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 803,
+     "total": 200833
+    },
+    "cost_per_home_range": {
+     "p10": 193359,
+     "p50": 218291,
+     "p90": 251050
+    },
+    "rent_per_home_month": {
+     "central": 1195,
+     "p10": 1130,
+     "p90": 1308,
+     "median_gross_rent_all_stock": 901
+    },
+    "condo_value_per_home": {
+     "central": 154503,
+     "p10": 144134,
+     "p90": 164930,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0482,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.2733,
+     "at_low_yield": 1.8419,
+     "at_high_yield": 2.8241
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 98773,
+     "at_low_yield": 78509,
+     "at_high_yield": 114701
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 98773,
+     "property_tax_rate": 0.0109,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1336,
+     "share_closed_by_30_year_full_abatement": 0.2134,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1238
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.0891,
+     "gap_value_shortfall_per_home": 90748
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 142372,
+     "soft": 30610,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1607,
+     "total": 202528
+    },
+    "cost_per_home_range": {
+     "p10": 194818,
+     "p50": 219974,
+     "p90": 252649
+    },
+    "rent_per_home_month": {
+     "central": 1157,
+     "p10": 1094,
+     "p90": 1266,
+     "median_gross_rent_all_stock": 901
+    },
+    "condo_value_per_home": {
+     "central": 155303,
+     "p10": 144880,
+     "p90": 165785,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0462,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 103336,
+     "at_low_yield": 83809,
+     "at_high_yield": 118650
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 103336,
+     "property_tax_rate": 0.0109,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1288,
+     "share_closed_by_30_year_full_abatement": 0.2057,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1183
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 95569
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0193,
+    "by_buildings_no_second_qualification": 0.2219
+   }
+  },
+  {
+   "geoid": "42019",
+   "county": "Butler",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 105750,
+     "soft": 22736,
+     "parking": 15000,
+     "fees": 11923,
+     "land": 2188,
+     "total": 157597
+    },
+    "cost_per_home_range": {
+     "p10": 153879,
+     "p50": 173480,
+     "p90": 202610
+    },
+    "rent_per_home_month": {
+     "central": 1825,
+     "p10": 1726,
+     "p90": 1998,
+     "median_gross_rent_all_stock": 1041
+    },
+    "condo_value_per_home": {
+     "central": 148450,
+     "p10": 138487,
+     "p90": 158468,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0945,
+    "margin_central": -0.1163,
+    "gap_rent_multiple": {
+     "central": 1.0672,
+     "at_low_yield": 0.8644,
+     "at_high_yield": 1.3257
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 9347,
+     "at_low_yield": 0,
+     "at_high_yield": 35947
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 9347,
+     "property_tax_rate": 0.0101,
+     "full_abatement_years_to_close": 10,
+     "share_closed_by_10_year_full_abatement": 1,
+     "share_closed_by_30_year_full_abatement": 1,
+     "fees_per_home": 11923,
+     "share_closed_by_full_fee_waiver": 1
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 0.9808,
+     "gap_value_shortfall_per_home": 0
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 137811,
+     "soft": 29629,
+     "parking": 15000,
+     "fees": 11923,
+     "land": 4376,
+     "total": 198740
+    },
+    "cost_per_home_range": {
+     "p10": 193923,
+     "p50": 215673,
+     "p90": 246143
+    },
+    "rent_per_home_month": {
+     "central": 1767,
+     "p10": 1671,
+     "p90": 1934,
+     "median_gross_rent_all_stock": 1041
+    },
+    "condo_value_per_home": {
+     "central": 193457,
+     "p10": 180473,
+     "p90": 206513,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0725,
+    "margin_central": -0.7557,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 52635,
+     "at_low_yield": 40605,
+     "at_high_yield": 77797
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 52635,
+     "property_tax_rate": 0.0101,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.2297,
+     "share_closed_by_30_year_full_abatement": 0.367,
+     "fees_per_home": 11923,
+     "share_closed_by_full_fee_waiver": 0.2131
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 40772
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.1117,
+    "by_buildings_no_second_qualification": 0.7786
+   }
+  },
+  {
+   "geoid": "42021",
+   "county": "Cambria",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 137305,
+     "soft": 29521,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 1123,
+     "total": 195025
+    },
+    "cost_per_home_range": {
+     "p10": 188700,
+     "p50": 211409,
+     "p90": 242562
+    },
+    "rent_per_home_month": {
+     "central": 1138,
+     "p10": 1076,
+     "p90": 1245,
+     "median_gross_rent_all_stock": 739
+    },
+    "condo_value_per_home": {
+     "central": 93047,
+     "p10": 86802,
+     "p90": 99326,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0458,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.7943,
+     "at_low_yield": 2.2709,
+     "at_high_yield": 3.4651
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 100515,
+     "at_low_yield": 81996,
+     "at_high_yield": 115027
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 100515,
+     "property_tax_rate": 0.0123,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1442,
+     "share_closed_by_30_year_full_abatement": 0.2304,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.1153
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.5679,
+     "gap_value_shortfall_per_home": 92877
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 2245,
+     "total": 221318
+    },
+    "cost_per_home_range": {
+     "p10": 213282,
+     "p50": 237658,
+     "p90": 270613
+    },
+    "rent_per_home_month": {
+     "central": 1101,
+     "p10": 1041,
+     "p90": 1205,
+     "median_gross_rent_all_stock": 739
+    },
+    "condo_value_per_home": {
+     "central": 107086,
+     "p10": 99899,
+     "p90": 114313,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0388,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 128582,
+     "at_low_yield": 111148,
+     "at_high_yield": 142082
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 128582,
+     "property_tax_rate": 0.0123,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1279,
+     "share_closed_by_30_year_full_abatement": 0.2044,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.0901
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 121188
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0112,
+    "by_buildings_no_second_qualification": 0.1796
+   }
+  },
+  {
+   "geoid": "42023",
+   "county": "Cameron",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1133,
+     "total": 201163
+    },
+    "cost_per_home_range": {
+     "p10": 193617,
+     "p50": 218588,
+     "p90": 251354
+    },
+    "rent_per_home_month": {
+     "central": 914,
+     "p10": 864,
+     "p90": 1000,
+     "median_gross_rent_all_stock": 689
+    },
+    "condo_value_per_home": {
+     "central": 67710,
+     "p10": 63166,
+     "p90": 72279,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0317,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 3.8821,
+     "at_low_yield": 3.1901,
+     "at_high_yield": 4.7705
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 130750,
+     "at_low_yield": 118435,
+     "at_high_yield": 140093
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 130750,
+     "property_tax_rate": 0.0159,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1475,
+     "share_closed_by_30_year_full_abatement": 0.2356,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0985
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 3.5676,
+     "gap_value_shortfall_per_home": 124614
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 2266,
+     "total": 222201
+    },
+    "cost_per_home_range": {
+     "p10": 213559,
+     "p50": 239859,
+     "p90": 271942
+    },
+    "rent_per_home_month": {
+     "central": 885,
+     "p10": 837,
+     "p90": 968,
+     "median_gross_rent_all_stock": 689
+    },
+    "condo_value_per_home": {
+     "central": 75542,
+     "p10": 70472,
+     "p90": 80640,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0271,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 153995,
+     "at_low_yield": 142744,
+     "at_high_yield": 162367
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 153995,
+     "property_tax_rate": 0.0159,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1383,
+     "share_closed_by_30_year_full_abatement": 0.221,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0837
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 148055
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.011,
+    "by_buildings_no_second_qualification": 0.3296
+   }
+  },
+  {
+   "geoid": "42025",
+   "county": "Carbon",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 144557,
+     "soft": 31080,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 884,
+     "total": 203598
+    },
+    "cost_per_home_range": {
+     "p10": 196576,
+     "p50": 220014,
+     "p90": 251742
+    },
+    "rent_per_home_month": {
+     "central": 1318,
+     "p10": 1247,
+     "p90": 1443,
+     "median_gross_rent_all_stock": 994
+    },
+    "condo_value_per_home": {
+     "central": 175424,
+     "p10": 163651,
+     "p90": 187263,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0487,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.0857,
+     "at_low_yield": 1.707,
+     "at_high_yield": 2.5688
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 99658,
+     "at_low_yield": 79059,
+     "at_high_yield": 115861
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 99658,
+     "property_tax_rate": 0.0146,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1798,
+     "share_closed_by_30_year_full_abatement": 0.2873,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.1191
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.9167,
+     "gap_value_shortfall_per_home": 90805
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 153927,
+     "soft": 33094,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 1768,
+     "total": 215866
+    },
+    "cost_per_home_range": {
+     "p10": 207933,
+     "p50": 232272,
+     "p90": 264825
+    },
+    "rent_per_home_month": {
+     "central": 1276,
+     "p10": 1207,
+     "p90": 1397,
+     "median_gross_rent_all_stock": 994
+    },
+    "condo_value_per_home": {
+     "central": 186795,
+     "p10": 174258,
+     "p90": 199401,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0441,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 114979,
+     "at_low_yield": 95433,
+     "at_high_yield": 130259
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 114979,
+     "property_tax_rate": 0.0146,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1653,
+     "share_closed_by_30_year_full_abatement": 0.2641,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.1032
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 106410
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0473,
+    "by_buildings_no_second_qualification": 0.6068
+   }
+  },
+  {
+   "geoid": "42027",
+   "county": "Centre",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 163503,
+     "soft": 35153,
+     "parking": 15000,
+     "fees": 13407,
+     "land": 2730,
+     "total": 229793
+    },
+    "cost_per_home_range": {
+     "p10": 221728,
+     "p50": 247137,
+     "p90": 279821
+    },
+    "rent_per_home_month": {
+     "central": 1633,
+     "p10": 1544,
+     "p90": 1787,
+     "median_gross_rent_all_stock": 1207
+    },
+    "condo_value_per_home": {
+     "central": 257996,
+     "p10": 240681,
+     "p90": 275408,
+     "condo_margin_central": 0.5348
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.058,
+    "margin_central": -1.9503,
+    "gap_rent_multiple": {
+     "central": 1.7393,
+     "at_low_yield": 1.4088,
+     "at_high_yield": 2.1605
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 91962,
+     "at_low_yield": 63492,
+     "at_high_yield": 114582
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 91962,
+     "property_tax_rate": 0.0105,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1576,
+     "share_closed_by_30_year_full_abatement": 0.2518,
+     "fees_per_home": 13407,
+     "share_closed_by_full_fee_waiver": 0.1106
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.5984,
+     "gap_value_shortfall_per_home": 80999
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 154919,
+     "soft": 33307,
+     "parking": 15000,
+     "fees": 13407,
+     "land": 5459,
+     "total": 222092
+    },
+    "cost_per_home_range": {
+     "p10": 215388,
+     "p50": 239344,
+     "p90": 271679
+    },
+    "rent_per_home_month": {
+     "central": 1581,
+     "p10": 1495,
+     "p90": 1730,
+     "median_gross_rent_all_stock": 1207
+    },
+    "condo_value_per_home": {
+     "central": 244449,
+     "p10": 228044,
+     "p90": 260947,
+     "condo_margin_central": 0.3235
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0581,
+    "margin_central": -1.9361,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": 2.1593
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 88861,
+     "at_low_yield": 61268,
+     "at_high_yield": 110798
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 88861,
+     "property_tax_rate": 0.0105,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1576,
+     "share_closed_by_30_year_full_abatement": 0.2519,
+     "fees_per_home": 13407,
+     "share_closed_by_full_fee_waiver": 0.0869
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 78248
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0221,
+    "by_buildings_no_second_qualification": 0.2319
+   }
+  },
+  {
+   "geoid": "42033",
+   "county": "Clearfield",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1203,
+     "total": 201233
+    },
+    "cost_per_home_range": {
+     "p10": 193672,
+     "p50": 218656,
+     "p90": 251418
+    },
+    "rent_per_home_month": {
+     "central": 1049,
+     "p10": 992,
+     "p90": 1148,
+     "median_gross_rent_all_stock": 791
+    },
+    "condo_value_per_home": {
+     "central": 114823,
+     "p10": 107117,
+     "p90": 122573,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0421,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.839,
+     "at_low_yield": 2.2987,
+     "at_high_yield": 3.5302
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 110386,
+     "at_low_yield": 92910,
+     "at_high_yield": 124001
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 110386,
+     "property_tax_rate": 0.0109,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1203,
+     "share_closed_by_30_year_full_abatement": 0.1922,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1108
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.609,
+     "gap_value_shortfall_per_home": 103341
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 146217,
+     "soft": 31437,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 2406,
+     "total": 207999
+    },
+    "cost_per_home_range": {
+     "p10": 199881,
+     "p50": 225781,
+     "p90": 257885
+    },
+    "rent_per_home_month": {
+     "central": 1016,
+     "p10": 961,
+     "p90": 1112,
+     "median_gross_rent_all_stock": 791
+    },
+    "condo_value_per_home": {
+     "central": 118535,
+     "p10": 110580,
+     "p90": 126535,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0394,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 119412,
+     "at_low_yield": 102640,
+     "at_high_yield": 132419
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 119412,
+     "property_tax_rate": 0.0109,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1149,
+     "share_closed_by_30_year_full_abatement": 0.1836,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1024
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 112593
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0451,
+    "by_buildings_no_second_qualification": 0.6831
+   }
+  },
+  {
+   "geoid": "42035",
+   "county": "Clinton",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1015,
+     "total": 201044
+    },
+    "cost_per_home_range": {
+     "p10": 193524,
+     "p50": 218476,
+     "p90": 251245
+    },
+    "rent_per_home_month": {
+     "central": 631,
+     "p10": 596,
+     "p90": 690,
+     "median_gross_rent_all_stock": 820
+    },
+    "condo_value_per_home": {
+     "central": 161338,
+     "p10": 150510,
+     "p90": 172227,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0245,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 3.0214,
+     "at_low_yield": 2.4374,
+     "at_high_yield": 3.7738
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 123765,
+     "at_low_yield": 109117,
+     "at_high_yield": 134966
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 123765,
+     "property_tax_rate": 0.0116,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1139,
+     "share_closed_by_30_year_full_abatement": 0.1819,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0996
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 3.0214,
+     "gap_value_shortfall_per_home": 123765
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 151958,
+     "soft": 32671,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 2029,
+     "total": 214597
+    },
+    "cost_per_home_range": {
+     "p10": 206230,
+     "p50": 232415,
+     "p90": 264255
+    },
+    "rent_per_home_month": {
+     "central": 610,
+     "p10": 577,
+     "p90": 668,
+     "median_gross_rent_all_stock": 820
+    },
+    "condo_value_per_home": {
+     "central": 173093,
+     "p10": 161476,
+     "p90": 184775,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0221,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 138900,
+     "at_low_yield": 124983,
+     "at_high_yield": 149441
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 138900,
+     "property_tax_rate": 0.0116,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1083,
+     "share_closed_by_30_year_full_abatement": 0.173,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0887
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 138900
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.012,
+    "by_buildings_no_second_qualification": 0.1852
+   }
+  },
+  {
+   "geoid": "42037",
+   "county": "Columbia",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 153004,
+     "soft": 32896,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1042,
+     "total": 214882
+    },
+    "cost_per_home_range": {
+     "p10": 206554,
+     "p50": 232581,
+     "p90": 264569
+    },
+    "rent_per_home_month": {
+     "central": 1259,
+     "p10": 1191,
+     "p90": 1378,
+     "median_gross_rent_all_stock": 943
+    },
+    "condo_value_per_home": {
+     "central": 181922,
+     "p10": 169713,
+     "p90": 194200,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0472,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.231,
+     "at_low_yield": 1.8092,
+     "at_high_yield": 2.7692
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 107583,
+     "at_low_yield": 86374,
+     "at_high_yield": 124236
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 107583,
+     "property_tax_rate": 0.0111,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1334,
+     "share_closed_by_30_year_full_abatement": 0.2132,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1139
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.0503,
+     "gap_value_shortfall_per_home": 99129
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 159083,
+     "soft": 34203,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 2084,
+     "total": 223309
+    },
+    "cost_per_home_range": {
+     "p10": 214654,
+     "p50": 241067,
+     "p90": 273116
+    },
+    "rent_per_home_month": {
+     "central": 1219,
+     "p10": 1153,
+     "p90": 1334,
+     "median_gross_rent_all_stock": 943
+    },
+    "condo_value_per_home": {
+     "central": 189149,
+     "p10": 176455,
+     "p90": 201915,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.044,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 118694,
+     "at_low_yield": 98340,
+     "at_high_yield": 134605
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 118694,
+     "property_tax_rate": 0.0111,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1257,
+     "share_closed_by_30_year_full_abatement": 0.2008,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1032
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 110510
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0165,
+    "by_buildings_no_second_qualification": 0.2363
+   }
+  },
+  {
+   "geoid": "42039",
+   "county": "Crawford",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1292,
+     "total": 201322
+    },
+    "cost_per_home_range": {
+     "p10": 193742,
+     "p50": 218743,
+     "p90": 251501
+    },
+    "rent_per_home_month": {
+     "central": 705,
+     "p10": 667,
+     "p90": 772,
+     "median_gross_rent_all_stock": 802
+    },
+    "condo_value_per_home": {
+     "central": 111909,
+     "p10": 104399,
+     "p90": 119462,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0256,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 3.5293,
+     "at_low_yield": 2.8603,
+     "at_high_yield": 4.3935
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 129298,
+     "at_low_yield": 115999,
+     "at_high_yield": 139385
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 129298,
+     "property_tax_rate": 0.0135,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1264,
+     "share_closed_by_30_year_full_abatement": 0.202,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0972
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 3.5293,
+     "gap_value_shortfall_per_home": 129298
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 2585,
+     "total": 222520
+    },
+    "cost_per_home_range": {
+     "p10": 213901,
+     "p50": 240206,
+     "p90": 272277
+    },
+    "rent_per_home_month": {
+     "central": 683,
+     "p10": 646,
+     "p90": 747,
+     "median_gross_rent_all_stock": 802
+    },
+    "condo_value_per_home": {
+     "central": 124854,
+     "p10": 116475,
+     "p90": 133280,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0221,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 152079,
+     "at_low_yield": 139703,
+     "at_high_yield": 161315
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 152079,
+     "property_tax_rate": 0.0135,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1188,
+     "share_closed_by_30_year_full_abatement": 0.1898,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0826
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 152079
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0309,
+    "by_buildings_no_second_qualification": 0.6223
+   }
+  },
+  {
+   "geoid": "42041",
+   "county": "Cumberland",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 166888,
+     "soft": 35881,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 13761,
+     "total": 243607
+    },
+    "cost_per_home_range": {
+     "p10": 233753,
+     "p50": 254339,
+     "p90": 282196
+    },
+    "rent_per_home_month": {
+     "central": 1758,
+     "p10": 1663,
+     "p90": 1924,
+     "median_gross_rent_all_stock": 1249
+    },
+    "condo_value_per_home": {
+     "central": 308278,
+     "p10": 287589,
+     "p90": 329084,
+     "condo_margin_central": 1.266
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0577,
+    "margin_central": -2.0341,
+    "gap_rent_multiple": {
+     "central": 1.7401,
+     "at_low_yield": 1.4259,
+     "at_high_yield": 2.1331
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 99114,
+     "at_low_yield": 71207,
+     "at_high_yield": 120445
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 99114,
+     "property_tax_rate": 0.0117,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1736,
+     "share_closed_by_30_year_full_abatement": 0.2774,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.0728
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.5992,
+     "gap_value_shortfall_per_home": 87311
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 159480,
+     "soft": 34288,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 27522,
+     "total": 248366
+    },
+    "cost_per_home_range": {
+     "p10": 234420,
+     "p50": 252828,
+     "p90": 276310
+    },
+    "rent_per_home_month": {
+     "central": 1702,
+     "p10": 1609,
+     "p90": 1862,
+     "median_gross_rent_all_stock": 1249
+    },
+    "condo_value_per_home": {
+     "central": 294594,
+     "p10": 274822,
+     "p90": 314475,
+     "condo_margin_central": 0.859
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0547,
+    "margin_central": -2.8741,
+    "gap_rent_multiple": {
+     "central": 1.839,
+     "at_low_yield": null,
+     "at_high_yield": 2.2317
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 108752,
+     "at_low_yield": 83953,
+     "at_high_yield": 126733
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 108752,
+     "property_tax_rate": 0.0117,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1613,
+     "share_closed_by_30_year_full_abatement": 0.2578,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.0268
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 97327
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0179,
+    "by_buildings_no_second_qualification": 0.1932
+   }
+  },
+  {
+   "geoid": "42043",
+   "county": "Dauphin",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 160229,
+     "soft": 34449,
+     "parking": 15000,
+     "fees": 12556,
+     "land": 4772,
+     "total": 227006
+    },
+    "cost_per_home_range": {
+     "p10": 219660,
+     "p50": 241579,
+     "p90": 274517
+    },
+    "rent_per_home_month": {
+     "central": 1728,
+     "p10": 1634,
+     "p90": 1891,
+     "median_gross_rent_all_stock": 1217
+    },
+    "condo_value_per_home": {
+     "central": 264899,
+     "p10": 247121,
+     "p90": 282777,
+     "condo_margin_central": 0.8352
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0591,
+    "margin_central": -1.8248,
+    "gap_rent_multiple": {
+     "central": 1.6779,
+     "at_low_yield": 1.3799,
+     "at_high_yield": 2.0522
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 89219,
+     "at_low_yield": 62422,
+     "at_high_yield": 109921
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 89219,
+     "property_tax_rate": 0.0135,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.2074,
+     "share_closed_by_30_year_full_abatement": 0.3314,
+     "fees_per_home": 12556,
+     "share_closed_by_full_fee_waiver": 0.0858
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.542,
+     "gap_value_shortfall_per_home": 77618
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 137813,
+     "soft": 29630,
+     "parking": 15000,
+     "fees": 12556,
+     "land": 9544,
+     "total": 204543
+    },
+    "cost_per_home_range": {
+     "p10": 198314,
+     "p50": 217570,
+     "p90": 248339
+    },
+    "rent_per_home_month": {
+     "central": 1672,
+     "p10": 1582,
+     "p90": 1830,
+     "median_gross_rent_all_stock": 1217
+    },
+    "condo_value_per_home": {
+     "central": 227840,
+     "p10": 212549,
+     "p90": 243217,
+     "condo_margin_central": 0.4266
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0637,
+    "margin_central": -1.3127,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": 1.8924
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 71890,
+     "at_low_yield": 47398,
+     "at_high_yield": 90243
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 71890,
+     "property_tax_rate": 0.0135,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.232,
+     "share_closed_by_30_year_full_abatement": 0.3706,
+     "fees_per_home": 12556,
+     "share_closed_by_full_fee_waiver": 0.0432
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 60661
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0173,
+    "by_buildings_no_second_qualification": 0.1611
+   }
+  },
+  {
+   "geoid": "42045",
+   "county": "Delaware",
+   "density_class": "urban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 148936,
+     "soft": 32021,
+     "parking": 15000,
+     "fees": 5844,
+     "land": 9716,
+     "total": 211517
+    },
+    "cost_per_home_range": {
+     "p10": 204789,
+     "p50": 224063,
+     "p90": 254047
+    },
+    "rent_per_home_month": {
+     "central": 1810,
+     "p10": 1712,
+     "p90": 1981,
+     "median_gross_rent_all_stock": 1372
+    },
+    "condo_value_per_home": {
+     "central": 277785,
+     "p10": 259142,
+     "p90": 296532,
+     "condo_margin_central": 1.4432
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0619,
+    "margin_central": -1.5305,
+    "gap_rent_multiple": {
+     "central": 1.5708,
+     "at_low_yield": 1.3084,
+     "at_high_yield": 1.8986
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 78717,
+     "at_low_yield": 53100,
+     "at_high_yield": 98366
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 78717,
+     "property_tax_rate": 0.0184,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.2985,
+     "share_closed_by_30_year_full_abatement": 0.477,
+     "fees_per_home": 5844,
+     "share_closed_by_full_fee_waiver": 0.0476
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.4436,
+     "gap_value_shortfall_per_home": 66562
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 165901,
+     "soft": 35669,
+     "parking": 15000,
+     "fees": 5844,
+     "land": 19432,
+     "total": 241846
+    },
+    "cost_per_home_range": {
+     "p10": 232925,
+     "p50": 252155,
+     "p90": 282572
+    },
+    "rent_per_home_month": {
+     "central": 1752,
+     "p10": 1657,
+     "p90": 1918,
+     "median_gross_rent_all_stock": 1372
+    },
+    "condo_value_per_home": {
+     "central": 309427,
+     "p10": 288660,
+     "p90": 330310,
+     "condo_margin_central": 1.2935
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0512,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 114685,
+     "at_low_yield": 93120,
+     "at_high_yield": 130150
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 114685,
+     "property_tax_rate": 0.0184,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.2343,
+     "share_closed_by_30_year_full_abatement": 0.3743,
+     "fees_per_home": 5844,
+     "share_closed_by_full_fee_waiver": 0.0134
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 102919
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0226,
+    "by_buildings_no_second_qualification": 0.2212
+   }
+  },
+  {
+   "geoid": "42047",
+   "county": "Elk",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 870,
+     "total": 200900
+    },
+    "cost_per_home_range": {
+     "p10": 193411,
+     "p50": 218350,
+     "p90": 251111
+    },
+    "rent_per_home_month": {
+     "central": 954,
+     "p10": 902,
+     "p90": 1044,
+     "median_gross_rent_all_stock": 719
+    },
+    "condo_value_per_home": {
+     "central": 92266,
+     "p10": 86073,
+     "p90": 98493,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0365,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 3.2415,
+     "at_low_yield": 2.6381,
+     "at_high_yield": 4.0138
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 120904,
+     "at_low_yield": 106154,
+     "at_high_yield": 132261
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 120904,
+     "property_tax_rate": 0.0127,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1272,
+     "share_closed_by_30_year_full_abatement": 0.2032,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1031
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.9789,
+     "gap_value_shortfall_per_home": 114501
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 165746,
+     "soft": 35635,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1740,
+     "total": 231061
+    },
+    "cost_per_home_range": {
+     "p10": 222317,
+     "p50": 248869,
+     "p90": 281216
+    },
+    "rent_per_home_month": {
+     "central": 923,
+     "p10": 873,
+     "p90": 1010,
+     "median_gross_rent_all_stock": 719
+    },
+    "condo_value_per_home": {
+     "central": 107970,
+     "p10": 100724,
+     "p90": 115257,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0304,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 152332,
+     "at_low_yield": 138648,
+     "at_high_yield": 162675
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 152332,
+     "property_tax_rate": 0.0127,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1161,
+     "share_closed_by_30_year_full_abatement": 0.1855,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0818
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 146134
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0149,
+    "by_buildings_no_second_qualification": 0.3215
+   }
+  },
+  {
+   "geoid": "42049",
+   "county": "Erie",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12156,
+     "land": 1625,
+     "total": 200871
+    },
+    "cost_per_home_range": {
+     "p10": 194069,
+     "p50": 217207,
+     "p90": 248785
+    },
+    "rent_per_home_month": {
+     "central": 1236,
+     "p10": 1169,
+     "p90": 1353,
+     "median_gross_rent_all_stock": 904
+    },
+    "condo_value_per_home": {
+     "central": 170340,
+     "p10": 158908,
+     "p90": 181836,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0447,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.2573,
+     "at_low_yield": 1.854,
+     "at_high_yield": 2.7722
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 106095,
+     "at_low_yield": 87707,
+     "at_high_yield": 120481
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 106095,
+     "property_tax_rate": 0.016,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1824,
+     "share_closed_by_30_year_full_abatement": 0.2915,
+     "fees_per_home": 12156,
+     "share_closed_by_full_fee_waiver": 0.1142
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.0745,
+     "gap_value_shortfall_per_home": 97793
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 151626,
+     "soft": 32599,
+     "parking": 15000,
+     "fees": 12156,
+     "land": 3251,
+     "total": 214631
+    },
+    "cost_per_home_range": {
+     "p10": 206702,
+     "p50": 230988,
+     "p90": 263431
+    },
+    "rent_per_home_month": {
+     "central": 1197,
+     "p10": 1132,
+     "p90": 1310,
+     "median_gross_rent_all_stock": 904
+    },
+    "condo_value_per_home": {
+     "central": 182351,
+     "p10": 170113,
+     "p90": 194658,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.04,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 122919,
+     "at_low_yield": 105607,
+     "at_high_yield": 136359
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 122919,
+     "property_tax_rate": 0.016,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1682,
+     "share_closed_by_30_year_full_abatement": 0.2688,
+     "fees_per_home": 12156,
+     "share_closed_by_full_fee_waiver": 0.0986
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 114883
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0089,
+    "by_buildings_no_second_qualification": 0.1238
+   }
+  },
+  {
+   "geoid": "42053",
+   "county": "Forest",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1133,
+     "total": 201163
+    },
+    "cost_per_home_range": {
+     "p10": 193617,
+     "p50": 218588,
+     "p90": 251354
+    },
+    "rent_per_home_month": {
+     "central": 1084,
+     "p10": 1025,
+     "p90": 1186,
+     "median_gross_rent_all_stock": 817
+    },
+    "condo_value_per_home": {
+     "central": 95104,
+     "p10": 88722,
+     "p90": 101523,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.044,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.8407,
+     "at_low_yield": 2.2961,
+     "at_high_yield": 3.5379
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 106771,
+     "at_low_yield": 88407,
+     "at_high_yield": 121123
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 106771,
+     "property_tax_rate": 0.0099,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1128,
+     "share_closed_by_30_year_full_abatement": 0.1802,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.114
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.6106,
+     "gap_value_shortfall_per_home": 99495
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 2266,
+     "total": 222201
+    },
+    "cost_per_home_range": {
+     "p10": 213559,
+     "p50": 239859,
+     "p90": 271942
+    },
+    "rent_per_home_month": {
+     "central": 1049,
+     "p10": 992,
+     "p90": 1148,
+     "median_gross_rent_all_stock": 817
+    },
+    "condo_value_per_home": {
+     "central": 106105,
+     "p10": 98984,
+     "p90": 113266,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0385,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 129274,
+     "at_low_yield": 111780,
+     "at_high_yield": 142815
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 129274,
+     "property_tax_rate": 0.0099,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1029,
+     "share_closed_by_30_year_full_abatement": 0.1644,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0942
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 122231
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0109,
+    "by_buildings_no_second_qualification": 0.3038
+   }
+  },
+  {
+   "geoid": "42055",
+   "county": "Franklin",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 151443,
+     "soft": 32560,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 1818,
+     "total": 212898
+    },
+    "cost_per_home_range": {
+     "p10": 205114,
+     "p50": 229344,
+     "p90": 261648
+    },
+    "rent_per_home_month": {
+     "central": 1419,
+     "p10": 1342,
+     "p90": 1553,
+     "median_gross_rent_all_stock": 1093
+    },
+    "condo_value_per_home": {
+     "central": 174837,
+     "p10": 163103,
+     "p90": 186636,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0539,
+    "margin_central": -3.2461,
+    "gap_rent_multiple": {
+     "central": 1.9972,
+     "at_low_yield": 1.6187,
+     "at_high_yield": 2.4803
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 93356,
+     "at_low_yield": 69032,
+     "at_high_yield": 112606
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 93356,
+     "property_tax_rate": 0.011,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1507,
+     "share_closed_by_30_year_full_abatement": 0.2409,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.1223
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.8354,
+     "gap_value_shortfall_per_home": 83832
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 173599,
+     "soft": 37324,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 3636,
+     "total": 241636
+    },
+    "cost_per_home_range": {
+     "p10": 232343,
+     "p50": 258496,
+     "p90": 291113
+    },
+    "rent_per_home_month": {
+     "central": 1373,
+     "p10": 1299,
+     "p90": 1503,
+     "median_gross_rent_all_stock": 1093
+    },
+    "condo_value_per_home": {
+     "central": 200416,
+     "p10": 186966,
+     "p90": 213942,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0459,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 124098,
+     "at_low_yield": 100957,
+     "at_high_yield": 142246
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 124098,
+     "property_tax_rate": 0.011,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1287,
+     "share_closed_by_30_year_full_abatement": 0.2056,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.092
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 114878
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0223,
+    "by_buildings_no_second_qualification": 0.299
+   }
+  },
+  {
+   "geoid": "42057",
+   "county": "Fulton",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 682,
+     "total": 200711
+    },
+    "cost_per_home_range": {
+     "p10": 193264,
+     "p50": 218185,
+     "p90": 250938
+    },
+    "rent_per_home_month": {
+     "central": 1073,
+     "p10": 1015,
+     "p90": 1174,
+     "median_gross_rent_all_stock": 809
+    },
+    "condo_value_per_home": {
+     "central": 184741,
+     "p10": 172342,
+     "p90": 197209,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0436,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.342,
+     "at_low_yield": 1.8969,
+     "at_high_yield": 2.9093
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 107128,
+     "at_low_yield": 88965,
+     "at_high_yield": 121313
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 107128,
+     "property_tax_rate": 0.0102,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1148,
+     "share_closed_by_30_year_full_abatement": 0.1834,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1136
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.1523,
+     "gap_value_shortfall_per_home": 99923
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1364,
+     "total": 221299
+    },
+    "cost_per_home_range": {
+     "p10": 212775,
+     "p50": 238985,
+     "p90": 270994
+    },
+    "rent_per_home_month": {
+     "central": 1039,
+     "p10": 982,
+     "p90": 1137,
+     "median_gross_rent_all_stock": 809
+    },
+    "condo_value_per_home": {
+     "central": 206110,
+     "p10": 192277,
+     "p90": 220020,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0383,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 129154,
+     "at_low_yield": 111855,
+     "at_high_yield": 142534
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 129154,
+     "property_tax_rate": 0.0102,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.105,
+     "share_closed_by_30_year_full_abatement": 0.1678,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0943
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 122180
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0225,
+    "by_buildings_no_second_qualification": 0.3095
+   }
+  },
+  {
+   "geoid": "42061",
+   "county": "Huntingdon",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 781,
+     "total": 200810
+    },
+    "cost_per_home_range": {
+     "p10": 193341,
+     "p50": 218271,
+     "p90": 251029
+    },
+    "rent_per_home_month": {
+     "central": 1187,
+     "p10": 1122,
+     "p90": 1299,
+     "median_gross_rent_all_stock": 810
+    },
+    "condo_value_per_home": {
+     "central": 152104,
+     "p10": 141896,
+     "p90": 162369,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0482,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.2922,
+     "at_low_yield": 1.855,
+     "at_high_yield": 2.8504
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 98574,
+     "at_low_yield": 78261,
+     "at_high_yield": 114544
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 98574,
+     "property_tax_rate": 0.0094,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1151,
+     "share_closed_by_30_year_full_abatement": 0.1839,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1235
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.1065,
+     "gap_value_shortfall_per_home": 90607
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1561,
+     "total": 221496
+    },
+    "cost_per_home_range": {
+     "p10": 212947,
+     "p50": 239175,
+     "p90": 271201
+    },
+    "rent_per_home_month": {
+     "central": 1149,
+     "p10": 1086,
+     "p90": 1257,
+     "median_gross_rent_all_stock": 810
+    },
+    "condo_value_per_home": {
+     "central": 169698,
+     "p10": 158309,
+     "p90": 181150,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0423,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 120976,
+     "at_low_yield": 101596,
+     "at_high_yield": 136083
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 120976,
+     "property_tax_rate": 0.0094,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1035,
+     "share_closed_by_30_year_full_abatement": 0.1653,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1006
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 113264
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0211,
+    "by_buildings_no_second_qualification": 0.293
+   }
+  },
+  {
+   "geoid": "42063",
+   "county": "Indiana",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 976,
+     "total": 201005
+    },
+    "cost_per_home_range": {
+     "p10": 193494,
+     "p50": 218442,
+     "p90": 251209
+    },
+    "rent_per_home_month": {
+     "central": 1061,
+     "p10": 1004,
+     "p90": 1161,
+     "median_gross_rent_all_stock": 800
+    },
+    "condo_value_per_home": {
+     "central": 117013,
+     "p10": 109160,
+     "p90": 124911,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0385,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.9607,
+     "at_low_yield": 2.4261,
+     "at_high_yield": 3.6451
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 117587,
+     "at_low_yield": 102025,
+     "at_high_yield": 129622
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 117587,
+     "property_tax_rate": 0.015,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1549,
+     "share_closed_by_30_year_full_abatement": 0.2474,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1086
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.7209,
+     "gap_value_shortfall_per_home": 110462
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1951,
+     "total": 221887
+    },
+    "cost_per_home_range": {
+     "p10": 213286,
+     "p50": 239551,
+     "p90": 271611
+    },
+    "rent_per_home_month": {
+     "central": 1027,
+     "p10": 971,
+     "p90": 1124,
+     "median_gross_rent_all_stock": 800
+    },
+    "condo_value_per_home": {
+     "central": 130548,
+     "p10": 121787,
+     "p90": 139359,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0332,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 140839,
+     "at_low_yield": 126381,
+     "at_high_yield": 151871
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 140839,
+     "property_tax_rate": 0.015,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1427,
+     "share_closed_by_30_year_full_abatement": 0.228,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0907
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 133942
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0139,
+    "by_buildings_no_second_qualification": 0.2432
+   }
+  },
+  {
+   "geoid": "42065",
+   "county": "Jefferson",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 560,
+     "total": 200590
+    },
+    "cost_per_home_range": {
+     "p10": 193168,
+     "p50": 218078,
+     "p90": 250825
+    },
+    "rent_per_home_month": {
+     "central": 995,
+     "p10": 941,
+     "p90": 1089,
+     "median_gross_rent_all_stock": 750
+    },
+    "condo_value_per_home": {
+     "central": 151787,
+     "p10": 141600,
+     "p90": 162031,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0405,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.6838,
+     "at_low_yield": 2.1723,
+     "at_high_yield": 3.3366
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 112968,
+     "at_low_yield": 96286,
+     "at_high_yield": 125924
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 112968,
+     "property_tax_rate": 0.01,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1074,
+     "share_closed_by_30_year_full_abatement": 0.1716,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1078
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.4664,
+     "gap_value_shortfall_per_home": 106288
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1120,
+     "total": 221056
+    },
+    "cost_per_home_range": {
+     "p10": 212553,
+     "p50": 238751,
+     "p90": 270738
+    },
+    "rent_per_home_month": {
+     "central": 963,
+     "p10": 911,
+     "p90": 1054,
+     "median_gross_rent_all_stock": 750
+    },
+    "condo_value_per_home": {
+     "central": 169344,
+     "p10": 157979,
+     "p90": 180773,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0355,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 134682,
+     "at_low_yield": 118816,
+     "at_high_yield": 146871
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 134682,
+     "property_tax_rate": 0.01,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.0993,
+     "share_closed_by_30_year_full_abatement": 0.1586,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0904
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 128216
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0181,
+    "by_buildings_no_second_qualification": 0.2867
+   }
+  },
+  {
+   "geoid": "42067",
+   "county": "Juniata",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 604,
+     "total": 200633
+    },
+    "cost_per_home_range": {
+     "p10": 193203,
+     "p50": 218116,
+     "p90": 250866
+    },
+    "rent_per_home_month": {
+     "central": 1003,
+     "p10": 948,
+     "p90": 1098,
+     "median_gross_rent_all_stock": 756
+    },
+    "condo_value_per_home": {
+     "central": 117520,
+     "p10": 109633,
+     "p90": 125452,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0408,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.9061,
+     "at_low_yield": 2.3503,
+     "at_high_yield": 3.6171
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 112405,
+     "at_low_yield": 95573,
+     "at_high_yield": 125486
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 112405,
+     "property_tax_rate": 0.0099,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1064,
+     "share_closed_by_30_year_full_abatement": 0.17,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1083
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.6707,
+     "gap_value_shortfall_per_home": 105672
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1208,
+     "total": 221143
+    },
+    "cost_per_home_range": {
+     "p10": 212639,
+     "p50": 238835,
+     "p90": 270830
+    },
+    "rent_per_home_month": {
+     "central": 971,
+     "p10": 918,
+     "p90": 1062,
+     "median_gross_rent_all_stock": 756
+    },
+    "condo_value_per_home": {
+     "central": 131114,
+     "p10": 122315,
+     "p90": 139963,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0358,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 134182,
+     "at_low_yield": 118171,
+     "at_high_yield": 146493
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 134182,
+     "property_tax_rate": 0.0099,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.0983,
+     "share_closed_by_30_year_full_abatement": 0.157,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0907
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 127665
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0225,
+    "by_buildings_no_second_qualification": 0.3169
+   }
+  },
+  {
+   "geoid": "42069",
+   "county": "Lackawanna",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 118246,
+     "soft": 25423,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 1777,
+     "total": 172523
+    },
+    "cost_per_home_range": {
+     "p10": 167603,
+     "p50": 188752,
+     "p90": 218901
+    },
+    "rent_per_home_month": {
+     "central": 1389,
+     "p10": 1313,
+     "p90": 1520,
+     "median_gross_rent_all_stock": 1007
+    },
+    "condo_value_per_home": {
+     "central": 118314,
+     "p10": 110374,
+     "p90": 126299,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0613,
+    "margin_central": -1.5602,
+    "gap_rent_multiple": {
+     "central": 1.9213,
+     "at_low_yield": 1.5739,
+     "at_high_yield": 2.366
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 64388,
+     "at_low_yield": 41927,
+     "at_high_yield": 82278
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 64388,
+     "property_tax_rate": 0.0149,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.241,
+     "share_closed_by_30_year_full_abatement": 0.3851,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.1849
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.7656,
+     "gap_value_shortfall_per_home": 55064
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 187806,
+     "soft": 40378,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 3554,
+     "total": 258815
+    },
+    "cost_per_home_range": {
+     "p10": 248841,
+     "p50": 275638,
+     "p90": 309263
+    },
+    "rent_per_home_month": {
+     "central": 1344,
+     "p10": 1271,
+     "p90": 1471,
+     "median_gross_rent_all_stock": 1007
+    },
+    "condo_value_per_home": {
+     "central": 187914,
+     "p10": 175302,
+     "p90": 200596,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.038,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 152944,
+     "at_low_yield": 133228,
+     "at_high_yield": 168184
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 152944,
+     "property_tax_rate": 0.0149,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1522,
+     "share_closed_by_30_year_full_abatement": 0.2432,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.0778
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 143918
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0151,
+    "by_buildings_no_second_qualification": 0.2635
+   }
+  },
+  {
+   "geoid": "42071",
+   "county": "Lancaster",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 142874,
+     "soft": 30718,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 3074,
+     "total": 203743
+    },
+    "cost_per_home_range": {
+     "p10": 196606,
+     "p50": 220035,
+     "p90": 251801
+    },
+    "rent_per_home_month": {
+     "central": 1905,
+     "p10": 1801,
+     "p90": 2085,
+     "median_gross_rent_all_stock": 1357
+    },
+    "condo_value_per_home": {
+     "central": 211742,
+     "p10": 197531,
+     "p90": 226032,
+     "condo_margin_central": -0.6122
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0736,
+    "margin_central": -0.7212,
+    "gap_rent_multiple": {
+     "central": 1.3609,
+     "at_low_yield": 1.1098,
+     "at_high_yield": 1.6809
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 52362,
+     "at_low_yield": 19899,
+     "at_high_yield": 78418
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 52362,
+     "property_tax_rate": 0.0132,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.3096,
+     "share_closed_by_30_year_full_abatement": 0.4946,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.2233
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.2506,
+     "gap_value_shortfall_per_home": 39573
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 151840,
+     "soft": 32646,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 6148,
+     "total": 217710
+    },
+    "cost_per_home_range": {
+     "p10": 209825,
+     "p50": 233943,
+     "p90": 266605
+    },
+    "rent_per_home_month": {
+     "central": 1844,
+     "p10": 1744,
+     "p90": 2018,
+     "median_gross_rent_all_stock": 1357
+    },
+    "condo_value_per_home": {
+     "central": 225028,
+     "p10": 209926,
+     "p90": 240215,
+     "condo_margin_central": -0.7795
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0664,
+    "margin_central": -1.1043,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 70712,
+     "at_low_yield": 39618,
+     "at_high_yield": 95583
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 70712,
+     "property_tax_rate": 0.0132,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.2449,
+     "share_closed_by_30_year_full_abatement": 0.3914,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.1654
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 58333
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0158,
+    "by_buildings_no_second_qualification": 0.1427
+   }
+  },
+  {
+   "geoid": "42075",
+   "county": "Lebanon",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 2459,
+     "total": 201626
+    },
+    "cost_per_home_range": {
+     "p10": 194648,
+     "p50": 217918,
+     "p90": 249564
+    },
+    "rent_per_home_month": {
+     "central": 1470,
+     "p10": 1390,
+     "p90": 1609,
+     "median_gross_rent_all_stock": 1110
+    },
+    "condo_value_per_home": {
+     "central": 204302,
+     "p10": 190591,
+     "p90": 218090,
+     "condo_margin_central": -1.6953
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0563,
+    "margin_central": -2.3764,
+    "gap_rent_multiple": {
+     "central": 1.8004,
+     "at_low_yield": 1.4712,
+     "at_high_yield": 2.2197
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 84380,
+     "at_low_yield": 60368,
+     "at_high_yield": 103429
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 84380,
+     "property_tax_rate": 0.0137,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.197,
+     "share_closed_by_30_year_full_abatement": 0.3147,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.1393
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.6546,
+     "gap_value_shortfall_per_home": 74511
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 117104,
+     "soft": 25177,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 4917,
+     "total": 174276
+    },
+    "cost_per_home_range": {
+     "p10": 168787,
+     "p50": 190321,
+     "p90": 220565
+    },
+    "rent_per_home_month": {
+     "central": 1423,
+     "p10": 1346,
+     "p90": 1557,
+     "median_gross_rent_all_stock": 1110
+    },
+    "condo_value_per_home": {
+     "central": 168914,
+     "p10": 157578,
+     "p90": 180314,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0634,
+    "margin_central": -1.334,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": 1.9345
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 61496,
+     "at_low_yield": 37828,
+     "at_high_yield": 80391
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 61496,
+     "property_tax_rate": 0.0137,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.2336,
+     "share_closed_by_30_year_full_abatement": 0.3732,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.1911
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 51943
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.04,
+    "by_buildings_no_second_qualification": 0.3037
+   }
+  },
+  {
+   "geoid": "42079",
+   "county": "Luzerne",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 138820,
+     "soft": 29846,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 1596,
+     "total": 197339
+    },
+    "cost_per_home_range": {
+     "p10": 190785,
+     "p50": 213691,
+     "p90": 245017
+    },
+    "rent_per_home_month": {
+     "central": 1406,
+     "p10": 1330,
+     "p90": 1539,
+     "median_gross_rent_all_stock": 1004
+    },
+    "condo_value_per_home": {
+     "central": 163736,
+     "p10": 152747,
+     "p90": 174786,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0541,
+    "margin_central": -3.3509,
+    "gap_rent_multiple": {
+     "central": 1.9296,
+     "at_low_yield": 1.579,
+     "at_high_yield": 2.3772
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 86715,
+     "at_low_yield": 64275,
+     "at_high_yield": 104478
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 86715,
+     "property_tax_rate": 0.0145,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1993,
+     "share_closed_by_30_year_full_abatement": 0.3184,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.1367
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.7733,
+     "gap_value_shortfall_per_home": 77273
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 149742,
+     "soft": 32195,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 3191,
+     "total": 212204
+    },
+    "cost_per_home_range": {
+     "p10": 204349,
+     "p50": 228657,
+     "p90": 260846
+    },
+    "rent_per_home_month": {
+     "central": 1361,
+     "p10": 1287,
+     "p90": 1490,
+     "median_gross_rent_all_stock": 1004
+    },
+    "condo_value_per_home": {
+     "central": 176617,
+     "p10": 164764,
+     "p90": 188537,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0483,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 104833,
+     "at_low_yield": 83543,
+     "at_high_yield": 121582
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 104833,
+     "property_tax_rate": 0.0145,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1773,
+     "share_closed_by_30_year_full_abatement": 0.2832,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.1131
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 95693
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0084,
+    "by_buildings_no_second_qualification": 0.1055
+   }
+  },
+  {
+   "geoid": "42081",
+   "county": "Lycoming",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1421,
+     "total": 201451
+    },
+    "cost_per_home_range": {
+     "p10": 193842,
+     "p50": 218868,
+     "p90": 251619
+    },
+    "rent_per_home_month": {
+     "central": 1183,
+     "p10": 1119,
+     "p90": 1295,
+     "median_gross_rent_all_stock": 913
+    },
+    "condo_value_per_home": {
+     "central": 146328,
+     "p10": 136508,
+     "p90": 156204,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0453,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.4375,
+     "at_low_yield": 1.9867,
+     "at_high_yield": 3.0137
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 104787,
+     "at_low_yield": 85902,
+     "at_high_yield": 119577
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 104787,
+     "property_tax_rate": 0.0131,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1518,
+     "share_closed_by_30_year_full_abatement": 0.2425,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1194
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.2401,
+     "gap_value_shortfall_per_home": 96841
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 153254,
+     "soft": 32950,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 2842,
+     "total": 216985
+    },
+    "cost_per_home_range": {
+     "p10": 208434,
+     "p50": 234707,
+     "p90": 266521
+    },
+    "rent_per_home_month": {
+     "central": 1145,
+     "p10": 1083,
+     "p90": 1254,
+     "median_gross_rent_all_stock": 913
+    },
+    "condo_value_per_home": {
+     "central": 158329,
+     "p10": 147703,
+     "p90": 169014,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0405,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 122782,
+     "at_low_yield": 104871,
+     "at_high_yield": 136701
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 122782,
+     "property_tax_rate": 0.0131,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1395,
+     "share_closed_by_30_year_full_abatement": 0.2229,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1019
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 115091
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0076,
+    "by_buildings_no_second_qualification": 0.1144
+   }
+  },
+  {
+   "geoid": "42085",
+   "county": "Mercer",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 787,
+     "total": 199955
+    },
+    "cost_per_home_range": {
+     "p10": 193224,
+     "p50": 216343,
+     "p90": 247850
+    },
+    "rent_per_home_month": {
+     "central": 1118,
+     "p10": 1058,
+     "p90": 1224,
+     "median_gross_rent_all_stock": 843
+    },
+    "condo_value_per_home": {
+     "central": 136805,
+     "p10": 127624,
+     "p90": 146038,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0443,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.5475,
+     "at_low_yield": 2.0687,
+     "at_high_yield": 3.1594
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 105637,
+     "at_low_yield": 87291,
+     "at_high_yield": 119981
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 105637,
+     "property_tax_rate": 0.0118,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1347,
+     "share_closed_by_30_year_full_abatement": 0.2151,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.1091
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.3411,
+     "gap_value_shortfall_per_home": 98129
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 1575,
+     "total": 220648
+    },
+    "cost_per_home_range": {
+     "p10": 212549,
+     "p50": 237002,
+     "p90": 269908
+    },
+    "rent_per_home_month": {
+     "central": 1082,
+     "p10": 1024,
+     "p90": 1185,
+     "median_gross_rent_all_stock": 843
+    },
+    "condo_value_per_home": {
+     "central": 152629,
+     "p10": 142386,
+     "p90": 162930,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0387,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 128153,
+     "at_low_yield": 110769,
+     "at_high_yield": 141610
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 128153,
+     "property_tax_rate": 0.0118,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1225,
+     "share_closed_by_30_year_full_abatement": 0.1957,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.0899
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 120886
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0247,
+    "by_buildings_no_second_qualification": 0.3592
+   }
+  },
+  {
+   "geoid": "42087",
+   "county": "Mifflin",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 859,
+     "total": 200888
+    },
+    "cost_per_home_range": {
+     "p10": 193402,
+     "p50": 218340,
+     "p90": 251101
+    },
+    "rent_per_home_month": {
+     "central": 1090,
+     "p10": 1031,
+     "p90": 1193,
+     "median_gross_rent_all_stock": 822
+    },
+    "condo_value_per_home": {
+     "central": 128857,
+     "p10": 120209,
+     "p90": 137554,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0403,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.7455,
+     "at_low_yield": 2.2461,
+     "at_high_yield": 3.3842
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 114074,
+     "at_low_yield": 97659,
+     "at_high_yield": 126817
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 114074,
+     "property_tax_rate": 0.0145,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1535,
+     "share_closed_by_30_year_full_abatement": 0.2452,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1113
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.5231,
+     "gap_value_shortfall_per_home": 106753
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1717,
+     "total": 221653
+    },
+    "cost_per_home_range": {
+     "p10": 213082,
+     "p50": 239326,
+     "p90": 271365
+    },
+    "rent_per_home_month": {
+     "central": 1055,
+     "p10": 998,
+     "p90": 1155,
+     "median_gross_rent_all_stock": 822
+    },
+    "condo_value_per_home": {
+     "central": 143762,
+     "p10": 134114,
+     "p90": 153464,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0349,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 137154,
+     "at_low_yield": 121828,
+     "at_high_yield": 148906
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 137154,
+     "property_tax_rate": 0.0145,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1408,
+     "share_closed_by_30_year_full_abatement": 0.225,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0926
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 130068
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0161,
+    "by_buildings_no_second_qualification": 0.3124
+   }
+  },
+  {
+   "geoid": "42089",
+   "county": "Monroe",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 145852,
+     "soft": 31358,
+     "parking": 15000,
+     "fees": 12274,
+     "land": 739,
+     "total": 205224
+    },
+    "cost_per_home_range": {
+     "p10": 198003,
+     "p50": 221711,
+     "p90": 253472
+    },
+    "rent_per_home_month": {
+     "central": 1848,
+     "p10": 1747,
+     "p90": 2022,
+     "median_gross_rent_all_stock": 1393
+    },
+    "condo_value_per_home": {
+     "central": 181624,
+     "p10": 169435,
+     "p90": 193882,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0673,
+    "margin_central": -1.0619,
+    "gap_rent_multiple": {
+     "central": 1.5174,
+     "at_low_yield": 1.248,
+     "at_high_yield": 1.8611
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 65123,
+     "at_low_yield": 35618,
+     "at_high_yield": 88713
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 65123,
+     "property_tax_rate": 0.0166,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.3156,
+     "share_closed_by_30_year_full_abatement": 0.5042,
+     "fees_per_home": 12274,
+     "share_closed_by_full_fee_waiver": 0.189
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.3945,
+     "gap_value_shortfall_per_home": 52716
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 157208,
+     "soft": 33800,
+     "parking": 15000,
+     "fees": 12274,
+     "land": 1478,
+     "total": 219760
+    },
+    "cost_per_home_range": {
+     "p10": 211667,
+     "p50": 236190,
+     "p90": 268953
+    },
+    "rent_per_home_month": {
+     "central": 1789,
+     "p10": 1692,
+     "p90": 1958,
+     "median_gross_rent_all_stock": 1393
+    },
+    "condo_value_per_home": {
+     "central": 195764,
+     "p10": 182626,
+     "p90": 208976,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0603,
+    "margin_central": -1.6969,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 84251,
+     "at_low_yield": 56246,
+     "at_high_yield": 106537
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 84251,
+     "property_tax_rate": 0.0166,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.2612,
+     "share_closed_by_30_year_full_abatement": 0.4174,
+     "fees_per_home": 12274,
+     "share_closed_by_full_fee_waiver": 0.1461
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 72242
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0252,
+    "by_buildings_no_second_qualification": 0.2469
+   }
+  },
+  {
+   "geoid": "42091",
+   "county": "Montgomery",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 171928,
+     "soft": 36964,
+     "parking": 15000,
+     "fees": 12082,
+     "land": 10661,
+     "total": 246635
+    },
+    "cost_per_home_range": {
+     "p10": 237221,
+     "p50": 259311,
+     "p90": 291179
+    },
+    "rent_per_home_month": {
+     "central": 2429,
+     "p10": 2298,
+     "p90": 2659,
+     "median_gross_rent_all_stock": 1683
+    },
+    "condo_value_per_home": {
+     "central": 307349,
+     "p10": 286722,
+     "p90": 328092,
+     "condo_margin_central": 1.2037
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0774,
+    "margin_central": -0.5751,
+    "gap_rent_multiple": {
+     "central": 1.2971,
+     "at_low_yield": 1.0674,
+     "at_high_yield": 1.5846
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 54993,
+     "at_low_yield": 15564,
+     "at_high_yield": 85884
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 54993,
+     "property_tax_rate": 0.0135,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.3636,
+     "share_closed_by_30_year_full_abatement": 0.5809,
+     "fees_per_home": 12082,
+     "share_closed_by_full_fee_waiver": 0.1338
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.1921,
+     "gap_value_shortfall_per_home": 38680
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 156625,
+     "soft": 33674,
+     "parking": 15000,
+     "fees": 12082,
+     "land": 21321,
+     "total": 238703
+    },
+    "cost_per_home_range": {
+     "p10": 228703,
+     "p50": 248494,
+     "p90": 277264
+    },
+    "rent_per_home_month": {
+     "central": 2352,
+     "p10": 2224,
+     "p90": 2574,
+     "median_gross_rent_all_stock": 1683
+    },
+    "condo_value_per_home": {
+     "central": 279994,
+     "p10": 261203,
+     "p90": 298890,
+     "condo_margin_central": 0.8055
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0774,
+    "margin_central": -0.5792,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": 1.5715
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 53848,
+     "at_low_yield": 17755,
+     "at_high_yield": 81262
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 53848,
+     "property_tax_rate": 0.0135,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.3594,
+     "share_closed_by_30_year_full_abatement": 0.5742,
+     "fees_per_home": 12082,
+     "share_closed_by_full_fee_waiver": 0.0554
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 38058
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.031,
+    "by_buildings_no_second_qualification": 0.211
+   }
+  },
+  {
+   "geoid": "42095",
+   "county": "Northampton",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 145093,
+     "soft": 31195,
+     "parking": 15000,
+     "fees": 12296,
+     "land": 6837,
+     "total": 210421
+    },
+    "cost_per_home_range": {
+     "p10": 202481,
+     "p50": 223794,
+     "p90": 254548
+    },
+    "rent_per_home_month": {
+     "central": 2139,
+     "p10": 2023,
+     "p90": 2341,
+     "median_gross_rent_all_stock": 1395
+    },
+    "condo_value_per_home": {
+     "central": 260094,
+     "p10": 242638,
+     "p90": 277647,
+     "condo_margin_central": 1.1725
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0782,
+    "margin_central": -0.5527,
+    "gap_rent_multiple": {
+     "central": 1.2797,
+     "at_low_yield": 1.0574,
+     "at_high_yield": 1.5578
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 45566,
+     "at_low_yield": 11681,
+     "at_high_yield": 72136
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 45566,
+     "property_tax_rate": 0.0152,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.4238,
+     "share_closed_by_30_year_full_abatement": 0.6772,
+     "fees_per_home": 12296,
+     "share_closed_by_full_fee_waiver": 0.1675
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.176,
+     "gap_value_shortfall_per_home": 31207
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 167394,
+     "soft": 35990,
+     "parking": 15000,
+     "fees": 12296,
+     "land": 13674,
+     "total": 244353
+    },
+    "cost_per_home_range": {
+     "p10": 234545,
+     "p50": 255274,
+     "p90": 285517
+    },
+    "rent_per_home_month": {
+     "central": 2070,
+     "p10": 1958,
+     "p90": 2266,
+     "median_gross_rent_all_stock": 1395
+    },
+    "condo_value_per_home": {
+     "central": 300070,
+     "p10": 279931,
+     "p90": 320321,
+     "condo_margin_central": 1.114
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0644,
+    "margin_central": -1.2687,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 84741,
+     "at_low_yield": 54677,
+     "at_high_yield": 107362
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 84741,
+     "property_tax_rate": 0.0152,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.2647,
+     "share_closed_by_30_year_full_abatement": 0.4229,
+     "fees_per_home": 12296,
+     "share_closed_by_full_fee_waiver": 0.0366
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 70841
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0231,
+    "by_buildings_no_second_qualification": 0.2382
+   }
+  },
+  {
+   "geoid": "42097",
+   "county": "Northumberland",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 1166,
+     "total": 200333
+    },
+    "cost_per_home_range": {
+     "p10": 193548,
+     "p50": 216700,
+     "p90": 248238
+    },
+    "rent_per_home_month": {
+     "central": 734,
+     "p10": 694,
+     "p90": 803,
+     "median_gross_rent_all_stock": 806
+    },
+    "condo_value_per_home": {
+     "central": 147535,
+     "p10": 137634,
+     "p90": 157492,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0293,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 3.1775,
+     "at_low_yield": 2.5582,
+     "at_high_yield": 3.9762
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 123063,
+     "at_low_yield": 108395,
+     "at_high_yield": 134285
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 123063,
+     "property_tax_rate": 0.011,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1084,
+     "share_closed_by_30_year_full_abatement": 0.1732,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.0929
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 3.1775,
+     "gap_value_shortfall_per_home": 123063
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 149783,
+     "soft": 32203,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 2332,
+     "total": 211395
+    },
+    "cost_per_home_range": {
+     "p10": 203679,
+     "p50": 227861,
+     "p90": 260018
+    },
+    "rent_per_home_month": {
+     "central": 710,
+     "p10": 672,
+     "p90": 777,
+     "median_gross_rent_all_stock": 806
+    },
+    "condo_value_per_home": {
+     "central": 156019,
+     "p10": 145548,
+     "p90": 166548,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0269,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 135733,
+     "at_low_yield": 121734,
+     "at_high_yield": 146357
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 135733,
+     "property_tax_rate": 0.011,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1037,
+     "share_closed_by_30_year_full_abatement": 0.1657,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.0842
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 135733
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0171,
+    "by_buildings_no_second_qualification": 0.2405
+   }
+  },
+  {
+   "geoid": "42099",
+   "county": "Perry",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 148413,
+     "soft": 31909,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 776,
+     "total": 209037
+    },
+    "cost_per_home_range": {
+     "p10": 201012,
+     "p50": 226811,
+     "p90": 258951
+    },
+    "rent_per_home_month": {
+     "central": 1159,
+     "p10": 1096,
+     "p90": 1269,
+     "median_gross_rent_all_stock": 874
+    },
+    "condo_value_per_home": {
+     "central": 214721,
+     "p10": 200311,
+     "p90": 229213,
+     "condo_margin_central": -0.9697
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0437,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.2658,
+     "at_low_yield": 1.843,
+     "at_high_yield": 2.8045
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 111783,
+     "at_low_yield": 92945,
+     "at_high_yield": 126495
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 111783,
+     "property_tax_rate": 0.0121,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1363,
+     "share_closed_by_30_year_full_abatement": 0.2178,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1108
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.0823,
+     "gap_value_shortfall_per_home": 103999
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 159770,
+     "soft": 34351,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1552,
+     "total": 223612
+    },
+    "cost_per_home_range": {
+     "p10": 215003,
+     "p50": 241453,
+     "p90": 273441
+    },
+    "rent_per_home_month": {
+     "central": 1122,
+     "p10": 1061,
+     "p90": 1228,
+     "median_gross_rent_all_stock": 874
+    },
+    "condo_value_per_home": {
+     "central": 231153,
+     "p10": 215640,
+     "p90": 246753,
+     "condo_margin_central": -0.757
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0394,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 128605,
+     "at_low_yield": 110678,
+     "at_high_yield": 142499
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 128605,
+     "property_tax_rate": 0.0121,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1267,
+     "share_closed_by_30_year_full_abatement": 0.2025,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0963
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 121070
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0422,
+    "by_buildings_no_second_qualification": 0.4904
+   }
+  },
+  {
+   "geoid": "42101",
+   "county": "Philadelphia",
+   "density_class": "urban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 134140,
+     "soft": 28840,
+     "parking": 15000,
+     "fees": 1932,
+     "land": 20370,
+     "total": 200281
+    },
+    "cost_per_home_range": {
+     "p10": 195025,
+     "p50": 214935,
+     "p90": 246444
+    },
+    "rent_per_home_month": {
+     "central": 1907,
+     "p10": 1804,
+     "p90": 2087,
+     "median_gross_rent_all_stock": 1397
+    },
+    "condo_value_per_home": {
+     "central": 211824,
+     "p10": 197607,
+     "p90": 226119,
+     "condo_margin_central": -0.3042
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0777,
+    "margin_central": -0.5612,
+    "gap_rent_multiple": {
+     "central": 1.3052,
+     "at_low_yield": 1.0561,
+     "at_high_yield": 1.6234
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 44341,
+     "at_low_yield": 10171,
+     "at_high_yield": 71901
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 44341,
+     "property_tax_rate": 0.0082,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.2243,
+     "share_closed_by_30_year_full_abatement": 0.3583,
+     "fees_per_home": 1932,
+     "share_closed_by_full_fee_waiver": 0.041
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.1995,
+     "gap_value_shortfall_per_home": 31535
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 157750,
+     "soft": 33916,
+     "parking": 15000,
+     "fees": 1932,
+     "land": 40739,
+     "total": 249337
+    },
+    "cost_per_home_range": {
+     "p10": 242484,
+     "p50": 264936,
+     "p90": 297282
+    },
+    "rent_per_home_month": {
+     "central": 1846,
+     "p10": 1746,
+     "p90": 2021,
+     "median_gross_rent_all_stock": 1397
+    },
+    "condo_value_per_home": {
+     "central": 249107,
+     "p10": 232389,
+     "p90": 265919,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0604,
+    "margin_central": -1.6194,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 96350,
+     "at_low_yield": 63644,
+     "at_high_yield": 122567
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 96350,
+     "property_tax_rate": 0.0082,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1285,
+     "share_closed_by_30_year_full_abatement": 0.2053,
+     "fees_per_home": 1932,
+     "share_closed_by_full_fee_waiver": 0.0189
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 83954
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0382,
+    "by_buildings_no_second_qualification": 0.5036
+   }
+  },
+  {
+   "geoid": "42103",
+   "county": "Pike",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 861,
+     "total": 200890
+    },
+    "cost_per_home_range": {
+     "p10": 194425,
+     "p50": 218494,
+     "p90": 251103
+    },
+    "rent_per_home_month": {
+     "central": 2139,
+     "p10": 2023,
+     "p90": 2341,
+     "median_gross_rent_all_stock": 1378
+    },
+    "condo_value_per_home": {
+     "central": 179524,
+     "p10": 167475,
+     "p90": 191640,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0844,
+    "margin_central": -0.3539,
+    "gap_rent_multiple": {
+     "central": 1.226,
+     "at_low_yield": 0.9993,
+     "at_high_yield": 1.515
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 31169,
+     "at_low_yield": 0,
+     "at_high_yield": 61027
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 31169,
+     "property_tax_rate": 0.013,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.5047,
+     "share_closed_by_30_year_full_abatement": 0.8063,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.4011
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.1267,
+     "gap_value_shortfall_per_home": 16805
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1722,
+     "total": 221657
+    },
+    "cost_per_home_range": {
+     "p10": 213958,
+     "p50": 239538,
+     "p90": 271370
+    },
+    "rent_per_home_month": {
+     "central": 2071,
+     "p10": 1959,
+     "p90": 2267,
+     "median_gross_rent_all_stock": 1378
+    },
+    "condo_value_per_home": {
+     "central": 200289,
+     "p10": 186847,
+     "p90": 213807,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0737,
+    "margin_central": -0.7129,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 56501,
+     "at_low_yield": 32720,
+     "at_high_yield": 84905
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 56501,
+     "property_tax_rate": 0.013,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.3072,
+     "share_closed_by_30_year_full_abatement": 0.4908,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.2213
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 42597
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0191,
+    "by_buildings_no_second_qualification": 0.1762
+   }
+  },
+  {
+   "geoid": "42105",
+   "county": "Potter",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 383,
+     "total": 200413
+    },
+    "cost_per_home_range": {
+     "p10": 193030,
+     "p50": 217923,
+     "p90": 250663
+    },
+    "rent_per_home_month": {
+     "central": 1073,
+     "p10": 1015,
+     "p90": 1174,
+     "median_gross_rent_all_stock": 809
+    },
+    "condo_value_per_home": {
+     "central": 161184,
+     "p10": 150367,
+     "p90": 172063,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0421,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.4901,
+     "at_low_yield": 2.0249,
+     "at_high_yield": 3.0837
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 110147,
+     "at_low_yield": 92835,
+     "at_high_yield": 123629
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 110147,
+     "property_tax_rate": 0.0121,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.133,
+     "share_closed_by_30_year_full_abatement": 0.2125,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1125
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.2884,
+     "gap_value_shortfall_per_home": 102942
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 767,
+     "total": 220702
+    },
+    "cost_per_home_range": {
+     "p10": 212199,
+     "p50": 238411,
+     "p90": 270366
+    },
+    "rent_per_home_month": {
+     "central": 1039,
+     "p10": 982,
+     "p90": 1137,
+     "median_gross_rent_all_stock": 809
+    },
+    "condo_value_per_home": {
+     "central": 179829,
+     "p10": 167760,
+     "p90": 191965,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0368,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 132210,
+     "at_low_yield": 115849,
+     "at_high_yield": 144815
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 132210,
+     "property_tax_rate": 0.0121,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.122,
+     "share_closed_by_30_year_full_abatement": 0.195,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0937
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 125236
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0202,
+    "by_buildings_no_second_qualification": 0.3296
+   }
+  },
+  {
+   "geoid": "42107",
+   "county": "Schuylkill",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 131798,
+     "soft": 28337,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 1081,
+     "total": 188293
+    },
+    "cost_per_home_range": {
+     "p10": 182439,
+     "p50": 204752,
+     "p90": 235538
+    },
+    "rent_per_home_month": {
+     "central": 1017,
+     "p10": 962,
+     "p90": 1113,
+     "median_gross_rent_all_stock": 876
+    },
+    "condo_value_per_home": {
+     "central": 143514,
+     "p10": 133882,
+     "p90": 153199,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0406,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.6008,
+     "at_low_yield": 2.1251,
+     "at_high_yield": 3.2084
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 106382,
+     "at_low_yield": 90848,
+     "at_high_yield": 118449
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 106382,
+     "property_tax_rate": 0.014,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1492,
+     "share_closed_by_30_year_full_abatement": 0.2384,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.1108
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.3901,
+     "gap_value_shortfall_per_home": 99551
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 2163,
+     "total": 221235
+    },
+    "cost_per_home_range": {
+     "p10": 213191,
+     "p50": 237574,
+     "p90": 270526
+    },
+    "rent_per_home_month": {
+     "central": 985,
+     "p10": 931,
+     "p90": 1078,
+     "median_gross_rent_all_stock": 876
+    },
+    "condo_value_per_home": {
+     "central": 172068,
+     "p10": 160520,
+     "p90": 183680,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0328,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 141086,
+     "at_low_yield": 126810,
+     "at_high_yield": 151969
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 141086,
+     "property_tax_rate": 0.014,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1322,
+     "share_closed_by_30_year_full_abatement": 0.2112,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.0836
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 134474
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0206,
+    "by_buildings_no_second_qualification": 0.2889
+   }
+  },
+  {
+   "geoid": "42109",
+   "county": "Snyder",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1143,
+     "total": 201173
+    },
+    "cost_per_home_range": {
+     "p10": 193625,
+     "p50": 218598,
+     "p90": 251363
+    },
+    "rent_per_home_month": {
+     "central": 1232,
+     "p10": 1165,
+     "p90": 1349,
+     "median_gross_rent_all_stock": 929
+    },
+    "condo_value_per_home": {
+     "central": 160794,
+     "p10": 150002,
+     "p90": 171646,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0494,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.1938,
+     "at_low_yield": 1.7786,
+     "at_high_yield": 2.7239
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 96673,
+     "at_low_yield": 75807,
+     "at_high_yield": 113103
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 96673,
+     "property_tax_rate": 0.0111,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1391,
+     "share_closed_by_30_year_full_abatement": 0.2222,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1267
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.0161,
+     "gap_value_shortfall_per_home": 88399
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 151342,
+     "soft": 32539,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 2287,
+     "total": 214107
+    },
+    "cost_per_home_range": {
+     "p10": 205790,
+     "p50": 231923,
+     "p90": 263772
+    },
+    "rent_per_home_month": {
+     "central": 1193,
+     "p10": 1128,
+     "p90": 1305,
+     "median_gross_rent_all_stock": 929
+    },
+    "condo_value_per_home": {
+     "central": 171811,
+     "p10": 160280,
+     "p90": 183406,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0449,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 111992,
+     "at_low_yield": 92019,
+     "at_high_yield": 127628
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 111992,
+     "property_tax_rate": 0.0111,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1278,
+     "share_closed_by_30_year_full_abatement": 0.2042,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1094
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 103983
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0272,
+    "by_buildings_no_second_qualification": 0.3715
+   }
+  },
+  {
+   "geoid": "42111",
+   "county": "Somerset",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 980,
+     "total": 201010
+    },
+    "cost_per_home_range": {
+     "p10": 193497,
+     "p50": 218446,
+     "p90": 251213
+    },
+    "rent_per_home_month": {
+     "central": 999,
+     "p10": 945,
+     "p90": 1093,
+     "median_gross_rent_all_stock": 753
+    },
+    "condo_value_per_home": {
+     "central": 118330,
+     "p10": 110388,
+     "p90": 126316,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0405,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.9552,
+     "at_low_yield": 2.3896,
+     "at_high_yield": 3.6787
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 113085,
+     "at_low_yield": 96328,
+     "at_high_yield": 126103
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 113085,
+     "property_tax_rate": 0.0098,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1051,
+     "share_closed_by_30_year_full_abatement": 0.1679,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1076
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.7158,
+     "gap_value_shortfall_per_home": 106379
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1961,
+     "total": 221896
+    },
+    "cost_per_home_range": {
+     "p10": 213294,
+     "p50": 239560,
+     "p90": 271621
+    },
+    "rent_per_home_month": {
+     "central": 967,
+     "p10": 914,
+     "p90": 1058,
+     "median_gross_rent_all_stock": 753
+    },
+    "condo_value_per_home": {
+     "central": 132017,
+     "p10": 123157,
+     "p90": 140927,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0356,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 135228,
+     "at_low_yield": 119290,
+     "at_high_yield": 147478
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 135228,
+     "property_tax_rate": 0.0098,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.097,
+     "share_closed_by_30_year_full_abatement": 0.155,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.09
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 128737
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0187,
+    "by_buildings_no_second_qualification": 0.2941
+   }
+  },
+  {
+   "geoid": "42113",
+   "county": "Sullivan",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1133,
+     "total": 201163
+    },
+    "cost_per_home_range": {
+     "p10": 193617,
+     "p50": 218588,
+     "p90": 251354
+    },
+    "rent_per_home_month": {
+     "central": 1028,
+     "p10": 972,
+     "p90": 1125,
+     "median_gross_rent_all_stock": 775
+    },
+    "condo_value_per_home": {
+     "central": 138222,
+     "p10": 128945,
+     "p90": 147550,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0417,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.7817,
+     "at_low_yield": 2.25,
+     "at_high_yield": 3.4614
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 111015,
+     "at_low_yield": 93705,
+     "at_high_yield": 124491
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 111015,
+     "property_tax_rate": 0.0102,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1116,
+     "share_closed_by_30_year_full_abatement": 0.1784,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1097
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.5564,
+     "gap_value_shortfall_per_home": 104112
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 2266,
+     "total": 222201
+    },
+    "cost_per_home_range": {
+     "p10": 213559,
+     "p50": 239859,
+     "p90": 271942
+    },
+    "rent_per_home_month": {
+     "central": 995,
+     "p10": 941,
+     "p90": 1089,
+     "median_gross_rent_all_stock": 775
+    },
+    "condo_value_per_home": {
+     "central": 154210,
+     "p10": 143860,
+     "p90": 164617,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0365,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 133382,
+     "at_low_yield": 116909,
+     "at_high_yield": 146076
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 133382,
+     "property_tax_rate": 0.0102,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1026,
+     "share_closed_by_30_year_full_abatement": 0.164,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0913
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 126701
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0251,
+    "by_buildings_no_second_qualification": 0.3296
+   }
+  },
+  {
+   "geoid": "42117",
+   "county": "Tioga",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12940,
+     "land": 776,
+     "total": 200806
+    },
+    "cost_per_home_range": {
+     "p10": 193338,
+     "p50": 218267,
+     "p90": 251025
+    },
+    "rent_per_home_month": {
+     "central": 1145,
+     "p10": 1083,
+     "p90": 1253,
+     "median_gross_rent_all_stock": 863
+    },
+    "condo_value_per_home": {
+     "central": 146134,
+     "p10": 136326,
+     "p90": 155996,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0455,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.4359,
+     "at_low_yield": 1.9765,
+     "at_high_yield": 3.0228
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 103754,
+     "at_low_yield": 84745,
+     "at_high_yield": 118643
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 103754,
+     "property_tax_rate": 0.0115,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1338,
+     "share_closed_by_30_year_full_abatement": 0.2138,
+     "fees_per_home": 12940,
+     "share_closed_by_full_fee_waiver": 0.1186
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.2386,
+     "gap_value_shortfall_per_home": 96068
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12940,
+     "land": 1552,
+     "total": 221488
+    },
+    "cost_per_home_range": {
+     "p10": 212939,
+     "p50": 239167,
+     "p90": 271192
+    },
+    "rent_per_home_month": {
+     "central": 1108,
+     "p10": 1048,
+     "p90": 1213,
+     "median_gross_rent_all_stock": 863
+    },
+    "condo_value_per_home": {
+     "central": 163037,
+     "p10": 152095,
+     "p90": 174040,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0398,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 126253,
+     "at_low_yield": 108204,
+     "at_high_yield": 140257
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 126253,
+     "property_tax_rate": 0.0115,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1213,
+     "share_closed_by_30_year_full_abatement": 0.1938,
+     "fees_per_home": 12940,
+     "share_closed_by_full_fee_waiver": 0.0974
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 118814
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.021,
+    "by_buildings_no_second_qualification": 0.3098
+   }
+  },
+  {
+   "geoid": "42121",
+   "county": "Venango",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 683,
+     "total": 200713
+    },
+    "cost_per_home_range": {
+     "p10": 194545,
+     "p50": 218108,
+     "p90": 250857
+    },
+    "rent_per_home_month": {
+     "central": 1322,
+     "p10": 1251,
+     "p90": 1447,
+     "median_gross_rent_all_stock": 795
+    },
+    "condo_value_per_home": {
+     "central": 67332,
+     "p10": 62814,
+     "p90": 71877,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0516,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.5195,
+     "at_low_yield": 2.0498,
+     "at_high_yield": 3.1217
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 92596,
+     "at_low_yield": 76155,
+     "at_high_yield": 109662
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 92596,
+     "property_tax_rate": 0.0127,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1657,
+     "share_closed_by_30_year_full_abatement": 0.2648,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1172
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.3154,
+     "gap_value_shortfall_per_home": 85913
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1367,
+     "total": 221302
+    },
+    "cost_per_home_range": {
+     "p10": 215133,
+     "p50": 239281,
+     "p90": 270810
+    },
+    "rent_per_home_month": {
+     "central": 1280,
+     "p10": 1211,
+     "p90": 1401,
+     "median_gross_rent_all_stock": 795
+    },
+    "condo_value_per_home": {
+     "central": 75121,
+     "p10": 70079,
+     "p90": 80191,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.045,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 115690,
+     "at_low_yield": 105679,
+     "at_high_yield": 131637
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 115690,
+     "property_tax_rate": 0.0127,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1463,
+     "share_closed_by_30_year_full_abatement": 0.2337,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0799
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 111488
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0176,
+    "by_buildings_no_second_qualification": 0.2735
+   }
+  },
+  {
+   "geoid": "42123",
+   "county": "Warren",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 505,
+     "total": 200535
+    },
+    "cost_per_home_range": {
+     "p10": 193125,
+     "p50": 218030,
+     "p90": 250775
+    },
+    "rent_per_home_month": {
+     "central": 1001,
+     "p10": 947,
+     "p90": 1096,
+     "median_gross_rent_all_stock": 755
+    },
+    "condo_value_per_home": {
+     "central": 130250,
+     "p10": 121509,
+     "p90": 139041,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.038,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.8812,
+     "at_low_yield": 2.3492,
+     "at_high_yield": 3.5611
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 117972,
+     "at_low_yield": 102592,
+     "at_high_yield": 129852
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 117972,
+     "property_tax_rate": 0.0132,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1355,
+     "share_closed_by_30_year_full_abatement": 0.2166,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1062
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 2.6478,
+     "gap_value_shortfall_per_home": 111248
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 154372,
+     "soft": 33190,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1010,
+     "total": 216511
+    },
+    "cost_per_home_range": {
+     "p10": 208133,
+     "p50": 234111,
+     "p90": 266140
+    },
+    "rent_per_home_month": {
+     "central": 969,
+     "p10": 917,
+     "p90": 1061,
+     "median_gross_rent_all_stock": 755
+    },
+    "condo_value_per_home": {
+     "central": 141960,
+     "p10": 132433,
+     "p90": 151541,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0338,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 135918,
+     "at_low_yield": 121426,
+     "at_high_yield": 146994
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 135918,
+     "property_tax_rate": 0.0132,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.127,
+     "share_closed_by_30_year_full_abatement": 0.2029,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.0922
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 129409
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0192,
+    "by_buildings_no_second_qualification": 0.3296
+   }
+  },
+  {
+   "geoid": "42125",
+   "county": "Washington",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 137233,
+     "soft": 29505,
+     "parking": 15000,
+     "fees": 12140,
+     "land": 1860,
+     "total": 195738
+    },
+    "cost_per_home_range": {
+     "p10": 189283,
+     "p50": 212127,
+     "p90": 243286
+    },
+    "rent_per_home_month": {
+     "central": 1253,
+     "p10": 1185,
+     "p90": 1371,
+     "median_gross_rent_all_stock": 949
+    },
+    "condo_value_per_home": {
+     "central": 191788,
+     "p10": 178917,
+     "p90": 204732,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0519,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 1.9381,
+     "at_low_yield": 1.5715,
+     "at_high_yield": 2.4054
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 89552,
+     "at_low_yield": 68107,
+     "at_high_yield": 106489
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 89552,
+     "property_tax_rate": 0.0109,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1432,
+     "share_closed_by_30_year_full_abatement": 0.2289,
+     "fees_per_home": 12140,
+     "share_closed_by_full_fee_waiver": 0.1281
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.7812,
+     "gap_value_shortfall_per_home": 81138
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 151626,
+     "soft": 32600,
+     "parking": 15000,
+     "fees": 12140,
+     "land": 3719,
+     "total": 215085
+    },
+    "cost_per_home_range": {
+     "p10": 207195,
+     "p50": 231411,
+     "p90": 263898
+    },
+    "rent_per_home_month": {
+     "central": 1213,
+     "p10": 1147,
+     "p90": 1328,
+     "median_gross_rent_all_stock": 949
+    },
+    "condo_value_per_home": {
+     "central": 211903,
+     "p10": 197682,
+     "p90": 226204,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0456,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 110994,
+     "at_low_yield": 90515,
+     "at_high_yield": 127052
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 110994,
+     "property_tax_rate": 0.0109,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.127,
+     "share_closed_by_30_year_full_abatement": 0.2029,
+     "fees_per_home": 12140,
+     "share_closed_by_full_fee_waiver": 0.1033
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 102850
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0327,
+    "by_buildings_no_second_qualification": 0.3051
+   }
+  },
+  {
+   "geoid": "42127",
+   "county": "Wayne",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 141638,
+     "soft": 30452,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1336,
+     "total": 201366
+    },
+    "cost_per_home_range": {
+     "p10": 193776,
+     "p50": 218785,
+     "p90": 251541
+    },
+    "rent_per_home_month": {
+     "central": 1377,
+     "p10": 1302,
+     "p90": 1507,
+     "median_gross_rent_all_stock": 1038
+    },
+    "condo_value_per_home": {
+     "central": 156688,
+     "p10": 146172,
+     "p90": 167263,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0537,
+    "margin_central": -3.4862,
+    "gap_rent_multiple": {
+     "central": 2.0243,
+     "at_low_yield": 1.6477,
+     "at_high_yield": 2.5054
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 88842,
+     "at_low_yield": 66007,
+     "at_high_yield": 106909
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 88842,
+     "property_tax_rate": 0.0126,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1715,
+     "share_closed_by_30_year_full_abatement": 0.2739,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1401
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.8604,
+     "gap_value_shortfall_per_home": 79598
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 2672,
+     "total": 222608
+    },
+    "cost_per_home_range": {
+     "p10": 213997,
+     "p50": 240288,
+     "p90": 272369
+    },
+    "rent_per_home_month": {
+     "central": 1333,
+     "p10": 1260,
+     "p90": 1459,
+     "median_gross_rent_all_stock": 1038
+    },
+    "condo_value_per_home": {
+     "central": 174812,
+     "p10": 163080,
+     "p90": 186610,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0468,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 112706,
+     "at_low_yield": 91033,
+     "at_high_yield": 129721
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 112706,
+     "property_tax_rate": 0.0126,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1494,
+     "share_closed_by_30_year_full_abatement": 0.2387,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1104
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 103758
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0135,
+    "by_buildings_no_second_qualification": 0.2034
+   }
+  },
+  {
+   "geoid": "42131",
+   "county": "Wyoming",
+   "density_class": "rural",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 138598,
+     "soft": 29798,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 955,
+     "total": 197290
+    },
+    "cost_per_home_range": {
+     "p10": 190038,
+     "p50": 214726,
+     "p90": 247632
+    },
+    "rent_per_home_month": {
+     "central": 1251,
+     "p10": 1183,
+     "p90": 1369,
+     "median_gross_rent_all_stock": 943
+    },
+    "condo_value_per_home": {
+     "central": 154650,
+     "p10": 144271,
+     "p90": 165087,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0492,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.1729,
+     "at_low_yield": 1.7712,
+     "at_high_yield": 2.6859
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 95553,
+     "at_low_yield": 75311,
+     "at_high_yield": 111484
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 95553,
+     "property_tax_rate": 0.0131,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1627,
+     "share_closed_by_30_year_full_abatement": 0.26,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1309
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.9969,
+     "gap_value_shortfall_per_home": 87154
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 158021,
+     "soft": 33975,
+     "parking": 15000,
+     "fees": 12939,
+     "land": 1910,
+     "total": 221845
+    },
+    "cost_per_home_range": {
+     "p10": 213250,
+     "p50": 239511,
+     "p90": 271568
+    },
+    "rent_per_home_month": {
+     "central": 1211,
+     "p10": 1145,
+     "p90": 1325,
+     "median_gross_rent_all_stock": 943
+    },
+    "condo_value_per_home": {
+     "central": 176323,
+     "p10": 164490,
+     "p90": 188223,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.042,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 122404,
+     "at_low_yield": 103339,
+     "at_high_yield": 137255
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 122404,
+     "property_tax_rate": 0.0131,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1428,
+     "share_closed_by_30_year_full_abatement": 0.2282,
+     "fees_per_home": 12939,
+     "share_closed_by_full_fee_waiver": 0.1022
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 114275
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0218,
+    "by_buildings_no_second_qualification": 0.2904
+   }
+  },
+  {
+   "geoid": "42133",
+   "county": "York",
+   "density_class": "suburban",
+   "fourplex": {
+    "units": 4,
+    "cost_per_home_central": {
+     "hard": 168615,
+     "soft": 36252,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 2018,
+     "total": 233962
+    },
+    "cost_per_home_range": {
+     "p10": 224837,
+     "p50": 250774,
+     "p90": 283331
+    },
+    "rent_per_home_month": {
+     "central": 1441,
+     "p10": 1363,
+     "p90": 1578,
+     "median_gross_rent_all_stock": 1193
+    },
+    "condo_value_per_home": {
+     "central": 231656,
+     "p10": 216109,
+     "p90": 247290,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0447,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": 2.1335,
+     "at_low_yield": 1.7526,
+     "at_high_yield": 2.619
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 123770,
+     "at_low_yield": 102401,
+     "at_high_yield": 140487
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 123770,
+     "property_tax_rate": 0.0161,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1836,
+     "share_closed_by_30_year_full_abatement": 0.2933,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.0974
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": 1.9607,
+     "gap_value_shortfall_per_home": 114091
+    }
+   },
+   "duplex": {
+    "units": 2,
+    "cost_per_home_central": {
+     "hard": 157775,
+     "soft": 33922,
+     "parking": 15000,
+     "fees": 12077,
+     "land": 4036,
+     "total": 222810
+    },
+    "cost_per_home_range": {
+     "p10": 214777,
+     "p50": 239155,
+     "p90": 272135
+    },
+    "rent_per_home_month": {
+     "central": 1395,
+     "p10": 1320,
+     "p90": 1527,
+     "median_gross_rent_all_stock": 1193
+    },
+    "condo_value_per_home": {
+     "central": 216763,
+     "p10": 202216,
+     "p90": 231393,
+     "condo_margin_central": null
+    },
+    "required_yield": {
+     "central": 0.0904,
+     "low": 0.0729,
+     "high": 0.1129
+    },
+    "noi_yield_on_cost": 0.0455,
+    "margin_central": null,
+    "gap_rent_multiple": {
+     "central": null,
+     "at_low_yield": null,
+     "at_high_yield": null
+    },
+    "gap_value_shortfall_per_home": {
+     "central": 116276,
+     "at_low_yield": 95476,
+     "at_high_yield": 132579
+    },
+    "closing_illustrative": {
+     "subsidy_per_home": 116276,
+     "property_tax_rate": 0.0161,
+     "full_abatement_years_to_close": null,
+     "share_closed_by_10_year_full_abatement": 0.1861,
+     "share_closed_by_30_year_full_abatement": 0.2973,
+     "fees_per_home": 12077,
+     "share_closed_by_full_fee_waiver": 0.1036
+    },
+    "sensitivity_rule1_no_aging": {
+     "gap_rent_multiple": null,
+     "gap_value_shortfall_per_home": 106907
+    }
+   },
+   "sensitivity_rule2_owner_occupant_share": {
+    "as_run_units_times_qualifying": 0.0239,
+    "by_buildings_no_second_qualification": 0.2578
+   }
+  }
+ ]
+}
