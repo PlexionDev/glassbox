@@ -177,3 +177,15 @@ def test_greater_than_clause_and_record_rule():
 def test_added_state_year_fields_are_gated_names():
     for f in ("YR_CONSTR", "structyear", "YEARBLT", "YR_BLT", "year_built"):
         assert P.YEAR_FIELD.match(f)
+
+
+def test_amendment_1_rules_read_county_codes():
+    nc = P._record_rule(P.ms_rule("NC", "37081"))
+    assert nc({"parusedesc": "RESIDENTIAL", "improvval": "150000.0"}) and nc({"parusedesc": "D-Dwelling", "improvval": "1"})
+    assert not nc({"parusedesc": "RESIDENTIAL", "improvval": "0.0"}) and not nc({"parusedesc": "VACANT RESIDENTIAL", "improvval": "5"})
+    mn = P._record_rule(P.ms_rule("MN", "27059"))
+    assert mn({"useclass1": "1A-Residential Homestead", "dwell_type": "", "emv_bldg": "200000"})
+    assert mn({"useclass1": "Non-Comm Seasonal Residential Recreational", "dwell_type": "", "emv_bldg": "1"})
+    assert not mn({"useclass1": "Residential 1-3 Units Previously SRR", "dwell_type": "", "emv_bldg": "1"})
+    assert not mn({"useclass1": "201", "dwell_type": "", "emv_bldg": "1"})
+    assert P.ms_rule("NY", "36081")["where"].startswith("BLDG_STYLE") and "'260'" in P.ms_rule("NY", "36001")["where"]

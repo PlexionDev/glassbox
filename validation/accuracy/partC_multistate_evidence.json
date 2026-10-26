@@ -6,7 +6,7 @@
    "error": "RobotsUnavailable: https://api.geographic.texas.gov/robots.txt: robots unavailable (HTTP 500); try again later"
   },
   "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassachusettsPropertyTaxParcels/FeatureServer/0?f=json": {
-   "at": "2026-10-26T12:45:56+00:00",
+   "at": "2026-10-26T15:01:15+00:00",
    "error": "RobotsUnavailable: https://arcgisserver.digital.mass.gov/robots.txt: robots unavailable (HTTP 502); try again later"
   },
   "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassachusettsPropertyTaxParcels/FeatureServer?f=json": {
@@ -296,11 +296,11 @@
    "status": 200
   },
   "https://geo.oit.ohio.gov/arcgis/rest/services/statewideparcels_2018/MapServer/0?f=json": {
-   "at": "2026-10-26T12:27:41+00:00",
+   "at": "2026-10-26T15:01:47+00:00",
    "error": "RobotsUnavailable: https://geo.oit.ohio.gov/robots.txt: robots unavailable (URLError); try again later"
   },
   "https://geo1.oit.ohio.gov/arcgis/rest/services/Statewide_Parcels_2022/MapServer/0?f=json": {
-   "at": "2026-10-26T12:31:35+00:00",
+   "at": "2026-10-26T15:01:17+00:00",
    "error": "RobotsUnavailable: https://geo1.oit.ohio.gov/robots.txt: robots unavailable (URLError); try again later"
   },
   "https://geo1.oit.ohio.gov/arcgis/rest/services?f=json": {
@@ -439,10 +439,34 @@
    "sha256": "c5a5c5e9e4d0544e0ae4b18f55f9b5b003d3553a2fa28a194baa790a4b253ad5",
    "status": 200
   },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME+%3D+%27Hamilton%27&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22PROP_CLASS%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=PROP_CLASS&orderByFields=PROP_CLASS&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T15:11:37+00:00",
+   "bytes": 6232,
+   "sha256": "0d65e6cf240eaf001757956094ba998e90e5cabdf1e9abc9ee7ff683cc409a97",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME+%3D+%27Queens%27&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22BLDG_STYLE%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=BLDG_STYLE&orderByFields=BLDG_STYLE&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T15:11:17+00:00",
+   "bytes": 8826,
+   "sha256": "957155e0c7532d49b25a9d9d4549eaa616b7db027f8b181b1c95f4dfac2511e4",
+   "status": 200
+  },
   "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME+%3D+%27Queens%27&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22PROP_CLASS%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=PROP_CLASS&orderByFields=PROP_CLASS&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
    "at": "2026-10-26T12:43:03+00:00",
    "bytes": 790,
    "sha256": "82e7b8aef80e85a30cdddb5a63c7dfba8254a9f09f3a5755ea172f8e0493429a",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME+%3D+%27Queens%27&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22ROLL_SECTION%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=ROLL_SECTION&orderByFields=ROLL_SECTION&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T15:11:30+00:00",
+   "bytes": 293,
+   "sha256": "62422f00218d86721cdbe91db85b81c56fc3b179d1b548bf3e6c115e62dacf85",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME+%3D+%27Queens%27&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22USED_AS_CODE%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=USED_AS_CODE&orderByFields=USED_AS_CODE&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T15:11:24+00:00",
+   "bytes": 294,
+   "sha256": "4af83764468341d4ee51b6214280bf7fecffadcbaef8b91eba3943644717e085",
    "status": 200
   },
   "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=LAND_AV+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22COUNTY_NAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=COUNTY_NAME&orderByFields=COUNTY_NAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
@@ -564,7 +588,7 @@
    "status": 500
   },
   "https://maps.ohio.gov/arcgis/rest/services/Statewide_Parcels_2022/MapServer/0?f=json": {
-   "at": "2026-10-26T12:32:05+00:00",
+   "at": "2026-10-26T15:01:15+00:00",
    "status": 500
   },
   "https://maps.ohio.gov/arcgis/rest/services?f=json": {

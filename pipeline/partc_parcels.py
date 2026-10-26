@@ -65,6 +65,8 @@ MS_REGISTERED = ROOT / "validation/registrations/e187_registration.json"  # exis
 MS_MANIFEST = ROOT / "validation/accuracy/partC_multistate_manifest.json"
 MS_BASIS = "Part C multistate acquisition: non-personal fields only, records local (D-306; E-187 draft registration)"
 MS_SURVEY_CACHE = ROOT / "data/partc_multistate_survey"
+MS_AMEND = ROOT / "validation/accuracy/e187_amendment_1.json"  # dated pre-score amendment: the D-042 residential mapping
+MS_AMEND_CHECK = ROOT / "validation/accuracy/e187_amendment_1_sanity.json"  # its count-query check (counties to acquire)
 MAX_STATE_FETCH = 2 << 30  # D-306: report before fetching about 2 GB for one state
 MAX_TOTAL_FETCH = 10 << 30  # D-306: or 10 GB in all
 
@@ -387,8 +389,28 @@ def acquire(geoid: str) -> dict:
 
 
 def ms_plan() -> dict[str, dict]:
-    """State -> its acquisition entry in the E-187 draft registration (fixed and pushed before any record)."""
-    return {a["state"]: a for a in json.loads(MS_DRAFT.read_text())["acquisition_multistate"]}
+    """State -> its acquisition entry in the E-187 draft registration (fixed and pushed before any record), with the
+    counties amendment 1 admits once its count-query sanity check passed (same field lists, gate and stops)."""
+    plan = {a["state"]: a for a in json.loads(MS_DRAFT.read_text())["acquisition_multistate"]}
+    if MS_AMEND.exists() and MS_AMEND_CHECK.exists():
+        passed = {g for g, v in json.loads(MS_AMEND_CHECK.read_text())["counties"].items() if v["status"] == "pass"}
+        for st, extra in json.loads(MS_AMEND.read_text()).get("acquisition_added_counties", {}).items():
+            add = [c for c in extra if c["geoid"] in passed and c["geoid"] not in {x["geoid"] for x in plan[st]["counties"]}]
+            plan[st] = {**plan[st], "counties": [*plan[st]["counties"], *add],
+                        "parcels_survey": plan[st]["parcels_survey"] + sum(c["parcels_survey"] for c in add)}
+    return plan
+
+
+def ms_rule(state: str, geoid: str | None = None) -> dict:
+    """The D-042 residential rule for a county: amendment 1's where it sets one, else the registration's."""
+    rule = ms_plan()[state]["residential"]
+    if MS_AMEND.exists():
+        a = json.loads(MS_AMEND.read_text())["rules"].get(state)
+        if a:
+            rule = dict(a)
+            if "where_nyc" in a and geoid in a.get("nyc_counties", []):
+                rule["where"] = a["where_nyc"]
+    return rule
 
 
 def _terms_unchanged(service: str, meta: dict) -> str | None:
@@ -444,8 +466,11 @@ def acquire_state(state: str, fetched_before: int = 0, prev: dict | None = None)
                  "fields_kept": list(a["fields_kept"]), "fields_gated": list(a["fields_gated"]), "pages": 0}
     fetched = 0
     done = {}
-    if prev and prev.get("status") == "stopped":
-        rec["earlier_stops"] = [*prev.get("earlier_stops", []), {"stop": prev.get("stop"), "finished_at": prev.get("finished_at")}]
+    if prev:
+        if prev.get("status") == "stopped":
+            rec["earlier_stops"] = [*prev.get("earlier_stops", []), {"stop": prev.get("stop"), "finished_at": prev.get("finished_at")}]
+        elif prev.get("earlier_stops"):
+            rec["earlier_stops"] = prev["earlier_stops"]
         for g, c in prev.get("counties", {}).items():
             f = c.get("file") or {}
             if c.get("rows_match_survey") and (ROOT / f.get("path", "-")).exists() and \
@@ -528,23 +553,33 @@ def _record_rule(rule: dict):
     """The residential test for a record: the D-042 clause where the state has one, else the fixed use-text rule."""
     if "where" in rule:
         return clause_fn(rule["where"])
-    inc, exc, f = re.compile(rule["include"]), re.compile(rule["exclude"]), rule["field"]
-    return lambda r: bool(inc.search(r.get(f) or "")) and not exc.search(r.get(f) or "")
+    inc, exc = re.compile(rule["include"]), re.compile(rule["exclude"])
+    fields, imp = rule.get("text_fields") or [rule["field"]], rule.get("improved_field")
+
+    def ok(r: dict) -> bool:
+        t = " | ".join(r.get(f) or "" for f in fields)
+        if not inc.search(t) or exc.search(t):
+            return False
+        if imp:
+            v = r.get(imp) or ""
+            return bool(re.fullmatch(r"-?\d+(\.\d+)?", v)) and float(v) > 0
+        return True
+    return ok
 
 
 def sanity_state(state: str) -> dict:
     """D-042 by county on the records: residential parcels against ACS 1-unit homes x k, within 25%."""
     import polars as pl
-    a, m = ms_plan()[state], json.loads(MS_MANIFEST.read_text())["states"][state]
-    rule = a["residential"]
-    ok = _record_rule(rule)
-    single = rule["definition"] != "single_family_detached"
+    m = json.loads(MS_MANIFEST.read_text())["states"][state]
     acs = pl.read_parquet(ROOT / "data/processed/acs5_housing.parquet")
     acs = {g: (d, t) for g, d, t in zip(acs["geoid"], acs["units_1_detached"], acs["units_1_attached"])}
     out = {}
     for g, c in m["counties"].items():
         if not c.get("file"):
             continue
+        rule = ms_rule(state, g)
+        ok = _record_rule(rule)
+        single = rule["definition"] != "single_family_detached"
         n = total = 0
         with gzip.open(DATA / g / "parcels.csv.gz", "rt", newline="") as f:
             for row in csv.DictReader(f):
@@ -555,6 +590,7 @@ def sanity_state(state: str) -> dict:
         ratio = n / (homes * k)
         out[g] = {"residential_parcels": n, "records": total, "acs_homes": homes, "k": k, "ratio": round(ratio, 4),
                   "status": "pass" if abs(ratio - 1) <= 0.25 else "flagged",
+                  "rule": "E-187 amendment 1" if MS_AMEND.exists() and state in json.loads(MS_AMEND.read_text())["rules"] else "registration",
                   **({"approximate": rule["basis"]} if "include" in rule else {})}
     return out
 
