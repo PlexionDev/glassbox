@@ -50,11 +50,13 @@ export interface RCounty {
   medianValue: number; medianRent: number; ptaxRate: number;
   hardPerUnit: { u1: number; u2: number; u34: number; u5p: number };
   landPerSqft: number; roomLotSqft: number; feePerUnit: number; incomeMedian: number; incomeP80: number;
-  /** fix 3: new-unit rent multipliers on medianRent, by size (2-4 from PUMS new 2-4 buildings; 5+ from B25111). */
+  /** fix 3: new-unit rent multipliers on medianRent, by size: the county's B25111 new-construction premium, for 2 and
+   *  3-4 units times the state PUMS product adjustment (revenue.ts). */
   rentPremium: { u2: number; u34: number; u5p: number };
-  /** fix 3: value multipliers on medianValue: new single-family home (B25107 age zero), whole 2-unit and 3-4 unit
-   *  property built in the last decade (PUMS), new attached single-family unit (PUMS). */
-  valuePremium: { sf: number; u2: number; u34: number; townhouse: number };
+  /** fix 3: value multipliers on medianValue: a new single-family home (B25107 age zero) and a new attached unit (the
+   *  same, times the PUMS ratio of new attached to all new owner units), the per-unit price of townhouses and of the
+   *  units of a 2-4 unit building sold as a condominium. */
+  valuePremium: { sf: number; attached: number };
   /** Residential loan limits by units in this year (FHA where in the register, else the conforming limit, labelled). */
   loanLimit: { u2: number; u3: number; u4: number } | null;
   /** FHA minimum cash investment share in force at the origin (register: 3.5% from 2008-07-30, 3% before). */
@@ -141,9 +143,7 @@ const months = (o: ROption, d: RDraw) => (o === "sf_sale" || o === "townhouse_sa
 export function revenueOf(o: ROption, c: RCounty, d: RDraw): number {
   const u = UNITS[o];
   if (o === "sf_sale") return c.medianValue * c.valuePremium.sf * d.valueDraw;
-  if (o === "townhouse_sale") return u * c.medianValue * c.valuePremium.townhouse * d.valueDraw;
-  if (o === "duplex_sale") return c.medianValue * c.valuePremium.u2 * d.valueDraw;
-  if (o === "triplex_sale" || o === "fourplex_sale") return c.medianValue * c.valuePremium.u34 * d.valueDraw * (u / 3.5);
+  if (SALE(o)) return u * c.medianValue * c.valuePremium.attached * d.valueDraw; // townhouses and condominium units
   if (o === "u5_19_rent") return c.medianRent * c.rentPremium.u5p * d.rentDraw;
   return c.medianRent * (u === 2 ? c.rentPremium.u2 : c.rentPremium.u34) * d.rentDraw;
 }

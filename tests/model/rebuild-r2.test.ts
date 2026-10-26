@@ -14,7 +14,7 @@ import type { Cell } from "../../turbo/src/options.ts";
 
 const c: RCounty = { geoid: "99001", state: "42", dollarYear: 2024, medianValue: 250000, medianRent: 1200, ptaxRate: 0.015,
   hardPerUnit: { u1: 300000, u2: 160000, u34: 150000, u5p: 120000 }, landPerSqft: 4, roomLotSqft: 9000, feePerUnit: 6000, incomeMedian: 80000, incomeP80: 140000,
-  rentPremium: { u2: 1.5, u34: 1.45, u5p: 1.4 }, valuePremium: { sf: 1.8, u2: 1.6, u34: 2.2, townhouse: 1.3 },
+  rentPremium: { u2: 1.5, u34: 1.45, u5p: 1.4 }, valuePremium: { sf: 1.8, attached: 1.75 },
   loanLimit: { u2: 800000, u3: 950000, u4: 1100000 }, fhaDownShare: 0.035, rentGrowth: 0.03, gcShare: 0.15, buildingCodeFrom: 3 };
 const d: RDraw = { treasury: 0.0429, treasury0: 0.0429, k: 0.75, softCostShare: 0.215, opexShare: 0.32, ptaxReference: 0.0105, parkingPerUnit: 1.5,
   parkingCostPerSpace: 10000, approvalMonths: 2.5, months: { sf: 9, u2_4: 12, u5_19: 18, sale: 3 }, premium: { sf_sale: 0.045, u2_4: 0.0475, u5_19: 0.0525 },
@@ -132,7 +132,7 @@ test("fix 4a: the same vacant lot at u = 4 costs at least as much as at u = 1; e
   const s = landSurplus(vacantRoom, hi, d);
   assert.ok(s > 0);
   assert.ok(lotMarketPrice(vacantRoom, hi, d, s) > lotMarketPrice(vacantRoom, hi, d, 0));
-  assert.equal(landSurplus(vacantRoom, { ...c, medianRent: 300 }, d), 0, "no surplus: priced as single-family land");
+  assert.equal(landSurplus(vacantRoom, { ...c, medianRent: 300, valuePremium: { sf: 1.8, attached: 0.5 } }, d), 0, "no surplus: priced as single-family land");
   assert.equal(lotMarketPrice(vacantRoom, c, { ...d, sigmaL: 0 }, s), lotMarketPrice(vacantRoom, c, d, 0));
   assert.equal(lotMarketPrice(vacantRoom, c, d, 0), c.landPerSqft * c.roomLotSqft, "u = 1 is single-family land");
 });

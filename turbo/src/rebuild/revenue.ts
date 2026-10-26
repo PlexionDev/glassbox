@@ -7,8 +7,9 @@
  *         to the all-stock median. Only a falling gradient is extrapolated, so the age-zero figure is never below the
  *         newest band's. Log premiums are shrunk toward the state by precision (empirical Bayes, standard errors from the
  *         published margins of error); a county with no newest-band estimate gets the state premium, never a gap.
- *         2-4 unit products use the PUMS ratio of new 2-4 unit buildings to the all-stock median (pipeline/
- *         builder_econ_inputs.py), shrunk the same way.
+ *         2-4 unit products multiply the county premium by a state product adjustment: the PUMS median rent of new
+ *         2-4 unit buildings over that of all new homes, shrunk toward 1 by records (pipeline/builder_econ_inputs.py;
+ *         new 2-4 unit records are too few for the PUMA ratios R1 names, so the place comes from B25111).
  * Dollars: every revenue and cost carries a dollar-year label; moveDollars() converts with an index (BLS CPI rent of
  *         primary residence for rents, FHFA HPI for values), and assertSameYear() stops the build on a mismatch.
  */

@@ -35,6 +35,7 @@ def planned() -> list[tuple[str, str, str]]:
     """(source id, url, file name) for every file."""
     out = [("builder_econ_acs", f"{ACS}2024/table-based-SF/data/5YRData/acsdt5y2024-{t}.dat", f"acsdt5y2024-{t}.dat") for t in ("b25111", "b25127")]
     out += [("builder_econ_acs", f"{ACS}2021/table-based-SF/data/5YRData/acsdt5y2021-{t}.dat", f"acsdt5y2021-{t}.dat") for t in ("b25111", "b25107", "b25127")]
+    out.append(("builder_econ_acs", f"{ACS}2021/table-based-SF/documentation/ACS20215YR_Table_Shells.txt", "ACS20215YR_Table_Shells.txt"))
     out.append(("builder_econ_acs", f"{ACS}2017/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt", "2017_ACS_5yr_Seq_Table_Number_Lookup.txt"))
     out += [("builder_econ_acs", f"{MN17}{f}", f) for f in ("g20175mn.csv", "20175mn0109000.zip", "20175mn0112000.zip")]
     out += [("builder_econ_pums", f"{PUMS}2017/5-Year/csv_hmn.zip", "2017_csv_hmn.zip"),

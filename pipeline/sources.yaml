@@ -1780,7 +1780,7 @@ sources:
     publisher: U.S. Census Bureau
     builder_econ_only: true
     url: https://www2.census.gov/programs-surveys/acs/summary_file/
-    files: "2024/table-based-SF/data/5YRData/acsdt5y2024-{b25111,b25127}.dat; 2021/table-based-SF/data/5YRData/acsdt5y2021-{b25111,b25107,b25127}.dat; 2017/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt and 2017/data/5_year_seq_by_state/Minnesota/All_Geographies_Not_Tracts_Block_Groups/{g20175mn.csv,20175mn0109000.zip,20175mn0112000.zip}"
+    files: "2024/table-based-SF/data/5YRData/acsdt5y2024-{b25111,b25127}.dat; 2021/table-based-SF/data/5YRData/acsdt5y2021-{b25111,b25107,b25127}.dat and 2021/table-based-SF/documentation/ACS20215YR_Table_Shells.txt; 2017/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt and 2017/data/5_year_seq_by_state/Minnesota/All_Geographies_Not_Tracts_Block_Groups/{g20175mn.csv,20175mn0109000.zip,20175mn0112000.zip}"
     license: Public domain (U.S. Government work, 17 U.S.C. 105)
     license_status: ok
     terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
