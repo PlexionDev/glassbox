@@ -6391,7 +6391,8 @@
    "change": "None. Design note docs/P2-BRIDGE.md; adequacy draft validation/p2_bridge/adequacy_draft.json.",
    "decisions": "D-267, D-268",
    "decision": "not registered",
-   "note": "Not registered: the P7 adequacy check failed (held-out reform episodes 7 of 8; pass_possible false). Never scored. Disclosed future work (Model and Assumptions limit 51)."
+   "note": "Not registered: the P7 adequacy check failed (held-out reform episodes 7 of 8; pass_possible false). Never scored. Disclosed future work (Model and Assumptions limit 51).",
+   "amendment_d303": "Recorded 2026-10-26 after D-303 (Paul approved applying the D-294 back-test rule to the seven remaining held-out candidates): under protocol 2.3 the eligible held-out count is 0 of 8, so E-180 stays unregistered and cannot become testable from the historical record. No decision changes: the note above, written under protocol 2.0, stands."
   },
   {
    "id": "E-181",
