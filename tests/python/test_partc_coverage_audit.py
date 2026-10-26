@@ -78,3 +78,16 @@ def test_present_conditions():
     assert A.present("use", {"field": "LUC", "type": "Integer"}) == "LUC IS NOT NULL"
     assert A.present("lot_size", {"field": "ACRES", "type": "String"}) == "ACRES IS NOT NULL AND ACRES <> '' AND ACRES <> '0'"
     assert A.present("land_value", {"field": "a + b", "type": "numeric"}, carto=True) == "(coalesce(a, 0) + coalesce(b, 0)) > 0"
+
+
+def test_d302_not_allowed_counties():
+    """D-302: Allegheny, Centre, Crawford, Dauphin and Washington are not allowed for Part C; none was usable, so the
+    usable list is still the 11 counties."""
+    by = {r["county"]: r for r in AUDIT["counties"]}
+    five = {"Allegheny", "Centre", "Crawford", "Dauphin", "Washington"}
+    assert {c for c, r in by.items() if r["tier"] == A.NOT_ALLOWED} == five == set(AUDIT["not_allowed_d302"]["counties"])
+    assert AUDIT["totals"][A.NOT_ALLOWED] == 5 and AUDIT["totals"]["P1"] + AUDIT["totals"]["P2"] == 11 == len(AUDIT["usable"])
+    assert all("before the ruling: not usable" in by[c]["reason"] for c in five)
+    cat = {r["id"]: r for r in json.loads((ROOT / "data-catalog/catalog.json").read_text())}
+    for c in five:
+        assert "D-302" in cat[f"PA-parcels-{c.lower()}"]["notes"], c

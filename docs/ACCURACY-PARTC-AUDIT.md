@@ -7,7 +7,7 @@ Field cells: the non-null share among residential parcels (use: among all parcel
 | County | Source (chosen) | Terms class | Lot | Land | Bldg | Use | Year | Vintage | Tier | Sanity |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Adams | PASDA | open | 0.994 | no | no | 0.994 | no | 2026-10 | P2 | pass (1.00) |
-| Allegheny | Allegheny County GIS (county's own open data, outside WPRDC) | disclaimer-only | listed | no | no | no | no | n/a | not usable | not run |
+| Allegheny | Allegheny County GIS (county's own open data, outside WPRDC) | disclaimer-only | listed | no | no | no | no | n/a | not allowed (D-302) | not run |
 | Armstrong | Armstrong County website | unknown | no | no | no | no | no | n/a | not usable | not run |
 | Beaver | Beaver County GIS Data Distribution Procedure | restricted | no | no | no | no | no | n/a | not usable | not run |
 | Bedford | PASDA | disclaimer-only | 1.000 | 1.000 | 0.995 | 1.000 | 0.992 | 2023-07 | P2 | pass (0.90) |
@@ -18,16 +18,16 @@ Field cells: the non-null share among residential parcels (use: among all parcel
 | Butler | PASDA | disclaimer-only | 1.000 | 1.000 | 0.998 | 0.989 | no | 2023-04 | P2 | pass (1.01) |
 | Cambria | PASDA | disclaimer-only | listed | no | no | no | no | 2025-01 | not usable | not run |
 | Cameron | Cameron County ArcGIS Online hosted parcels | unknown | no | no | no | no | no | 2025-09 | not usable | not run |
-| Carbon | Carbon County GIS server | unknown | listed | listed | listed | listed | no | n/a | not usable | not run |
-| Centre | Centre County OpenData MapServer (ParcelsPlus) | needs ruling | listed | no | no | listed | no | n/a | not usable | not run |
+| Carbon | Carbon County GIS server | disclaimer-only | listed | listed | listed | listed | no | n/a | not usable | not run |
+| Centre | Centre County OpenData MapServer (ParcelsPlus) | needs ruling | listed | no | no | listed | no | n/a | not allowed (D-302) | not run |
 | Chester | PASDA | restricted | listed | listed | listed | listed | no | 2026-10 | not usable | not run |
 | Clarion | Clarion County GIS server | unknown | no | no | no | no | no | n/a | not usable | not run |
 | Clearfield | Clearfield County GIS server | unknown | no | no | no | no | no | n/a | not usable | not run |
 | Clinton | Clinton County GIS server (Testing folder) | unknown | listed | listed | listed | no | no | n/a | not usable | not run |
 | Columbia | PASDA | open | no | no | no | no | no | 2024-02 | not usable | not run |
-| Crawford | Crawford County CivQuest_Public MapServer | needs ruling | listed | listed | listed | listed | no | n/a | not usable | not run |
+| Crawford | Crawford County CivQuest_Public MapServer | needs ruling | listed | listed | listed | listed | no | n/a | not allowed (D-302) | not run |
 | Cumberland | Cumberland County Property Assessment MapServer | disclaimer-only | 0.983 | 0.983 | 0.999 | 0.988 | 0.989 | 2026-10 | P1 | pass (1.08) |
-| Dauphin | PASDA | needs ruling | listed | listed | listed | listed | no | 2022-05 | not usable | not run |
+| Dauphin | PASDA | needs ruling | listed | listed | listed | listed | no | 2022-05 | not allowed (D-302) | not run |
 | Delaware | Delaware County Parcels_Public_Access | unknown | listed | no | no | no | no | 2026-03 | not usable | not run |
 | Elk | Elk County IT/GIS page | unknown | no | no | no | no | no | n/a | not usable | not run |
 | Erie | PASDA | disclaimer-only | no | no | no | no | no | 2026-03 | not usable | not run |
@@ -68,10 +68,12 @@ Field cells: the non-null share among residential parcels (use: among all parcel
 | Union | Union County land records (county GIS server) | unknown | listed | listed | listed | listed | no | 2026-03 | not usable | not run |
 | Venango | PASDA | open | 1.000 | no | no | 0.997 | no | 2023-06 | P2 | pass (1.04) |
 | Warren | PASDA | open | no | no | no | no | no | 2020-03 | not usable | not run |
-| Washington | PASDA | needs ruling | listed | no | no | no | no | 2026-08 | not usable | not run |
+| Washington | PASDA | needs ruling | listed | no | no | no | no | 2026-08 | not allowed (D-302) | not run |
 | Wayne | Wayne County Planning/GIS mapping services | restricted | no | no | no | no | no | n/a | not usable | not run |
 | Westmoreland | Westmoreland County GIS fee schedule | restricted | no | no | no | no | no | n/a | not usable | not run |
 | Wyoming | PASDA | restricted | listed | listed | listed | listed | listed | 2024-05 | not usable | not run |
 | York | PASDA York parcels 2022-09 | restricted | no | no | no | no | no | n/a | not usable | not run |
 
-**Totals:** P1 2, P2 9, not usable 56 (of 67).
+**Totals:** P1 2, P2 9, not usable 51, not allowed (D-302) 5 (of 67).
+
+**Usable (11):** Adams, Bedford, Bradford, Bucks, Butler, Cumberland, Forest, Indiana, Montgomery, Philadelphia, Venango.

@@ -2129,8 +2129,8 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
             hashes += ([", " if hashes else ""] + [c.n(k, mh, "str", code=True)])
     doc.add("p", ["Glassbox · runs ", c.n("run", "/run_id", "str", code=True), " (Pennsylvania) and ", c.n("nh", "/run_id", "str", code=True),
                   " (New Hampshire), model code ", c.n("run", mh, "str", code=True), *([" (bill runs: earlier code ", *hashes, ")"] if hashes else []),
-                  " · reproduce: each full brief's command · outcome: ", c.text("run", "/outcome"), " · figures are replaced by the frozen model's at the "
-                  "Model Freeze [updates at freeze]"], "meta")
+                  " · reproduce: each full brief's command · outcome: ", c.text("run", "/outcome"), " · figures as of ", Lit("ref", "model-freeze-3"),
+                  ", the frozen model; a labelled next version may be shown beside them (", Lit("ref", "D-302"), ")"], "meta")
     doc.add("p", ["Relative to current law, " + name(order[0]) + " has the largest central estimate in Pennsylvania and " + name(order[-1])
                   + " the smallest. " + head_tail + " None of the five has yet been confirmed by outcome data as a reform effect."], "headline")
 

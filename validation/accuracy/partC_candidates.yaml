@@ -385,10 +385,10 @@ counties:
     dataset_url: https://gis.carboncounty.com/arcgis/rest/services/Parcels_Universal/MapServer/0
     metadata_url: null
     service_url: https://gis.carboncounty.com/arcgis/rest/services/Parcels_Universal/MapServer/0
-    terms_url: https://carboncounty.com/services/geographical_information_systems_mapping/
-    terms_class: unknown
-    terms_quote: ''
-    terms_basis: The county GIS page redirects to its CMS host, whose robots.txt disallows the project User-Agent; the service carries no licence text; no hub licence found
+    terms_url: https://www.arcgis.com/home/item.html?id=1a19ee2da86b4d1a992950627690475a
+    terms_class: disclaimer-only
+    terms_quote: THE COUNTY AND THE MAPPING COMPANIES ASSUME NO LEGAL RESPONSIBILITY
+    terms_basis: 'Disclaimer-only, confirmed (D-302): licenseInfo of the Carbon County GIS organisation''s ArcGIS Online item for this map service (read 2026-10-26, validation/accuracy/truth_unchecked_terms_evidence.json, pipeline/access_extra.yaml PA-truth-carbon-county); the county GIS page stays refused by robots (not worked around); the service carries no licence text'
     vintage: ''
     fields:
       lot_size:
@@ -411,7 +411,7 @@ counties:
     personal_fields_present:
     - owner (Owner, SecondOwner, FirstName, LastName)
     - mailing (Address1-3, City, Zip_Code)
-    notes: Terms not found, so not usable; no count query run
+    notes: 'Terms disclaimer-only, confirmed (D-302); still not usable: LandUseCode has no published code table, so D-042 defined no residential clause and the plan §3 count queries cannot be run; no count query run'
 - geoid: '42027'
   county: Centre
   candidates:
