@@ -1,0 +1,1263 @@
+{
+ "decision": "D-306",
+ "fetches": {
+  "https://api.geographic.texas.gov/api/v1/collections/?search=land%20parcels": {
+   "at": "2026-10-26T12:17:39+00:00",
+   "error": "RobotsUnavailable: https://api.geographic.texas.gov/robots.txt: robots unavailable (HTTP 500); try again later"
+  },
+  "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassachusettsPropertyTaxParcels/FeatureServer/0?f=json": {
+   "at": "2026-10-26T12:45:56+00:00",
+   "error": "RobotsUnavailable: https://arcgisserver.digital.mass.gov/robots.txt: robots unavailable (HTTP 502); try again later"
+  },
+  "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassachusettsPropertyTaxParcels/FeatureServer?f=json": {
+   "at": "2026-10-26T12:31:35+00:00",
+   "error": "RobotsUnavailable: https://arcgisserver.digital.mass.gov/robots.txt: robots unavailable (HTTP 502); try again later"
+  },
+  "https://data.geographic.texas.gov/": {
+   "at": "2026-10-26T12:17:47+00:00",
+   "refused": "https://data.geographic.texas.gov/robots.txt: robots unreadable (HTTP 403)"
+  },
+  "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0/query?where=%28PROPCLASS+%3D+%271%27+AND+IMPVALUE+%3E+0%29+AND+%28GISACRES+%3E+0+OR+DEEDACRES+%3E+0+OR+ASSDACRES+%3E+0%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22CONAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=CONAME&orderByFields=CONAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:43:31+00:00",
+   "bytes": 3506,
+   "sha256": "40ddf40e52f42d20e094e16aaf5f48bc8e64ddf1fcfde4091b7a00dfb6620431",
+   "status": 200
+  },
+  "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0/query?where=%28PROPCLASS+%3D+%271%27+AND+IMPVALUE+%3E+0%29+AND+%28IMPVALUE+IS+NOT+NULL%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22CONAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=CONAME&orderByFields=CONAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:43:33+00:00",
+   "bytes": 3509,
+   "sha256": "f169de80dc37448755ec2079b0c6af29b4a9cd3500d7047e20a27e23efd6f4bd",
+   "status": 200
+  },
+  "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0/query?where=%28PROPCLASS+%3D+%271%27+AND+IMPVALUE+%3E+0%29+AND+%28LNDVALUE+%3E+0%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22CONAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=CONAME&orderByFields=CONAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:43:32+00:00",
+   "bytes": 3509,
+   "sha256": "2db996803b1ec2d39b4677188e5d862a14eb0112af43584719ecd62a05597c61",
+   "status": 200
+  },
+  "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22CONAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=CONAME&orderByFields=CONAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:33:06+00:00",
+   "bytes": 3569,
+   "sha256": "8b3e9909c29dcd29b0cc906fd35b7b32ffaf17f06aced459ea652c6305bf90bd",
+   "status": 200
+  },
+  "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:33:04+00:00",
+   "bytes": 17,
+   "sha256": "43d8d313147731313d847e4468457b0a2203fdd8ae88397fcd4ceb41cdfc08ca",
+   "status": 200
+  },
+  "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0/query?where=CHAR_LENGTH%28PROPCLASS%29+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22CONAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=CONAME&orderByFields=CONAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:36:30+00:00",
+   "bytes": 3530,
+   "sha256": "282712052289d392176929b55eeffcfe9f1e3aa84116ddbacbefec7257117664",
+   "status": 200
+  },
+  "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0/query?where=CHAR_LENGTH%28PROPCLASS%29+%3E+0+OR+CHAR_LENGTH%28AUXCLASS%29+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22CONAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=CONAME&orderByFields=CONAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:43:29+00:00",
+   "bytes": 3532,
+   "sha256": "f89107f1c7f4c6ef4a8e9548e84c297d9a12649cca17abc6285b95ccfd0ae2de",
+   "status": 200
+  },
+  "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0/query?where=GISACRES+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22CONAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=CONAME&orderByFields=CONAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:36:23+00:00",
+   "bytes": 2563,
+   "sha256": "54a52d5b6774d11f20178ab68f038b93b55e6e285765a04efb3658094da21175",
+   "status": 200
+  },
+  "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0/query?where=GISACRES+%3E+0&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:41:15+00:00",
+   "bytes": 17,
+   "sha256": "f32a69cf5f360d75d90ed8efb2040c8a40b4697a367ce94e8f8928b3bffb5040",
+   "status": 200
+  },
+  "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0/query?where=GISACRES+%3E+0+OR+DEEDACRES+%3E+0+OR+ASSDACRES+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22CONAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=CONAME&orderByFields=CONAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:42:04+00:00",
+   "bytes": 3532,
+   "sha256": "586f798a969f31a8f3221ac4e842ea360df6de1db5851043d57076926d8c7c69",
+   "status": 200
+  },
+  "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0/query?where=GISACRES+%3E+0+OR+DEEDACRES+%3E+0+OR+ASSDACRES+%3E+0&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:41:17+00:00",
+   "bytes": 17,
+   "sha256": "1f99946c03f16502594f561642ccee026a3161c9cc0ea6cac0834a4e96202e7c",
+   "status": 200
+  },
+  "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0/query?where=IMPVALUE+IS+NOT+NULL&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22CONAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=CONAME&orderByFields=CONAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:36:28+00:00",
+   "bytes": 3528,
+   "sha256": "2b6f6f2a372381815b78e14be3f2698dee9fe28be0507a101d306c9cf1b9eb94",
+   "status": 200
+  },
+  "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0/query?where=LNDVALUE+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22CONAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=CONAME&orderByFields=CONAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:36:27+00:00",
+   "bytes": 3530,
+   "sha256": "80cd980ace327a759c5754023c47236d74a7725f088d74fb9b0e0f2a7ea37333",
+   "status": 200
+  },
+  "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0/query?where=PROPCLASS+%3D+%271%27+AND+IMPVALUE+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22CONAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=CONAME&orderByFields=CONAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:36:32+00:00",
+   "bytes": 3509,
+   "sha256": "f169de80dc37448755ec2079b0c6af29b4a9cd3500d7047e20a27e23efd6f4bd",
+   "status": 200
+  },
+  "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0/query?where=SHAPE.AREA+%3E+0&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:41:18+00:00",
+   "bytes": 72,
+   "sha256": "b7328cec6dd4d8a470d2d71623d77830ee4e4992ed2a0a9345a405c2202f7c67",
+   "status": 200
+  },
+  "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0?f=json": {
+   "at": "2026-10-26T12:13:49+00:00",
+   "bytes": 11749,
+   "sha256": "77300c500c36f6b7707f58f553559323dd2b6f77c2d4be7bf8cc3b8caff54231",
+   "status": 200
+  },
+  "https://dservices1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/services/FS_VCGI_OPENDATA_Cadastral_VTPARCELS_poly_standardized_parcels_SP_v1/WFSServer?service=WFS&request=GetCapabilities": {
+   "at": "2026-10-26T12:15:00+00:00",
+   "refused": "https://dservices1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/services/FS_VCGI_OPENDATA_Cadastral_VTPARCELS_poly_standardized_parcels_SP_v1/WFSServer?service=WFS&request=GetCapabilities: disallowed by https://dservices1.arcgis.com/robots.txt for the project User-Agent"
+  },
+  "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/PlanningCadastre/DE_StateParcels/MapServer/0?f=json": {
+   "at": "2026-10-26T12:22:37+00:00",
+   "bytes": 4874,
+   "sha256": "675e5ec54d90512bb884930891d30563dc3417461356f5073e4c4426fe570d4e",
+   "status": 200
+  },
+  "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/PlanningCadastre/DE_StateParcels/MapServer?f=json": {
+   "at": "2026-10-26T12:22:35+00:00",
+   "bytes": 2938,
+   "sha256": "fa2bdb04c37f643ceee3d587172d083ccb2d75d797291e6b914b0effa9d602f6",
+   "status": 200
+  },
+  "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/PlanningCadastre?f=json": {
+   "at": "2026-10-26T12:22:27+00:00",
+   "bytes": 1155,
+   "sha256": "46d1933b05d0fa8954f607e2e6447e529459000ba300445fc8c793f8058ae467",
+   "status": 200
+  },
+  "https://enterprise.firstmap.delaware.gov/arcgis/rest/services?f=json": {
+   "at": "2026-10-26T12:22:01+00:00",
+   "bytes": 200,
+   "sha256": "34733d8c98a696fa18719e42c37ce87bc4ee26aec0b1c218067882ede206e345",
+   "status": 200
+  },
+  "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/0?f=json": {
+   "at": "2026-10-26T12:23:10+00:00",
+   "bytes": 7430,
+   "sha256": "eddb2ec35194294c48f230a0cf47a553eea7a23d0e74d27569ee59edf30baf68",
+   "status": 200
+  },
+  "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22co_code%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=co_code&orderByFields=co_code&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:31:18+00:00",
+   "bytes": 2877,
+   "sha256": "6bd304ed819dcb1c510ceaa5002d70c9585b943585f95cf2ab57030922dee4f6",
+   "status": 200
+  },
+  "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22useclass1%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=useclass1&orderByFields=useclass1&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:31:21+00:00",
+   "bytes": 102604,
+   "sha256": "7a617d66150a003bcb00eac18bd3039d80232cc737e08449a89183ba000c74bc",
+   "status": 200
+  },
+  "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=1%3D1&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:31:14+00:00",
+   "bytes": 17,
+   "sha256": "ed6f708d7b5fe85d2b83c53b0440b2456d9d58288a3598f887f5393849e04880",
+   "status": 200
+  },
+  "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=CHAR_LENGTH%28useclass1%29+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22co_code%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=co_code&orderByFields=co_code&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:40:28+00:00",
+   "bytes": 2164,
+   "sha256": "ba9628be92b1f77657238a3022740509e58f01a28da3061d39f538791d388822",
+   "status": 200
+  },
+  "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=Shape__Area+%3E+0&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:41:32+00:00",
+   "bytes": 17,
+   "sha256": "ed6f708d7b5fe85d2b83c53b0440b2456d9d58288a3598f887f5393849e04880",
+   "status": 200
+  },
+  "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=acres_poly+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22co_code%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=co_code&orderByFields=co_code&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:40:21+00:00",
+   "bytes": 1890,
+   "sha256": "b340de89359a23274f4521ed3c75ee72e52a3f3f384ebc40d9a637ecc2aa80fe",
+   "status": 200
+  },
+  "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=acres_poly+%3E+0&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:41:27+00:00",
+   "bytes": 17,
+   "sha256": "9be1806af563d868629dda0febab49cfd0411adde969a6bb156cbc9df084bcc5",
+   "status": 200
+  },
+  "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=acres_poly+%3E+0+OR+acres_deed+%3E+0&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:41:30+00:00",
+   "bytes": 17,
+   "sha256": "dbef97fe84e9bd8ece7514aff929c9c2cf53d8a30cba18087ecda07868d39260",
+   "status": 200
+  },
+  "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=acres_poly+%3E+0+OR+acres_deed+%3E+0+OR+Shape__Area+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22co_code%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=co_code&orderByFields=co_code&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:42:27+00:00",
+   "bytes": 2877,
+   "sha256": "6bd304ed819dcb1c510ceaa5002d70c9585b943585f95cf2ab57030922dee4f6",
+   "status": 200
+  },
+  "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=emv_bldg+IS+NOT+NULL&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22co_code%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=co_code&orderByFields=co_code&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:40:26+00:00",
+   "bytes": 1669,
+   "sha256": "55884144ba185dca9a59cbf0ac74b0f7147e6063b07185f3ed7abd2533c99e5e",
+   "status": 200
+  },
+  "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=emv_land+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22co_code%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=co_code&orderByFields=co_code&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:40:24+00:00",
+   "bytes": 1669,
+   "sha256": "f4b0bbb7202e2173b5d38e4a5a523df32f39a36eb7187e5286793ed627c805fc",
+   "status": 200
+  },
+  "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=year_built+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22co_code%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=co_code&orderByFields=co_code&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:40:30+00:00",
+   "bytes": 769,
+   "sha256": "14061101f80e66cf7c992016f1ff9cbf8fc293cc2cda6d3d2c93b7743dca577f",
+   "status": 200
+  },
+  "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1?f=json": {
+   "at": "2026-10-26T12:23:44+00:00",
+   "bytes": 22819,
+   "sha256": "00860a8ed84d09a01301c2ba3d25f9a6d22d4307fa6ca202abd622ca04e1c0b0",
+   "status": 200
+  },
+  "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer?f=json": {
+   "at": "2026-10-26T12:23:26+00:00",
+   "bytes": 3667,
+   "sha256": "2824e09df5110c7373c61f3c9fd846be54d2920ea3daad391791554b440cd960",
+   "status": 200
+  },
+  "https://eoc.iowa.gov/arcgis/rest/services/Public/parcels_da/MapServer/0?f=json": {
+   "at": "2026-10-26T12:27:34+00:00",
+   "refused": "https://eoc.iowa.gov/robots.txt: redirected while being read"
+  },
+  "https://feature.geographic.texas.gov/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22objectid%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=fips&f=json": {
+   "at": "2026-10-26T12:29:51+00:00",
+   "bytes": 172,
+   "sha256": "389e5cd2d1d864d2e0ea5a019f942593ab230211fe0ad885dd66c6f6cc2a196b",
+   "status": 200
+  },
+  "https://feature.geographic.texas.gov/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22stat_land_use%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=stat_land_use&orderByFields=stat_land_use&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:29:26+00:00",
+   "bytes": 172,
+   "sha256": "389e5cd2d1d864d2e0ea5a019f942593ab230211fe0ad885dd66c6f6cc2a196b",
+   "status": 200
+  },
+  "https://feature.geographic.texas.gov/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:29:53+00:00",
+   "bytes": 172,
+   "sha256": "389e5cd2d1d864d2e0ea5a019f942593ab230211fe0ad885dd66c6f6cc2a196b",
+   "status": 200
+  },
+  "https://feature.geographic.texas.gov/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=pjson": {
+   "at": "2026-10-26T12:30:08+00:00",
+   "bytes": 201,
+   "sha256": "c2540bccde39fb5fcb65b0cc7528e56c1896bbf08078b26a8679e0158935406f",
+   "status": 200
+  },
+  "https://feature.geographic.texas.gov/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer/0/query?where=fips%3D%2748001%27&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:30:05+00:00",
+   "bytes": 172,
+   "sha256": "389e5cd2d1d864d2e0ea5a019f942593ab230211fe0ad885dd66c6f6cc2a196b",
+   "status": 200
+  },
+  "https://feature.geographic.texas.gov/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer/0/query?where=objectid%3C10&returnIdsOnly=true&f=json": {
+   "at": "2026-10-26T12:30:08+00:00",
+   "bytes": 172,
+   "sha256": "389e5cd2d1d864d2e0ea5a019f942593ab230211fe0ad885dd66c6f6cc2a196b",
+   "status": 200
+  },
+  "https://feature.geographic.texas.gov/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer/0?f=json": {
+   "at": "2026-10-26T12:17:15+00:00",
+   "bytes": 8837,
+   "sha256": "402137f603bfb19e940022520d7d85ba9d02c559cb5ae5b05b21293a1f05b6f5",
+   "status": 200
+  },
+  "https://feature.geographic.texas.gov/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer?f=json": {
+   "at": "2026-10-26T12:17:05+00:00",
+   "bytes": 4177,
+   "sha256": "31a3511fe03bdfc986e3e24c183d0b99e99155d5742ebd5e5dc3cebf61c068a5",
+   "status": 200
+  },
+  "https://feature.geographic.texas.gov/arcgis/rest/services/Parcels?f=json": {
+   "at": "2026-10-26T12:17:00+00:00",
+   "bytes": 124,
+   "sha256": "c9d32ec82050ef3a7acb9ed88f43fe895402573374877f6db7c187b66807ea35",
+   "status": 200
+  },
+  "https://feature.geographic.texas.gov/arcgis/rest/services?f=json": {
+   "at": "2026-10-26T12:16:52+00:00",
+   "bytes": 228,
+   "sha256": "62ae0e7b6c4aea1ea2b99a52cdc6d9581336ccf0e53f8124a15fda7aa2a05078",
+   "status": 200
+  },
+  "https://geo.oit.ohio.gov/arcgis/rest/services/statewideparcels_2018/MapServer/0?f=json": {
+   "at": "2026-10-26T12:27:41+00:00",
+   "error": "RobotsUnavailable: https://geo.oit.ohio.gov/robots.txt: robots unavailable (URLError); try again later"
+  },
+  "https://geo1.oit.ohio.gov/arcgis/rest/services/Statewide_Parcels_2022/MapServer/0?f=json": {
+   "at": "2026-10-26T12:31:35+00:00",
+   "error": "RobotsUnavailable: https://geo1.oit.ohio.gov/robots.txt: robots unavailable (URLError); try again later"
+  },
+  "https://geo1.oit.ohio.gov/arcgis/rest/services?f=json": {
+   "at": "2026-10-26T12:45:58+00:00",
+   "error": "RobotsUnavailable: https://geo1.oit.ohio.gov/robots.txt: robots unavailable (URLError); try again later"
+  },
+  "https://geodata.gis.arkansas.gov/arcgis/rest/services?f=json": {
+   "at": "2026-10-26T12:22:17+00:00",
+   "bytes": 71886,
+   "sha256": "a0e46830dc98442b86c34be92a3ed50137bc386b1a8eaa1e5a1559634e25955a",
+   "status": 200
+  },
+  "https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/25?f=json": {
+   "at": "2026-10-26T12:27:37+00:00",
+   "bytes": 7199,
+   "sha256": "838dca29792a5131e645109414a4ff0c282dbfaae7ac9d538ed2ca3004ad0fb0",
+   "status": 200
+  },
+  "https://geographic.texas.gov/policies.html": {
+   "at": "2026-10-26T12:17:49+00:00",
+   "status": 404
+  },
+  "https://geographic.texas.gov/site-policies.html": {
+   "at": "2026-10-26T12:18:28+00:00",
+   "bytes": 31577,
+   "sha256": "d0ec5663f31b7a4acfacfe8aaaf394ae0e4ba795e364640af24b78e4b19935b9",
+   "status": 200
+  },
+  "https://geographic.texas.gov/stratmap/land-parcels.html": {
+   "at": "2026-10-26T12:17:27+00:00",
+   "bytes": 30059,
+   "sha256": "714bc0056c4c00290b7a6d65e4fd3a9158ccc64b756a752ade8d660c4613fa89",
+   "status": 200
+  },
+  "https://geoportal2.watech.wa.gov/server/rest/services/Hosted/Current_Parcels_with_Ownership/FeatureServer/0?f=json": {
+   "at": "2026-10-26T12:20:27+00:00",
+   "bytes": 62,
+   "sha256": "9391b9fed9af9331e9610e664979f5b6ec08586990e93cac77ab3ffec71c0e61",
+   "status": 200
+  },
+  "https://geoportal2.watech.wa.gov/server/rest/services/Hosted?f=json": {
+   "at": "2026-10-26T12:20:15+00:00",
+   "bytes": 138,
+   "sha256": "ec5f5c19effabd3f57938c6b97192b9ca026de0f0bd6ca649bd30ca2c21a2827",
+   "status": 200
+  },
+  "https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/6?f=json": {
+   "at": "2026-10-26T12:21:57+00:00",
+   "refused": "https://geodata.gis.arkansas.gov/: host geodata.gis.arkansas.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+  },
+  "https://gis.colorado.gov/public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/FeatureServer/0?f=json": {
+   "at": "2026-10-26T12:23:12+00:00",
+   "bytes": 11819,
+   "sha256": "b727bf6bfc6a47f946c5b14523d8836ff21efde14ee51e0c78c47c03d39ebcde",
+   "status": 200
+  },
+  "https://gis.data.mn.gov/api/3/action/package_show?id=plan-parcels-open": {
+   "at": "2026-10-26T12:24:04+00:00",
+   "status": 404
+  },
+  "https://gis.data.mn.gov/dataset/plan-parcels-open": {
+   "at": "2026-10-26T12:24:06+00:00",
+   "bytes": 59263,
+   "sha256": "482a8416eee96f44de42246b3879f26ff6ad579dd8875c8bfa05a68f58712884",
+   "status": 200
+  },
+  "https://gis.in.gov/arcgis/rest/services/DOT/CountyParcels/MapServer/0?f=json": {
+   "at": "2026-10-26T12:28:11+00:00",
+   "error": "RobotsUnavailable: https://gis.in.gov/robots.txt: robots unavailable (URLError); try again later"
+  },
+  "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0?f=json": {
+   "at": "2026-10-26T12:27:34+00:00",
+   "refused": "https://gis.ne.gov/robots.txt: redirected while being read"
+  },
+  "https://gis.ohiodnr.gov/arcgis/rest/services/OIT_Services/odnr_landbase_v2/MapServer/4?f=json": {
+   "at": "2026-10-26T12:20:30+00:00",
+   "refused": "https://gis.ohiodnr.gov/arcgis/rest/services/OIT_Services/odnr_landbase_v2/MapServer/4?f=json: disallowed by https://gis.ohiodnr.gov/robots.txt for the project User-Agent"
+  },
+  "https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_Current/FeatureServer/0?f=json": {
+   "at": "2026-10-26T12:18:47+00:00",
+   "refused": "https://gisdata.in.gov:443/robots.txt: redirected while being read"
+  },
+  "https://gisdata.mn.gov/api/3/action/package_show?id=plan-parcels-open": {
+   "at": "2026-10-26T12:23:57+00:00",
+   "refused": "https://gis.data.mn.gov/: host gis.data.mn.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+  },
+  "https://gisservicemt.gov/arcgis/rest/services/MSDI_Framework/Parcels/MapServer?f=json": {
+   "at": "2026-10-26T12:21:36+00:00",
+   "refused": "https://gisservicemt.gov/robots.txt: robots unreadable (an HTML page)"
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=%28PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27240%27%2C%27241%27%2C%27250%27%29%29+AND+%28CALC_ACRES+%3E+0%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22COUNTY_NAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=COUNTY_NAME&orderByFields=COUNTY_NAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:44:38+00:00",
+   "bytes": 1997,
+   "sha256": "026a416418cd3ee61f91f9127b9c747cdd977b73240ac5d8dc0df2cc7fe7f6eb",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=%28PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27240%27%2C%27241%27%2C%27250%27%29%29+AND+%28LAND_AV+%3E+0%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22COUNTY_NAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=COUNTY_NAME&orderByFields=COUNTY_NAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:44:48+00:00",
+   "bytes": 1997,
+   "sha256": "d0a7a41ae42d3acfb07acdf97f82738398cc0b974e381739cd76f14a96f049a9",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=%28PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27240%27%2C%27241%27%2C%27250%27%29%29+AND+%28TOTAL_AV+%3E+0%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22COUNTY_NAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=COUNTY_NAME&orderByFields=COUNTY_NAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:44:55+00:00",
+   "bytes": 1997,
+   "sha256": "1d93b762a208afb4571d4c8733cda287f36755b7ef0540ceff8dc44dfcca85cd",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=%28PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27240%27%2C%27241%27%2C%27250%27%29%29+AND+%28YR_BLT+%3E+0%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22COUNTY_NAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=COUNTY_NAME&orderByFields=COUNTY_NAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:45:02+00:00",
+   "bytes": 1995,
+   "sha256": "7000ab5fb7b0389d25887640b9c12da137f7aca86db14df08df276ddeabdf0c5",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22COUNTY_NAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=COUNTY_NAME&orderByFields=COUNTY_NAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:33:35+00:00",
+   "bytes": 2266,
+   "sha256": "e95cc46b6ac035f443b6e15cc54e643d658af3c8e41e909d00bb561e594c15af",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=1%3D1&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:33:32+00:00",
+   "bytes": 17,
+   "sha256": "46d6383ff81ae5b82b93f10439497ca63352d6c43d361634332dbc6806fade83",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=CALC_ACRES+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22COUNTY_NAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=COUNTY_NAME&orderByFields=COUNTY_NAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:39:14+00:00",
+   "bytes": 2266,
+   "sha256": "49cda601ee27313933df253e4867e5c77c4ae6040ba6826861b66f7af4d4d352",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=CHAR_LENGTH%28PROP_CLASS%29+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22COUNTY_NAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=COUNTY_NAME&orderByFields=COUNTY_NAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:39:49+00:00",
+   "bytes": 2266,
+   "sha256": "c5a5c5e9e4d0544e0ae4b18f55f9b5b003d3553a2fa28a194baa790a4b253ad5",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME+%3D+%27Queens%27&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22PROP_CLASS%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=PROP_CLASS&orderByFields=PROP_CLASS&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:43:03+00:00",
+   "bytes": 790,
+   "sha256": "82e7b8aef80e85a30cdddb5a63c7dfba8254a9f09f3a5755ea172f8e0493429a",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=LAND_AV+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22COUNTY_NAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=COUNTY_NAME&orderByFields=COUNTY_NAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:39:33+00:00",
+   "bytes": 2266,
+   "sha256": "10deef441b2a485c0df53aee846e523d1c8e118ada1be084086ce01c57c68bbe",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27240%27%2C%27241%27%2C%27250%27%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22COUNTY_NAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=COUNTY_NAME&orderByFields=COUNTY_NAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:40:12+00:00",
+   "bytes": 1997,
+   "sha256": "e563bc61669b968d19d0f76fc8d54a25b9d4ee1db7861b3d59cd2eecead1aee5",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=TOTAL_AV+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22COUNTY_NAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=COUNTY_NAME&orderByFields=COUNTY_NAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:39:41+00:00",
+   "bytes": 2266,
+   "sha256": "b6dcaaf67c93a0688d1407d6e8d0bf199a7e8b7e38c7e998a90949f8bd463672",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=YR_BLT+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22COUNTY_NAME%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=COUNTY_NAME&orderByFields=COUNTY_NAME&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:40:00+00:00",
+   "bytes": 2261,
+   "sha256": "ff08f492648b38cf0c85508b06cebcd34aa7da15383ab69343fffc781acf8a2b",
+   "status": 200
+  },
+  "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1?f=json": {
+   "at": "2026-10-26T12:18:49+00:00",
+   "bytes": 19615,
+   "sha256": "9fe3f4375fd37d14574d2ebe5e86465de0fc8af96e5d7e1a8a0f0159f5cf792d",
+   "status": 200
+  },
+  "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=%28PROP_CLASS+%3D+%272%27+AND+DWELL+%3D+1%29+AND+%28CALC_ACRE+%3E+0%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22PCL_MUN%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=PCL_MUN&orderByFields=PCL_MUN&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:43:34+00:00",
+   "bytes": 24233,
+   "sha256": "a9702fa0ee1aae9d3c28ed6264e84d33f7b48453fa5acfc363079685eb71bb4e",
+   "status": 200
+  },
+  "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=%28PROP_CLASS+%3D+%272%27+AND+DWELL+%3D+1%29+AND+%28IMPRVT_VAL+IS+NOT+NULL%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22PCL_MUN%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=PCL_MUN&orderByFields=PCL_MUN&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:44:00+00:00",
+   "bytes": 24355,
+   "sha256": "2cc7d3ddffb6e05562c7482385b2b07eb61d71bbfd0085c1d9f807a9472a0376",
+   "status": 200
+  },
+  "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=%28PROP_CLASS+%3D+%272%27+AND+DWELL+%3D+1%29+AND+%28LAND_VAL+%3E+0%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22PCL_MUN%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=PCL_MUN&orderByFields=PCL_MUN&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:43:47+00:00",
+   "bytes": 24313,
+   "sha256": "61c61307b7eb2fe887ab82bac7dce90bd6e5b96cbfd85df983ffe1f6d6aa55c0",
+   "status": 200
+  },
+  "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=%28PROP_CLASS+%3D+%272%27+AND+DWELL+%3D+1%29+AND+%28YR_CONSTR+%3E+0%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22PCL_MUN%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=PCL_MUN&orderByFields=PCL_MUN&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:44:14+00:00",
+   "bytes": 24302,
+   "sha256": "fda176b1addedf5c4f24ae61c87aef7524e56d2dad71f9abe25b3aefbb53aa1f",
+   "status": 200
+  },
+  "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22COUNTY%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=COUNTY&orderByFields=COUNTY&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:33:09+00:00",
+   "bytes": 1241,
+   "sha256": "32a1a0a0d090cbb23465f85ecb417bfd284654d21f113b821df0c654282f7bf7",
+   "status": 200
+  },
+  "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22PCL_MUN%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=PCL_MUN&orderByFields=PCL_MUN&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:36:33+00:00",
+   "bytes": 24506,
+   "sha256": "11e2ce56582da6c8e13a50eec4e8a12541d1e45e3184b3c1f44bdaa1ad5d9b0e",
+   "status": 200
+  },
+  "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:33:07+00:00",
+   "bytes": 17,
+   "sha256": "7083c52b28ee6f4d200977aa2f9e151ed73f7c96a014c3827341e252e8806bfb",
+   "status": 200
+  },
+  "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=CALC_ACRE+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22PCL_MUN%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=PCL_MUN&orderByFields=PCL_MUN&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:36:53+00:00",
+   "bytes": 24443,
+   "sha256": "f489562780b4b748ebed9f4802459da114420fe15ca9088d5337da4764473042",
+   "status": 200
+  },
+  "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=CHAR_LENGTH%28PROP_CLASS%29+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22PCL_MUN%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=PCL_MUN&orderByFields=PCL_MUN&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:37:49+00:00",
+   "bytes": 24482,
+   "sha256": "8976214dc6f52b6b99cba3e02af54a365ab5222db54eb7a02f9f78a68b5243cc",
+   "status": 200
+  },
+  "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=IMPRVT_VAL+IS+NOT+NULL&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22PCL_MUN%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=PCL_MUN&orderByFields=PCL_MUN&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:37:33+00:00",
+   "bytes": 24482,
+   "sha256": "8976214dc6f52b6b99cba3e02af54a365ab5222db54eb7a02f9f78a68b5243cc",
+   "status": 200
+  },
+  "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=LAND_VAL+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22PCL_MUN%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=PCL_MUN&orderByFields=PCL_MUN&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:37:07+00:00",
+   "bytes": 24474,
+   "sha256": "1718aa11ac322f96eccfa2c5bdee04b5de5dbef0324771c5c0f600b72bbe7e60",
+   "status": 200
+  },
+  "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=PROP_CLASS+%3D+%272%27+AND+DWELL+%3D+1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22PCL_MUN%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=PCL_MUN&orderByFields=PCL_MUN&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:38:19+00:00",
+   "bytes": 24355,
+   "sha256": "2cc7d3ddffb6e05562c7482385b2b07eb61d71bbfd0085c1d9f807a9472a0376",
+   "status": 200
+  },
+  "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=YR_CONSTR+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22PCL_MUN%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=PCL_MUN&orderByFields=PCL_MUN&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:38:04+00:00",
+   "bytes": 24344,
+   "sha256": "130d7dad3ead7574964b8f9347e780c2b0ac9de682300839eeb00cde7b614788",
+   "status": 200
+  },
+  "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0?f=json": {
+   "at": "2026-10-26T12:15:39+00:00",
+   "bytes": 9122,
+   "sha256": "347ce280efd546abd564780e5f906135ba16f2427b9cda73132b561d34e43d2e",
+   "status": 200
+  },
+  "https://maps.ohio.gov/arcgis/rest/services/Hosted?f=json": {
+   "at": "2026-10-26T12:20:16+00:00",
+   "status": 500
+  },
+  "https://maps.ohio.gov/arcgis/rest/services/Statewide_Parcels_2022/MapServer/0?f=json": {
+   "at": "2026-10-26T12:32:05+00:00",
+   "status": 500
+  },
+  "https://maps.ohio.gov/arcgis/rest/services?f=json": {
+   "at": "2026-10-26T12:45:57+00:00",
+   "status": 500
+  },
+  "https://maps.vcgi.vermont.gov/arcgis/rest/services/EGC_services?f=json": {
+   "at": "2026-10-26T12:12:08+00:00",
+   "bytes": 3140,
+   "sha256": "8daff6177e0503e15a0fed1f34c4e7cca949267d9a82b6197aa93bdcb0d5bd8f",
+   "status": 200
+  },
+  "https://maps.vcgi.vermont.gov/arcgis/rest/services/VCGI_services?f=json": {
+   "at": "2026-10-26T12:12:09+00:00",
+   "bytes": 482,
+   "sha256": "6e100f05b777eee6150691e28af739a52db29bf24be6fcb990f13c32d6aa2398",
+   "status": 200
+  },
+  "https://maps.vcgi.vermont.gov/arcgis/rest/services?f=json": {
+   "at": "2026-10-26T12:11:25+00:00",
+   "bytes": 151,
+   "sha256": "eae710f59de00f5ee0ef8c98b096093f063895120cc4b1ea8377a8c3276f8f06",
+   "status": 200
+  },
+  "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40/query?where=%28USECODE+%3D+%27012%27%29+AND+%28LANDAREA+%3E+0%29&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:45:10+00:00",
+   "bytes": 15,
+   "sha256": "436ef5c584777a5556a3e39836821b648e965e0da74652a82e1400785b97f3bf",
+   "status": 200
+  },
+  "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40/query?where=%28USECODE+%3D+%27012%27%29+AND+%28PHASEBUILD+IS+NOT+NULL%29&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:45:13+00:00",
+   "bytes": 15,
+   "sha256": "d73ff4de807cb7f15332dd6f9e1368d0a9683e818319daad62e28ac7a1c5425a",
+   "status": 200
+  },
+  "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40/query?where=%28USECODE+%3D+%27012%27%29+AND+%28PHASELAND+%3E+0%29&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:45:12+00:00",
+   "bytes": 15,
+   "sha256": "d73ff4de807cb7f15332dd6f9e1368d0a9683e818319daad62e28ac7a1c5425a",
+   "status": 200
+  },
+  "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22USECODE%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=USECODE&orderByFields=USECODE&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:33:46+00:00",
+   "bytes": 3704,
+   "sha256": "d24684aa8668a97f0cf8be1aacfeebeb4d31c01f1a01dd404bc7ee9bb2f31120",
+   "status": 200
+  },
+  "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40/query?where=1%3D1&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:33:44+00:00",
+   "bytes": 16,
+   "sha256": "f2fc90086c43958161ef14d0374dfb86936a4881387fcc7be64b6ec536be6d04",
+   "status": 200
+  },
+  "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40/query?where=CHAR_LENGTH%28USECODE%29+%3E+0&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:36:03+00:00",
+   "bytes": 16,
+   "sha256": "8b2b81c77a951ab7d35bede7a4e36d22bf272ef2240b39906faae1bd1de2ce93",
+   "status": 200
+  },
+  "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40/query?where=LANDAREA+%3E+0&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:35:42+00:00",
+   "bytes": 16,
+   "sha256": "851213adc16bc6b6681a5829d1543403082ccc8f905b4524996855d4962510ee",
+   "status": 200
+  },
+  "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40/query?where=PHASEBUILD+IS+NOT+NULL&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:35:46+00:00",
+   "bytes": 16,
+   "sha256": "b7986270b12a4fdd513c8a8369f38ef3e54089d5dd796c03cd79e3c47015bca3",
+   "status": 200
+  },
+  "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40/query?where=PHASELAND+%3E+0&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:35:44+00:00",
+   "bytes": 16,
+   "sha256": "d106191c32b720ce0b8fcac589d2f6bb69e2439228620d74cf75f6457ab18e16",
+   "status": 200
+  },
+  "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40/query?where=USECODE+%3D+%27012%27&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:35:47+00:00",
+   "bytes": 15,
+   "sha256": "d73ff4de807cb7f15332dd6f9e1368d0a9683e818319daad62e28ac7a1c5425a",
+   "status": 200
+  },
+  "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40/query?where=USECODE+IS+NOT+NULL&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:36:01+00:00",
+   "bytes": 16,
+   "sha256": "8b2b81c77a951ab7d35bede7a4e36d22bf272ef2240b39906faae1bd1de2ce93",
+   "status": 200
+  },
+  "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40/query?where=USECODE+IS+NOT+NULL+AND+USECODE+%3C%3E+%27%27&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:35:47+00:00",
+   "bytes": 11,
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c",
+   "status": 200
+  },
+  "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40?f=json": {
+   "at": "2026-10-26T12:18:51+00:00",
+   "bytes": 63643,
+   "sha256": "88cd7c453787e85c3786d8ec64e0172dbf1e42aa27e0797e15e667589cd66c54",
+   "status": 200
+  },
+  "https://mapserv.utah.gov/arcgis/rest/services?f=json": {
+   "at": "2026-10-26T12:15:12+00:00",
+   "bytes": 152,
+   "sha256": "2d3063f15987d8d34a3db62f4de69350a6c386efdc08d45013b8bff85c49dc64",
+   "status": 200
+  },
+  "https://mapservices.legis.wisconsin.gov/arcgis/rest/services/BAS?f=json": {
+   "at": "2026-10-26T12:11:37+00:00",
+   "bytes": 282,
+   "sha256": "b91e801dbf41967d726be310d7a89ebf298e9a7887730a10ca04b265312ce343",
+   "status": 200
+  },
+  "https://mapservices.legis.wisconsin.gov/arcgis/rest/services/WLIP/Parcels/FeatureServer/0?f=json": {
+   "at": "2026-10-26T12:13:51+00:00",
+   "error": "ConnectionResetError: [Errno 54] Connection reset by peer"
+  },
+  "https://mapservices.legis.wisconsin.gov/arcgis/rest/services?f=json": {
+   "at": "2026-10-26T12:11:22+00:00",
+   "bytes": 107,
+   "sha256": "9ac6bb2a7b377c9304a3397db49db36dbab6fe095a5c797ad483acda2c851255",
+   "status": 200
+  },
+  "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0/query?where=%28RESITYP+%3D+%27SF%27%29+AND+%28ACRES+%3E+0%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22JURSCODE%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=JURSCODE&orderByFields=JURSCODE&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:44:28+00:00",
+   "bytes": 1310,
+   "sha256": "c849e113afc786964375c948df53582c1786609b38be60ea71f5f1917ec6276e",
+   "status": 200
+  },
+  "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0/query?where=%28RESITYP+%3D+%27SF%27%29+AND+%28CHAR_LENGTH%28YEARBLT%29+%3E+0+AND+YEARBLT+%3C%3E+%270000%27%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22JURSCODE%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=JURSCODE&orderByFields=JURSCODE&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:44:36+00:00",
+   "bytes": 1310,
+   "sha256": "0a2478096eaa50a3c97d8b554ccedc56733ec86d8b5ee469c86019f3b6d39999",
+   "status": 200
+  },
+  "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0/query?where=%28RESITYP+%3D+%27SF%27%29+AND+%28NFMIMPVL+IS+NOT+NULL%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22JURSCODE%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=JURSCODE&orderByFields=JURSCODE&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:44:33+00:00",
+   "bytes": 1310,
+   "sha256": "a6969cff0565391e8b999313d90c7ddce4f4034583abe52a1e42e08043348315",
+   "status": 200
+  },
+  "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0/query?where=%28RESITYP+%3D+%27SF%27%29+AND+%28NFMLNDVL+%3E+0%29&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22JURSCODE%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=JURSCODE&orderByFields=JURSCODE&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:44:31+00:00",
+   "bytes": 1310,
+   "sha256": "592299170f0bdf1aaa199c67adc874b6745d8364c303522cae445f630e816459",
+   "status": 200
+  },
+  "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22JURSCODE%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=JURSCODE&orderByFields=JURSCODE&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:33:28+00:00",
+   "bytes": 1316,
+   "sha256": "26b1c59e7a94c553e7dab16966802c6083c025f4b45f77b3eddd17c301bb1ded",
+   "status": 200
+  },
+  "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:33:22+00:00",
+   "bytes": 17,
+   "sha256": "914378d08c963d50b4488b5eea625229c9a5024b44bc80e2a44597095d710fa6",
+   "status": 200
+  },
+  "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0/query?where=ACRES+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22JURSCODE%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=JURSCODE&orderByFields=JURSCODE&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:39:04+00:00",
+   "bytes": 1313,
+   "sha256": "49581cb0782aa7f733fc9960364ace5734c8cbf1124461378c2703fef8b4cce1",
+   "status": 200
+  },
+  "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0/query?where=CHAR_LENGTH%28LU%29+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22JURSCODE%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=JURSCODE&orderByFields=JURSCODE&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:39:09+00:00",
+   "bytes": 1316,
+   "sha256": "26b1c59e7a94c553e7dab16966802c6083c025f4b45f77b3eddd17c301bb1ded",
+   "status": 200
+  },
+  "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0/query?where=CHAR_LENGTH%28YEARBLT%29+%3E+0+AND+YEARBLT+%3C%3E+%270000%27&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22JURSCODE%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=JURSCODE&orderByFields=JURSCODE&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:39:11+00:00",
+   "bytes": 1312,
+   "sha256": "53f03a7d9adf1eed114b3010fde6ce988eccffb1c09db30afbe545e7cefb09d3",
+   "status": 200
+  },
+  "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0/query?where=NFMIMPVL+IS+NOT+NULL&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22JURSCODE%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=JURSCODE&orderByFields=JURSCODE&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:39:07+00:00",
+   "bytes": 1314,
+   "sha256": "1342c5e5ec86620f0103a6307f3d6d497fdb0f0ee28f59c8aa615da8db4267d5",
+   "status": 200
+  },
+  "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0/query?where=NFMLNDVL+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22JURSCODE%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=JURSCODE&orderByFields=JURSCODE&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:39:06+00:00",
+   "bytes": 1315,
+   "sha256": "5d0967f495746e0b10d7edbd0a9d9c02b67a934d733aae1a265581b34e36b849",
+   "status": 200
+  },
+  "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0/query?where=RESITYP+%3D+%27SF%27&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22JURSCODE%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=JURSCODE&orderByFields=JURSCODE&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:39:13+00:00",
+   "bytes": 1310,
+   "sha256": "aab578283a04aab8e01e8f9f162803f271325694134597aaeaad14dd8966faf3",
+   "status": 200
+  },
+  "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0?f=json": {
+   "at": "2026-10-26T12:18:44+00:00",
+   "bytes": 16127,
+   "sha256": "103d993a559aacb573624f3a8d667cb16375c8b4e5e52de92b898c448b88e90f",
+   "status": 200
+  },
+  "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer?f=json": {
+   "at": "2026-10-26T12:19:05+00:00",
+   "bytes": 9051,
+   "sha256": "7a2d4d8c0c882403fad4a6b0530e6277ad7a86375cd2bfe36ba101e3eb3f4ed6",
+   "status": 200
+  },
+  "https://mn.gov/mngeo/gis-data-and-maps/disclaimer.jsp": {
+   "at": "2026-10-26T12:25:46+00:00",
+   "bytes": 42338,
+   "sha256": "bb4242ef5cde37e75683cc595e14cf1fc5248110a60da5b20becea21c189a03e",
+   "status": 200
+  },
+  "https://risegis.ri.gov/hosting/rest/services/RIDEM/Tax_Parcels/MapServer/0?f=json": {
+   "at": "2026-10-26T12:27:39+00:00",
+   "bytes": 4393,
+   "sha256": "3c77d93307ac6f7758f1a3dc2efa9f87d11cecaee7de427f911cb3a452054ac8",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22cntyfips%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=cntyfips&orderByFields=cntyfips&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:38:35+00:00",
+   "bytes": 4635,
+   "sha256": "1a2ba0aaaf37bbc013728802eeb11ff93565529f6332dc3e915f3461683a1825",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:38:33+00:00",
+   "bytes": 17,
+   "sha256": "0b8271cebd3e37549cdab4280262c84846281b5379179939206201144e54e648",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/0/query?where=CHAR_LENGTH%28parusedesc%29+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22cntyfips%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=cntyfips&orderByFields=cntyfips&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:38:54+00:00",
+   "bytes": 2788,
+   "sha256": "0cf69cd0a58e2ae4b7645cf09a734f3c1c2f6a32fb68e5a1554cbf20dff76ece",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/0/query?where=CHAR_LENGTH%28parusedesc%29+%3E+0&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:36:08+00:00",
+   "bytes": 17,
+   "sha256": "77ce7caf619adeeee08cd9b698d983ec2ffee20c604815721d1e28aaaa87ff50",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/0/query?where=gisacres+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22cntyfips%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=cntyfips&orderByFields=cntyfips&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:38:38+00:00",
+   "bytes": 4236,
+   "sha256": "7450131b514c74c5dd795f5fd624e877a49b04d89c4fc620d1eb91e8a948e225",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/0/query?where=improvval+IS+NOT+NULL&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22cntyfips%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=cntyfips&orderByFields=cntyfips&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:38:50+00:00",
+   "bytes": 4635,
+   "sha256": "1a2ba0aaaf37bbc013728802eeb11ff93565529f6332dc3e915f3461683a1825",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/0/query?where=landval+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22cntyfips%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=cntyfips&orderByFields=cntyfips&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:38:44+00:00",
+   "bytes": 4281,
+   "sha256": "8aa310c31d6a420fe0be331ba91998417904e964f3e67a119b7929ae565e27a6",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/0/query?where=parusedesc+IS+NOT+NULL&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:36:05+00:00",
+   "bytes": 17,
+   "sha256": "0b8271cebd3e37549cdab4280262c84846281b5379179939206201144e54e648",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/0/query?where=parusedesc+IS+NOT+NULL+AND+parusedesc+%3C%3E+%27%27&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:36:10+00:00",
+   "bytes": 17,
+   "sha256": "77ce7caf619adeeee08cd9b698d983ec2ffee20c604815721d1e28aaaa87ff50",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/0/query?where=structyear+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22cntyfips%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=cntyfips&orderByFields=cntyfips&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:38:59+00:00",
+   "bytes": 2382,
+   "sha256": "7d6b6ac9609d7199ea612f0029965bf87d973261991ac9e5fb0ac978ccb34118",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/0?f=json": {
+   "at": "2026-10-26T12:32:40+00:00",
+   "bytes": 12051,
+   "sha256": "e4f165b1c925221dba1510dfe0eb7558379417ca27dc9f9a9a27bcd9e12ec12e",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22cntyfips%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=cntyfips&orderByFields=cntyfips&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:30:23+00:00",
+   "bytes": 4635,
+   "sha256": "fd69702de0e35369e2b8687d3729afb66849e4cc2bfa5d5de270067d91c7e19b",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22parusedesc%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=parusedesc&orderByFields=parusedesc&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:30:50+00:00",
+   "bytes": 258491,
+   "sha256": "0e95e57ca7cd59ad95141c93230100849cd1d68e25d2258530043cb7799939e3",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:30:19+00:00",
+   "bytes": 17,
+   "sha256": "3d647d5e925326b5b74317372299acf866076ab9ea8f4cf4ea9b395a96de5677",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1/query?where=CHAR_LENGTH%28parusedesc%29+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22cntyfips%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=cntyfips&orderByFields=cntyfips&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:42:20+00:00",
+   "bytes": 2788,
+   "sha256": "480baf28039bac68a8d5fd905afe9e10dd583ec8e59a9b0bb198d1466f1785e2",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1/query?where=gisacres+%3E+0&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:41:19+00:00",
+   "bytes": 17,
+   "sha256": "1f0004802894fa4d95e26b58a89d8a54ff3a9f85f4325df77ef96aed0ee7d426",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1/query?where=gisacres+%3E+0+OR+st_area%28shape%29+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22cntyfips%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=cntyfips&orderByFields=cntyfips&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:42:06+00:00",
+   "bytes": 4635,
+   "sha256": "fd69702de0e35369e2b8687d3729afb66849e4cc2bfa5d5de270067d91c7e19b",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1/query?where=improvval+IS+NOT+NULL&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22cntyfips%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=cntyfips&orderByFields=cntyfips&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:42:17+00:00",
+   "bytes": 4635,
+   "sha256": "fd69702de0e35369e2b8687d3729afb66849e4cc2bfa5d5de270067d91c7e19b",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1/query?where=landval+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22cntyfips%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=cntyfips&orderByFields=cntyfips&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:42:12+00:00",
+   "bytes": 4281,
+   "sha256": "fcd155141e216ba5afa0a93e284cd113de5c58f30ebf0a660680ac6806f7e1c7",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1/query?where=st_area%28shape%29+%3E+0&returnCountOnly=true&f=json": {
+   "at": "2026-10-26T12:41:22+00:00",
+   "bytes": 17,
+   "sha256": "3d647d5e925326b5b74317372299acf866076ab9ea8f4cf4ea9b395a96de5677",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1/query?where=structyear+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22cntyfips%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=cntyfips&orderByFields=cntyfips&resultOffset=0&resultRecordCount=1000&returnGeometry=false&f=json": {
+   "at": "2026-10-26T12:42:23+00:00",
+   "bytes": 2382,
+   "sha256": "086328a8542b088244933def50841d20e7e441455f8c3a08234851228a9dc67d",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1?f=json": {
+   "at": "2026-10-26T12:12:17+00:00",
+   "bytes": 12387,
+   "sha256": "56ccc00d331c835c3ce13f700c9b29e4d6aaf7af715dc2c8172b9c67d2a77e63",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer?f=json": {
+   "at": "2026-10-26T12:12:10+00:00",
+   "bytes": 6131,
+   "sha256": "55f4229081479d9ef0e1360e83c61d5955d5a8c4eec75bceb57fc17465b04f93",
+   "status": 200
+  },
+  "https://services.nconemap.gov/secure/rest/services?f=json": {
+   "at": "2026-10-26T12:11:29+00:00",
+   "bytes": 2602,
+   "sha256": "ba563bab65b281566706430fb56f320345254f708107246292bd6c5e8003b4b4",
+   "status": 200
+  },
+  "https://services.wvgis.wvu.edu/arcgis/rest/services/Planning_Cadastre/WV_Parcels/MapServer/0?f=json": {
+   "at": "2026-10-26T12:22:19+00:00",
+   "bytes": 7496,
+   "sha256": "7945a40affe19bdd777e1b52188417eca807103e1b1b21b915275a019b790d85",
+   "status": 200
+  },
+  "https://services.wvgis.wvu.edu/arcgis/rest/services/Planning_Cadastre/WV_Parcels/MapServer?f=json": {
+   "at": "2026-10-26T12:21:59+00:00",
+   "bytes": 3382,
+   "sha256": "c1913d719d7a26ed1e09676eccbb3ddd2102572296caa56d8d5bdc229f406b31",
+   "status": 200
+  },
+  "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_OPENDATA_Cadastral_VTPARCELS_poly_standardized_parcels_SP_v1/FeatureServer/0?f=json": {
+   "at": "2026-10-26T12:15:00+00:00",
+   "refused": "https://services1.arcgis.com/robots.txt: robots unreadable (HTTP 403)"
+  },
+  "https://taurus.at.geoplan.ufl.edu/arcgis/rest/services/fgdl/FDOR/MapServer/0?f=json": {
+   "at": "2026-10-26T12:27:35+00:00",
+   "bytes": 65,
+   "sha256": "b316b63c6219b7b3d4efceac6d9a135a42ad0b33b24dfee878b68789f7b42717",
+   "status": 200
+  },
+  "https://taurus.at.geoplan.ufl.edu/arcgis/rest/services/fgdl?f=json": {
+   "at": "2026-10-26T12:28:43+00:00",
+   "bytes": 297,
+   "sha256": "fd14c8d3609cffa735e4be6d68f3771c27f4c62a934d42a55d9192672ae8706c",
+   "status": 200
+  },
+  "https://tdeconline.tn.gov/arcgis/rest/services/Parcels_OG/MapServer?f=json": {
+   "at": "2026-10-26T12:27:37+00:00",
+   "refused": "https://tdeconline.tn.gov/robots.txt: robots unreadable (HTTP 403)"
+  },
+  "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Parcels/FeatureServer/0?f=json": {
+   "at": "2026-10-26T12:23:14+00:00",
+   "refused": "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Parcels/FeatureServer/0?f=json: disallowed by https://vginmaps.vdem.virginia.gov/robots.txt for the project User-Agent"
+  },
+  "https://www.arcgis.com/sharing/rest/content/items/1de3d7d828ce4813b838ddf055b40317?f=json": {
+   "at": "2026-10-26T12:13:12+00:00",
+   "bytes": 4956,
+   "sha256": "7cf64d586be3fa601f34a91597025f11b100ddefcfc9d793095138c4ea7d7025",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/content/items/2386813b23ea4e51a009f7d1d6b76e02?f=json": {
+   "at": "2026-10-26T12:14:01+00:00",
+   "bytes": 6324,
+   "sha256": "1e0a334318a49616a53479e8ca03df21f78c0105f8bb443868dd38f4bca95525",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/content/items/55234e04218f47c9868900e439fcbd5a?f=json": {
+   "at": "2026-10-26T12:23:28+00:00",
+   "bytes": 7610,
+   "sha256": "da11983c0ef9c4984ef03892a892cfd0b213b14abf0d60e545d8f1dc8a8b0829",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/content/items/69148d3959194a05a23964cc60f6517b/info/metadata/metadata.xml": {
+   "at": "2026-10-26T12:25:19+00:00",
+   "bytes": 35633,
+   "sha256": "c068e447c1c1514653bc4c356802239c0f4ffe1b64be71c44c6f77e990b10bb7",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/content/items/69148d3959194a05a23964cc60f6517b?f=json": {
+   "at": "2026-10-26T12:23:30+00:00",
+   "bytes": 8771,
+   "sha256": "50e4291ee569013595cfaed09b944c1d1f3bb9e27ea46a2e4f82f6ef6a1e39da",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/content/items/852937c223e94fcf8e167a23b500935d?f=json": {
+   "at": "2026-10-26T12:15:45+00:00",
+   "bytes": 8079,
+   "sha256": "d26dfcf5dfad20b176409ab498ea98d6727a758031f54b2bb8dc4ff3f3be2d6f",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/content/items/8ed18dab60e240d2866588d88cfbb542?f=json": {
+   "at": "2026-10-26T12:14:03+00:00",
+   "bytes": 3985,
+   "sha256": "c828b5daa82b8ccf3587b933bc14ea8885eed495c7f888f64922968f69518229",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/content/items/a9e6ea74741c4b39b5f66bb540a892cb?f=json": {
+   "at": "2026-10-26T12:17:17+00:00",
+   "bytes": 6427,
+   "sha256": "f80422247db62ebbbefa73749faf60a53c53efec4fcec35b42d0941dc39f0a52",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/content/items/b5f19318e90841d4bcf15e97b55851b7?f=json": {
+   "at": "2026-10-26T12:14:24+00:00",
+   "bytes": 3037,
+   "sha256": "3136aedc6f21fce690331c839a5394f81a319ac09d2052c4f00c13558d065c26",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/content/items/e60514c3b78542ef9902e3d7f7a671c1/data?f=json": {
+   "at": "2026-10-26T12:13:21+00:00",
+   "bytes": 2632,
+   "sha256": "76adcb93414bd60c14bf77cabcd6ff095d66130162cce1c5db636d74ab1ca020",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Colorado+statewide+parcels&f=json&num=25": {
+   "at": "2026-10-26T12:23:00+00:00",
+   "bytes": 157688,
+   "sha256": "eee2b59090d2d077f36ca556c3ac9cfe360f571bc11b290d6c9cddbb016c7ee6",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Connecticut+CAMA+Parcel+Layer&f=json&num=25": {
+   "at": "2026-10-26T12:19:30+00:00",
+   "bytes": 211084,
+   "sha256": "d02a50d140bae9e73f9b9253f5cf15859adbaeab7405a674a3aca83894c80a73",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Florida+statewide+cadastral+parcels&f=json&num=25": {
+   "at": "2026-10-26T12:22:49+00:00",
+   "bytes": 475238,
+   "sha256": "232d674c71a11ba1d3248df62434ba47df3dc6577532c6765ac6ecafe33773ac",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Iowa+statewide+parcels&f=json&num=25": {
+   "at": "2026-10-26T12:22:54+00:00",
+   "bytes": 73000,
+   "sha256": "a7b02d78bddf2f27ce50e15b4b3944ce2d22048ae63799e9ee311f7f2b6406b7",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Kentucky+parcels+statewide&f=json&num=25": {
+   "at": "2026-10-26T12:22:58+00:00",
+   "bytes": 17553,
+   "sha256": "8ac2a7d9e486e6802fe8d63c363acf26749bd3a3eace29c6a0cd779405791ae2",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=MOD-IV+parcels+composite+New+Jersey&f=json&num=25": {
+   "at": "2026-10-26T12:15:27+00:00",
+   "bytes": 197213,
+   "sha256": "a6421e9cb31944918dde96d11d8b345cb561586f1b2fd60d58ab9e4d02eed2e9",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=MassGIS+Level+3+parcels+owner%3AMassGIS&f=json&num=25": {
+   "at": "2026-10-26T12:14:14+00:00",
+   "bytes": 70542,
+   "sha256": "a66ab475de3c305b170317b2d5e2ade0d1c78db00d1ddd8a56bddfcd19c093da",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Minnesota+statewide+parcels&f=json&num=25": {
+   "at": "2026-10-26T12:22:52+00:00",
+   "bytes": 141295,
+   "sha256": "d5502167378237ac9cb43a1c6e6b1711091c33833a2cae5263b1bcddbef97d9c",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Montana+Cadastral+parcels+owner%3AMontanaStateLibrary+OR+owner%3AMSL_Admin&f=json&num=25": {
+   "at": "2026-10-26T12:21:25+00:00",
+   "bytes": 133977,
+   "sha256": "59a692444db3a33ad04fde8d63b41af6980772e7ef1bb8c0a1ffc7fc5b689aa7",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Montana+cadastral+parcels+MSDI&f=json&num=25": {
+   "at": "2026-10-26T12:21:27+00:00",
+   "bytes": 122383,
+   "sha256": "b97ff51b8556d5da2f291922d9c1af15a2d7e285f23cedf7c86c95cb4ae7d395",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=NC1Map+Parcels+owner%3ANCOneMap+OR+owner%3Anconemap_admin+OR+orgid%3ALXSf3FQLx4jHb2xS&f=json&num=25": {
+   "at": "2026-10-26T12:12:55+00:00",
+   "bytes": 222594,
+   "sha256": "6262cd32db527ea2ca20aec972085379530105b23794aebed7a642f2e821084e",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Ohio+statewide+parcels&f=json&num=25": {
+   "at": "2026-10-26T12:19:19+00:00",
+   "bytes": 95716,
+   "sha256": "e35ba2839254937b61d824605a8ab2423248e7ada4a53c9f82f41b6156b19695",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=StratMap+land+parcels&f=json&num=25": {
+   "at": "2026-10-26T12:16:50+00:00",
+   "bytes": 70045,
+   "sha256": "9984e0925db7e7c479b72198a883b4164e3d66148a162d09d4362b947f07acdc",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Tennessee+parcels+statewide&f=json&num=25": {
+   "at": "2026-10-26T12:22:55+00:00",
+   "bytes": 63552,
+   "sha256": "9dab70059db31e5adfcae7ff004af9f1c80d630552ca6de66e8d45cfccc6f484",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Tennessee+statewide+parcels+comptroller&f=json&num=25": {
+   "at": "2026-10-26T12:26:47+00:00",
+   "bytes": 23064,
+   "sha256": "7a1a1a9a5876f3951799392e475341b9e4a52436452db0068f13c0a7143c5127",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Vermont+parcels+standardized+grand+list&f=json&num=25": {
+   "at": "2026-10-26T12:14:47+00:00",
+   "bytes": 91154,
+   "sha256": "aca9f36482c78f73c069b8559b472dbeb7b6a7a61191b8c14698cdd4b5980e7c",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Virginia+parcels+VGIN&f=json&num=25": {
+   "at": "2026-10-26T12:23:02+00:00",
+   "bytes": 71382,
+   "sha256": "05385872b128c3a477252f85cad4496efa32d3e9fe9504bacad2ffe2a7952fe2",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Washington+Current+Parcels+geoportal&f=json&num=25": {
+   "at": "2026-10-26T12:19:26+00:00",
+   "bytes": 30378,
+   "sha256": "5479a5752d9025b4c82a76e5d28066c9270c4bea6ea9a5f5a4a0eb0a6067e1fb",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=Wyoming+statewide+parcels&f=json&num=25": {
+   "at": "2026-10-26T12:26:49+00:00",
+   "bytes": 99316,
+   "sha256": "0ddaf1e8c5d7d24b2588e48ac2f7b5fe4efaee21d70c596a7fff7afe7598faf5",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=owner%3AUtahAGRC+parcels+LIR&f=json&num=25": {
+   "at": "2026-10-26T12:15:14+00:00",
+   "bytes": 325840,
+   "sha256": "7ebcf325ed5d8ef8817df25b81773c427ac11ce04e40bada58070e1040346e8c",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=owner%3AVCGI+parcels&f=json&num=25": {
+   "at": "2026-10-26T12:14:40+00:00",
+   "bytes": 58,
+   "sha256": "140334288acf64e9ecd4c40b8f666a21ecc5aefacb4045797857f685ef9a905f",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=owner%3Anconemap+AND+title%3Aterms&f=json&num=25": {
+   "at": "2026-10-26T12:13:13+00:00",
+   "bytes": 1380,
+   "sha256": "4ab92004caa48cb33ebd7e7db961b81225d641b6931150ff3699c2ee6bbe8a5f",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Current+Parcels%22+Washington+owner%3AWAGeoportal+OR+owner%3AWaTech&f=json&num=25": {
+   "at": "2026-10-26T12:21:12+00:00",
+   "bytes": 30854,
+   "sha256": "4962829caf9f2cd7d7b9a48ef834b6a6f07f08a5baf0cc9bb2600252feed8c32",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22NC1Map%20Parcels%22&f=json&num=10": {
+   "at": "2026-10-26T12:12:35+00:00",
+   "bytes": 13376,
+   "sha256": "49f2c6f8bd326533ae6cf8b0c37a4950e3a4b6211876820cb3778ce43e661e28",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22North+Carolina+Parcels%22+OR+title%3A%22NC+Parcels%22&f=json&num=25": {
+   "at": "2026-10-26T12:12:58+00:00",
+   "bytes": 92911,
+   "sha256": "841fdf03f7fc0176e6c9dda30f6480fe012fd6fc56b5da02f1e1fb26404ada50",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Parcels+and+MOD-IV+Composite%22&f=json&num=25": {
+   "at": "2026-10-26T12:15:29+00:00",
+   "bytes": 42871,
+   "sha256": "2f5f02e2308c00afaaea7aa79bd1ec11c5b56b7967f153ce69338679b2dd4e3f",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Property+Tax+Parcels%22+Massachusetts&f=json&num=25": {
+   "at": "2026-10-26T12:14:15+00:00",
+   "bytes": 41384,
+   "sha256": "37b8062ff9dedfed7888b6a0e8d00eca70b2b270c1fd2792c609b50c654b1988",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22Statewide+Parcels%22+Wisconsin&f=json&num=25": {
+   "at": "2026-10-26T12:13:36+00:00",
+   "bytes": 48960,
+   "sha256": "e7b176b755e853b72c80b3ae79de53536ebcecc50f51ce9510db2f9b5bb91ce4",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22V11%22+parcels+Wisconsin&f=json&num=25": {
+   "at": "2026-10-26T12:13:40+00:00",
+   "bytes": 32561,
+   "sha256": "8e5b09b990f08ef548f096fc0fb79db15ebbfe0a9d92cb81985a200cdca38721",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22statewide+parcel%22+type%3A%22Map+Service%22&f=json&num=100&start=1": {
+   "at": "2026-10-26T12:27:20+00:00",
+   "bytes": 15743,
+   "sha256": "dc1e91e8221a86ae345a6d20459b0dfbb18713cee827c3f0f0c6c889782eb383",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3A%22statewide+parcel%22+type%3A%22Map+Service%22&f=json&num=100&start=101": {
+   "at": "2026-10-26T12:27:20+00:00",
+   "bytes": 61,
+   "sha256": "64f90b7d577fe8a3c8220954361b4727bed44e40449df008fd77855efa7319f6",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3AV12+parcels+Wisconsin&f=json&num=25": {
+   "at": "2026-10-26T12:13:38+00:00",
+   "bytes": 19846,
+   "sha256": "289a944c08a5cae3de219ee087fae52e1e67b77720cf4e634d6a0a1747cfe6b0",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3Astatewide+parcels+type%3A%22Feature+Service%22&f=json&num=100&start=1": {
+   "at": "2026-10-26T12:27:14+00:00",
+   "bytes": 439715,
+   "sha256": "d37270c32f4f27a7f297687d55c5ed65c05377261f6365adf1956706bb289d25",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=title%3Astatewide+parcels+type%3A%22Feature+Service%22&f=json&num=100&start=101": {
+   "at": "2026-10-26T12:27:18+00:00",
+   "bytes": 193166,
+   "sha256": "5bf9de959b05e423912ad1a408b43508aa5f6aa66be85a1ccc12a82344ca3fec",
+   "status": 200
+  },
+  "https://www.arcgis.com/sharing/rest/search?q=url%3A%22EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16%22&f=json&num=25": {
+   "at": "2026-10-26T12:14:04+00:00",
+   "bytes": 58,
+   "sha256": "140334288acf64e9ecd4c40b8f666a21ecc5aefacb4045797857f685ef9a905f",
+   "status": 200
+  },
+  "https://www.nconemap.gov/pages/parcels": {
+   "at": "2026-10-26T12:12:37+00:00",
+   "bytes": 80854,
+   "sha256": "305b8a6f35792fa9bbe159906c72be38fa9e4b0d2590760352a8d432454b2aa8",
+   "status": 200
+  },
+  "https://www.nj.gov/nj/legal.html": {
+   "at": "2026-10-26T12:15:58+00:00",
+   "bytes": 1222,
+   "sha256": "d0efce6d80ac5784a12fd39798337af16c0d7293c378afd25ee1ac919c2d53b9",
+   "status": 200
+  },
+  "https://www.nj.gov/nj/legal.shtml": {
+   "at": "2026-10-26T12:16:28+00:00",
+   "bytes": 24302,
+   "sha256": "da8edc03f7f8f31670dd734c1052450b6366d6c4a7b078285ce32f3488cebf8c",
+   "status": 200
+  },
+  "https://www.twdb.texas.gov/policies/index.asp": {
+   "at": "2026-10-26T12:17:51+00:00",
+   "bytes": 54686,
+   "sha256": "cb6ebfe0caa0775916f3960c2839bda261109a2ee1592a7518134c4a28274f23",
+   "status": 200
+  }
+ }
+}

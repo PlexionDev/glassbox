@@ -1,0 +1,2430 @@
+{
+ "status": "DRAFT registration of E-187 (D-306), pushed before any record of an added state is acquired. Report only: fewer than 10 states qualify. Not entered in validation/experiments.json; nothing is scored before the single registered score, and no test-window outcome or year-built value at or after the window start is read before it.",
+ "protocol": "validation/protocol_v2.json",
+ "protocol_version": "2.3",
+ "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+ "experiment": "E-187",
+ "registered": null,
+ "decision": "D-306 (draft registration before any record of an added state is acquired); D-305 (E-186 thresholds H0 to H4 approved as written); D-304, D-301, D-302 (PA usable counties)",
+ "spec": "docs/GLASSBOX-ACCURACY-SPEC.md Part C steps 2 to 5; plan docs/ACCURACY-PARTC-MULTISTATE-PLAN.md (design as docs/ACCURACY-PARTC-PLAN.md)",
+ "title": "Part C hybrid parcel-level approach across 8 states (DC, MD, MN, NJ, NY, NC, PA, WI): does the parcel-level approach estimate permits by building size in held-out later years better than the lot-class approach on the same parcels, and do lot-class relationships transfer to a hidden county?",
+ "label": "historical_forecast",
+ "supplied_paths": [],
+ "vintage_label": "revised-history diagnostic",
+ "vintage_note": "The parcel files are current releases (2023-04 to 2026-10), after every test origin; values and uses describe today's parcels, not the parcels at each origin (plan section 4). Origin-dated county series are used for levels wherever a dated release exists.",
+ "gate": "report_only",
+ "gate_note": "8 states qualify (Pennsylvania and 7 added) against protocol 2.3's minimum of 10. Fewer than 10 states qualify, so a PASS is impossible for the gated design (pass_possible false) and this registration is report_only: the hybrid cannot be adopted from it.",
+ "scoreboards": [
+  "A"
+ ],
+ "gating": [
+  "A"
+ ],
+ "candidate": "hybrid parcel-level approach: per-parcel physical fit (Part A steps 3 and 6 applied to each parcel record), the teardown test where land and building values exist, the per-parcel pro forma from the frozen builder layer (R2 and R3) where the P1 fields exist, the neutral shared-lot rule (each parcel counted once), one national uptake per feasible parcel-option fitted on outcome years 1995-2009, summed to county permits by building size (1, 2, 3-4, 5+)",
+ "benchmark": "lot-class approach on the same parcels: the same steps and economics evaluated once per lot class (county x use class x lot-size bin x land-value tercile where values exist), each class's share applied to its parcel count, the same uptake form fitted on the same years",
+ "test_set": {
+  "outcome": "Census BPS county units authorized by building type (1, 2, 3-4, 5+), annual",
+  "unit": "county-year by building type",
+  "universe": "196 counties in 8 states: Pennsylvania's 11 usable counties (D-304) and every county at P2 or better in a state whose open statewide layer qualified in the D-306 survey (validation/accuracy/partC_multistate_survey.json), less the excluded counties",
+  "fit_years": [
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009
+  ],
+  "origins": [
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "horizon_years": 1,
+  "last_outcome_year": 2025,
+  "rows": 12544,
+  "rows_note": "196 counties x up to 16 test years (2010-2025) x 4 building types = 12544; the 3136 county-years were counted from the geoid and year columns of data/processed/permits_county_annual.parquet through pipeline.sealed.read_county_permits (sealed county-years dropped unread); no permit column read",
+  "state_fips": [
+   "11",
+   "24",
+   "27",
+   "34",
+   "36",
+   "37",
+   "42",
+   "55"
+  ],
+  "excluded_counties": [
+   "27053",
+   "37063",
+   "37183"
+  ],
+  "excluded_counties_note": "excluded whole: Wake (37183) and Durham (37063), the Raleigh case, sealed by D-294; Hennepin (27053), a tuning retrocast whose outcomes were read (as E-184 excludes it). Kent (26081), Travis, Harris and Multnomah are in no qualifying state. No other county of a qualifying state is sealed (pipeline.sealed.is_sealed)",
+  "groups": {
+   "rural": {
+    "rows": 7168,
+    "clusters": 6,
+    "counties": 112
+   },
+   "suburban": {
+    "rows": 4800,
+    "clusters": 7,
+    "counties": 75
+   },
+   "urban": {
+    "rows": 576,
+    "clusters": 8,
+    "counties": 9
+   },
+   "1": {
+    "rows": 3136,
+    "clusters": 8,
+    "counties": 196
+   },
+   "2": {
+    "rows": 3136,
+    "clusters": 8,
+    "counties": 196
+   },
+   "3-4": {
+    "rows": 3136,
+    "clusters": 8,
+    "counties": 196
+   },
+   "5+": {
+    "rows": 3136,
+    "clusters": 8,
+    "counties": 196
+   }
+  },
+  "groups_note": "county class by homes per square mile of land (75 and 750; ACS 2020-2024 homes, data/processed/acs5_housing.parquet and county_land_area.parquet). Clusters are states, as protocol v2.3 counts them; `counties` is shown beside them. DC (FIPS 11) is one county-equivalent and counts as a state in the protocol's cluster count",
+  "counties": {
+   "11": [
+    "11001"
+   ],
+   "24": [
+    "24001",
+    "24003",
+    "24005",
+    "24011",
+    "24013",
+    "24015",
+    "24017",
+    "24019",
+    "24021",
+    "24023",
+    "24025",
+    "24027",
+    "24029",
+    "24031",
+    "24033",
+    "24035",
+    "24037",
+    "24039",
+    "24041",
+    "24043",
+    "24045",
+    "24047"
+   ],
+   "27": [
+    "27001",
+    "27003",
+    "27019",
+    "27021",
+    "27025",
+    "27027",
+    "27029",
+    "27031",
+    "27035",
+    "27037",
+    "27045",
+    "27055",
+    "27059",
+    "27061",
+    "27063",
+    "27071",
+    "27075",
+    "27077",
+    "27085",
+    "27095",
+    "27097",
+    "27099",
+    "27109",
+    "27111",
+    "27117",
+    "27123",
+    "27131",
+    "27137",
+    "27139",
+    "27141",
+    "27145",
+    "27147",
+    "27157",
+    "27161",
+    "27163",
+    "27169",
+    "27171"
+   ],
+   "34": [
+    "34019",
+    "34027",
+    "34033",
+    "34039"
+   ],
+   "36": [
+    "36001",
+    "36007",
+    "36011",
+    "36013",
+    "36023",
+    "36029",
+    "36037",
+    "36039",
+    "36049",
+    "36051",
+    "36057",
+    "36065",
+    "36067",
+    "36069",
+    "36071",
+    "36075",
+    "36077",
+    "36079",
+    "36083",
+    "36087",
+    "36089",
+    "36097",
+    "36101",
+    "36103",
+    "36105",
+    "36107",
+    "36109",
+    "36111",
+    "36113",
+    "36117",
+    "36119",
+    "36121"
+   ],
+   "37": [
+    "37001",
+    "37015",
+    "37017",
+    "37019",
+    "37021",
+    "37023",
+    "37029",
+    "37039",
+    "37047",
+    "37049",
+    "37051",
+    "37053",
+    "37055",
+    "37061",
+    "37065",
+    "37067",
+    "37071",
+    "37079",
+    "37081",
+    "37083",
+    "37085",
+    "37089",
+    "37091",
+    "37097",
+    "37101",
+    "37109",
+    "37119",
+    "37121",
+    "37123",
+    "37125",
+    "37127",
+    "37129",
+    "37139",
+    "37141",
+    "37145",
+    "37147",
+    "37151",
+    "37157",
+    "37161",
+    "37163",
+    "37167",
+    "37169",
+    "37171",
+    "37179",
+    "37181",
+    "37185",
+    "37189",
+    "37191",
+    "37195",
+    "37197"
+   ],
+   "42": [
+    "42001",
+    "42009",
+    "42015",
+    "42017",
+    "42019",
+    "42041",
+    "42053",
+    "42063",
+    "42091",
+    "42101",
+    "42121"
+   ],
+   "55": [
+    "55009",
+    "55011",
+    "55015",
+    "55021",
+    "55027",
+    "55031",
+    "55037",
+    "55041",
+    "55043",
+    "55045",
+    "55047",
+    "55051",
+    "55055",
+    "55057",
+    "55059",
+    "55063",
+    "55065",
+    "55067",
+    "55071",
+    "55073",
+    "55075",
+    "55078",
+    "55079",
+    "55081",
+    "55083",
+    "55085",
+    "55093",
+    "55101",
+    "55105",
+    "55107",
+    "55109",
+    "55111",
+    "55113",
+    "55115",
+    "55121",
+    "55131",
+    "55133",
+    "55139",
+    "55141"
+   ]
+  }
+ },
+ "holdout": {
+  "unit": "origin_block",
+  "episodes": [],
+  "states": [],
+  "rule": "every outcome year 2010-2025 (origins 2009-2024) is held out from fitting: the fit window is outcome years 1995-2009, as in E-184; year built at or after 2010 is withheld by the reader until the scoring commit"
+ },
+ "margins": {
+  "wis_county": {
+   "value": 0.01,
+   "scale": "relative"
+  }
+ },
+ "noninferiority": [
+  {
+   "id": "H1_no_harm_by_size",
+   "metric": "wis",
+   "subset": "building_type",
+   "level": "county",
+   "margin": "wis_county",
+   "what": "parcel-level county counts by building size against the lot-class counts on the same rows"
+  }
+ ],
+ "calibration_gating": false,
+ "seed": 20261026,
+ "development": {
+  "episodes": [],
+  "states": [],
+  "counties": [],
+  "note": "Fitting uses outcome years 1995-2009 only. No state is blind: county permit totals in the test window were read in earlier development work in every state (outcomes_already_seen). Locked units (D-057, lock rule in pipeline.crossval by GEOID alone; the lock file was not opened) never enter a fit of their family. The label is 'tested on observed construction, not blind-tested'"
+ },
+ "place_specific_exceptions": [],
+ "window": {
+  "start": 2010,
+  "basis": "matches E-184's split (fit outcome years 1995-2009, test 2010-2025), so protocol v2's four independent periods are reached with horizon 1 (16 test origins)",
+  "reader": "pipeline/partc_parcels.py read_year_built() (written in step 2, before any record is read): returns year built only where it is before 2010; any value at or after 2010 comes back withheld, the same as a missing value, until the registered E-187 file records `scoring_commit`; it reports no count of withheld values; tested",
+  "withheld_fields": "year built in the gated file only; fields that encode recent construction (remodel year, effective age, age group, change and edit dates, sale dates, condition codes that mark new construction) are never requested"
+ },
+ "parcel_hybrid_test": {
+  "status": "H0 to H4 approved as written for E-186 (D-305) and reused unchanged; R1 to R3 and S1 report only",
+  "components": [
+   {
+    "id": "H0_reality_check",
+    "gating": true,
+    "data": "fit window only (outcome years 1995-2009)",
+    "rule": "before scoring: the parcel-level and lot-class approaches each reproduce each state's fit-window total of single-unit permits within 25% (both use the fitted uptake; a larger gap means the stock or the fit is broken, not a test result)"
+   },
+   {
+    "id": "H1_no_harm_by_size",
+    "gating": true,
+    "rule": "protocol v2 non-inferiority on scoreboard A building-type rows, county level: the one-sided 95% upper bound on WIS deterioration of the parcel-level approach against the lot-class approach is below 1% (the D-211 county cap)"
+   },
+   {
+    "id": "H2_gain",
+    "gating": true,
+    "rule": "the parcel-level approach's mean WIS on the building-type rows is at least 5% lower than the lot-class approach's (1 - parcel / lot-class >= 0.05, as D-243's response gain); the one-sided 95% lower bound of the gain is above 0 (5-year moving blocks of origins, circular, 2,000 draws) and the gain stays above 0 leaving out each macro episode the test years touch (M2006, M2012, M2020, M2022)"
+   },
+   {
+    "id": "H3_coverage",
+    "gating": true,
+    "rule": "the parcel-level approach's 80% ranges contain the observed county count in 75% to 85% of the pooled rows; groups below the protocol minimums report INSUFFICIENT EVIDENCE and do not count"
+   },
+   {
+    "id": "H4_transfer",
+    "gating": true,
+    "data": "parcel results, no permit outcome",
+    "rule": "lot-class relationships transfer to a hidden county: for each county in the universe, the lot-class estimate of its feasible parcels by option (fitted without that county, and never on a county locked in the eligible_lots or lot_room family) against its parcel-level count: median absolute log ratio at most 0.15 and 80% ranges covering the parcel-level count in 65% to 95% of counties (the A4 thresholds of E-185); fewer than 10 counties evaluated: INSUFFICIENT EVIDENCE"
+   },
+   {
+    "id": "R1_pro_forma_p1",
+    "gating": false,
+    "rule": "report only: the full per-parcel pro forma (land basis, financing line, code line, teardown) in Cumberland and Philadelphia, the two P1 counties, beside the lot-class result"
+   },
+   {
+    "id": "R2_teardown",
+    "gating": false,
+    "rule": "report only: the share of residential parcels whose existing value (land plus building, at the county's common-level ratio) is below the residual land value of the best legal option, where both values exist (Bedford, Bucks, Butler, Cumberland, Forest, Indiana, Philadelphia)"
+   },
+   {
+    "id": "R3_subsets",
+    "gating": false,
+    "rule": "report only: P1 counties alone; counties with year built (Bedford, Cumberland, Montgomery, Philadelphia), where the origin stock is rebuilt, against the others; without Philadelphia"
+   },
+   {
+    "id": "S1_judgment",
+    "gating": false,
+    "rule": "report only: each judgment value in the plan (lot-size bins, land-value terciles, the shared-lot rule's scaling) at its low, central and high setting, one at a time"
+   },
+   {
+    "id": "R4_states",
+    "gating": false,
+    "rule": "report only: each state alone, and Pennsylvania against the added states, beside the pooled result"
+   }
+  ],
+  "combine": "FAIL if any gating component fails; otherwise INSUFFICIENT EVIDENCE if any lacks evidence; otherwise PASS (protocol v2)",
+  "adoption": "the hybrid is adopted for the next version only on PASS; otherwise lot-class estimates stay, the parcel results are shown as a labelled diagnostic, and the comparison is disclosed",
+  "calibration_label_56": "for counties without parcel-level data, the lot-class relationships carry ranges widened by the H4 hide-one-county error and the label 'calibrated on parcel-level counties in 8 states (estimated from proxy)'"
+ },
+ "builder_layer_interface": {
+  "status": "waits for R2 and R3 of docs/BUILDER-ECONOMICS-REBUILD.md (not built). E-186 is scored only after the builder layer is frozen; the choice per parcel follows the builder layer's probabilities only if E-184 passes, otherwise the neutral shared-lot rule",
+  "inputs_per_parcel": [
+   "geoid",
+   "parcel key",
+   "lot area (sq ft)",
+   "frontage where present",
+   "use class",
+   "land value where present",
+   "building value where present",
+   "assessment ratio (county common-level ratio)",
+   "living area and stories where present",
+   "utility where present",
+   "centroid"
+  ],
+  "calls": [
+   "margin(parcel, option, builder_type, origin) -> cost, revenue, land basis, financing gate (1-4 residential, 5+ commercial), code line step, margin",
+   "mix(county, origin) -> share by builder type (R3)",
+   "choose(parcel, options) -> one option or none, each parcel counted once"
+  ]
+ },
+ "leakage": [
+  "year built at or after 2010 is held behind the reader gate until the scoring commit; no year-built distribution at or after 2010 is looked at",
+  "fields that encode recent construction are never requested",
+  "the parcel files post-date every origin: the same stock enters both approaches, so a stock effect cannot favour one; where year built exists, parcels built at or after an origin are moved, at scoring only, to their lot class's composition in both approaches",
+  "values are positions within the county (ranks) from the snapshot, and levels come from origin-dated county series (FHFA county HPI, BPS valuation)",
+  "uptake is fitted on outcome years 1995-2009 only",
+  "locked units never enter a fit of their family; sealed counties: none in Pennsylvania",
+  "Pennsylvania test-window counts were read in earlier development: labelled 'tested on observed construction, not blind-tested'",
+  "thresholds, window, seed, universe and groups fixed in this draft before any record is acquired"
+ ],
+ "acquisition_rules": {
+  "guard": "every request through pipeline.http and pipeline.source_access.check(): project User-Agent, no email in any header, https only, robots.txt, the AI-agent rule and Crawl-delay; each host registered with register_gated() on the Part C acquisition basis",
+  "no_click_through": "no login, token, form or acceptance step; a service that asks for one stops that county",
+  "personal_fields": "never requested (no owner or mailing names or addresses, no sale buyer or seller names); a write-time filter keeps only the listed names and refuses any field whose name matches an owner, mailing, name, address or sale pattern; tested",
+  "storage": "records under data/partc_parcels/ (git-ignored), never committed; only validation/accuracy/partC_parcels_manifest.json (rows, fields, bytes, SHA-256 of every page and output file) is committed",
+  "stops": [
+   "a service refuses automated access, needs acceptance, or shows terms that differ from the audit: stop for that county and report",
+   "a county's stored data would exceed 2 GB: report before continuing"
+  ],
+  "sanity": "D-042 check on the acquired records: residential parcels by the audit's residential clause against ACS detached homes x 0.930 (or detached + attached x 0.98 for single-unit clauses), within 25%"
+ },
+ "adequacy": {
+  "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+  "independent_periods": 4,
+  "macro_episodes_touched": [
+   "M2006",
+   "M2012",
+   "M2020",
+   "M2022"
+  ],
+  "components": [
+   {
+    "component": "time_series",
+    "can_meet_minimums": false,
+    "counts": {
+     "independent_periods": {
+      "have": 4,
+      "need": 4
+     },
+     "macro_episodes_covered": {
+      "have": 4,
+      "need": 3
+     },
+     "states": {
+      "have": 8,
+      "need": 10
+     },
+     "rows": {
+      "have": 12544,
+      "need": 200
+     }
+    },
+    "notes": []
+   }
+  ],
+  "pass_possible": null
+ },
+ "ruling": "Paul (2026-10-26), verbatim: \"In parallel, widen Part C to other states that publish open statewide parcel layers, checked through the source guard (candidates to check include Wisconsin, Massachusetts, Utah, Vermont, New Jersey, Texas and North Carolina, excluding Raleigh, Wake and Durham and anything sealed), until protocol 2.3's 10-state requirement can be met; register any added states before acquiring their records, same acquisition rules as PA. Report which states qualify.\"",
+ "outcomes_already_seen": {
+  "DC": "the District's permit totals in the test window read in the national baseline back-tests (E-058, E-108b, E-117)",
+  "MD": "county permit totals in the test window read in the national baseline back-tests (E-058, E-108b, E-117); no Maryland case or retrocast",
+  "MN": "county permit totals in the test window read in the national baseline back-tests; Hennepin (Minneapolis tuning retrocast, 2-4 counts read in P1) is excluded whole",
+  "NJ": "county permit totals in the test window read in the national baseline back-tests (E-058, E-108b, E-117); no New Jersey case or retrocast",
+  "NY": "county permit totals in the test window read in the national baseline back-tests (E-058, E-108b, E-117); no New York case or retrocast",
+  "NC": "county permit totals read in the national back-tests run after D-284 lifted the no-inspection rule; the Raleigh case (Wake, Durham) was scored at freeze-3 (D-281) and both counties are excluded whole",
+  "PA": "county permits in the test window read in development: P1 (35 counties' 2023-2025 2-4 counts, Allegheny, Dauphin), T3 and the freeze-3 baseline back-tests (E-186 disclosure)",
+  "WI": "county permit totals in the test window read in the national baseline back-tests (E-058, E-108b, E-117; revised-history diagnostics); no Wisconsin case or retrocast"
+ },
+ "acquisition_states": {
+  "WI": {
+   "layer": "Statewide Parcel Map Database, Version 11 (DOA and SCO), Wisconsin DNR copy",
+   "service": "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0",
+   "terms_class": "open",
+   "terms_quote": "This data is available for use by the public without restriction.",
+   "fields": {
+    "lot_size": "GISACRES",
+    "land_value": "LNDVALUE",
+    "building_value": "IMPVALUE",
+    "use": "PROPCLASS",
+    "year_built": null
+   },
+   "usable_counties": 39
+  },
+  "NJ": {
+   "layer": "Parcels and MOD-IV Composite of New Jersey (NJOGIS)",
+   "service": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0",
+   "terms_class": "disclaimer-only",
+   "terms_quote": "anyone may view, copy or distribute State information found here without obligation",
+   "fields": {
+    "lot_size": "CALC_ACRE",
+    "land_value": "LAND_VAL",
+    "building_value": "IMPRVT_VAL",
+    "use": "PROP_CLASS",
+    "year_built": "YR_CONSTR"
+   },
+   "usable_counties": 4
+  },
+  "NC": {
+   "layer": "NC OneMap North Carolina Parcels (Integrated Cadastral Data Exchange), polygon layer",
+   "service": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1",
+   "terms_class": "open",
+   "terms_quote": "By sharing their content, all partner organizations understand this free and unrestricted use policy.",
+   "fields": {
+    "lot_size": "gisacres",
+    "land_value": "landval",
+    "building_value": "improvval",
+    "use": "parusedesc",
+    "year_built": "structyear"
+   },
+   "usable_counties": 50
+  },
+  "MD": {
+   "layer": "MD iMAP Parcel Points (MdProperty View, SDAT with MDP)",
+   "service": "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0",
+   "terms_class": "disclaimer-only",
+   "terms_quote": "The maps contained herein are NOT to be construed or used as a \"legal description\"",
+   "fields": {
+    "lot_size": "ACRES",
+    "land_value": "NFMLNDVL",
+    "building_value": "NFMIMPVL",
+    "use": "LU",
+    "year_built": "YEARBLT"
+   },
+   "usable_counties": 22
+  },
+  "NY": {
+   "layer": "NYS Tax Parcels Public (NYS ITS Geospatial Services; NYC from MapPLUTO)",
+   "service": "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1",
+   "terms_class": "disclaimer-only",
+   "terms_quote": "The User accepts the Data provided \"as is\"",
+   "fields": {
+    "lot_size": "CALC_ACRES",
+    "land_value": "LAND_AV",
+    "building_value": "TOTAL_AV",
+    "use": "PROP_CLASS",
+    "year_built": "YR_BLT"
+   },
+   "usable_counties": 32
+  },
+  "DC": {
+   "layer": "DC Owner Polygons (Common Ownership Layer)",
+   "service": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40",
+   "terms_class": "open",
+   "terms_quote": "CC BY 4.0 (DC Open Data), as read for the D-042 truth row",
+   "fields": {
+    "lot_size": "LANDAREA",
+    "land_value": "PHASELAND",
+    "building_value": "PHASEBUILD",
+    "use": "USECODE",
+    "year_built": null
+   },
+   "usable_counties": 1
+  },
+  "MN": {
+   "layer": "Parcels, Compiled from Opt-In Open Data Counties, Minnesota (MnGeo)",
+   "service": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1",
+   "terms_class": "open",
+   "terms_quote": "you and/or your organization have the right to use it for any purpose",
+   "fields": {
+    "lot_size": "acres_poly",
+    "land_value": "emv_land",
+    "building_value": "emv_bldg",
+    "use": "useclass1",
+    "year_built": "year_built"
+   },
+   "usable_counties": 37
+  }
+ },
+ "acquisition_multistate": [
+  {
+   "state": "WI",
+   "state_fips": "55",
+   "service": "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0",
+   "geometry": "none requested (returnGeometry=false)",
+   "max_record_count": 1000,
+   "terms_class": "open",
+   "terms_quote": "This data is available for use by the public without restriction.",
+   "lot_size": {
+    "field": "GISACRES",
+    "fallback": [
+     "DEEDACRES",
+     "ASSDACRES"
+    ],
+    "kind": "acres: GISACRES, else DEEDACRES, else ASSDACRES (first positive)",
+    "nonnull": "GISACRES > 0 OR DEEDACRES > 0 OR ASSDACRES > 0"
+   },
+   "residential": {
+    "where": "PROPCLASS = '1' AND IMPVALUE > 0",
+    "definition": "single_unit_any",
+    "basis": "D-042 truth row (WI-V12-statewide-parcels-2026)"
+   },
+   "fields_kept": [
+    "PARCELID",
+    "PROPCLASS",
+    "AUXCLASS",
+    "GISACRES",
+    "DEEDACRES",
+    "ASSDACRES",
+    "LNDVALUE",
+    "IMPVALUE",
+    "CNTASSDVALUE",
+    "ESTFMKVALUE",
+    "IMPROVED",
+    "LONGITUDE",
+    "LATITUDE"
+   ],
+   "fields_gated": [],
+   "never_requested": [
+    "OWNERNME1",
+    "OWNERNME2",
+    "PSTLADRESS",
+    "SITEADRESS and its address parts",
+    "ZIPCODE",
+    "PARCELDATE",
+    "LOADDATE",
+    "TAXROLLYEAR",
+    "NETPRPTA",
+    "GRSPRPTA"
+   ],
+   "counties": [
+    {
+     "geoid": "55009",
+     "county": "Brown County",
+     "tier": "P2",
+     "where": "CONAME = 'BROWN'",
+     "parcels_survey": 105187
+    },
+    {
+     "geoid": "55011",
+     "county": "Buffalo County",
+     "tier": "P2",
+     "where": "CONAME = 'BUFFALO'",
+     "parcels_survey": 24304
+    },
+    {
+     "geoid": "55015",
+     "county": "Calumet County",
+     "tier": "P2",
+     "where": "CONAME = 'CALUMET'",
+     "parcels_survey": 29595
+    },
+    {
+     "geoid": "55021",
+     "county": "Columbia County",
+     "tier": "P2",
+     "where": "CONAME = 'COLUMBIA'",
+     "parcels_survey": 43560
+    },
+    {
+     "geoid": "55027",
+     "county": "Dodge County",
+     "tier": "P2",
+     "where": "CONAME = 'DODGE'",
+     "parcels_survey": 47988
+    },
+    {
+     "geoid": "55031",
+     "county": "Douglas County",
+     "tier": "P2",
+     "where": "CONAME = 'DOUGLAS'",
+     "parcels_survey": 47666
+    },
+    {
+     "geoid": "55037",
+     "county": "Florence County",
+     "tier": "P2",
+     "where": "CONAME = 'FLORENCE'",
+     "parcels_survey": 12179
+    },
+    {
+     "geoid": "55041",
+     "county": "Forest County",
+     "tier": "P2",
+     "where": "CONAME = 'FOREST'",
+     "parcels_survey": 20928
+    },
+    {
+     "geoid": "55043",
+     "county": "Grant County",
+     "tier": "P2",
+     "where": "CONAME = 'GRANT'",
+     "parcels_survey": 48673
+    },
+    {
+     "geoid": "55045",
+     "county": "Green County",
+     "tier": "P2",
+     "where": "CONAME = 'GREEN'",
+     "parcels_survey": 28058
+    },
+    {
+     "geoid": "55047",
+     "county": "Green Lake County",
+     "tier": "P2",
+     "where": "CONAME = 'GREEN LAKE'",
+     "parcels_survey": 19454
+    },
+    {
+     "geoid": "55051",
+     "county": "Iron County",
+     "tier": "P2",
+     "where": "CONAME = 'IRON'",
+     "parcels_survey": 17837
+    },
+    {
+     "geoid": "55055",
+     "county": "Jefferson County",
+     "tier": "P2",
+     "where": "CONAME = 'JEFFERSON'",
+     "parcels_survey": 44881
+    },
+    {
+     "geoid": "55057",
+     "county": "Juneau County",
+     "tier": "P2",
+     "where": "CONAME = 'JUNEAU'",
+     "parcels_survey": 31938
+    },
+    {
+     "geoid": "55059",
+     "county": "Kenosha County",
+     "tier": "P2",
+     "where": "CONAME = 'KENOSHA'",
+     "parcels_survey": 68366
+    },
+    {
+     "geoid": "55063",
+     "county": "La Crosse County",
+     "tier": "P2",
+     "where": "CONAME = 'LA CROSSE'",
+     "parcels_survey": 53971
+    },
+    {
+     "geoid": "55065",
+     "county": "Lafayette County",
+     "tier": "P2",
+     "where": "CONAME = 'LAFAYETTE'",
+     "parcels_survey": 21547
+    },
+    {
+     "geoid": "55067",
+     "county": "Langlade County",
+     "tier": "P2",
+     "where": "CONAME = 'LANGLADE'",
+     "parcels_survey": 29416
+    },
+    {
+     "geoid": "55071",
+     "county": "Manitowoc County",
+     "tier": "P2",
+     "where": "CONAME = 'MANITOWOC'",
+     "parcels_survey": 49710
+    },
+    {
+     "geoid": "55073",
+     "county": "Marathon County",
+     "tier": "P2",
+     "where": "CONAME = 'MARATHON'",
+     "parcels_survey": 83405
+    },
+    {
+     "geoid": "55075",
+     "county": "Marinette County",
+     "tier": "P2",
+     "where": "CONAME = 'MARINETTE'",
+     "parcels_survey": 57960
+    },
+    {
+     "geoid": "55078",
+     "county": "Menominee County",
+     "tier": "P2",
+     "where": "CONAME = 'MENOMINEE'",
+     "parcels_survey": 4521
+    },
+    {
+     "geoid": "55079",
+     "county": "Milwaukee County",
+     "tier": "P2",
+     "where": "CONAME = 'MILWAUKEE'",
+     "parcels_survey": 280734
+    },
+    {
+     "geoid": "55081",
+     "county": "Monroe County",
+     "tier": "P2",
+     "where": "CONAME = 'MONROE'",
+     "parcels_survey": 39239
+    },
+    {
+     "geoid": "55083",
+     "county": "Oconto County",
+     "tier": "P2",
+     "where": "CONAME = 'OCONTO'",
+     "parcels_survey": 42074
+    },
+    {
+     "geoid": "55085",
+     "county": "Oneida County",
+     "tier": "P2",
+     "where": "CONAME = 'ONEIDA'",
+     "parcels_survey": 58246
+    },
+    {
+     "geoid": "55093",
+     "county": "Pierce County",
+     "tier": "P2",
+     "where": "CONAME = 'PIERCE'",
+     "parcels_survey": 28246
+    },
+    {
+     "geoid": "55101",
+     "county": "Racine County",
+     "tier": "P2",
+     "where": "CONAME = 'RACINE'",
+     "parcels_survey": 84282
+    },
+    {
+     "geoid": "55105",
+     "county": "Rock County",
+     "tier": "P2",
+     "where": "CONAME = 'ROCK'",
+     "parcels_survey": 72770
+    },
+    {
+     "geoid": "55107",
+     "county": "Rusk County",
+     "tier": "P2",
+     "where": "CONAME = 'RUSK'",
+     "parcels_survey": 28732
+    },
+    {
+     "geoid": "55109",
+     "county": "St. Croix County",
+     "tier": "P2",
+     "where": "CONAME = 'ST CROIX'",
+     "parcels_survey": 54476
+    },
+    {
+     "geoid": "55111",
+     "county": "Sauk County",
+     "tier": "P2",
+     "where": "CONAME = 'SAUK'",
+     "parcels_survey": 50672
+    },
+    {
+     "geoid": "55113",
+     "county": "Sawyer County",
+     "tier": "P2",
+     "where": "CONAME = 'SAWYER'",
+     "parcels_survey": 42021
+    },
+    {
+     "geoid": "55115",
+     "county": "Shawano County",
+     "tier": "P2",
+     "where": "CONAME = 'SHAWANO'",
+     "parcels_survey": 40001
+    },
+    {
+     "geoid": "55121",
+     "county": "Trempealeau County",
+     "tier": "P2",
+     "where": "CONAME = 'TREMPEALEAU'",
+     "parcels_survey": 33123
+    },
+    {
+     "geoid": "55131",
+     "county": "Washington County",
+     "tier": "P2",
+     "where": "CONAME = 'WASHINGTON'",
+     "parcels_survey": 63457
+    },
+    {
+     "geoid": "55133",
+     "county": "Waukesha County",
+     "tier": "P2",
+     "where": "CONAME = 'WAUKESHA'",
+     "parcels_survey": 163493
+    },
+    {
+     "geoid": "55139",
+     "county": "Winnebago County",
+     "tier": "P2",
+     "where": "CONAME = 'WINNEBAGO'",
+     "parcels_survey": 80579
+    },
+    {
+     "geoid": "55141",
+     "county": "Wood County",
+     "tier": "P2",
+     "where": "CONAME = 'WOOD'",
+     "parcels_survey": 46439
+    }
+   ],
+   "parcels_survey": 2099728
+  },
+  {
+   "state": "NJ",
+   "state_fips": "34",
+   "service": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0",
+   "geometry": "none requested (returnGeometry=false)",
+   "max_record_count": 1000,
+   "terms_class": "disclaimer-only",
+   "terms_quote": "anyone may view, copy or distribute State information found here without obligation",
+   "lot_size": {
+    "field": "CALC_ACRE",
+    "kind": "acres (calculated)",
+    "nonnull": "CALC_ACRE > 0"
+   },
+   "residential": {
+    "where": "PROP_CLASS = '2' AND DWELL = 1",
+    "definition": "single_unit_any",
+    "basis": "D-042 truth row (NJ-NJOGIS-MODIV-composite), without its condo exclusion"
+   },
+   "fields_kept": [
+    "PAMS_PIN",
+    "PCL_MUN",
+    "PROP_CLASS",
+    "PROP_USE",
+    "BLDG_CLASS",
+    "BLDG_DESC",
+    "LAND_DESC",
+    "CALC_ACRE",
+    "LAND_VAL",
+    "IMPRVT_VAL",
+    "NET_VALUE",
+    "DWELL",
+    "COMM_DWELL",
+    "PCLQCODE",
+    "SHAPE_Area"
+   ],
+   "fields_gated": [
+    "YR_CONSTR"
+   ],
+   "never_requested": [
+    "OWNER_NAME",
+    "ST_ADDRESS",
+    "CITY_STATE",
+    "ZIP_CODE",
+    "ZIP5",
+    "ZIP_PLUS4",
+    "PROP_LOC",
+    "FAC_NAME",
+    "DEED_BOOK",
+    "DEED_PAGE",
+    "DEED_DATE",
+    "SALES_CODE",
+    "SALE_PRICE",
+    "PCLLASTUPD",
+    "PCL_PBDATE",
+    "LAST_YR_TX"
+   ],
+   "counties": [
+    {
+     "geoid": "34019",
+     "county": "Hunterdon County",
+     "tier": "P1",
+     "where": "PCL_MUN LIKE '10%'",
+     "parcels_survey": 54770
+    },
+    {
+     "geoid": "34027",
+     "county": "Morris County",
+     "tier": "P1",
+     "where": "PCL_MUN LIKE '14%'",
+     "parcels_survey": 180552
+    },
+    {
+     "geoid": "34033",
+     "county": "Salem County",
+     "tier": "P1",
+     "where": "PCL_MUN LIKE '17%'",
+     "parcels_survey": 32624
+    },
+    {
+     "geoid": "34039",
+     "county": "Union County",
+     "tier": "P1",
+     "where": "PCL_MUN LIKE '20%'",
+     "parcels_survey": 149431
+    }
+   ],
+   "parcels_survey": 417377
+  },
+  {
+   "state": "NC",
+   "state_fips": "37",
+   "service": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1",
+   "geometry": "none requested (returnGeometry=false)",
+   "max_record_count": 5000,
+   "terms_class": "open",
+   "terms_quote": "By sharing their content, all partner organizations understand this free and unrestricted use policy.",
+   "lot_size": {
+    "field": "gisacres",
+    "fallback": [
+     "st_area(shape)"
+    ],
+    "kind": "acres (GIS), else the polygon area attribute st_area(shape) in NC State Plane square feet (geometry fallback, flagged)",
+    "nonnull": "gisacres > 0 OR st_area(shape) > 0"
+   },
+   "residential": {
+    "field": "parusedesc",
+    "include": "(?i)single|1 unit|one unit|1[- ]?fam|one[- ]fam|sing fam|\\bsfr\\b|\\bsfd\\b",
+    "exclude": "(?i)vacant|condo|town|mobile|manuf|\\bmh\\b|multi|duplex|apart|seasonal|unimproved|garage",
+    "definition": "single_unit_any",
+    "basis": "approximate: county use descriptions naming a single-unit home, without vacant, condominium, townhouse, mobile or multi-unit words; against ACS 1-unit homes x 0.98"
+   },
+   "fields_kept": [
+    "parno",
+    "cntyfips",
+    "gisacres",
+    "st_area(shape)",
+    "landval",
+    "improvval",
+    "parval",
+    "parvaltype",
+    "parusecode",
+    "parusedesc",
+    "parusecd2",
+    "parusedsc2",
+    "struct",
+    "structno",
+    "multistruc",
+    "presentval"
+   ],
+   "fields_gated": [
+    "structyear"
+   ],
+   "never_requested": [
+    "ownname",
+    "ownname2",
+    "ownfrst",
+    "ownlast",
+    "owntype",
+    "subowntype",
+    "subsurfown",
+    "mailadd and its parts",
+    "siteadd and its parts",
+    "saledate",
+    "saledatetx",
+    "legdecfull",
+    "subdivisio",
+    "revisedate",
+    "reviseyear",
+    "revdatetx",
+    "sourcedate",
+    "sourcedatx",
+    "sourceref",
+    "transfdate"
+   ],
+   "counties": [
+    {
+     "geoid": "37001",
+     "county": "Alamance County",
+     "tier": "P2",
+     "where": "cntyfips = '001'",
+     "parcels_survey": 79495
+    },
+    {
+     "geoid": "37015",
+     "county": "Bertie County",
+     "tier": "P2",
+     "where": "cntyfips = '015'",
+     "parcels_survey": 18788
+    },
+    {
+     "geoid": "37017",
+     "county": "Bladen County",
+     "tier": "P2",
+     "where": "cntyfips = '017'",
+     "parcels_survey": 34161
+    },
+    {
+     "geoid": "37019",
+     "county": "Brunswick County",
+     "tier": "P2",
+     "where": "cntyfips = '019'",
+     "parcels_survey": 151753
+    },
+    {
+     "geoid": "37021",
+     "county": "Buncombe County",
+     "tier": "P2",
+     "where": "cntyfips = '021'",
+     "parcels_survey": 134741
+    },
+    {
+     "geoid": "37023",
+     "county": "Burke County",
+     "tier": "P2",
+     "where": "cntyfips = '023'",
+     "parcels_survey": 59374
+    },
+    {
+     "geoid": "37029",
+     "county": "Camden County",
+     "tier": "P2",
+     "where": "cntyfips = '029'",
+     "parcels_survey": 7955
+    },
+    {
+     "geoid": "37039",
+     "county": "Cherokee County",
+     "tier": "P2",
+     "where": "cntyfips = '039'",
+     "parcels_survey": 35669
+    },
+    {
+     "geoid": "37047",
+     "county": "Columbus County",
+     "tier": "P2",
+     "where": "cntyfips = '047'",
+     "parcels_survey": 51709
+    },
+    {
+     "geoid": "37049",
+     "county": "Craven County",
+     "tier": "P2",
+     "where": "cntyfips = '049'",
+     "parcels_survey": 59840
+    },
+    {
+     "geoid": "37051",
+     "county": "Cumberland County",
+     "tier": "P2",
+     "where": "cntyfips = '051'",
+     "parcels_survey": 140513
+    },
+    {
+     "geoid": "37053",
+     "county": "Currituck County",
+     "tier": "P2",
+     "where": "cntyfips = '053'",
+     "parcels_survey": 27885
+    },
+    {
+     "geoid": "37055",
+     "county": "Dare County",
+     "tier": "P2",
+     "where": "cntyfips = '055'",
+     "parcels_survey": 40483
+    },
+    {
+     "geoid": "37061",
+     "county": "Duplin County",
+     "tier": "P2",
+     "where": "cntyfips = '061'",
+     "parcels_survey": 43612
+    },
+    {
+     "geoid": "37065",
+     "county": "Edgecombe County",
+     "tier": "P2",
+     "where": "cntyfips = '065'",
+     "parcels_survey": 31591
+    },
+    {
+     "geoid": "37067",
+     "county": "Forsyth County",
+     "tier": "P2",
+     "where": "cntyfips = '067'",
+     "parcels_survey": 166755
+    },
+    {
+     "geoid": "37071",
+     "county": "Gaston County",
+     "tier": "P2",
+     "where": "cntyfips = '071'",
+     "parcels_survey": 117252
+    },
+    {
+     "geoid": "37079",
+     "county": "Greene County",
+     "tier": "P2",
+     "where": "cntyfips = '079'",
+     "parcels_survey": 12720
+    },
+    {
+     "geoid": "37081",
+     "county": "Guilford County",
+     "tier": "P2",
+     "where": "cntyfips = '081'",
+     "parcels_survey": 222443
+    },
+    {
+     "geoid": "37083",
+     "county": "Halifax County",
+     "tier": "P2",
+     "where": "cntyfips = '083'",
+     "parcels_survey": 39403
+    },
+    {
+     "geoid": "37085",
+     "county": "Harnett County",
+     "tier": "P2",
+     "where": "cntyfips = '085'",
+     "parcels_survey": 84508
+    },
+    {
+     "geoid": "37089",
+     "county": "Henderson County",
+     "tier": "P2",
+     "where": "cntyfips = '089'",
+     "parcels_survey": 75373
+    },
+    {
+     "geoid": "37091",
+     "county": "Hertford County",
+     "tier": "P2",
+     "where": "cntyfips = '091'",
+     "parcels_survey": 16102
+    },
+    {
+     "geoid": "37097",
+     "county": "Iredell County",
+     "tier": "P2",
+     "where": "cntyfips = '097'",
+     "parcels_survey": 109254
+    },
+    {
+     "geoid": "37101",
+     "county": "Johnston County",
+     "tier": "P2",
+     "where": "cntyfips = '101'",
+     "parcels_survey": 125583
+    },
+    {
+     "geoid": "37109",
+     "county": "Lincoln County",
+     "tier": "P2",
+     "where": "cntyfips = '109'",
+     "parcels_survey": 56862
+    },
+    {
+     "geoid": "37119",
+     "county": "Mecklenburg County",
+     "tier": "P2",
+     "where": "cntyfips = '119'",
+     "parcels_survey": 442287
+    },
+    {
+     "geoid": "37121",
+     "county": "Mitchell County",
+     "tier": "P2",
+     "where": "cntyfips = '121'",
+     "parcels_survey": 17671
+    },
+    {
+     "geoid": "37123",
+     "county": "Montgomery County",
+     "tier": "P2",
+     "where": "cntyfips = '123'",
+     "parcels_survey": 30283
+    },
+    {
+     "geoid": "37125",
+     "county": "Moore County",
+     "tier": "P2",
+     "where": "cntyfips = '125'",
+     "parcels_survey": 76657
+    },
+    {
+     "geoid": "37127",
+     "county": "Nash County",
+     "tier": "P2",
+     "where": "cntyfips = '127'",
+     "parcels_survey": 55717
+    },
+    {
+     "geoid": "37129",
+     "county": "New Hanover County",
+     "tier": "P2",
+     "where": "cntyfips = '129'",
+     "parcels_survey": 103489
+    },
+    {
+     "geoid": "37139",
+     "county": "Pasquotank County",
+     "tier": "P2",
+     "where": "cntyfips = '139'",
+     "parcels_survey": 22788
+    },
+    {
+     "geoid": "37141",
+     "county": "Pender County",
+     "tier": "P2",
+     "where": "cntyfips = '141'",
+     "parcels_survey": 55025
+    },
+    {
+     "geoid": "37145",
+     "county": "Person County",
+     "tier": "P2",
+     "where": "cntyfips = '145'",
+     "parcels_survey": 28272
+    },
+    {
+     "geoid": "37147",
+     "county": "Pitt County",
+     "tier": "P2",
+     "where": "cntyfips = '147'",
+     "parcels_survey": 80993
+    },
+    {
+     "geoid": "37151",
+     "county": "Randolph County",
+     "tier": "P2",
+     "where": "cntyfips = '151'",
+     "parcels_survey": 80940
+    },
+    {
+     "geoid": "37157",
+     "county": "Rockingham County",
+     "tier": "P2",
+     "where": "cntyfips = '157'",
+     "parcels_survey": 56362
+    },
+    {
+     "geoid": "37161",
+     "county": "Rutherford County",
+     "tier": "P2",
+     "where": "cntyfips = '161'",
+     "parcels_survey": 57599
+    },
+    {
+     "geoid": "37163",
+     "county": "Sampson County",
+     "tier": "P2",
+     "where": "cntyfips = '163'",
+     "parcels_survey": 50538
+    },
+    {
+     "geoid": "37167",
+     "county": "Stanly County",
+     "tier": "P2",
+     "where": "cntyfips = '167'",
+     "parcels_survey": 44171
+    },
+    {
+     "geoid": "37169",
+     "county": "Stokes County",
+     "tier": "P2",
+     "where": "cntyfips = '169'",
+     "parcels_survey": 31982
+    },
+    {
+     "geoid": "37171",
+     "county": "Surry County",
+     "tier": "P2",
+     "where": "cntyfips = '171'",
+     "parcels_survey": 44417
+    },
+    {
+     "geoid": "37179",
+     "county": "Union County",
+     "tier": "P2",
+     "where": "cntyfips = '179'",
+     "parcels_survey": 117539
+    },
+    {
+     "geoid": "37181",
+     "county": "Vance County",
+     "tier": "P2",
+     "where": "cntyfips = '181'",
+     "parcels_survey": 26547
+    },
+    {
+     "geoid": "37185",
+     "county": "Warren County",
+     "tier": "P2",
+     "where": "cntyfips = '185'",
+     "parcels_survey": 23477
+    },
+    {
+     "geoid": "37189",
+     "county": "Watauga County",
+     "tier": "P2",
+     "where": "cntyfips = '189'",
+     "parcels_survey": 47388
+    },
+    {
+     "geoid": "37191",
+     "county": "Wayne County",
+     "tier": "P2",
+     "where": "cntyfips = '191'",
+     "parcels_survey": 70711
+    },
+    {
+     "geoid": "37195",
+     "county": "Wilson County",
+     "tier": "P2",
+     "where": "cntyfips = '195'",
+     "parcels_survey": 43308
+    },
+    {
+     "geoid": "37197",
+     "county": "Yadkin County",
+     "tier": "P2",
+     "where": "cntyfips = '197'",
+     "parcels_survey": 28320
+    }
+   ],
+   "parcels_survey": 3580305
+  },
+  {
+   "state": "MD",
+   "state_fips": "24",
+   "service": "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0",
+   "geometry": "points (lon, lat kept)",
+   "max_record_count": 2000,
+   "terms_class": "disclaimer-only",
+   "terms_quote": "The maps contained herein are NOT to be construed or used as a \"legal description\"",
+   "lot_size": {
+    "field": "ACRES",
+    "kind": "acres",
+    "nonnull": "ACRES > 0"
+   },
+   "residential": {
+    "where": "RESITYP = 'SF'",
+    "definition": "single_family_detached",
+    "basis": "D-042 truth row (MD-parcels-imap)"
+   },
+   "fields_kept": [
+    "ACCTID",
+    "JURSCODE",
+    "RESITYP",
+    "LU",
+    "DESCLU",
+    "CIUSE",
+    "ACRES",
+    "LANDAREA",
+    "LUOM",
+    "WIDTH",
+    "DEPTH",
+    "NFMLNDVL",
+    "NFMIMPVL",
+    "NFMTTLVL",
+    "SQFTSTRC",
+    "BLDG_STORY",
+    "BLDG_UNITS",
+    "STRUBLDG",
+    "STRUSTYL",
+    "STRUCNST",
+    "STRUGRAD",
+    "PFUW",
+    "PFUS",
+    "ZONING"
+   ],
+   "fields_gated": [
+    "YEARBLT"
+   ],
+   "never_requested": [
+    "ADDRESS and its parts",
+    "OWNADD1",
+    "OWNADD2",
+    "OWNCITY",
+    "OWNSTATE",
+    "OWNERZIP",
+    "OWNZIP2",
+    "PREMS fields",
+    "OOI",
+    "LEGAL1-3",
+    "DR1LIBER",
+    "DR1FOLIO",
+    "GR1LIBR1",
+    "GR1FOLO1",
+    "CONVEY1",
+    "TRADATE",
+    "CONSIDR1",
+    "PERMITTYP",
+    "LASTINSP",
+    "LASTASSD",
+    "ZNCHGDAT",
+    "RZREALDAT",
+    "PLNDEVDAT",
+    "ENTZNDAT",
+    "NPRCTSTDAT",
+    "HOMQLCOD",
+    "HOMQLDAT",
+    "MDPVDATE",
+    "SDATDATE",
+    "SDATWEBADR"
+   ],
+   "counties": [
+    {
+     "geoid": "24001",
+     "county": "Allegany County",
+     "tier": "P1",
+     "where": "JURSCODE = 'ALLE'",
+     "parcels_survey": 40742
+    },
+    {
+     "geoid": "24003",
+     "county": "Anne Arundel County",
+     "tier": "P1",
+     "where": "JURSCODE = 'ANNE'",
+     "parcels_survey": 225164
+    },
+    {
+     "geoid": "24005",
+     "county": "Baltimore County",
+     "tier": "P1",
+     "where": "JURSCODE = 'BACO'",
+     "parcels_survey": 303709
+    },
+    {
+     "geoid": "24011",
+     "county": "Caroline County",
+     "tier": "P1",
+     "where": "JURSCODE = 'CARO'",
+     "parcels_survey": 16660
+    },
+    {
+     "geoid": "24013",
+     "county": "Carroll County",
+     "tier": "P1",
+     "where": "JURSCODE = 'CARR'",
+     "parcels_survey": 69104
+    },
+    {
+     "geoid": "24015",
+     "county": "Cecil County",
+     "tier": "P1",
+     "where": "JURSCODE = 'CECI'",
+     "parcels_survey": 48367
+    },
+    {
+     "geoid": "24017",
+     "county": "Charles County",
+     "tier": "P1",
+     "where": "JURSCODE = 'CHAR'",
+     "parcels_survey": 72246
+    },
+    {
+     "geoid": "24019",
+     "county": "Dorchester County",
+     "tier": "P1",
+     "where": "JURSCODE = 'DORC'",
+     "parcels_survey": 22724
+    },
+    {
+     "geoid": "24021",
+     "county": "Frederick County",
+     "tier": "P1",
+     "where": "JURSCODE = 'FRED'",
+     "parcels_survey": 109786
+    },
+    {
+     "geoid": "24023",
+     "county": "Garrett County",
+     "tier": "P1",
+     "where": "JURSCODE = 'GARR'",
+     "parcels_survey": 30463
+    },
+    {
+     "geoid": "24025",
+     "county": "Harford County",
+     "tier": "P1",
+     "where": "JURSCODE = 'HARF'",
+     "parcels_survey": 102495
+    },
+    {
+     "geoid": "24027",
+     "county": "Howard County",
+     "tier": "P1",
+     "where": "JURSCODE = 'HOWA'",
+     "parcels_survey": 111791
+    },
+    {
+     "geoid": "24029",
+     "county": "Kent County",
+     "tier": "P1",
+     "where": "JURSCODE = 'KENT'",
+     "parcels_survey": 13414
+    },
+    {
+     "geoid": "24031",
+     "county": "Montgomery County",
+     "tier": "P1",
+     "where": "JURSCODE = 'MONT'",
+     "parcels_survey": 348637
+    },
+    {
+     "geoid": "24033",
+     "county": "Prince George's County",
+     "tier": "P1",
+     "where": "JURSCODE = 'PRIN'",
+     "parcels_survey": 309690
+    },
+    {
+     "geoid": "24035",
+     "county": "Queen Anne's County",
+     "tier": "P1",
+     "where": "JURSCODE = 'QUEE'",
+     "parcels_survey": 27383
+    },
+    {
+     "geoid": "24037",
+     "county": "St. Mary's County",
+     "tier": "P1",
+     "where": "JURSCODE = 'STMA'",
+     "parcels_survey": 50650
+    },
+    {
+     "geoid": "24039",
+     "county": "Somerset County",
+     "tier": "P1",
+     "where": "JURSCODE = 'SOME'",
+     "parcels_survey": 16848
+    },
+    {
+     "geoid": "24041",
+     "county": "Talbot County",
+     "tier": "P1",
+     "where": "JURSCODE = 'TALB'",
+     "parcels_survey": 21629
+    },
+    {
+     "geoid": "24043",
+     "county": "Washington County",
+     "tier": "P1",
+     "where": "JURSCODE = 'WASH'",
+     "parcels_survey": 60459
+    },
+    {
+     "geoid": "24045",
+     "county": "Wicomico County",
+     "tier": "P1",
+     "where": "JURSCODE = 'WICO'",
+     "parcels_survey": 46916
+    },
+    {
+     "geoid": "24047",
+     "county": "Worcester County",
+     "tier": "P1",
+     "where": "JURSCODE = 'WORC'",
+     "parcels_survey": 66415
+    }
+   ],
+   "parcels_survey": 2115292
+  },
+  {
+   "state": "NY",
+   "state_fips": "36",
+   "service": "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1",
+   "geometry": "none requested (returnGeometry=false)",
+   "max_record_count": 50000,
+   "terms_class": "disclaimer-only",
+   "terms_quote": "The User accepts the Data provided \"as is\"",
+   "lot_size": {
+    "field": "CALC_ACRES",
+    "kind": "acres (calculated)",
+    "nonnull": "CALC_ACRES > 0"
+   },
+   "residential": {
+    "where": "PROP_CLASS IN ('210','215','240','241','250')",
+    "definition": "single_family_detached",
+    "basis": "D-042 truth row (NY-parcels-nys-public), without its building-style exclusion"
+   },
+   "fields_kept": [
+    "SWIS_SBL_ID",
+    "SWIS",
+    "PROP_CLASS",
+    "ROLL_SECTION",
+    "ACRES",
+    "CALC_ACRES",
+    "FRONT",
+    "DEPTH",
+    "LAND_AV",
+    "TOTAL_AV",
+    "FULL_MARKET_VAL",
+    "SQFT_LIVING",
+    "BLDG_STYLE",
+    "SEWER_TYPE",
+    "WATER_SUPPLY",
+    "UTILITIES",
+    "USED_AS_CODE"
+   ],
+   "fields_gated": [
+    "YR_BLT"
+   ],
+   "never_requested": [
+    "PARCEL_ADDR",
+    "LOC_ST_NBR",
+    "LOC_STREET",
+    "LOC_UNIT",
+    "LOC_ZIP",
+    "MAIL_ADDR and its parts",
+    "ADD_MAIL fields",
+    "PRIMARY_OWNER",
+    "ADD_OWNER",
+    "OWNER_TYPE",
+    "NYS_NAME",
+    "BOOK",
+    "PAGE",
+    "ROLL_YR",
+    "SPATIAL_YR"
+   ],
+   "counties": [
+    {
+     "geoid": "36001",
+     "county": "Albany County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Albany'",
+     "parcels_survey": 112804
+    },
+    {
+     "geoid": "36007",
+     "county": "Broome County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Broome'",
+     "parcels_survey": 85058
+    },
+    {
+     "geoid": "36011",
+     "county": "Cayuga County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Cayuga'",
+     "parcels_survey": 39127
+    },
+    {
+     "geoid": "36013",
+     "county": "Chautauqua County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Chautauqua'",
+     "parcels_survey": 88396
+    },
+    {
+     "geoid": "36023",
+     "county": "Cortland County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Cortland'",
+     "parcels_survey": 22662
+    },
+    {
+     "geoid": "36029",
+     "county": "Erie County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Erie'",
+     "parcels_survey": 370424
+    },
+    {
+     "geoid": "36037",
+     "county": "Genesee County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Genesee'",
+     "parcels_survey": 28266
+    },
+    {
+     "geoid": "36039",
+     "county": "Greene County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Greene'",
+     "parcels_survey": 38418
+    },
+    {
+     "geoid": "36049",
+     "county": "Lewis County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Lewis'",
+     "parcels_survey": 24688
+    },
+    {
+     "geoid": "36051",
+     "county": "Livingston County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Livingston'",
+     "parcels_survey": 28780
+    },
+    {
+     "geoid": "36057",
+     "county": "Montgomery County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Montgomery'",
+     "parcels_survey": 25260
+    },
+    {
+     "geoid": "36065",
+     "county": "Oneida County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Oneida'",
+     "parcels_survey": 105058
+    },
+    {
+     "geoid": "36067",
+     "county": "Onondaga County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Onondaga'",
+     "parcels_survey": 181909
+    },
+    {
+     "geoid": "36069",
+     "county": "Ontario County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Ontario'",
+     "parcels_survey": 51318
+    },
+    {
+     "geoid": "36071",
+     "county": "Orange County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Orange'",
+     "parcels_survey": 145694
+    },
+    {
+     "geoid": "36075",
+     "county": "Oswego County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Oswego'",
+     "parcels_survey": 59567
+    },
+    {
+     "geoid": "36077",
+     "county": "Otsego County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Otsego'",
+     "parcels_survey": 39706
+    },
+    {
+     "geoid": "36079",
+     "county": "Putnam County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Putnam'",
+     "parcels_survey": 42291
+    },
+    {
+     "geoid": "36083",
+     "county": "Rensselaer County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Rensselaer'",
+     "parcels_survey": 64346
+    },
+    {
+     "geoid": "36087",
+     "county": "Rockland County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Rockland'",
+     "parcels_survey": 92620
+    },
+    {
+     "geoid": "36089",
+     "county": "St. Lawrence County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'StLawrence'",
+     "parcels_survey": 67717
+    },
+    {
+     "geoid": "36097",
+     "county": "Schuyler County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Schuyler'",
+     "parcels_survey": 13274
+    },
+    {
+     "geoid": "36101",
+     "county": "Steuben County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Steuben'",
+     "parcels_survey": 55384
+    },
+    {
+     "geoid": "36103",
+     "county": "Suffolk County",
+     "tier": "P2",
+     "where": "COUNTY_NAME = 'Suffolk'",
+     "parcels_survey": 586600
+    },
+    {
+     "geoid": "36105",
+     "county": "Sullivan County",
+     "tier": "P2",
+     "where": "COUNTY_NAME = 'Sullivan'",
+     "parcels_survey": 67340
+    },
+    {
+     "geoid": "36107",
+     "county": "Tioga County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Tioga'",
+     "parcels_survey": 26133
+    },
+    {
+     "geoid": "36109",
+     "county": "Tompkins County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Tompkins'",
+     "parcels_survey": 35369
+    },
+    {
+     "geoid": "36111",
+     "county": "Ulster County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Ulster'",
+     "parcels_survey": 88260
+    },
+    {
+     "geoid": "36113",
+     "county": "Warren County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Warren'",
+     "parcels_survey": 45869
+    },
+    {
+     "geoid": "36117",
+     "county": "Wayne County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Wayne'",
+     "parcels_survey": 43900
+    },
+    {
+     "geoid": "36119",
+     "county": "Westchester County",
+     "tier": "P2",
+     "where": "COUNTY_NAME = 'Westchester'",
+     "parcels_survey": 258145
+    },
+    {
+     "geoid": "36121",
+     "county": "Wyoming County",
+     "tier": "P1",
+     "where": "COUNTY_NAME = 'Wyoming'",
+     "parcels_survey": 23530
+    }
+   ],
+   "parcels_survey": 2957913
+  },
+  {
+   "state": "DC",
+   "state_fips": "11",
+   "service": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40",
+   "geometry": "none requested (returnGeometry=false)",
+   "max_record_count": 2000,
+   "terms_class": "open",
+   "terms_quote": "CC BY 4.0 (DC Open Data), as read for the D-042 truth row",
+   "lot_size": {
+    "field": "LANDAREA",
+    "kind": "square feet",
+    "nonnull": "LANDAREA > 0"
+   },
+   "residential": {
+    "where": "USECODE = '012'",
+    "definition": "single_family_detached",
+    "basis": "D-042 truth row (DC-parcels-ownerpoly)"
+   },
+   "fields_kept": [
+    "SSL",
+    "USECODE",
+    "PROPTYPE",
+    "CLASSTYPE",
+    "LANDAREA",
+    "PHASELAND",
+    "PHASEBUILD",
+    "ASSESSMENT"
+   ],
+   "fields_gated": [],
+   "never_requested": [
+    "OWNERNAME",
+    "CAREOFNAME",
+    "ADDRESS1",
+    "ADDRESS2",
+    "CITYSTZIP",
+    "PREMISEADD",
+    "MAR_ID",
+    "RECORDATION_DT",
+    "SALEPRICE",
+    "SALEDATE",
+    "INSTNO",
+    "SALETYPE",
+    "MORTGAGECO",
+    "EXTRACTDAT",
+    "tax, penalty and balance fields"
+   ],
+   "counties": [
+    {
+     "geoid": "11001",
+     "county": "District of Columbia",
+     "tier": "P2",
+     "where": "1=1",
+     "parcels_survey": 137400
+    }
+   ],
+   "parcels_survey": 137400
+  },
+  {
+   "state": "MN",
+   "state_fips": "27",
+   "service": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1",
+   "geometry": "none requested (returnGeometry=false)",
+   "max_record_count": 2000,
+   "terms_class": "open",
+   "terms_quote": "you and/or your organization have the right to use it for any purpose",
+   "lot_size": {
+    "field": "acres_poly",
+    "fallback": [
+     "acres_deed",
+     "Shape__Area"
+    ],
+    "kind": "acres (polygon), else acres_deed, else the polygon area attribute Shape__Area (geometry fallback, flagged)",
+    "nonnull": "acres_poly > 0 OR acres_deed > 0 OR Shape__Area > 0"
+   },
+   "residential": {
+    "field": "useclass1",
+    "include": "(?i)single|1 unit|one unit|1[- ]?fam|one[- ]fam|sing fam|\\bsfr\\b|\\bsfd\\b",
+    "exclude": "(?i)vacant|condo|town|mobile|manuf|\\bmh\\b|multi|duplex|apart|seasonal|unimproved|garage",
+    "definition": "single_unit_any",
+    "basis": "approximate: county use classes naming a single residential unit, without vacant, condominium, townhouse, seasonal or multi-unit words; against ACS 1-unit homes x 0.98"
+   },
+   "fields_kept": [
+    "state_pin",
+    "co_code",
+    "useclass1",
+    "useclass2",
+    "dwell_type",
+    "num_units",
+    "acres_poly",
+    "acres_deed",
+    "Shape__Area",
+    "emv_land",
+    "emv_bldg",
+    "emv_total",
+    "fin_sq_ft"
+   ],
+   "fields_gated": [
+    "year_built"
+   ],
+   "never_requested": [
+    "owner_name",
+    "owner_more",
+    "own_add_l1-l4",
+    "tax_name",
+    "tax_add_l1-l4",
+    "site address parts",
+    "zip",
+    "homestead",
+    "sale_date",
+    "sale_value",
+    "edit_date",
+    "exp_date",
+    "tax_year",
+    "mkt_year",
+    "agpre_enrd",
+    "agpre_expd",
+    "abb_legal"
+   ],
+   "counties": [
+    {
+     "geoid": "27001",
+     "county": "Aitkin County",
+     "tier": "P2",
+     "where": "co_code = '27001'",
+     "parcels_survey": 43024
+    },
+    {
+     "geoid": "27003",
+     "county": "Anoka County",
+     "tier": "P2",
+     "where": "co_code = '27003'",
+     "parcels_survey": 140221
+    },
+    {
+     "geoid": "27019",
+     "county": "Carver County",
+     "tier": "P2",
+     "where": "co_code = '27019'",
+     "parcels_survey": 47886
+    },
+    {
+     "geoid": "27021",
+     "county": "Cass County",
+     "tier": "P2",
+     "where": "co_code = '27021'",
+     "parcels_survey": 51689
+    },
+    {
+     "geoid": "27025",
+     "county": "Chisago County",
+     "tier": "P2",
+     "where": "co_code = '27025'",
+     "parcels_survey": 29949
+    },
+    {
+     "geoid": "27027",
+     "county": "Clay County",
+     "tier": "P2",
+     "where": "co_code = '27027'",
+     "parcels_survey": 31368
+    },
+    {
+     "geoid": "27029",
+     "county": "Clearwater County",
+     "tier": "P2",
+     "where": "co_code = '27029'",
+     "parcels_survey": 9778
+    },
+    {
+     "geoid": "27031",
+     "county": "Cook County",
+     "tier": "P2",
+     "where": "co_code = '27031'",
+     "parcels_survey": 12695
+    },
+    {
+     "geoid": "27035",
+     "county": "Crow Wing County",
+     "tier": "P2",
+     "where": "co_code = '27035'",
+     "parcels_survey": 76486
+    },
+    {
+     "geoid": "27037",
+     "county": "Dakota County",
+     "tier": "P2",
+     "where": "co_code = '27037'",
+     "parcels_survey": 154315
+    },
+    {
+     "geoid": "27045",
+     "county": "Fillmore County",
+     "tier": "P2",
+     "where": "co_code = '27045'",
+     "parcels_survey": 20917
+    },
+    {
+     "geoid": "27055",
+     "county": "Houston County",
+     "tier": "P2",
+     "where": "co_code = '27055'",
+     "parcels_survey": 16719
+    },
+    {
+     "geoid": "27059",
+     "county": "Isanti County",
+     "tier": "P2",
+     "where": "co_code = '27059'",
+     "parcels_survey": 23889
+    },
+    {
+     "geoid": "27061",
+     "county": "Itasca County",
+     "tier": "P2",
+     "where": "co_code = '27061'",
+     "parcels_survey": 80651
+    },
+    {
+     "geoid": "27063",
+     "county": "Jackson County",
+     "tier": "P2",
+     "where": "co_code = '27063'",
+     "parcels_survey": 11035
+    },
+    {
+     "geoid": "27071",
+     "county": "Koochiching County",
+     "tier": "P2",
+     "where": "co_code = '27071'",
+     "parcels_survey": 55291
+    },
+    {
+     "geoid": "27075",
+     "county": "Lake County",
+     "tier": "P2",
+     "where": "co_code = '27075'",
+     "parcels_survey": 47116
+    },
+    {
+     "geoid": "27077",
+     "county": "Lake of the Woods County",
+     "tier": "P2",
+     "where": "co_code = '27077'",
+     "parcels_survey": 8957
+    },
+    {
+     "geoid": "27085",
+     "county": "McLeod County",
+     "tier": "P2",
+     "where": "co_code = '27085'",
+     "parcels_survey": 20467
+    },
+    {
+     "geoid": "27095",
+     "county": "Mille Lacs County",
+     "tier": "P2",
+     "where": "co_code = '27095'",
+     "parcels_survey": 20928
+    },
+    {
+     "geoid": "27097",
+     "county": "Morrison County",
+     "tier": "P2",
+     "where": "co_code = '27097'",
+     "parcels_survey": 30117
+    },
+    {
+     "geoid": "27099",
+     "county": "Mower County",
+     "tier": "P2",
+     "where": "co_code = '27099'",
+     "parcels_survey": 22956
+    },
+    {
+     "geoid": "27109",
+     "county": "Olmsted County",
+     "tier": "P2",
+     "where": "co_code = '27109'",
+     "parcels_survey": 75579
+    },
+    {
+     "geoid": "27111",
+     "county": "Otter Tail County",
+     "tier": "P2",
+     "where": "co_code = '27111'",
+     "parcels_survey": 67033
+    },
+    {
+     "geoid": "27117",
+     "county": "Pipestone County",
+     "tier": "P2",
+     "where": "co_code = '27117'",
+     "parcels_survey": 8359
+    },
+    {
+     "geoid": "27123",
+     "county": "Ramsey County",
+     "tier": "P1",
+     "where": "co_code = '27123'",
+     "parcels_survey": 172178
+    },
+    {
+     "geoid": "27131",
+     "county": "Rice County",
+     "tier": "P2",
+     "where": "co_code = '27131'",
+     "parcels_survey": 28166
+    },
+    {
+     "geoid": "27137",
+     "county": "St. Louis County",
+     "tier": "P2",
+     "where": "co_code = '27137'",
+     "parcels_survey": 186455
+    },
+    {
+     "geoid": "27139",
+     "county": "Scott County",
+     "tier": "P2",
+     "where": "co_code = '27139'",
+     "parcels_survey": 61696
+    },
+    {
+     "geoid": "27141",
+     "county": "Sherburne County",
+     "tier": "P2",
+     "where": "co_code = '27141'",
+     "parcels_survey": 44573
+    },
+    {
+     "geoid": "27145",
+     "county": "Stearns County",
+     "tier": "P2",
+     "where": "co_code = '27145'",
+     "parcels_survey": 73181
+    },
+    {
+     "geoid": "27147",
+     "county": "Steele County",
+     "tier": "P2",
+     "where": "co_code = '27147'",
+     "parcels_survey": 20207
+    },
+    {
+     "geoid": "27157",
+     "county": "Wabasha County",
+     "tier": "P2",
+     "where": "co_code = '27157'",
+     "parcels_survey": 17323
+    },
+    {
+     "geoid": "27161",
+     "county": "Waseca County",
+     "tier": "P2",
+     "where": "co_code = '27161'",
+     "parcels_survey": 12327
+    },
+    {
+     "geoid": "27163",
+     "county": "Washington County",
+     "tier": "P2",
+     "where": "co_code = '27163'",
+     "parcels_survey": 119096
+    },
+    {
+     "geoid": "27169",
+     "county": "Winona County",
+     "tier": "P2",
+     "where": "co_code = '27169'",
+     "parcels_survey": 25538
+    },
+    {
+     "geoid": "27171",
+     "county": "Wright County",
+     "tier": "P2",
+     "where": "co_code = '27171'",
+     "parcels_survey": 75691
+    }
+   ],
+   "parcels_survey": 1943856
+  }
+ ],
+ "adequacy_gated_design": {
+  "what": "protocol v2.3's adequacy check (pipeline.protocol_v2.adequacy) with gate noninferiority and calibration_gating true, the gated design",
+  "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+  "independent_periods": 4,
+  "macro_episodes_touched": [
+   "M2006",
+   "M2012",
+   "M2020",
+   "M2022"
+  ],
+  "components": [
+   {
+    "component": "time_series",
+    "can_meet_minimums": false,
+    "counts": {
+     "independent_periods": {
+      "have": 4,
+      "need": 4
+     },
+     "macro_episodes_covered": {
+      "have": 4,
+      "need": 3
+     },
+     "states": {
+      "have": 8,
+      "need": 10
+     },
+     "rows": {
+      "have": 12544,
+      "need": 200
+     }
+    },
+    "notes": []
+   },
+   {
+    "component": "calibration_pooled",
+    "can_meet_minimums": false,
+    "counts": {
+     "rows": {
+      "have": 12544,
+      "need": 100
+     },
+     "clusters": {
+      "have": 8,
+      "need": 10
+     },
+     "independent_periods": {
+      "have": 4,
+      "need": 3
+     }
+    },
+    "notes": [
+     "groups below the minimum report INSUFFICIENT EVIDENCE and do not count toward the gate"
+    ],
+    "groups_supported": {
+     "rural": false,
+     "suburban": false,
+     "urban": false,
+     "1": false,
+     "2": false,
+     "3-4": false,
+     "5+": false
+    }
+   }
+  ],
+  "pass_possible": false
+ }
+}

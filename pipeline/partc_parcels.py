@@ -19,8 +19,15 @@ Inputs: validation/registrations/e186_registration.json (fields, services; the d
         (residential clauses and ACS figures for the D-042 sanity check).
 Output: data/partc_parcels/<geoid>/parcels.csv.gz and data/partc_parcels/gated/<geoid>_year_built.csv.gz (git-ignored);
         validation/accuracy/partC_parcels_manifest.json (rows, fields, bytes, SHA-256 of every page and file, sanity).
+        D-306: the states added by the multistate survey (E-187 draft, `acquisition_multistate`) go through the same
+        guard, field filter and year-built gate, county by county: no geometry for polygon layers (lot size from the
+        layer's acreage or area attributes), points kept for point layers, pages by object-id ranges, one release
+        archive label per state; a terms change, or an estimated fetch over about 2 GB for a state or 10 GB in all,
+        stops the state (validation/accuracy/partC_multistate_manifest.json).
 Usage:  uv run --frozen python -m pipeline.partc_parcels acquire [geoid ...]
         uv run --frozen python -m pipeline.partc_parcels sanity
+        uv run --frozen python -m pipeline.partc_parcels acquire-states [ST ...]
+        uv run --frozen python -m pipeline.partc_parcels sanity-states
 """
 
 from __future__ import annotations
@@ -52,12 +59,20 @@ MAX_COUNTY_BYTES = 2 << 30  # plan section 10: report before continuing past 2 G
 CARTO = "https://phl.carto.com/api/v2/sql"
 CARTO_PAGE = 50000
 EARTH_R_FT = 6371008.8 * 3.280839895  # mean Earth radius, feet
+# D-306: the states added by the multistate survey (E-187 draft registration, pushed before any of their records).
+MS_DRAFT = ROOT / "validation/accuracy/partC_multistate_registration_DRAFT.json"
+MS_REGISTERED = ROOT / "validation/registrations/e187_registration.json"  # exists only once E-187 is registered
+MS_MANIFEST = ROOT / "validation/accuracy/partC_multistate_manifest.json"
+MS_BASIS = "Part C multistate acquisition: non-personal fields only, records local (D-306; E-187 draft registration)"
+MS_SURVEY_CACHE = ROOT / "data/partc_multistate_survey"
+MAX_STATE_FETCH = 2 << 30  # D-306: report before fetching about 2 GB for one state
+MAX_TOTAL_FETCH = 10 << 30  # D-306: or 10 GB in all
 
 # Names that look like personal data (owner, mailing, site address, sale parties). A kept field must match none.
 PERSONAL = re.compile(r"(?i)(owner|^own\d|care_?of|careof|name|addr|mail|grantor|grantee|buyer|seller|situs|street|"
                       r"house_?num|^location|zip|city|phone|email|sale)")
 # Fields the gated pass may carry: year built only.
-YEAR_FIELD = re.compile(r"(?i)^(year_?built(_estimate)?|year_blt|century_bu)$")
+YEAR_FIELD = re.compile(r"(?i)^(year_?built(_estimate)?|year_blt|century_bu|yr_constr|structyear|yearblt|yr_blt)$")
 
 
 class Stop(RuntimeError):
@@ -124,18 +139,20 @@ def ring_area_centroid(rings: list[list[list[float]]]) -> tuple[float | None, fl
 # --------------------------------------------------------------------------- the year-built reader gate
 
 
-def scoring_commit() -> str | None:
-    """The scoring commit recorded in the registered E-186 file; None while E-186 is unregistered or unscored."""
-    if not REGISTERED.exists():
+def scoring_commit(geoid: str | None = None) -> str | None:
+    """The scoring commit recorded in the registered file of the test that owns the county (E-186 for Pennsylvania,
+    E-187 for the added states, D-306); None while that test is unregistered or unscored."""
+    reg = REGISTERED if geoid is None or str(geoid).startswith("42") else MS_REGISTERED
+    if not reg.exists():
         return None
-    return json.loads(REGISTERED.read_text()).get("scoring_commit") or None
+    return json.loads(reg.read_text()).get("scoring_commit") or None
 
 
 def read_year_built(geoid: str, path: Path | None = None) -> dict[str, int | None]:
     """Year built by parcel key. Before the scoring commit, a year at or after WINDOW_START comes back as None, the same
     as a missing year, and nothing reports how many were withheld (plan section 7.3, rule 1)."""
     p = path or GATED / f"{geoid}_year_built.csv.gz"
-    open_all = scoring_commit() is not None
+    open_all = scoring_commit(geoid) is not None
     out: dict[str, int | None] = {}
     with gzip.open(p, "rt", newline="") as f:
         for row in csv.DictReader(f):
@@ -148,7 +165,7 @@ def read_year_built(geoid: str, path: Path | None = None) -> dict[str, int | Non
 # --------------------------------------------------------------------------- the residential clause (D-042), evaluated locally
 
 
-_TERM = re.compile(r"^\s*(?P<f>[A-Za-z_][A-Za-z0-9_]*)\s*(?P<op>NOT IN|IN|=|LIKE)\s*(?P<v>.+?)\s*$", re.I)
+_TERM = re.compile(r"^\s*(?P<f>[A-Za-z_][A-Za-z0-9_]*)\s*(?P<op>NOT IN|IN|=|LIKE|>)\s*(?P<v>.+?)\s*$", re.I)
 
 
 def _vals(v: str) -> list:
@@ -187,6 +204,8 @@ def clause_fn(where: str):
                 return False
             if op == "LIKE" and not x.startswith(vs[0].rstrip("%")):
                 return False
+            if op == ">" and not (re.fullmatch(r"-?\d+(\.\d+)?", x) and float(x) > float(vs[0])):
+                return False
         return True
     return ok
 
@@ -194,23 +213,23 @@ def clause_fn(where: str):
 # --------------------------------------------------------------------------- acquisition
 
 
-def _get(url: str, *, archive: bool) -> bytes:
+def _get(url: str, *, archive: bool, source: str = SOURCE) -> bytes:
     """One GET through the guard. archive=False (year-built pages) keeps the bytes out of the release archive."""
     from pipeline import bandwidth
     from pipeline.http import fetch_bytes, open_url
-    with bandwidth.source(SOURCE):
+    with bandwidth.source(source):
         if archive:
             return fetch_bytes(url, timeout=180)
         with open_url(url, timeout=180) as r:
             return r.read()
 
 
-def _get_checked(url: str, *, archive: bool, tries: int = 3) -> bytes:
+def _get_checked(url: str, *, archive: bool, tries: int = 3, source: str = SOURCE) -> bytes:
     from pipeline import source_access
     last = None
     for i in range(tries):
         try:
-            b = _get(url, archive=archive)
+            b = _get(url, archive=archive, source=source)
         except source_access.AccessRefused as e:
             raise Stop(f"guard refused: {str(e)[:300]}") from e
         except urllib.error.HTTPError as e:
@@ -364,6 +383,182 @@ def acquire(geoid: str) -> dict:
     return rec
 
 
+# --------------------------------------------------------------------------- the added states (D-306, E-187 draft)
+
+
+def ms_plan() -> dict[str, dict]:
+    """State -> its acquisition entry in the E-187 draft registration (fixed and pushed before any record)."""
+    return {a["state"]: a for a in json.loads(MS_DRAFT.read_text())["acquisition_multistate"]}
+
+
+def _terms_unchanged(service: str, meta: dict) -> str | None:
+    """None when the layer's description and copyright text read now equal those read in the survey; else why not."""
+    path = MS_SURVEY_CACHE / _sha((service + "?f=json").encode())
+    if not path.exists():
+        return None  # the survey read the terms elsewhere (an item page); the layer text was not part of them
+    old = json.loads(path.read_bytes())
+    diff = [k for k in ("description", "copyrightText") if (old.get(k) or "") != (meta.get(k) or "")]
+    return f"the layer's {' and '.join(diff)} differ from the survey's reading" if diff else None
+
+
+def _keyset_pages(service: str, oid: str, where: str, fields: list[str], *, geometry: bool, archive: bool, page: int,
+                  pages: list, source: str):
+    """Pages of features ordered by object id, each request asking for ids above the last one seen (no deep offsets)."""
+    last = -1
+    while True:
+        q = {"where": f"({where}) AND {oid} > {last}", "outFields": ",".join([oid, *fields]),
+             "returnGeometry": "true" if geometry else "false", "orderByFields": oid, "resultRecordCount": page, "f": "json"}
+        if geometry:
+            q |= {"outSR": "4326", "geometryPrecision": "6"}
+        b = _get_checked(service + "/query?" + urllib.parse.urlencode(q), archive=archive, source=source)
+        try:
+            d = json.loads(b)
+        except json.JSONDecodeError as e:
+            raise Stop("the service answered with something other than JSON") from e
+        if "error" in d:  # a token or login requirement comes back here (code 498 or 499)
+            raise Stop(f"query error: {str(d['error'])[:300]}")
+        feats = d.get("features") or []
+        pages.append({"after": last, "sha256": _sha(b), "bytes": len(b), "rows": len(feats)})
+        yield feats
+        if not feats:
+            return
+        last = max(int(ft["attributes"][oid]) for ft in feats)
+        if len(feats) < page and not d.get("exceededTransferLimit"):
+            return
+
+
+def _year(v) -> int | None:
+    v = str(v if v is not None else "").strip()
+    return int(v) if v.isdigit() and int(v) > 0 else None
+
+
+def acquire_state(state: str, fetched_before: int = 0, prev: dict | None = None) -> dict:
+    """Acquire one added state's usable counties. Returns its manifest entry; a stop is recorded in it, not raised.
+    After a stop that was a transient failure (not a refusal, an acceptance step, a terms change or the size stop), a
+    rerun keeps the counties already complete (file present with the recorded SHA-256 and the survey's row count) and
+    records the earlier stop under `earlier_stops`."""
+    from pipeline import source_access
+    a = ms_plan()[state]
+    src = f"{SOURCE}_{state.lower()}"
+    rec: dict = {"state": state, "service": a["service"], "started_at": _now(), "source_label": src, "counties": {},
+                 "fields_kept": list(a["fields_kept"]), "fields_gated": list(a["fields_gated"]), "pages": 0}
+    fetched = 0
+    done = {}
+    if prev and prev.get("status") == "stopped":
+        rec["earlier_stops"] = [*prev.get("earlier_stops", []), {"stop": prev.get("stop"), "finished_at": prev.get("finished_at")}]
+        for g, c in prev.get("counties", {}).items():
+            f = c.get("file") or {}
+            if c.get("rows_match_survey") and (ROOT / f.get("path", "-")).exists() and \
+                    _sha((ROOT / f["path"]).read_bytes()) == f.get("sha256") and \
+                    (not c.get("gated_pages") or (ROOT / (c.get("gated_file") or {}).get("path", "-")).exists()):
+                done[g] = c
+    try:
+        check_field_lists({"county": state, "fields_kept": a["fields_kept"], "fields_gated": a["fields_gated"]})
+        source_access.register_gated([urllib.parse.urlparse(a["service"]).hostname], MS_BASIS)
+        mb = _get_checked(a["service"] + "?f=json", archive=True, source=src)
+        meta = json.loads(mb)
+        if "error" in meta:
+            raise Stop(f"layer metadata error: {meta['error']}")
+        if why := _terms_unchanged(a["service"], meta):
+            raise Stop(f"terms different from the survey: {why}")
+        oid = meta.get("objectIdField") or next(f["name"] for f in meta["fields"] if f["type"] == "esriFieldTypeOID")
+        have = {f["name"] for f in meta.get("fields", [])}
+        keep = [f for f in a["fields_kept"] if f in have]
+        gated = [f for f in a["fields_gated"] if f in have]
+        rec.update(object_id_field=oid, fields_kept=keep, fields_missing=[f for f in a["fields_kept"] if f not in have],
+                   fields_gated=gated, max_record_count=int(meta.get("maxRecordCount") or 1000))
+        point = a["geometry"].startswith("points")
+        page = rec["max_record_count"]
+        for c in a["counties"]:
+            g = c["geoid"]
+            if g in done:  # complete before the earlier stop: kept, not fetched again
+                rec["counties"][g] = done[g]
+                fetched += sum(p["bytes"] for p in done[g]["pages"] + done[g]["gated_pages"])
+                continue
+            cr: dict = {"county": c["county"], "where": c["where"], "parcels_survey": c["parcels_survey"], "pages": [], "gated_pages": []}
+            rec["counties"][g] = cr
+
+            def rows():
+                for feats in _keyset_pages(a["service"], oid, c["where"], keep, geometry=point, archive=True, page=page,
+                                           pages=cr["pages"], source=src):
+                    if len(cr["pages"]) == 1 and fetched == 0 and not done and feats:  # the state's first page: the size stop, before going on
+                        est = cr["pages"][0]["bytes"] / len(feats) * a["parcels_survey"] * (1.5 if gated else 1.0)
+                        rec["fetch_estimate_bytes"] = int(est)
+                        if est > MAX_STATE_FETCH or fetched_before + est > MAX_TOTAL_FETCH:
+                            raise Stop(f"estimated fetch {est / 2**30:.2f} GB for the state (before: {fetched_before / 2**30:.2f} GB); "
+                                       "reported before continuing (2 GB per state, 10 GB in all)")
+                    for ft in feats:
+                        at = ft.get("attributes") or {}
+                        row = [at.get(oid), *keep_fields(at, keep).values()]
+                        if point:
+                            geo = ft.get("geometry") or {}
+                            row += [geo.get("x"), geo.get("y")]
+                        yield row
+            header = [oid, *keep, *(["lon", "lat"] if point else [])]
+            cr["file"] = _write_gz(DATA / g / "parcels.csv.gz", header, rows())
+            fetched += sum(p["bytes"] for p in cr["pages"])
+            if gated:
+                def grows():
+                    for feats in _keyset_pages(a["service"], oid, c["where"], gated, geometry=False, archive=False, page=page,
+                                               pages=cr["gated_pages"], source=src):
+                        for ft in feats:
+                            at = ft.get("attributes") or {}
+                            yield [at.get(oid), _year(at.get(gated[0]))]
+                cr["gated_file"] = _write_gz(GATED / f"{g}_year_built.csv.gz", ["key", "year_built"], grows())
+                cr["gated_key"] = oid
+                fetched += sum(p["bytes"] for p in cr["gated_pages"])
+            cr["rows_match_survey"] = cr["file"]["rows"] == c["parcels_survey"]
+            print(state, g, c["county"], cr["file"]["rows"], c["parcels_survey"], flush=True)
+            if fetched_before + fetched > MAX_TOTAL_FETCH or fetched > MAX_STATE_FETCH:
+                raise Stop(f"fetched {fetched / 2**30:.2f} GB for the state; reported before continuing")
+        rec["status"] = "acquired"
+    except Stop as e:
+        rec["status"] = "stopped"
+        rec["stop"] = str(e)
+    rec["finished_at"] = _now()
+    rec["bytes_fetched"] = sum(p.get("bytes", 0) for c in rec["counties"].values() for p in c["pages"] + c["gated_pages"])
+    rec["pages"] = sum(len(c["pages"]) + len(c["gated_pages"]) for c in rec["counties"].values())
+    rec["rows"] = sum((c.get("file") or {}).get("rows", 0) for c in rec["counties"].values())
+    rec["bytes_stored"] = sum((c.get("file") or {}).get("bytes", 0) + (c.get("gated_file") or {}).get("bytes", 0)
+                              for c in rec["counties"].values())
+    return rec
+
+
+def _record_rule(rule: dict):
+    """The residential test for a record: the D-042 clause where the state has one, else the fixed use-text rule."""
+    if "where" in rule:
+        return clause_fn(rule["where"])
+    inc, exc, f = re.compile(rule["include"]), re.compile(rule["exclude"]), rule["field"]
+    return lambda r: bool(inc.search(r.get(f) or "")) and not exc.search(r.get(f) or "")
+
+
+def sanity_state(state: str) -> dict:
+    """D-042 by county on the records: residential parcels against ACS 1-unit homes x k, within 25%."""
+    import polars as pl
+    a, m = ms_plan()[state], json.loads(MS_MANIFEST.read_text())["states"][state]
+    rule = a["residential"]
+    ok = _record_rule(rule)
+    single = rule["definition"] != "single_family_detached"
+    acs = pl.read_parquet(ROOT / "data/processed/acs5_housing.parquet")
+    acs = {g: (d, t) for g, d, t in zip(acs["geoid"], acs["units_1_detached"], acs["units_1_attached"])}
+    out = {}
+    for g, c in m["counties"].items():
+        if not c.get("file"):
+            continue
+        n = total = 0
+        with gzip.open(DATA / g / "parcels.csv.gz", "rt", newline="") as f:
+            for row in csv.DictReader(f):
+                total += 1
+                n += ok(row)
+        d, t = acs[g]
+        homes, k = (d + t, 0.98) if single else (d, 0.930)
+        ratio = n / (homes * k)
+        out[g] = {"residential_parcels": n, "records": total, "acs_homes": homes, "k": k, "ratio": round(ratio, 4),
+                  "status": "pass" if abs(ratio - 1) <= 0.25 else "flagged",
+                  **({"approximate": rule["basis"]} if "include" in rule else {})}
+    return out
+
+
 # --------------------------------------------------------------------------- the D-042 sanity check on the records
 
 
@@ -414,7 +609,39 @@ def main(argv: list[str]) -> int:
                 print(rec["county"], rec["sanity"]["ratio"], rec["sanity"]["status"], rec["sanity"]["residential_parcels"], rec["sanity"]["audit_residential"])
         MANIFEST.write_text(json.dumps(m, indent=1) + "\n")
         return 0
-    raise SystemExit("usage: python -m pipeline.partc_parcels acquire [geoid ...] | sanity")
+    if cmd == "acquire-states":  # D-306: the added states, after the E-187 draft registration was pushed
+        ms = json.loads(MS_MANIFEST.read_text()) if MS_MANIFEST.exists() else {
+            "description": "Part C record-level acquisition for the states added by the D-306 survey (docs/ACCURACY-PARTC-MULTISTATE-PLAN.md "
+                           "section 4). Records are local under data/partc_parcels/ (git-ignored) and never committed; this file lists "
+                           "rows, field names, bytes and SHA-256 only. Year-built pages are kept out of the release archive and read only "
+                           "through pipeline.partc_parcels.read_year_built().",
+            "decision": "D-306", "draft_registration": "validation/accuracy/partC_multistate_registration_DRAFT.json",
+            "window_start": WINDOW_START, "states": {}}
+        import fcntl
+        for st in argv[1:] or list(ms_plan()):
+            if MS_MANIFEST.exists():
+                ms = json.loads(MS_MANIFEST.read_text())
+            before = sum(r.get("bytes_fetched", 0) for k, r in ms["states"].items() if k != st)
+            rec = acquire_state(st, before, ms["states"].get(st))
+            with open(DATA / ".multistate_manifest.lock", "w") as lk:  # states may run in parallel (one host each)
+                fcntl.flock(lk, fcntl.LOCK_EX)
+                if MS_MANIFEST.exists():
+                    ms = json.loads(MS_MANIFEST.read_text())
+                ms["states"][st] = rec
+                MS_MANIFEST.write_text(json.dumps(ms, indent=1) + "\n")
+            print(st, rec["status"], rec.get("stop", ""), rec["rows"], rec["pages"], rec["bytes_fetched"], flush=True)
+        return 0
+    if cmd == "sanity-states":
+        ms = json.loads(MS_MANIFEST.read_text())
+        for st, rec in ms["states"].items():
+            if rec.get("counties"):
+                san = sanity_state(st)
+                for g, v in san.items():
+                    rec["counties"][g]["sanity"] = v
+                print(st, sum(v["status"] == "pass" for v in san.values()), "pass of", len(san))
+        MS_MANIFEST.write_text(json.dumps(ms, indent=1) + "\n")
+        return 0
+    raise SystemExit("usage: python -m pipeline.partc_parcels acquire [geoid ...] | sanity | acquire-states [ST ...] | sanity-states")
 
 
 if __name__ == "__main__":
