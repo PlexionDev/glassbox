@@ -93,3 +93,23 @@ After each state: the record count is compared with the survey's count, and the 
 2. **Guard refusals for a robots.txt redirect** (Indiana, Nebraska, Iowa): the guard refuses a robots.txt that redirects while it is being read. Whether that rule should accept a same-host redirect is a guard decision; nothing was worked around.
 3. **Colorado's no-resale clause:** allowed for local, private use or not.
 4. **Counties flagged by D-042** (11 in WI, NYC's five boroughs and Hamilton in NY): explain and admit, or keep out.
+
+## 7. Acquisition results (phase 3, after the push, D-306)
+
+The draft registration was pushed at 2026-10-26T12:55:20Z (commit 94280f0b; draft SHA-256 421466115f5dcb53a25962a63f1bd8a831624557f2d1024f84c29e20041cc652) before any record of an added state was requested. All 7 added states were acquired under section 4; every county's record count equals the survey's count. Details: `validation/accuracy/partC_multistate_manifest.json`.
+
+| State | Counties | Rows | Requests | Fetched | Stored | Year built (gated) | D-042 sanity by county |
+|---|---|---|---|---|---|---|---|
+| DC | 1 | 137,400 | 69 | 28.2 MiB | 2.9 MiB | no | 1 of 1 pass (0.859) |
+| MD | 22 | 2,115,292 | 2,138 | 1,028.8 MiB | 63.5 MiB | yes | 22 of 22 pass (0.980 to 1.134) |
+| MN | 37 | 1,943,856 | 1,982 | 694.8 MiB | 67.6 MiB | yes | 19 of 37 pass; 18 flagged (approximate rule; 11 at 0: no use text the rule reads) |
+| NC | 50 | 3,580,305 | 1,484 | 1,409.8 MiB kept (1,566.1 MiB with the discarded partial county) | 113.1 MiB | yes | 14 of 50 pass; 36 flagged (approximate rule; 30 at or near 0: county codes such as "R" or "RESIDENTIAL" the rule does not read; 6 above 1.25) |
+| NJ | 4 | 417,377 | 838 | 152.4 MiB | 9.2 MiB | yes | 4 of 4 pass (0.891 to 1.001) |
+| NY | 32 | 2,957,913 | 148 | 1,167.5 MiB | 73.4 MiB | yes | 32 of 32 pass (0.768 to 1.227) |
+| WI | 39 | 2,099,728 | 2,119 | 582.8 MiB | 53.3 MiB | no | 39 of 39 pass (0.750 to 1.196) |
+
+In all: 13,251,871 rows, 8,778 requests, about 5.1 GiB fetched (no state above 2 GB, under 10 GB in all) and 382.9 MiB stored, plus the gated year-built files. No refusal, acceptance step or terms change. **One transient stop:** North Carolina's run stopped in Mecklenburg when a page came back as something other than JSON (not a refusal); the rerun kept the 25 complete counties by their recorded SHA-256, fetched the rest again, and the earlier stop is kept in the manifest. No year-built distribution was looked at (one header check of a gated file showed its two column names and a pre-2010 value).
+
+**Counties kept out by the pre-registered D-042 rule:** 36 in NC and 18 in MN, flagged by the approximate use-text rule, are kept out until explained, as in Pennsylvania. With them out, the usable universe is 142 counties (PA 11, WI 39, NJ 4, NC 14, MD 22, NY 32, DC 1, MN 19) in the same 8 states, so the protocol's state count and E-187's report-only status are unchanged. Explaining the NC and MN rule misses (most are counties whose use code the text rule cannot read, not missing parcels) is a decision for Paul (§6, item 5).
+
+**Decision for Paul (added to section 6), item 5. NC and MN counties flagged by the approximate residential rule** (§7): accept a per-county code list reviewed by hand (D-136 permits a rule applied the same way everywhere, not a per-county exception), or keep them out.

@@ -129,3 +129,50 @@ def test_manifest_carries_no_record_or_personal_value():
         assert not any(P.PERSONAL.search(f) for f in rec.get("fields_kept", [])), g
         for pg in rec.get("pages", []) + rec.get("gated_pages", []):
             assert set(pg) <= {"url_template", "offset", "sha256", "bytes", "rows"}, (g, sorted(pg))
+
+
+# --------------------------------------------------------------------------- the added states (D-306, E-187 draft)
+
+
+def test_every_added_state_plan_keeps_no_personal_or_construction_field():
+    plan = P.ms_plan()
+    assert plan, "the E-187 draft lists the added states"
+    dated = ("date", "upd", "revis", "transf", "permit", "insp", "sale", "edit", "_yr", "year")
+    for st, a in plan.items():
+        P.check_field_lists({"county": st, "fields_kept": a["fields_kept"], "fields_gated": a["fields_gated"]})
+        assert not any(P.PERSONAL.search(f) for f in a["fields_kept"]), st
+        assert not [f for f in a["fields_kept"] if any(x in f.lower() for x in dated)], st
+        assert all(c["where"] for c in a["counties"]), st
+
+
+def test_added_states_exclude_sealed_and_tuning_counties():
+    from pipeline.sealed import is_sealed
+    plan = P.ms_plan()
+    geoids = [c["geoid"] for a in plan.values() for c in a["counties"]]
+    assert not {"37183", "37063", "26081", "27053", "48453", "41051", "48201"} & set(geoids)
+    assert not [g for g in geoids if is_sealed(g, 2025)]
+
+
+def test_added_state_reader_waits_for_e187(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "REGISTERED", tmp_path / "e186.json")
+    (tmp_path / "e186.json").write_text(json.dumps({"experiment": "E-186", "scoring_commit": "abc123"}))
+    monkeypatch.setattr(P, "MS_REGISTERED", tmp_path / "e187.json")
+    p = _gated(tmp_path, [2009, 2015])
+    assert P.read_year_built("55025", p) == {"0": 2009, "1": None}  # E-186 scored does not open an E-187 county
+    (tmp_path / "e187.json").write_text(json.dumps({"experiment": "E-187", "scoring_commit": "def456"}))
+    assert P.read_year_built("55025", p) == {"0": 2009, "1": 2015}
+
+
+def test_greater_than_clause_and_record_rule():
+    ok = P.clause_fn("PROPCLASS = '1' AND IMPVALUE > 0")
+    assert ok({"PROPCLASS": "1", "IMPVALUE": "120000.0"}) and not ok({"PROPCLASS": "1", "IMPVALUE": "0.0"})
+    assert not ok({"PROPCLASS": "1", "IMPVALUE": ""})
+    rule = P.ms_plan()["NC"]["residential"]
+    f = P._record_rule(rule)
+    assert f({"parusedesc": "SINGLE FAMILY RESIDENTIAL"}) and f({"parusedesc": "1.01-SFD Dwelling"})
+    assert not f({"parusedesc": "VACANT RESIDENTIAL"}) and not f({"parusedesc": "TOWN HOUSE  SFR"}) and not f({"parusedesc": ""})
+
+
+def test_added_state_year_fields_are_gated_names():
+    for f in ("YR_CONSTR", "structyear", "YEARBLT", "YR_BLT", "year_built"):
+        assert P.YEAR_FIELD.match(f)
