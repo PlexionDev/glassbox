@@ -247,3 +247,23 @@ Each county also requests the polygon area field where the layer has one, as a c
 | 2 (acquisition) | The 11 counties' records are acquired under §10 with the reader gate tested, the manifest is committed, and the sanity ratios are reported, or a stop is reported per county |
 | 3 | D-304 is recorded with the acquisition results; tests, the protocol check and scan, and the Rules Gate are green |
 | Later | Paul rules on §11; R2 and R3 are built; the parcel runs are built; E-186 is registered as approved and scored once |
+
+## 13. Acquisition results (added after step 2, D-304)
+
+All 11 counties were acquired under section 10 with no stop. Every record count equals the audit total, and every residential count equals the audit count. Details are in `validation/accuracy/partC_parcels_manifest.json`.
+
+| County | Rows | Stored | Requests | Year built (gated) | Sanity ratio |
+|---|---|---|---|---|---|
+| Adams | 46,908 | 1.4 MB | 47 | no | 1.005 pass |
+| Bedford | 34,225 | 1.4 MB | 70 | yes | 0.897 pass |
+| Bradford | 34,935 | 1.2 MB | 35 | no | 0.935 pass |
+| Bucks | 237,546 | 8.6 MB | 238 | no | 1.040 pass |
+| Butler | 96,584 | 3.5 MB | 97 | no | 1.006 pass |
+| Cumberland | 104,529 | 3.1 MB | 106 | yes | 1.081 pass |
+| Forest | 11,320 | 0.4 MB | 6 | no | 1.101 pass |
+| Indiana | 43,993 | 2.0 MB | 44 | no | 1.054 pass |
+| Montgomery | 309,732 | 12.6 MB | 620 | yes | 1.022 pass |
+| Philadelphia | 583,717 | 28.3 MB | 24 | yes | 0.461 flagged, explained (rowhouse county, D-042) |
+| Venango | 38,479 | 1.2 MB | 39 | no | 1.036 pass |
+
+In all: 1,326 requests, 857.9 MB fetched and 63.8 MB stored (plus the gated year-built files). No year-built distribution was looked at.

@@ -1,0 +1,131 @@
+"""Part C record-level acquisition (D-304): field filter, gated year-built reader, geometry reduction, clause evaluation.
+Offline: no request is made (pytest-socket)."""
+
+import csv
+import gzip
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from pipeline import partc_parcels as P
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_every_county_plan_keeps_no_personal_field():
+    plan = P.plan()
+    assert len(plan) == 11
+    for a in plan.values():
+        P.check_field_lists(a)  # raises on a personal-looking kept name or a non-year gated field
+        assert not any(P.PERSONAL.search(P.field_name(f)) for f in a["fields_kept"])
+
+
+def test_keep_fields_drops_everything_not_listed():
+    rec = {"PARCEL": "1", "LAND_USE": "1101", "OWN1": "A PERSON", "ADDR1": "1 MAIN ST", "SALE_DATE": 0, "YEAR_BUILT": 2015}
+    assert P.keep_fields(rec, ["PARCEL", "LAND_USE"]) == {"PARCEL": "1", "LAND_USE": "1101"}
+
+
+@pytest.mark.parametrize("bad", ["OWNER1", "OWN2", "OWNER_NAME", "MAILING_ADDRESS_1", "CARE_OF", "GRANTOR", "SITUS", "LastSalePr", "Name", "owner_1",
+                                 "mailing_zip", "location"])
+def test_keep_fields_refuses_personal_names(bad):
+    with pytest.raises(P.Stop):
+        P.keep_fields({bad: "x"}, ["PARCEL", bad])
+
+
+def test_gated_list_holds_year_built_only():
+    a = {"county": "X", "fields_kept": ["PARCEL"], "fields_gated": ["YEAR_BUILT", "YR_REM"]}
+    with pytest.raises(P.Stop):
+        P.check_field_lists(a)
+
+
+def _gated(tmp_path: Path, years) -> Path:
+    p = tmp_path / "g.csv.gz"
+    with gzip.open(p, "wt", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["key", "year_built"])
+        for i, y in enumerate(years):
+            w.writerow([str(i), "" if y is None else y])
+    return p
+
+
+def test_reader_withholds_years_from_the_window_start(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "REGISTERED", tmp_path / "absent.json")
+    p = _gated(tmp_path, [1950, 2009, 2010, 2024, None, 0])
+    got = P.read_year_built("42000", p)
+    assert got == {"0": 1950, "1": 2009, "2": None, "3": None, "4": None, "5": None}  # withheld looks like missing
+
+
+def test_reader_opens_only_at_the_scoring_commit(tmp_path, monkeypatch):
+    reg = tmp_path / "e186.json"
+    reg.write_text(json.dumps({"experiment": "E-186"}))
+    monkeypatch.setattr(P, "REGISTERED", reg)
+    p = _gated(tmp_path, [2009, 2015])
+    assert P.read_year_built("42000", p) == {"0": 2009, "1": None}  # registered but not scored
+    reg.write_text(json.dumps({"experiment": "E-186", "scoring_commit": "abc123"}))
+    assert P.read_year_built("42000", p) == {"0": 2009, "1": 2015}
+
+
+def test_reader_has_no_count_of_withheld_values():
+    assert not [n for n in dir(P) if "withheld" in n.lower() or n.lower().startswith("count")]
+
+
+def test_window_matches_the_draft_registration():
+    reg = json.loads(P.DRAFT.read_text())
+    assert reg["window"]["start"] == P.WINDOW_START == min(reg["test_set"]["origins"]) + 1
+    assert reg["experiment"] == "E-186" and reg["registered"] is None and reg["gate"] == "report_only"
+
+
+def test_square_area_and_centroid():
+    # a square of 0.001 degrees at latitude 40: about 364 ft by 279 ft
+    lon0, lat0, d = -77.0, 40.0, 0.001
+    ring = [[lon0, lat0], [lon0, lat0 + d], [lon0 + d, lat0 + d], [lon0 + d, lat0]]  # clockwise (ArcGIS outer ring)
+    lon, lat, area = P.ring_area_centroid([ring])
+    assert abs(lon - (lon0 + d / 2)) < 1e-9 and abs(lat - (lat0 + d / 2)) < 1e-9
+    ft_deg = P.EARTH_R_FT * 3.141592653589793 / 180
+    import math
+    want = (d * ft_deg) * (d * ft_deg * math.cos(math.radians(lat0 + d / 2)))
+    assert abs(area - want) / want < 1e-3
+    hole = [[lon0 + d / 4, lat0 + d / 4], [lon0 + 3 * d / 4, lat0 + d / 4], [lon0 + 3 * d / 4, lat0 + 3 * d / 4], [lon0 + d / 4, lat0 + 3 * d / 4]]
+    _, _, a2 = P.ring_area_centroid([ring, hole])
+    assert abs(a2 - 0.75 * want) / want < 1e-3
+
+
+def test_audit_residential_clauses_parse():
+    audit = json.loads(P.AUDIT.read_text())
+    for r in audit["counties"]:
+        if r["tier"] in ("P1", "P2"):
+            c = r["candidates"][r["chosen"]]
+            P.clause_fn(c["residential_clause"]["where"])
+            # every field the clause reads is kept, so the sanity check can run on the records
+            kept = {P.field_name(f) for f in P.plan()[r["geoid"]]["fields_kept"]}
+            for t in __import__("re").split(r"\s+AND\s+", c["residential_clause"]["where"]):
+                assert P._TERM.match(t)["f"] in kept, (r["county"], t)
+
+
+def test_clause_evaluation():
+    f = P.clause_fn("LAND_USE='1101' AND STYLE NOT IN ('10','09',' ')")
+    assert f({"LAND_USE": "1101", "STYLE": "01"}) and not f({"LAND_USE": "1101", "STYLE": "09"}) and not f({"LAND_USE": "1102", "STYLE": "01"})
+    g = P.clause_fn("LAND_USE_1 IN (101,110,111)")
+    assert g({"LAND_USE_1": "101"}) and g({"LAND_USE_1": "110.0"}) and not g({"LAND_USE_1": "120"})
+    h = P.clause_fn("category_code='1' AND building_code_description LIKE 'DET%'")
+    assert h({"category_code": "1", "building_code_description": "DET 2 STY"}) and not h({"category_code": "1", "building_code_description": "ROW 2 STY"})
+
+
+def test_record_folders_are_git_ignored():
+    for p in ("data/partc_parcels/42001/parcels.csv.gz", "data/partc_parcels/gated/42041_year_built.csv.gz"):
+        r = subprocess.run(["git", "check-ignore", "-q", p], cwd=ROOT)
+        assert r.returncode == 0, p
+
+
+def test_manifest_carries_no_record_or_personal_value():
+    if not P.MANIFEST.exists():
+        pytest.skip("no acquisition yet")
+    m = json.loads(P.MANIFEST.read_text())
+    text = json.dumps(m)
+    assert "year_built\":" not in text.replace("\"fields_gated\"", "")  # no year values, only field names
+    for g, rec in m["counties"].items():
+        assert not any(P.PERSONAL.search(f) for f in rec.get("fields_kept", [])), g
+        for pg in rec.get("pages", []) + rec.get("gated_pages", []):
+            assert set(pg) <= {"url_template", "offset", "sha256", "bytes", "rows"}, (g, sorted(pg))
