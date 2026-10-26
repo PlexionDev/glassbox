@@ -6613,7 +6613,17 @@
    "registered": "2026-10-26",
    "protocol": "validation/protocol_v2.json",
    "registration": "validation/registrations/e186_registration.json",
-   "decision": "pending"
+   "decision": "pending",
+   "pre_registration": {
+    "commit": "55ac49424966f6f3e43195e1ea40f6b78250d44e",
+    "branch": "stageC/parcel-work",
+    "pushed": "2026-10-26T12:23:02Z",
+    "path": "validation/registrations/e186_registration.json",
+    "registration_sha256": "c00b5abc7c35550f7f3a959b3c07ce94a9dd920a0888843939eb2f7f488d463b",
+    "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+    "p10_p50_p90": "not applicable"
+   },
+   "note": "Not scored (2026-10-26): the registration cannot be run as written, so the run stopped before any scoring step, with nothing improvised. (1) The registration scores E-186 only after the builder layer is frozen (builder_layer_interface.status), and the candidate's per-parcel pro forma, the benchmark's 'same steps and economics', R1 and R2 (residual land value) call that layer; R2 and R3 of docs/BUILDER-ECONOMICS-REBUILD.md are not built and E-184 is unscored (decision pending). (2) No E-186 scoring code exists, and the registration leaves open choices that scoring needs: the form of the one national uptake per feasible parcel-option, how the 80% ranges of H3 and H4 are made, and which options are legal on each parcel at each origin. Fixing them now would be design made at scoring time. The year-built gate was not lifted (no scoring_commit), no test-window outcome was read, and no results file was written. Paul's ruling says 'run it report-only now'; the registration's own timing waits for the builder layer, so how to proceed is Paul's call: score as registered after R2 and R3, or a pre-score amendment (as E-185's) that fixes the open choices, pushed before scoring."
   }
  ]
 }
