@@ -10,7 +10,8 @@ Why:    The Part A build stops at the first count below a registered minimum or 
         measured value or any parcel query.
 Inputs: validation/accuracy/partC_coverage_audit.json (usable list, geoids); validation/protocol_v2.json
         (eligible_lot_test minimums); validation/registrations/e185_registration.json (rule text, step-2 minimum).
-Output: validation/accuracy/e185_split_check.json. No locked or sealed path is read; no network call.
+Output: validation/accuracy/e185_split_check.json, with the split as amended by validation/accuracy/e185_amendment_2.json
+        (D-316: locked units moved to the test half). No locked or sealed path is read; no network call.
 Usage:  uv run python validation/accuracy/e185_split_check.py
 """
 
@@ -25,6 +26,7 @@ AUDIT = ROOT / "validation/accuracy/partC_coverage_audit.json"
 PROTOCOL = ROOT / "validation/protocol_v2.json"
 REGISTRATION = ROOT / "validation/registrations/e185_registration.json"
 OUT = ROOT / "validation/accuracy/e185_split_check.json"
+AMENDMENT_2 = ROOT / "validation/accuracy/e185_amendment_2.json"
 SALT = "glassbox-partA-2026-10-25"
 TEST_SHARE = 0.5
 # D-057 locked PA units as the registration lists them (docs/ACCURACY-PARTA-REGISTRATION.md section 6, row 2); the
@@ -35,6 +37,7 @@ LOCKED_PA = {
     "sibling_zoning": ["42001", "42025", "42045"],
 }
 STEP2_MIN_TEST_COUNTIES = 5  # registration section 2, step 2: fewer than 5 test counties with a measured flag
+BETA_MIN_DEV_COUNTIES = 5  # registration section 3.1: beta fitted only with a measured HOA indicator in at least 5 development counties
 
 
 def u(geoid: str) -> float:
@@ -58,11 +61,17 @@ def build() -> dict:
     test = [r["geoid"] for r in rows if r["half"] == "test"]
     dev = [r["geoid"] for r in rows if r["half"] == "development"]
     locked_in_dev = sorted({g for fam, ids in LOCKED_PA.items() for g in ids if g in dev})
+    # Amendment 2 (D-316): locked units the hash places in development move to the test half.
+    am = json.loads(AMENDMENT_2.read_text())
+    moved = sorted(g for g in locked_in_dev if g in am["holdout_as_amended"]["moved_to_test"])
+    test_am = sorted(test + moved)
+    dev_am = sorted(g for g in dev if g not in moved)
+    locked_left = sorted({g for ids in LOCKED_PA.values() for g in ids if g in dev_am})
     shortfalls = []
     for cid in ("A3", "A4"):
         need = comps[cid]["min_counties"]
-        if len(test) < need:
-            shortfalls.append({"component": cid, "min_counties": need, "test_counties_at_most": len(test),
+        if len(test_am) < need:
+            shortfalls.append({"component": cid, "min_counties": need, "test_counties_at_most": len(test_am),
                                "result_by_construction": "INSUFFICIENT EVIDENCE"})
     return {
         "experiment": "E-185",
@@ -77,7 +86,12 @@ def build() -> dict:
         "counties": rows,
         "counts": {"usable": len(rows), "test": len(test), "development": len(dev)},
         "shortfalls": shortfalls,
-        "step2_hoa_a3": {"min_test_counties_with_flag": STEP2_MIN_TEST_COUNTIES, "test_counties_at_most": len(test)},
+        "amendment_2": {"file": AMENDMENT_2.relative_to(ROOT).as_posix(), "sha256": sha256(AMENDMENT_2),
+                        "moved_to_test": moved, "test": test_am, "development": dev_am,
+                        "counts": {"test": len(test_am), "development": len(dev_am)},
+                        "locked_units_left_in_development": locked_left,
+                        "hoa_beta_fittable": len(dev_am) >= BETA_MIN_DEV_COUNTIES},
+        "step2_hoa_a3": {"min_test_counties_with_flag": STEP2_MIN_TEST_COUNTIES, "test_counties_at_most": len(test_am)},
         "locked_units_in_development": {
             "geoids": locked_in_dev,
             "families": {g: sorted(f for f, ids in LOCKED_PA.items() if g in ids) for g in locked_in_dev},
@@ -85,7 +99,7 @@ def build() -> dict:
         },
         "pass_possible": not shortfalls,
         "possible_results": ["FAIL", "INSUFFICIENT EVIDENCE"] if shortfalls else ["PASS", "FAIL", "INSUFFICIENT EVIDENCE"],
-        "status": "build stopped at this check under the stop rule (D-315): nothing downloaded, no measured value or parcel query, E-185 not scored",
+        "status": "the registered split stopped the build (D-315); amendment 2 (D-316) moves the locked units to test, filed before any download or measured value; E-185 stays unscored",
     }
 
 
