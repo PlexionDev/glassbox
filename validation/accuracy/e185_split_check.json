@@ -95,19 +95,48 @@
   {
    "component": "A3",
    "min_counties": 10,
-   "test_counties_at_most": 6,
+   "test_counties_at_most": 8,
    "result_by_construction": "INSUFFICIENT EVIDENCE"
   },
   {
    "component": "A4",
    "min_counties": 10,
-   "test_counties_at_most": 6,
+   "test_counties_at_most": 8,
    "result_by_construction": "INSUFFICIENT EVIDENCE"
   }
  ],
+ "amendment_2": {
+  "file": "validation/accuracy/e185_amendment_2.json",
+  "sha256": "6543d63344b91f381c9895e646abf355f9eaceb03e6b106ae48d7835fc95d707",
+  "moved_to_test": [
+   "42017",
+   "42063"
+  ],
+  "test": [
+   "42001",
+   "42015",
+   "42017",
+   "42019",
+   "42041",
+   "42063",
+   "42101",
+   "42121"
+  ],
+  "development": [
+   "42009",
+   "42053",
+   "42091"
+  ],
+  "counts": {
+   "test": 8,
+   "development": 3
+  },
+  "locked_units_left_in_development": [],
+  "hoa_beta_fittable": false
+ },
  "step2_hoa_a3": {
   "min_test_counties_with_flag": 5,
-  "test_counties_at_most": 6
+  "test_counties_at_most": 8
  },
  "locked_units_in_development": {
   "geoids": [
@@ -129,5 +158,5 @@
   "FAIL",
   "INSUFFICIENT EVIDENCE"
  ],
- "status": "build stopped at this check under the stop rule (D-315): nothing downloaded, no measured value or parcel query, E-185 not scored"
+ "status": "the registered split stopped the build (D-315); amendment 2 (D-316) moves the locked units to test, filed before any download or measured value; E-185 stays unscored"
 }

@@ -1,0 +1,86 @@
+{
+ "experiment": "E-185",
+ "amendment": 2,
+ "kind": "dated amendment before scoring (holdout split only)",
+ "date": "2026-11-05",
+ "decision": "D-316",
+ "ruling": "Paul (2026-11-05), verbatim: \"Do your recommendations and keep hammering.\" (decision 1: move the D-057 locked lot-room units Bucks 42017 and Indiana 42063 into the test half, by an amendment before scoring)",
+ "registration": "validation/registrations/e185_registration.json",
+ "registration_sha256": "57b8e4086cb4e1f10e4ae69017fd8e43b518a4ba2163dddc2dbc98b1678272d9",
+ "registration_unchanged": true,
+ "previous_amendment": {
+  "file": "validation/accuracy/e185_amendment_1.json",
+  "sha256": "ea7c5418df0f36146dc4dbd3c8ac94f48702a26f8e82e54a7302ac4734d3c664"
+ },
+ "protocol": "validation/protocol_v2.json",
+ "protocol_version": "2.3",
+ "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+ "nothing_scored": true,
+ "gating_thresholds_changed": false,
+ "why": "the registered hash split (sha256 rule on the Part C usable counties) puts two D-057 locked lot-room units, Bucks 42017 and Indiana 42063, in the development half; the registration says locked units may sit in the test half (never tuned on) and never move into development (docs/ACCURACY-PARTA-REGISTRATION.md section 6 row 2; registration leakage list)",
+ "computed_from": "county ids only (validation/accuracy/e185_split_check.py), before any download, any measured value or any parcel query; no locked or sealed file was opened (the locked ids are the ones the registration text lists)",
+ "split_registered": {
+  "test": [
+   "42001",
+   "42015",
+   "42019",
+   "42041",
+   "42101",
+   "42121"
+  ],
+  "development": [
+   "42009",
+   "42017",
+   "42053",
+   "42063",
+   "42091"
+  ]
+ },
+ "split_as_amended": {
+  "test": [
+   "42001",
+   "42015",
+   "42017",
+   "42019",
+   "42041",
+   "42063",
+   "42101",
+   "42121"
+  ],
+  "development": [
+   "42009",
+   "42053",
+   "42091"
+  ],
+  "names": {
+   "42001": "Adams",
+   "42009": "Bedford",
+   "42015": "Bradford",
+   "42017": "Bucks",
+   "42019": "Butler",
+   "42041": "Cumberland",
+   "42053": "Forest",
+   "42063": "Indiana",
+   "42091": "Montgomery",
+   "42101": "Philadelphia",
+   "42121": "Venango"
+  }
+ },
+ "holdout_as_amended": {
+  "unit": "market",
+  "episodes": [],
+  "states": [],
+  "rule": "test counties: sha256('glassbox-partA-2026-10-25|' + geoid) / 16^12 < 0.5 among Part C usable counties; development otherwise; a reader refuses test-county measured values until the scoring commit; amendment 2 (D-316): D-057 locked PA units that the hash places in development (lot room 42017 Bucks, 42063 Indiana) are moved to the test half, so no locked unit is development",
+  "moved_to_test": [
+   "42017",
+   "42063"
+  ]
+ },
+ "consequences": {
+  "a3_a4": "A3 and A4 remain INSUFFICIENT EVIDENCE by construction: 8 test counties is below 10, the protocol v2 minimum number of clusters (eligible_lot_test min_counties, minimum_counts.calibration_group.clusters); E-185 can end only as FAIL (A1 or A2) or INSUFFICIENT EVIDENCE",
+  "proxy_fits": "every proxy fit (rho_fit, the infrastructure logit, the HOA validation error term) rests on 3 development counties (Bedford, Forest, Montgomery); this is disclosed on every proxy step and in Model and Assumptions",
+  "hoa_beta": "beta = 0 for the HOA form term: it needs a measured HOA indicator in at least 5 development counties and only 3 exist; z is reported as a diagnostic",
+  "pass_possible": false
+ },
+ "does_not_change": "the registration file, amendment 1, any gating component or threshold, the salt, the seed, sample sizes, judgment values, central values or any freeze-3 value"
+}

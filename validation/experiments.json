@@ -6597,7 +6597,20 @@
      "yard_front_rear_ft, yard_side_ft, room_min_acres, sfha_share, steep_share and protected_share keep their ±40% ranges, labelled convention (±40%, D-299), no published range found"
     ],
     "does_not_change": "the registration file (validation/registrations/e185_registration.json, unchanged, SHA-256 in the amendment), any gating component (A1 to A4) or threshold, the split, seed, sample sizes, central values or any freeze-3 value; S1 is report-only",
-    "recorded_before_scoring": true
+    "recorded_before_scoring": true,
+    "amendment_2": {
+     "date": "2026-11-05",
+     "file": "validation/accuracy/e185_amendment_2.json",
+     "sha256": "6543d63344b91f381c9895e646abf355f9eaceb03e6b106ae48d7835fc95d707",
+     "why": "D-316 (Paul, 2026-11-05): the registered hash split put the D-057 locked lot-room units Bucks 42017 and Indiana 42063 in development, which the registration forbids; both move to the test half",
+     "what": [
+      "test half 8 counties (Adams, Bradford, Bucks, Butler, Cumberland, Indiana, Philadelphia, Venango); development 3 (Bedford, Forest, Montgomery)",
+      "A3 and A4 stay INSUFFICIENT EVIDENCE by construction (8 below the protocol minimum of 10 clusters); every proxy fit rests on 3 development counties (disclosed); HOA form term beta = 0"
+     ],
+     "does_not_change": "the registration file, amendment 1, gating components, thresholds, salt, seed, sample sizes or judgment values",
+     "recorded_before_scoring": true,
+     "before_any_download_or_measured_value": true
+    }
    }
   },
   {

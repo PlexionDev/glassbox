@@ -1,0 +1,50 @@
+{
+ "geoid": "42053",
+ "layer": {
+  "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ForestCounty/MapServer/3",
+  "where": "PROP_USE IN ('R','S')",
+  "definition": "single_unit_any",
+  "lot_field": "ACRES",
+  "lot_units": "acres",
+  "terms_class": "open",
+  "vintage": "2026-02"
+ },
+ "room_acres": {
+  "low": 0.069,
+  "central": 0.115,
+  "high": 0.161
+ },
+ "counts": {
+  "residential": {
+   "count": 6246,
+   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ForestCounty/MapServer/3/query?where=PROP_USE+IN+%28%27R%27%2C%27S%27%29&returnCountOnly=true&f=json",
+   "at": "2026-11-05T19:19:38Z",
+   "sha256": "885c7f27a18c4f6aa849e5db5200515c74e85f33841c9d5ec347cf2f0650b6a8"
+  },
+  "lot_ge_low": {
+   "count": 6225,
+   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ForestCounty/MapServer/3/query?where=%28PROP_USE+IN+%28%27R%27%2C%27S%27%29%29+AND+ACRES+%3E%3D+0.069&returnCountOnly=true&f=json",
+   "at": "2026-11-05T19:19:39Z",
+   "sha256": "d0fafd4620a000e32608cedcdff10258dd9c87f4f1287c4b269f1c6775fe6462"
+  },
+  "lot_ge_central": {
+   "count": 6129,
+   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ForestCounty/MapServer/3/query?where=%28PROP_USE+IN+%28%27R%27%2C%27S%27%29%29+AND+ACRES+%3E%3D+0.115&returnCountOnly=true&f=json",
+   "at": "2026-11-05T19:19:40Z",
+   "sha256": "2015062f94f67d06988952371db8ff33af3ed1565a3ef861886873ba5edf5518"
+  },
+  "lot_ge_high": {
+   "count": 5940,
+   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ForestCounty/MapServer/3/query?where=%28PROP_USE+IN+%28%27R%27%2C%27S%27%29%29+AND+ACRES+%3E%3D+0.161&returnCountOnly=true&f=json",
+   "at": "2026-11-05T19:19:41Z",
+   "sha256": "c5b5edb809a6a3f34459dd246dc113ffc613259253fa6305cf340715f062c726"
+  },
+  "lot_known": {
+   "count": 6245,
+   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ForestCounty/MapServer/3/query?where=%28PROP_USE+IN+%28%27R%27%2C%27S%27%29%29+AND+ACRES+%3E+0&returnCountOnly=true&f=json",
+   "at": "2026-11-05T19:19:42Z",
+   "sha256": "e192bebb3ba5e62c69f6ecff24de9ad37cbf9ff0a2f68988a70e4039939b6c60"
+  }
+ },
+ "not_measurable": "frontage, assessor footprint (living area, stories): the layer has neither field, so width and open area are not measured"
+}
