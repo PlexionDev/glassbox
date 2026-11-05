@@ -16,6 +16,16 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def _strip(r):
+    """Every field outside the district rows: district_increments, and the district part of yearly_outputs (D-318)."""
+    out = {k: v for k, v in r.items() if k not in ("run_id", "reproduce", "district_increments")}
+    if "yearly_outputs" in out:
+        y = {k: v for k, v in out["yearly_outputs"].items() if k != "districts"}
+        y["checks"] = {k: v for k, v in y["checks"].items() if k != "districts"}
+        out["yearly_outputs"] = y
+    return out
+
+
 def test_county_and_state_rows_unchanged(tmp_path):
     if not (ROOT / "validation/district_allocation.json").exists():
         pytest.skip("validation/district_allocation.json not built (python -m pipeline.district_allocation fit)")
@@ -30,7 +40,7 @@ def test_county_and_state_rows_unchanged(tmp_path):
     on, off = runs["on"], runs["off"]
     if "district_increments" not in on:
         pytest.skip("fixture data carry no district shares")
-    strip = lambda r: {k: v for k, v in r.items() if k not in ("run_id", "reproduce", "district_increments")}  # noqa: E731
+    strip = _strip
     assert json.dumps(strip(on), sort_keys=True) == json.dumps(strip(off), sort_keys=True)
     assert "allocation_uncertainty" in on["district_increments"] and "allocation_uncertainty" not in off["district_increments"]
     assert all(on["district_increments"]["checks"]["districts_sum_to_state_per_draw"].values())
@@ -76,7 +86,7 @@ def test_e176_split_changes_district_rows_only(tmp_path):
     on, off = runs["on"], runs["off"]
     if "district_increments" not in on:
         pytest.skip("fixture data carry no district shares")
-    strip = lambda r: {k: v for k, v in r.items() if k not in ("run_id", "reproduce", "district_increments")}  # noqa: E731
+    strip = _strip
     assert json.dumps(strip(on), sort_keys=True) == json.dumps(strip(off), sort_keys=True)
     au = on["district_increments"]["allocation_uncertainty"]
     assert au["experiment"] == "E-176" and au["districts_sum_to_county_per_draw"] and all(au["districts_sum_to_county_per_draw"].values())
