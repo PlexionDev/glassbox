@@ -314,8 +314,22 @@ def build() -> dict:
     live = {st: p for st in STATES if (p := _load(OUT / "live" / f"profile_{st}.json"))}
     if live:
         sl = max(p["scenario_ms"].get("slider: ADU after moving one assumption", 0) for p in live.values())
-        add("Speed", "Live state run (1,000 draws, cached sensitivity panel)", "≤ 5 s", max(round(p["total_ms"] / 1000, 1) for p in live.values()),
-            "meets" if max(p["total_ms"] for p in live.values()) <= 5000 else "misses", "outputs/live/profile_<fips>.json (`node cli/run.ts --live`)")
+        # D-317: the live run also loads its report blocks (demographics, long-range context, district increments) from
+        # the live cache when their inputs are unchanged; the detail says, per state, whether they were loaded or computed.
+        add("Speed", "Live state run (1,000 draws, cached sensitivity panel and report blocks, D-317)", "≤ 5 s", max(round(p["total_ms"] / 1000, 1) for p in live.values()),
+            "meets" if max(p["total_ms"] for p in live.values()) <= 5000 else "misses", "outputs/live/profile_<fips>.json (`node cli/run.ts --live`)",
+            {st: {"total_s": round(p["total_ms"] / 1000, 1), "live_cache": (p.get("live_cache") or {}).get("blocks"), "load_avg_1m": p.get("load_avg_1m")} for st, p in live.items()})
+        # D-317: the first live run after a code or input change computes the report blocks (cache cold); measured
+        # medians are recorded in validation/compute/live_speed_d317.json.
+        cold = (_load(V / "compute" / "live_speed_d317.json") or {}).get("states", {})
+        cold_s = {st: round(c["total_ms"]["after_cold_cache_off"] / 1000, 1) for st, c in cold.items() if c.get("total_ms", {}).get("after_cold_cache_off")}
+        if cold_s:
+            add("Speed", "Live state run, first run after a code or input change (report-block cache cold)", "≤ 5 s", max(cold_s.values()),
+                "meets" if max(cold_s.values()) <= 5 else "misses", "validation/compute/live_speed_d317.json (GLASSBOX_LIVE_CACHE=off node cli/run.ts --live)",
+                {st: {"total_s": v, "load_avg_1m": cold[st].get("load_avg_1m_cold")} for st, v in cold_s.items()})
+        else:
+            add("Speed", "Live state run, first run after a code or input change (report-block cache cold)", "≤ 5 s", None, "not yet measured",
+                "validation/compute/live_speed_d317.json")
         add("Speed", "Slider recompute: one scenario after moving one assumption (live draws, caches warm)", "≤ 300 ms (stretch ≤ 100 ms)", sl,
             "meets" if sl <= 300 else "misses", "outputs/live/profile_<fips>.json",
             {st: p["scenario_ms"] for st, p in live.items()})

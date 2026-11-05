@@ -30,6 +30,8 @@ import { assertAduTuningRows } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics, districtCountyShares, districtPyramids } from "./demographics-county.ts";
 import { basisPlaces, districtIncrements, placeSplitShares, type E181County } from "./district-increments.ts";
+import { loadavg } from "node:os";
+import { InputHash, liveCached, liveCodeKey, type CacheStatus } from "./live-cache.ts";
 import type { Grid } from "./district-split-e181.ts";
 import { impliedResponse as feeResponse } from "./fee-response.ts";
 import { noticeFor, suppressTerminal } from "./no-inspection.ts";
@@ -2512,7 +2514,21 @@ async function main(): Promise<void> {
   // Demographics (D-062): households formed, homes released by older owners, county balance 2027–2031.
   // Not run as of a past date (D-072): the projection inputs (Vintage 2025 estimates, ACS 2020–24) postdate any cutoff,
   // and retrocasts score permits, not households.
-  const demo: Awaited<ReturnType<typeof countyDemographics>> = asOf ? { counties: [], missing: [] } : await countyDemographics(DATA, stateFips, contexts.map((c) => c.geoid), params, seed);
+  // D-317: on the live path the costly report blocks (demographics, long-range context, district increments) are loaded
+  // from cli/live-cache.ts when every input they read hashes the same as a previous live run; any change computes them.
+  const LIVE_CACHE = !!values.live && process.env.GLASSBOX_LIVE_CACHE !== "off" && !asOf && !REFIT && !process.env.GLASSBOX_DISTRICT_DRAWS;
+  const liveStatus: Record<string, CacheStatus> = {};
+  const liveBase = () => new InputHash().add("code", liveCodeKey()).add("state", stateFips).add("seed", seed).add("draws", draws)
+    .add("flags", Object.fromEntries(Object.entries(values).filter(([k]) => k !== "out-dir")))
+    .add("env", Object.fromEntries(Object.entries(process.env).filter(([k]) => k.startsWith("GLASSBOX_")).sort(([a], [b]) => (a < b ? -1 : 1))))
+    .dir("assumptions").dir("bills/definitions").file(ALLOC_FILE).file(E176_FILE).file(E177_FILE).file(E181_FILE).file(E181_STATE_FILE).file("validation/county_successors.json");
+  const demoCached = asOf ? undefined : await liveCached({ on: LIVE_CACHE, block: "demographics", stateFips, key: () => {
+    const h = liveBase().add("geoids", contexts.map((c) => c.geoid)).add("params", params);
+    for (const t of ["population_county_age_sex", "life_tables_state", "projection_inputs_national", "acs5_households_age"]) h.file(`${DATA}/${t}.parquet`);
+    return h.digest();
+  } }, () => countyDemographics(DATA, stateFips, contexts.map((c) => c.geoid), params, seed));
+  if (demoCached) liveStatus.demographics = demoCached.status;
+  const demo: Awaited<ReturnType<typeof countyDemographics>> = demoCached ? demoCached.value : { counties: [], missing: [] };
   mark("demographics: county projections");
   const yIdx = years.map((y) => y - DEMO_BASE_YEAR);
   const releaseStateDraws = new Float64Array(draws);
@@ -2559,8 +2575,13 @@ async function main(): Promise<void> {
   // Not run as of a past date (the demographic inputs postdate any cutoff, D-072).
   // D-205: the long-range block's current-law district balance draws for 2027–2031 (central speed), for the district increments.
   let districtBaselineBalance2031: Record<"upper" | "lower", Map<string, Float64Array>> | undefined;
+  let lrKey: string | undefined; // D-317: the long-range block's live-cache key (the district block's key extends it)
   const longRangeOut = asOf ? { status: "not run as of a past date (reporting block; the demographic projection inputs postdate the cutoff)", label: LONG_RANGE_LABEL }
     : demo.counties.length === 0 ? { status: "not run: no county demographics for this state", label: LONG_RANGE_LABEL } : await (async () => {
+    const lrInputs = [adu, middle, parking, tod, fees, ...(feesLocal ? [feesLocal] : [])].map((r) => ({ scenario: r.scenario, counties: r.counties.map((c) => c.geoid), draws: r.countyYearDraws ?? null }));
+    const r = await liveCached({ on: LIVE_CACHE && !!demoCached?.key, block: "long_range", stateFips, key: () => liveBase().add("demographics", demoCached!.key).file(LR_PARAMS)
+      .add("years", years).add("contexts", contexts.map((c) => [c.geoid, c.name])).add("baseline", baseline.countyYearDraws ?? null).add("scenarios", lrInputs)
+      .add("vacant", valueGaps.map(({ c, r }) => [c.geoid, r.netVacantReturnsPerYear])).digest() }, async () => ({ out: await (async () => {
     const lrFile = parseYaml(readFileSync(LR_PARAMS, "utf8")) as AssumptionFile;
     const lrErrors = validateAssumptions(lrFile, LR_PARAMS);
     if (lrErrors.length) throw new Error(lrErrors.join("\n"));
@@ -2702,6 +2723,11 @@ async function main(): Promise<void> {
         "Release-speed alternatives multiply rates already sampled across their D-062 ranges, so some draws fall outside those ranges: they are behaviour alternatives, not parameter uncertainty.",
       ],
     };
+  })(), dbb: districtBaselineBalance2031 }));
+    liveStatus.long_range = r.status;
+    lrKey = r.key;
+    districtBaselineBalance2031 = r.value.dbb;
+    return r.value.out;
   })();
   mark("long-range context");
 
@@ -2878,6 +2904,14 @@ async function main(): Promise<void> {
   const DISTRICT_DRAWS = new Set((process.env.GLASSBOX_DISTRICT_DRAWS ?? "").split(",").filter(Boolean));
   const districtDraws: { ch: "lower" | "upper"; id: string; d: string; v: Float32Array }[] = [];
   const districtIncrementsOut = asOf ? undefined : await (async () => {
+    // D-317: the key extends the long-range key (the core scenario draws, the district baseline balance, the shares'
+    // table) with every other scenario's draws, the baseline draws, the county classes and the block-assignment tables.
+    const extra = ([["adu_all_types", aduAll], ["min_lot_size_scenario", lotSize], ["commercial_by_right_scenario", commercial], ["lot_size_cap_scenario", lotCap],
+      ["approval_clock_scenario", clock], ["single_stair_scenario", stair?.costChannel], ["manufactured_housing_scenario", mfd], ["office_conversion_scenario", officeConv ? true : undefined]] as [string, unknown][])
+      .map(([id, r]) => [id, !r ? null : typeof r !== "object" ? r : { counties: ((r as { counties?: { geoid: string }[] }).counties ?? []).map((c) => c.geoid), draws: (r as { countyYearDraws?: Float64Array[][] }).countyYearDraws ?? null }]);
+    const r = await liveCached({ on: LIVE_CACHE && !!lrKey, block: "district_increments", stateFips, key: () => liveBase().add("long_range", lrKey!).add("extra", extra)
+      .add("baseline", baseline.countyYearDraws ?? null).add("contexts", contexts.map((c) => [c.geoid, c.densityClass ?? null])).add("basis", DISTRICT_BASIS)
+      .file(`${DATA}/districts/sld_block_assignment.parquet`).file(`${DATA}/acs5_place_housing.parquet`).file(`${DATA}/acs5_households_age.parquet`).digest() }, async () => (await (async () => {
     const shares = await districtCountyShares(DATA, stateFips);
     if (!shares.upper.length && !shares.lower.length) return undefined;
     // D-229: one allocation basis for every run of the state: the places any bill run excludes (bills/definitions).
@@ -2951,6 +2985,9 @@ async function main(): Promise<void> {
     }
     if (E181_ON) (out as { scenarios: string[] }).scenarios = (out as { scenarios: string[] }).scenarios.filter((x) => x !== E181_BASELINE);
     return { ...out, ...(failed.length ? { failed_outputs: failed.map((k) => ({ output: k, reason: why })) } : {}), ...(Object.keys(notSplit).length ? { not_split: notSplit } : {}) };
+  })()) ?? null);
+    liveStatus.district_increments = r.status;
+    return r.value ?? undefined;
   })();
   const out = {
     run_id: id,
@@ -3369,7 +3406,7 @@ async function main(): Promise<void> {
   writeFileSync(`${OUT_DIR}/profile_${stateFips}.json`, JSON.stringify({
     state_fips: stateFips, run_id: id, draws, sensitivity_draws: SENSITIVITY_DRAWS,
     total_ms: Math.round(performance.now() - tStart), peak_rss_mb: Math.round(process.resourceUsage().maxRSS / 1024),
-    phases: prof, scenario_ms: scenarioMs,
+    phases: prof, scenario_ms: scenarioMs, ...(values.live ? { live_cache: { on: LIVE_CACHE, blocks: liveStatus }, load_avg_1m: Math.round(loadavg()[0]! * 100) / 100 } : {}),
   }, null, 2) + "\n");
 
   // D-157 no-inspection rule: for a masked state the JSON above is still written (golden tests need it), but no number
