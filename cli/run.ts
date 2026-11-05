@@ -32,6 +32,7 @@ import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemogra
 import { basisPlaces, districtIncrements, placeSplitShares, type E181County } from "./district-increments.ts";
 import { loadavg } from "node:os";
 import { InputHash, liveCached, liveCodeKey, type CacheStatus } from "./live-cache.ts";
+import { HISTORY_NOTE, YearlyCheck, districtYearDraws, plusYears, stateYears, type Allocate, type R as YR } from "./yearly-outputs.ts";
 import type { Grid } from "./district-split-e181.ts";
 import { impliedResponse as feeResponse } from "./fee-response.ts";
 import { noticeFor, suppressTerminal } from "./no-inspection.ts";
@@ -1953,6 +1954,10 @@ async function main(): Promise<void> {
   // each condition's baseline draws. ADU, missing-middle and TOD increments take no baseline input (scenarios() passes
   // baseCY to parking and fees only): under typical and expansion they are the same draws; under downturn they carry the
   // E-043 recession stress path (E-135, D-173), so they are rerun unless the run's own (headline) results already do.
+  // D-318: yearly outputs (cli/yearly-outputs.ts), read from the draws below; every unit's years are checked against its
+  // five-year draws and published figure (ycheck). Reporting only: no figure elsewhere in the run changes.
+  const ycheck = new YearlyCheck();
+  const econYearly: Record<string, unknown> = {};
   const economyOut = ECON ? timed("economy conditions", () => {
     const entry = (c: Economy) => {
       const b = c === ECONOMY ? baseline : runBase(input, draws, params, { economy: c });
@@ -1962,6 +1967,15 @@ async function main(): Promise<void> {
       const r = { adu: st ? st.adu() : adu, middle: st ? st.middle() : middle, tod: st ? st.tod() : tod, parking: sc ? sc.parking() : parking, fees: sc ? sc.fees() : fees, feesLocal: sc && documentedFees ? sc.feesLocal() : feesLocal };
       const all = aduAll ? (st ? sumAllTypes(r.adu, runTypes(stressed ? downturnEnv : undefined)) : aduAll) : undefined;
       const list = [r.adu, r.middle, r.parking, r.tod, r.fees, ...(r.feesLocal ? [r.feesLocal] : []), ...(all ? [all] : [])];
+      // D-318: the same figures by year (the current path, each increment, and the bill line from per-draw sums)
+      const bY = stateYears(b.countyYearDraws!, years.length, draws);
+      const bU = ycheck.unit(`economy:${c}:current_law`, `${c} current law`, bY, { five: b.stateTotalDraws, published: roundRange(b.state.total) });
+      econYearly[c] = { current_law: bU, scenarios: Object.fromEntries(list.map((x) => {
+        const xY = x.stateYearDraws ?? stateYears(x.countyYearDraws!, years.length, draws);
+        const add = ycheck.unit(`economy:${c}:added`, `${c} ${x.scenario}`, xY, { five: x.stateTotalDraws, published: roundRange(x.state.total) });
+        const wr = ycheck.unit(`economy:${c}:with_reform`, `${c} ${x.scenario} with reform`, plusYears(bY, xY), { five: addDraws(b.stateTotalDraws, x.stateTotalDraws), published: roundRange(range(addDraws(b.stateTotalDraws, x.stateTotalDraws))) });
+        return [x.scenario, { added_by_year: add.by_year, added_five_year_from_years: add.five_year_from_years, with_reform_by_year: wr.by_year, with_reform_five_year_from_years: wr.five_year_from_years }];
+      })) };
       return {
         condition: c, chosen: c === ECONOMY, label: ECON!.f.conditions[c].label, under: underEconomy(c),
         level_shift_by_county_type: ECON!.f.conditions[c].shift_by_type,
@@ -2903,7 +2917,7 @@ async function main(): Promise<void> {
   // (district_draws_<fips>.json), so two runs on the same draws can be compared draw by draw; no figure changes.
   const DISTRICT_DRAWS = new Set((process.env.GLASSBOX_DISTRICT_DRAWS ?? "").split(",").filter(Boolean));
   const districtDraws: { ch: "lower" | "upper"; id: string; d: string; v: Float32Array }[] = [];
-  const districtIncrementsOut = asOf ? undefined : await (async () => {
+  const districtIncrementsBlock = asOf ? undefined : await (async () => {
     // D-317: the key extends the long-range key (the core scenario draws, the district baseline balance, the shares'
     // table) with every other scenario's draws, the baseline draws, the county classes and the block-assignment tables.
     const extra = ([["adu_all_types", aduAll], ["min_lot_size_scenario", lotSize], ["commercial_by_right_scenario", commercial], ["lot_size_cap_scenario", lotCap],
@@ -2960,8 +2974,9 @@ async function main(): Promise<void> {
       e181: { counties: new Map(Object.entries(E181_STATE?.counties ?? {})), grids: (cls: string) => (E181_STATE?.grids[cls] ?? E181_STATE?.grids.all)! } }
       : ALLOC ? { seed, kappa: (g: string) => { const cls = clsOf(g); return (cls && ALLOC.kappa[cls]) ?? ALLOC.kappa.all ?? 0; },
       ...(ALLOC.zero_logit ? { experiment: ALLOC.experiment, zeroLogit: (g: string) => { const cls = clsOf(g); return ((cls && ALLOC.zero_logit![cls]) ?? ALLOC.zero_logit!.all)!; } } : {}) } : undefined;
+    const fiveDraws = new Map<string, Float64Array>(); // D-318: each district's five-year draws, for the yearly check (read only)
     const out = districtIncrements({ shares, outside, exclude: EXCLUDE, scenarios: scen, draws, baselineBalance2031: districtBaselineBalance2031, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}),
-      ...(DISTRICT_DRAWS.size ? { drawsSink: (ch: "lower" | "upper", id: string, d: string, v: Float64Array) => { if (DISTRICT_DRAWS.has(id)) districtDraws.push({ ch, id, d, v: Float32Array.from(v) }); } } : {}) });
+      drawsSink: (ch: "lower" | "upper", id: string, d: string, v: Float64Array) => { fiveDraws.set(`${ch}|${id}|${d}`, v); if (DISTRICT_DRAWS.has(id)) districtDraws.push({ ch, id, d, v: Float32Array.from(v) }); } });
     if (!haveBlocks && basisInRun.length) (out.allocation_basis as Record<string, unknown>).not_applied = "no 2020 block assignment in the data directory: whole-county ACS shares for the reached basis places (D-229)";
     // An accounting identity, not a test of the model: districts must add to the state draw by draw.
     const failed = Object.entries((out.checks as { districts_sum_to_state_per_draw: Record<string, boolean> }).districts_sum_to_state_per_draw).filter(([, ok]) => !ok).map(([k]) => k)
@@ -2984,11 +2999,86 @@ async function main(): Promise<void> {
       if (row.balance_2027_2031) delete row.balance_2027_2031[E181_BASELINE];
     }
     if (E181_ON) (out as { scenarios: string[] }).scenarios = (out as { scenarios: string[] }).scenarios.filter((x) => x !== E181_BASELINE);
-    return { ...out, ...(failed.length ? { failed_outputs: failed.map((k) => ({ output: k, reason: why })) } : {}), ...(Object.keys(notSplit).length ? { not_split: notSplit } : {}) };
+    // D-318: each district's homes by year, with the split's own per-draw weights (cli/yearly-outputs.ts), checked against
+    // the district's five-year draws and published figure; the bill line = district current path + increment, per draw.
+    const yearly = timed("yearly district outputs", () => {
+      const allocate: Allocate = (sh, sc, sink) => {
+        districtIncrements({ shares: sh, outside, exclude: EXCLUDE, scenarios: sc, draws, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}), drawsSink: sink });
+      };
+      type Row = { district: string; homes_added_five_year: Record<string, { reached: boolean | null; homes_added_five_year: YR | null } | undefined>; baseline_homes_permitted_five_year?: YR | null };
+      const rowsOf = (ch: "lower" | "upper") => new Map((out[ch] as Row[]).map((x) => [x.district, x]));
+      const rows = { lower: rowsOf("lower"), upper: rowsOf("upper") };
+      const failedSet = new Set(failed);
+      const dcheck = new YearlyCheck(); // kept with the block, so a live run that loads it from the cache still reports it
+      const res: Record<"lower" | "upper", Record<string, Record<string, unknown>>> = { lower: {}, upper: {} };
+      for (const ch of ["lower", "upper"] as const) for (const x of shares[ch]) res[ch][x.district] = { scenarios: {} };
+      const baseScen = scen.find((x) => x.id === E181_BASELINE);
+      const baseY = baseScen ? districtYearDraws({ shares, outside, inside: split?.inside, scenario: baseScen, draws, allocate }) : undefined;
+      if (baseY) for (const ch of ["lower", "upper"] as const) for (const [dist, y] of baseY[ch]) {
+        const pub = rows[ch].get(dist)?.baseline_homes_permitted_five_year;
+        res[ch][dist]!.current_law = failedSet.has(`${ch}:${E181_BASELINE}`) ? null
+          : dcheck.unit("districts:current_law", `${ch} ${dist} current law`, y, { five: fiveDraws.get(`${ch}|${E181_BASELINE}|${dist}`), published: pub ?? null });
+      }
+      for (const sx of scen) {
+        if (sx.id === E181_BASELINE) continue;
+        const y = districtYearDraws({ shares, outside, inside: split?.inside, scenario: sx, draws, allocate });
+        for (const ch of ["lower", "upper"] as const) for (const [dist, yd] of y[ch]) {
+          const h = rows[ch].get(dist)?.homes_added_five_year[sx.id];
+          const sc = res[ch][dist]!.scenarios as Record<string, unknown>;
+          if (failedSet.has(`${ch}:${sx.id}`) || !h || h.reached === null) { sc[sx.id] = { withheld: why }; continue; }
+          const add = dcheck.unit("districts:added", `${ch} ${dist} ${sx.id}`, yd, { five: fiveDraws.get(`${ch}|${sx.id}|${dist}`), published: h.homes_added_five_year });
+          const b = baseY?.[ch].get(dist);
+          const wr = b && res[ch][dist]!.current_law ? dcheck.unit("districts:with_reform", `${ch} ${dist} ${sx.id} with reform`, plusYears(b, yd)) : undefined;
+          sc[sx.id] = { reached: h.reached, added_by_year: add.by_year, added_five_year_from_years: add.five_year_from_years,
+            ...(wr ? { with_reform_by_year: wr.by_year, with_reform_five_year_from_years: wr.five_year_from_years } : {}) };
+        }
+      }
+      const list = (ch: "lower" | "upper") => Object.entries(res[ch]).map(([district, v]) => ({ district, ...("current_law" in v ? { current_law: v.current_law } : {}), scenarios: v.scenarios }));
+      return { lower: list("lower"), upper: list("upper"),
+        ...(baseY ? {} : { current_law: "not available: the run splits no current-law homes by district (E-181 off)" }), checks: dcheck.result() };
+    });
+    return { di: { ...out, ...(failed.length ? { failed_outputs: failed.map((k) => ({ output: k, reason: why })) } : {}), ...(Object.keys(notSplit).length ? { not_split: notSplit } : {}) }, yearly };
   })()) ?? null);
     liveStatus.district_increments = r.status;
     return r.value ?? undefined;
   })();
+  const districtYearly = districtIncrementsBlock?.yearly;
+  const districtIncrementsOut = districtIncrementsBlock?.di;
+  // D-318 (Paul 2026-11-05): yearly outputs for the state, counties, districts and economies, from the run's own draws.
+  const yearlyOut = timed("yearly outputs", () => {
+    const yList = [adu, middle, parking, tod, fees, ...(feesLocal ? [feesLocal] : []), ...(aduAll ? [aduAll] : [])].filter((x) => x.countyYearDraws);
+    const bY = stateYears(baseline.countyYearDraws!, years.length, draws);
+    const cur = ycheck.unit("state:current_law", "state current law", bY, { five: baseline.stateTotalDraws, published: roundRange(baseline.state.total) });
+    const pair = (fam: string, label: string, base: Float64Array[], inc: Float64Array[], five: { inc?: ArrayLike<number>; withReform?: ArrayLike<number> }, published: YR) => {
+      const add = ycheck.unit(`${fam}:added`, label, inc, { five: five.inc, published });
+      const wr = ycheck.unit(`${fam}:with_reform`, `${label} with reform`, plusYears(base, inc), { five: five.withReform });
+      return { added_by_year: add.by_year, added_five_year_from_years: add.five_year_from_years, with_reform_by_year: wr.by_year, with_reform_five_year_from_years: wr.five_year_from_years };
+    };
+    const state = { current_law: cur, scenarios: Object.fromEntries(yList.map((x) => [x.scenario,
+      pair("state", `state ${x.scenario}`, bY, x.stateYearDraws ?? stateYears(x.countyYearDraws!, years.length, draws), { inc: x.stateTotalDraws, withReform: addDraws(baseline.stateTotalDraws, x.stateTotalDraws) }, roundRange(x.state.total))])) };
+    const counties = baseline.counties.map((c, i) => {
+      const cy = baseline.countyYearDraws![i]!;
+      return { geoid: c.geoid, name: c.name,
+        current_law: ycheck.unit("counties:current_law", `county ${c.geoid} current law`, cy, { five: baseline.countyTotalDraws?.[i], published: roundRange(c.total) }),
+        scenarios: Object.fromEntries(yList.map((x) => {
+          const j = x.counties.findIndex((k) => k.geoid === c.geoid);
+          return [x.scenario, j < 0 ? null : pair("counties", `county ${c.geoid} ${x.scenario}`, cy, x.countyYearDraws![j]!, { inc: x.countyTotalDraws?.[j] }, roundRange(x.counties[j]!.total))];
+        })) };
+    });
+    const { checks: districtChecks, ...districts } = districtYearly ?? { checks: undefined };
+    const checks = { state_counties_economies: ycheck.result(), ...(districtChecks ? { districts: districtChecks } : {}) };
+    return {
+      decision: "D-318", years,
+      method: "Per year of the five-year window, from the run's simulation draws (no model change): P10, P50 and P90 of each year's draws for the current path (current law), the homes each scenario adds, and the scenario's line (with_reform). The line's range comes from the draws: per draw, the scenario path is the current path plus the increment, whose draws are the per-draw difference between the scenario path and the current path (paired draws); its percentiles are taken over the draws, never by stacking medians. Counties: the baseline's and each scenario's county draws. Districts: the district split's own per-draw weights (cli/district-increments.ts, unchanged) applied to each year of each county's draws (cli/yearly-outputs.ts). Medians by year do not add to the five-year median; the draws do (checks).",
+      history: HISTORY_NOTE,
+      scope: "State and counties: the scenarios in `scenarios` and adu_all_types_scenario when run. Districts: every scenario district_increments splits. Economies: statewide, for each condition of economy_conditions.",
+      state, counties,
+      districts: districtYearly ? districts : "not available: the run has no district split",
+      economies: ECON ? { conditions: econYearly, counties_and_districts: "not available: the runs carry county and district figures for the chosen economy only, so there is no five-year total under the other conditions to check years against" }
+        : "not run: economy conditions need --economy",
+      checks: { pass: checks.state_counties_economies.pass && (!districtChecks || districtChecks.pass), ...checks },
+    };
+  });
   const out = {
     run_id: id,
     reproduce: {
@@ -3377,6 +3467,7 @@ async function main(): Promise<void> {
       counties: hazardMath,
     },
     sensitivity,
+    yearly_outputs: yearlyOut,
   };
   // E-135 amendment 1: each lever block that took the downturn stress path says so, with the same label.
   if (SC_ENV) {

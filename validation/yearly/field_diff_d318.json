@@ -1,0 +1,105 @@
+{
+ "decision": "D-318",
+ "pass": true,
+ "rule": "only new top-level fields; every existing field byte-identical (the after file without the new fields, written as cli/run.ts writes it, equals the before file byte for byte)",
+ "runs": {
+  "pa-current": {
+   "pass": true,
+   "before": "outputs/yv/before/current/run_42.json",
+   "after": "outputs/yv/after/current/run_42.json",
+   "before_bytes": 9088900,
+   "after_bytes": 12627470,
+   "added_top_level_fields": [
+    "yearly_outputs"
+   ],
+   "added_nested_fields": [],
+   "removed_fields": [],
+   "changed_fields": [],
+   "existing_fields_byte_identical": true
+  },
+  "pa-hb2186": {
+   "pass": true,
+   "before": "outputs/yv/before/hb2186/run_42.json",
+   "after": "outputs/yv/after/hb2186/run_42.json",
+   "before_bytes": 9187563,
+   "after_bytes": 13267187,
+   "added_top_level_fields": [
+    "yearly_outputs"
+   ],
+   "added_nested_fields": [],
+   "removed_fields": [],
+   "changed_fields": [],
+   "existing_fields_byte_identical": true
+  },
+  "pa-sb1346": {
+   "pass": true,
+   "before": "outputs/yv/before/sb1346/run_42.json",
+   "after": "outputs/yv/after/sb1346/run_42.json",
+   "before_bytes": 9290445,
+   "after_bytes": 13800660,
+   "added_top_level_fields": [
+    "yearly_outputs"
+   ],
+   "added_nested_fields": [],
+   "removed_fields": [],
+   "changed_fields": [],
+   "existing_fields_byte_identical": true
+  },
+  "pa-hb2185": {
+   "pass": true,
+   "before": "outputs/yv/before/hb2185/run_42.json",
+   "after": "outputs/yv/after/hb2185/run_42.json",
+   "before_bytes": 9089713,
+   "after_bytes": 12628431,
+   "added_top_level_fields": [
+    "yearly_outputs"
+   ],
+   "added_nested_fields": [],
+   "removed_fields": [],
+   "changed_fields": [],
+   "existing_fields_byte_identical": true
+  },
+  "nh-current": {
+   "pass": true,
+   "before": "outputs/yv/before/nh/run_33.json",
+   "after": "outputs/yv/after/nh/run_33.json",
+   "before_bytes": 4763845,
+   "after_bytes": 6641171,
+   "added_top_level_fields": [
+    "yearly_outputs"
+   ],
+   "added_nested_fields": [],
+   "removed_fields": [],
+   "changed_fields": [],
+   "existing_fields_byte_identical": true
+  },
+  "golden-config-42": {
+   "pass": true,
+   "before": "outputs/yv/before/g42/run_42.json",
+   "after": "outputs/yv/after/g42/run_42.json",
+   "before_bytes": 9073916,
+   "after_bytes": 12575681,
+   "added_top_level_fields": [
+    "yearly_outputs"
+   ],
+   "added_nested_fields": [],
+   "removed_fields": [],
+   "changed_fields": [],
+   "existing_fields_byte_identical": true
+  },
+  "golden-config-33": {
+   "pass": true,
+   "before": "outputs/yv/before/g33/run_33.json",
+   "after": "outputs/yv/after/g33/run_33.json",
+   "before_bytes": 4751778,
+   "after_bytes": 6597884,
+   "added_top_level_fields": [
+    "yearly_outputs"
+   ],
+   "added_nested_fields": [],
+   "removed_fields": [],
+   "changed_fields": [],
+   "existing_fields_byte_identical": true
+  }
+ }
+}
