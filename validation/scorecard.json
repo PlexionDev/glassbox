@@ -1121,28 +1121,28 @@
    "area": "Speed",
    "metric": "Full state build, command line (production draws, sensitivity panel computed)",
    "target": "PA build < 2 min (Paul, D-064 amendment)",
-   "value": 34.3,
+   "value": 50.7,
    "status": "meets",
    "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 34.3,
+     "total_s": 50.7,
      "draws": 5000,
-     "peak_rss_mb": 1509,
+     "peak_rss_mb": 1680,
      "slowest_phase": {
-      "phase": "long-range context",
-      "ms": 13076,
-      "heap_mb": 95
+      "phase": "assemble and write output",
+      "ms": 26403,
+      "heap_mb": 173
      }
     },
     "33": {
-     "total_s": 13.8,
+     "total_s": 21.6,
      "draws": 5000,
-     "peak_rss_mb": 1041,
+     "peak_rss_mb": 1068,
      "slowest_phase": {
-      "phase": "long-range context",
-      "ms": 5166,
-      "heap_mb": 85
+      "phase": "assemble and write output",
+      "ms": 12528,
+      "heap_mb": 117
      }
     }
    }
@@ -1162,16 +1162,16 @@
       "long_range": "hit",
       "district_increments": "hit"
      },
-     "load_avg_1m": 5.92
+     "load_avg_1m": 3.46
     },
     "33": {
-     "total_s": 2.2,
+     "total_s": 2.0,
      "live_cache": {
       "demographics": "hit",
       "long_range": "hit",
       "district_increments": "hit"
      },
-     "load_avg_1m": 6.61
+     "load_avg_1m": 3.89
     }
    }
   },
@@ -1179,24 +1179,24 @@
    "area": "Speed",
    "metric": "Live state run, first run after a code or input change (report-block cache cold)",
    "target": "≤ 5 s",
-   "value": 10.8,
+   "value": 13.0,
    "status": "misses",
    "source": "validation/compute/live_speed_d317.json (GLASSBOX_LIVE_CACHE=off node cli/run.ts --live)",
    "detail": {
-    "33": {
-     "total_s": 5.3,
+    "42": {
+     "total_s": 13.0,
      "load_avg_1m": [
-      5.57,
-      5.74,
-      6.84
+      3.95,
+      3.69,
+      3.46
      ]
     },
-    "42": {
-     "total_s": 10.8,
+    "33": {
+     "total_s": 6.3,
      "load_avg_1m": [
-      4.33,
-      5.39,
-      5.92
+      3.92,
+      3.7,
+      3.89
      ]
     }
    }
@@ -1205,27 +1205,29 @@
    "area": "Speed",
    "metric": "Slider recompute: one scenario after moving one assumption (live draws, caches warm)",
    "target": "≤ 300 ms (stretch ≤ 100 ms)",
-   "value": 79,
+   "value": 72,
    "status": "meets",
    "source": "outputs/live/profile_<fips>.json",
    "detail": {
     "42": {
-     "adu": 287,
-     "adu other types": 283,
-     "middle": 131,
-     "parking": 78,
-     "tod": 127,
+     "adu": 253,
+     "adu other types": 245,
+     "middle": 121,
+     "parking": 73,
+     "tod": 122,
      "fees": 29,
-     "slider: ADU after moving one assumption": 79
+     "slider: ADU after moving one assumption": 72,
+     "yearly outputs": 314
     },
     "33": {
-     "adu": 151,
-     "adu other types": 89,
-     "middle": 30,
-     "parking": 18,
-     "tod": 27,
+     "adu": 144,
+     "adu other types": 81,
+     "middle": 28,
+     "parking": 16,
+     "tod": 25,
      "fees": 6,
-     "slider: ADU after moving one assumption": 26
+     "slider: ADU after moving one assumption": 25,
+     "yearly outputs": 46
     }
    }
   },

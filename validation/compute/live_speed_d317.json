@@ -211,5 +211,111 @@
   }
  },
  "first_run_after_a_change": "a cache miss computes every block (as before) and saves it: about the cold time; later live runs with the same inputs load the blocks",
- "changed_input_check": "--set dg_share_released_to_market=0.6: all three blocks missed, recomputed, and the run file equals the cache-off run byte for byte; the second run hit and was again identical"
+ "changed_input_check": "--set dg_share_released_to_market=0.6: all three blocks missed, recomputed, and the run file equals the cache-off run byte for byte; the second run hit and was again identical",
+ "d318_followup": {
+  "date": "2026-11-05",
+  "decision": "D-318",
+  "why": "the D-318 yearly outputs add work to every run, so the D-317 timings above are stale; these re-timings replace them in the scorecard (the D-317 figures stay as recorded)",
+  "commit": "641f915e (integration merge of stageG/yearly-outputs)",
+  "measured": "10-core Mac; each run started only when the 1-minute load average was under 4 (other sessions running); 3 interleaved cold and warm runs per state after one priming run, medians",
+  "commands": {
+   "warm": "node cli/run.ts --state <fips> --live",
+   "cold": "GLASSBOX_LIVE_CACHE=off node cli/run.ts --state <fips> --live",
+   "production_build": "make profile STATE=<fips> (production draws, sensitivity panel computed)"
+  },
+  "states": {
+   "42": {
+    "warm_ms": {
+     "median": 3805,
+     "runs": [
+      3836,
+      3805,
+      3804
+     ]
+    },
+    "cold_cache_off_ms": {
+     "median": 13022,
+     "runs": [
+      13148,
+      13022,
+      12968
+     ]
+    },
+    "d317_ms": {
+     "warm": 3813,
+     "cold": 10824
+    },
+    "load_avg_1m_before_each_run": {
+     "warm": [
+      3.75,
+      3.59,
+      3.96
+     ],
+     "cold": [
+      3.95,
+      3.69,
+      3.46
+     ]
+    },
+    "warm_runs_loaded_all_three_blocks": true
+   },
+   "33": {
+    "warm_ms": {
+     "median": 2035,
+     "runs": [
+      2038,
+      2035,
+      2007
+     ]
+    },
+    "cold_cache_off_ms": {
+     "median": 6340,
+     "runs": [
+      6343,
+      6340,
+      6312
+     ]
+    },
+    "d317_ms": {
+     "warm": 2151,
+     "cold": 5279
+    },
+    "load_avg_1m_before_each_run": {
+     "warm": [
+      3.77,
+      3.89,
+      3.9
+     ],
+     "cold": [
+      3.92,
+      3.7,
+      3.89
+     ]
+    },
+    "warm_runs_loaded_all_three_blocks": true
+   }
+  },
+  "production_build": {
+   "one run each, started with load under 4": {
+    "42": {
+     "total_ms": 50668,
+     "draws": 5000,
+     "peak_rss_mb": 1680,
+     "yearly_district_outputs_ms": 14425,
+     "yearly_outputs_ms": 1864
+    },
+    "33": {
+     "total_ms": 21587,
+     "draws": 5000,
+     "peak_rss_mb": 1068,
+     "yearly_district_outputs_ms": 7540,
+     "yearly_outputs_ms": 262
+    }
+   },
+   "d317_scorecard_value_s": {
+    "42": 34.3,
+    "33": 13.8
+   }
+  }
+ }
 }
