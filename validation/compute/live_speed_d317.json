@@ -99,6 +99,11 @@
     "scenario_ms.*",
     "live_cache (new)",
     "load_avg_1m (new)"
+   ],
+   "load_avg_1m_cold": [
+    5.57,
+    5.74,
+    6.84
    ]
   },
   "42": {
@@ -197,6 +202,11 @@
     "scenario_ms.*",
     "live_cache (new)",
     "load_avg_1m (new)"
+   ],
+   "load_avg_1m_cold": [
+    4.33,
+    5.39,
+    5.92
    ]
   }
  },

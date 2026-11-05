@@ -1177,6 +1177,32 @@
   },
   {
    "area": "Speed",
+   "metric": "Live state run, first run after a code or input change (report-block cache cold)",
+   "target": "≤ 5 s",
+   "value": 10.8,
+   "status": "misses",
+   "source": "validation/compute/live_speed_d317.json (GLASSBOX_LIVE_CACHE=off node cli/run.ts --live)",
+   "detail": {
+    "33": {
+     "total_s": 5.3,
+     "load_avg_1m": [
+      5.57,
+      5.74,
+      6.84
+     ]
+    },
+    "42": {
+     "total_s": 10.8,
+     "load_avg_1m": [
+      4.33,
+      5.39,
+      5.92
+     ]
+    }
+   }
+  },
+  {
+   "area": "Speed",
    "metric": "Slider recompute: one scenario after moving one assumption (live draws, caches warm)",
    "target": "≤ 300 ms (stretch ≤ 100 ms)",
    "value": 79,
