@@ -19,12 +19,13 @@ body { margin: 0; font-family: var(--hero-font); color: var(--hero-ink); backgro
 .ws-field-wide select { min-width: 230px; }
 .ws-share { font: inherit; font-size: 14px; font-weight: 600; height: 42px; padding: 0 14px; border-radius: var(--hero-radius-control); border: 0; background: var(--hero-primary); color: var(--hero-primary-fg); cursor: pointer; }
 
-.ws-grid { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(300px, 1fr); grid-template-areas: "tl five" "tl map" "pol map"; gap: 16px; margin-top: 16px; }
+.ws-grid { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(300px, 1fr); grid-template-areas: "tl five" "tl map" "pol map" "fun fun"; gap: 16px; margin-top: 16px; }
 .ws-card { background: var(--hero-card); border-radius: var(--hero-radius-card); box-shadow: var(--hero-card-shadow); padding: 18px 20px; min-width: 0; }
 .ws-timeline-card { grid-area: tl; position: relative; }
 .ws-five { grid-area: five; }
 .ws-map-card { grid-area: map; }
 .ws-policy { grid-area: pol; }
+.ws-funnel { grid-area: fun; }
 .ws-h1 { font-family: var(--hero-font-display); font-size: 24px; margin: 0 0 4px; letter-spacing: -0.01em; }
 .ws-h2 { font-size: 18px; margin: 0 0 6px; }
 .ws-sub { font-size: 14px; color: var(--hero-muted); margin: 0 0 10px; line-height: 1.45; }
@@ -56,7 +57,9 @@ body { margin: 0; font-family: var(--hero-font); color: var(--hero-ink); backgro
 .ws-median { fill: none; stroke: var(--ws-median); stroke-width: 2.5; }
 .ws-add { fill: var(--ws-added); }
 .ws-swatch.ws-add-sw { background: var(--ws-added-strong); }
-.ws-polline { fill: none; stroke: var(--ws-added-strong); stroke-width: 2; stroke-dasharray: 5 3; }
+.ws-polline { fill: none; stroke: var(--ws-added-strong); stroke-width: 2.5; }
+.ws-polband { fill: var(--ws-pol-band); stroke: var(--ws-added-strong); stroke-width: 1; stroke-dasharray: 3 3; stroke-opacity: 0.6; }
+.ws-swatch.ws-pol-sw { background: var(--ws-pol-band); border: 2px solid var(--ws-added-strong); }
 .ws-gap { fill: var(--ws-gap); }
 .ws-now { stroke: var(--hero-muted); stroke-width: 1; stroke-dasharray: 2 3; }
 .ws-grid { stroke: var(--hero-line); stroke-width: 1; }
@@ -64,7 +67,7 @@ body { margin: 0; font-family: var(--hero-font); color: var(--hero-ink); backgro
 .ws-hover { stroke: var(--hero-ink-soft); stroke-width: 1; }
 .ws-brush { fill: var(--ws-brush); }
 .ws-tip { position: absolute; top: 46px; right: 12px; max-width: 360px; background: var(--hero-primary); color: var(--hero-primary-fg); border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.4; display: grid; gap: 2px; pointer-events: none; box-shadow: var(--hero-card-shadow); }
-.ws-tip small { opacity: 0.75; font-size: 11.5px; }
+.ws-tip small { opacity: 0.75; font-size: 11.5px; overflow-wrap: anywhere; }
 .ws-chart-note { margin-top: 2px; }
 .ws-fivebox { position: absolute; top: 120px; display: grid; gap: 3px; align-content: start; font-size: 12px; line-height: 1.35; color: var(--hero-ink); background: var(--ws-band); border: 1px dashed var(--ws-median); border-radius: 8px; padding: 8px; min-height: 120px; }
 .ws-fivebox small { color: var(--hero-muted); }
@@ -74,13 +77,43 @@ body { margin: 0; font-family: var(--hero-font); color: var(--hero-ink); backgro
 .ws-table th, .ws-table td { border-bottom: 1px solid var(--hero-line); padding: 3px 8px; text-align: right; }
 .ws-table th[scope="row"] { text-align: left; }
 
+/* Funnel: official figures beside the next-version eligible-lot stack */
+.ws-h3 { font-size: 15px; margin: 0 0 6px; }
+.ws-funnel-cols { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2.2fr); gap: 16px; margin-top: 8px; }
+.ws-funnel-col { border: 1px solid var(--hero-line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.ws-funnel-next { border-style: dashed; border-color: var(--ws-next-line); background: var(--ws-next-bg); }
+.ws-badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 3px 10px; margin: 0 0 10px; }
+.ws-badge-official { background: var(--hero-badge-high-bg); color: var(--hero-badge-high-fg); }
+.ws-badge-next { background: var(--hero-badge-medium-bg); color: var(--hero-badge-medium-fg); }
+.ws-dl-tight { font-size: 13.5px; gap: 4px 10px; }
+.ws-range { color: var(--hero-muted); font-size: 0.92em; }
+.ws-stages { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
+.ws-stage { display: grid; gap: 4px; }
+.ws-stage-head { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; font-size: 14px; }
+.ws-stage-id { font-family: var(--hero-font-mono, monospace); font-size: 12px; font-weight: 700; color: var(--hero-ink-soft); }
+.ws-stage-name { color: var(--hero-ink); }
+.ws-stage-count { text-align: right; white-space: nowrap; }
+.ws-stage-track { display: block; height: 8px; border-radius: 999px; background: var(--ws-gap); margin-left: 42px; overflow: hidden; }
+.ws-stage-bar { display: block; height: 100%; border-radius: 999px; background: var(--ws-next-bar); }
+.ws-st-na .ws-stage-bar { background: var(--ws-next-bar-na); }
+.ws-st-na .ws-stage-name::after { content: " (not available)"; color: var(--hero-muted); font-style: italic; }
+.ws-st-part .ws-stage-name::after { content: " (partial)"; color: var(--hero-muted); }
+.ws-stage-more { margin-left: 42px; font-size: 12.5px; color: var(--hero-ink-soft); }
+.ws-stage-more summary { cursor: pointer; }
+.ws-stage-more .ws-dl { margin-top: 6px; }
+.ws-judgment td, .ws-judgment th { text-align: left; vertical-align: top; }
+.mono { font-family: var(--hero-font-mono, monospace); font-size: 12px; }
+
 /* Map */
 .ws-map { height: 340px; border-radius: 14px; overflow: hidden; }
 
 @media (max-width: 980px) {
   .ws { padding: 8px; }
   .ws-bar { position: static; }
-  .ws-grid { grid-template-columns: 1fr; grid-template-areas: "tl" "five" "map" "pol"; }
+  .ws-grid { grid-template-columns: 1fr; grid-template-areas: "tl" "five" "fun" "map" "pol"; }
+  .ws-funnel-cols { grid-template-columns: 1fr; }
+  .ws-stage-head { grid-template-columns: 34px minmax(0, 1fr); }
+  .ws-stage-count { grid-column: 2; text-align: left; white-space: normal; }
   .ws-field, .ws-field select, .ws-field-wide select { min-width: 0; width: 100%; }
   .ws-field { flex: 1 1 140px; }
 }

@@ -2,8 +2,9 @@
  * The workspace (docs/GLASSBOX-DASHBOARD-SPEC.md Section 2), /workspace/: one live view with four linked areas: the
  * question bar (State, Geography, Policy, Economy), the timeline (Section 3), the map, and the policy panel (a placeholder
  * until levers arrive). Changing any one updates the others, and the whole view is kept in the address (shareable).
- * Every figure comes from app/public/bundles/pa (answers.json through the app's reader; history.json and workspace.json,
- * checked by the Rules Gate's number check); missing figures read "not available".
+ * Every figure comes from app/public/bundles/pa (answers.json through the app's reader; history.json, workspace.json and
+ * next_funnel.json, checked by the Rules Gate's number check); missing figures read "not available". Below the timeline,
+ * the funnel card sets the official figures beside the next-version eligible-lot stack (read-only).
  */
 import { useEffect, useMemo, useState } from "react";
 import { ECONOMY_LABEL, confidenceLabel, type AnswersFile, type Economy } from "../../../lib/answers.ts";
@@ -14,11 +15,12 @@ import {
   type Cite, type GeoKind, type HistoryFile, type PolicyId, type View, type WorkspaceFile,
 } from "../../../lib/workspace.ts";
 import { useAnswers } from "../useAnswers.ts";
+import type { NextFunnelFile } from "../../../lib/funnel.ts";
+import { Funnel } from "./Funnel.tsx";
 import { Timeline } from "./Timeline.tsx";
 import { WorkspaceMap, areasFor, type WsGeo } from "./WorkspaceMap.tsx";
 
 const BASE = import.meta.env.BASE_URL;
-const PENDING = "Pending accounting update: this bill's result combines several housing types and may change slightly when a pending accounting fix is approved. Shown here: the model freeze 3 figures.";
 
 function billShort(label: string): string {
   return label.replace(/\s*\(.*\)\s*$/, "");
@@ -28,12 +30,14 @@ export function Workspace() {
   const pa = useAnswers("pa");
   const [hist, setHist] = useState<HistoryFile | null>(null);
   const [ws, setWs] = useState<WorkspaceFile | null>(null);
+  const [nf, setNf] = useState<NextFunnelFile | null>(null);
   const [geo, setGeo] = useState<WsGeo | null>(null);
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => {
     const r = fetchReader(`${BASE}bundles/pa`);
     r.json("history.json").then((x) => setHist(x as HistoryFile)).catch((e: unknown) => setErr(String(e)));
     r.json("workspace.json").then((x) => setWs(x as WorkspaceFile)).catch((e: unknown) => setErr(String(e)));
+    r.json("next_funnel.json").then((x) => setNf(x as NextFunnelFile)).catch((e: unknown) => setErr(String(e)));
     fetchReader(`${BASE}hero`).json("geo.json").then((x) => setGeo(x as WsGeo)).catch((e: unknown) => setErr(String(e)));
   }, []);
   const lastYear = ws ? ws.forecast_years[ws.forecast_years.length - 1]! : 2031;
@@ -54,7 +58,7 @@ export function Workspace() {
   }, [geo, view.geo.kind]);
 
   if (err) return <main className="ws"><p role="alert" className="ws-note">The workspace could not load its files: {err}</p></main>;
-  if (!answers || !hist || !ws || !geo) return <main className="ws"><p aria-live="polite" className="ws-note">Loading the workspace.</p></main>;
+  if (!answers || !hist || !ws || !geo || !nf) return <main className="ws"><p aria-live="polite" className="ws-note">Loading the workspace.</p></main>;
 
   const choice = view.policy === "current" ? null : answers.choices.find((c) => c.id === view.policy) ?? null;
   const history = historyFor(hist, view.geo);
@@ -64,7 +68,11 @@ export function Workspace() {
   const period = `${fy[0]} to ${fy[fy.length - 1]}`;
   const policyLabel = choice ? billShort(choice.label) : null;
   const conf = choice && view.geo.kind === "state" ? confidenceLabel(answers, choice, view.economy) : null;
-  const economyNote = view.economy !== "typical" ? `Year by year under ${view.economy === "expansion" ? "an expansion" : "a downturn"}: not available (the freeze-3 runs give five-year totals for each economy, and year-by-year paths for the typical economy only).` : null;
+  const economyNote = view.economy !== "typical" && view.geo.kind !== "state" ? `Year by year under ${view.economy === "expansion" ? "an expansion" : "a downturn"}: not available for counties and districts (the runs carry their figures for the typical economy only; year-by-year paths under each economy are statewide).` : null;
+  const eligibleState = (() => {
+    const s = choice?.math.steps.find((x) => /^eligible_lots\b/.test(x.source ?? ""));
+    return s ? { label: s.label, value: s.value, source: s.source ?? "" } : null;
+  })();
 
   const fig = (c: Cite | null, what: string) => {
     const q = triple(c);
@@ -116,7 +124,7 @@ export function Workspace() {
       <main className="ws-grid">
         <section className="ws-card ws-timeline-card" id="ws-timeline" aria-labelledby="ws-tl-title">
           <h1 id="ws-tl-title" className="ws-h1">{name}: homes permitted per year</h1>
-          <p className="ws-sub">History: Census building permits, {hist.years[0]} to {hist.years[hist.years.length - 1]}, by building type{view.geo.kind === "state" ? " (sum of the county files)" : view.geo.kind === "county" ? "" : " (place files allocated to districts by the E-181 location basis)"}. Path: {period}, if nothing changes{policyLabel ? `, and added homes under ${policyLabel}` : ""}; {ECONOMY_LABEL[view.economy].toLowerCase()} economy. ADUs: {hist.adu}.</p>
+          <p className="ws-sub">History: Census building permits, {hist.years[0]} to {hist.years[hist.years.length - 1]}, by building type{view.geo.kind === "state" ? " (sum of the county files)" : view.geo.kind === "county" ? "" : " (place files allocated to districts by the E-181 location basis)"}. Path: {period}, if nothing changes{policyLabel ? (forecast?.withPolicyByYear ? `, and with ${policyLabel} (each line with its own 80% range from the simulated futures)` : `, and added homes under ${policyLabel} over five years`) : ""}; {ECONOMY_LABEL[view.economy].toLowerCase()} economy. ADUs: {hist.adu}.</p>
           <Timeline history={history} forecast={forecast} w={ws} from={view.from} to={view.to} onZoom={(from, to) => set({ from, to })}
             policyLabel={policyLabel} typeLabels={hist.types} economyNote={economyNote} />
           {history?.unplaced && history.unplaced.some((v) => v > 0) && (
@@ -130,15 +138,23 @@ export function Workspace() {
           <dl className="ws-dl">
             <dt>If nothing changes</dt><dd>{fig(forecast?.currentFive ?? null, "current law, five years")}</dd>
             {choice && <>
-              <dt>With {policyLabel}</dt><dd>{view.geo.kind === "state" ? fig(forecast?.withPolicyFive ?? null, `with ${policyLabel}, five years`) : <span className="ws-na">not available for this area</span>}</dd>
+              <dt>With {policyLabel}</dt><dd>{forecast?.withPolicyFive ? fig(forecast.withPolicyFive, `with ${policyLabel}, five years`) : <span className="ws-na">not available for this area and economy</span>}</dd>
               <dt>Added homes under {policyLabel}</dt>
               <dd>{forecast?.reached === false ? <span>0 homes: {policyLabel} does not reach this district</span> : fig(forecast?.addedFive ?? null, `added homes under ${policyLabel}, five years`)}</dd>
             </>}
           </dl>
           {choice?.sensitivity_note && <p className="ws-caveat">{choice.sensitivity_note}</p>}
-          {choice && <p className="ws-caveat ws-pending">{PENDING}</p>}
           {(view.geo.kind === "house" || view.geo.kind === "senate") && <p className="ws-note">District figures: each county's draws split over its district parts by where homes were built (E-181), as in the published district results.</p>}
-          <p className="ws-src">Sources: freeze-3 runs {Object.values(ws.runs).map((r) => r.run_id).join(", ")} (model {answers.runs.current?.model_code_sha256}); Census Building Permits Survey. Hover a figure for its exact source.</p>
+          <p className="ws-src">Sources: published runs {Object.values(ws.runs).map((r) => r.run_id).join(", ")} (model {ws.model_code_sha256}: model freeze 3 with the approved Phase B shared-lot accounting, D-292), their yearly figures (D-318); Census Building Permits Survey. Hover a figure for its exact source.</p>
+        </section>
+
+        <section className="ws-card ws-funnel" aria-labelledby="ws-fun-title">
+          <h2 id="ws-fun-title" className="ws-h2">Funnel: eligible lots to likely built</h2>
+          <Funnel f={nf} w={ws} geo={view.geo} policy={view.policy} policyLabel={policyLabel} areaName={name}
+            eligibleLots={view.geo.kind === "county" && view.geo.id ? ws.counties[view.geo.id]?.eligible_lots ?? null : null}
+            eligibleState={view.geo.kind === "state" ? eligibleState : null}
+            addedFive={forecastFor(ws, view.geo, view.policy, "typical")?.addedFive ?? null} />
+          {view.economy !== "typical" && <p className="ws-note">The funnel is shown for the typical economy, whatever the economy chosen above.</p>}
         </section>
 
         <section className="ws-card ws-map-card" aria-label="Map">

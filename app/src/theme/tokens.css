@@ -99,6 +99,11 @@
   --ws-added-strong: #1d8a5c;
   --ws-gap: rgba(93, 110, 130, 0.12);
   --ws-brush: rgba(47, 99, 230, 0.12);
+  --ws-pol-band: rgba(32, 140, 96, 0.14);
+  --ws-next-bg: #fffaf0;
+  --ws-next-line: #d9b25f;
+  --ws-next-bar: #c98a1b;
+  --ws-next-bar-na: repeating-linear-gradient(45deg, #e2c58a 0 4px, #f6ead2 4px 8px);
 }
 @media (prefers-color-scheme: dark) {
   :root {

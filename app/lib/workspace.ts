@@ -3,7 +3,9 @@
  * the five-year panel show for a geography, policy and economy.
  *
  * What: reads app/public/bundles/pa/history.json (Census BPS permits by type, pipeline/workspace_history.py) and
- *       app/public/bundles/pa/workspace.json (freeze-3 forecast cites, app/scripts/build-workspace.ts). Every figure is
+ *       app/public/bundles/pa/workspace.json (published-run forecast cites with the D-318 yearly fields,
+ *       app/scripts/build-workspace.ts) and app/public/bundles/pa/next_funnel.json (the next-version Part A stack,
+ *       app/scripts/build-next-funnel.ts). Every figure is
  *       read as stored; where a file has no figure the result is null and the screen says "not available". The only
  *       arithmetic is display arithmetic on history counts (a year's total over its building types, a district's
  *       unplaced count over its counties), stated where shown.
@@ -42,12 +44,25 @@ export interface HistoryFile {
   unplaced_by_county: Record<string, number[]>;
   district_counties: Record<"house" | "senate", Record<string, string[]>>;
 }
+export interface PolicyCites {
+  /** Five-year added homes per economy (null where the run carries none for this area and economy). */
+  added_five_year: Five;
+  /** By year, typical economy (yearly_outputs, D-318); the line's range is from the draws, not stacked medians. */
+  added_by_year: Cite | null;
+  with_policy_by_year: Cite | null;
+  with_policy_five_year: Cite | null;
+  reached?: boolean;
+}
 export interface WorkspaceFile {
   forecast_years: number[];
-  runs: Record<string, { path: string; run_id: string; sha256: string; command: string }>;
-  state: { current: { by_year: Cite | null; five_year: Five }; policy: Record<string, { added_by_year: Cite | null; added_five_year: Five; with_policy_five_year: Five }> };
-  counties: Record<string, { name: string; current: { by_year: Cite | null; five_year: Cite | null }; policy: Record<string, Five> }>;
-  districts: Record<"house" | "senate", Record<string, { current: { five_year: Cite | null }; policy: Record<string, Five & { reached?: boolean }> }>>;
+  model_code_sha256: string;
+  runs: Record<string, { path: string; run_id: string; sha256: string; file_sha256?: string; command: string }>;
+  state: {
+    current: { by_year: Five; five_year: Five };
+    policy: Record<string, { added_by_year: Five; with_policy_by_year: Five; added_five_year: Five; with_policy_five_year: Five }>;
+  };
+  counties: Record<string, { name: string; current: { by_year: Cite | null; five_year: Cite | null }; eligible_lots: Cite | null; policy: Record<string, PolicyCites> }>;
+  districts: Record<"house" | "senate", Record<string, { current: { by_year: Cite | null; five_year: Cite | null }; policy: Record<string, PolicyCites> }>>;
 }
 
 // ---------------------------------------------------------------- URL
@@ -110,12 +125,19 @@ export interface ForecastSeries {
   currentByYear: Cite | null;
   currentFive: Cite | null;
   addedByYear: Cite | null;
+  /** The line with the policy by year, its own P10, P50 and P90 from the draws (D-318). */
+  withPolicyByYear: Cite | null;
   addedFive: Cite | null;
   withPolicyFive: Cite | null;
   /** District and bill: false where the bill reaches no home in the district. */
   reached: boolean | null;
 }
 
+/**
+ * The series for a geography, policy and economy. By year: the state under each economy; counties and districts under
+ * the typical economy only (the runs carry no county or district figures under the other economies to check years
+ * against, D-318), so there the five-year figures stand alone.
+ */
 export function forecastFor(w: WorkspaceFile, geo: Geo, policy: PolicyId, economy: Economy): ForecastSeries | null {
   const years = w.forecast_years;
   const typical = economy === "typical";
@@ -123,38 +145,27 @@ export function forecastFor(w: WorkspaceFile, geo: Geo, policy: PolicyId, econom
     const p = policy === "current" ? null : w.state.policy[policy];
     return {
       years,
-      currentByYear: typical ? w.state.current.by_year : null,
+      currentByYear: w.state.current.by_year[economy] ?? null,
       currentFive: w.state.current.five_year[economy] ?? null,
-      addedByYear: p && typical ? p.added_by_year : null,
+      addedByYear: p ? p.added_by_year[economy] ?? null : null,
+      withPolicyByYear: p ? p.with_policy_by_year[economy] ?? null : null,
       addedFive: p ? p.added_five_year[economy] ?? null : null,
       withPolicyFive: p ? p.with_policy_five_year[economy] ?? null : null,
       reached: null,
     };
   }
   if (!geo.id) return null;
-  if (geo.kind === "county") {
-    const c = w.counties[geo.id];
-    if (!c) return null;
-    return {
-      years,
-      currentByYear: typical ? c.current.by_year : null,
-      currentFive: typical ? c.current.five_year : null,
-      addedByYear: null,
-      addedFive: policy === "current" ? null : c.policy[policy]?.[economy] ?? null,
-      withPolicyFive: null,
-      reached: null,
-    };
-  }
-  const d = w.districts[geo.kind][geo.id];
-  if (!d) return null;
-  const p = policy === "current" ? null : d.policy[policy];
+  const unit = geo.kind === "county" ? w.counties[geo.id] : w.districts[geo.kind][geo.id];
+  if (!unit) return null;
+  const p = policy === "current" ? null : unit.policy[policy] ?? null;
   return {
     years,
-    currentByYear: null,
-    currentFive: typical ? d.current.five_year : null,
-    addedByYear: null,
-    addedFive: p ? p[economy] ?? null : null,
-    withPolicyFive: null,
+    currentByYear: typical ? unit.current.by_year : null,
+    currentFive: typical ? unit.current.five_year : null,
+    addedByYear: p && typical ? p.added_by_year : null,
+    withPolicyByYear: p && typical ? p.with_policy_by_year : null,
+    addedFive: p ? p.added_five_year[economy] ?? null : null,
+    withPolicyFive: p && typical ? p.with_policy_five_year : null,
     reached: p ? p.reached ?? null : null,
   };
 }
@@ -165,7 +176,7 @@ export const triple = (c: Cite | null): Q | null => (c && !Array.isArray(c.q[0])
 export function citeSource(w: WorkspaceFile, c: Cite | null): string {
   if (!c) return "";
   const r = w.runs[c.run];
-  return r ? `freeze-3 run ${r.run_id}, ${c.ptr}` : c.ptr;
+  return r ? `published run ${r.run_id}, ${c.ptr}` : c.ptr;
 }
 
 /** A year's history total over its building types; null when any type is missing that year. */

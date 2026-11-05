@@ -18,28 +18,30 @@ Local workspace at `/workspace/` (docs/GLASSBOX-DASHBOARD-SPEC.md Sections 2 and
   - District values are allocations, rounded to whole homes. The place files' totals can differ slightly from the county files'; in 2024 the House districts sum to 24,811 against 24,810.
 - **Check:** the Rules Gate's number check (R14, `tools/brief_check.py` `workspace_problems`) compares every county and state figure with the county files wherever those files are present with the recorded SHA-256. `tests/python/test_workspace_history.py` rebuilds the whole file, districts included, from its inputs and requires it to be identical.
 
-## Current path and policy line (`app/public/bundles/pa/workspace.json`, built by `app/scripts/build-workspace.ts`)
+## Current path and policy line (`app/public/bundles/pa/workspace.json`, built by `app/scripts/build-workspace.ts`; Phase G, D-320)
 
-- **Source:** the freeze-3 run files the committed PA answer bundle was built from: current law `ec627fb74275`, HB 2186 `4ae0c06a1d4e`, SB 1346 `52ba7a0e764d`, HB 2185 `5dd96e640c00`, model `d986c6a7b92e24af`.
-- **Guards:** each file's SHA-256 must equal the `run_json_sha256` the bundle recorded, and the statewide figures must equal the bundle's under each economy.
-- **Format:** every figure is a cite (run, JSON Pointer, P10/P50/P90).
-- **Number check:** R14 checks every run record against the bundle, and every cite against its run when `GLASSBOX_FREEZE3_OUTPUTS` points to the run files. Checked 2026-10-25: 0 problems.
-- **Pending accounting update:** bill figures are the model freeze 3 values. A note beside them says they may change slightly under the pending accounting fix (Phase B).
+- **Source:** the published runs the committed PA answer bundle was built from (model freeze 3 with the approved Phase B shared-lot accounting, D-292; model `b67b851601879d76`): current law `ccaee06ec856`, HB 2186 `dca794b68431`, SB 1346 `306d07aa3e0a`, HB 2185 `de3bd27bcb7d`, read from their D-318 reruns (`outputs/yearly-check/pa-<run>/run_42.json`), which add one field, `yearly_outputs`, and are otherwise byte for byte the published files.
+- **Guards:** each file with `yearly_outputs` cut off must have the SHA-256 the bundle recorded; run ID and model hash as recorded; a passing D-318 check block; every yearly five-year sum equal to the five-year figure beside it; statewide figures equal to the bundle's under each economy.
+- **Format:** every figure is a cite (run, JSON Pointer, P10/P50/P90). Every by-year series points into `yearly_outputs`.
+- **Number check:** R14 checks every run record against the bundle, and every cite against its run when `GLASSBOX_FREEZE3_OUTPUTS` points to the folder holding `yearly-check/`. Checked 2026-11-05: 0 problems.
 - **D-287:** the sensitivity note sits beside HB 2185's results, exactly as committed.
 
-What the runs carry, and what the workspace shows:
-
-| Geography | Current law | Bill |
+| Geography | By year | Five years |
 |---|---|---|
-| State | By year (typical economy), five-year totals for each economy | Added homes by year (typical), five-year added homes and the five-year total with the bill for each economy |
-| Counties | By year and five-year (typical) | Five-year added homes (typical; expansion where the run marks the increment the same as typical) |
-| House and Senate districts | Five-year (typical) | Five-year added homes (same rule); "0 homes, not reached" where the bill reaches no home |
+| State | Current law, added homes and the line with the bill, each economy (the line's range from per-draw differences, D-318) | Current law, added homes and the total with the bill, each economy |
+| Counties | Current law, added homes and the line with the bill (typical) | The same (typical); added homes under expansion where the run marks the increment the same as typical |
+| House and Senate districts | Current law, added homes and the line with the bill (typical) | The same (typical, same rule); "0 homes, not reached" where the bill reaches no home |
+
+## Funnel (`app/public/bundles/pa/next_funnel.json`, built by `app/scripts/build-next-funnel.ts`; D-320)
+
+- **Official side:** the published run's eligible single-family lots (county ranges; for the state, the answer bundle's own line, a sum of county medians) and the five-year added homes. These stay the official figures.
+- **Next version:** the Part A stack L0 to L8 (D-319) copied from `validation/parta/next_version/funnel_pa.json` with each block's pointer and the source SHA-256, labelled "next version, not validated (E-185 unscored)". Steps with no data (hazards, special review, protected land) show "not available", never 0. Stand-alone counts shown. Judgment values read-only with their registered low, central and high results; adjustable settings are Phase H.
+- **Number check:** R14 (`next_funnel_problems`) compares every copied value with the source.
 
 ## Not available (shown as "not available", never as a placeholder)
 
-- **Year-by-year paths under expansion or downturn**, for any area. The runs give five-year totals per economy, and year-by-year paths for the typical economy only.
-- **County and district paths by year with a bill**, and **district current-law paths by year**. The runs carry five-year totals for these, shown in a box over the forecast years.
+- **Year-by-year paths for counties and districts under expansion or downturn.** The runs carry their figures for the typical economy only; the five-year box stands over the forecast years, labelled.
 - **County and district figures under a downturn** (and under expansion for current law).
-- **The total with a bill, by year, with its own range.** The chart shades the added homes' median above the current-path median. Hovering a year shows both figures and their ranges, and says that the total's own range by year is not computed.
+- **The next-version stack for districts.**
 - **2026:** the runs simulate it but do not report it.
 - **ADUs in the history:** not measured.

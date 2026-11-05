@@ -1,8 +1,11 @@
 /**
  * The workspace timeline (docs/GLASSBOX-DASHBOARD-SPEC.md Section 3): permit history by building type (stacked bars), the
- * current-law path with its 80% band ("if nothing changes") and, with a bill chosen, the added homes shaded above the
- * current-path median. Zoom by the range buttons or by dragging across the chart; hover a year for its figures and
- * source. A table of the same numbers follows for keyboard and screen-reader use. SVG only; look in theme/workspace.css.
+ * current-law path with its 80% band ("if nothing changes") and, with a bill chosen, the line with the bill and its own
+ * 80% band, read from the runs' yearly fields (D-318: the line's range comes from per-draw differences, never from
+ * stacked medians); the gap between the two medians is shaded. Where an area and economy have no yearly field
+ * (counties and districts under an expansion or downturn) the five-year figures stand in a labelled box over the forecast
+ * years. Zoom by the range buttons or by dragging across the chart; hover a year for its figures and source. A table of
+ * the same numbers follows for keyboard and screen-reader use. SVG only; look in theme/workspace.css.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatCount } from "../../../lib/stats.ts";
@@ -32,14 +35,15 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
 
   const cur = series(forecast?.currentByYear ?? null);
   const add = series(forecast?.addedByYear ?? null);
+  const pol = series(forecast?.withPolicyByYear ?? null);
   const fy = forecast?.years ?? [];
   const lastHist = history ? history.years[history.years.length - 1]! : 2025;
   const ymax = useMemo(() => {
     let m = 1;
     if (history) history.years.forEach((y, i) => { if (y >= from && y <= to) m = Math.max(m, yearTotal(history, i) ?? 0); });
-    fy.forEach((y, i) => { if (y >= from && y <= to) { if (cur) m = Math.max(m, cur[i]![2]); if (cur && add) m = Math.max(m, cur[i]![1] + add[i]![1]); } });
+    fy.forEach((y, i) => { if (y >= from && y <= to) { if (cur) m = Math.max(m, cur[i]![2]); if (pol) m = Math.max(m, pol[i]![2]); } });
     return niceMax(m);
-  }, [history, cur, add, fy, from, to]);
+  }, [history, cur, pol, fy, from, to]);
 
   const iw = width - PAD.l - PAD.r, ih = H - PAD.t - PAD.b;
   const x = (yr: number) => PAD.l + ((yr - (from - 0.5)) / (to - from + 1)) * iw;
@@ -53,9 +57,12 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
   const band = cur ? fy.map((yr, i) => [yr, cur[i]!] as const).filter(([yr]) => inRange(yr)) : [];
   const bandPath = band.length ? `M${band.map(([yr, q]) => `${x(yr)},${y(q[2])}`).join("L")}L${[...band].reverse().map(([yr, q]) => `${x(yr)},${y(q[0])}`).join("L")}Z` : "";
   const medPath = band.length ? `M${band.map(([yr, q]) => `${x(yr)},${y(q[1])}`).join("L")}` : "";
-  const addPts = cur && add ? fy.map((yr, i) => [yr, cur[i]![1], add[i]![1]] as const).filter(([yr]) => inRange(yr)) : [];
-  const addPath = addPts.length ? `M${addPts.map(([yr, m, a]) => `${x(yr)},${y(m + a)}`).join("L")}L${[...addPts].reverse().map(([yr, m]) => `${x(yr)},${y(m)}`).join("L")}Z` : "";
-  const polPath = addPts.length ? `M${addPts.map(([yr, m, a]) => `${x(yr)},${y(m + a)}`).join("L")}` : "";
+  // The line with the bill: its own band and median (D-318); the gap between the two medians is shaded, never stacked.
+  const polPts = pol ? fy.map((yr, i) => [yr, pol[i]!] as const).filter(([yr]) => inRange(yr)) : [];
+  const polBand = polPts.length ? `M${polPts.map(([yr, q]) => `${x(yr)},${y(q[2])}`).join("L")}L${[...polPts].reverse().map(([yr, q]) => `${x(yr)},${y(q[0])}`).join("L")}Z` : "";
+  const polPath = polPts.length ? `M${polPts.map(([yr, q]) => `${x(yr)},${y(q[1])}`).join("L")}` : "";
+  const gapPts = cur && pol ? fy.map((yr, i) => [yr, cur[i]![1], pol[i]![1]] as const).filter(([yr]) => inRange(yr)) : [];
+  const gapPath = gapPts.length ? `M${gapPts.map(([yr, , p]) => `${x(yr)},${y(p)}`).join("L")}L${[...gapPts].reverse().map(([yr, m]) => `${x(yr)},${y(m)}`).join("L")}Z` : "";
 
   const tipYear = hover;
   const hi = history && tipYear !== null ? history.years.indexOf(tipYear) : -1;
@@ -79,14 +86,15 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
         <div className="ws-legend" aria-hidden="true">
           {Object.entries(typeLabels).map(([t, l]) => <span key={t}><i className={`ws-swatch ${TYPE_CLASS[t]}`} />{l}</span>)}
           <span><i className="ws-swatch ws-band-sw" />If nothing changes (80% range, median)</span>
-          {policyLabel && <span><i className="ws-swatch ws-add-sw" />Added homes under {policyLabel} (median)</span>}
+          {policyLabel && pol && <span><i className="ws-swatch ws-pol-sw" />With {policyLabel} (80% range, median)</span>}
+          {policyLabel && pol && <span><i className="ws-swatch ws-add-sw" />Gap between the medians: added homes</span>}
         </div>
         <div className="ws-zoom" role="group" aria-label="Zoom the timeline">
           {presets.map(([l, a, b]) => <button key={l} type="button" aria-pressed={from === a && to === b} onClick={() => onZoom(a, b)}>{l}</button>)}
         </div>
       </div>
       <svg width={width} height={H} className="ws-chart" role="img"
-        aria-label={`Homes permitted per year, ${from} to ${to}: permit history by building type and, for ${fy[0]} to ${fy[fy.length - 1]}, the current-law path${policyLabel ? ` and added homes under ${policyLabel}` : ""}. Drag across the chart to zoom. The numbers are in the table below.`}
+        aria-label={`Homes permitted per year, ${from} to ${to}: permit history by building type and, for ${fy[0]} to ${fy[fy.length - 1]}, ${cur ? "the current-law path" : "the five-year current-law total"}${policyLabel ? (pol ? ` and the path with ${policyLabel}` : ` and the five-year added homes under ${policyLabel}`) : ""}. Drag across the chart to zoom. The numbers are in the table below.`}
         onPointerMove={onMove} onPointerLeave={() => { setHover(null); setDrag(null); }}
         onPointerDown={(e) => { const r = e.currentTarget.getBoundingClientRect(); const yr = yearAt(e.clientX - r.left); setDrag([yr, yr]); }}
         onPointerUp={onUp} onDoubleClick={() => onZoom(presets[0]![1], presets[0]![2])}>
@@ -105,26 +113,27 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
         })}
         {inRange(lastHist + 1) && lastHist + 1 < (fy[0] ?? 0) && <rect className="ws-gap" x={x(lastHist + 1) - bw / 2} width={bw} y={PAD.t} height={ih} />}
         {bandPath && <path className="ws-band" d={bandPath} />}
-        {addPath && <path className="ws-add" d={addPath} />}
+        {polBand && <path className="ws-polband" d={polBand} />}
+        {gapPath && <path className="ws-add" d={gapPath} />}
         {medPath && <path className="ws-median" d={medPath} />}
         {polPath && <path className="ws-polline" d={polPath} />}
         {fy.length > 0 && inRange(fy[0]!) && <line className="ws-now" x1={x(fy[0]!) - (bw / 2 + 3)} x2={x(fy[0]!) - (bw / 2 + 3)} y1={PAD.t} y2={PAD.t + ih} />}
         {drag && <rect className="ws-brush" x={Math.min(x(drag[0]), x(drag[1])) - bw / 2} width={Math.abs(x(drag[1]) - x(drag[0])) + bw} y={PAD.t} height={ih} />}
         {tipYear !== null && <line className="ws-hover" x1={x(tipYear)} x2={x(tipYear)} y1={PAD.t} y2={PAD.t + ih} />}
       </svg>
-      {(!cur || (policyLabel && !add)) && fy.some(inRange) && (() => {
+      {(!cur || (policyLabel && !pol)) && fy.some(inRange) && (() => {
         const a = Math.max(from, fy[0]!), b = Math.min(to, fy[fy.length - 1]!);
         const five = triple(forecast?.currentFive ?? null), added = triple(forecast?.addedFive ?? null);
         return (
           <div className={`ws-fivebox${cur ? " ws-fivebox-top" : ""}`} ref={placeBox(x(a) - bw / 2, x(b) - x(a) + bw)}>
             <strong>{fy[0]} to {fy[fy.length - 1]}, five-year totals</strong>
+            <small>{economyNote ?? "Year by year: not available here."}</small>
             {!cur && <span>If nothing changes: {five ? `${formatCount(five[1])} (80% range ${formatCount(five[0])} to ${formatCount(five[2])})` : "not available"}</span>}
             {policyLabel && <span>Added under {policyLabel}: {forecast?.reached === false ? "0 (not reached)" : added ? `${formatCount(added[1])} (${formatCount(added[0])} to ${formatCount(added[2])})` : "not available"}</span>}
-            <small>{cur ? "Added homes year by year: not available here" : "Year by year: not available here"}</small>
           </div>
         );
       })()}
-      {!cur && fy.some(inRange) && <p className="ws-note ws-chart-note">{economyNote ?? "Year by year: not available for this area in the freeze-3 runs (the five-year totals are at right)."}</p>}
+      {!cur && fy.some(inRange) && <p className="ws-note ws-chart-note">{economyNote ?? "Year by year: not available for this area (the five-year totals are in the box)."}</p>}
       {tipYear !== null && (
         <div className="ws-tip" role="status">
           <strong>{tipYear}</strong>
@@ -139,10 +148,15 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
             <span>If nothing changes: median {formatCount(cur[fi]![1])}, 80% range {formatCount(cur[fi]![0])} to {formatCount(cur[fi]![2])}</span>
             <small>{citeSource(w, forecast!.currentByYear)}/{fi}</small>
           </>}
-          {fi >= 0 && add && <>
-            <span>Added homes under {policyLabel}: median {formatCount(add[fi]![1])}, 80% range {formatCount(add[fi]![0])} to {formatCount(add[fi]![2])}</span>
-            <small>{citeSource(w, forecast!.addedByYear)}/{fi}. The shading stacks the two medians; the total's own range by year is not computed.</small>
+          {fi >= 0 && pol && <>
+            <span>With {policyLabel}: median {formatCount(pol[fi]![1])}, 80% range {formatCount(pol[fi]![0])} to {formatCount(pol[fi]![2])}</span>
+            <small>{citeSource(w, forecast!.withPolicyByYear)}/{fi}</small>
           </>}
+          {fi >= 0 && add && <>
+            <span>Added homes: median {formatCount(add[fi]![1])}, 80% range {formatCount(add[fi]![0])} to {formatCount(add[fi]![2])}</span>
+            <small>{citeSource(w, forecast!.addedByYear)}/{fi}. Ranges from the simulated futures, draw by draw; medians do not add.</small>
+          </>}
+          {fi >= 0 && policyLabel && forecast?.reached === false && <span>{policyLabel} does not reach this district: 0 added homes.</span>}
           {fi >= 0 && !cur && <span>Year by year: not available here.</span>}
         </div>
       )}
@@ -150,10 +164,10 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
         <summary>Show the numbers as a table</summary>
         <table>
           <caption>Homes permitted per year by building type, and the five-year path</caption>
-          <thead><tr><th scope="col">Year</th>{Object.values(typeLabels).map((l) => <th key={l} scope="col">{l}</th>)}<th scope="col">If nothing changes (P10, P50, P90)</th>{policyLabel && <th scope="col">Added homes (P10, P50, P90)</th>}</tr></thead>
+          <thead><tr><th scope="col">Year</th>{Object.values(typeLabels).map((l) => <th key={l} scope="col">{l}</th>)}<th scope="col">If nothing changes (P10, P50, P90)</th>{policyLabel && <th scope="col">With {policyLabel} (P10, P50, P90)</th>}{policyLabel && <th scope="col">Added homes (P10, P50, P90)</th>}</tr></thead>
           <tbody>
-            {history?.years.filter(inRange).map((yr) => { const i = history.years.indexOf(yr); return <tr key={yr}><th scope="row">{yr}</th>{Object.keys(typeLabels).map((t) => <td key={t}>{fmt(history.byType[t]?.[i])}</td>)}<td>not applicable</td>{policyLabel && <td>not applicable</td>}</tr>; })}
-            {fy.filter(inRange).map((yr) => { const i = fy.indexOf(yr); return <tr key={yr}><th scope="row">{yr}</th>{Object.keys(typeLabels).map((t) => <td key={t}>not applicable</td>)}<td>{cur ? cur[i]!.map(formatCount).join(", ") : "not available"}</td>{policyLabel && <td>{add ? add[i]!.map(formatCount).join(", ") : "not available"}</td>}</tr>; })}
+            {history?.years.filter(inRange).map((yr) => { const i = history.years.indexOf(yr); return <tr key={yr}><th scope="row">{yr}</th>{Object.keys(typeLabels).map((t) => <td key={t}>{fmt(history.byType[t]?.[i])}</td>)}<td>not applicable</td>{policyLabel && <td>not applicable</td>}{policyLabel && <td>not applicable</td>}</tr>; })}
+            {fy.filter(inRange).map((yr) => { const i = fy.indexOf(yr); return <tr key={yr}><th scope="row">{yr}</th>{Object.keys(typeLabels).map((t) => <td key={t}>not applicable</td>)}<td>{cur ? cur[i]!.map(formatCount).join(", ") : "not available"}</td>{policyLabel && <td>{pol ? pol[i]!.map(formatCount).join(", ") : "not available"}</td>}{policyLabel && <td>{add ? add[i]!.map(formatCount).join(", ") : "not available"}</td>}</tr>; })}
           </tbody>
         </table>
       </details>

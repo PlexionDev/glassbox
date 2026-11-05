@@ -708,6 +708,10 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
     problems += wp
     stats["numbers"] += wn
     stats["files"] += 2 if wn else 0
+    fp, fnum = next_funnel_problems(root)
+    problems += fp
+    stats["numbers"] += fnum
+    stats["files"] += 1 if fnum else 0
     if not gen.exists():
         return problems, stats
     problems += panel_problems(root)
@@ -833,6 +837,81 @@ def hero_problems(root: Path) -> tuple[list[str], int]:
     return probs, n
 
 
+# --------------------------------------------------------------------------- next-version funnel extract (R14, D-320)
+NEXT_FUNNEL = "app/public/bundles/pa/next_funnel.json"
+NEXT_FUNNEL_STEP_FIELDS = ("name", "label", "source", "status", "note", "removed", "standalone", "counted",
+                           "standalone_counted", "wording", "passed_through")
+
+
+def next_funnel_problems(root: Path) -> tuple[list[str], int]:
+    """The workspace's next-version funnel (app/scripts/build-next-funnel.ts): the Part A stack copied from its
+    committed output (validation/parta/next_version/funnel_pa.json, D-319). The source must have the recorded SHA-256;
+    every block's levels and step fields, and every judgment value with its sensitivity results, must equal the source
+    at the pointer the block names; a step the source leaves null stays null. Returns (problems, numbers checked)."""
+    import hashlib
+    path = root / NEXT_FUNNEL
+    if not path.is_file():
+        return [], 0
+    doc = json.loads(path.read_text())
+    probs: list[str] = []
+    n = 0
+    sp = root / doc["source"]["path"]
+    if not sp.is_file() or hashlib.sha256(sp.read_bytes()).hexdigest() != doc["source"]["sha256"]:
+        return [f"{NEXT_FUNNEL}: source {doc['source']['path']} missing or changed"], 0
+    src = json.loads(sp.read_text())
+
+    def count(x) -> int:
+        if isinstance(x, bool) or x is None:
+            return 0
+        if isinstance(x, (int, float)):
+            return 1
+        if isinstance(x, dict):
+            return sum(count(v) for v in x.values())
+        if isinstance(x, list):
+            return sum(count(v) for v in x)
+        return 0
+
+    for k in ("what", "status", "counting_rule", "draws", "seed", "l0_seed"):
+        if doc.get(k) != src.get(k):
+            probs.append(f"{NEXT_FUNNEL}: {k} differs from the source")
+    for bill, r in doc["results"].items():
+        name = doc["bills"][bill]["name"]
+        for where, b in [("state", r["state"]), *((f"county {g}", c) for g, c in r["counties"].items())]:
+            try:
+                s = pointer_get(src, b["ptr"])
+            except (KeyError, IndexError):
+                probs.append(f"{NEXT_FUNNEL}: {bill} {where}: pointer {b['ptr']} not in the source")
+                continue
+            if not b["ptr"].startswith(f"/results/{name}/"):
+                probs.append(f"{NEXT_FUNNEL}: {bill} {where}: pointer {b['ptr']} is not this bill's")
+            if b["levels"] != s["levels"]:
+                probs.append(f"{NEXT_FUNNEL}: {bill} {where}: levels differ from the source")
+            n += count(b["levels"])
+            if set(b["steps"]) != set(s["steps"]):
+                probs.append(f"{NEXT_FUNNEL}: {bill} {where}: steps differ from the source")
+                continue
+            for k, st in b["steps"].items():
+                want = {f: s["steps"][k][f] for f in NEXT_FUNNEL_STEP_FIELDS if f in s["steps"][k]}
+                if st != want:
+                    probs.append(f"{NEXT_FUNNEL}: {bill} {where} step {k} differs from the source")
+                n += count(st)
+    for j in doc["judgment"]:
+        v = src["s1"].get(j["key"])
+        if v is None or j["ptr"] != "/s1/" + j["key"].replace("~", "~0").replace("/", "~1"):
+            probs.append(f"{NEXT_FUNNEL}: judgment {j['key']} not in the source")
+            continue
+        for f in ("step", "low", "central", "high", "effect", "why"):
+            if j.get(f) != v.get(f):
+                probs.append(f"{NEXT_FUNNEL}: judgment {j['key']} {f} differs from the source")
+        for setting, by_bill in j.get("settings", {}).items():
+            for bill, got in by_bill.items():
+                if got != v["settings"][setting].get(doc["bills"][bill]["name"]):
+                    probs.append(f"{NEXT_FUNNEL}: judgment {j['key']} {setting} {bill} differs from the source")
+                n += count(got)
+        n += count([j.get(f) for f in ("low", "central", "high")])
+    return probs, n
+
+
 # --------------------------------------------------------------------------- workspace extracts (R14 extension, Phase C)
 WORKSPACE = "app/public/bundles/pa/workspace.json"
 HISTORY = "app/public/bundles/pa/history.json"
@@ -841,7 +920,8 @@ HISTORY = "app/public/bundles/pa/history.json"
 def workspace_problems(root: Path) -> tuple[list[str], int]:
     """The workspace's forecast extract (app/scripts/build-workspace.ts): every cite { run, ptr, q } holds ordered
     P10 <= P50 <= P90 integer triples of a recorded run; each run record (run ID, SHA-256) equals the committed PA answer
-    bundle's; with GLASSBOX_FREEZE3_OUTPUTS set, each run file must be there with that SHA-256 and every cite must equal
+    bundle's; with GLASSBOX_FREEZE3_OUTPUTS set, each run file must be there with that SHA-256 (a D-318 rerun: its own
+    file_sha256, and the published SHA-256 once its trailing yearly_outputs field is cut off) and every cite must equal
     the value at its pointer. The permit history (pipeline/workspace_history.py): county and state figures equal the
     Census BPS county files wherever those files are present with the recorded SHA-256 (the district allocation is
     rebuilt and compared by tests/python/test_workspace_history.py). Returns (problems, numbers checked)."""
@@ -861,12 +941,24 @@ def workspace_problems(root: Path) -> tuple[list[str], int]:
         pinned = os.environ.get("GLASSBOX_FREEZE3_OUTPUTS")
         loaded: dict[str, object] = {}
 
+        def base_of(raw: bytes) -> bytes | None:
+            """A D-318 rerun (app/scripts/build-workspace.ts baseOf): the published file with one trailing field,
+            yearly_outputs, added; cutting it off gives the published file byte for byte."""
+            t = raw.decode("utf-8")
+            i = t.rfind(',\n  "yearly_outputs": ')
+            return (t[:i] + "\n}\n").encode("utf-8") if i >= 0 and t.endswith("\n}\n") else None
+
         def run_doc(key: str):
             if pinned and key not in loaded:
-                f = Path(pinned) / runs[key]["path"]
+                rec = runs[key]
+                f = Path(pinned) / rec["path"]
                 raw = f.read_bytes() if f.is_file() else None
-                if raw is None or hashlib.sha256(raw).hexdigest() != runs[key]["sha256"]:
-                    probs.append(f"{WORKSPACE}: run {key} ({runs[key]['path']}) missing or changed in {pinned}")
+                good = raw is not None and (
+                    hashlib.sha256(raw).hexdigest() == rec["sha256"] if not rec.get("file_sha256") else
+                    hashlib.sha256(raw).hexdigest() == rec["file_sha256"]
+                    and hashlib.sha256(base_of(raw) or b"").hexdigest() == rec["sha256"])
+                if not good:
+                    probs.append(f"{WORKSPACE}: run {key} ({rec['path']}) missing or changed in {pinned}")
                     loaded[key] = None
                 else:
                     loaded[key] = json.loads(raw)
