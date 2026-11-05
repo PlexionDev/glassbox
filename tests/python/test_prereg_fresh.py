@@ -532,7 +532,7 @@ def test_the_real_cases_v2_fields_pass_without_reading_a_value():
         rec = json.loads((R.CASE_OUT / c / F.RECORD).read_text())
         reg = F.v2_fields(R.load_case(c), rec["tables"], "2026-10-22", None)
         assert F.v2_problems(reg, c) == []
-        assert reg["test_set"]["state_fips"][0] in P2.load_protocol()["sealing"]["masked_state_fips"]  # hence blind_test P9
+        assert c in P2.load_protocol()["sealing"]["sealed_cases"] and reg["blind_test"] == "P9"  # a sealed case: blind test only
         not_rt = [t for t, v in rec["tables"].items() if v["status"] != "real_time"]
         assert reg["vintage_label"] == ("revised-history diagnostic" if not_rt else "strict")
         assert reg["draft"]["sha256"] == F.sha256_file(R.ROOT / reg["draft"]["path"])

@@ -11,7 +11,7 @@ export type Run = Record<string, any>;
 const DROP = new Set(["run_id", "reproduce"]);
 /** Top-level report-only blocks: hashed separately (report_<fips>.json), never part of the run hash. Only add a key
  *  that is NEW to the run output: listing an existing key would silently drop it from the run hash. */
-export const REPORT_ONLY = ["rent_price_effects", "long_range_context"];
+export const REPORT_ONLY = ["rent_price_effects", "long_range_context", "yearly_outputs"]; // yearly_outputs: D-318
 
 /** Canonical form: keys sorted, numbers to 6 significant digits, volatile keys dropped. */
 export function canon(x: unknown): unknown {

@@ -1,6 +1,6 @@
 {
  "schema_version": "0.2",
- "about": "Hero prototype compact extract (app/scripts/build-hero-bundles.ts): medians and 80% ranges copied from existing freeze-3 run files, each with its run ID, the run file's SHA-256 and the JSON Pointer read. No model was run.",
+ "about": "Hero prototype compact extract (app/scripts/build-hero-bundles.ts): medians and 80% ranges copied from existing published run files (model freeze 3; the Pennsylvania and New Hampshire runs with the approved Phase B shared-lot accounting, D-292), each with its run ID, the run file's SHA-256 and the JSON Pointer read. No model was run.",
  "freeze_tag": "model-freeze-3",
  "model_code_sha256": "d986c6a7b92e24af",
  "forecast_years": [
@@ -283,9 +283,9 @@
   },
   "published_NH": {
    "path": "docs/generated/runs/nh.json",
-   "run_id": "9369a2556b88",
-   "sha256": "44a27d17e6d9a0092218a87fe86c139cb8ef99bdd318170e5e0a780d34e58ccc",
-   "bytes": 13726,
+   "run_id": "f4673bac3234",
+   "sha256": "8eb6a34f27a67a73ceb09afe0d685cb1d0eab0d5f13b1ac5d6b2e7ddd9f7132b",
+   "bytes": 13371,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
@@ -355,9 +355,9 @@
   },
   "published_PA": {
    "path": "docs/generated/runs/pa.json",
-   "run_id": "9d4ada5781cd",
-   "sha256": "da2855b47dda241348ca0858c05152dda17998935995a39e41085261dae2e13e",
-   "bytes": 262387,
+   "run_id": "4462fad1eea4",
+   "sha256": "673641545e1ba6dd4152b6ac673a934127f130cbb554e1b22cec76cf3efdd0d6",
+   "bytes": 262032,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
@@ -472,25 +472,25 @@
   },
   "pa_hb2186": {
    "path": "app-runs/pa-hb2186/run_42.json",
-   "run_id": "4ae0c06a1d4e",
-   "sha256": "f95ebadf59109e802896e1cc471eb68484da789f9bdd5be71977153bb71598da",
-   "bytes": 9228373,
+   "run_id": "dca794b68431",
+   "sha256": "0efb0f4d0e5637251c14aa0bda5a7d2334d0a9c476c769a9f2289ca829d94dae",
+   "bytes": 9231719,
    "draws": 5000,
    "basis": "the bill run the committed PA answer bundle was built from (app/scripts/build-bundles.ts)"
   },
   "pa_sb1346": {
    "path": "app-runs/pa-sb1346/run_42.json",
-   "run_id": "52ba7a0e764d",
-   "sha256": "3e0ebb16e3eae8314b41f67ff465403aa149501fdb468eaa0c94d222a7a8135c",
-   "bytes": 9331288,
+   "run_id": "306d07aa3e0a",
+   "sha256": "95fef6c68d444ece029a8543e099f2dc835799c9b861ab5185a685422badd0cf",
+   "bytes": 9334632,
    "draws": 5000,
    "basis": "the bill run the committed PA answer bundle was built from (app/scripts/build-bundles.ts)"
   },
   "pa_hb2185": {
    "path": "app-runs/pa-hb2185/run_42.json",
-   "run_id": "5dd96e640c00",
-   "sha256": "6ebfa44dd5acb1867c9aebec7ac5469b4de9b71b0141f2f24ab427119eb8990e",
-   "bytes": 9134249,
+   "run_id": "de3bd27bcb7d",
+   "sha256": "562d222f4301070a8b60a6d54e11d3608f199a8887487d042271dacf9f5efb4a",
+   "bytes": 9133872,
    "draws": 5000,
    "basis": "the bill run the committed PA answer bundle was built from (app/scripts/build-bundles.ts)"
   }
@@ -980,7 +980,7 @@
        "name": "Allegheny County",
        "p10": 146,
        "p50": 402,
-       "p90": 1055
+       "p90": 1054
       },
       {
        "geoid": "42005",
@@ -1008,7 +1008,7 @@
        "name": "Berks County",
        "p10": 70,
        "p50": 182,
-       "p90": 452
+       "p90": 451
       },
       {
        "geoid": "42013",
@@ -1028,8 +1028,8 @@
        "geoid": "42017",
        "name": "Bucks County",
        "p10": 346,
-       "p50": 868,
-       "p90": 2174
+       "p50": 867,
+       "p90": 2165
       },
       {
        "geoid": "42019",
@@ -1064,14 +1064,14 @@
        "name": "Centre County",
        "p10": 33,
        "p50": 83,
-       "p90": 209
+       "p90": 208
       },
       {
        "geoid": "42029",
        "name": "Chester County",
        "p10": 294,
-       "p50": 753,
-       "p90": 1994
+       "p50": 751,
+       "p90": 1984
       },
       {
        "geoid": "42031",
@@ -1127,7 +1127,7 @@
        "name": "Delaware County",
        "p10": 80,
        "p50": 216,
-       "p90": 563
+       "p90": 562
       },
       {
        "geoid": "42047",
@@ -1140,7 +1140,7 @@
        "geoid": "42049",
        "name": "Erie County",
        "p10": 8,
-       "p50": 27,
+       "p50": 26,
        "p90": 77
       },
       {
@@ -1183,7 +1183,7 @@
        "name": "Huntingdon County",
        "p10": 4,
        "p50": 10,
-       "p90": 28
+       "p90": 27
       },
       {
        "geoid": "42063",
@@ -1218,7 +1218,7 @@
        "name": "Lancaster County",
        "p10": 106,
        "p50": 262,
-       "p90": 649
+       "p90": 648
       },
       {
        "geoid": "42073",
@@ -1246,7 +1246,7 @@
        "name": "Luzerne County",
        "p10": 27,
        "p50": 69,
-       "p90": 176
+       "p90": 175
       },
       {
        "geoid": "42081",
@@ -1287,8 +1287,8 @@
        "geoid": "42091",
        "name": "Montgomery County",
        "p10": 391,
-       "p50": 968,
-       "p90": 2371
+       "p50": 966,
+       "p90": 2363
       },
       {
        "geoid": "42093",
@@ -1302,7 +1302,7 @@
        "name": "Northampton County",
        "p10": 89,
        "p50": 222,
-       "p90": 551
+       "p90": 550
       },
       {
        "geoid": "42097",
@@ -1323,7 +1323,7 @@
        "name": "Philadelphia County",
        "p10": 18,
        "p50": 45,
-       "p90": 114
+       "p90": 113
       },
       {
        "geoid": "42103",
@@ -1433,9 +1433,9 @@
       {
        "geoid": "42133",
        "name": "York County",
-       "p10": 78,
+       "p10": 77,
        "p50": 192,
-       "p90": 464
+       "p90": 463
       }
      ]
     },
@@ -1455,7 +1455,7 @@
        "name": "Allegheny County",
        "p10": 146,
        "p50": 402,
-       "p90": 1055
+       "p90": 1054
       },
       {
        "geoid": "42005",
@@ -1483,7 +1483,7 @@
        "name": "Berks County",
        "p10": 70,
        "p50": 182,
-       "p90": 452
+       "p90": 451
       },
       {
        "geoid": "42013",
@@ -1503,8 +1503,8 @@
        "geoid": "42017",
        "name": "Bucks County",
        "p10": 346,
-       "p50": 868,
-       "p90": 2174
+       "p50": 867,
+       "p90": 2165
       },
       {
        "geoid": "42019",
@@ -1539,14 +1539,14 @@
        "name": "Centre County",
        "p10": 33,
        "p50": 83,
-       "p90": 209
+       "p90": 208
       },
       {
        "geoid": "42029",
        "name": "Chester County",
        "p10": 294,
-       "p50": 753,
-       "p90": 1994
+       "p50": 751,
+       "p90": 1984
       },
       {
        "geoid": "42031",
@@ -1602,7 +1602,7 @@
        "name": "Delaware County",
        "p10": 80,
        "p50": 216,
-       "p90": 563
+       "p90": 562
       },
       {
        "geoid": "42047",
@@ -1615,7 +1615,7 @@
        "geoid": "42049",
        "name": "Erie County",
        "p10": 8,
-       "p50": 27,
+       "p50": 26,
        "p90": 77
       },
       {
@@ -1658,7 +1658,7 @@
        "name": "Huntingdon County",
        "p10": 4,
        "p50": 10,
-       "p90": 28
+       "p90": 27
       },
       {
        "geoid": "42063",
@@ -1693,7 +1693,7 @@
        "name": "Lancaster County",
        "p10": 106,
        "p50": 262,
-       "p90": 649
+       "p90": 648
       },
       {
        "geoid": "42073",
@@ -1721,7 +1721,7 @@
        "name": "Luzerne County",
        "p10": 27,
        "p50": 69,
-       "p90": 176
+       "p90": 175
       },
       {
        "geoid": "42081",
@@ -1762,8 +1762,8 @@
        "geoid": "42091",
        "name": "Montgomery County",
        "p10": 391,
-       "p50": 968,
-       "p90": 2371
+       "p50": 966,
+       "p90": 2363
       },
       {
        "geoid": "42093",
@@ -1777,7 +1777,7 @@
        "name": "Northampton County",
        "p10": 89,
        "p50": 222,
-       "p90": 551
+       "p90": 550
       },
       {
        "geoid": "42097",
@@ -1798,7 +1798,7 @@
        "name": "Philadelphia County",
        "p10": 18,
        "p50": 45,
-       "p90": 114
+       "p90": 113
       },
       {
        "geoid": "42103",
@@ -1908,9 +1908,9 @@
       {
        "geoid": "42133",
        "name": "York County",
-       "p10": 78,
+       "p10": 77,
        "p50": 192,
-       "p90": 464
+       "p90": 463
       }
      ]
     },
@@ -1937,7 +1937,7 @@
        "name": "Allegheny County",
        "p10": 115,
        "p50": 318,
-       "p90": 834
+       "p90": 833
       },
       {
        "geoid": "42005",
@@ -1965,7 +1965,7 @@
        "name": "Berks County",
        "p10": 70,
        "p50": 182,
-       "p90": 452
+       "p90": 451
       },
       {
        "geoid": "42013",
@@ -1985,8 +1985,8 @@
        "geoid": "42017",
        "name": "Bucks County",
        "p10": 346,
-       "p50": 868,
-       "p90": 2174
+       "p50": 867,
+       "p90": 2165
       },
       {
        "geoid": "42019",
@@ -2021,14 +2021,14 @@
        "name": "Centre County",
        "p10": 33,
        "p50": 83,
-       "p90": 209
+       "p90": 208
       },
       {
        "geoid": "42029",
        "name": "Chester County",
        "p10": 294,
-       "p50": 753,
-       "p90": 1994
+       "p50": 751,
+       "p90": 1984
       },
       {
        "geoid": "42031",
@@ -2084,7 +2084,7 @@
        "name": "Delaware County",
        "p10": 80,
        "p50": 216,
-       "p90": 563
+       "p90": 562
       },
       {
        "geoid": "42047",
@@ -2097,7 +2097,7 @@
        "geoid": "42049",
        "name": "Erie County",
        "p10": 8,
-       "p50": 27,
+       "p50": 26,
        "p90": 77
       },
       {
@@ -2140,7 +2140,7 @@
        "name": "Huntingdon County",
        "p10": 4,
        "p50": 10,
-       "p90": 28
+       "p90": 27
       },
       {
        "geoid": "42063",
@@ -2175,7 +2175,7 @@
        "name": "Lancaster County",
        "p10": 106,
        "p50": 262,
-       "p90": 649
+       "p90": 648
       },
       {
        "geoid": "42073",
@@ -2203,7 +2203,7 @@
        "name": "Luzerne County",
        "p10": 27,
        "p50": 69,
-       "p90": 176
+       "p90": 175
       },
       {
        "geoid": "42081",
@@ -2244,8 +2244,8 @@
        "geoid": "42091",
        "name": "Montgomery County",
        "p10": 391,
-       "p50": 968,
-       "p90": 2371
+       "p50": 966,
+       "p90": 2363
       },
       {
        "geoid": "42093",
@@ -2259,7 +2259,7 @@
        "name": "Northampton County",
        "p10": 89,
        "p50": 222,
-       "p90": 551
+       "p90": 550
       },
       {
        "geoid": "42097",
@@ -2390,9 +2390,9 @@
       {
        "geoid": "42133",
        "name": "York County",
-       "p10": 78,
+       "p10": 77,
        "p50": 192,
-       "p90": 464
+       "p90": 463
       }
      ]
     },
@@ -2412,7 +2412,7 @@
        "name": "Allegheny County",
        "p10": 115,
        "p50": 318,
-       "p90": 834
+       "p90": 833
       },
       {
        "geoid": "42005",
@@ -2440,7 +2440,7 @@
        "name": "Berks County",
        "p10": 70,
        "p50": 182,
-       "p90": 452
+       "p90": 451
       },
       {
        "geoid": "42013",
@@ -2460,8 +2460,8 @@
        "geoid": "42017",
        "name": "Bucks County",
        "p10": 346,
-       "p50": 868,
-       "p90": 2174
+       "p50": 867,
+       "p90": 2165
       },
       {
        "geoid": "42019",
@@ -2496,14 +2496,14 @@
        "name": "Centre County",
        "p10": 33,
        "p50": 83,
-       "p90": 209
+       "p90": 208
       },
       {
        "geoid": "42029",
        "name": "Chester County",
        "p10": 294,
-       "p50": 753,
-       "p90": 1994
+       "p50": 751,
+       "p90": 1984
       },
       {
        "geoid": "42031",
@@ -2559,7 +2559,7 @@
        "name": "Delaware County",
        "p10": 80,
        "p50": 216,
-       "p90": 563
+       "p90": 562
       },
       {
        "geoid": "42047",
@@ -2572,7 +2572,7 @@
        "geoid": "42049",
        "name": "Erie County",
        "p10": 8,
-       "p50": 27,
+       "p50": 26,
        "p90": 77
       },
       {
@@ -2615,7 +2615,7 @@
        "name": "Huntingdon County",
        "p10": 4,
        "p50": 10,
-       "p90": 28
+       "p90": 27
       },
       {
        "geoid": "42063",
@@ -2650,7 +2650,7 @@
        "name": "Lancaster County",
        "p10": 106,
        "p50": 262,
-       "p90": 649
+       "p90": 648
       },
       {
        "geoid": "42073",
@@ -2678,7 +2678,7 @@
        "name": "Luzerne County",
        "p10": 27,
        "p50": 69,
-       "p90": 176
+       "p90": 175
       },
       {
        "geoid": "42081",
@@ -2719,8 +2719,8 @@
        "geoid": "42091",
        "name": "Montgomery County",
        "p10": 391,
-       "p50": 968,
-       "p90": 2371
+       "p50": 966,
+       "p90": 2363
       },
       {
        "geoid": "42093",
@@ -2734,7 +2734,7 @@
        "name": "Northampton County",
        "p10": 89,
        "p50": 222,
-       "p90": 551
+       "p90": 550
       },
       {
        "geoid": "42097",
@@ -2865,9 +2865,9 @@
       {
        "geoid": "42133",
        "name": "York County",
-       "p10": 78,
+       "p10": 77,
        "p50": 192,
-       "p90": 464
+       "p90": 463
       }
      ]
     },
@@ -3834,8 +3834,8 @@
  },
  "verification": [
   "Baselines: 51 from published production runs (5,000 draws; PA and NH equal to their answer bundles).",
-  "HB 2186: run 4ae0c06a1d4e, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
-  "SB 1346: run 52ba7a0e764d, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
-  "HB 2185: run 5dd96e640c00, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 0 district figures equal the committed district bundle; 5 top counties equal; 67 counties equal the committed run extract."
+  "HB 2186: run dca794b68431, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
+  "SB 1346: run 306d07aa3e0a, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
+  "HB 2185: run de3bd27bcb7d, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 0 district figures equal the committed district bundle; 5 top counties equal; 67 counties equal the committed run extract."
  ]
 }

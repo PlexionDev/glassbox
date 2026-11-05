@@ -1,0 +1,267 @@
+{
+ "description": "Validation protocol v2 (docs/MODEL-V2-SPEC.md P7; docs/VALIDATION-PROTOCOL-V2.md): the machine-readable rules every experiment registered after D-243 is checked against (pipeline/protocol_v2.py `check`, run by make test on every new registration). Prospective only: nothing here reinterprets a past experiment; earlier verdicts stand under D-211 or D-191.",
+ "id": "protocol_v2",
+ "version": "2.2",
+ "decision": "D-260",
+ "amended_by": "D-294 (Paul, 2026-10-25): version 2.1 empties masked_state_fips (D-284 lifted the no-inspection rule), seals the Raleigh and Grand Rapids case counties for development and testing, adds the `seen` episode status from the episode audit, and checks each registration against the protocol version and SHA-256 it cites; D-297 (Paul, 2026-10-25): version 2.2 adds `eligible_lot_test`, the eligible-lot count-accuracy components (A1 to A4 gating, A5 and the judgment sensitivity S1 report-only), machine-checked in registrations and scored by pipeline/protocol_v2.py eligible_lot_result",
+ "archive": "validation/protocol_archive/: earlier versions kept byte for byte (2.0: protocol_v2_2.0_b63de86a.json; 2.1: protocol_v2_2.1_3c854d15.json); a registration citing an earlier version is checked against that file",
+ "approved_thresholds": "D-243 (Paul, 2026-10-21): 75-85% coverage target for 80% ranges; non-inferiority by upper confidence bound below a pre-declared margin; a 5% or larger primary-score improvement for the response layer",
+ "in_force_from": "2026-10-21",
+ "applies_to": "every experiment registered after D-243: each experiments.json entry from E-179 on that is pre-registered (has `registered`) or has role validation or test, and every new registration file (any validation/**/*prereg*.json or *registration*.json not listed in pre_v2_registrations, and every file in validation/registrations/)",
+ "superseded_hashes": [],
+ "pre_v2_registrations": [
+  "validation/experiments/g3/prereg_draft.json",
+  "validation/g1/e155_prereg.json",
+  "validation/retrocasts/austin_home_2023/prereg.json",
+  "validation/retrocasts/austin_home_2023/prereg_timestamp.json",
+  "validation/retrocasts/ca_adu_2017/prereg.json",
+  "validation/retrocasts/houston_lot_size_2013/prereg.json",
+  "validation/retrocasts/houston_lot_size_2013/prereg_timestamp.json",
+  "validation/retrocasts/mpls_2040_2019/prereg.json",
+  "validation/retrocasts/nh_adu_2017/prereg.json",
+  "validation/retrocasts/nh_adu_2017/prereg_timestamp.json",
+  "validation/retrocasts/portland_rip_2020/prereg.json",
+  "validation/retrocasts/portland_rip_2020/prereg_timestamp.json",
+  "validation/turbo/t3_prereg.json",
+  "validation/turbo/t3b_prereg.json"
+ ],
+ "first_v2_experiment": "E-179",
+ "results": ["PASS", "FAIL", "INSUFFICIENT EVIDENCE"],
+ "combine_rule": "a test's result is FAIL if any required component is FAIL; otherwise INSUFFICIENT EVIDENCE if any required component is INSUFFICIENT EVIDENCE; otherwise PASS",
+
+ "labels": {
+  "historical_forecast": "uses only information available at the issue date (origin or as-of date); no realized path of any input after it",
+  "conditional_hindcast": "supplies one or more realized paths after the issue date (for example the actual 2021-2023 Treasury yields); every supplied path is listed in `supplied_paths`; the result says what the forecast would have been given those paths, not what could have been forecast",
+  "sensitivity_test": "a pure what-if with no scored comparison to outcomes; it may report numbers but never a scoreboard result or an adoption verdict",
+  "vintage_labels": ["strict", "revised-history diagnostic"],
+  "vintage_rule": "strict only if every input used at every origin or as-of date has publication evidence on or before its information date (docs/P4-VINTAGE-AUDIT.md, validation/vintage_register.json); otherwise revised-history diagnostic. Both labels are shown beside every result",
+  "paired_rule": "a candidate and its benchmark are scored under the same label and the same supplied paths"
+ },
+
+ "scoreboards": {
+  "A": {
+   "name": "Observed permitting",
+   "outcome": "Census BPS units authorized by building type (1, 2, 3-4, 5+ units) and in all (units_total), county and state, five-year totals over origin+1..origin+5 and each horizon year",
+   "scale": "log(units + 1)",
+   "subsets": {
+    "all_years": "every origin whose five outcome years are observed",
+    "building_type": "the all-years rows by building type (1, 2, 3-4, 5+): the building-mix no-harm test",
+    "reform": "the rows of held-out reform episodes (holdout rules); primary response comparison",
+    "rate_shock": "origins o with a rate-shock year in o+1..o+2",
+    "cost_shock": "origins o with a cost-shock year in o+1..o+2"
+   },
+   "groups": {
+    "building_type": ["1", "2", "3-4", "5+", "all"],
+    "county_class": ["rural", "suburban", "urban"],
+    "county_class_rule": "homes per square mile of land: suburban from 75, urban from 750 (model/src/eligibility.ts COUNTY_TYPE_THRESHOLDS); from the as-of homes release where the test is strict"
+   },
+   "metrics": ["wis", "wis_width", "wis_under", "wis_over", "median_log_error", "share_below_p10", "share_above_p90", "coverage_80", "zeros"],
+   "zeros": "count and share of actual zeros, the 80% coverage among them, and the share of rows whose median is 0"
+  },
+  "B": {
+   "name": "Additional permits caused by reforms",
+   "compare": "the model's effect (scenario minus current law, paired draws) for each held-out reform episode against an independent estimate of the same effect, over the same units, building types and post years",
+   "estimators": ["group-time difference-in-differences (Callaway and Sant'Anna 2021), never-treated or not-yet-treated donors", "synthetic control (Abadie, Diamond and Hainmueller 2010)"],
+   "measurement_model": "estimate = true effect + identification bias + sampling error. Sampling error ~ Normal(0, se^2), se from the estimator (placebo or bootstrap). Identification bias ~ Uniform(-M x delta, +M x delta), delta = the largest absolute pre-reform placebo effect over the episode's pre-period (same units as the effect), M the trend-violation multiple (relative magnitudes, Rambachan and Roth 2023). The model is scored on the estimate through the distribution model effect draw + bias draw + sampling-error draw",
+   "trend_violation_multiples": [0, 0.5, 1, 2],
+   "primary_multiple": 1,
+   "sensitivity_rule": "the result at M = 1 is the scoreboard B result; if the result at M = 0.5 or M = 2 differs from it, scoreboard B is INSUFFICIENT EVIDENCE (sensitive to the counterfactual trend); M = 0 is reported only",
+   "estimate_eligibility": "estimated on a held-out episode never used in tuning; at least 3 pre-reform years (5 for synthetic control); at least 9 placebo or donor units for the sampling error; synthetic control converged with pre-period RMSPE at most 0.10 on the index scale; the D-084 label (estimated effect or inconclusive) shown beside, not used to drop the estimate; synthetic control and DiD on the same donors count as one estimate (the DiD is primary, the other is shown beside)",
+   "metrics": ["wis", "wis_width", "wis_under", "wis_over", "median_error", "coverage_80"],
+   "weights": "equal per episode"
+  }
+ },
+
+ "scores": {
+  "wis": "weighted interval score (Bracher, Ray, Gneiting and Reich 2021) on log(units + 1) over the median and the central 50% and 80% ranges: WIS = (0.5 |y - m| + sum over k of (alpha_k / 2) IS_alpha_k) / (K + 0.5), alpha = 0.5 and 0.2, K = 2, IS_alpha = (u - l) + (2 / alpha)(l - y)+ + (2 / alpha)(y - u)+",
+  "decomposition": "width = sum (alpha_k / 2)(u_k - l_k) / (K + 0.5); under = the penalties for actuals above the upper ends plus the median term when y > m (forecast too low); over = the same for actuals below the lower ends (forecast too high); width + under + over = WIS",
+  "median_log_error": "median of log((y + 1) / (m + 1)); + = forecast too low",
+  "coverage_80": "share of rows with P10 <= y <= P90",
+  "share_below_p10": "share of rows with y < P10",
+  "share_above_p90": "share of rows with y > P90",
+  "quantiles_required": [0.1, 0.25, 0.5, 0.75, 0.9],
+  "d211_beside": "the 80% interval score of the eval contract (interval_score_80_log) is reported beside WIS so the D-211 reading can be shown",
+  "weights": "equal per scored row within a unit of the test (county-origin, state-origin, episode row); the primary response comparison weights each held-out reform episode equally"
+ },
+
+ "holdout": {
+  "unit": "whole reform episodes: every affected place or county, every building type and every post year of an episode is in the test set together, and none of its post-reform rows is used in development",
+  "markets": "a statewide reform holds out its whole state; a city or county reform holds out its county (its CBSA where the registration says the market is metropolitan); donors and fits for that episode never read held-out rows",
+  "development_episodes": "an episode used to fit, tune or choose anything is development data forever and can never be held out (the six tuning retrocasts and their places are development data)",
+  "min_post_years": 3,
+  "post_years_rule": "post years start the year after the reform's effective year; an episode whose law was repealed is cut at the repeal year",
+  "episode_weights": "equal per held-out episode in the primary response comparison"
+ },
+
+ "dependence": {
+  "block_years": 5,
+  "block_rule": "origins are resampled in moving blocks of at least block_years consecutive origins (circular), carrying every row at those origins (so cross-section dependence is kept); reform episodes are resampled in two stages: 5-year calendar blocks of reform year (1990-1994, 1995-1999, ...), then episodes within each drawn block",
+  "independent_periods_rule": "the number of origins that can be chosen with each pair at least max(block_years, horizon_years) apart (greedy from the earliest origin)",
+  "paired_losses": "every comparison uses per-row loss differences d = loss(candidate) - loss(benchmark) on the same rows, weighted as the test says",
+  "confidence": 0.95,
+  "confidence_side": "one-sided: the upper bound on deterioration for non-inferiority, the lower bound on gain for the improvement gate",
+  "bootstrap_draws": 2000,
+  "leave_one_macro_episode_out": "for every macro episode the rows' outcome windows touch, drop every row whose outcome window overlaps it and recompute; the gain must stay above zero in every recomputation",
+  "macro_episodes": [
+   {"id": "M1990", "years": [1990, 1991], "what": "1990-1991 recession (NBER business-cycle dates)"},
+   {"id": "M1992", "years": [1992, 2000], "what": "1990s expansion, including the 1994 rate rise"},
+   {"id": "M2001", "years": [2001, 2001], "what": "2001 recession (NBER)"},
+   {"id": "M2002", "years": [2002, 2005], "what": "housing boom with low rates"},
+   {"id": "M2006", "years": [2006, 2011], "what": "housing bust and the 2007-2009 recession (NBER)"},
+   {"id": "M2012", "years": [2012, 2019], "what": "2010s expansion"},
+   {"id": "M2020", "years": [2020, 2021], "what": "2020 pandemic recession (NBER) and record-low rates"},
+   {"id": "M2022", "years": [2022, 2030], "what": "rate shock and its aftermath"}
+  ],
+  "macro_episode_source": "NBER business-cycle dates and the 10-year Treasury path (data/processed/treasury_yields_annual.parquet); fixed in advance from general history, not fitted to any permit outcome"
+ },
+
+ "shock_years": {
+  "rate_shock": {"years": [1994, 2022, 2023], "rule": "annual mean 10-year Treasury yield up 1.0 percentage point or more on the year before (treasury_yields_annual, 1990-2025)"},
+  "cost_shock": {"years": [2021, 2022], "rule": "BLS PPI residential construction inputs (all), annual mean up 10% or more on the year before (ppi_residential_inputs_annual)", "coverage_limit": "the repository's PPI series starts in 2015, so cost-shock years before 2016 cannot be identified from it; the cost-shock subset is 2016 on"}
+ },
+
+ "minimum_counts": {
+  "time_series": {"independent_periods": 4, "macro_episodes_covered": 3, "states": 10, "rows": 200},
+  "reform_episodes": {"held_out_episodes": 8, "states": 5, "origin_blocks": 2, "macro_episodes_covered": 2},
+  "calibration_group": {"rows": 100, "clusters": 10, "independent_periods": 3},
+  "scoreboard_b": {"episodes": 6, "states": 4},
+  "why": "fixed before any v2 score from sampling arguments, never from outcomes: at 80% coverage the binomial standard error is about 4 points at 100 independent rows, so a 75-85% band can only be judged from about 100 rows spread over at least 10 clusters; cluster bootstraps and cluster standard errors are unreliable below about 8-10 clusters, so the episode comparison needs 8 episodes in at least 5 states; a block bootstrap needs at least 4 non-overlapping periods to say anything about time dependence"
+ },
+
+ "noninferiority": {
+  "rule": "PASS if the one-sided 95% upper bound on deterioration (block bootstrap of paired loss differences) is below the declared margin; FAIL otherwise; INSUFFICIENT EVIDENCE if the minimum counts are not met",
+  "deterioration": "metric wis: relative (mean candidate WIS / mean benchmark WIS - 1); metric bias: absolute, |median log error| of the candidate minus the benchmark's, in log points; metric coverage: absolute, the candidate's distance of 80% coverage from 80% minus the benchmark's, in percentage points",
+  "d211_se": "always state-clustered: wis, the clustered SE of per-row relative differences; bias and coverage, the standard deviation of a state-cluster bootstrap of the statistic",
+  "margin_declared_in": "registration `margins`: one per non-inferiority test, before scoring",
+  "margin_caps": {"wis_county": 0.01, "wis_state": 0.03, "wis_retrocast": 0.05, "bias": 0.02, "coverage_points_county": 2, "coverage_points_state": 3},
+  "margin_caps_rule": "the D-211 practical margins (D-207) are the largest margins a registration may declare without `justification` and `approved_by` on that margin; the cap is set by the test's metric and level (wis county/state/retrocast, bias, coverage county/state), never chosen by the registration; scale is relative for wis and absolute for bias and coverage",
+  "d211_beside": "D-211's reading (fixed margin plus the 2-SE guard on the candidate's own paired change, state-clustered) is computed and shown beside every v2 result (D-243)"
+ },
+
+ "calibration": {
+  "target_80": [0.75, 0.85],
+  "rule": "in each pre-specified group that is adequately supported, the 80% coverage point estimate lies inside 75-85%; a group below the calibration_group minimum counts reports INSUFFICIENT EVIDENCE and does not count toward the gate",
+  "gate_rule": "PASS if the pooled test set and every adequately supported group pass; FAIL if any adequately supported group fails; INSUFFICIENT EVIDENCE if the pooled test set is not adequately supported",
+  "no_50_target": "v2 sets no target for 50% ranges (reported only)"
+ },
+
+ "response_gate": {
+  "applies_to": "the response layer (P6) against the P5 benchmark, and any later response-layer candidate",
+  "components": [
+   {"id": "primary_gain", "rule": "the primary response score (scoreboard A WIS on the held-out reform episodes, equal episode weights) improves on P5 by 5% or more: 1 - candidate / P5 >= 0.05"},
+   {"id": "gain_above_zero", "rule": "the one-sided 95% lower bound of the gain (two-stage episode bootstrap) is above zero and the gain stays above zero leaving out each macro episode"},
+   {"id": "no_harm_totals", "rule": "non-inferiority against P5 on scoreboard A all-years totals: four tests, county WIS, state WIS, county bias and county coverage (required_noninferiority), declared margins"},
+   {"id": "no_harm_mix", "rule": "non-inferiority against P5 on scoreboard A building-type rows (1, 2, 3-4, 5+), declared margins"},
+   {"id": "calibration", "rule": "the calibration rule across the pre-specified groups (building type, county class, reform subset)"},
+   {"id": "no_place_exceptions", "rule": "the registration declares no place-specific setting, branch or exclusion other than statute scope, sealing, holdouts and documented data gaps (D-136); `place_specific_exceptions` must be an empty list"}
+  ],
+  "min_gain": 0.05,
+  "required_noninferiority": [["all_years", "wis", "county"], ["all_years", "wis", "state"], ["all_years", "bias", "county"], ["all_years", "coverage", "county"], ["building_type", "wis", "county"]]
+ },
+
+ "adequacy_check": {
+  "when": "before registration; the registration carries its result and the check recomputes it",
+  "inputs": "counts, origins, horizon, episode structure (ids, states, reform years, post years, status) and group row and cluster counts only; never an outcome, a forecast or a score",
+  "result": "for each required component: whether its minimum counts can be met; `pass_possible` is true only if every component the registration's gate requires can be met",
+  "rule": "a registration whose adequacy check says a PASS is impossible fails the registration check: it could only end INSUFFICIENT EVIDENCE (the lesson of P2 item 7, D-251)"
+ },
+
+ "sealing": {
+  "never_for_development_or_calibration": "sealed and locked data, Raleigh, Grand Rapids, Spokane's sealed rows and the Montana reserve cases are never used for development or for calibrating this protocol",
+  "masked_state_fips": [],
+  "masked_state_note": "emptied in version 2.1 (D-294): D-284 lifted the no-inspection rule for WA, NC, MI and MT; version 2.0 named 53, 37, 26 and 30",
+  "sealed_counties": [
+   {"geoid": "37183", "case": "raleigh_missing_middle_2021", "what": "Wake County NC (Raleigh)"},
+   {"geoid": "37063", "case": "raleigh_missing_middle_2021", "what": "Durham County NC (part of Raleigh, as the seal guard lists the case)"},
+   {"geoid": "26081", "case": "grand_rapids_housing_now_2018", "what": "Kent County MI (Grand Rapids)"}
+  ],
+  "sealed_counties_rule": "a sealed county is sealed for development and testing: never in a development set, and a test set that scores its state lists it in `test_set.excluded_counties` (only a P9 blind test is exempt). Sealed county-years for fits stay in validation/sealed_county_years.json (pipeline/sealed.py), unchanged",
+  "sealed_cases": ["raleigh_missing_middle_2021", "grand_rapids_housing_now_2018", "montana_sb528_adu_2023", "montana_sb323_duplexes_2023", "spokane_boca_2022"],
+  "files": ["validation/locked_test_set.json", "validation/sealed_county_years.json", "validation/retrocasts/fresh_cases.json", "validation/no_inspection.json"],
+  "test_use": "they may appear only in a blind test of the model freeze (P9) whose registration says `blind_test: \"P9\"`; never in a development set",
+  "protocol_calibration": "every threshold here was fixed from sampling arguments and the episode structure, without reading any of their values"
+ },
+
+ "registration_schema": {
+  "required": ["protocol", "protocol_version", "protocol_sha256", "experiment", "registered", "label", "vintage_label", "gate", "scoreboards", "candidate", "benchmark", "test_set", "holdout", "margins", "noninferiority", "seed", "development", "place_specific_exceptions", "adequacy"],
+  "protocol": "validation/protocol_v2.json",
+  "gates": ["response_layer", "noninferiority", "report_only"],
+  "test_set_required": ["outcome", "origins", "horizon_years", "last_outcome_year", "rows", "state_fips", "groups"],
+  "test_set_subsets": "a non-inferiority test on rate_shock or cost_shock declares that subset's origins, rows and states in test_set.subsets.<name>; its adequacy is counted on them",
+  "holdout_required": ["unit", "episodes", "states"],
+  "holdout_units": ["reform_episode", "state", "market", "origin_block"],
+  "episode_required": ["id", "states", "reform_year", "post_years", "status"],
+  "group_required": ["rows", "clusters"],
+  "noninferiority_required": ["id", "metric", "subset", "level", "margin"],
+  "noninferiority_metrics": ["wis", "bias", "coverage"],
+  "noninferiority_levels": ["county", "state", "retrocast"],
+  "margin_fields": "margins.<name> = {value, scale}; optional justification and approved_by above the cap"
+ },
+
+ "reform_episode_catalog": {
+  "source": "the reform list of E-107 (validation/experiments/e107/results.json `reforms_excluded`) and the fresh-case file; legal dates only, no outcome read",
+  "complete": false,
+  "note": "a catalog of what the repository names today, not a frozen episode register: P5 and P6 registrations must freeze their own episode list (legal dates and statute scope only) before any outcome is read",
+  "statuses": {
+   "candidate": "never used in tuning, not sealed, at least 3 post years through 2025",
+   "candidate_qualified": "candidate only with the qualification in `note`, declared in the registration",
+   "tuning": "development data forever",
+   "sealed": "sealed: never development; blind test only",
+   "seen": "outcomes read during development (episode audit, D-294): never held out",
+   "too_recent": "fewer than 3 post years observed (BPS annual through 2025)"
+  },
+  "episodes": [
+   {"id": "hi_adu_2015", "states": ["15"], "reform_year": 2015, "family": "adu", "status": "candidate", "what": "Hawaii Act 2014 ADUs / Honolulu 2015"},
+   {"id": "buffalo_green_code_2017", "states": ["36"], "reform_year": 2017, "family": "minimum_lot_and_parking", "status": "candidate", "what": "Buffalo Green Code (Erie County 36029)"},
+   {"id": "vt_act179_2020", "states": ["50"], "reform_year": 2020, "family": "adu", "status": "candidate", "what": "Vermont Act 179 ADUs (HOME Act 2023 inside the window)"},
+   {"id": "ut_hb82_2021", "states": ["49"], "reform_year": 2021, "family": "adu", "status": "candidate", "what": "Utah HB 82 internal ADUs"},
+   {"id": "bloomington_plexes_2021", "states": ["18"], "reform_year": 2021, "family": "missing_middle", "status": "candidate", "what": "Bloomington IN plexes and ADUs (Monroe County 18105)"},
+   {"id": "or_sb1051_2018", "states": ["41"], "reform_year": 2018, "family": "adu", "status": "candidate_qualified", "note": "Multnomah (Portland, a tuning case) removed; HB 2001 (2019-2022) inside the window"},
+   {"id": "ct_pa21_29_2021", "states": ["09"], "reform_year": 2021, "family": "adu", "status": "candidate_qualified", "note": "Connecticut's BPS geography moves from counties to planning regions in 2022: needs a declared bridge (Connecticut was not scored in T3)"},
+   {"id": "gainesville_nr_2022", "states": ["12"], "reform_year": 2022, "family": "missing_middle", "status": "too_recent", "note": "repealed 2023: one post year"},
+   {"id": "me_ld2003_2023", "states": ["23"], "reform_year": 2023, "family": "missing_middle", "status": "too_recent"},
+   {"id": "arlington_eho_2023", "states": ["51"], "reform_year": 2023, "family": "missing_middle", "status": "too_recent"},
+   {"id": "alexandria_zfh_2023", "states": ["51"], "reform_year": 2023, "family": "missing_middle", "status": "too_recent"},
+   {"id": "saint_paul_1to4_2024", "states": ["27"], "reform_year": 2024, "family": "missing_middle", "status": "too_recent"},
+   {"id": "ri_adu_2024", "states": ["44"], "reform_year": 2024, "family": "adu", "status": "too_recent"},
+   {"id": "co_hb24_1152_2024", "states": ["08"], "reform_year": 2024, "family": "adu", "status": "too_recent"},
+   {"id": "az_hb2720_2025", "states": ["04"], "reform_year": 2025, "family": "adu", "status": "too_recent"},
+   {"id": "ma_aha_2025", "states": ["25"], "reform_year": 2025, "family": "adu", "status": "too_recent"},
+   {"id": "ca_adu_2017", "states": ["06"], "reform_year": 2017, "family": "adu", "status": "tuning"},
+   {"id": "nh_adu_2017", "states": ["33"], "reform_year": 2017, "family": "adu", "status": "tuning"},
+   {"id": "mpls_2040_2019", "states": ["27"], "reform_year": 2019, "family": "missing_middle", "status": "tuning"},
+   {"id": "portland_rip_2020", "states": ["41"], "reform_year": 2020, "family": "missing_middle", "status": "tuning"},
+   {"id": "houston_lot_size_2013", "states": ["48"], "reform_year": 2013, "family": "minimum_lot", "status": "tuning"},
+   {"id": "austin_home_2023", "states": ["48"], "reform_year": 2023, "family": "missing_middle", "status": "tuning", "note": "Austin's 2015 ADU changes lie in this case's development data (Travis County 48453)"},
+   {"id": "raleigh_missing_middle_2021", "states": ["37"], "reform_year": 2021, "family": "missing_middle", "status": "sealed"},
+   {"id": "grand_rapids_housing_now_2018", "states": ["26"], "reform_year": 2018, "family": "missing_middle", "status": "sealed"},
+   {"id": "spokane_boca_2022", "states": ["53"], "reform_year": 2022, "family": "missing_middle", "status": "sealed", "note": "relabelled tuning (2026-10-16) and its places sealed"},
+   {"id": "wa_seattle_adu_2019", "states": ["53"], "reform_year": 2019, "family": "adu", "status": "seen", "note": "audit D-294: Seattle's post-reform ADU counts (OPCD annual report, 2020-2024) were read for the ADU evidence base (validation/evidence/k04_adu_transfer.json, D-106); City of Seattle ADU permit data were used in the E-051 hide-one-state check of the home-value response; the baseline back-test included WA county rows with outcome windows through 2024 (validation/baseline_backtest.json, origins 2018 and 2019)"},
+   {"id": "wa_hb1110_2023", "states": ["53"], "reform_year": 2023, "family": "missing_middle", "status": "seen", "note": "audit D-294: the baseline back-test's origin 2019 window (2020-2024) includes WA county and statewide rows, so post year 2024 was read in a fit (validation/baseline_backtest.json); also only 2 post years through 2025"},
+   {"id": "montana_sb528_adu_2023", "states": ["30"], "reform_year": 2023, "family": "adu", "status": "sealed"},
+   {"id": "montana_sb323_duplexes_2023", "states": ["30"], "reform_year": 2023, "family": "missing_middle", "status": "sealed"},
+   {"id": "charlotte_udo_2023", "states": ["37"], "reform_year": 2023, "family": "missing_middle", "status": "seen", "note": "audit D-294: the baseline back-test's origin 2019 window (2020-2024) includes NC county rows, Mecklenburg among them, so post year 2024 was read in a fit (validation/baseline_backtest.json); also only 2 post years through 2025"}
+  ]
+ },
+
+ "eligible_lot_test": {
+  "decision": "D-297 (Paul, 2026-10-25; docs/ACCURACY-PARTA-REGISTRATION.md §5 and §5a)",
+  "applies_when": "a registration carries `eligible_lot_test`; it must list exactly these components with these gating flags and thresholds, and a `judgment_values` block whose values each have low <= central <= high",
+  "components": {
+   "A1": {"what": "blind hand-check precision per measured step", "gating": true, "sample": 100, "point_min": 0.85, "wilson95_lower_min": 0.75, "min_lots": 30},
+   "A2": {"what": "blind hand-check miss rate per step among kept lots", "gating": true, "sample": 400, "rate_max": 0.05, "wilson95_upper_max": 0.10},
+   "A3": {"what": "proxy calibration against measured shares in test counties", "gating": true, "coverage80": [0.65, 0.95], "mae_max": 0.08, "mae_max_hoa": 0.10, "min_counties": 10},
+   "A4": {"what": "proxy mode against measured mode, end to end (L8)", "gating": true, "median_abs_log_ratio_max": 0.15, "coverage80": [0.65, 0.95], "min_counties": 10},
+   "A5": {"what": "observed construction excluded by the location steps", "gating": false},
+   "S1": {"what": "judgment sensitivity: each judgment value at low, central and high, one at a time", "gating": false, "settings": ["low", "central", "high"]}
+  },
+  "rules": "A1: per step, point = correct / checked and the Wilson 95% lower bound; fewer than min_lots checked is INSUFFICIENT EVIDENCE; the component fails if any step fails. A2: per step, missed / checked and the Wilson 95% upper bound. A3: per proxy, the share of counties whose measured share lies in the proxy's P10 to P90 and the mean absolute error of the median; fewer than min_counties is INSUFFICIENT EVIDENCE. A4: median of |ln(proxy P50 / measured L8)| and the share of counties with measured L8 in the proxy's P10 to P90. A5 and S1 are reported, never gating",
+  "combine_rule": "the protocol's: FAIL if any gating component fails; otherwise INSUFFICIENT EVIDENCE if any gating component lacks evidence; otherwise PASS",
+  "on_fail": "a step that fails or lacks evidence stays visible, labelled not validated, and is left out of the headline eligible-lot count (D-297, decision 9)"
+ },
+
+ "data_today": {
+  "A": "available: Census BPS county permits by building type (1, 2, 3-4, 5+) for 2000-2025 (data/processed/permits_county_annual.parquet) and 1990-1999 (the as-of early file), so origins 1990-2020 have five observed outcome years; saved forecasts for the back-tests (origins 2005-2020 in cycle_bias; 2010-2014, 2016, 2018, 2019 in backtest_loo) and T3/T3b (by type, origins 2012, 2014-2021) in data/eval; county class from ACS homes and land area; rate-shock years from Treasury 1990-2025; cost-shock years from PPI 2016 on only. Reform subset: no frozen episode register; the catalog above yields 5 clean candidate episodes plus 2 qualified ones",
+  "B": "none usable. The only independent effect estimates in the repository are E-107 / Stage C synthetic control and one-cohort DiD for the six tuning retrocasts (validation/experiments/e107/results.json, validation/retrocasts/<case>/effect_estimation.json): all six are tuning cases, all are labelled inconclusive, and the two estimators share donors. No group-time DiD over held-out episodes exists. Raleigh and Grand Rapids are sealed. Scoreboard B is INSUFFICIENT EVIDENCE until held-out estimates are built"
+ }
+}

@@ -80,8 +80,9 @@ test("PA ADU bills (D-175; Paul, 2026-10-18): headline on all ADU types, detache
     assert.deepEqual(Object.keys(c.conditions).sort(), ["downturn", "expansion", "typical"]);
     const parts = c.separate_lines.filter((l) => l.in_headline);
     assert.deepEqual(parts.map((l) => l.id), ["adu_detached", "adu_garage_conversion", "adu_interior_conversion", "adu_attached_addition"]);
-    assert.match(parts[0]!.steps[0]!.source!, /scenarios\[adu_benchmark\]/);
-    assert.match(parts[1]!.steps[0]!.source!, /adu_types_variant\.components\.garage_conversion/);
+    // D-292: each part is that type's homes on the shared lot inventory (D-288 runs)
+    assert.match(parts[0]!.steps[0]!.source!, /adu_all_types_scenario\.parts_on_shared_lots\.detached/);
+    assert.match(parts[1]!.steps[0]!.source!, /adu_all_types_scenario\.parts_on_shared_lots\.garage_conversion/);
     // The all-types headline sits above the detached part and below the sum of every part's 90th percentile.
     const head = c.conditions.typical!.five_year;
     assert.ok(head.p50 > parts[0]!.five_year.p50 && head.p50 < parts.reduce((t, l) => t + l.five_year.p90, 0));
@@ -148,3 +149,18 @@ test("hand-patched bundle text is what the generator renders (D-204): choice des
   assert.ok(manifest.note.startsWith(note), "the committed district note is what exclusionNote renders from the config");
   assert.match(note, /whether "home rule municipality" brings them in is a question for counsel/);
 });
+
+// D-292: every published line (each choice's typical headline and every separate line, the ADU type parts on the
+// shared lot inventory included) carries the full quantile set P05 to P95, with P10, P50 and P90 equal to its range.
+for (const st of ["pa", "nh"]) {
+  test(`${st} bundle: every published line carries the full quantile set (D-292)`, () => {
+    const a: AnswersFile = parseAnswers(JSON.parse(readFileSync(join(BUNDLES, st, "answers.json"), "utf8")));
+    const levels = Array.from({ length: 19 }, (_, i) => `p${String((i + 1) * 5).padStart(2, "0")}`);
+    const lines = a.choices.flatMap((c) => [{ id: `${c.id} headline`, q: c.conditions.typical!.five_year }, ...c.separate_lines.map((l) => ({ id: `${c.id} ${l.id}`, q: l.five_year }))]);
+    assert.ok(lines.length > a.choices.length);
+    for (const { id, q } of lines) {
+      assert.deepEqual(Object.keys(q.quantiles ?? {}).sort(), [...levels].sort(), `${id}: quantile set`);
+      assert.deepEqual([q.quantiles!.p10, q.quantiles!.p50, q.quantiles!.p90], [q.p10, q.p50, q.p90], `${id}: quantiles match the range`);
+    }
+  });
+}

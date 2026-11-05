@@ -1,0 +1,17 @@
+{
+ "label": "diagnostic, development data, not a test (D-314 finding (c)); PA counties of the G0 rerun under D-311",
+ "made_by": "pipeline/builder_econ_diagnosis.py",
+ "source": "validation/builder_econ/g0_after_r3_d311.json; data/processed/acs5_housing.parquet (ACS 2020-2024 housing units)",
+ "counties": 54,
+ "with_2_4_permits": 35,
+ "without": 19,
+ "auc_best_margin": 0.7729323308270677,
+ "auc_log_housing_units": 0.8481203007518797,
+ "logit_size_only_loglik": -23.744531166079852,
+ "logit_size_plus_margin_loglik": -23.112694901277443,
+ "margin_coefficient": 0.5530811603526432,
+ "lr_statistic": 1.2636725296048184,
+ "lr_p_value": 0.26095707395669293,
+ "no_margin_rule": "a county with no margin takes the lowest observed best margin",
+ "finding": "on development data, the layer's ranking adds nothing measurable beyond county size"
+}

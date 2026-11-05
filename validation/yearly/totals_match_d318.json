@@ -1,0 +1,1003 @@
+{
+ "decision": "D-318",
+ "pass": true,
+ "checked": "yearly outputs (cli/yearly-outputs.ts) added up against the run's five-year draws and fields and the committed bundles (app/public/bundles/<state>/answers.json, districts/draws.json)",
+ "runs": {
+  "pa-current": {
+   "pass": true,
+   "run_id": "ccaee06ec856",
+   "committed_run_id": "ccaee06ec856",
+   "command": "node cli/run.ts --state 42 --economy typical",
+   "in_run": {
+    "pass": true,
+    "rule": "draw by draw, the sum of a unit's yearly draws equals its five-year draw within a relative 1e-9 (floating-point addition order; draws_bitwise_equal counts exact equality), where the run keeps the five-year draws; and for every unit the rounded P10, P50 and P90 of that sum equal the published five-year figure exactly",
+    "families": {
+     "economy:typical:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:typical:added": {
+      "units": 6,
+      "draws_compared": 30000,
+      "draws_bitwise_equal": 30000,
+      "max_rel_diff": 0,
+      "published_compared": 6,
+      "published_mismatches": 0
+     },
+     "economy:typical:with_reform": {
+      "units": 6,
+      "draws_compared": 30000,
+      "draws_bitwise_equal": 17563,
+      "max_rel_diff": 4.37e-16,
+      "published_compared": 6,
+      "published_mismatches": 0
+     },
+     "economy:expansion:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:expansion:added": {
+      "units": 6,
+      "draws_compared": 30000,
+      "draws_bitwise_equal": 30000,
+      "max_rel_diff": 0,
+      "published_compared": 6,
+      "published_mismatches": 0
+     },
+     "economy:expansion:with_reform": {
+      "units": 6,
+      "draws_compared": 30000,
+      "draws_bitwise_equal": 16020,
+      "max_rel_diff": 4.67e-16,
+      "published_compared": 6,
+      "published_mismatches": 0
+     },
+     "economy:downturn:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:downturn:added": {
+      "units": 6,
+      "draws_compared": 30000,
+      "draws_bitwise_equal": 30000,
+      "max_rel_diff": 0,
+      "published_compared": 6,
+      "published_mismatches": 0
+     },
+     "economy:downturn:with_reform": {
+      "units": 6,
+      "draws_compared": 30000,
+      "draws_bitwise_equal": 17114,
+      "max_rel_diff": 4.38e-16,
+      "published_compared": 6,
+      "published_mismatches": 0
+     },
+     "state:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "state:added": {
+      "units": 6,
+      "draws_compared": 30000,
+      "draws_bitwise_equal": 30000,
+      "max_rel_diff": 0,
+      "published_compared": 6,
+      "published_mismatches": 0
+     },
+     "state:with_reform": {
+      "units": 6,
+      "draws_compared": 30000,
+      "draws_bitwise_equal": 17563,
+      "max_rel_diff": 4.37e-16,
+      "published_compared": 0,
+      "published_mismatches": 0
+     },
+     "counties:current_law": {
+      "units": 67,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 67,
+      "published_mismatches": 0
+     },
+     "counties:added": {
+      "units": 402,
+      "draws_compared": 2010000,
+      "draws_bitwise_equal": 2010000,
+      "max_rel_diff": 0,
+      "published_compared": 402,
+      "published_mismatches": 0
+     },
+     "counties:with_reform": {
+      "units": 402,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 0,
+      "published_mismatches": 0
+     },
+     "districts:current_law": {
+      "units": 253,
+      "draws_compared": 1265000,
+      "draws_bitwise_equal": 695669,
+      "max_rel_diff": 5.74e-16,
+      "published_compared": 253,
+      "published_mismatches": 0
+     },
+     "districts:added": {
+      "units": 1518,
+      "draws_compared": 7590000,
+      "draws_bitwise_equal": 4675374,
+      "max_rel_diff": 6.3e-16,
+      "published_compared": 1518,
+      "published_mismatches": 0
+     },
+     "districts:with_reform": {
+      "units": 1518,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 0,
+      "published_mismatches": 0
+     }
+    }
+   },
+   "same_run_file": {
+    "compared": 2286,
+    "matched": 2286,
+    "mismatches": []
+   },
+   "committed_outputs": {
+    "compared": 30,
+    "matched": 30,
+    "mismatches": []
+   }
+  },
+  "pa-hb2186": {
+   "pass": true,
+   "run_id": "dca794b68431",
+   "committed_run_id": "dca794b68431",
+   "command": "node cli/run.ts --state 42 --economy typical --adu-headline all_types",
+   "in_run": {
+    "pass": true,
+    "rule": "draw by draw, the sum of a unit's yearly draws equals its five-year draw within a relative 1e-9 (floating-point addition order; draws_bitwise_equal counts exact equality), where the run keeps the five-year draws; and for every unit the rounded P10, P50 and P90 of that sum equal the published five-year figure exactly",
+    "families": {
+     "economy:typical:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:typical:added": {
+      "units": 7,
+      "draws_compared": 35000,
+      "draws_bitwise_equal": 35000,
+      "max_rel_diff": 0,
+      "published_compared": 7,
+      "published_mismatches": 0
+     },
+     "economy:typical:with_reform": {
+      "units": 7,
+      "draws_compared": 35000,
+      "draws_bitwise_equal": 20566,
+      "max_rel_diff": 4.41e-16,
+      "published_compared": 7,
+      "published_mismatches": 0
+     },
+     "economy:expansion:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:expansion:added": {
+      "units": 7,
+      "draws_compared": 35000,
+      "draws_bitwise_equal": 35000,
+      "max_rel_diff": 0,
+      "published_compared": 7,
+      "published_mismatches": 0
+     },
+     "economy:expansion:with_reform": {
+      "units": 7,
+      "draws_compared": 35000,
+      "draws_bitwise_equal": 18650,
+      "max_rel_diff": 4.67e-16,
+      "published_compared": 7,
+      "published_mismatches": 0
+     },
+     "economy:downturn:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:downturn:added": {
+      "units": 7,
+      "draws_compared": 35000,
+      "draws_bitwise_equal": 35000,
+      "max_rel_diff": 0,
+      "published_compared": 7,
+      "published_mismatches": 0
+     },
+     "economy:downturn:with_reform": {
+      "units": 7,
+      "draws_compared": 35000,
+      "draws_bitwise_equal": 19950,
+      "max_rel_diff": 4.38e-16,
+      "published_compared": 7,
+      "published_mismatches": 0
+     },
+     "state:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "state:added": {
+      "units": 7,
+      "draws_compared": 35000,
+      "draws_bitwise_equal": 35000,
+      "max_rel_diff": 0,
+      "published_compared": 7,
+      "published_mismatches": 0
+     },
+     "state:with_reform": {
+      "units": 7,
+      "draws_compared": 35000,
+      "draws_bitwise_equal": 20566,
+      "max_rel_diff": 4.41e-16,
+      "published_compared": 0,
+      "published_mismatches": 0
+     },
+     "counties:current_law": {
+      "units": 67,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 67,
+      "published_mismatches": 0
+     },
+     "counties:added": {
+      "units": 469,
+      "draws_compared": 2345000,
+      "draws_bitwise_equal": 2345000,
+      "max_rel_diff": 0,
+      "published_compared": 469,
+      "published_mismatches": 0
+     },
+     "counties:with_reform": {
+      "units": 469,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 0,
+      "published_mismatches": 0
+     },
+     "districts:current_law": {
+      "units": 253,
+      "draws_compared": 1265000,
+      "draws_bitwise_equal": 695669,
+      "max_rel_diff": 5.74e-16,
+      "published_compared": 253,
+      "published_mismatches": 0
+     },
+     "districts:added": {
+      "units": 1771,
+      "draws_compared": 8855000,
+      "draws_bitwise_equal": 5411166,
+      "max_rel_diff": 6.3e-16,
+      "published_compared": 1771,
+      "published_mismatches": 0
+     },
+     "districts:with_reform": {
+      "units": 1771,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 0,
+      "published_mismatches": 0
+     }
+    }
+   },
+   "same_run_file": {
+    "compared": 2613,
+    "matched": 2613,
+    "mismatches": []
+   },
+   "committed_outputs": {
+    "compared": 260,
+    "matched": 260,
+    "mismatches": []
+   }
+  },
+  "pa-sb1346": {
+   "pass": true,
+   "run_id": "306d07aa3e0a",
+   "committed_run_id": "306d07aa3e0a",
+   "command": "node cli/run.ts --state 42 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
+   "in_run": {
+    "pass": true,
+    "rule": "draw by draw, the sum of a unit's yearly draws equals its five-year draw within a relative 1e-9 (floating-point addition order; draws_bitwise_equal counts exact equality), where the run keeps the five-year draws; and for every unit the rounded P10, P50 and P90 of that sum equal the published five-year figure exactly",
+    "families": {
+     "economy:typical:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:typical:added": {
+      "units": 7,
+      "draws_compared": 35000,
+      "draws_bitwise_equal": 35000,
+      "max_rel_diff": 0,
+      "published_compared": 7,
+      "published_mismatches": 0
+     },
+     "economy:typical:with_reform": {
+      "units": 7,
+      "draws_compared": 35000,
+      "draws_bitwise_equal": 20423,
+      "max_rel_diff": 4.4e-16,
+      "published_compared": 7,
+      "published_mismatches": 0
+     },
+     "economy:expansion:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:expansion:added": {
+      "units": 7,
+      "draws_compared": 35000,
+      "draws_bitwise_equal": 35000,
+      "max_rel_diff": 0,
+      "published_compared": 7,
+      "published_mismatches": 0
+     },
+     "economy:expansion:with_reform": {
+      "units": 7,
+      "draws_compared": 35000,
+      "draws_bitwise_equal": 18783,
+      "max_rel_diff": 5.12e-16,
+      "published_compared": 7,
+      "published_mismatches": 0
+     },
+     "economy:downturn:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:downturn:added": {
+      "units": 7,
+      "draws_compared": 35000,
+      "draws_bitwise_equal": 35000,
+      "max_rel_diff": 0,
+      "published_compared": 7,
+      "published_mismatches": 0
+     },
+     "economy:downturn:with_reform": {
+      "units": 7,
+      "draws_compared": 35000,
+      "draws_bitwise_equal": 20087,
+      "max_rel_diff": 4.37e-16,
+      "published_compared": 7,
+      "published_mismatches": 0
+     },
+     "state:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "state:added": {
+      "units": 7,
+      "draws_compared": 35000,
+      "draws_bitwise_equal": 35000,
+      "max_rel_diff": 0,
+      "published_compared": 7,
+      "published_mismatches": 0
+     },
+     "state:with_reform": {
+      "units": 7,
+      "draws_compared": 35000,
+      "draws_bitwise_equal": 20423,
+      "max_rel_diff": 4.4e-16,
+      "published_compared": 0,
+      "published_mismatches": 0
+     },
+     "counties:current_law": {
+      "units": 67,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 67,
+      "published_mismatches": 0
+     },
+     "counties:added": {
+      "units": 469,
+      "draws_compared": 2345000,
+      "draws_bitwise_equal": 2345000,
+      "max_rel_diff": 0,
+      "published_compared": 469,
+      "published_mismatches": 0
+     },
+     "counties:with_reform": {
+      "units": 469,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 0,
+      "published_mismatches": 0
+     },
+     "districts:current_law": {
+      "units": 253,
+      "draws_compared": 1265000,
+      "draws_bitwise_equal": 695669,
+      "max_rel_diff": 5.74e-16,
+      "published_compared": 253,
+      "published_mismatches": 0
+     },
+     "districts:added": {
+      "units": 2024,
+      "draws_compared": 10120000,
+      "draws_bitwise_equal": 6772516,
+      "max_rel_diff": 6.3e-16,
+      "published_compared": 2024,
+      "published_mismatches": 0
+     },
+     "districts:with_reform": {
+      "units": 2024,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 0,
+      "published_mismatches": 0
+     }
+    }
+   },
+   "same_run_file": {
+    "compared": 2866,
+    "matched": 2866,
+    "mismatches": []
+   },
+   "committed_outputs": {
+    "compared": 260,
+    "matched": 260,
+    "mismatches": []
+   }
+  },
+  "pa-hb2185": {
+   "pass": true,
+   "run_id": "de3bd27bcb7d",
+   "committed_run_id": "de3bd27bcb7d",
+   "command": "node cli/run.ts --state 42 --economy typical --set middle_max_units=4 --middle-parking market",
+   "in_run": {
+    "pass": true,
+    "rule": "draw by draw, the sum of a unit's yearly draws equals its five-year draw within a relative 1e-9 (floating-point addition order; draws_bitwise_equal counts exact equality), where the run keeps the five-year draws; and for every unit the rounded P10, P50 and P90 of that sum equal the published five-year figure exactly",
+    "families": {
+     "economy:typical:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:typical:added": {
+      "units": 6,
+      "draws_compared": 30000,
+      "draws_bitwise_equal": 30000,
+      "max_rel_diff": 0,
+      "published_compared": 6,
+      "published_mismatches": 0
+     },
+     "economy:typical:with_reform": {
+      "units": 6,
+      "draws_compared": 30000,
+      "draws_bitwise_equal": 17550,
+      "max_rel_diff": 4.37e-16,
+      "published_compared": 6,
+      "published_mismatches": 0
+     },
+     "economy:expansion:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:expansion:added": {
+      "units": 6,
+      "draws_compared": 30000,
+      "draws_bitwise_equal": 30000,
+      "max_rel_diff": 0,
+      "published_compared": 6,
+      "published_mismatches": 0
+     },
+     "economy:expansion:with_reform": {
+      "units": 6,
+      "draws_compared": 30000,
+      "draws_bitwise_equal": 16032,
+      "max_rel_diff": 4.67e-16,
+      "published_compared": 6,
+      "published_mismatches": 0
+     },
+     "economy:downturn:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:downturn:added": {
+      "units": 6,
+      "draws_compared": 30000,
+      "draws_bitwise_equal": 30000,
+      "max_rel_diff": 0,
+      "published_compared": 6,
+      "published_mismatches": 0
+     },
+     "economy:downturn:with_reform": {
+      "units": 6,
+      "draws_compared": 30000,
+      "draws_bitwise_equal": 17113,
+      "max_rel_diff": 4.35e-16,
+      "published_compared": 6,
+      "published_mismatches": 0
+     },
+     "state:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "state:added": {
+      "units": 6,
+      "draws_compared": 30000,
+      "draws_bitwise_equal": 30000,
+      "max_rel_diff": 0,
+      "published_compared": 6,
+      "published_mismatches": 0
+     },
+     "state:with_reform": {
+      "units": 6,
+      "draws_compared": 30000,
+      "draws_bitwise_equal": 17550,
+      "max_rel_diff": 4.37e-16,
+      "published_compared": 0,
+      "published_mismatches": 0
+     },
+     "counties:current_law": {
+      "units": 67,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 67,
+      "published_mismatches": 0
+     },
+     "counties:added": {
+      "units": 402,
+      "draws_compared": 2010000,
+      "draws_bitwise_equal": 2010000,
+      "max_rel_diff": 0,
+      "published_compared": 402,
+      "published_mismatches": 0
+     },
+     "counties:with_reform": {
+      "units": 402,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 0,
+      "published_mismatches": 0
+     },
+     "districts:current_law": {
+      "units": 253,
+      "draws_compared": 1265000,
+      "draws_bitwise_equal": 695669,
+      "max_rel_diff": 5.74e-16,
+      "published_compared": 253,
+      "published_mismatches": 0
+     },
+     "districts:added": {
+      "units": 1518,
+      "draws_compared": 7590000,
+      "draws_bitwise_equal": 4672754,
+      "max_rel_diff": 6.3e-16,
+      "published_compared": 1518,
+      "published_mismatches": 0
+     },
+     "districts:with_reform": {
+      "units": 1518,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 0,
+      "published_mismatches": 0
+     }
+    }
+   },
+   "same_run_file": {
+    "compared": 2286,
+    "matched": 2286,
+    "mismatches": []
+   },
+   "committed_outputs": {
+    "compared": 6,
+    "matched": 6,
+    "mismatches": []
+   }
+  },
+  "nh-current": {
+   "pass": true,
+   "run_id": "3972796470e7",
+   "committed_run_id": "3972796470e7",
+   "command": "node cli/run.ts --state 33 --economy typical",
+   "in_run": {
+    "pass": true,
+    "rule": "draw by draw, the sum of a unit's yearly draws equals its five-year draw within a relative 1e-9 (floating-point addition order; draws_bitwise_equal counts exact equality), where the run keeps the five-year draws; and for every unit the rounded P10, P50 and P90 of that sum equal the published five-year figure exactly",
+    "families": {
+     "economy:typical:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:typical:added": {
+      "units": 5,
+      "draws_compared": 25000,
+      "draws_bitwise_equal": 25000,
+      "max_rel_diff": 0,
+      "published_compared": 5,
+      "published_mismatches": 0
+     },
+     "economy:typical:with_reform": {
+      "units": 5,
+      "draws_compared": 25000,
+      "draws_bitwise_equal": 13114,
+      "max_rel_diff": 4.42e-16,
+      "published_compared": 5,
+      "published_mismatches": 0
+     },
+     "economy:expansion:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:expansion:added": {
+      "units": 5,
+      "draws_compared": 25000,
+      "draws_bitwise_equal": 25000,
+      "max_rel_diff": 0,
+      "published_compared": 5,
+      "published_mismatches": 0
+     },
+     "economy:expansion:with_reform": {
+      "units": 5,
+      "draws_compared": 25000,
+      "draws_bitwise_equal": 13783,
+      "max_rel_diff": 4.6e-16,
+      "published_compared": 5,
+      "published_mismatches": 0
+     },
+     "economy:downturn:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:downturn:added": {
+      "units": 5,
+      "draws_compared": 25000,
+      "draws_bitwise_equal": 25000,
+      "max_rel_diff": 0,
+      "published_compared": 5,
+      "published_mismatches": 0
+     },
+     "economy:downturn:with_reform": {
+      "units": 5,
+      "draws_compared": 25000,
+      "draws_bitwise_equal": 13346,
+      "max_rel_diff": 4.39e-16,
+      "published_compared": 5,
+      "published_mismatches": 0
+     },
+     "state:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "state:added": {
+      "units": 5,
+      "draws_compared": 25000,
+      "draws_bitwise_equal": 25000,
+      "max_rel_diff": 0,
+      "published_compared": 5,
+      "published_mismatches": 0
+     },
+     "state:with_reform": {
+      "units": 5,
+      "draws_compared": 25000,
+      "draws_bitwise_equal": 13114,
+      "max_rel_diff": 4.42e-16,
+      "published_compared": 0,
+      "published_mismatches": 0
+     },
+     "counties:current_law": {
+      "units": 10,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 10,
+      "published_mismatches": 0
+     },
+     "counties:added": {
+      "units": 50,
+      "draws_compared": 250000,
+      "draws_bitwise_equal": 250000,
+      "max_rel_diff": 0,
+      "published_compared": 50,
+      "published_mismatches": 0
+     },
+     "counties:with_reform": {
+      "units": 50,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 0,
+      "published_mismatches": 0
+     },
+     "districts:current_law": {
+      "units": 188,
+      "draws_compared": 940000,
+      "draws_bitwise_equal": 510449,
+      "max_rel_diff": 5.32e-16,
+      "published_compared": 188,
+      "published_mismatches": 0
+     },
+     "districts:added": {
+      "units": 940,
+      "draws_compared": 4700000,
+      "draws_bitwise_equal": 2987906,
+      "max_rel_diff": 5.79e-16,
+      "published_compared": 940,
+      "published_mismatches": 0
+     },
+     "districts:with_reform": {
+      "units": 940,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 0,
+      "published_mismatches": 0
+     }
+    }
+   },
+   "same_run_file": {
+    "compared": 1227,
+    "matched": 1227,
+    "mismatches": []
+   },
+   "committed_outputs": {
+    "compared": 408,
+    "matched": 408,
+    "mismatches": []
+   }
+  },
+  "nh-sb282": {
+   "pass": true,
+   "run_id": "c38ba786510d",
+   "committed_run_id": "c38ba786510d",
+   "command": "node cli/run.ts --state 33 --economy typical --single-stair nh_sb282",
+   "in_run": {
+    "pass": true,
+    "rule": "draw by draw, the sum of a unit's yearly draws equals its five-year draw within a relative 1e-9 (floating-point addition order; draws_bitwise_equal counts exact equality), where the run keeps the five-year draws; and for every unit the rounded P10, P50 and P90 of that sum equal the published five-year figure exactly",
+    "families": {
+     "economy:typical:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:typical:added": {
+      "units": 5,
+      "draws_compared": 25000,
+      "draws_bitwise_equal": 25000,
+      "max_rel_diff": 0,
+      "published_compared": 5,
+      "published_mismatches": 0
+     },
+     "economy:typical:with_reform": {
+      "units": 5,
+      "draws_compared": 25000,
+      "draws_bitwise_equal": 13114,
+      "max_rel_diff": 4.42e-16,
+      "published_compared": 5,
+      "published_mismatches": 0
+     },
+     "economy:expansion:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:expansion:added": {
+      "units": 5,
+      "draws_compared": 25000,
+      "draws_bitwise_equal": 25000,
+      "max_rel_diff": 0,
+      "published_compared": 5,
+      "published_mismatches": 0
+     },
+     "economy:expansion:with_reform": {
+      "units": 5,
+      "draws_compared": 25000,
+      "draws_bitwise_equal": 13783,
+      "max_rel_diff": 4.6e-16,
+      "published_compared": 5,
+      "published_mismatches": 0
+     },
+     "economy:downturn:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "economy:downturn:added": {
+      "units": 5,
+      "draws_compared": 25000,
+      "draws_bitwise_equal": 25000,
+      "max_rel_diff": 0,
+      "published_compared": 5,
+      "published_mismatches": 0
+     },
+     "economy:downturn:with_reform": {
+      "units": 5,
+      "draws_compared": 25000,
+      "draws_bitwise_equal": 13346,
+      "max_rel_diff": 4.39e-16,
+      "published_compared": 5,
+      "published_mismatches": 0
+     },
+     "state:current_law": {
+      "units": 1,
+      "draws_compared": 5000,
+      "draws_bitwise_equal": 5000,
+      "max_rel_diff": 0,
+      "published_compared": 1,
+      "published_mismatches": 0
+     },
+     "state:added": {
+      "units": 5,
+      "draws_compared": 25000,
+      "draws_bitwise_equal": 25000,
+      "max_rel_diff": 0,
+      "published_compared": 5,
+      "published_mismatches": 0
+     },
+     "state:with_reform": {
+      "units": 5,
+      "draws_compared": 25000,
+      "draws_bitwise_equal": 13114,
+      "max_rel_diff": 4.42e-16,
+      "published_compared": 0,
+      "published_mismatches": 0
+     },
+     "counties:current_law": {
+      "units": 10,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 10,
+      "published_mismatches": 0
+     },
+     "counties:added": {
+      "units": 50,
+      "draws_compared": 250000,
+      "draws_bitwise_equal": 250000,
+      "max_rel_diff": 0,
+      "published_compared": 50,
+      "published_mismatches": 0
+     },
+     "counties:with_reform": {
+      "units": 50,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 0,
+      "published_mismatches": 0
+     },
+     "districts:current_law": {
+      "units": 188,
+      "draws_compared": 940000,
+      "draws_bitwise_equal": 510449,
+      "max_rel_diff": 5.32e-16,
+      "published_compared": 188,
+      "published_mismatches": 0
+     },
+     "districts:added": {
+      "units": 1128,
+      "draws_compared": 5640000,
+      "draws_bitwise_equal": 3533114,
+      "max_rel_diff": 5.79e-16,
+      "published_compared": 1128,
+      "published_mismatches": 0
+     },
+     "districts:with_reform": {
+      "units": 1128,
+      "draws_compared": 0,
+      "draws_bitwise_equal": 0,
+      "max_rel_diff": 0,
+      "published_compared": 0,
+      "published_mismatches": 0
+     }
+    }
+   },
+   "same_run_file": {
+    "compared": 1415,
+    "matched": 1415,
+    "mismatches": []
+   },
+   "committed_outputs": {
+    "compared": 1,
+    "matched": 1,
+    "mismatches": []
+   }
+  }
+ }
+}

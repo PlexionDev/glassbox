@@ -1,0 +1,1929 @@
+description: "Part C coverage audit candidates (D-290 plan, D-297 rulings, D-301 run): one entry per PA county, hand-reviewed from the terms and metadata pages read through the guard on 2026-10-25. terms_class follows plan \xA73; fields map the five targets from field names and aliases in the layer metadata; residential is the D-042 reviewed clause where one exists; counts marks the candidates whose terms clear (open or disclaimer-only) and whose fields can meet a tier, the only ones that get count queries."
+read_at: '2026-10-25'
+counties:
+- geoid: '42001'
+  county: Adams
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1918
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=AdamsCounty_Parcels202610.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/AdamsCounty/MapServer/2
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=AdamsCounty_Parcels202610.xml
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2026-10
+    fields:
+      lot_size:
+        field: DEEDED_ACR
+        type: Double
+        kind: acres
+      use:
+        field: PROPERTY_T
+        type: String
+    residential:
+      where: PROPERTY_T IN ('R','RS','RC','RX','A','AS','AC','AX')
+      definition: single_unit_any
+      basis: D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them
+    counts: true
+    extra_fields: []
+    personal_fields_present: []
+    notes: No land, building or year-built fields in the published layer (owner names are in the download, not the service)
+- geoid: '42003'
+  county: Allegheny
+  candidates:
+  - source: Allegheny County GIS (county's own open data, outside WPRDC)
+    dataset_url: https://www.arcgis.com/home/item.html?id=ebc3eb6a71dc4a60839b6eb80fa176aa
+    metadata_url: https://www.arcgis.com/home/item.html?id=ebc3eb6a71dc4a60839b6eb80fa176aa
+    service_url: https://gisdata.alleghenycounty.us/arcgis/rest/services/OPENDATA/Parcels/MapServer/0
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/ebc3eb6a71dc4a60839b6eb80fa176aa?f=json
+    terms_class: disclaimer-only
+    terms_quote: the data is for informational purposes only
+    terms_basis: 'ArcGIS item licenseInfo of the county''s ''Allegheny County Parcel Boundaries'' item: use constraints are as-is and no-reliance language only'
+    vintage: ''
+    fields:
+      lot_size:
+        field: CALCACREAGE
+        type: Double
+        kind: acres (GIS calculated)
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'County-published boundaries only: no use, value or year-built fields. No county-published assessment file outside WPRDC was found on alleghenycounty.us (property assessment pages offer record search only). no land-use or class field in the published layer: the tier rule cannot be met'
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1214
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=AlleghenyCounty_Parcels20261019.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/AlleghenyCounty/MapServer/25
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=AlleghenyCounty_Parcels20261019.xml
+    terms_class: disclaimer-only
+    terms_quote: the data is for informational purposes only
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2026-10
+    fields:
+      lot_size:
+        field: CALCACREAG
+        type: Double
+        kind: acres (GIS calculated)
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'Access_Constraints reads ''Call for details.''; no land-use or class field in the published layer: the tier rule cannot be met'
+  - source: WPRDC property-assessments (CC0 dataset)
+    dataset_url: https://data.wprdc.org/dataset/property-assessments
+    metadata_url: null
+    service_url: null
+    terms_url: https://data.wprdc.org/dataset/property-assessments
+    terms_class: needs ruling
+    terms_quote: You must agree to the terms below to access the site.
+    terms_basis: 'WPRDC data-use agreement needs click-through acceptance; D-297: not accepted'
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'Not used (D-297): read 2026-10-25 for the dry check; no new request'
+    not_checked: WPRDC not accepted (D-297)
+- geoid: '42005'
+  county: Armstrong
+  candidates:
+  - source: Armstrong County website
+    dataset_url: null
+    metadata_url: null
+    service_url: null
+    terms_url: https://www.co.armstrong.pa.us
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: 'County home page read: no GIS data, terms or sale policy found; not on PASDA; the only ArcGIS items found belong to non-county owners'
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: No county parcel publication found
+    not_checked: no official parcel source found
+- geoid: '42007'
+  county: Beaver
+  candidates:
+  - source: Beaver County GIS Data Distribution Procedure
+    dataset_url: null
+    metadata_url: null
+    service_url: null
+    terms_url: https://beavercountypa.gov/getmedia/0180d3ff-552a-49cc-a037-ab6e074a625a/GIS_DataDistribution.pdf
+    terms_class: restricted
+    terms_quote: available ... to the public for a fee
+    terms_basis: Fee ($5,000 for the county database); purchaser-only use; no duplication or transfer
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: "The county's viewer is vendor-hosted (excluded, plan \xA71)"
+    not_checked: restricted (fee, purchaser-only)
+- geoid: '42009'
+  county: Bedford
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1695
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BedfordCountyParcels202307.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BedfordCountyParcels202307.xml
+    terms_class: disclaimer-only
+    terms_quote: the data is for informational purposes only
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2023-07
+    fields:
+      lot_size:
+        field: ACRES
+        type: Double
+        kind: acres
+      land_value:
+        field: LAND_VAL
+        type: Integer
+      building_value:
+        field: IMPROV_VAL
+        type: Integer
+      use:
+        field: LAND_USE_1
+        type: Integer
+      year_built:
+        field: CENTURY_BU x 100 + YEAR_BUILT
+        type: Integer
+        kind: two-digit year with a separate century field
+        where: CENTURY_BU >= 17 AND YEAR_BUILT IS NOT NULL
+    residential:
+      where: LAND_USE_1 IN (101,110,111)
+      definition: single_family_detached
+      basis: D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them
+    counts: true
+    extra_fields:
+    - living_area (GROSS_LIVI)
+    personal_fields_present:
+    - owner (OWNER_NAME, OWNER_NA_1)
+    - mailing (OWNER_ADDR, OWNER_AD_1, OWNER_AD_2, OWNER_CITY, OWNER_ZIP)
+    notes: 'Vintage 2023-07 is older than three years: P2 at most'
+- geoid: '42011'
+  county: Berks
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2251
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BerksCounty_Parcels202601.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/BerksCounty/MapServer/6
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BerksCounty_Parcels202601.xml
+    terms_class: restricted
+    terms_quote: may NOT be copied, redistributed, resold, transferred, leased
+    terms_basis: 'FGDC Use_Constraints carry the Berks General Terms of Use: county property; original-format data may not be copied, redistributed, resold or transferred; derived products must cite the county; as-is'
+    vintage: 2026-01
+    fields:
+      lot_size:
+        field: ACREAGE
+        type: Double
+      land_value:
+        field: VALULAND
+        type: Double
+      building_value:
+        field: VALUBLDG
+        type: Double
+      use:
+        field: LANDUSE
+        type: String
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present:
+    - owner (NAME1)
+    - mailing (FULLMAILAD)
+    notes: Berks General Terms of Use bar copying or redistribution of original-format data
+- geoid: '42013'
+  county: Blair
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2037
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BlairCounty_Parcels202606.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/BlairCounty/MapServer/2
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BlairCounty_Parcels202606.xml
+    terms_class: disclaimer-only
+    terms_quote: The data is provided AS IS
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2026-06
+    fields:
+      lot_size:
+        field: DEED_AC
+        type: Double
+        kind: acres
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'no land-use or class field in the published layer: the tier rule cannot be met'
+  - source: Blair County GIS server
+    dataset_url: https://gis.blaircountypa.gov/server/rest/services/CoB_Web/Parcels_Basic_External/MapServer/0
+    metadata_url: null
+    service_url: https://gis.blaircountypa.gov/server/rest/services/CoB_Web/Parcels_Basic_External/MapServer/0
+    terms_url: null
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: not reached
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: 'not reachable: the server''s TLS certificate chain does not verify (incomplete chain); verification is never switched off'
+- geoid: '42015'
+  county: Bradford
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1916
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BradfordCounty_Parcels202511.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/BradfordCounty/MapServer/5
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BradfordCounty_Parcels202511.xml
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2025-11
+    fields:
+      lot_size:
+        field: ACREAGE
+        type: Double
+        kind: acres
+      use:
+        field: LANDUSE
+        type: String
+    residential:
+      where: LANDUSE LIKE '101%'
+      definition: single_family_detached
+      basis: D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them
+    counts: true
+    extra_fields: []
+    personal_fields_present:
+    - owner (NAME)
+    - mailing (ADDRESS, CITY, ZIPCODE)
+    notes: No value or year-built fields
+- geoid: '42017'
+  county: Bucks
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2084
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BucksCountyParcels202605.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/BucksCounty/MapServer/17
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BucksCountyParcels202605.xml
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2026-05
+    fields:
+      lot_size:
+        field: DEED_AREA
+        type: String
+        kind: deed area, text; units not documented
+      land_value:
+        field: LAND_VALUE
+        type: Double
+      building_value:
+        field: BUILDING_V
+        type: Double
+      use:
+        field: LAND_USE_C
+        type: String
+    residential:
+      where: LAND_USE_C IN ('1001','1002','1003','1004','1005','1007','1009','1010','1011','1012','1018','1020','1021','1031','1032','1050','1051','1056','1057','1058')
+      definition: single_family_detached
+      basis: D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them
+    counts: true
+    extra_fields: []
+    personal_fields_present:
+    - owner (OWNER1, OWNER2, CARE_OF)
+    - site address (ADDRESS)
+    notes: 'No year-built field: P2 at most; DEED_AREA is text with undocumented units'
+- geoid: '42019'
+  county: Butler
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1378
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ButlerCounty_Parcels202304.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/ButlerCounty/MapServer/0
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ButlerCounty_Parcels202304.xml
+    terms_class: disclaimer-only
+    terms_quote: intended for informational purposes only
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2023-04
+    fields:
+      lot_size:
+        field: Shape_Area
+        type: Double
+        kind: 'geometry fallback (flagged): polygon area in degrees, needs reprojection'
+      land_value:
+        field: Asmtland
+        type: Double
+      building_value:
+        field: Asmtbldg
+        type: Double
+      use:
+        field: luc
+        type: String
+    residential:
+      where: luc IN ('LRES','D-WL','MOD','SEAS')
+      definition: single_family_detached
+      basis: D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them
+    counts: true
+    extra_fields: []
+    personal_fields_present:
+    - owner (Own1)
+    - mailing (Paddr1-3)
+    notes: No lot-size field; geometry area is in degrees (EPSG:4269), so the flagged geometry fallback needs reprojection; vintage 2023-04
+- geoid: '42021'
+  county: Cambria
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2168
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CambriaCounty_Parcels202501.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/CambriaCounty/MapServer/13
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CambriaCounty_Parcels202501.xml
+    terms_class: disclaimer-only
+    terms_quote: the data is for informational purposes only
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2025-01
+    fields:
+      lot_size:
+        field: STATEDAREA
+        type: String
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'no land-use or class field in the published layer: the tier rule cannot be met; the county''s own ArcGIS service is marked restricted (D-042 record)'
+- geoid: '42023'
+  county: Cameron
+  candidates:
+  - source: Cameron County ArcGIS Online hosted parcels
+    dataset_url: https://www.arcgis.com/home/item.html?id=8b5ec8a907c94811ad781a33c14f3428
+    metadata_url: https://www.arcgis.com/home/item.html?id=8b5ec8a907c94811ad781a33c14f3428
+    service_url: https://services5.arcgis.com/NN66N9nlzcCXJ9he/ArcGIS/rest/services/Parcels_(September_2025)/FeatureServer/0
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/8b5ec8a907c94811ad781a33c14f3428?f=json
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: Item licenseInfo and accessInformation are empty
+    vintage: 2025-09
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround
+- geoid: '42025'
+  county: Carbon
+  candidates:
+  - source: Carbon County GIS server
+    dataset_url: https://gis.carboncounty.com/arcgis/rest/services/Parcels_Universal/MapServer/0
+    metadata_url: null
+    service_url: https://gis.carboncounty.com/arcgis/rest/services/Parcels_Universal/MapServer/0
+    terms_url: https://www.arcgis.com/home/item.html?id=1a19ee2da86b4d1a992950627690475a
+    terms_class: disclaimer-only
+    terms_quote: THE COUNTY AND THE MAPPING COMPANIES ASSUME NO LEGAL RESPONSIBILITY
+    terms_basis: 'Disclaimer-only, confirmed (D-302): licenseInfo of the Carbon County GIS organisation''s ArcGIS Online item for this map service (read 2026-10-26, validation/accuracy/truth_unchecked_terms_evidence.json, pipeline/access_extra.yaml PA-truth-carbon-county); the county GIS page stays refused by robots (not worked around); the service carries no licence text'
+    vintage: ''
+    fields:
+      lot_size:
+        field: DeedAcr
+        type: Double
+        kind: acres
+      land_value:
+        field: LandAsmt
+        type: Double
+      building_value:
+        field: BldgAsmt
+        type: Double
+      use:
+        field: LandUseCode
+        type: SmallInteger
+        kind: undocumented codes
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present:
+    - owner (Owner, SecondOwner, FirstName, LastName)
+    - mailing (Address1-3, City, Zip_Code)
+    notes: 'Terms disclaimer-only, confirmed (D-302); still not usable: LandUseCode has no published code table, so D-042 defined no residential clause and the plan §3 count queries cannot be run; no count query run'
+- geoid: '42027'
+  county: Centre
+  candidates:
+  - source: Centre County OpenData MapServer (ParcelsPlus)
+    dataset_url: https://gissites4.centrecountypa.gov/arcgis/rest/services/OpenData/MapServer/0
+    metadata_url: null
+    service_url: https://gissites4.centrecountypa.gov/arcgis/rest/services/OpenData/MapServer/0
+    terms_url: https://www.centrecountypa.gov/204/Data-Policy
+    terms_class: needs ruling
+    terms_quote: required to read and accept the terms and conditions of the ... License Agreement
+    terms_basis: 'County GIS Data Policy: all users of county GIS data, whatever the media, must accept a GIS Data License Agreement that is not published online; digital data are otherwise sold per a cost sheet; the open-data site lists parcels as a web service only'
+    vintage: ''
+    fields:
+      lot_size:
+        field: Cama_acres
+        type: Double
+        kind: acres
+      use:
+        field: Type_
+        type: String
+    residential: null
+    counts: false
+    extra_fields:
+    - living_area (LivingArea)
+    personal_fields_present: []
+    notes: Fields could reach P2 at most (total value only, no year built); no count query until ruled
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1276
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CentreCounty_Parcels202501.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/CentreCounty/MapServer/0
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CentreCounty_Parcels202501.xml
+    terms_class: disclaimer-only
+    terms_quote: hereby disclaims any and all liability
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2025-01
+    fields:
+      lot_size:
+        field: MAP_ACRES
+        type: Double
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'no land-use or class field in the published layer: the tier rule cannot be met'
+- geoid: '42029'
+  county: Chester
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1694
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ChesterCounty_Parcels202610.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/ChesterCounty/MapServer/11
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ChesterCounty_Parcels202610.xml
+    terms_class: restricted
+    terms_quote: Attribution-NonCommercial-ShareAlike (county's own parcels item)
+    terms_basis: 'PASDA FGDC Use_Constraints: None; but the county''s own ArcGIS parcels item (743f6f125f1e41589c0c9841d65a0ade) is licensed CC BY-NC-SA (non-commercial), and the county GIS Access Policy (as recorded in the 2026-10-14 catalog) bars sharing without written consent'
+    vintage: 2026-10
+    fields:
+      lot_size:
+        field: ACRE_PLAN_
+        type: Double
+      land_value:
+        field: LOT_ASSESS
+        type: Double
+      building_value:
+        field: PROP_ASSES
+        type: Double
+      use:
+        field: LUC
+        type: String
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present:
+    - owner (OWN1, OWN2)
+    - mailing (ADDR1-3, ZIP1)
+    notes: 'Unchanged from the catalog: restricted'
+- geoid: '42031'
+  county: Clarion
+  candidates:
+  - source: Clarion County GIS server
+    dataset_url: https://gis.co.clarion.pa.us/hosting/rest/services/Parcel_CAMA_/FeatureServer/0
+    metadata_url: null
+    service_url: https://gis.co.clarion.pa.us/hosting/rest/services/Parcel_CAMA_/FeatureServer/0
+    terms_url: null
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: not reached
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: 'not reachable: gis.co.clarion.pa.us does not resolve (DNS); not on PASDA'
+- geoid: '42033'
+  county: Clearfield
+  candidates:
+  - source: Clearfield County GIS server
+    dataset_url: https://clearfieldco.org/arcgis/rest/services/PV3/MapServer/6
+    metadata_url: null
+    service_url: https://clearfieldco.org/arcgis/rest/services/PV3/MapServer/6
+    terms_url: null
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: not reached
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: 'not reachable: clearfieldco.org/robots.txt answers HTTP 500 (guard: robots unavailable); not on PASDA'
+- geoid: '42035'
+  county: Clinton
+  candidates:
+  - source: Clinton County GIS server (Testing folder)
+    dataset_url: https://maps.clintoncountypa.gov/arcgis/rest/services/Testing/PARCELS417/MapServer/0
+    metadata_url: null
+    service_url: https://maps.clintoncountypa.gov/arcgis/rest/services/Testing/PARCELS417/MapServer/0
+    terms_url: https://www.clintoncountypa.gov/
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: County website robots.txt answers HTTP 403 (terms pages unreadable through the guard); the state AgMaps item for the service has no licence
+    vintage: ''
+    fields:
+      lot_size:
+        field: AcresDeede
+        type: Double
+        kind: acres
+      land_value:
+        field: LandValue
+        type: Integer
+      building_value:
+        field: Improvemen
+        type: Integer
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present:
+    - owner (OwnerName, MailName1, MailName2)
+    - mailing (AddressLin, City, Zip)
+    notes: No land-use field (ZONING only); terms not found
+- geoid: '42037'
+  county: Columbia
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2554
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ColumbiaCounty_TaxParcels202402.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/ColumbiaCounty/MapServer/2
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ColumbiaCounty_TaxParcels202402.xml
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2024-02
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'PIN and geometry only; no land-use or class field in the published layer: the tier rule cannot be met'
+- geoid: '42039'
+  county: Crawford
+  candidates:
+  - source: Crawford County CivQuest_Public MapServer
+    dataset_url: https://www.arcgis.com/home/item.html?id=465fbb3560d743d9a4965711a75d6623
+    metadata_url: https://www.arcgis.com/home/item.html?id=465fbb3560d743d9a4965711a75d6623
+    service_url: https://gis.crawfordcountypa.net/arcgis/rest/services/CivQuest_Public/MapServer/1
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/465fbb3560d743d9a4965711a75d6623?f=json
+    terms_class: needs ruling
+    terms_quote: Upon using any of the data ... you agree to the following disclaimer
+    terms_basis: 'County open-data item: use binds the user to a linked GIS Web/Data Disclaimer whose PDF returned HTTP 404, so its text was not read; the service description says it holds the unrestricted version; the full dataset is sold at cost (assessment page, data-set pricing)'
+    vintage: ''
+    fields:
+      lot_size:
+        field: GIS_ACRES
+        type: Double
+        kind: acres (GIS)
+      land_value:
+        field: PRC_TTL_ASSESS_LND
+        type: Double
+      building_value:
+        field: PRC_TTL_ASSESS_BLDG
+        type: Double
+      use:
+        field: LND_USE_CODE
+        type: String
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present:
+    - owner (OWN_NAME1, OWN_NAME2, REM_OWN_NAME)
+    - mailing (MAD_MAIL_*)
+    notes: The open-data copy itself is on services1.arcgis.com (robots 403); no count query until ruled
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1727
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CrawfordCounty_Parcels202403.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/CrawfordCounty/MapServer/18
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CrawfordCounty_Parcels202403.xml
+    terms_class: disclaimer-only
+    terms_quote: Crawford County, PA GIS Web/Data Disclaimer
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2024-03
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'no land-use or class field in the published layer: the tier rule cannot be met'
+- geoid: '42041'
+  county: Cumberland
+  candidates:
+  - source: Cumberland County Property Assessment MapServer
+    dataset_url: https://gis.ccpa.net/arcgiswebadaptor/rest/services/Property_Assessment/Parcels_Basemap/MapServer/42
+    metadata_url: null
+    service_url: https://gis.ccpa.net/arcgiswebadaptor/rest/services/Property_Assessment/Parcels_Basemap/MapServer/42
+    terms_url: https://www.cumberlandcountypa.gov/394
+    terms_class: disclaimer-only
+    terms_quote: ASSUMES NO LIABILITY ARISING FROM USE OF THESE MAPS OR DATA
+    terms_basis: County GIS web-mapping page disclaimer (public information service; as-is; no liability); the county's open-data 'Tax Parcels' item (6ce565f2f9c04cfaab1e63dc6663ff15) carries the same disclaimer as its licence; packaged countywide data are also sold by Property Mapping
+    vintage: ''
+    fields:
+      lot_size:
+        field: DEEDED_AC
+        type: Double
+        kind: acres
+      land_value:
+        field: LAND_VAL
+        type: Double
+      building_value:
+        field: BLDG_VAL
+        type: Double
+      use:
+        field: LUC
+        type: String
+      year_built:
+        field: YEAR_BLT
+        type: String
+    residential:
+      where: DWELLING_T IN ('Single Family','Modular Home On Foundation')
+      definition: single_family_detached
+      basis: D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them
+    counts: true
+    extra_fields:
+    - stories (STORY_HEIG)
+    - dwelling type (DWELLING_T)
+    personal_fields_present:
+    - owner (OWNER)
+    notes: The open-data copy is on services1.arcgis.com (robots 403); the county's own server answers; vintage from the latest edit date (one max() statistic)
+    vintage_field: last_edited_date
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2026
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CumberlandCounty_TaxParcels202601.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CumberlandCounty_TaxParcels202601.xml
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2026-01
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'Tax fields only; no land-use or class field in the published layer: the tier rule cannot be met'
+- geoid: '42043'
+  county: Dauphin
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1789
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=DauphinCountyParcels202205.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/DauphinCounty/MapServer/0
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=DauphinCountyParcels202205.xml
+    terms_class: needs ruling
+    terms_quote: For reference use only.
+    terms_basis: 'FGDC Use_Constraints: reference use only, plus no-warranty language; Purpose: graphical representation for basemapping, thematic mapping and analysis'
+    vintage: 2022-05
+    fields:
+      lot_size:
+        field: acres
+        type: Double
+      land_value:
+        field: land
+        type: Double
+      building_value:
+        field: building
+        type: Double
+      use:
+        field: py_used_co
+        type: String
+    residential:
+      where: py_used_co IN ('R01','R02','R03','R04','R05','R06','R08','R10','R33')
+      definition: single_unit_any
+      basis: D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them
+    counts: false
+    extra_fields: []
+    personal_fields_present:
+    - owner (last_name, first_name)
+    - mailing (address1, address2, city, zip_code)
+    notes: Vintage 2022-05 (P2 window); no year built; no count query until ruled
+- geoid: '42045'
+  county: Delaware
+  candidates:
+  - source: Delaware County Parcels_Public_Access
+    dataset_url: https://www.arcgis.com/home/item.html?id=7a109051917e46939a0b2051afddd5a6
+    metadata_url: https://www.arcgis.com/home/item.html?id=7a109051917e46939a0b2051afddd5a6
+    service_url: https://gis.delcopa.gov/arcgis/rest/services/Parcels/Parcels_Public_Access/FeatureServer/0
+    terms_url: https://www.delcopa.gov/terms
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: County site terms page read (no data licence text found in it); the parcels item has no licence
+    vintage: 2026-03
+    fields:
+      lot_size:
+        field: CALCULATED
+        type: Double
+        kind: calculated area
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'Boundaries with a link to the county real-estate system; no land-use or class field in the published layer: the tier rule cannot be met'
+- geoid: '42047'
+  county: Elk
+  candidates:
+  - source: Elk County IT/GIS page
+    dataset_url: null
+    metadata_url: null
+    service_url: null
+    terms_url: https://countyofelkpa.gov/elk-county-offices/it-gis/current-projects
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: 'County IT/GIS page read: no parcel data or terms'
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: no official parcel source found (not on PASDA; no county service found)
+- geoid: '42049'
+  county: Erie
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1742
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ErieCountyParcels202603.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/ErieCountyParcels/MapServer/0
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ErieCountyParcels202603.xml
+    terms_class: disclaimer-only
+    terms_quote: the data is for informational purposes only
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2026-03
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'no land-use or class field in the published layer: the tier rule cannot be met'
+  - source: Erie County GIS server
+    dataset_url: https://gis.eriecountypa.gov/server/rest/services/Hosted/TaxParcel049_Final_WFL1/FeatureServer/1
+    metadata_url: null
+    service_url: https://gis.eriecountypa.gov/server/rest/services/Hosted/TaxParcel049_Final_WFL1/FeatureServer/1
+    terms_url: null
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: not reached
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: 'guard refused: robots.txt redirects within the host while being read'
+- geoid: '42051'
+  county: Fayette
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2627
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FayetteCounty_Parcels_region202602.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/FayetteCounty/MapServer/2
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FayetteCounty_Parcels_region202602.xml
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2026-02
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'TAXIDNUM only; no land-use or class field in the published layer: the tier rule cannot be met'
+- geoid: '42053'
+  county: Forest
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2647
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ForestCounty_Parcels202602.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/ForestCounty/MapServer/3
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ForestCounty_Parcels202602.xml
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2026-02
+    fields:
+      lot_size:
+        field: ACRES
+        type: Single
+        kind: acres
+      land_value:
+        field: LAND_VALUE
+        type: Double
+      building_value:
+        field: BLDG_VALUE
+        type: Double
+      use:
+        field: PROP_USE
+        type: String
+    residential:
+      where: PROP_USE IN ('R','S')
+      definition: single_unit_any
+      basis: D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them
+    counts: true
+    extra_fields: []
+    personal_fields_present:
+    - owner (OWNER1, OWNER2_NAM, MAILTO_NAM)
+    - mailing (ADDR1, ADDR2, CITY, ZIP, MAILTO_*)
+    notes: 'No year-built field: P2 at most'
+- geoid: '42055'
+  county: Franklin
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1794
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FranklinCountyParcels202606.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/FranklinCounty/MapServer/0
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FranklinCountyParcels202606.xml
+    terms_class: needs ruling
+    terms_quote: 'Use_Constraints: None (PASDA); county sells its GIS data under signed terms'
+    terms_basis: 'PASDA FGDC Access and Use_Constraints: None; but the county GIS page offers its GIS data for personal and business use only by purchase with a signed Terms and Conditions of Use (free for academic use), and the county''s ArcGIS item reads ''use only by written permission'' (D-042 record)'
+    vintage: 2026-06
+    fields:
+      lot_size:
+        field: TOTAL_DEED
+        type: Double
+        kind: deeded acres
+      use:
+        field: LAND_USE_C
+        type: Integer
+      year_built:
+        field: YEAR_BUILT
+        type: Integer
+    residential: null
+    counts: false
+    extra_fields:
+    - water (WATER)
+    - sewer (SEWER)
+    - stories (CNS_STORIE)
+    - frontage (FRONTAGE_1)
+    personal_fields_present:
+    - owner (OWNER_FNAM, OWNER_LNAM, SECOND_OWN, FULL_OWNER)
+    - mailing (OWNER_ADDR, OWNER_CITY, OWNER_ZIP)
+    notes: Land and building value fields are not documented (PRC_TTL_* aliases are bare); no count query until ruled
+- geoid: '42057'
+  county: Fulton
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2067
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FultonCounty_Parcels202110.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/FultonCounty/MapServer/0
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FultonCounty_Parcels202110.xml
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2021-10
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'PIN only; vintage 2021-10; no land-use or class field in the published layer: the tier rule cannot be met'
+- geoid: '42059'
+  county: Greene
+  candidates:
+  - source: Greene County ArcGIS Online hosted TaxParcels
+    dataset_url: https://www.arcgis.com/home/item.html?id=309facd1e6724990ac7ed8eee8a80e69
+    metadata_url: https://www.arcgis.com/home/item.html?id=309facd1e6724990ac7ed8eee8a80e69
+    service_url: https://services7.arcgis.com/0JhPFgxDlwicqVHq/arcgis/rest/services/TaxParcels/FeatureServer/0
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/309facd1e6724990ac7ed8eee8a80e69?f=json
+    terms_class: restricted
+    terms_quote: Bulk parcel layer sales and tax maps
+    terms_basis: 'Item licenseInfo: the county sells the bulk parcel layer and multi-layer query datasets'
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: restricted (bulk parcels sold); host also refused (services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround)
+- geoid: '42061'
+  county: Huntingdon
+  candidates:
+  - source: Huntingdon County ArcGIS Online hosted Property_Lines
+    dataset_url: https://www.arcgis.com/home/item.html?id=abb199124cbb4b6b8808afaf3eb4b62a
+    metadata_url: https://www.arcgis.com/home/item.html?id=abb199124cbb4b6b8808afaf3eb4b62a
+    service_url: https://services3.arcgis.com/liWtJPxLI3mlx8pH/arcgis/rest/services/Property_Lines/FeatureServer/1
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/abb199124cbb4b6b8808afaf3eb4b62a?f=json
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: Item has no licence text
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround
+- geoid: '42063'
+  county: Indiana
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1943
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=IndianaCountyParcels202311.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/IndianaCounty/MapServer/5
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=IndianaCountyParcels202311.xml
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2023-11
+    fields:
+      lot_size:
+        field: DEEDED_ACR
+        type: Double
+        kind: acres
+      land_value:
+        field: NEW_MV_LAN
+        type: Integer
+      building_value:
+        field: NEW_MV_BLD
+        type: Integer
+      use:
+        field: PROPERTY_T
+        type: String
+    residential:
+      where: DWELLING_T IN ('DETACH','MODULR')
+      definition: single_family_detached
+      basis: D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them
+    counts: true
+    extra_fields:
+    - living_area (LIVING_ARE)
+    - stories (STORIES_CL)
+    - sewer (SEWER)
+    - water (WATER)
+    personal_fields_present:
+    - owner (LAST_NAME, FIRST_NAME, CARE_OF)
+    - mailing (ADDRESS_1, ADDRESS_2, CITY, ZIP)
+    notes: 'No year-built field (AGE_GROUP and EFFECTIVE_ are not a year built): P2 at most'
+- geoid: '42065'
+  county: Jefferson
+  candidates:
+  - source: Jefferson County website
+    dataset_url: null
+    metadata_url: null
+    service_url: null
+    terms_url: https://www.jeffersoncountypa.gov/
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: 'County home page read: no GIS data or terms found'
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: no official parcel source found (not on PASDA; the only ArcGIS item found belongs to a regional planning organisation, not the county)
+- geoid: '42067'
+  county: Juniata
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=457
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=JuniataCountyParcels202408.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/JuniataCounty/MapServer/0
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=JuniataCountyParcels202408.xml
+    terms_class: restricted
+    terms_quote: For educational/demonstration purposes only.
+    terms_basis: 'FGDC Use_Constraints: educational and demonstration use only; no redistribution for commercial profit; no reproduction or redistribution without permission; as-is'
+    vintage: 2024-08
+    fields:
+      lot_size:
+        field: Assess_Acr
+        type: Double
+      land_value:
+        field: Land_Value
+        type: Double
+      building_value:
+        field: Improvemen
+        type: Double
+      year_built:
+        field: Year_Built
+        type: Double
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present:
+    - owner (Owners_Nam, Owners_N_1, Owners_N_2, Care_Of)
+    - mailing (Billing_Ad, Billing__1, City, Zip_Code)
+    notes: 'Also: no redistribution without permission; not for commercial profit'
+- geoid: '42069'
+  county: Lackawanna
+  candidates:
+  - source: Lackawanna County GISViewer MapServer
+    dataset_url: https://gis.lackawannacounty.org/arcgis/rest/services/GISViewer/Parcels/MapServer/0
+    metadata_url: null
+    service_url: https://gis.lackawannacounty.org/arcgis/rest/services/GISViewer/Parcels/MapServer/0
+    terms_url: https://www.lackawannacounty.org
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: County website redirects to its CMS host, whose robots.txt disallows the project User-Agent; the county's ArcGIS item for the service has no licence
+    vintage: ''
+    fields:
+      lot_size:
+        field: ASSESSEDACRES
+        type: Double
+        kind: acres
+      land_value:
+        field: LANDVALUE
+        type: Integer
+      building_value:
+        field: IMPROVEDVALUE
+        type: Integer
+      use:
+        field: DWELLINGTYPE
+        type: String
+        kind: dwelling type, not a land-use code
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present:
+    - owner (OWNERNAME)
+    - mailing (ADDRESS, CITYSTATE, ZIPCODE)
+    notes: Terms not found; no year built
+- geoid: '42071'
+  county: Lancaster
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2215
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=LancasterCountyParcels202609.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/LancasterCounty/MapServer/21
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=LancasterCountyParcels202609.xml
+    terms_class: restricted
+    terms_quote: Intended for illustration and demonstration purposes only.
+    terms_basis: 'FGDC Use_Constraints: as-is; not to be redistributed for commercial profit; reproduction or redistribution without permission forbidden; Purpose: illustration and demonstration only'
+    vintage: 2026-09
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'Also: reproduction or redistribution without permission is forbidden; layer holds ACCOUNT only. The county hub copy (Parcels_HUBnew) is on services1.arcgis.com (robots 403). Changed class: the catalog had disclaimer-only'
+- geoid: '42073'
+  county: Lawrence
+  candidates:
+  - source: Lawrence County TaxParcelCAMA MapServer
+    dataset_url: https://gis.leoc.net:6443/arcgis/rest/services/LAWRENCEGIS/TaxParcelCAMA/MapServer/1
+    metadata_url: null
+    service_url: https://gis.leoc.net:6443/arcgis/rest/services/LAWRENCEGIS/TaxParcelCAMA/MapServer/1
+    terms_url: https://lawrencecountypa.gov/
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: 'County home page read: GIS search links only (county ArcGIS Online organisation and a property-search vendor); no data terms found; the service has no licence text'
+    vintage: ''
+    fields:
+      lot_size:
+        field: ACREAGE
+        type: Double
+        kind: acres
+      land_value:
+        field: LAND_VALUE
+        type: Double
+      building_value:
+        field: BUILDING_VALUE
+        type: Double
+      use:
+        field: PROP_TYPE
+        type: String
+      year_built:
+        field: YR_BUILT
+        type: SmallInteger
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present:
+    - owner (PRIMARY_OWNER)
+    - mailing (ADDRESS1, ADDRESS2, CITY, ZIP)
+    notes: Terms not found, so not usable; no count query run
+- geoid: '42075'
+  county: Lebanon
+  candidates:
+  - source: Lebanon County GIS data request form
+    dataset_url: null
+    metadata_url: null
+    service_url: null
+    terms_url: https://www.lebanoncountypa.gov/getmedia/c45d151b-f681-4a40-8279-b5a40581e8cf/LebCo_GIS_Countywide_DataRequestForm.pdf
+    terms_class: restricted
+    terms_quote: Land Base Data Set ($700.00) - County Wide - Parcels
+    terms_basis: "Bulk parcels sold by request form; the viewer service is proxied through utility.arcgis.com (excluded, plan \xA71)"
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: restricted (sold by request form)
+- geoid: '42077'
+  county: Lehigh
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2065
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=LehighCounty_Parcels202108.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/LehighCounty/MapServer/5
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=LehighCounty_Parcels202108.xml
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2021-08
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'Vintage 2021-08; PIN and site address only; no land-use or class field in the published layer: the tier rule cannot be met'
+  - source: Lehigh County assessment parcels (ArcGIS Online)
+    dataset_url: https://www.arcgis.com/home/item.html?id=2a45759ec4fb4a9fbd1d75d6d43fc4b5
+    metadata_url: https://www.arcgis.com/home/item.html?id=2a45759ec4fb4a9fbd1d75d6d43fc4b5
+    service_url: https://services1.arcgis.com/XWDNR4PQlDQwrRCL/arcgis/rest/services/ATestParcel/FeatureServer/0
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/2a45759ec4fb4a9fbd1d75d6d43fc4b5?f=json
+    terms_class: restricted
+    terms_quote: For use in Lehigh County Domains only
+    terms_basis: Item licenseInfo
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: restricted; host also refused (robots 403)
+- geoid: '42079'
+  county: Luzerne
+  candidates:
+  - source: Luzerne County GIS/Mapping
+    dataset_url: https://gis.luzernecounty.org/server/rest/services/PublicMap/MapServer/1
+    metadata_url: null
+    service_url: https://gis.luzernecounty.org/server/rest/services/PublicMap/MapServer/1
+    terms_url: https://www.luzernecounty.org/1229/How-do-I-get-GIS-Data
+    terms_class: restricted
+    terms_quote: Fill out the GIS Terms and Conditions 2026 form.
+    terms_basis: GIS data by data request form, a terms-and-conditions form and the 2026 fee schedule; a subscription portal sits beside the free viewer
+    vintage: ''
+    fields:
+      land_value:
+        field: Land_FAV
+        type: String
+      building_value:
+        field: Building_FAV
+        type: String
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present:
+    - owner (PUB_OWNER, PUB_CareOf)
+    notes: ''
+    not_checked: restricted (fee and terms form)
+- geoid: '42081'
+  county: Lycoming
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1278
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=LycomingCountyParcels202603.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/LycomingCounty/MapServer/0
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=LycomingCountyParcels202603.xml
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2026-03
+    fields:
+      lot_size:
+        field: DEED_ACRES
+        type: Double
+        kind: acres
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'no land-use or class field in the published layer: the tier rule cannot be met'
+  - source: Lycoming County Parcels MapServer
+    dataset_url: https://gis.lyco.org/arcgis/rest/services/Parcels/MapServer/4
+    metadata_url: null
+    service_url: https://gis.lyco.org/arcgis/rest/services/Parcels/MapServer/4
+    terms_url: https://www.lyco.org/
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: County site redirects to a new host (lycomingcountypa.gov) that the audit did not read; the service has no licence text
+    vintage: ''
+    fields:
+      lot_size:
+        field: DEED_ACRES
+        type: Double
+        kind: acres
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present:
+    - owner (FULL_NAME)
+    - mailing (OWNER_ADD, OWNER_CITY, OWNER_ZIP)
+    notes: 'no land-use or class field in the published layer: the tier rule cannot be met'
+- geoid: '42083'
+  county: McKean
+  candidates:
+  - source: McKean County GIS server
+    dataset_url: https://gismaps.mckeancountypa.org/arcgis/rest/services/BPV2_Parcels/MapServer/0
+    metadata_url: null
+    service_url: https://gismaps.mckeancountypa.org/arcgis/rest/services/BPV2_Parcels/MapServer/0
+    terms_url: https://www.mckeancountypa.gov/departments/gis/
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: not reached
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: 'not reachable: gismaps.mckeancountypa.org timed out; the county GIS page redirects to a CMS host not read; not on PASDA'
+- geoid: '42085'
+  county: Mercer
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1793
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MercerCounty_TaxParcels202603.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/MercerCounty/MapServer/0
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MercerCounty_TaxParcels202603.xml
+    terms_class: disclaimer-only
+    terms_quote: the data is for informational purposes only
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2026-03
+    fields:
+      lot_size:
+        field: Acreage
+        type: Double
+        kind: acres
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present:
+    - owner (Comb_Owner, Comb_Own_1)
+    notes: 'The county states the PASDA copy has many fields redacted; no land-use or class field in the published layer: the tier rule cannot be met'
+  - source: Mercer County Land_Records_Publishing MapServer
+    dataset_url: https://gis.mercercountypa.gov/mercserver/rest/services/Land_Records_Publishing/MapServer/2
+    metadata_url: null
+    service_url: https://gis.mercercountypa.gov/mercserver/rest/services/Land_Records_Publishing/MapServer/2
+    terms_url: https://www.mercercountypa.gov/GIS/Forms/Mercer.County.GIS.Data.Request.Form.pdf
+    terms_class: restricted
+    terms_quote: personal, or in the case of business, internal use of the licensed data
+    terms_basis: 'County GIS Data Request terms: parcels with CAMA are sold; signed agreement; no copying or redistribution'
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: restricted (sold, signed internal-use agreement)
+- geoid: '42087'
+  county: Mifflin
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1791
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MifflinCountyParcels202509.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/MifflinCounty/MapServer/0
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MifflinCountyParcels202509.xml
+    terms_class: disclaimer-only
+    terms_quote: the data is for informational purposes only
+    terms_basis: 'FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2025-09
+    fields:
+      lot_size:
+        field: DEED_ACRES
+        type: Double
+        kind: acres
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'no land-use or class field in the published layer: the tier rule cannot be met'
+  - source: Mifflin County hosted parcels
+    dataset_url: https://gis.mifflincountypa.gov/arcgis/rest/services/Hosted/parcels_101326/FeatureServer/0
+    metadata_url: null
+    service_url: https://gis.mifflincountypa.gov/arcgis/rest/services/Hosted/parcels_101326/FeatureServer/0
+    terms_url: null
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: not reached
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: service answers 'Service not found' (moved or removed)
+- geoid: '42089'
+  county: Monroe
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2024
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MonroeCounty_Parcels202203.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/MonroeCounty/MapServer/1
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MonroeCounty_Parcels202203.xml
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2022-03
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'Map number only; vintage 2022-03; no land-use or class field in the published layer: the tier rule cannot be met'
+- geoid: '42091'
+  county: Montgomery
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1960
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MontgomeryCounty_Parcels202512.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MontgomeryCounty_Parcels202512.xml
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2025-12
+    fields:
+      lot_size:
+        field: LAND_ACRES
+        type: Double
+        kind: acres
+      use:
+        field: LAND_USE
+        type: String
+      year_built:
+        field: YEAR_BUILT
+        type: SmallInteger
+    residential:
+      where: LAND_USE='1101' AND STYLE NOT IN ('10','09','04','23','15',' ')
+      definition: single_family_detached
+      basis: D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them
+    counts: true
+    extra_fields:
+    - frontage (FRONTFT)
+    - living_area (SFLA)
+    - stories (STORIES)
+    - utility (UTIL1-3)
+    personal_fields_present:
+    - owner (OWN1, OWN2, CAREOF)
+    - mailing (ADDR1-3, ZIP1_ZIP2)
+    notes: 'Total appraisal only (TOTAL_APPR): no separate land and building values, so P2 at most'
+- geoid: '42093'
+  county: Montour
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2558
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MontourCounty_TaxParcels202402.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/MontourCounty/MapServer/2
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MontourCounty_TaxParcels202402.xml
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2024-02
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'PIN only; no land-use or class field in the published layer: the tier rule cannot be met'
+- geoid: '42095'
+  county: Northampton
+  candidates:
+  - source: Northampton County Land_Records_LGM MapServer
+    dataset_url: https://gis.northamptoncounty.org/arcgisweb/rest/services/Assessment_Services/Land_Records_LGM/MapServer/0
+    metadata_url: null
+    service_url: https://gis.northamptoncounty.org/arcgisweb/rest/services/Assessment_Services/Land_Records_LGM/MapServer/0
+    terms_url: https://northamptoncounty.org/
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: County website not reachable through the guard (TLS hostname mismatch on www, robots unavailable without it); the service has no licence text
+    vintage: ''
+    fields:
+      lot_size:
+        field: ASMT_ACREAGE
+        type: Double
+        kind: acres
+      land_value:
+        field: LAND_VALUE
+        type: Double
+      building_value:
+        field: BLDG_VALUE
+        type: Double
+      use:
+        field: LUC
+        type: String
+      year_built:
+        field: YEAR_BUILT
+        type: SmallInteger
+    residential: null
+    counts: false
+    extra_fields:
+    - living_area (SQFT_LIVING_AREA)
+    - stories (NUMBER_OF_STORIES)
+    personal_fields_present:
+    - owner (OWNERS_NAME_1, OWNERS_NAME_2)
+    - mailing (MAIL_ADDRESS_1-3)
+    notes: Terms not found, so not usable; no count query run
+- geoid: '42097'
+  county: Northumberland
+  candidates:
+  - source: Northumberland County GIS server
+    dataset_url: https://gis.norrycopa.net/arcgis/rest/services/Parcels/MapServer/2
+    metadata_url: null
+    service_url: https://gis.norrycopa.net/arcgis/rest/services/Parcels/MapServer/2
+    terms_url: null
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: not reached
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: 'not reachable: the server''s TLS certificate chain does not verify; not on PASDA'
+- geoid: '42099'
+  county: Perry
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1910
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=PerryCountyParcels202108.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/PerryCounty/MapServer/1
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=PerryCountyParcels202108.xml
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2021-08
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'PIN only; vintage 2021-08; no land-use or class field in the published layer: the tier rule cannot be met'
+- geoid: '42101'
+  county: Philadelphia
+  candidates:
+  - source: 'OpenDataPhilly: OPA properties (opa_properties_public, Carto SQL)'
+    dataset_url: https://opendataphilly.org/datasets/philadelphia-properties-and-assessment-history/
+    metadata_url: null
+    service_url: https://phl.carto.com/api/v2/sql
+    terms_url: https://opendataphilly.org/datasets/philadelphia-properties-and-assessment-history/
+    terms_class: open
+    terms_quote: Browsing City data on this site constitutes acceptance of the license
+    terms_basis: "City of Philadelphia License (plan \xA73 class open): as-is, hold-harmless and City reserves rights; acceptance is by browsing, with no click-through step"
+    vintage: ''
+    fields:
+      lot_size:
+        field: total_area
+        type: numeric
+        kind: sq ft
+      land_value:
+        field: taxable_land + exempt_land
+        type: numeric
+      building_value:
+        field: taxable_building + exempt_building
+        type: numeric
+      use:
+        field: category_code
+        type: text
+      year_built:
+        field: year_built
+        type: text
+    residential:
+      where: category_code='1' AND building_code_description LIKE 'DET%'
+      definition: single_family_detached
+      basis: D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them
+    counts: true
+    extra_fields:
+    - frontage (frontage)
+    - living_area (total_livable_area)
+    - stories (number_stories)
+    - utility (sewer, utility)
+    personal_fields_present:
+    - owner (owner_1, owner_2)
+    - mailing (mailing_address_1, mailing_address_2, mailing_care_of, mailing_street, mailing_city_state, mailing_zip)
+    notes: 'Rowhouse-dominant county (D-042): detached counts sit far below ACS detached homes'
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=462
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=Philadelphia_DOR_Parcels_202402.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/CityPhilly/MapServer/14
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=Philadelphia_DOR_Parcels_202402.xml
+    terms_class: restricted
+    terms_quote: granted to City of Philadelphia employees and those who are given special permission
+    terms_basis: 'FGDC Access_Constraints: City employees and those given special permission only; Use_Constraints as-is'
+    vintage: 2024-02
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'PASDA copy (DOR 2024): access constraint'
+- geoid: '42103'
+  county: Pike
+  candidates:
+  - source: Pike County PikeCo_Parcels MapServer
+    dataset_url: https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/1
+    metadata_url: null
+    service_url: https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/1
+    terms_url: null
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: not reached
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: 'guard refused: robots.txt redirects to a viewer page on the same host (unreadable rules)'
+- geoid: '42105'
+  county: Potter
+  candidates:
+  - source: Potter County GIS data request terms
+    dataset_url: https://maps.pottercountypa.net/arcgis/rest/services/TaxParcel/TaxParcels/MapServer/0
+    metadata_url: null
+    service_url: https://maps.pottercountypa.net/arcgis/rest/services/TaxParcel/TaxParcels/MapServer/0
+    terms_url: https://pottercountypa.gov/Documents/Departments/GIS%20Planning%20Community%20Development/GIS/GIS_Assessment_Agreement.pdf?t=202602050817430
+    terms_class: restricted
+    terms_quote: personal, or in the case of business, internal use of the licensed data
+    terms_basis: 'Data request form and licence: internal use only; no copying or redistribution'
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: restricted (licence agreement, internal use)
+- geoid: '42107'
+  county: Schuylkill
+  candidates:
+  - source: Schuylkill County
+    dataset_url: https://services1.arcgis.com/5X0VJhfr7n6bBVwH/arcgis/rest/services/Parcels/FeatureServer/0
+    metadata_url: null
+    service_url: https://services1.arcgis.com/5X0VJhfr7n6bBVwH/arcgis/rest/services/Parcels/FeatureServer/0
+    terms_url: https://www.co.schuylkill.pa.us
+    terms_class: restricted
+    terms_quote: ''
+    terms_basis: County website robots.txt disallows the project User-Agent; the 2026-10-14 catalog recorded bulk parcels as sold; the hosted service is on services1.arcgis.com
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: county site robots disallow; hosted service refused (services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround)
+- geoid: '42109'
+  county: Snyder
+  candidates:
+  - source: Snyder County land records (Union County GIS server)
+    dataset_url: https://gis.unionco.org/server/rest/services/LandRecords/Snyder_Land_Records_3_6_26_Update/MapServer/1
+    metadata_url: null
+    service_url: https://gis.unionco.org/server/rest/services/LandRecords/Snyder_Land_Records_3_6_26_Update/MapServer/1
+    terms_url: https://www.snydercounty.org/community-resources/geographic-info-system-gis/
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: County GIS page links the shared Union County GIS viewer and hub only; no data terms found; the service has no licence text
+    vintage: 2026-03
+    fields:
+      lot_size:
+        field: Acreage
+        type: Double
+        kind: acres
+      land_value:
+        field: CurLandVal
+        type: Integer
+      building_value:
+        field: CurImprVal
+        type: Integer
+      use:
+        field: LandUseCod
+        type: String
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present:
+    - owner (Owner, Owner2)
+    - mailing (OwnerAddr, OwnerAddr2, OwnerCity, OwnerZip)
+    notes: Terms not found; no year built
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1975
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=SnyderCounty_ParcelPoly202605.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/SnyderCounty/MapServer/10
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=SnyderCounty_ParcelPoly202605.xml
+    terms_class: disclaimer-only
+    terms_quote: PASDA distribution liability only (no county use constraints)
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2026-05
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'no land-use or class field in the published layer: the tier rule cannot be met'
+- geoid: '42111'
+  county: Somerset
+  candidates:
+  - source: none
+    dataset_url: null
+    metadata_url: null
+    service_url: null
+    terms_url: null
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: No PASDA dataset; the ArcGIS 'Somerset County Parcels' item is Somerset County, New Jersey
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: no official parcel source found
+- geoid: '42113'
+  county: Sullivan
+  candidates:
+  - source: Sullivan County ArcGIS Online hosted parcels
+    dataset_url: https://www.arcgis.com/home/item.html?id=4b99cf7c9f1d4d2f80f8b925c8053e46
+    metadata_url: https://www.arcgis.com/home/item.html?id=4b99cf7c9f1d4d2f80f8b925c8053e46
+    service_url: https://services.arcgis.com/v23hD9oBVGlp45Zy/arcgis/rest/services/Sullivan_County_Parcels/FeatureServer/0
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/4b99cf7c9f1d4d2f80f8b925c8053e46?f=json
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: Item has no licence text
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround
+- geoid: '42115'
+  county: Susquehanna
+  candidates:
+  - source: Susquehanna parcels (ArcGIS Online, state AgMaps item)
+    dataset_url: https://www.arcgis.com/home/item.html?id=82849f70aa0949fa829b33226842cb2c
+    metadata_url: https://www.arcgis.com/home/item.html?id=82849f70aa0949fa829b33226842cb2c
+    service_url: https://services5.arcgis.com/lmuC4NmaSm4GH9h5/arcgis/rest/services/Parcel/FeatureServer/0
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/82849f70aa0949fa829b33226842cb2c?f=json
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: Item has no licence text; publisher not confirmed
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround
+- geoid: '42117'
+  county: Tioga
+  candidates:
+  - source: Tioga County GIS fee schedule
+    dataset_url: null
+    metadata_url: null
+    service_url: null
+    terms_url: https://tiogacountypa.us/Departments/GIS/Fee-Schedule
+    terms_class: restricted
+    terms_quote: Data Agreement must be filled out when buying data.
+    terms_basis: Entire county parcel data sold ($500, no ownership information) with a data agreement
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: restricted (fee and data agreement)
+- geoid: '42119'
+  county: Union
+  candidates:
+  - source: Union County land records (county GIS server)
+    dataset_url: https://gis.unionco.org/server/rest/services/LandRecords/Union_Land_Records_3_6_26_Update/MapServer/9
+    metadata_url: null
+    service_url: https://gis.unionco.org/server/rest/services/LandRecords/Union_Land_Records_3_6_26_Update/MapServer/9
+    terms_url: https://www.unioncountypa.org/
+    terms_class: unknown
+    terms_quote: ''
+    terms_basis: County home page links the county GIS hub only; no data terms found; the service has no licence text
+    vintage: 2026-03
+    fields:
+      lot_size:
+        field: LegalAcres
+        type: String
+        kind: acres, text
+      land_value:
+        field: Land
+        type: String
+      building_value:
+        field: Improvements
+        type: String
+      use:
+        field: LandUseCode
+        type: String
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present:
+    - owner (OwnName, OwnCareOfline)
+    - mailing (OwnMailingLine1-2, OwnCity, OwnZip)
+    notes: Terms not found; no year built
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1993
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=UnionCounty_TaxParcels202605.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/UnionCounty/MapServer/10
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=UnionCounty_TaxParcels202605.xml
+    terms_class: disclaimer-only
+    terms_quote: PASDA distribution liability only (no county use constraints)
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2026-05
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'no land-use or class field in the published layer: the tier rule cannot be met'
+- geoid: '42121'
+  county: Venango
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1998
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=VenangoParcels202306.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/VenangoCounty/MapServer/1
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=VenangoParcels202306.xml
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2023-06
+    fields:
+      lot_size:
+        field: TotalDeede
+        type: Single
+        kind: deeded acres
+      use:
+        field: PropertyTy
+        type: String
+    residential:
+      where: PropertyTy IN ('R','RS','RC','RX','A','AS','AC','AX')
+      definition: single_unit_any
+      basis: D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them
+    counts: true
+    extra_fields: []
+    personal_fields_present: []
+    notes: Vintage 2023-06; no value or year-built fields
+- geoid: '42123'
+  county: Warren
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1949
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=WarrenCounty_TaxParcels202003.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/WarrenCounty/MapServer/0
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=WarrenCounty_TaxParcels202003.xml
+    terms_class: open
+    terms_quote: 'Access_Constraints: None; Use_Constraints: None'
+    terms_basis: 'FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is'
+    vintage: 2020-03
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'Vintage 2020-03; ZONING only; no land-use or class field in the published layer: the tier rule cannot be met'
+- geoid: '42125'
+  county: Washington
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1928
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=WashingtonCounty_Parcels20260816.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/WashingtonCounty/MapServer/7
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=WashingtonCounty_Parcels20260816.xml
+    terms_class: needs ruling
+    terms_quote: use ... indicates the acceptance of and agreement to be legally bound
+    terms_basis: 'FGDC Use_Constraints: using the data is acceptance of binding county terms (accept-by-use, no click-through); informational purposes only; no liability; the user indemnifies the county if it passes the data to a third party'
+    vintage: 2026-08
+    fields:
+      lot_size:
+        field: parcel_acres
+        type: Double
+        kind: acres
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present:
+    - owner (owndat_own1, owndat_own2)
+    - mailing (owndat_addr1, owndat_addr2, owndat_cityname, owndat_zip1)
+    notes: 'Accept-by-use terms (no click-through) with indemnification if the user disseminates the data; the county''s Tyler viewer is on services2.arcgis.com (robots 403); no land-use or class field in the published layer: the tier rule cannot be met'
+- geoid: '42127'
+  county: Wayne
+  candidates:
+  - source: Wayne County Planning/GIS mapping services
+    dataset_url: null
+    metadata_url: null
+    service_url: null
+    terms_url: https://aging.waynecountypa.gov/303/Mapping-Services
+    terms_class: restricted
+    terms_quote: reproduce the County's raw geospatial data for sale in digital format
+    terms_basis: Digital data sold by request
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: restricted (sold by request)
+- geoid: '42129'
+  county: Westmoreland
+  candidates:
+  - source: Westmoreland County GIS fee schedule
+    dataset_url: null
+    metadata_url: null
+    service_url: null
+    terms_url: https://www.westmorelandcountypa.gov/144/GIS-Fee-Schedule
+    terms_class: restricted
+    terms_quote: ''
+    terms_basis: County website robots.txt answers HTTP 403 (not re-read); the 2026-10-14 catalog recorded parcels sold per parcel and a vendor-hosted service for authorized personnel only
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: ''
+    not_checked: "county site robots unreadable (403); vendor-hosted service excluded (plan \xA71)"
+- geoid: '42131'
+  county: Wyoming
+  candidates:
+  - source: PASDA
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2056
+    metadata_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=WyomingCounty_Parcels202405.xml
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/WyomingCounty/MapServer/2
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=WyomingCounty_Parcels202405.xml
+    terms_class: restricted
+    terms_quote: shall not be sold, distributed, or transmitted to any other person
+    terms_basis: 'PASDA FGDC Use_Constraints: display purposes only, and refers to the county''s distribution restrictions; the county GIS Disclaimer (2021 PDF) applies to all data acquisitions: sole use of the acquirer, no sale, distribution or transmission in original format without consent; data sold to private users'
+    vintage: 2024-05
+    fields:
+      lot_size:
+        field: Deeded_Acr
+        type: Double
+        kind: acres
+      land_value:
+        field: Land_FAV
+        type: Double
+      building_value:
+        field: Building_F
+        type: Double
+      use:
+        field: Std_Land_U
+        type: Double
+      year_built:
+        field: Year_Built
+        type: Double
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present:
+    - owner (Owner, Owner_2)
+    - mailing (Mailing_Ad, Mailing__1, City, Zip_Code)
+    notes: 'Changed class reading confirmed: restricted'
+- geoid: '42133'
+  county: York
+  candidates:
+  - source: PASDA York parcels 2022-09
+    dataset_url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1783
+    metadata_url: null
+    service_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/YorkCounty/MapServer/31
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=YorkCounty_Parcels202209.xml
+    terms_class: restricted
+    terms_quote: Intended for illustration and demonstration purposes only
+    terms_basis: not allowed (D-297, D-299)
+    vintage: ''
+    fields: {}
+    residential: null
+    counts: false
+    extra_fields: []
+    personal_fields_present: []
+    notes: 'No new request: read 2026-10-25 in the dry check'
+    not_checked: not allowed (D-297, D-299)

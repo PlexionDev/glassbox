@@ -1,0 +1,50 @@
+{
+ "geoid": "42009",
+ "layer": {
+  "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0",
+  "where": "LAND_USE_1 IN (101,110,111)",
+  "definition": "single_family_detached",
+  "lot_field": "ACRES",
+  "lot_units": "acres",
+  "terms_class": "disclaimer-only",
+  "vintage": "2023-07"
+ },
+ "room_acres": {
+  "low": 0.069,
+  "central": 0.115,
+  "high": 0.161
+ },
+ "counts": {
+  "residential": {
+   "count": 14399,
+   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0/query?where=LAND_USE_1+IN+%28101%2C110%2C111%29&returnCountOnly=true&f=json",
+   "at": "2026-11-05T19:19:33Z",
+   "sha256": "0efb3c9dcb899a8ebaf434170ad2b679d7b89df39fcb34ccb68e2f4e88fdce82"
+  },
+  "lot_ge_low": {
+   "count": 14316,
+   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0/query?where=%28LAND_USE_1+IN+%28101%2C110%2C111%29%29+AND+ACRES+%3E%3D+0.069&returnCountOnly=true&f=json",
+   "at": "2026-11-05T19:19:34Z",
+   "sha256": "3d4d7a2b3f7cdaf0ba7904ddc922404cd010dd73aa6244bb813c02cfea32affa"
+  },
+  "lot_ge_central": {
+   "count": 14009,
+   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0/query?where=%28LAND_USE_1+IN+%28101%2C110%2C111%29%29+AND+ACRES+%3E%3D+0.115&returnCountOnly=true&f=json",
+   "at": "2026-11-05T19:19:35Z",
+   "sha256": "77907e994136fc4f5153beec502fc549f3b8b4f72daf4db774a04d1a90ad4b55"
+  },
+  "lot_ge_high": {
+   "count": 13473,
+   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0/query?where=%28LAND_USE_1+IN+%28101%2C110%2C111%29%29+AND+ACRES+%3E%3D+0.161&returnCountOnly=true&f=json",
+   "at": "2026-11-05T19:19:36Z",
+   "sha256": "94c270ec6c57f6de98dc3b1c6029053ad7445209ef7300fd71f0ef8e4c95ab5a"
+  },
+  "lot_known": {
+   "count": 14396,
+   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0/query?where=%28LAND_USE_1+IN+%28101%2C110%2C111%29%29+AND+ACRES+%3E+0&returnCountOnly=true&f=json",
+   "at": "2026-11-05T19:19:37Z",
+   "sha256": "c49af2f4f27909cc77c9588c07b3745e8bf3da8fbc67457f359d2525c5ffad27"
+  }
+ },
+ "not_measurable": "frontage, assessor footprint (living area, stories): the layer has neither field, so width and open area are not measured"
+}

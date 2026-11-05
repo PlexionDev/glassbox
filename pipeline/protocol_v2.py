@@ -14,6 +14,8 @@ What:   The rules live in validation/protocol_v2.json; this module applies them.
                        INSUFFICIENT EVIDENCE, and the D-211 reading beside each (D-243).
           Adequacy:    before registration, from counts, origins and episode structure only (never an outcome, forecast
                        or score): can this test set reach a PASS at all?
+          Eligible lots: version 2.2 (D-297) checks a registration's `eligible_lot_test` against the protocol's
+                       components and thresholds and scores them (eligible_lot_result: Wilson bounds, coverage, MAE).
           Check:       a registration fails unless it references protocol_v2.json (path, version, SHA-256) and declares
                        its labels, holdout, margins and development set, keeps sealed data out of development, and its
                        stored adequacy result matches the recomputation and says a PASS is possible.
@@ -48,6 +50,26 @@ def load_protocol(root: Path = ROOT) -> dict:
 
 def protocol_sha256(root: Path = ROOT) -> str:
     return hashlib.sha256((root / PROTOCOL_PATH).read_bytes()).hexdigest()
+
+
+ARCHIVE_DIR = "validation/protocol_archive"
+
+
+def cited_protocol(reg: dict, root: Path = ROOT) -> tuple[dict, str] | None:
+    """The protocol a registration is checked against (D-294): the protocol version and SHA-256 it cites. The current
+    file when it cites the current version; otherwise the archived file (validation/protocol_archive/, kept byte for
+    byte) whose version and SHA-256 both match. None when no such file exists."""
+    cur = load_protocol(root)
+    if not isinstance(reg, dict) or reg.get("protocol_version") in (None, cur["version"]):
+        return cur, protocol_sha256(root)
+    for f in sorted((root / ARCHIVE_DIR).glob("*.json")) if (root / ARCHIVE_DIR).is_dir() else []:
+        raw = f.read_bytes()
+        sha = hashlib.sha256(raw).hexdigest()
+        if sha == reg.get("protocol_sha256"):
+            old = json.loads(raw)
+            if old.get("version") == reg.get("protocol_version"):
+                return old, sha
+    return None
 
 
 # --------------------------------------------------------------------------- scoring (scoreboard A)
@@ -435,7 +457,7 @@ def _ts_component(name: str, origins: list[int], h: int, last: int, rows: int, s
 TS_SUBSETS = ("all_years", "building_type")
 
 
-def adequacy(reg: dict, protocol: dict | None = None) -> dict:
+def adequacy(reg: dict, protocol: dict | None = None, sha: str | None = None) -> dict:
     """Can this test set reach a PASS? Reads only counts, origins, horizon and episode structure from the draft."""
     p = protocol or load_protocol()
     dep, mins = p["dependence"], p["minimum_counts"]
@@ -512,7 +534,7 @@ def adequacy(reg: dict, protocol: dict | None = None) -> dict:
         comps.append(_component("scoreboard_b", {"episodes": (len(est), m["episodes"]),
                                                  "states": (len({s for e in est for s in _states(e.get("states"))}), m["states"])}))
     possible = None if gate == "report_only" else all(c["can_meet_minimums"] for c in comps)
-    return {"protocol_sha256": protocol_sha256(), "independent_periods": ip,
+    return {"protocol_sha256": sha or protocol_sha256(), "independent_periods": ip,
             "macro_episodes_touched": macro_touched([(o + 1, o + h) for o in origins if o + h <= last], macro),
             "components": comps, "pass_possible": possible}
 
@@ -541,11 +563,19 @@ def sealed_ids(p: dict) -> set[str]:
                                                 if e["status"] == "sealed" or masked & set(_states(e["states"]))}
 
 
-def check_registration(reg: dict, protocol: dict | None = None) -> list[str]:
-    """Errors that keep a registration from being in force under protocol v2 (empty list = passes)."""
-    p = protocol or load_protocol()
+def check_registration(reg: dict, protocol: dict | None = None, root: Path = ROOT) -> list[str]:
+    """Errors that keep a registration from being in force under protocol v2 (empty list = passes). Without an explicit
+    `protocol`, a registration is checked against the protocol version and SHA-256 it cites (D-294)."""
     if not isinstance(reg, dict):
         return ["a registration is a JSON object"]
+    if protocol is None or (reg.get("protocol_version") not in (None, protocol.get("version"))):
+        found = cited_protocol(reg, root)
+        if found is None:
+            return [f"cites protocol version {reg.get('protocol_version')} with SHA-256 {reg.get('protocol_sha256')}: "
+                    f"neither validation/protocol_v2.json nor an archived protocol in {ARCHIVE_DIR}/ matches"]
+        p, p_sha = found
+    else:
+        p, p_sha = protocol, protocol_sha256(root)
     sch = p["registration_schema"]
     errs = [f"missing `{k}`" for k in sch["required"] if k not in reg]
     for k, t in (("test_set", dict), ("holdout", dict), ("margins", dict), ("development", dict),
@@ -557,8 +587,8 @@ def check_registration(reg: dict, protocol: dict | None = None) -> list[str]:
         errs.append(f"`protocol` must be {PROTOCOL_PATH}")
     if reg.get("protocol_version") != p["version"]:
         errs.append(f"`protocol_version` must be {p['version']}")
-    if "protocol_sha256" in reg and reg["protocol_sha256"] not in {protocol_sha256(), *p["superseded_hashes"]}:
-        errs.append("`protocol_sha256` does not match validation/protocol_v2.json")
+    if "protocol_sha256" in reg and reg["protocol_sha256"] not in {p_sha, *p["superseded_hashes"]}:
+        errs.append("`protocol_sha256` does not match the protocol version it cites (validation/protocol_v2.json or its archive)")
     m = re.fullmatch(r"E-(\d+)", str(reg.get("experiment", "")))
     if not m or int(m.group(1)) < int(p["first_v2_experiment"][2:]):
         errs.append(f"`experiment` must be an E-id from {p['first_v2_experiment']} on")
@@ -601,6 +631,11 @@ def check_registration(reg: dict, protocol: dict | None = None) -> list[str]:
             errs.append("test_set: `state_fips` lists the scored states")
         elif masked & set(_states(ts["state_fips"])) and not blind:
             errs.append("test_set: scores a masked state (WA, NC, MI, MT); only a P9 blind test may (D-157)")
+        if isinstance(ts["state_fips"], list) and not blind:
+            need = {c["geoid"] for c in p["sealing"].get("sealed_counties", []) if c["geoid"][:2] in set(_states(ts["state_fips"]))}
+            have = set(ts.get("excluded_counties") or []) if isinstance(ts.get("excluded_counties", []), list) else set()
+            if need - have:
+                errs.append(f"test_set: scores a state with sealed counties {sorted(need - have)}; list them in `excluded_counties` (D-294)")
     if not isinstance(ts.get("groups", {}), dict):
         errs.append("test_set: `groups` is a JSON object")
     else:
@@ -640,6 +675,8 @@ def check_registration(reg: dict, protocol: dict | None = None) -> list[str]:
             errs.append(f"holdout episode {e.get('id')}: reform year {ry} differs from the catalog's {known['reform_year']}")
         if e.get("status") == "tuning":
             errs.append(f"holdout episode {e.get('id')}: a tuning case is development data forever")
+        if e.get("status") == "seen" or (known and known["status"] == "seen"):
+            errs.append(f"holdout episode {e.get('id')}: its outcomes were read in development (seen, D-294); it can never be held out")
         if (e.get("status") == "sealed" or e.get("id") in sealed or masked & set(_states(e.get("states")))) and not blind:
             errs.append(f"holdout episode {e.get('id')}: sealed or masked; only a P9 blind test may hold it")
         if e.get("market") == "state":
@@ -666,6 +703,8 @@ def check_registration(reg: dict, protocol: dict | None = None) -> list[str]:
             errs.append("development uses a sealed case (never allowed)")
         if set(_states(dev["states"])) & masked:
             errs.append("development uses a masked state (WA, NC, MI, MT; never allowed)")
+        if set(dev.get("counties") or []) & {c["geoid"] for c in p["sealing"].get("sealed_counties", [])}:
+            errs.append("development uses a sealed county (never allowed, D-294)")
         if set(_states(dev["states"])) & statewide:
             errs.append("development and holdout share a state held out whole")
     for e in reg.get("scoreboard_b_estimates") or []:
@@ -708,9 +747,11 @@ def check_registration(reg: dict, protocol: dict | None = None) -> list[str]:
             errs.append(f"non-inferiority {n.get('id')}: `level` county, state or retrocast (no coverage cap for retrocasts)")
         elif _num(mg.get("value")) and mg["value"] > caps[cap] and not (mg.get("justification") and mg.get("approved_by")):
             errs.append(f"margin {n['margin']}: above the D-211 cap {cap} = {caps[cap]} without justification and approved_by")
+    if "eligible_lot_test" in reg:
+        errs += check_eligible_lot_test(reg, p)
     if "adequacy" in reg:
         try:
-            fresh = adequacy(reg, p)
+            fresh = adequacy(reg, p, p_sha)
         except (KeyError, TypeError, ValueError, AttributeError) as e:
             errs.append(f"adequacy could not be recomputed: {e}")
         else:
@@ -725,18 +766,120 @@ def check_registration(reg: dict, protocol: dict | None = None) -> list[str]:
     return errs
 
 
+# --------------------------------------------------------------------------- eligible-lot count accuracy (version 2.2)
+
+
+def wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
+    """Wilson score interval for k successes in n trials (95% by default)."""
+    if n <= 0:
+        return 0.0, 1.0
+    ph = k / n
+    den = 1 + z * z / n
+    mid = (ph + z * z / (2 * n)) / den
+    half = z * math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / den
+    return max(0.0, mid - half), min(1.0, mid + half)
+
+
+def check_eligible_lot_test(reg: dict, p: dict) -> list[str]:
+    """Errors in a registration's `eligible_lot_test` (version 2.2, D-297): the components, their gating flags and
+    thresholds must be the protocol's, and every judgment value must have low <= central <= high."""
+    spec = p.get("eligible_lot_test")
+    if not spec:
+        return [f"`eligible_lot_test` needs protocol version 2.2 or later (cited version {p.get('version')} has none)"]
+    elt = reg["eligible_lot_test"]
+    if not isinstance(elt, dict) or not isinstance(elt.get("components"), list):
+        return ["`eligible_lot_test.components` is a list"]
+    errs = []
+    got = {c.get("id"): c for c in elt["components"] if isinstance(c, dict)}
+    if set(got) != set(spec["components"]):
+        errs.append(f"eligible_lot_test: components must be exactly {sorted(spec['components'])}")
+    for cid, want in spec["components"].items():
+        c = got.get(cid)
+        if c is None:
+            continue
+        if c.get("gating") is not want["gating"]:
+            errs.append(f"eligible_lot_test {cid}: gating must be {want['gating']}")
+        th = {k: v for k, v in want.items() if k not in ("what", "gating")}
+        if th and c.get("protocol_thresholds") != th:
+            errs.append(f"eligible_lot_test {cid}: `protocol_thresholds` must equal the protocol's {th}")
+    jv = reg.get("judgment_values")
+    vals = jv.get("values") if isinstance(jv, dict) else None
+    if not isinstance(vals, list) or not vals:
+        errs.append("eligible_lot_test: `judgment_values.values` lists every judgment value with low, central and high (S1)")
+    else:
+        for v in vals:
+            if not isinstance(v, dict) or not all(k in v for k in ("id", "low", "central", "high")):
+                errs.append(f"judgment value {v.get('id') if isinstance(v, dict) else v}: needs id, low, central and high")
+            elif all(_num(v[k]) for k in ("low", "central", "high")) and not v["low"] <= v["central"] <= v["high"]:
+                errs.append(f"judgment value {v['id']}: low <= central <= high")
+    return errs
+
+
+def eligible_lot_result(results: dict, protocol: dict | None = None) -> dict:
+    """Score the eligible-lot components (version 2.2) from counts and shares, never from a registration's own claims.
+    results: {"A1": {step: {"checked": n, "correct": k}}, "A2": {step: {"checked": n, "missed": m}},
+              "A3": {proxy: [{"measured", "p10", "p50", "p90"}]}, "A4": [{"measured", "p10", "p50", "p90"}]}.
+    A missing component is INSUFFICIENT EVIDENCE."""
+    spec = (protocol or load_protocol())["eligible_lot_test"]["components"]
+    out: dict[str, dict] = {}
+    s1 = spec["A1"]
+    steps = {}
+    for step, r in (results.get("A1") or {}).items():
+        n, k = r["checked"], r["correct"]
+        lo = wilson(k, n)[0]
+        steps[step] = {"n": n, "point": round(k / n, 4) if n else None, "wilson95_lower": round(lo, 4),
+                       "result": INSUFFICIENT if n < s1["min_lots"] else
+                       PASS if k / n >= s1["point_min"] and lo >= s1["wilson95_lower_min"] else FAIL}
+    out["A1"] = {"steps": steps, "result": combine([x["result"] for x in steps.values()]) if steps else INSUFFICIENT}
+    s2 = spec["A2"]
+    steps = {}
+    for step, r in (results.get("A2") or {}).items():
+        n, m = r["checked"], r["missed"]
+        hi = wilson(m, n)[1]
+        steps[step] = {"n": n, "rate": round(m / n, 4) if n else None, "wilson95_upper": round(hi, 4),
+                       "result": INSUFFICIENT if n == 0 else PASS if m / n <= s2["rate_max"] and hi <= s2["wilson95_upper_max"] else FAIL}
+    out["A2"] = {"steps": steps, "result": combine([x["result"] for x in steps.values()]) if steps else INSUFFICIENT}
+    s3 = spec["A3"]
+    proxies = {}
+    for proxy, rows in (results.get("A3") or {}).items():
+        n = len(rows)
+        cov = sum(r["p10"] <= r["measured"] <= r["p90"] for r in rows) / n if n else None
+        mae = sum(abs(r["measured"] - r["p50"]) for r in rows) / n if n else None
+        cap = s3["mae_max_hoa"] if proxy == "hoa" else s3["mae_max"]
+        proxies[proxy] = {"n": n, "coverage80": cov, "mae": mae,
+                          "result": INSUFFICIENT if n < s3["min_counties"] else
+                          PASS if s3["coverage80"][0] <= cov <= s3["coverage80"][1] and mae <= cap else FAIL}
+    out["A3"] = {"proxies": proxies, "result": combine([x["result"] for x in proxies.values()]) if proxies else INSUFFICIENT}
+    s4 = spec["A4"]
+    rows = results.get("A4") or []
+    n = len(rows)
+    if n < s4["min_counties"]:
+        out["A4"] = {"n": n, "result": INSUFFICIENT}
+    else:
+        mal = median([abs(math.log(r["p50"] / r["measured"])) for r in rows])
+        cov = sum(r["p10"] <= r["measured"] <= r["p90"] for r in rows) / n
+        out["A4"] = {"n": n, "median_abs_log_ratio": mal, "coverage80": cov,
+                     "result": PASS if mal <= s4["median_abs_log_ratio_max"] and s4["coverage80"][0] <= cov <= s4["coverage80"][1] else FAIL}
+    gating = [c for c, w in spec.items() if w["gating"]]
+    return {"components": out, "result": combine([out[c]["result"] for c in gating])}
+
+
 # --------------------------------------------------------------------------- repository scan
 
 
 def registration_files(root: Path = ROOT, protocol: dict | None = None) -> list[str]:
     """Every registration file protocol v2 covers: validation/registrations/*.json and any other *prereg*.json or
-    *registration*.json under validation/ that is not a pre-v2 registration or a timestamp proof."""
+    *registration*.json under validation/ that is not a pre-v2 registration or a timestamp proof. Episode-search
+    registrations (validation/episode_search/, D-300) register a search of legal records, not an experiment, so they
+    are not covered."""
     p = protocol or load_protocol(root)
     old = set(p["pre_v2_registrations"])
     out = set()
     for f in (root / "validation").rglob("*.json"):
         rel = f.relative_to(root).as_posix()
         name = f.name
+        if rel.startswith("validation/episode_search/"):
+            continue
         if rel.startswith("validation/registrations/") or (("prereg" in name or "registration" in name)
                                                            and not name.endswith("_timestamp.json")):
             if rel not in old:
@@ -764,7 +907,7 @@ def scan(root: Path = ROOT) -> list[str]:
         except json.JSONDecodeError:
             errs.append(f"{rel}: not valid JSON")
             continue
-        errs += [f"{rel}: {e}" for e in check_registration(reg, p)]
+        errs += [f"{rel}: {e}" for e in check_registration(reg, None, root)]
     first = int(p["first_v2_experiment"][2:])
     log = json.loads((root / "validation/experiments.json").read_text())
     for e in log["experiments"]:
@@ -785,7 +928,7 @@ def scan(root: Path = ROOT) -> list[str]:
         if reg.get("experiment") != e["id"]:
             errs.append(f"{e['id']}: registration {rel} is for {reg.get('experiment')}")
         if rel not in registration_files(root, p):
-            errs += [f"{rel}: {x}" for x in check_registration(reg, p)]
+            errs += [f"{rel}: {x}" for x in check_registration(reg, None, root)]
     return errs
 
 

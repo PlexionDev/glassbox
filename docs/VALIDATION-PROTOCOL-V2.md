@@ -1,6 +1,6 @@
 # VALIDATION-PROTOCOL-V2.md: how experiments registered from now on are judged
 
-**Status (2026-10-21, D-260): in force.** This is P7 of docs/MODEL-V2-SPEC.md, written in full before any P5 or P6 score (D-259). Paul approved its thresholds in D-243. It applies to every experiment registered after D-243, from E-179 on.
+**Status (2026-10-21, D-260): in force. Version 2.3 (2026-10-26, D-303)** applies the D-294 back-test rule to the seven remaining held-out candidates, labels all seven `seen` and sets the eligible held-out count to 0 (§11). **Version 2.2 (2026-10-25, D-297)** adds the eligible-lot count-accuracy components (§11). **Version 2.1 (2026-10-25, D-294)** empties the masked-state list, seals the Raleigh and Grand Rapids case counties for development and testing, adds the `seen` episode status, and checks each registration against the version it cites (§11). This is P7 of docs/MODEL-V2-SPEC.md, written in full before any P5 or P6 score (D-259). Paul approved its thresholds in D-243. It applies to every experiment registered after D-243, from E-179 on.
 
 **What stays the same.**
 - Nothing here reinterprets a past experiment.
@@ -266,7 +266,7 @@ It never reads an outcome, a forecast or a score. A test (`test_adequacy_reads_s
 | The six tuning retrocasts | — | 0 eligible (all tuning) | no |
 | P2 item 7 (three in-sample city retrocasts) | — | 0 eligible | no |
 | By-type origins 1995-2020, five-year (data exist) | 6 | — | time-series part: yes |
-| **A P5/P6 response comparison on today's catalog** | (origins 1995-2020: 6) | **7** (5 clean + 2 qualified; 7 states; 2 blocks) | **no: one episode short of 8**, and only if both qualified episodes hold |
+| **A P5/P6 response comparison on today's catalog** | (origins 1995-2020: 6) | **0** under version 2.3 (D-303: all seven former candidates are `seen`; 7 in 7 states under 2.2) | **no: 0 of 8** |
 
 **Consequence for P5 and P6.** Before either can be registered with a reachable PASS, the P5/P6 work needs a frozen episode register with at least 8 eligible held-out episodes. The register is built from legal dates and statute scope only, before any outcome is read. In practice it needs more than 8, since qualified episodes may drop out. The repository's catalog is not complete: it is the E-107 donor-exclusion list.
 
@@ -276,11 +276,25 @@ It never reads an outcome, a forecast or a score. A test (`test_adequacy_reads_s
   - sealed and locked data (validation/locked_test_set.json, validation/sealed_county_years.json);
   - Raleigh and Grand Rapids;
   - the Montana reserve cases and Spokane's sealed places;
-  - the masked states WA, NC, MI and MT (D-157).
+  - the Raleigh case counties (Wake 37183, Durham 37063) and the Grand Rapids case county (Kent 26081), sealed for development and testing (version 2.1, D-294).
+- **Masked states (version 2.1).** Version 2.0 also masked WA, NC, MI and MT (D-157). D-284 lifted that rule, and version 2.1 empties the list (D-294). The masked-state rule below still applies to any state listed there.
+- **Episode audit (D-294).** The Seattle ADU 2019, WA HB 1110 2023 and Charlotte UDO 2023 episodes were masked, not sealed. Each was audited for development reads; all three are `seen` (outcomes read in development), so none can be held out.
+- **The back-test rule applied to every candidate (version 2.3, D-303).** The D-294 rule: an episode is `seen` when its area has county rows in a fitted baseline back-test window (validation/baseline_backtest.json, five-year windows from origins 2010 to 2014, 2016, 2018 and 2019) that contain any of its post-reform years. The D-300 search found that the rule reaches the seven remaining candidates too, and Paul approved applying it (D-303). Checked from back-test origins and geography codes only, no value read:
+  - hi_adu_2015: Hawaii's four counties at origins 2011 to 2014, 2016, 2018 and 2019; windows 2012-2016 to 2020-2024 contain post years 2016 to 2024.
+  - buffalo_green_code_2017: Erie County 36029 at origins 2013, 2014, 2016, 2018 and 2019; windows 2014-2018 to 2020-2024 contain post years 2018 to 2024.
+  - vt_act179_2020: Vermont's 14 counties at origins 2016, 2018 and 2019; post years 2021 to 2024 inside.
+  - ut_hb82_2021: Utah's 29 counties at origins 2018 and 2019; post years 2022 to 2024 inside.
+  - bloomington_plexes_2021: Monroe County 18105 at origins 2018 and 2019; post years 2022 to 2024 inside.
+  - or_sb1051_2018: Oregon's counties other than Multnomah at origins 2014, 2016, 2018 and 2019; post years 2019 to 2024 inside.
+  - ct_pa21_29_2021: Connecticut's nine planning-region codes at origins 2018 and 2019; post years 2022 to 2024 inside.
+  All seven are `seen`. With the three of D-294, no catalog episode is eligible: `reform_episode_catalog.eligible_held_out.count` is 0, and the adequacy check reports the reform-episode minimum unmet (0 of 8). The D-300 search found no eighth episode (21 screened, none qualifies). So protocol v2 cannot reach a verdict on reform estimates from the historical record; the reform evidence is the two blind tests (E-182, E-183, D-281) and the freeze-3 disclosures.
 - **The check enforces it.**
-  - A development set naming a masked state, a sealed case or a catalog episode in a masked state fails.
-  - A test set whose `state_fips` includes a masked state fails, unless it is a P9 blind test.
+  - A development set naming a masked state, a sealed case, a sealed county or a catalog episode in a masked state fails.
+  - A test set whose `state_fips` includes a masked state fails, unless it is a P9 blind test. A test set that scores the state of a sealed county must list that county in `test_set.excluded_counties`, unless it is a P9 blind test.
+  - A held-out episode with status `seen` fails.
   - A holdout naming one fails unless the registration is a P9 blind test of the model freeze (`blind_test: "P9"`).
+- **Versions.** Earlier versions are archived byte for byte in validation/protocol_archive/ (2.0: protocol_v2_2.0_b63de86a.json; 2.1: protocol_v2_2.1_3c854d15.json; 2.2: protocol_v2_2.2_a894f5ed.json). A registration is checked against the protocol version and SHA-256 it cites, so registrations made under 2.0, 2.1 or 2.2 (E-181, E-184, E-185) still verify unchanged.
+- **Eligible-lot count accuracy (version 2.2, D-297).** `eligible_lot_test` in protocol_v2.json fixes the Part A components (docs/ACCURACY-PARTA-REGISTRATION.md §5): A1 blind hand-check precision (point at least 0.85, Wilson 95% lower bound at least 0.75, at least 30 lots), A2 miss rate (at most 0.05, upper bound at most 0.10), A3 proxy calibration (80% coverage in [0.65, 0.95], mean absolute error at most 0.08 share points, 0.10 for HOA, at least 10 counties) and A4 proxy against measured L8 (median absolute log ratio at most 0.15, the same coverage band, at least 10 counties), all gating; A5 observed construction and S1 judgment sensitivity are report-only. A registration that carries `eligible_lot_test` must list exactly these components with the protocol's gating flags and thresholds, and a `judgment_values` block with low, central and high for every judgment value; `eligible_lot_result` scores them with the combine rule in §1.
 - **How the thresholds were set.** Every threshold here was set from sampling arguments and episode structure. None of those cases' values was read: no output, outcome or forecast of any masked state or sealed case was opened for this protocol.
 - **The fresh-case pre-registrations are covered too.** `make prereg-fresh` writes validation/retrocasts/<case>/prereg.json, which is a new registration file. The scan checks it, so at freeze time those registrations must carry the v2 fields. They carry them in a `registration_v2` object, because the file's top-level `label` is D-083's "fresh"; the scan checks that object, and a file without it is checked whole (D-270). The fields come from validation/retrocasts/fresh_v2_fields.json, and `make prereg-fresh` refuses before any model run unless they pass.
 
@@ -290,7 +304,7 @@ The fields are listed in protocol_v2.json `registration_schema`. A short example
 
 ```json
 {
- "protocol": "validation/protocol_v2.json", "protocol_version": "2.0", "protocol_sha256": "<sha256 of protocol_v2.json>",
+ "protocol": "validation/protocol_v2.json", "protocol_version": "2.1", "protocol_sha256": "<sha256 of protocol_v2.json>",
  "experiment": "E-1xx", "registered": "2026-11-01",
  "label": "conditional_hindcast", "supplied_paths": ["10-year Treasury annual means after each origin"],
  "vintage_label": "revised-history diagnostic",
@@ -319,7 +333,7 @@ The fields are listed in protocol_v2.json `registration_schema`. A short example
 - a sensitivity test with a gate;
 - no holdout, or a response-layer holdout that is not whole episodes;
 - a tuning case held out;
-- a sealed or masked case or state in development, or a masked state in the test set;
+- a sealed or masked case or state, or a sealed county, in development; a masked state in the test set; a sealed county's state scored without listing it in `excluded_counties`; a `seen` episode held out;
 - a held-out episode whose reform year or status differs from the catalog, or whose post years are not after the reform year;
 - a non-inferiority test without a declared margin, with the wrong scale, or with a margin above the cap its metric and level set, without approval;
 - a response layer without the five no-harm tests, or with a place-specific exception;

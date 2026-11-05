@@ -1,5 +1,7 @@
 # FREEZE-3-PLAN.md — model-freeze-3: checklist, blockers, rehearsal and the ordered path to the blind tests
 
+> **Note (2026-10-25, D-298):** dated plan, kept as written. Done since: model-freeze-3 approved and cut (D-280), blind tests scored once (D-281), locked set scored once (D-282), no-inspection lift for WA, NC, MI and MT (D-284), calibration card approved (D-285); current state in docs/DECISIONS.md.
+
 Prepared 2026-10-22 under D-270 (P9 started, Paul 2026-10-22). Nothing in this file has been run against real data except the rehearsal in section 3. **No tag was created, nothing was pre-registered, pushed as a registration, timestamped or unsealed, and no WA, NC, MI or MT output, sealed or locked content was read.** Paul is unavailable on 29 October; every ruling below is batched to reach him by the evening of 27 October.
 
 ## 1. Freeze checklist for model-freeze-3

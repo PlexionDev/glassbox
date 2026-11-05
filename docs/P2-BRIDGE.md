@@ -94,4 +94,4 @@ Spec: docs/MODEL-V2-SPEC.md §P2 item 5. "Three objects: historical anchor; curr
 - E-180 is not opened, because `pipeline.experiments prereg` would refuse a registration whose adequacy fails.
 - Nothing is scored, and production is unchanged.
 - At the hard stop the bridge becomes disclosed future work (D-267). The limit to disclose: the current-law figure is recent local history, and enacted laws still rolling out at the forecast date are not added, except New Hampshire's ADU law, which nets the ADU increment only.
-- The design in §2 is the planned follow-up. It becomes testable when the episode register reaches 8 eligible held-out episodes, as reforms from 2022 on gain three observed post years.
+- The design in §2 is the planned follow-up. It becomes testable only when the episode register reaches 8 eligible held-out episodes. Under protocol 2.3 (D-303) it holds 0 of 8: every candidate's post-reform years were inside a fitted baseline back-test window, so all are `seen`, and an outcome-blind search found no eighth (D-300).

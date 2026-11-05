@@ -1,0 +1,60 @@
+{
+ "what": "E-187 amendment 1: count-query D-042 check of the NY counties kept out before acquisition, under the amended NY rule (run after the amendment was pushed at 2026-10-26T15:14:01Z, commit c4059fde)",
+ "checked_at": "2026-10-26T15:14:48+00:00",
+ "counties": {
+  "36005": {
+   "county": "Bronx County",
+   "residential": 11718,
+   "acs_homes": 36360.0,
+   "k": 0.93,
+   "ratio": 0.3465,
+   "status": "flagged",
+   "clause": "BLDG_STYLE IN ('A0','A1','A2','A3','A6','A7')"
+  },
+  "36041": {
+   "county": "Hamilton County",
+   "residential": 6232,
+   "acs_homes": 6640.0,
+   "k": 0.93,
+   "ratio": 1.0092,
+   "status": "pass",
+   "clause": "PROP_CLASS IN ('210','215','240','241','250','260')"
+  },
+  "36047": {
+   "county": "Kings County",
+   "residential": 22026,
+   "acs_homes": 52487.0,
+   "k": 0.93,
+   "ratio": 0.4512,
+   "status": "flagged",
+   "clause": "BLDG_STYLE IN ('A0','A1','A2','A3','A6','A7')"
+  },
+  "36061": {
+   "county": "New York County",
+   "residential": 222,
+   "acs_homes": 9714.0,
+   "k": 0.93,
+   "ratio": 0.0246,
+   "status": "flagged",
+   "clause": "BLDG_STYLE IN ('A0','A1','A2','A3','A6','A7')"
+  },
+  "36081": {
+   "county": "Queens County",
+   "residential": 108429,
+   "acs_homes": 171948.0,
+   "k": 0.93,
+   "ratio": 0.6781,
+   "status": "flagged",
+   "clause": "BLDG_STYLE IN ('A0','A1','A2','A3','A6','A7')"
+  },
+  "36085": {
+   "county": "Richmond County",
+   "residential": 42192,
+   "acs_homes": 64300.0,
+   "k": 0.93,
+   "ratio": 0.7056,
+   "status": "flagged",
+   "clause": "BLDG_STYLE IN ('A0','A1','A2','A3','A6','A7')"
+  }
+ }
+}

@@ -1,0 +1,1521 @@
+{
+ "catalog": "Glassbox trap catalog",
+ "version": "1.0.0",
+ "compiled": "2026-10-25",
+ "decision": "D-291 (Paul, 2026-10-25): all 21 traps kept; T18 allowed, labelled internal-only; paywalled papers from abstracts only unless a working paper's own terms are cleared; critique mode needs two independent signals before a trap applies.",
+ "use": "Economic study section 10 (threats to validity), place study (how these numbers were made), critique mode. Checks: pipeline/traps.py. Sources: knowledge/traps/sources.json, confirmed in knowledge/traps/citation_checks.json.",
+ "outcomes": {
+  "study": [
+   "applies",
+   "not_applicable",
+   "cannot_assess"
+  ],
+  "claim": [
+   "applies",
+   "may_apply",
+   "not_detected"
+  ],
+  "rules": "Study mode fails closed: cannot_assess counts as applies and needs a threats paragraph. Claim mode: two or more independent signals give applies, one gives may_apply; a clearing pattern gives not_detected. Critique wording names the missing assumption ('the claim does not state ...'), never 'the claim is wrong'."
+ },
+ "study_context": {
+  "figures": "list of {id, kind: unlocked | likely_built | increment | baseline | package | other, field, shown: subset of [p10, p50, p90], sentence, section}",
+  "substitution": "list of {scenario, method: own_pre_reform | judgment | none, subtracted_again: bool}",
+  "effect_attribution": "{status: attributed | inconclusive | not_estimated}",
+  "economy": "{scenarios_shown: bool}",
+  "timing": "{effective_date: YYYY-MM-DD, ramp_years: int | null, lag_applied: bool, rate_stage: first_year | mature}",
+  "extrapolation": "list of {scenario, product_newly_legal: bool, entry_evidence: local | borrowed | none, scale_ratio_to_max_observed: number}",
+  "validation_scores": "list of {case, width, over, under} (protocol v2 weighted interval score parts); optional",
+  "private_restrictions": "{step_applied: bool, bill_overrides: bool | null}",
+  "products": "list of {type, units, financing_path_modeled: bool, code_threshold_modeled: bool}",
+  "policy": "{enacted_not_in_force: list, current_law_bridge: bool, local_adoption_required: bool, implementation_assumed_full: bool}",
+  "package_totals": "list of {label, components, combined_run_id: str | null}",
+  "targets": "list of {case, unit_match, stage_match, period_match, scope_match, classification_match, effect_match: bool}",
+  "borrowed_rates": "list of {parameter, reference_place, reference_absorption_divided, project_size_matches, base_matches: bool}",
+  "inputs_vintage": "list of {origin, all_inputs_published_before_origin: bool | null}",
+  "outcome_sources": "list of {case, outcome_source, input_sources: list}",
+  "validation_cases": "list of {case, role: tuning | held_out | blind | locked, presented_as: test | tuning | diagnostic}",
+  "pro_forma": "{return_basis, hurdle_basis, revenue_source: new_unit | existing_stock_median | other}",
+  "allocation": "{level: state | county | city | district, method: construction_location | detached_share | population_share | other}",
+  "ledgers": "{conversions_separate: bool, demolitions_separate: bool}",
+  "eligible_lot_stack": "{eligibility_rule: all_detached | stack, steps_applied: list, law_reach_limits: list}"
+ },
+ "shared_patterns": {
+  "count": "(?:\\b\\d{1,3}(?:,\\d{3})+|\\b\\d+(?:\\.\\d+)?\\s*(?:million|thousand)|\\b\\d{2,})(?:\\s+[\\w-]+){0,3}?\\s+(?:homes?|units?|dwellings?|houses|apartments)\\b",
+  "build": "\\b(?:will|would|to)\\s+(?:create|add|build|produce|deliver|generate|bring|yield)\\b|\\b(?:creates|adds|builds|produces|delivers)\\b",
+  "range": "\\b\\d[\\d,.]*\\s*(?:to|and|-)\\s*\\d[\\d,.]*\\b|\\brange\\b|\\bbetween\\b|\\bP10\\b|\\bP90\\b|\\bpercent chance\\b|\\bconfidence\\b|\\bat least\\b|\\bat most\\b|\\bas (?:few|many) as\\b",
+  "places": "\\b(?:Minneapolis|Portland|Austin|Auckland|California|Oregon|Houston|Spokane|Raleigh|Grand Rapids|Seattle|Montana)\\b",
+  "policies": "\\b(?:ADUs?|accessory dwelling|duplex\\w*|fourplex\\w*|missing middle|lot splits?|lot size|minimum lot|parking|transit|TOD|impact fees?|fees|single[- ]stair\\w*|by[- ]right|upzon\\w*)\\b"
+ },
+ "traps": [
+  {
+   "id": "T01",
+   "slug": "capacity_as_construction",
+   "name": "Capacity mistaken for construction",
+   "definition": "Homes a law makes legally possible are counted, or read, as homes that will be built. Legal capacity is the ceiling; what gets built depends on cost, demand, owners' choices and time, and is usually a small fraction of it.",
+   "how_it_shows_up": [
+    "A study reports the eligible-lot or unlocked-home count with a build verb.",
+    "A claim multiplies newly eligible lots by allowed units per lot and calls the product new homes."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T01",
+     "inputs": [
+      "context.figures"
+     ],
+     "rule": "Applies when a figure of kind unlocked sits in a sentence with a build verb, or a section shows an unlocked figure without a likely-built figure carrying both P10 and P90."
+    },
+    "claim": {
+     "check_id": "C-T01",
+     "requires": [
+      "@count"
+     ],
+     "signals": {
+      "capacity_words": "\\b(?:allow\\w*|eligible|could|up to|potential|capacity|zoned for|unlock\\w*|make\\w* (?:it )?(?:legally )?possible|legali[sz]\\w*)\\b",
+      "build_claim": "@build"
+     },
+     "clearers": [
+      "\\blikely (?:to be )?built\\b|\\bexpected to be built\\b|\\bof (?:which|those)\\b.{0,40}\\bbuilt\\b|\\bpercent of (?:eligible|the) lots\\b"
+     ]
+    }
+   },
+   "address": {
+    "study": "State the unlocked count and the likely-built range side by side, name the gap, and say what drives it (costs, owners, demand, time).",
+    "claim": "Ask what share of eligible lots the claim assumes will be built, and show Glassbox's likely-built range and the uptake evidence behind it."
+   },
+   "glassbox_exposure": "Glassbox reports unlocked and likely-built homes separately (four-part story). Its own increments have run high where eligibility was overstated (D-281, limit 63).",
+   "sources": [
+    {
+     "bib_id": "metcalf_2021_sb9",
+     "role": "retrospective"
+    },
+    {
+     "bib_id": "garcia_alameldin_2023_sb9",
+     "role": "shortfall"
+    },
+    {
+     "bib_id": "freemark_2020_chicago",
+     "role": "critique"
+    },
+    {
+     "bib_id": "monkkonen_2020_built_out",
+     "role": "critique"
+    }
+   ],
+   "internal_evidence": [
+    "D-099",
+    "D-281",
+    "docs/P1-TRACE-AUDIT.md section 3.1",
+    "docs/GLASSBOX-ACCURACY-SPEC.md Part B"
+   ],
+   "related": [
+    "T21"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T01/study",
+    "claim": "fixtures.json#T01/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T02",
+   "slug": "substitution",
+   "name": "Ignoring substitution",
+   "definition": "Counting every home built under a new rule as caused by it, when some would have been built anyway, in another form, on another lot or in another year. The effect is the difference from what would have happened, not the gross count.",
+   "how_it_shows_up": [
+    "A reform's gross permits are reported as its effect.",
+    "A substitution share is a flat judgment, or is subtracted from a rate that is already net of a baseline."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T02",
+     "inputs": [
+      "context.substitution"
+     ],
+     "rule": "Applies when any scenario's substitution is not taken from the place's own pre-reform activity, or is subtracted twice."
+    },
+    "claim": {
+     "check_id": "C-T02",
+     "requires": [
+      "@count"
+     ],
+     "signals": {
+      "policy_cause": "\\b(?:because of|due to|thanks to|result(?:ed)? (?:of|from|in)|caused by|led to|unlocked by)\\b",
+      "gross_count": "\\b(?:new|more) (?:homes|units|housing)\\b|\\b(?:homes|units) (?:were |have been )?(?:built|permitted)\\b"
+     },
+     "clearers": [
+      "\\bwould have been built anyway\\b|\\bnet of\\b|\\binstead of\\b|\\bsubstitut\\w*|\\bdisplac\\w*|\\bbeyond what\\b|\\badditional to\\b|\\bcounterfactual\\b"
+     ]
+    }
+   },
+   "address": {
+    "study": "Say how many of the homes would likely have been built without the change, how that share was set, and how the result moves if it is larger.",
+    "claim": "Ask what the claim assumes would have been built without the policy; show Glassbox's baseline and increment separately."
+   },
+   "glassbox_exposure": "Production applies a judgment substitution share to gross borrowed rates (P2-CONTRACTS mismatch 3); taking it from each place's own pre-reform activity is future work.",
+   "sources": [
+    {
+     "bib_id": "greenaway_mcgrevy_2026",
+     "role": "retrospective"
+    },
+    {
+     "bib_id": "freemark_2023_review",
+     "role": "critique"
+    }
+   ],
+   "internal_evidence": [
+    "D-100",
+    "docs/P2-CONTRACTS.md mismatch 3"
+   ],
+   "related": [
+    "T19"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T02/study",
+    "claim": "fixtures.json#T02/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T03",
+   "slug": "selection_bias",
+   "name": "Selection bias in reform places",
+   "definition": "Places that adopt a reform differ from those that do not: they may already be growing, have stronger demand or have willing owners. Their results overstate what the next place can expect unless the comparison handles that.",
+   "how_it_shows_up": [
+    "A claim cites growth in early-adopting cities as proof the policy works.",
+    "An effect estimate fails pre-trend or placebo tests but is still presented as the policy's effect."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T03",
+     "inputs": [
+      "context.effect_attribution.status"
+     ],
+     "rule": "Applies unless the effect estimate behind the result is attributed (passes its pre-trend and placebo checks)."
+    },
+    "claim": {
+     "check_id": "C-T03",
+     "requires": [],
+     "signals": {
+      "reform_places": "\\b(?:cities|places|towns|states) that (?:passed|adopted|reformed|upzoned|legali[sz]ed|allowed)\\b|\\bafter @places\\b|\\b@places\\b.{0,60}\\b(?:reform|law|plan|upzon\\w*)\\b",
+      "causal": "\\b(?:shows?|showed|proves?|proved|caused|led to|resulted in|works|worked)\\b"
+     },
+     "clearers": [
+      "\\bcompared (?:with|to) similar\\b|\\bcontrol (?:group|places)\\b|\\bsynthetic\\b|\\bdifference[- ]in[- ]differences\\b|\\bpre[- ]trends?\\b|\\bmatched\\b"
+     ]
+    }
+   },
+   "address": {
+    "study": "Report how the comparison places were chosen, whether pre-reform trends matched, and the placebo results; where they fail, label the effect unattributed.",
+    "claim": "Ask whether the places cited were already growing before the reform, and show Glassbox's effect-estimation label for comparable cases."
+   },
+   "glassbox_exposure": "Both blind-test effect estimates were inconclusive, failing pre-trend and placebo checks (D-281); no scored retrocast's effect separates from its placebos (limit 32).",
+   "sources": [
+    {
+     "bib_id": "allcott_2015",
+     "role": "method"
+    },
+    {
+     "bib_id": "stacy_2023",
+     "role": "retrospective"
+    },
+    {
+     "bib_id": "cheung_monkkonen_yiu_2023",
+     "role": "retrospective"
+    }
+   ],
+   "internal_evidence": [
+    "D-281",
+    "Model and Assumptions limit 32",
+    "docs/LITERATURE-BENCHMARKS.md (honest framing)"
+   ],
+   "related": [
+    "T04",
+    "T06"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T03/study",
+    "claim": "fixtures.json#T03/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T04",
+   "slug": "crediting_the_economy",
+   "name": "Crediting policy for what the economy did",
+   "definition": "Attributing to a policy changes in building that interest rates, demand, prices or other programs caused. A before-and-after rise is not an effect unless the economy's part is separated out.",
+   "how_it_shows_up": [
+    "A claim credits a reform for a building surge that coincided with low rates or strong job growth.",
+    "A study shows a policy increment without economy scenarios or an attribution test."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T04",
+     "inputs": [
+      "run.conditions",
+      "context.economy.scenarios_shown",
+      "context.effect_attribution.status"
+     ],
+     "rule": "Applies unless the study shows economy scenarios and the effect estimate is attributed."
+    },
+    "claim": {
+     "check_id": "C-T04",
+     "requires": [
+      "\\b(?:reforms?|laws?|polic(?:y|ies)|plans?|ordinances?|bills?|zoning|upzon\\w*)\\b"
+     ],
+     "signals": {
+      "before_after": "\\bsince (?:the )?(?:reform|law|passage|plan|change)\\b|\\bafter (?:the )?(?:reform|law|plan|change)\\b|\\bsince (?:19|20)\\d\\d\\b",
+      "rise": "\\b(?:rose|risen|increased|doubled|tripled|surged|grew|jumped|soared|boomed)\\b"
+     },
+     "clearers": [
+      "\\binterest rates?\\b|\\bthe economy\\b|\\bdemand (?:rose|grew|surged|was strong)\\b|\\bcontrolling for\\b|\\bcompared (?:with|to) (?:other|similar)\\b|\\bother (?:cities|places|states) (?:also|too)\\b|\\brecession\\b|\\bjob growth\\b"
+     ]
+    }
+   },
+   "address": {
+    "study": "Show the result under the economy scenarios, state how much a one-point rate change moves the baseline, and say whether the effect estimate separates the policy from the cycle.",
+    "claim": "Ask what happened to rates, demand and building elsewhere over the same years; show Glassbox's baseline under the economy scenarios."
+   },
+   "glassbox_exposure": "In the trace audit a one-point Treasury change moved Allegheny one-unit building by about 0.36 log points, larger than many reform increments (P1-TRACE-AUDIT section 3.1).",
+   "sources": [
+    {
+     "bib_id": "glaeser_gyourko_2018",
+     "role": "method"
+    },
+    {
+     "bib_id": "freemark_2023_review",
+     "role": "critique"
+    },
+    {
+     "bib_id": "greenaway_mcgrevy_2026",
+     "role": "retrospective"
+    }
+   ],
+   "internal_evidence": [
+    "docs/P1-TRACE-AUDIT.md section 3.1",
+    "D-281",
+    "Model and Assumptions limit 32"
+   ],
+   "related": [
+    "T03"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T04/study",
+    "claim": "fixtures.json#T04/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T05",
+   "slug": "lags",
+   "name": "Ignoring lags between law and building",
+   "definition": "Assuming homes follow a law at once, or treating an early count as a mature rate. Effective dates, local rules, financing and design time delay building, often by years.",
+   "how_it_shows_up": [
+    "A claim gives a yearly count starting the year a bill passes.",
+    "A first-year count is turned into a long-run rate."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T05",
+     "inputs": [
+      "context.timing.effective_date",
+      "context.timing.ramp_years",
+      "run.forecast_years"
+     ],
+     "rule": "Applies when there is no ramp, when the policy takes effect after the first forecast year without a lag, or when a rate comes from a first-year reading."
+    },
+    "claim": {
+     "check_id": "C-T05",
+     "requires": [
+      "@count"
+     ],
+     "signals": {
+      "soon": "\\bimmediately\\b|\\bright away\\b|\\bnext year\\b|\\b(?:in|within) (?:the )?(?:first|a|one|1|two|2) years?\\b|\\bovernight\\b",
+      "yearly": "\\b(?:every|each|per) year\\b|\\bannually\\b|(?<!within )(?<!in )\\ba year\\b"
+     },
+     "clearers": [
+      "\\bramp\\w*\\b|\\bphase[sd]? in\\b|\\btakes? (?:several )?years\\b|\\blags?\\b|\\bover (?:time|five|ten|5|10) years\\b|\\bmature\\b"
+     ]
+    }
+   },
+   "address": {
+    "study": "State the effective date, the ramp used and the evidence for it, and show the year-by-year path, not only the total.",
+    "claim": "Ask when the law takes effect and how the claim times the homes; show Glassbox's year-by-year ramp."
+   },
+   "glassbox_exposure": "Production uses a three-year linear ramp for missing middle; some city priors convert a year-3 reading to a mature rate through the model's own ramp (P2-CONTRACTS mismatch 14).",
+   "sources": [
+    {
+     "bib_id": "chapple_2020_adu",
+     "role": "retrospective"
+    },
+    {
+     "bib_id": "garcia_alameldin_2023_sb9",
+     "role": "shortfall"
+    },
+    {
+     "bib_id": "freemark_2023_review",
+     "role": "critique"
+    }
+   ],
+   "internal_evidence": [
+    "D-099",
+    "D-100",
+    "docs/P2-CONTRACTS.md mismatch 14"
+   ],
+   "related": [
+    "T10"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T05/study",
+    "claim": "fixtures.json#T05/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T06",
+   "slug": "extrapolation",
+   "name": "Extrapolating beyond the evidence",
+   "definition": "Using a result outside the range it was measured in: a larger scale, a newly legal product, a different market, or a whole state from a few cities.",
+   "how_it_shows_up": [
+    "A newly legal building type is given a per-lot rate borrowed from a place where it was already common.",
+    "A claim scales one city's result to every city in a state."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T06",
+     "inputs": [
+      "context.extrapolation"
+     ],
+     "rule": "Applies when a newly legal product has no local entry evidence, or a scenario's scale exceeds the largest observed case."
+    },
+    "claim": {
+     "check_id": "C-T06",
+     "requires": [],
+     "signals": {
+      "scale_up": "\\bstatewide\\b|\\bnationwide\\b|\\bacross the (?:state|country|nation)\\b|\\bevery (?:city|town|county|state)\\b|\\ball (?:cities|towns|counties)\\b",
+      "borrowed": "\\b(?:as in|like|same as|just as|based on|following|copying|if we (?:match|replicate))\\b.{0,40}@places"
+     },
+     "clearers": [
+      "\\b(?:markets?|places|conditions|contexts?) differ\\b|\\bmay not transfer\\b|\\badjust\\w* for\\b|\\blocal evidence\\b|\\bwithin the range\\b"
+     ]
+    }
+   },
+   "address": {
+    "study": "Name the evidence range behind each parameter and say where the scenario goes past it; show the result with the borrowed value at its range ends.",
+    "claim": "Ask how the place the claim borrows from compares with the one it is applied to; show where Glassbox's evidence stops."
+   },
+   "glassbox_exposure": "Maryland missing middle ran about fourteen times its comparator under a borrowed per-lot rate (P2-CONTRACTS section 2); newly legal products need an entry hazard (mismatch 5).",
+   "sources": [
+    {
+     "bib_id": "pritchett_sandefur_2015",
+     "role": "method"
+    },
+    {
+     "bib_id": "manski_2011",
+     "role": "critique"
+    },
+    {
+     "bib_id": "allcott_2015",
+     "role": "method"
+    }
+   ],
+   "internal_evidence": [
+    "docs/P2-CONTRACTS.md section 2 and mismatch 5",
+    "D-065",
+    "D-287",
+    "Model and Assumptions limit 66"
+   ],
+   "related": [
+    "T13"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T06/study",
+    "claim": "fixtures.json#T06/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T07",
+   "slug": "single_number",
+   "name": "Single numbers without uncertainty",
+   "definition": "Reporting an estimate as one figure, or with a range too narrow for the evidence, so readers take it as exact.",
+   "how_it_shows_up": [
+    "A headline gives one home count with no range.",
+    "A range is shown but scored tests show it far too narrow or off-centre."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T07",
+     "inputs": [
+      "context.figures",
+      "context.validation_scores"
+     ],
+     "rule": "Applies when a likely-built, increment, baseline or package figure is shown without both P10 and P90, or when a validation score's over or under penalty exceeds its width term."
+    },
+    "claim": {
+     "check_id": "C-T07",
+     "requires": [],
+     "signals": {
+      "count": "@count",
+      "definite": "@build"
+     },
+     "clearers": [
+      "@range"
+     ]
+    }
+   },
+   "address": {
+    "study": "Give every estimate with its range, say what drives the width, and report the blind-test record of how often ranges held.",
+    "claim": "Ask what range the claim's own assumptions support; show Glassbox's P10 to P90 for the same policy and place."
+   },
+   "glassbox_exposure": "Both blind tests ran high and the Raleigh range was too narrow for its miss (D-281, protocol v2 beside); limit 66 says the true effect likely lies between two estimates.",
+   "sources": [
+    {
+     "bib_id": "manski_2011",
+     "role": "critique"
+    },
+    {
+     "bib_id": "manski_2019",
+     "role": "critique"
+    }
+   ],
+   "internal_evidence": [
+    "D-281",
+    "D-287",
+    "Model and Assumptions limit 66"
+   ],
+   "related": [],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T07/study",
+    "claim": "fixtures.json#T07/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T08",
+   "slug": "private_restrictions",
+   "name": "Ignoring private restrictions",
+   "definition": "Treating a lot as open to a new use when homeowners association rules, deed restrictions or covenants still forbid it, unless the law overrides them.",
+   "how_it_shows_up": [
+    "A claim assumes every single-family lot can add homes.",
+    "A study's eligible-lot count has no step for private restrictions and the bill does not preempt them."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T08",
+     "inputs": [
+      "context.private_restrictions.step_applied",
+      "context.private_restrictions.bill_overrides"
+     ],
+     "rule": "Applies unless a private-restriction step is applied or the bill overrides private restrictions."
+    },
+    "claim": {
+     "check_id": "C-T08",
+     "requires": [
+      "\\b(?:lots?|parcels?|yards?|single[- ]family)\\b"
+     ],
+     "signals": {
+      "universal": "\\b(?:every|all|any)\\s+(?:single[- ]family\\s+)?(?:lots?|parcels?|homeowners?|neighbou?rhoods?|yards?)\\b",
+      "build_claim": "@build|\\bcan (?:add|build)\\b"
+     },
+     "clearers": [
+      "\\bHOAs?\\b|\\bhomeowners'? associations?\\b|\\bdeed restrictions?\\b|\\bcovenants?\\b|\\bprivate restrictions?\\b"
+     ]
+    }
+   },
+   "address": {
+    "study": "Say whether the bill overrides private restrictions; if not, show how many lots they may exclude and the source of that estimate.",
+    "claim": "Ask whether the claim's lots include those under HOA rules or covenants and whether the policy overrides them."
+   },
+   "glassbox_exposure": "Glassbox has no private-restriction step yet; it is designed as step 2 of the eligible-lot stack (GLASSBOX-ACCURACY-SPEC Part A).",
+   "sources": [
+    {
+     "bib_id": "ellickson_1982_hoa",
+     "role": "method"
+    },
+    {
+     "bib_id": "cheung_2026_hoa",
+     "role": "method"
+    }
+   ],
+   "internal_evidence": [
+    "docs/GLASSBOX-ACCURACY-SPEC.md Part A step 2"
+   ],
+   "related": [
+    "T21"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T08/study",
+    "claim": "fixtures.json#T08/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T09",
+   "slug": "financing_code_cliffs",
+   "name": "Ignoring financing and code cliffs",
+   "definition": "Treating building sizes as a smooth scale when lending, building code and accessibility rules change at set unit counts, such as three units (commercial code in some states, FHA self-sufficiency) and four (federal accessibility design).",
+   "how_it_shows_up": [
+    "A claim says fourplexes will pencil like duplexes.",
+    "A model prices three- and four-unit buildings with no change in financing or code."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T09",
+     "inputs": [
+      "context.products"
+     ],
+     "rule": "Applies when a modeled product of three or more units lacks its financing path or its code threshold."
+    },
+    "claim": {
+     "check_id": "C-T09",
+     "requires": [
+      "\\b(?:fourplex\\w*|four-plex\\w*|triplex\\w*|sixplex\\w*|(?:three|four|3|4)[- ]units?|small apartments?|missing middle)\\b"
+     ],
+     "signals": {
+      "feasible": "\\bpencils?\\b|\\bfeasible\\b|\\bprofitable\\b|\\bwill be built\\b|\\b(?:developers|builders|owners) will\\b|\\bmake(?:s)? sense\\b",
+      "build_claim": "@build"
+     },
+     "clearers": [
+      "\\bfinancing (?:rules|terms|limits)\\b|\\bloan limits?\\b|\\bself[- ]sufficiency\\b|\\bbuilding codes?\\b|\\bfire codes?\\b|\\baccessibility (?:rules|requirements)\\b|\\bsprinkler requirements?\\b|\\bsingle[- ]stair\\w*\\b|\\belevator requirements?\\b|\\bFHA\\b"
+     ]
+    }
+   },
+   "address": {
+    "study": "List the financing and code rules that change at each building size in the study area, cite the dated rules register, and say which the model prices.",
+    "claim": "Ask which loan products and code rules the claim assumes for its buildings; show the thresholds from the rules register."
+   },
+   "glassbox_exposure": "No two- to four-unit option cleared the hurdle in any of 35 PA counties that built them, partly because the owner-occupant financing path is missing (P1-TRACE-AUDIT item 10, fix 10).",
+   "sources": [
+    {
+     "bib_id": "cfr_24_100_205",
+     "role": "public_record"
+    },
+    {
+     "bib_id": "hud_4000_1_self_sufficiency",
+     "role": "public_record"
+    },
+    {
+     "bib_id": "pa_act45_residential_scope",
+     "role": "public_record"
+    },
+    {
+     "bib_id": "garcia_2023_pencil",
+     "role": "method"
+    }
+   ],
+   "internal_evidence": [
+    "docs/P1-TRACE-AUDIT.md item 10 and fix 10",
+    "docs/MODEL-V2-SPEC.md P3"
+   ],
+   "related": [
+    "T17"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T09/study",
+    "claim": "fixtures.json#T09/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T10",
+   "slug": "announced_vs_implemented",
+   "name": "Announced versus implemented policy",
+   "definition": "Treating a policy as in force, in full, from its announcement or passage, when it may take effect later, need local ordinances, be narrowed in implementation, or be partly in force already.",
+   "how_it_shows_up": [
+    "A claim counts homes from a bill that has passed but whose rules start in two years.",
+    "A study's baseline omits enacted laws still rolling out, so a later bill gets credit for them."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T10",
+     "inputs": [
+      "context.policy"
+     ],
+     "rule": "Applies when enacted laws not yet in force are left out of the current-law baseline, or when a policy needing local adoption is assumed implemented in full."
+    },
+    "claim": {
+     "check_id": "C-T10",
+     "requires": [
+      "\\b(?:passed|signed|announced|adopted|approved|enacted|new law|unveiled)\\b"
+     ],
+     "signals": {
+      "in_effect": "\\b(?:now|already|today|immediately)\\b|\\bis (?:creating|adding|building)\\b|\\bhas (?:created|added)\\b",
+      "count": "@count"
+     },
+     "clearers": [
+      "\\beffective (?:date|on|in)\\b|\\btakes? effect\\b|\\bin force\\b|\\bimplement\\w*\\b|\\blocal ordinances?\\b|\\brulemaking\\b|\\bphase[sd]? in\\b"
+     ]
+    }
+   },
+   "address": {
+    "study": "State what was in force at the forecast date, when each provision takes effect, and what local steps it needs; keep enacted-but-not-yet-effective laws in the baseline.",
+    "claim": "Ask when the policy takes effect and whether local governments must act first; show Glassbox's current-law baseline."
+   },
+   "glassbox_exposure": "Production's current-law forecasts do not separately model enacted laws still rolling out (D-268, limit 51); Portland's parking increment ignored an exemption already in force (D-099).",
+   "sources": [
+    {
+     "bib_id": "garcia_alameldin_2023_sb9",
+     "role": "shortfall"
+    },
+    {
+     "bib_id": "monkkonen_2020_built_out",
+     "role": "critique"
+    }
+   ],
+   "internal_evidence": [
+    "D-099",
+    "D-268",
+    "Model and Assumptions limit 51"
+   ],
+   "related": [
+    "T05",
+    "T21"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T10/study",
+    "claim": "fixtures.json#T10/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T11",
+   "slug": "double_counting",
+   "name": "Double counting across policies",
+   "definition": "Adding the effects of policies estimated one at a time, so lots, projects or financing are counted more than once; or counting one cost or filter twice within an estimate.",
+   "how_it_shows_up": [
+    "A package total is the sum of standalone estimates.",
+    "Financing is charged as interest and again inside the hurdle."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T11",
+     "inputs": [
+      "context.package_totals"
+     ],
+     "rule": "Applies when any package total has no combined-run id (it was summed from standalone runs)."
+    },
+    "claim": {
+     "check_id": "C-T11",
+     "requires": [],
+     "signals": {
+      "count": "@count",
+      "summed": "\\bcombined\\b|\\btogether\\b|\\bin total\\b|\\baltogether\\b|\\badd(?:s)? up\\b|\\bon top of\\b|\\ba total of\\b|\\bplus\\b"
+     },
+     "clearers": [
+      "\\boverlap\\w*\\b|\\bdouble[- ]count\\w*\\b|\\bcombined run\\b|\\bsame lots\\b|\\binteract\\w*\\b"
+     ],
+     "requires_distinct": {
+      "@policies": 2
+     }
+    }
+   },
+   "address": {
+    "study": "Report package results from a combined run, or say plainly that they are summed and likely overstate; list the shared lots and inputs.",
+    "claim": "Ask whether the policies compete for the same lots or builders; show Glassbox's package note."
+   },
+   "glassbox_exposure": "Today's package results are summed from standalone runs (limit 50); the shared site inventory is future work (P2.1). The trace audit found financing counted twice and uptake filtered twice (P1 items 2 and 9).",
+   "sources": [
+    {
+     "bib_id": "metcalf_2021_sb9",
+     "role": "retrospective"
+    }
+   ],
+   "internal_evidence": [
+    "Model and Assumptions limit 50",
+    "docs/P1-TRACE-AUDIT.md items 2 and 9",
+    "docs/P2-CONTRACTS.md mismatch 3"
+   ],
+   "related": [
+    "T02"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T11/study",
+    "claim": "fixtures.json#T11/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T12",
+   "slug": "measure_mismatch",
+   "name": "Measure and classification mismatch",
+   "definition": "Comparing or transferring figures that count different things: buildings against homes, applications against permits or completions, one period against another, or a local category against a Census structure type.",
+   "how_it_shows_up": [
+    "Townhouses or three homes on one lot are counted as missing middle but appear as single-family in Census data.",
+    "Applications are reported as if they were completed homes."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T12",
+     "inputs": [
+      "context.targets"
+     ],
+     "rule": "Applies when any target used for calibration or validation mismatches the estimate on unit, stage, period, scope, classification or effect."
+    },
+    "claim": {
+     "check_id": "C-T12",
+     "requires": [
+      "@count"
+     ],
+     "signals": {
+      "stage_word": "\\b(?:applications?|permits?|projects?|buildings?|starts?|lot splits?)\\b",
+      "homes_word": "\\b(?:homes|units|housing units|dwellings)\\b.{0,40}\\b(?:built|added|created|completed|new)\\b|\\b(?:new|added|built) (?:homes|units)\\b"
+     },
+     "clearers": [
+      "\\bper (?:building|project|application)\\b|\\bhomes per\\b|\\bconverted\\b|\\bCensus\\b|\\bstructure type\\b|\\bcompletions?\\b.{0,30}\\bpermits?\\b"
+     ]
+    }
+   },
+   "address": {
+    "study": "Reconcile each target on unit, stage, period, scope, classification and effect, and report any mismatch with its likely direction.",
+    "claim": "Ask whether the claim's count is of applications, permits, starts or completions, and of buildings or homes; show the matching Glassbox measure."
+   },
+   "glassbox_exposure": "Every city case in the P2.3 reconciliation mismatches on scope, classification or effect; Census counts townhouses as single-family (P2-CONTRACTS section 2).",
+   "sources": [
+    {
+     "bib_id": "census_bps_definitions",
+     "role": "public_record"
+    },
+    {
+     "bib_id": "census_bps_methodology",
+     "role": "public_record"
+    }
+   ],
+   "internal_evidence": [
+    "docs/P2-CONTRACTS.md section 2 and mismatch 1",
+    "D-113"
+   ],
+   "related": [
+    "T19"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T12/study",
+    "claim": "fixtures.json#T12/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T13",
+   "slug": "borrowed_rate",
+   "name": "Borrowed rate from a reference place",
+   "definition": "Applying a rate measured in one place, on one base or at one project size, to another without adjusting: for example, homes per thousand lots from Portland applied where lots, demand or allowed project size differ.",
+   "how_it_shows_up": [
+    "A reference place's own absorption is left inside a rate that local absorption then multiplies again.",
+    "Homes per project are held fixed under a smaller unit cap, adding projects instead of reducing homes."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T13",
+     "inputs": [
+      "context.borrowed_rates"
+     ],
+     "rule": "Applies when any borrowed rate is not divided by the reference place's absorption, or its project size or exposure base does not match the place it is applied to."
+    },
+    "claim": {
+     "check_id": "C-T13",
+     "requires": [],
+     "signals": {
+      "place": "@places|\\banother (?:city|state)\\b",
+      "rate": "\\bper (?:1,000|thousand|hundred) (?:lots|parcels|homes)\\b|\\brate\\b|\\bpercent of (?:lots|homeowners|parcels|owners)\\b|\\bshare of (?:lots|parcels|owners)\\b"
+     },
+     "clearers": [
+      "\\badjust\\w*\\b|\\blocal data\\b|\\bown record\\b|\\bcalibrated (?:to|on) local\\b|\\brescaled\\b"
+     ]
+    }
+   },
+   "address": {
+    "study": "Name each borrowed rate, its reference place and base, and the adjustments made; show the result with the rate on the local base.",
+    "claim": "Ask where the claim's rate was measured and on what base; show how Glassbox's borrowed rates were adjusted and where they were not."
+   },
+   "glassbox_exposure": "The Portland anchor carries production missing middle (P1-TRACE-AUDIT section 4); reference absorption is not divided out (mismatch 4); Raleigh's two-home cap added about 0.52 log points (D-281, limit 64); the ADU transfer factor rests on Oregon and New Hampshire inputs never committed (D-285, limit 65).",
+   "sources": [
+    {
+     "bib_id": "pritchett_sandefur_2015",
+     "role": "method"
+    },
+    {
+     "bib_id": "allcott_2015",
+     "role": "method"
+    }
+   ],
+   "internal_evidence": [
+    "docs/P1-TRACE-AUDIT.md section 4",
+    "docs/P2-CONTRACTS.md mismatch 4",
+    "D-281",
+    "Model and Assumptions limit 64",
+    "D-285",
+    "Model and Assumptions limit 65"
+   ],
+   "related": [
+    "T06"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T13/study",
+    "claim": "fixtures.json#T13/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T14",
+   "slug": "look_ahead",
+   "name": "Look-ahead data in back-tests",
+   "definition": "Testing a forecast with inputs published after the date the forecast is supposed to have been made, so the test looks better than a real forecast could have been.",
+   "how_it_shows_up": [
+    "A retrocast for 2018 uses a cost study first published in 2024.",
+    "A back-test runs on today's revised data rather than what was published at the time."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T14",
+     "inputs": [
+      "context.inputs_vintage"
+     ],
+     "rule": "Applies when any test origin is not shown to use only inputs published before it."
+    },
+    "claim": {
+     "check_id": "C-T14",
+     "requires": [],
+     "signals": {
+      "backtest": "\\bback[- ]?tests?\\b|\\bretrocasts?\\b|\\bhindcasts?\\b|\\bwould have (?:forecast|foreseen|called)\\b|\\btested on (?:past|history|earlier)\\b",
+      "current_data": "\\b(?:today's|current|latest|revised) (?:data|figures|numbers)\\b"
+     },
+     "clearers": [
+      "\\breal[- ]time\\b|\\bas published\\b|\\bvintage\\b|\\bavailable at the time\\b"
+     ],
+     "question": "Was every input used in the claimed test published before the date it is tested from?"
+    }
+   },
+   "address": {
+    "study": "For each back-test origin, state that every input was published before it, or label the result a revised-history diagnostic.",
+    "claim": "Ask whether the claimed track record used only data available at each forecast date."
+   },
+   "glassbox_exposure": "Earlier origins of the shelved choice layer used later-published constants (P1-TRACE-AUDIT item 5); both fresh cases carry the revised-history diagnostic label (D-270).",
+   "sources": [
+    {
+     "bib_id": "croushore_stark_2000_wp",
+     "role": "method"
+    }
+   ],
+   "internal_evidence": [
+    "docs/P1-TRACE-AUDIT.md item 5",
+    "docs/MODEL-V2-SPEC.md P4",
+    "D-270"
+   ],
+   "related": [
+    "T15"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T14/study",
+    "claim": "fixtures.json#T14/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T15",
+   "slug": "circular_validation",
+   "name": "Circular validation",
+   "definition": "Checking an estimate against an outcome that shares a source with the estimate's own inputs, so agreement is partly built in.",
+   "how_it_shows_up": [
+    "A retrocast's outcome comes from the same reports the parameter was fitted on.",
+    "Allocation is validated against a truth built from the same crosswalk."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T15",
+     "inputs": [
+      "context.outcome_sources"
+     ],
+     "rule": "Applies when any validation outcome's source is among that estimate's input sources."
+    },
+    "claim": {
+     "check_id": "C-T15",
+     "requires": [],
+     "signals": {
+      "validated": "\\bvalidated\\b|\\baccurate\\b|\\bmatched\\b|\\bchecked against\\b|\\bconfirmed by\\b|\\btested against\\b",
+      "same_source": "\\bsame (?:data|source|survey|reports?|dataset)\\b|\\bdata it was (?:built|fitted|trained|calibrated) on\\b|\\bin[- ]sample\\b"
+     },
+     "clearers": [
+      "\\bheld[- ]out\\b|\\bindependent\\b|\\bout[- ]of[- ]sample\\b|\\bblind\\b"
+     ],
+     "question": "Does the outcome the claim was checked against come from the same data its estimate was built from?"
+    }
+   },
+   "address": {
+    "study": "For each validation, name the outcome source and the input sources and say whether they overlap; flag any that do.",
+    "claim": "Ask whether the evidence for the claim is independent of the data behind it."
+   },
+   "glassbox_exposure": "The New Hampshire 2017 ADU retrocast's outcome comes from the same town reports as the transfer factor (D-285, provenance flag).",
+   "sources": [
+    {
+     "bib_id": "kapoor_narayanan_2023",
+     "role": "method"
+    }
+   ],
+   "internal_evidence": [
+    "D-285",
+    "Model and Assumptions limit 65",
+    "docs/MODEL-V2-SPEC.md P2.7"
+   ],
+   "related": [
+    "T14",
+    "T16"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T15/study",
+    "claim": "fixtures.json#T15/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T16",
+   "slug": "tuning_as_test",
+   "name": "Tuning cases presented as tests",
+   "definition": "Presenting a match on cases that were used to set or adjust the model as if it were an independent test of its accuracy.",
+   "how_it_shows_up": [
+    "A study cites a good retrocast that was a tuning case as validation.",
+    "A claim's track record is on the examples its authors calibrated to."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T16",
+     "inputs": [
+      "context.validation_cases"
+     ],
+     "rule": "Applies when any case whose role is tuning is presented as a test."
+    },
+    "claim": {
+     "check_id": "C-T16",
+     "requires": [],
+     "signals": {
+      "track_record": "\\baccurate\\w*\\b|\\bmatched\\b|\\bgot (?:it )?right\\b|\\btrack record\\b|\\bvalidated\\b|\\bcorrectly (?:forecast|estimated)\\b",
+      "known_case": "@places|\\bpast reforms?\\b"
+     },
+     "clearers": [
+      "\\bblind\\b|\\bpre[- ]?registered\\b|\\bheld[- ]out\\b|\\bout[- ]of[- ]sample\\b|\\bnot used (?:in|for) (?:tuning|fitting|calibration)\\b"
+     ],
+     "question": "Were the cases cited as evidence used to set or adjust the estimate?"
+    }
+   },
+   "address": {
+    "study": "Label every validation case as tuning, held-out or blind, and lead with the blind results.",
+    "claim": "Ask whether the claimed track record comes from cases used to build the estimate."
+   },
+   "glassbox_exposure": "Portland and Austin retrocasts are labelled tuning (D-099, D-100); the only blind tests, Raleigh and Grand Rapids, both failed (D-281).",
+   "sources": [
+    {
+     "bib_id": "nosek_2018_prereg",
+     "role": "method"
+    },
+    {
+     "bib_id": "simmons_2011_false_positive",
+     "role": "method"
+    }
+   ],
+   "internal_evidence": [
+    "D-099",
+    "D-100",
+    "D-273",
+    "D-281"
+   ],
+   "related": [
+    "T15"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T16/study",
+    "claim": "fixtures.json#T16/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T17",
+   "slug": "pro_forma_basis",
+   "name": "Pro forma on a mismatched basis",
+   "definition": "Judging feasibility by comparing a return and a hurdle measured on different bases (levered against unlevered, total cost against capital employed), or by pricing a new product with revenue from the existing stock.",
+   "how_it_shows_up": [
+    "A for-sale return charged with construction interest is compared with a hurdle that charges the Treasury again.",
+    "New fourplex rents are set at the county median rent of all existing units."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T17",
+     "inputs": [
+      "context.pro_forma"
+     ],
+     "rule": "Applies when the return basis differs from the hurdle basis, or revenue is not for the new product."
+    },
+    "claim": {
+     "check_id": "C-T17",
+     "requires": [],
+     "signals": {
+      "return_word": "\\breturns?\\b|\\byields?\\b|\\bIRR\\b|\\bprofits?\\b|\\bmargins?\\b|\\bcap rates?\\b",
+      "comparison": "\\bhurdle\\b|\\brequired return\\b|\\bbeats?\\b|\\bclears?\\b|\\bpencils?\\b|\\bthreshold\\b|\\bexceeds?\\b|\\bbelow\\b"
+     },
+     "clearers": [
+      "\\bsame basis\\b|\\bunlevered\\b|\\blevered\\b|\\bequity (?:return|IRR|hurdle|basis)\\b|\\byield on cost\\b|\\btime[- ]weighted\\b|\\bnew[- ](?:unit|construction) rents?\\b"
+     ]
+    }
+   },
+   "address": {
+    "study": "State the return and hurdle definitions and show they match; state the revenue source and its dollar year.",
+    "claim": "Ask how the claim measures return and the required return, and what rents or prices it assumes for the new homes."
+   },
+   "glassbox_exposure": "The trace audit found the for-sale return understated and financing counted twice (Allegheny 3.0% a year as modeled against 9.0% as an unlevered return), and rents taken from the existing stock (P1-TRACE-AUDIT items 2 and 8; limit 46).",
+   "sources": [
+    {
+     "bib_id": "garcia_2023_pencil",
+     "role": "method"
+    }
+   ],
+   "internal_evidence": [
+    "docs/P1-TRACE-AUDIT.md items 2 and 8",
+    "Model and Assumptions limit 46"
+   ],
+   "related": [
+    "T09"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T17/study",
+    "claim": "fixtures.json#T17/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T18",
+   "slug": "allocation_by_proxy",
+   "name": "Allocation by proxy",
+   "definition": "Splitting a county or state estimate among cities or districts by a stand-in such as population or detached homes, rather than by where that kind of building actually happens.",
+   "how_it_shows_up": [
+    "A city gets its county's increment in proportion to its detached homes.",
+    "A district estimate is a population share of the county."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T18",
+     "inputs": [
+      "context.allocation"
+     ],
+     "rule": "Applies when a sub-county or district result is allocated by any method other than construction location."
+    },
+    "claim": {
+     "check_id": "C-T18",
+     "requires": [
+      "@count"
+     ],
+     "signals": {
+      "sub_area": "\\b(?:districts?|wards?|neighbou?rhoods?|cities|towns|boroughs|townships)\\b",
+      "share_by": "\\bshare of\\b|\\bproportion\\w*\\b|\\bby population\\b|\\bper capita\\b|\\bsplit\\b|\\bpro rata\\b"
+     },
+     "clearers": [
+      "\\bwhere (?:homes|building|construction) (?:has been|was|were|happen\\w*)\\b|\\bconstruction location\\b|\\bpermit locations?\\b"
+     ]
+    }
+   },
+   "address": {
+    "study": "Say how the result was allocated to the area and how well that method matched observed construction locations.",
+    "claim": "Ask how the claim splits a larger total among places; show the allocation method and its measured error."
+   },
+   "glassbox_exposure": "A city gets its county's increment by its share of detached homes (P2-CONTRACTS mismatch 7; Minneapolis 0.277 of Hennepin).",
+   "sources": [],
+   "internal_evidence": [
+    "docs/P2-CONTRACTS.md mismatch 7",
+    "docs/P1-TRACE-AUDIT.md section 5",
+    "docs/MODEL-V2-SPEC.md P2.7"
+   ],
+   "related": [],
+   "internal_only": true,
+   "fixtures": {
+    "study": "fixtures.json#T18/study",
+    "claim": "fixtures.json#T18/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T19",
+   "slug": "gross_as_net",
+   "name": "Gross counted as net",
+   "definition": "Reporting new construction as the change in the housing stock while ignoring demolitions, replacements, mergers and homes made inside existing buildings, which permit counts leave out.",
+   "how_it_shows_up": [
+    "A teardown and rebuild is counted as a new home.",
+    "Conversions are added to, or subtracted from, a new-construction permit target."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T19",
+     "inputs": [
+      "context.ledgers"
+     ],
+     "rule": "Applies unless conversions and demolitions are kept in their own ledgers."
+    },
+    "claim": {
+     "check_id": "C-T19",
+     "requires": [
+      "@count"
+     ],
+     "signals": {
+      "new_homes": "\\b(?:new|added|additional) (?:homes|units)\\b|\\bhomes (?:added|built)\\b",
+      "stock": "\\bhousing (?:stock|supply)\\b|\\bshortage\\b|\\bmore homes overall\\b|\\btotal (?:homes|housing)\\b"
+     },
+     "clearers": [
+      "\\bdemoli\\w*\\b|\\breplace\\w*\\b|\\bteardowns?\\b|\\bconversions?\\b|\\bnet of\\b|\\blost\\b"
+     ]
+    }
+   },
+   "address": {
+    "study": "Separate new construction, conversions and demolitions, and say which the figure counts.",
+    "claim": "Ask whether the claim's count is net of homes demolished or replaced."
+   },
+   "glassbox_exposure": "The three-ledger repair (P2.4) is not started; net homes subtract a replaced home in the shelved layer only (P1-TRACE-AUDIT section 3.1).",
+   "sources": [
+    {
+     "bib_id": "census_bps_definitions",
+     "role": "public_record"
+    }
+   ],
+   "internal_evidence": [
+    "docs/MODEL-V2-SPEC.md P2.4",
+    "docs/P2-CONTRACTS.md mismatch 6"
+   ],
+   "related": [
+    "T02",
+    "T12"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T19/study",
+    "claim": "fixtures.json#T19/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T20",
+   "slug": "homes_as_affordability",
+   "name": "Homes taken as affordability",
+   "definition": "Presenting a count of homes as a rent or price result. Supply can lower rents, but by how much depends on the product, place and time and must be estimated, not read off a count.",
+   "how_it_shows_up": [
+    "A study says added homes will lower rents without saying the figure comes from published elasticities.",
+    "A claim equates more homes with a stated rent cut."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T20",
+     "inputs": [
+      "text",
+      "run.rent_price_effects"
+     ],
+     "rule": "Applies when a sentence states a direction for rents or prices and either the run has no rent and price block or the sentence does not say the figure is implied by published elasticities."
+    },
+    "claim": {
+     "check_id": "C-T20",
+     "requires": [
+      "\\b(?:rents?|prices?|afford\\w*|housing costs?)\\b"
+     ],
+     "signals": {
+      "supply": "@count|\\bmore (?:homes|housing|supply)\\b|\\bnew (?:homes|housing|supply)\\b",
+      "price_direction": "\\b(?:rents?|prices?|afford\\w*|housing costs?)\\b.{0,60}\\b(?:lower\\w*|reduce\\w*|fall\\w*|fell|drop\\w*|cut|cuts|cheaper|ease\\w*|more affordable)\\b|\\b(?:lower|reduce\\w*|cut|cheaper)\\b.{0,40}\\b(?:rents?|prices?|housing costs?)\\b"
+     },
+     "clearers": [
+      "\\belasticit\\w*\\b|\\bestimated effect\\b|\\bnot measured\\b|\\bimplied by\\b"
+     ]
+    }
+   },
+   "address": {
+    "study": "If rents or prices are discussed, say they are implied by published elasticities, not measured, and give the range.",
+    "claim": "Ask how the claim moves from homes to rents; show Glassbox's elasticity-based range and its label."
+   },
+   "glassbox_exposure": "Glassbox measures homes permitted; its rent and price figures apply published elasticities and are labelled not a measured effect (run field rent_price_effects).",
+   "sources": [
+    {
+     "bib_id": "asquith_mast_reed_2023",
+     "role": "retrospective"
+    },
+    {
+     "bib_id": "been_ellen_oregan_2019",
+     "role": "critique"
+    }
+   ],
+   "internal_evidence": [
+    "run field rent_price_effects.not_a_measured_effect",
+    "docs/LITERATURE-BENCHMARKS.md S3"
+   ],
+   "related": [],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T20/study",
+    "claim": "fixtures.json#T20/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  },
+  {
+   "id": "T21",
+   "slug": "legal_reach",
+   "name": "Overstated legal reach",
+   "definition": "Counting lots, zones, places or population tiers the law does not reach, or ignoring exemptions such as historic districts, so the eligible base is too large.",
+   "how_it_shows_up": [
+    "Every detached lot is counted as eligible when the ordinance covers only some zones.",
+    "A bill limited to larger municipalities is applied statewide."
+   ],
+   "applies_to": [
+    "economic_study",
+    "place_study",
+    "claim"
+   ],
+   "detection": {
+    "study": {
+     "check_id": "S-T21",
+     "inputs": [
+      "context.eligible_lot_stack"
+     ],
+     "rule": "Applies when eligibility counts all detached lots, or the law's reach limits are not each applied as a step."
+    },
+    "claim": {
+     "check_id": "C-T21",
+     "requires": [
+      "\\blots?\\b|\\bparcels?\\b|\\bzon\\w*\\b|\\bneighbou?rhoods?\\b|\\bmunicipalit\\w*\\b|\\bcities\\b|\\btowns\\b"
+     ],
+     "signals": {
+      "universal": "\\b(?:every|all|any)\\s+(?:single[- ]family\\s+)?(?:lots?|parcels?|neighbou?rhoods?|zones?)\\b",
+      "scale": "\\bstatewide\\b|\\bacross the state\\b|\\b(?:every|all) (?:cities|towns|municipalit\\w*|communities|count(?:y|ies))\\b"
+     },
+     "clearers": [
+      "\\bexcept\\b|\\bexempt\\w*\\b|\\bexclud\\w*\\b|\\bonly (?:in|for|applies)\\b|\\bpopulation (?:over|above|of)\\b|\\btiers?\\b|\\bhistoric\\b|\\bcovered zones?\\b"
+     ]
+    }
+   },
+   "address": {
+    "study": "Show the eligible-lot stack step by step from the law package, with each reach limit and exemption and the lots it removes.",
+    "claim": "Ask which places, zones and lots the policy actually covers; show the law's reach as Glassbox reads it."
+   },
+   "glassbox_exposure": "The fresh cases counted every detached lot as eligible; a blind ordinance reading gives about 60% for Raleigh and 15% for Grand Rapids, worth about 0.51 and 1.90 log points (D-281, limit 63).",
+   "sources": [
+    {
+     "bib_id": "cheung_monkkonen_yiu_2023",
+     "role": "retrospective"
+    },
+    {
+     "bib_id": "garcia_alameldin_2023_sb9",
+     "role": "shortfall"
+    },
+    {
+     "bib_id": "monkkonen_2020_built_out",
+     "role": "critique"
+    }
+   ],
+   "internal_evidence": [
+    "D-255",
+    "D-281",
+    "Model and Assumptions limit 63",
+    "D-286"
+   ],
+   "related": [
+    "T08",
+    "T10"
+   ],
+   "internal_only": false,
+   "fixtures": {
+    "study": "fixtures.json#T21/study",
+    "claim": "fixtures.json#T21/claim"
+   },
+   "review": {
+    "compiled_by": "Knowledge-Base Agent C (Claude Code), 2026-10-25",
+    "independent_review": "see REVIEW.md",
+    "paul_spot_check": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+  "source_id": "parta_census_1990_ua",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"parta_census_1990_ua","file":"ua99_d90_shp.zip","url":"https://www2.census.gov/geo/tiger/PREVGENZ/ua/ua99_d90_shp.zip","downloaded_at":"2026-11-05T19:14:27.605980+00:00","download_date":"2026-11-05","date_basis":"recorded at acquisition","archived_at":"2026-11-05T19:14:27.606003+00:00","sha256":"4cd28de2781083ca8213d46207a03dc60a8eab036c76a2bf91bceb552762a6ac","bytes":648469,"archive_path":"parta_census_1990_ua/2026-11-05/ua99_d90_shp.zip","release_label":"#d07599e837","publisher_last_modified":"Thu, 20 Jun 2013 12:56:26 GMT","terms_basis":"#950f88c198"}
+  ]
+}

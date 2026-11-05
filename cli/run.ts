@@ -30,6 +30,9 @@ import { assertAduTuningRows } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics, districtCountyShares, districtPyramids } from "./demographics-county.ts";
 import { basisPlaces, districtIncrements, placeSplitShares, type E181County } from "./district-increments.ts";
+import { loadavg } from "node:os";
+import { InputHash, liveCached, liveCodeKey, type CacheStatus } from "./live-cache.ts";
+import { HISTORY_NOTE, YearlyCheck, districtYearDraws, plusYears, stateYears, type Allocate, type R as YR } from "./yearly-outputs.ts";
 import type { Grid } from "./district-split-e181.ts";
 import { impliedResponse as feeResponse } from "./fee-response.ts";
 import { noticeFor, suppressTerminal } from "./no-inspection.ts";
@@ -189,6 +192,8 @@ import {
   hasDocumentedFees,
   type FeeClass,
   type FeePool,
+  aduTypesOnOneLedger,
+  checkAduLedgerOnRealInputs,
 } from "../model/index.ts";
 import { leverRentPrice, leversInRun as leversInRunOf, type LeverEvidence } from "./rent-price-levers.ts";
 
@@ -240,6 +245,11 @@ const { values } = parseArgs({ options: {
   // Which components a city's with-reform 2–4 total includes (default both): a reform without a parking change
   // (Grand Rapids) leaves parking out.
   "place-components": { type: "string", default: "missing_middle,parking" },
+  // D-288 (Phase B): with --place-structure 2-4 and both components, also report the package on the shared-lot rules
+  // (P2.1 J5: middle projects in a package with the parking repeal price market parking) as a labelled diagnostic block;
+  // the with-reform total and every other figure are unchanged, so registered retrocast records reproduce as before.
+  // No default, so a run without it records nothing new (panel flags and the sensitivity cache key stay as before).
+  "shared-lots-diagnostic": { type: "boolean" },
   // D-275 (A3): a fresh case whose as-of California ADU table is truncated_current (D-255) runs without the ADU
   // component (cli/fresh-no-adu.ts); stamped in the run's provenance and part of the run ID.
   "fresh-without-adu": { type: "boolean", default: false },
@@ -536,6 +546,7 @@ if (values["office-conversion"] !== undefined && (values.place || values["as-of"
 if (values["lot-size"] !== undefined && !/^\d{5}$/.test(values["lot-size"])) throw new Error(`--lot-size ${values["lot-size"]}: the 5-digit FIPS of the reference county`);
 if (values["place-structure"] === "1" && values["place-components"] !== "lot_size") throw new Error("--place-structure 1: only --place-components lot_size (with --lot-size)");
 if (values["place-components"] === "lot_size" && (values["place-structure"] !== "1" || !values["lot-size"])) throw new Error("--place-components lot_size: with --place-structure 1 and --lot-size");
+if (values["shared-lots-diagnostic"] && (values["place-structure"] !== "2-4" || !["missing_middle", "parking"].every((x) => values["place-components"]!.split(",").includes(x)))) throw new Error("--shared-lots-diagnostic: with --place-structure 2-4 and both missing_middle and parking (D-288)");
 if (values.overlay !== "overlay.yaml" && (!values.refit || !/^[\w.-]+\.yaml$/.test(values.overlay!) || values.overlay!.includes(".."))) throw new Error(`--overlay ${values.overlay}: a plain .yaml file name inside --refit`);
 const REFIT = values.refit;
 let SETTINGS: Settings = { status: "production" }; // D-252: set once the assumptions and pins are read
@@ -1499,8 +1510,8 @@ async function main(): Promise<void> {
   const aduCredit = (p: Draws, D: number, env?: ScenEnv) => env ? { riskPremium: get(p, "risk_premium_small_builder"), constructionSpread: get(p, "construction_rate_spread") } : calibrationCreditFor(D);
   // env (E-135): the downturn stress for ADU, missing middle and TOD; parking and fees never take it (baseline homes).
   const scenarios = (p0: Draws, D: number, baseCY: Float64Array[][], env?: ScenEnv) => { const p = p0; let q0: Draws | undefined; const qOf = () => (q0 ??= env ? env.credit(p0) : p0); return {
-    adu: (extra: { countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array }; reportCovered?: boolean } = {}) => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws: D, params: q, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(q), localLaw: localAduLaw(q), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(q), calibrationCredit: aduCredit(p0, D, env), priorRate: usePrior ? { urban: get(q, priorIds.urban), "not urban": get(q, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(q), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}), ...extra })); }),
-    middle: () => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws: D, params: q, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), feesPerHome: countyFees(q), rateShift: env?.rateShift ?? shift0 / 100, costFactor: env?.costFactor ?? costFactorMid, premiumShift: env?.premiumShift ?? premiumShift, ...(MARKET_PARKING ? { marketParking: true } : {}) })); }),
+    adu: (extra: { countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array }; reportCovered?: boolean } = {}) => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws: D, params: q, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(q), localLaw: localAduLaw(q), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(q), calibrationCredit: aduCredit(p0, D, env), priorRate: usePrior ? { urban: get(q, priorIds.urban), "not urban": get(q, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(q), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}), ...(ADU_ALL ? { captureLedgerInputs: true } : {}), ...extra })); }),
+    middle: (o: { marketParking?: boolean } = {}) => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws: D, params: q, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), feesPerHome: countyFees(q), rateShift: env?.rateShift ?? shift0 / 100, costFactor: env?.costFactor ?? costFactorMid, premiumShift: env?.premiumShift ?? premiumShift, ...(MARKET_PARKING || o.marketParking ? { marketParking: true } : {}) })); }),
     parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feesPerHome: countyFees(p) })),
     tod: (homes = todHomes, market = true) => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: q, anchor: market ? todAnchor : undefined, treasury10y, rateShift: env?.rateShift ?? shift0 / 100, costFactor: env?.costFactor ?? costFactorMid, premiumShift: env?.premiumShift ?? premiumShift })); }),
     fees: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feeBeforePerUnit: feeBefore, cutShare: cut })),
@@ -1892,13 +1903,29 @@ async function main(): Promise<void> {
       priorRate: usePrior ? { urban: get(typesParams, priorIds.urban), "not urban": get(typesParams, priorIds["not urban"]) } : undefined,
       variant: { name: TYPE_NAMES[k], sqft: get(params, `adu_types_sqft_${k}`), costRatio: get(params, `adu_types_cost_ratio_${k}`), rentRatio: get(params, `adu_types_rent_ratio_${k}`),
         lotShare: k === "attached" ? new Float64Array(draws).fill(1) : get(params, `adu_types_eligible_${k}`), permitShare: normalizedAduShares(params)[`adu_types_share_${k}`], needsYardRoom: k === "attached" },
+      ...(ADU_ALL ? { captureLedgerInputs: true } : {}),
     })));
   };
   const aduTypes = !typesAllowed ? [] : timed("adu other types", () => runTypes(SC_ENV));
-  // D-175 (--adu-headline all_types): every ADU type, summed draw by draw per county and year.
-  const sumAllTypes = (det: ReturnType<typeof main.adu>, types: typeof aduTypes) =>
-    summarize("adu_all_types", years, contexts, det.countyYearDraws!.map((cy, i) => cy.map((yd, h) => Float64Array.from(yd, (x, d) => x + types.reduce((t, r) => t + r.countyYearDraws![i]![h]![d]!, 0)))), draws,
-      ["All ADU types: the detached ADU benchmark plus the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053), summed draw by draw (D-175)."]);
+  // D-175 (--adu-headline all_types): every ADU type in one package. Phase B (D-288): the types share one lot ledger per
+  // county and draw (model/src/siteInventory.ts aduTypesOnOneLedger: one ADU per lot, each type at its own production
+  // rate, no payoff ranking), so a lot is counted once; until D-288 the types were summed draw by draw.
+  let phaseBChecked = false;
+  const sumAllTypes = (det: ReturnType<typeof main.adu>, types: typeof aduTypes) => {
+    const parts = [{ name: "detached", r: det }, ...types.map((r) => ({ name: r.scenario, r }))];
+    if (parts.some((p) => !p.r.ledgerInputs)) throw new Error("--adu-headline all_types: ledger inputs missing (captureLedgerInputs)");
+    const shared = aduTypesOnOneLedger(parts.map((p) => ({ name: p.name, inputs: p.r.ledgerInputs! })), years.length, draws);
+    // D-288 check on the run's real inputs (off unless GLASSBOX_PHASEB_CHECK names an output file): P2.1 properties per county on the first 200 draws.
+    const checkOut = process.env.GLASSBOX_PHASEB_CHECK;
+    if (checkOut && !phaseBChecked) {
+      phaseBChecked = true;
+      const res = checkAduLedgerOnRealInputs(parts.map((p) => ({ name: p.name, inputs: p.r.ledgerInputs!, standaloneCountyYear: p.r.countyYearDraws! })), years.length, Array.from({ length: Math.min(200, draws) }, (_, d) => d));
+      writeFileSync(checkOut, JSON.stringify({ state: stateFips, draws_checked: Math.min(200, draws), counties: contexts.length, ...res }, null, 1) + "\n");
+    }
+    const res = summarize("adu_all_types", years, contexts, contexts.map((_, i) => years.map((_, h) => Float64Array.from({ length: draws }, (_, d) => parts.reduce((t, p) => t + shared.get(p.name)![i]![h]![d]!, 0)))), draws,
+      ["All ADU types: the detached ADU benchmark and the ADU-types variant's garage conversions, interior conversions or junior ADUs and attached additions (D-076, E-053) on one shared lot ledger per county and draw: one ADU per lot, each type at its own rate, no payoff ranking (D-288; until then summed draw by draw, D-175)."]);
+    return { ...res, parts: Object.fromEntries(parts.map((p) => [p.name, summarize(`adu_all_types_${p.name}`, years, contexts, shared.get(p.name)!, draws)])) };
+  };
   if (ADU_ALL && !aduTypes.length) throw new Error("--adu-headline all_types needs the ADU-types variant, which is not run as of a past date");
   const aduAll = ADU_ALL ? sumAllTypes(adu, aduTypes) : undefined;
   const otherTypesDraws = Float64Array.from({ length: draws }, (_, d) => aduTypes.reduce((t, r) => t + r.stateTotalDraws[d]!, 0));
@@ -1927,6 +1954,10 @@ async function main(): Promise<void> {
   // each condition's baseline draws. ADU, missing-middle and TOD increments take no baseline input (scenarios() passes
   // baseCY to parking and fees only): under typical and expansion they are the same draws; under downturn they carry the
   // E-043 recession stress path (E-135, D-173), so they are rerun unless the run's own (headline) results already do.
+  // D-318: yearly outputs (cli/yearly-outputs.ts), read from the draws below; every unit's years are checked against its
+  // five-year draws and published figure (ycheck). Reporting only: no figure elsewhere in the run changes.
+  const ycheck = new YearlyCheck();
+  const econYearly: Record<string, unknown> = {};
   const economyOut = ECON ? timed("economy conditions", () => {
     const entry = (c: Economy) => {
       const b = c === ECONOMY ? baseline : runBase(input, draws, params, { economy: c });
@@ -1936,6 +1967,15 @@ async function main(): Promise<void> {
       const r = { adu: st ? st.adu() : adu, middle: st ? st.middle() : middle, tod: st ? st.tod() : tod, parking: sc ? sc.parking() : parking, fees: sc ? sc.fees() : fees, feesLocal: sc && documentedFees ? sc.feesLocal() : feesLocal };
       const all = aduAll ? (st ? sumAllTypes(r.adu, runTypes(stressed ? downturnEnv : undefined)) : aduAll) : undefined;
       const list = [r.adu, r.middle, r.parking, r.tod, r.fees, ...(r.feesLocal ? [r.feesLocal] : []), ...(all ? [all] : [])];
+      // D-318: the same figures by year (the current path, each increment, and the bill line from per-draw sums)
+      const bY = stateYears(b.countyYearDraws!, years.length, draws);
+      const bU = ycheck.unit(`economy:${c}:current_law`, `${c} current law`, bY, { five: b.stateTotalDraws, published: roundRange(b.state.total) });
+      econYearly[c] = { current_law: bU, scenarios: Object.fromEntries(list.map((x) => {
+        const xY = x.stateYearDraws ?? stateYears(x.countyYearDraws!, years.length, draws);
+        const add = ycheck.unit(`economy:${c}:added`, `${c} ${x.scenario}`, xY, { five: x.stateTotalDraws, published: roundRange(x.state.total) });
+        const wr = ycheck.unit(`economy:${c}:with_reform`, `${c} ${x.scenario} with reform`, plusYears(bY, xY), { five: addDraws(b.stateTotalDraws, x.stateTotalDraws), published: roundRange(range(addDraws(b.stateTotalDraws, x.stateTotalDraws))) });
+        return [x.scenario, { added_by_year: add.by_year, added_five_year_from_years: add.five_year_from_years, with_reform_by_year: wr.by_year, with_reform_five_year_from_years: wr.five_year_from_years }];
+      })) };
       return {
         condition: c, chosen: c === ECONOMY, label: ECON!.f.conditions[c].label, under: underEconomy(c),
         level_shift_by_county_type: ECON!.f.conditions[c].shift_by_type,
@@ -2150,7 +2190,19 @@ async function main(): Promise<void> {
           with_reform_total: roundQ(wrS),
         };
       }
+      // D-288 (Phase B) diagnostic: the same package on the shared-lot rules. Parking acts on baseline homes and middle
+      // housing on lots, so no lot is counted twice; the rule that changes is J5: middle projects in the package price
+      // market parking. Reported beside the record's figures, never in place of them.
+      let sharedDiag: Record<string, unknown> | undefined;
+      if (values["shared-lots-diagnostic"] && comps.has("missing_middle") && comps.has("parking")) {
+        const mk = MARKET_PARKING ? middle : main.middle({ marketParking: true });
+        const mkGross = Float64Array.from(mk.grossNetOfSubstitutionCountyTotalDraws[ci]!, (x) => x * share);
+        const wr = Float64Array.from({ length: draws }, (_, d) => sb.stateTotalDraws[d]! + mkGross[d]! + parkingPlace[d]!);
+        sharedDiag = { label: "diagnostic (D-288, Phase B): not the registered record, not scored", rule: "P2.1 shared-lot rules, J5: middle housing in a package with the parking repeal prices market parking; lots counted once (parking acts on baseline homes, middle housing on lots)",
+          missing_middle_gross_units_added: roundQ(mkGross), parking_uplift_units: roundQ(parkingPlace), with_reform_five_year_total: roundQ(wr) };
+      }
       structureOut = {
+        ...(sharedDiag ? { shared_lots_diagnostic: sharedDiag } : {}),
         ...(placeScoreYears ? { score_years: placeScoreYears } : {}),
         structure: "units in 2–4 unit buildings (BPS units_2 + units_34)",
         baseline_range_basis: p24 ? "back-test errors of other cities' 2–4 unit series (refit)" : "county-type errors (no city back-test in this run)",
@@ -2476,7 +2528,21 @@ async function main(): Promise<void> {
   // Demographics (D-062): households formed, homes released by older owners, county balance 2027–2031.
   // Not run as of a past date (D-072): the projection inputs (Vintage 2025 estimates, ACS 2020–24) postdate any cutoff,
   // and retrocasts score permits, not households.
-  const demo: Awaited<ReturnType<typeof countyDemographics>> = asOf ? { counties: [], missing: [] } : await countyDemographics(DATA, stateFips, contexts.map((c) => c.geoid), params, seed);
+  // D-317: on the live path the costly report blocks (demographics, long-range context, district increments) are loaded
+  // from cli/live-cache.ts when every input they read hashes the same as a previous live run; any change computes them.
+  const LIVE_CACHE = !!values.live && process.env.GLASSBOX_LIVE_CACHE !== "off" && !asOf && !REFIT && !process.env.GLASSBOX_DISTRICT_DRAWS;
+  const liveStatus: Record<string, CacheStatus> = {};
+  const liveBase = () => new InputHash().add("code", liveCodeKey()).add("state", stateFips).add("seed", seed).add("draws", draws)
+    .add("flags", Object.fromEntries(Object.entries(values).filter(([k]) => k !== "out-dir")))
+    .add("env", Object.fromEntries(Object.entries(process.env).filter(([k]) => k.startsWith("GLASSBOX_")).sort(([a], [b]) => (a < b ? -1 : 1))))
+    .dir("assumptions").dir("bills/definitions").file(ALLOC_FILE).file(E176_FILE).file(E177_FILE).file(E181_FILE).file(E181_STATE_FILE).file("validation/county_successors.json");
+  const demoCached = asOf ? undefined : await liveCached({ on: LIVE_CACHE, block: "demographics", stateFips, key: () => {
+    const h = liveBase().add("geoids", contexts.map((c) => c.geoid)).add("params", params);
+    for (const t of ["population_county_age_sex", "life_tables_state", "projection_inputs_national", "acs5_households_age"]) h.file(`${DATA}/${t}.parquet`);
+    return h.digest();
+  } }, () => countyDemographics(DATA, stateFips, contexts.map((c) => c.geoid), params, seed));
+  if (demoCached) liveStatus.demographics = demoCached.status;
+  const demo: Awaited<ReturnType<typeof countyDemographics>> = demoCached ? demoCached.value : { counties: [], missing: [] };
   mark("demographics: county projections");
   const yIdx = years.map((y) => y - DEMO_BASE_YEAR);
   const releaseStateDraws = new Float64Array(draws);
@@ -2523,8 +2589,13 @@ async function main(): Promise<void> {
   // Not run as of a past date (the demographic inputs postdate any cutoff, D-072).
   // D-205: the long-range block's current-law district balance draws for 2027–2031 (central speed), for the district increments.
   let districtBaselineBalance2031: Record<"upper" | "lower", Map<string, Float64Array>> | undefined;
+  let lrKey: string | undefined; // D-317: the long-range block's live-cache key (the district block's key extends it)
   const longRangeOut = asOf ? { status: "not run as of a past date (reporting block; the demographic projection inputs postdate the cutoff)", label: LONG_RANGE_LABEL }
     : demo.counties.length === 0 ? { status: "not run: no county demographics for this state", label: LONG_RANGE_LABEL } : await (async () => {
+    const lrInputs = [adu, middle, parking, tod, fees, ...(feesLocal ? [feesLocal] : [])].map((r) => ({ scenario: r.scenario, counties: r.counties.map((c) => c.geoid), draws: r.countyYearDraws ?? null }));
+    const r = await liveCached({ on: LIVE_CACHE && !!demoCached?.key, block: "long_range", stateFips, key: () => liveBase().add("demographics", demoCached!.key).file(LR_PARAMS)
+      .add("years", years).add("contexts", contexts.map((c) => [c.geoid, c.name])).add("baseline", baseline.countyYearDraws ?? null).add("scenarios", lrInputs)
+      .add("vacant", valueGaps.map(({ c, r }) => [c.geoid, r.netVacantReturnsPerYear])).digest() }, async () => ({ out: await (async () => {
     const lrFile = parseYaml(readFileSync(LR_PARAMS, "utf8")) as AssumptionFile;
     const lrErrors = validateAssumptions(lrFile, LR_PARAMS);
     if (lrErrors.length) throw new Error(lrErrors.join("\n"));
@@ -2666,6 +2737,11 @@ async function main(): Promise<void> {
         "Release-speed alternatives multiply rates already sampled across their D-062 ranges, so some draws fall outside those ranges: they are behaviour alternatives, not parameter uncertainty.",
       ],
     };
+  })(), dbb: districtBaselineBalance2031 }));
+    liveStatus.long_range = r.status;
+    lrKey = r.key;
+    districtBaselineBalance2031 = r.value.dbb;
+    return r.value.out;
   })();
   mark("long-range context");
 
@@ -2800,7 +2876,7 @@ async function main(): Promise<void> {
     sources: { id: string; version: string; fetched_at: string; output_sha256: string }[];
   };
   // Non-default draw counts change the numbers, so they are part of the command and the run ID.
-  const drawFlags = (NO_ADU.on ? " --fresh-without-adu" : "") + (ECON ? ` --economy ${ECONOMY}` : "") + (SLK ? ` --stress-lockin ${SLK.level}` : "") + (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
+  const drawFlags = (NO_ADU.on ? " --fresh-without-adu" : "") + (values["shared-lots-diagnostic"] ? " --shared-lots-diagnostic" : "") + (ECON ? ` --economy ${ECONOMY}` : "") + (SLK ? ` --stress-lockin ${SLK.level}` : "") + (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
     + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (ADU_ALL ? " --adu-headline all_types" : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "") + (values["baseline-split"] ? ` --baseline-split ${values["baseline-split"]}` : "");
@@ -2841,7 +2917,15 @@ async function main(): Promise<void> {
   // (district_draws_<fips>.json), so two runs on the same draws can be compared draw by draw; no figure changes.
   const DISTRICT_DRAWS = new Set((process.env.GLASSBOX_DISTRICT_DRAWS ?? "").split(",").filter(Boolean));
   const districtDraws: { ch: "lower" | "upper"; id: string; d: string; v: Float32Array }[] = [];
-  const districtIncrementsOut = asOf ? undefined : await (async () => {
+  const districtIncrementsBlock = asOf ? undefined : await (async () => {
+    // D-317: the key extends the long-range key (the core scenario draws, the district baseline balance, the shares'
+    // table) with every other scenario's draws, the baseline draws, the county classes and the block-assignment tables.
+    const extra = ([["adu_all_types", aduAll], ["min_lot_size_scenario", lotSize], ["commercial_by_right_scenario", commercial], ["lot_size_cap_scenario", lotCap],
+      ["approval_clock_scenario", clock], ["single_stair_scenario", stair?.costChannel], ["manufactured_housing_scenario", mfd], ["office_conversion_scenario", officeConv ? true : undefined]] as [string, unknown][])
+      .map(([id, r]) => [id, !r ? null : typeof r !== "object" ? r : { counties: ((r as { counties?: { geoid: string }[] }).counties ?? []).map((c) => c.geoid), draws: (r as { countyYearDraws?: Float64Array[][] }).countyYearDraws ?? null }]);
+    const r = await liveCached({ on: LIVE_CACHE && !!lrKey, block: "district_increments", stateFips, key: () => liveBase().add("long_range", lrKey!).add("extra", extra)
+      .add("baseline", baseline.countyYearDraws ?? null).add("contexts", contexts.map((c) => [c.geoid, c.densityClass ?? null])).add("basis", DISTRICT_BASIS)
+      .file(`${DATA}/districts/sld_block_assignment.parquet`).file(`${DATA}/acs5_place_housing.parquet`).file(`${DATA}/acs5_households_age.parquet`).digest() }, async () => (await (async () => {
     const shares = await districtCountyShares(DATA, stateFips);
     if (!shares.upper.length && !shares.lower.length) return undefined;
     // D-229: one allocation basis for every run of the state: the places any bill run excludes (bills/definitions).
@@ -2890,8 +2974,9 @@ async function main(): Promise<void> {
       e181: { counties: new Map(Object.entries(E181_STATE?.counties ?? {})), grids: (cls: string) => (E181_STATE?.grids[cls] ?? E181_STATE?.grids.all)! } }
       : ALLOC ? { seed, kappa: (g: string) => { const cls = clsOf(g); return (cls && ALLOC.kappa[cls]) ?? ALLOC.kappa.all ?? 0; },
       ...(ALLOC.zero_logit ? { experiment: ALLOC.experiment, zeroLogit: (g: string) => { const cls = clsOf(g); return ((cls && ALLOC.zero_logit![cls]) ?? ALLOC.zero_logit!.all)!; } } : {}) } : undefined;
+    const fiveDraws = new Map<string, Float64Array>(); // D-318: each district's five-year draws, for the yearly check (read only)
     const out = districtIncrements({ shares, outside, exclude: EXCLUDE, scenarios: scen, draws, baselineBalance2031: districtBaselineBalance2031, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}),
-      ...(DISTRICT_DRAWS.size ? { drawsSink: (ch: "lower" | "upper", id: string, d: string, v: Float64Array) => { if (DISTRICT_DRAWS.has(id)) districtDraws.push({ ch, id, d, v: Float32Array.from(v) }); } } : {}) });
+      drawsSink: (ch: "lower" | "upper", id: string, d: string, v: Float64Array) => { fiveDraws.set(`${ch}|${id}|${d}`, v); if (DISTRICT_DRAWS.has(id)) districtDraws.push({ ch, id, d, v: Float32Array.from(v) }); } });
     if (!haveBlocks && basisInRun.length) (out.allocation_basis as Record<string, unknown>).not_applied = "no 2020 block assignment in the data directory: whole-county ACS shares for the reached basis places (D-229)";
     // An accounting identity, not a test of the model: districts must add to the state draw by draw.
     const failed = Object.entries((out.checks as { districts_sum_to_state_per_draw: Record<string, boolean> }).districts_sum_to_state_per_draw).filter(([, ok]) => !ok).map(([k]) => k)
@@ -2914,8 +2999,86 @@ async function main(): Promise<void> {
       if (row.balance_2027_2031) delete row.balance_2027_2031[E181_BASELINE];
     }
     if (E181_ON) (out as { scenarios: string[] }).scenarios = (out as { scenarios: string[] }).scenarios.filter((x) => x !== E181_BASELINE);
-    return { ...out, ...(failed.length ? { failed_outputs: failed.map((k) => ({ output: k, reason: why })) } : {}), ...(Object.keys(notSplit).length ? { not_split: notSplit } : {}) };
+    // D-318: each district's homes by year, with the split's own per-draw weights (cli/yearly-outputs.ts), checked against
+    // the district's five-year draws and published figure; the bill line = district current path + increment, per draw.
+    const yearly = timed("yearly district outputs", () => {
+      const allocate: Allocate = (sh, sc, sink) => {
+        districtIncrements({ shares: sh, outside, exclude: EXCLUDE, scenarios: sc, draws, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}), drawsSink: sink });
+      };
+      type Row = { district: string; homes_added_five_year: Record<string, { reached: boolean | null; homes_added_five_year: YR | null } | undefined>; baseline_homes_permitted_five_year?: YR | null };
+      const rowsOf = (ch: "lower" | "upper") => new Map((out[ch] as Row[]).map((x) => [x.district, x]));
+      const rows = { lower: rowsOf("lower"), upper: rowsOf("upper") };
+      const failedSet = new Set(failed);
+      const dcheck = new YearlyCheck(); // kept with the block, so a live run that loads it from the cache still reports it
+      const res: Record<"lower" | "upper", Record<string, Record<string, unknown>>> = { lower: {}, upper: {} };
+      for (const ch of ["lower", "upper"] as const) for (const x of shares[ch]) res[ch][x.district] = { scenarios: {} };
+      const baseScen = scen.find((x) => x.id === E181_BASELINE);
+      const baseY = baseScen ? districtYearDraws({ shares, outside, inside: split?.inside, scenario: baseScen, draws, allocate }) : undefined;
+      if (baseY) for (const ch of ["lower", "upper"] as const) for (const [dist, y] of baseY[ch]) {
+        const pub = rows[ch].get(dist)?.baseline_homes_permitted_five_year;
+        res[ch][dist]!.current_law = failedSet.has(`${ch}:${E181_BASELINE}`) ? null
+          : dcheck.unit("districts:current_law", `${ch} ${dist} current law`, y, { five: fiveDraws.get(`${ch}|${E181_BASELINE}|${dist}`), published: pub ?? null });
+      }
+      for (const sx of scen) {
+        if (sx.id === E181_BASELINE) continue;
+        const y = districtYearDraws({ shares, outside, inside: split?.inside, scenario: sx, draws, allocate });
+        for (const ch of ["lower", "upper"] as const) for (const [dist, yd] of y[ch]) {
+          const h = rows[ch].get(dist)?.homes_added_five_year[sx.id];
+          const sc = res[ch][dist]!.scenarios as Record<string, unknown>;
+          if (failedSet.has(`${ch}:${sx.id}`) || !h || h.reached === null) { sc[sx.id] = { withheld: why }; continue; }
+          const add = dcheck.unit("districts:added", `${ch} ${dist} ${sx.id}`, yd, { five: fiveDraws.get(`${ch}|${sx.id}|${dist}`), published: h.homes_added_five_year });
+          const b = baseY?.[ch].get(dist);
+          const wr = b && res[ch][dist]!.current_law ? dcheck.unit("districts:with_reform", `${ch} ${dist} ${sx.id} with reform`, plusYears(b, yd)) : undefined;
+          sc[sx.id] = { reached: h.reached, added_by_year: add.by_year, added_five_year_from_years: add.five_year_from_years,
+            ...(wr ? { with_reform_by_year: wr.by_year, with_reform_five_year_from_years: wr.five_year_from_years } : {}) };
+        }
+      }
+      const list = (ch: "lower" | "upper") => Object.entries(res[ch]).map(([district, v]) => ({ district, ...("current_law" in v ? { current_law: v.current_law } : {}), scenarios: v.scenarios }));
+      return { lower: list("lower"), upper: list("upper"),
+        ...(baseY ? {} : { current_law: "not available: the run splits no current-law homes by district (E-181 off)" }), checks: dcheck.result() };
+    });
+    return { di: { ...out, ...(failed.length ? { failed_outputs: failed.map((k) => ({ output: k, reason: why })) } : {}), ...(Object.keys(notSplit).length ? { not_split: notSplit } : {}) }, yearly };
+  })()) ?? null);
+    liveStatus.district_increments = r.status;
+    return r.value ?? undefined;
   })();
+  const districtYearly = districtIncrementsBlock?.yearly;
+  const districtIncrementsOut = districtIncrementsBlock?.di;
+  // D-318 (Paul 2026-11-05): yearly outputs for the state, counties, districts and economies, from the run's own draws.
+  const yearlyOut = timed("yearly outputs", () => {
+    const yList = [adu, middle, parking, tod, fees, ...(feesLocal ? [feesLocal] : []), ...(aduAll ? [aduAll] : [])].filter((x) => x.countyYearDraws);
+    const bY = stateYears(baseline.countyYearDraws!, years.length, draws);
+    const cur = ycheck.unit("state:current_law", "state current law", bY, { five: baseline.stateTotalDraws, published: roundRange(baseline.state.total) });
+    const pair = (fam: string, label: string, base: Float64Array[], inc: Float64Array[], five: { inc?: ArrayLike<number>; withReform?: ArrayLike<number> }, published: YR) => {
+      const add = ycheck.unit(`${fam}:added`, label, inc, { five: five.inc, published });
+      const wr = ycheck.unit(`${fam}:with_reform`, `${label} with reform`, plusYears(base, inc), { five: five.withReform });
+      return { added_by_year: add.by_year, added_five_year_from_years: add.five_year_from_years, with_reform_by_year: wr.by_year, with_reform_five_year_from_years: wr.five_year_from_years };
+    };
+    const state = { current_law: cur, scenarios: Object.fromEntries(yList.map((x) => [x.scenario,
+      pair("state", `state ${x.scenario}`, bY, x.stateYearDraws ?? stateYears(x.countyYearDraws!, years.length, draws), { inc: x.stateTotalDraws, withReform: addDraws(baseline.stateTotalDraws, x.stateTotalDraws) }, roundRange(x.state.total))])) };
+    const counties = baseline.counties.map((c, i) => {
+      const cy = baseline.countyYearDraws![i]!;
+      return { geoid: c.geoid, name: c.name,
+        current_law: ycheck.unit("counties:current_law", `county ${c.geoid} current law`, cy, { five: baseline.countyTotalDraws?.[i], published: roundRange(c.total) }),
+        scenarios: Object.fromEntries(yList.map((x) => {
+          const j = x.counties.findIndex((k) => k.geoid === c.geoid);
+          return [x.scenario, j < 0 ? null : pair("counties", `county ${c.geoid} ${x.scenario}`, cy, x.countyYearDraws![j]!, { inc: x.countyTotalDraws?.[j] }, roundRange(x.counties[j]!.total))];
+        })) };
+    });
+    const { checks: districtChecks, ...districts } = districtYearly ?? { checks: undefined };
+    const checks = { state_counties_economies: ycheck.result(), ...(districtChecks ? { districts: districtChecks } : {}) };
+    return {
+      decision: "D-318", years,
+      method: "Per year of the five-year window, from the run's simulation draws (no model change): P10, P50 and P90 of each year's draws for the current path (current law), the homes each scenario adds, and the scenario's line (with_reform). The line's range comes from the draws: per draw, the scenario path is the current path plus the increment, whose draws are the per-draw difference between the scenario path and the current path (paired draws); its percentiles are taken over the draws, never by stacking medians. Counties: the baseline's and each scenario's county draws. Districts: the district split's own per-draw weights (cli/district-increments.ts, unchanged) applied to each year of each county's draws (cli/yearly-outputs.ts). Medians by year do not add to the five-year median; the draws do (checks).",
+      history: HISTORY_NOTE,
+      scope: "State and counties: the scenarios in `scenarios` and adu_all_types_scenario when run. Districts: every scenario district_increments splits. Economies: statewide, for each condition of economy_conditions.",
+      state, counties,
+      districts: districtYearly ? districts : "not available: the run has no district split",
+      economies: ECON ? { conditions: econYearly, counties_and_districts: "not available: the runs carry county and district figures for the chosen economy only, so there is no five-year total under the other conditions to check years against" }
+        : "not run: economy conditions need --economy",
+      checks: { pass: checks.state_counties_economies.pass && (!districtChecks || districtChecks.pass), ...checks },
+    };
+  });
   const out = {
     run_id: id,
     reproduce: {
@@ -2957,8 +3120,10 @@ async function main(): Promise<void> {
       all_types_five_year_total: { ...roundRange(range(allTypesDraws)), note: "detached benchmark + other types, summed draw by draw" },
     } } : { adu_types_variant: { status: "not run as of a past date: the type shares are post-2017 evidence (set them in the case overlay to run it)" } }),
     ...(aduAll ? { adu_all_types_scenario: { ...scenarioJson(aduAll), label: "All ADU types (detached + garage conversions + interior conversions + attached additions)", decision: "D-175",
-      parts: { detached: roundRange(adu.state.total), ...Object.fromEntries(aduTypes.map((r) => [r.scenario, roundRange(r.state.total)])) },
-      method: "The ADU benchmark (detached, at least 600 sq ft) plus the ADU-types variant (D-076, E-053), summed draw by draw per county and year. The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so the sum counts each type once. Sensitivity panel and decisive assumption: the detached benchmark's.",
+      parts: Object.fromEntries(Object.entries(aduAll.parts).map(([k, r]) => [k, roundRange(r.state.total)])),
+      parts_on_shared_lots: Object.fromEntries(Object.entries(aduAll.parts).map(([k, r]) => [k, { five_year_total: totalQ(r.state.total, r.stateTotalDraws) }])), // D-292: with the draws' quantiles, like every published line
+      parts_standalone: { detached: roundRange(adu.state.total), ...Object.fromEntries(aduTypes.map((r) => [r.scenario, roundRange(r.state.total)])), note: "each type run alone (its own lots), for comparison; the package does not add these" },
+      method: "The ADU benchmark (detached, at least 600 sq ft) and the ADU-types variant (D-076, E-053) on one shared lot ledger per county and draw (D-288, Phase B; model/src/siteInventory.ts): every lot is counted once and takes at most one ADU; each type keeps its own production rate and competes for the untouched lots it can use (detached and attached additions on lots with room, conversions on the share of eligible lots where each is possible, independent of room and of each other), with no payoff ranking. The detached benchmark is fitted on the detached share of California's ADU permits (E-054), so each type is counted once. Until D-288 the types were summed draw by draw (D-175). Sensitivity panel and decisive assumption: the detached benchmark's.",
       limits: "Counts single-family detached lots only: rowhouse, twin and other attached single-family lots, which ADU bills such as HB 2186 also cover, are not eligible ADU lots in the model (understates, most in Philadelphia and Pittsburgh). House floor areas are not in the model, so a limit tied to the house's size (HB 2186: half the house) is not applied (overstates on small houses). The ADU-types variant reuses the benchmark's hazard multipliers and, outside California, its transfer factor (unexamined)." } } : {}),
     ...(exclusionOut ? { excluded_places: exclusionOut } : {}),
     ...(localTowns && TRACKER ? { local_implementation: {
@@ -3032,7 +3197,7 @@ async function main(): Promise<void> {
       coverage_rule: SINGLE_STAIR_VARIANTS[stair.variant].coverage, target: "homes in small apartment buildings (10-29 homes) that pencil once the second stair is dropped",
       channels_five_year: { cost: roundRange(stair.costChannel.state.total), small_lots: roundRange(stair.smallLotChannel.state.total) },
       possible_additional_effect: { label: "possible additional effect, evidence limited", channel: "site feasibility: small lots that become usable for a 4-6 story building with one stair",
-        five_year: roundRange(stair.smallLotChannel.state.total), cost_plus_site_feasibility_five_year: roundRange(stair.state.total), evidence_grade: "limited",
+        five_year: totalQ(stair.smallLotChannel.state.total, stair.smallLotChannel.stateTotalDraws), cost_plus_site_feasibility_five_year: roundRange(stair.state.total), evidence_grade: "limited",
         basis: "judgment (ss_small_lot_gain, ss_midrise_share); not added to the headline (D-126)",
         overlap: "may overlap the missing-middle and lot-size levers on the same lots; do not add it to their results",
         by_county: contexts.map((c, i) => ({ geoid: c.geoid, five_year: roundRange(stair.smallLotChannel.counties[i]!.total) })) },
@@ -3302,6 +3467,7 @@ async function main(): Promise<void> {
       counties: hazardMath,
     },
     sensitivity,
+    yearly_outputs: yearlyOut,
   };
   // E-135 amendment 1: each lever block that took the downturn stress path says so, with the same label.
   if (SC_ENV) {
@@ -3331,7 +3497,7 @@ async function main(): Promise<void> {
   writeFileSync(`${OUT_DIR}/profile_${stateFips}.json`, JSON.stringify({
     state_fips: stateFips, run_id: id, draws, sensitivity_draws: SENSITIVITY_DRAWS,
     total_ms: Math.round(performance.now() - tStart), peak_rss_mb: Math.round(process.resourceUsage().maxRSS / 1024),
-    phases: prof, scenario_ms: scenarioMs,
+    phases: prof, scenario_ms: scenarioMs, ...(values.live ? { live_cache: { on: LIVE_CACHE, blocks: liveStatus }, load_avg_1m: Math.round(loadavg()[0]! * 100) / 100 } : {}),
   }, null, 2) + "\n");
 
   // D-157 no-inspection rule: for a masked state the JSON above is still written (golden tests need it), but no number

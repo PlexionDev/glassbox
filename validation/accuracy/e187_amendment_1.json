@@ -1,0 +1,114 @@
+{
+ "experiment": "E-187",
+ "amendment": 1,
+ "kind": "dated amendment before scoring: the D-042 residential-use mapping used by the county sanity check, and the counties it admits",
+ "date": "2026-10-26",
+ "decision": "D-306 (follow-up)",
+ "instruction": "Coordinator follow-up to D-306 (routine, within Paul's ruling): fix the residential-use mapping for the counties flagged by D-042 in NC and MN (and WI and NY where the cause is the same) from published code tables or field documentation, as a dated pre-score amendment pushed before the sanity check is run again; admit counties that then pass, keep the rest out with reasons.",
+ "registration": "validation/accuracy/partC_multistate_registration_DRAFT.json",
+ "registration_sha256": "421466115f5dcb53a25962a63f1bd8a831624557f2d1024f84c29e20041cc652",
+ "registration_commit": "94280f0b6be59886374906b9141aaf53c6b83d8a",
+ "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+ "registration_unchanged": true,
+ "nothing_scored": true,
+ "outcomes_read": false,
+ "outcomes_note": "Written from the layers' use-code descriptions and field documentation only (the county's own code descriptions carried in the use field, the GAC dwelling-type field, the ORPTS Assessor's Manual property classes and the MapPLUTO building classes named in the NY layer's description). No permit outcome, no year-built value and no field that encodes recent construction was read; no gated file was opened. The ratios under the new rule were not computed before this amendment was pushed.",
+ "why": "The registered NC and MN rule read only words such as 'single' or '1 unit'. Most flagged counties describe single-unit homes as 'RESIDENTIAL', 'R', 'Dwelling', 'RES', '1A-Residential Homestead' or a dwelling type, and many mix vacant lots into the same class, so the rule counted 0 or nearly 0. ACS counts seasonal homes in its 1-unit housing units, but the registered rule excluded seasonal classes (MN 4c12, NY 260). In NY the five NYC boroughs carry MapPLUTO's land-use category in PROP_CLASS and its building class in BLDG_STYLE (layer description), so the ORPTS clause cannot read them.",
+ "rules": {
+  "NC": {
+   "text_fields": [
+    "parusedesc"
+   ],
+   "include": "(?i)\\bRES|DWELL|\\bSFR\\b|\\bSFD\\b|SINGLE|1[- ]?FAM|ONE[- ]FAM|HOMESITE|TOWN ?HO",
+   "exclude": "(?i)VACANT|\\bVAC\\b|\\bLOT\\b|CONDO|MOBILE|MANUF|\\bMFG\\b|\\bMH\\b|DOUBLE ?WIDE|MULTI|DUPLEX|TRIPLEX|APART|COMMERC|EXEMPT|NOT LIVABLE|SECONDARY|\\bOBY\\b|AGRI|FARM|ASSOC|\\bHOA\\b|PERSONAL",
+   "improved_field": "improvval",
+   "definition": "single_unit_any",
+   "basis": "a county use description naming a residence or dwelling (residential, dwelling, SFR, SFD, single family, townhouse), without vacant, lot, condominium, mobile or manufactured, multi-unit, commercial, exempt, agricultural or association words, and building value above 0 (improved); against ACS 1-unit homes (detached + attached) x 0.98. Numeric-only descriptions without a code table in the layer are not read"
+  },
+  "MN": {
+   "text_fields": [
+    "useclass1",
+    "dwell_type"
+   ],
+   "include": "(?i)RESIDENTIAL|\\bRES\\b|^1A|\\b1A\\b|4BB|SINGLE|1 UNIT|S\\.?FAM|SEASONAL|4C12|TWIN|TOWN ?HO",
+   "exclude": "(?i)VACANT|UNIMPR|LAND ONLY|CONDO|APART|COMMERC|EXEMPT|AGRI|\\bAG\\b|FOREST|FORFEIT|MULTI|DUPLEX|DOUBLE|1-3|2-3|GARAGE|PILT|FEDERAL|MUNICIPAL",
+   "improved_field": "emv_bldg",
+   "definition": "single_unit_any",
+   "basis": "a use class or dwelling type naming a single residential unit, residential homestead (class 1a), non-homestead single unit (4bb) or seasonal residential (4c12; ACS counts seasonal homes), without vacant, land-only, condominium, multi-unit, commercial, exempt, agricultural or public-land words, and building value above 0; against ACS 1-unit homes x 0.98. Numeric-only county codes (for example 100, 151, 201) have no code table in the layer and are not read"
+  },
+  "NY": {
+   "where": "PROP_CLASS IN ('210','215','240','241','250','260')",
+   "where_nyc": "BLDG_STYLE IN ('A0','A1','A2','A3','A6','A7')",
+   "nyc_counties": [
+    "36005",
+    "36047",
+    "36061",
+    "36081",
+    "36085"
+   ],
+   "definition": "single_family_detached",
+   "basis": "ORPTS one-family classes plus 260 (seasonal residences; ACS counts seasonal homes), applied to every NY county; in the five NYC boroughs the MapPLUTO building classes for detached one-family buildings, as the D-042 truth row read them; against ACS 1-unit detached x 0.930"
+  }
+ },
+ "counties_to_admit_if_they_pass": {
+  "NY": [
+   "36005",
+   "36041",
+   "36047",
+   "36061",
+   "36081",
+   "36085"
+  ],
+  "NC": "the 36 flagged usable counties of the registration",
+  "MN": "the 18 flagged usable counties of the registration",
+  "rule": "a county passes at ratio within 0.75 to 1.25 under the rule above; a county kept out before acquisition (NY) is acquired under the registration's rules and field lists only if its count-query sanity passes; counties already acquired are checked on their records; the rule is applied to every county of the state, so a county that passed before and fails now is kept out"
+ },
+ "not_changed": "WI: its 11 flagged counties fail for a different cause (class 1 residential parcels below ACS homes, where homes stand on agricultural or other classes), not a code the clause cannot read; they stay out. The registration's design, thresholds, window, gate, universe rule and field lists are unchanged.",
+ "acquisition_added_counties": {
+  "NY": [
+   {
+    "geoid": "36005",
+    "county": "Bronx County",
+    "tier": "P1",
+    "where": "COUNTY_NAME = 'Bronx'",
+    "parcels_survey": 89229
+   },
+   {
+    "geoid": "36041",
+    "county": "Hamilton County",
+    "tier": "P1",
+    "where": "COUNTY_NAME = 'Hamilton'",
+    "parcels_survey": 12947
+   },
+   {
+    "geoid": "36047",
+    "county": "Kings County",
+    "tier": "P1",
+    "where": "COUNTY_NAME = 'Kings'",
+    "parcels_survey": 275680
+   },
+   {
+    "geoid": "36061",
+    "county": "New York County",
+    "tier": "P1",
+    "where": "COUNTY_NAME = 'NewYork'",
+    "parcels_survey": 42061
+   },
+   {
+    "geoid": "36081",
+    "county": "Queens County",
+    "tier": "P1",
+    "where": "COUNTY_NAME = 'Queens'",
+    "parcels_survey": 324164
+   },
+   {
+    "geoid": "36085",
+    "county": "Richmond County",
+    "tier": "P1",
+    "where": "COUNTY_NAME = 'Richmond'",
+    "parcels_survey": 125536
+   }
+  ]
+ },
+ "acquisition_added_counties_note": "same service, field lists, gate and stops as the registration's NY entry; acquired only if the count-query sanity under the NY rule passes"
+}

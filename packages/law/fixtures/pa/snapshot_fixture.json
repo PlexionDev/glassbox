@@ -330,6 +330,14 @@
    "terms_checked": "2026-10-18",
    "terms_page_sha256": null,
    "robots_result": "Checked 2026-10-18: wyoleg.gov: no group for '*' or an AI agent: allowed."
+  },
+  {
+   "id": "legistar_webapi",
+   "access": "automated",
+   "terms_url": "https://webapi.legistar.com/",
+   "terms_checked": "2026-10-25",
+   "terms_page_sha256": "6fbf10609b47f47a5999b92a79909ce61002b883956d0672d52d30ddba396fa8",
+   "robots_result": "webapi.legistar.com, pittsburgh.legistar.com and phila.legistar.com: HTTP 404 (no rules); AI-agent rule: no block. Allowed."
   }
  ],
  "records": {

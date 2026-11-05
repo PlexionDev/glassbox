@@ -1,0 +1,28 @@
+{
+ "experiment": "E-187",
+ "amendment": 2,
+ "kind": "dated amendment before scoring: where the D-042 residential rule's building-value condition applies",
+ "date": "2026-10-26",
+ "decision": "D-306 (follow-up 2)",
+ "instruction": "Coordinator (routine; the sanity check is not an outcome and E-187 is report-only): apply the building-value condition only where the county's layer publishes building values; elsewhere use the residential-use rule alone. Dated amendment pushed before the re-run.",
+ "registration": "validation/accuracy/partC_multistate_registration_DRAFT.json",
+ "registration_sha256": "421466115f5dcb53a25962a63f1bd8a831624557f2d1024f84c29e20041cc652",
+ "registration_commit": "94280f0b6be59886374906b9141aaf53c6b83d8a",
+ "amends": "validation/accuracy/e187_amendment_1.json",
+ "amends_sha256": "d8da882d2ce1159afecb4095203b11c717c18892117a50d6191bdd5fcbcce8d1",
+ "amends_commit": "c4059fdea9e6e5ec25a49986d093d98e4d243b72",
+ "registration_unchanged": true,
+ "nothing_scored": true,
+ "outcomes_read": false,
+ "outcomes_note": "No permit outcome, year-built value or field that encodes recent construction is read; no gated file is opened. Whether a county publishes building values is decided from the building-value field of its own records only.",
+ "rule": {
+  "states": [
+   "NC",
+   "MN"
+  ],
+  "publishes_building_values": "a county's layer publishes building values when at least 1% of its parcel records carry a building value above 0 (NC improvval, MN emv_bldg)",
+  "where_published": "amendment 1's rule unchanged (use text and building value above 0)",
+  "where_not_published": "amendment 1's use-text rule alone (include and exclude patterns), no building-value condition"
+ },
+ "applies_to": "every county of NC and MN, applied the same way (D-136); NY and the other states unchanged"
+}

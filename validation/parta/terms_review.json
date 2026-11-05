@@ -1,0 +1,304 @@
+{
+ "what": "Part A terms review for the registration's 'to check' sources and the overlay sources (E-185, D-319). Read through pipeline/source_access.py (validation/parta/terms_evidence.json, pipeline/parta/terms_check.py); a source is used only if its terms are clearly open; a refusal is recorded and never worked around.",
+ "date": "2026-11-05",
+ "rows": [
+  {
+   "id": "usgs_landslide_inventory",
+   "source": "U.S. Landslide Inventory (USGS)",
+   "registration_status": "to check",
+   "step": 4,
+   "decision": "stays out: not available",
+   "basis": "USGS-authored data are public domain (usgs.gov copyrights and credits page, read through the guard), but the inventory's distribution host www.sciencebase.gov refuses the project under the AI-agent rule (robots.txt disallows ClaudeBot and Claude-User); a refusal, not worked around",
+   "terms_clear": true,
+   "reachable": false,
+   "reads": [
+    {
+     "url": "https://www.usgs.gov/programs/landslide-hazards/science/us-landslide-inventory",
+     "accessed_utc": "2026-11-05T18:53:48Z",
+     "verdict": "error",
+     "reason": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+     "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+     "accessed_utc": "2026-11-05T18:53:50Z",
+     "verdict": "read",
+     "sha256": "ac77457850c09618bde6b7d5e7f475732b7e4f15c428c93b66a04d7a11f8ccfc"
+    },
+    {
+     "url": "https://www.sciencebase.gov/catalog/items?q=Landslide%20Inventories%20across%20the%20United%20States&format=json&max=5",
+     "accessed_utc": "2026-11-05T18:56:29Z",
+     "verdict": "refused by guard",
+     "reason": "https://www.sciencebase.gov/catalog/items?q=Landslide%20Inventories%20across%20the%20United%20States&format=json&max=5: refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /catalog/items); robots disallow Claude-User for 1 of 1 needed paths (e.g. /catal"
+    }
+   ]
+  },
+  {
+   "id": "osmre_eamlis",
+   "source": "Abandoned Mine Land Inventory, e-AMLIS (OSMRE)",
+   "registration_status": "to check",
+   "step": 4,
+   "decision": "stays out: not available",
+   "basis": "amlis.osmre.gov robots.txt unreachable (URLError) on every attempt through the guard; no terms page read; undermined areas are flagged, not removed, so no lot count depends on it",
+   "terms_clear": null,
+   "reachable": false,
+   "reads": [
+    {
+     "url": "https://amlis.osmre.gov/",
+     "accessed_utc": "2026-11-05T18:53:52Z",
+     "verdict": "error",
+     "reason": "RobotsUnavailable: https://amlis.osmre.gov/robots.txt: robots unavailable (URLError); try again later"
+    },
+    {
+     "url": "https://www.osmre.gov/disclaimer",
+     "accessed_utc": "2026-11-05T18:53:52Z",
+     "verdict": "error",
+     "reason": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+     "url": "https://amlis.osmre.gov/",
+     "accessed_utc": "2026-11-05T18:56:32Z",
+     "verdict": "error",
+     "reason": "RobotsUnavailable: https://amlis.osmre.gov/robots.txt: robots unavailable (URLError); try again later"
+    },
+    {
+     "url": "https://amlis.osmre.gov/",
+     "accessed_utc": "2026-11-05T18:57:41Z",
+     "verdict": "error",
+     "reason": "RobotsUnavailable: https://amlis.osmre.gov/robots.txt: robots unavailable (URLError); try again later"
+    }
+   ]
+  },
+  {
+   "id": "nps_nrhp_spatial",
+   "source": "National Register of Historic Places spatial data (NPS)",
+   "registration_status": "to check",
+   "step": 5,
+   "decision": "stays out: not available",
+   "basis": "NPS material is generally public domain (nps.gov disclaimer, 17 U.S.C. 105), but the dataset's download path on irma.nps.gov is disallowed by robots.txt (Disallow: /DataStore/DownloadFile/) and irmaservices.nps.gov disallows every path; not worked around",
+   "terms_clear": true,
+   "reachable": false,
+   "reads": [
+    {
+     "url": "https://www.nps.gov/subjects/nationalregister/data-downloads.htm",
+     "accessed_utc": "2026-11-05T18:53:54Z",
+     "verdict": "read",
+     "sha256": "bf0daafbb028d6b20018c430d6dbc7bd496fd93a720b695644d93433a2943be3"
+    },
+    {
+     "url": "https://www.nps.gov/aboutus/disclaimer.htm",
+     "accessed_utc": "2026-11-05T18:53:55Z",
+     "verdict": "read",
+     "sha256": "580872bf9e5105f3ccd03902bd778212d7cef3fb9b50fa63abeebae94f444ceb"
+    },
+    {
+     "url": "https://irma.nps.gov/DataStore/Reference/Profile/2210280",
+     "accessed_utc": "2026-11-05T18:56:30Z",
+     "verdict": "read",
+     "sha256": "07106d1248f5122a8dafb2172079c5d6e75054235fd046c2d04295d8d85a793d"
+    },
+    {
+     "url": "https://irmaservices.nps.gov/datastore/v7/rest/Profile/2319397",
+     "accessed_utc": "2026-11-05T18:57:03Z",
+     "verdict": "refused by guard",
+     "reason": "https://irmaservices.nps.gov/datastore/v7/rest/Profile/2319397: disallowed by https://irmaservices.nps.gov/robots.txt for the project User-Agent"
+    },
+    {
+     "url": "https://irma.nps.gov/DataStore/Reference/Profile/2319397",
+     "accessed_utc": "2026-11-05T18:57:03Z",
+     "verdict": "read",
+     "sha256": "582ca02fff4a7c3dbd9f58f00f2e20570880e8182811cc55190d9212d4545182"
+    }
+   ]
+  },
+  {
+   "id": "usgs_padus",
+   "source": "PAD-US 4.x (USGS Gap Analysis Project)",
+   "registration_status": "to check",
+   "step": 8,
+   "decision": "stays out: not available",
+   "basis": "the data download page names ScienceBase items; www.sciencebase.gov refuses the project under the AI-agent rule; not worked around",
+   "terms_clear": null,
+   "reachable": false,
+   "reads": [
+    {
+     "url": "https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-download",
+     "accessed_utc": "2026-11-05T18:53:56Z",
+     "verdict": "read",
+     "sha256": "c6a80f407312d86503d695203c22a7d4b8973759147d5d3437e05a40598789a3"
+    },
+    {
+     "url": "https://www.sciencebase.gov/catalog/item/652d4fc5d34e44db0e2ee45e?format=json",
+     "accessed_utc": "2026-11-05T18:56:29Z",
+     "verdict": "refused by guard",
+     "reason": "https://www.sciencebase.gov/catalog/item/652d4fc5d34e44db0e2ee45e?format=json: refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /catalog/item/652d4fc5d34e44db0e2ee45e); robots disallow Claude-User for 1 of 1 needed paths (e.g. /catalog/item/652d4fc5d"
+    }
+   ]
+  },
+  {
+   "id": "epa_cwns_2022",
+   "source": "Clean Watersheds Needs Survey 2022 (EPA)",
+   "registration_status": "to check",
+   "step": 7,
+   "decision": "stays out: terms not clearly open",
+   "basis": "EPA's website copyright status says documents may be freely distributed and used for non-commercial, scientific and educational purposes and that commercial use may be protected; no dataset-specific licence found, and the 2022 data are offered through a dashboard (cwnsdep.epa.gov), not a file; the county calibration is therefore not applied and step 7 is labelled uncalibrated",
+   "terms_clear": false,
+   "reachable": true,
+   "reads": [
+    {
+     "url": "https://www.epa.gov/cwns",
+     "accessed_utc": "2026-11-05T18:53:58Z",
+     "verdict": "read",
+     "sha256": "900283790163ea469ce376cf8df8ec0b9cbd08cd0a493a181a3497e9b92bfd35"
+    },
+    {
+     "url": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+     "accessed_utc": "2026-11-05T18:53:59Z",
+     "verdict": "read",
+     "sha256": "52bf30d69908d44eeb12d9328621288b4e7da45497f27734f6b1297ef7c4c90e"
+    },
+    {
+     "url": "https://www.epa.gov/cwns/clean-watersheds-needs-survey-cwns-2022-report-and-data",
+     "accessed_utc": "2026-11-05T18:57:39Z",
+     "verdict": "read",
+     "sha256": "88ffce4a8b4959427731755ac5686bb45e5e6a50f74472e7ae0455a748670d1e"
+    }
+   ]
+  },
+  {
+   "id": "epa_cws_service_areas",
+   "source": "Community Water System service area boundaries (EPA)",
+   "registration_status": "to check",
+   "step": 7,
+   "decision": "stays out: not available",
+   "basis": "the files are on GitHub (github.com refuses the project under the AI-agent rule) and ArcGIS Online (services.arcgis.com and epa.maps.arcgis.com: robots refusal, D-217 rule 3); EPA's website copyright status is not clearly open either; not worked around",
+   "terms_clear": false,
+   "reachable": false,
+   "reads": [
+    {
+     "url": "https://www.epa.gov/ground-water-and-drinking-water/community-water-system-service-area-boundaries",
+     "accessed_utc": "2026-11-05T18:54:01Z",
+     "verdict": "read",
+     "sha256": "50fb9f237a2603a9c7b40c250991dca5b46d5ce521dec22be9f6299865f4386b"
+    },
+    {
+     "url": "https://github.com/USEPA/ORD_SAB_Model",
+     "accessed_utc": "2026-11-05T18:57:40Z",
+     "verdict": "refused by guard",
+     "reason": "https://github.com/USEPA/ORD_SAB_Model: refused by the AI-agent rule (H24, D-272): robots disallow Bytespider for 1 of 1 needed paths (e.g. /USEPA/ORD_SAB_Model)"
+    }
+   ]
+  },
+  {
+   "id": "nced",
+   "source": "National Conservation Easement Database",
+   "registration_status": "to check (stays out unless clearly clear)",
+   "step": 8,
+   "decision": "stays out: terms not read",
+   "basis": "www.conservationeasement.us did not answer (robots.txt unreachable, IPv4 and IPv6); its licence was never read, so it stays out",
+   "terms_clear": null,
+   "reachable": false,
+   "reads": [
+    {
+     "url": "https://www.conservationeasement.us/",
+     "accessed_utc": "2026-11-05T18:54:02Z",
+     "verdict": "error",
+     "reason": "RobotsUnavailable: https://www.conservationeasement.us/robots.txt: robots unavailable (URLError); try again later"
+    },
+    {
+     "url": "https://www.conservationeasement.us/",
+     "accessed_utc": "2026-11-05T18:56:32Z",
+     "verdict": "error",
+     "reason": "RobotsUnavailable: https://www.conservationeasement.us/robots.txt: robots unavailable (URLError); try again later"
+    }
+   ]
+  },
+  {
+   "id": "pa_ag_easements_pasda",
+   "source": "PA Conserved Land, farmland preservation easements (WeConservePA via PASDA)",
+   "registration_status": "to check (stays out unless clearly clear)",
+   "step": 8,
+   "decision": "stays out: taken out of use (D-319)",
+   "basis": "first cleared on 2026-11-05 as disclaimer-only, then taken out (D-319): its Use_Constraints carry an indemnity clause, which known-terms item 14 lists as needing a ruling, so the terms are not clearly open; its site-name field very probably holds landowner or family names (values not inspected); and it is not the registered source (PA Department of Agriculture). The fetched zip and its release-archive copy are quarantined in the private folder pending Paul's ruling on deletion",
+   "terms_clear": false,
+   "reachable": true,
+   "reads": [
+    {
+     "url": "https://www.pasda.psu.edu/uci/SearchResults.aspx?Keyword=agricultural+conservation+easement",
+     "accessed_utc": "2026-11-05T18:54:03Z",
+     "verdict": "read",
+     "sha256": "e7ae3b96aed88c343f00e9244b2120ca37179556496a062529283a253741fb46"
+    },
+    {
+     "url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2249",
+     "accessed_utc": "2026-11-05T18:58:20Z",
+     "verdict": "read",
+     "sha256": "0f2b6e237868c488dd8b88e5217c989c85fd4d703ba1abcac186d1ee038e5dfc"
+    },
+    {
+     "url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FarmEasements202610.xml",
+     "accessed_utc": "2026-11-05T19:00:03Z",
+     "verdict": "read",
+     "sha256": "f667a2610103091b827d3846e9c7774255105f6dd91ee741fb349c76f3d2451e"
+    },
+    {
+     "url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1670",
+     "accessed_utc": "2026-11-05T19:11:48Z",
+     "verdict": "read",
+     "sha256": "284eac55f93c467084744d661fd157fad1f79fb5927f311b38f5696f949b68bd"
+    }
+   ]
+  },
+  {
+   "id": "fema_nfhl_sfha",
+   "source": "FEMA National Flood Hazard Layer polygons",
+   "registration_status": "ok",
+   "step": 4,
+   "decision": "not available in this build",
+   "basis": "terms are public domain, but the guard read hazards.fema.gov/robots.txt and found the layer 28 query path disallowed for the project User-Agent (2026-11-05, during pipeline/parta/flood.py and again in the recorded read below); separately, the host reset some TLS connections from the project client (Errno 54, connection reset by peer), including the archived fetch of robots.txt itself in the recorded read, while other attempts read it; not worked around",
+   "terms_clear": true,
+   "reachable": false,
+   "reads": [
+    {
+     "url": "https://hazards.fema.gov/robots.txt",
+     "accessed_utc": "2026-11-05T20:05:16Z",
+     "verdict": "error",
+     "reason": "URLError: <urlopen error [Errno 54] Connection reset by peer>",
+     "target": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query?where=SFHA_TF%3D%27T%27&f=json",
+     "verdict_for_target": "refused: https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query?where=SFHA_TF%3D%27T%27&f=json: disallowed by https://hazards.fema.gov/robots.txt for the project User-Agent"
+    }
+   ]
+  },
+  {
+   "id": "usgs_3dep",
+   "source": "USGS 3DEP elevation (slope)",
+   "registration_status": "ok",
+   "step": 4,
+   "decision": "not available in this build",
+   "basis": "the 3DEP image service host elevation.nationalmap.gov answered robots.txt with HTTP 403 in the first guard check (2026-11-05, not archived) and HTTP 502 in the recorded read below; the guard treats an unreadable robots.txt as a refusal (D-217 rule 3); DEM tiles would need several GB and a raster reader the pipeline does not have; slope is not computed",
+   "terms_clear": true,
+   "reachable": false,
+   "reads": [
+    {
+     "url": "https://elevation.nationalmap.gov/robots.txt",
+     "accessed_utc": "2026-11-05T20:05:18Z",
+     "verdict": "error",
+     "reason": "RobotsUnavailable: https://elevation.nationalmap.gov/robots.txt: robots unavailable (HTTP 502); try again later",
+     "target": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer?f=json",
+     "verdict_for_target": "refused: https://elevation.nationalmap.gov/robots.txt: robots unavailable (HTTP 502); try again later"
+    }
+   ]
+  },
+  {
+   "id": "pa_dep_layers",
+   "source": "PA DEP sewer service areas, Act 537, mine maps",
+   "registration_status": "not usable / pending",
+   "step": "4, 7",
+   "decision": "stays out (not read)",
+   "basis": "registration and spec ground rule 4: DEP layers stay out unless their terms clearly clear; no DEP page was read",
+   "terms_clear": false,
+   "reachable": null,
+   "reads": []
+  }
+ ],
+ "no_ruling_needed": "each 'stays out' follows the rule (used only if clearly open); the farmland easement files' deletion waits for Paul's ruling; no step uses any of these sources"
+}

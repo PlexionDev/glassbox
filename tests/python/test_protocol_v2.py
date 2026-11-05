@@ -4,6 +4,7 @@ validation/protocol_v2.json; and every registration made from now on in this rep
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import math
 import shutil
@@ -26,7 +27,9 @@ def q(p10, p25, p50, p75, p90):
 
 
 def test_protocol_file_declares_the_approved_thresholds():
-    assert PROTO["version"] == "2.0" and PROTO["decision"] == "D-260"
+    assert PROTO["version"] == "2.3" and PROTO["decision"] == "D-260" and PROTO["amended_by"].startswith("D-294")
+    assert "D-303" in PROTO["amended_by"]
+    assert "D-297" in PROTO["amended_by"] and PROTO["eligible_lot_test"]["decision"].startswith("D-297")
     assert PROTO["calibration"]["target_80"] == [0.75, 0.85]
     assert PROTO["response_gate"]["min_gain"] == 0.05
     assert PROTO["dependence"]["block_years"] >= 5
@@ -40,23 +43,77 @@ def test_protocol_file_declares_the_approved_thresholds():
 
 def test_sealing_lists_match_the_repository_rules():
     noi = json.loads((P.ROOT / "validation/no_inspection.json").read_text())
-    # the protocol's sealing list is the no-inspection list as ruled (D-157); lifted for inspection by D-284, it stays a
-    # development bar in the protocol (sealed cases and their states are never development data)
-    assert set(PROTO["sealing"]["masked_state_fips"]) == {s["fips"] for s in (noi["states"] or noi["lifted"]["states_lifted"])}
+    # D-284 lifted the no-inspection rule and version 2.1 (D-294) empties the protocol's masked list to match; the
+    # sealed cases, the Raleigh and Grand Rapids case counties, the seal guard and the locked set stay sealed
+    assert PROTO["sealing"]["masked_state_fips"] == [] and not noi["states"]
     fresh = json.loads((P.ROOT / "validation/retrocasts/fresh_cases.json").read_text())
     ids = {c["id"] for c in fresh["cases"]} | {r["id"] for r in fresh["reserve"]}
     assert ids <= set(PROTO["sealing"]["sealed_cases"])
+    assert {"validation/locked_test_set.json", "validation/sealed_county_years.json"} <= set(PROTO["sealing"]["files"])
+    counties = {c["geoid"]: c["case"] for c in PROTO["sealing"]["sealed_counties"]}
+    assert counties == {"37183": "raleigh_missing_middle_2021", "37063": "raleigh_missing_middle_2021",
+                        "26081": "grand_rapids_housing_now_2018"}
+    guard = {r["prefix"]: r["case_id"] for r in json.loads((P.ROOT / "validation/sealed_county_years.json").read_text())["counties"]}
+    assert all(guard.get(g) == c for g, c in counties.items())  # the same cases the seal guard lists
     for e in PROTO["reform_episode_catalog"]["episodes"]:
-        if set(e["states"]) & set(PROTO["sealing"]["masked_state_fips"]) or e["id"] in PROTO["sealing"]["sealed_cases"]:
+        if e["id"] in PROTO["sealing"]["sealed_cases"]:
             assert e["status"] == "sealed", e["id"]
+    audited = {e["id"]: e["status"] for e in PROTO["reform_episode_catalog"]["episodes"]
+               if e["id"] in ("wa_seattle_adu_2019", "wa_hb1110_2023", "charlotte_udo_2023")}
+    assert audited == {"wa_seattle_adu_2019": "seen", "wa_hb1110_2023": "seen", "charlotte_udo_2023": "seen"}
+    # D-303: the back-test rule applied to the seven remaining candidates labels all seven seen; none is left
+    cat = {e["id"]: e for e in PROTO["reform_episode_catalog"]["episodes"]}
+    for i in SEVEN:
+        assert cat[i]["status"] == "seen" and cat[i]["note"].startswith("audit D-303"), i
+    assert not [e for e in cat.values() if e["status"] in ("candidate", "candidate_qualified")]
+    eho = PROTO["reform_episode_catalog"]["eligible_held_out"]
+    assert (eho["count"], eho["states"], eho["decision"]) == (0, 0, "D-303")
+
+
+SEVEN = ["hi_adu_2015", "buffalo_green_code_2017", "vt_act179_2020", "ut_hb82_2021", "bloomington_plexes_2021",
+         "or_sb1051_2018", "ct_pa21_29_2021"]
+
+
+def test_the_seven_are_covered_by_a_fitted_backtest_window():
+    """D-303: each relabelled episode's area has county rows in the baseline back-test at an origin whose five-year
+    window contains a post-reform year. Reads origins and geography codes only, never a value."""
+    bt = json.loads((P.ROOT / "validation/baseline_backtest.json").read_text())
+    have = {(r["o"], str(r["g"]), str(r["s"])) for r in bt["rows"]}
+    area = {"hi_adu_2015": lambda g, s: s == "15", "buffalo_green_code_2017": lambda g, s: g == "36029",
+            "vt_act179_2020": lambda g, s: s == "50", "ut_hb82_2021": lambda g, s: s == "49",
+            "bloomington_plexes_2021": lambda g, s: g == "18105",
+            "or_sb1051_2018": lambda g, s: s == "41" and g != "41051", "ct_pa21_29_2021": lambda g, s: s == "09"}
+    cat = {e["id"]: e for e in PROTO["reform_episode_catalog"]["episodes"]}
+    for i in SEVEN:
+        ry = cat[i]["reform_year"]
+        hits = [o for o in bt["settings"]["origins"] if set(range(o + 1, o + 6)) & set(range(ry + 1, 2026))
+                and any(oo == o and area[i](g, s) for oo, g, s in have)]
+        assert hits and {2018, 2019} <= set(hits), i
+
+
+def test_registrations_are_checked_against_the_protocol_version_they_cite():
+    """D-294: version 2.0 is archived byte for byte; a registration citing it is checked against it, and a
+    registration citing an unknown version or hash fails."""
+    arch = P.ROOT / "validation/protocol_archive/protocol_v2_2.0_b63de86a.json"
+    old_sha = "b63de86aa3594cfa8d63d571b9ca08dd8bb0fd1f450100908da6bc61399fcc05"
+    import hashlib
+    assert hashlib.sha256(arch.read_bytes()).hexdigest() == old_sha
+    old = json.loads(arch.read_text())
+    assert old["version"] == "2.0" and old["sealing"]["masked_state_fips"] == ["53", "37", "26", "30"]
+    e181 = json.loads((P.ROOT / "validation/registrations/e181_registration.json").read_text())
+    assert e181["protocol_version"] == "2.0" and P.check_registration(e181) == []
+    assert any("archived" in e for e in P.check_registration(e181 | {"protocol_sha256": "0" * 64}))
+    assert any("archived" in e for e in P.check_registration(e181 | {"protocol_version": "1.9"}))
 
 
 def test_pre_v2_registrations_are_exactly_the_files_registered_before_d243():
     listed = set(PROTO["pre_v2_registrations"])
     assert all((P.ROOT / f).exists() for f in listed)
     found = {f.relative_to(P.ROOT).as_posix() for f in (P.ROOT / "validation").rglob("*.json")
-             if ("prereg" in f.name or "registration" in f.name) and not f.name.endswith("_timestamp.json")}  # timestamp records are not registrations (the scan skips them too)
+             if ("prereg" in f.name or "registration" in f.name) and not f.name.endswith("_timestamp.json")  # timestamp records are not registrations (the scan skips them too)
+             and not f.relative_to(P.ROOT).as_posix().startswith("validation/episode_search/")}  # episode-search registrations register a search, not an experiment (D-300)
     assert found - listed == set(P.registration_files())
+    assert "validation/episode_search/search_registration.json" not in P.registration_files()
 
 
 # --------------------------------------------------------------------------- scoring
@@ -200,6 +257,7 @@ def test_calibration_and_combine():
 
 
 STATES40 = [f"{i:02d}" for i in range(1, 57) if f"{i:02d}" not in PROTO["sealing"]["masked_state_fips"]][:40]
+SEALED_COUNTIES = sorted(c["geoid"] for c in PROTO["sealing"]["sealed_counties"])
 
 
 def good_reg() -> dict:
@@ -211,7 +269,7 @@ def good_reg() -> dict:
         "supplied_paths": ["Treasury 10-year annual means after the origin"], "vintage_label": "revised-history diagnostic",
         "gate": "response_layer", "scoreboards": ["A"], "gating": ["A"], "candidate": "P6", "benchmark": "P5",
         "test_set": {"outcome": "BPS units by type", "origins": list(range(2000, 2021)), "horizon_years": 5,
-                     "last_outcome_year": 2025, "rows": 30000, "state_fips": STATES40,
+                     "last_outcome_year": 2025, "rows": 30000, "state_fips": STATES40, "excluded_counties": SEALED_COUNTIES,
                      "groups": {"1": {"rows": 8000, "clusters": 40}, "rural": {"rows": 9000, "clusters": 38}}},
         "holdout": {"unit": "reform_episode", "episodes": eps, "states": [e["states"][0] for e in eps]},
         "margins": {"wis_county": {"value": 0.01, "scale": "relative"}, "wis_state": {"value": 0.03, "scale": "relative"},
@@ -256,16 +314,17 @@ def test_registration_check_rules():
     assert any("cap" in e for e in errs(lambda r: r["margins"]["mix_county"].update(value=0.04)))
     assert any("scale" in e for e in errs(lambda r: r["margins"]["bias"].update(scale="relative")))
     assert any("level" in e for e in errs(lambda r: r["noninferiority"][3].update(level="retrocast")))
-    assert any("test_set" in e and "masked" in e for e in errs(lambda r: r["test_set"].update(state_fips=STATES40 + ["53"])))
-    assert any("sealed case" in e for e in errs(lambda r: r["development"]["episodes"].append("charlotte_udo_2023")))
+    assert any("sealed counties" in e and "37183" in e for e in errs(lambda r: r["test_set"].pop("excluded_counties")))
+    assert any("sealed county" in e for e in errs(lambda r: r["development"].update(counties=["26081"])))
+    assert any("seen" in e for e in errs(lambda r: r["holdout"]["episodes"][0].update(id="wa_seattle_adu_2019", reform_year=2019, status="seen")))
+    assert any("sealed case" in e for e in errs(lambda r: r["development"]["episodes"].append("montana_sb323_duplexes_2023")))
     assert any("not valid" in e or "post_years" in e for e in errs(lambda r: r["holdout"]["episodes"][1].update(post_years=[2014, 2015, 2016])))
 
-    def int_masked(r):
-        r["holdout"]["episodes"][2]["states"] = [53]
-    assert any("P9" in e for e in errs(int_masked))
+    def sealed_held(r):
+        r["holdout"]["episodes"][2].update(id="spokane_boca_2022", states=[53], reform_year=2022, status="sealed")
+    assert any("P9" in e for e in errs(sealed_held))
     assert any("reform year" in e for e in errs(lambda r: r["holdout"]["episodes"][0].update(id="hi_adu_2015", reform_year=2016)))
     assert P.check_registration({"label": ["x"], "margins": "m", "place_specific_exceptions": "abc"})
-    assert any("masked state" in e for e in errs(lambda r: r["development"].update(states=["42", "37"])))
     assert any("sealed case" in e for e in errs(lambda r: r["development"]["episodes"].append("raleigh_missing_middle_2021")))
     assert any("place-specific" in e for e in errs(lambda r: r.update(place_specific_exceptions=[{"category": "local_tweak"}])))
     assert any("building_type" in e for e in errs(lambda r: r.update(noninferiority=r["noninferiority"][:4])))
@@ -300,14 +359,20 @@ def test_adequacy_reads_structure_only():
 
 
 def test_adequacy_of_todays_catalog_for_the_response_comparison():
-    """The repository's reform catalog: at most 7 eligible held-out episodes, below the minimum of 8 (D-260 report)."""
+    """The repository's reform catalog under version 2.3 (D-303): no eligible held-out episode, so the reform-episode
+    minimum is unmet, 0 of 8; holding out the seven former candidates leaves them all out as seen."""
     reg = good_reg()
     eligible = [e for e in PROTO["reform_episode_catalog"]["episodes"] if e["status"] in ("candidate", "candidate_qualified")]
-    reg["holdout"]["episodes"] = [e | {"post_years": list(range(e["reform_year"] + 1, 2026)),
-                                       "qualification": e.get("note", "")} for e in eligible]
+    assert eligible == [] and PROTO["reform_episode_catalog"]["eligible_held_out"]["count"] == 0
+    seven = [e for e in PROTO["reform_episode_catalog"]["episodes"] if e["id"] in SEVEN]
+    reg["holdout"]["episodes"] = [e | {"post_years": list(range(e["reform_year"] + 1, 2026))} for e in seven]
     res = P.adequacy(reg)
     ep = next(c for c in res["components"] if c["component"] == "reform_episodes")
-    assert ep["counts"]["held_out_episodes"] == {"have": 7, "need": 8} and res["pass_possible"] is False
+    assert ep["counts"]["held_out_episodes"] == {"have": 0, "need": 8} and ep["can_meet_minimums"] is False
+    assert res["pass_possible"] is False
+    assert sum("status seen cannot be held out" in n for n in ep["notes"]) == 7
+    assert any("seen" in e for e in P.check_registration(reg))
+
 
 
 # --------------------------------------------------------------------------- the repository scan (automatic check)
@@ -414,7 +479,7 @@ def test_scoreboard_b_result_applies_the_trend_sensitivity_rule():
 def test_empty_rows_and_sealed_scoreboard_b_estimates():
     assert P.noninferiority([], 0.01, horizon=5, adequate=True, seed=1)["result"] == P.INSUFFICIENT
     reg = good_reg()
-    reg["scoreboard_b_estimates"] = [{"episode": "wa_hb1110_2023", "states": [53]}]
+    reg["scoreboard_b_estimates"] = [{"episode": "spokane_boca_2022", "states": [53]}]
     assert any("scoreboard B" in e for e in P.check_registration(reg))
     reg = good_reg() | {"blind_test": "yes"}
     assert any("blind_test" in e for e in P.check_registration(reg))
@@ -433,3 +498,92 @@ def test_scan_checks_a_fresh_pre_registrations_nested_v2_block(tmp_path):
     bad = {**reg, "label": "fresh"}
     (d / "prereg.json").write_text(json.dumps({"label": "fresh", "registration_v2": bad}))
     assert any("fresh_case/prereg.json" in e and "label" in e for e in P.scan(root))
+
+
+def test_version_2_1_is_archived_and_its_registrations_still_verify():
+    """D-297: version 2.2 archives 2.1 byte for byte, as D-294 archived 2.0."""
+    import hashlib
+    arch = P.ROOT / "validation/protocol_archive/protocol_v2_2.1_3c854d15.json"
+    sha = hashlib.sha256(arch.read_bytes()).hexdigest()
+    assert sha.startswith("3c854d15")
+    old = json.loads(arch.read_text())
+    assert old["version"] == "2.1" and "eligible_lot_test" not in old
+    reg = good_reg() | {"protocol_version": "2.1", "protocol_sha256": sha}
+    reg.pop("adequacy", None)
+    assert not [e for e in P.check_registration(reg) if "protocol" in e and ("version" in e or "SHA" in e)]
+
+
+def test_version_2_2_is_archived_and_the_three_registrations_verify_against_their_versions():
+    """D-303: version 2.3 archives 2.2 byte for byte; E-181 (2.0), E-184 (2.1) and E-185 (2.2) verify against them."""
+    import hashlib
+    arch = P.ROOT / "validation/protocol_archive/protocol_v2_2.2_a894f5ed.json"
+    sha = hashlib.sha256(arch.read_bytes()).hexdigest()
+    assert sha == "a894f5ed57aaba549c1ff22eec6854fb1756dffc3720579b210f746a02de102c"
+    old = json.loads(arch.read_text())
+    assert old["version"] == "2.2" and "eligible_held_out" not in old["reform_episode_catalog"]
+    assert {e["id"]: e["status"] for e in old["reform_episode_catalog"]["episodes"]}["hi_adu_2015"] == "candidate"
+    for exp, ver in (("e181", "2.0"), ("e184", "2.1"), ("e185", "2.2")):
+        reg = json.loads((P.ROOT / f"validation/registrations/{exp}_registration.json").read_text())
+        assert reg["protocol_version"] == ver and P.check_registration(reg) == [], exp
+
+
+def test_e185_registration_is_checked_under_2_2_and_unscored():
+    reg = json.loads((P.ROOT / "validation/registrations/e185_registration.json").read_text())
+    assert reg["experiment"] == "E-185" and reg["protocol_version"] == "2.2" and P.check_registration(reg) == []
+    assert "nothing scored" in reg["status"]
+    entry = next(e for e in json.loads((P.ROOT / "validation/experiments.json").read_text())["experiments"] if e["id"] == "E-185")
+    assert entry["registration"] == "validation/registrations/e185_registration.json" and entry["decision"] == "pending" and "after" not in entry
+
+
+def test_eligible_lot_test_is_machine_checked():
+    reg = json.loads((P.ROOT / "validation/registrations/e185_registration.json").read_text())
+
+    def errs(mut):
+        r = json.loads(json.dumps(reg))
+        mut(r)
+        return P.check_eligible_lot_test(r, PROTO)
+    assert errs(lambda r: None) == []
+    assert any("exactly" in e for e in errs(lambda r: r["eligible_lot_test"]["components"].pop()))
+    assert any("gating" in e for e in errs(lambda r: r["eligible_lot_test"]["components"][0].update(gating=False)))
+    assert any("protocol_thresholds" in e for e in errs(lambda r: r["eligible_lot_test"]["components"][0]["protocol_thresholds"].update(point_min=0.8)))
+    assert any("low <= central" in e for e in errs(lambda r: r["judgment_values"]["values"][0].update(low=0.9)))
+    assert any("judgment_values" in e for e in errs(lambda r: r.pop("judgment_values")))
+    old = json.loads((P.ROOT / "validation/protocol_archive/protocol_v2_2.1_3c854d15.json").read_text())
+    assert any("2.2" in e for e in P.check_eligible_lot_test(reg, old))
+
+
+def test_eligible_lot_result_applies_the_thresholds():
+    county = lambda m, lo, mid, hi: {"measured": m, "p10": lo, "p50": mid, "p90": hi}
+    good = {"A1": {"hazards": {"checked": 100, "correct": 92}}, "A2": {"hazards": {"checked": 400, "missed": 8}},
+            "A3": {"hoa": [county(0.2, 0.1, 0.22, 0.3)] * 8 + [county(0.5, 0.1, 0.2, 0.3)] * 2},
+            "A4": [county(1000, 900, 1050, 1100)] * 9 + [county(1000, 1100, 1200, 1300)]}
+    r = P.eligible_lot_result(good, PROTO)
+    assert r["result"] == P.PASS, r
+    assert P.wilson(92, 100)[0] > 0.75 and P.wilson(8, 400)[1] < 0.10
+    assert P.eligible_lot_result(good | {"A1": {"hazards": {"checked": 100, "correct": 80}}}, PROTO)["result"] == P.FAIL
+    assert P.eligible_lot_result(good | {"A1": {"hazards": {"checked": 20, "correct": 20}}}, PROTO)["result"] == P.INSUFFICIENT
+    assert P.eligible_lot_result(good | {"A4": good["A4"][:9]}, PROTO)["result"] == P.INSUFFICIENT
+    assert P.eligible_lot_result(good | {"A2": {"hazards": {"checked": 400, "missed": 30}}}, PROTO)["result"] == P.FAIL
+    assert P.eligible_lot_result({}, PROTO)["result"] == P.INSUFFICIENT
+
+
+def test_e185_amendment_1_is_pre_score_and_touches_judgment_values_only():
+    """D-299 item 4: a dated amendment file with its own SHA-256; the registration is unchanged and no gating part moves."""
+    am_path = P.ROOT / "validation/accuracy/e185_amendment_1.json"
+    reg_path = P.ROOT / "validation/registrations/e185_registration.json"
+    am, reg = json.loads(am_path.read_text()), json.loads(reg_path.read_text())
+    entry = next(e for e in json.loads((P.ROOT / "validation/experiments.json").read_text())["experiments"] if e["id"] == "E-185")
+    block = entry["amendment_before_score"]
+    assert block["file"] == "validation/accuracy/e185_amendment_1.json"
+    assert block["sha256"] == hashlib.sha256(am_path.read_bytes()).hexdigest()
+    assert am["registration_sha256"] == hashlib.sha256(reg_path.read_bytes()).hexdigest()
+    assert am["nothing_scored"] and not am["gating_thresholds_changed"] and entry["decision"] == "pending"
+    amended = {**reg, "judgment_values": am["judgment_values_as_amended"]}
+    assert P.check_registration(amended) == [] and P.check_eligible_lot_test(amended, PROTO) == []
+    old = {v["id"]: v for v in reg["judgment_values"]["values"]}
+    new = {v["id"]: v for v in am["judgment_values_as_amended"]["values"]}
+    assert set(old) == set(new) and all(new[i]["central"] == old[i]["central"] for i in old)
+    moved = {i for i in old if (old[i]["low"], old[i]["high"]) != (new[i]["low"], new[i]["high"])}
+    assert moved == {c["id"] for c in am["changed"]}
+    for k in am["kept_with_label"]:
+        assert new[k["id"]]["basis"].startswith("convention (±40%, D-299), no published range found")

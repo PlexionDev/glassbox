@@ -1,0 +1,1000 @@
+{
+ "status": "REGISTERED as E-186 (D-305) under protocol v2.3, report only, nothing scored. Thresholds H0 to H4 approved as written by Paul (D-305); they are reported as if gating, but the result carries no PASS, because the protocol's adequacy check cannot be met with 1 state (the independence unit is not amended, D-305 item 1). The hybrid parcel-level approach is labelled \"not validated\" whatever the result, and nothing is adopted. Result label: \"tested on outcomes already seen in part; report only\". Plan: docs/ACCURACY-PARTC-PLAN.md. Scored once, as written below; year built at or after 2010 stays withheld until this file records `scoring_commit`.",
+ "protocol": "validation/protocol_v2.json",
+ "protocol_version": "2.3",
+ "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+ "experiment": "E-186",
+ "registered": "2026-10-26",
+ "decision": "D-305 (registration, report only; thresholds approved); D-304 (draft and acquisition); D-290, D-297, D-301, D-302 (coverage audit and rulings)",
+ "ruling": "Paul (2026-10-26), verbatim: \"Franklin is not allowed for Part C, consistent with the other counties sold under signed terms; record it with limit 67. Proceed with the Part C coverage work on the 11 usable counties.\"",
+ "ruling_d305": "Paul (2026-10-26), verbatim: \"1. E-186: run it report-only now and label the hybrid \"not validated\"; do not amend the protocol's independence unit. ... 2. Approve thresholds H0 to H4 as written. 3. Keep Cumberland usable; record the distinction from Franklin.\"",
+ "approved": [
+  "report-only E-186; the protocol's independence unit (states) is not amended (D-305 item 1)",
+  "the hybrid is labelled \"not validated\" everywhere it appears (D-305 item 1)",
+  "thresholds H0 to H4 as written (D-305 item 2); R1 to R3 and S1 stay report only",
+  "Cumberland stays usable, distinct from Franklin (D-305 item 3)"
+ ],
+ "spec": "docs/GLASSBOX-ACCURACY-SPEC.md Part C steps 2 to 5; plan docs/ACCURACY-PARTC-PLAN.md",
+ "title": "Part C hybrid parcel-level approach: in the 11 usable Pennsylvania counties, does the parcel-level approach estimate permits by building size in held-out later years better than the lot-class approach on the same parcels, and do lot-class relationships calibrated on parcel counties transfer to a hidden county?",
+ "label": "historical_forecast",
+ "supplied_paths": [],
+ "vintage_label": "revised-history diagnostic",
+ "vintage_note": "The parcel files are current releases (2023-04 to 2026-10), after every test origin; values and uses describe today's parcels, not the parcels at each origin (plan section 4). Origin-dated county series are used for levels wherever a dated release exists.",
+ "gate": "report_only",
+ "gate_note": "report_only by Paul's ruling (D-305 item 1). Protocol v2.3's adequacy check says a PASS is impossible for the gated design (adequacy_gated_design below: 1 state where the time-series and calibration components need 10), and the protocol's independence unit is not amended, so no protocol v2.4 is made. H0 to H4 are computed and reported as if gating with their approved thresholds and the protocol's combine rule, but the combined outcome is reported as FAIL, INSUFFICIENT EVIDENCE, or 'thresholds met, no PASS (report only)'; it is never a PASS, and nothing is adopted.",
+ "result_label": "tested on outcomes already seen in part; report only",
+ "hybrid_label": "not validated",
+ "scoreboards": [
+  "A"
+ ],
+ "gating": [
+  "A"
+ ],
+ "candidate": "hybrid parcel-level approach: per-parcel physical fit (Part A steps 3 and 6 applied to each parcel record), the teardown test where land and building values exist, the per-parcel pro forma from the frozen builder layer (R2 and R3) where the P1 fields exist, the neutral shared-lot rule (each parcel counted once), one national uptake per feasible parcel-option fitted on outcome years 1995-2009, summed to county permits by building size (1, 2, 3-4, 5+)",
+ "benchmark": "lot-class approach on the same parcels: the same steps and economics evaluated once per lot class (county x use class x lot-size bin x land-value tercile where values exist), each class's share applied to its parcel count, the same uptake form fitted on the same years",
+ "test_set": {
+  "outcome": "Census BPS county units authorized by building type (1, 2, 3-4, 5+), annual",
+  "unit": "county-year by building type",
+  "universe": "the 11 usable counties of the Part C coverage audit (D-301, D-302, D-304): Adams, Bedford, Bradford, Bucks, Butler, Cumberland, Forest, Indiana, Montgomery, Philadelphia, Venango",
+  "fit_years": [
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009
+  ],
+  "origins": [
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "horizon_years": 1,
+  "last_outcome_year": 2025,
+  "rows": 704,
+  "rows_note": "11 counties x 16 test years (2010-2025) x 4 building types; the county-year count (176) was read from the geoid and year columns of data/processed/permits_county_annual.parquet through pipeline.sealed.read_county_permits, no permit column read",
+  "state_fips": [
+   "42"
+  ],
+  "excluded_counties": [],
+  "excluded_counties_note": "no sealed county is in Pennsylvania (pipeline.sealed.is_sealed false for all 11 in 1990-2026); Franklin (D-304), York (D-297) and the D-302 counties are not usable",
+  "groups": {
+   "rural": {
+    "rows": 320,
+    "clusters": 1,
+    "counties": 5
+   },
+   "suburban": {
+    "rows": 320,
+    "clusters": 1,
+    "counties": 5
+   },
+   "urban": {
+    "rows": 64,
+    "clusters": 1,
+    "counties": 1
+   },
+   "1": {
+    "rows": 176,
+    "clusters": 1,
+    "counties": 11
+   },
+   "2": {
+    "rows": 176,
+    "clusters": 1,
+    "counties": 11
+   },
+   "3-4": {
+    "rows": 176,
+    "clusters": 1,
+    "counties": 11
+   },
+   "5+": {
+    "rows": 176,
+    "clusters": 1,
+    "counties": 11
+   }
+  },
+  "groups_note": "county class by homes per square mile of land (75 and 750; ACS 2020-2024 homes, data/processed/acs5_housing.parquet and county_land_area.parquet): rural Bedford, Bradford, Forest, Indiana, Venango; suburban Adams, Bucks, Butler, Cumberland, Montgomery; urban Philadelphia. Clusters are states, as the protocol counts them (one, Pennsylvania); `counties` is shown beside them"
+ },
+ "holdout": {
+  "unit": "origin_block",
+  "episodes": [],
+  "states": [],
+  "rule": "every outcome year 2010-2025 (origins 2009-2024) is held out from fitting: the fit window is outcome years 1995-2009, as in E-184; year built at or after 2010 is withheld by the reader until the scoring commit"
+ },
+ "margins": {
+  "wis_county": {
+   "value": 0.01,
+   "scale": "relative"
+  }
+ },
+ "noninferiority": [
+  {
+   "id": "H1_no_harm_by_size",
+   "metric": "wis",
+   "subset": "building_type",
+   "level": "county",
+   "margin": "wis_county",
+   "what": "parcel-level county counts by building size against the lot-class counts on the same rows"
+  }
+ ],
+ "calibration_gating": false,
+ "seed": 20261026,
+ "development": {
+  "episodes": [],
+  "states": [],
+  "counties": [],
+  "note": "Fitting uses outcome years 1995-2009 only, in the same 11 counties. Pennsylvania county permit counts in the test window were read in earlier development work (P1 for 2023-2025 2-4 counts, T3 and the freeze-3 baseline back-tests), so the result is labelled 'tested on observed construction, not blind-tested'. Locked units (D-057, by the lock rule in pipeline.crossval, decided by GEOID alone; the lock file was not opened) never enter a fit of their family: eligible_lots Bradford, Cumberland; lot_room Bucks, Indiana, Venango; demand Bucks"
+ },
+ "place_specific_exceptions": [],
+ "window": {
+  "start": 2010,
+  "basis": "matches E-184's split (fit outcome years 1995-2009, test 2010-2025), so protocol v2's four independent periods are reached with horizon 1 (16 test origins)",
+  "reader": "pipeline/partc_parcels.py read_year_built() (written in step 2, before any record is read): returns year built only where it is before 2010; any value at or after 2010 comes back withheld, the same as a missing value, until the registered E-186 file records `scoring_commit`; it reports no count of withheld values; tested",
+  "withheld_fields": "year built in the gated file only; fields that encode recent construction (remodel year, effective age, age group, change and edit dates, sale dates, condition codes that mark new construction) are never requested"
+ },
+ "parcel_hybrid_test": {
+  "status": "approved (D-305): H0 to H4 thresholds approved as written, reported as if gating; R1 to R3 and S1 report only. The result carries no PASS (report only; protocol adequacy not met with 1 state)",
+  "components": [
+   {
+    "id": "H0_reality_check",
+    "gating": true,
+    "data": "fit window only (outcome years 1995-2009)",
+    "rule": "before scoring: the parcel-level and lot-class approaches each reproduce the 11 counties' fit-window total of single-unit permits within 25% (both use the fitted uptake; a larger gap means the stock or the fit is broken, not a test result)"
+   },
+   {
+    "id": "H1_no_harm_by_size",
+    "gating": true,
+    "rule": "protocol v2 non-inferiority on scoreboard A building-type rows, county level: the one-sided 95% upper bound on WIS deterioration of the parcel-level approach against the lot-class approach is below 1% (the D-211 county cap)"
+   },
+   {
+    "id": "H2_gain",
+    "gating": true,
+    "rule": "the parcel-level approach's mean WIS on the building-type rows is at least 5% lower than the lot-class approach's (1 - parcel / lot-class >= 0.05, as D-243's response gain); the one-sided 95% lower bound of the gain is above 0 (5-year moving blocks of origins, circular, 2,000 draws) and the gain stays above 0 leaving out each macro episode the test years touch (M2006, M2012, M2020, M2022)"
+   },
+   {
+    "id": "H3_coverage",
+    "gating": true,
+    "rule": "the parcel-level approach's 80% ranges contain the observed county count in 75% to 85% of the pooled rows; groups below the protocol minimums report INSUFFICIENT EVIDENCE and do not count"
+   },
+   {
+    "id": "H4_transfer",
+    "gating": true,
+    "data": "parcel results, no permit outcome",
+    "rule": "lot-class relationships transfer to a hidden county: for each of the 11 counties, the lot-class estimate of its feasible parcels by option (fitted without that county, and never on a county locked in the eligible_lots or lot_room family) against its parcel-level count: median absolute log ratio at most 0.15 and 80% ranges covering the parcel-level count in 65% to 95% of counties (the A4 thresholds of E-185); fewer than 10 counties evaluated: INSUFFICIENT EVIDENCE"
+   },
+   {
+    "id": "R1_pro_forma_p1",
+    "gating": false,
+    "rule": "report only: the full per-parcel pro forma (land basis, financing line, code line, teardown) in Cumberland and Philadelphia, the two P1 counties, beside the lot-class result"
+   },
+   {
+    "id": "R2_teardown",
+    "gating": false,
+    "rule": "report only: the share of residential parcels whose existing value (land plus building, at the county's common-level ratio) is below the residual land value of the best legal option, where both values exist (Bedford, Bucks, Butler, Cumberland, Forest, Indiana, Philadelphia)"
+   },
+   {
+    "id": "R3_subsets",
+    "gating": false,
+    "rule": "report only: P1 counties alone; counties with year built (Bedford, Cumberland, Montgomery, Philadelphia), where the origin stock is rebuilt, against the others; without Philadelphia"
+   },
+   {
+    "id": "S1_judgment",
+    "gating": false,
+    "rule": "report only: each judgment value in the plan (lot-size bins, land-value terciles, the shared-lot rule's scaling) at its low, central and high setting, one at a time"
+   }
+  ],
+  "combine": "protocol v2's rule, reported only: FAIL if any of H0 to H4 fails; otherwise INSUFFICIENT EVIDENCE if any lacks evidence; otherwise 'thresholds met, no PASS (report only)'. Never PASS (D-305)",
+  "adoption": "none (D-305): report only, so the hybrid is not adopted whatever the result; lot-class estimates stay, the parcel results are shown as a diagnostic labelled \"not validated\", and the comparison is disclosed",
+  "calibration_label_56": "not applied while E-186 is report only (D-305): the 56 counties keep the uncalibrated lot-class estimate. Drafted label, kept for reference: 'calibrated on 11 parcel-level counties (estimated from proxy)', with ranges widened by the H4 hide-one-county error"
+ },
+ "builder_layer_interface": {
+  "status": "waits for R2 and R3 of docs/BUILDER-ECONOMICS-REBUILD.md (not built). E-186 is scored only after the builder layer is frozen; the choice per parcel follows the builder layer's probabilities only if E-184 passes, otherwise the neutral shared-lot rule",
+  "inputs_per_parcel": [
+   "geoid",
+   "parcel key",
+   "lot area (sq ft)",
+   "frontage where present",
+   "use class",
+   "land value where present",
+   "building value where present",
+   "assessment ratio (county common-level ratio)",
+   "living area and stories where present",
+   "utility where present",
+   "centroid"
+  ],
+  "calls": [
+   "margin(parcel, option, builder_type, origin) -> cost, revenue, land basis, financing gate (1-4 residential, 5+ commercial), code line step, margin",
+   "mix(county, origin) -> share by builder type (R3)",
+   "choose(parcel, options) -> one option or none, each parcel counted once"
+  ]
+ },
+ "leakage": [
+  "year built at or after 2010 is held behind the reader gate until the scoring commit; no year-built distribution at or after 2010 is looked at",
+  "fields that encode recent construction are never requested",
+  "the parcel files post-date every origin: the same stock enters both approaches, so a stock effect cannot favour one; where year built exists, parcels built at or after an origin are moved, at scoring only, to their lot class's composition in both approaches",
+  "values are positions within the county (ranks) from the snapshot, and levels come from origin-dated county series (FHFA county HPI, BPS valuation)",
+  "uptake is fitted on outcome years 1995-2009 only",
+  "locked units never enter a fit of their family; sealed counties: none in Pennsylvania",
+  "Pennsylvania test-window counts were read in earlier development: labelled 'tested on observed construction, not blind-tested'",
+  "thresholds, window, seed, universe and groups fixed in this draft before any record is acquired"
+ ],
+ "acquisition": [
+  {
+   "geoid": "42001",
+   "county": "Adams",
+   "tier": "P2",
+   "source": "PASDA",
+   "service": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/AdamsCounty/MapServer/2/query",
+   "request": "ArcGIS REST query, GET: where=1=1, outFields=<kept fields>, returnGeometry=true, outSR=4326, geometryPrecision=6, orderByFields=OBJECTID, resultOffset=n, resultRecordCount=maxRecordCount, f=json",
+   "terms_class": "open",
+   "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+   "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=AdamsCounty_Parcels202610.xml",
+   "terms_read_at": "2026-10-25T23:10:39+00:00",
+   "parcels_total_audit": 46908,
+   "residential_audit": 36090,
+   "residential_clause": "PROPERTY_T IN ('R','RS','RC','RX','A','AS','AC','AX')",
+   "fields_kept": [
+    "Parcel_ID",
+    "PROPERTY_T",
+    "DEEDED_ACR",
+    "DISTRICT_N",
+    "Shape_Area"
+   ],
+   "field_kept_note": "requested by name only (outFields or SELECT list); the write-time filter keeps only these names",
+   "fields_gated": [],
+   "fields_never_requested": [
+    "SALE_DATE (transaction date)",
+    "SQL_UPDATE (edit date: encodes recent change)",
+    "COMBINED_S (site address)",
+    "SHORT_NAME"
+   ],
+   "personal_fields_present_audit": [],
+   "geometry": "Philadelphia: the record's point (lon, lat). Elsewhere: each polygon is read in memory only, reduced to its centroid (lon, lat) and its area in square feet (local equal-distance projection), and discarded; no polygon is written",
+   "format_stored": "data/partc_parcels/<geoid>/parcels.csv.gz (kept fields, centroid, area); gated fields in data/partc_parcels/gated/<geoid>_year_built.csv.gz",
+   "max_record_count": 1000,
+   "expected_requests": 47,
+   "robots": "robots.txt read through the guard on 2026-10-26: HTTP 404 (no rules)",
+   "crawl_delay_s": 0,
+   "min_gap_s": 1.0,
+   "min_gap_basis": "pipeline/bandwidth.yaml per-host minimum interval (the robots files set no Crawl-delay)",
+   "host": "mapservices.pasda.psu.edu"
+  },
+  {
+   "geoid": "42009",
+   "county": "Bedford",
+   "tier": "P2",
+   "source": "PASDA",
+   "service": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0/query",
+   "request": "ArcGIS REST query, GET: where=1=1, outFields=<kept fields>, returnGeometry=true, outSR=4326, geometryPrecision=6, orderByFields=OBJECTID, resultOffset=n, resultRecordCount=maxRecordCount, f=json",
+   "terms_class": "disclaimer-only",
+   "terms_basis": "FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+   "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BedfordCountyParcels202307.xml",
+   "terms_read_at": "2026-10-25T23:15:14+00:00",
+   "parcels_total_audit": 34225,
+   "residential_audit": 14399,
+   "residential_clause": "LAND_USE_1 IN (101,110,111)",
+   "fields_kept": [
+    "CONTROL_NO",
+    "municipali",
+    "LAND_USE_C",
+    "LAND_USE_1",
+    "ACRES",
+    "LAND_VAL",
+    "IMPROV_VAL",
+    "TOT_VAL",
+    "GROSS_LIVI",
+    "LOT_DIMEN_",
+    "LOT_DIMEN1",
+    "CLEAN_GREE",
+    "Shape_Area"
+   ],
+   "field_kept_note": "requested by name only (outFields or SELECT list); the write-time filter keeps only these names",
+   "fields_gated": [
+    "CENTURY_BU",
+    "YEAR_BUILT"
+   ],
+   "fields_never_requested": [
+    "OWNER_NAME, OWNER_NA_1 (owner)",
+    "OWNER_ADDR, OWNER_AD_1, OWNER_AD_2, OWNER_CITY, OWNER_STAT, OWNER_ZIP, OWNER_ZIP_ (mailing)",
+    "Name (meaning not documented; not requested)",
+    "SITUS_DESC, SITUS_DE_1 (site address)",
+    "SALE_AMT, SALE_MTH, SALE_DAY, SALE_CENTU, SALE_YEAR (sale)",
+    "DEED_BOOK, DEED_PAGE"
+   ],
+   "personal_fields_present_audit": [
+    "owner (OWNER_NAME, OWNER_NA_1)",
+    "mailing (OWNER_ADDR, OWNER_AD_1, OWNER_AD_2, OWNER_CITY, OWNER_ZIP)"
+   ],
+   "geometry": "Philadelphia: the record's point (lon, lat). Elsewhere: each polygon is read in memory only, reduced to its centroid (lon, lat) and its area in square feet (local equal-distance projection), and discarded; no polygon is written",
+   "format_stored": "data/partc_parcels/<geoid>/parcels.csv.gz (kept fields, centroid, area); gated fields in data/partc_parcels/gated/<geoid>_year_built.csv.gz",
+   "max_record_count": 1000,
+   "expected_requests": 70,
+   "robots": "robots.txt read through the guard on 2026-10-26: HTTP 404 (no rules)",
+   "crawl_delay_s": 0,
+   "min_gap_s": 1.0,
+   "min_gap_basis": "pipeline/bandwidth.yaml per-host minimum interval (the robots files set no Crawl-delay)",
+   "host": "mapservices.pasda.psu.edu"
+  },
+  {
+   "geoid": "42015",
+   "county": "Bradford",
+   "tier": "P2",
+   "source": "PASDA",
+   "service": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BradfordCounty/MapServer/5/query",
+   "request": "ArcGIS REST query, GET: where=1=1, outFields=<kept fields>, returnGeometry=true, outSR=4326, geometryPrecision=6, orderByFields=OBJECTID, resultOffset=n, resultRecordCount=maxRecordCount, f=json",
+   "terms_class": "open",
+   "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+   "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BradfordCounty_Parcels202511.xml",
+   "terms_read_at": "2026-10-25T23:15:23+00:00",
+   "parcels_total_audit": 34935,
+   "residential_audit": 18453,
+   "residential_clause": "LANDUSE LIKE '101%'",
+   "fields_kept": [
+    "ParcelJoin",
+    "MUNIC",
+    "LANDUSE",
+    "ACREAGE",
+    "CLEANGREEN",
+    "Shape_Area"
+   ],
+   "field_kept_note": "requested by name only (outFields or SELECT list); the write-time filter keeps only these names",
+   "fields_gated": [],
+   "fields_never_requested": [
+    "NAME (owner)",
+    "ADDRESS, CITY, STATE, ZIPCODE (mailing)",
+    "PRICE, SALEDATE, DEEDBOOK, DEEDPAGE, Instrument (sale)",
+    "DESCRIPTIO"
+   ],
+   "personal_fields_present_audit": [
+    "owner (NAME)",
+    "mailing (ADDRESS, CITY, ZIPCODE)"
+   ],
+   "geometry": "Philadelphia: the record's point (lon, lat). Elsewhere: each polygon is read in memory only, reduced to its centroid (lon, lat) and its area in square feet (local equal-distance projection), and discarded; no polygon is written",
+   "format_stored": "data/partc_parcels/<geoid>/parcels.csv.gz (kept fields, centroid, area); gated fields in data/partc_parcels/gated/<geoid>_year_built.csv.gz",
+   "max_record_count": 1000,
+   "expected_requests": 35,
+   "robots": "robots.txt read through the guard on 2026-10-26: HTTP 404 (no rules)",
+   "crawl_delay_s": 0,
+   "min_gap_s": 1.0,
+   "min_gap_basis": "pipeline/bandwidth.yaml per-host minimum interval (the robots files set no Crawl-delay)",
+   "host": "mapservices.pasda.psu.edu"
+  },
+  {
+   "geoid": "42017",
+   "county": "Bucks",
+   "tier": "P2",
+   "source": "PASDA",
+   "service": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BucksCounty/MapServer/17/query",
+   "request": "ArcGIS REST query, GET: where=1=1, outFields=<kept fields>, returnGeometry=true, outSR=4326, geometryPrecision=6, orderByFields=OBJECTID, resultOffset=n, resultRecordCount=maxRecordCount, f=json",
+   "terms_class": "open",
+   "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+   "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BucksCountyParcels202605.xml",
+   "terms_read_at": "2026-10-25T23:15:27+00:00",
+   "parcels_total_audit": 237546,
+   "residential_audit": 157855,
+   "residential_clause": "LAND_USE_C IN ('1001','1002','1003','1004','1005','1007','1009','1010','1011','1012','1018','1020','1021','1031','1032','1050','1051','1056','1057','1058')",
+   "fields_kept": [
+    "PARCEL_NUM",
+    "MUNICIPALI",
+    "LAND_USE_C",
+    "DEED_AREA",
+    "LAND_VALUE",
+    "BUILDING_V",
+    "TOTAL_VALU",
+    "Shape_Area"
+   ],
+   "field_kept_note": "requested by name only (outFields or SELECT list); the write-time filter keeps only these names",
+   "fields_gated": [],
+   "fields_never_requested": [
+    "OWNER1, OWNER2, CARE_OF (owner)",
+    "ADDRESS (site address)",
+    "MODIFY_DAT (edit date: encodes recent change)"
+   ],
+   "personal_fields_present_audit": [
+    "owner (OWNER1, OWNER2, CARE_OF)",
+    "site address (ADDRESS)"
+   ],
+   "geometry": "Philadelphia: the record's point (lon, lat). Elsewhere: each polygon is read in memory only, reduced to its centroid (lon, lat) and its area in square feet (local equal-distance projection), and discarded; no polygon is written",
+   "format_stored": "data/partc_parcels/<geoid>/parcels.csv.gz (kept fields, centroid, area); gated fields in data/partc_parcels/gated/<geoid>_year_built.csv.gz",
+   "max_record_count": 1000,
+   "expected_requests": 238,
+   "robots": "robots.txt read through the guard on 2026-10-26: HTTP 404 (no rules)",
+   "crawl_delay_s": 0,
+   "min_gap_s": 1.0,
+   "min_gap_basis": "pipeline/bandwidth.yaml per-host minimum interval (the robots files set no Crawl-delay)",
+   "host": "mapservices.pasda.psu.edu"
+  },
+  {
+   "geoid": "42019",
+   "county": "Butler",
+   "tier": "P2",
+   "source": "PASDA",
+   "service": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ButlerCounty/MapServer/0/query",
+   "request": "ArcGIS REST query, GET: where=1=1, outFields=<kept fields>, returnGeometry=true, outSR=4326, geometryPrecision=6, orderByFields=OBJECTID, resultOffset=n, resultRecordCount=maxRecordCount, f=json",
+   "terms_class": "disclaimer-only",
+   "terms_basis": "FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+   "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ButlerCounty_Parcels202304.xml",
+   "terms_read_at": "2026-10-25T23:15:31+00:00",
+   "parcels_total_audit": 96584,
+   "residential_audit": 56852,
+   "residential_clause": "luc IN ('LRES','D-WL','MOD','SEAS')",
+   "fields_kept": [
+    "PIN",
+    "DistrictDe",
+    "Nbhd",
+    "luc",
+    "Asmtland",
+    "Asmtbldg",
+    "AssessedVa",
+    "Shape_Area"
+   ],
+   "field_kept_note": "requested by name only (outFields or SELECT list); the write-time filter keeps only these names",
+   "fields_gated": [],
+   "fields_never_requested": [
+    "Own1 (owner)",
+    "Paddr1, Paddr2, Paddr3 (mailing)",
+    "LastSalePr, LastSaleDa, Instruno (sale)",
+    "Legal1, Legal2"
+   ],
+   "personal_fields_present_audit": [
+    "owner (Own1)",
+    "mailing (Paddr1-3)"
+   ],
+   "geometry": "Philadelphia: the record's point (lon, lat). Elsewhere: each polygon is read in memory only, reduced to its centroid (lon, lat) and its area in square feet (local equal-distance projection), and discarded; no polygon is written",
+   "format_stored": "data/partc_parcels/<geoid>/parcels.csv.gz (kept fields, centroid, area); gated fields in data/partc_parcels/gated/<geoid>_year_built.csv.gz",
+   "max_record_count": 1000,
+   "expected_requests": 97,
+   "robots": "robots.txt read through the guard on 2026-10-26: HTTP 404 (no rules)",
+   "crawl_delay_s": 0,
+   "min_gap_s": 1.0,
+   "min_gap_basis": "pipeline/bandwidth.yaml per-host minimum interval (the robots files set no Crawl-delay)",
+   "host": "mapservices.pasda.psu.edu"
+  },
+  {
+   "geoid": "42041",
+   "county": "Cumberland",
+   "tier": "P1",
+   "source": "Cumberland County Property Assessment MapServer",
+   "service": "https://gis.ccpa.net/arcgiswebadaptor/rest/services/Property_Assessment/Parcels_Basemap/MapServer/42/query",
+   "request": "ArcGIS REST query, GET: where=1=1, outFields=<kept fields>, returnGeometry=true, outSR=4326, geometryPrecision=6, orderByFields=OBJECTID, resultOffset=n, resultRecordCount=maxRecordCount, f=json",
+   "terms_class": "disclaimer-only",
+   "terms_basis": "County GIS web-mapping page disclaimer (public information service; as-is; no liability); the county's open-data 'Tax Parcels' item (6ce565f2f9c04cfaab1e63dc6663ff15) carries the same disclaimer as its licence; packaged countywide data are also sold by Property Mapping",
+   "terms_url": "https://www.cumberlandcountypa.gov/394",
+   "terms_read_at": "2026-10-25T23:21:48+00:00",
+   "parcels_total_audit": 104529,
+   "residential_audit": 67270,
+   "residential_clause": "DWELLING_T IN ('Single Family','Modular Home On Foundation')",
+   "fields_kept": [
+    "PIN",
+    "MUNI_CODE",
+    "LUC",
+    "P_TYPE",
+    "DWELLING_T",
+    "DEEDED_AC",
+    "LAND_VAL",
+    "BLDG_VAL",
+    "TOTAL_VAL",
+    "STORY_HEIG",
+    "C_G_FLAG"
+   ],
+   "field_kept_note": "requested by name only (outFields or SELECT list); the write-time filter keeps only these names",
+   "fields_gated": [
+    "YEAR_BLT"
+   ],
+   "fields_never_requested": [
+    "OWNER (owner)",
+    "SITUS, SITUS2, SITUS_ZIP (site address)",
+    "SALEPRICE, SALEDATE, SALEPRICE_FORMATTED, DB_PG (sale)",
+    "created_date, last_edited_date (edit dates: encode recent change)",
+    "tax amount fields"
+   ],
+   "personal_fields_present_audit": [
+    "owner (OWNER)"
+   ],
+   "geometry": "Philadelphia: the record's point (lon, lat). Elsewhere: each polygon is read in memory only, reduced to its centroid (lon, lat) and its area in square feet (local equal-distance projection), and discarded; no polygon is written",
+   "format_stored": "data/partc_parcels/<geoid>/parcels.csv.gz (kept fields, centroid, area); gated fields in data/partc_parcels/gated/<geoid>_year_built.csv.gz",
+   "max_record_count": 2000,
+   "expected_requests": 106,
+   "robots": "robots.txt read through the guard on 2026-10-26: HTTP 404 (no rules)",
+   "crawl_delay_s": 0,
+   "min_gap_s": 1.0,
+   "min_gap_basis": "pipeline/bandwidth.yaml per-host minimum interval (the robots files set no Crawl-delay)",
+   "host": "gis.ccpa.net"
+  },
+  {
+   "geoid": "42053",
+   "county": "Forest",
+   "tier": "P2",
+   "source": "PASDA",
+   "service": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ForestCounty/MapServer/3/query",
+   "request": "ArcGIS REST query, GET: where=1=1, outFields=<kept fields>, returnGeometry=true, outSR=4326, geometryPrecision=6, orderByFields=OBJECTID, resultOffset=n, resultRecordCount=maxRecordCount, f=json",
+   "terms_class": "open",
+   "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+   "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ForestCounty_Parcels202602.xml",
+   "terms_read_at": "2026-10-25T23:16:08+00:00",
+   "parcels_total_audit": 11320,
+   "residential_audit": 6246,
+   "residential_clause": "PROP_USE IN ('R','S')",
+   "fields_kept": [
+    "CONTROL_NO",
+    "DIST",
+    "PROP_USE",
+    "ACRES",
+    "LAND_VALUE",
+    "BLDG_VALUE",
+    "TOTAL_VALU",
+    "LOT_DIMENS",
+    "Shape_Area"
+   ],
+   "field_kept_note": "requested by name only (outFields or SELECT list); the write-time filter keeps only these names",
+   "fields_gated": [],
+   "fields_never_requested": [
+    "OWNER1, OWNER2_NAM, MAILTO_NAM (owner)",
+    "ADDR1, ADDR2, CITY, ST, ZIP, OWNER2_ADD.., MAILTO_ADD.. (mailing)",
+    "GRANTOR (seller name), CONSIDERAT, DATE_OF_SA, SALE_DOCNO, BOOK, PAGE, DEED (sale)",
+    "SITUS, SITUS_HOUS.., SITUS_STRE.. (site address)",
+    "COL_AI..COL_AX (undocumented)"
+   ],
+   "personal_fields_present_audit": [
+    "owner (OWNER1, OWNER2_NAM, MAILTO_NAM)",
+    "mailing (ADDR1, ADDR2, CITY, ZIP, MAILTO_*)"
+   ],
+   "geometry": "Philadelphia: the record's point (lon, lat). Elsewhere: each polygon is read in memory only, reduced to its centroid (lon, lat) and its area in square feet (local equal-distance projection), and discarded; no polygon is written",
+   "format_stored": "data/partc_parcels/<geoid>/parcels.csv.gz (kept fields, centroid, area); gated fields in data/partc_parcels/gated/<geoid>_year_built.csv.gz",
+   "max_record_count": 2000,
+   "expected_requests": 6,
+   "robots": "robots.txt read through the guard on 2026-10-26: HTTP 404 (no rules)",
+   "crawl_delay_s": 0,
+   "min_gap_s": 1.0,
+   "min_gap_basis": "pipeline/bandwidth.yaml per-host minimum interval (the robots files set no Crawl-delay)",
+   "host": "mapservices.pasda.psu.edu"
+  },
+  {
+   "geoid": "42063",
+   "county": "Indiana",
+   "tier": "P2",
+   "source": "PASDA",
+   "service": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/IndianaCounty/MapServer/5/query",
+   "request": "ArcGIS REST query, GET: where=1=1, outFields=<kept fields>, returnGeometry=true, outSR=4326, geometryPrecision=6, orderByFields=OBJECTID, resultOffset=n, resultRecordCount=maxRecordCount, f=json",
+   "terms_class": "open",
+   "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+   "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=IndianaCountyParcels202311.xml",
+   "terms_read_at": "2026-10-25T23:16:18+00:00",
+   "parcels_total_audit": 43993,
+   "residential_audit": 24604,
+   "residential_clause": "DWELLING_T IN ('DETACH','MODULR')",
+   "fields_kept": [
+    "PARCEL_ID",
+    "DISTRICT_N",
+    "PROPERTY_T",
+    "LAND_USE_C",
+    "DWELLING_T",
+    "DEEDED_ACR",
+    "GIS_ACRES",
+    "NEW_MV_LAN",
+    "NEW_MV_BLD",
+    "NEW_MV_TOT",
+    "LIVING_ARE",
+    "STORIES_CL",
+    "SEWER",
+    "WATER",
+    "LOT_TYPE",
+    "TERRAIN",
+    "ROAD",
+    "Shape_Area"
+   ],
+   "field_kept_note": "requested by name only (outFields or SELECT list); the write-time filter keeps only these names",
+   "fields_gated": [],
+   "fields_never_requested": [
+    "LAST_NAME, FIRST_NAME, NAME_EXT, CARE_OF (owner)",
+    "ADDRESS_1, ADDRESS_2, CITY, STATE, ZIP (mailing)",
+    "SALE_DATE, SALE_PRICE, ADJ_SALE_P, SALES_RATI, DEED_REF (sale)",
+    "AGE_GROUP, EFFECTIVE_ (encode building age)",
+    "REV_DATE, EXPORT_DAT (edit dates)",
+    "COMBINED_S, SITUS_2, A911_Addre (site address)"
+   ],
+   "personal_fields_present_audit": [
+    "owner (LAST_NAME, FIRST_NAME, CARE_OF)",
+    "mailing (ADDRESS_1, ADDRESS_2, CITY, ZIP)"
+   ],
+   "geometry": "Philadelphia: the record's point (lon, lat). Elsewhere: each polygon is read in memory only, reduced to its centroid (lon, lat) and its area in square feet (local equal-distance projection), and discarded; no polygon is written",
+   "format_stored": "data/partc_parcels/<geoid>/parcels.csv.gz (kept fields, centroid, area); gated fields in data/partc_parcels/gated/<geoid>_year_built.csv.gz",
+   "max_record_count": 1000,
+   "expected_requests": 44,
+   "robots": "robots.txt read through the guard on 2026-10-26: HTTP 404 (no rules)",
+   "crawl_delay_s": 0,
+   "min_gap_s": 1.0,
+   "min_gap_basis": "pipeline/bandwidth.yaml per-host minimum interval (the robots files set no Crawl-delay)",
+   "host": "mapservices.pasda.psu.edu"
+  },
+  {
+   "geoid": "42091",
+   "county": "Montgomery",
+   "tier": "P2",
+   "source": "PASDA",
+   "service": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14/query",
+   "request": "ArcGIS REST query, GET: where=1=1, outFields=<kept fields>, returnGeometry=true, outSR=4326, geometryPrecision=6, orderByFields=OBJECTID, resultOffset=n, resultRecordCount=maxRecordCount, f=json",
+   "terms_class": "open",
+   "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+   "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MontgomeryCounty_Parcels202512.xml",
+   "terms_read_at": "2026-10-25T23:16:44+00:00",
+   "parcels_total_audit": 309732,
+   "residential_audit": 176579,
+   "residential_clause": "LAND_USE='1101' AND STYLE NOT IN ('10','09','04','23','15',' ')",
+   "fields_kept": [
+    "PARCEL",
+    "MUNI_CODE",
+    "LAND_USE",
+    "CLASS",
+    "STYLE",
+    "LAND_ACRES",
+    "LAND_SF",
+    "FRONTFT",
+    "TOTAL_APPR",
+    "SFLA",
+    "STORIES",
+    "LIV_UNITS",
+    "UTIL1",
+    "UTIL2",
+    "UTIL3",
+    "Shape_Area"
+   ],
+   "field_kept_note": "requested by name only (outFields or SELECT list); the write-time filter keeps only these names",
+   "fields_gated": [
+    "YEAR_BUILT"
+   ],
+   "fields_never_requested": [
+    "OWN1, OWN2, CAREOF (owner)",
+    "ADDR1, ADDR2, ADDR3, ZIP1_ZIP2 (mailing)",
+    "LOC_*, LOCATION1, LOCATION2 (site address)",
+    "SALE_DATE, CONSIDERAT, DEED_BOOK, DEED_PAGE, SALE_DATE_ (sale)",
+    "YR_REM, COMM_YR_BL, ASMT_CHGDA, DWEL_CHGDA, LAND_CHGDA, OBY_CHGDAT, COMM_CHGDA, LEGAL_CHGD and the other change dates (encode recent construction)"
+   ],
+   "personal_fields_present_audit": [
+    "owner (OWN1, OWN2, CAREOF)",
+    "mailing (ADDR1-3, ZIP1_ZIP2)"
+   ],
+   "geometry": "Philadelphia: the record's point (lon, lat). Elsewhere: each polygon is read in memory only, reduced to its centroid (lon, lat) and its area in square feet (local equal-distance projection), and discarded; no polygon is written",
+   "format_stored": "data/partc_parcels/<geoid>/parcels.csv.gz (kept fields, centroid, area); gated fields in data/partc_parcels/gated/<geoid>_year_built.csv.gz",
+   "max_record_count": 1000,
+   "expected_requests": 620,
+   "robots": "robots.txt read through the guard on 2026-10-26: HTTP 404 (no rules)",
+   "crawl_delay_s": 0,
+   "min_gap_s": 1.0,
+   "min_gap_basis": "pipeline/bandwidth.yaml per-host minimum interval (the robots files set no Crawl-delay)",
+   "host": "mapservices.pasda.psu.edu"
+  },
+  {
+   "geoid": "42101",
+   "county": "Philadelphia",
+   "tier": "P1",
+   "source": "OpenDataPhilly: OPA properties (opa_properties_public, Carto SQL)",
+   "service": "https://phl.carto.com/api/v2/sql",
+   "request": "Carto SQL API, GET: SELECT <kept fields>, ST_X(the_geom) AS lon, ST_Y(the_geom) AS lat FROM opa_properties_public ORDER BY cartodb_id LIMIT 50000 OFFSET n, format=csv",
+   "terms_class": "open",
+   "terms_basis": "City of Philadelphia License (plan §3 class open): as-is, hold-harmless and City reserves rights; acceptance is by browsing, with no click-through step",
+   "terms_url": "https://opendataphilly.org/datasets/philadelphia-properties-and-assessment-history/",
+   "terms_read_at": "2026-10-25T23:25:11+00:00",
+   "parcels_total_audit": 583717,
+   "residential_audit": 27133,
+   "residential_clause": "category_code='1' AND building_code_description LIKE 'DET%'",
+   "fields_kept": [
+    "parcel_number",
+    "category_code",
+    "building_code_description",
+    "building_code_description_new",
+    "zoning",
+    "total_area",
+    "frontage",
+    "depth",
+    "parcel_shape",
+    "topography",
+    "taxable_land",
+    "exempt_land",
+    "taxable_building",
+    "exempt_building",
+    "market_value",
+    "total_livable_area",
+    "number_stories",
+    "sewer",
+    "utility",
+    "census_tract",
+    "lon (ST_X of the_geom)",
+    "lat (ST_Y of the_geom)"
+   ],
+   "field_kept_note": "requested by name only (outFields or SELECT list); the write-time filter keeps only these names",
+   "fields_gated": [
+    "year_built",
+    "year_built_estimate"
+   ],
+   "fields_never_requested": [
+    "owner_1, owner_2 (owner)",
+    "mailing_address_1, mailing_address_2, mailing_care_of, mailing_street, mailing_city_state, mailing_zip (mailing)",
+    "location, house_number, street_* , unit, zip_code (site address)",
+    "sale_date, sale_price, recording_date, book_and_page, registry_number (sale)",
+    "market_value_date, assessment_date, date_exterior_condition (dates: may encode recent change)",
+    "exterior_condition, interior_condition (may mark new construction)"
+   ],
+   "personal_fields_present_audit": [
+    "owner (owner_1, owner_2)",
+    "mailing (mailing_address_1, mailing_address_2, mailing_care_of, mailing_street, mailing_city_state, mailing_zip)"
+   ],
+   "geometry": "Philadelphia: the record's point (lon, lat). Elsewhere: each polygon is read in memory only, reduced to its centroid (lon, lat) and its area in square feet (local equal-distance projection), and discarded; no polygon is written",
+   "format_stored": "data/partc_parcels/<geoid>/parcels.csv.gz (kept fields, centroid, area); gated fields in data/partc_parcels/gated/<geoid>_year_built.csv.gz",
+   "max_record_count": null,
+   "expected_requests": 24,
+   "robots": "robots.txt read through the guard on 2026-10-26: rules for named search crawlers only (they are disallowed from /api/); the project User-Agent is allowed",
+   "crawl_delay_s": 0,
+   "min_gap_s": 1.0,
+   "min_gap_basis": "pipeline/bandwidth.yaml per-host minimum interval (the robots files set no Crawl-delay)",
+   "host": "phl.carto.com"
+  },
+  {
+   "geoid": "42121",
+   "county": "Venango",
+   "tier": "P2",
+   "source": "PASDA",
+   "service": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/VenangoCounty/MapServer/1/query",
+   "request": "ArcGIS REST query, GET: where=1=1, outFields=<kept fields>, returnGeometry=true, outSR=4326, geometryPrecision=6, orderByFields=OBJECTID, resultOffset=n, resultRecordCount=maxRecordCount, f=json",
+   "terms_class": "open",
+   "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+   "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=VenangoParcels202306.xml",
+   "terms_read_at": "2026-10-25T23:39:25+00:00",
+   "parcels_total_audit": 38479,
+   "residential_audit": 20997,
+   "residential_clause": "PropertyTy IN ('R','RS','RC','RX','A','AS','AC','AX')",
+   "fields_kept": [
+    "ParcelNumb",
+    "PropertyTy",
+    "TotalDeede",
+    "Shape_Area"
+   ],
+   "field_kept_note": "requested by name only (outFields or SELECT list); the write-time filter keeps only these names",
+   "fields_gated": [],
+   "fields_never_requested": [
+    "Situs (site address)"
+   ],
+   "personal_fields_present_audit": [],
+   "geometry": "Philadelphia: the record's point (lon, lat). Elsewhere: each polygon is read in memory only, reduced to its centroid (lon, lat) and its area in square feet (local equal-distance projection), and discarded; no polygon is written",
+   "format_stored": "data/partc_parcels/<geoid>/parcels.csv.gz (kept fields, centroid, area); gated fields in data/partc_parcels/gated/<geoid>_year_built.csv.gz",
+   "max_record_count": 1000,
+   "expected_requests": 39,
+   "robots": "robots.txt read through the guard on 2026-10-26: HTTP 404 (no rules)",
+   "crawl_delay_s": 0,
+   "min_gap_s": 1.0,
+   "min_gap_basis": "pipeline/bandwidth.yaml per-host minimum interval (the robots files set no Crawl-delay)",
+   "host": "mapservices.pasda.psu.edu"
+  }
+ ],
+ "acquisition_rules": {
+  "guard": "every request through pipeline.http and pipeline.source_access.check(): project User-Agent, no email in any header, https only, robots.txt, the AI-agent rule and Crawl-delay; each host registered with register_gated() on the Part C acquisition basis",
+  "no_click_through": "no login, token, form or acceptance step; a service that asks for one stops that county",
+  "personal_fields": "never requested (no owner or mailing names or addresses, no sale buyer or seller names); a write-time filter keeps only the listed names and refuses any field whose name matches an owner, mailing, name, address or sale pattern; tested",
+  "storage": "records under data/partc_parcels/ (git-ignored), never committed; only validation/accuracy/partC_parcels_manifest.json (rows, fields, bytes, SHA-256 of every page and output file) is committed",
+  "stops": [
+   "a service refuses automated access, needs acceptance, or shows terms that differ from the audit: stop for that county and report",
+   "a county's stored data would exceed 2 GB: report before continuing"
+  ],
+  "sanity": "D-042 check on the acquired records: residential parcels by the audit's residential clause against ACS detached homes x 0.930 (or detached + attached x 0.98 for single-unit clauses), within 25%"
+ },
+ "adequacy": {
+  "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+  "independent_periods": 4,
+  "macro_episodes_touched": [
+   "M2006",
+   "M2012",
+   "M2020",
+   "M2022"
+  ],
+  "components": [
+   {
+    "component": "time_series",
+    "can_meet_minimums": false,
+    "counts": {
+     "independent_periods": {
+      "have": 4,
+      "need": 4
+     },
+     "macro_episodes_covered": {
+      "have": 4,
+      "need": 3
+     },
+     "states": {
+      "have": 1,
+      "need": 10
+     },
+     "rows": {
+      "have": 704,
+      "need": 200
+     }
+    },
+    "notes": []
+   }
+  ],
+  "pass_possible": null
+ },
+ "adequacy_gated_design": {
+  "what": "protocol v2.3's own adequacy check (pipeline.protocol_v2.adequacy) on this draft with gate noninferiority and calibration_gating true, the gated design proposed in parcel_hybrid_test",
+  "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+  "independent_periods": 4,
+  "macro_episodes_touched": [
+   "M2006",
+   "M2012",
+   "M2020",
+   "M2022"
+  ],
+  "components": [
+   {
+    "component": "time_series",
+    "can_meet_minimums": false,
+    "counts": {
+     "independent_periods": {
+      "have": 4,
+      "need": 4
+     },
+     "macro_episodes_covered": {
+      "have": 4,
+      "need": 3
+     },
+     "states": {
+      "have": 1,
+      "need": 10
+     },
+     "rows": {
+      "have": 704,
+      "need": 200
+     }
+    },
+    "notes": []
+   },
+   {
+    "component": "calibration_pooled",
+    "can_meet_minimums": false,
+    "counts": {
+     "rows": {
+      "have": 704,
+      "need": 100
+     },
+     "clusters": {
+      "have": 1,
+      "need": 10
+     },
+     "independent_periods": {
+      "have": 4,
+      "need": 3
+     }
+    },
+    "notes": [
+     "groups below the minimum report INSUFFICIENT EVIDENCE and do not count toward the gate"
+    ],
+    "groups_supported": {
+     "rural": false,
+     "suburban": false,
+     "urban": false,
+     "1": false,
+     "2": false,
+     "3-4": false,
+     "5+": false
+    }
+   }
+  ],
+  "pass_possible": false
+ },
+ "adequacy_county_clusters_whatif": {
+  "what": "not a protocol result: the same minimum counts with counties as clusters, for Paul's decision (plan section 6)",
+  "time_series": {
+   "independent_periods": [
+    4,
+    4
+   ],
+   "macro_episodes": [
+    4,
+    3
+   ],
+   "clusters_counties": [
+    11,
+    10
+   ],
+   "rows": [
+    704,
+    200
+   ]
+  },
+  "calibration_pooled": {
+   "rows": [
+    704,
+    100
+   ],
+   "clusters_counties": [
+    11,
+    10
+   ],
+   "independent_periods": [
+    4,
+    3
+   ]
+  },
+  "groups": {
+   "rural": [
+    5,
+    10
+   ],
+   "suburban": [
+    5,
+    10
+   ],
+   "urban": [
+    1,
+    10
+   ],
+   "1": [
+    11,
+    10
+   ],
+   "2": [
+    11,
+    10
+   ],
+   "3-4": [
+    11,
+    10
+   ],
+   "5+": [
+    11,
+    10
+   ]
+  },
+  "H4_transfer": {
+   "counties_evaluated": [
+    11,
+    10
+   ]
+  },
+  "R1_pro_forma_p1": {
+   "counties": [
+    2,
+    10
+   ]
+  },
+  "reading": "with counties as clusters every gating component could meet its minimums, with one county to spare (11 of 10); losing any county at acquisition makes a PASS impossible; the class groups (rural 5, suburban 5, urban 1) stay below 10 and would report INSUFFICIENT EVIDENCE; the P1 pro forma (2 counties) can only be reported"
+ },
+ "leakage_disclosure": {
+  "label": "tested on outcomes already seen in part; report only",
+  "summary": "Pennsylvania permit outcomes, including outcomes by building size, in these counties were read before this registration. No parameter of E-186 is set from test-window permits, but the test is not blind.",
+  "sources_read": "docs/DECISIONS.md, docs/AI-USE-LOG.md, docs/P1-TRACE-AUDIT.md, docs/BUILDER-ECONOMICS-R1.md, validation/registrations/e184_registration.json, the geography codes and origins of validation/baseline_backtest.json (no value read), docs/generated/pa-*/ (file list only), and the private history audit of 2026-10-21; no sealed or locked path or its history was opened",
+  "known_seen": [
+   "P1 trace and bug audit (docs/P1-TRACE-AUDIT.md, 2026-10-21, item 10 reality check): the 35 Pennsylvania counties, not locked, with 2-4 unit permits in 2023-2025 (BPS) were identified from their permit counts; Montgomery is named in it (best margin); Dauphin's 3-4 unit buildings in 2023-2025 were read (Dauphin is not one of the 11). Which of the 11 counties are among the 35 is not listed in the records read, so all 11 are treated as possibly seen for 2023-2025 by building size",
+   "E-184 (validation/registrations/e184_registration.json, docs/BUILDER-ECONOMICS-R1.md section 5 G0 and section 6 risk 1): Pennsylvania is development data; G0 uses the same 35 counties and their 2023-2025 2-4 permits",
+   "T3, the choice layer (shelved by E-178), run on Pennsylvania in the P1 audit as a diagnostic",
+   "Freeze-3 baseline back-test (validation/baseline_backtest.json): rows for all 11 counties at origins 2010, 2011, 2012, 2013, 2014, 2016, 2018 and 2019 (88 county-origin rows, counted from geography codes and origins only), with five-year outcome windows from 2011-2015 to 2020-2024; these hold total permits, not counts by building size, and their values were read in development",
+   "The private history audit (2026-10-21) lists back-test and benchmark row files among the records that hold county outcomes (its class S1), including validation/baseline_backtest.json",
+   "The Pennsylvania briefs and bill runs (docs/generated/pa-*/, 15 briefs including pa-missing-middle for 2-4 unit buildings) report results from the baseline, which was fitted on county permits",
+   "Plan section 7.2: the 176 county-years of the test window were counted from the geoid and year columns only; no permit column was read for this registration"
+  ],
+  "not_seen": "No year-built value at or after 2010 (reader gate); no test-window outcome was read for this registration"
+ }
+}

@@ -22,6 +22,7 @@
 #   make test-law     the law package alone (packages/law: typecheck, tests, rules; part of make test)
 #   make lenses       all five lenses for every PA and NH result from the full runs and law outputs (D-237)
 #   make citation-check  the lens register's lending-guide citations checked on the publishers' pages (network)
+#   make trap-citations  the trap catalog's sources checked on DOI records, publishers' pages and the rules register (network)
 #   make lenses-publish  publish the lens results the briefs and the app read (docs/generated/runs/<abbr>_lenses.json; D-237)
 #   make lenses-validate  lens validation report (docs/LENSES-VALIDATION.md; D-237)
 #   make lenses-all-states  five lenses for every state and DC except the no-inspection states (D-237)
@@ -50,7 +51,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts
+.PHONY: asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -213,6 +214,10 @@ lenses-market-stock:
 # Lending-guide citations of the lens register checked on the publishers' own pages (D-237 amendment; network).
 citation-check:
 	uv run --frozen python -m pipeline.citation_check
+
+# Trap catalog bibliography checked on Crossref, OpenAlex, publishers' pages and the rules register (D-291; network).
+trap-citations:
+	uv run --frozen python -m pipeline.trap_citations
 
 # The Five Lenses package alone (packages/lenses, D-237): typecheck, tests (incl. model goldens with and without it), rules.
 test-lenses:
@@ -424,3 +429,15 @@ purge-fema:
 
 clean:
 	rm -rf data/raw data/processed outputs
+
+# Part A eligible-lot stack, next version beside freeze-3 (E-185; D-319). Downloads through the terms and robots guard
+# (pipeline/parta/fetch.py; registration §7), development-county count queries only (the refusing reader blocks test
+# counties until the E-185 scoring commit), proxies fitted on development counties, then the L0-L8 funnel ->
+# validation/parta/next_version/funnel_pa.json. Not part of `make data`, `make app` or freeze-3; E-185 is not scored here.
+parta:
+	uv run --frozen python -m pipeline.parta.fetch
+	uv run --frozen python -m pipeline.parta.blocks
+	uv run --frozen python -m pipeline.parta.counts
+	node parta/l0.ts
+	uv run --frozen python -m pipeline.parta.proxies
+	uv run --frozen python -m pipeline.parta.funnel

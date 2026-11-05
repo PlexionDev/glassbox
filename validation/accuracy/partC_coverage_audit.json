@@ -1,0 +1,4926 @@
+{
+ "description": "Part C parcel coverage audit, Pennsylvania (plan docs/ACCURACY-PARTC-AUDIT-PLAN.md \u00a74; D-290, D-297, D-301, D-302, D-304). Terms, metadata and count queries only: no parcel record, owner value or address appears here. Evidence SHA-256 values are of the bytes as fetched, the same bytes the release archive keeps.",
+ "audited_at": "2026-10-25",
+ "k_detached": 0.93,
+ "k_single_unit": 0.98,
+ "sanity_band": 0.25,
+ "counties": [
+  {
+   "geoid": "42001",
+   "county": "Adams",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1918",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=AdamsCounty_Parcels202610.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/AdamsCounty/MapServer/2",
+     "terms_class": "open",
+     "terms_quote": "Access_Constraints: None; Use_Constraints: None",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=AdamsCounty_Parcels202610.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:10:39+00:00",
+      "sha256": "5f36418092b4d8aa10bf960e4187bcaa0949e71d638119ddb2980f88789d22fb",
+      "bytes": 25956,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:10:39+00:00",
+      "sha256": "5f36418092b4d8aa10bf960e4187bcaa0949e71d638119ddb2980f88789d22fb",
+      "bytes": 25956,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:14:12+00:00",
+      "sha256": "2a8f184e722d7c57e71c55c0704bada26d43941ab91bb9d0631ecc30ef39ae69",
+      "bytes": 4544,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-10",
+     "residential_clause": {
+      "where": "PROPERTY_T IN ('R','RS','RC','RX','A','AS','AC','AX')",
+      "definition": "single_unit_any",
+      "basis": "D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them"
+     },
+     "fields": {
+      "lot_size": {
+       "field": "DEEDED_ACR",
+       "units": "acres",
+       "nonnull_share": 0.9935
+      },
+      "land_value": null,
+      "building_value": null,
+      "use": {
+       "field": "PROPERTY_T",
+       "nonnull_share": 0.9939
+      },
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": {
+      "at": "2026-10-25T23:41:26+00:00",
+      "lot_size": 35857,
+      "residential": 36090,
+      "total": 46908,
+      "use_present": 46624
+     },
+     "tier": "P2",
+     "reason": "P1 fails on land_value, building_value, year_built",
+     "notes": "No land, building or year-built fields in the published layer (owner names are in the download, not the service)",
+     "sanity": {
+      "residential_parcels": 36090,
+      "acs_homes": 36649,
+      "acs_measure": "1-unit detached + attached",
+      "acs_vintage": 2024,
+      "k": 0.98,
+      "ratio": 1.0048,
+      "status": "pass"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "P2",
+   "reason": "P1 fails on land_value, building_value, year_built",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42003",
+   "county": "Allegheny",
+   "candidates": [
+    {
+     "source": "Allegheny County GIS (county's own open data, outside WPRDC)",
+     "dataset_url": "https://www.arcgis.com/home/item.html?id=ebc3eb6a71dc4a60839b6eb80fa176aa",
+     "metadata_url": "https://www.arcgis.com/home/item.html?id=ebc3eb6a71dc4a60839b6eb80fa176aa",
+     "service_url": "https://gisdata.alleghenycounty.us/arcgis/rest/services/OPENDATA/Parcels/MapServer/0",
+     "terms_class": "disclaimer-only",
+     "terms_quote": "the data is for informational purposes only",
+     "terms_basis": "ArcGIS item licenseInfo of the county's 'Allegheny County Parcel Boundaries' item: use constraints are as-is and no-reliance language only",
+     "terms_url": "https://www.arcgis.com/sharing/rest/content/items/ebc3eb6a71dc4a60839b6eb80fa176aa?f=json",
+     "terms_evidence": {
+      "at": "2026-10-25T23:17:02+00:00",
+      "sha256": "d295c91ab096964ae6b73884345bcb0f6f4fe62f69aeeafb39946ed61dceee4d",
+      "bytes": 10574,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:17:04+00:00",
+      "sha256": "30f085284b62065bbc7c430ec7f693b00462bbc22a52655c569a316059f00ce9",
+      "bytes": 5440,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "CALCACREAGE",
+       "units": "acres (GIS calculated)",
+       "nonnull_share": null
+      },
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use",
+     "notes": "County-published boundaries only: no use, value or year-built fields. No county-published assessment file outside WPRDC was found on alleghenycounty.us (property assessment pages offer record search only). no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use"
+     }
+    },
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1214",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=AlleghenyCounty_Parcels20261019.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/AlleghenyCounty/MapServer/25",
+     "terms_class": "disclaimer-only",
+     "terms_quote": "the data is for informational purposes only",
+     "terms_basis": "FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=AlleghenyCounty_Parcels20261019.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:15:11+00:00",
+      "sha256": "e92e9bb09a9e99ae9e7b8d78764a6fa2574140734b80f12b10eb3102240eb6fa",
+      "bytes": 34482,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:15:11+00:00",
+      "sha256": "e92e9bb09a9e99ae9e7b8d78764a6fa2574140734b80f12b10eb3102240eb6fa",
+      "bytes": 34482,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:15:12+00:00",
+      "sha256": "d1118890383d5375929dcfccc855330fcd7ab214341188cc2cbba9c301f2ad28",
+      "bytes": 4493,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-10",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "CALCACREAG",
+       "units": "acres (GIS calculated)",
+       "nonnull_share": null
+      },
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use",
+     "notes": "Access_Constraints reads 'Call for details.'; no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use"
+     }
+    },
+    {
+     "source": "WPRDC property-assessments (CC0 dataset)",
+     "dataset_url": "https://data.wprdc.org/dataset/property-assessments",
+     "metadata_url": null,
+     "service_url": null,
+     "terms_class": "needs ruling",
+     "terms_quote": "You must agree to the terms below to access the site.",
+     "terms_basis": "WPRDC data-use agreement needs click-through acceptance; D-297: not accepted",
+     "terms_url": "https://data.wprdc.org/dataset/property-assessments",
+     "terms_evidence": null,
+     "metadata_evidence": null,
+     "service_evidence": null,
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: WPRDC not accepted (D-297)",
+     "notes": "Not used (D-297): read 2026-10-25 for the dry check; no new request",
+     "not_checked": "WPRDC not accepted (D-297)",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: WPRDC not accepted (D-297)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not allowed (D-302)",
+   "reason": "not allowed for Part C (D-302, Paul 2026-10-26); before the ruling: not usable (fields: no use)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42005",
+   "county": "Armstrong",
+   "candidates": [
+    {
+     "source": "Armstrong County website",
+     "dataset_url": null,
+     "metadata_url": null,
+     "service_url": null,
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "County home page read: no GIS data, terms or sale policy found; not on PASDA; the only ArcGIS items found belong to non-county owners",
+     "terms_url": "https://www.co.armstrong.pa.us",
+     "terms_evidence": {
+      "at": "2026-10-25T23:29:23+00:00",
+      "sha256": "c70dcd3a3a7ef083aaa625fe5910e0a2fc22514b03657163e37f1ad8a5253cb0",
+      "bytes": 180041,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": null,
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: no official parcel source found",
+     "notes": "No county parcel publication found",
+     "not_checked": "no official parcel source found",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: no official parcel source found"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: no official parcel source found",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42007",
+   "county": "Beaver",
+   "candidates": [
+    {
+     "source": "Beaver County GIS Data Distribution Procedure",
+     "dataset_url": null,
+     "metadata_url": null,
+     "service_url": null,
+     "terms_class": "restricted",
+     "terms_quote": "available ... to the public for a fee",
+     "terms_basis": "Fee ($5,000 for the county database); purchaser-only use; no duplication or transfer",
+     "terms_url": "https://beavercountypa.gov/getmedia/0180d3ff-552a-49cc-a037-ab6e074a625a/GIS_DataDistribution.pdf",
+     "terms_evidence": {
+      "at": "2026-10-25T23:29:25+00:00",
+      "sha256": "de97d79a54f516eb6ee54585ce417fde5b3b754972a8f3689e0d6ea3bb208c2b",
+      "bytes": 411094,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": null,
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: restricted (fee, purchaser-only)",
+     "notes": "The county's viewer is vendor-hosted (excluded, plan \u00a71)",
+     "not_checked": "restricted (fee, purchaser-only)",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: restricted (fee, purchaser-only)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: restricted (fee, purchaser-only)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42009",
+   "county": "Bedford",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1695",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BedfordCountyParcels202307.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0",
+     "terms_class": "disclaimer-only",
+     "terms_quote": "the data is for informational purposes only",
+     "terms_basis": "FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BedfordCountyParcels202307.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:15:14+00:00",
+      "sha256": "3f454821f6ffd1907ac191fd15db38a9e56a811447a116e2a4acdbf1186c7683",
+      "bytes": 27948,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:15:14+00:00",
+      "sha256": "3f454821f6ffd1907ac191fd15db38a9e56a811447a116e2a4acdbf1186c7683",
+      "bytes": 27948,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:15:15+00:00",
+      "sha256": "7d3116f91d36a8978b10987b4c8bdb0b65db8bcbfded9ad14d532ba161e24071",
+      "bytes": 8069,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2023-07",
+     "residential_clause": {
+      "where": "LAND_USE_1 IN (101,110,111)",
+      "definition": "single_family_detached",
+      "basis": "D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them"
+     },
+     "fields": {
+      "lot_size": {
+       "field": "ACRES",
+       "units": "acres",
+       "nonnull_share": 0.9998
+      },
+      "land_value": {
+       "field": "LAND_VAL",
+       "nonnull_share": 0.9999
+      },
+      "building_value": {
+       "field": "IMPROV_VAL",
+       "nonnull_share": 0.9953
+      },
+      "use": {
+       "field": "LAND_USE_1",
+       "nonnull_share": 1.0
+      },
+      "year_built": {
+       "field": "CENTURY_BU x 100 + YEAR_BUILT",
+       "units": "two-digit year with a separate century field",
+       "nonnull_share": 0.992
+      }
+     },
+     "extra_fields": [
+      "living_area (GROSS_LIVI)"
+     ],
+     "personal_fields_present": [
+      "owner (OWNER_NAME, OWNER_NA_1)",
+      "mailing (OWNER_ADDR, OWNER_AD_1, OWNER_AD_2, OWNER_CITY, OWNER_ZIP)"
+     ],
+     "counts": {
+      "at": "2026-10-25T23:41:26+00:00",
+      "building_value": 14331,
+      "land_value": 14397,
+      "lot_size": 14396,
+      "residential": 14399,
+      "total": 34225,
+      "use_present": 34225,
+      "year_built": 14284
+     },
+     "tier": "P2",
+     "reason": "P1 fails on vintage (older than 3 years)",
+     "notes": "Vintage 2023-07 is older than three years: P2 at most",
+     "sanity": {
+      "residential_parcels": 14399,
+      "acs_homes": 17263,
+      "acs_measure": "1-unit detached",
+      "acs_vintage": 2024,
+      "k": 0.93,
+      "ratio": 0.8969,
+      "status": "pass"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "P2",
+   "reason": "P1 fails on vintage (older than 3 years)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42011",
+   "county": "Berks",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2251",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BerksCounty_Parcels202601.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BerksCounty/MapServer/6",
+     "terms_class": "restricted",
+     "terms_quote": "may NOT be copied, redistributed, resold, transferred, leased",
+     "terms_basis": "FGDC Use_Constraints carry the Berks General Terms of Use: county property; original-format data may not be copied, redistributed, resold or transferred; derived products must cite the county; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BerksCounty_Parcels202601.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:15:17+00:00",
+      "sha256": "eba3bb666a0a3fa8e230e98d34e4cabba855837662ed591df0f1105bab2e951b",
+      "bytes": 49886,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:15:17+00:00",
+      "sha256": "eba3bb666a0a3fa8e230e98d34e4cabba855837662ed591df0f1105bab2e951b",
+      "bytes": 49886,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:15:18+00:00",
+      "sha256": "3c2e6d9f8606acbe2b2b09d0f788365f6cfc4c80e2a32ac70530c240bb9da5fd",
+      "bytes": 8575,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-01",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "ACREAGE",
+       "nonnull_share": null
+      },
+      "land_value": {
+       "field": "VALULAND",
+       "nonnull_share": null
+      },
+      "building_value": {
+       "field": "VALUBLDG",
+       "nonnull_share": null
+      },
+      "use": {
+       "field": "LANDUSE",
+       "nonnull_share": null
+      },
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (NAME1)",
+      "mailing (FULLMAILAD)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms restricted",
+     "notes": "Berks General Terms of Use bar copying or redistribution of original-format data",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms restricted"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "terms restricted",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42013",
+   "county": "Blair",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2037",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BlairCounty_Parcels202606.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BlairCounty/MapServer/2",
+     "terms_class": "disclaimer-only",
+     "terms_quote": "The data is provided AS IS",
+     "terms_basis": "FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BlairCounty_Parcels202606.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:15:20+00:00",
+      "sha256": "c3c27f9963d90252a1402e2f683d310eeddd4d9dc5cacd49a10e4c84098bb1e6",
+      "bytes": 35198,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:15:20+00:00",
+      "sha256": "c3c27f9963d90252a1402e2f683d310eeddd4d9dc5cacd49a10e4c84098bb1e6",
+      "bytes": 35198,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:15:21+00:00",
+      "sha256": "79c4a5f782846d87ecf292d9b426e6e3542e31d0cfa82ac8bf956f6d4e6ddd37",
+      "bytes": 5592,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-06",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "DEED_AC",
+       "units": "acres",
+       "nonnull_share": null
+      },
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use",
+     "notes": "no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use"
+     }
+    },
+    {
+     "source": "Blair County GIS server",
+     "dataset_url": "https://gis.blaircountypa.gov/server/rest/services/CoB_Web/Parcels_Basic_External/MapServer/0",
+     "metadata_url": null,
+     "service_url": "https://gis.blaircountypa.gov/server/rest/services/CoB_Web/Parcels_Basic_External/MapServer/0",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "not reached",
+     "terms_url": null,
+     "terms_evidence": null,
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:36:52+00:00",
+      "error": "RobotsUnavailable: https://gis.blaircountypa.gov/robots.txt: robots unavailable (URLError); try again later"
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: not reachable: the server's TLS certificate chain does not verify (incomplete chain); verification is never switched off",
+     "notes": "",
+     "not_checked": "not reachable: the server's TLS certificate chain does not verify (incomplete chain); verification is never switched off",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: not reachable: the server's TLS certificate chain does not verify (incomplete chain); verification is never switched off"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "fields: no use",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42015",
+   "county": "Bradford",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1916",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BradfordCounty_Parcels202511.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BradfordCounty/MapServer/5",
+     "terms_class": "open",
+     "terms_quote": "Access_Constraints: None; Use_Constraints: None",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BradfordCounty_Parcels202511.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:15:23+00:00",
+      "sha256": "ba4a02eb371cc0645e6c0302b2261eb0bf88c7b8de0ba78b8045c3de81876914",
+      "bytes": 22338,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:15:23+00:00",
+      "sha256": "ba4a02eb371cc0645e6c0302b2261eb0bf88c7b8de0ba78b8045c3de81876914",
+      "bytes": 22338,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:15:26+00:00",
+      "sha256": "7f6f026646f407b9a31fd8992defc9b4f21184a4b08765685cef1b20e2831ab6",
+      "bytes": 5916,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2025-11",
+     "residential_clause": {
+      "where": "LANDUSE LIKE '101%'",
+      "definition": "single_family_detached",
+      "basis": "D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them"
+     },
+     "fields": {
+      "lot_size": {
+       "field": "ACREAGE",
+       "units": "acres",
+       "nonnull_share": 1.0
+      },
+      "land_value": null,
+      "building_value": null,
+      "use": {
+       "field": "LANDUSE",
+       "nonnull_share": 0.9995
+      },
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (NAME)",
+      "mailing (ADDRESS, CITY, ZIPCODE)"
+     ],
+     "counts": {
+      "at": "2026-10-25T23:41:27+00:00",
+      "lot_size": 18453,
+      "residential": 18453,
+      "total": 34935,
+      "use_present": 34918
+     },
+     "tier": "P2",
+     "reason": "P1 fails on land_value, building_value, year_built",
+     "notes": "No value or year-built fields",
+     "sanity": {
+      "residential_parcels": 18453,
+      "acs_homes": 21214,
+      "acs_measure": "1-unit detached",
+      "acs_vintage": 2024,
+      "k": 0.93,
+      "ratio": 0.9353,
+      "status": "pass"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "P2",
+   "reason": "P1 fails on land_value, building_value, year_built",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42017",
+   "county": "Bucks",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2084",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BucksCountyParcels202605.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BucksCounty/MapServer/17",
+     "terms_class": "open",
+     "terms_quote": "Access_Constraints: None; Use_Constraints: None",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BucksCountyParcels202605.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:15:27+00:00",
+      "sha256": "db40bda76bc721e566d15e852e797261b691286bfeeb5512b7299803073aa609",
+      "bytes": 22844,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:15:27+00:00",
+      "sha256": "db40bda76bc721e566d15e852e797261b691286bfeeb5512b7299803073aa609",
+      "bytes": 22844,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:15:29+00:00",
+      "sha256": "eeb3e0cd4e0e261d905561f8a60fe3ed33bf421fde4c9d46c2d21fc3674ef431",
+      "bytes": 4804,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-05",
+     "residential_clause": {
+      "where": "LAND_USE_C IN ('1001','1002','1003','1004','1005','1007','1009','1010','1011','1012','1018','1020','1021','1031','1032','1050','1051','1056','1057','1058')",
+      "definition": "single_family_detached",
+      "basis": "D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them"
+     },
+     "fields": {
+      "lot_size": {
+       "field": "DEED_AREA",
+       "units": "deed area, text; units not documented",
+       "nonnull_share": 0.9962
+      },
+      "land_value": {
+       "field": "LAND_VALUE",
+       "nonnull_share": 0.9983
+      },
+      "building_value": {
+       "field": "BUILDING_V",
+       "nonnull_share": 0.9991
+      },
+      "use": {
+       "field": "LAND_USE_C",
+       "nonnull_share": 0.9988
+      },
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (OWNER1, OWNER2, CARE_OF)",
+      "site address (ADDRESS)"
+     ],
+     "counts": {
+      "at": "2026-10-25T23:41:27+00:00",
+      "building_value": 157709,
+      "land_value": 157590,
+      "lot_size": 157258,
+      "residential": 157855,
+      "total": 237546,
+      "use_present": 237270
+     },
+     "tier": "P2",
+     "reason": "P1 fails on year_built",
+     "notes": "No year-built field: P2 at most; DEED_AREA is text with undocumented units",
+     "sanity": {
+      "residential_parcels": 157855,
+      "acs_homes": 163200,
+      "acs_measure": "1-unit detached",
+      "acs_vintage": 2024,
+      "k": 0.93,
+      "ratio": 1.0401,
+      "status": "pass"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "P2",
+   "reason": "P1 fails on year_built",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42019",
+   "county": "Butler",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1378",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ButlerCounty_Parcels202304.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ButlerCounty/MapServer/0",
+     "terms_class": "disclaimer-only",
+     "terms_quote": "intended for informational purposes only",
+     "terms_basis": "FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ButlerCounty_Parcels202304.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:15:31+00:00",
+      "sha256": "a188e83c54495d836c2edd558fe46d6b9b89de14a9f5b3b075eb652ef243afbc",
+      "bytes": 27367,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:15:31+00:00",
+      "sha256": "a188e83c54495d836c2edd558fe46d6b9b89de14a9f5b3b075eb652ef243afbc",
+      "bytes": 27367,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:15:33+00:00",
+      "sha256": "013cd16a5c9c9a2ccfa419e8e916610e4cc5a6e1437a0e9b33f5b23974fa7b9c",
+      "bytes": 5442,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2023-04",
+     "residential_clause": {
+      "where": "luc IN ('LRES','D-WL','MOD','SEAS')",
+      "definition": "single_family_detached",
+      "basis": "D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them"
+     },
+     "fields": {
+      "lot_size": {
+       "field": "Shape_Area",
+       "units": "geometry fallback (flagged): polygon area in degrees, needs reprojection",
+       "nonnull_share": 1.0
+      },
+      "land_value": {
+       "field": "Asmtland",
+       "nonnull_share": 1.0
+      },
+      "building_value": {
+       "field": "Asmtbldg",
+       "nonnull_share": 0.9982
+      },
+      "use": {
+       "field": "luc",
+       "nonnull_share": 0.9885
+      },
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (Own1)",
+      "mailing (Paddr1-3)"
+     ],
+     "counts": {
+      "at": "2026-10-25T23:41:27+00:00",
+      "building_value": 56752,
+      "land_value": 56851,
+      "lot_size": 56852,
+      "residential": 56852,
+      "total": 96584,
+      "use_present": 95470
+     },
+     "tier": "P2",
+     "reason": "P1 fails on year_built and vintage; lot size from geometry area (flagged fallback, plan \u00a72)",
+     "notes": "No lot-size field; geometry area is in degrees (EPSG:4269), so the flagged geometry fallback needs reprojection; vintage 2023-04",
+     "sanity": {
+      "residential_parcels": 56852,
+      "acs_homes": 60740,
+      "acs_measure": "1-unit detached",
+      "acs_vintage": 2024,
+      "k": 0.93,
+      "ratio": 1.0064,
+      "status": "pass"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "P2",
+   "reason": "P1 fails on year_built and vintage; lot size from geometry area (flagged fallback, plan \u00a72)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42021",
+   "county": "Cambria",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2168",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CambriaCounty_Parcels202501.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CambriaCounty/MapServer/13",
+     "terms_class": "disclaimer-only",
+     "terms_quote": "the data is for informational purposes only",
+     "terms_basis": "FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CambriaCounty_Parcels202501.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:15:34+00:00",
+      "sha256": "e036c2b7984a551b127c5cd6c2acb2afdfa6a3a33dd720ed799b39f334f9a422",
+      "bytes": 23139,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:15:34+00:00",
+      "sha256": "e036c2b7984a551b127c5cd6c2acb2afdfa6a3a33dd720ed799b39f334f9a422",
+      "bytes": 23139,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:15:36+00:00",
+      "sha256": "43dfaf44d5fd00712f99e897ed2f9cc8f5679f81382b21900115df3065b221af",
+      "bytes": 4436,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2025-01",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "STATEDAREA",
+       "nonnull_share": null
+      },
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use",
+     "notes": "no land-use or class field in the published layer: the tier rule cannot be met; the county's own ArcGIS service is marked restricted (D-042 record)",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "fields: no use",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42023",
+   "county": "Cameron",
+   "candidates": [
+    {
+     "source": "Cameron County ArcGIS Online hosted parcels",
+     "dataset_url": "https://www.arcgis.com/home/item.html?id=8b5ec8a907c94811ad781a33c14f3428",
+     "metadata_url": "https://www.arcgis.com/home/item.html?id=8b5ec8a907c94811ad781a33c14f3428",
+     "service_url": "https://services5.arcgis.com/NN66N9nlzcCXJ9he/ArcGIS/rest/services/Parcels_(September_2025)/FeatureServer/0",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "Item licenseInfo and accessInformation are empty",
+     "terms_url": "https://www.arcgis.com/sharing/rest/content/items/8b5ec8a907c94811ad781a33c14f3428?f=json",
+     "terms_evidence": {
+      "at": "2026-10-25T23:17:06+00:00",
+      "sha256": "32742370eb6d9cd8fe571f39a8861d84d9d077fe58546069879198c224c26878",
+      "bytes": 1288,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:17:07+00:00",
+      "refused": "https://services5.arcgis.com/robots.txt: robots unreadable (HTTP 403)"
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2025-09",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround",
+     "notes": "",
+     "not_checked": "services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42025",
+   "county": "Carbon",
+   "candidates": [
+    {
+     "source": "Carbon County GIS server",
+     "dataset_url": "https://gis.carboncounty.com/arcgis/rest/services/Parcels_Universal/MapServer/0",
+     "metadata_url": null,
+     "service_url": "https://gis.carboncounty.com/arcgis/rest/services/Parcels_Universal/MapServer/0",
+     "terms_class": "disclaimer-only",
+     "terms_quote": "THE COUNTY AND THE MAPPING COMPANIES ASSUME NO LEGAL RESPONSIBILITY",
+     "terms_basis": "Disclaimer-only, confirmed (D-302): licenseInfo of the Carbon County GIS organisation's ArcGIS Online item for this map service (read 2026-10-26, validation/accuracy/truth_unchecked_terms_evidence.json, pipeline/access_extra.yaml PA-truth-carbon-county); the county GIS page stays refused by robots (not worked around); the service carries no licence text",
+     "terms_url": "https://www.arcgis.com/home/item.html?id=1a19ee2da86b4d1a992950627690475a",
+     "terms_evidence": null,
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:17:07+00:00",
+      "sha256": "d1c2ccf21ca1266c2f1ad9d0520c66729f9030b7888fb7a78f7ee1a55739f0c0",
+      "bytes": 12173,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "DeedAcr",
+       "units": "acres",
+       "nonnull_share": null
+      },
+      "land_value": {
+       "field": "LandAsmt",
+       "nonnull_share": null
+      },
+      "building_value": {
+       "field": "BldgAsmt",
+       "nonnull_share": null
+      },
+      "use": {
+       "field": "LandUseCode",
+       "units": "undocumented codes",
+       "nonnull_share": null
+      },
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (Owner, SecondOwner, FirstName, LastName)",
+      "mailing (Address1-3, City, Zip_Code)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "no residential clause for the count queries (D-042 defined none)",
+     "notes": "Terms disclaimer-only, confirmed (D-302); still not usable: LandUseCode has no published code table, so D-042 defined no residential clause and the plan \u00a73 count queries cannot be run; no count query run",
+     "sanity": {
+      "status": "not run",
+      "reason": "no residential clause for the count queries (D-042 defined none)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "no residential clause for the count queries (D-042 defined none)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42027",
+   "county": "Centre",
+   "candidates": [
+    {
+     "source": "Centre County OpenData MapServer (ParcelsPlus)",
+     "dataset_url": "https://gissites4.centrecountypa.gov/arcgis/rest/services/OpenData/MapServer/0",
+     "metadata_url": null,
+     "service_url": "https://gissites4.centrecountypa.gov/arcgis/rest/services/OpenData/MapServer/0",
+     "terms_class": "needs ruling",
+     "terms_quote": "required to read and accept the terms and conditions of the ... License Agreement",
+     "terms_basis": "County GIS Data Policy: all users of county GIS data, whatever the media, must accept a GIS Data License Agreement that is not published online; digital data are otherwise sold per a cost sheet; the open-data site lists parcels as a web service only",
+     "terms_url": "https://www.centrecountypa.gov/204/Data-Policy",
+     "terms_evidence": {
+      "at": "2026-10-25T23:23:56+00:00",
+      "sha256": "00b9e2204746b39a0f46787e9bff9f8e9c5d5004b03c018cf4b7fb80294850f8",
+      "bytes": 91645,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:17:09+00:00",
+      "sha256": "1f67f237b530cc3b364df45b1bab673bbbb70ace5f7f90bfaa941b4450c075bc",
+      "bytes": 6455,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "Cama_acres",
+       "units": "acres",
+       "nonnull_share": null
+      },
+      "land_value": null,
+      "building_value": null,
+      "use": {
+       "field": "Type_",
+       "nonnull_share": null
+      },
+      "year_built": null
+     },
+     "extra_fields": [
+      "living_area (LivingArea)"
+     ],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms needs ruling",
+     "notes": "Fields could reach P2 at most (total value only, no year built); no count query until ruled",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms needs ruling"
+     }
+    },
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1276",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CentreCounty_Parcels202501.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CentreCounty/MapServer/0",
+     "terms_class": "disclaimer-only",
+     "terms_quote": "hereby disclaims any and all liability",
+     "terms_basis": "FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CentreCounty_Parcels202501.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:15:37+00:00",
+      "sha256": "7f9279a4df8246a8dfb64c4522ba292f201de869b2353ade103ce5de948c9926",
+      "bytes": 13999,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:15:37+00:00",
+      "sha256": "7f9279a4df8246a8dfb64c4522ba292f201de869b2353ade103ce5de948c9926",
+      "bytes": 13999,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:15:39+00:00",
+      "sha256": "0663d09519bbb9486a24ba53a0766a3ad3bae9fa5e4bc2dd691b82a3d918be77",
+      "bytes": 5770,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2025-01",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "MAP_ACRES",
+       "nonnull_share": null
+      },
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use",
+     "notes": "no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not allowed (D-302)",
+   "reason": "not allowed for Part C (D-302, Paul 2026-10-26); before the ruling: not usable (terms needs ruling)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42029",
+   "county": "Chester",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1694",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ChesterCounty_Parcels202610.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ChesterCounty/MapServer/11",
+     "terms_class": "restricted",
+     "terms_quote": "Attribution-NonCommercial-ShareAlike (county's own parcels item)",
+     "terms_basis": "PASDA FGDC Use_Constraints: None; but the county's own ArcGIS parcels item (743f6f125f1e41589c0c9841d65a0ade) is licensed CC BY-NC-SA (non-commercial), and the county GIS Access Policy (as recorded in the 2026-10-14 catalog) bars sharing without written consent",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ChesterCounty_Parcels202610.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:15:41+00:00",
+      "sha256": "92832f37225efe2f155fcc7cf400f432ee14d81519c22be639b451a56b2964b6",
+      "bytes": 34901,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:15:41+00:00",
+      "sha256": "92832f37225efe2f155fcc7cf400f432ee14d81519c22be639b451a56b2964b6",
+      "bytes": 34901,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:15:42+00:00",
+      "sha256": "212124aa4794f5a5f7b23ed09b41872cd32d7e4323bb804e61c6d44e132eccc6",
+      "bytes": 8929,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-10",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "ACRE_PLAN_",
+       "nonnull_share": null
+      },
+      "land_value": {
+       "field": "LOT_ASSESS",
+       "nonnull_share": null
+      },
+      "building_value": {
+       "field": "PROP_ASSES",
+       "nonnull_share": null
+      },
+      "use": {
+       "field": "LUC",
+       "nonnull_share": null
+      },
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (OWN1, OWN2)",
+      "mailing (ADDR1-3, ZIP1)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms restricted",
+     "notes": "Unchanged from the catalog: restricted",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms restricted"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "terms restricted",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42031",
+   "county": "Clarion",
+   "candidates": [
+    {
+     "source": "Clarion County GIS server",
+     "dataset_url": "https://gis.co.clarion.pa.us/hosting/rest/services/Parcel_CAMA_/FeatureServer/0",
+     "metadata_url": null,
+     "service_url": "https://gis.co.clarion.pa.us/hosting/rest/services/Parcel_CAMA_/FeatureServer/0",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "not reached",
+     "terms_url": null,
+     "terms_evidence": null,
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:36:57+00:00",
+      "error": "RobotsUnavailable: https://gis.co.clarion.pa.us/robots.txt: robots unavailable (URLError); try again later"
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: not reachable: gis.co.clarion.pa.us does not resolve (DNS); not on PASDA",
+     "notes": "",
+     "not_checked": "not reachable: gis.co.clarion.pa.us does not resolve (DNS); not on PASDA",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: not reachable: gis.co.clarion.pa.us does not resolve (DNS); not on PASDA"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: not reachable: gis.co.clarion.pa.us does not resolve (DNS); not on PASDA",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42033",
+   "county": "Clearfield",
+   "candidates": [
+    {
+     "source": "Clearfield County GIS server",
+     "dataset_url": "https://clearfieldco.org/arcgis/rest/services/PV3/MapServer/6",
+     "metadata_url": null,
+     "service_url": "https://clearfieldco.org/arcgis/rest/services/PV3/MapServer/6",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "not reached",
+     "terms_url": null,
+     "terms_evidence": null,
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:37:01+00:00",
+      "error": "RobotsUnavailable: https://clearfieldco.org/robots.txt: robots unavailable (HTTP 500); try again later"
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: not reachable: clearfieldco.org/robots.txt answers HTTP 500 (guard: robots unavailable); not on PASDA",
+     "notes": "",
+     "not_checked": "not reachable: clearfieldco.org/robots.txt answers HTTP 500 (guard: robots unavailable); not on PASDA",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: not reachable: clearfieldco.org/robots.txt answers HTTP 500 (guard: robots unavailable); not on PASDA"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: not reachable: clearfieldco.org/robots.txt answers HTTP 500 (guard: robots unavailable); not on PASDA",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42035",
+   "county": "Clinton",
+   "candidates": [
+    {
+     "source": "Clinton County GIS server (Testing folder)",
+     "dataset_url": "https://maps.clintoncountypa.gov/arcgis/rest/services/Testing/PARCELS417/MapServer/0",
+     "metadata_url": null,
+     "service_url": "https://maps.clintoncountypa.gov/arcgis/rest/services/Testing/PARCELS417/MapServer/0",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "County website robots.txt answers HTTP 403 (terms pages unreadable through the guard); the state AgMaps item for the service has no licence",
+     "terms_url": "https://www.clintoncountypa.gov/",
+     "terms_evidence": {
+      "at": "2026-10-25T23:22:54+00:00",
+      "refused": "https://www.clintoncountypa.gov/robots.txt: robots unreadable (HTTP 403)"
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:17:16+00:00",
+      "sha256": "90ec93638aa776cc720d3a40e16b40effbc3427e9d24e361de792d2b32193dca",
+      "bytes": 5391,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "AcresDeede",
+       "units": "acres",
+       "nonnull_share": null
+      },
+      "land_value": {
+       "field": "LandValue",
+       "nonnull_share": null
+      },
+      "building_value": {
+       "field": "Improvemen",
+       "nonnull_share": null
+      },
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (OwnerName, MailName1, MailName2)",
+      "mailing (AddressLin, City, Zip)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms unknown",
+     "notes": "No land-use field (ZONING only); terms not found",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms unknown"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "terms unknown",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42037",
+   "county": "Columbia",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2554",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ColumbiaCounty_TaxParcels202402.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ColumbiaCounty/MapServer/2",
+     "terms_class": "open",
+     "terms_quote": "Access_Constraints: None; Use_Constraints: None",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ColumbiaCounty_TaxParcels202402.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:15:48+00:00",
+      "sha256": "096cb93476e59eae69cb3cd8def76bfee4bddc28ab4f9c64b3804539f4486682",
+      "bytes": 24581,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:15:48+00:00",
+      "sha256": "096cb93476e59eae69cb3cd8def76bfee4bddc28ab4f9c64b3804539f4486682",
+      "bytes": 24581,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:15:49+00:00",
+      "sha256": "d5284e13a0e7398efea19cb65d56fc18a303f475d693d30ad112887e7e055495",
+      "bytes": 4350,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2024-02",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use and lot_size",
+     "notes": "PIN and geometry only; no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use and lot_size"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "fields: no use and lot_size",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42039",
+   "county": "Crawford",
+   "candidates": [
+    {
+     "source": "Crawford County CivQuest_Public MapServer",
+     "dataset_url": "https://www.arcgis.com/home/item.html?id=465fbb3560d743d9a4965711a75d6623",
+     "metadata_url": "https://www.arcgis.com/home/item.html?id=465fbb3560d743d9a4965711a75d6623",
+     "service_url": "https://gis.crawfordcountypa.net/arcgis/rest/services/CivQuest_Public/MapServer/1",
+     "terms_class": "needs ruling",
+     "terms_quote": "Upon using any of the data ... you agree to the following disclaimer",
+     "terms_basis": "County open-data item: use binds the user to a linked GIS Web/Data Disclaimer whose PDF returned HTTP 404, so its text was not read; the service description says it holds the unrestricted version; the full dataset is sold at cost (assessment page, data-set pricing)",
+     "terms_url": "https://www.arcgis.com/sharing/rest/content/items/465fbb3560d743d9a4965711a75d6623?f=json",
+     "terms_evidence": {
+      "at": "2026-10-25T23:28:56+00:00",
+      "sha256": "ce23a2797199d3f3a830335c4683477f8925f3c14317eb7f0a173e647a82e874",
+      "bytes": 3575,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:17:17+00:00",
+      "sha256": "acd71601be1f58a19e1350a33f3b132daff85c4d9a618a0b0dae37c0dd4dd467",
+      "bytes": 12612,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "GIS_ACRES",
+       "units": "acres (GIS)",
+       "nonnull_share": null
+      },
+      "land_value": {
+       "field": "PRC_TTL_ASSESS_LND",
+       "nonnull_share": null
+      },
+      "building_value": {
+       "field": "PRC_TTL_ASSESS_BLDG",
+       "nonnull_share": null
+      },
+      "use": {
+       "field": "LND_USE_CODE",
+       "nonnull_share": null
+      },
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (OWN_NAME1, OWN_NAME2, REM_OWN_NAME)",
+      "mailing (MAD_MAIL_*)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms needs ruling",
+     "notes": "The open-data copy itself is on services1.arcgis.com (robots 403); no count query until ruled",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms needs ruling"
+     }
+    },
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1727",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CrawfordCounty_Parcels202403.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CrawfordCounty/MapServer/18",
+     "terms_class": "disclaimer-only",
+     "terms_quote": "Crawford County, PA GIS Web/Data Disclaimer",
+     "terms_basis": "FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CrawfordCounty_Parcels202403.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:15:51+00:00",
+      "sha256": "942cc59e99d0d55c63324969a79fb74231a75fe5c2bc762d87a40c8b9478ea58",
+      "bytes": 25627,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:15:51+00:00",
+      "sha256": "942cc59e99d0d55c63324969a79fb74231a75fe5c2bc762d87a40c8b9478ea58",
+      "bytes": 25627,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:15:52+00:00",
+      "sha256": "e28b61b2325da14327881ab2467606a067e26d7d8c0daa78de29bb5eb819f4a9",
+      "bytes": 4811,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2024-03",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use and lot_size",
+     "notes": "no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use and lot_size"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not allowed (D-302)",
+   "reason": "not allowed for Part C (D-302, Paul 2026-10-26); before the ruling: not usable (terms needs ruling)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42041",
+   "county": "Cumberland",
+   "candidates": [
+    {
+     "source": "Cumberland County Property Assessment MapServer",
+     "dataset_url": "https://gis.ccpa.net/arcgiswebadaptor/rest/services/Property_Assessment/Parcels_Basemap/MapServer/42",
+     "metadata_url": null,
+     "service_url": "https://gis.ccpa.net/arcgiswebadaptor/rest/services/Property_Assessment/Parcels_Basemap/MapServer/42",
+     "terms_class": "disclaimer-only",
+     "terms_quote": "ASSUMES NO LIABILITY ARISING FROM USE OF THESE MAPS OR DATA",
+     "terms_basis": "County GIS web-mapping page disclaimer (public information service; as-is; no liability); the county's open-data 'Tax Parcels' item (6ce565f2f9c04cfaab1e63dc6663ff15) carries the same disclaimer as its licence; packaged countywide data are also sold by Property Mapping",
+     "terms_url": "https://www.cumberlandcountypa.gov/394",
+     "terms_evidence": {
+      "at": "2026-10-25T23:21:48+00:00",
+      "sha256": "136ac790119424b1933303ffd46d615ecbb8d09f06b15b60ffc3339d2b76b8fe",
+      "bytes": 81301,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:17:19+00:00",
+      "sha256": "96f37e0be89ba0822f1321f55244911b0a74b0664984b050d0b377f8cb6ad8e2",
+      "bytes": 9737,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-10",
+     "residential_clause": {
+      "where": "DWELLING_T IN ('Single Family','Modular Home On Foundation')",
+      "definition": "single_family_detached",
+      "basis": "D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them"
+     },
+     "fields": {
+      "lot_size": {
+       "field": "DEEDED_AC",
+       "units": "acres",
+       "nonnull_share": 0.9829
+      },
+      "land_value": {
+       "field": "LAND_VAL",
+       "nonnull_share": 0.983
+      },
+      "building_value": {
+       "field": "BLDG_VAL",
+       "nonnull_share": 0.9988
+      },
+      "use": {
+       "field": "LUC",
+       "nonnull_share": 0.9883
+      },
+      "year_built": {
+       "field": "YEAR_BLT",
+       "nonnull_share": 0.989
+      }
+     },
+     "extra_fields": [
+      "stories (STORY_HEIG)",
+      "dwelling type (DWELLING_T)"
+     ],
+     "personal_fields_present": [
+      "owner (OWNER)"
+     ],
+     "counts": {
+      "at": "2026-10-25T23:41:27+00:00",
+      "building_value": 67188,
+      "land_value": 66125,
+      "lot_size": 66118,
+      "residential": 67270,
+      "total": 104529,
+      "use_present": 103304,
+      "year_built": 66528
+     },
+     "tier": "P1",
+     "reason": "all five fields pass; vintage within 3 years",
+     "notes": "The open-data copy is on services1.arcgis.com (robots 403); the county's own server answers; vintage from the latest edit date (one max() statistic)",
+     "sanity": {
+      "residential_parcels": 67270,
+      "acs_homes": 66917,
+      "acs_measure": "1-unit detached",
+      "acs_vintage": 2024,
+      "k": 0.93,
+      "ratio": 1.0809,
+      "status": "pass"
+     }
+    },
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2026",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CumberlandCounty_TaxParcels202601.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4",
+     "terms_class": "open",
+     "terms_quote": "Access_Constraints: None; Use_Constraints: None",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=CumberlandCounty_TaxParcels202601.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:15:54+00:00",
+      "sha256": "5446e23dfbab5b753ac20fe85e34a9c866c9e8df96e317ee9d359253536c96ad",
+      "bytes": 23829,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:15:54+00:00",
+      "sha256": "5446e23dfbab5b753ac20fe85e34a9c866c9e8df96e317ee9d359253536c96ad",
+      "bytes": 23829,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:15:55+00:00",
+      "sha256": "34014ffaaf83035c9510f5f90fd03693f7efb8eb722435231c033b6b4eab1d85",
+      "bytes": 5001,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-01",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use and lot_size",
+     "notes": "Tax fields only; no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use and lot_size"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "P1",
+   "reason": "all five fields pass; vintage within 3 years",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42043",
+   "county": "Dauphin",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1789",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=DauphinCountyParcels202205.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/DauphinCounty/MapServer/0",
+     "terms_class": "needs ruling",
+     "terms_quote": "For reference use only.",
+     "terms_basis": "FGDC Use_Constraints: reference use only, plus no-warranty language; Purpose: graphical representation for basemapping, thematic mapping and analysis",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=DauphinCountyParcels202205.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:15:57+00:00",
+      "sha256": "a77de662ffb6858ddb5e2a152d9a42ada395e3d58c71380908c02cca41a2577e",
+      "bytes": 35380,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:15:57+00:00",
+      "sha256": "a77de662ffb6858ddb5e2a152d9a42ada395e3d58c71380908c02cca41a2577e",
+      "bytes": 35380,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:15:59+00:00",
+      "sha256": "358365790ba3dd832cff0ea985f26666ddc6289ee9ef91128daa6d8a39c46fea",
+      "bytes": 7526,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2022-05",
+     "residential_clause": {
+      "where": "py_used_co IN ('R01','R02','R03','R04','R05','R06','R08','R10','R33')",
+      "definition": "single_unit_any",
+      "basis": "D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them"
+     },
+     "fields": {
+      "lot_size": {
+       "field": "acres",
+       "nonnull_share": null
+      },
+      "land_value": {
+       "field": "land",
+       "nonnull_share": null
+      },
+      "building_value": {
+       "field": "building",
+       "nonnull_share": null
+      },
+      "use": {
+       "field": "py_used_co",
+       "nonnull_share": null
+      },
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (last_name, first_name)",
+      "mailing (address1, address2, city, zip_code)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms needs ruling",
+     "notes": "Vintage 2022-05 (P2 window); no year built; no count query until ruled",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms needs ruling"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not allowed (D-302)",
+   "reason": "not allowed for Part C (D-302, Paul 2026-10-26); before the ruling: not usable (terms needs ruling)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42045",
+   "county": "Delaware",
+   "candidates": [
+    {
+     "source": "Delaware County Parcels_Public_Access",
+     "dataset_url": "https://www.arcgis.com/home/item.html?id=7a109051917e46939a0b2051afddd5a6",
+     "metadata_url": "https://www.arcgis.com/home/item.html?id=7a109051917e46939a0b2051afddd5a6",
+     "service_url": "https://gis.delcopa.gov/arcgis/rest/services/Parcels/Parcels_Public_Access/FeatureServer/0",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "County site terms page read (no data licence text found in it); the parcels item has no licence",
+     "terms_url": "https://www.delcopa.gov/terms",
+     "terms_evidence": {
+      "at": "2026-10-25T23:24:54+00:00",
+      "sha256": "8d3f8afa4d476685f52b3940abde3a6aa32c0388188217bc5bec3800a60ce222",
+      "bytes": 167015,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:17:21+00:00",
+      "sha256": "b8433e4a79573325b84431af348ba8e37e217fffc1920844ff131cf017f30d41",
+      "bytes": 7165,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-03",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "CALCULATED",
+       "units": "calculated area",
+       "nonnull_share": null
+      },
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms unknown",
+     "notes": "Boundaries with a link to the county real-estate system; no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms unknown"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "terms unknown",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42047",
+   "county": "Elk",
+   "candidates": [
+    {
+     "source": "Elk County IT/GIS page",
+     "dataset_url": null,
+     "metadata_url": null,
+     "service_url": null,
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "County IT/GIS page read: no parcel data or terms",
+     "terms_url": "https://countyofelkpa.gov/elk-county-offices/it-gis/current-projects",
+     "terms_evidence": {
+      "at": "2026-10-25T23:29:32+00:00",
+      "sha256": "5faf6fa762af913bf916a86a276d5257a8ccd2eb539f382f9e209ddeb815e833",
+      "bytes": 408116,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": null,
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: no official parcel source found (not on PASDA; no county service found)",
+     "notes": "",
+     "not_checked": "no official parcel source found (not on PASDA; no county service found)",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: no official parcel source found (not on PASDA; no county service found)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: no official parcel source found (not on PASDA; no county service found)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42049",
+   "county": "Erie",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1742",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ErieCountyParcels202603.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ErieCountyParcels/MapServer/0",
+     "terms_class": "disclaimer-only",
+     "terms_quote": "the data is for informational purposes only",
+     "terms_basis": "FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ErieCountyParcels202603.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:00+00:00",
+      "sha256": "05c7d82229ac7fc5f6143c130a2fae32b9981077a6aa056078cb181bb4f37a09",
+      "bytes": 20497,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:00+00:00",
+      "sha256": "05c7d82229ac7fc5f6143c130a2fae32b9981077a6aa056078cb181bb4f37a09",
+      "bytes": 20497,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:16:02+00:00",
+      "sha256": "3cf14af7f16f1a22ba5701cbfff10fe46ab47b849733bc1314fc4cee95c1d708",
+      "bytes": 4156,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-03",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use and lot_size",
+     "notes": "no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use and lot_size"
+     }
+    },
+    {
+     "source": "Erie County GIS server",
+     "dataset_url": "https://gis.eriecountypa.gov/server/rest/services/Hosted/TaxParcel049_Final_WFL1/FeatureServer/1",
+     "metadata_url": null,
+     "service_url": "https://gis.eriecountypa.gov/server/rest/services/Hosted/TaxParcel049_Final_WFL1/FeatureServer/1",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "not reached",
+     "terms_url": null,
+     "terms_evidence": null,
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:17:23+00:00",
+      "refused": "https://gis.eriecountypa.gov/robots.txt: redirected while being read"
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: guard refused: robots.txt redirects within the host while being read",
+     "notes": "",
+     "not_checked": "guard refused: robots.txt redirects within the host while being read",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: guard refused: robots.txt redirects within the host while being read"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "fields: no use and lot_size",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42051",
+   "county": "Fayette",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2627",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FayetteCounty_Parcels_region202602.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/FayetteCounty/MapServer/2",
+     "terms_class": "open",
+     "terms_quote": "Access_Constraints: None; Use_Constraints: None",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FayetteCounty_Parcels_region202602.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:04+00:00",
+      "sha256": "a456eccd06bf92bac8b7dd29b69e0a61356f250e3db7d2feef763deb75cc084d",
+      "bytes": 11397,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:04+00:00",
+      "sha256": "a456eccd06bf92bac8b7dd29b69e0a61356f250e3db7d2feef763deb75cc084d",
+      "bytes": 11397,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:16:06+00:00",
+      "sha256": "ec388828a4970635ecdca1e6fc557cd220ce04dbbfe22680306e5e116551a26e",
+      "bytes": 3891,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-02",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use and lot_size",
+     "notes": "TAXIDNUM only; no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use and lot_size"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "fields: no use and lot_size",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42053",
+   "county": "Forest",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2647",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ForestCounty_Parcels202602.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ForestCounty/MapServer/3",
+     "terms_class": "open",
+     "terms_quote": "Access_Constraints: None; Use_Constraints: None",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=ForestCounty_Parcels202602.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:08+00:00",
+      "sha256": "670f1d9e0cfe33c8149f5f4363fbbf30de52587e71d14f81c0675141c40f6dbe",
+      "bytes": 33239,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:08+00:00",
+      "sha256": "670f1d9e0cfe33c8149f5f4363fbbf30de52587e71d14f81c0675141c40f6dbe",
+      "bytes": 33239,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:16:09+00:00",
+      "sha256": "ac0b1a2670ddca60e9f2afd377fac214762b349ae1421fb9cdc726eee0e76a12",
+      "bytes": 9687,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-02",
+     "residential_clause": {
+      "where": "PROP_USE IN ('R','S')",
+      "definition": "single_unit_any",
+      "basis": "D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them"
+     },
+     "fields": {
+      "lot_size": {
+       "field": "ACRES",
+       "units": "acres",
+       "nonnull_share": 0.9998
+      },
+      "land_value": {
+       "field": "LAND_VALUE",
+       "nonnull_share": 0.9998
+      },
+      "building_value": {
+       "field": "BLDG_VALUE",
+       "nonnull_share": 0.9942
+      },
+      "use": {
+       "field": "PROP_USE",
+       "nonnull_share": 0.9955
+      },
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (OWNER1, OWNER2_NAM, MAILTO_NAM)",
+      "mailing (ADDR1, ADDR2, CITY, ZIP, MAILTO_*)"
+     ],
+     "counts": {
+      "at": "2026-10-25T23:41:27+00:00",
+      "building_value": 6210,
+      "land_value": 6245,
+      "lot_size": 6245,
+      "residential": 6246,
+      "total": 11320,
+      "use_present": 11269
+     },
+     "tier": "P2",
+     "reason": "P1 fails on year_built",
+     "notes": "No year-built field: P2 at most",
+     "sanity": {
+      "residential_parcels": 6246,
+      "acs_homes": 5790,
+      "acs_measure": "1-unit detached + attached",
+      "acs_vintage": 2024,
+      "k": 0.98,
+      "ratio": 1.1008,
+      "status": "pass"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "P2",
+   "reason": "P1 fails on year_built",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42055",
+   "county": "Franklin",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1794",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FranklinCountyParcels202606.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/FranklinCounty/MapServer/0",
+     "terms_class": "needs ruling",
+     "terms_quote": "Use_Constraints: None (PASDA); county sells its GIS data under signed terms",
+     "terms_basis": "PASDA FGDC Access and Use_Constraints: None; but the county GIS page offers its GIS data for personal and business use only by purchase with a signed Terms and Conditions of Use (free for academic use), and the county's ArcGIS item reads 'use only by written permission' (D-042 record)",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FranklinCountyParcels202606.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:12+00:00",
+      "sha256": "aa9e512366266349a04c36cf6d546217632e2dfe84c78420a1b8872c4d66f0e1",
+      "bytes": 23747,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:12+00:00",
+      "sha256": "aa9e512366266349a04c36cf6d546217632e2dfe84c78420a1b8872c4d66f0e1",
+      "bytes": 23747,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:16:13+00:00",
+      "sha256": "c3028567c9b1a1ead31ed5958f3aafec4f1a69f80b1d1bd7a805994aac67c47f",
+      "bytes": 24537,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-06",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "TOTAL_DEED",
+       "units": "deeded acres",
+       "nonnull_share": null
+      },
+      "land_value": null,
+      "building_value": null,
+      "use": {
+       "field": "LAND_USE_C",
+       "nonnull_share": null
+      },
+      "year_built": {
+       "field": "YEAR_BUILT",
+       "nonnull_share": null
+      }
+     },
+     "extra_fields": [
+      "water (WATER)",
+      "sewer (SEWER)",
+      "stories (CNS_STORIE)",
+      "frontage (FRONTAGE_1)"
+     ],
+     "personal_fields_present": [
+      "owner (OWNER_FNAM, OWNER_LNAM, SECOND_OWN, FULL_OWNER)",
+      "mailing (OWNER_ADDR, OWNER_CITY, OWNER_ZIP)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms needs ruling",
+     "notes": "Land and building value fields are not documented (PRC_TTL_* aliases are bare); no count query until ruled",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms needs ruling"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not allowed (D-304)",
+   "reason": "not allowed for Part C (D-304, Paul 2026-10-26: sold under signed terms, consistent with the other counties sold under signed terms); before the ruling: not usable (terms needs ruling)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42057",
+   "county": "Fulton",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2067",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FultonCounty_Parcels202110.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/FultonCounty/MapServer/0",
+     "terms_class": "open",
+     "terms_quote": "Access_Constraints: None; Use_Constraints: None",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FultonCounty_Parcels202110.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:15+00:00",
+      "sha256": "520c9f1f401a4d6333d6817127674ef62b9544bc3fb2fe74652845460f8195f7",
+      "bytes": 26883,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:15+00:00",
+      "sha256": "520c9f1f401a4d6333d6817127674ef62b9544bc3fb2fe74652845460f8195f7",
+      "bytes": 26883,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:16:17+00:00",
+      "sha256": "505f873b4aa6ed25826be431274e4ebed802a58994f95197e2cb4898ff60b284",
+      "bytes": 4151,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2021-10",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use and lot_size",
+     "notes": "PIN only; vintage 2021-10; no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use and lot_size"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "fields: no use and lot_size",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42059",
+   "county": "Greene",
+   "candidates": [
+    {
+     "source": "Greene County ArcGIS Online hosted TaxParcels",
+     "dataset_url": "https://www.arcgis.com/home/item.html?id=309facd1e6724990ac7ed8eee8a80e69",
+     "metadata_url": "https://www.arcgis.com/home/item.html?id=309facd1e6724990ac7ed8eee8a80e69",
+     "service_url": "https://services7.arcgis.com/0JhPFgxDlwicqVHq/arcgis/rest/services/TaxParcels/FeatureServer/0",
+     "terms_class": "restricted",
+     "terms_quote": "Bulk parcel layer sales and tax maps",
+     "terms_basis": "Item licenseInfo: the county sells the bulk parcel layer and multi-layer query datasets",
+     "terms_url": "https://www.arcgis.com/sharing/rest/content/items/309facd1e6724990ac7ed8eee8a80e69?f=json",
+     "terms_evidence": {
+      "at": "2026-10-25T23:17:23+00:00",
+      "sha256": "2a765e7e0e49d31e8d12c5deb3a2f746a0a71d91cde259e81497f979421682a2",
+      "bytes": 4021,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:17:24+00:00",
+      "refused": "https://services7.arcgis.com/robots.txt: robots unreadable (HTTP 403)"
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: restricted (bulk parcels sold); host also refused (services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround)",
+     "notes": "",
+     "not_checked": "restricted (bulk parcels sold); host also refused (services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround)",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: restricted (bulk parcels sold); host also refused (services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: restricted (bulk parcels sold); host also refused (services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42061",
+   "county": "Huntingdon",
+   "candidates": [
+    {
+     "source": "Huntingdon County ArcGIS Online hosted Property_Lines",
+     "dataset_url": "https://www.arcgis.com/home/item.html?id=abb199124cbb4b6b8808afaf3eb4b62a",
+     "metadata_url": "https://www.arcgis.com/home/item.html?id=abb199124cbb4b6b8808afaf3eb4b62a",
+     "service_url": "https://services3.arcgis.com/liWtJPxLI3mlx8pH/arcgis/rest/services/Property_Lines/FeatureServer/1",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "Item has no licence text",
+     "terms_url": "https://www.arcgis.com/sharing/rest/content/items/abb199124cbb4b6b8808afaf3eb4b62a?f=json",
+     "terms_evidence": {
+      "at": "2026-10-25T23:17:24+00:00",
+      "sha256": "405d6d7533699f7325caab13f0babe889319fc6592ddeced14af719b25641265",
+      "bytes": 1375,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:17:25+00:00",
+      "refused": "https://services3.arcgis.com/robots.txt: robots unreadable (HTTP 403)"
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround",
+     "notes": "",
+     "not_checked": "services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42063",
+   "county": "Indiana",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1943",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=IndianaCountyParcels202311.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/IndianaCounty/MapServer/5",
+     "terms_class": "open",
+     "terms_quote": "Access_Constraints: None; Use_Constraints: None",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=IndianaCountyParcels202311.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:18+00:00",
+      "sha256": "8a8c95f6bc35dba729998782ed7052fa5729a48b3be0275d1d6ad9a1d81fd70d",
+      "bytes": 30007,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:18+00:00",
+      "sha256": "8a8c95f6bc35dba729998782ed7052fa5729a48b3be0275d1d6ad9a1d81fd70d",
+      "bytes": 30007,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:16:20+00:00",
+      "sha256": "0a2525011656a2aff3e993c138a4c5075dd9eb8d542f59028ea54fa8643a5b77",
+      "bytes": 15059,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2023-11",
+     "residential_clause": {
+      "where": "DWELLING_T IN ('DETACH','MODULR')",
+      "definition": "single_family_detached",
+      "basis": "D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them"
+     },
+     "fields": {
+      "lot_size": {
+       "field": "DEEDED_ACR",
+       "units": "acres",
+       "nonnull_share": 0.9993
+      },
+      "land_value": {
+       "field": "NEW_MV_LAN",
+       "nonnull_share": 0.9992
+      },
+      "building_value": {
+       "field": "NEW_MV_BLD",
+       "nonnull_share": 0.9997
+      },
+      "use": {
+       "field": "PROPERTY_T",
+       "nonnull_share": 0.9898
+      },
+      "year_built": null
+     },
+     "extra_fields": [
+      "living_area (LIVING_ARE)",
+      "stories (STORIES_CL)",
+      "sewer (SEWER)",
+      "water (WATER)"
+     ],
+     "personal_fields_present": [
+      "owner (LAST_NAME, FIRST_NAME, CARE_OF)",
+      "mailing (ADDRESS_1, ADDRESS_2, CITY, ZIP)"
+     ],
+     "counts": {
+      "at": "2026-10-25T23:41:27+00:00",
+      "building_value": 24596,
+      "land_value": 24584,
+      "lot_size": 24587,
+      "residential": 24604,
+      "total": 43993,
+      "use_present": 43545
+     },
+     "tier": "P2",
+     "reason": "P1 fails on year_built",
+     "notes": "No year-built field (AGE_GROUP and EFFECTIVE_ are not a year built): P2 at most",
+     "sanity": {
+      "residential_parcels": 24604,
+      "acs_homes": 25112,
+      "acs_measure": "1-unit detached",
+      "acs_vintage": 2024,
+      "k": 0.93,
+      "ratio": 1.0535,
+      "status": "pass"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "P2",
+   "reason": "P1 fails on year_built",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42065",
+   "county": "Jefferson",
+   "candidates": [
+    {
+     "source": "Jefferson County website",
+     "dataset_url": null,
+     "metadata_url": null,
+     "service_url": null,
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "County home page read: no GIS data or terms found",
+     "terms_url": "https://www.jeffersoncountypa.gov/",
+     "terms_evidence": {
+      "at": "2026-10-25T23:29:37+00:00",
+      "sha256": "1bb4264a5a1fe2fc2b155b55e47f94d081860464f4df396ad0b5b3015141a8fd",
+      "bytes": 155095,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": null,
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: no official parcel source found (not on PASDA; the only ArcGIS item found belongs to a regional planning organisation, not the county)",
+     "notes": "",
+     "not_checked": "no official parcel source found (not on PASDA; the only ArcGIS item found belongs to a regional planning organisation, not the county)",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: no official parcel source found (not on PASDA; the only ArcGIS item found belongs to a regional planning organisation, not the county)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: no official parcel source found (not on PASDA; the only ArcGIS item found belongs to a regional planning organisation, not the county)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42067",
+   "county": "Juniata",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=457",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=JuniataCountyParcels202408.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/JuniataCounty/MapServer/0",
+     "terms_class": "restricted",
+     "terms_quote": "For educational/demonstration purposes only.",
+     "terms_basis": "FGDC Use_Constraints: educational and demonstration use only; no redistribution for commercial profit; no reproduction or redistribution without permission; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=JuniataCountyParcels202408.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:21+00:00",
+      "sha256": "9d7eb7c7ccf8e3b26ad1268b200ab13e888a4ecbbb22ac1614f15f72cbe2ff98",
+      "bytes": 29978,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:21+00:00",
+      "sha256": "9d7eb7c7ccf8e3b26ad1268b200ab13e888a4ecbbb22ac1614f15f72cbe2ff98",
+      "bytes": 29978,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:16:23+00:00",
+      "sha256": "660a7f54a477120b00b7868f68224113580f6e670fe2ea2524eaccd6896543c9",
+      "bytes": 8056,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2024-08",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "Assess_Acr",
+       "nonnull_share": null
+      },
+      "land_value": {
+       "field": "Land_Value",
+       "nonnull_share": null
+      },
+      "building_value": {
+       "field": "Improvemen",
+       "nonnull_share": null
+      },
+      "use": null,
+      "year_built": {
+       "field": "Year_Built",
+       "nonnull_share": null
+      }
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (Owners_Nam, Owners_N_1, Owners_N_2, Care_Of)",
+      "mailing (Billing_Ad, Billing__1, City, Zip_Code)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms restricted",
+     "notes": "Also: no redistribution without permission; not for commercial profit",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms restricted"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "terms restricted",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42069",
+   "county": "Lackawanna",
+   "candidates": [
+    {
+     "source": "Lackawanna County GISViewer MapServer",
+     "dataset_url": "https://gis.lackawannacounty.org/arcgis/rest/services/GISViewer/Parcels/MapServer/0",
+     "metadata_url": null,
+     "service_url": "https://gis.lackawannacounty.org/arcgis/rest/services/GISViewer/Parcels/MapServer/0",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "County website redirects to its CMS host, whose robots.txt disallows the project User-Agent; the county's ArcGIS item for the service has no licence",
+     "terms_url": "https://www.lackawannacounty.org",
+     "terms_evidence": {
+      "at": "2026-10-25T23:22:12+00:00",
+      "refused": "https://cms8.revize.com/revize/lackawanna/robots.txt: host cms8.revize.com has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:17:26+00:00",
+      "sha256": "0d8d7efd7f4da5341a58c241794531b722f18e09ff004074b77a0c0bea21f63d",
+      "bytes": 8467,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "ASSESSEDACRES",
+       "units": "acres",
+       "nonnull_share": null
+      },
+      "land_value": {
+       "field": "LANDVALUE",
+       "nonnull_share": null
+      },
+      "building_value": {
+       "field": "IMPROVEDVALUE",
+       "nonnull_share": null
+      },
+      "use": {
+       "field": "DWELLINGTYPE",
+       "units": "dwelling type, not a land-use code",
+       "nonnull_share": null
+      },
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (OWNERNAME)",
+      "mailing (ADDRESS, CITYSTATE, ZIPCODE)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms unknown",
+     "notes": "Terms not found; no year built",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms unknown"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "terms unknown",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42071",
+   "county": "Lancaster",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2215",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=LancasterCountyParcels202609.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/LancasterCounty/MapServer/21",
+     "terms_class": "restricted",
+     "terms_quote": "Intended for illustration and demonstration purposes only.",
+     "terms_basis": "FGDC Use_Constraints: as-is; not to be redistributed for commercial profit; reproduction or redistribution without permission forbidden; Purpose: illustration and demonstration only",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=LancasterCountyParcels202609.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:24+00:00",
+      "sha256": "96617354745c606930feb6c19cee4bb2f8d41319ad8cf04c47face77645a20a4",
+      "bytes": 24271,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:24+00:00",
+      "sha256": "96617354745c606930feb6c19cee4bb2f8d41319ad8cf04c47face77645a20a4",
+      "bytes": 24271,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:16:26+00:00",
+      "sha256": "92a9ee3b3d30aa93bdf23bd699ba4d38f3b41c5a5dd632b365ad9329e649ff5a",
+      "bytes": 3885,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-09",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms restricted",
+     "notes": "Also: reproduction or redistribution without permission is forbidden; layer holds ACCOUNT only. The county hub copy (Parcels_HUBnew) is on services1.arcgis.com (robots 403). Changed class: the catalog had disclaimer-only",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms restricted"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "terms restricted",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42073",
+   "county": "Lawrence",
+   "candidates": [
+    {
+     "source": "Lawrence County TaxParcelCAMA MapServer",
+     "dataset_url": "https://gis.leoc.net:6443/arcgis/rest/services/LAWRENCEGIS/TaxParcelCAMA/MapServer/1",
+     "metadata_url": null,
+     "service_url": "https://gis.leoc.net:6443/arcgis/rest/services/LAWRENCEGIS/TaxParcelCAMA/MapServer/1",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "County home page read: GIS search links only (county ArcGIS Online organisation and a property-search vendor); no data terms found; the service has no licence text",
+     "terms_url": "https://lawrencecountypa.gov/",
+     "terms_evidence": {
+      "at": "2026-10-25T23:26:01+00:00",
+      "sha256": "84ddc3958d3d80293f3a7ac7b4410a1dec7aeb4764d25f7fc7ae8a6a9f0734e3",
+      "bytes": 107989,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:17:27+00:00",
+      "sha256": "f632d2665df76d9a3177ca6d138d5e5158686acdcf4c31d95e124efb644d6df7",
+      "bytes": 16917,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "ACREAGE",
+       "units": "acres",
+       "nonnull_share": null
+      },
+      "land_value": {
+       "field": "LAND_VALUE",
+       "nonnull_share": null
+      },
+      "building_value": {
+       "field": "BUILDING_VALUE",
+       "nonnull_share": null
+      },
+      "use": {
+       "field": "PROP_TYPE",
+       "nonnull_share": null
+      },
+      "year_built": {
+       "field": "YR_BUILT",
+       "nonnull_share": null
+      }
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (PRIMARY_OWNER)",
+      "mailing (ADDRESS1, ADDRESS2, CITY, ZIP)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms unknown",
+     "notes": "Terms not found, so not usable; no count query run",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms unknown"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "terms unknown",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42075",
+   "county": "Lebanon",
+   "candidates": [
+    {
+     "source": "Lebanon County GIS data request form",
+     "dataset_url": null,
+     "metadata_url": null,
+     "service_url": null,
+     "terms_class": "restricted",
+     "terms_quote": "Land Base Data Set ($700.00) - County Wide - Parcels",
+     "terms_basis": "Bulk parcels sold by request form; the viewer service is proxied through utility.arcgis.com (excluded, plan \u00a71)",
+     "terms_url": "https://www.lebanoncountypa.gov/getmedia/c45d151b-f681-4a40-8279-b5a40581e8cf/LebCo_GIS_Countywide_DataRequestForm.pdf",
+     "terms_evidence": {
+      "at": "2026-10-25T23:29:31+00:00",
+      "sha256": "65541580e03246a0bacf35d4d2ad59c81d31bae5c1bcec3d237fb2022b3ca5b0",
+      "bytes": 147617,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": null,
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: restricted (sold by request form)",
+     "notes": "",
+     "not_checked": "restricted (sold by request form)",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: restricted (sold by request form)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: restricted (sold by request form)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42077",
+   "county": "Lehigh",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2065",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=LehighCounty_Parcels202108.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/LehighCounty/MapServer/5",
+     "terms_class": "open",
+     "terms_quote": "Access_Constraints: None; Use_Constraints: None",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=LehighCounty_Parcels202108.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:27+00:00",
+      "sha256": "e19af8d1b02472c42f7dfaa9ed2c2f438574195589f3de7e34d633362af3db65",
+      "bytes": 25296,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:27+00:00",
+      "sha256": "e19af8d1b02472c42f7dfaa9ed2c2f438574195589f3de7e34d633362af3db65",
+      "bytes": 25296,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:16:29+00:00",
+      "sha256": "cf6a4d66c62f1d3206ded41e5d90b80040d44d2aebe9343688f467879a87095c",
+      "bytes": 4344,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2021-08",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use and lot_size",
+     "notes": "Vintage 2021-08; PIN and site address only; no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use and lot_size"
+     }
+    },
+    {
+     "source": "Lehigh County assessment parcels (ArcGIS Online)",
+     "dataset_url": "https://www.arcgis.com/home/item.html?id=2a45759ec4fb4a9fbd1d75d6d43fc4b5",
+     "metadata_url": "https://www.arcgis.com/home/item.html?id=2a45759ec4fb4a9fbd1d75d6d43fc4b5",
+     "service_url": "https://services1.arcgis.com/XWDNR4PQlDQwrRCL/arcgis/rest/services/ATestParcel/FeatureServer/0",
+     "terms_class": "restricted",
+     "terms_quote": "For use in Lehigh County Domains only",
+     "terms_basis": "Item licenseInfo",
+     "terms_url": "https://www.arcgis.com/sharing/rest/content/items/2a45759ec4fb4a9fbd1d75d6d43fc4b5?f=json",
+     "terms_evidence": {
+      "at": "2026-10-25T23:17:29+00:00",
+      "sha256": "fc19a24a7644dddbc1eed14409761e81f0878b4bfb647ea8d9ed3ee285deaa5a",
+      "bytes": 2058,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:17:29+00:00",
+      "refused": "https://services1.arcgis.com/robots.txt: robots unreadable (HTTP 403)"
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: restricted; host also refused (robots 403)",
+     "notes": "",
+     "not_checked": "restricted; host also refused (robots 403)",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: restricted; host also refused (robots 403)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "fields: no use and lot_size",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42079",
+   "county": "Luzerne",
+   "candidates": [
+    {
+     "source": "Luzerne County GIS/Mapping",
+     "dataset_url": "https://gis.luzernecounty.org/server/rest/services/PublicMap/MapServer/1",
+     "metadata_url": null,
+     "service_url": "https://gis.luzernecounty.org/server/rest/services/PublicMap/MapServer/1",
+     "terms_class": "restricted",
+     "terms_quote": "Fill out the GIS Terms and Conditions 2026 form.",
+     "terms_basis": "GIS data by data request form, a terms-and-conditions form and the 2026 fee schedule; a subscription portal sits beside the free viewer",
+     "terms_url": "https://www.luzernecounty.org/1229/How-do-I-get-GIS-Data",
+     "terms_evidence": {
+      "at": "2026-10-25T23:26:34+00:00",
+      "sha256": "efd0a9479bb81ae52c059de6b05892aa6e65faa3b27057bdeca4d3efd80371a5",
+      "bytes": 97894,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:17:29+00:00",
+      "sha256": "4b11f773cd6623d9d8947c293a0ba28587335322a52069ca5e143b949beb55a9",
+      "bytes": 7709,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": {
+       "field": "Land_FAV",
+       "nonnull_share": null
+      },
+      "building_value": {
+       "field": "Building_FAV",
+       "nonnull_share": null
+      },
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (PUB_OWNER, PUB_CareOf)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: restricted (fee and terms form)",
+     "notes": "",
+     "not_checked": "restricted (fee and terms form)",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: restricted (fee and terms form)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: restricted (fee and terms form)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42081",
+   "county": "Lycoming",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1278",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=LycomingCountyParcels202603.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/LycomingCounty/MapServer/0",
+     "terms_class": "open",
+     "terms_quote": "Access_Constraints: None; Use_Constraints: None",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=LycomingCountyParcels202603.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:30+00:00",
+      "sha256": "3eea430bd160520d76dc0ea2966086bad9ff9d38a77959b560e8fdcce5a8534f",
+      "bytes": 23256,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:30+00:00",
+      "sha256": "3eea430bd160520d76dc0ea2966086bad9ff9d38a77959b560e8fdcce5a8534f",
+      "bytes": 23256,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:16:32+00:00",
+      "sha256": "891affd60e65ed36f8b4444d8f4f467c53797b4a08dd03bf6d16de380a62c036",
+      "bytes": 4624,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-03",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "DEED_ACRES",
+       "units": "acres",
+       "nonnull_share": null
+      },
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use",
+     "notes": "no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use"
+     }
+    },
+    {
+     "source": "Lycoming County Parcels MapServer",
+     "dataset_url": "https://gis.lyco.org/arcgis/rest/services/Parcels/MapServer/4",
+     "metadata_url": null,
+     "service_url": "https://gis.lyco.org/arcgis/rest/services/Parcels/MapServer/4",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "County site redirects to a new host (lycomingcountypa.gov) that the audit did not read; the service has no licence text",
+     "terms_url": "https://www.lyco.org/",
+     "terms_evidence": {
+      "at": "2026-10-25T23:24:33+00:00",
+      "refused": "https://lycomingcountypa.gov/: host lycomingcountypa.gov has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:17:31+00:00",
+      "sha256": "05ddc7c2841f439a6bac10db42872ebef73f597006f69476a5ade7ee5439f0df",
+      "bytes": 5736,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "DEED_ACRES",
+       "units": "acres",
+       "nonnull_share": null
+      },
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (FULL_NAME)",
+      "mailing (OWNER_ADD, OWNER_CITY, OWNER_ZIP)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms unknown",
+     "notes": "no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms unknown"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "fields: no use",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42083",
+   "county": "McKean",
+   "candidates": [
+    {
+     "source": "McKean County GIS server",
+     "dataset_url": "https://gismaps.mckeancountypa.org/arcgis/rest/services/BPV2_Parcels/MapServer/0",
+     "metadata_url": null,
+     "service_url": "https://gismaps.mckeancountypa.org/arcgis/rest/services/BPV2_Parcels/MapServer/0",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "not reached",
+     "terms_url": "https://www.mckeancountypa.gov/departments/gis/",
+     "terms_evidence": {
+      "at": "2026-10-25T23:29:40+00:00",
+      "refused": "https://cms6.revize.com/revize/mckeancountypa/robots.txt: host cms6.revize.com has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:37:55+00:00",
+      "error": "RobotsUnavailable: https://gismaps.mckeancountypa.org/robots.txt: robots unavailable (URLError); try again later"
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: not reachable: gismaps.mckeancountypa.org timed out; the county GIS page redirects to a CMS host not read; not on PASDA",
+     "notes": "",
+     "not_checked": "not reachable: gismaps.mckeancountypa.org timed out; the county GIS page redirects to a CMS host not read; not on PASDA",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: not reachable: gismaps.mckeancountypa.org timed out; the county GIS page redirects to a CMS host not read; not on PASDA"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: not reachable: gismaps.mckeancountypa.org timed out; the county GIS page redirects to a CMS host not read; not on PASDA",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42085",
+   "county": "Mercer",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1793",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MercerCounty_TaxParcels202603.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MercerCounty/MapServer/0",
+     "terms_class": "disclaimer-only",
+     "terms_quote": "the data is for informational purposes only",
+     "terms_basis": "FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MercerCounty_TaxParcels202603.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:33+00:00",
+      "sha256": "1b413fa2624fdff1b9a1b69cf1de64e72e6b77466509554985788a9c2246195d",
+      "bytes": 25108,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:33+00:00",
+      "sha256": "1b413fa2624fdff1b9a1b69cf1de64e72e6b77466509554985788a9c2246195d",
+      "bytes": 25108,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:16:35+00:00",
+      "sha256": "f25720bf158153311c6998b9fb715095ed61c512979f819ce72e79a25ce2f4d1",
+      "bytes": 4680,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-03",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "Acreage",
+       "units": "acres",
+       "nonnull_share": null
+      },
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (Comb_Owner, Comb_Own_1)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use",
+     "notes": "The county states the PASDA copy has many fields redacted; no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use"
+     }
+    },
+    {
+     "source": "Mercer County Land_Records_Publishing MapServer",
+     "dataset_url": "https://gis.mercercountypa.gov/mercserver/rest/services/Land_Records_Publishing/MapServer/2",
+     "metadata_url": null,
+     "service_url": "https://gis.mercercountypa.gov/mercserver/rest/services/Land_Records_Publishing/MapServer/2",
+     "terms_class": "restricted",
+     "terms_quote": "personal, or in the case of business, internal use of the licensed data",
+     "terms_basis": "County GIS Data Request terms: parcels with CAMA are sold; signed agreement; no copying or redistribution",
+     "terms_url": "https://www.mercercountypa.gov/GIS/Forms/Mercer.County.GIS.Data.Request.Form.pdf",
+     "terms_evidence": {
+      "at": "2026-10-25T23:22:45+00:00",
+      "sha256": "70f772bd459979c5bd275a4045a2a6406d2ab818f0f912b0ed0481749dce3fa6",
+      "bytes": 2330600,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:18:03+00:00",
+      "sha256": "34bb273c02178f47375f47756c80216faa7f8a30e7cea12449d92657085915d4",
+      "bytes": 9263,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: restricted (sold, signed internal-use agreement)",
+     "notes": "",
+     "not_checked": "restricted (sold, signed internal-use agreement)",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: restricted (sold, signed internal-use agreement)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "fields: no use",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42087",
+   "county": "Mifflin",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1791",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MifflinCountyParcels202509.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MifflinCounty/MapServer/0",
+     "terms_class": "disclaimer-only",
+     "terms_quote": "the data is for informational purposes only",
+     "terms_basis": "FGDC Use_Constraints: as-is, no-warranty and no-reliance language only; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MifflinCountyParcels202509.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:37+00:00",
+      "sha256": "b704a8531d350d999ea3a05475141b032071a4f795ca08aa7d2a808a1b529da2",
+      "bytes": 25619,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:37+00:00",
+      "sha256": "b704a8531d350d999ea3a05475141b032071a4f795ca08aa7d2a808a1b529da2",
+      "bytes": 25619,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:16:40+00:00",
+      "sha256": "3c61c9d30adf14c7e64932b44f6784ee5bc77c25e4d02d8df6010d898a289b73",
+      "bytes": 4044,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2025-09",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "DEED_ACRES",
+       "units": "acres",
+       "nonnull_share": null
+      },
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use",
+     "notes": "no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use"
+     }
+    },
+    {
+     "source": "Mifflin County hosted parcels",
+     "dataset_url": "https://gis.mifflincountypa.gov/arcgis/rest/services/Hosted/parcels_101326/FeatureServer/0",
+     "metadata_url": null,
+     "service_url": "https://gis.mifflincountypa.gov/arcgis/rest/services/Hosted/parcels_101326/FeatureServer/0",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "not reached",
+     "terms_url": null,
+     "terms_evidence": null,
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:18:05+00:00",
+      "sha256": "3a5833b82cbe6a06a47c30047d94be886deda8a57843ae0e2bc6ec4d67f54fef",
+      "bytes": 65,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: service answers 'Service not found' (moved or removed)",
+     "notes": "",
+     "not_checked": "service answers 'Service not found' (moved or removed)",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: service answers 'Service not found' (moved or removed)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "fields: no use",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42089",
+   "county": "Monroe",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2024",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MonroeCounty_Parcels202203.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MonroeCounty/MapServer/1",
+     "terms_class": "open",
+     "terms_quote": "Access_Constraints: None; Use_Constraints: None",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MonroeCounty_Parcels202203.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:41+00:00",
+      "sha256": "f735d46115360f38a2754e56228f22231218100ec998d402659a8c2aa6771935",
+      "bytes": 24445,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:41+00:00",
+      "sha256": "f735d46115360f38a2754e56228f22231218100ec998d402659a8c2aa6771935",
+      "bytes": 24445,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:16:43+00:00",
+      "sha256": "dd77e4bcf1cca8d7a5aa4649636160528ecd6fd2a10ec682b9368505a696fa8c",
+      "bytes": 3871,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2022-03",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use and lot_size",
+     "notes": "Map number only; vintage 2022-03; no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use and lot_size"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "fields: no use and lot_size",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42091",
+   "county": "Montgomery",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1960",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MontgomeryCounty_Parcels202512.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14",
+     "terms_class": "open",
+     "terms_quote": "Access_Constraints: None; Use_Constraints: None",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MontgomeryCounty_Parcels202512.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:44+00:00",
+      "sha256": "406f5c3ade12dbd7a2863adbadd2e7a49a97473983eab2c87551bf09eed96cb9",
+      "bytes": 34016,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:44+00:00",
+      "sha256": "406f5c3ade12dbd7a2863adbadd2e7a49a97473983eab2c87551bf09eed96cb9",
+      "bytes": 34016,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:16:46+00:00",
+      "sha256": "d87b576d773c7e18de6f629f13042572217454ee5af4e41f677705d3c940c26c",
+      "bytes": 14838,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2025-12",
+     "residential_clause": {
+      "where": "LAND_USE='1101' AND STYLE NOT IN ('10','09','04','23','15',' ')",
+      "definition": "single_family_detached",
+      "basis": "D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them"
+     },
+     "fields": {
+      "lot_size": {
+       "field": "LAND_ACRES",
+       "units": "acres",
+       "nonnull_share": 1.0
+      },
+      "land_value": null,
+      "building_value": null,
+      "use": {
+       "field": "LAND_USE",
+       "nonnull_share": 0.974
+      },
+      "year_built": {
+       "field": "YEAR_BUILT",
+       "nonnull_share": 0.9946
+      }
+     },
+     "extra_fields": [
+      "frontage (FRONTFT)",
+      "living_area (SFLA)",
+      "stories (STORIES)",
+      "utility (UTIL1-3)"
+     ],
+     "personal_fields_present": [
+      "owner (OWN1, OWN2, CAREOF)",
+      "mailing (ADDR1-3, ZIP1_ZIP2)"
+     ],
+     "counts": {
+      "at": "2026-10-25T23:41:27+00:00",
+      "lot_size": 176576,
+      "residential": 176579,
+      "total": 309732,
+      "use_present": 301681,
+      "year_built": 175628
+     },
+     "tier": "P2",
+     "reason": "P1 fails on land_value, building_value",
+     "notes": "Total appraisal only (TOTAL_APPR): no separate land and building values, so P2 at most",
+     "sanity": {
+      "residential_parcels": 176579,
+      "acs_homes": 185742,
+      "acs_measure": "1-unit detached",
+      "acs_vintage": 2024,
+      "k": 0.93,
+      "ratio": 1.0222,
+      "status": "pass"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "P2",
+   "reason": "P1 fails on land_value, building_value",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42093",
+   "county": "Montour",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2558",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MontourCounty_TaxParcels202402.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MontourCounty/MapServer/2",
+     "terms_class": "open",
+     "terms_quote": "Access_Constraints: None; Use_Constraints: None",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=MontourCounty_TaxParcels202402.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:47+00:00",
+      "sha256": "b57424e2cd11f93662cd1eac651c616170de2e4e2d4eec6c666d3b691ba35ad2",
+      "bytes": 24576,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:47+00:00",
+      "sha256": "b57424e2cd11f93662cd1eac651c616170de2e4e2d4eec6c666d3b691ba35ad2",
+      "bytes": 24576,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:16:49+00:00",
+      "sha256": "09aa03620afdcaaefa4a2f8bebefa60394b39ce7cf3a5389b2c323001ada3c9f",
+      "bytes": 4348,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2024-02",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use and lot_size",
+     "notes": "PIN only; no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use and lot_size"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "fields: no use and lot_size",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42095",
+   "county": "Northampton",
+   "candidates": [
+    {
+     "source": "Northampton County Land_Records_LGM MapServer",
+     "dataset_url": "https://gis.northamptoncounty.org/arcgisweb/rest/services/Assessment_Services/Land_Records_LGM/MapServer/0",
+     "metadata_url": null,
+     "service_url": "https://gis.northamptoncounty.org/arcgisweb/rest/services/Assessment_Services/Land_Records_LGM/MapServer/0",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "County website not reachable through the guard (TLS hostname mismatch on www, robots unavailable without it); the service has no licence text",
+     "terms_url": "https://northamptoncounty.org/",
+     "terms_evidence": {
+      "at": "2026-10-25T23:38:28+00:00",
+      "error": "RobotsUnavailable: https://northamptoncounty.org/robots.txt: robots unavailable (URLError); try again later"
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:18:06+00:00",
+      "sha256": "b47d474f72e2dbf936e76f669498efa787b0c86585713c6df6c0ffe1e90cb3e2",
+      "bytes": 9091,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "ASMT_ACREAGE",
+       "units": "acres",
+       "nonnull_share": null
+      },
+      "land_value": {
+       "field": "LAND_VALUE",
+       "nonnull_share": null
+      },
+      "building_value": {
+       "field": "BLDG_VALUE",
+       "nonnull_share": null
+      },
+      "use": {
+       "field": "LUC",
+       "nonnull_share": null
+      },
+      "year_built": {
+       "field": "YEAR_BUILT",
+       "nonnull_share": null
+      }
+     },
+     "extra_fields": [
+      "living_area (SQFT_LIVING_AREA)",
+      "stories (NUMBER_OF_STORIES)"
+     ],
+     "personal_fields_present": [
+      "owner (OWNERS_NAME_1, OWNERS_NAME_2)",
+      "mailing (MAIL_ADDRESS_1-3)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms unknown",
+     "notes": "Terms not found, so not usable; no count query run",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms unknown"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "terms unknown",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42097",
+   "county": "Northumberland",
+   "candidates": [
+    {
+     "source": "Northumberland County GIS server",
+     "dataset_url": "https://gis.norrycopa.net/arcgis/rest/services/Parcels/MapServer/2",
+     "metadata_url": null,
+     "service_url": "https://gis.norrycopa.net/arcgis/rest/services/Parcels/MapServer/2",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "not reached",
+     "terms_url": null,
+     "terms_evidence": null,
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:39:03+00:00",
+      "error": "RobotsUnavailable: https://gis.norrycopa.net/robots.txt: robots unavailable (URLError); try again later"
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: not reachable: the server's TLS certificate chain does not verify; not on PASDA",
+     "notes": "",
+     "not_checked": "not reachable: the server's TLS certificate chain does not verify; not on PASDA",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: not reachable: the server's TLS certificate chain does not verify; not on PASDA"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: not reachable: the server's TLS certificate chain does not verify; not on PASDA",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42099",
+   "county": "Perry",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1910",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=PerryCountyParcels202108.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/PerryCounty/MapServer/1",
+     "terms_class": "open",
+     "terms_quote": "Access_Constraints: None; Use_Constraints: None",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=PerryCountyParcels202108.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:50+00:00",
+      "sha256": "d0f26fe53ace94c14243599963ad8f8bc92011a13fdf213633eef5a450546fcf",
+      "bytes": 23167,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:50+00:00",
+      "sha256": "d0f26fe53ace94c14243599963ad8f8bc92011a13fdf213633eef5a450546fcf",
+      "bytes": 23167,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:16:52+00:00",
+      "sha256": "58ab4e1edd4fafd54fb1f8c602b70884f9a08a74aa545a05ef2540a13f5d306d",
+      "bytes": 3856,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2021-08",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use and lot_size",
+     "notes": "PIN only; vintage 2021-08; no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use and lot_size"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "fields: no use and lot_size",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42101",
+   "county": "Philadelphia",
+   "candidates": [
+    {
+     "source": "OpenDataPhilly: OPA properties (opa_properties_public, Carto SQL)",
+     "dataset_url": "https://opendataphilly.org/datasets/philadelphia-properties-and-assessment-history/",
+     "metadata_url": null,
+     "service_url": "https://phl.carto.com/api/v2/sql",
+     "terms_class": "open",
+     "terms_quote": "Browsing City data on this site constitutes acceptance of the license",
+     "terms_basis": "City of Philadelphia License (plan \u00a73 class open): as-is, hold-harmless and City reserves rights; acceptance is by browsing, with no click-through step",
+     "terms_url": "https://opendataphilly.org/datasets/philadelphia-properties-and-assessment-history/",
+     "terms_evidence": {
+      "at": "2026-10-25T23:25:11+00:00",
+      "sha256": "c4488079fb733176f09496255ae3f36a28106a6d4d7809d234ec39c5106fc887",
+      "bytes": 20162,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": null,
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-10",
+     "residential_clause": {
+      "where": "category_code='1' AND building_code_description LIKE 'DET%'",
+      "definition": "single_family_detached",
+      "basis": "D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them"
+     },
+     "fields": {
+      "lot_size": {
+       "field": "total_area",
+       "units": "sq ft",
+       "nonnull_share": 0.9996
+      },
+      "land_value": {
+       "field": "taxable_land + exempt_land",
+       "nonnull_share": 0.9999
+      },
+      "building_value": {
+       "field": "taxable_building + exempt_building",
+       "nonnull_share": 0.9997
+      },
+      "use": {
+       "field": "category_code",
+       "nonnull_share": 1.0
+      },
+      "year_built": {
+       "field": "year_built",
+       "nonnull_share": 0.9983
+      }
+     },
+     "extra_fields": [
+      "frontage (frontage)",
+      "living_area (total_livable_area)",
+      "stories (number_stories)",
+      "utility (sewer, utility)"
+     ],
+     "personal_fields_present": [
+      "owner (owner_1, owner_2)",
+      "mailing (mailing_address_1, mailing_address_2, mailing_care_of, mailing_street, mailing_city_state, mailing_zip)"
+     ],
+     "counts": {
+      "at": "2026-10-25T23:41:27+00:00",
+      "building_value": 27126,
+      "land_value": 27130,
+      "lot_size": 27122,
+      "residential": 27133,
+      "total": 583717,
+      "use_present": 583717,
+      "year_built": 27088
+     },
+     "tier": "P1",
+     "reason": "all five fields pass; vintage within 3 years",
+     "notes": "Rowhouse-dominant county (D-042): detached counts sit far below ACS detached homes",
+     "sanity": {
+      "residential_parcels": 27133,
+      "acs_homes": 63292,
+      "acs_measure": "1-unit detached",
+      "acs_vintage": 2024,
+      "k": 0.93,
+      "ratio": 0.461,
+      "status": "flagged",
+      "explained": "rowhouse-dominant county (attached >= 50% of single-unit homes): ACS over-reports detached homes (D-042)"
+     }
+    },
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=462",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=Philadelphia_DOR_Parcels_202402.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CityPhilly/MapServer/14",
+     "terms_class": "restricted",
+     "terms_quote": "granted to City of Philadelphia employees and those who are given special permission",
+     "terms_basis": "FGDC Access_Constraints: City employees and those given special permission only; Use_Constraints as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=Philadelphia_DOR_Parcels_202402.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:15:44+00:00",
+      "sha256": "c82ddbc60c329a032943cebd8ac0c743e242649118e8208373a4928e8f8f0d31",
+      "bytes": 63427,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:15:44+00:00",
+      "sha256": "c82ddbc60c329a032943cebd8ac0c743e242649118e8208373a4928e8f8f0d31",
+      "bytes": 63427,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:15:45+00:00",
+      "sha256": "eef2824a4ddb489404db9f57a526577f563174ca73a0aa0ce54a3aba3431d2cd",
+      "bytes": 7672,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2024-02",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms restricted",
+     "notes": "PASDA copy (DOR 2024): access constraint",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms restricted"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "P1",
+   "reason": "all five fields pass; vintage within 3 years",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42103",
+   "county": "Pike",
+   "candidates": [
+    {
+     "source": "Pike County PikeCo_Parcels MapServer",
+     "dataset_url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/1",
+     "metadata_url": null,
+     "service_url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/1",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "not reached",
+     "terms_url": null,
+     "terms_evidence": null,
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:18:09+00:00",
+      "refused": "https://gis.pikepa.org/robots.txt: redirected while being read"
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: guard refused: robots.txt redirects to a viewer page on the same host (unreadable rules)",
+     "notes": "",
+     "not_checked": "guard refused: robots.txt redirects to a viewer page on the same host (unreadable rules)",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: guard refused: robots.txt redirects to a viewer page on the same host (unreadable rules)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: guard refused: robots.txt redirects to a viewer page on the same host (unreadable rules)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42105",
+   "county": "Potter",
+   "candidates": [
+    {
+     "source": "Potter County GIS data request terms",
+     "dataset_url": "https://maps.pottercountypa.net/arcgis/rest/services/TaxParcel/TaxParcels/MapServer/0",
+     "metadata_url": null,
+     "service_url": "https://maps.pottercountypa.net/arcgis/rest/services/TaxParcel/TaxParcels/MapServer/0",
+     "terms_class": "restricted",
+     "terms_quote": "personal, or in the case of business, internal use of the licensed data",
+     "terms_basis": "Data request form and licence: internal use only; no copying or redistribution",
+     "terms_url": "https://pottercountypa.gov/Documents/Departments/GIS%20Planning%20Community%20Development/GIS/GIS_Assessment_Agreement.pdf?t=202602050817430",
+     "terms_evidence": {
+      "at": "2026-10-25T23:27:29+00:00",
+      "sha256": "daf7ac079b8b528f105835aaa650a5d2a28d0ded102ceb3c7afbf02d4dec1e48",
+      "bytes": 253424,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:18:09+00:00",
+      "sha256": "2838b5fa232a5a554c0ceed455b5e066c6c24373e9fa2a274e065a5a0db1a89e",
+      "bytes": 8159,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: restricted (licence agreement, internal use)",
+     "notes": "",
+     "not_checked": "restricted (licence agreement, internal use)",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: restricted (licence agreement, internal use)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: restricted (licence agreement, internal use)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42107",
+   "county": "Schuylkill",
+   "candidates": [
+    {
+     "source": "Schuylkill County",
+     "dataset_url": "https://services1.arcgis.com/5X0VJhfr7n6bBVwH/arcgis/rest/services/Parcels/FeatureServer/0",
+     "metadata_url": null,
+     "service_url": "https://services1.arcgis.com/5X0VJhfr7n6bBVwH/arcgis/rest/services/Parcels/FeatureServer/0",
+     "terms_class": "restricted",
+     "terms_quote": "",
+     "terms_basis": "County website robots.txt disallows the project User-Agent; the 2026-10-14 catalog recorded bulk parcels as sold; the hosted service is on services1.arcgis.com",
+     "terms_url": "https://www.co.schuylkill.pa.us",
+     "terms_evidence": {
+      "at": "2026-10-25T23:29:49+00:00",
+      "refused": "https://www.co.schuylkill.pa.us: disallowed by https://www.co.schuylkill.pa.us/robots.txt for the project User-Agent"
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:18:11+00:00",
+      "refused": "https://services1.arcgis.com/robots.txt: robots unreadable (HTTP 403)"
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: county site robots disallow; hosted service refused (services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround)",
+     "notes": "",
+     "not_checked": "county site robots disallow; hosted service refused (services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround)",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: county site robots disallow; hosted service refused (services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: county site robots disallow; hosted service refused (services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42109",
+   "county": "Snyder",
+   "candidates": [
+    {
+     "source": "Snyder County land records (Union County GIS server)",
+     "dataset_url": "https://gis.unionco.org/server/rest/services/LandRecords/Snyder_Land_Records_3_6_26_Update/MapServer/1",
+     "metadata_url": null,
+     "service_url": "https://gis.unionco.org/server/rest/services/LandRecords/Snyder_Land_Records_3_6_26_Update/MapServer/1",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "County GIS page links the shared Union County GIS viewer and hub only; no data terms found; the service has no licence text",
+     "terms_url": "https://www.snydercounty.org/community-resources/geographic-info-system-gis/",
+     "terms_evidence": {
+      "at": "2026-10-25T23:25:09+00:00",
+      "sha256": "7cb973fa37f4b8e9e188b44ca52307e93139991aa3fa0a1068925f88e3b45561",
+      "bytes": 73264,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:18:11+00:00",
+      "sha256": "3b4c3a63b286afea830162abd9c3abdc30bd8bc48155a08bb2380bf84bc7cfbf",
+      "bytes": 8744,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-03",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "Acreage",
+       "units": "acres",
+       "nonnull_share": null
+      },
+      "land_value": {
+       "field": "CurLandVal",
+       "nonnull_share": null
+      },
+      "building_value": {
+       "field": "CurImprVal",
+       "nonnull_share": null
+      },
+      "use": {
+       "field": "LandUseCod",
+       "nonnull_share": null
+      },
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (Owner, Owner2)",
+      "mailing (OwnerAddr, OwnerAddr2, OwnerCity, OwnerZip)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms unknown",
+     "notes": "Terms not found; no year built",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms unknown"
+     }
+    },
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1975",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=SnyderCounty_ParcelPoly202605.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/SnyderCounty/MapServer/10",
+     "terms_class": "disclaimer-only",
+     "terms_quote": "PASDA distribution liability only (no county use constraints)",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=SnyderCounty_ParcelPoly202605.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:54+00:00",
+      "sha256": "4bfcde5ddd219f7dc4994f0adaea19a0f5ea73a95ce9f37cadb06091dc22be53",
+      "bytes": 24467,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:54+00:00",
+      "sha256": "4bfcde5ddd219f7dc4994f0adaea19a0f5ea73a95ce9f37cadb06091dc22be53",
+      "bytes": 24467,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:16:55+00:00",
+      "sha256": "84ae89915c59cb4b825d2ce3c9eb06a7868fbeda62e89329d4c593470dbeec15",
+      "bytes": 4335,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-05",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use and lot_size",
+     "notes": "no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use and lot_size"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "terms unknown",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42111",
+   "county": "Somerset",
+   "candidates": [
+    {
+     "source": "none",
+     "dataset_url": null,
+     "metadata_url": null,
+     "service_url": null,
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "No PASDA dataset; the ArcGIS 'Somerset County Parcels' item is Somerset County, New Jersey",
+     "terms_url": null,
+     "terms_evidence": null,
+     "metadata_evidence": null,
+     "service_evidence": null,
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: no official parcel source found",
+     "notes": "",
+     "not_checked": "no official parcel source found",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: no official parcel source found"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: no official parcel source found",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42113",
+   "county": "Sullivan",
+   "candidates": [
+    {
+     "source": "Sullivan County ArcGIS Online hosted parcels",
+     "dataset_url": "https://www.arcgis.com/home/item.html?id=4b99cf7c9f1d4d2f80f8b925c8053e46",
+     "metadata_url": "https://www.arcgis.com/home/item.html?id=4b99cf7c9f1d4d2f80f8b925c8053e46",
+     "service_url": "https://services.arcgis.com/v23hD9oBVGlp45Zy/arcgis/rest/services/Sullivan_County_Parcels/FeatureServer/0",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "Item has no licence text",
+     "terms_url": "https://www.arcgis.com/sharing/rest/content/items/4b99cf7c9f1d4d2f80f8b925c8053e46?f=json",
+     "terms_evidence": {
+      "at": "2026-10-25T23:18:14+00:00",
+      "sha256": "ceb73fa663c65dbf9959ea0245b7c83ae0b7f9a0f9d1061550528ae53cabc697",
+      "bytes": 1293,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:18:15+00:00",
+      "refused": "https://services.arcgis.com/robots.txt: robots unreadable (HTTP 403)"
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround",
+     "notes": "",
+     "not_checked": "services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42115",
+   "county": "Susquehanna",
+   "candidates": [
+    {
+     "source": "Susquehanna parcels (ArcGIS Online, state AgMaps item)",
+     "dataset_url": "https://www.arcgis.com/home/item.html?id=82849f70aa0949fa829b33226842cb2c",
+     "metadata_url": "https://www.arcgis.com/home/item.html?id=82849f70aa0949fa829b33226842cb2c",
+     "service_url": "https://services5.arcgis.com/lmuC4NmaSm4GH9h5/arcgis/rest/services/Parcel/FeatureServer/0",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "Item has no licence text; publisher not confirmed",
+     "terms_url": "https://www.arcgis.com/sharing/rest/content/items/82849f70aa0949fa829b33226842cb2c?f=json",
+     "terms_evidence": {
+      "at": "2026-10-25T23:18:15+00:00",
+      "sha256": "1abe1d97db61d944b3c326ac4534c7ed7596ef7d2bb9dfe9e954bef5435df9b5",
+      "bytes": 1159,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:18:16+00:00",
+      "refused": "https://services5.arcgis.com/robots.txt: robots unreadable (HTTP 403)"
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround",
+     "notes": "",
+     "not_checked": "services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: services*.arcgis.com answers robots.txt with HTTP 403 to the project client; the guard treats robots as unreadable and refuses (D-217 rule 3); no workaround",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42117",
+   "county": "Tioga",
+   "candidates": [
+    {
+     "source": "Tioga County GIS fee schedule",
+     "dataset_url": null,
+     "metadata_url": null,
+     "service_url": null,
+     "terms_class": "restricted",
+     "terms_quote": "Data Agreement must be filled out when buying data.",
+     "terms_basis": "Entire county parcel data sold ($500, no ownership information) with a data agreement",
+     "terms_url": "https://tiogacountypa.us/Departments/GIS/Fee-Schedule",
+     "terms_evidence": {
+      "at": "2026-10-25T23:29:27+00:00",
+      "sha256": "ffdabe7b1ef23c1e1a91961cbce8995755b741aae435f6d218d94cce571de279",
+      "bytes": 47016,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": null,
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: restricted (fee and data agreement)",
+     "notes": "",
+     "not_checked": "restricted (fee and data agreement)",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: restricted (fee and data agreement)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: restricted (fee and data agreement)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42119",
+   "county": "Union",
+   "candidates": [
+    {
+     "source": "Union County land records (county GIS server)",
+     "dataset_url": "https://gis.unionco.org/server/rest/services/LandRecords/Union_Land_Records_3_6_26_Update/MapServer/9",
+     "metadata_url": null,
+     "service_url": "https://gis.unionco.org/server/rest/services/LandRecords/Union_Land_Records_3_6_26_Update/MapServer/9",
+     "terms_class": "unknown",
+     "terms_quote": "",
+     "terms_basis": "County home page links the county GIS hub only; no data terms found; the service has no licence text",
+     "terms_url": "https://www.unioncountypa.org/",
+     "terms_evidence": {
+      "at": "2026-10-25T23:24:19+00:00",
+      "sha256": "9e14e58293d444dd06fe1a7e7d47a656b11b4d6d7274a10d380c856c3dad8161",
+      "bytes": 205004,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": {
+      "at": "2026-10-25T23:18:16+00:00",
+      "sha256": "f759ba071e9429290697252d001527aeacfa9c2571d1e99c2f0028a19a965423",
+      "bytes": 7898,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-03",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "LegalAcres",
+       "units": "acres, text",
+       "nonnull_share": null
+      },
+      "land_value": {
+       "field": "Land",
+       "nonnull_share": null
+      },
+      "building_value": {
+       "field": "Improvements",
+       "nonnull_share": null
+      },
+      "use": {
+       "field": "LandUseCode",
+       "nonnull_share": null
+      },
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (OwnName, OwnCareOfline)",
+      "mailing (OwnMailingLine1-2, OwnCity, OwnZip)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms unknown",
+     "notes": "Terms not found; no year built",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms unknown"
+     }
+    },
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1993",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=UnionCounty_TaxParcels202605.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/UnionCounty/MapServer/10",
+     "terms_class": "disclaimer-only",
+     "terms_quote": "PASDA distribution liability only (no county use constraints)",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=UnionCounty_TaxParcels202605.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:16:58+00:00",
+      "sha256": "18ae12e913fdb8a8a5e56281bb394a982a431913360ffa3dda1afa65ccd5b38e",
+      "bytes": 23977,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:16:58+00:00",
+      "sha256": "18ae12e913fdb8a8a5e56281bb394a982a431913360ffa3dda1afa65ccd5b38e",
+      "bytes": 23977,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:17:00+00:00",
+      "sha256": "c6f6be551cb798a52277d4c8b891eeeca0ccd78711184178ae2d1ebed22ac453",
+      "bytes": 4529,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-05",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use and lot_size",
+     "notes": "no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use and lot_size"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "terms unknown",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42121",
+   "county": "Venango",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1998",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=VenangoParcels202306.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/VenangoCounty/MapServer/1",
+     "terms_class": "open",
+     "terms_quote": "Access_Constraints: None; Use_Constraints: None",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=VenangoParcels202306.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:39:25+00:00",
+      "sha256": "5e10a0054cd93f8b0047bfae77bbd20d691902c64916d3b4489f9dfe2a71b001",
+      "bytes": 22916,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:39:25+00:00",
+      "sha256": "5e10a0054cd93f8b0047bfae77bbd20d691902c64916d3b4489f9dfe2a71b001",
+      "bytes": 22916,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:39:27+00:00",
+      "sha256": "e8c39989241d19a0fa5a5c465e8aa302a889971edcc125a574d104ea3571a073",
+      "bytes": 4231,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2023-06",
+     "residential_clause": {
+      "where": "PropertyTy IN ('R','RS','RC','RX','A','AS','AC','AX')",
+      "definition": "single_unit_any",
+      "basis": "D-042 truth row (validation/eligible_lots_truth.json); code meanings as D-042 recorded them"
+     },
+     "fields": {
+      "lot_size": {
+       "field": "TotalDeede",
+       "units": "deeded acres",
+       "nonnull_share": 1.0
+      },
+      "land_value": null,
+      "building_value": null,
+      "use": {
+       "field": "PropertyTy",
+       "nonnull_share": 0.9972
+      },
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": {
+      "at": "2026-10-25T23:41:27+00:00",
+      "lot_size": 20997,
+      "residential": 20997,
+      "total": 38479,
+      "use_present": 38373
+     },
+     "tier": "P2",
+     "reason": "P1 fails on land_value, building_value, year_built and vintage",
+     "notes": "Vintage 2023-06; no value or year-built fields",
+     "sanity": {
+      "residential_parcels": 20997,
+      "acs_homes": 20689,
+      "acs_measure": "1-unit detached + attached",
+      "acs_vintage": 2024,
+      "k": 0.98,
+      "ratio": 1.0356,
+      "status": "pass"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "P2",
+   "reason": "P1 fails on land_value, building_value, year_built and vintage",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42123",
+   "county": "Warren",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1949",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=WarrenCounty_TaxParcels202003.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/WarrenCounty/MapServer/0",
+     "terms_class": "open",
+     "terms_quote": "Access_Constraints: None; Use_Constraints: None",
+     "terms_basis": "FGDC Access_Constraints and Use_Constraints: None or empty; no restrictive Purpose statement; PASDA distribution liability (all PASDA datasets): user indemnifies and holds harmless the distributors; as-is",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=WarrenCounty_TaxParcels202003.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:39:29+00:00",
+      "sha256": "752ac8f52611b46cc9eba3aaedbb9aebce3f02a8b4e5ef837c7a74fc37f82ffa",
+      "bytes": 26494,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:39:29+00:00",
+      "sha256": "752ac8f52611b46cc9eba3aaedbb9aebce3f02a8b4e5ef837c7a74fc37f82ffa",
+      "bytes": 26494,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:39:32+00:00",
+      "sha256": "f5615616e8978fef75fd621927aefbaf88d48b8ef39b4ea69780dcdb61196f14",
+      "bytes": 4978,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2020-03",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "fields: no use and lot_size",
+     "notes": "Vintage 2020-03; ZONING only; no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "fields: no use and lot_size"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "fields: no use and lot_size",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42125",
+   "county": "Washington",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1928",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=WashingtonCounty_Parcels20260816.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/WashingtonCounty/MapServer/7",
+     "terms_class": "needs ruling",
+     "terms_quote": "use ... indicates the acceptance of and agreement to be legally bound",
+     "terms_basis": "FGDC Use_Constraints: using the data is acceptance of binding county terms (accept-by-use, no click-through); informational purposes only; no liability; the user indemnifies the county if it passes the data to a third party",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=WashingtonCounty_Parcels20260816.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:39:33+00:00",
+      "sha256": "05c20dd41f12826fec489c5432c635769fbd231ee1134dfb6c4710d1b8924276",
+      "bytes": 29381,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:39:33+00:00",
+      "sha256": "05c20dd41f12826fec489c5432c635769fbd231ee1134dfb6c4710d1b8924276",
+      "bytes": 29381,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:39:39+00:00",
+      "sha256": "8ea9d7573eef9e03e85223c8c78b10bc54af7c1db98daabe232b2b98750c49be",
+      "bytes": 8323,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2026-08",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "parcel_acres",
+       "units": "acres",
+       "nonnull_share": null
+      },
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (owndat_own1, owndat_own2)",
+      "mailing (owndat_addr1, owndat_addr2, owndat_cityname, owndat_zip1)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms needs ruling",
+     "notes": "Accept-by-use terms (no click-through) with indemnification if the user disseminates the data; the county's Tyler viewer is on services2.arcgis.com (robots 403); no land-use or class field in the published layer: the tier rule cannot be met",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms needs ruling"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not allowed (D-302)",
+   "reason": "not allowed for Part C (D-302, Paul 2026-10-26); before the ruling: not usable (terms needs ruling)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42127",
+   "county": "Wayne",
+   "candidates": [
+    {
+     "source": "Wayne County Planning/GIS mapping services",
+     "dataset_url": null,
+     "metadata_url": null,
+     "service_url": null,
+     "terms_class": "restricted",
+     "terms_quote": "reproduce the County's raw geospatial data for sale in digital format",
+     "terms_basis": "Digital data sold by request",
+     "terms_url": "https://aging.waynecountypa.gov/303/Mapping-Services",
+     "terms_evidence": {
+      "at": "2026-10-25T23:29:29+00:00",
+      "sha256": "7127a82ffbcc90731a10da2fa1f7eb79851837a7a9fab9125b0a087ea8d8d528",
+      "bytes": 105436,
+      "status": 200
+     },
+     "metadata_evidence": null,
+     "service_evidence": null,
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: restricted (sold by request)",
+     "notes": "",
+     "not_checked": "restricted (sold by request)",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: restricted (sold by request)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: restricted (sold by request)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42129",
+   "county": "Westmoreland",
+   "candidates": [
+    {
+     "source": "Westmoreland County GIS fee schedule",
+     "dataset_url": null,
+     "metadata_url": null,
+     "service_url": null,
+     "terms_class": "restricted",
+     "terms_quote": "",
+     "terms_basis": "County website robots.txt answers HTTP 403 (not re-read); the 2026-10-14 catalog recorded parcels sold per parcel and a vendor-hosted service for authorized personnel only",
+     "terms_url": "https://www.westmorelandcountypa.gov/144/GIS-Fee-Schedule",
+     "terms_evidence": {
+      "at": "2026-10-25T23:29:31+00:00",
+      "refused": "https://www.westmorelandcountypa.gov/robots.txt: robots unreadable (HTTP 403)"
+     },
+     "metadata_evidence": null,
+     "service_evidence": null,
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: county site robots unreadable (403); vendor-hosted service excluded (plan \u00a71)",
+     "notes": "",
+     "not_checked": "county site robots unreadable (403); vendor-hosted service excluded (plan \u00a71)",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: county site robots unreadable (403); vendor-hosted service excluded (plan \u00a71)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: county site robots unreadable (403); vendor-hosted service excluded (plan \u00a71)",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42131",
+   "county": "Wyoming",
+   "candidates": [
+    {
+     "source": "PASDA",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2056",
+     "metadata_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=WyomingCounty_Parcels202405.xml",
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/WyomingCounty/MapServer/2",
+     "terms_class": "restricted",
+     "terms_quote": "shall not be sold, distributed, or transmitted to any other person",
+     "terms_basis": "PASDA FGDC Use_Constraints: display purposes only, and refers to the county's distribution restrictions; the county GIS Disclaimer (2021 PDF) applies to all data acquisitions: sole use of the acquirer, no sale, distribution or transmission in original format without consent; data sold to private users",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=WyomingCounty_Parcels202405.xml",
+     "terms_evidence": {
+      "at": "2026-10-25T23:39:41+00:00",
+      "sha256": "db4dcf0ffaf0443ced7f8889c3124214df70ab35d02d1ddc8412508079a6de71",
+      "bytes": 23305,
+      "status": 200
+     },
+     "metadata_evidence": {
+      "at": "2026-10-25T23:39:41+00:00",
+      "sha256": "db4dcf0ffaf0443ced7f8889c3124214df70ab35d02d1ddc8412508079a6de71",
+      "bytes": 23305,
+      "status": 200
+     },
+     "service_evidence": {
+      "at": "2026-10-25T23:39:44+00:00",
+      "sha256": "44bf4e8b2f18ede514ed05c3f62d17dcd2b766f5d6356f676eeb9bdcaba723e1",
+      "bytes": 9982,
+      "status": 200
+     },
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "2024-05",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": {
+       "field": "Deeded_Acr",
+       "units": "acres",
+       "nonnull_share": null
+      },
+      "land_value": {
+       "field": "Land_FAV",
+       "nonnull_share": null
+      },
+      "building_value": {
+       "field": "Building_F",
+       "nonnull_share": null
+      },
+      "use": {
+       "field": "Std_Land_U",
+       "nonnull_share": null
+      },
+      "year_built": {
+       "field": "Year_Built",
+       "nonnull_share": null
+      }
+     },
+     "extra_fields": [],
+     "personal_fields_present": [
+      "owner (Owner, Owner_2)",
+      "mailing (Mailing_Ad, Mailing__1, City, Zip_Code)"
+     ],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms restricted",
+     "notes": "Changed class reading confirmed: restricted",
+     "sanity": {
+      "status": "not run",
+      "reason": "terms restricted"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "terms restricted",
+   "checked_at": "2026-10-25"
+  },
+  {
+   "geoid": "42133",
+   "county": "York",
+   "candidates": [
+    {
+     "source": "PASDA York parcels 2022-09",
+     "dataset_url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1783",
+     "metadata_url": null,
+     "service_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/YorkCounty/MapServer/31",
+     "terms_class": "restricted",
+     "terms_quote": "Intended for illustration and demonstration purposes only",
+     "terms_basis": "not allowed (D-297, D-299)",
+     "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=YorkCounty_Parcels202209.xml",
+     "terms_evidence": null,
+     "metadata_evidence": null,
+     "service_evidence": null,
+     "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
+     "vintage": "",
+     "residential_clause": null,
+     "fields": {
+      "lot_size": null,
+      "land_value": null,
+      "building_value": null,
+      "use": null,
+      "year_built": null
+     },
+     "extra_fields": [],
+     "personal_fields_present": [],
+     "counts": null,
+     "tier": "not usable",
+     "reason": "not checked: not allowed (D-297, D-299)",
+     "notes": "No new request: read 2026-10-25 in the dry check",
+     "not_checked": "not allowed (D-297, D-299)",
+     "sanity": {
+      "status": "not run",
+      "reason": "not checked: not allowed (D-297, D-299)"
+     }
+    }
+   ],
+   "chosen": 0,
+   "tier": "not usable",
+   "reason": "not checked: not allowed (D-297, D-299)",
+   "checked_at": "2026-10-25"
+  }
+ ],
+ "totals": {
+  "P1": 2,
+  "P2": 9,
+  "not usable": 50,
+  "not allowed (D-302)": 5,
+  "not allowed (D-304)": 1
+ },
+ "not_allowed_d302": {
+  "ruling": "Allegheny, Centre, Crawford, Dauphin and Washington are not allowed for Part C (Paul, 2026-10-26, D-302)",
+  "counties": [
+   "Allegheny",
+   "Centre",
+   "Crawford",
+   "Dauphin",
+   "Washington"
+  ]
+ },
+ "not_allowed_d304": {
+  "ruling": "Franklin is not allowed for Part C, consistent with the other counties sold under signed terms (Paul, 2026-10-26, D-304)",
+  "counties": [
+   "Franklin"
+  ]
+ },
+ "usable": [
+  "Adams",
+  "Bedford",
+  "Bradford",
+  "Bucks",
+  "Butler",
+  "Cumberland",
+  "Forest",
+  "Indiana",
+  "Montgomery",
+  "Philadelphia",
+  "Venango"
+ ]
+}

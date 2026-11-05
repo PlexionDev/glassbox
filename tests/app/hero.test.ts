@@ -34,7 +34,7 @@ test("the answer card reads the bundle's figures for each bill and economy", () 
     assert.match(h.compared, /^Compared with current law · 2027 to 2031$/);
     for (const t of [h.context, h.lead, h.tail, h.compared, h.economy, h.driver ?? "", ...h.caveats]) assert.doesNotMatch(t, /[–—]/, t);
   }
-  assert.equal(heroAnswer(a, choice("hb2186"), "typical")!.median, "7,098 homes");
+  assert.equal(heroAnswer(a, choice("hb2186"), "typical")!.median, "7,084 homes"); // the published figure since D-292
 });
 
 test("D-287: the sensitivity note is beside HB 2185 exactly as committed; the ADU bills show their own caveat", () => {

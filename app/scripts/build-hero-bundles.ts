@@ -1,7 +1,7 @@
 /**
  * Builds the hero prototype's compact extract (docs/HERO-PROTOTYPE.md): app/public/bundles/hero.json.
  *
- * What: medians and 80% ranges copied from existing freeze-3 run files, each with its run ID, the run file's SHA-256
+ * What: medians and 80% ranges copied from existing published run files (model freeze 3; the Pennsylvania and New Hampshire runs with the approved Phase B shared-lot accounting, D-292), each with its run ID, the run file's SHA-256
  *       and the JSON Pointer it was read at:
  *         - baselines: the current-law five-year baseline of every state and DC: for a state with a published
  *           production run (docs/generated/runs/<abbr>.json; Pennsylvania and New Hampshire with their answer bundles,
@@ -74,11 +74,15 @@ export async function buildHero(outputsDir: string): Promise<HeroBundle> {
   const freezeHash = String((readRel("validation/freeze_regeneration.json") as { expected_model_code_sha256: string }).expected_model_code_sha256);
   const runs: Record<string, RunRecord> = {};
   const verification: string[] = [];
-  const openRun = (key: string, rel: string, draws: number, basis: string, committed = false): Json => {
+  // A run behind a committed answer bundle carries the model code that bundle records (since D-292: model freeze 3 with
+  // the approved Phase B shared-lot accounting); the all-states check runs carry the freeze-3 hash itself.
+  const bundleHash: Record<string, string> = {};
+  for (const st of ["pa", "nh"]) if (existsSync(join(ROOT, `app/public/bundles/${st}/answers.json`))) bundleHash[st] = String(parseAnswers(readRel(`app/public/bundles/${st}/answers.json`)).runs.current!.model_code_sha256);
+  const openRun = (key: string, rel: string, draws: number, basis: string, committed = false, want = freezeHash): Json => {
     const buf = readFileSync(join(committed ? ROOT : outputs, rel));
     const run = JSON.parse(buf.toString("utf8")) as Json;
     const h = (run.reproduce as Json | undefined)?.model_code_sha256;
-    if (h !== freezeHash) throw new Error(`${rel}: model code ${String(h)} is not the freeze-3 hash ${freezeHash}`);
+    if (h !== want) throw new Error(`${rel}: model code ${String(h)} is not the expected hash ${want}`);
     runs[key] = { path: rel, run_id: String(run.run_id), sha256: createHash("sha256").update(buf).digest("hex"), bytes: buf.length, draws, basis, ...(committed ? { committed } : {}) };
     return run;
   };
@@ -93,7 +97,7 @@ export async function buildHero(outputsDir: string): Promise<HeroBundle> {
     const pub = `docs/generated/runs/${s.abbr.toLowerCase()}.json`;
     const bundleRel = `app/public/bundles/${s.abbr.toLowerCase()}/answers.json`;
     if (existsSync(join(ROOT, pub))) {
-      const run = openRun(`published_${s.abbr}`, pub, 5000, "published production run (committed run extract, 5,000 draws)", true);
+      const run = openRun(`published_${s.abbr}`, pub, 5000, "published production run (committed run extract, 5,000 draws)", true, bundleHash[s.abbr.toLowerCase()] ?? freezeHash);
       const q = pointer(run, ptr) as Quant;
       if (existsSync(join(ROOT, bundleRel)) && !eq(q3(q), q3(parseAnswers(readRel(bundleRel)).context.baseline_five_year))) throw new Error(`${pub}: baseline differs from ${bundleRel}`);
       years = run.forecast_years as number[];
@@ -120,7 +124,7 @@ export async function buildHero(outputsDir: string): Promise<HeroBundle> {
     const ref = pa.runs[c.run]!;
     const rel = `app-runs/pa-${c.run}/run_42.json`;
     const key = `pa_${id}`;
-    const run = openRun(key, rel, 5000, "the bill run the committed PA answer bundle was built from (app/scripts/build-bundles.ts)");
+    const run = openRun(key, rel, 5000, "the bill run the committed PA answer bundle was built from (app/scripts/build-bundles.ts)", false, ref.model_code_sha256);
     if (runs[key]!.sha256 !== ref.run_json_sha256) throw new Error(`${rel}: SHA-256 ${runs[key]!.sha256} is not the committed bundle's ${ref.run_json_sha256}`);
     if (runs[key]!.run_id !== ref.run_id) throw new Error(`${rel}: run ${runs[key]!.run_id} is not the committed bundle's ${ref.run_id}`);
     const scen = c.scenario === "adu_all_types" ? "/adu_all_types_scenario" : `/scenarios/${(run.scenarios as Json[]).findIndex((s) => s.scenario === c.scenario)}`;
@@ -165,7 +169,7 @@ export async function buildHero(outputsDir: string): Promise<HeroBundle> {
   }
   return {
     schema_version: "0.2",
-    about: "Hero prototype compact extract (app/scripts/build-hero-bundles.ts): medians and 80% ranges copied from existing freeze-3 run files, each with its run ID, the run file's SHA-256 and the JSON Pointer read. No model was run.",
+    about: "Hero prototype compact extract (app/scripts/build-hero-bundles.ts): medians and 80% ranges copied from existing published run files (model freeze 3; the Pennsylvania and New Hampshire runs with the approved Phase B shared-lot accounting, D-292), each with its run ID, the run file's SHA-256 and the JSON Pointer read. No model was run.",
     freeze_tag: "model-freeze-3",
     model_code_sha256: freezeHash,
     forecast_years: years,

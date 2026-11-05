@@ -33,8 +33,8 @@ No new model entry point was needed: the document becomes a command (`node packa
 
 **model → law: run-bundle reference** (`schemas/run-bundle-ref.schema.json`). Run ID, model version (code hash and
 assumption versions), the reproduce command, the baseline and each scenario's five-year 80% range, built from the run
-file the command writes (`node packages/law/src/cli.ts bundle outputs/run_42.json`). For Washington, North Carolina,
-Michigan and Montana (no-inspection rule, D-157) the results are a hash.
+file the command writes (`node packages/law/src/cli.ts bundle outputs/run_42.json`). For a state on the no-inspection
+list (D-157) the results are a hash; the list has been empty since D-284 lifted it for Washington, North Carolina, Michigan and Montana.
 
 ## Law corpus (L2: Pennsylvania)
 

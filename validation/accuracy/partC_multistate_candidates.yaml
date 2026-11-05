@@ -1,0 +1,474 @@
+description: "Part C multistate terms survey candidates (D-306): one entry per state checked, hand-reviewed from the terms, licence and metadata pages and the REST field lists read through the source guard on 2026-10-26 (every fetch is in validation/accuracy/partC_multistate_evidence.json). terms_class follows docs/ACCURACY-PARTC-AUDIT-PLAN.md section 3. reachable is the guard's answer for the layer's host (robots, the AI-agent rule, Crawl-delay, https, no login or token). A state qualifies only with clear terms (open or disclaimer-only), a reachable keyless layer, a land-use field and a lot-size field (PA's usable bar, P2 or better). Count queries run only where the terms clear. Quotes are 15 words or fewer; no staff name, email or phone number is copied."
+read_at: '2026-10-26'
+states:
+# ----------------------------------------------------------------------------- the seven named states
+- state: WI
+  state_fips: '55'
+  named: true
+  layer:
+    name: "Statewide Parcel Map Database, Version 11 (DOA and SCO), Wisconsin DNR copy"
+    service: https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/8ed18dab60e240d2866588d88cfbb542?f=json
+    geometry: polygon (not requested; LONGITUDE and LATITUDE attributes give the location)
+    county_field: CONAME
+    county_key: name
+    max_record_count: 1000
+  reachable: "yes (dnrmaps.wi.gov: robots allow the project User-Agent; keyless)"
+  terms_class: open
+  terms_quote: "This data is available for use by the public without restriction."
+  terms_basis: "Wisconsin DNR item description of its copy of DOA's statewide parcel layer; the DOA V12 item on ArcGIS Online reads 'free for public consumption'. The V12 item's own service is on services3.arcgis.com (refused by the guard), so the DNR copy (V11) is the reachable layer"
+  vintage: "2025 (V11; tax roll year 2024)"
+  coverage: "all 72 counties"
+  fields:
+    lot_size: {field: GISACRES, fallback: [DEEDACRES, ASSDACRES], kind: "acres: GISACRES, else DEEDACRES, else ASSDACRES (first positive)", nonnull: "GISACRES > 0 OR DEEDACRES > 0 OR ASSDACRES > 0"}
+    land_value: {field: LNDVALUE, nonnull: "LNDVALUE > 0"}
+    building_value: {field: IMPVALUE, nonnull: "IMPVALUE IS NOT NULL"}
+    use: {field: PROPCLASS, also: AUXCLASS, kind: "PROPCLASS (taxable classes), AUXCLASS (exempt and special classes)", nonnull: "CHAR_LENGTH(PROPCLASS) > 0 OR CHAR_LENGTH(AUXCLASS) > 0"}
+    year_built: null
+  extra_fields: [DEEDACRES, ASSDACRES, AUXCLASS, CNTASSDVALUE, ESTFMKVALUE, IMPROVED, LONGITUDE, LATITUDE, SHAPE.AREA]
+  personal_fields_present: [OWNERNME1, OWNERNME2, PSTLADRESS, SITEADRESS and its parts]
+  residential: {where: "PROPCLASS = '1' AND IMPVALUE > 0", definition: single_unit_any, basis: "D-042 truth row (WI-V12-statewide-parcels-2026)"}
+  counts: true
+- state: MA
+  state_fips: '25'
+  named: true
+  layer:
+    name: "MassGIS Massachusetts Property Tax Parcels (Level 3, with assessor table)"
+    service: https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassachusettsPropertyTaxParcels/FeatureServer
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/b5f19318e90841d4bcf15e97b55851b7?f=json
+  reachable: "no: arcgisserver.digital.mass.gov/robots.txt answered HTTP 502 on every try (the guard fails the run, not cached; try again later); the hosted copy is on services1.arcgis.com (robots 403, refused)"
+  terms_class: disclaimer-only
+  terms_quote: "a representation of property boundaries, not an authoritative source"
+  terms_basis: "MassGIS item licenseInfo: no-reliance language only"
+  vintage: "2026 (item modified 2026-10)"
+  coverage: "all 351 municipalities (statewide)"
+  fields_from_item: "LOT_SIZE, LAND_VAL, BLDG_VAL, USE_CODE, YEAR_BUILT (MassGIS Level 3 standard; field list not read: the layer host was unreachable)"
+  counts: false
+- state: UT
+  state_fips: '49'
+  named: true
+  layer:
+    name: "UGRC Parcels LIR (land information records), one service per county"
+    service: https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_SaltLake_LIR/FeatureServer
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/6f900727e16d4ce1a83f2a1ec1d82e60?f=json
+  reachable: "no: served only on services1.arcgis.com (robots 403, refused); UGRC's own mapserv.utah.gov lists no parcel service; the Open SGID database needs a login"
+  terms_class: disclaimer-only
+  terms_quote: "UGRC as-is disclaimer (item licenseInfo), as read for the D-042 truth row"
+  vintage: "2026 (items modified 2026-10)"
+  coverage: "LIR counties only (not all 29)"
+  counts: false
+- state: VT
+  state_fips: '50'
+  named: true
+  layer:
+    name: "VCGI Statewide Standardized Parcel Data (parcel polygons with Grand List)"
+    service: https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_OPENDATA_Cadastral_VTPARCELS_poly_standardized_parcels_SP_v1/FeatureServer
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/09cf47e1cf82465e99164762a04f3ce6?f=json
+  reachable: "no: services1.arcgis.com (robots 403) and dservices1.arcgis.com (robots disallow) refused; VCGI's own maps.vcgi.vermont.gov lists no cadastral service"
+  terms_class: disclaimer-only
+  terms_quote: "This data layer is not a legal survey."
+  vintage: "2026"
+  coverage: "statewide"
+  counts: false
+- state: NJ
+  state_fips: '34'
+  named: true
+  layer:
+    name: "Parcels and MOD-IV Composite of New Jersey (NJOGIS)"
+    service: https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/852937c223e94fcf8e167a23b500935d?f=json
+    terms_url_2: https://www.nj.gov/nj/legal.shtml
+    geometry: polygon (not requested; CALC_ACRE and SHAPE_Area give the size)
+    county_field: PCL_MUN
+    county_key: nj_mun_code
+    max_record_count: 1000
+  reachable: "yes (maps.nj.gov: robots allow the project User-Agent; keyless)"
+  terms_class: disclaimer-only
+  terms_quote: "anyone may view, copy or distribute State information found here without obligation"
+  terms_basis: "NJOGIS item licenseInfo: not survey data, acknowledgement requested, as-is; subject to the State's Conditions of Use page, Section F as quoted (browse terms, no click-through)"
+  vintage: "2026 (PCL_PBDATE; item modified 2026-08)"
+  coverage: "all 21 counties; parcels not matched to a MOD-IV record carry no assessment attributes"
+  fields:
+    lot_size: {field: CALC_ACRE, kind: acres (calculated), nonnull: "CALC_ACRE > 0"}
+    land_value: {field: LAND_VAL, nonnull: "LAND_VAL > 0"}
+    building_value: {field: IMPRVT_VAL, nonnull: "IMPRVT_VAL IS NOT NULL"}
+    use: {field: PROP_CLASS, nonnull: "CHAR_LENGTH(PROP_CLASS) > 0"}
+    year_built: {field: YR_CONSTR, nonnull: "YR_CONSTR > 0", gated: true}
+  extra_fields: [PROP_USE, BLDG_CLASS, BLDG_DESC, LAND_DESC, DWELL, COMM_DWELL, PCLQCODE, NET_VALUE, SHAPE_Area]
+  personal_fields_present: [OWNER_NAME, ST_ADDRESS, CITY_STATE, ZIP_CODE, PROP_LOC]
+  never_requested_construction: [PCLLASTUPD, DEED_DATE, SALE_PRICE, SALES_CODE, DEED_BOOK, DEED_PAGE, LAST_YR_TX]
+  residential: {where: "PROP_CLASS = '2' AND DWELL = 1", definition: single_unit_any, basis: "D-042 truth row (NJ-NJOGIS-MODIV-composite), without its condo exclusion"}
+  counts: true
+- state: TX
+  state_fips: '48'
+  named: true
+  layer:
+    name: "TxGIO StratMap Land Parcels, most recent"
+    service: https://feature.geographic.texas.gov/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer/0
+    terms_url: https://geographic.texas.gov/site-policies.html
+  reachable: "no for queries: the host passes the guard, but every query (count, statistics, ids) answers 'Requested operation is not supported by this service'; the bulk files are on data.geographic.texas.gov (robots 403, refused), and a bulk file would carry owner and address fields"
+  terms_class: open
+  terms_quote: "The Texas Water Development Board freely grants permission to copy and distribute its materials."
+  terms_basis: "TxGIO site policies (TWDB copyright policy); the land parcels page offers the data at no cost, not survey grade"
+  vintage: "2025 to 2026, by appraisal district"
+  coverage: "not all 254 counties"
+  fields_from_layer: "gis_area or legal_area (lot), land_value, imp_value, stat_land_use (use), year_built"
+  counts: false
+- state: NC
+  state_fips: '37'
+  named: true
+  layer:
+    name: "NC OneMap North Carolina Parcels (Integrated Cadastral Data Exchange), polygon layer"
+    service: https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1
+    centroid_service: https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/0
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/e60514c3b78542ef9902e3d7f7a671c1/data?f=json
+    geometry: polygon (not requested; gisacres or the st_area(shape) attribute gives the size)
+    county_field: cntyfips
+    county_key: fips3
+    max_record_count: 5000
+  reachable: "yes (services.nconemap.gov: robots allow the project User-Agent; keyless, no token although the path says 'secure')"
+  terms_class: open
+  terms_quote: "By sharing their content, all partner organizations understand this free and unrestricted use policy."
+  terms_basis: "NC OneMap terms page (the licence named by the official item 1de3d7d8...): free and unrestricted use, written release agreements not required, as-is"
+  vintage: "2026 (transform dates vary by county)"
+  coverage: "all 100 counties (use and value fields vary by county)"
+  fields:
+    lot_size: {field: gisacres, fallback: ["st_area(shape)"], kind: "acres (GIS), else the polygon area attribute st_area(shape) in NC State Plane square feet (geometry fallback, flagged)", nonnull: "gisacres > 0 OR st_area(shape) > 0"}
+    land_value: {field: landval, nonnull: "landval > 0"}
+    building_value: {field: improvval, nonnull: "improvval IS NOT NULL"}
+    use: {field: parusedesc, nonnull: "CHAR_LENGTH(parusedesc) > 0"}
+    year_built: {field: structyear, nonnull: "structyear > 0", gated: true}
+  extra_fields: [parusecode, parusecd2, parval, parvaltype, struct, structno, presentval]
+  personal_fields_present: [ownname, ownname2, ownfrst, ownlast, mailadd and its parts, siteadd and its parts, subsurfown]
+  never_requested_construction: [revisedate, reviseyear, revdatetx, saledate, saledatetx, sourcedate, transfdate, legdecfull]
+  residential: null
+  residential_note: "Use codes and descriptions are set by each county (4,081 distinct descriptions); the D-042 clause is applied on the records after acquisition (phase 3), labelled approximate"
+  excluded_counties: ['37183', '37063']
+  counts: true
+# ----------------------------------------------------------------------------- the other states in the D-042 truth set
+- state: MD
+  state_fips: '24'
+  named: false
+  layer:
+    name: "MD iMAP Parcel Points (MdProperty View, SDAT with MDP)"
+    service: https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0
+    terms_url: https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer?f=json
+    geometry: point
+    county_field: JURSCODE
+    county_key: md_jurscode
+    max_record_count: 2000
+  reachable: "yes (mdgeodata.md.gov: robots allow the project User-Agent; keyless)"
+  terms_class: disclaimer-only
+  terms_quote: "The maps contained herein are NOT to be construed or used as a \"legal description\""
+  terms_basis: "service description: not a legal description or survey, no liability; the D-042 truth row read the MD iMAP as-is disclaimer"
+  vintage: "2026 (MDPVDATE and SDATDATE)"
+  coverage: "all 24 jurisdictions"
+  fields:
+    lot_size: {field: ACRES, kind: acres, nonnull: "ACRES > 0"}
+    land_value: {field: NFMLNDVL, nonnull: "NFMLNDVL > 0"}
+    building_value: {field: NFMIMPVL, nonnull: "NFMIMPVL IS NOT NULL"}
+    use: {field: LU, nonnull: "CHAR_LENGTH(LU) > 0"}
+    year_built: {field: YEARBLT, nonnull: "CHAR_LENGTH(YEARBLT) > 0 AND YEARBLT <> '0000'", gated: true}
+  extra_fields: [RESITYP, DESCLU, LANDAREA, LUOM, WIDTH, DEPTH, SQFTSTRC, BLDG_STORY, BLDG_UNITS, STRUBLDG, PFUW, PFUS, ZONING, NFMTTLVL]
+  personal_fields_present: [ADDRESS and its parts, OWNADD1, OWNADD2, OWNCITY, OWNSTATE, OWNERZIP, PREMS fields, OOI]
+  never_requested_construction: [PERMITTYP, LASTINSP, LASTASSD, TRADATE, CONSIDR1, CONVEY1, ZNCHGDAT, RZREALDAT, PLNDEVDAT, ENTZNDAT, NPRCTSTDAT, MDPVDATE, SDATDATE]
+  residential: {where: "RESITYP = 'SF'", definition: single_family_detached, basis: "D-042 truth row (MD-parcels-imap)"}
+  counts: true
+- state: NY
+  state_fips: '36'
+  named: false
+  layer:
+    name: "NYS Tax Parcels Public (NYS ITS Geospatial Services; NYC from MapPLUTO)"
+    service: https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1
+    terms_url: https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1?f=json
+    geometry: polygon (not requested; CALC_ACRES gives the size)
+    county_field: COUNTY_NAME
+    county_key: name
+    max_record_count: 50000
+  reachable: "yes (gisservices.its.ny.gov: robots allow the project User-Agent; keyless)"
+  terms_class: disclaimer-only
+  terms_quote: "The User accepts the Data provided \"as is\""
+  terms_basis: "layer description: published only for counties that gave permission to share with the public; as-is, no liability"
+  vintage: "2026-05 (2025 assessment rolls)"
+  coverage: "38 counties that permitted public sharing, including the five NYC boroughs; not statewide"
+  fields:
+    lot_size: {field: CALC_ACRES, kind: acres (calculated), nonnull: "CALC_ACRES > 0"}
+    land_value: {field: LAND_AV, nonnull: "LAND_AV > 0"}
+    building_value: {field: TOTAL_AV, kind: "total assessed value (building = total less land)", nonnull: "TOTAL_AV > 0"}
+    use: {field: PROP_CLASS, nonnull: "CHAR_LENGTH(PROP_CLASS) > 0"}
+    year_built: {field: YR_BLT, nonnull: "YR_BLT > 0", gated: true}
+  extra_fields: [ACRES, FRONT, DEPTH, FULL_MARKET_VAL, ROLL_SECTION, SQFT_LIVING, BLDG_STYLE, SEWER_TYPE, WATER_SUPPLY, UTILITIES, USED_AS_CODE]
+  personal_fields_present: [PARCEL_ADDR, LOC_ST_NBR, LOC_STREET, MAIL_ADDR and its parts, PRIMARY_OWNER, ADD_OWNER, NYS_NAME]
+  never_requested_construction: [ROLL_YR, SPATIAL_YR, BOOK, PAGE]
+  residential: {where: "PROP_CLASS IN ('210','215','240','241','250')", definition: single_family_detached, basis: "D-042 truth row (NY-parcels-nys-public), without its building-style exclusion"}
+  counts: true
+- state: DC
+  state_fips: '11'
+  named: false
+  layer:
+    name: "DC Owner Polygons (Common Ownership Layer)"
+    service: https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40
+    terms_url: https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40?f=json
+    geometry: polygon (not requested; LANDAREA gives the size)
+    county_field: null
+    county_key: dc
+    max_record_count: 2000
+  reachable: "yes (maps2.dcgis.dc.gov: robots allow the project User-Agent; keyless)"
+  terms_class: open
+  terms_quote: "CC BY 4.0 (DC Open Data), as read for the D-042 truth row"
+  terms_basis: "DC Open Data licence CC BY 4.0 (catalog: usable)"
+  vintage: "2026 (regenerated daily)"
+  coverage: "the District (one county-equivalent); counts as a state FIPS code (11) in the protocol's cluster count, flagged"
+  fields:
+    lot_size: {field: LANDAREA, kind: square feet, nonnull: "LANDAREA > 0"}
+    land_value: {field: PHASELAND, nonnull: "PHASELAND > 0"}
+    building_value: {field: PHASEBUILD, nonnull: "PHASEBUILD IS NOT NULL"}
+    use: {field: USECODE, nonnull: "CHAR_LENGTH(USECODE) > 0"}
+    year_built: null
+  extra_fields: [PROPTYPE, CLASSTYPE, ASSESSMENT]
+  personal_fields_present: [OWNERNAME, CAREOFNAME, ADDRESS1, ADDRESS2, CITYSTZIP, PREMISEADD]
+  never_requested_construction: [RECORDATION_DT, SALEPRICE, SALEDATE, INSTNO, EXTRACTDAT, tax and balance fields]
+  residential: {where: "USECODE = '012'", definition: single_family_detached, basis: "D-042 truth row (DC-parcels-ownerpoly)"}
+  counts: true
+- state: CT
+  state_fips: '09'
+  named: false
+  layer:
+    name: "Connecticut CAMA and Parcel Layer"
+    service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/arcgis/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0
+  reachable: "no: served only on services3.arcgis.com (robots 403, refused); no other state host found"
+  terms_class: open
+  terms_quote: "CC0-1.0"
+  counts: false
+- state: OH
+  state_fips: '39'
+  named: false
+  layer:
+    name: "Ohio statewide parcels (OGRIP 2022 MapServer; current copy on ArcGIS Online)"
+    service: https://maps.ohio.gov/arcgis/rest/services/Statewide_Parcels_2022/MapServer/0
+  reachable: "no: maps.ohio.gov answered again on 2026-10-26 at 17:25Z (services list read through the guard), but the statewide parcel service answers 'Token Required' (a login, not accepted); geo1.oit.ohio.gov and geo.oit.ohio.gov did not answer; gis.ohiodnr.gov robots disallow the project User-Agent; the current copy is on services2.arcgis.com (robots 403). Attempts: validation/accuracy/partC_ma_oh_retries.json"
+  terms_class: disclaimer-only
+  terms_quote: "Disclaimer-only 'as is' public-use statement (item licenseInfo), as read for the D-042 truth row"
+  counts: false
+- state: WA
+  state_fips: '53'
+  named: false
+  layer:
+    name: "Washington State Geoportal Current Parcels"
+    service: https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0
+  reachable: "no: services.arcgis.com (robots 403, refused); the state's own geoportal2.watech.wa.gov copy answers 'Token Required' (a login, not accepted)"
+  terms_class: disclaimer-only
+  terms_quote: "provides this product/service for informational purposes only"
+  counts: false
+- state: IN
+  state_fips: '18'
+  named: false
+  layer:
+    name: "Parcel Boundaries of Indiana Current (IndianaMap)"
+    service: https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_Current/FeatureServer/0
+  reachable: "no: re-read under D-310 (redirects followed within in.gov, every hop logged): gisdata.in.gov/robots.txt redirects in 4 hops to the portal home page, an HTML page, so the robots rules are unreadable and the guard refuses (2026-10-26); gis.in.gov did not answer"
+  terms_class: disclaimer-only
+  terms_quote: "This product is provided \"AS IS\""
+  counts: false
+# ----------------------------------------------------------------------------- other states with statewide parcel layers
+- state: MN
+  state_fips: '27'
+  named: false
+  layer:
+    name: "Parcels, Compiled from Opt-In Open Data Counties, Minnesota (MnGeo)"
+    service: https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1
+    terms_url: https://mn.gov/mngeo/gis-data-and-maps/disclaimer.jsp
+    geometry: polygon (not requested; acres_poly gives the size)
+    county_field: co_code
+    county_key: fips5
+    max_record_count: 2000
+  reachable: "yes (enterprise.gisdata.mn.gov: robots allow the project User-Agent; keyless)"
+  terms_class: open
+  terms_quote: "you and/or your organization have the right to use it for any purpose"
+  terms_basis: "MnGeo data disclaimer (the item metadata's use limitation): as-is, redistribution conditions grant use for any purpose"
+  vintage: "2026 (rundate; source dates vary by county)"
+  coverage: "59 opt-in counties of 87 (Hennepin excluded here, 58 used)"
+  fields:
+    lot_size: {field: acres_poly, fallback: [acres_deed, Shape__Area], kind: "acres (polygon), else acres_deed, else the polygon area attribute Shape__Area (geometry fallback, flagged)", nonnull: "acres_poly > 0 OR acres_deed > 0 OR Shape__Area > 0"}
+    land_value: {field: emv_land, nonnull: "emv_land > 0"}
+    building_value: {field: emv_bldg, nonnull: "emv_bldg IS NOT NULL"}
+    use: {field: useclass1, nonnull: "CHAR_LENGTH(useclass1) > 0"}
+    year_built: {field: year_built, nonnull: "year_built > 0", gated: true}
+  extra_fields: [acres_deed, useclass2, dwell_type, num_units, emv_total, fin_sq_ft, homestead]
+  personal_fields_present: [owner_name, owner_more, own_add_l1 to l4, tax_name, tax_add_l1 to l4, site address parts]
+  never_requested_construction: [sale_date, sale_value, edit_date, exp_date, tax_year, mkt_year, agpre_enrd, agpre_expd]
+  residential: null
+  residential_note: "Use classes are set by each county (1,525 distinct values); the D-042 clause is applied on the records after acquisition (phase 3), labelled approximate"
+  excluded_counties: ['27053']
+  counts: true
+- state: CO
+  state_fips: '08'
+  named: false
+  layer:
+    name: "Colorado Public Parcels (OIT GIS)"
+    service: https://gis.colorado.gov/public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/FeatureServer/0
+    terms_url: https://www.arcgis.com/sharing/rest/content/items/55234e04218f47c9868900e439fcbd5a?f=json
+  reachable: "yes (gis.colorado.gov: robots allow the project User-Agent)"
+  terms_class: restricted (D-310)
+  terms_quote: "Resale of this data is strictly forbidden."
+  terms_basis: "item licenseInfo: as-is; commercial use allowed with attribution; resale forbidden. A no-resale clause limits redistribution; Paul (D-310): 'Colorado: (b), keep it out' (terms that are not clearly open stay out)"
+  fields_from_layer: "landSqft and landAcres (lot), landUseCde (use), apprValTot (total only); no land and building split, no year built"
+  coverage: "counties that share with the state"
+  counts: false
+- state: MT
+  state_fips: '30'
+  named: false
+  layer:
+    name: "Montana Cadastral (MSDI Framework Parcels)"
+    service: https://gisservicemt.gov/arcgis/rest/services/MSDI_Framework/Parcels/MapServer
+  reachable: "no: gisservicemt.gov robots.txt answers with an HTML page (unreadable, refused); the Montana State Library copy is on services.arcgis.com (robots 403). Montana county-years from 2024 are also sealed (reserve cases)"
+  terms_class: not read
+  counts: false
+- state: VA
+  state_fips: '51'
+  layer: {name: "VGIN Virginia Parcels", service: https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Parcels/FeatureServer/0}
+  reachable: "no: robots disallow the project User-Agent"
+  terms_class: not read
+  counts: false
+- state: AR
+  state_fips: '05'
+  layer: {name: "Arkansas statewide parcels (Planning_Cadastre)", service: https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/6}
+  reachable: "no: the REST path redirects to the Arkansas GIS Hub web page (geodata.gis.arkansas.gov), not a service"
+  terms_class: not read
+  counts: false
+- state: NE
+  state_fips: '31'
+  named: false
+  layer:
+    name: "Nebraska Statewide Parcels (OCIO, from county CAMA and GIS), StatewideParcelsExternal"
+    service: https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0
+    terms_url: https://gis.ne.gov/portal/sharing/rest/content/items/7075c70fd53449d58f26642852234b2d?f=json
+    code_table_url: https://revenue.nebraska.gov/sites/revenue.nebraska.gov/files/doc/legal/regs/pad/Chapter10_Real_Property_10-26-2014.pdf
+    geometry: polygon (not requested; GIS_Acres gives the size)
+    county_field: County_ID
+    county_key: fips3
+    max_record_count: 2000
+  reachable: "yes under D-310: gis.ne.gov/robots.txt redirects once within ne.gov (to /portal/home/robots.txt; hop logged), whose rules allow the project User-Agent; keyless"
+  terms_class: disclaimer-only
+  terms_quote: "This information is for general use and analysis, but the authority of this information lies with the counties."
+  terms_basis: "licenseInfo of the OCIO's own item for the service on the state portal: general use and analysis, authority with the counties; no restriction, click-through or login"
+  vintage: "2025 (statewide parcel dataset for 2025 parcels)"
+  coverage: "all 93 counties"
+  fields:
+    lot_size: {field: GIS_Acres, fallback: [Acres_Deeded, Shape__Area], kind: "acres (GIS), else deeded acres, else the polygon area attribute (geometry fallback, flagged)", nonnull: "GIS_Acres > 0 OR Acres_Deeded > 0 OR Shape__Area > 0"}
+    land_value: {field: Land_Value, nonnull: "Land_Value > 0"}
+    building_value: {field: Improvements_Value, nonnull: "Improvements_Value IS NOT NULL"}
+    use: {field: Property_Parcel_Type, nonnull: "CHAR_LENGTH(Property_Parcel_Type) > 0"}
+    year_built: {field: BuildingYear, nonnull: "CHAR_LENGTH(BuildingYear) > 0", gated: true}
+  extra_fields: [Classification_Code, Property_Parcel_Status, Property_SubClass, Location, City_Size, Parcel_Size, Zoning, Total_Assessed_Value, Ag_Land_Value, ImpSF]
+  personal_fields_present: [Situs_Address and its parts, Ph_ fields, Legal_Description, Parcel_URL]
+  never_requested_construction: [Sales_Date, Sales_Value, Sale_Useability, Source_Document, CAMAUpdate, ShapeUpdate, RCN, QualImp, CondImp]
+  residential: {where: "Property_Parcel_Type = '01' AND Property_Parcel_Status = '01'", definition: single_unit_any, basis: "Nebraska Title 350 Chapter 10 section 005.02 property classification code: parcel type 1 Single Family, status 1 Improved"}
+  counts: true
+- state: IA
+  state_fips: '19'
+  layer: {name: "Iowa parcels (Iowa HSEMD, Public/parcels_da)", service: https://eoc.iowa.gov/arcgis/rest/services/Public/parcels_da/MapServer/0}
+  reachable: "no layer: re-read under D-310 (eoc.iowa.gov/robots.txt redirects once within iowa.gov; hop logged; rules read), but the parcel service answers 'Service Public/parcels_da/MapServer not started' and the Public folder lists no parcel service (2026-10-26)"
+  terms_class: not read
+  counts: false
+- state: TN
+  state_fips: '47'
+  layer: {name: "TDEC statewide parcels", service: https://tdeconline.tn.gov/arcgis/rest/services/Parcels_OG/MapServer}
+  reachable: "no: robots.txt answered HTTP 403 (refused)"
+  terms_class: not read
+  counts: false
+- state: DE
+  state_fips: '10'
+  layer: {name: "FirstMap State Parcels", service: https://enterprise.firstmap.delaware.gov/arcgis/rest/services/PlanningCadastre/DE_StateParcels/MapServer/0}
+  reachable: "yes"
+  terms_class: not read
+  fields_from_layer: "PIN, ACRES, COUNTY, UPDATED only: no land-use field, so it cannot qualify"
+  counts: false
+- state: WV
+  state_fips: '54'
+  layer: {name: "WV Parcels (WVGISTC)", service: https://services.wvgis.wvu.edu/arcgis/rest/services/Planning_Cadastre/WV_Parcels/MapServer/0}
+  reachable: "yes"
+  terms_class: disclaimer-only
+  terms_quote: "provided as a public service, as is, as available"
+  fields_from_layer: "CALC_ACRE and owner, address and legal fields only: no land-use or value field, so it cannot qualify"
+  counts: false
+- state: RI
+  state_fips: '44'
+  layer: {name: "RIGIS Tax Parcels (RIDEM)", service: https://risegis.ri.gov/hosting/rest/services/RIDEM/Tax_Parcels/MapServer/0}
+  reachable: "yes"
+  terms_class: not read
+  fields_from_layer: "Acres and an E911 address-point type, no assessor land-use or value field, so it cannot qualify"
+  counts: false
+- state: HI
+  state_fips: '15'
+  layer: {name: "Hawaii Statewide TMKs", service: https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/25}
+  reachable: "yes"
+  terms_class: not read
+  fields_from_layer: "TMK parts and GISAcres only: no land-use or value field, so it cannot qualify"
+  counts: false
+- state: FL
+  state_fips: '12'
+  layer: {name: "Florida statewide cadastral (Department of Revenue tax roll parcels)"}
+  reachable: "no: no copy found off ArcGIS Online (the University of Florida GeoPlan FDOR service answers 'Service not found'); the Department of Revenue's tax roll files are bulk downloads with owner fields"
+  terms_class: not read
+  counts: false
+# ----------------------------------------------------------------------------- D-313 (Paul 2026-10-26): further states
+- state: NH
+  state_fips: '33'
+  layer: {name: "NH Parcel Mosaic (GRANIT, NH Department of Revenue Administration)", service: https://nhgeodata.unh.edu/hosting/rest/services/Hosted/CAD_ParcelMosaic/FeatureServer/1, terms_url: "https://www.arcgis.com/sharing/rest/content/items/46ef5d95fd1848498d8bfb95b1010a34?f=json"}
+  reachable: "yes (nhgeodata.unh.edu; keyless)"
+  terms_class: needs ruling
+  terms_quote: "These data are for estimation/planning purposes only and are not intended for legal use."
+  terms_basis: "item licenseInfo: a purpose statement ('for estimation/planning purposes only'), the kind of text audit plan section 3 sends for a ruling; not clearly open, so out under the standing principle (D-310)"
+  fields_from_layer: "slu, sluc, slum (state land-use code) and SHAPE__Area; no land, building or year-built field"
+  counts: false
+- state: ME
+  state_fips: '23'
+  layer: {name: "Maine Parcels, Organized Towns (MEGIS)", service: https://gis.maine.gov/arcgis/rest/services/PlanningCadastre/Maine_Parcels_Organized_Towns/MapServer/0}
+  reachable: "no: the PlanningCadastre folder answers 'Token Required' (a login, not accepted)"
+  terms_class: not read
+  counts: false
+- state: OR
+  state_fips: '41'
+  layer: {name: "Oregon Department of Forestry tax-lot display, one layer per county", service: https://gis.odf.oregon.gov/ags1/rest/services/WebMercator/TaxlotsDisplay/MapServer}
+  reachable: "no queries: the service offers Map only (no Query capability); Multnomah is a tuning market in any case"
+  terms_class: not read
+  counts: false
+- state: NV
+  state_fips: '32'
+  layer: {name: "County Parcels in Nevada (Division of Water Resources)", service: https://arcgis.water.nv.gov/arcgis/rest/services/BaseLayers/County_Parcels_in_Nevada/MapServer/0}
+  reachable: "yes"
+  terms_class: restricted
+  terms_quote: "cannot be shared outside the department as directed by NRS 250"
+  fields_from_layer: "APN, Acres, County and links only: no land-use field"
+  counts: false
+- state: ID
+  state_fips: '16'
+  layer: {name: "Idaho Parcels (gis.idaho.gov)", service: http://gis.idaho.gov/ArcGIS/rest/services/Parcels/MapServer}
+  reachable: "no: the https service path answers HTTP 404; no other statewide parcel service found"
+  terms_class: not read
+  counts: false
+- state: AK
+  state_fips: '02'
+  layer: {name: "Alaska Statewide Parcels (ArcGIS Online items only)"}
+  reachable: "no: found only on ArcGIS Online hosts (robots 403)"
+  terms_class: not read
+  counts: false
+- state: CA
+  state_fips: '06'
+  layer: {name: "California Statewide Parcels Public View (ArcGIS Online items only)"}
+  reachable: "no: found only on ArcGIS Online hosts (robots 403); no state host found"
+  terms_class: not read
+  counts: false
+- state: KS
+  state_fips: '20'
+  layer: {name: "Kansas ORKA parcels (Kansas Department of Revenue)"}
+  reachable: "no: no keyless statewide parcel service found on a state host (ArcGIS Online search, 2026-10-26)"
+  terms_class: not read
+  counts: false
+- state: KY, MI, SC, GA, AZ, OK, MS, LA, AL, ND, SD, WY, NM
+  state_fips: "21,26,45,13,04,40,28,22,01,38,46,56,35"
+  layer: {name: "none found"}
+  reachable: "no open statewide parcel service found on a state host (ArcGIS Online search, 2026-10-26); AZ's statewide layer is a commercial vendor cache and MS's copy is a private firm's, both out (no commercial aggregators); WY only county services"
+  terms_class: not read
+  counts: false

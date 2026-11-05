@@ -1,5 +1,10 @@
 """City of Pittsburgh — PLI building permit summaries (monthly archive), permit-level truth (W2, D-107).
 
+Status: DROPPED FROM USE (D-299, Paul 2026-10-25). WPRDC is kept out: its site data-use agreement needs click-through
+        acceptance and adds an indemnity clause. pipeline/city_permits.py refuses to load this adapter, the source is
+        disabled in pipeline/sources.yaml, and Census BPS remains the Pittsburgh source. The parsing code stays only
+        for its tests (tests/python/test_city_permits.py); no published result or score ever depended on it.
+
 What:   The monthly spreadsheets of building permits issued by Pittsburgh's Department of Permits, Licenses and
         Inspections (WPRDC archive, 2013–April 2023; the .xlsx files only — the 2012 and some 2015–2016 files are .xls,
         which needs a reader the project does not ship). From each permit row only the issue date, the type of work,

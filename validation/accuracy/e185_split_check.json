@@ -1,0 +1,162 @@
+{
+ "experiment": "E-185",
+ "decision": "D-315",
+ "what": "registered development/test split of the Part C usable counties, computed from county ids only, before any build",
+ "rule": "test counties: sha256('glassbox-partA-2026-10-25|' + geoid) / 16^12 < 0.5 among Part C usable counties; development otherwise; a reader refuses test-county measured values until the scoring commit",
+ "inputs": {
+  "partC_coverage_audit": {
+   "path": "validation/accuracy/partC_coverage_audit.json",
+   "sha256": "efad1bc5d5f20c3acfe803f6d6e925b73a07c2b52de51b42a87897ab3326c8f6"
+  },
+  "protocol": {
+   "path": "validation/protocol_v2.json",
+   "version": "2.3",
+   "sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002"
+  },
+  "registration": {
+   "path": "validation/registrations/e185_registration.json",
+   "sha256": "57b8e4086cb4e1f10e4ae69017fd8e43b518a4ba2163dddc2dbc98b1678272d9"
+  }
+ },
+ "counties": [
+  {
+   "geoid": "42001",
+   "county": "Adams",
+   "u": 0.415324,
+   "half": "test"
+  },
+  {
+   "geoid": "42009",
+   "county": "Bedford",
+   "u": 0.986426,
+   "half": "development"
+  },
+  {
+   "geoid": "42015",
+   "county": "Bradford",
+   "u": 0.120751,
+   "half": "test"
+  },
+  {
+   "geoid": "42017",
+   "county": "Bucks",
+   "u": 0.501575,
+   "half": "development"
+  },
+  {
+   "geoid": "42019",
+   "county": "Butler",
+   "u": 0.084436,
+   "half": "test"
+  },
+  {
+   "geoid": "42041",
+   "county": "Cumberland",
+   "u": 0.013978,
+   "half": "test"
+  },
+  {
+   "geoid": "42053",
+   "county": "Forest",
+   "u": 0.737696,
+   "half": "development"
+  },
+  {
+   "geoid": "42063",
+   "county": "Indiana",
+   "u": 0.902855,
+   "half": "development"
+  },
+  {
+   "geoid": "42091",
+   "county": "Montgomery",
+   "u": 0.675138,
+   "half": "development"
+  },
+  {
+   "geoid": "42101",
+   "county": "Philadelphia",
+   "u": 0.171522,
+   "half": "test"
+  },
+  {
+   "geoid": "42121",
+   "county": "Venango",
+   "u": 0.140838,
+   "half": "test"
+  }
+ ],
+ "counts": {
+  "usable": 11,
+  "test": 6,
+  "development": 5
+ },
+ "shortfalls": [
+  {
+   "component": "A3",
+   "min_counties": 10,
+   "test_counties_at_most": 8,
+   "result_by_construction": "INSUFFICIENT EVIDENCE"
+  },
+  {
+   "component": "A4",
+   "min_counties": 10,
+   "test_counties_at_most": 8,
+   "result_by_construction": "INSUFFICIENT EVIDENCE"
+  }
+ ],
+ "amendment_2": {
+  "file": "validation/accuracy/e185_amendment_2.json",
+  "sha256": "6543d63344b91f381c9895e646abf355f9eaceb03e6b106ae48d7835fc95d707",
+  "moved_to_test": [
+   "42017",
+   "42063"
+  ],
+  "test": [
+   "42001",
+   "42015",
+   "42017",
+   "42019",
+   "42041",
+   "42063",
+   "42101",
+   "42121"
+  ],
+  "development": [
+   "42009",
+   "42053",
+   "42091"
+  ],
+  "counts": {
+   "test": 8,
+   "development": 3
+  },
+  "locked_units_left_in_development": [],
+  "hoa_beta_fittable": false
+ },
+ "step2_hoa_a3": {
+  "min_test_counties_with_flag": 5,
+  "test_counties_at_most": 8
+ },
+ "locked_units_in_development": {
+  "geoids": [
+   "42017",
+   "42063"
+  ],
+  "families": {
+   "42017": [
+    "lot_room"
+   ],
+   "42063": [
+    "lot_room"
+   ]
+  },
+  "registration_says": "D-057 locked PA units may sit in the test half and never move into development (section 6, row 2)"
+ },
+ "pass_possible": false,
+ "possible_results": [
+  "FAIL",
+  "INSUFFICIENT EVIDENCE"
+ ],
+ "status": "the registered split stopped the build (D-315); amendment 2 (D-316) moves the locked units to test, filed before any download or measured value; E-185 stays unscored"
+}

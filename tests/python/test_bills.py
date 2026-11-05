@@ -275,7 +275,9 @@ def test_hb2186_result_is_every_adu_type_it_allows():
     # A synthetic run resolves every path, scenarios picked by id.
     q = lambda n: {"p10": n - 1, "p50": n, "p90": n + 1}
     run = {"scenarios": [{"scenario": "missing_middle_benchmark"}, {"scenario": "adu_benchmark", "increment_vs_baseline": {"five_year_total": q(10)}}],
-           "adu_all_types_scenario": {"increment_vs_baseline": {"five_year_total": q(40)}},
+           # D-292: the parts are each type's homes on the shared lot inventory (D-288 runs)
+           "adu_all_types_scenario": {"increment_vs_baseline": {"five_year_total": q(40)},
+                                      "parts_on_shared_lots": {k: {"five_year_total": q(10)} for k in res["parts"]}},
            "adu_types_variant": {"all_types_five_year_total": q(40),
                                  "components": {k: {"five_year_total": q(10)} for k in res["parts"] if k != "detached"}}}
     assert reader.resolve(run, res["parts"]["detached"]) == q(10) and reader.resolve(run, res["total"]) == q(40)

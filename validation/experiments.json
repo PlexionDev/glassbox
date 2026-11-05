@@ -2323,7 +2323,7 @@
    "expected": "(a) Minneapolis: units in 2–4 unit buildings plus units added by conversions 2020–2024 above the BPS actual 266 (BPS misses conversions); (b) Austin 2024–2025: permit-level 2–4 units within ±30% of the BPS actual 507, with secondary apartments (ADUs) reported separately; (c) Houston 2014–2018: the city's own monthly single-family summary within ±15% of the BPS 1-unit actual 25,422; (d) San Francisco 2018–2019 (part of the California ADU case): DBI ADU units within ±30% of HCD's San Francisco count, most of them conversions inside existing buildings; (e) Los Angeles and Portland cannot be re-scored: no licence stated (pending terms); (f) calibration rule not met (permit-level ADU-by-type truth exists for one tuning county at most), so ADU-uptake calibration is unchanged; (g) production unchanged: golden fixtures and live match byte for byte in both modes.",
    "rule": "Re-scores are informational: no pre-registered score, range or parameter changes whatever they show. The wiring is KEPT only if all hold: (1) make test passes, with tests that a city permit read in a scored case's outcome window is refused before score.json is committed, that no adapter targets a sealed place (fresh_cases.json sealed_places), and that California reads refuse 2024–2025 and the 21 hold-out counties (D-082); (2) make golden and make golden-ci both match with no --accept; (3) the Rules Gate passes. Calibration: permit-level truth is ADOPTED for ADU-uptake calibration only if it is available for every tuning county the fit uses AND reads no hold-out county-year; otherwise the HCD county counts stay. Disclosure: before registration the helper read portal metadata and a few aggregates for scored places only (Austin permit-class totals 2018 on, after Austin's score.json was on phase3/cross-validation; San Francisco permit-type × ADU-flag counts 2018–2023; Minneapolis type totals since 2016; Houston's monthly summary file), no outcome-window sum was computed.",
    "registered": "2026-10-17",
-   "decisions": "D-107",
+   "decisions": "D-107, D-299",
    "decision": "keep",
    "before": {
     "truth_sources": "Census BPS place files and HCD county counts only",
@@ -2343,8 +2343,9 @@
     "make_test": "pass (Python incl. 27 tests in test_city_permits.py; TS suite pass)",
     "rules_gate": "pass"
    },
-   "note": "Wiring KEPT under the registered rule: (1) make test passes with the guard tests (unscored outcome window refused, sealed places and counties never contacted, California 2024–2025 and hold-out counties refused); (2) goldens match in both modes; (3) Rules Gate passes. Expected results vs outcome: (a) Minneapolis not above BPS under the measure as coded (263 vs 266: the city records fewer new 2–4 unit homes, 208, than BPS; conversions add 38 and alterations 15); counting the 14 units from conversions recorded on single-family occupancy gives 277, above BPS — which reading matches the registered wording is a question for Paul; (b) Austin within ±30% (+6%) after the per-unit double count found in review was fixed (first run 733, +45%); (c) Houston within ±15% (+1.2%); (d) San Francisco within ±30% (+11%), all conversions as expected; (e) as expected; (f) as expected (not adopted); (g) as expected. The miss in (a), if any, is about the truth sources, not the wiring rule, and no score changes: the pre-registered scores stand. Pittsburgh (no case) parsed June 2019–2022 for coverage.",
-   "closed": "2026-10-17"
+   "note": "Wiring KEPT under the registered rule: (1) make test passes with the guard tests (unscored outcome window refused, sealed places and counties never contacted, California 2024–2025 and hold-out counties refused); (2) goldens match in both modes; (3) Rules Gate passes. Expected results vs outcome: (a) Minneapolis not above BPS under the measure as coded (263 vs 266: the city records fewer new 2–4 unit homes, 208, than BPS; conversions add 38 and alterations 15); counting the 14 units from conversions recorded on single-family occupancy gives 277, above BPS — which reading matches the registered wording is a question for Paul; (b) Austin within ±30% (+6%) after the per-unit double count found in review was fixed (first run 733, +45%); (c) Houston within ±15% (+1.2%); (d) San Francisco within ±30% (+11%), all conversions as expected; (e) as expected; (f) as expected (not adopted); (g) as expected. The miss in (a), if any, is about the truth sources, not the wiring rule, and no score changes: the pre-registered scores stand. Pittsburgh (no case) parsed June 2019–2022 for coverage. Annotation (D-299, 2026-10-25): the Pittsburgh informational re-score is withdrawn (WPRDC terms); Census BPS remains the Pittsburgh source; no decision changes (amendment_d299).",
+   "closed": "2026-10-17",
+   "amendment_d299": "Recorded 2026-10-25 after D-299 (Paul: 'WPRDC: keep it out. Drop city_permits_pittsburgh from use'): the Pittsburgh informational re-score (parsing June 2019 to 2022 for coverage; no case, no number in validation/experiments/e076/rescores.json) is withdrawn. Census BPS remains the Pittsburgh source. No decision changes: the registered rule, the kept wiring, every re-score and every pre-registered score stand."
   },
   {
    "id": "E-077",
@@ -6390,7 +6391,8 @@
    "change": "None. Design note docs/P2-BRIDGE.md; adequacy draft validation/p2_bridge/adequacy_draft.json.",
    "decisions": "D-267, D-268",
    "decision": "not registered",
-   "note": "Not registered: the P7 adequacy check failed (held-out reform episodes 7 of 8; pass_possible false). Never scored. Disclosed future work (Model and Assumptions limit 51)."
+   "note": "Not registered: the P7 adequacy check failed (held-out reform episodes 7 of 8; pass_possible false). Never scored. Disclosed future work (Model and Assumptions limit 51).",
+   "amendment_d303": "Recorded 2026-10-26 after D-303 (Paul approved applying the D-294 back-test rule to the seven remaining held-out candidates): under protocol 2.3 the eligible held-out count is 0 of 8, so E-180 stays unregistered and cannot become testable from the historical record. No decision changes: the note above, written under protocol 2.0, stands."
   },
   {
    "id": "E-181",
@@ -6552,6 +6554,104 @@
    },
    "note": "Scored once at d8902ee7 (registration pushed 2026-10-22T14:31:38Z at 96a5c053; pre-score amendment pushed 15:10:44Z at d8902ee7): test (i) PASS on all three non-inferiority tests; hard conditions hold under the tightened checker (Paul 2026-10-22). Adopted (Paul 2026-10-22): replaces E-177's split in district results; label tied to E-181; goldens and briefs regenerated.",
    "closed": "2026-10-22"
+  },
+  {
+   "id": "E-184",
+   "date": "2026-10-25",
+   "stage": "R1 builder economics rebuild (D-289, D-293, D-295; Paul 2026-10-25)",
+   "title": "Builder economics rebuild: the rebuilt layer's pencil share for 2-4 unit buildings by place and year, against population growth and past 2-4 share, calibrated, and with no harm to county 2-4 counts",
+   "hypothesis": "Paul (2026-10-25): '2. Approve the section 5 thresholds as written. 3. Approve downloads 13 and 14.' The rebuilt builder economics layer (R2 fixes, R3 builder types) separates places that build 2-4 unit buildings from those that do not better than population growth, adds information to the place's own past share, gives calibrated chances, tracks the observed rate, and does not harm county 2-4 counts.",
+   "role": "test",
+   "change": "None at registration. See validation/registrations/e184_registration.json and docs/BUILDER-ECONOMICS-R1.md; the builder view returns only if this test passes (docs/BUILDER-ECONOMICS-REBUILD.md).",
+   "decisions": "D-289, D-293, D-294, D-295",
+   "expected": "Place-years 2010-2025 (origins 2009-2024, horizon 1), 4,445 places in 48 states, 71,082 rows; fit on outcome years 1995-2009 only. G0 reality check before R4; S1 Brier skill >= 0.05 and S2 within-year AUC gain >= 0.02 over population growth; S3 incremental Brier skill >= 0.02 over past share with an AUC gain; C1 observed / estimated in [0.90, 1.11] pooled and [0.80, 1.25] by supported group; C2 slope in [0.67, 1.5]; county 2-4 no-harm WIS upper bound below 1%.",
+   "rule": "FAIL if any required component fails; otherwise INSUFFICIENT EVIDENCE if any lacks evidence; otherwise PASS (protocol v2 combine rule; one-sided 95% bounds, 5-year moving blocks of origins, 2,000 draws, seed 20261025, leave-one-macro-episode-out). Scored once, after R2 and R3; nothing changed after the score.",
+   "registered": "2026-10-25",
+   "protocol": "validation/protocol_v2.json",
+   "registration": "validation/registrations/e184_registration.json",
+   "decision": "pending",
+   "amendment_d312": "Recorded 2026-10-26 after D-312 (Paul: \"Take the fail path now: disclose the G0 failure (15 of 35 against 18) with the withdrawn 29 of 35 and why; keep the builder view hidden and the neutral shared-lot rule; E-184 and E-186 stay unscored.\"). Gate G0, run on development data before R4, failed: 15 of 35 PA counties with 2-4 permits cleared against 18 required. Minneapolis 2018 and Austin 2022 cleared; the clearing share was 0.00 without permits and 0.43 with (validation/builder_econ/g0_after_r3_d311.json). An earlier 29 of 35 (D-309) was withdrawn: the patient holder counted rent growth twice (D-311). E-184 is held unscored: no test-window outcome was read and no score computed. The builder view stays hidden and shared lots keep the neutral rule. The decision stays pending; the registration is unchanged."
+  },
+  {
+   "id": "E-185",
+   "date": "2026-10-25",
+   "stage": "Accuracy spec Part A: eligible-lot stack (D-290; Paul 2026-10-25, D-297)",
+   "title": "Eligible-lot stack (Part A, eight steps): blind hand-check precision and miss rate, proxy calibration and proxy-versus-measured end to end in hash-split held-out PA parcel counties, with observed construction and the judgment sensitivity reported",
+   "hypothesis": "Paul (2026-10-25): 'Approve all 14 accuracy recommendations, with two clarifications.' The eight-step stack (policy reach, private restrictions, physical fit, hazards, special review, existing use, infrastructure, protected land) removes lots the primary layers confirm, misses few, and its proxies reproduce measured county shares and L8 within the registered bands in held-out counties.",
+   "role": "validation",
+   "change": "See the registration (validation/registrations/e185_registration.json): a next-version layer shown beside freeze-3; freeze-3 numbers do not change. Design docs/ACCURACY-PARTA-REGISTRATION.md; scoring pipeline/protocol_v2.py eligible_lot_result (protocol v2.2).",
+   "decisions": "D-290, D-297, D-299",
+   "expected": "A1 precision at least 0.85 with Wilson 95% lower bound at least 0.75 per measured step; A2 miss rate at most 0.05 with upper bound at most 0.10; A3 80% coverage in [0.65, 0.95] and mean absolute error at most 0.08 share points (0.10 for HOA) in at least 10 counties; A4 median absolute log ratio of L8 at most 0.15 and 80% coverage in [0.65, 0.95] in at least 10 counties. A5 and S1 report only.",
+   "rule": "Protocol v2.2 eligible_lot_test: FAIL if any gating component (A1 to A4) fails; otherwise INSUFFICIENT EVIDENCE if any lacks evidence; otherwise PASS. A step that fails or lacks evidence stays in the funnel labelled not validated and is left out of the headline count. Scored once, after the Part C audit fixes the usable counties; reported whichever way it falls.",
+   "registered": "2026-10-25",
+   "protocol": "validation/protocol_v2.json",
+   "registration": "validation/registrations/e185_registration.json",
+   "decision": "pending",
+   "amendment_before_score": {
+    "date": "2026-10-25",
+    "file": "validation/accuracy/e185_amendment_1.json",
+    "sha256": "ea7c5418df0f36146dc4dbd3c8ac94f48702a26f8e82e54a7302ac4734d3c664",
+    "why": "D-299 item 4 (Paul, 2026-10-25): confirm the ±40% convention for judgment values without a better source; where published research gives a range, use it",
+    "what": [
+     "slope_limit_pct: 15/25/35 (±40%) to 15/25/25, the residential steep-slope tiers of a Pennsylvania planning guide (WeConservePA, Steep Slope Ordinance)",
+     "yard_front_rear_ft, yard_side_ft, room_min_acres, sfha_share, steep_share and protected_share keep their ±40% ranges, labelled convention (±40%, D-299), no published range found"
+    ],
+    "does_not_change": "the registration file (validation/registrations/e185_registration.json, unchanged, SHA-256 in the amendment), any gating component (A1 to A4) or threshold, the split, seed, sample sizes, central values or any freeze-3 value; S1 is report-only",
+    "recorded_before_scoring": true,
+    "amendment_2": {
+     "date": "2026-11-05",
+     "file": "validation/accuracy/e185_amendment_2.json",
+     "sha256": "6543d63344b91f381c9895e646abf355f9eaceb03e6b106ae48d7835fc95d707",
+     "why": "D-316 (Paul, 2026-11-05): the registered hash split put the D-057 locked lot-room units Bucks 42017 and Indiana 42063 in development, which the registration forbids; both move to the test half",
+     "what": [
+      "test half 8 counties (Adams, Bradford, Bucks, Butler, Cumberland, Indiana, Philadelphia, Venango); development 3 (Bedford, Forest, Montgomery)",
+      "A3 and A4 stay INSUFFICIENT EVIDENCE by construction (8 below the protocol minimum of 10 clusters); every proxy fit rests on 3 development counties (disclosed); HOA form term beta = 0"
+     ],
+     "does_not_change": "the registration file, amendment 1, gating components, thresholds, salt, seed, sample sizes or judgment values",
+     "recorded_before_scoring": true,
+     "before_any_download_or_measured_value": true
+    }
+   }
+  },
+  {
+   "id": "E-186",
+   "date": "2026-10-26",
+   "stage": "Accuracy spec Part C: parcel-level versus lot-class comparison (D-304; Paul 2026-10-26, D-305)",
+   "title": "Part C hybrid parcel-level approach against the lot-class approach on the same parcels in the 11 usable Pennsylvania counties: county permits by building size in held-out years 2010-2025, and transfer of lot-class relationships to a hidden county (report only)",
+   "hypothesis": "Paul (2026-10-26): '1. E-186: run it report-only now and label the hybrid \"not validated\"; do not amend the protocol's independence unit. ... 2. Approve thresholds H0 to H4 as written.' Going parcel by parcel estimates county permits by building size better than lot classes on the same parcels, and lot-class relationships fitted on parcel counties transfer to a county left out.",
+   "role": "test",
+   "change": "None. Report only (D-305): the hybrid is labelled \"not validated\" and is not adopted whatever the result. See validation/registrations/e186_registration.json and docs/ACCURACY-PARTC-PLAN.md.",
+   "decisions": "D-304, D-305, D-307",
+   "expected": "Rows 704 (11 counties x 16 test years x 4 building types; origins 2009-2024, horizon 1); fit on outcome years 1995-2009 only. H0 fit-window single-unit total within 25%; H1 WIS deterioration upper bound below 1%; H2 mean WIS gain at least 5% with lower bound above 0 and above 0 leaving out each macro episode; H3 80% coverage in [0.75, 0.85]; H4 hide-one-county median absolute log ratio at most 0.15 and 80% coverage in [0.65, 0.95] in at least 10 counties. R1 to R3 and S1 report only.",
+   "rule": "Report only (D-305): H0 to H4 are computed with their approved thresholds and protocol v2's combine rule and reported as if gating, but the result carries no PASS (protocol v2.3 adequacy cannot be met with 1 state; independence unit not amended): FAIL, INSUFFICIENT EVIDENCE, or 'thresholds met, no PASS (report only)'. Labelled 'tested on outcomes already seen in part; report only'. Scored once; nothing changed after the score.",
+   "registered": "2026-10-26",
+   "protocol": "validation/protocol_v2.json",
+   "registration": "validation/registrations/e186_registration.json",
+   "decision": "pending",
+   "pre_registration": {
+    "commit": "55ac49424966f6f3e43195e1ea40f6b78250d44e",
+    "branch": "stageC/parcel-work",
+    "pushed": "2026-10-26T12:23:02Z",
+    "path": "validation/registrations/e186_registration.json",
+    "registration_sha256": "c00b5abc7c35550f7f3a959b3c07ce94a9dd920a0888843939eb2f7f488d463b",
+    "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+    "p10_p50_p90": "not applicable"
+   },
+   "note": "Waiting on R2 and R3 (D-307): E-186 is scored once, only after R2 and R3 of docs/BUILDER-ECONOMICS-REBUILD.md pass, on the frozen rebuilt builder layer; freeze-3's economics are not used. Amendment 1 (validation/accuracy/e186_amendment_1.json) fixes the uptake form, the 80% range method and the legal options per parcel at each origin, before any score. Not scored; the year-built gate stays closed; no test-window outcome read. Earlier (D-305): the run was stopped because the registration could not be run as written.",
+   "amendment_before_score": {
+    "date": "2026-10-26",
+    "file": "validation/accuracy/e186_amendment_1.json",
+    "sha256": "c2f6affd19f1b1c8cd88c340a1f584d54c6710390478b23e979a768f1cae9005",
+    "why": "D-307 (Paul, 2026-10-26): fix the three unspecified scoring details before any score, keeping the dependence on the rebuilt builder layer",
+    "what": [
+     "uptake: units = A x exposure, one level per building type for every county, closed-form Poisson level fitted on outcome years 1995-2009 only (cli/calibrate-sigma.ts levels(), D-051, D-057; national uptake per lot as in E-184)",
+     "80% ranges: 5,000 draws (assumptions/baseline.yaml), seed 20261026 (registration), parameter draws plus a county bootstrap of the uptake fit, type-7 quantiles at 0.1, 0.25, 0.5, 0.75, 0.9 (model/src/stats.ts; protocol quantiles_required), same draws for both approaches",
+     "legal options: current law only; no enacted Pennsylvania statute and no law-package reach at any origin (D-268); dated rules from the rules register (D-248); 1 unit by right; 2 and 3-4 unknown status as by right (T2 status file, E-184 section 4.1); 5+ on single-family parcels a D-242 relief path with no evidence-based odds, so out of the choice set and counted, else only on existing 5+ multi-family parcels"
+    ],
+    "does_not_change": "the registration file (validation/registrations/e186_registration.json, unchanged, SHA-256 c00b5abc7c35550f7f3a959b3c07ce94a9dd920a0888843939eb2f7f488d463b in the amendment), its builder-layer dependence, H0 to H4 and thresholds, R1 to R3 and S1, window, seed, universe, gate, labels and leakage rules",
+    "recorded_before_scoring": true
+   },
+   "amendment_d312": "Recorded 2026-10-26 after D-312 (Paul: \"Take the fail path now: disclose the G0 failure (15 of 35 against 18) with the withdrawn 29 of 35 and why; keep the builder view hidden and the neutral shared-lot rule; E-184 and E-186 stay unscored.\"). The builder layer E-186 waits for (D-305, D-307) failed its reality check (E-184 gate G0, 15 of 35 against 18; D-311), so E-186 stays unscored. The registration is unchanged and the decision stays pending."
   }
  ]
 }

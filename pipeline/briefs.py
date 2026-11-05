@@ -1492,8 +1492,8 @@ def method_tested() -> list[tuple]:
                    "that already happened, on data before each reform, and scored on what followed (docs/MODEL_AND_ASSUMPTIONS.md and the calibration card); "
                    "some inputs are later releases than those public at each start or reform date, and parameters were tuned in this project (vintage audit, ", Lit("ref", "D-245"), "). Results "
                    "against published studies are labelled literature benchmark; designers knew the published conclusion "
-                   "(docs/LITERATURE-BENCHMARKS.md). The fresh cases (Raleigh, Grand Rapids) are to be scored under the original "
-                   "fresh-case rule (", Lit("ref", "D-083"), "), with validation protocol two shown beside it; their difference-in-differences "
+                   "(docs/LITERATURE-BENCHMARKS.md). The fresh cases (Raleigh, Grand Rapids) were scored once under the original "
+                   "fresh-case rule (", Lit("ref", "D-083"), "), with validation protocol two shown beside it: both fail, running high (", Lit("ref", "D-281"), "); their difference-in-differences "
                    "gate (", Lit("ref", "D-084"), ") is kept as registered, and its design tends toward \"inconclusive\": its pre-trend test compares the largest "
                    "pre-reform swing over a long window, often spanning a housing bust, with half the smallest post-reform effect, which "
                    "few cases pass (", Lit("ref", "D-273"), ")."])]
@@ -1691,14 +1691,18 @@ def meta_line(c: Ctx, spec: Spec) -> list[Seg]:
 
 
 def adu_parts_line(c: Ctx, r: str, i: int) -> list[Seg]:
-    """D-175: the parts of an all-types ADU headline, each its own line inside the figure."""
-    det = ptr("scenarios", i, "increment_vs_baseline", "five_year_total")
-    comp = "/adu_types_variant/components"
+    """D-175: the parts of an all-types ADU headline, each its own line inside the figure. D-288: a run with the shared
+    lot ledger carries its parts in adu_all_types_scenario/parts (each type's homes on the shared lots); older runs keep
+    the standalone paths."""
+    shared = c.s[r].has("/adu_all_types_scenario/parts_on_shared_lots")  # D-288 runs only
+    det = "/adu_all_types_scenario/parts_on_shared_lots/detached/five_year_total" if shared else ptr("scenarios", i, "increment_vs_baseline", "five_year_total")
     segs: list[Seg] = ["Included in the figure above: detached ADUs ", *c.rng(r, det), " (central ", c.n(r, det + "/p50"), ")"]
     for key, name in (("garage_conversion", "garage conversions"), ("interior_conversion_or_junior_adu", "interior conversions"),
                       ("attached_addition", "attached additions")):
-        t = f"{comp}/{key}/five_year_total"
+        t = f"/adu_all_types_scenario/parts_on_shared_lots/{key}/five_year_total" if shared else f"/adu_types_variant/components/{key}/five_year_total"
         segs += [f"; {name} ", *c.rng(r, t), " (central ", c.n(r, t + "/p50"), ")"]
+    if shared:
+        return segs + [". Each part's range is its own; the types share one lot inventory (each lot counted once), so the ranges do not add up."]
     return segs + [". Each part's range is its own; the parts are summed draw by draw, so the ranges do not add up."]
 
 
@@ -2125,8 +2129,8 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
             hashes += ([", " if hashes else ""] + [c.n(k, mh, "str", code=True)])
     doc.add("p", ["Glassbox · runs ", c.n("run", "/run_id", "str", code=True), " (Pennsylvania) and ", c.n("nh", "/run_id", "str", code=True),
                   " (New Hampshire), model code ", c.n("run", mh, "str", code=True), *([" (bill runs: earlier code ", *hashes, ")"] if hashes else []),
-                  " · reproduce: each full brief's command · outcome: ", c.text("run", "/outcome"), " · figures are replaced by the frozen model's at the "
-                  "Model Freeze [updates at freeze]"], "meta")
+                  " · reproduce: each full brief's command · outcome: ", c.text("run", "/outcome"), " · figures as of ", Lit("ref", "model-freeze-3"),
+                  ", the frozen model; a labelled next version may be shown beside them (", Lit("ref", "D-302"), ")"], "meta")
     doc.add("p", ["Relative to current law, " + name(order[0]) + " has the largest central estimate in Pennsylvania and " + name(order[-1])
                   + " the smallest. " + head_tail + " None of the five has yet been confirmed by outcome data as a reform effect."], "headline")
 

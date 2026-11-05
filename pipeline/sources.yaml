@@ -967,7 +967,7 @@ sources:
       years: [2000, 2025]
     license: Public domain (U.S. Government work, 17 U.S.C. 105)
     license_status: ok
-    terms_url: https://www.bls.gov/opub/copyright-information.htm
+    terms_url: https://www.bls.gov/bls/linksite.htm
     version: "Annual averages 2000–2025 as published in the May 2026 release (2025 = 11-month average)"
     access_date: 2026-10-16
     access_method: http_download
@@ -1659,8 +1659,9 @@ sources:
     city_permits_only: true
     url: https://data.wprdc.org/dataset/city-of-pittsburgh-building-permit-summary
     files: "99 monthly .xlsx resources listed in adapters/city_permits/pittsburgh_files.json (resource download paths, 10 s crawl delay)"
-    license: Creative Commons CCZero (CC0 1.0)
-    license_status: ok
+    license: "Creative Commons CCZero (CC0 1.0) dataset licence; NOT USED (D-299): the WPRDC site data-use agreement needs click-through acceptance and adds an indemnity clause"
+    license_status: not-usable
+    disabled: "D-299 (Paul, 2026-10-25): WPRDC kept out; dropped from use (no published result or score depends on it). Census BPS remains the Pittsburgh source. pipeline/city_permits.py refuses it; the adapter code stays for its parsing tests"
     terms_url: https://creativecommons.org/publicdomain/zero/1.0/
     version: "WPRDC archive as accessed (historical; superseded by PLI Permits, 2019 on)"
     access_date: 2026-10-17
@@ -1672,3 +1673,353 @@ sources:
     limitations: >-
       No unit field; only the structured layouts (June 2019 – April 2023) are parsed (2013 – May 2019 are print-report
       layouts; .xls months not read); flags rest on free-text descriptions.
+
+  # --- Knowledge base D, place data (GENERATORS-SPEC Part 1, D-291). `kb_only`: fetched by
+  # `python -m pipeline.kb_place_data fetch` through pipeline.http (terms and robots guard, bandwidth, release archive);
+  # never by `make data`. The knowledge base also reads files these sources already acquired: census_acs5_county,
+  # census_acs5_households, census_pl_blocks, census_pl_occupancy, census_sld_bef, census_tiger_sld, census_bps_county,
+  # census_bps_county_1990s and census_bps_place_national.
+  - id: census_acs5_kb
+    name: American Community Survey 5-year, further tables for the place data knowledge base (population, age, households, income, rent and owner cost burden), with the table shells
+    publisher: U.S. Census Bureau
+    kb_only: true
+    url: https://www2.census.gov/programs-surveys/acs/summary_file/
+    files: "2024/table-based-SF/data/5YRData/acsdt5y2024-{table}.dat for b01003, b01002, b11001, b25010, b19001, b19025, b25119, b25070, b25071, b25088, b25091; 2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "ACS 2020-2024 5-year estimates, table-based Summary File (frozen for the knowledge base, D-291)"
+    access_date: 2026-10-25
+    access_method: http_download
+    cleaning: >-
+      Rows kept for one state: state (040), counties (050), county subdivisions (060), Senate and House districts (610,
+      620). Estimates and margins kept as published; Census annotation codes become a status and a reason, never a
+      number. Every line used is checked against its label in the table shells.
+    limitations: >-
+      Survey estimates with sampling error (90% margins kept). Five-year pooled data describe 2020 to 2024, in 2024
+      dollars. Small municipalities carry wide margins; medians Census does not publish are not available.
+
+  - id: census_popest_subcounty
+    name: Census Population Estimates Vintage 2025, sub-county resident population (incorporated places and minor civil divisions), 2020 to 2025
+    publisher: U.S. Census Bureau
+    kb_only: true
+    url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/
+    files: "sub-est2025_{state FIPS}.csv"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Vintage 2025 sub-county population estimates"
+    access_date: 2026-10-25
+    access_method: http_download
+    cleaning: >-
+      County subdivision rows (summary level 061, and 071 parts summed to their subdivision where a subdivision is
+      split by a place) and county and state rows; the April 2020 estimates base and July 2020 to 2025 estimates.
+    limitations: >-
+      Model-based estimates without margins of error; each vintage revises earlier years.
+
+  - id: census_tiger_sld_2024
+    name: TIGER/Line 2024 State Legislative Districts (upper and lower), to check that ACS 2024 district geography equals the TIGER/Line 2026 districts
+    publisher: U.S. Census Bureau
+    kb_only: true
+    url: https://www2.census.gov/geo/tiger/TIGER2024/
+    files: "SLDU/tl_2024_{st}_sldu.zip and SLDL/tl_2024_{st}_sldl.zip"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "TIGER/Line 2024 (the district vintage ACS 2020-2024 tabulates)"
+    access_date: 2026-10-25
+    access_method: http_download
+    cleaning: >-
+      Attribute tables only (district code, land and water area); compared with TIGER/Line 2026 by district.
+    limitations: >-
+      Land area can move slightly between TIGER vintages through feature updates without a plan change.
+
+  # D-296 (Paul, 2026-10-25): the one named exception to D-217. Fetched once by pipeline/bls_snapshot_fetch.py through
+  # pipeline/source_access.py (exact files in BLS_SNAPSHOT_FILES, each refused once archived); make data never fetches it.
+  - id: bls_cpi_ppi_snapshot
+    name: BLS CPI-U (all items; rent of primary residence) and PPI (materials and components for construction), single frozen snapshot of the time-series flat files
+    publisher: U.S. Bureau of Labor Statistics
+    kb_only: true
+    url: https://download.bls.gov/pub/time.series/
+    files: >-
+      Exact files only (pipeline/source_access.py BLS_SNAPSHOT_FILES), fetched 2026-10-25 and archived with SHA-256
+      (validation/release_archive/bls_cpi_ppi_snapshot.json):
+      cu/cu.data.1.AllItems sha256 f3c22c8592d9134fa5ab305fa2df6e37dfd2388f10168985fdbc84082deb4ff0;
+      cu/cu.data.12.USHousing sha256 b2ecc4021ea612ee9acf3629f2cbcfc7e1b063338ee5ede5ae10d74512019704;
+      cu/cu.series sha256 0c15b6db9f3c490baef34c87699da2ecd06c5d277e043004d189450f6ddc8b00;
+      cu/cu.txt sha256 1394b7f4210fda3d6dab62437bae5bd3664ed040612dd3df6268bc4e2911a471;
+      wp/wp.data.18.SpecialIndexes sha256 e100f0d800b6f6c6bf3f00f9909a58ea9ee90414b9410bf8310616940a3b6b39;
+      wp/wp.series sha256 c18881bea797829ad695072ef4f49662edaa75306eda17848392a10791f7b779;
+      wp/wp.txt sha256 ed8e1cf92bb56629dc698b410f8cb3f478f747e92e22ccebebba4811a0d5df86
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.bls.gov/bls/linksite.htm
+    version: "Flat files as published on 2026-10-25 (series through 2026 M09); frozen once, never re-fetched (D-296)"
+    access_date: 2026-10-25
+    access_method: http_download
+    cleaning: >-
+      Rows kept for three series only, as published (monthly and BLS annual average M13): CUUR0000SA0 (CPI-U, U.S.
+      city average, all items, not seasonally adjusted), CUUR0000SEHA (rent of primary residence, same basis) and
+      WPUSI012011 (PPI special index, construction materials, not seasonally adjusted; wp.series: begins 1947 M01,
+      base 1982 = 100). A "-" value is missing, with its footnote code kept (October 2025 for both CPI series).
+      Splice (data/frozen/bls_cpi_ppi/bls_ppi_res_inputs_splice.parquet): WPUSI012011, 1994 M01 to 2014 M12,
+      times 100 / WPUSI012011 at December 2014, so it meets WPUIP231100 (base_date 201412, December 2014 = 100) at
+      their December 2014 overlap. Label: "judgment: all-construction materials index used as the residential input
+      proxy before 2015". Series choice and splice approved by Paul (2026-10-25, relayed by the coordinator),
+      verbatim: "The PPI series choice and the December 2014 splice are approved as recorded." (D-296)
+    limitations: >-
+      WPUSI012011 covers materials for all construction, not net inputs to new residential construction, and
+      excludes energy and services that WPUIP231100 includes. CPI-U series are national. Values are as published on
+      2026-10-25; later BLS revisions are not picked up (frozen).
+
+  # --- Builder economics rebuild R2 and R3 (docs/BUILDER-ECONOMICS-R1.md section 3.3, downloads approved D-293 and
+  # D-295). `builder_econ_only`: fetched by `python -m pipeline.builder_econ_fetch` through pipeline.http (terms and
+  # robots guard, bandwidth, release archive); never by `make data`.
+  - id: builder_econ_acs
+    name: American Community Survey 5-year, rent and value by year built and tenure by year built by units (B25111, B25107, B25127), for the rebuilt builder layer's development origins
+    publisher: U.S. Census Bureau
+    builder_econ_only: true
+    url: https://www2.census.gov/programs-surveys/acs/summary_file/
+    files: "2024/table-based-SF/data/5YRData/acsdt5y2024-{b25111,b25127}.dat; 2021/table-based-SF/data/5YRData/acsdt5y2021-{b25111,b25107,b25127}.dat and 2021/table-based-SF/documentation/ACS20215YR_Table_Shells.txt; 2017/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt and 2017/data/5_year_seq_by_state/Minnesota/All_Geographies_Not_Tracts_Block_Groups/{g20175mn.csv,20175mn0109000.zip,20175mn0112000.zip}"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "ACS 2020-2024, 2017-2021 and 2013-2017 5-year releases (the releases public at the PA 2025, Austin 2022 and Minneapolis 2018 origins)"
+    access_date: 2026-10-26
+    access_method: http_download
+    cleaning: >-
+      County (050) and state (040) rows only; estimates and margins as published; Census annotation codes become
+      missing, never a number. Sequence-file cells are located from the release's own lookup file and each label is
+      checked before use.
+    limitations: >-
+      Survey estimates with sampling error. Year-built bands differ by release (2014 or later in 2013-2017, 2020 or
+      later from 2020-2024). Medians are published only where enough renters or owners are sampled.
+
+  - id: builder_econ_pums
+    name: ACS PUMS 5-year housing records (MN 2013-2017, TX 2017-2021) and the Census 2010 tract to 2010 PUMA relationship file, for the 2-4 unit new-building rent and value ratios
+    publisher: U.S. Census Bureau
+    builder_econ_only: true
+    url: https://www2.census.gov/programs-surveys/acs/data/pums/
+    files: "2017/5-Year/csv_hmn.zip; 2021/5-Year/csv_htx.zip; https://www2.census.gov/geo/docs/maps-data/data/rel/2010_Census_Tract_to_2010_PUMA.txt (PA 2020-2024 PUMS and the 2020 relationship file are census_pums_bedrooms)"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105); PUMS protects confidentiality by design, only aggregates are published here
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "ACS 2013-2017 and 2017-2021 5-year PUMS; 2010 tract to PUMA relationship file"
+    access_date: 2026-10-26
+    access_method: http_download
+    cleaning: >-
+      Renter-occupied units paying cash rent and owner-occupied units, weighted by WGTP; only weighted medians by
+      state and PUMA, by units in structure and year built, are kept. Individual records are never stored.
+    limitations: >-
+      New 2-4 unit buildings are few in any PUMA, so PUMA ratios are shrunk to the state; a PUMA spanning counties is
+      divided by tract counts.
+
+  - id: census_econ_census_construction
+    name: Economic Census, construction sector basic statistics (2017 and 2022), for the general-contractor overhead and profit share of residential building
+    publisher: U.S. Census Bureau
+    builder_econ_only: true
+    url: https://www2.census.gov/programs-surveys/economic-census/data/
+    files: "2017/sector23/EC1723BASIC.zip; 2022/sector23/EC2223BASIC.zip"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "2017 and 2022 Economic Census, sector 23 basic statistics"
+    access_date: 2026-10-26
+    access_method: http_download
+    cleaning: >-
+      NAICS 236115, 236116 and 236118 rows for the United States and states; value of construction work, value of
+      construction work subcontracted out, cost of materials and payroll as published.
+    limitations: >-
+      Establishment-level accounts of all general contractors of each kind, not of small builders only; a ratio from
+      them is a population average, not a margin of any one builder.
+
+  - id: census_nonemployer_county
+    name: Nonemployer Statistics, county files (2016, 2020, 2022), residential building construction (NAICS 2361)
+    publisher: U.S. Census Bureau
+    builder_econ_only: true
+    url: https://www2.census.gov/programs-surveys/nonemployer-statistics/datasets/
+    files: "{2016,2020,2022}/historical-datasets/nonemp{yy}co.zip"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Nonemployer Statistics 2016, 2020 and 2022 (the years public at the Minneapolis 2018, Austin 2022 and PA 2025 origins)"
+    access_date: 2026-10-26
+    access_method: http_download
+    cleaning: >-
+      NAICS 2361 rows by county; establishments as published (noise-infused counts, flags kept).
+    limitations: >-
+      Nonemployer counts come from tax records and include part-time and inactive filers; NAICS 2361 mixes new
+      building and remodelling.
+
+  - id: census_rhfs_puf
+    name: Rental Housing Finance Survey public use files (2015, 2021), with codebooks, for owner type and holding period of small rental properties
+    publisher: U.S. Census Bureau and U.S. Department of Housing and Urban Development
+    builder_econ_only: true
+    url: https://www2.census.gov/programs-surveys/rhfs/data/public-use-files/
+    files: "2015/rhfspuf2015final_10162026.csv; 2015/2015-RHFS-Codebook-Version-3-1.pdf; 2021/rhfspuf2021_v1_1.csv; 2021/Codebook-Version-1.pdf"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "RHFS 2015 (final, 2026-10-16 posting) and 2021 (version 1.1)"
+    access_date: 2026-10-26
+    access_method: http_download
+    cleaning: >-
+      Properties with 2-4 units; weighted shares by owner type and years since acquisition, nationally; individual
+      records are never stored.
+    limitations: >-
+      National survey of rental properties; the public files carry no county, so the share is national.
+
+  - id: cfpb_hmda_public
+    name: HMDA public loan data, owner-occupied 2-4 unit home purchase loans, Pennsylvania 2018-2024 (cross-check of loan-to-value)
+    publisher: Consumer Financial Protection Bureau, for the Federal Financial Institutions Examination Council
+    builder_econ_only: true
+    url: https://ffiec.cfpb.gov/v2/data-browser-api/view/csv
+    files: "?states=PA&years={2018..2024}&total_units=2,3,4&loan_purposes=1"
+    license: U.S. Government work (17 U.S.C. 105); the data browser API documentation states no terms of use or restriction on automated access
+    license_status: ok
+    terms_url: https://ffiec.cfpb.gov/documentation/api/data-browser/
+    version: "HMDA public loan/application register data as served by the data browser API on the access date"
+    access_date: 2026-10-26
+    access_method: api_no_key
+    cleaning: >-
+      Originated loans (action taken 1) for a principal residence (occupancy type 1); only weighted summaries of
+      combined loan-to-value and loan type by number of units are kept; loan rows are never committed.
+    limitations: >-
+      HMDA starts carrying total units and loan-to-value in 2018; loans from non-reporting lenders are absent.
+
+  # Part A eligible-lot stack, next version (E-185; docs/ACCURACY-PARTA-REGISTRATION.md §7, approved D-297; D-319).
+  # Fetched only by pipeline/parta/fetch.py (and the count and overlay queries in pipeline/parta/); `make data` skips
+  # them. Sources marked "to check" whose terms did not clearly clear stay out (validation/parta/terms_review.json).
+  - id: parta_acs_tables
+    name: American Community Survey 5-year 2020-2024, units in structure, tenure by year built by units, year built, housing units and population (county, county subdivision and block group, Pennsylvania use)
+    publisher: U.S. Census Bureau
+    parta_only: true
+    url: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/
+    files: "acsdt5y2024-{b25024,b25127,b25034,b25001,b01003}.dat"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "ACS 2020-2024 5-year table-based summary file"
+    access_date: 2026-11-05
+    access_method: http_download
+    cleaning: >-
+      Pennsylvania rows only (county 050, county subdivision 060, block group 150); estimates kept, margins kept for the
+      county tables; no record below block group.
+    limitations: >-
+      Sample estimates; block-group margins are wide. Detached homes are the ACS universe, not parcels.
+
+  - id: parta_census_1990_stf3a
+    name: 1990 Census Summary Tape File 3A, Pennsylvania block groups, source of water, sewage disposal, year structure built, housing units and urbanized area (dBase CD-ROM files)
+    publisher: U.S. Census Bureau
+    parta_only: true
+    url: https://www2.census.gov/census_1990/
+    files: "CD90_3A_{48,49,50}/{stf3stru.dbf,tables.dbf,readme,stf300pa.dbf,stf327pa.dbf,stf329pa.dbf}"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "1990 STF3A on CD-ROM (dBase III Plus), as posted"
+    access_date: 2026-11-05
+    access_method: http_download
+    cleaning: >-
+      Block-group records (summary level 150) joined across segments on the logical record; H024 public sewer share,
+      H023 public or private company water share, H025 built before 1940 share, H001 housing units, land area and the
+      urbanized-area code from segment 00.
+    limitations: >-
+      1990 is the last census to ask about sewage and water; 1990 block groups do not match 2020 block groups, so the
+      fit is applied through density, age and urbanized-area status, not by geography.
+
+  - id: parta_census_1990_ua
+    name: 1990 urbanized areas, cartographic boundary file
+    publisher: U.S. Census Bureau
+    parta_only: true
+    url: https://www2.census.gov/geo/tiger/PREVGENZ/ua/
+    files: "ua99_d90_shp.zip"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "1990 urbanized areas (d90), generalized"
+    access_date: 2026-11-05
+    access_method: http_download
+    cleaning: >-
+      Pennsylvania-area polygons only; a 2020 block group is in a 1990 urbanized area when the housing-weighted share
+      of its 2020 block internal points inside a 1990 polygon is at least half.
+    limitations: >-
+      Generalized boundaries; edge block groups can be misclassified.
+
+  - id: parta_ahs_puf
+    name: American Housing Survey national public use files 2015, 2017, 2019, 2021 and 2023 (flat CSV), the HOA flag for owner-occupied single-family detached homes
+    publisher: U.S. Census Bureau and U.S. Department of Housing and Urban Development
+    parta_only: true
+    url: https://www2.census.gov/programs-surveys/ahs/
+    files: "{2015,2017,2019,2021,2023}/AHS {year} National PUF v*.* Flat CSV.zip"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "national PUF 2015 v3.1, 2017 v3.1, 2019 v1.1, 2021 v1.0, 2023 v1.0"
+    access_date: 2026-11-05
+    access_method: http_download
+    cleaning: >-
+      Owner-occupied single-family detached homes; weighted shares with the PUF's HOA flag equal to 1 (the
+      registration's "fee above zero"; the flag's meaning is read from the variable name and its 1/2 coding, not yet
+      confirmed against the AHS codebook; HOAAMT and CONDO are not used) by
+      geography (Philadelphia and Pittsburgh metros, Middle Atlantic division by metro status) and year-built band,
+      pooled over the five files; individual records are never stored or committed.
+    limitations: >-
+      Survey sample; the national PUF identifies only large metros (Philadelphia, not Pittsburgh), so Pittsburgh-area
+      counties take the Middle Atlantic division share; deed restrictions outside associations are not asked about.
+
+  - id: parta_pa_farmland_easements
+    name: PA Conserved Land, farmland preservation easements (statewide polygons); NOT USED (D-319)
+    publisher: WeConservePA, via Pennsylvania Spatial Data Access (PASDA)
+    parta_only: true
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1670
+    files: "https://www.pasda.psu.edu/download/weconservepa/FarmEasements202610.zip (fetched once 2026-11-05; quarantined outside the repository, not used)"
+    license: "NOT USED (D-319): PASDA metadata Use_Constraints carry an indemnity clause (known-terms item 14: needs a ruling), so the terms are not clearly open; the file's site-name field very probably holds landowner or family names; and it is not the registered source (PA Department of Agriculture)"
+    license_status: not-usable
+    disabled: "D-319 (2026-11-05): taken out of Part A; the fetched zip and its release-archive copy are quarantined in the private folder pending Paul's ruling on deletion; step 8 is not available"
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FarmEasements202610.xml
+    version: "2026-10 release (not used)"
+    access_date: 2026-11-05
+    access_method: http_download
+    cleaning: >-
+      None: not used. No attribute value was written anywhere; the county block-housing shares computed on
+      2026-11-05 were removed from every output.
+    limitations: >-
+      Not used (see license).
+  - id: parta_nfhl_sfha
+    name: FEMA National Flood Hazard Layer, Special Flood Hazard Area polygons for Pennsylvania (layer 28 query, generalized geometry); not fetched (robots refusal)
+    publisher: Federal Emergency Management Agency (FEMA), National Flood Hazard Layer
+    parta_only: true
+    url: https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28
+    files: "query?where=SFHA_TF='T' AND DFIRM_ID LIKE '42%' (paged), returnGeometry with maxAllowableOffset"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105); the service publishes no separate terms
+    license_status: ok
+    terms_url: https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28
+    version: "not fetched (robots refusal), 2026-11-05"
+    access_date: 2026-11-05
+    access_method: api_no_key
+    cleaning: >-
+      Polygons kept local (git-ignored); only county counts of 2020 Census block housing whose internal point lies in
+      the SFHA are written.
+    limitations: >-
+      Not fetched: on 2026-11-05 the host's robots.txt disallowed the layer 28 query path for the project
+      User-Agent (read through the guard), so step 4 is not available (validation/parta/terms_review.json). Had it
+      been fetched, block internal points would stand in for lots in proxy mode.
+
+  - id: parta_cbsa_2013
+    name: Core-based statistical area population estimates 2010-2015 with county components (February 2013 delineation, the one AHS OMB13CBSA uses)
+    publisher: U.S. Census Bureau
+    parta_only: true
+    url: https://www2.census.gov/programs-surveys/popest/datasets/2010-2015/metro/totals/
+    files: "cbsa-est2015-alldata.csv"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Vintage 2015 (2013 delineation)"
+    access_date: 2026-11-05
+    access_method: http_download
+    cleaning: >-
+      Pennsylvania county rows: CBSA code and whether it is a metropolitan area; used only to place each county in the
+      AHS geography (Philadelphia metro, other metro, not metro).
+    limitations: >-
+      Delineation of 2013; later changes to metro status are not used, to match the AHS coding.

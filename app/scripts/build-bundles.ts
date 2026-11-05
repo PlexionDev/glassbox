@@ -130,6 +130,15 @@ function scenarioBlock(run: AnyRec, key: string): AnyRec | null {
   if (key === "approval_clock") return run.approval_clock_scenario ?? null;
   if (key === "adu_all_types") return run.adu_all_types_scenario ?? null;
   const t = ADU_TYPE_LINES[key];
+  // D-288: a run with the shared lot ledger carries each type's homes on the shared lots in adu_all_types_scenario.parts.
+  // Only D-288 runs carry parts_on_shared_lots; older runs keep the standalone paths below.
+  const all = run.adu_all_types_scenario as AnyRec | undefined;
+  const shared = all?.parts_on_shared_lots?.[t?.component ?? "detached"]?.five_year_total as AnyRec | undefined;
+  if (t && shared?.p50 !== undefined) {
+    return { label: t.label, increment_vs_baseline: { five_year_total: shared }, adu_type_line: true,
+      what_if: t.component ? "From the ADU-types variant (D-076, E-053), not the contest benchmark; on the shared lot inventory (D-288)." : "One detached ADU of at least 600 sq ft per single-family lot (the contest benchmark), on the shared lot inventory (D-288).",
+      source_path: `adu_all_types_scenario.parts_on_shared_lots.${t.component ?? "detached"}.five_year_total` };
+  }
   if (t) {
     if (!t.component) {
       const det = (run.scenarios as AnyRec[] | undefined)?.find((s) => s.scenario === "adu_benchmark");

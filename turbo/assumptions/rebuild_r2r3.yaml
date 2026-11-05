@@ -1,0 +1,216 @@
+# Builder economics rebuild, NEXT VERSION (docs/BUILDER-ECONOMICS-REBUILD.md Parts 1 and 2; docs/BUILDER-ECONOMICS-R1.md
+# §1 and §2). NOT read by production or freeze-3 (cli/run.ts loads assumptions/*.yaml only). Every judgment carries its
+# range; the R1 §2.3 ranges are still pending Paul and are reported as sensitivities. Shared terms (soft cost, opex,
+# months, T1 premiums, hard cost versus valuation) are read from turbo/assumptions/t1_judgment.yaml and assumptions/.
+version: rebuild-r2r3-v0
+parameters:
+  - id: rb_land_surplus_share
+    label: "Share sigma_L of the residual-land surplus of the best legal 1-4 unit use over single-family use that a vacant lot's price carries"
+    value: 0.5
+    distribution: { type: triangular, min: 0.0, mode: 0.5, max: 1.0 }
+    units: share
+    source: "Judgment, docs/BUILDER-ECONOMICS-R1.md §2.3 (pending Paul)"
+    citation: "No open data on multi-unit land prices (R1 §2.3). At 0 the lot is priced as single-family land; at 1 the land market capitalises all of the surplus."
+    rationale: "R1 fix 4: vacant multi-unit lots priced as multi-unit land, not as FHFA single-family land."
+    evidence: judgment
+    last_reviewed: 2026-10-26
+  - id: rb_selling_cost
+    label: "Selling cost an existing owner would pay, as a share of market value (opportunity cost = value x (1 - share))"
+    value: 0.06
+    distribution: { type: triangular, min: 0.05, mode: 0.06, max: 0.08 }
+    units: share of market value
+    source: "Judgment, docs/BUILDER-ECONOMICS-R1.md §2.3 (pending Paul)"
+    citation: "Typical commission and transfer costs; no allowed source read yet (R1 §2.3)."
+    rationale: "R1 fix 4 (iii): an existing owner pays no purchase price; the cost is the value given up."
+    evidence: judgment
+    last_reviewed: 2026-10-26
+  - id: rb_hold_years
+    label: "Hold before the reversion for rental types other than the patient holder"
+    value: 10
+    distribution: { type: fixed }
+    units: years
+    source: "Judgment, the P1 trace's rental IRR convention (docs/P1-TRACE-AUDIT.md §2)"
+    citation: "With no rent growth and the reversion capitalised at H, the IRR does not depend on the hold length beyond construction timing, so the value is a convention, not a driver."
+    rationale: "R1 fix 1: one unlevered basis for rentals and sales."
+    evidence: judgment
+    last_reviewed: 2026-10-26
+  - id: rb_premium_owner_occupant
+    label: "Owner-occupant 2-4 premium p_oo over the 10-year Treasury (unlevered hurdle)"
+    value: 0.02
+    distribution: { type: triangular, min: 0.01, mode: 0.02, max: 0.035 }
+    units: decimal over the 10-year Treasury
+    source: "Judgment, docs/BUILDER-ECONOMICS-R1.md §2.1 and §2.3 (pending Paul)"
+    citation: "No study of owner-occupant required returns (R1 §2.3). Below the 2-4 investor premium (4.75) because the owner's management effort is partly consumption and the building can be sold to other owner-occupants."
+    rationale: "R3 owner-occupant type."
+    evidence: judgment
+    last_reviewed: 2026-10-26
+  - id: rb_rental_income_credit
+    label: "Share of rental income credited for qualifying and for FHA 3-4 unit net self-sufficiency rental income"
+    value: 0.75
+    distribution: { type: triangular, min: 0.5, mode: 0.75, max: 0.75 }
+    units: share of gross rent
+    source: "Judgment, docs/BUILDER-ECONOMICS-R1.md §2.3 (pending Paul; the Handbook 4000.1 share is not yet in the rules register)"
+    citation: "R1 §2.1: rental income counts in part; until the Handbook 4000.1 share is verified into validation/rules_register.json the share is judgment 0.75 in [0.5, 0.75]."
+    rationale: "Owner-occupant financing gates (R1 §2.2)."
+    evidence: judgment
+    last_reviewed: 2026-10-26
+  - id: rb_landowner_transfer_ratio
+    label: "Existing-landowner 2-4 transfer ratio applied to the region's contractor-built single-family share"
+    value: 0.75
+    distribution: { type: triangular, min: 0.5, mode: 0.75, max: 1.0 }
+    units: ratio
+    source: "Judgment, docs/BUILDER-ECONOMICS-R1.md §2.3 (pending Paul)"
+    citation: "SOC publishes contractor-built shares for 1-unit homes only (validation/turbo/builder_split.json); no 2-4 split is published."
+    rationale: "R3 existing-landowner share."
+    evidence: judgment
+    last_reviewed: 2026-10-26
+  - id: rb_self_perform_saving_factor
+    label: "Multiplier on the derived general-contractor overhead and profit share that a self-performing builder saves"
+    value: 1.0
+    distribution: { type: triangular, min: 0.5, mode: 1.0, max: 1.5 }
+    units: ratio to the derived share
+    source: "Judgment range around a derived value, docs/BUILDER-ECONOMICS-R1.md §2.3 (plus or minus 50%)"
+    citation: "The centre is derived from the Economic Census (validation/builder_econ/r3_parameters.json gc_overhead_profit_share); the range is judgment."
+    rationale: "R3 small self-performing builder."
+    evidence: judgment
+    last_reviewed: 2026-10-26
+  - id: rb_rent_growth
+    label: "Nominal rent growth counted inside the IRR, every builder type"
+    value: 0
+    distribution: { type: fixed }
+    units: decimal a year
+    source: "Rule, D-311 (Paul, 2026-10-26): every builder type on the yield basis of the approved hurdles"
+    citation: "The T1 premiums are yield-on-cost hurdles built by subtracting 2-3 points of expected NOI growth from an IRR premium (docs/TURBO-T1-RANGES.md, Duca and Ling anchor), so growth is already inside the premium and is not added to the IRR."
+    rationale: "Growth counted once (independent review of D-309)."
+    evidence: rule
+    last_reviewed: 2026-10-26
+  - id: rb_premium_patient_2_4
+    label: "Patient long-term holder premium over the 10-year Treasury, 2-4 units"
+    value: 0.03
+    distribution: { type: triangular, min: 0.02, mode: 0.03, max: 0.04 }
+    units: decimal over the 10-year Treasury
+    source: "Judgment, docs/BUILDER-ECONOMICS-R1.md §2.1 and §2.3 (pending Paul)"
+    citation: "No public required-return series for small rentals (TURBO-T1-RANGES)."
+    rationale: "R3 patient holder: lower required return, longer horizon."
+    evidence: judgment
+    last_reviewed: 2026-10-26
+  - id: rb_patient_hold_years
+    label: "Patient long-term holder hold before the reversion"
+    value: 25
+    distribution: { type: triangular, min: 20, mode: 25, max: 30 }
+    units: years
+    source: "Judgment, docs/BUILDER-ECONOMICS-R1.md §2.3 (pending Paul)"
+    citation: "R1 §2.1 hold 20-30 years. D-311: no rent growth inside the IRR (rb_rent_growth 0); the new-unit premium ages along the B25111 gradient."
+    rationale: "R3 patient holder."
+    evidence: judgment
+    last_reviewed: 2026-10-26
+  - id: rb_premium_nonprofit
+    label: "Nonprofit or subsidised mission hurdle premium over the 10-year Treasury"
+    value: 0.005
+    distribution: { type: triangular, min: 0.0, mode: 0.005, max: 0.015 }
+    units: decimal over the 10-year Treasury
+    source: "Judgment, docs/BUILDER-ECONOMICS-R1.md §2.1 and §2.3 (pending Paul)"
+    citation: "Mission returns are not published (R1 §2.3)."
+    rationale: "R3 nonprofit type."
+    evidence: judgment
+    last_reviewed: 2026-10-26
+  - id: rb_nonprofit_dscr
+    label: "Nonprofit break-even gate: NOI over debt service"
+    value: 1.15
+    distribution: { type: triangular, min: 1.10, mode: 1.15, max: 1.25 }
+    units: ratio
+    source: "Judgment, docs/BUILDER-ECONOMICS-R1.md §2.1 and §2.3 (pending Paul)"
+    citation: "R1 §2.1: NOI covers debt service at 1.15 coverage (judgment 1.10-1.15-1.25)."
+    rationale: "R3 nonprofit gate."
+    evidence: judgment
+    last_reviewed: 2026-10-26
+  - id: rb_lihtc_present_value_share
+    label: "LIHTC credit present value as a share of qualified basis (new construction, not federally subsidised)"
+    value: 0.70
+    distribution: { type: fixed }
+    units: share of qualified basis
+    source: "26 U.S.C. 42(b) (70 percent present value credit); HUD LIHTC records code CREDIT 2 as the 70% present value credit (pipeline/lihtc_expansion.py)"
+    citation: "Statute: the applicable percentage is set so the credits over 10 years have a present value of 70 percent of qualified basis."
+    rationale: "R3 nonprofit: tax-credit equity reduces the capital that must earn a return."
+    evidence: rule
+    last_reviewed: 2026-10-26
+  - id: rb_lihtc_credit_price
+    label: "Equity raised per dollar of credit present value (LIHTC equity pricing)"
+    value: 0.85
+    distribution: { type: triangular, min: 0.75, mode: 0.85, max: 0.95 }
+    units: dollars per dollar of credit present value
+    source: "Judgment (no open source of credit pricing was read; syndicator price surveys are commercial)"
+    citation: "Labelled judgment with its range; reported as a sensitivity."
+    rationale: "R3 nonprofit: equity = 0.70 x eligible basis x price."
+    evidence: judgment
+    last_reviewed: 2026-10-26
+  - id: rb_commercial_ltv
+    label: "Maximum loan-to-value for a 5+ unit (multifamily) construction loan"
+    value: 0.80
+    distribution: { type: fixed }
+    units: share of value
+    source: "12 CFR 34, Appendix A to Subpart D (supervisory loan-to-value limits: multifamily construction 80 percent)"
+    citation: "R1 §2.2: 5+ units need multifamily or commercial loans: 80% loan-to-value for construction (12 CFR 34 App. A)."
+    rationale: "Financing line at 5+ units."
+    evidence: rule
+    last_reviewed: 2026-10-26
+  - id: rb_commercial_dscr
+    label: "Debt service coverage required of a 5+ unit (commercial) loan"
+    value: 1.25
+    distribution: { type: fixed }
+    units: ratio
+    source: "12 CFR 43.17 (qualifying commercial real estate loan: debt service coverage of at least 1.25 for multifamily)"
+    citation: "R1 §2.2: 1.25 debt coverage (12 CFR 43.17)."
+    rationale: "Financing line at 5+ units."
+    evidence: rule
+    last_reviewed: 2026-10-26
+  - id: rb_ibc_step_share
+    label: "IRC to IBC step at 3+ units (non-townhouse), share of hard cost, excluding sprinklers and accessibility"
+    value: 0.05
+    distribution: { type: triangular, min: 0.02, mode: 0.05, max: 0.10 }
+    units: share of hard cost
+    source: "docs/TURBO-T1-RANGES.md P2.1 (judgment, direction sourced), reviewer-approved by Paul 2026-10-20"
+    citation: "Applied only where the cost is not taken from same-size valuation (the triplex derived from the duplex), so BPS 3-4 valuation is never stepped twice (P1 item 7a)."
+    rationale: "Code line at 3+ units (R1 §2.2)."
+    evidence: judgment
+    last_reviewed: 2026-10-26
+  - id: rb_sprinkler_13r_per_unit
+    label: "NFPA 13R sprinklers per unit at 3+ units (2025 dollars)"
+    value: 6000
+    distribution: { type: triangular, min: 3000, mode: 6000, max: 12000 }
+    units: dollars per unit
+    source: "docs/TURBO-T1-RANGES.md P2.2b (judgment anchored on the derived 13D figure)"
+    citation: "Applied with the IBC step, under the same no-double-count rule."
+    rationale: "Code line at 3+ units (R1 §2.2)."
+    evidence: judgment
+    last_reviewed: 2026-10-26
+  - id: rb_accessibility_4p_share
+    label: "Fair Housing Act accessibility at 4+ units, share of hard cost per covered unit"
+    value: 0.005
+    distribution: { type: triangular, min: 0.0025, mode: 0.005, max: 0.015 }
+    units: share of hard cost
+    source: "docs/TURBO-T1-RANGES.md P2.3 (centre sourced: HUD news release 01-104; ends judgment); coverage 24 CFR 100.201"
+    citation: "Applied only where the cost is not from same-size valuation (not to the fourplex, whose BPS 3-4 valuation already reflects it)."
+    rationale: "Code line (R1 §2.2)."
+    evidence: judgment
+    last_reviewed: 2026-10-26
+  - id: rb_shrink_n0
+    label: "Shrinkage constant n0 for ACS shares toward the state: weight n / (n + n0)"
+    value: 200
+    distribution: { type: fixed }
+    units: homes
+    source: "Judgment, docs/BUILDER-ECONOMICS-R1.md §2.3: 200 homes in [100, 400] (pending Paul; fixed here, the range is a sensitivity)"
+    citation: "Standard empirical-Bayes choice, not estimated."
+    rationale: "R3 share by place."
+    evidence: judgment
+    last_reviewed: 2026-10-26
+  - id: rb_realistic_type_share
+    label: "Minimum mix share for a builder type to count as realistic in a place"
+    value: 0.05
+    distribution: { type: fixed }
+    units: share
+    source: "Registered: validation/registrations/e184_registration.json pencils_any (D-295)"
+    citation: "A realistic type has a mix share of 0.05 or more in the place (R1 §4.2)."
+    rationale: "G0 and pencils_any."
+    evidence: rule
+    last_reviewed: 2026-10-26
