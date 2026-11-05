@@ -8,7 +8,7 @@ import { parseAnswers } from "../../app/lib/answers.ts";
 import { forecastFor, historyFor, parseView, triple, viewQuery, yearTotal, type HistoryFile, type WorkspaceFile } from "../../app/lib/workspace.ts";
 import { createHash } from "node:crypto";
 import { yearlyText, type YearlyBlockFile } from "../../app/scripts/build-workspace.ts";
-import { funnelFor, judgmentFor, stages, type NextFunnelFile } from "../../app/lib/funnel.ts";
+import { funnelFor, judgmentFor, judgmentScope, stages, type NextFunnelFile } from "../../app/lib/funnel.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PA = join(ROOT, "app", "public", "bundles", "pa");
@@ -152,4 +152,34 @@ test("workspace source: no en or em dashes, no banned words, no parcel layer, bu
     // D-271: nothing in the workspace is back-tested as shown, so no odds wording ("19 in 20" and the like)
     assert.doesNotMatch(s, /\b(?:1|9|19) in (?:2|10|20)\b|\bodds\b|chance it/i, f);
   }
+});
+
+test("D-320 follow-up: judgment sensitivity is statewide only, so a county labels it statewide and never as the county's", () => {
+  const src = JSON.parse(readFileSync(join(ROOT, "validation", "parta", "next_version", "funnel_pa.json"), "utf8")) as {
+    s1: Record<string, Record<string, unknown>>; results: Record<string, { counties: Record<string, Record<string, unknown>> }>;
+  };
+  // the Part A output registers S1 for the state only: no county block and no judgment value carries county results
+  for (const r of Object.values(src.results)) for (const c of Object.values(r.counties)) assert.equal("s1" in c, false);
+  for (const v of Object.values(src.s1)) assert.equal(Object.keys(v).some((k) => /count/i.test(k)), false);
+  const f = JSON.parse(readFileSync(join(PA, "next_funnel.json"), "utf8")) as NextFunnelFile;
+  assert.equal(judgmentScope(f, { kind: "state", id: null }).statewide, false);
+  const c = judgmentScope(f, { kind: "county", id: "42003" });
+  assert.equal(c.statewide, true);
+  assert.match(c.heading, /^statewide sensitivity \(L8 for Pennsylvania\)$/);
+  assert.match(c.column, /Statewide L8 median for Pennsylvania/);
+  assert.match(c.note ?? "", /not comparable with the county's L8/);
+  // the figures in the table are the state's, of another size than the county's own L8
+  const l8 = (geo: { kind: "county" | "state"; id: string | null }) => {
+    const p = funnelFor(f, geo, "hb2186");
+    assert.ok(p.ok);
+    return stages(p.block).at(-1)!.count!.p50;
+  };
+  const countyL8 = l8({ kind: "county", id: "42003" }), stateL8 = l8({ kind: "state", id: null });
+  const central = judgmentFor(f.judgment.find((j) => j.key === "r_t_adu")!, "hb2186") as { central: number };
+  assert.ok(Math.abs(central.central - stateL8) < Math.abs(central.central - countyL8));
+  // the screen uses the scope's labels
+  const ui = readFileSync(join(ROOT, "app", "src", "components", "workspace", "Funnel.tsx"), "utf8");
+  assert.match(ui, /judgmentScope\(f, geo\)/);
+  assert.match(ui, /\{scope\.column\}/);
+  assert.match(ui, /scope\.note/);
 });
