@@ -95,10 +95,22 @@ def append(root: Path = ROOT) -> list[dict]:
     return new
 
 
-def committed_versions(root: Path) -> list[tuple[str, str]]:
-    """(commit, text) for every commit that touched the ledger, HEAD's history only; empty outside git."""
+def _show(root: Path, rev: str) -> str | None:
+    v = subprocess.run(["git", "show", f"{rev}:{REL}"], cwd=root, capture_output=True, text=True)
+    return v.stdout if v.returncode == 0 else None
+
+
+def merge_parent_texts(root: Path, h: str) -> list[str] | None:
+    """The ledger in each parent of commit h when h is a merge; None for an ordinary commit."""
+    r = subprocess.run(["git", "rev-list", "--parents", "-n", "1", h], cwd=root, capture_output=True, text=True)
+    parents = r.stdout.split()[1:] if r.returncode == 0 else []
+    return [_show(root, p) or "" for p in parents] if len(parents) > 1 else None
+
+
+def committed_versions(root: Path, head: str = "HEAD") -> list[tuple[str, str]]:
+    """(commit, text) for every commit that touched the ledger, in `head`'s history; empty outside git."""
     try:
-        r = subprocess.run(["git", "log", "--format=%H", "--", REL], cwd=root, capture_output=True, text=True)
+        r = subprocess.run(["git", "log", "--format=%H", head, "--", REL], cwd=root, capture_output=True, text=True)
         if r.returncode != 0:
             return []
         out = []
@@ -134,8 +146,21 @@ def check(root: Path = ROOT) -> list[str]:
     versions = committed_versions(root)
     lines = [ln for ln in text.splitlines() if ln.strip()]
     known = {ln for _h, old in versions for ln in old.splitlines() if ln.strip()}
+    # A merge in progress (git merge --no-commit): the incoming line's committed rows count as known, so its rows may
+    # sit after or among this line's; its versions are checked once the merge is committed.
+    if (root / ".git").exists() and subprocess.run(["git", "rev-parse", "-q", "--verify", "MERGE_HEAD"], cwd=root,
+                                                    capture_output=True).returncode == 0:
+        known |= {ln for _h, old in committed_versions(root, "MERGE_HEAD") for ln in old.splitlines() if ln.strip()}
+    present = set(lines)
     for h, old in versions:
         if text.startswith(old):
+            continue
+        mine = [ln for ln in old.splitlines() if ln.strip()]
+        parents = merge_parent_texts(root, h)
+        if parents is not None and set(mine) == {ln for t in parents for ln in t.splitlines() if ln.strip()} \
+                and set(mine) <= present:
+            # A merge commit's ledger only combines its parents' rows (nothing new, nothing lost); the order it chose
+            # between the two lines carries no record of its own, and each parent's version is checked itself (D-320).
             continue
         # A merge of two lines that each appended rows (D-320): the version still stands if every row it committed is
         # in the file unchanged and in the same order, and every row placed among them came from another committed

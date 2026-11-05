@@ -71,10 +71,17 @@ def test_merged_lines_that_each_appended_rows_stand_and_nothing_slips_in(tmp_pat
     (root / fl.REL).write_text(base + row("bb") + row("aa"))
     for p in ("aa", "bb"):
         (root / f"docs/generated/runs/{p}.json").write_text(json.dumps({"run_id": p}))
+    # the published files carry other hashes than the made-up rows: only the append-only rule is looked at here
+    ok = lambda: not [p for p in fl.check(root) if "append-only" in p]
+    assert subprocess.run(["git", "rev-parse", "-q", "--verify", "MERGE_HEAD"], cwd=root, capture_output=True).returncode == 0
+    assert ok(), "during the merge (not committed): this line's version is a prefix, the incoming rows are known"
     run("add", "-A")
     run("commit", "-q", "-m", "merge both kept")
-    # the published files carry other hashes than the made-up rows: only the append-only rule is looked at here
-    assert not [p for p in fl.check(root) if "append-only" in p]
+    assert ok()
+    # fixing forward: the other line's rows first; the merge commit's own order is not a record (D-320)
+    (root / fl.REL).write_text(base + row("aa") + row("bb"))
+    assert ok()
+    (root / fl.REL).write_text(base + row("bb") + row("aa"))
     (root / fl.REL).write_text(base + row("bb") + row("zz") + row("aa"))  # a row slipped in between
     assert any("append-only" in p for p in fl.check(root))
     (root / fl.REL).write_text(base + row("aa"))  # line b's row removed
