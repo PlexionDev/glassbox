@@ -1,0 +1,205 @@
+{
+ "decision": "D-317",
+ "measured": "2026-11-05, 10-core Mac, load average about 4 to 7 (other sessions and a VM running); before = commit eeac7b8e, after = this branch; 3 interleaved runs each, medians",
+ "command": "node cli/run.ts --state <fips> --live",
+ "states": {
+  "33": {
+   "total_ms": {
+    "before": 5257,
+    "after_cold_cache_off": 5279,
+    "after_warm_cache": 2151,
+    "runs_before": [
+     5218,
+     5257,
+     5476
+    ],
+    "runs_cold": [
+     5123,
+     5279,
+     5334
+    ],
+    "runs_warm": [
+     2070,
+     2151
+    ]
+   },
+   "load_avg_1m_warm": [
+    5.74,
+    6.61
+   ],
+   "phases_ms": {
+    "load data": {
+     "before": 196,
+     "after_warm": 194
+    },
+    "baseline": {
+     "before": 140,
+     "after_warm": 138
+    },
+    "county contexts (lots, demand, zoning, uptake)": {
+     "before": 143,
+     "after_warm": 149
+    },
+    "scenarios (main draws)": {
+     "before": 435,
+     "after_warm": 439
+    },
+    "decisive-assumption reruns (σ, transfer factor)": {
+     "before": 116,
+     "after_warm": 121
+    },
+    "hazard show-the-math": {
+     "before": 4,
+     "after_warm": 4
+    },
+    "value gap and net homes": {
+     "before": 13,
+     "after_warm": 11
+    },
+    "manufactured homes placed": {
+     "before": 4,
+     "after_warm": 4
+    },
+    "demographics: county projections": {
+     "before": 238,
+     "after_warm": 26
+    },
+    "demographics: bedroom mismatch, district pyramids": {
+     "before": 798,
+     "after_warm": 838
+    },
+    "long-range context": {
+     "before": 1579,
+     "after_warm": 14
+    },
+    "demographics, bedroom mismatch, diagnostics": {
+     "before": 1,
+     "after_warm": 1
+    },
+    "sensitivity panel (tornado, fit window, variance shares)": {
+     "before": 23,
+     "after_warm": 22
+    },
+    "assemble and write output": {
+     "before": 1590,
+     "after_warm": 194
+    }
+   },
+   "run_file": {
+    "sha256_before": "675ceee7902162567a64736603c1685887ae7163d1ee867245ed3ad4d4e5e25c",
+    "sha256_after": "675ceee7902162567a64736603c1685887ae7163d1ee867245ed3ad4d4e5e25c",
+    "byte_identical": true,
+    "differing_fields": 0
+   },
+   "profile_file_fields_changed": [
+    "total_ms",
+    "peak_rss_mb",
+    "phases[].ms",
+    "phases[].heap_mb",
+    "scenario_ms.*",
+    "live_cache (new)",
+    "load_avg_1m (new)"
+   ]
+  },
+  "42": {
+   "total_ms": {
+    "before": 10433,
+    "after_cold_cache_off": 10824,
+    "after_warm_cache": 3813,
+    "runs_before": [
+     10303,
+     10433,
+     10606
+    ],
+    "runs_cold": [
+     10429,
+     10824,
+     10832
+    ],
+    "runs_warm": [
+     3693,
+     3813
+    ]
+   },
+   "load_avg_1m_warm": [
+    5.39,
+    5.92
+   ],
+   "phases_ms": {
+    "load data": {
+     "before": 188,
+     "after_warm": 195
+    },
+    "baseline": {
+     "before": 237,
+     "after_warm": 258
+    },
+    "county contexts (lots, demand, zoning, uptake)": {
+     "before": 217,
+     "after_warm": 238
+    },
+    "scenarios (main draws)": {
+     "before": 1109,
+     "after_warm": 1215
+    },
+    "decisive-assumption reruns (σ, transfer factor)": {
+     "before": 392,
+     "after_warm": 421
+    },
+    "hazard show-the-math": {
+     "before": 19,
+     "after_warm": 21
+    },
+    "value gap and net homes": {
+     "before": 61,
+     "after_warm": 65
+    },
+    "manufactured homes placed": {
+     "before": 8,
+     "after_warm": 9
+    },
+    "demographics: county projections": {
+     "before": 1222,
+     "after_warm": 70
+    },
+    "demographics: bedroom mismatch, district pyramids": {
+     "before": 788,
+     "after_warm": 806
+    },
+    "long-range context": {
+     "before": 3328,
+     "after_warm": 33
+    },
+    "demographics, bedroom mismatch, diagnostics": {
+     "before": 1,
+     "after_warm": 3
+    },
+    "sensitivity panel (tornado, fit window, variance shares)": {
+     "before": 35,
+     "after_warm": 33
+    },
+    "assemble and write output": {
+     "before": 2796,
+     "after_warm": 451
+    }
+   },
+   "run_file": {
+    "sha256_before": "1143374f7affde1573376df86ad9b963b1870d8a8fd8bc3b89d9483f3931f719",
+    "sha256_after": "1143374f7affde1573376df86ad9b963b1870d8a8fd8bc3b89d9483f3931f719",
+    "byte_identical": true,
+    "differing_fields": 0
+   },
+   "profile_file_fields_changed": [
+    "total_ms",
+    "peak_rss_mb",
+    "phases[].ms",
+    "phases[].heap_mb",
+    "scenario_ms.*",
+    "live_cache (new)",
+    "load_avg_1m (new)"
+   ]
+  }
+ },
+ "first_run_after_a_change": "a cache miss computes every block (as before) and saves it: about the cold time; later live runs with the same inputs load the blocks",
+ "changed_input_check": "--set dg_share_released_to_market=0.6: all three blocks missed, recomputed, and the run file equals the cache-off run byte for byte; the second run hit and was again identical"
+}

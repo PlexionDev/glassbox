@@ -1149,38 +1149,57 @@
   },
   {
    "area": "Speed",
-   "metric": "Live state run (1,000 draws, cached sensitivity panel)",
+   "metric": "Live state run (1,000 draws, cached sensitivity panel and report blocks, D-317)",
    "target": "≤ 5 s",
-   "value": 10.3,
-   "status": "misses",
+   "value": 3.8,
+   "status": "meets",
    "source": "outputs/live/profile_<fips>.json (`node cli/run.ts --live`)",
-   "detail": null
+   "detail": {
+    "42": {
+     "total_s": 3.8,
+     "live_cache": {
+      "demographics": "hit",
+      "long_range": "hit",
+      "district_increments": "hit"
+     },
+     "load_avg_1m": 5.92
+    },
+    "33": {
+     "total_s": 2.2,
+     "live_cache": {
+      "demographics": "hit",
+      "long_range": "hit",
+      "district_increments": "hit"
+     },
+     "load_avg_1m": 6.61
+    }
+   }
   },
   {
    "area": "Speed",
    "metric": "Slider recompute: one scenario after moving one assumption (live draws, caches warm)",
    "target": "≤ 300 ms (stretch ≤ 100 ms)",
-   "value": 74,
+   "value": 79,
    "status": "meets",
    "source": "outputs/live/profile_<fips>.json",
    "detail": {
     "42": {
-     "adu": 267,
-     "adu other types": 241,
-     "middle": 124,
-     "parking": 75,
-     "tod": 126,
+     "adu": 287,
+     "adu other types": 283,
+     "middle": 131,
+     "parking": 78,
+     "tod": 127,
      "fees": 29,
-     "slider: ADU after moving one assumption": 74
+     "slider: ADU after moving one assumption": 79
     },
     "33": {
-     "adu": 152,
-     "adu other types": 84,
-     "middle": 28,
-     "parking": 17,
-     "tod": 26,
+     "adu": 151,
+     "adu other types": 89,
+     "middle": 30,
+     "parking": 18,
+     "tod": 27,
      "fees": 6,
-     "slider: ADU after moving one assumption": 24
+     "slider: ADU after moving one assumption": 26
     }
    }
   },
