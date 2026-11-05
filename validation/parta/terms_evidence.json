@@ -1,0 +1,185 @@
+{
+ "what": "E-185 Part A terms reads (D-317)",
+ "reads": {
+  "usgs_landslide_inventory": [
+   {
+    "url": "https://www.usgs.gov/programs/landslide-hazards/science/us-landslide-inventory",
+    "accessed_utc": "2026-11-05T18:53:48Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "accessed_utc": "2026-11-05T18:53:50Z",
+    "verdict": "read",
+    "bytes": 88994,
+    "sha256": "ac77457850c09618bde6b7d5e7f475732b7e4f15c428c93b66a04d7a11f8ccfc"
+   },
+   {
+    "url": "https://www.sciencebase.gov/catalog/items?q=Landslide%20Inventories%20across%20the%20United%20States&format=json&max=5",
+    "accessed_utc": "2026-11-05T18:56:29Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.sciencebase.gov/catalog/items?q=Landslide%20Inventories%20across%20the%20United%20States&format=json&max=5: refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /catalog/items); robots disallow Claude-User for 1 of 1 needed paths (e.g. /catal"
+   }
+  ],
+  "osmre_eamlis": [
+   {
+    "url": "https://amlis.osmre.gov/",
+    "accessed_utc": "2026-11-05T18:53:52Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://amlis.osmre.gov/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "https://www.osmre.gov/disclaimer",
+    "accessed_utc": "2026-11-05T18:53:52Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://amlis.osmre.gov/",
+    "accessed_utc": "2026-11-05T18:56:32Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://amlis.osmre.gov/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "https://amlis.osmre.gov/",
+    "accessed_utc": "2026-11-05T18:57:41Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://amlis.osmre.gov/robots.txt: robots unavailable (URLError); try again later"
+   }
+  ],
+  "nps_nrhp_spatial": [
+   {
+    "url": "https://www.nps.gov/subjects/nationalregister/data-downloads.htm",
+    "accessed_utc": "2026-11-05T18:53:54Z",
+    "verdict": "read",
+    "bytes": 44955,
+    "sha256": "bf0daafbb028d6b20018c430d6dbc7bd496fd93a720b695644d93433a2943be3"
+   },
+   {
+    "url": "https://www.nps.gov/aboutus/disclaimer.htm",
+    "accessed_utc": "2026-11-05T18:53:55Z",
+    "verdict": "read",
+    "bytes": 38448,
+    "sha256": "580872bf9e5105f3ccd03902bd778212d7cef3fb9b50fa63abeebae94f444ceb"
+   },
+   {
+    "url": "https://irma.nps.gov/DataStore/Reference/Profile/2210280",
+    "accessed_utc": "2026-11-05T18:56:30Z",
+    "verdict": "read",
+    "bytes": 105972,
+    "sha256": "07106d1248f5122a8dafb2172079c5d6e75054235fd046c2d04295d8d85a793d"
+   },
+   {
+    "url": "https://irmaservices.nps.gov/datastore/v7/rest/Profile/2319397",
+    "accessed_utc": "2026-11-05T18:57:03Z",
+    "verdict": "refused by guard",
+    "reason": "https://irmaservices.nps.gov/datastore/v7/rest/Profile/2319397: disallowed by https://irmaservices.nps.gov/robots.txt for the project User-Agent"
+   },
+   {
+    "url": "https://irma.nps.gov/DataStore/Reference/Profile/2319397",
+    "accessed_utc": "2026-11-05T18:57:03Z",
+    "verdict": "read",
+    "bytes": 106612,
+    "sha256": "582ca02fff4a7c3dbd9f58f00f2e20570880e8182811cc55190d9212d4545182"
+   }
+  ],
+  "usgs_padus": [
+   {
+    "url": "https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-download",
+    "accessed_utc": "2026-11-05T18:53:56Z",
+    "verdict": "read",
+    "bytes": 94705,
+    "sha256": "c6a80f407312d86503d695203c22a7d4b8973759147d5d3437e05a40598789a3"
+   },
+   {
+    "url": "https://www.sciencebase.gov/catalog/item/652d4fc5d34e44db0e2ee45e?format=json",
+    "accessed_utc": "2026-11-05T18:56:29Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.sciencebase.gov/catalog/item/652d4fc5d34e44db0e2ee45e?format=json: refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /catalog/item/652d4fc5d34e44db0e2ee45e); robots disallow Claude-User for 1 of 1 needed paths (e.g. /catalog/item/652d4fc5d"
+   }
+  ],
+  "epa_cwns_2022": [
+   {
+    "url": "https://www.epa.gov/cwns",
+    "accessed_utc": "2026-11-05T18:53:58Z",
+    "verdict": "read",
+    "bytes": 57583,
+    "sha256": "900283790163ea469ce376cf8df8ec0b9cbd08cd0a493a181a3497e9b92bfd35"
+   },
+   {
+    "url": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+    "accessed_utc": "2026-11-05T18:53:59Z",
+    "verdict": "read",
+    "bytes": 62565,
+    "sha256": "52bf30d69908d44eeb12d9328621288b4e7da45497f27734f6b1297ef7c4c90e"
+   },
+   {
+    "url": "https://www.epa.gov/cwns/clean-watersheds-needs-survey-cwns-2022-report-and-data",
+    "accessed_utc": "2026-11-05T18:57:39Z",
+    "verdict": "read",
+    "bytes": 59976,
+    "sha256": "88ffce4a8b4959427731755ac5686bb45e5e6a50f74472e7ae0455a748670d1e"
+   }
+  ],
+  "epa_cws_service_areas": [
+   {
+    "url": "https://www.epa.gov/ground-water-and-drinking-water/community-water-system-service-area-boundaries",
+    "accessed_utc": "2026-11-05T18:54:01Z",
+    "verdict": "read",
+    "bytes": 84751,
+    "sha256": "50fb9f237a2603a9c7b40c250991dca5b46d5ce521dec22be9f6299865f4386b"
+   },
+   {
+    "url": "https://github.com/USEPA/ORD_SAB_Model",
+    "accessed_utc": "2026-11-05T18:57:40Z",
+    "verdict": "refused by guard",
+    "reason": "https://github.com/USEPA/ORD_SAB_Model: refused by the AI-agent rule (H24, D-272): robots disallow Bytespider for 1 of 1 needed paths (e.g. /USEPA/ORD_SAB_Model)"
+   }
+  ],
+  "nced": [
+   {
+    "url": "https://www.conservationeasement.us/",
+    "accessed_utc": "2026-11-05T18:54:02Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://www.conservationeasement.us/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "https://www.conservationeasement.us/",
+    "accessed_utc": "2026-11-05T18:56:32Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://www.conservationeasement.us/robots.txt: robots unavailable (URLError); try again later"
+   }
+  ],
+  "pa_ag_easements_pasda": [
+   {
+    "url": "https://www.pasda.psu.edu/uci/SearchResults.aspx?Keyword=agricultural+conservation+easement",
+    "accessed_utc": "2026-11-05T18:54:03Z",
+    "verdict": "read",
+    "bytes": 39901,
+    "sha256": "e7ae3b96aed88c343f00e9244b2120ca37179556496a062529283a253741fb46"
+   },
+   {
+    "url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=2249",
+    "accessed_utc": "2026-11-05T18:58:20Z",
+    "verdict": "read",
+    "bytes": 19898,
+    "sha256": "0f2b6e237868c488dd8b88e5217c989c85fd4d703ba1abcac186d1ee038e5dfc"
+   },
+   {
+    "url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FarmEasements202610.xml",
+    "accessed_utc": "2026-11-05T19:00:03Z",
+    "verdict": "read",
+    "bytes": 24014,
+    "sha256": "f667a2610103091b827d3846e9c7774255105f6dd91ee741fb349c76f3d2451e"
+   },
+   {
+    "url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1670",
+    "accessed_utc": "2026-11-05T19:11:48Z",
+    "verdict": "read",
+    "bytes": 14087,
+    "sha256": "284eac55f93c467084744d661fd157fad1f79fb5927f311b38f5696f949b68bd"
+   }
+  ]
+ }
+}

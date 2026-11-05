@@ -1886,3 +1886,139 @@ sources:
       combined loan-to-value and loan type by number of units are kept; loan rows are never committed.
     limitations: >-
       HMDA starts carrying total units and loan-to-value in 2018; loans from non-reporting lenders are absent.
+
+  # Part A eligible-lot stack, next version (E-185; docs/ACCURACY-PARTA-REGISTRATION.md §7, approved D-297; D-317).
+  # Fetched only by pipeline/parta/fetch.py (and the count and overlay queries in pipeline/parta/); `make data` skips
+  # them. Sources marked "to check" whose terms did not clearly clear stay out (validation/parta/terms_review.json).
+  - id: parta_acs_tables
+    name: American Community Survey 5-year 2020-2024, units in structure, tenure by year built by units, year built, housing units and population (county, county subdivision and block group, Pennsylvania use)
+    publisher: U.S. Census Bureau
+    parta_only: true
+    url: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/
+    files: "acsdt5y2024-{b25024,b25127,b25034,b25001,b01003}.dat"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "ACS 2020-2024 5-year table-based summary file"
+    access_date: 2026-11-05
+    access_method: http_download
+    cleaning: >-
+      Pennsylvania rows only (county 050, county subdivision 060, block group 150); estimates kept, margins kept for the
+      county tables; no record below block group.
+    limitations: >-
+      Sample estimates; block-group margins are wide. Detached homes are the ACS universe, not parcels.
+
+  - id: parta_census_1990_stf3a
+    name: 1990 Census Summary Tape File 3A, Pennsylvania block groups, source of water, sewage disposal, year structure built, housing units and urbanized area (dBase CD-ROM files)
+    publisher: U.S. Census Bureau
+    parta_only: true
+    url: https://www2.census.gov/census_1990/
+    files: "CD90_3A_{48,49,50}/{stf3stru.dbf,tables.dbf,readme,stf300pa.dbf,stf327pa.dbf,stf329pa.dbf}"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "1990 STF3A on CD-ROM (dBase III Plus), as posted"
+    access_date: 2026-11-05
+    access_method: http_download
+    cleaning: >-
+      Block-group records (summary level 150) joined across segments on the logical record; H024 public sewer share,
+      H023 public or private company water share, H025 built before 1940 share, H001 housing units, land area and the
+      urbanized-area code from segment 00.
+    limitations: >-
+      1990 is the last census to ask about sewage and water; 1990 block groups do not match 2020 block groups, so the
+      fit is applied through density, age and urbanized-area status, not by geography.
+
+  - id: parta_census_1990_ua
+    name: 1990 urbanized areas, cartographic boundary file
+    publisher: U.S. Census Bureau
+    parta_only: true
+    url: https://www2.census.gov/geo/tiger/PREVGENZ/ua/
+    files: "ua99_d90_shp.zip"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "1990 urbanized areas (d90), generalized"
+    access_date: 2026-11-05
+    access_method: http_download
+    cleaning: >-
+      Pennsylvania-area polygons only; a 2020 block group is in a 1990 urbanized area when the housing-weighted share
+      of its 2020 block internal points inside a 1990 polygon is at least half.
+    limitations: >-
+      Generalized boundaries; edge block groups can be misclassified.
+
+  - id: parta_ahs_puf
+    name: American Housing Survey national public use files 2015, 2017, 2019, 2021 and 2023 (flat CSV), HOA or condominium fee, sewage and water for owner-occupied single-family detached homes
+    publisher: U.S. Census Bureau and U.S. Department of Housing and Urban Development
+    parta_only: true
+    url: https://www2.census.gov/programs-surveys/ahs/
+    files: "{2015,2017,2019,2021,2023}/AHS {year} National PUF v*.* Flat CSV.zip"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "national PUF 2015 v3.1, 2017 v3.1, 2019 v1.1, 2021 v1.0, 2023 v1.0"
+    access_date: 2026-11-05
+    access_method: http_download
+    cleaning: >-
+      Owner-occupied single-family detached homes; weighted shares with an HOA or condominium fee above zero by
+      geography (Philadelphia and Pittsburgh metros, Middle Atlantic division by metro status) and year-built band,
+      pooled over the five files; individual records are never stored or committed.
+    limitations: >-
+      Survey sample; the metro identifiers cover large metros only; deed restrictions outside associations are not
+      asked about.
+
+  - id: parta_pa_farmland_easements
+    name: PA Conserved Land, farmland preservation easements (statewide polygons)
+    publisher: WeConservePA, via Pennsylvania Spatial Data Access (PASDA)
+    parta_only: true
+    url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1670
+    files: "https://www.pasda.psu.edu/download/weconservepa/FarmEasements202610.zip"
+    license: "PASDA metadata: Access_Constraints None; Use_Constraints an indemnity and as-is disclaimer only (no use, purpose or redistribution limit), read 2026-11-05"
+    license_status: ok
+    terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FarmEasements202610.xml
+    version: "2026-10 release"
+    access_date: 2026-11-05
+    access_method: http_download
+    cleaning: >-
+      Polygons kept local (git-ignored); only county counts of 2020 Census block housing whose internal point lies
+      inside an easement are written.
+    limitations: >-
+      Farmland preservation easements only; other conservation easements (NCED) and protected fee land (PAD-US) are
+      not available (validation/parta/terms_review.json).
+
+  - id: parta_nfhl_sfha
+    name: FEMA National Flood Hazard Layer, Special Flood Hazard Area polygons for Pennsylvania (layer 28 query, generalized geometry)
+    publisher: Federal Emergency Management Agency (FEMA), National Flood Hazard Layer
+    parta_only: true
+    url: https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28
+    files: "query?where=SFHA_TF='T' AND DFIRM_ID LIKE '42%' (paged), returnGeometry with maxAllowableOffset"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105); the service publishes no separate terms
+    license_status: ok
+    terms_url: https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28
+    version: "NFHL live service, queried 2026-11-05"
+    access_date: 2026-11-05
+    access_method: api_no_key
+    cleaning: >-
+      Polygons kept local (git-ignored); only county counts of 2020 Census block housing whose internal point lies in
+      the SFHA are written.
+    limitations: >-
+      Not fetched: on 2026-11-05 the host's robots.txt disallowed the layer 28 query path for the project
+      User-Agent (read through the guard), so step 4 is not available (validation/parta/terms_review.json). Had it
+      been fetched, block internal points would stand in for lots in proxy mode.
+
+  - id: parta_cbsa_2013
+    name: Core-based statistical area population estimates 2010-2015 with county components (February 2013 delineation, the one AHS OMB13CBSA uses)
+    publisher: U.S. Census Bureau
+    parta_only: true
+    url: https://www2.census.gov/programs-surveys/popest/datasets/2010-2015/metro/totals/
+    files: "cbsa-est2015-alldata.csv"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Vintage 2015 (2013 delineation)"
+    access_date: 2026-11-05
+    access_method: http_download
+    cleaning: >-
+      Pennsylvania county rows: CBSA code and whether it is a metropolitan area; used only to place each county in the
+      AHS geography (Philadelphia metro, other metro, not metro).
+    limitations: >-
+      Delineation of 2013; later changes to metro status are not used, to match the AHS coding.

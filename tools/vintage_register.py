@@ -54,6 +54,10 @@ SOURCE_CLASS: dict[str, tuple[str, str | None, str | None]] = {
     "census_acs5_kb": (SR, None, "2025-01-01"), "census_popest_subcounty": (TC, None, "2026-01-01"),
     "bls_cpi_ppi_snapshot": (TC, None, "2026-10-01"),  # D-296: the files hold 2026 M09 values, so not released before October 2026
     "census_tiger_sld_2024": (SR, None, "2024-01-01"),
+    # Part A eligible-lot stack (next version, E-185; D-317): single releases, earliest possible date the day after the data period
+    "parta_acs_tables": (SR, None, "2025-01-01"), "parta_census_1990_stf3a": (SR, None, "1991-01-01"), "parta_census_1990_ua": (SR, None, "1991-01-01"),
+    "parta_ahs_puf": (SR, None, "2024-01-01"), "parta_cbsa_2013": (SR, None, "2016-01-01"), "parta_pa_farmland_easements": (SR, None, "2026-10-01"),
+    "parta_nfhl_sfha": (TC, None, "2026-11-01"),
     # builder economics R2/R3 (next version): each origin reads the release public at it (pipeline/builder_econ_inputs.py CASES)
     "builder_econ_acs": (AV, None, None), "builder_econ_pums": (AV, None, None), "census_econ_census_construction": (AV, None, None),
     "census_nonemployer_county": (AV, None, None), "census_rhfs_puf": (AV, None, None), "cfpb_hmda_public": (TC, None, "2025-01-01"),

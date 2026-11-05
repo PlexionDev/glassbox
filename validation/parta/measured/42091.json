@@ -1,0 +1,50 @@
+{
+ "geoid": "42091",
+ "layer": {
+  "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14",
+  "where": "LAND_USE='1101' AND STYLE NOT IN ('10','09','04','23','15',' ')",
+  "definition": "single_family_detached",
+  "lot_field": "LAND_ACRES",
+  "lot_units": "acres",
+  "terms_class": "open",
+  "vintage": "2025-12"
+ },
+ "room_acres": {
+  "low": 0.069,
+  "central": 0.115,
+  "high": 0.161
+ },
+ "counts": {
+  "residential": {
+   "count": 176579,
+   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14/query?where=LAND_USE%3D%271101%27+AND+STYLE+NOT+IN+%28%2710%27%2C%2709%27%2C%2704%27%2C%2723%27%2C%2715%27%2C%27+%27%29&returnCountOnly=true&f=json",
+   "at": "2026-11-05T19:19:43Z",
+   "sha256": "340488ccd18d0bf598a069edf6cc93f25e8418656fd9580b915154b059d17715"
+  },
+  "lot_ge_low": {
+   "count": 175642,
+   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14/query?where=%28LAND_USE%3D%271101%27+AND+STYLE+NOT+IN+%28%2710%27%2C%2709%27%2C%2704%27%2C%2723%27%2C%2715%27%2C%27+%27%29%29+AND+LAND_ACRES+%3E%3D+0.069&returnCountOnly=true&f=json",
+   "at": "2026-11-05T19:19:45Z",
+   "sha256": "e1031459d824b80f978e20189161ff3d3dabf25a2e1528ac0b2db3ce03dc8faf"
+  },
+  "lot_ge_central": {
+   "count": 171382,
+   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14/query?where=%28LAND_USE%3D%271101%27+AND+STYLE+NOT+IN+%28%2710%27%2C%2709%27%2C%2704%27%2C%2723%27%2C%2715%27%2C%27+%27%29%29+AND+LAND_ACRES+%3E%3D+0.115&returnCountOnly=true&f=json",
+   "at": "2026-11-05T19:19:46Z",
+   "sha256": "d444bf22c22086287792fece40dbe8c01414667ed6d5bdcdfa824d25f259de66"
+  },
+  "lot_ge_high": {
+   "count": 157476,
+   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14/query?where=%28LAND_USE%3D%271101%27+AND+STYLE+NOT+IN+%28%2710%27%2C%2709%27%2C%2704%27%2C%2723%27%2C%2715%27%2C%27+%27%29%29+AND+LAND_ACRES+%3E%3D+0.161&returnCountOnly=true&f=json",
+   "at": "2026-11-05T19:19:47Z",
+   "sha256": "e566d02f2d80f1ba1a16f69c23979899fcf28b956b81762c4daf8724226ddbfd"
+  },
+  "lot_known": {
+   "count": 176576,
+   "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14/query?where=%28LAND_USE%3D%271101%27+AND+STYLE+NOT+IN+%28%2710%27%2C%2709%27%2C%2704%27%2C%2723%27%2C%2715%27%2C%27+%27%29%29+AND+LAND_ACRES+%3E+0&returnCountOnly=true&f=json",
+   "at": "2026-11-05T19:19:49Z",
+   "sha256": "ad390acc676a480b8da06be7f87e2cbe37c2c0daea2bbbf25b151d5af3954da2"
+  }
+ },
+ "not_measurable": "frontage, assessor footprint (living area, stories): the layer has neither field, so width and open area are not measured"
+}

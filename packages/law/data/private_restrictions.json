@@ -1,0 +1,18 @@
+{
+ "note": "Part A (E-185) bill check for private restrictions, kept apart from the loophole library (data/loopholes.json) so its categories and goldens do not change (docs/ACCURACY-PARTA-REGISTRATION.md §4; D-297, D-317). The category is closed only by language that voids or overrides private covenants or association documents for the permitted use. A ban on towns requiring a covenant (the str_deed Montana pattern) does not close it: private covenants stay in force.",
+ "id": "private_restrictions_override",
+ "label": "Private restrictions (HOA, condominium and deed restrictions) overridden by the bill",
+ "carve_out_if": "(may|shall) not supersede[^.]{0,80}(deed restriction|covenant|master deed|planned community)",
+ "override_if": "(notwithstanding|void|unenforceable|supersedes?|override|prevail)[^.]{0,120}(deed restriction|restrictive covenant|covenant|master deed|declaration|bylaw|planned community|homeowners'? association|property owners'? association|condominium association)|(deed restriction|restrictive covenant|covenant|master deed|declaration|bylaw|planned community|association)[^.]{0,120}(is|are|shall be) (void|unenforceable)",
+ "negation": "(may|shall|does|do) not (supersede|override|prevail)",
+ "wording": {
+  "carve_out": "This bill does not override HOA bans, which exclude an estimated {N} lots",
+  "silent": "This bill does not override HOA bans, which exclude an estimated {N} lots; the bill is silent",
+  "override": "This bill overrides private restrictions on the permitted use, so HOA and deed bans remove no lots"
+ },
+ "readings": {
+  "carve_out": {"o_b": 0, "label": "rule (bill text)", "basis": "the permission may not supersede deed restrictions, covenants, master deeds or planned-community documents"},
+  "silent": {"o_b": 0, "label": "judgment (reading for counsel)", "basis": "no covenant, supersede or planned-community language: silence keeps private restrictions in force"},
+  "override": {"o_b": 1, "label": "rule (bill text)", "basis": "the bill voids or overrides private covenants or association documents for the permitted use"}
+ }
+}
