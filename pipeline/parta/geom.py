@@ -1,5 +1,5 @@
-"""Part A overlay helpers (E-185; D-319): pure-Python point-in-polygon with a grid index, and the Lambert conformal
-conic forward projection for the PA state plane polygons. No GEOS (CLAUDE.md §1d: GEOS tools only in the pipeline;
+"""Part A overlay helpers (E-185; D-319): pure-Python point-in-polygon with a grid index, and a Lambert conformal
+conic forward projection (unused since D-319 removed the only projected layer). No GEOS (CLAUDE.md §1d: GEOS tools only in the pipeline;
 none is needed here).
 """
 
@@ -87,8 +87,3 @@ class LambertConformalConic:
         x = r * math.sin(th) / self.unit + self.fe
         y = (self.r0 - r * math.cos(th)) / self.unit + self.fn
         return x, y
-
-
-# NAD83(2011) / Pennsylvania South (US survey feet), from the easement file's .prj.
-PA_SOUTH_FTUS = LambertConformalConic(6378137.0, 298.257222101, 39.333333333333336, -77.75, 39.93333333333333, 40.966666666666669,
-                                       1968500.0, 0.0, 0.30480060960121924)

@@ -51,6 +51,9 @@ def test_every_parameter_and_source_is_registered():
             assert f"param:{p['id']}" in ids, f"{f}: {p['id']} not in the vintage register"
     src = yaml.safe_load((ROOT / "pipeline/sources.yaml").read_text())
     for s in src["sources"] if isinstance(src, dict) else src:
+        if s.get("parta_only") and s.get("disabled"):
+            assert f"source:{s['id']}" not in ids  # D-319: taken out of use, no vintage entry
+            continue
         assert f"source:{s['id']}" in ids, f"pipeline/sources.yaml {s['id']} not in the vintage register"
         assert s["id"] in V.SOURCE_CLASS, f"{s['id']}: no vintage class in tools/vintage_register.py"
 

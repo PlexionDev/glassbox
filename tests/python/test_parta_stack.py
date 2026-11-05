@@ -122,6 +122,12 @@ def test_committed_funnel_structure():
             assert all(lv[f"L{k}"]["p50"] <= lv[f"L{k - 1}"]["p50"] + 1 for k in range(1, 9))
             for k, s in unit["steps"].items():
                 assert s["label"] and s["source"] and s["status"] in ("available", "partial", "not available")
+                if s["status"] == "not available":  # never a numeric zero for a missing step (review, D-319)
+                    assert s["removed"] is None and s["standalone"] is None and "passed_through" in s
+            for k in ("4", "5", "8"):
+                assert unit["steps"][k]["status"] == "not available"
+            if F.BILLS[bill] == "adu":
+                assert unit["steps"]["7"]["standalone_counted"]["p50"] >= unit["steps"]["7"]["counted"]["p50"]
             assert unit["steps"]["5"]["counted"] is None  # unknown, never zero
         assert {g for g, c in r["counties"].items() if "a4_proxy_mode" in c} == test
         assert len(r["counties"]) == 67
@@ -134,4 +140,17 @@ def test_terms_review_covers_every_to_check_source():
     for i in ("usgs_landslide_inventory", "osmre_eamlis", "nps_nrhp_spatial", "usgs_padus", "epa_cwns_2022", "epa_cws_service_areas", "nced", "pa_ag_easements_pasda"):
         assert i in ids
     used = {i for i, r in ids.items() if r["decision"].startswith("cleared")}
-    assert used == {"pa_ag_easements_pasda"} and all(ids[i]["terms_clear"] for i in used)
+    assert used == set()  # D-319: the farmland easements were taken out; no 'to check' source is used
+    assert ids["pa_ag_easements_pasda"]["terms_clear"] is False
+    for i in ("fema_nfhl_sfha", "usgs_3dep"):
+        assert ids[i]["reads"] and all(r.get("verdict_for_target") for r in ids[i]["reads"])
+
+
+def test_no_block_group_lots_is_null_not_full_sewer():
+    inp = FakeInputs()
+    inp.px["step7"]["block_groups_2020"]["42101"] = []
+    f = F.county_funnel(inp, "42101", "HB 2185", CENTRAL)
+    assert 7 in f["not_available"] and f["R"][7] == [0.0] * D
+    st = F.summarise(f, "HB 2185")["steps"]["7"]
+    assert st["removed"] is None and st["counted"] is None and st["status"] == "not available"
+    assert {4, 5, 8} <= set(F.county_funnel(FakeInputs(), "42101", "HB 2186", CENTRAL)["not_available"])

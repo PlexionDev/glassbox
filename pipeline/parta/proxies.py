@@ -12,10 +12,10 @@ What:   Builds the county-level inputs the funnel (pipeline/parta/funnel.py) nee
                   share, H005), fitted on development counties' block groups, with its coefficient covariance and
                   the hide-one-county residual spread; applied to 2020 block groups (ACS 2020-2024 B25001, B25034,
                   B25024; 2020 block land area; 1990 urbanized areas by 2020 block internal points).
-          step 8  housing share of 2020 blocks whose internal point lies in a farmland preservation easement.
+          step 8  none: no cleared protected-land source (the farmland easements were taken out, D-319).
         Test-county measured values are never read: the reader (pipeline/parta/reader.py) gates every parcel count.
 Output: outputs/parta/proxy_inputs.json (git-ignored; municipal and block-group rows) and validation/parta/proxy_fit.json
-        (committed: the fitted parameters, AHS shares, development-county ratios and county overlay shares). No lot or
+        (committed: the fitted parameters, AHS shares and development-county ratios). No lot or
         person record in either.
 Usage:  uv run --frozen python -m pipeline.parta.proxies
 """
@@ -31,7 +31,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from pipeline.parta import reader
-from pipeline.parta.geom import PA_SOUTH_FTUS, PolygonIndex, read_shapefile_zip
+from pipeline.parta.geom import PolygonIndex, read_shapefile_zip
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data/raw"
@@ -342,24 +342,6 @@ def step7() -> dict:
             "block_groups_2020": {c: [{k: (round(v, 6) if isinstance(v, float) else v) for k, v in r.items()} for r in rs] for c, rs in sorted(bgs.items())}}
 
 
-# --------------------------------------------------------------------------- step 8
-
-
-def step8() -> dict:
-    polys = [rings for attrs, rings in read_shapefile_zip(RAW / "parta_pa_farmland_easements" / "FarmEasements202610.zip", "FarmEasements202610")]
-    idx = PolygonIndex(polys, 20000.0)  # feet
-    tot, inside = defaultdict(int), defaultdict(int)
-    for blk in blocks():
-        h = int(blk["hu"])
-        if not h:
-            continue
-        tot[blk["county"]] += h
-        x, y = PA_SOUTH_FTUS.forward(float(blk["lon"]), float(blk["lat"]))
-        if idx.contains(x, y):
-            inside[blk["county"]] += h
-    return {c: {"housing": tot[c], "housing_in_easement": inside[c], "share": round(inside[c] / tot[c], 6) if tot[c] else 0.0} for c in sorted(tot)}
-
-
 # --------------------------------------------------------------------------- step 3 (development counties)
 
 
@@ -378,11 +360,11 @@ def step3() -> dict:
 def main() -> None:
     res = {"what": "Part A proxy inputs per PA county (next version; E-185, D-319)", "split": reader.split(),
            "step1": step1(), "step2": {"ahs": ahs_shares(), "geography": county_geography(), "band_weights": band_weights()},
-           "step3": step3(), "step7": step7(), "step8": step8()}
+           "step3": step3(), "step7": step7()}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res) + "\n")
     fit = {"what": "Part A proxy parameters and county shares (next version; E-185, D-319); built by pipeline/parta/proxies.py",
-           "split": res["split"], "step2": res["step2"], "step3": res["step3"], "step7_fit": res["step7"]["fit"], "step8": res["step8"]}
+           "split": res["split"], "step2": res["step2"], "step3": res["step3"], "step7_fit": res["step7"]["fit"]}
     FIT.parent.mkdir(parents=True, exist_ok=True)
     FIT.write_text(json.dumps(fit, indent=1) + "\n")
     print(OUT.relative_to(ROOT), FIT.relative_to(ROOT))

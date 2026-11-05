@@ -33,6 +33,10 @@ test("only an override of private covenants closes the category", () => {
   assert.equal(checkBill("HB 9999", clause("Any deed restriction or covenant that prohibits an accessory dwelling unit shall be void and unenforceable."))[0]!.o_b, 1);
   assert.equal(checkBill("HB 9999", clause("Notwithstanding any covenant, declaration or bylaw of a planned community, an accessory dwelling unit is permitted."))[0]!.reading, "override");
   assert.equal(checkBill("HB 9999", clause("The permission shall not override any covenant of a planned community."))[0]!.o_b, 0);
+  // Negative fixtures (review, D-319): a rule of construction and a negation elsewhere in the sentence are not overrides.
+  assert.equal(checkBill("HB 9999", clause("Nothing in this section shall be construed to supersede any covenant of a planned community."))[0]!.o_b, 0);
+  assert.equal(checkBill("HB 9999", clause("A deed restriction or covenant of an association is void only if the association has not adopted a bylaw."))[0]!.o_b, 0);
+  assert.equal(checkBill("HB 9999", clause("This chapter supersedes any municipal rule but no deed restriction or covenant."))[0]!.o_b, 0);
 });
 
 test("the loophole library keeps its twelve categories (no new category added there)", () => {
@@ -44,4 +48,10 @@ test("the loophole library keeps its twelve categories (no new category added th
 test("the findings document the eligible-lot stack reads equals the golden", () => {
   const doc = JSON.parse(readFileSync(new URL("../../../validation/parta/private_restrictions_override.json", import.meta.url), "utf8"));
   assert.deepEqual(doc, GOLDEN);
+});
+
+test("versions sort by printer's number, not lexically", () => {
+  const two = [...clause("silent text", "PN 999"), ...clause("Any covenant that prohibits an accessory dwelling unit shall be void.", "PN 1000")];
+  const f = checkBill("HB 9999", two);
+  assert.deepEqual(f.map((x) => x.version), ["PN 999", "PN 1000"]);
 });

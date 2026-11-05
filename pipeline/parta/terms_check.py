@@ -9,7 +9,7 @@ What:   For each source the registration marks "to check" (USGS landslide invent
         open (the reading is in validation/parta/terms_review.json, written by hand from these pages).
 Why:    Registration §7: every fetch through the guard with a terms row and an archive SHA-256; a refusal (an ArcGIS
         Online robots 403 among them) is recorded and never worked around.
-Usage:  uv run python -m pipeline.parta.terms_check [--only id,...]
+Usage:  uv run python -m pipeline.parta.terms_check [--only id,...] | --url <id> <url> | --robots <id> <robots url> <target url>
 """
 
 from __future__ import annotations
@@ -85,6 +85,21 @@ def main(argv: list[str]) -> None:
         r = read(u)
         old["reads"].setdefault(sid, []).append(r)
         print(sid, r["verdict"], u, r.get("reason", ""))
+        OUT.write_text(json.dumps(old, indent=1) + "\n")
+        return
+    if "--robots" in argv:  # --robots <source id> <robots.txt URL> <URL the stack would request>: robots read, then the guard's verdict
+        i = argv.index("--robots")
+        sid, robots_url, target = argv[i + 1], argv[i + 2], argv[i + 3]
+        old = json.loads(OUT.read_text())
+        r = read(robots_url)
+        try:
+            source_access.check(target)  # robots rules already read in this process: no further request
+            r["verdict_for_target"] = "allowed"
+        except Exception as e:
+            r["verdict_for_target"] = f"refused: {str(e)[:300]}"
+        r["target"] = target
+        old["reads"].setdefault(sid, []).append(r)
+        print(sid, r["verdict"], r.get("verdict_for_target"), r.get("reason", ""))
         OUT.write_text(json.dumps(old, indent=1) + "\n")
         return
     only = set(argv[argv.index("--only") + 1].split(",")) if "--only" in argv else None

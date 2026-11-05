@@ -35,7 +35,8 @@ export function checkBill(bill: string, clauses: Clause[]): OverrideFinding[] {
   const src = `:${bill.replace(" ", "")}`;
   const mine = clauses.filter((c) => c.source.endsWith(src));
   if (!mine.length) throw new Error(`${bill}: no clauses`);
-  const versions = [...new Set(mine.map((c) => c.source_version))].sort();
+  const pn = (v: string) => Number(v.replace(/\D/g, ""));
+  const versions = [...new Set(mine.map((c) => c.source_version))].sort((a, b) => pn(a) - pn(b)); // by printer's number, not lexically
   const carve = new RegExp(SPEC.carve_out_if, "i"), over = new RegExp(SPEC.override_if, "i"), neg = new RegExp(SPEC.negation, "i");
   return versions.map((version) => {
     const cs = mine.filter((c) => c.source_version === version);

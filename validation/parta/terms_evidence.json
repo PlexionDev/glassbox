@@ -180,6 +180,26 @@
     "bytes": 14087,
     "sha256": "284eac55f93c467084744d661fd157fad1f79fb5927f311b38f5696f949b68bd"
    }
+  ],
+  "fema_nfhl_sfha": [
+   {
+    "url": "https://hazards.fema.gov/robots.txt",
+    "accessed_utc": "2026-11-05T20:05:16Z",
+    "verdict": "error",
+    "reason": "URLError: <urlopen error [Errno 54] Connection reset by peer>",
+    "verdict_for_target": "refused: https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query?where=SFHA_TF%3D%27T%27&f=json: disallowed by https://hazards.fema.gov/robots.txt for the project User-Agent",
+    "target": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query?where=SFHA_TF%3D%27T%27&f=json"
+   }
+  ],
+  "usgs_3dep": [
+   {
+    "url": "https://elevation.nationalmap.gov/robots.txt",
+    "accessed_utc": "2026-11-05T20:05:18Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://elevation.nationalmap.gov/robots.txt: robots unavailable (HTTP 502); try again later",
+    "verdict_for_target": "refused: https://elevation.nationalmap.gov/robots.txt: robots unavailable (HTTP 502); try again later",
+    "target": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer?f=json"
+   }
   ]
  }
 }

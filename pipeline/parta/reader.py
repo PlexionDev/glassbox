@@ -6,6 +6,9 @@ What:   The development/test split as amended (validation/accuracy/e185_amendmen
         validation/parta/scoring_commit.json exists, names E-185 and a 40-hex commit, and E-185's entry in
         validation/experiments.json is no longer "pending". Development counties are open; counties outside the Part C
         usable list have no measured mode (proxy only), so a measured read for them is refused too.
+        Unlock (hardened after review, D-319): scoring_commit.json must name experiment E-185, a decision record
+        (D-nnn) and a 40-hex commit that exists in this repository (git cat-file -e), and E-185's entry in
+        validation/experiments.json must carry decision "scored"; anything else stays locked.
 Why:    Proxy parameters are fitted on development counties only, and A3/A4 compare proxy with measured values in test
         counties, so test-county measured values must not be read before the score (R1 §6 risk 6).
 """
@@ -14,6 +17,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,6 +25,7 @@ AMENDMENT = ROOT / "validation/accuracy/e185_amendment_2.json"
 EXPERIMENTS = ROOT / "validation/experiments.json"
 SCORING_COMMIT = ROOT / "validation/parta/scoring_commit.json"
 MEASURED_DIR = ROOT / "validation/parta/measured"
+UNLOCK_DECISION = "scored"  # E-185's experiments.json decision value that, with a real commit, unlocks test counties
 
 
 class TestCountyRefused(PermissionError):
@@ -37,11 +42,15 @@ def scoring_unlocked(root: Path = ROOT) -> bool:
     if not sc.exists():
         return False
     rec = json.loads(sc.read_text())
-    if rec.get("experiment") != "E-185" or not re.fullmatch(r"[0-9a-f]{40}", str(rec.get("commit", ""))):
+    commit = str(rec.get("commit", ""))
+    if rec.get("experiment") != "E-185" or not re.fullmatch(r"[0-9a-f]{40}", commit) or not re.fullmatch(r"D-\d{3}", str(rec.get("decision", ""))):
         return False
     exps = json.loads((root / EXPERIMENTS.relative_to(ROOT)).read_text())["experiments"]
     e = next(x for x in exps if x["id"] == "E-185")
-    return e.get("decision") != "pending"
+    if e.get("decision") != UNLOCK_DECISION:
+        return False
+    ok = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{commit}^{{commit}}"], capture_output=True)
+    return ok.returncode == 0
 
 
 def may_measure(geoid: str, root: Path = ROOT) -> None:

@@ -34,6 +34,7 @@ AMEND1 = ROOT / "validation/accuracy/e185_amendment_1.json"
 OUT = ROOT / "validation/parta/next_version/funnel_pa.json"
 SEED = 20261025
 BILLS = {"HB 2186": "adu", "SB 1346": "adu", "HB 2185": "units_2_6"}
+NOT_AVAILABLE = (4, 5, 8)  # steps with no cleared source in this build (validation/parta/terms_review.json)
 STEP_NAMES = {1: "policy reach", 2: "private restrictions", 3: "physical fit", 4: "hazards", 5: "special review",
               6: "existing use", 7: "infrastructure", 8: "protected land"}
 
@@ -137,15 +138,14 @@ def sewer_draws(inp: Inputs, county: str) -> list[float]:
     sd = math.sqrt(sum(r["log_odds_error"] ** 2 for r in fit["hide_one_county"]) / len(fit["hide_one_county"]))
     bgs = inp.px["step7"]["block_groups_2020"].get(county, [])
     tot = sum(g["lots"] for g in bgs)
+    if tot <= 0:
+        return None  # no 2020 block-group detached homes: the sewer share is not estimated (step 7 null, passed through)
     rc, rz = rng("sewer|coef"), rng(f"sewer|shift|{county}")
     out = []
     for d in range(inp.draws):
         z = [rc.gauss(0, 1) for _ in range(4)]
         bd = [b[i] + sum(L[i][k] * z[k] for k in range(4)) for i in range(4)]
         shift = rz.gauss(0, sd)
-        if tot <= 0:
-            out.append(1.0)
-            continue
         num = 0.0
         for g in bgs:
             eta = bd[0] + bd[1] * g["ln_density"] + bd[2] * g["pre1940"] + bd[3] * (1.0 if g["ua"] >= 0.5 else 0.0) + shift
@@ -192,12 +192,15 @@ def county_funnel(inp: Inputs, county: str, bill: str, settings: dict, no_parcel
     q4 = [0.0] * D
     q6 = [0.0] * D
     # step 7
-    psew = sewer_draws(inp, county) if county in inp.px["step7"]["block_groups_2020"] else [1.0] * D
+    psew = sewer_draws(inp, county)
+    na = set(NOT_AVAILABLE)
+    if psew is None:
+        na.add(7)
+        psew = [1.0] * D  # passed through, labelled: no lot is removed or counted from an unestimated share
     q7_count = [1 - p for p in psew]
     q7 = q7_count if t == "units_2_6" else [x * (1 - settings["omega7"]) for x in q7_count]
     # step 8
-    q8s = inp.px["step8"].get(county, {"share": 0.0})["share"]
-    q8 = [q8s] * D
+    q8 = [0.0] * D  # step 8 not available (D-319): passed through, never a measured zero
     qs = {1: q1, 2: q2, 3: q3, 4: q4, 5: [0.0] * D, 6: q6, 7: q7, 8: q8}
     L = {0: l0}
     R = {}
@@ -206,10 +209,11 @@ def county_funnel(inp: Inputs, county: str, bill: str, settings: dict, no_parcel
         L[k] = [L[k - 1][d] - R[k][d] for d in range(D)]
     standalone = {k: [l0[d] * qs[k][d] for d in range(D)] for k in range(1, 9)}
     counted7 = [L[6][d] * q7_count[d] for d in range(D)]
-    return {"L": L, "R": R, "standalone": standalone, "counted7": counted7, "meta": {
+    standalone_counted7 = [l0[d] * q7_count[d] for d in range(D)]
+    return {"L": L, "R": R, "standalone": standalone, "counted7": counted7, "standalone_counted7": standalone_counted7, "not_available": sorted(na), "meta": {
         "density_class": c["density_class"], "l0_basis": c["basis"], "zoning_basis": c["zoning_basis"], "share_reached": round(share_reached, 4),
         "o_b": o_b, "o_b_reading": finding["reading"], "o_b_wording": finding["wording"], "hoa_basis": hoa_basis,
-        "room_ratio": round(ratio, 4), "farmland_share": q8s}}
+        "room_ratio": round(ratio, 4)}}
 
 
 def step_labels(bill: str) -> dict[int, dict]:
@@ -229,8 +233,8 @@ def step_labels(bill: str) -> dict[int, dict]:
         6: {"label": "in the universe (ACS detached homes)", "source": "ACS 2020-2024 B25024 (L0)", "status": "available", "note": "removes 0 beyond the universe in proxy mode"},
         7: {"label": "estimated from proxy: density and age (1990 fit on 3 development counties); uncalibrated", "source": "1990 STF3A H023-H025, H001, H005; ACS 2020-2024 B25001, B25034, B25024; 1990 urbanized areas",
             "status": "available", "note": ("lots without public sewer removed" if t == "units_2_6" else "lots without public sewer counted and kept, omega7 = 1") + "; CWNS calibration not available (EPA terms not clearly open), so uncalibrated with the wider range; capacity limits not modeled (overstates)"},
-        8: {"label": "estimated from proxy (2020 block housing in farmland preservation easements)", "source": "WeConservePA farmland preservation easements via PASDA",
-            "status": "partial", "note": "PAD-US (ScienceBase refused by the AI-agent rule) and NCED (not reachable; terms not read) not available (overstates)"},
+        8: {"label": "not available", "source": "PAD-US (ScienceBase refused by the AI-agent rule); NCED (not reachable, terms not read); PA farmland easements taken out (D-319: indemnity terms not clearly open, site names very probably personal, not the registered source)",
+            "status": "not available", "note": "no cleared easement or protected fee source; protected land is not counted (overstates)"},
     }
 
 
@@ -242,13 +246,16 @@ def run(inp: Inputs, settings: dict, keep_counties: bool = True) -> dict:
             f = county_funnel(inp, g, bill, settings)
             if state is None:
                 state = {"L": {k: [0.0] * inp.draws for k in range(9)}, "R": {k: [0.0] * inp.draws for k in range(1, 9)},
-                         "standalone": {k: [0.0] * inp.draws for k in range(1, 9)}, "counted7": [0.0] * inp.draws}
+                         "standalone": {k: [0.0] * inp.draws for k in range(1, 9)}, "counted7": [0.0] * inp.draws,
+                         "standalone_counted7": [0.0] * inp.draws, "not_available": set()}
+            state["not_available"] |= set(f["not_available"])
             for k in range(9):
                 state["L"][k] = [a + b for a, b in zip(state["L"][k], f["L"][k])]
             for k in range(1, 9):
                 state["R"][k] = [a + b for a, b in zip(state["R"][k], f["R"][k])]
                 state["standalone"][k] = [a + b for a, b in zip(state["standalone"][k], f["standalone"][k])]
             state["counted7"] = [a + b for a, b in zip(state["counted7"], f["counted7"])]
+            state["standalone_counted7"] = [a + b for a, b in zip(state["standalone_counted7"], f["standalone_counted7"])]
             if keep_counties:
                 counties[g] = summarise(f, bill) | {"inputs": f["meta"]}
                 if g in inp.test:
@@ -269,11 +276,17 @@ def summarise(f: dict, bill: str) -> dict:
     lab = step_labels(bill)
     steps = {}
     for k in range(1, 9):
-        s = {"name": STEP_NAMES[k], **lab[k], "removed": pct(f["R"][k]), "standalone": pct(f["standalone"][k])}
+        na = k in f["not_available"]
+        s = {"name": STEP_NAMES[k], **lab[k], "removed": None if na else pct(f["R"][k]), "standalone": None if na else pct(f["standalone"][k])}
+        if na:
+            s["passed_through"] = "not available: the step removes nothing it can count, so L is unchanged through it; the count is unknown, not zero"
+            if lab[k]["status"] != "not available":
+                s["status"], s["label"] = "not available", "not available (no estimate for this county)"
         if k == 5:
             s["counted"] = None
         if k == 7:
-            s["counted"] = pct(f["counted7"])
+            s["counted"] = None if na else pct(f["counted7"])
+            s["standalone_counted"] = None if na else pct(f["standalone_counted7"])
         steps[str(k)] = s
     return {"levels": {f"L{k}": pct(f["L"][k]) for k in range(9)}, "steps": steps}
 
@@ -286,7 +299,7 @@ def s1(inp: Inputs, central: dict) -> dict:
                  "sfha_share": "step 4 not available", "steep_share": "step 4 not available", "slope_limit_pct": "step 4 not available",
                  "landslide_rule": "step 4 not available", "omega5": "step 5 not available (count unknown)",
                  "cwns_allocation_error": "CWNS not available (calibration not applied)",
-                 "protected_share": "proxy mode counts a block by its internal point, so the share of a lot does not enter"}
+                 "protected_share": "step 8 not available"}
     out = {}
     fixed = central | {"r_t_adu": inp.jv["r_t_adu"]["central"], "r_t_2_6": inp.jv["r_t_2_6"]["central"]}
     base = run(inp, fixed, keep_counties=False)

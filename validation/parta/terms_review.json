@@ -217,9 +217,9 @@
    "source": "PA Conserved Land, farmland preservation easements (WeConservePA via PASDA)",
    "registration_status": "to check (stays out unless clearly clear)",
    "step": 8,
-   "decision": "cleared and used",
-   "basis": "FGDC metadata of the 2026-10 release: Access_Constraints None; Use_Constraints an indemnity and as-is disclaimer only, with no use, purpose or redistribution limit (the class Part C treats as open, D-301); originator WeConservePA, not PA DEP; only county counts of block housing inside easements are written, never easement attributes",
-   "terms_clear": true,
+   "decision": "stays out: taken out of use (D-319)",
+   "basis": "first cleared on 2026-11-05 as disclaimer-only, then taken out (D-319): its Use_Constraints carry an indemnity clause, which known-terms item 14 lists as needing a ruling, so the terms are not clearly open; its site-name field very probably holds landowner or family names (values not inspected); and it is not the registered source (PA Department of Agriculture). The fetched zip and its release-archive copy are quarantined in the private folder pending Paul's ruling on deletion",
+   "terms_clear": false,
    "reachable": true,
    "reads": [
     {
@@ -254,10 +254,19 @@
    "registration_status": "ok",
    "step": 4,
    "decision": "not available in this build",
-   "basis": "terms are public domain, but on 2026-11-05 hazards.fema.gov's robots.txt disallowed the layer 28 query path for the project User-Agent (read through the guard), and the host otherwise reset connections; not worked around",
+   "basis": "terms are public domain, but the guard read hazards.fema.gov/robots.txt and found the layer 28 query path disallowed for the project User-Agent (2026-11-05, during pipeline/parta/flood.py and again in the recorded read below); separately, the host reset some TLS connections from the project client (Errno 54, connection reset by peer), including the archived fetch of robots.txt itself in the recorded read, while other attempts read it; not worked around",
    "terms_clear": true,
    "reachable": false,
-   "reads": []
+   "reads": [
+    {
+     "url": "https://hazards.fema.gov/robots.txt",
+     "accessed_utc": "2026-11-05T20:05:16Z",
+     "verdict": "error",
+     "reason": "URLError: <urlopen error [Errno 54] Connection reset by peer>",
+     "target": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query?where=SFHA_TF%3D%27T%27&f=json",
+     "verdict_for_target": "refused: https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query?where=SFHA_TF%3D%27T%27&f=json: disallowed by https://hazards.fema.gov/robots.txt for the project User-Agent"
+    }
+   ]
   },
   {
    "id": "usgs_3dep",
@@ -265,10 +274,19 @@
    "registration_status": "ok",
    "step": 4,
    "decision": "not available in this build",
-   "basis": "the 3DEP image service host elevation.nationalmap.gov answers robots.txt with HTTP 403 (the guard refuses); DEM tiles would need several GB and a raster reader the pipeline does not have; slope is not computed",
+   "basis": "the 3DEP image service host elevation.nationalmap.gov answered robots.txt with HTTP 403 in the first guard check (2026-11-05, not archived) and HTTP 502 in the recorded read below; the guard treats an unreadable robots.txt as a refusal (D-217 rule 3); DEM tiles would need several GB and a raster reader the pipeline does not have; slope is not computed",
    "terms_clear": true,
    "reachable": false,
-   "reads": []
+   "reads": [
+    {
+     "url": "https://elevation.nationalmap.gov/robots.txt",
+     "accessed_utc": "2026-11-05T20:05:18Z",
+     "verdict": "error",
+     "reason": "RobotsUnavailable: https://elevation.nationalmap.gov/robots.txt: robots unavailable (HTTP 502); try again later",
+     "target": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer?f=json",
+     "verdict_for_target": "refused: https://elevation.nationalmap.gov/robots.txt: robots unavailable (HTTP 502); try again later"
+    }
+   ]
   },
   {
    "id": "pa_dep_layers",
@@ -282,5 +300,5 @@
    "reads": []
   }
  ],
- "no_ruling_needed": "each 'stays out' follows the brief's rule (used only if clearly open); none of these needs a terms ruling to proceed, and each leaves its step labelled not available, partial or uncalibrated"
+ "no_ruling_needed": "each 'stays out' follows the rule (used only if clearly open); the farmland easement files' deletion waits for Paul's ruling; no step uses any of these sources"
 }

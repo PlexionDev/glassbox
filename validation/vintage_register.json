@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 559,
+  "inputs_registered": 558,
   "inputs_used_by_tests": 395,
   "used_dated": 395,
   "used_undated": 0,
-  "registered_dated": 559,
+  "registered_dated": 558,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -15491,22 +15491,10 @@
    "kind": "time_series",
    "class": "truncated_current",
    "url": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28",
-   "version": "NFHL live service, queried 2026-11-05",
+   "version": "not fetched (robots refusal), 2026-11-05",
    "access_date": "2026-11-05",
    "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
    "release_earliest": "2026-11-01",
-   "release_latest": "2026-11-05",
-   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
-  },
-  "source:parta_pa_farmland_easements": {
-   "id": "source:parta_pa_farmland_easements",
-   "kind": "time_series",
-   "class": "single_release",
-   "url": "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1670",
-   "version": "2026-10 release",
-   "access_date": "2026-11-05",
-   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
-   "release_earliest": "2026-10-01",
    "release_latest": "2026-11-05",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },

@@ -1947,7 +1947,7 @@ sources:
       Generalized boundaries; edge block groups can be misclassified.
 
   - id: parta_ahs_puf
-    name: American Housing Survey national public use files 2015, 2017, 2019, 2021 and 2023 (flat CSV), HOA or condominium fee, sewage and water for owner-occupied single-family detached homes
+    name: American Housing Survey national public use files 2015, 2017, 2019, 2021 and 2023 (flat CSV), the HOA flag for owner-occupied single-family detached homes
     publisher: U.S. Census Bureau and U.S. Department of Housing and Urban Development
     parta_only: true
     url: https://www2.census.gov/programs-surveys/ahs/
@@ -1959,34 +1959,35 @@ sources:
     access_date: 2026-11-05
     access_method: http_download
     cleaning: >-
-      Owner-occupied single-family detached homes; weighted shares with an HOA or condominium fee above zero by
+      Owner-occupied single-family detached homes; weighted shares with the PUF's HOA flag equal to 1 (the
+      registration's "fee above zero"; the flag's meaning is read from the variable name and its 1/2 coding, not yet
+      confirmed against the AHS codebook; HOAAMT and CONDO are not used) by
       geography (Philadelphia and Pittsburgh metros, Middle Atlantic division by metro status) and year-built band,
       pooled over the five files; individual records are never stored or committed.
     limitations: >-
-      Survey sample; the metro identifiers cover large metros only; deed restrictions outside associations are not
-      asked about.
+      Survey sample; the national PUF identifies only large metros (Philadelphia, not Pittsburgh), so Pittsburgh-area
+      counties take the Middle Atlantic division share; deed restrictions outside associations are not asked about.
 
   - id: parta_pa_farmland_easements
-    name: PA Conserved Land, farmland preservation easements (statewide polygons)
+    name: PA Conserved Land, farmland preservation easements (statewide polygons); NOT USED (D-319)
     publisher: WeConservePA, via Pennsylvania Spatial Data Access (PASDA)
     parta_only: true
     url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1670
-    files: "https://www.pasda.psu.edu/download/weconservepa/FarmEasements202610.zip"
-    license: "PASDA metadata: Access_Constraints None; Use_Constraints an indemnity and as-is disclaimer only (no use, purpose or redistribution limit), read 2026-11-05"
-    license_status: ok
+    files: "https://www.pasda.psu.edu/download/weconservepa/FarmEasements202610.zip (fetched once 2026-11-05; quarantined outside the repository, not used)"
+    license: "NOT USED (D-319): PASDA metadata Use_Constraints carry an indemnity clause (known-terms item 14: needs a ruling), so the terms are not clearly open; the file's site-name field very probably holds landowner or family names; and it is not the registered source (PA Department of Agriculture)"
+    license_status: not-usable
+    disabled: "D-319 (2026-11-05): taken out of Part A; the fetched zip and its release-archive copy are quarantined in the private folder pending Paul's ruling on deletion; step 8 is not available"
     terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FarmEasements202610.xml
-    version: "2026-10 release"
+    version: "2026-10 release (not used)"
     access_date: 2026-11-05
     access_method: http_download
     cleaning: >-
-      Polygons kept local (git-ignored); only county counts of 2020 Census block housing whose internal point lies
-      inside an easement are written.
+      None: not used. No attribute value was written anywhere; the county block-housing shares computed on
+      2026-11-05 were removed from every output.
     limitations: >-
-      Farmland preservation easements only; other conservation easements (NCED) and protected fee land (PAD-US) are
-      not available (validation/parta/terms_review.json).
-
+      Not used (see license).
   - id: parta_nfhl_sfha
-    name: FEMA National Flood Hazard Layer, Special Flood Hazard Area polygons for Pennsylvania (layer 28 query, generalized geometry)
+    name: FEMA National Flood Hazard Layer, Special Flood Hazard Area polygons for Pennsylvania (layer 28 query, generalized geometry); not fetched (robots refusal)
     publisher: Federal Emergency Management Agency (FEMA), National Flood Hazard Layer
     parta_only: true
     url: https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28
@@ -1994,7 +1995,7 @@ sources:
     license: Public domain (U.S. Government work, 17 U.S.C. 105); the service publishes no separate terms
     license_status: ok
     terms_url: https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28
-    version: "NFHL live service, queried 2026-11-05"
+    version: "not fetched (robots refusal), 2026-11-05"
     access_date: 2026-11-05
     access_method: api_no_key
     cleaning: >-
