@@ -1,5 +1,5 @@
 /**
- * Private restrictions override check (Part A, E-185; docs/ACCURACY-PARTA-REGISTRATION.md §4; D-297, D-317).
+ * Private restrictions override check (Part A, E-185; docs/ACCURACY-PARTA-REGISTRATION.md §4; D-297, D-319).
  *
  * What:   For every version of a bill, whether its text overrides private restrictions (HOA, condominium and deed
  *         restrictions) for the permitted use: "override" (o_b = 1) only where a clause voids or overrides private

@@ -1,4 +1,4 @@
-"""Part A proxy inputs per PA county (E-185; docs/ACCURACY-PARTA-REGISTRATION.md §2, §3.1, §3.2; D-317).
+"""Part A proxy inputs per PA county (E-185; docs/ACCURACY-PARTA-REGISTRATION.md §2, §3.1, §3.2; D-319).
 
 What:   Builds the county-level inputs the funnel (pipeline/parta/funnel.py) needs, from public-domain or cleared files
         only, and fits the proxy parameters on development counties only (amendment 2: Bedford 42009, Forest 42053,
@@ -376,12 +376,12 @@ def step3() -> dict:
 
 
 def main() -> None:
-    res = {"what": "Part A proxy inputs per PA county (next version; E-185, D-317)", "split": reader.split(),
+    res = {"what": "Part A proxy inputs per PA county (next version; E-185, D-319)", "split": reader.split(),
            "step1": step1(), "step2": {"ahs": ahs_shares(), "geography": county_geography(), "band_weights": band_weights()},
            "step3": step3(), "step7": step7(), "step8": step8()}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res) + "\n")
-    fit = {"what": "Part A proxy parameters and county shares (next version; E-185, D-317); built by pipeline/parta/proxies.py",
+    fit = {"what": "Part A proxy parameters and county shares (next version; E-185, D-319); built by pipeline/parta/proxies.py",
            "split": res["split"], "step2": res["step2"], "step3": res["step3"], "step7_fit": res["step7"]["fit"], "step8": res["step8"]}
     FIT.parent.mkdir(parents=True, exist_ok=True)
     FIT.write_text(json.dumps(fit, indent=1) + "\n")

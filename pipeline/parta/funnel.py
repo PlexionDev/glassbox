@@ -1,4 +1,4 @@
-"""Part A eligible-lot funnel L0 to L8 per PA county and draw, NEXT VERSION (E-185; registration §1-§5a; D-317).
+"""Part A eligible-lot funnel L0 to L8 per PA county and draw, NEXT VERSION (E-185; registration §1-§5a; D-319).
 
 What:   For each bill (HB 2186 and SB 1346: one ADU per lot; HB 2185: duplex, the lowest tier of its 2-4 unit
         permission) and each PA county, the eight steps in the registered order on the L0 universe, per draw:
@@ -28,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 L0 = ROOT / "outputs/parta/l0_draws.json"
 PROXY = ROOT / "outputs/parta/proxy_inputs.json"
-GOLDEN = ROOT / "validation/parta/private_restrictions_override.json"  # the law check's findings document (D-317)
+GOLDEN = ROOT / "validation/parta/private_restrictions_override.json"  # the law check's findings document (D-319)
 REG = ROOT / "validation/registrations/e185_registration.json"
 AMEND1 = ROOT / "validation/accuracy/e185_amendment_1.json"
 OUT = ROOT / "validation/parta/next_version/funnel_pa.json"
@@ -311,7 +311,7 @@ def main() -> None:
     central = {"n0": inp.jv["n0"]["central"], "room_min_acres": "central", "omega7": inp.jv["omega7"]["central"], "r_t_adu": None, "r_t_2_6": None}
     res = run(inp, central)
     doc = {
-        "what": "Part A eligible-lot funnel L0 to L8, Pennsylvania, per county and state, proxy mode (next version beside model-freeze-3; E-185 registration; D-317)",
+        "what": "Part A eligible-lot funnel L0 to L8, Pennsylvania, per county and state, proxy mode (next version beside model-freeze-3; E-185 registration; D-319)",
         "status": "E-185 not scored: no eligible_lot_result run, hand-check sheets not filled in, no test-county measured value read; every step is 'not validated' until the score; the headline count (decision 9) is not set before scoring",
         "draws": inp.draws, "seed": SEED, "l0_seed": inp.l0["seed"],
         "counting_rule": "R_k = L_(k-1) x q_k; L_k = L_(k-1) - R_k; proxy shares independent within a county (labelled); stand-alone = L0 x q_k",

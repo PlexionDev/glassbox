@@ -1,5 +1,5 @@
 {
- "note": "Part A (E-185) bill check for private restrictions, kept apart from the loophole library (data/loopholes.json) so its categories and goldens do not change (docs/ACCURACY-PARTA-REGISTRATION.md §4; D-297, D-317). The category is closed only by language that voids or overrides private covenants or association documents for the permitted use. A ban on towns requiring a covenant (the str_deed Montana pattern) does not close it: private covenants stay in force.",
+ "note": "Part A (E-185) bill check for private restrictions, kept apart from the loophole library (data/loopholes.json) so its categories and goldens do not change (docs/ACCURACY-PARTA-REGISTRATION.md §4; D-297, D-319). The category is closed only by language that voids or overrides private covenants or association documents for the permitted use. A ban on towns requiring a covenant (the str_deed Montana pattern) does not close it: private covenants stay in force.",
  "id": "private_restrictions_override",
  "label": "Private restrictions (HOA, condominium and deed restrictions) overridden by the bill",
  "carve_out_if": "(may|shall) not supersede[^.]{0,80}(deed restriction|covenant|master deed|planned community)",

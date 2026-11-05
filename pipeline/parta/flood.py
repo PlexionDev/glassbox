@@ -1,4 +1,4 @@
-"""Part A step 4 flood overlay: FEMA NFHL Special Flood Hazard Area polygons for Pennsylvania (E-185; D-317).
+"""Part A step 4 flood overlay: FEMA NFHL Special Flood Hazard Area polygons for Pennsylvania (E-185; D-319).
 
 What:   For each PA county, the SFHA polygons (layer 28, SFHA_TF = 'T') that intersect the county's block envelope,
         paged through the NFHL map service with generalized geometry (maxAllowableOffset about 10 m), through

@@ -1,4 +1,4 @@
-"""Part A refusing reader (D-317): test-county measured values are refused until the scoring commit."""
+"""Part A refusing reader (D-319): test-county measured values are refused until the scoring commit."""
 
 from __future__ import annotations
 

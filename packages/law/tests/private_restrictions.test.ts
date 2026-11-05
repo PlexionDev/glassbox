@@ -1,5 +1,5 @@
 /**
- * private_restrictions_override (Part A, E-185; docs/ACCURACY-PARTA-REGISTRATION.md §4; D-317): golden findings for the
+ * private_restrictions_override (Part A, E-185; docs/ACCURACY-PARTA-REGISTRATION.md §4; D-319): golden findings for the
  * five PA bills in every version; only language voiding private covenants closes the category; the Montana pattern
  * (a ban on towns requiring a covenant) and a negated override do not; the loophole library is unchanged.
  */

@@ -1,4 +1,4 @@
-"""Part A terms reads for the sources marked "to check" (docs/ACCURACY-PARTA-REGISTRATION.md §2 and §7; D-297, D-317).
+"""Part A terms reads for the sources marked "to check" (docs/ACCURACY-PARTA-REGISTRATION.md §2 and §7; D-297, D-319).
 
 What:   For each source the registration marks "to check" (USGS landslide inventory, OSMRE e-AMLIS, NPS National
         Register, PAD-US, EPA CWNS, EPA community water system service areas) and the sources that stay out unless
@@ -88,7 +88,7 @@ def main(argv: list[str]) -> None:
         OUT.write_text(json.dumps(old, indent=1) + "\n")
         return
     only = set(argv[argv.index("--only") + 1].split(",")) if "--only" in argv else None
-    old = json.loads(OUT.read_text()) if OUT.exists() else {"what": "E-185 Part A terms reads (D-317)", "reads": {}}
+    old = json.loads(OUT.read_text()) if OUT.exists() else {"what": "E-185 Part A terms reads (D-319)", "reads": {}}
     for sid, urls in PAGES.items():
         if only and sid not in only:
             continue

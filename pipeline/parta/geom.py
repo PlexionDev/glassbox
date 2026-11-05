@@ -1,4 +1,4 @@
-"""Part A overlay helpers (E-185; D-317): pure-Python point-in-polygon with a grid index, and the Lambert conformal
+"""Part A overlay helpers (E-185; D-319): pure-Python point-in-polygon with a grid index, and the Lambert conformal
 conic forward projection for the PA state plane polygons. No GEOS (CLAUDE.md §1d: GEOS tools only in the pipeline;
 none is needed here).
 """

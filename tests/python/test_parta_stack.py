@@ -1,4 +1,4 @@
-"""Part A eligible-lot stack, next version (E-185; D-317): counting rule, labels, proxies and committed outputs.
+"""Part A eligible-lot stack, next version (E-185; D-319): counting rule, labels, proxies and committed outputs.
 Offline: synthetic inputs for the method; the committed JSON outputs are checked for structure and rules only."""
 
 from __future__ import annotations

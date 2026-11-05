@@ -1887,7 +1887,7 @@ sources:
     limitations: >-
       HMDA starts carrying total units and loan-to-value in 2018; loans from non-reporting lenders are absent.
 
-  # Part A eligible-lot stack, next version (E-185; docs/ACCURACY-PARTA-REGISTRATION.md §7, approved D-297; D-317).
+  # Part A eligible-lot stack, next version (E-185; docs/ACCURACY-PARTA-REGISTRATION.md §7, approved D-297; D-319).
   # Fetched only by pipeline/parta/fetch.py (and the count and overlay queries in pipeline/parta/); `make data` skips
   # them. Sources marked "to check" whose terms did not clearly clear stay out (validation/parta/terms_review.json).
   - id: parta_acs_tables

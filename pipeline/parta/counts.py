@@ -1,4 +1,4 @@
-"""Part A parcel count queries for development counties (E-185; registration §1 clarification 2; D-317).
+"""Part A parcel count queries for development counties (E-185; registration §1 clarification 2; D-319).
 
 What:   Server-side returnCountOnly queries on the Part C parcel layers of the development counties only (Bedford
         42009, Forest 42053, Montgomery 42091; amendment 2): the D-042 residential clause alone and with the lot-size

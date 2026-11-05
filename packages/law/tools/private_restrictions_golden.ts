@@ -1,6 +1,6 @@
 /**
  * Writes fixtures/private_restrictions/pa_private_restrictions_golden.json from the committed clause fixture
- * (Part A, E-185, D-317), and the same findings as a document for the eligible-lot stack outside the package
+ * (Part A, E-185, D-319), and the same findings as a document for the eligible-lot stack outside the package
  * (validation/parta/private_restrictions_override.json; the model side reads documents, never the package).
  * Usage: node packages/law/tools/private_restrictions_golden.ts
  */

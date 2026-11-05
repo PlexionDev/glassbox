@@ -1,4 +1,4 @@
-"""Part A refusing reader (E-185; registration §5 and §6 risk 5; amendment 2, D-316; D-317).
+"""Part A refusing reader (E-185; registration §5 and §6 risk 5; amendment 2, D-316; D-319).
 
 What:   The development/test split as amended (validation/accuracy/e185_amendment_2.json) and the one gate every Part A
         measured value passes through. A measured value is any parcel count or statistic, or any overlay count, for a

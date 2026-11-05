@@ -1,4 +1,4 @@
-"""Part A 2020 Census blocks for Pennsylvania (E-185; D-317): the proxy overlay unit.
+"""Part A 2020 Census blocks for Pennsylvania (E-185; D-319): the proxy overlay unit.
 
 What:   From the 2020 PL 94-171 file already acquired (sources.yaml census_pl_occupancy, pa2020.pl.zip): every PA block's
         GEOID, county, county subdivision, block group, land area, population, housing units and internal point.

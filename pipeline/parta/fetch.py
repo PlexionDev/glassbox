@@ -1,4 +1,4 @@
-"""Part A downloads (registration §7, approved D-297; D-317): the sources marked `parta_only` in pipeline/sources.yaml.
+"""Part A downloads (registration §7, approved D-297; D-319): the sources marked `parta_only` in pipeline/sources.yaml.
 
 What:   Every file goes through pipeline.http.download: the terms and robots guard (pipeline/source_access.py: terms
         basis, robots, AI-agent rule, Crawl-delay), bandwidth protection and the release archive with SHA-256; the
