@@ -45,10 +45,10 @@ Generated 2026-10-25T19:48:28 by `make scorecard`. State runs: 42 4462fad1eea4, 
 | Internal consistency | Golden runs reproduce exactly (same seed = same result) | 100% pass | 10/10 | meets | validation/golden/status_<mode>.json |
 | Internal consistency | Invariants and Σ counties = state (draw level) | 100% pass | see `make test` | reported | tests/model (economic invariants, aggregation tests) |
 | Internal consistency | Σ districts = state | 100% pass | — | not yet measured | Phase 4 (district crosswalks) |
-| Speed | Full state build, command line (production draws, sensitivity panel computed) | PA build < 2 min (Paul, D-064 amendment) | 34.3 | meets | outputs/profile/profile_<fips>.json (`make profile`) |
+| Speed | Full state build, command line (production draws, sensitivity panel computed) | PA build < 2 min (Paul, D-064 amendment) | 50.7 | meets | outputs/profile/profile_<fips>.json (`make profile`) |
 | Speed | Live state run (1,000 draws, cached sensitivity panel and report blocks, D-317) | ≤ 5 s | 3.8 | meets | outputs/live/profile_<fips>.json (`node cli/run.ts --live`) |
-| Speed | Live state run, first run after a code or input change (report-block cache cold) | ≤ 5 s | 10.8 | misses | validation/compute/live_speed_d317.json (GLASSBOX_LIVE_CACHE=off node cli/run.ts --live) |
-| Speed | Slider recompute: one scenario after moving one assumption (live draws, caches warm) | ≤ 300 ms (stretch ≤ 100 ms) | 79 | meets | outputs/live/profile_<fips>.json |
+| Speed | Live state run, first run after a code or input change (report-block cache cold) | ≤ 5 s | 13 | misses | validation/compute/live_speed_d317.json (GLASSBOX_LIVE_CACHE=off node cli/run.ts --live) |
+| Speed | Slider recompute: one scenario after moving one assumption (live draws, caches warm) | ≤ 300 ms (stretch ≤ 100 ms) | 72 | meets | outputs/live/profile_<fips>.json |
 | Internal consistency | Stress tests: outputs move the right way and stay plausible (PA, NH) | 100% pass | 14/14 | meets | validation/stress_tests.md |
 | All-states health | Every scenario × every state runs with no impossible values (live draws) | 51/51 | 51/51 | meets | validation/all_states_health.json (`make all-states`) |
 

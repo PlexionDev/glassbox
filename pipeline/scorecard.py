@@ -321,8 +321,13 @@ def build() -> dict:
             {st: {"total_s": round(p["total_ms"] / 1000, 1), "live_cache": (p.get("live_cache") or {}).get("blocks"), "load_avg_1m": p.get("load_avg_1m")} for st, p in live.items()})
         # D-317: the first live run after a code or input change computes the report blocks (cache cold); measured
         # medians are recorded in validation/compute/live_speed_d317.json.
-        cold = (_load(V / "compute" / "live_speed_d317.json") or {}).get("states", {})
-        cold_s = {st: round(c["total_ms"]["after_cold_cache_off"] / 1000, 1) for st, c in cold.items() if c.get("total_ms", {}).get("after_cold_cache_off")}
+        rec = _load(V / "compute" / "live_speed_d317.json") or {}
+        if rec.get("d318_followup"):  # D-318 follow-up: re-timed after the yearly outputs (medians of 3, load under 4)
+            cold = {st: {"load_avg_1m_cold": c["load_avg_1m_before_each_run"]["cold"]} for st, c in rec["d318_followup"]["states"].items()}
+            cold_s = {st: round(c["cold_cache_off_ms"]["median"] / 1000, 1) for st, c in rec["d318_followup"]["states"].items()}
+        else:
+            cold = rec.get("states", {})
+            cold_s = {st: round(c["total_ms"]["after_cold_cache_off"] / 1000, 1) for st, c in cold.items() if c.get("total_ms", {}).get("after_cold_cache_off")}
         if cold_s:
             add("Speed", "Live state run, first run after a code or input change (report-block cache cold)", "≤ 5 s", max(cold_s.values()),
                 "meets" if max(cold_s.values()) <= 5 else "misses", "validation/compute/live_speed_d317.json (GLASSBOX_LIVE_CACHE=off node cli/run.ts --live)",
