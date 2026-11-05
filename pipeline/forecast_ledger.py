@@ -7,7 +7,9 @@ What:   validation/forecast_ledger.jsonl holds one JSON row per published foreca
         `append` adds a row for each published run whose file hash is not yet in the ledger; it never edits or removes
         a row. `--check` fails if a published run is missing from the ledger, if a row repeats or does not parse, or if
         any committed version of the ledger (every commit that touched it, HEAD included) is not an unchanged prefix of
-        the working file (rows were edited or removed).
+        the working file (rows were edited or removed). Where two lines of history each appended rows and were merged,
+        a version may instead appear unchanged and in order with only rows from other committed versions among its
+        own (D-320).
 Why:    A forecast can be checked against its outcome later only if what was published, and when, is fixed in a record
         that cannot be quietly rewritten. Git history already holds every run file; the ledger lists them in one place
         with their hashes, and history rewrites are refused (D-262).
@@ -129,8 +131,24 @@ def check(root: Path = ROOT) -> list[str]:
     for p in published(root):
         if (p["run_id"], p["sha256"]) not in set(keys):
             problems.append(f"{p['file']} (run {p['run_id']}) is published but not in {REL}: run python -m pipeline.forecast_ledger append")
-    for h, old in committed_versions(root):
-        if not text.startswith(old):
+    versions = committed_versions(root)
+    lines = [ln for ln in text.splitlines() if ln.strip()]
+    known = {ln for _h, old in versions for ln in old.splitlines() if ln.strip()}
+    for h, old in versions:
+        if text.startswith(old):
+            continue
+        # A merge of two lines that each appended rows (D-320): the version still stands if every row it committed is
+        # in the file unchanged and in the same order, and every row placed among them came from another committed
+        # version (the other line), so nothing was edited, removed or slipped in.
+        mine = [ln for ln in old.splitlines() if ln.strip()]
+        k, ok = 0, True
+        for ln in lines:
+            if k < len(mine) and ln == mine[k]:
+                k += 1
+            elif k < len(mine) and ln not in known:
+                ok = False
+                break
+        if k < len(mine) or not ok:
             problems.append(f"{REL} is append-only: rows committed at {h[:12]} were edited or removed")
     return problems
 

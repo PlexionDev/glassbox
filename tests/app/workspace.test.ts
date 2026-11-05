@@ -6,6 +6,8 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { parseAnswers } from "../../app/lib/answers.ts";
 import { forecastFor, historyFor, parseView, triple, viewQuery, yearTotal, type HistoryFile, type WorkspaceFile } from "../../app/lib/workspace.ts";
+import { createHash } from "node:crypto";
+import { yearlyText, type YearlyBlockFile } from "../../app/scripts/build-workspace.ts";
 import { funnelFor, judgmentFor, stages, type NextFunnelFile } from "../../app/lib/funnel.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -83,15 +85,21 @@ test("D-318: every by-year figure is a yearly field of the runs; the bill line h
   const s = forecastFor(w, { kind: "state", id: null }, "hb2186", "typical")!;
   const cur = s.currentByYear!.q as number[][], add = s.addedByYear!.q as number[][], pol = s.withPolicyByYear!.q as number[][];
   assert.ok(pol.some((q, i) => q[1] !== cur[i]![1]! + add[i]![1]!), "the line is not the stacked medians");
-  // each run record is the committed bundle's (the D-318 file cut back to the published file) with its own file hash
+  // each run record is the committed bundle's; its yearly block is committed in the repository, anchored by SHA-256
   for (const [k, r] of Object.entries(w.runs)) {
     assert.equal(r.sha256, a.runs[k]!.run_json_sha256, k);
-    assert.match(r.file_sha256 ?? "", /^[0-9a-f]{64}$/, k);
-    assert.match(r.path, /^yearly-check\/pa-/, k);
+    assert.equal(r.path, `app-runs/pa-${k}/run_42.json`, k);
+    const buf = readFileSync(join(ROOT, r.yearly!.path));
+    assert.equal(createHash("sha256").update(buf).digest("hex"), r.yearly!.sha256, `${k}: yearly block as recorded`);
+    const y = JSON.parse(buf.toString("utf8")) as YearlyBlockFile;
+    assert.equal(y.run_id, a.runs[k]!.run_id);
+    assert.equal(y.published_run_sha256, a.runs[k]!.run_json_sha256);
+    assert.equal(createHash("sha256").update(yearlyText(y.yearly_outputs)).digest("hex"), y.yearly_text_sha256, `${k}: block prints back to its recorded text`);
+    assert.equal((y.yearly_outputs as { checks: { pass: boolean } }).checks.pass, true);
   }
 });
 
-test("workspace extract equals what the builder writes from the D-318 run files (when GLASSBOX_FREEZE3_OUTPUTS is set)", { skip: process.env.GLASSBOX_FREEZE3_OUTPUTS ? false : "run files not pointed to (GLASSBOX_FREEZE3_OUTPUTS)" }, async () => {
+test("workspace extract equals what the builder writes from the published run files and the committed yearly blocks (when GLASSBOX_FREEZE3_OUTPUTS is set)", { skip: process.env.GLASSBOX_FREEZE3_OUTPUTS ? false : "run files not pointed to (GLASSBOX_FREEZE3_OUTPUTS)" }, async () => {
   const { buildWorkspace } = await import("../../app/scripts/build-workspace.ts");
   assert.deepEqual(buildWorkspace(process.env.GLASSBOX_FREEZE3_OUTPUTS!), w);
 });

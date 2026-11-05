@@ -3,9 +3,9 @@
  *
  * What: the current-law path and each library bill's added homes and line for Pennsylvania, its 67 counties and its 203
  *       House and 50 Senate districts, copied from the published runs the committed PA answer bundle was built from
- *       (model freeze 3 with the approved Phase B accounting, D-292), read from their D-318 reruns
- *       (outputs/yearly-check/pa-<run>/run_42.json, cli/yearly-check.ts): the same run IDs with one field added,
- *       yearly_outputs. Every figure is a "cite": { run, ptr, q } with q the P10, P50 and P90 found at JSON Pointer ptr
+ *       (model freeze 3 with the approved Phase B accounting, D-292; outputs/app-runs/pa-<run>/run_42.json), with
+ *       each run's D-318 yearly_outputs block read from its committed copy (validation/yearly/pa_<run>_yearly_outputs.json,
+ *       written by --extract-yearly from the D-318 reruns of cli/yearly-check.ts). Every figure is a "cite": { run, ptr, q } with q the P10, P50 and P90 found at JSON Pointer ptr
  *       of that run (a list of triples for a by-year series). What the runs carry:
  *         - state: current law, each bill's added homes and the line with the bill, by year (yearly_outputs, each
  *           economy) and over five years (each economy). The line's yearly range comes from the draws (per-draw
@@ -14,13 +14,15 @@
  *           each county's eligible single-family lots (the run's eligible_lots, the funnel's official first stage);
  *           added homes over five years under expansion where the run marks the bill's increment as the same as typical.
  *       Anything else is absent (null) and the workspace shows "not available".
- * Guards: each run file with its trailing yearly_outputs field cut off must have the SHA-256 the committed answer bundle
- *       recorded (run_json_sha256), the run ID and model code hash it recorded, and a passing D-318 check block; every
+ * Guards: each run file must have the SHA-256, run ID and model code hash the committed answer bundle recorded; its
+ *       yearly block must name that run, match its recorded text hash, and with the run file rebuild the D-318 rerun
+ *       byte for byte (recorded SHA-256), with a passing D-318 check block; every
  *       yearly five-year sum equals the published five-year figure it sits beside; the state bundle is read with the
  *       app's reader (parseAnswers); the no-inspection check runs on the result. The Rules Gate's number check (R14,
  *       tools/brief_check.py workspace_problems) re-checks every cite against its run when the run files are pointed to
  *       (GLASSBOX_FREEZE3_OUTPUTS) and the run records against the committed bundle always. No model is run.
- * Run:  node app/scripts/build-workspace.ts --outputs <outputs folder holding yearly-check/>   (default: outputs)
+ * Run:  node app/scripts/build-workspace.ts --outputs <outputs folder holding app-runs/>   (default: outputs)
+ *       node app/scripts/build-workspace.ts --extract-yearly <folder of D-318 reruns, pa-<run>/run_42.json>
  */
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -37,20 +39,47 @@ export const WORKSPACE_BILLS = ["hb2186", "sb1346", "hb2185"] as const;
 type Json = Record<string, unknown>;
 type Q = [number, number, number];
 export interface Cite { run: string; ptr: string; q: Q | Q[] }
-export interface RunRecord { path: string; run_id: string; sha256: string; file_sha256: string; command: string }
-/** Where cli/yearly-check.ts writes the D-318 reruns of the bundle runs (same run IDs, the yearly_outputs field added). */
-export const YEARLY_DIR = "yearly-check";
+export interface RunRecord { path: string; run_id: string; sha256: string; yearly: { path: string; sha256: string }; command: string }
 const YEARLY_TAIL = ',\n  "yearly_outputs": ';
+/** The committed yearly blocks (D-318, extracted under D-320): one file per bundle run, anchored by SHA-256. */
+export const yearlyBlockPath = (key: string) => `validation/yearly/pa_${key}_yearly_outputs.json`;
+/** The block as cli/run.ts prints it inside the run file (JSON.stringify(run, null, 2): nested one level). */
+export const yearlyText = (block: unknown) => JSON.stringify(block, null, 2).split("\n").join("\n  ");
+export interface YearlyBlockFile {
+  about: string; decision: string; run_id: string; command: string;
+  /** SHA-256 of the published run file (the answer bundle's run_json_sha256). */
+  published_run_sha256: string;
+  /** SHA-256 of the D-318 rerun file: the published file with ",\n  \"yearly_outputs\": " + block text + "\n}\n" in place of its last "\n}\n". */
+  d318_run_sha256: string;
+  /** SHA-256 of the block text as printed in that file (yearlyText). */
+  yearly_text_sha256: string;
+  yearly_outputs: Json;
+}
+const sha = (b: Buffer | string) => createHash("sha256").update(b).digest("hex");
+
 /**
- * A D-318 run file is the published run file with one last top-level field, yearly_outputs, added (cli/run.ts writes
- * JSON.stringify(out, null, 2) + "\n"; validation/yearly/field_diff_d318.json: every other field byte-identical). Cutting
- * that field off gives the published file byte for byte, so its SHA-256 is checked against the committed bundle's record.
+ * Extracts a D-318 rerun's yearly_outputs block into its committed file. The rerun must be the published run byte for
+ * byte once the block is cut off (validation/yearly/field_diff_d318.json), with the bundle's run ID; nothing is computed.
  */
-export function baseOf(buf: Buffer): { base: Buffer; fileSha: string } {
+export function extractYearly(key: string, d318File: string): YearlyBlockFile {
+  const a = parseAnswers(JSON.parse(readFileSync(join(ROOT, "app/public/bundles/pa/answers.json"), "utf8")));
+  const ref = a.runs[key]!;
+  const buf = readFileSync(d318File);
   const t = buf.toString("utf8");
   const i = t.lastIndexOf(YEARLY_TAIL);
-  if (i < 0 || !t.endsWith("\n}\n")) throw new Error("run file has no trailing yearly_outputs field");
-  return { base: Buffer.from(t.slice(0, i) + "\n}\n", "utf8"), fileSha: createHash("sha256").update(buf).digest("hex") };
+  if (i < 0 || !t.endsWith("\n}\n")) throw new Error(`${d318File}: no trailing yearly_outputs field`);
+  if (sha(t.slice(0, i) + "\n}\n") !== ref.run_json_sha256) throw new Error(`${d318File}: without yearly_outputs it is not the published run file`);
+  const text = t.slice(i + YEARLY_TAIL.length, t.length - 3);
+  const block = JSON.parse(text) as Json;
+  if (yearlyText(block) !== text) throw new Error(`${d318File}: the block does not print back to its own text`);
+  const run = JSON.parse(t) as Json;
+  if (run.run_id !== ref.run_id) throw new Error(`${d318File}: run ${String(run.run_id)} is not the bundle's ${ref.run_id}`);
+  return {
+    about: "yearly_outputs block (D-318) of the published run named here, copied from its D-318 rerun (cli/yearly-check.ts) by app/scripts/build-workspace.ts --extract-yearly (D-320). The rerun is the published run file with this block appended as its last field; the hashes let any copy of the published run be checked against it.",
+    decision: "D-318", run_id: ref.run_id, command: ref.command,
+    published_run_sha256: ref.run_json_sha256, d318_run_sha256: sha(buf), yearly_text_sha256: sha(text),
+    yearly_outputs: block,
+  };
 }
 
 export function pointer(doc: unknown, p: string): unknown {
@@ -66,17 +95,22 @@ export function buildWorkspace(outputsDir: string) {
   const docs: Record<string, Json> = {};
   const open = (key: string) => {
     const ref = a.runs[key]!;
-    const rel = `${YEARLY_DIR}/pa-${key}/run_42.json`;
+    const rel = `app-runs/pa-${key}/run_42.json`;
     const buf = readFileSync(join(outputs, rel));
-    const { base, fileSha } = baseOf(buf);
-    const sha = createHash("sha256").update(base).digest("hex");
-    if (sha !== ref.run_json_sha256) throw new Error(`${rel}: without yearly_outputs, SHA-256 ${sha} is not the committed bundle's ${ref.run_json_sha256}`);
+    if (sha(buf) !== ref.run_json_sha256) throw new Error(`${rel}: SHA-256 ${sha(buf)} is not the committed bundle's ${ref.run_json_sha256}`);
     const doc = JSON.parse(buf.toString("utf8")) as Json;
     if ((doc.reproduce as Json).model_code_sha256 !== ref.model_code_sha256 || doc.run_id !== ref.run_id) throw new Error(`${rel}: not the published run ${ref.run_id}`);
-    const y = doc.yearly_outputs as Json | undefined;
-    if (!y || y.decision !== "D-318" || (y.checks as Json | undefined)?.pass !== true) throw new Error(`${rel}: no passing D-318 yearly_outputs block`);
-    if (JSON.stringify(y.years) !== JSON.stringify(doc.forecast_years)) throw new Error(`${rel}: yearly_outputs years differ from forecast_years`);
-    runs[key] = { path: rel, run_id: ref.run_id, sha256: sha, file_sha256: fileSha, command: ref.command };
+    const yrel = yearlyBlockPath(key);
+    const ybuf = readFileSync(join(ROOT, yrel));
+    const yf = JSON.parse(ybuf.toString("utf8")) as YearlyBlockFile;
+    if (yf.run_id !== ref.run_id || yf.published_run_sha256 !== ref.run_json_sha256) throw new Error(`${yrel}: not the yearly block of run ${ref.run_id}`);
+    if (sha(yearlyText(yf.yearly_outputs)) !== yf.yearly_text_sha256) throw new Error(`${yrel}: block differs from its recorded text hash`);
+    if (sha(buf.toString("utf8").slice(0, -3) + YEARLY_TAIL + yearlyText(yf.yearly_outputs) + "\n}\n") !== yf.d318_run_sha256) throw new Error(`${yrel}: the published run plus this block is not the D-318 rerun`);
+    const y = yf.yearly_outputs;
+    if (y.decision !== "D-318" || (y.checks as Json | undefined)?.pass !== true) throw new Error(`${yrel}: no passing D-318 check block`);
+    if (JSON.stringify(y.years) !== JSON.stringify(doc.forecast_years)) throw new Error(`${yrel}: years differ from forecast_years`);
+    doc.yearly_outputs = y;
+    runs[key] = { path: rel, run_id: ref.run_id, sha256: ref.run_json_sha256, yearly: { path: yrel, sha256: sha(ybuf) }, command: ref.command };
     docs[key] = doc;
     return doc;
   };
@@ -210,7 +244,14 @@ export function buildWorkspace(outputsDir: string) {
   };
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1] && process.argv.includes("--extract-yearly")) {
+  const dir = process.argv[process.argv.indexOf("--extract-yearly") + 1]!;
+  for (const key of ["current", ...new Set(WORKSPACE_BILLS)]) {
+    const y = extractYearly(key, join(dir, `pa-${key}`, "run_42.json"));
+    writeFileSync(join(ROOT, yearlyBlockPath(key)), JSON.stringify(y) + "\n");
+    console.log(`wrote ${yearlyBlockPath(key)}: run ${y.run_id}`);
+  }
+} else if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const i = process.argv.indexOf("--outputs");
   const doc = buildWorkspace(i > 0 ? process.argv[i + 1]! : "outputs");
   writeFileSync(OUT, JSON.stringify(doc) + "\n");

@@ -920,9 +920,9 @@ HISTORY = "app/public/bundles/pa/history.json"
 def workspace_problems(root: Path) -> tuple[list[str], int]:
     """The workspace's forecast extract (app/scripts/build-workspace.ts): every cite { run, ptr, q } holds ordered
     P10 <= P50 <= P90 integer triples of a recorded run; each run record (run ID, SHA-256) equals the committed PA answer
-    bundle's; with GLASSBOX_FREEZE3_OUTPUTS set, each run file must be there with that SHA-256 (a D-318 rerun: its own
-    file_sha256, and the published SHA-256 once its trailing yearly_outputs field is cut off) and every cite must equal
-    the value at its pointer. The permit history (pipeline/workspace_history.py): county and state figures equal the
+    bundle's; every by-year cite into yearly_outputs equals the committed yearly block of its run
+    (validation/yearly/pa_<run>_yearly_outputs.json, recorded SHA-256, D-320), always; with GLASSBOX_FREEZE3_OUTPUTS
+    set, each run file must be there with that SHA-256 and every other cite must equal the value at its pointer. The permit history (pipeline/workspace_history.py): county and state figures equal the
     Census BPS county files wherever those files are present with the recorded SHA-256 (the district allocation is
     rebuilt and compared by tests/python/test_workspace_history.py). Returns (problems, numbers checked)."""
     import hashlib
@@ -941,24 +941,30 @@ def workspace_problems(root: Path) -> tuple[list[str], int]:
         pinned = os.environ.get("GLASSBOX_FREEZE3_OUTPUTS")
         loaded: dict[str, object] = {}
 
-        def base_of(raw: bytes) -> bytes | None:
-            """A D-318 rerun (app/scripts/build-workspace.ts baseOf): the published file with one trailing field,
-            yearly_outputs, added; cutting it off gives the published file byte for byte."""
-            t = raw.decode("utf-8")
-            i = t.rfind(',\n  "yearly_outputs": ')
-            return (t[:i] + "\n}\n").encode("utf-8") if i >= 0 and t.endswith("\n}\n") else None
+        yearly: dict[str, object] = {}
+        for key, rec in runs.items():  # committed yearly blocks (D-318, D-320): always checked
+            y = rec.get("yearly")
+            if not y:
+                continue
+            f = root / y["path"]
+            raw = f.read_bytes() if f.is_file() else None
+            if raw is None or hashlib.sha256(raw).hexdigest() != y["sha256"]:
+                probs.append(f"{WORKSPACE}: run {key} yearly block {y['path']} missing or changed")
+                continue
+            yd = json.loads(raw)
+            if yd.get("run_id") != rec.get("run_id") or yd.get("published_run_sha256") != rec.get("sha256"):
+                probs.append(f"{WORKSPACE}: run {key} yearly block {y['path']} names another run")
+                continue
+            yearly[key] = {"yearly_outputs": yd["yearly_outputs"]}
 
-        def run_doc(key: str):
+        def run_doc(key: str, ptr: str = ""):
+            if ptr.startswith("/yearly_outputs/") and runs[key].get("yearly"):
+                return yearly.get(key)
             if pinned and key not in loaded:
-                rec = runs[key]
-                f = Path(pinned) / rec["path"]
+                f = Path(pinned) / runs[key]["path"]
                 raw = f.read_bytes() if f.is_file() else None
-                good = raw is not None and (
-                    hashlib.sha256(raw).hexdigest() == rec["sha256"] if not rec.get("file_sha256") else
-                    hashlib.sha256(raw).hexdigest() == rec["file_sha256"]
-                    and hashlib.sha256(base_of(raw) or b"").hexdigest() == rec["sha256"])
-                if not good:
-                    probs.append(f"{WORKSPACE}: run {key} ({rec['path']}) missing or changed in {pinned}")
+                if raw is None or hashlib.sha256(raw).hexdigest() != runs[key]["sha256"]:
+                    probs.append(f"{WORKSPACE}: run {key} ({runs[key]['path']}) missing or changed in {pinned}")
                     loaded[key] = None
                 else:
                     loaded[key] = json.loads(raw)
@@ -976,7 +982,7 @@ def workspace_problems(root: Path) -> tuple[list[str], int]:
                     probs.append(f"{WORKSPACE}: {where}: not ordered P10/P50/P90 triples of a recorded run")
                     return
                 n += 3 * len(series)
-                d = run_doc(x["run"])
+                d = run_doc(x["run"], x["ptr"])
                 if d is not None:
                     try:
                         v = pointer_get(d, x["ptr"])

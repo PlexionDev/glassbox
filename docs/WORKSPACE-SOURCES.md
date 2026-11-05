@@ -20,10 +20,10 @@ Local workspace at `/workspace/` (docs/GLASSBOX-DASHBOARD-SPEC.md Sections 2 and
 
 ## Current path and policy line (`app/public/bundles/pa/workspace.json`, built by `app/scripts/build-workspace.ts`; Phase G, D-320)
 
-- **Source:** the published runs the committed PA answer bundle was built from (model freeze 3 with the approved Phase B shared-lot accounting, D-292; model `b67b851601879d76`): current law `ccaee06ec856`, HB 2186 `dca794b68431`, SB 1346 `306d07aa3e0a`, HB 2185 `de3bd27bcb7d`, read from their D-318 reruns (`outputs/yearly-check/pa-<run>/run_42.json`), which add one field, `yearly_outputs`, and are otherwise byte for byte the published files.
-- **Guards:** each file with `yearly_outputs` cut off must have the SHA-256 the bundle recorded; run ID and model hash as recorded; a passing D-318 check block; every yearly five-year sum equal to the five-year figure beside it; statewide figures equal to the bundle's under each economy.
+- **Source:** the published runs the committed PA answer bundle was built from (model freeze 3 with the approved Phase B shared-lot accounting, D-292; model `b67b851601879d76`): current law `ccaee06ec856`, HB 2186 `dca794b68431`, SB 1346 `306d07aa3e0a`, HB 2185 `de3bd27bcb7d` (`outputs/app-runs/pa-<run>/run_42.json`), and each run's D-318 `yearly_outputs` block, committed as `validation/yearly/pa_<run>_yearly_outputs.json`.
+- **Guards:** each run file has the SHA-256, run ID and model hash the bundle recorded; each yearly block names that run, matches its recorded text SHA-256, and with the run file rebuilds the D-318 rerun byte for byte (recorded SHA-256); a passing D-318 check block; every yearly five-year sum equals the five-year figure beside it; statewide figures equal the bundle's under each economy.
 - **Format:** every figure is a cite (run, JSON Pointer, P10/P50/P90). Every by-year series points into `yearly_outputs`.
-- **Number check:** R14 checks every run record against the bundle, and every cite against its run when `GLASSBOX_FREEZE3_OUTPUTS` points to the folder holding `yearly-check/`. Checked 2026-11-05: 0 problems.
+- **Number check:** R14 checks every run record against the bundle and every by-year cite against the committed yearly block, always; every other cite against its run when `GLASSBOX_FREEZE3_OUTPUTS` points to the folder holding `app-runs/`. Checked 2026-11-05: 0 problems.
 - **D-287:** the sensitivity note sits beside HB 2185's results, exactly as committed.
 
 | Geography | By year | Five years |

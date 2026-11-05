@@ -56,7 +56,7 @@ export interface PolicyCites {
 export interface WorkspaceFile {
   forecast_years: number[];
   model_code_sha256: string;
-  runs: Record<string, { path: string; run_id: string; sha256: string; file_sha256?: string; command: string }>;
+  runs: Record<string, { path: string; run_id: string; sha256: string; yearly?: { path: string; sha256: string }; command: string }>;
   state: {
     current: { by_year: Five; five_year: Five };
     policy: Record<string, { added_by_year: Five; with_policy_by_year: Five; added_five_year: Five; with_policy_five_year: Five }>;

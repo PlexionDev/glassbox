@@ -64,6 +64,7 @@ export function Funnel({ f, w, geo, policy, policyLabel, eligibleLots, eligibleS
                   <summary>
                     Removed by this step: {s.step.removed ? trio(s.step.removed) : <span className="ws-na">not available</span>}
                     {" · "}Stand-alone: {s.step.standalone ? trio(s.step.standalone) : <span className="ws-na">not available</span>}
+                    {s.step.counted !== undefined && <>{" · "}Counted and kept (not removed): {trio(s.step.counted)}</>}
                   </summary>
                   <dl className="ws-dl ws-dl-tight">
                     <dt>Status</dt><dd>{s.step.status}</dd>
