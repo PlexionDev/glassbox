@@ -50,3 +50,39 @@ def test_append_adds_new_hashes_only_and_check_refuses_edits(tmp_path):
     assert any("append-only" in p for p in fl.check(root))
     path.write_text(rows[0] + "\n" + rows[1] + "\n" + "{not json\n")
     assert any("not JSON" in p for p in fl.check(root))
+
+
+def test_merged_lines_that_each_appended_rows_stand_and_nothing_slips_in(tmp_path):
+    """D-320: two lines append rows and are merged with both kept; neither line's committed rows may change."""
+    root = _repo(tmp_path)
+    fl.append(root)
+    _commit(root)
+    base = (root / fl.REL).read_text()
+    run = lambda *c: subprocess.run(["git", *GITC, *c], cwd=root, check=True, capture_output=True)
+    row = lambda rid: json.dumps({"date": "2026-11-05", "file": f"docs/generated/runs/{rid}.json", "model_code_sha256": "m",
+                                  "run_id": rid, "sha256": rid * 4}, sort_keys=True) + "\n"
+    run("checkout", "-q", "-b", "a")
+    (root / fl.REL).write_text(base + row("aa"))
+    _commit(root)
+    run("checkout", "-q", "-b", "b", "HEAD~1")
+    (root / fl.REL).write_text(base + row("bb"))
+    _commit(root)
+    subprocess.run(["git", *GITC, "merge", "-q", "a", "-m", "m"], cwd=root, capture_output=True)
+    (root / fl.REL).write_text(base + row("bb") + row("aa"))
+    for p in ("aa", "bb"):
+        (root / f"docs/generated/runs/{p}.json").write_text(json.dumps({"run_id": p}))
+    # the published files carry other hashes than the made-up rows: only the append-only rule is looked at here
+    ok = lambda: not [p for p in fl.check(root) if "append-only" in p]
+    assert subprocess.run(["git", "rev-parse", "-q", "--verify", "MERGE_HEAD"], cwd=root, capture_output=True).returncode == 0
+    assert ok(), "during the merge (not committed): this line's version is a prefix, the incoming rows are known"
+    run("add", "-A")
+    run("commit", "-q", "-m", "merge both kept")
+    assert ok()
+    # fixing forward: the other line's rows first; the merge commit's own order is not a record (D-320)
+    (root / fl.REL).write_text(base + row("aa") + row("bb"))
+    assert ok()
+    (root / fl.REL).write_text(base + row("bb") + row("aa"))
+    (root / fl.REL).write_text(base + row("bb") + row("zz") + row("aa"))  # a row slipped in between
+    assert any("append-only" in p for p in fl.check(root))
+    (root / fl.REL).write_text(base + row("aa"))  # line b's row removed
+    assert any("append-only" in p for p in fl.check(root))

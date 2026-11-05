@@ -1,0 +1,21 @@
+{
+  "about": "Hero prototype terrain palette (theme layer): the natural colour each NLCD 2021 land-cover class is drawn in. pipeline/hero_terrain.py bakes it into app/public/hero/terrain/*-landcover.png; change it here and rerun that step to restyle. Classes the outputs never show (12 ice) are kept for completeness.",
+  "classes": {
+    "11": "#a3c6dc",
+    "12": "#eef3f6",
+    "21": "#cdd2c0",
+    "22": "#c6c5b8",
+    "23": "#bcb9ae",
+    "24": "#b0aca2",
+    "31": "#d8d0bd",
+    "41": "#a2bf8c",
+    "42": "#86a77d",
+    "43": "#acc391",
+    "52": "#cdc9a0",
+    "71": "#d2d7a9",
+    "81": "#c9d39a",
+    "82": "#d9cf9c",
+    "90": "#adc8b4",
+    "95": "#b9d2c6"
+  }
+}

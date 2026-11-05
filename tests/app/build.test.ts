@@ -12,7 +12,7 @@ const have = existsSync(join(APP, "node_modules", "vite"));
 test("static build writes the home, compare, chamber and map pages and the market context data", { skip: have ? false : "app dependencies not installed: run `npm --prefix app ci`", timeout: 300_000 }, () => {
   const r = spawnSync("npm", ["run", "build"], { cwd: APP, encoding: "utf8" });
   assert.equal(r.status, 0, r.stdout + r.stderr);
-  for (const f of ["index.html", "compare/index.html", "chamber/index.html", "map/index.html", "pulse/pulse.json", "bundles/index.json", "bundles/pa/answers.json", "bundles/pa/districts/manifest.json", "bundles/nh/answers.json", "fixtures/frozen-run-fixture/manifest.json", "vendor/maplibre-gl-worker.mjs"]) {
+  for (const f of ["index.html", "compare/index.html", "chamber/index.html", "map/index.html", "hero-prototype/index.html", "workspace/index.html", "bundles/pa/history.json", "bundles/pa/workspace.json", "hero/geo.json", "hero/hero-final.png", "pulse/pulse.json", "bundles/index.json", "bundles/pa/answers.json", "bundles/pa/districts/manifest.json", "bundles/nh/answers.json", "fixtures/frozen-run-fixture/manifest.json", "vendor/maplibre-gl-worker.mjs"]) {
     assert.ok(existsSync(join(APP, "dist", f)), `dist/${f} missing`);
   }
 });

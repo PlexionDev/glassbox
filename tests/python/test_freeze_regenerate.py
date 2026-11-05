@@ -209,3 +209,14 @@ def test_the_committed_manifest_pins_the_present_table():
     if not (M.ROOT / "data/processed/frequent_bus_stops.parquet").exists():
         pytest.skip("data/processed not present")
     assert M.problems() == []
+
+
+def test_hero_baselines_and_extract_are_remade_after_the_brief_extracts_and_before_r14():
+    """Paul, 2026-10-25: a regeneration rebuilds all 51 published baselines (docs/generated/runs/<abbr>.json) after the
+    brief extracts (PA and NH must be reproduced), before the R14 check, and the hero extract after the app bundles."""
+    from pipeline import freeze_regenerate as FR
+    names = [c[c.index("-m") + 1] if "-m" in c else (c[1] if c[0] == "node" else c[-1]) for c in FR.STEPS]
+    hb = names.index("pipeline.hero_baselines")
+    assert names.index("pipeline.briefs") < hb < names.index("tools/brief_check.py")
+    assert FR.STEPS[hb][-2:] == ["--run", "--write"]
+    assert names.index("app/scripts/build-bundles.ts") < names.index("app/scripts/build-hero-bundles.ts")

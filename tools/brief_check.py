@@ -700,6 +700,18 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
         problems += p + bias_problems(rel, cited, rel in BIAS_DOCS)
         stats["files"] += 1
         stats["numbers"] += n
+    hp, hn = hero_problems(root)
+    problems += hp
+    stats["numbers"] += hn
+    stats["files"] += 1 if hn else 0
+    wp, wn = workspace_problems(root)
+    problems += wp
+    stats["numbers"] += wn
+    stats["files"] += 2 if wn else 0
+    fp, fnum = next_funnel_problems(root)
+    problems += fp
+    stats["numbers"] += fnum
+    stats["files"] += 1 if fnum else 0
     if not gen.exists():
         return problems, stats
     problems += panel_problems(root)
@@ -725,6 +737,293 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
             if rel.endswith(".html") and rel[:-5] not in printed:
                 problems.append(f"{rel}: PDFs are present but this page has none (re-run make briefs-pdf)")
     return problems, stats
+
+
+# --------------------------------------------------------------------------- hero prototype extract (R14 extension)
+HERO_EXTRACT = "app/public/bundles/hero.json"
+
+
+def hero_problems(root: Path) -> tuple[list[str], int]:
+    """The hero prototype's compact extract (app/scripts/build-hero-bundles.ts; Paul, 2026-10-25): every figure is a
+    P10 <= P50 <= P90 integer triple citing a recorded run (run ID, SHA-256) and a JSON Pointer. Checked against the
+    committed outputs it overlaps (each bill run's ID and SHA-256 against the PA answer bundle's record; the bundle's top
+    counties; HB 2185's committed run extract) and, where the run files are present (GLASSBOX_FREEZE3_OUTPUTS, else
+    <root>/outputs), each run file's SHA-256 against its record and every figure against the value at its pointer.
+    Returns (problems, numbers checked)."""
+    import hashlib
+    import os
+    path = root / HERO_EXTRACT
+    if not path.is_file():
+        return [], 0
+    rel = HERO_EXTRACT
+    doc = json.loads(path.read_text())
+    probs: list[str] = []
+    n = 0
+    runs = doc.get("runs", {})
+    pinned = os.environ.get("GLASSBOX_FREEZE3_OUTPUTS")  # set: every recorded run file must be there and match
+    outputs = Path(pinned or (root / "outputs"))
+    loaded: dict[str, object] = {}
+
+    def run_doc(key: str):
+        if key not in loaded:
+            rec = runs[key]
+            f = (root if rec.get("committed") else outputs) / rec["path"]
+            raw = f.read_bytes() if f.is_file() else None
+            if raw is not None and hashlib.sha256(raw).hexdigest() == rec["sha256"]:
+                loaded[key] = json.loads(raw)
+            else:  # without the pinned folder, a missing or different file is another run: not compared
+                if pinned or rec.get("committed"):
+                    probs.append(f"{rel}: run {key} ({rec['path']}) {'missing from' if raw is None else 'SHA-256 differs in'} {pinned}")
+                loaded[key] = None
+        return loaded[key]
+
+    def check(where: str, key: str, ptr: str, fig: dict) -> None:
+        nonlocal n
+        vals = [fig.get(k) for k in ("p10", "p50", "p90")]
+        if key not in runs:
+            probs.append(f"{rel}: {where} cites unrecorded run {key}")
+            return
+        if not all(isinstance(v, int) for v in vals) or not vals[0] <= vals[1] <= vals[2]:
+            probs.append(f"{rel}: {where} is not an ordered P10/P50/P90 triple")
+            return
+        n += 3
+        d = run_doc(key)
+        if d is not None:
+            try:
+                q = pointer_get(d, ptr)
+            except (KeyError, IndexError):
+                probs.append(f"{rel}: {where}: pointer {ptr} not in run {key}")
+                return
+            if [q.get("p10"), q.get("p50"), q.get("p90")] != vals:
+                probs.append(f"{rel}: {where} differs from run {key} at {ptr}")
+
+    for key, rec in runs.items():
+        if not all(rec.get(k) for k in ("path", "run_id", "sha256")):
+            probs.append(f"{rel}: run {key} lacks path, run_id or sha256")
+    for b in doc.get("baselines", []):
+        check(f"baseline {b['abbr']}", b["run"], b["pointer"], b)
+        pub = f"docs/generated/runs/{b['abbr'].lower()}.json"
+        if (root / pub).is_file():  # a state with a published run shows that run's baseline (Paul, 2026-10-25)
+            rec = runs.get(b["run"], {})
+            if not rec.get("committed") or rec.get("path") != pub:
+                probs.append(f"{rel}: baseline {b['abbr']} does not cite its published run {pub}")
+            bundle = root / f"app/public/bundles/{b['abbr'].lower()}/answers.json"
+            if bundle.is_file():
+                q = json.loads(bundle.read_text())["context"]["baseline_five_year"]
+                if [b["p10"], b["p50"], b["p90"]] != [q["p10"], q["p50"], q["p90"]]:
+                    probs.append(f"{rel}: baseline {b['abbr']} differs from {bundle.relative_to(root)}")
+    pa = json.loads((root / "app/public/bundles/pa/answers.json").read_text())
+    for bill, entry in doc.get("counties", {}).get("PA", {}).items():
+        choice = next((c for c in pa["choices"] if c["id"] == bill), None)
+        k = entry.get("typical")
+        if not choice or not k:
+            continue
+        ref = pa["runs"][choice["run"]]
+        rec = runs.get(k["run"], {})
+        if rec.get("run_id") != ref["run_id"] or rec.get("sha256") != ref["run_json_sha256"]:
+            probs.append(f"{rel}: {bill} run record differs from the PA answer bundle's (run ID or SHA-256)")
+        for i, r in enumerate(k["rows"]):
+            check(f"{bill} county {r['geoid']}", k["run"], f"{k['pointer']}/{i}/five_year_total", r)
+        for t in choice["top_counties"]:
+            r = next((x for x in k["rows"] if x["name"] == t["name"]), None)
+            if not r or [r["p10"], r["p50"], r["p90"]] != [t["five_year"]["p10"], t["five_year"]["p50"], t["five_year"]["p90"]]:
+                probs.append(f"{rel}: {bill} {t['name']} differs from the PA answer bundle's top counties")
+        if bill == "hb2185":
+            ext = json.loads((root / "docs/generated/runs/pa_hb2185.json").read_text())
+            ec = next((s.get("counties") for s in ext["scenarios"] if s.get("scenario") == choice["scenario"]), None) or []
+            if [(c["geoid"], c["five_year_total"]["p10"], c["five_year_total"]["p50"], c["five_year_total"]["p90"]) for c in ec] != \
+                    [(r["geoid"], r["p10"], r["p50"], r["p90"]) for r in k["rows"]]:
+                probs.append(f"{rel}: hb2185 counties differ from docs/generated/runs/pa_hb2185.json")
+    return probs, n
+
+
+# --------------------------------------------------------------------------- next-version funnel extract (R14, D-320)
+NEXT_FUNNEL = "app/public/bundles/pa/next_funnel.json"
+NEXT_FUNNEL_STEP_FIELDS = ("name", "label", "source", "status", "note", "removed", "standalone", "counted",
+                           "standalone_counted", "wording", "passed_through")
+
+
+def next_funnel_problems(root: Path) -> tuple[list[str], int]:
+    """The workspace's next-version funnel (app/scripts/build-next-funnel.ts): the Part A stack copied from its
+    committed output (validation/parta/next_version/funnel_pa.json, D-319). The source must have the recorded SHA-256;
+    every block's levels and step fields, and every judgment value with its sensitivity results, must equal the source
+    at the pointer the block names; a step the source leaves null stays null. Returns (problems, numbers checked)."""
+    import hashlib
+    path = root / NEXT_FUNNEL
+    if not path.is_file():
+        return [], 0
+    doc = json.loads(path.read_text())
+    probs: list[str] = []
+    n = 0
+    sp = root / doc["source"]["path"]
+    if not sp.is_file() or hashlib.sha256(sp.read_bytes()).hexdigest() != doc["source"]["sha256"]:
+        return [f"{NEXT_FUNNEL}: source {doc['source']['path']} missing or changed"], 0
+    src = json.loads(sp.read_text())
+
+    def count(x) -> int:
+        if isinstance(x, bool) or x is None:
+            return 0
+        if isinstance(x, (int, float)):
+            return 1
+        if isinstance(x, dict):
+            return sum(count(v) for v in x.values())
+        if isinstance(x, list):
+            return sum(count(v) for v in x)
+        return 0
+
+    for k in ("what", "status", "counting_rule", "draws", "seed", "l0_seed"):
+        if doc.get(k) != src.get(k):
+            probs.append(f"{NEXT_FUNNEL}: {k} differs from the source")
+    for bill, r in doc["results"].items():
+        name = doc["bills"][bill]["name"]
+        for where, b in [("state", r["state"]), *((f"county {g}", c) for g, c in r["counties"].items())]:
+            try:
+                s = pointer_get(src, b["ptr"])
+            except (KeyError, IndexError):
+                probs.append(f"{NEXT_FUNNEL}: {bill} {where}: pointer {b['ptr']} not in the source")
+                continue
+            if not b["ptr"].startswith(f"/results/{name}/"):
+                probs.append(f"{NEXT_FUNNEL}: {bill} {where}: pointer {b['ptr']} is not this bill's")
+            if b["levels"] != s["levels"]:
+                probs.append(f"{NEXT_FUNNEL}: {bill} {where}: levels differ from the source")
+            n += count(b["levels"])
+            if set(b["steps"]) != set(s["steps"]):
+                probs.append(f"{NEXT_FUNNEL}: {bill} {where}: steps differ from the source")
+                continue
+            for k, st in b["steps"].items():
+                want = {f: s["steps"][k][f] for f in NEXT_FUNNEL_STEP_FIELDS if f in s["steps"][k]}
+                if st != want:
+                    probs.append(f"{NEXT_FUNNEL}: {bill} {where} step {k} differs from the source")
+                n += count(st)
+    for j in doc["judgment"]:
+        v = src["s1"].get(j["key"])
+        if v is None or j["ptr"] != "/s1/" + j["key"].replace("~", "~0").replace("/", "~1"):
+            probs.append(f"{NEXT_FUNNEL}: judgment {j['key']} not in the source")
+            continue
+        for f in ("step", "low", "central", "high", "effect", "why"):
+            if j.get(f) != v.get(f):
+                probs.append(f"{NEXT_FUNNEL}: judgment {j['key']} {f} differs from the source")
+        for setting, by_bill in j.get("settings", {}).items():
+            for bill, got in by_bill.items():
+                if got != v["settings"][setting].get(doc["bills"][bill]["name"]):
+                    probs.append(f"{NEXT_FUNNEL}: judgment {j['key']} {setting} {bill} differs from the source")
+                n += count(got)
+        n += count([j.get(f) for f in ("low", "central", "high")])
+    return probs, n
+
+
+# --------------------------------------------------------------------------- workspace extracts (R14 extension, Phase C)
+WORKSPACE = "app/public/bundles/pa/workspace.json"
+HISTORY = "app/public/bundles/pa/history.json"
+
+
+def workspace_problems(root: Path) -> tuple[list[str], int]:
+    """The workspace's forecast extract (app/scripts/build-workspace.ts): every cite { run, ptr, q } holds ordered
+    P10 <= P50 <= P90 integer triples of a recorded run; each run record (run ID, SHA-256) equals the committed PA answer
+    bundle's; every by-year cite into yearly_outputs equals the committed yearly block of its run
+    (validation/yearly/pa_<run>_yearly_outputs.json, recorded SHA-256, D-320), always; with GLASSBOX_FREEZE3_OUTPUTS
+    set, each run file must be there with that SHA-256 and every other cite must equal the value at its pointer. The permit history (pipeline/workspace_history.py): county and state figures equal the
+    Census BPS county files wherever those files are present with the recorded SHA-256 (the district allocation is
+    rebuilt and compared by tests/python/test_workspace_history.py). Returns (problems, numbers checked)."""
+    import hashlib
+    import os
+    probs: list[str] = []
+    n = 0
+    path = root / WORKSPACE
+    if path.is_file():
+        doc = json.loads(path.read_text())
+        pa = json.loads((root / "app/public/bundles/pa/answers.json").read_text())
+        runs = doc.get("runs", {})
+        for key, rec in runs.items():
+            ref = pa["runs"].get(key)
+            if not ref or rec.get("run_id") != ref["run_id"] or rec.get("sha256") != ref["run_json_sha256"]:
+                probs.append(f"{WORKSPACE}: run {key} record differs from the PA answer bundle's")
+        pinned = os.environ.get("GLASSBOX_FREEZE3_OUTPUTS")
+        loaded: dict[str, object] = {}
+
+        yearly: dict[str, object] = {}
+        for key, rec in runs.items():  # committed yearly blocks (D-318, D-320): always checked
+            y = rec.get("yearly")
+            if not y:
+                continue
+            f = root / y["path"]
+            raw = f.read_bytes() if f.is_file() else None
+            if raw is None or hashlib.sha256(raw).hexdigest() != y["sha256"]:
+                probs.append(f"{WORKSPACE}: run {key} yearly block {y['path']} missing or changed")
+                continue
+            yd = json.loads(raw)
+            if yd.get("run_id") != rec.get("run_id") or yd.get("published_run_sha256") != rec.get("sha256"):
+                probs.append(f"{WORKSPACE}: run {key} yearly block {y['path']} names another run")
+                continue
+            yearly[key] = {"yearly_outputs": yd["yearly_outputs"]}
+
+        def run_doc(key: str, ptr: str = ""):
+            if ptr.startswith("/yearly_outputs/") and runs[key].get("yearly"):
+                return yearly.get(key)
+            if pinned and key not in loaded:
+                f = Path(pinned) / runs[key]["path"]
+                raw = f.read_bytes() if f.is_file() else None
+                if raw is None or hashlib.sha256(raw).hexdigest() != runs[key]["sha256"]:
+                    probs.append(f"{WORKSPACE}: run {key} ({runs[key]['path']}) missing or changed in {pinned}")
+                    loaded[key] = None
+                else:
+                    loaded[key] = json.loads(raw)
+            return loaded.get(key)
+
+        def ok(t) -> bool:
+            return isinstance(t, list) and len(t) == 3 and all(isinstance(v, int) for v in t) and t[0] <= t[1] <= t[2]
+
+        def walk(x, where: str) -> None:
+            nonlocal n
+            if isinstance(x, dict) and {"run", "ptr", "q"} <= x.keys():
+                q = x["q"]
+                series = q if q and isinstance(q[0], list) else [q]
+                if x["run"] not in runs or not all(ok(t) for t in series):
+                    probs.append(f"{WORKSPACE}: {where}: not ordered P10/P50/P90 triples of a recorded run")
+                    return
+                n += 3 * len(series)
+                d = run_doc(x["run"], x["ptr"])
+                if d is not None:
+                    try:
+                        v = pointer_get(d, x["ptr"])
+                    except (KeyError, IndexError):
+                        probs.append(f"{WORKSPACE}: {where}: pointer {x['ptr']} not in run {x['run']}")
+                        return
+                    vv = v if isinstance(v, list) else [v]
+                    if [[e["p10"], e["p50"], e["p90"]] for e in vv] != series:
+                        probs.append(f"{WORKSPACE}: {where} differs from run {x['run']} at {x['ptr']}")
+                return
+            if isinstance(x, dict):
+                for k, v in x.items():
+                    if k != "runs":
+                        walk(v, f"{where}/{k}")
+            elif isinstance(x, list):
+                for i, v in enumerate(x):
+                    walk(v, f"{where}/{i}")
+        walk(doc, "")
+    hpath = root / HISTORY
+    if hpath.is_file():
+        h = json.loads(hpath.read_text())
+        years, types = h["years"], list(h["types"])
+        for i, y in enumerate(years):
+            rec = h["files"][str(y)]
+            f = root / rec["county"]
+            if not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest() != rec["county_sha256"]:
+                continue  # inputs not present here (a clean checkout): the committed SHA-256 stands
+            rows = {}
+            for line in f.read_text(encoding="latin-1").splitlines():
+                c = [x.strip() for x in line.split(",")]
+                if len(c) >= 17 and c[0].isdigit() and c[1].zfill(2) == "42":
+                    u = [int(c[k]) for k in (7, 10, 13, 16)]
+                    rows["42" + c[2].zfill(3)] = [u[0], u[1] + u[2], u[3]]
+            for g, v in rows.items():
+                got = [h["counties"].get(g, {}).get(t, [None] * len(years))[i] for t in types]
+                if got != v:
+                    probs.append(f"{HISTORY}: county {g} {y} differs from {rec['county']}")
+                n += 3
+            if [h["state"][t][i] for t in types] != [sum(v[k] for v in rows.values()) for k in range(3)]:
+                probs.append(f"{HISTORY}: state {y} is not the sum of the county file")
+    return probs, n
 
 
 def main() -> int:
