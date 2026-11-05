@@ -64,3 +64,19 @@ export function judgmentFor(j: Judgment, policy: PolicyId): { low: number | null
   const v = (s: string) => j.settings?.[s]?.[policy]?.L8_p50 ?? null;
   return { low: v("low"), central: v("central"), high: v("high") };
 }
+
+/**
+ * Which area the judgment values' sensitivity results describe. The Part A output (funnel_pa.json "s1") registers them
+ * for the state only (tests/app/workspace.test.ts fails if county results appear, so the screen is then changed to
+ * show them), so under a county they are labelled statewide and never set beside the county's own L8 as if comparable.
+ */
+export interface JudgmentScope { statewide: boolean; heading: string; column: string; note: string | null }
+export function judgmentScope(f: NextFunnelFile, geo: Geo): JudgmentScope {
+  if (geo.kind !== "county") return { statewide: false, heading: "", column: "L8 median (low, central, high)", note: null };
+  return {
+    statewide: true,
+    heading: "statewide sensitivity (L8 for Pennsylvania)",
+    column: "Statewide L8 median for Pennsylvania (low, central, high)",
+    note: "These are statewide results for Pennsylvania, not this county's: they are not comparable with the county's L8 above. County-level sensitivity results are not available.",
+  };
+}

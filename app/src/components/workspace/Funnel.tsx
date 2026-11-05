@@ -10,7 +10,7 @@
  * Bar widths are geometry only; their look is in theme/workspace.css.
  */
 import { formatCount } from "../../../lib/stats.ts";
-import { funnelFor, judgmentFor, stages, type NextFunnelFile, type Trio } from "../../../lib/funnel.ts";
+import { funnelFor, judgmentFor, judgmentScope, stages, type NextFunnelFile, type Trio } from "../../../lib/funnel.ts";
 import { citeSource, triple, type Cite, type Geo, type PolicyId, type WorkspaceFile } from "../../../lib/workspace.ts";
 
 /** Sets a bar's width as a share of the first stage (geometry only). */
@@ -28,6 +28,7 @@ export function Funnel({ f, w, geo, policy, policyLabel, eligibleLots, eligibleS
   const added = triple(addedFive);
   const elig = triple(eligibleLots);
   const st = pick.ok ? stages(pick.block) : [];
+  const scope = judgmentScope(f, geo);
   const top = st[0]?.count?.p50 ?? null;
   return (
     <div className="ws-funnel-cols">
@@ -83,11 +84,12 @@ export function Funnel({ f, w, geo, policy, policyLabel, eligibleLots, eligibleS
           <p className="ws-note">Stand-alone: the lots the step would remove on its own, from L0. Counting rule: {f.counting_rule}.</p>
           <p className="ws-note">{f.status}.</p>
           <details className="ws-table ws-judgment">
-            <summary>Judgment values ({f.judgment.length}), read-only</summary>
-            <p className="ws-note">Each value's registered low, central and high setting and the L8 median it gives for {pick.bill}. Adjustable settings come in Phase H.</p>
+            <summary>Judgment values ({f.judgment.length}), read-only{scope.statewide ? `: ${scope.heading}` : ""}</summary>
+            <p className="ws-note">Each value's registered low, central and high setting and the L8 median it gives for {pick.bill}{scope.statewide ? " in Pennsylvania as a whole" : ""}. Adjustable settings come in Phase H.</p>
+            {scope.note && <p className="ws-caveat">{scope.note}</p>}
             <table>
-              <caption>Judgment values in the eligible-lot stack and their sensitivity results</caption>
-              <thead><tr><th scope="col">Value</th><th scope="col">Step</th><th scope="col">Low, central, high</th><th scope="col">L8 median (low, central, high)</th></tr></thead>
+              <caption>Judgment values in the eligible-lot stack and their sensitivity results{scope.statewide ? `, ${scope.heading}` : ""}</caption>
+              <thead><tr><th scope="col">Value</th><th scope="col">Step</th><th scope="col">Low, central, high</th><th scope="col">{scope.column}</th></tr></thead>
               <tbody>
                 {f.judgment.map((j) => {
                   const r = judgmentFor(j, policy);
