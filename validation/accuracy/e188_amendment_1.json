@@ -1,0 +1,24 @@
+{
+ "experiment": "E-188",
+ "amendment": 1,
+ "kind": "dated amendment before implementation and scoring (adoption basis and no-worse cap)",
+ "date": "2026-11-07",
+ "decision": "D-325",
+ "ruling": "Paul, 2026-11-07: \"Accept tighten\" (decision 1 Accept, decision 2 Tighten, as recommended)",
+ "registration": "validation/accuracy/e188_registration.json",
+ "registration_sha256": "4a4417afedef6ad8bda7e38b4c8f2b4fd3f1a690d98391d3c4843ba09bd83151",
+ "registration_unchanged": true,
+ "protocol": "validation/protocol_v2.json",
+ "protocol_version": "2.3",
+ "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+ "nothing_scored": true,
+ "nothing_implemented": true,
+ "gating_thresholds_changed": true,
+ "changes": [
+  "Adoption basis accepted: freeze-4 may be adopted under the D-323 gate on the confirmation set's 2 independent periods (1 for the years 2 to 6 ranges), below protocol v2's minimum of 4; the v2 reading (INSUFFICIENT EVIDENCE where below its minimum) and the D-211 reading are shown beside the result, and the shortfall is disclosed in the documents that report freeze-4.",
+  "No-worse cap tightened: a check fails if its H0 is rejected by Holm (harm beyond the D-211 margin shown at familywise 5%), OR its point deterioration exceeds its margin (D_k > m_k), whatever its SE. This replaces the registered cap of twice the margin (D_k > 2 m_k)."
+ ],
+ "rule": "check_fails_if: Holm rejects H0 (deterioration <= m_k) at familywise 0.05 over the 22 checks, or D_k > m_k",
+ "why": "With 2 independent periods almost no harm can be shown at familywise 5%, so the point cap is the working rule; at twice the margin it would pass a change that worsens a check by up to double its allowance. Prospective confirmation alone would leave no adoptable result before the submission.",
+ "unchanged": "the registration file; the five candidate changes and their fixed values (size-band edges, k, the C5 fit rule), the combination order, the G1 primary gain rule, the 22 checks and their D-211 margins, the Holm procedure, the seed (20261107), 2,000 bootstrap draws, the confirmation set, exclusions, the scoring-once rule and the fail rule (production stays at freeze-3, disclosed)"
+}

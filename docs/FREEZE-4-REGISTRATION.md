@@ -222,3 +222,12 @@ Protocol v2.3's non-inferiority gate needs 4 independent periods; the confirmati
 ## 8. Files the implementation touches
 
 model/src/baseline.ts; cli/baseline-backtest.ts; cli/run.ts; pipeline/e188_pools.py (new); pipeline/e188_score.py (new); tests/model/forecast-eval.test.ts; tests/python/test_e188.py (new).
+
+## Amendment 1 (2026-11-07, before implementation and scoring; D-325)
+
+Paul, 2026-11-07: "Accept tighten". Recorded in validation/accuracy/e188_amendment_1.json; the registration file is unchanged.
+
+1. **Adoption basis accepted.** Freeze-4 may be adopted under the D-323 gate on the confirmation set's 2 independent periods (1 for the years 2 to 6 ranges), below protocol v2's minimum of 4. The v2 reading and the D-211 reading are shown beside the result, and the shortfall is disclosed wherever freeze-4 is reported.
+2. **No-worse cap tightened.** In 5.3, a check fails if Holm rejects its null (harm beyond the margin shown at familywise 5%), **or** if its point deterioration exceeds its margin (not twice its margin), whatever its SE. With 2 independent periods almost no harm can be shown at 5%, so the point cap is the working rule; at twice the margin it would pass a change that worsens a check by up to double its allowance.
+
+Nothing else changes: the five candidate changes and their fixed values, the combination order, the primary gain rule, the 22 checks and margins, Holm, the seed, the confirmation set, the exclusions, scoring once and the fail rule.

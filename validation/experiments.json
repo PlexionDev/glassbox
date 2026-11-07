@@ -6680,7 +6680,22 @@
    "protocol": "validation/protocol_v2.json",
    "registration": "validation/accuracy/e188_registration.json",
    "decision": "pending",
-   "note": "Registered, not implemented, not scored. E-188 is the next free id: E-187 is taken by the Part C multistate draft (docs/ACCURACY-PARTC-MULTISTATE-PLAN.md), which has no experiments.json entry yet."
+   "note": "Registered, not implemented, not scored. E-188 is the next free id: E-187 is taken by the Part C multistate draft (docs/ACCURACY-PARTC-MULTISTATE-PLAN.md), which has no experiments.json entry yet.",
+   "amendment_before_score": {
+    "amendment_1": {
+     "date": "2026-11-07",
+     "file": "validation/accuracy/e188_amendment_1.json",
+     "sha256": "676fdd585c650d25563bea8daa27812d1ae4b76b099617bdc0c0d93bf50ad6b6",
+     "why": "D-325 (Paul, 2026-11-07, \"Accept tighten\"): adoption accepted on 2 independent periods below v2's minimum, disclosed; the no-worse point cap tightened from twice the margin to the margin",
+     "what": [
+      "Adoption basis accepted: freeze-4 may be adopted under the D-323 gate on the confirmation set's 2 independent periods (1 for the years 2 to 6 ranges), below protocol v2's minimum of 4; the v2 reading (INSUFFICIENT EVIDENCE where below its minimum) and the D-211 reading are shown beside the result, and the shortfall is disclosed in the documents that report freeze-4.",
+      "No-worse cap tightened: a check fails if its H0 is rejected by Holm (harm beyond the D-211 margin shown at familywise 5%), OR its point deterioration exceeds its margin (D_k > m_k), whatever its SE. This replaces the registered cap of twice the margin (D_k > 2 m_k)."
+     ],
+     "does_not_change": "the registration file; the five candidate changes and their fixed values (size-band edges, k, the C5 fit rule), the combination order, the G1 primary gain rule, the 22 checks and their D-211 margins, the Holm procedure, the seed (20261107), 2,000 bootstrap draws, the confirmation set, exclusions, the scoring-once rule and the fail rule (production stays at freeze-3, disclosed)",
+     "recorded_before_scoring": true,
+     "before_implementation": true
+    }
+   }
   }
  ]
 }
