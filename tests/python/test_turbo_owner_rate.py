@@ -3,6 +3,9 @@
 import json
 from pathlib import Path
 
+import pytest
+
+from pipeline.run import built_from_fixtures
 from tools import turbo_owner_rate as T
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -16,6 +19,11 @@ def test_every_state_in_one_region_and_the_northeast_has_no_masked_state():
 
 
 def test_reproducible_and_plausible():
+    tables = ("acs5_housing", "treasury_yields_annual")
+    if not all((ROOT / f"data/processed/{t}.parquet").exists() for t in tables):
+        pytest.skip("ACS county housing and Treasury yield tables not built (make data-live)")
+    if built_from_fixtures("acs5_housing"):  # make data FIXTURES=1 (CI): sample counties, not every county
+        pytest.skip("the ACS county housing table here is the offline fixture; owner_rate.json is derived from the published table (D-322)")
     d = T.build()
     assert d == json.loads((ROOT / "validation/turbo/owner_rate.json").read_text())
     assert 0 < d["rate_per_qualified_household_per_year"] < 0.05 and d["income_qualified_households"] < d["households"]

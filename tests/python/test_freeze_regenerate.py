@@ -208,6 +208,9 @@ def test_the_committed_manifest_pins_the_present_table():
     from pipeline import freeze_manifest as M
     if not (M.ROOT / "data/processed/frequent_bus_stops.parquet").exists():
         pytest.skip("data/processed not present")
+    from pipeline.run import built_from_fixtures
+    if built_from_fixtures("frequent_bus_stops"):  # make data FIXTURES=1 (CI): the 1-row sample table, not the pinned one
+        pytest.skip("frequent_bus_stops.parquet here is the offline fixture table; the manifest pins the published one (D-322)")
     assert M.problems() == []
 
 

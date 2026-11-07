@@ -3,6 +3,7 @@ extracts (tools/brief_check.py workspace_problems)."""
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import os
@@ -59,7 +60,15 @@ def test_a_changed_cite_or_run_record_fails(tmp_path, monkeypatch):
     assert any("run hb2186 record differs" in x for x in probs)
 
 
-@pytest.mark.skipif(not (ROOT / "data/raw/census_bps_county/co2024a.txt").exists(), reason="county files not on this machine")
+def _pinned_county_file(year: int) -> bool:
+    """The county file history.json was built from is here (by its SHA-256). make data FIXTURES=1 writes a sample
+    co<year>a.txt at the same path, which workspace_problems rightly passes over, so existence alone is not enough (D-322)."""
+    rec = json.loads(HIST.read_text())["files"][str(year)]
+    f = ROOT / rec["county"]
+    return f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest() == rec["county_sha256"]
+
+
+@pytest.mark.skipif(not _pinned_county_file(2024), reason="the county file history.json pins for 2024 is not on this machine")
 def test_a_changed_history_figure_fails(tmp_path, monkeypatch):
     root = _tree(tmp_path)
     p = root / "app/public/bundles/pa/history.json"

@@ -2,6 +2,8 @@
 
 import math
 
+import pytest
+
 from pipeline import g2_signals as S
 
 
@@ -31,6 +33,7 @@ def test_F_is_the_five_year_factor():
     assert abs(S.F(g) - math.log(sum(math.exp(g * h) for h in range(1, 6)) / 5)) < 1e-12
 
 
+@pytest.mark.skipif(not (S.ROOT / S.EP).exists(), reason="the as-of early permit file is not built on this machine (D-322)")
 def test_backtests_seal_the_early_permit_file_and_report_the_drop():
     S.check_ep_sealed()  # refuses a sealed county-year in the 1990s file
     import json
