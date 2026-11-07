@@ -5,7 +5,7 @@ description = "Glassbox Housing (data pipeline)"
 license = "Apache-2.0"
 requires-python = ">=3.13"
 dependencies = [
-    "polars>=1.30",
+    "polars>=2.1.0",
     "pyyaml>=6.0",
     "openpyxl>=3.1",
     "pyshp>=2.3",
