@@ -2869,61 +2869,61 @@
    "parts": [
     {
      "part": "county interval score (80%, log units) vs avg5",
-     "status": "not met",
-     "model": 2.903,
-     "benchmark": 2.91,
-     "model_minus_benchmark": -0.0068,
-     "se_clustered_by_state": 0.0305,
-     "verdict_E058": "ties",
-     "gap": "needs a difference beyond 1.96 SE (0.0305) in the model's favour"
+     "status": "met",
+     "model": 2.791,
+     "benchmark": 2.879,
+     "model_minus_benchmark": -0.0873,
+     "se_clustered_by_state": 0.0371,
+     "verdict_E058": "beats",
+     "gap": null
     },
     {
      "part": "county interval score (80%, log units) vs last3",
      "status": "met",
-     "model": 2.903,
-     "benchmark": 2.974,
-     "model_minus_benchmark": -0.0712,
-     "se_clustered_by_state": 0.0162,
+     "model": 2.791,
+     "benchmark": 2.88,
+     "model_minus_benchmark": -0.0884,
+     "se_clustered_by_state": 0.0188,
      "verdict_E058": "beats",
      "gap": null
     },
     {
      "part": "county interval score (80%, log units) vs last1",
      "status": "met",
-     "model": 2.903,
-     "benchmark": 3.615,
-     "model_minus_benchmark": -0.7125,
-     "se_clustered_by_state": 0.0939,
+     "model": 2.791,
+     "benchmark": 3.495,
+     "model_minus_benchmark": -0.7032,
+     "se_clustered_by_state": 0.0852,
      "verdict_E058": "beats",
      "gap": null
     },
     {
      "part": "county interval score (80%, log units) vs drift",
      "status": "met",
-     "model": 2.903,
-     "benchmark": 5.877,
-     "model_minus_benchmark": -2.9739,
-     "se_clustered_by_state": 0.1996,
+     "model": 2.791,
+     "benchmark": 5.281,
+     "model_minus_benchmark": -2.4896,
+     "se_clustered_by_state": 0.1335,
      "verdict_E058": "beats",
      "gap": null
     },
     {
      "part": "county interval score (80%, log units) vs trend10",
      "status": "met",
-     "model": 2.903,
-     "benchmark": 13.693,
-     "model_minus_benchmark": -10.7896,
-     "se_clustered_by_state": 1.0483,
+     "model": 2.791,
+     "benchmark": 7.639,
+     "model_minus_benchmark": -4.8474,
+     "se_clustered_by_state": 0.2091,
      "verdict_E058": "beats",
      "gap": null
     },
     {
      "part": "county interval score (80%, log units) vs builder",
      "status": "met",
-     "model": 2.903,
-     "benchmark": 3.615,
-     "model_minus_benchmark": -0.7125,
-     "se_clustered_by_state": 0.0939,
+     "model": 2.791,
+     "benchmark": 3.495,
+     "model_minus_benchmark": -0.7032,
+     "se_clustered_by_state": 0.0852,
      "verdict_E058": "beats",
      "gap": null,
      "note": "equals last1: the builder rule is not triggered on any scored start year (E-138)"
@@ -2931,7 +2931,7 @@
     {
      "part": "state interval score vs benchmarks",
      "status": "not yet measurable",
-     "model": 0.957,
+     "model": 0.682,
      "reason": "the benchmarks have county ranges only; a state range for them needs a dependence assumption between counties that is not defined"
     },
     {
@@ -2984,168 +2984,168 @@
      "widths": {
       "county|h1|all": {
        "median_width_abs": {
-        "50": 36.789,
-        "80": 85.002
+        "50": 43.349,
+        "80": 101.045
        },
        "median_width_rel": {
-        "50": 0.896,
-        "80": 2.089
+        "50": 0.941,
+        "80": 2.187
        },
-       "n": 23732
+       "n": 8900
       },
       "county|h2|all": {
        "median_width_abs": {
-        "50": 33.765,
-        "80": 79.037
+        "50": 40.064,
+        "80": 93.963
        },
        "median_width_rel": {
-        "50": 0.851,
-        "80": 2.007
+        "50": 0.891,
+        "80": 2.102
        },
-       "n": 23732
+       "n": 8900
       },
       "county|h3|all": {
        "median_width_abs": {
-        "50": 32.696,
-        "80": 76.486
+        "50": 38.71,
+        "80": 91.229
        },
        "median_width_rel": {
-        "50": 0.842,
-        "80": 1.99
+        "50": 0.883,
+        "80": 2.081
        },
-       "n": 23732
+       "n": 8900
       },
       "county|h4|all": {
        "median_width_abs": {
-        "50": 33.051,
-        "80": 76.545
+        "50": 38.775,
+        "80": 90.459
        },
        "median_width_rel": {
-        "50": 0.858,
-        "80": 2.012
+        "50": 0.9,
+        "80": 2.107
        },
-       "n": 23732
+       "n": 8900
       },
       "county|h5|all": {
        "median_width_abs": {
-        "50": 35.196,
-        "80": 80.566
+        "50": 41.428,
+        "80": 94.648
        },
        "median_width_rel": {
-        "50": 0.917,
-        "80": 2.112
+        "50": 0.967,
+        "80": 2.218
        },
-       "n": 23732
+       "n": 8900
       },
       "county|total|all": {
        "median_width_abs": {
-        "50": 139.841,
-        "80": 356.91
+        "50": 171.01,
+        "80": 425.564
        },
        "median_width_rel": {
-        "50": 0.675,
-        "80": 1.763
+        "50": 0.742,
+        "80": 1.842
        },
-       "n": 23732
+       "n": 8900
       },
       "county|total|type=rural": {
        "median_width_abs": {
-        "50": 85.098,
-        "80": 218.188
+        "50": 96.865,
+        "80": 244.933
        },
        "median_width_rel": {
-        "50": 0.695,
-        "80": 1.814
+        "50": 0.757,
+        "80": 1.892
        },
-       "n": 18781
+       "n": 7037
       },
       "county|total|type=suburban": {
        "median_width_abs": {
-        "50": 1153.694,
-        "80": 2421.414
+        "50": 1880.714,
+        "80": 3847.262
        },
        "median_width_rel": {
-        "50": 0.422,
-        "80": 0.893
+        "50": 0.571,
+        "80": 1.167
        },
-       "n": 4321
+       "n": 1624
       },
       "county|total|type=urban": {
        "median_width_abs": {
-        "50": 2973.116,
-        "80": 6282.413
+        "50": 5607.275,
+        "80": 11581.902
        },
        "median_width_rel": {
-        "50": 0.544,
-        "80": 1.207
+        "50": 0.609,
+        "80": 1.363
        },
-       "n": 630
+       "n": 239
       },
       "state|h1|all": {
        "median_width_abs": {
-        "50": 4895.782,
-        "80": 10223.159
+        "50": 7189.367,
+        "80": 15093.078
        },
        "median_width_rel": {
-        "50": 0.374,
-        "80": 0.777
+        "50": 0.401,
+        "80": 0.822
        },
-       "n": 395
+       "n": 149
       },
       "state|h2|all": {
        "median_width_abs": {
-        "50": 4383.576,
-        "80": 9400.177
+        "50": 6294.067,
+        "80": 12981.687
        },
        "median_width_rel": {
-        "50": 0.343,
-        "80": 0.719
+        "50": 0.37,
+        "80": 0.759
        },
-       "n": 395
+       "n": 149
       },
       "state|h3|all": {
        "median_width_abs": {
-        "50": 4196.261,
-        "80": 8934.112
+        "50": 5956.916,
+        "80": 12055.64
        },
        "median_width_rel": {
-        "50": 0.329,
-        "80": 0.699
+        "50": 0.358,
+        "80": 0.742
        },
-       "n": 395
+       "n": 149
       },
       "state|h4|all": {
        "median_width_abs": {
-        "50": 4311.818,
-        "80": 9054.173
+        "50": 6031.148,
+        "80": 12174.066
        },
        "median_width_rel": {
-        "50": 0.342,
-        "80": 0.715
+        "50": 0.373,
+        "80": 0.76
        },
-       "n": 395
+       "n": 149
       },
       "state|h5|all": {
        "median_width_abs": {
-        "50": 4811.792,
-        "80": 10021.543
+        "50": 6698.804,
+        "80": 13498.119
        },
        "median_width_rel": {
-        "50": 0.38,
-        "80": 0.798
+        "50": 0.408,
+        "80": 0.824
        },
-       "n": 395
+       "n": 149
       },
       "state|total|all": {
        "median_width_abs": {
-        "50": 15139.012,
-        "80": 35005.962
+        "50": 22901.566,
+        "80": 49368.049
        },
        "median_width_rel": {
-        "50": 0.242,
-        "80": 0.55
+        "50": 0.284,
+        "80": 0.606
        },
-       "n": 395
+       "n": 149
       }
      },
      "retrocast_width_ratio_p90_p10": {
@@ -3158,7 +3158,306 @@
      }
     }
    ],
-   "summary": "county 80% interval score ties avg5, beats last3, beats last1, beats drift, beats trend10, beats builder; retrocasts beat their simple benchmark in 3 of 6",
+   "summary": "county 80% interval score beats avg5, beats last3, beats last1, beats drift, beats trend10, beats builder; retrocasts beat their simple benchmark in 3 of 6",
+   "basis": "origin-safe rolling table (validation/baseline_benchmarks_rolling.json; D-324)",
+   "basis_disclosure": "Scoring basis (D-324, under D-323): criteria 1, 2 and 3 are scored on one basis, the origin-safe rolling table (validation/baseline_benchmarks_rolling.json, validation/baseline_humming_rows_rolling.json; origins 2016, 2018 and 2019; widths only from outcomes observed by each origin). Until D-324 criteria 2 and 3 read the E-058 table (validation/baseline_benchmarks.json), whose 2010-2014 widths use later outcomes; it is shown beside each as the old basis. This basis was chosen after the results on both bases had been seen (an internal accuracy review, 2026-11-07, reported both), so the change is a ruling disclosed as made after the results, not a pre-registered choice",
+   "old_basis": {
+    "label": "old basis, not gating: the E-058 table (validation/baseline_benchmarks.json; 2010-2014 widths use later outcomes)",
+    "status": "not met",
+    "summary": "county 80% interval score ties avg5, beats last3, beats last1, beats drift, beats trend10, beats builder; retrocasts beat their simple benchmark in 3 of 6",
+    "parts": [
+     {
+      "part": "county interval score (80%, log units) vs avg5",
+      "status": "not met",
+      "model": 2.903,
+      "benchmark": 2.91,
+      "model_minus_benchmark": -0.0068,
+      "se_clustered_by_state": 0.0305,
+      "verdict_E058": "ties",
+      "gap": "needs a difference beyond 1.96 SE (0.0305) in the model's favour"
+     },
+     {
+      "part": "county interval score (80%, log units) vs last3",
+      "status": "met",
+      "model": 2.903,
+      "benchmark": 2.974,
+      "model_minus_benchmark": -0.0712,
+      "se_clustered_by_state": 0.0162,
+      "verdict_E058": "beats",
+      "gap": null
+     },
+     {
+      "part": "county interval score (80%, log units) vs last1",
+      "status": "met",
+      "model": 2.903,
+      "benchmark": 3.615,
+      "model_minus_benchmark": -0.7125,
+      "se_clustered_by_state": 0.0939,
+      "verdict_E058": "beats",
+      "gap": null
+     },
+     {
+      "part": "county interval score (80%, log units) vs drift",
+      "status": "met",
+      "model": 2.903,
+      "benchmark": 5.877,
+      "model_minus_benchmark": -2.9739,
+      "se_clustered_by_state": 0.1996,
+      "verdict_E058": "beats",
+      "gap": null
+     },
+     {
+      "part": "county interval score (80%, log units) vs trend10",
+      "status": "met",
+      "model": 2.903,
+      "benchmark": 13.693,
+      "model_minus_benchmark": -10.7896,
+      "se_clustered_by_state": 1.0483,
+      "verdict_E058": "beats",
+      "gap": null
+     },
+     {
+      "part": "county interval score (80%, log units) vs builder",
+      "status": "met",
+      "model": 2.903,
+      "benchmark": 3.615,
+      "model_minus_benchmark": -0.7125,
+      "se_clustered_by_state": 0.0939,
+      "verdict_E058": "beats",
+      "gap": null,
+      "note": "equals last1: the builder rule is not triggered on any scored start year (E-138)"
+     },
+     {
+      "part": "state interval score vs benchmarks",
+      "status": "not yet measurable",
+      "model": 0.957,
+      "reason": "the benchmarks have county ranges only; a state range for them needs a dependence assumption between counties that is not defined"
+     },
+     {
+      "part": "retrocast interval score vs the case's simple benchmark (tuning cases)",
+      "status": "not met",
+      "value": "3 of 6",
+      "cases": [
+       {
+        "case": "ca_adu_2017",
+        "model": 15594.0,
+        "simple_benchmark": 190180.0,
+        "model_better": true
+       },
+       {
+        "case": "mpls_2040_2019",
+        "model": 1186.0,
+        "simple_benchmark": 1530.0,
+        "model_better": true
+       },
+       {
+        "case": "nh_adu_2017",
+        "model": 35.0,
+        "simple_benchmark": 30.0,
+        "model_better": false
+       },
+       {
+        "case": "portland_rip_2020",
+        "model": 19311.0,
+        "simple_benchmark": 4350.0,
+        "model_better": false
+       },
+       {
+        "case": "houston_lot_size_2013",
+        "model": 26017.0,
+        "simple_benchmark": 80970.0,
+        "model_better": true
+       },
+       {
+        "case": "austin_home_2023",
+        "model": 4817.0,
+        "simple_benchmark": 626.0,
+        "model_better": false
+       }
+      ],
+      "gap": "3 cases lose"
+     },
+     {
+      "part": "range widths by level",
+      "status": "reported",
+      "widths": {
+       "county|h1|all": {
+        "median_width_abs": {
+         "50": 36.789,
+         "80": 85.002
+        },
+        "median_width_rel": {
+         "50": 0.896,
+         "80": 2.089
+        },
+        "n": 23732
+       },
+       "county|h2|all": {
+        "median_width_abs": {
+         "50": 33.765,
+         "80": 79.037
+        },
+        "median_width_rel": {
+         "50": 0.851,
+         "80": 2.007
+        },
+        "n": 23732
+       },
+       "county|h3|all": {
+        "median_width_abs": {
+         "50": 32.696,
+         "80": 76.486
+        },
+        "median_width_rel": {
+         "50": 0.842,
+         "80": 1.99
+        },
+        "n": 23732
+       },
+       "county|h4|all": {
+        "median_width_abs": {
+         "50": 33.051,
+         "80": 76.545
+        },
+        "median_width_rel": {
+         "50": 0.858,
+         "80": 2.012
+        },
+        "n": 23732
+       },
+       "county|h5|all": {
+        "median_width_abs": {
+         "50": 35.196,
+         "80": 80.566
+        },
+        "median_width_rel": {
+         "50": 0.917,
+         "80": 2.112
+        },
+        "n": 23732
+       },
+       "county|total|all": {
+        "median_width_abs": {
+         "50": 139.841,
+         "80": 356.91
+        },
+        "median_width_rel": {
+         "50": 0.675,
+         "80": 1.763
+        },
+        "n": 23732
+       },
+       "county|total|type=rural": {
+        "median_width_abs": {
+         "50": 85.098,
+         "80": 218.188
+        },
+        "median_width_rel": {
+         "50": 0.695,
+         "80": 1.814
+        },
+        "n": 18781
+       },
+       "county|total|type=suburban": {
+        "median_width_abs": {
+         "50": 1153.694,
+         "80": 2421.414
+        },
+        "median_width_rel": {
+         "50": 0.422,
+         "80": 0.893
+        },
+        "n": 4321
+       },
+       "county|total|type=urban": {
+        "median_width_abs": {
+         "50": 2973.116,
+         "80": 6282.413
+        },
+        "median_width_rel": {
+         "50": 0.544,
+         "80": 1.207
+        },
+        "n": 630
+       },
+       "state|h1|all": {
+        "median_width_abs": {
+         "50": 4895.782,
+         "80": 10223.159
+        },
+        "median_width_rel": {
+         "50": 0.374,
+         "80": 0.777
+        },
+        "n": 395
+       },
+       "state|h2|all": {
+        "median_width_abs": {
+         "50": 4383.576,
+         "80": 9400.177
+        },
+        "median_width_rel": {
+         "50": 0.343,
+         "80": 0.719
+        },
+        "n": 395
+       },
+       "state|h3|all": {
+        "median_width_abs": {
+         "50": 4196.261,
+         "80": 8934.112
+        },
+        "median_width_rel": {
+         "50": 0.329,
+         "80": 0.699
+        },
+        "n": 395
+       },
+       "state|h4|all": {
+        "median_width_abs": {
+         "50": 4311.818,
+         "80": 9054.173
+        },
+        "median_width_rel": {
+         "50": 0.342,
+         "80": 0.715
+        },
+        "n": 395
+       },
+       "state|h5|all": {
+        "median_width_abs": {
+         "50": 4811.792,
+         "80": 10021.543
+        },
+        "median_width_rel": {
+         "50": 0.38,
+         "80": 0.798
+        },
+        "n": 395
+       },
+       "state|total|all": {
+        "median_width_abs": {
+         "50": 15139.012,
+         "80": 35005.962
+        },
+        "median_width_rel": {
+         "50": 0.242,
+         "80": 0.55
+        },
+        "n": 395
+       }
+      },
+      "retrocast_width_ratio_p90_p10": {
+       "ca_adu_2017": 3.277,
+       "mpls_2040_2019": 11.051,
+       "nh_adu_2017": 9.75,
+       "portland_rip_2020": 13.642,
+       "houston_lot_size_2013": 4.297,
+       "austin_home_2023": 10.596
+      }
+     }
+    ]
+   },
    "vintage": "back-tested on revised historical data, a revised-history diagnostic (P4, D-245): the back-test origins and retrocasts behind this criterion used some inputs published after their information dates (validation/vintage_register.json, docs/P4-VINTAGE-AUDIT.md); a label only, no number or status changes"
   },
   {
@@ -3178,47 +3477,47 @@
      "benchmark_rule": "the simple benchmark with the lowest error at state level (D-146)",
      "ruling_benchmark": "last1",
      "best_by_data_differs_from_ruling": false,
-     "model": 0.2115,
-     "benchmark": 0.2471,
-     "model_minus_benchmark": -0.0356,
-     "se_state_bootstrap": 0.0073,
+     "model": 0.125,
+     "benchmark": 0.1534,
+     "model_minus_benchmark": -0.0284,
+     "se_state_bootstrap": 0.0132,
      "ci95": [
-      -0.0497,
-      -0.0215
+      -0.0533,
+      -0.0018
      ],
-     "n_state_origins": 395,
+     "n_state_origins": 149,
      "states": 50,
      "best_benchmark_by_data": "last1",
      "every_benchmark": {
       "avg5": {
-       "mean_abs_log_error": 0.298,
-       "model_minus_benchmark": -0.0865,
-       "se": 0.0078
+       "mean_abs_log_error": 0.2344,
+       "model_minus_benchmark": -0.1094,
+       "se": 0.0164
       },
       "last3": {
-       "mean_abs_log_error": 0.2914,
-       "model_minus_benchmark": -0.0798,
-       "se": 0.0076
+       "mean_abs_log_error": 0.1871,
+       "model_minus_benchmark": -0.0621,
+       "se": 0.0135
       },
       "last1": {
-       "mean_abs_log_error": 0.2471,
-       "model_minus_benchmark": -0.0356,
-       "se": 0.0073
+       "mean_abs_log_error": 0.1534,
+       "model_minus_benchmark": -0.0284,
+       "se": 0.0132
       },
       "drift": {
-       "mean_abs_log_error": 0.4515,
-       "model_minus_benchmark": -0.24,
-       "se": 0.024
+       "mean_abs_log_error": 0.283,
+       "model_minus_benchmark": -0.158,
+       "se": 0.0211
       },
       "trend10": {
-       "mean_abs_log_error": 0.9568,
-       "model_minus_benchmark": -0.7452,
-       "se": 0.0636
+       "mean_abs_log_error": 0.2011,
+       "model_minus_benchmark": -0.0761,
+       "se": 0.0118
       },
       "builder": {
-       "mean_abs_log_error": 0.2471,
-       "model_minus_benchmark": -0.0356,
-       "se": 0.0072
+       "mean_abs_log_error": 0.1534,
+       "model_minus_benchmark": -0.0284,
+       "se": 0.0133
       }
      },
      "gap": null,
@@ -3232,21 +3531,21 @@
      "part": "county level, model minus last3 (mean absolute log error)",
      "status": "met",
      "benchmark_name": "last3",
-     "model": 0.533,
-     "benchmark": 0.534,
-     "model_minus_benchmark": -0.0014,
+     "model": 0.514,
+     "benchmark": 0.516,
+     "model_minus_benchmark": -0.0022,
      "se_clustered_by_state": 0.0008,
      "bootstrap_ci95_benchmark_minus_model": [
-      -0.0001,
-      0.003
+      0.0007,
+      0.0038
      ],
-     "verdict_E058": "ties",
+     "verdict_E058": "beats",
      "best_benchmark_by_data": "last3",
      "comparator_rule": "last3 (D-146) unless the builder rule has the lower county mean absolute log error, then the builder rule (D-178)",
      "builder_rule": {
-      "mean_abs_log_error": 0.588,
-      "model_minus_benchmark": -0.0553,
-      "se_clustered_by_state": 0.0084,
+      "mean_abs_log_error": 0.56,
+      "model_minus_benchmark": -0.0467,
+      "se_clustered_by_state": 0.0092,
       "verdict_E058": "beats"
      },
      "gap": null,
@@ -3257,7 +3556,101 @@
      }
     }
    ],
-   "summary": "state: model - last1 = -0.0356 (SE 0.0073); county: model - last3 = -0.0014 (SE 0.0008, ties) [D-211: no margin for this score; v2: margin not declared (registered before D-243)]",
+   "summary": "state: model - last1 = -0.0284 (SE 0.0132); county: model - last3 = -0.0022 (SE 0.0008, beats) [D-211: no margin for this score; v2: margin not declared (registered before D-243)]",
+   "basis": "origin-safe rolling table (validation/baseline_benchmarks_rolling.json; D-324)",
+   "basis_disclosure": "Scoring basis (D-324, under D-323): criteria 1, 2 and 3 are scored on one basis, the origin-safe rolling table (validation/baseline_benchmarks_rolling.json, validation/baseline_humming_rows_rolling.json; origins 2016, 2018 and 2019; widths only from outcomes observed by each origin). Until D-324 criteria 2 and 3 read the E-058 table (validation/baseline_benchmarks.json), whose 2010-2014 widths use later outcomes; it is shown beside each as the old basis. This basis was chosen after the results on both bases had been seen (an internal accuracy review, 2026-11-07, reported both), so the change is a ruling disclosed as made after the results, not a pre-registered choice",
+   "old_basis": {
+    "label": "old basis, not gating: the E-058 table (validation/baseline_benchmarks.json; 2010-2014 widths use later outcomes)",
+    "status": "met",
+    "summary": "state: model - last1 = -0.0356 (SE 0.0073); county: model - last3 = -0.0014 (SE 0.0008, ties) [D-211: no margin for this score; v2: margin not declared (registered before D-243)]",
+    "parts": [
+     {
+      "part": "state level, model minus last1 (mean absolute log error, state five-year totals)",
+      "status": "met",
+      "benchmark_name": "last1",
+      "benchmark_rule": "the simple benchmark with the lowest error at state level (D-146)",
+      "ruling_benchmark": "last1",
+      "best_by_data_differs_from_ruling": false,
+      "model": 0.2115,
+      "benchmark": 0.2471,
+      "model_minus_benchmark": -0.0356,
+      "se_state_bootstrap": 0.0073,
+      "ci95": [
+       -0.0497,
+       -0.0215
+      ],
+      "n_state_origins": 395,
+      "states": 50,
+      "best_benchmark_by_data": "last1",
+      "every_benchmark": {
+       "avg5": {
+        "mean_abs_log_error": 0.298,
+        "model_minus_benchmark": -0.0865,
+        "se": 0.0078
+       },
+       "last3": {
+        "mean_abs_log_error": 0.2914,
+        "model_minus_benchmark": -0.0798,
+        "se": 0.0076
+       },
+       "last1": {
+        "mean_abs_log_error": 0.2471,
+        "model_minus_benchmark": -0.0356,
+        "se": 0.0073
+       },
+       "drift": {
+        "mean_abs_log_error": 0.4515,
+        "model_minus_benchmark": -0.24,
+        "se": 0.024
+       },
+       "trend10": {
+        "mean_abs_log_error": 0.9568,
+        "model_minus_benchmark": -0.7452,
+        "se": 0.0636
+       },
+       "builder": {
+        "mean_abs_log_error": 0.2471,
+        "model_minus_benchmark": -0.0356,
+        "se": 0.0072
+       }
+      },
+      "gap": null,
+      "standards": {
+       "as_scored": "met: better than the benchmark by more than one SE (D-146)",
+       "D-211": "no D-211 margin for mean absolute log error (D-211 sets bias, coverage and interval-score margins)",
+       "protocol_v2": "v2: margin not declared (registered before D-243)"
+      }
+     },
+     {
+      "part": "county level, model minus last3 (mean absolute log error)",
+      "status": "met",
+      "benchmark_name": "last3",
+      "model": 0.533,
+      "benchmark": 0.534,
+      "model_minus_benchmark": -0.0014,
+      "se_clustered_by_state": 0.0008,
+      "bootstrap_ci95_benchmark_minus_model": [
+       -0.0001,
+       0.003
+      ],
+      "verdict_E058": "ties",
+      "best_benchmark_by_data": "last3",
+      "comparator_rule": "last3 (D-146) unless the builder rule has the lower county mean absolute log error, then the builder rule (D-178)",
+      "builder_rule": {
+       "mean_abs_log_error": 0.588,
+       "model_minus_benchmark": -0.0553,
+       "se_clustered_by_state": 0.0084,
+       "verdict_E058": "beats"
+      },
+      "gap": null,
+      "standards": {
+       "as_scored": "met: not worse beyond the E-058 tie band (1.96 SE; D-146)",
+       "D-211": "no D-211 margin for mean absolute log error (D-211 sets bias, coverage and interval-score margins)",
+       "protocol_v2": "v2: margin not declared (registered before D-243)"
+      }
+     }
+    ]
+   },
    "vintage": "back-tested on revised historical data, a revised-history diagnostic (P4, D-245): the back-test origins behind this criterion used some inputs published after their information dates (validation/vintage_register.json, docs/P4-VINTAGE-AUDIT.md); a label only, no number or status changes"
   },
   {
@@ -4986,6 +5379,2425 @@
    "summary": "9 of 9 modeled pass; not met: none; listed, exempt (not modeled): infrastructure_funds (under, limited); lihtc_expansion (under, moderate); occupancy_coliving (over, limited)"
   }
  ],
+ "scoring_basis": "Scoring basis (D-324, under D-323): criteria 1, 2 and 3 are scored on one basis, the origin-safe rolling table (validation/baseline_benchmarks_rolling.json, validation/baseline_humming_rows_rolling.json; origins 2016, 2018 and 2019; widths only from outcomes observed by each origin). Until D-324 criteria 2 and 3 read the E-058 table (validation/baseline_benchmarks.json), whose 2010-2014 widths use later outcomes; it is shown beside each as the old basis. This basis was chosen after the results on both bases had been seen (an internal accuracy review, 2026-11-07, reported both), so the change is a ruling disclosed as made after the results, not a pre-registered choice",
+ "scoring_v4": {
+  "decision": "D-324",
+  "gating": false,
+  "source": "validation/scoring_v4/manifest.json (pipeline/scoring_v4.py, make scoring-v4)",
+  "note": "reported, not gating: development rows (the 2005-2020 origins were examined in earlier diagnostics), not a confirmation; origins 1995-2004 are the held-out confirmation set registered under E-188 and are not run; criteria 1-3 keep the basis above (D-324); origin-block intervals are protocol v2's moving-block bootstrap over origins (blocks of 5), beside the state-cluster ones; v2's independent periods: origins at least max(5, horizon) apart",
+  "horizons": {
+   "h1_5": {
+    "label": "years 1-5 after the origin (as scored before D-324)",
+    "scored_origins": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020
+    ],
+    "calibration_origins": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020
+    ],
+    "independent_periods": 3,
+    "coverage_rows": [
+     {
+      "level": "county",
+      "horizon": "five-year total",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h1_5.json (years 1-5 after the origin (as scored before D-324); origins 2010-2020, rolling-origin widths)",
+      "n_obs": 32626,
+      "n_independent_cases": 50,
+      "n_folds": 544,
+      "coverage_80": 0.779,
+      "ci95_80": [
+       0.747,
+       0.813
+      ],
+      "coverage_50": 0.52,
+      "ci95_50": [
+       0.484,
+       0.559
+      ],
+      "median_width_abs": {
+       "50": 178.435,
+       "80": 423.957
+      },
+      "median_width_rel": {
+       "50": 0.863,
+       "80": 2.044
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 1-5 after the origin (as scored before D-324)",
+      "ci95_80_origin_block": [
+       0.732,
+       0.821
+      ],
+      "ci95_50_origin_block": [
+       0.457,
+       0.581
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "pass: inside the 75-85% target (point estimate; rows 32626 of 100; clusters 50 of 10; independent periods 3 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "county",
+      "horizon": "five-year total",
+      "breakdown": "type: rural",
+      "source": "validation/scoring_v4/humming_rows_h1_5.json (years 1-5 after the origin (as scored before D-324); origins 2010-2020, rolling-origin widths)",
+      "n_obs": 25810,
+      "n_independent_cases": 47,
+      "n_folds": 511,
+      "coverage_80": 0.773,
+      "ci95_80": [
+       0.731,
+       0.816
+      ],
+      "coverage_50": 0.504,
+      "ci95_50": [
+       0.46,
+       0.548
+      ],
+      "median_width_abs": {
+       "50": 106.109,
+       "80": 253.854
+      },
+      "median_width_rel": {
+       "50": 0.866,
+       "80": 2.089
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 1-5 after the origin (as scored before D-324)",
+      "ci95_80_origin_block": [
+       0.755,
+       0.792
+      ],
+      "ci95_50_origin_block": [
+       0.474,
+       0.534
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "pass: inside the 75-85% target (point estimate; rows 25810 of 100; clusters 47 of 10; independent periods 3 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "county",
+      "horizon": "five-year total",
+      "breakdown": "type: suburban",
+      "source": "validation/scoring_v4/humming_rows_h1_5.json (years 1-5 after the origin (as scored before D-324); origins 2010-2020, rolling-origin widths)",
+      "n_obs": 5947,
+      "n_independent_cases": 46,
+      "n_folds": 502,
+      "coverage_80": 0.809,
+      "ci95_80": [
+       0.773,
+       0.845
+      ],
+      "coverage_50": 0.591,
+      "ci95_50": [
+       0.547,
+       0.638
+      ],
+      "median_width_abs": {
+       "50": 1928.902,
+       "80": 3893.256
+      },
+      "median_width_rel": {
+       "50": 0.748,
+       "80": 1.639
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 1-5 after the origin (as scored before D-324)",
+      "ci95_80_origin_block": [
+       0.674,
+       0.938
+      ],
+      "ci95_50_origin_block": [
+       0.408,
+       0.765
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "pass: inside the 75-85% target (point estimate; rows 5947 of 100; clusters 46 of 10; independent periods 3 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "county",
+      "horizon": "five-year total",
+      "breakdown": "type: urban",
+      "source": "validation/scoring_v4/humming_rows_h1_5.json (years 1-5 after the origin (as scored before D-324); origins 2010-2020, rolling-origin widths)",
+      "n_obs": 869,
+      "n_independent_cases": 25,
+      "n_folds": 271,
+      "coverage_80": 0.732,
+      "ci95_80": [
+       0.706,
+       0.776
+      ],
+      "coverage_50": 0.525,
+      "ci95_50": [
+       0.474,
+       0.594
+      ],
+      "median_width_abs": {
+       "50": 4452.495,
+       "80": 9299.071
+      },
+      "median_width_rel": {
+       "50": 0.874,
+       "80": 1.94
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 1-5 after the origin (as scored before D-324)",
+      "ci95_80_origin_block": [
+       0.53,
+       0.927
+      ],
+      "ci95_50_origin_block": [
+       0.282,
+       0.753
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "fail: outside the 75-85% target by 0.018 (point estimate; rows 869 of 100; clusters 25 of 10; independent periods 3 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "county",
+      "horizon": "horizon year 1",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h1_5.json (years 1-5 after the origin (as scored before D-324); origins 2010-2020, rolling-origin widths)",
+      "n_obs": 32626,
+      "n_independent_cases": 50,
+      "n_folds": 544,
+      "coverage_80": 0.876,
+      "ci95_80": [
+       0.857,
+       0.896
+      ],
+      "coverage_50": 0.669,
+      "ci95_50": [
+       0.644,
+       0.696
+      ],
+      "median_width_abs": {
+       "50": 42.359,
+       "80": 99.102
+      },
+      "median_width_rel": {
+       "50": 1.057,
+       "80": 2.398
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "not met",
+      "gap_50": 0.069,
+      "horizon_basis": "years 1-5 after the origin (as scored before D-324)",
+      "ci95_80_origin_block": [
+       0.854,
+       0.897
+      ],
+      "ci95_50_origin_block": [
+       0.614,
+       0.725
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "fail: outside the band by 0.069 (margin 0.02, 2 SEs 0.027)"
+       },
+       "protocol_v2": {
+        "80": "fail: outside the 75-85% target by 0.026 (point estimate; rows 32626 of 100; clusters 50 of 10; independent periods 3 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "county",
+      "horizon": "horizon year 2",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h1_5.json (years 1-5 after the origin (as scored before D-324); origins 2010-2020, rolling-origin widths)",
+      "n_obs": 32626,
+      "n_independent_cases": 50,
+      "n_folds": 544,
+      "coverage_80": 0.834,
+      "ci95_80": [
+       0.813,
+       0.855
+      ],
+      "coverage_50": 0.589,
+      "ci95_50": [
+       0.564,
+       0.615
+      ],
+      "median_width_abs": {
+       "50": 39.493,
+       "80": 92.481
+      },
+      "median_width_rel": {
+       "50": 1.022,
+       "80": 2.315
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 1-5 after the origin (as scored before D-324)",
+      "ci95_80_origin_block": [
+       0.804,
+       0.865
+      ],
+      "ci95_50_origin_block": [
+       0.537,
+       0.642
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "pass: inside the 75-85% target (point estimate; rows 32626 of 100; clusters 50 of 10; independent periods 3 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "county",
+      "horizon": "horizon year 3",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h1_5.json (years 1-5 after the origin (as scored before D-324); origins 2010-2020, rolling-origin widths)",
+      "n_obs": 32626,
+      "n_independent_cases": 50,
+      "n_folds": 544,
+      "coverage_80": 0.801,
+      "ci95_80": [
+       0.78,
+       0.825
+      ],
+      "coverage_50": 0.535,
+      "ci95_50": [
+       0.51,
+       0.562
+      ],
+      "median_width_abs": {
+       "50": 38.509,
+       "80": 89.995
+      },
+      "median_width_rel": {
+       "50": 1.016,
+       "80": 2.298
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 1-5 after the origin (as scored before D-324)",
+      "ci95_80_origin_block": [
+       0.764,
+       0.839
+      ],
+      "ci95_50_origin_block": [
+       0.484,
+       0.585
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "pass: inside the 75-85% target (point estimate; rows 32626 of 100; clusters 50 of 10; independent periods 3 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "county",
+      "horizon": "horizon year 4",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h1_5.json (years 1-5 after the origin (as scored before D-324); origins 2010-2020, rolling-origin widths)",
+      "n_obs": 32626,
+      "n_independent_cases": 50,
+      "n_folds": 544,
+      "coverage_80": 0.772,
+      "ci95_80": [
+       0.748,
+       0.798
+      ],
+      "coverage_50": 0.498,
+      "ci95_50": [
+       0.472,
+       0.526
+      ],
+      "median_width_abs": {
+       "50": 38.582,
+       "80": 89.925
+      },
+      "median_width_rel": {
+       "50": 1.028,
+       "80": 2.323
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 1-5 after the origin (as scored before D-324)",
+      "ci95_80_origin_block": [
+       0.731,
+       0.812
+      ],
+      "ci95_50_origin_block": [
+       0.449,
+       0.545
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "pass: inside the 75-85% target (point estimate; rows 32626 of 100; clusters 50 of 10; independent periods 3 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "county",
+      "horizon": "horizon year 5",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h1_5.json (years 1-5 after the origin (as scored before D-324); origins 2010-2020, rolling-origin widths)",
+      "n_obs": 32626,
+      "n_independent_cases": 50,
+      "n_folds": 544,
+      "coverage_80": 0.761,
+      "ci95_80": [
+       0.735,
+       0.787
+      ],
+      "coverage_50": 0.485,
+      "ci95_50": [
+       0.458,
+       0.513
+      ],
+      "median_width_abs": {
+       "50": 40.387,
+       "80": 93.705
+      },
+      "median_width_rel": {
+       "50": 1.075,
+       "80": 2.428
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 1-5 after the origin (as scored before D-324)",
+      "ci95_80_origin_block": [
+       0.719,
+       0.803
+      ],
+      "ci95_50_origin_block": [
+       0.434,
+       0.537
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "pass: inside the 75-85% target (point estimate; rows 32626 of 100; clusters 50 of 10; independent periods 3 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "state",
+      "horizon": "five-year total",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h1_5.json (years 1-5 after the origin (as scored before D-324); origins 2010-2020, rolling-origin widths)",
+      "n_obs": 544,
+      "n_independent_cases": 50,
+      "n_folds": 544,
+      "coverage_80": 0.807,
+      "ci95_80": [
+       0.76,
+       0.854
+      ],
+      "coverage_50": 0.524,
+      "ci95_50": [
+       0.464,
+       0.585
+      ],
+      "median_width_abs": {
+       "50": 21726.496,
+       "80": 45174.423
+      },
+      "median_width_rel": {
+       "50": 0.325,
+       "80": 0.674
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 1-5 after the origin (as scored before D-324)",
+      "ci95_80_origin_block": [
+       0.682,
+       0.925
+      ],
+      "ci95_50_origin_block": [
+       0.377,
+       0.653
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "pass: inside the 75-85% target (point estimate; rows 544 of 100; clusters 50 of 10; independent periods 3 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "state",
+      "horizon": "horizon year 1",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h1_5.json (years 1-5 after the origin (as scored before D-324); origins 2010-2020, rolling-origin widths)",
+      "n_obs": 544,
+      "n_independent_cases": 50,
+      "n_folds": 544,
+      "coverage_80": 0.897,
+      "ci95_80": [
+       0.862,
+       0.926
+      ],
+      "coverage_50": 0.614,
+      "ci95_50": [
+       0.562,
+       0.664
+      ],
+      "median_width_abs": {
+       "50": 6115.373,
+       "80": 12374.254
+      },
+      "median_width_rel": {
+       "50": 0.431,
+       "80": 0.881
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "not met",
+      "gap_50": 0.014,
+      "horizon_basis": "years 1-5 after the origin (as scored before D-324)",
+      "ci95_80_origin_block": [
+       0.845,
+       0.943
+      ],
+      "ci95_50_origin_block": [
+       0.538,
+       0.695
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: outside the band by 0.014, within the 3-point margin and 2 SEs (0.052)"
+       },
+       "protocol_v2": {
+        "80": "fail: outside the 75-85% target by 0.047 (point estimate; rows 544 of 100; clusters 50 of 10; independent periods 3 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "state",
+      "horizon": "horizon year 2",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h1_5.json (years 1-5 after the origin (as scored before D-324); origins 2010-2020, rolling-origin widths)",
+      "n_obs": 544,
+      "n_independent_cases": 50,
+      "n_folds": 544,
+      "coverage_80": 0.892,
+      "ci95_80": [
+       0.854,
+       0.925
+      ],
+      "coverage_50": 0.612,
+      "ci95_50": [
+       0.562,
+       0.659
+      ],
+      "median_width_abs": {
+       "50": 5704.116,
+       "80": 11429.988
+      },
+      "median_width_rel": {
+       "50": 0.398,
+       "80": 0.83
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "not met",
+      "gap_50": 0.012,
+      "horizon_basis": "years 1-5 after the origin (as scored before D-324)",
+      "ci95_80_origin_block": [
+       0.831,
+       0.945
+      ],
+      "ci95_50_origin_block": [
+       0.53,
+       0.686
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: outside the band by 0.012, within the 3-point margin and 2 SEs (0.049)"
+       },
+       "protocol_v2": {
+        "80": "fail: outside the 75-85% target by 0.042 (point estimate; rows 544 of 100; clusters 50 of 10; independent periods 3 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "state",
+      "horizon": "horizon year 3",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h1_5.json (years 1-5 after the origin (as scored before D-324); origins 2010-2020, rolling-origin widths)",
+      "n_obs": 544,
+      "n_independent_cases": 50,
+      "n_folds": 544,
+      "coverage_80": 0.842,
+      "ci95_80": [
+       0.796,
+       0.883
+      ],
+      "coverage_50": 0.563,
+      "ci95_50": [
+       0.511,
+       0.614
+      ],
+      "median_width_abs": {
+       "50": 5394.456,
+       "80": 11186.278
+      },
+      "median_width_rel": {
+       "50": 0.395,
+       "80": 0.819
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 1-5 after the origin (as scored before D-324)",
+      "ci95_80_origin_block": [
+       0.707,
+       0.967
+      ],
+      "ci95_50_origin_block": [
+       0.414,
+       0.71
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "pass: inside the 75-85% target (point estimate; rows 544 of 100; clusters 50 of 10; independent periods 3 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "state",
+      "horizon": "horizon year 4",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h1_5.json (years 1-5 after the origin (as scored before D-324); origins 2010-2020, rolling-origin widths)",
+      "n_obs": 544,
+      "n_independent_cases": 50,
+      "n_folds": 544,
+      "coverage_80": 0.8,
+      "ci95_80": [
+       0.749,
+       0.849
+      ],
+      "coverage_50": 0.546,
+      "ci95_50": [
+       0.489,
+       0.604
+      ],
+      "median_width_abs": {
+       "50": 5454.311,
+       "80": 11244.014
+      },
+      "median_width_rel": {
+       "50": 0.403,
+       "80": 0.828
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 1-5 after the origin (as scored before D-324)",
+      "ci95_80_origin_block": [
+       0.646,
+       0.945
+      ],
+      "ci95_50_origin_block": [
+       0.37,
+       0.713
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "pass: inside the 75-85% target (point estimate; rows 544 of 100; clusters 50 of 10; independent periods 3 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "state",
+      "horizon": "horizon year 5",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h1_5.json (years 1-5 after the origin (as scored before D-324); origins 2010-2020, rolling-origin widths)",
+      "n_obs": 544,
+      "n_independent_cases": 50,
+      "n_folds": 544,
+      "coverage_80": 0.778,
+      "ci95_80": [
+       0.728,
+       0.828
+      ],
+      "coverage_50": 0.528,
+      "ci95_50": [
+       0.469,
+       0.587
+      ],
+      "median_width_abs": {
+       "50": 5970.331,
+       "80": 12127.206
+      },
+      "median_width_rel": {
+       "50": 0.442,
+       "80": 0.895
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 1-5 after the origin (as scored before D-324)",
+      "ci95_80_origin_block": [
+       0.618,
+       0.928
+      ],
+      "ci95_50_origin_block": [
+       0.346,
+       0.704
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "pass: inside the 75-85% target (point estimate; rows 544 of 100; clusters 50 of 10; independent periods 3 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     }
+    ],
+    "pairs": [
+     {
+      "part": "county 80% interval score, model minus avg5",
+      "criterion": 2,
+      "model_minus_benchmark": -0.034,
+      "se_clustered_by_state": 0.027,
+      "verdict_E058": "ties",
+      "ci95_origin_block": [
+       -0.1226,
+       0.0422
+      ],
+      "origin_block_excludes_zero": false,
+      "n": 32626
+     },
+     {
+      "part": "county 80% interval score, model minus last3",
+      "criterion": 2,
+      "model_minus_benchmark": -0.0823,
+      "se_clustered_by_state": 0.017,
+      "verdict_E058": "beats",
+      "ci95_origin_block": [
+       -0.095,
+       -0.0696
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 32626
+     },
+     {
+      "part": "county 80% interval score, model minus last1",
+      "criterion": 2,
+      "model_minus_benchmark": -0.7384,
+      "se_clustered_by_state": 0.088,
+      "verdict_E058": "beats",
+      "ci95_origin_block": [
+       -0.7963,
+       -0.6826
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 32626
+     },
+     {
+      "part": "county 80% interval score, model minus drift",
+      "criterion": 2,
+      "model_minus_benchmark": -3.023,
+      "se_clustered_by_state": 0.1795,
+      "verdict_E058": "beats",
+      "ci95_origin_block": [
+       -3.6262,
+       -2.475
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 32626
+     },
+     {
+      "part": "county 80% interval score, model minus trend10",
+      "criterion": 2,
+      "model_minus_benchmark": -9.1211,
+      "se_clustered_by_state": 0.8432,
+      "verdict_E058": "beats",
+      "ci95_origin_block": [
+       -14.1355,
+       -4.4193
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 32626
+     },
+     {
+      "part": "county mean absolute log error, model minus avg5",
+      "criterion": 3,
+      "model_minus_benchmark": -0.0205,
+      "se_clustered_by_state": 0.0046,
+      "verdict_E058": "beats",
+      "ci95_origin_block": [
+       -0.0377,
+       -0.003
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 32626
+     },
+     {
+      "part": "county mean absolute log error, model minus last3",
+      "criterion": 3,
+      "model_minus_benchmark": -0.0012,
+      "se_clustered_by_state": 0.0008,
+      "verdict_E058": "ties",
+      "ci95_origin_block": [
+       -0.0017,
+       -0.0007
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 32626
+     },
+     {
+      "part": "county mean absolute log error, model minus last1",
+      "criterion": 3,
+      "model_minus_benchmark": -0.0499,
+      "se_clustered_by_state": 0.0077,
+      "verdict_E058": "beats",
+      "ci95_origin_block": [
+       -0.0661,
+       -0.0344
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 32626
+     },
+     {
+      "part": "county mean absolute log error, model minus drift",
+      "criterion": 3,
+      "model_minus_benchmark": -0.4518,
+      "se_clustered_by_state": 0.0318,
+      "verdict_E058": "beats",
+      "ci95_origin_block": [
+       -0.5197,
+       -0.3864
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 32626
+     },
+     {
+      "part": "county mean absolute log error, model minus trend10",
+      "criterion": 3,
+      "model_minus_benchmark": -1.007,
+      "se_clustered_by_state": 0.0862,
+      "verdict_E058": "beats",
+      "ci95_origin_block": [
+       -1.6598,
+       -0.4032
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 32626
+     },
+     {
+      "part": "state mean absolute log error, model minus avg5",
+      "criterion": 3,
+      "model_minus_benchmark": -0.0918,
+      "se_state_bootstrap": 0.0137,
+      "ci95_state_cluster": [
+       -0.1195,
+       -0.0651
+      ],
+      "ci95_origin_block": [
+       -0.1451,
+       -0.0388
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 544
+     },
+     {
+      "part": "state mean absolute log error, model minus last3",
+      "criterion": 3,
+      "model_minus_benchmark": -0.0708,
+      "se_state_bootstrap": 0.0125,
+      "ci95_state_cluster": [
+       -0.0954,
+       -0.0461
+      ],
+      "ci95_origin_block": [
+       -0.1026,
+       -0.0406
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 544
+     },
+     {
+      "part": "state mean absolute log error, model minus last1",
+      "criterion": 3,
+      "model_minus_benchmark": -0.0274,
+      "se_state_bootstrap": 0.0113,
+      "ci95_state_cluster": [
+       -0.0488,
+       -0.0051
+      ],
+      "ci95_origin_block": [
+       -0.0605,
+       0.003
+      ],
+      "origin_block_excludes_zero": false,
+      "n": 544
+     },
+     {
+      "part": "state mean absolute log error, model minus drift",
+      "criterion": 3,
+      "model_minus_benchmark": -0.2042,
+      "se_state_bootstrap": 0.0226,
+      "ci95_state_cluster": [
+       -0.2499,
+       -0.1596
+      ],
+      "ci95_origin_block": [
+       -0.2929,
+       -0.1253
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 544
+     },
+     {
+      "part": "state mean absolute log error, model minus trend10",
+      "criterion": 3,
+      "model_minus_benchmark": -0.5953,
+      "se_state_bootstrap": 0.0496,
+      "ci95_state_cluster": [
+       -0.6908,
+       -0.4992
+      ],
+      "ci95_origin_block": [
+       -1.102,
+       -0.1244
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 544
+     }
+    ],
+    "by_size_band_as_of": {
+     "under_20": {
+      "coverage_80": 0.433,
+      "interval_score_80": 5.638,
+      "bias_median_signed": 0.255,
+      "counties": 4904
+     },
+     "20_to_100": {
+      "coverage_80": 0.751,
+      "interval_score_80": 3.334,
+      "bias_median_signed": 0.14,
+      "counties": 6734
+     },
+     "over_100": {
+      "coverage_80": 0.869,
+      "interval_score_80": 2.116,
+      "bias_median_signed": 0.192,
+      "counties": 20988
+     }
+    },
+    "size_band_definition": "by_size_band: the county's as-of size at the origin, permits in the five years before it (the avg5 point; D-207, D-324): under 20, 20 to 100, over 100",
+    "bias_median_signed": 0.188,
+    "dropped": {
+     "2010": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52",
+       "09"
+      ],
+      "counties_dropped_missing_fit_window_year": 64,
+      "counties_in_skipped_states": 13,
+      "counties_fitted_without_all_outcome_years": 19,
+      "share_of_fit_window_units_dropped": 0.0073,
+      "share_of_fit_window_units_in_skipped_states": 0.0063
+     },
+     "2011": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52",
+       "09"
+      ],
+      "counties_dropped_missing_fit_window_year": 62,
+      "counties_in_skipped_states": 13,
+      "counties_fitted_without_all_outcome_years": 21,
+      "share_of_fit_window_units_dropped": 0.0077,
+      "share_of_fit_window_units_in_skipped_states": 0.0069
+     },
+     "2012": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52",
+       "09"
+      ],
+      "counties_dropped_missing_fit_window_year": 62,
+      "counties_in_skipped_states": 13,
+      "counties_fitted_without_all_outcome_years": 22,
+      "share_of_fit_window_units_dropped": 0.0082,
+      "share_of_fit_window_units_in_skipped_states": 0.0075
+     },
+     "2013": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52",
+       "09"
+      ],
+      "counties_dropped_missing_fit_window_year": 69,
+      "counties_in_skipped_states": 13,
+      "counties_fitted_without_all_outcome_years": 18,
+      "share_of_fit_window_units_dropped": 0.0006,
+      "share_of_fit_window_units_in_skipped_states": 0.0081
+     },
+     "2014": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52"
+      ],
+      "counties_dropped_missing_fit_window_year": 70,
+      "counties_in_skipped_states": 4,
+      "counties_fitted_without_all_outcome_years": 20,
+      "share_of_fit_window_units_dropped": 0.0007,
+      "share_of_fit_window_units_in_skipped_states": 0.0033
+     },
+     "2015": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52"
+      ],
+      "counties_dropped_missing_fit_window_year": 99,
+      "counties_in_skipped_states": 4,
+      "counties_fitted_without_all_outcome_years": 7,
+      "share_of_fit_window_units_dropped": 0.0008,
+      "share_of_fit_window_units_in_skipped_states": 0.0035
+     },
+     "2016": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52"
+      ],
+      "counties_dropped_missing_fit_window_year": 99,
+      "counties_in_skipped_states": 4,
+      "counties_fitted_without_all_outcome_years": 9,
+      "share_of_fit_window_units_dropped": 0.0009,
+      "share_of_fit_window_units_in_skipped_states": 0.0038
+     },
+     "2017": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52"
+      ],
+      "counties_dropped_missing_fit_window_year": 94,
+      "counties_in_skipped_states": 4,
+      "counties_fitted_without_all_outcome_years": 11,
+      "share_of_fit_window_units_dropped": 0.0003,
+      "share_of_fit_window_units_in_skipped_states": 0.0042
+     },
+     "2018": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52"
+      ],
+      "counties_dropped_missing_fit_window_year": 73,
+      "counties_in_skipped_states": 4,
+      "counties_fitted_without_all_outcome_years": 13,
+      "share_of_fit_window_units_dropped": 0.0015,
+      "share_of_fit_window_units_in_skipped_states": 0.0045
+     },
+     "2019": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52"
+      ],
+      "counties_dropped_missing_fit_window_year": 75,
+      "counties_in_skipped_states": 4,
+      "counties_fitted_without_all_outcome_years": 56,
+      "share_of_fit_window_units_dropped": 0.0014,
+      "share_of_fit_window_units_in_skipped_states": 0.0049
+     },
+     "2020": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52"
+      ],
+      "counties_dropped_missing_fit_window_year": 79,
+      "counties_in_skipped_states": 4,
+      "counties_fitted_without_all_outcome_years": 53,
+      "share_of_fit_window_units_dropped": 0.0013,
+      "share_of_fit_window_units_in_skipped_states": 0.0053
+     }
+    },
+    "county_successors": {
+     "decision": "D-239 (production rule), D-324 (back-test)",
+     "file": "validation/county_successors.json",
+     "sha256": "1fefa1d792b74a3b6b202ba7e20bbb071dd6dd4891fd3890994ebe3ba429c292",
+     "old_codes_mapped": [
+      "02201",
+      "02232",
+      "02261",
+      "02270",
+      "02280"
+     ],
+     "county_years_mapped": 175,
+     "county_years_not_mapped_current_county_has_own_row": 23,
+     "scored_rows_with_a_mapped_county_year": 19
+    }
+   },
+   "h2_6": {
+    "label": "years 2-6 after the origin (the published horizon)",
+    "scored_origins": [
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019
+    ],
+    "calibration_origins": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019
+    ],
+    "independent_periods": 2,
+    "coverage_rows": [
+     {
+      "level": "county",
+      "horizon": "five-year total",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h2_6.json (years 2-6 after the origin (the published horizon); origins 2011-2019, rolling-origin widths)",
+      "n_obs": 26660,
+      "n_independent_cases": 50,
+      "n_folds": 445,
+      "coverage_80": 0.773,
+      "ci95_80": [
+       0.738,
+       0.808
+      ],
+      "coverage_50": 0.503,
+      "ci95_50": [
+       0.461,
+       0.543
+      ],
+      "median_width_abs": {
+       "50": 197.813,
+       "80": 479.456
+      },
+      "median_width_rel": {
+       "50": 0.963,
+       "80": 2.366
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 2-6 after the origin (the published horizon)",
+      "ci95_80_origin_block": [
+       0.731,
+       0.816
+      ],
+      "ci95_50_origin_block": [
+       0.442,
+       0.564
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "insufficient evidence: below the calibration minimum (rows 26660 of 100; clusters 50 of 10; independent periods 2 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "county",
+      "horizon": "five-year total",
+      "breakdown": "type: rural",
+      "source": "validation/scoring_v4/humming_rows_h2_6.json (years 2-6 after the origin (the published horizon); origins 2011-2019, rolling-origin widths)",
+      "n_obs": 21086,
+      "n_independent_cases": 47,
+      "n_folds": 418,
+      "coverage_80": 0.773,
+      "ci95_80": [
+       0.73,
+       0.816
+      ],
+      "coverage_50": 0.489,
+      "ci95_50": [
+       0.443,
+       0.534
+      ],
+      "median_width_abs": {
+       "50": 117.417,
+       "80": 285.826
+      },
+      "median_width_rel": {
+       "50": 0.973,
+       "80": 2.414
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 2-6 after the origin (the published horizon)",
+      "ci95_80_origin_block": [
+       0.753,
+       0.793
+      ],
+      "ci95_50_origin_block": [
+       0.453,
+       0.525
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "insufficient evidence: below the calibration minimum (rows 21086 of 100; clusters 47 of 10; independent periods 2 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "county",
+      "horizon": "five-year total",
+      "breakdown": "type: suburban",
+      "source": "validation/scoring_v4/humming_rows_h2_6.json (years 2-6 after the origin (the published horizon); origins 2011-2019, rolling-origin widths)",
+      "n_obs": 4863,
+      "n_independent_cases": 46,
+      "n_folds": 411,
+      "coverage_80": 0.779,
+      "ci95_80": [
+       0.737,
+       0.823
+      ],
+      "coverage_50": 0.559,
+      "ci95_50": [
+       0.508,
+       0.614
+      ],
+      "median_width_abs": {
+       "50": 2150.974,
+       "80": 4428.249
+      },
+      "median_width_rel": {
+       "50": 0.767,
+       "80": 1.608
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 2-6 after the origin (the published horizon)",
+      "ci95_80_origin_block": [
+       0.646,
+       0.912
+      ],
+      "ci95_50_origin_block": [
+       0.385,
+       0.736
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "insufficient evidence: below the calibration minimum (rows 4863 of 100; clusters 46 of 10; independent periods 2 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "county",
+      "horizon": "five-year total",
+      "breakdown": "type: urban",
+      "source": "validation/scoring_v4/humming_rows_h2_6.json (years 2-6 after the origin (the published horizon); origins 2011-2019, rolling-origin widths)",
+      "n_obs": 711,
+      "n_independent_cases": 25,
+      "n_folds": 222,
+      "coverage_80": 0.738,
+      "ci95_80": [
+       0.713,
+       0.778
+      ],
+      "coverage_50": 0.543,
+      "ci95_50": [
+       0.502,
+       0.607
+      ],
+      "median_width_abs": {
+       "50": 5216.563,
+       "80": 10501.199
+      },
+      "median_width_rel": {
+       "50": 0.83,
+       "80": 1.831
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 2-6 after the origin (the published horizon)",
+      "ci95_80_origin_block": [
+       0.55,
+       0.934
+      ],
+      "ci95_50_origin_block": [
+       0.336,
+       0.749
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "insufficient evidence: below the calibration minimum (rows 711 of 100; clusters 25 of 10; independent periods 2 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "county",
+      "horizon": "horizon year 2",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h2_6.json (years 2-6 after the origin (the published horizon); origins 2011-2019, rolling-origin widths)",
+      "n_obs": 26660,
+      "n_independent_cases": 50,
+      "n_folds": 445,
+      "coverage_80": 0.865,
+      "ci95_80": [
+       0.844,
+       0.886
+      ],
+      "coverage_50": 0.639,
+      "ci95_50": [
+       0.612,
+       0.667
+      ],
+      "median_width_abs": {
+       "50": 45.34,
+       "80": 108.64
+      },
+      "median_width_rel": {
+       "50": 1.16,
+       "80": 2.731
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "not met",
+      "gap_50": 0.039,
+      "horizon_basis": "years 2-6 after the origin (the published horizon)",
+      "ci95_80_origin_block": [
+       0.842,
+       0.887
+      ],
+      "ci95_50_origin_block": [
+       0.59,
+       0.689
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "fail: outside the band by 0.039 (margin 0.02, 2 SEs 0.028)"
+       },
+       "protocol_v2": {
+        "80": "insufficient evidence: below the calibration minimum (rows 26660 of 100; clusters 50 of 10; independent periods 2 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "county",
+      "horizon": "horizon year 3",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h2_6.json (years 2-6 after the origin (the published horizon); origins 2011-2019, rolling-origin widths)",
+      "n_obs": 26660,
+      "n_independent_cases": 50,
+      "n_folds": 445,
+      "coverage_80": 0.829,
+      "ci95_80": [
+       0.807,
+       0.851
+      ],
+      "coverage_50": 0.573,
+      "ci95_50": [
+       0.545,
+       0.602
+      ],
+      "median_width_abs": {
+       "50": 42.937,
+       "80": 102.659
+      },
+      "median_width_rel": {
+       "50": 1.118,
+       "80": 2.641
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 2-6 after the origin (the published horizon)",
+      "ci95_80_origin_block": [
+       0.797,
+       0.861
+      ],
+      "ci95_50_origin_block": [
+       0.526,
+       0.626
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "insufficient evidence: below the calibration minimum (rows 26660 of 100; clusters 50 of 10; independent periods 2 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "county",
+      "horizon": "horizon year 4",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h2_6.json (years 2-6 after the origin (the published horizon); origins 2011-2019, rolling-origin widths)",
+      "n_obs": 26660,
+      "n_independent_cases": 50,
+      "n_folds": 445,
+      "coverage_80": 0.794,
+      "ci95_80": [
+       0.767,
+       0.82
+      ],
+      "coverage_50": 0.522,
+      "ci95_50": [
+       0.492,
+       0.552
+      ],
+      "median_width_abs": {
+       "50": 41.674,
+       "80": 99.591
+      },
+      "median_width_rel": {
+       "50": 1.105,
+       "80": 2.612
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 2-6 after the origin (the published horizon)",
+      "ci95_80_origin_block": [
+       0.756,
+       0.832
+      ],
+      "ci95_50_origin_block": [
+       0.475,
+       0.568
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "insufficient evidence: below the calibration minimum (rows 26660 of 100; clusters 50 of 10; independent periods 2 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "county",
+      "horizon": "horizon year 5",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h2_6.json (years 2-6 after the origin (the published horizon); origins 2011-2019, rolling-origin widths)",
+      "n_obs": 26660,
+      "n_independent_cases": 50,
+      "n_folds": 445,
+      "coverage_80": 0.771,
+      "ci95_80": [
+       0.743,
+       0.799
+      ],
+      "coverage_50": 0.493,
+      "ci95_50": [
+       0.462,
+       0.527
+      ],
+      "median_width_abs": {
+       "50": 41.887,
+       "80": 100.465
+      },
+      "median_width_rel": {
+       "50": 1.123,
+       "80": 2.652
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 2-6 after the origin (the published horizon)",
+      "ci95_80_origin_block": [
+       0.732,
+       0.809
+      ],
+      "ci95_50_origin_block": [
+       0.443,
+       0.543
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "insufficient evidence: below the calibration minimum (rows 26660 of 100; clusters 50 of 10; independent periods 2 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "county",
+      "horizon": "horizon year 6",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h2_6.json (years 2-6 after the origin (the published horizon); origins 2011-2019, rolling-origin widths)",
+      "n_obs": 26660,
+      "n_independent_cases": 50,
+      "n_folds": 445,
+      "coverage_80": 0.763,
+      "ci95_80": [
+       0.734,
+       0.792
+      ],
+      "coverage_50": 0.482,
+      "ci95_50": [
+       0.451,
+       0.514
+      ],
+      "median_width_abs": {
+       "50": 43.436,
+       "80": 103.895
+      },
+      "median_width_rel": {
+       "50": 1.175,
+       "80": 2.752
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 2-6 after the origin (the published horizon)",
+      "ci95_80_origin_block": [
+       0.716,
+       0.803
+      ],
+      "ci95_50_origin_block": [
+       0.427,
+       0.543
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "insufficient evidence: below the calibration minimum (rows 26660 of 100; clusters 50 of 10; independent periods 2 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "state",
+      "horizon": "five-year total",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h2_6.json (years 2-6 after the origin (the published horizon); origins 2011-2019, rolling-origin widths)",
+      "n_obs": 445,
+      "n_independent_cases": 50,
+      "n_folds": 445,
+      "coverage_80": 0.778,
+      "ci95_80": [
+       0.716,
+       0.836
+      ],
+      "coverage_50": 0.51,
+      "ci95_50": [
+       0.436,
+       0.581
+      ],
+      "median_width_abs": {
+       "50": 25750.205,
+       "80": 55167.198
+      },
+      "median_width_rel": {
+       "50": 0.359,
+       "80": 0.769
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 2-6 after the origin (the published horizon)",
+      "ci95_80_origin_block": [
+       0.665,
+       0.888
+      ],
+      "ci95_50_origin_block": [
+       0.391,
+       0.63
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "insufficient evidence: below the calibration minimum (rows 445 of 100; clusters 50 of 10; independent periods 2 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "state",
+      "horizon": "horizon year 2",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h2_6.json (years 2-6 after the origin (the published horizon); origins 2011-2019, rolling-origin widths)",
+      "n_obs": 445,
+      "n_independent_cases": 50,
+      "n_folds": 445,
+      "coverage_80": 0.921,
+      "ci95_80": [
+       0.883,
+       0.953
+      ],
+      "coverage_50": 0.613,
+      "ci95_50": [
+       0.553,
+       0.673
+      ],
+      "median_width_abs": {
+       "50": 6911.097,
+       "80": 14603.946
+      },
+      "median_width_rel": {
+       "50": 0.465,
+       "80": 0.967
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "not met",
+      "gap_80": 0.021,
+      "status_50": "not met",
+      "gap_50": 0.013,
+      "horizon_basis": "years 2-6 after the origin (the published horizon)",
+      "ci95_80_origin_block": [
+       0.912,
+       0.933
+      ],
+      "ci95_50_origin_block": [
+       0.576,
+       0.651
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: outside the band by 0.021, within the 3-point margin and 2 SEs (0.036)",
+        "50": "pass: outside the band by 0.013, within the 3-point margin and 2 SEs (0.061)"
+       },
+       "protocol_v2": {
+        "80": "insufficient evidence: below the calibration minimum (rows 445 of 100; clusters 50 of 10; independent periods 2 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "state",
+      "horizon": "horizon year 3",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h2_6.json (years 2-6 after the origin (the published horizon); origins 2011-2019, rolling-origin widths)",
+      "n_obs": 445,
+      "n_independent_cases": 50,
+      "n_folds": 445,
+      "coverage_80": 0.892,
+      "ci95_80": [
+       0.85,
+       0.931
+      ],
+      "coverage_50": 0.578,
+      "ci95_50": [
+       0.513,
+       0.635
+      ],
+      "median_width_abs": {
+       "50": 6466.326,
+       "80": 13234.022
+      },
+      "median_width_rel": {
+       "50": 0.441,
+       "80": 0.912
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 2-6 after the origin (the published horizon)",
+      "ci95_80_origin_block": [
+       0.828,
+       0.955
+      ],
+      "ci95_50_origin_block": [
+       0.506,
+       0.649
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "insufficient evidence: below the calibration minimum (rows 445 of 100; clusters 50 of 10; independent periods 2 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "state",
+      "horizon": "horizon year 4",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h2_6.json (years 2-6 after the origin (the published horizon); origins 2011-2019, rolling-origin widths)",
+      "n_obs": 445,
+      "n_independent_cases": 50,
+      "n_folds": 445,
+      "coverage_80": 0.816,
+      "ci95_80": [
+       0.769,
+       0.862
+      ],
+      "coverage_50": 0.53,
+      "ci95_50": [
+       0.471,
+       0.589
+      ],
+      "median_width_abs": {
+       "50": 6197.069,
+       "80": 12745.936
+      },
+      "median_width_rel": {
+       "50": 0.426,
+       "80": 0.891
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 2-6 after the origin (the published horizon)",
+      "ci95_80_origin_block": [
+       0.687,
+       0.942
+      ],
+      "ci95_50_origin_block": [
+       0.394,
+       0.665
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "insufficient evidence: below the calibration minimum (rows 445 of 100; clusters 50 of 10; independent periods 2 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "state",
+      "horizon": "horizon year 5",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h2_6.json (years 2-6 after the origin (the published horizon); origins 2011-2019, rolling-origin widths)",
+      "n_obs": 445,
+      "n_independent_cases": 50,
+      "n_folds": 445,
+      "coverage_80": 0.78,
+      "ci95_80": [
+       0.723,
+       0.831
+      ],
+      "coverage_50": 0.503,
+      "ci95_50": [
+       0.438,
+       0.569
+      ],
+      "median_width_abs": {
+       "50": 6219.096,
+       "80": 13246.591
+      },
+      "median_width_rel": {
+       "50": 0.435,
+       "80": 0.905
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 2-6 after the origin (the published horizon)",
+      "ci95_80_origin_block": [
+       0.649,
+       0.906
+      ],
+      "ci95_50_origin_block": [
+       0.362,
+       0.643
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "insufficient evidence: below the calibration minimum (rows 445 of 100; clusters 50 of 10; independent periods 2 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     },
+     {
+      "level": "state",
+      "horizon": "horizon year 6",
+      "breakdown": "all",
+      "source": "validation/scoring_v4/humming_rows_h2_6.json (years 2-6 after the origin (the published horizon); origins 2011-2019, rolling-origin widths)",
+      "n_obs": 445,
+      "n_independent_cases": 50,
+      "n_folds": 445,
+      "coverage_80": 0.762,
+      "ci95_80": [
+       0.698,
+       0.819
+      ],
+      "coverage_50": 0.497,
+      "ci95_50": [
+       0.436,
+       0.561
+      ],
+      "median_width_abs": {
+       "50": 6822.837,
+       "80": 13874.477
+      },
+      "median_width_rel": {
+       "50": 0.479,
+       "80": 0.976
+      },
+      "gating": false,
+      "gating_50": false,
+      "note": null,
+      "status_80": "met",
+      "gap_80": 0.0,
+      "status_50": "met",
+      "gap_50": 0.0,
+      "horizon_basis": "years 2-6 after the origin (the published horizon)",
+      "ci95_80_origin_block": [
+       0.628,
+       0.895
+      ],
+      "ci95_50_origin_block": [
+       0.375,
+       0.617
+      ],
+      "standards": {
+       "D-211": {
+        "80": "pass: inside the band",
+        "50": "pass: inside the band"
+       },
+       "protocol_v2": {
+        "80": "insufficient evidence: below the calibration minimum (rows 445 of 100; clusters 50 of 10; independent periods 2 of 3)",
+        "50": "v2: no target for 50% ranges"
+       }
+      }
+     }
+    ],
+    "pairs": [
+     {
+      "part": "county 80% interval score, model minus avg5",
+      "criterion": 2,
+      "model_minus_benchmark": 0.067,
+      "se_clustered_by_state": 0.0238,
+      "verdict_E058": "loses",
+      "ci95_origin_block": [
+       -0.0332,
+       0.1673
+      ],
+      "origin_block_excludes_zero": false,
+      "n": 26660
+     },
+     {
+      "part": "county 80% interval score, model minus last3",
+      "criterion": 2,
+      "model_minus_benchmark": -0.0964,
+      "se_clustered_by_state": 0.0193,
+      "verdict_E058": "beats",
+      "ci95_origin_block": [
+       -0.11,
+       -0.0838
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 26660
+     },
+     {
+      "part": "county 80% interval score, model minus last1",
+      "criterion": 2,
+      "model_minus_benchmark": -0.8121,
+      "se_clustered_by_state": 0.0926,
+      "verdict_E058": "beats",
+      "ci95_origin_block": [
+       -0.8817,
+       -0.7427
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 26660
+     },
+     {
+      "part": "county 80% interval score, model minus drift",
+      "criterion": 2,
+      "model_minus_benchmark": -5.1175,
+      "se_clustered_by_state": 0.3851,
+      "verdict_E058": "beats",
+      "ci95_origin_block": [
+       -6.0716,
+       -4.1651
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 26660
+     },
+     {
+      "part": "county 80% interval score, model minus trend10",
+      "criterion": 2,
+      "model_minus_benchmark": -13.6796,
+      "se_clustered_by_state": 1.1616,
+      "verdict_E058": "beats",
+      "ci95_origin_block": [
+       -20.273,
+       -7.0599
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 26660
+     },
+     {
+      "part": "county mean absolute log error, model minus avg5",
+      "criterion": 3,
+      "model_minus_benchmark": 0.0014,
+      "se_clustered_by_state": 0.0037,
+      "verdict_E058": "ties",
+      "ci95_origin_block": [
+       -0.0228,
+       0.0262
+      ],
+      "origin_block_excludes_zero": false,
+      "n": 26660
+     },
+     {
+      "part": "county mean absolute log error, model minus last3",
+      "criterion": 3,
+      "model_minus_benchmark": -0.001,
+      "se_clustered_by_state": 0.0009,
+      "verdict_E058": "ties",
+      "ci95_origin_block": [
+       -0.0017,
+       -0.0004
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 26660
+     },
+     {
+      "part": "county mean absolute log error, model minus last1",
+      "criterion": 3,
+      "model_minus_benchmark": -0.0532,
+      "se_clustered_by_state": 0.0078,
+      "verdict_E058": "beats",
+      "ci95_origin_block": [
+       -0.07,
+       -0.0384
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 26660
+     },
+     {
+      "part": "county mean absolute log error, model minus drift",
+      "criterion": 3,
+      "model_minus_benchmark": -0.6948,
+      "se_clustered_by_state": 0.057,
+      "verdict_E058": "beats",
+      "ci95_origin_block": [
+       -0.7946,
+       -0.5946
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 26660
+     },
+     {
+      "part": "county mean absolute log error, model minus trend10",
+      "criterion": 3,
+      "model_minus_benchmark": -1.4387,
+      "se_clustered_by_state": 0.1155,
+      "verdict_E058": "beats",
+      "ci95_origin_block": [
+       -2.2693,
+       -0.6051
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 26660
+     },
+     {
+      "part": "state mean absolute log error, model minus avg5",
+      "criterion": 3,
+      "model_minus_benchmark": -0.1082,
+      "se_state_bootstrap": 0.0179,
+      "ci95_state_cluster": [
+       -0.1418,
+       -0.0725
+      ],
+      "ci95_origin_block": [
+       -0.179,
+       -0.0364
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 445
+     },
+     {
+      "part": "state mean absolute log error, model minus last3",
+      "criterion": 3,
+      "model_minus_benchmark": -0.0854,
+      "se_state_bootstrap": 0.0161,
+      "ci95_state_cluster": [
+       -0.117,
+       -0.0541
+      ],
+      "ci95_origin_block": [
+       -0.124,
+       -0.0468
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 445
+     },
+     {
+      "part": "state mean absolute log error, model minus last1",
+      "criterion": 3,
+      "model_minus_benchmark": -0.0269,
+      "se_state_bootstrap": 0.015,
+      "ci95_state_cluster": [
+       -0.0554,
+       0.0038
+      ],
+      "ci95_origin_block": [
+       -0.0437,
+       -0.0102
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 445
+     },
+     {
+      "part": "state mean absolute log error, model minus drift",
+      "criterion": 3,
+      "model_minus_benchmark": -0.2618,
+      "se_state_bootstrap": 0.0305,
+      "ci95_state_cluster": [
+       -0.3207,
+       -0.2038
+      ],
+      "ci95_origin_block": [
+       -0.3435,
+       -0.1788
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 445
+     },
+     {
+      "part": "state mean absolute log error, model minus trend10",
+      "criterion": 3,
+      "model_minus_benchmark": -0.8016,
+      "se_state_bootstrap": 0.0656,
+      "ci95_state_cluster": [
+       -0.934,
+       -0.6761
+      ],
+      "ci95_origin_block": [
+       -1.4345,
+       -0.2056
+      ],
+      "origin_block_excludes_zero": true,
+      "n": 445
+     }
+    ],
+    "by_size_band_as_of": {
+     "under_20": {
+      "coverage_80": 0.437,
+      "interval_score_80": 5.914,
+      "bias_median_signed": 0.34,
+      "counties": 4059
+     },
+     "20_to_100": {
+      "coverage_80": 0.756,
+      "interval_score_80": 3.616,
+      "bias_median_signed": 0.187,
+      "counties": 5598
+     },
+     "over_100": {
+      "coverage_80": 0.86,
+      "interval_score_80": 2.385,
+      "bias_median_signed": 0.262,
+      "counties": 17003
+     }
+    },
+    "size_band_definition": "by_size_band: the county's as-of size at the origin, permits in the five years before it (the avg5 point; D-207, D-324): under 20, 20 to 100, over 100",
+    "bias_median_signed": 0.255,
+    "dropped": {
+     "2011": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52",
+       "09"
+      ],
+      "counties_dropped_missing_fit_window_year": 62,
+      "counties_in_skipped_states": 13,
+      "counties_fitted_without_all_outcome_years": 22,
+      "share_of_fit_window_units_dropped": 0.0077,
+      "share_of_fit_window_units_in_skipped_states": 0.0069
+     },
+     "2012": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52",
+       "09"
+      ],
+      "counties_dropped_missing_fit_window_year": 62,
+      "counties_in_skipped_states": 13,
+      "counties_fitted_without_all_outcome_years": 19,
+      "share_of_fit_window_units_dropped": 0.0082,
+      "share_of_fit_window_units_in_skipped_states": 0.0075
+     },
+     "2013": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52",
+       "09"
+      ],
+      "counties_dropped_missing_fit_window_year": 69,
+      "counties_in_skipped_states": 13,
+      "counties_fitted_without_all_outcome_years": 20,
+      "share_of_fit_window_units_dropped": 0.0006,
+      "share_of_fit_window_units_in_skipped_states": 0.0081
+     },
+     "2014": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52"
+      ],
+      "counties_dropped_missing_fit_window_year": 70,
+      "counties_in_skipped_states": 4,
+      "counties_fitted_without_all_outcome_years": 22,
+      "share_of_fit_window_units_dropped": 0.0007,
+      "share_of_fit_window_units_in_skipped_states": 0.0033
+     },
+     "2015": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52"
+      ],
+      "counties_dropped_missing_fit_window_year": 99,
+      "counties_in_skipped_states": 4,
+      "counties_fitted_without_all_outcome_years": 9,
+      "share_of_fit_window_units_dropped": 0.0008,
+      "share_of_fit_window_units_in_skipped_states": 0.0035
+     },
+     "2016": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52"
+      ],
+      "counties_dropped_missing_fit_window_year": 99,
+      "counties_in_skipped_states": 4,
+      "counties_fitted_without_all_outcome_years": 10,
+      "share_of_fit_window_units_dropped": 0.0009,
+      "share_of_fit_window_units_in_skipped_states": 0.0038
+     },
+     "2017": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52"
+      ],
+      "counties_dropped_missing_fit_window_year": 94,
+      "counties_in_skipped_states": 4,
+      "counties_fitted_without_all_outcome_years": 15,
+      "share_of_fit_window_units_dropped": 0.0003,
+      "share_of_fit_window_units_in_skipped_states": 0.0042
+     },
+     "2018": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52"
+      ],
+      "counties_dropped_missing_fit_window_year": 73,
+      "counties_in_skipped_states": 4,
+      "counties_fitted_without_all_outcome_years": 58,
+      "share_of_fit_window_units_dropped": 0.0015,
+      "share_of_fit_window_units_in_skipped_states": 0.0045
+     },
+     "2019": {
+      "states_skipped_without_full_fit_window": [
+       "11",
+       "43",
+       "52"
+      ],
+      "counties_dropped_missing_fit_window_year": 75,
+      "counties_in_skipped_states": 4,
+      "counties_fitted_without_all_outcome_years": 56,
+      "share_of_fit_window_units_dropped": 0.0014,
+      "share_of_fit_window_units_in_skipped_states": 0.0049
+     }
+    },
+    "county_successors": {
+     "decision": "D-239 (production rule), D-324 (back-test)",
+     "file": "validation/county_successors.json",
+     "sha256": "1fefa1d792b74a3b6b202ba7e20bbb071dd6dd4891fd3890994ebe3ba429c292",
+     "old_codes_mapped": [
+      "02201",
+      "02232",
+      "02261",
+      "02270",
+      "02280"
+     ],
+     "county_years_mapped": 175,
+     "county_years_not_mapped_current_county_has_own_row": 23,
+     "scored_rows_with_a_mapped_county_year": 20
+    }
+   }
+  }
+ },
  "summary": {
   "met": 2,
   "not met": 5,
@@ -5002,7 +7814,7 @@
   "validation/release_validation_states.json": "84f259b51c4f5609af906a8a717de3fff0d50885445d01b84538dc3fd7f57eb7",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
-  "validation/calibration_card.json": "0ff8299f9497c9dc7320350d02f64884d3e69b3be1263e221bf34ba09958908c",
+  "validation/calibration_card.json": "f652c189108ab262454bcdab876f22471a7072bd686e47bf4fb0534e3efee6b3",
   "validation/retrocasts/fresh_cases.json": "92e80f0ea2d93e23275b58a29b0d6ccb11c88d2c305a26be80e8d55af21d311c",
   "validation/sensitivity_sobol.json": "d5ffbcfb1f4dd8d4f332be32084832f5b4670875cc415de48e2e5ec25b622e71",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",
@@ -5013,6 +7825,12 @@
   "validation/experiments/e108c/power.json": "6eaf7328430e6d4ab4afacd5e6f6d99c915d097070dd29d22aace8502f54dc90",
   "validation/experiments/e107/diagnosis.json": "0bc42f7f13252a3f64536ad3576089ff4c2385b75a9abb59deee2497fd1ee020",
   "validation/experiments/d207/eval_breakdowns.json": "4c5d559fc5b5c7085a538c225926fc6abae19175da1bd0ab60f44efe25f9cb34",
+  "validation/builder_rule.json": "3eab842ef4c7f9acfb112864329148d8c735b397745055b3a8c62299db583816",
+  "validation/scoring_v4/benchmarks_h1_5.json": "263fc1d34355ddc0dbd9c7179b405565e1c0596a7859471b9b4c3fe968e35a45",
+  "validation/scoring_v4/humming_rows_h1_5.json": "31f2bf0fae25bec27462d3578819c4e2b3f2090e39e3a395d91912898dfd7a0e",
+  "validation/scoring_v4/benchmarks_h2_6.json": "542ddce3d82a290e1c5c2800423e8c91ceb6cea8be14dbd5569088d16494d99c",
+  "validation/scoring_v4/humming_rows_h2_6.json": "1c29254417af53130b2800aa2156745b4a3e1a7d27e41eecd71a575f2fb08a13",
+  "validation/scoring_v4/manifest.json": "99ee3adc41523edd93bf36fd415aa3ffa40d979976edae3f6b4e95f334d9b730",
   "validation/retrocasts/ca_adu_2017/quantiles.json": "89d20e62de021a4de3f8f6b36733a6b3457974e2a1140ff8f8a846bb09843f00",
   "validation/retrocasts/mpls_2040_2019/quantiles.json": "ca1bd641c538dbe977a96e8954cef3b1651eb927b008b0e1bc201eef488d8b72",
   "validation/retrocasts/nh_adu_2017/quantiles.json": "4ef15099914aeb84ab8f8a7ecda2a49fe7bc193b95ea30f5ee08e30ba54e7926",

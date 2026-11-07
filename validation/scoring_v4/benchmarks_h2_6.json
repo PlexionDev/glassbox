@@ -1,0 +1,5029 @@
+{
+ "settings": {
+  "start_level": "yaml",
+  "damping": "yaml",
+  "shock_scale": 1,
+  "origins": [
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019
+  ],
+  "anchor": {
+   "source": "assumptions/baseline.yaml anchor_* (production)",
+   "settings": {
+    "all": {
+     "weight": 1,
+     "pooling_k": 0
+    }
+   }
+  },
+  "calibration": {
+   "file": [
+    "validation/scoring_v4/cal_h2_6_a.json",
+    "validation/scoring_v4/cal_h2_6_b.json"
+   ],
+   "sha256": [
+    "0689b65c64b83011733e2192b857f7ed06c573cb749eb5527a21ec3089a12ca6",
+    "23f3a74bb8128f602bcb1b99c92150f25b463358b659a4686e606b89eb555601"
+   ],
+   "committed_unchanged": true,
+   "origins_in_pool": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+   ],
+   "mode": "rolling origin (only rows whose outcome window ended by the scored origin, D-206)"
+  },
+  "independence": 1,
+  "pools": {
+   "2011": {
+    "origins": [
+     2005
+    ],
+    "n_by_type": {
+     "rural": 2350,
+     "suburban": 538,
+     "urban": 78
+    }
+   },
+   "2012": {
+    "origins": [
+     2005,
+     2006
+    ],
+    "n_by_type": {
+     "rural": 4711,
+     "suburban": 1076,
+     "urban": 156
+    }
+   },
+   "2013": {
+    "origins": [
+     2005,
+     2006,
+     2007
+    ],
+    "n_by_type": {
+     "rural": 7074,
+     "suburban": 1614,
+     "urban": 234
+    }
+   },
+   "2014": {
+    "origins": [
+     2005,
+     2006,
+     2007,
+     2008
+    ],
+    "n_by_type": {
+     "rural": 9437,
+     "suburban": 2152,
+     "urban": 312
+    }
+   },
+   "2015": {
+    "origins": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009
+    ],
+    "n_by_type": {
+     "rural": 11786,
+     "suburban": 2690,
+     "urban": 390
+    }
+   },
+   "2016": {
+    "origins": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010
+    ],
+    "n_by_type": {
+     "rural": 14137,
+     "suburban": 3228,
+     "urban": 468
+    }
+   },
+   "2017": {
+    "origins": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011
+    ],
+    "n_by_type": {
+     "rural": 16487,
+     "suburban": 3766,
+     "urban": 546
+    }
+   },
+   "2018": {
+    "origins": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012
+    ],
+    "n_by_type": {
+     "rural": 18841,
+     "suburban": 4303,
+     "urban": 624
+    }
+   },
+   "2019": {
+    "origins": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013
+    ],
+    "n_by_type": {
+     "rural": 21188,
+     "suburban": 4841,
+     "urban": 702
+    }
+   }
+  },
+  "scoring": "D-324",
+  "bridge_years": 1,
+  "early_permits": {
+   "file": "data/asof/ca_adu_2017/permits_county_annual.parquet",
+   "sha256": "3d0d9ae5e0d365ac51d9800dd6674374caf99cb5483ad72db2a81c7ee7023feb",
+   "years": [
+    1990,
+    1999
+   ]
+  },
+  "sealed_excluded": {
+   "county_years_dropped": 114,
+   "file": "validation/sealed_county_years.json",
+   "geography": "county",
+   "rules": [
+    "Wake County NC (Raleigh, TC-5-20 effective 2021-08-05): 37183* from 2021",
+    "Durham County NC (part of Raleigh): 37063* from 2021",
+    "Kent County MI (Grand Rapids; sealed from 2018 as in sealed_places): 26081* from 2018",
+    "Spokane County WA (Spokane, reform year 2022): 53063* from 2022",
+    "Montana, every county (reserve cases SB 323 and SB 528; place files sealed from 2024): 30* from 2024"
+   ]
+  },
+  "states_skipped_without_full_fit_window": {
+   "2011": [
+    "11",
+    "43",
+    "52",
+    "09"
+   ],
+   "2012": [
+    "11",
+    "43",
+    "52",
+    "09"
+   ],
+   "2013": [
+    "11",
+    "43",
+    "52",
+    "09"
+   ],
+   "2014": [
+    "11",
+    "43",
+    "52"
+   ],
+   "2015": [
+    "11",
+    "43",
+    "52"
+   ],
+   "2016": [
+    "11",
+    "43",
+    "52"
+   ],
+   "2017": [
+    "11",
+    "43",
+    "52"
+   ],
+   "2018": [
+    "11",
+    "43",
+    "52"
+   ],
+   "2019": [
+    "11",
+    "43",
+    "52"
+   ]
+  },
+  "statewide_states_summed_over_counties_with_outcomes": {
+   "2011": [
+    "02 (18/24)",
+    "28 (79/80)",
+    "30 (46/56)",
+    "40 (74/76)",
+    "48 (219/221)",
+    "51 (133/134)"
+   ],
+   "2012": [
+    "02 (23/24)",
+    "26 (83/84)",
+    "28 (79/80)",
+    "30 (46/56)",
+    "35 (19/20)",
+    "40 (74/76)",
+    "48 (219/221)",
+    "51 (133/134)"
+   ],
+   "2013": [
+    "02 (18/19)",
+    "21 (92/93)",
+    "26 (83/84)",
+    "28 (79/80)",
+    "30 (45/56)",
+    "35 (19/20)",
+    "40 (74/76)",
+    "48 (219/221)"
+   ],
+   "2014": [
+    "02 (18/19)",
+    "21 (92/93)",
+    "26 (83/84)",
+    "28 (79/80)",
+    "30 (45/56)",
+    "35 (18/20)",
+    "40 (74/76)",
+    "48 (219/221)",
+    "51 (132/133)"
+   ],
+   "2015": [
+    "21 (92/93)",
+    "26 (83/84)",
+    "30 (45/47)",
+    "35 (18/20)",
+    "37 (98/100)",
+    "51 (132/133)"
+   ],
+   "2016": [
+    "21 (92/93)",
+    "26 (83/84)",
+    "30 (45/47)",
+    "35 (18/20)",
+    "37 (98/100)",
+    "51 (132/133)",
+    "53 (38/39)"
+   ],
+   "2017": [
+    "02 (19/20)",
+    "21 (90/93)",
+    "26 (83/84)",
+    "28 (78/79)",
+    "30 (45/46)",
+    "35 (18/22)",
+    "37 (98/100)",
+    "51 (132/133)",
+    "53 (38/39)"
+   ],
+   "2018": [
+    "02 (19/20)",
+    "21 (93/96)",
+    "28 (78/79)",
+    "30 (0/46)",
+    "35 (18/21)",
+    "37 (98/100)",
+    "51 (132/133)",
+    "53 (38/39)"
+   ],
+   "2019": [
+    "02 (19/20)",
+    "21 (93/95)",
+    "28 (78/79)",
+    "30 (0/45)",
+    "35 (18/21)",
+    "37 (98/100)",
+    "51 (132/133)",
+    "53 (38/39)"
+   ]
+  },
+  "bootstrap_reps": 2000
+ },
+ "description": "Baseline back-test: five-year county permit totals from origins 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019; production baseline vs simple benchmarks (Stage A5; evaluation per E-058)",
+ "draws": 1000,
+ "definitions": {
+  "model": "production baseline: five-year median (p50); 80% range p10–p90",
+  "avg5": "last-5-year average × 5",
+  "last3": "last-3-year average × 5",
+  "last1": "last year × 5",
+  "drift": "drift: last year + h × mean one-year change over the 15-year fit window, each year floored at 0, summed",
+  "trend10": "10-year linear trend extrapolated, each year floored at 0, summed",
+  "size_band": "by_size_band: the county's as-of size at the origin, permits in the five years before it (the avg5 point; D-207, D-324): under 20, 20 to 100, over 100",
+  "horizon_years": "years 2 to 6 after the origin",
+  "errors": "log((actual + 1) ÷ (estimate + 1)); + = estimate too low",
+  "interval_score_80": "Gneiting & Raftery (2007) with alpha 0.2 on log(units + 1); lower is better",
+  "mase": "|actual − estimate| ÷ (5 × the county's mean absolute one-year change in annual units over its fit window)",
+  "vs_model": "paired benchmark − model score (> 0 = model better); SE clustered by state over all origins; state-block bootstrap 95% CI; verdict per E-058 (beats if > 1.96 SE and CI excludes 0)"
+ },
+ "all": {
+  "counties": 26660,
+  "states": 50,
+  "mase_counties": 26550,
+  "forecasters": {
+   "model": {
+    "mean_abs_log_error": 0.595,
+    "median_abs_log_error": 0.427,
+    "bias_median_signed": 0.255,
+    "mase_mean": 1.454,
+    "mase_median": 0.831,
+    "interval_score_80": 3.181,
+    "pinball_p10_p50_p90": 0.205,
+    "coverage_80": 0.773,
+    "coverage_80_se_by_state": 0.018
+   },
+   "avg5": {
+    "mean_abs_log_error": 0.593,
+    "median_abs_log_error": 0.441,
+    "bias_median_signed": 0.224,
+    "mase_mean": 1.495,
+    "mase_median": 0.85,
+    "interval_score_80": 3.114,
+    "pinball_p10_p50_p90": 0.203,
+    "coverage_80": 0.775,
+    "coverage_80_se_by_state": 0.018
+   },
+   "last3": {
+    "mean_abs_log_error": 0.596,
+    "median_abs_log_error": 0.429,
+    "bias_median_signed": 0.253,
+    "mase_mean": 1.455,
+    "mase_median": 0.83,
+    "interval_score_80": 3.277,
+    "pinball_p10_p50_p90": 0.209,
+    "coverage_80": 0.788,
+    "coverage_80_se_by_state": 0.017
+   },
+   "last1": {
+    "mean_abs_log_error": 0.648,
+    "median_abs_log_error": 0.43,
+    "bias_median_signed": 0.27,
+    "mase_mean": 1.468,
+    "mase_median": 0.84,
+    "interval_score_80": 3.993,
+    "pinball_p10_p50_p90": 0.241,
+    "coverage_80": 0.799,
+    "coverage_80_se_by_state": 0.017
+   },
+   "drift": {
+    "mean_abs_log_error": 1.29,
+    "median_abs_log_error": 0.851,
+    "bias_median_signed": 0.693,
+    "mase_mean": 1.935,
+    "mase_median": 1.333,
+    "interval_score_80": 8.299,
+    "pinball_p10_p50_p90": 0.492,
+    "coverage_80": 0.685,
+    "coverage_80_se_by_state": 0.013
+   },
+   "trend10": {
+    "mean_abs_log_error": 2.033,
+    "median_abs_log_error": 1.099,
+    "bias_median_signed": 0.836,
+    "mase_mean": 2.092,
+    "mase_median": 1.501,
+    "interval_score_80": 16.861,
+    "pinball_p10_p50_p90": 0.901,
+    "coverage_80": 0.587,
+    "coverage_80_se_by_state": 0.012
+   }
+  },
+  "vs_model": {
+   "avg5": {
+    "mean_abs_log_error": {
+     "benchmark_minus_model": -0.0014,
+     "se_clustered_by_state": 0.0037,
+     "states": 50,
+     "n": 26660,
+     "bootstrap_ci95": [
+      -0.0083,
+      0.0063
+     ],
+     "verdict": "ties"
+    },
+    "interval_score_80": {
+     "benchmark_minus_model": -0.067,
+     "se_clustered_by_state": 0.0238,
+     "states": 50,
+     "n": 26660,
+     "bootstrap_ci95": [
+      -0.1116,
+      -0.0206
+     ],
+     "verdict": "loses"
+    }
+   },
+   "last3": {
+    "mean_abs_log_error": {
+     "benchmark_minus_model": 0.001,
+     "se_clustered_by_state": 0.0009,
+     "states": 50,
+     "n": 26660,
+     "bootstrap_ci95": [
+      -0.0007,
+      0.0028
+     ],
+     "verdict": "ties"
+    },
+    "interval_score_80": {
+     "benchmark_minus_model": 0.0964,
+     "se_clustered_by_state": 0.0193,
+     "states": 50,
+     "n": 26660,
+     "bootstrap_ci95": [
+      0.0592,
+      0.1337
+     ],
+     "verdict": "beats"
+    }
+   },
+   "last1": {
+    "mean_abs_log_error": {
+     "benchmark_minus_model": 0.0532,
+     "se_clustered_by_state": 0.0078,
+     "states": 50,
+     "n": 26660,
+     "bootstrap_ci95": [
+      0.0363,
+      0.067
+     ],
+     "verdict": "beats"
+    },
+    "interval_score_80": {
+     "benchmark_minus_model": 0.8121,
+     "se_clustered_by_state": 0.0926,
+     "states": 50,
+     "n": 26660,
+     "bootstrap_ci95": [
+      0.6198,
+      0.9853
+     ],
+     "verdict": "beats"
+    }
+   },
+   "drift": {
+    "mean_abs_log_error": {
+     "benchmark_minus_model": 0.6948,
+     "se_clustered_by_state": 0.057,
+     "states": 50,
+     "n": 26660,
+     "bootstrap_ci95": [
+      0.5895,
+      0.8089
+     ],
+     "verdict": "beats"
+    },
+    "interval_score_80": {
+     "benchmark_minus_model": 5.1175,
+     "se_clustered_by_state": 0.3851,
+     "states": 50,
+     "n": 26660,
+     "bootstrap_ci95": [
+      4.4078,
+      5.8541
+     ],
+     "verdict": "beats"
+    }
+   },
+   "trend10": {
+    "mean_abs_log_error": {
+     "benchmark_minus_model": 1.4387,
+     "se_clustered_by_state": 0.1155,
+     "states": 50,
+     "n": 26660,
+     "bootstrap_ci95": [
+      1.229,
+      1.6896
+     ],
+     "verdict": "beats"
+    },
+    "interval_score_80": {
+     "benchmark_minus_model": 13.6796,
+     "se_clustered_by_state": 1.1616,
+     "states": 50,
+     "n": 26660,
+     "bootstrap_ci95": [
+      11.5259,
+      16.2153
+     ],
+     "verdict": "beats"
+    }
+   }
+  }
+ },
+ "by_origin": {
+  "2011": {
+   "counties": 2966,
+   "states": 49,
+   "mase_counties": 2958,
+   "forecasters": {
+    "model": {
+     "mean_abs_log_error": 0.592,
+     "median_abs_log_error": 0.439,
+     "bias_median_signed": 0.23,
+     "mase_mean": 1.282,
+     "mase_median": 0.632,
+     "interval_score_80": 3.201,
+     "pinball_p10_p50_p90": 0.205,
+     "coverage_80": 0.71,
+     "coverage_80_se_by_state": 0.016
+    },
+    "avg5": {
+     "mean_abs_log_error": 0.536,
+     "median_abs_log_error": 0.38,
+     "bias_median_signed": -0.05,
+     "mase_mean": 1.225,
+     "mase_median": 0.667,
+     "interval_score_80": 2.942,
+     "pinball_p10_p50_p90": 0.187,
+     "coverage_80": 0.763,
+     "coverage_80_se_by_state": 0.017
+    },
+    "last3": {
+     "mean_abs_log_error": 0.593,
+     "median_abs_log_error": 0.442,
+     "bias_median_signed": 0.233,
+     "mase_mean": 1.281,
+     "mase_median": 0.637,
+     "interval_score_80": 3.284,
+     "pinball_p10_p50_p90": 0.208,
+     "coverage_80": 0.726,
+     "coverage_80_se_by_state": 0.016
+    },
+    "last1": {
+     "mean_abs_log_error": 0.709,
+     "median_abs_log_error": 0.521,
+     "bias_median_signed": 0.367,
+     "mase_mean": 1.374,
+     "mase_median": 0.726,
+     "interval_score_80": 4.223,
+     "pinball_p10_p50_p90": 0.259,
+     "coverage_80": 0.698,
+     "coverage_80_se_by_state": 0.018
+    },
+    "drift": {
+     "mean_abs_log_error": 1.589,
+     "median_abs_log_error": 1.113,
+     "bias_median_signed": 1.021,
+     "mase_mean": 1.796,
+     "mase_median": 1.201,
+     "interval_score_80": 11.226,
+     "pinball_p10_p50_p90": 0.639,
+     "coverage_80": 0.483,
+     "coverage_80_se_by_state": 0.019
+    },
+    "trend10": {
+     "mean_abs_log_error": 2.581,
+     "median_abs_log_error": 1.765,
+     "bias_median_signed": 1.64,
+     "mase_mean": 2.045,
+     "mase_median": 1.422,
+     "interval_score_80": 20.838,
+     "pinball_p10_p50_p90": 1.125,
+     "coverage_80": 0.425,
+     "coverage_80_se_by_state": 0.022
+    }
+   },
+   "vs_model": {
+    "avg5": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": -0.056,
+      "se_clustered_by_state": 0.0137,
+      "states": 49,
+      "n": 2966,
+      "bootstrap_ci95": [
+       -0.0822,
+       -0.0282
+      ],
+      "verdict": "loses"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": -0.2594,
+      "se_clustered_by_state": 0.1028,
+      "states": 49,
+      "n": 2966,
+      "bootstrap_ci95": [
+       -0.4578,
+       -0.0635
+      ],
+      "verdict": "loses"
+     }
+    },
+    "last3": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0008,
+      "se_clustered_by_state": 0.0016,
+      "states": 49,
+      "n": 2966,
+      "bootstrap_ci95": [
+       -0.0025,
+       0.0041
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.0826,
+      "se_clustered_by_state": 0.0257,
+      "states": 49,
+      "n": 2966,
+      "bootstrap_ci95": [
+       0.0336,
+       0.1372
+      ],
+      "verdict": "beats"
+     }
+    },
+    "last1": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.1171,
+      "se_clustered_by_state": 0.0134,
+      "states": 49,
+      "n": 2966,
+      "bootstrap_ci95": [
+       0.0918,
+       0.1448
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 1.0213,
+      "se_clustered_by_state": 0.1509,
+      "states": 49,
+      "n": 2966,
+      "bootstrap_ci95": [
+       0.7371,
+       1.3158
+      ],
+      "verdict": "beats"
+     }
+    },
+    "drift": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.9975,
+      "se_clustered_by_state": 0.0865,
+      "states": 49,
+      "n": 2966,
+      "bootstrap_ci95": [
+       0.8395,
+       1.1754
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 8.025,
+      "se_clustered_by_state": 0.7385,
+      "states": 49,
+      "n": 2966,
+      "bootstrap_ci95": [
+       6.7145,
+       9.5556
+      ],
+      "verdict": "beats"
+     }
+    },
+    "trend10": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 1.9888,
+      "se_clustered_by_state": 0.2075,
+      "states": 49,
+      "n": 2966,
+      "bootstrap_ci95": [
+       1.6147,
+       2.4279
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 17.6367,
+      "se_clustered_by_state": 2.0526,
+      "states": 49,
+      "n": 2966,
+      "bootstrap_ci95": [
+       13.973,
+       21.9234
+      ],
+      "verdict": "beats"
+     }
+    }
+   }
+  },
+  "2012": {
+   "counties": 2969,
+   "states": 49,
+   "mase_counties": 2958,
+   "forecasters": {
+    "model": {
+     "mean_abs_log_error": 0.625,
+     "median_abs_log_error": 0.485,
+     "bias_median_signed": 0.288,
+     "mase_mean": 1.281,
+     "mase_median": 0.749,
+     "interval_score_80": 3.238,
+     "pinball_p10_p50_p90": 0.212,
+     "coverage_80": 0.699,
+     "coverage_80_se_by_state": 0.019
+    },
+    "avg5": {
+     "mean_abs_log_error": 0.569,
+     "median_abs_log_error": 0.428,
+     "bias_median_signed": 0.164,
+     "mase_mean": 1.222,
+     "mase_median": 0.723,
+     "interval_score_80": 2.983,
+     "pinball_p10_p50_p90": 0.194,
+     "coverage_80": 0.746,
+     "coverage_80_se_by_state": 0.017
+    },
+    "last3": {
+     "mean_abs_log_error": 0.624,
+     "median_abs_log_error": 0.482,
+     "bias_median_signed": 0.28,
+     "mase_mean": 1.28,
+     "mase_median": 0.755,
+     "interval_score_80": 3.313,
+     "pinball_p10_p50_p90": 0.214,
+     "coverage_80": 0.716,
+     "coverage_80_se_by_state": 0.018
+    },
+    "last1": {
+     "mean_abs_log_error": 0.685,
+     "median_abs_log_error": 0.483,
+     "bias_median_signed": 0.294,
+     "mase_mean": 1.32,
+     "mase_median": 0.774,
+     "interval_score_80": 4.047,
+     "pinball_p10_p50_p90": 0.249,
+     "coverage_80": 0.734,
+     "coverage_80_se_by_state": 0.018
+    },
+    "drift": {
+     "mean_abs_log_error": 1.513,
+     "median_abs_log_error": 1.033,
+     "bias_median_signed": 0.839,
+     "mase_mean": 1.779,
+     "mase_median": 1.239,
+     "interval_score_80": 10.386,
+     "pinball_p10_p50_p90": 0.598,
+     "coverage_80": 0.507,
+     "coverage_80_se_by_state": 0.02
+    },
+    "trend10": {
+     "mean_abs_log_error": 3.151,
+     "median_abs_log_error": 2.488,
+     "bias_median_signed": 2.462,
+     "mase_mean": 2.196,
+     "mase_median": 1.686,
+     "interval_score_80": 27.108,
+     "pinball_p10_p50_p90": 1.429,
+     "coverage_80": 0.336,
+     "coverage_80_se_by_state": 0.025
+    }
+   },
+   "vs_model": {
+    "avg5": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": -0.0555,
+      "se_clustered_by_state": 0.0096,
+      "states": 49,
+      "n": 2969,
+      "bootstrap_ci95": [
+       -0.073,
+       -0.0356
+      ],
+      "verdict": "loses"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": -0.2555,
+      "se_clustered_by_state": 0.0587,
+      "states": 49,
+      "n": 2969,
+      "bootstrap_ci95": [
+       -0.3669,
+       -0.1421
+      ],
+      "verdict": "loses"
+     }
+    },
+    "last3": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": -0.0009,
+      "se_clustered_by_state": 0.0015,
+      "states": 49,
+      "n": 2969,
+      "bootstrap_ci95": [
+       -0.0039,
+       0.002
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.0749,
+      "se_clustered_by_state": 0.0253,
+      "states": 49,
+      "n": 2969,
+      "bootstrap_ci95": [
+       0.0269,
+       0.1257
+      ],
+      "verdict": "beats"
+     }
+    },
+    "last1": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0606,
+      "se_clustered_by_state": 0.012,
+      "states": 49,
+      "n": 2969,
+      "bootstrap_ci95": [
+       0.0356,
+       0.0846
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.809,
+      "se_clustered_by_state": 0.1286,
+      "states": 49,
+      "n": 2969,
+      "bootstrap_ci95": [
+       0.5369,
+       1.0571
+      ],
+      "verdict": "beats"
+     }
+    },
+    "drift": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.8884,
+      "se_clustered_by_state": 0.0845,
+      "states": 49,
+      "n": 2969,
+      "bootstrap_ci95": [
+       0.739,
+       1.0598
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 7.1478,
+      "se_clustered_by_state": 0.7409,
+      "states": 49,
+      "n": 2969,
+      "bootstrap_ci95": [
+       5.8691,
+       8.6652
+      ],
+      "verdict": "beats"
+     }
+    },
+    "trend10": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 2.5258,
+      "se_clustered_by_state": 0.2314,
+      "states": 49,
+      "n": 2969,
+      "bootstrap_ci95": [
+       2.0963,
+       3.0075
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 23.8697,
+      "se_clustered_by_state": 2.3566,
+      "states": 49,
+      "n": 2969,
+      "bootstrap_ci95": [
+       19.5475,
+       28.8255
+      ],
+      "verdict": "beats"
+     }
+    }
+   }
+  },
+  "2013": {
+   "counties": 2963,
+   "states": 49,
+   "mase_counties": 2951,
+   "forecasters": {
+    "model": {
+     "mean_abs_log_error": 0.635,
+     "median_abs_log_error": 0.47,
+     "bias_median_signed": 0.285,
+     "mase_mean": 1.332,
+     "mase_median": 0.808,
+     "interval_score_80": 3.363,
+     "pinball_p10_p50_p90": 0.218,
+     "coverage_80": 0.718,
+     "coverage_80_se_by_state": 0.019
+    },
+    "avg5": {
+     "mean_abs_log_error": 0.616,
+     "median_abs_log_error": 0.47,
+     "bias_median_signed": 0.251,
+     "mase_mean": 1.332,
+     "mase_median": 0.784,
+     "interval_score_80": 3.21,
+     "pinball_p10_p50_p90": 0.21,
+     "coverage_80": 0.731,
+     "coverage_80_se_by_state": 0.019
+    },
+    "last3": {
+     "mean_abs_log_error": 0.635,
+     "median_abs_log_error": 0.466,
+     "bias_median_signed": 0.286,
+     "mase_mean": 1.333,
+     "mase_median": 0.812,
+     "interval_score_80": 3.443,
+     "pinball_p10_p50_p90": 0.221,
+     "coverage_80": 0.734,
+     "coverage_80_se_by_state": 0.018
+    },
+    "last1": {
+     "mean_abs_log_error": 0.654,
+     "median_abs_log_error": 0.423,
+     "bias_median_signed": 0.239,
+     "mase_mean": 1.302,
+     "mase_median": 0.735,
+     "interval_score_80": 4.016,
+     "pinball_p10_p50_p90": 0.243,
+     "coverage_80": 0.772,
+     "coverage_80_se_by_state": 0.02
+    },
+    "drift": {
+     "mean_abs_log_error": 1.345,
+     "median_abs_log_error": 0.909,
+     "bias_median_signed": 0.7,
+     "mase_mean": 1.752,
+     "mase_median": 1.226,
+     "interval_score_80": 8.913,
+     "pinball_p10_p50_p90": 0.521,
+     "coverage_80": 0.587,
+     "coverage_80_se_by_state": 0.019
+    },
+    "trend10": {
+     "mean_abs_log_error": 3.276,
+     "median_abs_log_error": 2.711,
+     "bias_median_signed": 2.646,
+     "mase_mean": 2.347,
+     "mase_median": 1.808,
+     "interval_score_80": 28.384,
+     "pinball_p10_p50_p90": 1.492,
+     "coverage_80": 0.308,
+     "coverage_80_se_by_state": 0.025
+    }
+   },
+   "vs_model": {
+    "avg5": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": -0.0193,
+      "se_clustered_by_state": 0.0053,
+      "states": 49,
+      "n": 2963,
+      "bootstrap_ci95": [
+       -0.0291,
+       -0.0086
+      ],
+      "verdict": "loses"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": -0.1527,
+      "se_clustered_by_state": 0.0382,
+      "states": 49,
+      "n": 2963,
+      "bootstrap_ci95": [
+       -0.2226,
+       -0.0761
+      ],
+      "verdict": "loses"
+     }
+    },
+    "last3": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0003,
+      "se_clustered_by_state": 0.0012,
+      "states": 49,
+      "n": 2963,
+      "bootstrap_ci95": [
+       -0.002,
+       0.0027
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.0804,
+      "se_clustered_by_state": 0.0195,
+      "states": 49,
+      "n": 2963,
+      "bootstrap_ci95": [
+       0.042,
+       0.1197
+      ],
+      "verdict": "beats"
+     }
+    },
+    "last1": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0185,
+      "se_clustered_by_state": 0.0128,
+      "states": 49,
+      "n": 2963,
+      "bootstrap_ci95": [
+       -0.0075,
+       0.0429
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.6531,
+      "se_clustered_by_state": 0.1336,
+      "states": 49,
+      "n": 2963,
+      "bootstrap_ci95": [
+       0.3917,
+       0.918
+      ],
+      "verdict": "beats"
+     }
+    },
+    "drift": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.7104,
+      "se_clustered_by_state": 0.0708,
+      "states": 49,
+      "n": 2963,
+      "bootstrap_ci95": [
+       0.5818,
+       0.8503
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 5.5507,
+      "se_clustered_by_state": 0.5726,
+      "states": 49,
+      "n": 2963,
+      "bootstrap_ci95": [
+       4.5212,
+       6.678
+      ],
+      "verdict": "beats"
+     }
+    },
+    "trend10": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 2.6413,
+      "se_clustered_by_state": 0.2315,
+      "states": 49,
+      "n": 2963,
+      "bootstrap_ci95": [
+       2.2128,
+       3.1205
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 25.021,
+      "se_clustered_by_state": 2.4089,
+      "states": 49,
+      "n": 2963,
+      "bootstrap_ci95": [
+       20.5627,
+       30.0054
+      ],
+      "verdict": "beats"
+     }
+    }
+   }
+  },
+  "2014": {
+   "counties": 2970,
+   "states": 50,
+   "mase_counties": 2956,
+   "forecasters": {
+    "model": {
+     "mean_abs_log_error": 0.627,
+     "median_abs_log_error": 0.447,
+     "bias_median_signed": 0.255,
+     "mase_mean": 1.391,
+     "mase_median": 0.826,
+     "interval_score_80": 3.34,
+     "pinball_p10_p50_p90": 0.216,
+     "coverage_80": 0.744,
+     "coverage_80_se_by_state": 0.021
+    },
+    "avg5": {
+     "mean_abs_log_error": 0.636,
+     "median_abs_log_error": 0.488,
+     "bias_median_signed": 0.288,
+     "mase_mean": 1.44,
+     "mase_median": 0.85,
+     "interval_score_80": 3.312,
+     "pinball_p10_p50_p90": 0.216,
+     "coverage_80": 0.729,
+     "coverage_80_se_by_state": 0.022
+    },
+    "last3": {
+     "mean_abs_log_error": 0.627,
+     "median_abs_log_error": 0.447,
+     "bias_median_signed": 0.255,
+     "mase_mean": 1.392,
+     "mase_median": 0.827,
+     "interval_score_80": 3.428,
+     "pinball_p10_p50_p90": 0.219,
+     "coverage_80": 0.754,
+     "coverage_80_se_by_state": 0.021
+    },
+    "last1": {
+     "mean_abs_log_error": 0.67,
+     "median_abs_log_error": 0.443,
+     "bias_median_signed": 0.273,
+     "mase_mean": 1.405,
+     "mase_median": 0.803,
+     "interval_score_80": 4.019,
+     "pinball_p10_p50_p90": 0.246,
+     "coverage_80": 0.797,
+     "coverage_80_se_by_state": 0.019
+    },
+    "drift": {
+     "mean_abs_log_error": 1.307,
+     "median_abs_log_error": 0.865,
+     "bias_median_signed": 0.669,
+     "mase_mean": 1.855,
+     "mase_median": 1.264,
+     "interval_score_80": 8.166,
+     "pinball_p10_p50_p90": 0.49,
+     "coverage_80": 0.667,
+     "coverage_80_se_by_state": 0.02
+    },
+    "trend10": {
+     "mean_abs_log_error": 3.015,
+     "median_abs_log_error": 2.356,
+     "bias_median_signed": 2.297,
+     "mase_mean": 2.432,
+     "mase_median": 1.877,
+     "interval_score_80": 25.489,
+     "pinball_p10_p50_p90": 1.352,
+     "coverage_80": 0.346,
+     "coverage_80_se_by_state": 0.025
+    }
+   },
+   "vs_model": {
+    "avg5": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.009,
+      "se_clustered_by_state": 0.0054,
+      "states": 50,
+      "n": 2970,
+      "bootstrap_ci95": [
+       -0.0016,
+       0.0205
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": -0.0277,
+      "se_clustered_by_state": 0.036,
+      "states": 50,
+      "n": 2970,
+      "bootstrap_ci95": [
+       -0.0952,
+       0.0462
+      ],
+      "verdict": "ties"
+     }
+    },
+    "last3": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0006,
+      "se_clustered_by_state": 0.0014,
+      "states": 50,
+      "n": 2970,
+      "bootstrap_ci95": [
+       -0.0022,
+       0.0034
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.0886,
+      "se_clustered_by_state": 0.0238,
+      "states": 50,
+      "n": 2970,
+      "bootstrap_ci95": [
+       0.0424,
+       0.1342
+      ],
+      "verdict": "beats"
+     }
+    },
+    "last1": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0438,
+      "se_clustered_by_state": 0.0113,
+      "states": 50,
+      "n": 2970,
+      "bootstrap_ci95": [
+       0.0206,
+       0.0649
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.6793,
+      "se_clustered_by_state": 0.1068,
+      "states": 50,
+      "n": 2970,
+      "bootstrap_ci95": [
+       0.4629,
+       0.8917
+      ],
+      "verdict": "beats"
+     }
+    },
+    "drift": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.6801,
+      "se_clustered_by_state": 0.075,
+      "states": 50,
+      "n": 2970,
+      "bootstrap_ci95": [
+       0.5431,
+       0.827
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 4.8265,
+      "se_clustered_by_state": 0.5654,
+      "states": 50,
+      "n": 2970,
+      "bootstrap_ci95": [
+       3.7794,
+       5.9186
+      ],
+      "verdict": "beats"
+     }
+    },
+    "trend10": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 2.3879,
+      "se_clustered_by_state": 0.2105,
+      "states": 50,
+      "n": 2970,
+      "bootstrap_ci95": [
+       2.006,
+       2.8481
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 22.1492,
+      "se_clustered_by_state": 2.1354,
+      "states": 50,
+      "n": 2970,
+      "bootstrap_ci95": [
+       18.2906,
+       26.842
+      ],
+      "verdict": "beats"
+     }
+    }
+   }
+  },
+  "2015": {
+   "counties": 2968,
+   "states": 50,
+   "mase_counties": 2957,
+   "forecasters": {
+    "model": {
+     "mean_abs_log_error": 0.607,
+     "median_abs_log_error": 0.437,
+     "bias_median_signed": 0.27,
+     "mase_mean": 1.446,
+     "mase_median": 0.872,
+     "interval_score_80": 3.136,
+     "pinball_p10_p50_p90": 0.206,
+     "coverage_80": 0.771,
+     "coverage_80_se_by_state": 0.023
+    },
+    "avg5": {
+     "mean_abs_log_error": 0.643,
+     "median_abs_log_error": 0.5,
+     "bias_median_signed": 0.316,
+     "mase_mean": 1.541,
+     "mase_median": 0.93,
+     "interval_score_80": 3.292,
+     "pinball_p10_p50_p90": 0.217,
+     "coverage_80": 0.744,
+     "coverage_80_se_by_state": 0.021
+    },
+    "last3": {
+     "mean_abs_log_error": 0.609,
+     "median_abs_log_error": 0.441,
+     "bias_median_signed": 0.267,
+     "mase_mean": 1.449,
+     "mase_median": 0.863,
+     "interval_score_80": 3.228,
+     "pinball_p10_p50_p90": 0.209,
+     "coverage_80": 0.787,
+     "coverage_80_se_by_state": 0.023
+    },
+    "last1": {
+     "mean_abs_log_error": 0.648,
+     "median_abs_log_error": 0.432,
+     "bias_median_signed": 0.281,
+     "mase_mean": 1.434,
+     "mase_median": 0.857,
+     "interval_score_80": 3.891,
+     "pinball_p10_p50_p90": 0.238,
+     "coverage_80": 0.826,
+     "coverage_80_se_by_state": 0.018
+    },
+    "drift": {
+     "mean_abs_log_error": 1.206,
+     "median_abs_log_error": 0.795,
+     "bias_median_signed": 0.651,
+     "mase_mean": 1.867,
+     "mase_median": 1.306,
+     "interval_score_80": 7.203,
+     "pinball_p10_p50_p90": 0.441,
+     "coverage_80": 0.73,
+     "coverage_80_se_by_state": 0.014
+    },
+    "trend10": {
+     "mean_abs_log_error": 2.27,
+     "median_abs_log_error": 1.531,
+     "bias_median_signed": 1.331,
+     "mase_mean": 2.327,
+     "mase_median": 1.795,
+     "interval_score_80": 17.306,
+     "pinball_p10_p50_p90": 0.955,
+     "coverage_80": 0.508,
+     "coverage_80_se_by_state": 0.026
+    }
+   },
+   "vs_model": {
+    "avg5": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0355,
+      "se_clustered_by_state": 0.0063,
+      "states": 50,
+      "n": 2968,
+      "bootstrap_ci95": [
+       0.0239,
+       0.0489
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.1563,
+      "se_clustered_by_state": 0.0434,
+      "states": 50,
+      "n": 2968,
+      "bootstrap_ci95": [
+       0.0752,
+       0.2463
+      ],
+      "verdict": "beats"
+     }
+    },
+    "last3": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0019,
+      "se_clustered_by_state": 0.0013,
+      "states": 50,
+      "n": 2968,
+      "bootstrap_ci95": [
+       -0.0006,
+       0.0043
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.0918,
+      "se_clustered_by_state": 0.0206,
+      "states": 50,
+      "n": 2968,
+      "bootstrap_ci95": [
+       0.0525,
+       0.1305
+      ],
+      "verdict": "beats"
+     }
+    },
+    "last1": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0402,
+      "se_clustered_by_state": 0.012,
+      "states": 50,
+      "n": 2968,
+      "bootstrap_ci95": [
+       0.0174,
+       0.0623
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.755,
+      "se_clustered_by_state": 0.1031,
+      "states": 50,
+      "n": 2968,
+      "bootstrap_ci95": [
+       0.5594,
+       0.9561
+      ],
+      "verdict": "beats"
+     }
+    },
+    "drift": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.5985,
+      "se_clustered_by_state": 0.0533,
+      "states": 50,
+      "n": 2968,
+      "bootstrap_ci95": [
+       0.5024,
+       0.7055
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 4.067,
+      "se_clustered_by_state": 0.2904,
+      "states": 50,
+      "n": 2968,
+      "bootstrap_ci95": [
+       3.5457,
+       4.6476
+      ],
+      "verdict": "beats"
+     }
+    },
+    "trend10": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 1.6629,
+      "se_clustered_by_state": 0.1573,
+      "states": 50,
+      "n": 2968,
+      "bootstrap_ci95": [
+       1.3844,
+       1.9916
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 14.1706,
+      "se_clustered_by_state": 1.526,
+      "states": 50,
+      "n": 2968,
+      "bootstrap_ci95": [
+       11.3956,
+       17.3843
+      ],
+      "verdict": "beats"
+     }
+    }
+   }
+  },
+  "2016": {
+   "counties": 2967,
+   "states": 50,
+   "mase_counties": 2956,
+   "forecasters": {
+    "model": {
+     "mean_abs_log_error": 0.596,
+     "median_abs_log_error": 0.424,
+     "bias_median_signed": 0.265,
+     "mase_mean": 1.539,
+     "mase_median": 0.905,
+     "interval_score_80": 3.114,
+     "pinball_p10_p50_p90": 0.203,
+     "coverage_80": 0.806,
+     "coverage_80_se_by_state": 0.02
+    },
+    "avg5": {
+     "mean_abs_log_error": 0.624,
+     "median_abs_log_error": 0.47,
+     "bias_median_signed": 0.288,
+     "mase_mean": 1.629,
+     "mase_median": 0.945,
+     "interval_score_80": 3.201,
+     "pinball_p10_p50_p90": 0.211,
+     "coverage_80": 0.762,
+     "coverage_80_se_by_state": 0.022
+    },
+    "last3": {
+     "mean_abs_log_error": 0.596,
+     "median_abs_log_error": 0.424,
+     "bias_median_signed": 0.265,
+     "mase_mean": 1.539,
+     "mase_median": 0.904,
+     "interval_score_80": 3.198,
+     "pinball_p10_p50_p90": 0.206,
+     "coverage_80": 0.82,
+     "coverage_80_se_by_state": 0.018
+    },
+    "last1": {
+     "mean_abs_log_error": 0.627,
+     "median_abs_log_error": 0.405,
+     "bias_median_signed": 0.258,
+     "mase_mean": 1.495,
+     "mase_median": 0.882,
+     "interval_score_80": 3.908,
+     "pinball_p10_p50_p90": 0.235,
+     "coverage_80": 0.829,
+     "coverage_80_se_by_state": 0.018
+    },
+    "drift": {
+     "mean_abs_log_error": 1.165,
+     "median_abs_log_error": 0.777,
+     "bias_median_signed": 0.629,
+     "mase_mean": 1.94,
+     "mase_median": 1.37,
+     "interval_score_80": 7.1,
+     "pinball_p10_p50_p90": 0.431,
+     "coverage_80": 0.78,
+     "coverage_80_se_by_state": 0.015
+    },
+    "trend10": {
+     "mean_abs_log_error": 1.467,
+     "median_abs_log_error": 0.881,
+     "bias_median_signed": 0.661,
+     "mase_mean": 2.082,
+     "mase_median": 1.472,
+     "interval_score_80": 10.001,
+     "pinball_p10_p50_p90": 0.578,
+     "coverage_80": 0.726,
+     "coverage_80_se_by_state": 0.02
+    }
+   },
+   "vs_model": {
+    "avg5": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0277,
+      "se_clustered_by_state": 0.007,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       0.0149,
+       0.042
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.0864,
+      "se_clustered_by_state": 0.0595,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       -0.0234,
+       0.2048
+      ],
+      "verdict": "ties"
+     }
+    },
+    "last3": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0001,
+      "se_clustered_by_state": 0.0011,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       -0.0019,
+       0.0022
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.0834,
+      "se_clustered_by_state": 0.0186,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       0.0501,
+       0.1199
+      ],
+      "verdict": "beats"
+     }
+    },
+    "last1": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0311,
+      "se_clustered_by_state": 0.0145,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       0.0018,
+       0.0573
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.7939,
+      "se_clustered_by_state": 0.1173,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       0.5663,
+       1.013
+      ],
+      "verdict": "beats"
+     }
+    },
+    "drift": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.5687,
+      "se_clustered_by_state": 0.0484,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       0.4761,
+       0.6646
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 3.9856,
+      "se_clustered_by_state": 0.2747,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       3.4646,
+       4.5146
+      ],
+      "verdict": "beats"
+     }
+    },
+    "trend10": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.8709,
+      "se_clustered_by_state": 0.0857,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       0.7198,
+       1.0489
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 6.887,
+      "se_clustered_by_state": 0.7766,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       5.511,
+       8.4994
+      ],
+      "verdict": "beats"
+     }
+    }
+   }
+  },
+  "2017": {
+   "counties": 2967,
+   "states": 50,
+   "mase_counties": 2956,
+   "forecasters": {
+    "model": {
+     "mean_abs_log_error": 0.565,
+     "median_abs_log_error": 0.392,
+     "bias_median_signed": 0.235,
+     "mase_mean": 1.533,
+     "mase_median": 0.884,
+     "interval_score_80": 3.059,
+     "pinball_p10_p50_p90": 0.196,
+     "coverage_80": 0.832,
+     "coverage_80_se_by_state": 0.02
+    },
+    "avg5": {
+     "mean_abs_log_error": 0.588,
+     "median_abs_log_error": 0.433,
+     "bias_median_signed": 0.266,
+     "mase_mean": 1.621,
+     "mase_median": 0.933,
+     "interval_score_80": 3.049,
+     "pinball_p10_p50_p90": 0.2,
+     "coverage_80": 0.809,
+     "coverage_80_se_by_state": 0.022
+    },
+    "last3": {
+     "mean_abs_log_error": 0.568,
+     "median_abs_log_error": 0.397,
+     "bias_median_signed": 0.236,
+     "mase_mean": 1.534,
+     "mase_median": 0.885,
+     "interval_score_80": 3.173,
+     "pinball_p10_p50_p90": 0.2,
+     "coverage_80": 0.846,
+     "coverage_80_se_by_state": 0.019
+    },
+    "last1": {
+     "mean_abs_log_error": 0.614,
+     "median_abs_log_error": 0.392,
+     "bias_median_signed": 0.238,
+     "mase_mean": 1.529,
+     "mase_median": 0.898,
+     "interval_score_80": 3.981,
+     "pinball_p10_p50_p90": 0.235,
+     "coverage_80": 0.84,
+     "coverage_80_se_by_state": 0.02
+    },
+    "drift": {
+     "mean_abs_log_error": 1.126,
+     "median_abs_log_error": 0.725,
+     "bias_median_signed": 0.581,
+     "mase_mean": 1.982,
+     "mase_median": 1.345,
+     "interval_score_80": 7.171,
+     "pinball_p10_p50_p90": 0.427,
+     "coverage_80": 0.798,
+     "coverage_80_se_by_state": 0.015
+    },
+    "trend10": {
+     "mean_abs_log_error": 0.932,
+     "median_abs_log_error": 0.544,
+     "bias_median_signed": 0.273,
+     "mase_mean": 1.771,
+     "mase_median": 1.152,
+     "interval_score_80": 7.168,
+     "pinball_p10_p50_p90": 0.394,
+     "coverage_80": 0.853,
+     "coverage_80_se_by_state": 0.015
+    }
+   },
+   "vs_model": {
+    "avg5": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0226,
+      "se_clustered_by_state": 0.0096,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       0.0049,
+       0.0424
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": -0.0098,
+      "se_clustered_by_state": 0.0564,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       -0.1127,
+       0.1108
+      ],
+      "verdict": "ties"
+     }
+    },
+    "last3": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0026,
+      "se_clustered_by_state": 0.0011,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       0.0004,
+       0.0048
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.1145,
+      "se_clustered_by_state": 0.025,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       0.0643,
+       0.1645
+      ],
+      "verdict": "beats"
+     }
+    },
+    "last1": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0484,
+      "se_clustered_by_state": 0.0123,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       0.0253,
+       0.0728
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.9218,
+      "se_clustered_by_state": 0.1297,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       0.6792,
+       1.1822
+      ],
+      "verdict": "beats"
+     }
+    },
+    "drift": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.5607,
+      "se_clustered_by_state": 0.0448,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       0.4801,
+       0.6524
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 4.1123,
+      "se_clustered_by_state": 0.2701,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       3.6292,
+       4.6355
+      ],
+      "verdict": "beats"
+     }
+    },
+    "trend10": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.3672,
+      "se_clustered_by_state": 0.0336,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       0.3005,
+       0.4335
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 4.1096,
+      "se_clustered_by_state": 0.2298,
+      "states": 50,
+      "n": 2967,
+      "bootstrap_ci95": [
+       3.6689,
+       4.5808
+      ],
+      "verdict": "beats"
+     }
+    }
+   }
+  },
+  "2018": {
+   "counties": 2945,
+   "states": 49,
+   "mase_counties": 2931,
+   "forecasters": {
+    "model": {
+     "mean_abs_log_error": 0.557,
+     "median_abs_log_error": 0.396,
+     "bias_median_signed": 0.252,
+     "mase_mean": 1.606,
+     "mase_median": 0.916,
+     "interval_score_80": 3.073,
+     "pinball_p10_p50_p90": 0.195,
+     "coverage_80": 0.842,
+     "coverage_80_se_by_state": 0.019
+    },
+    "avg5": {
+     "mean_abs_log_error": 0.572,
+     "median_abs_log_error": 0.419,
+     "bias_median_signed": 0.266,
+     "mase_mean": 1.695,
+     "mase_median": 0.978,
+     "interval_score_80": 3.01,
+     "pinball_p10_p50_p90": 0.196,
+     "coverage_80": 0.836,
+     "coverage_80_se_by_state": 0.018
+    },
+    "last3": {
+     "mean_abs_log_error": 0.559,
+     "median_abs_log_error": 0.393,
+     "bias_median_signed": 0.249,
+     "mase_mean": 1.605,
+     "mase_median": 0.919,
+     "interval_score_80": 3.205,
+     "pinball_p10_p50_p90": 0.2,
+     "coverage_80": 0.851,
+     "coverage_80_se_by_state": 0.018
+    },
+    "last1": {
+     "mean_abs_log_error": 0.615,
+     "median_abs_log_error": 0.392,
+     "bias_median_signed": 0.26,
+     "mase_mean": 1.611,
+     "mase_median": 0.936,
+     "interval_score_80": 4.027,
+     "pinball_p10_p50_p90": 0.237,
+     "coverage_80": 0.851,
+     "coverage_80_se_by_state": 0.016
+    },
+    "drift": {
+     "mean_abs_log_error": 1.185,
+     "median_abs_log_error": 0.772,
+     "bias_median_signed": 0.681,
+     "mase_mean": 2.154,
+     "mase_median": 1.573,
+     "interval_score_80": 7.334,
+     "pinball_p10_p50_p90": 0.442,
+     "coverage_80": 0.804,
+     "coverage_80_se_by_state": 0.016
+    },
+    "trend10": {
+     "mean_abs_log_error": 0.795,
+     "median_abs_log_error": 0.45,
+     "bias_median_signed": 0.137,
+     "mase_mean": 1.756,
+     "mase_median": 1.168,
+     "interval_score_80": 7.218,
+     "pinball_p10_p50_p90": 0.373,
+     "coverage_80": 0.89,
+     "coverage_80_se_by_state": 0.013
+    }
+   },
+   "vs_model": {
+    "avg5": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0154,
+      "se_clustered_by_state": 0.0095,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       -0.0035,
+       0.0337
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": -0.0622,
+      "se_clustered_by_state": 0.0567,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       -0.1669,
+       0.0479
+      ],
+      "verdict": "ties"
+     }
+    },
+    "last3": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0019,
+      "se_clustered_by_state": 0.0012,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       -0.0004,
+       0.0042
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.1324,
+      "se_clustered_by_state": 0.0287,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       0.0766,
+       0.1876
+      ],
+      "verdict": "beats"
+     }
+    },
+    "last1": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0583,
+      "se_clustered_by_state": 0.0108,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       0.0385,
+       0.0805
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.9544,
+      "se_clustered_by_state": 0.1064,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       0.7469,
+       1.171
+      ],
+      "verdict": "beats"
+     }
+    },
+    "drift": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.6275,
+      "se_clustered_by_state": 0.0576,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       0.5242,
+       0.7374
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 4.2611,
+      "se_clustered_by_state": 0.3112,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       3.6875,
+       4.8433
+      ],
+      "verdict": "beats"
+     }
+    },
+    "trend10": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.2378,
+      "se_clustered_by_state": 0.0229,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       0.1948,
+       0.2813
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 4.1453,
+      "se_clustered_by_state": 0.1322,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       3.8999,
+       4.4225
+      ],
+      "verdict": "beats"
+     }
+    }
+   }
+  },
+  "2019": {
+   "counties": 2945,
+   "states": 49,
+   "mase_counties": 2927,
+   "forecasters": {
+    "model": {
+     "mean_abs_log_error": 0.548,
+     "median_abs_log_error": 0.377,
+     "bias_median_signed": 0.223,
+     "mase_mean": 1.681,
+     "mase_median": 0.935,
+     "interval_score_80": 3.104,
+     "pinball_p10_p50_p90": 0.195,
+     "coverage_80": 0.84,
+     "coverage_80_se_by_state": 0.018
+    },
+    "avg5": {
+     "mean_abs_log_error": 0.556,
+     "median_abs_log_error": 0.401,
+     "bias_median_signed": 0.241,
+     "mase_mean": 1.751,
+     "mase_median": 0.957,
+     "interval_score_80": 3.026,
+     "pinball_p10_p50_p90": 0.193,
+     "coverage_80": 0.855,
+     "coverage_80_se_by_state": 0.017
+    },
+    "last3": {
+     "mean_abs_log_error": 0.55,
+     "median_abs_log_error": 0.379,
+     "bias_median_signed": 0.223,
+     "mase_mean": 1.682,
+     "mase_median": 0.933,
+     "interval_score_80": 3.224,
+     "pinball_p10_p50_p90": 0.199,
+     "coverage_80": 0.853,
+     "coverage_80_se_by_state": 0.016
+    },
+    "last1": {
+     "mean_abs_log_error": 0.608,
+     "median_abs_log_error": 0.405,
+     "bias_median_signed": 0.241,
+     "mase_mean": 1.748,
+     "mase_median": 1.032,
+     "interval_score_80": 3.826,
+     "pinball_p10_p50_p90": 0.229,
+     "coverage_80": 0.846,
+     "coverage_80_se_by_state": 0.017
+    },
+    "drift": {
+     "mean_abs_log_error": 1.168,
+     "median_abs_log_error": 0.75,
+     "bias_median_signed": 0.635,
+     "mase_mean": 2.296,
+     "mase_median": 1.676,
+     "interval_score_80": 7.173,
+     "pinball_p10_p50_p90": 0.434,
+     "coverage_80": 0.811,
+     "coverage_80_se_by_state": 0.016
+    },
+    "trend10": {
+     "mean_abs_log_error": 0.795,
+     "median_abs_log_error": 0.435,
+     "bias_median_signed": 0.079,
+     "mase_mean": 1.864,
+     "mase_median": 1.232,
+     "interval_score_80": 8.097,
+     "pinball_p10_p50_p90": 0.402,
+     "coverage_80": 0.894,
+     "coverage_80_se_by_state": 0.015
+    }
+   },
+   "vs_model": {
+    "avg5": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.008,
+      "se_clustered_by_state": 0.0064,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       -0.0045,
+       0.0204
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": -0.0788,
+      "se_clustered_by_state": 0.044,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       -0.1661,
+       -0.0016
+      ],
+      "verdict": "ties"
+     }
+    },
+    "last3": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.002,
+      "se_clustered_by_state": 0.001,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       0.0002,
+       0.0039
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.1196,
+      "se_clustered_by_state": 0.0259,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       0.068,
+       0.1677
+      ],
+      "verdict": "beats"
+     }
+    },
+    "last1": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0606,
+      "se_clustered_by_state": 0.0117,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       0.0376,
+       0.0839
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.7216,
+      "se_clustered_by_state": 0.1232,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       0.4748,
+       0.9696
+      ],
+      "verdict": "beats"
+     }
+    },
+    "drift": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.6201,
+      "se_clustered_by_state": 0.0545,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       0.5226,
+       0.7221
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 4.0683,
+      "se_clustered_by_state": 0.3334,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       3.463,
+       4.727
+      ],
+      "verdict": "beats"
+     }
+    },
+    "trend10": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.2474,
+      "se_clustered_by_state": 0.0278,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       0.1921,
+       0.303
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 4.9931,
+      "se_clustered_by_state": 0.1836,
+      "states": 49,
+      "n": 2945,
+      "bootstrap_ci95": [
+       4.643,
+       5.3616
+      ],
+      "verdict": "beats"
+     }
+    }
+   }
+  }
+ },
+ "original_four_origins": {
+  "counties": 11827,
+  "states": 50,
+  "mase_counties": 11770,
+  "forecasters": {
+   "model": {
+    "mean_abs_log_error": 0.582,
+    "median_abs_log_error": 0.41,
+    "bias_median_signed": 0.248,
+    "mase_mean": 1.554,
+    "mase_median": 0.893,
+    "interval_score_80": 3.158,
+    "pinball_p10_p50_p90": 0.202,
+    "coverage_80": 0.808,
+    "coverage_80_se_by_state": 0.019
+   },
+   "avg5": {
+    "mean_abs_log_error": 0.597,
+    "median_abs_log_error": 0.442,
+    "bias_median_signed": 0.269,
+    "mase_mean": 1.629,
+    "mase_median": 0.933,
+    "interval_score_80": 3.138,
+    "pinball_p10_p50_p90": 0.204,
+    "coverage_80": 0.795,
+    "coverage_80_se_by_state": 0.019
+   },
+   "last3": {
+    "mean_abs_log_error": 0.583,
+    "median_abs_log_error": 0.408,
+    "bias_median_signed": 0.248,
+    "mase_mean": 1.554,
+    "mase_median": 0.89,
+    "interval_score_80": 3.264,
+    "pinball_p10_p50_p90": 0.206,
+    "coverage_80": 0.82,
+    "coverage_80_se_by_state": 0.017
+   },
+   "last1": {
+    "mean_abs_log_error": 0.63,
+    "median_abs_log_error": 0.409,
+    "bias_median_signed": 0.258,
+    "mase_mean": 1.564,
+    "mase_median": 0.902,
+    "interval_score_80": 3.945,
+    "pinball_p10_p50_p90": 0.237,
+    "coverage_80": 0.831,
+    "coverage_80_se_by_state": 0.017
+   },
+   "drift": {
+    "mean_abs_log_error": 1.206,
+    "median_abs_log_error": 0.787,
+    "bias_median_signed": 0.651,
+    "mase_mean": 2.06,
+    "mase_median": 1.44,
+    "interval_score_80": 7.444,
+    "pinball_p10_p50_p90": 0.449,
+    "coverage_80": 0.765,
+    "coverage_80_se_by_state": 0.014
+   },
+   "trend10": {
+    "mean_abs_log_error": 1.521,
+    "median_abs_log_error": 0.707,
+    "bias_median_signed": 0.448,
+    "mase_mean": 2.035,
+    "mase_median": 1.415,
+    "interval_score_80": 12.723,
+    "pinball_p10_p50_p90": 0.678,
+    "coverage_80": 0.713,
+    "coverage_80_se_by_state": 0.012
+   }
+  },
+  "vs_model": {
+   "avg5": {
+    "mean_abs_log_error": {
+     "benchmark_minus_model": 0.015,
+     "se_clustered_by_state": 0.0047,
+     "states": 50,
+     "n": 11827,
+     "bootstrap_ci95": [
+      0.0061,
+      0.0247
+     ],
+     "verdict": "beats"
+    },
+    "interval_score_80": {
+     "benchmark_minus_model": -0.0204,
+     "se_clustered_by_state": 0.029,
+     "states": 50,
+     "n": 11827,
+     "bootstrap_ci95": [
+      -0.0763,
+      0.0378
+     ],
+     "verdict": "ties"
+    }
+   },
+   "last3": {
+    "mean_abs_log_error": {
+     "benchmark_minus_model": 0.0011,
+     "se_clustered_by_state": 0.0009,
+     "states": 50,
+     "n": 11827,
+     "bootstrap_ci95": [
+      -0.0005,
+      0.0029
+     ],
+     "verdict": "ties"
+    },
+    "interval_score_80": {
+     "benchmark_minus_model": 0.1059,
+     "se_clustered_by_state": 0.0205,
+     "states": 50,
+     "n": 11827,
+     "bootstrap_ci95": [
+      0.0646,
+      0.1463
+     ],
+     "verdict": "beats"
+    }
+   },
+   "last1": {
+    "mean_abs_log_error": {
+     "benchmark_minus_model": 0.0484,
+     "se_clustered_by_state": 0.0086,
+     "states": 50,
+     "n": 11827,
+     "bootstrap_ci95": [
+      0.0304,
+      0.0646
+     ],
+     "verdict": "beats"
+    },
+    "interval_score_80": {
+     "benchmark_minus_model": 0.7871,
+     "se_clustered_by_state": 0.0872,
+     "states": 50,
+     "n": 11827,
+     "bootstrap_ci95": [
+      0.6024,
+      0.9518
+     ],
+     "verdict": "beats"
+    }
+   },
+   "drift": {
+    "mean_abs_log_error": {
+     "benchmark_minus_model": 0.6241,
+     "se_clustered_by_state": 0.0529,
+     "states": 50,
+     "n": 11827,
+     "bootstrap_ci95": [
+      0.526,
+      0.7293
+     ],
+     "verdict": "beats"
+    },
+    "interval_score_80": {
+     "benchmark_minus_model": 4.286,
+     "se_clustered_by_state": 0.3115,
+     "states": 50,
+     "n": 11827,
+     "bootstrap_ci95": [
+      3.701,
+      4.8928
+     ],
+     "verdict": "beats"
+    }
+   },
+   "trend10": {
+    "mean_abs_log_error": {
+     "benchmark_minus_model": 0.939,
+     "se_clustered_by_state": 0.0667,
+     "states": 50,
+     "n": 11827,
+     "bootstrap_ci95": [
+      0.8196,
+      1.0778
+     ],
+     "verdict": "beats"
+    },
+    "interval_score_80": {
+     "benchmark_minus_model": 9.5654,
+     "se_clustered_by_state": 0.6905,
+     "states": 50,
+     "n": 11827,
+     "bootstrap_ci95": [
+      8.3048,
+      11.0508
+     ],
+     "verdict": "beats"
+    }
+   }
+  }
+ },
+ "by_type": {
+  "rural": {
+   "counties": 21086,
+   "states": 47,
+   "mase_counties": 20976,
+   "forecasters": {
+    "model": {
+     "mean_abs_log_error": 0.633,
+     "median_abs_log_error": 0.452,
+     "bias_median_signed": 0.239,
+     "mase_mean": 1.451,
+     "mase_median": 0.766,
+     "interval_score_80": 3.376,
+     "pinball_p10_p50_p90": 0.218,
+     "coverage_80": 0.773,
+     "coverage_80_se_by_state": 0.023
+    },
+    "avg5": {
+     "mean_abs_log_error": 0.628,
+     "median_abs_log_error": 0.464,
+     "bias_median_signed": 0.191,
+     "mase_mean": 1.48,
+     "mase_median": 0.787,
+     "interval_score_80": 3.327,
+     "pinball_p10_p50_p90": 0.216,
+     "coverage_80": 0.778,
+     "coverage_80_se_by_state": 0.022
+    },
+    "last3": {
+     "mean_abs_log_error": 0.634,
+     "median_abs_log_error": 0.454,
+     "bias_median_signed": 0.237,
+     "mase_mean": 1.451,
+     "mase_median": 0.767,
+     "interval_score_80": 3.497,
+     "pinball_p10_p50_p90": 0.222,
+     "coverage_80": 0.791,
+     "coverage_80_se_by_state": 0.022
+    },
+    "last1": {
+     "mean_abs_log_error": 0.703,
+     "median_abs_log_error": 0.464,
+     "bias_median_signed": 0.277,
+     "mase_mean": 1.487,
+     "mase_median": 0.786,
+     "interval_score_80": 4.395,
+     "pinball_p10_p50_p90": 0.264,
+     "coverage_80": 0.794,
+     "coverage_80_se_by_state": 0.022
+    },
+    "drift": {
+     "mean_abs_log_error": 1.331,
+     "median_abs_log_error": 0.913,
+     "bias_median_signed": 0.709,
+     "mase_mean": 1.908,
+     "mase_median": 1.219,
+     "interval_score_80": 8.515,
+     "pinball_p10_p50_p90": 0.506,
+     "coverage_80": 0.681,
+     "coverage_80_se_by_state": 0.016
+    },
+    "trend10": {
+     "mean_abs_log_error": 1.93,
+     "median_abs_log_error": 1.131,
+     "bias_median_signed": 0.838,
+     "mase_mean": 2.015,
+     "mase_median": 1.38,
+     "interval_score_80": 15.217,
+     "pinball_p10_p50_p90": 0.829,
+     "coverage_80": 0.597,
+     "coverage_80_se_by_state": 0.014
+    }
+   },
+   "vs_model": {
+    "avg5": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": -0.0045,
+      "se_clustered_by_state": 0.0045,
+      "states": 47,
+      "n": 21086,
+      "bootstrap_ci95": [
+       -0.013,
+       0.0041
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": -0.0497,
+      "se_clustered_by_state": 0.029,
+      "states": 47,
+      "n": 21086,
+      "bootstrap_ci95": [
+       -0.104,
+       0.0051
+      ],
+      "verdict": "ties"
+     }
+    },
+    "last3": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0013,
+      "se_clustered_by_state": 0.0012,
+      "states": 47,
+      "n": 21086,
+      "bootstrap_ci95": [
+       -0.0008,
+       0.0035
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.1203,
+      "se_clustered_by_state": 0.0225,
+      "states": 47,
+      "n": 21086,
+      "bootstrap_ci95": [
+       0.0774,
+       0.162
+      ],
+      "verdict": "beats"
+     }
+    },
+    "last1": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0706,
+      "se_clustered_by_state": 0.0079,
+      "states": 47,
+      "n": 21086,
+      "bootstrap_ci95": [
+       0.0542,
+       0.0847
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 1.0184,
+      "se_clustered_by_state": 0.0991,
+      "states": 47,
+      "n": 21086,
+      "bootstrap_ci95": [
+       0.8261,
+       1.2
+      ],
+      "verdict": "beats"
+     }
+    },
+    "drift": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.6983,
+      "se_clustered_by_state": 0.0547,
+      "states": 47,
+      "n": 21086,
+      "bootstrap_ci95": [
+       0.6008,
+       0.8075
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 5.1386,
+      "se_clustered_by_state": 0.3506,
+      "states": 47,
+      "n": 21086,
+      "bootstrap_ci95": [
+       4.503,
+       5.8277
+      ],
+      "verdict": "beats"
+     }
+    },
+    "trend10": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 1.2972,
+      "se_clustered_by_state": 0.1065,
+      "states": 47,
+      "n": 21086,
+      "bootstrap_ci95": [
+       1.1132,
+       1.5105
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 11.8401,
+      "se_clustered_by_state": 1.0029,
+      "states": 47,
+      "n": 21086,
+      "bootstrap_ci95": [
+       10.1186,
+       13.9023
+      ],
+      "verdict": "beats"
+     }
+    }
+   }
+  },
+  "suburban": {
+   "counties": 4863,
+   "states": 46,
+   "mase_counties": 4863,
+   "forecasters": {
+    "model": {
+     "mean_abs_log_error": 0.441,
+     "median_abs_log_error": 0.349,
+     "bias_median_signed": 0.296,
+     "mase_mean": 1.451,
+     "mase_median": 1.071,
+     "interval_score_80": 2.354,
+     "pinball_p10_p50_p90": 0.152,
+     "coverage_80": 0.779,
+     "coverage_80_se_by_state": 0.022
+    },
+    "avg5": {
+     "mean_abs_log_error": 0.456,
+     "median_abs_log_error": 0.376,
+     "bias_median_signed": 0.316,
+     "mase_mean": 1.544,
+     "mase_median": 1.12,
+     "interval_score_80": 2.282,
+     "pinball_p10_p50_p90": 0.152,
+     "coverage_80": 0.762,
+     "coverage_80_se_by_state": 0.027
+    },
+    "last3": {
+     "mean_abs_log_error": 0.441,
+     "median_abs_log_error": 0.349,
+     "bias_median_signed": 0.297,
+     "mase_mean": 1.454,
+     "mase_median": 1.071,
+     "interval_score_80": 2.359,
+     "pinball_p10_p50_p90": 0.152,
+     "coverage_80": 0.779,
+     "coverage_80_se_by_state": 0.023
+    },
+    "last1": {
+     "mean_abs_log_error": 0.425,
+     "median_abs_log_error": 0.33,
+     "bias_median_signed": 0.261,
+     "mase_mean": 1.38,
+     "mase_median": 1.022,
+     "interval_score_80": 2.345,
+     "pinball_p10_p50_p90": 0.149,
+     "coverage_80": 0.823,
+     "coverage_80_se_by_state": 0.018
+    },
+    "drift": {
+     "mean_abs_log_error": 1.147,
+     "median_abs_log_error": 0.694,
+     "bias_median_signed": 0.657,
+     "mase_mean": 2.058,
+     "mase_median": 1.811,
+     "interval_score_80": 7.455,
+     "pinball_p10_p50_p90": 0.44,
+     "coverage_80": 0.694,
+     "coverage_80_se_by_state": 0.021
+    },
+    "trend10": {
+     "mean_abs_log_error": 2.503,
+     "median_abs_log_error": 0.954,
+     "bias_median_signed": 0.903,
+     "mase_mean": 2.385,
+     "mase_median": 2.072,
+     "interval_score_80": 23.95,
+     "pinball_p10_p50_p90": 1.215,
+     "coverage_80": 0.542,
+     "coverage_80_se_by_state": 0.013
+    }
+   },
+   "vs_model": {
+    "avg5": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.015,
+      "se_clustered_by_state": 0.0037,
+      "states": 46,
+      "n": 4863,
+      "bootstrap_ci95": [
+       0.0084,
+       0.0229
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": -0.0717,
+      "se_clustered_by_state": 0.0233,
+      "states": 46,
+      "n": 4863,
+      "bootstrap_ci95": [
+       -0.1119,
+       -0.0239
+      ],
+      "verdict": "loses"
+     }
+    },
+    "last3": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0,
+      "se_clustered_by_state": 0.0007,
+      "states": 46,
+      "n": 4863,
+      "bootstrap_ci95": [
+       -0.0014,
+       0.0013
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.0051,
+      "se_clustered_by_state": 0.0042,
+      "states": 46,
+      "n": 4863,
+      "bootstrap_ci95": [
+       -0.0025,
+       0.0139
+      ],
+      "verdict": "ties"
+     }
+    },
+    "last1": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": -0.016,
+      "se_clustered_by_state": 0.0106,
+      "states": 46,
+      "n": 4863,
+      "bootstrap_ci95": [
+       -0.0369,
+       0.0038
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": -0.0085,
+      "se_clustered_by_state": 0.0801,
+      "states": 46,
+      "n": 4863,
+      "bootstrap_ci95": [
+       -0.1462,
+       0.1605
+      ],
+      "verdict": "ties"
+     }
+    },
+    "drift": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.7061,
+      "se_clustered_by_state": 0.085,
+      "states": 46,
+      "n": 4863,
+      "bootstrap_ci95": [
+       0.5462,
+       0.869
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 5.1016,
+      "se_clustered_by_state": 0.6803,
+      "states": 46,
+      "n": 4863,
+      "bootstrap_ci95": [
+       3.8333,
+       6.4196
+      ],
+      "verdict": "beats"
+     }
+    },
+    "trend10": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 2.0621,
+      "se_clustered_by_state": 0.1562,
+      "states": 46,
+      "n": 4863,
+      "bootstrap_ci95": [
+       1.7541,
+       2.3431
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 21.5964,
+      "se_clustered_by_state": 1.6971,
+      "states": 46,
+      "n": 4863,
+      "bootstrap_ci95": [
+       18.2728,
+       24.7348
+      ],
+      "verdict": "beats"
+     }
+    }
+   }
+  },
+  "urban": {
+   "counties": 711,
+   "states": 25,
+   "mase_counties": 711,
+   "forecasters": {
+    "model": {
+     "mean_abs_log_error": 0.527,
+     "median_abs_log_error": 0.393,
+     "bias_median_signed": 0.253,
+     "mase_mean": 1.569,
+     "mase_median": 1.161,
+     "interval_score_80": 3.044,
+     "pinball_p10_p50_p90": 0.189,
+     "coverage_80": 0.738,
+     "coverage_80_se_by_state": 0.016
+    },
+    "avg5": {
+     "mean_abs_log_error": 0.504,
+     "median_abs_log_error": 0.412,
+     "bias_median_signed": 0.283,
+     "mase_mean": 1.59,
+     "mase_median": 1.197,
+     "interval_score_80": 2.496,
+     "pinball_p10_p50_p90": 0.167,
+     "coverage_80": 0.771,
+     "coverage_80_se_by_state": 0.017
+    },
+    "last3": {
+     "mean_abs_log_error": 0.527,
+     "median_abs_log_error": 0.379,
+     "bias_median_signed": 0.255,
+     "mase_mean": 1.567,
+     "mase_median": 1.171,
+     "interval_score_80": 3.058,
+     "pinball_p10_p50_p90": 0.19,
+     "coverage_80": 0.737,
+     "coverage_80_se_by_state": 0.015
+    },
+    "last1": {
+     "mean_abs_log_error": 0.535,
+     "median_abs_log_error": 0.364,
+     "bias_median_signed": 0.177,
+     "mase_mean": 1.518,
+     "mase_median": 1.073,
+     "interval_score_80": 3.35,
+     "pinball_p10_p50_p90": 0.201,
+     "coverage_80": 0.785,
+     "coverage_80_se_by_state": 0.037
+    },
+    "drift": {
+     "mean_abs_log_error": 1.04,
+     "median_abs_log_error": 0.553,
+     "bias_median_signed": 0.415,
+     "mase_mean": 1.902,
+     "mase_median": 1.51,
+     "interval_score_80": 7.646,
+     "pinball_p10_p50_p90": 0.428,
+     "coverage_80": 0.747,
+     "coverage_80_se_by_state": 0.035
+    },
+    "trend10": {
+     "mean_abs_log_error": 1.896,
+     "median_abs_log_error": 0.715,
+     "bias_median_signed": 0.43,
+     "mase_mean": 2.353,
+     "mase_median": 1.899,
+     "interval_score_80": 17.127,
+     "pinball_p10_p50_p90": 0.887,
+     "coverage_80": 0.61,
+     "coverage_80_se_by_state": 0.017
+    }
+   },
+   "vs_model": {
+    "avg5": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": -0.0232,
+      "se_clustered_by_state": 0.0172,
+      "states": 25,
+      "n": 711,
+      "bootstrap_ci95": [
+       -0.0478,
+       0.0178
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": -0.5487,
+      "se_clustered_by_state": 0.1125,
+      "states": 25,
+      "n": 711,
+      "bootstrap_ci95": [
+       -0.7083,
+       -0.2897
+      ],
+      "verdict": "loses"
+     }
+    },
+    "last3": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": -0.0003,
+      "se_clustered_by_state": 0.0018,
+      "states": 25,
+      "n": 711,
+      "bootstrap_ci95": [
+       -0.0045,
+       0.0028
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.0134,
+      "se_clustered_by_state": 0.0076,
+      "states": 25,
+      "n": 711,
+      "bootstrap_ci95": [
+       -0.0021,
+       0.031
+      ],
+      "verdict": "ties"
+     }
+    },
+    "last1": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0081,
+      "se_clustered_by_state": 0.0459,
+      "states": 25,
+      "n": 711,
+      "bootstrap_ci95": [
+       -0.0671,
+       0.0746
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.3054,
+      "se_clustered_by_state": 0.3207,
+      "states": 25,
+      "n": 711,
+      "bootstrap_ci95": [
+       -0.2154,
+       0.768
+      ],
+      "verdict": "ties"
+     }
+    },
+    "drift": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.513,
+      "se_clustered_by_state": 0.1402,
+      "states": 25,
+      "n": 711,
+      "bootstrap_ci95": [
+       0.1961,
+       0.7384
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 4.6022,
+      "se_clustered_by_state": 1.0951,
+      "states": 25,
+      "n": 711,
+      "bootstrap_ci95": [
+       2.1582,
+       6.399
+      ],
+      "verdict": "beats"
+     }
+    },
+    "trend10": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 1.3685,
+      "se_clustered_by_state": 0.2643,
+      "states": 25,
+      "n": 711,
+      "bootstrap_ci95": [
+       0.9665,
+       2.0663
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 14.0829,
+      "se_clustered_by_state": 2.8108,
+      "states": 25,
+      "n": 711,
+      "bootstrap_ci95": [
+       9.9487,
+       21.2856
+      ],
+      "verdict": "beats"
+     }
+    }
+   }
+  }
+ },
+ "by_size_band": {
+  "under_20": {
+   "counties": 4059,
+   "states": 36,
+   "mase_counties": 3949,
+   "forecasters": {
+    "model": {
+     "mean_abs_log_error": 0.966,
+     "median_abs_log_error": 0.76,
+     "bias_median_signed": 0.34,
+     "mase_mean": 2.082,
+     "mase_median": 0.518,
+     "interval_score_80": 5.914,
+     "pinball_p10_p50_p90": 0.358,
+     "coverage_80": 0.437,
+     "coverage_80_se_by_state": 0.017
+    },
+    "avg5": {
+     "mean_abs_log_error": 0.943,
+     "median_abs_log_error": 0.693,
+     "bias_median_signed": 0.223,
+     "mase_mean": 2.091,
+     "mase_median": 0.548,
+     "interval_score_80": 5.904,
+     "pinball_p10_p50_p90": 0.354,
+     "coverage_80": 0.508,
+     "coverage_80_se_by_state": 0.015
+    },
+    "last3": {
+     "mean_abs_log_error": 0.976,
+     "median_abs_log_error": 0.773,
+     "bias_median_signed": 0.347,
+     "mase_mean": 2.084,
+     "mase_median": 0.529,
+     "interval_score_80": 6.536,
+     "pinball_p10_p50_p90": 0.381,
+     "coverage_80": 0.512,
+     "coverage_80_se_by_state": 0.016
+    },
+    "last1": {
+     "mean_abs_log_error": 1.144,
+     "median_abs_log_error": 0.86,
+     "bias_median_signed": 0.56,
+     "mase_mean": 2.143,
+     "mase_median": 0.579,
+     "interval_score_80": 9.042,
+     "pinball_p10_p50_p90": 0.492,
+     "coverage_80": 0.49,
+     "coverage_80_se_by_state": 0.017
+    },
+    "drift": {
+     "mean_abs_log_error": 1.397,
+     "median_abs_log_error": 1.145,
+     "bias_median_signed": 0.838,
+     "mase_mean": 2.249,
+     "mase_median": 0.661,
+     "interval_score_80": 11.402,
+     "pinball_p10_p50_p90": 0.613,
+     "coverage_80": 0.447,
+     "coverage_80_se_by_state": 0.012
+    },
+    "trend10": {
+     "mean_abs_log_error": 1.464,
+     "median_abs_log_error": 1.228,
+     "bias_median_signed": 0.875,
+     "mase_mean": 2.239,
+     "mase_median": 0.7,
+     "interval_score_80": 11.653,
+     "pinball_p10_p50_p90": 0.632,
+     "coverage_80": 0.458,
+     "coverage_80_se_by_state": 0.014
+    }
+   },
+   "vs_model": {
+    "avg5": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": -0.0229,
+      "se_clustered_by_state": 0.0114,
+      "states": 36,
+      "n": 4059,
+      "bootstrap_ci95": [
+       -0.0422,
+       -0.0005
+      ],
+      "verdict": "loses"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": -0.0105,
+      "se_clustered_by_state": 0.09,
+      "states": 36,
+      "n": 4059,
+      "bootstrap_ci95": [
+       -0.1637,
+       0.1755
+      ],
+      "verdict": "ties"
+     }
+    },
+    "last3": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.01,
+      "se_clustered_by_state": 0.0049,
+      "states": 36,
+      "n": 4059,
+      "bootstrap_ci95": [
+       -0.0002,
+       0.0191
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.6222,
+      "se_clustered_by_state": 0.0641,
+      "states": 36,
+      "n": 4059,
+      "bootstrap_ci95": [
+       0.4917,
+       0.7436
+      ],
+      "verdict": "beats"
+     }
+    },
+    "last1": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.1779,
+      "se_clustered_by_state": 0.0183,
+      "states": 36,
+      "n": 4059,
+      "bootstrap_ci95": [
+       0.1406,
+       0.2102
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 3.1275,
+      "se_clustered_by_state": 0.2177,
+      "states": 36,
+      "n": 4059,
+      "bootstrap_ci95": [
+       2.6702,
+       3.5105
+      ],
+      "verdict": "beats"
+     }
+    },
+    "drift": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.4313,
+      "se_clustered_by_state": 0.0297,
+      "states": 36,
+      "n": 4059,
+      "bootstrap_ci95": [
+       0.3767,
+       0.4981
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 5.4883,
+      "se_clustered_by_state": 0.2772,
+      "states": 36,
+      "n": 4059,
+      "bootstrap_ci95": [
+       4.9598,
+       6.1051
+      ],
+      "verdict": "beats"
+     }
+    },
+    "trend10": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.4981,
+      "se_clustered_by_state": 0.0367,
+      "states": 36,
+      "n": 4059,
+      "bootstrap_ci95": [
+       0.4393,
+       0.5835
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 5.7393,
+      "se_clustered_by_state": 0.4016,
+      "states": 36,
+      "n": 4059,
+      "bootstrap_ci95": [
+       5.0819,
+       6.6338
+      ],
+      "verdict": "beats"
+     }
+    }
+   }
+  },
+  "20_to_100": {
+   "counties": 5598,
+   "states": 41,
+   "mase_counties": 5598,
+   "forecasters": {
+    "model": {
+     "mean_abs_log_error": 0.704,
+     "median_abs_log_error": 0.51,
+     "bias_median_signed": 0.187,
+     "mase_mean": 1.227,
+     "mase_median": 0.657,
+     "interval_score_80": 3.616,
+     "pinball_p10_p50_p90": 0.238,
+     "coverage_80": 0.756,
+     "coverage_80_se_by_state": 0.022
+    },
+    "avg5": {
+     "mean_abs_log_error": 0.678,
+     "median_abs_log_error": 0.492,
+     "bias_median_signed": 0.112,
+     "mase_mean": 1.213,
+     "mase_median": 0.672,
+     "interval_score_80": 3.467,
+     "pinball_p10_p50_p90": 0.229,
+     "coverage_80": 0.753,
+     "coverage_80_se_by_state": 0.023
+    },
+    "last3": {
+     "mean_abs_log_error": 0.703,
+     "median_abs_log_error": 0.502,
+     "bias_median_signed": 0.179,
+     "mase_mean": 1.226,
+     "mase_median": 0.651,
+     "interval_score_80": 3.631,
+     "pinball_p10_p50_p90": 0.238,
+     "coverage_80": 0.762,
+     "coverage_80_se_by_state": 0.022
+    },
+    "last1": {
+     "mean_abs_log_error": 0.816,
+     "median_abs_log_error": 0.555,
+     "bias_median_signed": 0.27,
+     "mase_mean": 1.307,
+     "mase_median": 0.681,
+     "interval_score_80": 4.715,
+     "pinball_p10_p50_p90": 0.293,
+     "coverage_80": 0.748,
+     "coverage_80_se_by_state": 0.021
+    },
+    "drift": {
+     "mean_abs_log_error": 1.555,
+     "median_abs_log_error": 1.099,
+     "bias_median_signed": 0.791,
+     "mase_mean": 1.63,
+     "mase_median": 1.004,
+     "interval_score_80": 10.39,
+     "pinball_p10_p50_p90": 0.606,
+     "coverage_80": 0.621,
+     "coverage_80_se_by_state": 0.019
+    },
+    "trend10": {
+     "mean_abs_log_error": 1.875,
+     "median_abs_log_error": 1.319,
+     "bias_median_signed": 0.885,
+     "mase_mean": 1.706,
+     "mase_median": 1.143,
+     "interval_score_80": 14.075,
+     "pinball_p10_p50_p90": 0.782,
+     "coverage_80": 0.585,
+     "coverage_80_se_by_state": 0.024
+    }
+   },
+   "vs_model": {
+    "avg5": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": -0.0258,
+      "se_clustered_by_state": 0.0057,
+      "states": 41,
+      "n": 5598,
+      "bootstrap_ci95": [
+       -0.0367,
+       -0.0148
+      ],
+      "verdict": "loses"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": -0.1487,
+      "se_clustered_by_state": 0.0487,
+      "states": 41,
+      "n": 5598,
+      "bootstrap_ci95": [
+       -0.2441,
+       -0.0548
+      ],
+      "verdict": "loses"
+     }
+    },
+    "last3": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": -0.0009,
+      "se_clustered_by_state": 0.0008,
+      "states": 41,
+      "n": 5598,
+      "bootstrap_ci95": [
+       -0.0023,
+       0.0007
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.0148,
+      "se_clustered_by_state": 0.0101,
+      "states": 41,
+      "n": 5598,
+      "bootstrap_ci95": [
+       -0.0045,
+       0.0356
+      ],
+      "verdict": "ties"
+     }
+    },
+    "last1": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.1126,
+      "se_clustered_by_state": 0.0114,
+      "states": 41,
+      "n": 5598,
+      "bootstrap_ci95": [
+       0.0914,
+       0.1354
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 1.0993,
+      "se_clustered_by_state": 0.1142,
+      "states": 41,
+      "n": 5598,
+      "bootstrap_ci95": [
+       0.8848,
+       1.3278
+      ],
+      "verdict": "beats"
+     }
+    },
+    "drift": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.8514,
+      "se_clustered_by_state": 0.0654,
+      "states": 41,
+      "n": 5598,
+      "bootstrap_ci95": [
+       0.7418,
+       0.9875
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 6.7743,
+      "se_clustered_by_state": 0.5402,
+      "states": 41,
+      "n": 5598,
+      "bootstrap_ci95": [
+       5.8546,
+       7.9138
+      ],
+      "verdict": "beats"
+     }
+    },
+    "trend10": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 1.1709,
+      "se_clustered_by_state": 0.0918,
+      "states": 41,
+      "n": 5598,
+      "bootstrap_ci95": [
+       1.0036,
+       1.3664
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 10.4587,
+      "se_clustered_by_state": 0.8775,
+      "states": 41,
+      "n": 5598,
+      "bootstrap_ci95": [
+       8.861,
+       12.2473
+      ],
+      "verdict": "beats"
+     }
+    }
+   }
+  },
+  "over_100": {
+   "counties": 17003,
+   "states": 50,
+   "mase_counties": 17003,
+   "forecasters": {
+    "model": {
+     "mean_abs_log_error": 0.47,
+     "median_abs_log_error": 0.376,
+     "bias_median_signed": 0.262,
+     "mase_mean": 1.383,
+     "mase_median": 0.95,
+     "interval_score_80": 2.385,
+     "pinball_p10_p50_p90": 0.158,
+     "coverage_80": 0.86,
+     "coverage_80_se_by_state": 0.013
+    },
+    "avg5": {
+     "mean_abs_log_error": 0.482,
+     "median_abs_log_error": 0.39,
+     "bias_median_signed": 0.25,
+     "mase_mean": 1.449,
+     "mase_median": 0.984,
+     "interval_score_80": 2.332,
+     "pinball_p10_p50_p90": 0.158,
+     "coverage_80": 0.846,
+     "coverage_80_se_by_state": 0.015
+    },
+    "last3": {
+     "mean_abs_log_error": 0.47,
+     "median_abs_log_error": 0.376,
+     "bias_median_signed": 0.264,
+     "mase_mean": 1.384,
+     "mase_median": 0.951,
+     "interval_score_80": 2.383,
+     "pinball_p10_p50_p90": 0.158,
+     "coverage_80": 0.862,
+     "coverage_80_se_by_state": 0.013
+    },
+    "last1": {
+     "mean_abs_log_error": 0.474,
+     "median_abs_log_error": 0.365,
+     "bias_median_signed": 0.255,
+     "mase_mean": 1.364,
+     "mase_median": 0.934,
+     "interval_score_80": 2.55,
+     "pinball_p10_p50_p90": 0.164,
+     "coverage_80": 0.89,
+     "coverage_80_se_by_state": 0.008
+    },
+    "drift": {
+     "mean_abs_log_error": 1.176,
+     "median_abs_log_error": 0.749,
+     "bias_median_signed": 0.658,
+     "mase_mean": 1.963,
+     "mase_median": 1.59,
+     "interval_score_80": 6.869,
+     "pinball_p10_p50_p90": 0.425,
+     "coverage_80": 0.763,
+     "coverage_80_se_by_state": 0.016
+    },
+    "trend10": {
+     "mean_abs_log_error": 2.222,
+     "median_abs_log_error": 0.984,
+     "bias_median_signed": 0.814,
+     "mase_mean": 2.184,
+     "mase_median": 1.801,
+     "interval_score_80": 19.021,
+     "pinball_p10_p50_p90": 1.004,
+     "coverage_80": 0.618,
+     "coverage_80_se_by_state": 0.014
+    }
+   },
+   "vs_model": {
+    "avg5": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0117,
+      "se_clustered_by_state": 0.0027,
+      "states": 50,
+      "n": 17003,
+      "bootstrap_ci95": [
+       0.0068,
+       0.0172
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": -0.0536,
+      "se_clustered_by_state": 0.0156,
+      "states": 50,
+      "n": 17003,
+      "bootstrap_ci95": [
+       -0.0821,
+       -0.0215
+      ],
+      "verdict": "loses"
+     }
+    },
+    "last3": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": -0.0005,
+      "se_clustered_by_state": 0.0004,
+      "states": 50,
+      "n": 17003,
+      "bootstrap_ci95": [
+       -0.0013,
+       0.0004
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": -0.0022,
+      "se_clustered_by_state": 0.0014,
+      "states": 50,
+      "n": 17003,
+      "bootstrap_ci95": [
+       -0.005,
+       0.0007
+      ],
+      "verdict": "ties"
+     }
+    },
+    "last1": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.0038,
+      "se_clustered_by_state": 0.0056,
+      "states": 50,
+      "n": 17003,
+      "bootstrap_ci95": [
+       -0.0077,
+       0.014
+      ],
+      "verdict": "ties"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 0.1648,
+      "se_clustered_by_state": 0.0408,
+      "states": 50,
+      "n": 17003,
+      "bootstrap_ci95": [
+       0.0873,
+       0.2408
+      ],
+      "verdict": "beats"
+     }
+    },
+    "drift": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 0.7061,
+      "se_clustered_by_state": 0.0685,
+      "states": 50,
+      "n": 17003,
+      "bootstrap_ci95": [
+       0.58,
+       0.839
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 4.4835,
+      "se_clustered_by_state": 0.4959,
+      "states": 50,
+      "n": 17003,
+      "bootstrap_ci95": [
+       3.5692,
+       5.4338
+      ],
+      "verdict": "beats"
+     }
+    },
+    "trend10": {
+     "mean_abs_log_error": {
+      "benchmark_minus_model": 1.7513,
+      "se_clustered_by_state": 0.1135,
+      "states": 50,
+      "n": 17003,
+      "bootstrap_ci95": [
+       1.5266,
+       1.9859
+      ],
+      "verdict": "beats"
+     },
+     "interval_score_80": {
+      "benchmark_minus_model": 16.6355,
+      "se_clustered_by_state": 1.2278,
+      "states": 50,
+      "n": 17003,
+      "bootstrap_ci95": [
+       14.3177,
+       19.3021
+      ],
+      "verdict": "beats"
+     }
+    }
+   }
+  }
+ },
+ "bias": {
+  "by_origin": {
+   "2011": {
+    "window": "2013-2017",
+    "n": 2966,
+    "model": 0.23,
+    "avg5": -0.05
+   },
+   "2012": {
+    "window": "2014-2018",
+    "n": 2969,
+    "model": 0.288,
+    "avg5": 0.164
+   },
+   "2013": {
+    "window": "2015-2019",
+    "n": 2963,
+    "model": 0.285,
+    "avg5": 0.251
+   },
+   "2014": {
+    "window": "2016-2020",
+    "n": 2970,
+    "model": 0.255,
+    "avg5": 0.288
+   },
+   "2015": {
+    "window": "2017-2021",
+    "n": 2968,
+    "model": 0.27,
+    "avg5": 0.316
+   },
+   "2016": {
+    "window": "2018-2022",
+    "n": 2967,
+    "model": 0.265,
+    "avg5": 0.288
+   },
+   "2017": {
+    "window": "2019-2023",
+    "n": 2967,
+    "model": 0.235,
+    "avg5": 0.266
+   },
+   "2018": {
+    "window": "2020-2024",
+    "n": 2945,
+    "model": 0.252,
+    "avg5": 0.266
+   },
+   "2019": {
+    "window": "2021-2025",
+    "n": 2945,
+    "model": 0.223,
+    "avg5": 0.241
+   }
+  },
+  "by_calendar_year_annual": {
+   "2013": {
+    "n": 2966,
+    "median_signed": 0.082
+   },
+   "2014": {
+    "n": 5935,
+    "median_signed": 0.107
+   },
+   "2015": {
+    "n": 8898,
+    "median_signed": 0.181
+   },
+   "2016": {
+    "n": 11868,
+    "median_signed": 0.201
+   },
+   "2017": {
+    "n": 14836,
+    "median_signed": 0.239
+   },
+   "2018": {
+    "n": 14837,
+    "median_signed": 0.206
+   },
+   "2019": {
+    "n": 14835,
+    "median_signed": 0.178
+   },
+   "2020": {
+    "n": 14817,
+    "median_signed": 0.222
+   },
+   "2021": {
+    "n": 14792,
+    "median_signed": 0.295
+   },
+   "2022": {
+    "n": 11824,
+    "median_signed": 0.253
+   },
+   "2023": {
+    "n": 8857,
+    "median_signed": 0.201
+   },
+   "2024": {
+    "n": 5890,
+    "median_signed": 0.242
+   },
+   "2025": {
+    "n": 2945,
+    "median_signed": 0.221
+   }
+  },
+  "by_horizon_year_annual": {
+   "1": {
+    "n": 26660,
+    "median_signed": 0.126
+   },
+   "2": {
+    "n": 26660,
+    "median_signed": 0.183
+   },
+   "3": {
+    "n": 26660,
+    "median_signed": 0.23
+   },
+   "4": {
+    "n": 26660,
+    "median_signed": 0.27
+   },
+   "5": {
+    "n": 26660,
+    "median_signed": 0.305
+   }
+  },
+  "by_type_horizon_year_annual": {
+   "rural": {
+    "1": 0.096,
+    "2": 0.152,
+    "3": 0.199,
+    "4": 0.243,
+    "5": 0.285
+   },
+   "suburban": {
+    "1": 0.216,
+    "2": 0.278,
+    "3": 0.321,
+    "4": 0.35,
+    "5": 0.374
+   },
+   "urban": {
+    "1": 0.155,
+    "2": 0.234,
+    "3": 0.262,
+    "4": 0.311,
+    "5": 0.297
+   }
+  },
+  "by_type_five_year_total": {
+   "rural": 0.239,
+   "suburban": 0.296,
+   "urban": 0.253
+  }
+ },
+ "dropped": {
+  "description": "D-324: what the run drops, by origin: states without a full fit window (skipped), counties with a missing year in the fit window (alignCounties), counties fitted but scored on neither side for lack of all five outcome years, and the fit-window permits the dropped counties and skipped states carried (shares of all fit-window permits in the data). Sealed county-years are dropped at load before this (settings.sealed_excluded).",
+  "by_origin": {
+   "2011": {
+    "states_skipped_without_full_fit_window": [
+     "11",
+     "43",
+     "52",
+     "09"
+    ],
+    "counties_dropped_missing_fit_window_year": 62,
+    "counties_dropped_by_state": {
+     "12": 1,
+     "13": 9,
+     "17": 5,
+     "18": 1,
+     "20": 2,
+     "21": 7,
+     "28": 1,
+     "29": 7,
+     "31": 2,
+     "32": 1,
+     "35": 3,
+     "40": 1,
+     "41": 6,
+     "46": 1,
+     "47": 3,
+     "48": 5,
+     "51": 1,
+     "02": 4,
+     "08": 2
+    },
+    "counties_dropped": [
+     "02070",
+     "02158",
+     "02188",
+     "02290",
+     "08014",
+     "08023",
+     "12086",
+     "13003",
+     "13007",
+     "13101",
+     "13125",
+     "13197",
+     "13221",
+     "13265",
+     "13315",
+     "13319",
+     "17059",
+     "17065",
+     "17087",
+     "17145",
+     "17171",
+     "18055",
+     "20019",
+     "20083",
+     "21003",
+     "21055",
+     "21127",
+     "21135",
+     "21147",
+     "21175",
+     "21197",
+     "28069",
+     "29059",
+     "29085",
+     "29125",
+     "29141",
+     "29151",
+     "29179",
+     "29185",
+     "31103",
+     "31165",
+     "32023",
+     "35006",
+     "35007",
+     "35051",
+     "40057",
+     "41021",
+     "41049",
+     "41055",
+     "41063",
+     "41065",
+     "41069",
+     "46061",
+     "47027",
+     "47061",
+     "47087",
+     "48155",
+     "48175",
+     "48275",
+     "48345",
+     "48427",
+     "51560"
+    ],
+    "counties_in_skipped_states": 13,
+    "counties_fitted_without_all_outcome_years": 22,
+    "counties_without_outcome_by_state": {
+     "28": 1,
+     "30": 10,
+     "40": 2,
+     "48": 2,
+     "51": 1,
+     "02": 6
+    },
+    "fit_window_units": 21753216.83,
+    "fit_window_units_in_dropped_counties": 166726,
+    "fit_window_units_in_skipped_states": 150706,
+    "share_of_fit_window_units_dropped": 0.0077,
+    "share_of_fit_window_units_in_skipped_states": 0.0069
+   },
+   "2012": {
+    "states_skipped_without_full_fit_window": [
+     "11",
+     "43",
+     "52",
+     "09"
+    ],
+    "counties_dropped_missing_fit_window_year": 62,
+    "counties_dropped_by_state": {
+     "12": 1,
+     "13": 9,
+     "17": 5,
+     "18": 1,
+     "20": 2,
+     "21": 7,
+     "28": 1,
+     "29": 7,
+     "31": 2,
+     "32": 1,
+     "35": 3,
+     "40": 1,
+     "41": 6,
+     "46": 1,
+     "47": 3,
+     "48": 5,
+     "51": 1,
+     "02": 4,
+     "08": 2
+    },
+    "counties_dropped": [
+     "02070",
+     "02158",
+     "02188",
+     "02290",
+     "08014",
+     "08023",
+     "12086",
+     "13003",
+     "13007",
+     "13101",
+     "13125",
+     "13197",
+     "13221",
+     "13265",
+     "13315",
+     "13319",
+     "17059",
+     "17065",
+     "17087",
+     "17145",
+     "17171",
+     "18055",
+     "20019",
+     "20083",
+     "21003",
+     "21055",
+     "21127",
+     "21135",
+     "21147",
+     "21175",
+     "21197",
+     "28069",
+     "29059",
+     "29085",
+     "29125",
+     "29141",
+     "29151",
+     "29179",
+     "29185",
+     "31103",
+     "31165",
+     "32023",
+     "35006",
+     "35007",
+     "35051",
+     "40057",
+     "41021",
+     "41049",
+     "41055",
+     "41063",
+     "41065",
+     "41069",
+     "46061",
+     "47027",
+     "47061",
+     "47087",
+     "48155",
+     "48175",
+     "48275",
+     "48345",
+     "48427",
+     "51560"
+    ],
+    "counties_in_skipped_states": 13,
+    "counties_fitted_without_all_outcome_years": 19,
+    "counties_without_outcome_by_state": {
+     "26": 1,
+     "28": 1,
+     "30": 10,
+     "35": 1,
+     "40": 2,
+     "48": 2,
+     "51": 1,
+     "02": 1
+    },
+    "fit_window_units": 21160066.064,
+    "fit_window_units_in_dropped_counties": 173918,
+    "fit_window_units_in_skipped_states": 159183,
+    "share_of_fit_window_units_dropped": 0.0082,
+    "share_of_fit_window_units_in_skipped_states": 0.0075
+   },
+   "2013": {
+    "states_skipped_without_full_fit_window": [
+     "11",
+     "43",
+     "52",
+     "09"
+    ],
+    "counties_dropped_missing_fit_window_year": 69,
+    "counties_dropped_by_state": {
+     "13": 9,
+     "17": 5,
+     "18": 1,
+     "20": 2,
+     "21": 7,
+     "28": 1,
+     "29": 7,
+     "31": 2,
+     "32": 1,
+     "35": 5,
+     "40": 1,
+     "41": 6,
+     "46": 1,
+     "47": 3,
+     "48": 5,
+     "51": 2,
+     "02": 9,
+     "08": 2
+    },
+    "counties_dropped": [
+     "02070",
+     "02105",
+     "02158",
+     "02188",
+     "02195",
+     "02198",
+     "02230",
+     "02275",
+     "02290",
+     "08014",
+     "08023",
+     "13003",
+     "13007",
+     "13101",
+     "13125",
+     "13197",
+     "13221",
+     "13265",
+     "13315",
+     "13319",
+     "17059",
+     "17065",
+     "17087",
+     "17145",
+     "17171",
+     "18055",
+     "20019",
+     "20083",
+     "21003",
+     "21055",
+     "21127",
+     "21135",
+     "21147",
+     "21175",
+     "21197",
+     "28069",
+     "29059",
+     "29085",
+     "29125",
+     "29141",
+     "29151",
+     "29179",
+     "29185",
+     "31103",
+     "31165",
+     "32023",
+     "35006",
+     "35007",
+     "35017",
+     "35047",
+     "35051",
+     "40057",
+     "41021",
+     "41049",
+     "41055",
+     "41063",
+     "41065",
+     "41069",
+     "46061",
+     "47027",
+     "47061",
+     "47087",
+     "48155",
+     "48175",
+     "48275",
+     "48345",
+     "48427",
+     "51515",
+     "51560"
+    ],
+    "counties_in_skipped_states": 13,
+    "counties_fitted_without_all_outcome_years": 20,
+    "counties_without_outcome_by_state": {
+     "21": 1,
+     "26": 1,
+     "28": 1,
+     "30": 11,
+     "35": 1,
+     "40": 2,
+     "48": 2,
+     "02": 1
+    },
+    "fit_window_units": 20560872.154,
+    "fit_window_units_in_dropped_counties": 12007.154,
+    "fit_window_units_in_skipped_states": 167433,
+    "share_of_fit_window_units_dropped": 0.0006,
+    "share_of_fit_window_units_in_skipped_states": 0.0081
+   },
+   "2014": {
+    "states_skipped_without_full_fit_window": [
+     "11",
+     "43",
+     "52"
+    ],
+    "counties_dropped_missing_fit_window_year": 70,
+    "counties_dropped_by_state": {
+     "13": 9,
+     "17": 5,
+     "18": 1,
+     "20": 2,
+     "21": 7,
+     "28": 1,
+     "29": 7,
+     "30": 1,
+     "31": 2,
+     "32": 1,
+     "35": 5,
+     "40": 1,
+     "41": 6,
+     "46": 1,
+     "47": 3,
+     "48": 5,
+     "51": 2,
+     "02": 9,
+     "08": 2
+    },
+    "counties_dropped": [
+     "02070",
+     "02105",
+     "02158",
+     "02188",
+     "02195",
+     "02198",
+     "02230",
+     "02275",
+     "02290",
+     "08014",
+     "08023",
+     "13003",
+     "13007",
+     "13101",
+     "13125",
+     "13197",
+     "13221",
+     "13265",
+     "13315",
+     "13319",
+     "17059",
+     "17065",
+     "17087",
+     "17145",
+     "17171",
+     "18055",
+     "20019",
+     "20083",
+     "21003",
+     "21055",
+     "21127",
+     "21135",
+     "21147",
+     "21175",
+     "21197",
+     "28069",
+     "29059",
+     "29085",
+     "29125",
+     "29141",
+     "29151",
+     "29179",
+     "29185",
+     "30000",
+     "31103",
+     "31165",
+     "32023",
+     "35006",
+     "35007",
+     "35017",
+     "35047",
+     "35051",
+     "40057",
+     "41021",
+     "41049",
+     "41055",
+     "41063",
+     "41065",
+     "41069",
+     "46061",
+     "47027",
+     "47061",
+     "47087",
+     "48155",
+     "48175",
+     "48275",
+     "48345",
+     "48427",
+     "51515",
+     "51560"
+    ],
+    "counties_in_skipped_states": 4,
+    "counties_fitted_without_all_outcome_years": 22,
+    "counties_without_outcome_by_state": {
+     "21": 1,
+     "26": 1,
+     "28": 1,
+     "30": 11,
+     "35": 2,
+     "40": 2,
+     "48": 2,
+     "51": 1,
+     "02": 1
+    },
+    "fit_window_units": 19954523.208,
+    "fit_window_units_in_dropped_counties": 13018.208,
+    "fit_window_units_in_skipped_states": 65199,
+    "share_of_fit_window_units_dropped": 0.0007,
+    "share_of_fit_window_units_in_skipped_states": 0.0033
+   },
+   "2015": {
+    "states_skipped_without_full_fit_window": [
+     "11",
+     "43",
+     "52"
+    ],
+    "counties_dropped_missing_fit_window_year": 99,
+    "counties_dropped_by_state": {
+     "13": 11,
+     "17": 6,
+     "18": 1,
+     "20": 2,
+     "21": 7,
+     "28": 2,
+     "29": 8,
+     "30": 10,
+     "31": 5,
+     "32": 1,
+     "35": 5,
+     "40": 3,
+     "41": 6,
+     "46": 2,
+     "47": 5,
+     "48": 10,
+     "51": 2,
+     "54": 1,
+     "02": 10,
+     "08": 2
+    },
+    "counties_dropped": [
+     "02000",
+     "02070",
+     "02105",
+     "02158",
+     "02188",
+     "02195",
+     "02198",
+     "02230",
+     "02275",
+     "02290",
+     "08014",
+     "08023",
+     "13003",
+     "13007",
+     "13101",
+     "13125",
+     "13183",
+     "13197",
+     "13221",
+     "13265",
+     "13307",
+     "13315",
+     "13319",
+     "17059",
+     "17065",
+     "17087",
+     "17145",
+     "17169",
+     "17171",
+     "18055",
+     "20019",
+     "20083",
+     "21003",
+     "21055",
+     "21127",
+     "21135",
+     "21147",
+     "21175",
+     "21197",
+     "28055",
+     "28069",
+     "29059",
+     "29085",
+     "29125",
+     "29141",
+     "29151",
+     "29179",
+     "29185",
+     "29223",
+     "30000",
+     "30037",
+     "30039",
+     "30045",
+     "30051",
+     "30059",
+     "30069",
+     "30075",
+     "30079",
+     "30107",
+     "31075",
+     "31103",
+     "31117",
+     "31165",
+     "31171",
+     "32023",
+     "35006",
+     "35007",
+     "35017",
+     "35047",
+     "35051",
+     "40043",
+     "40057",
+     "40067",
+     "41021",
+     "41049",
+     "41055",
+     "41063",
+     "41065",
+     "41069",
+     "46017",
+     "46061",
+     "47007",
+     "47027",
+     "47061",
+     "47087",
+     "47175",
+     "48095",
+     "48151",
+     "48155",
+     "48175",
+     "48235",
+     "48275",
+     "48289",
+     "48345",
+     "48351",
+     "48427",
+     "51515",
+     "51560",
+     "54017"
+    ],
+    "counties_in_skipped_states": 4,
+    "counties_fitted_without_all_outcome_years": 9,
+    "counties_without_outcome_by_state": {
+     "21": 1,
+     "26": 1,
+     "30": 2,
+     "35": 2,
+     "37": 2,
+     "51": 1
+    },
+    "fit_window_units": 19544825.226,
+    "fit_window_units_in_dropped_counties": 15768.226,
+    "fit_window_units_in_skipped_states": 69349,
+    "share_of_fit_window_units_dropped": 0.0008,
+    "share_of_fit_window_units_in_skipped_states": 0.0035
+   },
+   "2016": {
+    "states_skipped_without_full_fit_window": [
+     "11",
+     "43",
+     "52"
+    ],
+    "counties_dropped_missing_fit_window_year": 99,
+    "counties_dropped_by_state": {
+     "13": 11,
+     "17": 6,
+     "18": 1,
+     "20": 2,
+     "21": 7,
+     "28": 2,
+     "29": 8,
+     "30": 10,
+     "31": 5,
+     "32": 1,
+     "35": 5,
+     "40": 3,
+     "41": 6,
+     "46": 2,
+     "47": 5,
+     "48": 10,
+     "51": 2,
+     "54": 1,
+     "02": 10,
+     "08": 2
+    },
+    "counties_dropped": [
+     "02000",
+     "02070",
+     "02105",
+     "02158",
+     "02188",
+     "02195",
+     "02198",
+     "02230",
+     "02275",
+     "02290",
+     "08014",
+     "08023",
+     "13003",
+     "13007",
+     "13101",
+     "13125",
+     "13183",
+     "13197",
+     "13221",
+     "13265",
+     "13307",
+     "13315",
+     "13319",
+     "17059",
+     "17065",
+     "17087",
+     "17145",
+     "17169",
+     "17171",
+     "18055",
+     "20019",
+     "20083",
+     "21003",
+     "21055",
+     "21127",
+     "21135",
+     "21147",
+     "21175",
+     "21197",
+     "28055",
+     "28069",
+     "29059",
+     "29085",
+     "29125",
+     "29141",
+     "29151",
+     "29179",
+     "29185",
+     "29223",
+     "30000",
+     "30037",
+     "30039",
+     "30045",
+     "30051",
+     "30059",
+     "30069",
+     "30075",
+     "30079",
+     "30107",
+     "31075",
+     "31103",
+     "31117",
+     "31165",
+     "31171",
+     "32023",
+     "35006",
+     "35007",
+     "35017",
+     "35047",
+     "35051",
+     "40043",
+     "40057",
+     "40067",
+     "41021",
+     "41049",
+     "41055",
+     "41063",
+     "41065",
+     "41069",
+     "46017",
+     "46061",
+     "47007",
+     "47027",
+     "47061",
+     "47087",
+     "47175",
+     "48095",
+     "48151",
+     "48155",
+     "48175",
+     "48235",
+     "48275",
+     "48289",
+     "48345",
+     "48351",
+     "48427",
+     "51515",
+     "51560",
+     "54017"
+    ],
+    "counties_in_skipped_states": 4,
+    "counties_fitted_without_all_outcome_years": 10,
+    "counties_without_outcome_by_state": {
+     "21": 1,
+     "26": 1,
+     "30": 2,
+     "35": 2,
+     "37": 2,
+     "51": 1,
+     "53": 1
+    },
+    "fit_window_units": 19112859.226,
+    "fit_window_units_in_dropped_counties": 16641.226,
+    "fit_window_units_in_skipped_states": 73143,
+    "share_of_fit_window_units_dropped": 0.0009,
+    "share_of_fit_window_units_in_skipped_states": 0.0038
+   },
+   "2017": {
+    "states_skipped_without_full_fit_window": [
+     "11",
+     "43",
+     "52"
+    ],
+    "counties_dropped_missing_fit_window_year": 94,
+    "counties_dropped_by_state": {
+     "13": 11,
+     "17": 6,
+     "18": 1,
+     "20": 2,
+     "21": 7,
+     "28": 2,
+     "29": 8,
+     "30": 11,
+     "31": 5,
+     "32": 1,
+     "35": 3,
+     "40": 3,
+     "41": 5,
+     "46": 2,
+     "47": 5,
+     "48": 10,
+     "51": 2,
+     "54": 1,
+     "02": 8,
+     "08": 1
+    },
+    "counties_dropped": [
+     "02000",
+     "02070",
+     "02105",
+     "02158",
+     "02195",
+     "02198",
+     "02230",
+     "02275",
+     "08023",
+     "13003",
+     "13007",
+     "13101",
+     "13125",
+     "13183",
+     "13197",
+     "13221",
+     "13265",
+     "13307",
+     "13315",
+     "13319",
+     "17059",
+     "17065",
+     "17087",
+     "17145",
+     "17169",
+     "17171",
+     "18055",
+     "20019",
+     "20083",
+     "21003",
+     "21055",
+     "21127",
+     "21135",
+     "21147",
+     "21175",
+     "21197",
+     "28055",
+     "28069",
+     "29059",
+     "29085",
+     "29125",
+     "29141",
+     "29151",
+     "29179",
+     "29185",
+     "29223",
+     "30000",
+     "30037",
+     "30039",
+     "30045",
+     "30051",
+     "30059",
+     "30069",
+     "30075",
+     "30079",
+     "30103",
+     "30107",
+     "31075",
+     "31103",
+     "31117",
+     "31165",
+     "31171",
+     "32023",
+     "35006",
+     "35017",
+     "35047",
+     "40043",
+     "40057",
+     "40067",
+     "41021",
+     "41055",
+     "41063",
+     "41065",
+     "41069",
+     "46017",
+     "46061",
+     "47007",
+     "47027",
+     "47061",
+     "47087",
+     "47175",
+     "48095",
+     "48151",
+     "48155",
+     "48175",
+     "48235",
+     "48275",
+     "48289",
+     "48345",
+     "48351",
+     "48427",
+     "51515",
+     "51560",
+     "54017"
+    ],
+    "counties_in_skipped_states": 4,
+    "counties_fitted_without_all_outcome_years": 15,
+    "counties_without_outcome_by_state": {
+     "21": 3,
+     "26": 1,
+     "28": 1,
+     "30": 1,
+     "35": 4,
+     "37": 2,
+     "51": 1,
+     "53": 1,
+     "02": 1
+    },
+    "fit_window_units": 18643348.262000002,
+    "fit_window_units_in_dropped_counties": 5636.262,
+    "fit_window_units_in_skipped_states": 77589,
+    "share_of_fit_window_units_dropped": 0.0003,
+    "share_of_fit_window_units_in_skipped_states": 0.0042
+   },
+   "2018": {
+    "states_skipped_without_full_fit_window": [
+     "11",
+     "43",
+     "52"
+    ],
+    "counties_dropped_missing_fit_window_year": 73,
+    "counties_dropped_by_state": {
+     "13": 5,
+     "17": 4,
+     "18": 1,
+     "20": 1,
+     "21": 4,
+     "26": 1,
+     "28": 2,
+     "29": 2,
+     "30": 11,
+     "31": 3,
+     "32": 1,
+     "35": 4,
+     "40": 3,
+     "41": 5,
+     "46": 1,
+     "47": 4,
+     "48": 10,
+     "51": 2,
+     "54": 1,
+     "02": 8
+    },
+    "counties_dropped": [
+     "02000",
+     "02070",
+     "02105",
+     "02158",
+     "02195",
+     "02198",
+     "02230",
+     "02275",
+     "13125",
+     "13183",
+     "13265",
+     "13307",
+     "13315",
+     "17059",
+     "17065",
+     "17169",
+     "17171",
+     "18055",
+     "20083",
+     "21003",
+     "21127",
+     "21135",
+     "21197",
+     "26081",
+     "28055",
+     "28069",
+     "29085",
+     "29223",
+     "30000",
+     "30037",
+     "30039",
+     "30045",
+     "30051",
+     "30059",
+     "30069",
+     "30075",
+     "30079",
+     "30103",
+     "30107",
+     "31075",
+     "31117",
+     "31171",
+     "32023",
+     "35006",
+     "35017",
+     "35039",
+     "35047",
+     "40043",
+     "40057",
+     "40067",
+     "41021",
+     "41055",
+     "41063",
+     "41065",
+     "41069",
+     "46017",
+     "47007",
+     "47027",
+     "47087",
+     "47175",
+     "48095",
+     "48151",
+     "48155",
+     "48175",
+     "48235",
+     "48275",
+     "48289",
+     "48345",
+     "48351",
+     "48427",
+     "51515",
+     "51560",
+     "54017"
+    ],
+    "counties_in_skipped_states": 4,
+    "counties_fitted_without_all_outcome_years": 58,
+    "counties_without_outcome_by_state": {
+     "21": 3,
+     "28": 1,
+     "30": 46,
+     "35": 3,
+     "37": 2,
+     "51": 1,
+     "53": 1,
+     "02": 1
+    },
+    "fit_window_units": 18080610.262000002,
+    "fit_window_units_in_dropped_counties": 27480.262,
+    "fit_window_units_in_skipped_states": 80777,
+    "share_of_fit_window_units_dropped": 0.0015,
+    "share_of_fit_window_units_in_skipped_states": 0.0045
+   },
+   "2019": {
+    "states_skipped_without_full_fit_window": [
+     "11",
+     "43",
+     "52"
+    ],
+    "counties_dropped_missing_fit_window_year": 75,
+    "counties_dropped_by_state": {
+     "13": 5,
+     "17": 4,
+     "18": 1,
+     "20": 1,
+     "21": 5,
+     "26": 1,
+     "28": 2,
+     "29": 2,
+     "30": 12,
+     "31": 3,
+     "32": 1,
+     "35": 4,
+     "40": 3,
+     "41": 5,
+     "46": 1,
+     "47": 4,
+     "48": 10,
+     "51": 2,
+     "54": 1,
+     "02": 8
+    },
+    "counties_dropped": [
+     "02000",
+     "02070",
+     "02105",
+     "02158",
+     "02195",
+     "02198",
+     "02230",
+     "02275",
+     "13125",
+     "13183",
+     "13265",
+     "13307",
+     "13315",
+     "17059",
+     "17065",
+     "17169",
+     "17171",
+     "18055",
+     "20083",
+     "21003",
+     "21127",
+     "21135",
+     "21197",
+     "21225",
+     "26081",
+     "28055",
+     "28069",
+     "29085",
+     "29223",
+     "30000",
+     "30037",
+     "30039",
+     "30045",
+     "30051",
+     "30059",
+     "30069",
+     "30075",
+     "30079",
+     "30089",
+     "30103",
+     "30107",
+     "31075",
+     "31117",
+     "31171",
+     "32023",
+     "35006",
+     "35017",
+     "35039",
+     "35047",
+     "40043",
+     "40057",
+     "40067",
+     "41021",
+     "41055",
+     "41063",
+     "41065",
+     "41069",
+     "46017",
+     "47007",
+     "47027",
+     "47087",
+     "47175",
+     "48095",
+     "48151",
+     "48155",
+     "48175",
+     "48235",
+     "48275",
+     "48289",
+     "48345",
+     "48351",
+     "48427",
+     "51515",
+     "51560",
+     "54017"
+    ],
+    "counties_in_skipped_states": 4,
+    "counties_fitted_without_all_outcome_years": 56,
+    "counties_without_outcome_by_state": {
+     "21": 2,
+     "28": 1,
+     "30": 45,
+     "35": 3,
+     "37": 2,
+     "51": 1,
+     "53": 1,
+     "02": 1
+    },
+    "fit_window_units": 17394007.388,
+    "fit_window_units_in_dropped_counties": 24191.388,
+    "fit_window_units_in_skipped_states": 84786,
+    "share_of_fit_window_units_dropped": 0.0014,
+    "share_of_fit_window_units_in_skipped_states": 0.0049
+   }
+  },
+  "county_successors": {
+   "decision": "D-239 (production rule), D-324 (back-test)",
+   "file": "validation/county_successors.json",
+   "sha256": "1fefa1d792b74a3b6b202ba7e20bbb071dd6dd4891fd3890994ebe3ba429c292",
+   "old_codes_mapped": [
+    "02201",
+    "02232",
+    "02261",
+    "02270",
+    "02280"
+   ],
+   "county_years_mapped": 175,
+   "county_years_not_mapped_current_county_has_own_row": 23,
+   "scored_rows_with_a_mapped_county_year": 20
+  }
+ },
+ "statewide": {
+  "states": 445,
+  "median_abs_log_error": {
+   "model": 0.171,
+   "avg5": 0.312,
+   "last3": 0.275,
+   "last1": 0.227,
+   "drift": 0.414,
+   "trend10": 0.602
+  },
+  "coverage_80": 0.778,
+  "coverage_80_by_origin": {
+   "2011": 0.51,
+   "2012": 0.551,
+   "2013": 0.633,
+   "2014": 0.88,
+   "2015": 0.92,
+   "2016": 0.92,
+   "2017": 0.86,
+   "2018": 0.857,
+   "2019": 0.857
+  },
+  "bias_median_signed": -0.001
+ }
+}

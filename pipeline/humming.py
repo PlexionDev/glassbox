@@ -84,6 +84,9 @@ INPUTS = [
     "validation/e056_city_quantiles.json", "validation/baseline_cycle_bias.json",
     "validation/experiments/e108c/power.json", "validation/experiments/e107/diagnosis.json",
     "validation/experiments/d207/eval_breakdowns.json",
+    "validation/builder_rule.json",
+    "validation/scoring_v4/benchmarks_h1_5.json", "validation/scoring_v4/humming_rows_h1_5.json",
+    "validation/scoring_v4/benchmarks_h2_6.json", "validation/scoring_v4/humming_rows_h2_6.json", "validation/scoring_v4/manifest.json",
 ]
 EVAL = "validation/experiments/d207/eval_breakdowns.json"  # D-207: coverage and WIS by horizon, size, type and phase (reporting only)
 COUNTY_BENCHMARK = "last3"  # D-146: the 3-year average at county level (Paul, 2026-10-17)
@@ -1209,13 +1212,48 @@ def markdown(doc: dict) -> str:
           f"{r['wis']['mean']:.4f} ({r['wis']['se']:.4f}) | {r['wis']['ci95'][0]:.4f} to {r['wis']['ci95'][1]:.4f} | {fmt(r['n_obs'])} | "
           f"{r['n_independent_cases_states']} | {fmt(r['n_folds'])} | {std_short(r['standards'], '80')} | {std_short(r['standards'], '50')} |" for r in ev["rows"]]
     o += [""]
+    v4 = doc["scoring_v4"]
+    o += ["### Rolling-origin back-test over origins 2005-2020, both horizons (D-324; reported, not gating)", "", v4["note"][0].upper() + v4["note"][1:] + ".", ""]
+    for h, x in v4["horizons"].items():
+        o += [f"**{x['label'][0].upper() + x['label'][1:]}**: scored origins {x['scored_origins'][0]}-{x['scored_origins'][-1]} (widths from origins "
+              f"{x['calibration_origins'][0]} on, only outcomes observed by each origin); {x['independent_periods']} independent periods; "
+              f"county bias (median signed log error, + = model too low) {x['bias_median_signed']:+.3f}.", "",
+              "| Level | Horizon | Breakdown | 80% | 95% CI (state cluster) | 95% CI (origin block) | 50% | 95% CI (state cluster) | 95% CI (origin block) | n obs | n states | 80%: D-211 / v2 |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        o += [f"| {r['level']} | {r['horizon']} | {r['breakdown']} | {cov_txt(r['coverage_80'], '80')} | {fmt(r['ci95_80'])} | {fmt(r['ci95_80_origin_block'])} | "
+              f"{cov_txt(r['coverage_50'], '50')} | {fmt(r['ci95_50'])} | {fmt(r['ci95_50_origin_block'])} | {fmt(r['n_obs'])} | {fmt(r['n_independent_cases'])} | "
+              f"{std_short(r['standards'], '80')} |" for r in x["coverage_rows"]]
+        o += ["", "| Criterion | Comparison | Model minus benchmark | SE (state cluster) | 95% CI (state cluster) | 95% CI (origin block) | Origin block excludes 0 | n |", "|---|---|---|---|---|---|---|---|"]
+        o += [f"| {p['criterion']} | {p['part']} | {p['model_minus_benchmark']:+.4f} | {p.get('se_clustered_by_state', p.get('se_state_bootstrap'))} | "
+              f"{fmt(p.get('ci95_state_cluster'))} | {fmt(p['ci95_origin_block'])} | {'-' if p['origin_block_excludes_zero'] is None else ('yes' if p['origin_block_excludes_zero'] else 'no')} | {fmt(p['n'])} |" for p in x["pairs"]]
+        o += ["", f"County 80% coverage by as-of size band ({x['size_band_definition']}): "
+              + "; ".join(f"{k.replace('_', ' ')} {cov_txt(v['coverage_80'], '80')} ({fmt(v['counties'])} rows)" for k, v in x["by_size_band_as_of"].items()) + ".", ""]
+        cs = x["county_successors"]
+        o += ["Drops by origin (counties with a missing fit-window year; states skipped without a full fit window; counties fitted without all outcome years; "
+              "share of fit-window permits in dropped counties and in skipped states): "
+              + "; ".join(f"{oo}: {d['counties_dropped_missing_fit_window_year']} counties, states skipped {', '.join(d['states_skipped_without_full_fit_window']) or 'none'}, "
+                          f"{d['counties_fitted_without_all_outcome_years']} without outcomes, {d['share_of_fit_window_units_dropped']:.4f} / {d['share_of_fit_window_units_in_skipped_states']:.4f}"
+                          for oo, d in x["dropped"].items()) + ".", "",
+              ("County successors (D-239 rule, D-324): " + (cs if isinstance(cs, str) else
+               f"old codes {', '.join(cs['old_codes_mapped'])} mapped; {cs['county_years_mapped']} county-years mapped, "
+               f"{cs['county_years_not_mapped_current_county_has_own_row']} not mapped (the current county has its own row); "
+               f"{cs['scored_rows_with_a_mapped_county_year']} scored rows hold a mapped county-year") + "."), ""]
     for x in c[1:]:
         o += [f"## {x['id']}. {x['name']}", "", f"Target: {x['target']}. Status: **{x['status']}**.", ""]
         if x.get("vintage"):
             o += [f"Vintage: {x['vintage']}.", ""]
+        if x.get("basis_disclosure"):
+            o += [f"Basis: {x['basis']}. {x['basis_disclosure']}.", ""]
         for p in x.get("parts", []):
             extra = {k: v for k, v in p.items() if k not in ("part", "status", "cases", "panels", "widths", "e107", "power", "flags") and v is not None}
             o.append(f"- {p['part']}: **{p['status']}**. " + "; ".join(f"{k.replace('_', ' ')} {fmt(v)}" for k, v in extra.items()))
+        if x.get("old_basis"):
+            ob = x["old_basis"]
+            o += ["", f"Shown beside, {ob['label']}: status {ob['status']}; {ob['summary']}.", ""]
+            for p in ob["parts"]:
+                if p["part"].startswith(("county", "state")):
+                    extra = {k: v for k, v in p.items() if k not in ("part", "status", "cases", "panels", "widths", "standards", "every_benchmark", "builder_rule") and v is not None}
+                    o.append(f"- (old basis) {p['part']}: {p['status']}. " + "; ".join(f"{k.replace('_', ' ')} {fmt(v)}" for k, v in extra.items()))
         if x["id"] == 4:
             cy = x["cycle"]
             o += ["", f"**Over the housing cycle** (reported, not gating; the status above stays on the existing E-058 basis). {x['statement']}", "",
@@ -1305,6 +1343,142 @@ def with_builder(bb: dict, hr: dict) -> tuple[dict, dict]:
     return bb, {**hr, "state_columns": br["state_columns"], "state_rows": br["state_rows"]}
 
 
+# D-324: criteria 2 and 3 are scored on the origin-safe rolling table, the basis criterion 1 already gates on (D-206; the
+# D-323 basis). The E-058 table (2010-2014 widths from later outcomes) is shown beside it as the old basis.
+BASIS_DISCLOSURE = ("Scoring basis (D-324, under D-323): criteria 1, 2 and 3 are scored on one basis, the origin-safe rolling table "
+                    f"({ROLLING_MAIN}, {ROLLING_ROWS}; origins 2016, 2018 and 2019; widths only from outcomes observed by each origin). "
+                    "Until D-324 criteria 2 and 3 read the E-058 table (validation/baseline_benchmarks.json), whose 2010-2014 widths use "
+                    "later outcomes; it is shown beside each as the old basis. This basis was chosen after the results on both bases had "
+                    "been seen (an internal accuracy review, 2026-11-07, reported both), so the change is a ruling disclosed as made after "
+                    "the results, not a pre-registered choice")
+
+
+def rolling_basis(builder_rule: dict) -> tuple[dict, dict]:
+    """D-324: the rolling table and its humming rows for criteria 2 and 3. The builder-rule benchmark (D-178) is last year x 5 x
+    the rule's factor at the start year; at every rolling origin the factor is 1, so it equals last1 there exactly (checked)."""
+    bb, hr = _load(ROLLING_MAIN), _load(ROLLING_ROWS)
+    if hr["main_output_sha256"] != _sha(ROLLING_MAIN):
+        raise SystemExit(f"{ROLLING_ROWS} was not written with the committed {ROLLING_MAIN}")
+    origins = bb["settings"]["origins"]
+    f = builder_rule["factor_by_start_year"]
+    if all(f.get(str(o)) == 1.0 for o in origins) and "last1" in bb["all"]["forecasters"]:
+        bb = json.loads(json.dumps(bb))
+        bb["all"]["forecasters"][BUILDER] = bb["all"]["forecasters"]["last1"]
+        bb["all"]["vs_model"][BUILDER] = bb["all"]["vs_model"]["last1"]
+        i = hr["state_columns"].index("last1")
+        hr = {**hr, "state_columns": [*hr["state_columns"], BUILDER], "state_rows": [[*r, r[i]] for r in hr["state_rows"]]}
+    return bb, hr
+
+
+def with_old_basis(new: dict, old: dict) -> dict:
+    """The criterion scored on the D-324 basis, with the old basis beside it, labelled."""
+    return {**new, "basis": f"origin-safe rolling table ({ROLLING_MAIN}; D-324)", "basis_disclosure": BASIS_DISCLOSURE,
+            "old_basis": {"label": "old basis, not gating: the E-058 table (validation/baseline_benchmarks.json; 2010-2014 widths use later outcomes)",
+                          "status": old["status"], "summary": old["summary"], "parts": old["parts"]}}
+
+
+# --------------------------------------------------------------------------- D-324 rolling-origin evaluation (reported)
+
+V4 = "validation/scoring_v4"
+V4_HORIZONS = {"h1_5": ("years 1-5 after the origin (as scored before D-324)", 5), "h2_6": ("years 2-6 after the origin (the published horizon)", 6)}
+V4_SEED = 324
+
+
+def _block_ci(rows: list[dict], stat, key: str, nd: int = 3) -> list[float] | None:
+    """Origin-block (time-blocked) 95% interval: protocol v2's circular moving-block bootstrap over origins (blocks of
+    5 consecutive origins, every row at an origin kept together), 2,000 replicates, 2.5th-97.5th percentiles."""
+    p = protocol_v2.load_protocol(ROOT)
+    seed = V4_SEED + sum(map(ord, key))
+    d = sorted(x for x in protocol_v2.block_bootstrap(rows, stat, p["dependence"]["block_years"], REPS, seed) if not math.isnan(x))
+    return [round(_q(d, 0.025), nd), round(_q(d, 0.975), nd)] if d else None
+
+
+def v4_coverage_rows(h: str, hr: dict) -> list[dict]:
+    """Coverage rows of one horizon with both intervals: state cluster (as criterion 1) and origin block."""
+    label, horizon = V4_HORIZONS[h]
+    origins = hr["settings"]["origins"]
+    out = []
+    for key, c in sorted(hr["cells"].items()):
+        level, hz, by = key.split("|")
+        if by.startswith("origin=") or "origin_clusters" not in c:
+            continue
+        cl = list(c["clusters"].values())
+        ci = cluster_ci(cl, [1 + I80, 1 + I50], f"v4|{h}|{key}")
+        orows = [{"origin": int(o), "n": v[0], "h80": v[1 + I80], "h50": v[1 + I50]} for o, v in c["origin_clusters"].items()]
+        cov = lambda k: (lambda rs: sum(r[k] for r in rs) / sum(r["n"] for r in rs))
+        hzl = "five-year total" if hz == "total" else f"horizon year {int(hz[1:]) + (horizon - 5)}"
+        row = _row(level, hzl, by.replace("=", ": "), f"{V4}/humming_rows_{h}.json ({label}; origins {origins[0]}-{origins[-1]}, rolling-origin widths)",
+                   c["n"], len(cl), c["coverage"][I80], c["coverage"][I50], ci[0], ci[1], c["median_width_abs"], c["median_width_rel"], gating=False, folds=c["folds"])
+        row["horizon_basis"] = label
+        row["ci95_80_origin_block"] = _block_ci(orows, cov("h80"), f"{h}|{key}|80")
+        row["ci95_50_origin_block"] = _block_ci(orows, cov("h50"), f"{h}|{key}|50")
+        row["standards"] = coverage_standards(level, {"80": row["coverage_80"], "50": row["coverage_50"]}, {"80": row["ci95_80"], "50": row["ci95_50"]},
+                                              {"rows": c["n"], "clusters": len(cl), "origins": [int(o) for o in c["origin_clusters"]], "horizon": horizon})
+        out.append(row)
+    order = {"county": 0, "state": 1}
+    out.sort(key=lambda r: (order[r["level"]], r["horizon"] != "five-year total", r["horizon"], r["breakdown"] != "all", r["breakdown"]))
+    return out
+
+
+def v4_pairs(h: str, bb: dict, hr: dict) -> list[dict]:
+    """Criteria 2 and 3 quantities on this horizon: model minus benchmark, SE clustered by state (as published) beside
+    an origin-block 95% interval (per-origin paired means weighted by rows)."""
+    out = []
+    for score, name in (("interval_score_80", "county 80% interval score"), ("mean_abs_log_error", "county mean absolute log error")):
+        for b, x in bb["all"]["vs_model"].items():
+            d = x[score]
+            rows = [{"origin": int(o), "n": v["vs_model"][b][score]["n"], "s": -v["vs_model"][b][score]["benchmark_minus_model"] * v["vs_model"][b][score]["n"]}
+                    for o, v in bb["by_origin"].items() if v["vs_model"][b][score]]
+            ci = _block_ci(rows, lambda rs: sum(r["s"] for r in rs) / sum(r["n"] for r in rs), f"{h}|{score}|{b}", 4)
+            out.append({"part": f"{name}, model minus {b}", "criterion": 2 if score == "interval_score_80" else 3, "model_minus_benchmark": round(-d["benchmark_minus_model"], 4),
+                        "se_clustered_by_state": d["se_clustered_by_state"], "verdict_E058": d["verdict"], "ci95_origin_block": ci,
+                        "origin_block_excludes_zero": None if ci is None else (ci[1] < 0 or ci[0] > 0), "n": d["n"]})
+    S = [dict(zip(hr["state_columns"], r)) for r in hr["state_rows"]]
+    le = lambda a, e: abs(math.log((a + 1) / (e + 1)))
+    for b in STATE_BENCHMARKS:
+        d = [le(r["a"], r["p50"]) - le(r["a"], r[b]) for r in S]
+        cs = cluster_mean_se(d, [r["s"] for r in S], f"v4|{h}|skill|{b}")
+        by_o: dict[int, list[float]] = {}
+        for r, x in zip(S, d):
+            by_o.setdefault(int(r["o"]), []).append(x)
+        rows = [{"origin": o, "n": len(v), "s": sum(v)} for o, v in by_o.items()]
+        ci = _block_ci(rows, lambda rs: sum(r["s"] for r in rs) / sum(r["n"] for r in rs), f"{h}|state|{b}", 4)
+        out.append({"part": f"state mean absolute log error, model minus {b}", "criterion": 3, "model_minus_benchmark": cs["mean"], "se_state_bootstrap": cs["se"],
+                    "ci95_state_cluster": cs["ci95"], "ci95_origin_block": ci, "origin_block_excludes_zero": None if ci is None else (ci[1] < 0 or ci[0] > 0), "n": cs["n"]})
+    return out
+
+
+def scoring_v4() -> dict:
+    """D-324: the origin-safe rolling-origin back-test over origins 2005-2020 (pools from 2005; scored 2010-2020 on years 1-5 and
+    2011-2019 on years 2-6, the published horizon), reported beside the gating rows; it sets no status."""
+    man = _load(f"{V4}/manifest.json")
+    out = {"decision": "D-324", "gating": False, "source": f"{V4}/manifest.json (pipeline/scoring_v4.py, make scoring-v4)",
+           "note": ("reported, not gating: development rows (the 2005-2020 origins were examined in earlier diagnostics), not a confirmation; "
+                    "origins 1995-2004 are the held-out confirmation set registered under E-188 and are not run; criteria 1-3 keep the basis "
+                    "above (D-324); origin-block intervals are protocol v2's moving-block bootstrap over origins (blocks of 5), beside the "
+                    "state-cluster ones; v2's independent periods: origins at least max(5, horizon) apart"),
+           "horizons": {}}
+    for h in V4_HORIZONS:
+        bb, hr = _load(f"{V4}/benchmarks_{h}.json"), _load(f"{V4}/humming_rows_{h}.json")
+        if hr["main_output_sha256"] != _sha(f"{V4}/benchmarks_{h}.json") or man["horizons"][h]["files"][f"{V4}/benchmarks_{h}.json"] != _sha(f"{V4}/benchmarks_{h}.json"):
+            raise SystemExit(f"{V4}: {h} files do not match each other or the manifest: re-run make scoring-v4")
+        dr = bb["dropped"]
+        out["horizons"][h] = {
+            "label": V4_HORIZONS[h][0], "scored_origins": bb["settings"]["origins"], "calibration_origins": man["horizons"][h]["calibration_origins"],
+            "independent_periods": protocol_v2.independent_periods(bb["settings"]["origins"], V4_HORIZONS[h][1], protocol_v2.load_protocol(ROOT)["dependence"]["block_years"]),
+            "coverage_rows": v4_coverage_rows(h, hr), "pairs": v4_pairs(h, bb, hr),
+            "by_size_band_as_of": {k: {"coverage_80": v["forecasters"]["model"]["coverage_80"], "interval_score_80": v["forecasters"]["model"]["interval_score_80"],
+                                       "bias_median_signed": v["forecasters"]["model"]["bias_median_signed"], "counties": v["counties"]} for k, v in bb["by_size_band"].items()},
+            "size_band_definition": bb["definitions"]["size_band"],
+            "bias_median_signed": bb["all"]["forecasters"]["model"]["bias_median_signed"],
+            "dropped": {o: {k: d[k] for k in ("states_skipped_without_full_fit_window", "counties_dropped_missing_fit_window_year", "counties_in_skipped_states",
+                                               "counties_fitted_without_all_outcome_years", "share_of_fit_window_units_dropped", "share_of_fit_window_units_in_skipped_states")}
+                        for o, d in dr["by_origin"].items()},
+            "county_successors": dr["county_successors"],
+        }
+    return out
+
+
 # Why an input hash changed without a humming rerun (P0 check; hashes refreshed on 2026-10-21, contents not inspected for it).
 INPUT_NOTES = {
     "validation/locked_test_set.json": ("e15eae72b651062137dcc5d8f29e4a1974ec9acf3fe4cf4e1549cedc30399238", "hash refreshed 2026-10-21 (P0b): the file was changed by the D-232 commits 4e40c2e4 and 8fafad87 after the last make humming; no scorecard number depends on the change (docs/EVAL-CONTRACT-CHECK.md finding 1)"),
@@ -1334,13 +1508,14 @@ def build() -> dict:
         raise SystemExit("validation/baseline_humming_rows.json was not written with the committed validation/baseline_benchmarks.json: "
                          "re-run the benchmark-table command with --humming-rows (cli/baseline-backtest.ts header)")
     bb, hr = with_builder(bb, hr)
+    bb_r, hr_r = rolling_basis(_load("validation/builder_rule.json"))  # D-324: criteria 2 and 3 on the rolling table
     lots = _load("validation/eligible_lots_validation.json")
     card = _load("validation/calibration_card.json")
     fresh = _load("validation/retrocasts/fresh_cases.json")
     crits = [
         criterion_1(hr, lots, _load("validation/release_validation_states.json"), _load("validation/e056_city_range_bins.json"), card, fresh,
                     _load("validation/locked_test_set.json"), _load("validation/e056_city_quantiles.json"), _load(EVAL)),
-        criterion_2(bb, hr, card), criterion_3(bb, hr), criterion_4(bb, lots, _load("validation/sigma_calibration.json"), _load("validation/baseline_cycle_bias.json")),
+        with_old_basis(criterion_2(bb_r, hr_r, card), criterion_2(bb, hr, card)), with_old_basis(criterion_3(bb_r, hr_r), criterion_3(bb, hr)), criterion_4(bb, lots, _load("validation/sigma_calibration.json"), _load("validation/baseline_cycle_bias.json")),
         criterion_5(card, _load("validation/experiments/e107/results.json")), criterion_6(fresh), criterion_7(_load("validation/sensitivity_sobol.json"), _load("validation/stress_tests.json"), _load("validation/experiments/e107/results.json"),
                     _load("validation/experiments/e108c/power.json")),
         criterion_8(),
@@ -1353,7 +1528,7 @@ def build() -> dict:
     fresh_scores = [f"validation/retrocasts/{c['id']}/score.json" for c in fresh["cases"] if (V / f"retrocasts/{c['id']}/score.json").exists()]  # D-281
     files = INPUTS + retro_q + fresh_scores + sorted(f"levers/{f}.yaml" for fs in P1_LEVERS.values() for f in fs)
     return {"description": "Humming criteria report (docs/TUNING-PROGRAM.md; D-143): each criterion met, not met (with the number and gap) or not yet measurable (with the reason).",
-            "decision": "D-143", "statuses": [MET, NOT_MET, NYM], "criteria": crits,
+            "decision": "D-143", "statuses": [MET, NOT_MET, NYM], "criteria": crits, "scoring_basis": BASIS_DISCLOSURE, "scoring_v4": scoring_v4(),
             "summary": {k: sum(c["status"] == k for c in crits) for k in (MET, NOT_MET, NYM)},
             "inputs": {f: _sha(f) for f in files},
             "inputs_notes": {f: n for f, (h, n) in INPUT_NOTES.items() if _sha(f) == h}}  # only while the hash is the one the note explains

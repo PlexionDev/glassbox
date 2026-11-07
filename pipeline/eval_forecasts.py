@@ -43,7 +43,8 @@ ROOT = Path(__file__).resolve().parent.parent
 EVAL = ROOT / "data/eval"
 MANIFEST = ROOT / "validation/eval_forecasts_manifest.json"
 EP = "data/asof/ca_adu_2017/permits_county_annual.parquet"
-BT = ["node", "cli/baseline-backtest.ts", "--early-permits", EP, "--exclude-sealed", "--calibrate-from", "validation/baseline_backtest.json"]
+# --pre-d324: these files are freeze-3 records, reproduced byte for byte as written (D-324)
+BT = ["node", "cli/baseline-backtest.ts", "--early-permits", EP, "--exclude-sealed", "--calibrate-from", "validation/baseline_backtest.json", "--pre-d324"]
 BT_RUNS = {
     "backtest_loo": {
         "args": ["--origins", "2010,2011,2012,2013,2014,2016,2018,2019", "--loo", "--rows", "no", "--builder-rule", "validation/builder_rule.json"],
