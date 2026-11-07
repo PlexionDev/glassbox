@@ -14,8 +14,11 @@ What:   confirmation (`make e188-score`): REFUSES unless validation/accuracy/e18
         seen; county pools, fits and freeze-3 pools from origins 2005 on (the D-324 calibration rows,
         validation/scoring_v4/cal_*), no origin in 1995-2004 computed; -> validation/accuracy/e188_development.json,
         labelled development (seen). It shows the code works; it never sets a value or the verdict.
+        Amendment 2 (DRAFT, D-327 pending): --development --amend2 NAME runs the same development chain for one point-rule
+        alternative (pipeline/e188_pools.py ALTS) into outputs/e188/development_amend2/NAME/ and writes
+        validation/accuracy/e188_amendment_2/development_NAME.json, never e188_development.json. Development only.
 Usage:  uv run --frozen python -m pipeline.e188_score            (confirmation; refused until the scoring commit)
-        uv run --frozen python -m pipeline.e188_score --development
+        uv run --frozen python -m pipeline.e188_score --development [--amend2 NAME]
 """
 
 from __future__ import annotations
@@ -51,13 +54,16 @@ def run(cmd: list[str], log: list[dict]) -> None:
         raise SystemExit(f"{' '.join(cmd)}\nfailed:\n{p.stderr[-3000:]}")
 
 
-def plan(mode: str) -> dict:
-    """Every command of a mode, in order, and the files they write."""
+def plan(mode: str, alt: str = "registered") -> dict:
+    """Every command of a mode, in order, and the files they write (alt: an amendment 2 alternative, development only)."""
     py = ["uv", "run", "--frozen", "python", "-m"]
-    out: dict = {"pools": [*py, "pipeline.e188_pools", "build", "--mode", mode], "windows": {}}
+    if alt != "registered" and mode != "development":
+        raise SystemExit("--amend2: development only (the confirmation set is scored once, under the rule in force at the scoring commit)")
+    out: dict = {"pools": [*py, "pipeline.e188_pools", "build", "--mode", mode, *(["--alt", alt] if alt != "registered" else [])], "windows": {}}
     for w, spec in WIN.items():
         br = ["--bridge-years", str(spec["bridge"])] if spec["bridge"] else []
-        pools = f"outputs/e188/{mode}/pools_{w}.json.gz"
+        odir = f"outputs/e188/{mode}" if alt == "registered" else f"outputs/e188/{mode}_amend2/{alt}"
+        pools = f"{odir}/pools_{w}.json.gz"
         if mode == "confirmation":
             d = "validation/accuracy/e188"
             cal_os = list(range(1994, max(CONFIRMATION) - spec["h"] + 1))
@@ -68,7 +74,7 @@ def plan(mode: str) -> dict:
             rows = f"outputs/e188/confirmation/rows_{w}.jsonl.gz"  # over the 5 MB limit (R4): git-ignored, SHA-256 in the result, as data/eval
             main = f"{d}/backtest_{w}.json"
         else:
-            d = "outputs/e188/development"
+            d = odir
             scored = list(range(2005, 2021 if w == "h1_5" else 2020))
             calib = [f"validation/scoring_v4/cal_{w}_a.json", f"validation/scoring_v4/cal_{w}_b.json"]
             cmds = []
@@ -100,6 +106,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--development", action="store_true", help="origins 2005-2020, already seen (development reading)")
     ap.add_argument("--gate-only", action="store_true", help="development only: re-evaluate the existing development rows (no back-test run)")
+    ap.add_argument("--amend2", default="registered", help="development only: amendment 2 point-rule alternative (pipeline/e188_pools.py ALTS)")
     a = ap.parse_args()
     if a.gate_only and not a.development:
         raise SystemExit("--gate-only is for --development only (the confirmation set is scored once)")
@@ -112,7 +119,7 @@ def main() -> int:
         if (ROOT / RESULT).exists():
             raise SystemExit(f"e188-score: refused: {RESULT} exists; the confirmation set is scored once")
         (ROOT / "validation/accuracy/e188").mkdir(parents=True, exist_ok=True)
-    p = plan(mode)
+    p = plan(mode, a.amend2)
     log: list[dict] = []
     started = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
     if not a.gate_only:
@@ -129,7 +136,10 @@ def main() -> int:
     if mode == "confirmation":
         big = [f for f in res["run"]["files"] if f.startswith("validation/") and (ROOT / f).stat().st_size > MAX_COMMIT_BYTES]
         res["run"]["over_5mb_not_for_commit"] = big
-    out = RESULT if mode == "confirmation" else DEV_RESULT
+    out = RESULT if mode == "confirmation" else DEV_RESULT if a.amend2 == "registered" else f"validation/accuracy/e188_amendment_2/development_{a.amend2}.json"
+    if a.amend2 != "registered":
+        res["amendment_2"] = {"status": "DRAFT, D-327 (pending)", "alternative": a.amend2, "label": "development (seen); an alternative examined after the development readings"}
+        (ROOT / out).parent.mkdir(parents=True, exist_ok=True)
     (ROOT / out).write_text(json.dumps(e188_gate.clean(res), indent=1) + "\n")
     print(f"wrote {out}: {res.get('verdict', res.get('development_reading'))}", file=sys.stderr)
     return 0

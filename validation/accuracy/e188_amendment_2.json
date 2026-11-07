@@ -1,0 +1,22 @@
+{
+ "experiment": "E-188",
+ "amendment": 2,
+ "status": "DRAFT: alternatives and selection rule fixed before any alternative was run; results not yet recorded",
+ "kind": "dated amendment before the confirmation score (point rule), drafted after the development readings",
+ "date": "2026-11-07",
+ "decision": "D-327 (pending)",
+ "registration": "validation/accuracy/e188_registration.json",
+ "registration_sha256": "4a4417afedef6ad8bda7e38b4c8f2b4fd3f1a690d98391d3c4843ba09bd83151",
+ "amendment_1": "validation/accuracy/e188_amendment_1.json",
+ "registration_unchanged": true,
+ "confirmation_set_scored": false,
+ "alternatives_fixed_before_running": [
+  "A0 registered: C3, then C4 (k = 2 / 2.5), then C5 with beta fitted on each variant's own F4 (the registered champion; development reading already seen)",
+  "A1 c4_only: C5 removed, beta = 0 (only one of C4 and C5 applied; the no_C5 ablation's point rule, development reading already seen as an ablation)",
+  "A2 c5_only: C4 removed, k = 0, also in the state shock pool's point rule (only one applied; the no_C4 ablation's point rule, development reading already seen as an ablation)",
+  "A3 c5_half: beta as registered, multiplied by 1/2 (equal weight of the two limiting rules, no pull and the fitted pull: the registration's own rule for k in C4)",
+  "A4 c5_within: beta fitted by the registered LAD on y and gap each minus its state-origin median over the fit rows (reversion identified within state and origin; the shared part belongs to the C2 state shock), applied to the raw gap",
+  "A5 c5_preC4: beta fitted against the level before C4, y = log((A + 1) / (F3 + 1)), then applied after C4"
+ ],
+ "selection_rule_fixed_before_running": "1. Eligible: development G1 gain and its one-sided 95% lower bound above 0 in both windows. 2. Among eligible, the fewest failing no-worse checks of 22. 3. Tie: the fewest failing bias checks (N1 to N5, both windows). 4. Tie: the larger of the two G1 lower bounds' minimum. 5. If none is eligible, none is proposed by this rule and the choice goes to Paul. The ranges (C1, C2) are as registered for every alternative and refitted on each alternative's own errors."
+}
