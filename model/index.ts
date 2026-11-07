@@ -21,6 +21,7 @@ export * from "./src/hazards.ts";
 export * from "./src/valueGap.ts";
 export * from "./src/demographics.ts";
 export * from "./src/forecastEval.ts";
+export * from "./src/e188.ts";
 export * from "./src/exclusions.ts";
 export * from "./src/commercialLand.ts";
 export * from "./src/lotSizeCap.ts";

@@ -1,0 +1,517 @@
+"""E-188 pools (docs/FREEZE-4-REGISTRATION.md section 2; validation/accuracy/e188_registration.json; D-326).
+
+What:   For every origin and both scored windows (years 1 to 5, h = 5, k = 2.0; years 2 to 6, h = 6, k = 2.5), from rows
+        whose outcome windows close by the origin only:
+          C4  the state momentum g(j, o) = log((last1_j + 1) / (last3_j + 1)), state j's units_total summed over its
+              counties in the row set at o (every year o-4..o present and a county type; inputs only);
+          C5  beta(o, h) by least absolute deviations on the grid -1.000..0.000 (step 0.005, no intercept, ties to the
+              smaller |beta|) over fit rows (c, o') with a normal, 1995 <= o' <= o - h; y = log((A_u14 + 1) / (F4_u14 + 1));
+              refitted for each variant from its own F4 (no_C5: beta = 0);
+          M   every county median of the champion and of each ablation (no_C3, no_C4, no_C5; no_C1 and no_C2 share the
+              champion's medians);
+          C2  the county residual pools P(t, b, o): r = e - s(j, o'), e = log((A + 1) / (M + 1)), s the median of e over
+              the state's counties at o', rows 1994 <= o' <= o - h, by county type t and as-of size band b (D-207 edges);
+              centred on the pool median; fewer than 200 rows: the type pool, then the all-county pool;
+              the no_C2 ablation's type-only pools of e (freeze-3's structure, from the champion's own errors);
+              the state shock pool: long-history state rows 1984 <= o' <= o - h built as E-137 builds state totals
+              (BPS state annual files before 1990, county sums from 1990; sealed state-years dropped at parse), error
+              E = log((A_j + 1) / (F_j + 1)), F_j the variant's point rule on state units_total without C5, centred.
+        Washington, North Carolina, Michigan and Montana are left out of every row, fit, pool and signal; sealed
+        county-years are dropped at load through pipeline/sealed.py and never read. Medians are the usual sample median
+        (mean of the two middle values for an even count); the freeze-3 arm keeps production's own centring.
+Modes:  confirmation  scored origins 1995-2004, pools from 1994 on (refused without validation/accuracy/e188_scoring_unlock.json,
+                      pipeline/e188_unlock.py);
+        development   scored origins 2005-2020 (years 2 to 6: 2005-2019), already seen and labelled so. No origin in
+                      1995-2004 is computed: county rows, fits and pools use origins from 2005 on, the state shock pool
+                      origins 1984-1994 and from 2005 on (the registered rule with the confirmation origins removed);
+        production    the production pools for cli/run.ts --baseline-e188 (years 2 to 6, every observed origin, data
+                      through 2025), validation/baseline_range_errors_e188.json; refused unless
+                      validation/accuracy/e188_result.json records a PASS.
+Inputs: data/asof/ca_adu_2017/permits_county_annual.parquet (1990-1999), data/processed/permits_county_annual.parquet
+        (2000 on), data/processed/{acs5_housing,county_land_area}.parquet, validation/county_successors.json,
+        data/raw_asof/e137/ (BPS state files st1980a-st1999a and county files co1990a-co1999a, copied without a fetch;
+        SHA-256s in validation/accuracy/e188_inputs.json, checked before use).
+Output: outputs/e188/<mode>/pools_<window>.json.gz (git-ignored), read by cli/baseline-backtest.ts --e188.
+Usage:  uv run --frozen python -m pipeline.e188_pools build --mode development|confirmation [--window h1_5|h2_6]
+        uv run --frozen python -m pipeline.e188_pools production
+        uv run --frozen python -m pipeline.e188_pools record-inputs --source ~/Projects/permit-d-longbt/data/raw_asof/e137
+"""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+import math
+import statistics
+from pathlib import Path
+
+import polars as pl
+
+from pipeline import sealed
+from pipeline.e188_unlock import CONFIRMATION, refuse_confirmation
+
+ROOT = Path(__file__).resolve().parent.parent
+PROCESSED = sealed.PERMITS  # the county permit table, read only through sealed.read_county_permits
+EARLY = ROOT / "data/asof/ca_adu_2017" / sealed.PERMITS.name  # the 1990s as-of county table (E-058), same guard
+INPUTS = ROOT / "validation/accuracy/e188_inputs.json"
+RESULT = ROOT / "validation/accuracy/e188_result.json"
+OUT = ROOT / "outputs/e188"
+FOUR = {"53", "37", "26", "30"}  # WA, NC, MI, MT: never in any E-188 row, fit, pool or signal
+Y0, Y1 = 1990, 2025
+WINDOWS = {"h1_5": {"bridge": 0, "h": 5, "k": 2.0}, "h2_6": {"bridge": 1, "h": 6, "k": 2.5}}
+FLOOR = 200
+GRID = [-i / 200 for i in range(0, 201)]  # 0.000, -0.005, ..., -1.000 (ties go to the first, the smaller |beta|)
+POINT_VARIANTS = ("champion", "no_C3", "no_C4", "no_C5")
+FIT_VARIANTS = ("champion", "no_C3", "no_C4")
+STATE_VARIANTS = ("champion", "no_C3", "no_C4")  # no_C5's state rule is the champion's (C5 is county only)
+SUBURBAN, URBAN = 75.0, 750.0  # model/src/eligibility.ts COUNTY_TYPE_THRESHOLDS
+
+
+def mode_origins(mode: str, window: str) -> dict:
+    """Scored origins, the first county pool origin, the first fit origin and the state pool rule for a mode."""
+    if mode == "confirmation":
+        return {"scored": list(CONFIRMATION), "pool_first": 1994, "fit_first": 1995, "skip": set()}
+    if mode == "development":
+        last = 2020 if window == "h1_5" else 2019
+        return {"scored": list(range(2005, last + 1)), "pool_first": 2005, "fit_first": 2005, "skip": set(CONFIRMATION)}
+    raise SystemExit(f"unknown mode {mode}")
+
+
+# ------------------------------------------------------------------------------------------------------- inputs
+
+
+def sha256(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def e137_log() -> list[dict]:
+    """The copied E-137 raw files, each checked against its recorded SHA-256 (validation/accuracy/e188_inputs.json)."""
+    rec = json.loads(INPUTS.read_text())
+    out = []
+    for f in rec["files"]:
+        p = ROOT / f["path"]
+        if not p.exists() or sha256(p) != f["sha256"]:
+            raise SystemExit(f"{f['path']}: missing or not the recorded SHA-256 (validation/accuracy/e188_inputs.json)")
+        out.append({"group": f["group"], "file": p.name})
+    return out
+
+
+def successors() -> dict[str, dict[str, float]]:
+    states = json.loads((ROOT / "validation/county_successors.json").read_text()).get("states", {})
+    out: dict[str, dict[str, float]] = {}
+    for s in states.values():
+        out.update(s.get("successors", {}))
+    return out
+
+
+SERIES = ("u14", "u5", "ut")
+
+
+def apply_successors(rows: list[dict], succ: dict[str, dict[str, float]]) -> list[dict]:
+    """cli/county-successors.ts applyCountySuccessors, applied to each series: an old code's rows are mapped to its
+    current counties by share for years in which the current county has no row of its own (its own row wins)."""
+    own = [r for r in rows if r["geoid"] not in succ]
+    has = {(r["geoid"], r["year"]) for r in own}
+    mapped: dict[tuple[str, int], dict] = {}
+    for r in rows:
+        if r["geoid"] not in succ:
+            continue
+        for g, w in succ[r["geoid"]].items():
+            k = (g, r["year"])
+            if k in has:
+                continue
+            prev = mapped.get(k)
+            new = {"geoid": g, "year": r["year"], "state": g[:2]}
+            for s in SERIES:
+                u = r[s]
+                p = prev[s] if prev else None
+                new[s] = (p if u is None else (p or 0.0) + u * w)
+            mapped[k] = new
+    return own + list(mapped.values())
+
+
+def county_panel(include_four: bool = False) -> dict[str, dict[int, tuple[float, float, float]]]:
+    """{geoid: {year: (u14, u5, units_total)}} for 1990-2025 (a county-year is present only with every series); sealed
+    county-years dropped at load; successors mapped as production does; the four states left out (include_four:
+    production normals only, never a row, fit, pool or signal, and never printed)."""
+    cols = ["year", "state_fips", "geoid", "units_1", "units_2", "units_34", "units_5p", "units_total"]
+    main = sealed.read_county_permits(PROCESSED, cols).with_columns(pl.col("year").cast(pl.Int64))
+    early = sealed.read_county_permits(EARLY, cols).with_columns(pl.col("year").cast(pl.Int64)).filter(pl.col("year") < main["year"].min())
+    df = sealed.drop_sealed(pl.concat([early, main]))
+    sealed.assert_no_sealed(df, "E-188 county panel")
+    df = df.with_columns(u14=(pl.col("units_1") + pl.col("units_2") + pl.col("units_34")).cast(pl.Float64),
+                         u5=pl.col("units_5p").cast(pl.Float64), ut=pl.col("units_total").cast(pl.Float64))
+    rows = [{"geoid": g, "year": int(y), "state": st, "u14": x, "u5": z, "ut": t}
+            for g, y, st, x, z, t in df.select("geoid", "year", "state_fips", "u14", "u5", "ut").iter_rows()]
+    out: dict[str, dict[int, tuple[float, float, float]]] = {}
+    for r in apply_successors(rows, successors()):
+        if (not include_four and r["state"] in FOUR) or not (Y0 <= r["year"] <= Y1) or any(r[k] is None for k in SERIES):
+            continue
+        out.setdefault(r["geoid"], {})[r["year"]] = (float(r["u14"]), float(r["u5"]), float(r["ut"]))
+    return out
+
+
+def county_types(geoids) -> dict[str, str]:
+    """County type by homes per square mile of land (model/src/eligibility.ts countyTypeLookup); a county without an
+    ACS row has no type (the registration's untyped rows) and is not an E-188 row."""
+    acs = {g: h for g, h in pl.read_parquet(ROOT / "data/processed/acs5_housing.parquet", columns=["geoid", "housing_units"]).iter_rows()}
+    land = {g: a for g, a in pl.read_parquet(ROOT / "data/processed/county_land_area.parquet", columns=["geoid", "land_sqmi"]).iter_rows()}
+    out = {}
+    for g in geoids:
+        if g not in acs:
+            continue
+        hu, la = acs[g] or 0.0, land.get(g) or 0.0
+        d = hu / la if la > 0 else 0.0
+        out[g] = "urban" if d >= URBAN else "suburban" if d >= SUBURBAN else "rural"
+    return out
+
+
+def state_series() -> dict[str, dict[int, float]]:
+    """Unsealed annual state units_total as E-137 builds them (pipeline/e137_longbt.annual_state_series): the state annual
+    file before 1990, sums of the BPS county files from 1990; the four states left out."""
+    from pipeline import e137_longbt as e137
+    ser = e137.annual_state_series(e137_log())
+    return {s: v for s, v in ser.items() if s not in FOUR}
+
+
+# ------------------------------------------------------------------------------------------------------- rules
+
+
+def c3(l1: float, l3: float, a5: float) -> float:
+    """C3: log1p(F3) = (1/3)[log1p(5 last1) + log1p(5 last3) + log1p(5 avg5)]."""
+    return math.expm1((math.log1p(5 * l1) + math.log1p(5 * l3) + math.log1p(5 * a5)) / 3)
+
+
+def level(variant: str, l1: float, l3: float, a5: float) -> float:
+    return 5 * l3 if variant == "no_C3" else c3(l1, l3, a5)
+
+
+def shift(f: float, k: float, g: float) -> float:
+    """C4 (and C5 with beta x gap in place of k g): max(0, (F + 1) exp(x) - 1)."""
+    return max(0.0, (f + 1) * math.exp(k * g) - 1)
+
+
+def lad_loss(gap: list[float], y: list[float], b: float) -> float:
+    return math.fsum(abs(yi - b * xi) for xi, yi in zip(gap, y))
+
+
+def lad_beta(gap: list[float], y: list[float]) -> float:
+    """Least absolute deviations, no intercept, on GRID (0.000 to -1.000, step 0.005); ties go to the smaller |beta|.
+    The loss is convex in beta, so the grid minimum lies next to the continuous minimiser (the |gap|-weighted median of
+    y / gap, clamped to [-1, 0]); the loss is then evaluated on the grid points around it and, among equal losses, the
+    one nearest 0 is taken."""
+    pts = [(yi / xi, abs(xi)) for xi, yi in zip(gap, y) if xi != 0]
+    if not gap:
+        return 0.0
+    if not pts:
+        return 0.0  # every gap 0: the loss is the same for every beta, so the smallest |beta|
+    pts.sort()
+    half, acc, star = sum(w for _, w in pts) / 2, 0.0, pts[-1][0]
+    for r, w in pts:
+        acc += w
+        if acc >= half:
+            star = r
+            break
+    star = min(0.0, max(-1.0, star))
+    i0 = max(0, min(200, int(math.floor(-star * 200))))
+    cand = sorted({max(0, i0 - 1), i0, min(200, i0 + 1), min(200, i0 + 2)})
+    losses = {i: lad_loss(gap, y, GRID[i]) for i in cand}
+    lo = min(losses.values())
+    tol = 1e-9 * max(1.0, abs(lo))
+    best = min(i for i, x in losses.items() if x <= lo + tol)
+    while best > 0 and lad_loss(gap, y, GRID[best - 1]) <= lo + tol:  # a flat stretch toward 0
+        best -= 1
+    return GRID[best]
+
+
+def med(x: list[float]) -> float:
+    return float(statistics.median(x))
+
+
+def band(t5: float) -> int:
+    return 1 if t5 < 20 else 2 if t5 <= 100 else 3 if t5 <= 1000 else 4
+
+
+def centred(vals: list[float]) -> list[float]:
+    m = med(vals)
+    return sorted(round(v - m, 6) for v in vals)
+
+
+# ------------------------------------------------------------------------------------------------------- build
+
+
+class Builder:
+    """Rows of one window: features at an origin (inputs only), the outcome where the window is observed, and F4 per
+    variant. Callers check the refusing reader before asking for any origin."""
+
+    def __init__(self, window: str, panel: dict, types: dict[str, str]):
+        self.w = WINDOWS[window]
+        self.panel, self.types = panel, types
+        self.cache: dict[int, list[dict]] = {}
+
+    def features(self, o: int) -> list[dict]:
+        if o in self.cache:
+            return self.cache[o]
+        k, b = self.w["k"], self.w["bridge"]
+        rows = []
+        for gid in sorted(self.panel):
+            ser = self.panel[gid]
+            if gid not in self.types or any(y not in ser for y in range(o - 4, o + 1)):
+                continue
+            lv = {}
+            for j, sname in enumerate(SERIES):
+                x = [ser[y][j] for y in range(o - 4, o + 1)]
+                lv[sname] = (x[-1], sum(x[-3:]) / 3, sum(x) / 5)
+            hist = [ser[y][0] for y in range(Y0, o - 2) if y in ser]  # u14, 1990..o-3
+            normal = sum(hist) / len(hist) if len(hist) >= 3 else None
+            fy = range(o + 1 + b, o + 6 + b)
+            out = all(y in ser for y in fy)
+            rows.append({"g": gid, "s": gid[:2], "t": self.types[gid], "t5": sum(ser[y][2] for y in range(o - 4, o + 1)), "lv": lv, "normal": normal,
+                         "A": sum(ser[y][2] for y in fy) if out else None, "A14": sum(ser[y][0] for y in fy) if out else None})
+        g: dict[str, float] = {}
+        for st in sorted({r["s"] for r in rows}):
+            rs = [r for r in rows if r["s"] == st]
+            g[st] = math.log((sum(r["lv"]["ut"][0] for r in rs) + 1) / (sum(r["lv"]["ut"][1] for r in rs) + 1))
+        for r in rows:
+            r["band"] = band(r["t5"])
+            r["gs"] = g[r["s"]]
+            r["gap"] = 0.0 if r["normal"] is None else math.log1p(r["lv"]["u14"][1]) - math.log1p(r["normal"])
+            r["F4"] = {v: {sname: shift(level(v, *r["lv"][sname]), 0.0 if v == "no_C4" else k, r["gs"]) for sname in ("u14", "u5")} for v in FIT_VARIANTS}
+        self.cache[o] = rows
+        return rows
+
+    @staticmethod
+    def median_of(r: dict, v: str, beta: dict[str, float]) -> float:
+        base = "champion" if v == "no_C5" else v
+        bb = 0.0 if v == "no_C5" else beta[base]
+        return shift(r["F4"][base]["u14"], bb, r["gap"]) + r["F4"][base]["u5"]
+
+    def fit(self, origins: list[int], v: str) -> tuple[float, int]:
+        gap, y = [], []
+        for x in origins:
+            for r in self.features(x):
+                if r["A"] is None or r["normal"] is None:
+                    continue
+                gap.append(r["gap"])
+                y.append(math.log((r["A14"] + 1) / (r["F4"][v]["u14"] + 1)))
+        return lad_beta(gap, y), len(gap)
+
+
+def state_rows(sser: dict[str, dict[int, float]], window: str, origins) -> list[tuple[int, str, dict[str, float]]]:
+    """Long-history state rows (j, o'): E = log((A_j + 1) / (F_j + 1)) per state variant, F_j the variant's point rule on
+    state units_total without C5 (C3 or 5 last3, then C4 with the state's own g)."""
+    w = WINDOWS[window]
+    out = []
+    for st, ser in sorted(sser.items()):
+        for o in origins:
+            if any(y not in ser for y in range(o - 4, o + 6 + w["bridge"])):
+                continue
+            x = [ser[y] for y in range(o - 4, o + 1)]
+            A = sum(ser[y] for y in range(o + 1 + w["bridge"], o + 6 + w["bridge"]))
+            l3 = sum(x[-3:]) / 3
+            g = math.log((x[-1] + 1) / (l3 + 1))
+            E = {v: math.log((A + 1) / (shift(level(v, x[-1], l3, sum(x) / 5), 0.0 if v == "no_C4" else w["k"], g) + 1)) for v in STATE_VARIANTS}
+            out.append((o, st, E))
+    return out
+
+
+def county_pools(resid: list[dict]) -> dict:
+    """C2 county pools from residual rows {r, t, b}: by type and band, fewer than 200 rows -> the type pool -> all."""
+    store, resolve, n = {}, {}, {}
+
+    def put(key: str, vals: list[float]) -> str:
+        if key not in store:
+            store[key], n[key] = centred(vals), len(vals)
+        return key
+    for tt in ("rural", "suburban", "urban"):
+        typ = [x["r"] for x in resid if x["t"] == tt]
+        for bb in (1, 2, 3, 4):
+            sel = [x["r"] for x in resid if x["t"] == tt and x["b"] == bb]
+            if len(sel) >= FLOOR:
+                resolve[f"{tt}|{bb}"] = put(f"{tt}|{bb}", sel)
+            elif len(typ) >= FLOOR:
+                resolve[f"{tt}|{bb}"] = put(f"{tt}|all", typ)
+            else:
+                resolve[f"{tt}|{bb}"] = put("all", [x["r"] for x in resid])
+    return {"resolve": resolve, "n": n, "pools": store, "fallbacks": {k: v for k, v in resolve.items() if v != k}}
+
+
+def residual_rows(rows: list[dict], medians: list[float]) -> tuple[list[dict], list[float]]:
+    """e = log((A + 1) / (M + 1)) and r = e - s(j, o') over the rows with an outcome; returns residual rows and e."""
+    have = [(r, m) for r, m in zip(rows, medians) if r["A"] is not None]
+    e = [math.log((r["A"] + 1) / (m + 1)) for r, m in have]
+    by_s: dict[str, list[float]] = {}
+    for (r, _m), x in zip(have, e):
+        by_s.setdefault(r["s"], []).append(x)
+    s_med = {st: med(v) for st, v in by_s.items()}
+    return [{"r": x - s_med[r["s"]], "t": r["t"], "b": r["band"], "e": x} for (r, _m), x in zip(have, e)], e
+
+
+def build_window(mode: str, window: str, panel: dict, types: dict[str, str], sser: dict) -> dict:
+    mo = mode_origins(mode, window)
+    w = WINDOWS[window]
+    h, k = w["h"], w["k"]
+    B = Builder(window, panel, types)
+    scored = mo["scored"]
+
+    def allowed(o: int) -> bool:
+        return o not in mo["skip"]
+    pool_os = [o for o in range(mo["pool_first"], max(scored) - h + 1) if allowed(o)]
+    needed = sorted(set(pool_os) | set(scored))
+    if mode == "development":
+        assert not set(needed) & set(CONFIRMATION), "development reads no confirmation origin"
+    else:
+        refuse_confirmation(needed, f"pipeline/e188_pools.py ({mode}, {window})")
+    beta: dict[int, dict[str, dict]] = {}
+    meds: dict[int, dict[str, list[float]]] = {}
+    for o in needed:
+        rows = B.features(o)
+        fit_os = [x for x in range(mo["fit_first"], o - h + 1) if allowed(x)]
+        beta[o] = {}
+        for v in FIT_VARIANTS:
+            val, n = B.fit(fit_os, v)
+            beta[o][v] = {"value": val, "fit_rows": n, "fit_origins": [fit_os[0], fit_os[-1]] if fit_os else []}
+        bv = {v: beta[o][v]["value"] for v in FIT_VARIANTS}
+        meds[o] = {v: [B.median_of(r, v, bv) for r in rows] for v in POINT_VARIANTS}
+    resid = {x: {v: residual_rows(B.features(x), meds[x][v]) for v in POINT_VARIANTS} for x in pool_os}
+    srows = state_rows(sser, window, [o for o in range(1984, max(scored) - h + 1) if allowed(o)])
+
+    out_origins = {}
+    for o in scored:
+        rows = B.features(o)
+        po = [x for x in pool_os if x <= o - h]
+        entry: dict = {"g": {st: rows_g for st, rows_g in sorted({r["s"]: r["gs"] for r in rows}.items())}, "beta": beta[o],
+                       "rows": [[r["g"], r["s"], r["t"], r["band"], r["t5"], *[meds[o][v][i] for v in POINT_VARIANTS], r["normal"]] for i, r in enumerate(rows)],
+                       "kg_over_log2_share": (sum(abs(k * r["gs"]) > math.log(2) for r in rows) / len(rows)) if rows else None}
+        if po:
+            pools: dict = {"pool_origins": po, "county": {}, "type_e": {}, "state": {}}
+            for v in POINT_VARIANTS:
+                pools["county"][v] = county_pools([x for o2 in po for x in resid[o2][v][0]])
+            ch = [x for o2 in po for x in resid[o2]["champion"][0]]
+            for tt in ("rural", "suburban", "urban"):
+                vals = [x["e"] for x in ch if x["t"] == tt]
+                if vals:
+                    pools["type_e"][tt] = centred(vals)
+            sel = [E for (x, _st, E) in srows if x <= o - h]
+            for v in STATE_VARIANTS:
+                pools["state"][v] = centred([E[v] for E in sel])
+            pools["state"]["no_C5"] = pools["state"]["champion"]
+            pools["state_rows"] = len(sel)
+            pools["state_pool_origins"] = sorted({x for (x, _st, _E) in srows if x <= o - h})
+            entry["pools"] = pools
+        out_origins[str(o)] = entry
+    return {"experiment": "E-188", "decision": "D-326", "mode": mode, "window": window, "h": h, "k": k, "bridge_years": w["bridge"],
+            "label": "development (seen)" if mode == "development" else mode,
+            "row_columns": ["geoid", "state", "type", "band", "t5", *[f"M_{v}" for v in POINT_VARIANTS], "normal_u14"],
+            "pool_first_origin": mo["pool_first"], "fit_first_origin": mo["fit_first"], "excluded_origins": sorted(mo["skip"]),
+            "excluded_states": sorted(FOUR), "floor": FLOOR, "origins": out_origins}
+
+
+def cmd_build(mode: str, windows: list[str]) -> None:
+    if mode == "confirmation":
+        refuse_confirmation(CONFIRMATION, "pipeline/e188_pools.py build --mode confirmation")
+    panel = county_panel()
+    types = county_types(panel)
+    sser = state_series()
+    d = OUT / mode
+    d.mkdir(parents=True, exist_ok=True)
+    for wdw in windows:
+        doc = build_window(mode, wdw, panel, types, sser)
+        doc["inputs"] = {"early_permits": {"file": str(EARLY.relative_to(ROOT)), "sha256": sha256(EARLY)},
+                         "permits": {"file": str(PROCESSED.relative_to(ROOT)), "sha256": sha256(PROCESSED)},
+                         "e137_raw": str(INPUTS.relative_to(ROOT)), "sealed": "dropped at load (pipeline/sealed.py), never read"}
+        p = d / f"pools_{wdw}.json.gz"
+        p.write_bytes(gzip.compress((json.dumps(doc) + "\n").encode(), compresslevel=6, mtime=0))
+        print(f"wrote {p.relative_to(ROOT)} ({len(doc['origins'])} origins)")
+
+
+PRODUCTION_FILE = ROOT / "validation/baseline_range_errors_e188.json"
+PRODUCTION_ORIGIN = 2025  # data through 2025; production reports years 2 to 6 (2027-2031, one bridge year)
+
+
+def production_doc(panel: dict, types: dict[str, str], sser: dict, panel_all: dict) -> dict:
+    """The production pools: years 2 to 6 (k = 2.5), county residual pools and the state shock pool from every observed
+    origin (1994 <= o' <= 2025 - 6), beta fitted on 1995 <= o' <= 2019, and each county's normal u14 at 2025."""
+    window = "h2_6"
+    w = WINDOWS[window]
+    h = w["h"]
+    B = Builder(window, panel, types)
+    pool_os = list(range(1994, PRODUCTION_ORIGIN - h + 1))
+    beta = {o: B.fit(list(range(1995, o - h + 1)), "champion")[0] for o in [*pool_os, PRODUCTION_ORIGIN]}
+    resid = [x for o in pool_os for x in residual_rows(B.features(o), [B.median_of(r, "champion", {"champion": beta[o]}) for r in B.features(o)])[0]]
+    srows = state_rows(sser, window, range(1984, PRODUCTION_ORIGIN - h + 1))
+    cp = county_pools(resid)
+    normal = {}
+    for gid, ser in sorted(panel_all.items()):
+        hist = [ser[y][0] for y in range(Y0, PRODUCTION_ORIGIN - 2) if y in ser]
+        normal[gid] = round(sum(hist) / len(hist), 6) if len(hist) >= 3 else None
+    return {"experiment": "E-188", "decision": "D-326", "kind": "production pools (two-level form, C2 with C1)", "window": window,
+            "k": w["k"], "beta": beta[PRODUCTION_ORIGIN], "last_data_year": PRODUCTION_ORIGIN, "pool_origins": pool_os,
+            "county_pools": {"resolve": cp["resolve"], "pools": cp["pools"]}, "state_pool": centred([E["champion"] for (_o, _s, E) in srows]),
+            "normal_u14": normal, "sealed_excluded": {"rule": "pipeline/sealed.py at load"}, "excluded_states_from_pools": sorted(FOUR)}
+
+
+def cmd_production() -> None:
+    """Production pools for cli/run.ts --baseline-e188, only after a PASS (registration section 5.5)."""
+    if not RESULT.exists() or json.loads(RESULT.read_text()).get("verdict") != "PASS":
+        raise SystemExit("pipeline/e188_pools.py production: refused; validation/accuracy/e188_result.json does not record a PASS (production stays at freeze-3)")
+    refuse_confirmation(CONFIRMATION, "pipeline/e188_pools.py production")
+    panel = county_panel()
+    doc = production_doc(panel, county_types(panel), state_series(), county_panel(include_four=True))
+    PRODUCTION_FILE.write_text(json.dumps(doc) + "\n")
+    print(f"wrote {PRODUCTION_FILE.relative_to(ROOT)}")
+
+
+def cmd_record_inputs(source: Path) -> None:
+    """Record the E-137 raw files copied (no fetch) from another checkout's data/raw_asof/e137 into this one: where they
+    came from, the source fetch log's URL, access date and posting time, bytes, SHA-256 (checked equal to the fetch
+    log's), and the schema (header fields and the field count of data rows; no permit value is read or kept)."""
+    log = {r["file"]: r for r in json.loads((source / "fetch_log.json").read_text())}
+    want = [f"st{y}a.txt" for y in range(1980, 2000)] + [f"co{y}a.txt" for y in range(1990, 2000)]
+    files = []
+    for name in want:
+        p = ROOT / "data/raw_asof/e137" / name
+        rec = log[name]
+        h = sha256(p)
+        if h != rec["sha256"] or h != sha256(source / name):
+            raise SystemExit(f"{name}: SHA-256 differs from the source fetch log or the source file")
+        lines = p.read_text(encoding="latin-1").splitlines()
+        head = [x.strip() for x in lines[1].split(",")] if len(lines) > 1 else []
+        nf = sorted({len(line.split(",")) for line in lines if line[:4].strip().isdigit()})
+        files.append({"path": f"data/raw_asof/e137/{name}", "group": rec["group"], "url": rec["url"], "accessed": rec["accessed"],
+                      "server_posted": rec.get("server_posted"), "bytes": p.stat().st_size, "sha256": h,
+                      "schema": {"header_fields": head, "data_row_field_counts": nf}})
+    doc = {"experiment": "E-188", "decision": "D-326",
+           "description": "BPS state annual files st1980a-st1999a and county annual files co1990a-co1999a for the E-188 state shock pool "
+                          "(registration C2), copied without a fetch from the E-137 build folder of another checkout; git-ignored data, "
+                          "recorded here as frozen data is recorded. Only existence, schema and SHA-256 were checked when recorded; "
+                          "no permit value was read.",
+           "copied_from": str(source).replace(str(Path.home()), "~"), "source_fetch_log": "fetch_log.json (pipeline/e137_longbt.py fetch)",
+           "files": files}
+    INPUTS.write_text(json.dumps(doc, indent=1) + "\n")
+    print(f"recorded {len(files)} files in {INPUTS.relative_to(ROOT)}")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build")
+    b.add_argument("--mode", choices=["development", "confirmation"], required=True)
+    b.add_argument("--window", choices=list(WINDOWS), action="append")
+    sub.add_parser("production")
+    ri = sub.add_parser("record-inputs")
+    ri.add_argument("--source", required=True, help="the other checkout's data/raw_asof/e137 folder (files already copied here)")
+    a = ap.parse_args()
+    if a.cmd == "build":
+        cmd_build(a.mode, a.window or list(WINDOWS))
+    elif a.cmd == "record-inputs":
+        cmd_record_inputs(Path(a.source).expanduser())
+    else:
+        cmd_production()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

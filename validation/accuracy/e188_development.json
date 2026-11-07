@@ -1,0 +1,3849 @@
+{
+ "experiment": "E-188",
+ "decision": "D-326",
+ "gate": "D-323 with amendment 1 (D-325)",
+ "mode": "development",
+ "label": "development (seen): origins 2005-2020, already seen; a reading of the code, never a verdict",
+ "state_level_label": "development (seen)",
+ "registration_sha256": "4a4417afedef6ad8bda7e38b4c8f2b4fd3f1a690d98391d3c4843ba09bd83151",
+ "amendment_1_sha256": "676fdd585c650d25563bea8daa27812d1ae4b76b099617bdc0c0d93bf50ad6b6",
+ "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+ "bootstrap": {
+  "kind": "state-cluster paired",
+  "draws": 2000,
+  "seed": 20261107,
+  "states": 46
+ },
+ "inputs": {
+  "y1_5": {
+   "label": "development (seen)",
+   "window": "h1_5",
+   "bridge_years": 0,
+   "origins": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "draws": 1000,
+   "pools_sha256": "a6569c3c9e2b3f30838bbecaf3886a4fa06a7892dcb124f6ad80c165594a6ac7",
+   "checks": {
+    "medians_checked": 43187,
+    "counties_skipped_successor_years": 38,
+    "rows_without_pools_entry": 4286,
+    "state_rows": 727,
+    "county_rows": 43225,
+    "county_rows_with_ranges": 29751
+   },
+   "file": "/Users/paulmartinez/Projects/permit-f4build/outputs/e188/development/rows_h1_5.jsonl.gz",
+   "sha256": "897e91588e444d3b5239b6c886de2d465fbfa3fb52e707cf8ac2f17094f9d4cb"
+  },
+  "y2_6": {
+   "label": "development (seen)",
+   "window": "h2_6",
+   "bridge_years": 1,
+   "origins": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+   ],
+   "draws": 1000,
+   "pools_sha256": "4b28de537c929304845d937c978706de41d18a8efcb590072be97263b00f78e3",
+   "checks": {
+    "medians_checked": 40453,
+    "counties_skipped_successor_years": 38,
+    "rows_without_pools_entry": 4002,
+    "state_rows": 681,
+    "county_rows": 40491,
+    "county_rows_with_ranges": 24331
+   },
+   "file": "/Users/paulmartinez/Projects/permit-f4build/outputs/e188/development/rows_h2_6.jsonl.gz",
+   "sha256": "514c8739ad8b513ff06b3f23b9c46cae2ce45c5a5258cf23b33031a1391797f1"
+  }
+ },
+ "rows": {
+  "y1_5": {
+   "point_county": 43225,
+   "interval_county": 29751,
+   "point_state": 727,
+   "interval_state": 502,
+   "dropped": {
+    "county_rows_missing_an_arm": 0,
+    "county_rows_without_ranges": 13474
+   }
+  },
+  "y2_6": {
+   "point_county": 40491,
+   "interval_county": 24331,
+   "point_state": 681,
+   "interval_state": 411,
+   "dropped": {
+    "county_rows_missing_an_arm": 0,
+    "county_rows_without_ranges": 16160
+   }
+  }
+ },
+ "development_reading": "FAIL",
+ "gate_result": {
+  "verdict": "FAIL",
+  "stopped_because": [],
+  "G1": {
+   "y1_5": {
+    "gain": 0.06247633974691991,
+    "lower95": 0.025164328142507623,
+    "rows": 29751,
+    "wis_candidate": 0.37986722279391544,
+    "wis_freeze3": 0.40518147850409675,
+    "pass": true
+   },
+   "y2_6": {
+    "gain": -0.017003544032151874,
+    "lower95": -0.07884178595005344,
+    "rows": 24331,
+    "wis_candidate": 0.4573749249999665,
+    "wis_freeze3": 0.44972795589934245,
+    "pass": false
+   }
+  },
+  "G1_pass": false,
+  "failed_checks": [
+   "N3_y1_5",
+   "N4_y1_5",
+   "N7_y1_5",
+   "N8_y1_5",
+   "N9_y1_5",
+   "N3_y2_6",
+   "N4_y2_6",
+   "N6_y2_6",
+   "N7_y2_6",
+   "N9_y2_6",
+   "N10_y2_6"
+  ],
+  "checks": {
+   "N1_y1_5": {
+    "metric": "bias",
+    "level": "county",
+    "rows_group": "phase=expansion",
+    "rows": 27057,
+    "states": 46,
+    "candidate": -0.08878318355385867,
+    "freeze3": 0.20178260445879856,
+    "D": -0.11299942090493989,
+    "margin": 0.02,
+    "se": 0.038047154854893434,
+    "z": -3.4956469521093285,
+    "p": 0.9997635430171534,
+    "holm_rejects": false,
+    "point_cap_exceeded": false,
+    "result": "pass"
+   },
+   "N2_y1_5": {
+    "metric": "bias",
+    "level": "county",
+    "rows_group": "phase=bust",
+    "rows": 10777,
+    "states": 45,
+    "candidate": -0.2689033344210087,
+    "freeze3": -0.6260308166935193,
+    "D": -0.3571274822725106,
+    "margin": 0.02,
+    "se": 0.02726371266121615,
+    "z": -13.832579845553878,
+    "p": 1.0,
+    "holm_rejects": false,
+    "point_cap_exceeded": false,
+    "result": "pass"
+   },
+   "N3_y1_5": {
+    "metric": "bias",
+    "level": "county",
+    "rows_group": "type=rural",
+    "rows": 34379,
+    "states": 43,
+    "candidate": -0.10366500383871828,
+    "freeze3": -0.01921209455113165,
+    "D": 0.08445290928758663,
+    "margin": 0.02,
+    "se": 0.015661892315635174,
+    "z": 4.115269597610735,
+    "p": 1.9336356489583214e-05,
+    "holm_rejects": true,
+    "point_cap_exceeded": true,
+    "result": "fail"
+   },
+   "N4_y1_5": {
+    "metric": "bias",
+    "level": "county",
+    "rows_group": "type=suburban",
+    "rows": 7635,
+    "states": 43,
+    "candidate": -0.11167165387816909,
+    "freeze3": 0.05456806902385946,
+    "D": 0.05710358485430963,
+    "margin": 0.02,
+    "se": 0.04542199988115361,
+    "z": 0.8168637433708541,
+    "p": 0.20700314976795395,
+    "holm_rejects": false,
+    "point_cap_exceeded": true,
+    "result": "fail"
+   },
+   "N5_y1_5": {
+    "metric": "bias",
+    "level": "county",
+    "rows_group": "type=urban",
+    "rows": 1211,
+    "states": 23,
+    "candidate": -0.03617386722553211,
+    "freeze3": 0.0450241295176372,
+    "D": -0.008850262292105088,
+    "margin": 0.02,
+    "se": 0.033031900473860835,
+    "z": -0.8734060674145949,
+    "p": 0.8087791074686888,
+    "holm_rejects": false,
+    "point_cap_exceeded": false,
+    "result": "pass"
+   },
+   "N6_y1_5": {
+    "metric": "wis",
+    "level": "county",
+    "rows_group": "interval",
+    "rows": 29751,
+    "states": 46,
+    "candidate": 0.37986722279391544,
+    "freeze3": 0.40518147850409675,
+    "D": -0.06247633974691991,
+    "margin": 0.01,
+    "se": 0.02040773219196892,
+    "z": -3.5514156627085494,
+    "p": 0.9998084176157348,
+    "holm_rejects": false,
+    "point_cap_exceeded": false,
+    "result": "pass"
+   },
+   "N7_y1_5": {
+    "metric": "wis",
+    "level": "state",
+    "rows_group": "interval",
+    "rows": 502,
+    "states": 46,
+    "candidate": 0.16516837374157275,
+    "freeze3": 0.14269843762987502,
+    "D": 0.15746448584096817,
+    "margin": 0.03,
+    "se": 0.07944942276760338,
+    "z": 1.6043475383554784,
+    "p": 0.05431873396510717,
+    "holm_rejects": false,
+    "point_cap_exceeded": true,
+    "result": "fail"
+   },
+   "N8_y1_5": {
+    "metric": "coverage",
+    "level": "county",
+    "rows_group": "interval",
+    "rows": 29751,
+    "states": 46,
+    "candidate": 85.15680145205204,
+    "freeze3": 77.53352828476353,
+    "D": 2.6903297368155665,
+    "margin": 2.0,
+    "se": 2.1558485863437404,
+    "z": 0.32021253310110553,
+    "p": 0.37440361148343626,
+    "holm_rejects": false,
+    "point_cap_exceeded": true,
+    "result": "fail"
+   },
+   "N9_y1_5": {
+    "metric": "coverage",
+    "level": "state",
+    "rows_group": "interval",
+    "rows": 502,
+    "states": 46,
+    "candidate": 97.80876494023904,
+    "freeze3": 81.07569721115537,
+    "D": 16.733067729083672,
+    "margin": 3.0,
+    "se": 1.8148893667974872,
+    "z": 7.566889740125996,
+    "p": 1.9113304473869132e-14,
+    "holm_rejects": true,
+    "point_cap_exceeded": true,
+    "result": "fail"
+   },
+   "N10_y1_5": {
+    "metric": "mae",
+    "level": "county",
+    "rows_group": "all",
+    "rows": 43225,
+    "states": 46,
+    "candidate": 0.5580861602301516,
+    "freeze3": 0.5968575822983921,
+    "D": -0.0649592519524319,
+    "margin": 0.01,
+    "se": 0.015827629239247073,
+    "z": -4.735974719862578,
+    "p": 0.9999989099761817,
+    "holm_rejects": false,
+    "point_cap_exceeded": false,
+    "result": "pass"
+   },
+   "N11_y1_5": {
+    "metric": "mae",
+    "level": "state",
+    "rows_group": "all",
+    "rows": 727,
+    "states": 46,
+    "candidate": 0.29602606739660564,
+    "freeze3": 0.36834492811522973,
+    "D": -0.19633461790466278,
+    "margin": 0.03,
+    "se": 0.02687287268691354,
+    "z": -8.422419908046617,
+    "p": 1.0,
+    "holm_rejects": false,
+    "point_cap_exceeded": false,
+    "result": "pass"
+   },
+   "N1_y2_6": {
+    "metric": "bias",
+    "level": "county",
+    "rows_group": "phase=expansion",
+    "rows": 27025,
+    "states": 46,
+    "candidate": -0.15724241475307935,
+    "freeze3": 0.2229068031944653,
+    "D": -0.06566438844138595,
+    "margin": 0.02,
+    "se": 0.04978968743939296,
+    "z": -1.7205247280506002,
+    "p": 0.9573314486389723,
+    "holm_rejects": false,
+    "point_cap_exceeded": false,
+    "result": "pass"
+   },
+   "N2_y2_6": {
+    "metric": "bias",
+    "level": "county",
+    "rows_group": "phase=bust",
+    "rows": 8077,
+    "states": 45,
+    "candidate": -0.4977314889019859,
+    "freeze3": -0.7684854297204942,
+    "D": -0.2707539408185083,
+    "margin": 0.02,
+    "se": 0.03589404689221998,
+    "z": -8.100338802463902,
+    "p": 0.9999999999999998,
+    "holm_rejects": false,
+    "point_cap_exceeded": false,
+    "result": "pass"
+   },
+   "N3_y2_6": {
+    "metric": "bias",
+    "level": "county",
+    "rows_group": "type=rural",
+    "rows": 32204,
+    "states": 43,
+    "candidate": -0.13502872633822266,
+    "freeze3": -0.03127761262424289,
+    "D": 0.10375111371397977,
+    "margin": 0.02,
+    "se": 0.020783070464474498,
+    "z": 4.029775766633692,
+    "p": 2.791504226453577e-05,
+    "holm_rejects": true,
+    "point_cap_exceeded": true,
+    "result": "fail"
+   },
+   "N4_y2_6": {
+    "metric": "bias",
+    "level": "county",
+    "rows_group": "type=suburban",
+    "rows": 7153,
+    "states": 43,
+    "candidate": -0.1464898667254933,
+    "freeze3": 0.06769465367362662,
+    "D": 0.07879521305186668,
+    "margin": 0.02,
+    "se": 0.058683638893449026,
+    "z": 1.0019012822061057,
+    "p": 0.15819563664511063,
+    "holm_rejects": false,
+    "point_cap_exceeded": true,
+    "result": "fail"
+   },
+   "N5_y2_6": {
+    "metric": "bias",
+    "level": "county",
+    "rows_group": "type=urban",
+    "rows": 1134,
+    "states": 23,
+    "candidate": -0.0687134706617425,
+    "freeze3": 0.08814038080395496,
+    "D": -0.019426910142212456,
+    "margin": 0.02,
+    "se": 0.0513500940768358,
+    "z": -0.7678059962892663,
+    "p": 0.7786987742113256,
+    "holm_rejects": false,
+    "point_cap_exceeded": false,
+    "result": "pass"
+   },
+   "N6_y2_6": {
+    "metric": "wis",
+    "level": "county",
+    "rows_group": "interval",
+    "rows": 24331,
+    "states": 46,
+    "candidate": 0.4573749249999665,
+    "freeze3": 0.44972795589934245,
+    "D": 0.017003544032151874,
+    "margin": 0.01,
+    "se": 0.03379868405397916,
+    "z": 0.20721351224700532,
+    "p": 0.4179215575384131,
+    "holm_rejects": false,
+    "point_cap_exceeded": true,
+    "result": "fail"
+   },
+   "N7_y2_6": {
+    "metric": "wis",
+    "level": "state",
+    "rows_group": "interval",
+    "rows": 411,
+    "states": 46,
+    "candidate": 0.2397667964720625,
+    "freeze3": 0.16930586678614692,
+    "D": 0.416175357791446,
+    "margin": 0.03,
+    "se": 0.10629279949660929,
+    "z": 3.633128110467773,
+    "p": 0.00014000295312557217,
+    "holm_rejects": true,
+    "point_cap_exceeded": true,
+    "result": "fail"
+   },
+   "N8_y2_6": {
+    "metric": "coverage",
+    "level": "county",
+    "rows_group": "interval",
+    "rows": 24331,
+    "states": 46,
+    "candidate": 84.82183223048786,
+    "freeze3": 77.12383379228145,
+    "D": 1.945666022769299,
+    "margin": 2.0,
+    "se": 2.2143596582146956,
+    "z": -0.02453710580805432,
+    "p": 0.5097879067688731,
+    "holm_rejects": false,
+    "point_cap_exceeded": false,
+    "result": "pass"
+   },
+   "N9_y2_6": {
+    "metric": "coverage",
+    "level": "state",
+    "rows_group": "interval",
+    "rows": 411,
+    "states": 46,
+    "candidate": 95.37712895377129,
+    "freeze3": 78.83211678832117,
+    "D": 14.209245742092447,
+    "margin": 3.0,
+    "se": 2.6921317467879975,
+    "z": 4.163706235947139,
+    "p": 1.5656146646456748e-05,
+    "holm_rejects": true,
+    "point_cap_exceeded": true,
+    "result": "fail"
+   },
+   "N10_y2_6": {
+    "metric": "mae",
+    "level": "county",
+    "rows_group": "all",
+    "rows": 40491,
+    "states": 46,
+    "candidate": 0.6820302259073634,
+    "freeze3": 0.6718046232114864,
+    "D": 0.01522109604872135,
+    "margin": 0.01,
+    "se": 0.020067506813526745,
+    "z": 0.2601766177152613,
+    "p": 0.3973637698471105,
+    "holm_rejects": false,
+    "point_cap_exceeded": true,
+    "result": "fail"
+   },
+   "N11_y2_6": {
+    "metric": "mae",
+    "level": "state",
+    "rows_group": "all",
+    "rows": 681,
+    "states": 46,
+    "candidate": 0.4433467783918584,
+    "freeze3": 0.4310300233739721,
+    "D": 0.028575167273672708,
+    "margin": 0.03,
+    "se": 0.03294615726762295,
+    "z": -0.04324731150747924,
+    "p": 0.5172478043923141,
+    "holm_rejects": false,
+    "point_cap_exceeded": false,
+    "result": "pass"
+   }
+  },
+  "rule": "FAIL if G1 fails in either window or any of the 22 checks fails (Holm at 0.05 over the 22 one-sided tests of D <= m, or D > m: amendment 1); otherwise PASS"
+ },
+ "beside": {
+  "N1_y1_5": {
+   "v2": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "point": -0.11299942090493989,
+    "upper_bound": 0.059766286769462995,
+    "independent_periods": 2
+   },
+   "d211": {
+    "result": "pass",
+    "change": -0.11299942090493989,
+    "se": 0.038047154854893434,
+    "margin": 0.02
+   }
+  },
+  "N2_y1_5": {
+   "v2": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "point": -0.3571274822725106,
+    "upper_bound": -0.3571274822725106,
+    "independent_periods": 1
+   },
+   "d211": {
+    "result": "pass",
+    "change": -0.3571274822725106,
+    "se": 0.02682658499114963,
+    "margin": 0.02
+   }
+  },
+  "N3_y1_5": {
+   "v2": {
+    "result": "FAIL",
+    "point": 0.08445290928758663,
+    "upper_bound": 0.19644574982347784,
+    "independent_periods": 4
+   },
+   "d211": {
+    "result": "fail",
+    "change": 0.08445290928758663,
+    "se": 0.015706137148617197,
+    "margin": 0.02
+   }
+  },
+  "N4_y1_5": {
+   "v2": {
+    "result": "FAIL",
+    "point": 0.05710358485430963,
+    "upper_bound": 0.14706593928192765,
+    "independent_periods": 4
+   },
+   "d211": {
+    "result": "fail",
+    "change": 0.05710358485430963,
+    "se": 0.0443709928163403,
+    "margin": 0.02
+   }
+  },
+  "N5_y1_5": {
+   "v2": {
+    "result": "FAIL",
+    "point": -0.008850262292105088,
+    "upper_bound": 0.06189091782428193,
+    "independent_periods": 4
+   },
+   "d211": {
+    "result": "pass",
+    "change": -0.008850262292105088,
+    "se": 0.03197863647231398,
+    "margin": 0.02
+   }
+  },
+  "N6_y1_5": {
+   "v2": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "point": -0.06247633974691991,
+    "upper_bound": -0.0016773748995049242,
+    "independent_periods": 3
+   },
+   "d211": {
+    "result": "pass",
+    "change": -0.06247633974691995,
+    "se": 0.02329785384793132,
+    "margin": 0.01
+   }
+  },
+  "N7_y1_5": {
+   "v2": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "point": 0.15746448584096817,
+    "upper_bound": 0.2886892819772795,
+    "independent_periods": 3
+   },
+   "d211": {
+    "result": "fail",
+    "change": 0.1574644858409681,
+    "se": 0.06760483735180581,
+    "margin": 0.03
+   }
+  },
+  "N8_y1_5": {
+   "v2": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "point": 2.6903297368155665,
+    "upper_bound": 8.110193946714983,
+    "independent_periods": 3
+   },
+   "d211": {
+    "result": "fail",
+    "change": 2.6903297368155665,
+    "se": 2.1558485863437404,
+    "margin": 2.0
+   }
+  },
+  "N9_y1_5": {
+   "v2": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "point": 16.733067729083672,
+    "upper_bound": 17.445109780439104,
+    "independent_periods": 3
+   },
+   "d211": {
+    "result": "fail",
+    "change": 16.733067729083672,
+    "se": 1.8148893667974872,
+    "margin": 3.0
+   }
+  },
+  "N10_y1_5": {
+   "v2": {
+    "result": "FAIL",
+    "point": -0.0649592519524319,
+    "upper_bound": 0.04285552778568203,
+    "independent_periods": 4
+   },
+   "d211": {
+    "result": "pass",
+    "change": -0.06495925195243181,
+    "se": 0.016340346830742897,
+    "margin": 0.01
+   },
+   "note": "protocol v2 has no mean-absolute-error test: its relative rule (as for WIS) on absolute log errors"
+  },
+  "N11_y1_5": {
+   "v2": {
+    "result": "PASS",
+    "point": -0.19633461790466278,
+    "upper_bound": -0.06940305067697344,
+    "independent_periods": 4
+   },
+   "d211": {
+    "result": "pass",
+    "change": -0.19633461790466272,
+    "se": 0.033057927303806994,
+    "margin": 0.03
+   },
+   "note": "protocol v2 has no mean-absolute-error test: its relative rule (as for WIS) on absolute log errors"
+  },
+  "G1_y1_5_leave_one_macro_episode_out": {
+   "M2006": 0.07788628851129986,
+   "M2012": 0.12629303556409044,
+   "M2020": -0.012557403250367472,
+   "M2022": 0.02632415496387297
+  },
+  "N1_y2_6": {
+   "v2": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "point": -0.06566438844138595,
+    "upper_bound": 0.18196408253832969,
+    "independent_periods": 2
+   },
+   "d211": {
+    "result": "pass",
+    "change": -0.06566438844138595,
+    "se": 0.04978968743939296,
+    "margin": 0.02
+   }
+  },
+  "N2_y2_6": {
+   "v2": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "point": -0.2707539408185083,
+    "upper_bound": -0.2707539408185083,
+    "independent_periods": 1
+   },
+   "d211": {
+    "result": "pass",
+    "change": -0.2707539408185083,
+    "se": 0.03596961670124492,
+    "margin": 0.02
+   }
+  },
+  "N3_y2_6": {
+   "v2": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "point": 0.10375111371397977,
+    "upper_bound": 0.2488203656460524,
+    "independent_periods": 3
+   },
+   "d211": {
+    "result": "fail",
+    "change": 0.10375111371397977,
+    "se": 0.020630165508577776,
+    "margin": 0.02
+   }
+  },
+  "N4_y2_6": {
+   "v2": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "point": 0.07879521305186668,
+    "upper_bound": 0.1865553763678653,
+    "independent_periods": 3
+   },
+   "d211": {
+    "result": "fail",
+    "change": 0.07879521305186668,
+    "se": 0.05775498026787906,
+    "margin": 0.02
+   }
+  },
+  "N5_y2_6": {
+   "v2": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "point": -0.019426910142212456,
+    "upper_bound": 0.15188852641449302,
+    "independent_periods": 3
+   },
+   "d211": {
+    "result": "pass",
+    "change": -0.019426910142212456,
+    "se": 0.0494175491909939,
+    "margin": 0.02
+   }
+  },
+  "N6_y2_6": {
+   "v2": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "point": 0.017003544032151874,
+    "upper_bound": 0.11139918352389855,
+    "independent_periods": 2
+   },
+   "d211": {
+    "result": "fail",
+    "change": 0.017003544032151766,
+    "se": 0.03376205251504529,
+    "margin": 0.01
+   }
+  },
+  "N7_y2_6": {
+   "v2": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "point": 0.416175357791446,
+    "upper_bound": 0.5442699688738117,
+    "independent_periods": 2
+   },
+   "d211": {
+    "result": "fail",
+    "change": 0.416175357791446,
+    "se": 0.0732263289753803,
+    "margin": 0.03
+   }
+  },
+  "N8_y2_6": {
+   "v2": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "point": 1.945666022769299,
+    "upper_bound": 9.926546021584793,
+    "independent_periods": 2
+   },
+   "d211": {
+    "result": "pass",
+    "change": 1.945666022769299,
+    "se": 2.2143596582146956,
+    "margin": 2.0
+   }
+  },
+  "N9_y2_6": {
+   "v2": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "point": 14.209245742092447,
+    "upper_bound": 15.048543689320393,
+    "independent_periods": 2
+   },
+   "d211": {
+    "result": "fail",
+    "change": 14.209245742092447,
+    "se": 2.692131746787997,
+    "margin": 3.0
+   }
+  },
+  "N10_y2_6": {
+   "v2": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "point": 0.01522109604872135,
+    "upper_bound": 0.17713641118985812,
+    "independent_periods": 3
+   },
+   "d211": {
+    "result": "fail",
+    "change": 0.01522109604872142,
+    "se": 0.01966586452731628,
+    "margin": 0.01
+   },
+   "note": "protocol v2 has no mean-absolute-error test: its relative rule (as for WIS) on absolute log errors"
+  },
+  "N11_y2_6": {
+   "v2": {
+    "result": "INSUFFICIENT EVIDENCE",
+    "point": 0.028575167273672708,
+    "upper_bound": 0.2530111958580754,
+    "independent_periods": 3
+   },
+   "d211": {
+    "result": "pass",
+    "change": 0.028575167273672666,
+    "se": 0.03260996411374557,
+    "margin": 0.03
+   },
+   "note": "protocol v2 has no mean-absolute-error test: its relative rule (as for WIS) on absolute log errors"
+  },
+  "G1_y2_6_leave_one_macro_episode_out": {
+   "M2012": 0.11246372960801898,
+   "M2020": -0.2157275998400492,
+   "M2022": -0.10250921493002751
+  }
+ },
+ "strictly_unseen_subset": {},
+ "ablations": {
+  "no_C1": {
+   "reading_only": true,
+   "G1": {
+    "y1_5": {
+     "gain": 0.048329847776753865,
+     "lower95": 0.012304010670372406,
+     "rows": 29751,
+     "wis_candidate": 0.3855991193260337,
+     "wis_freeze3": 0.40518147850409675,
+     "pass": true
+    },
+    "y2_6": {
+     "gain": -0.02783456422662467,
+     "lower95": -0.08903278961084016,
+     "rows": 24331,
+     "wis_candidate": 0.4622459375723313,
+     "wis_freeze3": 0.44972795589934245,
+     "pass": false
+    }
+   },
+   "failed_checks": [
+    "N3_y1_5",
+    "N4_y1_5",
+    "N7_y1_5",
+    "N9_y1_5",
+    "N3_y2_6",
+    "N4_y2_6",
+    "N6_y2_6",
+    "N7_y2_6",
+    "N9_y2_6",
+    "N10_y2_6"
+   ],
+   "checks": {
+    "N1_y1_5": {
+     "D": -0.11299942090493989,
+     "margin": 0.02,
+     "se": 0.038047154854893434,
+     "p": 0.9997635430171534,
+     "result": "pass"
+    },
+    "N2_y1_5": {
+     "D": -0.3571274822725106,
+     "margin": 0.02,
+     "se": 0.02726371266121615,
+     "p": 1.0,
+     "result": "pass"
+    },
+    "N3_y1_5": {
+     "D": 0.08445290928758663,
+     "margin": 0.02,
+     "se": 0.015661892315635174,
+     "p": 1.9336356489583214e-05,
+     "result": "fail"
+    },
+    "N4_y1_5": {
+     "D": 0.05710358485430963,
+     "margin": 0.02,
+     "se": 0.04542199988115361,
+     "p": 0.20700314976795395,
+     "result": "fail"
+    },
+    "N5_y1_5": {
+     "D": -0.008850262292105088,
+     "margin": 0.02,
+     "se": 0.033031900473860835,
+     "p": 0.8087791074686888,
+     "result": "pass"
+    },
+    "N6_y1_5": {
+     "D": -0.048329847776753865,
+     "margin": 0.01,
+     "se": 0.019986406729199692,
+     "p": 0.9982412650776432,
+     "result": "pass"
+    },
+    "N7_y1_5": {
+     "D": 0.15693037670950494,
+     "margin": 0.03,
+     "se": 0.07935708631983192,
+     "p": 0.05485656887035396,
+     "result": "fail"
+    },
+    "N8_y1_5": {
+     "D": -0.8624920170750561,
+     "margin": 2.0,
+     "se": 2.39835175777897,
+     "p": 0.8836680240192943,
+     "result": "pass"
+    },
+    "N9_y1_5": {
+     "D": 16.733067729083672,
+     "margin": 3.0,
+     "se": 1.8148893667974872,
+     "p": 1.9113304473869132e-14,
+     "result": "fail"
+    },
+    "N10_y1_5": {
+     "D": -0.0649592519524319,
+     "margin": 0.01,
+     "se": 0.015827629239247073,
+     "p": 0.9999989099761817,
+     "result": "pass"
+    },
+    "N11_y1_5": {
+     "D": -0.19633461790466278,
+     "margin": 0.03,
+     "se": 0.02687287268691354,
+     "p": 1.0,
+     "result": "pass"
+    },
+    "N1_y2_6": {
+     "D": -0.06566438844138595,
+     "margin": 0.02,
+     "se": 0.04978968743939296,
+     "p": 0.9573314486389723,
+     "result": "pass"
+    },
+    "N2_y2_6": {
+     "D": -0.2707539408185083,
+     "margin": 0.02,
+     "se": 0.03589404689221998,
+     "p": 0.9999999999999998,
+     "result": "pass"
+    },
+    "N3_y2_6": {
+     "D": 0.10375111371397977,
+     "margin": 0.02,
+     "se": 0.020783070464474498,
+     "p": 2.791504226453577e-05,
+     "result": "fail"
+    },
+    "N4_y2_6": {
+     "D": 0.07879521305186668,
+     "margin": 0.02,
+     "se": 0.058683638893449026,
+     "p": 0.15819563664511063,
+     "result": "fail"
+    },
+    "N5_y2_6": {
+     "D": -0.019426910142212456,
+     "margin": 0.02,
+     "se": 0.0513500940768358,
+     "p": 0.7786987742113256,
+     "result": "pass"
+    },
+    "N6_y2_6": {
+     "D": 0.02783456422662467,
+     "margin": 0.01,
+     "se": 0.03370663288068472,
+     "p": 0.2983640815546952,
+     "result": "fail"
+    },
+    "N7_y2_6": {
+     "D": 0.41568438927566254,
+     "margin": 0.03,
+     "se": 0.10614984587403381,
+     "p": 0.00013985779489632402,
+     "result": "fail"
+    },
+    "N8_y2_6": {
+     "D": -1.2519008672064569,
+     "margin": 2.0,
+     "se": 2.412952579780585,
+     "p": 0.9111201986937202,
+     "result": "pass"
+    },
+    "N9_y2_6": {
+     "D": 14.209245742092447,
+     "margin": 3.0,
+     "se": 2.6921317467879975,
+     "p": 1.5656146646456748e-05,
+     "result": "fail"
+    },
+    "N10_y2_6": {
+     "D": 0.01522109604872135,
+     "margin": 0.01,
+     "se": 0.020067506813526745,
+     "p": 0.3973637698471105,
+     "result": "fail"
+    },
+    "N11_y2_6": {
+     "D": 0.028575167273672708,
+     "margin": 0.03,
+     "se": 0.03294615726762295,
+     "p": 0.5172478043923141,
+     "result": "pass"
+    }
+   }
+  },
+  "no_C2": {
+   "reading_only": true,
+   "G1": {
+    "y1_5": {
+     "gain": 0.019920690555803144,
+     "lower95": -0.020480524326281845,
+     "rows": 29751,
+     "wis_candidate": 0.39710998365187383,
+     "wis_freeze3": 0.40518147850409675,
+     "pass": false
+    },
+    "y2_6": {
+     "gain": -0.07002374538354439,
+     "lower95": -0.13694327700517486,
+     "rows": 24331,
+     "wis_candidate": 0.4812195917750999,
+     "wis_freeze3": 0.44972795589934245,
+     "pass": false
+    }
+   },
+   "failed_checks": [
+    "N3_y1_5",
+    "N4_y1_5",
+    "N7_y1_5",
+    "N9_y1_5",
+    "N3_y2_6",
+    "N4_y2_6",
+    "N6_y2_6",
+    "N7_y2_6",
+    "N9_y2_6",
+    "N10_y2_6"
+   ],
+   "checks": {
+    "N1_y1_5": {
+     "D": -0.11299942090493989,
+     "margin": 0.02,
+     "se": 0.038047154854893434,
+     "p": 0.9997635430171534,
+     "result": "pass"
+    },
+    "N2_y1_5": {
+     "D": -0.3571274822725106,
+     "margin": 0.02,
+     "se": 0.02726371266121615,
+     "p": 1.0,
+     "result": "pass"
+    },
+    "N3_y1_5": {
+     "D": 0.08445290928758663,
+     "margin": 0.02,
+     "se": 0.015661892315635174,
+     "p": 1.9336356489583214e-05,
+     "result": "fail"
+    },
+    "N4_y1_5": {
+     "D": 0.05710358485430963,
+     "margin": 0.02,
+     "se": 0.04542199988115361,
+     "p": 0.20700314976795395,
+     "result": "fail"
+    },
+    "N5_y1_5": {
+     "D": -0.008850262292105088,
+     "margin": 0.02,
+     "se": 0.033031900473860835,
+     "p": 0.8087791074686888,
+     "result": "pass"
+    },
+    "N6_y1_5": {
+     "D": -0.019920690555803144,
+     "margin": 0.01,
+     "se": 0.022246320701004813,
+     "p": 0.9106829494381024,
+     "result": "pass"
+    },
+    "N7_y1_5": {
+     "D": 0.6239588568123118,
+     "margin": 0.03,
+     "se": 0.1369567282205189,
+     "p": 7.227422681516958e-06,
+     "result": "fail"
+    },
+    "N8_y1_5": {
+     "D": -0.5646869012806199,
+     "margin": 2.0,
+     "se": 1.0536339185859076,
+     "p": 0.9925362809333395,
+     "result": "pass"
+    },
+    "N9_y1_5": {
+     "D": 27.72908366533866,
+     "margin": 3.0,
+     "se": 3.7301150926818107,
+     "p": 1.6832557149648283e-11,
+     "result": "fail"
+    },
+    "N10_y1_5": {
+     "D": -0.0649592519524319,
+     "margin": 0.01,
+     "se": 0.015827629239247073,
+     "p": 0.9999989099761817,
+     "result": "pass"
+    },
+    "N11_y1_5": {
+     "D": -0.19633461790466278,
+     "margin": 0.03,
+     "se": 0.02687287268691354,
+     "p": 1.0,
+     "result": "pass"
+    },
+    "N1_y2_6": {
+     "D": -0.06566438844138595,
+     "margin": 0.02,
+     "se": 0.04978968743939296,
+     "p": 0.9573314486389723,
+     "result": "pass"
+    },
+    "N2_y2_6": {
+     "D": -0.2707539408185083,
+     "margin": 0.02,
+     "se": 0.03589404689221998,
+     "p": 0.9999999999999998,
+     "result": "pass"
+    },
+    "N3_y2_6": {
+     "D": 0.10375111371397977,
+     "margin": 0.02,
+     "se": 0.020783070464474498,
+     "p": 2.791504226453577e-05,
+     "result": "fail"
+    },
+    "N4_y2_6": {
+     "D": 0.07879521305186668,
+     "margin": 0.02,
+     "se": 0.058683638893449026,
+     "p": 0.15819563664511063,
+     "result": "fail"
+    },
+    "N5_y2_6": {
+     "D": -0.019426910142212456,
+     "margin": 0.02,
+     "se": 0.0513500940768358,
+     "p": 0.7786987742113256,
+     "result": "pass"
+    },
+    "N6_y2_6": {
+     "D": 0.07002374538354439,
+     "margin": 0.01,
+     "se": 0.0368848794156691,
+     "p": 0.05183387576018384,
+     "result": "fail"
+    },
+    "N7_y2_6": {
+     "D": 1.2675311655406931,
+     "margin": 0.03,
+     "se": 0.20998803498128848,
+     "p": 1.8923175109913534e-09,
+     "result": "fail"
+    },
+    "N8_y2_6": {
+     "D": -0.30824873618018334,
+     "margin": 2.0,
+     "se": 1.482957409922762,
+     "p": 0.9402074237258362,
+     "result": "pass"
+    },
+    "N9_y2_6": {
+     "D": 40.63260340632604,
+     "margin": 3.0,
+     "se": 4.128277013589179,
+     "p": 3.9041217968342203e-20,
+     "result": "fail"
+    },
+    "N10_y2_6": {
+     "D": 0.01522109604872135,
+     "margin": 0.01,
+     "se": 0.020067506813526745,
+     "p": 0.3973637698471105,
+     "result": "fail"
+    },
+    "N11_y2_6": {
+     "D": 0.028575167273672708,
+     "margin": 0.03,
+     "se": 0.03294615726762295,
+     "p": 0.5172478043923141,
+     "result": "pass"
+    }
+   }
+  },
+  "no_C3": {
+   "reading_only": true,
+   "G1": {
+    "y1_5": {
+     "gain": 0.03554192086081365,
+     "lower95": -0.0019586859741701065,
+     "rows": 29751,
+     "wis_candidate": 0.39078055046083665,
+     "wis_freeze3": 0.40518147850409675,
+     "pass": false
+    },
+    "y2_6": {
+     "gain": -0.03659135363802135,
+     "lower95": -0.09846846518537046,
+     "rows": 24331,
+     "wis_candidate": 0.4661841105745597,
+     "wis_freeze3": 0.44972795589934245,
+     "pass": false
+    }
+   },
+   "failed_checks": [
+    "N3_y1_5",
+    "N4_y1_5",
+    "N7_y1_5",
+    "N8_y1_5",
+    "N9_y1_5",
+    "N3_y2_6",
+    "N4_y2_6",
+    "N6_y2_6",
+    "N7_y2_6",
+    "N8_y2_6",
+    "N9_y2_6",
+    "N10_y2_6"
+   ],
+   "checks": {
+    "N1_y1_5": {
+     "D": -0.06738935937952639,
+     "margin": 0.02,
+     "se": 0.03979622773277262,
+     "p": 0.9859511892910441,
+     "result": "pass"
+    },
+    "N2_y1_5": {
+     "D": -0.29540630483353647,
+     "margin": 0.02,
+     "se": 0.02698755804034805,
+     "p": 1.0,
+     "result": "pass"
+    },
+    "N3_y1_5": {
+     "D": 0.1401705093986119,
+     "margin": 0.02,
+     "se": 0.015514802165196915,
+     "p": 4.75885164661201e-15,
+     "result": "fail"
+    },
+    "N4_y1_5": {
+     "D": 0.0906608666499005,
+     "margin": 0.02,
+     "se": 0.04937448240126097,
+     "p": 0.07619774656272688,
+     "result": "fail"
+    },
+    "N5_y1_5": {
+     "D": 0.017831636782064404,
+     "margin": 0.02,
+     "se": 0.034740700925578925,
+     "p": 0.5248840813921047,
+     "result": "pass"
+    },
+    "N6_y1_5": {
+     "D": -0.03554192086081365,
+     "margin": 0.01,
+     "se": 0.02022699709458758,
+     "p": 0.9878243653113794,
+     "result": "pass"
+    },
+    "N7_y1_5": {
+     "D": 0.15537638500966722,
+     "margin": 0.03,
+     "se": 0.08023560932453191,
+     "p": 0.05907302872972066,
+     "result": "fail"
+    },
+    "N8_y1_5": {
+     "D": 3.1609021545494276,
+     "margin": 2.0,
+     "se": 2.212694315930189,
+     "p": 0.2999113625752341,
+     "result": "fail"
+    },
+    "N9_y1_5": {
+     "D": 17.529880478087655,
+     "margin": 3.0,
+     "se": 1.7024357400593797,
+     "p": 7.022332259325279e-18,
+     "result": "fail"
+    },
+    "N10_y1_5": {
+     "D": -0.0385615048091269,
+     "margin": 0.01,
+     "se": 0.017743936025863622,
+     "p": 0.9968979473131758,
+     "result": "pass"
+    },
+    "N11_y1_5": {
+     "D": -0.21553772842931518,
+     "margin": 0.03,
+     "se": 0.025207774095243097,
+     "p": 1.0,
+     "result": "pass"
+    },
+    "N1_y2_6": {
+     "D": -0.01946180491920993,
+     "margin": 0.02,
+     "se": 0.05054204828277968,
+     "p": 0.7825316322886544,
+     "result": "pass"
+    },
+    "N2_y2_6": {
+     "D": -0.2164809557945876,
+     "margin": 0.02,
+     "se": 0.03477911707411565,
+     "p": 0.9999999999947512,
+     "result": "pass"
+    },
+    "N3_y2_6": {
+     "D": 0.16027506055261848,
+     "margin": 0.02,
+     "se": 0.02027644704377308,
+     "p": 2.2882499326343464e-12,
+     "result": "fail"
+    },
+    "N4_y2_6": {
+     "D": 0.12248342049327379,
+     "margin": 0.02,
+     "se": 0.06130218371213775,
+     "p": 0.047284409806621935,
+     "result": "fail"
+    },
+    "N5_y2_6": {
+     "D": 0.01619635528934117,
+     "margin": 0.02,
+     "se": 0.06040485093311746,
+     "p": 0.5251044819388966,
+     "result": "pass"
+    },
+    "N6_y2_6": {
+     "D": 0.03659135363802135,
+     "margin": 0.01,
+     "se": 0.03338680100846001,
+     "p": 0.21288146955561366,
+     "result": "fail"
+    },
+    "N7_y2_6": {
+     "D": 0.39564871688431724,
+     "margin": 0.03,
+     "se": 0.10804804302513904,
+     "p": 0.0003570198107780929,
+     "result": "fail"
+    },
+    "N8_y2_6": {
+     "D": 2.3525543545271366,
+     "margin": 2.0,
+     "se": 2.2260157382401,
+     "p": 0.43707904344707504,
+     "result": "fail"
+    },
+    "N9_y2_6": {
+     "D": 15.182481751824817,
+     "margin": 3.0,
+     "se": 2.551099309186686,
+     "p": 8.968181832628501e-07,
+     "result": "fail"
+    },
+    "N10_y2_6": {
+     "D": 0.03314584137708865,
+     "margin": 0.01,
+     "se": 0.021459749861052504,
+     "p": 0.14038974118304998,
+     "result": "fail"
+    },
+    "N11_y2_6": {
+     "D": 0.01724631283413869,
+     "margin": 0.03,
+     "se": 0.03149836267524571,
+     "p": 0.657224492193478,
+     "result": "pass"
+    }
+   }
+  },
+  "no_C4": {
+   "reading_only": true,
+   "G1": {
+    "y1_5": {
+     "gain": 0.06422146640017301,
+     "lower95": 0.04074429734687064,
+     "rows": 29751,
+     "wis_candidate": 0.3791601297963734,
+     "wis_freeze3": 0.40518147850409675,
+     "pass": true
+    },
+    "y2_6": {
+     "gain": 0.07400816118054276,
+     "lower95": 0.042834173803358515,
+     "rows": 24331,
+     "wis_candidate": 0.4164444168517478,
+     "wis_freeze3": 0.44972795589934245,
+     "pass": true
+    }
+   },
+   "failed_checks": [
+    "N3_y1_5",
+    "N4_y1_5",
+    "N7_y1_5",
+    "N8_y1_5",
+    "N9_y1_5",
+    "N3_y2_6",
+    "N4_y2_6",
+    "N7_y2_6",
+    "N8_y2_6",
+    "N9_y2_6"
+   ],
+   "checks": {
+    "N1_y1_5": {
+     "D": -0.12955246148470348,
+     "margin": 0.02,
+     "se": 0.012925632617470699,
+     "p": 1.0,
+     "result": "pass"
+    },
+    "N2_y1_5": {
+     "D": -0.061609427226545166,
+     "margin": 0.02,
+     "se": 0.004215009024124873,
+     "p": 1.0,
+     "result": "pass"
+    },
+    "N3_y1_5": {
+     "D": 0.10769094317214414,
+     "margin": 0.02,
+     "se": 0.01769810237961788,
+     "p": 3.619830721970446e-07,
+     "result": "fail"
+    },
+    "N4_y1_5": {
+     "D": 0.05237335304325274,
+     "margin": 0.02,
+     "se": 0.05218900926902233,
+     "p": 0.26752692748769824,
+     "result": "fail"
+    },
+    "N5_y1_5": {
+     "D": -0.019294033581821995,
+     "margin": 0.02,
+     "se": 0.03934098383450841,
+     "p": 0.8410558014485638,
+     "result": "pass"
+    },
+    "N6_y1_5": {
+     "D": -0.06422146640017301,
+     "margin": 0.01,
+     "se": 0.012914581949101743,
+     "p": 0.9999999954607985,
+     "result": "pass"
+    },
+    "N7_y1_5": {
+     "D": 0.1592516907346102,
+     "margin": 0.03,
+     "se": 0.07192901717693206,
+     "p": 0.03617305551187902,
+     "result": "fail"
+    },
+    "N8_y1_5": {
+     "D": 3.624752109172802,
+     "margin": 2.0,
+     "se": 2.4556413677003595,
+     "p": 0.25410078003824754,
+     "result": "fail"
+    },
+    "N9_y1_5": {
+     "D": 17.729083665338653,
+     "margin": 3.0,
+     "se": 1.7648309231955999,
+     "p": 3.533997004534535e-17,
+     "result": "fail"
+    },
+    "N10_y1_5": {
+     "D": -0.042360145483745004,
+     "margin": 0.01,
+     "se": 0.00743622251266051,
+     "p": 0.9999999999990472,
+     "result": "pass"
+    },
+    "N11_y1_5": {
+     "D": -0.16330061191409673,
+     "margin": 0.03,
+     "se": 0.016043713400900803,
+     "p": 1.0,
+     "result": "pass"
+    },
+    "N1_y2_6": {
+     "D": -0.22089266810657324,
+     "margin": 0.02,
+     "se": 0.03182616851520694,
+     "p": 0.9999999999999812,
+     "result": "pass"
+    },
+    "N2_y2_6": {
+     "D": -0.046375099038817535,
+     "margin": 0.02,
+     "se": 0.005149714906543993,
+     "p": 1.0,
+     "result": "pass"
+    },
+    "N3_y2_6": {
+     "D": 0.15213779083724344,
+     "margin": 0.02,
+     "se": 0.02285104045981955,
+     "p": 3.6783493417737546e-09,
+     "result": "fail"
+    },
+    "N4_y2_6": {
+     "D": 0.07358186596245833,
+     "margin": 0.02,
+     "se": 0.06640793713645517,
+     "p": 0.2098737562574158,
+     "result": "fail"
+    },
+    "N5_y2_6": {
+     "D": -0.06345956961270666,
+     "margin": 0.02,
+     "se": 0.048506654956066625,
+     "p": 0.9573364472056811,
+     "result": "pass"
+    },
+    "N6_y2_6": {
+     "D": -0.07400816118054276,
+     "margin": 0.01,
+     "se": 0.017179115232511276,
+     "p": 0.999999496161084,
+     "result": "pass"
+    },
+    "N7_y2_6": {
+     "D": 0.08938475497493492,
+     "margin": 0.03,
+     "se": 0.08364135301300048,
+     "p": 0.23885431330625748,
+     "result": "fail"
+    },
+    "N8_y2_6": {
+     "D": 4.341786198676578,
+     "margin": 2.0,
+     "se": 2.65406324380662,
+     "p": 0.18879648211501412,
+     "result": "fail"
+    },
+    "N9_y2_6": {
+     "D": 18.10218978102189,
+     "margin": 3.0,
+     "se": 2.2492982406300577,
+     "p": 9.456436863256112e-12,
+     "result": "fail"
+    },
+    "N10_y2_6": {
+     "D": -0.04873054660300835,
+     "margin": 0.01,
+     "se": 0.01080742099207031,
+     "p": 0.9999999724908615,
+     "result": "pass"
+    },
+    "N11_y2_6": {
+     "D": -0.18827083976416126,
+     "margin": 0.03,
+     "se": 0.016727981968737773,
+     "p": 1.0,
+     "result": "pass"
+    }
+   }
+  },
+  "no_C5": {
+   "reading_only": true,
+   "G1": {
+    "y1_5": {
+     "gain": 0.09589211342918458,
+     "lower95": 0.07479575207480538,
+     "rows": 29751,
+     "wis_candidate": 0.3663277702079772,
+     "wis_freeze3": 0.40518147850409675,
+     "pass": true
+    },
+    "y2_6": {
+     "gain": 0.08382190500222153,
+     "lower95": 0.053354851782542144,
+     "rows": 24331,
+     "wis_candidate": 0.4120309019031045,
+     "wis_freeze3": 0.44972795589934245,
+     "pass": true
+    }
+   },
+   "failed_checks": [
+    "N3_y1_5",
+    "N4_y1_5",
+    "N5_y1_5",
+    "N7_y1_5",
+    "N8_y1_5",
+    "N9_y1_5",
+    "N3_y2_6",
+    "N4_y2_6",
+    "N5_y2_6",
+    "N7_y2_6",
+    "N8_y2_6",
+    "N9_y2_6"
+   ],
+   "checks": {
+    "N1_y1_5": {
+     "D": -0.10861159003073467,
+     "margin": 0.02,
+     "se": 0.01192569860210296,
+     "p": 1.0,
+     "result": "pass"
+    },
+    "N2_y1_5": {
+     "D": -0.3571274822725106,
+     "margin": 0.02,
+     "se": 0.02726371266121615,
+     "p": 1.0,
+     "result": "pass"
+    },
+    "N3_y1_5": {
+     "D": 0.024528275351404245,
+     "margin": 0.02,
+     "se": 0.028085727348959585,
+     "p": 0.4359559370960644,
+     "result": "fail"
+    },
+    "N4_y1_5": {
+     "D": 0.023253199099759612,
+     "margin": 0.02,
+     "se": 0.0094977757772792,
+     "p": 0.36597896823274534,
+     "result": "fail"
+    },
+    "N5_y1_5": {
+     "D": 0.04311484391061749,
+     "margin": 0.02,
+     "se": 0.030119835157864712,
+     "p": 0.22141315774769368,
+     "result": "fail"
+    },
+    "N6_y1_5": {
+     "D": -0.09589211342918458,
+     "margin": 0.01,
+     "se": 0.012226588119843432,
+     "p": 1.0,
+     "result": "pass"
+    },
+    "N7_y1_5": {
+     "D": 0.1658493203469349,
+     "margin": 0.03,
+     "se": 0.06244593104680164,
+     "p": 0.014797414534348166,
+     "result": "fail"
+    },
+    "N8_y1_5": {
+     "D": 4.404557829988908,
+     "margin": 2.0,
+     "se": 2.398395049999018,
+     "p": 0.15803429848295497,
+     "result": "fail"
+    },
+    "N9_y1_5": {
+     "D": 13.94422310756973,
+     "margin": 3.0,
+     "se": 1.8274028729522558,
+     "p": 1.0560050880493381e-09,
+     "result": "fail"
+    },
+    "N10_y1_5": {
+     "D": -0.09964741746105432,
+     "margin": 0.01,
+     "se": 0.017604854340884532,
+     "p": 0.9999999997641615,
+     "result": "pass"
+    },
+    "N11_y1_5": {
+     "D": -0.15075704633122688,
+     "margin": 0.03,
+     "se": 0.024408043328587536,
+     "p": 0.9999999999999347,
+     "result": "pass"
+    },
+    "N1_y2_6": {
+     "D": -0.0979281178815842,
+     "margin": 0.02,
+     "se": 0.014993601948310807,
+     "p": 0.9999999999999981,
+     "result": "pass"
+    },
+    "N2_y2_6": {
+     "D": -0.2707539408185083,
+     "margin": 0.02,
+     "se": 0.03589404689221998,
+     "p": 0.9999999999999998,
+     "result": "pass"
+    },
+    "N3_y2_6": {
+     "D": 0.0367743920766454,
+     "margin": 0.02,
+     "se": 0.03679558053417235,
+     "p": 0.3242379130691191,
+     "result": "fail"
+    },
+    "N4_y2_6": {
+     "D": 0.0444077911151701,
+     "margin": 0.02,
+     "se": 0.014622414402116877,
+     "p": 0.04753848895520497,
+     "result": "fail"
+    },
+    "N5_y2_6": {
+     "D": 0.02189514901931519,
+     "margin": 0.02,
+     "se": 0.0418554381398722,
+     "p": 0.48194268538657414,
+     "result": "fail"
+    },
+    "N6_y2_6": {
+     "D": -0.08382190500222153,
+     "margin": 0.01,
+     "se": 0.017506077830636627,
+     "p": 0.9999999582483771,
+     "result": "pass"
+    },
+    "N7_y2_6": {
+     "D": 0.1937648447362479,
+     "margin": 0.03,
+     "se": 0.07465483912652884,
+     "p": 0.014131130420031873,
+     "result": "fail"
+    },
+    "N8_y2_6": {
+     "D": 6.725576425136648,
+     "margin": 2.0,
+     "se": 2.4954287016659227,
+     "p": 0.029132870580575534,
+     "result": "fail"
+    },
+    "N9_y2_6": {
+     "D": 16.885644768856444,
+     "margin": 3.0,
+     "se": 2.55093717443536,
+     "p": 2.614383101673985e-08,
+     "result": "fail"
+    },
+    "N10_y2_6": {
+     "D": -0.05651859793613423,
+     "margin": 0.01,
+     "se": 0.01925097151362996,
+     "p": 0.999725197501212,
+     "result": "pass"
+    },
+    "N11_y2_6": {
+     "D": -0.030293238926277444,
+     "margin": 0.03,
+     "se": 0.028697073263312618,
+     "p": 0.982180569124153,
+     "result": "pass"
+    }
+   }
+  }
+ },
+ "humming_criteria": {
+  "y1_5": {
+   "freeze3": {
+    "1_calibration": {
+     "county": {
+      "coverage_80": 0.7753352828476354,
+      "coverage_50": 0.5160162683607273,
+      "rows": 29751,
+      "clusters": 46,
+      "independent_periods": 3,
+      "d211_band_80_70_90": true,
+      "d211_band_50_40_60": true,
+      "v2_75_85": "PASS"
+     },
+     "state": {
+      "coverage_80": 0.8107569721115537,
+      "coverage_50": 0.5318725099601593,
+      "rows": 502,
+      "clusters": 46,
+      "independent_periods": 3,
+      "d211_band_80_70_90": true,
+      "d211_band_50_40_60": true,
+      "v2_75_85": "PASS"
+     }
+    },
+    "2_sharpness": {
+     "freeze3": {
+      "wis": 0.40518147850409675,
+      "interval_score_80": 2.9314996387648367,
+      "rows": 29751
+     },
+     "avg5": {
+      "wis": 0.40683333560808205,
+      "interval_score_80": 2.8250747683530792,
+      "rows": 29751
+     },
+     "last3": {
+      "wis": 0.3994234419789134,
+      "interval_score_80": 2.8132817906828715,
+      "rows": 29751
+     },
+     "last1": {
+      "wis": 0.4429860796830571,
+      "interval_score_80": 3.1676844253706005,
+      "rows": 29751
+     },
+     "drift": {
+      "wis": 0.71182766008034,
+      "interval_score_80": 4.83976107091422,
+      "rows": 29751
+     },
+     "trend10": {
+      "wis": 1.225707984658638,
+      "interval_score_80": 9.49260794711115,
+      "rows": 29751
+     }
+    },
+    "3_skill": {
+     "state": {
+      "benchmark": "last1",
+      "mae": 0.36834492811522973,
+      "mae_benchmark": 0.3018226276450808,
+      "benchmark_minus_model": -0.06652230047014893,
+      "se_state_cluster": 0.004707814445971124,
+      "met": false
+     },
+     "county": {
+      "benchmark": "last3",
+      "mae": 0.5968575822983921,
+      "mae_benchmark": 0.598620347189365,
+      "benchmark_minus_model": 0.0017627648909728244,
+      "se_state_cluster": 0.0007278259435216784,
+      "met": true
+     }
+    },
+    "4_bias": {
+     "overall": 0.0,
+     "rural": -0.01921209455113165,
+     "suburban": 0.05456806902385946,
+     "urban": 0.0450241295176372,
+     "phase_expansion": 0.20178260445879856,
+     "phase_bust": -0.6260308166935193,
+     "phase_turn": -0.18883560143361636,
+     "within_-0.105_+0.095": true
+    }
+   },
+   "champion": {
+    "1_calibration": {
+     "county": {
+      "coverage_80": 0.8515680145205203,
+      "coverage_50": 0.5741319619508588,
+      "rows": 29751,
+      "clusters": 46,
+      "independent_periods": 3,
+      "d211_band_80_70_90": true,
+      "d211_band_50_40_60": true,
+      "v2_75_85": "FAIL"
+     },
+     "state": {
+      "coverage_80": 0.9780876494023905,
+      "coverage_50": 0.7848605577689243,
+      "rows": 502,
+      "clusters": 46,
+      "independent_periods": 3,
+      "d211_band_80_70_90": false,
+      "d211_band_50_40_60": false,
+      "v2_75_85": "FAIL"
+     }
+    },
+    "2_sharpness": {
+     "champion": {
+      "wis": 0.37986722279391544,
+      "interval_score_80": 2.523947557159198,
+      "rows": 29751
+     },
+     "avg5": {
+      "wis": 0.40683333560808205,
+      "interval_score_80": 2.8250747683530792,
+      "rows": 29751
+     },
+     "last3": {
+      "wis": 0.3994234419789134,
+      "interval_score_80": 2.8132817906828715,
+      "rows": 29751
+     },
+     "last1": {
+      "wis": 0.4429860796830571,
+      "interval_score_80": 3.1676844253706005,
+      "rows": 29751
+     },
+     "drift": {
+      "wis": 0.71182766008034,
+      "interval_score_80": 4.83976107091422,
+      "rows": 29751
+     },
+     "trend10": {
+      "wis": 1.225707984658638,
+      "interval_score_80": 9.49260794711115,
+      "rows": 29751
+     }
+    },
+    "3_skill": {
+     "state": {
+      "benchmark": "last1",
+      "mae": 0.29602606739660564,
+      "mae_benchmark": 0.3018226276450808,
+      "benchmark_minus_model": 0.005796560248475167,
+      "se_state_cluster": 0.008291744152059622,
+      "met": false
+     },
+     "county": {
+      "benchmark": "last3",
+      "mae": 0.5580861602301516,
+      "mae_benchmark": 0.598620347189365,
+      "benchmark_minus_model": 0.04053418695921338,
+      "se_state_cluster": 0.009711482080866925,
+      "met": true
+     }
+    },
+    "4_bias": {
+     "overall": -0.10242884634577848,
+     "rural": -0.10366500383871828,
+     "suburban": -0.11167165387816909,
+     "urban": -0.03617386722553211,
+     "phase_expansion": -0.08878318355385867,
+     "phase_bust": -0.2689033344210087,
+     "phase_turn": 0.20047535087544865,
+     "within_-0.105_+0.095": false
+    }
+   }
+  },
+  "y2_6": {
+   "freeze3": {
+    "1_calibration": {
+     "county": {
+      "coverage_80": 0.7712383379228145,
+      "coverage_50": 0.5002260490731988,
+      "rows": 24331,
+      "clusters": 46,
+      "independent_periods": 2,
+      "d211_band_80_70_90": true,
+      "d211_band_50_40_60": true,
+      "v2_75_85": "INSUFFICIENT EVIDENCE"
+     },
+     "state": {
+      "coverage_80": 0.7883211678832117,
+      "coverage_50": 0.5255474452554745,
+      "rows": 411,
+      "clusters": 46,
+      "independent_periods": 2,
+      "d211_band_80_70_90": true,
+      "d211_band_50_40_60": true,
+      "v2_75_85": "INSUFFICIENT EVIDENCE"
+     }
+    },
+    "2_sharpness": {
+     "freeze3": {
+      "wis": 0.44972795589934245,
+      "interval_score_80": 3.211984067051117,
+      "rows": 24331
+     },
+     "avg5": {
+      "wis": 0.43563250879094234,
+      "interval_score_80": 2.9860518915095473,
+      "rows": 24331
+     },
+     "last3": {
+      "wis": 0.4429208547236951,
+      "interval_score_80": 3.077721590006997,
+      "rows": 24331
+     },
+     "last1": {
+      "wis": 0.4896302661603292,
+      "interval_score_80": 3.4595527597630076,
+      "rows": 24331
+     },
+     "drift": {
+      "wis": 0.9309480029982707,
+      "interval_score_80": 6.377740946978147,
+      "rows": 24331
+     },
+     "trend10": {
+      "wis": 1.609579240385587,
+      "interval_score_80": 12.394717354791803,
+      "rows": 24331
+     }
+    },
+    "3_skill": {
+     "state": {
+      "benchmark": "last1",
+      "mae": 0.4310300233739721,
+      "mae_benchmark": 0.37527282310869814,
+      "benchmark_minus_model": -0.05575720026527396,
+      "se_state_cluster": 0.005139626680040586,
+      "met": false
+     },
+     "county": {
+      "benchmark": "last3",
+      "mae": 0.6718046232114864,
+      "mae_benchmark": 0.673547988229648,
+      "benchmark_minus_model": 0.0017433650181616482,
+      "se_state_cluster": 0.0007631705748000223,
+      "met": true
+     }
+    },
+    "4_bias": {
+     "overall": -0.005717449217459517,
+     "rural": -0.03127761262424289,
+     "suburban": 0.06769465367362662,
+     "urban": 0.08814038080395496,
+     "phase_expansion": 0.2229068031944653,
+     "phase_bust": -0.7684854297204942,
+     "phase_turn": -0.4431320212798628,
+     "within_-0.105_+0.095": true
+    }
+   },
+   "champion": {
+    "1_calibration": {
+     "county": {
+      "coverage_80": 0.8482183223048786,
+      "coverage_50": 0.5648349841765649,
+      "rows": 24331,
+      "clusters": 46,
+      "independent_periods": 2,
+      "d211_band_80_70_90": true,
+      "d211_band_50_40_60": true,
+      "v2_75_85": "INSUFFICIENT EVIDENCE"
+     },
+     "state": {
+      "coverage_80": 0.9537712895377128,
+      "coverage_50": 0.6982968369829684,
+      "rows": 411,
+      "clusters": 46,
+      "independent_periods": 2,
+      "d211_band_80_70_90": false,
+      "d211_band_50_40_60": false,
+      "v2_75_85": "INSUFFICIENT EVIDENCE"
+     }
+    },
+    "2_sharpness": {
+     "champion": {
+      "wis": 0.4573749249999665,
+      "interval_score_80": 3.0170136535412166,
+      "rows": 24331
+     },
+     "avg5": {
+      "wis": 0.43563250879094234,
+      "interval_score_80": 2.9860518915095473,
+      "rows": 24331
+     },
+     "last3": {
+      "wis": 0.4429208547236951,
+      "interval_score_80": 3.077721590006997,
+      "rows": 24331
+     },
+     "last1": {
+      "wis": 0.4896302661603292,
+      "interval_score_80": 3.4595527597630076,
+      "rows": 24331
+     },
+     "drift": {
+      "wis": 0.9309480029982707,
+      "interval_score_80": 6.377740946978147,
+      "rows": 24331
+     },
+     "trend10": {
+      "wis": 1.609579240385587,
+      "interval_score_80": 12.394717354791803,
+      "rows": 24331
+     }
+    },
+    "3_skill": {
+     "state": {
+      "benchmark": "last1",
+      "mae": 0.4433467783918584,
+      "mae_benchmark": 0.37527282310869814,
+      "benchmark_minus_model": -0.06807395528316026,
+      "se_state_cluster": 0.0110008087199447,
+      "met": false
+     },
+     "county": {
+      "benchmark": "last3",
+      "mae": 0.6820302259073634,
+      "mae_benchmark": 0.673547988229648,
+      "benchmark_minus_model": -0.00848223767771549,
+      "se_state_cluster": 0.013185272145180657,
+      "met": true
+     }
+    },
+    "4_bias": {
+     "overall": -0.13602229723299486,
+     "rural": -0.13502872633822266,
+     "suburban": -0.1464898667254933,
+     "urban": -0.0687134706617425,
+     "phase_expansion": -0.15724241475307935,
+     "phase_bust": -0.4977314889019859,
+     "phase_turn": 0.6060560694619926,
+     "within_-0.105_+0.095": false
+    }
+   }
+  },
+  "5_to_8": "5 reform effects: unchanged by E-188 (not measurable), carried; 6 blind tests: unchanged, not re-scored, carried; 7 robustness: seed panels on the champion are a separate run, placebo rows carried; 8 levers: carried"
+ },
+ "by_size_band": {
+  "y1_5": {
+   "1": {
+    "freeze3": {
+     "rows": 6268,
+     "bias": 0.1606466601037429,
+     "mae": 0.8885951277073065,
+     "interval_rows": 4693,
+     "wis": 0.7180365572323485,
+     "coverage_80": 0.4353292137225655
+    },
+    "champion": {
+     "rows": 6268,
+     "bias": 0.0409021295310702,
+     "mae": 0.8799769182496721,
+     "interval_rows": 4693,
+     "wis": 0.6066047428926971,
+     "coverage_80": 0.8163221819731515
+    },
+    "no_C1": {
+     "rows": 6268,
+     "bias": 0.0409021295310702,
+     "mae": 0.8799769182496721,
+     "interval_rows": 4693,
+     "wis": 0.6426267281501249,
+     "coverage_80": 0.6085659492861709
+    },
+    "no_C2": {
+     "rows": 6268,
+     "bias": 0.0409021295310702,
+     "mae": 0.8799769182496721,
+     "interval_rows": 4693,
+     "wis": 0.6433999717904527,
+     "coverage_80": 0.5996164500319625
+    },
+    "no_C3": {
+     "rows": 6268,
+     "bias": 0.0,
+     "mae": 0.8904035317165219,
+     "interval_rows": 4693,
+     "wis": 0.6182749295367962,
+     "coverage_80": 0.8188791817600682
+    },
+    "no_C4": {
+     "rows": 6268,
+     "bias": 0.09474408713972966,
+     "mae": 0.868627127465629,
+     "interval_rows": 4693,
+     "wis": 0.6070006938405749,
+     "coverage_80": 0.824206264649478
+    },
+    "no_C5": {
+     "rows": 6268,
+     "bias": 0.2159101558533798,
+     "mae": 0.8884650119677268,
+     "interval_rows": 4693,
+     "wis": 0.6093985674615987,
+     "coverage_80": 0.8210100149158321
+    }
+   },
+   "2": {
+    "freeze3": {
+     "rows": 8660,
+     "bias": 0.013823604592022556,
+     "mae": 0.6539364863546082,
+     "interval_rows": 6385,
+     "wis": 0.4680973017430252,
+     "coverage_80": 0.7553641346906813
+    },
+    "champion": {
+     "rows": 8660,
+     "bias": -0.08331706964912047,
+     "mae": 0.6285142928100028,
+     "interval_rows": 6385,
+     "wis": 0.44643977202707813,
+     "coverage_80": 0.8379013312451057
+    },
+    "no_C1": {
+     "rows": 8660,
+     "bias": -0.08331706964912047,
+     "mae": 0.6285142928100028,
+     "interval_rows": 6385,
+     "wis": 0.44663871410127537,
+     "coverage_80": 0.8277212216131559
+    },
+    "no_C2": {
+     "rows": 8660,
+     "bias": -0.08331706964912047,
+     "mae": 0.6285142928100028,
+     "interval_rows": 6385,
+     "wis": 0.45610449186135477,
+     "coverage_80": 0.742051683633516
+    },
+    "no_C3": {
+     "rows": 8660,
+     "bias": -0.13959014862027946,
+     "mae": 0.6549510751051394,
+     "interval_rows": 6385,
+     "wis": 0.465304489240471,
+     "coverage_80": 0.8422866092404072
+    },
+    "no_C4": {
+     "rows": 8660,
+     "bias": -0.07688540592387377,
+     "mae": 0.6133782319443093,
+     "interval_rows": 6385,
+     "wis": 0.4418518468599699,
+     "coverage_80": 0.844479248238058
+    },
+    "no_C5": {
+     "rows": 8660,
+     "bias": 0.0666176988821438,
+     "mae": 0.6172294421189377,
+     "interval_rows": 6385,
+     "wis": 0.4439516612307707,
+     "coverage_80": 0.8388410336726703
+    }
+   },
+   "3": {
+    "freeze3": {
+     "rows": 16943,
+     "bias": -0.016478333237927436,
+     "mae": 0.5093684069165264,
+     "interval_rows": 11852,
+     "wis": 0.32231422208234867,
+     "coverage_80": 0.8761390482618967
+    },
+    "champion": {
+     "rows": 16943,
+     "bias": -0.13572710623588932,
+     "mae": 0.48190631743882284,
+     "interval_rows": 11852,
+     "wis": 0.3308227675637593,
+     "coverage_80": 0.8389301383732704
+    },
+    "no_C1": {
+     "rows": 16943,
+     "bias": -0.13572710623588932,
+     "mae": 0.48190631743882284,
+     "interval_rows": 11852,
+     "wis": 0.33084777649407054,
+     "coverage_80": 0.8374957813027337
+    },
+    "no_C2": {
+     "rows": 16943,
+     "bias": -0.13572710623588932,
+     "mae": 0.48190631743882284,
+     "interval_rows": 11852,
+     "wis": 0.34701728848357033,
+     "coverage_80": 0.8145460681741479
+    },
+    "no_C3": {
+     "rows": 16943,
+     "bias": -0.19153930181491227,
+     "mae": 0.49897191728251244,
+     "interval_rows": 11852,
+     "wis": 0.3418209898081124,
+     "coverage_80": 0.8437394532568343
+    },
+    "no_C4": {
+     "rows": 16943,
+     "bias": -0.16487907456025871,
+     "mae": 0.49930743770654573,
+     "interval_rows": 11852,
+     "wis": 0.32585990621436856,
+     "coverage_80": 0.8571549105636179
+    },
+    "no_C5": {
+     "rows": 16943,
+     "bias": 0.04285925269589929,
+     "mae": 0.4368529402970326,
+     "interval_rows": 11852,
+     "wis": 0.29820656507015286,
+     "coverage_80": 0.8820452244346946
+    }
+   },
+   "4": {
+    "freeze3": {
+     "rows": 11354,
+     "bias": -0.05834312188136538,
+     "mae": 0.5228233084517341,
+     "interval_rows": 6821,
+     "wis": 0.2750240686313967,
+     "coverage_80": 0.852807506230758
+    },
+    "champion": {
+     "rows": 11354,
+     "bias": -0.11651796271173818,
+     "mae": 0.44034758149187575,
+     "interval_rows": 6821,
+     "wis": 0.24676796677727333,
+     "coverage_80": 0.910570297610321
+    },
+    "no_C1": {
+     "rows": 11354,
+     "bias": -0.11651796271173818,
+     "mae": 0.44034758149187575,
+     "interval_rows": 6821,
+     "wis": 0.24675503992316755,
+     "coverage_80": 0.910570297610321
+    },
+    "no_C2": {
+     "rows": 11354,
+     "bias": -0.11651796271173818,
+     "mae": 0.44034758149187575,
+     "interval_rows": 6821,
+     "wis": 0.25947324034192604,
+     "coverage_80": 0.8838879929629087
+    },
+    "no_C3": {
+     "rows": 11354,
+     "bias": -0.1534825743413799,
+     "mae": 0.448943753201904,
+     "interval_rows": 6821,
+     "wis": 0.24956991312681584,
+     "coverage_80": 0.916874358598446
+    },
+    "no_C4": {
+     "rows": 11354,
+     "bias": -0.17885273987343753,
+     "mae": 0.4835420294356376,
+     "interval_rows": 6821,
+     "wis": 0.2563294406574528,
+     "coverage_80": 0.9080779944289693
+    },
+    "no_C5": {
+     "rows": 11354,
+     "bias": 0.02698384300855451,
+     "mae": 0.43267953150024296,
+     "interval_rows": 6821,
+     "wis": 0.24479320454336959,
+     "coverage_80": 0.906318721595074
+    }
+   }
+  },
+  "y2_6": {
+   "1": {
+    "freeze3": {
+     "rows": 5829,
+     "bias": 0.1741330463404475,
+     "mae": 0.9613903337867141,
+     "interval_rows": 3896,
+     "wis": 0.7640300341348959,
+     "coverage_80": 0.4381416837782341
+    },
+    "champion": {
+     "rows": 5829,
+     "bias": 0.0,
+     "mae": 0.9772337256979059,
+     "interval_rows": 3896,
+     "wis": 0.6720213156963929,
+     "coverage_80": 0.8228952772073922
+    },
+    "no_C1": {
+     "rows": 5829,
+     "bias": 0.0,
+     "mae": 0.9772337256979059,
+     "interval_rows": 3896,
+     "wis": 0.702479839064764,
+     "coverage_80": 0.6375770020533881
+    },
+    "no_C2": {
+     "rows": 5829,
+     "bias": 0.0,
+     "mae": 0.9772337256979059,
+     "interval_rows": 3896,
+     "wis": 0.6984624292012588,
+     "coverage_80": 0.6262833675564682
+    },
+    "no_C3": {
+     "rows": 5829,
+     "bias": -0.016566331250271394,
+     "mae": 0.9853214354184114,
+     "interval_rows": 3896,
+     "wis": 0.6847270599902576,
+     "coverage_80": 0.8254620123203286
+    },
+    "no_C4": {
+     "rows": 5829,
+     "bias": 0.06238038432262048,
+     "mae": 0.9352850498702755,
+     "interval_rows": 3896,
+     "wis": 0.6445483334377996,
+     "coverage_80": 0.8341889117043121
+    },
+    "no_C5": {
+     "rows": 5829,
+     "bias": 0.27294194253572884,
+     "mae": 0.9721749135475797,
+     "interval_rows": 3896,
+     "wis": 0.6490318004523042,
+     "coverage_80": 0.8382956878850103
+    }
+   },
+   "2": {
+    "freeze3": {
+     "rows": 8083,
+     "bias": 0.000924300795906146,
+     "mae": 0.7235208038756007,
+     "interval_rows": 5301,
+     "wis": 0.5118246747744908,
+     "coverage_80": 0.7636295038671949
+    },
+    "champion": {
+     "rows": 8083,
+     "bias": -0.13994678786847325,
+     "mae": 0.7474554337957416,
+     "interval_rows": 5301,
+     "wis": 0.5212318179242614,
+     "coverage_80": 0.8434257687228824
+    },
+    "no_C1": {
+     "rows": 8083,
+     "bias": -0.13994678786847325,
+     "mae": 0.7474554337957416,
+     "interval_rows": 5301,
+     "wis": 0.521232471733578,
+     "coverage_80": 0.835502735332956
+    },
+    "no_C2": {
+     "rows": 8083,
+     "bias": -0.13994678786847325,
+     "mae": 0.7474554337957416,
+     "interval_rows": 5301,
+     "wis": 0.5396704238280086,
+     "coverage_80": 0.7411809092624033
+    },
+    "no_C3": {
+     "rows": 8083,
+     "bias": -0.19611914645548914,
+     "mae": 0.766571176826997,
+     "interval_rows": 5301,
+     "wis": 0.5361039924011934,
+     "coverage_80": 0.8517260894170912
+    },
+    "no_C4": {
+     "rows": 8083,
+     "bias": -0.1290542440940746,
+     "mae": 0.6868000903984106,
+     "interval_rows": 5301,
+     "wis": 0.4856594120190214,
+     "coverage_80": 0.853423882286361
+    },
+    "no_C5": {
+     "rows": 8083,
+     "bias": 0.07503104606869224,
+     "mae": 0.7070405566036853,
+     "interval_rows": 5301,
+     "wis": 0.49531984034737114,
+     "coverage_80": 0.8653084323712507
+    }
+   },
+   "3": {
+    "freeze3": {
+     "rows": 15907,
+     "bias": -0.024972827817846235,
+     "mae": 0.5818494615593627,
+     "interval_rows": 9729,
+     "wis": 0.3632326093954664,
+     "coverage_80": 0.872751567478672
+    },
+    "champion": {
+     "rows": 15907,
+     "bias": -0.18282184014133687,
+     "mae": 0.6025789444108318,
+     "interval_rows": 9729,
+     "wis": 0.4170539499495084,
+     "coverage_80": 0.8239284613012643
+    },
+    "no_C1": {
+     "rows": 15907,
+     "bias": -0.18282184014133687,
+     "mae": 0.6025789444108318,
+     "interval_rows": 9729,
+     "wis": 0.4170493162278145,
+     "coverage_80": 0.8224894644876144
+    },
+    "no_C2": {
+     "rows": 15907,
+     "bias": -0.18282184014133687,
+     "mae": 0.6025789444108318,
+     "interval_rows": 9729,
+     "wis": 0.44034315690646103,
+     "coverage_80": 0.7916538184808305
+    },
+    "no_C3": {
+     "rows": 15907,
+     "bias": -0.23364886790380532,
+     "mae": 0.6163170823723988,
+     "interval_rows": 9729,
+     "wis": 0.42533618564583103,
+     "coverage_80": 0.8270120259019427
+    },
+    "no_C4": {
+     "rows": 15907,
+     "bias": -0.23465544687017453,
+     "mae": 0.5638598349921119,
+     "interval_rows": 9729,
+     "wis": 0.36154703108047537,
+     "coverage_80": 0.8667900092506938
+    },
+    "no_C5": {
+     "rows": 15907,
+     "bias": 0.06784534204056573,
+     "mae": 0.5246357397620596,
+     "interval_rows": 9729,
+     "wis": 0.3438486288208159,
+     "coverage_80": 0.9099599136601911
+    }
+   },
+   "4": {
+    "freeze3": {
+     "rows": 10672,
+     "bias": -0.07208305887802274,
+     "mae": 0.6085456053281739,
+     "interval_rows": 5405,
+     "wis": 0.3179643338037517,
+     "coverage_80": 0.8360777058279371
+    },
+    "champion": {
+     "rows": 10672,
+     "bias": -0.12967775262570863,
+     "mae": 0.5896631324969901,
+     "interval_rows": 5405,
+     "wis": 0.31260434937016857,
+     "coverage_80": 0.9148936170212766
+    },
+    "no_C1": {
+     "rows": 10672,
+     "bias": -0.12967775262570863,
+     "mae": 0.5896631324969901,
+     "interval_rows": 5405,
+     "wis": 0.31258433373468403,
+     "coverage_80": 0.9148936170212766
+    },
+    "no_C2": {
+     "rows": 10672,
+     "bias": -0.12967775262570863,
+     "mae": 0.5896631324969901,
+     "interval_rows": 5405,
+     "wis": 0.3408793289651465,
+     "coverage_80": 0.8823311748381129
+    },
+    "no_C3": {
+     "rows": 10672,
+     "bias": -0.1718082581526827,
+     "mae": 0.5959788451911454,
+     "interval_rows": 5405,
+     "wis": 0.31360702216476466,
+     "coverage_80": 0.9176688251618872
+    },
+    "no_C4": {
+     "rows": 10672,
+     "bias": -0.20467288146949847,
+     "mae": 0.5532206325225228,
+     "interval_rows": 5405,
+     "wis": 0.2829560020076657,
+     "coverage_80": 0.9276595744680851
+    },
+    "no_C5": {
+     "rows": 10672,
+     "bias": 0.05712706305371261,
+     "mae": 0.5563551984380427,
+     "interval_rows": 5405,
+     "wis": 0.2822390742207446,
+     "coverage_80": 0.9426456984273821
+    }
+   }
+  },
+  "bands": "1: T5 < 20; 2: 20 to 100; 3: over 100 to 1,000; 4: over 1,000 (T5 = units_total over o-4..o)"
+ },
+ "disclosures": [
+  "the gate amendments of D-323 were made after results were seen",
+  "the adoption basis rests on 2 independent periods (1 for the years 2 to 6 ranges), below protocol v2's minimum of 4 (amendment 1)",
+  "C5 is inactive by rule at origins before 2000 (years 1 to 5) and 2001 (years 2 to 6)"
+ ],
+ "pools": {
+  "h1_5": {
+   "k": 2.0,
+   "pool_first_origin": 2005,
+   "fit_first_origin": 2005,
+   "excluded_origins": [
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+   ],
+   "by_origin": {
+    "2005": {
+     "rows": 2716,
+     "beta": {
+      "champion": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C3": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C4": {
+       "value": 0.0,
+       "fit_rows": 0
+      }
+     },
+     "kg_over_log2_share": 0.0,
+     "pools": "none (no origin-safe pool yet): point forecasts only"
+    },
+    "2006": {
+     "rows": 2715,
+     "beta": {
+      "champion": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C3": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C4": {
+       "value": 0.0,
+       "fit_rows": 0
+      }
+     },
+     "kg_over_log2_share": 0.0,
+     "pools": "none (no origin-safe pool yet): point forecasts only"
+    },
+    "2007": {
+     "rows": 2721,
+     "beta": {
+      "champion": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C3": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C4": {
+       "value": 0.0,
+       "fit_rows": 0
+      }
+     },
+     "kg_over_log2_share": 0.08710033076074973,
+     "pools": "none (no origin-safe pool yet): point forecasts only"
+    },
+    "2008": {
+     "rows": 2746,
+     "beta": {
+      "champion": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C3": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C4": {
+       "value": 0.0,
+       "fit_rows": 0
+      }
+     },
+     "kg_over_log2_share": 0.43117261471230883,
+     "pools": "none (no origin-safe pool yet): point forecasts only"
+    },
+    "2009": {
+     "rows": 2746,
+     "beta": {
+      "champion": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C3": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C4": {
+       "value": 0.0,
+       "fit_rows": 0
+      }
+     },
+     "kg_over_log2_share": 0.5819373634377276,
+     "pools": "none (no origin-safe pool yet): point forecasts only"
+    },
+    "2010": {
+     "rows": 2746,
+     "beta": {
+      "champion": {
+       "value": -0.74,
+       "fit_rows": 2715
+      },
+      "no_C3": {
+       "value": -0.76,
+       "fit_rows": 2715
+      },
+      "no_C4": {
+       "value": -0.655,
+       "fit_rows": 2715
+      }
+     },
+     "kg_over_log2_share": 0.06227239621267298,
+     "pool_origins": [
+      2005,
+      2005
+     ],
+     "county_pool_rows": {
+      "rural|1": 328,
+      "rural|2": 438,
+      "rural|3": 975,
+      "rural|4": 415,
+      "suburban|all": 482,
+      "suburban|4": 450,
+      "all": 2715
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "suburban|3": "suburban|all",
+      "urban|1": "all",
+      "urban|2": "all",
+      "urban|3": "all",
+      "urban|4": "all"
+     },
+     "state_pool_rows": 564,
+     "state_pool_origins": [
+      1984,
+      2005
+     ]
+    },
+    "2011": {
+     "rows": 2746,
+     "beta": {
+      "champion": {
+       "value": -0.67,
+       "fit_rows": 5430
+      },
+      "no_C3": {
+       "value": -0.72,
+       "fit_rows": 5430
+      },
+      "no_C4": {
+       "value": -0.69,
+       "fit_rows": 5430
+      }
+     },
+     "kg_over_log2_share": 0.0003641660597232338,
+     "pool_origins": [
+      2005,
+      2006
+     ],
+     "county_pool_rows": {
+      "rural|1": 642,
+      "rural|2": 880,
+      "rural|3": 1936,
+      "rural|4": 854,
+      "suburban|all": 964,
+      "suburban|4": 900,
+      "all": 5430
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "suburban|3": "suburban|all",
+      "urban|1": "all",
+      "urban|2": "all",
+      "urban|3": "all",
+      "urban|4": "all"
+     },
+     "state_pool_rows": 611,
+     "state_pool_origins": [
+      1984,
+      2006
+     ]
+    },
+    "2012": {
+     "rows": 2746,
+     "beta": {
+      "champion": {
+       "value": -0.555,
+       "fit_rows": 8149
+      },
+      "no_C3": {
+       "value": -0.62,
+       "fit_rows": 8149
+      },
+      "no_C4": {
+       "value": -0.65,
+       "fit_rows": 8149
+      }
+     },
+     "kg_over_log2_share": 0.04260742898761835,
+     "pool_origins": [
+      2005,
+      2007
+     ],
+     "county_pool_rows": {
+      "rural|1": 948,
+      "rural|2": 1329,
+      "rural|3": 2899,
+      "rural|4": 1297,
+      "suburban|all": 1446,
+      "suburban|4": 1347,
+      "urban|all": 232
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "suburban|3": "suburban|all",
+      "urban|1": "urban|all",
+      "urban|2": "urban|all",
+      "urban|3": "urban|all",
+      "urban|4": "urban|all"
+     },
+     "state_pool_rows": 658,
+     "state_pool_origins": [
+      1984,
+      2007
+     ]
+    },
+    "2013": {
+     "rows": 2741,
+     "beta": {
+      "champion": {
+       "value": -0.455,
+       "fit_rows": 10872
+      },
+      "no_C3": {
+       "value": -0.505,
+       "fit_rows": 10872
+      },
+      "no_C4": {
+       "value": -0.465,
+       "fit_rows": 10872
+      }
+     },
+     "kg_over_log2_share": 0.0,
+     "pool_origins": [
+      2005,
+      2008
+     ],
+     "county_pool_rows": {
+      "rural|1": 1278,
+      "rural|2": 1785,
+      "rural|3": 3890,
+      "rural|4": 1701,
+      "suburban|all": 1928,
+      "suburban|4": 1791,
+      "urban|all": 310,
+      "urban|4": 263
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "suburban|3": "suburban|all",
+      "urban|1": "urban|all",
+      "urban|2": "urban|all",
+      "urban|3": "urban|all"
+     },
+     "state_pool_rows": 705,
+     "state_pool_origins": [
+      1984,
+      2008
+     ]
+    },
+    "2014": {
+     "rows": 2741,
+     "beta": {
+      "champion": {
+       "value": -0.495,
+       "fit_rows": 13613
+      },
+      "no_C3": {
+       "value": -0.53,
+       "fit_rows": 13613
+      },
+      "no_C4": {
+       "value": -0.215,
+       "fit_rows": 13613
+      }
+     },
+     "kg_over_log2_share": 0.0,
+     "pool_origins": [
+      2005,
+      2009
+     ],
+     "county_pool_rows": {
+      "rural|1": 1634,
+      "rural|2": 2268,
+      "rural|3": 4897,
+      "rural|4": 2036,
+      "suburban|all": 2410,
+      "suburban|4": 2226,
+      "urban|all": 388,
+      "urban|4": 329
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "suburban|3": "suburban|all",
+      "urban|1": "urban|all",
+      "urban|2": "urban|all",
+      "urban|3": "urban|all"
+     },
+     "state_pool_rows": 752,
+     "state_pool_origins": [
+      1984,
+      2009
+     ]
+    },
+    "2015": {
+     "rows": 2734,
+     "beta": {
+      "champion": {
+       "value": -0.365,
+       "fit_rows": 16347
+      },
+      "no_C3": {
+       "value": -0.425,
+       "fit_rows": 16347
+      },
+      "no_C4": {
+       "value": -0.08,
+       "fit_rows": 16347
+      }
+     },
+     "kg_over_log2_share": 0.04206291148500366,
+     "pool_origins": [
+      2005,
+      2010
+     ],
+     "county_pool_rows": {
+      "rural|1": 2013,
+      "rural|2": 2775,
+      "rural|3": 5921,
+      "rural|4": 2300,
+      "suburban|all": 2892,
+      "suburban|3": 217,
+      "suburban|4": 2642,
+      "urban|all": 466,
+      "urban|4": 395
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "urban|1": "urban|all",
+      "urban|2": "urban|all",
+      "urban|3": "urban|all"
+     },
+     "state_pool_rows": 799,
+     "state_pool_origins": [
+      1984,
+      2010
+     ]
+    },
+    "2016": {
+     "rows": 2734,
+     "beta": {
+      "champion": {
+       "value": -0.285,
+       "fit_rows": 19081
+      },
+      "no_C3": {
+       "value": -0.345,
+       "fit_rows": 19081
+      },
+      "no_C4": {
+       "value": -0.1,
+       "fit_rows": 19081
+      }
+     },
+     "kg_over_log2_share": 0.04206291148500366,
+     "pool_origins": [
+      2005,
+      2011
+     ],
+     "county_pool_rows": {
+      "rural|1": 2432,
+      "rural|2": 3303,
+      "rural|3": 6966,
+      "rural|4": 2482,
+      "suburban|all": 3374,
+      "suburban|3": 302,
+      "suburban|4": 3028,
+      "urban|all": 544,
+      "urban|4": 460
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "urban|1": "urban|all",
+      "urban|2": "urban|all",
+      "urban|3": "urban|all"
+     },
+     "state_pool_rows": 846,
+     "state_pool_origins": [
+      1984,
+      2011
+     ]
+    },
+    "2017": {
+     "rows": 2739,
+     "beta": {
+      "champion": {
+       "value": -0.21,
+       "fit_rows": 21815
+      },
+      "no_C3": {
+       "value": -0.265,
+       "fit_rows": 21815
+      },
+      "no_C4": {
+       "value": -0.145,
+       "fit_rows": 21815
+      }
+     },
+     "kg_over_log2_share": 0.0,
+     "pool_origins": [
+      2005,
+      2012
+     ],
+     "county_pool_rows": {
+      "rural|1": 2886,
+      "rural|2": 3861,
+      "rural|3": 7989,
+      "rural|4": 2621,
+      "suburban|all": 3856,
+      "suburban|3": 411,
+      "suburban|4": 3385,
+      "urban|all": 622,
+      "urban|4": 524
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "urban|1": "urban|all",
+      "urban|2": "urban|all",
+      "urban|3": "urban|all"
+     },
+     "state_pool_rows": 893,
+     "state_pool_origins": [
+      1984,
+      2012
+     ]
+    },
+    "2018": {
+     "rows": 2743,
+     "beta": {
+      "champion": {
+       "value": -0.17,
+       "fit_rows": 24548
+      },
+      "no_C3": {
+       "value": -0.22,
+       "fit_rows": 24548
+      },
+      "no_C4": {
+       "value": -0.17,
+       "fit_rows": 24548
+      }
+     },
+     "kg_over_log2_share": 0.0,
+     "pool_origins": [
+      2005,
+      2013
+     ],
+     "county_pool_rows": {
+      "rural|1": 3350,
+      "rural|2": 4448,
+      "rural|3": 8979,
+      "rural|4": 2753,
+      "suburban|all": 4338,
+      "suburban|3": 517,
+      "suburban|4": 3746,
+      "urban|all": 700,
+      "urban|4": 587
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "urban|1": "urban|all",
+      "urban|2": "urban|all",
+      "urban|3": "urban|all"
+     },
+     "state_pool_rows": 940,
+     "state_pool_origins": [
+      1984,
+      2013
+     ]
+    },
+    "2019": {
+     "rows": 2765,
+     "beta": {
+      "champion": {
+       "value": -0.17,
+       "fit_rows": 27280
+      },
+      "no_C3": {
+       "value": -0.215,
+       "fit_rows": 27280
+      },
+      "no_C4": {
+       "value": -0.195,
+       "fit_rows": 27280
+      }
+     },
+     "kg_over_log2_share": 0.0,
+     "pool_origins": [
+      2005,
+      2014
+     ],
+     "county_pool_rows": {
+      "rural|1": 3807,
+      "rural|2": 5056,
+      "rural|3": 9945,
+      "rural|4": 2894,
+      "suburban|all": 4820,
+      "suburban|3": 617,
+      "suburban|4": 4112,
+      "urban|all": 778,
+      "urban|4": 650
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "urban|1": "urban|all",
+      "urban|2": "urban|all",
+      "urban|3": "urban|all"
+     },
+     "state_pool_rows": 987,
+     "state_pool_origins": [
+      1984,
+      2014
+     ]
+    },
+    "2020": {
+     "rows": 2762,
+     "beta": {
+      "champion": {
+       "value": -0.17,
+       "fit_rows": 30009
+      },
+      "no_C3": {
+       "value": -0.215,
+       "fit_rows": 30009
+      },
+      "no_C4": {
+       "value": -0.205,
+       "fit_rows": 30009
+      }
+     },
+     "kg_over_log2_share": 0.0,
+     "pool_origins": [
+      2005,
+      2015
+     ],
+     "county_pool_rows": {
+      "rural|1": 4262,
+      "rural|2": 5655,
+      "rural|3": 10911,
+      "rural|4": 3044,
+      "suburban|all": 5301,
+      "suburban|3": 712,
+      "suburban|4": 4483,
+      "urban|all": 856,
+      "urban|4": 713
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "urban|1": "urban|all",
+      "urban|2": "urban|all",
+      "urban|3": "urban|all"
+     },
+     "state_pool_rows": 1034,
+     "state_pool_origins": [
+      1984,
+      2015
+     ]
+    }
+   }
+  },
+  "h2_6": {
+   "k": 2.5,
+   "pool_first_origin": 2005,
+   "fit_first_origin": 2005,
+   "excluded_origins": [
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+   ],
+   "by_origin": {
+    "2005": {
+     "rows": 2716,
+     "beta": {
+      "champion": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C3": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C4": {
+       "value": 0.0,
+       "fit_rows": 0
+      }
+     },
+     "kg_over_log2_share": 0.0003681885125184094,
+     "pools": "none (no origin-safe pool yet): point forecasts only"
+    },
+    "2006": {
+     "rows": 2715,
+     "beta": {
+      "champion": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C3": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C4": {
+       "value": 0.0,
+       "fit_rows": 0
+      }
+     },
+     "kg_over_log2_share": 0.032044198895027624,
+     "pools": "none (no origin-safe pool yet): point forecasts only"
+    },
+    "2007": {
+     "rows": 2721,
+     "beta": {
+      "champion": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C3": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C4": {
+       "value": 0.0,
+       "fit_rows": 0
+      }
+     },
+     "kg_over_log2_share": 0.1539875045938993,
+     "pools": "none (no origin-safe pool yet): point forecasts only"
+    },
+    "2008": {
+     "rows": 2746,
+     "beta": {
+      "champion": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C3": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C4": {
+       "value": 0.0,
+       "fit_rows": 0
+      }
+     },
+     "kg_over_log2_share": 0.7844136926438456,
+     "pools": "none (no origin-safe pool yet): point forecasts only"
+    },
+    "2009": {
+     "rows": 2746,
+     "beta": {
+      "champion": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C3": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C4": {
+       "value": 0.0,
+       "fit_rows": 0
+      }
+     },
+     "kg_over_log2_share": 0.7745812090313183,
+     "pools": "none (no origin-safe pool yet): point forecasts only"
+    },
+    "2010": {
+     "rows": 2746,
+     "beta": {
+      "champion": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C3": {
+       "value": 0.0,
+       "fit_rows": 0
+      },
+      "no_C4": {
+       "value": 0.0,
+       "fit_rows": 0
+      }
+     },
+     "kg_over_log2_share": 0.11871813546977422,
+     "pools": "none (no origin-safe pool yet): point forecasts only"
+    },
+    "2011": {
+     "rows": 2746,
+     "beta": {
+      "champion": {
+       "value": -1.0,
+       "fit_rows": 2715
+      },
+      "no_C3": {
+       "value": -1.0,
+       "fit_rows": 2715
+      },
+      "no_C4": {
+       "value": -0.915,
+       "fit_rows": 2715
+      }
+     },
+     "kg_over_log2_share": 0.019664967225054626,
+     "pool_origins": [
+      2005,
+      2005
+     ],
+     "county_pool_rows": {
+      "rural|1": 328,
+      "rural|2": 438,
+      "rural|3": 975,
+      "rural|4": 415,
+      "suburban|all": 482,
+      "suburban|4": 450,
+      "all": 2715
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "suburban|3": "suburban|all",
+      "urban|1": "all",
+      "urban|2": "all",
+      "urban|3": "all",
+      "urban|4": "all"
+     },
+     "state_pool_rows": 564,
+     "state_pool_origins": [
+      1984,
+      2005
+     ]
+    },
+    "2012": {
+     "rows": 2746,
+     "beta": {
+      "champion": {
+       "value": -0.885,
+       "fit_rows": 5430
+      },
+      "no_C3": {
+       "value": -0.94,
+       "fit_rows": 5430
+      },
+      "no_C4": {
+       "value": -0.905,
+       "fit_rows": 5430
+      }
+     },
+     "kg_over_log2_share": 0.12017479970866715,
+     "pool_origins": [
+      2005,
+      2006
+     ],
+     "county_pool_rows": {
+      "rural|1": 642,
+      "rural|2": 880,
+      "rural|3": 1936,
+      "rural|4": 854,
+      "suburban|all": 964,
+      "suburban|4": 900,
+      "all": 5430
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "suburban|3": "suburban|all",
+      "urban|1": "all",
+      "urban|2": "all",
+      "urban|3": "all",
+      "urban|4": "all"
+     },
+     "state_pool_rows": 611,
+     "state_pool_origins": [
+      1984,
+      2006
+     ]
+    },
+    "2013": {
+     "rows": 2741,
+     "beta": {
+      "champion": {
+       "value": -0.685,
+       "fit_rows": 8144
+      },
+      "no_C3": {
+       "value": -0.74,
+       "fit_rows": 8144
+      },
+      "no_C4": {
+       "value": -0.8,
+       "fit_rows": 8144
+      }
+     },
+     "kg_over_log2_share": 0.1079897847500912,
+     "pool_origins": [
+      2005,
+      2007
+     ],
+     "county_pool_rows": {
+      "rural|1": 947,
+      "rural|2": 1325,
+      "rural|3": 2899,
+      "rural|4": 1297,
+      "suburban|all": 1446,
+      "suburban|4": 1347,
+      "urban|all": 232
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "suburban|3": "suburban|all",
+      "urban|1": "urban|all",
+      "urban|2": "urban|all",
+      "urban|3": "urban|all",
+      "urban|4": "urban|all"
+     },
+     "state_pool_rows": 658,
+     "state_pool_origins": [
+      1984,
+      2007
+     ]
+    },
+    "2014": {
+     "rows": 2741,
+     "beta": {
+      "champion": {
+       "value": -0.585,
+       "fit_rows": 10867
+      },
+      "no_C3": {
+       "value": -0.635,
+       "fit_rows": 10867
+      },
+      "no_C4": {
+       "value": -0.56,
+       "fit_rows": 10867
+      }
+     },
+     "kg_over_log2_share": 0.0,
+     "pool_origins": [
+      2005,
+      2008
+     ],
+     "county_pool_rows": {
+      "rural|1": 1277,
+      "rural|2": 1781,
+      "rural|3": 3890,
+      "rural|4": 1701,
+      "suburban|all": 1928,
+      "suburban|4": 1791,
+      "urban|all": 310,
+      "urban|4": 263
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "suburban|3": "suburban|all",
+      "urban|1": "urban|all",
+      "urban|2": "urban|all",
+      "urban|3": "urban|all"
+     },
+     "state_pool_rows": 705,
+     "state_pool_origins": [
+      1984,
+      2008
+     ]
+    },
+    "2015": {
+     "rows": 2734,
+     "beta": {
+      "champion": {
+       "value": -0.675,
+       "fit_rows": 13601
+      },
+      "no_C3": {
+       "value": -0.7,
+       "fit_rows": 13601
+      },
+      "no_C4": {
+       "value": -0.275,
+       "fit_rows": 13601
+      }
+     },
+     "kg_over_log2_share": 0.04206291148500366,
+     "pool_origins": [
+      2005,
+      2009
+     ],
+     "county_pool_rows": {
+      "rural|1": 1626,
+      "rural|2": 2264,
+      "rural|3": 4897,
+      "rural|4": 2036,
+      "suburban|all": 2410,
+      "suburban|4": 2226,
+      "urban|all": 388,
+      "urban|4": 329
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "suburban|3": "suburban|all",
+      "urban|1": "urban|all",
+      "urban|2": "urban|all",
+      "urban|3": "urban|all"
+     },
+     "state_pool_rows": 752,
+     "state_pool_origins": [
+      1984,
+      2009
+     ]
+    },
+    "2016": {
+     "rows": 2734,
+     "beta": {
+      "champion": {
+       "value": -0.52,
+       "fit_rows": 16335
+      },
+      "no_C3": {
+       "value": -0.575,
+       "fit_rows": 16335
+      },
+      "no_C4": {
+       "value": -0.145,
+       "fit_rows": 16335
+      }
+     },
+     "kg_over_log2_share": 0.04206291148500366,
+     "pool_origins": [
+      2005,
+      2010
+     ],
+     "county_pool_rows": {
+      "rural|1": 2005,
+      "rural|2": 2771,
+      "rural|3": 5921,
+      "rural|4": 2300,
+      "suburban|all": 2892,
+      "suburban|3": 217,
+      "suburban|4": 2642,
+      "urban|all": 466,
+      "urban|4": 395
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "urban|1": "urban|all",
+      "urban|2": "urban|all",
+      "urban|3": "urban|all"
+     },
+     "state_pool_rows": 799,
+     "state_pool_origins": [
+      1984,
+      2010
+     ]
+    },
+    "2017": {
+     "rows": 2739,
+     "beta": {
+      "champion": {
+       "value": -0.405,
+       "fit_rows": 19069
+      },
+      "no_C3": {
+       "value": -0.46,
+       "fit_rows": 19069
+      },
+      "no_C4": {
+       "value": -0.175,
+       "fit_rows": 19069
+      }
+     },
+     "kg_over_log2_share": 0.019350127783862723,
+     "pool_origins": [
+      2005,
+      2011
+     ],
+     "county_pool_rows": {
+      "rural|1": 2424,
+      "rural|2": 3299,
+      "rural|3": 6966,
+      "rural|4": 2482,
+      "suburban|all": 3374,
+      "suburban|3": 302,
+      "suburban|4": 3028,
+      "urban|all": 544,
+      "urban|4": 460
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "urban|1": "urban|all",
+      "urban|2": "urban|all",
+      "urban|3": "urban|all"
+     },
+     "state_pool_rows": 846,
+     "state_pool_origins": [
+      1984,
+      2011
+     ]
+    },
+    "2018": {
+     "rows": 2743,
+     "beta": {
+      "champion": {
+       "value": -0.3,
+       "fit_rows": 21807
+      },
+      "no_C3": {
+       "value": -0.36,
+       "fit_rows": 21807
+      },
+      "no_C4": {
+       "value": -0.215,
+       "fit_rows": 21807
+      }
+     },
+     "kg_over_log2_share": 0.0,
+     "pool_origins": [
+      2005,
+      2012
+     ],
+     "county_pool_rows": {
+      "rural|1": 2879,
+      "rural|2": 3860,
+      "rural|3": 7989,
+      "rural|4": 2621,
+      "suburban|all": 3856,
+      "suburban|3": 411,
+      "suburban|4": 3385,
+      "urban|all": 622,
+      "urban|4": 524
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "urban|1": "urban|all",
+      "urban|2": "urban|all",
+      "urban|3": "urban|all"
+     },
+     "state_pool_rows": 893,
+     "state_pool_origins": [
+      1984,
+      2012
+     ]
+    },
+    "2019": {
+     "rows": 2765,
+     "beta": {
+      "champion": {
+       "value": -0.24,
+       "fit_rows": 24539
+      },
+      "no_C3": {
+       "value": -0.295,
+       "fit_rows": 24539
+      },
+      "no_C4": {
+       "value": -0.24,
+       "fit_rows": 24539
+      }
+     },
+     "kg_over_log2_share": 0.0,
+     "pool_origins": [
+      2005,
+      2013
+     ],
+     "county_pool_rows": {
+      "rural|1": 3343,
+      "rural|2": 4447,
+      "rural|3": 8978,
+      "rural|4": 2753,
+      "suburban|all": 4338,
+      "suburban|3": 517,
+      "suburban|4": 3746,
+      "urban|all": 700,
+      "urban|4": 587
+     },
+     "fallbacks_below_200": {
+      "suburban|1": "suburban|all",
+      "suburban|2": "suburban|all",
+      "urban|1": "urban|all",
+      "urban|2": "urban|all",
+      "urban|3": "urban|all"
+     },
+     "state_pool_rows": 940,
+     "state_pool_origins": [
+      1984,
+      2013
+     ]
+    }
+   }
+  }
+ },
+ "run": {
+  "started_utc": "2026-11-07T19:18:19+00:00",
+  "gate_only": true,
+  "commands": [],
+  "plan": {
+   "pools": "uv run --frozen python -m pipeline.e188_pools build --mode development",
+   "h1_5": {
+    "calibration": [
+     "validation/scoring_v4/cal_h1_5_a.json",
+     "validation/scoring_v4/cal_h1_5_b.json"
+    ],
+    "rows": "outputs/e188/development/rows_h1_5.jsonl.gz",
+    "main": "outputs/e188/development/backtest_h1_5.json",
+    "pools": "outputs/e188/development/pools_h1_5.json.gz",
+    "scored_origins": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020
+    ],
+    "commands": [
+     "node cli/baseline-backtest.ts --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --exclude-sealed --origins 2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020 --calibrate-from validation/scoring_v4/cal_h1_5_a.json,validation/scoring_v4/cal_h1_5_b.json --loo-rolling --rows no --out outputs/e188/development/backtest_h1_5.json --e188 outputs/e188/development/pools_h1_5.json.gz --e188-rows outputs/e188/development/rows_h1_5.jsonl.gz"
+    ]
+   },
+   "h2_6": {
+    "calibration": [
+     "validation/scoring_v4/cal_h2_6_a.json",
+     "validation/scoring_v4/cal_h2_6_b.json"
+    ],
+    "rows": "outputs/e188/development/rows_h2_6.jsonl.gz",
+    "main": "outputs/e188/development/backtest_h2_6.json",
+    "pools": "outputs/e188/development/pools_h2_6.json.gz",
+    "scored_origins": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019
+    ],
+    "commands": [
+     "node cli/baseline-backtest.ts --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --exclude-sealed --origins 2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019 --bridge-years 1 --calibrate-from validation/scoring_v4/cal_h2_6_a.json,validation/scoring_v4/cal_h2_6_b.json --loo-rolling --rows no --out outputs/e188/development/backtest_h2_6.json --e188 outputs/e188/development/pools_h2_6.json.gz --e188-rows outputs/e188/development/rows_h2_6.jsonl.gz"
+    ]
+   }
+  },
+  "files": {
+   "validation/scoring_v4/cal_h1_5_a.json": "9fd177b369293971f1a59d5dff9b16c6e39876584fea7540b344a90afcc58cdc",
+   "validation/scoring_v4/cal_h1_5_b.json": "66144d4ce93d75f99ba688d28a393088457ad3af36b984bd47bacce723b618c6",
+   "outputs/e188/development/rows_h1_5.jsonl.gz": "897e91588e444d3b5239b6c886de2d465fbfa3fb52e707cf8ac2f17094f9d4cb",
+   "outputs/e188/development/backtest_h1_5.json": "6f6136876899f7c8c362e3ec9cf2564674da5d50e3d5bebd47e9e70c1e250aff",
+   "outputs/e188/development/pools_h1_5.json.gz": "a6569c3c9e2b3f30838bbecaf3886a4fa06a7892dcb124f6ad80c165594a6ac7",
+   "validation/scoring_v4/cal_h2_6_a.json": "0689b65c64b83011733e2192b857f7ed06c573cb749eb5527a21ec3089a12ca6",
+   "validation/scoring_v4/cal_h2_6_b.json": "23f3a74bb8128f602bcb1b99c92150f25b463358b659a4686e606b89eb555601",
+   "outputs/e188/development/rows_h2_6.jsonl.gz": "514c8739ad8b513ff06b3f23b9c46cae2ce45c5a5258cf23b33031a1391797f1",
+   "outputs/e188/development/backtest_h2_6.json": "be9d14cf928d90811782aced62e1eb5b9a12ffe02d391876da48665790b73150",
+   "outputs/e188/development/pools_h2_6.json.gz": "4b28de537c929304845d937c978706de41d18a8efcb590072be97263b00f78e3"
+  },
+  "git_head": "d4d1e9ba6167d0d585ea4b645b123dfa0cc9b54f"
+ }
+}

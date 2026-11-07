@@ -77,11 +77,24 @@
  *                            freeze-3 calibration input are rewritten only with it. Origins before 2005 are refused on the
  *                            national county table: 1995-2004 is the held-out confirmation set (E-188). The D-324 runs:
  *                            pipeline/scoring_v4.py (make scoring-v4).
+ *         E-188 (D-326; docs/FREEZE-4-IMPLEMENTATION.md): --e188 <pools .json.gz from pipeline/e188_pools.py> with --e188-rows
+ *                            <out .jsonl.gz> scores the freeze-4 champion and its ablations beside freeze-3 on one simulation per state
+ *                            and origin: the draws are simulated with production settings, freeze-3 is calibrated as production
+ *                            does (identical to a run without --e188), and each E-188 arm takes the same draws' year profile with
+ *                            its own median M (C3, C4, C5 from the pools file, checked against model/src/e188.ts) and ranges (C2
+ *                            with C1; no_C1 multiplicative; no_C2 type-only pools of the champion's errors, independent counties).
+ *                            The rows file holds, per county-origin and state-origin, the actual, each arm's point forecast and,
+ *                            where every arm has an origin-safe pool, its five-year-total quantiles p10, p25, p50, p75, p90.
+ *                            WA, NC, MI and MT are in no E-188 row or pool (the freeze-3 pool rows of those states are left out
+ *                            with --e188). --e188 and --e188-fit-window cap the fit window at the years available (origins
+ *                            before 2005 have fewer than 15). Origins before 2005 are refused unless the E-188 scoring unlock
+ *                            is valid (cli/e188-unlock.ts; pipeline/e188_unlock.py). Read by pipeline/e188_gate.py.
  *         Changed in E-058: --independence defaults to range_independence in assumptions/baseline.yaml (was 0; it only
  *         matters with --calibrate-from), and --calibrate-from must be a file under validation/.
  */
 
 import { execFileSync } from "node:child_process";
+import { gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve, sep } from "node:path";
@@ -93,10 +106,12 @@ import { calibrationPoolKeeps } from "./calibration-pool.ts";
 import { applyCountySuccessors, type SuccessorMap } from "./county-successors.ts";
 import { applyAnnualDispersion, applyDispersion, type DispersionParams } from "../model/g3/dispersion.ts";
 import { dropSealed, SEALED_FILE, sealedRules } from "./sealed.ts";
+import { e188UnlockProblem } from "./e188-unlock.ts";
 import {
   alignCounties, centredSorted, clusterBootstrapCI, clusteredMean, countyTypeLookup, estimatePersistence, intervalScoreLog, logError,
   naiveScale, param, pinballLog, quantile, quantiles, range, runBaseline, sortedQuantile, verdict, type AssumptionFile, type PermitRecord,
   allocateToCounties, buildGroups, fitPoolingK, runSplitFirst, scaleGroupDraws, shareErrors, splitPanels, type BaselineInput, type BaselineSettings, type ShareRow,
+  anchorToMedian, calibrateDraws, calibrateDrawsTwoLevel, e188CountySeed, e188Point, e188StateSeed, hashGeoid, stateShockDraws, type E188Variant,
 } from "../model/index.ts";
 
 const { values } = parseArgs({ options: {
@@ -202,6 +217,10 @@ const { values } = parseArgs({ options: {
   // output records every county and state the run drops (dropped), the humming cells carry per-origin clusters (for
   // origin-block intervals), and with --bridge-years 1 the drift and trend benchmarks step to horizon years 2 to 6.
   "pre-d324": { type: "boolean", default: false },
+  // E-188 (D-326): the freeze-4 champion and ablations beside freeze-3 (see the header); off by default.
+  e188: { type: "string" },
+  "e188-rows": { type: "string" },
+  "e188-fit-window": { type: "boolean", default: false },
 } });
 const DRAWS = Number(values.draws);
 const ORIGINS = values.origins!.split(",").map(Number);
@@ -214,9 +233,18 @@ const STEP = PRE ? 0 : BRIDGE; // benchmark horizon offset (D-324)
 // D-324: origins 1995-2004 are the held-out confirmation set registered under E-188; the national county back-test does
 // not run them (retrocast refits on an as-of folder, --data-dir, keep their own pre-cutoff origins).
 const FIRST_ORIGIN = 2005;
+// D-326: the refusing reader (registration section 6): only a valid E-188 scoring unlock opens them (cli/e188-unlock.ts).
 if (values.geography === "county" && resolve(DATA) === resolve("data/processed") && ORIGINS.some((o) => o < FIRST_ORIGIN)) {
-  throw new Error(`origins before ${FIRST_ORIGIN} are the held-out confirmation set (E-188, D-324): not run or scored here`);
+  const why = e188UnlockProblem();
+  if (why) throw new Error(`origins before ${FIRST_ORIGIN} are the held-out confirmation set (E-188, D-324): not run or scored here (refused: ${why})`);
 }
+const E188 = values.e188;
+if (E188 && !values["e188-rows"]) throw new Error("--e188 needs --e188-rows <out .jsonl.gz>");
+if (E188 && (values["split-5plus"] || values["metro-first"] || values["cycle-drift"] || values["g3-params"] || values.anchor || values.geography !== "county" || PRE)) {
+  throw new Error("--e188: the production county path only (no --split-5plus, --metro-first, --cycle-drift, --g3-params, --anchor, --pre-d324; county geography)");
+}
+const E188_FIT = Boolean(E188) || values["e188-fit-window"]!;
+const E188_FOUR = new Set(["53", "37", "26", "30"]); // WA, NC, MI, MT: never in an E-188 row or pool
 const REPS = Number(values.bootstrap);
 const EXCLUDE = !values["include-sealed"];
 if (!/^[0-6]$/.test(values["row-decimals"]!)) throw new Error("--row-decimals must be an integer 0–6");
@@ -315,7 +343,7 @@ async function main(): Promise<void> {
   const hw = v("mean_reversion_halfwidth");
   const W = v("fit_window_years");
   type P = { geoid: string; state_fips: string; county_name: string; year: number; units_total: unknown; units_5p?: unknown };
-  const cols = ["geoid", "state_fips", "county_name", "year", "units_total", ...(values["split-5plus"] ? ["units_5p"] : [])];
+  const cols = ["geoid", "state_fips", "county_name", "year", "units_total", ...(values["split-5plus"] ? ["units_5p"] : []), ...(E188 ? ["units_1", "units_2", "units_34", "units_5p"].filter((c) => !(values["split-5plus"] && c === "units_5p")) : [])];
   let permits = await read<P>(`${DATA}/permits_county_annual.parquet`, cols);
   let early: { file: string; sha256: string; years: [number, number] } | null = null;
   if (values["early-permits"]) {
@@ -330,6 +358,16 @@ async function main(): Promise<void> {
     permits = d.rows;
     sealedDropped = d.dropped; // a count only; the values are never read
   }
+  // E-188: the 1-4 and 5+ unit series by county-year, before successor mapping (own rows), for the check of the pools
+  // file's medians against model/src/e188.ts; the first data year caps the fit window (--e188-fit-window).
+  const series14 = new Map<string, [number, number]>();
+  if (E188) for (const r of permits as (P & { units_1?: unknown; units_2?: unknown; units_34?: unknown; units_5p?: unknown })[]) {
+    const a = [r.units_1, r.units_2, r.units_34, r.units_5p].map(num);
+    if (a.every((x) => x !== null && Number.isFinite(x))) series14.set(`${r.geoid}|${Number(r.year)}`, [a[0]! + a[1]! + a[2]!, a[3]!]);
+  }
+  const FIRST_DATA_YEAR = permits.reduce((m, r) => Math.min(m, Number(r.year)), Infinity);
+  /** Fit window at an origin: W, or with --e188 / --e188-fit-window the years available when fewer (origins before 2005). */
+  const Wof = (o: number) => (E188_FIT ? Math.max(3, Math.min(W, o - FIRST_DATA_YEAR + 1)) : W);
   // D-324: retired county codes mapped to their current counties as in production (D-239), after the seals are applied;
   // current data only (production leaves as-of runs unchanged), county geography only.
   let successorsApplied: { file: string; sha256: string; old_codes_mapped: string[]; county_years_mapped: number; county_years_not_mapped_current_county_has_own_row: number; mapped: Set<string> } | null = null;
@@ -373,7 +411,8 @@ async function main(): Promise<void> {
       if (EXCLUDE && !calFile.settings?.sealed_excluded) throw new Error(`--calibrate-from ${f}: its rows were not built with sealed county-years dropped (D-087)`);
       // D-324: widths for horizon years 2-6 come only from rows scored on years 2-6, and the reverse.
       if (!PRE && (calFile.settings?.bridge_years ?? 0) !== BRIDGE) throw new Error(`--calibrate-from ${f}: its rows were scored with --bridge-years ${calFile.settings?.bridge_years ?? 0}, this run uses ${BRIDGE}`);
-      calRows.push(...calFile.rows.filter((r) => !keep || keep.has(r.o)));
+      // E-188: WA, NC, MI and MT are in no E-188 pool, the freeze-3 benchmark's included (registration exclusions).
+      calRows.push(...calFile.rows.filter((r) => (!keep || keep.has(r.o)) && !(E188 && E188_FOUR.has(r.s))));
     }
     const unchangedAll = files.map((f) => {
       const u = committedUnchanged(f);
@@ -388,7 +427,7 @@ async function main(): Promise<void> {
   const poolFor = (origin: number) => {
     // D-324: with --bridge-years 1 a row's outcome window ends at o + H + 1, so the rolling rule waits one more year.
     const pool = calRows?.filter((r) => calibrationPoolKeeps(r.o, origin, H + (values["loo-rolling"] && !PRE ? BRIDGE : 0), values["loo-rolling"] ? "rolling" : values.loo ? "non-overlapping" : "all"));
-    if (values["loo-rolling"] && pool && !pool.length) throw new Error(`--loo-rolling: no calibration rows end by origin ${origin} (outcome windows o + ${H + (PRE ? 0 : BRIDGE)} <= ${origin})`);
+    if (values["loo-rolling"] && pool && !pool.length && !E188) throw new Error(`--loo-rolling: no calibration rows end by origin ${origin} (outcome windows o + ${H + (PRE ? 0 : BRIDGE)} <= ${origin})`);
     return pool;
   };
   /** Centred, sorted errors by county type for a forecaster from a pool. */
@@ -436,6 +475,22 @@ async function main(): Promise<void> {
     return { ...(a ?? { weight: 0, poolingK: 0 }), drift: (g: string) => m[g] ?? 0, ...(cycleShape ? { driftShape: cycleShape } : {}) };
   };
 
+  // E-188 (D-326): the pools file (pipeline/e188_pools.py) and the rows written for pipeline/e188_gate.py.
+  type E188Pools = { county: Record<string, { resolve: Record<string, string>; pools: Record<string, number[]> }>; type_e: Record<string, number[]>; state: Record<string, number[]>; pool_origins: number[] };
+  type E188Origin = { g: Record<string, number>; beta: Record<string, { value: number; fit_rows: number }>; rows: (string | number | null)[][]; pools?: E188Pools };
+  type E188Doc = { experiment: string; mode: string; window: string; h: number; k: number; bridge_years: number; row_columns: string[]; origins: Record<string, E188Origin> };
+  const E188D: E188Doc | undefined = E188 ? JSON.parse(gunzipSync(readFileSync(E188)).toString("utf8")) as E188Doc : undefined;
+  if (E188D) {
+    if (E188D.experiment !== "E-188" || E188D.bridge_years !== BRIDGE || E188D.h !== H + BRIDGE) throw new Error(`--e188 ${E188}: not an E-188 pools file for --bridge-years ${BRIDGE}`);
+    for (const o of ORIGINS) if (!E188D.origins[String(o)]) throw new Error(`--e188 ${E188}: no entry for origin ${o}`);
+    if (E188D.row_columns.join(",") !== "geoid,state,type,band,t5,M_champion,M_no_C3,M_no_C4,M_no_C5,normal_u14") throw new Error(`--e188 ${E188}: unexpected row columns`);
+  }
+  const E188_ARMS: E188Variant[] = ["champion", "no_C1", "no_C2", "no_C3", "no_C4", "no_C5"];
+  const E188_BENCH = ["avg5", "last3", "last1", "drift", "trend10"] as const;
+  const e188Out: string[] = [];
+  const e188Check = { medians_checked: 0, counties_skipped_successor_years: 0, rows_without_pools_entry: 0, state_rows: 0, county_rows: 0, county_rows_with_ranges: 0 };
+  const poolCache = new Map<string, Float64Array>();
+  const poolArr = (key: string, xs: number[]) => poolCache.get(key) ?? poolCache.set(key, Float64Array.from(xs)).get(key)!;
   const actual = new Map<string, number>();
   for (const r of permits) actual.set(`${r.geoid}|${r.year}`, num(r.units_total) ?? NaN);
   // E-152: 5+ units by county-year (sealed county-years already dropped with the table).
@@ -509,7 +564,7 @@ async function main(): Promise<void> {
   const statewidePartial: Record<number, string[]> = {};
   /** Baseline settings of one state's run at an origin (production unless overridden on the command line). */
   const settingsFor = (origin: number, rho: number, rangeErrors: ((g: string) => Float64Array | undefined) | undefined): BaselineSettings => ({
-    horizonYears: H, firstReportYear: origin + 1 + BRIDGE, fitWindowYears: W, startLevelYears: values["start-level"] ? Number(values["start-level"]) : v("start_level_years"),
+    horizonYears: H, firstReportYear: origin + 1 + BRIDGE, fitWindowYears: Wof(origin), startLevelYears: values["start-level"] ? Number(values["start-level"]) : v("start_level_years"),
     trendDamping: values.damping === "uniform" ? { value: 0.5, distribution: { type: "uniform", min: 0, max: 1 } }
       : values.damping !== undefined ? { value: Number(values.damping), distribution: { type: "fixed" } } : { value: damping.value, distribution: damping.distribution },
     shockCapLog: v("shock_cap_log"), shockScale: values["shock-scale"] ? Number(values["shock-scale"]) : 1, rangeErrors, rangeIndependence: independence,
@@ -521,13 +576,13 @@ async function main(): Promise<void> {
     const out: { st: string; input: BaselineInput | undefined; excluded: string[]; windowUnits: number; excludedUnits: number }[] = [];
     for (const [st, recs] of Map.groupBy(permits.filter((r) => Number(r.year) <= origin), (r) => r.state_fips)) {
       const records: PermitRecord[] = recs.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total) }));
-      const { input, excluded } = alignCounties(records, W);
+      const { input, excluded } = alignCounties(records, Wof(origin));
       // D-324: what the counties dropped for a missing fit-window year carried in the window (a count, for the drop record).
       const ex = new Set(excluded.map((e) => e.geoid)), y0 = input.years[0] ?? Infinity;
       let windowUnits = 0, excludedUnits = 0;
       for (const r of records) if (r.year >= y0 && r.units != null && Number.isFinite(r.units)) { windowUnits += r.units; if (ex.has(r.geoid)) excludedUnits += r.units; }
       const meta = { excluded: [...ex].sort(), windowUnits, excludedUnits };
-      if (input.counties.length < 2 || input.years.at(-1) !== origin || input.years.length < W) { out.push({ st, input: undefined, ...meta }); continue; }
+      if (input.counties.length < 2 || input.years.at(-1) !== origin || input.years.length < Wof(origin)) { out.push({ st, input: undefined, ...meta }); continue; }
       out.push({ st, input, ...meta });
     }
     return out;
@@ -686,8 +741,9 @@ async function main(): Promise<void> {
     const pool = poolFor(origin);
     const wByF = pool ? Object.fromEntries(FORECASTERS.map((f) => [f, widths(pool, f)])) as Record<F, Map<string, Float64Array>> : undefined;
     if (pool) pools[origin] = { origins: [...new Set(pool.map((r) => r.o))].sort(), n_by_type: Object.fromEntries([...(wByF!.model)].map(([t, e]) => [t, e.length])) };
-    if (pool && pool.length === 0) throw new Error(`origin ${origin}: no calibration rows outside its outcome window`);
-    const rangeErrors = wByF ? (g: string) => wByF.model.get(cls(g)) : undefined;
+    if (pool && pool.length === 0 && !E188) throw new Error(`origin ${origin}: no calibration rows outside its outcome window`);
+    // E-188: an origin without an origin-safe pool has point forecasts only (no ranges for any arm).
+    const rangeErrors = wByF && pool!.length ? (g: string) => wByF.model.get(cls(g)) : undefined;
     const drop = { states_skipped_without_full_fit_window: [] as string[], counties_dropped_missing_fit_window_year: 0, counties_dropped_by_state: {} as Record<string, number>,
       counties_dropped: [] as string[], counties_in_skipped_states: 0, counties_fitted_without_all_outcome_years: 0, counties_without_outcome_by_state: {} as Record<string, number>,
       fit_window_units: 0, fit_window_units_in_dropped_counties: 0, fit_window_units_in_skipped_states: 0 };
@@ -709,6 +765,7 @@ async function main(): Promise<void> {
         drop.fit_window_units_in_dropped_counties += excludedUnits;
       }
       let res;
+      let e188Pre: { total: Float64Array[]; years: Float64Array[][] } | undefined;
       if (sp) {
         const f = sp.fold(origin, st);
         const rho = estimatePersistence(input, W).rho;
@@ -730,8 +787,20 @@ async function main(): Promise<void> {
         if (cyc) scaleGroupDraws(run, 0, H * meanOfArr(gr.input.counties[0]!.units.slice(-SL)) * Math.exp(cyc.f));
         res = allocateToCounties(input, gr, run, gs, { poolingK: f.k, shareErrors: (_g, n) => { const e = f.share.get(band(n, MFC!.share_bands)); if (!e) m.fallbacks.share++; return e; } });
       } else {
-        const rho = estimatePersistence(input, W).rho;
-        res = runBaseline(input, settingsFor(origin, rho, rangeErrors), { keepCountyDraws: true, keepCountyYearDraws: Boolean(HUMMING) || Boolean(SHORT) || Boolean(G3P) });
+        const rho = estimatePersistence(input, Wof(origin)).rho;
+        // E-188: simulate once without range calibration, keep the draws for the E-188 arms, then calibrate freeze-3 exactly
+        // as runBaseline does (same errors, independence and seed), so every freeze-3 output equals a run without --e188.
+        res = runBaseline(input, settingsFor(origin, rho, E188 ? undefined : rangeErrors), { keepCountyDraws: true, keepCountyYearDraws: Boolean(HUMMING) || Boolean(SHORT) || Boolean(G3P) || Boolean(E188) });
+        if (E188) {
+          e188Pre = { total: res.countyTotalDraws!.map((t) => Float64Array.from(t)), years: res.countyYearDraws!.map((ys) => ys.map((y) => Float64Array.from(y))) };
+          if (rangeErrors) for (const [i, c] of res.counties.entries()) {
+            const errs = rangeErrors(c.geoid);
+            if (!(errs && errs.length > 1)) continue;
+            calibrateDraws(res.countyTotalDraws![i]!, res.countyYearDraws![i]!, errs, independence, (v("seed") ^ hashGeoid(c.geoid)) >>> 0);
+            c.total = range(res.countyTotalDraws![i]!);
+            c.byYear = res.countyYearDraws![i]!.map((y) => range(y));
+          }
+        }
         const g3o = G3P?.by_origin[String(origin)];
         if (g3o) for (const [i, c] of res.counties.entries()) {
           const p = g3o[c.geoid];
@@ -773,7 +842,16 @@ async function main(): Promise<void> {
       const sl = v("start_level_years");
       const meanOf = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
       let stR = 0, stL = 0;
-      for (const cs of input.counties) { const w = cs.units.slice(-W); stR += meanOf(w.slice(-sl)); stL += meanOf(w); }
+      for (const cs of input.counties) { const w = cs.units.slice(-Wof(origin)); stR += meanOf(w.slice(-sl)); stL += meanOf(w); }
+      // E-188: this state's rows in the pools file, freeze-3 points (median of the draws before range calibration) and
+      // per-draw state sums by arm over the state's E-188 rows.
+      const e188Rows = new Map<string, (string | number | null)[]>(E188D ? E188D.origins[String(origin)]!.rows.filter((r) => r[1] === st).map((r) => [r[0] as string, r]) : []);
+      const e188F3pt = e188Pre ? e188Pre.total.map((t) => range(t).p50) : [];
+      const e188Sums = new Map<string, Float64Array>();
+      const e188State = new Map<string, { a: number; n: number; pt: Record<string, number> }>();
+      const e188Add = (_st: string, arm: string, d: Float64Array) => { const a = e188Sums.get(arm) ?? e188Sums.set(arm, new Float64Array(DRAWS)).get(arm)!; for (let k = 0; k < DRAWS; k++) a[k]! += d[k]!; };
+      const e188Shocks = new Map<string, Float64Array>();
+      const e188Shock = (s0: string, o0: number, pv: string, P: E188Pools) => e188Shocks.get(pv) ?? e188Shocks.set(pv, stateShockDraws(poolArr(`S|${pv}|${o0}`, P.state[pv]!), DRAWS, e188StateSeed(v("seed"), s0, o0))).get(pv)!;
       const scored: number[] = [];
       const ssum = Object.fromEntries(FORECASTERS.map((f) => [f, 0])) as Record<F, number>;
       let sa = 0;
@@ -783,7 +861,7 @@ async function main(): Promise<void> {
         const hist = input.counties[i]!.units;
         const last10 = hist.slice(-10), n = last10.length, xm = (n - 1) / 2, ym = last10.reduce((a, b) => a + b, 0) / n;
         const slope = last10.reduce((s, y, k) => s + (k - xm) * (y - ym), 0) / last10.reduce((s, _, k) => s + (k - xm) ** 2, 0);
-        const win = hist.slice(-W), yT = win.at(-1)!, d = (yT - win[0]!) / (win.length - 1);
+        const win = hist.slice(-Wof(origin)), yT = win.at(-1)!, d = (yT - win[0]!) / (win.length - 1);
         const pt: Record<F, number> = {
           model: c.total.p50,
           avg5: (hist.slice(-5).reduce((a, b) => a + b, 0) / 5) * H,
@@ -801,8 +879,65 @@ async function main(): Promise<void> {
           if (e && e.length > 1) { lo[f] = pt[f] * Math.exp(sortedQuantile(e, 0.1)); hi[f] = pt[f] * Math.exp(sortedQuantile(e, 0.9)); }
         }
         const act = fut.reduce((a, b) => a + b, 0);
-        if (successorsApplied) for (let y = origin - W + 1; y <= origin + H + BRIDGE; y++) if (successorsApplied.mapped.has(`${c.geoid}|${y}`)) { successorScoredRows++; break; }
+        if (successorsApplied) for (let y = origin - Wof(origin) + 1; y <= origin + H + BRIDGE; y++) if (successorsApplied.mapped.has(`${c.geoid}|${y}`)) { successorScoredRows++; break; }
         rows.push({ origin, geoid: c.geoid, state: st, type: t, actual: act, scale: naiveScale(win), pt, lo, hi, yearsActual: fut, yearsModel: c.byYear.map((y) => y.p50), longRun: meanOf(win), stateRecent: stR, stateLong: stL, ...(values["row-quantiles"] ? { q: quantiles(res.countyTotalDraws![i]!) } : {}) });
+        if (E188D && e188Pre) {
+          const eo = E188D.origins[String(origin)]!;
+          const row = e188Rows.get(c.geoid);
+          if (row) {
+            const [, , rt, rb, , mC, m3, m4, m5, normal] = row as [string, string, string, number, number, number, number, number, number, number | null];
+            if (rt !== t) throw new Error(`--e188: county type of ${c.geoid} at ${origin} is ${rt} in the pools file and ${t} here`);
+            const Mv: Record<E188Variant, number> = { champion: mC, no_C1: mC, no_C2: mC, no_C3: m3, no_C4: m4, no_C5: m5 };
+            // the pools file's medians against model/src/e188.ts on this run's own series (counties without mapped years)
+            const yrs = Array.from({ length: 5 }, (_, k) => origin - 4 + k);
+            const ser = yrs.map((y) => series14.get(`${c.geoid}|${y}`));
+            if (ser.every(Boolean) && !yrs.some((y) => successorsApplied?.mapped.has(`${c.geoid}|${y}`))) {
+              const lv = (j: 0 | 1) => { const x = ser.map((p) => p![j]); return { last1: x[4]!, last3: (x[2]! + x[3]! + x[4]!) / 3, avg5: x.reduce((a, b) => a + b, 0) / 5 }; };
+              const inp = { u14: lv(0), u5: lv(1), normal: normal ?? undefined, g: eo.g[st]!, k: E188D.k };
+              for (const vv of ["champion", "no_C3", "no_C4", "no_C5"] as const) {
+                const got = e188Point({ ...inp, beta: vv === "no_C5" ? 0 : eo.beta[vv]!.value }, vv).median;
+                if (Math.abs(got - Mv[vv]) > 1e-6 * Math.max(1, Mv[vv])) throw new Error(`--e188: median of ${c.geoid} at ${origin} (${vv}) is ${Mv[vv]} in the pools file and ${got} by model/src/e188.ts`);
+              }
+              e188Check.medians_checked++;
+            } else e188Check.counties_skipped_successor_years++;
+            const P = eo.pools;
+            const withRanges = Boolean(P && rangeErrors);
+            const pts: Record<string, number> = { freeze3: e188F3pt[i]!, ...Mv };
+            for (const b of E188_BENCH) pts[b] = pt[b];
+            const qs: Record<string, number[]> = {};
+            const qOf = (d: Float64Array) => { const so = Float64Array.from(d).sort(); return [0.1, 0.25, 0.5, 0.75, 0.9].map((u) => sortedQuantile(so, u)); };
+            if (withRanges) {
+              qs.freeze3 = qOf(res.countyTotalDraws![i]!);
+              e188Add(st, "freeze3", res.countyTotalDraws![i]!);
+              for (const arm of E188_ARMS) {
+                const tot = Float64Array.from(e188Pre.total[i]!), yd = e188Pre.years[i]!.map((y) => Float64Array.from(y));
+                const M = Mv[arm];
+                anchorToMedian(tot, yd, M);
+                if (arm === "no_C2") {
+                  calibrateDraws(tot, yd, poolArr(`e|${origin}|${t}`, P!.type_e[t]!), independence, (v("seed") ^ hashGeoid(c.geoid)) >>> 0, { mapping: "log1p", median: M });
+                } else {
+                  const pv = arm === "no_C1" ? "champion" : arm;
+                  const key = P!.county[pv]!.resolve[`${t}|${rb}`]!;
+                  calibrateDrawsTwoLevel(tot, yd, M, poolArr(`${pv}|${origin}|${key}`, P!.county[pv]!.pools[key]!), e188Shock(st, origin, pv, P!),
+                    e188CountySeed(v("seed"), c.geoid, origin), arm === "no_C1" ? "multiplicative" : "log1p");
+                }
+                qs[arm] = qOf(tot);
+                e188Add(st, arm, tot);
+              }
+              // benchmark ranges by type from their own pool errors, mapped with C1 (criterion 2 under E-188)
+              for (const b of E188_BENCH) {
+                const e = wByF?.[b].get(t);
+                if (e && e.length > 1) qs[b] = [0.1, 0.25, 0.5, 0.75, 0.9].map((u) => (u === 0.5 ? pt[b] : Math.max(0, (pt[b] + 1) * Math.exp(sortedQuantile(e, u)) - 1)));
+              }
+              e188Check.county_rows_with_ranges++;
+            }
+            e188Out.push(JSON.stringify({ k: "c", o: origin, g: c.geoid, s: st, t, b: rb, a: act, pt: pts, ...(withRanges ? { q: qs } : {}) }));
+            e188Check.county_rows++;
+            const sp2 = e188State.get(st) ?? e188State.set(st, { a: 0, n: 0, pt: {} }).get(st)!;
+            sp2.a += act; sp2.n++;
+            for (const [k2, x] of Object.entries(pts)) sp2.pt[k2] = (sp2.pt[k2] ?? 0) + x;
+          } else e188Check.rows_without_pools_entry++;
+        }
         if (HUMMING) {
           const e = evalDraws(act, res.countyTotalDraws![i]!);
           for (const k of ["county|total|all", `county|total|type=${t}`, `county|total|origin=${origin}`]) addCell(k, st, origin, e);
@@ -841,6 +976,12 @@ async function main(): Promise<void> {
         (statewidePartial[origin] ??= []).push(`${st} (${scored.length}/${res.counties.length})`);
         dropped[origin]!.counties_fitted_without_all_outcome_years += res.counties.length - scored.length;
         dropped[origin]!.counties_without_outcome_by_state[st] = res.counties.length - scored.length;
+      }
+      if (E188D) for (const [s0, x] of e188State) {
+        const qOf = (d: Float64Array) => { const so = Float64Array.from(d).sort(); return [0.1, 0.25, 0.5, 0.75, 0.9].map((u) => sortedQuantile(so, u)); };
+        const q = Object.fromEntries([...e188Sums].map(([arm, d]) => [arm, qOf(d)]));
+        e188Out.push(JSON.stringify({ k: "s", o: origin, s: s0, a: x.a, n: x.n, pt: x.pt, ...(e188Sums.size ? { q } : {}) }));
+        e188Check.state_rows++;
       }
       ssum.model = sr.p50;
       if (scored.length) stateRows.push({ origin, state: st, actual: sa, model: sr.p50, p10: sr.p10, p90: sr.p90, pt: ssum });
@@ -995,6 +1136,17 @@ async function main(): Promise<void> {
   if (EVALF) {
     mkdirSync(dirname(EVALF), { recursive: true });
     writeFileSync(EVALF, gzipSync(evalRows.map((r) => JSON.stringify(r)).join("\n") + "\n", { level: 9 }));
+  }
+  if (E188D) {
+    const meta = { k: "meta", experiment: "E-188", decision: "D-326", label: E188D.mode === "development" ? "development (seen)" : E188D.mode, window: E188D.window,
+      bridge_years: BRIDGE, k_momentum: E188D.k, origins: ORIGINS, draws: DRAWS, seed: v("seed"), pools_file: E188, pools_sha256: sha256(E188!), main_output: values.out,
+      calibration, fit_window: Object.fromEntries(ORIGINS.map((o) => [o, Wof(o)])), arms: ["freeze3", ...E188_ARMS], benchmarks: E188_BENCH, quantiles: [0.1, 0.25, 0.5, 0.75, 0.9],
+      checks: e188Check, sealed_excluded: { county_years_dropped: sealedDropped, file: SEALED_FILE }, excluded_states: [...E188_FOUR].sort(),
+      points: "freeze3: the median of its draws before range calibration (5 x last3 through the anchor, D-150); champion and ablations: M from the pools file (checked against model/src/e188.ts); benchmarks as the back-test defines them",
+      ranges: "only where every arm has an origin-safe pool: freeze-3 calibrated as production; E-188 arms per model/src/e188.ts on the same draws; benchmark ranges with C1 from their own pool errors by type" };
+    mkdirSync(dirname(values["e188-rows"]!), { recursive: true });
+    writeFileSync(values["e188-rows"]!, gzipSync([JSON.stringify(meta), ...e188Out].join("\n") + "\n", { level: 6 }));
+    console.error(`--e188: ${e188Check.county_rows} county rows (${e188Check.county_rows_with_ranges} with ranges), ${e188Check.state_rows} state rows, ${e188Check.medians_checked} medians checked against model/src/e188.ts`);
   }
   console.log(JSON.stringify({ all: out.all.forecasters, vs_model: out.all.vs_model }, null, 1));
 }
