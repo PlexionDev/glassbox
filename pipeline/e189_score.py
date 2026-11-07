@@ -37,8 +37,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-import numpy as np
-
 from pipeline import e189_unlock as U
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -53,7 +51,9 @@ REGION = {**{s: "Northeast" for s in ("09", "23", "25", "33", "44", "50", "34", 
           **{s: "Midwest" for s in ("17", "18", "26", "39", "55", "19", "20", "27", "29", "31", "38", "46")},
           **{s: "South" for s in ("10", "11", "12", "13", "24", "37", "45", "51", "54", "01", "21", "28", "47", "05", "22", "40", "48")},
           **{s: "West" for s in ("04", "08", "16", "30", "32", "35", "49", "56", "02", "06", "15", "41", "53")}}
-SIZE_EDGES = (20, 100, 1000)  # D-207 bins on the as-of five-year total 2021-2025
+SIZE_EDGES = (20, 100, 1000)
+SHARE_CAP = 1.25  # guard G-D: the estimated share is clipped here (registration guards.G-D)
+M_DIST, M_NOWORSE = "county_coverage80_distance_points", "county_coverage80_no_worse_points"  # D-207 bins on the as-of five-year total 2021-2025
 
 
 def size_band(t5: float) -> str:
@@ -117,49 +117,74 @@ def parse_outcomes(root: Path, mode: str, files: dict) -> dict:
 
 
 # --------------------------------------------------------------------------------------------------------------- metrics
+# Plain Python (no array library is a dependency): rows are lists, a bootstrap draw is a list of row indices.
 
-def wis_log(y: np.ndarray, q: np.ndarray) -> np.ndarray:
-    """Weighted interval score on log(x + 1): median and the nine central intervals p05-p95 ... p45-p55 (alpha 0.1-0.9)."""
-    ly, lq = np.log1p(y), np.log1p(q)
-    tot = 0.5 * np.abs(ly - lq[:, 9])
+def _mean(v: list[float]) -> float:
+    return sum(v) / len(v)
+
+
+def _median(v: list[float]) -> float:
+    s = sorted(v)
+    n = len(s)
+    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2
+
+
+def _pct(v: list[float], p: float) -> float:
+    """Type-7 percentile (p in 0-100)."""
+    s = sorted(v)
+    pos = p / 100 * (len(s) - 1)
+    lo = int(pos)
+    hi = min(lo + 1, len(s) - 1)
+    return s[lo] + (s[hi] - s[lo]) * (pos - lo)
+
+
+def wis_log(y: float, q: list[float]) -> float:
+    """Weighted interval score on log(x + 1): the median and the nine central intervals p05-p95 ... p45-p55 (alpha 0.1-0.9)."""
+    ly, lq = math.log1p(y), [math.log1p(x) for x in q]
+    tot = 0.5 * abs(ly - lq[9])
     for k in range(9):
         a = 0.1 * (k + 1)
-        lo, hi = lq[:, k], lq[:, 18 - k]
-        tot = tot + (a / 2) * ((hi - lo) + (2 / a) * np.maximum(lo - ly, 0) + (2 / a) * np.maximum(ly - hi, 0))
+        lo, hi = lq[k], lq[18 - k]
+        tot += (a / 2) * ((hi - lo) + (2 / a) * max(lo - ly, 0) + (2 / a) * max(ly - hi, 0))
     return tot / 9.5
 
 
-def row_stats(y: np.ndarray, q: np.ndarray, lo80=None, hi80=None, lo50=None, hi50=None) -> dict[str, np.ndarray]:
-    lo80 = q[:, 1] if lo80 is None else lo80
-    hi80 = q[:, 17] if hi80 is None else hi80
-    lo50 = q[:, 4] if lo50 is None else lo50
-    hi50 = q[:, 14] if hi50 is None else hi50
-    return {"in80": ((y >= lo80) & (y <= hi80)).astype(float), "in50": ((y >= lo50) & (y <= hi50)).astype(float),
-            "err": np.log((y + 1) / (q[:, 9] + 1)), "wis": wis_log(y, q), "zero": (y == 0).astype(float)}
+def row_stats(y: list[float], q: list[list[float]], r80=None, r50=None) -> dict[str, list[float]]:
+    """Per row: inside the 80% and 50% ranges, log error of the median, WIS, zero. r80 / r50 replace the ranges."""
+    r80 = r80 or [(x[1], x[17]) for x in q]
+    r50 = r50 or [(x[4], x[14]) for x in q]
+    return {"in80": [float(a <= v <= b) for v, (a, b) in zip(y, r80)], "in50": [float(a <= v <= b) for v, (a, b) in zip(y, r50)],
+            "err": [math.log((v + 1) / (x[9] + 1)) for v, x in zip(y, q)], "wis": [wis_log(v, x) for v, x in zip(y, q)],
+            "zero": [float(v == 0) for v in y]}
 
 
-def summary(st: dict[str, np.ndarray], idx: np.ndarray | None = None) -> dict:
-    s = {k: (v if idx is None else v[idx]) for k, v in st.items()}
-    if not len(s["in80"]):
+def summary(st: dict[str, list[float]], idx: list[int] | None = None) -> dict:
+    s = st if idx is None else {k: [v[i] for i in idx] for k, v in st.items()}
+    if not s["in80"]:
         return {"rows": 0}
-    return {"rows": int(len(s["in80"])), "coverage80": float(s["in80"].mean()), "coverage50": float(s["in50"].mean()),
-            "median_log_error": float(np.median(s["err"])), "wis": float(s["wis"].mean()), "zeros": int(s["zero"].sum())}
+    return {"rows": len(s["in80"]), "coverage80": _mean(s["in80"]), "coverage50": _mean(s["in50"]),
+            "median_log_error": _median(s["err"]), "wis": _mean(s["wis"]), "zeros": int(sum(s["zero"]))}
 
 
-def boot_index(clusters: np.ndarray, draws: int, seed: int) -> list[np.ndarray]:
+def boot_index(clusters: list[str], draws: int, seed: int) -> list[list[int]]:
     """State-cluster bootstrap: each draw resamples states with replacement, carrying all their rows."""
-    rng = np.random.default_rng(seed)
-    uniq = np.unique(clusters)
-    rows = {c: np.flatnonzero(clusters == c) for c in uniq}
+    import random
+    rng = random.Random(seed)
+    uniq = sorted(set(clusters))
+    rows: dict[str, list[int]] = {}
+    for i, c in enumerate(clusters):
+        rows.setdefault(c, []).append(i)
     out = []
     for _ in range(draws):
-        pick = rng.choice(uniq, size=len(uniq), replace=True)
-        out.append(np.concatenate([rows[c] for c in pick]))
+        idx: list[int] = []
+        for c in (rng.choice(uniq) for _ in uniq):
+            idx += rows[c]
+        out.append(idx)
     return out
 
 
 def ci(vals: list[float]) -> list[float]:
-    return [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))]
+    return [_pct(vals, 2.5), _pct(vals, 97.5)]
 
 
 def band_reading(point: float, lo: float, hi: float, band=(0.70, 0.90)) -> str:
@@ -171,10 +196,14 @@ def band_reading(point: float, lo: float, hi: float, band=(0.70, 0.90)) -> str:
     return "inconclusive"
 
 
-def level_block(y, qs: dict, clusters, boots, scale) -> dict:
+def scaled(q: list[list[float]], s: list[float]) -> list[list[float]]:
+    return [[x * f for x in row] for row, f in zip(q, s)]
+
+
+def level_block(y: list[float], qs: dict, boots: list[list[int]], shr: list[float]) -> dict:
     """Per arm: point summaries, bootstrap intervals; and the paired D-336 minus freeze-3 comparison."""
     out: dict = {"arms": {}}
-    stats = {a: row_stats(y, scale(q)) for a, q in qs.items()}
+    stats = {a: row_stats(y, scaled(q, shr)) for a, q in qs.items()}
     for a, st in stats.items():
         pt = summary(st)
         bs = [summary(st, b) for b in boots]
@@ -183,18 +212,18 @@ def level_block(y, qs: dict, clusters, boots, scale) -> dict:
     if "d336" in stats and "freeze3" in stats:
         d, f = stats["d336"], stats["freeze3"]
 
+        def pick(v, idx):
+            return v if idx is None else [v[i] for i in idx]
+
         def dist(st, idx=None):
-            v = st["in80"] if idx is None else st["in80"][idx]
-            return abs(v.mean() - 0.8) * 100
+            return abs(_mean(pick(st["in80"], idx)) - 0.8) * 100
 
         def wrel(idx=None):
-            a, b = (d["wis"], f["wis"]) if idx is None else (d["wis"][idx], f["wis"][idx])
-            return a.mean() / b.mean() - 1
+            return _mean(pick(d["wis"], idx)) / _mean(pick(f["wis"], idx)) - 1
         dd = [dist(d, b) - dist(f, b) for b in boots]
         wr = [wrel(b) for b in boots]
-        out["paired"] = {"coverage80_distance_points_d336_minus_freeze3": float(dist(d) - dist(f)), "interval95": ci(dd),
-                         "one_sided_lower95": float(np.percentile(dd, 5)),
-                         "wis_relative_d336_vs_freeze3": float(wrel()), "wis_relative_interval95": ci(wr)}
+        out["paired"] = {"coverage80_distance_points_d336_minus_freeze3": dist(d) - dist(f), "interval95": ci(dd),
+                         "one_sided_lower95": _pct(dd, 5), "wis_relative_d336_vs_freeze3": wrel(), "wis_relative_interval95": ci(wr)}
     return out
 
 
@@ -205,73 +234,105 @@ def evaluate(reg: dict, fc: dict[str, dict], shares: dict, obs: dict, month: int
     seed = sec["bootstrap"]["seed"]
     arms = list(fc)
     sh = shares["shares"]
+    m = str(month)
     # ---- county rows: in every arm's forecast, in the outcome file, with a share (sealed rows never reached here)
     common = set.intersection(*(set(d["counties"]) for d in fc.values()))
     geo = sorted(g for g in obs["county"] if g in common and g[:2] in sh)
     drops = {"forecast_counties_not_in_outcome_file": len(common - set(obs["county"])),
              "outcome_counties_not_in_forecast": len(set(obs["county"]) - common)}
     base = fc[arms[0]]["counties"]
-    y = np.array([obs["county"][g]["units"] for g in geo], float)
-    cl = np.array([g[:2] for g in geo])
-    s_pri = np.array([sh[g[:2]][str(month)]["share"] for g in geo])
-    s_sen = np.array([sh[g[:2]][str(month)]["share_2022_2024"] for g in geo])
-    env = {k: np.array([sh[g[:2]][str(month)]["envelope"][k] for g in geo]) for k in ("p10", "p25", "p75", "p90")}
-    qa = {a: np.array([[fc[a]["counties"][g]["2026"][k] for k in QK] for g in geo], float) for a in arms}
+    y = [float(obs["county"][g]["units"]) for g in geo]
+    cl = [g[:2] for g in geo]
+    cap = SHARE_CAP
+    s_pri = [min(cap, sh[g[:2]][m]["share"]) for g in geo]
+    s_sen = [min(cap, sh[g[:2]][m]["share_2022_2024"]) for g in geo]
+    env = [sh[g[:2]][m]["envelope"] for g in geo]
+    qa = {a: [[float(fc[a]["counties"][g]["2026"][k]) for k in QK] for g in geo] for a in arms}
     boots = boot_index(cl, draws, seed)
-    res: dict = {"month": month, "rows": {"county": len(geo), "county_states": int(len(np.unique(cl))), **drops}}
-    res["county"] = level_block(y, qa, cl, boots, lambda q: q * s_pri[:, None])
+    res: dict = {"month": month, "rows": {"county": len(geo), "county_states": len(set(cl)), **drops}}
+    res["county"] = level_block(y, qa, boots, s_pri)
     # ---- guard G-A: per group (county type, census region, as-of size band), 80% county coverage per arm
     groups = {"county_type": [base[g]["type"] for g in geo], "census_region": [REGION.get(g[:2], "other") for g in geo],
               "size_band": [size_band(base[g]["t5"]) for g in geo]}
     gmin = sec["groups"]["min_rows"], sec["groups"]["min_states"]
     res["groups"] = {}
     flags = []
+    ga_rows: dict[str, list] = {M_DIST: [], M_NOWORSE: []}
     for gname, lab in groups.items():
-        lab = np.array(lab)
         res["groups"][gname] = {}
         for v in sorted(set(lab)):
-            idx = np.flatnonzero(lab == v)
-            cell = {"rows": int(len(idx)), "states": int(len(np.unique(cl[idx])))}
-            if cell["rows"] < gmin[0] or cell["states"] < gmin[1]:
-                cell["reading"] = "too few rows or states to read (reported, never flagged)"
-            gb = boot_index(cl[idx], draws, seed + 1)
+            idx = [i for i, x in enumerate(lab) if x == v]
+            gcl = [cl[i] for i in idx]
+            cell: dict = {"rows": len(idx), "states": len(set(gcl))}
+            small = cell["rows"] < gmin[0] or cell["states"] < gmin[1]
+            if small:
+                cell["note"] = "too few rows or states to read (reported, never flagged)"
+            gb = boot_index(gcl, draws, seed + 1)
             for a in arms:
-                st = row_stats(y[idx], qa[a][idx] * s_pri[idx, None])
-                pt = st["in80"].mean()
-                lo, hi = ci([st["in80"][b].mean() for b in gb])
+                st = row_stats([y[i] for i in idx], scaled([qa[a][i] for i in idx], [s_pri[i] for i in idx]))
+                pt = _mean(st["in80"])
+                lo, hi = ci([_mean([st["in80"][i] for i in b]) for b in gb])
                 r = band_reading(pt, lo, hi)
-                cell[a] = {"coverage80": float(pt), "interval95": [lo, hi], "coverage50": float(st["in50"].mean()),
-                           "median_log_error": float(np.median(st["err"])), "reading": r}
-                if a == "d336" and r == "inconsistent" and "reading" not in cell:
+                cell[a] = {"coverage80": pt, "interval95": [lo, hi], "coverage50": _mean(st["in50"]),
+                           "median_log_error": _median(st["err"]), "reading": r}
+                if a == "d336" and r == "inconsistent" and not small:
                     flags.append(f"{gname}={v}")
+            if not small and "d336" in cell and "freeze3" in cell:
+                unit = f"2026-ytd|{gname}={v}"
+                dd = abs(cell["d336"]["coverage80"] - 0.8) * 100
+                ga_rows[M_DIST].append({"unit": unit, "phase": "expansion", "d": dd})
+                ga_rows[M_NOWORSE].append({"unit": unit, "phase": "expansion", "d": dd - abs(cell["freeze3"]["coverage80"] - 0.8) * 100})
             res["groups"][gname][v] = cell
     # ---- state level: states whose year-to-date file row survived the seal, in every arm
     sgeo = sorted(s for s in obs["state"] if all(s in d["states"] for d in fc.values()) and s in sh)
     if sgeo:
-        ys = np.array([obs["state"][s]["units"] for s in sgeo], float)
-        ss = np.array([sh[s][str(month)]["share"] for s in sgeo])
-        qs = {a: np.array([[fc[a]["states"][s]["2026"][k] for k in QK] for s in sgeo], float) for a in arms}
-        sb = boot_index(np.array(sgeo), draws, seed + 2)
-        res["state"] = level_block(ys, qs, np.array(sgeo), sb, lambda q: q * ss[:, None])
+        ys = [float(obs["state"][s]["units"]) for s in sgeo]
+        qs = {a: [[float(fc[a]["states"][s]["2026"][k]) for k in QK] for s in sgeo] for a in arms}
+        res["state"] = level_block(ys, qs, boot_index(sgeo, draws, seed + 2), [min(cap, sh[s][m]["share"]) for s in sgeo])
     res["rows"]["states"] = len(sgeo)
     # ---- sensitivities (reported, never gating)
     sens: dict = {}
-    sens["share_2022_2024"] = {a: summary(row_stats(y, qa[a] * s_sen[:, None])) for a in arms}
-    sens["share_envelope"] = {a: summary(row_stats(y, qa[a] * s_pri[:, None], lo80=qa[a][:, 1] * env["p10"], hi80=qa[a][:, 17] * env["p90"],
-                                                    lo50=qa[a][:, 4] * env["p25"], hi50=qa[a][:, 14] * env["p75"])) for a in arms}
-    rep = np.array([obs["county"][g]["rep_units"] for g in geo], dtype=object)
-    full = np.array([r is not None and (yy == 0 or r >= 0.9 * yy) for r, yy in zip(rep, y)])
-    idx = np.flatnonzero(full)
-    sens["reported_90pct_subset"] = {a: summary(row_stats(y[idx], qa[a][idx] * s_pri[idx, None])) for a in arms}
-    tot_u = float(sum(obs["county"][g]["units"] for g in geo))
-    tot_r = float(sum((obs["county"][g]["rep_units"] or 0) for g in geo))
+    sens["share_2022_2024"] = {a: summary(row_stats(y, scaled(qa[a], s_sen))) for a in arms}
+    sens["share_envelope"] = {a: summary(row_stats(y, scaled(qa[a], s_pri),
+                                                   r80=[(q[1] * e["p10"], q[17] * e["p90"]) for q, e in zip(qa[a], env)],
+                                                   r50=[(q[4] * e["p25"], q[14] * e["p75"]) for q, e in zip(qa[a], env)])) for a in arms}
+    rep = [obs["county"][g]["rep_units"] for g in geo]
+    idx = [i for i, (r, v) in enumerate(zip(rep, y)) if r is not None and (v == 0 or r >= 0.9 * v)]
+    sens["reported_90pct_subset"] = {a: summary(row_stats([y[i] for i in idx], scaled([qa[a][i] for i in idx], [s_pri[i] for i in idx])))
+                                     for a in arms} if idx else {"rows": 0}
+    tot_u = sum(y)
+    tot_r = float(sum(r or 0 for r in rep))
     sens["imputed_share_of_units"] = 1 - tot_r / tot_u if tot_u else None
-    if len(arms) == 2:
+    if "d336" in fc and "freeze3" in fc:
         p50 = [abs(fc["d336"]["counties"][g]["2026"]["p50"] - fc["freeze3"]["counties"][g]["2026"]["p50"]) / (fc["freeze3"]["counties"][g]["2026"]["p50"] + 1) for g in geo]
-        sens["median_check_max_relative_p50_difference"] = float(max(p50)) if p50 else None
+        sens["median_check_max_relative_p50_difference"] = max(p50) if p50 else None
     res["sensitivity"] = sens
     res["readings"] = readings(reg, res, flags)
+    res["per_phase"] = per_phase_block(reg, res, ga_rows)
+    if res["per_phase"]["unaddressed_flags"] and res["readings"]["primary"] == "consistent":
+        res["readings"]["primary"] = "consistent, flagged"
+        res["readings"]["production"] = reg["pass_bar"]["fallback"]["flagged"]
     return res
+
+
+def per_phase_block(reg: dict, res: dict, ga_rows: dict) -> dict:
+    """Guard G-A through pipeline/per_phase.py: the pooled period plus every group as a unit, with the gate's pooled
+    readings as pooled_pass; a raised flag stays unaddressed until a written response is added to the result."""
+    from pipeline.per_phase import per_phase_report, unaddressed_flags
+    spec = reg["guards"]["G-A"]["per_phase"]
+    rd = res["readings"]
+    pooled = {M_DIST: rd.get("P1_d336_county_coverage80_in_70_90") == "consistent",
+              M_NOWORSE: rd.get("P2_no_worse_than_freeze3_by_3_points") == "consistent"}
+    reps = []
+    arms = res["county"]["arms"]
+    if "d336" in arms and "freeze3" in arms:
+        d0 = abs(arms["d336"]["coverage80"] - 0.8) * 100
+        top = {M_DIST: d0, M_NOWORSE: res["county"]["paired"]["coverage80_distance_points_d336_minus_freeze3"]}
+        for mtr in spec["metrics"]:
+            rows = [{"unit": "2026-ytd", "phase": "expansion", "d": top[mtr]}, *ga_rows[mtr]]
+            reps.append(per_phase_report(rows, metric=mtr, margin=spec["margins"][mtr], pooled_pass=pooled[mtr]))
+    return {"reports": reps, "unaddressed_flags": unaddressed_flags(reps, {}),
+            "rule": "a raised flag is answered in writing under guards.G-A.<metric>.response of this result before any wording changes"}
 
 
 def readings(reg: dict, res: dict, flags: list[str]) -> dict:
@@ -383,13 +444,14 @@ def score(root: Path, mode: str, fixture: Path | None) -> dict:
 
 def _fixture(clone: Path, fixture: Path, fc: dict, month: int, seed: int = 189) -> None:
     """Synthetic year-to-date files in the BPS layout (no real value): each county's annual median x 0.7 x lognormal noise."""
-    rng = np.random.default_rng(seed)
+    import random
+    rng = random.Random(seed)
     (fixture / "County").mkdir(parents=True)
     (fixture / "State").mkdir(parents=True)
     hdr = "Survey,FIPS,FIPS,Region,Division,County,,1-unit\nDate,State,County,Code,Code,Name,Bldgs,Units,Value\n \n"
     rows, st = [], {}
     for g, c in sorted(fc["counties"].items()):
-        u = int(round(c["2026"]["p50"] * 0.7 * math.exp(rng.normal(0, 0.6))))
+        u = int(round(c["2026"]["p50"] * 0.7 * math.exp(rng.gauss(0, 0.6))))
         st[g[:2]] = st.get(g[:2], 0) + u
         meas = [0, u, 0] + [0] * 9
         rows.append(",".join([f"{YEAR}{month:02d}", g[:2], g[2:], "1", "1", "Dummy County", *map(str, meas + meas)]))
@@ -436,21 +498,28 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
                     v[y] = {k: round(math.expm1(m + 1.2 * (math.log1p(x) - m)), 2) for k, x in v[y].items()}
         (clone / F.forecast_path("d336")).write_text(json.dumps(d, sort_keys=True) + "\n")
         F.append_ledger("d336", clone)
+        # the clone's copy of the registration gets dummy G-E readings, its G-F dry_run_commit (the cloned commit) and
+        # status REGISTERED, so the shared unlock lints and accepts it there; the repository's registration is untouched
         reg = U.registration(clone)
-        audit = {"experiment": "E-189", "status": "DRY RUN DUMMY", "components": [
-            {"id": c["id"], "relevant": True, "development_by_phase": {ph: {"county_coverage80": "dummy"} for ph in ("expansion", "bust", "turn")}}
-            for c in reg["arms_spec"]["d336"]["components"]]}
-        (clone / U.AUDIT).write_text(json.dumps(audit, indent=1) + "\n")
-        rc = commit_push(clone, [F.forecast_path("d336"), F.LEDGER, U.AUDIT], "E-189 dry run: dummy D-336 forecast and audit", branch)
-        step("commit and push the dummy arm through the hooks (Rules Gate, gitleaks)", True, rc)
-        review = {"commit": rc, "experiment": "E-189", "reviewer": "dry run dummy", "verdict": "dummy"}
+        for row in reg["guards"]["G-E"]["component_audit"]:
+            row["readings"] = {k: 0.0 for k in row["readings"]}
+        reg["guards"]["G-F"]["dry_run_commit"] = head
+        reg["status"] = "REGISTERED (dry-run clone copy with dummy G-E readings; never in the repository)"
+        (clone / U.REGISTRATION).write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
+        rc = commit_push(clone, [F.forecast_path("d336"), F.LEDGER, U.REGISTRATION], "E-189 dry run: dummy D-336 forecast and registration copy", branch)
+        step("commit and push through the hooks (Rules Gate with gitleaks and the R20 lint)", True, rc)
+        bad = subprocess.run(["uv", "run", "--frozen", "python", "-m", "pipeline.e189_unlock", "check", "dry_run"], cwd=clone, capture_output=True, text=True)
+        step("unlock refused before the review record and unlock exist", bad.returncode != 0, bad.stdout[-400:])
+        review = {"commit": rc, "reviewer": "DRY RUN DUMMY (throwaway clone; never in the repository)",
+                  "date": dt.date.today().isoformat(), "findings": [], "verdict": "cleared for scoring"}
         (clone / U.REVIEWS).mkdir(parents=True, exist_ok=True)
         (clone / U.REVIEWS / f"{rc}.json").write_text(json.dumps(review, indent=1) + "\n")
         commit_push(clone, [f"{U.REVIEWS}/{rc}.json"], "E-189 dry run: dummy review record", branch)
-        unlock = U.expected_fields(clone, "dry_run") | {"decision": "D-337", "reviewed_commit": rc}
+        unlock = U.expected_fields(clone, "dry_run") | {"decision": "D-337", "scoring_commit": rc}
         (clone / U.UNLOCK).write_text(json.dumps(unlock, indent=1) + "\n")
         uc = commit_push(clone, [U.UNLOCK], "E-189 dry run: scoring unlock (mode dry_run)", branch)
-        step("unlock commit through the hooks (gitleaks on the SHA-256 manifest)", True, uc)
+        ok = subprocess.run(["uv", "run", "--frozen", "python", "-m", "pipeline.e189_unlock", "check", "dry_run"], cwd=clone, capture_output=True, text=True)
+        step("unlock commit through the hooks (gitleaks on the SHA-256 manifest); the shared unlock accepts it", ok.returncode == 0, uc + " " + ok.stdout[-600:])
         _fixture(clone, fixture, f3, month=9)
         env_cmd = ["uv", "run", "--frozen", "python", "-m", "pipeline.e189_score", "score", "--mode", "dry_run", "--fixture", str(fixture)]
         p = subprocess.run(env_cmd, cwd=clone, capture_output=True, text=True)

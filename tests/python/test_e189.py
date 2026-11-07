@@ -1,0 +1,272 @@
+"""E-189 (D-337): the refusing reader, the scorer's metrics and readings, the frozen records and the dry-run record.
+No network: every outcome path is checked to refuse before any request, and the metrics run on synthetic numbers."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import math
+import random
+
+import pytest
+
+from pipeline import e189_forecasts as F
+from pipeline import e189_score as S
+from pipeline import e189_shares as SH
+from pipeline import e189_unlock as U
+
+ROOT = Path(__file__).resolve().parents[2]
+REG = json.loads((ROOT / U.REGISTRATION).read_text())
+_WORDS = ["eng" + "ine", "pred" + "ict", "algo" + "rithm", "sm" + "art", "propri" + "etary", "guar" + "antee", "ma" + "gic", "black " + "box",
+          "ai-" + "powered", "compe" + "titor", "out" + "reach"]  # split so the copy checks do not flag this list
+BANNED = re.compile("|".join(_WORDS) + "|\u2014|\u2013", re.I)
+E189_FILES = ["docs/E189-REGISTRATION.md", U.REGISTRATION, "pipeline/e189_score.py", "pipeline/e189_unlock.py",
+              "pipeline/e189_shares.py", "pipeline/e189_forecasts.py", "tests/python/test_e189.py"]
+
+
+# ---------------------------------------------------------------------------------------------------- registration
+
+def test_registration_passes_protocol_v2():
+    from pipeline import protocol_v2 as P
+    assert P.check_registration(REG) == []
+    assert REG["experiment"] == "E-189" and REG["gate"] == "report_only"
+    assert REG["protocol_sha256"] == hashlib.sha256((ROOT / U.PROTOCOL).read_bytes()).hexdigest()
+
+
+def test_guards_block_covers_g_a_to_g_g():
+    assert sorted(REG["guards"]) == ["G-A", "G-B", "G-C", "G-D", "G-E", "G-F", "G-G"]
+    assert "freeze-3 ranges" in REG["guards"]["G-C"]["note"]
+    assert REG["guards"]["G-G"] == {**REG["guards"]["G-G"], "review_record": "validation/reviews/<commit>.json", "required": True}
+
+
+def test_experiment_entry_points_at_the_registration():
+    e = next(x for x in json.loads((ROOT / "validation/experiments.json").read_text())["experiments"] if x["id"] == "E-189")
+    assert e["registration"] == U.REGISTRATION and e["decision"] == "pending" and "D-337" in e["decisions"]
+
+
+def test_no_banned_words_or_long_dashes_in_e189_files():
+    for rel in E189_FILES:
+        text = (ROOT / rel).read_text()
+        assert not BANNED.search(text), f"{rel}: {BANNED.search(text).group(0)!r}"
+
+
+# ------------------------------------------------------------------------------------------------- frozen records
+
+def test_freeze3_forecast_is_frozen_and_registered():
+    rel = F.forecast_path("freeze3")
+    body = (ROOT / rel).read_bytes()
+    assert hashlib.sha256(body).hexdigest() == REG["arms_spec"]["freeze3"]["sha256"]
+    assert F.ledger_row("freeze3") is not None
+    doc = json.loads(body)
+    assert doc["origin"] == 2025 and doc["years"] == ["2026", "2027"] and doc["settings"]["first_report_year"] == 2026
+    assert doc["settings"]["baseline_e188"] is None and doc["settings"]["pins"] == []
+    c = next(iter(doc["counties"].values()))
+    assert list(c["2026"]) == list(S.QK)
+    assert all(c["2026"][a] <= c["2026"][b] for a, b in zip(S.QK, S.QK[1:]))
+
+
+def test_forecast_ledger_still_checks():
+    from pipeline import forecast_ledger
+    assert forecast_ledger.check() == []
+
+
+def test_shares_read_only_2015_2024_names():
+    names = SH.input_files()
+    assert len(names) == 130
+    assert all(re.fullmatch(r"st(1[5-9]|2[0-4])(0[1-9]|1[0-2])y\.txt|st20(1[5-9]|2[0-4])a\.txt", n) for n in names)
+    doc = json.loads((ROOT / U.SHARES).read_text())
+    assert hashlib.sha256((ROOT / U.SHARES).read_bytes()).hexdigest() == REG["ytd_conversion"]["shares_sha256"]
+    assert all(not re.search(r"(st|co)(25|26)\d\d", n) for n in doc["inputs"])
+    for s, rows in doc["shares"].items():
+        assert set(rows) == {str(m) for m in range(1, 13)}
+        assert 0 < rows["1"]["share"] < rows["6"]["share"] < rows["12"]["share"] < 1.2
+
+
+def test_share_table_rules():
+    r = {"state": {s: {m: {} for m in range(1, 13)} for s in SH.STATES}, "national": {m: {y: 0.5 for y in SH.YEARS} for m in range(1, 13)}}
+    for y in SH.YEARS:
+        r["state"]["42"][9][y] = 0.70 + 0.01 * (y - 2015)
+    for y in (2020, 2021, 2022):
+        r["state"]["10"][9][y] = 0.9
+    t = SH.share_table(r)
+    assert t["42"]["9"]["share"] == pytest.approx(0.745) and t["42"]["9"]["basis"] == "state"
+    assert t["10"]["9"]["share"] == 0.5 and t["10"]["9"]["basis"].startswith("national")
+    assert t["42"]["9"]["share_2022_2024"] == pytest.approx(0.78)
+    assert t["42"]["9"]["envelope"]["p10"] < t["42"]["9"]["share"] < t["42"]["9"]["envelope"]["p90"]
+
+
+# ---------------------------------------------------------------------------------------------------- refusal
+
+def test_unlock_is_absent_and_every_outcome_path_refuses(monkeypatch):
+    assert not (ROOT / U.UNLOCK).exists() and not (ROOT / U.RESULT).exists() and not (ROOT / U.STARTED).exists()
+    assert U.unlock_problem() is not None
+    from pipeline import g1_data, http
+    monkeypatch.setattr(g1_data, "listing", lambda *a, **k: pytest.fail("listing fetched before the unlock"))
+    monkeypatch.setattr(http, "download", lambda *a, **k: pytest.fail("download before the unlock"))
+    with pytest.raises(U.OutcomeRefused):
+        S.outcome_files(ROOT, "score", None)
+    with pytest.raises(U.OutcomeRefused):
+        S.parse_outcomes(ROOT, "score", {"files": {}})
+    with pytest.raises(SystemExit, match="refused"):
+        S.score(ROOT, "score", None)
+
+
+def test_registration_is_a_draft_until_g_e_and_g_f_are_filled():
+    """R20 scope: a draft is never scored. The draft carries pending G-E readings (D-336 build) and G-F's commit."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("prereg_lint", ROOT / "tools/prereg_lint.py")
+    lint = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lint)
+    g = REG["guards"]
+    if REG["status"].upper().startswith("DRAFT"):
+        assert lint.scope(U.REGISTRATION, REG) == "draft"
+        probs = lint.lint_record(REG)
+        assert probs and all(p.startswith(("G-E", "G-F")) for p in probs), probs
+    else:
+        assert lint.lint_record(REG) == []
+    assert g["G-C"]["primary_arm"] == "d336" and g["G-C"]["fallback_arm"] == "freeze3"
+    assert {a["id"] for a in g["G-B"]["arms"]} == set(REG["arms"])
+
+
+def _root(tmp_path: Path) -> Path:
+    """A copy of the files the E-189 checks read (no seal or locked file)."""
+    r = tmp_path / "repo"
+    for rel in [*U.CODE_MANIFEST, U.REGISTRATION, F.forecast_path("freeze3"), F.LEDGER]:
+        (r / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / rel, r / rel)
+    d = json.loads((r / F.forecast_path("freeze3")).read_text()) | {"arm": "d336"}
+    (r / F.forecast_path("d336")).write_text(json.dumps(d, sort_keys=True) + "\n")
+    F.append_ledger("d336", r)
+    return r
+
+
+def test_e189_checks_on_top_of_the_shared_unlock(tmp_path, monkeypatch):
+    r = _root(tmp_path)
+    monkeypatch.setattr(U, "unlock_problems", lambda *a, **k: [])  # the shared helper has its own tests (D-338)
+    rec = U.expected_fields(r, "dry_run") | {"decision": "D-337", "scoring_commit": "0" * 40}
+    (r / U.UNLOCK).write_text(json.dumps(rec))
+    assert U.unlock_problem(r, "dry_run") is None
+    assert "mode" in U.unlock_problem(r, "score")  # a dry-run unlock never scores
+    (r / F.forecast_path("d336")).write_text("{}\n")
+    assert "SHA-256 differs" in U.unlock_problem(r, "dry_run")
+    rec["arms"]["d336"] = U.sha(r / F.forecast_path("d336"))
+    (r / U.UNLOCK).write_text(json.dumps(rec))
+    assert "not frozen" in U.unlock_problem(r, "dry_run")
+    real = U.expected_fields(r, "score") | {"decision": "D-337", "scoring_commit": "0" * 40}
+    (r / U.UNLOCK).write_text(json.dumps(real))
+    assert "dry run" in U.unlock_problem(r, "score")
+
+
+# ------------------------------------------------------------------------------------------------------ metrics
+
+def test_latest_month():
+    c = {"co2603y.txt": "", "co2606y.txt": "", "co2609y.txt": ""}
+    s = {"st2606y.txt": "", "st2607y.txt": "", "st2609y.txt": "", "st2610y.txt": ""}
+    assert S.latest_month(c, s) == 9
+    assert S.latest_month({}, s) is None
+
+
+def test_wis_is_zero_for_a_point_mass_and_grows_with_error():
+    q = [10.0] * 19
+    assert S.wis_log(10.0, q) == pytest.approx(0)
+    assert S.wis_log(30.0, q) > S.wis_log(12.0, q) > 0
+
+
+def test_band_reading():
+    assert S.band_reading(0.8, 0.75, 0.85) == "consistent"
+    assert S.band_reading(0.6, 0.55, 0.65) == "inconsistent"
+    assert S.band_reading(0.68, 0.62, 0.74) == "inconclusive"
+
+
+def _synthetic(n_states=20, per=40, seed=3, width=1.0):
+    rng = random.Random(seed)
+    fc = {a: {"counties": {}, "states": {}} for a in ("freeze3", "d336")}
+    obs = {"county": {}, "state": {}}
+    shares = {"shares": {}}
+    for i in range(n_states):
+        s = f"{i + 1:02d}"
+        shares["shares"][s] = {"9": {"share": 0.75, "share_2022_2024": 0.74, "envelope": {"p10": 0.7, "p25": 0.72, "p75": 0.78, "p90": 0.8}}}
+        tot = 0
+        for j in range(per):
+            g = f"{s}{j:03d}"
+            m = float(rng.randint(5, 500))
+            z = ([-1.645, -1.2816, -1.0364, -0.8416, -0.6745, -0.5244, -0.3853, -0.2533, -0.1257, 0, 0.1257, 0.2533, 0.3853, 0.5244, 0.6745, 0.8416, 1.0364, 1.2816, 1.645])
+            for a, w in (("freeze3", 0.5), ("d336", 0.5 * width)):
+                fc[a]["counties"][g] = {"type": ["rural", "suburban", "urban"][j % 3], "t5": m * 5,
+                                        "2026": {k: math.expm1(math.log1p(m) + w * zz) for k, zz in zip(S.QK, z)}}
+            y = int(round(0.75 * math.expm1(math.log1p(m) + rng.gauss(0, 0.5))))
+            obs["county"][g] = {"units": y, "rep_units": y}
+            tot += y
+        for a in fc:
+            fc[a]["states"][s] = {"2026": {k: float(sum(fc[a]["counties"][f"{s}{j:03d}"]["2026"][k] for j in range(per))) for k in S.QK}}
+        obs["state"][s] = {"units": tot, "rep_units": tot}
+    return fc, shares, obs
+
+
+def test_evaluate_on_synthetic_data_reads_consistent():
+    fc, shares, obs = _synthetic()
+    res = S.evaluate(REG, fc, shares, obs, 9, draws=200)
+    c = res["county"]["arms"]["d336"]
+    assert 0.7 < c["coverage80"] < 0.9 and res["rows"]["county"] == 800 and res["rows"]["county_states"] == 20
+    assert res["readings"]["protocol_v2_result"] == "INSUFFICIENT EVIDENCE"
+    assert res["readings"]["primary"] == "consistent" and res["readings"]["production"].startswith("D-336 ranges stay")
+    assert set(res["groups"]) == {"county_type", "census_region", "size_band"}
+    assert res["sensitivity"]["median_check_max_relative_p50_difference"] == pytest.approx(0, abs=1e-9)
+
+
+def test_evaluate_reads_inconsistent_and_falls_back_to_freeze3_ranges():
+    fc, shares, obs = _synthetic(width=0.25)  # D-336 ranges far too narrow
+    res = S.evaluate(REG, fc, shares, obs, 9, draws=200)
+    assert res["readings"]["primary"] == "inconsistent"
+    assert "freeze-3 ranges" in res["readings"]["production"]
+
+
+def test_evaluate_is_insufficient_below_the_minimum_counts():
+    fc, shares, obs = _synthetic(n_states=5, per=10)
+    res = S.evaluate(REG, fc, shares, obs, 9, draws=50)
+    assert res["readings"]["primary"] == "INSUFFICIENT EVIDENCE"
+    assert res["readings"]["production"].startswith("no change")
+
+
+# ---------------------------------------------------------------------------------------------------- dry run
+
+def test_dry_run_record_passed_on_a_commit_of_this_history():
+    p = ROOT / U.DRY_RUN
+    if not p.exists():
+        pytest.skip("no dry-run record yet (make e189-dry-run)")
+    d = json.loads(p.read_text())
+    assert d["result"] == "pass" and all(s["ok"] for s in d["steps"])
+    assert subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", d["commit"], "HEAD"]).returncode == 0
+    names = " ".join(s["step"] for s in d["steps"])
+    for need in ("tracks origin/phase3/cross-validation", "gitleaks", "marker commit and push", "second run is refused", "never unlocks a real score"):
+        assert need in names
+
+
+def test_gitleaks_exception_is_narrow(tmp_path):
+    """A SHA-256 keyed by a path is allowed only in the E-188 and E-189 manifests; any other finding there is still found."""
+    exe = shutil.which("gitleaks")
+    if not exe:
+        pytest.skip("gitleaks not installed")
+    hexval = hashlib.sha256(b"e189").hexdigest()
+    key = "zq8RkT2v" + "Xw9LpN4s" + "Yb7HcM1d" + "Fg6JeA3u"  # a made-up key, split so this file is not itself a finding
+    body = json.dumps({"code_manifest": {"pipeline/source_access.py": hexval}, "api_key": key}, indent=1)
+    manifests = ("validation/accuracy/e189_scoring_unlock.json", "validation/accuracy/e189_scoring_started.json",
+                 "validation/accuracy/e189/dry_run.json", "validation/accuracy/e188_scoring_unlock.json")
+    for rel in (*manifests, "validation/accuracy/other.json"):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text(body)
+    shutil.copyfile(ROOT / ".gitleaks.toml", tmp_path / ".gitleaks.toml")
+    rep = tmp_path.parent / f"{tmp_path.name}-report.json"
+    subprocess.run([exe, "dir", ".", "--config", ".gitleaks.toml", "--no-banner", "--report-format", "json", "--report-path", str(rep),
+                    "--exit-code", "0"], cwd=tmp_path, capture_output=True, check=True)
+    found: dict[str, set] = {}
+    for f in json.loads(rep.read_text()):
+        found.setdefault(f["File"].removeprefix("./"), set()).add(f["Secret"])
+    assert found["validation/accuracy/other.json"] == {hexval, key}
+    for rel in manifests:
+        assert found.get(rel) == {key}, rel

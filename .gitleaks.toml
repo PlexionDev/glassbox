@@ -5,8 +5,11 @@
 [extend]
 useDefault = true
 
+# D-337: targetRules added. Without it gitleaks 8.30 applied this allowlist to the whole file (any finding in these paths was
+# dropped, not only bare SHA-256 values); with it the path AND the value must both match, as D-333 intended.
 [[allowlists]]
 description = "E-188 scoring manifests: SHA-256 values only (D-333)"
+targetRules = ["generic-api-key"]
 condition = "AND"
 paths = ['''^validation/accuracy/e188_scoring_(unlock|started)(_[0-9a-f]{12})?\.json$''']
 regexes = ['''^[0-9a-f]{64}$''']
@@ -16,6 +19,7 @@ regexes = ['''^[0-9a-f]{64}$''']
 # one of those three records AND the matched value is a bare 64-hex SHA-256; every other rule, file and value is scanned.
 [[allowlists]]
 description = "E-189 scoring manifests and dry-run record: SHA-256 values only (D-337)"
+targetRules = ["generic-api-key"]
 condition = "AND"
 paths = ['''^validation/accuracy/e189_scoring_(unlock|started)\.json$''', '''^validation/accuracy/e189/dry_run\.json$''']
 regexes = ['''^[0-9a-f]{64}$''']

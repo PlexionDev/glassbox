@@ -6696,6 +6696,22 @@
      "before_implementation": true
     }
    }
+  },
+  {
+   "id": "E-189",
+   "date": "2026-11-07",
+   "stage": "Fresh check: 2026 year to date (D-337; Paul 2026-11-07, 'Adopt register')",
+   "title": "E-189: freeze-3 and the D-336 ranges against the 2026 county year-to-date permits",
+   "hypothesis": "Today's forecast for 2026 (origin 2025), scaled to January to M by state shares from 2015-2024, is checked against the BPS 2026 county and state year-to-date files (estimates with imputation), M the latest month posted when scoring runs. Two arms: freeze-3 as published (window starting 2026, cli/run.ts --e189-forecast) and the D-336 ranges-only change on freeze-3 points. Registered before any 2026 value was read by E-189 code; earlier reads by E-137, E-141 and G1 are disclosed. Frozen forecasts for 2026 and 2027 in validation/forecast_ledger.jsonl.",
+   "role": "test",
+   "change": "",
+   "decisions": "D-337",
+   "expected": "No expectation on the direction: the year-1 marginal has never been scored; single-year ranges calibrated on five-year windows may be narrow for small counties. Report-only under protocol v2 (one period: INSUFFICIENT EVIDENCE by construction).",
+   "rule": "Primary (D-336 arm): P1 80% county coverage of the share-scaled ranges within 70-90% (consistent if the point is in the band; inconsistent if outside with the state-clustered 95% interval clear of the band); P2 no worse than freeze-3 by more than 3 points in distance from 80% (inconsistent if the one-sided 95% lower bound is above 3). Reading: inconsistent if either is; consistent if both are and no group (county type, census region, size band; at least 30 rows in 5 states) is inconsistent, else consistent, flagged; inconclusive otherwise; INSUFFICIENT EVIDENCE below 100 county rows or 10 states. Fallback if inconsistent: production returns to the freeze-3 ranges. Secondary, never deciding: 50% coverage, state level, median bias, WIS per arm and paired, sensitivities (2022-2024 shares, estimated share envelope, reported-90% subset). Bootstrap 2,000 state-cluster draws, seed 189. Scored once under validation/accuracy/e189_scoring_unlock.json (pipeline/e189_unlock.py).",
+   "registered": "2026-11-07",
+   "protocol": "validation/protocol_v2.json",
+   "registration": "validation/registrations/e189_registration.json",
+   "decision": "pending"
   }
  ]
 }

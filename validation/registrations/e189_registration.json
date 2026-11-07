@@ -1,0 +1,501 @@
+{
+ "status": "DRAFT (R20 scope) 2026-11-07, D-337: every rule is fixed and committed before any 2026 permit value was read for E-189; nothing scored. Two fields are added later, each from data other than 2026: guards.G-F.dry_run_commit (after the dry run) and the guards.G-E development readings (from the D-336 build). Only then does status change to REGISTERED, and the unlock refuses a draft",
+ "protocol": "validation/protocol_v2.json",
+ "protocol_version": "2.3",
+ "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+ "experiment": "E-189",
+ "registered": "2026-11-07",
+ "decision": "D-337",
+ "ruling": {
+  "by": "Paul",
+  "date": "2026-11-07",
+  "verbatim": "Adopt register",
+  "in_reply_to": "Register a test now of today's forecast against the 2026 county permits Census has already published, before anyone looks at them."
+ },
+ "memo": "docs/E189-REGISTRATION.md (where the memo and this file differ, this file governs)",
+ "label": "historical_forecast",
+ "supplied_paths": [],
+ "vintage_label": "strict",
+ "vintage_note": "the forecasts are issued now from the inputs on disk now (BPS annual county files through 2025, ACS 2020-2024, Treasury annual through 2025); the shares read only state files for 2015-2024; no input is dated after its use",
+ "gate": "report_only",
+ "gate_note": "one partial year, one period: protocol v2 needs 4 independent periods for a time-series result and 3 for a calibration group, so the protocol result is INSUFFICIENT EVIDENCE by construction. The E-189 pass bar (pass_bar) gives at most a reading of consistent or inconsistent; it is a registered decision rule for D-336, never a protocol PASS",
+ "scoreboards": [
+  "A"
+ ],
+ "gating": [
+  "A"
+ ],
+ "calibration_gating": false,
+ "candidate": "d336",
+ "benchmark": "freeze3",
+ "arms": [
+  "freeze3",
+  "d336"
+ ],
+ "arms_spec": {
+  "freeze3": {
+   "what": "freeze-3 as published: the production baseline (model-freeze-3 rule, E-188 and every other candidate flag off), production settings and draws, data through 2025",
+   "forecast": "validation/accuracy/e189/forecast_freeze3.json",
+   "sha256": "4a34307afc367b12701e44a5044611af3cbfdc822e989ccc08868b8e2c93e215",
+   "ledger_run_id": "e189-freeze3-origin2025-years2026-2027",
+   "built_at_commit": "856490dc0f55a01413c536fa226004e3b3e3fc6c",
+   "command": "node cli/run.ts --state <S> --e189-forecast <file>",
+   "model_code_sha256": "fb5c3317d79fec802df82b17d38cf50d686841f6846ead0f19eb80d8a9cea75c",
+   "draws": 5000,
+   "seed": 20261014,
+   "counties": 2995,
+   "states": 51,
+   "year_2026_note": "production publishes the window 2027-2031 and simulates 2026 as an unreported bridge year (D-019), so no 2026 figure was ever published. The 2026 forecast scored here is freeze-3's code and settings with the window starting in 2026 (cli/run.ts --e189-forecast): year 1 of the run, its draws calibrated as production calibrates a window. This is stated wherever E-189 is reported",
+   "model_code_note": "model/src at the build commit differs from tag model-freeze-3 only by opt-in code (E-188 and site inventory) that is off here; assumptions and validation/baseline_range_errors.json are unchanged since the tag"
+  },
+  "d336": {
+   "what": "the D-336 ranges-only production change (branch stageF4b/ranges-only), labelled 'adopted after the confirmation result; not independently confirmed': freeze-3 point forecasts (medians unchanged) with the D-336 ranges",
+   "components": [
+    {
+     "id": "C1_units_fix",
+     "what": "range ends and draws mapped on log(x + 1): max(0, (M + 1) exp(q) - 1)"
+    },
+    {
+     "id": "C2_county_residual",
+     "what": "county residual pools by county type x as-of size band (D-207 bins), 200-row floor"
+    },
+    {
+     "id": "C2_state_shock",
+     "what": "one shared state shock per state and draw, empirical pool of long-history state errors"
+    },
+    {
+     "id": "ratio_1993_splice",
+     "what": "the state series splice ratio_1993 for the state shock pool"
+    },
+    {
+     "id": "state_regime_last3_vs_normal",
+     "what": "the regime-conditioned state shock (last3 vs normal)"
+    },
+    {
+     "id": "c4_trough_guard",
+     "what": "the trough guard, where D-336 applies it (it acts on C4's k; freeze-3 points carry no C4, so the audit records whether it is relevant)"
+    }
+   ],
+   "forecast": "validation/accuracy/e189/forecast_d336.json",
+   "sha256": "frozen by the D-336 build before the unlock (see freeze_rule); bound by the unlock and by its ledger row",
+   "ledger_run_id": "e189-d336-origin2025-years2026-2027",
+   "freeze_rule": "built with `pipeline.e189_forecasts build --arm d336 --run-arg <the flags D-336 production uses>` at the D-336 production commit, from data through 2025, and appended to validation/forecast_ledger.jsonl in the same commit, before the unlock; it must cover the same counties and states as freeze-3 and the years 2026 and 2027. Building it reads no 2026 value (the data end in 2025). The unlock refuses while it is missing or not in the ledger",
+   "medians_note": "D-336 leaves the five-year medians unchanged; the result reports the largest relative difference between the arms' 2026 p50 (a year-1 marginal can move slightly when the ranges change the draws' year profile), never gating"
+  }
+ },
+ "test_set": {
+  "outcome": "Census Building Permits Survey (BPS) units authorized, all building sizes (1, 2, 3-4, 5+ summed), estimates with imputation, January to month M of 2026, county year-to-date file and state year-to-date file",
+  "unit": "county (and state) x 2026 year to date",
+  "origins": [
+   2025
+  ],
+  "horizon_years": 1,
+  "last_outcome_year": 2026,
+  "rows": 2995,
+  "rows_note": "counties in the frozen freeze-3 forecast (an upper bound: sealed county-years for 2026, counties not in the 2026 county year-to-date file and any state no_inspection.json masks at scoring are dropped at parse and counted). No 2026 file was opened to count rows",
+  "state_fips": [
+   "01",
+   "02",
+   "04",
+   "05",
+   "06",
+   "08",
+   "09",
+   "10",
+   "11",
+   "12",
+   "13",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51",
+   "53",
+   "54",
+   "55",
+   "56"
+  ],
+  "excluded_counties": [
+   "26081",
+   "37063",
+   "37183"
+  ],
+  "excluded_counties_note": "the protocol's sealed counties (Kent; Durham and Wake). Every county-year pipeline/sealed.py seals for 2026, the Spokane and Montana reserve seals included, is dropped before its measures are read (pipeline/g1_data.py parse_county through pipeline/sealed.py is_sealed); a state holding a sealed county-year in 2026 has no state-level row (parse_state, state_side_sealed). The seal files are read only through that guard and never listed here",
+  "groups": {
+   "all_counties": {
+    "rows": 2995,
+    "clusters": 51
+   }
+  }
+ },
+ "holdout": {
+  "unit": "origin_block",
+  "episodes": [],
+  "states": [],
+  "rule": "the 2026 year to date, read by no E-189 code before the unlock; see exposure_disclosure for earlier reads by other experiments"
+ },
+ "development": {
+  "episodes": [],
+  "states": [],
+  "uses_sealed_or_locked": false,
+  "note": "E-189 fits nothing. The share table reads 2015-2024 state files (inputs, not outcomes); the D-336 components were chosen on E-188 development origins 2005-2020 (D-327)"
+ },
+ "place_specific_exceptions": [
+  {
+   "category": "sealing",
+   "what": "sealed county-years and sealed state-years dropped through pipeline/sealed.py"
+  }
+ ],
+ "seed": 189,
+ "draws": 5000,
+ "margins": {},
+ "noninferiority": [],
+ "outcome_data": {
+  "product": "BPS County year-to-date file https://www2.census.gov/econ/bps/County/co26{MM}y.txt and State year-to-date file https://www2.census.gov/econ/bps/State/st26{MM}y.txt (ASCII, comma separated; layout per https://www2.census.gov/econ/bps/Documentation/cntyasc.pdf and stateasc.pdf, both dated 2022-02-09)",
+  "why_this_product": "the year-to-date files carry late reports, so they are more complete than a sum of the monthly current-month files (BPS methodology: summed monthly data do not give the published year to date; docs/G1-DESIGN.md section 1). From January 2022 county monthly files cover every place in the universe with non-reporters imputed, so 2026 county totals are complete",
+  "months": "January to M of 2026, where M is the latest month m for which both co26{mm}y.txt and st26{mm}y.txt appear on the County and State directory listings when the scorer runs (file names and posting times only); M is recorded with both files' posting times and SHA-256",
+  "unreleased_months": "months after M are not used and not imputed: the forecast is scaled to January to M by the share for month M. If M < 6 the scorer refuses (wait for a later month). The 2026 annual county file is never used by E-189, even if posted; an annual check needs its own registration",
+  "imputed_counts": "the primary outcome is the 'estimates with imputation' block (the same concept as the annual totals the forecasts are built on); the 'reported only' block is used only for the reported share and the reported-90% sensitivity subset. From January 2025 BPS imputes with division-level factors plus CA, FL and TX (before: region level); disclosed beside the result",
+  "revisions": "monthly and year-to-date files are not revised below the regional level; the file as posted at scoring is used and its SHA-256 and posting time recorded",
+  "refusal_pages": "a file answered with a server refusal page is not scored; the run stops (recovery only by a recorded decision)",
+  "access_check": {
+   "file": "validation/accuracy/e189/source_check.json",
+   "checked_utc": "2026-11-07T23:22:42+00:00",
+   "result": "58 of 58 BPS URLs allowed by www2.census.gov/robots.txt for the project User-Agent; terms basis public domain (pipeline/sources.yaml census_bps_county); no email in any request header"
+  }
+ },
+ "ytd_conversion": {
+  "rule": "For county c in state j and quantile level t: F_ytd(c, t) = s_j(M) x F_2026(c, t), with F_2026 the arm's frozen 2026 annual quantile and s_j(M) state j's share for month M from validation/accuracy/e189/shares.json; states the same with the state quantiles. Ranges scale the same way: the year-to-date 80% range is [s q10, s q90], the 50% range [s q25, s q75]. No partial-year widening in the primary reading",
+  "share": "s_j(m) = median over 2015-2024 of YTD_j,y(m) / Annual_j,y (state year-to-date file as first posted over the state annual file, units, estimates with imputation); at least 7 valid years, else the national share (median over years of the ratio of sums over valid states). Counties take their state's share",
+  "shares_file": "validation/accuracy/e189/shares.json",
+  "shares_sha256": "8a95d290cb5f506eeca08acbb5a42f6b0489eb4b66b9f3f748206b0e1c9c7005",
+  "share_inputs": "129 state files 2015-2024 from the G1 fetch (2026-10-19), each checked against validation/g1/provenance.json; st1509y.txt is a server refusal page in that fetch and counts as missing (no refetch); sealed state-years skipped at parse",
+  "states_on_national_share_for_september": [
+   "26",
+   "37",
+   "53"
+  ],
+  "why": [
+   "state, not county: before 2022 a county monthly file tallies only monthly reporters (about a quarter of county-years), so county shares would rest on three years (2022-2024); state monthly files are complete estimates in every year (docs/G1-DESIGN.md)",
+   "the ratio YTD / annual carries the seasonal pattern and the gap between year-to-date files and annual reports, which is exactly the gap between the forecast (an annual total) and the outcome (a year-to-date file)",
+   "median over 10 years, not a mean: one unusual year (2020) does not move it",
+   "no partial-year adjustment in the primary reading: an adjustment would be a strength set by hand (guard G-D). The partial-year uncertainty is read instead from the estimated spread of the share itself (the envelope sensitivity)"
+  ],
+  "sensitivities": {
+   "share_2022_2024": "the same rule over 2022-2024 (after the monthly redesign; at least 2 valid years else national), reported only",
+   "share_envelope": "partial-year widening estimated, not set: 80% range [q10 x p10 of the state's share ratios, q90 x p90], 50% range [q25 x p25, q75 x p75], percentiles of 2015-2024 ratios (type 7), reported only"
+  }
+ },
+ "metrics": {
+  "scale": "log(units + 1), as scoreboard A",
+  "list": [
+   "80% range coverage, county and state",
+   "50% range coverage, county and state",
+   "median bias: median of log((A + 1) / (F50 + 1)), county and state",
+   "WIS on log(x + 1) from the median and the nine central ranges p05-p95 to p45-p55, county and state, per arm",
+   "the paired comparison D-336 minus freeze-3: distance of 80% county coverage from 80% (points) and the WIS ratio minus 1",
+   "zeros: count of actual zeros",
+   "imputed share of the county units",
+   "the largest relative 2026 p50 difference between arms"
+  ],
+  "coverage_rule": "inside means q_lo <= A <= q_hi (ends included)",
+  "bootstrap": {
+   "draws": 2000,
+   "seed": 189,
+   "cluster": "state (every county of a resampled state is carried); county intervals and the paired comparison use the same draws; state level resamples states",
+   "interval": "percentile 95%; the no-worse test uses the one-sided 5th percentile"
+  },
+  "groups": {
+   "min_rows": 30,
+   "min_states": 5,
+   "by": [
+    "county_type (rural, suburban, urban; the production rule)",
+    "census_region (Northeast, Midwest, South, West)",
+    "size_band (as-of 2021-2025 total: under 20, 20-100, 100-1,000, over 1,000)"
+   ]
+  }
+ },
+ "pass_bar": {
+  "primary_arm": "d336",
+  "P1": "D-336 80% county coverage (year-to-date share-scaled ranges, primary share) within 70% to 90%: consistent if the point estimate is in the band; inconsistent if it is outside and the state-clustered 95% interval lies wholly outside the band; inconclusive otherwise",
+  "P2": "D-336 no worse than freeze-3 by more than 3 points: x = |cov80(D-336) - 80| - |cov80(freeze-3) - 80| in points, paired; consistent if x <= 3; inconsistent if the one-sided 95% lower bound of x is above 3; inconclusive otherwise",
+  "band": [
+   0.7,
+   0.9
+  ],
+  "no_worse_points": 3,
+  "primary_reading": "inconsistent if P1 or P2 is inconsistent; consistent if both are consistent and no group is flagged (guard G-A); 'consistent, flagged' if both are consistent and a group is flagged; inconclusive otherwise",
+  "insufficient": {
+   "county_rows": 100,
+   "county_states": 10,
+   "state_rows": 10,
+   "rule": "the primary reading is INSUFFICIENT EVIDENCE if fewer than 100 county rows in fewer than 10 states survive the exclusions, or the D-336 arm is missing (the protocol's calibration-group minimum rows and clusters); the state-level readings are INSUFFICIENT EVIDENCE below 10 states"
+  },
+  "protocol_v2_rule": "protocol v2.3 result INSUFFICIENT EVIDENCE by construction: one origin and one partial outcome year give 1 independent period, below the 4 a time-series result needs and the 3 a calibration group needs (minimum_counts); E-189 can only say consistent with or inconsistent with",
+  "secondary": "every other metric, the freeze-3 arm's own coverage reading, the state level, the groups and the sensitivities are reported beside and never decide",
+  "wording": "one partial year and one period: a reading of 'consistent with' the bar is not a confirmation, and 'inconsistent with' is one year's evidence against it",
+  "fallback": {
+   "consistent": "D-336 ranges stay in production with their label; the label may add 'consistent with the 2026 year to date (E-189)'",
+   "flagged": "D-336 ranges stay for now; the flagged group goes to Paul before any wording changes",
+   "inconclusive": "D-336 ranges stay with their label 'not independently confirmed'; Paul decides",
+   "inconsistent": "production returns to the freeze-3 ranges (the pre-declared fallback, guard G-C), disclosed with this result",
+   "insufficient": "no change; D-336 keeps its label 'not independently confirmed'"
+  }
+ },
+ "exclusions": {
+  "sealed": "pipeline/sealed.py at parse (county-years; state-years holding a sealed county)",
+  "no_inspection": "validation/no_inspection.json lists no masked state now (D-284 lifted the rule for WA, NC, MI and MT on 2026-10-24); the scorer reads pipeline/no_inspection.py masked_fips() when it runs and drops any state it lists then",
+  "reserve_seals": "the Spokane and Montana reserve seals stay closed; any county-year they cover is dropped by the guard; their contents are never opened",
+  "locked_set": "no locked family is a BPS series; validation/locked_test_set.json is never read",
+  "unmatched": "counties not in every arm's forecast or not in the 2026 county year-to-date file are dropped and counted"
+ },
+ "scoring": {
+  "command": "make e189-score (uv run --frozen python -m pipeline.e189_score score)",
+  "unlock": "validation/accuracy/e189_scoring_unlock.json, written only at the scoring commit, checked by the shared pipeline/scoring_unlock.py (experiment, decision, scoring_commit, dry_run_commit, registration, registration_sha256; review record, dry run, branch tracking, clean tree, nothing unreviewed after the scoring commit) and by pipeline/e189_unlock.py (mode, both arms' forecasts frozen in the ledger, the dry-run record passing on unchanged code)",
+  "once": "the scorer refuses if the result or the start marker exists or the marker is in any commit; the marker is committed and pushed before any 2026 value is read",
+  "branch": "a named branch tracking origin/phase3/cross-validation; push with an explicit refspec; a dry-run push must succeed before the marker (D-335)",
+  "result": "validation/accuracy/e189_result.json, committed and pushed by the scorer"
+ },
+ "exposure_disclosure": {
+  "statement": "E-189 code reads no 2026 permit value before the unlock. Earlier work did read some 2026 values, and this registration discloses it",
+  "items": [
+   "E-137 and E-141 (2026-10-18) read the April 2026 state year-to-date files as a momentum signal, and a committed record of E-141 quotes one state's January-April 2026 total",
+   "G1 (E-155, 2026-10-19) downloaded the January-August 2026 county and state monthly files into a local data folder outside this checkout",
+   "while preparing this registration, a search of committed documents displayed that one state January-April 2026 total (the E-141 record); no 2026 file was opened"
+  ],
+  "effect": "neither arm's forecast reads any 2026 value (annual data through 2025; freeze-3 was tagged on 2026-10-23 with no momentum term; the D-336 components were chosen on origins 2005-2020). The exposure cannot move the frozen forecasts; it is disclosed because the 2026 year to date is not untouched"
+ },
+ "prospective_ledger": {
+  "ledger": "validation/forecast_ledger.jsonl (pipeline/forecast_ledger.py, append-only)",
+  "rows": [
+   "e189-freeze3-origin2025-years2026-2027 (this commit)",
+   "e189-d336-origin2025-years2026-2027 (the D-336 build, before the unlock)"
+  ],
+  "years": [
+   2026,
+   2027
+  ],
+  "note": "the 2027 rows are frozen now for a later check; a 2027 test needs its own registration"
+ },
+ "files": [
+  "docs/E189-REGISTRATION.md",
+  "validation/registrations/e189_registration.json",
+  "validation/accuracy/e189/forecast_freeze3.json",
+  "validation/accuracy/e189/shares.json",
+  "validation/accuracy/e189/source_check.json",
+  "pipeline/e189_forecasts.py",
+  "pipeline/e189_shares.py",
+  "pipeline/e189_unlock.py",
+  "pipeline/e189_score.py",
+  "cli/run.ts (--e189-forecast)",
+  "tests/python/test_e189.py",
+  ".gitleaks.toml"
+ ],
+ "adequacy": {
+  "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+  "independent_periods": 1,
+  "macro_episodes_touched": [
+   "M2022"
+  ],
+  "components": [],
+  "pass_possible": null
+ },
+ "guards": {
+  "G-A": {
+   "per_phase": {
+    "metrics": [
+     "county_coverage80_distance_points",
+     "county_coverage80_no_worse_points"
+    ],
+    "unit": "period",
+    "units": [
+     "2026-ytd"
+    ],
+    "phases": {
+     "expansion": [
+      "2026-ytd"
+     ]
+    },
+    "margins": {
+     "county_coverage80_distance_points": 10,
+     "county_coverage80_no_worse_points": 3
+    },
+    "metric_definitions": {
+     "county_coverage80_distance_points": "|80% county coverage of the D-336 share-scaled ranges - 80%| in points (higher is worse; margin 10 = the 70-90% band)",
+     "county_coverage80_no_worse_points": "|cov80(D-336) - 80| - |cov80(freeze-3) - 80| in points (higher is worse; margin 3)"
+    },
+    "phase_rule": "the E-188 phase rule (bust if at least 3 window years lie in 1990-1991 or 2006-2011, expansion if none, turn otherwise) labels the one-year window 2026 expansion; the rule knows only past national busts, so the label is mechanical",
+    "groups": "one period, so the per-phase reading is also made per group: county type, census region and as-of size band, each group a unit of pipeline/per_phase.py per_phase_report with the gate's pooled reading as pooled_pass; a raised flag must be answered in the result (unaddressed_flags)"
+   },
+   "note": "one period, so the per-phase reading is per group: every gating metric is reported by county type, census region and as-of size band, at county and state level; a pooled 'consistent' with any group (at least 30 rows in 5 states) read as inconsistent is flagged ('consistent, flagged') and goes to Paul"
+  },
+  "G-B": {
+   "arms": [
+    {
+     "id": "freeze3",
+     "changes": []
+    },
+    {
+     "id": "d336",
+     "changes": [
+      "D336_ranges"
+     ]
+    }
+   ],
+   "note": "two arms: freeze-3 (benchmark) and D-336 (one production change, the ranges). No point change is in either arm. The D-336 arm is the change as production adopted it; its components are not separated by E-189 and are each audited under G-E, so E-189 says nothing about one component alone"
+  },
+  "G-C": {
+   "primary_arm": "d336",
+   "fallback_arm": "freeze3",
+   "note": "named in advance: if the primary reading is inconsistent, production uses the freeze-3 ranges (pass_bar.fallback)"
+  },
+  "G-D": {
+   "coefficients": [
+    {
+     "name": "seasonal_share_s_j(M)",
+     "source": "estimated_capped",
+     "cap": 1.25,
+     "estimate": "median over 2015-2024 of the state year-to-date file over the annual file, month M (validation/accuracy/e189/shares.json); national share below 7 valid years",
+     "cap_rule": "the scorer clips a share at 1.25 (no share in the table is above 1.06; a year-to-date file above the annual total by a quarter would be a data fault)",
+     "horizons": [
+      "ytd_month_6",
+      "ytd_month_7",
+      "ytd_month_8",
+      "ytd_month_9",
+      "ytd_month_10",
+      "ytd_month_11",
+      "ytd_month_12"
+     ],
+     "tested_horizons": [
+      "ytd_month_1",
+      "ytd_month_2",
+      "ytd_month_3",
+      "ytd_month_4",
+      "ytd_month_5",
+      "ytd_month_6",
+      "ytd_month_7",
+      "ytd_month_8",
+      "ytd_month_9",
+      "ytd_month_10",
+      "ytd_month_11",
+      "ytd_month_12"
+     ],
+     "sensitivity": "2022-2024 shares and the estimated share envelope, reported only",
+     "horizon_note": "a share is estimated for each month 1-12 from 2015-2024 and applied only at the one month M (6-12) the scorer finds posted"
+    }
+   ],
+   "note": "no multiplier set by hand: the share is estimated (median of 2015-2024 ratios, with a fallback rule) with a 2022-2024 sensitivity; the partial-year widening is estimated from the share's own spread, reported only; no coefficient is fitted on 2026; the D-336 pools are empirical. Horizon: E-189 scores year 1 (2026) from origin 2025, the first test of a one-year marginal; the 2027 forecasts are frozen for a later test and not scored here. Not a coefficient but stated here: the range pools of both arms are estimated on five-year windows, and E-189 is the first test of their year-1 marginal (the 2026 draws); nothing in either arm is set from 2026"
+  },
+  "G-E": {
+   "component_audit": [
+    {
+     "component": "D336_ranges",
+     "phase": "expansion",
+     "readings": {
+      "county_coverage80_distance_points": "pending: D-336 development run",
+      "county_coverage80_no_worse_points": "pending: D-336 development run"
+     }
+    },
+    {
+     "component": "C1_units_fix",
+     "phase": "expansion",
+     "readings": {
+      "county_coverage80_distance_points": "pending: D-336 development run",
+      "county_coverage80_no_worse_points": "pending: D-336 development run"
+     }
+    },
+    {
+     "component": "C2_county_residual",
+     "phase": "expansion",
+     "readings": {
+      "county_coverage80_distance_points": "pending: D-336 development run",
+      "county_coverage80_no_worse_points": "pending: D-336 development run"
+     }
+    },
+    {
+     "component": "C2_state_shock",
+     "phase": "expansion",
+     "readings": {
+      "county_coverage80_distance_points": "pending: D-336 development run",
+      "county_coverage80_no_worse_points": "pending: D-336 development run"
+     }
+    },
+    {
+     "component": "ratio_1993_splice",
+     "phase": "expansion",
+     "readings": {
+      "county_coverage80_distance_points": "pending: D-336 development run",
+      "county_coverage80_no_worse_points": "pending: D-336 development run"
+     }
+    },
+    {
+     "component": "state_regime_last3_vs_normal",
+     "phase": "expansion",
+     "readings": {
+      "county_coverage80_distance_points": "pending: D-336 development run",
+      "county_coverage80_no_worse_points": "pending: D-336 development run"
+     }
+    },
+    {
+     "component": "c4_trough_guard",
+     "phase": "expansion",
+     "readings": {
+      "county_coverage80_distance_points": "pending: D-336 development run",
+      "county_coverage80_no_worse_points": "pending: D-336 development run"
+     }
+    }
+   ],
+   "rule": "every row is the D-336 build's development reading on the expansion-phase development origins (2005-2020, already seen; E-188 phase rule), one component at a time on freeze-3 points and for the whole D-336 change, including components that look fine; development data never sets a value or the verdict",
+   "note": "this table lists every D-336 component with its per-phase (expansion, bust, turn) development reading, including components that look fine; the lint and the unlock refuse while any reading is pending"
+  },
+  "G-F": {
+   "dry_run_commit": "pending: set after make e189-dry-run, to the commit it ran on",
+   "dataset": "synthetic 2026 county and state year-to-date files in the BPS layout made from the freeze-3 2026 medians x 0.7 x lognormal noise (seed 189), with a dummy D-336 arm (freeze-3 quantiles widened 1.2 times in log(x + 1)); no real value",
+   "steps": [
+    "commit",
+    "push",
+    "gitleaks",
+    "branch_tracking",
+    "unlock"
+   ],
+   "record": "validation/accuracy/e189/dry_run.json",
+   "note": "make e189-dry-run runs the full scoring path on a dummy dataset in a throwaway clone with its own bare remote (commit, push, hooks with gitleaks, branch tracking, the second-run refusal); its record validation/accuracy/e189/dry_run.json names the commit it ran on, and the unlock refuses if any code-manifest file changed since"
+  },
+  "G-G": {
+   "review_record": "validation/reviews/<commit>.json",
+   "required": true,
+   "note": "the unlock's scoring_commit must have validation/reviews/<scoring_commit>.json, written by the coordinator after an independent review with the verdict 'cleared for scoring'; only the review record, the unlock and the start marker may change after it (pipeline/scoring_unlock.py)"
+  }
+ }
+}
