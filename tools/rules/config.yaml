@@ -138,3 +138,37 @@ skip_dirs: [".git", "node_modules", ".venv", "data/raw", "data/processed", "outp
 # R2 — licence families named in failure messages as "copyleft or share-alike".
 # The allowlist above is what decides pass or fail; this only labels the cause.
 license_copyleft_pattern: 'GPL|MPL|EUPL|CC-BY|SSPL|CPAL|OSL|CDDL|EPL'
+
+# R20 (D-338): test guards G-A to G-G in every registration from E-189 on (tools/prereg_lint.py; docs/TEST-GUARDS.md).
+# A file is a registration when it matches registration_globs (fnmatch: "*" crosses folders) and none of
+# registration_exclude. It is grandfathered when it is listed below (the registrations present at D-338, frozen), names
+# an experiment numbered below first_experiment, or was registered before effective_date. A draft (status beginning
+# "DRAFT", or "draft" in the file name) is reported and not linted; it cannot be scored, because the scoring unlock
+# (pipeline/scoring_unlock.py) lints the registration it names and refuses a draft.
+prereg_lint:
+  decision: D-338
+  effective_date: "2026-11-07"
+  first_experiment: 189
+  registration_globs: ["validation/registrations/*.json", "validation/*registration*.json", "validation/*prereg*.json"]
+  registration_exclude: ["*timestamp*", "*locked*", "*sealed*", "*seal*", "*reserve*"]
+  review_dir: validation/reviews
+  grandfathered:
+    - validation/accuracy/e188_registration.json
+    - validation/accuracy/partC_multistate_registration_DRAFT.json
+    - validation/episode_search/search_registration.json
+    - validation/experiments/g3/prereg_draft.json
+    - validation/g1/e155_prereg.json
+    - validation/registrations/e181_registration.json
+    - validation/registrations/e184_registration.json
+    - validation/registrations/e185_registration.json
+    - validation/registrations/e186_registration.json
+    - validation/retrocasts/austin_home_2023/prereg.json
+    - validation/retrocasts/ca_adu_2017/prereg.json
+    - validation/retrocasts/grand_rapids_housing_now_2018/prereg.json
+    - validation/retrocasts/houston_lot_size_2013/prereg.json
+    - validation/retrocasts/mpls_2040_2019/prereg.json
+    - validation/retrocasts/nh_adu_2017/prereg.json
+    - validation/retrocasts/portland_rip_2020/prereg.json
+    - validation/retrocasts/raleigh_missing_middle_2021/prereg.json
+    - validation/turbo/t3_prereg.json
+    - validation/turbo/t3b_prereg.json

@@ -154,8 +154,9 @@ def test_confirmation_build_is_refused_without_the_unlock():
         P.cmd_build("confirmation", ["h1_5"])
 
 
-def test_production_pools_refused_before_a_pass():
-    assert not P.RESULT.exists()
+def test_production_pools_refused_after_the_fail():
+    """Post-score (D-332): the committed result records FAIL, so production pools stay refused (production is freeze-3)."""
+    assert json.loads(P.RESULT.read_text())["verdict"] == "FAIL"
     with pytest.raises(SystemExit, match="does not record a PASS"):
         P.cmd_production()
 
@@ -196,7 +197,7 @@ def test_unlock_rules_agree_between_python_and_the_backtest(tmp_path):
         py = U.unlock_problem(root)
         assert py is not None
         assert _ts_problem(root) == py, rec
-    assert U.unlock_problem(ROOT) is not None  # no unlock in this checkout
+    assert U.unlock_problem(ROOT) is not None  # post-score (D-332): the committed unlock names the scoring merge, not this checkout
 
 
 def test_refuse_confirmation_only_for_1995_to_2004():
@@ -656,10 +657,34 @@ def test_score_refuses_when_the_result_or_confirmation_outputs_exist(tmp_path, m
     assert not (root / S.STARTED).exists()
 
 
-def test_the_real_checkout_has_no_unlock_marker_or_result():
+E188_RESULT_SHA256 = "0280172181cbffc8625269fb6cf4bf393b7471af31e4564d4e715a6c6c69a4d4"  # committed unedited at 9c611fd6 (D-332)
+
+
+def test_the_real_checkout_holds_the_one_result_and_refuses_any_rerun():
+    """Post-score invariant (D-332; replaces the pre-score check that no unlock, marker or result existed): E-188 was scored
+    once; the result is the committed one, byte for byte; the unlock, the start marker and the recovery records are
+    committed and unmodified; and the scorer refuses any rerun, before anything is moved, written or computed."""
     from pipeline import e188_score as S
-    for rel in (U.UNLOCK, S.STARTED, S.RESULT, S.RECOVERY):
-        assert not (ROOT / rel).exists(), rel
+    assert hashlib.sha256((ROOT / S.RESULT).read_bytes()).hexdigest() == E188_RESULT_SHA256
+    committed = subprocess.run(["git", "-C", str(ROOT), "show", f"HEAD:{S.RESULT}"], capture_output=True, check=True).stdout
+    assert hashlib.sha256(committed).hexdigest() == E188_RESULT_SHA256
+    for rel in (S.RESULT, U.UNLOCK, S.STARTED, S.RECOVERY):
+        assert subprocess.run(["git", "-C", str(ROOT), "ls-files", "--error-unmatch", rel], capture_output=True).returncode == 0, f"{rel} is not committed"
+        assert subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", "HEAD", "--", rel]).returncode == 0, f"{rel} differs from the commit"
+    res = json.loads((ROOT / S.RESULT).read_text())
+    assert res["experiment"] == "E-188" and res["mode"] == "confirmation" and res["verdict"] == "FAIL"
+    marker = json.loads((ROOT / S.STARTED).read_text())
+    assert marker["experiment"] == "E-188"
+    assert res["run"]["start_marker"]["sha256"] == hashlib.sha256((ROOT / S.STARTED).read_bytes()).hexdigest()
+    assert res["run"]["recovery"]["recovery_file_sha256"] == hashlib.sha256((ROOT / S.RECOVERY).read_bytes()).hexdigest()
+    assert (ROOT / res["run"]["recovery"]["old_marker"]).is_file()  # the second aborted start's marker, set aside (D-335)
+    assert S.marker_in_history(ROOT)
+    # the scorer refuses: the result exists (checked first, so nothing is moved), and the command itself stops non-zero
+    with pytest.raises(SystemExit, match="e188_result.json exists; the confirmation set is scored once"):
+        S.confirmation_preflight(ROOT)
+    p = subprocess.run(["uv", "run", "--frozen", "python", "-m", "pipeline.e188_score"], cwd=ROOT, capture_output=True, text=True)
+    assert p.returncode != 0 and "e188-score: refused" in p.stderr
+    assert hashlib.sha256((ROOT / S.RESULT).read_bytes()).hexdigest() == E188_RESULT_SHA256
 
 
 # ------------------------------------------------------------------------------------------- state series splice (fix 5)

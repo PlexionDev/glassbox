@@ -6,6 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { e188UnlockProblem } from "../../cli/e188-unlock.ts";
 import {
   anchorToMedian, calibrateDraws, calibrateDrawsTwoLevel, e188CountySeed, e188Point, e188StateSeed, E188_K, fnv1a, hashGeoid, interpSorted,
   momentumShift, pointC3, pullC5, runBaseline, seededPermutation, sizeBand, stateMomentum, stateShockDraws, windowPhase, type BaselineInput, type BaselineSettings,
@@ -172,7 +173,12 @@ test("E-188 settings path (runBaseline e188) equals the back-test's post-process
   c.countyTotalDraws!.forEach((t, i) => assert.notDeepEqual(Array.from(t), Array.from(a.countyTotalDraws![i]!)));
 });
 
-const REFUSED = /held-out confirmation set \(E-188, D-324\): not run or scored here, on any data folder \(refused: validation\/accuracy\/e188_scoring_unlock\.json does not exist\)/;
+// Post-score (D-332): the committed unlock names the scoring merge, so outside that commit the reader refuses with the reason
+// cli/e188-unlock.ts gives for this checkout (before the score it was "does not exist"). The reason must be non-null.
+const UNLOCK_REASON = e188UnlockProblem(process.cwd());
+assert.ok(UNLOCK_REASON, "the E-188 unlock must not be valid in this checkout");
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const REFUSED = new RegExp(`held-out confirmation set \\(E-188, D-324\\): not run or scored here, on any data folder \\(refused: ${esc(UNLOCK_REASON)}\\)`);
 
 test("refusing reader: the back-test refuses a confirmation origin without the E-188 scoring unlock", () => {
   const p = spawnSync("node", ["cli/baseline-backtest.ts", "--origins", "2000", "--out", "outputs/e188_refusal_test.json"], { encoding: "utf8" });
