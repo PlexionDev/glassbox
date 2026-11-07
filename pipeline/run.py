@@ -105,6 +105,18 @@ def _previous_record(out_dir: Path, source_id: str) -> dict | None:
     return next((x for x in json.loads(p.read_text()).get("sources", []) if x.get("id") == source_id), None)
 
 
+def built_from_fixtures(table: str, data_dir: Path = ROOT / "data") -> bool:
+    """True when data_dir/processed/<table>.parquet is the table a --fixtures run wrote from data/sample/ (its provenance
+    record names fixture files and its SHA-256 is the file on disk). Such a table stands in for the published one, so a
+    figure or SHA-256 derived from the published table cannot be compared with it (D-322)."""
+    out, prov = data_dir / "processed" / f"{table}.parquet", data_dir / "processed/provenance.json"
+    if not out.exists() or not prov.exists():
+        return False
+    sha = sha256_of(out)
+    return any(x.get("table") == table and x.get("output_sha256") == sha and any("fixture" in f for f in x.get("files", []))
+               for x in json.loads(prov.read_text()).get("sources", []))
+
+
 def run(data_dir: Path, fixtures: bool, only: set[str] | None = None) -> dict:
     raw_root, out_dir = data_dir / "raw", data_dir / "processed"
     out_dir.mkdir(parents=True, exist_ok=True)
