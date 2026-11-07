@@ -6664,6 +6664,23 @@
     "recorded_before_scoring": true
    },
    "amendment_d312": "Recorded 2026-10-26 after D-312 (Paul: \"Take the fail path now: disclose the G0 failure (15 of 35 against 18) with the withdrawn 29 of 35 and why; keep the builder view hidden and the neutral shared-lot rule; E-184 and E-186 stay unscored.\"). The builder layer E-186 waits for (D-305, D-307) failed its reality check (E-184 gate G0, 15 of 35 against 18; D-311), so E-186 stays unscored. The registration is unchanged and the decision stays pending."
+  },
+  {
+   "id": "E-188",
+   "date": "2026-11-07",
+   "stage": "Freeze-4 candidate: baseline accuracy, steps 1 and 2 (D-323; Paul 2026-11-07)",
+   "title": "Freeze-4 champion baseline (C1 units fix, C2 two-component ranges by county type x as-of size band with a shared state shock, C3 equal-weight combination, C4 state-pooled damped momentum, C5 pull toward normal building for 1 to 4 units) against freeze-3 on county origins 1995-2004, years 1 to 5 and the published years 2 to 6",
+   "hypothesis": "Paul (2026-11-07): 'Do whatever you need to but I want that accuracy.' An internal accuracy review (2026-11-07) found the county median is in effect the three-year average times five, so its bias cancels only over a full cycle, and that ranges were applied on the wrong scale. The champion lowers county WIS against freeze-3 at both windows on origins no one has scored, without material harm to bias by phase or county type, interval score, coverage or skill.",
+   "role": "test",
+   "change": "None at registration. See validation/accuracy/e188_registration.json and docs/FREEZE-4-REGISTRATION.md: every formula, file target and setting is fixed there; implementation follows on its own branch. Ablations (each component removed alone) are reported, never gating. Gates amended after results were seen (D-323), disclosed as such.",
+   "decisions": "D-323",
+   "expected": "Confirmation rows: county origins 1995-2004, outside WA, NC, MI and MT; 27,116 (years 1 to 5) and 27,096 (years 2 to 6) county-origin rows at most, 47 state-equivalents; origin-safe ranges from 1999 (years 1 to 5) and 2000 (years 2 to 6). G1: county WIS relative gain over freeze-3 above 0 with one-sided 95% lower bound above 0 at both windows (state-cluster paired bootstrap, 2,000 draws, seed 20261107). No-worse family, 22 checks (bias expansion, bust, rural, suburban, urban; county and state WIS, county and state 80% coverage, county and state mean absolute log error; both windows) with the D-211 margins (bias 0.02; WIS and error 1% county, 3% state; coverage 2 and 3 points). Humming criteria 1 to 8 reported as measured.",
+   "rule": "D-323 gate: FAIL if G1 fails or any no-worse check fails; a check fails if Holm (familywise 0.05 over the 22) rejects 'deterioration at most its margin', or if its point deterioration exceeds twice its margin; otherwise PASS. Protocol v2.3 registration report_only (2 independent periods, below the v2 minimum of 4): the v2 and D-211 readings are shown beside. Scored once, at a scoring commit after the implementation is merged; on fail production stays at freeze-3 and the failure is disclosed.",
+   "registered": "2026-11-07",
+   "protocol": "validation/protocol_v2.json",
+   "registration": "validation/accuracy/e188_registration.json",
+   "decision": "pending",
+   "note": "Registered, not implemented, not scored. E-188 is the next free id: E-187 is taken by the Part C multistate draft (docs/ACCURACY-PARTC-MULTISTATE-PLAN.md), which has no experiments.json entry yet."
   }
  ]
 }

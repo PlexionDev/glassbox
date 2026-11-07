@@ -1,0 +1,726 @@
+{
+ "status": "registered 2026-11-07 under protocol v2.3 (D-323); nothing implemented, nothing scored. Implementation follows on its own branch; the confirmation set is scored once, at a scoring commit after the implementation is merged into phase3/cross-validation, and reported whichever way it falls",
+ "protocol": "validation/protocol_v2.json",
+ "protocol_version": "2.3",
+ "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+ "experiment": "E-188",
+ "registered": "2026-11-07",
+ "decision": "D-323",
+ "ruling": "Paul (2026-11-07), verbatim: \"Do whatever you need to but I want that accuracy.\" Given in reply to two recommendations: (1) start a freeze-4 candidate with steps 1 and 2 of the plan from an internal accuracy review (2026-11-07); (2) amend the gates as listed in D-323",
+ "gate_amendments_d323": [
+  "criteria 2 and 3 are scored on one basis: the origin-safe rolling-origin table",
+  "the pooled full-cycle bias no-worse check is replaced by phase-specific (expansion, bust) and county-type bias checks",
+  "conjunctive no-worse gates are replaced by a Holm-adjusted rule with the D-211 margins"
+ ],
+ "after_results_disclosure": "The three gate amendments were made AFTER results were seen: the review had seen the bias by phase, the two bases for criteria 2 and 3, and the E-141 and E-143 gate outcomes. They are disclosed as post-result amendments wherever E-188 is reported. They apply prospectively to E-188 only; no earlier experiment is re-judged",
+ "spec": "docs/FREEZE-4-REGISTRATION.md",
+ "label": "historical_forecast",
+ "supplied_paths": [],
+ "vintage_label": "revised-history diagnostic",
+ "vintage_note": "Back-test inputs are revised BPS county permits (1990-1999 from the as-of early file data/asof/ca_adu_2017/permits_county_annual.parquet, 2000 on from data/processed/permits_county_annual.parquet) and today's ACS county types, as every baseline back-test (P4, D-245)",
+ "gate": "report_only",
+ "gate_note": "Protocol v2.3's machine gates are response_layer, noninferiority and report_only. A v2 noninferiority gate needs 4 independent periods (time_series minimum); the confirmation origins 1995 to 2004 give 2, so v2 adequacy refuses it (see `adequacy`). E-188 is therefore registered report_only under v2: every v2 non-inferiority test below is computed with its declared margin and the v2 rule (one-sided 95% upper bound, block bootstrap) and shown beside, with the D-211 reading, but v2 issues no PASS. The adoption verdict is the D-323 gate in `e188_gate` (state-cluster paired bootstrap, Holm). That adoption rests on fewer independent periods than v2's minimum is disclosed and goes to Paul before the scoring commit",
+ "scoreboards": [
+  "A"
+ ],
+ "gating": [
+  "A"
+ ],
+ "candidate": "freeze-4 champion: C1 + C2 + C3 + C4 + C5 combined in the order of `combination_order`",
+ "benchmark": "freeze-3 (tag model-freeze-3, commit 1910a9b35e4a15a2b6dd911fd40fdb8191b304c0) as the `freeze3_rule` states, run on the same rows, horizons, draws and seeds",
+ "test_set": {
+  "outcome": "Census BPS units authorized, units_total, county and state five-year totals; two scored windows per origin: years 1 to 5 (o+1 to o+5) and years 2 to 6 (o+2 to o+6)",
+  "unit": "county x origin (state totals: sum of the state's scored counties)",
+  "origins": [
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004
+  ],
+  "horizon_years": 6,
+  "horizon_note": "6 = the last outcome year offset of the published window (years 2 to 6); adequacy is counted on it, the stricter of the two windows",
+  "last_outcome_year": 2010,
+  "rows": 27096,
+  "rows_note": "county-origin rows with every permit year o-4 to o+6 present, outside WA, NC, MI and MT (presence check only, no value read): 27,096 for years 2 to 6 and 27,116 for years 1 to 5. Upper bounds: sealed county-years (pipeline/sealed.py), counties with no ACS county type (79 rows) and the back-test's county alignment are applied at load and reduce them",
+  "interval_rows": {
+   "y1_5": {
+    "origins": [
+     1999,
+     2000,
+     2001,
+     2002,
+     2003,
+     2004
+    ],
+    "rows": 16251
+   },
+   "y2_6": {
+    "origins": [
+     2000,
+     2001,
+     2002,
+     2003,
+     2004
+    ],
+    "rows": 13545
+   },
+   "why": "origin-safe ranges need county errors observed by the origin; the first origin with every C3 input is 1994 (avg5 needs 1990 to 1994), so the first origin-safe range is at 1994 + 5 = 1999 (years 1 to 5) and 1994 + 6 = 2000 (years 2 to 6)"
+  },
+  "state_fips": [
+   "01",
+   "02",
+   "04",
+   "05",
+   "06",
+   "08",
+   "09",
+   "10",
+   "11",
+   "12",
+   "13",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "27",
+   "28",
+   "29",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51",
+   "54",
+   "55",
+   "56"
+  ],
+  "excluded_states": [
+   "53",
+   "37",
+   "26",
+   "30"
+  ],
+  "excluded_states_note": "Washington, North Carolina, Michigan and Montana are left out of every E-188 fit, pool and scored row, the conservative reading of the no-inspection rule wherever validation/no_inspection.json applies; the sealed counties of protocol v2 sealing (37183, 37063, 26081) lie in these states",
+  "excluded_counties": [],
+  "groups": {
+   "rural": {
+    "rows": 21507,
+    "clusters": 43
+   },
+   "suburban": {
+    "rows": 4749,
+    "clusters": 43
+   },
+   "urban": {
+    "rows": 761,
+    "clusters": 24
+   },
+   "phase_expansion_y1_5": {
+    "rows": 16277,
+    "clusters": 46,
+    "origins": [
+     1995,
+     1996,
+     1997,
+     1998,
+     1999,
+     2000
+    ]
+   },
+   "phase_bust_y1_5": {
+    "rows": 5425,
+    "clusters": 47,
+    "origins": [
+     2003,
+     2004
+    ]
+   },
+   "phase_expansion_y2_6": {
+    "rows": 13551,
+    "clusters": 46,
+    "origins": [
+     1995,
+     1996,
+     1997,
+     1998,
+     1999
+    ]
+   },
+   "phase_bust_y2_6": {
+    "rows": 8132,
+    "clusters": 47,
+    "origins": [
+     2002,
+     2003,
+     2004
+    ]
+   }
+  },
+  "groups_note": "county type groups for years 2 to 6 (presence counts, ACS type as the back-test assigns it; years 1 to 5: rural 21,526, suburban 4,749, urban 761); phase groups by `phase_rule`; counts are presence only",
+  "phase_rule": "bust years B = 1990, 1991 and 2006 to 2011 (protocol v2 macro episodes M1990 and M2006, fixed from general history). A row's phase is bust if at least 3 years of its scored window lie in B, expansion if none do, and turn otherwise (turn rows count in every pooled and county-type figure, not in a phase check). Confirmation: years 1 to 5, expansion 1995-2000, turn 2001-2002, bust 2003-2004; years 2 to 6, expansion 1995-1999, turn 2000-2001, bust 2002-2004"
+ },
+ "holdout": {
+  "unit": "origin_block",
+  "episodes": [],
+  "states": [],
+  "rule": "confirmation = county origins 1995 to 2004, which no experiment or review has scored; development = county origins 2005 to 2020, already seen. The back-test refuses any origin in 1995-2004 until validation/accuracy/e188_scoring_unlock.json exists (see `scoring`)"
+ },
+ "development": {
+  "episodes": [],
+  "states": [
+   "01",
+   "02",
+   "04",
+   "05",
+   "06",
+   "08",
+   "09",
+   "10",
+   "11",
+   "12",
+   "13",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "27",
+   "28",
+   "29",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51",
+   "54",
+   "55",
+   "56"
+  ],
+  "origins": [
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020
+  ],
+  "note": "Development is county origins 2005 to 2020, already seen: an internal accuracy review (2026-11-07) computed replication scores on them, including an equal-weight combination, a damped state momentum term with k chosen after looking, a pull toward normal building and size-banded ranges. Development results are reported labelled 'development (seen)' and never set the verdict. State-level rows from 1990 on were also seen (E-137, E-141, E-143 fits; the review's long state series), so state-level confirmation rows are labelled 'state totals seen at the benchmark level'"
+ },
+ "place_specific_exceptions": [],
+ "seed": 20261107,
+ "draws": {
+  "backtest": 1000,
+  "production": 5000,
+  "note": "as E-058 and assumptions/baseline.yaml `draws`"
+ },
+ "margins": {
+  "bias_county": {
+   "value": 0.02,
+   "scale": "absolute"
+  },
+  "wis_county": {
+   "value": 0.01,
+   "scale": "relative"
+  },
+  "wis_state": {
+   "value": 0.03,
+   "scale": "relative"
+  },
+  "coverage_county": {
+   "value": 2,
+   "scale": "absolute"
+  },
+  "coverage_state": {
+   "value": 3,
+   "scale": "absolute"
+  }
+ },
+ "margins_note": "the D-211 margins (protocol v2 margin_caps), none above its cap; coverage in percentage points, bias in log points, WIS relative. The skill checks N10 and N11 use the D-211 score margins too (1% county, 3% state, relative), declared in e188_gate because protocol v2 has no mean-absolute-error test",
+ "noninferiority": [
+  {
+   "id": "N1_y1_5",
+   "metric": "bias",
+   "subset": "all_years",
+   "level": "county",
+   "margin": "bias_county",
+   "horizon": "y1_5",
+   "rows": "phase = expansion"
+  },
+  {
+   "id": "N2_y1_5",
+   "metric": "bias",
+   "subset": "all_years",
+   "level": "county",
+   "margin": "bias_county",
+   "horizon": "y1_5",
+   "rows": "phase = bust"
+  },
+  {
+   "id": "N3_y1_5",
+   "metric": "bias",
+   "subset": "all_years",
+   "level": "county",
+   "margin": "bias_county",
+   "horizon": "y1_5",
+   "rows": "county type = rural"
+  },
+  {
+   "id": "N4_y1_5",
+   "metric": "bias",
+   "subset": "all_years",
+   "level": "county",
+   "margin": "bias_county",
+   "horizon": "y1_5",
+   "rows": "county type = suburban"
+  },
+  {
+   "id": "N5_y1_5",
+   "metric": "bias",
+   "subset": "all_years",
+   "level": "county",
+   "margin": "bias_county",
+   "horizon": "y1_5",
+   "rows": "county type = urban"
+  },
+  {
+   "id": "N6_y1_5",
+   "metric": "wis",
+   "subset": "all_years",
+   "level": "county",
+   "margin": "wis_county",
+   "horizon": "y1_5",
+   "rows": "origin-safe interval rows"
+  },
+  {
+   "id": "N7_y1_5",
+   "metric": "wis",
+   "subset": "all_years",
+   "level": "state",
+   "margin": "wis_state",
+   "horizon": "y1_5",
+   "rows": "origin-safe interval rows, state totals"
+  },
+  {
+   "id": "N8_y1_5",
+   "metric": "coverage",
+   "subset": "all_years",
+   "level": "county",
+   "margin": "coverage_county",
+   "horizon": "y1_5",
+   "rows": "origin-safe interval rows"
+  },
+  {
+   "id": "N9_y1_5",
+   "metric": "coverage",
+   "subset": "all_years",
+   "level": "state",
+   "margin": "coverage_state",
+   "horizon": "y1_5",
+   "rows": "origin-safe interval rows, state totals"
+  },
+  {
+   "id": "N1_y2_6",
+   "metric": "bias",
+   "subset": "all_years",
+   "level": "county",
+   "margin": "bias_county",
+   "horizon": "y2_6",
+   "rows": "phase = expansion"
+  },
+  {
+   "id": "N2_y2_6",
+   "metric": "bias",
+   "subset": "all_years",
+   "level": "county",
+   "margin": "bias_county",
+   "horizon": "y2_6",
+   "rows": "phase = bust"
+  },
+  {
+   "id": "N3_y2_6",
+   "metric": "bias",
+   "subset": "all_years",
+   "level": "county",
+   "margin": "bias_county",
+   "horizon": "y2_6",
+   "rows": "county type = rural"
+  },
+  {
+   "id": "N4_y2_6",
+   "metric": "bias",
+   "subset": "all_years",
+   "level": "county",
+   "margin": "bias_county",
+   "horizon": "y2_6",
+   "rows": "county type = suburban"
+  },
+  {
+   "id": "N5_y2_6",
+   "metric": "bias",
+   "subset": "all_years",
+   "level": "county",
+   "margin": "bias_county",
+   "horizon": "y2_6",
+   "rows": "county type = urban"
+  },
+  {
+   "id": "N6_y2_6",
+   "metric": "wis",
+   "subset": "all_years",
+   "level": "county",
+   "margin": "wis_county",
+   "horizon": "y2_6",
+   "rows": "origin-safe interval rows"
+  },
+  {
+   "id": "N7_y2_6",
+   "metric": "wis",
+   "subset": "all_years",
+   "level": "state",
+   "margin": "wis_state",
+   "horizon": "y2_6",
+   "rows": "origin-safe interval rows, state totals"
+  },
+  {
+   "id": "N8_y2_6",
+   "metric": "coverage",
+   "subset": "all_years",
+   "level": "county",
+   "margin": "coverage_county",
+   "horizon": "y2_6",
+   "rows": "origin-safe interval rows"
+  },
+  {
+   "id": "N9_y2_6",
+   "metric": "coverage",
+   "subset": "all_years",
+   "level": "state",
+   "margin": "coverage_state",
+   "horizon": "y2_6",
+   "rows": "origin-safe interval rows, state totals"
+  }
+ ],
+ "calibration_gating": false,
+ "candidate_changes": {
+  "notation": "o = origin (last permit year used). For a county series X (annual units): last1 = X_o; last3 = mean X_(o-2..o); avg5 = mean X_(o-4..o). Series: u14 = units_1 + units_2 + units_34 (1 to 4 units), u5 = units_5p, and units_total for ranges and freeze-3. log1p(x) = log(x + 1). Every point forecast below is a five-year total for the scored window; the window's level is flat within it (no within-window trend except C4's shift)",
+  "C1": {
+   "name": "units fix for ranges",
+   "rule": "range ends and every draw are mapped on log(x + 1): value = max(0, (M + 1) x exp(q) - 1), where M is the county's five-year median and q the error quantile; this replaces M x exp(q)",
+   "files": {
+    "model/src/baseline.ts calibrateDraws (line 497)": "target = Math.max(0, (med + 1) * Math.exp(q) - 1) in place of med * Math.exp(q); med is passed in as the county's explicit median M (see C2), not re-read from the draws",
+    "model/src/baseline.ts anchor (line 425)": "under E-188 the five-year median is set by the explicit point rule M, so the anchor's log((target + 1) / (m + 1)) scaling of the draws is replaced by f = M / m (m > 0; m = 0: each year M / H), which makes the draws' median equal M before range mapping",
+    "cli/baseline-backtest.ts benchmark ranges (line 708)": "lo[f] = Math.max(0, (pt[f] + 1) * Math.exp(Q10) - 1), hi[f] = Math.max(0, (pt[f] + 1) * Math.exp(Q90) - 1); the same for Q25 and Q75 where WIS needs them"
+   },
+   "fitted": "nothing"
+  },
+  "C2": {
+   "name": "two-component ranges: county residual by county type x as-of size band, plus a shared state shock",
+   "errors": "for a scored row of the variant, e = log((A + 1) / (M + 1)), A the actual total over the scored window, M the variant's median",
+   "state_part_of_county_errors": "s(j, o') = median of e over the counties of state j at origin o' (unweighted; a one-county state has s = e); residual r = e - s",
+   "size_band": "as-of five-year total T5 = sum of units_total over o-4..o at the origin of the row (input data only). Band edges (D-207 bins, fixed 2026-10-19): band 1 T5 < 20; band 2 20 <= T5 <= 100; band 3 100 < T5 <= 1000; band 4 T5 > 1000",
+   "county_pool": "P(t, b, o) = residuals r of rows (c, o') with county type t, band b at o', and 1994 <= o' <= o - h (h = 5 for years 1 to 5, 6 for years 2 to 6), WA, NC, MI, MT and sealed county-years left out; centred by subtracting the pool median. If P(t, b, o) has fewer than 200 rows, the type pool P(t, all bands, o) is used; if that has fewer than 200, the all-county pool",
+   "state_shock_pool": "long-history state rows (j, o') with 1984 <= o' <= o - h, built as E-137 builds state totals (BPS state annual files st1980a to st1989a before 1990, sums of the BPS county files from 1990; sealed state-years dropped at parse; the four states left out). State error E(j, o') = log((A_j + 1) / (F_j + 1)), F_j = the variant's point rule applied to state total units with the county-only term C5 left out (champion: C3 then C4 on state totals; a variant without C3 uses 5 x last3). Centred: E~ = E - median of all E in the pool",
+   "state_shock_estimator": "empirical (conformal): S quantile function = linear interpolation of the sorted centred E~ of the pool, the same interpolation calibrateDraws uses. No parametric form, no fitted variance ratio. The Student-t option is not used (it would add a degrees-of-freedom choice with no fixed basis); the long history from 1984 puts at least one downturn (1990-1991) in the pool at every confirmation origin",
+   "dependence_rule": "fixed by rule, not by score: one shock per state, origin and draw, shared fully by every county of the state; states independent of each other; county residuals independent across counties given the state shock",
+   "draws": "for D draws: state j gets a seeded random permutation pi_j of 0..D-1 and S(j, d) = QS((pi_j(d) + 0.5) / D); county c gets its own permutation rho_c and r(c, d) = Qr((rho_c(d) + 0.5) / D) from its pool; county draw total(c, d) = max(0, (M_c + 1) x exp(S(j, d) + r(c, d)) - 1); every year of draw d is scaled by total(c, d) / (simulated total of draw d) as calibrateDraws does now (simulated total 0: total / H per year). Seeds: the repository rng seeded with seed XOR hash('e188|S|' + state + '|' + origin) and seed XOR hash('e188|r|' + geoid + '|' + origin). State p10, p25, p50, p75, p90 = quantiles of the per-draw sums over the state's counties",
+   "files": {
+    "model/src/baseline.ts": "new calibrateDrawsTwoLevel(total, yearDraws, median, residualQ, stateShockU, seed) beside calibrateDraws, selected by a settings field rangeModel = 'two_level'; settings carry the per-county residual pool and the per-state shock pool",
+    "cli/baseline-backtest.ts": "per-origin pools from pipeline/e188_pools.py output; size breakdown (line 804) by as-of T5 with the D-207 edges, not by the actual total",
+    "pipeline/e188_pools.py (new)": "builds, for every origin and both horizons, the county residual pools by type x band, the state shock pool and the C5 coefficient, from rows observed by that origin only; writes outputs/e188/ (git-ignored)",
+    "validation/baseline_range_errors.json": "production pools in the two-level form, built from every observed origin, only after a PASS"
+   },
+   "fitted": "nothing beyond empirical pools; the band edges, the 200-row floor and the dependence rule are fixed here"
+  },
+  "C3": {
+   "name": "equal-weight combination",
+   "rule": "for each series X in {u14, u5}: log1p(F3_X) = (1/3) [log1p(5 last1_X) + log1p(5 last3_X) + log1p(5 avg5_X)]",
+   "weights": "1/3 each, fixed, never estimated",
+   "files": {
+    "model/src/baseline.ts": "new point rule pointC3(series) used when settings.pointRule = 'e188'; cli/baseline-backtest.ts and cli/run.ts read it"
+   },
+   "fitted": "nothing"
+  },
+  "C4": {
+   "name": "state-pooled, damped momentum (E-141 family)",
+   "signal": "g(j, o) = log((last1_j + 1) / (last3_j + 1)) from state j's total units (sum of its counties in the back-test row set at origin o, sealed county-years out); last1 is centred on year o and last3 on o-1, so g is a one-year growth rate",
+   "rule": "for each series X: F4_X = (F3_X + 1) x exp(k_h x g(j, o)) - 1, floored at 0, the same g for every county of the state",
+   "k": {
+    "y1_5": 2.0,
+    "y2_6": 2.5
+   },
+   "k_basis": "k is half the undamped trend from the level's centre to the window's centre. The C3 level is centred on o-1 (the mean of the centres o, o-1 and o-2); the scored window is centred on o+3 (years 1 to 5) or o+4 (years 2 to 6); an undamped trend over that distance is 4g or 5g. The two limiting rules are a level hold (freeze-3; E-034 found carrying county trends forward worse) and a full trend. With no basis before scoring to prefer either, their equal-weight combination in log space, the same principle as C3, gives half: k = 2 for years 1 to 5 and k = 2.5 for years 2 to 6 (production). The signal is pooled to the state because county trends are noise-dominated (E-034). k is not chosen from any score",
+   "cap": "none; the share of rows with |k g| above log 2 is reported",
+   "fit_rule": "C4 fits nothing: k is fixed and g at origin o reads only state permits through year o, so it is rolling by construction",
+   "files": {
+    "pipeline/e188_pools.py": "writes g(j, o) per origin",
+    "cli/baseline-backtest.ts and cli/run.ts": "apply the shift per county through the existing levelShift hook (model/src/baseline.ts) with g from that file"
+   }
+  },
+  "C5": {
+   "name": "pull toward a normal level of building, 1 to 4 units only; 5+ held flat",
+   "normal": "N(c, o) = mean annual u14 over the county's years from 1990 to o-3 (at least 3 years; with fewer the county has no pull at that origin)",
+   "gap": "gap(c, o) = log1p(last3_u14) - log1p(N)",
+   "rule": "F5_u14 = (F4_u14 + 1) x exp(beta_(o,h) x gap) - 1, floored at 0; F5_u5 = F4_u5 (no pull for 5+)",
+   "fit_rule": "beta_(o,h) minimises sum over fit rows of |y - beta x gap| (least absolute deviations, no intercept), y = log((A_u14 + 1) / (F4_u14 + 1)) over the scored window h; fit rows = every county-origin (c, o') with a normal at o', 1995 <= o' <= o - h, outside the four states, sealed county-years out (rolling: only windows closed by the origin). Grid -1.000 to 0.000 step 0.005; ties go to the smaller |beta|. The sign restriction is theory (stock-flow reversion), not a score. No fit row: beta = 0. One beta for all counties. Refit for every variant from that variant's own F4",
+   "availability": "beta exists from o = 2000 (years 1 to 5) and o = 2001 (years 2 to 6); at earlier confirmation origins C5 is inactive by rule (beta = 0), disclosed",
+   "files": {
+    "pipeline/e188_pools.py": "fits beta per origin and horizon; writes it with its fit-row count",
+    "model/src/baseline.ts": "applies the pull to the u14 series in pointRule 'e188'"
+   }
+  }
+ },
+ "combination_order": "for each series X in {u14, u5}: C3, then C4, then C5 (u14 only); county median M = F5_u14 + F5_u5; then C2 ranges built with the C1 mapping on M. The simulation supplies only each draw's year profile",
+ "freeze3_rule": "median = 5 x last3 of units_total (anchor weight 1, D-150); ranges by county type only: centred errors log((A + 1) / (M + 1)) of freeze-3's own rows (c, o') with 1994 <= o' <= o - h, centred as freeze-3 centres them (centre_on_median), mapped M x exp(q) (no C1), counties independent (range_independence 1); state = per-draw sum of independent county draws. Run through the freeze-3 code at its tag with the E-188 row set, horizons, draws and seeds",
+ "ablations": {
+  "report_only": true,
+  "variants": {
+   "no_C1": "champion with draws mapped M x exp(S + r)",
+   "no_C2": "champion medians with freeze-3 type-only pools and independent counties, mapped with C1",
+   "no_C3": "C3 replaced by 5 x last3 per series, then C4, C5, C2 with C1",
+   "no_C4": "k = 0",
+   "no_C5": "beta = 0"
+  },
+  "rule": "each removes one component and refits everything that depends on it (pools, beta) from its own errors; scored on the same rows with the same metrics; reported beside the champion, never gating, never used to pick a variant"
+ },
+ "measurement_rules": {
+  "both_arms": "applied identically to the champion, freeze-3 and every ablation; none changes a median",
+  "items": [
+   "score both windows: years 1 to 5 (--bridge-years 0) and years 2 to 6 (--bridge-years 1), the published horizon",
+   "size breakdowns by as-of five-year total at the origin (D-207 edges), never by the actual total",
+   "round-trip calibration test: build ranges from a set of errors, recompute log((y + 1) / (end + 1)) at the range ends and recover the pool quantiles, with cases M = 0 and M = 2 (tests/model/forecast-eval.test.ts)",
+   "county successors applied in the back-test as production applies them (validation/county_successors.json, D-239); the counties excluded at load and the reason are written to the back-test output (drop log), for every origin",
+   "a row is scored only if the county has every permit year o-4 to the end of the scored window and a county type; the same rows for every arm"
+  ]
+ },
+ "e188_gate": {
+  "decision": "D-323",
+  "targets": {
+   "what": "the eight humming criteria, as measured (docs/HUMMING.md, pipeline/humming.py), each computed for freeze-3 and the champion on the confirmation rows and, labelled development (seen), on origins 2005 to 2020; criteria 2 and 3 on the origin-safe rolling-origin basis (D-323)",
+   "criteria": {
+    "1": "calibration: county and state 80% and 50% coverage of five-year totals on the origin-safe interval rows, band 70-90% and 40-60% (D-211 reading) and the v2 75-85% rule with its minimum counts",
+    "2": "sharpness: county 80% interval score and WIS against avg5, last3, last1, drift and trend10 (benchmark ranges by type with the C1 mapping, origin-safe)",
+    "3": "skill: state mean absolute log error against last1 (better by more than one state-cluster SE) and county against last3 (at least ties)",
+    "4": "bias: median signed log error within -0.105 to +0.095, overall and for rural, suburban and urban; by phase beside",
+    "5": "reform effects: unchanged by E-188 (not measurable); carried",
+    "6": "blind tests: unchanged; Raleigh and Grand Rapids are not re-scored; carried",
+    "7": "robustness: the seed panels rerun on the champion; placebo rows carried",
+    "8": "levers: carried"
+   },
+   "role": "the criteria are the final targets and are reported met, not met, not measurable or insufficient evidence; following the adoption-gate rule of 2026-10-17 (docs/TUNING-PROGRAM.md) they are not each a pass mark. The gating target is G1"
+  },
+  "G1_primary_gain": {
+   "metric": "county mean WIS on log(units + 1) (protocol v2 definition) on the origin-safe interval rows",
+   "rule": "relative gain 1 - WIS_champion / WIS_freeze3 > 0 with a one-sided 95% lower bound above 0, for years 1 to 5 AND for years 2 to 6",
+   "uncertainty": "state-cluster paired bootstrap: 2,000 draws, seed 20261107, states drawn with replacement carrying all their rows at every origin for both arms",
+   "why_both": "requiring both is an intersection-union test, so no multiplicity adjustment is needed"
+  },
+  "no_worse_family": {
+   "checks": "N1 to N9 (the v2 non-inferiority list above) and N10, N11 (skill), for each of the two windows: 22 checks",
+   "skill_checks": [
+    {
+     "id": "N10_y1_5",
+     "metric": "mean absolute log error",
+     "level": "county",
+     "margin": "mae_county",
+     "horizon": "y1_5",
+     "rows": "all confirmation rows"
+    },
+    {
+     "id": "N11_y1_5",
+     "metric": "mean absolute log error",
+     "level": "state",
+     "margin": "mae_state",
+     "horizon": "y1_5",
+     "rows": "all confirmation rows, state totals"
+    },
+    {
+     "id": "N10_y2_6",
+     "metric": "mean absolute log error",
+     "level": "county",
+     "margin": "mae_county",
+     "horizon": "y2_6",
+     "rows": "all confirmation rows"
+    },
+    {
+     "id": "N11_y2_6",
+     "metric": "mean absolute log error",
+     "level": "state",
+     "margin": "mae_state",
+     "horizon": "y2_6",
+     "rows": "all confirmation rows, state totals"
+    }
+   ],
+   "skill_margins": {
+    "mae_county": {
+     "value": 0.01,
+     "scale": "relative"
+    },
+    "mae_state": {
+     "value": 0.03,
+     "scale": "relative"
+    }
+   },
+   "deterioration": "protocol v2 definitions: bias |median e_champion| - |median e_freeze3| (log points); coverage |cov_champion - 80| - |cov_freeze3 - 80| (points); WIS and mean absolute log error relative (champion / freeze3 - 1)",
+   "rows": "bias checks on all confirmation origins of their group; WIS and coverage checks on the origin-safe interval rows; skill checks on all confirmation rows",
+   "test": "for check k with margin m_k: deterioration D_k, its SE_k = SD of the 2,000 state-cluster paired bootstrap replicates (the G1 draws), z_k = (D_k - m_k) / SE_k, p_k = 1 - Phi(z_k), testing H0: deterioration <= m_k against harm beyond the margin",
+   "holm": "Holm step-down at familywise alpha = 0.05 over the 22 p-values: sort ascending; reject the i-th smallest while p_(i) <= 0.05 / (22 - i + 1); stop at the first that is not rejected",
+   "check_fails_if": "its H0 is rejected by Holm (harm beyond the D-211 margin shown at familywise 5%), OR its point deterioration exceeds twice its margin (D_k > 2 m_k) whatever its SE",
+   "why": "the earlier rule asked every check to clear one SE or a fixed margin separately, so a change with no effect anywhere failed often (about six independent one-SE checks pass together about a third of the time). Holm keeps the chance that a change with no real harm fails any check at or below 5%; the 2 x margin point cap stops a large harm passing on noise alone"
+  },
+  "beside": "for every no-worse check: the v2 reading (one-sided 95% upper bound from the moving-block bootstrap of origins, protocol_v2.noninferiority, reported INSUFFICIENT EVIDENCE where v2 minimums are not met) and the D-211 reading (fixed margin plus the 2-SE guard, protocol_v2.d211_reading); for G1, the gain leaving out each macro episode where that is possible (pipeline/protocol_v2.lomeo)",
+  "combine": "protocol v2 combine rule over G1 and the 22 checks: FAIL if any fails; otherwise PASS. No component can end INSUFFICIENT EVIDENCE under this gate; a run that cannot be computed as registered is stopped and goes to Paul, never re-specified after scoring",
+  "on_pass": "the champion becomes the freeze-4 candidate: new golden runs, regenerated documents and production pools from every observed origin; adoption into production is Paul's call at the freeze",
+  "on_fail": "production stays at freeze-3; the failure, which checks failed and the ablations are disclosed in docs/HUMMING.md, docs/WEAKNESSES.md and docs/DISCLOSURES.md; the confirmation set is never scored again, and any successor is confirmed prospectively"
+ },
+ "confirmation": {
+  "set": "county origins 1995 to 2004",
+  "data_check": {
+   "done": "2026-11-07, before registration: file existence, columns and year coverage only; no permit value, outcome, error or score for 1995-2004 was read or computed",
+   "files": {
+    "data/asof/ca_adu_2017/permits_county_annual.parquet": "years 1990-2015; columns year, state_fips, geoid, county_name, bldgs/units/value for 1, 2, 3-4 and 5+ units, units_total, value_total; 2,697 to 2,749 counties a year outside the four states",
+    "data/processed/permits_county_annual.parquet": "years 2000-2025; same columns",
+    "data/raw_asof/e137/st1980a.txt to st1999a.txt and co1990a.txt to co1999a.txt": "present in the E-137 build folder (git-ignored); copied locally for the state shock pool, no fetch",
+    "validation/experiments/e137/state_series.json": "state rows for start years 1990-2025 (51 a year); pre-1990 state rows are built from the state annual files",
+    "data/processed/acs5_housing.parquet, county_land_area.parquet": "county types"
+   },
+   "gaps": "Connecticut has no county rows before 2000 (scorable only at origin 2004); Miami-Dade (12086) has no rows before 1999 and is not scorable at origins needing earlier years; 79 to 80 rows have no ACS county type",
+   "supported": "point forecasts at all 10 origins (27,116 rows for years 1 to 5, 27,096 for years 2 to 6, 47 state-equivalents: 46 states and DC); origin-safe ranges at 6 origins for years 1 to 5 (1999-2004, 16,251 rows) and 5 for years 2 to 6 (2000-2004, 13,545 rows)",
+   "independent_periods": {
+    "point_y1_5": 2,
+    "point_y2_6": 2,
+    "interval_y1_5": 2,
+    "interval_y2_6": 1
+   }
+  },
+  "disclosures": [
+   "the outcome windows of origins 2001-2004 reach 2006-2010, calendar years inside the development windows (origins 2005 on) that were seen in aggregate; no county error at a 1995-2004 origin has been computed. The strictly unseen subset (windows ending by 2005: origins 1995-2000 for years 1 to 5, 1995-1999 for years 2 to 6) is reported beside, not gating",
+   "state totals at these origins were used in E-137, E-141 and E-143 fits and in the review's long state series; state-level checks are labelled accordingly",
+   "C5 is inactive by rule at origins before 2000 (years 1 to 5) and 2001 (years 2 to 6)"
+  ],
+  "prospective": "report only: the champion's and freeze-3's forecasts from origin 2025 are frozen at the scoring commit and scored on each new BPS annual county release as a ledger; never gating"
+ },
+ "exclusions": {
+  "sealed": "sealed county-years are dropped at load through the existing guard (pipeline/sealed.py; dropSealed in cli/baseline-backtest.ts), counted, never read",
+  "no_inspection": "WA, NC, MI and MT are left out of every E-188 fit, pool, signal and scored row, wherever validation/no_inspection.json applies and beyond it",
+  "never_touched": "validation/locked_test_set.json, validation/sealed_county_years.json, the Spokane and Montana reserve seals, Raleigh and Grand Rapids: no setting, fit or check reads them"
+ },
+ "scoring": {
+  "once": "the confirmation set is scored once",
+  "order": [
+   "implementation on its own branch with the tests above; development runs (2005-2020) allowed for correctness, results labelled development (seen)",
+   "any change to this registration is a dated amendment committed before the scoring commit, saying whether a development result had been seen",
+   "the implementation is merged into phase3/cross-validation",
+   "scoring commit: first validation/accuracy/e188_scoring_unlock.json (implementation merge SHA, this file's SHA-256, the protocol SHA-256), then one run of pipeline/e188_score.py writing validation/accuracy/e188_result.json; nothing is re-run or changed after it"
+  ],
+  "refusing_reader": "cli/baseline-backtest.ts and pipeline/e188_pools.py refuse any origin in 1995-2004 unless the unlock file exists and names the current merge; tested"
+ },
+ "leakage": [
+  "every setting is fixed here: weights 1/3, k from theory, band edges from D-207, the 200-row floor, the dependence rule, the C5 grid and sign, the phase rule, the margins, alpha, the seed and the draw counts",
+  "the only estimated quantities are empirical pools and beta, each from rows whose windows close by the origin",
+  "the review's coefficients, damping and replication numbers are not carried in",
+  "development origins 2005-2020 were seen; they are reported, never decisive",
+  "state totals at confirmation origins were seen at benchmark level (disclosed)"
+ ],
+ "files_to_build": [
+  "model/src/baseline.ts",
+  "cli/baseline-backtest.ts",
+  "cli/run.ts",
+  "pipeline/e188_pools.py (new)",
+  "pipeline/e188_score.py (new)",
+  "tests/model/forecast-eval.test.ts",
+  "tests/python/test_e188.py (new)"
+ ],
+ "adequacy": {
+  "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+  "independent_periods": 2,
+  "macro_episodes_touched": [
+   "M1992",
+   "M2001",
+   "M2002",
+   "M2006"
+  ],
+  "components": [
+   {
+    "component": "time_series",
+    "can_meet_minimums": false,
+    "counts": {
+     "independent_periods": {
+      "have": 2,
+      "need": 4
+     },
+     "macro_episodes_covered": {
+      "have": 4,
+      "need": 3
+     },
+     "states": {
+      "have": 47,
+      "need": 10
+     },
+     "rows": {
+      "have": 27096,
+      "need": 200
+     }
+    },
+    "notes": []
+   }
+  ],
+  "pass_possible": null
+ }
+}
