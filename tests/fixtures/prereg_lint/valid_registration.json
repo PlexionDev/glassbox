@@ -1,0 +1,30 @@
+{
+ "experiment": "E-900",
+ "registered": "2026-11-08",
+ "status": "registered (synthetic test fixture, D-338)",
+ "guards": {
+  "G-A": {"per_phase": {"metrics": ["bias", "wis"], "unit": "origin", "units": [2005, 2006, 2007, 2010],
+                        "phases": {"onset": [2005], "in_bust": [2006, 2007], "recovery": [2010]},
+                        "margins": {"bias": 0.048, "wis": 0.01}}},
+  "G-B": {"arms": [{"id": "incumbent", "changes": []},
+                   {"id": "ranges", "changes": ["C1"]},
+                   {"id": "drift", "changes": ["C2"]},
+                   {"id": "ranges_drift", "changes": ["C1", "C2"]}]},
+  "G-C": {"primary_arm": "ranges_drift", "fallback_arm": "ranges"},
+  "G-D": {"coefficients": [{"name": "drift_k", "source": "estimated_capped", "cap": 0.5,
+                            "horizons": ["1-5"], "tested_horizons": ["1-5", "2-6"]},
+                           {"name": "range_width", "source": "reasoned_with_sensitivity", "value": 1.0,
+                            "reason": "nominal 80% width", "sensitivity": [{"value": 0.8, "wis": 0.33}, {"value": 1.2, "wis": 0.34}],
+                            "horizons": ["1-5", "2-6"], "tested_horizons": ["1-5", "2-6"]}]},
+  "G-E": {"component_audit": [
+    {"component": "C1", "phase": "onset", "readings": {"bias": 0.0, "wis": -0.01}},
+    {"component": "C1", "phase": "in_bust", "readings": {"bias": 0.0, "wis": -0.02}},
+    {"component": "C1", "phase": "recovery", "readings": {"bias": 0.0, "wis": -0.01}},
+    {"component": "C2", "phase": "onset", "readings": {"bias": 0.02, "wis": 0.0}},
+    {"component": "C2", "phase": "in_bust", "readings": {"bias": -0.1, "wis": -0.01}},
+    {"component": "C2", "phase": "recovery", "readings": {"bias": -0.01, "wis": 0.0}}]},
+  "G-F": {"dry_run_commit": "DRY_RUN_COMMIT", "dataset": "development origins 2016-2020 relabelled as a dummy confirmation set",
+          "steps": ["commit", "push", "gitleaks", "branch_tracking", "unlock"]},
+  "G-G": {"review_record": "validation/reviews/<commit>.json", "required": true}
+ }
+}
