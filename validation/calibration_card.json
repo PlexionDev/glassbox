@@ -916,7 +916,7 @@
   ]
  },
  "known_terms_problems": {
-  "description": "Inputs kept at model-freeze-3 whose source terms our data rules do not clear, or did not when first reviewed; disclosed together as one known terms limitation, not removed from freeze-3 (Paul, 2026-10-25, D-299; 2026-10-26, D-302).",
+  "description": "Inputs whose source terms our data rules do not clear, or did not when first reviewed: kept at model-freeze-3 and disclosed together as one known terms limitation (Paul, 2026-10-25, D-299; 2026-10-26, D-302), then removed from the model with every input whose terms never cleared (Paul, 2026-11-07, D-334). The scores on this card were made once at model-freeze-3 with these rows and are not rescored.",
   "items": [
    {
     "input": "16 Pennsylvania rows of the D-042 lot-count truth set (validation/eligible_lots_truth.json)",
@@ -927,7 +927,7 @@
       "terms_class": "needs ruling",
       "class_at_first_review": "needs ruling",
       "terms_say": "the data portal shows a data-use agreement that must be accepted by click-through before access, with an indemnity clause",
-      "freeze3_effect": "sets the county's own eligible lots and lot room, and enters the urban lot-count fit (eligible_k_urban), the between-state variance, the urban lot-room fit and the lot-size cap bins",
+      "freeze3_effect": "set the county's own eligible lots and lot room, and entered the urban lot-count fit (eligible_k_urban), the between-state variance, the urban lot-room fit and the lot-size cap bins",
       "in_next_version": false
      },
      {
@@ -936,7 +936,7 @@
       "terms_class": "not reachable",
       "class_at_first_review": "unchecked",
       "terms_say": "not read: the county server could not be reached through the source guard (its certificate chain does not verify)",
-      "freeze3_effect": "enters only the single-unit check, which is reported and not used by the model",
+      "freeze3_effect": "entered only the single-unit check, which is reported and not used by the model",
       "in_next_version": false
      },
      {
@@ -945,7 +945,7 @@
       "terms_class": "restricted",
       "class_at_first_review": "restricted",
       "terms_say": "the county item says use of the service is restricted",
-      "freeze3_effect": "has no effect (the row holds no usable count)",
+      "freeze3_effect": "had no effect (the row holds no usable count)",
       "in_next_version": false
      },
      {
@@ -954,7 +954,7 @@
       "terms_class": "clear",
       "class_at_first_review": "unchecked",
       "terms_say": "a no-liability notice only, on the county's own item for the service (read for this ruling, so the row now clears)",
-      "freeze3_effect": "has no effect (the row holds no usable count)",
+      "freeze3_effect": "had no effect (the row holds no usable count)",
       "in_next_version": true
      },
      {
@@ -963,7 +963,7 @@
       "terms_class": "needs ruling",
       "class_at_first_review": "needs ruling",
       "terms_say": "use requires accepting a county data licence agreement that is not published",
-      "freeze3_effect": "enters only the single-unit check, which is reported and not used by the model",
+      "freeze3_effect": "entered only the single-unit check, which is reported and not used by the model",
       "in_next_version": false
      },
      {
@@ -972,7 +972,7 @@
       "terms_class": "needs ruling",
       "class_at_first_review": "needs ruling",
       "terms_say": "use binds the user to a county disclaimer whose document could not be found",
-      "freeze3_effect": "has no effect (the row holds no usable count)",
+      "freeze3_effect": "had no effect (the row holds no usable count)",
       "in_next_version": false
      },
      {
@@ -981,7 +981,7 @@
       "terms_class": "needs ruling",
       "class_at_first_review": "needs ruling",
       "terms_say": "the metadata limits the data to reference use",
-      "freeze3_effect": "enters only the single-unit check, which is reported and not used by the model",
+      "freeze3_effect": "entered only the single-unit check, which is reported and not used by the model",
       "in_next_version": false
      },
      {
@@ -990,7 +990,7 @@
       "terms_class": "not reachable",
       "class_at_first_review": "unchecked",
       "terms_say": "not read: the source guard refuses the county server because its robots file redirects",
-      "freeze3_effect": "sets the county's own eligible lots and lot room, and enters the suburban lot-count fit (eligible_k_suburban), the between-state variance, the suburban lot-room fit and the lot-size cap bins",
+      "freeze3_effect": "set the county's own eligible lots and lot room, and entered the suburban lot-count fit (eligible_k_suburban), the between-state variance, the suburban lot-room fit and the lot-size cap bins",
       "in_next_version": false
      },
      {
@@ -999,7 +999,7 @@
       "terms_class": "restricted",
       "class_at_first_review": "restricted",
       "terms_say": "use only with the written permission of the county GIS director",
-      "freeze3_effect": "has no effect (the row holds no usable count)",
+      "freeze3_effect": "had no effect (the row holds no usable count)",
       "in_next_version": false
      },
      {
@@ -1008,7 +1008,7 @@
       "terms_class": "restricted",
       "class_at_first_review": "restricted",
       "terms_say": "no redistribution without permission, and for illustration and demonstration only (the county's parcels on PASDA)",
-      "freeze3_effect": "enters only the single-unit check, which is reported and not used by the model",
+      "freeze3_effect": "entered only the single-unit check, which is reported and not used by the model",
       "in_next_version": false
      },
      {
@@ -1017,7 +1017,7 @@
       "terms_class": "restricted",
       "class_at_first_review": "restricted",
       "terms_say": "the county sells its data under a signed agreement for personal or internal business use",
-      "freeze3_effect": "enters only the single-unit check, which is reported and not used by the model",
+      "freeze3_effect": "entered only the single-unit check, which is reported and not used by the model",
       "in_next_version": false
      },
      {
@@ -1026,7 +1026,7 @@
       "terms_class": "not reachable",
       "class_at_first_review": "unchecked",
       "terms_say": "not read: the county service the row was counted from no longer exists",
-      "freeze3_effect": "is a locked single-unit unit that was never scored",
+      "freeze3_effect": "was a locked single-unit unit that was never scored",
       "in_next_version": false
      },
      {
@@ -1035,7 +1035,7 @@
       "terms_class": "needs ruling",
       "class_at_first_review": "unchecked",
       "terms_say": "no terms found: no licence, disclaimer or terms on the service, its metadata, the county page or the county's online items",
-      "freeze3_effect": "enters only the single-unit check, which is reported and not used by the model",
+      "freeze3_effect": "entered only the single-unit check, which is reported and not used by the model",
       "in_next_version": false
      },
      {
@@ -1044,7 +1044,7 @@
       "terms_class": "needs ruling",
       "class_at_first_review": "unchecked",
       "terms_say": "no terms found: no licence, disclaimer or terms on the service, its metadata or the county's online items (its open-data hub licence does not cover this service)",
-      "freeze3_effect": "enters only the single-unit check, which is reported and not used by the model",
+      "freeze3_effect": "entered only the single-unit check, which is reported and not used by the model",
       "in_next_version": false
      },
      {
@@ -1053,7 +1053,7 @@
       "terms_class": "needs ruling",
       "class_at_first_review": "needs ruling",
       "terms_say": "accept-by-use terms under which the user indemnifies the county if the data are passed on (the county's parcels on PASDA)",
-      "freeze3_effect": "has no effect (the row holds no usable count)",
+      "freeze3_effect": "had no effect (the row holds no usable count)",
       "in_next_version": false
      },
      {
@@ -1062,12 +1062,12 @@
       "terms_class": "restricted",
       "class_at_first_review": "restricted",
       "terms_say": "developed for internal county use, for illustration and demonstration purposes only",
-      "freeze3_effect": "sets the county's own eligible lots and lot room, enters the suburban lot-count fit (eligible_k_suburban) and the between-state variance, and is a locked lot-room unit scored once at model-freeze-3",
+      "freeze3_effect": "set the county's own eligible lots and lot room, entered the suburban lot-count fit (eligible_k_suburban) and the between-state variance, and was a locked lot-room unit scored once at model-freeze-3",
       "in_next_version": false
      }
     ],
-    "freeze3_records": "unchanged: freeze-3 records, the locked set and registered scores",
-    "diagnostic_not_applied": {
+    "freeze3_records": "the scores made once at model-freeze-3 (locked set, blind tests, retrocasts, this card) used these rows and stay as records; not rescored",
+    "removal_effect": {
      "source": "validation/accuracy/truth_terms_review.json",
      "before": {
       "lot_count_tuning_counties": 193,
@@ -1108,7 +1108,7 @@
       "lot_room_n_with_acreage": 239,
       "smallest_hide_one_state_pool_by_class_urban": 5
      },
-     "after_next_version": {
+     "after_next_version_applied_d334": {
       "lot_count_tuning_counties": 190,
       "hide_one_county_typical_abs_all": 0.0495,
       "hide_one_county_typical_abs_suburban": 0.0303,
@@ -1123,11 +1123,11 @@
      },
      "york_alone": "validation/accuracy/york_removal_diagnostic.json (equal to the restricted-rows figures: York is the only restricted row in a fit)"
     },
-    "next_version": "the 15 rows that do not clear are removed from the D-042 truth set, shown beside freeze-3 (docs/MODEL-V2-SPEC.md, Status and future work)",
-    "next_version_validation_flags": [
+    "removed_d334": "the 15 rows that do not clear are removed from the D-042 truth set and every fit (D-334); the published runs are remade",
+    "validation_flags": [
      "the urban lot-count class sits at the minimum pool of 5 when a state is held out (Massachusetts)"
     ],
-    "decisions": "D-297, D-299, D-302",
+    "decisions": "D-297, D-299, D-302, D-334",
     "limit": "docs/MODEL_AND_ASSUMPTIONS.md limit 67"
    }
   ]

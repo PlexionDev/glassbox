@@ -100,6 +100,8 @@ LITERALS: dict[str, object] = {
             "model-freeze-3", "D-042", "D-299", "D-302", "limit 67", "limit 68", "docs/MODEL-V2-SPEC.md",
             # D-304: Franklin's Part C ruling in limit 67
             "D-304",
+            # D-334: the uncleared truth rows removed (limit 67, the Part A registration, the next-version spec)
+            "D-334",
             # D-312: the builder-economics reality check (limit 69)
             "G0", "E-184", "E-186", "D-295", "D-311", "D-312", "limit 69",
             # D-314: future-work corrections, finding (c) and the cost-gap analysis

@@ -195,7 +195,7 @@ These are disclosures only. No model number changed.
 - **Missing middle.** In the P1 trace audit, no 2–4 unit building cleared the return hurdle in any Pennsylvania county, even where such buildings are permitted. This is why the developer-choice layer (T4) stays internal and is not used in any published result (limit 56).
 - **District allocation.** E-181 was validated on all permits, given the actual county totals, not on reform increments. District ranges for the homes a reform adds are likely too narrow (limit 57).
 - **Baseline range mapping.** Errors are measured on log(homes + 1) but applied to the median without the + 1. Testing the consistent mapping is deferred (limit 58).
-- **Zoning layers with terms pending.** Two Pennsylvania layers, Snyder and Union counties, are used as zoning siblings although their terms are still marked pending (limit 60).
+- **Zoning layers with terms pending.** Two Pennsylvania layers, Snyder and Union counties, were used as zoning siblings although their terms were still marked pending (limit 60). Removed under D-334 (2026-11-07); see "Inputs Whose Terms Never Cleared: Removed" below.
 - **Site lens.** The Site lens reads lot size only. Terrain is not assessed (limit 61).
 - **Transit-oriented prior.** The transit-oriented rate's range rests mainly on Auckland. Null results set only its lower end, and its ramp has no entitlement delay, so it likely leans high (limit 59).
 - **Survey readings.** Market-context readings from surveys are shown without standard errors (docs/DATA_PROVENANCE.md, "Market context readings").

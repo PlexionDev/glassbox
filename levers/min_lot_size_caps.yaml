@@ -53,11 +53,11 @@ mechanisms:
       - {kind: parameter, id: lsc_id_city_share_suburban, file: assumptions/levers/lot_size_caps.yaml, note: "and the urban and rural shares"}
     range:
       basis: derived
-      value: 0.859
-      distribution: {type: triangular, min: 0.765, mode: 0.859, max: 0.934}
+      value: 0.86
+      distribution: {type: triangular, min: 0.765, mode: 0.86, max: 0.934}
       units: share of single-family lots at least 6,000 sq ft (suburban counties; the KS / TX cap of 3,000 sq ft)
       source: Parcel lot-size bins of the D-046 truth counties, training split only, ordinary counties with acreage on 80%+ of parcels (validation/lot_size_cap_bins.json, pipeline/lot_size_cap_bins.py)
-      citation: "p10 / p50 / p90 across 77 suburban counties; rural 0.81 / 0.89 / 0.95 (113); urban 0.25 / 0.69 / 0.86 (9, low confidence); at 10,000 and 20,000 sq ft see the file"
+      citation: "p10 / p50 / p90 across 76 suburban counties; rural 0.81 / 0.89 / 0.95 (113); urban 0.24 / 0.73 / 0.86 (8, low confidence); at 10,000 and 20,000 sq ft see the file"
       rationale: The lot-size part of M1 is measured; coverage (sewer 0.5-0.9 suburban), growth areas (0.4-0.9) and the binding share (0.25-0.75) are judgment and dominate its range.
   - mechanism: M2
     change: >-

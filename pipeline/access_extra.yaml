@@ -52,17 +52,6 @@ hosts:
 # reads the hosts list above, never this list, so a dataset row does not clear a host and a host basis does not
 # clear a dataset. Quotes are 15 words or fewer; staff names, emails and phone numbers on the pages are never copied.
 datasets:
-  - dataset: PA-assessment-allegheny
-    county_geoid: "42003"
-    host: data.wprdc.org
-    url: https://data.wprdc.org/dataset/property-assessments
-    terms_url: https://data.wprdc.org/dataset/property-assessments
-    terms_read_at: "2026-10-25"
-    terms_class: needs ruling
-    terms_quote: "You must agree to the terms below to access the site."
-    terms_basis: "Dataset licence CC0; WPRDC data-use agreement shown as a dialog on the page, ending in an 'I Agree to the Terms of Use' button, effective on 'signature or click through acceptance', with an indemnification clause; its grant defers to the owner's licence"
-    ruling: "D-297: WPRDC accepted only if no click-through is needed; a click-through is needed, so needs Paul's ruling"
-    allowed: false
   - dataset: PA-parcels-montgomery
     county_geoid: "42091"
     host: www.pasda.psu.edu
@@ -85,7 +74,9 @@ datasets:
     terms_basis: "FGDC metadata of the Parcels 2022-09 release on PASDA: use constraints state internal county use; Purpose as quoted"
     ruling: "D-297: not allowed; no contact with the county; excluded from Part A and Part C; its D-042 truth row is held for Paul because freeze-3 records depend on it"
     allowed: false
-  # D-301 (Part C coverage audit, 2026-10-25): one row per further dataset checked; the three rows above are unchanged.
+  # D-301 (Part C coverage audit, 2026-10-25): one row per further dataset checked; the rows above are unchanged.
+  # D-334 (2026-11-07): the PA-assessment-allegheny row (the WPRDC data portal; click-through data-use agreement with an
+  # indemnity, D-299) is removed with the data read through it.
   - dataset: PA-parcels-adams-pasda
     county_geoid: '42001'
     host: mapservices.pasda.psu.edu

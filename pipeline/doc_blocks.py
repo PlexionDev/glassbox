@@ -17,13 +17,13 @@ What:   Rewrites the blocks between `<!-- gen:<name> start -->` and `<!-- gen:<n
           ma_builder_g0      limit 69 (D-312): the builder-economics rebuild's failed reality check (E-184 gate G0), the
                              withdrawn earlier result and why (D-311), the hidden builder view, E-184 and E-186 held
                              (validation/builder_econ/g0_after_r3_d311.json, g0_after_r3.json);
-          ma_terms_limit     limit 67 (D-302): the Pennsylvania truth rows whose terms do not clear, disclosed together
-                             as one known terms limitation: each row's terms (paraphrased), its freeze-3 role, any Part C
-                             ruling on its county (D-304, from validation/accuracy/partC_coverage_audit.json) and the
-                             combined diagnostic (validation/accuracy/truth_terms_review.json);
+          ma_terms_limit     limit 67 (D-302, D-334): the Pennsylvania truth rows whose terms never cleared, removed by
+                             D-334: each row's terms (paraphrased), its freeze-3 role, any Part C ruling on its county
+                             (D-304, from validation/accuracy/partC_coverage_audit.json) and the removal's effect on the fit
+                             (validation/accuracy/truth_terms_review.json);
           parta_terms        the same limitation in docs/ACCURACY-PARTA-REGISTRATION.md;
-          v2_truth_terms     the next version's truth-set item in docs/MODEL-V2-SPEC.md (Status and future work): the rows it
-                             removes and the flag its validation report carries;
+          v2_truth_terms     the truth-set item in docs/MODEL-V2-SPEC.md (Status and future work), applied by D-334: the
+                             rows removed and the validation flag;
           card_known_terms   (a JSON record, not a marked block) validation/calibration_card.json known_terms_problems,
                              written from the same review file.
 Why:    Red-team triage of freeze candidate 1: typed figures in these documents had gone stale. Generated text cannot.
@@ -199,12 +199,12 @@ def ma_retrocasts(c: Ctx) -> str:
 
 # --------------------------------------------------------------------------- D-302: the known terms limitation
 
-TERMS_FIG = "/after/c_next_version"  # the next version's removal set; its figures are quoted as "after"
+TERMS_FIG = "/after/c_next_version"  # removal set (c), applied by D-334; its figures are quoted as "after"
 F3 = Lit("ref", "model-freeze-3")
 
 
 def role_parts(f: dict) -> list[list]:
-    """What one row does as of model-freeze-3, from the review's role flags: phrases, digit-free (the freeze label is a literal)."""
+    """What one row did at model-freeze-3, from the review's role flags: phrases, digit-free (the freeze label is a literal)."""
     k = f["density_class"]
     fits = []
     if f["lot_count_fit"]:
@@ -213,18 +213,18 @@ def role_parts(f: dict) -> list[list]:
         fits += [f"the {k} lot-room fit", "the lot-size cap bins"]
     parts: list[list] = []
     if f["own_eligible_lots_from_truth"]:
-        parts.append(["sets the county's own eligible lots" + (" and lot room" if f["own_lot_room_from_truth"] else "")])
+        parts.append(["set the county's own eligible lots" + (" and lot room" if f["own_lot_room_from_truth"] else "")])
     if fits:
-        parts.append(["enters " + (", ".join(fits[:-1]) + " and " + fits[-1] if len(fits) > 1 else fits[0])])
+        parts.append(["entered " + (", ".join(fits[:-1]) + " and " + fits[-1] if len(fits) > 1 else fits[0])])
     if f["locked_lot_count_scored_freeze3"]:
-        parts.append(["is a locked lot-count unit scored once at ", F3])
+        parts.append(["was a locked lot-count unit scored once at ", F3])
     if f["locked_lot_room_scored_freeze3"]:
-        parts.append(["is a locked lot-room unit scored once at ", F3])
+        parts.append(["was a locked lot-room unit scored once at ", F3])
     if f["single_unit_check"]:
-        parts.append(["enters only the single-unit check, which is reported and not used by the model"])
+        parts.append(["entered only the single-unit check, which is reported and not used by the model"])
     if f["locked_single_unit_unscored"]:
-        parts.append(["is a locked single-unit unit that was never scored"])
-    return parts or [["has no effect (the row holds no usable count)"]]
+        parts.append(["was a locked single-unit unit that was never scored"])
+    return parts or [["had no effect (the row holds no usable count)"]]
 
 
 def terms_role(c: Ctx, i: int) -> list:
@@ -244,6 +244,7 @@ def partc_d304() -> set[str]:
 
 
 def terms_rows(c: Ctx) -> list:
+    """Each row's terms (paraphrased) and what it did at model-freeze-3, before D-334 removed it."""
     items = c.s["terms"].v("/known_terms_limitation/items")
     d304 = partc_d304()
     segs: list = []
@@ -251,14 +252,16 @@ def terms_rows(c: Ctx) -> list:
         p = f"/known_terms_limitation/items/{i}"
         segs += [c.text("terms", p + "/county"), " (", c.text("terms", p + "/terms_class"),
                  *([", unchecked at the first review"] if r["class_at_first_review"] == "unchecked" else []), "): ",
-                 c.text("terms", p + "/terms_say"), "; it ", *terms_role(c, i),
+                 c.text("terms", p + "/terms_say"), "; ", *(["kept, as its terms clear; at "] if r["in_next_version"] else ["removed; at "]),
+                 F3, " it ", *terms_role(c, i),
                  *(["; Part C ruling: not allowed, as the county sells its data under signed terms (", Lit("ref", "D-304"), ")"]
                    if r["county"] in d304 else []), ". "]
     return segs
 
 
 def terms_effect(c: Ctx) -> list:
-    """The combined diagnostic (not applied): committed freeze-3 figures against the next version's removal set."""
+    """The removal's effect (D-334): the committed freeze-3 figures against the refit without the removed rows (set c of
+    the D-302 review, which the refit reproduces exactly; tests/python/test_truth_terms_review.py)."""
     a = TERMS_FIG
     nv = c.s["terms"].v("/next_version")
     kept = [i for i, x in enumerate(c.s["terms"].v("/known_terms_limitation/items")) if x["in_next_version"]]
@@ -267,14 +270,14 @@ def terms_effect(c: Ctx) -> list:
         if rule == "pct":
             return [label, " ", c.n("terms", "/before" + path, "pct", dp=2), " to ", c.n("terms", a + path, "pct", dp=2)]
         return [label, " ", c.n("terms", "/before" + path, rule), " to ", c.n("terms", a + path, rule)]
-    segs: list = ["A diagnostic, not applied, reruns the eligible-lot validation without the rows the next version removes (",
+    segs: list = ["The eligible-lot validation, the eligible_k values and the lot-size cap bins are refitted without the removed rows (",
                   c.n("terms", "/next_version/removed", "int"), " of the ", c.n("terms", "/known_terms_limitation/rows", "int")]
     if kept:
-        segs += ["; it keeps "]
+        segs += ["; "]
         for j, i in enumerate(kept):
             segs += ([" and "] if j else []) + [c.text("terms", f"/known_terms_limitation/items/{i}/county")]
-        segs += [", whose terms clear" + (" and whose row holds no counts, so the figures equal those without all of them" if nv["same_figures_as_all_16"] else "")]
-    segs += ["): "]
+        segs += [" stays" + (" and holds no counts, so the figures equal those without all of them" if nv["same_figures_as_all_16"] else "")]
+    segs += ["), from ", F3, " to now: "]
     segs += pair("hide-one-county typical error", "/hide_one_county_typical_abs/all") + ["; suburban "]
     segs += [c.n("terms", "/before/hide_one_county_typical_abs/suburban", "pct", dp=2), " to ", c.n("terms", a + "/hide_one_county_typical_abs/suburban", "pct", dp=2), "; urban ",
              c.n("terms", "/before/hide_one_county_typical_abs/urban", "pct", dp=2), " to ", c.n("terms", a + "/hide_one_county_typical_abs/urban", "pct", dp=2), "; "]
@@ -286,23 +289,29 @@ def terms_effect(c: Ctx) -> list:
     segs += pair("lot-room counties with acreage", "/lot_room_n_with_acreage", "int") + [". "]
     for k in ("rural", "suburban", "urban"):
         if c.s["terms"].v(f"{a}/smallest_hide_one_state_pool_by_class/{k}") == c.s["terms"].v("/minimum_class_pool/value"):
-            segs += [f"Flag for the next version's validation: the {k} lot-count class falls to the minimum pool of ",
+            segs += [f"Validation flag: the {k} lot-count class now sits at the minimum pool of ",
                      c.n("terms", "/minimum_class_pool/value", "int"), " when a state is held out (",
                      c.text("terms", "/next_version/flag_rows/" + str([x["class"] for x in nv["flag_rows"]].index(k)) + "/held_out_state"),
-                     "; ", c.n("terms", f"/before/smallest_hide_one_state_pool_by_class/{k}", "int"), " as of ", F3, "). "]
+                     "; ", c.n("terms", f"/before/smallest_hide_one_state_pool_by_class/{k}", "int"), " at ", F3, "). "]
     return segs
 
 
+SCORED_ONCE = ("The scores made once at ", F3, " (the locked set, where York was a scored lot-room unit; the blind tests; the retrocasts; "
+               "the calibration card) were computed with these rows and stay as records: rescoring would reopen the locked and sealed "
+               "sets, so they are not rescored. ")
+
+
 def ma_terms_limit(c: Ctx) -> str:
-    segs: list = ["As of ", F3, ", ", c.n("terms", "/known_terms_limitation/rows", "int"), " Pennsylvania rows of the ", Lit("ref", "D-042"),
-                  " lot-count truth set (validation/eligible_lots_truth.json) come from sources whose terms do not clear our data rules, or did not when the "
-                  "terms review first classed them; they are disclosed together as one known terms limitation (", Lit("ref", "D-302"), "). "]
+    segs: list = ["Under ", Lit("ref", "D-334"), ", Paul's ruling, every input whose access terms never cleared is dropped. ",
+                  c.n("terms", "/next_version/removed", "int"), " Pennsylvania rows of the ", Lit("ref", "D-042"),
+                  " lot-count truth set (validation/eligible_lots_truth.json) are removed from the file and from every fit; they had been "
+                  "disclosed together with one row that later cleared as one known terms limitation of ",
+                  c.n("terms", "/known_terms_limitation/rows", "int"), " rows (", Lit("ref", "D-302"), "). "]
     segs += terms_rows(c)
-    segs += ["The records of ", F3, ", the locked set and the registered scores are unchanged (", Lit("ref", "D-299"), ", ", Lit("ref", "D-302"),
-             "); Allegheny's row is the WPRDC property-assessments source (", Lit("ref", "limit 68"), "). "]
+    segs += ["Allegheny's row was read through WPRDC (", Lit("ref", "limit 68"), "). "]
     segs += terms_effect(c)
-    segs += ["The next version, shown beside ", F3, ", keeps only rows with clear terms (", Lit("ref", "docs/MODEL-V2-SPEC.md"),
-             ", Status and future work)."]
+    segs += list(SCORED_ONCE)
+    segs += ["Every published run, brief and bundle is remade from the refitted model."]
     return md(segs)
 
 
@@ -337,18 +346,18 @@ def ma_builder_g0(c: Ctx) -> str:
 
 
 def parta_terms(c: Ctx) -> str:
-    segs: list = ["As of ", F3, ", ", c.n("terms", "/known_terms_limitation/rows", "int"), " Pennsylvania rows of the ", Lit("ref", "D-042"),
-                  " lot-count truth set are disclosed together as one known terms limitation (Model and Assumptions ", Lit("ref", "limit 67"), "; ",
-                  Lit("ref", "D-302"), "); its records, the locked set and the registered scores do not change. "]
+    segs: list = ["Under ", Lit("ref", "D-334"), ", the ", c.n("terms", "/next_version/removed", "int"), " Pennsylvania rows of the ", Lit("ref", "D-042"),
+                  " lot-count truth set whose terms never cleared are removed (Model and Assumptions ", Lit("ref", "limit 67"), "); before that they were "
+                  "disclosed as one known terms limitation (", Lit("ref", "D-302"), "). The Part A universe (its first funnel stage) reads the refitted truth set. "]
     segs += terms_effect(c)
-    segs += ["In the next version, shown beside ", F3, ", only rows with clear terms stay in the truth set (", Lit("ref", "docs/MODEL-V2-SPEC.md"), ", Status and future work)."]
-    return md(segs)
+    segs += list(SCORED_ONCE)
+    return md(segs).rstrip()
 
 
 def v2_truth_terms(c: Ctx) -> str:
     items = c.s["terms"].v("/known_terms_limitation/items")
-    segs: list = ["The next version keeps only rows of the ", Lit("ref", "D-042"), " truth set with clear terms. It removes ",
-                  c.n("terms", "/next_version/removed", "int"), " Pennsylvania rows: "]
+    segs: list = ["Applied by ", Lit("ref", "D-334"), " (Paul's ruling), no longer future work: the truth set keeps only rows of the ", Lit("ref", "D-042"),
+                  " truth set with clear terms. It removes ", c.n("terms", "/next_version/removed", "int"), " Pennsylvania rows: "]
     groups = [(k, [i for i, x in enumerate(items) if not x["in_next_version"] and x["terms_class"] == k]) for k in ("restricted", "needs ruling", "not reachable")]
     groups = [(k, g) for k, g in groups if g]
     for gi, (k, g) in enumerate(groups):
@@ -364,11 +373,11 @@ def v2_truth_terms(c: Ctx) -> str:
         segs += [" clears and is kept" if len(kept) == 1 else " clear and are kept"]
     else:
         segs += ["none clears"]
-    segs += ["; anything else is excluded. The eligible-lot validation and the eligible_k values are refitted there; ", F3,
-             " keeps all the rows and discloses them (Model and Assumptions ", Lit("ref", "limit 67"), "; calibration card known_terms_problems). "
-             "Effect sizes: validation/accuracy/truth_terms_review.json, the next version's removal set (diagnostic, not applied). "]
+    segs += ["; anything else is excluded. The eligible-lot validation, the eligible_k values and the lot-size cap bins are refitted, and the "
+             "published runs remade (Model and Assumptions ", Lit("ref", "limit 67"), "; calibration card known_terms_problems). "
+             "Effect sizes: validation/accuracy/truth_terms_review.json, removal set (c). "]
     for j, r in enumerate(c.s["terms"].v("/next_version/flag_rows")):
-        segs += ["**Validation flag:** the next version's validation report states that the ", c.text("terms", f"/next_version/flag_rows/{j}/class"),
+        segs += ["**Validation flag:** the ", c.text("terms", f"/next_version/flag_rows/{j}/class"),
                  " lot-count class sits at the minimum pool of ", c.n("terms", f"/next_version/flag_rows/{j}/pool", "int"),
                  " when a state is held out (", c.text("terms", f"/next_version/flag_rows/{j}/held_out_state"), "). "]
     return md(segs).rstrip()
@@ -398,24 +407,24 @@ def card_known_terms(t: dict) -> dict:
         return out
     nv = t["next_version"]
     return {
-        "description": "Inputs kept at model-freeze-3 whose source terms our data rules do not clear, or did not when first reviewed; disclosed together as one known terms limitation, not removed from freeze-3 (Paul, 2026-10-25, D-299; 2026-10-26, D-302).",
+        "description": "Inputs whose source terms our data rules do not clear, or did not when first reviewed: kept at model-freeze-3 and disclosed together as one known terms limitation (Paul, 2026-10-25, D-299; 2026-10-26, D-302), then removed from the model with every input whose terms never cleared (Paul, 2026-11-07, D-334). The scores on this card were made once at model-freeze-3 with these rows and are not rescored.",
         "items": [{
             "input": f"{t['known_terms_limitation']['rows']} Pennsylvania rows of the D-042 lot-count truth set (validation/eligible_lots_truth.json)",
             "rows": [{"geoid": x["geoid"], "county": x["county"], "terms_class": x["terms_class"], "class_at_first_review": x["class_at_first_review"],
                       "terms_say": x["terms_say"], "freeze3_effect": terms_role_text(x["freeze3"]), "in_next_version": x["in_next_version"]}
                      for x in t["known_terms_limitation"]["items"]],
-            "freeze3_records": "unchanged: freeze-3 records, the locked set and registered scores",
-            "diagnostic_not_applied": {
+            "freeze3_records": "the scores made once at model-freeze-3 (locked set, blind tests, retrocasts, this card) used these rows and stay as records; not rescored",
+            "removal_effect": {
                 "source": "validation/accuracy/truth_terms_review.json",
                 "before": figs(t["before"]),
                 "after_without_restricted": figs(t["after"]["a_restricted"]),
                 "after_without_all_16": figs(t["after"]["b_restricted_needs_ruling_unchecked"]),
-                "after_next_version": figs(t["after"]["c_next_version"]),
+                "after_next_version_applied_d334": figs(t["after"]["c_next_version"]),
                 "york_alone": "validation/accuracy/york_removal_diagnostic.json (equal to the restricted-rows figures: York is the only restricted row in a fit)",
             },
-            "next_version": f"the {nv['removed']} rows that do not clear are removed from the D-042 truth set, shown beside freeze-3 (docs/MODEL-V2-SPEC.md, Status and future work)",
-            "next_version_validation_flags": nv["validation_flags"],
-            "decisions": "D-297, D-299, D-302",
+            "removed_d334": f"the {nv['removed']} rows that do not clear are removed from the D-042 truth set and every fit (D-334); the published runs are remade",
+            "validation_flags": nv["validation_flags"],
+            "decisions": "D-297, D-299, D-302, D-334",
             "limit": "docs/MODEL_AND_ASSUMPTIONS.md limit 67",
         }],
     }

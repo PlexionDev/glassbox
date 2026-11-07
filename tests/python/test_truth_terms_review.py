@@ -58,11 +58,14 @@ def test_every_figure_on_the_page_is_in_the_json():
 
 def test_labels_counts_and_before_figures():
     d = json.loads(J.read_text())
-    assert d["label"] == "diagnostic, not applied" and d["before_reproduces_committed"] is True
-    truth = json.loads((ROOT / "validation/eligible_lots_truth.json").read_text())["rows"]
-    assert d["rows_total"] == len(truth) == sum(d["counts"]["all"].values())
-    assert d["rows_pennsylvania"] == sum(1 for r in truth if r["state"] == "PA") == sum(d["counts"]["pennsylvania"].values())
-    assert {r["geoid"] for r in d["non_clear_rows"]} | {r["geoid"] for r in d["clear_rows"]} == {r["geoid"] for r in truth}
+    assert d["label"] == "D-302 diagnostic; removal set (c) applied by D-334" and d["before_reproduces_committed"] is True
+    # D-334: set (c) is applied, so the truth file now holds exactly the rows that clear
+    doc = json.loads((ROOT / "validation/eligible_lots_truth.json").read_text())
+    truth = doc["rows"]
+    assert sorted(doc["removed_d334"]["geoids"]) == sorted(d["removal_sets"]["c_next_version"]) == sorted(r["geoid"] for r in d["non_clear_rows"])
+    assert d["rows_total"] == len(truth) + len(d["removal_sets"]["c_next_version"]) == sum(d["counts"]["all"].values())
+    assert d["rows_pennsylvania"] == sum(1 for r in truth if r["state"] == "PA") + len(d["removal_sets"]["c_next_version"]) == sum(d["counts"]["pennsylvania"].values())
+    assert {r["geoid"] for r in d["clear_rows"]} == {r["geoid"] for r in truth}
     assert set(d["removal_sets"]["a_restricted"]) == {r["geoid"] for r in d["non_clear_rows"] if r["terms_class"] == "restricted"}
     # D-302: (b) is the 16 rows that did not clear at the first review (the non-clear rows and the six read for D-302);
     # (c), the next version's removal set, is every row not clear after that reading
@@ -71,14 +74,14 @@ def test_labels_counts_and_before_figures():
     assert set(d["removal_sets"]["b_restricted_needs_ruling_unchecked"]) == {r["geoid"] for r in d["non_clear_rows"]} | read
     assert len(d["removal_sets"]["b_restricted_needs_ruling_unchecked"]) == 16 == d["known_terms_limitation"]["rows"]
     assert set(d["removal_sets"]["c_next_version"]) == {r["geoid"] for r in d["non_clear_rows"]}
-    assert d["next_version"]["label"] == "diagnostic, not applied"
+    assert d["next_version"]["label"] == d["label"]
     assert {x["geoid"] for x in d["known_terms_limitation"]["items"] if x["in_next_version"]} == set(d["d302_reading"]["kept_in_next_version"])
     c = d["after"]["c_next_version"]
     flagged = [k for k, n in c["smallest_hide_one_state_pool_by_class"].items() if n == d["minimum_class_pool"]["value"]]
     assert len(flagged) == len(d["next_version"]["validation_flags"])
-    # before = the committed freeze-3 validation and assumptions (unchanged)
+    # D-334: the committed validation and assumptions are the refit without set (c), so they equal its "after" figures
     v = json.loads((ROOT / "validation/eligible_lots_validation.json").read_text())
-    b = d["before"]
+    b = d["after"]["c_next_version"]
     assert b["lot_count_tuning_counties"] == v["counts"]["train"]
     assert b["hide_one_county_typical_abs"]["all"] == v["lot_count"]["train_leave_one_out"]["all"]["typical_abs"]
     assert b["hide_one_state_typical_abs"]["all"] == v["lot_count"]["train_hide_one_state"]["all"]["typical_abs"]
