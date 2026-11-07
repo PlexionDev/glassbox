@@ -17,6 +17,11 @@ What:   Rewrites the blocks between `<!-- gen:<name> start -->` and `<!-- gen:<n
           ma_builder_g0      limit 69 (D-312): the builder-economics rebuild's failed reality check (E-184 gate G0), the
                              withdrawn earlier result and why (D-311), the hidden builder view, E-184 and E-186 held
                              (validation/builder_econ/g0_after_r3_d311.json, g0_after_r3.json);
+          e188_*             D-332: the E-188 (freeze-4) confirmation result, scored once (FAIL; production stays at freeze-3),
+                             every figure read from validation/accuracy/e188_result.json: ma_e188 (limit 71 in
+                             docs/MODEL_AND_ASSUMPTIONS.md), e188_registration (docs/FREEZE-4-REGISTRATION.md section 9),
+                             e188_implementation (docs/FREEZE-4-IMPLEMENTATION.md section 10), e188_disclosures
+                             (docs/DISCLOSURES.md), e188_weakness (docs/WEAKNESSES.md W10);
           ma_terms_limit     limit 67 (D-302): the Pennsylvania truth rows whose terms do not clear, disclosed together
                              as one known terms limitation: each row's terms (paraphrased), its freeze-3 role, any Part C
                              ruling on its county (D-304, from validation/accuracy/partC_coverage_audit.json) and the
@@ -47,6 +52,10 @@ OVERVIEW = ROOT / "docs/MODEL_ASSUMPTIONS_OVERVIEW.md"
 MA = ROOT / "docs/MODEL_AND_ASSUMPTIONS.md"
 PARTA = ROOT / "docs/ACCURACY-PARTA-REGISTRATION.md"
 V2SPEC = ROOT / "docs/MODEL-V2-SPEC.md"
+F4REG = ROOT / "docs/FREEZE-4-REGISTRATION.md"
+F4IMP = ROOT / "docs/FREEZE-4-IMPLEMENTATION.md"
+DISCLOSURES = ROOT / "docs/DISCLOSURES.md"
+WEAKNESSES = ROOT / "docs/WEAKNESSES.md"
 CARD = ROOT / "validation/calibration_card.json"
 SOURCES = {"hum": "validation/humming.json", "card": "validation/calibration_card.json", "sobol": "validation/sensitivity_sobol.json",
            # D-234: the published runs whose IDs the Overview quotes (remade by make freeze-regenerate)
@@ -56,7 +65,8 @@ SOURCES = {"hum": "validation/humming.json", "card": "validation/calibration_car
            "terms": "validation/accuracy/truth_terms_review.json",  # D-302: the known terms limitation (limit 67)
            # D-312: the builder-economics reality check (limit 69): the G0 rerun under D-311 and the withdrawn D-309 run
            "g0": "validation/builder_econ/g0_after_r3_d311.json", "g0old": "validation/builder_econ/g0_after_r3.json",
-           "diag": "validation/builder_econ/diagnosis_ranking.json"}  # D-314: finding (c), diagnostic, development data, not a test
+           "diag": "validation/builder_econ/diagnosis_ranking.json",  # D-314: finding (c), diagnostic, development data, not a test
+           "e188": "validation/accuracy/e188_result.json"}  # D-332: the E-188 confirmation result, scored once (never edited)
 CASE_NAMES = {"ca_adu_2017": "California ADU laws", "mpls_2040_2019": "Minneapolis's citywide plan (three homes and parking)",
               "nh_adu_2017": "New Hampshire ADU law", "portland_rip_2020": "Portland Residential Infill Project",
               "houston_lot_size_2013": "Houston minimum lot size", "austin_home_2023": "Austin HOME"}
@@ -446,11 +456,152 @@ def _w(n: int) -> str:
     return ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] if n <= 10 else str(n)
 
 
+# ------------------------------------------------------------------------------------------- E-188 result (D-332)
+
+E188_FILE = "validation/accuracy/e188_result.json"
+E188_W = {"y1_5": "years 1 to 5", "y2_6": "years 2 to 6"}
+F3W, F4W = Lit("e188", "freeze-3"), Lit("e188", "freeze-4")
+
+
+def _ck(name: str) -> Lit:
+    return Lit("check", name)
+
+
+def _checks_text(failed: list[str]) -> list:
+    """Failed check ids (N2_y1_5, ...) as "N2 in both windows" or "N7 for years 1 to 5", in registration order."""
+    by: dict[str, list[str]] = {}
+    for f in failed:
+        k, w = f.split("_", 1)
+        by.setdefault(k, []).append(w)
+    out: list = []
+    for i, k in enumerate(sorted(by, key=lambda x: int(x[1:]))):
+        if i:
+            out.append(" and " if i == len(by) - 1 else ", ")
+        ws = by[k]
+        out += [_ck(k), " in both windows"] if len(ws) == 2 else [_ck(k), " for ", Lit("e188", E188_W[ws[0]])]
+    return out
+
+
+def _e188_checks_ok(c: Ctx) -> dict:
+    """The facts the D-332 text states in words; any change in the result file stops the generator (rewrite the text)."""
+    r = c.s["e188"]
+    g = "/gate_result"
+    if r.v("/verdict") != "FAIL" or r.v(f"{g}/verdict") != "FAIL" or r.v("/mode") != "confirmation":
+        raise SystemExit("validation/accuracy/e188_result.json does not record a confirmation FAIL: the D-332 text states one; rewrite it")
+    failed = r.v(f"{g}/failed_checks")
+    if failed != ["N2_y1_5", "N7_y1_5", "N11_y1_5", "N2_y2_6", "N11_y2_6"]:
+        raise SystemExit(f"E-188 failed checks {failed} differ from the D-332 text; rewrite it")
+    if not (r.v(f"{g}/G1/y1_5/pass") and not r.v(f"{g}/G1/y2_6/pass")):
+        raise SystemExit("E-188 G1 pass pattern differs from the D-332 text; rewrite it")
+    for w in E188_W:  # the candidate ran high in the bust, further than freeze-3
+        if not r.v(f"{g}/checks/N2_{w}/candidate") < r.v(f"{g}/checks/N2_{w}/freeze3") < 0:
+            raise SystemExit("E-188 bust bias signs differ from the D-332 text; rewrite it")
+    ab = r.v("/ablations")
+    others = [k for k in ab if k != "no_C4"]
+    if not (ab["no_C4"]["G1"]["y1_5"]["pass"] and ab["no_C4"]["G1"]["y2_6"]["pass"]
+            and not any(f.startswith("N2_") for f in ab["no_C4"]["failed_checks"])
+            and all(any(f.startswith("N2_") for f in ab[k]["failed_checks"]) for k in others)):
+        raise SystemExit("E-188 ablation pattern differs from the D-332 text; rewrite it")
+    vb = r.v("/verdict_beside")
+    if vb["county_only"]["reading"] != "FAIL" or vb["state_only"]["reading"] != "FAIL" or "not blind" not in vb["state_only"]["checks"]:
+        raise SystemExit("E-188 readings beside the verdict differ from the D-332 text; rewrite it")
+    if any(r.v(f"/inputs/{w}/origins") != list(range(1995, 2005)) for w in E188_W):
+        raise SystemExit("E-188 confirmation origins differ from the D-332 text (1995 to 2004); rewrite it")
+    if r.v("/run/recovery/decision") != "D-335":
+        raise SystemExit("E-188 recovery record differs from the D-332 text; rewrite it")
+    for who in ("freeze3", "champion"):
+        if r.v(f"/humming_criteria/y1_5/{who}/1_calibration/state/d211_band_80_70_90") != (who == "champion"):
+            raise SystemExit("E-188 state coverage band reading differs from the D-332 text; rewrite it")
+    return {"no_C4_failed": ab["no_C4"]["failed_checks"]}
+
+
+def _cov(c: Ctx, w: str, who: str, level: str) -> object:
+    return c.n("e188", f"/humming_criteria/{w}/{who}/1_calibration/{level}/coverage_80", "pct", dp=1)
+
+
+def e188_core(c: Ctx) -> list:
+    """Verdict, G1 and the failed checks, with why."""
+    g = "/gate_result"
+    ck = lambda k, w, f: c.n("e188", f"{g}/checks/{k}_{w}/{f}", "sig3")  # noqa: E731
+    return [Lit("ref", "E-188"), " scored the ", F4W, " baseline candidate once against ", F3W, " on county origins ", Lit("e188", "1995 to 2004"),
+            ", the confirmation set held out until the score. Under its registration the result is FAIL: ", F4W,
+            " is not adopted and production stays at ", F3W, " (", Lit("ref", "D-332"), "). The primary gain (", _ck("G1"),
+            "), the drop in county WIS against ", F3W, ", passed for ", Lit("e188", "years 1 to 5"), " (",
+            c.n("e188", f"{g}/G1/y1_5/gain", "pct", dp=1), ", one-sided lower bound ", c.n("e188", f"{g}/G1/y1_5/lower95", "pct", dp=1),
+            ") and failed for ", Lit("e188", "years 2 to 6"), " (", c.n("e188", f"{g}/G1/y2_6/gain", "pct", dp=1), ", lower bound ",
+            c.n("e188", f"{g}/G1/y2_6/lower95", "pct", dp=1), "). These no-worse checks failed: ", *_checks_text(c.s["e188"].v(f"{g}/failed_checks")),
+            ". ", _ck("N2"), " is county bias in the bust phase: the candidate ran high, with a median log error of ",
+            ck("N2", "y1_5", "candidate"), " and ", ck("N2", "y2_6", "candidate"), " against ", ck("N2", "y1_5", "freeze3"), " and ",
+            ck("N2", "y2_6", "freeze3"), " for ", F3W, ", because the state-pooled momentum term (", _ck("C4"),
+            ") carried the preceding boom into the onset of the bust. ", _ck("N7"), " and ", _ck("N11"),
+            " are state point accuracy: state WIS for ", Lit("e188", "years 1 to 5"), " was ", ck("N7", "y1_5", "candidate"), " against ",
+            ck("N7", "y1_5", "freeze3"), ", and the state mean absolute log error was ", ck("N11", "y1_5", "candidate"), " against ",
+            ck("N11", "y1_5", "freeze3"), " and ", ck("N11", "y2_6", "candidate"), " against ", ck("N11", "y2_6", "freeze3"), ". "]
+
+
+def e188_improved(c: Ctx) -> list:
+    return ["Some measures improved. County WIS for ", Lit("e188", "years 1 to 5"), " was ", c.n("e188", "/gate_result/G1/y1_5/gain", "pct", dp=0),
+            " lower. County ", Lit("interval", "80%"), " ranges held ", _cov(c, "y1_5", "champion", "county"), " and ",
+            _cov(c, "y2_6", "champion", "county"), " of outcomes (", F3W, ": ", _cov(c, "y1_5", "freeze3", "county"), " and ",
+            _cov(c, "y2_6", "freeze3", "county"), "), and state ", Lit("interval", "80%"), " ranges held ", _cov(c, "y1_5", "champion", "state"),
+            " and ", _cov(c, "y2_6", "champion", "state"), " (", F3W, ": ", _cov(c, "y1_5", "freeze3", "state"), " and ",
+            _cov(c, "y2_6", "freeze3", "state"), "), for ", Lit("e188", "years 1 to 5"), " and ", Lit("e188", "years 2 to 6"),
+            ". The wider state ranges, which failed the state coverage check on the development origins, were right in this bust-onset period. "]
+
+
+def e188_ablations(c: Ctx, facts: dict) -> list:
+    a = "/ablations/no_C4/G1"
+    return ["Ablations are reported and never adopted: without ", _ck("C4"), " the candidate passes ", _ck("G1"), " in both windows (",
+            c.n("e188", f"{a}/y1_5/gain", "pct", dp=1), " and ", c.n("e188", f"{a}/y2_6/gain", "pct", dp=1), ") but fails ",
+            *_checks_text(facts["no_C4_failed"]), " (expansion and rural bias); every other ablation fails ", _ck("N2"), ". "]
+
+
+def e188_readings(c: Ctx) -> list:
+    return ["Beside the verdict, never deciding it: the county-only reading is FAIL, on ", *_checks_text(c.s["e188"].v("/verdict_beside/county_only/failed_checks")),
+            ", and the state-only reading is FAIL and is not blind, because state-total errors at these origins had been computed in an "
+            "earlier internal review. Two starts were aborted before anything was computed, and both are disclosed in the result: a "
+            "secret-scan false positive (", Lit("ref", "D-333"), ") and a failed push (", Lit("ref", "D-335"), "). "]
+
+
+def e188_production(c: Ctx) -> list:
+    return ["New evidence about the published model: on county origins ", Lit("e188", "1995 to 2004"), ", ", F3W, "'s ", Lit("interval", "80%"), " ranges held ",
+            _cov(c, "y1_5", "freeze3", "county"), " of county outcomes and ", _cov(c, "y1_5", "freeze3", "state"), " of state outcomes for ",
+            Lit("e188", "years 1 to 5"), ", and ", _cov(c, "y2_6", "freeze3", "county"), " and ", _cov(c, "y2_6", "freeze3", "state"),
+            " for ", Lit("e188", "years 2 to 6"), ". At state level that is below the ", Lit("e188", "70 to 90%"),
+            " band: in a period that runs into a bust, ", F3W, "'s state ranges are too narrow. This is a limit of the published model, "
+            "which is unchanged; on the later origins of docs/HUMMING.md (criterion one) the same state ranges hold more than the band."]
+
+
+def ma_e188(c: Ctx) -> str:
+    f = _e188_checks_ok(c)
+    return md(e188_core(c) + e188_improved(c) + e188_ablations(c, f) + e188_readings(c) + e188_production(c))
+
+
+e188_registration = e188_disclosures = ma_e188
+
+
+def e188_implementation(c: Ctx) -> str:
+    _e188_checks_ok(c)
+    return md(e188_core(c) + ["The full result, with the improvements, the ablations and the readings beside the verdict, is in ",
+                              Lit("ref", "docs/FREEZE-4-REGISTRATION.md"), " section nine and ", Lit("ref", E188_FILE), "."])
+
+
+def e188_weakness(c: Ctx) -> str:
+    _e188_checks_ok(c)
+    return md(e188_production(c) + [" Source: ", Lit("ref", E188_FILE), " (", Lit("ref", "E-188"), ", ", Lit("ref", "D-332"),
+                                    "). The ", F4W, " candidate widened the state ranges, which held ",
+                                    _cov(c, "y1_5", "champion", "state"), " and ", _cov(c, "y2_6", "champion", "state"),
+                                    ", but it failed its pre-registered confirmation on bust-phase county bias and state point accuracy, "
+                                    "so it is not adopted."])
+
+
 BLOCKS = {OVERVIEW: {**{name: run_id_block(src) for name, src in RUN_ID_BLOCKS.items()}, "overview_humming": overview_humming, "overview_range": overview_range, "overview_read": overview_read,
                      "overview_sobol": overview_sobol, "overview_mm_sensitivity": overview_mm_sensitivity},
-          MA: {"ma_retrocasts": ma_retrocasts, "ma_terms_limit": ma_terms_limit, "ma_builder_g0": ma_builder_g0},
+          MA: {"ma_retrocasts": ma_retrocasts, "ma_terms_limit": ma_terms_limit, "ma_builder_g0": ma_builder_g0, "ma_e188": ma_e188},
           PARTA: {"parta_terms": parta_terms},
-          V2SPEC: {"v2_truth_terms": v2_truth_terms}}
+          V2SPEC: {"v2_truth_terms": v2_truth_terms},
+          F4REG: {"e188_registration": e188_registration}, F4IMP: {"e188_implementation": e188_implementation},
+          DISCLOSURES: {"e188_disclosures": e188_disclosures}, WEAKNESSES: {"e188_weakness": e188_weakness}}
 
 
 RUN_SOURCES = ("run", "nh", "hb2186", "sb1346", "hb2185", "levers")
