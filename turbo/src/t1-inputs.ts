@@ -48,6 +48,12 @@ export async function loadT1Inputs(opt: T1Options) {
   const SHRINK_UNITS = fixed("t1_bps_shrink_units"); // turbo/assumptions/t1_judgment.yaml
   const g = (id: string) => (P.has(id) ? get(P, id) : Float64Array.from({ length: DRAWS }, () => fixed(id)));
 
+  // D-240: the dated FHFA vintage, checked against its recorded SHA-256 before any data is read (D-240, D-322).
+  const man = JSON.parse(readFileSync("data/frozen/manifest.json", "utf8")) as { files: { file: string; sha256: string }[] };
+  const entry = man.files.find((f) => f.file === LAND_FILE && (f as { source_id?: string }).source_id === "fhfa_land_county");
+  if (!entry || createHash("sha256").update(readFileSync(LAND_FILE)).digest("hex") !== entry.sha256)
+    throw new Error(`${LAND_FILE}: not the fhfa_land_county vintage listed in data/frozen/manifest.json, or its SHA-256 does not match (D-240)`);
+
   // --- county tables
   const acs = (await read<Record<string, unknown>>(DATA, "acs5_housing")).filter((r) => String(r.geoid).startsWith(STATE) && String(r.geoid).length === 5);
   const area = new Map((await read<{ geoid: string; land_sqmi: number }>(DATA, "county_land_area")).map((r) => [String(r.geoid), Number(r.land_sqmi)]));
@@ -56,11 +62,6 @@ export async function loadT1Inputs(opt: T1Options) {
   const { rows: permits, dropped } = dropSealed(permitsAll);
   const lastYear = Math.max(...permits.map((r) => r.year));
   const recent = permits.filter((r) => r.year > lastYear - 3);
-  // D-240: the dated FHFA vintage, checked against its recorded SHA-256 before use.
-  const man = JSON.parse(readFileSync("data/frozen/manifest.json", "utf8")) as { files: { file: string; sha256: string }[] };
-  const entry = man.files.find((f) => f.file === LAND_FILE && (f as { source_id?: string }).source_id === "fhfa_land_county");
-  if (!entry || createHash("sha256").update(readFileSync(LAND_FILE)).digest("hex") !== entry.sha256)
-    throw new Error(`${LAND_FILE}: not the fhfa_land_county vintage listed in data/frozen/manifest.json, or its SHA-256 does not match (D-240)`);
   const land = new Map(((await parquetReadObjects({ file: await asyncBufferFromFile(LAND_FILE) })) as Record<string, unknown>[]).map((r) => [String(r.geoid), r]));
   const rates = (await read<{ year: number; ust_10y_pct: number | null; partial_year: boolean }>(DATA, "treasury_yields_annual"))
     .filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(a.year) - Number(b.year));
