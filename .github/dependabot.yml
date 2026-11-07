@@ -4,6 +4,10 @@
 # The "github-actions" block below works for every team, because every repo that
 # uses the CI workflow has GitHub Actions dependencies. UNCOMMENT the block that
 # matches your language so Dependabot also watches your project dependencies.
+#
+# Glassbox: every ecosystem in use is listed (GitHub Actions, uv, npm at / and /app).
+# Dependabot reads this file, and the manifests it watches, from the default branch
+# only, so it covers the integration branch once that branch is merged to main (D-331).
 
 version: 2
 updates:
@@ -20,8 +24,15 @@ updates:
       interval: "weekly"
 
   # --- JavaScript / TypeScript ------------------------------------------------
+  # Two npm lockfiles: the model CLI at the root and the web app in app/ (D-331).
+  # packages/law and packages/lenses declare no dependencies.
   - package-ecosystem: "npm"
     directory: "/"
+    schedule:
+      interval: "weekly"
+
+  - package-ecosystem: "npm"
+    directory: "/app"
     schedule:
       interval: "weekly"
 

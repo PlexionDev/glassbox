@@ -10,9 +10,9 @@ with the challenge's open-source and downstream-use requirements.
 
 | Tool | Model | How it was used | Verification |
 | ---- | ----- | --------------- | ------------ |
-| Claude Code (Anthropic) | Claude Opus 5.5 (`claude-opus-5-5`) | Drafts code, tests and documentation under Paul Martinez's direction; every change is logged in [AI-USE-LOG.md](AI-USE-LOG.md) | Automated tests, the Rules Gate (`make rules-check`), and Paul's review; Paul can explain every module |
+| Claude Code (Anthropic) | Claude Opus 5.5 (`claude-opus-5-5`); Claude Sonnet 5.5 for some research sub-agents and a few documentation and test fixes (logged rows of 2026-10-15 and 2026-10-17) | Drafts code, tests and documentation under Paul Martinez's direction; every change is logged, with the model that made it, in [AI-USE-LOG.md](AI-USE-LOG.md) | Automated tests, the Rules Gate (`make rules-check`), and Paul's review; Paul can explain every module |
 
-Anthropic's commercial terms assign rights in generated output to the user, which permits releasing it under Apache-2.0. *(To confirm against the current terms before submission.)*
+Anthropic's commercial terms assign rights in generated output to the user, which permits releasing it under Apache-2.0. Checked on 2026-11-07 through the source guard (D-331): the Commercial Terms of Service, section B (Customer Content), say in substance that the customer owns its outputs and that Anthropic assigns to the customer any right it has in them. Which terms apply depends on the plan the work runs under (commercial terms for API, Team and Enterprise use; consumer terms otherwise); Paul confirms the plan before submission (docs/GATE-DRY-RUN.md).
 
 Commits containing AI-generated code or text carry the trailer `AI-Assisted: yes` or an AI `Co-Authored-By` line; the Rules Gate (R11) rejects such a commit unless it also updates the AI-use log. Development used Claude Code agents for drafting, testing and independent review passes (a separate reviewer agent reads each change before it is merged); no AI output computes a number in a result (CLAUDE.md §2, "AI never computes").
 
@@ -33,6 +33,8 @@ The tool needs no API key, account or hosted service to run. The model and the a
 - **Law corpus of the separate legal package** (D-186): official legislature and code websites. Because the corpus is gathered by an AI-directed pipeline, a site whose robots rules bar any named AI agent or crawler, or signal `ai-train=no` or `ai-input=no`, is not downloaded (the AI-agent rule; DATA_PROVENANCE.md, "Law corpus").
 
 Every download goes through one opener with bandwidth limits (D-190) and a project User-Agent with no email address.
+
+Development services, not needed to run the tool: **GitHub** hosts the repository, runs CI on the project's self-hosted runner and runs Dependabot; `make setup` downloads the pinned packages from **PyPI** and the **npm registry** (and uv downloads the pinned Python build). CodeQL and secret scanning are GitHub services that the repository switches on at the public release (docs/GATE-DRY-RUN.md, D-331).
 
 # External Timestamping Tool (pre-registration only)
 
@@ -220,6 +222,30 @@ All dependencies are checked automatically by `make rules-check` (R2) against an
 | prettytable | BSD-3-Clause | dev | via pip-licenses |
 | typescript (+ platform binaries) | Apache-2.0 | dev | type checking |
 | @types/node, undici-types | MIT | dev | type definitions |
+| react, react-dom, scheduler | MIT | runtime (web app) | user interface (`app/package-lock.json`) |
+| maplibre-gl | BSD-3-Clause | runtime (web app) | maps; no basemap or tile server. Its small helper packages are BSD-2-Clause, BSD-3-Clause, ISC or MIT (some carry a `@mapbox/` name: geometry and protocol helpers under those licenses, not Mapbox GL JS, which R12 bars) |
+| vite, rollup, esbuild, postcss (+ platform binaries) | MIT | dev (web app build) | static build of the app |
+| @types/react, @types/react-dom, @types/geojson, csstype | MIT | dev (web app) | type definitions |
+
+The full list, every package in `package-lock.json`, `app/package-lock.json` and `uv.lock` with its license, is in [GATE-DRY-RUN.md](GATE-DRY-RUN.md) (160 packages, all on the allowlist, 2026-11-07). `packages/law` and `packages/lenses` declare no dependencies.
+
+# Tools Outside the Lockfiles (not shipped)
+
+These run beside Glassbox; none is imported by its code, shipped with it, or needed to set up, test or run the model or the app.
+
+| Tool | License | Used for | Who runs it |
+| ---- | ------- | -------- | ----------- |
+| uv | MIT OR Apache-2.0 | installs Python and the pinned packages | everyone (`make setup`) |
+| Node.js, npm | MIT, Artistic-2.0 | runs the model, the app build and the tests | everyone |
+| CPython 3.14 | PSF-2.0 | runs the pipeline and the tests | everyone |
+| gitleaks 8.30.1 | MIT | R1 secret scan; the pre-commit hook | contributors, CI |
+| cyclonedx-bom 7.5.0 (`uvx`), @cyclonedx/cyclonedx-npm 6.0.1 (`npx`) | Apache-2.0 | `make sbom` | CI, release |
+| pip-audit 2.9.0 (`uvx`) | Apache-2.0 | known-vulnerability check of `uv.lock` in the gate dry run (D-331) | maintainer |
+| Chromium (a Playwright build or a system `chromium`; never Google Chrome) | BSD-3-Clause | prints the briefs to PDF (`make briefs-pdf`) | maintainer, release |
+| GitHub Actions (checkout, setup-uv, setup-node, upload-artifact, codeql-action) | MIT | CI | GitHub |
+| CodeQL CLI (inside codeql-action) | GitHub CodeQL Terms and Conditions (free for codebases released under an OSI license; not for private code) | code scanning, once the repository is public | GitHub |
+| opentimestamps-client | LGPL-3.0 | pre-registration timestamps (section above) | maintainer |
+| rasterio and numpy (`uv run --with rasterio`) | BSD-3-Clause for both packages; their binary wheels bundle native libraries under other licenses (GDAL and PROJ under MIT; GEOS, if bundled, under LGPL-2.1; numpy's gfortran runtime under GPL-3.0 with the GCC runtime library exception) | the optional wildfire zonal-statistics step only (`adapters/national/usfs_wildfire.py`); its county output, not the tool, feeds the pipeline | maintainer, optional; to be checked before release (docs/GATE-DRY-RUN.md) |
 
 Considered and **not** used because a transitive dependency failed the allowlist: vitest (pulls in `lightningcss`, MPL-2.0) and license-checker (pulls in CC0-1.0 and BlueOak-1.0.0 packages). See [DECISIONS.md](DECISIONS.md) D-006.
 

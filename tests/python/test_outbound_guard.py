@@ -115,9 +115,10 @@ VARIABLE_CMD = {
 }
 # Shell, Makefile and CI: third-party tools that reach the network, and what they send (not ours to modify).
 SHELL_THIRD_PARTY = {
-    "Makefile": "uv sync --frozen (PyPI, uv's agent) and npm ci (npm registry, npm's agent): pinned lockfiles; no email",
-    ".github/workflows/ci.yml": "GitHub actions (checkout, setup-node, setup-uv, upload-artifact; GitHub's runner), uvx cyclonedx-bom and "
-                                "npx @cyclonedx/cyclonedx-npm (PyPI / npm registry, the tools' own agents); no email",
+    "Makefile": "uv sync --frozen (PyPI, uv's agent) and npm ci (npm registry, npm's agent): pinned lockfiles; make sbom: uvx "
+                "cyclonedx-bom and npx @cyclonedx/cyclonedx-npm, pinned versions (PyPI / npm registry, the tools' own agents); no email",
+    ".github/workflows/ci.yml": "GitHub actions (checkout, setup-node, setup-uv, upload-artifact; GitHub's runner); the SBOM tools run "
+                                "through make sbom (see Makefile); no email",
     ".github/workflows/codeql.yml": "gh api repos/<repo> (GitHub API with the job token; gh's agent); no email",
 }
 SHELL_TOOLS = re.compile(r"(?<![\w.-])(uv sync|uvx|npm ci|npm install|npx --yes|npx -y|gh api|pip install|uses: actions/)")
