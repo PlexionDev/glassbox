@@ -116,6 +116,36 @@ def test_development_build_never_reads_a_confirmation_origin(monkeypatch):
     assert doc["origins"]["2015"]["beta"]["champion"]["fit_rows"] > 0 and doc["origins"]["2005"]["beta"]["champion"]["fit_rows"] == 0
 
 
+def test_amendment_2_alternatives_change_only_beta_or_k():
+    """Amendment 2 (DRAFT, D-327 pending): the default is the registered rule; each alternative changes only C5's beta or
+    C4's k, as documented in ALTS, and every alternative still reads no confirmation origin."""
+    panel, types = _panel()
+    sser = {s: {y: 1000.0 + y for y in range(1980, 2026)} for s in ("01", "02")}
+    reg = P.build_window("development", "h1_5", panel, types, sser)
+    assert reg == P.build_window("development", "h1_5", panel, types, sser, "registered")
+    assert "amendment_2_alternative" not in reg
+    docs = {a: P.build_window("development", "h1_5", panel, types, sser, a) for a in P.ALTS if a != "registered"}
+    for o, e in reg["origins"].items():
+        for v, b in e["beta"].items():
+            assert docs["c4_only"]["origins"][o]["beta"][v]["value"] == 0.0
+            assert docs["c5_half"]["origins"][o]["beta"][v]["value"] == b["value"] * P.HALF
+            assert docs["c5_within"]["origins"][o]["beta"][v]["fit_rows"] == b["fit_rows"]
+    assert docs["c5_only"]["k"] == 0.0 and reg["k"] == 2.0
+    assert all(d["amendment_2_alternative"] == a for a, d in docs.items())
+
+
+def test_within_removes_each_group_median():
+    assert P.within([1.0, 3.0, 10.0, 0.0], [(1, "a"), (1, "a"), (2, "b"), (1, "a")]) == [0.0, 2.0, 0.0, -1.0]
+
+
+def test_amend2_is_development_only():
+    from pipeline import e188_score as S
+    with pytest.raises(SystemExit, match="development only"):
+        S.plan("confirmation", "c5_half")
+    assert S.plan("confirmation")["pools"][-1] == "confirmation"
+    assert "development_amend2/c5_half" in S.plan("development", "c5_half")["windows"]["h1_5"]["pools"]
+
+
 def test_confirmation_build_is_refused_without_the_unlock():
     panel, types = _panel()
     with pytest.raises(U.ConfirmationRefused, match="confirmation set"):

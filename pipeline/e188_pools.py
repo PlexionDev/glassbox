@@ -472,17 +472,17 @@ PRODUCTION_FILE = ROOT / "validation/baseline_range_errors_e188.json"
 PRODUCTION_ORIGIN = 2025  # data through 2025; production reports years 2 to 6 (2027-2031, one bridge year)
 
 
-def production_doc(panel: dict, types: dict[str, str], sser: dict, panel_all: dict) -> dict:
+def production_doc(panel: dict, types: dict[str, str], sser: dict, panel_all: dict, alt: str = "registered") -> dict:
     """The production pools: years 2 to 6 (k = 2.5), county residual pools and the state shock pool from every observed
     origin (1994 <= o' <= 2025 - 6), beta fitted on 1995 <= o' <= 2019, and each county's normal u14 at 2025."""
     window = "h2_6"
-    w = WINDOWS[window]
+    B = Builder(window, panel, types, alt)
+    w = B.w
     h = w["h"]
-    B = Builder(window, panel, types)
     pool_os = list(range(1994, PRODUCTION_ORIGIN - h + 1))
     beta = {o: B.fit(list(range(1995, o - h + 1)), "champion")[0] for o in [*pool_os, PRODUCTION_ORIGIN]}
     resid = [x for o in pool_os for x in residual_rows(B.features(o), [B.median_of(r, "champion", {"champion": beta[o]}) for r in B.features(o)])[0]]
-    srows = state_rows(sser, window, range(1984, PRODUCTION_ORIGIN - h + 1))
+    srows = state_rows(sser, window, range(1984, PRODUCTION_ORIGIN - h + 1), alt)
     cp = county_pools(resid)
     normal = {}
     for gid, ser in sorted(panel_all.items()):
@@ -491,16 +491,17 @@ def production_doc(panel: dict, types: dict[str, str], sser: dict, panel_all: di
     return {"experiment": "E-188", "decision": "D-326", "kind": "production pools (two-level form, C2 with C1)", "window": window,
             "k": w["k"], "beta": beta[PRODUCTION_ORIGIN], "last_data_year": PRODUCTION_ORIGIN, "pool_origins": pool_os,
             "county_pools": {"resolve": cp["resolve"], "pools": cp["pools"]}, "state_pool": centred([E["champion"] for (_o, _s, E) in srows]),
-            "normal_u14": normal, "sealed_excluded": {"rule": "pipeline/sealed.py at load"}, "excluded_states_from_pools": sorted(FOUR)}
+            "normal_u14": normal, "sealed_excluded": {"rule": "pipeline/sealed.py at load"}, "excluded_states_from_pools": sorted(FOUR),
+            **({} if alt == "registered" else {"amendment_2_alternative": alt})}
 
 
-def cmd_production() -> None:
+def cmd_production(alt: str = "registered") -> None:
     """Production pools for cli/run.ts --baseline-e188, only after a PASS (registration section 5.5)."""
     if not RESULT.exists() or json.loads(RESULT.read_text()).get("verdict") != "PASS":
         raise SystemExit("pipeline/e188_pools.py production: refused; validation/accuracy/e188_result.json does not record a PASS (production stays at freeze-3)")
     refuse_confirmation(CONFIRMATION, "pipeline/e188_pools.py production")
     panel = county_panel()
-    doc = production_doc(panel, county_types(panel), state_series(), county_panel(include_four=True))
+    doc = production_doc(panel, county_types(panel), state_series(), county_panel(include_four=True), alt)
     PRODUCTION_FILE.write_text(json.dumps(doc) + "\n")
     print(f"wrote {PRODUCTION_FILE.relative_to(ROOT)}")
 
@@ -542,7 +543,8 @@ def main() -> int:
     b.add_argument("--mode", choices=["development", "confirmation"], required=True)
     b.add_argument("--window", choices=list(WINDOWS), action="append")
     b.add_argument("--alt", choices=list(ALTS), default="registered", help="amendment 2 (DRAFT, D-327 pending): point-rule alternative; default the registered rule")
-    sub.add_parser("production")
+    pr = sub.add_parser("production")
+    pr.add_argument("--alt", choices=list(ALTS), default="registered", help="amendment 2 point rule (only once D-327 is decided)")
     ri = sub.add_parser("record-inputs")
     ri.add_argument("--source", required=True, help="the other checkout's data/raw_asof/e137 folder (files already copied here)")
     a = ap.parse_args()
@@ -551,7 +553,7 @@ def main() -> int:
     elif a.cmd == "record-inputs":
         cmd_record_inputs(Path(a.source).expanduser())
     else:
-        cmd_production()
+        cmd_production(a.alt)
     return 0
 
 
