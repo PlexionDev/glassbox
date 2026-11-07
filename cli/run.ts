@@ -21,7 +21,6 @@
  */
 
 import { factsFor, overridingPins, settingsFor, type Settings } from "./override-settings.ts";
-import { applyCountySuccessors } from "./county-successors.ts";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, relative, resolve } from "node:path";
@@ -753,9 +752,25 @@ async function main(): Promise<void> {
   // for years in which the current county has no row of its own; current runs only (as-of retrocasts unchanged).
   const successors: Record<string, Record<string, number>> = (!asOf && existsSync("validation/county_successors.json"))
     ? (JSON.parse(readFileSync("validation/county_successors.json", "utf8")).states?.[stateFips]?.successors ?? {}) : {};
-  // D-324: one mapping with the back-test (cli/county-successors.ts); same rule and row order as before.
-  const { records, successorRows, overlapSkipped } = applyCountySuccessors<PermitRecord>(
-    mine.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total) })), successors);
+  const successorRows: { old: string; new: string; year: number; share: number }[] = [];
+  const overlapSkipped: { old: string; new: string; year: number }[] = [];
+  const records: PermitRecord[] = (() => {
+    const own = mine.filter((r) => !successors[r.geoid]);
+    const has = new Set(own.map((r) => `${r.geoid}:${Number(r.year)}`));
+    const names = new Map(own.map((r) => [r.geoid, r.county_name]));
+    const mapped = new Map<string, PermitRecord>();
+    for (const r of mine.filter((x) => successors[x.geoid])) {
+      for (const [g, w] of Object.entries(successors[r.geoid]!)) {
+        const y = Number(r.year), k = `${g}:${y}`;
+        if (has.has(k)) { overlapSkipped.push({ old: r.geoid, new: g, year: y }); continue; } // the current county's own row wins
+        const u = num(r.units_total);
+        const prev = mapped.get(k);
+        mapped.set(k, { geoid: g, name: names.get(g) ?? g, year: y, units: u == null ? (prev?.units ?? null) : (prev?.units ?? 0) + u * w });
+        successorRows.push({ old: r.geoid, new: g, year: y, share: w });
+      }
+    }
+    return [...own.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total) })), ...mapped.values()];
+  })();
   const acs = new Map((await read<AcsRow>("acs5_housing", ["geoid", "units_1_detached", "units_1_attached", "housing_units", "built_1939_earlier", "year_built_total", "median_gross_rent_usd", "median_value_usd", "occupied", "vacant_for_rent", "vacant_for_sale", "owner_1_detached", "renter_1_detached", "median_household_income_usd", "median_real_estate_taxes_usd", "vacant_other", "median_value_built_2020_later_usd", "household_income_p60_usd", "household_income_p80_usd", "vacant_seasonal"])).map((r) => [r.geoid, r]));
   const rates = (await read<RateRow>("treasury_yields_annual", ["year", "ust_10y_pct", "partial_year"]))
     .filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(a.year) - Number(b.year));

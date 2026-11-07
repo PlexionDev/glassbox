@@ -1,0 +1,95 @@
+{
+ "decision": "D-324",
+ "description": "D-324 (scoring v4): the origin-safe rolling-origin back-test over origins 2005-2020, on both horizons.",
+ "horizons": {
+  "h1_5": {
+   "label": "horizon years 1-5 (as scored before D-324)",
+   "bridge_years": 0,
+   "calibration_origins": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "scored_origins": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "commands": [
+    "node cli/baseline-backtest.ts --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --exclude-sealed --origins 2005,2006,2007,2008,2009,2010,2011,2012 --rows yes --out validation/scoring_v4/cal_h1_5_a.json",
+    "node cli/baseline-backtest.ts --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --exclude-sealed --origins 2013,2014,2015,2016,2017,2018,2019,2020 --rows yes --out validation/scoring_v4/cal_h1_5_b.json",
+    "node cli/baseline-backtest.ts --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --exclude-sealed --origins 2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020 --calibrate-from validation/scoring_v4/cal_h1_5_a.json,validation/scoring_v4/cal_h1_5_b.json --loo-rolling --rows no --out validation/scoring_v4/benchmarks_h1_5.json --humming-rows validation/scoring_v4/humming_rows_h1_5.json"
+   ],
+   "files": {
+    "validation/scoring_v4/cal_h1_5_a.json": "9fd177b369293971f1a59d5dff9b16c6e39876584fea7540b344a90afcc58cdc",
+    "validation/scoring_v4/cal_h1_5_b.json": "66144d4ce93d75f99ba688d28a393088457ad3af36b984bd47bacce723b618c6",
+    "validation/scoring_v4/benchmarks_h1_5.json": "263fc1d34355ddc0dbd9c7179b405565e1c0596a7859471b9b4c3fe968e35a45",
+    "validation/scoring_v4/humming_rows_h1_5.json": "31f2bf0fae25bec27462d3578819c4e2b3f2090e39e3a395d91912898dfd7a0e"
+   }
+  },
+  "h2_6": {
+   "label": "horizon years 2-6 (the published horizon)",
+   "bridge_years": 1,
+   "calibration_origins": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+   ],
+   "scored_origins": [
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+   ],
+   "commands": [
+    "node cli/baseline-backtest.ts --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --exclude-sealed --origins 2005,2006,2007,2008,2009,2010,2011,2012 --bridge-years 1 --rows yes --out validation/scoring_v4/cal_h2_6_a.json",
+    "node cli/baseline-backtest.ts --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --exclude-sealed --origins 2013,2014,2015,2016,2017,2018,2019 --bridge-years 1 --rows yes --out validation/scoring_v4/cal_h2_6_b.json",
+    "node cli/baseline-backtest.ts --early-permits data/asof/ca_adu_2017/permits_county_annual.parquet --exclude-sealed --origins 2011,2012,2013,2014,2015,2016,2017,2018,2019 --bridge-years 1 --calibrate-from validation/scoring_v4/cal_h2_6_a.json,validation/scoring_v4/cal_h2_6_b.json --loo-rolling --rows no --out validation/scoring_v4/benchmarks_h2_6.json --humming-rows validation/scoring_v4/humming_rows_h2_6.json"
+   ],
+   "files": {
+    "validation/scoring_v4/cal_h2_6_a.json": "0689b65c64b83011733e2192b857f7ed06c573cb749eb5527a21ec3089a12ca6",
+    "validation/scoring_v4/cal_h2_6_b.json": "23f3a74bb8128f602bcb1b99c92150f25b463358b659a4686e606b89eb555601",
+    "validation/scoring_v4/benchmarks_h2_6.json": "542ddce3d82a290e1c5c2800423e8c91ceb6cea8be14dbd5569088d16494d99c",
+    "validation/scoring_v4/humming_rows_h2_6.json": "1c29254417af53130b2800aa2156745b4a3e1a7d27e41eecd71a575f2fb08a13"
+   }
+  }
+ }
+}

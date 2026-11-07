@@ -30,7 +30,7 @@ def test_make_humming_writes_every_output(made):
 
 def test_schema_is_stable(made):
     doc = json.loads((made / "humming.json").read_text())
-    assert set(doc) == {"description", "decision", "statuses", "criteria", "summary", "inputs", "inputs_notes"}
+    assert set(doc) == {"description", "decision", "statuses", "criteria", "summary", "inputs", "inputs_notes", "scoring_basis", "scoring_v4"}
     assert set(doc["inputs_notes"]) <= set(doc["inputs"])
     assert doc["decision"] == "D-143" and set(doc["statuses"]) == STATUSES
     crits = doc["criteria"]
@@ -372,3 +372,21 @@ def test_d271_v2_column_is_protocol_v2s_own_result(made):
     assert H.v2_calibration(0.80, {**ok, "origins": [2016, 2018, 2019]}).startswith("insufficient evidence")
     assert H.v2_calibration(0.80, {**ok, "origins": None}).startswith("insufficient evidence: support not recorded")
     assert H.v2_calibration(0.80, None).startswith("insufficient evidence")
+
+
+def test_d324_one_scoring_basis_with_the_old_beside(made):
+    """D-324: criteria 2 and 3 are scored on the origin-safe rolling table (criterion 1's basis), the E-058 table shown beside
+    as the old basis, with the after-the-results disclosure; the 2005-2020 rolling run is reported with origin-block intervals."""
+    doc = json.loads((made / "humming.json").read_text())
+    for c in doc["criteria"][1:3]:
+        assert "baseline_benchmarks_rolling.json" in c["basis"]
+        assert "chosen after the results on both bases had been seen" in c["basis_disclosure"]
+        assert c["old_basis"]["label"].startswith("old basis") and c["old_basis"]["parts"]
+    v4 = doc["scoring_v4"]
+    assert v4["gating"] is False and set(v4["horizons"]) == {"h1_5", "h2_6"}
+    for h, x in v4["horizons"].items():
+        assert min(x["scored_origins"]) >= 2010 and min(x["calibration_origins"]) == 2005  # never 1995-2004 (E-188)
+        gate = [r for r in x["coverage_rows"] if r["horizon"] == "five-year total" and r["breakdown"] == "all"]
+        assert {r["level"] for r in gate} == {"county", "state"}
+        assert all(r["ci95_80_origin_block"] and r["ci95_80"] for r in gate)
+    assert {r["horizon"] for r in v4["horizons"]["h2_6"]["coverage_rows"]} >= {"horizon year 2", "horizon year 6"}

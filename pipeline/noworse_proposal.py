@@ -91,7 +91,9 @@ def e152(m: dict) -> dict:
     r = _load(E152)
     g = r["gates"]
     bb = _load("validation/baseline_benchmarks.json")["all"]["forecasters"]["model"]
-    hum = {p["benchmark_name"]: p["model"] for p in _load("validation/humming.json")["criteria"][2]["parts"]}
+    c3 = _load("validation/humming.json")["criteria"][2]
+    # D-324: criterion 3 is scored on the rolling table; the E-058 rows this proposal names are its old basis, beside it.
+    hum = {p["benchmark_name"]: p["model"] for p in (c3.get("old_basis") or c3)["parts"]}
     its = [item("NW1", "county mean absolute log error", "score", r["county_mae"]["change"], r["county_mae"]["se_paired_state_clustered"], g["NW1_county_skill"],
                 m["score_county"]["margin"], bb["mean_abs_log_error"], "current production level: validation/baseline_benchmarks.json all/forecasters/model (E-058 rows)"),
            item("NW2", "state mean absolute log error", "score", r["state_mae"]["change"], r["state_mae"]["se_paired_state_clustered"], g["NW2_state_skill"],
