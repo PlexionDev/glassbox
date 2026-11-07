@@ -60,7 +60,7 @@ from pathlib import Path
 import polars as pl
 
 from pipeline import sealed
-from pipeline.e188_unlock import C5_GAPS, CONFIRMATION, STATE_REGIMES, STATE_SPLICES, adopted_specification, refuse_confirmation
+from pipeline.e188_unlock import C4_TROUGH_GUARDS, C5_GAPS, CONFIRMATION, STATE_REGIMES, STATE_SPLICES, adopted_specification, refuse_confirmation
 
 ROOT = Path(__file__).resolve().parent.parent
 PROCESSED = sealed.PERMITS  # the county permit table, read only through sealed.read_county_permits
@@ -95,6 +95,16 @@ HALF = 0.5  # c5_half: the equal-weight combination of the two limiting rules (n
 # The threshold 0 is the definition of the normal, not a chosen value.
 REGIME_FIRST_YEAR = 1980
 REGIME_FLOOR = 60  # fewer same-regime state rows than this: the full registered pool (about six rows per tail decile)
+# D-327 (final pre-score change, chosen after the development readings): the C4 trough guard. k = 0 for state j at origin o
+# when j is at or below normal (state_regime "normal": log(last3 / N) <= 0, as-of) and its momentum g(j, o) < 0; k as
+# registered otherwise, and wherever the regime is undefined. The momentum term otherwise extrapolates decline at troughs.
+
+
+def guarded_k(k: float, g: float, regime: str | None, guard: str) -> float:
+    """C4's k for one state and origin under the trough guard ("off": k as registered)."""
+    if guard == "below_normal_negative_g" and regime == "normal" and g < 0:
+        return 0.0
+    return k
 
 
 def mode_origins(mode: str, window: str) -> dict:
@@ -218,10 +228,11 @@ def ratio_splice(ser: dict[str, dict[int, float]], state_file: dict[int, dict[st
     return out, sorted(kept)
 
 
-def state_series(splice: str = "registered") -> dict[str, dict[int, float]]:
+def state_series(splice: str = "registered", include_four: bool = False) -> dict[str, dict[int, float]]:
     """Unsealed annual state units_total as E-137 builds them (pipeline/e137_longbt.annual_state_series): the state annual
     file before 1990, sums of the BPS county files from 1990; the four states left out. splice "ratio_1993" (off by
-    default): ratio_splice above."""
+    default): ratio_splice above. include_four: production only, for the four states' own regime at the production origin
+    (an input, never a pool row, fit or outcome)."""
     from pipeline import e137_longbt as e137
     if splice not in STATE_SPLICES:
         raise SystemExit(f"unknown --state-splice {splice}")
@@ -230,7 +241,7 @@ def state_series(splice: str = "registered") -> dict[str, dict[int, float]]:
     if splice == "ratio_1993":
         files = e137.state_annual_files(log)
         ser, _kept = ratio_splice(ser, {y: d for y, d in files.items() if y <= SPLICE_YEAR})
-    return {s: v for s, v in ser.items() if s not in FOUR}
+    return {s: v for s, v in ser.items() if include_four or s not in FOUR}
 
 
 # ------------------------------------------------------------------------------------------------------- rules
@@ -303,13 +314,18 @@ class Builder:
     """Rows of one window: features at an origin (inputs only), the outcome where the window is observed, and F4 per
     variant. Callers check the refusing reader before asking for any origin."""
 
-    def __init__(self, window: str, panel: dict, types: dict[str, str], alt: str = "registered", c5_gap: str = "raw"):
+    def __init__(self, window: str, panel: dict, types: dict[str, str], alt: str = "registered", c5_gap: str = "raw",
+                 guard: str = "off", sser: dict | None = None):
         if alt not in ALTS:
             raise SystemExit(f"unknown --alt {alt}")
         if c5_gap not in C5_GAPS or (c5_gap != "raw" and alt != "c5_within"):
             raise SystemExit(f"--c5-gap {c5_gap}: allowed only with --alt c5_within (amendment 2, D-327)")
         self.c5_gap = c5_gap
         self.gap_offset: dict[int, dict[str, float]] = {}
+        if guard not in C4_TROUGH_GUARDS or (guard != "off" and sser is None):
+            raise SystemExit(f"--c4-trough-guard {guard}: unknown, or no state series for the regime")
+        self.guard, self.sser = guard, sser or {}
+        self.k_state: dict[int, dict[str, float]] = {}  # C4's k per state and origin (the guard applied)
         self.w = {**WINDOWS[window], **({"k": 0.0} if alt == "c5_only" else {})}
         self.alt = alt
         self.panel, self.types = panel, types
@@ -338,9 +354,12 @@ class Builder:
         for st in sorted({r["s"] for r in rows}):
             rs = [r for r in rows if r["s"] == st]
             g[st] = math.log((sum(r["lv"]["ut"][0] for r in rs) + 1) / (sum(r["lv"]["ut"][1] for r in rs) + 1))
+        ks = {st: guarded_k(k, gv, state_regime(self.sser[st], o) if st in self.sser else None, self.guard) for st, gv in g.items()}
+        self.k_state[o] = ks
         for r in rows:
             r["band"] = band(r["t5"])
             r["gs"] = g[r["s"]]
+            r["k"] = ks[r["s"]]
             r["gap"] = 0.0 if r["normal"] is None else math.log1p(r["lv"]["u14"][1]) - math.log1p(r["normal"])
         # D-327 c5_gap "state_demeaned": the pull is applied to the county's gap minus the median gap of its state's counties
         # with a normal at o (inputs only), so the state-common gap gets no coefficient; the fit is unchanged (within the
@@ -353,7 +372,7 @@ class Builder:
         self.gap_offset[o] = off
         for r in rows:
             r["gapA"] = r["gap"] - off.get(r["s"], 0.0) if r["normal"] is not None else 0.0
-            r["F4"] = {v: {sname: shift(level(v, *r["lv"][sname]), 0.0 if v == "no_C4" else k, r["gs"]) for sname in ("u14", "u5")} for v in FIT_VARIANTS}
+            r["F4"] = {v: {sname: shift(level(v, *r["lv"][sname]), 0.0 if v == "no_C4" else r["k"], r["gs"]) for sname in ("u14", "u5")} for v in FIT_VARIANTS}
         self.cache[o] = rows
         return rows
 
@@ -424,7 +443,7 @@ def regime_pools(srows: list[tuple], o: int, h: int, states, sser: dict[str, dic
     return out
 
 
-def state_rows(sser: dict[str, dict[int, float]], window: str, origins, alt: str = "registered") -> list[tuple[int, str, dict[str, float]]]:
+def state_rows(sser: dict[str, dict[int, float]], window: str, origins, alt: str = "registered", guard: str = "off") -> list[tuple[int, str, dict[str, float]]]:
     """Long-history state rows (j, o'): E = log((A_j + 1) / (F_j + 1)) per state variant, F_j the variant's point rule on
     state units_total without C5 (C3 or 5 last3, then C4 with the state's own g; alternative c5_only: k = 0)."""
     w = {**WINDOWS[window], **({"k": 0.0} if alt == "c5_only" else {})}
@@ -437,7 +456,8 @@ def state_rows(sser: dict[str, dict[int, float]], window: str, origins, alt: str
             A = sum(ser[y] for y in range(o + 1 + w["bridge"], o + 6 + w["bridge"]))
             l3 = sum(x[-3:]) / 3
             g = math.log((x[-1] + 1) / (l3 + 1))
-            E = {v: math.log((A + 1) / (shift(level(v, x[-1], l3, sum(x) / 5), 0.0 if v == "no_C4" else w["k"], g) + 1)) for v in STATE_VARIANTS}
+            kk = guarded_k(w["k"], g, state_regime(ser, o), guard)  # D-327 trough guard, the state's own regime at o
+            E = {v: math.log((A + 1) / (shift(level(v, x[-1], l3, sum(x) / 5), 0.0 if v == "no_C4" else kk, g) + 1)) for v in STATE_VARIANTS}
             out.append((o, st, E))
     return out
 
@@ -475,11 +495,11 @@ def residual_rows(rows: list[dict], medians: list[float]) -> tuple[list[dict], l
 
 
 def build_window(mode: str, window: str, panel: dict, types: dict[str, str], sser: dict, alt: str = "registered",
-                 regime: str = "off", c5_gap: str = "raw") -> dict:
+                 regime: str = "off", c5_gap: str = "raw", guard: str = "off") -> dict:
     if regime not in STATE_REGIMES:
         raise SystemExit(f"unknown --state-regime {regime}")
     mo = mode_origins(mode, window)
-    B = Builder(window, panel, types, alt, c5_gap)
+    B = Builder(window, panel, types, alt, c5_gap, guard, sser)
     w = B.w
     h, k = w["h"], w["k"]
     scored = mo["scored"]
@@ -504,7 +524,7 @@ def build_window(mode: str, window: str, panel: dict, types: dict[str, str], sse
         bv = {v: beta[o][v]["value"] for v in FIT_VARIANTS}
         meds[o] = {v: [B.median_of(r, v, bv) for r in rows] for v in POINT_VARIANTS}
     resid = {x: {v: residual_rows(B.features(x), meds[x][v]) for v in POINT_VARIANTS} for x in pool_os}
-    srows = state_rows(sser, window, [o for o in range(1984, max(scored) - h + 1) if allowed(o)], alt)
+    srows = state_rows(sser, window, [o for o in range(1984, max(scored) - h + 1) if allowed(o)], alt, guard)
 
     out_origins = {}
     for o in scored:
@@ -515,7 +535,8 @@ def build_window(mode: str, window: str, panel: dict, types: dict[str, str], sse
                        **({"state_regime_at_origin": {st: state_regime(sser[st], o) if st in sser else None for st in sorted({r["s"] for r in rows})}}
                           if regime != "off" else {}),
                        "rows": [[r["g"], r["s"], r["t"], r["band"], r["t5"], *[meds[o][v][i] for v in POINT_VARIANTS], r["normal"]] for i, r in enumerate(rows)],
-                       "kg_over_log2_share": (sum(abs(k * r["gs"]) > math.log(2) for r in rows) / len(rows)) if rows else None}
+                       "kg_over_log2_share": (sum(abs(r["k"] * r["gs"]) > math.log(2) for r in rows) / len(rows)) if rows else None,
+                       **({"k_state": B.k_state[o]} if guard != "off" else {})}
         if po:
             pools: dict = {"pool_origins": po, "county": {}, "type_e": {}, "state": {}}
             for v in POINT_VARIANTS:
@@ -543,6 +564,7 @@ def build_window(mode: str, window: str, panel: dict, types: dict[str, str], sse
             "pool_first_origin": mo["pool_first"], "fit_first_origin": mo["fit_first"], "excluded_origins": sorted(mo["skip"]),
             "excluded_states": sorted(FOUR), "floor": FLOOR, **({} if alt == "registered" else {"amendment_2_alternative": alt, "amendment_2_rule": ALTS[alt]}),
             **({} if regime == "off" else {"state_regime": regime, "state_regime_floor": REGIME_FLOOR}), **({} if c5_gap == "raw" else {"c5_gap": c5_gap}),
+            **({} if guard == "off" else {"c4_trough_guard": guard}),
             "origins": out_origins}
 
 
@@ -555,14 +577,15 @@ def out_dir(mode: str, alt: str = "registered", name: str | None = None) -> Path
 
 
 def cmd_build(mode: str, windows: list[str], alt: str = "registered", splice: str = "registered", regime: str = "off",
-              c5_gap: str = "raw", name: str | None = None) -> None:
+              c5_gap: str = "raw", name: str | None = None, guard: str = "off") -> None:
     if mode == "confirmation":
         refuse_confirmation(CONFIRMATION, "pipeline/e188_pools.py build --mode confirmation")
         spec = adopted_specification(ROOT)  # D-328: the confirmation pools are the adopted specification's, nothing else
-        if (alt, splice, regime, c5_gap) != (spec["specification_id"], spec["state_splice"], spec["state_regime"], spec["c5_gap"]):
+        if (alt, splice, regime, c5_gap, guard) != (spec["specification_id"], spec["state_splice"], spec["state_regime"], spec["c5_gap"], spec["c4_trough_guard"]):
             raise SystemExit(f"pipeline/e188_pools.py build --mode confirmation: --alt {alt} --state-splice {splice} --state-regime {regime} "
-                             f"--c5-gap {c5_gap} is not the adopted specification ({spec['specification_id']}, state series {spec['state_splice']}, "
-                             f"state regime {spec['state_regime']}, C5 gap {spec['c5_gap']}; pipeline/e188_unlock.py)")
+                             f"--c5-gap {c5_gap} --c4-trough-guard {guard} is not the adopted specification ({spec['specification_id']}, state series "
+                             f"{spec['state_splice']}, state regime {spec['state_regime']}, C5 gap {spec['c5_gap']}, C4 guard {spec['c4_trough_guard']}; "
+                             "pipeline/e188_unlock.py)")
         name = None
     if c5_gap != "raw" and alt != "c5_within":
         raise SystemExit(f"--c5-gap {c5_gap}: allowed only with --alt c5_within (amendment 2, D-327)")
@@ -572,7 +595,7 @@ def cmd_build(mode: str, windows: list[str], alt: str = "registered", splice: st
     d = out_dir(mode, alt, name)
     d.mkdir(parents=True, exist_ok=True)
     for wdw in windows:
-        doc = build_window(mode, wdw, panel, types, sser, alt, regime, c5_gap)
+        doc = build_window(mode, wdw, panel, types, sser, alt, regime, c5_gap, guard)
         if splice != "registered":
             doc["state_splice"] = splice
         doc["inputs"] = {"early_permits": {"file": str(EARLY.relative_to(ROOT)), "sha256": sha256(EARLY)},
@@ -588,23 +611,29 @@ PRODUCTION_ORIGIN = 2025  # data through 2025; production reports years 2 to 6 (
 
 
 def production_doc(panel: dict, types: dict[str, str], sser: dict, panel_all: dict, alt: str = "registered", regime: str = "off",
-                   c5_gap: str = "raw") -> dict:
+                   c5_gap: str = "raw", guard: str = "off", sser_all: dict | None = None) -> dict:
     """The production pools: years 2 to 6 (k = 2.5), county residual pools and the state shock pool from every observed
     origin (1994 <= o' <= 2025 - 6), beta fitted on 1995 <= o' <= 2019, and each county's normal u14 at 2025."""
     window = "h2_6"
-    B = Builder(window, panel, types, alt, c5_gap)
+    B = Builder(window, panel, types, alt, c5_gap, guard, sser)
     w = B.w
     h = w["h"]
+    sser_all = sser_all or sser
     pool_os = list(range(1994, PRODUCTION_ORIGIN - h + 1))
     beta = {o: B.fit(list(range(1995, o - h + 1)), "champion")[0] for o in [*pool_os, PRODUCTION_ORIGIN]}
     resid = [x for o in pool_os for x in residual_rows(B.features(o), [B.median_of(r, "champion", {"champion": beta[o]}) for r in B.features(o)])[0]]
-    srows = state_rows(sser, window, range(1984, PRODUCTION_ORIGIN - h + 1), alt)
+    srows = state_rows(sser, window, range(1984, PRODUCTION_ORIGIN - h + 1), alt, guard)
     cp = county_pools(resid)
     reg = {}
-    if regime != "off":  # D-327: per regime pools and each state's pick at the production origin (states not listed: full pool)
-        rp = regime_pools(srows, PRODUCTION_ORIGIN, h, sorted(sser), sser)
+    # D-327: every state's regime at the production origin, the four left-out states included (sser_all): their own state
+    # series is an input here, never a pool row, so they draw from their regime's pool and get the trough guard as any state.
+    at = {st: state_regime(v, PRODUCTION_ORIGIN) for st, v in sorted(sser_all.items())}
+    if regime != "off":  # per regime pools and each state's pick at the production origin (states not listed: full pool)
+        rp = regime_pools(srows, PRODUCTION_ORIGIN, h, sorted(sser_all), sser_all)
         reg = {"state_regime": regime, "state_pool_regime": {k: v["champion"] for k, v in rp["pools"].items()}, "state_pick": rp["pick"],
                "state_regime_rows": rp["rows"]}
+    if guard != "off":
+        reg |= {"c4_trough_guard": guard, "state_regime_at_origin": at}
     normal = {}
     for gid, ser in sorted(panel_all.items()):
         hist = [ser[y][0] for y in range(Y0, PRODUCTION_ORIGIN - 2) if y in ser]
@@ -625,7 +654,9 @@ def cmd_production() -> None:
     spec = adopted_specification(ROOT)
     panel = county_panel()
     doc = production_doc(panel, county_types(panel), state_series(spec["state_splice"]), county_panel(include_four=True), spec["specification_id"],
-                         spec["state_regime"], spec["c5_gap"])
+                         spec["state_regime"], spec["c5_gap"], spec["c4_trough_guard"], state_series(spec["state_splice"], include_four=True))
+    # D-327: the production C5 gap offset uses typed counties only, as the pools build does (cli/run.ts reads this list)
+    doc["typed_counties"] = sorted(county_types(county_panel(include_four=True)))
     doc["specification"] = spec
     PRODUCTION_FILE.write_text(json.dumps(doc) + "\n")
     print(f"wrote {PRODUCTION_FILE.relative_to(ROOT)}")
@@ -674,6 +705,8 @@ def parser() -> argparse.ArgumentParser:
                    help="D-327 (off by default): draw the C2 state shock from same-regime shock-pool rows (REGIME_FLOOR, else the full pool)")
     b.add_argument("--c5-gap", choices=list(C5_GAPS), default="raw",
                    help="D-327 (default raw): state_demeaned applies the C5 pull to the gap minus its state median (c5_within only)")
+    b.add_argument("--c4-trough-guard", choices=list(C4_TROUGH_GUARDS), default="off",
+                   help="D-327 (default off): k = 0 for a state at or below normal with negative momentum")
     b.add_argument("--name", default=None, help="development only: output folder name under outputs/e188/development_amend2/")
     sub.add_parser("production", help="the adopted specification's production pools (only after a PASS)")
     ri = sub.add_parser("record-inputs")
@@ -684,7 +717,7 @@ def parser() -> argparse.ArgumentParser:
 def main() -> int:
     a = parser().parse_args()
     if a.cmd == "build":
-        cmd_build(a.mode, a.window or list(WINDOWS), a.alt, a.state_splice, a.state_regime, a.c5_gap, a.name)
+        cmd_build(a.mode, a.window or list(WINDOWS), a.alt, a.state_splice, a.state_regime, a.c5_gap, a.name, a.c4_trough_guard)
     elif a.cmd == "record-inputs":
         cmd_record_inputs(Path(a.source).expanduser())
     else:

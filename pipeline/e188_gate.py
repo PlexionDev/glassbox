@@ -13,6 +13,9 @@ What:   From the back-test rows of both windows (cli/baseline-backtest.ts --e188
                point deterioration exceeds the point cap in force: D > m (amendment 1, cap "margin") or, under amendment 2
                (D-327, cap "margin_plus_1645se"), D > m + 1.645 SE. The cap is read from the adopted specification
                (pipeline/e188_unlock.py adopted_specification, bound by the unlock); a confirmation run cannot override it.
+               With the amendment 2 cap the rule works in practice as one one-sided 5% test of "deterioration at most m"
+               per check (fail when z > 1.645), with no familywise control: any Holm rejection needs p <= 0.05 / k, so
+               z >= 1.645, which the cap already fails. Holm is redundant under that cap; it is still computed and reported.
           Verdict: FAIL if G1 or any check fails, otherwise PASS. Beside the verdict (never deciding; D-327): the county-only
                reading (G1 and the county checks N1-N6, N8, N10) and the state-only reading (N7, N9, N11), because the
                state totals at the confirmation origins are not blind (an internal review computed state-total errors there). A run that cannot be computed as registered (missing
@@ -355,7 +358,8 @@ def decide(fam: dict, cap: str = "margin") -> dict:
     g1_pass = all(g["pass"] for g in g1.values())
     failed = [k for k, c in checks.items() if c.get("result") == "fail"]
     verdict = "STOPPED" if stops else ("PASS" if g1_pass and not failed else "FAIL")
-    cap_txt = "D > m (amendment 1)" if cap == "margin" else "D > m + 1.645 SE (amendment 2, D-327)"
+    cap_txt = "D > m (amendment 1)" if cap == "margin" else ("D > m + 1.645 SE (amendment 2, D-327; in practice one one-sided 5% test per check, "
+                                                             "no familywise control, Holm redundant)")
     return {"verdict": verdict, "stopped_because": stops, "G1": g1, "G1_pass": g1_pass, "failed_checks": failed, "checks": checks,
             "no_worse_cap": cap, "split_readings": split_readings(g1, checks),
             "rule": f"FAIL if G1 fails in either window or any of the 22 checks fails (Holm at 0.05 over the 22 one-sided tests of D <= m, or {cap_txt}); otherwise PASS"}

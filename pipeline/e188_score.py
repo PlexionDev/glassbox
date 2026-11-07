@@ -168,6 +168,11 @@ def confirmation_preflight(root: Path) -> dict | None:
         raise SystemExit(f"e188-score: refused: {RESULT} exists; the confirmation set is scored once")
     marker, out = root / STARTED, root / CONF_OUT
     has_out = out.exists() and any(out.iterdir())
+    # D-327: the marker is committed and pushed before any computation, so a marker in the git history counts even when
+    # the file is gone from the working tree (deleting it, or git clean, cannot re-arm the scorer).
+    if marker_in_history(root) and not marker.exists():
+        raise SystemExit(f"e188-score: refused: {STARTED} is in the git history (a confirmation run has started); the confirmation "
+                         "set is scored once (restore the marker and record a recovery decision to rerun; pipeline/e188_score.py header)")
     if not marker.exists() and not has_out:
         return None
     if not marker.exists():
@@ -182,13 +187,40 @@ def confirmation_preflight(root: Path) -> dict | None:
     old_marker, old_out = f"validation/accuracy/e188_scoring_started_{tag}.json", f"{CONF_OUT}_failed_{tag}"
     if (root / old_marker).exists() or (root / old_out).exists():
         raise SystemExit(f"e188-score: refused: {old_marker} or {old_out} already exists (a recovery from this marker was already applied)")
-    marker.rename(root / old_marker)
+    if marker_in_history(root):  # keep the move in the history: the marker commit records it
+        subprocess.run(["git", "-C", str(root), "mv", STARTED, old_marker], check=True, capture_output=True)
+    else:
+        marker.rename(root / old_marker)
     moved = out.exists()
     if moved:
         out.rename(root / old_out)
     rec = json.loads((root / RECOVERY).read_text())
     return {"recovers_marker_sha256": msha, "decision": rec["decision"], "reason": rec["reason"], "old_marker": old_marker,
             "old_outputs": old_out if moved else None, "recovery_file_sha256": _sha_abs(root / RECOVERY)}
+
+
+def marker_in_history(root: Path) -> bool:
+    """True if the start marker appears in any commit reachable from any ref (D-327)."""
+    p = subprocess.run(["git", "-C", str(root), "log", "--all", "--format=%H", "--", STARTED], capture_output=True, text=True)
+    return p.returncode == 0 and bool(p.stdout.strip())
+
+
+def commit_start_marker(root: Path, push: bool = True) -> str:
+    """D-327: commit the start marker (with the unlock and any recovery move) and push it, before any confirmation
+    computation; returns the commit. A failed commit or push stops the run, and the committed marker still refuses a rerun."""
+    git = ["git", "-C", str(root)]
+    subprocess.run([*git, "add", "--", STARTED, *([UNLOCK] if (root / UNLOCK).exists() else [])], check=True, capture_output=True)
+    c = subprocess.run([*git, "commit", "-q", "-m",  # the operator's configured git identity
+                        "E-188 start marker: the one confirmation run has started (scored once; pipeline/e188_score.py)"], capture_output=True, text=True)
+    if c.returncode:
+        raise SystemExit(f"e188-score: the start marker could not be committed; nothing was computed\n{c.stderr[-2000:]}")
+    head = subprocess.run([*git, "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    if push:
+        r = subprocess.run([*git, "push", "-q"], capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit(f"e188-score: the start marker commit {head} could not be pushed; nothing was computed (the committed marker "
+                             f"refuses a rerun; push it, then rerun under a recovery decision)\n{r.stderr[-2000:]}")
+    return head
 
 
 def write_start_marker(root: Path, spec: dict, recovery: dict | None) -> str:
@@ -211,6 +243,9 @@ def main() -> int:
     ap.add_argument("--development", action="store_true", help="origins 2005-2020, already seen (development reading)")
     ap.add_argument("--gate-only", action="store_true", help="development only: re-evaluate the existing development rows (no back-test run)")
     ap.add_argument("--amend2", default="registered", help="development only: amendment 2 point-rule alternative (pipeline/e188_pools.py ALTS)")
+    ap.add_argument("--adopted", action="store_true", help="development only (D-327): the specification in force, read by "
+                    "adopted_specification() and turned into pools flags exactly as the confirmation plan does, into "
+                    "outputs/e188/development_amend2/adopted_path/ and validation/accuracy/e188_amendment_2/development_adopted_path.json")
     ap.add_argument("--amendment-spec", default=None, help="development only (D-327): the specification an amendment file names, "
                     "draft included, run as one chain into validation/accuracy/e188_amendment_<n>/development_adopted.json")
     a = ap.parse_args()
@@ -223,15 +258,21 @@ def main() -> int:
         if why:
             raise SystemExit(f"e188-score: refused: the confirmation set (origins 1995-2004) is scored only at the scoring commit ({why}); "
                              "docs/FREEZE-4-REGISTRATION.md section 6")
-    dspec = None
+    dspec, dname = None, None
+    if a.adopted:
+        if mode != "development" or a.amend2 != "registered" or a.amendment_spec:
+            raise SystemExit("--adopted: development only, and not with --amend2 or --amendment-spec")
+        dspec, dname = adopted_specification(ROOT), "adopted_path"  # the confirmation plan's own reading
     if a.amendment_spec:
         if mode != "development" or a.amend2 != "registered":
             raise SystemExit("--amendment-spec: development only, and not with --amend2")
-        dspec = amendment_specification(a.amendment_spec, ROOT)
-    p = plan(mode, a.amend2, spec=dspec, name="adopted" if dspec else None)  # refuses --amend2 outside development before anything is moved or written
+        dspec, dname = amendment_specification(a.amendment_spec, ROOT), "adopted"
+    p = plan(mode, a.amend2, spec=dspec, name=dname)  # refuses --amend2 outside development before anything is moved or written
     if mode == "confirmation":
         recovery = confirmation_preflight(ROOT)
         marker_sha = write_start_marker(ROOT, p["specification"], recovery)  # before any confirmation computation
+        marker_commit = commit_start_marker(ROOT)  # D-327: committed and pushed before any confirmation computation
+        print(f"e188-score: start marker committed and pushed at {marker_commit}", file=sys.stderr)
         print(f"e188-score: start marker {STARTED} SHA-256 {marker_sha}", file=sys.stderr)
         (ROOT / "validation/accuracy/e188").mkdir(parents=True, exist_ok=True)
     log: list[dict] = []
@@ -250,11 +291,11 @@ def main() -> int:
     if mode == "confirmation":
         big = [f for f in res["run"]["files"] if f.startswith("validation/") and (ROOT / f).stat().st_size > MAX_COMMIT_BYTES]
         res["run"]["over_5mb_not_for_commit"] = big
-        res["run"]["start_marker"] = {"file": STARTED, "sha256": marker_sha}
+        res["run"]["start_marker"] = {"file": STARTED, "sha256": marker_sha, "commit": marker_commit}
         res["run"]["recovery"] = recovery
         res["specification"] = p["specification"]
     if dspec:
-        out = f"{Path(a.amendment_spec).with_suffix('')}/development_adopted.json"
+        out = f"validation/accuracy/e188_amendment_2/development_{dname}.json"
         res["amendment_2"] = {"status": dspec.get("status"), "specification": dspec, "label": "development (seen); report only: the specification "
                               "drafted in the amendment, chosen after the development readings; no selection and no value change from this reading"}
         (ROOT / out).parent.mkdir(parents=True, exist_ok=True)

@@ -115,7 +115,7 @@ The state series splice the review also named is investigated in docs/FREEZE-4-A
 
 ## 8. Amendment 2 (D-327): what was built, and disclosures
 
-Paul, 2026-11-07, verbatim: "Do whatever you need to do to get me the desired results. If there are holes that we can fix before the test plug them". validation/accuracy/e188_amendment_2.json records the amendment; its status is "DRAFT (D-327 ruled; pending final pre-score review)", so until it is flipped to ADOPTED `adopted_specification()` still returns the registered rule with amendment 1's cap. **Every element was chosen after the development readings (origins 2005 to 2020) were seen.** Nothing at origins 1995 to 2004 was scored; no unlock or start marker was written.
+Paul, 2026-11-07, verbatim: "Do whatever you need to do to get me the desired results. If there are holes that we can fix before the test plug them". validation/accuracy/e188_amendment_2.json records the amendment; its status is now "ADOPTED" (section 9), so `adopted_specification()` returns the amendment 2 specification. (This section describes the draft as first built; section 9 lists the final pre-score changes.) **Every element was chosen after the development readings (origins 2005 to 2020) were seen.** Nothing at origins 1995 to 2004 was scored; no unlock or start marker was written.
 
 | Element | Rule | Where | Default (off) |
 |---|---|---|---|
@@ -129,7 +129,7 @@ Paul, 2026-11-07, verbatim: "Do whatever you need to do to get me the desired re
 
 **Readings beside the verdict.** The gate now reports, beside the verdict and never deciding, the county-only reading (G1 and N1 to N6, N8, N10) and the state-only reading (N7, N9, N11), and the no-harm pass probability of each cap at the run's own SEs. The result file (the result template) carries the D-327 disclosures below whenever the specification comes from amendment 2.
 
-**Development reading of the adopted specification** (`uv run --frozen python -m pipeline.e188_score --development --amendment-spec validation/accuracy/e188_amendment_2.json`; validation/accuracy/e188_amendment_2/development_adopted.json; development (seen), report only, no selection and no value changed because of it):
+**Development reading of the drafted specification, before the trough guard** (superseded by section 9; `uv run --frozen python -m pipeline.e188_score --development --amendment-spec validation/accuracy/e188_amendment_2.json`; validation/accuracy/e188_amendment_2/development_adopted.json; development (seen), report only, no selection and no value changed because of it):
 
 | | Years 1 to 5 | Years 2 to 6 |
 |---|---|---|
@@ -148,3 +148,27 @@ Development reading: **FAIL** (3 of 22 checks: N9_y1_5, N4_y2_6, N9_y2_6). Besid
 - At confirmation, C5's fitted beta may be near 0, because its fit windows (origins 1995 to 1999) are expansion windows. This is said in advance.
 - The amendment 1 cap was itself an error, found by an internal review (2026-11-07): it gave a candidate with no true harm about a 0.13% chance of passing all 22 checks with the development SEs (2 x margin: 4.9%; margin + 1.645 SE: 75.4%).
 - c5_within departs from the selection rule committed in 5555f727, which picked c5_half.
+
+## 9. Final pre-score changes (D-327, after a final internal review, 2026-11-07)
+
+All chosen after the development readings and disclosed. Amendment 2 is now **ADOPTED**.
+
+1. **C4 trough guard** (`--c4-trough-guard below_normal_negative_g`; sixth bound field `c4_trough_guard`, "off" or "below_normal_negative_g"). k = 0 for a state at an origin when the state is at or below normal (the regime rule's log ratio at most 0, as-of) and its momentum g < 0; k as registered otherwise and wherever the regime is undefined. The state shock pool is rebuilt with the guard, because it is made of the champion's own state errors. Why: the momentum term extrapolates decline at troughs; development suburban median signed error (years 2 to 6) at origins 2008, 2009 and 2010 was +0.53, +0.98 and +0.50, and production at origin 2025 may share the same exposure. The pools file carries `k_state`, which the back-test's median check and `model/src/e188.ts` use; `cli/run.ts` applies the guard in production.
+2. **Wider binding.** The unlock's `code_manifest` must name every file of the scorer's first-party import closure, computed by the same text rules in pipeline/e188_unlock.py `code_files` and cli/e188-unlock.ts `e188CodeFiles` (62 files today, including pipeline/protocol_v2.py, pipeline/sealed.py, model/src/stats.ts, rng.ts, forecastEval.ts, cli/calibration-pool.ts and cli/county-successors.ts). A new `data_manifest` binds the SHA-256 of every input (`data_files`: the three data/processed tables, the as-of county table, validation/county_successors.json, validation/accuracy/e188_inputs.json, assumptions/baseline.yaml and the 30 BPS raw files under data/raw_asof/e137); no sealed, locked or reserve file is named or hashed. merge_sha must equal HEAD (or be the parent of the start-marker commit, which may add only the unlock and the marker), and the tracked tree must be clean.
+3. **Durable start marker.** The scorer writes the marker, commits it with the unlock and pushes it before any confirmation computation (`commit_start_marker`); it refuses if the marker is in the git history even when the file is gone. Test: `test_start_marker_is_committed_and_pushed_and_a_deleted_marker_still_refuses` (a throwaway repository with a bare remote).
+4. **Production lined up with the score.** The production C5 gap offset uses typed counties only, as the pools build does (`typed_counties` in the production pools file). Washington, North Carolina, Michigan and Montana get their own regime at the production origin from their own state series, so they draw from their regime's pool and get the trough guard like every other state; their rows stay out of every pool and fit, so no outcome of theirs is read (D-284 lifted the no-inspection rule for them). Before, they took the full pool. Production only; not part of the score.
+5. **The gate, described honestly.** With the cap m + 1.645 SE the rule works in practice as one one-sided 5% test per check, with no familywise control; Holm is redundant (any Holm rejection already exceeds the cap). It is still computed and reported.
+
+**Development reading of the adopted specification** (report only; no selection and no value changed because of it): validation/accuracy/e188_amendment_2/development_adopted.json.
+
+| | Years 1 to 5 | Years 2 to 6 |
+|---|---|---|
+| G1 county WIS gain (one-sided 95% lower bound) | +0.136 (+0.119), pass | +0.137 (+0.111), pass |
+| Failing checks (cap m + 1.645 SE) | N9 (state 80% coverage: D +14.1 points against a cap of 6.0) | N9 (D +15.2 against 7.4) |
+| County 80% coverage, champion vs freeze-3 | 85.9% vs 77.5% (N8 passes) | 86.5% vs 77.1% (N8 passes) |
+| State 80% coverage, champion vs freeze-3 | 95.2% vs 81.1% | 96.4% vs 78.8% |
+| Suburban median error, champion vs freeze-3 (N4) | -0.020 vs +0.055, pass | -0.013 vs +0.068, pass |
+
+Development reading: **FAIL** (2 of 22 checks, N9 in both windows). Beside it: county-only reading PASS, state-only reading FAIL (N9). Suburban median error, years 2 to 6, at origins 2008, 2009 and 2010: -0.30, -0.10 and +0.16 with the guard (freeze-3 -0.56, -0.17, +0.24; before the guard +0.53, +0.98, +0.50). The guard set k = 0 for 28, 42 and 41 states at origins 2008, 2009 and 2010 and for 0 to 15 states at the other development origins. Not a verdict.
+
+**Hash match.** The same reading run through the confirmation code path (`--development --adopted`: `adopted_specification()` turned into pools flags by `pools_flags()`, as the confirmation plan does; development_adopted_path.json) matches the direct run: pools files and back-test summaries byte-identical, rows files identical after their first line (which names its own pools folder), equal gate results. The SHA-256s are in the amendment (`development_reading_path_match`).

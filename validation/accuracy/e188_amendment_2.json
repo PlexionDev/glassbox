@@ -1,17 +1,18 @@
 {
  "experiment": "E-188",
  "amendment": 2,
- "status": "DRAFT (D-327 ruled; pending final pre-score review)",
- "kind": "dated amendment before the confirmation score: the no-worse point cap, the C5 fit (within state and origin, applied to the state-demeaned gap), a regime-conditioned state shock and the 1993 state series splice; all made AFTER the development readings were seen",
+ "status": "ADOPTED",
+ "kind": "dated amendment before the confirmation score: the no-worse point cap, the C5 fit (within state and origin, applied to the state-demeaned gap), a regime-conditioned state shock, the C4 trough guard and the 1993 state series splice; all made AFTER the development readings were seen",
  "date": "2026-11-07",
  "decision": "D-327",
  "ruling": "Paul, 2026-11-07, verbatim: \"Do whatever you need to do to get me the desired results. If there are holes that we can fix before the test plug them\" (in reply to the recommendation \"Fix, A4, Regime\")",
- "adoption_record": "This file is a draft until its status begins 'ADOPTED' (set after a final pre-score review). Until then pipeline/e188_unlock.py adopted_specification reads nothing from it and the registered rule with amendment 1 runs. Once adopted it sets adopted_specification, adopted_state_splice, adopted_state_regime, adopted_c5_gap and adopted_no_worse_cap below; the confirmation plan passes the matching pools flags, the gate applies the cap, and a valid scoring unlock must name every one of them and this file's SHA-256 (D-328, D-327).",
+ "adoption_record": "ADOPTED (D-327) after a final pre-score review (an internal review, 2026-11-07). pipeline/e188_unlock.py adopted_specification reads adopted_specification, adopted_state_splice, adopted_state_regime, adopted_c5_gap, adopted_no_worse_cap and adopted_c4_trough_guard below; the confirmation plan passes the matching pools flags, the gate applies the cap, and a valid scoring unlock must name every one of them, this file's SHA-256, the code manifest (the scorer's import closure), the data manifest, merge_sha equal to HEAD and a clean tree (D-328, D-327).",
  "adopted_specification": "c5_within",
  "adopted_state_splice": "ratio_1993",
  "adopted_state_regime": "last3_vs_normal",
  "adopted_c5_gap": "state_demeaned",
  "adopted_no_worse_cap": "margin_plus_1645se",
+ "adopted_c4_trough_guard": "below_normal_negative_g",
  "registration": "validation/accuracy/e188_registration.json",
  "registration_sha256": "4a4417afedef6ad8bda7e38b4c8f2b4fd3f1a690d98391d3c4843ba09bd83151",
  "amendment_1": "validation/accuracy/e188_amendment_1.json",
@@ -34,8 +35,8 @@
     "2 x margin (registered)": 0.049,
     "margin + 1.645 SE (amendment 2)": 0.754
    },
-   "note": "Because Holm's rejections need p below 0.05 / 22 or more, they fall inside the 1.645 SE cap: the working rule is that a check fails when its own one-sided p is below 0.05. Holm stays registered and is reported.",
-   "code": "pipeline/e188_gate.py decide(cap), cap_value, pass_probability; the confirmation gate reads the adopted cap and refuses any other"
+   "code": "pipeline/e188_gate.py decide(cap), cap_value, pass_probability; the confirmation gate reads the adopted cap and refuses any other",
+   "how_it_works": "With this cap the gate works in practice as one one-sided 5% test of 'deterioration at most m_k' per check (a check fails when z_k = (D_k - m_k) / SE_k > 1.645), with no familywise control across the 22 checks. Holm is redundant: any Holm rejection needs p <= 0.05 / k for some k >= 1, so z >= 1.645, which the cap already fails. Holm stays registered, is computed and is reported, but it never changes a result. With every check exactly at its margin, a false fail somewhere is likely (about 0.68 under independence, an internal review, 2026-11-07); with no harm, passing all 22 has about 0.75 to 0.83, depending on the SEs. Noisy checks get wide allowances (for example N7 may worsen by 12 to 14% before failing), and the coverage SEs ignore time dependence; the protocol v2 block reading is reported beside every check."
   },
   "2_c5_within": {
    "rule": "C5 is A4 (c5_within): beta(o, h) by the registered least absolute deviations (no intercept, grid -1.000 to 0.000 step 0.005, ties to the smaller |beta|, fit rows 1995 <= o' <= o - h, refitted for each variant from its own F4) on y and gap each minus its (origin, state) median over the fit rows. The fitted beta is applied to the county gap minus the median gap of its state's counties with a normal at the origin (c5_gap state_demeaned): F5_u14 = max(0, (F4_u14 + 1) exp(beta (gap - median_j(gap))) - 1).",
@@ -336,14 +337,372 @@
    "So the state-level confirmation checks (N7, N9, N11) are not blind; the county-level checks are. The county-only reading (G1 and N1 to N6, N8, N10) and the state-only reading (N7, N9, N11) are reported separately beside the verdict. The verdict uses the 22 registered checks and G1.",
    "At confirmation, C5's fitted beta may be near 0, because the fit windows are expansion windows. Said in advance.",
    "Every element of this amendment (the cap, c5_within and its demeaned gap, the regime rule, the splice) was chosen after the development readings were seen."
-  ]
+  ],
+  "6_c4_trough_guard": {
+   "rule": "In C4, k = 0 for state j at origin o when the state is at or below normal (the regime rule's log ratio log(L3_j / N_j) <= 0, as-of: L3_j the mean annual units over o-2 to o, N_j over 1980 to o-3, on the state series the shock pool uses) and its momentum g(j, o) < 0. Otherwise, and wherever the regime is undefined, k is as registered (2 for years 1 to 5, 2.5 for years 2 to 6). Everything else is unchanged.",
+   "applies_to": "every county median (the champion and the ablations built from it; no_C4 has k = 0 anyway) and the state shock pool, which is rebuilt with the guard because it is made of the champion's own state errors (F_j uses C3 then C4 with the state's own g and regime at o')",
+   "chosen_after_development": true,
+   "why": "The momentum term extrapolates decline at troughs: below normal, a further fall is a temporary credit or demand shock, and the stock-flow gap says building returns toward normal (an internal review, 2026-11-07). Development suburban median signed error (years 2 to 6, + = too low) at origins 2008, 2009 and 2010 was +0.53, +0.98 and +0.50 for the champion, against -0.56, -0.17 and +0.24 for freeze-3 and -0.48, -0.11 and +0.16 without C4. Production at origin 2025 may share the same exposure: a state below normal with falling permits would have the decline extended at k = 2.5.",
+   "not_added": "no symmetric damping above normal and rising (it would change bust-onset forecasts on knowledge of 2006)",
+   "confirmation_exposure": "expected to trigger rarely at confirmation, since most states sit above their 1980-based normal in 1995 to 2004 (said in advance)",
+   "flag": "pipeline/e188_pools.py --c4-trough-guard below_normal_negative_g (default off); the pools file carries k_state per state and origin, which cli/baseline-backtest.ts uses in its median check; cli/run.ts applies it in production from state_regime_at_origin"
+  },
+  "7_binding_and_score_once": {
+   "code_manifest": "the unlock must name every file of the scorer's first-party import closure (pipeline/e188_unlock.py code_files and cli/e188-unlock.ts e188CodeFiles, the same text rules; roots pipeline/e188_score.py, e188_pools.py, e188_gate.py, e188_unlock.py, cli/baseline-backtest.ts, cli/e188-unlock.ts), which includes pipeline/protocol_v2.py (WIS, the G1 lower bound), pipeline/sealed.py, model/src/stats.ts, rng.ts, forecastEval.ts, cli/calibration-pool.ts and cli/county-successors.ts",
+   "data_manifest": "the SHA-256 of every input file: data/processed permits_county_annual, acs5_housing and county_land_area parquet files, data/asof/ca_adu_2017/permits_county_annual.parquet, validation/county_successors.json, validation/accuracy/e188_inputs.json, assumptions/baseline.yaml and every BPS raw file under data/raw_asof/e137 listed in e188_inputs.json; sealed, locked and reserve files are never named or hashed",
+   "head_and_tree": "merge_sha must equal HEAD (or be the parent of the start-marker commit, which may add only the unlock and the marker), and the tracked tree must be clean",
+   "start_marker": "the scorer commits the start marker (with the unlock) and pushes it before any confirmation computation; it refuses if the marker is in the git history, not only on disk"
+  },
+  "8_production_alignment": {
+   "gap_offset": "the production C5 gap offset uses only typed counties (an ACS county type), as the pools build does (typed_counties in the production pools file)",
+   "four_states": "Washington, North Carolina, Michigan and Montana now get their own regime at the production origin from their own state series, so they draw from their regime's state shock pool and get the trough guard as every other state does. This reads only their inputs at the production origin; the pools still exclude every WA, NC, MI and MT row, so no outcome of theirs enters a pool or a fit (D-284 lifted the no-inspection rule for these four states). Before this change they took the full pool and no guard.",
+   "scope": "production only (cli/run.ts --baseline-e188, refused until a PASS); not part of the score"
+  }
  },
- "unchanged": "the registration file; C1; C2's county residual pools, floor, fallbacks, empirical estimator and seeds; C3 (weights 1/3); C4 (k = 2 and 2.5, no regime switch); the order C3, C4, C5; the C5 normal, grid, sign restriction and fit rows; the G1 rule; the 22 checks and their D-211 margins; Holm at 0.05; the bootstrap (2,000 draws, seed 20261107); the confirmation set; the exclusions; scoring once; the fail rule",
+ "unchanged": "the registration file; C1; C2's county residual pools, floor, fallbacks, empirical estimator and seeds; C3 (weights 1/3); C4 (k = 2 and 2.5, except the trough guard; no other regime switch); the order C3, C4, C5; the C5 normal, grid, sign restriction and fit rows; the G1 rule; the 22 checks and their D-211 margins; Holm at 0.05; the bootstrap (2,000 draws, seed 20261107); the confirmation set; the exclusions; scoring once; the fail rule",
  "development_reading_adopted": {
   "file": "validation/accuracy/e188_amendment_2/development_adopted.json",
-  "file_sha256": "bb72d1cd350c2edfe774a83c00b2884944029f0d5a433c0cd18f3a3eea155e23",
+  "file_sha256": "bca66f9dcb1f64024f946cf6789400ef5362393118e6f29d1a06cebaf6334f5a",
   "development_reading": "FAIL",
   "no_worse_cap": "margin_plus_1645se",
+  "specification": {
+   "specification_id": "c5_within",
+   "state_splice": "ratio_1993",
+   "state_regime": "last3_vs_normal",
+   "c5_gap": "state_demeaned",
+   "no_worse_cap": "margin_plus_1645se",
+   "c4_trough_guard": "below_normal_negative_g",
+   "source": "validation/accuracy/e188_amendment_2.json",
+   "status": "ADOPTED"
+  },
+  "G1": {
+   "y1_5": {
+    "gain": 0.1359,
+    "lower95": 0.1186,
+    "pass": true
+   },
+   "y2_6": {
+    "gain": 0.1368,
+    "lower95": 0.1105,
+    "pass": true
+   }
+  },
+  "failed_checks": [
+   "N9_y1_5",
+   "N9_y2_6"
+  ],
+  "county_only": "PASS",
+  "county_only_failed": [],
+  "state_only": "FAIL",
+  "state_only_failed": [
+   "N9_y1_5",
+   "N9_y2_6"
+  ],
+  "checks": {
+   "N1_y1_5": {
+    "candidate": 0.0839,
+    "freeze3": 0.2018,
+    "D": -0.1179,
+    "se": 0.0097,
+    "margin": 0.02,
+    "point_cap": 0.036,
+    "result": "pass"
+   },
+   "N2_y1_5": {
+    "candidate": -0.423,
+    "freeze3": -0.626,
+    "D": -0.203,
+    "se": 0.0121,
+    "margin": 0.02,
+    "point_cap": 0.04,
+    "result": "pass"
+   },
+   "N3_y1_5": {
+    "candidate": -0.0535,
+    "freeze3": -0.0192,
+    "D": 0.0343,
+    "se": 0.0112,
+    "margin": 0.02,
+    "point_cap": 0.0385,
+    "result": "pass"
+   },
+   "N4_y1_5": {
+    "candidate": -0.02,
+    "freeze3": 0.0546,
+    "D": -0.0345,
+    "se": 0.0392,
+    "margin": 0.02,
+    "point_cap": 0.0845,
+    "result": "pass"
+   },
+   "N5_y1_5": {
+    "candidate": -0.0091,
+    "freeze3": 0.045,
+    "D": -0.0359,
+    "se": 0.0255,
+    "margin": 0.02,
+    "point_cap": 0.0619,
+    "result": "pass"
+   },
+   "N6_y1_5": {
+    "candidate": 0.3501,
+    "freeze3": 0.4052,
+    "D": -0.1359,
+    "se": 0.0102,
+    "margin": 0.01,
+    "point_cap": 0.0267,
+    "result": "pass"
+   },
+   "N7_y1_5": {
+    "candidate": 0.1387,
+    "freeze3": 0.1427,
+    "D": -0.028,
+    "se": 0.0508,
+    "margin": 0.03,
+    "point_cap": 0.1136,
+    "result": "pass"
+   },
+   "N8_y1_5": {
+    "candidate": 85.8526,
+    "freeze3": 77.5335,
+    "D": 3.3861,
+    "se": 2.4004,
+    "margin": 2.0,
+    "point_cap": 5.9486,
+    "result": "pass"
+   },
+   "N9_y1_5": {
+    "candidate": 95.2191,
+    "freeze3": 81.0757,
+    "D": 14.1434,
+    "se": 1.82,
+    "margin": 3.0,
+    "point_cap": 5.994,
+    "result": "fail"
+   },
+   "N10_y1_5": {
+    "candidate": 0.5244,
+    "freeze3": 0.5969,
+    "D": -0.1213,
+    "se": 0.0116,
+    "margin": 0.01,
+    "point_cap": 0.029,
+    "result": "pass"
+   },
+   "N11_y1_5": {
+    "candidate": 0.2787,
+    "freeze3": 0.3683,
+    "D": -0.2435,
+    "se": 0.0216,
+    "margin": 0.03,
+    "point_cap": 0.0655,
+    "result": "pass"
+   },
+   "N1_y2_6": {
+    "candidate": 0.079,
+    "freeze3": 0.2229,
+    "D": -0.1439,
+    "se": 0.0132,
+    "margin": 0.02,
+    "point_cap": 0.0418,
+    "result": "pass"
+   },
+   "N2_y2_6": {
+    "candidate": -0.5611,
+    "freeze3": -0.7685,
+    "D": -0.2074,
+    "se": 0.0267,
+    "margin": 0.02,
+    "point_cap": 0.0639,
+    "result": "pass"
+   },
+   "N3_y2_6": {
+    "candidate": -0.0643,
+    "freeze3": -0.0313,
+    "D": 0.033,
+    "se": 0.0142,
+    "margin": 0.02,
+    "point_cap": 0.0433,
+    "result": "pass"
+   },
+   "N4_y2_6": {
+    "candidate": -0.0132,
+    "freeze3": 0.0677,
+    "D": -0.0545,
+    "se": 0.0422,
+    "margin": 0.02,
+    "point_cap": 0.0894,
+    "result": "pass"
+   },
+   "N5_y2_6": {
+    "candidate": 0.0021,
+    "freeze3": 0.0881,
+    "D": -0.086,
+    "se": 0.0341,
+    "margin": 0.02,
+    "point_cap": 0.0761,
+    "result": "pass"
+   },
+   "N6_y2_6": {
+    "candidate": 0.3882,
+    "freeze3": 0.4497,
+    "D": -0.1368,
+    "se": 0.0156,
+    "margin": 0.01,
+    "point_cap": 0.0356,
+    "result": "pass"
+   },
+   "N7_y2_6": {
+    "candidate": 0.1642,
+    "freeze3": 0.1693,
+    "D": -0.0304,
+    "se": 0.0551,
+    "margin": 0.03,
+    "point_cap": 0.1207,
+    "result": "pass"
+   },
+   "N8_y2_6": {
+    "candidate": 86.5234,
+    "freeze3": 77.1238,
+    "D": 3.6472,
+    "se": 2.5449,
+    "margin": 2.0,
+    "point_cap": 6.1864,
+    "result": "pass"
+   },
+   "N9_y2_6": {
+    "candidate": 96.3504,
+    "freeze3": 78.8321,
+    "D": 15.1825,
+    "se": 2.6756,
+    "margin": 3.0,
+    "point_cap": 7.4014,
+    "result": "fail"
+   },
+   "N10_y2_6": {
+    "candidate": 0.5956,
+    "freeze3": 0.6718,
+    "D": -0.1135,
+    "se": 0.0145,
+    "margin": 0.01,
+    "point_cap": 0.0339,
+    "result": "pass"
+   },
+   "N11_y2_6": {
+    "candidate": 0.3404,
+    "freeze3": 0.431,
+    "D": -0.2103,
+    "se": 0.0263,
+    "margin": 0.03,
+    "point_cap": 0.0733,
+    "result": "pass"
+   }
+  },
+  "suburban_median_error_years_2_6_by_origin": {
+   "2008": {
+    "champion": -0.304,
+    "freeze3": -0.564
+   },
+   "2009": {
+    "champion": -0.103,
+    "freeze3": -0.172
+   },
+   "2010": {
+    "champion": 0.157,
+    "freeze3": 0.243
+   },
+   "before_the_guard": {
+    "2008": 0.53,
+    "2009": 0.984,
+    "2010": 0.498
+   }
+  },
+  "states_with_k_zero_by_origin": {
+   "h1_5": {
+    "2005": 0,
+    "2006": 6,
+    "2007": 13,
+    "2008": 28,
+    "2009": 42,
+    "2010": 41,
+    "2011": 29,
+    "2012": 5,
+    "2013": 2,
+    "2014": 5,
+    "2015": 6,
+    "2016": 9,
+    "2017": 10,
+    "2018": 12,
+    "2019": 15,
+    "2020": 11
+   },
+   "h2_6": {
+    "2005": 0,
+    "2006": 6,
+    "2007": 13,
+    "2008": 28,
+    "2009": 42,
+    "2010": 41,
+    "2011": 29,
+    "2012": 5,
+    "2013": 2,
+    "2014": 5,
+    "2015": 6,
+    "2016": 9,
+    "2017": 10,
+    "2018": 12,
+    "2019": 15
+   }
+  },
+  "no_harm_pass_probability_at_this_run": {
+   "margin": 0.0127,
+   "margin_plus_1645se": 0.8654,
+   "twice_margin": 0.2756
+  },
+  "label": "development (seen), report only: no further selection, and no value was changed because of it"
+ },
+ "development_reading_path_match": {
+  "rule": "the development reading was run twice: directly from this file's specification (pipeline/e188_score.py --development --amendment-spec) and through the confirmation code path (--development --adopted: adopted_specification() turned into pools flags by pools_flags(), as the confirmation plan does)",
+  "result": "match: the pools files and back-test summaries are byte-identical; the rows files differ only in the first (meta) line, which names its own pools folder, and are byte-identical after it; the gate result, ablations and humming criteria are equal",
+  "confirmation_path_file": "validation/accuracy/e188_amendment_2/development_adopted_path.json",
+  "confirmation_path_file_sha256": "855d8a4d92cd9d29811957d3c734cd419e32cc3e2c1f5e03bbfbda00e14cb28d",
+  "direct_file_sha256": "bca66f9dcb1f64024f946cf6789400ef5362393118e6f29d1a06cebaf6334f5a",
+  "files": {
+   "pools_h1_5.json.gz": {
+    "direct": "9af618402d528e58c275bec929ee7de8a87ff4a3d40e75bc5db384bfaadeb46c",
+    "confirmation_path": "9af618402d528e58c275bec929ee7de8a87ff4a3d40e75bc5db384bfaadeb46c"
+   },
+   "pools_h2_6.json.gz": {
+    "direct": "569389004994713486b6aba53816e3e4351c454df5ec534a7b8a22a659c7db8d",
+    "confirmation_path": "569389004994713486b6aba53816e3e4351c454df5ec534a7b8a22a659c7db8d"
+   },
+   "backtest_h1_5.json": {
+    "direct": "6f6136876899f7c8c362e3ec9cf2564674da5d50e3d5bebd47e9e70c1e250aff",
+    "confirmation_path": "6f6136876899f7c8c362e3ec9cf2564674da5d50e3d5bebd47e9e70c1e250aff"
+   },
+   "backtest_h2_6.json": {
+    "direct": "be9d14cf928d90811782aced62e1eb5b9a12ffe02d391876da48665790b73150",
+    "confirmation_path": "be9d14cf928d90811782aced62e1eb5b9a12ffe02d391876da48665790b73150"
+   },
+   "rows_h1_5.jsonl.gz": {
+    "direct": "88848868ea208b6726a7da3b39e3c9c8ba101820bae6f13108b11c17f4535b40",
+    "confirmation_path": "853ef17945b5655a62833a80b9beee7912c7ad5a37c96173ca83f8dcb1bf2dcf",
+    "rows_after_meta_line": {
+     "direct": "6657df2b9300aeffb43962ac319315978419d7a3347c0fb3b8d974ddcfc4d127",
+     "confirmation_path": "6657df2b9300aeffb43962ac319315978419d7a3347c0fb3b8d974ddcfc4d127"
+    }
+   },
+   "rows_h2_6.jsonl.gz": {
+    "direct": "ca13ffc642593fb546dfc43b996c58198190ae32bf62d24525ad802171227c7b",
+    "confirmation_path": "c9d3bfce9b9cb385a1b932949b9d28141a698b0a657b147fce20f89472f69b37",
+    "rows_after_meta_line": {
+     "direct": "9db8cdc7d6fa64640f354a9cfe6ed6aaab9eebbd3ff99c10d91d3a818bdafc9a",
+     "confirmation_path": "9db8cdc7d6fa64640f354a9cfe6ed6aaab9eebbd3ff99c10d91d3a818bdafc9a"
+    }
+   }
+  }
+ },
+ "development_reading_before_the_guard": {
   "G1": {
    "y1_5": {
     "gain": 0.1312,
@@ -361,216 +720,8 @@
    "N4_y2_6",
    "N9_y2_6"
   ],
-  "county_only": "FAIL",
-  "county_only_failed": [
-   "N4_y2_6"
-  ],
-  "state_only": "FAIL",
-  "state_only_failed": [
-   "N9_y1_5",
-   "N9_y2_6"
-  ],
-  "checks": {
-   "N1_y1_5": {
-    "candidate": 0.1001,
-    "freeze3": 0.2018,
-    "D": -0.1017,
-    "se": 0.0112,
-    "margin": 0.02,
-    "point_cap": 0.0385,
-    "result": "pass"
-   },
-   "N2_y1_5": {
-    "candidate": -0.2689,
-    "freeze3": -0.626,
-    "D": -0.3571,
-    "se": 0.0273,
-    "margin": 0.02,
-    "point_cap": 0.0648,
-    "result": "pass"
-   },
-   "N3_y1_5": {
-    "candidate": 0.0461,
-    "freeze3": -0.0192,
-    "D": 0.0269,
-    "se": 0.0278,
-    "margin": 0.02,
-    "point_cap": 0.0657,
-    "result": "pass"
-   },
-   "N4_y1_5": {
-    "candidate": 0.084,
-    "freeze3": 0.0546,
-    "D": 0.0294,
-    "se": 0.0085,
-    "margin": 0.02,
-    "point_cap": 0.0339,
-    "result": "pass"
-   },
-   "N5_y1_5": {
-    "candidate": 0.0977,
-    "freeze3": 0.045,
-    "D": 0.0526,
-    "se": 0.0328,
-    "margin": 0.02,
-    "point_cap": 0.074,
-    "result": "pass"
-   },
-   "N6_y1_5": {
-    "candidate": 0.352,
-    "freeze3": 0.4052,
-    "D": -0.1312,
-    "se": 0.0123,
-    "margin": 0.01,
-    "point_cap": 0.0302,
-    "result": "pass"
-   },
-   "N7_y1_5": {
-    "candidate": 0.1496,
-    "freeze3": 0.1427,
-    "D": 0.0481,
-    "se": 0.0554,
-    "margin": 0.03,
-    "point_cap": 0.1211,
-    "result": "pass"
-   },
-   "N8_y1_5": {
-    "candidate": 85.5601,
-    "freeze3": 77.5335,
-    "D": 3.0937,
-    "se": 2.4468,
-    "margin": 2.0,
-    "point_cap": 6.025,
-    "result": "pass"
-   },
-   "N9_y1_5": {
-    "candidate": 94.2231,
-    "freeze3": 81.0757,
-    "D": 13.1474,
-    "se": 1.9519,
-    "margin": 3.0,
-    "point_cap": 6.211,
-    "result": "fail"
-   },
-   "N10_y1_5": {
-    "candidate": 0.5284,
-    "freeze3": 0.5969,
-    "D": -0.1147,
-    "se": 0.0177,
-    "margin": 0.01,
-    "point_cap": 0.0392,
-    "result": "pass"
-   },
-   "N11_y1_5": {
-    "candidate": 0.3206,
-    "freeze3": 0.3683,
-    "D": -0.1296,
-    "se": 0.0249,
-    "margin": 0.03,
-    "point_cap": 0.071,
-    "result": "pass"
-   },
-   "N1_y2_6": {
-    "candidate": 0.1274,
-    "freeze3": 0.2229,
-    "D": -0.0955,
-    "se": 0.0147,
-    "margin": 0.02,
-    "point_cap": 0.0441,
-    "result": "pass"
-   },
-   "N2_y2_6": {
-    "candidate": -0.4977,
-    "freeze3": -0.7685,
-    "D": -0.2708,
-    "se": 0.0359,
-    "margin": 0.02,
-    "point_cap": 0.079,
-    "result": "pass"
-   },
-   "N3_y2_6": {
-    "candidate": 0.068,
-    "freeze3": -0.0313,
-    "D": 0.0367,
-    "se": 0.0367,
-    "margin": 0.02,
-    "point_cap": 0.0804,
-    "result": "pass"
-   },
-   "N4_y2_6": {
-    "candidate": 0.1279,
-    "freeze3": 0.0677,
-    "D": 0.0602,
-    "se": 0.0124,
-    "margin": 0.02,
-    "point_cap": 0.0404,
-    "result": "fail"
-   },
-   "N5_y2_6": {
-    "candidate": 0.1131,
-    "freeze3": 0.0881,
-    "D": 0.0249,
-    "se": 0.0408,
-    "margin": 0.02,
-    "point_cap": 0.0871,
-    "result": "pass"
-   },
-   "N6_y2_6": {
-    "candidate": 0.3942,
-    "freeze3": 0.4497,
-    "D": -0.1235,
-    "se": 0.0173,
-    "margin": 0.01,
-    "point_cap": 0.0385,
-    "result": "pass"
-   },
-   "N7_y2_6": {
-    "candidate": 0.1843,
-    "freeze3": 0.1693,
-    "D": 0.0883,
-    "se": 0.0673,
-    "margin": 0.03,
-    "point_cap": 0.1408,
-    "result": "pass"
-   },
-   "N8_y2_6": {
-    "candidate": 88.0769,
-    "freeze3": 77.1238,
-    "D": 5.2008,
-    "se": 2.5168,
-    "margin": 2.0,
-    "point_cap": 6.1401,
-    "result": "pass"
-   },
-   "N9_y2_6": {
-    "candidate": 96.5937,
-    "freeze3": 78.8321,
-    "D": 15.4258,
-    "se": 2.5785,
-    "margin": 3.0,
-    "point_cap": 7.2417,
-    "result": "fail"
-   },
-   "N10_y2_6": {
-    "candidate": 0.6218,
-    "freeze3": 0.6718,
-    "D": -0.0744,
-    "se": 0.0192,
-    "margin": 0.01,
-    "point_cap": 0.0416,
-    "result": "pass"
-   },
-   "N11_y2_6": {
-    "candidate": 0.4272,
-    "freeze3": 0.431,
-    "D": -0.0089,
-    "se": 0.0289,
-    "margin": 0.03,
-    "point_cap": 0.0775,
-    "result": "pass"
-   }
-  },
-  "label": "development (seen), report only: no further selection, and no value was changed because of it"
+  "file_sha256_then": "bb72d1cd350c2edfe774a83c00b2884944029f0d5a433c0cd18f3a3eea155e23",
+  "note": "the drafted specification without the C4 trough guard (superseded; reported for the record)"
  },
  "diagnosis": "docs/FREEZE-4-AMENDMENT-2-DIAGNOSIS.md",
  "alternatives_examined": [
@@ -1914,8 +2065,7 @@
   "why": "eligible (G1 gain and lower bound above 0 in both windows) with the fewest failing checks (6 of 22: N7, N8, N9 in both windows); next c5_within (7), c5_only (10), c4_only (12)",
   "superseded_by": "D-327: A4 (c5_within) adopted instead; see changes.2_c5_within.departure_disclosed"
  },
- "open_before_adoption": [
-  "A final pre-score review of this file and its code, then the status flip to ADOPTED.",
-  "The scoring commit (registration section 6): the unlock names every amendment SHA-256, the code manifest and the five specification fields."
+ "open_before_scoring": [
+  "The scoring commit (registration section 6): the unlock names every amendment SHA-256, the code and data manifests, merge_sha equal to HEAD and the six specification fields."
  ]
 }

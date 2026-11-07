@@ -985,7 +985,9 @@ async function main(): Promise<void> {
     type PF = { experiment: string; window: string; k: number; beta: number; last_data_year: number; county_pools: { resolve: Record<string, string>; pools: Record<string, number[]> };
       state_pool: number[]; normal_u14: Record<string, number | null>;
       // D-327 (amendment 2), present only when adopted: the regime pools and each state's pick; the C5 gap form.
-      state_pool_regime?: Record<string, number[]>; state_pick?: Record<string, string>; c5_gap?: string };
+      state_pool_regime?: Record<string, number[]>; state_pick?: Record<string, string>; c5_gap?: string;
+      // D-327 final: the C4 trough guard with every state's regime at the production origin, and the typed counties
+      c4_trough_guard?: string; state_regime_at_origin?: Record<string, string | null>; typed_counties?: string[] };
     const pf = JSON.parse(readFileSync(values["baseline-e188"]!, "utf8")) as PF;
     if (pf.experiment !== "E-188" || pf.window !== "h2_6") throw new Error(`--baseline-e188 ${values["baseline-e188"]}: not the E-188 production pools (pipeline/e188_pools.py production)`);
     if (pf.last_data_year !== lastDataYear || v(base, "horizon_start_year") !== lastDataYear + 2) throw new Error(`--baseline-e188: pools built for data through ${pf.last_data_year} and years 2 to 6; this run has data through ${lastDataYear} and starts reporting in ${v(base, "horizon_start_year")}`);
@@ -1005,14 +1007,19 @@ async function main(): Promise<void> {
     let sl1 = 0, sl3 = 0;
     for (const c of input.counties) { const x = tot(c); sl1 += x[4]!; sl3 += (x[2]! + x[3]! + x[4]!) / 3; }
     const g = Math.log((sl1 + 1) / (sl3 + 1)); // C4 signal from the state's counties
+    // D-327 trough guard: k = 0 when the state is at or below normal (as-of) and its momentum is negative
+    if (pf.c4_trough_guard !== undefined && pf.c4_trough_guard !== "off" && pf.c4_trough_guard !== "below_normal_negative_g") throw new Error(`--baseline-e188: unknown c4_trough_guard ${pf.c4_trough_guard}`);
+    const kProd = pf.c4_trough_guard === "below_normal_negative_g" && pf.state_regime_at_origin?.[stateFips] === "normal" && g < 0 ? 0 : pf.k;
     const median = new Map<string, number>();
     const residual = new Map<string, Float64Array>();
     // D-327 c5_gap "state_demeaned": the median C5 gap of this state's counties with a normal (sample median, as the pools build)
     let gapOffset = 0;
     if (pf.c5_gap === "state_demeaned") {
       const gs: number[] = [];
+      const typed = pf.typed_counties ? new Set(pf.typed_counties) : undefined; // typed counties only, as the pools build
       for (const c of input.counties) {
         const n = pf.normal_u14[c.geoid], p = yrs.map((y) => ser.get(`${c.geoid}|${y}`));
+        if (typed && !typed.has(c.geoid)) continue;
         if (n != null && p.every(Boolean)) gs.push(normalGap((p[2]![0] + p[3]![0] + p[4]![0]) / 3, n));
       }
       gs.sort((a, b) => a - b);
@@ -1023,7 +1030,7 @@ async function main(): Promise<void> {
       if (p.some((x) => !x)) throw new Error(`--baseline-e188: ${c.geoid} has no 1-4 and 5+ unit split for every year ${yrs[0]}-${yrs[4]}`);
       const lv = (j: 0 | 1) => { const x = p.map((q) => q![j]); return { last1: x[4]!, last3: (x[2]! + x[3]! + x[4]!) / 3, avg5: x.reduce((a, b) => a + b, 0) / 5 }; };
       const n = pf.normal_u14[c.geoid];
-      median.set(c.geoid, e188Point({ u14: lv(0), u5: lv(1), normal: n == null ? undefined : n, g, k: pf.k, beta: pf.beta, gapOffset }).median);
+      median.set(c.geoid, e188Point({ u14: lv(0), u5: lv(1), normal: n == null ? undefined : n, g, k: kProd, beta: pf.beta, gapOffset }).median);
       const key = pf.county_pools.resolve[`${countyType(c.geoid)}|${sizeBand(tot(c).reduce((a, b) => a + b, 0))}`];
       if (!key || !pf.county_pools.pools[key]) throw new Error(`--baseline-e188: no residual pool for ${c.geoid}`);
       residual.set(c.geoid, Float64Array.from(pf.county_pools.pools[key]!));

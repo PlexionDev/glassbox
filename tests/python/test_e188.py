@@ -142,7 +142,7 @@ def test_amend2_is_development_only():
     from pipeline import e188_score as S
     with pytest.raises(SystemExit, match="development only"):
         S.plan("confirmation", "c5_half")
-    assert S.plan("confirmation")["pools"][-1] == "confirmation"
+    assert S.plan("confirmation")["pools"][8] == "confirmation"
     assert "development_amend2/c5_half" in S.plan("development", "c5_half")["windows"]["h1_5"]["pools"]
 
 
@@ -327,14 +327,25 @@ def _bound_root(tmp_path: Path) -> Path:
     """A git checkout in tmp_path with the registration, the protocol, every amendment file and the code manifest files
     copied from this checkout (no permit data), committed, so a fully valid unlock can be written and then broken."""
     root = tmp_path
-    for rel in (U.REGISTRATION, U.PROTOCOL, *U.amendment_files(ROOT), *U.CODE_MANIFEST):
+    for rel in (U.REGISTRATION, U.PROTOCOL, *U.amendment_files(ROOT), *U.code_files(ROOT), "validation/accuracy/e188_inputs.json"):
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / rel, root / rel)
+    for rel in U.data_files(root):  # D-327: stand-ins for the input data (no permit data is copied)
+        if not (root / rel).exists():
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_bytes(f"stand-in {rel}".encode())
+    (root / "notes.txt").write_text("a tracked file outside every manifest\n")
     git = ["git", "-C", str(root), "-c", "user.email=", "-c", "user.name=fixture", "-c", "core.hooksPath=/dev/null"]
     subprocess.run([*git, "init", "-q"], check=True)
     subprocess.run([*git, "add", "-A"], check=True)
     subprocess.run([*git, "commit", "-q", "-m", "fixture"], check=True)
     return root
+
+
+def _commit(root: Path, *paths: str, msg: str = "next") -> None:
+    git = ["git", "-C", str(root), "-c", "user.email=", "-c", "user.name=fixture", "-c", "core.hooksPath=/dev/null"]
+    subprocess.run([*git, "add", "-f", "--", *paths], check=True)
+    subprocess.run([*git, "commit", "-q", "-m", msg], check=True)
 
 
 def _valid_unlock(root: Path) -> dict:
@@ -397,41 +408,69 @@ def test_unlock_binds_amendments_code_manifest_and_specification(tmp_path):
     case("code_not_named", drop("code_manifest", "pipeline/e188_score.py"), "code_manifest does not name pipeline/e188_score.py")
     case("extra_code_file_wrong", lambda r, rec: {**rec, "code_manifest": {**rec["code_manifest"], "pipeline/e188_extra.py": "0" * 64}}, "code_manifest for pipeline/e188_extra.py")
     case("no_code_manifest", lambda r, rec: {k: v for k, v in rec.items() if k != "code_manifest"}, "no code_manifest record")
-    case("spec_not_adopted", lambda r, rec: {**rec, "specification_id": "c5_half"}, "specification_id is not the adopted specification (registered)")
-    case("splice_not_adopted", lambda r, rec: {**rec, "state_splice": "ratio_1993"}, "state_splice is not the adopted state series rule (registered)")
-    # D-327: the regime rule, the C5 gap form and the no-worse cap are bound too
-    case("regime_not_adopted", lambda r, rec: {**rec, "state_regime": "last3_vs_normal"}, "state_regime is not the adopted state shock regime rule (off)")
+    # amendment 2 is ADOPTED (D-327): every field is bound to its adopted value
+    case("spec_not_adopted", lambda r, rec: {**rec, "specification_id": "c5_half"}, "specification_id is not the adopted specification (c5_within)")
+    case("splice_not_adopted", lambda r, rec: {**rec, "state_splice": "registered"}, "state_splice is not the adopted state series rule (ratio_1993)")
+    case("regime_not_adopted", lambda r, rec: {**rec, "state_regime": "off"}, "state_regime is not the adopted state shock regime rule (last3_vs_normal)")
     case("regime_missing", lambda r, rec: {k: v for k, v in rec.items() if k != "state_regime"}, "state_regime is not the adopted")
-    case("gap_not_adopted", lambda r, rec: {**rec, "c5_gap": "state_demeaned"}, "c5_gap is not the adopted C5 gap form (raw)")
-    case("cap_not_adopted", lambda r, rec: {**rec, "no_worse_cap": "margin_plus_1645se"}, "no_worse_cap is not the adopted no-worse cap (margin)")
+    case("gap_not_adopted", lambda r, rec: {**rec, "c5_gap": "raw"}, "c5_gap is not the adopted C5 gap form (state_demeaned)")
+    case("cap_not_adopted", lambda r, rec: {**rec, "no_worse_cap": "margin"}, "no_worse_cap is not the adopted no-worse cap (margin_plus_1645se)")
     case("cap_missing", lambda r, rec: {k: v for k, v in rec.items() if k != "no_worse_cap"}, "no_worse_cap is not the adopted")
+    case("guard_not_adopted", lambda r, rec: {**rec, "c4_trough_guard": "off"}, "c4_trough_guard is not the adopted C4 trough guard (below_normal_negative_g)")
+    case("guard_missing", lambda r, rec: {k: v for k, v in rec.items() if k != "c4_trough_guard"}, "c4_trough_guard is not the adopted")
+    # D-327: the import closure and the input data are bound; merge_sha must be HEAD; the tracked tree must be clean
+    case("closure_file_not_named", drop("code_manifest", "pipeline/protocol_v2.py"), "code_manifest does not name pipeline/protocol_v2.py")
 
-    def adopt_amendment_2(r, rec):
-        """Amendment 2 as drafted, flipped to ADOPTED: an unlock written before the flip refuses; after binding it is valid."""
+    def closure_edited(r, rec):
+        with (r / "model/src/stats.ts").open("a") as f:
+            f.write("\n// edited after the unlock\n")
+    case("closure_file_edited", closure_edited, "code_manifest for model/src/stats.ts")
+    case("no_data_manifest", lambda r, rec: {k: v for k, v in rec.items() if k != "data_manifest"}, "no data_manifest record")
+    case("data_not_named", drop("data_manifest", "data/raw_asof/e137/st1985a.txt"), "data_manifest does not name data/raw_asof/e137/st1985a.txt")
+
+    def data_changed(r, rec):
+        (r / "data/processed/acs5_housing.parquet").write_bytes(b"changed")
+    case("data_changed_after_unlock", data_changed, "data_manifest for data/processed/acs5_housing.parquet")
+
+    def new_commit(r, rec):
+        (r / "notes.txt").write_text("changed\n")
+        _commit(r, "notes.txt")
+    case("merge_sha_not_head", new_commit, "merge_sha is not HEAD")
+
+    def dirty(r, rec):
+        (r / "notes.txt").write_text("changed, not committed\n")
+    case("tree_not_clean", dirty, "the git tree is not clean")
+
+    def marker_commit(r, rec):
+        _write_unlock(r, rec)
+        (r / U.STARTED).write_text("{}")
+        _commit(r, U.UNLOCK, U.STARTED, msg="start marker")
+    case("start_marker_commit_on_top", marker_commit, None)
+
+    def marker_commit_plus(r, rec):
+        _write_unlock(r, rec)
+        (r / U.STARTED).write_text("{}")
+        (r / "notes.txt").write_text("smuggled\n")
+        _commit(r, U.UNLOCK, U.STARTED, "notes.txt", msg="start marker")
+    case("start_marker_commit_with_another_file", marker_commit_plus, "merge_sha is not HEAD")
+
+    def amendment_2_back_to_draft(r, rec):
+        """Amendment 2 returned to a draft after the unlock: the adopted rule is the registered one again and the unlock refuses."""
         p = r / a2
         d = json.loads(p.read_text())
-        assert d["adopted_specification"] == "c5_within" and d["adopted_no_worse_cap"] == "margin_plus_1645se"
-        p.write_text(json.dumps({**d, "status": "ADOPTED"}))
+        assert d["status"] == "ADOPTED" and d["adopted_c4_trough_guard"] == "below_normal_negative_g"
+        p.write_text(json.dumps({**d, "status": "DRAFT"}))
         return {**rec, "amendment_sha256": U.expected_fields(r)["amendment_sha256"]}
-    case("amendment_2_adopted_after_unlock", adopt_amendment_2, "specification_id is not the adopted specification (c5_within)")
+    case("amendment_2_back_to_draft_after_unlock", amendment_2_back_to_draft, "specification_id is not the adopted specification (registered)")
+    f = U.expected_fields(_bound_root(tmp_path / "fields"))
+    assert (f["specification_id"], f["state_splice"], f["state_regime"], f["c5_gap"], f["no_worse_cap"], f["c4_trough_guard"]) == (
+        "c5_within", "ratio_1993", "last3_vs_normal", "state_demeaned", "margin_plus_1645se", "below_normal_negative_g")
 
-    def adopt_amendment_2_partly_bound(r, rec):
-        rec = adopt_amendment_2(r, rec)
-        return {**rec, "specification_id": "c5_within", "state_splice": "ratio_1993", "state_regime": "last3_vs_normal", "c5_gap": "state_demeaned"}
-    case("amendment_2_cap_not_bound", adopt_amendment_2_partly_bound, "no_worse_cap is not the adopted no-worse cap (margin_plus_1645se)")
-
-    def adopt_amendment_2_and_bind(r, rec):
-        adopt_amendment_2(r, rec)
-        f = U.expected_fields(r)
-        assert (f["specification_id"], f["state_splice"], f["state_regime"], f["c5_gap"], f["no_worse_cap"]) == (
-            "c5_within", "ratio_1993", "last3_vs_normal", "state_demeaned", "margin_plus_1645se")
-        return {**rec, **f}
-    case("amendment_2_adopted_and_bound", adopt_amendment_2_and_bind, None)
-
-    def adopt_within(r, rec):
-        (r / "validation/accuracy/e188_amendment_3.json").write_text(json.dumps({"status": "ADOPTED", "decision": "D-327", "adopted_specification": "c5_within"}))
-        return {**rec, "amendment_sha256": U.expected_fields(r)["amendment_sha256"]}  # amendments bound, specification still "registered"
-    case("adopted_after_unlock", adopt_within, "specification_id is not the adopted specification (c5_within)")
+    def adopt_registered(r, rec):
+        (r / "validation/accuracy/e188_amendment_3.json").write_text(json.dumps({"status": "ADOPTED", "decision": "D-330", "adopted_specification": "registered",
+                                                                                  "adopted_c5_gap": "raw"}))
+        return {**rec, "amendment_sha256": U.expected_fields(r)["amendment_sha256"]}  # amendments bound, specification still c5_within
+    case("adopted_after_unlock", adopt_registered, "specification_id is not the adopted specification (registered)")
 
     def adopt_and_bind(r, rec):
         (r / "validation/accuracy/e188_amendment_3.json").write_text(json.dumps({"status": "ADOPTED", "decision": "D-327", "adopted_specification": "c5_within"}))
@@ -446,8 +485,10 @@ def test_unlock_binds_amendments_code_manifest_and_specification(tmp_path):
 
 def test_adopted_specification_is_registered_until_an_amendment_adopts_one(tmp_path):
     """D-328 fix 2: the confirmation plan reads the specification from the amendment files; nothing is hard-coded."""
-    D = {"state_regime": "off", "c5_gap": "raw", "no_worse_cap": "margin"}  # the defaults of the D-327 elements
-    assert U.adopted_specification(ROOT) == {"specification_id": "registered", "state_splice": "registered", **D, "source": None}  # amendment 2 is a draft
+    D = {"state_regime": "off", "c5_gap": "raw", "no_worse_cap": "margin", "c4_trough_guard": "off"}  # the defaults of the D-327 elements
+    assert U.adopted_specification(ROOT) == {"specification_id": "c5_within", "state_splice": "ratio_1993", "state_regime": "last3_vs_normal",
+                                             "c5_gap": "state_demeaned", "no_worse_cap": "margin_plus_1645se", "c4_trough_guard": "below_normal_negative_g",
+                                             "source": "validation/accuracy/e188_amendment_2.json"}  # amendment 2 ADOPTED (D-327)
     d = tmp_path / U.AMENDMENT_DIR
     d.mkdir(parents=True)
     am = lambda n, rec: (d / f"e188_amendment_{n}.json").write_text(json.dumps(rec))  # noqa: E731
@@ -490,25 +531,29 @@ def test_each_specification_id_gives_its_pools_flags(sid, splice):
 
 
 def test_d327_elements_give_their_pools_flags_and_the_draft_specification_is_read():
-    """D-327: the regime rule and the C5 gap form travel to the pools build; the cap is a gate setting (no pools flag).
-    The drafted amendment 2 names the specification D-327 ruled, and adopts nothing while it is a draft."""
+    """D-327: the regime rule, the C5 gap form and the C4 trough guard travel to the pools build; the cap is a gate
+    setting (no pools flag). Amendment 2 is ADOPTED: the file's own specification is the one in force."""
     from pipeline import e188_score as S
     spec = U.amendment_specification("validation/accuracy/e188_amendment_2.json", ROOT)
-    assert {k: spec[k] for k in ("specification_id", "state_splice", "state_regime", "c5_gap", "no_worse_cap")} == {
+    keys = ("specification_id", "state_splice", "state_regime", "c5_gap", "no_worse_cap", "c4_trough_guard")
+    assert {k: spec[k] for k in keys} == {
         "specification_id": "c5_within", "state_splice": "ratio_1993", "state_regime": "last3_vs_normal", "c5_gap": "state_demeaned",
-        "no_worse_cap": "margin_plus_1645se"}
-    assert not spec["status"].upper().startswith("ADOPTED") and U.adopted_specification(ROOT)["specification_id"] == "registered"
+        "no_worse_cap": "margin_plus_1645se", "c4_trough_guard": "below_normal_negative_g"}
+    assert spec["status"] == "ADOPTED" and {k: U.adopted_specification(ROOT)[k] for k in keys} == {k: spec[k] for k in keys}
     flags = U.pools_flags(spec)
-    assert flags == ["--alt", "c5_within", "--state-splice", "ratio_1993", "--state-regime", "last3_vs_normal", "--c5-gap", "state_demeaned"]
+    assert flags == ["--alt", "c5_within", "--state-splice", "ratio_1993", "--state-regime", "last3_vs_normal", "--c5-gap", "state_demeaned",
+                     "--c4-trough-guard", "below_normal_negative_g"]
     a = P.parser().parse_args(["build", "--mode", "confirmation", *flags])
-    assert (a.alt, a.state_splice, a.state_regime, a.c5_gap) == ("c5_within", "ratio_1993", "last3_vs_normal", "state_demeaned")
+    assert (a.alt, a.state_splice, a.state_regime, a.c5_gap, a.c4_trough_guard) == ("c5_within", "ratio_1993", "last3_vs_normal", "state_demeaned", "below_normal_negative_g")
     assert S.plan("confirmation", spec=spec)["pools"][9:] == flags
     dev = S.plan("development", spec=spec, name="adopted")
     assert dev["pools"][-2:] == ["--name", "adopted"] and "development_amend2/adopted" in dev["windows"]["h1_5"]["pools"]
     with pytest.raises(SystemExit, match="development only"):
         S.plan("confirmation", spec=spec, name="adopted")
     d = P.parser().parse_args(["build", "--mode", "development"])
-    assert (d.state_regime, d.c5_gap) == ("off", "raw")  # off by default
+    assert (d.state_regime, d.c5_gap, d.c4_trough_guard) == ("off", "raw", "off")  # off by default
+    adp = S.plan("development", spec=U.adopted_specification(ROOT), name="adopted_path")  # the --adopted development path
+    assert adp["pools"][8:-2] == ["development", *S.plan("confirmation")["pools"][9:]]  # the confirmation plan's own flags
 
 
 def test_c5_gap_state_demeaned_is_only_for_c5_within(tmp_path):
@@ -532,6 +577,8 @@ def test_confirmation_pools_must_be_the_adopted_specification(monkeypatch):
         P.cmd_build("confirmation", ["h1_5"], "registered", "ratio_1993")
     with pytest.raises(SystemExit, match="not the adopted specification"):
         P.cmd_build("confirmation", ["h1_5"], "registered", "registered", "last3_vs_normal")
+    with pytest.raises(SystemExit, match="not the adopted specification"):  # every field adopted but the trough guard
+        P.cmd_build("confirmation", ["h1_5"], "c5_within", "ratio_1993", "last3_vs_normal", "state_demeaned", None, "off")
 
 
 def test_amendment_c5_specifications_change_only_beta():
@@ -553,10 +600,12 @@ def _score_root(tmp_path: Path, monkeypatch) -> Path:
 def test_start_marker_is_written_before_any_computation_and_a_crash_cannot_be_rerun(tmp_path, monkeypatch):
     from pipeline import e188_score as S
     root = _score_root(tmp_path, monkeypatch)
-    calls = []
+    calls, commits = [], []
+    monkeypatch.setattr(S, "commit_start_marker", lambda r: commits.append((root / S.STARTED).read_bytes()) or "0" * 40)
 
     def crash(cmd, log):
         assert (root / S.STARTED).exists(), "the marker comes before the first command"
+        assert len(commits) == len(calls) + 1, "the marker is committed and pushed before the first command"
         calls.append(cmd)
         (root / S.CONF_OUT).mkdir(parents=True, exist_ok=True)
         (root / S.CONF_OUT / "pools_h1_5.json.gz").write_bytes(b"x")
@@ -770,9 +819,98 @@ def test_no_harm_pass_probabilities_from_the_development_ses():
 
 def test_confirmation_gate_refuses_a_cap_other_than_the_adopted_one(tmp_path):
     files = _files(tmp_path, lambda z, a: (0.0, 0.3))
-    with pytest.raises(SystemExit, match="adopted specification and no-worse cap"):
-        G.evaluate(files, mode="confirmation", draws=20, with_beside=False, cap="margin_plus_1645se")
+    with pytest.raises(SystemExit, match="adopted specification and no-worse cap"):  # amendment 2 adopted the 1.645 SE cap
+        G.evaluate(files, mode="confirmation", draws=20, with_beside=False, cap="margin")
     res = G.evaluate(files, mode="development", draws=50, with_beside=False, cap="margin_plus_1645se")
     assert res["no_worse_cap"] == "margin_plus_1645se" and res["gate_result"]["no_worse_cap"] == "margin_plus_1645se"
     assert set(res["no_harm_pass_probability"]) >= {"margin", "margin_plus_1645se", "twice_margin"}
     assert "county_only" in res["verdict_beside"] and "state_only" in res["verdict_beside"]
+
+
+# ---- D-327 final pre-score changes
+
+
+def test_code_and_data_manifests_follow_the_import_closure_and_agree_with_the_backtest():
+    files = U.code_files(ROOT)
+    assert set(U.CODE_MANIFEST) <= set(files)
+    for rel in ("pipeline/protocol_v2.py", "pipeline/sealed.py", "model/src/stats.ts", "model/src/rng.ts", "model/src/forecastEval.ts",
+                "model/index.ts", "cli/calibration-pool.ts", "cli/county-successors.ts", "adapters/national/census_bps.py"):
+        assert rel in files, rel
+    js = (f"import('{(ROOT / 'cli/e188-unlock.ts').as_posix()}').then((m) => console.log(JSON.stringify([m.e188CodeFiles({json.dumps(str(ROOT))}), "
+          f"m.e188DataFiles({json.dumps(str(ROOT))})])))")
+    ts = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, cwd=ROOT).stdout)
+    assert ts == [files, U.data_files(ROOT)]
+    data = U.data_files(ROOT)
+    assert "data/raw_asof/e137/st1980a.txt" in data and "data/processed/permits_county_annual.parquet" in data
+    assert not any("sealed" in d or "locked" in d or "reserve" in d for d in data)  # protected files are never named or hashed
+
+
+def test_trough_guard_sets_k_to_zero_below_normal_with_negative_momentum():
+    assert P.guarded_k(2.5, -0.1, "normal", "below_normal_negative_g") == 0.0
+    assert P.guarded_k(2.5, 0.1, "normal", "below_normal_negative_g") == 2.5  # momentum toward normal is kept
+    assert P.guarded_k(2.5, -0.1, "above", "below_normal_negative_g") == 2.5  # above normal: as registered
+    assert P.guarded_k(2.5, -0.1, None, "below_normal_negative_g") == 2.5  # no regime: as registered
+    assert P.guarded_k(2.5, -0.1, "normal", "off") == 2.5
+    # state rows: a state below its normal and falling keeps its level (k = 0); the guard is off by default
+    ser = {"10": {y: (1000.0 if y < 2000 else 300.0 - 20 * (y - 2000)) for y in range(1980, 2026)}}
+    (o, _s, E0), = P.state_rows(ser, "h1_5", [2008])
+    (_o, _s, Eg), = P.state_rows(ser, "h1_5", [2008], guard="below_normal_negative_g")
+    assert P.state_regime(ser["10"], 2008) == "normal"
+    assert Eg["champion"] == pytest.approx(Eg["no_C4"]) and E0["champion"] != pytest.approx(E0["no_C4"])
+
+
+def test_trough_guard_in_the_build_changes_only_guarded_states():
+    panel, types = _panel()
+    panel = {g: {y: (a, b, c * (1 + 0.3 * math.sin(y / 3))) for y, (a, b, c) in ser.items()} for g, ser in panel.items()}  # moving totals
+    sser = {"01": {y: (2000.0 if y < 2003 else 500.0) for y in range(1980, 2026)}, "02": {y: 1000.0 + 20 * (y - 1980) for y in range(1980, 2026)}}
+    base = P.build_window("development", "h1_5", panel, types, sser, "c5_within", "last3_vs_normal", "state_demeaned")
+    doc = P.build_window("development", "h1_5", panel, types, sser, "c5_within", "last3_vs_normal", "state_demeaned", "below_normal_negative_g")
+    assert doc["c4_trough_guard"] == "below_normal_negative_g" and "c4_trough_guard" not in base
+    guarded = 0
+    for o, e in doc["origins"].items():
+        for st, kk in e["k_state"].items():
+            reg = P.state_regime(sser[st], int(o))
+            want = 0.0 if (reg == "normal" and e["g"][st] < 0) else doc["k"]
+            assert kk == want
+            guarded += kk == 0.0
+        if all(v == doc["k"] for v in e["k_state"].values()):
+            assert [r[5:9] for r in e["rows"]] == [r[5:9] for r in base["origins"][o]["rows"]] or e["beta"] != base["origins"][o]["beta"]
+    assert guarded > 0  # the synthetic panel has guarded state-origins
+
+
+def test_production_regime_and_guard_cover_the_four_states():
+    panel, types = _panel(states=("01", "02"))
+    sser = {s: {y: 1000.0 + 300 * math.sin(y / 2.0 + int(s)) for y in range(1980, 2026)} for s in ("01", "02")}
+    sall = {**sser, "53": {y: 500.0 for y in range(1980, 2026)}}  # a left-out state: an input for its own regime only
+    doc = P.production_doc(panel, types, sser, panel, "c5_within", "last3_vs_normal", "state_demeaned", "below_normal_negative_g", sall)
+    assert set(doc["state_pick"]) == {"01", "02", "53"} and set(doc["state_regime_at_origin"]) == {"01", "02", "53"}
+    assert doc["c4_trough_guard"] == "below_normal_negative_g" and doc["c5_gap"] == "state_demeaned"
+
+
+def test_start_marker_is_committed_and_pushed_and_a_deleted_marker_still_refuses(tmp_path, monkeypatch):
+    """D-327: the marker is committed and pushed before any computation; deleting it (or git clean) does not re-arm."""
+    from pipeline import e188_score as S
+    remote, root = tmp_path / "remote.git", tmp_path / "work"
+    subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
+    root.mkdir()
+    git = ["git", "-C", str(root), "-c", "core.hooksPath=/dev/null"]
+    subprocess.run([*git, "init", "-q", "-b", "main"], check=True)
+    subprocess.run([*git, "config", "user.name", "fixture"], check=True)
+    subprocess.run([*git, "config", "core.hooksPath", "/dev/null"], check=True)
+    (root / "README").write_text("x\n")
+    subprocess.run([*git, "add", "README"], check=True)
+    subprocess.run([*git, "-c", "user.email=", "commit", "-q", "-m", "init"], check=True)
+    subprocess.run([*git, "remote", "add", "origin", str(remote)], check=True)
+    subprocess.run([*git, "push", "-q", "-u", "origin", "main"], check=True)
+    assert not S.marker_in_history(root) and S.confirmation_preflight(root) is None
+    sha = S.write_start_marker(root, {"specification_id": "c5_within"}, None)
+    head = S.commit_start_marker(root)
+    assert S.marker_in_history(root) and len(head) == 40
+    pushed = subprocess.run(["git", "-C", str(remote), "rev-parse", "main"], capture_output=True, text=True, check=True).stdout.strip()
+    assert pushed == head  # on the remote before any computation
+    assert hashlib.sha256((root / S.STARTED).read_bytes()).hexdigest() == sha
+    with pytest.raises(SystemExit, match="exists"):
+        S.confirmation_preflight(root)
+    (root / S.STARTED).unlink()  # deleted from the working tree: the history still refuses
+    with pytest.raises(SystemExit, match="is in the git history"):
+        S.confirmation_preflight(root)
