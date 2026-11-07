@@ -70,6 +70,9 @@ export interface E188PointInputs {
   k: number;
   /** C5 coefficient for the origin, window and variant (0 where none is fitted). */
   beta: number;
+  /** D-327 (amendment 2, c5_gap "state_demeaned"): the median gap of the state's counties with a normal at the origin,
+   * subtracted from the county's gap before the pull (absent or 0: the raw gap, as registered). */
+  gapOffset?: number;
 }
 
 /** Point forecasts of one county by series: F3, F4 and F5 (u5 has no C5 term), and the county median M. */
@@ -79,7 +82,8 @@ export function e188Point(x: E188PointInputs, variant: E188Variant = "champion")
   const beta = variant === "no_C5" ? 0 : x.beta;
   const f3u14 = lvl(x.u14), f3u5 = lvl(x.u5);
   const f4u14 = momentumShift(f3u14, k, x.g), f4u5 = momentumShift(f3u5, k, x.g);
-  const f5u14 = pullC5(f4u14, beta, normalGap(x.u14.last3, x.normal));
+  const gap = x.normal === undefined ? 0 : normalGap(x.u14.last3, x.normal) - (x.gapOffset ?? 0);
+  const f5u14 = pullC5(f4u14, beta, gap);
   return { f3u14, f3u5, f4u14, f4u5, f5u14, median: f5u14 + f4u5 };
 }
 

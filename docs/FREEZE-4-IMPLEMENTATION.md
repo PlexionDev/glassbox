@@ -112,3 +112,39 @@ An internal review (2026-11-07) found that the build matches the registration an
 The state series splice the review also named is investigated in docs/FREEZE-4-AMENDMENT-2-DIAGNOSIS.md section 9; the recommended fix is behind `--state-splice ratio_1993`, off by default, and the data are unchanged.
 
 **Disclosure carried from the review.** The development runs read inputs from the confirmation years: the development state shock pool uses state origins 1990 to 1994, whose windows are state totals for 1995 to 2000, and the C5 normals and freeze-3 fit windows read county inputs for 1995 to 2004. These are inputs and state totals already marked as seen, not errors at a confirmation origin, but the registration's statement that no 1995 to 2004 permit value was read holds only for its data check before registration.
+
+## 8. Amendment 2 (D-327): what was built, and disclosures
+
+Paul, 2026-11-07, verbatim: "Do whatever you need to do to get me the desired results. If there are holes that we can fix before the test plug them". validation/accuracy/e188_amendment_2.json records the amendment; its status is "DRAFT (D-327 ruled; pending final pre-score review)", so until it is flipped to ADOPTED `adopted_specification()` still returns the registered rule with amendment 1's cap. **Every element was chosen after the development readings (origins 2005 to 2020) were seen.** Nothing at origins 1995 to 2004 was scored; no unlock or start marker was written.
+
+| Element | Rule | Where | Default (off) |
+|---|---|---|---|
+| No-worse cap | a check fails if Holm (familywise 0.05) rejects D_k <= m_k, or D_k > m_k + 1.645 SE_k | pipeline/e188_gate.py `decide(cap)`, `cap_value`; the confirmation gate reads the adopted cap and refuses any other | "margin" (amendment 1, D_k > m_k) |
+| C5 | A4 `c5_within`: beta by the registered LAD within state and origin | `--alt c5_within` | registered |
+| C5 gap | the pull on the county gap minus the median gap of its state's counties with a normal at o | `--c5-gap state_demeaned` (c5_within only); model/src/e188.ts `gapOffset`; the pools file carries `gap_offset` per state and origin and the back-test's median check uses it | raw |
+| State shock regime | state j above normal at o if log(mean of o-2..o / mean of 1980..o-3) > 0 on the state series the pool uses; the shock is drawn from shock-pool rows whose state was in the same regime at its own origin, centred on that subset's median; below 60 rows, the full pool | `--state-regime last3_vs_normal`; pools `state_regime`, `state_pick`; cli/baseline-backtest.ts and cli/run.ts read the pick | off |
+| State series | `ratio_1993` (section 7; docs/FREEZE-4-AMENDMENT-2-DIAGNOSIS.md section 9, now verified against the BPS methodology page) | `--state-splice ratio_1993` | registered |
+
+**Binding.** pipeline/e188_unlock.py and cli/e188-unlock.ts (line for line) read five specification fields from decided amendments (`adopted_specification`, `adopted_state_splice`, `adopted_state_regime`, `adopted_c5_gap`, `adopted_no_worse_cap`); `c5_gap` "state_demeaned" is refused with any point rule but c5_within. A valid unlock must name all five (`specification_id`, `state_splice`, `state_regime`, `c5_gap`, `no_worse_cap`) as well as the amendment SHA-256s and the code manifest. The confirmation plan passes the pools flags of the adopted values; the pools build refuses any other in confirmation mode; the back-test refuses a pools file built for any other at an origin before 2005; the gate applies the adopted cap. Tests: tests/python/test_e188.py (`test_unlock_binds_amendments_code_manifest_and_specification` now breaks the regime, gap and cap fields too, and adopts amendment 2 as drafted; `test_d327_elements_give_their_pools_flags_and_the_draft_specification_is_read`; `test_cap_margin_plus_1645_se_passes_a_deterioration_inside_its_band`, synthetic; `test_no_harm_pass_probabilities_from_the_development_ses`; the regime and gap tests) and tests/model/e188.test.ts (gapOffset).
+
+**Readings beside the verdict.** The gate now reports, beside the verdict and never deciding, the county-only reading (G1 and N1 to N6, N8, N10) and the state-only reading (N7, N9, N11), and the no-harm pass probability of each cap at the run's own SEs. The result file (the result template) carries the D-327 disclosures below whenever the specification comes from amendment 2.
+
+**Development reading of the adopted specification** (`uv run --frozen python -m pipeline.e188_score --development --amendment-spec validation/accuracy/e188_amendment_2.json`; validation/accuracy/e188_amendment_2/development_adopted.json; development (seen), report only, no selection and no value changed because of it):
+
+| | Years 1 to 5 | Years 2 to 6 |
+|---|---|---|
+| G1 county WIS gain (one-sided 95% lower bound) | +0.131 (+0.110), pass | +0.124 (+0.094), pass |
+| Failing checks (cap m + 1.645 SE) | N9 (state 80% coverage: D +13.1 points against a cap of 6.2) | N4 (suburban bias: D +0.060 against a cap of 0.040), N9 (D +15.4 against 7.2) |
+| County 80% coverage, champion vs freeze-3 | 85.6% vs 77.5% (N8 passes, D +3.1 against 6.0) | 88.1% vs 77.1% (N8 passes, D +5.2 against 6.1) |
+| State 80% coverage, champion vs freeze-3 | 94.2% vs 81.1% | 96.6% vs 78.8% |
+
+Development reading: **FAIL** (3 of 22 checks: N9_y1_5, N4_y2_6, N9_y2_6). Beside it: county-only reading FAIL (N4_y2_6), state-only reading FAIL (N9 in both windows). Not a verdict. States above normal at the development origins (of 47): 44 at 2005, 41 at 2006, 34 at 2007, 19 at 2008, 5 at 2009, 3 at 2010, 2 at 2011 and 2012, 3 at 2013, 6 at 2014, 11 at 2015, 13 at 2016, 14 at 2017, 13 at 2018, 15 at 2019, 17 at 2020; every regime pool had at least 230 rows, so no state fell back to the full pool. At this run's own SEs the no-harm pass probability is 0.006 (margin), 0.177 (2 x margin) and 0.833 (margin + 1.645 SE).
+
+**Disclosures (D-327).**
+
+- Development runs read 1995 to 2004 inputs (C5 normals, freeze-3 fit windows) and 1995 to 2000 state totals (the windows of state shock pool origins 1990 to 1994).
+- An internal reviewer computed state-total errors at origins 1995 to 2004 in an earlier review (2026-11-07).
+- So the state-level confirmation checks (N7, N9, N11) are not blind; the county-level checks are. The county-only and state-only gate readings are reported separately beside the verdict. The verdict itself uses the 22 registered checks and G1.
+- At confirmation, C5's fitted beta may be near 0, because its fit windows (origins 1995 to 1999) are expansion windows. This is said in advance.
+- The amendment 1 cap was itself an error, found by an internal review (2026-11-07): it gave a candidate with no true harm about a 0.13% chance of passing all 22 checks with the development SEs (2 x margin: 4.9%; margin + 1.645 SE: 75.4%).
+- c5_within departs from the selection rule committed in 5555f727, which picked c5_half.

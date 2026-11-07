@@ -33,8 +33,12 @@ D-328 (an internal review, 2026-11-07):
           and outputs/e188/confirmation/ to outputs/e188/confirmation_failed_<first 12 hex>/, writes a new marker that
           names the recovery, and runs once more. A recovery record matches one marker only, so it cannot be reused, and
           the result records the recovery (a rerun is a second look at the confirmation set and is disclosed as such).
+D-327:  --development --amendment-spec validation/accuracy/e188_amendment_2.json runs the development chain for the
+        specification that amendment names (draft included: point rule, state series, state regime, C5 gap, no-worse cap)
+        into outputs/e188/development_amend2/adopted/ and validation/accuracy/e188_amendment_2/development_adopted.json.
+        Report only. The confirmation gate always uses the adopted specification's cap (pipeline/e188_gate.py).
 Usage:  uv run --frozen python -m pipeline.e188_score            (confirmation; refused until the scoring commit)
-        uv run --frozen python -m pipeline.e188_score --development [--amend2 NAME]
+        uv run --frozen python -m pipeline.e188_score --development [--amend2 NAME | --amendment-spec FILE]
 """
 
 from __future__ import annotations
@@ -49,7 +53,7 @@ import sys
 from pathlib import Path
 
 from pipeline import e188_gate
-from pipeline.e188_unlock import CONFIRMATION, UNLOCK, adopted_specification, pools_flags, unlock_problem
+from pipeline.e188_unlock import CONFIRMATION, UNLOCK, adopted_specification, amendment_specification, pools_flags, unlock_problem
 
 ROOT = Path(__file__).resolve().parent.parent
 EP = "data/asof/ca_adu_2017/permits_county_annual.parquet"
@@ -74,15 +78,19 @@ def run(cmd: list[str], log: list[dict]) -> None:
         raise SystemExit(f"{' '.join(cmd)}\nfailed:\n{p.stderr[-3000:]}")
 
 
-def plan(mode: str, alt: str = "registered", spec: dict | None = None) -> dict:
+def plan(mode: str, alt: str = "registered", spec: dict | None = None, name: str | None = None) -> dict:
     """Every command of a mode, in order, and the files they write (alt: an amendment 2 alternative, development only).
-    Confirmation: the pools are built with the adopted specification (spec; default read from the amendment files)."""
+    Confirmation: the pools are built with the adopted specification (spec; default read from the amendment files).
+    Development with name (D-327): the drafted specification spec, written under outputs/e188/development_amend2/<name>/."""
     py = ["uv", "run", "--frozen", "python", "-m"]
-    if alt != "registered" and mode != "development":
-        raise SystemExit("--amend2: development only (the confirmation set is scored once, under the rule in force at the scoring commit)")
+    if (alt != "registered" or name) and mode != "development":
+        raise SystemExit("--amend2 / --amendment-spec: development only (the confirmation set is scored once, under the rule in force at the scoring commit)")
     if mode == "confirmation":
         spec = spec or adopted_specification(ROOT)
         flags = pools_flags(spec)
+    elif name:
+        flags = [*pools_flags(spec), "--name", name]
+        alt = name
     else:
         spec, flags = None, (["--alt", alt] if alt != "registered" else [])
     out: dict = {"pools": [*py, "pipeline.e188_pools", "build", "--mode", mode, *flags], "windows": {}, "specification": spec}
@@ -203,6 +211,8 @@ def main() -> int:
     ap.add_argument("--development", action="store_true", help="origins 2005-2020, already seen (development reading)")
     ap.add_argument("--gate-only", action="store_true", help="development only: re-evaluate the existing development rows (no back-test run)")
     ap.add_argument("--amend2", default="registered", help="development only: amendment 2 point-rule alternative (pipeline/e188_pools.py ALTS)")
+    ap.add_argument("--amendment-spec", default=None, help="development only (D-327): the specification an amendment file names, "
+                    "draft included, run as one chain into validation/accuracy/e188_amendment_<n>/development_adopted.json")
     a = ap.parse_args()
     if a.gate_only and not a.development:
         raise SystemExit("--gate-only is for --development only (the confirmation set is scored once)")
@@ -213,7 +223,12 @@ def main() -> int:
         if why:
             raise SystemExit(f"e188-score: refused: the confirmation set (origins 1995-2004) is scored only at the scoring commit ({why}); "
                              "docs/FREEZE-4-REGISTRATION.md section 6")
-    p = plan(mode, a.amend2)  # refuses --amend2 outside development before anything is moved or written
+    dspec = None
+    if a.amendment_spec:
+        if mode != "development" or a.amend2 != "registered":
+            raise SystemExit("--amendment-spec: development only, and not with --amend2")
+        dspec = amendment_specification(a.amendment_spec, ROOT)
+    p = plan(mode, a.amend2, spec=dspec, name="adopted" if dspec else None)  # refuses --amend2 outside development before anything is moved or written
     if mode == "confirmation":
         recovery = confirmation_preflight(ROOT)
         marker_sha = write_start_marker(ROOT, p["specification"], recovery)  # before any confirmation computation
@@ -227,7 +242,7 @@ def main() -> int:
             for cmd in p["windows"][w]["commands"]:
                 run(cmd, log)
     files = {e188_gate_w: ROOT / p["windows"][w]["rows"] for w, e188_gate_w in ((w, WIN[w]["gate"]) for w in WIN)}
-    res = e188_gate.evaluate(files, mode=mode)
+    res = e188_gate.evaluate(files, mode=mode, **({"spec": dspec, "cap": dspec["no_worse_cap"]} if dspec else {}))
     res["pools"] = {w: pools_summary(ROOT / p["windows"][w]["pools"]) for w in WIN}
     res["run"] = {"started_utc": started, "gate_only": a.gate_only, "commands": log, "plan": {"pools": " ".join(p["pools"]), **{w: {**{k: v for k, v in s.items() if k != "commands"}, "commands": [" ".join(c) for c in s["commands"]]} for w, s in p["windows"].items()}},
                   "files": {f: sha(f) for w in WIN for f in [*p["windows"][w]["calibration"], p["windows"][w]["rows"], p["windows"][w]["main"], p["windows"][w]["pools"]]},
@@ -238,7 +253,15 @@ def main() -> int:
         res["run"]["start_marker"] = {"file": STARTED, "sha256": marker_sha}
         res["run"]["recovery"] = recovery
         res["specification"] = p["specification"]
-    out = RESULT if mode == "confirmation" else DEV_RESULT if a.amend2 == "registered" else f"validation/accuracy/e188_amendment_2/development_{a.amend2}.json"
+    if dspec:
+        out = f"{Path(a.amendment_spec).with_suffix('')}/development_adopted.json"
+        res["amendment_2"] = {"status": dspec.get("status"), "specification": dspec, "label": "development (seen); report only: the specification "
+                              "drafted in the amendment, chosen after the development readings; no selection and no value change from this reading"}
+        (ROOT / out).parent.mkdir(parents=True, exist_ok=True)
+    elif a.amend2 == "registered":
+        out = RESULT if mode == "confirmation" else DEV_RESULT
+    else:
+        out = f"validation/accuracy/e188_amendment_2/development_{a.amend2}.json"
     if a.amend2 != "registered":
         res["amendment_2"] = {"status": "DRAFT, D-327 (pending)", "alternative": a.amend2, "label": "development (seen); an alternative examined after the development readings"}
         (ROOT / out).parent.mkdir(parents=True, exist_ok=True)

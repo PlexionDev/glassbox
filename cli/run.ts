@@ -65,6 +65,7 @@ import {
   runAduBenchmark,
   runBaseline,
   e188Point,
+  normalGap,
   e188StateSeed,
   sizeBand,
   stateShockDraws,
@@ -982,7 +983,9 @@ async function main(): Promise<void> {
   // production pools file. The window is years 2 to 6 of the data (one bridge year, k = 2.5), as the pools were built.
   const e188 = values["baseline-e188"] ? ((): { median: Map<string, number>; residual: (g: string) => Float64Array; statePool: Float64Array } => {
     type PF = { experiment: string; window: string; k: number; beta: number; last_data_year: number; county_pools: { resolve: Record<string, string>; pools: Record<string, number[]> };
-      state_pool: number[]; normal_u14: Record<string, number | null> };
+      state_pool: number[]; normal_u14: Record<string, number | null>;
+      // D-327 (amendment 2), present only when adopted: the regime pools and each state's pick; the C5 gap form.
+      state_pool_regime?: Record<string, number[]>; state_pick?: Record<string, string>; c5_gap?: string };
     const pf = JSON.parse(readFileSync(values["baseline-e188"]!, "utf8")) as PF;
     if (pf.experiment !== "E-188" || pf.window !== "h2_6") throw new Error(`--baseline-e188 ${values["baseline-e188"]}: not the E-188 production pools (pipeline/e188_pools.py production)`);
     if (pf.last_data_year !== lastDataYear || v(base, "horizon_start_year") !== lastDataYear + 2) throw new Error(`--baseline-e188: pools built for data through ${pf.last_data_year} and years 2 to 6; this run has data through ${lastDataYear} and starts reporting in ${v(base, "horizon_start_year")}`);
@@ -1004,17 +1007,31 @@ async function main(): Promise<void> {
     const g = Math.log((sl1 + 1) / (sl3 + 1)); // C4 signal from the state's counties
     const median = new Map<string, number>();
     const residual = new Map<string, Float64Array>();
+    // D-327 c5_gap "state_demeaned": the median C5 gap of this state's counties with a normal (sample median, as the pools build)
+    let gapOffset = 0;
+    if (pf.c5_gap === "state_demeaned") {
+      const gs: number[] = [];
+      for (const c of input.counties) {
+        const n = pf.normal_u14[c.geoid], p = yrs.map((y) => ser.get(`${c.geoid}|${y}`));
+        if (n != null && p.every(Boolean)) gs.push(normalGap((p[2]![0] + p[3]![0] + p[4]![0]) / 3, n));
+      }
+      gs.sort((a, b) => a - b);
+      gapOffset = gs.length ? (gs.length % 2 ? gs[(gs.length - 1) / 2]! : (gs[gs.length / 2 - 1]! + gs[gs.length / 2]!) / 2) : 0;
+    } else if (pf.c5_gap !== undefined && pf.c5_gap !== "raw") throw new Error(`--baseline-e188: unknown c5_gap ${pf.c5_gap}`);
     for (const c of input.counties) {
       const p = yrs.map((y) => ser.get(`${c.geoid}|${y}`));
       if (p.some((x) => !x)) throw new Error(`--baseline-e188: ${c.geoid} has no 1-4 and 5+ unit split for every year ${yrs[0]}-${yrs[4]}`);
       const lv = (j: 0 | 1) => { const x = p.map((q) => q![j]); return { last1: x[4]!, last3: (x[2]! + x[3]! + x[4]!) / 3, avg5: x.reduce((a, b) => a + b, 0) / 5 }; };
       const n = pf.normal_u14[c.geoid];
-      median.set(c.geoid, e188Point({ u14: lv(0), u5: lv(1), normal: n == null ? undefined : n, g, k: pf.k, beta: pf.beta }).median);
+      median.set(c.geoid, e188Point({ u14: lv(0), u5: lv(1), normal: n == null ? undefined : n, g, k: pf.k, beta: pf.beta, gapOffset }).median);
       const key = pf.county_pools.resolve[`${countyType(c.geoid)}|${sizeBand(tot(c).reduce((a, b) => a + b, 0))}`];
       if (!key || !pf.county_pools.pools[key]) throw new Error(`--baseline-e188: no residual pool for ${c.geoid}`);
       residual.set(c.geoid, Float64Array.from(pf.county_pools.pools[key]!));
     }
-    return { median, residual: (gid: string) => residual.get(gid)!, statePool: Float64Array.from(pf.state_pool) };
+    const pick = pf.state_pick?.[stateFips] ?? "all";
+    const statePool = pick === "all" ? pf.state_pool : pf.state_pool_regime?.[pick];
+    if (!statePool) throw new Error(`--baseline-e188: no state shock pool ${pick} for state ${stateFips}`);
+    return { median, residual: (gid: string) => residual.get(gid)!, statePool: Float64Array.from(statePool) };
   })() : undefined;
   const large5 = new Map(split ? mine.map((r) => [`${r.geoid}|${r.year}`, num(r.units_5p) ?? 0]) : []);
   // --baseline-split applies to the county panel only: a --place run keeps production's city series (the run ID still
