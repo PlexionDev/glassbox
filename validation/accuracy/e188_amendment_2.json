@@ -1,0 +1,1374 @@
+{
+ "experiment": "E-188",
+ "amendment": 2,
+ "status": "DRAFT for Paul; not in force until decided",
+ "kind": "dated amendment before the confirmation score (C5 point rule), made AFTER the development readings were seen",
+ "date": "2026-11-07",
+ "decision": "D-327 (pending)",
+ "adoption_record": "D-328: the confirmation plan reads the rule in force from this file (pipeline/e188_unlock.py adopted_specification). Until this file is decided it adopts nothing and the registered rule runs. To adopt, the decision is recorded here: status beginning 'ADOPTED', decision 'D-327', and adopted_specification set to one of 'registered', 'c5_half' (A3) or 'c5_within' (A4); the scoring unlock then names that ID and this file's new SHA-256. No choice is made in this draft.",
+ "registration": "validation/accuracy/e188_registration.json",
+ "registration_sha256": "4a4417afedef6ad8bda7e38b4c8f2b4fd3f1a690d98391d3c4843ba09bd83151",
+ "amendment_1": "validation/accuracy/e188_amendment_1.json",
+ "amendment_1_sha256": "676fdd585c650d25563bea8daa27812d1ae4b76b099617bdc0c0d93bf50ad6b6",
+ "protocol": "validation/protocol_v2.json",
+ "protocol_version": "2.3",
+ "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+ "registration_unchanged": true,
+ "confirmation_set_scored": false,
+ "confirmation_statement": "The confirmation set (county origins 1995 to 2004) remains unscored: no score, error, outcome or pool at those origins was computed for this amendment; every run here is on development origins 2005 to 2020 (years 2 to 6: 2005 to 2019), with the development pool rule of docs/FREEZE-4-IMPLEMENTATION.md section 3 reading 1.",
+ "disclosure": "Every change here was chosen AFTER the development readings (validation/accuracy/e188_development.json, D-326) had been seen, including the ablation readings that already showed the effect of removing C4 or C5. The list of alternatives and the selection rule were committed (commit 5555f727) before any new alternative was run; A1 and A2 equal the registered no_C5 and no_C4 ablations and were seen before that commit. Development origins were also seen by the internal accuracy review. The confirmation set is the only protection against the forking paths listed here.",
+ "diagnosis": "docs/FREEZE-4-AMENDMENT-2-DIAGNOSIS.md",
+ "corrected_specification": {
+  "changed": "C5 only. beta(o, h) is fitted exactly as registered (least absolute deviations, no intercept, grid -1.000 to 0.000 step 0.005, ties to the smaller |beta|, fit rows 1995 <= o' <= o - h, refitted for each variant from its own F4), then multiplied by 1/2 before it is applied: F5_u14 = max(0, (F4_u14 + 1) exp((beta / 2) gap) - 1).",
+  "basis": "The registration's own rule for combining two limiting rules with no prior basis to prefer either (C4: k = half the undamped trend; C3: equal weights): the equal-weight combination in log space of no pull (beta = 0) and the fitted pull (beta). The factor 1/2 is fixed by that rule, not estimated or searched.",
+  "unchanged": "C1, C2 (county residual by type and as-of band, one shared state shock, empirical pools, seeds), C3 (weights 1/3), C4 (k = 2 and 2.5), the order C3, C4, C5, the C5 normal, gap, grid, sign restriction and fit rows, the ablations (each now removes one component from the amended champion; no_C5 is unchanged), the G1 rule, the 22 checks and their margins, Holm, amendment 1's point cap, the bootstrap, the seed, the confirmation set, the exclusions, scoring once and the fail rule.",
+  "c2_unchanged_why": "Hypothesis 1 (C2 double-counts the shared state shock) was not confirmed on development: the county pools are already idiosyncratic (r = e minus the state-origin median, as registered and implemented), the state shock pool's spread matches the county errors' common component on the same pool rows, and var(s) + var(r) equals var(e) with near-zero covariance. No correction to C2 follows from the specification or theory.",
+  "code": "pipeline/e188_pools.py --alt c5_half (build and production); pipeline/e188_score.py --development --amend2 c5_half; default unchanged (the registered rule). If D-327 accepts this amendment, the confirmation plan in pipeline/e188_score.py must pass --alt c5_half to the pools build before the scoring commit (the flag is refused in confirmation mode today, so the registered rule is what would run)."
+ },
+ "alternatives_examined": [
+  "A0 registered: C3, then C4 (k = 2 / 2.5), then C5 with beta fitted on each variant's own F4 (the registered champion; development reading already seen)",
+  "A1 c4_only: C5 removed, beta = 0 (only one of C4 and C5 applied; the no_C5 ablation's point rule, development reading already seen as an ablation)",
+  "A2 c5_only: C4 removed, k = 0, also in the state shock pool's point rule (only one applied; the no_C4 ablation's point rule, development reading already seen as an ablation)",
+  "A3 c5_half: beta as registered, multiplied by 1/2 (equal weight of the two limiting rules, no pull and the fitted pull: the registration's own rule for k in C4)",
+  "A4 c5_within: beta fitted by the registered LAD on y and gap each minus its state-origin median over the fit rows (reversion identified within state and origin; the shared part belongs to the C2 state shock), applied to the raw gap",
+  "A5 c5_preC4: beta fitted against the level before C4, y = log((A + 1) / (F3 + 1)), then applied after C4"
+ ],
+ "selection_rule": "1. Eligible: development G1 gain and its one-sided 95% lower bound above 0 in both windows. 2. Among eligible, the fewest failing no-worse checks of 22. 3. Tie: the fewest failing bias checks (N1 to N5, both windows). 4. Tie: the larger of the two G1 lower bounds' minimum. 5. If none is eligible, none is proposed by this rule and the choice goes to Paul. The ranges (C1, C2) are as registered for every alternative and refitted on each alternative's own errors.",
+ "selection_rule_committed_before_running": "5555f727",
+ "development_results": [
+  {
+   "id": "A0",
+   "alternative": "registered",
+   "file": "validation/accuracy/e188_development.json",
+   "file_sha256": "82410de056c3fc0c116537b57cbe4d74288ac6c136999589fe8acb8289e3e63f",
+   "development_reading": "FAIL",
+   "G1": {
+    "y1_5": {
+     "gain": 0.0625,
+     "lower95": 0.0252,
+     "pass": true
+    },
+    "y2_6": {
+     "gain": -0.017,
+     "lower95": -0.0788,
+     "pass": false
+    }
+   },
+   "eligible_step_1": false,
+   "failing_checks": [
+    "N3_y1_5",
+    "N4_y1_5",
+    "N7_y1_5",
+    "N8_y1_5",
+    "N9_y1_5",
+    "N3_y2_6",
+    "N4_y2_6",
+    "N6_y2_6",
+    "N7_y2_6",
+    "N9_y2_6",
+    "N10_y2_6"
+   ],
+   "failing_count": 11,
+   "failing_bias_checks": 4,
+   "checks": {
+    "N1_y1_5": {
+     "candidate": -0.0888,
+     "freeze3": 0.2018,
+     "D": -0.113,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N2_y1_5": {
+     "candidate": -0.2689,
+     "freeze3": -0.626,
+     "D": -0.3571,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N3_y1_5": {
+     "candidate": -0.1037,
+     "freeze3": -0.0192,
+     "D": 0.0845,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N4_y1_5": {
+     "candidate": -0.1117,
+     "freeze3": 0.0546,
+     "D": 0.0571,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N5_y1_5": {
+     "candidate": -0.0362,
+     "freeze3": 0.045,
+     "D": -0.0089,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N6_y1_5": {
+     "candidate": 0.3799,
+     "freeze3": 0.4052,
+     "D": -0.0625,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N7_y1_5": {
+     "candidate": 0.1652,
+     "freeze3": 0.1427,
+     "D": 0.1575,
+     "margin": 0.03,
+     "result": "fail"
+    },
+    "N8_y1_5": {
+     "candidate": 85.1568,
+     "freeze3": 77.5335,
+     "D": 2.6903,
+     "margin": 2.0,
+     "result": "fail"
+    },
+    "N9_y1_5": {
+     "candidate": 97.8088,
+     "freeze3": 81.0757,
+     "D": 16.7331,
+     "margin": 3.0,
+     "result": "fail"
+    },
+    "N10_y1_5": {
+     "candidate": 0.5581,
+     "freeze3": 0.5969,
+     "D": -0.065,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N11_y1_5": {
+     "candidate": 0.296,
+     "freeze3": 0.3683,
+     "D": -0.1963,
+     "margin": 0.03,
+     "result": "pass"
+    },
+    "N1_y2_6": {
+     "candidate": -0.1572,
+     "freeze3": 0.2229,
+     "D": -0.0657,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N2_y2_6": {
+     "candidate": -0.4977,
+     "freeze3": -0.7685,
+     "D": -0.2708,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N3_y2_6": {
+     "candidate": -0.135,
+     "freeze3": -0.0313,
+     "D": 0.1038,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N4_y2_6": {
+     "candidate": -0.1465,
+     "freeze3": 0.0677,
+     "D": 0.0788,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N5_y2_6": {
+     "candidate": -0.0687,
+     "freeze3": 0.0881,
+     "D": -0.0194,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N6_y2_6": {
+     "candidate": 0.4574,
+     "freeze3": 0.4497,
+     "D": 0.017,
+     "margin": 0.01,
+     "result": "fail"
+    },
+    "N7_y2_6": {
+     "candidate": 0.2398,
+     "freeze3": 0.1693,
+     "D": 0.4162,
+     "margin": 0.03,
+     "result": "fail"
+    },
+    "N8_y2_6": {
+     "candidate": 84.8218,
+     "freeze3": 77.1238,
+     "D": 1.9457,
+     "margin": 2.0,
+     "result": "pass"
+    },
+    "N9_y2_6": {
+     "candidate": 95.3771,
+     "freeze3": 78.8321,
+     "D": 14.2092,
+     "margin": 3.0,
+     "result": "fail"
+    },
+    "N10_y2_6": {
+     "candidate": 0.682,
+     "freeze3": 0.6718,
+     "D": 0.0152,
+     "margin": 0.01,
+     "result": "fail"
+    },
+    "N11_y2_6": {
+     "candidate": 0.4433,
+     "freeze3": 0.431,
+     "D": 0.0286,
+     "margin": 0.03,
+     "result": "pass"
+    }
+   },
+   "coverage_80": {
+    "y1_5": {
+     "county": 0.8516,
+     "state": 0.9781
+    },
+    "y2_6": {
+     "county": 0.8482,
+     "state": 0.9538
+    }
+   },
+   "median_bias": {
+    "y1_5": {
+     "overall": -0.1024,
+     "rural": -0.1037,
+     "suburban": -0.1117,
+     "urban": -0.0362,
+     "phase_expansion": -0.0888,
+     "phase_bust": -0.2689,
+     "phase_turn": 0.2005
+    },
+    "y2_6": {
+     "overall": -0.136,
+     "rural": -0.135,
+     "suburban": -0.1465,
+     "urban": -0.0687,
+     "phase_expansion": -0.1572,
+     "phase_bust": -0.4977,
+     "phase_turn": 0.6061
+    }
+   },
+   "note": "the registered champion; reading of D-326, already seen"
+  },
+  {
+   "id": "A1",
+   "alternative": "c4_only",
+   "file": "validation/accuracy/e188_amendment_2/development_c4_only.json",
+   "file_sha256": "816fb44523194905d5f3e1e65c458611a8b779017f54864ac302cc92c3588d2d",
+   "development_reading": "FAIL",
+   "G1": {
+    "y1_5": {
+     "gain": 0.0959,
+     "lower95": 0.0748,
+     "pass": true
+    },
+    "y2_6": {
+     "gain": 0.0838,
+     "lower95": 0.0534,
+     "pass": true
+    }
+   },
+   "eligible_step_1": true,
+   "failing_checks": [
+    "N3_y1_5",
+    "N4_y1_5",
+    "N5_y1_5",
+    "N7_y1_5",
+    "N8_y1_5",
+    "N9_y1_5",
+    "N3_y2_6",
+    "N4_y2_6",
+    "N5_y2_6",
+    "N7_y2_6",
+    "N8_y2_6",
+    "N9_y2_6"
+   ],
+   "failing_count": 12,
+   "failing_bias_checks": 6,
+   "checks": {
+    "N1_y1_5": {
+     "candidate": 0.0932,
+     "freeze3": 0.2018,
+     "D": -0.1086,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N2_y1_5": {
+     "candidate": -0.2689,
+     "freeze3": -0.626,
+     "D": -0.3571,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N3_y1_5": {
+     "candidate": 0.0437,
+     "freeze3": -0.0192,
+     "D": 0.0245,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N4_y1_5": {
+     "candidate": 0.0778,
+     "freeze3": 0.0546,
+     "D": 0.0233,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N5_y1_5": {
+     "candidate": 0.0881,
+     "freeze3": 0.045,
+     "D": 0.0431,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N6_y1_5": {
+     "candidate": 0.3663,
+     "freeze3": 0.4052,
+     "D": -0.0959,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N7_y1_5": {
+     "candidate": 0.1664,
+     "freeze3": 0.1427,
+     "D": 0.1658,
+     "margin": 0.03,
+     "result": "fail"
+    },
+    "N8_y1_5": {
+     "candidate": 86.871,
+     "freeze3": 77.5335,
+     "D": 4.4046,
+     "margin": 2.0,
+     "result": "fail"
+    },
+    "N9_y1_5": {
+     "candidate": 95.0199,
+     "freeze3": 81.0757,
+     "D": 13.9442,
+     "margin": 3.0,
+     "result": "fail"
+    },
+    "N10_y1_5": {
+     "candidate": 0.5374,
+     "freeze3": 0.5969,
+     "D": -0.0996,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N11_y1_5": {
+     "candidate": 0.3128,
+     "freeze3": 0.3683,
+     "D": -0.1508,
+     "margin": 0.03,
+     "result": "pass"
+    },
+    "N1_y2_6": {
+     "candidate": 0.125,
+     "freeze3": 0.2229,
+     "D": -0.0979,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N2_y2_6": {
+     "candidate": -0.4977,
+     "freeze3": -0.7685,
+     "D": -0.2708,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N3_y2_6": {
+     "candidate": 0.0681,
+     "freeze3": -0.0313,
+     "D": 0.0368,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N4_y2_6": {
+     "candidate": 0.1121,
+     "freeze3": 0.0677,
+     "D": 0.0444,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N5_y2_6": {
+     "candidate": 0.11,
+     "freeze3": 0.0881,
+     "D": 0.0219,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N6_y2_6": {
+     "candidate": 0.412,
+     "freeze3": 0.4497,
+     "D": -0.0838,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N7_y2_6": {
+     "candidate": 0.2021,
+     "freeze3": 0.1693,
+     "D": 0.1938,
+     "margin": 0.03,
+     "result": "fail"
+    },
+    "N8_y2_6": {
+     "candidate": 89.6017,
+     "freeze3": 77.1238,
+     "D": 6.7256,
+     "margin": 2.0,
+     "result": "fail"
+    },
+    "N9_y2_6": {
+     "candidate": 98.0535,
+     "freeze3": 78.8321,
+     "D": 16.8856,
+     "margin": 3.0,
+     "result": "fail"
+    },
+    "N10_y2_6": {
+     "candidate": 0.6338,
+     "freeze3": 0.6718,
+     "D": -0.0565,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N11_y2_6": {
+     "candidate": 0.418,
+     "freeze3": 0.431,
+     "D": -0.0303,
+     "margin": 0.03,
+     "result": "pass"
+    }
+   },
+   "coverage_80": {
+    "y1_5": {
+     "county": 0.8687,
+     "state": 0.9502
+    },
+    "y2_6": {
+     "county": 0.896,
+     "state": 0.9805
+    }
+   },
+   "median_bias": {
+    "y1_5": {
+     "overall": 0.0526,
+     "rural": 0.0437,
+     "suburban": 0.0778,
+     "urban": 0.0881,
+     "phase_expansion": 0.0932,
+     "phase_bust": -0.2689,
+     "phase_turn": 0.37
+    },
+    "y2_6": {
+     "overall": 0.0799,
+     "rural": 0.0681,
+     "suburban": 0.1121,
+     "urban": 0.11,
+     "phase_expansion": 0.125,
+     "phase_bust": -0.4977,
+     "phase_turn": 0.6061
+    }
+   },
+   "note": "the point rule of a registered ablation (no_C5, no_C4), already seen as an ablation before this amendment; rerun as champion, G1 identical to the ablation reading"
+  },
+  {
+   "id": "A2",
+   "alternative": "c5_only",
+   "file": "validation/accuracy/e188_amendment_2/development_c5_only.json",
+   "file_sha256": "d78c542571d9ad8c5e43cbf4a9ba85a453f0d6704c0e081aa33a66f1321e3534",
+   "development_reading": "FAIL",
+   "G1": {
+    "y1_5": {
+     "gain": 0.0642,
+     "lower95": 0.0407,
+     "pass": true
+    },
+    "y2_6": {
+     "gain": 0.074,
+     "lower95": 0.0428,
+     "pass": true
+    }
+   },
+   "eligible_step_1": true,
+   "failing_checks": [
+    "N3_y1_5",
+    "N4_y1_5",
+    "N7_y1_5",
+    "N8_y1_5",
+    "N9_y1_5",
+    "N3_y2_6",
+    "N4_y2_6",
+    "N7_y2_6",
+    "N8_y2_6",
+    "N9_y2_6"
+   ],
+   "failing_count": 10,
+   "failing_bias_checks": 4,
+   "checks": {
+    "N1_y1_5": {
+     "candidate": 0.0722,
+     "freeze3": 0.2018,
+     "D": -0.1296,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N2_y1_5": {
+     "candidate": -0.5644,
+     "freeze3": -0.626,
+     "D": -0.0616,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N3_y1_5": {
+     "candidate": -0.1269,
+     "freeze3": -0.0192,
+     "D": 0.1077,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N4_y1_5": {
+     "candidate": -0.1069,
+     "freeze3": 0.0546,
+     "D": 0.0524,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N5_y1_5": {
+     "candidate": -0.0257,
+     "freeze3": 0.045,
+     "D": -0.0193,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N6_y1_5": {
+     "candidate": 0.3792,
+     "freeze3": 0.4052,
+     "D": -0.0642,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N7_y1_5": {
+     "candidate": 0.1654,
+     "freeze3": 0.1427,
+     "D": 0.1593,
+     "margin": 0.03,
+     "result": "fail"
+    },
+    "N8_y1_5": {
+     "candidate": 86.0912,
+     "freeze3": 77.5335,
+     "D": 3.6248,
+     "margin": 2.0,
+     "result": "fail"
+    },
+    "N9_y1_5": {
+     "candidate": 98.8048,
+     "freeze3": 81.0757,
+     "D": 17.7291,
+     "margin": 3.0,
+     "result": "fail"
+    },
+    "N10_y1_5": {
+     "candidate": 0.5716,
+     "freeze3": 0.5969,
+     "D": -0.0424,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N11_y1_5": {
+     "candidate": 0.3082,
+     "freeze3": 0.3683,
+     "D": -0.1633,
+     "margin": 0.03,
+     "result": "pass"
+    },
+    "N1_y2_6": {
+     "candidate": 0.002,
+     "freeze3": 0.2229,
+     "D": -0.2209,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N2_y2_6": {
+     "candidate": -0.7221,
+     "freeze3": -0.7685,
+     "D": -0.0464,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N3_y2_6": {
+     "candidate": -0.1834,
+     "freeze3": -0.0313,
+     "D": 0.1521,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N4_y2_6": {
+     "candidate": -0.1413,
+     "freeze3": 0.0677,
+     "D": 0.0736,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N5_y2_6": {
+     "candidate": -0.0247,
+     "freeze3": 0.0881,
+     "D": -0.0635,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N6_y2_6": {
+     "candidate": 0.4164,
+     "freeze3": 0.4497,
+     "D": -0.074,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N7_y2_6": {
+     "candidate": 0.1844,
+     "freeze3": 0.1693,
+     "D": 0.0894,
+     "margin": 0.03,
+     "result": "fail"
+    },
+    "N8_y2_6": {
+     "candidate": 87.218,
+     "freeze3": 77.1238,
+     "D": 4.3418,
+     "margin": 2.0,
+     "result": "fail"
+    },
+    "N9_y2_6": {
+     "candidate": 99.2701,
+     "freeze3": 78.8321,
+     "D": 18.1022,
+     "margin": 3.0,
+     "result": "fail"
+    },
+    "N10_y2_6": {
+     "candidate": 0.6391,
+     "freeze3": 0.6718,
+     "D": -0.0487,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N11_y2_6": {
+     "candidate": 0.3499,
+     "freeze3": 0.431,
+     "D": -0.1883,
+     "margin": 0.03,
+     "result": "pass"
+    }
+   },
+   "coverage_80": {
+    "y1_5": {
+     "county": 0.8609,
+     "state": 0.988
+    },
+    "y2_6": {
+     "county": 0.8722,
+     "state": 0.9927
+    }
+   },
+   "median_bias": {
+    "y1_5": {
+     "overall": -0.1198,
+     "rural": -0.1269,
+     "suburban": -0.1069,
+     "urban": -0.0257,
+     "phase_expansion": 0.0722,
+     "phase_bust": -0.5644,
+     "phase_turn": -0.3615
+    },
+    "y2_6": {
+     "overall": -0.1703,
+     "rural": -0.1834,
+     "suburban": -0.1413,
+     "urban": -0.0247,
+     "phase_expansion": 0.002,
+     "phase_bust": -0.7221,
+     "phase_turn": -0.3662
+    }
+   },
+   "note": "the point rule of a registered ablation (no_C5, no_C4), already seen as an ablation before this amendment; rerun as champion, G1 identical to the ablation reading"
+  },
+  {
+   "id": "A3",
+   "alternative": "c5_half",
+   "file": "validation/accuracy/e188_amendment_2/development_c5_half.json",
+   "file_sha256": "cd9cc64b80abe6f9974bb01ca40efaf8aff057db9da3f071cd8a4a4204768be1",
+   "development_reading": "FAIL",
+   "G1": {
+    "y1_5": {
+     "gain": 0.1166,
+     "lower95": 0.0914,
+     "pass": true
+    },
+    "y2_6": {
+     "gain": 0.0936,
+     "lower95": 0.0545,
+     "pass": true
+    }
+   },
+   "eligible_step_1": true,
+   "failing_checks": [
+    "N7_y1_5",
+    "N8_y1_5",
+    "N9_y1_5",
+    "N7_y2_6",
+    "N8_y2_6",
+    "N9_y2_6"
+   ],
+   "failing_count": 6,
+   "failing_bias_checks": 0,
+   "checks": {
+    "N1_y1_5": {
+     "candidate": -0.0003,
+     "freeze3": 0.2018,
+     "D": -0.2015,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N2_y1_5": {
+     "candidate": -0.2689,
+     "freeze3": -0.626,
+     "D": -0.3571,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N3_y1_5": {
+     "candidate": -0.0334,
+     "freeze3": -0.0192,
+     "D": 0.0142,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N4_y1_5": {
+     "candidate": -0.0166,
+     "freeze3": 0.0546,
+     "D": -0.038,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N5_y1_5": {
+     "candidate": 0.0378,
+     "freeze3": 0.045,
+     "D": -0.0073,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N6_y1_5": {
+     "candidate": 0.3579,
+     "freeze3": 0.4052,
+     "D": -0.1166,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N7_y1_5": {
+     "candidate": 0.1528,
+     "freeze3": 0.1427,
+     "D": 0.0707,
+     "margin": 0.03,
+     "result": "fail"
+    },
+    "N8_y1_5": {
+     "candidate": 87.8458,
+     "freeze3": 77.5335,
+     "D": 5.3793,
+     "margin": 2.0,
+     "result": "fail"
+    },
+    "N9_y1_5": {
+     "candidate": 97.8088,
+     "freeze3": 81.0757,
+     "D": 16.7331,
+     "margin": 3.0,
+     "result": "fail"
+    },
+    "N10_y1_5": {
+     "candidate": 0.5313,
+     "freeze3": 0.5969,
+     "D": -0.1099,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N11_y1_5": {
+     "candidate": 0.2839,
+     "freeze3": 0.3683,
+     "D": -0.2293,
+     "margin": 0.03,
+     "result": "pass"
+    },
+    "N1_y2_6": {
+     "candidate": -0.025,
+     "freeze3": 0.2229,
+     "D": -0.1979,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N2_y2_6": {
+     "candidate": -0.4977,
+     "freeze3": -0.7685,
+     "D": -0.2708,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N3_y2_6": {
+     "candidate": -0.0412,
+     "freeze3": -0.0313,
+     "D": 0.0099,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N4_y2_6": {
+     "candidate": -0.0217,
+     "freeze3": 0.0677,
+     "D": -0.046,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N5_y2_6": {
+     "candidate": 0.0229,
+     "freeze3": 0.0881,
+     "D": -0.0653,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N6_y2_6": {
+     "candidate": 0.4076,
+     "freeze3": 0.4497,
+     "D": -0.0936,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N7_y2_6": {
+     "candidate": 0.1996,
+     "freeze3": 0.1693,
+     "D": 0.1789,
+     "margin": 0.03,
+     "result": "fail"
+    },
+    "N8_y2_6": {
+     "candidate": 89.9223,
+     "freeze3": 77.1238,
+     "D": 7.0462,
+     "margin": 2.0,
+     "result": "fail"
+    },
+    "N9_y2_6": {
+     "candidate": 98.5401,
+     "freeze3": 78.8321,
+     "D": 17.3723,
+     "margin": 3.0,
+     "result": "fail"
+    },
+    "N10_y2_6": {
+     "candidate": 0.6314,
+     "freeze3": 0.6718,
+     "D": -0.0602,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N11_y2_6": {
+     "candidate": 0.3996,
+     "freeze3": 0.431,
+     "D": -0.073,
+     "margin": 0.03,
+     "result": "pass"
+    }
+   },
+   "coverage_80": {
+    "y1_5": {
+     "county": 0.8785,
+     "state": 0.9781
+    },
+    "y2_6": {
+     "county": 0.8992,
+     "state": 0.9854
+    }
+   },
+   "median_bias": {
+    "y1_5": {
+     "overall": -0.0273,
+     "rural": -0.0334,
+     "suburban": -0.0166,
+     "urban": 0.0378,
+     "phase_expansion": -0.0003,
+     "phase_bust": -0.2689,
+     "phase_turn": 0.2797
+    },
+    "y2_6": {
+     "overall": -0.0353,
+     "rural": -0.0412,
+     "suburban": -0.0217,
+     "urban": 0.0229,
+     "phase_expansion": -0.025,
+     "phase_bust": -0.4977,
+     "phase_turn": 0.6061
+    }
+   }
+  },
+  {
+   "id": "A4",
+   "alternative": "c5_within",
+   "file": "validation/accuracy/e188_amendment_2/development_c5_within.json",
+   "file_sha256": "a3c8614cdc9286306f8a86880c43e9eb2dcc8cad44c34a7dd4b600900e5c5a48",
+   "development_reading": "FAIL",
+   "G1": {
+    "y1_5": {
+     "gain": 0.1262,
+     "lower95": 0.1021,
+     "pass": true
+    },
+    "y2_6": {
+     "gain": 0.1066,
+     "lower95": 0.0693,
+     "pass": true
+    }
+   },
+   "eligible_step_1": true,
+   "failing_checks": [
+    "N3_y1_5",
+    "N7_y1_5",
+    "N8_y1_5",
+    "N9_y1_5",
+    "N7_y2_6",
+    "N8_y2_6",
+    "N9_y2_6"
+   ],
+   "failing_count": 7,
+   "failing_bias_checks": 1,
+   "checks": {
+    "N1_y1_5": {
+     "candidate": -0.0168,
+     "freeze3": 0.2018,
+     "D": -0.185,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N2_y1_5": {
+     "candidate": -0.2689,
+     "freeze3": -0.626,
+     "D": -0.3571,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N3_y1_5": {
+     "candidate": -0.0427,
+     "freeze3": -0.0192,
+     "D": 0.0235,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N4_y1_5": {
+     "candidate": -0.0209,
+     "freeze3": 0.0546,
+     "D": -0.0336,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N5_y1_5": {
+     "candidate": 0.0313,
+     "freeze3": 0.045,
+     "D": -0.0137,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N6_y1_5": {
+     "candidate": 0.354,
+     "freeze3": 0.4052,
+     "D": -0.1262,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N7_y1_5": {
+     "candidate": 0.1549,
+     "freeze3": 0.1427,
+     "D": 0.0855,
+     "margin": 0.03,
+     "result": "fail"
+    },
+    "N8_y1_5": {
+     "candidate": 88.192,
+     "freeze3": 77.5335,
+     "D": 5.7255,
+     "margin": 2.0,
+     "result": "fail"
+    },
+    "N9_y1_5": {
+     "candidate": 97.2112,
+     "freeze3": 81.0757,
+     "D": 16.1355,
+     "margin": 3.0,
+     "result": "fail"
+    },
+    "N10_y1_5": {
+     "candidate": 0.5261,
+     "freeze3": 0.5969,
+     "D": -0.1185,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N11_y1_5": {
+     "candidate": 0.2874,
+     "freeze3": 0.3683,
+     "D": -0.2199,
+     "margin": 0.03,
+     "result": "pass"
+    },
+    "N1_y2_6": {
+     "candidate": -0.0224,
+     "freeze3": 0.2229,
+     "D": -0.2005,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N2_y2_6": {
+     "candidate": -0.4977,
+     "freeze3": -0.7685,
+     "D": -0.2708,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N3_y2_6": {
+     "candidate": -0.0405,
+     "freeze3": -0.0313,
+     "D": 0.0093,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N4_y2_6": {
+     "candidate": -0.0163,
+     "freeze3": 0.0677,
+     "D": -0.0514,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N5_y2_6": {
+     "candidate": 0.0252,
+     "freeze3": 0.0881,
+     "D": -0.0629,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N6_y2_6": {
+     "candidate": 0.4018,
+     "freeze3": 0.4497,
+     "D": -0.1066,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N7_y2_6": {
+     "candidate": 0.199,
+     "freeze3": 0.1693,
+     "D": 0.1753,
+     "margin": 0.03,
+     "result": "fail"
+    },
+    "N8_y2_6": {
+     "candidate": 90.3333,
+     "freeze3": 77.1238,
+     "D": 7.4572,
+     "margin": 2.0,
+     "result": "fail"
+    },
+    "N9_y2_6": {
+     "candidate": 98.5401,
+     "freeze3": 78.8321,
+     "D": 17.3723,
+     "margin": 3.0,
+     "result": "fail"
+    },
+    "N10_y2_6": {
+     "candidate": 0.6241,
+     "freeze3": 0.6718,
+     "D": -0.071,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N11_y2_6": {
+     "candidate": 0.4002,
+     "freeze3": 0.431,
+     "D": -0.0715,
+     "margin": 0.03,
+     "result": "pass"
+    }
+   },
+   "coverage_80": {
+    "y1_5": {
+     "county": 0.8819,
+     "state": 0.9721
+    },
+    "y2_6": {
+     "county": 0.9033,
+     "state": 0.9854
+    }
+   },
+   "median_bias": {
+    "y1_5": {
+     "overall": -0.0357,
+     "rural": -0.0427,
+     "suburban": -0.0209,
+     "urban": 0.0313,
+     "phase_expansion": -0.0168,
+     "phase_bust": -0.2689,
+     "phase_turn": 0.3039
+    },
+    "y2_6": {
+     "overall": -0.0333,
+     "rural": -0.0405,
+     "suburban": -0.0163,
+     "urban": 0.0252,
+     "phase_expansion": -0.0224,
+     "phase_bust": -0.4977,
+     "phase_turn": 0.6061
+    }
+   }
+  },
+  {
+   "id": "A5",
+   "alternative": "c5_preC4",
+   "file": "validation/accuracy/e188_amendment_2/development_c5_preC4.json",
+   "file_sha256": "a2396513c7b75229d7f12a3d574cc99167b6abe32fc435460ec0cf9dd6f824a2",
+   "development_reading": "FAIL",
+   "G1": {
+    "y1_5": {
+     "gain": 0.0593,
+     "lower95": 0.0255,
+     "pass": true
+    },
+    "y2_6": {
+     "gain": -0.0099,
+     "lower95": -0.0675,
+     "pass": false
+    }
+   },
+   "eligible_step_1": false,
+   "failing_checks": [
+    "N3_y1_5",
+    "N4_y1_5",
+    "N7_y1_5",
+    "N8_y1_5",
+    "N9_y1_5",
+    "N3_y2_6",
+    "N4_y2_6",
+    "N7_y2_6",
+    "N9_y2_6"
+   ],
+   "failing_count": 9,
+   "failing_bias_checks": 4,
+   "checks": {
+    "N1_y1_5": {
+     "candidate": -0.0475,
+     "freeze3": 0.2018,
+     "D": -0.1543,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N2_y1_5": {
+     "candidate": -0.2689,
+     "freeze3": -0.626,
+     "D": -0.3571,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N3_y1_5": {
+     "candidate": -0.0705,
+     "freeze3": -0.0192,
+     "D": 0.0513,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N4_y1_5": {
+     "candidate": -0.0817,
+     "freeze3": 0.0546,
+     "D": 0.0271,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N5_y1_5": {
+     "candidate": -0.0097,
+     "freeze3": 0.045,
+     "D": -0.0354,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N6_y1_5": {
+     "candidate": 0.3812,
+     "freeze3": 0.4052,
+     "D": -0.0593,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N7_y1_5": {
+     "candidate": 0.1644,
+     "freeze3": 0.1427,
+     "D": 0.1521,
+     "margin": 0.03,
+     "result": "fail"
+    },
+    "N8_y1_5": {
+     "candidate": 84.9988,
+     "freeze3": 77.5335,
+     "D": 2.5324,
+     "margin": 2.0,
+     "result": "fail"
+    },
+    "N9_y1_5": {
+     "candidate": 98.008,
+     "freeze3": 81.0757,
+     "D": 16.9323,
+     "margin": 3.0,
+     "result": "fail"
+    },
+    "N10_y1_5": {
+     "candidate": 0.5588,
+     "freeze3": 0.5969,
+     "D": -0.0638,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N11_y1_5": {
+     "candidate": 0.299,
+     "freeze3": 0.3683,
+     "D": -0.1882,
+     "margin": 0.03,
+     "result": "pass"
+    },
+    "N1_y2_6": {
+     "candidate": -0.089,
+     "freeze3": 0.2229,
+     "D": -0.1339,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N2_y2_6": {
+     "candidate": -0.4977,
+     "freeze3": -0.7685,
+     "D": -0.2708,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N3_y2_6": {
+     "candidate": -0.0845,
+     "freeze3": -0.0313,
+     "D": 0.0533,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N4_y2_6": {
+     "candidate": -0.0936,
+     "freeze3": 0.0677,
+     "D": 0.0259,
+     "margin": 0.02,
+     "result": "fail"
+    },
+    "N5_y2_6": {
+     "candidate": -0.0394,
+     "freeze3": 0.0881,
+     "D": -0.0488,
+     "margin": 0.02,
+     "result": "pass"
+    },
+    "N6_y2_6": {
+     "candidate": 0.4542,
+     "freeze3": 0.4497,
+     "D": 0.0099,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N7_y2_6": {
+     "candidate": 0.2361,
+     "freeze3": 0.1693,
+     "D": 0.3945,
+     "margin": 0.03,
+     "result": "fail"
+    },
+    "N8_y2_6": {
+     "candidate": 84.7684,
+     "freeze3": 77.1238,
+     "D": 1.8922,
+     "margin": 2.0,
+     "result": "pass"
+    },
+    "N9_y2_6": {
+     "candidate": 93.9173,
+     "freeze3": 78.8321,
+     "D": 12.7494,
+     "margin": 3.0,
+     "result": "fail"
+    },
+    "N10_y2_6": {
+     "candidate": 0.6778,
+     "freeze3": 0.6718,
+     "D": 0.0089,
+     "margin": 0.01,
+     "result": "pass"
+    },
+    "N11_y2_6": {
+     "candidate": 0.4416,
+     "freeze3": 0.431,
+     "D": 0.0244,
+     "margin": 0.03,
+     "result": "pass"
+    }
+   },
+   "coverage_80": {
+    "y1_5": {
+     "county": 0.85,
+     "state": 0.9801
+    },
+    "y2_6": {
+     "county": 0.8477,
+     "state": 0.9392
+    }
+   },
+   "median_bias": {
+    "y1_5": {
+     "overall": -0.0713,
+     "rural": -0.0705,
+     "suburban": -0.0817,
+     "urban": -0.0097,
+     "phase_expansion": -0.0475,
+     "phase_bust": -0.2689,
+     "phase_turn": 0.2141
+    },
+    "y2_6": {
+     "overall": -0.0845,
+     "rural": -0.0845,
+     "suburban": -0.0936,
+     "urban": -0.0394,
+     "phase_expansion": -0.089,
+     "phase_bust": -0.4977,
+     "phase_turn": 0.6061
+    }
+   }
+  }
+ ],
+ "selection": {
+  "eligible_step_1": [
+   "c4_only",
+   "c5_only",
+   "c5_half",
+   "c5_within"
+  ],
+  "chosen": "c5_half (A3)",
+  "why": "eligible (G1 gain and lower bound above 0 in both windows) with the fewest failing checks (6 of 22: N7, N8, N9 in both windows); next c5_within (7), c5_only (10), c4_only (12)"
+ },
+ "amended_champion_development_reading": "FAIL (development only, never a verdict): G1 +0.117 (lower bound +0.091) for years 1 to 5 and +0.094 (+0.055) for years 2 to 6; every bias, county WIS and error check passes; the range checks N7 (state WIS), N8 (county 80% coverage) and N9 (state 80% coverage) fail in both windows (coverage county 87.8% and 89.9%, state 97.8% and 98.5%, against freeze-3's 77.5/77.1 and 81.1/78.8).",
+ "open_for_paul": [
+  "Whether to adopt this amendment (D-327) before the scoring commit.",
+  "The range checks N7 to N9 fail for every alternative on development; the diagnosis attributes it to bust-heavy development pools applied to calm scored years, a property of the development basis rather than a specification error, so no range change is proposed. If the confirmation reading repeats it, E-188 fails under the registered gate; whether to accept that risk or register a range change is Paul's call, and any range change chosen now would be one more forking path.",
+  "D-328: if D-327 is decided, this file carries the decision (adoption_record); the confirmation plan passes the matching --alt to the pools build, and the unlock must name the same specification ID, so no flag is edited by hand."
+ ]
+}

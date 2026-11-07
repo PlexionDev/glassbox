@@ -162,8 +162,21 @@ test("E-188 settings path (runBaseline e188) equals the back-test's post-process
   c.countyTotalDraws!.forEach((t, i) => assert.notDeepEqual(Array.from(t), Array.from(a.countyTotalDraws![i]!)));
 });
 
+const REFUSED = /held-out confirmation set \(E-188, D-324\): not run or scored here, on any data folder \(refused: validation\/accuracy\/e188_scoring_unlock\.json does not exist\)/;
+
 test("refusing reader: the back-test refuses a confirmation origin without the E-188 scoring unlock", () => {
   const p = spawnSync("node", ["cli/baseline-backtest.ts", "--origins", "2000", "--out", "outputs/e188_refusal_test.json"], { encoding: "utf8" });
   assert.notEqual(p.status, 0);
-  assert.match(p.stderr, /held-out confirmation set \(E-188, D-324\): not run or scored here \(refused: validation\/accuracy\/e188_scoring_unlock\.json does not exist\)/);
+  assert.match(p.stderr, REFUSED);
+});
+
+test("refusing reader (D-328): an as-of data folder, a place geography or an origin before 1995 does not bypass the refusal", () => {
+  // data/asof/ca_adu_2017 holds county years 1990-2015; the refusal comes before any file is read, so nothing is computed.
+  for (const args of [["--data-dir", "data/asof/ca_adu_2017", "--origins", "2000"], ["--data-dir", "data/asof/ca_adu_2017", "--origins", "2010,1999"],
+    ["--data-dir", "data/asof/ca_adu_2017", "--origins", "1994"], ["--data-dir", "data/asof/ca_adu_2017", "--origins", "2001", "--geography", "place"],
+    ["--data-dir", "data/asof/houston_lot_size_2013", "--origins", "2001,2003,2005,2006"]]) {
+    const p = spawnSync("node", ["cli/baseline-backtest.ts", ...args, "--out", "outputs/e188_refusal_test.json"], { encoding: "utf8" });
+    assert.notEqual(p.status, 0, args.join(" "));
+    assert.match(p.stderr, REFUSED, args.join(" "));
+  }
 });

@@ -74,8 +74,8 @@
  *                            --pre-d324 reproduces every file written before D-324 byte for byte (the E-058, E-063, rolling,
  *                            builder and cycle commands above add it; `make replicate`, pipeline/eval_forecasts.py,
  *                            pipeline/cycle_bias.py and pipeline/eval_breakdowns.py pass it). The production width file and the
- *                            freeze-3 calibration input are rewritten only with it. Origins before 2005 are refused on the
- *                            national county table: 1995-2004 is the held-out confirmation set (E-188). The D-324 runs:
+ *                            freeze-3 calibration input are rewritten only with it. Origins before 2005 are refused on every
+ *                            data folder and geography (D-328): 1995-2004 is the held-out confirmation set (E-188). The D-324 runs:
  *                            pipeline/scoring_v4.py (make scoring-v4).
  *         E-188 (D-326; docs/FREEZE-4-IMPLEMENTATION.md): --e188 <pools .json.gz from pipeline/e188_pools.py> with --e188-rows
  *                            <out .jsonl.gz> scores the freeze-4 champion and its ablations beside freeze-3 on one simulation per state
@@ -106,7 +106,7 @@ import { calibrationPoolKeeps } from "./calibration-pool.ts";
 import { applyCountySuccessors, type SuccessorMap } from "./county-successors.ts";
 import { applyAnnualDispersion, applyDispersion, type DispersionParams } from "../model/g3/dispersion.ts";
 import { dropSealed, SEALED_FILE, sealedRules } from "./sealed.ts";
-import { e188UnlockProblem } from "./e188-unlock.ts";
+import { E188_FIRST_UNLOCKED_ORIGIN, e188AdoptedSpecification, e188UnlockProblem } from "./e188-unlock.ts";
 import {
   alignCounties, centredSorted, clusterBootstrapCI, clusteredMean, countyTypeLookup, estimatePersistence, intervalScoreLog, logError,
   naiveScale, param, pinballLog, quantile, quantiles, range, runBaseline, sortedQuantile, verdict, type AssumptionFile, type PermitRecord,
@@ -230,13 +230,15 @@ if (![0, 1].includes(BRIDGE)) throw new Error("--bridge-years must be 0 or 1");
 const DATA = values["data-dir"]!;
 const PRE = values["pre-d324"]!;
 const STEP = PRE ? 0 : BRIDGE; // benchmark horizon offset (D-324)
-// D-324: origins 1995-2004 are the held-out confirmation set registered under E-188; the national county back-test does
-// not run them (retrocast refits on an as-of folder, --data-dir, keep their own pre-cutoff origins).
-const FIRST_ORIGIN = 2005;
+// D-324: origins 1995-2004 are the held-out confirmation set registered under E-188; the back-test does not run them.
+const FIRST_ORIGIN = E188_FIRST_UNLOCKED_ORIGIN;
 // D-326: the refusing reader (registration section 6): only a valid E-188 scoring unlock opens them (cli/e188-unlock.ts).
-if (values.geography === "county" && resolve(DATA) === resolve("data/processed") && ORIGINS.some((o) => o < FIRST_ORIGIN)) {
+// D-328: the refusal no longer depends on --data-dir or --geography (an internal review, 2026-11-07: an as-of folder such
+// as data/asof/ca_adu_2017 holds county years 1990-2015 and ran origins 1995-2004 with no unlock). Every origin before
+// 2005 is refused on any data folder and geography unless the unlock is valid, before any file is read.
+if (ORIGINS.some((o) => o < FIRST_ORIGIN)) {
   const why = e188UnlockProblem();
-  if (why) throw new Error(`origins before ${FIRST_ORIGIN} are the held-out confirmation set (E-188, D-324): not run or scored here (refused: ${why})`);
+  if (why) throw new Error(`origins before ${FIRST_ORIGIN} are the held-out confirmation set (E-188, D-324): not run or scored here, on any data folder (refused: ${why})`);
 }
 const E188 = values.e188;
 if (E188 && !values["e188-rows"]) throw new Error("--e188 needs --e188-rows <out .jsonl.gz>");
@@ -483,6 +485,14 @@ async function main(): Promise<void> {
   if (E188D) {
     if (E188D.experiment !== "E-188" || E188D.bridge_years !== BRIDGE || E188D.h !== H + BRIDGE) throw new Error(`--e188 ${E188}: not an E-188 pools file for --bridge-years ${BRIDGE}`);
     for (const o of ORIGINS) if (!E188D.origins[String(o)]) throw new Error(`--e188 ${E188}: no entry for origin ${o}`);
+    // D-328: a confirmation run must use the pools of the adopted specification (pipeline/e188_unlock.py adopted_specification).
+    if (ORIGINS.some((o) => o < FIRST_ORIGIN)) {
+      const spec = e188AdoptedSpecification();
+      const d = E188D as unknown as { amendment_2_alternative?: string; state_splice?: string };
+      if ((d.amendment_2_alternative ?? "registered") !== spec.specification_id || (d.state_splice ?? "registered") !== spec.state_splice) {
+        throw new Error(`--e188 ${E188}: pools built for ${d.amendment_2_alternative ?? "registered"} / ${d.state_splice ?? "registered"}, but the adopted specification is ${spec.specification_id} / ${spec.state_splice}`);
+      }
+    }
     if (E188D.row_columns.join(",") !== "geoid,state,type,band,t5,M_champion,M_no_C3,M_no_C4,M_no_C5,normal_u14") throw new Error(`--e188 ${E188}: unexpected row columns`);
   }
   const E188_ARMS: E188Variant[] = ["champion", "no_C1", "no_C2", "no_C3", "no_C4", "no_C5"];

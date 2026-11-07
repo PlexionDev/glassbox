@@ -32,7 +32,14 @@ Inputs: data/asof/ca_adu_2017/permits_county_annual.parquet (1990-1999), data/pr
         data/raw_asof/e137/ (BPS state files st1980a-st1999a and county files co1990a-co1999a, copied without a fetch;
         SHA-256s in validation/accuracy/e188_inputs.json, checked before use).
 Output: outputs/e188/<mode>/pools_<window>.json.gz (git-ignored), read by cli/baseline-backtest.ts --e188.
-Usage:  uv run --frozen python -m pipeline.e188_pools build --mode development|confirmation [--window h1_5|h2_6]
+Amendment 2 (DRAFT, D-327 pending; docs/FREEZE-4-AMENDMENT-2-DIAGNOSIS.md): --alt selects one of the point-rule
+        alternatives examined on development only (ALTS below); the default "registered" is the registered rule and
+        writes exactly what it wrote before. Every alternative changes only the C4 k or the C5 coefficient.
+D-328:  a confirmation build must use the adopted specification (pipeline/e188_unlock.py adopted_specification: --alt and
+        --state-splice equal to what a decided amendment adopts, the registered rule until then). --state-splice ratio_1993
+        (off by default) puts the state series before 1994 on one BPS universe (ratio_splice below).
+Usage:  uv run --frozen python -m pipeline.e188_pools build --mode development|confirmation [--window h1_5|h2_6] [--alt NAME]
+          [--state-splice registered|ratio_1993]
         uv run --frozen python -m pipeline.e188_pools production
         uv run --frozen python -m pipeline.e188_pools record-inputs --source ~/Projects/permit-d-longbt/data/raw_asof/e137
 """
@@ -50,7 +57,7 @@ from pathlib import Path
 import polars as pl
 
 from pipeline import sealed
-from pipeline.e188_unlock import CONFIRMATION, refuse_confirmation
+from pipeline.e188_unlock import CONFIRMATION, STATE_SPLICES, adopted_specification, refuse_confirmation
 
 ROOT = Path(__file__).resolve().parent.parent
 PROCESSED = sealed.PERMITS  # the county permit table, read only through sealed.read_county_permits
@@ -67,6 +74,18 @@ POINT_VARIANTS = ("champion", "no_C3", "no_C4", "no_C5")
 FIT_VARIANTS = ("champion", "no_C3", "no_C4")
 STATE_VARIANTS = ("champion", "no_C3", "no_C4")  # no_C5's state rule is the champion's (C5 is county only)
 SUBURBAN, URBAN = 75.0, 750.0  # model/src/eligibility.ts COUNTY_TYPE_THRESHOLDS
+# Amendment 2 (DRAFT, D-327 pending): the point-rule alternatives examined on development. Each changes only C4's k or
+# C5's coefficient, for the champion and for every ablation built from it. "registered" is the registration's rule.
+ALTS = {
+    "registered": "the registered rule: C3, then C4 (k = 2 / 2.5), then C5 with beta fitted on each variant's own F4",
+    "c4_only": "C5 removed (beta = 0 for every variant): only one of C4 and C5 is applied, C4 (no fitted parameter)",
+    "c5_only": "C4 removed (k = 0 for every variant and for the state shock pool's point rule): only C5 is applied",
+    "c5_half": "beta as registered, then multiplied by 1/2: equal weight of no pull and the fitted pull (the C4 rule for k)",
+    "c5_within": "beta fitted by the registered LAD on y and gap each minus its state-origin median over the fit rows "
+                 "(reversion identified within state and origin; the common part is the C2 state shock's), applied to the raw gap",
+    "c5_preC4": "beta fitted against the level before C4 (y = log((A + 1) / (F3 + 1))), then applied after C4",
+}
+HALF = 0.5  # c5_half: the equal-weight combination of the two limiting rules (no pull, fitted pull); fixed, not estimated
 
 
 def mode_origins(mode: str, window: str) -> dict:
@@ -168,11 +187,40 @@ def county_types(geoids) -> dict[str, str]:
     return out
 
 
-def state_series() -> dict[str, dict[int, float]]:
+SPLICE_YEAR = 1993  # ratio_1993: the last year of the BPS universe of about 17,000 places (about 19,000 from 1994)
+
+
+def ratio_splice(ser: dict[str, dict[int, float]], state_file: dict[int, dict[str, float]]) -> tuple[dict[str, dict[int, float]], list[str]]:
+    """The ratio_1993 state series (docs/FREEZE-4-AMENDMENT-2-DIAGNOSIS.md section 9; D-328, off by default): for every
+    year up to 1993 the BPS state annual file (one universe throughout) times the state's ratio of the county-file sum to
+    the state file in 1993; the county-file sums from 1994 on, as registered. A state without both 1993 values (a sealed
+    state-year, a missing file) keeps the registered series; those states are returned beside."""
+    out, kept = {}, []
+    for st, v in ser.items():
+        sf93 = state_file.get(SPLICE_YEAR, {}).get(st)
+        co93 = v.get(SPLICE_YEAR)
+        if not sf93 or co93 is None:
+            out[st] = dict(v)
+            kept.append(st)
+            continue
+        r = co93 / sf93
+        out[st] = {y: (state_file[y][st] * r if y <= SPLICE_YEAR and st in state_file.get(y, {}) else u) for y, u in v.items()
+                   if y > SPLICE_YEAR or st in state_file.get(y, {})}
+    return out, sorted(kept)
+
+
+def state_series(splice: str = "registered") -> dict[str, dict[int, float]]:
     """Unsealed annual state units_total as E-137 builds them (pipeline/e137_longbt.annual_state_series): the state annual
-    file before 1990, sums of the BPS county files from 1990; the four states left out."""
+    file before 1990, sums of the BPS county files from 1990; the four states left out. splice "ratio_1993" (off by
+    default): ratio_splice above."""
     from pipeline import e137_longbt as e137
-    ser = e137.annual_state_series(e137_log())
+    if splice not in STATE_SPLICES:
+        raise SystemExit(f"unknown --state-splice {splice}")
+    log = e137_log()
+    ser = e137.annual_state_series(log)
+    if splice == "ratio_1993":
+        files = e137.state_annual_files(log)
+        ser, _kept = ratio_splice(ser, {y: d for y, d in files.items() if y <= SPLICE_YEAR})
     return {s: v for s, v in ser.items() if s not in FOUR}
 
 
@@ -246,8 +294,11 @@ class Builder:
     """Rows of one window: features at an origin (inputs only), the outcome where the window is observed, and F4 per
     variant. Callers check the refusing reader before asking for any origin."""
 
-    def __init__(self, window: str, panel: dict, types: dict[str, str]):
-        self.w = WINDOWS[window]
+    def __init__(self, window: str, panel: dict, types: dict[str, str], alt: str = "registered"):
+        if alt not in ALTS:
+            raise SystemExit(f"unknown --alt {alt}")
+        self.w = {**WINDOWS[window], **({"k": 0.0} if alt == "c5_only" else {})}
+        self.alt = alt
         self.panel, self.types = panel, types
         self.cache: dict[int, list[dict]] = {}
 
@@ -289,20 +340,37 @@ class Builder:
         return shift(r["F4"][base]["u14"], bb, r["gap"]) + r["F4"][base]["u5"]
 
     def fit(self, origins: list[int], v: str) -> tuple[float, int]:
-        gap, y = [], []
+        """beta for variant v (registration C5), with amendment 2's alternative applied (default: as registered)."""
+        if self.alt == "c4_only":
+            return 0.0, 0
+        gap, y, key = [], [], []
         for x in origins:
             for r in self.features(x):
                 if r["A"] is None or r["normal"] is None:
                     continue
                 gap.append(r["gap"])
-                y.append(math.log((r["A14"] + 1) / (r["F4"][v]["u14"] + 1)))
-        return lad_beta(gap, y), len(gap)
+                base = level(v, *r["lv"]["u14"]) if self.alt == "c5_preC4" else r["F4"][v]["u14"]
+                y.append(math.log((r["A14"] + 1) / (base + 1)))
+                key.append((x, r["s"]))
+        if self.alt == "c5_within":
+            gap, y = within(gap, key), within(y, key)
+        b = lad_beta(gap, y)
+        return (b * HALF if self.alt == "c5_half" else b), len(gap)
 
 
-def state_rows(sser: dict[str, dict[int, float]], window: str, origins) -> list[tuple[int, str, dict[str, float]]]:
+def within(vals: list[float], key: list[tuple[int, str]]) -> list[float]:
+    """Each value minus the median of its (origin, state) group (amendment 2 alternative c5_within)."""
+    grp: dict[tuple[int, str], list[float]] = {}
+    for x, kk in zip(vals, key):
+        grp.setdefault(kk, []).append(x)
+    m = {kk: med(v) for kk, v in grp.items()}
+    return [x - m[kk] for x, kk in zip(vals, key)]
+
+
+def state_rows(sser: dict[str, dict[int, float]], window: str, origins, alt: str = "registered") -> list[tuple[int, str, dict[str, float]]]:
     """Long-history state rows (j, o'): E = log((A_j + 1) / (F_j + 1)) per state variant, F_j the variant's point rule on
-    state units_total without C5 (C3 or 5 last3, then C4 with the state's own g)."""
-    w = WINDOWS[window]
+    state units_total without C5 (C3 or 5 last3, then C4 with the state's own g; alternative c5_only: k = 0)."""
+    w = {**WINDOWS[window], **({"k": 0.0} if alt == "c5_only" else {})}
     out = []
     for st, ser in sorted(sser.items()):
         for o in origins:
@@ -349,11 +417,11 @@ def residual_rows(rows: list[dict], medians: list[float]) -> tuple[list[dict], l
     return [{"r": x - s_med[r["s"]], "t": r["t"], "b": r["band"], "e": x} for (r, _m), x in zip(have, e)], e
 
 
-def build_window(mode: str, window: str, panel: dict, types: dict[str, str], sser: dict) -> dict:
+def build_window(mode: str, window: str, panel: dict, types: dict[str, str], sser: dict, alt: str = "registered") -> dict:
     mo = mode_origins(mode, window)
-    w = WINDOWS[window]
+    B = Builder(window, panel, types, alt)
+    w = B.w
     h, k = w["h"], w["k"]
-    B = Builder(window, panel, types)
     scored = mo["scored"]
 
     def allowed(o: int) -> bool:
@@ -376,7 +444,7 @@ def build_window(mode: str, window: str, panel: dict, types: dict[str, str], sse
         bv = {v: beta[o][v]["value"] for v in FIT_VARIANTS}
         meds[o] = {v: [B.median_of(r, v, bv) for r in rows] for v in POINT_VARIANTS}
     resid = {x: {v: residual_rows(B.features(x), meds[x][v]) for v in POINT_VARIANTS} for x in pool_os}
-    srows = state_rows(sser, window, [o for o in range(1984, max(scored) - h + 1) if allowed(o)])
+    srows = state_rows(sser, window, [o for o in range(1984, max(scored) - h + 1) if allowed(o)], alt)
 
     out_origins = {}
     for o in scored:
@@ -406,19 +474,32 @@ def build_window(mode: str, window: str, panel: dict, types: dict[str, str], sse
             "label": "development (seen)" if mode == "development" else mode,
             "row_columns": ["geoid", "state", "type", "band", "t5", *[f"M_{v}" for v in POINT_VARIANTS], "normal_u14"],
             "pool_first_origin": mo["pool_first"], "fit_first_origin": mo["fit_first"], "excluded_origins": sorted(mo["skip"]),
-            "excluded_states": sorted(FOUR), "floor": FLOOR, "origins": out_origins}
+            "excluded_states": sorted(FOUR), "floor": FLOOR, **({} if alt == "registered" else {"amendment_2_alternative": alt, "amendment_2_rule": ALTS[alt]}),
+            "origins": out_origins}
 
 
-def cmd_build(mode: str, windows: list[str]) -> None:
+def out_dir(mode: str, alt: str = "registered") -> Path:
+    """outputs/e188/<mode>/ for the registered rule and for every confirmation build (whose rule is the adopted one, D-328);
+    outputs/e188/<mode>_amend2/<alt>/ for an amendment 2 alternative on development."""
+    return OUT / mode if alt == "registered" or mode == "confirmation" else OUT / f"{mode}_amend2" / alt
+
+
+def cmd_build(mode: str, windows: list[str], alt: str = "registered", splice: str = "registered") -> None:
     if mode == "confirmation":
         refuse_confirmation(CONFIRMATION, "pipeline/e188_pools.py build --mode confirmation")
+        spec = adopted_specification(ROOT)  # D-328: the confirmation pools are the adopted specification's, nothing else
+        if (alt, splice) != (spec["specification_id"], spec["state_splice"]):
+            raise SystemExit(f"pipeline/e188_pools.py build --mode confirmation: --alt {alt} --state-splice {splice} is not the adopted "
+                             f"specification ({spec['specification_id']}, state series {spec['state_splice']}; pipeline/e188_unlock.py)")
     panel = county_panel()
     types = county_types(panel)
-    sser = state_series()
-    d = OUT / mode
+    sser = state_series(splice)
+    d = out_dir(mode, alt)
     d.mkdir(parents=True, exist_ok=True)
     for wdw in windows:
-        doc = build_window(mode, wdw, panel, types, sser)
+        doc = build_window(mode, wdw, panel, types, sser, alt)
+        if splice != "registered":
+            doc["state_splice"] = splice
         doc["inputs"] = {"early_permits": {"file": str(EARLY.relative_to(ROOT)), "sha256": sha256(EARLY)},
                          "permits": {"file": str(PROCESSED.relative_to(ROOT)), "sha256": sha256(PROCESSED)},
                          "e137_raw": str(INPUTS.relative_to(ROOT)), "sealed": "dropped at load (pipeline/sealed.py), never read"}
@@ -431,17 +512,17 @@ PRODUCTION_FILE = ROOT / "validation/baseline_range_errors_e188.json"
 PRODUCTION_ORIGIN = 2025  # data through 2025; production reports years 2 to 6 (2027-2031, one bridge year)
 
 
-def production_doc(panel: dict, types: dict[str, str], sser: dict, panel_all: dict) -> dict:
+def production_doc(panel: dict, types: dict[str, str], sser: dict, panel_all: dict, alt: str = "registered") -> dict:
     """The production pools: years 2 to 6 (k = 2.5), county residual pools and the state shock pool from every observed
     origin (1994 <= o' <= 2025 - 6), beta fitted on 1995 <= o' <= 2019, and each county's normal u14 at 2025."""
     window = "h2_6"
-    w = WINDOWS[window]
+    B = Builder(window, panel, types, alt)
+    w = B.w
     h = w["h"]
-    B = Builder(window, panel, types)
     pool_os = list(range(1994, PRODUCTION_ORIGIN - h + 1))
     beta = {o: B.fit(list(range(1995, o - h + 1)), "champion")[0] for o in [*pool_os, PRODUCTION_ORIGIN]}
     resid = [x for o in pool_os for x in residual_rows(B.features(o), [B.median_of(r, "champion", {"champion": beta[o]}) for r in B.features(o)])[0]]
-    srows = state_rows(sser, window, range(1984, PRODUCTION_ORIGIN - h + 1))
+    srows = state_rows(sser, window, range(1984, PRODUCTION_ORIGIN - h + 1), alt)
     cp = county_pools(resid)
     normal = {}
     for gid, ser in sorted(panel_all.items()):
@@ -450,16 +531,17 @@ def production_doc(panel: dict, types: dict[str, str], sser: dict, panel_all: di
     return {"experiment": "E-188", "decision": "D-326", "kind": "production pools (two-level form, C2 with C1)", "window": window,
             "k": w["k"], "beta": beta[PRODUCTION_ORIGIN], "last_data_year": PRODUCTION_ORIGIN, "pool_origins": pool_os,
             "county_pools": {"resolve": cp["resolve"], "pools": cp["pools"]}, "state_pool": centred([E["champion"] for (_o, _s, E) in srows]),
-            "normal_u14": normal, "sealed_excluded": {"rule": "pipeline/sealed.py at load"}, "excluded_states_from_pools": sorted(FOUR)}
+            "normal_u14": normal, "sealed_excluded": {"rule": "pipeline/sealed.py at load"}, "excluded_states_from_pools": sorted(FOUR),
+            **({} if alt == "registered" else {"amendment_2_alternative": alt})}
 
 
-def cmd_production() -> None:
+def cmd_production(alt: str = "registered") -> None:
     """Production pools for cli/run.ts --baseline-e188, only after a PASS (registration section 5.5)."""
     if not RESULT.exists() or json.loads(RESULT.read_text()).get("verdict") != "PASS":
         raise SystemExit("pipeline/e188_pools.py production: refused; validation/accuracy/e188_result.json does not record a PASS (production stays at freeze-3)")
     refuse_confirmation(CONFIRMATION, "pipeline/e188_pools.py production")
     panel = county_panel()
-    doc = production_doc(panel, county_types(panel), state_series(), county_panel(include_four=True))
+    doc = production_doc(panel, county_types(panel), state_series(), county_panel(include_four=True), alt)
     PRODUCTION_FILE.write_text(json.dumps(doc) + "\n")
     print(f"wrote {PRODUCTION_FILE.relative_to(ROOT)}")
 
@@ -494,22 +576,30 @@ def cmd_record_inputs(source: Path) -> None:
     print(f"recorded {len(files)} files in {INPUTS.relative_to(ROOT)}")
 
 
-def main() -> int:
+def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
     b.add_argument("--mode", choices=["development", "confirmation"], required=True)
     b.add_argument("--window", choices=list(WINDOWS), action="append")
-    sub.add_parser("production")
+    b.add_argument("--alt", choices=list(ALTS), default="registered", help="amendment 2 (DRAFT, D-327 pending): point-rule alternative; default the registered rule")
+    b.add_argument("--state-splice", choices=list(STATE_SPLICES), default="registered",
+                   help="D-328 (off by default): the state series rule for the state shock pool; ratio_1993 is the fix of docs/FREEZE-4-AMENDMENT-2-DIAGNOSIS.md section 9")
+    pr = sub.add_parser("production")
+    pr.add_argument("--alt", choices=list(ALTS), default="registered", help="amendment 2 point rule (only once D-327 is decided)")
     ri = sub.add_parser("record-inputs")
     ri.add_argument("--source", required=True, help="the other checkout's data/raw_asof/e137 folder (files already copied here)")
-    a = ap.parse_args()
+    return ap
+
+
+def main() -> int:
+    a = parser().parse_args()
     if a.cmd == "build":
-        cmd_build(a.mode, a.window or list(WINDOWS))
+        cmd_build(a.mode, a.window or list(WINDOWS), a.alt, a.state_splice)
     elif a.cmd == "record-inputs":
         cmd_record_inputs(Path(a.source).expanduser())
     else:
-        cmd_production()
+        cmd_production(a.alt)
     return 0
 
 
