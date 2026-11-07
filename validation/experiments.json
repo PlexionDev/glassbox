@@ -6610,6 +6610,18 @@
      "does_not_change": "the registration file, amendment 1, gating components, thresholds, salt, seed, sample sizes or judgment values",
      "recorded_before_scoring": true,
      "before_any_download_or_measured_value": true
+    },
+    "amendment_3": {
+     "date": "2026-11-06",
+     "file": "validation/accuracy/e185_amendment_3.json",
+     "sha256": "0812a1e0a67b515186bed0fd4a4f51d2b578fd6ab80903c43c15b64daf295b5e",
+     "why": "D-321 (Paul, 2026-11-06, \"B,a\"): the A1/A2 lots are drawn at the scoring commit with the registered seed, blind to the stack's verdict, because the counts-only rule and the held score bar reading test-county parcel ids before scoring",
+     "what": [
+      "leakage note 4: drawn at the scoring commit by a procedure fixed now (ordering, sampling function, stratum allocation), the draw file and its SHA-256 the first commit of scoring",
+      "steps 4, 5 and 8 (not available): A1 and A2 INSUFFICIENT EVIDENCE"
+     ],
+     "does_not_change": "the registration file, amendments 1 and 2, thresholds, combine rule, A1/A2 sample sizes, seed, split or judgment values",
+     "recorded_before_scoring": true
     }
    }
   },

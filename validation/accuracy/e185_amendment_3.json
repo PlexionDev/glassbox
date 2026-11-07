@@ -1,0 +1,60 @@
+{
+ "experiment": "E-185",
+ "amendment": 3,
+ "kind": "dated amendment before scoring (A1/A2 draw timing and procedure)",
+ "date": "2026-11-06",
+ "decision": "D-321",
+ "ruling": "Paul (2026-11-06), verbatim: \"B,a\" (decision 2, (a): draw the lots at the scoring commit, using the registered seed, blind to the stack's verdict; decision 1, (b): keep the easement files quarantined)",
+ "registration": "validation/registrations/e185_registration.json",
+ "registration_sha256": "57b8e4086cb4e1f10e4ae69017fd8e43b518a4ba2163dddc2dbc98b1678272d9",
+ "registration_unchanged": true,
+ "previous_amendments": [
+  {
+   "file": "validation/accuracy/e185_amendment_1.json",
+   "sha256": "ea7c5418df0f36146dc4dbd3c8ac94f48702a26f8e82e54a7302ac4734d3c664"
+  },
+  {
+   "file": "validation/accuracy/e185_amendment_2.json",
+   "sha256": "6543d63344b91f381c9895e646abf355f9eaceb03e6b106ae48d7835fc95d707"
+  }
+ ],
+ "protocol": "validation/protocol_v2.json",
+ "protocol_version": "2.3",
+ "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
+ "nothing_scored": true,
+ "gating_thresholds_changed": false,
+ "why": "under clarification 2 (D-297: Part A uses count and statistics queries only, no parcel record) and the held score (D-316 decision 2), drawing lots needs test-county parcel ids, which cannot be read before scoring; the registration's leakage note 4 says the sample is drawn before the stack runs, so drawing at the scoring commit is a dated change from it",
+ "changes": {
+  "leakage_note_4": {
+   "registered": "the hand-check sheet shows the lot and sources, not the stack's verdict; the sample is drawn before the stack runs",
+   "as_amended": "the sample is drawn at the scoring commit, by the procedure below fixed now, before the reviewer sees anything; the sheet shows the lot and the sources, never the stack's verdict"
+  }
+ },
+ "rule": {
+  "when": "at the E-185 scoring commit, after the refusing reader unlocks (pipeline/parta/reader.py scoring_unlocked) and before any verdict or sheet is shown to the reviewer",
+  "what": "per measured step (1 zoning, 3, 4, 6, 7 measured, 8; step 5 counted lots; step 7 counted lots for ADUs): 100 lots the step removed or counted (A1); one sample of 400 lots the stack kept in L8, shared by every step (A2)",
+  "where": "the 8 test counties of amendment 2: 42001, 42015, 42017, 42019, 42041, 42063, 42101, 42121",
+  "seed": 20261025,
+  "strata": "the county's density class (rural, suburban, urban; model/src/eligibility.ts thresholds, as in the L0 build)",
+  "lot_id": "<county geoid>:<object id of the parcel layer the Part C audit chose>",
+  "ordering": "each pool sorted by county geoid, then by object id as an integer when every id in the pool is all digits, else as a string",
+  "allocation": "per pool, to strata in the order rural, suburban, urban, in proportion to each stratum's share of the pool by largest remainder (Hamilton); ties to the earlier stratum; each stratum capped at its size, with the excess to the next largest remainder; the whole pool when it is smaller than the sample",
+  "sampling": "within a stratum, Python random.Random(s).sample(sorted ids, n), s = int(sha256('20261025|<step>|<pool>|<stratum>').hexdigest()[:12], 16), with pool 'removed' and step the step number, or pool and step both 'kept' for the shared kept sample; the whole stratum when it has fewer lots than n",
+  "sheets": "per step the removed and kept samples are merged and shuffled with random.Random(int(sha256('20261025|sheet|<step>').hexdigest()[:12], 16)).shuffle; the sheet shows lot id, county and the sources to check (the step's primary layer, the parcel record, public-domain aerial imagery), never the pool or the stack's verdict",
+  "first_commit_of_scoring": "validation/parta/handcheck/draw.json (the key) and its SHA-256 are the first commit of scoring, before any verdict is shown",
+  "code": {
+   "path": "pipeline/parta/handcheck_draw.py",
+   "sha256": "5c9b3b8fc4f22a79be1bc40ea8c612f550360f42277409c35126d3bdb757e7dd",
+   "refuses": "raises ScoringLocked unless scoring_unlocked() holds (tests/python/test_parta_handcheck_draw.py)"
+  }
+ },
+ "not_available_steps": {
+  "steps": [
+   4,
+   5,
+   8
+  ],
+  "result": "A1 and A2 for steps 4, 5 and 8 are INSUFFICIENT EVIDENCE while they are not available (no removed or counted lots); the same holds for any measured step with no removed lot at scoring"
+ },
+ "unchanged": "the registration file and amendments 1 and 2; the A1 to A4 thresholds, the combine rule, the A1 and A2 sample sizes (100 and 400), the seed, the split, the judgment values and every freeze-3 value"
+}
