@@ -1,0 +1,25 @@
+{
+ "experiment": "E-188",
+ "kind": "start marker of the one confirmation run (D-328): written before any confirmation computation",
+ "started_utc": "2026-11-07T22:57:52+00:00",
+ "git_head": "6d42fa6293d647d85d642e4650ea25ee8d23ab26",
+ "unlock_sha256": "fe07c9c5507d74d67b999962700c99e91b36561fe36865d2a1b0647b758ea0e5",
+ "specification": {
+  "specification_id": "c5_within",
+  "state_splice": "ratio_1993",
+  "state_regime": "last3_vs_normal",
+  "c5_gap": "state_demeaned",
+  "no_worse_cap": "margin_plus_1645se",
+  "c4_trough_guard": "below_normal_negative_g",
+  "source": "validation/accuracy/e188_amendment_2.json"
+ },
+ "rule": "while this file or validation/accuracy/e188_result.json exists, pipeline/e188_score.py refuses; recovery only by an explicit decision (pipeline/e188_score.py header)",
+ "recovery": {
+  "recovers_marker_sha256": "ae4280c8f882fd84fd0ff4e4c3506d3e1354a7cfe44e3bc030164f7bdbb6821f",
+  "decision": "D-333",
+  "reason": "The first scoring run (marker started 2026-11-07T22:33:12Z at 34a61d70) stopped before any confirmation computation: the commit hook's gitleaks scan (Rules Gate R1, generic-api-key) read two SHA-256 values in the unlock, keyed by pipeline/citation_access.py and pipeline/source_access.py, as keys, so the start-marker commit was refused and the scorer exited with 'the start marker could not be committed; nothing was computed'. No confirmation output exists (outputs/e188/confirmation/ was never created) and no confirmation origin was read. Fix: .gitleaks.toml allows only bare 64-hex SHA-256 values in the E-188 unlock and marker files (tested: a planted token in the same file is still caught; the same hashes in any other file are still flagged).",
+  "old_marker": "validation/accuracy/e188_scoring_started_ae4280c8f882.json",
+  "old_outputs": null,
+  "recovery_file_sha256": "5d6f7c5a80228666b952685f0a6c1e27ec7b4a532e111aa883893e35ece01efe"
+ }
+}
