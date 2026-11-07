@@ -668,6 +668,7 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
     // D-241: the district split every run behind the bundle carries (all the same, or none)
     ...(alloc ? { allocation_experiment: alloc.experiment } : {}),
     note: (overlayNote ? overlayNote + " " : "") + districtNote(alloc) + " " + shapeNote,
+    ...(answers.ranges ? { ranges: { decision: answers.ranges.decision, label: answers.ranges.label } } : {}), // D-336
     // D-246: measures shown as "not assessed", never as a value
     not_assessed: [NOT_ASSESSED_BALANCE],
     ...(differences.length ? { differences: differences.map(({ districts: _d, ...x }) => x) } : {}),
@@ -713,6 +714,12 @@ function main(): void {
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true });
     const answers = buildAnswers(cfg, s, runs, created, s.districts ? "districts" : null, loadLabelInputs(cfg, s.abbr));
+    // D-336: every run behind a bundle carries its range layer (baseline.ranges); all must agree, and the label goes with
+    // every range the app shows. The freeze-3 current-law range stays beside it as a labelled comparison.
+    const layers = [...new Set(Object.values(runs).map((r) => JSON.stringify({ decision: r.run.baseline?.ranges?.decision ?? "E-036", label: r.run.baseline?.ranges?.label ?? "Ranges: freeze-3 (E-036)." })))];
+    if (layers.length !== 1) throw new Error(`${s.abbr}: the runs behind the bundle use different range layers (${layers.join(" / ")})`);
+    const f3c = Object.values(runs).map((r) => r.run.baseline?.ranges?.freeze3_comparison?.five_year_total).find(Boolean);
+    answers.ranges = { ...(JSON.parse(layers[0]!) as { decision: string; label: string }), ...(f3c ? { freeze3_baseline_five_year: { p10: f3c.p10, p50: f3c.p50, p90: f3c.p90 } } : {}) };
     writeFileSync(join(dir, "answers.json"), JSON.stringify(answers) + "\n");
     if (s.districts) {
       const sd = s.districts.shapes ? join(ROOT, s.districts.shapes) : null;

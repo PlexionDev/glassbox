@@ -66,7 +66,8 @@ SOURCES = {"hum": "validation/humming.json", "card": "validation/calibration_car
            # D-312: the builder-economics reality check (limit 69): the G0 rerun under D-311 and the withdrawn D-309 run
            "g0": "validation/builder_econ/g0_after_r3_d311.json", "g0old": "validation/builder_econ/g0_after_r3.json",
            "diag": "validation/builder_econ/diagnosis_ranking.json",  # D-314: finding (c), diagnostic, development data, not a test
-           "e188": "validation/accuracy/e188_result.json"}  # D-332: the E-188 confirmation result, scored once (never edited)
+           "e188": "validation/accuracy/e188_result.json",
+           "d336": "validation/d336/diagnostic.json"}  # D-336: the ranges-only arm on the spent E-188 rows (diagnostic, not a test)  # D-332: the E-188 confirmation result, scored once (never edited)
 CASE_NAMES = {"ca_adu_2017": "California ADU laws", "mpls_2040_2019": "Minneapolis's citywide plan (three homes and parking)",
               "nh_adu_2017": "New Hampshire ADU law", "portland_rip_2020": "Portland Residential Infill Project",
               "houston_lot_size_2013": "Houston minimum lot size", "austin_home_2023": "Austin HOME"}
@@ -434,6 +435,17 @@ def card_known_terms(t: dict) -> dict:
 def render_card(c: Ctx) -> str:
     card = json.loads(CARD.read_text())
     card["known_terms_problems"] = card_known_terms(c.s["terms"].data)
+    d = c.s["d336"].data  # D-336: the published ranges since the ruling, and what this card's figures score
+    card["production_ranges"] = {
+        "decision": "D-336", "label": D336_LABEL,
+        "statement": ("The coverage figures on this card score freeze-3's ranges (retrocasts and back-tests, which run as of past dates with "
+                      "freeze-3's range layer). Production now publishes the D-336 ranges: freeze-3's medians with the E-188 range layer. "
+                      "Their only readings are on the spent E-188 rows, a diagnostic chosen after the confirmation result, not a test; "
+                      "the 2026 year-to-date check (E-189) scores them on permits not yet seen."),
+        "diagnostic": {"source": "validation/d336/diagnostic.json", "label": d["label"],
+                       "coverage_80": {m: {w: {lv: {"d336": d[m][w][lv]["d336"]["coverage_80"], "freeze3": d[m][w][lv]["freeze3"]["coverage_80"]}
+                                                for lv in ("county", "state")} for w in ("y1_5", "y2_6")} for m in ("confirmation", "development")}},
+    }
     return json.dumps(card, indent=1, ensure_ascii=False) + "\n"
 
 
@@ -568,8 +580,9 @@ def e188_production(c: Ctx) -> list:
             _cov(c, "y1_5", "freeze3", "county"), " of county outcomes and ", _cov(c, "y1_5", "freeze3", "state"), " of state outcomes for ",
             Lit("e188", "years 1 to 5"), ", and ", _cov(c, "y2_6", "freeze3", "county"), " and ", _cov(c, "y2_6", "freeze3", "state"),
             " for ", Lit("e188", "years 2 to 6"), ". At state level that is below the ", Lit("e188", "70 to 90%"),
-            " band: in a period that runs into a bust, ", F3W, "'s state ranges are too narrow. This is a limit of the published model, "
-            "which is unchanged; on the later origins of docs/HUMMING.md (criterion one) the same state ranges hold more than the band."]
+            " band: in a period that runs into a bust, ", F3W, "'s state ranges are too narrow. This is a limit of the ", F3W, " ranges; on the later origins of docs/HUMMING.md "
+            "(criterion one) the same state ranges hold more than the band. Since ", Lit("ref", "D-336"), " the published medians are still ", F3W,
+            "'s and the published ranges are the ", Lit("ref", "D-336"), " ranges (", Lit("ref", "limit 72"), ")."]
 
 
 def ma_e188(c: Ctx) -> str:
@@ -595,13 +608,68 @@ def e188_weakness(c: Ctx) -> str:
                                     "so it is not adopted."])
 
 
+# ------------------------------------------------------------------------------------------- D-336 ranges
+
+D336_LABEL = ("Ranges: D-336, adopted after the E-188 confirmation result; not independently confirmed; being tested on 2026 "
+              "year-to-date permits (E-189).")
+D336_DIAG = "chosen after the confirmation result; diagnostic, not a test"
+
+
+def _d336_ok(c: Ctx) -> None:
+    """The facts the D-336 text states in words; a change in the diagnostic file stops the generator (rewrite the text)."""
+    d = c.s["d336"]
+    if d.v("/decision") != "D-336" or d.v("/label") != D336_DIAG:
+        raise SystemExit("validation/d336/diagnostic.json is not the D-336 diagnostic: rewrite the D-336 text")
+    for m in ("confirmation", "development"):
+        for w in ("y1_5", "y2_6"):
+            x = d.v(f"/{m}/{w}")
+            if not x["county"]["d336"]["wis"] < x["county"]["freeze3"]["wis"]:
+                raise SystemExit("D-336 county WIS is not below freeze-3's on every reading: rewrite the D-336 text")
+            if not x["state"]["d336"]["coverage_80"] > 0.85:
+                raise SystemExit("D-336 state 80% coverage is not above 85% on every reading: rewrite the D-336 text")
+    worse = sum(d.v(f"/{m}/{w}/state/d336/wis") > d.v(f"/{m}/{w}/state/freeze3/wis") for m in ("confirmation", "development") for w in ("y1_5", "y2_6"))
+    if worse != 3:
+        raise SystemExit(f"D-336 state WIS is worse than freeze-3's on {worse} of 4 readings, not 3: rewrite the D-336 text")
+
+
+def _dc(c: Ctx, m: str, w: str, level: str, arm: str) -> object:
+    return c.n("d336", f"/{m}/{w}/{level}/{arm}/coverage_80", "pct", dp=1)
+
+
+def d336_ranges(c: Ctx) -> str:
+    _d336_ok(c)
+    y15, y26 = Lit("e188", "years 1 to 5"), Lit("e188", "years 2 to 6")
+    segs = [Lit("d336", D336_LABEL), " Under ", Lit("ref", "D-336"), " production keeps ", F3W, "'s medians, byte for byte, and takes only the range "
+            "layer of the ", Lit("ref", "E-188"), " candidate: ranges mapped on ", Lit("d336", "log(x + 1)"), " (", _ck("C1"), ") and built from a county residual by county type "
+            "and as-of size band plus one state shock per state and draw, shared by the state's counties (", _ck("C2"), "), every pool made of ",
+            F3W, "'s own errors (", Lit("ref", "pipeline/d336_ranges.py"), "). There is no momentum (", _ck("C4"), "), which caused every ", Lit("ref", "E-188"),
+            " failure. The homes a reform adds keep ", F3W, "'s draws. ",
+            "Readings on the spent ", Lit("ref", "E-188"), " rows (", Lit("d336", D336_DIAG), "; nothing was chosen from them): on the confirmation rows, county ",
+            Lit("interval", "80%"), " ranges held ", _dc(c, "confirmation", "y1_5", "county", "d336"), " and ", _dc(c, "confirmation", "y2_6", "county", "d336"),
+            " of outcomes for ", y15, " and ", y26, " (", F3W, ": ", _dc(c, "confirmation", "y1_5", "county", "freeze3"), " and ",
+            _dc(c, "confirmation", "y2_6", "county", "freeze3"), "), with county WIS ", c.n("d336", "/confirmation/y1_5/county_wis_gain_vs_freeze3", "pct", dp=1),
+            " and ", c.n("d336", "/confirmation/y2_6/county_wis_gain_vs_freeze3", "pct", dp=1), " lower; state ranges held ",
+            _dc(c, "confirmation", "y1_5", "state", "d336"), " and ", _dc(c, "confirmation", "y2_6", "state", "d336"), " (", F3W, ": ",
+            _dc(c, "confirmation", "y1_5", "state", "freeze3"), " and ", _dc(c, "confirmation", "y2_6", "state", "freeze3"), "). On the development rows "
+            "(origins seen before), county ranges held ", _dc(c, "development", "y1_5", "county", "d336"), " and ", _dc(c, "development", "y2_6", "county", "d336"),
+            " and state ranges ", _dc(c, "development", "y1_5", "state", "d336"), " and ", _dc(c, "development", "y2_6", "state", "d336"), " (", F3W, ": ",
+            _dc(c, "development", "y1_5", "state", "freeze3"), " and ", _dc(c, "development", "y2_6", "state", "freeze3"), "). The state ranges are too wide "
+            "for an ", Lit("interval", "80%"), " range: they held well over the target in every reading, and their state WIS is worse than ", F3W,
+            "'s in three of the four readings. Source: ", Lit("ref", "validation/d336/diagnostic.json"), "."]
+    return md(segs)
+
+
+d336_disclosures = d336_weakness = d336_ranges
+
+
 BLOCKS = {OVERVIEW: {**{name: run_id_block(src) for name, src in RUN_ID_BLOCKS.items()}, "overview_humming": overview_humming, "overview_range": overview_range, "overview_read": overview_read,
                      "overview_sobol": overview_sobol, "overview_mm_sensitivity": overview_mm_sensitivity},
-          MA: {"ma_retrocasts": ma_retrocasts, "ma_terms_limit": ma_terms_limit, "ma_builder_g0": ma_builder_g0, "ma_e188": ma_e188},
+          MA: {"ma_retrocasts": ma_retrocasts, "ma_terms_limit": ma_terms_limit, "ma_builder_g0": ma_builder_g0, "ma_e188": ma_e188, "ma_d336": d336_ranges},
           PARTA: {"parta_terms": parta_terms},
           V2SPEC: {"v2_truth_terms": v2_truth_terms},
           F4REG: {"e188_registration": e188_registration}, F4IMP: {"e188_implementation": e188_implementation},
-          DISCLOSURES: {"e188_disclosures": e188_disclosures}, WEAKNESSES: {"e188_weakness": e188_weakness}}
+          DISCLOSURES: {"e188_disclosures": e188_disclosures, "d336_disclosures": d336_disclosures},
+          WEAKNESSES: {"e188_weakness": e188_weakness, "d336_weakness": d336_weakness}}
 
 
 RUN_SOURCES = ("run", "nh", "hb2186", "sb1346", "hb2185", "levers")

@@ -1131,5 +1131,60 @@
     "limit": "docs/MODEL_AND_ASSUMPTIONS.md limit 67"
    }
   ]
+ },
+ "production_ranges": {
+  "decision": "D-336",
+  "label": "Ranges: D-336, adopted after the E-188 confirmation result; not independently confirmed; being tested on 2026 year-to-date permits (E-189).",
+  "statement": "The coverage figures on this card score freeze-3's ranges (retrocasts and back-tests, which run as of past dates with freeze-3's range layer). Production now publishes the D-336 ranges: freeze-3's medians with the E-188 range layer. Their only readings are on the spent E-188 rows, a diagnostic chosen after the confirmation result, not a test; the 2026 year-to-date check (E-189) scores them on permits not yet seen.",
+  "diagnostic": {
+   "source": "validation/d336/diagnostic.json",
+   "label": "chosen after the confirmation result; diagnostic, not a test",
+   "coverage_80": {
+    "confirmation": {
+     "y1_5": {
+      "county": {
+       "d336": 0.8459,
+       "freeze3": 0.7408
+      },
+      "state": {
+       "d336": 0.9556,
+       "freeze3": 0.6444
+      }
+     },
+     "y2_6": {
+      "county": {
+       "d336": 0.8297,
+       "freeze3": 0.7017
+      },
+      "state": {
+       "d336": 0.8978,
+       "freeze3": 0.4889
+      }
+     }
+    },
+    "development": {
+     "y1_5": {
+      "county": {
+       "d336": 0.8496,
+       "freeze3": 0.7753
+      },
+      "state": {
+       "d336": 0.9223,
+       "freeze3": 0.8108
+      }
+     },
+     "y2_6": {
+      "county": {
+       "d336": 0.8353,
+       "freeze3": 0.7712
+      },
+      "state": {
+       "d336": 0.8978,
+       "freeze3": 0.7883
+      }
+     }
+    }
+   }
+  }
  }
 }

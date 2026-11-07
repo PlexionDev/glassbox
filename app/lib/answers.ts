@@ -193,6 +193,8 @@ export interface AnswersFile {
   /** State Data Availability Ledger tier the confidence label used. */
   data_tier: string;
   runs: Record<string, RunRef>;
+  /** D-336: the range layer every range in this bundle comes from, with the label shown wherever a range is shown. */
+  ranges?: { decision: string; label: string; freeze3_baseline_five_year?: Quant | null };
   context: {
     baseline_five_year: Quant;
     manufactured_placed_five_year: Quant | null;

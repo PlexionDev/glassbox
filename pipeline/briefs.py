@@ -706,7 +706,8 @@ def headline(c: Ctx, r: str, base: str, subject: list[Seg], noun: str = "additio
 
 
 def reproduce_line(c: Ctx, full_href: str | None) -> list[Seg]:
-    segs: list[Seg] = ["Reproduce: run ", c.n("run", "/run_id", "str", code=True), ", model code ",
+    # D-336: the label every range carries, read from the run (baseline.ranges.label)
+    segs: list[Seg] = [c.n("run", "/baseline/ranges/label", "str"), " Reproduce: run ", c.n("run", "/run_id", "str", code=True), ", model code ",
                        c.n("run", "/reproduce/model_code_sha256", "str", code=True), ": ",
                        c.n("run", "/reproduce/command", "str", code=True), "."]
     if full_href:

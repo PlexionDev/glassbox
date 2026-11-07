@@ -4,39 +4,109 @@
  "total": 7,
  "states": {
   "12": {
-   "status": "match",
-   "report": "match",
-   "seconds": 8
+   "status": "accepted (D-336)",
+   "report": "accepted (D-336)",
+   "changed": {
+    "baseline_p10": [
+     892086,
+     421833
+    ],
+    "baseline_p90": [
+     1135030,
+     1402370
+    ]
+   },
+   "seconds": 13.3
   },
   "33": {
-   "status": "match",
-   "report": "match",
-   "seconds": 4.8
+   "status": "accepted (D-336)",
+   "report": "accepted (D-336)",
+   "changed": {
+    "baseline_p10": [
+     21599,
+     15246
+    ],
+    "baseline_p90": [
+     39627,
+     39157
+    ]
+   },
+   "seconds": 5.3
   },
   "39": {
-   "status": "match",
-   "report": "match",
-   "seconds": 8.6
+   "status": "accepted (D-336)",
+   "report": "accepted (D-336)",
+   "changed": {
+    "baseline_p10": [
+     147757,
+     92702
+    ],
+    "baseline_p90": [
+     231266,
+     272698
+    ]
+   },
+   "seconds": 9.7
   },
   "42": {
-   "status": "match",
-   "report": "match",
-   "seconds": 8.8
+   "status": "accepted (D-336)",
+   "report": "accepted (D-336)",
+   "changed": {
+    "baseline_p10": [
+     121085,
+     80495
+    ],
+    "baseline_p90": [
+     173023,
+     212221
+    ]
+   },
+   "seconds": 9.9
   },
   "48": {
-   "status": "match",
-   "report": "match",
-   "seconds": 18.2
+   "status": "accepted (D-336)",
+   "report": "accepted (D-336)",
+   "changed": {
+    "baseline_p10": [
+     1062610,
+     502576
+    ],
+    "baseline_p90": [
+     1447840,
+     1754970
+    ]
+   },
+   "seconds": 19.6
   },
   "53": {
-   "status": "match",
-   "report": "match",
-   "seconds": 6.2
+   "status": "accepted (D-336)",
+   "report": "accepted (D-336)",
+   "changed": {
+    "baseline_p10": [
+     170688,
+     86203
+    ],
+    "baseline_p90": [
+     266746,
+     303912
+    ]
+   },
+   "seconds": 6.7
   },
   "06": {
-   "status": "match",
-   "report": "match",
-   "seconds": 7.6
+   "status": "accepted (D-336)",
+   "report": "accepted (D-336)",
+   "changed": {
+    "baseline_p10": [
+     493701,
+     341686
+    ],
+    "baseline_p90": [
+     825723,
+     867944
+    ]
+   },
+   "seconds": 8.3
   }
  }
 }

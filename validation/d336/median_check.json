@@ -1,0 +1,167 @@
+{
+ "decision": "D-336",
+ "what": "Check 1 before the default switch: every median (every JSON field named p50, inside or outside a quantiles object) of runs with the D-336 ranges against the same runs of the unchanged base commit 9c611fd6 (freeze-3 ranges), byte for byte (tools/d336_compare.py). Washington's state figures are not printed (tool rule).",
+ "base_commit": "9c611fd6",
+ "all_medians_byte_identical": true,
+ "runs": {
+  "golden_42": {
+   "settings": "golden live settings (300 draws, sensitivity 60 draws)",
+   "medians_compared": 41336,
+   "median_mismatches": 0,
+   "range_ends_changed": 27037,
+   "range_ends_compared": 82762,
+   "state_five_year_total": {
+    "freeze3": {
+     "p10": 121085,
+     "p50": 137478,
+     "p90": 173023
+    },
+    "d336": {
+     "p10": 80495,
+     "p50": 137478,
+     "p90": 212221
+    }
+   }
+  },
+  "golden_33": {
+   "settings": "golden live settings (300 draws, sensitivity 60 draws)",
+   "medians_compared": 19878,
+   "median_mismatches": 0,
+   "range_ends_changed": 12682,
+   "range_ends_compared": 39830,
+   "state_five_year_total": {
+    "freeze3": {
+     "p10": 21599,
+     "p50": 26898,
+     "p90": 39627
+    },
+    "d336": {
+     "p10": 15246,
+     "p50": 26898,
+     "p90": 39157
+    }
+   }
+  },
+  "golden_06": {
+   "settings": "golden live settings (300 draws, sensitivity 60 draws)",
+   "medians_compared": 21187,
+   "median_mismatches": 0,
+   "range_ends_changed": 13614,
+   "range_ends_compared": 42448,
+   "state_five_year_total": {
+    "freeze3": {
+     "p10": 493701,
+     "p50": 596138,
+     "p90": 825723
+    },
+    "d336": {
+     "p10": 341686,
+     "p50": 596138,
+     "p90": 867944
+    }
+   }
+  },
+  "golden_48": {
+   "settings": "golden live settings (300 draws, sensitivity 60 draws)",
+   "medians_compared": 61404,
+   "median_mismatches": 0,
+   "range_ends_changed": 33772,
+   "range_ends_compared": 122898,
+   "state_five_year_total": {
+    "freeze3": {
+     "p10": 1062609,
+     "p50": 1208887,
+     "p90": 1447836
+    },
+    "d336": {
+     "p10": 502576,
+     "p50": 1208887,
+     "p90": 1754965
+    }
+   }
+  },
+  "golden_12": {
+   "settings": "golden live settings (300 draws, sensitivity 60 draws)",
+   "medians_compared": 26537,
+   "median_mismatches": 0,
+   "range_ends_changed": 17523,
+   "range_ends_compared": 53148,
+   "state_five_year_total": {
+    "freeze3": {
+     "p10": 892086,
+     "p50": 989016,
+     "p90": 1135028
+    },
+    "d336": {
+     "p10": 421833,
+     "p50": 989016,
+     "p90": 1402365
+    }
+   }
+  },
+  "golden_39": {
+   "settings": "golden live settings (300 draws, sensitivity 60 draws)",
+   "medians_compared": 27285,
+   "median_mismatches": 0,
+   "range_ends_changed": 16464,
+   "range_ends_compared": 54644,
+   "state_five_year_total": {
+    "freeze3": {
+     "p10": 147757,
+     "p50": 172573,
+     "p90": 231266
+    },
+    "d336": {
+     "p10": 92702,
+     "p50": 172573,
+     "p90": 272698
+    }
+   }
+  },
+  "golden_53": {
+   "settings": "golden live settings (300 draws, sensitivity 60 draws)",
+   "medians_compared": 15985,
+   "median_mismatches": 0,
+   "range_ends_changed": 10562,
+   "range_ends_compared": 32044
+  },
+  "production_42": {
+   "settings": "production draws (5,000; sensitivity skipped)",
+   "medians_compared": 41325,
+   "median_mismatches": 0,
+   "range_ends_changed": 27009,
+   "range_ends_compared": 82762,
+   "state_five_year_total": {
+    "freeze3": {
+     "p10": 120694,
+     "p50": 138620,
+     "p90": 169533
+    },
+    "d336": {
+     "p10": 79293,
+     "p50": 138620,
+     "p90": 211867
+    }
+   }
+  },
+  "production_33": {
+   "settings": "production draws (5,000; sensitivity skipped)",
+   "medians_compared": 19867,
+   "median_mismatches": 0,
+   "range_ends_changed": 12078,
+   "range_ends_compared": 39830,
+   "state_five_year_total": {
+    "freeze3": {
+     "p10": 21278,
+     "p50": 26678,
+     "p90": 37232
+    },
+    "d336": {
+     "p10": 14599,
+     "p50": 26678,
+     "p90": 40177
+    }
+   }
+  }
+ }
+}

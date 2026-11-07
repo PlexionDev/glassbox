@@ -87,6 +87,7 @@ INPUTS = [
     "validation/builder_rule.json",
     "validation/scoring_v4/benchmarks_h1_5.json", "validation/scoring_v4/humming_rows_h1_5.json",
     "validation/scoring_v4/benchmarks_h2_6.json", "validation/scoring_v4/humming_rows_h2_6.json", "validation/scoring_v4/manifest.json",
+    "validation/accuracy/e188_result.json", "validation/d336/diagnostic.json",  # E-188 result and the D-336 ranges (registration 5.5)
 ]
 EVAL = "validation/experiments/d207/eval_breakdowns.json"  # D-207: coverage and WIS by horizon, size, type and phase (reporting only)
 COUNTY_BENCHMARK = "last3"  # D-146: the 3-year average at county level (Paul, 2026-10-17)
@@ -1179,6 +1180,18 @@ def markdown(doc: dict) -> str:
         o.append(f"| {x['id']} | {x['name']} | **{x['status']}** | {x['summary']} |")
     s = doc["summary"]
     o += ["", f"Summary: {s[MET]} met, {s[NOT_MET]} not met, {s[NYM]} not yet measurable.", ""]
+    e = doc.get("e188")
+    if e:
+        pc = lambda x: f"{100 * x:.1f}%"  # noqa: E731
+        f3, d3 = e["freeze3_coverage_80"], e["d336"]["confirmation_coverage_80"]
+        o += ["### E-188 confirmation result and the D-336 ranges (registration section 5.5; reported, not gating)", "",
+              f"E-188 verdict: **{e['verdict']}** (scored once, {e['mode']}; failed checks {', '.join(e['failed_checks'])}; "
+              f"{e['source']}). {e['note']}.", "",
+              f"Freeze-3's 80% coverage on county origins {e['confirmation_origins'][0]}-{e['confirmation_origins'][-1]}: county "
+              f"{pc(f3['y1_5']['county'])} (years 1 to 5) and {pc(f3['y2_6']['county'])} (years 2 to 6); state {pc(f3['y1_5']['state'])} and "
+              f"{pc(f3['y2_6']['state'])}, below the 70-90% band at state level (limit 71).", "",
+              f"{e['d336']['label']} On the same spent rows ({e['d336']['diagnostic_label']}): county {pc(d3['y1_5']['county'])} and "
+              f"{pc(d3['y2_6']['county'])}; state {pc(d3['y1_5']['state'])} and {pc(d3['y2_6']['state'])} ({e['d336']['source']}; limit 72).", ""]
     c1 = c[0]
     o += ["## 1. Calibration", "", c1["target"] + ".", ""]
     safe = [r for r in c1["rows"] if r["source"] == SRC_ROLLING and r["horizon"] == "five-year total" and r["breakdown"] == "all"]
@@ -1479,6 +1492,31 @@ def scoring_v4() -> dict:
     return out
 
 
+# --------------------------------------------------------------------------- E-188 result and the D-336 ranges (reported)
+
+D336_LABEL = ("Ranges: D-336, adopted after the E-188 confirmation result; not independently confirmed; being tested on 2026 "
+              "year-to-date permits (E-189).")
+
+
+def e188_note() -> dict:
+    """E-188 registration 5.5: the confirmation FAIL disclosed here, with freeze-3's own coverage on county origins 1995-2004
+    (read from validation/accuracy/e188_result.json, never edited) and the D-336 ranges that production now publishes
+    (validation/d336/diagnostic.json: a diagnostic chosen after the confirmation result, not a test). Sets no status."""
+    r = _load("validation/accuracy/e188_result.json")
+    d = _load("validation/d336/diagnostic.json")
+    cov = lambda w, who, lv: r["humming_criteria"][w][who]["1_calibration"][lv]["coverage_80"]  # noqa: E731
+    return {"experiment": "E-188", "decision": "D-332", "gating": False, "source": "validation/accuracy/e188_result.json",
+            "verdict": r["verdict"], "mode": r["mode"], "failed_checks": r["gate_result"]["failed_checks"],
+            "confirmation_origins": r["inputs"]["y1_5"]["origins"],
+            "freeze3_coverage_80": {w: {lv: cov(w, "freeze3", lv) for lv in ("county", "state")} for w in ("y1_5", "y2_6")},
+            "candidate_coverage_80": {w: {lv: cov(w, "champion", lv) for lv in ("county", "state")} for w in ("y1_5", "y2_6")},
+            "d336": {"decision": "D-336", "label": D336_LABEL, "source": "validation/d336/diagnostic.json", "diagnostic_label": d["label"],
+                     "confirmation_coverage_80": {w: {lv: d["confirmation"][w][lv]["d336"]["coverage_80"] for lv in ("county", "state")} for w in ("y1_5", "y2_6")}},
+            "note": ("E-188 (freeze-4) was scored once on county origins 1995-2004 and failed; freeze-4 is not adopted. Its range layer alone "
+                     "is published under D-336 on freeze-3's medians. The criteria above read freeze-3's committed back-tests and are "
+                     "unchanged by D-336, whose ranges are not yet scored on unseen data")}
+
+
 # Why an input hash changed without a humming rerun (P0 check; hashes refreshed on 2026-10-21, contents not inspected for it).
 INPUT_NOTES = {
     "validation/locked_test_set.json": ("e15eae72b651062137dcc5d8f29e4a1974ec9acf3fe4cf4e1549cedc30399238", "hash refreshed 2026-10-21 (P0b): the file was changed by the D-232 commits 4e40c2e4 and 8fafad87 after the last make humming; no scorecard number depends on the change (docs/EVAL-CONTRACT-CHECK.md finding 1)"),
@@ -1528,7 +1566,7 @@ def build() -> dict:
     fresh_scores = [f"validation/retrocasts/{c['id']}/score.json" for c in fresh["cases"] if (V / f"retrocasts/{c['id']}/score.json").exists()]  # D-281
     files = INPUTS + retro_q + fresh_scores + sorted(f"levers/{f}.yaml" for fs in P1_LEVERS.values() for f in fs)
     return {"description": "Humming criteria report (docs/TUNING-PROGRAM.md; D-143): each criterion met, not met (with the number and gap) or not yet measurable (with the reason).",
-            "decision": "D-143", "statuses": [MET, NOT_MET, NYM], "criteria": crits, "scoring_basis": BASIS_DISCLOSURE, "scoring_v4": scoring_v4(),
+            "decision": "D-143", "statuses": [MET, NOT_MET, NYM], "criteria": crits, "scoring_basis": BASIS_DISCLOSURE, "scoring_v4": scoring_v4(), "e188": e188_note(),
             "summary": {k: sum(c["status"] == k for c in crits) for k in (MET, NOT_MET, NYM)},
             "inputs": {f: _sha(f) for f in files},
             "inputs_notes": {f: n for f, (h, n) in INPUT_NOTES.items() if _sha(f) == h}}  # only while the hash is the one the note explains

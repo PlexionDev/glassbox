@@ -1,0 +1,1745 @@
+{
+ "decision": "D-336",
+ "label": "chosen after the confirmation result; diagnostic, not a test",
+ "guard": {
+  "decision": "D-336",
+  "e188_verdict": "FAIL",
+  "e188_result_sha256": "0280172181cbffc8625269fb6cf4bf393b7471af31e4564d4e715a6c6c69a4d4"
+ },
+ "units": "coverage and the shares above P90 and below P10 as fractions of rows; WIS in log points",
+ "what": "The D-336 arm (freeze-3 medians, E-188 C1 and C2 ranges from freeze-3's own errors, ratio_1993 splice, last3_vs_normal regime state shock) on the spent E-188 rows, against freeze-3 and, for reference, the E-188 champion. County quantiles: 1,000 draws of max(0, (M + 1) exp(S + r) - 1) with M freeze-3's published county median (its calibrated P50 in the E-188 rows); P50 is that median. State: quantiles of the per-draw sums over the state's scored counties, with freeze-3's state P50 in the middle. WIS on log(units + 1) over P10, P25, P50, P75, P90 (pipeline/protocol_v2.py wis); coverage of the 80% (P10-P90) and 50% (P25-P75) ranges. Pools as E-188 built them for each mode (confirmation: county pool origins from 1994, state from 1984; development: E-188's development basis). A Python implementation of the C2 draw rule (seeded permutations, not the back-test's streams).",
+ "nothing_chosen": "No value, option or setting of D-336 was chosen from these readings.",
+ "confirmation": {
+  "y1_5": {
+   "rows_file": "~/Projects/permit-cv/outputs/e188/confirmation/rows_h1_5.jsonl.gz",
+   "rows_file_sha256": "ecaee485391ed8ee08fff0797430e21edd1198f270b5fc861725dd7882e54af0",
+   "rows_label": "confirmation",
+   "interval_origins": [
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+   ],
+   "county": {
+    "freeze3": {
+     "rows": 15962,
+     "coverage_80": 0.7408,
+     "coverage_50": 0.4328,
+     "wis": 0.3455,
+     "above_p90": 0.139,
+     "below_p10": 0.1202
+    },
+    "d336": {
+     "rows": 15962,
+     "coverage_80": 0.8459,
+     "coverage_50": 0.572,
+     "wis": 0.3333,
+     "above_p90": 0.1131,
+     "below_p10": 0.0409
+    },
+    "champion": {
+     "rows": 15962,
+     "coverage_80": 0.8159,
+     "coverage_50": 0.5241,
+     "wis": 0.325,
+     "above_p90": 0.1079,
+     "below_p10": 0.0762
+    }
+   },
+   "state": {
+    "freeze3": {
+     "rows": 270,
+     "coverage_80": 0.6444,
+     "coverage_50": 0.3815,
+     "wis": 0.1425,
+     "above_p90": 0.0741,
+     "below_p10": 0.2815
+    },
+    "d336": {
+     "rows": 270,
+     "coverage_80": 0.9556,
+     "coverage_50": 0.6778,
+     "wis": 0.1451,
+     "above_p90": 0.0259,
+     "below_p10": 0.0185
+    },
+    "champion": {
+     "rows": 270,
+     "coverage_80": 0.8407,
+     "coverage_50": 0.5148,
+     "wis": 0.1637,
+     "above_p90": 0.0519,
+     "below_p10": 0.1074
+    }
+   },
+   "county_wis_gain_vs_freeze3": 0.0353,
+   "state_wis_gain_vs_freeze3": -0.0182,
+   "by_county_type": {
+    "rural": {
+     "freeze3": {
+      "rows": 12674,
+      "coverage_80": 0.7575,
+      "coverage_50": 0.4396,
+      "wis": 0.377,
+      "above_p90": 0.1344,
+      "below_p10": 0.1082
+     },
+     "d336": {
+      "rows": 12674,
+      "coverage_80": 0.8415,
+      "coverage_50": 0.5679,
+      "wis": 0.3612,
+      "above_p90": 0.1163,
+      "below_p10": 0.0422
+     }
+    },
+    "suburban": {
+     "freeze3": {
+      "rows": 2838,
+      "coverage_80": 0.6624,
+      "coverage_50": 0.3982,
+      "wis": 0.2148,
+      "above_p90": 0.1614,
+      "below_p10": 0.1762
+     },
+     "d336": {
+      "rows": 2838,
+      "coverage_80": 0.8654,
+      "coverage_50": 0.5863,
+      "wis": 0.2155,
+      "above_p90": 0.0965,
+      "below_p10": 0.0381
+     }
+    },
+    "urban": {
+     "freeze3": {
+      "rows": 450,
+      "coverage_80": 0.7667,
+      "coverage_50": 0.4578,
+      "wis": 0.2833,
+      "above_p90": 0.1267,
+      "below_p10": 0.1067
+     },
+     "d336": {
+      "rows": 450,
+      "coverage_80": 0.8489,
+      "coverage_50": 0.5978,
+      "wis": 0.2907,
+      "above_p90": 0.1289,
+      "below_p10": 0.0222
+     }
+    }
+   },
+   "by_origin": {
+    "1999": {
+     "county": {
+      "freeze3": {
+       "rows": 2661,
+       "coverage_80": 0.782,
+       "coverage_50": 0.4825,
+       "wis": 0.3286,
+       "above_p90": 0.1109,
+       "below_p10": 0.1071
+      },
+      "d336": {
+       "rows": 2661,
+       "coverage_80": 0.8764,
+       "coverage_50": 0.628,
+       "wis": 0.3208,
+       "above_p90": 0.0861,
+       "below_p10": 0.0376
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.8667,
+       "coverage_50": 0.6222,
+       "wis": 0.0734,
+       "above_p90": 0.0667,
+       "below_p10": 0.0667
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.9778,
+       "coverage_50": 0.9333,
+       "wis": 0.1238,
+       "above_p90": 0.0222,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2000": {
+     "county": {
+      "freeze3": {
+       "rows": 2661,
+       "coverage_80": 0.7572,
+       "coverage_50": 0.448,
+       "wis": 0.3346,
+       "above_p90": 0.1454,
+       "below_p10": 0.0973
+      },
+      "d336": {
+       "rows": 2661,
+       "coverage_80": 0.8474,
+       "coverage_50": 0.5806,
+       "wis": 0.3287,
+       "above_p90": 0.1195,
+       "below_p10": 0.0331
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.8889,
+       "coverage_50": 0.4667,
+       "wis": 0.0838,
+       "above_p90": 0.0667,
+       "below_p10": 0.0444
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.9778,
+       "coverage_50": 0.7778,
+       "wis": 0.1305,
+       "above_p90": 0.0222,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2001": {
+     "county": {
+      "freeze3": {
+       "rows": 2660,
+       "coverage_80": 0.7432,
+       "coverage_50": 0.4248,
+       "wis": 0.3489,
+       "above_p90": 0.1718,
+       "below_p10": 0.085
+      },
+      "d336": {
+       "rows": 2660,
+       "coverage_80": 0.8192,
+       "coverage_50": 0.5541,
+       "wis": 0.3438,
+       "above_p90": 0.1526,
+       "below_p10": 0.0282
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.7556,
+       "coverage_50": 0.4222,
+       "wis": 0.1021,
+       "above_p90": 0.1333,
+       "below_p10": 0.1111
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.9556,
+       "coverage_50": 0.6889,
+       "wis": 0.1377,
+       "above_p90": 0.0444,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2002": {
+     "county": {
+      "freeze3": {
+       "rows": 2660,
+       "coverage_80": 0.738,
+       "coverage_50": 0.438,
+       "wis": 0.3427,
+       "above_p90": 0.1759,
+       "below_p10": 0.0861
+      },
+      "d336": {
+       "rows": 2660,
+       "coverage_80": 0.8214,
+       "coverage_50": 0.5643,
+       "wis": 0.3359,
+       "above_p90": 0.1519,
+       "below_p10": 0.0267
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.6889,
+       "coverage_50": 0.3778,
+       "wis": 0.1104,
+       "above_p90": 0.1556,
+       "below_p10": 0.1556
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.9556,
+       "coverage_50": 0.6,
+       "wis": 0.1334,
+       "above_p90": 0.0444,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2003": {
+     "county": {
+      "freeze3": {
+       "rows": 2660,
+       "coverage_80": 0.741,
+       "coverage_50": 0.45,
+       "wis": 0.3487,
+       "above_p90": 0.1398,
+       "below_p10": 0.1192
+      },
+      "d336": {
+       "rows": 2660,
+       "coverage_80": 0.853,
+       "coverage_50": 0.5914,
+       "wis": 0.3346,
+       "above_p90": 0.1098,
+       "below_p10": 0.0372
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.5333,
+       "coverage_50": 0.3556,
+       "wis": 0.1477,
+       "above_p90": 0.0222,
+       "below_p10": 0.4444
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.9778,
+       "coverage_50": 0.7111,
+       "wis": 0.1323,
+       "above_p90": 0.0222,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2004": {
+     "county": {
+      "freeze3": {
+       "rows": 2660,
+       "coverage_80": 0.6835,
+       "coverage_50": 0.3534,
+       "wis": 0.3696,
+       "above_p90": 0.0898,
+       "below_p10": 0.2267
+      },
+      "d336": {
+       "rows": 2660,
+       "coverage_80": 0.8583,
+       "coverage_50": 0.5135,
+       "wis": 0.3361,
+       "above_p90": 0.059,
+       "below_p10": 0.0827
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.1333,
+       "coverage_50": 0.0444,
+       "wis": 0.3374,
+       "above_p90": 0.0,
+       "below_p10": 0.8667
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.8889,
+       "coverage_50": 0.3556,
+       "wis": 0.2127,
+       "above_p90": 0.0,
+       "below_p10": 0.1111
+      }
+     }
+    }
+   },
+   "draw_median_vs_published_median": {
+    "county_median_abs_log_gap": 0.04872,
+    "state_median_log_gap_sum_vs_freeze3": -0.06603
+   },
+   "quantiles_out_of_order": 0,
+   "checks": {
+    "state_rows_n_match": 270,
+    "state_rows_n_mismatch": 0,
+    "state_rows_a_mismatch": 0,
+    "fallback_full_pool": 0
+   }
+  },
+  "y2_6": {
+   "rows_file": "~/Projects/permit-cv/outputs/e188/confirmation/rows_h2_6.jsonl.gz",
+   "rows_file_sha256": "043914229446b45efa186fbb0641e4bc8abbd0a1384206768d196e545bf16ab5",
+   "rows_label": "confirmation",
+   "interval_origins": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+   ],
+   "county": {
+    "freeze3": {
+     "rows": 13300,
+     "coverage_80": 0.7017,
+     "coverage_50": 0.3884,
+     "wis": 0.3979,
+     "above_p90": 0.1328,
+     "below_p10": 0.1656
+    },
+    "d336": {
+     "rows": 13300,
+     "coverage_80": 0.8297,
+     "coverage_50": 0.5471,
+     "wis": 0.3775,
+     "above_p90": 0.1091,
+     "below_p10": 0.0612
+    },
+    "champion": {
+     "rows": 13300,
+     "coverage_80": 0.7997,
+     "coverage_50": 0.494,
+     "wis": 0.39,
+     "above_p90": 0.0909,
+     "below_p10": 0.1094
+    }
+   },
+   "state": {
+    "freeze3": {
+     "rows": 225,
+     "coverage_80": 0.4889,
+     "coverage_50": 0.2844,
+     "wis": 0.2425,
+     "above_p90": 0.0489,
+     "below_p10": 0.4622
+    },
+    "d336": {
+     "rows": 225,
+     "coverage_80": 0.8978,
+     "coverage_50": 0.6133,
+     "wis": 0.1993,
+     "above_p90": 0.0222,
+     "below_p10": 0.08
+    },
+    "champion": {
+     "rows": 225,
+     "coverage_80": 0.7333,
+     "coverage_50": 0.4044,
+     "wis": 0.2614,
+     "above_p90": 0.04,
+     "below_p10": 0.2267
+    }
+   },
+   "county_wis_gain_vs_freeze3": 0.0513,
+   "state_wis_gain_vs_freeze3": 0.1781,
+   "by_county_type": {
+    "rural": {
+     "freeze3": {
+      "rows": 10560,
+      "coverage_80": 0.7338,
+      "coverage_50": 0.3989,
+      "wis": 0.4215,
+      "above_p90": 0.1346,
+      "below_p10": 0.1316
+     },
+     "d336": {
+      "rows": 10560,
+      "coverage_80": 0.831,
+      "coverage_50": 0.5528,
+      "wis": 0.4012,
+      "above_p90": 0.1147,
+      "below_p10": 0.0544
+     }
+    },
+    "suburban": {
+     "freeze3": {
+      "rows": 2365,
+      "coverage_80": 0.5615,
+      "coverage_50": 0.3421,
+      "wis": 0.2957,
+      "above_p90": 0.1273,
+      "below_p10": 0.3112
+     },
+     "d336": {
+      "rows": 2365,
+      "coverage_80": 0.8283,
+      "coverage_50": 0.5264,
+      "wis": 0.2727,
+      "above_p90": 0.0825,
+      "below_p10": 0.0892
+     }
+    },
+    "urban": {
+     "freeze3": {
+      "rows": 375,
+      "coverage_80": 0.68,
+      "coverage_50": 0.3867,
+      "wis": 0.3761,
+      "above_p90": 0.1173,
+      "below_p10": 0.2027
+     },
+     "d336": {
+      "rows": 375,
+      "coverage_80": 0.8027,
+      "coverage_50": 0.5173,
+      "wis": 0.3701,
+      "above_p90": 0.12,
+      "below_p10": 0.0773
+     }
+    }
+   },
+   "by_origin": {
+    "2000": {
+     "county": {
+      "freeze3": {
+       "rows": 2660,
+       "coverage_80": 0.7556,
+       "coverage_50": 0.4395,
+       "wis": 0.3669,
+       "above_p90": 0.1504,
+       "below_p10": 0.094
+      },
+      "d336": {
+       "rows": 2660,
+       "coverage_80": 0.8383,
+       "coverage_50": 0.5891,
+       "wis": 0.3632,
+       "above_p90": 0.1335,
+       "below_p10": 0.0282
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.8222,
+       "coverage_50": 0.4667,
+       "wis": 0.1018,
+       "above_p90": 0.0667,
+       "below_p10": 0.1111
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.9556,
+       "coverage_50": 0.8,
+       "wis": 0.1511,
+       "above_p90": 0.0444,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2001": {
+     "county": {
+      "freeze3": {
+       "rows": 2660,
+       "coverage_80": 0.7353,
+       "coverage_50": 0.4241,
+       "wis": 0.3753,
+       "above_p90": 0.1711,
+       "below_p10": 0.0936
+      },
+      "d336": {
+       "rows": 2660,
+       "coverage_80": 0.8259,
+       "coverage_50": 0.5575,
+       "wis": 0.3718,
+       "above_p90": 0.1481,
+       "below_p10": 0.0259
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.6889,
+       "coverage_50": 0.4222,
+       "wis": 0.1159,
+       "above_p90": 0.1333,
+       "below_p10": 0.1778
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.9556,
+       "coverage_50": 0.7556,
+       "wis": 0.1534,
+       "above_p90": 0.0444,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2002": {
+     "county": {
+      "freeze3": {
+       "rows": 2660,
+       "coverage_80": 0.735,
+       "coverage_50": 0.4312,
+       "wis": 0.3716,
+       "above_p90": 0.1489,
+       "below_p10": 0.1162
+      },
+      "d336": {
+       "rows": 2660,
+       "coverage_80": 0.8447,
+       "coverage_50": 0.5827,
+       "wis": 0.3617,
+       "above_p90": 0.1244,
+       "below_p10": 0.0308
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.6,
+       "coverage_50": 0.3778,
+       "wis": 0.1442,
+       "above_p90": 0.0444,
+       "below_p10": 0.3556
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.9778,
+       "coverage_50": 0.7778,
+       "wis": 0.1481,
+       "above_p90": 0.0222,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2003": {
+     "county": {
+      "freeze3": {
+       "rows": 2660,
+       "coverage_80": 0.6898,
+       "coverage_50": 0.3898,
+       "wis": 0.3989,
+       "above_p90": 0.1169,
+       "below_p10": 0.1932
+      },
+      "d336": {
+       "rows": 2660,
+       "coverage_80": 0.8515,
+       "coverage_50": 0.5613,
+       "wis": 0.3709,
+       "above_p90": 0.0898,
+       "below_p10": 0.0586
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.2889,
+       "coverage_50": 0.1333,
+       "wis": 0.2823,
+       "above_p90": 0.0,
+       "below_p10": 0.7111
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.9556,
+       "coverage_50": 0.5333,
+       "wis": 0.1937,
+       "above_p90": 0.0,
+       "below_p10": 0.0444
+      }
+     }
+    },
+    "2004": {
+     "county": {
+      "freeze3": {
+       "rows": 2660,
+       "coverage_80": 0.5925,
+       "coverage_50": 0.2575,
+       "wis": 0.4767,
+       "above_p90": 0.0767,
+       "below_p10": 0.3308
+      },
+      "d336": {
+       "rows": 2660,
+       "coverage_80": 0.788,
+       "coverage_50": 0.4451,
+       "wis": 0.4197,
+       "above_p90": 0.0496,
+       "below_p10": 0.1624
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.0444,
+       "coverage_50": 0.0222,
+       "wis": 0.5682,
+       "above_p90": 0.0,
+       "below_p10": 0.9556
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.6444,
+       "coverage_50": 0.2,
+       "wis": 0.3503,
+       "above_p90": 0.0,
+       "below_p10": 0.3556
+      }
+     }
+    }
+   },
+   "draw_median_vs_published_median": {
+    "county_median_abs_log_gap": 0.0675,
+    "state_median_log_gap_sum_vs_freeze3": -0.07629
+   },
+   "quantiles_out_of_order": 0,
+   "checks": {
+    "state_rows_n_match": 225,
+    "state_rows_n_mismatch": 0,
+    "state_rows_a_mismatch": 0,
+    "fallback_full_pool": 0
+   }
+  }
+ },
+ "development": {
+  "y1_5": {
+   "rows_file": "~/Projects/permit-f4final/outputs/e188/development_amend2/adopted/rows_h1_5.jsonl.gz",
+   "rows_file_sha256": "88848868ea208b6726a7da3b39e3c9c8ba101820bae6f13108b11c17f4535b40",
+   "rows_label": "development (seen)",
+   "interval_origins": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "county": {
+    "freeze3": {
+     "rows": 29751,
+     "coverage_80": 0.7753,
+     "coverage_50": 0.516,
+     "wis": 0.4052,
+     "above_p90": 0.1331,
+     "below_p10": 0.0916
+    },
+    "d336": {
+     "rows": 29751,
+     "coverage_80": 0.8496,
+     "coverage_50": 0.5761,
+     "wis": 0.3928,
+     "above_p90": 0.1114,
+     "below_p10": 0.039
+    },
+    "champion": {
+     "rows": 29751,
+     "coverage_80": 0.8585,
+     "coverage_50": 0.5861,
+     "wis": 0.3501,
+     "above_p90": 0.0914,
+     "below_p10": 0.0501
+    }
+   },
+   "state": {
+    "freeze3": {
+     "rows": 502,
+     "coverage_80": 0.8108,
+     "coverage_50": 0.5319,
+     "wis": 0.1427,
+     "above_p90": 0.1275,
+     "below_p10": 0.0618
+    },
+    "d336": {
+     "rows": 502,
+     "coverage_80": 0.9223,
+     "coverage_50": 0.755,
+     "wis": 0.1765,
+     "above_p90": 0.0717,
+     "below_p10": 0.006
+    },
+    "champion": {
+     "rows": 502,
+     "coverage_80": 0.9522,
+     "coverage_50": 0.7809,
+     "wis": 0.1387,
+     "above_p90": 0.0398,
+     "below_p10": 0.008
+    }
+   },
+   "county_wis_gain_vs_freeze3": 0.0306,
+   "state_wis_gain_vs_freeze3": -0.2369,
+   "by_county_type": {
+    "rural": {
+     "freeze3": {
+      "rows": 23650,
+      "coverage_80": 0.7696,
+      "coverage_50": 0.4985,
+      "wis": 0.4322,
+      "above_p90": 0.1225,
+      "below_p10": 0.1079
+     },
+     "d336": {
+      "rows": 23650,
+      "coverage_80": 0.8521,
+      "coverage_50": 0.5746,
+      "wis": 0.4167,
+      "above_p90": 0.1027,
+      "below_p10": 0.0452
+     }
+    },
+    "suburban": {
+     "freeze3": {
+      "rows": 5265,
+      "coverage_80": 0.8087,
+      "coverage_50": 0.5945,
+      "wis": 0.2851,
+      "above_p90": 0.1649,
+      "below_p10": 0.0264
+     },
+     "d336": {
+      "rows": 5265,
+      "coverage_80": 0.8435,
+      "coverage_50": 0.5865,
+      "wis": 0.2885,
+      "above_p90": 0.1425,
+      "below_p10": 0.0141
+     }
+    },
+    "urban": {
+     "freeze3": {
+      "rows": 836,
+      "coverage_80": 0.7273,
+      "coverage_50": 0.5179,
+      "wis": 0.3977,
+      "above_p90": 0.2321,
+      "below_p10": 0.0407
+     },
+     "d336": {
+      "rows": 836,
+      "coverage_80": 0.8182,
+      "coverage_50": 0.5526,
+      "wis": 0.3741,
+      "above_p90": 0.1603,
+      "below_p10": 0.0215
+     }
+    }
+   },
+   "by_origin": {
+    "2010": {
+     "county": {
+      "freeze3": {
+       "rows": 2694,
+       "coverage_80": 0.7108,
+       "coverage_50": 0.4421,
+       "wis": 0.3907,
+       "above_p90": 0.1232,
+       "below_p10": 0.1659
+      },
+      "d336": {
+       "rows": 2694,
+       "coverage_80": 0.846,
+       "coverage_50": 0.5735,
+       "wis": 0.3685,
+       "above_p90": 0.0839,
+       "below_p10": 0.0702
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.7333,
+       "coverage_50": 0.4,
+       "wis": 0.1282,
+       "above_p90": 0.1556,
+       "below_p10": 0.1111
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.9333,
+       "coverage_50": 0.7333,
+       "wis": 0.1527,
+       "above_p90": 0.0667,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2011": {
+     "county": {
+      "freeze3": {
+       "rows": 2694,
+       "coverage_80": 0.7138,
+       "coverage_50": 0.4376,
+       "wis": 0.4053,
+       "above_p90": 0.1849,
+       "below_p10": 0.1013
+      },
+      "d336": {
+       "rows": 2694,
+       "coverage_80": 0.8051,
+       "coverage_50": 0.5382,
+       "wis": 0.3939,
+       "above_p90": 0.1585,
+       "below_p10": 0.0364
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.5333,
+       "coverage_50": 0.2889,
+       "wis": 0.2215,
+       "above_p90": 0.4444,
+       "below_p10": 0.0222
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.6667,
+       "coverage_50": 0.3778,
+       "wis": 0.2475,
+       "above_p90": 0.3333,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2012": {
+     "county": {
+      "freeze3": {
+       "rows": 2694,
+       "coverage_80": 0.7053,
+       "coverage_50": 0.4287,
+       "wis": 0.4174,
+       "above_p90": 0.2001,
+       "below_p10": 0.0947
+      },
+      "d336": {
+       "rows": 2694,
+       "coverage_80": 0.8029,
+       "coverage_50": 0.5308,
+       "wis": 0.4125,
+       "above_p90": 0.1637,
+       "below_p10": 0.0334
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.5333,
+       "coverage_50": 0.2889,
+       "wis": 0.2156,
+       "above_p90": 0.4444,
+       "below_p10": 0.0222
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.7111,
+       "coverage_50": 0.3778,
+       "wis": 0.2512,
+       "above_p90": 0.2889,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2013": {
+     "county": {
+      "freeze3": {
+       "rows": 2694,
+       "coverage_80": 0.7194,
+       "coverage_50": 0.4298,
+       "wis": 0.426,
+       "above_p90": 0.1748,
+       "below_p10": 0.1058
+      },
+      "d336": {
+       "rows": 2694,
+       "coverage_80": 0.8293,
+       "coverage_50": 0.5312,
+       "wis": 0.4228,
+       "above_p90": 0.1325,
+       "below_p10": 0.0382
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.6444,
+       "coverage_50": 0.3556,
+       "wis": 0.1683,
+       "above_p90": 0.3111,
+       "below_p10": 0.0444
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.8889,
+       "coverage_50": 0.4889,
+       "wis": 0.2146,
+       "above_p90": 0.1111,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2014": {
+     "county": {
+      "freeze3": {
+       "rows": 2702,
+       "coverage_80": 0.748,
+       "coverage_50": 0.4674,
+       "wis": 0.4291,
+       "above_p90": 0.1432,
+       "below_p10": 0.1088
+      },
+      "d336": {
+       "rows": 2702,
+       "coverage_80": 0.842,
+       "coverage_50": 0.5603,
+       "wis": 0.4218,
+       "above_p90": 0.1084,
+       "below_p10": 0.0496
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 46,
+       "coverage_80": 0.8913,
+       "coverage_50": 0.4348,
+       "wis": 0.1335,
+       "above_p90": 0.0435,
+       "below_p10": 0.0652
+      },
+      "d336": {
+       "rows": 46,
+       "coverage_80": 0.9783,
+       "coverage_50": 0.7174,
+       "wis": 0.1807,
+       "above_p90": 0.0,
+       "below_p10": 0.0217
+      }
+     }
+    },
+    "2015": {
+     "county": {
+      "freeze3": {
+       "rows": 2700,
+       "coverage_80": 0.79,
+       "coverage_50": 0.5148,
+       "wis": 0.404,
+       "above_p90": 0.1148,
+       "below_p10": 0.0952
+      },
+      "d336": {
+       "rows": 2700,
+       "coverage_80": 0.8567,
+       "coverage_50": 0.5704,
+       "wis": 0.3994,
+       "above_p90": 0.0978,
+       "below_p10": 0.0456
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 46,
+       "coverage_80": 0.8696,
+       "coverage_50": 0.6522,
+       "wis": 0.1313,
+       "above_p90": 0.0217,
+       "below_p10": 0.1087
+      },
+      "d336": {
+       "rows": 46,
+       "coverage_80": 0.9783,
+       "coverage_50": 0.8478,
+       "wis": 0.1677,
+       "above_p90": 0.0,
+       "below_p10": 0.0217
+      }
+     }
+    },
+    "2016": {
+     "county": {
+      "freeze3": {
+       "rows": 2700,
+       "coverage_80": 0.813,
+       "coverage_50": 0.5426,
+       "wis": 0.4093,
+       "above_p90": 0.1015,
+       "below_p10": 0.0856
+      },
+      "d336": {
+       "rows": 2700,
+       "coverage_80": 0.8604,
+       "coverage_50": 0.59,
+       "wis": 0.3988,
+       "above_p90": 0.0981,
+       "below_p10": 0.0415
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 46,
+       "coverage_80": 0.9348,
+       "coverage_50": 0.7174,
+       "wis": 0.1352,
+       "above_p90": 0.0,
+       "below_p10": 0.0652
+      },
+      "d336": {
+       "rows": 46,
+       "coverage_80": 0.9783,
+       "coverage_50": 0.913,
+       "wis": 0.1645,
+       "above_p90": 0.0,
+       "below_p10": 0.0217
+      }
+     }
+    },
+    "2017": {
+     "county": {
+      "freeze3": {
+       "rows": 2704,
+       "coverage_80": 0.8262,
+       "coverage_50": 0.5828,
+       "wis": 0.3979,
+       "above_p90": 0.1002,
+       "below_p10": 0.0736
+      },
+      "d336": {
+       "rows": 2704,
+       "coverage_80": 0.8661,
+       "coverage_50": 0.6095,
+       "wis": 0.3855,
+       "above_p90": 0.1024,
+       "below_p10": 0.0314
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 46,
+       "coverage_80": 0.8913,
+       "coverage_50": 0.6522,
+       "wis": 0.1227,
+       "above_p90": 0.0,
+       "below_p10": 0.1087
+      },
+      "d336": {
+       "rows": 46,
+       "coverage_80": 1.0,
+       "coverage_50": 0.9348,
+       "wis": 0.151,
+       "above_p90": 0.0,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2018": {
+     "county": {
+      "freeze3": {
+       "rows": 2723,
+       "coverage_80": 0.8373,
+       "coverage_50": 0.6037,
+       "wis": 0.3935,
+       "above_p90": 0.0995,
+       "below_p10": 0.0632
+      },
+      "d336": {
+       "rows": 2723,
+       "coverage_80": 0.8788,
+       "coverage_50": 0.6063,
+       "wis": 0.3761,
+       "above_p90": 0.0914,
+       "below_p10": 0.0297
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 46,
+       "coverage_80": 0.9565,
+       "coverage_50": 0.6304,
+       "wis": 0.1139,
+       "above_p90": 0.0,
+       "below_p10": 0.0435
+      },
+      "d336": {
+       "rows": 46,
+       "coverage_80": 1.0,
+       "coverage_50": 0.9565,
+       "wis": 0.1434,
+       "above_p90": 0.0,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2019": {
+     "county": {
+      "freeze3": {
+       "rows": 2723,
+       "coverage_80": 0.8289,
+       "coverage_50": 0.6111,
+       "wis": 0.3933,
+       "above_p90": 0.116,
+       "below_p10": 0.0551
+      },
+      "d336": {
+       "rows": 2723,
+       "coverage_80": 0.8795,
+       "coverage_50": 0.6093,
+       "wis": 0.3745,
+       "above_p90": 0.0951,
+       "below_p10": 0.0253
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 46,
+       "coverage_80": 0.9783,
+       "coverage_50": 0.7174,
+       "wis": 0.1025,
+       "above_p90": 0.0,
+       "below_p10": 0.0217
+      },
+      "d336": {
+       "rows": 46,
+       "coverage_80": 1.0,
+       "coverage_50": 0.9565,
+       "wis": 0.1377,
+       "above_p90": 0.0,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2020": {
+     "county": {
+      "freeze3": {
+       "rows": 2723,
+       "coverage_80": 0.834,
+       "coverage_50": 0.6122,
+       "wis": 0.3909,
+       "above_p90": 0.1069,
+       "below_p10": 0.0591
+      },
+      "d336": {
+       "rows": 2723,
+       "coverage_80": 0.8777,
+       "coverage_50": 0.6162,
+       "wis": 0.3681,
+       "above_p90": 0.094,
+       "below_p10": 0.0283
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 46,
+       "coverage_80": 0.9348,
+       "coverage_50": 0.6957,
+       "wis": 0.1005,
+       "above_p90": 0.0,
+       "below_p10": 0.0652
+      },
+      "d336": {
+       "rows": 46,
+       "coverage_80": 1.0,
+       "coverage_50": 0.9783,
+       "wis": 0.1343,
+       "above_p90": 0.0,
+       "below_p10": 0.0
+      }
+     }
+    }
+   },
+   "draw_median_vs_published_median": {
+    "county_median_abs_log_gap": 0.03034,
+    "state_median_log_gap_sum_vs_freeze3": -0.13496
+   },
+   "quantiles_out_of_order": 0,
+   "checks": {
+    "state_rows_n_match": 502,
+    "state_rows_n_mismatch": 0,
+    "state_rows_a_mismatch": 0,
+    "fallback_full_pool": 0
+   }
+  },
+  "y2_6": {
+   "rows_file": "~/Projects/permit-f4final/outputs/e188/development_amend2/adopted/rows_h2_6.jsonl.gz",
+   "rows_file_sha256": "ca13ffc642593fb546dfc43b996c58198190ae32bf62d24525ad802171227c7b",
+   "rows_label": "development (seen)",
+   "interval_origins": [
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+   ],
+   "county": {
+    "freeze3": {
+     "rows": 24331,
+     "coverage_80": 0.7712,
+     "coverage_50": 0.5002,
+     "wis": 0.4497,
+     "above_p90": 0.1459,
+     "below_p10": 0.0828
+    },
+    "d336": {
+     "rows": 24331,
+     "coverage_80": 0.8353,
+     "coverage_50": 0.5525,
+     "wis": 0.4388,
+     "above_p90": 0.1286,
+     "below_p10": 0.0361
+    },
+    "champion": {
+     "rows": 24331,
+     "coverage_80": 0.8652,
+     "coverage_50": 0.5949,
+     "wis": 0.3882,
+     "above_p90": 0.0828,
+     "below_p10": 0.052
+    }
+   },
+   "state": {
+    "freeze3": {
+     "rows": 411,
+     "coverage_80": 0.7883,
+     "coverage_50": 0.5255,
+     "wis": 0.1693,
+     "above_p90": 0.1387,
+     "below_p10": 0.073
+    },
+    "d336": {
+     "rows": 411,
+     "coverage_80": 0.8978,
+     "coverage_50": 0.691,
+     "wis": 0.2034,
+     "above_p90": 0.0925,
+     "below_p10": 0.0097
+    },
+    "champion": {
+     "rows": 411,
+     "coverage_80": 0.9635,
+     "coverage_50": 0.764,
+     "wis": 0.1642,
+     "above_p90": 0.0243,
+     "below_p10": 0.0122
+    }
+   },
+   "county_wis_gain_vs_freeze3": 0.0242,
+   "state_wis_gain_vs_freeze3": -0.2014,
+   "by_county_type": {
+    "rural": {
+     "freeze3": {
+      "rows": 19338,
+      "coverage_80": 0.7695,
+      "coverage_50": 0.4841,
+      "wis": 0.4773,
+      "above_p90": 0.1318,
+      "below_p10": 0.0987
+     },
+     "d336": {
+      "rows": 19338,
+      "coverage_80": 0.8399,
+      "coverage_50": 0.5501,
+      "wis": 0.4632,
+      "above_p90": 0.1173,
+      "below_p10": 0.0428
+     }
+    },
+    "suburban": {
+     "freeze3": {
+      "rows": 4309,
+      "coverage_80": 0.7842,
+      "coverage_50": 0.5674,
+      "wis": 0.3322,
+      "above_p90": 0.1959,
+      "below_p10": 0.02
+     },
+     "d336": {
+      "rows": 4309,
+      "coverage_80": 0.8143,
+      "coverage_50": 0.5625,
+      "wis": 0.3363,
+      "above_p90": 0.1766,
+      "below_p10": 0.0091
+     }
+    },
+    "urban": {
+     "freeze3": {
+      "rows": 684,
+      "coverage_80": 0.7398,
+      "coverage_50": 0.5336,
+      "wis": 0.4095,
+      "above_p90": 0.231,
+      "below_p10": 0.0292
+     },
+     "d336": {
+      "rows": 684,
+      "coverage_80": 0.8377,
+      "coverage_50": 0.5585,
+      "wis": 0.3929,
+      "above_p90": 0.1433,
+      "below_p10": 0.019
+     }
+    }
+   },
+   "by_origin": {
+    "2011": {
+     "county": {
+      "freeze3": {
+       "rows": 2694,
+       "coverage_80": 0.7108,
+       "coverage_50": 0.425,
+       "wis": 0.4483,
+       "above_p90": 0.193,
+       "below_p10": 0.0961
+      },
+      "d336": {
+       "rows": 2694,
+       "coverage_80": 0.7847,
+       "coverage_50": 0.5152,
+       "wis": 0.4349,
+       "above_p90": 0.1771,
+       "below_p10": 0.0382
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.5556,
+       "coverage_50": 0.3556,
+       "wis": 0.2504,
+       "above_p90": 0.4222,
+       "below_p10": 0.0222
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.6667,
+       "coverage_50": 0.3111,
+       "wis": 0.2812,
+       "above_p90": 0.3333,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2012": {
+     "county": {
+      "freeze3": {
+       "rows": 2698,
+       "coverage_80": 0.6976,
+       "coverage_50": 0.4088,
+       "wis": 0.4629,
+       "above_p90": 0.2001,
+       "below_p10": 0.1023
+      },
+      "d336": {
+       "rows": 2698,
+       "coverage_80": 0.7921,
+       "coverage_50": 0.4926,
+       "wis": 0.4527,
+       "above_p90": 0.1701,
+       "below_p10": 0.0378
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.5778,
+       "coverage_50": 0.3333,
+       "wis": 0.2318,
+       "above_p90": 0.3778,
+       "below_p10": 0.0444
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.7556,
+       "coverage_50": 0.3778,
+       "wis": 0.2605,
+       "above_p90": 0.2444,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2013": {
+     "county": {
+      "freeze3": {
+       "rows": 2693,
+       "coverage_80": 0.7163,
+       "coverage_50": 0.4133,
+       "wis": 0.4767,
+       "above_p90": 0.1875,
+       "below_p10": 0.0962
+      },
+      "d336": {
+       "rows": 2693,
+       "coverage_80": 0.7991,
+       "coverage_50": 0.5069,
+       "wis": 0.471,
+       "above_p90": 0.1582,
+       "below_p10": 0.0427
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 45,
+       "coverage_80": 0.6444,
+       "coverage_50": 0.3778,
+       "wis": 0.1995,
+       "above_p90": 0.3111,
+       "below_p10": 0.0444
+      },
+      "d336": {
+       "rows": 45,
+       "coverage_80": 0.7556,
+       "coverage_50": 0.4222,
+       "wis": 0.2375,
+       "above_p90": 0.2222,
+       "below_p10": 0.0222
+      }
+     }
+    },
+    "2014": {
+     "county": {
+      "freeze3": {
+       "rows": 2700,
+       "coverage_80": 0.7415,
+       "coverage_50": 0.4504,
+       "wis": 0.4719,
+       "above_p90": 0.1596,
+       "below_p10": 0.0989
+      },
+      "d336": {
+       "rows": 2700,
+       "coverage_80": 0.827,
+       "coverage_50": 0.54,
+       "wis": 0.4678,
+       "above_p90": 0.1285,
+       "below_p10": 0.0444
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 46,
+       "coverage_80": 0.8696,
+       "coverage_50": 0.5,
+       "wis": 0.1521,
+       "above_p90": 0.087,
+       "below_p10": 0.0435
+      },
+      "d336": {
+       "rows": 46,
+       "coverage_80": 0.9348,
+       "coverage_50": 0.6522,
+       "wis": 0.2067,
+       "above_p90": 0.0435,
+       "below_p10": 0.0217
+      }
+     }
+    },
+    "2015": {
+     "county": {
+      "freeze3": {
+       "rows": 2700,
+       "coverage_80": 0.7685,
+       "coverage_50": 0.483,
+       "wis": 0.4517,
+       "above_p90": 0.1411,
+       "below_p10": 0.0904
+      },
+      "d336": {
+       "rows": 2700,
+       "coverage_80": 0.8344,
+       "coverage_50": 0.5456,
+       "wis": 0.4474,
+       "above_p90": 0.12,
+       "below_p10": 0.0456
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 46,
+       "coverage_80": 0.913,
+       "coverage_50": 0.6522,
+       "wis": 0.1383,
+       "above_p90": 0.0435,
+       "below_p10": 0.0435
+      },
+      "d336": {
+       "rows": 46,
+       "coverage_80": 0.9783,
+       "coverage_50": 0.7391,
+       "wis": 0.1862,
+       "above_p90": 0.0,
+       "below_p10": 0.0217
+      }
+     }
+    },
+    "2016": {
+     "county": {
+      "freeze3": {
+       "rows": 2700,
+       "coverage_80": 0.8033,
+       "coverage_50": 0.5281,
+       "wis": 0.4435,
+       "above_p90": 0.1115,
+       "below_p10": 0.0852
+      },
+      "d336": {
+       "rows": 2700,
+       "coverage_80": 0.8459,
+       "coverage_50": 0.5663,
+       "wis": 0.4374,
+       "above_p90": 0.1163,
+       "below_p10": 0.0378
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 46,
+       "coverage_80": 0.913,
+       "coverage_50": 0.6739,
+       "wis": 0.1355,
+       "above_p90": 0.0217,
+       "below_p10": 0.0652
+      },
+      "d336": {
+       "rows": 46,
+       "coverage_80": 0.9783,
+       "coverage_50": 0.8696,
+       "wis": 0.1729,
+       "above_p90": 0.0,
+       "below_p10": 0.0217
+      }
+     }
+    },
+    "2017": {
+     "county": {
+      "freeze3": {
+       "rows": 2700,
+       "coverage_80": 0.8319,
+       "coverage_50": 0.5726,
+       "wis": 0.4301,
+       "above_p90": 0.1044,
+       "below_p10": 0.0637
+      },
+      "d336": {
+       "rows": 2700,
+       "coverage_80": 0.8689,
+       "coverage_50": 0.6019,
+       "wis": 0.4174,
+       "above_p90": 0.1026,
+       "below_p10": 0.0285
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 46,
+       "coverage_80": 0.8696,
+       "coverage_50": 0.6304,
+       "wis": 0.1452,
+       "above_p90": 0.0,
+       "below_p10": 0.1304
+      },
+      "d336": {
+       "rows": 46,
+       "coverage_80": 1.0,
+       "coverage_50": 0.913,
+       "wis": 0.168,
+       "above_p90": 0.0,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2018": {
+     "county": {
+      "freeze3": {
+       "rows": 2723,
+       "coverage_80": 0.8355,
+       "coverage_50": 0.6001,
+       "wis": 0.4316,
+       "above_p90": 0.1065,
+       "below_p10": 0.058
+      },
+      "d336": {
+       "rows": 2723,
+       "coverage_80": 0.8777,
+       "coverage_50": 0.596,
+       "wis": 0.4129,
+       "above_p90": 0.0962,
+       "below_p10": 0.0261
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 46,
+       "coverage_80": 0.8696,
+       "coverage_50": 0.587,
+       "wis": 0.1396,
+       "above_p90": 0.0,
+       "below_p10": 0.1304
+      },
+      "d336": {
+       "rows": 46,
+       "coverage_80": 1.0,
+       "coverage_50": 0.9348,
+       "wis": 0.1616,
+       "above_p90": 0.0,
+       "below_p10": 0.0
+      }
+     }
+    },
+    "2019": {
+     "county": {
+      "freeze3": {
+       "rows": 2723,
+       "coverage_80": 0.8344,
+       "coverage_50": 0.6184,
+       "wis": 0.4312,
+       "above_p90": 0.1105,
+       "below_p10": 0.0551
+      },
+      "d336": {
+       "rows": 2723,
+       "coverage_80": 0.8869,
+       "coverage_50": 0.6074,
+       "wis": 0.4079,
+       "above_p90": 0.0889,
+       "below_p10": 0.0242
+      }
+     },
+     "state": {
+      "freeze3": {
+       "rows": 46,
+       "coverage_80": 0.8696,
+       "coverage_50": 0.6087,
+       "wis": 0.1353,
+       "above_p90": 0.0,
+       "below_p10": 0.1304
+      },
+      "d336": {
+       "rows": 46,
+       "coverage_80": 1.0,
+       "coverage_50": 0.9783,
+       "wis": 0.1595,
+       "above_p90": 0.0,
+       "below_p10": 0.0
+      }
+     }
+    }
+   },
+   "draw_median_vs_published_median": {
+    "county_median_abs_log_gap": 0.03553,
+    "state_median_log_gap_sum_vs_freeze3": -0.16623
+   },
+   "quantiles_out_of_order": 6,
+   "checks": {
+    "state_rows_n_match": 411,
+    "state_rows_n_mismatch": 0,
+    "state_rows_a_mismatch": 0,
+    "fallback_full_pool": 0
+   }
+  }
+ }
+}

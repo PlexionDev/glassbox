@@ -20,7 +20,7 @@
  */
 
 import { pencilAfterCostRatio } from "./benchmarks.ts";
-import type { BaselineResult } from "./baseline.ts";
+import { d336Range, type BaselineResult } from "./baseline.ts";
 import { range } from "./stats.ts";
 
 export interface Conditions {
@@ -76,13 +76,31 @@ export function applyConditions(b: BaselineResult, mult: Float64Array[]): Baseli
     for (const yd of countyYearDraws[i]!) for (let d = 0; d < D; d++) total[d]! += yd[d]!;
     return { ...c, byYear: countyYearDraws[i]!.map(range), total: range(total) };
   });
+  const state = { ...b.state, byYear: stateYear.map(range), total: range(stateTotalDraws) };
+  if (!b.d336) return { ...b, counties, state, stateTotalDraws, countyYearDraws, countyTotalDraws: undefined };
+  // D-336: the same multipliers on the range draws; published P50 from the conditioned freeze-3 draws, P10 and P90 from
+  // the conditioned D-336 draws (the state multiplier is the same for every county, so the state years scale directly).
+  const a = b.d336;
+  if (!a.countyYearDraws) throw new Error("applyConditions: D-336 range draws need keepCountyYearDraws");
+  const altCY = a.countyYearDraws.map((cy) => cy.map((yd, h) => Float64Array.from(yd, (x, d) => x * mult[h]![d]!)));
+  const altSY = Array.from({ length: H }, () => new Float64Array(D));
+  for (const cy of altCY) for (let h = 0; h < H; h++) for (let d = 0; d < D; d++) altSY[h]![d]! += cy[h]![d]!;
+  const altST = new Float64Array(D);
+  for (let h = 0; h < H; h++) for (let d = 0; d < D; d++) altST[d]! += altSY[h]![d]!;
+  const merged = counties.map((c, i) => {
+    const t = new Float64Array(D);
+    for (const yd of altCY[i]!) for (let d = 0; d < D; d++) t[d]! += yd[d]!;
+    return { ...c, byYear: c.byYear.map((r, h) => d336Range(r, range(altCY[i]![h]!))), total: d336Range(c.total, range(t)) };
+  });
   return {
     ...b,
-    counties,
-    state: { ...b.state, byYear: stateYear.map(range), total: range(stateTotalDraws) },
+    counties: merged,
+    state: { ...state, byYear: state.byYear.map((r, h) => d336Range(r, range(altSY[h]!))), total: d336Range(state.total, range(altST)) },
     stateTotalDraws,
     countyYearDraws,
     countyTotalDraws: undefined,
+    d336: { stateTotalDraws: altST, stateYearDraws: altSY, countyYearDraws: altCY,
+      freeze3: { state: { byYear: state.byYear, total: state.total }, counties: counties.map((c) => ({ geoid: c.geoid, byYear: c.byYear, total: c.total })) } },
   };
 }
 
