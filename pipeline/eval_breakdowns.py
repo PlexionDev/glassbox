@@ -47,9 +47,9 @@ CAL = "validation/baseline_backtest.json"
 E058 = [2010, 2011, 2012, 2013, 2014, 2016, 2018, 2019]
 CYCLE = list(range(2005, 2021))
 CMD_E058 = ["node", "cli/baseline-backtest.ts", "--origins", ",".join(map(str, E058)), "--early-permits", EP, "--calibrate-from", CAL, "--loo",
-            "--rows", "yes", "--row-decimals", "6", "--row-quantiles", "--exclude-sealed", "--short-years", "5"]  # + --short-rows, --out
+            "--rows", "yes", "--row-decimals", "6", "--row-quantiles", "--exclude-sealed", "--short-years", "5", "--pre-d324"]  # + --short-rows, --out; --pre-d324: as written (D-324)
 CMD_CYCLE = ["node", "cli/baseline-backtest.ts", "--origins", ",".join(map(str, CYCLE)), "--early-permits", EP, "--calibrate-from", CAL, "--loo",
-             "--rows", "yes", "--row-decimals", "6", "--row-quantiles"]  # + --out
+             "--rows", "yes", "--row-decimals", "6", "--row-quantiles", "--pre-d324"]  # + --out; --pre-d324: as written (D-324)
 PHASES = {"bust": range(2005, 2010), "expansion": range(2010, 2020), "other": range(2020, 2021)}
 PHASE_LABEL = {"bust": "bust (start years 2005-2009)", "expansion": "expansion (start years 2010-2019)", "other": "other (start year 2020)"}
 SIZE_BINS = ["under 20", "20 to 100", "over 100 to 1,000", "over 1,000"]

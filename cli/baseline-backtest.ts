@@ -63,6 +63,20 @@
  *         G3 (E-159, D-212): --g3-params <file> reshapes each county's final draws with model/g3/dispersion.ts using that
  *                            origin's fitted parameters (pipeline/g3_fit.py, fitted only on earlier outcomes); the five-year
  *                            median is held exactly; a county or origin without parameters is left as is. Off by default.
+ *         D-324 (scoring v4; an internal accuracy review, 2026-11-07): the default output now bands by_size_band by the county's
+ *                            as-of size at the origin (permits in the five years before it, as D-207; before, by the actual
+ *                            outcome), maps retired county codes as production does (cli/county-successors.ts; current data only),
+ *                            records every drop (dropped: states skipped, counties with a missing fit-window year, counties without
+ *                            all outcome years, the fit-window permits they carried, successor counts), writes per-origin cell
+ *                            clusters for origin-block intervals, and with --bridge-years 1 scores horizon years 2-6 (the published
+ *                            horizon) with the rolling pool waiting one more year (o + 6 <= origin) and the drift and trend
+ *                            benchmarks stepped to years 2-6. --calibrate-from takes a comma-separated list (one pool).
+ *                            --pre-d324 reproduces every file written before D-324 byte for byte (the E-058, E-063, rolling,
+ *                            builder and cycle commands above add it; `make replicate`, pipeline/eval_forecasts.py,
+ *                            pipeline/cycle_bias.py and pipeline/eval_breakdowns.py pass it). The production width file and the
+ *                            freeze-3 calibration input are rewritten only with it. Origins before 2005 are refused on the
+ *                            national county table: 1995-2004 is the held-out confirmation set (E-188). The D-324 runs:
+ *                            pipeline/scoring_v4.py (make scoring-v4).
  *         Changed in E-058: --independence defaults to range_independence in assumptions/baseline.yaml (was 0; it only
  *         matters with --calibrate-from), and --calibrate-from must be a file under validation/.
  */
@@ -76,6 +90,7 @@ import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetReadObjects } from "hyparquet";
 import { parse as parseYaml } from "yaml";
 import { calibrationPoolKeeps } from "./calibration-pool.ts";
+import { applyCountySuccessors, type SuccessorMap } from "./county-successors.ts";
 import { applyAnnualDispersion, applyDispersion, type DispersionParams } from "../model/g3/dispersion.ts";
 import { dropSealed, SEALED_FILE, sealedRules } from "./sealed.ts";
 import {
@@ -181,6 +196,12 @@ const { values } = parseArgs({ options: {
   // state-origin forecast (quantiles at the humming levels, PIT, benchmark points and ranges, unrounded) to this gzipped
   // JSON-lines file (git-ignored, under data/eval/). Reporting only: every other output is byte-identical.
   "eval-forecasts": { type: "string" },
+  // D-324 (scoring v4): reproduce a file written before D-324 byte for byte. Without it (the default since D-324) the
+  // size bands are by the county's as-of size at the origin (as D-207), retired county codes are mapped to their current
+  // counties as in production (cli/county-successors.ts, validation/county_successors.json; current data only), the
+  // output records every county and state the run drops (dropped), the humming cells carry per-origin clusters (for
+  // origin-block intervals), and with --bridge-years 1 the drift and trend benchmarks step to horizon years 2 to 6.
+  "pre-d324": { type: "boolean", default: false },
 } });
 const DRAWS = Number(values.draws);
 const ORIGINS = values.origins!.split(",").map(Number);
@@ -188,6 +209,14 @@ const H = 5;
 const BRIDGE = Number(values["bridge-years"]);
 if (![0, 1].includes(BRIDGE)) throw new Error("--bridge-years must be 0 or 1");
 const DATA = values["data-dir"]!;
+const PRE = values["pre-d324"]!;
+const STEP = PRE ? 0 : BRIDGE; // benchmark horizon offset (D-324)
+// D-324: origins 1995-2004 are the held-out confirmation set registered under E-188; the national county back-test does
+// not run them (retrocast refits on an as-of folder, --data-dir, keep their own pre-cutoff origins).
+const FIRST_ORIGIN = 2005;
+if (values.geography === "county" && resolve(DATA) === resolve("data/processed") && ORIGINS.some((o) => o < FIRST_ORIGIN)) {
+  throw new Error(`origins before ${FIRST_ORIGIN} are the held-out confirmation set (E-188, D-324): not run or scored here`);
+}
 const REPS = Number(values.bootstrap);
 const EXCLUDE = !values["include-sealed"];
 if (!/^[0-6]$/.test(values["row-decimals"]!)) throw new Error("--row-decimals must be an integer 0–6");
@@ -207,6 +236,11 @@ if (values["cycle-drift"] && (inValidation(values.out) || inValidation(values["w
   throw new Error("--cycle-drift (E-121 candidate) output may not be written under validation/");
 }
 if (values["cycle-drift"] && values["metro-first"]) throw new Error("--cycle-drift and --metro-first are separate candidates (E-121, E-120); not combined");
+// D-324: the production width file and the freeze-3 calibration input are rewritten only as before (--pre-d324, years 1-5).
+if (resolve(values["write-range-errors"] ?? "-") === resolve("validation/baseline_range_errors.json") && (!PRE || BRIDGE !== 0)) {
+  throw new Error("validation/baseline_range_errors.json holds the production widths: rewrite it only with the E-063 command and --pre-d324 (D-324: unchanged until the registered change)");
+}
+if (values.out === "validation/baseline_backtest.json" && !PRE) throw new Error("validation/baseline_backtest.json is the freeze-3 calibration input: regenerate it only with the E-058 command and --pre-d324 (D-324)");
 if (values.out === "validation/baseline_backtest.json" && !(values["early-permits"] && EXCLUDE && CENTRE === PROD_CENTRE && values.rows === "yes" && !values.anchor && !values["anchor-rows"] && !values["cycle-drift"] && !values["metro-first"])) {
   throw new Error("validation/baseline_backtest.json is the committed calibration input; regenerate it only with the E-058 command (see the header) or pass --out");
 }
@@ -296,6 +330,22 @@ async function main(): Promise<void> {
     permits = d.rows;
     sealedDropped = d.dropped; // a count only; the values are never read
   }
+  // D-324: retired county codes mapped to their current counties as in production (D-239), after the seals are applied;
+  // current data only (production leaves as-of runs unchanged), county geography only.
+  let successorsApplied: { file: string; sha256: string; old_codes_mapped: string[]; county_years_mapped: number; county_years_not_mapped_current_county_has_own_row: number; mapped: Set<string> } | null = null;
+  const SUCC_FILE = "validation/county_successors.json";
+  if (!PRE && values.geography === "county" && resolve(DATA) === resolve("data/processed") && existsSync(SUCC_FILE)) {
+    const states = (JSON.parse(readFileSync(SUCC_FILE, "utf8")) as { states?: Record<string, { successors?: SuccessorMap }> }).states ?? {};
+    const succ: SuccessorMap = Object.assign({}, ...Object.values(states).map((x) => x.successors ?? {}));
+    type SR = { geoid: string; name: string; year: number; units?: number | null; state_fips: string; units_5p: unknown };
+    const recs: SR[] = permits.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total), state_fips: r.state_fips, units_5p: r.units_5p }));
+    // Production maps units_total only; a mapped row's 5+ units are not known (null).
+    const m = applyCountySuccessors<SR>(recs, succ, (b, from) => ({ ...b, state_fips: from.state_fips, units_5p: null }));
+    permits = m.records.map((r) => ({ geoid: r.geoid, state_fips: r.state_fips, county_name: r.name, year: r.year, units_total: r.units, ...(r.units_5p !== undefined ? { units_5p: r.units_5p } : {}) }));
+    successorsApplied = { file: SUCC_FILE, sha256: sha256(SUCC_FILE), old_codes_mapped: [...new Set(m.successorRows.map((x) => x.old))].sort(),
+      county_years_mapped: new Set(m.successorRows.map((x) => `${x.new}|${x.year}`)).size, county_years_not_mapped_current_county_has_own_row: m.overlapSkipped.length,
+      mapped: new Set(m.successorRows.map((x) => `${x.new}|${x.year}`)) };
+  }
   const acs = new Map((await read<{ geoid: string; housing_units: number | null }>(`${DATA}/acs5_housing.parquet`, ["geoid", "housing_units"])).map((r) => [r.geoid, r.housing_units ?? 0]));
   const land = new Map((await read<{ geoid: string; land_sqmi: number }>(`${DATA}/county_land_area.parquet`, ["geoid", "land_sqmi"])).map((r) => [r.geoid, r.land_sqmi]));
   // County type (one rule with run.ts: model/src/eligibility.ts countyTypeLookup). Retrocast refits (D-072): the as-of
@@ -312,22 +362,33 @@ async function main(): Promise<void> {
   let calRows: CalRow[] | undefined;
   let calibration: Record<string, unknown> | null = null;
   if (values["calibrate-from"]) {
-    const f = values["calibrate-from"];
-    if (!resolve(f).startsWith(resolve("validation") + sep)) throw new Error(`--calibrate-from ${f}: the calibration input must be a committed file under validation/ (E-058)`);
+    // D-324: a comma-separated list of files is one pool (each file under the 5 MB limit, RULES-GATE R4).
+    const files = values["calibrate-from"].split(",");
     const keep = values["calibrate-origins"] ? new Set(values["calibrate-origins"].split(",").map(Number)) : undefined;
-    const calFile = JSON.parse(readFileSync(f, "utf8")) as { rows?: CalRow[] };
-    if (!calFile.rows) throw new Error(`--calibrate-from ${f}: no per-county rows; regenerate it with the E-058 command (see the header)`);
-    if (EXCLUDE && !(calFile as { settings?: { sealed_excluded?: unknown } }).settings?.sealed_excluded) throw new Error(`--calibrate-from ${f}: its rows were not built with sealed county-years dropped (D-087)`);
-    calRows = calFile.rows.filter((r) => !keep || keep.has(r.o));
-    const unchanged = committedUnchanged(f);
-    if (!unchanged) console.error(`warning: ${f} is not committed unchanged; commit it so the output's SHA-256 names a reproducible input`);
-    calibration = { file: f, sha256: sha256(f), committed_unchanged: unchanged, origins_in_pool: [...new Set(calRows.map((r) => r.o))].sort(), mode: values["loo-rolling"] ? "rolling origin (only rows whose outcome window ended by the scored origin, D-206)" : values.loo ? "leave-one-origin-out (outcome windows not overlapping the scored origin)" : "all pool rows for every origin" };
+    calRows = [];
+    for (const f of files) {
+      if (!resolve(f).startsWith(resolve("validation") + sep)) throw new Error(`--calibrate-from ${f}: the calibration input must be a committed file under validation/ (E-058)`);
+      const calFile = JSON.parse(readFileSync(f, "utf8")) as { rows?: CalRow[]; settings?: { sealed_excluded?: unknown; bridge_years?: number } };
+      if (!calFile.rows) throw new Error(`--calibrate-from ${f}: no per-county rows; regenerate it with the E-058 command (see the header)`);
+      if (EXCLUDE && !calFile.settings?.sealed_excluded) throw new Error(`--calibrate-from ${f}: its rows were not built with sealed county-years dropped (D-087)`);
+      // D-324: widths for horizon years 2-6 come only from rows scored on years 2-6, and the reverse.
+      if (!PRE && (calFile.settings?.bridge_years ?? 0) !== BRIDGE) throw new Error(`--calibrate-from ${f}: its rows were scored with --bridge-years ${calFile.settings?.bridge_years ?? 0}, this run uses ${BRIDGE}`);
+      calRows.push(...calFile.rows.filter((r) => !keep || keep.has(r.o)));
+    }
+    const unchangedAll = files.map((f) => {
+      const u = committedUnchanged(f);
+      if (!u) console.error(`warning: ${f} is not committed unchanged; commit it so the output's SHA-256 names a reproducible input`);
+      return u;
+    });
+    const one = files.length === 1;
+    calibration = { file: one ? files[0] : files, sha256: one ? sha256(files[0]!) : files.map(sha256), committed_unchanged: unchangedAll.every(Boolean), origins_in_pool: [...new Set(calRows.map((r) => r.o))].sort(), mode: values["loo-rolling"] ? "rolling origin (only rows whose outcome window ended by the scored origin, D-206)" : values.loo ? "leave-one-origin-out (outcome windows not overlapping the scored origin)" : "all pool rows for every origin" };
   } else if (values.loo || values["loo-rolling"]) throw new Error("--loo and --loo-rolling need --calibrate-from");
   const independence = values.independence !== undefined ? Number(values.independence) : v("range_independence");
   /** Pool of calibration rows for a scored origin. */
   const poolFor = (origin: number) => {
-    const pool = calRows?.filter((r) => calibrationPoolKeeps(r.o, origin, H, values["loo-rolling"] ? "rolling" : values.loo ? "non-overlapping" : "all"));
-    if (values["loo-rolling"] && pool && !pool.length) throw new Error(`--loo-rolling: no calibration rows end by origin ${origin} (outcome windows o + ${H} <= ${origin})`);
+    // D-324: with --bridge-years 1 a row's outcome window ends at o + H + 1, so the rolling rule waits one more year.
+    const pool = calRows?.filter((r) => calibrationPoolKeeps(r.o, origin, H + (values["loo-rolling"] && !PRE ? BRIDGE : 0), values["loo-rolling"] ? "rolling" : values.loo ? "non-overlapping" : "all"));
+    if (values["loo-rolling"] && pool && !pool.length) throw new Error(`--loo-rolling: no calibration rows end by origin ${origin} (outcome windows o + ${H + (PRE ? 0 : BRIDGE)} <= ${origin})`);
     return pool;
   };
   /** Centred, sorted errors by county type for a forecaster from a pool. */
@@ -411,7 +472,7 @@ async function main(): Promise<void> {
   const stateQ: { o: number; s: string; a: number; q: Record<string, number>; g: string[] }[] = [];
   const shortState: { o: number; s: string; h: number; a: number; n: number; m: number; p10: number; p25: number; p75: number; p90: number }[] = [];
   const LEVELS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
-  type Cell = { n: number; hits: number[]; hist: number[]; w80: number[]; w50: number[]; r80: number[]; r50: number[]; folds: Set<string>; clusters: Map<string, number[]> };
+  type Cell = { n: number; hits: number[]; hist: number[]; w80: number[]; w50: number[]; r80: number[]; r50: number[]; folds: Set<string>; clusters: Map<string, number[]>; oclusters: Map<number, number[]> };
   const cells = new Map<string, Cell>();
   const evalDraws = (a: number, draws: ArrayLike<number>) => {
     const s = Float64Array.from(draws).sort();
@@ -426,16 +487,25 @@ async function main(): Promise<void> {
     };
   };
   const addCell = (key: string, state: string, origin: number, e: ReturnType<typeof evalDraws>) => {
-    const c = cells.get(key) ?? cells.set(key, { n: 0, hits: LEVELS.map(() => 0), hist: Array(10).fill(0), w80: [], w50: [], r80: [], r50: [], folds: new Set(), clusters: new Map() }).get(key)!;
+    const c = cells.get(key) ?? cells.set(key, { n: 0, hits: LEVELS.map(() => 0), hist: Array(10).fill(0), w80: [], w50: [], r80: [], r50: [], folds: new Set(), clusters: new Map(), oclusters: new Map() }).get(key)!;
     const bin = Math.min(9, Math.floor(e.pit * 10));
     const cl = c.clusters.get(state) ?? c.clusters.set(state, Array(1 + LEVELS.length + 10).fill(0)).get(state)!;
-    c.n++; cl[0]!++;
-    e.hits.forEach((h, k) => { c.hits[k]! += h; cl[1 + k]! += h; });
-    c.hist[bin]!++; cl[1 + LEVELS.length + bin]!++;
+    // D-324: the same counts by origin, for origin-block (time-blocked) intervals
+    const oc = c.oclusters.get(origin) ?? c.oclusters.set(origin, Array(1 + LEVELS.length + 10).fill(0)).get(origin)!;
+    c.n++; cl[0]!++; oc[0]!++;
+    e.hits.forEach((h, k) => { c.hits[k]! += h; cl[1 + k]! += h; oc[1 + k]! += h; });
+    c.hist[bin]!++; cl[1 + LEVELS.length + bin]!++; oc[1 + LEVELS.length + bin]!++;
     c.w80.push(e.w80); c.w50.push(e.w50); c.r80.push(e.r80); c.r50.push(e.r50);
     c.folds.add(`${state}|${origin}`);
   };
   const skippedStates: Record<number, string[]> = {};
+  // D-324: every county and state the run drops, by origin (counts and codes only; no outcome values).
+  const dropped: Record<number, {
+    states_skipped_without_full_fit_window: string[]; counties_dropped_missing_fit_window_year: number; counties_dropped_by_state: Record<string, number>;
+    counties_dropped: string[]; counties_in_skipped_states: number; counties_fitted_without_all_outcome_years: number; counties_without_outcome_by_state: Record<string, number>;
+    fit_window_units: number; fit_window_units_in_dropped_counties: number; fit_window_units_in_skipped_states: number;
+  }> = {};
+  let successorScoredRows = 0;
   const statewidePartial: Record<number, string[]> = {};
   /** Baseline settings of one state's run at an origin (production unless overridden on the command line). */
   const settingsFor = (origin: number, rho: number, rangeErrors: ((g: string) => Float64Array | undefined) | undefined): BaselineSettings => ({
@@ -448,12 +518,17 @@ async function main(): Promise<void> {
   });
   /** A state's aligned county panel at an origin, or undefined when it lacks a full fit window (skipped). */
   const stateInputs = (origin: number) => {
-    const out: { st: string; input: BaselineInput | undefined }[] = [];
+    const out: { st: string; input: BaselineInput | undefined; excluded: string[]; windowUnits: number; excludedUnits: number }[] = [];
     for (const [st, recs] of Map.groupBy(permits.filter((r) => Number(r.year) <= origin), (r) => r.state_fips)) {
       const records: PermitRecord[] = recs.map((r) => ({ geoid: r.geoid, name: r.county_name, year: Number(r.year), units: num(r.units_total) }));
-      const { input } = alignCounties(records, W);
-      if (input.counties.length < 2 || input.years.at(-1) !== origin || input.years.length < W) { out.push({ st, input: undefined }); continue; }
-      out.push({ st, input });
+      const { input, excluded } = alignCounties(records, W);
+      // D-324: what the counties dropped for a missing fit-window year carried in the window (a count, for the drop record).
+      const ex = new Set(excluded.map((e) => e.geoid)), y0 = input.years[0] ?? Infinity;
+      let windowUnits = 0, excludedUnits = 0;
+      for (const r of records) if (r.year >= y0 && r.units != null && Number.isFinite(r.units)) { windowUnits += r.units; if (ex.has(r.geoid)) excludedUnits += r.units; }
+      const meta = { excluded: [...ex].sort(), windowUnits, excludedUnits };
+      if (input.counties.length < 2 || input.years.at(-1) !== origin || input.years.length < W) { out.push({ st, input: undefined, ...meta }); continue; }
+      out.push({ st, input, ...meta });
     }
     return out;
   };
@@ -613,9 +688,26 @@ async function main(): Promise<void> {
     if (pool) pools[origin] = { origins: [...new Set(pool.map((r) => r.o))].sort(), n_by_type: Object.fromEntries([...(wByF!.model)].map(([t, e]) => [t, e.length])) };
     if (pool && pool.length === 0) throw new Error(`origin ${origin}: no calibration rows outside its outcome window`);
     const rangeErrors = wByF ? (g: string) => wByF.model.get(cls(g)) : undefined;
-    for (const { st, input } of stateInputs(origin)) {
+    const drop = { states_skipped_without_full_fit_window: [] as string[], counties_dropped_missing_fit_window_year: 0, counties_dropped_by_state: {} as Record<string, number>,
+      counties_dropped: [] as string[], counties_in_skipped_states: 0, counties_fitted_without_all_outcome_years: 0, counties_without_outcome_by_state: {} as Record<string, number>,
+      fit_window_units: 0, fit_window_units_in_dropped_counties: 0, fit_window_units_in_skipped_states: 0 };
+    dropped[origin] = drop;
+    for (const { st, input, excluded, windowUnits, excludedUnits } of stateInputs(origin)) {
+      drop.fit_window_units += windowUnits;
       // A state without a full fit window before the origin is skipped (retrocast refits: Connecticut has no 1990s counties).
-      if (!input) { (skippedStates[origin] ??= []).push(st); continue; }
+      if (!input) {
+        (skippedStates[origin] ??= []).push(st);
+        drop.states_skipped_without_full_fit_window.push(st);
+        drop.counties_in_skipped_states += new Set(permits.filter((r) => r.state_fips === st && Number(r.year) <= origin).map((r) => r.geoid)).size;
+        drop.fit_window_units_in_skipped_states += windowUnits;
+        continue;
+      }
+      if (excluded.length) {
+        drop.counties_dropped_missing_fit_window_year += excluded.length;
+        drop.counties_dropped_by_state[st] = excluded.length;
+        drop.counties_dropped.push(...excluded);
+        drop.fit_window_units_in_dropped_counties += excludedUnits;
+      }
       let res;
       if (sp) {
         const f = sp.fold(origin, st);
@@ -697,8 +789,9 @@ async function main(): Promise<void> {
           avg5: (hist.slice(-5).reduce((a, b) => a + b, 0) / 5) * H,
           last3: (hist.slice(-3).reduce((a, b) => a + b, 0) / 3) * H,
           last1: yT * H,
-          drift: Array.from({ length: H }, (_, k) => Math.max(0, yT + (k + 1) * d)).reduce((a, b) => a + b, 0),
-          trend10: Array.from({ length: H }, (_, k) => Math.max(0, ym + slope * (n - 1 - xm + 1 + k))).reduce((a, b) => a + b, 0),
+          // D-324: with --bridge-years 1 the drift and trend step to horizon years 2-6 (before D-324 they stayed on years 1-5).
+          drift: Array.from({ length: H }, (_, k) => Math.max(0, yT + (k + 1 + STEP) * d)).reduce((a, b) => a + b, 0),
+          trend10: Array.from({ length: H }, (_, k) => Math.max(0, ym + slope * (n - 1 - xm + 1 + k + STEP))).reduce((a, b) => a + b, 0),
           builder: BUILDER ? yT * H * builderFactor(origin) : NaN,
         };
         const t = cls(c.geoid);
@@ -708,6 +801,7 @@ async function main(): Promise<void> {
           if (e && e.length > 1) { lo[f] = pt[f] * Math.exp(sortedQuantile(e, 0.1)); hi[f] = pt[f] * Math.exp(sortedQuantile(e, 0.9)); }
         }
         const act = fut.reduce((a, b) => a + b, 0);
+        if (successorsApplied) for (let y = origin - W + 1; y <= origin + H + BRIDGE; y++) if (successorsApplied.mapped.has(`${c.geoid}|${y}`)) { successorScoredRows++; break; }
         rows.push({ origin, geoid: c.geoid, state: st, type: t, actual: act, scale: naiveScale(win), pt, lo, hi, yearsActual: fut, yearsModel: c.byYear.map((y) => y.p50), longRun: meanOf(win), stateRecent: stR, stateLong: stL, ...(values["row-quantiles"] ? { q: quantiles(res.countyTotalDraws![i]!) } : {}) });
         if (HUMMING) {
           const e = evalDraws(act, res.countyTotalDraws![i]!);
@@ -743,7 +837,11 @@ async function main(): Promise<void> {
         if (EVALF) evalRows.push({ k: "s", o: origin, s: st, a: sa, ya: sya, counties: scored.length, p10: sr.p10, p50: sr.p50, p90: sr.p90,
           pt: { ...Object.fromEntries(BENCHMARKS.map((b) => [b, ssum[b]])), model: sr.p50 }, tot: gridOf(sa, sd), h: sh });
       }
-      if (scored.length < res.counties.length) (statewidePartial[origin] ??= []).push(`${st} (${scored.length}/${res.counties.length})`);
+      if (scored.length < res.counties.length) {
+        (statewidePartial[origin] ??= []).push(`${st} (${scored.length}/${res.counties.length})`);
+        dropped[origin]!.counties_fitted_without_all_outcome_years += res.counties.length - scored.length;
+        dropped[origin]!.counties_without_outcome_by_state[st] = res.counties.length - scored.length;
+      }
       ssum.model = sr.p50;
       if (scored.length) stateRows.push({ origin, state: st, actual: sa, model: sr.p50, p10: sr.p10, p90: sr.p90, pt: ssum });
       if (scored.length && values["state-quantile-rows"]) stateQ.push({ o: origin, s: st, a: sa, q: quantiles(sd), g: scored.map((i) => res.counties[i]!.geoid) });
@@ -751,6 +849,9 @@ async function main(): Promise<void> {
   }
 
   const BAND = (a: number) => (a < 20 ? "under_20" : a <= 100 ? "20_to_100" : "over_100");
+  // D-324: bands by the county's as-of size at the origin, permits in the five years before it (the avg5 point, as D-207);
+  // before D-324 (--pre-d324) by the actual five-year outcome, which conditions the breakdown on what it scores.
+  const sizeOf = (r: Row) => (PRE ? r.actual : r.pt.avg5);
   const compare = (rs: Row[], score: (r: Row, f: F) => number | null, b: F) => {
     const ok = rs.filter((r) => score(r, b) !== null && score(r, "model") !== null);
     if (ok.length < 2) return null;
@@ -796,20 +897,29 @@ async function main(): Promise<void> {
   const out = {
     description: `Baseline back-test: five-year county permit totals from origins ${ORIGINS.join(", ")}; production baseline vs simple benchmarks (Stage A5; evaluation per E-058)`,
     draws: DRAWS,
-    definitions: { ...Object.fromEntries(FORECASTERS.map((f) => [f, DEFINITIONS[f]])), errors: "log((actual + 1) ÷ (estimate + 1)); + = estimate too low", interval_score_80: "Gneiting & Raftery (2007) with alpha 0.2 on log(units + 1); lower is better", mase: "|actual − estimate| ÷ (5 × the county's mean absolute one-year change in annual units over its fit window)", vs_model: "paired benchmark − model score (> 0 = model better); SE clustered by state over all origins; state-block bootstrap 95% CI; verdict per E-058 (beats if > 1.96 SE and CI excludes 0)" },
+    definitions: { ...Object.fromEntries(FORECASTERS.map((f) => [f, DEFINITIONS[f]])),
+      ...(PRE ? {} : { size_band: "by_size_band: the county's as-of size at the origin, permits in the five years before it (the avg5 point; D-207, D-324): under 20, 20 to 100, over 100", horizon_years: `years ${1 + BRIDGE} to ${H + BRIDGE} after the origin` }),
+      errors: "log((actual + 1) ÷ (estimate + 1)); + = estimate too low", interval_score_80: "Gneiting & Raftery (2007) with alpha 0.2 on log(units + 1); lower is better", mase: "|actual − estimate| ÷ (5 × the county's mean absolute one-year change in annual units over its fit window)", vs_model: "paired benchmark − model score (> 0 = model better); SE clustered by state over all origins; state-block bootstrap 95% CI; verdict per E-058 (beats if > 1.96 SE and CI excludes 0)" },
     all: summarize(rows),
     by_origin: by((r) => r.origin, ORIGINS),
     ...(four.every((o) => ORIGINS.includes(o)) && ORIGINS.length > 4 ? { original_four_origins: summarize(rows.filter((r) => four.includes(r.origin))) } : {}),
     by_type: by((r) => r.type, ["rural", "suburban", "urban"]),
-    by_size_band: by((r) => BAND(r.actual), ["under_20", "20_to_100", "over_100"]),
+    by_size_band: by((r) => BAND(sizeOf(r)), ["under_20", "20_to_100", "over_100"]),
     bias: {
-      by_origin: Object.fromEntries(ORIGINS.map((o) => { const rs = rows.filter((r) => r.origin === o); return [o, { window: `${o + 1}–${o + H}`, n: rs.length, model: r3(med(rs.map((r) => logError(r.actual, r.pt.model)))), avg5: r3(med(rs.map((r) => logError(r.actual, r.pt.avg5)))) }]; })),
+      by_origin: Object.fromEntries(ORIGINS.map((o) => { const rs = rows.filter((r) => r.origin === o); return [o, { window: `${o + 1 + STEP}${PRE ? "\u2013" : "-"}${o + H + STEP}`, n: rs.length, model: r3(med(rs.map((r) => logError(r.actual, r.pt.model)))), avg5: r3(med(rs.map((r) => logError(r.actual, r.pt.avg5)))) }]; })),
       by_calendar_year_annual: Object.fromEntries([...yearErr].sort((a, b) => a[0] - b[0]).map(([y, e]) => [y, { n: e.length, median_signed: r3(med(e)) }])),
       by_horizon_year_annual: Object.fromEntries([...hErr].sort((a, b) => a[0] - b[0]).map(([h, e]) => [h, { n: e.length, median_signed: r3(med(e)) }])),
       // E-062: model median signed error of annual permits by county type and horizon year; five-year totals by type.
       by_type_horizon_year_annual: Object.fromEntries(["rural", "suburban", "urban"].map((t) => [t, Object.fromEntries(Array.from({ length: H }, (_, h) => [h + 1, r3(med(thErr.get(`${t}|${h + 1}`) ?? []))]))])),
       by_type_five_year_total: Object.fromEntries(["rural", "suburban", "urban"].map((t) => [t, r3(med(rows.filter((r) => r.type === t).map((r) => logError(r.actual, r.pt.model))))])),
     },
+    ...(PRE ? {} : { dropped: {
+      description: "D-324: what the run drops, by origin: states without a full fit window (skipped), counties with a missing year in the fit window (alignCounties), counties fitted but scored on neither side for lack of all five outcome years, and the fit-window permits the dropped counties and skipped states carried (shares of all fit-window permits in the data). Sealed county-years are dropped at load before this (settings.sealed_excluded).",
+      by_origin: Object.fromEntries(Object.entries(dropped).map(([o, d]) => [o, { ...d, share_of_fit_window_units_dropped: r4(d.fit_window_units_in_dropped_counties / d.fit_window_units), share_of_fit_window_units_in_skipped_states: r4(d.fit_window_units_in_skipped_states / d.fit_window_units) }])),
+      county_successors: successorsApplied ? { decision: "D-239 (production rule), D-324 (back-test)", file: successorsApplied.file, sha256: successorsApplied.sha256, old_codes_mapped: successorsApplied.old_codes_mapped,
+        county_years_mapped: successorsApplied.county_years_mapped, county_years_not_mapped_current_county_has_own_row: successorsApplied.county_years_not_mapped_current_county_has_own_row,
+        scored_rows_with_a_mapped_county_year: successorScoredRows } : "not applied (--pre-d324, an as-of folder or --geography place)",
+    } }),
     statewide: {
       states: stateRows.length,
       median_abs_log_error: Object.fromEntries(FORECASTERS.map((f) => [f, r3(med(stateRows.map((r) => Math.abs(logError(r.actual, r.pt[f])))))])),
@@ -850,6 +960,7 @@ async function main(): Promise<void> {
     ...(sp ? { split_5plus: { config: values["split-5plus"], sha256: sha256(values["split-5plus"]!), settings: SPC, band_fallbacks_without_pool_errors: sp.fallbacks,
       k_by_fold_counts: Object.fromEntries([...Map.groupBy([...sp.folds.values()], (k) => k)].sort((a, b) => a[0] - b[0]).map(([k, xs]) => [k, xs.length])) } } : {}),
     ...(mf ? { metro_first: { ...mf.meta, band_fallbacks_without_pool_errors: mf.fallbacks, k_by_fold_counts: Object.fromEntries([...Map.groupBy([...mf.folds.values()], (x) => x.k)].sort((a, b) => a[0] - b[0]).map(([k, xs]) => [k, xs.length])), k_by_origin: Object.fromEntries(ORIGINS.map((o) => [o, Object.fromEntries([...Map.groupBy([...mf!.folds].filter(([key]) => key.startsWith(`${o}|`)).map(([, x]) => x), (x) => x.k)].map(([k, xs]) => [k, xs.length]))])) } } : {}),
+    ...(PRE ? {} : { scoring: "D-324", bridge_years: BRIDGE }),
     early_permits: early, sealed_excluded: EXCLUDE ? { county_years_dropped: sealedDropped, file: SEALED_FILE, geography: values.geography, rules: SEALED.filter((s) => values.geography === "county" || s.prefix.length === 2).map((s) => `${s.why}: ${s.prefix}* from ${s.from}`) } : null,
     states_skipped_without_full_fit_window: skippedStates, statewide_states_summed_over_counties_with_outcomes: statewidePartial, bootstrap_reps: REPS,
     ...(G3P ? { g3: { params_file: values["g3-params"], params_sha256: sha256(values["g3-params"]!), county_origins_reshaped: g3Applied } } : {}),
@@ -874,6 +985,7 @@ async function main(): Promise<void> {
         n: c.n, folds: c.folds.size, coverage: c.hits.map((h) => r3h(h / c.n)), pit_hist: c.hist,
         median_width_abs: { 50: medOf(c.w50), 80: medOf(c.w80) }, median_width_rel: { 50: medOf(c.r50), 80: medOf(c.r80) },
         clusters: Object.fromEntries([...c.clusters].sort((a, b) => a[0].localeCompare(b[0]))),
+        ...(PRE ? {} : { origin_clusters: Object.fromEntries([...c.oclusters].sort((a, b) => a[0] - b[0])) }),
       }])),
       state_columns: ["o", "s", "a", "p10", "p50", "p90", ...BENCHMARKS],
       state_rows: stateRows.map((r) => [r.origin, r.state, r.actual, r3h(r.p10), r3h(r.model), r3h(r.p90), ...BENCHMARKS.map((b) => r3h(r.pt[b]))]),

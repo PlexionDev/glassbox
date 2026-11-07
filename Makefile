@@ -30,6 +30,7 @@
 #   make briefs       one-page and full briefs (PA reforms, bills, levers; NH) from the committed run files -> docs/generated/ (D-170)
 #   make briefs-pdf   print the briefs to PDF with a local Chromium (release build; PDFs are not committed)
 #   make briefs-runs  remake the runs behind the briefs (about 15 min) and refresh docs/generated/runs/, then make briefs
+#   make scoring-v4   D-324 rolling-origin back-test, origins 2005-2020, horizon years 1-5 and 2-6 -> validation/scoring_v4/ (about 4 min)
 #   make humming      the eight "humming" criteria from committed validation outputs -> validation/humming.json, docs/HUMMING.md (D-143)
 #   make replicate    outside replication of the E-058 baseline benchmark table from public data (docs/REPLICATION.md; about 4 min on a laptop, mostly download; about 0.47 GB)
 #   make data-flood-national   optional: NFIP flood-insurance aggregates for all 50 states + DC (~550 API pages, ~70 min);
@@ -51,7 +52,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta
+.PHONY: asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -349,8 +350,8 @@ replicate:
 	@for d in data/processed data/cache data/asof; do if [ -L $$d ]; then echo "$$d is a symlink to shared data: run make replicate in a fresh clone"; exit 1; fi; done
 	uv run --frozen python -m pipeline.run --only census_bps_county census_acs5_county census_gazetteer_counties
 	uv run --frozen python -m pipeline.replicate early
-	node cli/baseline-backtest.ts --origins $(REPL_ORIGINS) --early-permits $(REPL_EARLY) --rows yes > outputs/replication/step1.log
-	node cli/baseline-backtest.ts --origins $(REPL_ORIGINS) --early-permits $(REPL_EARLY) --calibrate-from validation/baseline_backtest.json --loo --rows no --out validation/baseline_benchmarks.json > outputs/replication/step2.log
+	node cli/baseline-backtest.ts --origins $(REPL_ORIGINS) --early-permits $(REPL_EARLY) --rows yes --pre-d324 > outputs/replication/step1.log
+	node cli/baseline-backtest.ts --origins $(REPL_ORIGINS) --early-permits $(REPL_EARLY) --calibrate-from validation/baseline_backtest.json --loo --rows no --pre-d324 --out validation/baseline_benchmarks.json > outputs/replication/step2.log
 	uv run --frozen python -m pipeline.replicate compare
 
 districts:
@@ -371,6 +372,12 @@ profile:
 # Humming criteria report (docs/TUNING-PROGRAM.md; D-143): reads committed validation outputs only (seconds).
 humming:
 	uv run --frozen python -m pipeline.humming $(if $(HUMMING_DIR),--out-dir $(HUMMING_DIR),)
+
+# D-324: origin-safe rolling-origin back-test over origins 2005-2020 on both horizons (pipeline/scoring_v4.py); calibration
+# inputs first, then the scored tables (commit the calibration files between the steps). Re-run make humming afterwards.
+scoring-v4:
+	uv run --frozen python -m pipeline.scoring_v4 --step cal
+	uv run --frozen python -m pipeline.scoring_v4 --step score
 
 # P0 evaluation contract (docs/MODEL-V2-SPEC.md; validation/eval_contract.json): every humming, T3, T3b and E-177 number
 # recomputed from the saved forecasts in data/eval/ (git-ignored; SHA-256 in validation/eval_forecasts_manifest.json), no

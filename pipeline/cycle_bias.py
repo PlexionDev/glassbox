@@ -47,7 +47,7 @@ WINDOWS = {
 TYPES = ["rural", "suburban", "urban"]
 REPS, SEED = 2000, 143
 COMMAND = ["node", "cli/baseline-backtest.ts", "--origins", ",".join(map(str, ORIGINS)), "--early-permits", EP,
-           "--calibrate-from", CAL, "--loo", "--rows", "yes", "--row-decimals", "6"]
+           "--calibrate-from", CAL, "--loo", "--rows", "yes", "--row-decimals", "6", "--pre-d324"]  # --pre-d324: the freeze-3 rows file, as written (D-324)
 
 
 def le(a: float, m: float) -> float:
