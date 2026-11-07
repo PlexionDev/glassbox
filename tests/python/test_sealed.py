@@ -27,6 +27,7 @@ NOT_A_FIT = {
     "pipeline/e122_migration.py": "passes the early-permit file path to cli/baseline-backtest.ts, which drops sealed county-years at load; reads no permit value itself",
     "pipeline/e117_diagnosis.py": "hashes the city pool file (a refit's back-test input, sealed places already out); its values reach only the back-test, which drops sealed rows",
     "pipeline/scoring_v4.py": "D-324: passes the early-permit file path to cli/baseline-backtest.ts, which drops sealed county-years at load (its outputs record sealed_excluded); reads the back-test's outputs only",
+    "pipeline/e188_score.py": "D-326: passes the early-permit file path to cli/baseline-backtest.ts, which drops sealed county-years at load; the E-188 pools read the table through sealed.read_county_permits (pipeline/e188_pools.py)",
     "pipeline/cycle_bias.py": "passes the table's path to the back-test, which drops sealed rows at load (D-087; its rows record sealed_excluded); reads the back-test's rows only",
     "pipeline/g3d_score.py": "E-164: the path appears only in the back-test command text (the back-test drops sealed rows at load); reads the back-test's rows only",
     "pipeline/g3e_score.py": "E-165: the path appears only in the back-test command text (the back-test drops sealed rows at load); reads the back-test's rows only",

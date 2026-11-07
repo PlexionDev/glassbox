@@ -64,6 +64,10 @@ import {
   quantiles,
   runAduBenchmark,
   runBaseline,
+  e188Point,
+  e188StateSeed,
+  sizeBand,
+  stateShockDraws,
   allocateToCounties,
   runSplitFirst,
   buildGroups,
@@ -285,6 +289,10 @@ const { values } = parseArgs({ options: {
   // allocated by shares: the pools file written by cli/baseline-backtest.ts --write-split-pools (k, 5+ share errors).
   // County panels only (city series unchanged). Enters the run ID. Absent = production.
   "baseline-split": { type: "string" },
+  // E-188 (D-326) freeze-4 champion, OFF by default (production stays at freeze-3 until the freeze-4 adoption, which
+  // switches it on only if the E-188 gate passes): the production pools file written by pipeline/e188_pools.py production
+  // (validation/baseline_range_errors_e188.json, built only after a PASS). County panels only; enters the run ID.
+  "baseline-e188": { type: "string" },
   // E-119 (D-153): eligible-lot ranges with a between-state term and partial pooling (on) or the pooled
   // hide-one-county errors (off); overrides assumptions/eligibility.yaml's eligible_lot_state_pooling entry if present
   "lot-state-pooling": { type: "string" },
@@ -472,6 +480,9 @@ const COST_YEARS = 5; // recent years of permit valuations used for cost scalers
 const DATA = values["data-dir"]!;
 // G0 (D-206, E-157): the metro and split pools are built from every back-test origin 2010-2019 (outcomes to 2024), so an
 // as-of run would read outcomes after its cutoff.
+if (values["baseline-e188"] && (values["as-of"] || values.refit || values.place || values["baseline-metro"] || values["baseline-split"] || values["baseline-cycle-drift"] || values["baseline-anchor"] || values["baseline-centre"] || values.economy)) {
+  throw new Error("--baseline-e188: a current county-panel run only (not with --as-of, --refit, --place, --baseline-metro, --baseline-split, --baseline-cycle-drift, --baseline-anchor, --baseline-centre or --economy)");
+}
 if (values["as-of"] && (values["baseline-metro"] || values["baseline-split"])) throw new Error("--as-of: --baseline-metro and --baseline-split pools are fitted on outcomes to 2024 (after any as-of cutoff); not allowed (D-206)");
 /** State ADU laws already in force, by state FIPS → their parameters in scenarios.yaml (D-052). */
 const ADU_CURRENT_LAW: Record<string, { label: string; ownerOccupancyShare: string; parkingShare: string; inForceFrom: string }> = {
@@ -967,6 +978,44 @@ async function main(): Promise<void> {
     return { k: pf.k, bands: pf.share_bands, share: new Map(Object.entries(pf.share_errors).map(([b, e]) => [Number(b), Float64Array.from(e)])) };
   })() : undefined;
   if (split && (values["baseline-metro"] || values["baseline-cycle-drift"])) throw new Error("--baseline-split is a separate candidate (E-152); not combined");
+  // E-188 (D-326): the champion's medians M (C3, C4, C5; model/src/e188.ts) and its two-level ranges (C2 with C1) from the
+  // production pools file. The window is years 2 to 6 of the data (one bridge year, k = 2.5), as the pools were built.
+  const e188 = values["baseline-e188"] ? ((): { median: Map<string, number>; residual: (g: string) => Float64Array; statePool: Float64Array } => {
+    type PF = { experiment: string; window: string; k: number; beta: number; last_data_year: number; county_pools: { resolve: Record<string, string>; pools: Record<string, number[]> };
+      state_pool: number[]; normal_u14: Record<string, number | null> };
+    const pf = JSON.parse(readFileSync(values["baseline-e188"]!, "utf8")) as PF;
+    if (pf.experiment !== "E-188" || pf.window !== "h2_6") throw new Error(`--baseline-e188 ${values["baseline-e188"]}: not the E-188 production pools (pipeline/e188_pools.py production)`);
+    if (pf.last_data_year !== lastDataYear || v(base, "horizon_start_year") !== lastDataYear + 2) throw new Error(`--baseline-e188: pools built for data through ${pf.last_data_year} and years 2 to 6; this run has data through ${lastDataYear} and starts reporting in ${v(base, "horizon_start_year")}`);
+    const yrs = Array.from({ length: 5 }, (_, k) => lastDataYear - 4 + k);
+    // 1-4 and 5+ unit series by county-year, retired codes mapped by the same shares as units_total (D-239)
+    const ser = new Map<string, [number, number]>();
+    const add = (g: string, y: number, a: [number, number], w: number) => { const p = ser.get(`${g}|${y}`); ser.set(`${g}|${y}`, [(p?.[0] ?? 0) + a[0] * w, (p?.[1] ?? 0) + a[1] * w]); };
+    const ownKeys = new Set(mine.filter((r) => !successors[r.geoid]).map((r) => `${r.geoid}|${Number(r.year)}`));
+    for (const r of mine) {
+      const a = [r.units_1, r.units_2, r.units_34, r.units_5p].map(num);
+      if (a.some((x) => x == null || !Number.isFinite(x))) continue;
+      const pair: [number, number] = [a[0]! + a[1]! + a[2]!, a[3]!];
+      if (!successors[r.geoid]) add(r.geoid, Number(r.year), pair, 1);
+      else for (const [g, w] of Object.entries(successors[r.geoid]!)) if (!ownKeys.has(`${g}|${Number(r.year)}`)) add(g, Number(r.year), pair, w);
+    }
+    const tot = (c: { units: number[] }) => c.units.slice(-5);
+    let sl1 = 0, sl3 = 0;
+    for (const c of input.counties) { const x = tot(c); sl1 += x[4]!; sl3 += (x[2]! + x[3]! + x[4]!) / 3; }
+    const g = Math.log((sl1 + 1) / (sl3 + 1)); // C4 signal from the state's counties
+    const median = new Map<string, number>();
+    const residual = new Map<string, Float64Array>();
+    for (const c of input.counties) {
+      const p = yrs.map((y) => ser.get(`${c.geoid}|${y}`));
+      if (p.some((x) => !x)) throw new Error(`--baseline-e188: ${c.geoid} has no 1-4 and 5+ unit split for every year ${yrs[0]}-${yrs[4]}`);
+      const lv = (j: 0 | 1) => { const x = p.map((q) => q![j]); return { last1: x[4]!, last3: (x[2]! + x[3]! + x[4]!) / 3, avg5: x.reduce((a, b) => a + b, 0) / 5 }; };
+      const n = pf.normal_u14[c.geoid];
+      median.set(c.geoid, e188Point({ u14: lv(0), u5: lv(1), normal: n == null ? undefined : n, g, k: pf.k, beta: pf.beta }).median);
+      const key = pf.county_pools.resolve[`${countyType(c.geoid)}|${sizeBand(tot(c).reduce((a, b) => a + b, 0))}`];
+      if (!key || !pf.county_pools.pools[key]) throw new Error(`--baseline-e188: no residual pool for ${c.geoid}`);
+      residual.set(c.geoid, Float64Array.from(pf.county_pools.pools[key]!));
+    }
+    return { median, residual: (gid: string) => residual.get(gid)!, statePool: Float64Array.from(pf.state_pool) };
+  })() : undefined;
   const large5 = new Map(split ? mine.map((r) => [`${r.geoid}|${r.year}`, num(r.units_5p) ?? 0]) : []);
   // --baseline-split applies to the county panel only: a --place run keeps production's city series (the run ID still
   // names the pools); no warning is printed here, because nothing may print before the no-inspection guard (D-157).
@@ -999,6 +1048,10 @@ async function main(): Promise<void> {
       // A place would take its county's type, as production range widths do; every condition's widths cover all three
       // types, so with --economy each county is calibrated (production's widths file is always present too).
       ...(econOn ? { levelShift: (g: string) => econShift![econType(g)]!, rangeErrors: (g: string) => econWidths!.get(econType(g)) } : {}),
+      // E-188 (opt-in): the champion's medians and two-level ranges for the county panel; city series unchanged
+      ...(e188 && !over.rangeErrors && !over.place && inp.counties.every((c) => e188.median.has(c.geoid)) ? { rangeErrors: undefined, e188: {
+        pointRule: "e188" as const, rangeModel: "two_level" as const, origin: lastDataYear, median: (g: string) => e188.median.get(g)!, residualQ: e188.residual,
+        stateShock: stateShockDraws(e188.statePool, D, e188StateSeed(seed, stateFips, lastDataYear)) } } : {}),
     };
     const splitRun = split && !over.rangeErrors && !over.place && inp.counties.every((c) => /^\d{5}$/.test(c.geoid) && c.geoid.startsWith(stateFips));
     const raw = splitRun
@@ -2879,7 +2932,7 @@ async function main(): Promise<void> {
   const drawFlags = (NO_ADU.on ? " --fresh-without-adu" : "") + (values["shared-lots-diagnostic"] ? " --shared-lots-diagnostic" : "") + (ECON ? ` --economy ${ECONOMY}` : "") + (SLK ? ` --stress-lockin ${SLK.level}` : "") + (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
-    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (ADU_ALL ? " --adu-headline all_types" : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "") + (values["baseline-split"] ? ` --baseline-split ${values["baseline-split"]}` : "");
+    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (ADU_ALL ? " --adu-headline all_types" : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "") + (values["baseline-split"] ? ` --baseline-split ${values["baseline-split"]}` : "") + (values["baseline-e188"] ? ` --baseline-e188 ${values["baseline-e188"]}` : "");
   runId.update(drawFlags);
   const ovFlag = SETTINGS.status !== "production" ? ` --override-settings ${JSON.stringify(SETTINGS.reason)}` : ""; // D-252
   const command = asOf
@@ -2899,6 +2952,7 @@ async function main(): Promise<void> {
   if (values["baseline-centre"]) runId.update(`centre:${values["baseline-centre"]}`); // E-115 centre what-if
   if (values["baseline-metro"]) runId.update(readFileSync(values["baseline-metro"])).update(`metro-vintage:${metro?.vintage}`); // E-120 metro-first what-if
   if (values["baseline-split"]) runId.update("split5:").update(readFileSync(values["baseline-split"])); // E-152 split-5plus candidate
+  if (values["baseline-e188"]) runId.update("e188:").update(readFileSync(values["baseline-e188"])); // E-188 freeze-4 champion (opt-in)
   if (values["lot-state-pooling"]) runId.update(`lot-state-pooling:${values["lot-state-pooling"]}`); // E-119 what-if
   if (PLACEMENTS_ON || MHL === "road301") runId.update(readFileSync(MH_PLACEMENTS)); // the placements line (E-088) and the chassis base (E-090)
   if (LIHTC_ON) runId.update(readFileSync(LIHTC_FILE)); // the federal LIHTC expansion line (E-116)

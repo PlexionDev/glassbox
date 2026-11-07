@@ -41,6 +41,7 @@
 import { makeRng, randInt, sample, type Distribution } from "./rng.ts";
 import { mean, median, range, type Range } from "./stats.ts";
 import { normalCdf, normalInv } from "./normal.ts";
+import { anchorToMedian, calibrateDrawsTwoLevel, e188CountySeed } from "./e188.ts";
 
 export const BASELINE_METHOD = "baseline-v1";
 
@@ -115,6 +116,15 @@ export interface BaselineSettings {
    * the anchor and before range calibration; the condition's own width errors come in through `rangeErrors`.
    */
   levelShift?: (geoid: string) => number;
+  /**
+   * E-188 freeze-4 candidate (D-326; off unless set, production stays at freeze-3): pointRule "e188" with
+   * rangeModel "two_level". After the anchor and any level shift, each county's draws are rescaled so their median is
+   * the explicit point rule M (median(geoid); model/src/e188.ts anchorToMedian, C1), then mapped with the county's
+   * residual pool and the state's shared shock per draw (calibrateDrawsTwoLevel, C2 with C1). rangeErrors is not used
+   * with it. mapping "multiplicative" is the no_C1 ablation.
+   */
+  e188?: { pointRule: "e188"; rangeModel: "two_level"; origin: number; median: (geoid: string) => number; residualQ: (geoid: string) => ArrayLike<number>;
+    stateShock: ArrayLike<number>; mapping?: "log1p" | "multiplicative" };
   draws: number;
   seed: number;
 }
@@ -439,8 +449,16 @@ export function runBaseline(
       for (let d = 0; d < D; d++) total[d]! *= f;
       for (const yd of yearDraws) for (let d = 0; d < D; d++) yd[d]! *= f;
     }
-    const errs = s.rangeErrors?.(c.geoid);
-    if (errs && errs.length > 1) calibrateDraws(total, yearDraws, errs, s.rangeIndependence ?? 0, (s.seed ^ hashGeoid(c.geoid)) >>> 0);
+    if (s.e188) {
+      if (s.e188.pointRule !== "e188" || s.e188.rangeModel !== "two_level") throw new Error("e188: pointRule e188 with rangeModel two_level");
+      const M = s.e188.median(c.geoid);
+      if (!(M >= 0 && Number.isFinite(M))) throw new Error(`e188: median not finite and >= 0 for ${c.geoid}`);
+      anchorToMedian(total, yearDraws, M);
+      calibrateDrawsTwoLevel(total, yearDraws, M, s.e188.residualQ(c.geoid), s.e188.stateShock, e188CountySeed(s.seed, c.geoid, s.e188.origin), s.e188.mapping ?? "log1p");
+    } else {
+      const errs = s.rangeErrors?.(c.geoid);
+      if (errs && errs.length > 1) calibrateDraws(total, yearDraws, errs, s.rangeIndependence ?? 0, (s.seed ^ hashGeoid(c.geoid)) >>> 0);
+    }
     for (let h = 0; h < H; h++) for (let d = 0; d < D; d++) stateYear[h]![d]! += yearDraws[h]![d]!;
     counties.push({ geoid: c.geoid, name: c.name, recentAnnualMean, trendLog, byYear: yearDraws.map(range), total: range(total) });
     if (opts.keepCountyDraws) countyTotalDraws.push(total);
@@ -464,7 +482,7 @@ export function runBaseline(
 }
 
 /** FNV-1a of a GEOID, to seed each county's independent stream. */
-function hashGeoid(g: string): number {
+export function hashGeoid(g: string): number {
   let h = 0x811c9dc5;
   for (let i = 0; i < g.length; i++) h = Math.imul(h ^ g.charCodeAt(i), 0x01000193);
   return h >>> 0;
@@ -474,11 +492,16 @@ function hashGeoid(g: string): number {
  * Map a county's five-year draws onto a target spread by rank (E-036): draw d at rank u gets
  * median × exp(Q(u)), Q the empirical quantile of `errs` (sorted, centred); every year of that draw is scaled
  * by the same factor, so the draws stay paired with the scenarios and their year profile is kept.
+ * E-188 C1 (D-326; off by default, freeze-3 unchanged): opts.mapping "log1p" maps on the scale the errors are measured
+ * on, max(0, (median + 1) exp(Q(u)) - 1), and opts.median passes the county's explicit median M instead of
+ * re-reading it from the draws.
  */
-export function calibrateDraws(total: Float64Array, yearDraws: Float64Array[], errs: Float64Array, independence = 0, seed = 1): void {
+export function calibrateDraws(total: Float64Array, yearDraws: Float64Array[], errs: Float64Array, independence = 0, seed = 1,
+  opts: { mapping?: "multiplicative" | "log1p"; median?: number } = {}): void {
   const D = total.length;
   const order = Array.from({ length: D }, (_, i) => i).sort((a, b) => total[a]! - total[b]!);
-  const med = Float64Array.from(total).sort()[Math.floor(D / 2)]!;
+  const med = opts.median ?? Float64Array.from(total).sort()[Math.floor(D / 2)]!;
+  const log1pMap = opts.mapping === "log1p";
   const n = errs.length;
   // Gaussian copula: the simulated rank, mixed with an independent normal so counties' widening is only partly
   // shared (w = independence); w = 0 keeps the simulated ranking.
@@ -494,7 +517,7 @@ export function calibrateDraws(total: Float64Array, yearDraws: Float64Array[], e
     const pos = u * (n - 1);
     const lo = Math.floor(pos), hi = Math.min(n - 1, lo + 1);
     const q = errs[lo]! + (errs[hi]! - errs[lo]!) * (pos - lo);
-    const target = med * Math.exp(q);
+    const target = log1pMap ? Math.max(0, (med + 1) * Math.exp(q) - 1) : med * Math.exp(q);
     if (total[d]! > 0) {
       const f = target / total[d]!;
       for (const yd of yearDraws) yd[d]! *= f;
