@@ -35,7 +35,11 @@ Output: outputs/e188/<mode>/pools_<window>.json.gz (git-ignored), read by cli/ba
 Amendment 2 (DRAFT, D-327 pending; docs/FREEZE-4-AMENDMENT-2-DIAGNOSIS.md): --alt selects one of the point-rule
         alternatives examined on development only (ALTS below); the default "registered" is the registered rule and
         writes exactly what it wrote before. Every alternative changes only the C4 k or the C5 coefficient.
+D-328:  a confirmation build must use the adopted specification (pipeline/e188_unlock.py adopted_specification: --alt and
+        --state-splice equal to what a decided amendment adopts, the registered rule until then). --state-splice ratio_1993
+        (off by default) puts the state series before 1994 on one BPS universe (ratio_splice below).
 Usage:  uv run --frozen python -m pipeline.e188_pools build --mode development|confirmation [--window h1_5|h2_6] [--alt NAME]
+          [--state-splice registered|ratio_1993]
         uv run --frozen python -m pipeline.e188_pools production
         uv run --frozen python -m pipeline.e188_pools record-inputs --source ~/Projects/permit-d-longbt/data/raw_asof/e137
 """
@@ -53,7 +57,7 @@ from pathlib import Path
 import polars as pl
 
 from pipeline import sealed
-from pipeline.e188_unlock import CONFIRMATION, refuse_confirmation
+from pipeline.e188_unlock import CONFIRMATION, STATE_SPLICES, adopted_specification, refuse_confirmation
 
 ROOT = Path(__file__).resolve().parent.parent
 PROCESSED = sealed.PERMITS  # the county permit table, read only through sealed.read_county_permits
@@ -183,11 +187,40 @@ def county_types(geoids) -> dict[str, str]:
     return out
 
 
-def state_series() -> dict[str, dict[int, float]]:
+SPLICE_YEAR = 1993  # ratio_1993: the last year of the BPS universe of about 17,000 places (about 19,000 from 1994)
+
+
+def ratio_splice(ser: dict[str, dict[int, float]], state_file: dict[int, dict[str, float]]) -> tuple[dict[str, dict[int, float]], list[str]]:
+    """The ratio_1993 state series (docs/FREEZE-4-AMENDMENT-2-DIAGNOSIS.md section 9; D-328, off by default): for every
+    year up to 1993 the BPS state annual file (one universe throughout) times the state's ratio of the county-file sum to
+    the state file in 1993; the county-file sums from 1994 on, as registered. A state without both 1993 values (a sealed
+    state-year, a missing file) keeps the registered series; those states are returned beside."""
+    out, kept = {}, []
+    for st, v in ser.items():
+        sf93 = state_file.get(SPLICE_YEAR, {}).get(st)
+        co93 = v.get(SPLICE_YEAR)
+        if not sf93 or co93 is None:
+            out[st] = dict(v)
+            kept.append(st)
+            continue
+        r = co93 / sf93
+        out[st] = {y: (state_file[y][st] * r if y <= SPLICE_YEAR and st in state_file.get(y, {}) else u) for y, u in v.items()
+                   if y > SPLICE_YEAR or st in state_file.get(y, {})}
+    return out, sorted(kept)
+
+
+def state_series(splice: str = "registered") -> dict[str, dict[int, float]]:
     """Unsealed annual state units_total as E-137 builds them (pipeline/e137_longbt.annual_state_series): the state annual
-    file before 1990, sums of the BPS county files from 1990; the four states left out."""
+    file before 1990, sums of the BPS county files from 1990; the four states left out. splice "ratio_1993" (off by
+    default): ratio_splice above."""
     from pipeline import e137_longbt as e137
-    ser = e137.annual_state_series(e137_log())
+    if splice not in STATE_SPLICES:
+        raise SystemExit(f"unknown --state-splice {splice}")
+    log = e137_log()
+    ser = e137.annual_state_series(log)
+    if splice == "ratio_1993":
+        files = e137.state_annual_files(log)
+        ser, _kept = ratio_splice(ser, {y: d for y, d in files.items() if y <= SPLICE_YEAR})
     return {s: v for s, v in ser.items() if s not in FOUR}
 
 
@@ -446,20 +479,27 @@ def build_window(mode: str, window: str, panel: dict, types: dict[str, str], sse
 
 
 def out_dir(mode: str, alt: str = "registered") -> Path:
-    """outputs/e188/<mode>/ for the registered rule; outputs/e188/<mode>_amend2/<alt>/ for an amendment 2 alternative."""
-    return OUT / mode if alt == "registered" else OUT / f"{mode}_amend2" / alt
+    """outputs/e188/<mode>/ for the registered rule and for every confirmation build (whose rule is the adopted one, D-328);
+    outputs/e188/<mode>_amend2/<alt>/ for an amendment 2 alternative on development."""
+    return OUT / mode if alt == "registered" or mode == "confirmation" else OUT / f"{mode}_amend2" / alt
 
 
-def cmd_build(mode: str, windows: list[str], alt: str = "registered") -> None:
+def cmd_build(mode: str, windows: list[str], alt: str = "registered", splice: str = "registered") -> None:
     if mode == "confirmation":
         refuse_confirmation(CONFIRMATION, "pipeline/e188_pools.py build --mode confirmation")
+        spec = adopted_specification(ROOT)  # D-328: the confirmation pools are the adopted specification's, nothing else
+        if (alt, splice) != (spec["specification_id"], spec["state_splice"]):
+            raise SystemExit(f"pipeline/e188_pools.py build --mode confirmation: --alt {alt} --state-splice {splice} is not the adopted "
+                             f"specification ({spec['specification_id']}, state series {spec['state_splice']}; pipeline/e188_unlock.py)")
     panel = county_panel()
     types = county_types(panel)
-    sser = state_series()
+    sser = state_series(splice)
     d = out_dir(mode, alt)
     d.mkdir(parents=True, exist_ok=True)
     for wdw in windows:
         doc = build_window(mode, wdw, panel, types, sser, alt)
+        if splice != "registered":
+            doc["state_splice"] = splice
         doc["inputs"] = {"early_permits": {"file": str(EARLY.relative_to(ROOT)), "sha256": sha256(EARLY)},
                          "permits": {"file": str(PROCESSED.relative_to(ROOT)), "sha256": sha256(PROCESSED)},
                          "e137_raw": str(INPUTS.relative_to(ROOT)), "sealed": "dropped at load (pipeline/sealed.py), never read"}
@@ -536,20 +576,26 @@ def cmd_record_inputs(source: Path) -> None:
     print(f"recorded {len(files)} files in {INPUTS.relative_to(ROOT)}")
 
 
-def main() -> int:
+def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
     b.add_argument("--mode", choices=["development", "confirmation"], required=True)
     b.add_argument("--window", choices=list(WINDOWS), action="append")
     b.add_argument("--alt", choices=list(ALTS), default="registered", help="amendment 2 (DRAFT, D-327 pending): point-rule alternative; default the registered rule")
+    b.add_argument("--state-splice", choices=list(STATE_SPLICES), default="registered",
+                   help="D-328 (off by default): the state series rule for the state shock pool; ratio_1993 is the fix of docs/FREEZE-4-AMENDMENT-2-DIAGNOSIS.md section 9")
     pr = sub.add_parser("production")
     pr.add_argument("--alt", choices=list(ALTS), default="registered", help="amendment 2 point rule (only once D-327 is decided)")
     ri = sub.add_parser("record-inputs")
     ri.add_argument("--source", required=True, help="the other checkout's data/raw_asof/e137 folder (files already copied here)")
-    a = ap.parse_args()
+    return ap
+
+
+def main() -> int:
+    a = parser().parse_args()
     if a.cmd == "build":
-        cmd_build(a.mode, a.window or list(WINDOWS), a.alt)
+        cmd_build(a.mode, a.window or list(WINDOWS), a.alt, a.state_splice)
     elif a.cmd == "record-inputs":
         cmd_record_inputs(Path(a.source).expanduser())
     else:

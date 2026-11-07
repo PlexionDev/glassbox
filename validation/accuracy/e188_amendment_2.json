@@ -5,6 +5,7 @@
  "kind": "dated amendment before the confirmation score (C5 point rule), made AFTER the development readings were seen",
  "date": "2026-11-07",
  "decision": "D-327 (pending)",
+ "adoption_record": "D-328: the confirmation plan reads the rule in force from this file (pipeline/e188_unlock.py adopted_specification). Until this file is decided it adopts nothing and the registered rule runs. To adopt, the decision is recorded here: status beginning 'ADOPTED', decision 'D-327', and adopted_specification set to one of 'registered', 'c5_half' (A3) or 'c5_within' (A4); the scoring unlock then names that ID and this file's new SHA-256. No choice is made in this draft.",
  "registration": "validation/accuracy/e188_registration.json",
  "registration_sha256": "4a4417afedef6ad8bda7e38b4c8f2b4fd3f1a690d98391d3c4843ba09bd83151",
  "amendment_1": "validation/accuracy/e188_amendment_1.json",
@@ -1367,6 +1368,7 @@
  "amended_champion_development_reading": "FAIL (development only, never a verdict): G1 +0.117 (lower bound +0.091) for years 1 to 5 and +0.094 (+0.055) for years 2 to 6; every bias, county WIS and error check passes; the range checks N7 (state WIS), N8 (county 80% coverage) and N9 (state 80% coverage) fail in both windows (coverage county 87.8% and 89.9%, state 97.8% and 98.5%, against freeze-3's 77.5/77.1 and 81.1/78.8).",
  "open_for_paul": [
   "Whether to adopt this amendment (D-327) before the scoring commit.",
-  "The range checks N7 to N9 fail for every alternative on development; the diagnosis attributes it to bust-heavy development pools applied to calm scored years, a property of the development basis rather than a specification error, so no range change is proposed. If the confirmation reading repeats it, E-188 fails under the registered gate; whether to accept that risk or register a range change is Paul's call, and any range change chosen now would be one more forking path."
+  "The range checks N7 to N9 fail for every alternative on development; the diagnosis attributes it to bust-heavy development pools applied to calm scored years, a property of the development basis rather than a specification error, so no range change is proposed. If the confirmation reading repeats it, E-188 fails under the registered gate; whether to accept that risk or register a range change is Paul's call, and any range change chosen now would be one more forking path.",
+  "D-328: if D-327 is decided, this file carries the decision (adoption_record); the confirmation plan passes the matching --alt to the pools build, and the unlock must name the same specification ID, so no flag is edited by hand."
  ]
 }

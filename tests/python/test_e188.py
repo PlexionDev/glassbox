@@ -318,3 +318,247 @@ def test_beside_readings_run_on_a_small_set(tmp_path):
     assert b["N6_y1_5"]["v2"]["result"] == "INSUFFICIENT EVIDENCE"  # 2 independent periods, below v2's 4
     assert "d211" in b["N10_y2_6"] and "no mean-absolute-error test" in b["N10_y2_6"]["note"]
     assert "G1_y1_5_leave_one_macro_episode_out" in b
+
+
+# ------------------------------------------------------------------------------------------- D-328 hardening
+
+
+def _bound_root(tmp_path: Path) -> Path:
+    """A git checkout in tmp_path with the registration, the protocol, every amendment file and the code manifest files
+    copied from this checkout (no permit data), committed, so a fully valid unlock can be written and then broken."""
+    root = tmp_path
+    for rel in (U.REGISTRATION, U.PROTOCOL, *U.amendment_files(ROOT), *U.CODE_MANIFEST):
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / rel, root / rel)
+    git = ["git", "-C", str(root), "-c", "user.email=", "-c", "user.name=fixture", "-c", "core.hooksPath=/dev/null"]
+    subprocess.run([*git, "init", "-q"], check=True)
+    subprocess.run([*git, "add", "-A"], check=True)
+    subprocess.run([*git, "commit", "-q", "-m", "fixture"], check=True)
+    return root
+
+
+def _valid_unlock(root: Path) -> dict:
+    head = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    return {"experiment": "E-188", "decision": "D-999", "merge_sha": head, **U.expected_fields(root)}
+
+
+def _write_unlock(root: Path, rec: dict) -> None:
+    (root / U.UNLOCK).write_text(json.dumps(rec))
+
+
+def _ts_spec(root: Path) -> str:
+    js = (f"import('{(ROOT / 'cli/e188-unlock.ts').as_posix()}').then((m) => {{ try {{ console.log(JSON.stringify(m.e188AdoptedSpecification({json.dumps(str(root))}))) }} "
+          "catch (e) { console.log('error: ' + e.message) } })")
+    return subprocess.run(["node", "-e", js], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+
+
+def test_unlock_binds_amendments_code_manifest_and_specification(tmp_path):
+    """D-328 fix 1: a valid unlock names the SHA-256 of every amendment file present, a code manifest of the files that
+    compute the score and the adopted specification; any difference at run time refuses, in Python and in the back-test."""
+    assert set(U.CODE_MANIFEST) >= {"model/src/e188.ts", "model/src/baseline.ts", "pipeline/e188_pools.py", "pipeline/e188_gate.py",
+                                    "pipeline/e188_score.py", "cli/baseline-backtest.ts"}
+    assert U.amendment_files(ROOT) == ["validation/accuracy/e188_amendment_1.json", "validation/accuracy/e188_amendment_2.json"]
+
+    def case(name: str, change, expect: str | None):
+        root = _bound_root(tmp_path / name)
+        rec = _valid_unlock(root)
+        rec = change(root, rec) or rec
+        _write_unlock(root, rec)
+        py = U.unlock_problem(root)
+        assert (py is None) if expect is None else (py is not None and expect in py), (name, py)
+        assert _ts_problem(root) == (py or "ok"), name
+        return root
+
+    a1, a2 = "validation/accuracy/e188_amendment_1.json", "validation/accuracy/e188_amendment_2.json"
+    root = case("valid", lambda r, rec: None, None)
+    U.refuse_confirmation([1999], "test", root)  # a valid unlock opens the confirmation origins
+
+    def drop(d: str, k: str):
+        return lambda r, rec: {**rec, d: {x: v for x, v in rec[d].items() if x != k}}
+    case("amendment_sha_wrong", lambda r, rec: {**rec, "amendment_sha256": {**rec["amendment_sha256"], a1: "0" * 64}}, f"amendment_sha256 for {a1}")
+    case("amendment_2_not_named", drop("amendment_sha256", a2), f"does not name {a2}")
+    case("amendment_named_but_absent", lambda r, rec: {**rec, "amendment_sha256": {**rec["amendment_sha256"], "validation/accuracy/e188_amendment_9.json": "0" * 64}},
+         "which is not an amendment file here")
+    case("no_amendment_record", lambda r, rec: {k: v for k, v in rec.items() if k != "amendment_sha256"}, "no amendment_sha256 record")
+
+    def new_amendment(r, rec):
+        (r / "validation/accuracy/e188_amendment_3.json").write_text(json.dumps({"experiment": "E-188", "amendment": 3, "status": "DRAFT"}))
+    case("amendment_added_after_unlock", new_amendment, "does not name validation/accuracy/e188_amendment_3.json")
+
+    def amend2_edited(r, rec):
+        p = r / a2
+        p.write_text(p.read_text().replace('"amendment": 2', '"amendment":  2'))
+    case("amendment_edited_after_unlock", amend2_edited, f"amendment_sha256 for {a2}")
+
+    def code_edited(r, rec):
+        with (r / "pipeline/e188_gate.py").open("a") as f:
+            f.write("\n# edited after the unlock\n")
+    case("code_edited_after_unlock", code_edited, "code_manifest for pipeline/e188_gate.py")
+    case("code_not_named", drop("code_manifest", "pipeline/e188_score.py"), "code_manifest does not name pipeline/e188_score.py")
+    case("extra_code_file_wrong", lambda r, rec: {**rec, "code_manifest": {**rec["code_manifest"], "pipeline/e188_extra.py": "0" * 64}}, "code_manifest for pipeline/e188_extra.py")
+    case("no_code_manifest", lambda r, rec: {k: v for k, v in rec.items() if k != "code_manifest"}, "no code_manifest record")
+    case("spec_not_adopted", lambda r, rec: {**rec, "specification_id": "c5_half"}, "specification_id is not the adopted specification (registered)")
+    case("splice_not_adopted", lambda r, rec: {**rec, "state_splice": "ratio_1993"}, "state_splice is not the adopted state series rule (registered)")
+
+    def adopt_within(r, rec):
+        (r / "validation/accuracy/e188_amendment_3.json").write_text(json.dumps({"status": "ADOPTED", "decision": "D-327", "adopted_specification": "c5_within"}))
+        return {**rec, "amendment_sha256": U.expected_fields(r)["amendment_sha256"]}  # amendments bound, specification still "registered"
+    case("adopted_after_unlock", adopt_within, "specification_id is not the adopted specification (c5_within)")
+
+    def adopt_and_bind(r, rec):
+        (r / "validation/accuracy/e188_amendment_3.json").write_text(json.dumps({"status": "ADOPTED", "decision": "D-327", "adopted_specification": "c5_within"}))
+        return {**rec, **U.expected_fields(r)}
+    case("adopted_and_bound", adopt_and_bind, None)
+
+    def bad_adoption(r, rec):
+        (r / "validation/accuracy/e188_amendment_3.json").write_text(json.dumps({"status": "ADOPTED", "decision": "D-327", "adopted_specification": "c4_only"}))
+        return {**rec, "amendment_sha256": {**rec["amendment_sha256"], "validation/accuracy/e188_amendment_3.json": hashlib.sha256((r / "validation/accuracy/e188_amendment_3.json").read_bytes()).hexdigest()}}
+    case("unknown_specification", bad_adoption, "adopted specification unreadable")
+
+
+def test_adopted_specification_is_registered_until_an_amendment_adopts_one(tmp_path):
+    """D-328 fix 2: the confirmation plan reads the specification from the amendment files; nothing is hard-coded."""
+    assert U.adopted_specification(ROOT) == {"specification_id": "registered", "state_splice": "registered", "source": None}  # D-327 pending
+    d = tmp_path / U.AMENDMENT_DIR
+    d.mkdir(parents=True)
+    am = lambda n, rec: (d / f"e188_amendment_{n}.json").write_text(json.dumps(rec))  # noqa: E731
+    reg = {"specification_id": "registered", "state_splice": "registered", "source": None}
+    assert U.adopted_specification(tmp_path) == reg
+    am(1, {"decision": "D-325", "status": "in force"})  # no specification adopted
+    am(2, {"decision": "D-327 (pending)", "status": "DRAFT for Paul", "adopted_specification": "c5_half"})  # a draft adopts nothing
+    assert U.adopted_specification(tmp_path) == reg
+    assert json.loads(_ts_spec(tmp_path)) == reg
+    am(2, {"decision": "D-327", "status": "ADOPTED by Paul", "adopted_specification": "c5_half"})
+    want = {"specification_id": "c5_half", "state_splice": "registered", "source": f"{U.AMENDMENT_DIR}/e188_amendment_2.json"}
+    assert U.adopted_specification(tmp_path) == want and json.loads(_ts_spec(tmp_path)) == want
+    am(10, {"decision": "D-330", "status": "ADOPTED", "adopted_specification": "c5_within", "adopted_state_splice": "ratio_1993"})  # later overrides (10 after 2)
+    want = {"specification_id": "c5_within", "state_splice": "ratio_1993", "source": f"{U.AMENDMENT_DIR}/e188_amendment_10.json"}
+    assert U.adopted_specification(tmp_path) == want and json.loads(_ts_spec(tmp_path)) == want
+    am(11, {"decision": "D-331", "status": "ADOPTED", "adopted_specification": "registered"})
+    assert U.adopted_specification(tmp_path)["specification_id"] == "registered"
+    am(12, {"decision": "D-332", "status": "ADOPTED", "adopted_specification": "c5_typo"})
+    with pytest.raises(ValueError, match="c5_typo"):
+        U.adopted_specification(tmp_path)
+    assert _ts_spec(tmp_path).startswith("error: ") and "c5_typo" in _ts_spec(tmp_path)
+
+
+@pytest.mark.parametrize("sid", sorted(U.SPECIFICATIONS))
+@pytest.mark.parametrize("splice", sorted(U.STATE_SPLICES))
+def test_each_specification_id_gives_its_pools_flags(sid, splice):
+    """D-328 fix 2: the confirmation plan passes the adopted specification's flags to the pools build, and those flags
+    select exactly that rule in pipeline/e188_pools.py."""
+    from pipeline import e188_score as S
+    spec = {"specification_id": sid, "state_splice": splice, "source": None}
+    p = S.plan("confirmation", spec=spec)
+    cmd = p["pools"]
+    assert cmd[:8] == ["uv", "run", "--frozen", "python", "-m", "pipeline.e188_pools", "build", "--mode"] and cmd[8] == "confirmation"
+    assert cmd[9:] == U.pools_flags(spec) == [*U.SPECIFICATIONS[sid], *U.STATE_SPLICES[splice]]
+    a = P.parser().parse_args(cmd[6:])
+    assert (a.alt, a.state_splice) == (sid, splice)
+    assert p["specification"] == spec
+    assert p["windows"]["h1_5"]["pools"] == "outputs/e188/confirmation/pools_h1_5.json.gz"  # one place, whatever the rule
+    assert P.out_dir("confirmation", sid) == P.OUT / "confirmation"
+
+
+def test_confirmation_pools_must_be_the_adopted_specification(monkeypatch):
+    """Even with the unlock passed, a confirmation build with another rule refuses before reading any data."""
+    monkeypatch.setattr(P, "refuse_confirmation", lambda *a, **k: None)
+    monkeypatch.setattr(P, "county_panel", lambda *a, **k: pytest.fail("data read"))
+    with pytest.raises(SystemExit, match="not the adopted specification"):
+        P.cmd_build("confirmation", ["h1_5"], "c5_half")
+    with pytest.raises(SystemExit, match="not the adopted specification"):
+        P.cmd_build("confirmation", ["h1_5"], "registered", "ratio_1993")
+
+
+def test_amendment_c5_specifications_change_only_beta():
+    """Each adoptable specification is a pools alternative, and c5_half halves the registered beta (test above)."""
+    assert set(U.SPECIFICATIONS) <= set(P.ALTS)
+
+
+# ------------------------------------------------------------------------------------------- score once (D-328 fix 4)
+
+
+def _score_root(tmp_path: Path, monkeypatch) -> Path:
+    from pipeline import e188_score as S
+    monkeypatch.setattr(S, "ROOT", tmp_path)
+    monkeypatch.setattr(S, "unlock_problem", lambda root: None)  # as if the unlock were valid; nothing real is unlocked
+    monkeypatch.setattr(S.sys, "argv", ["e188_score"])
+    return tmp_path
+
+
+def test_start_marker_is_written_before_any_computation_and_a_crash_cannot_be_rerun(tmp_path, monkeypatch):
+    from pipeline import e188_score as S
+    root = _score_root(tmp_path, monkeypatch)
+    calls = []
+
+    def crash(cmd, log):
+        assert (root / S.STARTED).exists(), "the marker comes before the first command"
+        calls.append(cmd)
+        (root / S.CONF_OUT).mkdir(parents=True, exist_ok=True)
+        (root / S.CONF_OUT / "pools_h1_5.json.gz").write_bytes(b"x")
+        raise SystemExit("simulated crash after outputs were written")
+    monkeypatch.setattr(S, "run", crash)
+    with pytest.raises(SystemExit, match="simulated crash"):
+        S.main()
+    assert len(calls) == 1 and calls[0][5:9] == ["pipeline.e188_pools", "build", "--mode", "confirmation"]
+    marker = json.loads((root / S.STARTED).read_text())
+    assert marker["experiment"] == "E-188" and marker["specification"]["specification_id"] == "registered" and "recovery" not in marker
+    msha = hashlib.sha256((root / S.STARTED).read_bytes()).hexdigest()
+    with pytest.raises(SystemExit, match=f"e188_scoring_started.json exists \\(SHA-256 {msha}\\)"):
+        S.main()
+    assert len(calls) == 1  # refused before any command
+    # a recovery record for another marker, or without a decision, does not open it
+    (root / S.RECOVERY).write_text(json.dumps({"experiment": "E-188", "decision": "D-999", "marker_sha256": "0" * 64, "reason": "test"}))
+    with pytest.raises(SystemExit, match="names another start marker"):
+        S.main()
+    (root / S.RECOVERY).write_text(json.dumps({"experiment": "E-188", "decision": "pending", "marker_sha256": msha, "reason": "test"}))
+    with pytest.raises(SystemExit, match="no decision record"):
+        S.main()
+    # an explicit decision naming this marker: the old marker and outputs are kept aside and the run starts once more
+    (root / S.RECOVERY).write_text(json.dumps({"experiment": "E-188", "decision": "D-999", "marker_sha256": msha, "reason": "test crash"}))
+    with pytest.raises(SystemExit, match="simulated crash"):
+        S.main()
+    assert len(calls) == 2
+    assert (root / f"validation/accuracy/e188_scoring_started_{msha[:12]}.json").exists() and (root / f"{S.CONF_OUT}_failed_{msha[:12]}").is_dir()
+    new = json.loads((root / S.STARTED).read_text())
+    assert new["recovery"]["recovers_marker_sha256"] == msha and new["recovery"]["decision"] == "D-999"
+    with pytest.raises(SystemExit, match="names another start marker"):  # the record matched one marker only
+        S.main()
+    assert len(calls) == 2
+
+
+def test_score_refuses_when_the_result_or_confirmation_outputs_exist(tmp_path, monkeypatch):
+    from pipeline import e188_score as S
+    root = _score_root(tmp_path, monkeypatch)
+    monkeypatch.setattr(S, "run", lambda cmd, log: pytest.fail("no command may run"))
+    (root / S.CONF_OUT).mkdir(parents=True)
+    (root / S.CONF_OUT / "rows_h1_5.jsonl.gz").write_bytes(b"x")
+    with pytest.raises(SystemExit, match="holds files but there is no start marker"):
+        S.main()
+    (root / S.RESULT).parent.mkdir(parents=True, exist_ok=True)
+    (root / S.RESULT).write_text("{}")
+    (root / S.RECOVERY).write_text(json.dumps({"experiment": "E-188", "decision": "D-999", "marker_sha256": "0" * 64, "reason": "x"}))
+    with pytest.raises(SystemExit, match="e188_result.json exists"):  # no recovery once a result exists
+        S.main()
+    assert not (root / S.STARTED).exists()
+
+
+def test_the_real_checkout_has_no_unlock_marker_or_result():
+    from pipeline import e188_score as S
+    for rel in (U.UNLOCK, S.STARTED, S.RESULT, S.RECOVERY):
+        assert not (ROOT / rel).exists(), rel
+
+
+# ------------------------------------------------------------------------------------------- state series splice (fix 5)
+
+
+def test_ratio_splice_puts_years_to_1993_on_the_county_sum_level():
+    ser = {"01": {1988: 100.0, 1989: 110.0, 1990: 121.0, 1991: 150.0, 1992: 160.0, 1993: 180.0, 1994: 200.0, 1995: 210.0},
+           "02": {1989: 50.0, 1990: 55.0, 1994: 60.0}}
+    sf = {1988: {"01": 100.0}, 1989: {"01": 110.0, "02": 50.0}, 1990: {"01": 120.0, "02": 55.0}, 1991: {"01": 125.0}, 1992: {"01": 130.0},
+          1993: {"01": 150.0}}
+    out, kept = P.ratio_splice(ser, sf)
+    r = 180.0 / 150.0
+    assert out["01"] == {1988: 100 * r, 1989: 110 * r, 1990: 120 * r, 1991: 125 * r, 1992: 130 * r, 1993: 180.0, 1994: 200.0, 1995: 210.0}
+    assert kept == ["02"] and out["02"] == ser["02"]  # no 1993 values: the registered series
+    assert P.parser().parse_args(["build", "--mode", "development"]).state_splice == "registered"  # off by default

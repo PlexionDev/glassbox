@@ -99,8 +99,46 @@ Development reading (seen; never a verdict): **FAIL**. G1 +0.117 (+0.091) and +0
 
 1. Adopt amendment 2 (D-327) before the scoring commit, or keep the registered rule.
 2. The range checks fail on development for every alternative. The cause found is regime mismatch between bust-heavy development pools and calm scored years, not a specification error, so no range change is drafted. The confirmation reading may or may not repeat it; registering a range change now would be another post-reading choice.
-3. If D-327 is accepted, the confirmation plan in pipeline/e188_score.py must pass `--alt c5_half` to the pools build before the scoring commit; today `--amend2` is refused outside development, so the registered rule is what would run.
+3. If D-327 is decided, the decision goes into validation/accuracy/e188_amendment_2.json (status beginning "ADOPTED", decision "D-327", adopted_specification one of registered, c5_half or c5_within; see its adoption_record). Since D-328 the confirmation plan reads the adopted specification from the amendment files and passes the matching `--alt` to the pools build, and the unlock must name the same ID; nothing is edited by hand and no choice is hard-coded. Until then the registered rule runs.
 
 ## 8. Disclosures
 
 The amendment was drafted after the development readings, including the ablation readings that showed the effect of removing C4 or C5. Six alternatives were examined, all listed above with full results; none was dropped. The development basis rests on thinner, bust-heavy pools than the confirmation run will use. Development origins were also seen by the internal accuracy review. The confirmation set remains unscored and is the protection against these forking paths.
+
+## 9. State series splice in 1990 to 1994 (D-328; investigation, data unchanged)
+
+An internal review (2026-11-07) found that in 1991 to 1993 the BPS county-file sums exceed the BPS state annual files by more than 5% in 14 to 16 of the 47 states, by up to 0.40 log points, while the two agree in 1990 and 1994. The state shock pool uses these years. This section answers why, from inputs up to 1994 only: the state annual files st1980a to st1994a and the county annual files co1990a to co1994a, read through the same parsers and sealed-data guard as E-137, the four left-out states excluded. No file for 1995 or later was opened, and no state or county row whose span reaches past 1994 was built. Every width below is a state shock pool at origin 1994: rows with origins 1984 to 1989 for years 1 to 5 (282 state-origin rows) and 1984 to 1988 for years 2 to 6 (235), whose windows close by 1994. None of these numbers is a score, error or outcome at a confirmation origin.
+
+**Which series, which years.** The pool's state rows (pipeline/e188_pools.py `state_rows`, from pipeline/e137_longbt.py `annual_state_series`) use the BPS state annual file for years before 1990 and the sum of the BPS county annual files from 1990. A state row at origin o' uses years o' - 4 to o' + 5 (years 1 to 5) or o' + 6 (years 2 to 6). So rows at origins 1984 and 1985 are state files throughout; rows at origins 1986 to 1989 take their features from the state files and part or all of their outcome window from the county sums; at confirmation, rows at origins 1990 to 1999 take their features from the county sums.
+
+**What the files show (1990 to 1994).**
+
+| Year | States where county sums exceed the state file by more than 5% (of 47) | Median log gap | Largest gap | Same comparison on the reported-only columns |
+|---|---|---|---|---|
+| 1990 | 2 | +0.001 | +0.18 (Alaska) | 3 states; median 0.000 |
+| 1991 | 14 | +0.013 | +0.38 (West Virginia) | 15 states; median +0.013 |
+| 1992 | 17 | +0.019 | +0.39 (West Virginia) | 17 states; median +0.019 |
+| 1993 | 16 | +0.020 | +0.41 (West Virginia) | 15 states; median +0.020 |
+| 1994 | 0 | 0.000 | +0.01 | 0 states |
+
+- **Not imputation.** Each BPS file carries an imputed block and a reported-only block. The gap is the same on the reported-only units, so the extra units in the county files come from reports, not from imputation for non-respondents.
+- **Never the other way.** The county sums are never below the state file in any state-year, which fits extra reporting places in the county files rather than noise.
+- **A coverage change, closed in 1994.** The 1993 gap matches the state file's excess growth from 1993 to 1994 almost exactly: across the 47 states the correlation between the 1993 log gap and the state file's 1993-1994 growth minus the county sums' is 0.9998, and the two differ by at most 0.01. West Virginia's state file rises from 2,576 to 3,873 units (+0.41 log) in 1994 while its county sums move from 3,863 to 3,873. Inside the states the excess sits in a few counties that step up in 1991 and stay up (in West Virginia, Berkeley County goes from 88 units in 1990 to 567 in 1991).
+- **Reading, from the BPS documentation of its universe.** The BPS universe of permit-issuing places was about 17,000 places from 1984 to 1993 and about 19,000 from 1994 (the Census BPS methodology's universe history; the 2004 and 2014 changes are quoted in docs/G1-DESIGN.md). The state annual files follow that fixed universe through 1993 and jump when it widens in 1994. The county annual files for 1991 to 1993 already count places that joined the published universe only in 1994, so they run above the state files in those years and agree with them again in 1994. The universe sizes are from the published methodology as recalled here; that page was not re-read in this session (no network), and a reviewer should check it against the documentation before any fix is adopted.
+
+So neither source is wrong for its own year. They measure two different universes, and the registered splice (state file before 1990, county sums from 1990) joins them where they still agree, in 1990, and then lets the universe widen gradually through 1991 to 1993 inside the county sums. A state row whose features sit before 1991 and whose outcome window lies in 1991 to 1994 therefore carries part of the universe change as if it were growth in building.
+
+**Fixes considered and their effect on the state shock pool (80% width, q90 minus q10 of the centred pool, log points; origin 1994, data through 1994).**
+
+| Series rule | Years 1 to 5, champion | Years 1 to 5, no_C4 | Years 2 to 6, champion | Years 2 to 6, no_C4 |
+|---|---|---|---|---|
+| Registered: state file before 1990, county sums from 1990 | 1.079 | 1.146 | 1.477 | 1.273 |
+| State file throughout | 1.051 (-2.6%) | 1.159 (+1.1%) | 1.408 (-4.7%) | 1.240 (-2.6%) |
+| County sums throughout | not computable: the county annual files start in 1990 (the BPS documentation lists annual county files from 1991, the server from 1990), so the 1980s rows cannot be built from them | | | |
+| Ratio splice at 1993 (`ratio_1993`) | 1.032 (-4.4%) | 1.159 (+1.1%) | 1.406 (-4.8%) | 1.239 (-2.7%) |
+
+Under the ratio splice, 87 of the 282 rows (years 1 to 5) change by more than 0.01 log points, by up to 0.34; the mean change grows from 0.00 at origin 1984 to 0.04 at origin 1989, as more of the window falls in 1991 to 1994. The pool's uncentred median moves from -0.075 to -0.093 (years 1 to 5) and from -0.209 to -0.217 (years 2 to 6); the pool is centred, so only the spread enters the ranges. The state file throughout gives nearly the same widths here only because this check stops at 1994; at confirmation it would put the 1994 universe jump inside every row whose span crosses 1993 to 1994 (origins 1989 to 1998), which the ratio splice does not.
+
+**Recommendation: the ratio splice at 1993 (`ratio_1993`).** For every year up to 1993 take the state annual file (one universe throughout) times the state's 1993 ratio of county-file sum to state file; from 1994 take the county-file sums, as registered. The basis is the data documentation, not interval coverage: the state files are the only series on one universe through 1993, 1993 is the last year in which both universes are observed for the same state, and from 1994 both sources are on the new universe and agree. This is the standard way to link two series that measure different universes at an overlap year, and it keeps the series continuous across 1993 to 1994. It assumes the places added in 1994 moved in proportion to the rest of their state before 1994, which cannot be checked from these files. The coverage of any interval was not looked at in choosing it.
+
+**Implemented behind a flag, off by default.** `pipeline/e188_pools.py build --state-splice ratio_1993` (function `ratio_splice`); the default `registered` writes exactly what it wrote before. A state without both 1993 values (a sealed state-year or a missing file) keeps the registered series. A confirmation build refuses any `--state-splice` other than the adopted one, and the adopted one is `registered` until a decided amendment sets `adopted_state_splice`; the unlock must then name it (pipeline/e188_unlock.py). Adopting it would be a change to the registration's C2 state shock pool made before the confirmation score and after the development readings were seen, and would be disclosed as such; that is Paul's call. The development readings in this document use the registered series and were not rerun.
