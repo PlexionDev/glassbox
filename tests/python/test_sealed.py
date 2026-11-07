@@ -23,6 +23,8 @@ NOT_A_FIT = {
     "pipeline/retrocast.py": "as-of builds copy the table; refits call the back-test, which drops sealed rows",
     "pipeline/prereg_fresh.py": "seal check of an as-of folder: counts sealed county-years (geoid and year only) and refuses if any is the case's own or lies in a state the as-of run reads; reads no value",
     "cli/golden.ts": "golden outputs (production runs)",
+    "pipeline/e188_unlock.py": "D-327: names the file in the scoring unlock's data manifest and hashes its bytes (SHA-256); reads no row",
+    "cli/e188-unlock.ts": "D-327: names the file in the scoring unlock's data manifest and hashes its bytes (SHA-256); reads no row",
     "pipeline/e123_rental_vacancy.py": "passes the early-permit file path to cli/baseline-backtest.ts, which drops sealed county-years at load; reads only the back-test rows (sealed county-years already dropped)",
     "pipeline/e122_migration.py": "passes the early-permit file path to cli/baseline-backtest.ts, which drops sealed county-years at load; reads no permit value itself",
     "pipeline/e117_diagnosis.py": "hashes the city pool file (a refit's back-test input, sealed places already out); its values reach only the back-test, which drops sealed rows",

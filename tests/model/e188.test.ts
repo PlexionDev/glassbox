@@ -13,6 +13,16 @@ import {
 
 const close = (a: number, b: number, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${a} vs ${b}`);
 
+test("D-327 c5_gap state_demeaned: the pull uses the gap minus the state median; no normal still means no pull", () => {
+  const x = { u14: { last1: 8, last3: 6, avg5: 5 }, u5: { last1: 20, last3: 10, avg5: 8 }, normal: 12, g: 0.1, k: 2, beta: -0.4 };
+  const gap = Math.log1p(6) - Math.log1p(12);
+  const p = e188Point({ ...x, gapOffset: 0.25 });
+  close(p.f5u14, pullC5(p.f4u14, -0.4, gap - 0.25));
+  close(e188Point({ ...x, gapOffset: gap }).median, p.f4u14 + p.f4u5); // a county at its state's median gap gets no pull
+  close(e188Point({ ...x, gapOffset: 0 }).median, e188Point(x).median); // offset 0 = the registered raw gap
+  close(e188Point({ ...x, normal: undefined, gapOffset: 0.25 }).median, p.f4u14 + p.f4u5);
+});
+
 test("C3: equal weights in log(x + 1) of 5 last1, 5 last3 and 5 avg5", () => {
   close(pointC3({ last1: 10, last3: 10, avg5: 10 }), 50);
   close(pointC3({ last1: 4, last3: 2, avg5: 1 }), Math.expm1((Math.log(21) + Math.log(11) + Math.log(6)) / 3));

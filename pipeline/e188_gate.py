@@ -9,9 +9,16 @@ What:   From the back-test rows of both windows (cli/baseline-backtest.ts --e188
           N1-N11 for each window (22 checks): deterioration D (protocol v2 definitions: bias |median e| of the champion
                minus freeze-3's, log points; coverage |cov - 80| minus freeze-3's, points; WIS and mean absolute log error
                relative, champion / freeze-3 - 1), SE = SD of the same bootstrap replicates, z = (D - m) / SE,
-               p = 1 - Phi(z); Holm step-down at 0.05 over the 22 p-values. A check fails if Holm rejects its null OR
-               D > m (amendment 1; the registered cap of 2 m is replaced).
-          Verdict: FAIL if G1 or any check fails, otherwise PASS. A run that cannot be computed as registered (missing
+               p = 1 - Phi(z); Holm step-down at 0.05 over the 22 p-values. A check fails if Holm rejects its null OR its
+               point deterioration exceeds the point cap in force: D > m (amendment 1, cap "margin") or, under amendment 2
+               (D-327, cap "margin_plus_1645se"), D > m + 1.645 SE. The cap is read from the adopted specification
+               (pipeline/e188_unlock.py adopted_specification, bound by the unlock); a confirmation run cannot override it.
+               With the amendment 2 cap the rule works in practice as one one-sided 5% test of "deterioration at most m"
+               per check (fail when z > 1.645), with no familywise control: any Holm rejection needs p <= 0.05 / k, so
+               z >= 1.645, which the cap already fails. Holm is redundant under that cap; it is still computed and reported.
+          Verdict: FAIL if G1 or any check fails, otherwise PASS. Beside the verdict (never deciding; D-327): the county-only
+               reading (G1 and the county checks N1-N6, N8, N10) and the state-only reading (N7, N9, N11), because the
+               state totals at the confirmation origins are not blind (an internal review computed state-total errors there). A run that cannot be computed as registered (missing
                rows, interval origins not those registered) is STOPPED and goes to Paul; nothing is re-specified.
         Beside, never deciding: for every check the protocol v2 reading (block bootstrap of origins, INSUFFICIENT
         EVIDENCE below the v2 minimums; mean absolute log error has no v2 test, so its reading uses the v2 relative rule
@@ -44,6 +51,10 @@ from pipeline import protocol_v2 as v2
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "validation/accuracy/e188_registration.json"
 AMEND = ROOT / "validation/accuracy/e188_amendment_1.json"
+AMEND2 = ROOT / "validation/accuracy/e188_amendment_2.json"
+CAP_Z = 1.645  # amendment 2 (D-327): the point cap is the margin plus 1.645 of the check's own SE
+CAPS = ("margin", "margin_plus_1645se")
+STATE_CHECKS = ("N7", "N9", "N11")  # state-level checks; the rest (N1-N6, N8, N10) are county-level
 SEED = 20261107
 DRAWS = 2000
 ALPHA = 0.05
@@ -277,8 +288,45 @@ def _summary(metric: str, x: list[float]) -> float:
     return sum(x) / len(x)
 
 
-def decide(fam: dict) -> dict:
-    """G1 rule, the Holm family and amendment 1's cap; the verdict."""
+def cap_value(margin: float, se: float | None, cap: str) -> float:
+    """The point deterioration above which a check fails, whatever Holm says: m (amendment 1) or m + 1.645 SE (amendment 2;
+    a check with no SE keeps m)."""
+    if cap == "margin":
+        return margin
+    if cap == "margin_plus_1645se":
+        return margin + (CAP_Z * se if se and not math.isnan(se) else 0.0)
+    raise ValueError(f"unknown no-worse cap {cap!r} (one of {CAPS})")
+
+
+def pass_probability(checks: dict, cap: str) -> float:
+    """Chance that a candidate with no true deterioration (D = 0) passes every check under the point cap, with the checks
+    independent and each D normal with the given SE (Holm's rejections lie inside the 1.645 SE cap, and are negligible at
+    D = 0 under the others)."""
+    nd = statistics.NormalDist()
+    p = 1.0
+    for c in checks.values():
+        se = c.get("se")
+        if se is None or se <= 0:
+            continue
+        p *= nd.cdf(cap_value(c["margin"], se, cap) / se)
+    return p
+
+
+def split_readings(g1: dict, checks: dict) -> dict:
+    """The county-only and state-only readings beside the verdict (D-327; never deciding)."""
+    failed = [k for k, c in checks.items() if c.get("result") == "fail"]
+    st = [k for k in failed if k.split("_")[0] in STATE_CHECKS]
+    co = [k for k in failed if k not in st]
+    g1p = all(g["pass"] for g in g1.values())
+    return {"county_only": {"reading": "PASS" if g1p and not co else "FAIL", "G1_pass": g1p, "failed_checks": co,
+                            "checks": "G1 and N1-N6, N8, N10 (blind: no county error at a confirmation origin had been computed)"},
+            "state_only": {"reading": "PASS" if not st else "FAIL", "failed_checks": st,
+                           "checks": "N7, N9, N11 (not blind: state totals and state-total errors at the confirmation origins were seen)"},
+            "note": "beside the verdict, never deciding: the verdict uses the 22 registered checks and G1"}
+
+
+def decide(fam: dict, cap: str = "margin") -> dict:
+    """G1 rule, the Holm family and the point cap in force (amendment 1 "margin" or amendment 2 "margin_plus_1645se")."""
     g1 = {}
     for w, g in fam["G1"].items():
         lb = lower95(g["replicates"]) if g["replicates"] else math.nan
@@ -303,14 +351,18 @@ def decide(fam: dict) -> dict:
         if "p" not in c:
             continue
         c["holm_rejects"] = rej[k]
-        c["point_cap_exceeded"] = c["D"] > c["margin"]
+        c["point_cap"] = cap_value(c["margin"], c["se"], cap)
+        c["point_cap_exceeded"] = c["D"] > c["point_cap"]
         c["result"] = "fail" if (rej[k] or c["point_cap_exceeded"]) else "pass"
     stops = [k for k, c in checks.items() if c.get("result") == "no rows"] + [f"G1_{w}" for w, g in g1.items() if g["gain"] is None]
     g1_pass = all(g["pass"] for g in g1.values())
     failed = [k for k, c in checks.items() if c.get("result") == "fail"]
     verdict = "STOPPED" if stops else ("PASS" if g1_pass and not failed else "FAIL")
+    cap_txt = "D > m (amendment 1)" if cap == "margin" else ("D > m + 1.645 SE (amendment 2, D-327; in practice one one-sided 5% test per check, "
+                                                             "no familywise control, Holm redundant)")
     return {"verdict": verdict, "stopped_because": stops, "G1": g1, "G1_pass": g1_pass, "failed_checks": failed, "checks": checks,
-            "rule": "FAIL if G1 fails in either window or any of the 22 checks fails (Holm at 0.05 over the 22 one-sided tests of D <= m, or D > m: amendment 1); otherwise PASS"}
+            "no_worse_cap": cap, "split_readings": split_readings(g1, checks),
+            "rule": f"FAIL if G1 fails in either window or any of the 22 checks fails (Holm at 0.05 over the 22 one-sided tests of D <= m, or {cap_txt}); otherwise PASS"}
 
 
 def beside(W: dict[str, dict], protocol: dict) -> dict:
@@ -418,7 +470,19 @@ def strip(fam_or_dec: dict) -> dict:
             "checks": {k: {kk: vv for kk, vv in c.items() if kk != "replicates"} for k, c in fam_or_dec["checks"].items()}}
 
 
-def evaluate(files: dict[str, Path], *, mode: str, protocol: dict | None = None, draws: int = DRAWS, with_beside: bool = True) -> dict:
+def evaluate(files: dict[str, Path], *, mode: str, protocol: dict | None = None, draws: int = DRAWS, with_beside: bool = True,
+             cap: str | None = None, spec: dict | None = None) -> dict:
+    """cap: the no-worse point cap; spec: the specification the rows were built with (for the record and the
+    disclosures). Confirmation: always the adopted specification and its cap (any other refuses); development: the given
+    values, else the adopted ones."""
+    from pipeline.e188_unlock import adopted_specification
+    adopted = adopted_specification(ROOT)
+    if mode == "confirmation" and (cap not in (None, adopted["no_worse_cap"]) or spec not in (None, adopted)):
+        raise SystemExit(f"e188_gate: the confirmation gate uses the adopted specification and no-worse cap ({adopted['no_worse_cap']}); other values refused")
+    spec = spec or adopted
+    cap = cap or spec["no_worse_cap"]
+    if cap not in CAPS:
+        raise SystemExit(f"e188_gate: unknown no-worse cap {cap}")
     protocol = protocol or v2.load_protocol()
     W, metas, stops = {}, {}, []
     for w, f in files.items():
@@ -438,7 +502,7 @@ def evaluate(files: dict[str, Path], *, mode: str, protocol: dict | None = None,
     boot = Bootstrap(states, draws=draws)
     mb = bias_medians(W, boot, ARMS)
     fams = {arm: family(W, boot, arm, mb) for arm in ARMS}
-    dec = decide(fams[CHAMP])
+    dec = decide(fams[CHAMP], cap)
     if stops:
         dec["verdict"], dec["stopped_because"] = "STOPPED", dec["stopped_because"] + stops
     unseen_W = restrict(W, UNSEEN_LAST_YEAR)
@@ -452,22 +516,52 @@ def evaluate(files: dict[str, Path], *, mode: str, protocol: dict | None = None,
     for arm in ARMS:
         if arm == CHAMP:
             continue
-        d = decide(fams[arm])
+        d = decide(fams[arm], cap)
         abl[arm] = {"reading_only": True, "G1": d["G1"], "failed_checks": d["failed_checks"],
                     "checks": {k: {kk: c.get(kk) for kk in ("D", "margin", "se", "p", "result")} for k, c in d["checks"].items()}}
     return {
-        "experiment": "E-188", "decision": "D-326", "gate": "D-323 with amendment 1 (D-325)", "mode": mode,
+        "experiment": "E-188", "decision": "D-326", "mode": mode,
+        "gate": "D-323 with amendment 1 (D-325)" + ("" if cap == "margin" else "; point cap of amendment 2 (D-327): D > m + 1.645 SE"),
+        "no_worse_cap": cap,
+        "verdict_beside": dec["split_readings"],
+        "no_harm_pass_probability": {c: pass_probability(dec["checks"], c) for c in CAPS} | {
+            "twice_margin": _p2m(dec["checks"]), "rule": "a candidate with no true deterioration (D = 0), the 22 checks independent, each D normal with this run's SE"},
         "label": "development (seen): origins 2005-2020, already seen; a reading of the code, never a verdict" if mode == "development" else "confirmation (scored once)",
         "state_level_label": "state totals seen at the benchmark level (registration 4.2)" if mode == "confirmation" else "development (seen)",
         "registration_sha256": hashlib.sha256(REG.read_bytes()).hexdigest(), "amendment_1_sha256": hashlib.sha256(AMEND.read_bytes()).hexdigest(),
+        "amendment_2_sha256": hashlib.sha256(AMEND2.read_bytes()).hexdigest() if AMEND2.exists() else None,
         "protocol_sha256": v2.protocol_sha256(), "bootstrap": {"kind": "state-cluster paired", "draws": draws, "seed": SEED, "states": len(boot.states)},
         "inputs": metas, "rows": {w: {k: len(v) for k, v in rows.items() if isinstance(v, list)} | {"dropped": rows["dropped"]} for w, rows in W.items()},
         "verdict" if mode == "confirmation" else "development_reading": dec["verdict"], "gate_result": dec,
         "beside": beside(W, protocol) if with_beside else "not computed",
         "strictly_unseen_subset": unseen, "ablations": abl, "humming_criteria": humming(W), "by_size_band": by_size_band(W),
         "disclosures": ["the gate amendments of D-323 were made after results were seen", "the adoption basis rests on 2 independent periods (1 for the years 2 to 6 ranges), below protocol v2's minimum of 4 (amendment 1)",
-                        "C5 is inactive by rule at origins before 2000 (years 1 to 5) and 2001 (years 2 to 6)"],
+                        "C5 is inactive by rule at origins before 2000 (years 1 to 5) and 2001 (years 2 to 6)",
+                        *(DISCLOSURES_D327 if str(spec.get("source") or "").endswith("e188_amendment_2.json") else [])],
+        "specification": spec,
     }
+
+
+def _p2m(checks: dict) -> float:
+    """The registered cap (twice the margin), for the pass-probability table."""
+    nd = statistics.NormalDist()
+    p = 1.0
+    for c in checks.values():
+        se = c.get("se")
+        if se and se > 0:
+            p *= nd.cdf(2 * c["margin"] / se)
+    return p
+
+
+# Amendment 2 (D-327) disclosures carried in every E-188 result (the result template).
+DISCLOSURES_D327 = [
+    "amendment 2 (D-327) was chosen after the development readings (origins 2005 to 2020) were seen: the point cap D > m + 1.645 SE, C5 fitted within state and origin (c5_within) and applied to the state-demeaned gap, the regime-conditioned state shock and the ratio_1993 state series splice",
+    "the amendment 1 cap (D > m) was itself an error, found by an internal review (2026-11-07): with the development SEs a candidate with no true harm passes all 22 checks about 0.13% of the time",
+    "c5_within departs from the selection rule committed in 5555f727 (which picked c5_half)",
+    "development runs read 1995 to 2004 inputs and 1995 to 2000 state totals",
+    "an internal reviewer computed state-total errors at origins 1995 to 2004 in an earlier review, so the state-level confirmation checks (N7, N9, N11) are not blind; the county-level checks are; the county-only and state-only readings are shown beside the verdict, which uses the 22 registered checks",
+    "at confirmation C5's fitted beta may be near 0, because its fit windows (origins 1995 to 1999) are expansion windows; said in advance",
+]
 
 
 def clean(x):
@@ -487,8 +581,9 @@ def main() -> int:
     ap.add_argument("--rows-y2-6", required=True)
     ap.add_argument("--mode", choices=["confirmation", "development"], required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--cap", choices=list(CAPS), default=None, help="development only: the no-worse point cap (default: the adopted one)")
     a = ap.parse_args()
-    res = evaluate({"y1_5": Path(a.rows_y1_5), "y2_6": Path(a.rows_y2_6)}, mode=a.mode)
+    res = evaluate({"y1_5": Path(a.rows_y1_5), "y2_6": Path(a.rows_y2_6)}, mode=a.mode, cap=a.cap)
     Path(a.out).write_text(json.dumps(clean(res), indent=1) + "\n")
     print(f"wrote {a.out}: {res.get('verdict', res.get('development_reading'))}")
     return 0

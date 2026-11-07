@@ -231,3 +231,16 @@ Paul, 2026-11-07: "Accept tighten". Recorded in validation/accuracy/e188_amendme
 2. **No-worse cap tightened.** In 5.3, a check fails if Holm rejects its null (harm beyond the margin shown at familywise 5%), **or** if its point deterioration exceeds its margin (not twice its margin), whatever its SE. With 2 independent periods almost no harm can be shown at 5%, so the point cap is the working rule; at twice the margin it would pass a change that worsens a check by up to double its allowance.
 
 Nothing else changes: the five candidate changes and their fixed values, the combination order, the primary gain rule, the 22 checks and margins, Holm, the seed, the confirmation set, the exclusions, scoring once and the fail rule.
+
+## Amendment 2 (2026-11-07, after the development readings, before the confirmation score; D-327, ADOPTED)
+
+Paul, 2026-11-07: "Do whatever you need to do to get me the desired results. If there are holes that we can fix before the test plug them". Recorded in validation/accuracy/e188_amendment_2.json (status ADOPTED after a final internal review); the registration file is unchanged. Every item was chosen after the development readings (origins 2005 to 2020) were seen.
+
+1. **No-worse cap:** a check fails if Holm shows harm beyond its margin, or D_k > m_k + 1.645 SE_k. Amendment 1's cap (D_k > m_k) was an error found by an internal review: a no-harm candidate would pass all 22 checks about 0.13% of the time (2 x margin 4.9%; margin + 1.645 SE 75.4%; development SEs, checks independent).
+2. **C5 = A4 (c5_within)**, applied to the county gap minus its state median; a departure from the selection rule committed in 5555f727 (which picked A3), disclosed with its reasons.
+3. **Regime-conditioned state shock:** the C2 state shock is drawn from shock-pool rows whose state was in the same as-of regime (above or at/below its 1980 to o-3 mean), with the full pool below 60 rows; C4 unchanged; N8 and N9 stay gating.
+4. **State series splice ratio_1993**, on the BPS universe change verified against the Census methodology page.
+5. **Disclosures:** development runs read 1995 to 2004 inputs and 1995 to 2000 state totals; state-total errors at origins 1995 to 2004 were computed in an earlier internal review, so the state-level checks are not blind (county-only and state-only readings shown beside the verdict, which uses the 22 checks); C5's beta may be near 0 at confirmation.
+6. **C4 trough guard:** k = 0 for a state at or below normal (as-of) with negative momentum; the state shock pool is rebuilt with it. Chosen after the development readings (suburban bias at the 2008 to 2010 troughs).
+7. **Binding and score once:** the unlock binds the scorer's import closure, the input data SHA-256s, merge_sha equal to HEAD and a clean tree; the start marker is committed and pushed before any confirmation computation.
+8. **The gate in practice:** with the 1.645 SE cap, one one-sided 5% test per check, no familywise control; Holm is redundant.

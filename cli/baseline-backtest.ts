@@ -478,8 +478,12 @@ async function main(): Promise<void> {
   };
 
   // E-188 (D-326): the pools file (pipeline/e188_pools.py) and the rows written for pipeline/e188_gate.py.
-  type E188Pools = { county: Record<string, { resolve: Record<string, string>; pools: Record<string, number[]> }>; type_e: Record<string, number[]>; state: Record<string, number[]>; pool_origins: number[] };
-  type E188Origin = { g: Record<string, number>; beta: Record<string, { value: number; fit_rows: number }>; rows: (string | number | null)[][]; pools?: E188Pools };
+  // D-327 (amendment 2): state_regime / state_pick, the regime-conditioned state shock pools and each state's pick ("all" =
+  // the full registered pool); gap_offset, each state's median C5 gap under c5_gap "state_demeaned".
+  type E188Pools = { county: Record<string, { resolve: Record<string, string>; pools: Record<string, number[]> }>; type_e: Record<string, number[]>; state: Record<string, number[]>; pool_origins: number[];
+    state_regime?: Record<string, Record<string, number[]>>; state_pick?: Record<string, string> };
+  type E188Origin = { g: Record<string, number>; beta: Record<string, { value: number; fit_rows: number }>; rows: (string | number | null)[][]; pools?: E188Pools; gap_offset?: Record<string, number>;
+    k_state?: Record<string, number> };  // D-327 trough guard: C4's k per state at this origin
   type E188Doc = { experiment: string; mode: string; window: string; h: number; k: number; bridge_years: number; row_columns: string[]; origins: Record<string, E188Origin> };
   const E188D: E188Doc | undefined = E188 ? JSON.parse(gunzipSync(readFileSync(E188)).toString("utf8")) as E188Doc : undefined;
   if (E188D) {
@@ -488,9 +492,11 @@ async function main(): Promise<void> {
     // D-328: a confirmation run must use the pools of the adopted specification (pipeline/e188_unlock.py adopted_specification).
     if (ORIGINS.some((o) => o < FIRST_ORIGIN)) {
       const spec = e188AdoptedSpecification();
-      const d = E188D as unknown as { amendment_2_alternative?: string; state_splice?: string };
-      if ((d.amendment_2_alternative ?? "registered") !== spec.specification_id || (d.state_splice ?? "registered") !== spec.state_splice) {
-        throw new Error(`--e188 ${E188}: pools built for ${d.amendment_2_alternative ?? "registered"} / ${d.state_splice ?? "registered"}, but the adopted specification is ${spec.specification_id} / ${spec.state_splice}`);
+      const d = E188D as unknown as { amendment_2_alternative?: string; state_splice?: string; state_regime?: string; c5_gap?: string; c4_trough_guard?: string };
+      const built = [d.amendment_2_alternative ?? "registered", d.state_splice ?? "registered", d.state_regime ?? "off", d.c5_gap ?? "raw", d.c4_trough_guard ?? "off"];
+      const want = [spec.specification_id, spec.state_splice, spec.state_regime, spec.c5_gap, spec.c4_trough_guard];
+      if (built.join(" / ") !== want.join(" / ")) {
+        throw new Error(`--e188 ${E188}: pools built for ${built.join(" / ")}, but the adopted specification is ${want.join(" / ")}`);
       }
     }
     if (E188D.row_columns.join(",") !== "geoid,state,type,band,t5,M_champion,M_no_C3,M_no_C4,M_no_C5,normal_u14") throw new Error(`--e188 ${E188}: unexpected row columns`);
@@ -861,7 +867,13 @@ async function main(): Promise<void> {
       const e188State = new Map<string, { a: number; n: number; pt: Record<string, number> }>();
       const e188Add = (_st: string, arm: string, d: Float64Array) => { const a = e188Sums.get(arm) ?? e188Sums.set(arm, new Float64Array(DRAWS)).get(arm)!; for (let k = 0; k < DRAWS; k++) a[k]! += d[k]!; };
       const e188Shocks = new Map<string, Float64Array>();
-      const e188Shock = (s0: string, o0: number, pv: string, P: E188Pools) => e188Shocks.get(pv) ?? e188Shocks.set(pv, stateShockDraws(poolArr(`S|${pv}|${o0}`, P.state[pv]!), DRAWS, e188StateSeed(v("seed"), s0, o0))).get(pv)!;
+      // D-327: with the regime rule the state draws from its pick (its own regime's pool, or "all" below the 60-row floor).
+      const e188Shock = (s0: string, o0: number, pv: string, P: E188Pools) => {
+        const pick = P.state_pick ? (P.state_pick[s0] ?? "all") : "all";
+        const pool = pick === "all" ? P.state[pv] : P.state_regime?.[pick]?.[pv];
+        if (!pool) throw new Error(`--e188: no state shock pool ${pick} for ${s0} at ${o0} (${pv})`);
+        return e188Shocks.get(pv) ?? e188Shocks.set(pv, stateShockDraws(poolArr(`S|${pv}|${o0}|${pick}`, pool), DRAWS, e188StateSeed(v("seed"), s0, o0))).get(pv)!;
+      };
       const scored: number[] = [];
       const ssum = Object.fromEntries(FORECASTERS.map((f) => [f, 0])) as Record<F, number>;
       let sa = 0;
@@ -903,7 +915,7 @@ async function main(): Promise<void> {
             const ser = yrs.map((y) => series14.get(`${c.geoid}|${y}`));
             if (ser.every(Boolean) && !yrs.some((y) => successorsApplied?.mapped.has(`${c.geoid}|${y}`))) {
               const lv = (j: 0 | 1) => { const x = ser.map((p) => p![j]); return { last1: x[4]!, last3: (x[2]! + x[3]! + x[4]!) / 3, avg5: x.reduce((a, b) => a + b, 0) / 5 }; };
-              const inp = { u14: lv(0), u5: lv(1), normal: normal ?? undefined, g: eo.g[st]!, k: E188D.k };
+              const inp = { u14: lv(0), u5: lv(1), normal: normal ?? undefined, g: eo.g[st]!, k: eo.k_state?.[st] ?? E188D.k, gapOffset: eo.gap_offset?.[st] ?? 0 };
               for (const vv of ["champion", "no_C3", "no_C4", "no_C5"] as const) {
                 const got = e188Point({ ...inp, beta: vv === "no_C5" ? 0 : eo.beta[vv]!.value }, vv).median;
                 if (Math.abs(got - Mv[vv]) > 1e-6 * Math.max(1, Mv[vv])) throw new Error(`--e188: median of ${c.geoid} at ${origin} (${vv}) is ${Mv[vv]} in the pools file and ${got} by model/src/e188.ts`);
