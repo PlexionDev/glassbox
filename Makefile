@@ -9,6 +9,7 @@
 #   make final-accuracy   score the locked ~20% test set once, the ADU set (D-082) included; refuses before the freeze tag (D-057, D-229)
 #   make freeze-regenerate  at the freeze tag only: remake every published run, brief and bundle and check their code hash (D-229)
 #   make freeze-regenerate-dry-run  the same on HEAD without a tag (rehearsal; D-270)
+#   make sbom         CycloneDX SBOMs (Python environment, root npm, app npm) -> outputs/sbom/, then a completeness check (D-331)
 #   make rules-check  the Rules Gate (RULES-GATE.md §4a), the D-157 no-inspection scan of the records and the law package's rules
 #   make law-data     the Pennsylvania law corpus for the law package (official texts, about 5 MB; D-186)
 #   make law-starter  Pennsylvania ADU and missing-middle starter bills: Word, PDF with an impact appendix from one run each (D-192)
@@ -52,7 +53,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development
+.PHONY: asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development sbom
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -427,6 +428,15 @@ briefs-runs:
 	uv run --frozen python -m pipeline.reach_uncertain --reuse
 	uv run --frozen python -m pipeline.briefs --extract --no-pdf
 	uv run --frozen python tools/brief_check.py
+
+# CycloneDX SBOMs (D-331): the same pinned tools as CI's sbom job, then tools/sbom_check.py checks that every installed
+# lockfile package is in its SBOM with a license. Needs make setup first; the two tools are fetched by uvx and npx.
+sbom:
+	mkdir -p outputs/sbom
+	uvx --from cyclonedx-bom==7.5.0 cyclonedx-py environment .venv --output-format JSON --output-file outputs/sbom/python.cdx.json
+	npx --yes @cyclonedx/cyclonedx-npm@6.0.1 --output-file outputs/sbom/npm.cdx.json
+	cd app && npx --yes @cyclonedx/cyclonedx-npm@6.0.1 --output-file ../outputs/sbom/app-npm.cdx.json
+	uv run --frozen python tools/sbom_check.py
 
 rules-check:
 	uv run --frozen python tools/rules_check.py

@@ -48,9 +48,9 @@ Restricted sources are never used (list in [CLAUDE.md](CLAUDE.md) §1, enforced 
 ### Software requirements
 
 - macOS or Linux with `make` and `git`
-- [`uv`](https://docs.astral.sh/uv/) ≥ 0.9 — installs Python ≥ 3.13 and the pinned packages in `uv.lock` (polars, PyYAML, openpyxl, pypdf, pyshp; pytest for tests)
-- Node.js ≥ 24 — packages pinned in `package-lock.json` (hyparquet, yaml; TypeScript for type checks)
-- `gitleaks` (only for `make rules-check`)
+- [`uv`](https://docs.astral.sh/uv/) ≥ 0.11 (CI and the clean-checkout dry run use 0.11.6): installs the Python in `.python-version` (3.14) and the pinned packages in `uv.lock` (polars, PyYAML, openpyxl, pypdf, pyshp; pytest for tests)
+- Node.js 24 (`.nvmrc`) with npm: packages pinned in `package-lock.json` (hyparquet, yaml; TypeScript for type checks) and in `app/package-lock.json` (the web app: React, MapLibre GL JS, Vite)
+- `gitleaks` for `make rules-check` and for the pre-commit hook that `make setup` installs (so only to commit, not to set up, test or run)
 - Optional, for the wildfire raster step only: `rasterio` (installed on demand with `uv run --with rasterio`)
 
 All dependencies are permissively licensed (checked by `make rules-check`, R2). No API keys are needed.
@@ -65,7 +65,7 @@ All dependencies are permissively licensed (checked by `make rules-check`, R2). 
 | ---- | ------------------------------- | ------- |
 | `make setup` | 1–2 min | < 1 GB |
 | `make data` (offline extracts, default) | 1–2 min | < 100 MB |
-| `make test` | 2–3 min | — |
+| `make test` | about 5 min (pytest about 4.5 min; measured on a clean checkout, D-331) | none |
 | `make app` (Pennsylvania and New Hampshire, 5,000 draws, full sensitivity panel) | 10–15 min | < 50 MB |
 | `make data-live` (all national sources; FEMA flood zones and USGS seismic values dominate) | 2–3 h | ~3 GB |
 | `make data-flood-national` (optional) | ~70 min | ~1 GB |
@@ -102,6 +102,7 @@ Apache License 2.0 ([LICENSE](LICENSE)); third-party data attributions in [NOTIC
 4. `make app` — run Pennsylvania and New Hampshire; results in `outputs/run_42.json` and `outputs/run_33.json`. Any state: `node cli/run.ts --state <FIPS>`.
 5. `make validate` — cross-validation on the tuning sets: hide-one-county and hide-one-state errors, maps of misses.
 6. `make rules-check` — the Rules Gate: secrets, licenses, data, personal data, provenance, copy guide ([RULES-GATE.md](RULES-GATE.md)).
+   `make sbom` writes the CycloneDX SBOMs (Python, root npm, app npm) to `outputs/sbom/` and checks that every installed package is in them with a license.
 7. `make briefs` — the one-page and full briefs and the Policy Scenario Comparison from the committed run files, every number checked against its run (R14).
 8. `make golden-ci` and `make eval-recompute` — the golden-run check on fixtures, and every scorecard number recomputed from the saved forecasts (the latter needs `data/eval/`, which is not committed).
 

@@ -135,14 +135,10 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: make setup
+      # The documented local command (D-331): three CycloneDX SBOMs into outputs/sbom/ and a completeness check.
       - name: CycloneDX SBOMs
-        run: |
-          mkdir -p sbom
-          uvx --from cyclonedx-bom==7.5.0 cyclonedx-py environment .venv --output-format JSON --output-file sbom/python.cdx.json
-          npx --yes @cyclonedx/cyclonedx-npm@6.0.1 --output-file sbom/npm.cdx.json
-          npm --prefix app ci --no-audit --no-fund
-          (cd app && npx --yes @cyclonedx/cyclonedx-npm@6.0.1 --output-file ../sbom/app-npm.cdx.json)
+        run: make sbom
       - uses: actions/upload-artifact@v7
         with:
           name: sbom-cyclonedx
-          path: sbom/
+          path: outputs/sbom/

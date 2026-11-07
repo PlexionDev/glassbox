@@ -19,6 +19,19 @@ Five-year county permit totals, forecast from 8 origins (2010–2014, 2016, 2018
 
 macOS or Linux (tested: macOS 26.2, Apple silicon; Windows only through WSL, untested). `git`, [uv](https://docs.astral.sh/uv/) ≥ 0.11 (it installs the pinned Python 3.14), Node 24 with npm (`.nvmrc`). About 1.2 GB of free disk space (repository, dependencies and the 0.47 GB download). Peak memory under 0.5 GB. Internet access to `www2.census.gov`. Repository access: it is private until publication, so ask the project lead for read access.
 
+## Setup and tests from a clean clone (eligibility gates 1 and 2)
+
+The same prerequisites. One command sets up, one command tests; nothing else is needed (no API key, no data download, no manual step):
+
+```sh
+git clone https://github.com/PlexionDev/permit.git glassbox && cd glassbox
+make setup        # or: bash scripts/setup.sh (the organizers' CI test job calls this)
+make test         # or: bash scripts/test.sh; Python and TypeScript suites, the law and lens packages, network disabled
+make all FIXTURES=1   # optional: CI's reproduce job (setup, offline data build, tests, the PA and NH runs)
+```
+
+`make test` exits 0 when every suite passes. Measured on a fresh clone in an empty environment (`env -i PATH=... HOME=...`, the way CI runs it) on 2026-11-07 (D-331, docs/GATE-DRY-RUN.md): 1,574 Python tests passed and 22 skipped in about 4.5 minutes; 587 model and app TypeScript tests, 134 law package tests and 66 lens package tests passed, with 20 skipped in all. A skipped test is one whose input is not committed (full data runs, the acquired law corpus); each prints its reason. The commit hooks that `make setup` installs need `gitleaks` (README, Software requirements); setting up and testing do not.
+
 ## Commands (from a clean clone)
 
 ```sh
