@@ -39,7 +39,8 @@ def test_bundle_run_hash_is_the_same_computed_or_cached(data_dir, fips, key, fla
     hashes = []
     for attempt in ("computed", "cached"):
         p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
-        if p.returncode not in (0, 2) and "ENOENT" in p.stderr and "fixture-data" in str(data_dir):
+        missing = "ENOENT" in p.stderr or "no permit data for state FIPS" in p.stderr  # D-353 states have no offline fixtures
+        if p.returncode not in (0, 2) and missing and "fixture-data" in str(data_dir):
             pytest.skip(f"{fips} {key}: an input this run needs is not in the offline fixtures")
         assert p.returncode in (0, 2), p.stderr[-800:]
         run = out / f"run_{fips}.json"
