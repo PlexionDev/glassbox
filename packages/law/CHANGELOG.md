@@ -13,6 +13,12 @@ The law package has its own version, independent of the forecasting model (LAW-M
 
 ## Unreleased
 
+- Starter-bill variants for the dashboard (D-352): `cli.ts starter-variants [--out <file>] [--check <file>]` writes every
+  Pennsylvania starter bill the dashboard's levers can express (the ADU bill at its defaults; the missing-middle bill at
+  2, 3 and 4 homes per building, with and without the no-parking-minimums provision) as one data document, from the
+  committed snapshot extract, with the bill text, provenance, lever rows, model command and check statuses
+  (`src/starter_variants.ts`). The dashboard reads the copy at `app/public/bundles/pa/bills.json`; a test fails if it
+  differs from a rebuild. No template, golden or model command changed.
 - Red-team fixes (D-228): the missing-middle appendix headline shows the held E-074 median beside it as an alternative
   estimate, not adopted (Paul's ruling C1; `model-limits.json` `alternative_estimate`). The building-code-threshold
   row takes its bias from `model-limits.json` (limit 3: unknown, was over), so the lever map and Model and Assumptions

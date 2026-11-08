@@ -42,6 +42,15 @@ html { scroll-padding-top: 150px; }
 .ws-dl dd { margin: 0; }
 .ws-caveat { font-size: 13px; line-height: 1.45; background: var(--hero-badge-medium-bg); color: var(--hero-ink-soft); border-radius: 10px; padding: 9px 12px; margin: 12px 0 0; }
 .ws-pending { background: var(--hero-cobalt-soft); }
+/* One short caveat line beside a figure; the full caveats one click away (Phase I) */
+.ws-caveat-line { font-size: 13px; line-height: 1.45; color: var(--hero-ink-soft); margin: 8px 0 0; }
+.ws-caveats summary { cursor: pointer; list-style: none; display: inline; }
+.ws-caveats summary::-webkit-details-marker { display: none; }
+.ws-caveat-short { background: var(--hero-badge-medium-bg); border-radius: 6px; padding: 2px 6px; }
+.ws-caveat-more { color: var(--hero-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.ws-caveats[open] .ws-caveat-more::after { content: " (hide)"; font-weight: 400; }
+.ws-caveat-full { margin-top: 6px; display: grid; gap: 6px; }
+.ws-caveat-item { margin: 0; background: var(--hero-badge-medium-bg); border-radius: 10px; padding: 8px 12px; }
 
 /* Timeline */
 .ws-timeline { position: relative; }
