@@ -20,7 +20,8 @@
  *         [--place <7-digit place> --place-county <5-digit county>] — built and driven by `python -m pipeline.retrocast`.
  */
 
-import { factsFor, overridingPins, settingsFor, type Settings } from "./override-settings.ts";
+import { factsFor, OVERRIDE_LABEL, overridingPins, settingsFor, type Settings } from "./override-settings.ts";
+import { applyE191, e191Settings, parseE191Rate, type E191Settings } from "./e191-candidate.ts";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, relative, resolve } from "node:path";
@@ -299,6 +300,10 @@ const { values } = parseArgs({ options: {
   // year after the data (2026 for data through 2025), and exit before scenarios. Reporting only: no model code, setting or
   // assumption changes; production runs never pass it. The frozen E-189 forecasts are built with it (pipeline/e189_forecasts.py).
   "e189-forecast": { type: "string" },
+  // E-191 (D-346, not registered): the candidate arm of the missing-middle uptake refit, OFF by default: production's
+  // mm_portland_rate_per_1000 at mode r (triangular r/2, r, 2r); stamped "E-191 candidate arm, not production" (never
+  // published or scored outside E-191); enters the run ID (cli/e191-candidate.ts).
+  "e191-mm-rate": { type: "string" },
   // D-336 (Paul, 2026-11-07, "Adopt register"): the range layer of the current-law baseline. Default: assumptions/baseline.yaml
   // range_model_d336 (0 = freeze-3 ranges, production since D-345, the E-189 fallback; 1 = D-336: freeze-3 medians with the
   // E-188 ranges from validation/baseline_range_errors_d336.json, a diagnostic arm only). "freeze3" or "d336" overrides it.
@@ -575,7 +580,8 @@ if (values["place-components"] === "lot_size" && (values["place-structure"] !== 
 if (values["shared-lots-diagnostic"] && (values["place-structure"] !== "2-4" || !["missing_middle", "parking"].every((x) => values["place-components"]!.split(",").includes(x)))) throw new Error("--shared-lots-diagnostic: with --place-structure 2-4 and both missing_middle and parking (D-288)");
 if (values.overlay !== "overlay.yaml" && (!values.refit || !/^[\w.-]+\.yaml$/.test(values.overlay!) || values.overlay!.includes(".."))) throw new Error(`--overlay ${values.overlay}: a plain .yaml file name inside --refit`);
 const REFIT = values.refit;
-let SETTINGS: Settings = { status: "production" }; // D-252: set once the assumptions and pins are read
+let SETTINGS: Settings | E191Settings = { status: "production" }; // D-252: set once the assumptions and pins are read
+const E191_RATE = parseE191Rate(values["e191-mm-rate"]);
 let OVERLAY_IDS: { replaced: string[]; added: string[] } | undefined;
 let OVERLAY_RULE_FIXED = new Set<string>();
 const RANGE_ERRORS_PATH = REFIT ? `${REFIT}/baseline_range_errors.json` : "validation/baseline_range_errors.json";
@@ -685,6 +691,7 @@ function loadAssumptions(): { files: AssumptionFile[]; texts: string } {
     // D-253: a case fact must also read as one: a rule value, fixed (not a judged or ranged value under a fact's name).
     OVERLAY_RULE_FIXED = new Set(overlay.parameters.filter((q) => q.evidence === "rule" && q.distribution?.type === "fixed").map((q) => q.id));
   } else if (overlayPath && values.overlay !== "overlay.yaml") throw new Error(`--overlay ${values.overlay}: not found in --refit ${REFIT}`);
+  if (E191_RATE !== undefined) { applyE191(files, E191_RATE); texts += `\ne191-mm-rate:${E191_RATE}\n`; } // E-191 candidate arm (opt-in)
   return { files, texts };
 }
 
@@ -776,6 +783,7 @@ async function main(): Promise<void> {
   const caseFacts = REFIT ? new Set([...factsFor(caseId)].filter((id) => OVERLAY_RULE_FIXED.has(id))) : new Set<string>();
   SETTINGS = settingsFor(OVERLAY_IDS || pinnedOverrides.length ? { replaced: OVERLAY_IDS?.replaced ?? [], added: OVERLAY_IDS?.added ?? [], pinned: pinnedOverrides } : undefined, values["override-settings"], REFIT ? `--refit ${REFIT}` : "this run",
     { facts: caseFacts, fresh: !!caseId && freshIds.includes(caseId) });
+  if (E191_RATE !== undefined) SETTINGS = e191Settings(SETTINGS as Settings, E191_RATE); // E-191: production settings plus the one candidate change
   const damping = param(base, "trend_damping");
   const productionDraws = v(base, "draws");
   const draws = values.draws ? Number(values.draws) : values.live ? LIVE_DRAWS : productionDraws;
@@ -3047,9 +3055,9 @@ async function main(): Promise<void> {
   const drawFlags = (NO_ADU.on ? " --fresh-without-adu" : "") + (values["shared-lots-diagnostic"] ? " --shared-lots-diagnostic" : "") + (ECON ? ` --economy ${ECONOMY}` : "") + (SLK ? ` --stress-lockin ${SLK.level}` : "") + (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
-    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (ADU_ALL ? " --adu-headline all_types" : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "") + (values["baseline-split"] ? ` --baseline-split ${values["baseline-split"]}` : "") + (values["baseline-e188"] ? ` --baseline-e188 ${values["baseline-e188"]}` : "") + (values["baseline-ranges"] ? ` --baseline-ranges ${values["baseline-ranges"]}` : "");
+    + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (ADU_ALL ? " --adu-headline all_types" : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "") + (values["baseline-split"] ? ` --baseline-split ${values["baseline-split"]}` : "") + (values["baseline-e188"] ? ` --baseline-e188 ${values["baseline-e188"]}` : "") + (values["baseline-ranges"] ? ` --baseline-ranges ${values["baseline-ranges"]}` : "") + (E191_RATE !== undefined ? ` --e191-mm-rate ${values["e191-mm-rate"]}` : "");
   runId.update(drawFlags);
-  const ovFlag = SETTINGS.status !== "production" ? ` --override-settings ${JSON.stringify(SETTINGS.reason)}` : ""; // D-252
+  const ovFlag = SETTINGS.status === OVERRIDE_LABEL ? ` --override-settings ${JSON.stringify(SETTINGS.reason)}` : ""; // D-252
   const command = asOf
     ? `make setup && uv run python -m pipeline.retrocast build ${asOf.case_id} && node cli/run.ts --state ${stateFips}${drawFlags}${ovFlag}`
     : provenance.mode === "fixtures"

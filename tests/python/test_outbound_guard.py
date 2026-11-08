@@ -74,6 +74,7 @@ VARIABLE_CMD = {
     "pipeline/k1_e166.py": "cmd = node cli/run.ts (E-166 before and after runs; offline)",
     "pipeline/g2_signals.py": "cmd = node cli/baseline-backtest.ts (champion and drift back-tests) or retrocast.run_command() (offline)",
     "pipeline/e074_mm_retune.py": "cmd = node cli/run.ts with as-of flags (offline model run)",
+    "pipeline/e191_uptake.py": "cmd = node cli/run.ts with as-of flags or --state S, optionally --e191-mm-rate R (offline model runs, D-346)",
     "pipeline/e105_anchor.py": "cmd = node cli/baseline-backtest.ts or node cli/run.ts (retrocast.run_command) (offline)",
     "pipeline/e115_centre.py": "cmd = node cli/run.ts (retrocast.run_command, or the headline runs) (offline)",
     "pipeline/litbench.py": "cmd = node cli/run.ts (offline)",

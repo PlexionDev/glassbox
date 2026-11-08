@@ -1,0 +1,51 @@
+{
+ "experiment": "E-191",
+ "label": "POST HOC: decided after the development gate returned STOP; not a registered rule, decides nothing",
+ "from": "validation/accuracy/e191/dev_readings.json",
+ "reading_1_without_portland": {
+  "why_asked": "Portland's no-reform baseline alone runs above its actual (E-074: median 707 vs 315; D-286 frozen 702), so no uptake rate can bring it in; the question is what the two other cases say",
+  "estimate": 1.5,
+  "identified_in_grid": true,
+  "folds": {
+   "mpls_2040_2019": {
+    "fit_on": [
+     "austin_home_2023"
+    ],
+    "chosen": 1.25,
+    "held_out_wis_log": 0.2277,
+    "freeze3_wis_log": 0.2205
+   },
+   "austin_home_2023": {
+    "fit_on": [
+     "mpls_2040_2019"
+    ],
+    "chosen": 1.5,
+    "held_out_wis_log": 0.2939,
+    "freeze3_wis_log": 0.3207
+   }
+  },
+  "loco_mean_wis_log": 0.2608,
+  "freeze3_mean_wis_log": 0.2706,
+  "loss_curve_two_cases": {
+   "0.05": 0.4754,
+   "0.075": 0.4667,
+   "0.1": 0.4585,
+   "0.15": 0.4426,
+   "0.2": 0.4284,
+   "0.25": 0.4134,
+   "0.3": 0.3997,
+   "0.4": 0.3738,
+   "0.5": 0.3497,
+   "0.6": 0.3296,
+   "0.75": 0.3054,
+   "1": 0.2747,
+   "1.25": 0.2587,
+   "1.5": 0.2548,
+   "2": 0.2706,
+   "2.5": 0.3107,
+   "3": 0.3619,
+   "4": 0.4803
+  },
+  "caveat": "two cases: each fold is fitted on one case; Minneapolis's own fold is slightly worse than freeze-3"
+ }
+}
