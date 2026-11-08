@@ -2,7 +2,7 @@
 
 **Status (2026-11-07, D-337).** Every rule below is fixed and committed before any E-189 code read a 2026 permit value. Nothing scored. Machine-readable twin: `validation/registrations/e189_registration.json` (checked by `pipeline/protocol_v2.py check`; experiment entry E-189 in `validation/experiments.json`; its SHA-256 is in the commit record, since the file changes once more). Protocol file `validation/protocol_v2.json`, SHA-256 `383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002`. Where this memo and the JSON differ, the JSON governs.
 
-**Draft until two fields are filled (Rules Gate R20, D-338).** The registration is a draft in the R20 sense until (1) `guards.G-F.dry_run_commit` names the dry-run commit and (2) the `guards.G-E` table holds the D-336 build's development readings (origins 2005 to 2020, already seen). Neither uses a 2026 value. Then the status becomes REGISTERED; the shared unlock refuses a draft, so nothing can be scored before.
+**Draft until two fields are filled (Rules Gate R20, D-338).** The registration is a draft in the R20 sense until the `guards.G-E` table holds the D-336 build's development readings (origins 2005 to 2020, already seen). This uses no 2026 value. The dry run passed on commit 24d4d01d (`guards.G-F.dry_run_commit`; record `validation/accuracy/e189/dry_run.json`). Then the status becomes REGISTERED; the shared unlock refuses a draft, so nothing can be scored before.
 
 **Ruling.** Paul (2026-11-07), verbatim: "Adopt register". He gave it in reply to the recommendation: "Register a test now of today's forecast against the 2026 county permits Census has already published, before anyone looks at them."
 

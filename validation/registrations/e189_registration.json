@@ -1,5 +1,5 @@
 {
- "status": "DRAFT (R20 scope) 2026-11-07, D-337: every rule is fixed and committed before any 2026 permit value was read for E-189; nothing scored. Two fields are added later, each from data other than 2026: guards.G-F.dry_run_commit (after the dry run) and the guards.G-E development readings (from the D-336 build). Only then does status change to REGISTERED, and the unlock refuses a draft",
+ "status": "DRAFT (R20 scope) 2026-11-07, D-337: every rule is fixed and committed before any 2026 permit value was read for E-189; nothing scored. The dry run passed on 24d4d01d (guards.G-F). One field is still to be added, from development data only: the guards.G-E readings from the D-336 build. Only then does status change to REGISTERED, and the shared unlock refuses a draft",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.3",
  "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
@@ -480,7 +480,7 @@
    "note": "this table lists every D-336 component with its per-phase (expansion, bust, turn) development reading, including components that look fine; the lint and the unlock refuse while any reading is pending"
   },
   "G-F": {
-   "dry_run_commit": "pending: set after make e189-dry-run, to the commit it ran on",
+   "dry_run_commit": "24d4d01daea122922d6f426b937520b79939a663",
    "dataset": "synthetic 2026 county and state year-to-date files in the BPS layout made from the freeze-3 2026 medians x 0.7 x lognormal noise (seed 189), with a dummy D-336 arm (freeze-3 quantiles widened 1.2 times in log(x + 1)); no real value",
    "steps": [
     "commit",
@@ -490,7 +490,8 @@
     "unlock"
    ],
    "record": "validation/accuracy/e189/dry_run.json",
-   "note": "make e189-dry-run runs the full scoring path on a dummy dataset in a throwaway clone with its own bare remote (commit, push, hooks with gitleaks, branch tracking, the second-run refusal); its record validation/accuracy/e189/dry_run.json names the commit it ran on, and the unlock refuses if any code-manifest file changed since"
+   "note": "make e189-dry-run runs the full scoring path on a dummy dataset in a throwaway clone with its own bare remote (commit, push, hooks with gitleaks, branch tracking, the second-run refusal); its record validation/accuracy/e189/dry_run.json names the commit it ran on, and the unlock refuses if any code-manifest file changed since",
+   "result": "pass (validation/accuracy/e189/dry_run.json): 9 steps, including the hooks with gitleaks and R20 on three commits, two pushes by the scorer to the clone's bare remote, the shared unlock accepting the dry-run unlock, the second-run and deleted-marker refusals, and the dry-run unlock refused for a real score"
   },
   "G-G": {
    "review_record": "validation/reviews/<commit>.json",

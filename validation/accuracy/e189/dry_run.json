@@ -1,0 +1,85 @@
+{
+ "experiment": "E-189",
+ "result": "pass",
+ "commit": "24d4d01daea122922d6f426b937520b79939a663",
+ "branch": "stageE189/ytd-reg",
+ "ran_utc": "2026-11-07T23:53:47+00:00",
+ "what": "pipeline/e189_score.py dry-run: the full scoring path on a dummy dataset in a throwaway clone with a bare remote",
+ "code_manifest": {
+  "pipeline/e189_score.py": "922273aa898434c95b1b823fbc69e234a74d1fbc310e7bf779a5eced3648b84c",
+  "pipeline/e189_unlock.py": "5698b6bf753e38d8751f54d790906addcb8e8366e8ce52cf89649e408fb04b71",
+  "pipeline/e189_shares.py": "ca9016a64f9f43d7fe357b7702472d96ffbaf1a558222ac88faec9e5be9261be",
+  "pipeline/e189_forecasts.py": "4d73eceb5897732ce9aeb5580463054812576a68a7f26613b9434cc5129f5b2f",
+  "pipeline/g1_data.py": "7052c1c9b23e19d4a6074040cd360b599d9a5acb790a4e78577273fdffac3e80",
+  "pipeline/sealed.py": "713313f6442f161eb907409eba3a8d0e686405f9165f879d5aee410df82fda6a",
+  "pipeline/no_inspection.py": "966dea55ee1ef88eb53b74f7602a01e3a1915c5e44bc55029b409176a0898280",
+  "pipeline/http.py": "23b80984db20f5bd4c6d0b33e0ec98be95f42d173fd19deb0c2b6fdfa9a725ab",
+  "pipeline/source_access.py": "5aa2080c5b6d082c7438fcacefefec196f598e2bc317e322960a12822f0497bc",
+  "pipeline/forecast_ledger.py": "4c51ef80184450d208817130bc37c93aba654fe2264802c110800d1ddfc29dc1",
+  "pipeline/scoring_unlock.py": "a2a96d9cafaf4b5d10e067df27da8600aae79ef5184c66149b740834c5bd5ef5",
+  "pipeline/per_phase.py": "ae2efc1c2773845a32bc87903ef328939343f354a4e11d7464f0f689608640f3",
+  "tools/prereg_lint.py": "585d62155aca59352af00ab708be29a1475a4cd3645dd49b1da54e1dce392f3c",
+  "cli/run.ts": "6652746996fb16c6e02ba61156d312b670afa92b279c80a1d7a78fd2037c1d7c"
+ },
+ "forecast_freeze3_sha256": "4a34307afc367b12701e44a5044611af3cbfdc822e989ccc08868b8e2c93e215",
+ "shares_sha256": "8a95d290cb5f506eeca08acbb5a42f6b0489eb4b66b9f3f748206b0e1c9c7005",
+ "registration_sha256": "7fec5ed5f180e9ce6200b786de258cf16d9981e332d74bf11ed2b6893ad8075d",
+ "dummy_result": {
+  "month": 9,
+  "rows": {
+   "county": 2946,
+   "county_states": 50,
+   "forecast_counties_not_in_outcome_file": 49,
+   "outcome_counties_not_in_forecast": 0,
+   "states": 47
+  },
+  "primary": "inconsistent",
+  "protocol_v2_result": "INSUFFICIENT EVIDENCE"
+ },
+ "steps": [
+  {
+   "step": "clone, bare remote, branch tracks origin/phase3/cross-validation",
+   "ok": true
+  },
+  {
+   "step": "commit and push through the hooks (Rules Gate with gitleaks and the R20 lint)",
+   "ok": true,
+   "detail": "e244b7b1139be2ebf6c019ff6f027221c1577c8a"
+  },
+  {
+   "step": "unlock refused before the review record and unlock exist",
+   "ok": true,
+   "detail": "locked: validation/accuracy/e189_scoring_unlock.json does not exist\n"
+  },
+  {
+   "step": "unlock commit through the hooks (gitleaks on the SHA-256 manifest); the shared unlock accepts it",
+   "ok": true,
+   "detail": "0a40af3b5a8fa8ef250651b9e69829518cd5d067 valid\n"
+  },
+  {
+   "step": "scorer: marker commit and push, outcome read, result commit and push",
+   "ok": true,
+   "detail": "warning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-e189/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nwrote validation/accuracy/e189_result.json: primary reading inconsistent; protocol v2 INSUFFICIENT EVIDENCE\n"
+  },
+  {
+   "step": "marker and result are on the remote branch",
+   "ok": true,
+   "detail": "E-189 scored once (dry_run): primary reading inconsistent\nE-189 start marker: the one scoring run has started (scored once; pipeline/e189_score.py)\nE-189 dry run: scoring unlock (mode dry_run)\nE-189 dry run: dummy review record\nE-189 dry run: dummy D-336 forecast and registration copy\nMerge origin/phase3/cross-validation into stageE189/ytd-reg: test guards (D-338) and the E-188 post-score record ("
+  },
+  {
+   "step": "a second run is refused (scored once)",
+   "ok": true,
+   "detail": "warning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-e189/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\ne189-score: refused (files changed after the reviewed commit (unreviewed): ['validation/accuracy/e189_result.json']); docs/E189-REGISTRATION.md section 8\n"
+  },
+  {
+   "step": "deleting the marker does not re-arm the scorer",
+   "ok": true,
+   "detail": "warning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-e189/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\ne189-score: refused: E-189 is scored once (a result or start marker exists, or the marker is in the git history)\n"
+  },
+  {
+   "step": "the dry-run unlock never unlocks a real score",
+   "ok": true,
+   "detail": "unlock mode is 'dry_run', this run is 'score' (a dry-run unlock never scores, a scoring unlock never dry-runs); validation/accuracy/e189/dry_run.json is not a passing dry run on the unlock's dry_run_commit (G-F)"
+  }
+ ]
+}
