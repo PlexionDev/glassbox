@@ -1,0 +1,577 @@
+{
+ "experiment": "E-191",
+ "decision": "D-346",
+ "what": "development readings on the three tuning cases (docs/E191-DESIGN.md section 4); rule written before any run",
+ "label": "development data: the three tuning cases were scored and seen before (E-074, D-113, D-286); these readings are disclosed in advance and decide nothing on their own",
+ "cases": [
+  "mpls_2040_2019",
+  "portland_rip_2020",
+  "austin_home_2023"
+ ],
+ "never_read": [
+  "raleigh_missing_middle_2021",
+  "grand_rapids_housing_now_2018",
+  "spokane_boca_2022",
+  "montana_sb528_adu_2023",
+  "montana_sb323_duplexes_2023"
+ ],
+ "actuals_from": {
+  "mpls_2040_2019": "validation/retrocasts/mpls_2040_2019/score.json",
+  "portland_rip_2020": "validation/retrocasts/portland_rip_2020/score.json",
+  "austin_home_2023": "validation/retrocasts/austin_home_2023/score.json"
+ },
+ "actuals": {
+  "mpls_2040_2019": 266.0,
+  "portland_rip_2020": 315.0,
+  "austin_home_2023": 507.0
+ },
+ "measure": "Census BPS units in 2-4 unit buildings in the city over the case's registered window (with_reform_2_4)",
+ "settings": "production (D-252, D-253: no overlay); the candidate differs only in mm_portland_rate_per_1000 (cli/run.ts --e191-mm-rate)",
+ "grid": [
+  0.05,
+  0.075,
+  0.1,
+  0.15,
+  0.2,
+  0.25,
+  0.3,
+  0.4,
+  0.5,
+  0.6,
+  0.75,
+  1.0,
+  1.25,
+  1.5,
+  2.0,
+  2.5,
+  3.0,
+  4.0
+ ],
+ "production_rate": 2.0,
+ "loss": "WIS on log(units + 1), median and nine central ranges, equal case weights",
+ "loss_table": {
+  "0.05": {
+   "mpls_2040_2019": 0.5413,
+   "portland_rip_2020": 0.669,
+   "austin_home_2023": 0.4095
+  },
+  "0.075": {
+   "mpls_2040_2019": 0.5296,
+   "portland_rip_2020": 0.6764,
+   "austin_home_2023": 0.4039
+  },
+  "0.1": {
+   "mpls_2040_2019": 0.518,
+   "portland_rip_2020": 0.6827,
+   "austin_home_2023": 0.3989
+  },
+  "0.15": {
+   "mpls_2040_2019": 0.496,
+   "portland_rip_2020": 0.7039,
+   "austin_home_2023": 0.3892
+  },
+  "0.2": {
+   "mpls_2040_2019": 0.4759,
+   "portland_rip_2020": 0.7249,
+   "austin_home_2023": 0.3809
+  },
+  "0.25": {
+   "mpls_2040_2019": 0.4554,
+   "portland_rip_2020": 0.7464,
+   "austin_home_2023": 0.3715
+  },
+  "0.3": {
+   "mpls_2040_2019": 0.4364,
+   "portland_rip_2020": 0.7656,
+   "austin_home_2023": 0.363
+  },
+  "0.4": {
+   "mpls_2040_2019": 0.399,
+   "portland_rip_2020": 0.82,
+   "austin_home_2023": 0.3485
+  },
+  "0.5": {
+   "mpls_2040_2019": 0.3652,
+   "portland_rip_2020": 0.8722,
+   "austin_home_2023": 0.3341
+  },
+  "0.6": {
+   "mpls_2040_2019": 0.337,
+   "portland_rip_2020": 0.9316,
+   "austin_home_2023": 0.3221
+  },
+  "0.75": {
+   "mpls_2040_2019": 0.3008,
+   "portland_rip_2020": 1.0097,
+   "austin_home_2023": 0.31
+  },
+  "1": {
+   "mpls_2040_2019": 0.2546,
+   "portland_rip_2020": 1.1371,
+   "austin_home_2023": 0.2947
+  },
+  "1.25": {
+   "mpls_2040_2019": 0.2277,
+   "portland_rip_2020": 1.2489,
+   "austin_home_2023": 0.2897
+  },
+  "1.5": {
+   "mpls_2040_2019": 0.2157,
+   "portland_rip_2020": 1.3459,
+   "austin_home_2023": 0.2939
+  },
+  "2": {
+   "mpls_2040_2019": 0.2205,
+   "portland_rip_2020": 1.5094,
+   "austin_home_2023": 0.3207
+  },
+  "2.5": {
+   "mpls_2040_2019": 0.2486,
+   "portland_rip_2020": 1.6435,
+   "austin_home_2023": 0.3728
+  },
+  "3": {
+   "mpls_2040_2019": 0.2873,
+   "portland_rip_2020": 1.7595,
+   "austin_home_2023": 0.4366
+  },
+  "4": {
+   "mpls_2040_2019": 0.3808,
+   "portland_rip_2020": 1.9499,
+   "austin_home_2023": 0.5797
+  }
+ },
+ "freeze3_loss": {
+  "mpls_2040_2019": 0.2205,
+  "portland_rip_2020": 1.5094,
+  "austin_home_2023": 0.3207
+ },
+ "estimate": 0.3,
+ "identified": false,
+ "folds": {
+  "mpls_2040_2019": {
+   "fit_on": [
+    "portland_rip_2020",
+    "austin_home_2023"
+   ],
+   "chosen": 0.05,
+   "held_out_wis_log": 0.5413,
+   "freeze3_wis_log": 0.2205,
+   "held_out": {
+    "wis_log": 0.5413,
+    "log_error": 0.7832,
+    "inside_80": true,
+    "interval_score_80": 1007.0,
+    "p10_p50_p90": [
+     28,
+     121,
+     1035
+    ]
+   },
+   "freeze3": {
+    "wis_log": 0.2205,
+    "log_error": -0.1199,
+    "inside_80": true,
+    "interval_score_80": 1064.0,
+    "p10_p50_p90": [
+     115,
+     300,
+     1179
+    ]
+   }
+  },
+  "portland_rip_2020": {
+   "fit_on": [
+    "mpls_2040_2019",
+    "austin_home_2023"
+   ],
+   "chosen": 1.5,
+   "held_out_wis_log": 1.3459,
+   "freeze3_wis_log": 1.5094,
+   "held_out": {
+    "wis_log": 1.3459,
+    "log_error": -1.6145,
+    "inside_80": false,
+    "interval_score_80": 19112.0,
+    "p10_p50_p90": [
+     668,
+     1587,
+     12720
+    ]
+   },
+   "freeze3": {
+    "wis_log": 1.5094,
+    "log_error": -1.7907,
+    "inside_80": false,
+    "interval_score_80": 21837.0,
+    "p10_p50_p90": [
+     793,
+     1893,
+     13070
+    ]
+   }
+  },
+  "austin_home_2023": {
+   "fit_on": [
+    "mpls_2040_2019",
+    "portland_rip_2020"
+   ],
+   "chosen": 0.15,
+   "held_out_wis_log": 0.3892,
+   "freeze3_wis_log": 0.3207,
+   "held_out": {
+    "wis_log": 0.3892,
+    "log_error": 0.1574,
+    "inside_80": true,
+    "interval_score_80": 4799.0,
+    "p10_p50_p90": [
+     75,
+     433,
+     4874
+    ]
+   },
+   "freeze3": {
+    "wis_log": 0.3207,
+    "log_error": -0.412,
+    "inside_80": true,
+    "interval_score_80": 4805.0,
+    "p10_p50_p90": [
+     322,
+     766,
+     5127
+    ]
+   }
+  }
+ },
+ "loco_mean_wis_log": 0.7588,
+ "freeze3_mean_wis_log": 0.6835,
+ "loco_beats_freeze3": false,
+ "development_gate": "stop",
+ "full_fit_mean_wis_log": 0.5217,
+ "per_case_at_estimate": {
+  "mpls_2040_2019": {
+   "freeze3": {
+    "wis_log": 0.2205,
+    "log_error": -0.1199,
+    "inside_80": true,
+    "interval_score_80": 1064.0,
+    "p10_p50_p90": [
+     115,
+     300,
+     1179
+    ]
+   },
+   "uptake_at_estimate": {
+    "wis_log": 0.4364,
+    "log_error": 0.6244,
+    "inside_80": true,
+    "interval_score_80": 1008.0,
+    "p10_p50_p90": [
+     48,
+     142,
+     1056
+    ]
+   }
+  },
+  "portland_rip_2020": {
+   "freeze3": {
+    "wis_log": 1.5094,
+    "log_error": -1.7907,
+    "inside_80": false,
+    "interval_score_80": 21837.0,
+    "p10_p50_p90": [
+     793,
+     1893,
+     13070
+    ]
+   },
+   "uptake_at_estimate": {
+    "wis_log": 0.7656,
+    "log_error": -1.061,
+    "inside_80": true,
+    "interval_score_80": 11813.0,
+    "p10_p50_p90": [
+     239,
+     912,
+     12052
+    ]
+   }
+  },
+  "austin_home_2023": {
+   "freeze3": {
+    "wis_log": 0.3207,
+    "log_error": -0.412,
+    "inside_80": true,
+    "interval_score_80": 4805.0,
+    "p10_p50_p90": [
+     322,
+     766,
+     5127
+    ]
+   },
+   "uptake_at_estimate": {
+    "wis_log": 0.363,
+    "log_error": 0.0993,
+    "inside_80": true,
+    "interval_score_80": 4801.0,
+    "p10_p50_p90": [
+     98,
+     459,
+     4899
+    ]
+   }
+  }
+ },
+ "flag_reproduces_freeze3_at_rate_2": {
+  "mpls_2040_2019": true,
+  "portland_rip_2020": true,
+  "austin_home_2023": true
+ },
+ "sensitivity": {
+  "estimate_under_interval_score_80": 0.05,
+  "estimate_under_mean_abs_log_error": 0.6,
+  "loss_at_neighbours": {
+   "0.2": 0.5272,
+   "0.25": 0.5244,
+   "0.3": 0.5217,
+   "0.4": 0.5225,
+   "0.5": 0.5238
+  },
+  "fold_choices": [
+   0.05,
+   0.15,
+   1.5
+  ]
+ },
+ "runs": {
+  "austin_home_2023|freeze3": {
+   "run_id": "9076e1297446",
+   "settings": "production"
+  },
+  "austin_home_2023|r0.05": {
+   "run_id": "12ebee58f7b8",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "austin_home_2023|r0.075": {
+   "run_id": "799c01781065",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "austin_home_2023|r0.1": {
+   "run_id": "e181c295876d",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "austin_home_2023|r0.15": {
+   "run_id": "472b839dd026",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "austin_home_2023|r0.2": {
+   "run_id": "4e0860edf389",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "austin_home_2023|r0.25": {
+   "run_id": "b0b8c3cba680",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "austin_home_2023|r0.3": {
+   "run_id": "128154a616d2",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "austin_home_2023|r0.4": {
+   "run_id": "ddebb23a80d1",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "austin_home_2023|r0.5": {
+   "run_id": "80533894d310",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "austin_home_2023|r0.6": {
+   "run_id": "d6f3dc09aae5",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "austin_home_2023|r0.75": {
+   "run_id": "a6963912b9b0",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "austin_home_2023|r1": {
+   "run_id": "8d7188957d32",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "austin_home_2023|r1.25": {
+   "run_id": "ea3de950567b",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "austin_home_2023|r1.5": {
+   "run_id": "4b1ff5ce849c",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "austin_home_2023|r2": {
+   "run_id": "251f9fc9d590",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "austin_home_2023|r2.5": {
+   "run_id": "d3f718a4acd9",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "austin_home_2023|r3": {
+   "run_id": "06e2b6b576cf",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "austin_home_2023|r4": {
+   "run_id": "614ca1392a84",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|freeze3": {
+   "run_id": "02f61b7e2a78",
+   "settings": "production"
+  },
+  "mpls_2040_2019|r0.05": {
+   "run_id": "66a56dbfedb0",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|r0.075": {
+   "run_id": "d6f019f921cb",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|r0.1": {
+   "run_id": "b4b1cabaa69a",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|r0.15": {
+   "run_id": "ad36ef60afef",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|r0.2": {
+   "run_id": "5d7cb900fa49",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|r0.25": {
+   "run_id": "b9fe337c282b",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|r0.3": {
+   "run_id": "b19924ba88a3",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|r0.4": {
+   "run_id": "c6b07d1dd83c",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|r0.5": {
+   "run_id": "c78b1bf39717",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|r0.6": {
+   "run_id": "03204b1898fe",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|r0.75": {
+   "run_id": "e2cd27e54717",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|r1": {
+   "run_id": "ec196df2ebfc",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|r1.25": {
+   "run_id": "021d05d18a8f",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|r1.5": {
+   "run_id": "cb4188a4a539",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|r2": {
+   "run_id": "e53c6c52b85b",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|r2.5": {
+   "run_id": "a71dabdfecc5",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|r3": {
+   "run_id": "a9a7c305285f",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "mpls_2040_2019|r4": {
+   "run_id": "123fcae24e8e",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|freeze3": {
+   "run_id": "70f787d23f62",
+   "settings": "production"
+  },
+  "portland_rip_2020|r0.05": {
+   "run_id": "da7ded98cc7f",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|r0.075": {
+   "run_id": "4eb8e71d0c97",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|r0.1": {
+   "run_id": "df862ac3f65e",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|r0.15": {
+   "run_id": "b0860db33e88",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|r0.2": {
+   "run_id": "6f737f78d34b",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|r0.25": {
+   "run_id": "679e86e39203",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|r0.3": {
+   "run_id": "0833531743eb",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|r0.4": {
+   "run_id": "a42ea18326b0",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|r0.5": {
+   "run_id": "b525aa0edf6c",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|r0.6": {
+   "run_id": "18c954bf942b",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|r0.75": {
+   "run_id": "fd1150f034b0",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|r1": {
+   "run_id": "cf56189ea9d5",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|r1.25": {
+   "run_id": "b3517b4df8f7",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|r1.5": {
+   "run_id": "076648c5a82f",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|r2": {
+   "run_id": "5f9cd6891de4",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|r2.5": {
+   "run_id": "d1193f64166b",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|r3": {
+   "run_id": "72d50b8359de",
+   "settings": "E-191 candidate arm, not production"
+  },
+  "portland_rip_2020|r4": {
+   "run_id": "30bbf6e37819",
+   "settings": "E-191 candidate arm, not production"
+  }
+ },
+ "computed_utc": "2026-11-08T18:21:44+00:00"
+}
