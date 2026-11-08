@@ -54,8 +54,13 @@ def build() -> dict:
     reg = json.loads(REGISTRATION.read_text())
     comps = proto["eligible_lot_test"]["components"]
     by_name = {r["county"]: r["geoid"] for r in audit["counties"]}
+    # D-342 (2026-11-07): Philadelphia's layer was withdrawn from Part C after this split was registered (its terms
+    # prohibit commercial use). The registered split is kept as registered and the withdrawal is recorded beside it:
+    # E-185 is deferred and unscored (D-334), and if it is ever run the withdrawn county is out of its test half.
+    withdrawn = sorted((audit.get("not_allowed_d342") or {}).get("counties", []), key=lambda n: by_name[n])
+    registered_usable = sorted([*audit["usable"], *withdrawn], key=lambda n: by_name[n])
     rows = []
-    for name in sorted(audit["usable"], key=lambda n: by_name[n]):
+    for name in registered_usable:
         g = by_name[name]
         rows.append({"geoid": g, "county": name, "u": round(u(g), 6), "half": "test" if u(g) < TEST_SHARE else "development"})
     test = [r["geoid"] for r in rows if r["half"] == "test"]
@@ -96,6 +101,11 @@ def build() -> dict:
             "geoids": locked_in_dev,
             "families": {g: sorted(f for f, ids in LOCKED_PA.items() if g in ids) for g in locked_in_dev},
             "registration_says": "D-057 locked PA units may sit in the test half and never move into development (section 6, row 2)",
+        },
+        "withdrawn_after_registration": {
+            "decision": "D-342",
+            "counties": [{"geoid": by_name[n], "county": n, "half_as_registered": "test" if u(by_name[n]) < TEST_SHARE else "development"} for n in withdrawn],
+            "note": "withdrawn from Part C after registration: the City of Philadelphia's Terms of Use prohibit commercial use without prior written permission; the registered split above is unchanged; E-185 stays deferred and unscored, and a run would have one test county fewer",
         },
         "pass_possible": not shortfalls,
         "possible_results": ["FAIL", "INSUFFICIENT EVIDENCE"] if shortfalls else ["PASS", "FAIL", "INSUFFICIENT EVIDENCE"],

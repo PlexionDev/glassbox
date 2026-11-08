@@ -1,5 +1,5 @@
 {
- "description": "Part C parcel coverage audit, Pennsylvania (plan docs/ACCURACY-PARTC-AUDIT-PLAN.md \u00a74; D-290, D-297, D-301, D-302, D-304). Terms, metadata and count queries only: no parcel record, owner value or address appears here. Evidence SHA-256 values are of the bytes as fetched, the same bytes the release archive keeps.",
+ "description": "Part C parcel coverage audit, Pennsylvania (plan docs/ACCURACY-PARTC-AUDIT-PLAN.md \u00a74; D-290, D-297, D-301, D-302, D-304, D-342). Terms, metadata and count queries only: no parcel record, owner value or address appears here. Evidence SHA-256 values are of the bytes as fetched, the same bytes the release archive keeps.",
  "audited_at": "2026-10-25",
  "k_detached": 0.93,
  "k_single_unit": 0.98,
@@ -3754,9 +3754,9 @@
      "dataset_url": "https://opendataphilly.org/datasets/philadelphia-properties-and-assessment-history/",
      "metadata_url": null,
      "service_url": "https://phl.carto.com/api/v2/sql",
-     "terms_class": "open",
+     "terms_class": "restricted",
      "terms_quote": "Browsing City data on this site constitutes acceptance of the license",
-     "terms_basis": "City of Philadelphia License (plan \u00a73 class open): as-is, hold-harmless and City reserves rights; acceptance is by browsing, with no click-through step",
+     "terms_basis": "City of Philadelphia License: as-is, hold-harmless and City reserves rights; it incorporates the City's Terms of Use (www.phila.gov/terms-of-use, read 2026-11-07, D-340), which prohibit commercial use without the City's prior written permission. Classed open by the D-301 audit (2026-10-25), which did not account for the incorporated Terms of Use; restricted from D-342",
      "terms_url": "https://opendataphilly.org/datasets/philadelphia-properties-and-assessment-history/",
      "terms_evidence": {
       "at": "2026-10-25T23:25:11+00:00",
@@ -3767,7 +3767,7 @@
      "metadata_evidence": null,
      "service_evidence": null,
      "guard_basis": "Part C audit: terms, metadata and count queries only (D-290 plan, D-297, D-301)",
-     "vintage": "2026-10",
+     "vintage": "",
      "residential_clause": {
       "where": "category_code='1' AND building_code_description LIKE 'DET%'",
       "definition": "single_family_detached",
@@ -3777,23 +3777,23 @@
       "lot_size": {
        "field": "total_area",
        "units": "sq ft",
-       "nonnull_share": 0.9996
+       "nonnull_share": null
       },
       "land_value": {
        "field": "taxable_land + exempt_land",
-       "nonnull_share": 0.9999
+       "nonnull_share": null
       },
       "building_value": {
        "field": "taxable_building + exempt_building",
-       "nonnull_share": 0.9997
+       "nonnull_share": null
       },
       "use": {
        "field": "category_code",
-       "nonnull_share": 1.0
+       "nonnull_share": null
       },
       "year_built": {
        "field": "year_built",
-       "nonnull_share": 0.9983
+       "nonnull_share": null
       }
      },
      "extra_fields": [
@@ -3806,28 +3806,13 @@
       "owner (owner_1, owner_2)",
       "mailing (mailing_address_1, mailing_address_2, mailing_care_of, mailing_street, mailing_city_state, mailing_zip)"
      ],
-     "counts": {
-      "at": "2026-10-25T23:41:27+00:00",
-      "building_value": 27126,
-      "land_value": 27130,
-      "lot_size": 27122,
-      "residential": 27133,
-      "total": 583717,
-      "use_present": 583717,
-      "year_built": 27088
-     },
-     "tier": "P1",
-     "reason": "all five fields pass; vintage within 3 years",
+     "counts": null,
+     "tier": "not usable",
+     "reason": "terms restricted",
      "notes": "Rowhouse-dominant county (D-042): detached counts sit far below ACS detached homes",
      "sanity": {
-      "residential_parcels": 27133,
-      "acs_homes": 63292,
-      "acs_measure": "1-unit detached",
-      "acs_vintage": 2024,
-      "k": 0.93,
-      "ratio": 0.461,
-      "status": "flagged",
-      "explained": "rowhouse-dominant county (attached >= 50% of single-unit homes): ACS over-reports detached homes (D-042)"
+      "status": "not run",
+      "reason": "no residential count"
      }
     },
     {
@@ -3880,8 +3865,8 @@
     }
    ],
    "chosen": 0,
-   "tier": "P1",
-   "reason": "all five fields pass; vintage within 3 years",
+   "tier": "not allowed (D-342)",
+   "reason": "not allowed for Part C (D-342, 2026-11-07: the City of Philadelphia License incorporates the City's Terms of Use, which prohibit commercial use without prior written permission); P1 under the D-301 audit; now: not usable (terms restricted)",
    "checked_at": "2026-10-25"
   },
   {
@@ -4888,11 +4873,12 @@
   }
  ],
  "totals": {
-  "P1": 2,
+  "P1": 1,
   "P2": 9,
   "not usable": 50,
   "not allowed (D-302)": 5,
-  "not allowed (D-304)": 1
+  "not allowed (D-304)": 1,
+  "not allowed (D-342)": 1
  },
  "not_allowed_d302": {
   "ruling": "Allegheny, Centre, Crawford, Dauphin and Washington are not allowed for Part C (Paul, 2026-10-26, D-302)",
@@ -4910,6 +4896,12 @@
    "Franklin"
   ]
  },
+ "not_allowed_d342": {
+  "ruling": "Philadelphia is not allowed for Part C: the City's Terms of Use prohibit commercial use without prior written permission (D-342, 2026-11-07)",
+  "counties": [
+   "Philadelphia"
+  ]
+ },
  "usable": [
   "Adams",
   "Bedford",
@@ -4920,7 +4912,6 @@
   "Forest",
   "Indiana",
   "Montgomery",
-  "Philadelphia",
   "Venango"
  ]
 }

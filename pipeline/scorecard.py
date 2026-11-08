@@ -282,12 +282,17 @@ def build() -> dict:
         flat = next(x["value"] for x in scen if x["id"] == "adu_transfer_factor_outside_ca")
         code = {"oregon_2021_2023": "OR", "new_hampshire_2020_2022": "NH"}
         ratios = {f"{place} {cls} ({v['place_years']} place-years)": round(v["ratio_observed_over_estimated"] / loso.get((code[place], cls), flat), 2)
-                  for place in ("oregon_2021_2023", "new_hampshire_2020_2022")
+                  for place in code if place in transfer
                   for cls, v in transfer[place].items() if v.get("ratio_observed_over_estimated") is not None}
         inside = sum(0.5 <= r <= 2.0 for r in ratios.values())
         what = "each state's leave-one-state-out pooled factor (E-100)" if loso else f"the {flat} transfer factor"
-        add("Transfer", f"ADU out-of-state ratio (observed ÷ modeled, with {what}) within 0.5–2.0", "most cases, exceptions stated",
-            f"{inside}/{len(ratios)}", "meets" if inside > len(ratios) / 2 else "misses", "validation/adu_transfer.json; validation/experiments/e100/cv.json", ratios)
+        if ratios:
+            add("Transfer", f"ADU out-of-state ratio (observed ÷ modeled, with {what}) within 0.5–2.0", "most cases, exceptions stated",
+                f"{inside}/{len(ratios)}", "meets" if inside > len(ratios) / 2 else "misses", "validation/adu_transfer.json; validation/experiments/e100/cv.json", ratios)
+        else:  # D-342: the Oregon and New Hampshire place data are removed (terms cannot be read), so no out-of-state check is left
+            add("Transfer", "ADU out-of-state ratio (observed ÷ modeled) within 0.5 to 2.0", "most cases, exceptions stated",
+                None, "not yet measured", "validation/adu_transfer.json removed_d342 (no cleared out-of-state evidence)",
+                "the Oregon and New Hampshire cells are removed (D-342); no cleared out-of-state ADU evidence is in the repository, so the flat prior is untested out of state")
 
     # --- Internal consistency, napkin checks, speed (from the state runs)
     run_ids, napkin, speed = {}, {}, {}

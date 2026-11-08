@@ -418,7 +418,7 @@ def card_known_terms(t: dict) -> dict:
         return out
     nv = t["next_version"]
     return {
-        "description": "Inputs whose source terms our data rules do not clear, or did not when first reviewed: kept at model-freeze-3 and disclosed together as one known terms limitation (Paul, 2026-10-25, D-299; 2026-10-26, D-302), then removed from the model with every input whose terms never cleared (Paul, 2026-11-07, D-334). The scores on this card were made once at model-freeze-3 with these rows and are not rescored.",
+        "description": "Inputs whose source terms our data rules do not clear, or did not when first reviewed: kept at model-freeze-3 and disclosed together as one known terms limitation (Paul, 2026-10-25, D-299; 2026-10-26, D-302), then removed from the model with every input whose terms never cleared (Paul, 2026-11-07, D-334), and the inputs the D-340 terms hunt did not clear (D-342). The scores on this card were made once at model-freeze-3 with these rows and are not rescored.",
         "items": [{
             "input": f"{t['known_terms_limitation']['rows']} Pennsylvania rows of the D-042 lot-count truth set (validation/eligible_lots_truth.json)",
             "rows": [{"geoid": x["geoid"], "county": x["county"], "terms_class": x["terms_class"], "class_at_first_review": x["class_at_first_review"],
@@ -437,8 +437,37 @@ def card_known_terms(t: dict) -> dict:
             "validation_flags": nv["validation_flags"],
             "decisions": "D-297, D-299, D-302, D-334",
             "limit": "docs/MODEL_AND_ASSUMPTIONS.md limit 67",
-        }],
+        }, D342_ITEM],
     }
+
+
+# D-342 (2026-11-07): the inputs removed on the D-340 terms hunt's verdicts; plain text, no figure from the removed data.
+D342_ITEM = {
+    "input": "City of Philadelphia data, New Hampshire town zoning layers with no stated licence, and the ADU transfer cells",
+    "rows": [
+        {"input": "Philadelphia truth row 42101 (validation/eligible_lots_truth.json)", "terms_class": "restricted",
+         "terms_say": "the City of Philadelphia License incorporates the City's Terms of Use, which prohibit commercial use without the City's prior written permission",
+         "freeze3_effect": "a rowhouse special case only: no lot-count fit used it"},
+        {"input": "Philadelphia zoning sibling 42101 (validation/zoning_siblings.json)", "terms_class": "restricted", "terms_say": "as above",
+         "freeze3_effect": "Philadelphia's own zoning share and one of Pennsylvania's reliable anchors for borrowed zoning"},
+        {"input": "Part C county row PA-parcels-philadelphia-opendataphilly", "terms_class": "restricted", "terms_say": "as above",
+         "freeze3_effect": "none (Part C feeds E-185, deferred and unscored)"},
+        {"input": "Center City Philadelphia office aggregates (validation/office_stock.json, E-092)", "terms_class": "restricted", "terms_say": "as above",
+         "freeze3_effect": "the office-conversion lever's Philadelphia stock and acquisition price; that market is no longer estimated"},
+        {"input": "Keene and Peterborough zoning siblings (New Hampshire)", "terms_class": "needs ruling",
+         "terms_say": "no licence or terms stated; no stated licence is not clearly open (D-334 principle); the regional swap cannot be fetched under the guard",
+         "freeze3_effect": "New Hampshire's two reliable zoning anchors; New Hampshire now borrows with wider, labelled ranges"},
+        {"input": "Concord zoning row (New Hampshire)", "terms_class": "needs ruling", "terms_say": "no licence or terms stated; the service is gone",
+         "freeze3_effect": "none (stored, not used)"},
+        {"input": "ADU transfer cells, Oregon and New Hampshire (validation/adu_transfer.json, limit 65)", "terms_class": "not reachable",
+         "terms_say": "no source URL was recorded, so the documents behind them cannot be named or their terms read",
+         "freeze3_effect": "pooled the ADU transfer factor; every non-California state now uses the flat prior"},
+    ],
+    "freeze3_records": "the scores made once at model-freeze-3 used these inputs and stay as records; not rescored",
+    "removed_d342": "removed from every fit and output (D-342); the published runs are remade",
+    "decisions": "D-340, D-342",
+    "limit": "docs/MODEL_AND_ASSUMPTIONS.md limits 65, 67 and 73",
+}
 
 
 def render_card(c: Ctx) -> str:

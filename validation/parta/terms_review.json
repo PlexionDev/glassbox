@@ -431,5 +431,46 @@
     "terms_url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year"
    }
   ]
+ },
+ "rulings_d342": {
+  "decision": "D-342 (Paul, 2026-11-07: \"You use your own judgment but make sure we don't break the rules\"; the coordinator's rulings on the D-340 verdicts)",
+  "date": "2026-11-07",
+  "rows": [
+   {
+    "id": "pasda_distribution_liability",
+    "ruling": "ACCEPT",
+    "applied": "no input changed; the clause is an indemnity for injury, death or property damage claims plus an as-is disclaimer and restricts no use, redistribution of derived numbers or commercial use; Glassbox publishes derived counts, not PASDA files; each dataset's own Use_Constraints still govern (the datasets already held out on theirs stay out); known-terms item 14 is ruled for this clause"
+   },
+   {
+    "id": "philadelphia_city_license",
+    "ruling": "REMOVE",
+    "applied": "the office aggregates (validation/office_stock.json, E-092; the phl.carto.com host and query code), the Part C row PA-parcels-philadelphia-opendataphilly (not allowed, D-342 tier), truth row 42101 PA-assessment-philadelphia-opa and zoning sibling 42101 PA-zoning-philadelphia-base are removed; the office-conversion lever no longer estimates Center City Philadelphia; no request sent (contacting outside parties is Paul's call); the draft stays in the private folder untouched"
+   },
+   {
+    "id": "adu_transfer_cells",
+    "ruling": "REMOVE",
+    "applied": "the Oregon and New Hampshire cells and their summary blocks are removed from validation/adu_transfer.json; every non-California state uses the flat prior adu_transfer_factor_outside_ca (limit 65 fallback); the refit on Austin, Minneapolis and Seattle is a backlog item only (needs its own registration with guards G-A to G-G)"
+   },
+   {
+    "id": "keene_zoning",
+    "ruling": "REMOVE",
+    "applied": "sibling row 33005 Keene removed from validation/zoning_siblings.json"
+   },
+   {
+    "id": "peterborough_zoning",
+    "ruling": "REMOVE",
+    "applied": "sibling row 33011 Peterborough removed; New Hampshire falls to the borrowed-sibling path with wider, labelled ranges; its hide-one-state zoning check is marked not available (validation/zoning_validation.json not_available)"
+   },
+   {
+    "id": "concord_zoning",
+    "ruling": "REMOVE",
+    "applied": "stored, unused row 33013 Concord removed; no output changes"
+   },
+   {
+    "id": "conditional_registry_rows",
+    "ruling": "KEEP; document the refetch limit",
+    "applied": "fema_nri_county, openfema_nfip_policies, bts_ntm_rail_stops and hcd_apr_adu_county: terms clear, but the guard refuses a fresh scripted fetch (checked 2026-11-07); make data marks each limited and keeps its stored table (tests/python/test_refetch_limited_d342.py, no network); documented in docs/DATA_PROVENANCE.md, README.md and docs/REPLICATION.md; nothing works around robots or a 403"
+   }
+  ]
  }
 }

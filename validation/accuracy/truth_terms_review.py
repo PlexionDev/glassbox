@@ -390,6 +390,7 @@ def render(d: dict) -> str:
     L = ["# D-042 truth set terms review", "",
          *([f"**Applied (D-334).** {d['applied_d334']['decision']}: {d['applied_d334']['applied']}. This page is the D-302 record; "
             "the scores made once at freeze-3 are not rescored.", ""] if "applied_d334" in d else []),
+         *([f"**Applied (D-342).** {d['applied_d342']['decision']}: {d['applied_d342']['applied']}.", ""] if "applied_d342" in d else []),
          "**Diagnostic at D-302, not applied then.** Freeze-3 records, the truth file, the locked set and the registered scores were left unchanged at D-302. "
          "Figures are read from `validation/accuracy/truth_terms_review.json`, made by `validation/accuracy/truth_terms_review.py`; a test checks that this page is rendered from that file.", "",
          f"**Ruling (D-302).** {d['decision'].split(': ', 1)[1].capitalize()}. Disclosure: {d['known_terms_limitation']['disclosed_in']}.", "",

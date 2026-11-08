@@ -10,6 +10,8 @@
 
 **Nothing was removed or changed** in any data or model input. Each verdict waits for Paul's ruling.
 
+**Rulings applied (D-342, 2026-11-07).** Paul: "You use your own judgment but make sure we don't break the rules". PASDA's distribution liability: accepted. City of Philadelphia: all four inputs removed now (no request sent). ADU transfer cells: removed, flat-prior fallback (the open-city refit is a backlog item that needs its own registration). Keene and Peterborough: removed; New Hampshire falls to the borrowed-sibling path. Concord: removed. The four registry sources the guard now refuses: kept, with the refetch limit documented and tested. The report below is the reading as of 2026-11-07, unchanged; what was applied is in docs/DECISIONS.md (D-342) and docs/DATA_PROVENANCE.md.
+
 ## Summary
 
 | # | Source | Used for | Verdict | Key evidence |

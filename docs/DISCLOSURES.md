@@ -218,7 +218,24 @@ Paul's standing rule is that a source whose access rules or terms are not clearl
 
 **What is not rescored.** The scores made once at model-freeze-3 (the locked test set, where York was one of the scored lot-room units, the blind tests, the retrocasts and the calibration card) were computed with these rows. Rescoring would reopen the locked and sealed sets, so they stay as records.
 
-**Listed for a ruling, not removed.** Inputs whose terms carry an indemnity or no stated licence but were classed open or usable by an earlier review: PASDA's distribution liability (the user indemnifies the distributors) on every PASDA dataset; the City of Philadelphia licence (as-is, hold-harmless, the City reserves its rights) on OpenDataPhilly data; New Hampshire town zoning layers with no stated licence (Keene, Peterborough). The ADU transfer cells (Oregon city reports and New Hampshire town reports, limit 65) were never cleared; removing them needs a new prior, which is a model change, so they are disclosed and listed for a ruling.
+**Listed for a ruling at D-334 (ruled since by D-342, below).** Inputs whose terms carry an indemnity or no stated licence but were classed open or usable by an earlier review: PASDA's distribution liability (the user indemnifies the distributors) on every PASDA dataset; the City of Philadelphia licence (as-is, hold-harmless, the City reserves its rights) on OpenDataPhilly data; New Hampshire town zoning layers with no stated licence (Keene, Peterborough). The ADU transfer cells (Oregon city reports and New Hampshire town reports, limit 65) were never cleared; removing them needs a new prior, which is a model change, so they are disclosed and listed for a ruling.
+
+# Terms-Hunt Rulings Applied (D-342)
+
+Paul (2026-11-07), on the D-340 terms-hunt verdicts: "You use your own judgment but make sure we don't break the rules". Not legal advice.
+
+**Accepted.** PASDA's distribution liability (an indemnity for injury, death or property-damage claims plus an as-is disclaimer) restricts no use, no redistribution of derived numbers and no commercial use; Glassbox publishes derived counts, not PASDA files. Each PASDA dataset's own use constraints still govern it.
+
+**Removed.**
+- **Every City of Philadelphia input.** The City of Philadelphia License incorporates the City's Terms of Use, which prohibit commercial use without the City's prior written permission. Removed: the Center City office aggregates behind the office-conversion lever (validation/office_stock.json), Philadelphia's Part C county row, its parcel truth row 42101 and its zoning sibling 42101. No request was sent to the City. The office-conversion lever now estimates downtown Pittsburgh only, and Pittsburgh's acquisition range takes a judgment lower end in place of one taken from Philadelphia's sales (limit 73).
+- **The Oregon and New Hampshire ADU transfer cells** (limit 65): no source URL was ever recorded, so their terms cannot be read. Every state but California now uses the flat prior for the ADU transfer factor, kept unchanged and labelled judgment. A refit on openly licensed city ADU series would need its own registration; it is a backlog item.
+- **The Keene and Peterborough zoning layers** (no licence stated; the regional compilation that covers both cannot be fetched under the guard) and **Concord's stored, unused row**. New Hampshire borrows its zoning share from its remaining sibling with wider, labelled ranges; its own zoning check is not available (limit 73).
+
+**What changed (state five-year totals, P10 / P50 / P90).** Pennsylvania ADU benchmark 1,814 / 3,329 / 5,729 to 1,994 / 3,857 / 6,859; missing middle 3,009 / 5,823 / 9,762 to 3,030 / 5,866 / 9,866; HB 2186 4,149 / 7,153 / 11,695 to 4,619 / 8,296 / 14,241; SB 1346 4,065 / 6,987 / 11,435 to 4,520 / 8,086 / 13,853; HB 2185 3,489 / 6,288 / 10,324 to 3,530 / 6,364 / 10,398. New Hampshire ADU 12 / 22 / 41 to 11 / 21 / 43; missing middle 315 / 712 / 1,338 to 324 / 723 / 1,356. Office conversion (cap_pdcp, now Pittsburgh only): homes added by the programme P90 576 to 56; grant per added home P50 40,290 to 42,718 USD. The Pennsylvania ADU results rise because the flat prior sits above the factor the removed cells had pooled for Pennsylvania's county types.
+
+**What did not change.** Every state and county current-law permit forecast and range, in Pennsylvania, New Hampshire and every other state (the baseline reads none of the removed inputs), and the TOD, parking and fee increments. The scores made once at model-freeze-3 are not rescored.
+
+**Kept, with a known limit.** FEMA NRI, OpenFEMA NFIP, the BTS rail stops and California HCD's APR clear on terms, but since 2026-11-07 the source guard refuses a fresh scripted fetch of each (robots rules or HTTP 403). `make data` marks each limited and keeps its stored table, so outputs are unchanged; this is tested without network, and nothing works around the refusal.
 
 # E-185 Deferred, Not Scored (D-334)
 

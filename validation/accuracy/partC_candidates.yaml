@@ -1485,9 +1485,9 @@ counties:
     metadata_url: null
     service_url: https://phl.carto.com/api/v2/sql
     terms_url: https://opendataphilly.org/datasets/philadelphia-properties-and-assessment-history/
-    terms_class: open
+    terms_class: restricted
     terms_quote: Browsing City data on this site constitutes acceptance of the license
-    terms_basis: "City of Philadelphia License (plan \xA73 class open): as-is, hold-harmless and City reserves rights; acceptance is by browsing, with no click-through step"
+    terms_basis: "City of Philadelphia License: as-is, hold-harmless and City reserves rights; it incorporates the City's Terms of Use (www.phila.gov/terms-of-use, read 2026-11-07, D-340), which prohibit commercial use without the City's prior written permission. Classed open by the D-301 audit (2026-10-25), which did not account for the incorporated Terms of Use; restricted from D-342"
     vintage: ''
     fields:
       lot_size:

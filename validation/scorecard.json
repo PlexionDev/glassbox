@@ -1105,17 +1105,12 @@
   },
   {
    "area": "Transfer",
-   "metric": "ADU out-of-state ratio (observed ÷ modeled, with each state's leave-one-state-out pooled factor (E-100)) within 0.5–2.0",
+   "metric": "ADU out-of-state ratio (observed ÷ modeled) within 0.5 to 2.0",
    "target": "most cases, exceptions stated",
-   "value": "3/4",
-   "status": "meets",
-   "source": "validation/adu_transfer.json; validation/experiments/e100/cv.json",
-   "detail": {
-    "oregon_2021_2023 not urban (80 place-years)": 1.49,
-    "oregon_2021_2023 urban (82 place-years)": 0.44,
-    "new_hampshire_2020_2022 not urban (8 place-years)": 1.36,
-    "new_hampshire_2020_2022 urban (6 place-years)": 0.98
-   }
+   "value": null,
+   "status": "not yet measured",
+   "source": "validation/adu_transfer.json removed_d342 (no cleared out-of-state evidence)",
+   "detail": "the Oregon and New Hampshire cells are removed (D-342); no cleared out-of-state ADU evidence is in the repository, so the flat prior is untested out of state"
   },
   {
    "area": "Napkin checks",

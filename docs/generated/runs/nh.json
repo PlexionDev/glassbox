@@ -282,14 +282,14 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "fb3daf290e29",
+ "run_id": "72706f695d5d",
  "scenarios": [
   {
    "increment_vs_baseline": {
     "five_year_total": {
-     "p10": 12,
-     "p50": 22,
-     "p90": 41
+     "p10": 11,
+     "p50": 21,
+     "p90": 43
     }
    },
    "scenario": "adu_benchmark"
@@ -297,9 +297,9 @@
   {
    "increment_vs_baseline": {
     "five_year_total": {
-     "p10": 315,
-     "p50": 712,
-     "p90": 1338
+     "p10": 324,
+     "p50": 723,
+     "p90": 1356
     }
    },
    "scenario": "missing_middle_benchmark"
@@ -382,7 +382,7 @@
     "p50": 26633
    }
   ],
-  "cache": "outputs/cache/sensitivity_33_91631166658f3e6e.json",
+  "cache": "outputs/cache/sensitivity_33_9e389dec7e9e01a3.json",
   "computed_for": "[[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"33\"],[\"without-placements-line\",false]]"
  },
  "state_fips": "33",
@@ -416,8 +416,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 6629827,
-  "full_run_sha256": "11a008ffd4e93c89eeca0ede30683209b4a6b0cbb44f17b0c407073e8abe9700",
+  "full_run_bytes": 6629598,
+  "full_run_sha256": "7cf703b6be90bf52bc5d093233fb3f6e09180bfd6a3e92ee23780590a2cc7416",
   "remake": "make briefs-runs"
  }
 }
