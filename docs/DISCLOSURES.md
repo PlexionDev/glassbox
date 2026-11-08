@@ -256,6 +256,21 @@ The freeze-4 baseline candidate was pre-registered (docs/FREEZE-4-REGISTRATION.m
 County ranges were briefly <span class="k" data-lit="ref">D-336</span> (<span class="k" data-lit="ref">D-341</span>). <span class="k" data-lit="ref">E-189</span> found them too wide on <span class="k" data-lit="e189">2026 county permits</span> (<span class="n" data-src="e189" data-path="/county/arms/d336/coverage80" data-rule="pct" data-dp="1">93.6%</span> of outcomes inside the <span class="k" data-lit="interval">80%</span> range, above the <span class="k" data-lit="e188">70 to 90%</span> bar), so <span class="k" data-lit="e188">freeze-3</span> ranges were restored (<span class="k" data-lit="ref">D-345</span>). <span class="k" data-lit="e189">Freeze-3</span>'s own county coverage was <span class="n" data-src="e189" data-path="/county/arms/freeze3/coverage80" data-rule="pct" data-dp="1">91.0%</span>, also slightly wide.
 <!-- gen:d345_disclosures end -->
 
+# Borrowed Inputs for Indiana, Kansas and Oklahoma (D-353)
+
+Three states were added to show the method runs beyond Pennsylvania and New Hampshire. Each has a data panel on the state page (`/states/`) that says, input by input, what was measured in the state, borrowed from other places or assumed. The borrowed and assumed inputs are:
+
+- **Eligible single-family lots and lot room.** Kansas (all 102 fitted counties), Oklahoma (all 74) and Indiana (7 of 91) use the national estimate: Census ACS detached homes times a ratio validated on parcel counts in other states, with that class's observed errors as the range, and a lot-room model fitted on counties with parcel data in other states. Indiana's other 84 counties are measured from the state's open parcel layer.
+- **Zoning (missing middle).** None of the three has an open zoning layer the model reads, so every single-family lot is assumed restricted (the documented fallback, D-045). This is the upper end of what a reform can change.
+- **ADU uptake.** Borrowed from California's ADU permits, scaled by the judgment transfer prior (0.25 to 1.2), as for every state outside California.
+- **Missing-middle uptake.** Borrowed from Portland's middle-housing reform.
+- **Local fees.** No documented local fee schedules: the documented-fee companion reads not available; the cost of a home uses the pooled fee prior built from other states' fee rows.
+- **State laws.** Indiana and Oklahoma have no law in the statute register, so their baseline panels show no law line (not available). Kansas SB 418 (2026) is shown as its own lines from a stored run and never added to the path.
+- **Counties with a gap year.** Indiana (Greene), Kansas (Hodgeman) and Oklahoma (Dewey, Harmon, Jefferson) are left out of the path and every scenario because their permit series has a missing year in the fit window; the state totals leave out their permits.
+- **Kansas district map.** The district bundle carries every district's figures, but no shapes: the run's district shares differ from the 2020-block crosswalk of the drawn plans by 5.8 share points in one House district (over the 5-point guard), so the shapes are withheld rather than shown for possibly different districts.
+
+The current-law path's range comes from the same back-test errors in every state; thin data does not widen it (that would be a model change, not made: the model is frozen, D-348). Ranges for lot-based scenarios are wider where lots are borrowed, through the existing error terms.
+
 # Dependency Licenses
 
 All dependencies are checked automatically by `make rules-check` (R2) against an allowlist of permissive licenses (MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, Python-2.0, Zlib). The SBOM is the source of truth; CI produces CycloneDX SBOMs on every push. The table below lists the main direct dependencies only; the SBOM lists every package with its license.

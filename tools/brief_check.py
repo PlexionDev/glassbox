@@ -773,6 +773,10 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
     problems += ap
     stats["numbers"] += anum
     stats["files"] += 1 if anum else 0
+    sp, snum, sfiles = state_panel_problems(root)
+    problems += sp
+    stats["numbers"] += snum
+    stats["files"] += sfiles
     if not gen.exists():
         return problems, stats
     problems += panel_problems(root)
@@ -799,6 +803,91 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
                 problems.append(f"{rel}: PDFs are present but this page has none (re-run make briefs-pdf)")
     return problems, stats
 
+
+
+# --------------------------------------------------------------------------- state panels (R14 extension, D-353)
+def state_panel_problems(root: Path) -> tuple[list[str], int, int]:
+    """The per-state baseline and data panels (app/scripts/build-state-panels.ts, D-353): every figure is an ordered
+    integer P10/P50/P90 triple citing a recorded run (or a committed bundle file) and a JSON Pointer; each run record
+    with a run ID equal to the state's answer bundle must carry its SHA-256; the statewide five-year baseline must equal
+    the answer bundle's. Where the run files are present (<root>/<path>), each run file's SHA-256 is checked, every
+    figure is compared with the value at its pointer and every county count is recounted.
+    Returns (problems, numbers checked, files checked)."""
+    import hashlib
+    probs: list[str] = []
+    n = files = 0
+    for path in sorted((root / "app/public/bundles").glob("*/state_panel.json")):
+        rel = path.relative_to(root).as_posix()
+        files += 1
+        doc = json.loads(path.read_text())
+        answers = json.loads((path.parent / "answers.json").read_text())
+        runs = doc.get("runs", {})
+        loaded: dict = {}
+        for key, rec in runs.items():
+            if not all(rec.get(k) for k in ("path", "run_id", "sha256")):
+                probs.append(f"{rel}: run {key} lacks path, run_id or sha256")
+                continue
+            ref = answers.get("runs", {}).get(key)
+            if ref and (ref["run_id"] != rec["run_id"] or ref["run_json_sha256"] != rec["sha256"]):
+                probs.append(f"{rel}: run {key} differs from the answer bundle's record")
+            f = root / rec["path"]
+            if f.is_file():
+                raw = f.read_bytes()
+                if hashlib.sha256(raw).hexdigest() != rec["sha256"]:
+                    probs.append(f"{rel}: run {key} file {rec['path']} SHA-256 differs")
+                else:
+                    loaded[key] = json.loads(raw)
+
+        def check(where: str, c) -> None:
+            nonlocal n
+            if c is None:
+                return
+            q = c.get("q")
+            if not (isinstance(q, list) and len(q) == 3 and all(isinstance(v, int) for v in q) and q[0] <= q[1] <= q[2]):
+                probs.append(f"{rel}: {where} is not an ordered P10/P50/P90 triple")
+                return
+            n += 3
+            if c.get("file"):
+                src = json.loads((root / "app/public" / c["file"]).read_text())
+            elif c.get("run") in runs:
+                src = loaded.get(c["run"])
+            else:
+                probs.append(f"{rel}: {where} cites unrecorded run {c.get('run')}")
+                return
+            if src is None:
+                return
+            try:
+                v = pointer_get(src, c["ptr"])
+            except (KeyError, IndexError):
+                probs.append(f"{rel}: {where}: pointer {c['ptr']} not found")
+                return
+            if [v.get("p10"), v.get("p50"), v.get("p90")] != q:
+                probs.append(f"{rel}: {where} differs from its source at {c['ptr']}")
+
+        b = doc["baseline"]
+        check("state five-year", b["state"]["five_year"])
+        ctx = answers["context"]["baseline_five_year"]
+        if b["state"]["five_year"]["q"] != [ctx["p10"], ctx["p50"], ctx["p90"]]:
+            probs.append(f"{rel}: state five-year baseline differs from the answer bundle")
+        for i, c in enumerate(b["state"]["by_year"]):
+            check(f"state year {i}", c)
+        for area in b["counties"] + b["districts"]["house"] + b["districts"]["senate"]:
+            check(f"area {area.get('geoid') or area.get('district')}", area["five_year"])
+            for i, c in enumerate(area["by_year"]):
+                check(f"area {area.get('geoid') or area.get('district')} year {i}", c)
+        for law in doc.get("laws", []):
+            check(f"law {law['law']}", law.get("effect"))
+        cur = loaded.get("current")
+        counts = [doc["data_mode"]["measured_lots"]] + [c for r in doc["data_panel"] for c in (r.get("counts") or {}).values()]
+        for c in counts:
+            n += 1
+            if cur is None or not c.get("field"):
+                continue
+            rows = pointer_get(cur, c["ptr"])
+            got = sum(1 for r in rows if str(r.get(c["field"])) in c["values"])
+            if got != c["n"] or len(rows) != c["of"]:
+                probs.append(f"{rel}: count at {c['ptr']} ({c['field']}) is {c['n']} of {c['of']}, run has {got} of {len(rows)}")
+    return probs, n, files
 
 # --------------------------------------------------------------------------- hero prototype extract (R14 extension)
 HERO_EXTRACT = "app/public/bundles/hero.json"

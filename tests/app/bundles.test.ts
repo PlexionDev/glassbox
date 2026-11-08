@@ -14,14 +14,14 @@ const masked = loadMaskedStates(join(ROOT, "validation", "no_inspection.json"));
 
 test("the configured states hold no no-inspection state, and the index matches the config", () => {
   const states = planStates(cfg, masked);
-  assert.deepEqual(states.map((s) => s.abbr), ["PA", "NH"]);
+  assert.deepEqual(states.map((s) => s.abbr), ["PA", "NH", "IN", "KS", "OK"]); // D-353: one full-data and two thin-data states
   const index = JSON.parse(readFileSync(join(ROOT, "app", "public", "bundles", "index.json"), "utf8")) as { states: { abbr: string }[] };
   assert.deepEqual(index.states.map((s) => s.abbr), states.map((s) => s.abbr));
 });
 
 test("adding a state is configuration only; a masked state is refused before any run is read", () => {
   const plus = { ...cfg, states: [...cfg.states, { fips: "44", abbr: "RI", name: "Rhode Island" }] };
-  assert.deepEqual(planStates(plus, masked).map((s) => s.abbr), ["PA", "NH", "RI"]);
+  assert.deepEqual(planStates(plus, masked).map((s) => s.abbr), ["PA", "NH", "IN", "KS", "OK", "RI"]);
   for (const m of masked) {
     assert.throws(() => planStates({ ...cfg, states: [...cfg.states, { fips: m.fips, abbr: m.abbr, name: m.name }] }, masked), /no-inspection state/);
   }
