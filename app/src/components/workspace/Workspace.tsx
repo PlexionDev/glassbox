@@ -19,6 +19,7 @@ import type { NextFunnelFile } from "../../../lib/funnel.ts";
 import { Funnel } from "./Funnel.tsx";
 import { Timeline } from "./Timeline.tsx";
 import { WorkspaceMap, areasFor, type WsGeo } from "./WorkspaceMap.tsx";
+import { RangesNote } from "../RangesNote.tsx";
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -145,6 +146,7 @@ export function Workspace() {
           </dl>
           {choice?.sensitivity_note && <p className="ws-caveat">{choice.sensitivity_note}</p>}
           {(view.geo.kind === "house" || view.geo.kind === "senate") && <p className="ws-note">District figures: each county's draws split over its district parts by where homes were built (E-181), as in the published district results.</p>}
+          <RangesNote ranges={answers.ranges} />
           <p className="ws-src">Sources: published runs {Object.values(ws.runs).map((r) => r.run_id).join(", ")} (model {ws.model_code_sha256}: model freeze 3 with the approved Phase B shared-lot accounting, D-292), their yearly figures (D-318); Census Building Permits Survey. Hover a figure for its exact source.</p>
         </section>
 

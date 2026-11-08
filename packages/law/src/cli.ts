@@ -511,6 +511,7 @@ async function printOne(exe: string, html: string, pdf: string): Promise<void> {
   const prof = mkdtempSync(join(tmpdir(), "glassbox-law-chromium-"));
   const p = spawn(exe, ["--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check", "--disable-background-networking",
     "--disable-component-update", "--disable-sync", "--disable-extensions", `--user-data-dir=${prof}`, "--no-pdf-header-footer", `--print-to-pdf=${pdf}`,
+    "--use-mock-keychain", "--password-store=basic", // no stored credentials needed: keep macOS Chromium off the login keychain
     pathToFileURL(resolve(html)).href], { stdio: "ignore" });
   const t0 = Date.now();
   while (Date.now() - t0 < 120000) {

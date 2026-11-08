@@ -1,9 +1,9 @@
 {
  "_extract": {
   "what": "current-law baseline of the published production run for the hero prototype's national view (pipeline/hero_baselines.py, Paul 2026-10-25); same JSON Pointers as the full run",
-  "full_run_bytes": 3648046,
-  "full_run_sha256": "151ede60f664d2f7ff5cfc14a1f41d131c8acbce48a66f7ce4924769671284a7",
-  "remake": "node cli/run.ts --state 53 --sensitivity skip at the model-freeze-3 tag"
+  "full_run_bytes": 4937485,
+  "full_run_sha256": "9dc1cfd6d3811000247ed1a2ab212017fae988a573eb002301b8da08ad663b70",
+  "remake": "node cli/run.ts --state 53 --sensitivity skip (model-freeze-3 medians with the D-336 ranges)"
  },
  "baseline": {
   "five_year_total": {
@@ -14,6 +14,10 @@
     "p05": 164335,
     "p95": 303951
    }
+  },
+  "ranges": {
+   "decision": "D-341",
+   "label": "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3."
   }
  },
  "forecast_years": [
@@ -29,12 +33,12 @@
   },
   "command": "make setup && make data-live && node cli/run.ts --state 53",
   "panel_flags": "[[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"53\"],[\"without-placements-line\",false]]",
-  "model_code_sha256": "d986c6a7b92e24af",
+  "model_code_sha256": "0cee953560435be1",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
    "demographics-v2",
-   "eligibility-v3",
+   "eligibility-v4",
    "hazards-v1",
    "scenarios-v1",
    "value-gap-v1"
@@ -162,12 +166,6 @@
     "table_sha256": "4737e6b412a5245a6a40ce0161a09a2770b61cd8d1adae1f5d1e758a7b404ff5"
    },
    {
-    "source": "gtfs_frequent_stops",
-    "version": "Weblinks as fetched (FTA refreshes monthly); feed versions as fetched (SHA-256 per feed in selected_feeds.json); each stop's service date recorded per row",
-    "fetched_at": "2026-10-23T16:21:58+00:00",
-    "table_sha256": "f1d43d250fd260c9bb40def0b4199d95044ee1d9b2546b98487ee5bd6746b534"
-   },
-   {
     "source": "hcd_apr_adu_county",
     "version": "Report years 2018–2025 (resource last modified 2026-10-13)",
     "fetched_at": "2026-10-15T14:00:38+00:00",
@@ -231,6 +229,6 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "529bd88fd4d5",
+ "run_id": "550a555d2400",
  "state_fips": "53"
 }

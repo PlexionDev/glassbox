@@ -1,7 +1,7 @@
 /**
  * Builds the hero prototype's compact extract (docs/HERO-PROTOTYPE.md): app/public/bundles/hero.json.
  *
- * What: medians and 80% ranges copied from existing published run files (model freeze 3; the Pennsylvania and New Hampshire runs with the approved Phase B shared-lot accounting, D-292), each with its run ID, the run file's SHA-256
+ * What: medians and 80% ranges copied from existing published run files (model freeze 3's medians with the D-336 ranges; the Pennsylvania and New Hampshire runs with the approved Phase B shared-lot accounting, D-292), each with its run ID, the run file's SHA-256
  *       and the JSON Pointer it was read at:
  *         - baselines: the current-law five-year baseline of every state and DC: for a state with a published
  *           production run (docs/generated/runs/<abbr>.json; Pennsylvania and New Hampshire with their answer bundles,
@@ -24,7 +24,7 @@
  * Run:  node app/scripts/build-hero-bundles.ts --outputs <freeze-3 outputs folder>   (default: outputs)
  */
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseAnswers, type AnswersFile, type Economy, type Quant } from "../lib/answers.ts";
@@ -71,7 +71,11 @@ const readRel = (rel: string) => JSON.parse(readFileSync(join(ROOT, rel), "utf8"
 
 export async function buildHero(outputsDir: string): Promise<HeroBundle> {
   const outputs = isAbsolute(outputsDir) ? outputsDir : join(ROOT, outputsDir);
-  const freezeHash = String((readRel("validation/freeze_regeneration.json") as { expected_model_code_sha256: string }).expected_model_code_sha256);
+  // D-336 (Paul, 2026-11-07, "Adopt register"): the D-336 range layer changed model/src after the freeze-3 tag (freeze-3's
+  // medians unchanged), so the published runs carry the current model code's hash (the hash cli/run.ts writes).
+  const h0 = createHash("sha256");
+  for (const f of readdirSync(join(ROOT, "model/src")).filter((x) => x.endsWith(".ts")).sort()) h0.update(readFileSync(join(ROOT, "model/src", f)));
+  const freezeHash = h0.digest("hex").slice(0, 16);
   const runs: Record<string, RunRecord> = {};
   const verification: string[] = [];
   // A run behind a committed answer bundle carries the model code that bundle records (since D-292: model freeze 3 with
@@ -169,7 +173,7 @@ export async function buildHero(outputsDir: string): Promise<HeroBundle> {
   }
   return {
     schema_version: "0.2",
-    about: "Hero prototype compact extract (app/scripts/build-hero-bundles.ts): medians and 80% ranges copied from existing published run files (model freeze 3; the Pennsylvania and New Hampshire runs with the approved Phase B shared-lot accounting, D-292), each with its run ID, the run file's SHA-256 and the JSON Pointer read. No model was run.",
+    about: "Hero prototype compact extract (app/scripts/build-hero-bundles.ts): medians and 80% ranges copied from existing published run files (model freeze 3's medians with the D-336 ranges; the Pennsylvania and New Hampshire runs with the approved Phase B shared-lot accounting, D-292), each with its run ID, the run file's SHA-256 and the JSON Pointer read. No model was run.",
     freeze_tag: "model-freeze-3",
     model_code_sha256: freezeHash,
     forecast_years: years,

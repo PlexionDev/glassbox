@@ -29,7 +29,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "docs" / "generated" / "runs"
 RECORD = ROOT / "validation" / "hero" / "baseline_publish.json"
-FREEZE_HASH = json.loads((ROOT / "validation" / "freeze_regeneration.json").read_text())["expected_model_code_sha256"]
+FREEZE3_HASH = json.loads((ROOT / "validation" / "freeze_regeneration.json").read_text())["expected_model_code_sha256"]
+# D-336 (Paul, 2026-11-07, "Adopt register"): the D-336 range layer changed model/src after the freeze-3 tag (freeze-3's
+# medians unchanged), so the published runs are runs of the current model code; freeze-3's hash is kept in the record.
+
+
+def _model_hash() -> str:
+    from pipeline.freeze_regenerate import model_code_hash
+    return model_code_hash(ROOT)
+
+
+FREEZE_HASH = _model_hash()
 CODE = {
     "AL": "01", "AK": "02", "AZ": "04", "AR": "05", "CA": "06", "CO": "08", "CT": "09", "DE": "10", "DC": "11", "FL": "12",
     "GA": "13", "HI": "15", "ID": "16", "IL": "17", "IN": "18", "IA": "19", "KS": "20", "KY": "21", "LA": "22", "ME": "23",
@@ -103,9 +113,10 @@ def main() -> None:
             ext = {
                 "_extract": {"what": "current-law baseline of the published production run for the hero prototype's national view (pipeline/hero_baselines.py, Paul 2026-10-25); same JSON Pointers as the full run",
                              "full_run_bytes": len(raw), "full_run_sha256": row["full_run_sha256"],
-                             "remake": f"node cli/run.ts --state {code} --sensitivity skip at the model-freeze-3 tag"},
+                             "remake": f"node cli/run.ts --state {code} --sensitivity skip (model-freeze-3 medians with the D-336 ranges)"},
                 "baseline": {"five_year_total": {"p10": q5["p10"], "p50": q5["p50"], "p90": q5["p90"],
-                                                 "quantiles": {"p05": q5["quantiles"]["p05"], "p95": q5["quantiles"]["p95"]}}},
+                                                 "quantiles": {"p05": q5["quantiles"]["p05"], "p95": q5["quantiles"]["p95"]}},
+                             **({"ranges": {k: r5["baseline"]["ranges"][k] for k in ("decision", "label")}} if "ranges" in r5["baseline"] else {})},
                 "forecast_years": r5["forecast_years"],
                 "reproduce": r5["reproduce"],
                 "run_id": r5["run_id"],
@@ -118,7 +129,8 @@ def main() -> None:
     RECORD.write_text(json.dumps({
         "decision": "Paul, 2026-10-25: re-run the other 49 states' current-law baselines at 5,000 draws at model-freeze-3 and publish them",
         "method": "Monte Carlo standard error of the median from each run's percentile grid, SE = (P55 - P45) / (0.2 sqrt(n)); flag when |median(5,000) - median(1,000)| > 3 x sqrt(SE5^2 + SE1^2); both runs share the seed, so the bound is conservative",
-        "freeze_tag": "model-freeze-3", "model_code_sha256": FREEZE_HASH,
+        "freeze_tag": "model-freeze-3", "model_code_sha256": FREEZE_HASH, "freeze3_model_code_sha256": FREEZE3_HASH,
+        "ranges": "D-336: freeze-3 medians with the E-188 range layer (validation/baseline_range_errors_d336.json)",
         "states": rows,
     }, indent=1) + "\n")
     flagged = [r["abbr"] for r in rows if r["flagged"]]
