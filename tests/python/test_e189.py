@@ -277,7 +277,10 @@ def test_dry_run_record_passed_on_a_commit_of_this_history():
         pytest.skip("no dry-run record yet (make e189-dry-run)")
     d = json.loads(p.read_text())
     assert d["result"] == "pass" and all(s["ok"] for s in d["steps"])
-    assert subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", d["commit"], "HEAD"]).returncode == 0
+    # HEAD, or MERGE_HEAD while a merge is staged but not yet committed (tools run the suite before the merge commit)
+    tips = ["HEAD"] + (["MERGE_HEAD"] if subprocess.run(["git", "-C", str(ROOT), "rev-parse", "-q", "--verify", "MERGE_HEAD"],
+                                                     capture_output=True).returncode == 0 else [])
+    assert any(subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", d["commit"], t]).returncode == 0 for t in tips)
     names = " ".join(s["step"] for s in d["steps"])
     for need in ("tracks origin/phase3/cross-validation", "gitleaks", "marker commit and push", "second run is refused", "never unlocks a real score"):
         assert need in names
