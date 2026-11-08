@@ -11,7 +11,7 @@ catalog:
 priority: P1
 status: partial
 summary: >-
-  Public gap funding for converting offices to homes in downtown Pittsburgh and Center City Philadelphia. A building
+  Public gap funding for converting offices to homes in downtown Pittsburgh (Center City Philadelphia withdrawn, D-342). A building
   converts when acquisition + conversion cost is covered by the finished apartments' value at the required return
   (method of the Hamilton Project paper, none of its figures used); tax-credit and abatement layers can be added
   (E-092) and the programme closes the remaining gap. Homes from office conversion are reported on their own
@@ -62,8 +62,6 @@ mechanisms:
       - {kind: flag, id: office-conversion}
       - {kind: parameter, id: oc_stock_base_gsf_pittsburgh, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_stock_share_pittsburgh, file: assumptions/levers/office_conversion.yaml}
-      - {kind: parameter, id: oc_stock_base_gsf_philadelphia, file: assumptions/levers/office_conversion.yaml}
-      - {kind: parameter, id: oc_stock_share_philadelphia, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_gsf_per_home, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_pace_per_year, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_programme_homes_per_year, file: assumptions/levers/office_conversion.yaml, note: "E-097 capacity: 108 / 121 / 217 homes a year per downtown, URA PDCP approvals (register PGH-URA-PDCP-2023)"}
@@ -74,12 +72,12 @@ mechanisms:
       units: convertible share of downtown Pittsburgh's 5.35 million sq ft class B inventory
       rationale: >-
         County office inventories are commercial data (not used). Pittsburgh: the Allegheny Institute's downtown class
-        B inventory (5.35 million sq ft, Q3 2025) × a judgment share 0.2-0.6; Philadelphia: Center City office floor area
-        built before 1980 (29.5 million sq ft, City of Philadelphia OPA aggregate query) × a judgment share 0.05-0.20.
-        Gross sq ft per home 950-1,250 around Harvard JCHS's 1,012 and 1,185 (one project). Pace 4-12% a year for the
+        B inventory (5.35 million sq ft, Q3 2025) × a judgment share 0.2-0.6. Center City Philadelphia is not estimated
+        since D-342: its floor area and sale prices came from the City of Philadelphia's OPA data, whose Terms of Use
+        prohibit commercial use without written permission. Gross sq ft per home 950-1,250 around Harvard JCHS's 1,012 and 1,185 (one project). Pace 4-12% a year for the
         unfunded market (judgment); programme capacity 108 / 121 / 217 homes a year per downtown from the PDCP's
         approval years 2024 and 2025 and its average since the January 2023 launch (a funding-limited record read as
-        capacity: judgment, bias low; Philadelphia given Pittsburgh's capacity: judgment). The Hamilton Project paper is the cited method only;
+        capacity: judgment, bias low). The Hamilton Project paper is the cited method only;
         none of its figures is used (D-128).
   - mechanism: M3
     change: >-
@@ -93,16 +91,13 @@ mechanisms:
       - {kind: parameter, id: oc_cost_body_mode, file: assumptions/levers/office_conversion.yaml, note: "and the fixed body and tail ends"}
       - {kind: parameter, id: oc_deep_floor_share, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_acq_psf_pittsburgh, file: assumptions/levers/office_conversion.yaml}
-      - {kind: parameter, id: oc_acq_psf_philadelphia, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_rent_month_pittsburgh, file: assumptions/levers/office_conversion.yaml}
-      - {kind: parameter, id: oc_rent_month_philadelphia, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_conversion_premium, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_carry_share, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_grant_cap_usd, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_budget_usd, file: assumptions/levers/office_conversion.yaml}
       - {kind: flag, id: office-conversion-layers, note: "E-092 subsidy layers: fed_htc, pa_htc, lihtc, lerta"}
       - {kind: parameter, id: oc_historic_share_pittsburgh, file: assumptions/levers/office_conversion.yaml}
-      - {kind: parameter, id: oc_historic_share_philadelphia, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_qre_share, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_fed_htc_price, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_pa_htc_price, file: assumptions/levers/office_conversion.yaml}
@@ -111,7 +106,6 @@ mechanisms:
       - {kind: parameter, id: oc_lihtc_basis_boost, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_rent_limit60_pittsburgh, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_rent_limit50_pittsburgh, file: assumptions/levers/office_conversion.yaml}
-      - {kind: parameter, id: oc_rent_limit60_philadelphia, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_lerta_mills, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_lerta_assessment_ratio, file: assumptions/levers/office_conversion.yaml}
       - {kind: parameter, id: oc_mix_studio, file: assumptions/levers/office_conversion.yaml, note: "E-097 unit mix (judgment), with oc_mix_2br and oc_mix_3br; limits at IRC 42(g)(2)(C) occupancy"}
@@ -140,17 +134,17 @@ evidence:
   provisional: false
 limits:
   - Homes from office conversion are not new-construction permits (Census building-permit counts cover new buildings); they are reported on a separate net-homes line, "homes from office conversion (not new-construction permits)", never in permit totals.
-  - Pennsylvania only (downtown Pittsburgh and Center City Philadelphia). Other Pennsylvania downtowns and New Hampshire are not estimated (no sourced office value, rent or convertible stock).
+  - "Pennsylvania only (downtown Pittsburgh). Center City Philadelphia is not estimated since D-342: its office stock and prices came from City of Philadelphia data whose Terms of Use prohibit commercial use without written permission. Other Pennsylvania downtowns and New Hampshire are not estimated (no sourced office value, rent or convertible stock)."
   - Programmes pay exactly each building's remaining gap and nothing to buildings that pencil anyway, so the grant per added home is a lower bound for a real programme.
   - "Layers (E-092): historic eligibility is a judgment share, not a building list; the Pennsylvania credit's 20 million USD statewide limit is reported, not enforced; the LIHTC bond test, the historic credit's reduction of LIHTC basis (IRC 50(c)) and QCT/DDA status are not modeled (boost judgment 1.0-1.3); Philadelphia's own abatement and the 30% Pennsylvania workforce rate are not modeled; LERTA uses its 10%-at-50%-AMI option only."
   - "LIHTC and LERTA limits are weighted by a judgment unit mix (E-097; studio 0.10-0.30, 2-bedroom 0.20-0.40, 3-bedroom 0-0.10) at IRC 42(g)(2)(C) occupancy (applied to LERTA's limit by judgment) with HUD's household-size factors (not re-read from the FY2026 file; rounding ignored), against all-size ACS rent medians; LERTA assesses the improvement at market value even with LIHTC rents and pools its cap over the three taxing bodies; set-aside losses are capitalised without end (LERTA's term is 10 years). Public cost is the present value at the 10-year Treasury."
-  - "Rents are ACS 2020-2024 medians of homes built 2010 or later in a few downtown tracts (Pittsburgh: min, median and max of three values; Philadelphia: 10th, 50th and 90th percentiles of ten); converted buildings keep their original year built in the ACS, so these are new-construction rents. Acquisition is per office sq ft read as per gross sq ft."
+  - "Rents are ACS 2020-2024 medians of homes built 2010 or later in a few downtown tracts (Pittsburgh: min, median and max of three values); converted buildings keep their original year built in the ACS, so these are new-construction rents. Acquisition is per office sq ft read as per gross sq ft."
   - Acquisition price and rent are market-level, not building-level; deep floor plates raise cost but their lower efficiency is not modeled; no office-market or apartment-market feedback beyond county absorption.
-  - "Programme capacity (E-097) is the PDCP's funding-limited award pace from URA releases that precede the board votes (minutes not read; bias low), applied per downtown with Philadelphia given Pittsburgh's; funded homes are spread evenly over the years; the capacity binds full_gap, not the PDCP-sized budget. A building that pencils with the layers alone waits for the pace while one needing a small grant does not (layered homes P50 0)."
+  - "Programme capacity (E-097) is the PDCP's funding-limited award pace from URA releases that precede the board votes (minutes not read; bias low), applied per downtown; funded homes are spread evenly over the years; the capacity binds full_gap, not the PDCP-sized budget. A building that pencils with the layers alone waits for the pace while one needing a small grant does not (layered homes P50 0)."
   - Not with --place or --as-of; homes are counted when conversion starts (about 30 months to complete).
 bias:
   direction: under
-  case: "two headline outputs, each graded below (by_output): homes added (under) and public subsidy per added home (over); Pennsylvania runs, downtown Pittsburgh and Center City Philadelphia"
+  case: "two headline outputs, each graded below (by_output): homes added (under) and public subsidy per added home (over); Pennsylvania runs, downtown Pittsburgh (Center City Philadelphia withdrawn, D-342)"
   reason: >-
     Reasoned, not checked (D-145; the PDCP record is information only and also sets the capacity range, and no other
     programme with outcome data is read). The top-level direction is the homes-added output; both outputs are stated
@@ -166,9 +160,9 @@ bias:
         layers not modeled (PHFA credits, other local money) and buildings that sell below the distressed range make
         the modeled gap too large, so fewer buildings pencil; (3) buildings that pencil with the layers alone wait for
         the market pace (layered homes P50 0); (4) for a budget the size of the PDCP's committed awards (16.475
-        million USD) the model funds about 263 Pittsburgh homes with all layers, against the 325 the programme
-        committed (about 0.81 times; not independent, since the capacity comes from the same record); (5) statewide
-        totals are further under (two downtowns only). Over: (6) the convertible share (0.2-0.6) and deep-floor share
+        million USD) the model funds about 256 Pittsburgh homes with all layers, against the 325 the programme
+        committed (about 0.79 times; not independent, since the capacity comes from the same record); (5) statewide
+        totals are further under (one downtown only since D-342). Over: (6) the convertible share (0.2-0.6) and deep-floor share
         are judgment and the deep floors' lower efficiency is not modeled; (7) homes are counted when conversion
         starts, and some projects stall; (8) no apartment-market feedback beyond county absorption. Net: terms 2-4
         bear on every variant's programme-funded homes, term 1 adds to them for full_gap and cap_pdcp, and together
@@ -188,7 +182,7 @@ bias:
         programme and it sits on the over side despite term 4; low confidence, because the PDCP projects stack
         other money and committed homes are not added homes.
 not_modeled_reason: >-
-  Off by default (E-091). Pennsylvania's two large downtowns only; New Hampshire and other states not estimated.
+  Off by default (E-091). Downtown Pittsburgh only (Center City Philadelphia withdrawn, D-342); New Hampshire and other states not estimated.
 cross_check:
   implementation: Pittsburgh Downtown Conversion Program (URA), 2023-2025
   data: >-

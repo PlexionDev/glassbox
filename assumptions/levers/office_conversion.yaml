@@ -1,9 +1,11 @@
-version: lever-office-conversion-v3
+version: lever-office-conversion-v4
 # P1 lever 7, office-to-residential conversion with public gap funding (E-091, D-127; inputs replaced and subsidy layers
 # added by E-092, D-128; programme capacity and unit-mix rent limits added by E-097, D-133). Read ONLY when cli/run.ts gets --office-conversion market|cap_pdcp|budget_pdcp|full_gap
 # (optional --office-conversion-layers none|all|fed_htc,pa_htc,lihtc,lerta); this sub-folder is not loaded with
-# assumptions/*.yaml, so no other run changes. Pennsylvania only (downtown Pittsburgh and Center City Philadelphia);
-# other states, New Hampshire included, are not estimated.
+# assumptions/*.yaml, so no other run changes. Pennsylvania only: downtown Pittsburgh. Center City Philadelphia is not
+# estimated since D-342 (2026-11-07): its convertible floor area and acquisition price came from the City of
+# Philadelphia's OPA data, whose Terms of Use prohibit commercial use without written permission; its parameters are
+# removed (v4), and cli/run.ts lists it under markets_not_estimated. Other states, New Hampshire included, are not estimated.
 # Method cited: Gupta, Martinez and Van Nieuwerburgh, "Converting brown offices to green apartments" (The Hamilton
 # Project, 2023): a building converts when acquisition + conversion cost is covered by the finished apartments' value at
 # the required return. Paul (2026-10-17): the paper is cited for this method only; none of its figures is used (D-128).
@@ -14,8 +16,7 @@ version: lever-office-conversion-v3
 #     was fetched to a temporary folder, read, and deleted (D-128).
 #   - U.S. Census Bureau (ACS), HUD (MTSP income limits), U.S. Code (govinfo), Pennsylvania General Assembly and URA:
 #     public government works or official pages.
-#   - City of Philadelphia OPA property data (OpenDataPhilly, "City of Philadelphia License": as-is, public use):
-#     aggregate queries only.
+#   - City of Philadelphia OPA property data: removed (D-342; the City's Terms of Use prohibit commercial use).
 parameters:
   # ---------------------------------------------------------------- conversion cost per gross square foot (building level)
   - id: oc_cost_body_min
@@ -117,36 +118,22 @@ parameters:
   # ---------------------------------------------------------------- acquisition (market level, per draw)
   - id: oc_acq_psf_pittsburgh
     label: "Downtown Pittsburgh: price to acquire a distressed office building for conversion, USD per square foot"
-    value: 70
-    distribution: { type: uniform, min: 45, max: 95 }
+    value: 71.5
+    distribution: { type: uniform, min: 48, max: 95 }
     units: USD per sq ft
     source: >-
       Allegheny Institute for Public Policy, "Converting office space to residential poses significant challenges",
-      policy brief, 2024-10-10 (upper end); lower end derived from Philadelphia public sales (oc_acq_psf_philadelphia)
+      policy brief, 2024-10-10 (upper end); lower end judgment (D-342)
     citation: >-
       The brief: recent class B sales (not counting 2022 and 2023) about 95 USD per sq ft, against about 125 before
-      COVID. Lower end 45 = 95 × the Philadelphia ratio of the 10th percentile to the median of 2022-2026 Center City
-      office sales (45 ÷ 95).
+      COVID. Lower end 48 = half the recent class B average (95 ÷ 2, rounded up), a judgment. Until D-342 the lower
+      end (45) was taken from the spread of Center City Philadelphia office sales in the City's OPA data, which is
+      removed (its Terms of Use prohibit commercial use without written permission).
     rationale: >-
       Distressed buildings, the conversion candidates, sell below the recent class B average. Per office sq ft treated
-      as per gross sq ft (a small bias over on cost).
-    evidence: derived
-    last_reviewed: 2026-10-17
-
-  - id: oc_acq_psf_philadelphia
-    label: "Center City Philadelphia: price to acquire a distressed office building for conversion, USD per square foot"
-    value: 70
-    distribution: { type: uniform, min: 45, max: 95 }
-    units: USD per sq ft of building area
-    source: >-
-      City of Philadelphia, Office of Property Assessment property data (OpenDataPhilly; phl.carto.com table
-      opa_properties_public), aggregate query 2026-10-17 (validation/office_stock.json)
-    citation: >-
-      13 sales of office buildings (building codes 'OFF BLD', over 20,000 sq ft) in ZIP 19102, 19103, 19106 and 19107 since
-      2022-01-01 above 100,000 USD: sale price per sq ft of building area 10th percentile 45, median 95, 90th 210.
-    rationale: Distressed candidates take the lower half (10th percentile to median); the upper tail is occupied buildings.
-    evidence: derived
-    last_reviewed: 2026-10-17
+      as per gross sq ft (a small bias over on cost). Value = the middle of the range.
+    evidence: judgment
+    last_reviewed: 2026-11-07
 
   # ---------------------------------------------------------------- finished value (market level, per draw)
   - id: oc_rent_month_pittsburgh
@@ -157,17 +144,6 @@ parameters:
     source: U.S. Census Bureau, ACS 2020-2024 5-year, B25111 median gross rent by year structure built (validation/downtown_rents.json; pipeline/downtown_rents.py)
     citation: "Allegheny County tracts 201 and 203: medians for homes built 2010-2019 and 2020 or later: 1,581, 2,214, 2,457 USD."
     rationale: Replaces the citywide two-bedroom average (Paul, 2026-10-17). Three tract medians only; 2020-2024 dollars.
-    evidence: derived
-    last_reviewed: 2026-10-17
-
-  - id: oc_rent_month_philadelphia
-    label: "Center City Philadelphia: monthly gross rent of a converted home (new-construction Center City rents)"
-    value: 2348
-    distribution: { type: triangular, min: 1770, mode: 2348, max: 2753 }
-    units: USD per home per month (gross rent)
-    source: U.S. Census Bureau, ACS 2020-2024 5-year, B25111 (as above)
-    citation: "Philadelphia County tracts 1-12: ten unsuppressed medians for homes built 2010 or later; 10th percentile 1,770, median 2,348, 90th 2,753 USD."
-    rationale: Replaces the earlier figure (D-128).
     evidence: derived
     last_reviewed: 2026-10-17
 
@@ -218,28 +194,6 @@ parameters:
     evidence: judgment
     last_reviewed: 2026-10-17
 
-  - id: oc_stock_base_gsf_philadelphia
-    label: "Center City Philadelphia: office buildings built before 1980, square feet of building area"
-    value: 29487515
-    distribution: { type: fixed }
-    units: sq ft
-    source: City of Philadelphia OPA property data, aggregate query 2026-10-17 (validation/office_stock.json)
-    citation: "140 office buildings (codes 'OFF BLD', over 20,000 sq ft) in ZIP 19102, 19103, 19106, 19107: 46.7 million sq ft, 29.5 million built before 1980."
-    rationale: Older buildings are the usual conversion candidates.
-    evidence: derived
-    last_reviewed: 2026-10-17
-
-  - id: oc_stock_share_philadelphia
-    label: "Center City Philadelphia: share of pre-1980 office floor area that is physically convertible"
-    value: 0.1
-    distribution: { type: triangular, min: 0.05, mode: 0.1, max: 0.2 }
-    units: share
-    source: Judgment
-    citation: judgment
-    rationale: About 1.5-5.9 million sq ft.
-    evidence: judgment
-    last_reviewed: 2026-10-17
-
   - id: oc_pace_per_year
     label: "Share of the convertible stock that would pencil which starts conversion each year"
     value: 0.08
@@ -272,12 +226,11 @@ parameters:
       2.69 years (January 2023 to September 2025). No comparable programme's approval record was read (none in the
       repository's sources); the evidence-thin parts are judgment: (a) both rounds obligated all of the programme's
       money, so the record is the pace money allowed, a lower bound on what underwriting and contractors could carry;
-      (b) Philadelphia's capacity is set equal to Pittsburgh's (no Philadelphia programme record read).
+      (b) the cap applies per downtown; since D-342 only downtown Pittsburgh is estimated.
     rationale: >-
       Grant-funded buildings bypass the market pace (E-097, D-133) but not this cap, so the bypass is never unlimited.
       Applied per downtown over the run's years (five years: 540 / 605 / 1,085 homes), smallest remaining gap first.
-      Bias toward fewer programme homes (a funding-limited record read as capacity; Philadelphia's larger market given
-      Pittsburgh's capacity). The 325-home record is the source of the cap's range only, never a target for the result.
+      Bias toward fewer programme homes (a funding-limited record read as capacity). The 325-home record is the source of the cap's range only, never a target for the result.
     evidence: derived
     last_reviewed: 2026-10-17
 
@@ -290,17 +243,6 @@ parameters:
     source: Judgment
     citation: judgment; the National Park Service and PHMC listings were not counted building by building
     rationale: Much of the older downtown stock lies in National Register districts; eligibility needs listing or a contributing status.
-    evidence: judgment
-    last_reviewed: 2026-10-17
-
-  - id: oc_historic_share_philadelphia
-    label: "Center City Philadelphia: share of convertible floor area in certified historic structures"
-    value: 0.5
-    distribution: { type: uniform, min: 0.3, max: 0.7 }
-    units: share
-    source: Judgment
-    citation: judgment
-    rationale: As Pittsburgh.
     evidence: judgment
     last_reviewed: 2026-10-17
 
@@ -389,28 +331,6 @@ parameters:
     source: HUD FY2026 MTSP income limits (as above)
     citation: "50% limit for 3 persons 49,700 USD; × 30% ÷ 12 = 1,242.50."
     rationale: LERTA's lighter housing option (10% of homes at or below 50% AMI).
-    evidence: derived
-    last_reviewed: 2026-10-17
-
-  - id: oc_rent_limit60_philadelphia
-    label: "Philadelphia: LIHTC rent limit at 60% AMI for a two-bedroom home (3 persons), monthly gross rent"
-    value: 1657.5
-    distribution: { type: fixed }
-    units: USD per month
-    source: HUD FY2026 MTSP income limits, Philadelphia-Camden-Wilmington, PA-NJ-DE-MD MSA
-    citation: "60% limit for 3 persons 66,300 USD; × 30% ÷ 12 = 1,657.50."
-    rationale: As Pittsburgh.
-    evidence: derived
-    last_reviewed: 2026-10-17
-
-  - id: oc_rent_limit50_philadelphia
-    label: "Philadelphia: rent limit at 50% AMI for a two-bedroom home (3 persons), monthly (not used: LERTA is Pittsburgh's)"
-    value: 1381.25
-    distribution: { type: fixed }
-    units: USD per month
-    source: HUD FY2026 MTSP income limits (as above)
-    citation: "50% limit for 3 persons 55,250 USD; × 30% ÷ 12 = 1,381.25."
-    rationale: Kept for symmetry; Philadelphia's own abatement is not modeled.
     evidence: derived
     last_reviewed: 2026-10-17
 

@@ -16,7 +16,7 @@ function params(over: Record<string, number | number[]> = {}): Draws {
     oc_cost_body_min: 150, oc_cost_body_mode: [185, 200, 215], oc_cost_body_max: 300, oc_cost_deep_min: 250, oc_cost_deep_mode: 300, oc_cost_deep_max: 400,
     oc_deep_floor_share: [0.1, 0.2, 0.35], oc_gsf_per_home: [950, 1100, 1250], oc_acq_psf_pittsburgh: [45, 70, 95], oc_acq_psf_philadelphia: [45, 70, 95],
     oc_rent_month_pittsburgh: [1581, 2214, 2457], oc_rent_month_philadelphia: [1770, 2348, 2753], oc_conversion_premium: [0, 0.01, 0.02], oc_carry_share: [0.05, 0.08, 0.12],
-    oc_stock_base_gsf_pittsburgh: 5350000, oc_stock_share_pittsburgh: [0.2, 0.35, 0.6], oc_stock_base_gsf_philadelphia: 29487515, oc_stock_share_philadelphia: [0.05, 0.1, 0.2],
+    oc_stock_base_gsf_pittsburgh: 5350000, oc_stock_share_pittsburgh: [0.2, 0.35, 0.6], oc_stock_base_gsf_philadelphia: 30000000, oc_stock_share_philadelphia: [0.05, 0.1, 0.2],
     oc_pace_per_year: [0.04, 0.08, 0.12], oc_historic_share_pittsburgh: [0.3, 0.5, 0.7], oc_historic_share_philadelphia: [0.3, 0.5, 0.7],
     oc_qre_share: [0.8, 0.875, 0.95], oc_fed_htc_price: [0.8, 0.875, 0.95], oc_pa_htc_price: [0.7, 0.8, 0.9], oc_homes_per_project: [65, 140, 225],
     oc_lihtc_price: [0.8, 0.875, 0.95], oc_lihtc_basis_boost: [1, 1.15, 1.3], oc_rent_limit60_pittsburgh: 1491, oc_rent_limit50_pittsburgh: 1242.5,
@@ -158,8 +158,11 @@ test("layers parse; parameter file validates and covers the code; every register
   assert.throws(() => parseOfficeLayers("bogus"));
   const file = parse(readFileSync("assumptions/levers/office_conversion.yaml", "utf8")) as AssumptionFile;
   assert.deepEqual(validateAssumptions(file, "office_conversion.yaml"), []);
+  // D-342: Center City Philadelphia is withdrawn (cli/run.ts OC_WITHDRAWN), so its parameters are gone from the file;
+  // the synthetic Philadelphia values above still exercise the two-market code paths.
   for (const id of params().keys()) {
     if (["opex_vacancy_share", "risk_premium_small_builder"].includes(id)) continue;
+    if (id.endsWith("_philadelphia")) { assert.ok(!file.parameters.some((q) => q.id === id), `${id} should be removed (D-342)`); continue; }
     assert.ok(file.parameters.some((q) => q.id === id), `${id} missing from the parameter file`);
   }
   const reg = JSON.parse(readFileSync("validation/statute_register.json", "utf8")) as { statutes: { id: string; overall_verdict: string }[] };

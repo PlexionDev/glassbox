@@ -16,10 +16,10 @@
      "evidence": "derived",
      "low_value": 37.4499,
      "result_at_low": 7456,
-     "run_id_low": "86af87033e17",
+     "run_id_low": "574c781e01cb",
      "high_value": 76.4258,
      "result_at_high": 15216,
-     "run_id_high": "d2cf88c4d708",
+     "run_id_high": "ddb527a1bdbd",
      "swing": 7760
     },
     {
@@ -28,10 +28,10 @@
      "evidence": "derived",
      "low_value": 8231.65,
      "result_at_low": 8770,
-     "run_id_low": "94d609dac1a0",
+     "run_id_low": "4714e34e27ef",
      "high_value": 12192.7,
      "result_at_high": 12990,
-     "run_id_high": "ab20451f7f58",
+     "run_id_high": "c287d39eef2e",
      "swing": 4220
     },
     {
@@ -40,10 +40,10 @@
      "evidence": "judgment",
      "low_value": 0.17746,
      "result_at_low": 12358,
-     "run_id_low": "fc5021b7b1e2",
+     "run_id_low": "635e267d1556",
      "high_value": 0.4,
      "result_at_high": 9014,
-     "run_id_high": "e60f8bb8eab5",
+     "run_id_high": "75c36493555d",
      "swing": 3344
     },
     {
@@ -52,10 +52,10 @@
      "evidence": "judgment",
      "low_value": 2.54772,
      "result_at_low": 9567,
-     "run_id_low": "230b41ce2828",
+     "run_id_low": "48aa69344b70",
      "high_value": 4.2254,
      "result_at_high": 11960,
-     "run_id_high": "93a22a2c43bc",
+     "run_id_high": "f1c19c6add05",
      "swing": 2393
     },
     {
@@ -64,10 +64,10 @@
      "evidence": "judgment",
      "low_value": 0.38,
      "result_at_low": 9981,
-     "run_id_low": "6eedefc44576",
+     "run_id_low": "0fc0125fff2d",
      "high_value": 0.62,
      "result_at_high": 11270,
-     "run_id_high": "0ffae11b2366",
+     "run_id_high": "b75e7ef7c820",
      "swing": 1289
     },
     {
@@ -76,10 +76,10 @@
      "evidence": "judgment",
      "low_value": 0.854772,
      "result_at_low": 10912,
-     "run_id_low": "38883db98c54",
+     "run_id_low": "d9ab52275df0",
      "high_value": 0.968377,
      "result_at_high": 10323,
-     "run_id_high": "0201fc775035",
+     "run_id_high": "b363fb7ff48d",
      "swing": 589
     },
     {
@@ -88,10 +88,10 @@
      "evidence": "judgment",
      "low_value": 27.6491,
      "result_at_low": 10597,
-     "run_id_low": "3ecfdc07db39",
+     "run_id_low": "849cc1000fad",
      "high_value": 73.0911,
      "result_at_high": 10597,
-     "run_id_high": "3e502bf5a648",
+     "run_id_high": "4e4ae1e0a21f",
      "swing": 0
     },
     {
@@ -100,15 +100,15 @@
      "evidence": "judgment",
      "low_value": 1.54772,
      "result_at_low": 10597,
-     "run_id_low": "6b2871109dce",
+     "run_id_low": "eae9d61c6f2e",
      "high_value": 3.2254,
      "result_at_high": 10597,
-     "run_id_high": "4c1e029c81bf",
+     "run_id_high": "daaf6cf373bf",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "955a1f8d6952",
+    "run_id": "75481ff4084b",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --commercial-by-right tx",
     "value": 10597
    }
@@ -126,10 +126,10 @@
      "evidence": "judgment",
      "low_value": 0.195,
      "result_at_low": 25,
-     "run_id_low": "897fda0119d8",
+     "run_id_low": "6023c1ac7c5d",
      "high_value": 0.555,
      "result_at_high": 73,
-     "run_id_high": "f398264c5276",
+     "run_id_high": "6cf10033bc2a",
      "swing": 48
     },
     {
@@ -138,10 +138,10 @@
      "evidence": "judgment",
      "low_value": 0.34,
      "result_at_low": 31,
-     "run_id_low": "94a7c17ef532",
+     "run_id_low": "dbb420edb9f8",
      "high_value": 0.66,
      "result_at_high": 61,
-     "run_id_high": "ef3a2f19584d",
+     "run_id_high": "6a7ad84e56ca",
      "swing": 30
     },
     {
@@ -150,10 +150,10 @@
      "evidence": "judgment",
      "low_value": 2.4,
      "result_at_low": 55,
-     "run_id_low": "540d730080bd",
+     "run_id_low": "02bcc445d5d0",
      "high_value": 5.6,
      "result_at_high": 35,
-     "run_id_high": "8bd1db4e33ca",
+     "run_id_high": "6030e940ae25",
      "swing": 20
     },
     {
@@ -162,10 +162,10 @@
      "evidence": "judgment",
      "low_value": 7643.17,
      "result_at_low": 40,
-     "run_id_low": "0d8be14ebe3f",
+     "run_id_low": "9ca625fbdddc",
      "high_value": 12676.2,
      "result_at_high": 51,
-     "run_id_high": "e3c156fcb5ae",
+     "run_id_high": "a902041ed661",
      "swing": 11
     },
     {
@@ -174,10 +174,10 @@
      "evidence": "judgment",
      "low_value": 0.3,
      "result_at_low": 45,
-     "run_id_low": "7655d8410053",
+     "run_id_low": "f3029c56d0e6",
      "high_value": 0.7,
      "result_at_high": 45,
-     "run_id_high": "270519e602c8",
+     "run_id_high": "600e304eb7a1",
      "swing": 0
     },
     {
@@ -186,10 +186,10 @@
      "evidence": "judgment",
      "low_value": 208983.0,
      "result_at_low": 45,
-     "run_id_low": "171f39543d8a",
+     "run_id_low": "2c14e799a04f",
      "high_value": 286534.0,
      "result_at_high": 45,
-     "run_id_high": "857c4615411c",
+     "run_id_high": "485d986937d4",
      "swing": 0
     },
     {
@@ -198,10 +198,10 @@
      "evidence": "derived",
      "low_value": 2.38601,
      "result_at_low": 45,
-     "run_id_low": "2ac0a089bcff",
+     "run_id_low": "0f301d587067",
      "high_value": 3.2198,
      "result_at_high": 45,
-     "run_id_high": "f672d7b00115",
+     "run_id_high": "2ca518d5e69f",
      "swing": 0
     },
     {
@@ -210,10 +210,10 @@
      "evidence": "derived",
      "low_value": 3.35588,
      "result_at_low": 45,
-     "run_id_low": "58a77e0e3c8a",
+     "run_id_low": "c56b0ce3e730",
      "high_value": 4.1812,
      "result_at_high": 45,
-     "run_id_high": "db705b5711f4",
+     "run_id_high": "73e929c350bf",
      "swing": 0
     },
     {
@@ -222,10 +222,10 @@
      "evidence": "judgment",
      "low_value": 0.025,
      "result_at_low": 45,
-     "run_id_low": "f36401d59f22",
+     "run_id_low": "e30f59be6935",
      "high_value": 0.225,
      "result_at_high": 45,
-     "run_id_high": "f90b5a78adbe",
+     "run_id_high": "60e301d53198",
      "swing": 0
     },
     {
@@ -234,10 +234,10 @@
      "evidence": "judgment",
      "low_value": 0.35,
      "result_at_low": 45,
-     "run_id_low": "a2fc65e551b2",
+     "run_id_low": "2edc801da4f6",
      "high_value": 0.75,
      "result_at_high": 45,
-     "run_id_high": "9151e12b6c09",
+     "run_id_high": "f78dfda98566",
      "swing": 0
     },
     {
@@ -246,10 +246,10 @@
      "evidence": "judgment",
      "low_value": 0.865,
      "result_at_low": 45,
-     "run_id_low": "e11757f1e2bf",
+     "run_id_low": "5ce05eb5a5fe",
      "high_value": 0.985,
      "result_at_high": 45,
-     "run_id_high": "305e297c377e",
+     "run_id_high": "14c796906860",
      "swing": 0
     },
     {
@@ -258,10 +258,10 @@
      "evidence": "judgment",
      "low_value": 0.43,
      "result_at_low": 45,
-     "run_id_low": "27eb69d15133",
+     "run_id_low": "7e0c6d3ea789",
      "high_value": 0.67,
      "result_at_high": 45,
-     "run_id_high": "6206a6b4c082",
+     "run_id_high": "0cb660af362d",
      "swing": 0
     },
     {
@@ -270,10 +270,10 @@
      "evidence": "judgment",
      "low_value": 0.85,
      "result_at_low": 45,
-     "run_id_low": "4be30bd6dcb0",
+     "run_id_low": "ebecd521523a",
      "high_value": 1.25,
      "result_at_high": 45,
-     "run_id_high": "239f09376af6",
+     "run_id_high": "7782305183f0",
      "swing": 0
     },
     {
@@ -282,10 +282,10 @@
      "evidence": "judgment",
      "low_value": 0.45,
      "result_at_low": 45,
-     "run_id_low": "69b98236b9d9",
+     "run_id_low": "2d199081c8cc",
      "high_value": 0.85,
      "result_at_high": 45,
-     "run_id_high": "7aa3162fc38f",
+     "run_id_high": "6d690cfa789a",
      "swing": 0
     },
     {
@@ -294,10 +294,10 @@
      "evidence": "judgment",
      "low_value": 0.08,
      "result_at_low": 45,
-     "run_id_low": "3da75b2c913d",
+     "run_id_low": "e19f122ff3a8",
      "high_value": 0.32,
      "result_at_high": 45,
-     "run_id_high": "55d8fbad8cd5",
+     "run_id_high": "35edc54372cb",
      "swing": 0
     },
     {
@@ -306,10 +306,10 @@
      "evidence": "judgment",
      "low_value": 0.54,
      "result_at_low": 45,
-     "run_id_low": "e345bcc2ff6e",
+     "run_id_low": "b8b487045f3f",
      "high_value": 0.86,
      "result_at_high": 45,
-     "run_id_high": "ee899a7a15fa",
+     "run_id_high": "6b8f5a7ea542",
      "swing": 0
     },
     {
@@ -318,10 +318,10 @@
      "evidence": "judgment",
      "low_value": 0.865,
      "result_at_low": 45,
-     "run_id_low": "d3a78ebd7fd2",
+     "run_id_low": "cbcde2d0cd93",
      "high_value": 0.985,
      "result_at_high": 45,
-     "run_id_high": "2fb9617dd471",
+     "run_id_high": "8cf867b53996",
      "swing": 0
     },
     {
@@ -330,10 +330,10 @@
      "evidence": "derived",
      "low_value": 0.638717,
      "result_at_low": 45,
-     "run_id_low": "32c771797c06",
+     "run_id_low": "4791a8ffc070",
      "high_value": 0.791849,
      "result_at_high": 45,
-     "run_id_high": "a3f7d8beebaa",
+     "run_id_high": "a72d736d463b",
      "swing": 0
     },
     {
@@ -342,10 +342,10 @@
      "evidence": "derived",
      "low_value": 0.560302,
      "result_at_low": 45,
-     "run_id_low": "370ead1b8188",
+     "run_id_low": "ecd75b18d7af",
      "high_value": 0.756656,
      "result_at_high": 45,
-     "run_id_high": "8e57e27bb17e",
+     "run_id_high": "715f2a3309e8",
      "swing": 0
     },
     {
@@ -354,10 +354,10 @@
      "evidence": "derived",
      "low_value": 0.190074,
      "result_at_low": 45,
-     "run_id_low": "646e56d07e0c",
+     "run_id_low": "1cce9ea59ae6",
      "high_value": 0.447689,
      "result_at_high": 45,
-     "run_id_high": "ecd3fde2e76b",
+     "run_id_high": "b18e0a7d6993",
      "swing": 0
     },
     {
@@ -366,10 +366,10 @@
      "evidence": "derived",
      "low_value": 0.452919,
      "result_at_low": 45,
-     "run_id_low": "03bdf6551eca",
+     "run_id_low": "3f15a22705a8",
      "high_value": 0.609949,
      "result_at_high": 45,
-     "run_id_high": "a6357343196f",
+     "run_id_high": "2ce71e2de097",
      "swing": 0
     },
     {
@@ -378,10 +378,10 @@
      "evidence": "derived",
      "low_value": 0.364098,
      "result_at_low": 45,
-     "run_id_low": "907b8e9e0e5b",
+     "run_id_low": "8726d4d08d46",
      "high_value": 0.558376,
      "result_at_high": 45,
-     "run_id_high": "cee08aeee18d",
+     "run_id_high": "944a8756d44d",
      "swing": 0
     },
     {
@@ -390,10 +390,10 @@
      "evidence": "derived",
      "low_value": 0.0900786,
      "result_at_low": 45,
-     "run_id_low": "385fb8b82154",
+     "run_id_low": "12a151762b41",
      "high_value": 0.244681,
      "result_at_high": 45,
-     "run_id_high": "91e890271120",
+     "run_id_high": "401f142d8388",
      "swing": 0
     },
     {
@@ -402,10 +402,10 @@
      "evidence": "derived",
      "low_value": 0.843034,
      "result_at_low": 45,
-     "run_id_low": "de63e1333fab",
+     "run_id_low": "2bbc013c7d3d",
      "high_value": 0.922224,
      "result_at_high": 45,
-     "run_id_high": "9feab97a104b",
+     "run_id_high": "baf3603eca45",
      "swing": 0
     },
     {
@@ -414,10 +414,10 @@
      "evidence": "derived",
      "low_value": 0.805069,
      "result_at_low": 45,
-     "run_id_low": "088da734a99f",
+     "run_id_low": "7af79739b9a2",
      "high_value": 0.898636,
      "result_at_high": 45,
-     "run_id_high": "484a2790d49a",
+     "run_id_high": "54efbc71c335",
      "swing": 0
     },
     {
@@ -426,10 +426,10 @@
      "evidence": "derived",
      "low_value": 0.411034,
      "result_at_low": 45,
-     "run_id_low": "fce52132771e",
+     "run_id_low": "0a01bfddf94c",
      "high_value": 0.768959,
      "result_at_high": 45,
-     "run_id_high": "22f2754bf114",
+     "run_id_high": "79553af75083",
      "swing": 0
     },
     {
@@ -438,10 +438,10 @@
      "evidence": "judgment",
      "low_value": 0.038,
      "result_at_low": 45,
-     "run_id_low": "b81a0cd2d09d",
+     "run_id_low": "ad2f5da0f014",
      "high_value": 0.182,
      "result_at_high": 45,
-     "run_id_high": "9dbbb9b7ac29",
+     "run_id_high": "b28738182373",
      "swing": 0
     },
     {
@@ -450,10 +450,10 @@
      "evidence": "derived",
      "low_value": -1.28155,
      "result_at_low": 45,
-     "run_id_low": "1b1db1fa229d",
+     "run_id_low": "143a04d70b48",
      "high_value": 1.28155,
      "result_at_high": 45,
-     "run_id_high": "7e3e2729bd30",
+     "run_id_high": "cf85a0091948",
      "swing": 0
     },
     {
@@ -462,15 +462,15 @@
      "evidence": "judgment",
      "low_value": 0.104772,
      "result_at_low": 45,
-     "run_id_low": "9eb00b4f5367",
+     "run_id_low": "1091b5aefc4c",
      "high_value": 0.27254,
      "result_at_high": 45,
-     "run_id_high": "d5d376e97785",
+     "run_id_high": "b48296760134",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "f5dc419ac67a",
+    "run_id": "a6d149ca7eca",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --lot-size-cap tx_sb15",
     "value": 45
    }
@@ -488,10 +488,10 @@
      "evidence": "judgment",
      "low_value": 0.015,
      "result_at_low": 339,
-     "run_id_low": "5e55b95bab06",
+     "run_id_low": "c34e053f69bf",
      "high_value": 0.135,
      "result_at_high": 1817,
-     "run_id_high": "b5655721e598",
+     "run_id_high": "8df01ef6a40e",
      "swing": 1478
     },
     {
@@ -500,10 +500,10 @@
      "evidence": "judgment",
      "low_value": 0.45,
      "result_at_low": 742,
-     "run_id_low": "a528ca651ae9",
+     "run_id_low": "9adf3f4b5016",
      "high_value": 0.85,
      "result_at_high": 1272,
-     "run_id_high": "419181d5e2a3",
+     "run_id_high": "1f7c87c1eca3",
      "swing": 530
     },
     {
@@ -512,10 +512,10 @@
      "evidence": "derived",
      "low_value": 1.86603,
      "result_at_low": 811,
-     "run_id_low": "f8b061a3590b",
+     "run_id_low": "f4b92cebbf69",
      "high_value": 4.67712,
      "result_at_high": 1172,
-     "run_id_high": "74bb1dcec4e3",
+     "run_id_high": "bd42be64e9e5",
      "swing": 361
     },
     {
@@ -524,10 +524,10 @@
      "evidence": "derived",
      "low_value": 0.71062,
      "result_at_low": 931,
-     "run_id_low": "be633b42bd1d",
+     "run_id_low": "ef0058b228da",
      "high_value": 0.795505,
      "result_at_high": 1042,
-     "run_id_high": "c60a89147094",
+     "run_id_high": "356463ece265",
      "swing": 111
     },
     {
@@ -536,10 +536,10 @@
      "evidence": "derived",
      "low_value": 1.45652,
      "result_at_low": 935,
-     "run_id_low": "a96254b26c3a",
+     "run_id_low": "e641be6c4f86",
      "high_value": 1.84348,
      "result_at_high": 1040,
-     "run_id_high": "341f78ac0518",
+     "run_id_high": "73379321ff03",
      "swing": 105
     },
     {
@@ -548,10 +548,10 @@
      "evidence": "judgment",
      "low_value": 0.622474,
      "result_at_low": 946,
-     "run_id_low": "ab89536732b9",
+     "run_id_low": "0bf4dc765e78",
      "high_value": 0.9,
      "result_at_high": 1008,
-     "run_id_high": "350af5207153",
+     "run_id_high": "0bd953db90a3",
      "swing": 62
     },
     {
@@ -560,10 +560,10 @@
      "evidence": "judgment",
      "low_value": 0.015,
      "result_at_low": 979,
-     "run_id_low": "cbd92fb5a68f",
+     "run_id_low": "b98f645a79f8",
      "high_value": 0.135,
      "result_at_high": 979,
-     "run_id_high": "ccd176746e13",
+     "run_id_high": "072ea032093e",
      "swing": 0
     },
     {
@@ -572,10 +572,10 @@
      "evidence": "judgment",
      "low_value": 0.195,
      "result_at_low": 979,
-     "run_id_low": "bb3b714a2b0a",
+     "run_id_low": "6b699950d6fd",
      "high_value": 0.555,
      "result_at_high": 979,
-     "run_id_high": "230ce1a0da37",
+     "run_id_high": "7cdad5729c06",
      "swing": 0
     },
     {
@@ -584,10 +584,10 @@
      "evidence": "judgment",
      "low_value": 0.445,
      "result_at_low": 979,
-     "run_id_low": "938c9d492465",
+     "run_id_low": "3e2091821239",
      "high_value": 0.805,
      "result_at_high": 979,
-     "run_id_high": "7bb8990cba37",
+     "run_id_high": "18ae47fe2ce0",
      "swing": 0
     },
     {
@@ -596,10 +596,10 @@
      "evidence": "judgment",
      "low_value": 0.03,
      "result_at_low": 979,
-     "run_id_low": "5732fcb64bab",
+     "run_id_low": "ebcee1ff6768",
      "high_value": 0.27,
      "result_at_high": 979,
-     "run_id_high": "2e5f9784a1e1",
+     "run_id_high": "d6b04a0bc615",
      "swing": 0
     },
     {
@@ -608,10 +608,10 @@
      "evidence": "judgment",
      "low_value": 0.24,
      "result_at_low": 979,
-     "run_id_low": "48210ac233b6",
+     "run_id_low": "0ef7dfbde252",
      "high_value": 0.56,
      "result_at_high": 979,
-     "run_id_high": "012d440c2527",
+     "run_id_high": "1a15a7616a63",
      "swing": 0
     },
     {
@@ -620,10 +620,10 @@
      "evidence": "judgment",
      "low_value": 0.35,
      "result_at_low": 979,
-     "run_id_low": "0fd52804a2e0",
+     "run_id_low": "1078949bf2c6",
      "high_value": 0.75,
      "result_at_high": 979,
-     "run_id_high": "242b85456bcb",
+     "run_id_high": "4612d1c5be09",
      "swing": 0
     },
     {
@@ -632,10 +632,10 @@
      "evidence": "judgment",
      "low_value": 0.36,
      "result_at_low": 979,
-     "run_id_low": "789ce8425ada",
+     "run_id_low": "94f8865374ae",
      "high_value": 0.84,
      "result_at_high": 979,
-     "run_id_high": "b8ab81f85028",
+     "run_id_high": "e1b687dec44a",
      "swing": 0
     },
     {
@@ -644,10 +644,10 @@
      "evidence": "judgment",
      "low_value": 0.1,
      "result_at_low": 979,
-     "run_id_low": "788752018fb6",
+     "run_id_low": "5a8499f49f3f",
      "high_value": 0.9,
      "result_at_high": 979,
-     "run_id_high": "f1e9a553bffa",
+     "run_id_high": "b2234280d959",
      "swing": 0
     },
     {
@@ -656,10 +656,10 @@
      "evidence": "judgment",
      "low_value": 0.085,
      "result_at_low": 979,
-     "run_id_low": "01510fbc348b",
+     "run_id_low": "4565d1afb9a6",
      "high_value": 0.365,
      "result_at_high": 979,
-     "run_id_high": "6e444377ce70",
+     "run_id_high": "0d04cbb4b2d9",
      "swing": 0
     },
     {
@@ -668,10 +668,10 @@
      "evidence": "judgment",
      "low_value": 1.54772,
      "result_at_low": 979,
-     "run_id_low": "b54232a9a20f",
+     "run_id_low": "9a0ecd0659c7",
      "high_value": 3.2254,
      "result_at_high": 979,
-     "run_id_high": "e7b1b39c4b80",
+     "run_id_high": "8dee3b15b225",
      "swing": 0
     },
     {
@@ -680,10 +680,10 @@
      "evidence": "judgment",
      "low_value": 0.325,
      "result_at_low": 979,
-     "run_id_low": "01766b94bdff",
+     "run_id_low": "bfaf7ddaa73b",
      "high_value": 0.925,
      "result_at_high": 979,
-     "run_id_high": "2c49ddffd82f",
+     "run_id_high": "8e476292a290",
      "swing": 0
     },
     {
@@ -692,10 +692,10 @@
      "evidence": "judgment",
      "low_value": 0.04,
      "result_at_low": 979,
-     "run_id_low": "adfa3442e32d",
+     "run_id_low": "d14a5f691ae7",
      "high_value": 0.36,
      "result_at_high": 979,
-     "run_id_high": "446e44ddfcd2",
+     "run_id_high": "f9ec1a0ab1e7",
      "swing": 0
     },
     {
@@ -704,15 +704,15 @@
      "evidence": "judgment",
      "low_value": 0.334164,
      "result_at_low": 979,
-     "run_id_low": "1c964d9a2332",
+     "run_id_low": "c67ababd5910",
      "high_value": 0.665836,
      "result_at_high": 979,
-     "run_id_high": "2cbed8176415",
+     "run_id_high": "06dd1cc682b8",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "46e2e42e7a1e",
+    "run_id": "7f23778b6971",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --approval-clock wy_hb2",
     "value": 979
    }
@@ -730,10 +730,10 @@
      "evidence": "judgment",
      "low_value": 0.3,
      "result_at_low": 132,
-     "run_id_low": "63a23960d8fd",
+     "run_id_low": "8e74278a6112",
      "high_value": 0.577526,
      "result_at_high": 254,
-     "run_id_high": "70dd290a0c7b",
+     "run_id_high": "3452fb2b9eb2",
      "swing": 122
     },
     {
@@ -742,10 +742,10 @@
      "evidence": "sourced",
      "low_value": 0.067,
      "result_at_low": 130,
-     "run_id_low": "0fb9f7d7c355",
+     "run_id_low": "37963ac1bd2d",
      "high_value": 0.123,
      "result_at_high": 244,
-     "run_id_high": "cfdccebb7073",
+     "run_id_high": "2b71ad9f248b",
      "swing": 114
     },
     {
@@ -754,10 +754,10 @@
      "evidence": "derived",
      "low_value": 0.110432,
      "result_at_low": 140,
-     "run_id_low": "3db02d4374da",
+     "run_id_low": "d5987bc4d79e",
      "high_value": 0.19186,
      "result_at_high": 244,
-     "run_id_high": "5ef91f27faa3",
+     "run_id_high": "efa5e6bc90a1",
      "swing": 104
     },
     {
@@ -766,10 +766,10 @@
      "evidence": "judgment",
      "low_value": 2.54772,
      "result_at_low": 203,
-     "run_id_low": "1897f40804ea",
+     "run_id_low": "8683d785e533",
      "high_value": 4.2254,
      "result_at_high": 164,
-     "run_id_high": "3babde10d381",
+     "run_id_high": "22df16870866",
      "swing": 39
     },
     {
@@ -778,10 +778,10 @@
      "evidence": "judgment",
      "low_value": 0.02,
      "result_at_low": 189,
-     "run_id_low": "b55149dda833",
+     "run_id_low": "058512375b7e",
      "high_value": 0.18,
      "result_at_high": 189,
-     "run_id_high": "7705c6adac1f",
+     "run_id_high": "4fabd5167327",
      "swing": 0
     },
     {
@@ -790,10 +790,10 @@
      "evidence": "judgment",
      "low_value": 0.35,
      "result_at_low": 189,
-     "run_id_low": "34cdd2b4efdd",
+     "run_id_low": "81c74cd173db",
      "high_value": 0.75,
      "result_at_high": 189,
-     "run_id_high": "529d23a852d5",
+     "run_id_high": "d400b0ec157d",
      "swing": 0
     },
     {
@@ -802,10 +802,10 @@
      "evidence": "judgment",
      "low_value": 0.154881,
      "result_at_low": 189,
-     "run_id_low": "3be0fba8f3b2",
+     "run_id_low": "f0b71b980197",
      "high_value": 0.461256,
      "result_at_high": 189,
-     "run_id_high": "05b4fc3da81b",
+     "run_id_high": "d0b2867dc8ff",
      "swing": 0
     },
     {
@@ -814,10 +814,10 @@
      "evidence": "judgment",
      "low_value": 0.13,
      "result_at_low": 189,
-     "run_id_low": "0cfe2c2ed8f8",
+     "run_id_low": "e19691e87b37",
      "high_value": 0.37,
      "result_at_high": 189,
-     "run_id_high": "abe592583f0d",
+     "run_id_high": "fd6a0e1cedc0",
      "swing": 0
     },
     {
@@ -826,10 +826,10 @@
      "evidence": "judgment",
      "low_value": 0.375,
      "result_at_low": 189,
-     "run_id_low": "d726e84cdc9d",
+     "run_id_low": "931442d67951",
      "high_value": 0.575,
      "result_at_high": 189,
-     "run_id_high": "999ab779742d",
+     "run_id_high": "09fc4aa42f00",
      "swing": 0
     },
     {
@@ -838,10 +838,10 @@
      "evidence": "judgment",
      "low_value": 0.215,
      "result_at_low": 189,
-     "run_id_low": "5c6c7dc75221",
+     "run_id_low": "33e91889a12c",
      "high_value": 0.335,
      "result_at_high": 189,
-     "run_id_high": "ab0272346c81",
+     "run_id_high": "a5409fc75a21",
      "swing": 0
     },
     {
@@ -850,15 +850,15 @@
      "evidence": "judgment",
      "low_value": 0.0447214,
      "result_at_low": 189,
-     "run_id_low": "57fbd6dfca02",
+     "run_id_low": "155f486d53a6",
      "high_value": 0.184808,
      "result_at_high": 189,
-     "run_id_high": "52a1666321ad",
+     "run_id_high": "846e5fd2d447",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "be3a0b468f59",
+    "run_id": "4e6b3c431d71",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --single-stair mt_sb213",
     "value": 189
    }
@@ -876,10 +876,10 @@
      "evidence": "judgment",
      "low_value": 0.14083,
      "result_at_low": 6,
-     "run_id_low": "b6d2882fe3b2",
+     "run_id_low": "88ac87b8fa1e",
      "high_value": 0.451676,
      "result_at_high": 21,
-     "run_id_high": "198abd4de761",
+     "run_id_high": "572a40319cb8",
      "swing": 15
     },
     {
@@ -888,10 +888,10 @@
      "evidence": "judgment",
      "low_value": 2236.07,
      "result_at_low": 6,
-     "run_id_low": "a27072b54ebd",
+     "run_id_low": "76ec925e5b70",
      "high_value": 7763.93,
      "result_at_high": 20,
-     "run_id_high": "2e713b2efc41",
+     "run_id_high": "1d73b83090f3",
      "swing": 14
     },
     {
@@ -900,10 +900,10 @@
      "evidence": "judgment",
      "low_value": 1.54772,
      "result_at_low": 18,
-     "run_id_low": "22d47f00bcee",
+     "run_id_low": "5f854b28241b",
      "high_value": 3.2254,
      "result_at_high": 6,
-     "run_id_high": "b7df33c55e67",
+     "run_id_high": "723f2a9ec02e",
      "swing": 12
     },
     {
@@ -912,10 +912,10 @@
      "evidence": "judgment",
      "low_value": 0.412019,
      "result_at_low": 8,
-     "run_id_low": "d630d0fe5e96",
+     "run_id_low": "7ec1c069e502",
      "high_value": 0.826795,
      "result_at_high": 16,
-     "run_id_high": "3c346faba0d0",
+     "run_id_high": "61220b521420",
      "swing": 8
     },
     {
@@ -924,10 +924,10 @@
      "evidence": "judgment",
      "low_value": 2.54772,
      "result_at_low": 15,
-     "run_id_low": "a073d17bd624",
+     "run_id_low": "30349d369a5b",
      "high_value": 4.2254,
      "result_at_high": 9,
-     "run_id_high": "0ccce7837a10",
+     "run_id_high": "ea31e03ca6b3",
      "swing": 6
     },
     {
@@ -936,10 +936,10 @@
      "evidence": "judgment",
      "low_value": 0.132158,
      "result_at_low": 12,
-     "run_id_low": "be0b2c2f4cbc",
+     "run_id_low": "dfd4fd56d1fd",
      "high_value": 0.38381,
      "result_at_high": 12,
-     "run_id_high": "dc1feddce486",
+     "run_id_high": "4ef976746ae4",
      "swing": 0
     },
     {
@@ -948,10 +948,10 @@
      "evidence": "judgment",
      "low_value": 0.334164,
      "result_at_low": 12,
-     "run_id_low": "029da628623a",
+     "run_id_low": "48f3bd471a79",
      "high_value": 0.665836,
      "result_at_high": 12,
-     "run_id_high": "453bac30176f",
+     "run_id_high": "01f61356147a",
      "swing": 0
     },
     {
@@ -960,10 +960,10 @@
      "evidence": "judgment",
      "low_value": 0.334164,
      "result_at_low": 12,
-     "run_id_low": "fa22ff7beace",
+     "run_id_low": "f0a0d1653e92",
      "high_value": 0.665836,
      "result_at_high": 12,
-     "run_id_high": "92e82c50d46f",
+     "run_id_high": "e37b8fc0add9",
      "swing": 0
     },
     {
@@ -972,10 +972,10 @@
      "evidence": "derived",
      "low_value": 0.486733,
      "result_at_low": 12,
-     "run_id_low": "9004bca4ea57",
+     "run_id_low": "31a789ef0bf5",
      "high_value": 0.513267,
      "result_at_high": 12,
-     "run_id_high": "ff0cbed2d8b6",
+     "run_id_high": "83c0f1a95758",
      "swing": 0
     },
     {
@@ -984,10 +984,10 @@
      "evidence": "judgment",
      "low_value": 0.0173205,
      "result_at_low": 12,
-     "run_id_low": "b0dadb2f8c15",
+     "run_id_low": "03b817cb25e5",
      "high_value": 0.0735425,
      "result_at_high": 12,
-     "run_id_high": "7b0de842c066",
+     "run_id_high": "6aab7b4bfb4e",
      "swing": 0
     },
     {
@@ -996,10 +996,10 @@
      "evidence": "judgment",
      "low_value": 0.0173205,
      "result_at_low": 12,
-     "run_id_low": "179931759788",
+     "run_id_low": "e88aa2fe8af1",
      "high_value": 0.0735425,
      "result_at_high": 12,
-     "run_id_high": "5ee5ae6418dc",
+     "run_id_high": "fd631529667a",
      "swing": 0
     },
     {
@@ -1008,10 +1008,10 @@
      "evidence": "derived",
      "low_value": 123932.0,
      "result_at_low": 12,
-     "run_id_low": "2e85195814d5",
+     "run_id_low": "4ee6bd2ddd2b",
      "high_value": 126205.0,
      "result_at_high": 12,
-     "run_id_high": "2c6802f75edc",
+     "run_id_high": "8719bdcf2820",
      "swing": 0
     },
     {
@@ -1020,10 +1020,10 @@
      "evidence": "judgment",
      "low_value": 0.15,
      "result_at_low": 12,
-     "run_id_low": "6a3bd6611109",
+     "run_id_low": "fe5ceb9274ce",
      "high_value": 0.288763,
      "result_at_high": 12,
-     "run_id_high": "d9715fb463f1",
+     "run_id_high": "1e1da1f99f4c",
      "swing": 0
     },
     {
@@ -1032,10 +1032,10 @@
      "evidence": "judgment",
      "low_value": 0.334164,
      "result_at_low": 12,
-     "run_id_low": "8f5d08179f08",
+     "run_id_low": "09374b65bd90",
      "high_value": 0.665836,
      "result_at_high": 12,
-     "run_id_high": "f2bb56ccee92",
+     "run_id_high": "a4f9ec3b137a",
      "swing": 0
     },
     {
@@ -1044,10 +1044,10 @@
      "evidence": "judgment",
      "low_value": 0.17746,
      "result_at_low": 12,
-     "run_id_low": "d16835ca702b",
+     "run_id_low": "6c46908a066b",
      "high_value": 0.4,
      "result_at_high": 12,
-     "run_id_high": "a1e42ecabfdf",
+     "run_id_high": "613a087da9d8",
      "swing": 0
     },
     {
@@ -1056,10 +1056,10 @@
      "evidence": "judgment",
      "low_value": 0.0547723,
      "result_at_low": 12,
-     "run_id_low": "accc06aac1d4",
+     "run_id_low": "1cee360b095a",
      "high_value": 0.22254,
      "result_at_high": 12,
-     "run_id_high": "5cc29a0e3e15",
+     "run_id_high": "7c2b5fa356fe",
      "swing": 0
     },
     {
@@ -1068,10 +1068,10 @@
      "evidence": "judgment",
      "low_value": 0.1,
      "result_at_low": 12,
-     "run_id_low": "a6e3e3d1fc81",
+     "run_id_low": "935414a2de63",
      "high_value": 0.238763,
      "result_at_high": 12,
-     "run_id_high": "4e08c6082563",
+     "run_id_high": "0c78618c14f5",
      "swing": 0
     },
     {
@@ -1080,10 +1080,10 @@
      "evidence": "judgment",
      "low_value": 0.01,
      "result_at_low": 12,
-     "run_id_low": "2e4ccce60a9c",
+     "run_id_low": "3611fe35e0eb",
      "high_value": 0.0377526,
      "result_at_high": 12,
-     "run_id_high": "af385f6ab652",
+     "run_id_high": "89e9745de740",
      "swing": 0
     },
     {
@@ -1092,10 +1092,10 @@
      "evidence": "derived",
      "low_value": 0.0344721,
      "result_at_low": 12,
-     "run_id_low": "e3e995c48203",
+     "run_id_low": "5a8fe70ca938",
      "high_value": 0.0455279,
      "result_at_high": 12,
-     "run_id_high": "a8f5c32fc317",
+     "run_id_high": "86b43a16512d",
      "swing": 0
     },
     {
@@ -1104,15 +1104,15 @@
      "evidence": "derived",
      "low_value": 0.00954772,
      "result_at_low": 12,
-     "run_id_low": "1c4a71f82335",
+     "run_id_low": "a9cdc7d60050",
      "high_value": 0.0112254,
      "result_at_high": 12,
-     "run_id_high": "12cf2ce13648",
+     "run_id_high": "11e794626fec",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "ca1d6b47f497",
+    "run_id": "6f83ca4bb823",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --manufactured road301",
     "value": 12
    }
@@ -1125,171 +1125,123 @@
    "statistic": "p90",
    "pins": [
     {
-     "id": "oc_gsf_per_home",
-     "label": "Gross square feet of converted building per home",
+     "id": "oc_rent_month_pittsburgh",
+     "label": "Downtown Pittsburgh: monthly gross rent of a converted home (new-construction downtown rents)",
      "evidence": "derived",
-     "low_value": 1017.08,
-     "result_at_low": 835,
-     "run_id_low": "0306bd64f0c2",
-     "high_value": 1182.92,
-     "result_at_high": 120,
-     "run_id_high": "7951b1ef82f5",
-     "swing": 715
+     "low_value": 1816.48,
+     "result_at_low": 0,
+     "run_id_low": "49474ec1cebb",
+     "high_value": 2311.1,
+     "result_at_high": 208,
+     "run_id_high": "8c3e9407d107",
+     "swing": 208
     },
     {
      "id": "oc_conversion_premium",
      "label": "Return a conversion needs above the small-builder premium (longer build, lease-up and structural surprises)",
      "evidence": "judgment",
      "low_value": 0.002,
-     "result_at_low": 835,
-     "run_id_low": "b231d0b557fa",
+     "result_at_low": 206,
+     "run_id_low": "8afdbfa7a2f5",
      "high_value": 0.018,
-     "result_at_high": 140,
-     "run_id_high": "6179e3aa031c",
-     "swing": 695
+     "result_at_high": 0,
+     "run_id_high": "a00a30afa420",
+     "swing": 206
     },
     {
-     "id": "oc_rent_month_philadelphia",
-     "label": "Center City Philadelphia: monthly gross rent of a converted home (new-construction Center City rents)",
+     "id": "oc_gsf_per_home",
+     "label": "Gross square feet of converted building per home",
      "evidence": "derived",
-     "low_value": 2008.36,
-     "result_at_low": 153,
-     "run_id_low": "5eb837145f68",
-     "high_value": 2553.47,
-     "result_at_high": 779,
-     "run_id_high": "5e869c0b588e",
-     "swing": 626
+     "low_value": 1017.08,
+     "result_at_low": 203,
+     "run_id_low": "7a9af6644589",
+     "high_value": 1182.92,
+     "result_at_high": 0,
+     "run_id_high": "61b0fbb0e2c4",
+     "swing": 203
     },
     {
-     "id": "oc_acq_psf_philadelphia",
-     "label": "Center City Philadelphia: price to acquire a distressed office building for conversion, USD per square foot",
-     "evidence": "derived",
-     "low_value": 50.0,
-     "result_at_low": 779,
-     "run_id_low": "34c962a097e0",
-     "high_value": 90.0,
-     "result_at_high": 187,
-     "run_id_high": "e924d410df4c",
-     "swing": 592
+     "id": "oc_acq_psf_pittsburgh",
+     "label": "Downtown Pittsburgh: price to acquire a distressed office building for conversion, USD per square foot",
+     "evidence": "judgment",
+     "low_value": 52.7,
+     "result_at_low": 201,
+     "run_id_low": "ac3e5bc8888b",
+     "high_value": 90.3,
+     "result_at_high": 0,
+     "run_id_high": "edf6435a8c0e",
+     "swing": 201
     },
     {
      "id": "oc_carry_share",
      "label": "Financing and carrying cost during conversion and lease-up, as a share of acquisition + conversion cost",
      "evidence": "judgment",
      "low_value": 0.057,
-     "result_at_low": 704,
-     "run_id_low": "7e5887652c9f",
+     "result_at_low": 117,
+     "run_id_low": "800665203c97",
      "high_value": 0.113,
-     "result_at_high": 452,
-     "run_id_high": "7d46bf7f8c50",
-     "swing": 252
-    },
-    {
-     "id": "oc_stock_share_philadelphia",
-     "label": "Center City Philadelphia: share of pre-1980 office floor area that is physically convertible",
-     "evidence": "judgment",
-     "low_value": 0.0773861,
-     "result_at_low": 439,
-     "run_id_low": "868e23486c7f",
-     "high_value": 0.16127,
-     "result_at_high": 684,
-     "run_id_high": "ff41102ab2c6",
-     "swing": 245
-    },
-    {
-     "id": "oc_cost_body_mode",
-     "label": "Conversion cost, typical buildings: most likely value, USD per gross square foot",
-     "evidence": "judgment",
-     "low_value": 188.0,
-     "result_at_low": 687,
-     "run_id_low": "ec2dd4a99f27",
-     "high_value": 212.0,
-     "result_at_high": 475,
-     "run_id_high": "429c619f3e23",
-     "swing": 212
-    },
-    {
-     "id": "oc_rent_month_pittsburgh",
-     "label": "Downtown Pittsburgh: monthly gross rent of a converted home (new-construction downtown rents)",
-     "evidence": "derived",
-     "low_value": 1816.48,
-     "result_at_low": 539,
-     "run_id_low": "b79a81e289d1",
-     "high_value": 2311.1,
-     "result_at_high": 696,
-     "run_id_high": "6e17902dc815",
-     "swing": 157
-    },
-    {
-     "id": "oc_acq_psf_pittsburgh",
-     "label": "Downtown Pittsburgh: price to acquire a distressed office building for conversion, USD per square foot",
-     "evidence": "derived",
-     "low_value": 50.0,
-     "result_at_low": 705,
-     "run_id_low": "16b0afc1d846",
-     "high_value": 90.0,
-     "result_at_high": 553,
-     "run_id_high": "6b59a479e699",
-     "swing": 152
-    },
-    {
-     "id": "oc_deep_floor_share",
-     "label": "Share of the convertible stock (gross square feet) in deep-floor buildings that take the tail cost",
-     "evidence": "judgment",
-     "low_value": 0.125,
-     "result_at_low": 639,
-     "run_id_low": "c20169bb4120",
-     "high_value": 0.325,
-     "result_at_high": 520,
-     "run_id_high": "4736166c0ce3",
-     "swing": 119
-    },
-    {
-     "id": "oc_grant_cap_usd",
-     "label": "cap_pdcp variant: largest gap grant per home, USD (the Pittsburgh Downtown Conversion Program's average award)",
-     "evidence": "derived",
-     "low_value": 47288.1,
-     "result_at_low": 538,
-     "run_id_low": "b036aaaeaca6",
-     "high_value": 51939.8,
-     "result_at_high": 642,
-     "run_id_high": "2379f849f131",
-     "swing": 104
+     "result_at_high": 28,
+     "run_id_high": "760414439398",
+     "swing": 89
     },
     {
      "id": "oc_stock_share_pittsburgh",
      "label": "Downtown Pittsburgh: share of the class B inventory that is physically convertible",
      "evidence": "judgment",
      "low_value": 0.27746,
-     "result_at_low": 570,
-     "run_id_low": "e8763e54baca",
+     "result_at_low": 51,
+     "run_id_low": "d699048cfc3a",
      "high_value": 0.5,
-     "result_at_high": 619,
-     "run_id_high": "eb267f222629",
-     "swing": 49
+     "result_at_high": 92,
+     "run_id_high": "86f20a942fcb",
+     "swing": 41
+    },
+    {
+     "id": "oc_cost_body_mode",
+     "label": "Conversion cost, typical buildings: most likely value, USD per gross square foot",
+     "evidence": "judgment",
+     "low_value": 188.0,
+     "result_at_low": 93,
+     "run_id_low": "7cbf21838197",
+     "high_value": 212.0,
+     "result_at_high": 53,
+     "run_id_high": "ca817d688791",
+     "swing": 40
+    },
+    {
+     "id": "oc_grant_cap_usd",
+     "label": "cap_pdcp variant: largest gap grant per home, USD (the Pittsburgh Downtown Conversion Program's average award)",
+     "evidence": "derived",
+     "low_value": 47288.1,
+     "result_at_low": 55,
+     "run_id_low": "2c97b06acee4",
+     "high_value": 51939.8,
+     "result_at_high": 82,
+     "run_id_high": "6868699df4a7",
+     "swing": 27
+    },
+    {
+     "id": "oc_deep_floor_share",
+     "label": "Share of the convertible stock (gross square feet) in deep-floor buildings that take the tail cost",
+     "evidence": "judgment",
+     "low_value": 0.125,
+     "result_at_low": 82,
+     "run_id_low": "54c0d8ffa6ba",
+     "high_value": 0.325,
+     "result_at_high": 63,
+     "run_id_high": "0884449dfa81",
+     "swing": 19
     },
     {
      "id": "oc_fed_htc_price",
      "label": "Equity raised per dollar of federal historic credit",
      "evidence": "judgment",
      "low_value": 0.815,
-     "result_at_low": 584,
-     "run_id_low": "52fa56766492",
+     "result_at_low": 70,
+     "run_id_low": "1394fea7be99",
      "high_value": 0.935,
-     "result_at_high": 584,
-     "run_id_high": "92da8739291e",
-     "swing": 0
-    },
-    {
-     "id": "oc_historic_share_philadelphia",
-     "label": "Center City Philadelphia: share of convertible floor area in certified historic structures",
-     "evidence": "judgment",
-     "low_value": 0.34,
-     "result_at_low": 584,
-     "run_id_low": "90eac022a4ab",
-     "high_value": 0.66,
-     "result_at_high": 584,
-     "run_id_high": "b093d703b8ca",
+     "result_at_high": 70,
+     "run_id_high": "dc2a0d378779",
      "swing": 0
     },
     {
@@ -1297,11 +1249,11 @@
      "label": "Downtown Pittsburgh: share of convertible floor area in certified historic structures (eligible for the historic credits)",
      "evidence": "judgment",
      "low_value": 0.34,
-     "result_at_low": 584,
-     "run_id_low": "eab30ee2c0c9",
+     "result_at_low": 70,
+     "run_id_low": "a15fa8e07f2e",
      "high_value": 0.66,
-     "result_at_high": 584,
-     "run_id_high": "2862ea5aea3d",
+     "result_at_high": 70,
+     "run_id_high": "ff0ddaa9a525",
      "swing": 0
     },
     {
@@ -1309,11 +1261,11 @@
      "label": "Homes per conversion project (spreads per-project caps: Pennsylvania's 500,000 USD a year per taxpayer, LERTA's 250,000 a year per taxing body)",
      "evidence": "derived",
      "low_value": 99.641,
-     "result_at_low": 584,
-     "run_id_low": "fece525ab81e",
+     "result_at_low": 70,
+     "run_id_low": "25008ab0c7f2",
      "high_value": 188.122,
-     "result_at_high": 584,
-     "run_id_high": "7384b9023b79",
+     "result_at_high": 70,
+     "run_id_high": "259418e7884f",
      "swing": 0
     },
     {
@@ -1321,11 +1273,11 @@
      "label": "Assessed value added by a conversion ÷ (finished value − acquisition price)",
      "evidence": "judgment",
      "low_value": 0.64,
-     "result_at_low": 584,
-     "run_id_low": "86c07f79ff1c",
+     "result_at_low": 70,
+     "run_id_low": "6ed74f4d4886",
      "high_value": 0.96,
-     "result_at_high": 584,
-     "run_id_high": "00297b58f1b7",
+     "result_at_high": 70,
+     "run_id_high": "45b1f2973ef7",
      "swing": 0
     },
     {
@@ -1333,11 +1285,11 @@
      "label": "Pittsburgh: combined real estate tax rate the Downtown LERTA abates (City, Pittsburgh Public Schools, Allegheny County), mills",
      "evidence": "derived",
      "low_value": 26.446,
-     "result_at_low": 584,
-     "run_id_low": "7a2869c895a7",
+     "result_at_low": 70,
+     "run_id_low": "d89405847dc4",
      "high_value": 27.214,
-     "result_at_high": 584,
-     "run_id_high": "3ed01025727c",
+     "result_at_high": 70,
+     "run_id_high": "781c329608e2",
      "swing": 0
     },
     {
@@ -1345,11 +1297,11 @@
      "label": "LIHTC eligible-basis boost for a qualified census tract or difficult development area (1 = none, 1.3 = full)",
      "evidence": "judgment",
      "low_value": 1.03,
-     "result_at_low": 584,
-     "run_id_low": "36f2c563fff5",
+     "result_at_low": 70,
+     "run_id_low": "9a7320c7eb67",
      "high_value": 1.27,
-     "result_at_high": 584,
-     "run_id_high": "256bba32e344",
+     "result_at_high": 70,
+     "run_id_high": "eddb6926adc5",
      "swing": 0
     },
     {
@@ -1357,11 +1309,11 @@
      "label": "Equity raised per dollar of 4% low-income housing tax credit",
      "evidence": "judgment",
      "low_value": 0.815,
-     "result_at_low": 584,
-     "run_id_low": "32c0e096f757",
+     "result_at_low": 70,
+     "run_id_low": "e014b9e85114",
      "high_value": 0.935,
-     "result_at_high": 584,
-     "run_id_high": "56a7d4b4ab7e",
+     "result_at_high": 70,
+     "run_id_high": "09df61cf6ce0",
      "swing": 0
     },
     {
@@ -1369,11 +1321,11 @@
      "label": "Share of converted homes with two bedrooms",
      "evidence": "judgment",
      "low_value": 0.22,
-     "result_at_low": 584,
-     "run_id_low": "392887050183",
+     "result_at_low": 70,
+     "run_id_low": "5baee3f4b535",
      "high_value": 0.38,
-     "result_at_high": 584,
-     "run_id_high": "0410aa113325",
+     "result_at_high": 70,
+     "run_id_high": "b5ce4a7b1df1",
      "swing": 0
     },
     {
@@ -1381,11 +1333,11 @@
      "label": "Share of converted homes with three bedrooms",
      "evidence": "judgment",
      "low_value": 0.01,
-     "result_at_low": 584,
-     "run_id_low": "b521638119fd",
+     "result_at_low": 70,
+     "run_id_low": "a9d4a1738b98",
      "high_value": 0.09,
-     "result_at_high": 584,
-     "run_id_high": "ed0ea5af6325",
+     "result_at_high": 70,
+     "run_id_high": "adb1a3a9939b",
      "swing": 0
     },
     {
@@ -1393,11 +1345,11 @@
      "label": "Share of converted homes that are studios (no separate bedroom)",
      "evidence": "judgment",
      "low_value": 0.12,
-     "result_at_low": 584,
-     "run_id_low": "095e086f0cd5",
+     "result_at_low": 70,
+     "run_id_low": "528fdea88933",
      "high_value": 0.28,
-     "result_at_high": 584,
-     "run_id_high": "8e63fcfd3723",
+     "result_at_high": 70,
+     "run_id_high": "7162c5e9541a",
      "swing": 0
     },
     {
@@ -1405,11 +1357,11 @@
      "label": "Equity raised per dollar of Pennsylvania historic preservation tax credit",
      "evidence": "judgment",
      "low_value": 0.72,
-     "result_at_low": 584,
-     "run_id_low": "b568242ae7f4",
+     "result_at_low": 70,
+     "run_id_low": "6f6c5b911727",
      "high_value": 0.88,
-     "result_at_high": 584,
-     "run_id_high": "30b470b9a1bd",
+     "result_at_high": 70,
+     "run_id_high": "cbcca33a212e",
      "swing": 0
     },
     {
@@ -1417,11 +1369,11 @@
      "label": "Share of the convertible stock that would pencil which starts conversion each year",
      "evidence": "judgment",
      "low_value": 0.048,
-     "result_at_low": 584,
-     "run_id_low": "54968ca01f30",
+     "result_at_low": 70,
+     "run_id_low": "fd894ca1359a",
      "high_value": 0.112,
-     "result_at_high": 584,
-     "run_id_high": "d4f481dabea6",
+     "result_at_high": 70,
+     "run_id_high": "62c1e42bcf95",
      "swing": 0
     },
     {
@@ -1429,11 +1381,11 @@
      "label": "Programme capacity: homes in conversion projects a downtown gap-grant programme can approve per year (underwriting and construction capacity)",
      "evidence": "derived",
      "low_value": 119.904,
-     "result_at_low": 595,
-     "run_id_low": "80e8f854dae2",
+     "result_at_low": 70,
+     "run_id_low": "9f53068fa791",
      "high_value": 184.652,
-     "result_at_high": 595,
-     "run_id_high": "acb79c3b2704",
+     "result_at_high": 70,
+     "run_id_high": "6639ada1cb1a",
      "swing": 0
     },
     {
@@ -1441,18 +1393,18 @@
      "label": "Qualified rehabilitation expenditures as a share of conversion cost (acquisition excluded)",
      "evidence": "judgment",
      "low_value": 0.815,
-     "result_at_low": 584,
-     "run_id_low": "3fb508e2133e",
+     "result_at_low": 70,
+     "run_id_low": "26f8d31b1cf6",
      "high_value": 0.935,
-     "result_at_high": 584,
-     "run_id_high": "fc2a4f21aa7f",
+     "result_at_high": 70,
+     "run_id_high": "0d64f827b22c",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "8729a625edcb",
+    "run_id": "84a53b0ec31e",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --office-conversion cap_pdcp",
-    "value": 584
+    "value": 70
    }
   }
  }

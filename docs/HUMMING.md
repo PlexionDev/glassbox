@@ -439,11 +439,11 @@ Target: every modeled P1 lever passes an out-of-sample check, or is graded limit
 | validation/baseline_humming_rows_rolling.json | `94ab2a94c9d690bb...` |
 | validation/baseline_benchmarks_rolling.json | `ad78e407f79a7d25...` |
 | validation/baseline_humming_rows_builder.json | `605dd39c76a19e08...` |
-| validation/eligible_lots_validation.json | `b7f575199c6f5e6a...` |
+| validation/eligible_lots_validation.json | `329aa104f57f7118...` |
 | validation/release_validation_states.json | `84f259b51c4f5609...` |
 | validation/e056_city_range_bins.json | `71369f916a66585c...` |
 | validation/sigma_calibration.json | `147d221cb07f9b65...` |
-| validation/calibration_card.json | `8acdf75f129f9884...` |
+| validation/calibration_card.json | `a3ee17b285f58f50...` |
 | validation/retrocasts/fresh_cases.json | `92e80f0ea2d93e23...` |
 | validation/sensitivity_sobol.json | `d5ffbcfb1f4dd8d4...` |
 | validation/stress_tests.json | `255fe352a024949d...` |
@@ -470,7 +470,7 @@ Target: every modeled P1 lever passes an out-of-sample check, or is graded limit
 | validation/retrocasts/austin_home_2023/quantiles.json | `a131feba8a4d28e7...` |
 | validation/retrocasts/raleigh_missing_middle_2021/score.json | `4cbaf48c26e30d5e...` |
 | validation/retrocasts/grand_rapids_housing_now_2018/score.json | `b94865e07e670eb4...` |
-| levers/adaptive_reuse.yaml | `c7817cdd1d00f3aa...` |
+| levers/adaptive_reuse.yaml | `a67d183a327f3403...` |
 | levers/commercial_land_by_right.yaml | `5a007968268b7862...` |
 | levers/construction_labor.yaml | `2dc3063d84caca2a...` |
 | levers/infrastructure_funds.yaml | `2b6e1ae8d0333e7b...` |

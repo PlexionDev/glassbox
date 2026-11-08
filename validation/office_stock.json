@@ -1,29 +1,8 @@
 {
- "what": "Center City Philadelphia office floor area and office sale prices per sq ft since 2022, behind the office-conversion lever (E-092)",
+ "what": "Office aggregates behind the office-conversion lever (E-091, E-092): removal record only; no aggregate is kept",
  "removed_d334": "The Allegheny County office parcel counts (downtown Pittsburgh wards 1 and 2 and county-wide, E-091) read through WPRDC are removed (D-334, Paul 2026-11-07): WPRDC's data-use agreement is a click-through with an indemnity (D-299), so its terms never cleared. They were a scale check only; no lever value was computed from them.",
- "philadelphia": {
-  "source": "City of Philadelphia, Office of Property Assessment, opa_properties_public via phl.carto.com (OpenDataPhilly)",
-  "licence": "City of Philadelphia License (OpenDataPhilly): as-is, public use; aggregate queries only",
-  "filter": "zip_code IN ('19102','19103','19106','19107') AND building_code_description ILIKE 'OFF BLD%' AND total_livable_area > 20000",
-  "queries": {
-   "stock": {
-    "sql": "SELECT count(*) n, sum(total_livable_area) sqft, sum(CASE WHEN year_built::int < 1980 THEN total_livable_area ELSE 0 END) sqft_pre1980 FROM opa_properties_public WHERE zip_code IN ('19102','19103','19106','19107') AND building_code_description ILIKE 'OFF BLD%' AND total_livable_area > 20000",
-    "result": {
-     "n": 140,
-     "sqft": 46701070,
-     "sqft_pre1980": 29487515
-    }
-   },
-   "sales_since_2022": {
-    "sql": "SELECT count(*) n, percentile_cont(0.1) WITHIN GROUP (ORDER BY sale_price/total_livable_area) p10, percentile_cont(0.5) WITHIN GROUP (ORDER BY sale_price/total_livable_area) p50, percentile_cont(0.9) WITHIN GROUP (ORDER BY sale_price/total_livable_area) p90 FROM opa_properties_public WHERE zip_code IN ('19102','19103','19106','19107') AND building_code_description ILIKE 'OFF BLD%' AND total_livable_area > 20000 AND sale_date >= '2022-01-01' AND sale_price > 100000",
-    "result": {
-     "n": 13,
-     "p10": 45.16,
-     "p50": 95.37,
-     "p90": 209.55
-    }
-   }
-  },
-  "use_in_model": "oc_stock_base_gsf_philadelphia (pre-1980 floor area) and oc_acq_psf_philadelphia (10th percentile to median sale price per sq ft)"
- }
+ "removed_d342": "The Center City Philadelphia office aggregates (E-092: floor area of office buildings over 20,000 sq ft in ZIP 19102, 19103, 19106 and 19107, and sale prices per sq ft since 2022), read by aggregate SQL from the City of Philadelphia's OPA property table through phl.carto.com, are removed (D-342, 2026-11-07): the City of Philadelphia License incorporates the City's Terms of Use, which prohibit commercial use without the City's prior written permission, so they fail the contest rule (docs/TERMS-HUNT-2026-11.md section 3). They set oc_stock_base_gsf_philadelphia and oc_acq_psf_philadelphia; the Center City Philadelphia market is no longer estimated, and Pittsburgh's acquisition range no longer takes its lower end from Philadelphia's sales.",
+ "markets_estimated": [
+  "downtown Pittsburgh"
+ ]
 }

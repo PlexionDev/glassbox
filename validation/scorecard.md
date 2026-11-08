@@ -44,7 +44,7 @@ Generated 2026-11-07T21:51:21 by `make scorecard`. State runs: 42 c1d2a12c827c, 
 | ADU uptake | Typical miss factor, hide-one-county (California tuning counties) | ≤ 1.8× (from ~2.4×) | 1.67 | meets | validation/sigma_calibration.json |
 | Retrocasts | Actual inside the 80% range (cases; share 0.833 vs 80% target (band 70–90%)) | most cases; direction right in all | 5/6 | reported | validation/calibration_card.json |
 | Placebos | Effect at fake dates / untreated places | near zero, inside noise | — | not yet measured | Stage C |
-| Transfer | ADU out-of-state ratio (observed ÷ modeled, with each state's leave-one-state-out pooled factor (E-100)) within 0.5–2.0 | most cases, exceptions stated | 3/4 | meets | validation/adu_transfer.json; validation/experiments/e100/cv.json |
+| Transfer | ADU out-of-state ratio (observed ÷ modeled) within 0.5 to 2.0 | most cases, exceptions stated | — | not yet measured | validation/adu_transfer.json removed_d342 (no cleared out-of-state evidence) |
 | Napkin checks | Headlines within arithmetic bounds and past reform ranges | 100% pass | 2/2 states | meets | outputs/run_<fips>.json |
 | Internal consistency | Golden runs reproduce exactly (same seed = same result) | 100% pass | 10/10 | meets | validation/golden/status_<mode>.json |
 | Internal consistency | Invariants and Σ counties = state (draw level) | 100% pass | see `make test` | reported | tests/model (economic invariants, aggregation tests) |
@@ -54,4 +54,4 @@ Generated 2026-11-07T21:51:21 by `make scorecard`. State runs: 42 c1d2a12c827c, 
 | Internal consistency | Stress tests: outputs move the right way and stay plausible (PA, NH) | 100% pass | 14/14 | meets | validation/stress_tests.md |
 | All-states health | Every scenario × every state runs with no impossible values (live draws) | 51/51 | 51/51 | meets | validation/all_states_health.json (`make all-states`) |
 
-Summary: 16 meets, 3 misses, 26 reported, 4 not yet measured.
+Summary: 15 meets, 3 misses, 26 reported, 5 not yet measured.

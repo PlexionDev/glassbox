@@ -26,6 +26,16 @@
   "rows_before": 436,
   "rows_after": 421
  },
+ "removed_d342": {
+  "decision": "D-342 (Paul, 2026-11-07: \"You use your own judgment but make sure we don't break the rules\"; coordinator's ruling on the D-340 terms hunt)",
+  "rows_removed": 1,
+  "geoids": [
+   "42101"
+  ],
+  "why": "Philadelphia (42101, PA-assessment-philadelphia-opa) was read from the City of Philadelphia's OPA property data under the City of Philadelphia License, which incorporates the City's Terms of Use: commercial use and republication need the City's prior written permission (docs/TERMS-HUNT-2026-11.md section 3). That fails the contest rule that terms must allow downstream commercial use. No request was sent to the City.",
+  "rows_before": 421,
+  "rows_after": 420
+ },
  "rows": [
   {
    "geoid": "09110",
@@ -7131,31 +7141,6 @@
    "terms_text": "PASDA metadata Use_Constraints: None (free download)",
    "query_url": null,
    "notes": "NO TRUTH: No use field on PASDA or county AGOL web map layer."
-  },
-  {
-   "geoid": "42101",
-   "county": "Philadelphia",
-   "state": "PA",
-   "source_id": "PA-assessment-philadelphia-opa",
-   "use_field": "category_code + building_code_description",
-   "sf_codes": "category_code=1 (SINGLE FAMILY) & building_code_description LIKE 'DET%'",
-   "truth_definition": "single_family_detached",
-   "sf_parcels": 27132,
-   "total_parcels": 583690,
-   "lot_bins_acres": {
-    "lt_0115": 6007,
-    "b0115_025": 15519,
-    "b025_1": 5152,
-    "b1_10": 442,
-    "ge_10": 1,
-    "missing": 11
-   },
-   "acreage_field": "total_area (assessment lot area (sq ft))",
-   "confidence": "high",
-   "terms": "open or disclaimer-only",
-   "terms_text": "City of Philadelphia License (OpenDataPhilly): as-is, hold-harmless, City reserves rights; Usage: Public Use; Free",
-   "query_url": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/OPA_PROPERTIES_PUBLIC/FeatureServer/0/query?where=category_code%3D%271%27+AND+building_code_description+LIKE+%27DET%25%27&returnCountOnly=true&f=json",
-   "notes": "OPA accounts (condo units are separate accounts); DOR active parcels=571,395. category 1 = 463,008 incl. rows/twins; cross-check via building_code_description_new detached styles = 27,038. residential = category 1,2,14. Lot bins re-checked 2026-10-15 via Carto SQL count: 5 null + 6 zero total_area counted as missing."
   },
   {
    "geoid": "42121",

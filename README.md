@@ -98,6 +98,7 @@ Apache License 2.0 ([LICENSE](LICENSE)); third-party data attributions in [NOTIC
 
 1. `make setup` — install pinned dependencies and git hooks.
 2. `make data` — build every input table from the committed extracts (offline). For live data instead: `make data-live` (and optionally `make data-flood-national`).
+   Known limit (checked 2026-11-07, D-342): four sources whose terms clear can no longer be fetched afresh by script, because the source guard now refuses them (FEMA NRI and OpenFEMA NFIP: fema.gov robots disallow an AI agent on those paths; BTS rail stops: robots answer HTTP 403; California HCD APR: data.ca.gov robots disallow its query path). `make data-live` marks each "limited (D-217)" in `data/processed/provenance.json` and keeps its stored table, so outputs are unchanged; it does not work around the refusal. Details: [docs/DATA_PROVENANCE.md](docs/DATA_PROVENANCE.md), Known Limitations.
 3. `make test` — Python and TypeScript suites, network disabled.
 4. `make app` — run Pennsylvania and New Hampshire; results in `outputs/run_42.json` and `outputs/run_33.json`. Any state: `node cli/run.ts --state <FIPS>`.
 5. `make validate` — cross-validation on the tuning sets: hide-one-county and hide-one-state errors, maps of misses.

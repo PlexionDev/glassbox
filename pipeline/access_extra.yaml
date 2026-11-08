@@ -10,9 +10,9 @@ hosts:
   - host: www.dol.gov
     used_by: pipeline/e139_h1b.py (E-139, OFLC disclosure files)
     terms_basis: "U.S. Government work (17 U.S.C. 105); DOL copyright page as above"
-  - host: phl.carto.com
-    used_by: pipeline/office_stock.py (E-092, OpenDataPhilly opa_properties_public, aggregate SQL counts)
-    terms_basis: "OpenDataPhilly, City of Philadelphia License (as-is, public use), recorded in pipeline/office_stock.py"
+  # D-342 (2026-11-07): the phl.carto.com host (City of Philadelphia OPA aggregates for the office-conversion lever, E-092)
+  # is removed with the data read through it: the City of Philadelphia License incorporates the City's Terms of Use,
+  # which prohibit commercial use without the City's prior written permission (docs/TERMS-HUNT-2026-11.md section 3).
   - host: s3.amazonaws.com
     used_by: adapters/city_permits/houston.py (redirect target of the City of Houston portal file; the adapter refuses any other redirect host)
     terms_basis: "the same file as sources.yaml:city_permits_houston_summary (City of Houston open data); only the portal's pre-signed redirect is fetched"
@@ -730,13 +730,13 @@ datasets:
     county_geoid: '42101'
     host: phl.carto.com
     url: https://opendataphilly.org/datasets/philadelphia-properties-and-assessment-history/
-    terms_url: https://opendataphilly.org/datasets/philadelphia-properties-and-assessment-history/
-    terms_read_at: '2026-10-25'
-    terms_class: open
-    terms_quote: Browsing City data on this site constitutes acceptance of the license
-    terms_basis: "City of Philadelphia License (plan \xA73 class open): as-is, hold-harmless and City reserves rights; acceptance is by browsing, with no click-through step"
-    ruling: 'D-301 audit: P1 (all five fields pass; vintage within 3 years)'
-    allowed: true
+    terms_url: https://www.phila.gov/terms-of-use/
+    terms_read_at: '2026-11-07'
+    terms_class: restricted
+    terms_quote: Commercial use is prohibited without the prior written permission of the City.
+    terms_basis: "City of Philadelphia License: as-is, hold-harmless and City reserves rights; it binds the user to the City's Terms of Use (www.phila.gov/terms-of-use, read 2026-11-07, D-340), which prohibit commercial use and republication without prior written permission. Classed open by the D-301 audit, which did not account for the incorporated Terms of Use"
+    ruling: 'D-342 (2026-11-07): not allowed; removed from Part C (was P1 under the D-301 audit); no request sent to the City'
+    allowed: false
   - dataset: PA-parcels-philadelphia-pasda
     county_geoid: '42101'
     host: mapservices.pasda.psu.edu
