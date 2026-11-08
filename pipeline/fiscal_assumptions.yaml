@@ -1,10 +1,10 @@
-# Stated choices of the fiscal calculation (W8a; D-354, D-355). Read by pipeline/fiscal.py. Every entry is labelled.
+# Stated choices of the fiscal calculation (W8a; D-354, D-355, D-356). Read by pipeline/fiscal.py. Every entry is labelled.
 # Labels: measured (published figure), estimated (derived from published figures), assumed (a stated choice).
 parameters:
   new_resident_share_local:
     label: assumed
     distribution: {type: triangular, min: 0.30, mode: 0.50, max: 0.80}
-    applies_to: county, municipal and school costs of the residents and pupils of reform-added homes
+    applies_to: county, municipal and school costs and per-resident revenue of the residents and pupils of reform-added homes only; current-law homes are counted gross (D-356); the gross reading is stored beside it for every local level
     why: >-
       Moving-chain research finds that the people who move into new homes mostly already live in the area, and that each
       move frees a home for someone else until the chain ends with a newcomer, a newly formed household or a vacancy
@@ -33,11 +33,14 @@ closure:
   tolerance: 0.25
   label: assumed
   set_before_results: true
+  form_tested: gap over all revenue (the gap over property tax is reported beside it, without a pass or fail)
   why: >-
-    Written before the closure was computed (D-355). The closure compares, for the average existing home in each county,
-    the property tax it pays to a level (ACS median real estate taxes times the level's share of property tax) with what
-    the method costs it (net cost per resident times persons per home; for schools, net cost per pupil times pupils per
-    home). Three known differences keep it from zero even on one basis: the ACS median tax runs below the mean tax
-    (right-skewed taxes), residents over residents plus jobs is a coarse stand-in for the residential share of the tax
-    base, and a single year's capital spending is lumpy and partly borrowed. A statewide, population-weighted gap beyond a
-    quarter of the level's revenue would mean revenue and costs sit on different bases, so the test fails there.
+    A consistency check, not validation. It confirms that, for the average existing home in each county, revenue and
+    costs are assembled on one basis (both with aid at its average, as existing homes receive it). It cannot detect
+    errors in aid, in attribution (who is new to the county) or in average versus marginal cost, because the average
+    existing home has none of those questions. The tolerance of 0.25 on the gap over all revenue was written before
+    the first closure result (D-355) and is kept. Known reasons the gap is not zero even on one basis: the ACS median
+    tax runs below the mean tax, residents over residents plus jobs is a coarse stand-in for the residential share of
+    the tax base (and school costs are not scaled by it, D-356), and a single year's spending and revenue need not
+    balance. The gap over property tax is larger in size because its denominator is smaller; it is reported for every
+    level and state.

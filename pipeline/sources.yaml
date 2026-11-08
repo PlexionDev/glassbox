@@ -2043,11 +2043,12 @@ sources:
     access_date: 2026-11-08
     access_method: http_download
     cleaning: >-
-      Fixed-width records parsed by the published layout. For each government in the state: population (directory
-      file), property tax (item T01) and general spending, the sum of current operations (E), construction (F) and
-      other capital outlay (G) item codes, leaving out utilities (functions 91 to 94), liquor stores (90) and, outside
-      school districts, elementary and secondary education (12). Summed by type of government (state; county; city and
-      township together as municipalities; school districts) and by county. Only aggregates are written.
+      Fixed-width records parsed by the published layout. For each government in the state, summed by county and by
+      level (county; cities and townships as municipalities; school districts; the state government): general revenue
+      (T, A, U, B, C and D items), property tax (T01), transfer tax (T51), intergovernmental aid (B, C and D), general
+      spending (E, F, G, I, J, L, M and S items), long-term debt issued (2xx) and retired (3xx), and current spending
+      on the functions of the marginal-cost sensitivity; population from the directory file. Only aggregates are
+      written (D-355, D-356).
     limitations: >-
       A census year, so every government is present, but nonrespondents are imputed by the Bureau; average spending,
       not the extra cost of one more household; special districts (authorities) are left out of both sides; a school
@@ -2066,9 +2067,9 @@ sources:
     access_date: 2026-11-08
     access_method: http_download
     cleaning: >-
-      Comma-separated, one row per school system. Kept: state, county code (CONUM), fall membership (V33), current
-      spending on elementary and secondary education (TCURELSC), total, federal, state and local revenue (TOTALREV,
-      TFEDREV, TSTREV, TLOCREV). Summed by county; per-pupil spending = current spending / membership.
+      Comma-separated, one row per school system. Fall membership (V33) summed by county (CONUM) is the pupil count
+      behind the cost and other revenue per pupil; spending and revenue fields (TCURELSC, TOTALREV, TFEDREV, TSTREV,
+      TLOCREV) are kept for reference (D-355, D-356).
     limitations: >-
       Average current spending (capital and debt service left out), not the extra cost of one more pupil; a district
       spanning counties is counted in its coded county.

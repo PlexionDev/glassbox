@@ -59,13 +59,17 @@ def _one_home(mix, fee_mode="documented", fee_cut=None, opts=None):
 def test_per_unit_terms_by_hand():
     t = F.per_unit_terms(_synthetic()["counties"]["99001"])
     res = 1000 / 2000
-    assert t["county"]["cost_average"] == pytest.approx(res * (1_200_000 - 100_000) / 1000)  # net new borrowing set apart
-    assert t["county"]["other_revenue_average"] == pytest.approx(res * (1_100_000 - 200_000) / 1000)
-    assert t["county"]["cost_marginal"] == pytest.approx(res * 300_000 / 1000)
-    assert t["county"]["other_revenue_marginal"] == pytest.approx(res * (900_000 - 400_000) / 1000)
-    assert t["municipality"]["other_revenue_average"] == pytest.approx(res * (2_000_000 - 200_000 - 50_000) / 1000)  # transfer tax counted directly
-    assert t["school_district"]["cost_average"] == pytest.approx(res * 3_000_000 / 100)  # per pupil
-    assert t["school_district"]["other_revenue_average"] == pytest.approx(res * 2_400_000 / 100)
+    # county: aid and the spending it pays for both left out (D-356); net new borrowing set apart
+    assert t["county"]["cost_aid_fixed"] == pytest.approx(res * (1_200_000 - 100_000 - 400_000) / 1000)
+    assert t["county"]["other_revenue_aid_fixed"] == pytest.approx(res * (1_100_000 - 200_000 - 400_000) / 1000)
+    assert t["county"]["cost_with_aid"] - t["county"]["other_revenue_with_aid"] == pytest.approx(t["county"]["cost_aid_fixed"] - t["county"]["other_revenue_aid_fixed"])
+    assert t["county"]["cost_marginal"] == pytest.approx(res * 300_000 * (1 - 400_000 / 1_200_000) / 1000)
+    assert t["municipality"]["other_revenue_with_aid"] == pytest.approx(res * (2_000_000 - 200_000 - 50_000) / 1000)  # transfer tax counted directly
+    # schools: residential share 1, full district cost, no aid for a new pupil
+    assert t["school_district"]["residential_share"] == 1.0
+    assert t["school_district"]["cost_aid_fixed"] == pytest.approx(3_000_000 / 100)
+    assert t["school_district"]["other_revenue_aid_fixed"] == pytest.approx((2_400_000 - 1_500_000) / 100)
+    assert t["school_district"]["other_revenue_with_aid"] == pytest.approx(2_400_000 / 100)
 
 
 def test_formulas_single_family():
@@ -82,9 +86,10 @@ def test_formulas_single_family():
     assert rev["municipality"]["realty_transfer_tax_on_resales"] == pytest.approx(400_000 * 0.05 * 0.01 * 0.5)
     assert "realty_transfer_tax_on_resales" not in rev["school_district"]  # netted in its other revenue per pupil
     t = F.per_unit_terms(_synthetic()["counties"]["99001"])
-    assert cst["county"]["services_for_residents"] == pytest.approx(2.0 * 0.5 * t["county"]["cost_average"])
-    assert rev["county"]["other_revenue_per_resident"] == pytest.approx(2.0 * 0.5 * t["county"]["other_revenue_average"])
-    assert cst["school_district"]["schools"] == pytest.approx(0.5 * 0.5 * t["school_district"]["cost_average"])
+    assert cst["county"]["services_for_residents"] == pytest.approx(2.0 * 0.5 * t["county"]["cost_aid_fixed"])
+    assert rev["county"]["other_revenue_per_resident"] == pytest.approx(2.0 * 0.5 * t["county"]["other_revenue_aid_fixed"])
+    assert cst["school_district"]["schools"] == pytest.approx(0.5 * 0.5 * t["school_district"]["cost_aid_fixed"])
+    assert rev["school_district"]["other_revenue_per_pupil"] == pytest.approx(0.5 * 0.5 * t["school_district"]["other_revenue_aid_fixed"])
     assert cst["state"] == {}  # D-355: no yearly state cost
 
 
@@ -96,8 +101,12 @@ def test_readings_change_only_what_they_name():
     assert gross["annual_revenue"]["county"]["property_tax"] == main["annual_revenue"]["county"]["property_tax"]
     marg, _ = _one_home({"mm": 1.0}, opts={"cost_basis": "marginal"})
     assert marg["annual_costs"]["county"]["services_for_residents"] == pytest.approx(2.0 * 0.5 * t["county"]["cost_marginal"])
-    assert marg["annual_costs"]["school_district"]["schools"] == pytest.approx(0.5 * 0.5 * t["school_district"]["cost_average"] * 0.4)
-    assert marg["annual_revenue"]["county"]["other_revenue_per_resident"] == pytest.approx(2.0 * 0.5 * t["county"]["other_revenue_marginal"])
+    assert marg["annual_costs"]["school_district"]["schools"] == pytest.approx(0.5 * 0.5 * t["school_district"]["cost_aid_fixed"] * 0.4)
+    assert marg["annual_revenue"]["county"]["other_revenue_per_resident"] == pytest.approx(2.0 * 0.5 * t["county"]["other_revenue_aid_fixed"])
+    aid, _ = _one_home({"mm": 1.0}, opts={"aid": "average"})
+    assert aid["annual_revenue"]["school_district"]["other_revenue_per_pupil"] == pytest.approx(0.5 * 0.5 * t["school_district"]["other_revenue_with_aid"])
+    net = lambda d, lv: sum(d["annual_revenue"][lv].values()) - sum(d["annual_costs"][lv].values())  # noqa: E731
+    assert net(aid, "county") == pytest.approx(net(main, "county"))  # county aid moves with the spending it pays for
     mkt, _ = _one_home({"mm": 1.0}, opts={"value_basis": "market"})
     assert mkt["annual_revenue"]["county"]["property_tax"] == pytest.approx(main["annual_revenue"]["county"]["property_tax"] * 400_000 / 300_000)
     occ, _ = _one_home({"mm": 1.0}, opts={"occupancy": True})
@@ -192,6 +201,7 @@ def test_committed_ranges_are_ordered_and_levels_add_up(st):
                                           "fees_given_up_on_current_law_homes", "services_for_residents", "schools", "other_revenue_per_resident",
                                           "other_revenue_per_pupil"}, (key, kind, lv)
         assert st_["annual_costs_at_build_out"]["state"]["total"]["p90"] == 0, key  # D-355: no yearly state cost
+        assert "costs" not in st_["annual_per_home_by_level_at_build_out"]["state"], key  # D-356: state revenue only
         assert set(st_["sensitivities"]) == set(F.SENSITIVITIES), key
         assert all(v["label"] for v in st_["sensitivities"].values())
         assert set(st_["costs_range_across_attribution_and_cost_basis"]) == set(F.LEVELS)
@@ -213,7 +223,12 @@ def test_pennsylvania_scenarios_present_with_every_level():
     out = json.loads((ROOT / "validation/fiscal/fiscal_42.json").read_text())
     assert {"current_law", "adu_benchmark", "missing_middle_benchmark", "parking_benchmark", "tod_benchmark", "fee_benchmark", "hb2186", "sb1346", "hb2185"} <= set(out["scenarios"])
     for sc in out["scenarios"].values():
-        assert set(sc["state"]["annual_net_by_level_at_build_out"]) == set(F.LEVELS)
+        assert set(sc["state"]["annual_net_by_level_at_build_out"]) == set(F.LOCAL)  # D-356: no state net
+        ba = sc["state"]["by_attribution"]
+        assert ba["default"] == ("gross" if sc["key"] == "current_law" else "net_new")
+        assert isinstance(ba["gross"], dict) and (isinstance(ba["net_new"], dict) or sc["key"] == "current_law")
+        for c in sc["counties"].values():
+            assert set(c["gross_reading"]) == {"annual_revenue_at_build_out", "annual_costs_at_build_out"}
         assert len(sc["counties"]) == 67
     assert set(out["formulas"]) and all(isinstance(v, str) and len(v) > 40 for v in out["formulas"].values())
     assert all(p["label"] in ("measured", "estimated", "assumed", "not available") for p in out["parameters"])
@@ -227,13 +242,13 @@ def test_no_net_across_levels_and_used_parameters_published():
         ids = {p["id"]: p for p in out["parameters"]}
         assert "state_service_spending_per_resident" not in ids
         assert ids["new_resident_share_local"]["label"] == "assumed" and ids["new_resident_share_state"]["label"] == "assumed"
-        assert "county_cost_average" in ids and "school_district_cost_average" in ids
+        assert "county_cost_aid_fixed" in ids and "school_district_cost_aid_fixed" in ids
 
 
 @pytest.mark.parametrize("st", STATES)
 def test_closure_average_existing_home(st):
-    """The average existing home nets close to zero at the county, municipal and school levels on the method's own
-    inputs; the tolerance was set in pipeline/fiscal_assumptions.yaml before the results were seen."""
+    """Consistency check (not validation): the average existing home nets close to zero over all revenue at the county,
+    municipal and school levels; the tolerance was set in pipeline/fiscal_assumptions.yaml before the first result."""
     import yaml
     cfg = yaml.safe_load((ROOT / "pipeline/fiscal_assumptions.yaml").read_text())["closure"]
     assert cfg["set_before_results"] is True and cfg["tolerance"] == 0.25
@@ -241,10 +256,13 @@ def test_closure_average_existing_home(st):
     c = F.closure(inp)
     committed = json.loads((ROOT / f"validation/fiscal/fiscal_{st}.json").read_text())["closure"]
     assert json.dumps(c, sort_keys=True) == json.dumps(committed, sort_keys=True)
+    assert "not validation" in c["what"]
     for lv in ("county", "municipality", "school_district"):
         v = c["levels"][lv]
         assert v and v["counties"] > 10, lv
-        assert abs(v["statewide_gap_weighted_by_residents"]) <= cfg["tolerance"], (st, lv, v["statewide_gap_weighted_by_residents"])
+        assert "statewide_gap_weighted_by_residents" in v["gap_over_property_tax"] and "within_tolerance" not in v["gap_over_property_tax"]
+        gap = v["gap_over_all_revenue"]["statewide_gap_weighted_by_residents"]
+        assert abs(gap) <= cfg["tolerance"], (st, lv, gap)
 
 
 def test_deterministic_small_run():

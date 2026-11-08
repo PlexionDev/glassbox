@@ -52,7 +52,10 @@ INTERGOVERNMENTAL_PREFIXES = ("B", "C", "D")
 SPENDING_PREFIXES = ("E", "F", "G", "I", "J", "L", "M", "S")
 DEBT_ISSUED, DEBT_RETIRED = "2", "3"  # long-term debt issued and retired (item codes 2xx and 3xx)
 TRANSFER_TAX_CODE = "T51"
-VARIABLE_FUNCTIONS = ("24", "44", "61", "62")  # fire, regular highways, parks, police (the marginal-cost sensitivity)
+# The marginal-cost sensitivity (D-356): current spending on functions that vary with residents: corrections (04, 05),
+# fire (24), judicial and legal (25), health (32), regular highways (44), parks (61), police (62) and public welfare
+# (74 vendor payments, 77 institutions, 79 other: county human services).
+VARIABLE_FUNCTIONS = ("04", "05", "24", "25", "32", "44", "61", "62", "74", "77", "79")
 
 # Building types the calculation uses and the PUMS codes behind them (BLD: 02 one-family detached, 03 attached, 04
 # two homes, 05 three or four, 06 to 09 five or more).
@@ -203,7 +206,8 @@ def cog(fips: str, run_population: dict | None = None) -> tuple[dict, dict, list
       general spending = current operations (E), construction (F), other capital outlay (G), interest (I), assistance and
         subsidies (J) and payments to other governments (L, M, S), every function, utilities included on both sides;
       long-term debt issued (2xx) and retired (3xx), so spending paid by net new borrowing can be set apart;
-      variable spending = current operations only on fire (24), regular highways (44), parks (61) and police (62).
+      variable spending = current operations only on VARIABLE_FUNCTIONS (corrections, fire, courts, health, highways,
+        parks, police and public welfare).
     Summed over the governments the Bureau codes to each county."""
     rec = file_record("fiscal_cog_finance_2022", "2022_Individual_Unit_File.zip")
     z = zipfile.ZipFile(RAW / "fiscal_cog_finance_2022" / "2022_Individual_Unit_File.zip")

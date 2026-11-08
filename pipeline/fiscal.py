@@ -72,13 +72,14 @@ ADU_PARTS = {"detached": "adu_detached", "attached_addition": "adu_attached", "g
 CAUTIONS = [
     "Supporting insight: homes are the headline result; these amounts describe what the added homes would mean for public budgets under the stated inputs.",
     "Revenue and costs are shown separately for each level of government. A sum across levels is not a budget result: each level has its own budget.",
-    "Average-cost main reading: county, municipal and school costs are average spending per resident or pupil. Where services and schools have room, this overstates the added cost (direction: costs too high); the marginal-cost sensitivity shows the lower reading.",
-    "New residents: only an assumed share of the residents and pupils of reform-added homes are counted as new to the county (moving chains mostly start inside the area). If more of them are new, costs and the per-resident revenues are higher; the gross reading (every resident new) is the upper bound on costs.",
-    "Per-resident revenue: the non-property revenue each level collects per resident (earned income and local services taxes, charges, aid) is counted for the new residents at the average. Aid paid as a fixed appropriation does not grow with residents, so this leans high (direction: revenue too high); the marginal sensitivity leaves aid out.",
-    "Residential share: local spending and other revenue are apportioned to homes by residents over residents plus jobs (County Business Patterns, private jobs only, so the share leans high: costs and other revenue both lean high).",
-    "State line: only state revenue tied to the homes themselves is counted (sales and use tax on materials, income tax on construction workers' wages, transfer tax on resales). The state's school appropriation is fixed and its other services are paid from taxes residents pay (income, sales, fuel), which are left out together, so the state line shows no yearly cost (direction: state revenue and costs from residents both left out).",
+    "State: state revenue only. State costs are not counted (the school appropriation is fixed; highways and other services are paid by fuel taxes, registrations and residents' income and sales taxes, which are also left out), so no state net is shown.",
+    "Default reading: residents and pupils of reform-added homes counted at an assumed share new to the county (net-new), average cost, aid not counted where the state treats it as fixed, full district cost per pupil. Current-law homes are counted gross. The gross reading (every resident new) is stored beside the default for every local level as the bound on costs.",
+    "Aid: a new pupil brings no state aid in the default reading, so school districts bear the full cost per pupil (direction: school revenue lower than if aid grew with enrollment; the average-aid sensitivity shows that reading). County and municipal aid and the spending it pays for are both left out, so their nets do not depend on it.",
+    "Average cost: county, municipal and school costs are average spending per resident or pupil. Where services and schools have room this overstates the added cost (direction: costs too high); the marginal-cost sensitivity, which keeps courts, corrections and human services, shows a lower reading.",
+    "Residential share: county and municipal spending and other revenue are apportioned to homes by residents over residents plus jobs (private jobs only, so the share leans high: both sides lean high). School costs and revenue are not apportioned (share 1).",
     "Multi-home buildings and ADUs are valued at construction value (permit valuation, which runs below full cost): property and transfer tax lean low for them; the market-value sensitivity shows the higher reading.",
     "Persons and pupils per home are for occupied homes; the occupancy sensitivity applies the vacancy share. Transfer tax uses the owner turnover rate; the renter-turnover sensitivity is an upper bound.",
+    "The closure figures are a consistency check of the average existing home, not validation: they cannot detect errors in aid, attribution or average versus marginal cost.",
     "Census of Governments figures: the U.S. Census Bureau is the source of the original data only; it has not sanctioned, conducted or reviewed this analysis.",
     "The Census Bureau has not reviewed the individual unit data as separate time series, so caution must be exercised in their use and interpretation.",
     "These data may contain high levels of non-sampling error (coverage, nonresponse, interpretation, recording and processing).",
@@ -94,11 +95,11 @@ FORMULAS = {
     "income_tax_wages": "Income tax on construction wages (one-time) = construction value times the construction workers' wage share of construction value (Economic Census 2022: the general contractor's own construction workers at the low end, plus its trade subcontractors' at the high end) times the state income tax rate. Direct construction labour only: no multiplier and no spending by the workers.",
     "fees": "Permit, connection and impact fees (one-time, municipality and its authorities) = the run's fee per new home in the county (the same figure the model uses), for single-family and multi-home buildings; ADU fees are not available and are left at zero.",
     "fee_benchmark": "Fee benchmark only: the homes the cut adds pay the benchmark's fee after the cut (the benchmark's fee per home times one minus the cut share), and the fees given up on current-law homes = the cut per home times the current-law homes (drawn at the same point of their range), shown as a negative one-time amount to the municipality. These replace the fee line above, so fees are counted once.",
-    "service_costs": "Service costs per year for the county and the municipality = new residents of the homes (ACS persons per home of the type, built 2010 or later; for ADUs, homes of one bedroom or fewer in buildings of 1 to 4 homes; times the assumed share new to the county) times that level's cost per resident: the residential share times general spending less net new borrowing, divided by residents (2022 Census of Governments). The residential share is residents over residents plus jobs.",
-    "school_costs": "School costs per year = new public-school pupils of the homes (ACS pupils enrolled in public kindergarten to grade 12 per home of the type, times the assumed share new to the county) times the school districts' cost per pupil: the residential share times general spending less net new borrowing, divided by pupils (Census of Governments spending; FY 2023 school finance pupils).",
-    "other_revenue": "Other revenue per year for a local level = the same new residents (or pupils) times that level's non-property revenue per resident (or pupil): the residential share times general revenue less property tax and transfer tax (non-property taxes, charges, miscellaneous revenue and aid), divided by residents (or pupils). Counting both sides on one basis makes the average existing home close to even (the closure check).",
+    "service_costs": "Service costs per year for the county and the municipality = residents of the homes (ACS persons per home of the type, built 2010 or later; for ADUs, homes of one bedroom or fewer in buildings of 1 to 4 homes), counted at the assumed share new to the county for reform-added homes (all of them for current-law homes and in the gross reading), times that level's cost per resident: the residential share times general spending less net new borrowing less intergovernmental aid, divided by residents (2022 Census of Governments). Aid and the spending it pays for are both left out. The residential share is residents over residents plus jobs.",
+    "school_costs": "School costs per year = public-school pupils of the homes (ACS pupils enrolled in public kindergarten to grade 12 per home of the type; the same new-resident rule) times the full district cost per pupil: general spending less net new borrowing, divided by pupils (Census of Governments spending; FY 2023 school finance pupils). No residential share is applied: every pupil lives in a home.",
+    "other_revenue": "Other revenue per year for a local level = the same residents (or pupils) times that level's non-property revenue per resident (or pupil) without aid: general revenue less property tax, transfer tax and intergovernmental aid (non-property taxes such as earned income and local services taxes, charges and miscellaneous revenue); for the county and municipality times the residential share. A new pupil brings no aid, as the state line assumes; the average-aid sensitivity adds it back.",
     "state_line": "State: sales and use tax on materials, income tax on construction workers' wages and transfer tax on resales only. No yearly state cost: the school appropriation is fixed, so an added pupil costs the state almost nothing at the margin, and highways and other services are paid by fuel taxes, registrations and residents' income and sales taxes, which are left out together.",
-    "net": "Net per year for a level = its yearly revenue minus its yearly costs, level by level only. One-time amounts are shown separately and are not added. No net across levels is made; the stored sum across levels is labelled as not a budget result.",
+    "net": "Net per year for a local level = its yearly revenue minus its yearly costs, level by level only. No state net is shown (state costs are not counted) and no net across levels is made; the stored sum across levels is labelled as not a budget result. One-time amounts are shown separately and are not added.",
     "state_total": "Statewide amounts = the state's homes added (one draw from the run's statewide range) times the average per-home amount across counties, each county weighted by its share of the scenario's median homes; county ranges come from each county's own homes range, so county ranges do not add up to the state range.",
 }
 
@@ -308,17 +309,20 @@ def residential_share(c: dict) -> float | None:
 
 def per_unit_terms(c: dict) -> dict:
     """Per county and level, yearly amounts per resident (county, municipality) or per public-school pupil (school
-    district), apportioned to residential use by the residential share (residents over residents plus jobs):
-      cost (average) = residential share x (general spending - net new borrowing) / residents or pupils
-        (net new borrowing = long-term debt issued - retired: capital paid by borrowing is paid later, not by this
-        year's revenue);
-      other revenue (average) = residential share x (general revenue - property tax - transfer tax) / residents or
-        pupils (non-property taxes such as earned income and local services taxes, charges, miscellaneous revenue and
-        intergovernmental aid; property and transfer taxes are counted directly from the home's value);
-      cost (marginal, county and municipality) = residential share x current spending on fire, highways, parks and
-        police / residents;
-      other revenue (marginal) = the same without intergovernmental aid (fixed appropriations do not grow with
-        residents)."""
+    district). E general spending, B net new borrowing (long-term debt issued - retired: capital paid by borrowing is
+    paid later, not by this year's revenue), NP non-property revenue (general revenue - property tax - transfer tax;
+    property and transfer taxes are counted directly from the home's value), IG intergovernmental aid (federal, state
+    and local), r the residential share (residents over residents plus jobs).
+      County and municipality (aid fixed, D-356): aid is taken out of both sides, so neither the aid nor the spending
+        it pays for is counted: cost = r x (E - B - IG) / residents; other revenue = r x (NP - IG) / residents.
+        With aid at its average (sensitivity, and the closure check): cost = r x (E - B) / residents; other revenue =
+        r x NP / residents. The net is the same either way.
+      School district (r = 1: every pupil lives in a home; D-356): cost = (E - B) / pupils, the full district cost;
+        other revenue with aid fixed = (NP - IG) / pupils (a new pupil brings no aid, as the state line assumes); with
+        aid at its average (sensitivity) = NP / pupils.
+      Marginal (sensitivity): county and municipal cost = r x current spending on corrections, fire, courts, health,
+        highways, parks, police and public welfare x (1 - IG / E) / residents; school cost = the average cost times an
+        assumed marginal share (applied in per_home)."""
     cg, sch = c.get("cog") or {}, c.get("school")
     res, pop = residential_share(c), cg.get("population")
     out = {}
@@ -326,17 +330,25 @@ def per_unit_terms(c: dict) -> dict:
         E, R = cg.get(f"{lv}_general_spending", 0.0), cg.get(f"{lv}_general_revenue", 0.0)
         P = cg.get(f"{lv}_property_tax", 0.0)
         T = cg.get(f"{lv}_transfer_tax", 0.0) if lv == "municipality" else 0.0
-        denom = (sch or {}).get("pupils") if lv == "school_district" else pop
-        if res is None or not denom or E <= 0:
+        school = lv == "school_district"
+        denom = (sch or {}).get("pupils") if school else pop
+        r = 1.0 if school else res
+        if r is None or not denom or E <= 0:
             out[lv] = None
             continue
         B = cg.get(f"{lv}_debt_issued", 0.0) - cg.get(f"{lv}_debt_retired", 0.0)
         NP = R - P - T
         IG = cg.get(f"{lv}_intergovernmental_revenue", 0.0)
-        out[lv] = {"per": "pupil" if lv == "school_district" else "resident", "residential_share": res,
-                   "cost_average": res * (E - B) / denom, "other_revenue_average": res * NP / denom,
-                   "cost_marginal": res * cg.get(f"{lv}_variable_spending", 0.0) / denom if lv != "school_district" else None,
-                   "other_revenue_marginal": res * (NP - IG) / denom}
+        t = {"per": "pupil" if school else "resident", "residential_share": r,
+             "cost_with_aid": r * (E - B) / denom, "other_revenue_with_aid": r * NP / denom,
+             "other_revenue_aid_fixed": r * (NP - IG) / denom}
+        if school:
+            t["cost_aid_fixed"] = t["cost_with_aid"]
+            t["cost_marginal"] = None
+        else:
+            t["cost_aid_fixed"] = r * (E - B - IG) / denom
+            t["cost_marginal"] = r * cg.get(f"{lv}_variable_spending", 0.0) * (1 - IG / E) / denom
+        out[lv] = t
     return out
 
 
@@ -390,10 +402,11 @@ def county_params(inp: Inputs, g: str, n: int, shared: list[list[float]] | None 
 
 
 # ------------------------------------------------------------------------------------------------- the formulas
-MAIN = {"attribution": "net_new", "cost_basis": "average", "value_basis": "cost", "occupancy": False, "rental_turnover": "owner"}
+MAIN = {"attribution": "net_new", "cost_basis": "average", "value_basis": "cost", "occupancy": False, "rental_turnover": "owner", "aid": "fixed"}
 SENSITIVITIES = {
-    "gross_attribution": ({"attribution": "gross"}, "Every resident and pupil counted as new to the place (share 1): an upper bound on costs."),
-    "marginal_cost": ({"cost_basis": "marginal"}, "Marginal cost: county and municipal costs from current spending on fire, highways, parks and police only (no capital, no central administration); school costs at an assumed marginal share of the net cost per pupil."),
+    "gross_attribution": ({"attribution": "gross"}, "Every resident and pupil counted as new to the place (share 1): the bound on costs, shown beside the default."),
+    "average_aid": ({"aid": "average"}, "Aid at its average per resident and per pupil: school districts receive their average aid per pupil for each new pupil (as if aid grew with enrollment); county and municipal nets are unchanged, because their aid and the spending it pays for move together."),
+    "marginal_cost": ({"cost_basis": "marginal"}, "Marginal cost: county and municipal costs from current spending on corrections, fire, courts, health, highways, parks, police and public welfare less its aid-funded share (no capital, no central administration); school costs at an assumed marginal share of the full cost per pupil; aid not counted."),
     "gross_marginal": ({"attribution": "gross", "cost_basis": "marginal"}, "Gross attribution and marginal cost together."),
     "multi_home_at_market_value": ({"value_basis": "market"}, "Multi-home buildings and ADUs valued at the county's ratio of new-home market value to single-family permit valuation times their construction value, instead of construction value alone."),
     "occupancy": ({"occupancy": True}, "Persons and pupils per home reduced by the share of homes of the type that stand vacant (ACS PUMS)."),
@@ -469,16 +482,19 @@ def per_home(inp: Inputs, g: str, p: dict, mix: dict, fee_mode: str, fee_cut: di
             persons = occ * max(0.0, g_p["persons_per_home"]["est"] + g_p["persons_per_home"]["se"] * p["persons_z"])
             pupils = occ * max(0.0, g_p["pupils_per_home"]["est"] + g_p["pupils_per_home"]["se"] * p["pupils_z"])
             marg = o["cost_basis"] == "marginal"
+            fixed = o["aid"] == "fixed"
             for lv in ("county", "municipality", "school_district"):
                 tm = p["terms"].get(lv)
                 if not tm:
                     continue
                 k = (pupils if lv == "school_district" else persons) * new_local
                 if lv == "school_district":
-                    cost_u = tm["cost_average"] * (p["school_marginal"] if marg else 1.0)
+                    cost_u = tm["cost_aid_fixed"] * (p["school_marginal"] if marg else 1.0)
+                elif marg:
+                    cost_u = tm["cost_marginal"]
                 else:
-                    cost_u = tm["cost_marginal"] if marg else tm["cost_average"]
-                rev_u = tm["other_revenue_marginal"] if marg else tm["other_revenue_average"]
+                    cost_u = tm["cost_aid_fixed"] if fixed else tm["cost_with_aid"]
+                rev_u = tm["other_revenue_aid_fixed"] if (fixed or marg) else tm["other_revenue_with_aid"]
                 add(out, "annual_costs", lv, "schools" if lv == "school_district" else "services_for_residents", share * k * cost_u)
                 add(out, "annual_revenue", lv, "other_revenue_per_pupil" if lv == "school_district" else "other_revenue_per_resident", share * k * rev_u)
     return out
@@ -492,6 +508,7 @@ def scale_add(acc: dict, x: dict, k: float) -> None:
 
 
 SUM_LABEL = "sum_across_levels_not_a_budget_result"
+LOCAL = ("county", "municipality", "school_district")
 
 
 def summarise(draws: list[dict], homes: list[float], detail: bool) -> dict:
@@ -509,11 +526,14 @@ def summarise(draws: list[dict], homes: list[float], detail: bool) -> dict:
         if detail:
             blk[SUM_LABEL] = pct([sum(sum(v.values()) for v in d[kind].values()) for d in draws])
         out[{"one_time": "one_time_five_year", "annual_revenue": "annual_revenue_at_build_out", "annual_costs": "annual_costs_at_build_out"}[kind]] = blk
-    out["annual_net_by_level_at_build_out"] = {lv: pct([sum(d["annual_revenue"][lv].values()) - sum(d["annual_costs"][lv].values()) for d in draws]) for lv in LEVELS}
+    # D-356: no state net (state costs are not counted); local levels only
+    out["annual_net_by_level_at_build_out"] = {lv: pct([sum(d["annual_revenue"][lv].values()) - sum(d["annual_costs"][lv].values()) for d in draws]) for lv in LOCAL}
     if detail:
-        out["annual_per_home_by_level_at_build_out"] = {lv: {
-            "revenue": pct([sum(d["annual_revenue"][lv].values()) / h if h > 0 else 0.0 for d, h in zip(draws, homes)]),
-            "costs": pct([sum(d["annual_costs"][lv].values()) / h if h > 0 else 0.0 for d, h in zip(draws, homes)])} for lv in LEVELS}
+        per = {lv: {"revenue": pct([sum(d["annual_revenue"][lv].values()) / h if h > 0 else 0.0 for d, h in zip(draws, homes)])} for lv in LEVELS}
+        for lv in LOCAL:
+            per[lv]["costs"] = pct([sum(d["annual_costs"][lv].values()) / h if h > 0 else 0.0 for d, h in zip(draws, homes)])
+        per["state"]["note"] = "state revenue only: state costs are not counted"
+        out["annual_per_home_by_level_at_build_out"] = per
     return out
 
 
@@ -564,7 +584,11 @@ def run_scenario(inp: Inputs, spec: dict, params: dict, n: int, root: Path = ROO
 
     # statewide: the main reading and each sensitivity, on the same homes and parameter draws
     mixes = {g: mix_for(spec, inp, g, ext) for g in counties}
-    readings = {"main": {}, **{k: v[0] for k, v in SENSITIVITIES.items()}}
+    reform = spec["key"] != "current_law"
+    # D-356: the new-resident share applies to reform-added homes only (pipeline/fiscal_assumptions.yaml applies_to);
+    # current-law homes are counted gross
+    base = {} if reform else {"attribution": "gross"}
+    readings = {"main": base, **{k: {**base, **v[0]} for k, v in SENSITIVITIES.items()}}
     u = stratified(n, rng("homes", fips, spec["key"], "state"))
     fq, clq = quantile_fn(state_q), quantile_fn(current_law_state)
     r_draws: dict = {k: [] for k in readings}
@@ -581,7 +605,11 @@ def run_scenario(inp: Inputs, spec: dict, params: dict, n: int, root: Path = ROO
         s_homes.append(h)
     s_draws = r_draws["main"]
     sens = {k: {"label": SENSITIVITIES[k][1], "changes": SENSITIVITIES[k][0], **summarise_reading(r_draws[k])} for k in SENSITIVITIES}
-    basis = {"main (net-new, average cost)": "main", "gross, average cost": "gross_attribution", "net-new, marginal cost": "marginal_cost", "gross, marginal cost": "gross_marginal"}
+    by_attr = {"default": "net_new" if reform else "gross",
+               "net_new": summarise_reading(r_draws["main"]) if reform else "not applied: current-law homes are not reform-added homes, so every resident is counted (gross)",
+               "gross": summarise_reading(r_draws["gross_attribution"]),
+               "note": "the net-new reading counts the assumed share of residents and pupils new to the county; the gross reading counts all of them and bounds costs from above"}
+    basis = {"default (net-new for reforms, gross for current law; average cost)": "main", "gross, average cost": "gross_attribution", "net-new, marginal cost": "marginal_cost", "gross, marginal cost": "gross_marginal"}
     rng_out = {}
     for lv in LEVELS:
         per = {lab: summarise_reading(r_draws[k])["annual_costs_at_build_out"][lv] for lab, k in basis.items()}
@@ -592,7 +620,8 @@ def run_scenario(inp: Inputs, spec: dict, params: dict, n: int, root: Path = ROO
            "note": "homes drawn from the run's stored quantiles (the published runs keep quantiles, not their draws)"},
            "home_mix": {"rule": spec["mix"], "statewide": {k: round(v, 4) for k, v in mix_for(spec, inp, None, ext).items()}},
            "fee_treatment": spec["fee"], **({"fee_benchmark": fee_cut} if fee_cut else {}), **({"bill_definition": spec["bill_definition"]} if spec.get("bill_definition") else {}),
-           "state": {**summarise(s_draws, s_homes, detail=True), "sensitivities": sens, "costs_range_across_attribution_and_cost_basis": rng_out},
+           "state": {**summarise(s_draws, s_homes, detail=True), "by_attribution": by_attr, "sensitivities": sens,
+                     "costs_range_across_attribution_and_cost_basis": rng_out},
            "counties": {}}
     cl_county = {g: c["current_law_homes_five_year"] for g, c in inp.d["counties"].items() if c.get("current_law_homes_five_year")}
     for g in counties:
@@ -600,16 +629,19 @@ def run_scenario(inp: Inputs, spec: dict, params: dict, n: int, root: Path = ROO
         fq = quantile_fn(county_q[g])
         clq = quantile_fn(cl_county[g]) if g in cl_county else None
         mix = mixes[g]
-        draws, homes = [], []
+        draws, gdraws, homes = [], [], []
         for i in range(n):
             h = fq(u[i])
-            acc = zero()
-            scale_add(acc, per_home(inp, g, params[g][i], mix, spec["fee"], fee_cut), h)
-            if clq:
-                fee_given_up(acc, clq(u[i]))
-            draws.append(acc)
+            for opts, sink in ((base, draws), ({"attribution": "gross"}, gdraws)):
+                acc = zero()
+                scale_add(acc, per_home(inp, g, params[g][i], mix, spec["fee"], fee_cut, opts), h)
+                if clq:
+                    fee_given_up(acc, clq(u[i]))
+                sink.append(acc)
             homes.append(h)
-        out["counties"][g] = {"name": inp.d["counties"][g]["name"], **summarise(draws, homes, detail=False)}
+        g_read = summarise_reading(gdraws)
+        out["counties"][g] = {"name": inp.d["counties"][g]["name"], **summarise(draws, homes, detail=False),
+                              "gross_reading": {k: g_read[k] for k in ("annual_revenue_at_build_out", "annual_costs_at_build_out")}}
     return out
 
 
@@ -658,7 +690,7 @@ def parameter_table(inp: Inputs) -> list[dict]:
         w = (c.get("cog") or {}).get("population") or 0
         for lv, tm in t.items():
             if tm:
-                for f in ("cost_average", "other_revenue_average", "cost_marginal", "other_revenue_marginal", "residential_share"):
+                for f in ("cost_aid_fixed", "other_revenue_aid_fixed", "cost_with_aid", "other_revenue_with_aid", "cost_marginal", "residential_share"):
                     if tm.get(f) is not None:
                         a = used.setdefault((lv, f), [0.0, 0.0])
                         a[0] += tm[f] * w
@@ -714,7 +746,7 @@ def build(fips: str, n: int = DRAWS, root: Path = ROOT) -> dict:
     params = {g: county_params(inp, g, n, shared) for g in sorted(data["counties"])}
     return {
         "what": "Public revenue and service costs that the homes in each published run would bring, by level of government, statewide and by county, P10, P50 and P90 (dollars). Supporting insight: homes are the headline.",
-        "decision": "D-354, revised by D-355", "state_fips": fips, "state_name": data["state_name"], "draws": n, "seed": SEED,
+        "decision": "D-354, revised by D-355 and D-356", "state_fips": fips, "state_name": data["state_name"], "draws": n, "seed": SEED,
         "built_by": f"uv run --frozen python -m pipeline.fiscal --state {fips}" + (f" --draws {n}" if n != DRAWS else ""),
         "inputs": f"validation/fiscal/inputs_{fips}.json",
         "levels": {"state": "the state government", "county": "the county government", "municipality": "cities, boroughs and townships (and their authorities, for fees)",
@@ -729,27 +761,31 @@ def build(fips: str, n: int = DRAWS, root: Path = ROOT) -> dict:
         "formulas": FORMULAS, "parameters": parameter_table(inp), "not_available": not_available(inp), "cautions": CAUTIONS,
         "crosscheck_school_millage": crosscheck(data),
         "closure": closure(inp),
+        "default_reading": "net-new for reform-added homes (gross for current-law homes), average cost, aid not counted where the state treats it as fixed, full district cost per pupil; the gross reading is stored beside it (by_attribution, and gross_reading for each county)",
         "scenarios": {s["key"]: run_scenario(inp, s, params, n, root) for s in specs},
     }
 
 
 def closure(inp: Inputs) -> dict:
-    """The average existing home in each county, on the method's own inputs: what it pays each local level (ACS median
-    real estate taxes B25103 times the level's share of property tax; for the municipality, plus the transfer tax on the
-    median value B25077 at the owner turnover rate) against what the method costs it (net cost per resident times
-    persons per home, all homes; for schools, net cost per pupil times public-school pupils per home, all homes).
-    gap = (revenue - cost) / revenue; the statewide gap is weighted by residents. Tolerance from
-    pipeline/fiscal_assumptions.yaml, set before the results were seen."""
+    """Consistency check, not validation: it confirms that revenue and costs are assembled on one basis for the average
+    existing home, and it cannot detect errors in aid, in attribution (who is new) or in average versus marginal cost.
+    For each county and local level, with aid at its average on both sides (existing homes do receive aid): revenue =
+    ACS median real estate taxes (B25103) times the level's share of property tax (for the municipality, plus the
+    transfer tax on the median value B25077 at the owner turnover rate), plus other revenue with aid per resident times
+    persons per home (all homes; schools: per pupil times pupils per home); cost = cost with aid per resident (or per
+    pupil, residential share 1) times the same persons (or pupils). Two forms: gap over all revenue (tested against the
+    tolerance in pipeline/fiscal_assumptions.yaml) and gap over property tax (reported, no pass or fail). Statewide
+    gaps are weighted by residents."""
     tol = inp.assumptions["closure"]["tolerance"]
     pums = inp.pums or {}
     allh = pums.get("all_homes")
     q = (pums.get("owner_turnover_per_year") or {}).get("est")
     rtt_l = inp.rate("realty_transfer_tax_local")
-    out = {"what": closure.__doc__.split("\n")[0] + " ...", "method": " ".join(closure.__doc__.split()), "tolerance": tol, "levels": {}}
+    out = {"what": "consistency check of the average existing home (not validation)", "method": " ".join(closure.__doc__.split()), "tolerance_all_revenue_form": tol, "levels": {}}
     if not allh:
         out["not_available"] = "ACS PUMS not available for this state"
         return out
-    rows: dict = {lv: [] for lv in ("county", "municipality", "school_district")}
+    rows: dict = {lv: [] for lv in LOCAL}
     for g, c in sorted(inp.d["counties"].items()):
         cg = c.get("cog") or {}
         tax = (c["acs"].get("b25103") or {}).get("est")
@@ -760,25 +796,30 @@ def closure(inp: Inputs) -> dict:
         for lv in rows:
             if not nc.get(lv) or not cg.get(f"{lv}_general_spending"):
                 continue
-            rev = tax * cg.get(f"{lv}_property_tax", 0) / ptot
+            prop = tax * cg.get(f"{lv}_property_tax", 0) / ptot
             if lv == "municipality" and rtt_l is not None and q is not None and inp.rtt_split and (c["acs"].get("b25077") or {}).get("est"):
-                rev += c["acs"]["b25077"]["est"] * q * rtt_l * inp.rtt_split["municipality"]
+                prop += c["acs"]["b25077"]["est"] * q * rtt_l * inp.rtt_split["municipality"]
             per = allh["pupils_per_home"]["est"] if lv == "school_district" else allh["persons_per_home"]["est"]
-            rev += nc[lv]["other_revenue_average"] * per
-            cost = nc[lv]["cost_average"] * per
-            if rev > 0:
-                rows[lv].append((g, (rev - cost) / rev, cg.get("population") or 0, round(rev), round(cost)))
+            rev = prop + nc[lv]["other_revenue_with_aid"] * per
+            cost = nc[lv]["cost_with_aid"] * per
+            if rev > 0 and prop > 0:
+                rows[lv].append((g, (rev - cost) / rev, (rev - cost) / prop, cg.get("population") or 0, round(rev), round(prop), round(cost)))
     for lv, r in rows.items():
         if not r:
             out["levels"][lv] = None
             continue
-        w = sum(x[2] for x in r)
-        gap = sum(x[1] * x[2] for x in r) / w
-        gs = sorted(x[1] for x in r)
-        k = lambda p: gs[min(len(gs) - 1, int(p * (len(gs) - 1) + 0.5))]  # noqa: E731
-        out["levels"][lv] = {"statewide_gap_weighted_by_residents": round(gap, 4), "county_gap_p10": round(k(0.1), 4), "county_gap_p50": round(k(0.5), 4),
-                             "county_gap_p90": round(k(0.9), 4), "counties": len(r), "within_tolerance": abs(gap) <= tol,
-                             "by_county": {x[0]: {"gap": round(x[1], 4), "revenue_per_home": x[3], "cost_per_home": x[4]} for x in r}}
+        w = sum(x[3] for x in r)
+
+        def stats(i):
+            gs = sorted(x[i] for x in r)
+            k = lambda p: gs[min(len(gs) - 1, int(p * (len(gs) - 1) + 0.5))]  # noqa: E731
+            return {"statewide_gap_weighted_by_residents": round(sum(x[i] * x[3] for x in r) / w, 4), "county_gap_p10": round(k(0.1), 4),
+                    "county_gap_p50": round(k(0.5), 4), "county_gap_p90": round(k(0.9), 4)}
+        a_form, p_form = stats(1), stats(2)
+        out["levels"][lv] = {"counties": len(r), "gap_over_all_revenue": {**a_form, "within_tolerance": abs(a_form["statewide_gap_weighted_by_residents"]) <= tol},
+                             "gap_over_property_tax": {**p_form, "note": "reported only, no pass or fail"},
+                             "by_county": {x[0]: {"gap_over_all_revenue": round(x[1], 4), "gap_over_property_tax": round(x[2], 4), "revenue_per_home": x[4],
+                                                  "property_tax_per_home": x[5], "cost_per_home": x[6]} for x in r}}
     return out
 
 
