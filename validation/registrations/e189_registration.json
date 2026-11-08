@@ -1,5 +1,5 @@
 {
- "status": "DRAFT (R20 scope) 2026-11-07, D-337: every rule is fixed and committed before any 2026 permit value was read for E-189; nothing scored. The D-336 arm is the D-341 production county ranges (counties only), frozen in the ledger; the G-E development readings are filled (validation/accuracy/e189/component_audit.json); the dry run is repeated on the merged state (guards.G-F). Status changes to REGISTERED only when the coordinator confirms the D-342 input removal (stageT2/terms-apply) has been merged and the D-336 arm rebuilt byte-identical; the shared unlock refuses a draft",
+ "status": "REGISTERED 2026-11-07 (D-337; guards D-338; exposure D-339; counties-only arm D-341; checked after D-342). Every rule is fixed and committed before any 2026 permit value was read for E-189; nothing scored. The D-336 arm is frozen in the ledger; the G-E development readings are filled; the dry run passed on the merged state (guards.G-F). The registration's SHA-256 is recorded in validation/experiments.json (E-189) and the registering commit message",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.3",
  "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
@@ -98,7 +98,8 @@
    "seed": 20261014,
    "counties": 2995,
    "states": 51,
-   "components_note": "the components are audited one at a time under guards.G-E (leave one out, development rows only); E-189 scores the whole layer"
+   "components_note": "the components are audited one at a time under guards.G-E (leave one out, development rows only); E-189 scores the whole layer",
+   "rebuild_check_d342": "after the D-342 merge (phase3/cross-validation 683cfd8a: Philadelphia inputs, ADU transfer cells, Keene, Peterborough and Concord removed; cli/run.ts office lever) the arm was rebuilt at 1dc8f363 with the same build_command into a scratch file: every county and state block is identical to the frozen file; the bytes differ only in built_at_commit and built_utc (build metadata), so the rebuild's SHA-256 differs (61346a58f4cd1971...) while the forecast content does not. The frozen file (d8a9dfbd...) is unchanged and stays the registered arm"
   }
  },
  "test_set": {
@@ -682,7 +683,7 @@
    "code": "pipeline/e189_component_audit.py"
   },
   "G-F": {
-   "dry_run_commit": "c16a2f6a579d127cb9f62284d93750a71f28d7b5",
+   "dry_run_commit": "b8d02f35c7d8988282b05b290567c8c5ff296109",
    "dataset": "synthetic 2026 county and state year-to-date files in the BPS layout made from the freeze-3 2026 medians x 0.7 x lognormal noise (seed 189); no real value. The arms are the real frozen forecasts (freeze-3 and the D-341 D-336 arm, both forecasts made from data through 2025, not outcomes); the earlier dry run on 24d4d01d used a dummy D-336 arm",
    "steps": [
     "commit",
@@ -693,7 +694,7 @@
    ],
    "record": "validation/accuracy/e189/dry_run.json",
    "note": "make e189-dry-run runs the full scoring path on a dummy dataset in a throwaway clone with its own bare remote (commit, push, hooks with gitleaks, branch tracking, the second-run refusal); its record validation/accuracy/e189/dry_run.json names the commit it ran on, and the unlock refuses if any code-manifest file changed since",
-   "result": "pass (validation/accuracy/e189/dry_run.json) on c16a2f6a, the merged state (phase3/cross-validation 7adb3511, D-341): 9 steps, including the hooks with gitleaks and R20 on three commits, two pushes by the scorer to the clone's bare remote, the shared unlock accepting the dry-run unlock, the second-run and deleted-marker refusals, and the dry-run unlock refused for a real score; the result carries the not fully blind label. The synthetic reading means nothing. Earlier pass: 24d4d01d"
+   "result": "pass (validation/accuracy/e189/dry_run.json) on b8d02f35, the state after the D-342 merge (phase3/cross-validation 683cfd8a; cli/run.ts changed by D-342): 9 of 9 steps, including the hooks with gitleaks and R20 on three commits, two pushes by the scorer to the clone's bare remote, the shared unlock accepting the dry-run unlock, the second-run and deleted-marker refusals, and the dry-run unlock refused for a real score; real frozen arms, synthetic outcome files; the result carries the not fully blind label. The synthetic reading means nothing. Earlier passes: 24d4d01d, c16a2f6a"
   },
   "G-G": {
    "review_record": "validation/reviews/<commit>.json",

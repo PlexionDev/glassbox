@@ -1,9 +1,9 @@
 {
  "experiment": "E-189",
  "result": "pass",
- "commit": "c16a2f6a579d127cb9f62284d93750a71f28d7b5",
+ "commit": "b8d02f35c7d8988282b05b290567c8c5ff296109",
  "branch": "stageE189/ytd-reg",
- "ran_utc": "2026-11-08T03:40:07+00:00",
+ "ran_utc": "2026-11-08T04:54:33+00:00",
  "what": "pipeline/e189_score.py dry-run: the full scoring path on a dummy dataset in a throwaway clone with a bare remote",
  "code_manifest": {
   "pipeline/e189_score.py": "745f5ddea472028872c004924b1bf680ef930d4e91714e815e66293a28a7ae40",
@@ -19,13 +19,13 @@
   "pipeline/scoring_unlock.py": "a2a96d9cafaf4b5d10e067df27da8600aae79ef5184c66149b740834c5bd5ef5",
   "pipeline/per_phase.py": "ae2efc1c2773845a32bc87903ef328939343f354a4e11d7464f0f689608640f3",
   "tools/prereg_lint.py": "585d62155aca59352af00ab708be29a1475a4cd3645dd49b1da54e1dce392f3c",
-  "cli/run.ts": "6cf21f67526aec50bb68fe62856c8e3a168df8ac1385835d37c1d3d943f3b354"
+  "cli/run.ts": "3986ed4339e565d1159affd482fbe951c69909244ab36d7b1b3288fb0cd3beb5"
  },
  "forecast_freeze3_sha256": "4a34307afc367b12701e44a5044611af3cbfdc822e989ccc08868b8e2c93e215",
  "shares_sha256": "8a95d290cb5f506eeca08acbb5a42f6b0489eb4b66b9f3f748206b0e1c9c7005",
  "d336_arm": "real",
  "forecast_d336_sha256": "d8a9dfbd198ac8f452a584ef57cfe0a9367f89bad48afdc8cc854669187ef179",
- "registration_sha256": "5cbaaa1bfc6995bf46b33fa01307b86a1f5f8edcc56b31527ea7fabccbd6aa36",
+ "registration_sha256": "6d4b46c3c4990d38c2de49a16b10b407933269542ba21162d3bdad721b13229c",
  "dummy_result": {
   "month": 9,
   "rows": {
@@ -47,7 +47,7 @@
   {
    "step": "commit and push through the hooks (Rules Gate with gitleaks and the R20 lint)",
    "ok": true,
-   "detail": "2c4cd8497da73e243d8f9353c5a6753c0b9f144d"
+   "detail": "6764db5fb614275ec62ef0d894d3c84c18796ce7"
   },
   {
    "step": "unlock refused before the review record and unlock exist",
@@ -57,7 +57,7 @@
   {
    "step": "unlock commit through the hooks (gitleaks on the SHA-256 manifest); the shared unlock accepts it",
    "ok": true,
-   "detail": "b178f9a8ed8f2d0ea2fa1d73724416751237c54a valid\n"
+   "detail": "604ec35ef894fcfd1b0c6ac43b1ea71c136c6657 valid\n"
   },
   {
    "step": "scorer: marker commit and push, outcome read, result commit and push",
@@ -67,7 +67,7 @@
   {
    "step": "marker and result are on the remote branch",
    "ok": true,
-   "detail": "E-189 scored once (dry_run): primary reading inconsistent\nE-189 start marker: the one scoring run has started (scored once; pipeline/e189_score.py)\nE-189 dry run: scoring unlock (mode dry_run)\nE-189 dry run: dummy review record\nE-189 dry run: real D-336 forecast and registration copy\nE-189: D-341 county-only D-336 arm frozen in the ledger; G-E development readings filled; not fully blind label (dr"
+   "detail": "E-189 scored once (dry_run): primary reading inconsistent\nE-189 start marker: the one scoring run has started (scored once; pipeline/e189_score.py)\nE-189 dry run: scoring unlock (mode dry_run)\nE-189 dry run: dummy review record\nE-189 dry run: real D-336 forecast and registration copy\nSearch-tool .ignore for the sealed county-years file and the locked test set, with a coverage test\nMerge origin/pha"
   },
   {
    "step": "a second run is refused (scored once)",
@@ -82,7 +82,7 @@
   {
    "step": "the dry-run unlock never unlocks a real score",
    "ok": true,
-   "detail": "unlock mode is 'dry_run', this run is 'score' (a dry-run unlock never scores, a scoring unlock never dry-runs); validation/accuracy/e189/dry_run.json is not a passing dry run on the unlock's dry_run_commit (G-F); the dry run ran on other code (pipeline/e189_score.py changed since); dry-run again (G-F)"
+   "detail": "unlock mode is 'dry_run', this run is 'score' (a dry-run unlock never scores, a scoring unlock never dry-runs); validation/accuracy/e189/dry_run.json is not a passing dry run on the unlock's dry_run_commit (G-F); the dry run ran on other code (cli/run.ts changed since); dry-run again (G-F)"
   }
  ]
 }
