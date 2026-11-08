@@ -1,5 +1,7 @@
 # E185-SCORING-PLAN.md: how E-185 (the Part A eligible-lot stack) is scored, once, as registered
 
+**Deferred (D-334, Paul, 2026-11-07).** E-185 stays unscored and phase 2 is not started: the hand checks need one independent human reviewer for about 1,020 lot rows (section 5), and none is available; an agent cannot be shown the lots blind, and under the counts-only rule it cannot fetch parcel records. A3 and A4 are INSUFFICIENT EVIDENCE by construction, so E-185 cannot pass. Nothing is unlocked or drawn. Every Part A figure is labelled "next version, not validated (E-185 deferred: no independent reviewer; cannot pass by construction)" (docs/DISCLOSURES.md; docs/MODEL_AND_ASSUMPTIONS.md limit 70). This plan stays as written for a later version.
+
 **Status (2026-11-07, D-330).** Phase 1 only: this plan. Nothing is unlocked or scored. No scoring commit record (`validation/parta/scoring_commit.json`) exists, E-185's `decision` in `validation/experiments.json` is still `pending`, no test-county measured value or parcel id has been read, and no hand-check lot has been drawn. Phase 2 starts only after the plan is reviewed and Paul's three items in section 7 are answered.
 
 **Ruling (D-330, Paul, 2026-11-07, from the win plan), verbatim:** "Score E-185 (eligible-lot stack): Scored once as registered; result reported either way and reflected in the model if it passes." and "Start W1 (gates) and W2 (score E-185) in parallel, and report gate status and the E-185 result before moving on."

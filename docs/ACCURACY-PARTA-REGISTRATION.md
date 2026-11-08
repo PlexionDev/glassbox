@@ -1,6 +1,8 @@
 <!-- glassbox-sources: {"terms": "validation/accuracy/truth_terms_review.json"} -->
 # ACCURACY-PARTA-REGISTRATION.md: registration for the eligible-lot stack (Part A, E-185)
 
+**Deferred (D-334, Paul, 2026-11-07).** E-185 stays unscored: the hand checks need one independent human reviewer for about 1,020 lot rows and none is available (an agent cannot be shown the lots blind, and under the counts-only rule it cannot fetch parcel records), and A3 and A4 are INSUFFICIENT EVIDENCE by construction, so it cannot pass. Nothing is unlocked or drawn; every Part A figure is labelled "next version, not validated (E-185 deferred: no independent reviewer; cannot pass by construction)" (docs/E185-SCORING-PLAN.md).
+
 **Status (2026-10-25, D-290; approved by Paul with two clarifications, D-297).** All ten decisions in §8 are approved. Clarification 2 (counts and statistics only for Part A) is written into §1, and clarification 3 (every judgment value has a plausible range, a registered sensitivity test and a dashboard setting labelled "judgment") is §5a. **E-185 is registered (2026-10-25) under protocol v2.2, with nothing scored:** `validation/registrations/e185_registration.json` (renamed from the draft) and its `validation/experiments.json` entry. Version 2.2 (D-297, decision 8) adds the Part A components to protocol v2 as `eligible_lot_test`, built on version 2.1 (D-294), with 2.1 archived byte for byte. No model number, golden, assumption or production output changed, and no data file was downloaded. It is scored once, after the Part C audit fixes the usable counties.
 
 **What this covers.** The first instruction of `docs/GLASSBOX-ACCURACY-SPEC.md`, Part A half:

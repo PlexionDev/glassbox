@@ -33,8 +33,8 @@ A private dry run of every contest eligibility gate (docs/CHALLENGE_SPEC.md, "El
 | 7 | Bring integration onto the default branch so Dependabot, the dependency graph and the SPDX SBOM export see the real manifests (main is 1,403 commits behind and lacks the app and pypdf) | Merge to `main`, or Settings, General, Default branch | Free |
 | 8 | Close or redo the five open Dependabot version pull requests #6 to #10 (against `main`) | Pull requests | Free |
 | 9 | Dependency graph on and the SPDX SBOM exported | Insights, Dependency graph | Free; on by default for public repositories |
-| 10 | Data ruling: submit without the 15 unclear-terms truth rows and the WPRDC-read counts, or clear them (gate 9) | Decision | None |
-| 11 | Confirm the Anthropic plan whose terms cover the AI-assisted work (gate 10) | Decision | None |
+| 10 | Data ruling: submit without the 15 unclear-terms truth rows and the WPRDC-read counts, or clear them (gate 9). **Ruled (D-334, 2026-11-07): dropped**; see docs/DISCLOSURES.md and limits 60, 67 and 68 | Decision | None |
+| 11 | Confirm the Anthropic plan whose terms cover the AI-assisted work (gate 10). **Ruled (D-334, 2026-11-07): Paul's individual Claude Max plan, so the consumer terms, under which the user owns the outputs**; see docs/DISCLOSURES.md | Decision | None |
 
 Nothing on this list needs money if the scans wait for the public release. The only paid route to run them earlier would be moving the repository into a GitHub organization on a paid plan with GitHub Secret Protection and GitHub Code Security; it is not recommended and not needed for the gates.
 

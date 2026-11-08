@@ -4,19 +4,45 @@
  "total": 3,
  "states": {
   "33": {
-   "status": "match",
-   "report": "match",
-   "seconds": 2.5
+   "status": "accepted (E-189)",
+   "report": "accepted (E-189)",
+   "changed": {
+    "missing_middle_benchmark_five_year_p50": [
+     742,
+     691
+    ]
+   },
+   "seconds": 3.8
   },
   "42": {
-   "status": "match",
-   "report": "match",
-   "seconds": 6.2
+   "status": "accepted (E-189)",
+   "report": "accepted (E-189)",
+   "changed": {
+    "adu_benchmark_five_year_p50": [
+     3299,
+     3204
+    ],
+    "missing_middle_benchmark_five_year_p50": [
+     5761,
+     5782
+    ]
+   },
+   "seconds": 8.7
   },
   "44": {
-   "status": "match",
-   "report": "match",
-   "seconds": 1.2
+   "status": "accepted (E-189)",
+   "report": "accepted (E-189)",
+   "changed": {
+    "adu_benchmark_five_year_p50": [
+     336,
+     338
+    ],
+    "missing_middle_benchmark_five_year_p50": [
+     920,
+     899
+    ]
+   },
+   "seconds": 1.6
   }
  }
 }
