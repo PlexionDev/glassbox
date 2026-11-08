@@ -2196,3 +2196,21 @@ sources:
       documents after December 31, 2026.
     limitations: >-
       County-wide ratio; assessment levels vary within a county.
+
+  - id: fiscal_cbp_jobs
+    name: County Business Patterns 2023, county file, for jobs per county (the residential share of local spending, residents over residents plus jobs)
+    publisher: U.S. Census Bureau
+    fiscal_only: true
+    url: https://www2.census.gov/programs-surveys/cbp/datasets/2023/
+    files: "cbp23co.zip"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "CBP 2023"
+    access_date: 2026-11-08
+    access_method: http_download
+    cleaning: >-
+      All-industry rows (NAICS "------") by county; mid-March employment as published (noise-infused).
+    limitations: >-
+      Private employers only (government and self-employed left out), so jobs lean low and the residential share leans
+      high.

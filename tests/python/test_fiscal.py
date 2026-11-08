@@ -21,8 +21,14 @@ def _synthetic() -> dict:
         "name": "Test County", "market_value_new_home": 400_000, "property_tax_rate": 0.02,
         "acs": {"b25077": {"est": 1, "se": 0}, "b25103": {"est": 1, "se": 0}, "b25107": {"est": 1, "se": 0}},
         "bps": {str(y): bps_year for y in range(2020, 2025)},
-        "cog": {"county_property_tax": 20, "municipality_property_tax": 20, "school_district_property_tax": 60,
-                "county_service_spending": 1_000_000, "municipality_service_spending": 2_000_000, "population": 1000},
+        "cog": {"county_property_tax": 200_000, "municipality_property_tax": 200_000, "school_district_property_tax": 600_000, "municipality_transfer_tax": 50_000,
+                "county_general_spending": 1_200_000, "county_general_revenue": 1_100_000, "county_debt_issued": 150_000, "county_debt_retired": 50_000,
+                "county_variable_spending": 300_000, "county_intergovernmental_revenue": 400_000,
+                "municipality_general_spending": 2_000_000, "municipality_general_revenue": 2_000_000, "municipality_variable_spending": 800_000,
+                "municipality_intergovernmental_revenue": 500_000,
+                "school_district_general_spending": 3_000_000, "school_district_general_revenue": 3_000_000, "school_district_intergovernmental_revenue": 1_500_000,
+                "population": 1000},
+        "jobs": 1000,
         "school": {"pupils": 100, "current_spending": 2_000_000, "revenue": 2_000_000, "state_revenue": 800_000, "local_revenue": 1_000_000, "federal_revenue": 200_000},
         "fee_per_home": {"p10": 5000, "p50": 5000, "p90": 5000}, "current_law_homes_five_year": {"p10": 1000, "p50": 1000, "p90": 1000},
     }
@@ -43,10 +49,23 @@ def _synthetic() -> dict:
     }
 
 
-def _one_home(mix, fee_mode="documented", fee_cut=None):
+def _one_home(mix, fee_mode="documented", fee_cut=None, opts=None):
     inp = F.Inputs(_synthetic())
     p = F.county_params(inp, "99001", 1)[0]
-    return F.per_home(inp, "99001", p, mix, fee_mode, fee_cut), p
+    p["new_local"], p["school_marginal"] = 0.5, 0.4  # fixed for hand computation
+    return F.per_home(inp, "99001", p, mix, fee_mode, fee_cut, opts), p
+
+
+def test_per_unit_terms_by_hand():
+    t = F.per_unit_terms(_synthetic()["counties"]["99001"])
+    res = 1000 / 2000
+    assert t["county"]["cost_average"] == pytest.approx(res * (1_200_000 - 100_000) / 1000)  # net new borrowing set apart
+    assert t["county"]["other_revenue_average"] == pytest.approx(res * (1_100_000 - 200_000) / 1000)
+    assert t["county"]["cost_marginal"] == pytest.approx(res * 300_000 / 1000)
+    assert t["county"]["other_revenue_marginal"] == pytest.approx(res * (900_000 - 400_000) / 1000)
+    assert t["municipality"]["other_revenue_average"] == pytest.approx(res * (2_000_000 - 200_000 - 50_000) / 1000)  # transfer tax counted directly
+    assert t["school_district"]["cost_average"] == pytest.approx(res * 3_000_000 / 100)  # per pupil
+    assert t["school_district"]["other_revenue_average"] == pytest.approx(res * 2_400_000 / 100)
 
 
 def test_formulas_single_family():
@@ -61,11 +80,28 @@ def test_formulas_single_family():
     assert rev["school_district"]["property_tax"] == pytest.approx(400_000 * 0.02 * 0.6)
     assert rev["state"]["realty_transfer_tax_on_resales"] == pytest.approx(400_000 * 0.05 * 0.01)
     assert rev["municipality"]["realty_transfer_tax_on_resales"] == pytest.approx(400_000 * 0.05 * 0.01 * 0.5)
-    assert cst["county"]["services_for_residents"] == pytest.approx(2.0 * 1000)
-    assert cst["municipality"]["services_for_residents"] == pytest.approx(2.0 * 2000)
-    assert cst["state"]["services_for_residents"] == pytest.approx(2.0 * 500)  # highways only
-    assert cst["school_district"]["schools_local_share"] == pytest.approx(0.5 * 20_000 * 0.5)
-    assert cst["state"]["schools_state_share"] == pytest.approx(0.5 * 20_000 * 0.4)
+    assert "realty_transfer_tax_on_resales" not in rev["school_district"]  # netted in its other revenue per pupil
+    t = F.per_unit_terms(_synthetic()["counties"]["99001"])
+    assert cst["county"]["services_for_residents"] == pytest.approx(2.0 * 0.5 * t["county"]["cost_average"])
+    assert rev["county"]["other_revenue_per_resident"] == pytest.approx(2.0 * 0.5 * t["county"]["other_revenue_average"])
+    assert cst["school_district"]["schools"] == pytest.approx(0.5 * 0.5 * t["school_district"]["cost_average"])
+    assert cst["state"] == {}  # D-355: no yearly state cost
+
+
+def test_readings_change_only_what_they_name():
+    t = F.per_unit_terms(_synthetic()["counties"]["99001"])
+    main, _ = _one_home({"mm": 1.0})
+    gross, _ = _one_home({"mm": 1.0}, opts={"attribution": "gross"})
+    assert gross["annual_costs"]["county"]["services_for_residents"] == pytest.approx(2 * main["annual_costs"]["county"]["services_for_residents"])
+    assert gross["annual_revenue"]["county"]["property_tax"] == main["annual_revenue"]["county"]["property_tax"]
+    marg, _ = _one_home({"mm": 1.0}, opts={"cost_basis": "marginal"})
+    assert marg["annual_costs"]["county"]["services_for_residents"] == pytest.approx(2.0 * 0.5 * t["county"]["cost_marginal"])
+    assert marg["annual_costs"]["school_district"]["schools"] == pytest.approx(0.5 * 0.5 * t["school_district"]["cost_average"] * 0.4)
+    assert marg["annual_revenue"]["county"]["other_revenue_per_resident"] == pytest.approx(2.0 * 0.5 * t["county"]["other_revenue_marginal"])
+    mkt, _ = _one_home({"mm": 1.0}, opts={"value_basis": "market"})
+    assert mkt["annual_revenue"]["county"]["property_tax"] == pytest.approx(main["annual_revenue"]["county"]["property_tax"] * 400_000 / 300_000)
+    occ, _ = _one_home({"mm": 1.0}, opts={"occupancy": True})
+    assert occ["annual_costs"]["county"]["services_for_residents"] <= main["annual_costs"]["county"]["services_for_residents"]
 
 
 def test_adu_cost_scaling_and_no_adu_fee():
@@ -83,11 +119,13 @@ def test_property_tax_shares_sum_to_the_rate_once():
     assert "property_tax" not in out["annual_revenue"]["state"]
 
 
-def test_transfer_tax_split_counts_the_local_rate_once():
+def test_transfer_tax_local_half_counted_once():
+    """The municipality's half of the local rate is a line; the school district's half is inside its other revenue
+    per pupil (netted from Census of Governments taxes), so it has no line of its own."""
     out, _ = _one_home({"mm": 1.0})
-    local = sum(out["annual_revenue"][lv].get("realty_transfer_tax_on_resales", 0) for lv in ("municipality", "school_district"))
     value = 4_000_000 / 20
-    assert local == pytest.approx(value * 0.05 * 0.01)
+    assert out["annual_revenue"]["municipality"]["realty_transfer_tax_on_resales"] == pytest.approx(value * 0.05 * 0.01 * 0.5)
+    assert "realty_transfer_tax_on_resales" not in out["annual_revenue"]["school_district"]
 
 
 def test_fee_benchmark_replaces_the_documented_fee_line():
@@ -151,7 +189,12 @@ def test_committed_ranges_are_ordered_and_levels_add_up(st):
                 if lines:  # the medians of the lines need not add to the median of the total, but each line is inside the total's level
                     assert set(lines) <= {"property_tax", "realty_transfer_tax_on_resales", "sales_use_tax_on_materials", "local_sales_tax_on_materials",
                                           "income_tax_on_construction_wages", "permit_connection_and_impact_fees", "fees_at_the_benchmark_level_after_the_cut",
-                                          "fees_given_up_on_current_law_homes", "services_for_residents", "schools_local_share", "schools_state_share"}, (key, kind, lv)
+                                          "fees_given_up_on_current_law_homes", "services_for_residents", "schools", "other_revenue_per_resident",
+                                          "other_revenue_per_pupil"}, (key, kind, lv)
+        assert st_["annual_costs_at_build_out"]["state"]["total"]["p90"] == 0, key  # D-355: no yearly state cost
+        assert set(st_["sensitivities"]) == set(F.SENSITIVITIES), key
+        assert all(v["label"] for v in st_["sensitivities"].values())
+        assert set(st_["costs_range_across_attribution_and_cost_basis"]) == set(F.LEVELS)
 
 
 def test_fee_lines_once_per_scenario_in_committed_output():
@@ -170,10 +213,38 @@ def test_pennsylvania_scenarios_present_with_every_level():
     out = json.loads((ROOT / "validation/fiscal/fiscal_42.json").read_text())
     assert {"current_law", "adu_benchmark", "missing_middle_benchmark", "parking_benchmark", "tod_benchmark", "fee_benchmark", "hb2186", "sb1346", "hb2185"} <= set(out["scenarios"])
     for sc in out["scenarios"].values():
-        assert set(sc["state"]["annual_net_at_build_out"]) == {*F.LEVELS, "all_levels"}
+        assert set(sc["state"]["annual_net_by_level_at_build_out"]) == set(F.LEVELS)
         assert len(sc["counties"]) == 67
     assert set(out["formulas"]) and all(isinstance(v, str) and len(v) > 40 for v in out["formulas"].values())
     assert all(p["label"] in ("measured", "estimated", "assumed", "not available") for p in out["parameters"])
+
+
+def test_no_net_across_levels_and_used_parameters_published():
+    for st in STATES:
+        text = (ROOT / f"validation/fiscal/fiscal_{st}.json").read_text()
+        assert '"all_levels"' not in text and "annual_net_at_build_out" not in text
+        out = json.loads(text)
+        ids = {p["id"]: p for p in out["parameters"]}
+        assert "state_service_spending_per_resident" not in ids
+        assert ids["new_resident_share_local"]["label"] == "assumed" and ids["new_resident_share_state"]["label"] == "assumed"
+        assert "county_cost_average" in ids and "school_district_cost_average" in ids
+
+
+@pytest.mark.parametrize("st", STATES)
+def test_closure_average_existing_home(st):
+    """The average existing home nets close to zero at the county, municipal and school levels on the method's own
+    inputs; the tolerance was set in pipeline/fiscal_assumptions.yaml before the results were seen."""
+    import yaml
+    cfg = yaml.safe_load((ROOT / "pipeline/fiscal_assumptions.yaml").read_text())["closure"]
+    assert cfg["set_before_results"] is True and cfg["tolerance"] == 0.25
+    inp = F.Inputs(json.loads((ROOT / f"validation/fiscal/inputs_{st}.json").read_text()))
+    c = F.closure(inp)
+    committed = json.loads((ROOT / f"validation/fiscal/fiscal_{st}.json").read_text())["closure"]
+    assert json.dumps(c, sort_keys=True) == json.dumps(committed, sort_keys=True)
+    for lv in ("county", "municipality", "school_district"):
+        v = c["levels"][lv]
+        assert v and v["counties"] > 10, lv
+        assert abs(v["statewide_gap_weighted_by_residents"]) <= cfg["tolerance"], (st, lv, v["statewide_gap_weighted_by_residents"])
 
 
 def test_deterministic_small_run():
@@ -193,8 +264,8 @@ def test_committed_output_reproduces(st):
 def test_r14_can_anchor_fiscal_numbers(tmp_path):
     from tools import brief_check as B
     out = json.loads((ROOT / "validation/fiscal/fiscal_42.json").read_text())
-    ptr = "/scenarios/hb2186/state/annual_net_at_build_out/all_levels/total/p50"
-    v = out["scenarios"]["hb2186"]["state"]["annual_net_at_build_out"]["all_levels"]["total"]["p50"]
+    ptr = "/scenarios/hb2186/state/annual_costs_at_build_out/school_district/total/p50"
+    v = out["scenarios"]["hb2186"]["state"]["annual_costs_at_build_out"]["school_district"]["total"]["p50"]
     shown = str(v)
     (tmp_path / "validation/fiscal").mkdir(parents=True)
     (tmp_path / "validation/fiscal/fiscal_42.json").write_text(json.dumps(out))

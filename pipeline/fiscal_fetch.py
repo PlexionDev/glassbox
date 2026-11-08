@@ -52,6 +52,7 @@ def planned(state: str) -> list[tuple[str, str, str]]:
             "2022_Individual_Unit_File.zip"),
            ("fiscal_school_finance_2023", f"{W2}/programs-surveys/school-finances/tables/2023/secondary-education-finance/elsec23.txt",
             "elsec23.txt"),
+           ("fiscal_cbp_jobs", f"{W2}/programs-surveys/cbp/datasets/2023/cbp23co.zip", "cbp23co.zip"),
            ("census_econ_census_construction", f"{W2}/programs-surveys/economic-census/data/2022/sector23/EC2223BASIC.zip", "EC2223BASIC.zip")]
     out += [("fiscal_acs5_values", f"{ACS}acsdt5y2024-{t}.dat", f"acsdt5y2024-{t}.dat") for t in ("b25077", "b25103", "b25107")]
     out += [("fiscal_bps_valuation", f"{W2}/econ/bps/County/co{y}a.txt", f"co{y}a.txt") for y in BPS_YEARS]

@@ -46,15 +46,13 @@ Z90 = 1.645  # ACS margins of error are 90 percent intervals
 STATE_NAMES = {"42": "Pennsylvania", "33": "New Hampshire", "44": "Rhode Island", "09": "Connecticut", "18": "Indiana", "20": "Kansas", "40": "Oklahoma"}
 USPS = {"42": "pa", "33": "nh", "44": "ri", "09": "ct", "18": "in", "20": "ks", "40": "ok"}
 
-# Census of Governments function codes (second and third characters of E, F and G item codes) counted as services a
-# household uses where it lives. Left out, and why: 12 elementary and secondary education (counted per pupil instead);
-# 16, 18, 21 higher education; 36 hospitals; 74, 77, 79 public welfare (income-tested and largely federally funded:
-# they depend on who moves in, as do the income and sales taxes residents pay, which are also left out); 45 toll
-# highways, 60 parking, 80 sewerage, 81 solid waste, 90 to 94 liquor stores and utilities (paid by user charges, which
-# are also left out); 01, 03, 87 airports, ports and water transport; 59 natural resources.
-SERVICE_FUNCTIONS = ("04", "05", "23", "24", "25", "29", "31", "32", "44", "50", "52", "61", "62", "66", "89")
-
-HIGHWAYS = ("44",)  # regular highways: the state services counted per resident (see pipeline/fiscal.py STATE_SCOPE)
+# Census of Governments item-code groups (first character) and the codes read on their own (see cog()).
+REVENUE_PREFIXES = ("T", "A", "U", "B", "C", "D")
+INTERGOVERNMENTAL_PREFIXES = ("B", "C", "D")
+SPENDING_PREFIXES = ("E", "F", "G", "I", "J", "L", "M", "S")
+DEBT_ISSUED, DEBT_RETIRED = "2", "3"  # long-term debt issued and retired (item codes 2xx and 3xx)
+TRANSFER_TAX_CODE = "T51"
+VARIABLE_FUNCTIONS = ("24", "44", "61", "62")  # fire, regular highways, parks, police (the marginal-cost sensitivity)
 
 # Building types the calculation uses and the PUMS codes behind them (BLD: 02 one-family detached, 03 attached, 04
 # two homes, 05 three or four, 06 to 09 five or more).
@@ -196,9 +194,17 @@ def bps(fips: str, years) -> tuple[dict, dict, list[dict]]:
 
 # --------------------------------------------------------------------------------------------- Census of Governments
 def cog(fips: str, run_population: dict | None = None) -> tuple[dict, dict, list[dict]]:
-    """By county (and the state government): population, property tax (T01) and service spending (E, F and G item codes
-    of SERVICE_FUNCTIONS; elementary and secondary education left out except in school districts, where only school
-    finance figures are used), summed by level: county (type 1), municipality (2 city and 3 township), school (5)."""
+    """By county and level (county, type 1; municipality, types 2 and 3; school district, type 5) and for the state
+    government: population and, from the item codes (2006 classification manual),
+      general revenue = taxes (T), charges and utility revenue (A), miscellaneous (U) and intergovernmental revenue from
+        the federal (B), state (C) and local (D) governments; insurance trust items and borrowing are not revenue here;
+      property tax = T01; transfer tax = T51 (documentary and stock transfer taxes);
+      non-property revenue = general revenue minus property tax minus transfer tax;
+      general spending = current operations (E), construction (F), other capital outlay (G), interest (I), assistance and
+        subsidies (J) and payments to other governments (L, M, S), every function, utilities included on both sides;
+      long-term debt issued (2xx) and retired (3xx), so spending paid by net new borrowing can be set apart;
+      variable spending = current operations only on fire (24), regular highways (44), parks (61) and police (62).
+    Summed over the governments the Bureau codes to each county."""
     rec = file_record("fiscal_cog_finance_2022", "2022_Individual_Unit_File.zip")
     z = zipfile.ZipFile(RAW / "fiscal_cog_finance_2022" / "2022_Individual_Unit_File.zip")
     names = {Path(n).name: n for n in z.namelist()}
@@ -218,12 +224,22 @@ def cog(fips: str, run_population: dict | None = None) -> tuple[dict, dict, list
         amount = float(line[15:27]) * 1000
         key = "state" if t == "0" else fips + line[3:6]
         lv = level[t]
-        if code == "T01":
-            agg[key][f"{lv}_property_tax"] += amount
-        elif code[0] in "EFG" and code[1:] in SERVICE_FUNCTIONS:
-            agg[key][f"{lv}_service_spending"] += amount
-            if code[1:] in HIGHWAYS:
-                agg[key][f"{lv}_highway_spending"] += amount
+        if code[0] in REVENUE_PREFIXES:
+            agg[key][f"{lv}_general_revenue"] += amount
+            if code == "T01":
+                agg[key][f"{lv}_property_tax"] += amount
+            elif code == TRANSFER_TAX_CODE:
+                agg[key][f"{lv}_transfer_tax"] += amount
+            if code[0] in INTERGOVERNMENTAL_PREFIXES:
+                agg[key][f"{lv}_intergovernmental_revenue"] += amount
+        elif code[0] == DEBT_ISSUED:
+            agg[key][f"{lv}_debt_issued"] += amount
+        elif code[0] == DEBT_RETIRED:
+            agg[key][f"{lv}_debt_retired"] += amount
+        elif code[0] in SPENDING_PREFIXES:
+            agg[key][f"{lv}_general_spending"] += amount
+            if code[0] == "E" and code[1:] in VARIABLE_FUNCTIONS:
+                agg[key][f"{lv}_variable_spending"] += amount
     pop_county = {}
     for k, p in pid.items():
         if k[2] == "1":
@@ -235,10 +251,20 @@ def cog(fips: str, run_population: dict | None = None) -> tuple[dict, dict, list
     state_pop = next(p for k, p in pid.items() if k[2] == "0")
     counties = {g: {**{k: round(v) for k, v in agg[g].items()}, "population": pop_county.get(g), "population_basis": pop_basis.get(g)}
                 for g in sorted(k for k in agg if k != "state")}
-    state = {"state_service_spending": round(agg["state"]["state_service_spending"]), "state_highway_spending": round(agg["state"]["state_highway_spending"]),
-             "state_property_tax": round(agg["state"]["state_property_tax"]),
-             "population": state_pop}
+    state = {"population": state_pop}
     return counties, state, [rec]
+
+
+def jobs(fips: str) -> tuple[dict, list[dict]]:
+    """Mid-March employment by county, all industries (County Business Patterns 2023)."""
+    rec = file_record("fiscal_cbp_jobs", "cbp23co.zip")
+    out = {}
+    with zipfile.ZipFile(RAW / "fiscal_cbp_jobs" / "cbp23co.zip") as z:
+        with z.open(z.namelist()[0]) as f:
+            for row in csv.DictReader(io.TextIOWrapper(f, encoding="latin-1")):
+                if row["fipstate"] == fips and row["naics"].strip() == "------":
+                    out[fips + row["fipscty"]] = int(row["emp"] or 0)
+    return out, [rec]
 
 
 def school_finance(fips: str) -> tuple[dict, list[dict]]:
@@ -274,10 +300,11 @@ def pums(fips: str) -> tuple[dict | None, list[dict], str | None]:
         n = next(x for x in z.namelist() if x.endswith(".csv"))
         h = pl.read_csv(z.read(n), columns=["SERIALNO", "TYPEHUGQ", "NP", "BLD", "YRBLT", "TEN", "MV", "BDSP", "WGTP", *reps],
                         schema_overrides={"SERIALNO": pl.Utf8, "BLD": pl.Utf8, "TEN": pl.Utf8, "MV": pl.Utf8})
-    h = h.filter((pl.col("TYPEHUGQ") == 1) & (pl.col("WGTP") > 0) & (pl.col("NP") > 0))
+    allh = h.filter((pl.col("TYPEHUGQ") == 1) & (pl.col("WGTP") > 0))
+    h = allh.filter(pl.col("NP") > 0)
     with zipfile.ZipFile(pz) as z:
         n = next(x for x in z.namelist() if x.endswith(".csv"))
-        p = pl.read_csv(z.read(n), columns=["SERIALNO", "SCH", "SCHG", "PWGTP", *preps], schema_overrides={"SERIALNO": pl.Utf8})
+        p = pl.read_csv(z.read(n), columns=["SERIALNO", "SCH", "SCHG", "MIG", "MIGSP", "PWGTP", *preps], schema_overrides={"SERIALNO": pl.Utf8})
     pupil = p.filter((pl.col("SCH") == 2) & (pl.col("SCHG") >= 2) & (pl.col("SCHG") <= 14))
     pw = pupil.group_by("SERIALNO").agg([pl.col(c).sum() for c in ["PWGTP", *preps]])
     pw = pw.rename({c: f"K_{c}" for c in ["PWGTP", *preps]})
@@ -300,9 +327,26 @@ def pums(fips: str) -> tuple[dict | None, list[dict], str | None]:
         out[k] = {"homes_weighted": round(d["WGTP"].sum()), "sample_homes": d.height,
                   "persons_per_home": ratio(d, [f"N_{w}" for w in ["WGTP", *reps]], ["WGTP", *reps]),
                   "pupils_per_home": ratio(d, [f"K_{w}" for w in ["PWGTP", *preps]], ["WGTP", *reps])}
-    own = hh.filter(pl.col("TEN").is_in(["1", "2"]))
-    own = own.with_columns([(pl.col(w) * (pl.col("MV") == "1").cast(pl.Int64)).alias(f"M_{w}") for w in ["WGTP", *reps]])
-    out["owner_turnover_per_year"] = ratio(own, [f"M_{w}" for w in ["WGTP", *reps]], ["WGTP", *reps])
+    groups["all_homes"] = pl.lit(True)
+    d = hh.with_columns([(pl.col(w) * pl.col("NP")).alias(f"N_{w}") for w in ["WGTP", *reps]])
+    out["all_homes"] = {"homes_weighted": round(d["WGTP"].sum()), "sample_homes": d.height,
+                        "persons_per_home": ratio(d, [f"N_{w}" for w in ["WGTP", *reps]], ["WGTP", *reps]),
+                        "pupils_per_home": ratio(d, [f"K_{w}" for w in ["PWGTP", *preps]], ["WGTP", *reps])}
+    # vacancy (the occupancy sensitivity): weighted share of homes of the type with no one living there, every vacancy status
+    for k, cond in groups.items():
+        if k == "all_homes":
+            continue
+        d = allh.filter(cond).with_columns([(pl.col(w) * (pl.col("NP") == 0).cast(pl.Int64)).alias(f"V_{w}") for w in ["WGTP", *reps]])
+        out[k]["vacant_share"] = ratio(d, [f"V_{w}" for w in ["WGTP", *reps]], ["WGTP", *reps])
+    for name, ten in (("owner_turnover_per_year", ["1", "2"]), ("renter_turnover_per_year", ["3"])):
+        d = hh.filter(pl.col("TEN").is_in(ten)).with_columns([(pl.col(w) * (pl.col("MV") == "1").cast(pl.Int64)).alias(f"M_{w}") for w in ["WGTP", *reps]])
+        out[name] = ratio(d, [f"M_{w}" for w in ["WGTP", *reps]], ["WGTP", *reps])
+    # reference for the new-resident share: residents of homes built 2020 or later who moved in the last year, share whose
+    # home a year earlier was in another state or abroad (the first link of a moving chain only)
+    newp = p.join(hh.filter(yr >= 2020).select("SERIALNO"), on="SERIALNO", how="inner").filter(pl.col("MIG").is_in([2, 3]))
+    newp = newp.with_columns([(pl.col(w) * ((pl.col("MIG") == 2) | (pl.col("MIGSP").fill_null(int(fips)) != int(fips))).cast(pl.Int64)).alias(f"O_{w}")
+                              for w in ["PWGTP", *preps]])
+    out["movers_into_homes_built_2020_on_from_another_state"] = ratio(newp, [f"O_{w}" for w in ["PWGTP", *preps]], ["PWGTP", *preps])
     return out, [file_record("fiscal_acs_pums", hz.name), file_record("fiscal_acs_pums", pz.name)], None
 
 
@@ -429,12 +473,13 @@ def build(fips: str, full_dir: Path) -> dict:
     run_pop = {c["geoid"]: (c.get("population") or {}).get("2025") for c in (run.get("demographics") or {}).get("counties", [])}
     cog_c, cog_s, cog_recs = cog(fips, run_pop)
     sch, sch_recs = school_finance(fips)
+    jb, jb_recs = jobs(fips)
     pm, pm_recs, pm_why = pums(fips)
     ec, ec_recs = econ_census(fips)
     rt, rt_recs = rates(fips)
     counties = {}
     for g, c in rc.items():
-        counties[g] = {**c, "acs": acs.get(g, {}), "bps": bps_c.get(g), "cog": cog_c.get(g), "school": sch.get(g)}
+        counties[g] = {**c, "acs": acs.get(g, {}), "bps": bps_c.get(g), "cog": cog_c.get(g), "school": sch.get(g), "jobs": jb.get(g)}
     ca = bps_s.get("06")  # California: the reference the model's ADU cost per square foot comes from
     return {
         "what": "Committed inputs of the fiscal calculation (pipeline/fiscal.py). Aggregates only; every block names its source files with SHA-256.",
@@ -446,7 +491,7 @@ def build(fips: str, full_dir: Path) -> dict:
         "rates": rt, "rates_not_available": None if rt else "not available: no published rates recorded for this state in pipeline/fiscal_rates.yaml",
         "adu_cost": adu_params(),
         "crosscheck_school_millage": school_millage_check(fips, {g: c["name"] for g, c in rc.items()}),
-        "files": acs_recs + bps_recs + cog_recs + sch_recs + pm_recs + ec_recs + rt_recs,
+        "files": acs_recs + bps_recs + cog_recs + sch_recs + jb_recs + pm_recs + ec_recs + rt_recs,
         "cautions": COG_CAUTIONS,
     }
 
