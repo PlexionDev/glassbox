@@ -1,13 +1,13 @@
 {
  "experiment": "E-189",
  "result": "pass",
- "commit": "a595fb75d4b9671ac30a56354bc47720350d098d",
+ "commit": "b76c00c90dcd31f71efc65cefb6e21d33bb10fe6",
  "branch": "stageE189/ytd-reg",
- "ran_utc": "2026-11-08T05:57:04+00:00",
+ "ran_utc": "2026-11-08T06:05:24+00:00",
  "what": "pipeline/e189_score.py dry-run: the full scoring path on a dummy dataset in a throwaway clone with a bare remote",
  "code_manifest": {
   "pipeline/__init__.py": "4aaffbf10a8e032b9cc980107db8d37eadf3f8857c4347c761c005936015c5b9",
-  "pipeline/e189_score.py": "1e279c3e1166849445830d103fbc8b0757e979663f73459662dbe39d785ab56f",
+  "pipeline/e189_score.py": "257d9d8a0627e396c068e2cfb495f9bfbbb4179674fd1d708c3d7025860f80b3",
   "pipeline/e189_unlock.py": "102c9c4052d087edd927b788f35735264bedc05f7e6fe17901105921a0c15165",
   "pipeline/e189_shares.py": "ca9016a64f9f43d7fe357b7702472d96ffbaf1a558222ac88faec9e5be9261be",
   "pipeline/e189_forecasts.py": "6cbab1f6676207fdd22e898d3a05d694bf84f00409800676b076e13d54c375f3",
@@ -32,7 +32,7 @@
  "shares_sha256": "8a95d290cb5f506eeca08acbb5a42f6b0489eb4b66b9f3f748206b0e1c9c7005",
  "d336_arm": "real",
  "forecast_d336_sha256": "d8a9dfbd198ac8f452a584ef57cfe0a9367f89bad48afdc8cc854669187ef179",
- "registration_sha256": "1d39f1b3867a0854853733497ea85c7bce12a7e22700d6fe88036f19ddd1db87",
+ "registration_sha256": "edb341237934637d00a409b818b19ba16406812b4b536636512e21270b697de7",
  "dummy_result": {
   "month": 9,
   "rows": {
@@ -54,7 +54,7 @@
   {
    "step": "commit and push through the hooks (Rules Gate with gitleaks and the R20 lint)",
    "ok": true,
-   "detail": "2a23013907c564266c3eaa79811b23931b9619e2"
+   "detail": "089ed3ffe53e046f55d404c0e2d7af6213050ad6"
   },
   {
    "step": "unlock refused before the review record and unlock exist",
@@ -69,7 +69,7 @@
   {
    "step": "review and unlock commit with the co-author line and an appended AI-USE-LOG row through the hooks (R11, gitleaks on the SHA-256 manifest), pushed; the shared unlock accepts it",
    "ok": true,
-   "detail": "f4b417d82d1a769341813a78e61f15b55cde0c79 valid\n"
+   "detail": "35fc5d8eab7aec07e60333c6de0391154399efcb valid\n"
   },
   {
    "step": "an AI-USE-LOG edit that is not an append is refused by the shared unlock",
@@ -84,12 +84,12 @@
   {
    "step": "tree clean through download and parse; archive off (nothing under data/archive, manifest untouched); URL, UTC time, bytes and SHA-256 recorded; listings and M in the marker",
    "ok": true,
-   "detail": "{\"clean\": true, \"archive_new_files\": 0, \"outcome\": {\"month\": 9, \"files\": {\"County\": {\"file\": \"co2609y.txt\", \"url\": \"https://www2.census.gov/econ/bps/County/co2609y.txt\", \"posted\": \"2026-10-28 08:00\", \"fetched_utc\": \"2026-11-08T05:56:57+00:00\", \"bytes\": 243666, \"sha256\": \"7c54c4ed44fe414235e8391cb401ac41318d50707ab9d4acfa113ff62ddc2cb5\", \"path\": \"data/raw_asof/e189/County/co2609y.txt\"}, \"State\": {\"file\": \"st2609y.txt\", \"url\": \"https://www2.census.gov/econ/bps/State/st2609y.txt\", \"posted\": \"2026-10-28 08:00\", \"fetched_utc\": \"2026-11-08T05:56:57+00:00\", \"bytes\": 4251, \"sha256\": \"ab2b1d0fbad6492bc"
+   "detail": "{\"clean\": true, \"archive_new_files\": 0, \"outcome\": {\"month\": 9, \"files\": {\"County\": {\"file\": \"co2609y.txt\", \"url\": \"https://www2.census.gov/econ/bps/County/co2609y.txt\", \"posted\": \"2026-10-28 08:00\", \"fetched_utc\": \"2026-11-08T06:05:16+00:00\", \"bytes\": 243666, \"sha256\": \"7c54c4ed44fe414235e8391cb401ac41318d50707ab9d4acfa113ff62ddc2cb5\", \"path\": \"data/raw_asof/e189/County/co2609y.txt\"}, \"State\": {\"file\": \"st2609y.txt\", \"url\": \"https://www2.census.gov/econ/bps/State/st2609y.txt\", \"posted\": \"2026-10-28 08:00\", \"fetched_utc\": \"2026-11-08T06:05:16+00:00\", \"bytes\": 4251, \"sha256\": \"ab2b1d0fbad6492bc"
   },
   {
    "step": "marker and result are on the remote branch",
    "ok": true,
-   "detail": "E-189 scored once (dry_run): primary reading inconsistent\nE-189 start marker: the one scoring run has started (scored once; pipeline/e189_score.py)\nE-189 dry run: review record and scoring unlock (mode dry_run)\nE-189 dry run: real D-336 forecast and registration copy\nE-189 amendment 2 machinery: AI-USE-LOG rows may be appended after the reviewed commit; R1 zero-row guard\nMerge origin/phase3/cross-"
+   "detail": "E-189 scored once (dry_run): primary reading inconsistent\nE-189 start marker: the one scoring run has started (scored once; pipeline/e189_score.py)\nE-189 dry run: review record and scoring unlock (mode dry_run)\nE-189 dry run: real D-336 forecast and registration copy\nE-189 amendment 2 recorded (D-344, machinery only); dry-run co-author line without an address literal\nE-189 amendment 2 machinery: A"
   },
   {
    "step": "a second run is refused (scored once)",
