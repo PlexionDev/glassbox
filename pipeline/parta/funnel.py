@@ -325,7 +325,7 @@ def main() -> None:
     res = run(inp, central)
     doc = {
         "what": "Part A eligible-lot funnel L0 to L8, Pennsylvania, per county and state, proxy mode (next version beside model-freeze-3; E-185 registration; D-319)",
-        "status": "E-185 not scored: no eligible_lot_result run, hand-check sheets not filled in, no test-county measured value read; every step is 'not validated' until the score; the headline count (decision 9) is not set before scoring",
+        "status": "next version, not validated (E-185 deferred: no independent reviewer; cannot pass by construction). E-185 not scored (deferred, D-334): no eligible_lot_result run, hand-check sheets not filled in, no test-county measured value read; every step is 'not validated' until the score; the headline count (decision 9) is not set before scoring",
         "draws": inp.draws, "seed": SEED, "l0_seed": inp.l0["seed"],
         "counting_rule": "R_k = L_(k-1) x q_k; L_k = L_(k-1) - R_k; proxy shares independent within a county (labelled); stand-alone = L0 x q_k",
         "bills": {b: {"housing_type": BILLS[b]} for b in BILLS},

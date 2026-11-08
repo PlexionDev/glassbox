@@ -1,9 +1,9 @@
 {
- "generated": "2026-11-07T19:43:24",
+ "generated": "2026-11-07T20:54:05",
  "run_ids": {
-  "42": "f81dc9c0b5e7",
+  "42": "41529c7b4383",
   "42_counties": 67,
-  "33": "372f22d3400b",
+  "33": "f7ec1f4ed969",
   "33_counties": 10
  },
  "rows": [
@@ -11,7 +11,7 @@
    "area": "Range honesty",
    "metric": "Eligible lots: held-out counties inside their 80% range (production's state-pooled ranges, E-119)",
    "target": "70–90%",
-   "value": 0.793,
+   "value": 0.795,
    "status": "meets",
    "source": "validation/eligible_lots_validation.json",
    "detail": {
@@ -20,16 +20,16 @@
      "coverage": 0.795
     },
     "suburban": {
-     "n": 73,
-     "coverage": 0.795
+     "n": 71,
+     "coverage": 0.803
     },
     "urban": {
-     "n": 8,
-     "coverage": 0.75
+     "n": 7,
+     "coverage": 0.714
     },
     "all": {
-     "n": 193,
-     "coverage": 0.793
+     "n": 190,
+     "coverage": 0.795
     }
    },
    "coverage_level": 80
@@ -38,7 +38,7 @@
    "area": "Range honesty",
    "metric": "Lot room: held-out counties inside their 80% range",
    "target": "70–90%",
-   "value": 0.774,
+   "value": 0.766,
    "status": "meets",
    "source": "validation/eligible_lots_validation.json",
    "detail": {
@@ -47,16 +47,16 @@
      "coverage": 0.788
     },
     "suburban": {
-     "n": 77,
-     "coverage": 0.779
+     "n": 76,
+     "coverage": 0.763
     },
     "urban": {
-     "n": 9,
-     "coverage": 0.556
+     "n": 8,
+     "coverage": 0.5
     },
     "all": {
-     "n": 199,
-     "coverage": 0.774
+     "n": 197,
+     "coverage": 0.766
     }
    },
    "coverage_level": 80
@@ -736,7 +736,7 @@
    "area": "Bias",
    "metric": "Eligible lots: median signed log error by county type",
    "target": "within ±10% every type",
-   "value": 0.057,
+   "value": 0.054,
    "status": "meets",
    "source": "validation/eligible_lots_validation.json",
    "detail": {
@@ -745,12 +745,12 @@
      "median_signed": 0.005
     },
     "suburban": {
-     "n": 73,
-     "median_signed": -0.003
+     "n": 71,
+     "median_signed": -0.005
     },
     "urban": {
-     "n": 8,
-     "median_signed": 0.057
+     "n": 7,
+     "median_signed": 0.054
     }
    }
   },
@@ -942,7 +942,7 @@
    "area": "Component accuracy",
    "metric": "Eligible lots: typical (median absolute) hide-one-county error",
    "target": "≤ 6%",
-   "value": 0.0491,
+   "value": 0.0495,
    "status": "meets",
    "source": "validation/eligible_lots_validation.json",
    "detail": {
@@ -961,7 +961,7 @@
      {
       "county": "Richmond (Staten Island), NY",
       "class": "urban",
-      "error": -0.3626
+      "error": -0.357
      }
     ]
    }
@@ -970,7 +970,7 @@
    "area": "Component accuracy",
    "metric": "Lot room: typical hide-one-county error (share points)",
    "target": "report with worst cases",
-   "value": 0.0227,
+   "value": 0.0219,
    "status": "reported",
    "source": "validation/eligible_lots_validation.json",
    "detail": {
@@ -978,17 +978,17 @@
      {
       "county": "Queens, NY",
       "class": "urban",
-      "error": -0.6305
+      "error": -0.6442
      },
      {
       "county": "Richmond (Staten Island), NY",
       "class": "urban",
-      "error": -0.5043
+      "error": -0.51
      },
      {
       "county": "Pacific, WA",
       "class": "rural",
-      "error": -0.3515
+      "error": -0.3513
      }
     ]
    }
@@ -997,23 +997,23 @@
    "area": "Component accuracy",
    "metric": "Zoning share (borrowed from siblings): typical hide-one-state error (share points)",
    "target": "report with worst cases",
-   "value": 0.239,
+   "value": 0.224,
    "status": "reported",
    "source": "validation/zoning_validation.json",
    "detail": {
     "all": {
-     "n": 40,
-     "typical_abs": 0.239,
-     "rmse": 0.394,
-     "p10": -0.726,
-     "p90": 0.239
-    },
-    "county": {
      "n": 38,
      "typical_abs": 0.224,
-     "rmse": 0.3856,
-     "p10": -0.726,
-     "p90": 0.224
+     "rmse": 0.4135,
+     "p10": -0.75,
+     "p90": 0.218
+    },
+    "county": {
+     "n": 36,
+     "typical_abs": 0.224,
+     "rmse": 0.4062,
+     "p10": -0.75,
+     "p90": 0.218
     },
     "town": {
      "n": 2,
@@ -1169,28 +1169,28 @@
    "area": "Speed",
    "metric": "Full state build, command line (production draws, sensitivity panel computed)",
    "target": "PA build < 2 min (Paul, D-064 amendment)",
-   "value": 59.7,
+   "value": 57.6,
    "status": "meets",
    "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 59.7,
+     "total_s": 57.6,
      "draws": 5000,
-     "peak_rss_mb": 1661,
+     "peak_rss_mb": 1636,
      "slowest_phase": {
       "phase": "assemble and write output",
-      "ms": 34898,
-      "heap_mb": 171
+      "ms": 33856,
+      "heap_mb": 121
      }
     },
     "33": {
-     "total_s": 29.3,
+     "total_s": 25.1,
      "draws": 5000,
-     "peak_rss_mb": 1133,
+     "peak_rss_mb": 1161,
      "slowest_phase": {
       "phase": "assemble and write output",
-      "ms": 20292,
-      "heap_mb": 174
+      "ms": 16442,
+      "heap_mb": 140
      }
     }
    }

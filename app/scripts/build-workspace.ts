@@ -68,8 +68,10 @@ export function extractYearly(key: string, d318File: string): YearlyBlockFile {
   const t = buf.toString("utf8");
   const i = t.lastIndexOf(YEARLY_TAIL);
   if (i < 0 || !t.endsWith("\n}\n")) throw new Error(`${d318File}: no trailing yearly_outputs field`);
-  // D-336: a published run may already carry its own yearly block (its file is then the D-318 run itself)
-  if (sha(t.slice(0, i) + "\n}\n") !== ref.run_json_sha256 && sha(buf) !== ref.run_json_sha256) throw new Error(`${d318File}: without yearly_outputs it is not the published run file`);
+  // D-334: since production writes yearly_outputs itself (D-318), a published run may already carry its block; then the
+  // block is read from the published run file itself (the "rerun" is that same file, byte for byte).
+  const carries = sha(buf) === ref.run_json_sha256;
+  if (!carries && sha(t.slice(0, i) + "\n}\n") !== ref.run_json_sha256) throw new Error(`${d318File}: without yearly_outputs it is not the published run file`);
   const text = t.slice(i + YEARLY_TAIL.length, t.length - 3);
   const block = JSON.parse(text) as Json;
   if (yearlyText(block) !== text) throw new Error(`${d318File}: the block does not print back to its own text`);
@@ -106,9 +108,9 @@ export function buildWorkspace(outputsDir: string) {
     const yf = JSON.parse(ybuf.toString("utf8")) as YearlyBlockFile;
     if (yf.run_id !== ref.run_id || yf.published_run_sha256 !== ref.run_json_sha256) throw new Error(`${yrel}: not the yearly block of run ${ref.run_id}`);
     if (sha(yearlyText(yf.yearly_outputs)) !== yf.yearly_text_sha256) throw new Error(`${yrel}: block differs from its recorded text hash`);
-    const own = yf.d318_run_sha256 === ref.run_json_sha256; // D-336: the published run carries this block itself
-    if (!own && sha(buf.toString("utf8").slice(0, -3) + YEARLY_TAIL + yearlyText(yf.yearly_outputs) + "\n}\n") !== yf.d318_run_sha256) throw new Error(`${yrel}: the published run plus this block is not the D-318 rerun`);
-    if (own && yearlyText(doc.yearly_outputs) !== yearlyText(yf.yearly_outputs)) throw new Error(`${yrel}: the block is not the published run's own yearly_outputs`);
+    const own = buf.toString("utf8");
+    const carries = sha(buf) === yf.d318_run_sha256 && own.endsWith(YEARLY_TAIL + yearlyText(yf.yearly_outputs) + "\n}\n"); // D-334: the run carries its own block
+    if (!carries && sha(own.slice(0, -3) + YEARLY_TAIL + yearlyText(yf.yearly_outputs) + "\n}\n") !== yf.d318_run_sha256) throw new Error(`${yrel}: the published run plus this block is not the D-318 rerun`);
     const y = yf.yearly_outputs;
     if (y.decision !== "D-318" || (y.checks as Json | undefined)?.pass !== true) throw new Error(`${yrel}: no passing D-318 check block`);
     if (JSON.stringify(y.years) !== JSON.stringify(doc.forecast_years)) throw new Error(`${yrel}: years differ from forecast_years`);

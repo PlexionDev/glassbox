@@ -1,5 +1,11 @@
 {
- "label": "diagnostic, not applied",
+ "label": "D-302 diagnostic; removal set (c) applied by D-334",
+ "applied_d334": {
+  "decision": "D-334 (Paul, 2026-11-07): every input whose access terms never cleared is dropped from Glassbox",
+  "applied": "removal set (c): the rows are deleted from validation/eligible_lots_truth.json (field removed_d334) and the eligible-lot validation, eligible_k, the lot-size cap bins and every published run are remade; the refit reproduces after.c_next_version exactly",
+  "before_is": "the committed model-freeze-3 figures",
+  "script": "historical: validation/accuracy/truth_terms_review.py refuses to rerun, since the rows it reviews are no longer in the truth file"
+ },
  "what": "terms class of every row of the D-042 lot-count truth set (validation/eligible_lots_truth.json), the freeze-3 role of each row that does not clear, and the eligible-lot validation (pipeline/eligible_lots.validate, tuning split, no --final) without (a) the restricted rows, (b) the 16 rows that did not clear at the first review and (c) the next version's removal set (D-302)",
  "decision": "D-302 (Paul, 2026-10-26): freeze-3 keeps all 16 rows and discloses them together as one known terms limitation; the next version, shown beside freeze-3, keeps only rows with clear terms; the six unchecked rows were read through the source guard and kept only if they clear",
  "script": "validation/accuracy/truth_terms_review.py",
@@ -416,7 +422,7 @@
   ]
  },
  "next_version": {
-  "label": "diagnostic, not applied",
+  "label": "D-302 diagnostic; removal set (c) applied by D-334",
   "removal_set": "c_next_version",
   "removed": 15,
   "kept_of_the_16": [

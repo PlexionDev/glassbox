@@ -1,4 +1,4 @@
-"""Rules Gate — automated checks R1–R18 from RULES-GATE.md §4a.
+"""Rules Gate: automated checks R1 to R20 from RULES-GATE.md §4a.
 
 What:   One script that blocks a commit (pre-commit hook), a push (CI) or a
         release when the change could break a challenge rule: secrets,
@@ -793,6 +793,37 @@ def r18_no_keys(files: list[str]) -> Result:
     return r
 
 
+# --------------------------------------------------------------------------- R20
+
+
+def _prereg_lint():
+    """tools/prereg_lint.py (the R20 registration lint, D-338), loaded by path: tools/ is not a package."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("prereg_lint", ROOT / "tools/prereg_lint.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def r20_guards(files: list[str]) -> Result:
+    """Every registration from E-189 on carries the test guards G-A to G-G (D-338; docs/TEST-GUARDS.md)."""
+    r = Result("R20", "Registrations carry test guards G-A to G-G")
+    lint = _prereg_lint()
+    counts = {"lint": 0, "grandfathered": 0, "draft": 0}
+    for f in files:
+        if not lint.is_registration(f):
+            continue
+        sc, problems = lint.lint_text(f, read_text(f) or "")
+        counts[sc] += 1
+        for p in problems:
+            r.fail(f"{f}: {p}")
+        if sc == "draft":
+            r.details.append(f"{f}: draft, not linted (the scoring unlock refuses a draft)")
+    if r.status == "PASS":
+        r.details.append(f"{counts['lint']} registrations linted, {counts['grandfathered']} grandfathered (before D-338)")
+    return r
+
+
 # --------------------------------------------------------------------------- main
 
 
@@ -832,7 +863,7 @@ def main() -> int:
         results.append(r11_range(args.commits))
     results += [r12_restricted(files), r13_strategy(files), r14_numbers(),
                 Result("R15", "Economic invariants", "INFO", ["run by `make test`"]),
-                r16_limits(), r17_no_network(), r18_no_keys(files), r19_copy(files)]
+                r16_limits(), r17_no_network(), r18_no_keys(files), r19_copy(files), r20_guards(files)]
     return report(results)
 
 

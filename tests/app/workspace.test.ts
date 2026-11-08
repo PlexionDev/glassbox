@@ -108,7 +108,7 @@ test("next-version funnel: copied from the Part A output; null steps stay null; 
   const { buildNextFunnel, NEXT_FUNNEL_LABEL } = await import("../../app/scripts/build-next-funnel.ts");
   const f = JSON.parse(readFileSync(join(PA, "next_funnel.json"), "utf8")) as NextFunnelFile;
   assert.deepEqual(buildNextFunnel(), f, "the committed extract equals a rebuild from validation/parta/next_version/funnel_pa.json");
-  assert.equal(f.label, "next version, not validated (E-185 unscored)");
+  assert.equal(f.label, "next version, not validated (E-185 deferred: no independent reviewer; cannot pass by construction)");
   assert.equal(f.label, NEXT_FUNNEL_LABEL);
   for (const id of ["hb2186", "sb1346", "hb2185"]) {
     const pick = funnelFor(f, { kind: "state", id: null }, id as "hb2186");

@@ -13,8 +13,8 @@
  "runs": {
   "published_AK": {
    "path": "docs/generated/runs/ak.json",
-   "run_id": "ace7ab1c106f",
-   "sha256": "4c481f056001eefdffa9064af610206d80076cabc646c108dbbb92f316a3cf4a",
+   "run_id": "278e97d0e90f",
+   "sha256": "91f9339dbf47a100fa6b37678a9bf079038b68bf2aff7cb9e30dc47eab0f8752",
    "bytes": 10160,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -22,8 +22,8 @@
   },
   "published_AL": {
    "path": "docs/generated/runs/al.json",
-   "run_id": "fac97e54e5bb",
-   "sha256": "4eb5be096de8565ea9307c83f7a85ab545ea76d2b387c8acc836868ca5b6de83",
+   "run_id": "f1b9fe77de35",
+   "sha256": "0d609db20a48800244abb8479ba1364958278ce02f6190fb0f67129b9eab784f",
    "bytes": 10168,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -31,8 +31,8 @@
   },
   "published_AR": {
    "path": "docs/generated/runs/ar.json",
-   "run_id": "2e94678c1f1d",
-   "sha256": "eef4d5e90400665868d3404dbfbc194ede94b9985dbaeb0cf17f72a05fe7bfb5",
+   "run_id": "ced1f4d13d65",
+   "sha256": "b3af66b709b5b27d587434c711e2eff6e0e384af8f91753d2001cb224cc8f256",
    "bytes": 10167,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -40,8 +40,8 @@
   },
   "published_AZ": {
    "path": "docs/generated/runs/az.json",
-   "run_id": "735c3116abd2",
-   "sha256": "2fb0b8e82ce7584f35be42ca60ba5ab534ae2461ffc063b61f2e3b6cdab4ebaa",
+   "run_id": "eac436ab6743",
+   "sha256": "820440f9342d3434022d026eed2047f65152d763b3bfd3f78ee368d9d38847c0",
    "bytes": 10169,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -49,8 +49,8 @@
   },
   "published_CA": {
    "path": "docs/generated/runs/ca.json",
-   "run_id": "2df915312d36",
-   "sha256": "cea05dba00dc96c28d10b0098202efa36a3b8273c4bae18a7a3f382061592110",
+   "run_id": "612191cf6915",
+   "sha256": "924ae9bab601adc0a8211ad5f11d574f6e1dc8b82c649dc8714c49b055d9ddde",
    "bytes": 10171,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -58,8 +58,8 @@
   },
   "published_CO": {
    "path": "docs/generated/runs/co.json",
-   "run_id": "132d4cd03e32",
-   "sha256": "62a3665083a6eb62587e3d676939f5364081dfc99068c3fc619a149970df1917",
+   "run_id": "3eab115a7f72",
+   "sha256": "862aa0c5f5821716bccdf24b8a6483d31d5ef63a478c2cab9bb02eca2b989820",
    "bytes": 10168,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -67,8 +67,8 @@
   },
   "published_CT": {
    "path": "docs/generated/runs/ct.json",
-   "run_id": "c5f595d44524",
-   "sha256": "f43fbbf402803296e81c2252ae757c2a3da639f174e477bb401f7cbe4d137660",
+   "run_id": "c63ed911c8a6",
+   "sha256": "adb3551cec59789b7264ca1512067d02818c7c63759d0bbdb9326c569b56550a",
    "bytes": 10165,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -76,8 +76,8 @@
   },
   "published_DC": {
    "path": "docs/generated/runs/dc.json",
-   "run_id": "3d394cac8861",
-   "sha256": "2da05935d8e44788ea3dd1e186e7314efe11a83a765bc095df422237ce8db225",
+   "run_id": "d167dafb2d23",
+   "sha256": "5e82214c2e051e5ed0bb181069df542fa34351b595fde216fba7dbbdef887546",
    "bytes": 10162,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -85,8 +85,8 @@
   },
   "published_DE": {
    "path": "docs/generated/runs/de.json",
-   "run_id": "b8916646cb9c",
-   "sha256": "0dd874461afa4214dd21e7b5116132f25b3789900498ca80383cd3765bed7f90",
+   "run_id": "797c40f1372a",
+   "sha256": "cbd40a4e2538f2894d9884bf307d4d9d60f8eeb6f506cb28d4005e577e0ef6f8",
    "bytes": 10165,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -94,8 +94,8 @@
   },
   "published_FL": {
    "path": "docs/generated/runs/fl.json",
-   "run_id": "864503d18b1c",
-   "sha256": "0664f073db9a27753e1de513a645a11759fab05b67a2d80e853da28fa65d9a94",
+   "run_id": "db4700c2f62d",
+   "sha256": "9df09cc5545381cbbb357f9a3550438cabf5e2d5da90710163976e0db67a28ad",
    "bytes": 10172,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -103,8 +103,8 @@
   },
   "published_GA": {
    "path": "docs/generated/runs/ga.json",
-   "run_id": "898b3d5ae4f8",
-   "sha256": "a88725ea9868ebefc77f24d0d0b709196f931b44deaff3625523481be20ba03f",
+   "run_id": "f73c10eb321c",
+   "sha256": "ccb408c6c9319329117fcd2fe81b3ceb7558f21d671c58c5fffd56ed4a32fed0",
    "bytes": 10171,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -112,8 +112,8 @@
   },
   "published_HI": {
    "path": "docs/generated/runs/hi.json",
-   "run_id": "dcc22440c53b",
-   "sha256": "9c9f1756191d98e35f0b06412c8ce3b75ba4126dea7a25dc94a18152ba7e15e3",
+   "run_id": "f6d0c5ecb77a",
+   "sha256": "6359070b58de4accc28ac7b2416a888c9dbe7f452a5f92f596c6a0ba097ff5d8",
    "bytes": 10164,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -121,8 +121,8 @@
   },
   "published_IA": {
    "path": "docs/generated/runs/ia.json",
-   "run_id": "47142da1e0d4",
-   "sha256": "c4a8af5dc403f3bef84992b56094921bb65c5a3068d104f443f0c674cf9ddd53",
+   "run_id": "22afda8093f9",
+   "sha256": "5cfbf7ac4634174e75e328fc337ce2469dda915db861f09a772678ba3f82fd2b",
    "bytes": 10166,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -130,8 +130,8 @@
   },
   "published_ID": {
    "path": "docs/generated/runs/id.json",
-   "run_id": "a98d3686f138",
-   "sha256": "148f743273b38161a1013c83d880011550089e1c7ac23b262895a68697120a38",
+   "run_id": "febd70517f0e",
+   "sha256": "a9321fb5c0ae2171997ea84ffe37ae5ae56fc6a3ba04dec371c853f824d62114",
    "bytes": 10168,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -139,8 +139,8 @@
   },
   "published_IL": {
    "path": "docs/generated/runs/il.json",
-   "run_id": "584e078eebd3",
-   "sha256": "859668f4e85ce7d85adea6c7ec462405eb0cfc21a9314fd0bb904f8e6345cca2",
+   "run_id": "d95b8927b929",
+   "sha256": "aaa0b6fe5553ec2d6f04512e7af93064ebadbcde671b2bc5056f8e3bc22b3dbe",
    "bytes": 10168,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -148,8 +148,8 @@
   },
   "published_IN": {
    "path": "docs/generated/runs/in.json",
-   "run_id": "16de348186b5",
-   "sha256": "84e009c0ad20ecf3645fc275c23c2403bc03049bdf4d16cb266d5a2321418963",
+   "run_id": "d62daf8c5b11",
+   "sha256": "8383782e9240e58186929b162e4f37b3e4eb687a3ac3fc174c5510aa382e0830",
    "bytes": 10168,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -157,8 +157,8 @@
   },
   "published_KS": {
    "path": "docs/generated/runs/ks.json",
-   "run_id": "cab7c560270c",
-   "sha256": "15a413a9cfa6c277ecaf5f40387459b6418c0f69cb549a669016d237686a14ed",
+   "run_id": "be4dc91bd759",
+   "sha256": "3d6faa94d63c7dc95d1d0f838d38b253875e6fac96ffeca116fedf35f59b32ea",
    "bytes": 10165,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -166,8 +166,8 @@
   },
   "published_KY": {
    "path": "docs/generated/runs/ky.json",
-   "run_id": "0bd0cc2d1622",
-   "sha256": "d3fd2e9f0364583c1ee7ad1959d2215f5aa4f321da62ffc46bae530b2cac7ebf",
+   "run_id": "de6710afb3a7",
+   "sha256": "186d33828f01052ea4d477ba6526f39e73761da6158262ec1622265a0c2b44cc",
    "bytes": 10167,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -175,8 +175,8 @@
   },
   "published_LA": {
    "path": "docs/generated/runs/la.json",
-   "run_id": "9501a532d31a",
-   "sha256": "dd3335fb09035d9f45c725eab89096dd758a1f89f77b934220f5e31115cb2e1f",
+   "run_id": "a7c288f34e8c",
+   "sha256": "5481db0ccb53494739b8c03496cc5f0f135d7409c7beeb2ff12accb23bbaf83b",
    "bytes": 10167,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -184,8 +184,8 @@
   },
   "published_MA": {
    "path": "docs/generated/runs/ma.json",
-   "run_id": "d8cbe937d3da",
-   "sha256": "afc902c7d7f0b4e8e6c8696f63fceb205cbf9899a80ff0210ce4f70ca85ba41d",
+   "run_id": "7ba1fee4ae8e",
+   "sha256": "b552053baf0db0f0adf0b69e066b00c130cbeabe5d126d569390ec2386d59163",
    "bytes": 10167,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -193,8 +193,8 @@
   },
   "published_MD": {
    "path": "docs/generated/runs/md.json",
-   "run_id": "6a71c0463095",
-   "sha256": "22eca9b9af5502577d16629d830e2c9d5064387430f0adb68c381017737a3042",
+   "run_id": "a4591429ada8",
+   "sha256": "64bea013706e602d70dcd50c5bfd20dd7a5a4776593977fe041babfb1dd86f9c",
    "bytes": 10167,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -202,8 +202,8 @@
   },
   "published_ME": {
    "path": "docs/generated/runs/me.json",
-   "run_id": "84d3716c3ab5",
-   "sha256": "d89d177c02b15817ac4c57040d70e0391e6abe902c2a573e880a1def167756db",
+   "run_id": "e9af58e1fd3d",
+   "sha256": "6123ce5b0249b07265dc28ddb963c259095d08d5a8f4677be8472c404fd335ab",
    "bytes": 10165,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -211,8 +211,8 @@
   },
   "published_MI": {
    "path": "docs/generated/runs/mi.json",
-   "run_id": "d80d32735e38",
-   "sha256": "bc08f62c168e7341c57076125bc703b6c3e20fb46a8f622eba0fe4eae22f3979",
+   "run_id": "849e0b986f7d",
+   "sha256": "3c9ddd8d671b9da01cb7bbd6e462ab03d69c992e9384f250576cbdb74edebfd5",
    "bytes": 10168,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -220,8 +220,8 @@
   },
   "published_MN": {
    "path": "docs/generated/runs/mn.json",
-   "run_id": "d06260579076",
-   "sha256": "001cb09458b3228fe4abdbd26a0fe66e179ec8f19f60379198de861f869da8f3",
+   "run_id": "38868d02914a",
+   "sha256": "3c8023731251f006fc5054184a3bb6059c92f0c66a60a6dcb9c5f64a2e46e029",
    "bytes": 10169,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -229,8 +229,8 @@
   },
   "published_MO": {
    "path": "docs/generated/runs/mo.json",
-   "run_id": "191953ef233a",
-   "sha256": "fd5611a1a69d86e00f345832799b5daf70c48875457022f797309621e83603d6",
+   "run_id": "2a69c94dca1d",
+   "sha256": "40def77fe6585f3d25f1e2ebacf55f4e7f1e56d907873a73b7054a9eef49f917",
    "bytes": 10169,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -238,8 +238,8 @@
   },
   "published_MS": {
    "path": "docs/generated/runs/ms.json",
-   "run_id": "2761ce0699f8",
-   "sha256": "ec14a881c6462e1a853c109830fa3789e9764ac147b64562dcea041717f874d1",
+   "run_id": "ae610a4f4616",
+   "sha256": "66177d56543f0cd44c688355b876a9b8b1dc1f923a20777d3eacfccb15ece635",
    "bytes": 10165,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -247,8 +247,8 @@
   },
   "published_MT": {
    "path": "docs/generated/runs/mt.json",
-   "run_id": "a6a577fbb7a2",
-   "sha256": "1abb2c007eef14c955196bacef2ab7c51d36c25f5e0d79733430cd9a8a22d287",
+   "run_id": "4ad65e875832",
+   "sha256": "ae85115dbe8da757472d861b7c2a2f736900ac376e78c744a271dd2d1b86c712",
    "bytes": 10164,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -256,8 +256,8 @@
   },
   "published_NC": {
    "path": "docs/generated/runs/nc.json",
-   "run_id": "e06889177da8",
-   "sha256": "982b31ae1e3f89f976681e5a2d8dd790f8cb2300f5dd120c9bc8ae76f28698e6",
+   "run_id": "147b30574c33",
+   "sha256": "6064d73e0ec453e03f72f67cab3d726c4e0eb306cd93305319d3a851313b42af",
    "bytes": 10170,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -265,8 +265,8 @@
   },
   "published_ND": {
    "path": "docs/generated/runs/nd.json",
-   "run_id": "7a6dde42db0f",
-   "sha256": "00a53e03d185a26342403e577ac5e7d6d912e0188ee4e17892fc82801fc52e50",
+   "run_id": "f6e2ea56a384",
+   "sha256": "f726f039e9c9436cac3640611a6d761ad907727ea0ba4127ae7dfe594330350b",
    "bytes": 10163,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -274,8 +274,8 @@
   },
   "published_NE": {
    "path": "docs/generated/runs/ne.json",
-   "run_id": "967dffa54d92",
-   "sha256": "c9ada553f1a51f30f90baeda9fec07e8376f966aa65d36426e1d2843dbd0eeb6",
+   "run_id": "a70dabc89121",
+   "sha256": "a5e9bc6f6e5bdca9b7c1093156ee417e7e9739c483052aa4c64b4c15bf70d6c9",
    "bytes": 10166,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -283,8 +283,8 @@
   },
   "published_NH": {
    "path": "docs/generated/runs/nh.json",
-   "run_id": "372f22d3400b",
-   "sha256": "2ebe9915566592ee1f73fd9b583197aac78205dca8d7f161afed6aa831290478",
+   "run_id": "f7ec1f4ed969",
+   "sha256": "273d2ccfe35d679acbf2fb99f9c851c8fd139f3c84dd15bb0aee18cf41b985d0",
    "bytes": 13544,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -292,8 +292,8 @@
   },
   "published_NJ": {
    "path": "docs/generated/runs/nj.json",
-   "run_id": "1af2dc7d0946",
-   "sha256": "7ce6e171aa043ead590166dc4a6e67c6414c1d9e6849dcb3818429b23c4284ac",
+   "run_id": "d656821beb76",
+   "sha256": "85a4c4afc664f1afb0d220f38c873e3724b9c48b41f47068d26556da24e309c6",
    "bytes": 10168,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -301,8 +301,8 @@
   },
   "published_NM": {
    "path": "docs/generated/runs/nm.json",
-   "run_id": "acf138934252",
-   "sha256": "e454ef3c53a13604482e7ff9cd5baf97406a98b5a6f3c00b7c9424e618e50ae9",
+   "run_id": "68bfa5610f8c",
+   "sha256": "5f7e66fa354dc919d2f7b7cad804452e8ee6c205699e912443fdecc9094077b7",
    "bytes": 10165,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -310,8 +310,8 @@
   },
   "published_NV": {
    "path": "docs/generated/runs/nv.json",
-   "run_id": "8a50f26d43d1",
-   "sha256": "eb9ceca4e4aacdc2affdc8375dc23c9697aa6148809d18eb52131461c0644afd",
+   "run_id": "ae1847bbebe1",
+   "sha256": "206290b05778fe4f0e30336f62e427787143f691baa0895b3159f20a0b60b5b8",
    "bytes": 10168,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -319,8 +319,8 @@
   },
   "published_NY": {
    "path": "docs/generated/runs/ny.json",
-   "run_id": "b6d47d636d57",
-   "sha256": "5d80becd711685ceb0d76e9f997441b568325bb76a946c9cfcf58f5837bddb92",
+   "run_id": "4ca80c549f69",
+   "sha256": "8d84f8813b9d3c5940b0faeab7528b433bf9fa3da72b7b066e240ad4e2026e38",
    "bytes": 10169,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -328,8 +328,8 @@
   },
   "published_OH": {
    "path": "docs/generated/runs/oh.json",
-   "run_id": "106c4b845f67",
-   "sha256": "979c00485322423c9e0e936b03e079088d26c9aedeb49fed231b30c6982c54d1",
+   "run_id": "e48273a05ad9",
+   "sha256": "c1a82275accb39853c55a06a2a15dac8bb7e6aaeaf4f155ab150065900f9fffa",
    "bytes": 10168,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -337,8 +337,8 @@
   },
   "published_OK": {
    "path": "docs/generated/runs/ok.json",
-   "run_id": "a1fe5398d799",
-   "sha256": "a390d0507c44c67a39472bf413b9ac61005bbc369e68420bdef0d2f28f985795",
+   "run_id": "3711844549c5",
+   "sha256": "3cafe5973923f121984c3b0acfde4a318c4a02eec9c5b92dd19cb87139603f44",
    "bytes": 10167,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -346,8 +346,8 @@
   },
   "published_OR": {
    "path": "docs/generated/runs/or.json",
-   "run_id": "722982947308",
-   "sha256": "ee1cde7b061ef4c19c6e29f4f41ae4a0805f99b290beb957960ee90fcba3e946",
+   "run_id": "10f568e47ab0",
+   "sha256": "05b513f6c826aed4bea37c7c14b705d2f3625ea5b1df2ea0025a7a85ea46de7d",
    "bytes": 10167,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -355,17 +355,17 @@
   },
   "published_PA": {
    "path": "docs/generated/runs/pa.json",
-   "run_id": "f81dc9c0b5e7",
-   "sha256": "36cf47a1de51aa94f0a3f1a4902f08587b8ea4ec100bf60023a3a3b5f99f4edc",
-   "bytes": 262203,
+   "run_id": "41529c7b4383",
+   "sha256": "433635b729ba28b4a0a96743aa93d9b4357c725404f621a1bec75da41c4fe81f",
+   "bytes": 262238,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_RI": {
    "path": "docs/generated/runs/ri.json",
-   "run_id": "ae221e3de4fc",
-   "sha256": "aaae217bda7f5787ce894efb3d062acb6157a3821f9427f8425361a4bcfe1336",
+   "run_id": "093cf8e588af",
+   "sha256": "cdbd4feef7d98c54f0a105de63fb2002b5905cab3c03738b1ce866a01f9f946b",
    "bytes": 10162,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -373,8 +373,8 @@
   },
   "published_SC": {
    "path": "docs/generated/runs/sc.json",
-   "run_id": "e63ccb592186",
-   "sha256": "e87b6ad5e9b53da234a982c29f4e0807b5d4522fb02e84c8c5ce708fe9959b35",
+   "run_id": "43c3428f923d",
+   "sha256": "ffa5ca503375a8eb2dd624e8a74ba0978210f72f605f1ac1ff498f035b7643da",
    "bytes": 10168,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -382,8 +382,8 @@
   },
   "published_SD": {
    "path": "docs/generated/runs/sd.json",
-   "run_id": "cb98908ccf14",
-   "sha256": "cebfbb1911c5604de293c4fd61878f0fda14bba47c57a6cb64391f9dae18b362",
+   "run_id": "affa00459620",
+   "sha256": "89731f83abb09a1952aafea723f8ea83585ba49eedd13d7987e3ff538479a7f4",
    "bytes": 10165,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -391,8 +391,8 @@
   },
   "published_TN": {
    "path": "docs/generated/runs/tn.json",
-   "run_id": "e737039f6b0e",
-   "sha256": "3259bdf23599fecbae1d4f0085cde36b8247c6f5aae68ddb8f7825d3c875918f",
+   "run_id": "3ca18da3cceb",
+   "sha256": "0ca06b3bc22024e195af5502a9fb3655ec4fc8c7e9951fbc628978cf6e0f6408",
    "bytes": 10169,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -400,8 +400,8 @@
   },
   "published_TX": {
    "path": "docs/generated/runs/tx.json",
-   "run_id": "4720929ee0d1",
-   "sha256": "13f86047d9b2a16ab82c01c259a1cda5fe5dd185f3050d4e9ab4fc7076917a7c",
+   "run_id": "655fd6ea0b0a",
+   "sha256": "ef8431427ccd80cfdb6059a1eaa27b29302d35759340eb04662f86e0c23f0775",
    "bytes": 10174,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -409,8 +409,8 @@
   },
   "published_UT": {
    "path": "docs/generated/runs/ut.json",
-   "run_id": "b7da12c57c6c",
-   "sha256": "bac1274acb9b740c2347aae238cb3f71ef0da3728f12bb39f488188080e30e79",
+   "run_id": "9eb256044a15",
+   "sha256": "48e38779db8b478a2e55f44e69857087f343461e5a77f67de4b546ce6e4d931e",
    "bytes": 10168,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -418,8 +418,8 @@
   },
   "published_VA": {
    "path": "docs/generated/runs/va.json",
-   "run_id": "ce9445e0e2f2",
-   "sha256": "0c0326ef13894462468c833b62e6061f85fed95ef9865eb012884b3fe9c6bf53",
+   "run_id": "136e4534e2c6",
+   "sha256": "20a0446e0d6b128553784490965fb5558639be4bf7ad028e2db0b624340dc35d",
    "bytes": 10170,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -427,8 +427,8 @@
   },
   "published_VT": {
    "path": "docs/generated/runs/vt.json",
-   "run_id": "44043285cd67",
-   "sha256": "3a23b37e513a930ea7e8534b204340aa5b05e9b5704ad04bda9ce7576c35fdbe",
+   "run_id": "57cfcc277562",
+   "sha256": "92a12bc6a7dacc5b421e0cee6c058ea98e7730c8617e93aa1959b9b77cd46680",
    "bytes": 10163,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -436,8 +436,8 @@
   },
   "published_WA": {
    "path": "docs/generated/runs/wa.json",
-   "run_id": "6e534b617cc1",
-   "sha256": "b174f1a2cccfb0281443963a3ab271056a7bb3af99eeaff968b539432b37c41e",
+   "run_id": "864d42eda3d9",
+   "sha256": "25e0c587ae9dabbc3d18eb12d03429583ca71e58dafaa306582af12068b6b183",
    "bytes": 10168,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -445,8 +445,8 @@
   },
   "published_WI": {
    "path": "docs/generated/runs/wi.json",
-   "run_id": "1af046bdc93d",
-   "sha256": "c54dd954dcd181fc0098ebf38ed440737faec1f18426308871d363a04e125c01",
+   "run_id": "424b60474aa7",
+   "sha256": "0922c20eb56fa9c818ea42bca33b6070c758d410471d46beabb6e33549cb0a24",
    "bytes": 10168,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -454,8 +454,8 @@
   },
   "published_WV": {
    "path": "docs/generated/runs/wv.json",
-   "run_id": "aad853460623",
-   "sha256": "39ef00f373d5daedede89b2fc21f3be66641ef4fac74979dff5394247ecd9421",
+   "run_id": "eaf0566ec64e",
+   "sha256": "e33d3df2cc3b0b4df7081e59db2b37aecf495c85ac5f0f3d3af8abe8ef7edce6",
    "bytes": 10163,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -463,8 +463,8 @@
   },
   "published_WY": {
    "path": "docs/generated/runs/wy.json",
-   "run_id": "d4c86e5c5121",
-   "sha256": "e9fb133c76800e34488d6486d03579eecda342f32ac2259e8389a63c4bc72f23",
+   "run_id": "3842fe70bfc9",
+   "sha256": "fbff185f4b85aacc5e429fd8f9cd32178e9babb07eecea32964f9a126c54dbd6",
    "bytes": 10163,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -472,25 +472,25 @@
   },
   "pa_hb2186": {
    "path": "app-runs/pa-hb2186/run_42.json",
-   "run_id": "e437ce73a59b",
-   "sha256": "8f1c2e6a303df246b5c90943dd45e83f35385bcb2e4708c53fa2d7c4b0b4d543",
-   "bytes": 13325650,
+   "run_id": "5e9ccba3a37c",
+   "sha256": "eaf40fcc1735633c1dac1a430b68712f93adfbc022c8ccc809059e770d65b890",
+   "bytes": 13325831,
    "draws": 5000,
    "basis": "the bill run the committed PA answer bundle was built from (app/scripts/build-bundles.ts)"
   },
   "pa_sb1346": {
    "path": "app-runs/pa-sb1346/run_42.json",
-   "run_id": "f43a0ed06cf3",
-   "sha256": "ebea290d0d1f913f5f612bf6edb70e4fcbe2c6ff895f195fa0a4d1d121647134",
-   "bytes": 13859107,
+   "run_id": "2b5e6eab7e0a",
+   "sha256": "223bae2ada4aa271e63aacc31a37f15b549fc56df6fe7700ea213cf309d25182",
+   "bytes": 13859294,
    "draws": 5000,
    "basis": "the bill run the committed PA answer bundle was built from (app/scripts/build-bundles.ts)"
   },
   "pa_hb2185": {
    "path": "app-runs/pa-hb2185/run_42.json",
-   "run_id": "c5fcb112dc1c",
-   "sha256": "36a62999b2c9f406fe031973a553aa1f8cf8f5e6e1b401f32b62280458589760",
-   "bytes": 12686948,
+   "run_id": "1a99fa0aff9e",
+   "sha256": "150a0b7e797df9b7f518a0e6412dbb24c0ccbc94298521e1f6c70417f661dd08",
+   "bytes": 12687098,
    "draws": 5000,
    "basis": "the bill run the committed PA answer bundle was built from (app/scripts/build-bundles.ts)"
   }
@@ -972,15 +972,15 @@
        "geoid": "42001",
        "name": "Adams County",
        "p10": 15,
-       "p50": 40,
-       "p90": 103
+       "p50": 41,
+       "p90": 105
       },
       {
        "geoid": "42003",
        "name": "Allegheny County",
-       "p10": 146,
-       "p50": 402,
-       "p90": 1054
+       "p10": 124,
+       "p50": 360,
+       "p90": 1003
       },
       {
        "geoid": "42005",
@@ -994,7 +994,7 @@
        "name": "Beaver County",
        "p10": 10,
        "p50": 30,
-       "p90": 77
+       "p90": 78
       },
       {
        "geoid": "42009",
@@ -1007,15 +1007,15 @@
        "geoid": "42011",
        "name": "Berks County",
        "p10": 70,
-       "p50": 182,
-       "p90": 451
+       "p50": 184,
+       "p90": 462
       },
       {
        "geoid": "42013",
        "name": "Blair County",
        "p10": 8,
        "p50": 24,
-       "p90": 73
+       "p90": 75
       },
       {
        "geoid": "42015",
@@ -1027,16 +1027,16 @@
       {
        "geoid": "42017",
        "name": "Bucks County",
-       "p10": 346,
-       "p50": 867,
-       "p90": 2165
+       "p10": 354,
+       "p50": 882,
+       "p90": 2185
       },
       {
        "geoid": "42019",
        "name": "Butler County",
        "p10": 34,
        "p50": 92,
-       "p90": 235
+       "p90": 237
       },
       {
        "geoid": "42021",
@@ -1063,29 +1063,29 @@
        "geoid": "42027",
        "name": "Centre County",
        "p10": 33,
-       "p50": 83,
-       "p90": 208
+       "p50": 84,
+       "p90": 212
       },
       {
        "geoid": "42029",
        "name": "Chester County",
-       "p10": 294,
-       "p50": 751,
-       "p90": 1984
+       "p10": 299,
+       "p50": 761,
+       "p90": 2040
       },
       {
        "geoid": "42031",
        "name": "Clarion County",
        "p10": 2,
        "p50": 6,
-       "p90": 16
+       "p90": 17
       },
       {
        "geoid": "42033",
        "name": "Clearfield County",
        "p10": 4,
        "p50": 11,
-       "p90": 30
+       "p90": 31
       },
       {
        "geoid": "42035",
@@ -1097,37 +1097,37 @@
       {
        "geoid": "42037",
        "name": "Columbia County",
-       "p10": 7,
-       "p50": 19,
+       "p10": 8,
+       "p50": 20,
        "p90": 48
       },
       {
        "geoid": "42039",
        "name": "Crawford County",
        "p10": 6,
-       "p50": 16,
+       "p50": 17,
        "p90": 43
       },
       {
        "geoid": "42041",
        "name": "Cumberland County",
        "p10": 68,
-       "p50": 172,
-       "p90": 425
+       "p50": 171,
+       "p90": 423
       },
       {
        "geoid": "42043",
        "name": "Dauphin County",
-       "p10": 50,
-       "p50": 126,
-       "p90": 316
+       "p10": 51,
+       "p50": 129,
+       "p90": 319
       },
       {
        "geoid": "42045",
        "name": "Delaware County",
        "p10": 80,
-       "p50": 216,
-       "p90": 562
+       "p50": 217,
+       "p90": 566
       },
       {
        "geoid": "42047",
@@ -1139,16 +1139,16 @@
       {
        "geoid": "42049",
        "name": "Erie County",
-       "p10": 8,
-       "p50": 26,
-       "p90": 77
+       "p10": 9,
+       "p50": 31,
+       "p90": 90
       },
       {
        "geoid": "42051",
        "name": "Fayette County",
-       "p10": 6,
+       "p10": 7,
        "p50": 18,
-       "p90": 48
+       "p90": 49
       },
       {
        "geoid": "42053",
@@ -1160,30 +1160,30 @@
       {
        "geoid": "42055",
        "name": "Franklin County",
-       "p10": 25,
-       "p50": 64,
-       "p90": 166
+       "p10": 26,
+       "p50": 65,
+       "p90": 167
       },
       {
        "geoid": "42057",
        "name": "Fulton County",
        "p10": 1,
        "p50": 4,
-       "p90": 10
+       "p90": 11
       },
       {
        "geoid": "42059",
        "name": "Greene County",
        "p10": 2,
        "p50": 5,
-       "p90": 12
+       "p90": 13
       },
       {
        "geoid": "42061",
        "name": "Huntingdon County",
        "p10": 4,
        "p50": 10,
-       "p90": 27
+       "p90": 28
       },
       {
        "geoid": "42063",
@@ -1197,7 +1197,7 @@
        "name": "Jefferson County",
        "p10": 3,
        "p50": 9,
-       "p90": 22
+       "p90": 23
       },
       {
        "geoid": "42067",
@@ -1210,15 +1210,15 @@
        "geoid": "42069",
        "name": "Lackawanna County",
        "p10": 10,
-       "p50": 29,
+       "p50": 30,
        "p90": 81
       },
       {
        "geoid": "42071",
        "name": "Lancaster County",
-       "p10": 106,
-       "p50": 262,
-       "p90": 648
+       "p10": 109,
+       "p50": 265,
+       "p90": 658
       },
       {
        "geoid": "42073",
@@ -1230,23 +1230,23 @@
       {
        "geoid": "42075",
        "name": "Lebanon County",
-       "p10": 25,
+       "p10": 26,
        "p50": 63,
-       "p90": 153
+       "p90": 157
       },
       {
        "geoid": "42077",
        "name": "Lehigh County",
-       "p10": 69,
-       "p50": 175,
-       "p90": 424
+       "p10": 70,
+       "p50": 176,
+       "p90": 428
       },
       {
        "geoid": "42079",
        "name": "Luzerne County",
        "p10": 27,
-       "p50": 69,
-       "p90": 175
+       "p50": 70,
+       "p90": 178
       },
       {
        "geoid": "42081",
@@ -1259,7 +1259,7 @@
        "geoid": "42083",
        "name": "McKean County",
        "p10": 2,
-       "p50": 4,
+       "p50": 5,
        "p90": 12
       },
       {
@@ -1281,14 +1281,14 @@
        "name": "Monroe County",
        "p10": 45,
        "p50": 111,
-       "p90": 276
+       "p90": 279
       },
       {
        "geoid": "42091",
        "name": "Montgomery County",
-       "p10": 391,
-       "p50": 966,
-       "p90": 2363
+       "p10": 390,
+       "p50": 964,
+       "p90": 2357
       },
       {
        "geoid": "42093",
@@ -1301,36 +1301,36 @@
        "geoid": "42095",
        "name": "Northampton County",
        "p10": 89,
-       "p50": 222,
-       "p90": 550
+       "p50": 226,
+       "p90": 561
       },
       {
        "geoid": "42097",
        "name": "Northumberland County",
        "p10": 4,
        "p50": 12,
-       "p90": 32
+       "p90": 33
       },
       {
        "geoid": "42099",
        "name": "Perry County",
        "p10": 6,
        "p50": 17,
-       "p90": 44
+       "p90": 45
       },
       {
        "geoid": "42101",
        "name": "Philadelphia County",
        "p10": 18,
-       "p50": 45,
-       "p90": 113
+       "p50": 46,
+       "p90": 115
       },
       {
        "geoid": "42103",
        "name": "Pike County",
-       "p10": 24,
-       "p50": 61,
-       "p90": 151
+       "p10": 25,
+       "p50": 62,
+       "p90": 153
       },
       {
        "geoid": "42105",
@@ -1342,9 +1342,9 @@
       {
        "geoid": "42107",
        "name": "Schuylkill County",
-       "p10": 7,
+       "p10": 8,
        "p50": 21,
-       "p90": 54
+       "p90": 55
       },
       {
        "geoid": "42109",
@@ -1372,21 +1372,21 @@
        "name": "Susquehanna County",
        "p10": 6,
        "p50": 15,
-       "p90": 38
+       "p90": 39
       },
       {
        "geoid": "42117",
        "name": "Tioga County",
        "p10": 4,
        "p50": 11,
-       "p90": 28
+       "p90": 29
       },
       {
        "geoid": "42119",
        "name": "Union County",
        "p10": 3,
-       "p50": 8,
-       "p90": 24
+       "p50": 9,
+       "p90": 25
       },
       {
        "geoid": "42121",
@@ -1399,29 +1399,29 @@
        "geoid": "42123",
        "name": "Warren County",
        "p10": 2,
-       "p50": 5,
-       "p90": 14
+       "p50": 6,
+       "p90": 15
       },
       {
        "geoid": "42125",
        "name": "Washington County",
        "p10": 22,
-       "p50": 63,
-       "p90": 162
+       "p50": 64,
+       "p90": 166
       },
       {
        "geoid": "42127",
        "name": "Wayne County",
        "p10": 11,
        "p50": 30,
-       "p90": 78
+       "p90": 79
       },
       {
        "geoid": "42129",
        "name": "Westmoreland County",
        "p10": 21,
        "p50": 70,
-       "p90": 197
+       "p90": 200
       },
       {
        "geoid": "42131",
@@ -1433,9 +1433,9 @@
       {
        "geoid": "42133",
        "name": "York County",
-       "p10": 77,
-       "p50": 192,
-       "p90": 463
+       "p10": 80,
+       "p50": 197,
+       "p90": 488
       }
      ]
     },
@@ -1447,15 +1447,15 @@
        "geoid": "42001",
        "name": "Adams County",
        "p10": 15,
-       "p50": 40,
-       "p90": 103
+       "p50": 41,
+       "p90": 105
       },
       {
        "geoid": "42003",
        "name": "Allegheny County",
-       "p10": 146,
-       "p50": 402,
-       "p90": 1054
+       "p10": 124,
+       "p50": 360,
+       "p90": 1003
       },
       {
        "geoid": "42005",
@@ -1469,7 +1469,7 @@
        "name": "Beaver County",
        "p10": 10,
        "p50": 30,
-       "p90": 77
+       "p90": 78
       },
       {
        "geoid": "42009",
@@ -1482,15 +1482,15 @@
        "geoid": "42011",
        "name": "Berks County",
        "p10": 70,
-       "p50": 182,
-       "p90": 451
+       "p50": 184,
+       "p90": 462
       },
       {
        "geoid": "42013",
        "name": "Blair County",
        "p10": 8,
        "p50": 24,
-       "p90": 73
+       "p90": 75
       },
       {
        "geoid": "42015",
@@ -1502,16 +1502,16 @@
       {
        "geoid": "42017",
        "name": "Bucks County",
-       "p10": 346,
-       "p50": 867,
-       "p90": 2165
+       "p10": 354,
+       "p50": 882,
+       "p90": 2185
       },
       {
        "geoid": "42019",
        "name": "Butler County",
        "p10": 34,
        "p50": 92,
-       "p90": 235
+       "p90": 237
       },
       {
        "geoid": "42021",
@@ -1538,29 +1538,29 @@
        "geoid": "42027",
        "name": "Centre County",
        "p10": 33,
-       "p50": 83,
-       "p90": 208
+       "p50": 84,
+       "p90": 212
       },
       {
        "geoid": "42029",
        "name": "Chester County",
-       "p10": 294,
-       "p50": 751,
-       "p90": 1984
+       "p10": 299,
+       "p50": 761,
+       "p90": 2040
       },
       {
        "geoid": "42031",
        "name": "Clarion County",
        "p10": 2,
        "p50": 6,
-       "p90": 16
+       "p90": 17
       },
       {
        "geoid": "42033",
        "name": "Clearfield County",
        "p10": 4,
        "p50": 11,
-       "p90": 30
+       "p90": 31
       },
       {
        "geoid": "42035",
@@ -1572,37 +1572,37 @@
       {
        "geoid": "42037",
        "name": "Columbia County",
-       "p10": 7,
-       "p50": 19,
+       "p10": 8,
+       "p50": 20,
        "p90": 48
       },
       {
        "geoid": "42039",
        "name": "Crawford County",
        "p10": 6,
-       "p50": 16,
+       "p50": 17,
        "p90": 43
       },
       {
        "geoid": "42041",
        "name": "Cumberland County",
        "p10": 68,
-       "p50": 172,
-       "p90": 425
+       "p50": 171,
+       "p90": 423
       },
       {
        "geoid": "42043",
        "name": "Dauphin County",
-       "p10": 50,
-       "p50": 126,
-       "p90": 316
+       "p10": 51,
+       "p50": 129,
+       "p90": 319
       },
       {
        "geoid": "42045",
        "name": "Delaware County",
        "p10": 80,
-       "p50": 216,
-       "p90": 562
+       "p50": 217,
+       "p90": 566
       },
       {
        "geoid": "42047",
@@ -1614,16 +1614,16 @@
       {
        "geoid": "42049",
        "name": "Erie County",
-       "p10": 8,
-       "p50": 26,
-       "p90": 77
+       "p10": 9,
+       "p50": 31,
+       "p90": 90
       },
       {
        "geoid": "42051",
        "name": "Fayette County",
-       "p10": 6,
+       "p10": 7,
        "p50": 18,
-       "p90": 48
+       "p90": 49
       },
       {
        "geoid": "42053",
@@ -1635,30 +1635,30 @@
       {
        "geoid": "42055",
        "name": "Franklin County",
-       "p10": 25,
-       "p50": 64,
-       "p90": 166
+       "p10": 26,
+       "p50": 65,
+       "p90": 167
       },
       {
        "geoid": "42057",
        "name": "Fulton County",
        "p10": 1,
        "p50": 4,
-       "p90": 10
+       "p90": 11
       },
       {
        "geoid": "42059",
        "name": "Greene County",
        "p10": 2,
        "p50": 5,
-       "p90": 12
+       "p90": 13
       },
       {
        "geoid": "42061",
        "name": "Huntingdon County",
        "p10": 4,
        "p50": 10,
-       "p90": 27
+       "p90": 28
       },
       {
        "geoid": "42063",
@@ -1672,7 +1672,7 @@
        "name": "Jefferson County",
        "p10": 3,
        "p50": 9,
-       "p90": 22
+       "p90": 23
       },
       {
        "geoid": "42067",
@@ -1685,15 +1685,15 @@
        "geoid": "42069",
        "name": "Lackawanna County",
        "p10": 10,
-       "p50": 29,
+       "p50": 30,
        "p90": 81
       },
       {
        "geoid": "42071",
        "name": "Lancaster County",
-       "p10": 106,
-       "p50": 262,
-       "p90": 648
+       "p10": 109,
+       "p50": 265,
+       "p90": 658
       },
       {
        "geoid": "42073",
@@ -1705,23 +1705,23 @@
       {
        "geoid": "42075",
        "name": "Lebanon County",
-       "p10": 25,
+       "p10": 26,
        "p50": 63,
-       "p90": 153
+       "p90": 157
       },
       {
        "geoid": "42077",
        "name": "Lehigh County",
-       "p10": 69,
-       "p50": 175,
-       "p90": 424
+       "p10": 70,
+       "p50": 176,
+       "p90": 428
       },
       {
        "geoid": "42079",
        "name": "Luzerne County",
        "p10": 27,
-       "p50": 69,
-       "p90": 175
+       "p50": 70,
+       "p90": 178
       },
       {
        "geoid": "42081",
@@ -1734,7 +1734,7 @@
        "geoid": "42083",
        "name": "McKean County",
        "p10": 2,
-       "p50": 4,
+       "p50": 5,
        "p90": 12
       },
       {
@@ -1756,14 +1756,14 @@
        "name": "Monroe County",
        "p10": 45,
        "p50": 111,
-       "p90": 276
+       "p90": 279
       },
       {
        "geoid": "42091",
        "name": "Montgomery County",
-       "p10": 391,
-       "p50": 966,
-       "p90": 2363
+       "p10": 390,
+       "p50": 964,
+       "p90": 2357
       },
       {
        "geoid": "42093",
@@ -1776,36 +1776,36 @@
        "geoid": "42095",
        "name": "Northampton County",
        "p10": 89,
-       "p50": 222,
-       "p90": 550
+       "p50": 226,
+       "p90": 561
       },
       {
        "geoid": "42097",
        "name": "Northumberland County",
        "p10": 4,
        "p50": 12,
-       "p90": 32
+       "p90": 33
       },
       {
        "geoid": "42099",
        "name": "Perry County",
        "p10": 6,
        "p50": 17,
-       "p90": 44
+       "p90": 45
       },
       {
        "geoid": "42101",
        "name": "Philadelphia County",
        "p10": 18,
-       "p50": 45,
-       "p90": 113
+       "p50": 46,
+       "p90": 115
       },
       {
        "geoid": "42103",
        "name": "Pike County",
-       "p10": 24,
-       "p50": 61,
-       "p90": 151
+       "p10": 25,
+       "p50": 62,
+       "p90": 153
       },
       {
        "geoid": "42105",
@@ -1817,9 +1817,9 @@
       {
        "geoid": "42107",
        "name": "Schuylkill County",
-       "p10": 7,
+       "p10": 8,
        "p50": 21,
-       "p90": 54
+       "p90": 55
       },
       {
        "geoid": "42109",
@@ -1847,21 +1847,21 @@
        "name": "Susquehanna County",
        "p10": 6,
        "p50": 15,
-       "p90": 38
+       "p90": 39
       },
       {
        "geoid": "42117",
        "name": "Tioga County",
        "p10": 4,
        "p50": 11,
-       "p90": 28
+       "p90": 29
       },
       {
        "geoid": "42119",
        "name": "Union County",
        "p10": 3,
-       "p50": 8,
-       "p90": 24
+       "p50": 9,
+       "p90": 25
       },
       {
        "geoid": "42121",
@@ -1874,29 +1874,29 @@
        "geoid": "42123",
        "name": "Warren County",
        "p10": 2,
-       "p50": 5,
-       "p90": 14
+       "p50": 6,
+       "p90": 15
       },
       {
        "geoid": "42125",
        "name": "Washington County",
        "p10": 22,
-       "p50": 63,
-       "p90": 162
+       "p50": 64,
+       "p90": 166
       },
       {
        "geoid": "42127",
        "name": "Wayne County",
        "p10": 11,
        "p50": 30,
-       "p90": 78
+       "p90": 79
       },
       {
        "geoid": "42129",
        "name": "Westmoreland County",
        "p10": 21,
        "p50": 70,
-       "p90": 197
+       "p90": 200
       },
       {
        "geoid": "42131",
@@ -1908,9 +1908,9 @@
       {
        "geoid": "42133",
        "name": "York County",
-       "p10": 77,
-       "p50": 192,
-       "p90": 463
+       "p10": 80,
+       "p50": 197,
+       "p90": 488
       }
      ]
     },
@@ -1929,15 +1929,15 @@
        "geoid": "42001",
        "name": "Adams County",
        "p10": 15,
-       "p50": 40,
-       "p90": 103
+       "p50": 41,
+       "p90": 105
       },
       {
        "geoid": "42003",
        "name": "Allegheny County",
-       "p10": 115,
-       "p50": 318,
-       "p90": 833
+       "p10": 98,
+       "p50": 284,
+       "p90": 795
       },
       {
        "geoid": "42005",
@@ -1951,7 +1951,7 @@
        "name": "Beaver County",
        "p10": 10,
        "p50": 30,
-       "p90": 77
+       "p90": 78
       },
       {
        "geoid": "42009",
@@ -1964,15 +1964,15 @@
        "geoid": "42011",
        "name": "Berks County",
        "p10": 70,
-       "p50": 182,
-       "p90": 451
+       "p50": 184,
+       "p90": 462
       },
       {
        "geoid": "42013",
        "name": "Blair County",
        "p10": 8,
        "p50": 24,
-       "p90": 73
+       "p90": 75
       },
       {
        "geoid": "42015",
@@ -1984,16 +1984,16 @@
       {
        "geoid": "42017",
        "name": "Bucks County",
-       "p10": 346,
-       "p50": 867,
-       "p90": 2165
+       "p10": 354,
+       "p50": 882,
+       "p90": 2185
       },
       {
        "geoid": "42019",
        "name": "Butler County",
        "p10": 34,
        "p50": 92,
-       "p90": 235
+       "p90": 237
       },
       {
        "geoid": "42021",
@@ -2020,29 +2020,29 @@
        "geoid": "42027",
        "name": "Centre County",
        "p10": 33,
-       "p50": 83,
-       "p90": 208
+       "p50": 84,
+       "p90": 212
       },
       {
        "geoid": "42029",
        "name": "Chester County",
-       "p10": 294,
-       "p50": 751,
-       "p90": 1984
+       "p10": 299,
+       "p50": 761,
+       "p90": 2040
       },
       {
        "geoid": "42031",
        "name": "Clarion County",
        "p10": 2,
        "p50": 6,
-       "p90": 16
+       "p90": 17
       },
       {
        "geoid": "42033",
        "name": "Clearfield County",
        "p10": 4,
        "p50": 11,
-       "p90": 30
+       "p90": 31
       },
       {
        "geoid": "42035",
@@ -2054,37 +2054,37 @@
       {
        "geoid": "42037",
        "name": "Columbia County",
-       "p10": 7,
-       "p50": 19,
+       "p10": 8,
+       "p50": 20,
        "p90": 48
       },
       {
        "geoid": "42039",
        "name": "Crawford County",
        "p10": 6,
-       "p50": 16,
+       "p50": 17,
        "p90": 43
       },
       {
        "geoid": "42041",
        "name": "Cumberland County",
        "p10": 68,
-       "p50": 172,
-       "p90": 425
+       "p50": 171,
+       "p90": 423
       },
       {
        "geoid": "42043",
        "name": "Dauphin County",
-       "p10": 50,
-       "p50": 126,
-       "p90": 316
+       "p10": 51,
+       "p50": 129,
+       "p90": 319
       },
       {
        "geoid": "42045",
        "name": "Delaware County",
        "p10": 80,
-       "p50": 216,
-       "p90": 562
+       "p50": 217,
+       "p90": 566
       },
       {
        "geoid": "42047",
@@ -2096,16 +2096,16 @@
       {
        "geoid": "42049",
        "name": "Erie County",
-       "p10": 8,
-       "p50": 26,
-       "p90": 77
+       "p10": 9,
+       "p50": 31,
+       "p90": 90
       },
       {
        "geoid": "42051",
        "name": "Fayette County",
-       "p10": 6,
+       "p10": 7,
        "p50": 18,
-       "p90": 48
+       "p90": 49
       },
       {
        "geoid": "42053",
@@ -2117,30 +2117,30 @@
       {
        "geoid": "42055",
        "name": "Franklin County",
-       "p10": 25,
-       "p50": 64,
-       "p90": 166
+       "p10": 26,
+       "p50": 65,
+       "p90": 167
       },
       {
        "geoid": "42057",
        "name": "Fulton County",
        "p10": 1,
        "p50": 4,
-       "p90": 10
+       "p90": 11
       },
       {
        "geoid": "42059",
        "name": "Greene County",
        "p10": 2,
        "p50": 5,
-       "p90": 12
+       "p90": 13
       },
       {
        "geoid": "42061",
        "name": "Huntingdon County",
        "p10": 4,
        "p50": 10,
-       "p90": 27
+       "p90": 28
       },
       {
        "geoid": "42063",
@@ -2154,7 +2154,7 @@
        "name": "Jefferson County",
        "p10": 3,
        "p50": 9,
-       "p90": 22
+       "p90": 23
       },
       {
        "geoid": "42067",
@@ -2167,15 +2167,15 @@
        "geoid": "42069",
        "name": "Lackawanna County",
        "p10": 10,
-       "p50": 29,
+       "p50": 30,
        "p90": 81
       },
       {
        "geoid": "42071",
        "name": "Lancaster County",
-       "p10": 106,
-       "p50": 262,
-       "p90": 648
+       "p10": 109,
+       "p50": 265,
+       "p90": 658
       },
       {
        "geoid": "42073",
@@ -2187,23 +2187,23 @@
       {
        "geoid": "42075",
        "name": "Lebanon County",
-       "p10": 25,
+       "p10": 26,
        "p50": 63,
-       "p90": 153
+       "p90": 157
       },
       {
        "geoid": "42077",
        "name": "Lehigh County",
-       "p10": 69,
-       "p50": 175,
-       "p90": 424
+       "p10": 70,
+       "p50": 176,
+       "p90": 428
       },
       {
        "geoid": "42079",
        "name": "Luzerne County",
        "p10": 27,
-       "p50": 69,
-       "p90": 175
+       "p50": 70,
+       "p90": 178
       },
       {
        "geoid": "42081",
@@ -2216,7 +2216,7 @@
        "geoid": "42083",
        "name": "McKean County",
        "p10": 2,
-       "p50": 4,
+       "p50": 5,
        "p90": 12
       },
       {
@@ -2238,14 +2238,14 @@
        "name": "Monroe County",
        "p10": 45,
        "p50": 111,
-       "p90": 276
+       "p90": 279
       },
       {
        "geoid": "42091",
        "name": "Montgomery County",
-       "p10": 391,
-       "p50": 966,
-       "p90": 2363
+       "p10": 390,
+       "p50": 964,
+       "p90": 2357
       },
       {
        "geoid": "42093",
@@ -2258,22 +2258,22 @@
        "geoid": "42095",
        "name": "Northampton County",
        "p10": 89,
-       "p50": 222,
-       "p90": 550
+       "p50": 226,
+       "p90": 561
       },
       {
        "geoid": "42097",
        "name": "Northumberland County",
        "p10": 4,
        "p50": 12,
-       "p90": 32
+       "p90": 33
       },
       {
        "geoid": "42099",
        "name": "Perry County",
        "p10": 6,
        "p50": 17,
-       "p90": 44
+       "p90": 45
       },
       {
        "geoid": "42101",
@@ -2285,9 +2285,9 @@
       {
        "geoid": "42103",
        "name": "Pike County",
-       "p10": 24,
-       "p50": 61,
-       "p90": 151
+       "p10": 25,
+       "p50": 62,
+       "p90": 153
       },
       {
        "geoid": "42105",
@@ -2299,9 +2299,9 @@
       {
        "geoid": "42107",
        "name": "Schuylkill County",
-       "p10": 7,
+       "p10": 8,
        "p50": 21,
-       "p90": 54
+       "p90": 55
       },
       {
        "geoid": "42109",
@@ -2329,21 +2329,21 @@
        "name": "Susquehanna County",
        "p10": 6,
        "p50": 15,
-       "p90": 38
+       "p90": 39
       },
       {
        "geoid": "42117",
        "name": "Tioga County",
        "p10": 4,
        "p50": 11,
-       "p90": 28
+       "p90": 29
       },
       {
        "geoid": "42119",
        "name": "Union County",
        "p10": 3,
-       "p50": 8,
-       "p90": 24
+       "p50": 9,
+       "p90": 25
       },
       {
        "geoid": "42121",
@@ -2356,29 +2356,29 @@
        "geoid": "42123",
        "name": "Warren County",
        "p10": 2,
-       "p50": 5,
-       "p90": 14
+       "p50": 6,
+       "p90": 15
       },
       {
        "geoid": "42125",
        "name": "Washington County",
        "p10": 22,
-       "p50": 63,
-       "p90": 162
+       "p50": 64,
+       "p90": 166
       },
       {
        "geoid": "42127",
        "name": "Wayne County",
        "p10": 11,
        "p50": 30,
-       "p90": 78
+       "p90": 79
       },
       {
        "geoid": "42129",
        "name": "Westmoreland County",
        "p10": 21,
        "p50": 70,
-       "p90": 197
+       "p90": 200
       },
       {
        "geoid": "42131",
@@ -2390,9 +2390,9 @@
       {
        "geoid": "42133",
        "name": "York County",
-       "p10": 77,
-       "p50": 192,
-       "p90": 463
+       "p10": 80,
+       "p50": 197,
+       "p90": 488
       }
      ]
     },
@@ -2404,15 +2404,15 @@
        "geoid": "42001",
        "name": "Adams County",
        "p10": 15,
-       "p50": 40,
-       "p90": 103
+       "p50": 41,
+       "p90": 105
       },
       {
        "geoid": "42003",
        "name": "Allegheny County",
-       "p10": 115,
-       "p50": 318,
-       "p90": 833
+       "p10": 98,
+       "p50": 284,
+       "p90": 795
       },
       {
        "geoid": "42005",
@@ -2426,7 +2426,7 @@
        "name": "Beaver County",
        "p10": 10,
        "p50": 30,
-       "p90": 77
+       "p90": 78
       },
       {
        "geoid": "42009",
@@ -2439,15 +2439,15 @@
        "geoid": "42011",
        "name": "Berks County",
        "p10": 70,
-       "p50": 182,
-       "p90": 451
+       "p50": 184,
+       "p90": 462
       },
       {
        "geoid": "42013",
        "name": "Blair County",
        "p10": 8,
        "p50": 24,
-       "p90": 73
+       "p90": 75
       },
       {
        "geoid": "42015",
@@ -2459,16 +2459,16 @@
       {
        "geoid": "42017",
        "name": "Bucks County",
-       "p10": 346,
-       "p50": 867,
-       "p90": 2165
+       "p10": 354,
+       "p50": 882,
+       "p90": 2185
       },
       {
        "geoid": "42019",
        "name": "Butler County",
        "p10": 34,
        "p50": 92,
-       "p90": 235
+       "p90": 237
       },
       {
        "geoid": "42021",
@@ -2495,29 +2495,29 @@
        "geoid": "42027",
        "name": "Centre County",
        "p10": 33,
-       "p50": 83,
-       "p90": 208
+       "p50": 84,
+       "p90": 212
       },
       {
        "geoid": "42029",
        "name": "Chester County",
-       "p10": 294,
-       "p50": 751,
-       "p90": 1984
+       "p10": 299,
+       "p50": 761,
+       "p90": 2040
       },
       {
        "geoid": "42031",
        "name": "Clarion County",
        "p10": 2,
        "p50": 6,
-       "p90": 16
+       "p90": 17
       },
       {
        "geoid": "42033",
        "name": "Clearfield County",
        "p10": 4,
        "p50": 11,
-       "p90": 30
+       "p90": 31
       },
       {
        "geoid": "42035",
@@ -2529,37 +2529,37 @@
       {
        "geoid": "42037",
        "name": "Columbia County",
-       "p10": 7,
-       "p50": 19,
+       "p10": 8,
+       "p50": 20,
        "p90": 48
       },
       {
        "geoid": "42039",
        "name": "Crawford County",
        "p10": 6,
-       "p50": 16,
+       "p50": 17,
        "p90": 43
       },
       {
        "geoid": "42041",
        "name": "Cumberland County",
        "p10": 68,
-       "p50": 172,
-       "p90": 425
+       "p50": 171,
+       "p90": 423
       },
       {
        "geoid": "42043",
        "name": "Dauphin County",
-       "p10": 50,
-       "p50": 126,
-       "p90": 316
+       "p10": 51,
+       "p50": 129,
+       "p90": 319
       },
       {
        "geoid": "42045",
        "name": "Delaware County",
        "p10": 80,
-       "p50": 216,
-       "p90": 562
+       "p50": 217,
+       "p90": 566
       },
       {
        "geoid": "42047",
@@ -2571,16 +2571,16 @@
       {
        "geoid": "42049",
        "name": "Erie County",
-       "p10": 8,
-       "p50": 26,
-       "p90": 77
+       "p10": 9,
+       "p50": 31,
+       "p90": 90
       },
       {
        "geoid": "42051",
        "name": "Fayette County",
-       "p10": 6,
+       "p10": 7,
        "p50": 18,
-       "p90": 48
+       "p90": 49
       },
       {
        "geoid": "42053",
@@ -2592,30 +2592,30 @@
       {
        "geoid": "42055",
        "name": "Franklin County",
-       "p10": 25,
-       "p50": 64,
-       "p90": 166
+       "p10": 26,
+       "p50": 65,
+       "p90": 167
       },
       {
        "geoid": "42057",
        "name": "Fulton County",
        "p10": 1,
        "p50": 4,
-       "p90": 10
+       "p90": 11
       },
       {
        "geoid": "42059",
        "name": "Greene County",
        "p10": 2,
        "p50": 5,
-       "p90": 12
+       "p90": 13
       },
       {
        "geoid": "42061",
        "name": "Huntingdon County",
        "p10": 4,
        "p50": 10,
-       "p90": 27
+       "p90": 28
       },
       {
        "geoid": "42063",
@@ -2629,7 +2629,7 @@
        "name": "Jefferson County",
        "p10": 3,
        "p50": 9,
-       "p90": 22
+       "p90": 23
       },
       {
        "geoid": "42067",
@@ -2642,15 +2642,15 @@
        "geoid": "42069",
        "name": "Lackawanna County",
        "p10": 10,
-       "p50": 29,
+       "p50": 30,
        "p90": 81
       },
       {
        "geoid": "42071",
        "name": "Lancaster County",
-       "p10": 106,
-       "p50": 262,
-       "p90": 648
+       "p10": 109,
+       "p50": 265,
+       "p90": 658
       },
       {
        "geoid": "42073",
@@ -2662,23 +2662,23 @@
       {
        "geoid": "42075",
        "name": "Lebanon County",
-       "p10": 25,
+       "p10": 26,
        "p50": 63,
-       "p90": 153
+       "p90": 157
       },
       {
        "geoid": "42077",
        "name": "Lehigh County",
-       "p10": 69,
-       "p50": 175,
-       "p90": 424
+       "p10": 70,
+       "p50": 176,
+       "p90": 428
       },
       {
        "geoid": "42079",
        "name": "Luzerne County",
        "p10": 27,
-       "p50": 69,
-       "p90": 175
+       "p50": 70,
+       "p90": 178
       },
       {
        "geoid": "42081",
@@ -2691,7 +2691,7 @@
        "geoid": "42083",
        "name": "McKean County",
        "p10": 2,
-       "p50": 4,
+       "p50": 5,
        "p90": 12
       },
       {
@@ -2713,14 +2713,14 @@
        "name": "Monroe County",
        "p10": 45,
        "p50": 111,
-       "p90": 276
+       "p90": 279
       },
       {
        "geoid": "42091",
        "name": "Montgomery County",
-       "p10": 391,
-       "p50": 966,
-       "p90": 2363
+       "p10": 390,
+       "p50": 964,
+       "p90": 2357
       },
       {
        "geoid": "42093",
@@ -2733,22 +2733,22 @@
        "geoid": "42095",
        "name": "Northampton County",
        "p10": 89,
-       "p50": 222,
-       "p90": 550
+       "p50": 226,
+       "p90": 561
       },
       {
        "geoid": "42097",
        "name": "Northumberland County",
        "p10": 4,
        "p50": 12,
-       "p90": 32
+       "p90": 33
       },
       {
        "geoid": "42099",
        "name": "Perry County",
        "p10": 6,
        "p50": 17,
-       "p90": 44
+       "p90": 45
       },
       {
        "geoid": "42101",
@@ -2760,9 +2760,9 @@
       {
        "geoid": "42103",
        "name": "Pike County",
-       "p10": 24,
-       "p50": 61,
-       "p90": 151
+       "p10": 25,
+       "p50": 62,
+       "p90": 153
       },
       {
        "geoid": "42105",
@@ -2774,9 +2774,9 @@
       {
        "geoid": "42107",
        "name": "Schuylkill County",
-       "p10": 7,
+       "p10": 8,
        "p50": 21,
-       "p90": 54
+       "p90": 55
       },
       {
        "geoid": "42109",
@@ -2804,21 +2804,21 @@
        "name": "Susquehanna County",
        "p10": 6,
        "p50": 15,
-       "p90": 38
+       "p90": 39
       },
       {
        "geoid": "42117",
        "name": "Tioga County",
        "p10": 4,
        "p50": 11,
-       "p90": 28
+       "p90": 29
       },
       {
        "geoid": "42119",
        "name": "Union County",
        "p10": 3,
-       "p50": 8,
-       "p90": 24
+       "p50": 9,
+       "p90": 25
       },
       {
        "geoid": "42121",
@@ -2831,29 +2831,29 @@
        "geoid": "42123",
        "name": "Warren County",
        "p10": 2,
-       "p50": 5,
-       "p90": 14
+       "p50": 6,
+       "p90": 15
       },
       {
        "geoid": "42125",
        "name": "Washington County",
        "p10": 22,
-       "p50": 63,
-       "p90": 162
+       "p50": 64,
+       "p90": 166
       },
       {
        "geoid": "42127",
        "name": "Wayne County",
        "p10": 11,
        "p50": 30,
-       "p90": 78
+       "p90": 79
       },
       {
        "geoid": "42129",
        "name": "Westmoreland County",
        "p10": 21,
        "p50": 70,
-       "p90": 197
+       "p90": 200
       },
       {
        "geoid": "42131",
@@ -2865,9 +2865,9 @@
       {
        "geoid": "42133",
        "name": "York County",
-       "p10": 77,
-       "p50": 192,
-       "p90": 463
+       "p10": 80,
+       "p50": 197,
+       "p90": 488
       }
      ]
     },
@@ -2886,85 +2886,85 @@
        "geoid": "42001",
        "name": "Adams County",
        "p10": 21,
-       "p50": 49,
-       "p90": 90
+       "p50": 50,
+       "p90": 91
       },
       {
        "geoid": "42003",
        "name": "Allegheny County",
-       "p10": 51,
-       "p50": 429,
-       "p90": 1039
+       "p10": 43,
+       "p50": 325,
+       "p90": 1026
       },
       {
        "geoid": "42005",
        "name": "Armstrong County",
        "p10": 2,
        "p50": 15,
-       "p90": 52
+       "p90": 53
       },
       {
        "geoid": "42007",
        "name": "Beaver County",
-       "p10": 4,
-       "p50": 40,
-       "p90": 119
+       "p10": 6,
+       "p50": 41,
+       "p90": 121
       },
       {
        "geoid": "42009",
        "name": "Bedford County",
        "p10": 2,
        "p50": 16,
-       "p90": 47
+       "p90": 48
       },
       {
        "geoid": "42011",
        "name": "Berks County",
-       "p10": 23,
-       "p50": 192,
-       "p90": 423
+       "p10": 29,
+       "p50": 198,
+       "p90": 431
       },
       {
        "geoid": "42013",
        "name": "Blair County",
-       "p10": 4,
-       "p50": 36,
-       "p90": 107
+       "p10": 5,
+       "p50": 37,
+       "p90": 110
       },
       {
        "geoid": "42015",
        "name": "Bradford County",
        "p10": 3,
        "p50": 23,
-       "p90": 64
+       "p90": 65
       },
       {
        "geoid": "42017",
        "name": "Bucks County",
-       "p10": 399,
-       "p50": 653,
-       "p90": 1009
+       "p10": 402,
+       "p50": 659,
+       "p90": 1018
       },
       {
        "geoid": "42019",
        "name": "Butler County",
-       "p10": 8,
-       "p50": 66,
-       "p90": 190
+       "p10": 9,
+       "p50": 70,
+       "p90": 194
       },
       {
        "geoid": "42021",
        "name": "Cambria County",
        "p10": 2,
-       "p50": 21,
-       "p90": 80
+       "p50": 22,
+       "p90": 82
       },
       {
        "geoid": "42023",
        "name": "Cameron County",
        "p10": 0,
        "p50": 1,
-       "p90": 3
+       "p90": 4
       },
       {
        "geoid": "42025",
@@ -2977,106 +2977,106 @@
        "geoid": "42027",
        "name": "Centre County",
        "p10": 41,
-       "p50": 85,
-       "p90": 147
+       "p50": 86,
+       "p90": 148
       },
       {
        "geoid": "42029",
        "name": "Chester County",
-       "p10": 61,
-       "p50": 506,
-       "p90": 997
+       "p10": 74,
+       "p50": 523,
+       "p90": 1029
       },
       {
        "geoid": "42031",
        "name": "Clarion County",
        "p10": 1,
        "p50": 11,
-       "p90": 33
+       "p90": 35
       },
       {
        "geoid": "42033",
        "name": "Clearfield County",
        "p10": 3,
-       "p50": 25,
-       "p90": 78
+       "p50": 26,
+       "p90": 80
       },
       {
        "geoid": "42035",
        "name": "Clinton County",
        "p10": 2,
-       "p50": 16,
-       "p90": 40
+       "p50": 15,
+       "p90": 41
       },
       {
        "geoid": "42037",
        "name": "Columbia County",
-       "p10": 3,
-       "p50": 27,
-       "p90": 69
+       "p10": 4,
+       "p50": 28,
+       "p90": 71
       },
       {
        "geoid": "42039",
        "name": "Crawford County",
-       "p10": 4,
-       "p50": 32,
-       "p90": 89
+       "p10": 5,
+       "p50": 33,
+       "p90": 92
       },
       {
        "geoid": "42041",
        "name": "Cumberland County",
-       "p10": 26,
-       "p50": 218,
+       "p10": 31,
+       "p50": 223,
        "p90": 437
       },
       {
        "geoid": "42043",
        "name": "Dauphin County",
-       "p10": 24,
-       "p50": 221,
-       "p90": 444
+       "p10": 31,
+       "p50": 223,
+       "p90": 451
       },
       {
        "geoid": "42045",
        "name": "Delaware County",
-       "p10": 51,
-       "p50": 141,
-       "p90": 291
+       "p10": 47,
+       "p50": 139,
+       "p90": 294
       },
       {
        "geoid": "42047",
        "name": "Elk County",
        "p10": 1,
        "p50": 9,
-       "p90": 28
+       "p90": 29
       },
       {
        "geoid": "42049",
        "name": "Erie County",
-       "p10": 5,
-       "p50": 42,
-       "p90": 145
+       "p10": 6,
+       "p50": 51,
+       "p90": 179
       },
       {
        "geoid": "42051",
        "name": "Fayette County",
        "p10": 5,
-       "p50": 40,
-       "p90": 115
+       "p50": 41,
+       "p90": 116
       },
       {
        "geoid": "42053",
        "name": "Forest County",
        "p10": 2,
-       "p50": 17,
-       "p90": 37
+       "p50": 18,
+       "p90": 38
       },
       {
        "geoid": "42055",
        "name": "Franklin County",
-       "p10": 8,
-       "p50": 76,
-       "p90": 186
+       "p10": 11,
+       "p50": 80,
+       "p90": 187
       },
       {
        "geoid": "42057",
@@ -3095,9 +3095,9 @@
       {
        "geoid": "42061",
        "name": "Huntingdon County",
-       "p10": 1,
+       "p10": 2,
        "p50": 14,
-       "p90": 44
+       "p90": 45
       },
       {
        "geoid": "42063",
@@ -3109,79 +3109,79 @@
       {
        "geoid": "42065",
        "name": "Jefferson County",
-       "p10": 3,
-       "p50": 28,
-       "p90": 64
+       "p10": 4,
+       "p50": 29,
+       "p90": 65
       },
       {
        "geoid": "42067",
        "name": "Juniata County",
        "p10": 1,
-       "p50": 5,
+       "p50": 6,
        "p90": 19
       },
       {
        "geoid": "42069",
        "name": "Lackawanna County",
        "p10": 5,
-       "p50": 43,
-       "p90": 145
+       "p50": 42,
+       "p90": 149
       },
       {
        "geoid": "42071",
        "name": "Lancaster County",
-       "p10": 39,
-       "p50": 310,
-       "p90": 660
+       "p10": 45,
+       "p50": 316,
+       "p90": 668
       },
       {
        "geoid": "42073",
        "name": "Lawrence County",
        "p10": 2,
        "p50": 17,
-       "p90": 57
+       "p90": 60
       },
       {
        "geoid": "42075",
        "name": "Lebanon County",
-       "p10": 10,
-       "p50": 94,
-       "p90": 199
+       "p10": 13,
+       "p50": 97,
+       "p90": 202
       },
       {
        "geoid": "42077",
        "name": "Lehigh County",
-       "p10": 25,
-       "p50": 208,
-       "p90": 422
+       "p10": 29,
+       "p50": 210,
+       "p90": 431
       },
       {
        "geoid": "42079",
        "name": "Luzerne County",
-       "p10": 16,
-       "p50": 131,
-       "p90": 344
+       "p10": 20,
+       "p50": 139,
+       "p90": 355
       },
       {
        "geoid": "42081",
        "name": "Lycoming County",
        "p10": 3,
        "p50": 27,
-       "p90": 85
+       "p90": 88
       },
       {
        "geoid": "42083",
        "name": "McKean County",
-       "p10": 2,
-       "p50": 18,
-       "p90": 47
+       "p10": 3,
+       "p50": 19,
+       "p90": 49
       },
       {
        "geoid": "42085",
        "name": "Mercer County",
        "p10": 4,
-       "p50": 30,
-       "p90": 90
+       "p50": 31,
+       "p90": 92
       },
       {
        "geoid": "42087",
@@ -3193,86 +3193,86 @@
       {
        "geoid": "42089",
        "name": "Monroe County",
-       "p10": 16,
-       "p50": 140,
-       "p90": 303
+       "p10": 21,
+       "p50": 143,
+       "p90": 307
       },
       {
        "geoid": "42091",
        "name": "Montgomery County",
-       "p10": 426,
-       "p50": 690,
-       "p90": 1059
+       "p10": 424,
+       "p50": 685,
+       "p90": 1052
       },
       {
        "geoid": "42093",
        "name": "Montour County",
        "p10": 1,
        "p50": 8,
-       "p90": 20
+       "p90": 21
       },
       {
        "geoid": "42095",
        "name": "Northampton County",
-       "p10": 26,
-       "p50": 231,
-       "p90": 456
+       "p10": 32,
+       "p50": 236,
+       "p90": 469
       },
       {
        "geoid": "42097",
        "name": "Northumberland County",
        "p10": 2,
-       "p50": 18,
-       "p90": 60
+       "p50": 19,
+       "p90": 62
       },
       {
        "geoid": "42099",
        "name": "Perry County",
        "p10": 2,
-       "p50": 14,
-       "p90": 45
+       "p50": 15,
+       "p90": 47
       },
       {
        "geoid": "42101",
        "name": "Philadelphia County",
-       "p10": 69,
-       "p50": 108,
-       "p90": 162
+       "p10": 70,
+       "p50": 109,
+       "p90": 163
       },
       {
        "geoid": "42103",
        "name": "Pike County",
-       "p10": 9,
-       "p50": 74,
-       "p90": 166
+       "p10": 11,
+       "p50": 77,
+       "p90": 172
       },
       {
        "geoid": "42105",
        "name": "Potter County",
        "p10": 2,
-       "p50": 13,
-       "p90": 31
+       "p50": 14,
+       "p90": 32
       },
       {
        "geoid": "42107",
        "name": "Schuylkill County",
-       "p10": 5,
-       "p50": 42,
-       "p90": 117
+       "p10": 6,
+       "p50": 43,
+       "p90": 121
       },
       {
        "geoid": "42109",
        "name": "Snyder County",
-       "p10": 5,
+       "p10": 2,
        "p50": 13,
-       "p90": 25
+       "p90": 37
       },
       {
        "geoid": "42111",
        "name": "Somerset County",
        "p10": 2,
        "p50": 17,
-       "p90": 56
+       "p90": 60
       },
       {
        "geoid": "42113",
@@ -3285,71 +3285,71 @@
        "geoid": "42115",
        "name": "Susquehanna County",
        "p10": 2,
-       "p50": 18,
-       "p90": 50
+       "p50": 19,
+       "p90": 51
       },
       {
        "geoid": "42117",
        "name": "Tioga County",
        "p10": 2,
        "p50": 17,
-       "p90": 46
+       "p90": 47
       },
       {
        "geoid": "42119",
        "name": "Union County",
-       "p10": 2,
-       "p50": 10,
-       "p90": 24
+       "p10": 1,
+       "p50": 6,
+       "p90": 25
       },
       {
        "geoid": "42121",
        "name": "Venango County",
        "p10": 2,
        "p50": 14,
-       "p90": 41
+       "p90": 42
       },
       {
        "geoid": "42123",
        "name": "Warren County",
        "p10": 2,
-       "p50": 17,
-       "p90": 42
+       "p50": 16,
+       "p90": 43
       },
       {
        "geoid": "42125",
        "name": "Washington County",
-       "p10": 7,
-       "p50": 61,
-       "p90": 185
+       "p10": 8,
+       "p50": 62,
+       "p90": 191
       },
       {
        "geoid": "42127",
        "name": "Wayne County",
        "p10": 4,
-       "p50": 32,
-       "p90": 87
+       "p50": 31,
+       "p90": 88
       },
       {
        "geoid": "42129",
        "name": "Westmoreland County",
-       "p10": 8,
-       "p50": 81,
-       "p90": 270
+       "p10": 9,
+       "p50": 80,
+       "p90": 265
       },
       {
        "geoid": "42131",
        "name": "Wyoming County",
-       "p10": 1,
+       "p10": 2,
        "p50": 11,
        "p90": 30
       },
       {
        "geoid": "42133",
        "name": "York County",
-       "p10": 33,
-       "p50": 286,
-       "p90": 589
+       "p10": 44,
+       "p50": 295,
+       "p90": 617
       }
      ]
     },
@@ -3361,85 +3361,85 @@
        "geoid": "42001",
        "name": "Adams County",
        "p10": 21,
-       "p50": 49,
-       "p90": 90
+       "p50": 50,
+       "p90": 91
       },
       {
        "geoid": "42003",
        "name": "Allegheny County",
-       "p10": 51,
-       "p50": 429,
-       "p90": 1039
+       "p10": 43,
+       "p50": 325,
+       "p90": 1026
       },
       {
        "geoid": "42005",
        "name": "Armstrong County",
        "p10": 2,
        "p50": 15,
-       "p90": 52
+       "p90": 53
       },
       {
        "geoid": "42007",
        "name": "Beaver County",
-       "p10": 4,
-       "p50": 40,
-       "p90": 119
+       "p10": 6,
+       "p50": 41,
+       "p90": 121
       },
       {
        "geoid": "42009",
        "name": "Bedford County",
        "p10": 2,
        "p50": 16,
-       "p90": 47
+       "p90": 48
       },
       {
        "geoid": "42011",
        "name": "Berks County",
-       "p10": 23,
-       "p50": 192,
-       "p90": 423
+       "p10": 29,
+       "p50": 198,
+       "p90": 431
       },
       {
        "geoid": "42013",
        "name": "Blair County",
-       "p10": 4,
-       "p50": 36,
-       "p90": 107
+       "p10": 5,
+       "p50": 37,
+       "p90": 110
       },
       {
        "geoid": "42015",
        "name": "Bradford County",
        "p10": 3,
        "p50": 23,
-       "p90": 64
+       "p90": 65
       },
       {
        "geoid": "42017",
        "name": "Bucks County",
-       "p10": 399,
-       "p50": 653,
-       "p90": 1009
+       "p10": 402,
+       "p50": 659,
+       "p90": 1018
       },
       {
        "geoid": "42019",
        "name": "Butler County",
-       "p10": 8,
-       "p50": 66,
-       "p90": 190
+       "p10": 9,
+       "p50": 70,
+       "p90": 194
       },
       {
        "geoid": "42021",
        "name": "Cambria County",
        "p10": 2,
-       "p50": 21,
-       "p90": 80
+       "p50": 22,
+       "p90": 82
       },
       {
        "geoid": "42023",
        "name": "Cameron County",
        "p10": 0,
        "p50": 1,
-       "p90": 3
+       "p90": 4
       },
       {
        "geoid": "42025",
@@ -3452,106 +3452,106 @@
        "geoid": "42027",
        "name": "Centre County",
        "p10": 41,
-       "p50": 85,
-       "p90": 147
+       "p50": 86,
+       "p90": 148
       },
       {
        "geoid": "42029",
        "name": "Chester County",
-       "p10": 61,
-       "p50": 506,
-       "p90": 997
+       "p10": 74,
+       "p50": 523,
+       "p90": 1029
       },
       {
        "geoid": "42031",
        "name": "Clarion County",
        "p10": 1,
        "p50": 11,
-       "p90": 33
+       "p90": 35
       },
       {
        "geoid": "42033",
        "name": "Clearfield County",
        "p10": 3,
-       "p50": 25,
-       "p90": 78
+       "p50": 26,
+       "p90": 80
       },
       {
        "geoid": "42035",
        "name": "Clinton County",
        "p10": 2,
-       "p50": 16,
-       "p90": 40
+       "p50": 15,
+       "p90": 41
       },
       {
        "geoid": "42037",
        "name": "Columbia County",
-       "p10": 3,
-       "p50": 27,
-       "p90": 69
+       "p10": 4,
+       "p50": 28,
+       "p90": 71
       },
       {
        "geoid": "42039",
        "name": "Crawford County",
-       "p10": 4,
-       "p50": 32,
-       "p90": 89
+       "p10": 5,
+       "p50": 33,
+       "p90": 92
       },
       {
        "geoid": "42041",
        "name": "Cumberland County",
-       "p10": 26,
-       "p50": 218,
+       "p10": 31,
+       "p50": 223,
        "p90": 437
       },
       {
        "geoid": "42043",
        "name": "Dauphin County",
-       "p10": 24,
-       "p50": 221,
-       "p90": 444
+       "p10": 31,
+       "p50": 223,
+       "p90": 451
       },
       {
        "geoid": "42045",
        "name": "Delaware County",
-       "p10": 51,
-       "p50": 141,
-       "p90": 291
+       "p10": 47,
+       "p50": 139,
+       "p90": 294
       },
       {
        "geoid": "42047",
        "name": "Elk County",
        "p10": 1,
        "p50": 9,
-       "p90": 28
+       "p90": 29
       },
       {
        "geoid": "42049",
        "name": "Erie County",
-       "p10": 5,
-       "p50": 42,
-       "p90": 145
+       "p10": 6,
+       "p50": 51,
+       "p90": 179
       },
       {
        "geoid": "42051",
        "name": "Fayette County",
        "p10": 5,
-       "p50": 40,
-       "p90": 115
+       "p50": 41,
+       "p90": 116
       },
       {
        "geoid": "42053",
        "name": "Forest County",
        "p10": 2,
-       "p50": 17,
-       "p90": 37
+       "p50": 18,
+       "p90": 38
       },
       {
        "geoid": "42055",
        "name": "Franklin County",
-       "p10": 8,
-       "p50": 76,
-       "p90": 186
+       "p10": 11,
+       "p50": 80,
+       "p90": 187
       },
       {
        "geoid": "42057",
@@ -3570,9 +3570,9 @@
       {
        "geoid": "42061",
        "name": "Huntingdon County",
-       "p10": 1,
+       "p10": 2,
        "p50": 14,
-       "p90": 44
+       "p90": 45
       },
       {
        "geoid": "42063",
@@ -3584,79 +3584,79 @@
       {
        "geoid": "42065",
        "name": "Jefferson County",
-       "p10": 3,
-       "p50": 28,
-       "p90": 64
+       "p10": 4,
+       "p50": 29,
+       "p90": 65
       },
       {
        "geoid": "42067",
        "name": "Juniata County",
        "p10": 1,
-       "p50": 5,
+       "p50": 6,
        "p90": 19
       },
       {
        "geoid": "42069",
        "name": "Lackawanna County",
        "p10": 5,
-       "p50": 43,
-       "p90": 145
+       "p50": 42,
+       "p90": 149
       },
       {
        "geoid": "42071",
        "name": "Lancaster County",
-       "p10": 39,
-       "p50": 310,
-       "p90": 660
+       "p10": 45,
+       "p50": 316,
+       "p90": 668
       },
       {
        "geoid": "42073",
        "name": "Lawrence County",
        "p10": 2,
        "p50": 17,
-       "p90": 57
+       "p90": 60
       },
       {
        "geoid": "42075",
        "name": "Lebanon County",
-       "p10": 10,
-       "p50": 94,
-       "p90": 199
+       "p10": 13,
+       "p50": 97,
+       "p90": 202
       },
       {
        "geoid": "42077",
        "name": "Lehigh County",
-       "p10": 25,
-       "p50": 208,
-       "p90": 422
+       "p10": 29,
+       "p50": 210,
+       "p90": 431
       },
       {
        "geoid": "42079",
        "name": "Luzerne County",
-       "p10": 16,
-       "p50": 131,
-       "p90": 344
+       "p10": 20,
+       "p50": 139,
+       "p90": 355
       },
       {
        "geoid": "42081",
        "name": "Lycoming County",
        "p10": 3,
        "p50": 27,
-       "p90": 85
+       "p90": 88
       },
       {
        "geoid": "42083",
        "name": "McKean County",
-       "p10": 2,
-       "p50": 18,
-       "p90": 47
+       "p10": 3,
+       "p50": 19,
+       "p90": 49
       },
       {
        "geoid": "42085",
        "name": "Mercer County",
        "p10": 4,
-       "p50": 30,
-       "p90": 90
+       "p50": 31,
+       "p90": 92
       },
       {
        "geoid": "42087",
@@ -3668,86 +3668,86 @@
       {
        "geoid": "42089",
        "name": "Monroe County",
-       "p10": 16,
-       "p50": 140,
-       "p90": 303
+       "p10": 21,
+       "p50": 143,
+       "p90": 307
       },
       {
        "geoid": "42091",
        "name": "Montgomery County",
-       "p10": 426,
-       "p50": 690,
-       "p90": 1059
+       "p10": 424,
+       "p50": 685,
+       "p90": 1052
       },
       {
        "geoid": "42093",
        "name": "Montour County",
        "p10": 1,
        "p50": 8,
-       "p90": 20
+       "p90": 21
       },
       {
        "geoid": "42095",
        "name": "Northampton County",
-       "p10": 26,
-       "p50": 231,
-       "p90": 456
+       "p10": 32,
+       "p50": 236,
+       "p90": 469
       },
       {
        "geoid": "42097",
        "name": "Northumberland County",
        "p10": 2,
-       "p50": 18,
-       "p90": 60
+       "p50": 19,
+       "p90": 62
       },
       {
        "geoid": "42099",
        "name": "Perry County",
        "p10": 2,
-       "p50": 14,
-       "p90": 45
+       "p50": 15,
+       "p90": 47
       },
       {
        "geoid": "42101",
        "name": "Philadelphia County",
-       "p10": 69,
-       "p50": 108,
-       "p90": 162
+       "p10": 70,
+       "p50": 109,
+       "p90": 163
       },
       {
        "geoid": "42103",
        "name": "Pike County",
-       "p10": 9,
-       "p50": 74,
-       "p90": 166
+       "p10": 11,
+       "p50": 77,
+       "p90": 172
       },
       {
        "geoid": "42105",
        "name": "Potter County",
        "p10": 2,
-       "p50": 13,
-       "p90": 31
+       "p50": 14,
+       "p90": 32
       },
       {
        "geoid": "42107",
        "name": "Schuylkill County",
-       "p10": 5,
-       "p50": 42,
-       "p90": 117
+       "p10": 6,
+       "p50": 43,
+       "p90": 121
       },
       {
        "geoid": "42109",
        "name": "Snyder County",
-       "p10": 5,
+       "p10": 2,
        "p50": 13,
-       "p90": 25
+       "p90": 37
       },
       {
        "geoid": "42111",
        "name": "Somerset County",
        "p10": 2,
        "p50": 17,
-       "p90": 56
+       "p90": 60
       },
       {
        "geoid": "42113",
@@ -3760,71 +3760,71 @@
        "geoid": "42115",
        "name": "Susquehanna County",
        "p10": 2,
-       "p50": 18,
-       "p90": 50
+       "p50": 19,
+       "p90": 51
       },
       {
        "geoid": "42117",
        "name": "Tioga County",
        "p10": 2,
        "p50": 17,
-       "p90": 46
+       "p90": 47
       },
       {
        "geoid": "42119",
        "name": "Union County",
-       "p10": 2,
-       "p50": 10,
-       "p90": 24
+       "p10": 1,
+       "p50": 6,
+       "p90": 25
       },
       {
        "geoid": "42121",
        "name": "Venango County",
        "p10": 2,
        "p50": 14,
-       "p90": 41
+       "p90": 42
       },
       {
        "geoid": "42123",
        "name": "Warren County",
        "p10": 2,
-       "p50": 17,
-       "p90": 42
+       "p50": 16,
+       "p90": 43
       },
       {
        "geoid": "42125",
        "name": "Washington County",
-       "p10": 7,
-       "p50": 61,
-       "p90": 185
+       "p10": 8,
+       "p50": 62,
+       "p90": 191
       },
       {
        "geoid": "42127",
        "name": "Wayne County",
        "p10": 4,
-       "p50": 32,
-       "p90": 87
+       "p50": 31,
+       "p90": 88
       },
       {
        "geoid": "42129",
        "name": "Westmoreland County",
-       "p10": 8,
-       "p50": 81,
-       "p90": 270
+       "p10": 9,
+       "p50": 80,
+       "p90": 265
       },
       {
        "geoid": "42131",
        "name": "Wyoming County",
-       "p10": 1,
+       "p10": 2,
        "p50": 11,
        "p90": 30
       },
       {
        "geoid": "42133",
        "name": "York County",
-       "p10": 33,
-       "p50": 286,
-       "p90": 589
+       "p10": 44,
+       "p50": 295,
+       "p90": 617
       }
      ]
     },
@@ -3834,8 +3834,8 @@
  },
  "verification": [
   "Baselines: 51 from published production runs (5,000 draws; PA and NH equal to their answer bundles).",
-  "HB 2186: run e437ce73a59b, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
-  "SB 1346: run f43a0ed06cf3, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
-  "HB 2185: run c5fcb112dc1c, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 0 district figures equal the committed district bundle; 5 top counties equal; 67 counties equal the committed run extract."
+  "HB 2186: run 5e9ccba3a37c, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
+  "SB 1346: run 2b5e6eab7e0a, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
+  "HB 2185: run 1a99fa0aff9e, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 0 district figures equal the committed district bundle; 5 top counties equal; 67 counties equal the committed run extract."
  ]
 }

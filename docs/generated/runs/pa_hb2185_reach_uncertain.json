@@ -17,16 +17,16 @@
  ],
  "not_separated": "Home rule, optional plan and optional charter municipalities that are not cities or boroughs are not named by HB 2185 either; --exclude-places takes Census places only (townships are county subdivisions) and the repository holds no official list of municipal forms, so they are not separated here.",
  "scenario": "missing_middle_benchmark",
- "headline_run_id": "4013dd8ecc51",
+ "headline_run_id": "3cf2e84aa158",
  "runs": {
   "full": {
-   "run_id": "84640d416352",
+   "run_id": "5e9140e72575",
    "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market",
    "model_code_sha256": "35857c77dd65bca8",
    "pointer": "/scenarios/1/increment_vs_baseline/five_year_total"
   },
   "excluded": {
-   "run_id": "623ef75909d4",
+   "run_id": "838a0d047474",
    "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --exclude-places 4260000:42101,4261000:42003 --middle-parking market",
    "model_code_sha256": "35857c77dd65bca8",
    "pointer": "/scenarios/1/increment_vs_baseline/five_year_total"
@@ -34,29 +34,29 @@
  },
  "five_year_total": {
   "full": {
-   "p10": 3432,
-   "p50": 6197,
-   "p90": 10192
+   "p10": 3489,
+   "p50": 6288,
+   "p90": 10324
   },
   "without_the_two_cities": {
-   "p10": 3322,
-   "p50": 6016,
-   "p90": 9891
+   "p10": 3383,
+   "p50": 6102,
+   "p90": 10007
   }
  },
  "from_uncertain": {
-  "p10": 110,
-  "p50": 181,
-  "p90": 301
+  "p10": 106,
+  "p50": 186,
+  "p90": 317
  },
  "share_of_statewide": {
-  "p10": 0.032051,
-  "p50": 0.029208,
-  "p90": 0.029533
+  "p10": 0.030381,
+  "p50": 0.02958,
+  "p90": 0.030705
  },
  "share_range": {
-  "low": 0.029208,
-  "high": 0.032051
+  "low": 0.02958,
+  "high": 0.030705
  },
  "method": "Full run minus the paired run without the two cities (--exclude-places), same draws (baselines match; the full run reproduces the committed headline). The run files hold percentiles, not draws, so the share is taken at the 10th, 50th and 90th percentiles of the two runs; the range is the lowest and highest of the three.",
  "district_basis": "Share of each district's 2020 census population inside Philadelphia or Pittsburgh (2020 blocks; D-081 crosswalk, the basis the district increments use for excluded places).",
@@ -80,8 +80,8 @@
     "reach_uncertain": true,
     "homes_added_five_year": {
      "p10": 0,
-     "p50": 5,
-     "p90": 44
+     "p50": 4,
+     "p90": 40
     }
    },
    "020": {
@@ -90,8 +90,8 @@
     "reach_uncertain": false,
     "homes_added_five_year": {
      "p10": 0,
-     "p50": 12,
-     "p90": 76
+     "p50": 9,
+     "p90": 73
     }
    },
    "021": {
@@ -100,8 +100,8 @@
     "reach_uncertain": false,
     "homes_added_five_year": {
      "p10": 0,
-     "p50": 13,
-     "p90": 85
+     "p50": 10,
+     "p90": 74
     }
    },
    "023": {
@@ -110,8 +110,8 @@
     "reach_uncertain": true,
     "homes_added_five_year": {
      "p10": 0,
-     "p50": 5,
-     "p90": 42
+     "p50": 4,
+     "p90": 37
     }
    },
    "024": {
@@ -120,8 +120,8 @@
     "reach_uncertain": true,
     "homes_added_five_year": {
      "p10": 0,
-     "p50": 5,
-     "p90": 45
+     "p50": 4,
+     "p90": 39
     }
    },
    "027": {
@@ -130,8 +130,8 @@
     "reach_uncertain": false,
     "homes_added_five_year": {
      "p10": 0,
-     "p50": 10,
-     "p90": 68
+     "p50": 8,
+     "p90": 63
     }
    },
    "034": {
@@ -140,8 +140,8 @@
     "reach_uncertain": false,
     "homes_added_five_year": {
      "p10": 0,
-     "p50": 8,
-     "p90": 60
+     "p50": 7,
+     "p90": 56
     }
    },
    "036": {
@@ -150,8 +150,8 @@
     "reach_uncertain": true,
     "homes_added_five_year": {
      "p10": 0,
-     "p50": 6,
-     "p90": 53
+     "p50": 5,
+     "p90": 48
     }
    },
    "038": {
@@ -160,8 +160,8 @@
     "reach_uncertain": false,
     "homes_added_five_year": {
      "p10": 0,
-     "p50": 5,
-     "p90": 43
+     "p50": 4,
+     "p90": 37
     }
    },
    "170": {
@@ -423,7 +423,7 @@
     "homes_added_five_year": {
      "p10": 1,
      "p50": 8,
-     "p90": 47
+     "p90": 48
     }
    },
    "002": {
@@ -451,9 +451,9 @@
     "share_of_people_in_the_two_cities": 0.5359,
     "reach_uncertain": true,
     "homes_added_five_year": {
-     "p10": 26,
+     "p10": 25,
      "p50": 99,
-     "p90": 255
+     "p90": 254
     }
    },
    "005": {
@@ -463,7 +463,7 @@
     "homes_added_five_year": {
      "p10": 1,
      "p50": 9,
-     "p90": 48
+     "p90": 49
     }
    },
    "007": {
@@ -491,9 +491,9 @@
     "share_of_people_in_the_two_cities": 0.1221,
     "reach_uncertain": false,
     "homes_added_five_year": {
-     "p10": 5,
-     "p50": 77,
-     "p90": 314
+     "p10": 4,
+     "p50": 61,
+     "p90": 294
     }
    },
    "042": {
@@ -501,9 +501,9 @@
     "share_of_people_in_the_two_cities": 0.4847,
     "reach_uncertain": false,
     "homes_added_five_year": {
-     "p10": 5,
-     "p50": 59,
-     "p90": 242
+     "p10": 3,
+     "p50": 44,
+     "p90": 227
     }
    },
    "043": {
@@ -511,9 +511,9 @@
     "share_of_people_in_the_two_cities": 0.6014,
     "reach_uncertain": true,
     "homes_added_five_year": {
-     "p10": 5,
-     "p50": 62,
-     "p90": 238
+     "p10": 4,
+     "p50": 47,
+     "p90": 222
     }
    }
   }
@@ -522,5 +522,5 @@
   "lower": 30,
   "upper": 8
  },
- "app_text": "From municipalities where reach is uncertain: about 2.9% of the statewide estimate (central 180 homes; 2.9% to 3.2% when the two runs are compared at matching percentiles, not draw by draw), from Philadelphia and Pittsburgh, by a paired run without them on the same draws. Home rule, optional plan and optional charter municipalities that are not cities or boroughs are not separated in this figure."
+ "app_text": "From municipalities where reach is uncertain: about 3.0% of the statewide estimate (central 190 homes; 3.0% to 3.1% when the two runs are compared at matching percentiles, not draw by draw), from Philadelphia and Pittsburgh, by a paired run without them on the same draws. Home rule, optional plan and optional charter municipalities that are not cities or boroughs are not separated in this figure."
 }

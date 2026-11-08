@@ -1,4 +1,4 @@
-version: lever-lot-size-caps-v1
+version: lever-lot-size-caps-v2
 # P1 lever 2, statewide minimum-lot-size caps / starter homes (E-079, D-114). Read ONLY when cli/run.ts gets
 # --lot-size-cap tx_sb15|me_ld1829|ks_sb418|id_s1352; this sub-folder is not loaded with assumptions/*.yaml, so no
 # other run changes. Statute terms (caps, coverage) come from validation/statute_register.json, verified or corrected
@@ -209,20 +209,20 @@ parameters:
     last_reviewed: 2026-10-17
   - id: lsc_share_ge_6000_suburban
     label: "Share of single-family lots of at least 6,000 sq ft, suburban counties"
-    value: 0.859
-    distribution: { type: triangular, min: 0.765, mode: 0.859, max: 0.934 }
+    value: 0.86
+    distribution: { type: triangular, min: 0.765, mode: 0.86, max: 0.934 }
     units: share of single-family detached lots
-    source: Parcel lot-size bins, 77 suburban truth counties (training split)
+    source: Parcel lot-size bins, 76 suburban truth counties (training split)
     citation: validation/lot_size_cap_bins.json
     rationale: Range = p10 / p50 / p90 across counties.
     evidence: derived
     last_reviewed: 2026-10-17
   - id: lsc_share_ge_6000_urban
     label: "Share of single-family lots of at least 6,000 sq ft, urban counties"
-    value: 0.689
-    distribution: { type: triangular, min: 0.253, mode: 0.689, max: 0.856 }
+    value: 0.734
+    distribution: { type: triangular, min: 0.235, mode: 0.734, max: 0.856 }
     units: share of single-family detached lots
-    source: Parcel lot-size bins, 9 urban truth counties (training split; few counties, low confidence)
+    source: Parcel lot-size bins, 8 urban truth counties (training split; few counties, low confidence)
     citation: validation/lot_size_cap_bins.json
     rationale: Range = p10 / p50 / p90 across counties.
     evidence: derived
@@ -240,19 +240,19 @@ parameters:
   - id: lsc_share_ge_10000_suburban
     label: "Share of single-family lots of at least 10,000 sq ft, suburban counties"
     value: 0.648
-    distribution: { type: triangular, min: 0.485, mode: 0.648, max: 0.839 }
+    distribution: { type: triangular, min: 0.484, mode: 0.648, max: 0.839 }
     units: share of single-family detached lots
-    source: Parcel lot-size bins, 77 suburban truth counties (training split)
+    source: Parcel lot-size bins, 76 suburban truth counties (training split)
     citation: validation/lot_size_cap_bins.json
     rationale: Range = p10 / p50 / p90 across counties.
     evidence: derived
     last_reviewed: 2026-10-17
   - id: lsc_share_ge_10000_urban
     label: "Share of single-family lots of at least 10,000 sq ft, urban counties"
-    value: 0.41
-    distribution: { type: triangular, min: 0.069, mode: 0.41, max: 0.513 }
+    value: 0.418
+    distribution: { type: triangular, min: 0.064, mode: 0.418, max: 0.513 }
     units: share of single-family detached lots
-    source: Parcel lot-size bins, 9 urban truth counties (training split; low confidence)
+    source: Parcel lot-size bins, 8 urban truth counties (training split; low confidence)
     citation: validation/lot_size_cap_bins.json
     rationale: Range = p10 / p50 / p90 across counties.
     evidence: derived
@@ -270,19 +270,19 @@ parameters:
   - id: lsc_share_ge_20000_suburban
     label: "Share of single-family lots of at least 20,000 sq ft, suburban counties"
     value: 0.426
-    distribution: { type: triangular, min: 0.298, mode: 0.426, max: 0.645 }
+    distribution: { type: triangular, min: 0.297, mode: 0.426, max: 0.646 }
     units: share of single-family detached lots
-    source: Parcel lot-size bins, 77 suburban truth counties (training split)
+    source: Parcel lot-size bins, 76 suburban truth counties (training split)
     citation: validation/lot_size_cap_bins.json
     rationale: Range = p10 / p50 / p90 across counties.
     evidence: derived
     last_reviewed: 2026-10-17
   - id: lsc_share_ge_20000_urban
     label: "Share of single-family lots of at least 20,000 sq ft, urban counties"
-    value: 0.233
-    distribution: { type: triangular, min: 0.017, mode: 0.233, max: 0.284 }
+    value: 0.223
+    distribution: { type: triangular, min: 0.015, mode: 0.223, max: 0.286 }
     units: share of single-family detached lots
-    source: Parcel lot-size bins, 9 urban truth counties (training split; low confidence)
+    source: Parcel lot-size bins, 8 urban truth counties (training split; low confidence)
     citation: validation/lot_size_cap_bins.json
     rationale: Range = p10 / p50 / p90 across counties.
     evidence: derived

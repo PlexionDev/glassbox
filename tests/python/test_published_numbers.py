@@ -70,13 +70,13 @@ def test_value_gap_method_text_matches_the_code():
 
 
 def test_known_terms_limitation_figures_match_the_review_file():
-    """D-299 item 1, D-302: the 16 Pennsylvania truth rows whose terms do not clear are disclosed together as one known
-    terms limitation (limit 67, the Part A registration, the calibration card), every figure generated from
-    validation/accuracy/truth_terms_review.json (diagnostic, not applied; pipeline/doc_blocks.py)."""
+    """D-299 item 1, D-302, D-334: the Pennsylvania truth rows whose terms never cleared, first disclosed together as one
+    known terms limitation, are removed (D-334); limit 67, the Part A registration and the calibration card state it, every
+    figure generated from validation/accuracy/truth_terms_review.json, whose set (c) the refit reproduces (pipeline/doc_blocks.py)."""
     from pipeline import doc_blocks
     t = _j("validation/accuracy/truth_terms_review.json")
-    assert t["label"] == "diagnostic, not applied" and t["before_reproduces_committed"] is True
-    b = t["before"]
+    assert t["label"] == "D-302 diagnostic; removal set (c) applied by D-334" and t["before_reproduces_committed"] is True
+    b = t["after"]["c_next_version"]  # D-334: applied, so the committed validation is set (c)
     committed = _j("validation/eligible_lots_validation.json")["lot_count"]
     assert b["hide_one_county_typical_abs"]["all"] == committed["train_leave_one_out"]["all"]["typical_abs"]
     for doc, block in (("docs/MODEL_AND_ASSUMPTIONS.md", "ma_terms_limit"), ("docs/ACCURACY-PARTA-REGISTRATION.md", "parta_terms")):
@@ -93,7 +93,7 @@ def test_known_terms_limitation_figures_match_the_review_file():
     assert len(item["rows"]) == 16 and item["limit"] == "docs/MODEL_AND_ASSUMPTIONS.md limit 67"
     # the restricted-rows figures are York's alone (the York diagnostic)
     y = _j("validation/accuracy/york_removal_diagnostic.json")["after_without_york"]
-    assert item["diagnostic_not_applied"]["after_without_restricted"]["eligible_k_suburban"] == y["eligible_k_suburban"]
+    assert item["removal_effect"]["after_without_restricted"]["eligible_k_suburban"] == y["eligible_k_suburban"]
     import yaml
     params = {p["id"]: p["value"] for p in yaml.safe_load((ROOT / "assumptions/eligibility.yaml").read_text())["parameters"]}
-    assert all(params[f"eligible_k_{c}"] == b[f"eligible_k_{c}"] for c in ("rural", "suburban", "urban"))  # freeze-3 values unchanged
+    assert all(params[f"eligible_k_{c}"] == b[f"eligible_k_{c}"] for c in ("rural", "suburban", "urban"))  # the refitted values (D-334)

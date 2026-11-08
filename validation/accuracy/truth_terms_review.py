@@ -1,4 +1,4 @@
-"""Terms review of every row of the D-042 lot-count truth set, and the combined removal: diagnostic, not applied.
+"""Terms review of every row of the D-042 lot-count truth set, and the combined removal: diagnostic at D-302; set (c) applied by D-334.
 
 What:   (1) Classifies each of the 436 rows of validation/eligible_lots_truth.json by the terms of the source the row
             was counted from: clear (open licence or disclaimer-only), restricted, needs ruling, unchecked. Rows outside
@@ -265,6 +265,10 @@ def at_risk(f: dict) -> list[str]:
 
 
 def main() -> int:
+    # D-334 (Paul, 2026-11-07): removal set (c) is applied, so the reviewed rows are no longer in the truth file and the
+    # "before" run cannot be made again; the json and page stay as the D-302 record (render() still makes the page).
+    if "removed_d334" in json.loads(eligible_lots.TRUTH.read_text()):
+        raise SystemExit("D-334 applied removal set (c): validation/accuracy/truth_terms_review.json is the D-302 record; not rerun")
     data_dir = ROOT / "data"
     committed = json.loads((ROOT / "validation/eligible_lots_validation.json").read_text())
     before = eligible_lots.validate(data_dir)
@@ -384,7 +388,9 @@ def render(d: dict) -> str:
     b, a, bb, cc = d["before"], d["after"]["a_restricted"], d["after"]["b_restricted_needs_ruling_unchecked"], d["after"]["c_next_version"]
     c = d["counts"]
     L = ["# D-042 truth set terms review", "",
-         "**Diagnostic, not applied.** Freeze-3 records, the truth file, the locked set and the registered scores are unchanged. "
+         *([f"**Applied (D-334).** {d['applied_d334']['decision']}: {d['applied_d334']['applied']}. This page is the D-302 record; "
+            "the scores made once at freeze-3 are not rescored.", ""] if "applied_d334" in d else []),
+         "**Diagnostic at D-302, not applied then.** Freeze-3 records, the truth file, the locked set and the registered scores were left unchanged at D-302. "
          "Figures are read from `validation/accuracy/truth_terms_review.json`, made by `validation/accuracy/truth_terms_review.py`; a test checks that this page is rendered from that file.", "",
          f"**Ruling (D-302).** {d['decision'].split(': ', 1)[1].capitalize()}. Disclosure: {d['known_terms_limitation']['disclosed_in']}.", "",
          "## Terms classes", "",
@@ -446,7 +452,7 @@ def render(d: dict) -> str:
         L.append(f"- {lab}: " + ("; ".join(items) if items else "no class below or at the minimum"))
     nv = d["next_version"]
     kept = ", ".join(x["county"] for x in d["known_terms_limitation"]["items"] if x["in_next_version"]) or "none"
-    L += ["", "## Next version (D-302; diagnostic, not applied)", "",
+    L += ["", "## Next version (D-302; applied by D-334)" if "applied_d334" in d else "## Next version (D-302; diagnostic, not applied)", "",
           f"The next version, shown beside freeze-3, keeps only rows with clear terms: it removes set (c), {nv['removed']} rows. Of the 16, it keeps {kept}"
           + (", whose row holds no counts, so the next version's figures equal those without all 16" if nv["same_figures_as_all_16"] else "") + ".", "",
           "Flag for the next version's validation report: " + ("; ".join(nv["validation_flags"]) if nv["validation_flags"] else "none") + ".", "",

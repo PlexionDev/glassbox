@@ -1,14 +1,14 @@
 {
  "decision": "D-336",
- "what": "Check 1 before the default switch: every median (every JSON field named p50, inside or outside a quantiles object) of runs with the D-336 ranges against the same runs of the unchanged base commit 9c611fd6 (freeze-3 ranges), byte for byte (tools/d336_compare.py). Washington's state figures are not printed (tool rule).",
- "base_commit": "9c611fd6",
+ "what": "Check 1 before the default switch: every median (every JSON field named p50, inside or outside a quantiles object) of runs with the D-336 ranges against the same runs of the post-drop integration commit 875f3f01 (freeze-3 ranges; D-334 merged), byte for byte (tools/d336_compare.py). Washington's state figures are not printed (tool rule). Repeated after the merge; the pre-drop check against 9c611fd6 gave the same result.",
+ "base_commit": "875f3f01",
  "all_medians_byte_identical": true,
  "runs": {
   "golden_42": {
    "settings": "golden live settings (300 draws, sensitivity 60 draws)",
    "medians_compared": 41336,
    "median_mismatches": 0,
-   "range_ends_changed": 27037,
+   "range_ends_changed": 27027,
    "range_ends_compared": 82762,
    "state_five_year_total": {
     "freeze3": {
@@ -27,7 +27,7 @@
    "settings": "golden live settings (300 draws, sensitivity 60 draws)",
    "medians_compared": 19878,
    "median_mismatches": 0,
-   "range_ends_changed": 12682,
+   "range_ends_changed": 12683,
    "range_ends_compared": 39830,
    "state_five_year_total": {
     "freeze3": {
@@ -46,7 +46,7 @@
    "settings": "golden live settings (300 draws, sensitivity 60 draws)",
    "medians_compared": 21187,
    "median_mismatches": 0,
-   "range_ends_changed": 13614,
+   "range_ends_changed": 13617,
    "range_ends_compared": 42448,
    "state_five_year_total": {
     "freeze3": {
@@ -65,7 +65,7 @@
    "settings": "golden live settings (300 draws, sensitivity 60 draws)",
    "medians_compared": 61404,
    "median_mismatches": 0,
-   "range_ends_changed": 33772,
+   "range_ends_changed": 33764,
    "range_ends_compared": 122898,
    "state_five_year_total": {
     "freeze3": {
@@ -84,7 +84,7 @@
    "settings": "golden live settings (300 draws, sensitivity 60 draws)",
    "medians_compared": 26537,
    "median_mismatches": 0,
-   "range_ends_changed": 17523,
+   "range_ends_changed": 17520,
    "range_ends_compared": 53148,
    "state_five_year_total": {
     "freeze3": {
@@ -103,7 +103,7 @@
    "settings": "golden live settings (300 draws, sensitivity 60 draws)",
    "medians_compared": 27285,
    "median_mismatches": 0,
-   "range_ends_changed": 16464,
+   "range_ends_changed": 16471,
    "range_ends_compared": 54644,
    "state_five_year_total": {
     "freeze3": {
@@ -129,7 +129,7 @@
    "settings": "production draws (5,000; sensitivity skipped)",
    "medians_compared": 41325,
    "median_mismatches": 0,
-   "range_ends_changed": 27009,
+   "range_ends_changed": 27001,
    "range_ends_compared": 82762,
    "state_five_year_total": {
     "freeze3": {
@@ -148,7 +148,7 @@
    "settings": "production draws (5,000; sensitivity skipped)",
    "medians_compared": 19867,
    "median_mismatches": 0,
-   "range_ends_changed": 12078,
+   "range_ends_changed": 12070,
    "range_ends_compared": 39830,
    "state_five_year_total": {
     "freeze3": {
