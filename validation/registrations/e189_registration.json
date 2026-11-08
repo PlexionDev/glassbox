@@ -682,8 +682,8 @@
    "code": "pipeline/e189_component_audit.py"
   },
   "G-F": {
-   "dry_run_commit": "24d4d01daea122922d6f426b937520b79939a663",
-   "dataset": "synthetic 2026 county and state year-to-date files in the BPS layout made from the freeze-3 2026 medians x 0.7 x lognormal noise (seed 189), with a dummy D-336 arm (freeze-3 quantiles widened 1.2 times in log(x + 1)); no real value",
+   "dry_run_commit": "c16a2f6a579d127cb9f62284d93750a71f28d7b5",
+   "dataset": "synthetic 2026 county and state year-to-date files in the BPS layout made from the freeze-3 2026 medians x 0.7 x lognormal noise (seed 189); no real value. The arms are the real frozen forecasts (freeze-3 and the D-341 D-336 arm, both forecasts made from data through 2025, not outcomes); the earlier dry run on 24d4d01d used a dummy D-336 arm",
    "steps": [
     "commit",
     "push",
@@ -693,7 +693,7 @@
    ],
    "record": "validation/accuracy/e189/dry_run.json",
    "note": "make e189-dry-run runs the full scoring path on a dummy dataset in a throwaway clone with its own bare remote (commit, push, hooks with gitleaks, branch tracking, the second-run refusal); its record validation/accuracy/e189/dry_run.json names the commit it ran on, and the unlock refuses if any code-manifest file changed since",
-   "result": "pass (validation/accuracy/e189/dry_run.json): 9 steps, including the hooks with gitleaks and R20 on three commits, two pushes by the scorer to the clone's bare remote, the shared unlock accepting the dry-run unlock, the second-run and deleted-marker refusals, and the dry-run unlock refused for a real score"
+   "result": "pass (validation/accuracy/e189/dry_run.json) on c16a2f6a, the merged state (phase3/cross-validation 7adb3511, D-341): 9 steps, including the hooks with gitleaks and R20 on three commits, two pushes by the scorer to the clone's bare remote, the shared unlock accepting the dry-run unlock, the second-run and deleted-marker refusals, and the dry-run unlock refused for a real score; the result carries the not fully blind label. The synthetic reading means nothing. Earlier pass: 24d4d01d"
   },
   "G-G": {
    "review_record": "validation/reviews/<commit>.json",
