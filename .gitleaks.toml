@@ -1,0 +1,12 @@
+# D-333: the default gitleaks rules, plus one narrow exception. The E-188 scoring unlock and start marker are
+# manifests of SHA-256 values keyed by file path; a path such as pipeline/source_access.py makes the generic-api-key
+# rule read the next 64-hex value as a key. Allowed only when BOTH the file is one of those two records AND the
+# matched value is a bare 64-hex SHA-256; every other rule, file and value is scanned as before.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "E-188 scoring manifests: SHA-256 values only (D-333)"
+condition = "AND"
+paths = ['''^validation/accuracy/e188_scoring_(unlock|started)(_[0-9a-f]{12})?\.json$''']
+regexes = ['''^[0-9a-f]{64}$''']

@@ -1,0 +1,17 @@
+{
+ "experiment": "E-188",
+ "kind": "start marker of the one confirmation run (D-328): written before any confirmation computation",
+ "started_utc": "2026-11-07T22:33:12+00:00",
+ "git_head": "34a61d702a7310b99585dafa0aa11501ba48af90",
+ "unlock_sha256": "206e2a19f0c412550fbc392d08faa852f6bf70b8b51bd3d3e5a60028382bd537",
+ "specification": {
+  "specification_id": "c5_within",
+  "state_splice": "ratio_1993",
+  "state_regime": "last3_vs_normal",
+  "c5_gap": "state_demeaned",
+  "no_worse_cap": "margin_plus_1645se",
+  "c4_trough_guard": "below_normal_negative_g",
+  "source": "validation/accuracy/e188_amendment_2.json"
+ },
+ "rule": "while this file or validation/accuracy/e188_result.json exists, pipeline/e188_score.py refuses; recovery only by an explicit decision (pipeline/e188_score.py header)"
+}

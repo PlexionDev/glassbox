@@ -26,7 +26,7 @@
 ---
 
 ## 4. THE RULES GATE
-Every change must pass **all applicable checks** before commit/merge. Implement as `make rules-check` (runs locally, in a pre-commit hook, and in CI). R19 was added on 2026-10-15 (copy guide). Failures block the commit. Items marked **(manual)** are confirmed by Claude Code in the PR description and by Paul before submission.
+Every change must pass **all applicable checks** before commit/merge. Implement as `make rules-check` (runs locally, in a pre-commit hook, and in CI). R19 was added on 2026-10-15 (copy guide); R20 on 2026-11-07 (test guards, D-338). Failures block the commit. Items marked **(manual)** are confirmed by Claude Code in the PR description and by Paul before submission.
 
 ### 4a. Automated checks (`make rules-check`)
 | ID | Check | Rule it protects | Implementation |
@@ -50,6 +50,7 @@ Every change must pass **all applicable checks** before commit/merge. Implement 
 | R17 | **No network calls** from `/model` or tests | Reproducibility | test runner with network disabled |
 | R18 | **No secrets needed**: app and pipeline run without any API key (keys optional, from env, never required) | Secrets gate | CI runs with empty env |
 | R19 | **Copy guide**: no banned words ("AI-powered", "algorithm", "engine", "black box", "proprietary", "predicts", "guarantees", "magic", "smart") in user-facing copy — docs, assumptions, data catalog, CLI output, model headers, app; and not the former product name (its acronym and long form, case-sensitive patterns in tools/rules/config.yaml; D-058) | Transparency & positioning (CLAUDE.md §18) | word-form regex over copy files; verbatim third-party names allow-listed |
+| R20 | **Test guards G-A to G-G** in every registration from E-189 on (D-338): per-phase readings, no bundling, pre-declared fallback, no hand-fixed strengths, audit of passing components, a recorded dry-run commit that exists in git, and a review-record requirement; earlier registrations grandfathered | Methodological soundness (docs/TEST-GUARDS.md) | `tools/prereg_lint.py` over `validation/registrations/*.json`, `validation/*registration*.json`, `validation/*prereg*.json`; scoring refused by `pipeline/scoring_unlock.py` unless the reviewed commit, dry run, branch tracking and clean tree all hold |
 
 ### 4b. Manual checks (state them in every PR description)
 | ID | Check | Rule |

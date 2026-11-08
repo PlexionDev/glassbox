@@ -1,0 +1,25 @@
+{
+ "experiment": "E-188",
+ "kind": "start marker of the one confirmation run (D-328): written before any confirmation computation",
+ "started_utc": "2026-11-07T23:00:04+00:00",
+ "git_head": "f9902dee2045d147a2153bbb9b874de93c478e70",
+ "unlock_sha256": "e2dda56ef9c0e3fd6bbd6e8c0c5ed07d5b688a238f3afa6daf2a45c50fabde51",
+ "specification": {
+  "specification_id": "c5_within",
+  "state_splice": "ratio_1993",
+  "state_regime": "last3_vs_normal",
+  "c5_gap": "state_demeaned",
+  "no_worse_cap": "margin_plus_1645se",
+  "c4_trough_guard": "below_normal_negative_g",
+  "source": "validation/accuracy/e188_amendment_2.json"
+ },
+ "rule": "while this file or validation/accuracy/e188_result.json exists, pipeline/e188_score.py refuses; recovery only by an explicit decision (pipeline/e188_score.py header)",
+ "recovery": {
+  "recovers_marker_sha256": "caf1c79caf7cd36f11b21899fb47138bb5c2b2d115e05934f982ebe9c45efb61",
+  "decision": "D-335",
+  "reason": "The second scoring run (marker started 2026-11-07T22:57:52Z at 6d42fa62, itself recovering the first aborted start under D-333) committed its start marker (8cd25e14) but could not push it: the checkout's branch tracked main instead of phase3/cross-validation. The scorer stopped before any confirmation computation ('nothing was computed'); outputs/e188/ was never created and no confirmation origin was read. The marker commit was then pushed as a record, the unlock withdrawn (f9902dee), and branch tracking fixed.",
+  "old_marker": "validation/accuracy/e188_scoring_started_caf1c79caf7c.json",
+  "old_outputs": null,
+  "recovery_file_sha256": "0556356c39305bb36b80baf74d2d83c04a2115cf8c735f297019e54836ebf59f"
+ }
+}
