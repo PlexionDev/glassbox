@@ -271,7 +271,8 @@
    "inconclusive": "D-336 ranges stay with their label 'not independently confirmed'; Paul decides",
    "inconsistent": "production returns to the freeze-3 ranges (the pre-declared fallback, guard G-C), disclosed with this result",
    "insufficient": "no change; D-336 keeps its label 'not independently confirmed'"
-  }
+  },
+  "state_level_label": "not fully blind (D-339): earlier experiments read April 2026 state year-to-date files; every state-level reading is reported with this label, and county-level readings are the main test"
  },
  "exclusions": {
   "sealed": "pipeline/sealed.py at parse (county-years; state-years holding a sealed county)",
@@ -294,7 +295,8 @@
    "G1 (E-155, 2026-10-19) downloaded the January-August 2026 county and state monthly files into a local data folder outside this checkout",
    "while preparing this registration, a search of committed documents displayed that one state January-April 2026 total (the E-141 record); no 2026 file was opened"
   ],
-  "effect": "neither arm's forecast reads any 2026 value (annual data through 2025; freeze-3 was tagged on 2026-10-23 with no momentum term; the D-336 components were chosen on origins 2005-2020). The exposure cannot move the frozen forecasts; it is disclosed because the 2026 year to date is not untouched"
+  "effect": "neither arm's forecast reads any 2026 value (annual data through 2025; freeze-3 was tagged on 2026-10-23 with no momentum term; the D-336 components were chosen on origins 2005-2020). The exposure cannot move the frozen forecasts; it is disclosed because the 2026 year to date is not untouched",
+  "ruling": "accepted by Paul, 2026-11-07 (D-339)"
  },
  "prospective_ledger": {
   "ledger": "validation/forecast_ledger.jsonl (pipeline/forecast_ledger.py, append-only)",
@@ -498,5 +500,13 @@
    "required": true,
    "note": "the unlock's scoring_commit must have validation/reviews/<scoring_commit>.json, written by the coordinator after an independent review with the verdict 'cleared for scoring'; only the review record, the unlock and the start marker may change after it (pipeline/scoring_unlock.py)"
   }
+ },
+ "ruling_d339": {
+  "decision": "D-339",
+  "by": "Paul",
+  "date": "2026-11-07",
+  "verbatim": "accept approve",
+  "exposure": "ACCEPTED: E-189 counts as fresh, with the earlier reads disclosed (exposure_disclosure): the April 2026 state year-to-date reads by E-137 and E-141, the G1 download of the January-August 2026 monthly files, and the New Hampshire figure in docs/EXPERIMENTS.md. State-level readings are labelled 'not fully blind'; county-level readings are the main test",
+  "freeze3_2026_forecast": "APPROVED: freeze-3's 2026 forecast is the cli/run.ts --e189-forecast run with the window starting in 2026 (arms_spec.freeze3)"
  }
 }

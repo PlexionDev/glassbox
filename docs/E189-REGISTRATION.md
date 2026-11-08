@@ -106,3 +106,5 @@ E-189 code reads no 2026 value before the unlock. Earlier work did read some:
 - While this registration was prepared, a search of committed documents displayed that one state total (the E-141 record). No 2026 file was opened.
 
 Neither arm's forecast reads any 2026 value: the data end in 2025, freeze-3 was tagged on 2026-10-23 with no momentum term, and the D-336 components were chosen on origins 2005 to 2020. The exposure cannot move the frozen forecasts. It is disclosed because the 2026 year to date is not untouched.
+
+**Ruling D-339 (Paul, 2026-11-07, verbatim: "accept approve").** The exposure is accepted: E-189 counts as fresh with the reads above disclosed. State-level readings are labelled "not fully blind"; county-level readings are the main test. Freeze-3's 2026 forecast is the `--e189-forecast` run with the window starting in 2026 (section 1).
