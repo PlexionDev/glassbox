@@ -283,8 +283,8 @@
   },
   "published_NH": {
    "path": "docs/generated/runs/nh.json",
-   "run_id": "f4673bac3234",
-   "sha256": "8eb6a34f27a67a73ceb09afe0d685cb1d0eab0d5f13b1ac5d6b2e7ddd9f7132b",
+   "run_id": "ac9108707314",
+   "sha256": "bd6243a8bede537da567f2de13d824c47e7660b32856336b7a0d1fbc6e744f30",
    "bytes": 13371,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -355,9 +355,9 @@
   },
   "published_PA": {
    "path": "docs/generated/runs/pa.json",
-   "run_id": "4462fad1eea4",
-   "sha256": "673641545e1ba6dd4152b6ac673a934127f130cbb554e1b22cec76cf3efdd0d6",
-   "bytes": 262032,
+   "run_id": "ae0489243275",
+   "sha256": "632fdd023b69081cf8fc1dee7e1807e1b6867c3a72194dbdddd8867bc4ebae22",
+   "bytes": 262068,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
@@ -472,25 +472,25 @@
   },
   "pa_hb2186": {
    "path": "app-runs/pa-hb2186/run_42.json",
-   "run_id": "dca794b68431",
-   "sha256": "0efb0f4d0e5637251c14aa0bda5a7d2334d0a9c476c769a9f2289ca829d94dae",
-   "bytes": 9231719,
+   "run_id": "ce693630a14c",
+   "sha256": "cf36ace46876e1875f6cf9c021b99d8789ac25350c942769a0bf957be5f5fc97",
+   "bytes": 13311521,
    "draws": 5000,
    "basis": "the bill run the committed PA answer bundle was built from (app/scripts/build-bundles.ts)"
   },
   "pa_sb1346": {
    "path": "app-runs/pa-sb1346/run_42.json",
-   "run_id": "306d07aa3e0a",
-   "sha256": "95fef6c68d444ece029a8543e099f2dc835799c9b861ab5185a685422badd0cf",
-   "bytes": 9334632,
+   "run_id": "fbfdf1a2e95c",
+   "sha256": "fad3abe81eb3fe29aef46b5143cc7e5f40d1fc0f3ac8df1bb92404ff48d41270",
+   "bytes": 13845031,
    "draws": 5000,
    "basis": "the bill run the committed PA answer bundle was built from (app/scripts/build-bundles.ts)"
   },
   "pa_hb2185": {
    "path": "app-runs/pa-hb2185/run_42.json",
-   "run_id": "de3bd27bcb7d",
-   "sha256": "562d222f4301070a8b60a6d54e11d3608f199a8887487d042271dacf9f5efb4a",
-   "bytes": 9133872,
+   "run_id": "65eec74c676e",
+   "sha256": "f58b77888ca846a2d2ca93db34e848a7be07efb70680741f3b34a18997df4df4",
+   "bytes": 12672741,
    "draws": 5000,
    "basis": "the bill run the committed PA answer bundle was built from (app/scripts/build-bundles.ts)"
   }
@@ -972,15 +972,15 @@
        "geoid": "42001",
        "name": "Adams County",
        "p10": 15,
-       "p50": 40,
-       "p90": 103
+       "p50": 41,
+       "p90": 105
       },
       {
        "geoid": "42003",
        "name": "Allegheny County",
-       "p10": 146,
-       "p50": 402,
-       "p90": 1054
+       "p10": 124,
+       "p50": 360,
+       "p90": 1003
       },
       {
        "geoid": "42005",
@@ -994,7 +994,7 @@
        "name": "Beaver County",
        "p10": 10,
        "p50": 30,
-       "p90": 77
+       "p90": 78
       },
       {
        "geoid": "42009",
@@ -1007,15 +1007,15 @@
        "geoid": "42011",
        "name": "Berks County",
        "p10": 70,
-       "p50": 182,
-       "p90": 451
+       "p50": 184,
+       "p90": 462
       },
       {
        "geoid": "42013",
        "name": "Blair County",
        "p10": 8,
        "p50": 24,
-       "p90": 73
+       "p90": 75
       },
       {
        "geoid": "42015",
@@ -1027,16 +1027,16 @@
       {
        "geoid": "42017",
        "name": "Bucks County",
-       "p10": 346,
-       "p50": 867,
-       "p90": 2165
+       "p10": 354,
+       "p50": 882,
+       "p90": 2185
       },
       {
        "geoid": "42019",
        "name": "Butler County",
        "p10": 34,
        "p50": 92,
-       "p90": 235
+       "p90": 237
       },
       {
        "geoid": "42021",
@@ -1063,29 +1063,29 @@
        "geoid": "42027",
        "name": "Centre County",
        "p10": 33,
-       "p50": 83,
-       "p90": 208
+       "p50": 84,
+       "p90": 212
       },
       {
        "geoid": "42029",
        "name": "Chester County",
-       "p10": 294,
-       "p50": 751,
-       "p90": 1984
+       "p10": 299,
+       "p50": 761,
+       "p90": 2040
       },
       {
        "geoid": "42031",
        "name": "Clarion County",
        "p10": 2,
        "p50": 6,
-       "p90": 16
+       "p90": 17
       },
       {
        "geoid": "42033",
        "name": "Clearfield County",
        "p10": 4,
        "p50": 11,
-       "p90": 30
+       "p90": 31
       },
       {
        "geoid": "42035",
@@ -1097,37 +1097,37 @@
       {
        "geoid": "42037",
        "name": "Columbia County",
-       "p10": 7,
-       "p50": 19,
+       "p10": 8,
+       "p50": 20,
        "p90": 48
       },
       {
        "geoid": "42039",
        "name": "Crawford County",
        "p10": 6,
-       "p50": 16,
+       "p50": 17,
        "p90": 43
       },
       {
        "geoid": "42041",
        "name": "Cumberland County",
        "p10": 68,
-       "p50": 172,
-       "p90": 425
+       "p50": 171,
+       "p90": 423
       },
       {
        "geoid": "42043",
        "name": "Dauphin County",
-       "p10": 50,
-       "p50": 126,
-       "p90": 316
+       "p10": 51,
+       "p50": 129,
+       "p90": 319
       },
       {
        "geoid": "42045",
        "name": "Delaware County",
        "p10": 80,
-       "p50": 216,
-       "p90": 562
+       "p50": 217,
+       "p90": 566
       },
       {
        "geoid": "42047",
@@ -1139,16 +1139,16 @@
       {
        "geoid": "42049",
        "name": "Erie County",
-       "p10": 8,
-       "p50": 26,
-       "p90": 77
+       "p10": 9,
+       "p50": 31,
+       "p90": 90
       },
       {
        "geoid": "42051",
        "name": "Fayette County",
-       "p10": 6,
+       "p10": 7,
        "p50": 18,
-       "p90": 48
+       "p90": 49
       },
       {
        "geoid": "42053",
@@ -1160,30 +1160,30 @@
       {
        "geoid": "42055",
        "name": "Franklin County",
-       "p10": 25,
-       "p50": 64,
-       "p90": 166
+       "p10": 26,
+       "p50": 65,
+       "p90": 167
       },
       {
        "geoid": "42057",
        "name": "Fulton County",
        "p10": 1,
        "p50": 4,
-       "p90": 10
+       "p90": 11
       },
       {
        "geoid": "42059",
        "name": "Greene County",
        "p10": 2,
        "p50": 5,
-       "p90": 12
+       "p90": 13
       },
       {
        "geoid": "42061",
        "name": "Huntingdon County",
        "p10": 4,
        "p50": 10,
-       "p90": 27
+       "p90": 28
       },
       {
        "geoid": "42063",
@@ -1197,7 +1197,7 @@
        "name": "Jefferson County",
        "p10": 3,
        "p50": 9,
-       "p90": 22
+       "p90": 23
       },
       {
        "geoid": "42067",
@@ -1210,15 +1210,15 @@
        "geoid": "42069",
        "name": "Lackawanna County",
        "p10": 10,
-       "p50": 29,
+       "p50": 30,
        "p90": 81
       },
       {
        "geoid": "42071",
        "name": "Lancaster County",
-       "p10": 106,
-       "p50": 262,
-       "p90": 648
+       "p10": 109,
+       "p50": 265,
+       "p90": 658
       },
       {
        "geoid": "42073",
@@ -1230,23 +1230,23 @@
       {
        "geoid": "42075",
        "name": "Lebanon County",
-       "p10": 25,
+       "p10": 26,
        "p50": 63,
-       "p90": 153
+       "p90": 157
       },
       {
        "geoid": "42077",
        "name": "Lehigh County",
-       "p10": 69,
-       "p50": 175,
-       "p90": 424
+       "p10": 70,
+       "p50": 176,
+       "p90": 428
       },
       {
        "geoid": "42079",
        "name": "Luzerne County",
        "p10": 27,
-       "p50": 69,
-       "p90": 175
+       "p50": 70,
+       "p90": 178
       },
       {
        "geoid": "42081",
@@ -1259,7 +1259,7 @@
        "geoid": "42083",
        "name": "McKean County",
        "p10": 2,
-       "p50": 4,
+       "p50": 5,
        "p90": 12
       },
       {
@@ -1281,14 +1281,14 @@
        "name": "Monroe County",
        "p10": 45,
        "p50": 111,
-       "p90": 276
+       "p90": 279
       },
       {
        "geoid": "42091",
        "name": "Montgomery County",
-       "p10": 391,
-       "p50": 966,
-       "p90": 2363
+       "p10": 390,
+       "p50": 964,
+       "p90": 2357
       },
       {
        "geoid": "42093",
@@ -1301,36 +1301,36 @@
        "geoid": "42095",
        "name": "Northampton County",
        "p10": 89,
-       "p50": 222,
-       "p90": 550
+       "p50": 226,
+       "p90": 561
       },
       {
        "geoid": "42097",
        "name": "Northumberland County",
        "p10": 4,
        "p50": 12,
-       "p90": 32
+       "p90": 33
       },
       {
        "geoid": "42099",
        "name": "Perry County",
        "p10": 6,
        "p50": 17,
-       "p90": 44
+       "p90": 45
       },
       {
        "geoid": "42101",
        "name": "Philadelphia County",
        "p10": 18,
-       "p50": 45,
-       "p90": 113
+       "p50": 46,
+       "p90": 115
       },
       {
        "geoid": "42103",
        "name": "Pike County",
-       "p10": 24,
-       "p50": 61,
-       "p90": 151
+       "p10": 25,
+       "p50": 62,
+       "p90": 153
       },
       {
        "geoid": "42105",
@@ -1342,9 +1342,9 @@
       {
        "geoid": "42107",
        "name": "Schuylkill County",
-       "p10": 7,
+       "p10": 8,
        "p50": 21,
-       "p90": 54
+       "p90": 55
       },
       {
        "geoid": "42109",
@@ -1372,21 +1372,21 @@
        "name": "Susquehanna County",
        "p10": 6,
        "p50": 15,
-       "p90": 38
+       "p90": 39
       },
       {
        "geoid": "42117",
        "name": "Tioga County",
        "p10": 4,
        "p50": 11,
-       "p90": 28
+       "p90": 29
       },
       {
        "geoid": "42119",
        "name": "Union County",
        "p10": 3,
-       "p50": 8,
-       "p90": 24
+       "p50": 9,
+       "p90": 25
       },
       {
        "geoid": "42121",
@@ -1399,29 +1399,29 @@
        "geoid": "42123",
        "name": "Warren County",
        "p10": 2,
-       "p50": 5,
-       "p90": 14
+       "p50": 6,
+       "p90": 15
       },
       {
        "geoid": "42125",
        "name": "Washington County",
        "p10": 22,
-       "p50": 63,
-       "p90": 162
+       "p50": 64,
+       "p90": 166
       },
       {
        "geoid": "42127",
        "name": "Wayne County",
        "p10": 11,
        "p50": 30,
-       "p90": 78
+       "p90": 79
       },
       {
        "geoid": "42129",
        "name": "Westmoreland County",
        "p10": 21,
        "p50": 70,
-       "p90": 197
+       "p90": 200
       },
       {
        "geoid": "42131",
@@ -1433,9 +1433,9 @@
       {
        "geoid": "42133",
        "name": "York County",
-       "p10": 77,
-       "p50": 192,
-       "p90": 463
+       "p10": 80,
+       "p50": 197,
+       "p90": 488
       }
      ]
     },
@@ -1447,15 +1447,15 @@
        "geoid": "42001",
        "name": "Adams County",
        "p10": 15,
-       "p50": 40,
-       "p90": 103
+       "p50": 41,
+       "p90": 105
       },
       {
        "geoid": "42003",
        "name": "Allegheny County",
-       "p10": 146,
-       "p50": 402,
-       "p90": 1054
+       "p10": 124,
+       "p50": 360,
+       "p90": 1003
       },
       {
        "geoid": "42005",
@@ -1469,7 +1469,7 @@
        "name": "Beaver County",
        "p10": 10,
        "p50": 30,
-       "p90": 77
+       "p90": 78
       },
       {
        "geoid": "42009",
@@ -1482,15 +1482,15 @@
        "geoid": "42011",
        "name": "Berks County",
        "p10": 70,
-       "p50": 182,
-       "p90": 451
+       "p50": 184,
+       "p90": 462
       },
       {
        "geoid": "42013",
        "name": "Blair County",
        "p10": 8,
        "p50": 24,
-       "p90": 73
+       "p90": 75
       },
       {
        "geoid": "42015",
@@ -1502,16 +1502,16 @@
       {
        "geoid": "42017",
        "name": "Bucks County",
-       "p10": 346,
-       "p50": 867,
-       "p90": 2165
+       "p10": 354,
+       "p50": 882,
+       "p90": 2185
       },
       {
        "geoid": "42019",
        "name": "Butler County",
        "p10": 34,
        "p50": 92,
-       "p90": 235
+       "p90": 237
       },
       {
        "geoid": "42021",
@@ -1538,29 +1538,29 @@
        "geoid": "42027",
        "name": "Centre County",
        "p10": 33,
-       "p50": 83,
-       "p90": 208
+       "p50": 84,
+       "p90": 212
       },
       {
        "geoid": "42029",
        "name": "Chester County",
-       "p10": 294,
-       "p50": 751,
-       "p90": 1984
+       "p10": 299,
+       "p50": 761,
+       "p90": 2040
       },
       {
        "geoid": "42031",
        "name": "Clarion County",
        "p10": 2,
        "p50": 6,
-       "p90": 16
+       "p90": 17
       },
       {
        "geoid": "42033",
        "name": "Clearfield County",
        "p10": 4,
        "p50": 11,
-       "p90": 30
+       "p90": 31
       },
       {
        "geoid": "42035",
@@ -1572,37 +1572,37 @@
       {
        "geoid": "42037",
        "name": "Columbia County",
-       "p10": 7,
-       "p50": 19,
+       "p10": 8,
+       "p50": 20,
        "p90": 48
       },
       {
        "geoid": "42039",
        "name": "Crawford County",
        "p10": 6,
-       "p50": 16,
+       "p50": 17,
        "p90": 43
       },
       {
        "geoid": "42041",
        "name": "Cumberland County",
        "p10": 68,
-       "p50": 172,
-       "p90": 425
+       "p50": 171,
+       "p90": 423
       },
       {
        "geoid": "42043",
        "name": "Dauphin County",
-       "p10": 50,
-       "p50": 126,
-       "p90": 316
+       "p10": 51,
+       "p50": 129,
+       "p90": 319
       },
       {
        "geoid": "42045",
        "name": "Delaware County",
        "p10": 80,
-       "p50": 216,
-       "p90": 562
+       "p50": 217,
+       "p90": 566
       },
       {
        "geoid": "42047",
@@ -1614,16 +1614,16 @@
       {
        "geoid": "42049",
        "name": "Erie County",
-       "p10": 8,
-       "p50": 26,
-       "p90": 77
+       "p10": 9,
+       "p50": 31,
+       "p90": 90
       },
       {
        "geoid": "42051",
        "name": "Fayette County",
-       "p10": 6,
+       "p10": 7,
        "p50": 18,
-       "p90": 48
+       "p90": 49
       },
       {
        "geoid": "42053",
@@ -1635,30 +1635,30 @@
       {
        "geoid": "42055",
        "name": "Franklin County",
-       "p10": 25,
-       "p50": 64,
-       "p90": 166
+       "p10": 26,
+       "p50": 65,
+       "p90": 167
       },
       {
        "geoid": "42057",
        "name": "Fulton County",
        "p10": 1,
        "p50": 4,
-       "p90": 10
+       "p90": 11
       },
       {
        "geoid": "42059",
        "name": "Greene County",
        "p10": 2,
        "p50": 5,
-       "p90": 12
+       "p90": 13
       },
       {
        "geoid": "42061",
        "name": "Huntingdon County",
        "p10": 4,
        "p50": 10,
-       "p90": 27
+       "p90": 28
       },
       {
        "geoid": "42063",
@@ -1672,7 +1672,7 @@
        "name": "Jefferson County",
        "p10": 3,
        "p50": 9,
-       "p90": 22
+       "p90": 23
       },
       {
        "geoid": "42067",
@@ -1685,15 +1685,15 @@
        "geoid": "42069",
        "name": "Lackawanna County",
        "p10": 10,
-       "p50": 29,
+       "p50": 30,
        "p90": 81
       },
       {
        "geoid": "42071",
        "name": "Lancaster County",
-       "p10": 106,
-       "p50": 262,
-       "p90": 648
+       "p10": 109,
+       "p50": 265,
+       "p90": 658
       },
       {
        "geoid": "42073",
@@ -1705,23 +1705,23 @@
       {
        "geoid": "42075",
        "name": "Lebanon County",
-       "p10": 25,
+       "p10": 26,
        "p50": 63,
-       "p90": 153
+       "p90": 157
       },
       {
        "geoid": "42077",
        "name": "Lehigh County",
-       "p10": 69,
-       "p50": 175,
-       "p90": 424
+       "p10": 70,
+       "p50": 176,
+       "p90": 428
       },
       {
        "geoid": "42079",
        "name": "Luzerne County",
        "p10": 27,
-       "p50": 69,
-       "p90": 175
+       "p50": 70,
+       "p90": 178
       },
       {
        "geoid": "42081",
@@ -1734,7 +1734,7 @@
        "geoid": "42083",
        "name": "McKean County",
        "p10": 2,
-       "p50": 4,
+       "p50": 5,
        "p90": 12
       },
       {
@@ -1756,14 +1756,14 @@
        "name": "Monroe County",
        "p10": 45,
        "p50": 111,
-       "p90": 276
+       "p90": 279
       },
       {
        "geoid": "42091",
        "name": "Montgomery County",
-       "p10": 391,
-       "p50": 966,
-       "p90": 2363
+       "p10": 390,
+       "p50": 964,
+       "p90": 2357
       },
       {
        "geoid": "42093",
@@ -1776,36 +1776,36 @@
        "geoid": "42095",
        "name": "Northampton County",
        "p10": 89,
-       "p50": 222,
-       "p90": 550
+       "p50": 226,
+       "p90": 561
       },
       {
        "geoid": "42097",
        "name": "Northumberland County",
        "p10": 4,
        "p50": 12,
-       "p90": 32
+       "p90": 33
       },
       {
        "geoid": "42099",
        "name": "Perry County",
        "p10": 6,
        "p50": 17,
-       "p90": 44
+       "p90": 45
       },
       {
        "geoid": "42101",
        "name": "Philadelphia County",
        "p10": 18,
-       "p50": 45,
-       "p90": 113
+       "p50": 46,
+       "p90": 115
       },
       {
        "geoid": "42103",
        "name": "Pike County",
-       "p10": 24,
-       "p50": 61,
-       "p90": 151
+       "p10": 25,
+       "p50": 62,
+       "p90": 153
       },
       {
        "geoid": "42105",
@@ -1817,9 +1817,9 @@
       {
        "geoid": "42107",
        "name": "Schuylkill County",
-       "p10": 7,
+       "p10": 8,
        "p50": 21,
-       "p90": 54
+       "p90": 55
       },
       {
        "geoid": "42109",
@@ -1847,21 +1847,21 @@
        "name": "Susquehanna County",
        "p10": 6,
        "p50": 15,
-       "p90": 38
+       "p90": 39
       },
       {
        "geoid": "42117",
        "name": "Tioga County",
        "p10": 4,
        "p50": 11,
-       "p90": 28
+       "p90": 29
       },
       {
        "geoid": "42119",
        "name": "Union County",
        "p10": 3,
-       "p50": 8,
-       "p90": 24
+       "p50": 9,
+       "p90": 25
       },
       {
        "geoid": "42121",
@@ -1874,29 +1874,29 @@
        "geoid": "42123",
        "name": "Warren County",
        "p10": 2,
-       "p50": 5,
-       "p90": 14
+       "p50": 6,
+       "p90": 15
       },
       {
        "geoid": "42125",
        "name": "Washington County",
        "p10": 22,
-       "p50": 63,
-       "p90": 162
+       "p50": 64,
+       "p90": 166
       },
       {
        "geoid": "42127",
        "name": "Wayne County",
        "p10": 11,
        "p50": 30,
-       "p90": 78
+       "p90": 79
       },
       {
        "geoid": "42129",
        "name": "Westmoreland County",
        "p10": 21,
        "p50": 70,
-       "p90": 197
+       "p90": 200
       },
       {
        "geoid": "42131",
@@ -1908,9 +1908,9 @@
       {
        "geoid": "42133",
        "name": "York County",
-       "p10": 77,
-       "p50": 192,
-       "p90": 463
+       "p10": 80,
+       "p50": 197,
+       "p90": 488
       }
      ]
     },
@@ -1929,15 +1929,15 @@
        "geoid": "42001",
        "name": "Adams County",
        "p10": 15,
-       "p50": 40,
-       "p90": 103
+       "p50": 41,
+       "p90": 105
       },
       {
        "geoid": "42003",
        "name": "Allegheny County",
-       "p10": 115,
-       "p50": 318,
-       "p90": 833
+       "p10": 98,
+       "p50": 284,
+       "p90": 795
       },
       {
        "geoid": "42005",
@@ -1951,7 +1951,7 @@
        "name": "Beaver County",
        "p10": 10,
        "p50": 30,
-       "p90": 77
+       "p90": 78
       },
       {
        "geoid": "42009",
@@ -1964,15 +1964,15 @@
        "geoid": "42011",
        "name": "Berks County",
        "p10": 70,
-       "p50": 182,
-       "p90": 451
+       "p50": 184,
+       "p90": 462
       },
       {
        "geoid": "42013",
        "name": "Blair County",
        "p10": 8,
        "p50": 24,
-       "p90": 73
+       "p90": 75
       },
       {
        "geoid": "42015",
@@ -1984,16 +1984,16 @@
       {
        "geoid": "42017",
        "name": "Bucks County",
-       "p10": 346,
-       "p50": 867,
-       "p90": 2165
+       "p10": 354,
+       "p50": 882,
+       "p90": 2185
       },
       {
        "geoid": "42019",
        "name": "Butler County",
        "p10": 34,
        "p50": 92,
-       "p90": 235
+       "p90": 237
       },
       {
        "geoid": "42021",
@@ -2020,29 +2020,29 @@
        "geoid": "42027",
        "name": "Centre County",
        "p10": 33,
-       "p50": 83,
-       "p90": 208
+       "p50": 84,
+       "p90": 212
       },
       {
        "geoid": "42029",
        "name": "Chester County",
-       "p10": 294,
-       "p50": 751,
-       "p90": 1984
+       "p10": 299,
+       "p50": 761,
+       "p90": 2040
       },
       {
        "geoid": "42031",
        "name": "Clarion County",
        "p10": 2,
        "p50": 6,
-       "p90": 16
+       "p90": 17
       },
       {
        "geoid": "42033",
        "name": "Clearfield County",
        "p10": 4,
        "p50": 11,
-       "p90": 30
+       "p90": 31
       },
       {
        "geoid": "42035",
@@ -2054,37 +2054,37 @@
       {
        "geoid": "42037",
        "name": "Columbia County",
-       "p10": 7,
-       "p50": 19,
+       "p10": 8,
+       "p50": 20,
        "p90": 48
       },
       {
        "geoid": "42039",
        "name": "Crawford County",
        "p10": 6,
-       "p50": 16,
+       "p50": 17,
        "p90": 43
       },
       {
        "geoid": "42041",
        "name": "Cumberland County",
        "p10": 68,
-       "p50": 172,
-       "p90": 425
+       "p50": 171,
+       "p90": 423
       },
       {
        "geoid": "42043",
        "name": "Dauphin County",
-       "p10": 50,
-       "p50": 126,
-       "p90": 316
+       "p10": 51,
+       "p50": 129,
+       "p90": 319
       },
       {
        "geoid": "42045",
        "name": "Delaware County",
        "p10": 80,
-       "p50": 216,
-       "p90": 562
+       "p50": 217,
+       "p90": 566
       },
       {
        "geoid": "42047",
@@ -2096,16 +2096,16 @@
       {
        "geoid": "42049",
        "name": "Erie County",
-       "p10": 8,
-       "p50": 26,
-       "p90": 77
+       "p10": 9,
+       "p50": 31,
+       "p90": 90
       },
       {
        "geoid": "42051",
        "name": "Fayette County",
-       "p10": 6,
+       "p10": 7,
        "p50": 18,
-       "p90": 48
+       "p90": 49
       },
       {
        "geoid": "42053",
@@ -2117,30 +2117,30 @@
       {
        "geoid": "42055",
        "name": "Franklin County",
-       "p10": 25,
-       "p50": 64,
-       "p90": 166
+       "p10": 26,
+       "p50": 65,
+       "p90": 167
       },
       {
        "geoid": "42057",
        "name": "Fulton County",
        "p10": 1,
        "p50": 4,
-       "p90": 10
+       "p90": 11
       },
       {
        "geoid": "42059",
        "name": "Greene County",
        "p10": 2,
        "p50": 5,
-       "p90": 12
+       "p90": 13
       },
       {
        "geoid": "42061",
        "name": "Huntingdon County",
        "p10": 4,
        "p50": 10,
-       "p90": 27
+       "p90": 28
       },
       {
        "geoid": "42063",
@@ -2154,7 +2154,7 @@
        "name": "Jefferson County",
        "p10": 3,
        "p50": 9,
-       "p90": 22
+       "p90": 23
       },
       {
        "geoid": "42067",
@@ -2167,15 +2167,15 @@
        "geoid": "42069",
        "name": "Lackawanna County",
        "p10": 10,
-       "p50": 29,
+       "p50": 30,
        "p90": 81
       },
       {
        "geoid": "42071",
        "name": "Lancaster County",
-       "p10": 106,
-       "p50": 262,
-       "p90": 648
+       "p10": 109,
+       "p50": 265,
+       "p90": 658
       },
       {
        "geoid": "42073",
@@ -2187,23 +2187,23 @@
       {
        "geoid": "42075",
        "name": "Lebanon County",
-       "p10": 25,
+       "p10": 26,
        "p50": 63,
-       "p90": 153
+       "p90": 157
       },
       {
        "geoid": "42077",
        "name": "Lehigh County",
-       "p10": 69,
-       "p50": 175,
-       "p90": 424
+       "p10": 70,
+       "p50": 176,
+       "p90": 428
       },
       {
        "geoid": "42079",
        "name": "Luzerne County",
        "p10": 27,
-       "p50": 69,
-       "p90": 175
+       "p50": 70,
+       "p90": 178
       },
       {
        "geoid": "42081",
@@ -2216,7 +2216,7 @@
        "geoid": "42083",
        "name": "McKean County",
        "p10": 2,
-       "p50": 4,
+       "p50": 5,
        "p90": 12
       },
       {
@@ -2238,14 +2238,14 @@
        "name": "Monroe County",
        "p10": 45,
        "p50": 111,
-       "p90": 276
+       "p90": 279
       },
       {
        "geoid": "42091",
        "name": "Montgomery County",
-       "p10": 391,
-       "p50": 966,
-       "p90": 2363
+       "p10": 390,
+       "p50": 964,
+       "p90": 2357
       },
       {
        "geoid": "42093",
@@ -2258,22 +2258,22 @@
        "geoid": "42095",
        "name": "Northampton County",
        "p10": 89,
-       "p50": 222,
-       "p90": 550
+       "p50": 226,
+       "p90": 561
       },
       {
        "geoid": "42097",
        "name": "Northumberland County",
        "p10": 4,
        "p50": 12,
-       "p90": 32
+       "p90": 33
       },
       {
        "geoid": "42099",
        "name": "Perry County",
        "p10": 6,
        "p50": 17,
-       "p90": 44
+       "p90": 45
       },
       {
        "geoid": "42101",
@@ -2285,9 +2285,9 @@
       {
        "geoid": "42103",
        "name": "Pike County",
-       "p10": 24,
-       "p50": 61,
-       "p90": 151
+       "p10": 25,
+       "p50": 62,
+       "p90": 153
       },
       {
        "geoid": "42105",
@@ -2299,9 +2299,9 @@
       {
        "geoid": "42107",
        "name": "Schuylkill County",
-       "p10": 7,
+       "p10": 8,
        "p50": 21,
-       "p90": 54
+       "p90": 55
       },
       {
        "geoid": "42109",
@@ -2329,21 +2329,21 @@
        "name": "Susquehanna County",
        "p10": 6,
        "p50": 15,
-       "p90": 38
+       "p90": 39
       },
       {
        "geoid": "42117",
        "name": "Tioga County",
        "p10": 4,
        "p50": 11,
-       "p90": 28
+       "p90": 29
       },
       {
        "geoid": "42119",
        "name": "Union County",
        "p10": 3,
-       "p50": 8,
-       "p90": 24
+       "p50": 9,
+       "p90": 25
       },
       {
        "geoid": "42121",
@@ -2356,29 +2356,29 @@
        "geoid": "42123",
        "name": "Warren County",
        "p10": 2,
-       "p50": 5,
-       "p90": 14
+       "p50": 6,
+       "p90": 15
       },
       {
        "geoid": "42125",
        "name": "Washington County",
        "p10": 22,
-       "p50": 63,
-       "p90": 162
+       "p50": 64,
+       "p90": 166
       },
       {
        "geoid": "42127",
        "name": "Wayne County",
        "p10": 11,
        "p50": 30,
-       "p90": 78
+       "p90": 79
       },
       {
        "geoid": "42129",
        "name": "Westmoreland County",
        "p10": 21,
        "p50": 70,
-       "p90": 197
+       "p90": 200
       },
       {
        "geoid": "42131",
@@ -2390,9 +2390,9 @@
       {
        "geoid": "42133",
        "name": "York County",
-       "p10": 77,
-       "p50": 192,
-       "p90": 463
+       "p10": 80,
+       "p50": 197,
+       "p90": 488
       }
      ]
     },
@@ -2404,15 +2404,15 @@
        "geoid": "42001",
        "name": "Adams County",
        "p10": 15,
-       "p50": 40,
-       "p90": 103
+       "p50": 41,
+       "p90": 105
       },
       {
        "geoid": "42003",
        "name": "Allegheny County",
-       "p10": 115,
-       "p50": 318,
-       "p90": 833
+       "p10": 98,
+       "p50": 284,
+       "p90": 795
       },
       {
        "geoid": "42005",
@@ -2426,7 +2426,7 @@
        "name": "Beaver County",
        "p10": 10,
        "p50": 30,
-       "p90": 77
+       "p90": 78
       },
       {
        "geoid": "42009",
@@ -2439,15 +2439,15 @@
        "geoid": "42011",
        "name": "Berks County",
        "p10": 70,
-       "p50": 182,
-       "p90": 451
+       "p50": 184,
+       "p90": 462
       },
       {
        "geoid": "42013",
        "name": "Blair County",
        "p10": 8,
        "p50": 24,
-       "p90": 73
+       "p90": 75
       },
       {
        "geoid": "42015",
@@ -2459,16 +2459,16 @@
       {
        "geoid": "42017",
        "name": "Bucks County",
-       "p10": 346,
-       "p50": 867,
-       "p90": 2165
+       "p10": 354,
+       "p50": 882,
+       "p90": 2185
       },
       {
        "geoid": "42019",
        "name": "Butler County",
        "p10": 34,
        "p50": 92,
-       "p90": 235
+       "p90": 237
       },
       {
        "geoid": "42021",
@@ -2495,29 +2495,29 @@
        "geoid": "42027",
        "name": "Centre County",
        "p10": 33,
-       "p50": 83,
-       "p90": 208
+       "p50": 84,
+       "p90": 212
       },
       {
        "geoid": "42029",
        "name": "Chester County",
-       "p10": 294,
-       "p50": 751,
-       "p90": 1984
+       "p10": 299,
+       "p50": 761,
+       "p90": 2040
       },
       {
        "geoid": "42031",
        "name": "Clarion County",
        "p10": 2,
        "p50": 6,
-       "p90": 16
+       "p90": 17
       },
       {
        "geoid": "42033",
        "name": "Clearfield County",
        "p10": 4,
        "p50": 11,
-       "p90": 30
+       "p90": 31
       },
       {
        "geoid": "42035",
@@ -2529,37 +2529,37 @@
       {
        "geoid": "42037",
        "name": "Columbia County",
-       "p10": 7,
-       "p50": 19,
+       "p10": 8,
+       "p50": 20,
        "p90": 48
       },
       {
        "geoid": "42039",
        "name": "Crawford County",
        "p10": 6,
-       "p50": 16,
+       "p50": 17,
        "p90": 43
       },
       {
        "geoid": "42041",
        "name": "Cumberland County",
        "p10": 68,
-       "p50": 172,
-       "p90": 425
+       "p50": 171,
+       "p90": 423
       },
       {
        "geoid": "42043",
        "name": "Dauphin County",
-       "p10": 50,
-       "p50": 126,
-       "p90": 316
+       "p10": 51,
+       "p50": 129,
+       "p90": 319
       },
       {
        "geoid": "42045",
        "name": "Delaware County",
        "p10": 80,
-       "p50": 216,
-       "p90": 562
+       "p50": 217,
+       "p90": 566
       },
       {
        "geoid": "42047",
@@ -2571,16 +2571,16 @@
       {
        "geoid": "42049",
        "name": "Erie County",
-       "p10": 8,
-       "p50": 26,
-       "p90": 77
+       "p10": 9,
+       "p50": 31,
+       "p90": 90
       },
       {
        "geoid": "42051",
        "name": "Fayette County",
-       "p10": 6,
+       "p10": 7,
        "p50": 18,
-       "p90": 48
+       "p90": 49
       },
       {
        "geoid": "42053",
@@ -2592,30 +2592,30 @@
       {
        "geoid": "42055",
        "name": "Franklin County",
-       "p10": 25,
-       "p50": 64,
-       "p90": 166
+       "p10": 26,
+       "p50": 65,
+       "p90": 167
       },
       {
        "geoid": "42057",
        "name": "Fulton County",
        "p10": 1,
        "p50": 4,
-       "p90": 10
+       "p90": 11
       },
       {
        "geoid": "42059",
        "name": "Greene County",
        "p10": 2,
        "p50": 5,
-       "p90": 12
+       "p90": 13
       },
       {
        "geoid": "42061",
        "name": "Huntingdon County",
        "p10": 4,
        "p50": 10,
-       "p90": 27
+       "p90": 28
       },
       {
        "geoid": "42063",
@@ -2629,7 +2629,7 @@
        "name": "Jefferson County",
        "p10": 3,
        "p50": 9,
-       "p90": 22
+       "p90": 23
       },
       {
        "geoid": "42067",
@@ -2642,15 +2642,15 @@
        "geoid": "42069",
        "name": "Lackawanna County",
        "p10": 10,
-       "p50": 29,
+       "p50": 30,
        "p90": 81
       },
       {
        "geoid": "42071",
        "name": "Lancaster County",
-       "p10": 106,
-       "p50": 262,
-       "p90": 648
+       "p10": 109,
+       "p50": 265,
+       "p90": 658
       },
       {
        "geoid": "42073",
@@ -2662,23 +2662,23 @@
       {
        "geoid": "42075",
        "name": "Lebanon County",
-       "p10": 25,
+       "p10": 26,
        "p50": 63,
-       "p90": 153
+       "p90": 157
       },
       {
        "geoid": "42077",
        "name": "Lehigh County",
-       "p10": 69,
-       "p50": 175,
-       "p90": 424
+       "p10": 70,
+       "p50": 176,
+       "p90": 428
       },
       {
        "geoid": "42079",
        "name": "Luzerne County",
        "p10": 27,
-       "p50": 69,
-       "p90": 175
+       "p50": 70,
+       "p90": 178
       },
       {
        "geoid": "42081",
@@ -2691,7 +2691,7 @@
        "geoid": "42083",
        "name": "McKean County",
        "p10": 2,
-       "p50": 4,
+       "p50": 5,
        "p90": 12
       },
       {
@@ -2713,14 +2713,14 @@
        "name": "Monroe County",
        "p10": 45,
        "p50": 111,
-       "p90": 276
+       "p90": 279
       },
       {
        "geoid": "42091",
        "name": "Montgomery County",
-       "p10": 391,
-       "p50": 966,
-       "p90": 2363
+       "p10": 390,
+       "p50": 964,
+       "p90": 2357
       },
       {
        "geoid": "42093",
@@ -2733,22 +2733,22 @@
        "geoid": "42095",
        "name": "Northampton County",
        "p10": 89,
-       "p50": 222,
-       "p90": 550
+       "p50": 226,
+       "p90": 561
       },
       {
        "geoid": "42097",
        "name": "Northumberland County",
        "p10": 4,
        "p50": 12,
-       "p90": 32
+       "p90": 33
       },
       {
        "geoid": "42099",
        "name": "Perry County",
        "p10": 6,
        "p50": 17,
-       "p90": 44
+       "p90": 45
       },
       {
        "geoid": "42101",
@@ -2760,9 +2760,9 @@
       {
        "geoid": "42103",
        "name": "Pike County",
-       "p10": 24,
-       "p50": 61,
-       "p90": 151
+       "p10": 25,
+       "p50": 62,
+       "p90": 153
       },
       {
        "geoid": "42105",
@@ -2774,9 +2774,9 @@
       {
        "geoid": "42107",
        "name": "Schuylkill County",
-       "p10": 7,
+       "p10": 8,
        "p50": 21,
-       "p90": 54
+       "p90": 55
       },
       {
        "geoid": "42109",
@@ -2804,21 +2804,21 @@
        "name": "Susquehanna County",
        "p10": 6,
        "p50": 15,
-       "p90": 38
+       "p90": 39
       },
       {
        "geoid": "42117",
        "name": "Tioga County",
        "p10": 4,
        "p50": 11,
-       "p90": 28
+       "p90": 29
       },
       {
        "geoid": "42119",
        "name": "Union County",
        "p10": 3,
-       "p50": 8,
-       "p90": 24
+       "p50": 9,
+       "p90": 25
       },
       {
        "geoid": "42121",
@@ -2831,29 +2831,29 @@
        "geoid": "42123",
        "name": "Warren County",
        "p10": 2,
-       "p50": 5,
-       "p90": 14
+       "p50": 6,
+       "p90": 15
       },
       {
        "geoid": "42125",
        "name": "Washington County",
        "p10": 22,
-       "p50": 63,
-       "p90": 162
+       "p50": 64,
+       "p90": 166
       },
       {
        "geoid": "42127",
        "name": "Wayne County",
        "p10": 11,
        "p50": 30,
-       "p90": 78
+       "p90": 79
       },
       {
        "geoid": "42129",
        "name": "Westmoreland County",
        "p10": 21,
        "p50": 70,
-       "p90": 197
+       "p90": 200
       },
       {
        "geoid": "42131",
@@ -2865,9 +2865,9 @@
       {
        "geoid": "42133",
        "name": "York County",
-       "p10": 77,
-       "p50": 192,
-       "p90": 463
+       "p10": 80,
+       "p50": 197,
+       "p90": 488
       }
      ]
     },
@@ -2886,85 +2886,85 @@
        "geoid": "42001",
        "name": "Adams County",
        "p10": 21,
-       "p50": 49,
-       "p90": 90
+       "p50": 50,
+       "p90": 91
       },
       {
        "geoid": "42003",
        "name": "Allegheny County",
-       "p10": 51,
-       "p50": 429,
-       "p90": 1039
+       "p10": 43,
+       "p50": 325,
+       "p90": 1026
       },
       {
        "geoid": "42005",
        "name": "Armstrong County",
        "p10": 2,
        "p50": 15,
-       "p90": 52
+       "p90": 53
       },
       {
        "geoid": "42007",
        "name": "Beaver County",
-       "p10": 4,
-       "p50": 40,
-       "p90": 119
+       "p10": 6,
+       "p50": 41,
+       "p90": 121
       },
       {
        "geoid": "42009",
        "name": "Bedford County",
        "p10": 2,
        "p50": 16,
-       "p90": 47
+       "p90": 48
       },
       {
        "geoid": "42011",
        "name": "Berks County",
-       "p10": 23,
-       "p50": 192,
-       "p90": 423
+       "p10": 29,
+       "p50": 198,
+       "p90": 431
       },
       {
        "geoid": "42013",
        "name": "Blair County",
-       "p10": 4,
-       "p50": 36,
-       "p90": 107
+       "p10": 5,
+       "p50": 37,
+       "p90": 110
       },
       {
        "geoid": "42015",
        "name": "Bradford County",
        "p10": 3,
        "p50": 23,
-       "p90": 64
+       "p90": 65
       },
       {
        "geoid": "42017",
        "name": "Bucks County",
-       "p10": 399,
-       "p50": 653,
-       "p90": 1009
+       "p10": 402,
+       "p50": 659,
+       "p90": 1018
       },
       {
        "geoid": "42019",
        "name": "Butler County",
-       "p10": 8,
-       "p50": 66,
-       "p90": 190
+       "p10": 9,
+       "p50": 70,
+       "p90": 194
       },
       {
        "geoid": "42021",
        "name": "Cambria County",
        "p10": 2,
-       "p50": 21,
-       "p90": 80
+       "p50": 22,
+       "p90": 82
       },
       {
        "geoid": "42023",
        "name": "Cameron County",
        "p10": 0,
        "p50": 1,
-       "p90": 3
+       "p90": 4
       },
       {
        "geoid": "42025",
@@ -2977,106 +2977,106 @@
        "geoid": "42027",
        "name": "Centre County",
        "p10": 41,
-       "p50": 85,
-       "p90": 147
+       "p50": 86,
+       "p90": 148
       },
       {
        "geoid": "42029",
        "name": "Chester County",
-       "p10": 61,
-       "p50": 506,
-       "p90": 997
+       "p10": 74,
+       "p50": 523,
+       "p90": 1029
       },
       {
        "geoid": "42031",
        "name": "Clarion County",
        "p10": 1,
        "p50": 11,
-       "p90": 33
+       "p90": 35
       },
       {
        "geoid": "42033",
        "name": "Clearfield County",
        "p10": 3,
-       "p50": 25,
-       "p90": 78
+       "p50": 26,
+       "p90": 80
       },
       {
        "geoid": "42035",
        "name": "Clinton County",
        "p10": 2,
-       "p50": 16,
-       "p90": 40
+       "p50": 15,
+       "p90": 41
       },
       {
        "geoid": "42037",
        "name": "Columbia County",
-       "p10": 3,
-       "p50": 27,
-       "p90": 69
+       "p10": 4,
+       "p50": 28,
+       "p90": 71
       },
       {
        "geoid": "42039",
        "name": "Crawford County",
-       "p10": 4,
-       "p50": 32,
-       "p90": 89
+       "p10": 5,
+       "p50": 33,
+       "p90": 92
       },
       {
        "geoid": "42041",
        "name": "Cumberland County",
-       "p10": 26,
-       "p50": 218,
+       "p10": 31,
+       "p50": 223,
        "p90": 437
       },
       {
        "geoid": "42043",
        "name": "Dauphin County",
-       "p10": 24,
-       "p50": 221,
-       "p90": 444
+       "p10": 31,
+       "p50": 223,
+       "p90": 451
       },
       {
        "geoid": "42045",
        "name": "Delaware County",
-       "p10": 51,
-       "p50": 141,
-       "p90": 291
+       "p10": 47,
+       "p50": 139,
+       "p90": 294
       },
       {
        "geoid": "42047",
        "name": "Elk County",
        "p10": 1,
        "p50": 9,
-       "p90": 28
+       "p90": 29
       },
       {
        "geoid": "42049",
        "name": "Erie County",
-       "p10": 5,
-       "p50": 42,
-       "p90": 145
+       "p10": 6,
+       "p50": 51,
+       "p90": 179
       },
       {
        "geoid": "42051",
        "name": "Fayette County",
        "p10": 5,
-       "p50": 40,
-       "p90": 115
+       "p50": 41,
+       "p90": 116
       },
       {
        "geoid": "42053",
        "name": "Forest County",
        "p10": 2,
-       "p50": 17,
-       "p90": 37
+       "p50": 18,
+       "p90": 38
       },
       {
        "geoid": "42055",
        "name": "Franklin County",
-       "p10": 8,
-       "p50": 76,
-       "p90": 186
+       "p10": 11,
+       "p50": 80,
+       "p90": 187
       },
       {
        "geoid": "42057",
@@ -3095,9 +3095,9 @@
       {
        "geoid": "42061",
        "name": "Huntingdon County",
-       "p10": 1,
+       "p10": 2,
        "p50": 14,
-       "p90": 44
+       "p90": 45
       },
       {
        "geoid": "42063",
@@ -3109,79 +3109,79 @@
       {
        "geoid": "42065",
        "name": "Jefferson County",
-       "p10": 3,
-       "p50": 28,
-       "p90": 64
+       "p10": 4,
+       "p50": 29,
+       "p90": 65
       },
       {
        "geoid": "42067",
        "name": "Juniata County",
        "p10": 1,
-       "p50": 5,
+       "p50": 6,
        "p90": 19
       },
       {
        "geoid": "42069",
        "name": "Lackawanna County",
        "p10": 5,
-       "p50": 43,
-       "p90": 145
+       "p50": 42,
+       "p90": 149
       },
       {
        "geoid": "42071",
        "name": "Lancaster County",
-       "p10": 39,
-       "p50": 310,
-       "p90": 660
+       "p10": 45,
+       "p50": 316,
+       "p90": 668
       },
       {
        "geoid": "42073",
        "name": "Lawrence County",
        "p10": 2,
        "p50": 17,
-       "p90": 57
+       "p90": 60
       },
       {
        "geoid": "42075",
        "name": "Lebanon County",
-       "p10": 10,
-       "p50": 94,
-       "p90": 199
+       "p10": 13,
+       "p50": 97,
+       "p90": 202
       },
       {
        "geoid": "42077",
        "name": "Lehigh County",
-       "p10": 25,
-       "p50": 208,
-       "p90": 422
+       "p10": 29,
+       "p50": 210,
+       "p90": 431
       },
       {
        "geoid": "42079",
        "name": "Luzerne County",
-       "p10": 16,
-       "p50": 131,
-       "p90": 344
+       "p10": 20,
+       "p50": 139,
+       "p90": 355
       },
       {
        "geoid": "42081",
        "name": "Lycoming County",
        "p10": 3,
        "p50": 27,
-       "p90": 85
+       "p90": 88
       },
       {
        "geoid": "42083",
        "name": "McKean County",
-       "p10": 2,
-       "p50": 18,
-       "p90": 47
+       "p10": 3,
+       "p50": 19,
+       "p90": 49
       },
       {
        "geoid": "42085",
        "name": "Mercer County",
        "p10": 4,
-       "p50": 30,
-       "p90": 90
+       "p50": 31,
+       "p90": 92
       },
       {
        "geoid": "42087",
@@ -3193,86 +3193,86 @@
       {
        "geoid": "42089",
        "name": "Monroe County",
-       "p10": 16,
-       "p50": 140,
-       "p90": 303
+       "p10": 21,
+       "p50": 143,
+       "p90": 307
       },
       {
        "geoid": "42091",
        "name": "Montgomery County",
-       "p10": 426,
-       "p50": 690,
-       "p90": 1059
+       "p10": 424,
+       "p50": 685,
+       "p90": 1052
       },
       {
        "geoid": "42093",
        "name": "Montour County",
        "p10": 1,
        "p50": 8,
-       "p90": 20
+       "p90": 21
       },
       {
        "geoid": "42095",
        "name": "Northampton County",
-       "p10": 26,
-       "p50": 231,
-       "p90": 456
+       "p10": 32,
+       "p50": 236,
+       "p90": 469
       },
       {
        "geoid": "42097",
        "name": "Northumberland County",
        "p10": 2,
-       "p50": 18,
-       "p90": 60
+       "p50": 19,
+       "p90": 62
       },
       {
        "geoid": "42099",
        "name": "Perry County",
        "p10": 2,
-       "p50": 14,
-       "p90": 45
+       "p50": 15,
+       "p90": 47
       },
       {
        "geoid": "42101",
        "name": "Philadelphia County",
-       "p10": 69,
-       "p50": 108,
-       "p90": 162
+       "p10": 70,
+       "p50": 109,
+       "p90": 163
       },
       {
        "geoid": "42103",
        "name": "Pike County",
-       "p10": 9,
-       "p50": 74,
-       "p90": 166
+       "p10": 11,
+       "p50": 77,
+       "p90": 172
       },
       {
        "geoid": "42105",
        "name": "Potter County",
        "p10": 2,
-       "p50": 13,
-       "p90": 31
+       "p50": 14,
+       "p90": 32
       },
       {
        "geoid": "42107",
        "name": "Schuylkill County",
-       "p10": 5,
-       "p50": 42,
-       "p90": 117
+       "p10": 6,
+       "p50": 43,
+       "p90": 121
       },
       {
        "geoid": "42109",
        "name": "Snyder County",
-       "p10": 5,
+       "p10": 2,
        "p50": 13,
-       "p90": 25
+       "p90": 37
       },
       {
        "geoid": "42111",
        "name": "Somerset County",
        "p10": 2,
        "p50": 17,
-       "p90": 56
+       "p90": 60
       },
       {
        "geoid": "42113",
@@ -3285,71 +3285,71 @@
        "geoid": "42115",
        "name": "Susquehanna County",
        "p10": 2,
-       "p50": 18,
-       "p90": 50
+       "p50": 19,
+       "p90": 51
       },
       {
        "geoid": "42117",
        "name": "Tioga County",
        "p10": 2,
        "p50": 17,
-       "p90": 46
+       "p90": 47
       },
       {
        "geoid": "42119",
        "name": "Union County",
-       "p10": 2,
-       "p50": 10,
-       "p90": 24
+       "p10": 1,
+       "p50": 6,
+       "p90": 25
       },
       {
        "geoid": "42121",
        "name": "Venango County",
        "p10": 2,
        "p50": 14,
-       "p90": 41
+       "p90": 42
       },
       {
        "geoid": "42123",
        "name": "Warren County",
        "p10": 2,
-       "p50": 17,
-       "p90": 42
+       "p50": 16,
+       "p90": 43
       },
       {
        "geoid": "42125",
        "name": "Washington County",
-       "p10": 7,
-       "p50": 61,
-       "p90": 185
+       "p10": 8,
+       "p50": 62,
+       "p90": 191
       },
       {
        "geoid": "42127",
        "name": "Wayne County",
        "p10": 4,
-       "p50": 32,
-       "p90": 87
+       "p50": 31,
+       "p90": 88
       },
       {
        "geoid": "42129",
        "name": "Westmoreland County",
-       "p10": 8,
-       "p50": 81,
-       "p90": 270
+       "p10": 9,
+       "p50": 80,
+       "p90": 265
       },
       {
        "geoid": "42131",
        "name": "Wyoming County",
-       "p10": 1,
+       "p10": 2,
        "p50": 11,
        "p90": 30
       },
       {
        "geoid": "42133",
        "name": "York County",
-       "p10": 33,
-       "p50": 286,
-       "p90": 589
+       "p10": 44,
+       "p50": 295,
+       "p90": 617
       }
      ]
     },
@@ -3361,85 +3361,85 @@
        "geoid": "42001",
        "name": "Adams County",
        "p10": 21,
-       "p50": 49,
-       "p90": 90
+       "p50": 50,
+       "p90": 91
       },
       {
        "geoid": "42003",
        "name": "Allegheny County",
-       "p10": 51,
-       "p50": 429,
-       "p90": 1039
+       "p10": 43,
+       "p50": 325,
+       "p90": 1026
       },
       {
        "geoid": "42005",
        "name": "Armstrong County",
        "p10": 2,
        "p50": 15,
-       "p90": 52
+       "p90": 53
       },
       {
        "geoid": "42007",
        "name": "Beaver County",
-       "p10": 4,
-       "p50": 40,
-       "p90": 119
+       "p10": 6,
+       "p50": 41,
+       "p90": 121
       },
       {
        "geoid": "42009",
        "name": "Bedford County",
        "p10": 2,
        "p50": 16,
-       "p90": 47
+       "p90": 48
       },
       {
        "geoid": "42011",
        "name": "Berks County",
-       "p10": 23,
-       "p50": 192,
-       "p90": 423
+       "p10": 29,
+       "p50": 198,
+       "p90": 431
       },
       {
        "geoid": "42013",
        "name": "Blair County",
-       "p10": 4,
-       "p50": 36,
-       "p90": 107
+       "p10": 5,
+       "p50": 37,
+       "p90": 110
       },
       {
        "geoid": "42015",
        "name": "Bradford County",
        "p10": 3,
        "p50": 23,
-       "p90": 64
+       "p90": 65
       },
       {
        "geoid": "42017",
        "name": "Bucks County",
-       "p10": 399,
-       "p50": 653,
-       "p90": 1009
+       "p10": 402,
+       "p50": 659,
+       "p90": 1018
       },
       {
        "geoid": "42019",
        "name": "Butler County",
-       "p10": 8,
-       "p50": 66,
-       "p90": 190
+       "p10": 9,
+       "p50": 70,
+       "p90": 194
       },
       {
        "geoid": "42021",
        "name": "Cambria County",
        "p10": 2,
-       "p50": 21,
-       "p90": 80
+       "p50": 22,
+       "p90": 82
       },
       {
        "geoid": "42023",
        "name": "Cameron County",
        "p10": 0,
        "p50": 1,
-       "p90": 3
+       "p90": 4
       },
       {
        "geoid": "42025",
@@ -3452,106 +3452,106 @@
        "geoid": "42027",
        "name": "Centre County",
        "p10": 41,
-       "p50": 85,
-       "p90": 147
+       "p50": 86,
+       "p90": 148
       },
       {
        "geoid": "42029",
        "name": "Chester County",
-       "p10": 61,
-       "p50": 506,
-       "p90": 997
+       "p10": 74,
+       "p50": 523,
+       "p90": 1029
       },
       {
        "geoid": "42031",
        "name": "Clarion County",
        "p10": 1,
        "p50": 11,
-       "p90": 33
+       "p90": 35
       },
       {
        "geoid": "42033",
        "name": "Clearfield County",
        "p10": 3,
-       "p50": 25,
-       "p90": 78
+       "p50": 26,
+       "p90": 80
       },
       {
        "geoid": "42035",
        "name": "Clinton County",
        "p10": 2,
-       "p50": 16,
-       "p90": 40
+       "p50": 15,
+       "p90": 41
       },
       {
        "geoid": "42037",
        "name": "Columbia County",
-       "p10": 3,
-       "p50": 27,
-       "p90": 69
+       "p10": 4,
+       "p50": 28,
+       "p90": 71
       },
       {
        "geoid": "42039",
        "name": "Crawford County",
-       "p10": 4,
-       "p50": 32,
-       "p90": 89
+       "p10": 5,
+       "p50": 33,
+       "p90": 92
       },
       {
        "geoid": "42041",
        "name": "Cumberland County",
-       "p10": 26,
-       "p50": 218,
+       "p10": 31,
+       "p50": 223,
        "p90": 437
       },
       {
        "geoid": "42043",
        "name": "Dauphin County",
-       "p10": 24,
-       "p50": 221,
-       "p90": 444
+       "p10": 31,
+       "p50": 223,
+       "p90": 451
       },
       {
        "geoid": "42045",
        "name": "Delaware County",
-       "p10": 51,
-       "p50": 141,
-       "p90": 291
+       "p10": 47,
+       "p50": 139,
+       "p90": 294
       },
       {
        "geoid": "42047",
        "name": "Elk County",
        "p10": 1,
        "p50": 9,
-       "p90": 28
+       "p90": 29
       },
       {
        "geoid": "42049",
        "name": "Erie County",
-       "p10": 5,
-       "p50": 42,
-       "p90": 145
+       "p10": 6,
+       "p50": 51,
+       "p90": 179
       },
       {
        "geoid": "42051",
        "name": "Fayette County",
        "p10": 5,
-       "p50": 40,
-       "p90": 115
+       "p50": 41,
+       "p90": 116
       },
       {
        "geoid": "42053",
        "name": "Forest County",
        "p10": 2,
-       "p50": 17,
-       "p90": 37
+       "p50": 18,
+       "p90": 38
       },
       {
        "geoid": "42055",
        "name": "Franklin County",
-       "p10": 8,
-       "p50": 76,
-       "p90": 186
+       "p10": 11,
+       "p50": 80,
+       "p90": 187
       },
       {
        "geoid": "42057",
@@ -3570,9 +3570,9 @@
       {
        "geoid": "42061",
        "name": "Huntingdon County",
-       "p10": 1,
+       "p10": 2,
        "p50": 14,
-       "p90": 44
+       "p90": 45
       },
       {
        "geoid": "42063",
@@ -3584,79 +3584,79 @@
       {
        "geoid": "42065",
        "name": "Jefferson County",
-       "p10": 3,
-       "p50": 28,
-       "p90": 64
+       "p10": 4,
+       "p50": 29,
+       "p90": 65
       },
       {
        "geoid": "42067",
        "name": "Juniata County",
        "p10": 1,
-       "p50": 5,
+       "p50": 6,
        "p90": 19
       },
       {
        "geoid": "42069",
        "name": "Lackawanna County",
        "p10": 5,
-       "p50": 43,
-       "p90": 145
+       "p50": 42,
+       "p90": 149
       },
       {
        "geoid": "42071",
        "name": "Lancaster County",
-       "p10": 39,
-       "p50": 310,
-       "p90": 660
+       "p10": 45,
+       "p50": 316,
+       "p90": 668
       },
       {
        "geoid": "42073",
        "name": "Lawrence County",
        "p10": 2,
        "p50": 17,
-       "p90": 57
+       "p90": 60
       },
       {
        "geoid": "42075",
        "name": "Lebanon County",
-       "p10": 10,
-       "p50": 94,
-       "p90": 199
+       "p10": 13,
+       "p50": 97,
+       "p90": 202
       },
       {
        "geoid": "42077",
        "name": "Lehigh County",
-       "p10": 25,
-       "p50": 208,
-       "p90": 422
+       "p10": 29,
+       "p50": 210,
+       "p90": 431
       },
       {
        "geoid": "42079",
        "name": "Luzerne County",
-       "p10": 16,
-       "p50": 131,
-       "p90": 344
+       "p10": 20,
+       "p50": 139,
+       "p90": 355
       },
       {
        "geoid": "42081",
        "name": "Lycoming County",
        "p10": 3,
        "p50": 27,
-       "p90": 85
+       "p90": 88
       },
       {
        "geoid": "42083",
        "name": "McKean County",
-       "p10": 2,
-       "p50": 18,
-       "p90": 47
+       "p10": 3,
+       "p50": 19,
+       "p90": 49
       },
       {
        "geoid": "42085",
        "name": "Mercer County",
        "p10": 4,
-       "p50": 30,
-       "p90": 90
+       "p50": 31,
+       "p90": 92
       },
       {
        "geoid": "42087",
@@ -3668,86 +3668,86 @@
       {
        "geoid": "42089",
        "name": "Monroe County",
-       "p10": 16,
-       "p50": 140,
-       "p90": 303
+       "p10": 21,
+       "p50": 143,
+       "p90": 307
       },
       {
        "geoid": "42091",
        "name": "Montgomery County",
-       "p10": 426,
-       "p50": 690,
-       "p90": 1059
+       "p10": 424,
+       "p50": 685,
+       "p90": 1052
       },
       {
        "geoid": "42093",
        "name": "Montour County",
        "p10": 1,
        "p50": 8,
-       "p90": 20
+       "p90": 21
       },
       {
        "geoid": "42095",
        "name": "Northampton County",
-       "p10": 26,
-       "p50": 231,
-       "p90": 456
+       "p10": 32,
+       "p50": 236,
+       "p90": 469
       },
       {
        "geoid": "42097",
        "name": "Northumberland County",
        "p10": 2,
-       "p50": 18,
-       "p90": 60
+       "p50": 19,
+       "p90": 62
       },
       {
        "geoid": "42099",
        "name": "Perry County",
        "p10": 2,
-       "p50": 14,
-       "p90": 45
+       "p50": 15,
+       "p90": 47
       },
       {
        "geoid": "42101",
        "name": "Philadelphia County",
-       "p10": 69,
-       "p50": 108,
-       "p90": 162
+       "p10": 70,
+       "p50": 109,
+       "p90": 163
       },
       {
        "geoid": "42103",
        "name": "Pike County",
-       "p10": 9,
-       "p50": 74,
-       "p90": 166
+       "p10": 11,
+       "p50": 77,
+       "p90": 172
       },
       {
        "geoid": "42105",
        "name": "Potter County",
        "p10": 2,
-       "p50": 13,
-       "p90": 31
+       "p50": 14,
+       "p90": 32
       },
       {
        "geoid": "42107",
        "name": "Schuylkill County",
-       "p10": 5,
-       "p50": 42,
-       "p90": 117
+       "p10": 6,
+       "p50": 43,
+       "p90": 121
       },
       {
        "geoid": "42109",
        "name": "Snyder County",
-       "p10": 5,
+       "p10": 2,
        "p50": 13,
-       "p90": 25
+       "p90": 37
       },
       {
        "geoid": "42111",
        "name": "Somerset County",
        "p10": 2,
        "p50": 17,
-       "p90": 56
+       "p90": 60
       },
       {
        "geoid": "42113",
@@ -3760,71 +3760,71 @@
        "geoid": "42115",
        "name": "Susquehanna County",
        "p10": 2,
-       "p50": 18,
-       "p90": 50
+       "p50": 19,
+       "p90": 51
       },
       {
        "geoid": "42117",
        "name": "Tioga County",
        "p10": 2,
        "p50": 17,
-       "p90": 46
+       "p90": 47
       },
       {
        "geoid": "42119",
        "name": "Union County",
-       "p10": 2,
-       "p50": 10,
-       "p90": 24
+       "p10": 1,
+       "p50": 6,
+       "p90": 25
       },
       {
        "geoid": "42121",
        "name": "Venango County",
        "p10": 2,
        "p50": 14,
-       "p90": 41
+       "p90": 42
       },
       {
        "geoid": "42123",
        "name": "Warren County",
        "p10": 2,
-       "p50": 17,
-       "p90": 42
+       "p50": 16,
+       "p90": 43
       },
       {
        "geoid": "42125",
        "name": "Washington County",
-       "p10": 7,
-       "p50": 61,
-       "p90": 185
+       "p10": 8,
+       "p50": 62,
+       "p90": 191
       },
       {
        "geoid": "42127",
        "name": "Wayne County",
        "p10": 4,
-       "p50": 32,
-       "p90": 87
+       "p50": 31,
+       "p90": 88
       },
       {
        "geoid": "42129",
        "name": "Westmoreland County",
-       "p10": 8,
-       "p50": 81,
-       "p90": 270
+       "p10": 9,
+       "p50": 80,
+       "p90": 265
       },
       {
        "geoid": "42131",
        "name": "Wyoming County",
-       "p10": 1,
+       "p10": 2,
        "p50": 11,
        "p90": 30
       },
       {
        "geoid": "42133",
        "name": "York County",
-       "p10": 33,
-       "p50": 286,
-       "p90": 589
+       "p10": 44,
+       "p50": 295,
+       "p90": 617
       }
      ]
     },
@@ -3834,8 +3834,8 @@
  },
  "verification": [
   "Baselines: 51 from published production runs (5,000 draws; PA and NH equal to their answer bundles).",
-  "HB 2186: run dca794b68431, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
-  "SB 1346: run 306d07aa3e0a, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
-  "HB 2185: run de3bd27bcb7d, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 0 district figures equal the committed district bundle; 5 top counties equal; 67 counties equal the committed run extract."
+  "HB 2186: run ce693630a14c, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
+  "SB 1346: run fbfdf1a2e95c, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
+  "HB 2185: run 65eec74c676e, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 0 district figures equal the committed district bundle; 5 top counties equal; 67 counties equal the committed run extract."
  ]
 }

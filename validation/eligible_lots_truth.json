@@ -2,6 +2,30 @@
  "description": "Single-family parcel counts (and lot-size bins) used to validate Glassbox's eligible-lots and lot-room estimates (D-042, D-046). Counts only — count/statistics queries, no parcel records, geometry, owner or address fields. Queried 2026-10-15 (MA, NJ, VT, WA, WI, IN added the same day; D-057).",
  "lot_bins": "acres: lt_0115 < 0.115 (~5,000 sq ft) · b0115_025 · b025_1 · b1_10 · ge_10; `missing` = no usable acreage. Field per row in acreage_field (deeded, assessed or calculated).",
  "definitions": "single_family_detached: parcels holding a detached single-family home (state/local codes listed per row); single_unit_any: codes that do not separate detached from attached single-unit homes.",
+ "removed_d334": {
+  "decision": "D-334 (Paul, 2026-11-07): data whose access terms never cleared is dropped from Glassbox",
+  "rows_removed": 15,
+  "geoids": [
+   "42003",
+   "42013",
+   "42021",
+   "42027",
+   "42039",
+   "42043",
+   "42049",
+   "42055",
+   "42071",
+   "42085",
+   "42087",
+   "42109",
+   "42119",
+   "42125",
+   "42133"
+  ],
+  "why": "the 15 Pennsylvania rows of the D-302 next-version removal set (validation/accuracy/truth_terms_review.json removal_sets.c_next_version): 5 restricted, 7 needs ruling, 3 not reachable; Allegheny (42003) was read through WPRDC, whose data-use agreement is a click-through with an indemnity (D-299). Carbon (42025) cleared under D-302 and stays (it holds no counts).",
+  "rows_before": 436,
+  "rows_after": 421
+ },
  "rows": [
   {
    "geoid": "09110",
@@ -6779,31 +6803,6 @@
    "notes": "Property-type scheme shared with Indiana/Venango; code meanings inferred from Indiana cross-tab with DWELLING_T (R=96% detached; A/AS/AC=farm/seasonal w/ detached house). In Indiana this code set over-counts DETACH by ~4%. RT/AT (manufactured) excluded."
   },
   {
-   "geoid": "42003",
-   "county": "Allegheny",
-   "state": "PA",
-   "source_id": "PA-assessment-allegheny",
-   "use_field": "USEDESC + STYLEDESC",
-   "sf_codes": "USEDESC='SINGLE FAMILY' excl. STYLEDESC semi-detached/row/townhouse/condo/multi",
-   "truth_definition": "single_family_detached",
-   "sf_parcels": 364344,
-   "total_parcels": 585005,
-   "lot_bins_acres": {
-    "lt_0115": 95829,
-    "b0115_025": 133689,
-    "b025_1": 111904,
-    "b1_10": 21847,
-    "ge_10": 967,
-    "missing": 108
-   },
-   "acreage_field": "LOTAREA (assessment, sq ft); 108 parcels with LOTAREA = 0 counted as missing",
-   "confidence": "high",
-   "terms": "open or disclaimer-only",
-   "terms_text": "CC0",
-   "query_url": "https://data.wprdc.org/api/3/action/datastore_search?resource_id=65855e14-549e-4992-b5be-d629afc676fa&limit=0&filters=%7B%22USEDESC%22%3A%20%22SINGLE%20FAMILY%22%7D  (minus same with STYLEDESC in SEMI DETACHED, TOWNHOUSE, ROW END, ROW INTERIOR, MULTI-FAMILY, CONDO, CONDO END, CONDO PAT/CARG, CONDO INT)",
-   "notes": "WPRDC CKAN datastore (CC0); SQL endpoint returns 403 so counts use datastore_search limit=0 'total' per filter. SINGLE FAMILY=375,479 incl. 10,535 semi-detached. residential = SF+2-4 fam+row+townhouse+condo+mobile. | Lot bins: none - WPRDC datastore_search supports equality filters only and SQL endpoint is 403, so LOTAREA cannot be binned with count-only calls. Lot bins via CKAN datastore_search range filters (limit=0, include_total) on WPRDC assessments (CC0), 2026-10-15."
-  },
-  {
    "geoid": "42009",
    "county": "Bedford",
    "state": "PA",
@@ -6827,31 +6826,6 @@
    "terms_text": "Disclaimer-only FGDC Use_Constraints on PASDA (as-is, no warranty)",
    "query_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0/query?where=LAND_USE_1+IN+%28101%2C110%2C111%29&returnCountOnly=true&f=json",
    "notes": "Numeric use code; 101 (avg living area 1,620 sf) inferred SF; 110/111 SF variants (inferred). Farm-with-dwelling codes 211/221/231 (~4,200) excluded. No official code list found."
-  },
-  {
-   "geoid": "42013",
-   "county": "Blair",
-   "state": "PA",
-   "source_id": "Blair Parcels_Basic_External (county; not in catalog)",
-   "use_field": "PROPERTY_TYPE",
-   "sf_codes": "R,RS,RC,RX,A,AS,AC,AX",
-   "truth_definition": "single_unit_any",
-   "sf_parcels": 41134,
-   "total_parcels": 66174,
-   "lot_bins_acres": {
-    "lt_0115": 9743,
-    "b0115_025": 10332,
-    "b025_1": 12519,
-    "b1_10": 6267,
-    "ge_10": 1973,
-    "missing": 300
-   },
-   "acreage_field": "DEED_AC (deeded)",
-   "confidence": "medium",
-   "terms": "county server — terms not yet checked",
-   "terms_text": "No license text on county service (disclaimer/none found); not in catalog",
-   "query_url": "https://gis.blaircountypa.gov/server/rest/services/CoB_Web/Parcels_Basic_External/MapServer/0/query?where=PROPERTY_TYPE+IN+%28%27R%27%2C%27RS%27%2C%27RC%27%2C%27RX%27%2C%27A%27%2C%27AS%27%2C%27AC%27%2C%27AX%27%29&returnCountOnly=true&f=json",
-   "notes": "Central-PA property-type list (Cumberland sheet https://cumberlandcountypa.gov/DocumentCenter/View/3715/Assessment-Property-Type-Codes): R = buildings <10 ac, usually residential incl. duplexes; A = ag w/ buildings. RA/RT/T excluded. No license text on service."
   },
   {
    "geoid": "42015",
@@ -6915,24 +6889,6 @@
    "notes": "Mnemonic codes: LRES=residential (may include some attached), D-WL dwelling w/ land, MOD modular, SEAS seasonal; COND, DUPX, TRR (trailer) excluded. Layer vintage 2023-04. | Lot bins: none - only Shape_Area in degrees (EPSG:4269)."
   },
   {
-   "geoid": "42021",
-   "county": "Cambria",
-   "state": "PA",
-   "source_id": "Cambria GIS_Layers/8 Surface Owners (county AGOL; not in catalog)",
-   "use_field": "LUCLUSCOMBO",
-   "sf_codes": "R101",
-   "truth_definition": "none",
-   "sf_parcels": null,
-   "total_parcels": null,
-   "lot_bins_acres": null,
-   "acreage_field": null,
-   "confidence": "excluded (terms)",
-   "terms": "restricted",
-   "terms_text": "RESTRICTED: item says use of this service is restricted; contact Cambria County GIS - excluded from use",
-   "query_url": "",
-   "notes": "service terms restrict use; counts not used or stored"
-  },
-  {
    "geoid": "42025",
    "county": "Carbon",
    "state": "PA",
@@ -6951,31 +6907,6 @@
    "notes": "NO TRUTH: Use field exists but 4-digit codes (e.g. 2099, 997, 1001, 1023) have no published code table and building-value/acreage stats do not separate SF reliably; no truth until code list obtained."
   },
   {
-   "geoid": "42027",
-   "county": "Centre",
-   "state": "PA",
-   "source_id": "Centre OpenData/0 ParcelsPlus (county; not in catalog)",
-   "use_field": "Type_",
-   "sf_codes": "R,RS,RC,RX,A,AS,AC,AX",
-   "truth_definition": "single_unit_any",
-   "sf_parcels": 45471,
-   "total_parcels": 62240,
-   "lot_bins_acres": {
-    "lt_0115": 3962,
-    "b0115_025": 8869,
-    "b025_1": 18387,
-    "b1_10": 9012,
-    "ge_10": 3873,
-    "missing": 1368
-   },
-   "acreage_field": "Cama_acres (assessment (CAMA))",
-   "confidence": "medium",
-   "terms": "county server — terms not yet checked",
-   "terms_text": "No license text on county service (disclaimer/none found); not in catalog",
-   "query_url": "https://gissites4.centrecountypa.gov/arcgis/rest/services/OpenData/MapServer/0/query?where=Type_+IN+%28%27R%27%2C%27RS%27%2C%27RC%27%2C%27RX%27%2C%27A%27%2C%27AS%27%2C%27AC%27%2C%27AX%27%29&returnCountOnly=true&f=json",
-   "notes": "Same central-PA property-type scheme (R incl. some duplexes). State College has many attached/student units in R -> some over-count. No license text."
-  },
-  {
    "geoid": "42037",
    "county": "Columbia",
    "state": "PA",
@@ -6992,24 +6923,6 @@
    "terms_text": "PASDA metadata Use_Constraints: None",
    "query_url": null,
    "notes": "NO TRUTH: No use field on PASDA; county server parcel overlays require token."
-  },
-  {
-   "geoid": "42039",
-   "county": "Crawford",
-   "state": "PA",
-   "source_id": "Crawford CivQuest_Public/1 (county; not in catalog)",
-   "use_field": "LND_USE_CODE",
-   "sf_codes": "A,1000,100A,100B,WW",
-   "truth_definition": "single_family_detached",
-   "sf_parcels": 22842,
-   "total_parcels": 59817,
-   "lot_bins_acres": null,
-   "acreage_field": "GIS_ACRES (calculated (GIS))",
-   "confidence": "low",
-   "terms": "county server — terms not yet checked",
-   "terms_text": "Layer described as unrestricted; no license text (service now returns HTTP 403 to our client)",
-   "query_url": "https://gis.crawfordcountypa.net/arcgis/rest/services/CivQuest_Public/MapServer/1/query?where=LND_USE_CODE+IN+%28%27A%27%2C%271000%27%2C%27100A%27%2C%27100B%27%2C%27WW%27%29&returnCountOnly=true&f=json",
-   "notes": "Two mixed code systems in one field (descriptions in LND_USE_DESC). 'A' (RES lot house and/or garage/shed) may include garage-only lots; seasonal HHH/1500 and farm dwellings 5000/500A/500B excluded. Layer described as 'unrestricted'. Counts from per-code returnCountOnly queries summed (server grouped stats time out; IN-list count returned HTTP 403 on re-run 2026-10-15): A 9,127 + 1000 7,890 + 100B 4,159 + 100A 1,647 + WW 19."
   },
   {
    "geoid": "42041",
@@ -7035,56 +6948,6 @@
    "terms_text": "No license text on county service (disclaimer/none found); not in catalog",
    "query_url": "https://gis.ccpa.net/arcgiswebadaptor/rest/services/Property_Assessment/Parcels_Basemap/MapServer/42/query?where=DWELLING_T+IN+%28%27Single+Family%27%2C%27Modular+Home+On+Foundation%27%29&returnCountOnly=true&f=json",
    "notes": "Explicit dwelling type (townhouse/semi/row/duplex separate). LUC 101 'Residential 1 Family' = 72,305 incl. townhouses. No license text. residential_parcels summed from grouped LUC counts (LUC IN-list count query errored)."
-  },
-  {
-   "geoid": "42043",
-   "county": "Dauphin",
-   "state": "PA",
-   "source_id": "PA-parcels-dauphin",
-   "use_field": "py_used_co",
-   "sf_codes": "R01-R06,R08,R10,R33",
-   "truth_definition": "single_unit_any",
-   "sf_parcels": 79562,
-   "total_parcels": 116764,
-   "lot_bins_acres": {
-    "lt_0115": 23063,
-    "b0115_025": 19842,
-    "b025_1": 27420,
-    "b1_10": 8791,
-    "ge_10": 413,
-    "missing": 33
-   },
-   "acreage_field": "acres (calculated (GIS))",
-   "confidence": "medium",
-   "terms": "open or disclaimer-only",
-   "terms_text": "Disclaimer-only FGDC Use_Constraints on PASDA (as-is, no warranty) (reference use only)",
-   "query_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/DauphinCounty/MapServer/0/query?where=py_used_co+IN+%28%27R01%27%2C%27R02%27%2C%27R03%27%2C%27R04%27%2C%27R05%27%2C%27R06%27%2C%27R08%27%2C%27R10%27%2C%27R33%27%29&returnCountOnly=true&f=json",
-   "notes": "Official code table: https://services2.arcgis.com/EEtiX55QzkHKYQKY/arcgis/rest/services/DC_TAX_LANDUSE_CODES/FeatureServer/0 (R01 1-story ... R33 2.5-story residence). One-unit residences, detached AND attached (Harrisburg rows) not separable -> over-counts detached. Layer vintage 2022-05."
-  },
-  {
-   "geoid": "42049",
-   "county": "Erie",
-   "state": "PA",
-   "source_id": "Erie TaxParcel049_Final_WFL1/1 (county; not in catalog)",
-   "use_field": "luc (+lucdesc)",
-   "sf_codes": "R-10 SINGLE FAMILY, R-11 ESTATE",
-   "truth_definition": "single_family_detached",
-   "sf_parcels": 70077,
-   "total_parcels": 113168,
-   "lot_bins_acres": {
-    "lt_0115": 10310,
-    "b0115_025": 24654,
-    "b025_1": 23445,
-    "b1_10": 11382,
-    "ge_10": 286,
-    "missing": 0
-   },
-   "acreage_field": "acres (assessment/calculated (unclear))",
-   "confidence": "medium",
-   "terms": "county server — terms not yet checked",
-   "terms_text": "No license text on county service (disclaimer/none found); not in catalog",
-   "query_url": "https://gis.eriecountypa.gov/server/rest/services/Hosted/TaxParcel049_Final_WFL1/FeatureServer/1/query?where=luc+IN+%28%27R-10%27%2C%27R-11%27%29&returnCountOnly=true&f=json",
-   "notes": "Layer carries descriptions; 'SINGLE FAMILY' does not state detached (some city attached units possible). No license text."
   },
   {
    "geoid": "42051",
@@ -7130,24 +6993,6 @@
    "notes": "Letter codes undocumented; R=residential, S=seasonal (camps, avg bldg value $5.9k) inferred; Y (1,069, unknown, possibly trailers) excluded."
   },
   {
-   "geoid": "42055",
-   "county": "Franklin",
-   "state": "PA",
-   "source_id": "FC_TaxRecords (county; not in catalog)",
-   "use_field": "LAND_USE_CODE + DWELLING_TYPE",
-   "sf_codes": "101 & DWELLING_TYPE=DETACH",
-   "truth_definition": "none",
-   "sf_parcels": null,
-   "total_parcels": null,
-   "lot_bins_acres": null,
-   "acreage_field": null,
-   "confidence": "excluded (terms)",
-   "terms": "restricted",
-   "terms_text": "RESTRICTED: item licenseInfo \"Use only by written permission of Franklin County, PA GIS Director\" - excluded from use",
-   "query_url": "",
-   "notes": "service terms restrict use; counts not used or stored"
-  },
-  {
    "geoid": "42057",
    "county": "Fulton",
    "state": "PA",
@@ -7191,31 +7036,6 @@
    "notes": "Explicit dwelling-type field. DETACH alone = 24,259; MANUF (2,833) excluded. Layer vintage 2023-11."
   },
   {
-   "geoid": "42071",
-   "county": "Lancaster",
-   "state": "PA",
-   "source_id": "PA-parcels-lancaster-hub",
-   "use_field": "LANDUSECD",
-   "sf_codes": "113,120,130,150",
-   "truth_definition": "single_unit_any",
-   "sf_parcels": 143570,
-   "total_parcels": 188985,
-   "lot_bins_acres": {
-    "lt_0115": 28579,
-    "b0115_025": 30425,
-    "b025_1": 63009,
-    "b1_10": 21524,
-    "ge_10": 33,
-    "missing": 0
-   },
-   "acreage_field": "DEED_ACRES (deeded)",
-   "confidence": "medium",
-   "terms": "open or disclaimer-only",
-   "terms_text": "Item licenseInfo: disclaimer of warranties only",
-   "query_url": "https://services1.arcgis.com/I6XnrlnguPDoEObn/arcgis/rest/services/Parcels_HUBnew/FeatureServer/0/query?where=LANDUSECD+IN+%28%27113%27%2C%27120%27%2C%27130%27%2C%27150%27%29&returnCountOnly=true&f=json",
-   "notes": "Official code sheet https://co.lancaster.pa.us/DocumentCenter/View/257/Land-Use-Codes: 113 one-family dwelling, 120 rural residence (1-3 units), 130 estate, 150 seasonal. Detached vs attached NOT distinguished (Lancaster City rows in 113)."
-  },
-  {
    "geoid": "42081",
    "county": "Lycoming",
    "state": "PA",
@@ -7232,56 +7052,6 @@
    "terms_text": "PASDA metadata Use_Constraints: None (free download)",
    "query_url": null,
    "notes": "NO TRUTH: No use field on PASDA or gis.lyco.org public layers (ParcelsV2 needs token)."
-  },
-  {
-   "geoid": "42085",
-   "county": "Mercer",
-   "state": "PA",
-   "source_id": "Mercer Land_Records_Publishing (county; not in catalog)",
-   "use_field": "Steeb_Land_Use",
-   "sf_codes": "1000",
-   "truth_definition": "single_unit_any",
-   "sf_parcels": 39809,
-   "total_parcels": 58100,
-   "lot_bins_acres": {
-    "lt_0115": 3267,
-    "b0115_025": 9227,
-    "b025_1": 13132,
-    "b1_10": 11227,
-    "ge_10": 2956,
-    "missing": 0
-   },
-   "acreage_field": "GISCalcAC (calculated (GIS); stated Acreage null for 64% of SF)",
-   "confidence": "low",
-   "terms": "county server — terms not yet checked",
-   "terms_text": "No license text on county service (disclaimer/none found); not in catalog",
-   "query_url": "https://gis.mercercountypa.gov/mercserver/rest/services/Land_Records_Publishing/MapServer/2/query?where=Steeb_Land_Use%3D1000&returnCountOnly=true&f=json",
-   "notes": "STEB class codes inferred by cross-tab (1000 residential incl. duplex/small MF, 1100 mobile, 1500 seasonal). No license text on service."
-  },
-  {
-   "geoid": "42087",
-   "county": "Mifflin",
-   "state": "PA",
-   "source_id": "Mifflin hosted parcels_101326 (county; not in catalog)",
-   "use_field": "type",
-   "sf_codes": "R,RS,RC,RX,A,AS,AC,AX",
-   "truth_definition": "single_unit_any",
-   "sf_parcels": 17155,
-   "total_parcels": 24600,
-   "lot_bins_acres": {
-    "lt_0115": 2187,
-    "b0115_025": 2941,
-    "b025_1": 5634,
-    "b1_10": 4336,
-    "ge_10": 2055,
-    "missing": 2
-   },
-   "acreage_field": "deed_acres (deeded)",
-   "confidence": "medium",
-   "terms": "county server — terms not yet checked",
-   "terms_text": "No license text on county service (disclaimer/none found); not in catalog",
-   "query_url": "https://gis.mifflincountypa.gov/arcgis/rest/services/Hosted/parcels_101326/FeatureServer/0/query?where=type+IN+%28%27R%27%2C%27RS%27%2C%27RC%27%2C%27RX%27%2C%27A%27%2C%27AS%27%2C%27AC%27%2C%27AX%27%29&returnCountOnly=true&f=json",
-   "notes": "Standard central-PA property-type list (cf. Cumberland https://cumberlandcountypa.gov/DocumentCenter/View/3715/Assessment-Property-Type-Codes); R includes some duplexes. No license text."
   },
   {
    "geoid": "42089",
@@ -7388,49 +7158,6 @@
    "notes": "OPA accounts (condo units are separate accounts); DOR active parcels=571,395. category 1 = 463,008 incl. rows/twins; cross-check via building_code_description_new detached styles = 27,038. residential = category 1,2,14. Lot bins re-checked 2026-10-15 via Carto SQL count: 5 null + 6 zero total_area counted as missing."
   },
   {
-   "geoid": "42109",
-   "county": "Snyder",
-   "state": "PA",
-   "source_id": "Snyder_Land_Records (on Union County server; not in catalog)",
-   "use_field": "LandUseCod + SubLandUseCode",
-   "sf_codes": "R / sub 1",
-   "truth_definition": "single_unit_any",
-   "sf_parcels": 12596,
-   "total_parcels": 24234,
-   "lot_bins_acres": {
-    "lt_0115": 836,
-    "b0115_025": 2160,
-    "b025_1": 5055,
-    "b1_10": 4483,
-    "ge_10": 60,
-    "missing": 2
-   },
-   "acreage_field": "GISAcres (calculated (GIS); Acreage null for 29% of SF)",
-   "confidence": "low",
-   "terms": "county server — terms not yet checked",
-   "terms_text": "No license text on county service (disclaimer/none found); not in catalog",
-   "query_url": "https://gis.unionco.org/server/rest/services/LandRecords/Snyder_Land_Records_3_6_26_Update/MapServer/1/query?where=LandUseCod+LIKE+%27R%25%27+AND+SubLandUseCode%3D1&returnCountOnly=true&f=json",
-   "notes": "No code list; R=residential letter class, sub-code 1 inferred single-family. No license text."
-  },
-  {
-   "geoid": "42119",
-   "county": "Union",
-   "state": "PA",
-   "source_id": "Union_Land_Records (county; not in catalog)",
-   "use_field": "LandUseCode",
-   "sf_codes": "100,504",
-   "truth_definition": "single_unit_any",
-   "sf_parcels": 13906,
-   "total_parcels": 20406,
-   "lot_bins_acres": null,
-   "acreage_field": null,
-   "confidence": "medium",
-   "terms": "county server — terms not yet checked",
-   "terms_text": "No license text on county service (disclaimer/none found); not in catalog",
-   "query_url": "https://gis.unionco.org/server/rest/services/LandRecords/Union_Land_Records_3_6_26_Update/MapServer/9/query?where=LandUseCode+IN+%28%27100%27%2C%27504%27%29&returnCountOnly=true&f=json",
-   "notes": "Official code list https://unioncountypa.org/wp-content/uploads/2022/02/Union-County-Land-Use-Codes.pdf: 100 Residential, 504 Ag Residential; detached not explicit (rural county, mostly detached). | Lot bins: none - LegalAcres is a text field."
-  },
-  {
    "geoid": "42121",
    "county": "Venango",
    "state": "PA",
@@ -7472,56 +7199,6 @@
    "terms_text": "PASDA metadata Use_Constraints: None (free download)",
    "query_url": null,
    "notes": "NO TRUTH: Zoning only (PASDA and Vision-hosted map); no assessment use field."
-  },
-  {
-   "geoid": "42125",
-   "county": "Washington",
-   "state": "PA",
-   "source_id": "Parcels_Tyler_Viewer (county AGOL; not in catalog)",
-   "use_field": "pardat_class",
-   "sf_codes": "R",
-   "truth_definition": "residential_upper_bound",
-   "sf_parcels": 101718,
-   "total_parcels": 121456,
-   "lot_bins_acres": {
-    "lt_0115": 22246,
-    "b0115_025": 23354,
-    "b025_1": 35680,
-    "b1_10": 15446,
-    "ge_10": 4992,
-    "missing": 0
-   },
-   "acreage_field": "parcel_acres (assessment)",
-   "confidence": "low",
-   "terms": "county server — terms not yet checked",
-   "terms_text": "No license text on county service (disclaimer/none found); not in catalog",
-   "query_url": "https://services2.arcgis.com/LgK9DpUhNjdU0HLy/arcgis/rest/services/Parcels_Tyler_Viewer/FeatureServer/0/query?where=pardat_class%3D%27R%27&returnCountOnly=true&f=json",
-   "notes": "Class only: R = all residential incl. vacant residential land and multifamily -> NOT a SF count; upper bound only. Disclaimer-only terms."
-  },
-  {
-   "geoid": "42133",
-   "county": "York",
-   "state": "PA",
-   "source_id": "PA-parcels-york",
-   "use_field": "LUC + STYLE",
-   "sf_codes": "LUC 101-107,109-111 excl. STYLE HD/RW/TH/DP",
-   "truth_definition": "single_family_detached",
-   "sf_parcels": 109171,
-   "total_parcels": 174066,
-   "lot_bins_acres": {
-    "lt_0115": 3322,
-    "b0115_025": 22182,
-    "b025_1": 57456,
-    "b1_10": 26192,
-    "ge_10": 14,
-    "missing": 5
-   },
-   "acreage_field": "ACRES (assessment (deeded/legal))",
-   "confidence": "medium",
-   "terms": "open or disclaimer-only",
-   "terms_text": "PASDA metadata use constraints (disclaimer): THE DATA AND METADATA HAS BEEN DEVELOPED SOLELY FOR INTERNAL USE BY YORK COUNTY PLANNING COMMISSION AND YORK C",
-   "query_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/YorkCounty/MapServer/31/query?where=LUC+IN+%28%27101%27%2C%27102%27%2C%27103%27%2C%27104%27%2C%27105%27%2C%27106%27%2C%27107%27%2C%27109%27%2C%27110%27%2C%27111%27%29+AND+STYLE+NOT+IN+%28%27HD%27%2C%27RW%27%2C%27TH%27%2C%27DP%27%29&returnCountOnly=true&f=json",
-   "notes": "LUC x STYLE cross-tab: 101 ranch/cape, 102 colonial, 105 cape, 106 split, 107 raised ranch; 108 = townhouse/row (excluded); HD (half-double), RW, TH, DP styles excluded. Layer vintage 2022-09."
   },
   {
    "geoid": "49011",

@@ -203,9 +203,9 @@ parameters:
     units: sq ft
     source: Allegheny Institute for Public Policy, "Downtown office vacancy rates remain stubbornly high", 2026-01-14
     citation: "Downtown class B inventory 6.0 million sq ft (Q3 2024) and 5.35 million (Q3 2025); class B vacancy 34.5%."
-    rationale: The pool conversions come from; 125 elevator-office parcels in wards 1-2 (WPRDC count queries, validation/office_stock.json) for scale.
+    rationale: The pool conversions come from. The WPRDC parcel counts once quoted here for scale are removed (D-334, terms never cleared).
     evidence: sourced
-    last_reviewed: 2026-10-17
+    last_reviewed: 2026-11-07
 
   - id: oc_stock_share_pittsburgh
     label: "Downtown Pittsburgh: share of the class B inventory that is physically convertible"

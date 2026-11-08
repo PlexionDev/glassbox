@@ -412,7 +412,7 @@ Metadata only: no dataset was downloaded and no record values were stored. `lice
 
 | id | type | title | publisher | access | records | license_ok | scriptable | PII | tier |
 |---|---|---|---|---|---|---|---|---|---|
-| `PA-assessment-allegheny` | assessment | [Allegheny County Property Assessments](https://data.wprdc.org/dataset/property-assessments) | Allegheny County via WPRDC | ckan |  | yes | yes | unknown | T3 |
+| `PA-assessment-allegheny` | assessment | [Allegheny County Property Assessments](https://data.wprdc.org/dataset/property-assessments) | Allegheny County via WPRDC | ckan |  | no | yes | unknown | T3 |
 | `PA-assessment-philadelphia-history` | assessment | [Philadelphia Assessment History](https://opendataphilly.org/datasets/philadelphia-properties-and-assessment-history/) | City of Philadelphia, OPA | arcgis_rest | 747,631 | yes | yes | no | T3 |
 | `PA-assessment-philadelphia-opa` | assessment | [Philadelphia OPA Properties (public)](https://opendataphilly.org/datasets/philadelphia-properties-and-assessment-history/) | City of Philadelphia, Office of Property Assessment | arcgis_rest | 58,369 | yes | yes | yes | T3 |
 | `PA-building_footprints-allegheny` | building_footprints | [Allegheny County Building Footprints](https://www.pasda.psu.edu/) | Allegheny County | arcgis_rest | 60,186 | yes | yes | no | T3 |
@@ -528,8 +528,8 @@ Metadata only: no dataset was downloaded and no record values were stored. `lice
 | `PA-zoning-philadelphia-overlays` | zoning | [Philadelphia Zoning Overlays](https://opendataphilly.org/datasets/zoning-overlays/) | City of Philadelphia, DPD | arcgis_rest | 19 | yes | yes | no | T3 |
 | `PA-zoning-pittsburgh` | zoning | [Pittsburgh Zoning (via PASDA PittsburghCity)](https://data.wprdc.org/dataset/zoning) | City of Pittsburgh | arcgis_rest | 105 | unknown | yes | no | T3 |
 | `PA-zoning-schuylkill` | zoning | [Schuylkill County Zoning Boundaries](https://www.arcgis.com/home/item.html?id=02453e85924d453cb48ae45a07c9e601) | Schuylkill County GIS | arcgis_rest | 30 | unknown | yes | no | T3 |
-| `PA-zoning-snyder` | zoning | [Snyder County - Zoning District](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1983) | Snyder County (via PASDA) | arcgis_rest | 131 | unknown | yes | no | T3 |
-| `PA-zoning-union` | zoning | [Union County - Zoning District](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1997) | Union County (via PASDA) | arcgis_rest | 22 | unknown | yes | no | T3 |
+| `PA-zoning-snyder` | zoning | [Snyder County - Zoning District](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1983) | Snyder County (via PASDA) | arcgis_rest | 131 | no | yes | no | T3 |
+| `PA-zoning-union` | zoning | [Union County - Zoning District](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1997) | Union County (via PASDA) | arcgis_rest | 22 | no | yes | no | T3 |
 | `PA-zoning-venango` | zoning | [Venango County Zoning](https://www.arcgis.com/home/item.html?id=4604a27f264e403cb6d0998fba821b6b) | Venango County Regional Planning Commission | arcgis_rest | 23 | unknown | yes | no | T3 |
 | `PA-zoning-wprdc-alle-ordinances` | zoning | [Allegheny County Municipal Land Use Ordinances](https://data.wprdc.org/dataset/allegheny-county-municipal-land-use-ordinances) | Allegheny County Economic Development via WPRDC | ckan |  | yes | yes | unknown | T3 |
 | `PA-zoning-wyoming-munis` | zoning | [Wyoming County municipal zoning (Benton, Factoryville, Tunkhannock)](https://www.arcgis.com/home/item.html?id=f8bf06d88794448e97a51d08e611d366) | Wyoming County GIS | arcgis_hub |  | unknown | yes | no | T3 |

@@ -3,7 +3,7 @@
  *   - official: the published runs' figures (eligible single-family lots and the five-year added homes); these stay the
  *     official figures;
  *   - next version: the Part A eligible-lot stack L0 to L8 (D-319), labelled "next version, not validated (E-185
- *     unscored)": each stage's count (P10, P50, P90), the step that leads to it with its removed and stand-alone
+ *     deferred: no independent reviewer; cannot pass by construction)" (D-334): each stage's count (P10, P50, P90), the step that leads to it with its removed and stand-alone
  *     counts ("not available" where the step has no data, never 0), label, source and status; then the judgment values
  *     with their registered sensitivity results, read-only (adjustable settings come in Phase H).
  * Every number is read from app/public/bundles/pa/next_funnel.json or workspace.json (lib/funnel.ts, lib/workspace.ts).

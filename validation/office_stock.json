@@ -1,50 +1,6 @@
 {
- "what": "Allegheny County parcels by office use code: downtown Pittsburgh (wards 1 and 2) and county-wide (E-091)",
- "source": "Allegheny County Office of Property Assessments via WPRDC, 'Allegheny County Property Assessments' (API resource); dataset licence Creative Commons CCZero",
- "dataset": "https://data.wprdc.org/dataset/property-assessments",
- "resource_id": "65855e14-549e-4992-b5be-d629afc676fa",
- "licence": "CC0 (Creative Commons CCZero, per the dataset's CKAN metadata)",
- "retrieved": "2026-10-17",
- "method": "CKAN datastore_search, exact filters on MUNICODE and USEDESC, limit=0: the service's total only; no records kept",
- "rows": [
-  {
-   "use": "OFFICE-ELEVATOR -3 + STORIES",
-   "downtown_wards_1_2": 125,
-   "by_ward": {
-    "101": 61,
-    "102": 64
-   },
-   "county": 431
-  },
-  {
-   "use": "OFFICE-WALKUP -3 + STORIES",
-   "downtown_wards_1_2": 24,
-   "by_ward": {
-    "101": 20,
-    "102": 4
-   },
-   "county": 156
-  },
-  {
-   "use": "OFFICE - 1-2 STORIES",
-   "downtown_wards_1_2": 33,
-   "by_ward": {
-    "101": 22,
-    "102": 11
-   },
-   "county": 1623
-  },
-  {
-   "use": "CONDOMINIUM OFFICE BUILDING",
-   "downtown_wards_1_2": 42,
-   "by_ward": {
-    "101": 4,
-    "102": 38
-   },
-   "county": 147
-  }
- ],
- "use_in_model": "scale check only for Pittsburgh (parcels are not buildings; the table has no commercial floor area or class); the stock is the Allegheny Institute's class B inventory \u00d7 a judgment share (E-092)",
+ "what": "Center City Philadelphia office floor area and office sale prices per sq ft since 2022, behind the office-conversion lever (E-092)",
+ "removed_d334": "The Allegheny County office parcel counts (downtown Pittsburgh wards 1 and 2 and county-wide, E-091) read through WPRDC are removed (D-334, Paul 2026-11-07): WPRDC's data-use agreement is a click-through with an indemnity (D-299), so its terms never cleared. They were a scale check only; no lever value was computed from them.",
  "philadelphia": {
   "source": "City of Philadelphia, Office of Property Assessment, opa_properties_public via phl.carto.com (OpenDataPhilly)",
   "licence": "City of Philadelphia License (OpenDataPhilly): as-is, public use; aggregate queries only",

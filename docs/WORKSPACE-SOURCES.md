@@ -35,7 +35,7 @@ Local workspace at `/workspace/` (docs/GLASSBOX-DASHBOARD-SPEC.md Sections 2 and
 ## Funnel (`app/public/bundles/pa/next_funnel.json`, built by `app/scripts/build-next-funnel.ts`; D-320)
 
 - **Official side:** the published run's eligible single-family lots (county ranges; for the state, the answer bundle's own line, a sum of county medians) and the five-year added homes. These stay the official figures.
-- **Next version:** the Part A stack L0 to L8 (D-319) copied from `validation/parta/next_version/funnel_pa.json` with each block's pointer and the source SHA-256, labelled "next version, not validated (E-185 unscored)". Steps with no data (hazards, special review, protected land) show "not available", never 0. Stand-alone counts shown. Judgment values read-only with their registered low, central and high results; adjustable settings are Phase H.
+- **Next version:** the Part A stack L0 to L8 (D-319) copied from `validation/parta/next_version/funnel_pa.json` with each block's pointer and the source SHA-256, labelled "next version, not validated (E-185 deferred: no independent reviewer; cannot pass by construction)" (D-334). Steps with no data (hazards, special review, protected land) show "not available", never 0. Stand-alone counts shown. Judgment values read-only with their registered low, central and high results; adjustable settings are Phase H.
 - **Number check:** R14 (`next_funnel_problems`) compares every copied value with the source.
 
 ## Not available (shown as "not available", never as a placeholder)
