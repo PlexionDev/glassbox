@@ -1,0 +1,13 @@
+{
+ "experiment": "E-189",
+ "mode": "score",
+ "registration": "validation/registrations/e189_registration.json",
+ "registration_sha256": "3872d3d6b4eb345ab35510a3fb2a3ee090d3a1234f3344d54f140a54bec9db18",
+ "dry_run_commit": "b76c00c90dcd31f71efc65cefb6e21d33bb10fe6",
+ "arms": {
+  "freeze3": "4a34307afc367b12701e44a5044611af3cbfdc822e989ccc08868b8e2c93e215",
+  "d336": "d8a9dfbd198ac8f452a584ef57cfe0a9367f89bad48afdc8cc854669187ef179"
+ },
+ "decision": "D-337",
+ "scoring_commit": "9d64e8e9a8bdfbd69879f2ffb362d7f96e53cf07"
+}
