@@ -688,7 +688,7 @@
    "code": "pipeline/e189_component_audit.py"
   },
   "G-F": {
-   "dry_run_commit": "a595fb75d4b9671ac30a56354bc47720350d098d",
+   "dry_run_commit": "b76c00c90dcd31f71efc65cefb6e21d33bb10fe6",
    "dataset": "synthetic 2026 county and state year-to-date files and directory listings in the BPS layout, made from the freeze-3 2026 medians x 0.7 x lognormal noise (seed 189); no real value. pipeline.http.open_url is stubbed to serve them (and a permissive robots.txt), so fetch_bytes, download, the archive hooks (off, as in the real run), validators, SHA-256 and pipeline/source_access.py run as in the real run. The arms are the real frozen forecasts",
    "steps": [
     "commit",
@@ -699,7 +699,7 @@
    ],
    "record": "validation/accuracy/e189/dry_run.json",
    "note": "make e189-dry-run runs the full scoring path on a dummy dataset in a throwaway clone with its own bare remote (commit, push, hooks with gitleaks, branch tracking, the second-run refusal); its record validation/accuracy/e189/dry_run.json names the commit it ran on, and the unlock refuses if any code-manifest file changed since",
-   "result": "pass (validation/accuracy/e189/dry_run.json) on a595fb75 (amendment 2 machinery): 12 of 12 steps, including the hooks with gitleaks and R20, the review record and unlock in one AI co-authored commit with an appended AI-USE-LOG row through the real hooks (R11 refusing the same commit without the row), the shared unlock refusing an AI-USE-LOG edit that is not an append, listings and M before the marker, the marker and result pushed to the clone's bare remote, the tree clean through download and parse with the archive off and every fetch recorded, the second-run and deleted-marker refusals, and the dry-run unlock refused for a real score; the result carries the not fully blind label. The synthetic reading means nothing. Earlier passes: 24d4d01d, c16a2f6a, b8d02f35, bea60b83"
+   "result": "pass (validation/accuracy/e189/dry_run.json) on b76c00c9 (amendment 2 machinery, with the dry run's co-author line built without an address literal): 12 of 12 steps, including the hooks with gitleaks and R20, the review record and unlock in one AI co-authored commit with an appended AI-USE-LOG row through the real hooks (R11 refusing the same commit without the row), the shared unlock refusing an AI-USE-LOG edit that is not an append, listings and M before the marker, the marker and result pushed to the clone's bare remote, the tree clean through download and parse with the archive off and every fetch recorded, the second-run and deleted-marker refusals, and the dry-run unlock refused for a real score; the result carries the not fully blind label. The synthetic reading means nothing. Earlier passes: 24d4d01d, c16a2f6a, b8d02f35, bea60b83, a595fb75"
   },
   "G-G": {
    "review_record": "validation/reviews/<commit>.json",
