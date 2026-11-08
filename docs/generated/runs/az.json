@@ -1,23 +1,23 @@
 {
  "_extract": {
   "what": "current-law baseline of the published production run for the hero prototype's national view (pipeline/hero_baselines.py, Paul 2026-10-25); same JSON Pointers as the full run",
-  "full_run_bytes": 2688037,
-  "full_run_sha256": "9b3a39d078197b47eb75e081c559bcc6cdce8374fa4586db982b780cd0fc2cf0",
+  "full_run_bytes": 2687538,
+  "full_run_sha256": "0efb0a679ddec8883785bbe3798e59588b6eaed3199d6a5c3e997f73e7cc8ae1",
   "remake": "node cli/run.ts --state 04 --sensitivity skip (model-freeze-3 medians with the D-336 ranges)"
  },
  "baseline": {
   "five_year_total": {
-   "p10": 117460,
+   "p10": 228024,
    "p50": 310652,
-   "p90": 461466,
+   "p90": 470843,
    "quantiles": {
-    "p05": 95500,
-    "p95": 537097
+    "p05": 207934,
+    "p95": 565552
    }
   },
   "ranges": {
-   "decision": "D-336",
-   "label": "Ranges: D-336, adopted after the E-188 confirmation result; not independently confirmed; being tested on 2026 year-to-date permits (E-189)."
+   "decision": "D-341",
+   "label": "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3."
   }
  },
  "forecast_years": [
@@ -33,7 +33,7 @@
   },
   "command": "make setup && make data-live && node cli/run.ts --state 04",
   "panel_flags": "[[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"04\"],[\"without-placements-line\",false]]",
-  "model_code_sha256": "35857c77dd65bca8",
+  "model_code_sha256": "0cee953560435be1",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
@@ -229,6 +229,6 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "eac436ab6743",
+ "run_id": "fdb52236cf6b",
  "state_fips": "04"
 }

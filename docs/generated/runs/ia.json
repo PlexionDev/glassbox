@@ -1,23 +1,23 @@
 {
  "_extract": {
   "what": "current-law baseline of the published production run for the hero prototype's national view (pipeline/hero_baselines.py, Paul 2026-10-25); same JSON Pointers as the full run",
-  "full_run_bytes": 9103777,
-  "full_run_sha256": "5be80644f9a871f1ad9d42dfe9c8718317e87b433616aedf48a197dffc0d12f2",
+  "full_run_bytes": 9103779,
+  "full_run_sha256": "7d29d07f7849e1345306e694fd86232e28ed226b33760680698a42a37aaee58e",
   "remake": "node cli/run.ts --state 19 --sensitivity skip (model-freeze-3 medians with the D-336 ranges)"
  },
  "baseline": {
   "five_year_total": {
-   "p10": 28007,
+   "p10": 60945,
    "p50": 72866,
-   "p90": 99872,
+   "p90": 94473,
    "quantiles": {
-    "p05": 23046,
-    "p95": 111884
+    "p05": 58182,
+    "p95": 105597
    }
   },
   "ranges": {
-   "decision": "D-336",
-   "label": "Ranges: D-336, adopted after the E-188 confirmation result; not independently confirmed; being tested on 2026 year-to-date permits (E-189)."
+   "decision": "D-341",
+   "label": "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3."
   }
  },
  "forecast_years": [
@@ -33,7 +33,7 @@
   },
   "command": "make setup && make data-live && node cli/run.ts --state 19",
   "panel_flags": "[[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"19\"],[\"without-placements-line\",false]]",
-  "model_code_sha256": "35857c77dd65bca8",
+  "model_code_sha256": "0cee953560435be1",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
@@ -229,6 +229,6 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "22afda8093f9",
+ "run_id": "8043a74cf58e",
  "state_fips": "19"
 }

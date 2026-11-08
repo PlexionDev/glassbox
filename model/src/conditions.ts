@@ -78,8 +78,8 @@ export function applyConditions(b: BaselineResult, mult: Float64Array[]): Baseli
   });
   const state = { ...b.state, byYear: stateYear.map(range), total: range(stateTotalDraws) };
   if (!b.d336) return { ...b, counties, state, stateTotalDraws, countyYearDraws, countyTotalDraws: undefined };
-  // D-336: the same multipliers on the range draws; published P50 from the conditioned freeze-3 draws, P10 and P90 from
-  // the conditioned D-336 draws (the state multiplier is the same for every county, so the state years scale directly).
+  // D-336: the same multipliers on the range draws; county P50 from the conditioned freeze-3 draws, P10 and P90 from the
+  // conditioned D-336 draws. D-341: the state ranges stay freeze-3's (the D-336 state sums are kept for diagnostics only).
   const a = b.d336;
   if (!a.countyYearDraws) throw new Error("applyConditions: D-336 range draws need keepCountyYearDraws");
   const altCY = a.countyYearDraws.map((cy) => cy.map((yd, h) => Float64Array.from(yd, (x, d) => x * mult[h]![d]!)));
@@ -95,7 +95,7 @@ export function applyConditions(b: BaselineResult, mult: Float64Array[]): Baseli
   return {
     ...b,
     counties: merged,
-    state: { ...state, byYear: state.byYear.map((r, h) => d336Range(r, range(altSY[h]!))), total: d336Range(state.total, range(altST)) },
+    state, // D-341: state ranges stay freeze-3's
     stateTotalDraws,
     countyYearDraws,
     countyTotalDraws: undefined,

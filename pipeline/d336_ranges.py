@@ -48,8 +48,7 @@ DECISIONS = ROOT / "docs/DECISIONS.md"
 PRODUCTION_FILE = ROOT / "validation/baseline_range_errors_d336.json"
 DIAGNOSTIC_FILE = ROOT / "validation/d336/diagnostic.json"
 SPLICE, REGIME = "ratio_1993", "last3_vs_normal"
-LABEL = ("Ranges: D-336, adopted after the E-188 confirmation result; not independently confirmed; being tested on 2026 "
-         "year-to-date permits (E-189).")
+LABEL = "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3."
 DIAGNOSTIC_LABEL = "chosen after the confirmation result; diagnostic, not a test"
 QL = (0.1, 0.25, 0.5, 0.75, 0.9)
 DRAWS = 1000

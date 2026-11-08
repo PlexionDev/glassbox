@@ -17,11 +17,11 @@ Summary: 2 met, 5 not met, 1 not yet measurable.
 
 ### E-188 confirmation result and the D-336 ranges (registration section 5.5; reported, not gating)
 
-E-188 verdict: **FAIL** (scored once, confirmation; failed checks N2_y1_5, N7_y1_5, N11_y1_5, N2_y2_6, N11_y2_6; validation/accuracy/e188_result.json). E-188 (freeze-4) was scored once on county origins 1995-2004 and failed; freeze-4 is not adopted. Its range layer alone is published under D-336 on freeze-3's medians. The criteria above read freeze-3's committed back-tests and are unchanged by D-336, whose ranges are not yet scored on unseen data.
+E-188 verdict: **FAIL** (scored once, confirmation; failed checks N2_y1_5, N7_y1_5, N11_y1_5, N2_y2_6, N11_y2_6; validation/accuracy/e188_result.json). E-188 (freeze-4) was scored once on county origins 1995-2004 and failed; freeze-4 is not adopted. Its range layer is published for county ranges only (D-336, D-341: state ranges stay freeze-3's) on freeze-3's medians. The criteria above read freeze-3's committed back-tests and are unchanged by D-336, whose ranges are not yet scored on unseen data.
 
 Freeze-3's 80% coverage on county origins 1995-2004: county 74.1% (years 1 to 5) and 70.2% (years 2 to 6); state 64.4% and 48.9%, below the 70-90% band at state level (limit 71).
 
-Ranges: D-336, adopted after the E-188 confirmation result; not independently confirmed; being tested on 2026 year-to-date permits (E-189). On the same spent rows (chosen after the confirmation result; diagnostic, not a test): county 84.6% and 83.0%; state 95.6% and 89.8% (validation/d336/diagnostic.json; limit 72).
+County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3. On the same spent rows (chosen after the confirmation result; diagnostic, not a test): county 84.6% and 83.0%; state 95.6% and 89.8% (the state layer is not published: D-341; validation/d336/diagnostic.json; limit 72).
 
 ## 1. Calibration
 
@@ -443,7 +443,7 @@ Target: every modeled P1 lever passes an out-of-sample check, or is graded limit
 | validation/release_validation_states.json | `84f259b51c4f5609...` |
 | validation/e056_city_range_bins.json | `71369f916a66585c...` |
 | validation/sigma_calibration.json | `147d221cb07f9b65...` |
-| validation/calibration_card.json | `d3f855ac6f2a9cce...` |
+| validation/calibration_card.json | `8acdf75f129f9884...` |
 | validation/retrocasts/fresh_cases.json | `92e80f0ea2d93e23...` |
 | validation/sensitivity_sobol.json | `d5ffbcfb1f4dd8d4...` |
 | validation/stress_tests.json | `255fe352a024949d...` |

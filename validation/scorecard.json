@@ -1,9 +1,9 @@
 {
- "generated": "2026-11-07T20:54:05",
+ "generated": "2026-11-07T21:51:21",
  "run_ids": {
-  "42": "41529c7b4383",
+  "42": "c1d2a12c827c",
   "42_counties": 67,
-  "33": "f7ec1f4ed969",
+  "33": "fb3daf290e29",
   "33_counties": 10
  },
  "rows": [
@@ -197,7 +197,7 @@
   },
   {
    "area": "Range honesty",
-   "metric": "Baseline, D-336 published ranges: actual five-year county permits inside the 80% range on the spent E-188 confirmation rows, years 1 to 5 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.741)",
+   "metric": "Baseline, D-336 published county ranges: actual five-year county permits inside the 80% range on the spent E-188 confirmation rows, years 1 to 5 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.741)",
    "target": "70 to 90%",
    "value": 0.8459,
    "status": "reported",
@@ -209,7 +209,7 @@
   },
   {
    "area": "Range honesty",
-   "metric": "Baseline, D-336 published ranges: actual five-year county permits inside the 80% range on the spent E-188 confirmation rows, years 2 to 6 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.702)",
+   "metric": "Baseline, D-336 published county ranges: actual five-year county permits inside the 80% range on the spent E-188 confirmation rows, years 2 to 6 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.702)",
    "target": "70 to 90%",
    "value": 0.8297,
    "status": "reported",
@@ -221,7 +221,7 @@
   },
   {
    "area": "Range honesty",
-   "metric": "Baseline, D-336 published ranges: actual five-year state permits inside the 80% range on the spent E-188 confirmation rows, years 1 to 5 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.644)",
+   "metric": "Baseline, D-336 state layer (not published, D-341) ranges: actual five-year state permits inside the 80% range on the spent E-188 confirmation rows, years 1 to 5 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.644)",
    "target": "70 to 90%",
    "value": 0.9556,
    "status": "reported",
@@ -233,7 +233,7 @@
   },
   {
    "area": "Range honesty",
-   "metric": "Baseline, D-336 published ranges: actual five-year state permits inside the 80% range on the spent E-188 confirmation rows, years 2 to 6 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.489)",
+   "metric": "Baseline, D-336 state layer (not published, D-341) ranges: actual five-year state permits inside the 80% range on the spent E-188 confirmation rows, years 2 to 6 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.489)",
    "target": "70 to 90%",
    "value": 0.8978,
    "status": "reported",
@@ -1169,28 +1169,28 @@
    "area": "Speed",
    "metric": "Full state build, command line (production draws, sensitivity panel computed)",
    "target": "PA build < 2 min (Paul, D-064 amendment)",
-   "value": 57.6,
+   "value": 51.0,
    "status": "meets",
    "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 57.6,
+     "total_s": 51.0,
      "draws": 5000,
-     "peak_rss_mb": 1636,
+     "peak_rss_mb": 1855,
      "slowest_phase": {
       "phase": "assemble and write output",
-      "ms": 33856,
-      "heap_mb": 121
+      "ms": 27100,
+      "heap_mb": 174
      }
     },
     "33": {
-     "total_s": 25.1,
+     "total_s": 21.2,
      "draws": 5000,
-     "peak_rss_mb": 1161,
+     "peak_rss_mb": 1056,
      "slowest_phase": {
       "phase": "assemble and write output",
-      "ms": 16442,
-      "heap_mb": 140
+      "ms": 12436,
+      "heap_mb": 111
      }
     }
    }

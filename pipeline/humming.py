@@ -1191,7 +1191,7 @@ def markdown(doc: dict) -> str:
               f"{pc(f3['y1_5']['county'])} (years 1 to 5) and {pc(f3['y2_6']['county'])} (years 2 to 6); state {pc(f3['y1_5']['state'])} and "
               f"{pc(f3['y2_6']['state'])}, below the 70-90% band at state level (limit 71).", "",
               f"{e['d336']['label']} On the same spent rows ({e['d336']['diagnostic_label']}): county {pc(d3['y1_5']['county'])} and "
-              f"{pc(d3['y2_6']['county'])}; state {pc(d3['y1_5']['state'])} and {pc(d3['y2_6']['state'])} ({e['d336']['source']}; limit 72).", ""]
+              f"{pc(d3['y2_6']['county'])}; state {pc(d3['y1_5']['state'])} and {pc(d3['y2_6']['state'])} (the state layer is not published: D-341; {e['d336']['source']}; limit 72).", ""]
     c1 = c[0]
     o += ["## 1. Calibration", "", c1["target"] + ".", ""]
     safe = [r for r in c1["rows"] if r["source"] == SRC_ROLLING and r["horizon"] == "five-year total" and r["breakdown"] == "all"]
@@ -1494,8 +1494,7 @@ def scoring_v4() -> dict:
 
 # --------------------------------------------------------------------------- E-188 result and the D-336 ranges (reported)
 
-D336_LABEL = ("Ranges: D-336, adopted after the E-188 confirmation result; not independently confirmed; being tested on 2026 "
-              "year-to-date permits (E-189).")
+D336_LABEL = "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3."
 
 
 def e188_note() -> dict:
@@ -1512,8 +1511,8 @@ def e188_note() -> dict:
             "candidate_coverage_80": {w: {lv: cov(w, "champion", lv) for lv in ("county", "state")} for w in ("y1_5", "y2_6")},
             "d336": {"decision": "D-336", "label": D336_LABEL, "source": "validation/d336/diagnostic.json", "diagnostic_label": d["label"],
                      "confirmation_coverage_80": {w: {lv: d["confirmation"][w][lv]["d336"]["coverage_80"] for lv in ("county", "state")} for w in ("y1_5", "y2_6")}},
-            "note": ("E-188 (freeze-4) was scored once on county origins 1995-2004 and failed; freeze-4 is not adopted. Its range layer alone "
-                     "is published under D-336 on freeze-3's medians. The criteria above read freeze-3's committed back-tests and are "
+            "note": ("E-188 (freeze-4) was scored once on county origins 1995-2004 and failed; freeze-4 is not adopted. Its range layer is "
+                     "published for county ranges only (D-336, D-341: state ranges stay freeze-3's) on freeze-3's medians. The criteria above read freeze-3's committed back-tests and are "
                      "unchanged by D-336, whose ranges are not yet scored on unseen data")}
 
 

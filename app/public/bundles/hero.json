@@ -2,7 +2,7 @@
  "schema_version": "0.2",
  "about": "Hero prototype compact extract (app/scripts/build-hero-bundles.ts): medians and 80% ranges copied from existing published run files (model freeze 3's medians with the D-336 ranges; the Pennsylvania and New Hampshire runs with the approved Phase B shared-lot accounting, D-292), each with its run ID, the run file's SHA-256 and the JSON Pointer read. No model was run.",
  "freeze_tag": "model-freeze-3",
- "model_code_sha256": "35857c77dd65bca8",
+ "model_code_sha256": "0cee953560435be1",
  "forecast_years": [
   2027,
   2028,
@@ -13,484 +13,484 @@
  "runs": {
   "published_AK": {
    "path": "docs/generated/runs/ak.json",
-   "run_id": "278e97d0e90f",
-   "sha256": "91f9339dbf47a100fa6b37678a9bf079038b68bf2aff7cb9e30dc47eab0f8752",
-   "bytes": 10160,
+   "run_id": "48d6a6c5a658",
+   "sha256": "594ae12e594cdebc003504a2eb666c3e2c361fc6f44757370a82cd05f91b486c",
+   "bytes": 10173,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_AL": {
    "path": "docs/generated/runs/al.json",
-   "run_id": "f1b9fe77de35",
-   "sha256": "0d609db20a48800244abb8479ba1364958278ce02f6190fb0f67129b9eab784f",
-   "bytes": 10168,
+   "run_id": "2c4894453cef",
+   "sha256": "428b5d5924eefb5b3fb666917188625ca5670ea7318337dce7a58b390b7acd85",
+   "bytes": 10180,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_AR": {
    "path": "docs/generated/runs/ar.json",
-   "run_id": "ced1f4d13d65",
-   "sha256": "b3af66b709b5b27d587434c711e2eff6e0e384af8f91753d2001cb224cc8f256",
-   "bytes": 10167,
+   "run_id": "24c5e27e9a5b",
+   "sha256": "f4baaf5c39b525f3db521302e0ab860506796938ceb019f53e2856d4ee2a6e19",
+   "bytes": 10179,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_AZ": {
    "path": "docs/generated/runs/az.json",
-   "run_id": "eac436ab6743",
-   "sha256": "820440f9342d3434022d026eed2047f65152d763b3bfd3f78ee368d9d38847c0",
-   "bytes": 10169,
+   "run_id": "fdb52236cf6b",
+   "sha256": "967fb46d508d52e6176ca433b7dbc6cb35d5ee10d5bb0f206af40fa7f8220276",
+   "bytes": 10182,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_CA": {
    "path": "docs/generated/runs/ca.json",
-   "run_id": "612191cf6915",
-   "sha256": "924ae9bab601adc0a8211ad5f11d574f6e1dc8b82c649dc8714c49b055d9ddde",
-   "bytes": 10171,
+   "run_id": "44911ca59a38",
+   "sha256": "0ab77daadb86d28fb4a353f872566df83e7f4992dbd478c00b9cdba24a9fbe67",
+   "bytes": 10182,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_CO": {
    "path": "docs/generated/runs/co.json",
-   "run_id": "3eab115a7f72",
-   "sha256": "862aa0c5f5821716bccdf24b8a6483d31d5ef63a478c2cab9bb02eca2b989820",
-   "bytes": 10168,
+   "run_id": "831af88333b9",
+   "sha256": "1fb52fa936a3f5a2b7bc2a53835c849217255e2d639eac44e2d08cf3e244d3a2",
+   "bytes": 10182,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_CT": {
    "path": "docs/generated/runs/ct.json",
-   "run_id": "c63ed911c8a6",
-   "sha256": "adb3551cec59789b7264ca1512067d02818c7c63759d0bbdb9326c569b56550a",
-   "bytes": 10165,
+   "run_id": "41a93e676bf6",
+   "sha256": "bf07b6bfcb52686204b70cc9755ac9d4b405ab1e085ba1151bfc86d36a389bd8",
+   "bytes": 10177,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_DC": {
    "path": "docs/generated/runs/dc.json",
-   "run_id": "d167dafb2d23",
-   "sha256": "5e82214c2e051e5ed0bb181069df542fa34351b595fde216fba7dbbdef887546",
-   "bytes": 10162,
+   "run_id": "90802dd0540a",
+   "sha256": "1ac049b9272ab223a1ecf720af705a94bb6c23b2da740a77215bfcea7388b093",
+   "bytes": 10174,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_DE": {
    "path": "docs/generated/runs/de.json",
-   "run_id": "797c40f1372a",
-   "sha256": "cbd40a4e2538f2894d9884bf307d4d9d60f8eeb6f506cb28d4005e577e0ef6f8",
-   "bytes": 10165,
+   "run_id": "a2f33e21d9ed",
+   "sha256": "3c3f50810d813c478a17710039fc22a10dad36bebb4d0cadeef447c45aca9385",
+   "bytes": 10177,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_FL": {
    "path": "docs/generated/runs/fl.json",
-   "run_id": "db4700c2f62d",
-   "sha256": "9df09cc5545381cbbb357f9a3550438cabf5e2d5da90710163976e0db67a28ad",
-   "bytes": 10172,
+   "run_id": "880bb4bfeedc",
+   "sha256": "1c48bca267868b3f8eb8add7e79129d9e9f191996026d9f665493b03a2ab71e6",
+   "bytes": 10184,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_GA": {
    "path": "docs/generated/runs/ga.json",
-   "run_id": "f73c10eb321c",
-   "sha256": "ccb408c6c9319329117fcd2fe81b3ceb7558f21d671c58c5fffd56ed4a32fed0",
-   "bytes": 10171,
+   "run_id": "4e2dc4c04dd0",
+   "sha256": "fed3c8f82766977180d4fecf1dcc0acdd781e3d4b1b6bd4ce150c610c1cd8ba0",
+   "bytes": 10183,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_HI": {
    "path": "docs/generated/runs/hi.json",
-   "run_id": "f6d0c5ecb77a",
-   "sha256": "6359070b58de4accc28ac7b2416a888c9dbe7f452a5f92f596c6a0ba097ff5d8",
-   "bytes": 10164,
+   "run_id": "f74932ab10a1",
+   "sha256": "fa40059bfb80c6c20b839597563fbf9dbf2e83f12469523ac2a84703f0e92e14",
+   "bytes": 10177,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_IA": {
    "path": "docs/generated/runs/ia.json",
-   "run_id": "22afda8093f9",
-   "sha256": "5cfbf7ac4634174e75e328fc337ce2469dda915db861f09a772678ba3f82fd2b",
-   "bytes": 10166,
+   "run_id": "8043a74cf58e",
+   "sha256": "c5e2c9d6dc366c5b1802b7c0fee42ff93f38b86ea6080ed334281c6081ce9871",
+   "bytes": 10178,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_ID": {
    "path": "docs/generated/runs/id.json",
-   "run_id": "febd70517f0e",
-   "sha256": "a9321fb5c0ae2171997ea84ffe37ae5ae56fc6a3ba04dec371c853f824d62114",
-   "bytes": 10168,
+   "run_id": "a96520a462c4",
+   "sha256": "150cc3a731c511e5f1931446fa90191b380186b3913a5def84b58ab84a0db114",
+   "bytes": 10180,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_IL": {
    "path": "docs/generated/runs/il.json",
-   "run_id": "d95b8927b929",
-   "sha256": "aaa0b6fe5553ec2d6f04512e7af93064ebadbcde671b2bc5056f8e3bc22b3dbe",
-   "bytes": 10168,
+   "run_id": "a92a55931b59",
+   "sha256": "1d34908dc73dcb252b3f1c73e5782d306dac6b8dbbd8872cfc9c21e3ba210a60",
+   "bytes": 10180,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_IN": {
    "path": "docs/generated/runs/in.json",
-   "run_id": "d62daf8c5b11",
-   "sha256": "8383782e9240e58186929b162e4f37b3e4eb687a3ac3fc174c5510aa382e0830",
-   "bytes": 10168,
+   "run_id": "4eaef13f90c4",
+   "sha256": "ccd5222d30c47fd5c6925d591c0281040bae342c403a6ae65bef21e722982500",
+   "bytes": 10182,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_KS": {
    "path": "docs/generated/runs/ks.json",
-   "run_id": "be4dc91bd759",
-   "sha256": "3d6faa94d63c7dc95d1d0f838d38b253875e6fac96ffeca116fedf35f59b32ea",
-   "bytes": 10165,
+   "run_id": "81feb8caf23d",
+   "sha256": "d97ea9757ed6ef30c5ccbab85db5b0fe74c7eda714c44f13b11bb8b9a738d40f",
+   "bytes": 10177,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_KY": {
    "path": "docs/generated/runs/ky.json",
-   "run_id": "de6710afb3a7",
-   "sha256": "186d33828f01052ea4d477ba6526f39e73761da6158262ec1622265a0c2b44cc",
-   "bytes": 10167,
+   "run_id": "f70e04a9dad4",
+   "sha256": "611d53cb1627beee2214126262bdb206a8c5e531ad2bbc79a42e7ca82d7b73b3",
+   "bytes": 10179,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_LA": {
    "path": "docs/generated/runs/la.json",
-   "run_id": "a7c288f34e8c",
-   "sha256": "5481db0ccb53494739b8c03496cc5f0f135d7409c7beeb2ff12accb23bbaf83b",
-   "bytes": 10167,
+   "run_id": "f8c532bc460d",
+   "sha256": "54772e146ecfb237b76f2fe854175f3bc3bf873e327219a2bbb3fb48a5ac6519",
+   "bytes": 10179,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_MA": {
    "path": "docs/generated/runs/ma.json",
-   "run_id": "7ba1fee4ae8e",
-   "sha256": "b552053baf0db0f0adf0b69e066b00c130cbeabe5d126d569390ec2386d59163",
-   "bytes": 10167,
+   "run_id": "ffb72280bafa",
+   "sha256": "4c8254860abb89e7b537048b4e0e5e5962dcf6848b6f665fd4029cd13671aba1",
+   "bytes": 10178,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_MD": {
    "path": "docs/generated/runs/md.json",
-   "run_id": "a4591429ada8",
-   "sha256": "64bea013706e602d70dcd50c5bfd20dd7a5a4776593977fe041babfb1dd86f9c",
-   "bytes": 10167,
+   "run_id": "18286cb9992a",
+   "sha256": "1ead0768d9199a8a37f396333968f2353769e1c94520ceea6d54bdcc546db88b",
+   "bytes": 10179,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_ME": {
    "path": "docs/generated/runs/me.json",
-   "run_id": "e9af58e1fd3d",
-   "sha256": "6123ce5b0249b07265dc28ddb963c259095d08d5a8f4677be8472c404fd335ab",
-   "bytes": 10165,
+   "run_id": "743427324030",
+   "sha256": "b2da30bb6e4fb0549f0d10f807bd2f1242730b0856a8cb44d81781b845c39b5b",
+   "bytes": 10177,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_MI": {
    "path": "docs/generated/runs/mi.json",
-   "run_id": "849e0b986f7d",
-   "sha256": "3c9ddd8d671b9da01cb7bbd6e462ab03d69c992e9384f250576cbdb74edebfd5",
-   "bytes": 10168,
+   "run_id": "c548b4a9a7b6",
+   "sha256": "cf63e91adf48cf83b085b38a3b07b3e798159785778fff65143953fa8befe1f3",
+   "bytes": 10182,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_MN": {
    "path": "docs/generated/runs/mn.json",
-   "run_id": "38868d02914a",
-   "sha256": "3c8023731251f006fc5054184a3bb6059c92f0c66a60a6dcb9c5f64a2e46e029",
-   "bytes": 10169,
+   "run_id": "9f97e90cebde",
+   "sha256": "73a1149eded5619c3f9e740c3cf80c50bbf2cd86e6a88b36356868a175a0a4ee",
+   "bytes": 10183,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_MO": {
    "path": "docs/generated/runs/mo.json",
-   "run_id": "2a69c94dca1d",
-   "sha256": "40def77fe6585f3d25f1e2ebacf55f4e7f1e56d907873a73b7054a9eef49f917",
-   "bytes": 10169,
+   "run_id": "78713da264d8",
+   "sha256": "62c4a9218e081dd74b1033fd41a7b852576ef7e1af3d8c714a62b68b56b6f404",
+   "bytes": 10181,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_MS": {
    "path": "docs/generated/runs/ms.json",
-   "run_id": "ae610a4f4616",
-   "sha256": "66177d56543f0cd44c688355b876a9b8b1dc1f923a20777d3eacfccb15ece635",
-   "bytes": 10165,
+   "run_id": "1fdb3da72826",
+   "sha256": "3e1e5b6154a02eae2df940d9e68913ed378ae099c64a48b462d980e80b7922c1",
+   "bytes": 10177,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_MT": {
    "path": "docs/generated/runs/mt.json",
-   "run_id": "4ad65e875832",
-   "sha256": "ae85115dbe8da757472d861b7c2a2f736900ac376e78c744a271dd2d1b86c712",
-   "bytes": 10164,
+   "run_id": "91377afc317a",
+   "sha256": "11dd58361a5165484c91a09a582715bde26f9a56fb8bbb591a9ad527aba2809a",
+   "bytes": 10177,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_NC": {
    "path": "docs/generated/runs/nc.json",
-   "run_id": "147b30574c33",
-   "sha256": "6064d73e0ec453e03f72f67cab3d726c4e0eb306cd93305319d3a851313b42af",
-   "bytes": 10170,
+   "run_id": "3c05cd89a735",
+   "sha256": "ecc020cdd370cf102cf1b8c3cb68ec3e901b2682c34a8a19e40ccb7cde9ddadd",
+   "bytes": 10182,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_ND": {
    "path": "docs/generated/runs/nd.json",
-   "run_id": "f6e2ea56a384",
-   "sha256": "f726f039e9c9436cac3640611a6d761ad907727ea0ba4127ae7dfe594330350b",
-   "bytes": 10163,
+   "run_id": "3dac3a8588cb",
+   "sha256": "26b46d4d84a5512e781dcf1647aeff6e9565bde2b69c0033d6821e5d45814bb1",
+   "bytes": 10175,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_NE": {
    "path": "docs/generated/runs/ne.json",
-   "run_id": "a70dabc89121",
-   "sha256": "a5e9bc6f6e5bdca9b7c1093156ee417e7e9739c483052aa4c64b4c15bf70d6c9",
-   "bytes": 10166,
+   "run_id": "bea426cf9b50",
+   "sha256": "46d957b20f314c08ba6819b1e381c6b216dca2a9a3c8d62346fd5286ecbc1e33",
+   "bytes": 10177,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_NH": {
    "path": "docs/generated/runs/nh.json",
-   "run_id": "f7ec1f4ed969",
-   "sha256": "273d2ccfe35d679acbf2fb99f9c851c8fd139f3c84dd15bb0aee18cf41b985d0",
-   "bytes": 13544,
+   "run_id": "fb3daf290e29",
+   "sha256": "5793238ffaf2b275dad2edc63b3ad029242663f5add4587f8f71096c771d249c",
+   "bytes": 13695,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_NJ": {
    "path": "docs/generated/runs/nj.json",
-   "run_id": "d656821beb76",
-   "sha256": "85a4c4afc664f1afb0d220f38c873e3724b9c48b41f47068d26556da24e309c6",
-   "bytes": 10168,
+   "run_id": "b424c0ed5c27",
+   "sha256": "65f5b6c57ba20132b0302cafb069b32643719c7ad927e76f7835ceb43d5e4cf4",
+   "bytes": 10182,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_NM": {
    "path": "docs/generated/runs/nm.json",
-   "run_id": "68bfa5610f8c",
-   "sha256": "5f7e66fa354dc919d2f7b7cad804452e8ee6c205699e912443fdecc9094077b7",
-   "bytes": 10165,
+   "run_id": "ae3df620524a",
+   "sha256": "383f77983a9c754c8a02a26b344858e6ae32969310af3439f8e3f297d65fb0a6",
+   "bytes": 10178,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_NV": {
    "path": "docs/generated/runs/nv.json",
-   "run_id": "ae1847bbebe1",
-   "sha256": "206290b05778fe4f0e30336f62e427787143f691baa0895b3159f20a0b60b5b8",
-   "bytes": 10168,
+   "run_id": "118131ce6bf4",
+   "sha256": "67e473cff8fe34e3261cdd692ff4ade1b3f19736f2eefb0a5126c41d9e64f165",
+   "bytes": 10180,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_NY": {
    "path": "docs/generated/runs/ny.json",
-   "run_id": "4ca80c549f69",
-   "sha256": "8d84f8813b9d3c5940b0faeab7528b433bf9fa3da72b7b066e240ad4e2026e38",
-   "bytes": 10169,
+   "run_id": "53f143da5488",
+   "sha256": "199cf243f5b89de5d3277ab9696e5846bee35fe1dd62c9f16de4e8aaeea51f01",
+   "bytes": 10182,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_OH": {
    "path": "docs/generated/runs/oh.json",
-   "run_id": "e48273a05ad9",
-   "sha256": "c1a82275accb39853c55a06a2a15dac8bb7e6aaeaf4f155ab150065900f9fffa",
-   "bytes": 10168,
+   "run_id": "4f83c54835ad",
+   "sha256": "30e52d6c7d5c5eec9659db557b51efbdd36455a33ae890ea4abd92b61aa50828",
+   "bytes": 10182,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_OK": {
    "path": "docs/generated/runs/ok.json",
-   "run_id": "3711844549c5",
-   "sha256": "3cafe5973923f121984c3b0acfde4a318c4a02eec9c5b92dd19cb87139603f44",
-   "bytes": 10167,
+   "run_id": "16b54446de24",
+   "sha256": "b474d63989e4d1e2d7e0b0095bd93c6f01ef0cfd617f55a849c498c0e2dd7fc1",
+   "bytes": 10179,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_OR": {
    "path": "docs/generated/runs/or.json",
-   "run_id": "10f568e47ab0",
-   "sha256": "05b513f6c826aed4bea37c7c14b705d2f3625ea5b1df2ea0025a7a85ea46de7d",
-   "bytes": 10167,
+   "run_id": "ae45eb84d252",
+   "sha256": "0a4be9b4089306b5bae9b477791a4cef57073c6503013e0a8c220cafacd6a81f",
+   "bytes": 10179,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_PA": {
    "path": "docs/generated/runs/pa.json",
-   "run_id": "41529c7b4383",
-   "sha256": "433635b729ba28b4a0a96743aa93d9b4357c725404f621a1bec75da41c4fe81f",
-   "bytes": 262238,
+   "run_id": "c1d2a12c827c",
+   "sha256": "8d5634e1aaa23a3962fe4136ca4f6f6db57bab1f71f4d22831396ca7865ac57b",
+   "bytes": 262392,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_RI": {
    "path": "docs/generated/runs/ri.json",
-   "run_id": "093cf8e588af",
-   "sha256": "cdbd4feef7d98c54f0a105de63fb2002b5905cab3c03738b1ce866a01f9f946b",
-   "bytes": 10162,
+   "run_id": "457786e1c3d1",
+   "sha256": "f5f70f6e83c00dd101b0083d644efca1d178c216ea0816b076730ef5185c5742",
+   "bytes": 10174,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_SC": {
    "path": "docs/generated/runs/sc.json",
-   "run_id": "43c3428f923d",
-   "sha256": "ffa5ca503375a8eb2dd624e8a74ba0978210f72f605f1ac1ff498f035b7643da",
-   "bytes": 10168,
+   "run_id": "6e1067023429",
+   "sha256": "0b56fe6b55d556ab76b7ce827b9aa64a721c09c836bb447e6ea124a5624cf0e2",
+   "bytes": 10182,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_SD": {
    "path": "docs/generated/runs/sd.json",
-   "run_id": "affa00459620",
-   "sha256": "89731f83abb09a1952aafea723f8ea83585ba49eedd13d7987e3ff538479a7f4",
-   "bytes": 10165,
+   "run_id": "1c83ba13cfd8",
+   "sha256": "9f797b7031e01034e682820d2986a4976de606b81d86933c799c90dac3844aaf",
+   "bytes": 10177,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_TN": {
    "path": "docs/generated/runs/tn.json",
-   "run_id": "3ca18da3cceb",
-   "sha256": "0ca06b3bc22024e195af5502a9fb3655ec4fc8c7e9951fbc628978cf6e0f6408",
-   "bytes": 10169,
+   "run_id": "c537ee1694d1",
+   "sha256": "19f0c64ea80c36d997483c6e5caf1443def35c9f511443734c3f60184455ab46",
+   "bytes": 10182,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_TX": {
    "path": "docs/generated/runs/tx.json",
-   "run_id": "655fd6ea0b0a",
-   "sha256": "ef8431427ccd80cfdb6059a1eaa27b29302d35759340eb04662f86e0c23f0775",
-   "bytes": 10174,
+   "run_id": "b877eb26086e",
+   "sha256": "ed5228fae4a6ab677b7b8e8a47076241cc537e7e6319ac885b2c102980676941",
+   "bytes": 10188,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_UT": {
    "path": "docs/generated/runs/ut.json",
-   "run_id": "9eb256044a15",
-   "sha256": "48e38779db8b478a2e55f44e69857087f343461e5a77f67de4b546ce6e4d931e",
-   "bytes": 10168,
+   "run_id": "5e5a1e97b72d",
+   "sha256": "781add63cf0d2875794fbc30d620a5180bce09eaec4bc79443bf0d0f0d3c355b",
+   "bytes": 10182,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_VA": {
    "path": "docs/generated/runs/va.json",
-   "run_id": "136e4534e2c6",
-   "sha256": "20a0446e0d6b128553784490965fb5558639be4bf7ad028e2db0b624340dc35d",
-   "bytes": 10170,
+   "run_id": "187e7e71c8af",
+   "sha256": "fa936338779a53e56ddd157d9e811fdb8a10db501ca97ef08267d3c8fa865371",
+   "bytes": 10183,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_VT": {
    "path": "docs/generated/runs/vt.json",
-   "run_id": "57cfcc277562",
-   "sha256": "92a12bc6a7dacc5b421e0cee6c058ea98e7730c8617e93aa1959b9b77cd46680",
-   "bytes": 10163,
+   "run_id": "0d1c3d392202",
+   "sha256": "5c1ad20420b76d771497a7de8207cea00fd87d46d50cea1f52722ae8b1f71dc5",
+   "bytes": 10177,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_WA": {
    "path": "docs/generated/runs/wa.json",
-   "run_id": "864d42eda3d9",
-   "sha256": "25e0c587ae9dabbc3d18eb12d03429583ca71e58dafaa306582af12068b6b183",
-   "bytes": 10168,
+   "run_id": "550a555d2400",
+   "sha256": "108d46fb33a9cbe34715dfb26ae668f63c9d0ab1c2a7612cb6daba8b7dd25ec1",
+   "bytes": 10182,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_WI": {
    "path": "docs/generated/runs/wi.json",
-   "run_id": "424b60474aa7",
-   "sha256": "0922c20eb56fa9c818ea42bca33b6070c758d410471d46beabb6e33549cb0a24",
-   "bytes": 10168,
+   "run_id": "6abc062a60a0",
+   "sha256": "015242021a80f1cca17db7955a68f9736af2f1fa51cf58816b79f02957e4d789",
+   "bytes": 10182,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_WV": {
    "path": "docs/generated/runs/wv.json",
-   "run_id": "eaf0566ec64e",
-   "sha256": "e33d3df2cc3b0b4df7081e59db2b37aecf495c85ac5f0f3d3af8abe8ef7edce6",
-   "bytes": 10163,
+   "run_id": "046dd3133a34",
+   "sha256": "73f9d800f245cdd74f5c460aaf55c8064d1ff2b1bee53e633c3007af7194d26a",
+   "bytes": 10177,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "published_WY": {
    "path": "docs/generated/runs/wy.json",
-   "run_id": "3842fe70bfc9",
-   "sha256": "fbff185f4b85aacc5e429fd8f9cd32178e9babb07eecea32964f9a126c54dbd6",
-   "bytes": 10163,
+   "run_id": "1ceede7a21ec",
+   "sha256": "4decde7d17ed0e6b93427abb13f32b20b26501fe687e0f797573714b4c25f59f",
+   "bytes": 10175,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
   },
   "pa_hb2186": {
    "path": "app-runs/pa-hb2186/run_42.json",
-   "run_id": "5e9ccba3a37c",
-   "sha256": "eaf40fcc1735633c1dac1a430b68712f93adfbc022c8ccc809059e770d65b890",
-   "bytes": 13325831,
+   "run_id": "0775bdf25503",
+   "sha256": "895f9db4830c08f884bf28301e1a0471e0ddef53e6647c8b81fb16c0f55ac637",
+   "bytes": 13325330,
    "draws": 5000,
    "basis": "the bill run the committed PA answer bundle was built from (app/scripts/build-bundles.ts)"
   },
   "pa_sb1346": {
    "path": "app-runs/pa-sb1346/run_42.json",
-   "run_id": "2b5e6eab7e0a",
-   "sha256": "223bae2ada4aa271e63aacc31a37f15b549fc56df6fe7700ea213cf309d25182",
-   "bytes": 13859294,
+   "run_id": "311fcccbec0e",
+   "sha256": "6b68dd427b3a05b03b5ff863995bd4ed55037bab194d7260c997e9c7a1c72bae",
+   "bytes": 13858844,
    "draws": 5000,
    "basis": "the bill run the committed PA answer bundle was built from (app/scripts/build-bundles.ts)"
   },
   "pa_hb2185": {
    "path": "app-runs/pa-hb2185/run_42.json",
-   "run_id": "1a99fa0aff9e",
-   "sha256": "150a0b7e797df9b7f518a0e6412dbb24c0ccbc94298521e1f6c70417f661dd08",
-   "bytes": 12687098,
+   "run_id": "95e652596e1a",
+   "sha256": "9b21015f6e71fe9fe380ddd840cc8cbcd99181855f15761ac73cbccf0dd45da3",
+   "bytes": 12686576,
    "draws": 5000,
    "basis": "the bill run the committed PA answer bundle was built from (app/scripts/build-bundles.ts)"
   }
@@ -501,459 +501,459 @@
    "name": "Alaska",
    "run": "published_AK",
    "pointer": "/baseline/five_year_total",
-   "p10": 2849,
+   "p10": 3832,
    "p50": 5383,
-   "p90": 8127
+   "p90": 9654
   },
   {
    "abbr": "AL",
    "name": "Alabama",
    "run": "published_AL",
    "pointer": "/baseline/five_year_total",
-   "p10": 44820,
+   "p10": 93556,
    "p50": 110256,
-   "p90": 158846
+   "p90": 139092
   },
   {
    "abbr": "AR",
    "name": "Arkansas",
    "run": "published_AR",
    "pointer": "/baseline/five_year_total",
-   "p10": 30497,
+   "p10": 63123,
    "p50": 77258,
-   "p90": 113500
+   "p90": 102961
   },
   {
    "abbr": "AZ",
    "name": "Arizona",
    "run": "published_AZ",
    "pointer": "/baseline/five_year_total",
-   "p10": 117460,
+   "p10": 228024,
    "p50": 310652,
-   "p90": 461466
+   "p90": 470843
   },
   {
    "abbr": "CA",
    "name": "California",
    "run": "published_CA",
    "pointer": "/baseline/five_year_total",
-   "p10": 324871,
+   "p10": 496631,
    "p50": 589273,
-   "p90": 883932
+   "p90": 779094
   },
   {
    "abbr": "CO",
    "name": "Colorado",
    "run": "published_CO",
    "pointer": "/baseline/five_year_total",
-   "p10": 79004,
+   "p10": 166612,
    "p50": 199946,
-   "p90": 276912
+   "p90": 269419
   },
   {
    "abbr": "CT",
    "name": "Connecticut",
    "run": "published_CT",
    "pointer": "/baseline/five_year_total",
-   "p10": 19598,
+   "p10": 28089,
    "p50": 34182,
-   "p90": 54376
+   "p90": 43910
   },
   {
    "abbr": "DC",
    "name": "District of Columbia",
    "run": "published_DC",
    "pointer": "/baseline/five_year_total",
-   "p10": 3703,
+   "p10": 5723,
    "p50": 10425,
-   "p90": 22476
+   "p90": 18442
   },
   {
    "abbr": "DE",
    "name": "Delaware",
    "run": "published_DE",
    "pointer": "/baseline/five_year_total",
-   "p10": 13494,
+   "p10": 24493,
    "p50": 32948,
-   "p90": 53211
+   "p90": 46550
   },
   {
    "abbr": "FL",
    "name": "Florida",
    "run": "published_FL",
    "pointer": "/baseline/five_year_total",
-   "p10": 408888,
+   "p10": 889994,
    "p50": 989245,
-   "p90": 1390566
+   "p90": 1143666
   },
   {
    "abbr": "GA",
    "name": "Georgia",
    "run": "published_GA",
    "pointer": "/baseline/five_year_total",
-   "p10": 146306,
+   "p10": 321395,
    "p50": 367080,
-   "p90": 509404
+   "p90": 466767
   },
   {
    "abbr": "HI",
    "name": "Hawaii",
    "run": "published_HI",
    "pointer": "/baseline/five_year_total",
-   "p10": 10493,
+   "p10": 14314,
    "p50": 20366,
-   "p90": 32034
+   "p90": 34116
   },
   {
    "abbr": "IA",
    "name": "Iowa",
    "run": "published_IA",
    "pointer": "/baseline/five_year_total",
-   "p10": 28007,
+   "p10": 60945,
    "p50": 72866,
-   "p90": 99872
+   "p90": 94473
   },
   {
    "abbr": "ID",
    "name": "Idaho",
    "run": "published_ID",
    "pointer": "/baseline/five_year_total",
-   "p10": 38950,
+   "p10": 82539,
    "p50": 103819,
-   "p90": 141217
+   "p90": 147797
   },
   {
    "abbr": "IL",
    "name": "Illinois",
    "run": "published_IL",
    "pointer": "/baseline/five_year_total",
-   "p10": 58071,
+   "p10": 85075,
    "p50": 102076,
-   "p90": 161122
+   "p90": 130869
   },
   {
    "abbr": "IN",
    "name": "Indiana",
    "run": "published_IN",
    "pointer": "/baseline/five_year_total",
-   "p10": 63110,
+   "p10": 136836,
    "p50": 156538,
-   "p90": 215238
+   "p90": 193080
   },
   {
    "abbr": "KS",
    "name": "Kansas",
    "run": "published_KS",
    "pointer": "/baseline/five_year_total",
-   "p10": 30129,
+   "p10": 44332,
    "p50": 54647,
-   "p90": 83752
+   "p90": 73544
   },
   {
    "abbr": "KY",
    "name": "Kentucky",
    "run": "published_KY",
    "pointer": "/baseline/five_year_total",
-   "p10": 35270,
+   "p10": 75238,
    "p50": 87502,
-   "p90": 125061
+   "p90": 112981
   },
   {
    "abbr": "LA",
    "name": "Louisiana",
    "run": "published_LA",
    "pointer": "/baseline/five_year_total",
-   "p10": 45139,
+   "p10": 69729,
    "p50": 81089,
-   "p90": 116957
+   "p90": 103581
   },
   {
    "abbr": "MA",
    "name": "Massachusetts",
    "run": "published_MA",
    "pointer": "/baseline/five_year_total",
-   "p10": 40940,
+   "p10": 58257,
    "p50": 70700,
-   "p90": 115199
+   "p90": 91145
   },
   {
    "abbr": "MD",
    "name": "Maryland",
    "run": "published_MD",
    "pointer": "/baseline/five_year_total",
-   "p10": 51482,
+   "p10": 73877,
    "p50": 87668,
-   "p90": 137295
+   "p90": 111905
   },
   {
    "abbr": "ME",
    "name": "Maine",
    "run": "published_ME",
    "pointer": "/baseline/five_year_total",
-   "p10": 14307,
+   "p10": 29400,
    "p50": 36488,
-   "p90": 50362
+   "p90": 51768
   },
   {
    "abbr": "MI",
    "name": "Michigan",
    "run": "published_MI",
    "pointer": "/baseline/five_year_total",
-   "p10": 51220,
+   "p10": 108847,
    "p50": 125566,
-   "p90": 182871
+   "p90": 158785
   },
   {
    "abbr": "MN",
    "name": "Minnesota",
    "run": "published_MN",
    "pointer": "/baseline/five_year_total",
-   "p10": 71246,
+   "p10": 110470,
    "p50": 130657,
-   "p90": 188564
+   "p90": 170794
   },
   {
    "abbr": "MO",
    "name": "Missouri",
    "run": "published_MO",
    "pointer": "/baseline/five_year_total",
-   "p10": 56459,
+   "p10": 86530,
    "p50": 101829,
-   "p90": 145959
+   "p90": 134690
   },
   {
    "abbr": "MS",
    "name": "Mississippi",
    "run": "published_MS",
    "pointer": "/baseline/five_year_total",
-   "p10": 25272,
+   "p10": 37827,
    "p50": 45685,
-   "p90": 67933
+   "p90": 61921
   },
   {
    "abbr": "MT",
    "name": "Montana",
    "run": "published_MT",
    "pointer": "/baseline/five_year_total",
-   "p10": 11283,
+   "p10": 20481,
    "p50": 28863,
-   "p90": 41142
+   "p90": 50120
   },
   {
    "abbr": "NC",
    "name": "North Carolina",
    "run": "published_NC",
    "pointer": "/baseline/five_year_total",
-   "p10": 217192,
+   "p10": 455346,
    "p50": 518453,
-   "p90": 755305
+   "p90": 620951
   },
   {
    "abbr": "ND",
    "name": "North Dakota",
    "run": "published_ND",
    "pointer": "/baseline/five_year_total",
-   "p10": 7177,
+   "p10": 9490,
    "p50": 13925,
-   "p90": 21707
+   "p90": 24592
   },
   {
    "abbr": "NE",
    "name": "Nebraska",
    "run": "published_NE",
    "pointer": "/baseline/five_year_total",
-   "p10": 22122,
+   "p10": 43908,
    "p50": 56043,
-   "p90": 87719
+   "p90": 77527
   },
   {
    "abbr": "NH",
    "name": "New Hampshire",
    "run": "published_NH",
    "pointer": "/baseline/five_year_total",
-   "p10": 14599,
+   "p10": 21278,
    "p50": 26678,
-   "p90": 40177
+   "p90": 37232
   },
   {
    "abbr": "NJ",
    "name": "New Jersey",
    "run": "published_NJ",
    "pointer": "/baseline/five_year_total",
-   "p10": 73061,
+   "p10": 145484,
    "p50": 171165,
-   "p90": 261352
+   "p90": 222483
   },
   {
    "abbr": "NM",
    "name": "New Mexico",
    "run": "published_NM",
    "pointer": "/baseline/five_year_total",
-   "p10": 23317,
+   "p10": 32818,
    "p50": 45435,
-   "p90": 65279
+   "p90": 78552
   },
   {
    "abbr": "NV",
    "name": "Nevada",
    "run": "published_NV",
    "pointer": "/baseline/five_year_total",
-   "p10": 50889,
+   "p10": 70608,
    "p50": 100032,
-   "p90": 169111
+   "p90": 156507
   },
   {
    "abbr": "NY",
    "name": "New York",
    "run": "published_NY",
    "pointer": "/baseline/five_year_total",
-   "p10": 103359,
+   "p10": 205128,
    "p50": 247175,
-   "p90": 375224
+   "p90": 331029
   },
   {
    "abbr": "OH",
    "name": "Ohio",
    "run": "published_OH",
    "pointer": "/baseline/five_year_total",
-   "p10": 96759,
+   "p10": 143877,
    "p50": 171020,
-   "p90": 264540
+   "p90": 222833
   },
   {
    "abbr": "OK",
    "name": "Oklahoma",
    "run": "published_OK",
    "pointer": "/baseline/five_year_total",
-   "p10": 30869,
+   "p10": 63761,
    "p50": 79978,
-   "p90": 115557
+   "p90": 110109
   },
   {
    "abbr": "OR",
    "name": "Oregon",
    "run": "published_OR",
    "pointer": "/baseline/five_year_total",
-   "p10": 48176,
+   "p10": 72803,
    "p50": 90862,
-   "p90": 128404
+   "p90": 133072
   },
   {
    "abbr": "PA",
    "name": "Pennsylvania",
    "run": "published_PA",
    "pointer": "/baseline/five_year_total",
-   "p10": 79293,
+   "p10": 120694,
    "p50": 138620,
-   "p90": 211867
+   "p90": 169533
   },
   {
    "abbr": "RI",
    "name": "Rhode Island",
    "run": "published_RI",
    "pointer": "/baseline/five_year_total",
-   "p10": 4527,
+   "p10": 6340,
    "p50": 8050,
-   "p90": 13886
+   "p90": 10893
   },
   {
    "abbr": "SC",
    "name": "South Carolina",
    "run": "published_SC",
    "pointer": "/baseline/five_year_total",
-   "p10": 99801,
+   "p10": 216357,
    "p50": 250201,
-   "p90": 347110
+   "p90": 309626
   },
   {
    "abbr": "SD",
    "name": "South Dakota",
    "run": "published_SD",
    "pointer": "/baseline/five_year_total",
-   "p10": 13760,
+   "p10": 27867,
    "p50": 35833,
-   "p90": 50360
+   "p90": 53417
   },
   {
    "abbr": "TN",
    "name": "Tennessee",
    "run": "published_TN",
    "pointer": "/baseline/five_year_total",
-   "p10": 101286,
+   "p10": 221439,
    "p50": 253720,
-   "p90": 349060
+   "p90": 308197
   },
   {
    "abbr": "TX",
    "name": "Texas",
    "run": "published_TX",
    "pointer": "/baseline/five_year_total",
-   "p10": 511432,
+   "p10": 1076524,
    "p50": 1229938,
-   "p90": 1764679
+   "p90": 1500627
   },
   {
    "abbr": "UT",
    "name": "Utah",
    "run": "published_UT",
    "pointer": "/baseline/five_year_total",
-   "p10": 54726,
+   "p10": 113898,
    "p50": 141748,
-   "p90": 200597
+   "p90": 194515
   },
   {
    "abbr": "VA",
    "name": "Virginia",
    "run": "published_VA",
    "pointer": "/baseline/five_year_total",
-   "p10": 111690,
+   "p10": 176399,
    "p50": 202160,
-   "p90": 290452
+   "p90": 274997
   },
   {
    "abbr": "VT",
    "name": "Vermont",
    "run": "published_VT",
    "pointer": "/baseline/five_year_total",
-   "p10": 7492,
+   "p10": 11037,
    "p50": 14322,
-   "p90": 21297
+   "p90": 22316
   },
   {
    "abbr": "WA",
    "name": "Washington",
    "run": "published_WA",
    "pointer": "/baseline/five_year_total",
-   "p10": 83739,
+   "p10": 171547,
    "p50": 205251,
-   "p90": 295626
+   "p90": 266018
   },
   {
    "abbr": "WI",
    "name": "Wisconsin",
    "run": "published_WI",
    "pointer": "/baseline/five_year_total",
-   "p10": 73304,
+   "p10": 118876,
    "p50": 139129,
-   "p90": 193625
+   "p90": 183361
   },
   {
    "abbr": "WV",
    "name": "West Virginia",
    "run": "published_WV",
    "pointer": "/baseline/five_year_total",
-   "p10": 9099,
+   "p10": 18364,
    "p50": 22790,
-   "p90": 33907
+   "p90": 31691
   },
   {
    "abbr": "WY",
    "name": "Wyoming",
    "run": "published_WY",
    "pointer": "/baseline/five_year_total",
-   "p10": 6127,
+   "p10": 8925,
    "p50": 12074,
-   "p90": 16994
+   "p90": 20575
   }
  ],
  "baselines_missing": [],
@@ -3834,8 +3834,8 @@
  },
  "verification": [
   "Baselines: 51 from published production runs (5,000 draws; PA and NH equal to their answer bundles).",
-  "HB 2186: run 5e9ccba3a37c, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
-  "SB 1346: run 2b5e6eab7e0a, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
-  "HB 2185: run 1a99fa0aff9e, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 0 district figures equal the committed district bundle; 5 top counties equal; 67 counties equal the committed run extract."
+  "HB 2186: run 0775bdf25503, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
+  "SB 1346: run 311fcccbec0e, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 253 district figures equal the committed district bundle; 5 top counties equal.",
+  "HB 2185: run 95e652596e1a, file SHA-256 equals the committed bundle's record; statewide P10, P50, P90 and grid equal; 0 district figures equal the committed district bundle; 5 top counties equal; 67 counties equal the committed run extract."
  ]
 }

@@ -185,7 +185,7 @@ def build() -> dict:
         for lv in ("county", "state"):
             for w, lab in (("y1_5", "years 1 to 5"), ("y2_6", "years 2 to 6")):
                 c = d336["confirmation"][w][lv]["d336"]["coverage_80"]
-                add("Range honesty", f"Baseline, D-336 published ranges: actual five-year {lv} permits inside the 80% range on the spent E-188 confirmation "
+                add("Range honesty", f"Baseline, D-336 {'published county' if lv == 'county' else 'state layer (not published, D-341)'} ranges: actual five-year {lv} permits inside the 80% range on the spent E-188 confirmation "
                     f"rows, {lab} (chosen after the confirmation result; diagnostic, not a test; freeze-3 {d336['confirmation'][w][lv]['freeze3']['coverage_80']:.3f})",
                     "70 to 90%", c, "reported", "validation/d336/diagnostic.json", {"development": d336["development"][w][lv]["d336"]["coverage_80"]}, coverage_level=80)
     add("Range honesty", "ADU uptake: held-out counties inside the 80% range", "70–90%", None, "not yet measured",

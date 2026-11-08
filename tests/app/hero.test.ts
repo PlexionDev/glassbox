@@ -45,7 +45,7 @@ test("D-287: the sensitivity note is beside HB 2185 exactly as committed; the AD
   // D-336: the ranges label is the first caveat of every answer, before the bill's own
   assert.equal(adu.caveats.length, a.ranges ? 2 : 1);
   assert.equal(adu.caveats[a.ranges ? 1 : 0], plain(choice("hb2186").limits[0]!));
-  if (a.ranges) assert.equal(adu.caveats[0], a.ranges.label);
+  if (a.ranges) assert.equal(adu.caveats[0], a.ranges.sum_note ? `${a.ranges.label} ${a.ranges.sum_note}` : a.ranges.label);
 });
 
 test("hero extract: compact records with run IDs and hashes; bill runs are the committed bundle's own runs", () => {

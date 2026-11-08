@@ -715,19 +715,8 @@ const totalQ = (r: Range, draws: ArrayLike<number> | undefined) => {
   const q = withQuantiles(out, draws).quantiles;
   return q.p10 === out.p10 && q.p50 === out.p50 && q.p90 === out.p90 ? { ...out, quantiles: q } : out;
 };
-/** D-336: a published five-year total whose range comes from the D-336 draws and whose median is freeze-3's: the D-336
- *  quantiles with P50 replaced by the published median, each clamped to it on its own side (so the set stays in order). */
-const totalQD = (r: Range, f3: ArrayLike<number> | undefined, alt: ArrayLike<number> | undefined) => {
-  if (!alt) return totalQ(r, f3);
-  const out = roundRange(r);
-  const q = Object.fromEntries(Object.entries(quantiles(alt)).map(([k, x]) => {
-    const lvl = Number(k.slice(1));
-    const v = Math.round(x);
-    return [k, lvl < 50 ? Math.min(v, out.p50) : lvl > 50 ? Math.max(v, out.p50) : out.p50];
-  }));
-  return q.p10 === out.p10 && q.p90 === out.p90 ? { ...out, quantiles: q } : out;
-};
-const D336_LABEL = "Ranges: D-336, adopted after the E-188 confirmation result; not independently confirmed; being tested on 2026 year-to-date permits (E-189).";
+const D336_SUM_NOTE = "County ranges no longer add up to the state range: they come from different range models (D-341). Medians are unchanged.";
+const D336_LABEL = "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3.";
 const roundTo3 = (r: Range) => ({ p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) });
 const roundTo2 = (r: Range) => ({ p10: Number(r.p10.toFixed(2)), p50: Number(r.p50.toFixed(2)), p90: Number(r.p90.toFixed(2)) });
 const scenarioJson = (s: ScenarioResult & { currentLawAlone?: Range }) => ({
@@ -2099,7 +2088,7 @@ async function main(): Promise<void> {
       const list = [r.adu, r.middle, r.parking, r.tod, r.fees, ...(r.feesLocal ? [r.feesLocal] : []), ...(all ? [all] : [])];
       // D-318: the same figures by year (the current path, each increment, and the bill line from per-draw sums)
       const bY = stateYears(b.countyYearDraws!, years.length, draws);
-      const bA = b.d336; // D-336 range draws (the typical economy of a current county panel)
+      const bA = undefined as ReturnType<typeof runBaseline>["d336"]; // D-341: statewide figures keep freeze-3's ranges
       const bU = ycheck.unit(`economy:${c}:current_law`, `${c} current law`, bY, { five: b.stateTotalDraws, published: roundRange(b.state.total), ...(bA ? { alt: bA.stateYearDraws, altFive: bA.stateTotalDraws } : {}) });
       const wrRange = (x: { stateTotalDraws: Float64Array }) => { const f3 = range(addDraws(b.stateTotalDraws, x.stateTotalDraws));
         return bA ? d336Range(f3, range(addDraws(bA.stateTotalDraws, x.stateTotalDraws))) : f3; };
@@ -3109,7 +3098,7 @@ async function main(): Promise<void> {
     if (E181_ON && baseline.countyYearDraws) scen.push({ id: E181_BASELINE, counties: contexts.map((c) => ({ geoid: c.geoid })), countyYearDraws: baseline.countyYearDraws, exclusionApplies: false });
     // D-336: the district split of the D-336 range draws, for the district current-law ranges (P50 stays freeze-3's)
     const E181_BASELINE_D336 = "baseline_homes_permitted_d336_ranges";
-    if (E181_ON && baseline.d336?.countyYearDraws) scen.push({ id: E181_BASELINE_D336, counties: contexts.map((c) => ({ geoid: c.geoid })), countyYearDraws: baseline.d336.countyYearDraws, exclusionApplies: false });
+    // D-341 (Paul, "Yes counties only"): districts, like the state, keep freeze-3's ranges, so no D-336 split is pushed
     const allocation = E181_ON ? { seed, kappa: () => 0, experiment: "E-181",
       e181: { counties: new Map(Object.entries(E181_STATE?.counties ?? {})), grids: (cls: string) => (E181_STATE?.grids[cls] ?? E181_STATE?.grids.all)! } }
       : ALLOC ? { seed, kappa: (g: string) => { const cls = clsOf(g); return (cls && ALLOC.kappa[cls]) ?? ALLOC.kappa.all ?? 0; },
@@ -3200,8 +3189,8 @@ async function main(): Promise<void> {
     const yList = [adu, middle, parking, tod, fees, ...(feesLocal ? [feesLocal] : []), ...(aduAll ? [aduAll] : [])].filter((x) => x.countyYearDraws);
     const bY = stateYears(baseline.countyYearDraws!, years.length, draws);
     const B3 = baseline.d336; // D-336 range draws (absent: freeze-3 ranges)
-    const cur = ycheck.unit("state:current_law", "state current law", bY, { five: baseline.stateTotalDraws, published: roundRange(baseline.state.total),
-      ...(B3 ? { alt: B3.stateYearDraws, altFive: B3.stateTotalDraws } : {}) });
+    // D-341: the state's ranges stay freeze-3's; counties take the D-336 range draws
+    const cur = ycheck.unit("state:current_law", "state current law", bY, { five: baseline.stateTotalDraws, published: roundRange(baseline.state.total) });
     const pair = (fam: string, label: string, base: Float64Array[], inc: Float64Array[], five: { inc?: ArrayLike<number>; withReform?: ArrayLike<number>; altWithReform?: ArrayLike<number> }, published: YR, altBase?: Float64Array[]) => {
       const add = ycheck.unit(`${fam}:added`, label, inc, { five: five.inc, published });
       const wr = ycheck.unit(`${fam}:with_reform`, `${label} with reform`, plusYears(base, inc), { five: five.withReform,
@@ -3209,7 +3198,7 @@ async function main(): Promise<void> {
       return { added_by_year: add.by_year, added_five_year_from_years: add.five_year_from_years, with_reform_by_year: wr.by_year, with_reform_five_year_from_years: wr.five_year_from_years };
     };
     const state = { current_law: cur, scenarios: Object.fromEntries(yList.map((x) => [x.scenario,
-      pair("state", `state ${x.scenario}`, bY, x.stateYearDraws ?? stateYears(x.countyYearDraws!, years.length, draws), { inc: x.stateTotalDraws, withReform: addDraws(baseline.stateTotalDraws, x.stateTotalDraws), ...(B3 ? { altWithReform: addDraws(B3.stateTotalDraws, x.stateTotalDraws) } : {}) }, roundRange(x.state.total), B3?.stateYearDraws)])) };
+      pair("state", `state ${x.scenario}`, bY, x.stateYearDraws ?? stateYears(x.countyYearDraws!, years.length, draws), { inc: x.stateTotalDraws, withReform: addDraws(baseline.stateTotalDraws, x.stateTotalDraws) }, roundRange(x.state.total))])) };
     const counties = baseline.counties.map((c, i) => {
       const cy = baseline.countyYearDraws![i]!;
       return { geoid: c.geoid, name: c.name,
@@ -3477,14 +3466,13 @@ async function main(): Promise<void> {
     baseline: {
       recent_annual_mean: Math.round(baseline.state.recentAnnualMean),
       by_year: baseline.state.byYear.map(roundRange),
-      five_year_total: totalQD(baseline.state.total, baseline.stateTotalDraws, baseline.d336?.stateTotalDraws),
+      five_year_total: totalQ(baseline.state.total, baseline.stateTotalDraws), // D-341: state ranges stay freeze-3's
       counties: baseline.counties.map((c) => ({ geoid: c.geoid, name: c.name, recent_annual_mean: Math.round(c.recentAnnualMean), five_year_total: roundRange(c.total), by_year: c.byYear.map(roundRange) })),
       ranges: baseline.d336 ? {
-        decision: "D-336", label: D336_LABEL,
-        method: "Medians: freeze-3's, byte for byte (county and state, five-year and by year). Ranges: E-188's C1 and C2 layer. Each county's draws are max(0, (M + 1) exp(S + r) - 1), M its freeze-3 median, r from a residual pool by county type and as-of size band, S the state's shock for the draw (shared by its counties, drawn from freeze-3's own state errors in the same as-of regime, ratio_1993 state series); P10, P90 and the other quantiles are those draws' (state: of their per-draw sums), each quantile clamped to the median on its own side. The homes a reform adds keep freeze-3's draws; a with-reform range adds them to the D-336 draws. pipeline/d336_ranges.py; validation/baseline_range_errors_d336.json.",
+        decision: "D-341", label: D336_LABEL, sum_note: D336_SUM_NOTE,
+        method: "D-341 (Paul, 2026-11-07, \"Yes counties only\"): county ranges come from the D-336 range layer; the state's ranges, and the districts', stay freeze-3's (the freeze-3 draws' per-draw sums), byte for byte. Medians: freeze-3's everywhere. County D-336 draws: max(0, (M + 1) exp(S + r) - 1), M the county's freeze-3 median, r from a residual pool by county type and as-of size band, S the state's shock for the draw (shared by its counties, from freeze-3's own state errors in the same as-of regime, ratio_1993 state series); a county's P10, P90 and other quantiles are those draws'. County ranges therefore no longer add up to the state range: they come from different range models. The homes a reform adds keep freeze-3's draws; a county with-reform range adds them to the county's D-336 draws. pipeline/d336_ranges.py; validation/baseline_range_errors_d336.json.",
         state_shock_pool: d336?.pick === "all" ? "full pool" : `${d336?.pick} regime`,
-        freeze3_comparison: { label: "Freeze-3 ranges (E-036), shown for comparison; not the published ranges", by_year: baseline.d336.freeze3.state.byYear.map(roundRange),
-          five_year_total: roundRange(baseline.d336.freeze3.state.total),
+        freeze3_comparison: { label: "Freeze-3 county ranges (E-036), shown for comparison; not the published county ranges (the state's published ranges are freeze-3's)",
           counties: baseline.d336.freeze3.counties.map((c) => ({ geoid: c.geoid, five_year_total: roundRange(c.total) })) },
       } : { decision: "E-036", label: "Ranges: freeze-3 (E-036)." },
     },

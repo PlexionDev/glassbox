@@ -448,7 +448,7 @@ def render_card(c: Ctx) -> str:
     card["production_ranges"] = {
         "decision": "D-336", "label": D336_LABEL,
         "statement": ("The coverage figures on this card score freeze-3's ranges (retrocasts and back-tests, which run as of past dates with "
-                      "freeze-3's range layer). Production now publishes the D-336 ranges: freeze-3's medians with the E-188 range layer. "
+                      "freeze-3's range layer). Production now publishes D-336 county ranges (freeze-3's medians with the E-188 range layer); state ranges stay freeze-3's (D-341). "
                       "Their only readings are on the spent E-188 rows, a diagnostic chosen after the confirmation result, not a test; "
                       "the 2026 year-to-date check (E-189) scores them on permits not yet seen."),
         "diagnostic": {"source": "validation/d336/diagnostic.json", "label": d["label"],
@@ -619,8 +619,7 @@ def e188_weakness(c: Ctx) -> str:
 
 # ------------------------------------------------------------------------------------------- D-336 ranges
 
-D336_LABEL = ("Ranges: D-336, adopted after the E-188 confirmation result; not independently confirmed; being tested on 2026 "
-              "year-to-date permits (E-189).")
+D336_LABEL = "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3."
 D336_DIAG = "chosen after the confirmation result; diagnostic, not a test"
 
 
@@ -648,8 +647,10 @@ def _dc(c: Ctx, m: str, w: str, level: str, arm: str) -> object:
 def d336_ranges(c: Ctx) -> str:
     _d336_ok(c)
     y15, y26 = Lit("e188", "years 1 to 5"), Lit("e188", "years 2 to 6")
-    segs = [Lit("d336", D336_LABEL), " Under ", Lit("ref", "D-336"), " production keeps ", F3W, "'s medians, byte for byte, and takes only the range "
-            "layer of the ", Lit("ref", "E-188"), " candidate: ranges mapped on ", Lit("d336", "log(x + 1)"), " (", _ck("C1"), ") and built from a county residual by county type "
+    segs = [Lit("d336", D336_LABEL), " Under ", Lit("ref", "D-336"), " and ", Lit("ref", "D-341"), " production keeps ", F3W, "'s medians, byte for byte, "
+            "everywhere, and county ranges alone take the range layer of the ", Lit("ref", "E-188"), " candidate; the state's ranges, and the districts', "
+            "stay ", F3W, "'s, byte for byte. County ranges therefore no longer add up to the state range: they come from different range models. "
+            "The county layer maps ranges on ", Lit("d336", "log(x + 1)"), " (", _ck("C1"), ") and builds them from a county residual by county type "
             "and as-of size band plus one state shock per state and draw, shared by the state's counties (", _ck("C2"), "), every pool made of ",
             F3W, "'s own errors (", Lit("ref", "pipeline/d336_ranges.py"), "). There is no momentum (", _ck("C4"), "), which caused every ", Lit("ref", "E-188"),
             " failure. The homes a reform adds keep ", F3W, "'s draws. ",
@@ -664,7 +665,9 @@ def d336_ranges(c: Ctx) -> str:
             " and state ranges ", _dc(c, "development", "y1_5", "state", "d336"), " and ", _dc(c, "development", "y2_6", "state", "d336"), " (", F3W, ": ",
             _dc(c, "development", "y1_5", "state", "freeze3"), " and ", _dc(c, "development", "y2_6", "state", "freeze3"), "). The state ranges are too wide "
             "for an ", Lit("interval", "80%"), " range: they held well over the target in every reading, and their state WIS is worse than ", F3W,
-            "'s in three of the four readings. Source: ", Lit("ref", "validation/d336/diagnostic.json"), "."]
+            "'s in three of the four readings. ", Lit("ref", "D-341"), " (Paul, verbatim: \"Yes counties only\") therefore keeps ", F3W,
+            "'s state ranges: the county evidence agrees on both row sets and the state evidence is mixed. That choice was made after "
+            "these readings. Source: ", Lit("ref", "validation/d336/diagnostic.json"), "."]
     return md(segs)
 
 

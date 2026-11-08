@@ -113,14 +113,14 @@ LITERALS: dict[str, object] = {
             # D-332: the E-188 confirmation result (limit 71 and the freeze-4 records)
             "E-188", "D-332", "D-333", "D-335", "limit 71", "docs/FREEZE-4-REGISTRATION.md", "validation/accuracy/e188_result.json",
             # D-336: the ranges-only adoption and its diagnostic
-            "D-336", "E-189", "validation/d336/diagnostic.json", "limit 72", "pipeline/d336_ranges.py"},
+            "D-336", "E-189", "validation/d336/diagnostic.json", "limit 72", "pipeline/d336_ranges.py", "D-341"},
     # D-222: digit runs inside Model and Assumptions limit titles quoted in briefs (limit 3: "No cost step for 3–6 home buildings")
     # and the scored measure's building size ("2–4 unit buildings").
     "lim": {"3–6", "2–4", "2-4"},  # D-312: limit 69 uses a hyphen (no dashes in new text)
     # D-332: the E-188 result's window and version labels, and the D-211 80% coverage band it is read against
     "e188": {"years 1 to 5", "years 2 to 6", "freeze-3", "freeze-4", "70 to 90%", "1995 to 2004"},
     # D-336: the ranges label every range carries, the diagnostic's label and the scale of C1
-    "d336": {"Ranges: D-336, adopted after the E-188 confirmation result; not independently confirmed; being tested on 2026 year-to-date permits (E-189).",
+    "d336": {"County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3.",
              "chosen after the confirmation result; diagnostic, not a test", "log(x + 1)"},
     # D-332: E-188's registered gate and check ids and candidate components (docs/FREEZE-4-REGISTRATION.md sections 2 and 5)
     "check": re.compile(r"G1|C[1-5]|N(?:[1-9]|1[01])"),
@@ -137,6 +137,7 @@ QUOTE_FIELDS = {
     "district",  # D-205: legislative district identifiers ("001"), quoted as identifiers, not numbers
     "lens_band",  # D-237 (V6): the Five Lenses threshold register's band text (docs/LENSES-THRESHOLDS.md), quoted verbatim
     "fragile_on",  # D-244: the register line (check label) and the value it moves to, quoted
+    "sum_note",  # D-341: the run's note that county ranges no longer add up to the state range, quoted verbatim
 }
 PREFIX_FIELDS = {"model_code_sha256", "table_sha256", "fetched_at"}
 

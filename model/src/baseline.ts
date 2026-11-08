@@ -130,8 +130,9 @@ export interface BaselineSettings {
    * county is calibrated exactly as freeze-3 (rangeErrors), and its five-year median M is that calibrated run's P50. A
    * second draw set starts from the same simulated draws, rescaled so their median is M (anchorToMedian), and is mapped
    * with the county's residual pool and the state's shared shock per draw on log(x + 1) (calibrateDrawsTwoLevel; seeds as
-   * E-188). Published ranges: P50 from the freeze-3 draws (county and state, five-year and by year, byte for byte), P10
-   * and P90 from the D-336 draws (state: from their per-draw sums). The draws that scenarios scale stay freeze-3's
+   * E-188). Published county ranges: P50 from the freeze-3 draws (byte for byte), P10 and P90 from the D-336 draws.
+   * D-341 (Paul, 2026-11-07, "Yes counties only"): state ranges stay freeze-3's (the freeze-3 draws' per-draw sums),
+   * byte for byte, so county ranges no longer add to the state range. The draws that scenarios scale stay freeze-3's
    * (stateTotalDraws, countyYearDraws); the D-336 draws are returned in `d336`.
    */
   d336?: { origin: number; residualQ: (geoid: string) => ArrayLike<number>; stateShock: ArrayLike<number> };
@@ -515,11 +516,11 @@ export function runBaseline(
   for (let h = 0; h < H; h++) for (let d = 0; d < D; d++) stateTotalDraws[d]! += stateYear[h]![d]!;
   const f3State = { byYear: stateYear.map(range), total: range(stateTotalDraws) };
   let d336: BaselineResult["d336"];
-  let state = f3State;
+  const state = f3State;
   if (altStateYear) {
     const altStateTotal = new Float64Array(D);
     for (let h = 0; h < H; h++) for (let d = 0; d < D; d++) altStateTotal[d]! += altStateYear[h]![d]!;
-    state = { byYear: altStateYear.map((yd, h) => d336Range(f3State.byYear[h]!, range(yd))), total: d336Range(f3State.total, range(altStateTotal)) };
+    // D-341 (Paul, 2026-11-07, "Yes counties only"): state ranges stay freeze-3's (the freeze-3 draws' per-draw sums)
     d336 = { stateTotalDraws: altStateTotal, stateYearDraws: altStateYear, ...(opts.keepCountyDraws ? { countyTotalDraws: altCountyTotal } : {}),
       ...(opts.keepCountyYearDraws ? { countyYearDraws: altCountyYear } : {}), freeze3: { state: f3State, counties: f3Counties } };
   }

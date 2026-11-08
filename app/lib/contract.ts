@@ -75,7 +75,7 @@ export interface Manifest {
   /** D-246, D-271: measures shown as "not assessed" with the reason, never as a value. */
   not_assessed?: { measure: string; reason: string }[];
   /** D-336: the range layer of the runs behind the bundle and the label shown with every range. */
-  ranges?: { decision: string; label: string };
+  ranges?: { decision: string; label: string; sum_note?: string };
   /** D-271: paired differences per district (choice a minus choice b, draw by draw); figures in draws.differences[id]. */
   differences?: DifferenceDef[];
 }

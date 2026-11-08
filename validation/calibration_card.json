@@ -1134,8 +1134,8 @@
  },
  "production_ranges": {
   "decision": "D-336",
-  "label": "Ranges: D-336, adopted after the E-188 confirmation result; not independently confirmed; being tested on 2026 year-to-date permits (E-189).",
-  "statement": "The coverage figures on this card score freeze-3's ranges (retrocasts and back-tests, which run as of past dates with freeze-3's range layer). Production now publishes the D-336 ranges: freeze-3's medians with the E-188 range layer. Their only readings are on the spent E-188 rows, a diagnostic chosen after the confirmation result, not a test; the 2026 year-to-date check (E-189) scores them on permits not yet seen.",
+  "label": "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3.",
+  "statement": "The coverage figures on this card score freeze-3's ranges (retrocasts and back-tests, which run as of past dates with freeze-3's range layer). Production now publishes D-336 county ranges (freeze-3's medians with the E-188 range layer); state ranges stay freeze-3's (D-341). Their only readings are on the spent E-188 rows, a diagnostic chosen after the confirmation result, not a test; the 2026 year-to-date check (E-189) scores them on permits not yet seen.",
   "diagnostic": {
    "source": "validation/d336/diagnostic.json",
    "label": "chosen after the confirmation result; diagnostic, not a test",

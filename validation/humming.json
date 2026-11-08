@@ -7846,7 +7846,7 @@
   },
   "d336": {
    "decision": "D-336",
-   "label": "Ranges: D-336, adopted after the E-188 confirmation result; not independently confirmed; being tested on 2026 year-to-date permits (E-189).",
+   "label": "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3.",
    "source": "validation/d336/diagnostic.json",
    "diagnostic_label": "chosen after the confirmation result; diagnostic, not a test",
    "confirmation_coverage_80": {
@@ -7860,7 +7860,7 @@
     }
    }
   },
-  "note": "E-188 (freeze-4) was scored once on county origins 1995-2004 and failed; freeze-4 is not adopted. Its range layer alone is published under D-336 on freeze-3's medians. The criteria above read freeze-3's committed back-tests and are unchanged by D-336, whose ranges are not yet scored on unseen data"
+  "note": "E-188 (freeze-4) was scored once on county origins 1995-2004 and failed; freeze-4 is not adopted. Its range layer is published for county ranges only (D-336, D-341: state ranges stay freeze-3's) on freeze-3's medians. The criteria above read freeze-3's committed back-tests and are unchanged by D-336, whose ranges are not yet scored on unseen data"
  },
  "summary": {
   "met": 2,
@@ -7878,7 +7878,7 @@
   "validation/release_validation_states.json": "84f259b51c4f5609af906a8a717de3fff0d50885445d01b84538dc3fd7f57eb7",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
-  "validation/calibration_card.json": "d3f855ac6f2a9cce14fcdf25da88ed403351453d49bce8f2554d2e68d311f952",
+  "validation/calibration_card.json": "8acdf75f129f9884da92c79a947960876dc69959566b570625caa7fc8228a8ee",
   "validation/retrocasts/fresh_cases.json": "92e80f0ea2d93e23275b58a29b0d6ccb11c88d2c305a26be80e8d55af21d311c",
   "validation/sensitivity_sobol.json": "d5ffbcfb1f4dd8d4f332be32084832f5b4670875cc415de48e2e5ec25b622e71",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",
