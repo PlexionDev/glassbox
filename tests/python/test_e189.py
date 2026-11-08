@@ -139,6 +139,7 @@ def test_share_table_rules():
 # ---------------------------------------------------------------------------------------------------- refusal
 
 def test_unlock_is_absent_and_every_outcome_path_refuses(monkeypatch):
+    monkeypatch.setenv("GLASSBOX_ARCHIVE", "1")  # score() turns the archive off; teardown restores the environment
     assert not (ROOT / U.UNLOCK).exists() and not (ROOT / U.RESULT).exists() and not (ROOT / U.STARTED).exists()
     assert U.unlock_problem() is not None
     from pipeline import g1_data, http
@@ -350,7 +351,7 @@ def test_code_manifest_covers_the_scorer_import_closure():
 
 def test_scorer_turns_the_release_archive_off(monkeypatch):
     from pipeline import release_archive
-    monkeypatch.delenv("GLASSBOX_ARCHIVE", raising=False)
+    monkeypatch.setenv("GLASSBOX_ARCHIVE", "1")  # recorded, so teardown restores the environment archive_off() changes
     monkeypatch.setenv("GLASSBOX_ARCHIVE_DIR", "/nonexistent")
     monkeypatch.setenv("GLASSBOX_ARCHIVE_MANIFEST", "/nonexistent/m.json")  # archive would be on under pytest
     assert release_archive.enabled()
@@ -383,3 +384,17 @@ def test_listing_parse_and_stub(tmp_path):
     body = b'<tr><td><a href="co2609y.txt">co2609y.txt</a></td><td align="right">2026-10-28 08:00  </td></tr>'
     assert g1_data.parse_listing(body) == {"co2609y.txt": "2026-10-28 08:00"}
     assert g1_data.parse_listing(b"<html>Request Rejected</html>") == {}
+
+
+def test_amendment_1_is_machinery_only():
+    am_path = ROOT / "validation/registrations/e189_registration_amendment_1.json"
+    am = json.loads(am_path.read_text())
+    assert am["pass_bar_unchanged"] is True and am["no_2026_value_read"] is True and am["decision"] == "D-343"
+    assert am["registration_v2"] == REG  # the nested copy is the registration as it stands
+    assert hashlib.sha256((ROOT / U.REGISTRATION).read_bytes()).hexdigest() == am["registration_sha256_after"]
+    assert am["guards"] == REG["guards"]
+    e = next(x for x in json.loads((ROOT / "validation/experiments.json").read_text())["experiments"] if x["id"] == "E-189")
+    assert e["registration_sha256"] == am["registration_sha256_after"]
+    assert e["amendment_before_score"]["amendment_1"]["sha256"] == hashlib.sha256(am_path.read_bytes()).hexdigest()
+    assert {"file": "validation/registrations/e189_registration_amendment_1.json"}.items() <= REG["amendments"][0].items()
+    assert REG["pass_bar"]["band"] == [0.7, 0.9] and REG["pass_bar"]["no_worse_points"] == 3
