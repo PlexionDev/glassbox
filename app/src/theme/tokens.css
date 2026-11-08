@@ -115,6 +115,11 @@
   --ws-choro-line: #ffffff;
   --ws-choro-sel: #f0a12c;
   --ws-row-sel: #fff1d6;
+  --ws-yours-bg: #f3e8ff;
+  --ws-yours-fg: #5b2a91;
+  --ws-yours-line: #8b5cc4;
+  --ws-acc-in: #1d8a5c;
+  --ws-acc-out: #b2361f;
 }
 @media (prefers-color-scheme: dark) {
   :root {

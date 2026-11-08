@@ -1,0 +1,205 @@
+/**
+ * Builds the live-lever extract (docs/GLASSBOX-DASHBOARD-SPEC.md Sections 7, 8 and 12; Phase F): app/public/bundles/pa/levers.json.
+ *
+ * What: reads the stored lever runs (app/scripts/lever-grid.ts; outputs/levers/<id>/run_42.json, the Phase G live path at
+ *       the production draw count) and copies, per run and per scenario a lever acts on, the figures the workspace shows
+ *       as cites { run, ptr, q } (q: P10, P50, P90 found at JSON Pointer ptr of that run file):
+ *         - state: added homes and the line with the policy, by year and over five years, under each economy (the same
+ *           pointers app/scripts/build-workspace.ts reads from the published runs);
+ *         - counties and House and Senate districts: added homes over five years, typical economy (with the district's
+ *           reached flag);
+ *         - the 14-day approval clock's separate line, where the run has it.
+ *       It also measures the in-between estimate's error: for each held-out run (a setting left out of the grid), the
+ *       straight-line interpolation between the two nearest grid runs is compared with the full run (statewide P10, P50
+ *       and P90; county medians). The Rules Gate's number check (tools/brief_check.py levers_problems) recomputes it.
+ * Guards: every run must have the published runs' model code hash; each official run (the bundle runs' own flags on the
+ *       live path) must reproduce the published figures exactly: its state five-year figures equal the committed PA
+ *       answer bundle's and every county and district cite equals workspace.json's at the same pointer; a lever run's
+ *       other scenarios (those its lever does not act on) must equal the official run's, so a setting moves only its
+ *       own scenario. No model code, assumption, golden or published run is changed.
+ * Run:  node app/scripts/build-levers.ts [--outputs outputs]
+ */
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseAnswers, type Economy } from "../lib/answers.ts";
+import { ALL_RUNS, GRID, HELD_OUT, OFFICIAL, ROOT, commandOf, runFile, type GridRun } from "./lever-grid.ts";
+import { pointer } from "./build-workspace.ts";
+import { assertNoMaskedBundles } from "./no-inspection-check.ts";
+import { LEVER_RUN_SETTINGS, interpolate, type LeverBlock, type LeversFile, type LeverCite, type Q } from "../lib/levers.ts";
+
+const OUT = join(ROOT, "app", "public", "bundles", "pa", "levers.json");
+const ECON: Economy[] = ["typical", "expansion", "downturn"];
+type Json = Record<string, unknown>;
+const sha = (b: Buffer | string) => createHash("sha256").update(b).digest("hex");
+const triple = (v: unknown): Q => { const o = v as { p10: number; p50: number; p90: number }; return [o.p10, o.p50, o.p90]; };
+
+/** Scenarios each run family's lever acts on (the official current-law run carries every benchmark). */
+function scenariosOf(r: GridRun): string[] {
+  if (r.id === "official_current") return ["missing_middle_benchmark", "fee_benchmark", "fee_companion_documented_fees", "tod_benchmark"];
+  if (r.id.startsWith("mm_") || r.id === "official_hb2185") return ["missing_middle_benchmark"];
+  if (r.id.startsWith("fee_cut_")) return ["fee_benchmark", "fee_companion_documented_fees"];
+  if (r.id.startsWith("tod_")) return ["tod_benchmark"];
+  return ["adu_all_types", "adu_benchmark"];
+}
+/** The official run whose other scenarios a lever run must leave unchanged. */
+function officialOf(r: GridRun): string {
+  if (r.id.startsWith("official_")) return r.id;
+  if (r.id.startsWith("adu_")) return "official_hb2186";
+  return "official_current";
+}
+/** Published bundle run each official lever run reproduces. */
+const PUBLISHED: Record<string, string> = { official_current: "current", official_hb2186: "hb2186", official_sb1346: "sb1346", official_hb2185: "hb2185" };
+
+export function buildLevers(outputsDir: string): LeversFile {
+  const a = parseAnswers(JSON.parse(readFileSync(join(ROOT, "app/public/bundles/pa/answers.json"), "utf8")));
+  const ws = JSON.parse(readFileSync(join(ROOT, "app/public/bundles/pa/workspace.json"), "utf8")) as Json;
+  const modelHash = a.runs.current!.model_code_sha256;
+  const docs: Record<string, Json> = {};
+  const runs: LeversFile["runs"] = {};
+  for (const r of ALL_RUNS) {
+    const rel = `levers/${r.id}/run_42.json`;
+    const buf = readFileSync(runFile(outputsDir, r.id));
+    const doc = JSON.parse(buf.toString("utf8")) as Json;
+    if ((doc.reproduce as Json).model_code_sha256 !== modelHash) throw new Error(`${rel}: model code hash is not the published runs' ${modelHash}`);
+    if (!(doc.yearly_outputs as Json | undefined) || ((doc.yearly_outputs as Json).checks as Json)?.pass !== true) throw new Error(`${rel}: no passing yearly check block`);
+    docs[r.id] = doc;
+    runs[r.id] = { path: rel, run_id: String(doc.run_id), sha256: sha(buf), command: commandOf(r), held_out: !!r.heldOut, settings: LEVER_RUN_SETTINGS[r.id]! };
+    if (!runs[r.id]!.settings) throw new Error(`${r.id}: no settings recorded in lib/levers.ts LEVER_RUN_SETTINGS`);
+  }
+  const cite = (id: string, ptr: string): LeverCite | null => {
+    const v = pointer(docs[id], ptr);
+    if (v === undefined || v === null) return null;
+    return { run: id, ptr, q: Array.isArray(v) ? v.map(triple) : triple(v) };
+  };
+  const Y = "/yearly_outputs";
+  const econ = (e: Economy) => `${Y}/economies/conditions/${e}`;
+  const scenPtr = (doc: Json, s: string) => s === "adu_all_types" ? "/adu_all_types_scenario" : `/scenarios/${(doc.scenarios as Json[]).findIndex((x) => x.scenario === s)}`;
+
+  const blocks: LeversFile["blocks"] = {};
+  for (const r of ALL_RUNS) {
+    const doc = docs[r.id]!;
+    blocks[r.id] = {};
+    for (const s of scenariosOf(r)) {
+      const sp = scenPtr(doc, s);
+      const ys = (e: Economy) => `${econ(e)}/scenarios/${s}`;
+      const state: LeverBlock["state"] = {
+        added_by_year: Object.fromEntries(ECON.map((e) => [e, cite(r.id, `${ys(e)}/added_by_year`)])),
+        with_policy_by_year: Object.fromEntries(ECON.map((e) => [e, cite(r.id, `${ys(e)}/with_reform_by_year`)])),
+        added_five_year: Object.fromEntries(ECON.map((e) => [e, cite(r.id, `/economy_conditions/conditions/${e}/increments_five_year/${s}`)])),
+        with_policy_five_year: Object.fromEntries(ECON.map((e) => [e, cite(r.id, `/economy_conditions/conditions/${e}/with_reform_five_year/${s}`)])),
+      };
+      for (const e of ECON) {
+        const x = cite(r.id, `${ys(e)}/added_five_year_from_years`);
+        if (JSON.stringify(x?.q) !== JSON.stringify(state.added_five_year[e]?.q)) throw new Error(`${r.id} ${s} ${e}: yearly sum differs from the five-year figure`);
+      }
+      const t = cite(r.id, `${sp}/increment_vs_baseline/five_year_total`);
+      if (JSON.stringify(t?.q) !== JSON.stringify(state.added_five_year.typical?.q)) throw new Error(`${r.id} ${s}: typical economy differs from the main result`);
+      const counties: Record<string, LeverCite> = {};
+      (pointer(doc, `${sp}/counties`) as Json[]).forEach((c, i) => { counties[String(c.geoid)] = cite(r.id, `${sp}/counties/${i}/five_year_total`)!; });
+      const districts: LeverBlock["districts"] = { house: {}, senate: {} };
+      for (const [ch, side] of [["house", "lower"], ["senate", "upper"]] as const) {
+        ((doc.district_increments as Json)[side] as Json[]).forEach((d, i) => {
+          const h = (d.homes_added_five_year as Json)?.[s] as { reached: boolean } | undefined;
+          if (!h) return;
+          districts[ch][String(d.district)] = { reached: h.reached, added: cite(r.id, `/district_increments/${side}/${i}/homes_added_five_year/${s}/homes_added_five_year`)! };
+        });
+      }
+      const block: LeverBlock = { state, counties, districts };
+      const clock = cite(r.id, "/approval_clock_scenario/increment_vs_baseline/five_year_total");
+      if (clock && s === "adu_all_types") block.approval_clock = clock;
+      blocks[r.id]![s] = block;
+    }
+  }
+  // a lever moves only its own scenarios: every other scenario of a lever run equals its official run's
+  for (const r of ALL_RUNS) {
+    const o = officialOf(r);
+    if (o === r.id) continue;
+    const d = docs[r.id]!, od = docs[o]!;
+    // leaving places out applies to every lot- and cost-based scenario of the run (its excluded_places.applies_to)
+    const own = new Set([...scenariosOf(r), ...(r.id === "adu_reach_out_noclock" ? ((d.excluded_places as Json).applies_to as string[]) : [])]);
+    for (const s of (d.scenarios as Json[]).map((x) => String(x.scenario))) {
+      if (own.has(s)) continue;
+      const x = pointer(d, `${scenPtr(d, s)}/increment_vs_baseline/five_year_total`);
+      const y = pointer(od, `${scenPtr(od, s)}/increment_vs_baseline/five_year_total`);
+      if (JSON.stringify(x) !== JSON.stringify(y)) throw new Error(`${r.id}: scenario ${s} moved, but its lever does not act on it`);
+    }
+  }
+  // official runs reproduce the published figures exactly (answer bundle statewide; workspace cites at the same pointer)
+  const wsCites: { run: string; ptr: string; q: unknown }[] = [];
+  const walk = (x: unknown) => {
+    if (x && typeof x === "object" && !Array.isArray(x)) {
+      const o = x as Json;
+      if ("run" in o && "ptr" in o && "q" in o) { wsCites.push(o as never); return; }
+      for (const [k, v] of Object.entries(o)) if (k !== "runs") walk(v);
+    } else if (Array.isArray(x)) x.forEach(walk);
+  };
+  walk(ws);
+  for (const [id, key] of Object.entries(PUBLISHED)) {
+    let compared = 0;
+    for (const c of wsCites.filter((w) => w.run === key)) {
+      const mine = cite(id, c.ptr);
+      if (!mine || JSON.stringify(mine.q) !== JSON.stringify(c.q)) throw new Error(`${id}: ${c.ptr} differs from the published run ${key}`);
+      compared++;
+    }
+    if (compared === 0) throw new Error(`${id}: nothing compared with the published run ${key}`);
+  }
+  for (const ch of a.choices) {
+    const id = ch.run === "current" ? "official_current" : `official_${ch.run}`;
+    const s = ch.scenario;
+    const b = blocks[id]?.[s];
+    if (!b) continue;
+    for (const e of ECON) {
+      const want = ch.conditions[e]?.five_year;
+      const got = b.state.added_five_year[e]?.q as Q | undefined;
+      if (want && (!got || got[0] !== want.p10 || got[1] !== want.p50 || got[2] !== want.p90)) throw new Error(`${id} ${s} ${e}: differs from the answer bundle's ${ch.id}`);
+    }
+  }
+  // the in-between estimate's error, measured on the held-out runs
+  const file: LeversFile = {
+    schema_version: "0.1",
+    about: "Live levers (Phase F): stored full-model runs on the Phase G live path at the production draw count (app/scripts/lever-grid.ts), copied as cites { run, ptr, q } by app/scripts/build-levers.ts. Official runs reproduce the published figures exactly; every other run is a changed setting (your assumptions). Between two stored settings the workspace shows a straight-line estimate, labelled approximate, with its error measured on held-out runs.",
+    decision: "D-350",
+    model_code_sha256: modelHash,
+    draws: 5000,
+    grid: GRID.map((r) => r.id),
+    held_out: HELD_OUT.map((r) => r.id),
+    official: OFFICIAL.map((r) => r.id),
+    runs, blocks,
+    emulator: {},
+  };
+  file.emulator = emulatorError(file);
+  return file;
+}
+
+/** Held-out error of the straight-line estimate, per lever (recomputed by R14 levers_problems). */
+export function emulatorError(f: Pick<LeversFile, "runs" | "blocks" | "held_out" | "grid">): LeversFile["emulator"] {
+  const out: LeversFile["emulator"] = {};
+  for (const h of f.held_out) {
+    const rec = f.runs[h]!;
+    const [lever, value] = Object.entries(rec.settings).find(([k]) => ["fee_cut", "tod_radius", "adu_min_size"].includes(k))! as [string, number];
+    for (const [scen, full] of Object.entries(f.blocks[h]!)) {
+      const est = interpolate(f, lever, value, scen, { gridOnly: true });
+      if (!est) throw new Error(`${h}: no grid runs on both sides of ${lever}=${value}`);
+      const fq = full.state.added_five_year.typical!.q as Q;
+      const eq = est.state as Q;
+      const rel = fq.map((v, i) => v === 0 ? 0 : Math.round(((eq[i]! - v) / v) * 10000) / 10000) as Q;
+      const cabs = Object.entries(full.counties).map(([g, c]) => Math.abs((est.counties[g]?.[1] ?? 0) - (c.q as Q)[1]));
+      cabs.sort((x, y) => x - y);
+      const e = (out[lever] ??= { lever, checks: [], max_abs_rel_error_state: [0, 0, 0] });
+      const r1 = (v: number) => Math.round(v * 10) / 10;
+      e.checks.push({ run: h, value, scenario: scen, between: est.between, full_state: fq, estimate_state: eq.map(r1) as Q, rel_error_state: rel, county_p50_median_abs_error: r1(cabs[Math.floor((cabs.length - 1) / 2)] ?? 0), county_p50_max_abs_error: r1(cabs[cabs.length - 1] ?? 0) });
+      e.max_abs_rel_error_state = e.max_abs_rel_error_state.map((m, i) => Math.max(m, Math.abs(rel[i]!))) as Q;
+    }
+  }
+  return out;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const i = process.argv.indexOf("--outputs");
+  const doc = buildLevers(i > 0 ? process.argv[i + 1]! : join(ROOT, "outputs"));
+  writeFileSync(OUT, JSON.stringify(doc) + "\n");
+  assertNoMaskedBundles(join(ROOT, "app", "public"), join(ROOT, "validation", "no_inspection.json"));
+  console.log(`wrote app/public/bundles/pa/levers.json: ${Object.keys(doc.runs).length} runs; emulator ${Object.values(doc.emulator).map((e) => `${e.lever} max |error| P50 ${(e.max_abs_rel_error_state[1] * 100).toFixed(1)}%`).join(", ")}`);
+}

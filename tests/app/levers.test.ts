@@ -1,0 +1,163 @@
+// Levers and results (docs/GLASSBOX-DASHBOARD-SPEC.md Sections 7 and 8; Phase F, D-350): modeled levers move the results;
+// a change is "your assumptions" with one way back to official; unmodeled levers and the options are marked; every panel
+// keeps its sources behind a toggle (hidden, not removed); on-screen words carry no internal codes.
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { parseAnswers } from "../../app/lib/answers.ts";
+import {
+  LEVER_GROUPS, OPTIONS, POLICY_LEVERS, interpolate, ledger, leversQuery, overlayWorkspace, parseLevers, resolveLevers, resultLabel,
+  type LeversFile, type Q,
+} from "../../app/lib/levers.ts";
+import { accuracyFor, MECHANISM, type AccuracyFile } from "../../app/lib/accuracy.ts";
+import { caveats, lensItems } from "../../app/lib/results.ts";
+import { hasCode, plainCodes } from "../../app/lib/plain.ts";
+import { E191_NOTE } from "../../app/lib/scope.ts";
+import { forecastFor, triple, type WorkspaceFile } from "../../app/lib/workspace.ts";
+
+const ROOT = join(import.meta.dirname, "..", "..");
+const PUB = join(ROOT, "app", "public", "bundles");
+const read = (p: string) => JSON.parse(readFileSync(join(PUB, p), "utf8"));
+const lv = read("pa/levers.json") as LeversFile;
+const ws = read("pa/workspace.json") as WorkspaceFile;
+const acc = read("accuracy.json") as AccuracyFile;
+const pa = parseAnswers(read("pa/answers.json"));
+const STATE = { kind: "state" as const, id: null };
+
+test("modeled levers move the results: state, counties and districts, through the same reader every panel uses", () => {
+  const cases: [string, Parameters<typeof resolveLevers>[2]][] = [
+    ["hb2185", { homes_per_lot: 2 }], ["hb2185", { mm_parking: "required" }], ["middle", { homes_per_lot: 3 }],
+    ["fees", { fee_cut: 1 }], ["tod", { tod_radius: 0.25 }], ["hb2186", { adu_min_size: 1000 }], ["hb2186", { adu_reach: "excluded" }],
+    ["hb2186", { adu_types: "detached" }],
+  ];
+  for (const [p, s] of cases) {
+    const r = resolveLevers(lv, p as "hb2185", s);
+    assert.equal(r.kind, "exact", `${p} ${JSON.stringify(s)}`);
+    const off = triple(forecastFor(ws, STATE, p as "hb2185", "typical")!.addedFive);
+    const w2 = overlayWorkspace(ws, lv, p as "hb2185", r);
+    const mine = triple(forecastFor(w2, STATE, p as "hb2185", "typical")!.addedFive);
+    assert.ok(off && mine && JSON.stringify(off) !== JSON.stringify(mine), `${p} ${JSON.stringify(s)}: the state figure moves`);
+    const c0 = triple(forecastFor(ws, { kind: "county", id: "42003" }, p as "hb2185", "typical")!.addedFive);
+    const c1 = triple(forecastFor(w2, { kind: "county", id: "42003" }, p as "hb2185", "typical")!.addedFive);
+    assert.ok(c1 && JSON.stringify(c0) !== JSON.stringify(c1), `${p}: the county figure moves`);
+    assert.ok(triple(forecastFor(w2, { kind: "house", id: "101" }, p as "hb2185", "typical")!.addedFive), `${p}: the district has a figure`);
+  }
+  // the 14-day deadline is a separate line, never added to the headline: off for SB 1346 drops the line only
+  const off = resolveLevers(lv, "sb1346", { adu_clock: "off" });
+  assert.equal(off.kind, "exact");
+  if (off.kind === "exact") assert.equal(off.block.approval_clock, undefined);
+  assert.ok(lv.blocks.official_sb1346!.adu_all_types!.approval_clock);
+  // fewer homes per lot, a smaller fee cut, a bigger minimum ADU: fewer added homes (direction only)
+  const med = (p: string, s: object) => { const r = resolveLevers(lv, p as "fees", s); return r.kind === "exact" ? (r.block.state.added_five_year.typical!.q as Q)[1] : NaN; };
+  assert.ok(med("middle", { homes_per_lot: 2 }) < med("middle", { homes_per_lot: 5 }));
+  assert.ok(med("fees", { fee_cut: 0.25 }) < med("fees", { fee_cut: 0.75 }));
+  assert.ok(med("hb2186", { adu_min_size: 1000 }) < med("hb2186", { adu_min_size: 400 }));
+});
+
+test("between stored runs: a labelled straight-line estimate with its measured error; exact at stored settings", () => {
+  const r = resolveLevers(lv, "fees", { fee_cut: 0.45 });
+  assert.equal(r.kind, "approximate");
+  if (r.kind !== "approximate") return;
+  assert.deepEqual(r.estimate.between, ["fee_cut_25", "official_current"]);
+  const a = lv.blocks.fee_cut_25!.fee_benchmark!.state.added_five_year.typical!.q as Q;
+  const b = lv.blocks.official_current!.fee_benchmark!.state.added_five_year.typical!.q as Q;
+  assert.ok(r.estimate.state[1] > a[1] && r.estimate.state[1] < b[1]);
+  assert.ok(r.error && r.error.checks.length >= 2, "the error measured on held-out runs travels with the estimate");
+  assert.match(resultLabel(r), /approximate/);
+  const w2 = overlayWorkspace(ws, lv, "fees", r);
+  assert.match(forecastFor(w2, STATE, "fees", "typical")!.addedFive!.ptr, /^estimate: straight line between stored runs/);
+  // at a grid value the estimate is the stored run itself
+  const g = interpolate(lv, "fee_cut", 0.75, "fee_benchmark");
+  assert.deepEqual(g!.state, lv.blocks.fee_cut_75!.fee_benchmark!.state.added_five_year.typical!.q);
+  // held-out settings are full runs, shown exact
+  assert.equal(resolveLevers(lv, "fees", { fee_cut: 0.4 }).kind, "exact");
+  // the error block is what the builder computes from the cites
+  return import("../../app/scripts/build-levers.ts").then(({ emulatorError }) => assert.deepEqual(emulatorError(lv), lv.emulator));
+});
+
+test("your assumptions: marked, kept in the address, listed in the ledger, and one reset back to official", () => {
+  const s = { homes_per_lot: 3 };
+  const r = resolveLevers(lv, "hb2185", s);
+  assert.match(resultLabel(r), /^Your assumptions/);
+  assert.match(resultLabel(resolveLevers(lv, "hb2185", {})), /^Official/);
+  assert.deepEqual(ledger("hb2185", s), [{ lever: "homes_per_lot", label: "Homes allowed per lot", from: "4 homes", to: "3 homes" }]);
+  const q = leversQuery("hb2185", s);
+  assert.equal(q, "lv=homes_per_lot:3");
+  assert.deepEqual(parseLevers(`?policy=hb2185&${q}`), s);
+  assert.equal(leversQuery("hb2185", { homes_per_lot: 4 }), "", "the official value is not a change");
+  assert.equal(resolveLevers(lv, "hb2185", {}).kind, "official");
+  assert.equal(overlayWorkspace(ws, lv, "hb2185", resolveLevers(lv, "hb2185", {})), ws, "reset: the published extract itself");
+  assert.equal(resolveLevers(lv, "hb2186", { adu_clock: "on" }).kind, "none", "a combination the model refuses says so");
+  // the screen marks every panel and has the reset (Workspace.tsx)
+  const ui = readFileSync(join(ROOT, "app/src/components/workspace/Workspace.tsx"), "utf8");
+  for (const panel of ["ws-answer", "ws-five", "ws-policy", "ws-res", "ws-map-title", "ws-timeline"]) assert.match(ui, new RegExp(panel));
+  assert.ok((ui.match(/\{badge\}/g) ?? []).length >= 2, "the official or your-assumptions badge sits on the answer and five-year panels");
+  assert.ok((ui.match(/\{yours && badge\}/g) ?? []).length >= 2, "and on the timeline and results when your assumptions are on");
+  assert.match(ui, /data-reset="scope"/);
+  assert.match(ui, /setPolicy = \(p: PolicyId\) => \{ setUser\(\{\}\)/, "changing the policy goes back to its official settings");
+  assert.match(ui, /yoursTag/);
+});
+
+test("every lever in the spec is listed; unmodeled ones are marked coming later with a reason; options are not yet available", () => {
+  const spec = ["ADUs per lot", "Smallest ADU", "Owner must live", "Homes allowed per lot", "Maximum stories", "Minimum lot size", "Setbacks",
+    "Single-stair", "Parking per home", "fee cut", "Fees per home", "Approval deadline", "Philadelphia and Pittsburgh", "population", "transit stop",
+    "frequency", "opt-out", "relief path", "design standards"];
+  for (const s of spec) assert.ok(LEVER_GROUPS.some((d) => d.label.toLowerCase().includes(s.toLowerCase())), s);
+  for (const d of LEVER_GROUPS) {
+    assert.ok(d.evidence && d.source && d.plain, d.id);
+    if (d.status === "live") {
+      assert.ok(d.control, `${d.id}: a live lever has a control`);
+      assert.ok(Object.values(POLICY_LEVERS).some((p) => p!.levers.includes(d.control!.lever)), `${d.id}: some policy uses it`);
+    } else {
+      assert.equal(d.control, undefined, `${d.id}: no control for a lever the model does not move`);
+      assert.ok(d.why && typeof d.modelChange === "boolean", `${d.id}: says why and whether it needs a model change`);
+    }
+  }
+  for (const o of OPTIONS) { assert.equal(o.status, "not yet available"); assert.equal(o.cost, "not yet available"); assert.equal(o.evidence, "not yet available"); }
+  const ui = readFileSync(join(ROOT, "app/src/components/workspace/LeverPanel.tsx"), "utf8");
+  assert.match(ui, /coming later/);
+  assert.match(ui, /not yet available/);
+});
+
+test("sources: every panel keeps its sources behind a toggle, hidden not removed; figures carry their source on hover", () => {
+  const src = readFileSync(join(ROOT, "app/src/components/workspace/Sources.tsx"), "utf8");
+  assert.match(src, /hidden=\{!open\}/, "the source lines are always in the page, only hidden");
+  assert.match(src, /GlobalSourcesToggle/);
+  const ui = readFileSync(join(ROOT, "app/src/components/workspace/Workspace.tsx"), "utf8");
+  for (const panel of ["answer", "timeline", "five", "policy", "map", "funnel", "outputs"]) assert.match(ui, new RegExp(`<PanelSources panel="${panel}"`), panel);
+  assert.match(ui, /<GlobalSourcesToggle \/>/);
+  assert.doesNotMatch(ui, /scopedSrc|ws-src ws-scope-src/, "no source path printed in plain view");
+  assert.match(ui, /title=\{`\$\{what\}: \$\{citeSource\(wsE, c\)\}`\}/, "each five-year figure carries its exact source");
+  for (const f of ["Results.tsx", "LeverPanel.tsx", "Funnel.tsx", "ScopePanel.tsx"]) assert.match(readFileSync(join(ROOT, "app/src/components/workspace", f), "utf8"), /<PanelSources/, f);
+});
+
+test("plain words on screen: bundle sentences shown in the workspace carry no internal codes once put in plain words", () => {
+  const texts: string[] = [E191_NOTE];
+  for (const c of pa.choices) {
+    texts.push(...caveats(c, "typical"), ...caveats(c, "downturn"), c.description);
+    texts.push(...c.math.steps.flatMap((s) => [s.label, s.value]), ...c.assumptions.map((a) => a.label), ...(c.sensitivity_basis ? [c.sensitivity_basis] : []));
+    const l = lensItems(c); if (l) texts.push(l.bottleneck, ...l.lenses.map((x) => x.plain));
+  }
+  for (const it of acc.items) for (const v of Object.values(it.value)) if (typeof v === "string") texts.push(v);
+  for (const t of texts) { const p = plainCodes(t); assert.equal(hasCode(p), false, `${t} -> ${p}`); assert.doesNotMatch(p, /[\u2013\u2014]/); }
+  assert.equal(plainCodes("Sensitivity (D-287): blind tests"), "Sensitivity: blind tests");
+  assert.equal(plainCodes("80% range 4,619 to 14,241"), "80% range 4,619 to 14,241", "figures are left alone");
+});
+
+test("accuracy: rows for the policy's kind of reform and, always, the two failed blind tests; extract equals a rebuild", async () => {
+  const { buildAccuracy } = await import("../../app/scripts/build-accuracy.ts");
+  assert.deepEqual(buildAccuracy(), acc);
+  const adu = accuracyFor(acc, MECHANISM.adu_all_types!);
+  assert.ok(adu.rows.some((r) => r.id === "ca_adu_2017") && adu.rows.some((r) => r.kind === "held-out reform"));
+  assert.equal(adu.blind.length, 2);
+  assert.ok(adu.blind.every((b) => b.verdict === "failed"));
+  const mm = accuracyFor(acc, "missing_middle");
+  assert.ok(mm.rows.some((r) => r.id === "portland_rip_2020" && r.inside === false), "a miss is shown, not dropped");
+  assert.match(accuracyFor(acc, "tod").none ?? "", /No past/);
+});
+
+test("lever extract equals a rebuild from the stored runs (when outputs/levers is present)", { skip: existsSync(join(ROOT, "outputs", "levers")) && readdirSync(join(ROOT, "outputs", "levers")).length ? false : "lever runs not present (app/scripts/lever-grid.ts)" }, async () => {
+  const { buildLevers } = await import("../../app/scripts/build-levers.ts");
+  assert.deepEqual(JSON.parse(JSON.stringify(buildLevers(join(ROOT, "outputs")))), lv);
+});

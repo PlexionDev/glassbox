@@ -12,6 +12,8 @@
 import { formatCount } from "../../../lib/stats.ts";
 import { funnelFor, judgmentFor, judgmentScope, stages, type NextFunnelFile, type Trio } from "../../../lib/funnel.ts";
 import { citeSource, triple, type Cite, type Geo, type PolicyId, type WorkspaceFile } from "../../../lib/workspace.ts";
+import { plainCodes } from "../../../lib/plain.ts";
+import { PanelSources } from "./Sources.tsx";
 
 /** Sets a bar's width as a share of the first stage (geometry only). */
 const barWidth = (share: number) => (node: HTMLSpanElement | null) => { if (node) node.style.width = `${Math.max(0, Math.min(1, share)) * 100}%`; };
@@ -48,15 +50,15 @@ export function Funnel({ f, w, geo, policy, policyLabel, eligibleLots, eligibleS
       </section>
 
       <section className="ws-funnel-col ws-funnel-next" aria-labelledby="ws-fn-title">
-        <h3 id="ws-fn-title" className="ws-h3">Eligible-lot stack, L0 to L8</h3>
-        <p className="ws-badge ws-badge-next">{f.label.replace(/^./, (c) => c.toUpperCase())}</p>
+        <h3 id="ws-fn-title" className="ws-h3">Eligible-lot study, step by step</h3>
+        <p className="ws-badge ws-badge-next">{plainCodes(f.label).replace(/^./, (c) => c.toUpperCase())}</p>
         {!pick.ok ? <p className="ws-note">{pick.reason}</p> : <>
           <p className="ws-sub">{areaName}, {pick.bill}. Lots left after each step, median and 80% range over {formatCount(f.draws)} simulated draws.</p>
           <ol className="ws-stages">
             {st.map((s) => (
               <li key={s.level} className={`ws-stage ${STATUS_CLASS[s.step?.status ?? "available"] ?? ""}`}>
                 <div className="ws-stage-head">
-                  <span className="ws-stage-id">{s.level}</span>
+                  <span className="ws-stage-id" title={s.level}>Step {s.index}</span>
                   <span className="ws-stage-name">{s.index === 0 ? "starting lots" : s.step?.name ?? "not available"}</span>
                   <span className="ws-stage-count">{trio(s.count)}</span>
                 </div>
@@ -81,11 +83,11 @@ export function Funnel({ f, w, geo, policy, policyLabel, eligibleLots, eligibleS
               </li>
             ))}
           </ol>
-          <p className="ws-note">Stand-alone: the lots the step would remove on its own, from L0. Counting rule: {f.counting_rule}.</p>
-          <p className="ws-note">{f.status}.</p>
+          <p className="ws-note">Stand-alone: the lots the step would remove on its own, from the starting lots.</p>
+          <p className="ws-note">{plainCodes(f.status)}.</p>
           <details className="ws-table ws-judgment">
             <summary>Judgment values ({f.judgment.length}), read-only{scope.statewide ? `: ${scope.heading}` : ""}</summary>
-            <p className="ws-note">Each value's registered low, central and high setting and the L8 median it gives for {pick.bill}{scope.statewide ? " in Pennsylvania as a whole" : ""}. Adjustable settings come in Phase H.</p>
+            <p className="ws-note">Each value's registered low, central and high setting and the median of lots left after the last step it gives for {pick.bill}{scope.statewide ? " in Pennsylvania as a whole" : ""}. Adjustable settings come in Phase H.</p>
             {scope.note && <p className="ws-caveat">{scope.note}</p>}
             <table>
               <caption>Judgment values in the eligible-lot stack and their sensitivity results{scope.statewide ? `, ${scope.heading}` : ""}</caption>
@@ -99,7 +101,7 @@ export function Funnel({ f, w, geo, policy, policyLabel, eligibleLots, eligibleS
               </tbody>
             </table>
           </details>
-          <p className="ws-src">Source: {f.source.path} ({f.decision}), SHA-256 {f.source.sha256.slice(0, 12)}.</p>
+          <PanelSources panel="funnel-stack" lines={[`Source: ${f.source.path} (${f.decision}), SHA-256 ${f.source.sha256}`, `Steps L0 to L8; counting rule: ${f.counting_rule}`, `Status: ${f.status}`]} codes={["E-185", "D-319", "D-334"]} />
         </>}
       </section>
     </div>
