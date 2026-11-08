@@ -1,0 +1,8 @@
+# Search-tool ignore file (ripgrep, fd, The Silver Searcher and others read .ignore). An earlier repo-wide search
+# passed over sealed files; these paths are skipped by such tools so a search never prints their contents.
+# Paths as the guards define them (tests/python/test_ignore_sealed.py keeps this list in step with the code):
+#   pipeline/sealed.py SEALED_FILE: the sealed county-years. The Spokane and Montana reserve seals are entries of this
+#   file, applied through the same guard, so this line covers them.
+/validation/sealed_county_years.json
+#   pipeline/crossval.py LOCK_FILE: the locked test set.
+/validation/locked_test_set.json
