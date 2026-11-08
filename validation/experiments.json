@@ -6795,15 +6795,15 @@
    "hypothesis": "Today's forecast for 2026 (origin 2025), scaled to January to M by state shares from 2015-2024, is checked against the BPS 2026 county and state year-to-date files (estimates with imputation), M the latest month posted when scoring runs. Two arms: freeze-3 as published (window starting 2026, cli/run.ts --e189-forecast) and the D-336 ranges-only change on freeze-3 points. Registered before any 2026 value was read by E-189 code; earlier reads by E-137, E-141 and G1 are disclosed. Frozen forecasts for 2026 and 2027 in validation/forecast_ledger.jsonl.",
    "role": "test",
    "change": "",
-   "decisions": "D-337, D-338, D-339, D-341, D-342, D-343",
+   "decisions": "D-337, D-338, D-339, D-341, D-342, D-343, D-344",
    "expected": "No expectation on the direction: the year-1 marginal has never been scored; single-year ranges calibrated on five-year windows may be narrow for small counties. Report-only under protocol v2 (one period: INSUFFICIENT EVIDENCE by construction).",
    "rule": "Primary (D-336 arm): P1 80% county coverage of the share-scaled ranges within 70-90% (consistent if the point is in the band; inconsistent if outside with the state-clustered 95% interval clear of the band); P2 no worse than freeze-3 by more than 3 points in distance from 80% (inconsistent if the one-sided 95% lower bound is above 3). Reading: inconsistent if either is; consistent if both are and no group (county type, census region, size band; at least 30 rows in 5 states) is inconsistent, else consistent, flagged; inconclusive otherwise; INSUFFICIENT EVIDENCE below 100 county rows or 10 states. Fallback if inconsistent: production returns to the freeze-3 ranges. Secondary, never deciding: 50% coverage, state level, median bias, WIS per arm and paired, sensitivities (2022-2024 shares, estimated share envelope, reported-90% subset). Bootstrap 2,000 state-cluster draws, seed 189. Scored once under validation/accuracy/e189_scoring_unlock.json (pipeline/e189_unlock.py).",
    "registered": "2026-11-07",
    "protocol": "validation/protocol_v2.json",
    "registration": "validation/registrations/e189_registration.json",
    "decision": "pending",
-   "registration_sha256": "1d39f1b3867a0854853733497ea85c7bce12a7e22700d6fe88036f19ddd1db87",
-   "note": "REGISTERED 2026-11-07, amended 2026-11-08 (amendment 1, D-343, machinery only; registration SHA-256 1d39f1b3867a0854853733497ea85c7bce12a7e22700d6fe88036f19ddd1db87, was 27930b0693adbae38f9f9c2d40c0a6dc68f59d8608466b3a4756113865a0a655): arms freeze3 (forecast_freeze3.json 4a34307a...) and d336, the D-341 county-only D-336 ranges (forecast_d336.json d8a9dfbd...), both frozen in validation/forecast_ledger.jsonl; dry run passed on bea60b83; not fully blind (D-336 adopted after the E-188 result and the D-336 diagnostic). Nothing scored; scoring waits for the review record (G-G) and the unlock",
+   "registration_sha256": "3872d3d6b4eb345ab35510a3fb2a3ee090d3a1234f3344d54f140a54bec9db18",
+   "note": "REGISTERED 2026-11-07, amended 2026-11-08 (amendments 1 and 2, D-343 and D-344, machinery only; registration SHA-256 3872d3d6b4eb345ab35510a3fb2a3ee090d3a1234f3344d54f140a54bec9db18, before amendment 2 1d39f1b3867a0854853733497ea85c7bce12a7e22700d6fe88036f19ddd1db87, was 27930b0693adbae38f9f9c2d40c0a6dc68f59d8608466b3a4756113865a0a655): arms freeze3 (forecast_freeze3.json 4a34307a...) and d336, the D-341 county-only D-336 ranges (forecast_d336.json d8a9dfbd...), both frozen in validation/forecast_ledger.jsonl; dry run passed on b76c00c9; not fully blind (D-336 adopted after the E-188 result and the D-336 diagnostic). Nothing scored; scoring waits for the review record (G-G) and the unlock",
    "amendment_before_score": {
     "amendment_1": {
      "date": "2026-11-08",
@@ -6812,6 +6812,14 @@
      "decision": "D-343",
      "kind": "machinery only; pass bar unchanged; no 2026 value read",
      "registration_sha256_before": "27930b0693adbae38f9f9c2d40c0a6dc68f59d8608466b3a4756113865a0a655"
+    },
+    "amendment_2": {
+     "date": "2026-11-08",
+     "file": "validation/registrations/e189_registration_amendment_2.json",
+     "sha256": "9892a9c02ed13178854f1fa9b0265cc135a0ac924cb9b38d24792b1bd0fa9e91",
+     "decision": "D-344",
+     "kind": "machinery only; pass bar unchanged; no 2026 value read",
+     "registration_sha256_before": "1d39f1b3867a0854853733497ea85c7bce12a7e22700d6fe88036f19ddd1db87"
     }
    }
   },

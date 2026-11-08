@@ -80,7 +80,7 @@ def expected_fields(root: Path = ROOT, mode: str = "score") -> dict:
 def unlock_problem(root: Path = ROOT, mode: str = "score") -> str | None:
     """None if the scoring unlock is valid for `mode`, else every reason it is not."""
     from pipeline import e189_forecasts as F
-    out = unlock_problems(UNLOCK, experiment="E-189", allowed_after=(STARTED,), root=root)
+    out = unlock_problems(UNLOCK, experiment="E-189", allowed_after=(STARTED,), root=root, code_manifest=CODE_MANIFEST)
     f = root / UNLOCK
     if f.is_file():
         try:

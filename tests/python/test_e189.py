@@ -271,6 +271,15 @@ def test_evaluate_is_insufficient_below_the_minimum_counts():
     assert res["readings"]["production"].startswith("no change")
 
 
+def test_zero_parsed_county_rows_read_insufficient_evidence():
+    """Reviewer finding R1 (amendment 2): an outcome file that parses to no county row is INSUFFICIENT EVIDENCE, not a crash."""
+    fc, shares, obs = _synthetic(n_states=5, per=10)
+    res = S.evaluate(REG, fc, shares, {**obs, "county": {}, "state": {}}, 9, draws=50)
+    assert res["rows"]["county"] == 0 and res["readings"]["primary"] == "INSUFFICIENT EVIDENCE"
+    assert res["readings"]["production"].startswith("no change")
+    assert res["per_phase"]["unaddressed_flags"] == []
+
+
 # ---------------------------------------------------------------------------------------------------- dry run
 
 def test_dry_run_record_passed_on_a_commit_of_this_history():
@@ -390,11 +399,30 @@ def test_amendment_1_is_machinery_only():
     am_path = ROOT / "validation/registrations/e189_registration_amendment_1.json"
     am = json.loads(am_path.read_text())
     assert am["pass_bar_unchanged"] is True and am["no_2026_value_read"] is True and am["decision"] == "D-343"
-    assert am["registration_v2"] == REG  # the nested copy is the registration as it stands
-    assert hashlib.sha256((ROOT / U.REGISTRATION).read_bytes()).hexdigest() == am["registration_sha256_after"]
-    assert am["guards"] == REG["guards"]
+    # the nested copy is the registration as amendment 1 left it (byte for byte as serialised)
+    copy = (json.dumps(am["registration_v2"], indent=1, ensure_ascii=False) + "\n").encode()
+    assert hashlib.sha256(copy).hexdigest() == am["registration_sha256_after"]
+    assert am["guards"] == am["registration_v2"]["guards"]
     e = next(x for x in json.loads((ROOT / "validation/experiments.json").read_text())["experiments"] if x["id"] == "E-189")
-    assert e["registration_sha256"] == am["registration_sha256_after"]
     assert e["amendment_before_score"]["amendment_1"]["sha256"] == hashlib.sha256(am_path.read_bytes()).hexdigest()
+    for k in ("pass_bar", "arms", "arms_spec", "metrics", "ytd_conversion", "test_set", "exclusions", "gate"):
+        assert am["registration_v2"][k] == REG[k], k
     assert {"file": "validation/registrations/e189_registration_amendment_1.json"}.items() <= REG["amendments"][0].items()
     assert REG["pass_bar"]["band"] == [0.7, 0.9] and REG["pass_bar"]["no_worse_points"] == 3
+
+
+def test_amendment_2_is_machinery_only_and_current():
+    am_path = ROOT / "validation/registrations/e189_registration_amendment_2.json"
+    am = json.loads(am_path.read_text())
+    a1 = json.loads((ROOT / "validation/registrations/e189_registration_amendment_1.json").read_text())
+    assert am["pass_bar_unchanged"] is True and am["no_2026_value_read"] is True and am["decision"] == "D-344"
+    assert am["registration_sha256_before"] == a1["registration_sha256_after"]
+    assert am["registration_v2"] == REG and am["guards"] == REG["guards"]
+    assert hashlib.sha256((ROOT / U.REGISTRATION).read_bytes()).hexdigest() == am["registration_sha256_after"]
+    e = next(x for x in json.loads((ROOT / "validation/experiments.json").read_text())["experiments"] if x["id"] == "E-189")
+    assert e["registration_sha256"] == am["registration_sha256_after"]
+    assert e["amendment_before_score"]["amendment_2"]["sha256"] == hashlib.sha256(am_path.read_bytes()).hexdigest()
+    for k in ("pass_bar", "arms", "arms_spec", "metrics", "ytd_conversion", "test_set", "exclusions", "gate"):
+        assert a1["registration_v2"][k] == REG[k], k
+    assert [x["amendment"] for x in REG["amendments"]] == [1, 2]
+    assert "never rescored" in REG["scoring"]["result_push_rule_amendment_2"]
