@@ -668,7 +668,7 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
     // D-241: the district split every run behind the bundle carries (all the same, or none)
     ...(alloc ? { allocation_experiment: alloc.experiment } : {}),
     note: (overlayNote ? overlayNote + " " : "") + districtNote(alloc) + " " + shapeNote,
-    ...(answers.ranges ? { ranges: answers.ranges } : {}), // D-336, D-341
+    ...(answers.ranges ? { ranges: answers.ranges } : {}), // D-336, D-341 (none since D-345)
     // D-246: measures shown as "not assessed", never as a value
     not_assessed: [NOT_ASSESSED_BALANCE],
     ...(differences.length ? { differences: differences.map(({ districts: _d, ...x }) => x) } : {}),
@@ -714,12 +714,13 @@ function main(): void {
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true });
     const answers = buildAnswers(cfg, s, runs, created, s.districts ? "districts" : null, loadLabelInputs(cfg, s.abbr));
-    // D-336: every run behind a bundle carries its range layer (baseline.ranges); all must agree, and the label goes with
-    // every range the app shows. The freeze-3 current-law range stays beside it as a labelled comparison.
-    const layers = [...new Set(Object.values(runs).map((r) => JSON.stringify({ decision: r.run.baseline?.ranges?.decision ?? "E-036", label: r.run.baseline?.ranges?.label ?? "Ranges: freeze-3 (E-036).",
-      ...(r.run.baseline?.ranges?.sum_note ? { sum_note: r.run.baseline.ranges.sum_note } : {}) })))];
+    // D-336: every run behind a bundle carries the same range layer, and a labelled layer's label goes with every range the
+    // app shows. D-345: production runs use freeze-3's ranges everywhere (one range model) and carry no ranges block, so
+    // the bundle carries no ranges label; a mix of labelled and unlabelled runs is refused.
+    const layers = [...new Set(Object.values(runs).map((r) => { const g = r.run.baseline?.ranges;
+      return g ? JSON.stringify({ decision: g.decision, label: g.label, ...(g.sum_note ? { sum_note: g.sum_note } : {}) }) : "none"; }))];
     if (layers.length !== 1) throw new Error(`${s.abbr}: the runs behind the bundle use different range layers (${layers.join(" / ")})`);
-    answers.ranges = JSON.parse(layers[0]!) as { decision: string; label: string; sum_note?: string }; // D-341: county ranges D-336, state freeze-3
+    if (layers[0] !== "none") answers.ranges = JSON.parse(layers[0]!) as { decision: string; label: string; sum_note?: string };
     writeFileSync(join(dir, "answers.json"), JSON.stringify(answers) + "\n");
     if (s.districts) {
       const sd = s.districts.shapes ? join(ROOT, s.districts.shapes) : null;

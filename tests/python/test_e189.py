@@ -46,7 +46,10 @@ def test_guards_block_covers_g_a_to_g_g():
 
 def test_experiment_entry_points_at_the_registration():
     e = next(x for x in json.loads((ROOT / "validation/experiments.json").read_text())["experiments"] if x["id"] == "E-189")
-    assert e["registration"] == U.REGISTRATION and e["decision"] == "pending" and "D-337" in e["decisions"]
+    assert e["registration"] == U.REGISTRATION and "D-337" in e["decisions"]
+    # D-345: closed after the one score (inconsistent; the fallback applied), figures read from the unedited result
+    assert e["decision"] == "reject" and "D-345" in e["decisions"] and e["note"].startswith("INCONSISTENT (D-345)")
+    assert e["after"]["result_sha256"] == E189_RESULT_SHA256
 
 
 def test_no_banned_words_or_long_dashes_in_e189_files():
@@ -138,21 +141,29 @@ def test_share_table_rules():
 
 # ---------------------------------------------------------------------------------------------------- refusal
 
-def test_unlock_is_absent_and_every_outcome_path_refuses(monkeypatch):
+E189_RESULT_SHA256 = "199434be60c7844b6a0a7b1c6f6ad81e29cdbedbe016d957fe29f0ffe0c8ebb8"  # committed unedited at 4a70cdf0 (D-345)
+
+
+def test_the_real_checkout_holds_the_one_result_and_refuses_any_rerun(monkeypatch):
+    """Post-score invariant (D-345; replaces the pre-score check that no unlock, marker or result existed): E-189 was scored
+    once; the result is the committed one, byte for byte; the unlock and the start marker are committed and unmodified;
+    and the scorer refuses any rerun before any listing or download (both are made to fail the test if reached)."""
     monkeypatch.setenv("GLASSBOX_ARCHIVE", "1")  # score() turns the archive off; teardown restores the environment
-    assert not (ROOT / U.UNLOCK).exists() and not (ROOT / U.RESULT).exists() and not (ROOT / U.STARTED).exists()
-    assert U.unlock_problem() is not None
+    assert hashlib.sha256((ROOT / U.RESULT).read_bytes()).hexdigest() == E189_RESULT_SHA256
+    committed = subprocess.run(["git", "-C", str(ROOT), "show", f"HEAD:{U.RESULT}"], capture_output=True, check=True).stdout
+    assert hashlib.sha256(committed).hexdigest() == E189_RESULT_SHA256
+    for rel in (U.RESULT, U.UNLOCK, U.STARTED):
+        assert subprocess.run(["git", "-C", str(ROOT), "ls-files", "--error-unmatch", rel], capture_output=True).returncode == 0, f"{rel} is not committed"
+        assert subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", "HEAD", "--", rel]).returncode == 0, f"{rel} differs from the commit"
+    res = json.loads((ROOT / U.RESULT).read_text())
+    assert res["experiment"] == "E-189" and res["mode"] == "score" and res["readings"]["primary"] == "inconsistent"
+    assert res["start_marker"]["sha256"] == hashlib.sha256((ROOT / U.STARTED).read_bytes()).hexdigest()
     from pipeline import g1_data, http
-    monkeypatch.setattr(g1_data, "listing", lambda *a, **k: pytest.fail("listing fetched before the unlock"))
-    monkeypatch.setattr(http, "download", lambda *a, **k: pytest.fail("download before the unlock"))
-    with pytest.raises(U.OutcomeRefused):
-        S.listings(ROOT, "score")
-    with pytest.raises(U.OutcomeRefused):
-        S.download_outcomes(ROOT, "score", {"month": 9, "targets": {}, "names": {}})
-    with pytest.raises(U.OutcomeRefused):
-        S.parse_outcomes(ROOT, "score", {"files": {}})
+    monkeypatch.setattr(g1_data, "listing", lambda *a, **k: pytest.fail("listing fetched after the score"))
+    monkeypatch.setattr(http, "download", lambda *a, **k: pytest.fail("download after the score"))
     with pytest.raises(SystemExit, match="refused"):
         S.score(ROOT, "score", None)
+    assert hashlib.sha256((ROOT / U.RESULT).read_bytes()).hexdigest() == E189_RESULT_SHA256
 
 
 def test_registration_is_a_draft_until_g_e_and_g_f_are_filled():

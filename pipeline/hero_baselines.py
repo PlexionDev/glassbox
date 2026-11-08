@@ -113,7 +113,7 @@ def main() -> None:
             ext = {
                 "_extract": {"what": "current-law baseline of the published production run for the hero prototype's national view (pipeline/hero_baselines.py, Paul 2026-10-25); same JSON Pointers as the full run",
                              "full_run_bytes": len(raw), "full_run_sha256": row["full_run_sha256"],
-                             "remake": f"node cli/run.ts --state {code} --sensitivity skip (model-freeze-3 medians with the D-336 ranges)"},
+                             "remake": f"node cli/run.ts --state {code} --sensitivity skip (model-freeze-3 medians and ranges; D-345)"},
                 "baseline": {"five_year_total": {"p10": q5["p10"], "p50": q5["p50"], "p90": q5["p90"],
                                                  "quantiles": {"p05": q5["quantiles"]["p05"], "p95": q5["quantiles"]["p95"]}},
                              **({"ranges": {k: r5["baseline"]["ranges"][k] for k in ("decision", "label")}} if "ranges" in r5["baseline"] else {})},
@@ -130,7 +130,7 @@ def main() -> None:
         "decision": "Paul, 2026-10-25: re-run the other 49 states' current-law baselines at 5,000 draws at model-freeze-3 and publish them",
         "method": "Monte Carlo standard error of the median from each run's percentile grid, SE = (P55 - P45) / (0.2 sqrt(n)); flag when |median(5,000) - median(1,000)| > 3 x sqrt(SE5^2 + SE1^2); both runs share the seed, so the bound is conservative",
         "freeze_tag": "model-freeze-3", "model_code_sha256": FREEZE_HASH, "freeze3_model_code_sha256": FREEZE3_HASH,
-        "ranges": "D-336: freeze-3 medians with the E-188 range layer (validation/baseline_range_errors_d336.json)",
+        "ranges": "D-345: freeze-3 medians and ranges, county and state alike (the E-189 fallback; the D-336 county layer is not published)",
         "states": rows,
     }, indent=1) + "\n")
     flagged = [r["abbr"] for r in rows if r["flagged"]]

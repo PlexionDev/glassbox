@@ -1184,58 +1184,19 @@
   ]
  },
  "production_ranges": {
-  "decision": "D-336",
-  "label": "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3.",
-  "statement": "The coverage figures on this card score freeze-3's ranges (retrocasts and back-tests, which run as of past dates with freeze-3's range layer). Production now publishes D-336 county ranges (freeze-3's medians with the E-188 range layer); state ranges stay freeze-3's (D-341). Their only readings are on the spent E-188 rows, a diagnostic chosen after the confirmation result, not a test; the 2026 year-to-date check (E-189) scores them on permits not yet seen.",
-  "diagnostic": {
-   "source": "validation/d336/diagnostic.json",
-   "label": "chosen after the confirmation result; diagnostic, not a test",
-   "coverage_80": {
-    "confirmation": {
-     "y1_5": {
-      "county": {
-       "d336": 0.8459,
-       "freeze3": 0.7408
-      },
-      "state": {
-       "d336": 0.9556,
-       "freeze3": 0.6444
-      }
-     },
-     "y2_6": {
-      "county": {
-       "d336": 0.8297,
-       "freeze3": 0.7017
-      },
-      "state": {
-       "d336": 0.8978,
-       "freeze3": 0.4889
-      }
-     }
-    },
-    "development": {
-     "y1_5": {
-      "county": {
-       "d336": 0.8496,
-       "freeze3": 0.7753
-      },
-      "state": {
-       "d336": 0.9223,
-       "freeze3": 0.8108
-      }
-     },
-     "y2_6": {
-      "county": {
-       "d336": 0.8353,
-       "freeze3": 0.7712
-      },
-      "state": {
-       "d336": 0.8978,
-       "freeze3": 0.7883
-      }
-     }
-    }
-   }
+  "decision": "D-345",
+  "ranges": "freeze-3 (E-036), county and state alike",
+  "statement": "County ranges were briefly D-336 (D-341). E-189 found them too wide on 2026 county permits (93.6% of outcomes inside the 80% range, above the 70 to 90% bar), so freeze-3 ranges were restored (D-345). Freeze-3's own county coverage was 91.0%, also slightly wide. The coverage figures on this card score freeze-3's ranges, the ones production publishes.",
+  "e189": {
+   "source": "validation/accuracy/e189_result.json",
+   "primary": "inconsistent",
+   "label": "one partial year, one period: at most consistent or inconsistent with the registered bar",
+   "county_coverage_80": {
+    "d336": 0.9364593951749915,
+    "freeze3": 0.9099558273870201
+   },
+   "county_rows": 2943,
+   "states": 50
   }
  }
 }

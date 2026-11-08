@@ -87,7 +87,7 @@ INPUTS = [
     "validation/builder_rule.json",
     "validation/scoring_v4/benchmarks_h1_5.json", "validation/scoring_v4/humming_rows_h1_5.json",
     "validation/scoring_v4/benchmarks_h2_6.json", "validation/scoring_v4/humming_rows_h2_6.json", "validation/scoring_v4/manifest.json",
-    "validation/accuracy/e188_result.json", "validation/d336/diagnostic.json",  # E-188 result and the D-336 ranges (registration 5.5)
+    "validation/accuracy/e188_result.json", "validation/accuracy/e189_result.json",  # E-188 result (registration 5.5); E-189 and the D-345 fallback
 ]
 EVAL = "validation/experiments/d207/eval_breakdowns.json"  # D-207: coverage and WIS by horizon, size, type and phase (reporting only)
 COUNTY_BENCHMARK = "last3"  # D-146: the 3-year average at county level (Paul, 2026-10-17)
@@ -1183,15 +1183,14 @@ def markdown(doc: dict) -> str:
     e = doc.get("e188")
     if e:
         pc = lambda x: f"{100 * x:.1f}%"  # noqa: E731
-        f3, d3 = e["freeze3_coverage_80"], e["d336"]["confirmation_coverage_80"]
-        o += ["### E-188 confirmation result and the D-336 ranges (registration section 5.5; reported, not gating)", "",
+        f3 = e["freeze3_coverage_80"]
+        o += ["### E-188 confirmation result and the published ranges (registration section 5.5, D-345; reported, not gating)", "",
               f"E-188 verdict: **{e['verdict']}** (scored once, {e['mode']}; failed checks {', '.join(e['failed_checks'])}; "
               f"{e['source']}). {e['note']}.", "",
               f"Freeze-3's 80% coverage on county origins {e['confirmation_origins'][0]}-{e['confirmation_origins'][-1]}: county "
               f"{pc(f3['y1_5']['county'])} (years 1 to 5) and {pc(f3['y2_6']['county'])} (years 2 to 6); state {pc(f3['y1_5']['state'])} and "
               f"{pc(f3['y2_6']['state'])}, below the 70-90% band at state level (limit 71).", "",
-              f"{e['d336']['label']} On the same spent rows ({e['d336']['diagnostic_label']}): county {pc(d3['y1_5']['county'])} and "
-              f"{pc(d3['y2_6']['county'])}; state {pc(d3['y1_5']['state'])} and {pc(d3['y2_6']['state'])} (the state layer is not published: D-341; {e['d336']['source']}; limit 72).", ""]
+              f"{e['ranges']['text']} ({e['ranges']['source']}; limit 72.)", ""]
     c1 = c[0]
     o += ["## 1. Calibration", "", c1["target"] + ".", ""]
     safe = [r for r in c1["rows"] if r["source"] == SRC_ROLLING and r["horizon"] == "five-year total" and r["breakdown"] == "all"]
@@ -1494,26 +1493,30 @@ def scoring_v4() -> dict:
 
 # --------------------------------------------------------------------------- E-188 result and the D-336 ranges (reported)
 
-D336_LABEL = "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3."
+def d345_text(e: dict) -> str:
+    """D-345: the short disclosure, with its two figures read from the E-189 result (never edited)."""
+    cov = lambda arm: f"{100 * e['county']['arms'][arm]['coverage80']:.1f}%"  # noqa: E731
+    return (f"County ranges were briefly D-336 (D-341). E-189 found them too wide on 2026 county permits ({cov('d336')} of outcomes inside "
+            f"the 80% range, above the 70 to 90% bar), so freeze-3 ranges were restored (D-345). Freeze-3's own county coverage was {cov('freeze3')}, "
+            "also slightly wide.")
 
 
 def e188_note() -> dict:
     """E-188 registration 5.5: the confirmation FAIL disclosed here, with freeze-3's own coverage on county origins 1995-2004
-    (read from validation/accuracy/e188_result.json, never edited) and the D-336 ranges that production now publishes
-    (validation/d336/diagnostic.json: a diagnostic chosen after the confirmation result, not a test). Sets no status."""
+    (read from validation/accuracy/e188_result.json, never edited), and the published ranges since D-345: freeze-3's, after
+    E-189 (validation/accuracy/e189_result.json, never edited) found the D-336 county ranges too wide. Sets no status."""
     r = _load("validation/accuracy/e188_result.json")
-    d = _load("validation/d336/diagnostic.json")
+    e = _load("validation/accuracy/e189_result.json")
     cov = lambda w, who, lv: r["humming_criteria"][w][who]["1_calibration"][lv]["coverage_80"]  # noqa: E731
     return {"experiment": "E-188", "decision": "D-332", "gating": False, "source": "validation/accuracy/e188_result.json",
             "verdict": r["verdict"], "mode": r["mode"], "failed_checks": r["gate_result"]["failed_checks"],
             "confirmation_origins": r["inputs"]["y1_5"]["origins"],
             "freeze3_coverage_80": {w: {lv: cov(w, "freeze3", lv) for lv in ("county", "state")} for w in ("y1_5", "y2_6")},
             "candidate_coverage_80": {w: {lv: cov(w, "champion", lv) for lv in ("county", "state")} for w in ("y1_5", "y2_6")},
-            "d336": {"decision": "D-336", "label": D336_LABEL, "source": "validation/d336/diagnostic.json", "diagnostic_label": d["label"],
-                     "confirmation_coverage_80": {w: {lv: d["confirmation"][w][lv]["d336"]["coverage_80"] for lv in ("county", "state")} for w in ("y1_5", "y2_6")}},
-            "note": ("E-188 (freeze-4) was scored once on county origins 1995-2004 and failed; freeze-4 is not adopted. Its range layer is "
-                     "published for county ranges only (D-336, D-341: state ranges stay freeze-3's) on freeze-3's medians. The criteria above read freeze-3's committed back-tests and are "
-                     "unchanged by D-336, whose ranges are not yet scored on unseen data")}
+            "ranges": {"decision": "D-345", "experiment": "E-189", "source": "validation/accuracy/e189_result.json", "primary": e["readings"]["primary"],
+                       "county_coverage_80": {arm: e["county"]["arms"][arm]["coverage80"] for arm in ("d336", "freeze3")}, "text": d345_text(e)},
+            "note": ("E-188 (freeze-4) was scored once on county origins 1995-2004 and failed; freeze-4 is not adopted. The published medians "
+                     "and ranges are freeze-3's (D-345). The criteria above read freeze-3's committed back-tests")}
 
 
 # Why an input hash changed without a humming rerun (P0 check; hashes refreshed on 2026-10-21, contents not inspected for it).
