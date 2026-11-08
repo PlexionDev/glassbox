@@ -41,6 +41,7 @@ def repo(tmp_path):
     subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
     subprocess.run(["git", "init", "-q", "-b", "phase3/cross-validation", str(r)], check=True)
     write(r, "pipeline/e900_score.py", "print('score')\n")
+    write(r, su.AI_LOG, "| Date | Tool | Use | Check |\n|---|---|---|---|\n| 2026-11-07 | t | registration | lint |\n")
     dry = commit(r, "dry run of the scoring path on dummy data")
     reg = json.loads(FIXTURE.read_text())
     reg["guards"]["G-F"]["dry_run_commit"] = dry
@@ -163,3 +164,49 @@ def test_cli_review_fields_prints_shape(capsys):
     out = json.loads(capsys.readouterr().out)
     assert out["path"] == f"validation/reviews/{'a' * 40}.json"
     assert out["record"]["verdict"] == "cleared for scoring"
+
+
+# ---------------------------------------------------------------- E-189 amendment 2 (D-344): R11 AI-log rows
+
+ROW = "| 2026-11-08 | t | review record and unlock | none |\n"
+
+
+def test_allows_ai_log_rows_appended_after_the_reviewed_commit(repo):
+    r = repo["root"]
+    (r / su.AI_LOG).write_text((r / su.AI_LOG).read_text() + ROW)
+    commit(r, "review record, unlock and the AI-use row R11 asks for")
+    assert probs(repo) == []
+    (r / su.AI_LOG).write_text((r / su.AI_LOG).read_text() + ROW)
+    commit(r, "a second appended row")
+    assert probs(repo) == []
+
+
+def test_refuses_an_ai_log_edit_that_is_not_an_append(repo):
+    r = repo["root"]
+    text = (r / su.AI_LOG).read_text()
+    (r / su.AI_LOG).write_text(text.replace("| registration |", "| registration, edited |") + ROW)
+    commit(r, "an existing row changed")
+    assert any("other than by rows appended" in p for p in probs(repo))
+
+
+def test_refuses_an_ai_log_line_removed(repo):
+    r = repo["root"]
+    lines = (r / su.AI_LOG).read_text().splitlines(keepends=True)
+    (r / su.AI_LOG).write_text("".join(lines[:-1]) + ROW)
+    commit(r, "a row removed, another added")
+    assert any("other than by rows appended" in p for p in probs(repo))
+
+
+def test_refuses_appended_text_that_is_not_a_row(repo):
+    r = repo["root"]
+    (r / su.AI_LOG).write_text((r / su.AI_LOG).read_text() + "print('code')\n")
+    commit(r, "not a table row")
+    assert any("not a table row" in p for p in probs(repo))
+
+
+def test_refuses_ai_log_change_when_it_is_in_the_code_manifest(repo):
+    r = repo["root"]
+    (r / su.AI_LOG).write_text((r / su.AI_LOG).read_text() + ROW)
+    commit(r, "appended row")
+    got = su.unlock_problems(UNLOCK, experiment="E-900", root=r, code_manifest=(su.AI_LOG, "pipeline/e900_score.py"))
+    assert any("is in the code manifest" in p for p in got)

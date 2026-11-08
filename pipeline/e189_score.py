@@ -361,6 +361,13 @@ def evaluate(reg: dict, fc: dict[str, dict], shares: dict, obs: dict, month: int
     qa = {a: [[float(fc[a]["counties"][g]["2026"][k]) for k in QK] for g in geo] for a in arms}
     boots = boot_index(cl, draws, seed)
     res: dict = {"month": month, "rows": {"county": len(geo), "county_states": len(set(cl)), **drops}}
+    if not geo:  # reviewer finding R1 (amendment 2): no county row survived the parse and exclusions
+        res["rows"]["states"] = 0
+        res["county"] = {"arms": {}, "note": "no county row survived the parse and the exclusions; nothing to score"}
+        res["groups"], res["sensitivity"] = {}, {}
+        res["readings"] = readings(reg, res, [])
+        res["per_phase"] = per_phase_block(reg, res, {M_DIST: [], M_NOWORSE: []})
+        return res
     res["county"] = level_block(y, qa, boots, s_pri)
     # ---- guard G-A: per group (county type, census region, as-of size band), 80% county coverage per arm
     groups = {"county_type": [base[g]["type"] for g in geo], "census_region": [REGION.get(g[:2], "other") for g in geo],
@@ -653,12 +660,39 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
                   "date": dt.date.today().isoformat(), "findings": [], "verdict": "cleared for scoring"}
         (clone / U.REVIEWS).mkdir(parents=True, exist_ok=True)
         (clone / U.REVIEWS / f"{rc}.json").write_text(json.dumps(review, indent=1) + "\n")
-        commit_push(clone, [f"{U.REVIEWS}/{rc}.json"], "E-189 dry run: dummy review record", branch)
         unlock = U.expected_fields(clone, "dry_run") | {"decision": "D-337", "scoring_commit": rc}
         (clone / U.UNLOCK).write_text(json.dumps(unlock, indent=1) + "\n")
-        uc = commit_push(clone, [U.UNLOCK], "E-189 dry run: scoring unlock (mode dry_run)", branch)
+        # amendment 2 (D-344): the review record and the unlock go in one AI co-authored commit, as the coordinator
+        # makes it, so Rules Gate R11 (commit-msg hook) needs an appended AI-USE-LOG row. First without the row: refused.
+        coauthor = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+        msg = f"E-189 dry run: review record and scoring unlock (mode dry_run)\n\n{coauthor}\n"
+        _git(clone, "add", "--", f"{U.REVIEWS}/{rc}.json", U.UNLOCK, check=True)
+        no_row = subprocess.run(["git", "-C", str(clone), "commit", "-q", "-m", msg], capture_output=True, text=True)
+        step("an AI co-authored review and unlock commit without an AI-USE-LOG row is refused by the hooks (R11)",
+             no_row.returncode != 0 and "R11" in (no_row.stdout + no_row.stderr), (no_row.stdout + no_row.stderr)[-400:])
+        log = clone / "docs/AI-USE-LOG.md"
+        log.write_text(log.read_text() + f"| {dt.date.today().isoformat()} | Claude Code / Claude Opus 5.5 | E-189 dry run: G-G review "
+                       "record and scoring unlock (throwaway clone) | dummy review; never in the repository |\n")
+        _git(clone, "add", "--", "docs/AI-USE-LOG.md", check=True)
+        c = subprocess.run(["git", "-C", str(clone), "commit", "-q", "-m", msg], capture_output=True, text=True)
+        if c.returncode:
+            step("review and unlock commit with the co-author line and an appended AI-USE-LOG row through the hooks", False, c.stdout + c.stderr)
+        uc = _git(clone, "rev-parse", "HEAD", check=True).stdout.strip()
+        pu = _git(clone, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
         ok = subprocess.run(["uv", "run", "--frozen", "python", "-m", "pipeline.e189_unlock", "check", "dry_run"], cwd=clone, capture_output=True, text=True)
-        step("unlock commit through the hooks (gitleaks on the SHA-256 manifest); the shared unlock accepts it", ok.returncode == 0, uc + " " + ok.stdout[-600:])
+        step("review and unlock commit with the co-author line and an appended AI-USE-LOG row through the hooks (R11, "
+             "gitleaks on the SHA-256 manifest), pushed; the shared unlock accepts it", ok.returncode == 0 and pu.returncode == 0,
+             uc + " " + ok.stdout[-600:] + pu.stderr[-300:])
+        # a non-append edit of the AI-USE-LOG after the reviewed commit is refused (on a side branch; nothing rewritten)
+        _git(clone, "checkout", "-q", "-b", "e189-dry-run-ai-log-edit", check=True)
+        lines = log.read_text().splitlines(keepends=True)
+        k = next(i for i, ln in enumerate(lines) if ln.startswith("| 20"))
+        lines[k] = lines[k].replace("|", "| edited", 1)
+        log.write_text("".join(lines))
+        _git(clone, "commit", "-q", "-am", "dry run: an existing AI-USE-LOG row edited (must be refused)", check=True)
+        bad_log = U.unlock_problem(clone, "dry_run") or ""
+        _git(clone, "checkout", "-q", branch, check=True)
+        step("an AI-USE-LOG edit that is not an append is refused by the shared unlock", "other than by rows appended" in bad_log, bad_log[-400:])
         _fixture(clone, fixture, f3, month=9)
         env_cmd = ["uv", "run", "--frozen", "python", "-m", "pipeline.e189_score", "score", "--mode", "dry_run", "--fixture", str(fixture)]
         arch = clone / "data/archive"

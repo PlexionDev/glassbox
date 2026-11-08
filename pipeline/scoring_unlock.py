@@ -16,7 +16,9 @@ What:   A scorer calls require_scoring_unlock() before it reads a single held-ou
           5. the current branch tracks phase3/cross-validation (on any remote);
           6. the tree is clean: no modified, staged or untracked file (git-ignored outputs excepted);
           7. HEAD is scoring_commit, or descends from it through commits that touch only the review record, the unlock
-             and the paths the scorer passes in allowed_after (its start marker, say). Any other change after the
+             and the paths the scorer passes in allowed_after (its start marker, say), and rows appended at the end of
+             docs/AI-USE-LOG.md (R11; amendment 2 of E-189, D-344; refused if the log is in the code manifest). Any
+             other change after the
              reviewed commit is unreviewed code, and refuses.
         Nothing here writes a file, commits or pushes; the scorer owns those steps and its dry run proves them.
 Why:    An internal review (2026-11-07): E-188's scoring path was never run end to end before the real score (two
@@ -99,8 +101,31 @@ def review_problems(root: Path, commit: str) -> list[str]:
     return out
 
 
+AI_LOG = "docs/AI-USE-LOG.md"  # Rules Gate R11: every AI co-authored commit changes it
+
+
+def ai_log_append_problem(root: Path, base: str, code_manifest: tuple[str, ...] = ()) -> str | None:
+    """None if docs/AI-USE-LOG.md at HEAD only adds lines at the end of the file as it was at `base` (no existing line
+    changed or removed) and the log is not in the experiment's code manifest; else the reason (E-189 amendment 2, D-344).
+    An honest review and unlock commit is AI co-authored, so R11 makes it append a row."""
+    if AI_LOG in code_manifest:
+        return f"{AI_LOG} is in the code manifest, so no change to it is allowed after the reviewed commit"
+    old = _git(root, "show", f"{base}:{AI_LOG}")
+    new = _git(root, "show", f"HEAD:{AI_LOG}")
+    if old.returncode or new.returncode:
+        return f"{AI_LOG} is missing at the reviewed commit or at HEAD"
+    a, b = old.stdout, new.stdout
+    if a and not a.endswith("\n"):
+        a += "\n"  # a last line without a newline may gain one; nothing else
+    if not b.startswith(a) or b == a:
+        return f"{AI_LOG} changed after the reviewed commit other than by rows appended at the end"
+    if any(not ln.startswith("| ") for ln in b[len(a):].splitlines() if ln.strip()):
+        return f"{AI_LOG}: an appended line after the reviewed commit is not a table row"
+    return None
+
+
 def unlock_problems(unlock: str, *, experiment: str, allowed_after: tuple[str, ...] = (),
-                    root: Path = ROOT) -> list[str]:
+                    root: Path = ROOT, code_manifest: tuple[str, ...] = ()) -> list[str]:
     """Every reason the unlock is not valid for this checkout (empty list: valid)."""
     f = root / unlock
     if not f.is_file():
@@ -168,15 +193,21 @@ def unlock_problems(unlock: str, *, experiment: str, allowed_after: tuple[str, .
             allowed = {review_path(sha), unlock, *allowed_after}
             changed = [p for p in _git(root, "diff", "--name-only", sha, "HEAD").stdout.split("\n") if p]
             other = [p for p in changed if p not in allowed]
+            if AI_LOG in other:  # appended rows only (R11), never a code-manifest file (amendment 2, D-344)
+                why = ai_log_append_problem(root, sha, tuple(code_manifest))
+                if why:
+                    out.append(why)
+                other = [p for p in other if p != AI_LOG]
             if other:
                 out.append(f"files changed after the reviewed commit (unreviewed): {other[:5]}")
     return out
 
 
 def require_scoring_unlock(unlock: str, *, experiment: str, allowed_after: tuple[str, ...] = (),
-                           root: Path = ROOT) -> dict:
+                           root: Path = ROOT, code_manifest: tuple[str, ...] = ()) -> dict:
     """Raise ScoringRefused unless the unlock is valid; else return what it binds (the scorer records it)."""
-    probs = unlock_problems(unlock, experiment=experiment, allowed_after=tuple(allowed_after), root=root)
+    probs = unlock_problems(unlock, experiment=experiment, allowed_after=tuple(allowed_after), root=root,
+                            code_manifest=tuple(code_manifest))
     if probs:
         raise ScoringRefused(f"{experiment} scoring refused:\n  " + "\n  ".join(probs))
     rec = json.loads((root / unlock).read_text(encoding="utf-8"))

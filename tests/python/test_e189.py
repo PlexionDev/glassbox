@@ -271,6 +271,15 @@ def test_evaluate_is_insufficient_below_the_minimum_counts():
     assert res["readings"]["production"].startswith("no change")
 
 
+def test_zero_parsed_county_rows_read_insufficient_evidence():
+    """Reviewer finding R1 (amendment 2): an outcome file that parses to no county row is INSUFFICIENT EVIDENCE, not a crash."""
+    fc, shares, obs = _synthetic(n_states=5, per=10)
+    res = S.evaluate(REG, fc, shares, {**obs, "county": {}, "state": {}}, 9, draws=50)
+    assert res["rows"]["county"] == 0 and res["readings"]["primary"] == "INSUFFICIENT EVIDENCE"
+    assert res["readings"]["production"].startswith("no change")
+    assert res["per_phase"]["unaddressed_flags"] == []
+
+
 # ---------------------------------------------------------------------------------------------------- dry run
 
 def test_dry_run_record_passed_on_a_commit_of_this_history():
