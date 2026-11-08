@@ -2,6 +2,7 @@
 import type { AnswersFile, Choice, Economy, MathStep, Part, Quant } from "../../lib/answers.ts";
 import { ECONOMY_LABEL, answerParts, confidenceSentence, oddsSentences, reproduceLine, whyLine } from "../../lib/answers.ts";
 import { formatCount } from "../../lib/stats.ts";
+import { RangesNote } from "./RangesNote.tsx";
 
 export type OpenMath = (choice: Choice, label: string, value: string, extra?: { title: string; steps: MathStep[] }) => void;
 
@@ -53,6 +54,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         {o && <p className="answer-line">{o.any}</p>}
         {o && <p className="answer-line">{o.meaningful}</p>}
         {choice.back_tested === false && <p className="answer-line text-small">No odds are given for this result: its method has not been back-tested on past reforms, so only the range is shown.</p>}
+        <RangesNote ranges={answers.ranges} />
         <p className="answer-line">{confidenceSentence(answers, choice, economy)} <a href="#about-labels" className="text-small" onClick={openAboutLabels}>About these labels</a></p>
         {choice.lenses && <p className="answer-line">Five lenses (is it allowed, can the site handle it, does the market want it, can it be funded, will anyone build it): {choice.lenses.strip}. {choice.lenses.bottleneck}</p>}
       </div>

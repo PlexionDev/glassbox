@@ -45,6 +45,10 @@
     "p95": 45187
    }
   },
+  "ranges": {
+   "label": "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3.",
+   "sum_note": "County ranges no longer add up to the state range: they come from different range models (D-341). Medians are unchanged."
+  },
   "recent_annual_mean": 4850
  },
  "conditions": {
@@ -82,7 +86,7 @@
   },
   "command": "make setup && make data-live && node cli/run.ts --state 33",
   "panel_flags": "[[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"33\"],[\"without-placements-line\",false]]",
-  "model_code_sha256": "fb5c3317d79fec80",
+  "model_code_sha256": "0cee953560435be1",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
@@ -278,7 +282,7 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "ac9108707314",
+ "run_id": "fb3daf290e29",
  "scenarios": [
   {
    "increment_vs_baseline": {
@@ -378,7 +382,7 @@
     "p50": 26633
    }
   ],
-  "cache": "outputs/cache/sensitivity_33_5de896d220cffbe0.json",
+  "cache": "outputs/cache/sensitivity_33_91631166658f3e6e.json",
   "computed_for": "[[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"33\"],[\"without-placements-line\",false]]"
  },
  "state_fips": "33",
@@ -412,8 +416,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 6626124,
-  "full_run_sha256": "c46e3afc6d4294ed5a716d4125ce52d46adf58440fb1df6d37355eb76f4c6fce",
+  "full_run_bytes": 6629827,
+  "full_run_sha256": "11a008ffd4e93c89eeca0ede30683209b4a6b0cbb44f17b0c407073e8abe9700",
   "remake": "make briefs-runs"
  }
 }

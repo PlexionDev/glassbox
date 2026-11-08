@@ -53,7 +53,7 @@ interface Family { units: number; draws_compared: number; draws_bitwise_equal: n
 export class YearlyCheck {
   private readonly fam = new Map<string, Family>();
   /** Yearly ranges of a unit and the five-year range of its per-draw sum; records the comparisons. */
-  unit(family: string, label: string, yearly: Float64Array[], o: { five?: ArrayLike<number>; published?: R | null } = {}): { by_year: R[]; five_year_from_years: R } {
+  unit(family: string, label: string, yearly: Float64Array[], o: { five?: ArrayLike<number>; published?: R | null; alt?: Float64Array[]; altFive?: ArrayLike<number> } = {}): { by_year: R[]; five_year_from_years: R } {
     const draws = yearly[0]?.length ?? 0;
     const f = this.fam.get(family) ?? this.fam.set(family, { units: 0, draws_compared: 0, draws_bitwise_equal: 0, max_abs_diff: 0, max_rel_diff: 0, published_compared: 0, published_mismatches: [] }).get(family)!;
     f.units++;
@@ -69,12 +69,26 @@ export class YearlyCheck {
       }
       f.draws_compared += draws;
     }
-    const five = r0(range(sum));
+    // D-336: with range draws (alt), each P50 is the freeze-3 draws' and each P10 and P90 the D-336 draws'; the D-336
+    // years are added and checked against their own five-year draws the same way.
+    const altSum = o.alt ? sumYears(o.alt, draws) : undefined;
+    if (altSum && o.altFive) {
+      for (let d = 0; d < draws; d++) {
+        const a = altSum[d]!, b = o.altFive[d]!;
+        if (a === b) f.draws_bitwise_equal++;
+        const diff = Math.abs(a - b), rel = diff / Math.max(1, Math.abs(b));
+        if (!(diff <= f.max_abs_diff)) f.max_abs_diff = diff;
+        if (!(rel <= f.max_rel_diff)) f.max_rel_diff = rel;
+      }
+      f.draws_compared += draws;
+    }
+    const mix = (x: R, a: R | undefined): R => (a ? { p10: a.p10, p50: x.p50, p90: a.p90 } : x);
+    const five = mix(r0(range(sum)), altSum ? r0(range(altSum)) : undefined);
     if (o.published) {
       f.published_compared++;
       if (!same(five, o.published)) f.published_mismatches.push(`${label}: years add to ${JSON.stringify(five)}, published ${JSON.stringify(o.published)}`);
     }
-    return { by_year: yearly.map((y) => r0(range(y))), five_year_from_years: five };
+    return { by_year: yearly.map((y, h) => mix(r0(range(y)), o.alt ? r0(range(o.alt[h]!)) : undefined)), five_year_from_years: five };
   }
   result() {
     const families = Object.fromEntries([...this.fam].map(([k, f]) => [k, { ...f, max_abs_diff: Number(f.max_abs_diff.toPrecision(3)), max_rel_diff: Number(f.max_rel_diff.toPrecision(3)) }]));

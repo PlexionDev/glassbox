@@ -178,6 +178,16 @@ def build() -> dict:
              "statewide": bb["statewide"]["coverage_80"], "statewide_by_origin": bb["statewide"]["coverage_80_by_origin"]}, coverage_level=80)
     else:
         add("Range honesty", "Baseline: held-out years inside the 80% range (back-test)", "70–90%", None, "not yet measured", "cli/baseline-backtest.ts")
+    # D-336: the published ranges since the ruling; their only readings are on the spent E-188 rows (a diagnostic chosen after
+    # the confirmation result, not a test), so they are reported, never gating
+    d336 = _load(V / "d336/diagnostic.json")
+    if d336:
+        for lv in ("county", "state"):
+            for w, lab in (("y1_5", "years 1 to 5"), ("y2_6", "years 2 to 6")):
+                c = d336["confirmation"][w][lv]["d336"]["coverage_80"]
+                add("Range honesty", f"Baseline, D-336 {'published county' if lv == 'county' else 'state layer (not published, D-341)'} ranges: actual five-year {lv} permits inside the 80% range on the spent E-188 confirmation "
+                    f"rows, {lab} (chosen after the confirmation result; diagnostic, not a test; freeze-3 {d336['confirmation'][w][lv]['freeze3']['coverage_80']:.3f})",
+                    "70 to 90%", c, "reported", "validation/d336/diagnostic.json", {"development": d336["development"][w][lv]["d336"]["coverage_80"]}, coverage_level=80)
     add("Range honesty", "ADU uptake: held-out counties inside the 80% range", "70–90%", None, "not yet measured",
         "Stage A item 1 (uptake ranges per county)")
     # D-207 (Paul, 2026-10-19): coverage and weighted interval score by horizon, county size, county type and cycle phase;

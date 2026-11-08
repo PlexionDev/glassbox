@@ -147,6 +147,7 @@ export function heroAnswer(a: AnswersFile, c: Choice, e: Economy): HeroAnswer | 
   const years = a.forecast_years;
   const qs = q.quantiles;
   const caveats: string[] = [];
+  if (a.ranges) caveats.push(a.ranges.sum_note ? `${a.ranges.label} ${a.ranges.sum_note}` : a.ranges.label); // D-336, D-341
   if (c.headline_caution) caveats.push(plain(c.headline_caution));
   if (c.sensitivity_note) caveats.push(c.sensitivity_note); // D-287: exactly as committed
   const stress = c.conditions[e]?.stress_label;

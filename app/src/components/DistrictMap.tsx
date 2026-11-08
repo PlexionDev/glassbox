@@ -12,6 +12,7 @@ import { mapColors } from "../theme/map-colors.ts";
 import { MarketContext, MarketContextError, hasMarketContext, usePulse } from "./MarketContext.tsx";
 import { Tabs } from "./Tabs.tsx";
 import { DistrictDetailLines, NotAssessedLines, RangeText } from "./DistrictFigure.tsx";
+import { RangesNote } from "./RangesNote.tsx";
 
 function boundsOf(g: Bundle["geometry"]): [[number, number], [number, number]] {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -245,6 +246,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
       </div>
       {bundle.manifest.fixture && <p className="text-note">Shapes are invented rectangles in a fixture bundle. Real boundaries (Census state legislative districts, public domain) come from the districts build.</p>}
       {sc?.stand_in && <p className="text-note">{sc.bill}: {sc.stand_in}.</p>}
+      <RangesNote ranges={bundle.manifest.ranges} />
       {bundle.manifest.note && <p className="text-note">{bundle.manifest.note}</p>}
     </>
   );
