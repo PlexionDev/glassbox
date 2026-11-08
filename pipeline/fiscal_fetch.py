@@ -1,0 +1,86 @@
+"""Fiscal inputs (W8a, D-354): the downloads behind the fiscal calculation (pipeline/fiscal.py).
+
+What:   The sources marked `fiscal_only` in pipeline/sources.yaml, plus the 2022 Economic Census construction file of
+        the existing census_econ_census_construction source. Every request goes through pipeline.http.download: the
+        terms and robots guard (pipeline/source_access.py, the AI-agent rule and Crawl-delay included), bandwidth
+        protection and the release archive with SHA-256. No email address is sent in any header. A refused or missing
+        file stops that file and is reported; nothing is substituted, and the fiscal inputs that need it read "not
+        available" (pipeline/fiscal_inputs.py).
+Why:    Fiscal results use open data only: published tax rates, Census of Governments and school finance tables, ACS
+        tables and microdata, Census building permit valuations and the Economic Census. No paid model is used.
+State:  national files serve every state; the state-specific files (ACS PUMS by state, the Pennsylvania tax rate pages,
+        school millage and common level ratios) are listed per state in STATE_FILES. A state with no entry there gets
+        the national files only, and its state-specific inputs read "not available".
+Run:    uv run --frozen python -m pipeline.fiscal_fetch [--state 42] [--only SOURCE_ID]
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from pipeline import bandwidth, http
+from pipeline.source_access import AccessRefused
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "data" / "raw"
+W2 = "https://www2.census.gov"
+ACS = f"{W2}/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/"
+PUMS = f"{W2}/programs-surveys/acs/data/pums/2024/5-Year/"
+PAGOV = "https://www.pa.gov"
+BPS_YEARS = (2020, 2021, 2022, 2023, 2024)
+USPS = {"42": "pa", "33": "nh", "44": "ri", "09": "ct", "18": "in", "20": "ks", "40": "ok"}
+
+# State-specific files: (source id, url, file name).
+STATE_FILES: dict[str, list[tuple[str, str, str]]] = {
+    "42": [
+        ("fiscal_pa_tax_rates", f"{PAGOV}/agencies/revenue/resources/tax-rates", "tax_rates.html"),
+        ("fiscal_pa_tax_rates", f"{PAGOV}/agencies/revenue/resources/tax-types-and-information/realty-transfer-tax/new-home-construction",
+         "rtt_new_home_construction.html"),
+        ("fiscal_pa_school_millage", f"{PAGOV}/content/dam/copapwp-pagov/en/education/documents/schools/grants-and-funding/school-finances/"
+         "financial-data-elements/real-estate-tax-rates/finances%20retaxrates%202025-2026.xlsx", "retaxrates_2025_2026.xlsx"),
+        ("fiscal_pa_clr", f"{PAGOV}/content/dam/copapwp-pagov/en/revenue/documents/taxtypes/rtt/documents/clr_factor_current.pdf",
+         "clr_factor_current.pdf"),
+    ],
+}
+
+
+def planned(state: str) -> list[tuple[str, str, str]]:
+    """(source id, url, file name) for every file the fiscal inputs of `state` read."""
+    out = [("fiscal_cog_finance_2022", f"{W2}/programs-surveys/gov-finances/tables/2022/2022_Individual_Unit_File.zip",
+            "2022_Individual_Unit_File.zip"),
+           ("fiscal_school_finance_2023", f"{W2}/programs-surveys/school-finances/tables/2023/secondary-education-finance/elsec23.txt",
+            "elsec23.txt"),
+           ("fiscal_cbp_jobs", f"{W2}/programs-surveys/cbp/datasets/2023/cbp23co.zip", "cbp23co.zip"),
+           ("census_econ_census_construction", f"{W2}/programs-surveys/economic-census/data/2022/sector23/EC2223BASIC.zip", "EC2223BASIC.zip")]
+    out += [("fiscal_acs5_values", f"{ACS}acsdt5y2024-{t}.dat", f"acsdt5y2024-{t}.dat") for t in ("b25077", "b25103", "b25107")]
+    out += [("fiscal_bps_valuation", f"{W2}/econ/bps/County/co{y}a.txt", f"co{y}a.txt") for y in BPS_YEARS]
+    out += [("fiscal_bps_valuation", f"{W2}/econ/bps/State/st{y}a.txt", f"st{y}a.txt") for y in BPS_YEARS]
+    if st := USPS.get(state):
+        out += [("fiscal_acs_pums", f"{PUMS}csv_h{st}.zip", f"csv_h{st}.zip"), ("fiscal_acs_pums", f"{PUMS}csv_p{st}.zip", f"csv_p{st}.zip")]
+    out += STATE_FILES.get(state, [])
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--state", default="42")
+    ap.add_argument("--only", default=None)
+    a = ap.parse_args()
+    refused = []
+    for sid, url, name in planned(a.state):
+        if a.only and sid != a.only:
+            continue
+        try:
+            with bandwidth.source(sid):
+                rec = http.download(url, RAW / sid / name, timeout_s=900)
+            print(f"{sid}: {name} {rec['bytes']:,} bytes sha256 {rec['sha256'][:12]}", flush=True)
+        except (AccessRefused, RuntimeError, OSError) as e:
+            refused.append((sid, name, str(e)))
+            print(f"{sid}: {name} NOT FETCHED: {e}", flush=True)
+    return 1 if refused else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -60,7 +60,8 @@ SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/exp
                    # D-352: the dashboard's generated outputs (docs/generated/outputs/) cite the committed app bundles,
                    # each checked here against its runs (workspace, history, places, levers, accuracy) or by its own
                    # tests (answers.json caveats, bills.json from the law package), and the two reference files
-                   "app/public/bundles/", "knowledge/econ-style/sources.json", "knowledge/traps/catalog.json")
+                   "app/public/bundles/", "knowledge/econ-style/sources.json", "knowledge/traps/catalog.json",
+                   "validation/fiscal/")  # D-354: fiscal amounts by level of government (pipeline/fiscal.py), for W9 and the Policy Scenario Comparison
 # Deliverables outside docs/generated/ (Paul, 2026-10-19: remaining documents; numbers anchored for R14). CHECKED_DOCS are checked like a brief (every
 # digit anchored). ANCHORED_DOCS carry many cited records, dates and section numbers, so only their anchors are checked:
 # each anchor must match its source, and digits outside anchors are not read.

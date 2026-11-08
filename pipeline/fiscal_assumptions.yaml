@@ -1,0 +1,46 @@
+# Stated choices of the fiscal calculation (W8a; D-354, D-355, D-356). Read by pipeline/fiscal.py. Every entry is labelled.
+# Labels: measured (published figure), estimated (derived from published figures), assumed (a stated choice).
+parameters:
+  new_resident_share_local:
+    label: assumed
+    distribution: {type: triangular, min: 0.30, mode: 0.50, max: 0.80}
+    applies_to: county, municipal and school costs and per-resident revenue of the residents and pupils of reform-added homes only; current-law homes are counted gross (D-356); the gross reading is stored beside it for every local level
+    why: >-
+      Moving-chain research finds that the people who move into new homes mostly already live in the area, and that each
+      move frees a home for someone else until the chain ends with a newcomer, a newly formed household or a vacancy
+      (Mast 2023, Journal of Urban Economics 133:103383; Bratu, Harjunen and Saarimaa 2023, Journal of Urban Economics
+      133:103528; both in validation/evidence/k12_w6_rent_price.json). Neither reports the share of a chain that ends in a
+      resident new to a county, so the range is assumed: the costs of residents already in the county were already being
+      paid. The gross figure (share 1) is kept beside it as an upper bound on costs.
+  new_resident_share_state:
+    label: assumed
+    distribution: {type: triangular, min: 0.10, mode: 0.26, max: 0.50}
+    applies_to: state lines that depend on residents (none under the chosen state treatment, so it changes no amount; kept for the offset reading)
+    why: >-
+      The mode is the measured first link of the chain (ACS PUMS: residents of homes built 2020 or later who moved in the
+      last year and lived in another state or abroad a year earlier; validation/fiscal/inputs_<fips>.json); the chain's
+      later links are mostly within the state, so the range runs below and above it. Assumed.
+  school_marginal_share:
+    label: assumed
+    distribution: {type: uniform, min: 0.25, max: 0.75}
+    applies_to: the marginal-cost sensitivity only (school costs)
+    why: >-
+      Where enrollment is falling, an added pupil fills an existing seat and classroom, so the added cost is a share of
+      average spending per pupil (instruction materials, aides, transport) rather than all of it. No Pennsylvania
+      estimate was found; the range is assumed and wide. Applied in every county because county enrollment trends were
+      not fetched.
+closure:
+  tolerance: 0.25
+  label: assumed
+  set_before_results: true
+  form_tested: gap over all revenue (the gap over property tax is reported beside it, without a pass or fail)
+  why: >-
+    A consistency check, not validation. It confirms that, for the average existing home in each county, revenue and
+    costs are assembled on one basis (both with aid at its average, as existing homes receive it). It cannot detect
+    errors in aid, in attribution (who is new to the county) or in average versus marginal cost, because the average
+    existing home has none of those questions. The tolerance of 0.25 on the gap over all revenue was written before
+    the first closure result (D-355) and is kept. Known reasons the gap is not zero even on one basis: the ACS median
+    tax runs below the mean tax, residents over residents plus jobs is a coarse stand-in for the residential share of
+    the tax base (and school costs are not scaled by it, D-356), and a single year's spending and revenue need not
+    balance. The gap over property tax is larger in size because its denominator is smaller; it is reported for every
+    level and state.

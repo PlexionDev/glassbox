@@ -53,7 +53,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom
+.PHONY: outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom fiscal-data fiscal
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -439,6 +439,16 @@ briefs:
 briefs-pdf:
 	uv run --frozen python -m pipeline.briefs
 	uv run --frozen python tools/brief_check.py
+
+# Fiscal effects by level of government (W8a, D-354): fiscal-data downloads the open inputs through the source guard and
+# builds validation/fiscal/inputs_<fips>.json from them and the published full runs (make briefs-runs; other states'
+# runs in outputs/hero_baselines/); fiscal reruns the calculation from the committed inputs (offline, seeded).
+FISCAL_STATES ?= 42 18 20
+fiscal-data:
+	for s in $(FISCAL_STATES); do uv run --frozen python -m pipeline.fiscal_fetch --state $$s || exit 1; uv run --frozen python -m pipeline.fiscal_inputs --state $$s || exit 1; done
+
+fiscal:
+	for s in $(FISCAL_STATES); do uv run --frozen python -m pipeline.fiscal --state $$s || exit 1; done
 
 briefs-runs:
 	uv run --frozen python -m pipeline.brief_runs
