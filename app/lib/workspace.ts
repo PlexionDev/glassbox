@@ -20,8 +20,10 @@ export const GEO_KINDS: { id: GeoKind; label: string; one: string }[] = [
   { id: "house", label: "House district", one: "House district" },
   { id: "senate", label: "Senate district", one: "Senate district" },
 ];
-export type PolicyId = "current" | "hb2186" | "sb1346" | "hb2185";
+export type PolicyId = "current" | "hb2186" | "sb1346" | "hb2185" | "adu" | "middle" | "parking" | "tod" | "fees";
 export const POLICIES: PolicyId[] = ["current", "hb2186", "sb1346", "hb2185"];
+/** Policies per workspace state (Phase D): Pennsylvania's library bills; New Hampshire's benchmark runs. */
+export const POLICIES_BY_STATE: Record<string, PolicyId[]> = { PA: POLICIES, NH: ["current", "adu", "middle", "parking", "tod", "fees"] };
 export const FIRST_YEAR = 1990;
 
 export interface Geo { kind: GeoKind; id: string | null }
@@ -70,12 +72,14 @@ export interface WorkspaceFile {
 export function parseView(search: string, lastYear: number): View {
   const p = new URLSearchParams(search);
   const [k, id] = (p.get("geo") ?? "state").split(":");
-  const kind = (GEO_KINDS.some((g) => g.id === k) ? k : "state") as GeoKind;
-  const policy = (POLICIES as string[]).includes(p.get("policy") ?? "") ? (p.get("policy") as PolicyId) : "current";
+  const state = p.get("state") === "NH" ? "NH" : "PA";
+  // New Hampshire has no county outputs in the committed bundles, so its workspace scopes to the state or a district
+  const kind = (GEO_KINDS.some((g) => g.id === k) && !(state === "NH" && k === "county") ? k : "state") as GeoKind;
+  const policy = (POLICIES_BY_STATE[state]! as string[]).includes(p.get("policy") ?? "") ? (p.get("policy") as PolicyId) : "current";
   const economy = (["typical", "expansion", "downturn"].includes(p.get("economy") ?? "") ? p.get("economy") : "typical") as Economy;
   const from = Number(p.get("from")) || FIRST_YEAR;
   const to = Number(p.get("to")) || lastYear;
-  return { state: "PA", geo: { kind, id: kind === "state" ? null : id ?? null }, policy, economy, from: Math.max(FIRST_YEAR, Math.min(from, to - 3)), to: Math.min(lastYear, Math.max(to, from + 3)) };
+  return { state, geo: { kind, id: kind === "state" ? null : id ?? null }, policy, economy, from: Math.max(FIRST_YEAR, Math.min(from, to - 3)), to: Math.min(lastYear, Math.max(to, from + 3)) };
 }
 
 export function viewQuery(v: View, lastYear: number): string {

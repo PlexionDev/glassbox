@@ -23,3 +23,10 @@ export function heroMapColors() {
     accessory: t("col-accessory"), middle: t("col-middle"), baseline: t("col-baseline"), light: t("col-light"),
   };
 }
+
+/** Workspace map shading (tokens.css, "workspace map shading"): five sequential classes, "not available", lines, selection. */
+export function choroColors() {
+  return {
+    ramp: [0, 1, 2, 3, 4].map((i) => token(`--ws-choro-${i}`)), na: token("--ws-choro-na"), line: token("--ws-choro-line"), sel: token("--ws-choro-sel"),
+  };
+}

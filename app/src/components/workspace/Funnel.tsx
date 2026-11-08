@@ -40,7 +40,7 @@ export function Funnel({ f, w, geo, policy, policyLabel, eligibleLots, eligibleS
           <dd>{geo.kind === "county"
             ? elig ? <span title={citeSource(w, eligibleLots)}><strong>{formatCount(elig[1])}</strong> <span className="ws-range">({formatCount(elig[0])} to {formatCount(elig[2])})</span></span> : <span className="ws-na">not available</span>
             : geo.kind === "state" && eligibleState ? <span title={eligibleState.source}>{eligibleState.value} <small className="ws-range">({eligibleState.label.replace(/^Eligible single-family lots\s*/, "").replace(/^\(|\)$/g, "")})</small></span>
-            : <span className="ws-na">not available for districts</span>}</dd>
+            : <span className="ws-na">{geo.kind === "state" ? "choose a bill" : "not available for districts"}</span>}</dd>
           <dt>Likely built, five years{policyLabel ? `, ${policyLabel}` : ""}</dt>
           <dd>{!policyLabel ? <span className="ws-na">choose a bill</span> : added ? <span title={citeSource(w, addedFive)}><strong>{formatCount(added[1])}</strong> <span className="ws-range">({formatCount(added[0])} to {formatCount(added[2])})</span></span> : <span className="ws-na">not available</span>}</dd>
         </dl>
