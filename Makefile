@@ -53,7 +53,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom fiscal-data fiscal
+.PHONY: outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom fiscal-data fiscal
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -167,6 +167,13 @@ law-diff:
 
 # All 51 jurisdictions (packages/law, L8; D-198): health check, offline, from the stored law snapshots: adapter, last
 # snapshot, record counts, coverage tier and the reason for any limit (network use only in law-data).
+# Dashboard outputs (D-352): standing pages for every PA county, House and Senate district and the state, for each tracked
+# bill (district reports with CSVs and chart images) -> outputs/app-outputs (not committed); the committed samples
+# (docs/generated/outputs) are rebuilt with `node app/scripts/build-outputs.ts --sample`.
+outputs:
+	node packages/law/src/cli.ts starter-variants --check app/public/bundles/pa/bills.json
+	node app/scripts/build-outputs.ts --all
+
 law-health:
 	node packages/law/src/cli.ts health
 

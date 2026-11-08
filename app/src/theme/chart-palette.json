@@ -1,0 +1,14 @@
+{
+  "about": "Colours of the shareable chart images the generated documents offer (theme layer; lib/outputs/chart.ts chartImage). The charts inside documents use outputs-doc.css.",
+  "text": "font: 12px sans-serif",
+  "title": "font: 600 14px sans-serif",
+  "types": ["#7f9bb8", "#c9a227", "#5b8c5a"],
+  "band": "#dfe7f1",
+  "median": "#24476b",
+  "policy": "#b4532a",
+  "policyBand": "#f3d9cc",
+  "ink": "#1b1f24",
+  "muted": "#59636e",
+  "line": "#c9d1d9",
+  "page": "#ffffff"
+}

@@ -40,6 +40,7 @@ import { docx } from "./docx.ts";
 import { appendixHtml, billBlocks, billHtml } from "./render.ts";
 import { applyEdits, buildStarterBill, checkStarterBill, type Kind, type StarterBill } from "./starter.ts";
 import { buildNHStarterBill, checkNHStarterBill, NH_TEMPLATES } from "./starter_nh.ts";
+import { starterVariants } from "./starter_variants.ts";
 import { clockIndependence, estimates, library, loopholeRecords, MIDDLE_NOT_ASSESSED, prevalencePA, runSettings, scan, scanStarter, starterEstimates, starterRunSettings, statusText, type BillNo, type Finding } from "./loopholes.ts";
 import { durabilityDocument, estimatesExtract, estimatesHtml, reportHtml, starterEstimatesExtract, starterEstimatesHtml, starterReportHtml, verifyExtract, verifyStarterExtract } from "./loophole_report.ts";
 import { textFailures } from "../tools/rules.ts";
@@ -88,9 +89,9 @@ export function modelCodeHash(root: string): string | null {
 export function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
   const { values, positionals } = parseArgs({ args: rest, allowPositionals: true, options: { levers: { type: "string" }, out: { type: "string" }, root: { type: "string" },
-    settings: { type: "string" }, edits: { type: "string" }, fixture: { type: "boolean", default: false }, run: { type: "string" },
+    settings: { type: "string" }, check: { type: "string" }, edits: { type: "string" }, fixture: { type: "boolean", default: false }, run: { type: "string" },
     "run-hb": { type: "string" }, "run-sb": { type: "string" }, "run-sb-noclock": { type: "string" }, "export-durability": { type: "boolean", default: false }, state: { type: "string", default: "pa" } } });
-  const USAGE = "usage: node packages/law/src/cli.ts levers <doc.json> | bundle <run.json> [--levers <doc.json>] [--out <file>] | impact [<bundle.json>] | status [--root <repo>] | snapshot [<snapshot.json>] | starter <adu|missing_middle> [...] | pdf <dir>";
+  const USAGE = "usage: node packages/law/src/cli.ts levers <doc.json> | bundle <run.json> [--levers <doc.json>] [--out <file>] | impact [<bundle.json>] | status [--root <repo>] | snapshot [<snapshot.json>] | starter <adu|missing_middle> [...] | starter-variants [--out <file>] [--check <file>] | pdf <dir>";
   if ((cmd === "levers" || cmd === "bundle") && !positionals[0]) { console.error(USAGE); return 2; }
   for (const f of [["levers", "bundle", "impact", "snapshot"].includes(cmd ?? "") ? positionals[0] : undefined, values.levers, values.settings, values.edits, values.run, values["run-hb"], values["run-sb"], values["run-sb-noclock"]]) if (f && !existsSync(f)) { console.error(`no such file: ${f}`); return 2; }
   if (cmd === "levers") {
@@ -127,6 +128,17 @@ export function main(argv: string[]): number {
   }
   if (cmd === "starter") {
     try { return starter(positionals[0] as Kind, values); } catch (e) { console.error(`starter: ${(e as Error).message}`); return 1; }
+  }
+  if (cmd === "starter-variants") {
+    // Phase I of the dashboard: every starter bill the dashboard's levers can express, as one data document.
+    const text = JSON.stringify(starterVariants((k, st, sn) => starterFor("PA", k, st, sn), loadSnapshots(true, "PA")), null, 1) + "\n";
+    if (values.check) {
+      if (!existsSync(values.check) || readFileSync(values.check, "utf8") !== text) { console.error(`${values.check} differs from a rebuild: rerun starter-variants --out ${values.check}`); return 1; }
+      console.log(`starter-variants: ${values.check} is current`);
+      return 0;
+    }
+    if (values.out) writeFileSync(values.out, text); else process.stdout.write(text);
+    return 0;
   }
   if (cmd === "pdf") return printPdfs(positionals[0] ?? "") as number;
   if (cmd === "run-model") return runModel(positionals[0] ?? "");

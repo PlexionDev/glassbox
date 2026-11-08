@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="glassbox-sources" content="{&quot;acc&quot;:&quot;app/public/bundles/accuracy.json&quot;,&quot;ans&quot;:&quot;app/public/bundles/pa/answers.json&quot;,&quot;bills&quot;:&quot;app/public/bundles/pa/bills.json&quot;,&quot;hist&quot;:&quot;app/public/bundles/pa/history.json&quot;,&quot;lit&quot;:&quot;knowledge/econ-style/sources.json&quot;,&quot;lv&quot;:&quot;app/public/bundles/pa/levers.json&quot;,&quot;place&quot;:&quot;app/public/bundles/pa/places/state/42.json&quot;,&quot;stplace&quot;:&quot;app/public/bundles/pa/places/state/42.json&quot;,&quot;traps&quot;:&quot;knowledge/traps/catalog.json&quot;,&quot;ws&quot;:&quot;app/public/bundles/pa/workspace.json&quot;}">
+<title>Briefing memo: Pennsylvania, HB 2186</title>
+<style>
+/*
+ * Generated documents (Phase I outputs: district report, briefing memo, plain-language summary, research paper, draft
+ * legislation, data downloads): screen and print rules. Inlined into the standalone HTML files by
+ * app/scripts/build-outputs.ts and loaded by the outputs page. Print to PDF from the browser: Letter, the toolbar
+ * hidden, tables kept whole where they fit, and the your-assumptions line repeated at the top of every printed page.
+ */
+:root { --doc-ink: #1b1f24; --doc-muted: #59636e; --doc-rule: #d0d7de; --doc-accent: #0b5cad; --doc-panel: #f6f8fa; --doc-bg: #ffffff;
+  --doc-yours: #fff4d6; --doc-yours-edge: #b7791f; --doc-t0: #7f9bb8; --doc-t1: #c9a227; --doc-t2: #5b8c5a; --doc-band: #dfe7f1; --doc-median: #24476b; --doc-policy: #b4532a; --doc-pband: #f3d9cc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --doc-ink: #e6edf3; --doc-muted: #9da7b3; --doc-rule: #3d444d; --doc-accent: #6cb6ff; --doc-panel: #161b22; --doc-bg: #0d1117; --doc-yours: #3b2f12; --doc-band: #22324a; --doc-pband: #4a2a1d; --doc-median: #9cc3ef; } }
+:root[data-theme="dark"] { --doc-ink: #e6edf3; --doc-muted: #9da7b3; --doc-rule: #3d444d; --doc-accent: #6cb6ff; --doc-panel: #161b22; --doc-bg: #0d1117; --doc-yours: #3b2f12; --doc-band: #22324a; --doc-pband: #4a2a1d; --doc-median: #9cc3ef; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--doc-bg); color: var(--doc-ink); font: 10.5pt/1.45 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+main.doc { max-width: 7.6in; margin: 0 auto; padding: 24px 16px 40px; }
+main.doc h1 { font-size: 16pt; line-height: 1.25; margin: 0 0 6px; }
+main.doc h2 { font-size: 12pt; margin: 18px 0 4px; border-bottom: 1px solid var(--doc-rule); padding-bottom: 2px; }
+main.doc h3 { font-size: 10.5pt; margin: 12px 0 2px; }
+main.doc p { margin: 5px 0; overflow-wrap: anywhere; }
+main.doc ul, main.doc ol { margin: 4px 0; padding-left: 20px; }
+main.doc li { margin: 3px 0; overflow-wrap: anywhere; }
+.n { font-variant-numeric: tabular-nums; }
+.caveat-line { background: var(--doc-panel); border-left: 3px solid var(--doc-yours-edge); padding: 4px 8px; }
+.yours-banner { background: var(--doc-yours); border: 1px solid var(--doc-yours-edge); border-radius: 4px; padding: 6px 10px; margin: 0 0 10px; font-weight: 600; }
+table.yours-wrap { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: inherit; }
+table.yours-wrap > tbody > tr > td, table.yours-wrap > thead > tr > td { border: 0; padding: 0; }
+.yours-run { display: none; }
+p.floor { border-left: 3px solid var(--doc-accent); padding-left: 8px; }
+p.bill { padding-left: 11px; }
+p.code code { font: 9pt/1.35 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+figure { margin: 8px 0; }
+figcaption { font-size: 9.5pt; color: var(--doc-muted); margin-bottom: 3px; }
+.tbl-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 9.5pt; }
+thead { display: table-header-group; }
+th, td { border-bottom: 1px solid var(--doc-rule); padding: 2px 6px; text-align: left; vertical-align: top; }
+td.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+details.more summary { cursor: pointer; color: var(--doc-accent); }
+svg.doc-chart { width: 100%; height: auto; display: block; background: var(--doc-panel); border-radius: 4px; }
+.c-t0 { fill: var(--doc-t0); } .c-t1 { fill: var(--doc-t1); } .c-t2 { fill: var(--doc-t2); }
+.c-band { fill: var(--doc-band); } .c-median { fill: none; stroke: var(--doc-median); stroke-width: 2.5; }
+.c-pband { fill: var(--doc-pband); opacity: 0.85; } .c-pline { fill: none; stroke: var(--doc-policy); stroke-width: 2.5; }
+.c-axis { stroke: var(--doc-rule); }
+a { color: var(--doc-accent); }
+@media (max-width: 480px) { main.doc { padding: 16px 16px 32px; } main.doc h1 { font-size: 14pt; } table { font-size: 9pt; } }
+@page { size: Letter; margin: 0.6in 0.55in 0.5in; }
+@media print {
+  :root { --doc-ink: #000; --doc-bg: #fff; --doc-panel: #f4f4f4; }
+  main.doc { max-width: none; padding: 0; }
+  a { color: inherit; }
+  figure, .caveat-line, tr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .tbl-scroll { overflow: visible; }
+  details.more > *:not(summary) { display: block; }
+  table.yours-wrap > thead { display: table-header-group; }
+  td.yours-run { display: table-cell; padding: 0 0 6px; font-size: 8.5pt; font-weight: 600; color: var(--doc-yours-edge); border-bottom: 1px solid var(--doc-yours-edge); }
+}
+
+</style>
+</head>
+<body>
+<main class="doc doc-memo"><h1>Briefing memo: Pennsylvania, <span class="k" data-lit="bill">HB 2186</span></h1>
+<p>Glassbox, an open model of housing legislation. Estimates relative to current law, typical economy. Official figures from the published runs. Informational: it describes likely effects and does not recommend a vote.</p>
+<p>To: members and staff. From: Glassbox (generated from the published runs). Subject: <span class="k" data-lit="bill">HB 2186</span> in Pennsylvania.</p>
+<h2>Bottom line</h2>
+<p><span class="k" data-lit="bill">HB 2186</span> would likely add about <span class="n" data-src="ws" data-path="/state/policy/hb2186/added_five_year/typical/q/1" data-rule="int">8,296</span> homes in Pennsylvania over five years (<span class="n" data-src="ws" data-path="/forecast_years/0" data-rule="exact">2027</span> to <span class="n" data-src="ws" data-path="/forecast_years/4" data-rule="exact">2031</span>), between <span class="n" data-src="ws" data-path="/state/policy/hb2186/added_five_year/typical/q/0" data-rule="int">4,619</span> and <span class="n" data-src="ws" data-path="/state/policy/hb2186/added_five_year/typical/q/2" data-rule="int">14,241</span>, relative to current law.</p>
+<p>Confidence: low. It is the lowest of three checks (how wide the range is, how good the data are, and how past reforms came out); the range width sets it.</p>
+<h2>Key figures</h2>
+<figure class="tbl" data-table="key-figures"><figcaption>Homes likely to be permitted over five years (<span class="n" data-src="ws" data-path="/forecast_years/0" data-rule="exact">2027</span> to <span class="n" data-src="ws" data-path="/forecast_years/4" data-rule="exact">2031</span>), typical economy; <span class="k" data-lit="interval">80%</span> range from the simulated futures.</figcaption><div class="tbl-scroll"><table><thead><tr><th scope="col">Area</th><th scope="col">Figure</th><th scope="col">Low end (<span class="k" data-lit="quantile">P10</span>)</th><th scope="col">Median (<span class="k" data-lit="quantile">P50</span>)</th><th scope="col">High end (<span class="k" data-lit="quantile">P90</span>)</th></tr></thead><tbody><tr><td>Pennsylvania</td><td>If nothing changes</td><td class="r"><span class="n" data-src="ws" data-path="/state/current/five_year/typical/q/0" data-rule="int">120,694</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/current/five_year/typical/q/1" data-rule="int">138,620</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/current/five_year/typical/q/2" data-rule="int">169,533</span></td></tr><tr><td>Pennsylvania</td><td>With <span class="k" data-lit="bill">HB 2186</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2186/with_policy_five_year/typical/q/0" data-rule="int">128,595</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2186/with_policy_five_year/typical/q/1" data-rule="int">147,459</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2186/with_policy_five_year/typical/q/2" data-rule="int">178,824</span></td></tr><tr><td>Pennsylvania</td><td>Added homes, relative to current law</td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2186/added_five_year/typical/q/0" data-rule="int">4,619</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2186/added_five_year/typical/q/1" data-rule="int">8,296</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2186/added_five_year/typical/q/2" data-rule="int">14,241</span></td></tr></tbody></table></div></figure>
+<h2>The policy</h2>
+<p>What it does: <span class="n" data-src="ans" data-path="/choices/0/description" data-rule="str_plain">One ADU per residential lot by right, in every municipality with zoning; covers Philadelphia and Pittsburgh (Title 53 reading). Detached and attached ADUs and conversions (Inglis; passed the House, in the Senate). Headline: all ADU types the bill allows, with detached ADUs and each other type shown as its own line.</span></p>
+<h3>From unlocked to likely built</h3>
+<ol><li>Unlocked, lots where the policy allows new homes: <span class="n" data-src="ans" data-path="/choices/0/math/steps/7/value" data-rule="str_plain">3,271,324 across 67 counties; county confidence high 4, medium 60, low 3</span>.</li><li>Fits, lots where the homes physically fit: not available (the published model does not report this stage on its own).</li><li>Pencils, where the homes make financial sense: not available (weighed inside the model's single calculation, not reported on its own).</li><li>Likely built, homes likely to be permitted over five years: <span class="n" data-src="ws" data-path="/state/policy/hb2186/added_five_year/typical/q/1" data-rule="int">8,296</span> homes (<span class="k" data-lit="interval">80%</span> range <span class="n" data-src="ws" data-path="/state/policy/hb2186/added_five_year/typical/q/0" data-rule="int">4,619</span> to <span class="n" data-src="ws" data-path="/state/policy/hb2186/added_five_year/typical/q/2" data-rule="int">14,241</span>).</li></ol>
+<h2>Questions staff may hear</h2>
+<ul><li>Is this the number of homes the law allows? No. It is homes likely to be permitted over five years, relative to current law. The law allows far more than are likely built; the gap is costs, owners' choices, demand and time.</li><li>Does it count homes that would have been built anyway? No. Those are in the current-law path and are subtracted, on the same simulated futures.</li><li>How sure is it? The range is the answer. The confidence line above grades it, and the limits and caveats say where it may run high or low.</li><li>Who benefits? The figures count homes, not who can afford them. Glassbox does not measure rents or prices.</li></ul>
+<p>Limits, drivers and the full method are in the district report and the research paper for this area and policy.</p>
+<h2>How the numbers were made</h2>
+<p>Every figure here is read by code from a published Glassbox run, never typed by hand, and each carries its file and position in the HTML so a checker can re-read it. Glassbox estimates homes likely to be permitted (Census building permits) over five years as ranges: each run simulates many possible futures, and the <span class="k" data-lit="interval">80%</span> range runs from the tenth to the ninetieth percentile of them. A policy's effect is the future with the policy minus the future without it, on the same simulated futures.</p></main>
+</body>
+</html>

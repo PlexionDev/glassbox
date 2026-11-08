@@ -47,6 +47,26 @@ export function caveats(c: Choice | null, e: Economy, extra: string[] = []): str
   return [...new Set(out.filter((x): x is string => !!x).map(plainCodes))];
 }
 
+/**
+ * One short plain line beside a figure, with the full caveats one click away (Phase I caveat cleanup). The short line
+ * carries no figure (so it needs no number check of its own); the full caveats are the ones caveats() returns, read as
+ * stored in the answer bundle (whose figures tests/python/test_mm_caution.py checks against their records), so nothing
+ * a caveat says is dropped, only folded. Order of the short line: missing middle (likely runs high), then the downturn
+ * stress label, then a stand-in, else the single caveat itself when it is the only one and short.
+ */
+export interface CaveatSet { short: string; full: string[] }
+export const MIDDLE_SHORT = "Likely high: missing-middle estimates have run high in past tests.";
+export const STRESS_SHORT = "Downturn: includes a stress assumption, not a fitted relationship.";
+export const STAND_IN_SHORT = "Stand-in: these figures come from another scenario's run.";
+export function caveatSet(c: Choice | null, e: Economy, extra: string[] = []): CaveatSet | null {
+  const full = caveats(c, e, extra);
+  if (!c || !full.length) return null;
+  const middle = c.mechanism === "missing_middle" || !!c.headline_caution || !!c.sensitivity_note;
+  const short = middle ? MIDDLE_SHORT : c.conditions[e]?.stress_label ? STRESS_SHORT : c.stand_in ? STAND_IN_SHORT
+    : full.length === 1 && full[0]!.length <= 120 && !/\d/.test(full[0]!) ? full[0]! : "Caveats apply to this figure.";
+  return { short, full };
+}
+
 export interface Stage { id: "unlocked" | "fits" | "pencils" | "built"; label: string; plain: string; value: string | null; q: Q | null; src: string; why: string | null }
 /**
  * The funnel (Section 8.2) wired to what the published model outputs: the eligible lots the policy reaches (the first

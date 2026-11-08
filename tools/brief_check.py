@@ -57,6 +57,10 @@ SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/exp
                    "validation/accuracy/e189_result.json",  # D-345: the E-189 result behind the freeze-3 fallback (limit 72, W11, disclosures)
                    "validation/accuracy/e191/dev_readings.json",  # D-347: the E-191 refit, stopped at its development gate (beside D-287)
                    "validation/protocol_v2.json",  # D-303: the held-out episode count and minimum in limit 51
+                   # D-352: the dashboard's generated outputs (docs/generated/outputs/) cite the committed app bundles,
+                   # each checked here against its runs (workspace, history, places, levers, accuracy) or by its own
+                   # tests (answers.json caveats, bills.json from the law package), and the two reference files
+                   "app/public/bundles/", "knowledge/econ-style/sources.json", "knowledge/traps/catalog.json",
                    "validation/fiscal/")  # D-354: fiscal amounts by level of government (pipeline/fiscal.py), for W9 and the Policy Scenario Comparison
 # Deliverables outside docs/generated/ (Paul, 2026-10-19: remaining documents; numbers anchored for R14). CHECKED_DOCS are checked like a brief (every
 # digit anchored). ANCHORED_DOCS carry many cited records, dates and section numbers, so only their anchors are checked:
@@ -134,6 +138,8 @@ LITERALS: dict[str, object] = {
     "e191": {"freeze-3", "1,000 eligible lots"},
     # D-332: E-188's registered gate and check ids and candidate components (docs/FREEZE-4-REGISTRATION.md sections 2 and 5)
     "check": re.compile(r"G1|C[1-5]|N(?:[1-9]|1[01])"),
+    # D-352: bill numbers in the generated outputs' template text
+    "bill": {"HB 2186", "SB 1346", "HB 2185", "HB 2155"},
 }
 
 # Text fields whose quoted strings may contain digits (identifiers, vintages, and the run's own labels, notes and
@@ -148,8 +154,13 @@ QUOTE_FIELDS = {
     "lens_band",  # D-237 (V6): the Five Lenses threshold register's band text (docs/LENSES-THRESHOLDS.md), quoted verbatim
     "fragile_on",  # D-244: the register line (check label) and the value it moves to, quoted
     "sum_note",  # D-341: a labelled range layer's note that county ranges do not add up to the state range (none since D-345)
+    # D-352: text the generated outputs quote verbatim from the app bundles: answer-bundle caveats, descriptions,
+    # method steps, lens lines and limits (their figures checked by tests/python/test_mm_caution.py and the bundle
+    # tests); place-data reasons; the law package's starter-bill text and checks (bills.json); reference entries
+    "headline_caution", "sensitivity_note", "alternative_estimate", "reach_note", "stand_in", "stress_label", "description",
+    "value", "equation", "strip", "bottleneck", "reason", "legal_text", "model_command", "check", "study", "authors", "venue",
 }
-PREFIX_FIELDS = {"model_code_sha256", "table_sha256", "fetched_at"}
+PREFIX_FIELDS = {"model_code_sha256", "table_sha256", "fetched_at", "sha256", "run_json_sha256"}  # D-352: run-file records in the app bundles
 
 NUMBER_TEXT = re.compile(r"^[−+-]?\$?\d[\d,]*(?:\.\d+)?(?:%|×)?$")
 ODDS_TEXT = re.compile(r"^(\d+) in (\d+)$")
@@ -192,6 +203,12 @@ def shown_number(text: str) -> float:
     return float(t)
 
 
+def plain_dashes(s: str) -> str:
+    """En and em dashes in words, as the app writes them (app/lib/workspace.ts plainText, app/lib/outputs/doc.ts plain)."""
+    s = re.sub(r"(\d)\s*[\u2013\u2014]\s*(\d)", r"\1 to \2", s)
+    return re.sub(r"\s*[\u2013\u2014]\s*", ", ", s)
+
+
 def sig_digits(text: str) -> int:
     t = re.sub(r"[^\d.]", "", text)
     if "." in t:
@@ -215,6 +232,15 @@ def check_rule(rule: str, text: str, value, value2=None, pointer: str = "", dp: 
 
     try:
         field = quote_field(pointer)
+        if rule == "str_plain":
+            # D-352: a stored string quoted with its dashes in words (the generated outputs carry no en or em dash)
+            if not (isinstance(value, str) and text == plain_dashes(value)):
+                return f"text {text!r} != value {value!r} (dashes in words)"
+            # D-352: a starter bill's provision ids (bills.json lever_settings), quoted as identifiers
+            provision_id = field == "id" and re.fullmatch(r"/variants/[a-z0-9_]+/lever_settings/\d+/id", pointer) is not None
+            if re.search(r"\d", text) and field not in QUOTE_FIELDS and not provision_id:
+                return f"string field {field!r} carries digits but is not a listed quote field"
+            return None
         if rule == "str":
             if not (isinstance(value, str) and text == value):
                 return f"text {text!r} != value {value!r}"
