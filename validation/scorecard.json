@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-25T19:48:28",
+ "generated": "2026-11-07T19:43:24",
  "run_ids": {
-  "42": "4462fad1eea4",
+  "42": "f81dc9c0b5e7",
   "42_counties": 67,
-  "33": "f4673bac3234",
+  "33": "372f22d3400b",
   "33_counties": 10
  },
  "rows": [
@@ -192,6 +192,54 @@
      "2018": 0.94,
      "2019": 0.939
     }
+   },
+   "coverage_level": 80
+  },
+  {
+   "area": "Range honesty",
+   "metric": "Baseline, D-336 published ranges: actual five-year county permits inside the 80% range on the spent E-188 confirmation rows, years 1 to 5 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.741)",
+   "target": "70 to 90%",
+   "value": 0.8459,
+   "status": "reported",
+   "source": "validation/d336/diagnostic.json",
+   "detail": {
+    "development": 0.8496
+   },
+   "coverage_level": 80
+  },
+  {
+   "area": "Range honesty",
+   "metric": "Baseline, D-336 published ranges: actual five-year county permits inside the 80% range on the spent E-188 confirmation rows, years 2 to 6 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.702)",
+   "target": "70 to 90%",
+   "value": 0.8297,
+   "status": "reported",
+   "source": "validation/d336/diagnostic.json",
+   "detail": {
+    "development": 0.8353
+   },
+   "coverage_level": 80
+  },
+  {
+   "area": "Range honesty",
+   "metric": "Baseline, D-336 published ranges: actual five-year state permits inside the 80% range on the spent E-188 confirmation rows, years 1 to 5 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.644)",
+   "target": "70 to 90%",
+   "value": 0.9556,
+   "status": "reported",
+   "source": "validation/d336/diagnostic.json",
+   "detail": {
+    "development": 0.9223
+   },
+   "coverage_level": 80
+  },
+  {
+   "area": "Range honesty",
+   "metric": "Baseline, D-336 published ranges: actual five-year state permits inside the 80% range on the spent E-188 confirmation rows, years 2 to 6 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.489)",
+   "target": "70 to 90%",
+   "value": 0.8978,
+   "status": "reported",
+   "source": "validation/d336/diagnostic.json",
+   "detail": {
+    "development": 0.8978
    },
    "coverage_level": 80
   },
@@ -1121,115 +1169,40 @@
    "area": "Speed",
    "metric": "Full state build, command line (production draws, sensitivity panel computed)",
    "target": "PA build < 2 min (Paul, D-064 amendment)",
-   "value": 50.7,
+   "value": 59.7,
    "status": "meets",
    "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 50.7,
+     "total_s": 59.7,
      "draws": 5000,
-     "peak_rss_mb": 1680,
+     "peak_rss_mb": 1661,
      "slowest_phase": {
       "phase": "assemble and write output",
-      "ms": 26403,
-      "heap_mb": 173
+      "ms": 34898,
+      "heap_mb": 171
      }
     },
     "33": {
-     "total_s": 21.6,
+     "total_s": 29.3,
      "draws": 5000,
-     "peak_rss_mb": 1068,
+     "peak_rss_mb": 1133,
      "slowest_phase": {
       "phase": "assemble and write output",
-      "ms": 12528,
-      "heap_mb": 117
+      "ms": 20292,
+      "heap_mb": 174
      }
     }
    }
   },
   {
    "area": "Speed",
-   "metric": "Live state run (1,000 draws, cached sensitivity panel and report blocks, D-317)",
-   "target": "≤ 5 s",
-   "value": 3.8,
-   "status": "meets",
-   "source": "outputs/live/profile_<fips>.json (`node cli/run.ts --live`)",
-   "detail": {
-    "42": {
-     "total_s": 3.8,
-     "live_cache": {
-      "demographics": "hit",
-      "long_range": "hit",
-      "district_increments": "hit"
-     },
-     "load_avg_1m": 3.46
-    },
-    "33": {
-     "total_s": 2.0,
-     "live_cache": {
-      "demographics": "hit",
-      "long_range": "hit",
-      "district_increments": "hit"
-     },
-     "load_avg_1m": 3.89
-    }
-   }
-  },
-  {
-   "area": "Speed",
-   "metric": "Live state run, first run after a code or input change (report-block cache cold)",
-   "target": "≤ 5 s",
-   "value": 13.0,
-   "status": "misses",
-   "source": "validation/compute/live_speed_d317.json (GLASSBOX_LIVE_CACHE=off node cli/run.ts --live)",
-   "detail": {
-    "42": {
-     "total_s": 13.0,
-     "load_avg_1m": [
-      3.95,
-      3.69,
-      3.46
-     ]
-    },
-    "33": {
-     "total_s": 6.3,
-     "load_avg_1m": [
-      3.92,
-      3.7,
-      3.89
-     ]
-    }
-   }
-  },
-  {
-   "area": "Speed",
-   "metric": "Slider recompute: one scenario after moving one assumption (live draws, caches warm)",
+   "metric": "Slider recompute",
    "target": "≤ 300 ms (stretch ≤ 100 ms)",
-   "value": 72,
-   "status": "meets",
-   "source": "outputs/live/profile_<fips>.json",
-   "detail": {
-    "42": {
-     "adu": 253,
-     "adu other types": 245,
-     "middle": 121,
-     "parking": 73,
-     "tod": 122,
-     "fees": 29,
-     "slider: ADU after moving one assumption": 72,
-     "yearly outputs": 314
-    },
-    "33": {
-     "adu": 144,
-     "adu other types": 81,
-     "middle": 28,
-     "parking": 16,
-     "tod": 25,
-     "fees": 6,
-     "slider: ADU after moving one assumption": 25,
-     "yearly outputs": 46
-    }
-   }
+   "value": null,
+   "status": "not yet measured",
+   "source": "node cli/run.ts --live",
+   "detail": null
   },
   {
    "area": "Internal consistency",

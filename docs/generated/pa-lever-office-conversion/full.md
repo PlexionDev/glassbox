@@ -3,7 +3,7 @@
 
 # Pennsylvania: Office-to-residential conversion with a capped gap grant, estimated effect relative to no conversion programme, <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span>–<span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span>
 
-Policy lever brief (one variant shown; others in the run JSON) · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">74467d0045cb</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span>
+Policy lever brief (one variant shown; others in the run JSON) · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">521b107879fd</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span>
 
 ## Bottom line
 
@@ -11,7 +11,7 @@ Policy lever brief (one variant shown; others in the run JSON) · Glassbox · ru
 
 
 
-These homes are outside the building-permit count; current-law permits over the same years are <span class="n" data-src="run" data-path="/baseline/five_year_total/p10" data-rule="sig2">120,000</span>–<span class="n" data-src="run" data-path="/baseline/five_year_total/p90" data-rule="sig2">170,000</span>.
+These homes are outside the building-permit count; current-law permits over the same years are <span class="n" data-src="run" data-path="/baseline/five_year_total/p10" data-rule="sig2">79,000</span>–<span class="n" data-src="run" data-path="/baseline/five_year_total/p90" data-rule="sig2">210,000</span>.
 
 Economic conditions: typical. The <span class="k" data-lit="def">10-year</span> Treasury is held at <span class="n" data-src="run" data-path="/treasury_10y_used/pct" data-rule="dp1">4.3</span>% (its <span class="n" data-src="run" data-path="/treasury_10y_used/year" data-rule="exact">2025</span> average) and construction costs grow at the pace of home values (a gap of <span class="n" data-src="run" data-path="/conditions/cost_to_value_drift_pct" data-rule="exact">0</span>% a year). The estimate compares policies under a chosen economy; it does not forecast the cycle.
 
@@ -183,7 +183,7 @@ Assumption files: <span class="n" data-src="run" data-path="/assumptions_version
 
 ## Reproduce and edit
 
-Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">74467d0045cb</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">b67b851601879d76</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp</span></code>.
+<span class="n" data-src="run" data-path="/baseline/ranges/label" data-rule="str">Ranges: D-336, adopted after the E-188 confirmation result; not independently confirmed; being tested on 2026 year-to-date permits (E-189).</span> Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">521b107879fd</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">35857c77dd65bca8</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp</span></code>.
 
 Data mode: <span class="n" data-src="run" data-path="/reproduce/data_mode" data-rule="str">mixed</span>. <span class="n" data-src="run" data-path="/reproduce/note" data-rule="str">Live downloads can change when publishers revise data; the table checksums show whether yours match.</span>
 

@@ -2139,7 +2139,8 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     doc.add("p", ["The baseline (current law, no policy change) and all five benchmark scenarios of the challenge, statewide, over ",
                   *years(c), ", for Pennsylvania (the showcase state, with its pending bills) and New Hampshire. Under current law, ",
                   *c.rng("run", b), " homes are likely to be permitted in Pennsylvania (central ", c.n("run", b + "/p50"), ") and ",
-                  *c.rng("nh", b), " in New Hampshire (central ", c.n("nh", b + "/p50"), "), ", Lit("interval", "80%"), " ranges."])
+                  *c.rng("nh", b), " in New Hampshire (central ", c.n("nh", b + "/p50"), "), ", Lit("interval", "80%"), " ranges. ",
+                  c.n("run", "/baseline/ranges/label", "str")])  # D-336: the label every range carries
     doc.add("ul", [[SCEN[k]["title"], ": ", *SCEN[k]["defn"](c, "run", scen_index(c, "run", k)), "."] for k in SCEN_ORDER])
     doc.add("p", ["State-specific scenarios: four pending Pennsylvania bills, each run from its printed text (table below)."])
 
@@ -2534,6 +2535,8 @@ def print_pdfs(paths: list[str]) -> list[str]:
             cmd = [exe, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
                    "--disable-background-networking", "--disable-component-update", "--disable-sync",
                    "--disable-extensions", f"--user-data-dir={profile}/{len(printed)}", "--no-pdf-header-footer",
+                   # no stored credentials are needed: keep macOS Chromium away from the login keychain (no password prompt)
+                   "--use-mock-keychain", "--password-store=basic",
                    f"--print-to-pdf={ROOT / pdf_rel}", (ROOT / rel).as_uri()]
             target = ROOT / pdf_rel
             target.unlink(missing_ok=True)

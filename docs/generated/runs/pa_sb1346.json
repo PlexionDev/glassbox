@@ -694,9 +694,12 @@
  ],
  "baseline": {
   "five_year_total": {
-   "p10": 120694,
+   "p10": 79293,
    "p50": 138620,
-   "p90": 169533
+   "p90": 211867
+  },
+  "ranges": {
+   "label": "Ranges: D-336, adopted after the E-188 confirmation result; not independently confirmed; being tested on 2026 year-to-date permits (E-189)."
   }
  },
  "conditions": {
@@ -3379,7 +3382,7 @@
   },
   "command": "make setup && make data-live && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
   "panel_flags": "[[\"adu-headline\",\"all_types\"],[\"allow-rail-only-tod\",false],[\"approval-clock\",\"pa_sb1346\"],[\"exclude-places\",\"4260000:42101,4261000:42003\"],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"42\"],[\"without-placements-line\",false]]",
-  "model_code_sha256": "b67b851601879d76",
+  "model_code_sha256": "35857c77dd65bca8",
   "district_basis_places": [
    "4260000:42101",
    "4261000:42003"
@@ -3579,7 +3582,7 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "acb1185a4579",
+ "run_id": "ccf4a955fc5e",
  "scenarios": [
   {
    "current_law_alone_five_year": {
@@ -3627,7 +3630,7 @@
   }
  ],
  "sensitivity": {
-  "cache": "outputs/cache/sensitivity_42_9c6e623e799cbecc.json",
+  "cache": "outputs/cache/sensitivity_42_7c025b405cba35aa.json",
   "computed_for": "[[\"adu-headline\",\"all_types\"],[\"allow-rail-only-tod\",false],[\"approval-clock\",\"pa_sb1346\"],[\"exclude-places\",\"4260000:42101,4261000:42003\"],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"42\"],[\"without-placements-line\",false]]",
   "scenarios": {
    "adu": {
@@ -3973,8 +3976,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 9321686,
-  "full_run_sha256": "3e86bcc667e8233fae5ae27a0a31aa0992319af97da0aba126c2f11e85a438a4",
+  "full_run_bytes": 13803720,
+  "full_run_sha256": "450d16a625f81686d040f2c12147b486d878a424e7531bb377b16b10c14bd49a",
   "remake": "make briefs-runs"
  }
 }

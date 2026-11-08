@@ -685,9 +685,12 @@
  ],
  "baseline": {
   "five_year_total": {
-   "p10": 120694,
+   "p10": 79293,
    "p50": 138620,
-   "p90": 169533
+   "p90": 211867
+  },
+  "ranges": {
+   "label": "Ranges: D-336, adopted after the E-188 confirmation result; not independently confirmed; being tested on 2026 year-to-date permits (E-189)."
   }
  },
  "conditions": {
@@ -3462,7 +3465,7 @@
   },
   "command": "make setup && make data-live && node cli/run.ts --state 42 --adu-headline all_types",
   "panel_flags": "[[\"adu-headline\",\"all_types\"],[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"42\"],[\"without-placements-line\",false]]",
-  "model_code_sha256": "b67b851601879d76",
+  "model_code_sha256": "35857c77dd65bca8",
   "district_basis_places": [
    "4260000:42101",
    "4261000:42003"
@@ -3662,7 +3665,7 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "6407800d04a5",
+ "run_id": "03841d38dacc",
  "scenarios": [
   {
    "current_law_alone_five_year": {
@@ -3710,7 +3713,7 @@
   }
  ],
  "sensitivity": {
-  "cache": "outputs/cache/sensitivity_42_86da565c053dd492.json",
+  "cache": "outputs/cache/sensitivity_42_2f24336deaf47364.json",
   "computed_for": "[[\"adu-headline\",\"all_types\"],[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"42\"],[\"without-placements-line\",false]]",
   "scenarios": {
    "adu": {
@@ -4056,8 +4059,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 9218770,
-  "full_run_sha256": "9360dcff9ab8d05e9e81c6d2373ac3cd8896cca1efe1146d181c7d702f3c5706",
+  "full_run_bytes": 13270235,
+  "full_run_sha256": "1d78c4996db645fffe203d945fea0f4f7c4e525714f1d280d120d6c847eb1505",
   "remake": "make briefs-runs"
  }
 }

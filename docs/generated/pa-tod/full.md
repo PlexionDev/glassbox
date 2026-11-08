@@ -3,7 +3,7 @@
 
 # Pennsylvania: Transit-oriented benchmark, homes likely to be permitted relative to current law, <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span>–<span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span>
 
-Reform brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">4462fad1eea4</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span>
+Reform brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">f81dc9c0b5e7</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span>
 
 ## Bottom line
 
@@ -11,7 +11,7 @@ Reform brief · Glassbox · run <code><span class="n" data-src="run" data-path="
 
 
 
-Under current law, <span class="n" data-src="run" data-path="/baseline/five_year_total/p10" data-rule="sig2">120,000</span>–<span class="n" data-src="run" data-path="/baseline/five_year_total/p90" data-rule="sig2">170,000</span> homes are likely to be permitted over the same years (central estimate <span class="n" data-src="run" data-path="/baseline/five_year_total/p50" data-rule="sig2">140,000</span>); the central estimate above is <span class="n" data-src="run" data-path="/scenarios/3/increment_vs_baseline/five_year_total/p50" data-rule="pct_of" data-path2="/baseline/five_year_total/p50" data-dp="1">8.2%</span> of that.
+Under current law, <span class="n" data-src="run" data-path="/baseline/five_year_total/p10" data-rule="sig2">79,000</span>–<span class="n" data-src="run" data-path="/baseline/five_year_total/p90" data-rule="sig2">210,000</span> homes are likely to be permitted over the same years (central estimate <span class="n" data-src="run" data-path="/baseline/five_year_total/p50" data-rule="sig2">140,000</span>); the central estimate above is <span class="n" data-src="run" data-path="/scenarios/3/increment_vs_baseline/five_year_total/p50" data-rule="pct_of" data-path2="/baseline/five_year_total/p50" data-dp="1">8.2%</span> of that.
 
 Economic conditions: typical. The <span class="k" data-lit="def">10-year</span> Treasury is held at <span class="n" data-src="run" data-path="/treasury_10y_used/pct" data-rule="dp1">4.3</span>% (its <span class="n" data-src="run" data-path="/treasury_10y_used/year" data-rule="exact">2025</span> average) and construction costs grow at the pace of home values (a gap of <span class="n" data-src="run" data-path="/conditions/cost_to_value_drift_pct" data-rule="exact">0</span>% a year). The estimate compares policies under a chosen economy; it does not forecast the cycle.
 
@@ -227,7 +227,7 @@ Assumption files: <span class="n" data-src="run" data-path="/assumptions_version
 
 ## Reproduce and edit
 
-Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">4462fad1eea4</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">b67b851601879d76</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42</span></code>.
+<span class="n" data-src="run" data-path="/baseline/ranges/label" data-rule="str">Ranges: D-336, adopted after the E-188 confirmation result; not independently confirmed; being tested on 2026 year-to-date permits (E-189).</span> Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">f81dc9c0b5e7</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">35857c77dd65bca8</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42</span></code>.
 
 Data mode: <span class="n" data-src="run" data-path="/reproduce/data_mode" data-rule="str">mixed</span>. <span class="n" data-src="run" data-path="/reproduce/note" data-rule="str">Live downloads can change when publishers revise data; the table checksums show whether yours match.</span>
 
