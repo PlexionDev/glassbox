@@ -28,59 +28,43 @@
    ]
   },
   "PA": {
-   "n": 6,
-   "sibling_median": 0.748,
-   "sibling_min": 0.537,
+   "n": 4,
+   "sibling_median": 0.772,
+   "sibling_min": 0.713,
    "sibling_max": 0.838,
-   "typical_abs_error": 0.045,
-   "worst_abs_error": 0.221,
+   "typical_abs_error": 0.049,
+   "worst_abs_error": 0.08,
    "counties": [
     {
      "geoid": "42017",
      "county": "Bucks County",
      "actual": 0.838,
-     "predicted_from_others": 0.739,
-     "error": 0.099,
+     "predicted_from_others": 0.758,
+     "error": 0.08,
      "confidence": "low"
     },
     {
      "geoid": "42091",
      "county": "Montgomery County",
      "actual": 0.785,
-     "predicted_from_others": 0.739,
-     "error": 0.046,
+     "predicted_from_others": 0.758,
+     "error": 0.027,
      "confidence": "low"
     },
     {
      "geoid": "42027",
      "county": "Centre County",
      "actual": 0.758,
-     "predicted_from_others": 0.739,
-     "error": 0.019,
+     "predicted_from_others": 0.785,
+     "error": -0.027,
      "confidence": "medium-low"
-    },
-    {
-     "geoid": "42109",
-     "county": "Snyder County",
-     "actual": 0.537,
-     "predicted_from_others": 0.758,
-     "error": -0.221,
-     "confidence": "low"
-    },
-    {
-     "geoid": "42119",
-     "county": "Union County",
-     "actual": 0.739,
-     "predicted_from_others": 0.758,
-     "error": -0.019,
-     "confidence": "low"
     },
     {
      "geoid": "42101",
      "county": "Philadelphia County",
      "actual": 0.713,
-     "predicted_from_others": 0.758,
-     "error": -0.045,
+     "predicted_from_others": 0.785,
+     "error": -0.072,
      "confidence": "high"
     }
    ]
@@ -354,18 +338,18 @@
  },
  "hide_one_state": {
   "all": {
-   "n": 40,
-   "typical_abs": 0.239,
-   "rmse": 0.394,
-   "p10": -0.726,
-   "p90": 0.239
-  },
-  "county": {
    "n": 38,
    "typical_abs": 0.224,
-   "rmse": 0.3856,
-   "p10": -0.726,
-   "p90": 0.224
+   "rmse": 0.4135,
+   "p10": -0.75,
+   "p90": 0.218
+  },
+  "county": {
+   "n": 36,
+   "typical_abs": 0.224,
+   "rmse": 0.4062,
+   "p10": -0.75,
+   "p90": 0.218
   },
   "town": {
    "n": 2,
@@ -407,26 +391,6 @@
    "test": "hide-one-state"
   },
   {
-   "key": "42109",
-   "place": "Snyder County",
-   "state": "PA",
-   "unit": "county",
-   "actual": 0.537,
-   "predicted": 0.643,
-   "error": -0.106,
-   "test": "hide-one-state"
-  },
-  {
-   "key": "42119",
-   "place": "Union County",
-   "state": "PA",
-   "unit": "county",
-   "actual": 0.739,
-   "predicted": 0.643,
-   "error": 0.096,
-   "test": "hide-one-state"
-  },
-  {
    "key": "42101",
    "place": "Philadelphia County",
    "state": "PA",
@@ -442,8 +406,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.022,
-   "predicted": 0.748,
-   "error": -0.726,
+   "predicted": 0.772,
+   "error": -0.75,
    "test": "hide-one-state"
   },
   {
@@ -452,8 +416,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.005,
-   "predicted": 0.748,
-   "error": -0.743,
+   "predicted": 0.772,
+   "error": -0.767,
    "test": "hide-one-state"
   },
   {
@@ -462,8 +426,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.234,
-   "predicted": 0.748,
-   "error": -0.514,
+   "predicted": 0.772,
+   "error": -0.538,
    "test": "hide-one-state"
   },
   {
@@ -472,8 +436,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.949,
-   "predicted": 0.748,
-   "error": 0.201,
+   "predicted": 0.772,
+   "error": 0.177,
    "test": "hide-one-state"
   },
   {
@@ -482,8 +446,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.535,
-   "predicted": 0.748,
-   "error": -0.213,
+   "predicted": 0.772,
+   "error": -0.237,
    "test": "hide-one-state"
   },
   {
@@ -492,8 +456,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.684,
-   "predicted": 0.748,
-   "error": -0.064,
+   "predicted": 0.772,
+   "error": -0.088,
    "test": "hide-one-state"
   },
   {
@@ -502,8 +466,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.047,
-   "predicted": 0.748,
-   "error": -0.701,
+   "predicted": 0.772,
+   "error": -0.725,
    "test": "hide-one-state"
   },
   {
@@ -512,8 +476,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.703,
-   "predicted": 0.748,
-   "error": -0.045,
+   "predicted": 0.772,
+   "error": -0.069,
    "test": "hide-one-state"
   },
   {
@@ -522,8 +486,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.014,
-   "predicted": 0.748,
-   "error": -0.734,
+   "predicted": 0.772,
+   "error": -0.758,
    "test": "hide-one-state"
   },
   {
@@ -532,8 +496,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.911,
-   "predicted": 0.748,
-   "error": 0.163,
+   "predicted": 0.772,
+   "error": 0.139,
    "test": "hide-one-state"
   },
   {
@@ -542,8 +506,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.911,
-   "predicted": 0.748,
-   "error": 0.163,
+   "predicted": 0.772,
+   "error": 0.139,
    "test": "hide-one-state"
   },
   {
@@ -552,8 +516,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.875,
-   "predicted": 0.748,
-   "error": 0.127,
+   "predicted": 0.772,
+   "error": 0.103,
    "test": "hide-one-state"
   },
   {
@@ -562,8 +526,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.015,
-   "predicted": 0.748,
-   "error": -0.733,
+   "predicted": 0.772,
+   "error": -0.757,
    "test": "hide-one-state"
   },
   {
@@ -572,8 +536,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.773,
-   "predicted": 0.748,
-   "error": 0.025,
+   "predicted": 0.772,
+   "error": 0.001,
    "test": "hide-one-state"
   },
   {
@@ -582,8 +546,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.114,
-   "predicted": 0.748,
-   "error": -0.634,
+   "predicted": 0.772,
+   "error": -0.658,
    "test": "hide-one-state"
   },
   {
@@ -592,8 +556,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.796,
-   "predicted": 0.748,
-   "error": 0.048,
+   "predicted": 0.772,
+   "error": 0.024,
    "test": "hide-one-state"
   },
   {
@@ -602,8 +566,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.996,
-   "predicted": 0.748,
-   "error": 0.248,
+   "predicted": 0.772,
+   "error": 0.224,
    "test": "hide-one-state"
   },
   {
@@ -612,8 +576,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.972,
-   "predicted": 0.748,
-   "error": 0.224,
+   "predicted": 0.772,
+   "error": 0.2,
    "test": "hide-one-state"
   },
   {
@@ -622,8 +586,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.997,
-   "predicted": 0.748,
-   "error": 0.249,
+   "predicted": 0.772,
+   "error": 0.225,
    "test": "hide-one-state"
   },
   {
@@ -632,8 +596,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.145,
-   "predicted": 0.748,
-   "error": -0.603,
+   "predicted": 0.772,
+   "error": -0.627,
    "test": "hide-one-state"
   },
   {
@@ -642,8 +606,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.99,
-   "predicted": 0.748,
-   "error": 0.242,
+   "predicted": 0.772,
+   "error": 0.218,
    "test": "hide-one-state"
   },
   {
@@ -652,8 +616,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.173,
-   "predicted": 0.748,
-   "error": -0.575,
+   "predicted": 0.772,
+   "error": -0.599,
    "test": "hide-one-state"
   },
   {
@@ -662,8 +626,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.894,
-   "predicted": 0.748,
-   "error": 0.146,
+   "predicted": 0.772,
+   "error": 0.122,
    "test": "hide-one-state"
   },
   {
@@ -672,8 +636,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.603,
-   "predicted": 0.748,
-   "error": -0.145,
+   "predicted": 0.772,
+   "error": -0.169,
    "test": "hide-one-state"
   },
   {
@@ -682,8 +646,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.022,
-   "predicted": 0.748,
-   "error": -0.726,
+   "predicted": 0.772,
+   "error": -0.75,
    "test": "hide-one-state"
   },
   {
@@ -692,8 +656,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.996,
-   "predicted": 0.748,
-   "error": 0.248,
+   "predicted": 0.772,
+   "error": 0.224,
    "test": "hide-one-state"
   },
   {
@@ -702,8 +666,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.29,
-   "predicted": 0.748,
-   "error": -0.458,
+   "predicted": 0.772,
+   "error": -0.482,
    "test": "hide-one-state"
   },
   {
@@ -712,8 +676,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.482,
-   "predicted": 0.748,
-   "error": -0.266,
+   "predicted": 0.772,
+   "error": -0.29,
    "test": "hide-one-state"
   },
   {
@@ -722,8 +686,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.497,
-   "predicted": 0.748,
-   "error": -0.251,
+   "predicted": 0.772,
+   "error": -0.275,
    "test": "hide-one-state"
   },
   {
@@ -732,8 +696,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.924,
-   "predicted": 0.748,
-   "error": 0.176,
+   "predicted": 0.772,
+   "error": 0.152,
    "test": "hide-one-state"
   },
   {
@@ -742,8 +706,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.402,
-   "predicted": 0.748,
-   "error": -0.346,
+   "predicted": 0.772,
+   "error": -0.37,
    "test": "hide-one-state"
   },
   {
@@ -752,8 +716,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.91,
-   "predicted": 0.748,
-   "error": 0.162,
+   "predicted": 0.772,
+   "error": 0.138,
    "test": "hide-one-state"
   },
   {

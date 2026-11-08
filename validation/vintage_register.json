@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 558,
-  "inputs_used_by_tests": 395,
-  "used_dated": 395,
+  "inputs_registered": 559,
+  "inputs_used_by_tests": 396,
+  "used_dated": 396,
   "used_undated": 0,
-  "registered_dated": 558,
+  "registered_dated": 559,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -52,6 +52,10 @@
    ],
    [
     "param:range_independence",
+    33
+   ],
+   [
+    "param:range_model_d336",
     33
    ],
    [
@@ -125,10 +129,6 @@
    [
     "param:adu_types_eligible_interior",
     32
-   ],
-   [
-    "param:adu_types_rent_ratio_attached",
-    32
    ]
   ]
  },
@@ -142,7 +142,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 10,
-      "late": 12,
+      "late": 13,
       "revised_current": 0,
       "undated": 0
      },
@@ -153,6 +153,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -168,7 +169,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 10,
-      "late": 12,
+      "late": 13,
       "revised_current": 0,
       "undated": 0
      },
@@ -179,6 +180,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -194,7 +196,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 11,
+      "late": 12,
       "revised_current": 0,
       "undated": 0
      },
@@ -205,6 +207,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -219,7 +222,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 11,
+      "late": 12,
       "revised_current": 0,
       "undated": 0
      },
@@ -230,6 +233,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -244,7 +248,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 11,
+      "late": 12,
       "revised_current": 0,
       "undated": 0
      },
@@ -255,6 +259,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -269,7 +274,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 11,
+      "late": 12,
       "revised_current": 0,
       "undated": 0
      },
@@ -280,6 +285,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -294,7 +300,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 11,
+      "late": 12,
       "revised_current": 0,
       "undated": 0
      },
@@ -305,6 +311,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -319,7 +326,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 11,
+      "late": 12,
       "revised_current": 0,
       "undated": 0
      },
@@ -330,6 +337,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -353,6 +361,7 @@
     "param:trend_damping",
     "param:shock_cap_log",
     "param:range_independence",
+    "param:range_model_d336",
     "param:mean_reversion_halfwidth",
     "param:anchor_weight",
     "param:anchor_pooling_k",
@@ -372,7 +381,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 10,
+      "late": 11,
       "revised_current": 0,
       "undated": 0
      },
@@ -382,6 +391,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -396,7 +406,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 10,
+      "late": 11,
       "revised_current": 0,
       "undated": 0
      },
@@ -406,6 +416,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -420,7 +431,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 10,
+      "late": 11,
       "revised_current": 0,
       "undated": 0
      },
@@ -430,6 +441,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -452,6 +464,7 @@
     "param:trend_damping",
     "param:shock_cap_log",
     "param:range_independence",
+    "param:range_model_d336",
     "param:mean_reversion_halfwidth",
     "param:anchor_weight",
     "param:anchor_pooling_k",
@@ -471,7 +484,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 10,
-      "late": 12,
+      "late": 13,
       "revised_current": 0,
       "undated": 0
      },
@@ -482,6 +495,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -497,7 +511,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 10,
-      "late": 12,
+      "late": 13,
       "revised_current": 0,
       "undated": 0
      },
@@ -508,6 +522,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -523,7 +538,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 10,
-      "late": 12,
+      "late": 13,
       "revised_current": 0,
       "undated": 0
      },
@@ -534,6 +549,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -549,7 +565,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 10,
-      "late": 12,
+      "late": 13,
       "revised_current": 0,
       "undated": 0
      },
@@ -560,6 +576,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -575,7 +592,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 10,
-      "late": 12,
+      "late": 13,
       "revised_current": 0,
       "undated": 0
      },
@@ -586,6 +603,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -601,7 +619,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 10,
-      "late": 12,
+      "late": 13,
       "revised_current": 0,
       "undated": 0
      },
@@ -612,6 +630,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -627,7 +646,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 10,
-      "late": 12,
+      "late": 13,
       "revised_current": 0,
       "undated": 0
      },
@@ -638,6 +657,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -653,7 +673,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 11,
+      "late": 12,
       "revised_current": 0,
       "undated": 0
      },
@@ -664,6 +684,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -678,7 +699,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 11,
+      "late": 12,
       "revised_current": 0,
       "undated": 0
      },
@@ -689,6 +710,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -703,7 +725,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 11,
+      "late": 12,
       "revised_current": 0,
       "undated": 0
      },
@@ -714,6 +736,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -728,7 +751,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 11,
+      "late": 12,
       "revised_current": 0,
       "undated": 0
      },
@@ -739,6 +762,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -753,7 +777,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 11,
+      "late": 12,
       "revised_current": 0,
       "undated": 0
      },
@@ -764,6 +788,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -778,7 +803,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 11,
+      "late": 12,
       "revised_current": 0,
       "undated": 0
      },
@@ -789,6 +814,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -803,7 +829,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 11,
+      "late": 12,
       "revised_current": 0,
       "undated": 0
      },
@@ -814,6 +840,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -828,7 +855,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 11,
+      "late": 12,
       "revised_current": 0,
       "undated": 0
      },
@@ -839,6 +866,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -853,7 +881,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 11,
-      "late": 11,
+      "late": 12,
       "revised_current": 0,
       "undated": 0
      },
@@ -864,6 +892,7 @@
       "param:fit_window_years",
       "param:mean_reversion_halfwidth",
       "param:range_independence",
+      "param:range_model_d336",
       "param:shock_cap_log",
       "param:start_level_years",
       "param:trend_damping",
@@ -887,6 +916,7 @@
     "param:trend_damping",
     "param:shock_cap_log",
     "param:range_independence",
+    "param:range_model_d336",
     "param:mean_reversion_halfwidth",
     "param:anchor_weight",
     "param:anchor_pooling_k",
@@ -1071,6 +1101,7 @@
       "param:ptax_tau2_floor",
       "param:ptax_top_code",
       "param:range_independence",
+      "param:range_model_d336",
       "param:rate_passthrough",
       "param:risk_premium_small_builder",
       "param:seed",
@@ -1127,7 +1158,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 18,
-      "late": 196,
+      "late": 197,
       "revised_current": 4,
       "undated": 0
      },
@@ -1289,6 +1320,7 @@
       "param:ptax_tau2_floor",
       "param:ptax_top_code",
       "param:range_independence",
+      "param:range_model_d336",
       "param:rate_passthrough",
       "param:risk_premium_small_builder",
       "param:share_penciling_now",
@@ -1506,6 +1538,7 @@
       "param:ptax_tau2_floor",
       "param:ptax_top_code",
       "param:range_independence",
+      "param:range_model_d336",
       "param:rate_passthrough",
       "param:risk_premium_small_builder",
       "param:seed",
@@ -1562,7 +1595,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 19,
-      "late": 195,
+      "late": 196,
       "revised_current": 4,
       "undated": 0
      },
@@ -1724,6 +1757,7 @@
       "param:ptax_tau2_floor",
       "param:ptax_top_code",
       "param:range_independence",
+      "param:range_model_d336",
       "param:rate_passthrough",
       "param:risk_premium_small_builder",
       "param:share_penciling_now",
@@ -1940,6 +1974,7 @@
       "param:ptax_tau2_floor",
       "param:ptax_top_code",
       "param:range_independence",
+      "param:range_model_d336",
       "param:rate_passthrough",
       "param:risk_premium_small_builder",
       "param:seed",
@@ -1996,7 +2031,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 18,
-      "late": 196,
+      "late": 197,
       "revised_current": 4,
       "undated": 0
      },
@@ -2158,6 +2193,7 @@
       "param:ptax_tau2_floor",
       "param:ptax_top_code",
       "param:range_independence",
+      "param:range_model_d336",
       "param:rate_passthrough",
       "param:risk_premium_small_builder",
       "param:share_penciling_now",
@@ -2375,6 +2411,7 @@
       "param:ptax_tau2_floor",
       "param:ptax_top_code",
       "param:range_independence",
+      "param:range_model_d336",
       "param:rate_passthrough",
       "param:risk_premium_small_builder",
       "param:seed",
@@ -2431,7 +2468,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 19,
-      "late": 195,
+      "late": 196,
       "revised_current": 4,
       "undated": 0
      },
@@ -2593,6 +2630,7 @@
       "param:ptax_tau2_floor",
       "param:ptax_top_code",
       "param:range_independence",
+      "param:range_model_d336",
       "param:rate_passthrough",
       "param:risk_premium_small_builder",
       "param:share_penciling_now",
@@ -2860,6 +2898,7 @@
       "param:ptax_tau2_floor",
       "param:ptax_top_code",
       "param:range_independence",
+      "param:range_model_d336",
       "param:rate_passthrough",
       "param:risk_premium_small_builder",
       "param:seed",
@@ -2917,7 +2956,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 16,
-      "late": 250,
+      "late": 251,
       "revised_current": 4,
       "undated": 0
      },
@@ -3133,6 +3172,7 @@
       "param:ptax_tau2_floor",
       "param:ptax_top_code",
       "param:range_independence",
+      "param:range_model_d336",
       "param:rate_passthrough",
       "param:risk_premium_small_builder",
       "param:share_penciling_now",
@@ -3350,6 +3390,7 @@
       "param:ptax_tau2_floor",
       "param:ptax_top_code",
       "param:range_independence",
+      "param:range_model_d336",
       "param:rate_passthrough",
       "param:risk_premium_small_builder",
       "param:seed",
@@ -3406,7 +3447,7 @@
      "strict_eligible": false,
      "counts": {
       "strict": 18,
-      "late": 196,
+      "late": 197,
       "revised_current": 4,
       "undated": 0
      },
@@ -3570,6 +3611,7 @@
       "param:ptax_tau2_floor",
       "param:ptax_top_code",
       "param:range_independence",
+      "param:range_model_d336",
       "param:rate_passthrough",
       "param:risk_premium_small_builder",
       "param:share_penciling_now",
@@ -8988,9 +9030,9 @@
      "revised_history": 1
     },
     "production_yaml_not_overlaid": {
-     "n": 181,
+     "n": 182,
      "as_published": 0,
-     "revised_history": 181
+     "revised_history": 182
     }
    },
    "fits_used_as_is": [
@@ -9235,9 +9277,9 @@
      "revised_history": 0
     },
     "production_yaml_not_overlaid": {
-     "n": 182,
+     "n": 183,
      "as_published": 0,
-     "revised_history": 182
+     "revised_history": 183
     }
    },
    "fits_used_as_is": [
@@ -10622,9 +10664,9 @@
    "file": "assumptions/eligibility.yaml",
    "evidence_grade": "derived",
    "url": null,
-   "set_in_repository": "2026-10-15",
+   "set_in_repository": "2026-11-07",
    "archive": "assumptions/eligibility.yaml (git history)",
-   "release_date": "2026-10-15",
+   "release_date": "2026-11-07",
    "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
   },
   "param:eligible_k_suburban": {
@@ -10633,9 +10675,9 @@
    "file": "assumptions/eligibility.yaml",
    "evidence_grade": "derived",
    "url": null,
-   "set_in_repository": "2026-10-15",
+   "set_in_repository": "2026-11-07",
    "archive": "assumptions/eligibility.yaml (git history)",
-   "release_date": "2026-10-15",
+   "release_date": "2026-11-07",
    "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
   },
   "param:eligible_k_urban": {
@@ -10644,9 +10686,9 @@
    "file": "assumptions/eligibility.yaml",
    "evidence_grade": "derived",
    "url": null,
-   "set_in_repository": "2026-10-15",
+   "set_in_repository": "2026-11-07",
    "archive": "assumptions/eligibility.yaml (git history)",
-   "release_date": "2026-10-15",
+   "release_date": "2026-11-07",
    "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
   },
   "param:eligible_lot_state_pooling": {
@@ -13146,10 +13188,10 @@
    "file": "assumptions/levers/office_conversion.yaml",
    "evidence_grade": "sourced",
    "url": null,
-   "set_in_repository": "2026-10-17",
+   "set_in_repository": "2026-11-07",
    "archive": "assumptions/levers/office_conversion.yaml (git history)",
    "cited_year_without_url": 2026,
-   "release_date": "2026-10-17",
+   "release_date": "2026-11-07",
    "release_basis": "value set in this repository (last_reviewed); its citation names 2026 but gives no URL"
   },
   "param:oc_stock_share_philadelphia": {
@@ -13412,6 +13454,18 @@
    "cited_year_without_url": 2019,
    "release_date": "2026-10-16",
    "release_basis": "value set in this repository (last_reviewed); its citation names 2019 but gives no URL"
+  },
+  "param:range_model_d336": {
+   "id": "param:range_model_d336",
+   "kind": "parameter",
+   "file": "assumptions/baseline.yaml",
+   "evidence_grade": "rule",
+   "url": null,
+   "set_in_repository": "2026-11-07",
+   "archive": "assumptions/baseline.yaml (git history)",
+   "cited_year_without_url": 2026,
+   "release_date": "2026-11-07",
+   "release_basis": "value set in this repository (last_reviewed); its citation names 2026 but gives no URL"
   },
   "param:rate_passthrough": {
    "id": "param:rate_passthrough",

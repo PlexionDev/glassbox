@@ -469,7 +469,7 @@ clean:
 # Part A eligible-lot stack, next version beside freeze-3 (E-185; D-319). Downloads through the terms and robots guard
 # (pipeline/parta/fetch.py; registration §7), development-county count queries only (the refusing reader blocks test
 # counties until the E-185 scoring commit), proxies fitted on development counties, then the L0-L8 funnel ->
-# validation/parta/next_version/funnel_pa.json. Not part of `make data`, `make app` or freeze-3; E-185 is not scored here.
+# validation/parta/next_version/funnel_pa.json. Not part of `make data`, `make app` or freeze-3; E-185 is not scored here (deferred, D-334).
 parta:
 	uv run --frozen python -m pipeline.parta.fetch
 	uv run --frozen python -m pipeline.parta.blocks

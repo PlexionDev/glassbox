@@ -1118,17 +1118,17 @@
      "horizon": "current",
      "breakdown": "eligible lots, hide-one-county",
      "source": "validation/eligible_lots_validation.json lot_count.production_ranges (training counties; locked counties excluded)",
-     "n_obs": 193,
+     "n_obs": 190,
      "n_independent_cases": 9,
      "n_folds": null,
-     "coverage_80": 0.793,
+     "coverage_80": 0.795,
      "ci95_80": [
-      0.74,
-      0.879
+      0.741,
+      0.887
      ],
-     "coverage_50": 0.534,
+     "coverage_50": 0.537,
      "ci95_50": [
-      0.419,
+      0.424,
       0.714
      ],
      "median_width_abs": null,
@@ -1149,7 +1149,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "insufficient evidence: support not recorded (rows 193 of 100; clusters 9 of 10; independent periods not recorded of 3)",
+       "80": "insufficient evidence: support not recorded (rows 190 of 100; clusters 9 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1159,18 +1159,18 @@
      "horizon": "current",
      "breakdown": "lot room, hide-one-county (share points)",
      "source": "validation/eligible_lots_validation.json (training counties; locked counties excluded)",
-     "n_obs": 199,
+     "n_obs": 197,
      "n_independent_cases": 9,
      "n_folds": null,
-     "coverage_80": 0.774,
+     "coverage_80": 0.766,
      "ci95_80": [
-      0.624,
-      0.871
+      0.618,
+      0.861
      ],
-     "coverage_50": 0.487,
+     "coverage_50": 0.492,
      "ci95_50": [
-      0.356,
-      0.58
+      0.353,
+      0.583
      ],
      "median_width_abs": null,
      "median_width_rel": {
@@ -1190,7 +1190,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "insufficient evidence: support not recorded (rows 199 of 100; clusters 9 of 10; independent periods not recorded of 3)",
+       "80": "insufficient evidence: support not recorded (rows 197 of 100; clusters 9 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1200,23 +1200,23 @@
      "horizon": "current",
      "breakdown": "eligible lots, hide-one-state",
      "source": "validation/eligible_lots_validation.json lot_count.production_ranges (training counties; locked counties excluded)",
-     "n_obs": 193,
+     "n_obs": 190,
      "n_independent_cases": 9,
      "n_folds": null,
-     "coverage_80": 0.762,
+     "coverage_80": 0.753,
      "ci95_80": [
-      0.639,
-      0.942
+      0.625,
+      0.94
      ],
-     "coverage_50": 0.58,
+     "coverage_50": 0.574,
      "ci95_50": [
-      0.398,
-      0.834
+      0.383,
+      0.839
      ],
      "median_width_abs": null,
      "median_width_rel": {
       "50": 0.146,
-      "80": 0.289
+      "80": 0.29
      },
      "gating": true,
      "gating_50": true,
@@ -1231,7 +1231,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "insufficient evidence: support not recorded (rows 193 of 100; clusters 9 of 10; independent periods not recorded of 3)",
+       "80": "insufficient evidence: support not recorded (rows 190 of 100; clusters 9 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -3705,13 +3705,13 @@
     {
      "part": "eligible lots (hide-one-county), suburban",
      "status": "met",
-     "median_signed_log_error": -0.003,
+     "median_signed_log_error": -0.005,
      "gap": null
     },
     {
      "part": "eligible lots (hide-one-county), urban",
      "status": "met",
-     "median_signed_log_error": 0.057,
+     "median_signed_log_error": 0.054,
      "gap": null
     },
     {
@@ -7798,6 +7798,70 @@
    }
   }
  },
+ "e188": {
+  "experiment": "E-188",
+  "decision": "D-332",
+  "gating": false,
+  "source": "validation/accuracy/e188_result.json",
+  "verdict": "FAIL",
+  "mode": "confirmation",
+  "failed_checks": [
+   "N2_y1_5",
+   "N7_y1_5",
+   "N11_y1_5",
+   "N2_y2_6",
+   "N11_y2_6"
+  ],
+  "confirmation_origins": [
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004
+  ],
+  "freeze3_coverage_80": {
+   "y1_5": {
+    "county": 0.7408219521363237,
+    "state": 0.6444444444444445
+   },
+   "y2_6": {
+    "county": 0.7016541353383459,
+    "state": 0.4888888888888889
+   }
+  },
+  "candidate_coverage_80": {
+   "y1_5": {
+    "county": 0.8159378523994487,
+    "state": 0.8407407407407408
+   },
+   "y2_6": {
+    "county": 0.7996992481203008,
+    "state": 0.7333333333333333
+   }
+  },
+  "d336": {
+   "decision": "D-336",
+   "label": "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3.",
+   "source": "validation/d336/diagnostic.json",
+   "diagnostic_label": "chosen after the confirmation result; diagnostic, not a test",
+   "confirmation_coverage_80": {
+    "y1_5": {
+     "county": 0.8459,
+     "state": 0.9556
+    },
+    "y2_6": {
+     "county": 0.8297,
+     "state": 0.8978
+    }
+   }
+  },
+  "note": "E-188 (freeze-4) was scored once on county origins 1995-2004 and failed; freeze-4 is not adopted. Its range layer is published for county ranges only (D-336, D-341: state ranges stay freeze-3's) on freeze-3's medians. The criteria above read freeze-3's committed back-tests and are unchanged by D-336, whose ranges are not yet scored on unseen data"
+ },
  "summary": {
   "met": 2,
   "not met": 5,
@@ -7810,11 +7874,11 @@
   "validation/baseline_humming_rows_rolling.json": "94ab2a94c9d690bbc748aa160abdef3c162b1985d9a08fd567b0b3fb533ef5f7",
   "validation/baseline_benchmarks_rolling.json": "ad78e407f79a7d25ad613081843e78e3a49b2a07a7f517d790ea9ce60c7ccffd",
   "validation/baseline_humming_rows_builder.json": "605dd39c76a19e081417638c70e2f8f2a3e8cc3f5c1a1e1a0de02bfa863a1403",
-  "validation/eligible_lots_validation.json": "729be56482dfd04258fd782d02459547cd20f22c84794c3d93a5e34e6bc6c3ea",
+  "validation/eligible_lots_validation.json": "b7f575199c6f5e6a46dc2071434452b4823bd4a077747ad09f115ef9ed08a76e",
   "validation/release_validation_states.json": "84f259b51c4f5609af906a8a717de3fff0d50885445d01b84538dc3fd7f57eb7",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
-  "validation/calibration_card.json": "f652c189108ab262454bcdab876f22471a7072bd686e47bf4fb0534e3efee6b3",
+  "validation/calibration_card.json": "8acdf75f129f9884da92c79a947960876dc69959566b570625caa7fc8228a8ee",
   "validation/retrocasts/fresh_cases.json": "92e80f0ea2d93e23275b58a29b0d6ccb11c88d2c305a26be80e8d55af21d311c",
   "validation/sensitivity_sobol.json": "d5ffbcfb1f4dd8d4f332be32084832f5b4670875cc415de48e2e5ec25b622e71",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",
@@ -7831,6 +7895,8 @@
   "validation/scoring_v4/benchmarks_h2_6.json": "542ddce3d82a290e1c5c2800423e8c91ceb6cea8be14dbd5569088d16494d99c",
   "validation/scoring_v4/humming_rows_h2_6.json": "1c29254417af53130b2800aa2156745b4a3e1a7d27e41eecd71a575f2fb08a13",
   "validation/scoring_v4/manifest.json": "99ee3adc41523edd93bf36fd415aa3ffa40d979976edae3f6b4e95f334d9b730",
+  "validation/accuracy/e188_result.json": "0280172181cbffc8625269fb6cf4bf393b7471af31e4564d4e715a6c6c69a4d4",
+  "validation/d336/diagnostic.json": "abe357f1b28fe83c78cee32e68e2ff09ddb96cbd81a202cc58ab21f5c82aaa3a",
   "validation/retrocasts/ca_adu_2017/quantiles.json": "89d20e62de021a4de3f8f6b36733a6b3457974e2a1140ff8f8a846bb09843f00",
   "validation/retrocasts/mpls_2040_2019/quantiles.json": "ca1bd641c538dbe977a96e8954cef3b1651eb927b008b0e1bc201eef488d8b72",
   "validation/retrocasts/nh_adu_2017/quantiles.json": "4ef15099914aeb84ab8f8a7ecda2a49fe7bc193b95ea30f5ee08e30ba54e7926",
@@ -7845,7 +7911,7 @@
   "levers/infrastructure_funds.yaml": "2b6e1ae8d0333e7b72daaae8e7b66d86e2b847e3cd940f7bcdda924f77bfcaf4",
   "levers/lihtc_expansion.yaml": "960718499bf3cfbedf7197320abf041295b310da913769376c032237dc69e994",
   "levers/manufactured_housing.yaml": "f749e71c12bdb9873d172e71a2b44ea633f8133dea6fa0394d4cc92219f856cc",
-  "levers/min_lot_size_caps.yaml": "7166559b3054557dbe483753f14ef8480d51af93f576d609bcb97ba7f9aa63aa",
+  "levers/min_lot_size_caps.yaml": "e782d7cbe995a9b12f9ac56f155b8201c2e48e5d2f93548223ecbc8aadad7d14",
   "levers/occupancy_coliving.yaml": "99df4d14d499f31244b1ad94eccbf5238ee2874cbb02a4498f034a5a2a13fdd9",
   "levers/permit_shot_clocks.yaml": "67b98c24ece483bb17962a01bdca15fd53bf09307156ae9d6ab663c4121c7a26",
   "levers/single_stair.yaml": "5ca581d712f6c3e870bc9f87855dc5283986198b40d7682804e8d11fa1e46e59",

@@ -1,6 +1,8 @@
 # D-042 truth set terms review
 
-**Diagnostic, not applied.** Freeze-3 records, the truth file, the locked set and the registered scores are unchanged. Figures are read from `validation/accuracy/truth_terms_review.json`, made by `validation/accuracy/truth_terms_review.py`; a test checks that this page is rendered from that file.
+**Applied (D-334).** D-334 (Paul, 2026-11-07): every input whose access terms never cleared is dropped from Glassbox: removal set (c): the rows are deleted from validation/eligible_lots_truth.json (field removed_d334) and the eligible-lot validation, eligible_k, the lot-size cap bins and every published run are remade; the refit reproduces after.c_next_version exactly. This page is the D-302 record; the scores made once at freeze-3 are not rescored.
+
+**Diagnostic at D-302, not applied then.** Freeze-3 records, the truth file, the locked set and the registered scores were left unchanged at D-302. Figures are read from `validation/accuracy/truth_terms_review.json`, made by `validation/accuracy/truth_terms_review.py`; a test checks that this page is rendered from that file.
 
 **Ruling (D-302).** Freeze-3 keeps all 16 rows and discloses them together as one known terms limitation; the next version, shown beside freeze-3, keeps only rows with clear terms; the six unchecked rows were read through the source guard and kept only if they clear. Disclosure: Model and Assumptions limit 67 (docs/MODEL_AND_ASSUMPTIONS.md), the calibration card's known_terms_problems (validation/calibration_card.json) and docs/ACCURACY-PARTA-REGISTRATION.md.
 
@@ -108,7 +110,7 @@ Minimum used in the repository: 5 errors in a density class pool (pipeline/eligi
 - Without (b): urban lot-count pool with one state held out 5, at the minimum of 5
 - Without (c), next version: urban lot-count pool with one state held out 5, at the minimum of 5
 
-## Next version (D-302; diagnostic, not applied)
+## Next version (D-302; applied by D-334)
 
 The next version, shown beside freeze-3, keeps only rows with clear terms: it removes set (c), 15 rows. Of the 16, it keeps Carbon, whose row holds no counts, so the next version's figures equal those without all 16.
 

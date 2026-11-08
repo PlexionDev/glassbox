@@ -34,7 +34,7 @@ test("the answer card reads the bundle's figures for each bill and economy", () 
     assert.match(h.compared, /^Compared with current law · 2027 to 2031$/);
     for (const t of [h.context, h.lead, h.tail, h.compared, h.economy, h.driver ?? "", ...h.caveats]) assert.doesNotMatch(t, /[–—]/, t);
   }
-  assert.equal(heroAnswer(a, choice("hb2186"), "typical")!.median, "7,084 homes"); // the published figure since D-292
+  assert.equal(heroAnswer(a, choice("hb2186"), "typical")!.median, "7,153 homes"); // the published figure since D-334 (7,084 from D-292)
 });
 
 test("D-287: the sensitivity note is beside HB 2185 exactly as committed; the ADU bills show their own caveat", () => {
@@ -42,8 +42,10 @@ test("D-287: the sensitivity note is beside HB 2185 exactly as committed; the AD
   assert.ok(c.sensitivity_note?.startsWith("Sensitivity (D-287)"));
   assert.ok(heroAnswer(a, c, "typical")!.caveats.includes(c.sensitivity_note!));
   const adu = heroAnswer(a, choice("hb2186"), "typical")!;
-  assert.equal(adu.caveats.length, 1);
-  assert.equal(adu.caveats[0], plain(choice("hb2186").limits[0]!));
+  // D-336: the ranges label is the first caveat of every answer, before the bill's own
+  assert.equal(adu.caveats.length, a.ranges ? 2 : 1);
+  assert.equal(adu.caveats[a.ranges ? 1 : 0], plain(choice("hb2186").limits[0]!));
+  if (a.ranges) assert.equal(adu.caveats[0], a.ranges.sum_note ? `${a.ranges.label} ${a.ranges.sum_note}` : a.ranges.label);
 });
 
 test("hero extract: compact records with run IDs and hashes; bill runs are the committed bundle's own runs", () => {

@@ -4,39 +4,109 @@
  "total": 7,
  "states": {
   "12": {
-   "status": "match",
-   "report": "match",
+   "status": "accepted (D-341)",
+   "report": "accepted (D-341)",
+   "changed": {
+    "baseline_p10": [
+     421833,
+     892086
+    ],
+    "baseline_p90": [
+     1402370,
+     1135030
+    ]
+   },
    "seconds": 8
   },
   "33": {
-   "status": "match",
-   "report": "match",
+   "status": "accepted (D-341)",
+   "report": "accepted (D-341)",
+   "changed": {
+    "baseline_p10": [
+     15246,
+     21599
+    ],
+    "baseline_p90": [
+     39157,
+     39627
+    ]
+   },
    "seconds": 4.8
   },
   "39": {
-   "status": "match",
-   "report": "match",
-   "seconds": 8.6
+   "status": "accepted (D-341)",
+   "report": "accepted (D-341)",
+   "changed": {
+    "baseline_p10": [
+     92702,
+     147757
+    ],
+    "baseline_p90": [
+     272698,
+     231266
+    ]
+   },
+   "seconds": 8.7
   },
   "42": {
-   "status": "match",
-   "report": "match",
-   "seconds": 8.8
+   "status": "accepted (D-341)",
+   "report": "accepted (D-341)",
+   "changed": {
+    "baseline_p10": [
+     80495,
+     121085
+    ],
+    "baseline_p90": [
+     212221,
+     173023
+    ]
+   },
+   "seconds": 8.9
   },
   "48": {
-   "status": "match",
-   "report": "match",
-   "seconds": 18.2
+   "status": "accepted (D-341)",
+   "report": "accepted (D-341)",
+   "changed": {
+    "baseline_p10": [
+     502576,
+     1062610
+    ],
+    "baseline_p90": [
+     1754970,
+     1447840
+    ]
+   },
+   "seconds": 18.4
   },
   "53": {
-   "status": "match",
-   "report": "match",
+   "status": "accepted (D-341)",
+   "report": "accepted (D-341)",
+   "changed": {
+    "baseline_p10": [
+     86203,
+     170688
+    ],
+    "baseline_p90": [
+     303912,
+     266746
+    ]
+   },
    "seconds": 6.2
   },
   "06": {
-   "status": "match",
-   "report": "match",
-   "seconds": 7.6
+   "status": "accepted (D-341)",
+   "report": "accepted (D-341)",
+   "changed": {
+    "baseline_p10": [
+     341686,
+     493701
+    ],
+    "baseline_p90": [
+     867944,
+     825723
+    ]
+   },
+   "seconds": 7.7
   }
  }
 }

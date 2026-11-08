@@ -7,7 +7,7 @@
  "runs": [
   {
    "key": "nh",
-   "run_id": "f4673bac3234"
+   "run_id": "fb3daf290e29"
   }
  ],
  "note": "Calculated checks with documented thresholds over the model's and the law package's published outputs; Money and Builder on interim basis until the developer-choice layer is adopted; never a recommendation.",
@@ -85,7 +85,7 @@
      "id": "site.lot_fit",
      "label": "Lots with room for the building type",
      "outcome": "green",
-     "value": 0.9851888287697438,
+     "value": 0.9859539815270264,
      "units": "ratio to the reference place",
      "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
@@ -221,7 +221,7 @@
      "id": "market.substitution",
      "label": "Homes that would be built anyway",
      "outcome": "red",
-     "value": 0.9424083769633508,
+     "value": 0.941952506596306,
      "units": "share",
      "lens_band": "Half or more would be built anyway.",
      "source": "Labeled judgment.",
@@ -547,7 +547,7 @@
     "beneficiaries": null,
     "beneficiaries_note": "not estimated in this version",
     "limits": [
-     "New Hampshire RSA 674:71–73 (2016 law as amended by HB 577, 2025): increment over current law only; current law alone ≈ 360 ADUs over five years (not added to the baseline)",
+     "New Hampshire RSA 674:71–73 (2016 law as amended by HB 577, 2025): increment over current law only; current law alone ≈ 357 ADUs over five years (not added to the baseline)",
      "Money: interim basis.",
      "Builder: interim basis."
     ]
@@ -640,7 +640,7 @@
      "id": "site.lot_fit",
      "label": "Lots with room for the building type",
      "outcome": "green",
-     "value": 1.0777818448023426,
+     "value": 1.073602012561626,
      "units": "ratio to the reference place",
      "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
@@ -668,7 +668,7 @@
      "id": "site.hazard_cost",
      "label": "Hazard cost add-on",
      "outcome": "green",
-     "value": -0.0007335285505124457,
+     "value": -0.0007432835820895528,
      "units": "share of hard cost",
      "lens_band": "Under 2% of hard cost.",
      "source": "Labeled judgment; the add-ons are the model's (assumptions/hazards.yaml).",
@@ -685,7 +685,7 @@
      "id": "site.hazard_insurance",
      "label": "Extra insurance per home",
      "outcome": "green",
-     "value": -256.6266471449488,
+     "value": -256.8388059701493,
      "units": "USD per home per year",
      "lens_band": "Under $500 a year.",
      "source": "Labeled judgment.",
@@ -702,14 +702,14 @@
      "id": "market.absorption",
      "label": "Share of added homes the market absorbs",
      "outcome": "green",
-     "value": 0.9579502196193262,
+     "value": 0.9577253731343283,
      "units": "share",
      "lens_band": "92% or more absorbed.",
      "source": "Red line: assumptions/value_gap.yaml vg_weak_demand_absorption (0.85, modeling judgment). Green line: labeled judgment.",
      "source_kind": "model assumption",
      "homes_share": {
-      "green": 0.88,
-      "yellow": 0.12,
+      "green": 0.882,
+      "yellow": 0.118,
       "red": 0
      },
      "mixed": false
@@ -719,7 +719,7 @@
      "id": "market.vacancy",
      "label": "Homes already empty and available",
      "outcome": "green",
-     "value": 0.01393060029282577,
+     "value": 0.013896567164179103,
      "units": "share",
      "lens_band": "At or below 4% (balanced or tight).",
      "source": "Green line: assumptions/scenarios.yaml demand_healthy_vacancy (0.04, modeling judgment). Context (rental homes only, evidence table K8): Gabriel, S.A. and Nothaft, F.E. (2001), Rental Housing Markets, the Incidence and Duration of Vacancy, and the Natural Vacancy Rate, Journal of Urban Economics 49(1):121–149; Rosen, K.T. and Smith, L.B. (1983), The Price-Adjustment Process for Rental Housing and the Natural Vacancy Rate, American Economic Review 73(4):779–786. Red line: labeled judgment.",
@@ -748,7 +748,7 @@
      "id": "market.vacancy_gap",
      "label": "Homes short of a healthy vacancy (cross-check)",
      "outcome": "shown for context, not colored",
-     "value": 0.02751688175639365,
+     "value": 0.02753221506654908,
      "units": "share of homes",
      "lens_band": null,
      "source": "assumptions/scenarios.yaml demand_healthy_vacancy; ACS 2020–2024 vacancy status (US Census Bureau).",
@@ -809,7 +809,7 @@
      "id": "money.dscr",
      "label": "Debt-service coverage at current rates",
      "outcome": "interim, likely understated",
-     "value": 0.4364427409970784,
+     "value": 0.43658708138847496,
      "units": "ratio",
      "lens_band": null,
      "source": "Red line = the most lenient published minimum found (Paul's ruling, 2026-10-20): HUD Mortgagee Letter 2025-03 (January 8, 2025) sets FHA 221(d)(4) market-rate new construction at 1.15 (previously 1.176), in its table row headed, quoted: \"Market Rate (or LIHTC w/o Rent Advantage)\", https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf (read 2026-10-21). Green line = the agency conventional minimum, which the federal banking agencies' credit risk retention rule sets as a debt coverage ratio of 1.25 or more for a qualifying multifamily property loan (five or more units), 12 CFR 43.17, https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-sec43-17.xml (read 2026-10-21). Freddie Mac Multifamily's Optigo Conventional Forwards snapshot (09/25) gives the same 1.25; that figure is stated in our own words, not quoted, and never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md).",
@@ -820,7 +820,7 @@
      "id": "money.ltv",
      "label": "Loan needed against appraised value",
      "outcome": "interim, likely understated",
-     "value": 0.6685388520052725,
+     "value": 0.6676170091006397,
      "units": "share of appraised value",
      "lens_band": null,
      "source": "Red line = the supervisory maximum for construction lending on multifamily property, 80% of value: the federal banking agencies' real estate lending guidelines, 12 CFR Part 34, Subpart D, Appendix A, https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol1/xml/CFR-2025-title12-vol1-part34-subpartD-appA.xml (read 2026-10-21); the same table gives 85% for improved property, and the credit risk retention rule's own limit for qualifying commercial real estate loans is 65% (12 CFR 43.17), a different test. Freddie Mac Multifamily's Optigo Conventional Forwards snapshot (09/25) gives the same 80%; that figure is stated in our own words, not quoted, and never fetched by script (D-250), https://mf.freddiemac.com/docs/product/conventional_forwards.pdf (figure first read 2026-10-20, before the ruling; see docs/DISCLOSURES.md). FHA's market-rate 221(d)(4) limit is higher, 87% of cost (HUD Mortgagee Letter 2025-03, https://www.hud.gov/sites/dfiles/OCHCO/documents/2025-03hsgml.pdf, read 2026-10-21). The green line is max_ltv (judgment, below the maximums).",
@@ -842,7 +842,7 @@
      "id": "money.buyer_affordability",
      "label": "Can a local buyer finance it",
      "outcome": "interim, uncolored",
-     "value": 0.8172065053336715,
+     "value": 0.817277888269961,
      "units": "ratio",
      "lens_band": null,
      "source": "Labeled judgment; the affordable price is the model's (assumptions/value_gap.yaml vg_front_end_dti: conventional 28%, HUD 30%, FHA 31%).",
@@ -864,7 +864,7 @@
      "id": "builder.margin",
      "label": "Return against the hurdle rate",
      "outcome": "interim, likely understated",
-     "value": -5.44669587675997,
+     "value": -5.444067858150259,
      "units": "percentage points",
      "lens_band": null,
      "source": "Labeled judgment (the margin above the hurdle). The hurdle itself is the model's (parameter required_return_premium).",
@@ -875,7 +875,7 @@
      "id": "builder.value_gap",
      "label": "Cost against value",
      "outcome": "interim, uncolored",
-     "value": -0.10861486399296985,
+     "value": -0.1098439878658137,
      "units": "share of value",
      "lens_band": null,
      "source": "Labeled judgment; the gap is the model's (D-061).",
@@ -919,7 +919,7 @@
      "id": "builder.capacity",
      "label": "Builder and labor capacity",
      "outcome": "interim, uncolored",
-     "value": 0.029649484536082477,
+     "value": 0.029360824742268043,
      "units": "share of the recent pace",
      "lens_band": null,
      "source": "Labeled judgment.",
@@ -1092,17 +1092,17 @@
     "label": "Missing-middle benchmark",
     "homes_added": {
      "p10": {
-      "value": 319,
+      "value": 315,
       "run": "nh",
       "pointer": "/scenarios/1/increment_vs_baseline/five_year_total/p10"
      },
      "p50": {
-      "value": 719,
+      "value": 712,
       "run": "nh",
       "pointer": "/scenarios/1/increment_vs_baseline/five_year_total/p50"
      },
      "p90": {
-      "value": 1360,
+      "value": 1338,
       "run": "nh",
       "pointer": "/scenarios/1/increment_vs_baseline/five_year_total/p90"
      }
@@ -1128,7 +1128,7 @@
     "districts": [
      {
       "chamber": "lower",
-      "reached": 138,
+      "reached": 137,
       "of": 164,
       "most_homes": [
        {
@@ -1137,22 +1137,6 @@
          "value": 6,
          "run": "nh",
          "pointer": "/district_increments/lower/123/homes_added_five_year/missing_middle_benchmark/homes_added_five_year/p50"
-        }
-       },
-       {
-        "district": "725",
-        "homes_p50": {
-         "value": 6,
-         "run": "nh",
-         "pointer": "/district_increments/lower/135/homes_added_five_year/missing_middle_benchmark/homes_added_five_year/p50"
-        }
-       },
-       {
-        "district": "502",
-        "homes_p50": {
-         "value": 5,
-         "run": "nh",
-         "pointer": "/district_increments/lower/50/homes_added_five_year/missing_middle_benchmark/homes_added_five_year/p50"
         }
        },
        {
@@ -1170,6 +1154,22 @@
          "run": "nh",
          "pointer": "/district_increments/lower/61/homes_added_five_year/missing_middle_benchmark/homes_added_five_year/p50"
         }
+       },
+       {
+        "district": "716",
+        "homes_p50": {
+         "value": 5,
+         "run": "nh",
+         "pointer": "/district_increments/lower/126/homes_added_five_year/missing_middle_benchmark/homes_added_five_year/p50"
+        }
+       },
+       {
+        "district": "725",
+        "homes_p50": {
+         "value": 5,
+         "run": "nh",
+         "pointer": "/district_increments/lower/135/homes_added_five_year/missing_middle_benchmark/homes_added_five_year/p50"
+        }
        }
       ]
      },
@@ -1181,17 +1181,9 @@
        {
         "district": "021",
         "homes_p50": {
-         "value": 34,
+         "value": 33,
          "run": "nh",
          "pointer": "/district_increments/upper/20/homes_added_five_year/missing_middle_benchmark/homes_added_five_year/p50"
-        }
-       },
-       {
-        "district": "016",
-        "homes_p50": {
-         "value": 29,
-         "run": "nh",
-         "pointer": "/district_increments/upper/15/homes_added_five_year/missing_middle_benchmark/homes_added_five_year/p50"
         }
        },
        {
@@ -1203,19 +1195,27 @@
         }
        },
        {
-        "district": "014",
+        "district": "016",
         "homes_p50": {
          "value": 28,
+         "run": "nh",
+         "pointer": "/district_increments/upper/15/homes_added_five_year/missing_middle_benchmark/homes_added_five_year/p50"
+        }
+       },
+       {
+        "district": "014",
+        "homes_p50": {
+         "value": 27,
          "run": "nh",
          "pointer": "/district_increments/upper/13/homes_added_five_year/missing_middle_benchmark/homes_added_five_year/p50"
         }
        },
        {
-        "district": "022",
+        "district": "017",
         "homes_p50": {
-         "value": 27,
+         "value": 26,
          "run": "nh",
-         "pointer": "/district_increments/upper/21/homes_added_five_year/missing_middle_benchmark/homes_added_five_year/p50"
+         "pointer": "/district_increments/upper/16/homes_added_five_year/missing_middle_benchmark/homes_added_five_year/p50"
         }
        }
       ]
@@ -1232,12 +1232,12 @@
     ]
    },
    "market_diagnostic": {
-    "flow_p10": 454,
-    "flow_p90": 20137,
+    "flow_p10": 452,
+    "flow_p90": 20194,
     "d_low": 19470,
     "d_high": 42729,
-    "range_p10": -42275,
-    "range_p90": 667,
+    "range_p10": -42277,
+    "range_p90": 724,
     "gap_a": 17862,
     "note": "Not assessed: the household-formation measure failed its registered sanity check (26 of 92 low-vacancy counties showed shortage; the bar was 50%). Why: household formation in tight rental counties is not below the national rate (it is at or above it in 56% of the comparable development counties), so the measure cannot see county-level shortage (diagnosis: validation/lenses/market_d_diagnosis.json). The check stays not assessed through model-freeze-3."
    }
@@ -1315,7 +1315,7 @@
      "id": "site.lot_fit",
      "label": "Lots with room for the building type",
      "outcome": "green",
-     "value": 1.0790232286096257,
+     "value": 1.0748228307159966,
      "units": "ratio to the reference place",
      "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
@@ -1853,7 +1853,7 @@
      "id": "site.lot_fit",
      "label": "Lots with room for the building type",
      "outcome": "green",
-     "value": 1.0774776453055144,
+     "value": 1.0728247162673392,
      "units": "ratio to the reference place",
      "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
@@ -2223,9 +2223,9 @@
      "label": "Missing middle in single-family zones",
      "status": "modeled",
      "effect": {
-      "p10": 319,
-      "p50": 719,
-      "p90": 1360,
+      "p10": 315,
+      "p50": 712,
+      "p90": 1338,
       "run": "nh",
       "pointer": "/scenarios/1/increment_vs_baseline/five_year_total",
       "label": "Missing-middle benchmark"
@@ -2522,7 +2522,7 @@
      "id": "site.lot_fit",
      "label": "Lots with room for the building type",
      "outcome": "green",
-     "value": 1.080452800558367,
+     "value": 1.0761891941185153,
      "units": "ratio to the reference place",
      "lens_band": "At least 80% of the reference place's lot room.",
      "source": "Labeled judgment; the lot-room measure is the model's (D-042, D-046).",
@@ -2892,9 +2892,9 @@
      "label": "Missing middle in single-family zones",
      "status": "modeled",
      "effect": {
-      "p10": 319,
-      "p50": 719,
-      "p90": 1360,
+      "p10": 315,
+      "p50": 712,
+      "p90": 1338,
       "run": "nh",
       "pointer": "/scenarios/1/increment_vs_baseline/five_year_total",
       "label": "Missing-middle benchmark"

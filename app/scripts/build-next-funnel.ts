@@ -6,8 +6,9 @@
  *       name, label, source, status and note, its removed and stand-alone counts (null where the step has no data:
  *       "not available", never 0), counted lots where the step counts and keeps them, and the judgment values with
  *       their registered low, central and high sensitivity results (read-only; adjustable settings are Phase H). The
- *       stack is a next version beside the published model: E-185 is not scored, so every figure is labelled
- *       "next version, not validated (E-185 unscored)"; the published (freeze-3) figures stay the official ones.
+ *       stack is a next version beside the published model: E-185 is deferred and unscored (D-334), so every figure is
+ *       labelled "next version, not validated (E-185 deferred: no independent reviewer; cannot pass by construction)";
+ *       the published figures stay the official ones.
  *       Left out: each county's inputs and the A4 proxy-mode check value (scoring material, not display).
  * Guards: every block records the JSON Pointer it was copied from and the source file's SHA-256; the Rules Gate's
  *       number check (R14, tools/brief_check.py next_funnel_problems) compares every copied value with the source; the
@@ -24,7 +25,7 @@ import { assertNoMaskedBundles } from "./no-inspection-check.ts";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const NEXT_FUNNEL_SOURCE = "validation/parta/next_version/funnel_pa.json";
 const OUT = join(ROOT, "app", "public", "bundles", "pa", "next_funnel.json");
-export const NEXT_FUNNEL_LABEL = "next version, not validated (E-185 unscored)";
+export const NEXT_FUNNEL_LABEL = "next version, not validated (E-185 deferred: no independent reviewer; cannot pass by construction)";
 /** Step fields copied as they are; the rest of a step (none at present) is left out. */
 export const STEP_FIELDS = ["name", "label", "source", "status", "note", "removed", "standalone", "counted", "standalone_counted", "wording", "passed_through"] as const;
 const BILLS = ["hb2186", "sb1346", "hb2185"] as const;

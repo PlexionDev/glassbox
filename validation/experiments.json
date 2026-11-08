@@ -6580,7 +6580,7 @@
    "hypothesis": "Paul (2026-10-25): 'Approve all 14 accuracy recommendations, with two clarifications.' The eight-step stack (policy reach, private restrictions, physical fit, hazards, special review, existing use, infrastructure, protected land) removes lots the primary layers confirm, misses few, and its proxies reproduce measured county shares and L8 within the registered bands in held-out counties.",
    "role": "validation",
    "change": "See the registration (validation/registrations/e185_registration.json): a next-version layer shown beside freeze-3; freeze-3 numbers do not change. Design docs/ACCURACY-PARTA-REGISTRATION.md; scoring pipeline/protocol_v2.py eligible_lot_result (protocol v2.2).",
-   "decisions": "D-290, D-297, D-299",
+   "decisions": "D-290, D-297, D-299, D-330, D-334",
    "expected": "A1 precision at least 0.85 with Wilson 95% lower bound at least 0.75 per measured step; A2 miss rate at most 0.05 with upper bound at most 0.10; A3 80% coverage in [0.65, 0.95] and mean absolute error at most 0.08 share points (0.10 for HOA) in at least 10 counties; A4 median absolute log ratio of L8 at most 0.15 and 80% coverage in [0.65, 0.95] in at least 10 counties. A5 and S1 report only.",
    "rule": "Protocol v2.2 eligible_lot_test: FAIL if any gating component (A1 to A4) fails; otherwise INSUFFICIENT EVIDENCE if any lacks evidence; otherwise PASS. A step that fails or lacks evidence stays in the funnel labelled not validated and is left out of the headline count. Scored once, after the Part C audit fixes the usable counties; reported whichever way it falls.",
    "registered": "2026-10-25",
@@ -6623,6 +6623,19 @@
      "does_not_change": "the registration file, amendments 1 and 2, thresholds, combine rule, A1/A2 sample sizes, seed, split or judgment values",
      "recorded_before_scoring": true
     }
+   },
+   "note": "next version, not validated (E-185 deferred: no independent reviewer; cannot pass by construction)",
+   "label": "next version, not validated (E-185 deferred: no independent reviewer; cannot pass by construction)",
+   "deferred_d334": {
+    "date": "2026-11-07",
+    "decision": "D-334 (Paul, 2026-11-07)",
+    "status": "deferred, unscored; nothing unlocked, drawn or scored",
+    "why": [
+     "the registration needs one independent human reviewer for about 1,020 lot hand-checks (A1 and A2), and none is available; an agent cannot be shown the lots blind, and under the counts-only rule it cannot fetch parcel records",
+     "A3 and A4 are INSUFFICIENT EVIDENCE by construction (8 test counties against the protocol minimum of 10), so under the combine rule E-185 cannot pass"
+    ],
+    "plan": "docs/E185-SCORING-PLAN.md (D-330, phase 1); phase 2 is not started",
+    "disclosed_in": "docs/DISCLOSURES.md; docs/MODEL_AND_ASSUMPTIONS.md limit 70"
    }
   },
   {
@@ -6789,6 +6802,28 @@
    "protocol": "validation/protocol_v2.json",
    "registration": "validation/registrations/e189_registration.json",
    "decision": "pending"
+  },
+  {
+   "id": "E-190",
+   "date": "2026-11-07",
+   "stage": "D-334 terms drop",
+   "title": "Inputs whose terms never cleared removed (D-334): 15 D-042 truth rows, WPRDC-read counts, Snyder and Union zoning siblings; eligible_k, lot-size cap bins and zoning borrowing refitted",
+   "hypothesis": "Paul (2026-11-07): drop the data whose terms never cleared. Not a tuning move: a data removal under the standing rule; golden outputs change only through the refitted eligibility and zoning inputs.",
+   "role": "tuning",
+   "change": "validation/eligible_lots_truth.json, validation/zoning_siblings.json and validation/office_stock.json rows removed; assumptions/eligibility.yaml eligibility-v4 (eligible_k_suburban 0.9619, eligible_k_urban 0.8906); lot_size_caps v2",
+   "decisions": "D-302, D-334",
+   "before": {
+    "live PA ADU benchmark p50": 3325,
+    "live PA missing middle p50": 5745,
+    "live NH missing middle p50": 719
+   },
+   "after": {
+    "live PA ADU benchmark p50": 3329,
+    "live PA missing middle p50": 5823,
+    "live NH missing middle p50": 712
+   },
+   "decision": "keep",
+   "note": "data removal ruled by Paul (D-334); golden re-accepted"
   }
  ]
 }

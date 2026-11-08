@@ -8,6 +8,7 @@ import { DISTRICT_CAVEAT, showDistrictCaveat, chambersPresent, detailFor, differ
 import { formatCount, summarize } from "../../lib/stats.ts";
 import { RangeBar } from "./RangeBar.tsx";
 import { NotAssessedLines } from "./DistrictFigure.tsx";
+import { RangesNote } from "./RangesNote.tsx";
 
 const CHAMBER_LABEL: Record<Chamber, string> = { house: "House", senate: "Senate" };
 
@@ -128,6 +129,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
           </tbody>
         </table>
       </div>
+      <RangesNote ranges={bundle.manifest.ranges} />
       {bundle.manifest.note && <p className="text-note">{bundle.manifest.note}</p>}
       {diffs.map((x) => <p className="text-note" key={x.id}>{x.label}: {x.method} Runs {x.run_ids.join(" and ")}.</p>)}
       <NotAssessedLines items={bundle.manifest.not_assessed} />

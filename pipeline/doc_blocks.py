@@ -22,13 +22,13 @@ What:   Rewrites the blocks between `<!-- gen:<name> start -->` and `<!-- gen:<n
                              docs/MODEL_AND_ASSUMPTIONS.md), e188_registration (docs/FREEZE-4-REGISTRATION.md section 9),
                              e188_implementation (docs/FREEZE-4-IMPLEMENTATION.md section 10), e188_disclosures
                              (docs/DISCLOSURES.md), e188_weakness (docs/WEAKNESSES.md W10);
-          ma_terms_limit     limit 67 (D-302): the Pennsylvania truth rows whose terms do not clear, disclosed together
-                             as one known terms limitation: each row's terms (paraphrased), its freeze-3 role, any Part C
-                             ruling on its county (D-304, from validation/accuracy/partC_coverage_audit.json) and the
-                             combined diagnostic (validation/accuracy/truth_terms_review.json);
+          ma_terms_limit     limit 67 (D-302, D-334): the Pennsylvania truth rows whose terms never cleared, removed by
+                             D-334: each row's terms (paraphrased), its freeze-3 role, any Part C ruling on its county
+                             (D-304, from validation/accuracy/partC_coverage_audit.json) and the removal's effect on the fit
+                             (validation/accuracy/truth_terms_review.json);
           parta_terms        the same limitation in docs/ACCURACY-PARTA-REGISTRATION.md;
-          v2_truth_terms     the next version's truth-set item in docs/MODEL-V2-SPEC.md (Status and future work): the rows it
-                             removes and the flag its validation report carries;
+          v2_truth_terms     the truth-set item in docs/MODEL-V2-SPEC.md (Status and future work), applied by D-334: the
+                             rows removed and the validation flag;
           card_known_terms   (a JSON record, not a marked block) validation/calibration_card.json known_terms_problems,
                              written from the same review file.
 Why:    Red-team triage of freeze candidate 1: typed figures in these documents had gone stale. Generated text cannot.
@@ -66,7 +66,8 @@ SOURCES = {"hum": "validation/humming.json", "card": "validation/calibration_car
            # D-312: the builder-economics reality check (limit 69): the G0 rerun under D-311 and the withdrawn D-309 run
            "g0": "validation/builder_econ/g0_after_r3_d311.json", "g0old": "validation/builder_econ/g0_after_r3.json",
            "diag": "validation/builder_econ/diagnosis_ranking.json",  # D-314: finding (c), diagnostic, development data, not a test
-           "e188": "validation/accuracy/e188_result.json"}  # D-332: the E-188 confirmation result, scored once (never edited)
+           "e188": "validation/accuracy/e188_result.json",
+           "d336": "validation/d336/diagnostic.json"}  # D-336: the ranges-only arm on the spent E-188 rows (diagnostic, not a test)  # D-332: the E-188 confirmation result, scored once (never edited)
 CASE_NAMES = {"ca_adu_2017": "California ADU laws", "mpls_2040_2019": "Minneapolis's citywide plan (three homes and parking)",
               "nh_adu_2017": "New Hampshire ADU law", "portland_rip_2020": "Portland Residential Infill Project",
               "houston_lot_size_2013": "Houston minimum lot size", "austin_home_2023": "Austin HOME"}
@@ -209,12 +210,12 @@ def ma_retrocasts(c: Ctx) -> str:
 
 # --------------------------------------------------------------------------- D-302: the known terms limitation
 
-TERMS_FIG = "/after/c_next_version"  # the next version's removal set; its figures are quoted as "after"
+TERMS_FIG = "/after/c_next_version"  # removal set (c), applied by D-334; its figures are quoted as "after"
 F3 = Lit("ref", "model-freeze-3")
 
 
 def role_parts(f: dict) -> list[list]:
-    """What one row does as of model-freeze-3, from the review's role flags: phrases, digit-free (the freeze label is a literal)."""
+    """What one row did at model-freeze-3, from the review's role flags: phrases, digit-free (the freeze label is a literal)."""
     k = f["density_class"]
     fits = []
     if f["lot_count_fit"]:
@@ -223,18 +224,18 @@ def role_parts(f: dict) -> list[list]:
         fits += [f"the {k} lot-room fit", "the lot-size cap bins"]
     parts: list[list] = []
     if f["own_eligible_lots_from_truth"]:
-        parts.append(["sets the county's own eligible lots" + (" and lot room" if f["own_lot_room_from_truth"] else "")])
+        parts.append(["set the county's own eligible lots" + (" and lot room" if f["own_lot_room_from_truth"] else "")])
     if fits:
-        parts.append(["enters " + (", ".join(fits[:-1]) + " and " + fits[-1] if len(fits) > 1 else fits[0])])
+        parts.append(["entered " + (", ".join(fits[:-1]) + " and " + fits[-1] if len(fits) > 1 else fits[0])])
     if f["locked_lot_count_scored_freeze3"]:
-        parts.append(["is a locked lot-count unit scored once at ", F3])
+        parts.append(["was a locked lot-count unit scored once at ", F3])
     if f["locked_lot_room_scored_freeze3"]:
-        parts.append(["is a locked lot-room unit scored once at ", F3])
+        parts.append(["was a locked lot-room unit scored once at ", F3])
     if f["single_unit_check"]:
-        parts.append(["enters only the single-unit check, which is reported and not used by the model"])
+        parts.append(["entered only the single-unit check, which is reported and not used by the model"])
     if f["locked_single_unit_unscored"]:
-        parts.append(["is a locked single-unit unit that was never scored"])
-    return parts or [["has no effect (the row holds no usable count)"]]
+        parts.append(["was a locked single-unit unit that was never scored"])
+    return parts or [["had no effect (the row holds no usable count)"]]
 
 
 def terms_role(c: Ctx, i: int) -> list:
@@ -254,6 +255,7 @@ def partc_d304() -> set[str]:
 
 
 def terms_rows(c: Ctx) -> list:
+    """Each row's terms (paraphrased) and what it did at model-freeze-3, before D-334 removed it."""
     items = c.s["terms"].v("/known_terms_limitation/items")
     d304 = partc_d304()
     segs: list = []
@@ -261,14 +263,16 @@ def terms_rows(c: Ctx) -> list:
         p = f"/known_terms_limitation/items/{i}"
         segs += [c.text("terms", p + "/county"), " (", c.text("terms", p + "/terms_class"),
                  *([", unchecked at the first review"] if r["class_at_first_review"] == "unchecked" else []), "): ",
-                 c.text("terms", p + "/terms_say"), "; it ", *terms_role(c, i),
+                 c.text("terms", p + "/terms_say"), "; ", *(["kept, as its terms clear; at "] if r["in_next_version"] else ["removed; at "]),
+                 F3, " it ", *terms_role(c, i),
                  *(["; Part C ruling: not allowed, as the county sells its data under signed terms (", Lit("ref", "D-304"), ")"]
                    if r["county"] in d304 else []), ". "]
     return segs
 
 
 def terms_effect(c: Ctx) -> list:
-    """The combined diagnostic (not applied): committed freeze-3 figures against the next version's removal set."""
+    """The removal's effect (D-334): the committed freeze-3 figures against the refit without the removed rows (set c of
+    the D-302 review, which the refit reproduces exactly; tests/python/test_truth_terms_review.py)."""
     a = TERMS_FIG
     nv = c.s["terms"].v("/next_version")
     kept = [i for i, x in enumerate(c.s["terms"].v("/known_terms_limitation/items")) if x["in_next_version"]]
@@ -277,14 +281,14 @@ def terms_effect(c: Ctx) -> list:
         if rule == "pct":
             return [label, " ", c.n("terms", "/before" + path, "pct", dp=2), " to ", c.n("terms", a + path, "pct", dp=2)]
         return [label, " ", c.n("terms", "/before" + path, rule), " to ", c.n("terms", a + path, rule)]
-    segs: list = ["A diagnostic, not applied, reruns the eligible-lot validation without the rows the next version removes (",
+    segs: list = ["The eligible-lot validation, the eligible_k values and the lot-size cap bins are refitted without the removed rows (",
                   c.n("terms", "/next_version/removed", "int"), " of the ", c.n("terms", "/known_terms_limitation/rows", "int")]
     if kept:
-        segs += ["; it keeps "]
+        segs += ["; "]
         for j, i in enumerate(kept):
             segs += ([" and "] if j else []) + [c.text("terms", f"/known_terms_limitation/items/{i}/county")]
-        segs += [", whose terms clear" + (" and whose row holds no counts, so the figures equal those without all of them" if nv["same_figures_as_all_16"] else "")]
-    segs += ["): "]
+        segs += [" stays" + (" and holds no counts, so the figures equal those without all of them" if nv["same_figures_as_all_16"] else "")]
+    segs += ["), from ", F3, " to now: "]
     segs += pair("hide-one-county typical error", "/hide_one_county_typical_abs/all") + ["; suburban "]
     segs += [c.n("terms", "/before/hide_one_county_typical_abs/suburban", "pct", dp=2), " to ", c.n("terms", a + "/hide_one_county_typical_abs/suburban", "pct", dp=2), "; urban ",
              c.n("terms", "/before/hide_one_county_typical_abs/urban", "pct", dp=2), " to ", c.n("terms", a + "/hide_one_county_typical_abs/urban", "pct", dp=2), "; "]
@@ -296,23 +300,29 @@ def terms_effect(c: Ctx) -> list:
     segs += pair("lot-room counties with acreage", "/lot_room_n_with_acreage", "int") + [". "]
     for k in ("rural", "suburban", "urban"):
         if c.s["terms"].v(f"{a}/smallest_hide_one_state_pool_by_class/{k}") == c.s["terms"].v("/minimum_class_pool/value"):
-            segs += [f"Flag for the next version's validation: the {k} lot-count class falls to the minimum pool of ",
+            segs += [f"Validation flag: the {k} lot-count class now sits at the minimum pool of ",
                      c.n("terms", "/minimum_class_pool/value", "int"), " when a state is held out (",
                      c.text("terms", "/next_version/flag_rows/" + str([x["class"] for x in nv["flag_rows"]].index(k)) + "/held_out_state"),
-                     "; ", c.n("terms", f"/before/smallest_hide_one_state_pool_by_class/{k}", "int"), " as of ", F3, "). "]
+                     "; ", c.n("terms", f"/before/smallest_hide_one_state_pool_by_class/{k}", "int"), " at ", F3, "). "]
     return segs
 
 
+SCORED_ONCE = ("The scores made once at ", F3, " (the locked set, where York was a scored lot-room unit; the blind tests; the retrocasts; "
+               "the calibration card) were computed with these rows and stay as records: rescoring would reopen the locked and sealed "
+               "sets, so they are not rescored. ")
+
+
 def ma_terms_limit(c: Ctx) -> str:
-    segs: list = ["As of ", F3, ", ", c.n("terms", "/known_terms_limitation/rows", "int"), " Pennsylvania rows of the ", Lit("ref", "D-042"),
-                  " lot-count truth set (validation/eligible_lots_truth.json) come from sources whose terms do not clear our data rules, or did not when the "
-                  "terms review first classed them; they are disclosed together as one known terms limitation (", Lit("ref", "D-302"), "). "]
+    segs: list = ["Under ", Lit("ref", "D-334"), ", Paul's ruling, every input whose access terms never cleared is dropped. ",
+                  c.n("terms", "/next_version/removed", "int"), " Pennsylvania rows of the ", Lit("ref", "D-042"),
+                  " lot-count truth set (validation/eligible_lots_truth.json) are removed from the file and from every fit; they had been "
+                  "disclosed together with one row that later cleared as one known terms limitation of ",
+                  c.n("terms", "/known_terms_limitation/rows", "int"), " rows (", Lit("ref", "D-302"), "). "]
     segs += terms_rows(c)
-    segs += ["The records of ", F3, ", the locked set and the registered scores are unchanged (", Lit("ref", "D-299"), ", ", Lit("ref", "D-302"),
-             "); Allegheny's row is the WPRDC property-assessments source (", Lit("ref", "limit 68"), "). "]
+    segs += ["Allegheny's row was read through WPRDC (", Lit("ref", "limit 68"), "). "]
     segs += terms_effect(c)
-    segs += ["The next version, shown beside ", F3, ", keeps only rows with clear terms (", Lit("ref", "docs/MODEL-V2-SPEC.md"),
-             ", Status and future work)."]
+    segs += list(SCORED_ONCE)
+    segs += ["Every published run, brief and bundle is remade from the refitted model."]
     return md(segs)
 
 
@@ -347,18 +357,18 @@ def ma_builder_g0(c: Ctx) -> str:
 
 
 def parta_terms(c: Ctx) -> str:
-    segs: list = ["As of ", F3, ", ", c.n("terms", "/known_terms_limitation/rows", "int"), " Pennsylvania rows of the ", Lit("ref", "D-042"),
-                  " lot-count truth set are disclosed together as one known terms limitation (Model and Assumptions ", Lit("ref", "limit 67"), "; ",
-                  Lit("ref", "D-302"), "); its records, the locked set and the registered scores do not change. "]
+    segs: list = ["Under ", Lit("ref", "D-334"), ", the ", c.n("terms", "/next_version/removed", "int"), " Pennsylvania rows of the ", Lit("ref", "D-042"),
+                  " lot-count truth set whose terms never cleared are removed (Model and Assumptions ", Lit("ref", "limit 67"), "); before that they were "
+                  "disclosed as one known terms limitation (", Lit("ref", "D-302"), "). The Part A universe (its first funnel stage) reads the refitted truth set. "]
     segs += terms_effect(c)
-    segs += ["In the next version, shown beside ", F3, ", only rows with clear terms stay in the truth set (", Lit("ref", "docs/MODEL-V2-SPEC.md"), ", Status and future work)."]
-    return md(segs)
+    segs += list(SCORED_ONCE)
+    return md(segs).rstrip()
 
 
 def v2_truth_terms(c: Ctx) -> str:
     items = c.s["terms"].v("/known_terms_limitation/items")
-    segs: list = ["The next version keeps only rows of the ", Lit("ref", "D-042"), " truth set with clear terms. It removes ",
-                  c.n("terms", "/next_version/removed", "int"), " Pennsylvania rows: "]
+    segs: list = ["Applied by ", Lit("ref", "D-334"), " (Paul's ruling), no longer future work: the truth set keeps only rows of the ", Lit("ref", "D-042"),
+                  " truth set with clear terms. It removes ", c.n("terms", "/next_version/removed", "int"), " Pennsylvania rows: "]
     groups = [(k, [i for i, x in enumerate(items) if not x["in_next_version"] and x["terms_class"] == k]) for k in ("restricted", "needs ruling", "not reachable")]
     groups = [(k, g) for k, g in groups if g]
     for gi, (k, g) in enumerate(groups):
@@ -374,11 +384,11 @@ def v2_truth_terms(c: Ctx) -> str:
         segs += [" clears and is kept" if len(kept) == 1 else " clear and are kept"]
     else:
         segs += ["none clears"]
-    segs += ["; anything else is excluded. The eligible-lot validation and the eligible_k values are refitted there; ", F3,
-             " keeps all the rows and discloses them (Model and Assumptions ", Lit("ref", "limit 67"), "; calibration card known_terms_problems). "
-             "Effect sizes: validation/accuracy/truth_terms_review.json, the next version's removal set (diagnostic, not applied). "]
+    segs += ["; anything else is excluded. The eligible-lot validation, the eligible_k values and the lot-size cap bins are refitted, and the "
+             "published runs remade (Model and Assumptions ", Lit("ref", "limit 67"), "; calibration card known_terms_problems). "
+             "Effect sizes: validation/accuracy/truth_terms_review.json, removal set (c). "]
     for j, r in enumerate(c.s["terms"].v("/next_version/flag_rows")):
-        segs += ["**Validation flag:** the next version's validation report states that the ", c.text("terms", f"/next_version/flag_rows/{j}/class"),
+        segs += ["**Validation flag:** the ", c.text("terms", f"/next_version/flag_rows/{j}/class"),
                  " lot-count class sits at the minimum pool of ", c.n("terms", f"/next_version/flag_rows/{j}/pool", "int"),
                  " when a state is held out (", c.text("terms", f"/next_version/flag_rows/{j}/held_out_state"), "). "]
     return md(segs).rstrip()
@@ -408,24 +418,24 @@ def card_known_terms(t: dict) -> dict:
         return out
     nv = t["next_version"]
     return {
-        "description": "Inputs kept at model-freeze-3 whose source terms our data rules do not clear, or did not when first reviewed; disclosed together as one known terms limitation, not removed from freeze-3 (Paul, 2026-10-25, D-299; 2026-10-26, D-302).",
+        "description": "Inputs whose source terms our data rules do not clear, or did not when first reviewed: kept at model-freeze-3 and disclosed together as one known terms limitation (Paul, 2026-10-25, D-299; 2026-10-26, D-302), then removed from the model with every input whose terms never cleared (Paul, 2026-11-07, D-334). The scores on this card were made once at model-freeze-3 with these rows and are not rescored.",
         "items": [{
             "input": f"{t['known_terms_limitation']['rows']} Pennsylvania rows of the D-042 lot-count truth set (validation/eligible_lots_truth.json)",
             "rows": [{"geoid": x["geoid"], "county": x["county"], "terms_class": x["terms_class"], "class_at_first_review": x["class_at_first_review"],
                       "terms_say": x["terms_say"], "freeze3_effect": terms_role_text(x["freeze3"]), "in_next_version": x["in_next_version"]}
                      for x in t["known_terms_limitation"]["items"]],
-            "freeze3_records": "unchanged: freeze-3 records, the locked set and registered scores",
-            "diagnostic_not_applied": {
+            "freeze3_records": "the scores made once at model-freeze-3 (locked set, blind tests, retrocasts, this card) used these rows and stay as records; not rescored",
+            "removal_effect": {
                 "source": "validation/accuracy/truth_terms_review.json",
                 "before": figs(t["before"]),
                 "after_without_restricted": figs(t["after"]["a_restricted"]),
                 "after_without_all_16": figs(t["after"]["b_restricted_needs_ruling_unchecked"]),
-                "after_next_version": figs(t["after"]["c_next_version"]),
+                "after_next_version_applied_d334": figs(t["after"]["c_next_version"]),
                 "york_alone": "validation/accuracy/york_removal_diagnostic.json (equal to the restricted-rows figures: York is the only restricted row in a fit)",
             },
-            "next_version": f"the {nv['removed']} rows that do not clear are removed from the D-042 truth set, shown beside freeze-3 (docs/MODEL-V2-SPEC.md, Status and future work)",
-            "next_version_validation_flags": nv["validation_flags"],
-            "decisions": "D-297, D-299, D-302",
+            "removed_d334": f"the {nv['removed']} rows that do not clear are removed from the D-042 truth set and every fit (D-334); the published runs are remade",
+            "validation_flags": nv["validation_flags"],
+            "decisions": "D-297, D-299, D-302, D-334",
             "limit": "docs/MODEL_AND_ASSUMPTIONS.md limit 67",
         }],
     }
@@ -434,6 +444,17 @@ def card_known_terms(t: dict) -> dict:
 def render_card(c: Ctx) -> str:
     card = json.loads(CARD.read_text())
     card["known_terms_problems"] = card_known_terms(c.s["terms"].data)
+    d = c.s["d336"].data  # D-336: the published ranges since the ruling, and what this card's figures score
+    card["production_ranges"] = {
+        "decision": "D-336", "label": D336_LABEL,
+        "statement": ("The coverage figures on this card score freeze-3's ranges (retrocasts and back-tests, which run as of past dates with "
+                      "freeze-3's range layer). Production now publishes D-336 county ranges (freeze-3's medians with the E-188 range layer); state ranges stay freeze-3's (D-341). "
+                      "Their only readings are on the spent E-188 rows, a diagnostic chosen after the confirmation result, not a test; "
+                      "the 2026 year-to-date check (E-189) scores them on permits not yet seen."),
+        "diagnostic": {"source": "validation/d336/diagnostic.json", "label": d["label"],
+                       "coverage_80": {m: {w: {lv: {"d336": d[m][w][lv]["d336"]["coverage_80"], "freeze3": d[m][w][lv]["freeze3"]["coverage_80"]}
+                                                for lv in ("county", "state")} for w in ("y1_5", "y2_6")} for m in ("confirmation", "development")}},
+    }
     return json.dumps(card, indent=1, ensure_ascii=False) + "\n"
 
 
@@ -568,8 +589,9 @@ def e188_production(c: Ctx) -> list:
             _cov(c, "y1_5", "freeze3", "county"), " of county outcomes and ", _cov(c, "y1_5", "freeze3", "state"), " of state outcomes for ",
             Lit("e188", "years 1 to 5"), ", and ", _cov(c, "y2_6", "freeze3", "county"), " and ", _cov(c, "y2_6", "freeze3", "state"),
             " for ", Lit("e188", "years 2 to 6"), ". At state level that is below the ", Lit("e188", "70 to 90%"),
-            " band: in a period that runs into a bust, ", F3W, "'s state ranges are too narrow. This is a limit of the published model, "
-            "which is unchanged; on the later origins of docs/HUMMING.md (criterion one) the same state ranges hold more than the band."]
+            " band: in a period that runs into a bust, ", F3W, "'s state ranges are too narrow. This is a limit of the ", F3W, " ranges; on the later origins of docs/HUMMING.md "
+            "(criterion one) the same state ranges hold more than the band. Since ", Lit("ref", "D-336"), " the published medians are still ", F3W,
+            "'s and the published ranges are the ", Lit("ref", "D-336"), " ranges (", Lit("ref", "limit 72"), ")."]
 
 
 def ma_e188(c: Ctx) -> str:
@@ -595,13 +617,71 @@ def e188_weakness(c: Ctx) -> str:
                                     "so it is not adopted."])
 
 
+# ------------------------------------------------------------------------------------------- D-336 ranges
+
+D336_LABEL = "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3."
+D336_DIAG = "chosen after the confirmation result; diagnostic, not a test"
+
+
+def _d336_ok(c: Ctx) -> None:
+    """The facts the D-336 text states in words; a change in the diagnostic file stops the generator (rewrite the text)."""
+    d = c.s["d336"]
+    if d.v("/decision") != "D-336" or d.v("/label") != D336_DIAG:
+        raise SystemExit("validation/d336/diagnostic.json is not the D-336 diagnostic: rewrite the D-336 text")
+    for m in ("confirmation", "development"):
+        for w in ("y1_5", "y2_6"):
+            x = d.v(f"/{m}/{w}")
+            if not x["county"]["d336"]["wis"] < x["county"]["freeze3"]["wis"]:
+                raise SystemExit("D-336 county WIS is not below freeze-3's on every reading: rewrite the D-336 text")
+            if not x["state"]["d336"]["coverage_80"] > 0.85:
+                raise SystemExit("D-336 state 80% coverage is not above 85% on every reading: rewrite the D-336 text")
+    worse = sum(d.v(f"/{m}/{w}/state/d336/wis") > d.v(f"/{m}/{w}/state/freeze3/wis") for m in ("confirmation", "development") for w in ("y1_5", "y2_6"))
+    if worse != 3:
+        raise SystemExit(f"D-336 state WIS is worse than freeze-3's on {worse} of 4 readings, not 3: rewrite the D-336 text")
+
+
+def _dc(c: Ctx, m: str, w: str, level: str, arm: str) -> object:
+    return c.n("d336", f"/{m}/{w}/{level}/{arm}/coverage_80", "pct", dp=1)
+
+
+def d336_ranges(c: Ctx) -> str:
+    _d336_ok(c)
+    y15, y26 = Lit("e188", "years 1 to 5"), Lit("e188", "years 2 to 6")
+    segs = [Lit("d336", D336_LABEL), " Under ", Lit("ref", "D-336"), " and ", Lit("ref", "D-341"), " production keeps ", F3W, "'s medians, byte for byte, "
+            "everywhere, and county ranges alone take the range layer of the ", Lit("ref", "E-188"), " candidate; the state's ranges, and the districts', "
+            "stay ", F3W, "'s, byte for byte. County ranges therefore no longer add up to the state range: they come from different range models. "
+            "The county layer maps ranges on ", Lit("d336", "log(x + 1)"), " (", _ck("C1"), ") and builds them from a county residual by county type "
+            "and as-of size band plus one state shock per state and draw, shared by the state's counties (", _ck("C2"), "), every pool made of ",
+            F3W, "'s own errors (", Lit("ref", "pipeline/d336_ranges.py"), "). There is no momentum (", _ck("C4"), "), which caused every ", Lit("ref", "E-188"),
+            " failure. The homes a reform adds keep ", F3W, "'s draws. ",
+            "Readings on the spent ", Lit("ref", "E-188"), " rows (", Lit("d336", D336_DIAG), "; nothing was chosen from them): on the confirmation rows, county ",
+            Lit("interval", "80%"), " ranges held ", _dc(c, "confirmation", "y1_5", "county", "d336"), " and ", _dc(c, "confirmation", "y2_6", "county", "d336"),
+            " of outcomes for ", y15, " and ", y26, " (", F3W, ": ", _dc(c, "confirmation", "y1_5", "county", "freeze3"), " and ",
+            _dc(c, "confirmation", "y2_6", "county", "freeze3"), "), with county WIS ", c.n("d336", "/confirmation/y1_5/county_wis_gain_vs_freeze3", "pct", dp=1),
+            " and ", c.n("d336", "/confirmation/y2_6/county_wis_gain_vs_freeze3", "pct", dp=1), " lower; state ranges held ",
+            _dc(c, "confirmation", "y1_5", "state", "d336"), " and ", _dc(c, "confirmation", "y2_6", "state", "d336"), " (", F3W, ": ",
+            _dc(c, "confirmation", "y1_5", "state", "freeze3"), " and ", _dc(c, "confirmation", "y2_6", "state", "freeze3"), "). On the development rows "
+            "(origins seen before), county ranges held ", _dc(c, "development", "y1_5", "county", "d336"), " and ", _dc(c, "development", "y2_6", "county", "d336"),
+            " and state ranges ", _dc(c, "development", "y1_5", "state", "d336"), " and ", _dc(c, "development", "y2_6", "state", "d336"), " (", F3W, ": ",
+            _dc(c, "development", "y1_5", "state", "freeze3"), " and ", _dc(c, "development", "y2_6", "state", "freeze3"), "). The state ranges are too wide "
+            "for an ", Lit("interval", "80%"), " range: they held well over the target in every reading, and their state WIS is worse than ", F3W,
+            "'s in three of the four readings. ", Lit("ref", "D-341"), " (Paul, verbatim: \"Yes counties only\") therefore keeps ", F3W,
+            "'s state ranges: the county evidence agrees on both row sets and the state evidence is mixed. That choice was made after "
+            "these readings. Source: ", Lit("ref", "validation/d336/diagnostic.json"), "."]
+    return md(segs)
+
+
+d336_disclosures = d336_weakness = d336_ranges
+
+
 BLOCKS = {OVERVIEW: {**{name: run_id_block(src) for name, src in RUN_ID_BLOCKS.items()}, "overview_humming": overview_humming, "overview_range": overview_range, "overview_read": overview_read,
                      "overview_sobol": overview_sobol, "overview_mm_sensitivity": overview_mm_sensitivity},
-          MA: {"ma_retrocasts": ma_retrocasts, "ma_terms_limit": ma_terms_limit, "ma_builder_g0": ma_builder_g0, "ma_e188": ma_e188},
+          MA: {"ma_retrocasts": ma_retrocasts, "ma_terms_limit": ma_terms_limit, "ma_builder_g0": ma_builder_g0, "ma_e188": ma_e188, "ma_d336": d336_ranges},
           PARTA: {"parta_terms": parta_terms},
           V2SPEC: {"v2_truth_terms": v2_truth_terms},
           F4REG: {"e188_registration": e188_registration}, F4IMP: {"e188_implementation": e188_implementation},
-          DISCLOSURES: {"e188_disclosures": e188_disclosures}, WEAKNESSES: {"e188_weakness": e188_weakness}}
+          DISCLOSURES: {"e188_disclosures": e188_disclosures, "d336_disclosures": d336_disclosures},
+          WEAKNESSES: {"e188_weakness": e188_weakness, "d336_weakness": d336_weakness}}
 
 
 RUN_SOURCES = ("run", "nh", "hb2186", "sb1346", "hb2185", "levers")

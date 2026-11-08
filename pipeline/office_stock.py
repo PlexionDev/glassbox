@@ -1,18 +1,16 @@
-"""Office counts and aggregates behind the office-conversion lever (P1 lever 7; E-091, D-127; Philadelphia E-092, D-128).
+"""Office aggregates behind the office-conversion lever (P1 lever 7; Philadelphia E-092, D-128).
 
-What:   Counts of Allegheny County parcels by office use code, in Pittsburgh wards 1 and 2 (downtown, municipality codes
-        101 and 102) and county-wide, from the county's property assessment table on the Western Pennsylvania Regional
-        Data Center (WPRDC; dataset licence Creative Commons CCZero). Writes validation/office_stock.json (counts only).
-Why:    The lever needs the convertible office floor area of downtown Pittsburgh. County office inventories are
-        commercial data (not used). The assessment table has no commercial floor area or building class, so the floor
-        area stays a labelled judgment (assumptions/levers/office_conversion.yaml, oc_stock_gsf_pittsburgh); these
-        counts anchor it.
-        Philadelphia (E-092): aggregate SQL on the City of Philadelphia's OPA property table (phl.carto.com,
-        opa_properties_public; OpenDataPhilly, "City of Philadelphia License": as-is, public use): office building
-        floor area in Center City and the spread of office sale prices per square foot since 2022 (counts, sums and
-        percentiles only).
-Method: CKAN datastore_search with exact-match filters and limit=0, reading only the "total" the service returns: no
-        parcel record, address, owner or value is requested or kept. Carto: one aggregate row per query.
+What:   Aggregate SQL on the City of Philadelphia's OPA property table (phl.carto.com, opa_properties_public;
+        OpenDataPhilly, "City of Philadelphia License": as-is, public use): office building floor area in Center City
+        and the spread of office sale prices per square foot since 2022 (counts, sums and percentiles only). Writes
+        validation/office_stock.json.
+Why:    The lever needs the convertible office floor area and the acquisition price. County office inventories are
+        commercial data (not used).
+        The Allegheny County office parcel counts this script once read from WPRDC (E-091, D-127) are removed (D-334):
+        WPRDC's data-use agreement is a click-through with an indemnity (D-299). The WPRDC query code is removed too,
+        so no WPRDC request can be made from here. Pittsburgh's floor area stays a labelled judgment
+        (assumptions/levers/office_conversion.yaml, oc_stock_gsf_pittsburgh) on its published source.
+Method: One aggregate row per Carto query; no parcel record, address, owner or value is kept.
 Usage:  uv run python -m pipeline.office_stock
 """
 
@@ -22,7 +20,6 @@ import json
 import time
 import urllib.error
 import urllib.parse
-from datetime import date
 from pathlib import Path
 
 from pipeline import release_archive
@@ -30,26 +27,6 @@ from pipeline.http import open_url
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "validation/office_stock.json"
-API = "https://data.wprdc.org/api/3/action/datastore_search"
-DATASET = "https://data.wprdc.org/dataset/property-assessments"
-RESOURCE = "65855e14-549e-4992-b5be-d629afc676fa"
-USES = ["OFFICE-ELEVATOR -3 + STORIES", "OFFICE-WALKUP -3 + STORIES", "OFFICE - 1-2 STORIES", "CONDOMINIUM OFFICE BUILDING"]
-DOWNTOWN = {"101": "Pittsburgh ward 1", "102": "Pittsburgh ward 2"}
-
-
-def query_url(filters: dict[str, str]) -> str:
-    """The count-only query: limit=0 returns the matching total and no records."""
-    return API + "?" + urllib.parse.urlencode({"resource_id": RESOURCE, "filters": json.dumps(filters, sort_keys=True), "limit": 0})
-
-
-def total(payload: dict) -> int:
-    """The service's match count; refuses a payload that carries records (counts only)."""
-    if not payload.get("success"):
-        raise SystemExit(f"WPRDC query failed: {payload.get('error')}")
-    result = payload["result"]
-    if result.get("records"):
-        raise SystemExit("WPRDC returned records for a count-only query; refusing to keep them")
-    return int(result["total"])
 
 
 def _get_json(url: str) -> dict:
@@ -67,10 +44,6 @@ def _get_json(url: str) -> dict:
                 raise
             time.sleep(10 * (attempt + 1))
     raise AssertionError("unreachable")
-
-
-def fetch(filters: dict[str, str]) -> int:
-    return total(_get_json(query_url(filters)))
 
 
 CARTO = "https://phl.carto.com/api/v2/sql"
@@ -98,20 +71,11 @@ def carto(sql: str) -> dict:
 
 
 def main() -> None:
-    rows = []
-    for use in USES:
-        by_ward = {code: fetch({"MUNICODE": code, "USEDESC": use}) for code in DOWNTOWN}
-        rows.append({"use": use, "downtown_wards_1_2": sum(by_ward.values()), "by_ward": by_ward, "county": fetch({"USEDESC": use})})
     doc = {
-        "what": "Allegheny County parcels by office use code: downtown Pittsburgh (wards 1 and 2) and county-wide (E-091)",
-        "source": "Allegheny County Office of Property Assessments via WPRDC, 'Allegheny County Property Assessments' "
-                  "(API resource); dataset licence Creative Commons CCZero",
-        "dataset": DATASET, "resource_id": RESOURCE, "licence": "CC0 (Creative Commons CCZero, per the dataset's CKAN metadata)",
-        "retrieved": date.today().isoformat(),
-        "method": "CKAN datastore_search, exact filters on MUNICODE and USEDESC, limit=0: the service's total only; no records kept",
-        "rows": rows,
-        "use_in_model": "scale check only for Pittsburgh (parcels are not buildings; the table has no commercial floor area or class); "
-                        "the stock is the Allegheny Institute's class B inventory × a judgment share (E-092)",
+        "what": "Center City Philadelphia office floor area and office sale prices per sq ft since 2022, behind the office-conversion lever (E-092)",
+        "removed_d334": "The Allegheny County office parcel counts (downtown Pittsburgh wards 1 and 2 and county-wide, E-091) read "
+                        "through WPRDC are removed (D-334, Paul 2026-11-07): WPRDC's data-use agreement is a click-through with an "
+                        "indemnity (D-299), so its terms never cleared. They were a scale check only; no lever value was computed from them.",
         "philadelphia": {
             "source": "City of Philadelphia, Office of Property Assessment, opa_properties_public via phl.carto.com (OpenDataPhilly)",
             "licence": "City of Philadelphia License (OpenDataPhilly): as-is, public use; aggregate queries only",
@@ -121,7 +85,7 @@ def main() -> None:
         },
     }
     OUT.write_text(json.dumps(doc, indent=1) + "\n")
-    print(f"wrote {OUT.relative_to(ROOT)}: " + ", ".join(f"{r['use']} {r['downtown_wards_1_2']} downtown / {r['county']} county" for r in rows))
+    print(f"wrote {OUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

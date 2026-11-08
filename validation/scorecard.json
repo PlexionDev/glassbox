@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-25T19:48:28",
+ "generated": "2026-11-07T21:51:21",
  "run_ids": {
-  "42": "4462fad1eea4",
+  "42": "c1d2a12c827c",
   "42_counties": 67,
-  "33": "f4673bac3234",
+  "33": "fb3daf290e29",
   "33_counties": 10
  },
  "rows": [
@@ -11,7 +11,7 @@
    "area": "Range honesty",
    "metric": "Eligible lots: held-out counties inside their 80% range (production's state-pooled ranges, E-119)",
    "target": "70–90%",
-   "value": 0.793,
+   "value": 0.795,
    "status": "meets",
    "source": "validation/eligible_lots_validation.json",
    "detail": {
@@ -20,16 +20,16 @@
      "coverage": 0.795
     },
     "suburban": {
-     "n": 73,
-     "coverage": 0.795
+     "n": 71,
+     "coverage": 0.803
     },
     "urban": {
-     "n": 8,
-     "coverage": 0.75
+     "n": 7,
+     "coverage": 0.714
     },
     "all": {
-     "n": 193,
-     "coverage": 0.793
+     "n": 190,
+     "coverage": 0.795
     }
    },
    "coverage_level": 80
@@ -38,7 +38,7 @@
    "area": "Range honesty",
    "metric": "Lot room: held-out counties inside their 80% range",
    "target": "70–90%",
-   "value": 0.774,
+   "value": 0.766,
    "status": "meets",
    "source": "validation/eligible_lots_validation.json",
    "detail": {
@@ -47,16 +47,16 @@
      "coverage": 0.788
     },
     "suburban": {
-     "n": 77,
-     "coverage": 0.779
+     "n": 76,
+     "coverage": 0.763
     },
     "urban": {
-     "n": 9,
-     "coverage": 0.556
+     "n": 8,
+     "coverage": 0.5
     },
     "all": {
-     "n": 199,
-     "coverage": 0.774
+     "n": 197,
+     "coverage": 0.766
     }
    },
    "coverage_level": 80
@@ -192,6 +192,54 @@
      "2018": 0.94,
      "2019": 0.939
     }
+   },
+   "coverage_level": 80
+  },
+  {
+   "area": "Range honesty",
+   "metric": "Baseline, D-336 published county ranges: actual five-year county permits inside the 80% range on the spent E-188 confirmation rows, years 1 to 5 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.741)",
+   "target": "70 to 90%",
+   "value": 0.8459,
+   "status": "reported",
+   "source": "validation/d336/diagnostic.json",
+   "detail": {
+    "development": 0.8496
+   },
+   "coverage_level": 80
+  },
+  {
+   "area": "Range honesty",
+   "metric": "Baseline, D-336 published county ranges: actual five-year county permits inside the 80% range on the spent E-188 confirmation rows, years 2 to 6 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.702)",
+   "target": "70 to 90%",
+   "value": 0.8297,
+   "status": "reported",
+   "source": "validation/d336/diagnostic.json",
+   "detail": {
+    "development": 0.8353
+   },
+   "coverage_level": 80
+  },
+  {
+   "area": "Range honesty",
+   "metric": "Baseline, D-336 state layer (not published, D-341) ranges: actual five-year state permits inside the 80% range on the spent E-188 confirmation rows, years 1 to 5 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.644)",
+   "target": "70 to 90%",
+   "value": 0.9556,
+   "status": "reported",
+   "source": "validation/d336/diagnostic.json",
+   "detail": {
+    "development": 0.9223
+   },
+   "coverage_level": 80
+  },
+  {
+   "area": "Range honesty",
+   "metric": "Baseline, D-336 state layer (not published, D-341) ranges: actual five-year state permits inside the 80% range on the spent E-188 confirmation rows, years 2 to 6 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.489)",
+   "target": "70 to 90%",
+   "value": 0.8978,
+   "status": "reported",
+   "source": "validation/d336/diagnostic.json",
+   "detail": {
+    "development": 0.8978
    },
    "coverage_level": 80
   },
@@ -688,7 +736,7 @@
    "area": "Bias",
    "metric": "Eligible lots: median signed log error by county type",
    "target": "within ±10% every type",
-   "value": 0.057,
+   "value": 0.054,
    "status": "meets",
    "source": "validation/eligible_lots_validation.json",
    "detail": {
@@ -697,12 +745,12 @@
      "median_signed": 0.005
     },
     "suburban": {
-     "n": 73,
-     "median_signed": -0.003
+     "n": 71,
+     "median_signed": -0.005
     },
     "urban": {
-     "n": 8,
-     "median_signed": 0.057
+     "n": 7,
+     "median_signed": 0.054
     }
    }
   },
@@ -894,7 +942,7 @@
    "area": "Component accuracy",
    "metric": "Eligible lots: typical (median absolute) hide-one-county error",
    "target": "≤ 6%",
-   "value": 0.0491,
+   "value": 0.0495,
    "status": "meets",
    "source": "validation/eligible_lots_validation.json",
    "detail": {
@@ -913,7 +961,7 @@
      {
       "county": "Richmond (Staten Island), NY",
       "class": "urban",
-      "error": -0.3626
+      "error": -0.357
      }
     ]
    }
@@ -922,7 +970,7 @@
    "area": "Component accuracy",
    "metric": "Lot room: typical hide-one-county error (share points)",
    "target": "report with worst cases",
-   "value": 0.0227,
+   "value": 0.0219,
    "status": "reported",
    "source": "validation/eligible_lots_validation.json",
    "detail": {
@@ -930,17 +978,17 @@
      {
       "county": "Queens, NY",
       "class": "urban",
-      "error": -0.6305
+      "error": -0.6442
      },
      {
       "county": "Richmond (Staten Island), NY",
       "class": "urban",
-      "error": -0.5043
+      "error": -0.51
      },
      {
       "county": "Pacific, WA",
       "class": "rural",
-      "error": -0.3515
+      "error": -0.3513
      }
     ]
    }
@@ -949,23 +997,23 @@
    "area": "Component accuracy",
    "metric": "Zoning share (borrowed from siblings): typical hide-one-state error (share points)",
    "target": "report with worst cases",
-   "value": 0.239,
+   "value": 0.224,
    "status": "reported",
    "source": "validation/zoning_validation.json",
    "detail": {
     "all": {
-     "n": 40,
-     "typical_abs": 0.239,
-     "rmse": 0.394,
-     "p10": -0.726,
-     "p90": 0.239
-    },
-    "county": {
      "n": 38,
      "typical_abs": 0.224,
-     "rmse": 0.3856,
-     "p10": -0.726,
-     "p90": 0.224
+     "rmse": 0.4135,
+     "p10": -0.75,
+     "p90": 0.218
+    },
+    "county": {
+     "n": 36,
+     "typical_abs": 0.224,
+     "rmse": 0.4062,
+     "p10": -0.75,
+     "p90": 0.218
     },
     "town": {
      "n": 2,
@@ -1121,115 +1169,40 @@
    "area": "Speed",
    "metric": "Full state build, command line (production draws, sensitivity panel computed)",
    "target": "PA build < 2 min (Paul, D-064 amendment)",
-   "value": 50.7,
+   "value": 51.0,
    "status": "meets",
    "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 50.7,
+     "total_s": 51.0,
      "draws": 5000,
-     "peak_rss_mb": 1680,
+     "peak_rss_mb": 1855,
      "slowest_phase": {
       "phase": "assemble and write output",
-      "ms": 26403,
-      "heap_mb": 173
+      "ms": 27100,
+      "heap_mb": 174
      }
     },
     "33": {
-     "total_s": 21.6,
+     "total_s": 21.2,
      "draws": 5000,
-     "peak_rss_mb": 1068,
+     "peak_rss_mb": 1056,
      "slowest_phase": {
       "phase": "assemble and write output",
-      "ms": 12528,
-      "heap_mb": 117
+      "ms": 12436,
+      "heap_mb": 111
      }
     }
    }
   },
   {
    "area": "Speed",
-   "metric": "Live state run (1,000 draws, cached sensitivity panel and report blocks, D-317)",
-   "target": "≤ 5 s",
-   "value": 3.8,
-   "status": "meets",
-   "source": "outputs/live/profile_<fips>.json (`node cli/run.ts --live`)",
-   "detail": {
-    "42": {
-     "total_s": 3.8,
-     "live_cache": {
-      "demographics": "hit",
-      "long_range": "hit",
-      "district_increments": "hit"
-     },
-     "load_avg_1m": 3.46
-    },
-    "33": {
-     "total_s": 2.0,
-     "live_cache": {
-      "demographics": "hit",
-      "long_range": "hit",
-      "district_increments": "hit"
-     },
-     "load_avg_1m": 3.89
-    }
-   }
-  },
-  {
-   "area": "Speed",
-   "metric": "Live state run, first run after a code or input change (report-block cache cold)",
-   "target": "≤ 5 s",
-   "value": 13.0,
-   "status": "misses",
-   "source": "validation/compute/live_speed_d317.json (GLASSBOX_LIVE_CACHE=off node cli/run.ts --live)",
-   "detail": {
-    "42": {
-     "total_s": 13.0,
-     "load_avg_1m": [
-      3.95,
-      3.69,
-      3.46
-     ]
-    },
-    "33": {
-     "total_s": 6.3,
-     "load_avg_1m": [
-      3.92,
-      3.7,
-      3.89
-     ]
-    }
-   }
-  },
-  {
-   "area": "Speed",
-   "metric": "Slider recompute: one scenario after moving one assumption (live draws, caches warm)",
+   "metric": "Slider recompute",
    "target": "≤ 300 ms (stretch ≤ 100 ms)",
-   "value": 72,
-   "status": "meets",
-   "source": "outputs/live/profile_<fips>.json",
-   "detail": {
-    "42": {
-     "adu": 253,
-     "adu other types": 245,
-     "middle": 121,
-     "parking": 73,
-     "tod": 122,
-     "fees": 29,
-     "slider: ADU after moving one assumption": 72,
-     "yearly outputs": 314
-    },
-    "33": {
-     "adu": 144,
-     "adu other types": 81,
-     "middle": 28,
-     "parking": 16,
-     "tod": 25,
-     "fees": 6,
-     "slider: ADU after moving one assumption": 25,
-     "yearly outputs": 46
-    }
-   }
+   "value": null,
+   "status": "not yet measured",
+   "source": "node cli/run.ts --live",
+   "detail": null
   },
   {
    "area": "Internal consistency",

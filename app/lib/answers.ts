@@ -193,6 +193,8 @@ export interface AnswersFile {
   /** State Data Availability Ledger tier the confidence label used. */
   data_tier: string;
   runs: Record<string, RunRef>;
+  /** D-336, D-341: the range layers (county ranges D-336, state ranges freeze-3), with the label shown wherever a range is shown. */
+  ranges?: { decision: string; label: string; sum_note?: string };
   context: {
     baseline_five_year: Quant;
     manufactured_placed_five_year: Quant | null;
