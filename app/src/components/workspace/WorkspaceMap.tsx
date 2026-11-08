@@ -1,33 +1,58 @@
 /**
- * The workspace map (docs/GLASSBOX-DASHBOARD-SPEC.md Section 2, area 3; full map and ranked list are Phase D): Pennsylvania's
- * counties or House or Senate districts from the Census 1:500,000 cartographic files (app/public/hero/geo.json), the
- * chosen area highlighted; clicking an area scopes the workspace to it. MapLibre GL, no tile server.
+ * The workspace map (docs/GLASSBOX-DASHBOARD-SPEC.md Section 4, Phase D): the national view (the 50 states and DC),
+ * Pennsylvania's counties and House and Senate districts, and New Hampshire's House and Senate districts, each area
+ * shaded by its class under the selected measure (lib/scope.ts classify; the legend beside the map states the scale)
+ * and the chosen area outlined; clicking an area scopes the workspace to it. Boundaries: Census cartographic files
+ * 1:500,000 (app/public/hero/geo.json) and, for New Hampshire's districts, Census TIGER/Line 2026 from its district
+ * bundle (public domain). MapLibre GL, no tile server. The map is a picture for pointer users; the place list and the
+ * ranked list beside it carry the same choices for keyboard and screen-reader use.
  */
 import { useEffect, useRef } from "react";
 import type { GeoJSONSource, Map as MlMap, MapLayerMouseEvent } from "maplibre-gl";
-import type { Geo, GeoKind } from "../../../lib/workspace.ts";
-import { heroMapColors } from "../../theme/map-colors.ts";
+import type { GeoKind } from "../../../lib/workspace.ts";
+import type { MapLevel, StateAbbr } from "../../../lib/scope.ts";
+import { choroColors, heroMapColors } from "../../theme/map-colors.ts";
 
 type GFC = { type: "FeatureCollection"; features: { type: "Feature"; properties: Record<string, unknown>; geometry: { type: string; coordinates: unknown } }[] };
 export type WsGeo = { land: GFC; mask: GFC; counties: GFC; districts: { house: GFC; senate: GFC } };
+export type { GFC };
 
 const BASE = import.meta.env.BASE_URL;
 const PA_BOUNDS: [[number, number], [number, number]] = [[-80.52, 39.72], [-74.69, 42.27]];
+const US_BOUNDS: [[number, number], [number, number]] = [[-124.8, 23.6], [-66.9, 49.4]];
 
+/** Pennsylvania's areas of one kind with { id, name } properties. */
 export function areasFor(geo: WsGeo, kind: GeoKind): GFC {
   if (kind === "house" || kind === "senate") return geo.districts[kind];
   return { type: "FeatureCollection", features: geo.counties.features.map((f) => ({ ...f, properties: { id: f.properties.geoid, name: f.properties.name } })) };
 }
+/** The states and DC with { id: abbr, name } properties. */
+export function statesOf(geo: WsGeo): GFC {
+  return { type: "FeatureCollection", features: geo.land.features.map((f) => ({ ...f, properties: { id: f.properties.abbr, name: f.properties.name } })) };
+}
 
-export function WorkspaceMap({ geo, sel, onPick, label }: { geo: WsGeo; sel: Geo; onPick: (g: Geo) => void; label: string }) {
+export function boundsOf(features: GFC["features"]): [[number, number], [number, number]] | null {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const walk = (c: unknown): void => {
+    if (Array.isArray(c) && typeof c[0] === "number") { const [a, b] = c as number[]; x0 = Math.min(x0, a!); x1 = Math.max(x1, a!); y0 = Math.min(y0, b!); y1 = Math.max(y1, b!); }
+    else if (Array.isArray(c)) c.forEach(walk);
+  };
+  for (const f of features) walk(f.geometry.coordinates);
+  return Number.isFinite(x0) ? [[x0, y0], [x1, y1]] : null;
+}
+
+export function WorkspaceMap({ geo, areas, level, focus, selId, classes, onPick, label }: {
+  geo: WsGeo; areas: GFC; level: MapLevel; focus: StateAbbr; selId: string | null;
+  /** Class per area id (0 to 4; -1 not available), from lib/scope.ts classify. */
+  classes: Record<string, number>; onPick: (id: string) => void; label: string;
+}) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<MlMap | null>(null);
   const ready = useRef(false);
-  const kind: GeoKind = sel.kind === "state" ? "county" : sel.kind;
   const pick = useRef(onPick);
   pick.current = onPick;
-  const kindRef = useRef(kind);
-  kindRef.current = kind;
+  const latest = useRef({ areas, level, focus, selId, classes });
+  latest.current = { areas, level, focus, selId, classes };
 
   useEffect(() => {
     if (!el.current) return;
@@ -36,27 +61,35 @@ export function WorkspaceMap({ geo, sel, onPick, label }: { geo: WsGeo; sel: Geo
       maplibregl.setWorkerUrl(`${BASE}vendor/maplibre-gl-worker.mjs`);
       if (dead || !el.current) return;
       const c = heroMapColors();
+      const k = choroColors();
       const m = new maplibregl.Map({
         container: el.current, attributionControl: false, bounds: PA_BOUNDS, fitBoundsOptions: { padding: 16 },
         dragRotate: false, pitchWithRotate: false,
         style: {
           version: 8,
-          sources: { land: { type: "geojson", data: geo.land }, mask: { type: "geojson", data: geo.mask }, areas: { type: "geojson", data: areasFor(geo, kind) } },
+          sources: { land: { type: "geojson", data: geo.land }, mask: { type: "geojson", data: geo.mask }, areas: { type: "geojson", data: { type: "FeatureCollection", features: [] } } },
           layers: [
             { id: "water", type: "background", paint: { "background-color": c.water } },
-            { id: "land", type: "fill", source: "land", paint: { "fill-color": ["case", ["==", ["get", "abbr"], "PA"], c.landFocus, c.landDim] } },
+            { id: "land", type: "fill", source: "land", paint: { "fill-color": c.landDim } },
             { id: "mask", type: "fill", source: "mask", paint: { "fill-color": c.water } },
-            { id: "areas", type: "fill", source: "areas", paint: { "fill-color": c.tint, "fill-opacity": ["case", ["==", ["get", "id"], ""], 0.55, 0.0] } },
-            { id: "area-lines", type: "line", source: "areas", paint: { "line-color": c.stateLine, "line-width": 0.8 } },
-            { id: "sel-line", type: "line", source: "areas", filter: ["==", ["get", "id"], ""], paint: { "line-color": c.focus, "line-width": 2.4 } },
-            { id: "state-line", type: "line", source: "land", filter: ["==", ["get", "abbr"], "PA"], paint: { "line-color": c.focus, "line-width": 1.6 } },
+            { id: "areas", type: "fill", source: "areas", paint: {
+              "fill-color": ["match", ["get", "cls"], 0, k.ramp[0], 1, k.ramp[1], 2, k.ramp[2], 3, k.ramp[3], 4, k.ramp[4], k.na],
+              "fill-opacity": 0.92,
+            } },
+            { id: "area-lines", type: "line", source: "areas", paint: { "line-color": k.line, "line-width": 0.6 } },
+            { id: "sel-line", type: "line", source: "areas", filter: ["==", ["get", "id"], ""], paint: { "line-color": k.sel, "line-width": 3 } },
+            { id: "state-line", type: "line", source: "land", filter: ["==", ["get", "abbr"], ""], paint: { "line-color": c.focus, "line-width": 1.6 } },
           ],
         } as never,
       });
-      m.on("load", () => { if (!dead) { map.current = m; ready.current = true; sync(); } });
+      m.on("load", () => { if (!dead) { map.current = m; ready.current = true; m.resize(); sync(true); } });
+      // the card's width settles after the first layout (and changes with the window): keep the canvas in step
+      const ro = new ResizeObserver(() => { if (!dead) { m.resize(); if (ready.current) sync(true); } });
+      ro.observe(el.current);
+      m.once("remove", () => ro.disconnect());
       m.on("click", "areas", (e: MapLayerMouseEvent) => {
         const id = e.features?.[0]?.properties?.id;
-        if (typeof id === "string") pick.current({ kind: kindRef.current, id });
+        if (typeof id === "string") pick.current(id);
       });
       m.on("mouseenter", "areas", () => (m.getCanvas().style.cursor = "pointer"));
       m.on("mouseleave", "areas", () => (m.getCanvas().style.cursor = ""));
@@ -64,24 +97,26 @@ export function WorkspaceMap({ geo, sel, onPick, label }: { geo: WsGeo; sel: Geo
     return () => { dead = true; map.current?.remove(); map.current = null; ready.current = false; };
   }, [geo]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const sync = () => {
+  const lastFit = useRef("");
+  const sync = (force = false) => {
     const m = map.current;
     if (!m || !ready.current) return;
-    (m.getSource("areas") as GeoJSONSource).setData(areasFor(geo, kindRef.current) as never);
-    const id = sel.kind === "state" ? "" : sel.id ?? "";
-    m.setPaintProperty("areas", "fill-opacity", ["case", ["==", ["get", "id"], id], 0.5, 0.0]);
-    m.setFilter("sel-line", ["==", ["get", "id"], id]);
-    // fit the chosen area (or the state) in view
-    const f = id ? areasFor(geo, kindRef.current).features.find((x) => String(x.properties.id) === id) : null;
-    if (f) {
-      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-      const walk = (c: unknown): void => { if (Array.isArray(c) && typeof c[0] === "number") { const [a, b] = c as number[]; x0 = Math.min(x0, a!); x1 = Math.max(x1, a!); y0 = Math.min(y0, b!); y1 = Math.max(y1, b!); } else if (Array.isArray(c)) c.forEach(walk); };
-      walk(f.geometry.coordinates);
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      m.fitBounds([[x0, y0], [x1, y1]], { padding: 60, maxZoom: 10, duration: reduce ? 0 : 700 });
-    } else m.fitBounds(PA_BOUNDS, { padding: 16, duration: 0 });
+    const { areas: a, level: lv, focus: fo, selId: sel, classes: cl } = latest.current;
+    const withCls = { type: "FeatureCollection", features: a.features.map((f) => ({ ...f, properties: { ...f.properties, cls: cl[String(f.properties.id)] ?? -1 } })) };
+    (m.getSource("areas") as GeoJSONSource).setData(withCls as never);
+    m.setFilter("sel-line", ["==", ["get", "id"], sel ?? ""]);
+    m.setFilter("state-line", ["==", ["get", "abbr"], lv === "states" ? "" : fo]);
+    m.setLayoutProperty("land", "visibility", lv === "states" ? "none" : "visible");
+    // fit the chosen area, else the level's extent; only when the scope changes, so panning is kept otherwise
+    const key = `${lv}|${fo}|${sel ?? ""}`;
+    if (!force && key === lastFit.current) return;
+    lastFit.current = key;
+    const f = sel ? a.features.find((x) => String(x.properties.id) === sel) : null;
+    const b = f && lv !== "states" ? boundsOf([f]) : lv === "states" ? US_BOUNDS : fo === "PA" ? PA_BOUNDS : boundsOf(a.features);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (b) m.fitBounds(b, { padding: f ? 50 : 16, maxZoom: 10, duration: reduce || force ? 0 : 600 });
   };
-  useEffect(sync, [kind, sel.id, sel.kind]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => sync(), [areas, level, focus, selId, classes]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  return <div ref={el} className="ws-map" role="img" aria-label={`Map of Pennsylvania ${kind === "county" ? "counties" : `${kind === "house" ? "House" : "Senate"} districts`}; ${label} highlighted. Choose an area on the map or in the Geography list.`} />;
+  return <div ref={el} className="ws-map" role="img" aria-label={label} />;
 }

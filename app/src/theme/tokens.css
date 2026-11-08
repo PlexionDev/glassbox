@@ -104,6 +104,17 @@
   --ws-next-line: #d9b25f;
   --ws-next-bar: #c98a1b;
   --ws-next-bar-na: repeating-linear-gradient(45deg, #e2c58a 0 4px, #f6ead2 4px 8px);
+
+  /* workspace map shading (Phase D; read at runtime by map-colors.ts): five sequential classes and "not available" */
+  --ws-choro-0: #eaf1fb;
+  --ws-choro-1: #b9cdf0;
+  --ws-choro-2: #7fa2e0;
+  --ws-choro-3: #4271c9;
+  --ws-choro-4: #173f8f;
+  --ws-choro-na: #d4d8dd;
+  --ws-choro-line: #ffffff;
+  --ws-choro-sel: #f0a12c;
+  --ws-row-sel: #fff1d6;
 }
 @media (prefers-color-scheme: dark) {
   :root {

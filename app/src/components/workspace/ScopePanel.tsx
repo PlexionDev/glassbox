@@ -1,0 +1,131 @@
+/**
+ * Map and scoping panel (docs/GLASSBOX-DASHBOARD-SPEC.md Section 4, Phase D): the map level (national view, counties,
+ * House or Senate districts), the measure (added homes, current-path homes, share change), the shaded map with a legend
+ * that states its scale, a searchable place list, and the ranked list of areas with their 80% ranges (P10 to P90).
+ * Choosing an area on the map, in the place list or in the ranked list scopes the whole workspace to it. Every figure is
+ * a row from lib/scope.ts (read as stored, with its source); an area without a figure reads "not available".
+ * Keyboard: the place list's search box moves into the list with the down arrow; arrows move between places; Enter
+ * chooses. Focus is always visible (theme/workspace.css :focus-visible).
+ */
+import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { formatCount } from "../../../lib/stats.ts";
+import { MAP_LEVELS, MEASURES, NOT_AVAILABLE, classify, formatShare, rankRows, searchPlaces, type AreaRow, type MapLevel, type Measure, type Place, type StateAbbr } from "../../../lib/scope.ts";
+import { WorkspaceMap, type GFC, type WsGeo } from "./WorkspaceMap.tsx";
+
+const SHOW = 12;
+const CHORO = ["ws-choro-0", "ws-choro-1", "ws-choro-2", "ws-choro-3", "ws-choro-4"];
+
+export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeasure, focus, rows, selId, onPickArea, places, placeKey, onPickPlace, context, caveats, source, levelNote }: {
+  geo: WsGeo; areas: GFC; levels: MapLevel[]; level: MapLevel; onLevel: (l: MapLevel) => void;
+  measure: Measure; onMeasure: (m: Measure) => void; focus: StateAbbr; rows: AreaRow[]; selId: string | null;
+  onPickArea: (id: string) => void; places: Place[]; placeKey: string; onPickPlace: (p: Place) => void;
+  /** What the figures are: policy, economy, period. */
+  context: string; caveats: string[]; source: string; levelNote: string | null;
+}) {
+  const cls = useMemo(() => classify(rows), [rows]);
+  const ranked = useMemo(() => rankRows(rows), [rows]);
+  const [all, setAll] = useState(false);
+  const [query, setQuery] = useState("");
+  const found = useMemo(() => searchPlaces(places, query), [places, query]);
+  const listRef = useRef<HTMLUListElement>(null);
+  const m = MEASURES.find((x) => x.id === measure)!;
+  const share = measure === "share";
+  const fmt = (v: number) => (share ? formatShare(v) : formatCount(v));
+  const naCount = rows.filter((r) => r.value === null).length;
+  const sel = rows.find((r) => r.id === selId) ?? null;
+  const levelLabel = level === "states" ? "States and DC" : MAP_LEVELS.find((l) => l.id === level)!.label;
+
+  const focusOption = (i: number) => {
+    const items = listRef.current?.querySelectorAll<HTMLButtonElement>("button");
+    if (!items?.length) return;
+    items[Math.max(0, Math.min(items.length - 1, i))]!.focus();
+  };
+  const onListKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); focusOption(i + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); if (i === 0) document.getElementById("ws-place-search")?.focus(); else focusOption(i - 1); }
+    else if (e.key === "Home") { e.preventDefault(); focusOption(0); }
+    else if (e.key === "End") { e.preventDefault(); focusOption(Infinity); }
+  };
+  const shown = all ? ranked : ranked.slice(0, SHOW);
+  const mapLabel = `Map of ${level === "states" ? "the 50 states and DC" : `${focus === "PA" ? "Pennsylvania" : "New Hampshire"} ${levelLabel.toLowerCase()}`}, shaded by ${m.short.toLowerCase()}${sel ? `; ${sel.name} outlined` : ""}. The same figures are in the ranked list, and every area can be chosen from the place list.`;
+
+  return (
+    <div className="ws-scope">
+      <div className="ws-scope-controls">
+        <fieldset className="ws-seg">
+          <legend>Map</legend>
+          {MAP_LEVELS.filter((l) => levels.includes(l.id)).map((l) => (
+            <button key={l.id} type="button" aria-pressed={level === l.id} onClick={() => onLevel(l.id)}>{l.label}</button>
+          ))}
+        </fieldset>
+        <label className="ws-field ws-field-wide"><span>Shade and rank by</span>
+          <select value={measure} onChange={(e) => onMeasure(e.target.value as Measure)}>
+            {MEASURES.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}
+          </select>
+        </label>
+      </div>
+      <p className="ws-sub">{context}</p>
+      {levelNote && <p className="ws-note">{levelNote}</p>}
+
+      <div className="ws-scope-cols">
+        <div className="ws-scope-mapcol">
+          <WorkspaceMap geo={geo} areas={areas} level={level} focus={focus} selId={selId} classes={cls.classOf} onPick={onPickArea} label={mapLabel} />
+          <div className="ws-choro-legend" aria-label="Map legend">
+            <p className="ws-legend-title">{m.label}{share ? "" : ", median"}. Shades: {cls.bounds.length ? `${cls.bounds.length} classes holding about equal numbers of areas (quantiles of the ${levelLabel.toLowerCase()} with a figure); each shade covers the values printed beside it` : "no area has a figure under this choice"}.</p>
+            <ul>
+              {cls.bounds.map((b, i) => (
+                <li key={i}><span className={`ws-swatch ${CHORO[i] ?? ""}`} aria-hidden="true" />{b[0] === b[1] ? fmt(b[0]) : `${fmt(b[0])} to ${fmt(b[1])}`}{share ? "" : b[1] === 1 ? " home" : " homes"}</li>
+              ))}
+              {naCount > 0 && <li><span className="ws-swatch ws-choro-na" aria-hidden="true" />{NOT_AVAILABLE} ({naCount} {naCount === 1 ? "area" : "areas"})</li>}
+            </ul>
+          </div>
+          {caveats.map((c) => <p key={c} className="ws-caveat">{c}</p>)}
+
+          <div className="ws-places">
+            <label htmlFor="ws-place-search" className="ws-h3">Find a place</label>
+            <input id="ws-place-search" type="search" value={query} autoComplete="off" placeholder="County, district or number"
+              aria-describedby="ws-place-hint" aria-controls="ws-place-list"
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); focusOption(0); } else if (e.key === "Enter" && found[0]) { e.preventDefault(); onPickPlace(found[0]); } }} />
+            <p id="ws-place-hint" className="ws-note">{found.length} of {places.length} places. Down arrow moves into the list; Enter chooses.</p>
+            <ul id="ws-place-list" ref={listRef} className="ws-place-list" aria-label="Places">
+              {found.slice(0, 80).map((p, i) => {
+                const key = `${p.kind}:${p.id ?? ""}`;
+                return (
+                  <li key={key}>
+                    <button type="button" aria-current={key === placeKey ? "true" : undefined} onClick={() => onPickPlace(p)} onKeyDown={(e) => onListKey(e, i)}>
+                      <span>{p.name}</span> <small>{p.kindLabel}</small>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            {found.length > 80 && <p className="ws-note">{found.length - 80} more; type more of the name to narrow the list.</p>}
+          </div>
+        </div>
+
+        <div className="ws-rank">
+          <h3 className="ws-h3" id="ws-rank-title">Ranked: {levelLabel.toLowerCase()} by {m.short.toLowerCase()}</h3>
+          <div className="ws-rank-wrap">
+            <table className="ws-rank-table" aria-labelledby="ws-rank-title">
+              <thead><tr><th scope="col">#</th><th scope="col">Area</th><th scope="col">{share ? "Share" : "Median"}</th><th scope="col">80% range (P10 to P90)</th></tr></thead>
+              <tbody>
+                {shown.map((r, i) => (
+                  <tr key={r.id} className={r.id === selId ? "ws-rank-sel" : undefined} aria-current={r.id === selId ? "true" : undefined}>
+                    <td>{r.value === null ? "" : i + 1}</td>
+                    <th scope="row"><button type="button" className="ws-linkish" onClick={() => onPickArea(r.id)}>{r.name}</button></th>
+                    <td title={r.src}>{r.value === null ? <span className="ws-na">{NOT_AVAILABLE}</span> : r.reached === false ? "0 (not reached)" : fmt(r.value)}</td>
+                    <td title={r.note ?? r.cite}>{r.q ? `${formatCount(r.q[0])} to ${formatCount(r.q[2])}` : <span className="ws-na">{r.value === null ? r.note ?? NOT_AVAILABLE : "no range"}</span>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {ranked.length > SHOW && <button type="button" className="ws-more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? `Show the top ${SHOW}` : `Show all ${ranked.length}`}</button>}
+          {share && <p className="ws-note">Share change: the added-homes median over the current-path median (display arithmetic on two published medians). The runs carry no range for the share, so none is shown.</p>}
+          <p className="ws-src">Source: {source}. Hover a figure for its file and pointer.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
