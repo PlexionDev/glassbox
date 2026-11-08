@@ -60,6 +60,10 @@ SOURCE_CLASS: dict[str, tuple[str, str | None, str | None]] = {
     "parta_nfhl_sfha": (TC, None, "2026-11-01"),
     # builder economics R2/R3 (next version): each origin reads the release public at it (pipeline/builder_econ_inputs.py CASES)
     "builder_econ_acs": (AV, None, None), "builder_econ_pums": (AV, None, None), "census_econ_census_construction": (AV, None, None),
+    # fiscal inputs (W8a, D-354): supporting outputs only, not read by any scored test; single releases, earliest the day after the data period
+    "fiscal_cog_finance_2022": (SR, None, "2023-01-01"), "fiscal_school_finance_2023": (SR, None, "2023-07-01"), "fiscal_acs5_values": (SR, None, "2025-01-01"),
+    "fiscal_bps_valuation": (SR, None, "2025-01-01"), "fiscal_acs_pums": (SR, None, "2025-01-01"), "fiscal_pa_tax_rates": (TC, None, "2026-11-08"),
+    "fiscal_pa_school_millage": (SR, None, "2025-07-01"), "fiscal_pa_clr": (SR, None, "2026-07-01"),
     "census_nonemployer_county": (AV, None, None), "census_rhfs_puf": (AV, None, None), "cfpb_hmda_public": (TC, None, "2025-01-01"),
     "census_acs5_county": (SR, None, "2025-01-01"), "census_acs5_county_2021": (SR, None, "2025-01-01"), "census_acs5_place": (SR, None, "2025-01-01"),
     "census_acs5_households": (SR, None, "2025-01-01"), "census_pums_bedrooms": (SR, None, "2025-01-01"), "census_tract_housing": (SR, None, "2025-01-01"),

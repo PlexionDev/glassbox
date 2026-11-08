@@ -56,7 +56,8 @@ SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/exp
                    "validation/d336/diagnostic.json",  # D-336: the ranges-only arm on the spent E-188 rows (no longer cited since D-345)
                    "validation/accuracy/e189_result.json",  # D-345: the E-189 result behind the freeze-3 fallback (limit 72, W11, disclosures)
                    "validation/accuracy/e191/dev_readings.json",  # D-347: the E-191 refit, stopped at its development gate (beside D-287)
-                   "validation/protocol_v2.json")  # D-303: the held-out episode count and minimum in limit 51
+                   "validation/protocol_v2.json",  # D-303: the held-out episode count and minimum in limit 51
+                   "validation/fiscal/")  # D-354: fiscal amounts by level of government (pipeline/fiscal.py), for W9 and the Policy Scenario Comparison
 # Deliverables outside docs/generated/ (Paul, 2026-10-19: remaining documents; numbers anchored for R14). CHECKED_DOCS are checked like a brief (every
 # digit anchored). ANCHORED_DOCS carry many cited records, dates and section numbers, so only their anchors are checked:
 # each anchor must match its source, and digits outside anchors are not read.

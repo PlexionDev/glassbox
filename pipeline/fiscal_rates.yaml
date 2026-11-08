@@ -1,0 +1,51 @@
+# Published tax rates for the fiscal calculation (W8a, D-354; pipeline/fiscal_inputs.py, pipeline/fiscal.py).
+# One entry per state. Each rate names its source and the text the fetched page must contain (pipeline/fiscal_inputs.py
+# refuses to build when the page text, tags removed, no longer says it). A state with no entry here gets "not available" for every rate,
+# so its tax lines are left out rather than guessed. Rates are shares (0.01 = 1 percent).
+# Labels: measured (published figure), estimated (derived from published figures), assumed (a stated choice).
+states:
+  "42":
+    name: Pennsylvania
+    rates:
+      personal_income_tax:
+        value: 0.0307
+        label: measured
+        source: fiscal_pa_tax_rates (pa.gov Department of Revenue, Tax Rates page)
+        page: tax_rates.html
+        must_contain: "3.07 percent"
+        citation: 72 P.S. 7302
+      sales_use_tax_state:
+        value: 0.06
+        label: measured
+        source: fiscal_pa_tax_rates (Tax Rates page)
+        page: tax_rates.html
+        must_contain: "PA Sales, Use and Hotel Occupancy Tax 6 percent"
+        citation: 72 P.S. 7202; contractors pay sales or use tax on materials they incorporate into real estate (61 Pa. Code 31.11 to 31.16)
+      realty_transfer_tax_state:
+        value: 0.01
+        label: measured
+        source: fiscal_pa_tax_rates (Tax Rates page)
+        page: tax_rates.html
+        must_contain: "Realty Transfer Tax 1 percent of the value of real estate"
+        citation: 72 P.S. 8102-C
+      realty_transfer_tax_local:
+        value: 0.01
+        label: measured
+        source: fiscal_pa_tax_rates (New Home Construction page)
+        page: rtt_new_home_construction.html
+        must_contain: "A local realty transfer tax of 1 percent (more in some localities) is also due."
+        citation: Local Tax Enabling Act (53 P.S. 6924.101 et seq.)
+        note: The 1 percent default applies everywhere; places that charge more (home rule municipalities) are not listed, so the amount there leans low.
+    local_sales_tax:
+      # county FIPS: rate and the level of government it is shown under
+      "42003": {value: 0.01, level: county, label: measured, must_contain: "1 percent for Allegheny County"}
+      "42101": {value: 0.02, level: municipality, label: measured, must_contain: "2 percent for Philadelphia"}
+    local_sales_tax_source: fiscal_pa_tax_rates (Tax Rates page, Local Sales Tax row)
+    local_sales_tax_page: tax_rates.html
+    local_transfer_tax_split:
+      municipality: 0.5
+      school_district: 0.5
+      label: assumed
+      why: >-
+        The local 1 percent is shown split equally between the municipality and the school district, the usual
+        arrangement when both levy it under the Local Tax Enabling Act; the split was not checked place by place.

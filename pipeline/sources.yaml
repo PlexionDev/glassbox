@@ -2023,3 +2023,176 @@ sources:
       AHS geography (Philadelphia metro, other metro, not metro).
     limitations: >-
       Delineation of 2013; later changes to metro status are not used, to match the AHS coding.
+
+  # ---------------------------------------------------------------- fiscal inputs (W8a, D-354; pipeline/fiscal_fetch.py)
+  - id: fiscal_cog_finance_2022
+    name: 2022 Census of Governments, Finance, Individual Unit File (each government's revenue and spending by item code), for per-resident service costs and property tax shares by level of government
+    publisher: U.S. Census Bureau
+    fiscal_only: true
+    url: https://www2.census.gov/programs-surveys/gov-finances/tables/2022/
+    files: "2022_Individual_Unit_File.zip (2022FinEstDAT_07152026modp.txt, Fin_PID_2022.txt, 22statetypepu.txt, technical documentation and disclaimer)"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: conditional-documented
+    conditions: >-
+      The file's own disclaimer (2022 SandL Public Use Files Disclaimer.pdf, read 2026-11-08) asks that releases cite
+      the Census Bureau as the source of the original data only and carry its cautions: individual unit data are not
+      reviewed as separate time series, the Bureau has not reviewed any analysis made from them, and they may contain
+      high non-sampling error. Every fiscal output carries these cautions (pipeline/fiscal.py CAUTIONS).
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "2022 Census of Governments: Finance, individual unit file as posted 2026-08-04 (data file dated 2026-07-15)"
+    access_date: 2026-11-08
+    access_method: http_download
+    cleaning: >-
+      Fixed-width records parsed by the published layout. For each government in the state: population (directory
+      file), property tax (item T01) and general spending, the sum of current operations (E), construction (F) and
+      other capital outlay (G) item codes, leaving out utilities (functions 91 to 94), liquor stores (90) and, outside
+      school districts, elementary and secondary education (12). Summed by type of government (state; county; city and
+      township together as municipalities; school districts) and by county. Only aggregates are written.
+    limitations: >-
+      A census year, so every government is present, but nonrespondents are imputed by the Bureau; average spending,
+      not the extra cost of one more household; special districts (authorities) are left out of both sides; a school
+      district or municipality is counted in the county the Bureau codes it to.
+
+  - id: fiscal_school_finance_2023
+    name: Annual Survey of School System Finances, fiscal year 2023, individual unit file (elsec23.txt), for spending per pupil and the state and local shares of school revenue
+    publisher: U.S. Census Bureau
+    fiscal_only: true
+    url: https://www2.census.gov/programs-surveys/school-finances/tables/2023/secondary-education-finance/
+    files: "elsec23.txt"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "FY 2023 (school year 2022-23)"
+    access_date: 2026-11-08
+    access_method: http_download
+    cleaning: >-
+      Comma-separated, one row per school system. Kept: state, county code (CONUM), fall membership (V33), current
+      spending on elementary and secondary education (TCURELSC), total, federal, state and local revenue (TOTALREV,
+      TFEDREV, TSTREV, TLOCREV). Summed by county; per-pupil spending = current spending / membership.
+    limitations: >-
+      Average current spending (capital and debt service left out), not the extra cost of one more pupil; a district
+      spanning counties is counted in its coded county.
+
+  - id: fiscal_acs5_values
+    name: American Community Survey 5-year, B25077 median value, B25103 median real estate taxes and B25107 median value by year built, with margins of error, for the ranges of new-home values and tax rates
+    publisher: U.S. Census Bureau
+    fiscal_only: true
+    url: https://www2.census.gov/programs-surveys/acs/summary_file/
+    files: "2024/table-based-SF/data/5YRData/acsdt5y2024-{b25077,b25103,b25107}.dat"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "ACS 2020-2024 5-year estimates, table-based Summary File"
+    access_date: 2026-11-08
+    access_method: http_download
+    cleaning: >-
+      County rows of the state only; estimate and 90% margin of error of B25077_E001, B25103_E001 and B25107_E002
+      (built 2020 or later); margins turned into standard errors (MOE / 1.645).
+    limitations: >-
+      Owner-reported values and taxes; medians, so the ratio of the two medians is not the median rate.
+
+  - id: fiscal_bps_valuation
+    name: Building Permits Survey, county and state annual files 2020-2024, for construction value per home by building size and the mix of new homes
+    publisher: U.S. Census Bureau
+    fiscal_only: true
+    url: https://www2.census.gov/econ/bps/
+    files: "County/co{2020..2024}a.txt; State/st{2020..2024}a.txt"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Annual files, survey years 2020-2024"
+    access_date: 2026-11-08
+    access_method: http_download
+    cleaning: >-
+      Imputed totals (estimates with imputation) of units and valuation for 1-unit, 2-unit, 3-4 unit and 5+ unit
+      buildings, summed over 2020-2024 by county and state; valuation per home = valuation / units.
+    limitations: >-
+      Permit valuation is the declared construction cost and runs below the full cost (land, fees and some soft costs
+      left out), so the fiscal amounts that scale with it lean low.
+
+  - id: fiscal_acs_pums
+    name: ACS 2020-2024 5-year PUMS, housing and person files by state, for people and public-school pupils per home by building type and the yearly owner turnover rate
+    publisher: U.S. Census Bureau
+    fiscal_only: true
+    url: https://www2.census.gov/programs-surveys/acs/data/pums/
+    files: "2024/5-Year/csv_h{state}.zip and csv_p{state}.zip"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105); PUMS protects confidentiality by design, only aggregates are published here
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "ACS 2020-2024 5-year PUMS"
+    access_date: 2026-11-08
+    access_method: http_download
+    cleaning: >-
+      Occupied homes (TYPEHUGQ 1, WGTP > 0) grouped by building type (BLD) and, for new homes, built 2010 or later
+      (YRBLT); persons per home = weighted NP; public-school pupils = persons enrolled in a public school (SCH 2) in
+      kindergarten to grade 12 (SCHG 2 to 14); owner turnover = weighted share of owner homes whose householder moved in
+      within the last 12 months (MV 1). Standard errors from the 80 replicate weights. Individual records are never
+      stored.
+    limitations: >-
+      Statewide figures (a county split is too thin for new homes); no ADU code, so ADUs borrow homes of one bedroom or
+      fewer in buildings of 1 to 4 homes as a stated proxy.
+
+  - id: fiscal_pa_tax_rates
+    name: Pennsylvania Department of Revenue, Tax Rates page and the realty transfer tax New Home Construction page (personal income, sales and use, local sales and realty transfer tax rates)
+    publisher: Commonwealth of Pennsylvania, Department of Revenue
+    fiscal_only: true
+    url: https://www.pa.gov/agencies/revenue/resources/tax-rates
+    files: "tax-rates; tax-types-and-information/realty-transfer-tax/new-home-construction (HTML pages)"
+    license: Public government record; statutory tax rates are facts of law (72 P.S. 7202, 7302, 8102-C), stated with citation
+    license_status: conditional-documented
+    conditions: >-
+      pa.gov's footer links only privacy, security, accessibility and social-media policies, none restricting reuse
+      (recorded for pipeline/access_extra.yaml, 2026-10-21); only the published rates are used, cited to the page.
+    terms_url: https://www.pa.gov/agencies/revenue/resources/tax-rates
+    version: "Pages as read 2026-11-08"
+    access_date: 2026-11-08
+    access_method: http_download
+    cleaning: >-
+      Rates read from the pages and checked in code against the stated text: personal income tax 3.07 percent; sales
+      and use tax 6 percent; local sales tax 1 percent in Allegheny County and 2 percent in Philadelphia; state realty
+      transfer tax 1 percent; local realty transfer tax 1 percent, more in some localities.
+    limitations: >-
+      Local realty transfer tax rates above 1 percent (home rule places) are not listed, so the 1 percent default
+      applies everywhere and leans low there; local earned income taxes are not used.
+
+  - id: fiscal_pa_school_millage
+    name: Pennsylvania Department of Education, school district real estate tax rates 2025-26 (mills), for a cross-check of the school share of property tax
+    publisher: Commonwealth of Pennsylvania, Department of Education
+    fiscal_only: true
+    url: https://www.pa.gov/agencies/education/programs-and-services/schools/grants-and-funding/school-finances/financial-data/financial-data-elements
+    files: "finances retaxrates 2025-2026.xlsx"
+    license: Public government record (school district tax rates from the General Fund Budgets districts file with the Department); facts, no licence stated
+    license_status: conditional-documented
+    conditions: >-
+      Used only for a cross-check reported beside the results, never as an input to a fiscal amount; pa.gov footer
+      basis as for fiscal_pa_tax_rates.
+    terms_url: https://www.pa.gov/agencies/education/programs-and-services/schools/grants-and-funding/school-finances/financial-data/financial-data-elements
+    version: "FY 2025-26 (CY 2026) real estate mills"
+    access_date: 2026-11-08
+    access_method: http_download
+    cleaning: >-
+      One rate per district and tax county; where a district lists separate land and building rates the building rate
+      is used (new homes are mostly building value).
+    limitations: >-
+      Mills apply to assessed value, which differs from market value by county; turned into a rate on market value with
+      the common level ratio (fiscal_pa_clr).
+
+  - id: fiscal_pa_clr
+    name: Pennsylvania Department of Revenue, 2025 common level ratio real estate valuation factors (State Tax Equalization Board ratios), for the school millage cross-check
+    publisher: Commonwealth of Pennsylvania, Department of Revenue (ratios compiled by the State Tax Equalization Board)
+    fiscal_only: true
+    url: https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/taxtypes/rtt/documents/clr_factor_current.pdf
+    files: "clr_factor_current.pdf"
+    license: Public government record (certified ratios, facts); no licence stated
+    license_status: conditional-documented
+    conditions: >-
+      Used only for the cross-check; pa.gov footer basis as for fiscal_pa_tax_rates.
+    terms_url: https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/realty-transfer-tax
+    version: "2025 CLR factors, July 2026 (documents accepted July 1, 2026 to June 30, 2027)"
+    access_date: 2026-11-08
+    access_method: http_download
+    cleaning: >-
+      County factor (the reciprocal of the common level ratio) read from the PDF text; Philadelphia's factor for
+      documents after December 31, 2026.
+    limitations: >-
+      County-wide ratio; assessment levels vary within a county.

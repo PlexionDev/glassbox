@@ -1,0 +1,8 @@
+{
+  "source_id": "fiscal_pa_tax_rates",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"fiscal_pa_tax_rates","file":"rtt_new_home_construction.html","url":"https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/realty-transfer-tax/new-home-construction","downloaded_at":"2026-11-08T21:50:59.079786+00:00","download_date":"2026-11-08","date_basis":"recorded at acquisition","archived_at":"2026-11-08T21:50:59.079813+00:00","sha256":"e7360a9bd7b8164532bbcef040aec4346bc30326507cb1d387ae86e73d1b9c5e","bytes":403175,"archive_path":"fiscal_pa_tax_rates/2026-11-08/rtt_new_home_construction.html","release_label":"#994af19c7f","publisher_last_modified":"Sun, 08 Nov 2026 17:32:27 GMT","terms_basis":"#5859e0bcba"},
+    {"source_id":"fiscal_pa_tax_rates","file":"tax_rates.html","url":"https://www.pa.gov/agencies/revenue/resources/tax-rates","downloaded_at":"2026-11-08T21:50:58.090178+00:00","download_date":"2026-11-08","date_basis":"recorded at acquisition","archived_at":"2026-11-08T21:50:58.090208+00:00","sha256":"21b7ca5d32357decb7a120214001cbc40cc06fe01e239413a6f037a702576451","bytes":399130,"archive_path":"fiscal_pa_tax_rates/2026-11-08/tax_rates.html","release_label":"#994af19c7f","publisher_last_modified":"Sun, 08 Nov 2026 16:41:25 GMT","terms_basis":"#5859e0bcba"}
+  ]
+}
