@@ -96,10 +96,15 @@ GROUPS = ["1", "2", "34", "5p"]
 # Fetch
 # ---------------------------------------------------------------------------------------------------------------------
 
+def parse_listing(body: bytes) -> dict[str, str]:
+    """{file name: server posting time 'YYYY-MM-DD HH:MM'} from the bytes of a www2.census.gov directory listing."""
+    txt = re.sub(r"<[^>]+>", " ", body.decode("latin-1"))
+    return {n: d for n, d in re.findall(r"(\S+\.txt)\s+(\d{4}-\d\d-\d\d \d\d:\d\d)", txt)}
+
+
 def listing(url: str) -> dict[str, str]:
     """{file name: server posting time 'YYYY-MM-DD HH:MM'} from a www2.census.gov directory listing."""
-    txt = re.sub(r"<[^>]+>", " ", fetch_bytes(url).decode("latin-1"))
-    return {n: d for n, d in re.findall(r"(\S+\.txt)\s+(\d{4}-\d\d-\d\d \d\d:\d\d)", txt)}
+    return parse_listing(fetch_bytes(url))
 
 
 def plan(lists: dict[str, dict[str, str]]) -> list[dict]:

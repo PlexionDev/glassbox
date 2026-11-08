@@ -43,10 +43,15 @@ DRY_RUN = "validation/accuracy/e189/dry_run.json"
 REVIEWS = "validation/reviews"
 # The files that read, compute or record the score. Sealed, locked and reserve files are never named or hashed: they are
 # read only through pipeline/sealed.py's guard.
-CODE_MANIFEST = ("pipeline/e189_score.py", "pipeline/e189_unlock.py", "pipeline/e189_shares.py", "pipeline/e189_forecasts.py",
-                 "pipeline/g1_data.py", "pipeline/sealed.py", "pipeline/no_inspection.py", "pipeline/http.py",
-                 "pipeline/source_access.py", "pipeline/forecast_ledger.py", "pipeline/scoring_unlock.py",
-                 "pipeline/per_phase.py", "tools/prereg_lint.py", "cli/run.ts")
+# Amendment 1 (item 3): every pipeline module in the import closure of pipeline/e189_score.py and this file (imports at
+# any depth, including those inside functions), the settings files they read, and the files that build or check the
+# frozen records. tests/python/test_e189.py fails if the closure gains a module or settings file not listed here.
+CODE_MANIFEST = ("pipeline/__init__.py", "pipeline/e189_score.py", "pipeline/e189_unlock.py", "pipeline/e189_shares.py",
+                 "pipeline/e189_forecasts.py", "pipeline/g1_data.py", "pipeline/sealed.py", "pipeline/no_inspection.py",
+                 "pipeline/http.py", "pipeline/source_access.py", "pipeline/citation_access.py", "pipeline/bandwidth.py",
+                 "pipeline/release_archive.py", "pipeline/forecast_ledger.py", "pipeline/scoring_unlock.py",
+                 "pipeline/per_phase.py", "pipeline/bandwidth.yaml", "pipeline/sources.yaml", "pipeline/access_extra.yaml",
+                 "tools/prereg_lint.py", "cli/run.ts")
 MODES = ("score", "dry_run")
 
 
@@ -98,6 +103,8 @@ def unlock_problem(root: Path = ROOT, mode: str = "score") -> str | None:
                         out.append(f"unlock arm {a}: {rel} is missing or its SHA-256 differs")
                     elif F.ledger_row(a, root) is None:
                         out.append(f"unlock arm {a}: {rel} is not frozen in validation/forecast_ledger.jsonl with this SHA-256")
+                    elif ((reg.get("arms_spec") or {}).get(a) or {}).get("sha256") != want:
+                        out.append(f"unlock arm {a}: {rel} SHA-256 differs from the registration's arms_spec.{a}.sha256")
             if mode == "score":
                 d = json.loads((root / DRY_RUN).read_text()) if (root / DRY_RUN).is_file() else {}
                 if d.get("result") != "pass" or d.get("commit") != rec.get("dry_run_commit"):

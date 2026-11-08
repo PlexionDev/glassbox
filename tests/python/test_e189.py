@@ -145,7 +145,9 @@ def test_unlock_is_absent_and_every_outcome_path_refuses(monkeypatch):
     monkeypatch.setattr(g1_data, "listing", lambda *a, **k: pytest.fail("listing fetched before the unlock"))
     monkeypatch.setattr(http, "download", lambda *a, **k: pytest.fail("download before the unlock"))
     with pytest.raises(U.OutcomeRefused):
-        S.outcome_files(ROOT, "score", None)
+        S.listings(ROOT, "score")
+    with pytest.raises(U.OutcomeRefused):
+        S.download_outcomes(ROOT, "score", {"month": 9, "targets": {}, "names": {}})
     with pytest.raises(U.OutcomeRefused):
         S.parse_outcomes(ROOT, "score", {"files": {}})
     with pytest.raises(SystemExit, match="refused"):
@@ -172,12 +174,9 @@ def test_registration_is_a_draft_until_g_e_and_g_f_are_filled():
 def _root(tmp_path: Path) -> Path:
     """A copy of the files the E-189 checks read (no seal or locked file)."""
     r = tmp_path / "repo"
-    for rel in [*U.CODE_MANIFEST, U.REGISTRATION, F.forecast_path("freeze3"), F.LEDGER]:
+    for rel in [*U.CODE_MANIFEST, U.REGISTRATION, F.forecast_path("freeze3"), F.forecast_path("d336"), F.LEDGER]:
         (r / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / rel, r / rel)
-    d = json.loads((r / F.forecast_path("freeze3")).read_text()) | {"arm": "d336"}
-    (r / F.forecast_path("d336")).write_text(json.dumps(d, sort_keys=True) + "\n")
-    F.append_ledger("d336", r)
     return r
 
 
@@ -214,9 +213,11 @@ def test_wis_is_zero_for_a_point_mass_and_grows_with_error():
 
 
 def test_band_reading():
-    assert S.band_reading(0.8, 0.75, 0.85) == "consistent"
-    assert S.band_reading(0.6, 0.55, 0.65) == "inconsistent"
-    assert S.band_reading(0.68, 0.62, 0.74) == "inconclusive"
+    band = tuple(REG["pass_bar"]["band"])
+    assert band == (0.7, 0.9)
+    assert S.band_reading(0.8, 0.75, 0.85, band) == "consistent"
+    assert S.band_reading(0.6, 0.55, 0.65, band) == "inconsistent"
+    assert S.band_reading(0.68, 0.62, 0.74, band) == "inconclusive"
 
 
 def _synthetic(n_states=20, per=40, seed=3, width=1.0):
@@ -295,7 +296,8 @@ def test_gitleaks_exception_is_narrow(tmp_path):
     key = "zq8RkT2v" + "Xw9LpN4s" + "Yb7HcM1d" + "Fg6JeA3u"  # a made-up key, split so this file is not itself a finding
     body = json.dumps({"code_manifest": {"pipeline/source_access.py": hexval}, "api_key": key}, indent=1)
     manifests = ("validation/accuracy/e189_scoring_unlock.json", "validation/accuracy/e189_scoring_started.json",
-                 "validation/accuracy/e189/dry_run.json", "validation/accuracy/e188_scoring_unlock.json")
+                 "validation/accuracy/e189/dry_run.json", "validation/accuracy/e189_result.json",
+                 "validation/accuracy/e188_scoring_unlock.json")
     for rel in (*manifests, "validation/accuracy/other.json"):
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / rel).write_text(body)
@@ -309,3 +311,75 @@ def test_gitleaks_exception_is_narrow(tmp_path):
     assert found["validation/accuracy/other.json"] == {hexval, key}
     for rel in manifests:
         assert found.get(rel) == {key}, rel
+
+
+# ------------------------------------------------------------------------------------------------- amendment 1
+
+def _closure(starts: list[str]) -> set[str]:
+    """pipeline modules imported, at any depth and inside functions, from the start files (static, from the source)."""
+    import ast
+    seen: set[str] = set()
+    todo = list(starts)
+    while todo:
+        f = todo.pop()
+        if f in seen:
+            continue
+        seen.add(f)
+        for n in ast.walk(ast.parse((ROOT / f).read_text())):
+            mods = []
+            if isinstance(n, ast.ImportFrom) and n.module == "pipeline":
+                mods = [f"pipeline/{a.name}.py" for a in n.names]
+            elif isinstance(n, ast.ImportFrom) and n.module and n.module.startswith("pipeline."):
+                mods = [n.module.replace(".", "/") + ".py"]
+            elif isinstance(n, ast.Import):
+                mods = [a.name.replace(".", "/") + ".py" for a in n.names if a.name.startswith("pipeline.")]
+            todo += [m for m in mods if (ROOT / m).is_file()]
+    return seen | {"pipeline/__init__.py"}
+
+
+def test_code_manifest_covers_the_scorer_import_closure():
+    clo = _closure(["pipeline/e189_score.py", "pipeline/e189_unlock.py"])
+    missing = sorted(clo - set(U.CODE_MANIFEST))
+    assert not missing, f"modules the scorer imports but CODE_MANIFEST omits: {missing}"
+    settings = set()
+    for f in clo:
+        settings |= set(re.findall(r"pipeline/[A-Za-z0-9_]+\.ya?ml", (ROOT / f).read_text()))
+    assert settings <= set(U.CODE_MANIFEST), sorted(settings - set(U.CODE_MANIFEST))
+    assert not any(("seal" in m and m != "pipeline/sealed.py") or "locked" in m or "reserve" in m for m in U.CODE_MANIFEST)
+
+
+def test_scorer_turns_the_release_archive_off(monkeypatch):
+    from pipeline import release_archive
+    monkeypatch.delenv("GLASSBOX_ARCHIVE", raising=False)
+    monkeypatch.setenv("GLASSBOX_ARCHIVE_DIR", "/nonexistent")
+    monkeypatch.setenv("GLASSBOX_ARCHIVE_MANIFEST", "/nonexistent/m.json")  # archive would be on under pytest
+    assert release_archive.enabled()
+    assert S.archive_off()["release_archive"].startswith("off")
+    assert not release_archive.enabled()
+    assert "GLASSBOX_ARCHIVE=0" in (ROOT / "Makefile").read_text().split("e189-score:")[1].split("\n")[1]
+
+
+def test_real_run_never_reads_a_fixture(tmp_path):
+    with pytest.raises(SystemExit, match="never reads a fixture"):
+        S.score(ROOT, "score", tmp_path)
+
+
+def test_unlock_checks_arms_against_the_registration(tmp_path, monkeypatch):
+    r = _root(tmp_path)
+    monkeypatch.setattr(U, "unlock_problems", lambda *a, **k: [])
+    rec = U.expected_fields(r, "dry_run") | {"decision": "D-337", "scoring_commit": "0" * 40}
+    (r / U.UNLOCK).write_text(json.dumps(rec))
+    assert U.unlock_problem(r, "dry_run") is None
+    d = json.loads((r / F.forecast_path("freeze3")).read_text()) | {"arm": "d336"}  # another file, frozen in the ledger
+    (r / F.forecast_path("d336")).write_text(json.dumps(d, sort_keys=True) + "\n")
+    F.append_ledger("d336", r)
+    rec["arms"]["d336"] = U.sha(r / F.forecast_path("d336"))
+    (r / U.UNLOCK).write_text(json.dumps(rec))
+    assert "arms_spec.d336.sha256" in (U.unlock_problem(r, "dry_run") or "")
+
+
+def test_listing_parse_and_stub(tmp_path):
+    from pipeline import g1_data
+    body = b'<tr><td><a href="co2609y.txt">co2609y.txt</a></td><td align="right">2026-10-28 08:00  </td></tr>'
+    assert g1_data.parse_listing(body) == {"co2609y.txt": "2026-10-28 08:00"}
+    assert g1_data.parse_listing(b"<html>Request Rejected</html>") == {}
