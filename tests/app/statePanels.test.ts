@@ -1,0 +1,131 @@
+// State panels (D-353; win plan W4, W8): the committed baseline and data panels for Indiana, Kansas, Oklahoma and New
+// Hampshire read their runs as stored, agree with the committed answer and district bundles, label each gap, and keep
+// on-screen text free of dashes and banned words; the builder's helpers count, cite and classify as documented.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { FULL_DATA_SHARE, RULE, STATES, at, cite, count, dataPanel, plain } from "../../app/scripts/build-state-panels.ts";
+import { NOT_AVAILABLE, PANEL_STATES, citeText, filledClass, parseStatePanel, rangeText, rankedCounties, type StatePanelFile } from "../../app/lib/statePanel.ts";
+import { loadMaskedStates } from "../../app/scripts/no-inspection-check.ts";
+
+const ROOT = join(import.meta.dirname, "..", "..");
+const read = (p: string) => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
+const panel = (abbr: string) => parseStatePanel(read(`app/public/bundles/${abbr.toLowerCase()}/state_panel.json`)) as StatePanelFile;
+// the copy guide's words (CLAUDE.md section 18; the Rules Gate R19 holds the full list)
+const BANNED = /engine|predict|algorithm|smart|proprietary|guarantee|magic|black box|ai-powered/i;
+
+test("every panel state is configured, bundled, and not a no-inspection state", () => {
+  const cfg = read("app/bundles.config.json") as { states: { abbr: string }[] };
+  const index = read("app/public/bundles/index.json") as { states: { abbr: string }[] };
+  const masked = new Set(loadMaskedStates(join(ROOT, "validation", "no_inspection.json")).map((m) => m.abbr));
+  assert.deepEqual([...PANEL_STATES], STATES.map((s) => s.abbr));
+  for (const s of PANEL_STATES) {
+    assert.ok(cfg.states.some((x) => x.abbr === s), `${s} in bundles.config.json`);
+    assert.ok(index.states.some((x) => x.abbr === s), `${s} in index.json`);
+    assert.ok(!masked.has(s), `${s} is masked`);
+  }
+  for (const s of ["NC", "MI", "WA", "MT"]) assert.ok(!cfg.states.some((x) => x.abbr === s), `${s} must stay out (seals)`);
+});
+
+test("each panel reads the runs behind its committed answer bundle; the baseline equals the bundle's", () => {
+  for (const s of PANEL_STATES) {
+    const p = panel(s);
+    const a = read(`app/public/bundles/${s.toLowerCase()}/answers.json`);
+    assert.equal(p.runs.current!.run_id, a.runs.current.run_id, s);
+    assert.equal(p.runs.current!.sha256, a.runs.current.run_json_sha256, s);
+    assert.equal(p.runs.current!.model_code_sha256, a.runs.current.model_code_sha256, s);
+    const c = a.context.baseline_five_year;
+    assert.deepEqual(p.baseline.state.five_year.q, [c.p10, c.p50, c.p90], s);
+    assert.equal(p.baseline.state.by_year.length, p.baseline.years.length);
+    // the district panel covers the district bundle's districts
+    const d = read(`app/public/bundles/${s.toLowerCase()}/districts/draws.json`);
+    assert.deepEqual(p.baseline.districts.house.map((x) => x.district).sort(), Object.keys(d.districts.house).sort(), `${s} house`);
+    assert.deepEqual(p.baseline.districts.senate.map((x) => x.district).sort(), Object.keys(d.districts.senate).sort(), `${s} senate`);
+    for (const x of [p.baseline.state, ...p.baseline.counties, ...p.baseline.districts.house, ...p.baseline.districts.senate])
+      for (const c2 of [x.five_year, ...x.by_year]) assert.ok(c2.q[0] <= c2.q[1] && c2.q[1] <= c2.q[2], `${s} ${c2.ptr}`);
+  }
+});
+
+test("data mode follows the stated rule: Indiana full; Kansas, Oklahoma and New Hampshire thin", () => {
+  const want: Record<string, string> = { IN: "full", KS: "thin", OK: "thin", NH: "thin" };
+  for (const s of PANEL_STATES) {
+    const p = panel(s);
+    assert.equal(p.data_mode.rule, RULE);
+    const m = p.data_mode.measured_lots;
+    assert.equal(p.data_mode.mode, m.n >= FULL_DATA_SHARE * m.of ? "full" : "thin");
+    assert.equal(p.data_mode.mode, want[s], s);
+  }
+});
+
+test("every data panel row says what is available, used, missing and how it was filled, with a known label", () => {
+  for (const s of PANEL_STATES) {
+    const p = panel(s);
+    assert.ok(p.data_panel.length >= 10);
+    for (const r of p.data_panel) {
+      for (const k of ["input", "available", "used", "missing", "how"] as const) assert.ok(r[k].length > 0, `${s} ${r.id} ${k}`);
+      for (const f of r.filled.split(", ")) assert.ok(["measured", "borrowed", "assumed", "not filled"].includes(f), `${s} ${r.id}: ${r.filled}`);
+    }
+    const ids = p.data_panel.map((r) => r.id);
+    for (const id of ["permits", "eligible_lots", "zoning", "fees", "adu_uptake", "laws", "state_sources"]) assert.ok(ids.includes(id), `${s} ${id}`);
+  }
+  assert.match(panel("KS").data_panel.find((r) => r.id === "zoning")!.filled, /assumed/);
+  assert.match(panel("NH").data_panel.find((r) => r.id === "zoning")!.filled, /borrowed/);
+  assert.match(panel("IN").data_panel.find((r) => r.id === "eligible_lots")!.filled, /measured/);
+});
+
+test("laws: Kansas SB 418 as its own lines, never added to the path; states without a law say not available", () => {
+  const ks = panel("KS");
+  assert.equal(ks.laws.length, 2);
+  for (const l of ks.laws) { assert.equal(l.effect?.run, "sb418"); assert.match(l.in_trend, /never added to the path/); }
+  assert.ok(ks.runs.sb418, "the law run is recorded");
+  for (const s of ["IN", "OK"]) { assert.equal(panel(s).laws.length, 0); assert.match(panel(s).laws_note, /not available/); }
+  const nh = panel("NH");
+  assert.ok(nh.laws.some((l) => l.effect === null && /not available/.test(l.in_trend)), "a register law with no stored run reads not available");
+});
+
+test("on-screen text has no dashes and no banned words", () => {
+  for (const s of PANEL_STATES) {
+    const p = panel(s);
+    const text = [p.data_mode.label, p.data_mode.confidence, p.baseline.note, p.laws_note, p.ranges_note,
+      ...p.laws.flatMap((l) => [l.law, l.citation, l.status, l.clause ?? "", l.effect_label, l.in_trend]),
+      ...p.data_panel.flatMap((r) => [r.input, r.available, r.used, r.missing, r.how, r.filled])].join(" ");
+    assert.doesNotMatch(text, /[–—]/, s);
+    assert.doesNotMatch(text, BANNED, s);
+    assert.doesNotMatch(readFileSync(join(ROOT, `app/public/bundles/${s.toLowerCase()}/state_panel.json`), "utf8"), /[–—]/, `${s} file`);
+  }
+});
+
+test("helpers: cite, count, plain and the screen formatters", () => {
+  const run = { baseline: { five_year_total: { p10: 1, p50: 2, p90: 3 } }, rows: [{ b: "x" }, { b: "y" }, { b: "x" }] };
+  assert.deepEqual(cite(run, "r", "/baseline/five_year_total"), { run: "r", ptr: "/baseline/five_year_total", q: [1, 2, 3] });
+  assert.throws(() => cite({ a: { p10: 3, p50: 2, p90: 1 } }, "r", "/a"), /ordered/);
+  assert.throws(() => at(run, "/nope"), /not found/);
+  assert.deepEqual(count(run, "/rows", "b", ["x"]), { n: 2, of: 3, ptr: "/rows", field: "b", values: ["x"] });
+  assert.equal(plain("2000–2025 and a — b"), "2000 to 2025 and a, b");
+  assert.equal(rangeText(null), NOT_AVAILABLE);
+  assert.equal(rangeText({ run: "r", ptr: "/x", q: [1000, 2000, 3000] }), "2,000 homes (80% range 1,000 to 3,000)");
+  assert.equal(filledClass("not filled"), "not-filled");
+  const p = panel("KS");
+  assert.match(citeText(p, p.baseline.state.five_year), /^run [0-9a-f]{12} \(outputs\/app-runs\/ks-current\/run_20\.json\), \/baseline\/five_year_total$/);
+  const r = rankedCounties(p);
+  for (let i = 1; i < r.length; i++) assert.ok(r[i - 1]!.five_year.q[1] >= r[i]!.five_year.q[1]);
+  assert.throws(() => parseStatePanel({ schema_version: "1.0" }), /not a state panel/);
+});
+
+test("data panel rows from a synthetic thin run: borrowed lots, assumed zoning, a gap year not filled", () => {
+  const run = {
+    baseline: { counties: [{}, {}] }, excluded_counties: [{ name: "Gap County" }],
+    eligible_lots: { counties: [{ basis: "national estimate", lot_room_basis: "model (density, housing age)" }, { basis: "national estimate", lot_room_basis: "model (density, housing age)" }] },
+    zoning_single_family_only_share: { counties: [{ basis: "no sibling zoning data for this state" }, { basis: "no sibling zoning data for this state" }] },
+    not_estimated_outputs: [{ output: "fee_companion_documented_fees" }], demand_absorption: { counties: [{}, {}] }, value_gap: { counties: [{}, {}] }, scenarios: [],
+  };
+  const rows = dataPanel(run, { abbr: "ZZ", fips: "99", name: "Test", lawRuns: [] }, { overall_tier: "T4", parcels_tier: "T4", zoning_tier: "T4", land_use_tier: "T4", transit_gtfs: "national only" }, [], []);
+  const by = (id: string) => rows.find((r) => r.id === id)!;
+  assert.equal(by("eligible_lots").filled, "borrowed");
+  assert.equal(by("zoning").filled, "assumed");
+  assert.equal(by("permits").filled, "not filled");
+  assert.match(by("permits").missing, /Gap County/);
+  assert.equal(by("laws").filled, "not filled");
+  assert.equal(by("state_sources").filled, "not filled");
+});

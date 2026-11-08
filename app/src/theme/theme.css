@@ -144,3 +144,18 @@ select { font: inherit; padding: 2px var(--space-1); }
 .tab { font: inherit; background: var(--color-bg); color: var(--color-fg); border: 1px solid var(--color-line); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; padding: var(--space-1) var(--space-3); cursor: pointer; }
 .tab-active { background: var(--color-surface-strong); font-weight: 600; }
 .tab-panel { padding-top: var(--space-2); }
+
+/* State page (D-353): data mode badge and how-filled labels */
+.mode-badge { border: 1px solid var(--color-line); border-left-width: 4px; padding: var(--space-2) var(--space-3); background: var(--color-surface); }
+.mode-thin { border-left-color: var(--color-error); }
+.mode-full { border-left-color: var(--color-accent); }
+.filled { font-weight: 600; white-space: nowrap; }
+.filled-borrowed, .filled-assumed, .filled-not-filled { text-decoration: underline dotted; }
+.state-page .na { color: var(--color-muted); font-style: italic; }
+.state-page .data-panel td, .state-page .data-panel th { font-size: var(--font-size-small); }
+@media (max-width: 640px) {
+  .state-page .data-panel thead { position: absolute; left: -9999px; }
+  .state-page .data-panel tr, .state-page .data-panel th, .state-page .data-panel td { display: block; }
+  .state-page .data-panel tr { border-bottom: 2px solid var(--color-line); padding: var(--space-2) 0; }
+  .state-page .data-panel td::before { content: attr(data-label) ": "; font-weight: 600; }
+}

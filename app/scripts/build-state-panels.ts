@@ -1,0 +1,256 @@
+/**
+ * Builds the per-state baseline panel and data panel (win plan N1 shown, N4; W4, W8; D-353):
+ * app/public/bundles/<abbr>/state_panel.json for every state in STATES below.
+ *
+ * What: copies, never computes, from the state's published app runs (outputs/app-runs/<abbr>-<run>/run_<fips>.json,
+ *       the same files its answer bundle was built from):
+ *         - baseline panel: the current-law path over five years and by year for the state, every county and every
+ *           House and Senate district (P10, P50, P90 as stored), and "what is already in the baseline": each state
+ *           housing law in the statute register (validation/statute_register.json) with its effect where a stored run
+ *           carries one; a law the trend cannot carry yet (enacted after the last permit year) is its own line,
+ *           never added to the path;
+ *         - data panel: for each model input, what is available in the state, what the run used, what is missing and
+ *           how each gap was filled (measured, borrowed from other places, assumed, or not filled), with county counts
+ *           read from the run's own per-county basis fields (a count is the number of rows whose field has the stated
+ *           value; the Rules Gate's number check recounts it), plus the state's own open data from the State Data
+ *           Availability Ledger (data-catalog/coverage-matrix.json, data-catalog/catalog.json).
+ *       Every figure is { run, ptr, q } (run key, JSON Pointer, [P10, P50, P90]) or a count with its pointer and rule.
+ * Guards (the build stops on any failure): each run's SHA-256 and run ID must equal the record in the state's committed
+ *       answer bundle (app/public/bundles/<abbr>/answers.json, runs.<key>), so the panel reads the very runs behind the
+ *       published answers; a law run must share the current run's baseline (same draws); masked states are refused.
+ * Data mode rule (stated on screen, decided before the runs were read): "full data" when at least half of the state's
+ *       counties have eligible lots measured from open parcel counts; otherwise "thin data" (N4).
+ * Run:  node app/scripts/build-state-panels.ts [--only KS,OK]   (after build-bundles.ts --run and the law runs below)
+ *       Law run (Kansas SB 418): node cli/run.ts --state 20 --economy typical --lot-size-cap ks_sb418 --approval-clock ks_sb418 --out-dir outputs/app-runs/ks-sb418
+ */
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadMaskedStates } from "./no-inspection-check.ts";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+type J = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+export type Q = [number, number, number];
+export interface Cite { run: string; ptr: string; q: Q }
+export interface Count { n: number; of: number; ptr: string; field: string; values: string[] }
+
+/** A stored law run: the flags it adds to the state's current run, and which blocks of it are the law's effect. */
+interface LawRun { key: string; flags: string[]; lines: { register_id: string; clause: string; block: string }[] }
+interface StateDef { abbr: string; fips: string; name: string; lawRuns: LawRun[]; bundleLaws?: { register_id: string; clause: string; choice: string }[] }
+
+export const STATES: StateDef[] = [
+  { abbr: "IN", fips: "18", name: "Indiana", lawRuns: [] },
+  { abbr: "KS", fips: "20", name: "Kansas", lawRuns: [{ key: "sb418", flags: ["--lot-size-cap", "ks_sb418", "--approval-clock", "ks_sb418"], lines: [
+    { register_id: "KS-SB418-2026", clause: "New Sec. 3: 3,000 sq ft lots for new single-family homes under 2,500 sq ft", block: "lot_size_cap_scenario" },
+    { register_id: "KS-SB418-2026", clause: "New Sec. 1(c)(2) and New Sec. 2: 30-day deemed approval of by-right applications, and opt-in third-party review", block: "approval_clock_scenario" },
+  ] }] },
+  { abbr: "OK", fips: "40", name: "Oklahoma", lawRuns: [] },
+  { abbr: "NH", fips: "33", name: "New Hampshire", lawRuns: [], bundleLaws: [{ register_id: "NH-SB282-2025", clause: "single-stair rule for residential buildings up to four floors", choice: "single_stair" }] },
+];
+export const FULL_DATA_SHARE = 0.5;
+export const RULE = "Full data: at least half of the state's counties have eligible lots measured from open parcel counts. Thin data: fewer (win plan N4).";
+
+const sha = (s: string) => createHash("sha256").update(s).digest("hex");
+export function at(doc: J, ptr: string): J {
+  let x: J = doc;
+  for (const t of ptr.split("/").slice(1)) { x = x?.[t.replace(/~1/g, "/").replace(/~0/g, "~")]; if (x === undefined) throw new Error(`pointer ${ptr} not found`); }
+  return x;
+}
+export function cite(doc: J, run: string, ptr: string): Cite {
+  const v = at(doc, ptr);
+  const q: Q = [v.p10, v.p50, v.p90];
+  if (!q.every((x) => Number.isInteger(x)) || !(q[0] <= q[1] && q[1] <= q[2])) throw new Error(`${run} ${ptr}: not an ordered integer P10/P50/P90`);
+  return { run, ptr, q };
+}
+/** The number of rows of the array at ptr whose field is one of values. */
+export function count(doc: J, ptr: string, field: string, values: string[]): Count {
+  const rows = at(doc, ptr) as unknown as J[];
+  return { n: rows.filter((r) => values.includes(String(r[field]))).length, of: rows.length, ptr, field, values };
+}
+/** On-screen text: no en or em dashes. */
+export function plain(s: string): string {
+  return s.replace(/(\d)\s*[\u2013\u2014]\s*(\d)/g, "$1 to $2").replace(/\s*[\u2013\u2014]\s*/g, ", ");
+}
+
+export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], register: J[]): J[] {
+  const nCounties = (run.baseline.counties as J[]).length;
+  const lots = count(run, "/eligible_lots/counties", "basis", ["parcel count"]);
+  const lotsNat = count(run, "/eligible_lots/counties", "basis", ["national estimate"]);
+  const room = count(run, "/eligible_lots/counties", "lot_room_basis", ["county parcel lot areas"]);
+  const zRows = run.zoning_single_family_only_share.counties as J[];
+  const zVals = [...new Set(zRows.map((c) => String(c.basis)))];
+  const zOwn = count(run, "/zoning_single_family_only_share/counties", "basis", zVals.filter((v) => /own/.test(v)));
+  const zSib = count(run, "/zoning_single_family_only_share/counties", "basis", zVals.filter((v) => /sibling/.test(v) && !/no sibling/.test(v)));
+  const zNone = count(run, "/zoning_single_family_only_share/counties", "basis", zVals.filter((v) => /no sibling/.test(v)));
+  const excluded = (run.excluded_counties as J[]).map((c) => String(c.name));
+  const feesMissing = (run.not_estimated_outputs as J[]).some((x) => x.output === "fee_companion_documented_fees");
+  const demand = (run.demand_absorption.counties as J[]).length;
+  const tax = (run.value_gap.counties as J[]);
+  const own = state(catalog, def.abbr);
+  const usable = own.filter((c) => c.status === "usable");
+  const pending = own.filter((c) => c.status === "pending_terms");
+  const restricted = own.filter((c) => /restricted/.test(String(c.status)) || c.license_ok === "no" || c.license_ok === "restricted");
+  const laws = register.filter((r) => r.jurisdiction === def.abbr);
+  const usedLaws = new Set([...def.lawRuns.flatMap((l) => l.lines.map((x) => x.register_id)), ...(def.bundleLaws ?? []).map((x) => x.register_id)]);
+  const aduLaw = (run.scenarios as J[]).find((s) => s.scenario === "adu_benchmark")?.current_law_alone_five_year;
+  const filled = (m: number, b: number, a: number) => [m && "measured", b && "borrowed", a && "assumed"].filter(Boolean).join(", ") || "not filled";
+  return [
+    { id: "permits", input: "Building permits by county (the outcome measure and the current-law path)",
+      available: "Census Building Permits Survey, county files 2000 to 2025 (public domain), every county.",
+      used: `Fitted for ${nCounties} counties.`, counts: { fitted: { n: nCounties, of: nCounties + excluded.length, ptr: "/baseline/counties", field: "", values: [] } },
+      missing: excluded.length ? `${excluded.length} ${excluded.length === 1 ? "county has" : "counties have"} a missing year in the fit window (${excluded.join(", ")}).` : "None.",
+      filled: excluded.length ? "not filled" : "measured",
+      how: excluded.length ? "Left out of the path and of every scenario, so the state totals leave out their permits (stated beside the totals)." : "Measured for every county." },
+    { id: "eligible_lots", input: "Eligible single-family lots",
+      available: usable.some((c) => c.data_type === "parcels") ? `Open statewide parcel layer: ${usable.filter((c) => c.data_type === "parcels").map((c) => c.title).join("; ")}.` : "No open parcel layer for the state (see the state's own data below).",
+      used: `${lots.n} of ${lots.of} counties measured from open parcel counts; ${lotsNat.n} from the national estimate.`, counts: { measured: lots, borrowed: lotsNat },
+      missing: lotsNat.n ? `Parcel counts for ${lotsNat.n} ${lotsNat.n === 1 ? "county" : "counties"}.` : "None.",
+      filled: filled(lots.n, lotsNat.n, 0),
+      how: lotsNat.n ? "Borrowed: Census ACS detached homes times a ratio validated on parcel counts in other states, with that class's observed errors as the range (wider than a measured count)." : "Measured from parcel counts." },
+    { id: "lot_room", input: "Room on the lot (share of lots of about 5,000 sq ft or more)",
+      available: room.n ? "County parcel lot areas." : "No county lot areas.",
+      used: `${room.n} of ${room.of} counties from their own lot areas.`, counts: { measured: room },
+      missing: room.of - room.n ? `Lot areas for ${room.of - room.n} counties.` : "None.", filled: filled(room.n, room.of - room.n, 0),
+      how: room.of - room.n ? "Borrowed: a model of lot room from density and housing age, fitted on counties with parcel data in other states." : "Measured." },
+    { id: "zoning", input: "Share of single-family land zoned for single-family homes only (missing middle)",
+      available: ledger.zoning_tier === "T4" ? "No open zoning layer the model reads for this state." : `Zoning layers rated ${ledger.zoning_tier} in the ledger (R: restricted terms).`,
+      used: zOwn.n ? `${zOwn.n} counties from their own open layer.` : zSib.n ? `${zSib.n} counties drawn from same-state sibling places.` : "None.",
+      counts: { measured: zOwn, borrowed: zSib, assumed: zNone },
+      missing: zOwn.n === zRows.length ? "None." : `A county zoning layer for ${zRows.length - zOwn.n} counties.`, filled: filled(zOwn.n, zSib.n, zNone.n),
+      how: zNone.n ? "Assumed: with no sibling zoning data in the state, every single-family lot is treated as restricted (the model's documented fallback, D-045), which is the upper end for what the reform can change." : zSib.n ? "Borrowed from same-state sibling places, with the errors seen when zoning is borrowed (Pennsylvania and Washington tuning places) as the range; low confidence." : "Measured." },
+    { id: "fees", input: "Local development fees",
+      available: feesMissing ? "No documented local fee schedules in the repository for this state's towns." : "Documented local fee schedules.",
+      used: "The contest fee benchmark ($50,000 per home cut by half) needs no local data; the documented-fee companion " + (feesMissing ? "is not estimated." : "is estimated."),
+      missing: feesMissing ? "Documented local fees." : "None.", filled: feesMissing ? "not filled" : "measured",
+      how: feesMissing ? "Not filled: the documented-fee companion reads not available; the fee level in the cost of a home uses the pooled fee prior (fee rows from other states, by county density class)." : "Measured." },
+    { id: "adu_uptake", input: "ADU uptake (how many owners build one)", available: "No state ADU permit series with clear terms.", used: "California's ADU permits (HCD) scaled by the out-of-state transfer prior.",
+      missing: "A local ADU uptake series.", filled: "borrowed", how: "Borrowed from California, scaled by a judgment transfer factor (0.25 to 1.2) labelled as such." },
+    { id: "middle_uptake", input: "Missing-middle uptake", available: "No local series.", used: "Portland's middle-housing reform (Multnomah County) as the sibling.",
+      missing: "A local series.", filled: "borrowed", how: "Borrowed from Portland, with its observed ramp." },
+    { id: "laws", input: "State housing laws (what is already in the baseline)",
+      available: laws.length ? `${laws.length} in the statute register: ${laws.map((r) => `${r.bill} (${r.status})`).join("; ")}.` : "None in the statute register.",
+      used: [...(aduLaw ? ["the state ADU law in force, in the ADU benchmark's comparison point"] : []), ...laws.filter((r) => usedLaws.has(r.id)).map((r) => `${r.bill}, run as its own line`)].join("; ") || "None.",
+      missing: laws.filter((r) => !usedLaws.has(r.id)).map((r) => `${r.bill}: no stored run`).join("; ") || (laws.length ? "None." : "A law ledger for the state (not built)."),
+      filled: laws.length || aduLaw ? "measured" : "not filled",
+      how: laws.length || aduLaw ? "Each law's effect comes from its own stored run, on the same simulated futures as the path; a law with no stored run reads not available." : "Not filled: the path is the state's permit trend through 2025 and carries the laws in force in those years only implicitly." },
+    { id: "demand", input: "Demand (jobs, labour force, vacancy, households)", available: "BLS QCEW and LAUS, Census ACS and population estimates (public domain), every county.",
+      used: `${demand} counties.`, missing: "None.", filled: "measured", how: "Measured for every county the run fits." },
+    { id: "prices", input: "Home values, rents, property tax and insurance", available: "FHFA house price index, Census ACS values, rents and taxes paid, Treasury FIO insurance (public domain).",
+      used: `${tax.length} counties with a value gap; each county's property tax rate is partly pooled with the state's (weight on its own rate stored per county).`,
+      missing: "None at county level.", filled: "measured", how: "Measured; within-county land prices are not modelled (a stated limit)." },
+    { id: "transit", input: "Major transit stops (TOD)", available: "FTA National Transit Database and the BTS rail stop file (public domain and CC BY 3.0 US), frequent bus stops from agency GTFS where the terms allow.",
+      used: "The national stop files.", missing: ledger.transit_gtfs === "restricted/blocked" ? "Agency GTFS feeds whose terms are not clear." : "None noted in the ledger.", filled: "measured", how: "Measured from the national files." },
+    { id: "districts", input: "Legislative districts", available: "Census TIGER/Line 2026 House and Senate districts and 2020 block populations (public domain).",
+      used: "Every district.", missing: "None.", filled: "measured", how: "County figures shared out by where people live (population-weighted crosswalk)." },
+    { id: "state_sources", input: "The state's own open data (State Data Availability Ledger)",
+      available: `Ledger tier ${ledger.overall_tier} (parcels ${ledger.parcels_tier}, zoning ${ledger.zoning_tier}, land use ${ledger.land_use_tier}); usable: ${usable.map((c) => c.id).join(", ") || "none"}.`,
+      used: usable.some((c) => c.data_type === "parcels") && lots.n ? "Parcel counts (eligible lots)." : "None: national data only.",
+      missing: [pending.length ? `terms not clear, left out: ${pending.map((c) => c.id).join(", ")}` : "", restricted.length ? `restricted, refused: ${restricted.map((c) => c.id).join(", ")}` : ""].filter(Boolean).join("; ") || "None listed.",
+      filled: usable.some((c) => c.data_type === "parcels") && lots.n ? "measured" : "not filled", how: "A source whose terms are not clearly open stays out (D-334); the national stack fills its place." },
+  ].map((r) => ({ ...r, ...Object.fromEntries(["available", "used", "missing", "how"].map((k) => [k, plain(String((r as J)[k]))])) }));
+}
+function state(catalog: J[], abbr: string): J[] { return catalog.filter((c) => String(c.id).startsWith(`${abbr}-`)); }
+
+export function baselinePanel(run: J, key: string): J {
+  const counties = (run.baseline.counties as J[]).map((c, i) => ({ geoid: c.geoid, name: c.name,
+    five_year: cite(run, key, `/baseline/counties/${i}/five_year_total`), by_year: (c.by_year as J[]).map((_, y) => cite(run, key, `/baseline/counties/${i}/by_year/${y}`)) }));
+  const dist = (ch: "lower" | "upper") => ((run.yearly_outputs?.districts?.[ch] ?? []) as J[]).map((d, i) => ({ district: d.district,
+    five_year: cite(run, key, `/yearly_outputs/districts/${ch}/${i}/current_law/five_year_from_years`),
+    by_year: (d.current_law.by_year as J[]).map((_, y) => cite(run, key, `/yearly_outputs/districts/${ch}/${i}/current_law/by_year/${y}`)) }));
+  return {
+    years: run.forecast_years,
+    state: { five_year: cite(run, key, "/baseline/five_year_total"), by_year: (run.baseline.by_year as J[]).map((_, y) => cite(run, key, `/baseline/by_year/${y}`)) },
+    counties, districts: { house: dist("lower"), senate: dist("upper") },
+    note: "County and district medians do not add up to the state median: each is the middle of its own range. District five-year figures are summed from the yearly draws; the state's are the run's own.",
+  };
+}
+
+function lawLines(def: StateDef, runs: Record<string, { doc: J }>, answers: J, register: J[], current: J): J[] {
+  const reg = (id: string) => register.find((r) => r.id === id) ?? (() => { throw new Error(`${def.abbr}: ${id} not in the statute register`); })();
+  const out: J[] = [];
+  const adu = (current.scenarios as J[]).findIndex((s) => s.scenario === "adu_benchmark" && s.current_law_alone_five_year);
+  if (adu >= 0) out.push({ law: "State ADU law in force", citation: "RSA 674:71 to 73 (2016 law as amended by HB 577, 2025)", status: "in force since 2017",
+    effect_label: "ADUs this law alone produces over five years (the ADU benchmark's comparison point)", effect: cite(current, "current", `/scenarios/${adu}/current_law_alone_five_year`),
+    in_trend: "In force before the last permit year, so its homes are already in the permit history the path is fitted to." });
+  for (const lr of def.lawRuns) for (const l of lr.lines) {
+    const r = reg(l.register_id);
+    out.push({ law: `${r.bill} (${r.session})`, citation: plain(String(r.codified_at)), status: `${r.status}; effective ${plain(String(r.effective_date))}`, clause: l.clause,
+      effect_label: "Added homes over five years relative to the path (typical economy)", effect: cite(runs[lr.key]!.doc, lr.key, `/${l.block}/increment_vs_baseline/five_year_total`),
+      in_trend: "Enacted in 2026, after the last permit year (2025), so the trend path does not carry it yet; shown as its own line and never added to the path. Each clause is a separate estimate on the same futures; the two are not added." });
+  }
+  for (const b of def.bundleLaws ?? []) {
+    const r = reg(b.register_id);
+    const i = (answers.choices as J[]).findIndex((c) => c.id === b.choice);
+    if (i < 0) throw new Error(`${def.abbr}: no choice ${b.choice} in the answer bundle`);
+    const q = answers.choices[i].conditions.typical.five_year;
+    out.push({ law: `${r.bill} (${r.session})`, citation: plain(String(r.codified_at)), status: `${r.status}; effective ${plain(String(r.effective_date))}`, clause: b.clause,
+      effect_label: "Added homes over five years from the cost saving (typical economy)", effect: { file: `bundles/${def.abbr.toLowerCase()}/answers.json`, ptr: `/choices/${i}/conditions/typical/five_year`, q: [q.p10, q.p50, q.p90] },
+      in_trend: "Took effect in 2025, too late to show in the fitted trend; shown as its own line and never added to the path." });
+  }
+  for (const r of register.filter((x) => x.jurisdiction === def.abbr && !out.some((o) => o.law.startsWith(`${x.bill} `)) && !(adu >= 0 && /674:7[1-3]/.test(String(x.codified_at)))))
+    out.push({ law: `${r.bill} (${r.session})`, citation: plain(String(r.codified_at)), status: `${r.status}; effective ${plain(String(r.effective_date))}`, effect_label: "Effect", effect: null,
+      in_trend: "No stored run for this law: not available." });
+  return out;
+}
+
+export function buildPanel(def: StateDef, runs: Record<string, { doc: J; path: string; sha256: string }>, answers: J, ledger: J, catalog: J[], register: J[]): J {
+  const current = runs.current!.doc;
+  const lots = count(current, "/eligible_lots/counties", "basis", ["parcel count"]);
+  const mode = lots.n >= FULL_DATA_SHARE * lots.of ? "full" : "thin";
+  const laws = lawLines(def, runs, answers, register, current);
+  return {
+    schema_version: "0.1", decision: "D-353", state: def.name, abbr: def.abbr, fips: def.fips,
+    about: "Baseline panel and data panel (app/scripts/build-state-panels.ts): every figure copied from the state's published runs with its run and JSON Pointer; counts are rows of the run's own per-county basis fields. No model was run here.",
+    runs: Object.fromEntries(Object.entries(runs).map(([k, r]) => [k, { path: r.path, run_id: r.doc.run_id, sha256: r.sha256, model_code_sha256: r.doc.reproduce.model_code_sha256, command: r.doc.reproduce.command }])),
+    data_mode: { mode, label: mode === "full" ? "Full data" : "Thin data", rule: RULE, measured_lots: lots,
+      confidence: mode === "thin" ? "Low confidence for every lot-based scenario: lots, lot room and zoning are borrowed or assumed (labelled in the data panel)." : "Lot inputs measured for most counties; uptake is still borrowed from other places (labelled)." },
+    baseline: baselinePanel(current, "current"),
+    laws: laws.length ? laws : [],
+    laws_note: laws.length ? "Laws enacted before the last permit year are already in the permit history the path is fitted to; later laws are their own lines." : `No state housing law for ${def.name} is in the statute register, so no law line is shown: not available. The path is the state's permit trend through 2025 and carries the laws in force in those years only implicitly.`,
+    data_panel: dataPanel(current, def, ledger, catalog, register),
+    ranges_note: "Thin-data mode widens ranges only through the model's existing mechanisms: borrowed eligible lots carry the observed errors of the national estimate (wider than a measured count), and borrowed zoning carries the borrowing errors. The current-law path's range comes from the same back-test errors in every state; data thinness does not widen it (that would be a model change, not made: the model is frozen, D-348).",
+  };
+}
+
+function main(): void {
+  const args = process.argv.slice(2);
+  const oi = args.indexOf("--only");
+  const only = oi >= 0 ? args[oi + 1]!.toUpperCase().split(",") : null;
+  const masked = new Set(loadMaskedStates(join(ROOT, "validation", "no_inspection.json")).map((m) => m.abbr));
+  const ledgerRows = JSON.parse(readFileSync(join(ROOT, "data-catalog/coverage-matrix.json"), "utf8")) as J[];
+  const catalog = JSON.parse(readFileSync(join(ROOT, "data-catalog/catalog.json"), "utf8")) as J[];
+  const register = (JSON.parse(readFileSync(join(ROOT, "validation/statute_register.json"), "utf8")) as J).statutes as J[];
+  for (const def of STATES.filter((s) => !only || only.includes(s.abbr))) {
+    if (masked.has(def.abbr)) throw new Error(`${def.abbr}: no-inspection state (D-157)`);
+    const folder = def.abbr.toLowerCase();
+    const answers = JSON.parse(readFileSync(join(ROOT, "app/public/bundles", folder, "answers.json"), "utf8")) as J;
+    const runs: Record<string, { doc: J; path: string; sha256: string }> = {};
+    for (const key of ["current", ...def.lawRuns.map((l) => l.key)]) {
+      const path = `outputs/app-runs/${folder}-${key}/run_${def.fips}.json`;
+      if (!existsSync(join(ROOT, path))) throw new Error(`${def.abbr}: ${path} missing (build-bundles.ts --run, or the law run in this file's header)`);
+      const text = readFileSync(join(ROOT, path), "utf8");
+      const doc = JSON.parse(text) as J;
+      const rec = answers.runs[key];
+      if (rec && (rec.run_id !== doc.run_id || rec.run_json_sha256 !== sha(text))) throw new Error(`${def.abbr} ${key}: ${path} is not the run behind the committed answer bundle`);
+      if (!rec && key === "current") throw new Error(`${def.abbr}: the answer bundle records no current run`);
+      runs[key] = { doc, path, sha256: sha(text) };
+    }
+    for (const lr of def.lawRuns) {
+      const cmd = String(runs[lr.key]!.doc.reproduce.command);
+      if (!lr.flags.every((f) => cmd.includes(f))) throw new Error(`${def.abbr} ${lr.key}: run not made with ${lr.flags.join(" ")}`);
+      if (JSON.stringify(runs[lr.key]!.doc.baseline.five_year_total) !== JSON.stringify(runs.current!.doc.baseline.five_year_total)) throw new Error(`${def.abbr} ${lr.key}: the law run does not share the current run's draws`);
+    }
+    const ledger = ledgerRows.find((r) => r.state === def.abbr);
+    if (!ledger) throw new Error(`${def.abbr}: no ledger row`);
+    const panel = buildPanel(def, runs, answers, ledger, catalog, register);
+    const ctx = answers.context.baseline_five_year;
+    if (panel.baseline.state.five_year.q.join() !== [ctx.p10, ctx.p50, ctx.p90].join()) throw new Error(`${def.abbr}: baseline differs from the answer bundle`);
+    // Machine fields copied from the run (count rules) keep the run's own text; dashes are written as JSON escapes so no
+    // dash character sits in the published file (the on-screen text has none, plain()).
+    writeFileSync(join(ROOT, "app/public/bundles", folder, "state_panel.json"), JSON.stringify(panel).replace(/[\u2013\u2014]/g, (c) => `\\u${c.charCodeAt(0).toString(16)}`) + "\n");
+    console.log(`${def.abbr}: ${panel.data_mode.label}, baseline ${panel.baseline.state.five_year.q.join(" / ")}, ${panel.laws.length} law lines`);
+  }
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();

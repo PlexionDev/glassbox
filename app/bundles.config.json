@@ -1,5 +1,5 @@
 {
-  "about": "States the app bundles are built for (app/scripts/build-bundles.ts). A bill choice names its bill definition (bills/definitions/<bill>.json); its run's flags must be that bill's overlay flags (tests/app/bundles.test.ts). Adding a state is a configuration change: add an entry to states. A state needs only fips, abbr and name; it then gets the default_choices from its default run. States in validation/no_inspection.json (D-157) are refused until that rule is lifted. Today: Pennsylvania and New Hampshire only, each with a district bundle (D-205); the submission build lists all 50 states and DC once masking is lifted.",
+  "about": "States the app bundles are built for (app/scripts/build-bundles.ts). A bill choice names its bill definition (bills/definitions/<bill>.json); its run's flags must be that bill's overlay flags (tests/app/bundles.test.ts). Adding a state is a configuration change: add an entry to states. A state needs only fips, abbr and name; it then gets the default_choices from its default run. States in validation/no_inspection.json (D-157) are refused until that rule is lifted. Today: Pennsylvania and New Hampshire, each with a district bundle (D-205), plus Indiana (a full-data state: county parcel counts) and Kansas and Oklahoma (thin-data states: national data only), added for replicability (W4, W8; D-353), each with a district bundle on the benchmark runs.",
   "runs_dir": "outputs/app-runs",
   "run_flags": ["--economy", "typical"],
   "display_rules": "app/display_rules.json",
@@ -46,6 +46,9 @@
         { "id": "single_stair", "kind": "reform", "label": "Single-stair rule (SB 282, 2025)", "description": "Residential buildings up to four floors may have one stairway (RSA 155-A:2, XII). Headline counts the cost saving only.", "run": "sb282", "scenario": "single_stair_scenario", "cost_only": true }
       ],
       "districts": { "run": "current", "shapes": "outputs/app-districts/nh", "scenarios": [ { "choice": "adu", "bill": "ADU benchmark" }, { "choice": "middle", "bill": "Missing-middle benchmark" } ] }
-    }
+    },
+    {"fips": "18", "abbr": "IN", "name": "Indiana", "runs": {"current": []}, "districts": {"run": "current", "shapes": "outputs/app-districts/in", "scenarios": [{"choice": "adu", "bill": "ADU benchmark"}, {"choice": "middle", "bill": "Missing-middle benchmark"}]}},
+    {"fips": "20", "abbr": "KS", "name": "Kansas", "runs": {"current": []}, "districts": {"run": "current", "scenarios": [{"choice": "adu", "bill": "ADU benchmark"}, {"choice": "middle", "bill": "Missing-middle benchmark"}]}},
+    {"fips": "40", "abbr": "OK", "name": "Oklahoma", "runs": {"current": []}, "districts": {"run": "current", "shapes": "outputs/app-districts/ok", "scenarios": [{"choice": "adu", "bill": "ADU benchmark"}, {"choice": "middle", "bill": "Missing-middle benchmark"}]}}
   ]
 }

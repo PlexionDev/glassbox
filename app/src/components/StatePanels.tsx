@@ -1,0 +1,130 @@
+/**
+ * The state page (/states/, D-353): for each state with a state panel, the current-law baseline panel (what is likely
+ * to be permitted if nothing changes, with the laws already in the baseline) and the data panel (what data the state
+ * has, what the run used, what is missing and how each gap was filled), plus the district map shaded by a benchmark.
+ * Reads app/public/bundles/<abbr>/state_panel.json (lib/statePanel.ts) and the state's district bundle; every figure
+ * shows its run and pointer on hover and in the sources list.
+ */
+import { useEffect, useState } from "react";
+import { fetchReader } from "../../lib/loader.ts";
+import { formatCount } from "../../lib/stats.ts";
+import { NOT_AVAILABLE, PANEL_STATES, citeText, filledClass, parseStatePanel, rangeText, rankedCounties, type StatePanelFile } from "../../lib/statePanel.ts";
+import { BundleGate } from "./BundleGate.tsx";
+import { DistrictMap } from "./DistrictMap.tsx";
+import { readParam, writeParams } from "./url.ts";
+import { useStateIndex } from "./useAnswers.ts";
+
+const BASE = import.meta.env.BASE_URL;
+const reader = fetchReader(`${BASE}bundles`);
+
+function Fig({ p, c }: { p: StatePanelFile; c: StatePanelFile["baseline"]["state"]["five_year"] | null }) {
+  return c ? <span title={citeText(p, c)} data-src={citeText(p, c)}>{rangeText(c)}</span> : <span className="na">{NOT_AVAILABLE}</span>;
+}
+
+export function StatePanels() {
+  const { index, error: indexError } = useStateIndex();
+  const states = (index?.states ?? []).filter((s) => (PANEL_STATES as readonly string[]).includes(s.abbr));
+  const asked = readParam("state")?.toUpperCase() ?? null;
+  const [abbr, setAbbr] = useState<string>(asked && (PANEL_STATES as readonly string[]).includes(asked) ? asked : "KS");
+  const [panel, setPanel] = useState<StatePanelFile | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [chamber, setChamber] = useState<"house" | "senate">("house");
+  const [allCounties, setAllCounties] = useState(false);
+  useEffect(() => writeParams({ state: abbr }), [abbr]);
+  useEffect(() => {
+    let live = true;
+    setPanel(null); setErr(null);
+    reader.json(`${abbr.toLowerCase()}/state_panel.json`).then((x) => live && setPanel(parseStatePanel(x))).catch((e: unknown) => live && setErr(String(e)));
+    return () => { live = false; };
+  }, [abbr]);
+
+  const p = panel;
+  const counties = p ? rankedCounties(p) : [];
+  const shown = allCounties ? counties : counties.slice(0, 10);
+  const dists = p ? p.baseline.districts[chamber] : [];
+  const years = p?.baseline.years ?? [];
+
+  return (
+    <div className="state-page">
+      <h1>State baseline and data</h1>
+      <p className="landing-lede">For each state beyond Pennsylvania: how many homes are likely to be permitted over the next five years under current law, which state laws are already in that path, and which data the estimate rests on: measured in the state, borrowed from other places, or assumed.</p>
+      {indexError && <p role="alert" className="panel panel-error">The state list could not be loaded: {indexError}</p>}
+      <label className="field">State{" "}
+        <select value={abbr} onChange={(e) => setAbbr(e.target.value)} aria-label="State">
+          {states.map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
+        </select>
+      </label>
+      {err && <p role="alert" className="panel panel-error">This state's panel could not be loaded: {err}</p>}
+      {!p && !err && <p aria-live="polite">Loading the state panel.</p>}
+      {p && <>
+        <p className={`mode-badge mode-${p.data_mode.mode}`} data-mode={p.data_mode.mode}><strong>{p.data_mode.label}</strong>: {p.data_mode.measured_lots.n} of {p.data_mode.measured_lots.of} counties have eligible lots measured from open parcel counts. {p.data_mode.confidence}</p>
+        <p className="step-note">{p.data_mode.rule}</p>
+
+        <section className="panel" aria-labelledby="bp-title" id="baseline-panel">
+          <h2 id="bp-title">Baseline panel: {p.state} under current law</h2>
+          <p>If nothing changes, about <strong><Fig p={p} c={p.baseline.state.five_year} /></strong> are likely to be permitted in {p.state} over {years[0]} to {years[years.length - 1]} (typical economy).</p>
+          <div className="table-wrap">
+            <table className="data-table">
+              <caption>Homes likely permitted per year, current law</caption>
+              <thead><tr><th scope="col">Year</th><th scope="col" className="num">P10</th><th scope="col" className="num">Median</th><th scope="col" className="num">P90</th></tr></thead>
+              <tbody>{p.baseline.state.by_year.map((c, i) => <tr key={years[i]} title={citeText(p, c)}><th scope="row">{years[i]}</th><td className="num">{formatCount(c.q[0])}</td><td className="num">{formatCount(c.q[1])}</td><td className="num">{formatCount(c.q[2])}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <h3>What is already in the baseline</h3>
+          <p className="step-note">{p.laws_note}</p>
+          {p.laws.length > 0 && <div className="table-wrap"><table className="data-table">
+            <caption>State housing laws and their effect over five years</caption>
+            <thead><tr><th scope="col">Law</th><th scope="col">Status</th><th scope="col">Effect over five years</th><th scope="col">In the path?</th></tr></thead>
+            <tbody>{p.laws.map((l, i) => <tr key={i}>
+              <td>{l.law}{l.clause ? `: ${l.clause}` : ""} <span className="step-note">({l.citation})</span></td>
+              <td>{l.status}</td>
+              <td>{l.effect_label}: <Fig p={p} c={l.effect} /></td>
+              <td>{l.in_trend}</td>
+            </tr>)}</tbody>
+          </table></div>}
+          <h3>Counties</h3>
+          <div className="table-wrap"><table className="data-table">
+            <caption>{allCounties ? `All ${counties.length} counties` : `The ${shown.length} counties with the most homes`}, five years, current law</caption>
+            <thead><tr><th scope="col">County</th><th scope="col" className="num">P10</th><th scope="col" className="num">Median</th><th scope="col" className="num">P90</th></tr></thead>
+            <tbody>{shown.map((c) => <tr key={c.geoid} title={citeText(p, c.five_year)}><th scope="row">{c.name}</th><td className="num">{formatCount(c.five_year.q[0])}</td><td className="num">{formatCount(c.five_year.q[1])}</td><td className="num">{formatCount(c.five_year.q[2])}</td></tr>)}</tbody>
+          </table></div>
+          <button type="button" className="ws-more" onClick={() => setAllCounties((x) => !x)}>{allCounties ? "Show the top 10" : `Show all ${counties.length} counties`}</button>
+          <h3>Legislative districts</h3>
+          <label className="field">Chamber{" "}
+            <select value={chamber} onChange={(e) => setChamber(e.target.value as "house" | "senate")}><option value="house">House</option><option value="senate">Senate</option></select>
+          </label>
+          {dists.length ? <details><summary>{dists.length} {chamber === "house" ? "House" : "Senate"} districts, five years, current law</summary>
+            <div className="table-wrap"><table className="data-table">
+              <thead><tr><th scope="col">District</th><th scope="col" className="num">P10</th><th scope="col" className="num">Median</th><th scope="col" className="num">P90</th></tr></thead>
+              <tbody>{dists.map((d) => <tr key={d.district} title={citeText(p, d.five_year)}><th scope="row">{Number(d.district) || d.district}</th><td className="num">{formatCount(d.five_year.q[0])}</td><td className="num">{formatCount(d.five_year.q[1])}</td><td className="num">{formatCount(d.five_year.q[2])}</td></tr>)}</tbody>
+            </table></div></details> : <p className="na">Districts: {NOT_AVAILABLE}</p>}
+          <p className="step-note">{p.baseline.note}</p>
+        </section>
+
+        <section className="panel" aria-labelledby="dp-title" id="data-panel">
+          <h2 id="dp-title">Data panel: what {p.state} has, what was used, what is missing</h2>
+          <div className="table-wrap"><table className="data-table data-panel">
+            <thead><tr><th scope="col">Input</th><th scope="col">Available</th><th scope="col">Used</th><th scope="col">Missing</th><th scope="col">How the gap was filled</th></tr></thead>
+            <tbody>{p.data_panel.map((r) => <tr key={r.id} data-row={r.id}>
+              <th scope="row">{r.input}</th><td data-label="Available">{r.available}</td><td data-label="Used">{r.used}</td><td data-label="Missing">{r.missing}</td>
+              <td data-label="How the gap was filled"><span className={`filled filled-${filledClass(r.filled)}`}>{r.filled}</span>. {r.how}</td>
+            </tr>)}</tbody>
+          </table></div>
+          <p className="step-note">{p.ranges_note}</p>
+        </section>
+
+        <section aria-labelledby="map-title">
+          <h2 id="map-title">District map: {p.state}</h2>
+          <p className="step-note">Shaded by the added homes under a benchmark, by district (the state's district bundle). <a href={`${BASE}map/?state=${p.abbr}`}>Open the full district map</a>.</p>
+          <BundleGate url={`${BASE}bundles/${p.abbr.toLowerCase()}/districts`}>{(b) => <DistrictMap bundle={b} />}</BundleGate>
+        </section>
+
+        <details className="panel reproduce">
+          <summary>Sources: the runs behind this page</summary>
+          <ul>{Object.entries(p.runs).map(([k, r]) => <li key={k}>{k}: run {r.run_id}, model {r.model_code_sha256}, {r.path} (SHA-256 {r.sha256.slice(0, 16)}), command <code>{r.command}</code></li>)}</ul>
+          <p className="step-note">{p.about}</p>
+        </details>
+      </>}
+    </div>
+  );
+}
