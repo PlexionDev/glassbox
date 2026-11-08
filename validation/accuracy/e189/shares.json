@@ -1,0 +1,8735 @@
+{
+ "decision": "D-337",
+ "experiment": "E-189",
+ "inputs": {
+  "st1501y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "400fc568c688724af5ed7c72e87d69fa75fa5efac8fd74be85caf117d13d9150",
+   "url": "https://www2.census.gov/econ/bps/State/st1501y.txt"
+  },
+  "st1502y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "02bbeab907440a7b3e75f0f20d4ac31b685bbb3019587c9995b727c6f0b315ab",
+   "url": "https://www2.census.gov/econ/bps/State/st1502y.txt"
+  },
+  "st1503y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "d036e053e450f326baa3cd2c81ba51a451f80b04f224205d7dd8a79db332ebc8",
+   "url": "https://www2.census.gov/econ/bps/State/st1503y.txt"
+  },
+  "st1504y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "7601c6fb7ec392c2f87f5edd6149496d0dcf1ba8139a80a1832129dd88ddd83f",
+   "url": "https://www2.census.gov/econ/bps/State/st1504y.txt"
+  },
+  "st1505y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "f49e98c1e4360972360adc4f4aa29f2f1ae7ee425938bf0b71747e72841a3295",
+   "url": "https://www2.census.gov/econ/bps/State/st1505y.txt"
+  },
+  "st1506y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "47a2f06bbb53b296f13926b29e99b13c21b73833e2bc594d3dc27f01945dd2a3",
+   "url": "https://www2.census.gov/econ/bps/State/st1506y.txt"
+  },
+  "st1507y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "a2dfe0bacb146cc46759e37ea9dc82eacbe0383c177f86a5222706bdee834fb2",
+   "url": "https://www2.census.gov/econ/bps/State/st1507y.txt"
+  },
+  "st1508y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "a19145a89e5e5411979a072a60f37b802d674c1f0b46f0013ded7bf0abc187a3",
+   "url": "https://www2.census.gov/econ/bps/State/st1508y.txt"
+  },
+  "st1510y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "37c018941010dba72dc19ac865f82b4083488380bd84b5d60ef19d3f9ee51ecf",
+   "url": "https://www2.census.gov/econ/bps/State/st1510y.txt"
+  },
+  "st1511y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "6e02893eac2a60f8e67bf1af08fc79c673ae84dd1448abac86ec48b7aa0a30ca",
+   "url": "https://www2.census.gov/econ/bps/State/st1511y.txt"
+  },
+  "st1512y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "104ef44daba9a0a05a8fdd258a16aa49b40989af36b165e0231d3b1465045e2a",
+   "url": "https://www2.census.gov/econ/bps/State/st1512y.txt"
+  },
+  "st1601y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "b6fab7ffda99ca89428f42d40ce6622a9869da680f0c3c873a881095459545a9",
+   "url": "https://www2.census.gov/econ/bps/State/st1601y.txt"
+  },
+  "st1602y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "ebfe6f5cb980fa13c440e1f30481e3f173d829fc0e7ca3e4ec7eb915a7d86755",
+   "url": "https://www2.census.gov/econ/bps/State/st1602y.txt"
+  },
+  "st1603y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "aee3aa92c13dd295d0a1520f8737f6f62cd6c593c7a55374277cb2581e87e0ab",
+   "url": "https://www2.census.gov/econ/bps/State/st1603y.txt"
+  },
+  "st1604y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "55c5cbfe4ec67f5cc9d2ec73818569195c1992eaacdbc99d0a6a6290ac2e6699",
+   "url": "https://www2.census.gov/econ/bps/State/st1604y.txt"
+  },
+  "st1605y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "9f6873a2bc7ae4c4974b8182a8f8f941c654cd511d657f27f24af4111ff123ed",
+   "url": "https://www2.census.gov/econ/bps/State/st1605y.txt"
+  },
+  "st1606y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "2a5c185bd973c927de47d0177997aa1a123b4d9d4f370f019d10c3eae20c2290",
+   "url": "https://www2.census.gov/econ/bps/State/st1606y.txt"
+  },
+  "st1607y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "4ba14ce76e4a1952bcd31ffc5e938cdbb465cb52c7f17e01b60913df715f9c98",
+   "url": "https://www2.census.gov/econ/bps/State/st1607y.txt"
+  },
+  "st1608y.txt": {
+   "posted": "2016-09-30 09:16",
+   "sha256": "145735d47a1a19ad43fd36b7668a0694cde9b9eba421d19cbcb08d683470994a",
+   "url": "https://www2.census.gov/econ/bps/State/st1608y.txt"
+  },
+  "st1609y.txt": {
+   "posted": "2016-10-27 07:26",
+   "sha256": "7e826b66395ab3b627f78498e17300e9838c368a677afe4747f803346d82b155",
+   "url": "https://www2.census.gov/econ/bps/State/st1609y.txt"
+  },
+  "st1610y.txt": {
+   "posted": "2016-11-23 07:31",
+   "sha256": "1ffc3419bfd8db50ef6555b5b9728a814fb2d5c6f41c5b7b3110cfb249f69bf2",
+   "url": "https://www2.census.gov/econ/bps/State/st1610y.txt"
+  },
+  "st1611y.txt": {
+   "posted": "2016-12-23 07:18",
+   "sha256": "6034ff1f0f747178e44d0c10cd8b7f045481d7c911964116a9e564a94acc9619",
+   "url": "https://www2.census.gov/econ/bps/State/st1611y.txt"
+  },
+  "st1612y.txt": {
+   "posted": "2017-01-27 07:35",
+   "sha256": "fd3ea00f2aeaff447458bf8cbab301629cafa5b5f84d90b220409a082da7bab1",
+   "url": "https://www2.census.gov/econ/bps/State/st1612y.txt"
+  },
+  "st1701y.txt": {
+   "posted": "2017-02-27 07:52",
+   "sha256": "9b7c2dd78fdb32820b592e0732bf256a77a711519e1f8c0341143425710a476f",
+   "url": "https://www2.census.gov/econ/bps/State/st1701y.txt"
+  },
+  "st1702y.txt": {
+   "posted": "2017-03-24 08:10",
+   "sha256": "3e1e64d7e820dd4cab7718a80585a7f7de05e457c51707c05846570d9cae0362",
+   "url": "https://www2.census.gov/econ/bps/State/st1702y.txt"
+  },
+  "st1703y.txt": {
+   "posted": "2017-04-26 07:49",
+   "sha256": "ff1663cf7440eb4262c48b69e3e6f5e97b5740c8cd2a32a21e80d40743eb02ae",
+   "url": "https://www2.census.gov/econ/bps/State/st1703y.txt"
+  },
+  "st1704y.txt": {
+   "posted": "2017-05-24 08:05",
+   "sha256": "4ae321e383ad7fd66093dfb2731585c9103027b1fefe784d42568adc9a9c9ac9",
+   "url": "https://www2.census.gov/econ/bps/State/st1704y.txt"
+  },
+  "st1705y.txt": {
+   "posted": "2017-06-26 08:16",
+   "sha256": "5e0a60a682197eb681a3fecc4ae7d0ba216f238c07ff91d4ca9a180c3425a3a3",
+   "url": "https://www2.census.gov/econ/bps/State/st1705y.txt"
+  },
+  "st1706y.txt": {
+   "posted": "2017-07-27 07:23",
+   "sha256": "6223977fd1e691d84626ced8f60fbecb2a7a212c0b4105f734c0a72667b8204f",
+   "url": "https://www2.census.gov/econ/bps/State/st1706y.txt"
+  },
+  "st1707y.txt": {
+   "posted": "2017-08-24 07:46",
+   "sha256": "c554c55cf583fbc2480e55087a57da09683cb7684c3e41b4067b1f388cc2db2b",
+   "url": "https://www2.census.gov/econ/bps/State/st1707y.txt"
+  },
+  "st1708y.txt": {
+   "posted": "2017-09-27 08:00",
+   "sha256": "81ea7432a09b7cb76dd3d11036716811c74dde4a12b09bf369d82e0ab13f7b26",
+   "url": "https://www2.census.gov/econ/bps/State/st1708y.txt"
+  },
+  "st1709y.txt": {
+   "posted": "2017-10-26 07:32",
+   "sha256": "593124b371c1d34469af64a62ca346a953ea42b8e927339d07c3d31d10eecf95",
+   "url": "https://www2.census.gov/econ/bps/State/st1709y.txt"
+  },
+  "st1710y.txt": {
+   "posted": "2017-11-28 07:39",
+   "sha256": "29d486f9e2c77e28a1e55cfa116d0f50ecea3f8d98580a9968ed4599f71d2ced",
+   "url": "https://www2.census.gov/econ/bps/State/st1710y.txt"
+  },
+  "st1711y.txt": {
+   "posted": "2017-12-22 08:20",
+   "sha256": "96336c079b80a322885c44390e6056480160538b160fac00c23b42f9c23547e0",
+   "url": "https://www2.census.gov/econ/bps/State/st1711y.txt"
+  },
+  "st1712y.txt": {
+   "posted": "2018-01-25 07:31",
+   "sha256": "85fe73962b5cf34946fb8170967129eadfd4b8867d899522575840ea43be92ef",
+   "url": "https://www2.census.gov/econ/bps/State/st1712y.txt"
+  },
+  "st1801y.txt": {
+   "posted": "2018-02-26 07:46",
+   "sha256": "cc603709e7210d7f9b2d77d133781d42dbc504f9e6431650bad1eaedf015ae14",
+   "url": "https://www2.census.gov/econ/bps/State/st1801y.txt"
+  },
+  "st1802y.txt": {
+   "posted": "2018-03-23 07:34",
+   "sha256": "84d545b0552c98597ae163792151ea01a8bef0e52fa292721ac7a03d6c076767",
+   "url": "https://www2.census.gov/econ/bps/State/st1802y.txt"
+  },
+  "st1803y.txt": {
+   "posted": "2018-04-24 07:42",
+   "sha256": "8ba850c42a3f7e036764c57668e1c6594ee396c42e5ee6bd21cd3522b0c53aee",
+   "url": "https://www2.census.gov/econ/bps/State/st1803y.txt"
+  },
+  "st1804y.txt": {
+   "posted": "2018-05-23 07:33",
+   "sha256": "509a101ac039d5b0b9f967d56c876a99180ca5e17628ca76fca637734b8518a5",
+   "url": "https://www2.census.gov/econ/bps/State/st1804y.txt"
+  },
+  "st1805y.txt": {
+   "posted": "2018-06-25 07:38",
+   "sha256": "e2dfe6ba3f6fdb47e05be538ab355cc36161aef2a5da47f0bc1a9a708cd7cc70",
+   "url": "https://www2.census.gov/econ/bps/State/st1805y.txt"
+  },
+  "st1806y.txt": {
+   "posted": "2018-07-25 07:55",
+   "sha256": "9af32fec3cd11c3a5944e23ad3e39f8713b85f7d8a8f75711566327d8c5fcba2",
+   "url": "https://www2.census.gov/econ/bps/State/st1806y.txt"
+  },
+  "st1807y.txt": {
+   "posted": "2018-08-23 07:13",
+   "sha256": "0f40d1f0d6232409cca0b488ef8157f2256adba473d5bd5dcec906119bdd19b3",
+   "url": "https://www2.census.gov/econ/bps/State/st1807y.txt"
+  },
+  "st1808y.txt": {
+   "posted": "2018-09-26 07:25",
+   "sha256": "f18080e220df344a2bf669029e1ac1a4fe587b244e0d2e301d8e35d45a54e3b3",
+   "url": "https://www2.census.gov/econ/bps/State/st1808y.txt"
+  },
+  "st1809y.txt": {
+   "posted": "2018-10-24 07:33",
+   "sha256": "b4716694cc555ba9a5ecc9040c4e3bba8a8e12912ac773e1bbde334e34fac407",
+   "url": "https://www2.census.gov/econ/bps/State/st1809y.txt"
+  },
+  "st1810y.txt": {
+   "posted": "2018-11-28 08:40",
+   "sha256": "ddba0d9737835f270352ded95bebc661485fb059be926136840f59be8abccc43",
+   "url": "https://www2.census.gov/econ/bps/State/st1810y.txt"
+  },
+  "st1811y.txt": {
+   "posted": "2019-01-31 07:44",
+   "sha256": "92356f425e0cd738a4b7b877c0e724110c2b88cd477fa1a8d7e08176555bd555",
+   "url": "https://www2.census.gov/econ/bps/State/st1811y.txt"
+  },
+  "st1812y.txt": {
+   "posted": "2019-02-26 11:42",
+   "sha256": "9c0e2853e14554292ea61b220a83f0c779e643cec81d58d8c39cfb682af347ae",
+   "url": "https://www2.census.gov/econ/bps/State/st1812y.txt"
+  },
+  "st1901y.txt": {
+   "posted": "2019-03-14 07:39",
+   "sha256": "468e59e3de2321530c7a39103380e925df750e1304bf0f090e52c2759ef65e17",
+   "url": "https://www2.census.gov/econ/bps/State/st1901y.txt"
+  },
+  "st1902y.txt": {
+   "posted": "2019-03-29 07:27",
+   "sha256": "2ea969cf4c1e58e1f1b46ba4673b51d6fb9d71cb4b5df77ab7909b810057ba15",
+   "url": "https://www2.census.gov/econ/bps/State/st1902y.txt"
+  },
+  "st1903y.txt": {
+   "posted": "2019-04-23 08:00",
+   "sha256": "32eed26a44b79c2c62bd18f421fd9e5f7d7e33fa912e3b3c3f4db5e0d90b9fdc",
+   "url": "https://www2.census.gov/econ/bps/State/st1903y.txt"
+  },
+  "st1904y.txt": {
+   "posted": "2019-05-23 07:50",
+   "sha256": "940c5271781649b26a0f08d8b0510fe28680e6145a71da42ebd5733df0a1e850",
+   "url": "https://www2.census.gov/econ/bps/State/st1904y.txt"
+  },
+  "st1905y.txt": {
+   "posted": "2019-06-25 07:53",
+   "sha256": "df3a8e80e3c1f69a45d94a21df3b79e252aa584bdc251328cefe2d251edd49b1",
+   "url": "https://www2.census.gov/econ/bps/State/st1905y.txt"
+  },
+  "st1906y.txt": {
+   "posted": "2019-07-24 07:31",
+   "sha256": "ce56b76fb4c68a0cd8bad7a9c91a17817ed7a5b77a9788d6805e0dfabc097374",
+   "url": "https://www2.census.gov/econ/bps/State/st1906y.txt"
+  },
+  "st1907y.txt": {
+   "posted": "2019-08-23 08:13",
+   "sha256": "a0887851140dc7a2450197a95205ec6a8086ff3c19023b4ebc03f604d8ac398c",
+   "url": "https://www2.census.gov/econ/bps/State/st1907y.txt"
+  },
+  "st1908y.txt": {
+   "posted": "2019-09-25 08:04",
+   "sha256": "bb21946684f8a74a5f509f78a217b2cf9da5f8fc30e47e55768f43101630a016",
+   "url": "https://www2.census.gov/econ/bps/State/st1908y.txt"
+  },
+  "st1909y.txt": {
+   "posted": "2019-10-24 08:21",
+   "sha256": "03503e56dcfb70fbe92ec8c54c797726c55aad9fa2b82e6619d42136fe196c4d",
+   "url": "https://www2.census.gov/econ/bps/State/st1909y.txt"
+  },
+  "st1910y.txt": {
+   "posted": "2019-11-26 07:51",
+   "sha256": "b725a97ec4e4257a8bfd9a746470b15754fd1da7a2cdd7cab4948a6acc32a7e4",
+   "url": "https://www2.census.gov/econ/bps/State/st1910y.txt"
+  },
+  "st1911y.txt": {
+   "posted": "2019-12-23 07:53",
+   "sha256": "186e68845949211ec62f649c72e368e5e977d003b93cdc882114853454528027",
+   "url": "https://www2.census.gov/econ/bps/State/st1911y.txt"
+  },
+  "st1912y.txt": {
+   "posted": "2020-01-27 09:32",
+   "sha256": "0a68fb09a7ca7bd9a1a26a40239fd18eb6923b44a3aa75b06e6c4ed755abd2fd",
+   "url": "https://www2.census.gov/econ/bps/State/st1912y.txt"
+  },
+  "st2001y.txt": {
+   "posted": "2020-02-26 08:28",
+   "sha256": "af2d931ac3abc6778ecb37de41f4cd2716126aaf3cd03bf0d359625c639e21df",
+   "url": "https://www2.census.gov/econ/bps/State/st2001y.txt"
+  },
+  "st2002y.txt": {
+   "posted": "2020-03-24 08:22",
+   "sha256": "8e64ca64fca8c1fbe9637edcf8bbdfa02cd14a31565a8b01576ea14fe531ce54",
+   "url": "https://www2.census.gov/econ/bps/State/st2002y.txt"
+  },
+  "st2003y.txt": {
+   "posted": "2020-04-23 07:24",
+   "sha256": "56d243274310e45cbe191f407fbfc76e45e43df56bc59e969ed600c55142d0a3",
+   "url": "https://www2.census.gov/econ/bps/State/st2003y.txt"
+  },
+  "st2004y.txt": {
+   "posted": "2020-05-26 07:26",
+   "sha256": "1bf3ea0ae4ec1549b55efb02f03bed0e6b0fce3c909a4a178b0017d709b3bddb",
+   "url": "https://www2.census.gov/econ/bps/State/st2004y.txt"
+  },
+  "st2005y.txt": {
+   "posted": "2020-06-23 07:23",
+   "sha256": "22d7afa00d03ba821feff28510aecc45c5ac755ff781573a4007ad2d85a1990a",
+   "url": "https://www2.census.gov/econ/bps/State/st2005y.txt"
+  },
+  "st2006y.txt": {
+   "posted": "2020-07-24 07:38",
+   "sha256": "d27fe43a4413a05fe91fcf7c9712dbec9ace89562fbf7198a591a99723f1c6a6",
+   "url": "https://www2.census.gov/econ/bps/State/st2006y.txt"
+  },
+  "st2007y.txt": {
+   "posted": "2020-08-25 07:57",
+   "sha256": "95fa15dc67944c3bc713d2a17eef26116ba2442d0122f82dd452d3492ec8eca9",
+   "url": "https://www2.census.gov/econ/bps/State/st2007y.txt"
+  },
+  "st2008y.txt": {
+   "posted": "2020-09-24 08:31",
+   "sha256": "e8a81dce0804574e08a32e1bac23665c4bc88ba4f6761ae7bc3635504827bf8d",
+   "url": "https://www2.census.gov/econ/bps/State/st2008y.txt"
+  },
+  "st2009y.txt": {
+   "posted": "2020-10-26 07:49",
+   "sha256": "f2d4469eeb601aa6731dc2355c7174c63c6d7cbe16df954f20e50f62056e9c4c",
+   "url": "https://www2.census.gov/econ/bps/State/st2009y.txt"
+  },
+  "st2010y.txt": {
+   "posted": "2020-11-25 08:26",
+   "sha256": "a97765c35d522bc28e61cbeef3fcf3e03ed3a53ab379e6bd9ea7262c51f433c9",
+   "url": "https://www2.census.gov/econ/bps/State/st2010y.txt"
+  },
+  "st2011y.txt": {
+   "posted": "2020-12-23 08:18",
+   "sha256": "df715761c64f74d0381f1a5ea18f8c80040fca057385cc8fd1bca3f52ae97883",
+   "url": "https://www2.census.gov/econ/bps/State/st2011y.txt"
+  },
+  "st2012y.txt": {
+   "posted": "2021-01-28 08:04",
+   "sha256": "7b4a7c625d2db310bcf55c43d685c272910492686dc1c6541213453e62c5f03f",
+   "url": "https://www2.census.gov/econ/bps/State/st2012y.txt"
+  },
+  "st2015a.txt": {
+   "posted": "2016-09-30 09:17",
+   "sha256": "4086d9ea081850509000a0cefedd9e524d5f94db61d847f6ea4658ed243c6489",
+   "url": "https://www2.census.gov/econ/bps/State/st2015a.txt"
+  },
+  "st2016a.txt": {
+   "posted": "2017-05-01 08:06",
+   "sha256": "18eb867896567740aeeb73a35486f59b44888db639a1b05a652996a43fd9c4f3",
+   "url": "https://www2.census.gov/econ/bps/State/st2016a.txt"
+  },
+  "st2017a.txt": {
+   "posted": "2018-05-01 07:26",
+   "sha256": "f8c780ad19a3fe6c3f5c7803e27a63f6ceb4c4f2b3537d83c83dda8780f16933",
+   "url": "https://www2.census.gov/econ/bps/State/st2017a.txt"
+  },
+  "st2018a.txt": {
+   "posted": "2019-06-20 08:29",
+   "sha256": "94fe186b27aa8cbc37eb4b4cff8e11dfe5dd0e33693c6399bb1f0f301f57790c",
+   "url": "https://www2.census.gov/econ/bps/State/st2018a.txt"
+  },
+  "st2019a.txt": {
+   "posted": "2020-05-01 11:09",
+   "sha256": "b257d0c7094af2ea0c0a6bd83d1d2fcf324bbe2b13da7261b9e4e3d93b7edfa1",
+   "url": "https://www2.census.gov/econ/bps/State/st2019a.txt"
+  },
+  "st2020a.txt": {
+   "posted": "2021-05-03 07:37",
+   "sha256": "446533087cb10997e488f081d05a2f04179468a04bd543316c0167763965cfd4",
+   "url": "https://www2.census.gov/econ/bps/State/st2020a.txt"
+  },
+  "st2021a.txt": {
+   "posted": "2022-04-27 17:02",
+   "sha256": "82fea768a93c91a702c91727d8dea64d2573f835dc9858b11d0e63a4092c524b",
+   "url": "https://www2.census.gov/econ/bps/State/st2021a.txt"
+  },
+  "st2022a.txt": {
+   "posted": "2024-04-23 15:28",
+   "sha256": "c973dde1f227de2c825ac0ce20b604979291080c7a1f70e9c953bf5a13980790",
+   "url": "https://www2.census.gov/econ/bps/State/st2022a.txt"
+  },
+  "st2023a.txt": {
+   "posted": "2025-05-01 08:10",
+   "sha256": "c3915919cc2b58ccb2be6c9e6000f064236aeaa9d032f9352d60c0f484b4a583",
+   "url": "https://www2.census.gov/econ/bps/State/st2023a.txt"
+  },
+  "st2024a.txt": {
+   "posted": "2025-09-18 11:15",
+   "sha256": "8dd34fb3bc362a0d6c1e6832161432dd833aff9be49ebebc128335635c59e7d0",
+   "url": "https://www2.census.gov/econ/bps/State/st2024a.txt"
+  },
+  "st2101y.txt": {
+   "posted": "2021-02-24 07:45",
+   "sha256": "fc145a6ba5627e61e1bc7484d0237a8fea4e1d6ecc29ca350609df5cde390136",
+   "url": "https://www2.census.gov/econ/bps/State/st2101y.txt"
+  },
+  "st2102y.txt": {
+   "posted": "2021-03-23 07:51",
+   "sha256": "b063c7962e0b852bb712ff1e4a6b375b448524a65a454f5cfa7b5f52938a4093",
+   "url": "https://www2.census.gov/econ/bps/State/st2102y.txt"
+  },
+  "st2103y.txt": {
+   "posted": "2021-04-23 07:58",
+   "sha256": "e535e27857fb04d11455b2699b2992faf4f5fed60c4ecac0e462868de6d5cfb1",
+   "url": "https://www2.census.gov/econ/bps/State/st2103y.txt"
+  },
+  "st2104y.txt": {
+   "posted": "2021-05-25 07:49",
+   "sha256": "b8f8ff1496694fbad0376b6588f29027fb7f0e6026960be1f34de5710ec48636",
+   "url": "https://www2.census.gov/econ/bps/State/st2104y.txt"
+  },
+  "st2105y.txt": {
+   "posted": "2021-06-23 08:09",
+   "sha256": "a78e224b31d74c3fa0c6da5fb54b5140c91b85d7435a99348081169689b02efb",
+   "url": "https://www2.census.gov/econ/bps/State/st2105y.txt"
+  },
+  "st2106y.txt": {
+   "posted": "2021-07-26 07:34",
+   "sha256": "b47407d6d85eebd53a4212fb4c1c39aa187534b1b77cb12263854c98bd8a0986",
+   "url": "https://www2.census.gov/econ/bps/State/st2106y.txt"
+  },
+  "st2107y.txt": {
+   "posted": "2021-08-24 07:57",
+   "sha256": "b8cf45c40ec63c25cb5140ead414497c0c2a46e75b751f14895d958cef83da2b",
+   "url": "https://www2.census.gov/econ/bps/State/st2107y.txt"
+  },
+  "st2108y.txt": {
+   "posted": "2021-09-24 08:31",
+   "sha256": "3c695a0c6d7bc114b1a16d5dfa97efa22d4ea59d3d19146f04f8248f00f72009",
+   "url": "https://www2.census.gov/econ/bps/State/st2108y.txt"
+  },
+  "st2109y.txt": {
+   "posted": "2021-10-26 08:00",
+   "sha256": "dfa840015be3f32f2f891355e09867906c9f840437fd4f489a1c0e41510c2993",
+   "url": "https://www2.census.gov/econ/bps/State/st2109y.txt"
+  },
+  "st2110y.txt": {
+   "posted": "2021-11-19 15:27",
+   "sha256": "3eb4a6ee96369af79541e27a0d16e50ca9bda92e0983a3d1e9b73650613ad117",
+   "url": "https://www2.census.gov/econ/bps/State/st2110y.txt"
+  },
+  "st2111y.txt": {
+   "posted": "2021-12-21 13:43",
+   "sha256": "52c02ac010c5306002240c3d39fafeb0fcccc63dec668248fc6a78013337dd85",
+   "url": "https://www2.census.gov/econ/bps/State/st2111y.txt"
+  },
+  "st2112y.txt": {
+   "posted": "2022-01-21 14:11",
+   "sha256": "951a50e5c3de58e6e8a32f275e61bdd7acf56eaf353ad45f7768317a7bb6c441",
+   "url": "https://www2.census.gov/econ/bps/State/st2112y.txt"
+  },
+  "st2201y.txt": {
+   "posted": "2022-02-18 14:12",
+   "sha256": "c0bb70f763b1aa07437a001dfe5a5ecdd4b48c49e8ea65a765cfe601a41d56dd",
+   "url": "https://www2.census.gov/econ/bps/State/st2201y.txt"
+  },
+  "st2202y.txt": {
+   "posted": "2022-03-22 07:04",
+   "sha256": "06ab2983c8488c15eb1be73d363828f2fbdf28d7ea03ddc66f44e8eb6eae1582",
+   "url": "https://www2.census.gov/econ/bps/State/st2202y.txt"
+  },
+  "st2203y.txt": {
+   "posted": "2022-04-20 16:00",
+   "sha256": "58e3afe61f9f0cd4bde27e8fe3442cbdb4263f6bc36ac711ab087af04e3929da",
+   "url": "https://www2.census.gov/econ/bps/State/st2203y.txt"
+  },
+  "st2204y.txt": {
+   "posted": "2022-05-20 09:11",
+   "sha256": "a114939ea63b0b6730105e899823f825aca4836bc661c4c2dd6297341404a129",
+   "url": "https://www2.census.gov/econ/bps/State/st2204y.txt"
+  },
+  "st2205y.txt": {
+   "posted": "2022-06-21 12:40",
+   "sha256": "68c083de603bcbb03a9194798166341c09ca67c30e7a94d30ec47eab9c0ce374",
+   "url": "https://www2.census.gov/econ/bps/State/st2205y.txt"
+  },
+  "st2206y.txt": {
+   "posted": "2022-07-22 07:36",
+   "sha256": "ee99a210b11a4903101633fe7a71af2f6b827a369c33aa83f4893f8499cd63ea",
+   "url": "https://www2.census.gov/econ/bps/State/st2206y.txt"
+  },
+  "st2207y.txt": {
+   "posted": "2022-08-18 15:23",
+   "sha256": "b43da68930d38b092140e477f8230663f6bc31508adba302624ef85a03604358",
+   "url": "https://www2.census.gov/econ/bps/State/st2207y.txt"
+  },
+  "st2208y.txt": {
+   "posted": "2022-09-22 07:05",
+   "sha256": "08cfcdacd6ffa63abcfd372090ecab253c5ecc10c8e8ec21f459e6a31ae33fde",
+   "url": "https://www2.census.gov/econ/bps/State/st2208y.txt"
+  },
+  "st2209y.txt": {
+   "posted": "2022-10-24 07:15",
+   "sha256": "7006d89d495e0a61c85acefa7af8394757a01693d44f7e8ab4714116392e7201",
+   "url": "https://www2.census.gov/econ/bps/State/st2209y.txt"
+  },
+  "st2210y.txt": {
+   "posted": "2022-11-21 15:10",
+   "sha256": "a867c9b3ff1ea937da79a676931ca486d1ba8d7dbe13fd88460e7768c78fa16f",
+   "url": "https://www2.census.gov/econ/bps/State/st2210y.txt"
+  },
+  "st2211y.txt": {
+   "posted": "2022-12-21 11:38",
+   "sha256": "fe148d76292b2cad8402122b46adfa0fcd2b5f998eb5eab69128d07341883f28",
+   "url": "https://www2.census.gov/econ/bps/State/st2211y.txt"
+  },
+  "st2212y.txt": {
+   "posted": "2023-01-23 12:42",
+   "sha256": "59435e122e1d61644af79a6fc01420e3bce52a34686d588bc8fdbf44630f6961",
+   "url": "https://www2.census.gov/econ/bps/State/st2212y.txt"
+  },
+  "st2301y.txt": {
+   "posted": "2023-02-21 14:49",
+   "sha256": "1143b64128aed9a50c31248bb24e5424fe9ed70f580cab2909c9a40c4bafe8fe",
+   "url": "https://www2.census.gov/econ/bps/State/st2301y.txt"
+  },
+  "st2302y.txt": {
+   "posted": "2023-03-20 11:18",
+   "sha256": "e2b92af8454a538da759b68c104c34f0c8b7cfed8a1657309b8b8a983dbdebd2",
+   "url": "https://www2.census.gov/econ/bps/State/st2302y.txt"
+  },
+  "st2303y.txt": {
+   "posted": "2023-04-20 14:35",
+   "sha256": "98d6ca2a13ecbdcb1c6d04553d15e89150a7c1e0faada399153d1ae2542d4059",
+   "url": "https://www2.census.gov/econ/bps/State/st2303y.txt"
+  },
+  "st2304y.txt": {
+   "posted": "2023-05-18 14:25",
+   "sha256": "84c0896a175d646e9f3788425d189e1d03d134c717752ac3f74948611d0f6e11",
+   "url": "https://www2.census.gov/econ/bps/State/st2304y.txt"
+  },
+  "st2305y.txt": {
+   "posted": "2023-06-21 14:57",
+   "sha256": "ea1cc3010d619b805f3499071a0b751c0fd776f8ee4dcbc2b4de152a04496108",
+   "url": "https://www2.census.gov/econ/bps/State/st2305y.txt"
+  },
+  "st2306y.txt": {
+   "posted": "2023-07-21 12:34",
+   "sha256": "ff7ec92439764ba721f2e6017fd9ca927962f35d73c71ef7d2449608d44fab62",
+   "url": "https://www2.census.gov/econ/bps/State/st2306y.txt"
+  },
+  "st2307y.txt": {
+   "posted": "2023-08-18 12:40",
+   "sha256": "6e807bc7207f8fa964d16a779ac6461adaa7e1e4bcec6fee478ae2a658af5be6",
+   "url": "https://www2.census.gov/econ/bps/State/st2307y.txt"
+  },
+  "st2308y.txt": {
+   "posted": "2023-09-21 11:46",
+   "sha256": "0a0eba569b9dc8ee7ce1acccf0358cd79e03b174cb050f430103029d38f78289",
+   "url": "https://www2.census.gov/econ/bps/State/st2308y.txt"
+  },
+  "st2309y.txt": {
+   "posted": "2023-10-20 12:01",
+   "sha256": "a2e3b5d0e59edc6c3f1d65e0c00ca89a6d8cc3c76f82944b1188bdc8884db477",
+   "url": "https://www2.census.gov/econ/bps/State/st2309y.txt"
+  },
+  "st2310y.txt": {
+   "posted": "2023-11-21 16:22",
+   "sha256": "c881563030a609334623f6becc6fad9a3b40d7e40a357b11ef37217bb73332d2",
+   "url": "https://www2.census.gov/econ/bps/State/st2310y.txt"
+  },
+  "st2311y.txt": {
+   "posted": "2023-12-21 14:05",
+   "sha256": "a9c5859ea1817b841f86c6767ed0eed7c85e26655a4c6d58aa33170b8d3173b4",
+   "url": "https://www2.census.gov/econ/bps/State/st2311y.txt"
+  },
+  "st2312y.txt": {
+   "posted": "2024-01-22 12:02",
+   "sha256": "14d44a89780634b5898aa492bbd1764aa7d4c4c85164b03fcd641dd1948a04e7",
+   "url": "https://www2.census.gov/econ/bps/State/st2312y.txt"
+  },
+  "st2401y.txt": {
+   "posted": "2024-02-22 13:02",
+   "sha256": "23d33f7cbe195a423f495c2807a55e8548310eddb28936c766d7131702b990fb",
+   "url": "https://www2.census.gov/econ/bps/State/st2401y.txt"
+  },
+  "st2402y.txt": {
+   "posted": "2024-03-20 15:44",
+   "sha256": "057924377970062a4e0c9cb93a8788c9f72610b78ed050cb8a3258c56833d839",
+   "url": "https://www2.census.gov/econ/bps/State/st2402y.txt"
+  },
+  "st2403y.txt": {
+   "posted": "2024-04-18 23:05",
+   "sha256": "3f98b2618d8429b32d7a433fc49b68a9615b74afaf6c12d80b4e1d17e3ba9547",
+   "url": "https://www2.census.gov/econ/bps/State/st2403y.txt"
+  },
+  "st2404y.txt": {
+   "posted": "2024-05-20 16:34",
+   "sha256": "e8ab9778976680b33b2134a6e03eb27f05a20734db230c6aa1823da8b4fd7e6f",
+   "url": "https://www2.census.gov/econ/bps/State/st2404y.txt"
+  },
+  "st2405y.txt": {
+   "posted": "2024-06-24 13:00",
+   "sha256": "ce60a2ea53a4b1d7d1dbf90f9bd5a72e78c2e3a69297afdf21888fbc4d22d1ec",
+   "url": "https://www2.census.gov/econ/bps/State/st2405y.txt"
+  },
+  "st2406y.txt": {
+   "posted": "2024-07-19 12:41",
+   "sha256": "73c24702387ccdaeb2cf9e82d7283ed4147c11e519f3d5fe4bc2dadf036e0806",
+   "url": "https://www2.census.gov/econ/bps/State/st2406y.txt"
+  },
+  "st2407y.txt": {
+   "posted": "2024-08-23 07:45",
+   "sha256": "87ce7afb826abc9ab3e9c5eeacabb6d392f1ed970b53d21f2dae0d1bcca99419",
+   "url": "https://www2.census.gov/econ/bps/State/st2407y.txt"
+  },
+  "st2408y.txt": {
+   "posted": "2024-09-25 07:41",
+   "sha256": "5a640f9172a4a705b3fde66349067fb74542f487025aa54668a907253d338fc8",
+   "url": "https://www2.census.gov/econ/bps/State/st2408y.txt"
+  },
+  "st2409y.txt": {
+   "posted": "2024-10-24 07:29",
+   "sha256": "726e45fead8800594f7abf497ad50b0fedc53dec30eacaf060c7304457e2079e",
+   "url": "https://www2.census.gov/econ/bps/State/st2409y.txt"
+  },
+  "st2410y.txt": {
+   "posted": "2024-11-26 07:32",
+   "sha256": "19614fe6b7af597459a6571b94ae7f0f8c3a700b10da91c5b81d3b4c70c2389c",
+   "url": "https://www2.census.gov/econ/bps/State/st2410y.txt"
+  },
+  "st2411y.txt": {
+   "posted": "2024-12-23 07:42",
+   "sha256": "79f98271689a53b1459a584a558b826040ef6019fd6ec9f46b8a211543b0bba0",
+   "url": "https://www2.census.gov/econ/bps/State/st2411y.txt"
+  },
+  "st2412y.txt": {
+   "posted": "2025-01-27 07:45",
+   "sha256": "c5c2ab0ab600e27a537533e4c726c485a59e26a0ea662e3d9993e438c4650531",
+   "url": "https://www2.census.gov/econ/bps/State/st2412y.txt"
+  }
+ },
+ "measure": "units authorized, all building sizes (1, 2, 3-4, 5+), estimates with imputation",
+ "min_years": 7,
+ "refusal_note": "a file the G1 fetch kept as a server refusal page counts as missing (no refetch: E-189 allows no download before scoring); its year is not valid for that month",
+ "refusal_pages_skipped": [
+  "st1509y.txt"
+ ],
+ "sensitivity_years": [
+  2022,
+  2023,
+  2024
+ ],
+ "shares": {
+  "01": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.065426,
+     "p25": 0.072995,
+     "p75": 0.081668,
+     "p90": 0.089154
+    },
+    "share": 0.078839,
+    "share_2022_2024": 0.080209,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.804637,
+     "p25": 0.80844,
+     "p75": 0.838639,
+     "p90": 0.849916
+    },
+    "share": 0.821357,
+    "share_2022_2024": 0.845645,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.88225,
+     "p25": 0.886748,
+     "p75": 0.915471,
+     "p90": 0.92136
+    },
+    "share": 0.893829,
+    "share_2022_2024": 0.916526,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.964427,
+     "p25": 0.966445,
+     "p75": 0.982581,
+     "p90": 0.995828
+    },
+    "share": 0.970099,
+    "share_2022_2024": 0.994692,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.134538,
+     "p25": 0.143456,
+     "p75": 0.163961,
+     "p90": 0.168947
+    },
+    "share": 0.151345,
+    "share_2022_2024": 0.164419,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.217984,
+     "p25": 0.231189,
+     "p75": 0.253477,
+     "p90": 0.263002
+    },
+    "share": 0.234946,
+    "share_2022_2024": 0.253559,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.300831,
+     "p25": 0.311451,
+     "p75": 0.335815,
+     "p90": 0.353566
+    },
+    "share": 0.320492,
+    "share_2022_2024": 0.349481,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.375413,
+     "p25": 0.387111,
+     "p75": 0.439606,
+     "p90": 0.461155
+    },
+    "share": 0.406751,
+    "share_2022_2024": 0.461152,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.456154,
+     "p25": 0.476673,
+     "p75": 0.536147,
+     "p90": 0.541928
+    },
+    "share": 0.498648,
+    "share_2022_2024": 0.540493,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.555318,
+     "p25": 0.55979,
+     "p75": 0.603495,
+     "p90": 0.611221
+    },
+    "share": 0.581486,
+    "share_2022_2024": 0.606417,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.644807,
+     "p25": 0.653827,
+     "p75": 0.688429,
+     "p90": 0.70938
+    },
+    "share": 0.66604,
+    "share_2022_2024": 0.690663,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.730604,
+     "p25": 0.737719,
+     "p75": 0.761349,
+     "p90": 0.777586
+    },
+    "share": 0.741131,
+    "share_2022_2024": 0.75228,
+    "valid_years": 9
+   }
+  },
+  "02": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.039962,
+     "p25": 0.047506,
+     "p75": 0.075451,
+     "p90": 0.11587
+    },
+    "share": 0.063035,
+    "share_2022_2024": 0.107791,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.7797,
+     "p25": 0.839907,
+     "p75": 0.872828,
+     "p90": 1.00454
+    },
+    "share": 0.870123,
+    "share_2022_2024": 0.831377,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.903619,
+     "p25": 0.928887,
+     "p75": 0.941242,
+     "p90": 1.076783
+    },
+    "share": 0.935059,
+    "share_2022_2024": 0.928295,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.954709,
+     "p25": 0.983863,
+     "p75": 1.008757,
+     "p90": 1.151582
+    },
+    "share": 1.001933,
+    "share_2022_2024": 0.958333,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.085761,
+     "p25": 0.104461,
+     "p75": 0.146309,
+     "p90": 0.214856
+    },
+    "share": 0.129798,
+    "share_2022_2024": 0.19317,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.123096,
+     "p25": 0.158285,
+     "p75": 0.230387,
+     "p90": 0.352341
+    },
+    "share": 0.188509,
+    "share_2022_2024": 0.320171,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.184535,
+     "p25": 0.257144,
+     "p75": 0.304785,
+     "p90": 0.393027
+    },
+    "share": 0.278512,
+    "share_2022_2024": 0.267876,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.266359,
+     "p25": 0.355928,
+     "p75": 0.418341,
+     "p90": 0.498139
+    },
+    "share": 0.384761,
+    "share_2022_2024": 0.372093,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.404214,
+     "p25": 0.425481,
+     "p75": 0.526047,
+     "p90": 0.61598
+    },
+    "share": 0.49416,
+    "share_2022_2024": 0.414729,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.485098,
+     "p25": 0.565102,
+     "p75": 0.610499,
+     "p90": 0.723265
+    },
+    "share": 0.589363,
+    "share_2022_2024": 0.585912,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.566259,
+     "p25": 0.645318,
+     "p75": 0.712761,
+     "p90": 0.83094
+    },
+    "share": 0.674895,
+    "share_2022_2024": 0.640342,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.668576,
+     "p25": 0.72572,
+     "p75": 0.79175,
+     "p90": 1.036935
+    },
+    "share": 0.789286,
+    "share_2022_2024": 0.72572,
+    "valid_years": 9
+   }
+  },
+  "04": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.054508,
+     "p25": 0.060146,
+     "p75": 0.084609,
+     "p90": 0.093121
+    },
+    "share": 0.07797,
+    "share_2022_2024": 0.093075,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.801839,
+     "p25": 0.810965,
+     "p75": 0.850273,
+     "p90": 0.866394
+    },
+    "share": 0.830249,
+    "share_2022_2024": 0.850376,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.883546,
+     "p25": 0.902994,
+     "p75": 0.916646,
+     "p90": 0.932806
+    },
+    "share": 0.910805,
+    "share_2022_2024": 0.915733,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.963604,
+     "p25": 0.979341,
+     "p75": 1.00454,
+     "p90": 1.014808
+    },
+    "share": 0.993768,
+    "share_2022_2024": 0.9948,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.120912,
+     "p25": 0.125339,
+     "p75": 0.163193,
+     "p90": 0.176631
+    },
+    "share": 0.15158,
+    "share_2022_2024": 0.176429,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.211758,
+     "p25": 0.218909,
+     "p75": 0.241415,
+     "p90": 0.271182
+    },
+    "share": 0.232527,
+    "share_2022_2024": 0.268418,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.294782,
+     "p25": 0.296862,
+     "p75": 0.342186,
+     "p90": 0.363112
+    },
+    "share": 0.319584,
+    "share_2022_2024": 0.360977,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.372917,
+     "p25": 0.388592,
+     "p75": 0.426743,
+     "p90": 0.438137
+    },
+    "share": 0.401818,
+    "share_2022_2024": 0.434833,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.443227,
+     "p25": 0.474001,
+     "p75": 0.521851,
+     "p90": 0.527674
+    },
+    "share": 0.516494,
+    "share_2022_2024": 0.524356,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.538789,
+     "p25": 0.549429,
+     "p75": 0.614516,
+     "p90": 0.624338
+    },
+    "share": 0.599452,
+    "share_2022_2024": 0.608595,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.627643,
+     "p25": 0.641149,
+     "p75": 0.701194,
+     "p90": 0.722775
+    },
+    "share": 0.678331,
+    "share_2022_2024": 0.691945,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.712031,
+     "p25": 0.718119,
+     "p75": 0.769156,
+     "p90": 0.786309
+    },
+    "share": 0.756972,
+    "share_2022_2024": 0.769156,
+    "valid_years": 9
+   }
+  },
+  "05": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.059512,
+     "p25": 0.065535,
+     "p75": 0.081365,
+     "p90": 0.090524
+    },
+    "share": 0.071264,
+    "share_2022_2024": 0.072682,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.807269,
+     "p25": 0.826136,
+     "p75": 0.868716,
+     "p90": 0.880718
+    },
+    "share": 0.851583,
+    "share_2022_2024": 0.835721,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.903644,
+     "p25": 0.910904,
+     "p75": 0.940083,
+     "p90": 0.953555
+    },
+    "share": 0.924288,
+    "share_2022_2024": 0.912397,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.969842,
+     "p25": 0.987949,
+     "p75": 1.003835,
+     "p90": 1.023716
+    },
+    "share": 0.993979,
+    "share_2022_2024": 0.992135,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.124836,
+     "p25": 0.140784,
+     "p75": 0.162844,
+     "p90": 0.172505
+    },
+    "share": 0.151124,
+    "share_2022_2024": 0.149198,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.208619,
+     "p25": 0.213753,
+     "p75": 0.255241,
+     "p90": 0.298239
+    },
+    "share": 0.230982,
+    "share_2022_2024": 0.229611,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.274851,
+     "p25": 0.300696,
+     "p75": 0.343348,
+     "p90": 0.386491
+    },
+    "share": 0.315166,
+    "share_2022_2024": 0.313797,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.357478,
+     "p25": 0.373834,
+     "p75": 0.440986,
+     "p90": 0.473316
+    },
+    "share": 0.387452,
+    "share_2022_2024": 0.388848,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.449968,
+     "p25": 0.465767,
+     "p75": 0.523745,
+     "p90": 0.569563
+    },
+    "share": 0.475997,
+    "share_2022_2024": 0.471865,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.539408,
+     "p25": 0.55477,
+     "p75": 0.597836,
+     "p90": 0.641987
+    },
+    "share": 0.578285,
+    "share_2022_2024": 0.561673,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.63371,
+     "p25": 0.645218,
+     "p75": 0.706817,
+     "p90": 0.72804
+    },
+    "share": 0.674937,
+    "share_2022_2024": 0.643903,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.710621,
+     "p25": 0.730969,
+     "p75": 0.782788,
+     "p90": 0.798097
+    },
+    "share": 0.765041,
+    "share_2022_2024": 0.753215,
+    "valid_years": 9
+   }
+  },
+  "06": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.062166,
+     "p25": 0.068146,
+     "p75": 0.080322,
+     "p90": 0.082092
+    },
+    "share": 0.073957,
+    "share_2022_2024": 0.068521,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.801868,
+     "p25": 0.806481,
+     "p75": 0.836831,
+     "p90": 0.847135
+    },
+    "share": 0.813857,
+    "share_2022_2024": 0.840766,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.882592,
+     "p25": 0.883807,
+     "p75": 0.901944,
+     "p90": 0.934731
+    },
+    "share": 0.887099,
+    "share_2022_2024": 0.903974,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.977681,
+     "p25": 0.980232,
+     "p75": 0.994434,
+     "p90": 1.001879
+    },
+    "share": 0.985831,
+    "share_2022_2024": 0.984381,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.13553,
+     "p25": 0.142963,
+     "p75": 0.148807,
+     "p90": 0.150946
+    },
+    "share": 0.146355,
+    "share_2022_2024": 0.142664,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.205401,
+     "p25": 0.217857,
+     "p75": 0.240466,
+     "p90": 0.242384
+    },
+    "share": 0.231103,
+    "share_2022_2024": 0.229544,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.287451,
+     "p25": 0.296286,
+     "p75": 0.327011,
+     "p90": 0.330003
+    },
+    "share": 0.304441,
+    "share_2022_2024": 0.305608,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.358415,
+     "p25": 0.382703,
+     "p75": 0.410702,
+     "p90": 0.418086
+    },
+    "share": 0.405999,
+    "share_2022_2024": 0.409434,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.462369,
+     "p25": 0.490311,
+     "p75": 0.51355,
+     "p90": 0.526268
+    },
+    "share": 0.499302,
+    "share_2022_2024": 0.504796,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.550587,
+     "p25": 0.559662,
+     "p75": 0.592295,
+     "p90": 0.603733
+    },
+    "share": 0.581568,
+    "share_2022_2024": 0.583613,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.634886,
+     "p25": 0.642369,
+     "p75": 0.684238,
+     "p90": 0.695384
+    },
+    "share": 0.664413,
+    "share_2022_2024": 0.689684,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.721912,
+     "p25": 0.724377,
+     "p75": 0.765766,
+     "p90": 0.780496
+    },
+    "share": 0.732326,
+    "share_2022_2024": 0.765766,
+    "valid_years": 9
+   }
+  },
+  "08": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.054297,
+     "p25": 0.077593,
+     "p75": 0.084307,
+     "p90": 0.085833
+    },
+    "share": 0.079857,
+    "share_2022_2024": 0.082098,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.79402,
+     "p25": 0.819158,
+     "p75": 0.887034,
+     "p90": 0.902887
+    },
+    "share": 0.872237,
+    "share_2022_2024": 0.832034,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.895125,
+     "p25": 0.909143,
+     "p75": 0.965113,
+     "p90": 0.986208
+    },
+    "share": 0.956564,
+    "share_2022_2024": 0.909523,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.984073,
+     "p25": 0.998857,
+     "p75": 1.066133,
+     "p90": 1.093562
+    },
+    "share": 1.021983,
+    "share_2022_2024": 1.000528,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.112694,
+     "p25": 0.146506,
+     "p75": 0.172454,
+     "p90": 0.18789
+    },
+    "share": 0.149712,
+    "share_2022_2024": 0.175299,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.190782,
+     "p25": 0.225013,
+     "p75": 0.260818,
+     "p90": 0.306394
+    },
+    "share": 0.23779,
+    "share_2022_2024": 0.261861,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.280449,
+     "p25": 0.323069,
+     "p75": 0.351934,
+     "p90": 0.388115
+    },
+    "share": 0.326727,
+    "share_2022_2024": 0.354989,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.363974,
+     "p25": 0.388358,
+     "p75": 0.45511,
+     "p90": 0.47779
+    },
+    "share": 0.405176,
+    "share_2022_2024": 0.461197,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.468605,
+     "p25": 0.479569,
+     "p75": 0.54262,
+     "p90": 0.564699
+    },
+    "share": 0.511017,
+    "share_2022_2024": 0.547381,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.550583,
+     "p25": 0.574029,
+     "p75": 0.614385,
+     "p90": 0.637621
+    },
+    "share": 0.597933,
+    "share_2022_2024": 0.615166,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.637568,
+     "p25": 0.662404,
+     "p75": 0.707702,
+     "p90": 0.727313
+    },
+    "share": 0.695029,
+    "share_2022_2024": 0.696985,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.726044,
+     "p25": 0.746828,
+     "p75": 0.805703,
+     "p90": 0.817396
+    },
+    "share": 0.783838,
+    "share_2022_2024": 0.746828,
+    "valid_years": 9
+   }
+  },
+  "09": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.041222,
+     "p25": 0.044454,
+     "p75": 0.0707,
+     "p90": 0.079824
+    },
+    "share": 0.051315,
+    "share_2022_2024": 0.076612,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.768248,
+     "p25": 0.786038,
+     "p75": 0.862908,
+     "p90": 0.888353
+    },
+    "share": 0.831582,
+    "share_2022_2024": 0.820472,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.841529,
+     "p25": 0.86139,
+     "p75": 0.943941,
+     "p90": 0.956827
+    },
+    "share": 0.921196,
+    "share_2022_2024": 0.856983,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.914297,
+     "p25": 0.953857,
+     "p75": 1.047727,
+     "p90": 1.097734
+    },
+    "share": 0.99168,
+    "share_2022_2024": 0.919005,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.088561,
+     "p25": 0.100244,
+     "p75": 0.135229,
+     "p90": 0.170635
+    },
+    "share": 0.108594,
+    "share_2022_2024": 0.136011,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.142396,
+     "p25": 0.189166,
+     "p75": 0.232385,
+     "p90": 0.254339
+    },
+    "share": 0.203479,
+    "share_2022_2024": 0.196929,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.241498,
+     "p25": 0.267363,
+     "p75": 0.322001,
+     "p90": 0.384486
+    },
+    "share": 0.309002,
+    "share_2022_2024": 0.308471,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.325173,
+     "p25": 0.341812,
+     "p75": 0.439358,
+     "p90": 0.460659
+    },
+    "share": 0.374674,
+    "share_2022_2024": 0.379345,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.40409,
+     "p25": 0.418396,
+     "p75": 0.506839,
+     "p90": 0.538523
+    },
+    "share": 0.445936,
+    "share_2022_2024": 0.441613,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.511131,
+     "p25": 0.521559,
+     "p75": 0.599708,
+     "p90": 0.606451
+    },
+    "share": 0.547822,
+    "share_2022_2024": 0.5189,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.576861,
+     "p25": 0.588508,
+     "p75": 0.670155,
+     "p90": 0.678003
+    },
+    "share": 0.635208,
+    "share_2022_2024": 0.610024,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.65276,
+     "p25": 0.67892,
+     "p75": 0.757341,
+     "p90": 0.802624
+    },
+    "share": 0.742687,
+    "share_2022_2024": 0.722577,
+    "valid_years": 9
+   }
+  },
+  "10": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.063267,
+     "p25": 0.067888,
+     "p75": 0.086087,
+     "p90": 0.091425
+    },
+    "share": 0.075556,
+    "share_2022_2024": 0.086963,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.826118,
+     "p25": 0.838864,
+     "p75": 0.853206,
+     "p90": 0.872261
+    },
+    "share": 0.847867,
+    "share_2022_2024": 0.848216,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.899124,
+     "p25": 0.909091,
+     "p75": 0.93236,
+     "p90": 0.94403
+    },
+    "share": 0.926629,
+    "share_2022_2024": 0.925822,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.991351,
+     "p25": 0.996633,
+     "p75": 1.015729,
+     "p90": 1.033136
+    },
+    "share": 1.002706,
+    "share_2022_2024": 0.999377,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.126968,
+     "p25": 0.133423,
+     "p75": 0.16803,
+     "p90": 0.174088
+    },
+    "share": 0.153136,
+    "share_2022_2024": 0.163002,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.212245,
+     "p25": 0.21961,
+     "p75": 0.259397,
+     "p90": 0.270349
+    },
+    "share": 0.232244,
+    "share_2022_2024": 0.266791,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.293153,
+     "p25": 0.300871,
+     "p75": 0.347415,
+     "p90": 0.355101
+    },
+    "share": 0.318956,
+    "share_2022_2024": 0.337768,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.379603,
+     "p25": 0.39946,
+     "p75": 0.440487,
+     "p90": 0.447643
+    },
+    "share": 0.414378,
+    "share_2022_2024": 0.417309,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.474794,
+     "p25": 0.490332,
+     "p75": 0.518985,
+     "p90": 0.5354
+    },
+    "share": 0.510777,
+    "share_2022_2024": 0.521249,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.557185,
+     "p25": 0.579471,
+     "p75": 0.602162,
+     "p90": 0.620157
+    },
+    "share": 0.58977,
+    "share_2022_2024": 0.602306,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.63734,
+     "p25": 0.668854,
+     "p75": 0.698827,
+     "p90": 0.728843
+    },
+    "share": 0.686974,
+    "share_2022_2024": 0.694717,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.739878,
+     "p25": 0.750115,
+     "p75": 0.770186,
+     "p90": 0.801898
+    },
+    "share": 0.757831,
+    "share_2022_2024": 0.757831,
+    "valid_years": 9
+   }
+  },
+  "11": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.004177,
+     "p25": 0.011018,
+     "p75": 0.085911,
+     "p90": 0.11596
+    },
+    "share": 0.022263,
+    "share_2022_2024": 0.01209,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.73964,
+     "p25": 0.758628,
+     "p75": 0.89821,
+     "p90": 0.94727
+    },
+    "share": 0.825331,
+    "share_2022_2024": 0.787565,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.833316,
+     "p25": 0.864032,
+     "p75": 0.980872,
+     "p90": 0.986148
+    },
+    "share": 0.92448,
+    "share_2022_2024": 0.870214,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 1.0,
+     "p25": 1.0,
+     "p75": 1.0,
+     "p90": 1.0
+    },
+    "share": 1.0,
+    "share_2022_2024": 1.0,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.044224,
+     "p25": 0.06147,
+     "p75": 0.20257,
+     "p90": 0.270285
+    },
+    "share": 0.076145,
+    "share_2022_2024": 0.059873,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.119504,
+     "p25": 0.148218,
+     "p75": 0.284287,
+     "p90": 0.354143
+    },
+    "share": 0.155597,
+    "share_2022_2024": 0.148086,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.158133,
+     "p25": 0.170934,
+     "p75": 0.352642,
+     "p90": 0.39175
+    },
+    "share": 0.231632,
+    "share_2022_2024": 0.259067,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.223506,
+     "p25": 0.229348,
+     "p75": 0.433946,
+     "p90": 0.493036
+    },
+    "share": 0.300749,
+    "share_2022_2024": 0.282096,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.329337,
+     "p25": 0.341388,
+     "p75": 0.493284,
+     "p90": 0.527537
+    },
+    "share": 0.443739,
+    "share_2022_2024": 0.332758,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.37177,
+     "p25": 0.408883,
+     "p75": 0.555971,
+     "p90": 0.687523
+    },
+    "share": 0.478969,
+    "share_2022_2024": 0.418538,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.449409,
+     "p25": 0.493027,
+     "p75": 0.622273,
+     "p90": 0.729744
+    },
+    "share": 0.559696,
+    "share_2022_2024": 0.555483,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.515261,
+     "p25": 0.532549,
+     "p75": 0.772068,
+     "p90": 0.833104
+    },
+    "share": 0.683452,
+    "share_2022_2024": 0.683452,
+    "valid_years": 9
+   }
+  },
+  "12": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.070536,
+     "p25": 0.072878,
+     "p75": 0.083048,
+     "p90": 0.088269
+    },
+    "share": 0.077889,
+    "share_2022_2024": 0.083506,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.824507,
+     "p25": 0.831128,
+     "p75": 0.85461,
+     "p90": 0.869697
+    },
+    "share": 0.838746,
+    "share_2022_2024": 0.869073,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.895591,
+     "p25": 0.897684,
+     "p75": 0.920697,
+     "p90": 0.932835
+    },
+    "share": 0.907287,
+    "share_2022_2024": 0.932653,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.978576,
+     "p25": 0.982109,
+     "p75": 0.998526,
+     "p90": 1.003455
+    },
+    "share": 0.988027,
+    "share_2022_2024": 0.99906,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.143288,
+     "p25": 0.149274,
+     "p75": 0.16058,
+     "p90": 0.162059
+    },
+    "share": 0.152864,
+    "share_2022_2024": 0.161444,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.22613,
+     "p25": 0.227152,
+     "p75": 0.250049,
+     "p90": 0.257297
+    },
+    "share": 0.233083,
+    "share_2022_2024": 0.256834,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.313421,
+     "p25": 0.317284,
+     "p75": 0.333996,
+     "p90": 0.349369
+    },
+    "share": 0.321063,
+    "share_2022_2024": 0.348146,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.39704,
+     "p25": 0.398323,
+     "p75": 0.413286,
+     "p90": 0.444578
+    },
+    "share": 0.403827,
+    "share_2022_2024": 0.442801,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.474845,
+     "p25": 0.482319,
+     "p75": 0.512523,
+     "p90": 0.542664
+    },
+    "share": 0.490967,
+    "share_2022_2024": 0.541672,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.556721,
+     "p25": 0.559777,
+     "p75": 0.593238,
+     "p90": 0.633119
+    },
+    "share": 0.575141,
+    "share_2022_2024": 0.632294,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.647187,
+     "p25": 0.652984,
+     "p75": 0.690554,
+     "p90": 0.717799
+    },
+    "share": 0.671808,
+    "share_2022_2024": 0.716905,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.738201,
+     "p25": 0.740596,
+     "p75": 0.780239,
+     "p90": 0.79562
+    },
+    "share": 0.754344,
+    "share_2022_2024": 0.794734,
+    "valid_years": 9
+   }
+  },
+  "13": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.066483,
+     "p25": 0.069651,
+     "p75": 0.083191,
+     "p90": 0.087024
+    },
+    "share": 0.077228,
+    "share_2022_2024": 0.074831,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.798893,
+     "p25": 0.820185,
+     "p75": 0.848665,
+     "p90": 0.860415
+    },
+    "share": 0.84058,
+    "share_2022_2024": 0.859186,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.884489,
+     "p25": 0.894718,
+     "p75": 0.919091,
+     "p90": 0.930494
+    },
+    "share": 0.906755,
+    "share_2022_2024": 0.92987,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.96328,
+     "p25": 0.968217,
+     "p75": 0.988668,
+     "p90": 0.993081
+    },
+    "share": 0.976289,
+    "share_2022_2024": 0.992833,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.146625,
+     "p25": 0.15052,
+     "p75": 0.161845,
+     "p90": 0.16664
+    },
+    "share": 0.153382,
+    "share_2022_2024": 0.153272,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.221152,
+     "p25": 0.241747,
+     "p75": 0.251718,
+     "p90": 0.257332
+    },
+    "share": 0.249666,
+    "share_2022_2024": 0.251773,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.290948,
+     "p25": 0.32856,
+     "p75": 0.339075,
+     "p90": 0.350308
+    },
+    "share": 0.332415,
+    "share_2022_2024": 0.340512,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.378958,
+     "p25": 0.406662,
+     "p75": 0.425048,
+     "p90": 0.438524
+    },
+    "share": 0.417028,
+    "share_2022_2024": 0.437887,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.481976,
+     "p25": 0.48971,
+     "p75": 0.518763,
+     "p90": 0.532184
+    },
+    "share": 0.493165,
+    "share_2022_2024": 0.523469,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.557033,
+     "p25": 0.570702,
+     "p75": 0.595333,
+     "p90": 0.606077
+    },
+    "share": 0.581269,
+    "share_2022_2024": 0.60478,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.642023,
+     "p25": 0.652205,
+     "p75": 0.687569,
+     "p90": 0.699133
+    },
+    "share": 0.664859,
+    "share_2022_2024": 0.698012,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.729627,
+     "p25": 0.739931,
+     "p75": 0.771685,
+     "p90": 0.776257
+    },
+    "share": 0.745653,
+    "share_2022_2024": 0.775228,
+    "valid_years": 9
+   }
+  },
+  "15": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.047595,
+     "p25": 0.048897,
+     "p75": 0.093354,
+     "p90": 0.108695
+    },
+    "share": 0.066667,
+    "share_2022_2024": 0.070881,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.801048,
+     "p25": 0.812338,
+     "p75": 0.857015,
+     "p90": 0.87977
+    },
+    "share": 0.842509,
+    "share_2022_2024": 0.815352,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.868642,
+     "p25": 0.883498,
+     "p75": 0.944507,
+     "p90": 0.976884
+    },
+    "share": 0.923693,
+    "share_2022_2024": 0.911897,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.940488,
+     "p25": 1.0,
+     "p75": 1.009509,
+     "p90": 1.064928
+    },
+    "share": 1.000145,
+    "share_2022_2024": 1.0,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.104719,
+     "p25": 0.115446,
+     "p75": 0.17644,
+     "p90": 0.201685
+    },
+    "share": 0.147977,
+    "share_2022_2024": 0.125726,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.186312,
+     "p25": 0.198568,
+     "p75": 0.270825,
+     "p90": 0.27755
+    },
+    "share": 0.241917,
+    "share_2022_2024": 0.259087,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.261971,
+     "p25": 0.27266,
+     "p75": 0.338772,
+     "p90": 0.360435
+    },
+    "share": 0.307562,
+    "share_2022_2024": 0.319928,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.342449,
+     "p25": 0.361585,
+     "p75": 0.402446,
+     "p90": 0.430104
+    },
+    "share": 0.380529,
+    "share_2022_2024": 0.372298,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.432575,
+     "p25": 0.472457,
+     "p75": 0.496421,
+     "p90": 0.556911
+    },
+    "share": 0.480559,
+    "share_2022_2024": 0.472287,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.499923,
+     "p25": 0.524962,
+     "p75": 0.56799,
+     "p90": 0.624733
+    },
+    "share": 0.559065,
+    "share_2022_2024": 0.519388,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.56433,
+     "p25": 0.579318,
+     "p75": 0.681627,
+     "p90": 0.699332
+    },
+    "share": 0.624445,
+    "share_2022_2024": 0.615623,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.672846,
+     "p25": 0.724875,
+     "p75": 0.769269,
+     "p90": 0.792361
+    },
+    "share": 0.728534,
+    "share_2022_2024": 0.676463,
+    "valid_years": 9
+   }
+  },
+  "16": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.042876,
+     "p25": 0.050118,
+     "p75": 0.062759,
+     "p90": 0.068259
+    },
+    "share": 0.057926,
+    "share_2022_2024": 0.062053,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.786862,
+     "p25": 0.795794,
+     "p75": 0.839893,
+     "p90": 0.858108
+    },
+    "share": 0.818325,
+    "share_2022_2024": 0.851163,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.846724,
+     "p25": 0.870165,
+     "p75": 0.922849,
+     "p90": 0.937872
+    },
+    "share": 0.895426,
+    "share_2022_2024": 0.931877,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.92562,
+     "p25": 0.941178,
+     "p75": 0.990004,
+     "p90": 1.002188
+    },
+    "share": 0.951812,
+    "share_2022_2024": 1.000335,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.094437,
+     "p25": 0.105896,
+     "p75": 0.133595,
+     "p90": 0.142226
+    },
+    "share": 0.126727,
+    "share_2022_2024": 0.130233,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.172731,
+     "p25": 0.176488,
+     "p75": 0.226459,
+     "p90": 0.240389
+    },
+    "share": 0.204921,
+    "share_2022_2024": 0.217073,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.253383,
+     "p25": 0.260182,
+     "p75": 0.302068,
+     "p90": 0.320237
+    },
+    "share": 0.288274,
+    "share_2022_2024": 0.303857,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.342858,
+     "p25": 0.350948,
+     "p75": 0.399491,
+     "p90": 0.413822
+    },
+    "share": 0.379574,
+    "share_2022_2024": 0.401758,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.426216,
+     "p25": 0.434385,
+     "p75": 0.485765,
+     "p90": 0.505455
+    },
+    "share": 0.465378,
+    "share_2022_2024": 0.486103,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.494051,
+     "p25": 0.526615,
+     "p75": 0.567201,
+     "p90": 0.590376
+    },
+    "share": 0.555826,
+    "share_2022_2024": 0.568746,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.608016,
+     "p25": 0.635919,
+     "p75": 0.657736,
+     "p90": 0.694128
+    },
+    "share": 0.645824,
+    "share_2022_2024": 0.658537,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.68585,
+     "p25": 0.716409,
+     "p75": 0.752158,
+     "p90": 0.777441
+    },
+    "share": 0.744376,
+    "share_2022_2024": 0.75536,
+    "valid_years": 9
+   }
+  },
+  "17": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.029753,
+     "p25": 0.035656,
+     "p75": 0.063217,
+     "p90": 0.06562
+    },
+    "share": 0.054001,
+    "share_2022_2024": 0.057997,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.810487,
+     "p25": 0.825634,
+     "p75": 0.849659,
+     "p90": 0.862865
+    },
+    "share": 0.835349,
+    "share_2022_2024": 0.832887,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.903405,
+     "p25": 0.908071,
+     "p75": 0.939381,
+     "p90": 0.952463
+    },
+    "share": 0.919849,
+    "share_2022_2024": 0.903813,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.973926,
+     "p25": 0.987506,
+     "p75": 1.010979,
+     "p90": 1.013475
+    },
+    "share": 0.995369,
+    "share_2022_2024": 0.975352,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.087609,
+     "p25": 0.100832,
+     "p75": 0.117866,
+     "p90": 0.129792
+    },
+    "share": 0.105111,
+    "share_2022_2024": 0.104964,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.174387,
+     "p25": 0.181591,
+     "p75": 0.221682,
+     "p90": 0.234659
+    },
+    "share": 0.189505,
+    "share_2022_2024": 0.214434,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.269135,
+     "p25": 0.283009,
+     "p75": 0.313909,
+     "p90": 0.322631
+    },
+    "share": 0.288293,
+    "share_2022_2024": 0.31151,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.346392,
+     "p25": 0.357719,
+     "p75": 0.403473,
+     "p90": 0.412655
+    },
+    "share": 0.387628,
+    "share_2022_2024": 0.39471,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.447103,
+     "p25": 0.455704,
+     "p75": 0.485891,
+     "p90": 0.496631
+    },
+    "share": 0.479298,
+    "share_2022_2024": 0.47579,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.54414,
+     "p25": 0.552873,
+     "p75": 0.570025,
+     "p90": 0.597645
+    },
+    "share": 0.55807,
+    "share_2022_2024": 0.54864,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.631751,
+     "p25": 0.634643,
+     "p75": 0.659255,
+     "p90": 0.676883
+    },
+    "share": 0.63945,
+    "share_2022_2024": 0.634435,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.727865,
+     "p25": 0.733133,
+     "p75": 0.74607,
+     "p90": 0.755215
+    },
+    "share": 0.740158,
+    "share_2022_2024": 0.740556,
+    "valid_years": 9
+   }
+  },
+  "18": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.045919,
+     "p25": 0.051995,
+     "p75": 0.056679,
+     "p90": 0.06979
+    },
+    "share": 0.053216,
+    "share_2022_2024": 0.056734,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.794417,
+     "p25": 0.804089,
+     "p75": 0.856493,
+     "p90": 0.867909
+    },
+    "share": 0.838701,
+    "share_2022_2024": 0.857069,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.862801,
+     "p25": 0.89409,
+     "p75": 0.933558,
+     "p90": 0.938882
+    },
+    "share": 0.918138,
+    "share_2022_2024": 0.936648,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.958322,
+     "p25": 0.968861,
+     "p75": 0.991437,
+     "p90": 0.995032
+    },
+    "share": 0.982901,
+    "share_2022_2024": 0.993692,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.097168,
+     "p25": 0.106835,
+     "p75": 0.126173,
+     "p90": 0.133348
+    },
+    "share": 0.113903,
+    "share_2022_2024": 0.131378,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.163842,
+     "p25": 0.188133,
+     "p75": 0.213332,
+     "p90": 0.219314
+    },
+    "share": 0.196241,
+    "share_2022_2024": 0.214546,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.247742,
+     "p25": 0.277092,
+     "p75": 0.304314,
+     "p90": 0.333556
+    },
+    "share": 0.282665,
+    "share_2022_2024": 0.305448,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.337437,
+     "p25": 0.360586,
+     "p75": 0.382929,
+     "p90": 0.448024
+    },
+    "share": 0.37984,
+    "share_2022_2024": 0.383171,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.431025,
+     "p25": 0.453594,
+     "p75": 0.490102,
+     "p90": 0.525206
+    },
+    "share": 0.472316,
+    "share_2022_2024": 0.484642,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.527749,
+     "p25": 0.539802,
+     "p75": 0.572039,
+     "p90": 0.611469
+    },
+    "share": 0.55933,
+    "share_2022_2024": 0.563112,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.609339,
+     "p25": 0.622961,
+     "p75": 0.669772,
+     "p90": 0.697051
+    },
+    "share": 0.646495,
+    "share_2022_2024": 0.65524,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.712372,
+     "p25": 0.71598,
+     "p75": 0.754539,
+     "p90": 0.777577
+    },
+    "share": 0.740529,
+    "share_2022_2024": 0.743739,
+    "valid_years": 9
+   }
+  },
+  "19": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.028901,
+     "p25": 0.03266,
+     "p75": 0.043358,
+     "p90": 0.045859
+    },
+    "share": 0.037973,
+    "share_2022_2024": 0.044317,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.787266,
+     "p25": 0.793974,
+     "p75": 0.869045,
+     "p90": 0.907865
+    },
+    "share": 0.81802,
+    "share_2022_2024": 0.816028,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.873026,
+     "p25": 0.899962,
+     "p75": 0.939022,
+     "p90": 0.976375
+    },
+    "share": 0.91121,
+    "share_2022_2024": 0.911754,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.946879,
+     "p25": 0.959611,
+     "p75": 0.996132,
+     "p90": 1.013141
+    },
+    "share": 0.981612,
+    "share_2022_2024": 0.988335,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.066049,
+     "p25": 0.073128,
+     "p75": 0.088441,
+     "p90": 0.094611
+    },
+    "share": 0.084319,
+    "share_2022_2024": 0.088476,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.121475,
+     "p25": 0.159209,
+     "p75": 0.179762,
+     "p90": 0.190641
+    },
+    "share": 0.168119,
+    "share_2022_2024": 0.179156,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.199304,
+     "p25": 0.232996,
+     "p75": 0.274412,
+     "p90": 0.309519
+    },
+    "share": 0.259015,
+    "share_2022_2024": 0.262867,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.2969,
+     "p25": 0.304954,
+     "p75": 0.387592,
+     "p90": 0.403538
+    },
+    "share": 0.334606,
+    "share_2022_2024": 0.382458,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.40643,
+     "p25": 0.413554,
+     "p75": 0.490417,
+     "p90": 0.514924
+    },
+    "share": 0.425293,
+    "share_2022_2024": 0.480944,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.488466,
+     "p25": 0.498624,
+     "p75": 0.57305,
+     "p90": 0.611409
+    },
+    "share": 0.516359,
+    "share_2022_2024": 0.552983,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.596153,
+     "p25": 0.611543,
+     "p75": 0.669057,
+     "p90": 0.692172
+    },
+    "share": 0.631684,
+    "share_2022_2024": 0.637578,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.687473,
+     "p25": 0.715501,
+     "p75": 0.774166,
+     "p90": 0.781922
+    },
+    "share": 0.727247,
+    "share_2022_2024": 0.718344,
+    "valid_years": 9
+   }
+  },
+  "20": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.038735,
+     "p25": 0.04863,
+     "p75": 0.060597,
+     "p90": 0.071131
+    },
+    "share": 0.05283,
+    "share_2022_2024": 0.065541,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.753784,
+     "p25": 0.763496,
+     "p75": 0.820691,
+     "p90": 0.893319
+    },
+    "share": 0.797708,
+    "share_2022_2024": 0.89253,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.8206,
+     "p25": 0.842417,
+     "p75": 0.873033,
+     "p90": 0.94881
+    },
+    "share": 0.864062,
+    "share_2022_2024": 0.948431,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.90688,
+     "p25": 0.911271,
+     "p75": 0.952653,
+     "p90": 0.996311
+    },
+    "share": 0.918187,
+    "share_2022_2024": 0.994038,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.088411,
+     "p25": 0.092764,
+     "p75": 0.14294,
+     "p90": 0.166907
+    },
+    "share": 0.117569,
+    "share_2022_2024": 0.166391,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.162438,
+     "p25": 0.171111,
+     "p75": 0.217858,
+     "p90": 0.249217
+    },
+    "share": 0.17814,
+    "share_2022_2024": 0.247594,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.235814,
+     "p25": 0.261331,
+     "p75": 0.3121,
+     "p90": 0.370126
+    },
+    "share": 0.289347,
+    "share_2022_2024": 0.367538,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.321325,
+     "p25": 0.353654,
+     "p75": 0.387007,
+     "p90": 0.465955
+    },
+    "share": 0.359857,
+    "share_2022_2024": 0.46574,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.396153,
+     "p25": 0.406704,
+     "p75": 0.45683,
+     "p90": 0.539933
+    },
+    "share": 0.437965,
+    "share_2022_2024": 0.537129,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.466228,
+     "p25": 0.502354,
+     "p75": 0.547751,
+     "p90": 0.613513
+    },
+    "share": 0.521774,
+    "share_2022_2024": 0.608739,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.602569,
+     "p25": 0.610443,
+     "p75": 0.632891,
+     "p90": 0.725879
+    },
+    "share": 0.625132,
+    "share_2022_2024": 0.725477,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.67573,
+     "p25": 0.684839,
+     "p75": 0.745214,
+     "p90": 0.804478
+    },
+    "share": 0.691649,
+    "share_2022_2024": 0.800839,
+    "valid_years": 9
+   }
+  },
+  "21": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.05883,
+     "p25": 0.060791,
+     "p75": 0.071796,
+     "p90": 0.081503
+    },
+    "share": 0.064211,
+    "share_2022_2024": 0.060809,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.823744,
+     "p25": 0.839967,
+     "p75": 0.877241,
+     "p90": 0.920552
+    },
+    "share": 0.847496,
+    "share_2022_2024": 0.845241,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.906099,
+     "p25": 0.91283,
+     "p75": 0.960736,
+     "p90": 0.979054
+    },
+    "share": 0.932542,
+    "share_2022_2024": 0.912057,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.967816,
+     "p25": 0.987956,
+     "p75": 1.028287,
+     "p90": 1.04381
+    },
+    "share": 1.007957,
+    "share_2022_2024": 0.984547,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.119168,
+     "p25": 0.122573,
+     "p75": 0.157501,
+     "p90": 0.182432
+    },
+    "share": 0.135445,
+    "share_2022_2024": 0.138047,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.199273,
+     "p25": 0.211298,
+     "p75": 0.25775,
+     "p90": 0.28116
+    },
+    "share": 0.228067,
+    "share_2022_2024": 0.237273,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.281972,
+     "p25": 0.290023,
+     "p75": 0.342803,
+     "p90": 0.355955
+    },
+    "share": 0.321798,
+    "share_2022_2024": 0.33897,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.36688,
+     "p25": 0.380788,
+     "p75": 0.424599,
+     "p90": 0.462426
+    },
+    "share": 0.409844,
+    "share_2022_2024": 0.415089,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.443389,
+     "p25": 0.491768,
+     "p75": 0.529973,
+     "p90": 0.545046
+    },
+    "share": 0.502006,
+    "share_2022_2024": 0.493026,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.520795,
+     "p25": 0.54939,
+     "p75": 0.612574,
+     "p90": 0.619859
+    },
+    "share": 0.584625,
+    "share_2022_2024": 0.555952,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.612534,
+     "p25": 0.652947,
+     "p75": 0.72001,
+     "p90": 0.72836
+    },
+    "share": 0.677999,
+    "share_2022_2024": 0.646643,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.718109,
+     "p25": 0.74768,
+     "p75": 0.817577,
+     "p90": 0.825111
+    },
+    "share": 0.777054,
+    "share_2022_2024": 0.721635,
+    "valid_years": 9
+   }
+  },
+  "22": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.072736,
+     "p25": 0.073665,
+     "p75": 0.084785,
+     "p90": 0.097026
+    },
+    "share": 0.074963,
+    "share_2022_2024": 0.096951,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.828,
+     "p25": 0.868013,
+     "p75": 0.889077,
+     "p90": 0.902462
+    },
+    "share": 0.881598,
+    "share_2022_2024": 0.884207,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.937786,
+     "p25": 0.942924,
+     "p75": 0.958222,
+     "p90": 0.964587
+    },
+    "share": 0.947874,
+    "share_2022_2024": 0.944514,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.998894,
+     "p25": 1.012998,
+     "p75": 1.026806,
+     "p90": 1.053364
+    },
+    "share": 1.020397,
+    "share_2022_2024": 1.015793,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.147259,
+     "p25": 0.148302,
+     "p75": 0.171007,
+     "p90": 0.199329
+    },
+    "share": 0.154837,
+    "share_2022_2024": 0.172676,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.234245,
+     "p25": 0.242283,
+     "p75": 0.257673,
+     "p90": 0.291922
+    },
+    "share": 0.250486,
+    "share_2022_2024": 0.254018,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.31413,
+     "p25": 0.319475,
+     "p75": 0.383819,
+     "p90": 0.393136
+    },
+    "share": 0.343133,
+    "share_2022_2024": 0.362194,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.393493,
+     "p25": 0.408397,
+     "p75": 0.465948,
+     "p90": 0.480098
+    },
+    "share": 0.426204,
+    "share_2022_2024": 0.433425,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.490827,
+     "p25": 0.501007,
+     "p75": 0.55735,
+     "p90": 0.594482
+    },
+    "share": 0.510929,
+    "share_2022_2024": 0.521373,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.57117,
+     "p25": 0.587022,
+     "p75": 0.628766,
+     "p90": 0.665043
+    },
+    "share": 0.605988,
+    "share_2022_2024": 0.611076,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.663659,
+     "p25": 0.67952,
+     "p75": 0.721875,
+     "p90": 0.746097
+    },
+    "share": 0.692036,
+    "share_2022_2024": 0.688004,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.749066,
+     "p25": 0.768443,
+     "p75": 0.812229,
+     "p90": 0.822487
+    },
+    "share": 0.8008,
+    "share_2022_2024": 0.812229,
+    "valid_years": 9
+   }
+  },
+  "23": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.041227,
+     "p25": 0.044185,
+     "p75": 0.063751,
+     "p90": 0.070624
+    },
+    "share": 0.049006,
+    "share_2022_2024": 0.061601,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.835107,
+     "p25": 0.84139,
+     "p75": 0.892138,
+     "p90": 0.901988
+    },
+    "share": 0.869306,
+    "share_2022_2024": 0.838173,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.896795,
+     "p25": 0.914042,
+     "p75": 0.969497,
+     "p90": 0.995098
+    },
+    "share": 0.942855,
+    "share_2022_2024": 0.897137,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.944462,
+     "p25": 0.970914,
+     "p75": 1.045122,
+     "p90": 1.057531
+    },
+    "share": 1.017715,
+    "share_2022_2024": 0.944742,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.074431,
+     "p25": 0.085249,
+     "p75": 0.120682,
+     "p90": 0.15551
+    },
+    "share": 0.100121,
+    "share_2022_2024": 0.123798,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.143045,
+     "p25": 0.16013,
+     "p75": 0.209841,
+     "p90": 0.243803
+    },
+    "share": 0.168151,
+    "share_2022_2024": 0.217766,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.23082,
+     "p25": 0.251203,
+     "p75": 0.302306,
+     "p90": 0.353857
+    },
+    "share": 0.275644,
+    "share_2022_2024": 0.305933,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.325104,
+     "p25": 0.348839,
+     "p75": 0.411312,
+     "p90": 0.444227
+    },
+    "share": 0.369185,
+    "share_2022_2024": 0.406198,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.438948,
+     "p25": 0.458156,
+     "p75": 0.525607,
+     "p90": 0.534427
+    },
+    "share": 0.490638,
+    "share_2022_2024": 0.50348,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.53744,
+     "p25": 0.544473,
+     "p75": 0.620499,
+     "p90": 0.641451
+    },
+    "share": 0.585865,
+    "share_2022_2024": 0.591647,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.630689,
+     "p25": 0.647998,
+     "p75": 0.716921,
+     "p90": 0.732087
+    },
+    "share": 0.686333,
+    "share_2022_2024": 0.683129,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.751361,
+     "p25": 0.776102,
+     "p75": 0.794264,
+     "p90": 0.809483
+    },
+    "share": 0.787142,
+    "share_2022_2024": 0.776102,
+    "valid_years": 9
+   }
+  },
+  "24": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.061747,
+     "p25": 0.066011,
+     "p75": 0.081178,
+     "p90": 0.090607
+    },
+    "share": 0.072229,
+    "share_2022_2024": 0.081396,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.807141,
+     "p25": 0.83523,
+     "p75": 0.868938,
+     "p90": 0.890777
+    },
+    "share": 0.853137,
+    "share_2022_2024": 0.857313,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.868661,
+     "p25": 0.907068,
+     "p75": 0.933163,
+     "p90": 0.944026
+    },
+    "share": 0.921561,
+    "share_2022_2024": 0.906194,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.936403,
+     "p25": 0.9833,
+     "p75": 1.00442,
+     "p90": 1.014523
+    },
+    "share": 0.993828,
+    "share_2022_2024": 0.982171,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.128694,
+     "p25": 0.135496,
+     "p75": 0.153716,
+     "p90": 0.173133
+    },
+    "share": 0.144251,
+    "share_2022_2024": 0.155906,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.211304,
+     "p25": 0.235527,
+     "p75": 0.248831,
+     "p90": 0.259812
+    },
+    "share": 0.240219,
+    "share_2022_2024": 0.248469,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.291466,
+     "p25": 0.303713,
+     "p75": 0.339028,
+     "p90": 0.384644
+    },
+    "share": 0.322167,
+    "share_2022_2024": 0.339064,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.390803,
+     "p25": 0.397594,
+     "p75": 0.457369,
+     "p90": 0.468861
+    },
+    "share": 0.421948,
+    "share_2022_2024": 0.418414,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.476706,
+     "p25": 0.480173,
+     "p75": 0.541184,
+     "p90": 0.553836
+    },
+    "share": 0.490971,
+    "share_2022_2024": 0.490507,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.562335,
+     "p25": 0.57485,
+     "p75": 0.632725,
+     "p90": 0.636506
+    },
+    "share": 0.604065,
+    "share_2022_2024": 0.635561,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.64114,
+     "p25": 0.659299,
+     "p75": 0.707015,
+     "p90": 0.720286
+    },
+    "share": 0.691618,
+    "share_2022_2024": 0.707365,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.725603,
+     "p25": 0.746246,
+     "p75": 0.783213,
+     "p90": 0.815882
+    },
+    "share": 0.77104,
+    "share_2022_2024": 0.77104,
+    "valid_years": 9
+   }
+  },
+  "25": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.045809,
+     "p25": 0.051063,
+     "p75": 0.091672,
+     "p90": 0.100122
+    },
+    "share": 0.075009,
+    "share_2022_2024": 0.082337,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.73467,
+     "p25": 0.747516,
+     "p75": 0.814249,
+     "p90": 0.835354
+    },
+    "share": 0.790038,
+    "share_2022_2024": 0.82794,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.803504,
+     "p25": 0.820577,
+     "p75": 0.882085,
+     "p90": 0.912322
+    },
+    "share": 0.848441,
+    "share_2022_2024": 0.902567,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.892817,
+     "p25": 0.903407,
+     "p75": 0.977743,
+     "p90": 1.000207
+    },
+    "share": 0.95891,
+    "share_2022_2024": 0.991212,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.096191,
+     "p25": 0.10367,
+     "p75": 0.165473,
+     "p90": 0.185597
+    },
+    "share": 0.127768,
+    "share_2022_2024": 0.184545,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.160872,
+     "p25": 0.194397,
+     "p75": 0.259745,
+     "p90": 0.29634
+    },
+    "share": 0.208105,
+    "share_2022_2024": 0.295927,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.238396,
+     "p25": 0.246437,
+     "p75": 0.319629,
+     "p90": 0.357822
+    },
+    "share": 0.267425,
+    "share_2022_2024": 0.354443,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.328218,
+     "p25": 0.368052,
+     "p75": 0.418932,
+     "p90": 0.443754
+    },
+    "share": 0.388007,
+    "share_2022_2024": 0.440442,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.436778,
+     "p25": 0.454779,
+     "p75": 0.515434,
+     "p90": 0.543774
+    },
+    "share": 0.482234,
+    "share_2022_2024": 0.537309,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.516844,
+     "p25": 0.523644,
+     "p75": 0.586264,
+     "p90": 0.618613
+    },
+    "share": 0.556058,
+    "share_2022_2024": 0.610792,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.578839,
+     "p25": 0.587224,
+     "p75": 0.67783,
+     "p90": 0.703199
+    },
+    "share": 0.6172,
+    "share_2022_2024": 0.698075,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.666249,
+     "p25": 0.672364,
+     "p75": 0.738945,
+     "p90": 0.762185
+    },
+    "share": 0.707576,
+    "share_2022_2024": 0.742319,
+    "valid_years": 9
+   }
+  },
+  "26": {
+   "1": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.061695,
+     "p25": 0.067131,
+     "p75": 0.076296,
+     "p90": 0.078387
+    },
+    "share": 0.070605,
+    "share_2022_2024": 0.078381,
+    "valid_years": 3
+   },
+   "10": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.826542,
+     "p25": 0.829134,
+     "p75": 0.841097,
+     "p90": 0.846601
+    },
+    "share": 0.832876,
+    "share_2022_2024": 0.845276,
+    "valid_years": 3
+   },
+   "11": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.901236,
+     "p25": 0.906177,
+     "p75": 0.916979,
+     "p90": 0.91888
+    },
+    "share": 0.910945,
+    "share_2022_2024": 0.91884,
+    "valid_years": 3
+   },
+   "12": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.981737,
+     "p25": 0.986104,
+     "p75": 0.994674,
+     "p90": 0.996357
+    },
+    "share": 0.987199,
+    "share_2022_2024": 0.982901,
+    "valid_years": 3
+   },
+   "2": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.131792,
+     "p25": 0.133726,
+     "p75": 0.143972,
+     "p90": 0.15604
+    },
+    "share": 0.140764,
+    "share_2022_2024": 0.155746,
+    "valid_years": 3
+   },
+   "3": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.210156,
+     "p25": 0.215747,
+     "p75": 0.233421,
+     "p90": 0.244753
+    },
+    "share": 0.225459,
+    "share_2022_2024": 0.243453,
+    "valid_years": 3
+   },
+   "4": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.292202,
+     "p25": 0.297123,
+     "p75": 0.325267,
+     "p90": 0.336229
+    },
+    "share": 0.304046,
+    "share_2022_2024": 0.334655,
+    "valid_years": 3
+   },
+   "5": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.384984,
+     "p25": 0.388504,
+     "p75": 0.413219,
+     "p90": 0.426268
+    },
+    "share": 0.394539,
+    "share_2022_2024": 0.424881,
+    "valid_years": 3
+   },
+   "6": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.466613,
+     "p25": 0.486528,
+     "p75": 0.504997,
+     "p90": 0.513102
+    },
+    "share": 0.495807,
+    "share_2022_2024": 0.510685,
+    "valid_years": 3
+   },
+   "7": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.556189,
+     "p25": 0.566504,
+     "p75": 0.589669,
+     "p90": 0.597987
+    },
+    "share": 0.577809,
+    "share_2022_2024": 0.595614,
+    "valid_years": 3
+   },
+   "8": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.64973,
+     "p25": 0.658283,
+     "p75": 0.678624,
+     "p90": 0.687153
+    },
+    "share": 0.668653,
+    "share_2022_2024": 0.685139,
+    "valid_years": 3
+   },
+   "9": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.730929,
+     "p25": 0.744989,
+     "p75": 0.755634,
+     "p90": 0.766682
+    },
+    "share": 0.746507,
+    "share_2022_2024": 0.762113,
+    "valid_years": 2
+   }
+  },
+  "27": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.046082,
+     "p25": 0.050991,
+     "p75": 0.068576,
+     "p90": 0.072341
+    },
+    "share": 0.056357,
+    "share_2022_2024": 0.05322,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.858425,
+     "p25": 0.883363,
+     "p75": 0.918467,
+     "p90": 0.968314
+    },
+    "share": 0.904429,
+    "share_2022_2024": 0.896141,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.953217,
+     "p25": 0.969207,
+     "p75": 1.006827,
+     "p90": 1.052738
+    },
+    "share": 0.981375,
+    "share_2022_2024": 0.968441,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 1.019226,
+     "p25": 1.031405,
+     "p75": 1.112469,
+     "p90": 1.131988
+    },
+    "share": 1.053965,
+    "share_2022_2024": 1.028883,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.090771,
+     "p25": 0.095434,
+     "p75": 0.129686,
+     "p90": 0.140955
+    },
+    "share": 0.108803,
+    "share_2022_2024": 0.125586,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.166595,
+     "p25": 0.174974,
+     "p75": 0.231738,
+     "p90": 0.241212
+    },
+    "share": 0.17669,
+    "share_2022_2024": 0.227944,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.244637,
+     "p25": 0.249703,
+     "p75": 0.315247,
+     "p90": 0.329758
+    },
+    "share": 0.261347,
+    "share_2022_2024": 0.309425,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.350184,
+     "p25": 0.359416,
+     "p75": 0.423324,
+     "p90": 0.437838
+    },
+    "share": 0.376094,
+    "share_2022_2024": 0.408598,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.44483,
+     "p25": 0.460233,
+     "p75": 0.523685,
+     "p90": 0.538472
+    },
+    "share": 0.472767,
+    "share_2022_2024": 0.501937,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.542387,
+     "p25": 0.550468,
+     "p75": 0.607406,
+     "p90": 0.614079
+    },
+    "share": 0.575009,
+    "share_2022_2024": 0.601827,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.666604,
+     "p25": 0.668165,
+     "p75": 0.725717,
+     "p90": 0.73835
+    },
+    "share": 0.696815,
+    "share_2022_2024": 0.707072,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.749097,
+     "p25": 0.776467,
+     "p75": 0.817279,
+     "p90": 0.829098
+    },
+    "share": 0.79488,
+    "share_2022_2024": 0.799551,
+    "valid_years": 9
+   }
+  },
+  "28": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.068664,
+     "p25": 0.0737,
+     "p75": 0.089432,
+     "p90": 0.096973
+    },
+    "share": 0.086376,
+    "share_2022_2024": 0.075974,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.839818,
+     "p25": 0.843136,
+     "p75": 0.896821,
+     "p90": 0.933247
+    },
+    "share": 0.866895,
+    "share_2022_2024": 0.84308,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.902397,
+     "p25": 0.91299,
+     "p75": 0.972581,
+     "p90": 0.988098
+    },
+    "share": 0.9419,
+    "share_2022_2024": 0.903717,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.973449,
+     "p25": 0.994701,
+     "p75": 1.044766,
+     "p90": 1.055284
+    },
+    "share": 1.010937,
+    "share_2022_2024": 0.974756,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.142035,
+     "p25": 0.153102,
+     "p75": 0.160553,
+     "p90": 0.185322
+    },
+    "share": 0.156381,
+    "share_2022_2024": 0.161299,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.215731,
+     "p25": 0.230862,
+     "p75": 0.26856,
+     "p90": 0.308417
+    },
+    "share": 0.239042,
+    "share_2022_2024": 0.243117,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.303598,
+     "p25": 0.321198,
+     "p75": 0.358937,
+     "p90": 0.403002
+    },
+    "share": 0.329065,
+    "share_2022_2024": 0.328936,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.401689,
+     "p25": 0.406325,
+     "p75": 0.466655,
+     "p90": 0.510611
+    },
+    "share": 0.4291,
+    "share_2022_2024": 0.424711,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.484669,
+     "p25": 0.503982,
+     "p75": 0.554167,
+     "p90": 0.609529
+    },
+    "share": 0.525383,
+    "share_2022_2024": 0.510085,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.573433,
+     "p25": 0.58261,
+     "p75": 0.63611,
+     "p90": 0.69075
+    },
+    "share": 0.611302,
+    "share_2022_2024": 0.599011,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.658245,
+     "p25": 0.669324,
+     "p75": 0.721577,
+     "p90": 0.775572
+    },
+    "share": 0.695259,
+    "share_2022_2024": 0.682101,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.749882,
+     "p25": 0.751364,
+     "p75": 0.815109,
+     "p90": 0.851584
+    },
+    "share": 0.776696,
+    "share_2022_2024": 0.751364,
+    "valid_years": 9
+   }
+  },
+  "29": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.048987,
+     "p25": 0.052516,
+     "p75": 0.067551,
+     "p90": 0.073348
+    },
+    "share": 0.059071,
+    "share_2022_2024": 0.071599,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.7489,
+     "p25": 0.795588,
+     "p75": 0.83872,
+     "p90": 0.865265
+    },
+    "share": 0.820444,
+    "share_2022_2024": 0.863596,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.819264,
+     "p25": 0.873536,
+     "p75": 0.929567,
+     "p90": 0.942646
+    },
+    "share": 0.898731,
+    "share_2022_2024": 0.942137,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.919948,
+     "p25": 0.933297,
+     "p75": 0.999481,
+     "p90": 1.001016
+    },
+    "share": 0.959128,
+    "share_2022_2024": 1.000526,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.0997,
+     "p25": 0.101747,
+     "p75": 0.137827,
+     "p90": 0.143852
+    },
+    "share": 0.111868,
+    "share_2022_2024": 0.140923,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.183657,
+     "p25": 0.205108,
+     "p75": 0.218101,
+     "p90": 0.230002
+    },
+    "share": 0.21179,
+    "share_2022_2024": 0.228175,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.254714,
+     "p25": 0.271757,
+     "p75": 0.311069,
+     "p90": 0.318208
+    },
+    "share": 0.296242,
+    "share_2022_2024": 0.305524,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.344712,
+     "p25": 0.352233,
+     "p75": 0.410141,
+     "p90": 0.417996
+    },
+    "share": 0.373196,
+    "share_2022_2024": 0.413146,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.410883,
+     "p25": 0.428788,
+     "p75": 0.50627,
+     "p90": 0.53429
+    },
+    "share": 0.454953,
+    "share_2022_2024": 0.508492,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.485954,
+     "p25": 0.49943,
+     "p75": 0.577218,
+     "p90": 0.602509
+    },
+    "share": 0.543991,
+    "share_2022_2024": 0.601335,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.585395,
+     "p25": 0.596653,
+     "p75": 0.665977,
+     "p90": 0.704103
+    },
+    "share": 0.643737,
+    "share_2022_2024": 0.701388,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.669406,
+     "p25": 0.716619,
+     "p75": 0.739643,
+     "p90": 0.791821
+    },
+    "share": 0.721007,
+    "share_2022_2024": 0.789941,
+    "valid_years": 9
+   }
+  },
+  "30": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.027148,
+     "p25": 0.028181,
+     "p75": 0.052241,
+     "p90": 0.059316
+    },
+    "share": 0.033466,
+    "share_2022_2024": 0.057157,
+    "valid_years": 9
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.636213,
+     "p25": 0.663904,
+     "p75": 0.815288,
+     "p90": 0.881277
+    },
+    "share": 0.758419,
+    "share_2022_2024": 0.886382,
+    "valid_years": 9
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.687209,
+     "p25": 0.710112,
+     "p75": 0.887789,
+     "p90": 0.921858
+    },
+    "share": 0.805898,
+    "share_2022_2024": 0.935141,
+    "valid_years": 9
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.776381,
+     "p25": 0.788294,
+     "p75": 0.959983,
+     "p90": 0.988622
+    },
+    "share": 0.854633,
+    "share_2022_2024": 0.993847,
+    "valid_years": 9
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.063369,
+     "p25": 0.069951,
+     "p75": 0.095652,
+     "p90": 0.141385
+    },
+    "share": 0.081227,
+    "share_2022_2024": 0.147286,
+    "valid_years": 9
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.123063,
+     "p25": 0.138417,
+     "p75": 0.17643,
+     "p90": 0.244516
+    },
+    "share": 0.149666,
+    "share_2022_2024": 0.245114,
+    "valid_years": 9
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.191729,
+     "p25": 0.196821,
+     "p75": 0.253041,
+     "p90": 0.327874
+    },
+    "share": 0.210218,
+    "share_2022_2024": 0.329322,
+    "valid_years": 9
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.267278,
+     "p25": 0.276093,
+     "p75": 0.329075,
+     "p90": 0.407034
+    },
+    "share": 0.28182,
+    "share_2022_2024": 0.410549,
+    "valid_years": 9
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.331753,
+     "p25": 0.353434,
+     "p75": 0.49777,
+     "p90": 0.512662
+    },
+    "share": 0.367327,
+    "share_2022_2024": 0.524168,
+    "valid_years": 9
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.397241,
+     "p25": 0.419787,
+     "p75": 0.575426,
+     "p90": 0.611616
+    },
+    "share": 0.464601,
+    "share_2022_2024": 0.611857,
+    "valid_years": 9
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.478155,
+     "p25": 0.506379,
+     "p75": 0.647607,
+     "p90": 0.70813
+    },
+    "share": 0.525789,
+    "share_2022_2024": 0.712279,
+    "valid_years": 9
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.579798,
+     "p25": 0.600663,
+     "p75": 0.735979,
+     "p90": 0.784486
+    },
+    "share": 0.681247,
+    "share_2022_2024": 0.789715,
+    "valid_years": 8
+   }
+  },
+  "31": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.038545,
+     "p25": 0.040988,
+     "p75": 0.071688,
+     "p90": 0.077527
+    },
+    "share": 0.04886,
+    "share_2022_2024": 0.074494,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.804281,
+     "p25": 0.825679,
+     "p75": 0.862615,
+     "p90": 0.890783
+    },
+    "share": 0.838838,
+    "share_2022_2024": 0.845978,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.888694,
+     "p25": 0.904557,
+     "p75": 0.937567,
+     "p90": 0.985811
+    },
+    "share": 0.929757,
+    "share_2022_2024": 0.934099,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.962909,
+     "p25": 0.972438,
+     "p75": 1.008594,
+     "p90": 1.023914
+    },
+    "share": 0.994739,
+    "share_2022_2024": 1.009352,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.095895,
+     "p25": 0.111174,
+     "p75": 0.138249,
+     "p90": 0.148121
+    },
+    "share": 0.124704,
+    "share_2022_2024": 0.146829,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.179111,
+     "p25": 0.185591,
+     "p75": 0.215982,
+     "p90": 0.235342
+    },
+    "share": 0.201933,
+    "share_2022_2024": 0.234851,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.267279,
+     "p25": 0.278867,
+     "p75": 0.311802,
+     "p90": 0.378656
+    },
+    "share": 0.284047,
+    "share_2022_2024": 0.309476,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.330674,
+     "p25": 0.358282,
+     "p75": 0.426068,
+     "p90": 0.47729
+    },
+    "share": 0.397102,
+    "share_2022_2024": 0.425613,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.415685,
+     "p25": 0.446609,
+     "p75": 0.499132,
+     "p90": 0.542922
+    },
+    "share": 0.475591,
+    "share_2022_2024": 0.476286,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.499354,
+     "p25": 0.511744,
+     "p75": 0.596885,
+     "p90": 0.613425
+    },
+    "share": 0.555587,
+    "share_2022_2024": 0.571524,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.570614,
+     "p25": 0.606552,
+     "p75": 0.688165,
+     "p90": 0.718397
+    },
+    "share": 0.640221,
+    "share_2022_2024": 0.642809,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.686658,
+     "p25": 0.707172,
+     "p75": 0.779273,
+     "p90": 0.789893
+    },
+    "share": 0.769374,
+    "share_2022_2024": 0.779273,
+    "valid_years": 9
+   }
+  },
+  "32": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.05834,
+     "p25": 0.067271,
+     "p75": 0.081244,
+     "p90": 0.091038
+    },
+    "share": 0.072221,
+    "share_2022_2024": 0.079996,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.808785,
+     "p25": 0.81612,
+     "p75": 0.84073,
+     "p90": 0.85582
+    },
+    "share": 0.829257,
+    "share_2022_2024": 0.850555,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.8754,
+     "p25": 0.895733,
+     "p75": 0.92793,
+     "p90": 0.933012
+    },
+    "share": 0.91903,
+    "share_2022_2024": 0.929829,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.986113,
+     "p25": 0.995539,
+     "p75": 0.999894,
+     "p90": 1.001647
+    },
+    "share": 0.999599,
+    "share_2022_2024": 1.001192,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.134489,
+     "p25": 0.14235,
+     "p75": 0.176891,
+     "p90": 0.187662
+    },
+    "share": 0.159709,
+    "share_2022_2024": 0.16555,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.193709,
+     "p25": 0.234706,
+     "p75": 0.259131,
+     "p90": 0.276823
+    },
+    "share": 0.245781,
+    "share_2022_2024": 0.248775,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.285866,
+     "p25": 0.302673,
+     "p75": 0.340941,
+     "p90": 0.372886
+    },
+    "share": 0.325395,
+    "share_2022_2024": 0.328699,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.366403,
+     "p25": 0.405434,
+     "p75": 0.445781,
+     "p90": 0.468468
+    },
+    "share": 0.422866,
+    "share_2022_2024": 0.422527,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.491005,
+     "p25": 0.503921,
+     "p75": 0.529748,
+     "p90": 0.55594
+    },
+    "share": 0.514113,
+    "share_2022_2024": 0.514504,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.573566,
+     "p25": 0.585352,
+     "p75": 0.618362,
+     "p90": 0.633046
+    },
+    "share": 0.597815,
+    "share_2022_2024": 0.59845,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.663341,
+     "p25": 0.670231,
+     "p75": 0.696337,
+     "p90": 0.728583
+    },
+    "share": 0.680336,
+    "share_2022_2024": 0.725318,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.726544,
+     "p25": 0.736866,
+     "p75": 0.75596,
+     "p90": 0.799669
+    },
+    "share": 0.741911,
+    "share_2022_2024": 0.789387,
+    "valid_years": 9
+   }
+  },
+  "33": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.042918,
+     "p25": 0.044977,
+     "p75": 0.05766,
+     "p90": 0.071606
+    },
+    "share": 0.049224,
+    "share_2022_2024": 0.050151,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.698632,
+     "p25": 0.741806,
+     "p75": 0.821023,
+     "p90": 0.880353
+    },
+    "share": 0.765646,
+    "share_2022_2024": 0.876839,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.769935,
+     "p25": 0.799002,
+     "p75": 0.893079,
+     "p90": 0.946103
+    },
+    "share": 0.843641,
+    "share_2022_2024": 0.943359,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.815576,
+     "p25": 0.866441,
+     "p75": 0.974673,
+     "p90": 0.994062
+    },
+    "share": 0.943381,
+    "share_2022_2024": 0.99056,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.072978,
+     "p25": 0.09512,
+     "p75": 0.109576,
+     "p90": 0.115559
+    },
+    "share": 0.106923,
+    "share_2022_2024": 0.10715,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.133035,
+     "p25": 0.161805,
+     "p75": 0.18148,
+     "p90": 0.190468
+    },
+    "share": 0.174499,
+    "share_2022_2024": 0.181476,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.22066,
+     "p25": 0.226663,
+     "p75": 0.26221,
+     "p90": 0.27429
+    },
+    "share": 0.249162,
+    "share_2022_2024": 0.262638,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.294312,
+     "p25": 0.305047,
+     "p75": 0.351076,
+     "p90": 0.396017
+    },
+    "share": 0.330661,
+    "share_2022_2024": 0.354079,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.39035,
+     "p25": 0.400445,
+     "p75": 0.46396,
+     "p90": 0.488957
+    },
+    "share": 0.417198,
+    "share_2022_2024": 0.480765,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.446498,
+     "p25": 0.465208,
+     "p75": 0.555707,
+     "p90": 0.588721
+    },
+    "share": 0.507642,
+    "share_2022_2024": 0.584491,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.556933,
+     "p25": 0.580048,
+     "p75": 0.634856,
+     "p90": 0.731541
+    },
+    "share": 0.611309,
+    "share_2022_2024": 0.731521,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.635186,
+     "p25": 0.643645,
+     "p75": 0.718378,
+     "p90": 0.801946
+    },
+    "share": 0.691128,
+    "share_2022_2024": 0.791658,
+    "valid_years": 9
+   }
+  },
+  "34": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.048545,
+     "p25": 0.054765,
+     "p75": 0.078478,
+     "p90": 0.089443
+    },
+    "share": 0.070207,
+    "share_2022_2024": 0.079445,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.798161,
+     "p25": 0.807855,
+     "p75": 0.859469,
+     "p90": 0.865433
+    },
+    "share": 0.838054,
+    "share_2022_2024": 0.865378,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.887093,
+     "p25": 0.895788,
+     "p75": 0.939462,
+     "p90": 0.954147
+    },
+    "share": 0.919508,
+    "share_2022_2024": 0.942801,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.986981,
+     "p25": 1.001131,
+     "p75": 1.027341,
+     "p90": 1.034295
+    },
+    "share": 1.01478,
+    "share_2022_2024": 1.032813,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.092894,
+     "p25": 0.117446,
+     "p75": 0.150074,
+     "p90": 0.160011
+    },
+    "share": 0.137819,
+    "share_2022_2024": 0.155693,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.174429,
+     "p25": 0.193092,
+     "p75": 0.250817,
+     "p90": 0.26319
+    },
+    "share": 0.212792,
+    "share_2022_2024": 0.262613,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.233372,
+     "p25": 0.258067,
+     "p75": 0.330708,
+     "p90": 0.344843
+    },
+    "share": 0.3091,
+    "share_2022_2024": 0.343819,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.312668,
+     "p25": 0.370635,
+     "p75": 0.418508,
+     "p90": 0.430391
+    },
+    "share": 0.407119,
+    "share_2022_2024": 0.428232,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.403104,
+     "p25": 0.449389,
+     "p75": 0.525605,
+     "p90": 0.538613
+    },
+    "share": 0.499877,
+    "share_2022_2024": 0.530238,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.503807,
+     "p25": 0.525303,
+     "p75": 0.600923,
+     "p90": 0.611679
+    },
+    "share": 0.578664,
+    "share_2022_2024": 0.607917,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.605567,
+     "p25": 0.615505,
+     "p75": 0.699774,
+     "p90": 0.715075
+    },
+    "share": 0.673982,
+    "share_2022_2024": 0.712698,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.705679,
+     "p25": 0.709738,
+     "p75": 0.779228,
+     "p90": 0.794374
+    },
+    "share": 0.718715,
+    "share_2022_2024": 0.786571,
+    "valid_years": 9
+   }
+  },
+  "35": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.058493,
+     "p25": 0.060224,
+     "p75": 0.074626,
+     "p90": 0.083379
+    },
+    "share": 0.068893,
+    "share_2022_2024": 0.068265,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.817363,
+     "p25": 0.840438,
+     "p75": 0.865758,
+     "p90": 0.906905
+    },
+    "share": 0.848965,
+    "share_2022_2024": 0.845219,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.916257,
+     "p25": 0.920661,
+     "p75": 0.945762,
+     "p90": 0.970882
+    },
+    "share": 0.934252,
+    "share_2022_2024": 0.948185,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.994746,
+     "p25": 0.999449,
+     "p75": 1.014142,
+     "p90": 1.022628
+    },
+    "share": 1.003872,
+    "share_2022_2024": 1.012454,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.109823,
+     "p25": 0.119404,
+     "p75": 0.166076,
+     "p90": 0.175033
+    },
+    "share": 0.14488,
+    "share_2022_2024": 0.110159,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.199368,
+     "p25": 0.212141,
+     "p75": 0.281903,
+     "p90": 0.306525
+    },
+    "share": 0.220256,
+    "share_2022_2024": 0.214989,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.293943,
+     "p25": 0.295585,
+     "p75": 0.395823,
+     "p90": 0.418304
+    },
+    "share": 0.346239,
+    "share_2022_2024": 0.418163,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.356145,
+     "p25": 0.382367,
+     "p75": 0.47803,
+     "p90": 0.517935
+    },
+    "share": 0.434999,
+    "share_2022_2024": 0.516112,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.450152,
+     "p25": 0.474163,
+     "p75": 0.579956,
+     "p90": 0.615956
+    },
+    "share": 0.531536,
+    "share_2022_2024": 0.615545,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.551264,
+     "p25": 0.569336,
+     "p75": 0.668949,
+     "p90": 0.690405
+    },
+    "share": 0.626912,
+    "share_2022_2024": 0.687247,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.646587,
+     "p25": 0.66877,
+     "p75": 0.752019,
+     "p90": 0.794643
+    },
+    "share": 0.708948,
+    "share_2022_2024": 0.776903,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.715131,
+     "p25": 0.749569,
+     "p75": 0.830388,
+     "p90": 0.896295
+    },
+    "share": 0.779582,
+    "share_2022_2024": 0.851384,
+    "valid_years": 9
+   }
+  },
+  "36": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.030961,
+     "p25": 0.038459,
+     "p75": 0.096146,
+     "p90": 0.11739
+    },
+    "share": 0.066994,
+    "share_2022_2024": 0.057815,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.670795,
+     "p25": 0.764698,
+     "p75": 0.841902,
+     "p90": 0.864944
+    },
+    "share": 0.810921,
+    "share_2022_2024": 0.695783,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.706306,
+     "p25": 0.875529,
+     "p75": 0.915807,
+     "p90": 0.938302
+    },
+    "share": 0.901753,
+    "share_2022_2024": 0.731784,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.746669,
+     "p25": 0.982036,
+     "p75": 1.025107,
+     "p90": 1.037315
+    },
+    "share": 1.004984,
+    "share_2022_2024": 0.773613,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.0629,
+     "p25": 0.088925,
+     "p75": 0.167313,
+     "p90": 0.193948
+    },
+    "share": 0.13655,
+    "share_2022_2024": 0.111507,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.132477,
+     "p25": 0.159849,
+     "p75": 0.242743,
+     "p90": 0.24907
+    },
+    "share": 0.221634,
+    "share_2022_2024": 0.223669,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.199059,
+     "p25": 0.226903,
+     "p75": 0.307859,
+     "p90": 0.353373
+    },
+    "share": 0.287361,
+    "share_2022_2024": 0.291436,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.27496,
+     "p25": 0.336557,
+     "p75": 0.417868,
+     "p90": 0.424528
+    },
+    "share": 0.376177,
+    "share_2022_2024": 0.352043,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.396654,
+     "p25": 0.432892,
+     "p75": 0.510334,
+     "p90": 0.530414
+    },
+    "share": 0.476736,
+    "share_2022_2024": 0.453711,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.486474,
+     "p25": 0.516974,
+     "p75": 0.599188,
+     "p90": 0.623837
+    },
+    "share": 0.561965,
+    "share_2022_2024": 0.522151,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.578325,
+     "p25": 0.605446,
+     "p75": 0.680459,
+     "p90": 0.714037
+    },
+    "share": 0.645697,
+    "share_2022_2024": 0.600768,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.601807,
+     "p25": 0.665649,
+     "p75": 0.740411,
+     "p90": 0.776254
+    },
+    "share": 0.726788,
+    "share_2022_2024": 0.652099,
+    "valid_years": 9
+   }
+  },
+  "37": {
+   "1": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.061695,
+     "p25": 0.067131,
+     "p75": 0.076296,
+     "p90": 0.078387
+    },
+    "share": 0.070605,
+    "share_2022_2024": 0.078381,
+    "valid_years": 6
+   },
+   "10": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.826542,
+     "p25": 0.829134,
+     "p75": 0.841097,
+     "p90": 0.846601
+    },
+    "share": 0.832876,
+    "share_2022_2024": 0.845276,
+    "valid_years": 6
+   },
+   "11": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.901236,
+     "p25": 0.906177,
+     "p75": 0.916979,
+     "p90": 0.91888
+    },
+    "share": 0.910945,
+    "share_2022_2024": 0.91884,
+    "valid_years": 6
+   },
+   "12": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.981737,
+     "p25": 0.986104,
+     "p75": 0.994674,
+     "p90": 0.996357
+    },
+    "share": 0.987199,
+    "share_2022_2024": 0.982901,
+    "valid_years": 6
+   },
+   "2": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.131792,
+     "p25": 0.133726,
+     "p75": 0.143972,
+     "p90": 0.15604
+    },
+    "share": 0.140764,
+    "share_2022_2024": 0.155746,
+    "valid_years": 6
+   },
+   "3": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.210156,
+     "p25": 0.215747,
+     "p75": 0.233421,
+     "p90": 0.244753
+    },
+    "share": 0.225459,
+    "share_2022_2024": 0.243453,
+    "valid_years": 6
+   },
+   "4": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.292202,
+     "p25": 0.297123,
+     "p75": 0.325267,
+     "p90": 0.336229
+    },
+    "share": 0.304046,
+    "share_2022_2024": 0.334655,
+    "valid_years": 6
+   },
+   "5": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.384984,
+     "p25": 0.388504,
+     "p75": 0.413219,
+     "p90": 0.426268
+    },
+    "share": 0.394539,
+    "share_2022_2024": 0.424881,
+    "valid_years": 6
+   },
+   "6": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.466613,
+     "p25": 0.486528,
+     "p75": 0.504997,
+     "p90": 0.513102
+    },
+    "share": 0.495807,
+    "share_2022_2024": 0.510685,
+    "valid_years": 6
+   },
+   "7": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.556189,
+     "p25": 0.566504,
+     "p75": 0.589669,
+     "p90": 0.597987
+    },
+    "share": 0.577809,
+    "share_2022_2024": 0.595614,
+    "valid_years": 6
+   },
+   "8": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.64973,
+     "p25": 0.658283,
+     "p75": 0.678624,
+     "p90": 0.687153
+    },
+    "share": 0.668653,
+    "share_2022_2024": 0.685139,
+    "valid_years": 6
+   },
+   "9": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.730929,
+     "p25": 0.744989,
+     "p75": 0.755634,
+     "p90": 0.766682
+    },
+    "share": 0.746507,
+    "share_2022_2024": 0.762113,
+    "valid_years": 5
+   }
+  },
+  "38": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.010293,
+     "p25": 0.011535,
+     "p75": 0.035849,
+     "p90": 0.052764
+    },
+    "share": 0.01781,
+    "share_2022_2024": 0.012505,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.837093,
+     "p25": 0.891403,
+     "p75": 0.940432,
+     "p90": 0.966482
+    },
+    "share": 0.927261,
+    "share_2022_2024": 0.94157,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.908719,
+     "p25": 0.959991,
+     "p75": 0.997166,
+     "p90": 1.009108
+    },
+    "share": 0.982802,
+    "share_2022_2024": 0.983193,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.948773,
+     "p25": 0.962016,
+     "p75": 1.012109,
+     "p90": 1.019447
+    },
+    "share": 0.993004,
+    "share_2022_2024": 0.996562,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.024799,
+     "p25": 0.027673,
+     "p75": 0.072629,
+     "p90": 0.085575
+    },
+    "share": 0.033265,
+    "share_2022_2024": 0.03536,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.064632,
+     "p25": 0.081148,
+     "p75": 0.142608,
+     "p90": 0.175439
+    },
+    "share": 0.094451,
+    "share_2022_2024": 0.091279,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.164918,
+     "p25": 0.170624,
+     "p75": 0.247109,
+     "p90": 0.286911
+    },
+    "share": 0.204333,
+    "share_2022_2024": 0.237602,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.277279,
+     "p25": 0.297417,
+     "p75": 0.350921,
+     "p90": 0.41051
+    },
+    "share": 0.34324,
+    "share_2022_2024": 0.32514,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.409614,
+     "p25": 0.435585,
+     "p75": 0.489651,
+     "p90": 0.509841
+    },
+    "share": 0.463298,
+    "share_2022_2024": 0.507115,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.514314,
+     "p25": 0.529036,
+     "p75": 0.601187,
+     "p90": 0.63599
+    },
+    "share": 0.58453,
+    "share_2022_2024": 0.600581,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.630919,
+     "p25": 0.639209,
+     "p75": 0.681621,
+     "p90": 0.702743
+    },
+    "share": 0.666259,
+    "share_2022_2024": 0.681977,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.743802,
+     "p25": 0.752858,
+     "p75": 0.857715,
+     "p90": 0.867581
+    },
+    "share": 0.775765,
+    "share_2022_2024": 0.777326,
+    "valid_years": 9
+   }
+  },
+  "39": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.043261,
+     "p25": 0.048491,
+     "p75": 0.069688,
+     "p90": 0.085492
+    },
+    "share": 0.056553,
+    "share_2022_2024": 0.067779,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.816508,
+     "p25": 0.822571,
+     "p75": 0.846177,
+     "p90": 0.85809
+    },
+    "share": 0.836045,
+    "share_2022_2024": 0.846255,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.897788,
+     "p25": 0.913284,
+     "p75": 0.931255,
+     "p90": 0.945572
+    },
+    "share": 0.926932,
+    "share_2022_2024": 0.928179,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.975364,
+     "p25": 0.978569,
+     "p75": 1.000665,
+     "p90": 1.009737
+    },
+    "share": 0.9835,
+    "share_2022_2024": 0.983308,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.095685,
+     "p25": 0.106252,
+     "p75": 0.135469,
+     "p90": 0.142908
+    },
+    "share": 0.125575,
+    "share_2022_2024": 0.132964,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.173907,
+     "p25": 0.18895,
+     "p75": 0.21634,
+     "p90": 0.223917
+    },
+    "share": 0.205658,
+    "share_2022_2024": 0.223876,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.247052,
+     "p25": 0.279424,
+     "p75": 0.300579,
+     "p90": 0.30683
+    },
+    "share": 0.293725,
+    "share_2022_2024": 0.301009,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.327337,
+     "p25": 0.376405,
+     "p75": 0.389956,
+     "p90": 0.404766
+    },
+    "share": 0.378973,
+    "share_2022_2024": 0.387656,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.412817,
+     "p25": 0.45896,
+     "p75": 0.495699,
+     "p90": 0.502882
+    },
+    "share": 0.479455,
+    "share_2022_2024": 0.495368,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.52015,
+     "p25": 0.538741,
+     "p75": 0.578257,
+     "p90": 0.592737
+    },
+    "share": 0.557918,
+    "share_2022_2024": 0.569673,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.604422,
+     "p25": 0.635584,
+     "p75": 0.684262,
+     "p90": 0.69844
+    },
+    "share": 0.650857,
+    "share_2022_2024": 0.64783,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.710916,
+     "p25": 0.733692,
+     "p75": 0.767488,
+     "p90": 0.777254
+    },
+    "share": 0.750206,
+    "share_2022_2024": 0.733692,
+    "valid_years": 9
+   }
+  },
+  "40": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.059588,
+     "p25": 0.062261,
+     "p75": 0.086197,
+     "p90": 0.087285
+    },
+    "share": 0.085884,
+    "share_2022_2024": 0.064233,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.835561,
+     "p25": 0.845722,
+     "p75": 0.876953,
+     "p90": 0.888063
+    },
+    "share": 0.86731,
+    "share_2022_2024": 0.839164,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.906617,
+     "p25": 0.91663,
+     "p75": 0.94034,
+     "p90": 0.968743
+    },
+    "share": 0.932602,
+    "share_2022_2024": 0.909735,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.97194,
+     "p25": 0.996024,
+     "p75": 1.012471,
+     "p90": 1.027766
+    },
+    "share": 1.006674,
+    "share_2022_2024": 0.975382,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.125532,
+     "p25": 0.135932,
+     "p75": 0.170278,
+     "p90": 0.170634
+    },
+    "share": 0.167713,
+    "share_2022_2024": 0.13088,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.237055,
+     "p25": 0.246282,
+     "p75": 0.261347,
+     "p90": 0.275178
+    },
+    "share": 0.251905,
+    "share_2022_2024": 0.243617,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.313563,
+     "p25": 0.32859,
+     "p75": 0.350696,
+     "p90": 0.364395
+    },
+    "share": 0.342685,
+    "share_2022_2024": 0.351745,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.392246,
+     "p25": 0.404123,
+     "p75": 0.450754,
+     "p90": 0.463802
+    },
+    "share": 0.437661,
+    "share_2022_2024": 0.437925,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.468179,
+     "p25": 0.473626,
+     "p75": 0.536686,
+     "p90": 0.564803
+    },
+    "share": 0.522382,
+    "share_2022_2024": 0.515985,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.573421,
+     "p25": 0.580283,
+     "p75": 0.619699,
+     "p90": 0.628134
+    },
+    "share": 0.59712,
+    "share_2022_2024": 0.588046,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.659307,
+     "p25": 0.678625,
+     "p75": 0.707203,
+     "p90": 0.75679
+    },
+    "share": 0.686224,
+    "share_2022_2024": 0.676464,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.745935,
+     "p25": 0.762998,
+     "p75": 0.795671,
+     "p90": 0.825835
+    },
+    "share": 0.769744,
+    "share_2022_2024": 0.765684,
+    "valid_years": 9
+   }
+  },
+  "41": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.04858,
+     "p25": 0.05675,
+     "p75": 0.071154,
+     "p90": 0.084933
+    },
+    "share": 0.060613,
+    "share_2022_2024": 0.065597,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.794198,
+     "p25": 0.807978,
+     "p75": 0.835354,
+     "p90": 0.848414
+    },
+    "share": 0.820134,
+    "share_2022_2024": 0.847695,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.865667,
+     "p25": 0.88448,
+     "p75": 0.905324,
+     "p90": 0.916623
+    },
+    "share": 0.898205,
+    "share_2022_2024": 0.901375,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.949152,
+     "p25": 0.956253,
+     "p75": 0.987752,
+     "p90": 0.99344
+    },
+    "share": 0.96929,
+    "share_2022_2024": 0.993219,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.11695,
+     "p25": 0.120365,
+     "p75": 0.150257,
+     "p90": 0.168836
+    },
+    "share": 0.127296,
+    "share_2022_2024": 0.157473,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.20286,
+     "p25": 0.208952,
+     "p75": 0.238675,
+     "p90": 0.251525
+    },
+    "share": 0.225976,
+    "share_2022_2024": 0.236406,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.25853,
+     "p25": 0.290664,
+     "p75": 0.33502,
+     "p90": 0.343961
+    },
+    "share": 0.314476,
+    "share_2022_2024": 0.330643,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.347973,
+     "p25": 0.37574,
+     "p75": 0.406506,
+     "p90": 0.412938
+    },
+    "share": 0.397197,
+    "share_2022_2024": 0.401358,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.439677,
+     "p25": 0.450402,
+     "p75": 0.491129,
+     "p90": 0.505483
+    },
+    "share": 0.475699,
+    "share_2022_2024": 0.501676,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.523643,
+     "p25": 0.537702,
+     "p75": 0.585051,
+     "p90": 0.595951
+    },
+    "share": 0.571121,
+    "share_2022_2024": 0.592884,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.608647,
+     "p25": 0.621764,
+     "p75": 0.677067,
+     "p90": 0.684718
+    },
+    "share": 0.666094,
+    "share_2022_2024": 0.679199,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.694351,
+     "p25": 0.70292,
+     "p75": 0.75845,
+     "p90": 0.78364
+    },
+    "share": 0.740852,
+    "share_2022_2024": 0.781319,
+    "valid_years": 9
+   }
+  },
+  "42": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.05049,
+     "p25": 0.054397,
+     "p75": 0.066991,
+     "p90": 0.080617
+    },
+    "share": 0.058694,
+    "share_2022_2024": 0.063732,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.714037,
+     "p25": 0.750256,
+     "p75": 0.824572,
+     "p90": 0.849386
+    },
+    "share": 0.821624,
+    "share_2022_2024": 0.819669,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.794188,
+     "p25": 0.845546,
+     "p75": 0.905726,
+     "p90": 0.922023
+    },
+    "share": 0.891003,
+    "share_2022_2024": 0.887062,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.888829,
+     "p25": 0.952052,
+     "p75": 1.015275,
+     "p90": 1.054311
+    },
+    "share": 0.975624,
+    "share_2022_2024": 0.949013,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.102654,
+     "p25": 0.121069,
+     "p75": 0.142466,
+     "p90": 0.155451
+    },
+    "share": 0.127285,
+    "share_2022_2024": 0.126399,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.179336,
+     "p25": 0.191787,
+     "p75": 0.233919,
+     "p90": 0.236099
+    },
+    "share": 0.221978,
+    "share_2022_2024": 0.219262,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.260873,
+     "p25": 0.267423,
+     "p75": 0.308356,
+     "p90": 0.313795
+    },
+    "share": 0.290528,
+    "share_2022_2024": 0.296387,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.328955,
+     "p25": 0.347495,
+     "p75": 0.412339,
+     "p90": 0.426143
+    },
+    "share": 0.367647,
+    "share_2022_2024": 0.374507,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.418344,
+     "p25": 0.435217,
+     "p75": 0.509352,
+     "p90": 0.520081
+    },
+    "share": 0.462154,
+    "share_2022_2024": 0.467496,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.494836,
+     "p25": 0.527767,
+     "p75": 0.587548,
+     "p90": 0.606891
+    },
+    "share": 0.543158,
+    "share_2022_2024": 0.538665,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.561549,
+     "p25": 0.598821,
+     "p75": 0.675412,
+     "p90": 0.685147
+    },
+    "share": 0.618834,
+    "share_2022_2024": 0.614889,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.644033,
+     "p25": 0.658756,
+     "p75": 0.7423,
+     "p90": 0.766454
+    },
+    "share": 0.707306,
+    "share_2022_2024": 0.707306,
+    "valid_years": 9
+   }
+  },
+  "44": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.045545,
+     "p25": 0.047446,
+     "p75": 0.070466,
+     "p90": 0.072968
+    },
+    "share": 0.059296,
+    "share_2022_2024": 0.067579,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.77224,
+     "p25": 0.792017,
+     "p75": 0.82226,
+     "p90": 0.860777
+    },
+    "share": 0.810704,
+    "share_2022_2024": 0.817302,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.867203,
+     "p25": 0.886674,
+     "p75": 0.947867,
+     "p90": 0.953345
+    },
+    "share": 0.906223,
+    "share_2022_2024": 0.950437,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.95566,
+     "p25": 0.968504,
+     "p75": 1.011557,
+     "p90": 1.023477
+    },
+    "share": 0.993849,
+    "share_2022_2024": 1.014542,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.092234,
+     "p25": 0.100678,
+     "p75": 0.131806,
+     "p90": 0.136636
+    },
+    "share": 0.11911,
+    "share_2022_2024": 0.134111,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.153812,
+     "p25": 0.173134,
+     "p75": 0.202778,
+     "p90": 0.22863
+    },
+    "share": 0.187612,
+    "share_2022_2024": 0.173469,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.226197,
+     "p25": 0.239968,
+     "p75": 0.289278,
+     "p90": 0.299147
+    },
+    "share": 0.266624,
+    "share_2022_2024": 0.290847,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.302456,
+     "p25": 0.34282,
+     "p75": 0.379216,
+     "p90": 0.393906
+    },
+    "share": 0.359944,
+    "share_2022_2024": 0.36516,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.39348,
+     "p25": 0.398367,
+     "p75": 0.47257,
+     "p90": 0.564258
+    },
+    "share": 0.444979,
+    "share_2022_2024": 0.440962,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.473703,
+     "p25": 0.485046,
+     "p75": 0.530734,
+     "p90": 0.611968
+    },
+    "share": 0.514099,
+    "share_2022_2024": 0.50656,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.546033,
+     "p25": 0.57091,
+     "p75": 0.662224,
+     "p90": 0.682239
+    },
+    "share": 0.623718,
+    "share_2022_2024": 0.597668,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.685992,
+     "p25": 0.708879,
+     "p75": 0.741886,
+     "p90": 0.784734
+    },
+    "share": 0.735672,
+    "share_2022_2024": 0.737052,
+    "valid_years": 9
+   }
+  },
+  "45": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.061132,
+     "p25": 0.068567,
+     "p75": 0.082356,
+     "p90": 0.090286
+    },
+    "share": 0.072678,
+    "share_2022_2024": 0.083404,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.808684,
+     "p25": 0.820947,
+     "p75": 0.85267,
+     "p90": 0.863149
+    },
+    "share": 0.844093,
+    "share_2022_2024": 0.862169,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.888929,
+     "p25": 0.894889,
+     "p75": 0.923998,
+     "p90": 0.928402
+    },
+    "share": 0.906656,
+    "share_2022_2024": 0.927643,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.969256,
+     "p25": 0.972316,
+     "p75": 0.999977,
+     "p90": 1.003303
+    },
+    "share": 0.980658,
+    "share_2022_2024": 1.000369,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.140782,
+     "p25": 0.143277,
+     "p75": 0.165993,
+     "p90": 0.171648
+    },
+    "share": 0.147747,
+    "share_2022_2024": 0.17093,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.217874,
+     "p25": 0.226901,
+     "p75": 0.246275,
+     "p90": 0.251536
+    },
+    "share": 0.238359,
+    "share_2022_2024": 0.248725,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.301428,
+     "p25": 0.315667,
+     "p75": 0.33378,
+     "p90": 0.347331
+    },
+    "share": 0.322064,
+    "share_2022_2024": 0.335911,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.384521,
+     "p25": 0.395649,
+     "p75": 0.430206,
+     "p90": 0.436152
+    },
+    "share": 0.41806,
+    "share_2022_2024": 0.43238,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.478857,
+     "p25": 0.499771,
+     "p75": 0.514532,
+     "p90": 0.527418
+    },
+    "share": 0.50461,
+    "share_2022_2024": 0.524324,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.565121,
+     "p25": 0.581261,
+     "p75": 0.59847,
+     "p90": 0.625176
+    },
+    "share": 0.591655,
+    "share_2022_2024": 0.623534,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.656186,
+     "p25": 0.661723,
+     "p75": 0.69846,
+     "p90": 0.704441
+    },
+    "share": 0.676884,
+    "share_2022_2024": 0.702944,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.733267,
+     "p25": 0.744536,
+     "p75": 0.778453,
+     "p90": 0.786439
+    },
+    "share": 0.758087,
+    "share_2022_2024": 0.784479,
+    "valid_years": 9
+   }
+  },
+  "46": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.03213,
+     "p25": 0.034494,
+     "p75": 0.047388,
+     "p90": 0.053735
+    },
+    "share": 0.039293,
+    "share_2022_2024": 0.037363,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.807346,
+     "p25": 0.849188,
+     "p75": 0.885301,
+     "p90": 0.905807
+    },
+    "share": 0.865905,
+    "share_2022_2024": 0.902111,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.903918,
+     "p25": 0.916939,
+     "p75": 0.948109,
+     "p90": 0.958715
+    },
+    "share": 0.93363,
+    "share_2022_2024": 0.957454,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.959538,
+     "p25": 0.965206,
+     "p75": 0.992391,
+     "p90": 0.993578
+    },
+    "share": 0.984876,
+    "share_2022_2024": 0.993419,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.055149,
+     "p25": 0.067065,
+     "p75": 0.104519,
+     "p90": 0.112564
+    },
+    "share": 0.091135,
+    "share_2022_2024": 0.069844,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.121238,
+     "p25": 0.180795,
+     "p75": 0.208086,
+     "p90": 0.210331
+    },
+    "share": 0.192237,
+    "share_2022_2024": 0.210124,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.21754,
+     "p25": 0.270063,
+     "p75": 0.306582,
+     "p90": 0.311014
+    },
+    "share": 0.281348,
+    "share_2022_2024": 0.308354,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.303691,
+     "p25": 0.363653,
+     "p75": 0.411685,
+     "p90": 0.44261
+    },
+    "share": 0.381382,
+    "share_2022_2024": 0.417138,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.396061,
+     "p25": 0.442951,
+     "p75": 0.497748,
+     "p90": 0.538379
+    },
+    "share": 0.469356,
+    "share_2022_2024": 0.50509,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.492588,
+     "p25": 0.523378,
+     "p75": 0.581313,
+     "p90": 0.602083
+    },
+    "share": 0.55323,
+    "share_2022_2024": 0.566883,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.569859,
+     "p25": 0.629601,
+     "p75": 0.695675,
+     "p90": 0.721646
+    },
+    "share": 0.67585,
+    "share_2022_2024": 0.70118,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.672917,
+     "p25": 0.759631,
+     "p75": 0.800622,
+     "p90": 0.822194
+    },
+    "share": 0.77981,
+    "share_2022_2024": 0.800622,
+    "valid_years": 9
+   }
+  },
+  "47": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.060109,
+     "p25": 0.063704,
+     "p75": 0.073592,
+     "p90": 0.081126
+    },
+    "share": 0.068283,
+    "share_2022_2024": 0.070147,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.817799,
+     "p25": 0.835298,
+     "p75": 0.883451,
+     "p90": 0.890404
+    },
+    "share": 0.863576,
+    "share_2022_2024": 0.86145,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.897561,
+     "p25": 0.914629,
+     "p75": 0.943681,
+     "p90": 0.965499
+    },
+    "share": 0.934669,
+    "share_2022_2024": 0.937209,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.971014,
+     "p25": 0.992461,
+     "p75": 1.018345,
+     "p90": 1.026185
+    },
+    "share": 1.002137,
+    "share_2022_2024": 1.000485,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.126679,
+     "p25": 0.13044,
+     "p75": 0.161085,
+     "p90": 0.170733
+    },
+    "share": 0.13887,
+    "share_2022_2024": 0.165682,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.217201,
+     "p25": 0.220583,
+     "p75": 0.240888,
+     "p90": 0.259624
+    },
+    "share": 0.231073,
+    "share_2022_2024": 0.236498,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.298144,
+     "p25": 0.314202,
+     "p75": 0.330864,
+     "p90": 0.347786
+    },
+    "share": 0.325314,
+    "share_2022_2024": 0.329162,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.40313,
+     "p25": 0.409903,
+     "p75": 0.422442,
+     "p90": 0.440108
+    },
+    "share": 0.41417,
+    "share_2022_2024": 0.415012,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.476837,
+     "p25": 0.488267,
+     "p75": 0.519032,
+     "p90": 0.527878
+    },
+    "share": 0.510143,
+    "share_2022_2024": 0.489687,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.563767,
+     "p25": 0.566612,
+     "p75": 0.605709,
+     "p90": 0.616708
+    },
+    "share": 0.595675,
+    "share_2022_2024": 0.567748,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.654623,
+     "p25": 0.664844,
+     "p75": 0.709844,
+     "p90": 0.71475
+    },
+    "share": 0.703404,
+    "share_2022_2024": 0.705882,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.716905,
+     "p25": 0.739858,
+     "p75": 0.793401,
+     "p90": 0.795702
+    },
+    "share": 0.781282,
+    "share_2022_2024": 0.781282,
+    "valid_years": 9
+   }
+  },
+  "48": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.0677,
+     "p25": 0.071843,
+     "p75": 0.08477,
+     "p90": 0.08711
+    },
+    "share": 0.078217,
+    "share_2022_2024": 0.085127,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.814985,
+     "p25": 0.818302,
+     "p75": 0.845875,
+     "p90": 0.856025
+    },
+    "share": 0.830118,
+    "share_2022_2024": 0.852479,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.896894,
+     "p25": 0.900535,
+     "p75": 0.915716,
+     "p90": 0.925321
+    },
+    "share": 0.903888,
+    "share_2022_2024": 0.92309,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.970002,
+     "p25": 0.973885,
+     "p75": 0.990025,
+     "p90": 0.999581
+    },
+    "share": 0.978694,
+    "share_2022_2024": 0.999313,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.141477,
+     "p25": 0.146658,
+     "p75": 0.158296,
+     "p90": 0.163477
+    },
+    "share": 0.148033,
+    "share_2022_2024": 0.160603,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.221665,
+     "p25": 0.22824,
+     "p75": 0.24206,
+     "p90": 0.257129
+    },
+    "share": 0.23344,
+    "share_2022_2024": 0.243546,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.303675,
+     "p25": 0.310926,
+     "p75": 0.332833,
+     "p90": 0.344882
+    },
+    "share": 0.320842,
+    "share_2022_2024": 0.342604,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.382654,
+     "p25": 0.392521,
+     "p75": 0.418456,
+     "p90": 0.429491
+    },
+    "share": 0.408999,
+    "share_2022_2024": 0.427005,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.455607,
+     "p25": 0.48862,
+     "p75": 0.510037,
+     "p90": 0.519533
+    },
+    "share": 0.502917,
+    "share_2022_2024": 0.504438,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.546556,
+     "p25": 0.576331,
+     "p75": 0.594625,
+     "p90": 0.604251
+    },
+    "share": 0.585552,
+    "share_2022_2024": 0.591563,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.639337,
+     "p25": 0.660766,
+     "p75": 0.680471,
+     "p90": 0.695512
+    },
+    "share": 0.67381,
+    "share_2022_2024": 0.680722,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.718121,
+     "p25": 0.729567,
+     "p75": 0.759318,
+     "p90": 0.770261
+    },
+    "share": 0.753951,
+    "share_2022_2024": 0.759318,
+    "valid_years": 9
+   }
+  },
+  "49": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.054254,
+     "p25": 0.055927,
+     "p75": 0.087291,
+     "p90": 0.093411
+    },
+    "share": 0.06787,
+    "share_2022_2024": 0.093214,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.81419,
+     "p25": 0.833373,
+     "p75": 0.879214,
+     "p90": 0.884323
+    },
+    "share": 0.86503,
+    "share_2022_2024": 0.872521,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.910705,
+     "p25": 0.923145,
+     "p75": 0.947948,
+     "p90": 0.964392
+    },
+    "share": 0.945064,
+    "share_2022_2024": 0.929636,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.97361,
+     "p25": 0.989119,
+     "p75": 1.022926,
+     "p90": 1.040889
+    },
+    "share": 1.004604,
+    "share_2022_2024": 0.997161,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.107565,
+     "p25": 0.111222,
+     "p75": 0.16227,
+     "p90": 0.179633
+    },
+    "share": 0.134822,
+    "share_2022_2024": 0.163282,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.16886,
+     "p25": 0.198455,
+     "p75": 0.248682,
+     "p90": 0.283337
+    },
+    "share": 0.231508,
+    "share_2022_2024": 0.251611,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.268928,
+     "p25": 0.279285,
+     "p75": 0.347927,
+     "p90": 0.360356
+    },
+    "share": 0.305879,
+    "share_2022_2024": 0.349594,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.358914,
+     "p25": 0.362918,
+     "p75": 0.43866,
+     "p90": 0.448682
+    },
+    "share": 0.385153,
+    "share_2022_2024": 0.436114,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.44613,
+     "p25": 0.46566,
+     "p75": 0.533934,
+     "p90": 0.553163
+    },
+    "share": 0.494433,
+    "share_2022_2024": 0.521128,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.537507,
+     "p25": 0.560847,
+     "p75": 0.609127,
+     "p90": 0.646073
+    },
+    "share": 0.582603,
+    "share_2022_2024": 0.592168,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.631802,
+     "p25": 0.653153,
+     "p75": 0.708362,
+     "p90": 0.739298
+    },
+    "share": 0.675521,
+    "share_2022_2024": 0.672489,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.715179,
+     "p25": 0.73396,
+     "p75": 0.780871,
+     "p90": 0.822279
+    },
+    "share": 0.755946,
+    "share_2022_2024": 0.771149,
+    "valid_years": 9
+   }
+  },
+  "50": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.028758,
+     "p25": 0.038183,
+     "p75": 0.042905,
+     "p90": 0.046002
+    },
+    "share": 0.039817,
+    "share_2022_2024": 0.043695,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.75446,
+     "p25": 0.761299,
+     "p75": 0.901058,
+     "p90": 0.915479
+    },
+    "share": 0.787822,
+    "share_2022_2024": 0.784852,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.787008,
+     "p25": 0.815542,
+     "p75": 0.963572,
+     "p90": 0.991703
+    },
+    "share": 0.874223,
+    "share_2022_2024": 0.875572,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.871137,
+     "p25": 0.897242,
+     "p75": 0.982842,
+     "p90": 1.036921
+    },
+    "share": 0.946791,
+    "share_2022_2024": 0.95114,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.061644,
+     "p25": 0.063588,
+     "p75": 0.105863,
+     "p90": 0.111341
+    },
+    "share": 0.081409,
+    "share_2022_2024": 0.091968,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.142795,
+     "p25": 0.164414,
+     "p75": 0.195358,
+     "p90": 0.200027
+    },
+    "share": 0.173859,
+    "share_2022_2024": 0.172946,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.222938,
+     "p25": 0.238246,
+     "p75": 0.280383,
+     "p90": 0.284879
+    },
+    "share": 0.268571,
+    "share_2022_2024": 0.263844,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.294712,
+     "p25": 0.338456,
+     "p75": 0.371328,
+     "p90": 0.377629
+    },
+    "share": 0.35116,
+    "share_2022_2024": 0.344463,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.398068,
+     "p25": 0.414831,
+     "p75": 0.466633,
+     "p90": 0.496382
+    },
+    "share": 0.444438,
+    "share_2022_2024": 0.438925,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.473685,
+     "p25": 0.518188,
+     "p75": 0.566006,
+     "p90": 0.591245
+    },
+    "share": 0.542297,
+    "share_2022_2024": 0.548046,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.567329,
+     "p25": 0.583911,
+     "p75": 0.661219,
+     "p90": 0.681306
+    },
+    "share": 0.62643,
+    "share_2022_2024": 0.657498,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.646099,
+     "p25": 0.66796,
+     "p75": 0.826087,
+     "p90": 0.845085
+    },
+    "share": 0.732834,
+    "share_2022_2024": 0.732834,
+    "valid_years": 9
+   }
+  },
+  "51": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.068284,
+     "p25": 0.072551,
+     "p75": 0.087051,
+     "p90": 0.089343
+    },
+    "share": 0.077602,
+    "share_2022_2024": 0.089198,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.820235,
+     "p25": 0.829228,
+     "p75": 0.863386,
+     "p90": 0.888186
+    },
+    "share": 0.84229,
+    "share_2022_2024": 0.829732,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.914462,
+     "p25": 0.918188,
+     "p75": 0.93317,
+     "p90": 0.956103
+    },
+    "share": 0.925482,
+    "share_2022_2024": 0.915294,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.992327,
+     "p25": 0.994951,
+     "p75": 1.015627,
+     "p90": 1.0342
+    },
+    "share": 0.999475,
+    "share_2022_2024": 0.998035,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.126945,
+     "p25": 0.131976,
+     "p75": 0.164175,
+     "p90": 0.17035
+    },
+    "share": 0.152202,
+    "share_2022_2024": 0.155807,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.222523,
+     "p25": 0.229799,
+     "p75": 0.256914,
+     "p90": 0.26158
+    },
+    "share": 0.24682,
+    "share_2022_2024": 0.255351,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.31223,
+     "p25": 0.316379,
+     "p75": 0.347396,
+     "p90": 0.351973
+    },
+    "share": 0.323368,
+    "share_2022_2024": 0.32244,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.400821,
+     "p25": 0.405553,
+     "p75": 0.426064,
+     "p90": 0.439738
+    },
+    "share": 0.417128,
+    "share_2022_2024": 0.420887,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.496661,
+     "p25": 0.498663,
+     "p75": 0.519665,
+     "p90": 0.524667
+    },
+    "share": 0.510636,
+    "share_2022_2024": 0.496844,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.572001,
+     "p25": 0.585058,
+     "p75": 0.624934,
+     "p90": 0.636252
+    },
+    "share": 0.59939,
+    "share_2022_2024": 0.591415,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.667392,
+     "p25": 0.670924,
+     "p75": 0.708692,
+     "p90": 0.731865
+    },
+    "share": 0.684645,
+    "share_2022_2024": 0.683725,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.738921,
+     "p25": 0.755213,
+     "p75": 0.785142,
+     "p90": 0.788055
+    },
+    "share": 0.766325,
+    "share_2022_2024": 0.74048,
+    "valid_years": 9
+   }
+  },
+  "53": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.0593,
+     "p25": 0.059405,
+     "p75": 0.076702,
+     "p90": 0.080686
+    },
+    "share": 0.060641,
+    "share_2022_2024": 0.078381,
+    "valid_years": 7
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.807136,
+     "p25": 0.810986,
+     "p75": 0.827566,
+     "p90": 0.848734
+    },
+    "share": 0.817096,
+    "share_2022_2024": 0.845276,
+    "valid_years": 7
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.895291,
+     "p25": 0.898797,
+     "p75": 0.925902,
+     "p90": 0.931302
+    },
+    "share": 0.907636,
+    "share_2022_2024": 0.91884,
+    "valid_years": 7
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.98426,
+     "p25": 0.988131,
+     "p75": 1.00191,
+     "p90": 1.006613
+    },
+    "share": 0.991832,
+    "share_2022_2024": 0.982901,
+    "valid_years": 7
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.113888,
+     "p25": 0.117853,
+     "p75": 0.1583,
+     "p90": 0.164972
+    },
+    "share": 0.128925,
+    "share_2022_2024": 0.155746,
+    "valid_years": 7
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.199933,
+     "p25": 0.204655,
+     "p75": 0.250061,
+     "p90": 0.257073
+    },
+    "share": 0.222783,
+    "share_2022_2024": 0.243453,
+    "valid_years": 7
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.282555,
+     "p25": 0.297135,
+     "p75": 0.318567,
+     "p90": 0.33193
+    },
+    "share": 0.310665,
+    "share_2022_2024": 0.334655,
+    "valid_years": 7
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.367709,
+     "p25": 0.375241,
+     "p75": 0.401039,
+     "p90": 0.410764
+    },
+    "share": 0.394654,
+    "share_2022_2024": 0.424881,
+    "valid_years": 7
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.464467,
+     "p25": 0.467411,
+     "p75": 0.477672,
+     "p90": 0.495072
+    },
+    "share": 0.470594,
+    "share_2022_2024": 0.510685,
+    "valid_years": 7
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.536462,
+     "p25": 0.539575,
+     "p75": 0.560372,
+     "p90": 0.577137
+    },
+    "share": 0.548954,
+    "share_2022_2024": 0.595614,
+    "valid_years": 7
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.626523,
+     "p25": 0.639694,
+     "p75": 0.658602,
+     "p90": 0.675725
+    },
+    "share": 0.651068,
+    "share_2022_2024": 0.685139,
+    "valid_years": 7
+   },
+   "9": {
+    "basis": "national (fewer than 7 valid state years)",
+    "basis_2022_2024": "national",
+    "envelope": {
+     "p10": 0.730929,
+     "p25": 0.744989,
+     "p75": 0.755634,
+     "p90": 0.766682
+    },
+    "share": 0.746507,
+    "share_2022_2024": 0.762113,
+    "valid_years": 6
+   }
+  },
+  "54": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.047185,
+     "p25": 0.052565,
+     "p75": 0.076193,
+     "p90": 0.085097
+    },
+    "share": 0.062962,
+    "share_2022_2024": 0.070849,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.840332,
+     "p25": 0.860505,
+     "p75": 0.923262,
+     "p90": 1.005365
+    },
+    "share": 0.908829,
+    "share_2022_2024": 0.852099,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.903771,
+     "p25": 0.922432,
+     "p75": 1.002589,
+     "p90": 1.098597
+    },
+    "share": 0.967852,
+    "share_2022_2024": 0.916746,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.965647,
+     "p25": 0.992652,
+     "p75": 1.073509,
+     "p90": 1.159279
+    },
+    "share": 1.028222,
+    "share_2022_2024": 0.976861,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.108651,
+     "p25": 0.11852,
+     "p75": 0.149791,
+     "p90": 0.184084
+    },
+    "share": 0.141697,
+    "share_2022_2024": 0.146947,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.193668,
+     "p25": 0.205289,
+     "p75": 0.24646,
+     "p90": 0.296357
+    },
+    "share": 0.233278,
+    "share_2022_2024": 0.234971,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.286456,
+     "p25": 0.30884,
+     "p75": 0.360149,
+     "p90": 0.373039
+    },
+    "share": 0.317476,
+    "share_2022_2024": 0.308922,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.377964,
+     "p25": 0.39402,
+     "p75": 0.474472,
+     "p90": 0.506447
+    },
+    "share": 0.422517,
+    "share_2022_2024": 0.414361,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.486532,
+     "p25": 0.501405,
+     "p75": 0.577658,
+     "p90": 0.61513
+    },
+    "share": 0.519536,
+    "share_2022_2024": 0.496899,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.578595,
+     "p25": 0.587482,
+     "p75": 0.671897,
+     "p90": 0.682656
+    },
+    "share": 0.627745,
+    "share_2022_2024": 0.585639,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.660942,
+     "p25": 0.689196,
+     "p75": 0.771502,
+     "p90": 0.832256
+    },
+    "share": 0.745815,
+    "share_2022_2024": 0.68416,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.729429,
+     "p25": 0.770038,
+     "p75": 0.847939,
+     "p90": 0.921231
+    },
+    "share": 0.835584,
+    "share_2022_2024": 0.770038,
+    "valid_years": 9
+   }
+  },
+  "55": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.039544,
+     "p25": 0.041106,
+     "p75": 0.045183,
+     "p90": 0.048235
+    },
+    "share": 0.04237,
+    "share_2022_2024": 0.042244,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.809405,
+     "p25": 0.816291,
+     "p75": 0.845987,
+     "p90": 0.850807
+    },
+    "share": 0.834222,
+    "share_2022_2024": 0.817888,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.888701,
+     "p25": 0.893794,
+     "p75": 0.927967,
+     "p90": 0.937792
+    },
+    "share": 0.918222,
+    "share_2022_2024": 0.922857,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.944759,
+     "p25": 0.951813,
+     "p75": 0.993304,
+     "p90": 0.996884
+    },
+    "share": 0.972025,
+    "share_2022_2024": 0.973519,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.085509,
+     "p25": 0.087014,
+     "p75": 0.096942,
+     "p90": 0.102809
+    },
+    "share": 0.091539,
+    "share_2022_2024": 0.099136,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.154508,
+     "p25": 0.161782,
+     "p75": 0.173793,
+     "p90": 0.184635
+    },
+    "share": 0.163843,
+    "share_2022_2024": 0.183134,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.228094,
+     "p25": 0.240163,
+     "p75": 0.278244,
+     "p90": 0.288192
+    },
+    "share": 0.256056,
+    "share_2022_2024": 0.287795,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.323639,
+     "p25": 0.350533,
+     "p75": 0.378026,
+     "p90": 0.389726
+    },
+    "share": 0.35459,
+    "share_2022_2024": 0.387518,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.418961,
+     "p25": 0.452158,
+     "p75": 0.470226,
+     "p90": 0.482943
+    },
+    "share": 0.460846,
+    "share_2022_2024": 0.469193,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.503142,
+     "p25": 0.540561,
+     "p75": 0.563185,
+     "p90": 0.567416
+    },
+    "share": 0.555162,
+    "share_2022_2024": 0.559599,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.615286,
+     "p25": 0.62637,
+     "p75": 0.647819,
+     "p90": 0.663588
+    },
+    "share": 0.643195,
+    "share_2022_2024": 0.64119,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.707112,
+     "p25": 0.71317,
+     "p75": 0.73913,
+     "p90": 0.767403
+    },
+    "share": 0.730074,
+    "share_2022_2024": 0.718759,
+    "valid_years": 9
+   }
+  },
+  "56": {
+   "1": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.036377,
+     "p25": 0.040825,
+     "p75": 0.058691,
+     "p90": 0.061601
+    },
+    "share": 0.049326,
+    "share_2022_2024": 0.05025,
+    "valid_years": 10
+   },
+   "10": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.779478,
+     "p25": 0.803874,
+     "p75": 0.853473,
+     "p90": 0.865937
+    },
+    "share": 0.816267,
+    "share_2022_2024": 0.822482,
+    "valid_years": 10
+   },
+   "11": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.848351,
+     "p25": 0.879766,
+     "p75": 0.91523,
+     "p90": 0.928907
+    },
+    "share": 0.901053,
+    "share_2022_2024": 0.877752,
+    "valid_years": 10
+   },
+   "12": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.930525,
+     "p25": 0.94753,
+     "p75": 0.983837,
+     "p90": 1.00223
+    },
+    "share": 0.960094,
+    "share_2022_2024": 1.001405,
+    "valid_years": 10
+   },
+   "2": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.08802,
+     "p25": 0.094684,
+     "p75": 0.11844,
+     "p90": 0.129597
+    },
+    "share": 0.10261,
+    "share_2022_2024": 0.118501,
+    "valid_years": 10
+   },
+   "3": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.167515,
+     "p25": 0.179224,
+     "p75": 0.199971,
+     "p90": 0.214529
+    },
+    "share": 0.186037,
+    "share_2022_2024": 0.21198,
+    "valid_years": 10
+   },
+   "4": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.256567,
+     "p25": 0.269744,
+     "p75": 0.292693,
+     "p90": 0.299841
+    },
+    "share": 0.277636,
+    "share_2022_2024": 0.285524,
+    "valid_years": 10
+   },
+   "5": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.348237,
+     "p25": 0.360944,
+     "p75": 0.406024,
+     "p90": 0.409619
+    },
+    "share": 0.367673,
+    "share_2022_2024": 0.36406,
+    "valid_years": 10
+   },
+   "6": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.449889,
+     "p25": 0.453727,
+     "p75": 0.506363,
+     "p90": 0.52509
+    },
+    "share": 0.467532,
+    "share_2022_2024": 0.453577,
+    "valid_years": 10
+   },
+   "7": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.526695,
+     "p25": 0.538974,
+     "p75": 0.583355,
+     "p90": 0.602442
+    },
+    "share": 0.560238,
+    "share_2022_2024": 0.548419,
+    "valid_years": 10
+   },
+   "8": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.617479,
+     "p25": 0.628858,
+     "p75": 0.67266,
+     "p90": 0.684755
+    },
+    "share": 0.66479,
+    "share_2022_2024": 0.666979,
+    "valid_years": 10
+   },
+   "9": {
+    "basis": "state",
+    "basis_2022_2024": "state",
+    "envelope": {
+     "p10": 0.699944,
+     "p25": 0.708177,
+     "p75": 0.750749,
+     "p90": 0.762188
+    },
+    "share": 0.738729,
+    "share_2022_2024": 0.746136,
+    "valid_years": 9
+   }
+  }
+ },
+ "what": "year-to-date share of the annual total by state and month: median of YTD(m) / annual over 2015-2024 (pipeline/e189_shares.py header); counties take their state's share",
+ "years": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ]
+}

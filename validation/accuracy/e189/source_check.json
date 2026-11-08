@@ -1,0 +1,259 @@
+{
+ "experiment": "E-189",
+ "decision": "D-337",
+ "what": "robots and terms check only, through pipeline/source_access.py check() (robots.txt of www2.census.gov and www.census.gov read; the terms page fetched through the guard). No data file, directory listing or page showing a 2026 permit value was requested.",
+ "requests": [
+  "https://www2.census.gov/robots.txt",
+  "https://www.census.gov/robots.txt",
+  "https://www.census.gov/about/policies/open-gov/open-data.html"
+ ],
+ "checked_utc": "2026-11-07T23:22:42+00:00",
+ "user_agent": "Glassbox-pipeline/0.1 (open-source housing policy model; +https://glassbox.org)",
+ "results": {
+  "https://www2.census.gov/econ/bps/County/": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2601y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2601c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2602y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2602c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2603y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2603c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2604y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2604c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2605y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2605c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2606y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2606c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2607y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2607c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2608y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2608c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2609y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2609c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2610y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2610c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2611y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2611c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2612y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2612c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2601y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2601c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2602y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2602c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2603y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2603c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2604y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2604c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2605y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2605c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2606y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2606c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2607y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2607c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2608y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2608c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2609y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2609c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2610y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2610c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2611y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2611c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2612y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2612c.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st1501y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st1512y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2401y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2412y.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/State/st2024a.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/County/co2024a.txt": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/Documentation/cntyasc.pdf": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  },
+  "https://www2.census.gov/econ/bps/Documentation/stateasc.pdf": {
+   "allowed": true,
+   "basis": "sources.yaml:census_bps_county (Public domain (U.S. Government work, 17 U.S.C. 105); ok; terms https://www.census.gov/about/policies/open-gov/open-data.html)"
+  }
+ },
+ "terms": {
+  "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+  "status": "fetched",
+  "bytes": 335647,
+  "sha256": "d956bf81b175b544da69e01384a4a8a0c7dbf143c58552415b5e0cbf2ace9986",
+  "mentions_public_domain": false,
+  "mentions_open_data": true
+ },
+ "summary": {
+  "urls_checked": 58,
+  "allowed": 58,
+  "terms_basis": "pipeline/sources.yaml census_bps_county: Public domain (U.S. Government work, 17 U.S.C. 105); terms_url https://www.census.gov/about/policies/open-gov/open-data.html"
+ }
+}

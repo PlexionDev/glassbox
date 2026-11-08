@@ -59,9 +59,15 @@ THIRD_PARTY = {
 GIT_REMOTE_ALLOW = {
     ("pipeline/prereg_fresh.py", "push"): "pushes the fresh cases' pre-registration commit and its timestamp-proof commit to origin "
                                           "(the private repository), as `pipeline.retrocast timestamp` pushes its tag (D-083)",
+    ("pipeline/e189_score.py", "clone"): "dry run only (D-337): clones this checkout into a throwaway local folder (git clone of a "
+                                         "local path, no remote reached)",
 }
 # Process calls whose command is built in a variable: each file and what the variable holds (checked by hand, 2026-10-18).
 VARIABLE_CMD = {
+    "pipeline/e189_score.py": "cmd = git -C <checkout> ... (commit, push to origin with an explicit refspec, push --dry-run; the dry "
+                              "run's throwaway clone pushes to its own local bare remote) or uv run python -m pipeline.e189_score / "
+                              "pipeline.e189_unlock inside that clone (offline); outcome files through pipeline.http.download (D-337)",
+    "pipeline/e189_forecasts.py": "cmd = node cli/run.ts --state S --e189-forecast FILE (the frozen E-189 forecasts; offline)",
     "pipeline/scoring_v4.py": "cmd = node cli/baseline-backtest.ts (D-324 calibration inputs and scored tables; offline)",
     "pipeline/e188_score.py": "cmd = node cli/baseline-backtest.ts or uv run python -m pipeline.e188_pools (D-326 E-188 runs; offline)",
     "pipeline/eval_forecasts.py": "cmd = node cli/baseline-backtest.ts or node cli/turbo-t3*.ts (P0 reproductions of stored scores; offline)",

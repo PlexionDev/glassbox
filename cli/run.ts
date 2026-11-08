@@ -295,6 +295,10 @@ const { values } = parseArgs({ options: {
   // switches it on only if the E-188 gate passes): the production pools file written by pipeline/e188_pools.py production
   // (validation/baseline_range_errors_e188.json, built only after a PASS). County panels only; enters the run ID.
   "baseline-e188": { type: "string" },
+  // E-189 (D-337): write the baseline's yearly quantiles (p05-p95) for every county and the state, reporting from the first
+  // year after the data (2026 for data through 2025), and exit before scenarios. Reporting only: no model code, setting or
+  // assumption changes; production runs never pass it. The frozen E-189 forecasts are built with it (pipeline/e189_forecasts.py).
+  "e189-forecast": { type: "string" },
   // D-336 (Paul, 2026-11-07, "Adopt register"): the range layer of the current-law baseline. Default: assumptions/baseline.yaml
   // range_model_d336 (1 = D-336: freeze-3 medians with the E-188 ranges from validation/baseline_range_errors_d336.json;
   // 0 = freeze-3 ranges). "freeze3" or "d336" overrides it (the freeze-3 comparison). County panels only; enters the run ID.
@@ -808,6 +812,10 @@ async function main(): Promise<void> {
     .filter((r) => !r.partial_year && r.ust_10y_pct != null).sort((a, b) => Number(a.year) - Number(b.year));
   const rateRow = rates[rates.length - 1]!;
   const lastDataYear = Math.max(...mine.map((r) => Number(r.year)));
+  // E-189 (D-337): with --e189-forecast the five-year window starts the year after the data (no bridge year); otherwise as
+  // assumptions/baseline.yaml sets it (production: 2027, D-019).
+  const E189_OUT = values["e189-forecast"];
+  const FIRST_REPORT_YEAR = E189_OUT ? lastDataYear + 1 : v(base, "horizon_start_year");
   const treasury10y = rateRow.ust_10y_pct! / 100;
 
   mark("load data");
@@ -911,7 +919,7 @@ async function main(): Promise<void> {
     treasuryStart,
     treasuryPath: Array.from({ length: v(base, "horizon_years") }, () => treasury10y + shiftPp / 100),
     costToValueDrift: driftPct / 100,
-    yearsToFirstReport: v(base, "horizon_start_year") - (lastDataYear - (startYears - 1) / 2),
+    yearsToFirstReport: FIRST_REPORT_YEAR - (lastDataYear - (startYears - 1) / 2),
   });
   const shift0 = v(base, "treasury_10y_shift_pp");
   // One rate everywhere (E-042): scenario pro formas and the value gap use the same shifted 10-year Treasury as the baseline.
@@ -1101,7 +1109,7 @@ async function main(): Promise<void> {
     const groupN3 = groups ? new Map(groups.input.counties.map((c) => [c.geoid, startYears * (c.units.slice(-startYears).reduce((a, b) => a + b, 0) / startYears)])) : undefined;
     const settings: BaselineSettings = {
       horizonYears: v(base, "horizon_years"),
-      firstReportYear: v(base, "horizon_start_year"),
+      firstReportYear: FIRST_REPORT_YEAR,
       fitWindowYears: fit,
       startLevelYears: startYears,
       trendDamping: over.damping === undefined
@@ -1145,6 +1153,36 @@ async function main(): Promise<void> {
     return applyConditions(raw, mult.map((m, h) => m.map((x, d) => (up === undefined ? x * ch[h]![d]! : x * ch[h]![d]! * up))));
   };
   const baseline = runBase(input, draws, params);
+  if (E189_OUT) {
+    // E-189 (D-337): the frozen forecast record: per county and for the state (per-draw sums over the state's counties),
+    // the quantiles of each reported year's draws. Nothing else is computed; nothing is printed.
+    if (values.place || asOf || REFIT) throw new Error("--e189-forecast: a county-panel production run only (no --place, --as-of or --refit)");
+    const yd = baseline.countyYearDraws!;
+    if (baseline.counties.some((c, i) => c.geoid !== input.counties[i]!.geoid)) throw new Error("--e189-forecast: county order differs from the input");
+    const sy = stateYears(yd, baseline.years.length, draws);
+    const rnd = (o: Record<string, number>) => Object.fromEntries(Object.entries(o).map(([k, x]) => [k, Math.round(x * 100) / 100]));
+    // D-341: with the D-336 layer on, a county's quantiles are those of its D-336 range draws with freeze-3's P50 in the
+    // middle (as published, d336Range); the state's stay freeze-3's (per-draw sums of the freeze-3 draws). Off: freeze-3's.
+    const alt = baseline.d336?.countyYearDraws;
+    if (baseline.d336 && !alt) throw new Error("--e189-forecast: D-336 county year draws missing");
+    const countyQ = (i: number, h: number) => {
+      const f3 = quantiles(yd[i]![h]!);
+      return alt ? { ...quantiles(alt[i]![h]!), p50: f3.p50! } : f3;
+    };
+    const doc = {
+      experiment: "E-189", decision: "D-337", state_fips: stateFips, last_data_year: lastDataYear, years: baseline.years,
+      draws, seed, method: baseline.method,
+      model_code_sha256: (() => { const h = createHash("sha256"); for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) h.update(readFileSync(`model/src/${f}`)); return h.digest("hex"); })(),
+      settings: { first_report_year: FIRST_REPORT_YEAR, baseline_e188: values["baseline-e188"] ?? null, pins: pins.map(([id, x]) => `${id}=${x}`), ...(alt ? { ranges: "d336_counties_freeze3_state" } : {}) },
+      state: Object.fromEntries(baseline.years.map((y, h) => [String(y), rnd(quantiles(sy[h]!))])),
+      // county type (model/src/eligibility.ts rule) and the as-of five-year total (data years last-4..last; the size band input)
+      counties: Object.fromEntries(baseline.counties.map((c, i) => [c.geoid, { type: countyType(c.geoid), t5: input.counties[i]!.units.slice(-5).reduce((a, b) => a + b, 0),
+        ...Object.fromEntries(baseline.years.map((y, h) => [String(y), rnd(countyQ(i, h))])) }])),
+    };
+    mkdirSync(resolve(E189_OUT, ".."), { recursive: true });
+    writeFileSync(E189_OUT, JSON.stringify(doc) + "\n");
+    process.exit(0);
+  }
   const napkin = napkinCheck(baseline);
   const flags = countyFlags(baseline);
 

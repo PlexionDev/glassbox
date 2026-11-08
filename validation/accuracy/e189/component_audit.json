@@ -1,0 +1,504 @@
+{
+ "experiment": "E-189",
+ "decision": "D-338",
+ "guard": "G-E",
+ "d336_guard": {
+  "decision": "D-336",
+  "e188_verdict": "FAIL",
+  "e188_result_sha256": "0280172181cbffc8625269fb6cf4bf393b7471af31e4564d4e715a6c6c69a4d4"
+ },
+ "label": "development rows only (E-188 origins 2005-2020, already seen); reported, never used to choose; no 2026 value",
+ "method": "On the E-188 development rows only (origins 2005-2020, already seen; never the E-188 confirmation rows, never a\n        2026 value), the D-336 county ranges as pipeline/d336_ranges.py diagnostic builds them (freeze-3's published\n        county median M, 1,000 draws of max(0, (M + 1) exp(S + r) - 1), r from the county residual pool by type and as-of\n        size band, S the state's shared shock from the ratio_1993 series in the last3_vs_normal regime), and the same\n        arm with one component taken out at a time (leave one out):\n          C1_units_fix                   mapped on log x instead of log(x + 1): M exp(S + r)\n          C2_county_residual             one county residual pool for every type and band (no type x band pools)\n          C2_state_shock                 no shared state shock (S = 0)\n          ratio_1993_splice              the state shock pools from the registered state series (no ratio_1993 splice)\n          state_regime_last3_vs_normal   every state draws from the full state pool (no regime pick)\n          c4_trough_guard                no C4 in D-336, so the guard never acts: the reading is the whole arm's\n        For each arm and each E-188 phase (registration phase rule) the readings are\n          county_coverage80_distance_points   |80% county coverage - 80| in points\n          county_coverage80_no_worse_points   that distance minus freeze-3's on the same rows\n        on the years 1-5 window (h1_5, the window that holds year 1, the year E-189 scores) and, beside it, years 2-6\n        (h2_6, the production window the D-336 pools are built on). Readings are reported, never used to choose.\n        Writes validation/accuracy/e189/component_audit.json.",
+ "rows": {
+  "y1_5": {
+   "rows_file": "~/Projects/permit-f4final/outputs/e188/development_amend2/adopted/rows_h1_5.jsonl.gz",
+   "rows_file_sha256": "88848868ea208b6726a7da3b39e3c9c8ba101820bae6f13108b11c17f4535b40",
+   "rows_label": "development (seen)"
+  },
+  "y2_6": {
+   "rows_file": "~/Projects/permit-f4final/outputs/e188/development_amend2/adopted/rows_h2_6.jsonl.gz",
+   "rows_file_sha256": "ca13ffc642593fb546dfc43b996c58198190ae32bf62d24525ad802171227c7b",
+   "rows_label": "development (seen)"
+  }
+ },
+ "primary_window": "y1_5",
+ "draws": 1000,
+ "components": {
+  "D336_ranges": {
+   "what": "the whole D-336 county range layer (every component)",
+   "readings": {
+    "y1_5": {
+     "expansion": {
+      "rows": 27057,
+      "origins": [
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019,
+       2020
+      ],
+      "coverage80_pct": 84.99,
+      "freeze3_coverage80_pct": 78.18,
+      "county_coverage80_distance_points": 4.99,
+      "county_coverage80_no_worse_points": 3.17
+     },
+     "turn": {
+      "rows": 2694,
+      "origins": [
+       2010
+      ],
+      "coverage80_pct": 84.6,
+      "freeze3_coverage80_pct": 71.08,
+      "county_coverage80_distance_points": 4.6,
+      "county_coverage80_no_worse_points": -4.32
+     },
+     "bust": {
+      "rows": 0,
+      "origins": []
+     }
+    },
+    "y2_6": {
+     "expansion": {
+      "rows": 24331,
+      "origins": [
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019
+      ],
+      "coverage80_pct": 83.53,
+      "freeze3_coverage80_pct": 77.12,
+      "county_coverage80_distance_points": 3.53,
+      "county_coverage80_no_worse_points": 0.66
+     },
+     "turn": {
+      "rows": 0,
+      "origins": []
+     },
+     "bust": {
+      "rows": 0,
+      "origins": []
+     }
+    }
+   }
+  },
+  "C1_units_fix": {
+   "what": "D-336 without C1: mapped on log x, M exp(S + r)",
+   "readings": {
+    "y1_5": {
+     "expansion": {
+      "rows": 27057,
+      "origins": [
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019,
+       2020
+      ],
+      "coverage80_pct": 81.17,
+      "freeze3_coverage80_pct": 78.18,
+      "county_coverage80_distance_points": 1.17,
+      "county_coverage80_no_worse_points": -0.65
+     },
+     "turn": {
+      "rows": 2694,
+      "origins": [
+       2010
+      ],
+      "coverage80_pct": 81.37,
+      "freeze3_coverage80_pct": 71.08,
+      "county_coverage80_distance_points": 1.37,
+      "county_coverage80_no_worse_points": -7.55
+     },
+     "bust": {
+      "rows": 0,
+      "origins": []
+     }
+    },
+    "y2_6": {
+     "expansion": {
+      "rows": 24331,
+      "origins": [
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019
+      ],
+      "coverage80_pct": 79.67,
+      "freeze3_coverage80_pct": 77.12,
+      "county_coverage80_distance_points": 0.33,
+      "county_coverage80_no_worse_points": -2.54
+     },
+     "turn": {
+      "rows": 0,
+      "origins": []
+     },
+     "bust": {
+      "rows": 0,
+      "origins": []
+     }
+    }
+   }
+  },
+  "C2_county_residual": {
+   "what": "D-336 without the type x band county pools: one county residual pool",
+   "readings": {
+    "y1_5": {
+     "expansion": {
+      "rows": 27057,
+      "origins": [
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019,
+       2020
+      ],
+      "coverage80_pct": 84.14,
+      "freeze3_coverage80_pct": 78.18,
+      "county_coverage80_distance_points": 4.14,
+      "county_coverage80_no_worse_points": 2.32
+     },
+     "turn": {
+      "rows": 2694,
+      "origins": [
+       2010
+      ],
+      "coverage80_pct": 83.67,
+      "freeze3_coverage80_pct": 71.08,
+      "county_coverage80_distance_points": 3.67,
+      "county_coverage80_no_worse_points": -5.25
+     },
+     "bust": {
+      "rows": 0,
+      "origins": []
+     }
+    },
+    "y2_6": {
+     "expansion": {
+      "rows": 24331,
+      "origins": [
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019
+      ],
+      "coverage80_pct": 82.93,
+      "freeze3_coverage80_pct": 77.12,
+      "county_coverage80_distance_points": 2.93,
+      "county_coverage80_no_worse_points": 0.05
+     },
+     "turn": {
+      "rows": 0,
+      "origins": []
+     },
+     "bust": {
+      "rows": 0,
+      "origins": []
+     }
+    }
+   }
+  },
+  "C2_state_shock": {
+   "what": "D-336 without the shared state shock (S = 0)",
+   "readings": {
+    "y1_5": {
+     "expansion": {
+      "rows": 27057,
+      "origins": [
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019,
+       2020
+      ],
+      "coverage80_pct": 74.25,
+      "freeze3_coverage80_pct": 78.18,
+      "county_coverage80_distance_points": 5.75,
+      "county_coverage80_no_worse_points": 3.93
+     },
+     "turn": {
+      "rows": 2694,
+      "origins": [
+       2010
+      ],
+      "coverage80_pct": 71.83,
+      "freeze3_coverage80_pct": 71.08,
+      "county_coverage80_distance_points": 8.17,
+      "county_coverage80_no_worse_points": -0.74
+     },
+     "bust": {
+      "rows": 0,
+      "origins": []
+     }
+    },
+    "y2_6": {
+     "expansion": {
+      "rows": 24331,
+      "origins": [
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019
+      ],
+      "coverage80_pct": 73.04,
+      "freeze3_coverage80_pct": 77.12,
+      "county_coverage80_distance_points": 6.96,
+      "county_coverage80_no_worse_points": 4.09
+     },
+     "turn": {
+      "rows": 0,
+      "origins": []
+     },
+     "bust": {
+      "rows": 0,
+      "origins": []
+     }
+    }
+   }
+  },
+  "ratio_1993_splice": {
+   "what": "D-336 without the ratio_1993 splice: state pools from the registered state series",
+   "readings": {
+    "y1_5": {
+     "expansion": {
+      "rows": 27057,
+      "origins": [
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019,
+       2020
+      ],
+      "coverage80_pct": 85.34,
+      "freeze3_coverage80_pct": 78.18,
+      "county_coverage80_distance_points": 5.34,
+      "county_coverage80_no_worse_points": 3.51
+     },
+     "turn": {
+      "rows": 2694,
+      "origins": [
+       2010
+      ],
+      "coverage80_pct": 84.89,
+      "freeze3_coverage80_pct": 71.08,
+      "county_coverage80_distance_points": 4.89,
+      "county_coverage80_no_worse_points": -4.02
+     },
+     "bust": {
+      "rows": 0,
+      "origins": []
+     }
+    },
+    "y2_6": {
+     "expansion": {
+      "rows": 24331,
+      "origins": [
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019
+      ],
+      "coverage80_pct": 83.86,
+      "freeze3_coverage80_pct": 77.12,
+      "county_coverage80_distance_points": 3.86,
+      "county_coverage80_no_worse_points": 0.98
+     },
+     "turn": {
+      "rows": 0,
+      "origins": []
+     },
+     "bust": {
+      "rows": 0,
+      "origins": []
+     }
+    }
+   }
+  },
+  "state_regime_last3_vs_normal": {
+   "what": "D-336 without the regime pick: every state on the full state pool",
+   "readings": {
+    "y1_5": {
+     "expansion": {
+      "rows": 27057,
+      "origins": [
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019,
+       2020
+      ],
+      "coverage80_pct": 85.74,
+      "freeze3_coverage80_pct": 78.18,
+      "county_coverage80_distance_points": 5.74,
+      "county_coverage80_no_worse_points": 3.91
+     },
+     "turn": {
+      "rows": 2694,
+      "origins": [
+       2010
+      ],
+      "coverage80_pct": 85.97,
+      "freeze3_coverage80_pct": 71.08,
+      "county_coverage80_distance_points": 5.97,
+      "county_coverage80_no_worse_points": -2.95
+     },
+     "bust": {
+      "rows": 0,
+      "origins": []
+     }
+    },
+    "y2_6": {
+     "expansion": {
+      "rows": 24331,
+      "origins": [
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019
+      ],
+      "coverage80_pct": 84.69,
+      "freeze3_coverage80_pct": 77.12,
+      "county_coverage80_distance_points": 4.69,
+      "county_coverage80_no_worse_points": 1.82
+     },
+     "turn": {
+      "rows": 0,
+      "origins": []
+     },
+     "bust": {
+      "rows": 0,
+      "origins": []
+     }
+    }
+   }
+  },
+  "c4_trough_guard": {
+   "what": "not applicable: D-336 has no C4, so the trough guard never acts; the reading is the whole arm's",
+   "readings": {
+    "y1_5": {
+     "expansion": {
+      "rows": 27057,
+      "origins": [
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019,
+       2020
+      ],
+      "coverage80_pct": 84.99,
+      "freeze3_coverage80_pct": 78.18,
+      "county_coverage80_distance_points": 4.99,
+      "county_coverage80_no_worse_points": 3.17
+     },
+     "turn": {
+      "rows": 2694,
+      "origins": [
+       2010
+      ],
+      "coverage80_pct": 84.6,
+      "freeze3_coverage80_pct": 71.08,
+      "county_coverage80_distance_points": 4.6,
+      "county_coverage80_no_worse_points": -4.32
+     },
+     "bust": {
+      "rows": 0,
+      "origins": []
+     }
+    },
+    "y2_6": {
+     "expansion": {
+      "rows": 24331,
+      "origins": [
+       2011,
+       2012,
+       2013,
+       2014,
+       2015,
+       2016,
+       2017,
+       2018,
+       2019
+      ],
+      "coverage80_pct": 83.53,
+      "freeze3_coverage80_pct": 77.12,
+      "county_coverage80_distance_points": 3.53,
+      "county_coverage80_no_worse_points": 0.66
+     },
+     "turn": {
+      "rows": 0,
+      "origins": []
+     },
+     "bust": {
+      "rows": 0,
+      "origins": []
+     }
+    }
+   }
+  }
+ }
+}

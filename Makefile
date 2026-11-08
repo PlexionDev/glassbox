@@ -53,7 +53,7 @@
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
 # No API keys are needed for any target.
 
-.PHONY: asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development sbom
+.PHONY: asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -388,6 +388,16 @@ e188-score:
 # E-188 development reading on origins 2005-2020 (already seen; labelled development, never a verdict).
 e188-development:
 	uv run --frozen python -m pipeline.e188_score --development
+
+# E-189 (D-337; docs/E189-REGISTRATION.md): the 2026 year-to-date check, scored ONCE. It refuses unless
+# validation/accuracy/e189_scoring_unlock.json is valid (pipeline/e189_unlock.py) and no result or start marker exists.
+e189-score:
+	uv run --frozen python -m pipeline.e189_score score
+
+# E-189 dry run (guard G-F): the full scoring path on a dummy dataset in a throwaway clone with its own bare remote
+# (commit, push, hooks with gitleaks, branch tracking); writes validation/accuracy/e189/dry_run.json. Reads no real value.
+e189-dry-run:
+	uv run --frozen python -m pipeline.e189_score dry-run
 
 # P0 evaluation contract (docs/MODEL-V2-SPEC.md; validation/eval_contract.json): every humming, T3, T3b and E-177 number
 # recomputed from the saved forecasts in data/eval/ (git-ignored; SHA-256 in validation/eval_forecasts_manifest.json), no
