@@ -26,7 +26,7 @@ _WORDS = ["eng" + "ine", "pred" + "ict", "algo" + "rithm", "sm" + "art", "propri
           "ai-" + "powered", "compe" + "titor", "out" + "reach"]  # split so the copy checks do not flag this list
 BANNED = re.compile("|".join(_WORDS) + "|\u2014|\u2013", re.I)
 E189_FILES = ["docs/E189-REGISTRATION.md", U.REGISTRATION, "pipeline/e189_score.py", "pipeline/e189_unlock.py",
-              "pipeline/e189_shares.py", "pipeline/e189_forecasts.py", "tests/python/test_e189.py"]
+              "pipeline/e189_shares.py", "pipeline/e189_forecasts.py", "pipeline/e189_component_audit.py", "tests/python/test_e189.py"]
 
 
 # ---------------------------------------------------------------------------------------------------- registration
@@ -88,6 +88,22 @@ def test_d336_forecast_is_the_d341_production_arm():
             assert c[y]["p50"] == f3["counties"][g][y]["p50"]
         wider += c["2026"]["p90"] != f3["counties"][g]["2026"]["p90"]
     assert wider > len(d["counties"]) // 2
+
+
+def test_g_e_readings_come_from_the_component_audit_record():
+    """G-E: every audit row's readings are the development record's (y1_5, expansion); the record reads development rows only."""
+    ge = REG["guards"]["G-E"]
+    if any(not isinstance(x, (int, float)) for r in ge["component_audit"] for x in r["readings"].values()):
+        pytest.skip("G-E readings not filled yet")
+    rec_path = ROOT / ge["record"]
+    assert hashlib.sha256(rec_path.read_bytes()).hexdigest() == ge["record_sha256"]
+    rec = json.loads(rec_path.read_text())
+    assert all("development" in m["rows_label"] for m in rec["rows"].values())
+    comps = {r["component"] for r in ge["component_audit"]}
+    assert comps == {"D336_ranges", *(c["id"] for c in REG["arms_spec"]["d336"]["components"])}
+    for r in ge["component_audit"]:
+        want = rec["components"][r["component"]]["readings"]["y1_5"]["expansion"]
+        assert r["readings"] == {k: want[k] for k in r["readings"]}
 
 
 def test_forecast_ledger_still_checks():

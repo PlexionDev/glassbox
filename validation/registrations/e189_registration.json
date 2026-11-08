@@ -1,5 +1,5 @@
 {
- "status": "DRAFT (R20 scope) 2026-11-07, D-337: every rule is fixed and committed before any 2026 permit value was read for E-189; nothing scored. The dry run passed on 24d4d01d (guards.G-F). One field is still to be added, from development data only: the guards.G-E readings from the D-336 build. Only then does status change to REGISTERED, and the shared unlock refuses a draft",
+ "status": "DRAFT (R20 scope) 2026-11-07, D-337: every rule is fixed and committed before any 2026 permit value was read for E-189; nothing scored. The D-336 arm is the D-341 production county ranges (counties only), frozen in the ledger; the G-E development readings are filled (validation/accuracy/e189/component_audit.json); the dry run is repeated on the merged state (guards.G-F). Status changes to REGISTERED only when the coordinator confirms the D-342 input removal (stageT2/terms-apply) has been merged and the D-336 arm rebuilt byte-identical; the shared unlock refuses a draft",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.3",
  "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
@@ -46,10 +46,11 @@
    "counties": 2995,
    "states": 51,
    "year_2026_note": "production publishes the window 2027-2031 and simulates 2026 as an unreported bridge year (D-019), so no 2026 figure was ever published. The 2026 forecast scored here is freeze-3's code and settings with the window starting in 2026 (cli/run.ts --e189-forecast): year 1 of the run, its draws calibrated as production calibrates a window. This is stated wherever E-189 is reported",
-   "model_code_note": "model/src at the build commit differs from tag model-freeze-3 only by opt-in code (E-188 and site inventory) that is off here; assumptions and validation/baseline_range_errors.json are unchanged since the tag"
+   "model_code_note": "model/src at the build commit differs from tag model-freeze-3 only by opt-in code (E-188 and site inventory) that is off here; assumptions and validation/baseline_range_errors.json are unchanged since the tag",
+   "reproduce_note": "since D-336 the production default is the D-336 layer, so the freeze-3 arm is reproduced with --baseline-ranges freeze3: node cli/run.ts --state <S> --e189-forecast <file> --baseline-ranges freeze3 at ea5716ff gives every county and state block of this file exactly (2995 counties, 51 states, checked 2026-11-07); the frozen file itself is unchanged"
   },
   "d336": {
-   "what": "the D-336 ranges-only production change (branch stageF4b/ranges-only), labelled 'adopted after the confirmation result; not independently confirmed': freeze-3 point forecasts (medians unchanged) with the D-336 ranges",
+   "what": "the D-336 county range layer as production adopted it after D-341 (Paul, 2026-11-07, \"Yes counties only\"), labelled 'adopted after the confirmation result; not independently confirmed': freeze-3 point forecasts (medians unchanged) with the D-336 county ranges; state (and district) ranges stay freeze-3's, byte for byte",
    "components": [
     {
      "id": "C1_units_fix",
@@ -77,10 +78,27 @@
     }
    ],
    "forecast": "validation/accuracy/e189/forecast_d336.json",
-   "sha256": "frozen by the D-336 build before the unlock (see freeze_rule); bound by the unlock and by its ledger row",
+   "sha256": "d8a9dfbd198ac8f452a584ef57cfe0a9367f89bad48afdc8cc854669187ef179",
    "ledger_run_id": "e189-d336-origin2025-years2026-2027",
-   "freeze_rule": "built with `pipeline.e189_forecasts build --arm d336 --run-arg <the flags D-336 production uses>` at the D-336 production commit, from data through 2025, and appended to validation/forecast_ledger.jsonl in the same commit, before the unlock; it must cover the same counties and states as freeze-3 and the years 2026 and 2027. Building it reads no 2026 value (the data end in 2025). The unlock refuses while it is missing or not in the ledger",
-   "medians_note": "D-336 leaves the five-year medians unchanged; the result reports the largest relative difference between the arms' 2026 p50 (a year-1 marginal can move slightly when the ranges change the draws' year profile), never gating"
+   "freeze_rule": "built with the build_command above at built_at_commit (phase3/cross-validation 7adb3511 merged: D-341, tag freeze-3.1, with the E-189 opt-in flag), from data through 2025, and appended to validation/forecast_ledger.jsonl (run e189-d336-origin2025-years2026-2027) before the unlock; it covers the same 2995 counties and 51 states as freeze-3 and the years 2026 and 2027. Building it reads no 2026 value (the data end in 2025). The unlock refuses while it is missing, changed or not in the ledger",
+   "medians_note": "every county and state P50 equals freeze-3's by construction (D-341), so the largest relative 2026 p50 difference between the arms is 0. In 2026, year 1, the D-336 draws sit lower than freeze-3's year-1 median: for 1471 of 2995 counties freeze-3's P50 is above the D-336 P55 (none is below the P45; every other quantile is in order). The 80% and 50% ranges (p10-p90, p25-p75) do not use the P50, so P1 and P2 are unaffected; the WIS and median bias read the published P50 and are secondary",
+   "d341": "counties only: each county's quantiles are those of its D-336 range draws (p05 to p95) with freeze-3's P50 in the middle, as production publishes a county range (model/src/baseline.ts d336Range); each state's quantiles are freeze-3's (per-draw sums of the freeze-3 draws), so the state block of forecast_d336.json equals forecast_freeze3.json's and the state-level paired comparison is zero by construction. The state shock C2_state_shock, with its ratio_1993 splice and regime pick, still enters every county's draws",
+   "built_at_commit": "ea5716ff401965501799110d57bb6a7199fbd296",
+   "built_utc": "2026-11-08T03:35:25+00:00",
+   "command": "node cli/run.ts --state <S> --e189-forecast <file> --baseline-ranges d336",
+   "build_command": "uv run --frozen python -m pipeline.e189_forecasts build --arm d336 --run-arg=--baseline-ranges --run-arg=d336",
+   "model_code_sha256": "0cee953560435be1002606888a8518c18b5ca0789cf6f1ac7c45b2b19c0eb86b",
+   "settings": {
+    "baseline_e188": null,
+    "first_report_year": 2026,
+    "pins": [],
+    "ranges": "d336_counties_freeze3_state"
+   },
+   "draws": 5000,
+   "seed": 20261014,
+   "counties": 2995,
+   "states": 51,
+   "components_note": "the components are audited one at a time under guards.G-E (leave one out, development rows only); E-189 scores the whole layer"
   }
  },
  "test_set": {
@@ -227,7 +245,7 @@
    "the paired comparison D-336 minus freeze-3: distance of 80% county coverage from 80% (points) and the WIS ratio minus 1",
    "zeros: count of actual zeros",
    "imputed share of the county units",
-   "the largest relative 2026 p50 difference between arms"
+   "the largest relative 2026 p50 difference between arms (0 by construction under D-341)"
   ],
   "coverage_rule": "inside means q_lo <= A <= q_hi (ends included)",
   "bootstrap": {
@@ -264,7 +282,7 @@
   },
   "protocol_v2_rule": "protocol v2.3 result INSUFFICIENT EVIDENCE by construction: one origin and one partial outcome year give 1 independent period, below the 4 a time-series result needs and the 3 a calibration group needs (minimum_counts); E-189 can only say consistent with or inconsistent with",
   "secondary": "every other metric, the freeze-3 arm's own coverage reading, the state level, the groups and the sensitivities are reported beside and never decide",
-  "wording": "one partial year and one period: a reading of 'consistent with' the bar is not a confirmation, and 'inconsistent with' is one year's evidence against it",
+  "wording": "one partial year and one period: a reading of 'consistent with' the bar is not a confirmation, and 'inconsistent with' is one year's evidence against it; and every reading is labelled not fully blind (not_fully_blind)",
   "fallback": {
    "consistent": "D-336 ranges stay in production with their label; the label may add 'consistent with the 2026 year to date (E-189)'",
    "flagged": "D-336 ranges stay for now; the flagged group goes to Paul before any wording changes",
@@ -272,7 +290,8 @@
    "inconsistent": "production returns to the freeze-3 ranges (the pre-declared fallback, guard G-C), disclosed with this result",
    "insufficient": "no change; D-336 keeps its label 'not independently confirmed'"
   },
-  "state_level_label": "not fully blind (D-339): earlier experiments read April 2026 state year-to-date files; every state-level reading is reported with this label, and county-level readings are the main test"
+  "state_level_label": "not fully blind (D-339): earlier experiments read April 2026 state year-to-date files; every state-level reading is reported with this label, and county-level readings are the main test; under D-341 the D-336 arm's state ranges are freeze-3's, so state-level readings compare freeze-3 with itself and only describe freeze-3",
+  "not_fully_blind": "NOT FULLY BLIND. The D-336 county ranges were adopted after the E-188 result was known and after the D-336 diagnostic on the spent E-188 rows. This is a check of ranges chosen with that knowledge, not an independent confirmation. The scorer writes this label into the result and prints it (pipeline/e189_score.py NOT_FULLY_BLIND)"
  },
  "exclusions": {
   "sealed": "pipeline/sealed.py at parse (county-years; state-years holding a sealed county)",
@@ -301,8 +320,8 @@
  "prospective_ledger": {
   "ledger": "validation/forecast_ledger.jsonl (pipeline/forecast_ledger.py, append-only)",
   "rows": [
-   "e189-freeze3-origin2025-years2026-2027 (this commit)",
-   "e189-d336-origin2025-years2026-2027 (the D-336 build, before the unlock)"
+   "e189-freeze3-origin2025-years2026-2027 (commit 20914eb8)",
+   "e189-d336-origin2025-years2026-2027 (D-341 arm, sha256 d8a9dfbd198ac8f452a584ef57cfe0a9367f89bad48afdc8cc854669187ef179)"
   ],
   "years": [
    2026,
@@ -322,7 +341,10 @@
   "pipeline/e189_score.py",
   "cli/run.ts (--e189-forecast)",
   "tests/python/test_e189.py",
-  ".gitleaks.toml"
+  ".gitleaks.toml",
+  "validation/accuracy/e189/forecast_d336.json",
+  "validation/accuracy/e189/component_audit.json",
+  "pipeline/e189_component_audit.py"
  ],
  "adequacy": {
   "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
@@ -380,7 +402,7 @@
   "G-C": {
    "primary_arm": "d336",
    "fallback_arm": "freeze3",
-   "note": "named in advance: if the primary reading is inconsistent, production uses the freeze-3 ranges (pass_bar.fallback)"
+   "note": "named in advance: if the primary reading is inconsistent, production uses the freeze-3 ranges (pass_bar.fallback). D-341: the primary arm is the D-336 county ranges only; the fallback is freeze-3's county ranges (state ranges are freeze-3's in both arms)"
   },
   "G-D": {
    "coefficients": [
@@ -424,62 +446,240 @@
     {
      "component": "D336_ranges",
      "phase": "expansion",
+     "arm": "the whole D-336 county range layer (every component)",
      "readings": {
-      "county_coverage80_distance_points": "pending: D-336 development run",
-      "county_coverage80_no_worse_points": "pending: D-336 development run"
+      "county_coverage80_distance_points": 4.99,
+      "county_coverage80_no_worse_points": 3.17
+     },
+     "coverage80_pct": 84.99,
+     "freeze3_coverage80_pct": 78.18,
+     "rows": 27057,
+     "origins": [
+      2011,
+      2020
+     ],
+     "window": "y1_5",
+     "beside_y2_6": {
+      "county_coverage80_distance_points": 3.53,
+      "county_coverage80_no_worse_points": 0.66,
+      "coverage80_pct": 83.53,
+      "freeze3_coverage80_pct": 77.12,
+      "rows": 24331
+     },
+     "beside_turn_y1_5": {
+      "county_coverage80_distance_points": 4.6,
+      "county_coverage80_no_worse_points": -4.32,
+      "coverage80_pct": 84.6,
+      "rows": 2694,
+      "origins": [
+       2010
+      ]
      }
     },
     {
      "component": "C1_units_fix",
      "phase": "expansion",
+     "arm": "D-336 without C1: mapped on log x, M exp(S + r)",
      "readings": {
-      "county_coverage80_distance_points": "pending: D-336 development run",
-      "county_coverage80_no_worse_points": "pending: D-336 development run"
+      "county_coverage80_distance_points": 1.17,
+      "county_coverage80_no_worse_points": -0.65
+     },
+     "coverage80_pct": 81.17,
+     "freeze3_coverage80_pct": 78.18,
+     "rows": 27057,
+     "origins": [
+      2011,
+      2020
+     ],
+     "window": "y1_5",
+     "beside_y2_6": {
+      "county_coverage80_distance_points": 0.33,
+      "county_coverage80_no_worse_points": -2.54,
+      "coverage80_pct": 79.67,
+      "freeze3_coverage80_pct": 77.12,
+      "rows": 24331
+     },
+     "beside_turn_y1_5": {
+      "county_coverage80_distance_points": 1.37,
+      "county_coverage80_no_worse_points": -7.55,
+      "coverage80_pct": 81.37,
+      "rows": 2694,
+      "origins": [
+       2010
+      ]
      }
     },
     {
      "component": "C2_county_residual",
      "phase": "expansion",
+     "arm": "D-336 without the type x band county pools: one county residual pool",
      "readings": {
-      "county_coverage80_distance_points": "pending: D-336 development run",
-      "county_coverage80_no_worse_points": "pending: D-336 development run"
+      "county_coverage80_distance_points": 4.14,
+      "county_coverage80_no_worse_points": 2.32
+     },
+     "coverage80_pct": 84.14,
+     "freeze3_coverage80_pct": 78.18,
+     "rows": 27057,
+     "origins": [
+      2011,
+      2020
+     ],
+     "window": "y1_5",
+     "beside_y2_6": {
+      "county_coverage80_distance_points": 2.93,
+      "county_coverage80_no_worse_points": 0.05,
+      "coverage80_pct": 82.93,
+      "freeze3_coverage80_pct": 77.12,
+      "rows": 24331
+     },
+     "beside_turn_y1_5": {
+      "county_coverage80_distance_points": 3.67,
+      "county_coverage80_no_worse_points": -5.25,
+      "coverage80_pct": 83.67,
+      "rows": 2694,
+      "origins": [
+       2010
+      ]
      }
     },
     {
      "component": "C2_state_shock",
      "phase": "expansion",
+     "arm": "D-336 without the shared state shock (S = 0)",
      "readings": {
-      "county_coverage80_distance_points": "pending: D-336 development run",
-      "county_coverage80_no_worse_points": "pending: D-336 development run"
+      "county_coverage80_distance_points": 5.75,
+      "county_coverage80_no_worse_points": 3.93
+     },
+     "coverage80_pct": 74.25,
+     "freeze3_coverage80_pct": 78.18,
+     "rows": 27057,
+     "origins": [
+      2011,
+      2020
+     ],
+     "window": "y1_5",
+     "beside_y2_6": {
+      "county_coverage80_distance_points": 6.96,
+      "county_coverage80_no_worse_points": 4.09,
+      "coverage80_pct": 73.04,
+      "freeze3_coverage80_pct": 77.12,
+      "rows": 24331
+     },
+     "beside_turn_y1_5": {
+      "county_coverage80_distance_points": 8.17,
+      "county_coverage80_no_worse_points": -0.74,
+      "coverage80_pct": 71.83,
+      "rows": 2694,
+      "origins": [
+       2010
+      ]
      }
     },
     {
      "component": "ratio_1993_splice",
      "phase": "expansion",
+     "arm": "D-336 without the ratio_1993 splice: state pools from the registered state series",
      "readings": {
-      "county_coverage80_distance_points": "pending: D-336 development run",
-      "county_coverage80_no_worse_points": "pending: D-336 development run"
+      "county_coverage80_distance_points": 5.34,
+      "county_coverage80_no_worse_points": 3.51
+     },
+     "coverage80_pct": 85.34,
+     "freeze3_coverage80_pct": 78.18,
+     "rows": 27057,
+     "origins": [
+      2011,
+      2020
+     ],
+     "window": "y1_5",
+     "beside_y2_6": {
+      "county_coverage80_distance_points": 3.86,
+      "county_coverage80_no_worse_points": 0.98,
+      "coverage80_pct": 83.86,
+      "freeze3_coverage80_pct": 77.12,
+      "rows": 24331
+     },
+     "beside_turn_y1_5": {
+      "county_coverage80_distance_points": 4.89,
+      "county_coverage80_no_worse_points": -4.02,
+      "coverage80_pct": 84.89,
+      "rows": 2694,
+      "origins": [
+       2010
+      ]
      }
     },
     {
      "component": "state_regime_last3_vs_normal",
      "phase": "expansion",
+     "arm": "D-336 without the regime pick: every state on the full state pool",
      "readings": {
-      "county_coverage80_distance_points": "pending: D-336 development run",
-      "county_coverage80_no_worse_points": "pending: D-336 development run"
+      "county_coverage80_distance_points": 5.74,
+      "county_coverage80_no_worse_points": 3.91
+     },
+     "coverage80_pct": 85.74,
+     "freeze3_coverage80_pct": 78.18,
+     "rows": 27057,
+     "origins": [
+      2011,
+      2020
+     ],
+     "window": "y1_5",
+     "beside_y2_6": {
+      "county_coverage80_distance_points": 4.69,
+      "county_coverage80_no_worse_points": 1.82,
+      "coverage80_pct": 84.69,
+      "freeze3_coverage80_pct": 77.12,
+      "rows": 24331
+     },
+     "beside_turn_y1_5": {
+      "county_coverage80_distance_points": 5.97,
+      "county_coverage80_no_worse_points": -2.95,
+      "coverage80_pct": 85.97,
+      "rows": 2694,
+      "origins": [
+       2010
+      ]
      }
     },
     {
      "component": "c4_trough_guard",
      "phase": "expansion",
+     "arm": "not applicable: D-336 has no C4, so the trough guard never acts; the reading is the whole arm's",
      "readings": {
-      "county_coverage80_distance_points": "pending: D-336 development run",
-      "county_coverage80_no_worse_points": "pending: D-336 development run"
+      "county_coverage80_distance_points": 4.99,
+      "county_coverage80_no_worse_points": 3.17
+     },
+     "coverage80_pct": 84.99,
+     "freeze3_coverage80_pct": 78.18,
+     "rows": 27057,
+     "origins": [
+      2011,
+      2020
+     ],
+     "window": "y1_5",
+     "beside_y2_6": {
+      "county_coverage80_distance_points": 3.53,
+      "county_coverage80_no_worse_points": 0.66,
+      "coverage80_pct": 83.53,
+      "freeze3_coverage80_pct": 77.12,
+      "rows": 24331
+     },
+     "beside_turn_y1_5": {
+      "county_coverage80_distance_points": 4.6,
+      "county_coverage80_no_worse_points": -4.32,
+      "coverage80_pct": 84.6,
+      "rows": 2694,
+      "origins": [
+       2010
+      ]
      }
     }
    ],
-   "rule": "every row is the D-336 build's development reading on the expansion-phase development origins (2005-2020, already seen; E-188 phase rule), one component at a time on freeze-3 points and for the whole D-336 change, including components that look fine; development data never sets a value or the verdict",
-   "note": "this table lists every D-336 component with its per-phase (expansion, bust, turn) development reading, including components that look fine; the lint and the unlock refuse while any reading is pending"
+   "rule": "every row is a development reading on the E-188 development rows (origins 2005-2020, already seen; never the E-188 confirmation rows, never a 2026 value), with the D-336 county draw rule of pipeline/d336_ranges.py diagnostic (1,000 draws). D336_ranges is the whole layer; every other row is the layer with that one component taken out (leave one out; the splice and the regime pick act only inside the state shock and the trough guard has no C4 to act on, so none can be added to freeze-3 alone). readings: the years 1-5 window (y1_5, which holds year 1), expansion origins 2011-2020 by the E-188 phase rule; beside: years 2-6 (y2_6, the window the production pools are built on) and the one turn origin (2010). No development interval origin is a bust origin. Development data never sets a value or the verdict",
+   "note": "components that look fine are listed with the rest. What the table shows before scoring: on development expansion origins the whole D-336 layer over-covers (80% county coverage 84.99% against freeze-3's 78.18%), so its no-worse reading is 3.17 points on y1_5, beyond the 3-point margin of P2, and 0.66 on y2_6; C1_units_fix is the component that widens most (without it coverage is 81.17%); without the state shock coverage falls to 74.25%. These are five-year totals; E-189 scores the year-1 marginal, never tested. Recorded before the unlock; nothing was changed because of them",
+   "record": "validation/accuracy/e189/component_audit.json",
+   "record_sha256": "5adb18265cf72d45ecf4fabb9b8bdef52cb8b866688ab043acc415644b942a32",
+   "code": "pipeline/e189_component_audit.py"
   },
   "G-F": {
    "dry_run_commit": "24d4d01daea122922d6f426b937520b79939a663",
@@ -508,5 +708,12 @@
   "verbatim": "accept approve",
   "exposure": "ACCEPTED: E-189 counts as fresh, with the earlier reads disclosed (exposure_disclosure): the April 2026 state year-to-date reads by E-137 and E-141, the G1 download of the January-August 2026 monthly files, and the New Hampshire figure in docs/EXPERIMENTS.md. State-level readings are labelled 'not fully blind'; county-level readings are the main test",
   "freeze3_2026_forecast": "APPROVED: freeze-3's 2026 forecast is the cli/run.ts --e189-forecast run with the window starting in 2026 (arms_spec.freeze3)"
+ },
+ "ruling_d341": {
+  "decision": "D-341",
+  "by": "Paul",
+  "date": "2026-11-07",
+  "verbatim": "Yes counties only",
+  "effect": "the registered D-336 arm is county ranges only (arms_spec.d336.d341); freeze-3's county ranges stay the pre-declared comparison and fallback (guards.G-C)"
  }
 }
