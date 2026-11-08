@@ -95,3 +95,23 @@ def test_no_banned_words_or_long_dashes_in_e191_files():
         if (ROOT / rel).exists():
             text = (ROOT / rel).read_text()
             assert not BANNED.search(text), f"{rel}: {BANNED.search(text).group(0)!r}"
+
+
+def test_d347_note_is_anchored_to_the_readings_and_refuses_a_proceed():
+    """D-347: the disclosure line beside D-287 reads its numbers from dev_readings.json and is written only for a stop."""
+    from pipeline import briefs as B
+
+    d = json.loads((ROOT / E.DEV).read_text())
+    c = B.Ctx({"e191": B.Src("e191", E.DEV, d)})
+    for short in (False, True):
+        nums = [s for s in B.e191_note(c, short=short) if isinstance(s, B.Num)]
+        assert {(n.src, n.path) for n in nums} == {("e191", "/folds/portland_rip_2020/chosen"), ("e191", "/production_rate")}
+        assert [n.text for n in nums] == ["1.5", "2"]
+    assert "1.5 against 2" in B.e191_plain(d)
+    for k, v in (("development_gate", "proceed"), ("loco_beats_freeze3", True)):
+        bad = json.loads(json.dumps(d))
+        bad[k] = v
+        with pytest.raises(B.BriefError):
+            B.e191_note(B.Ctx({"e191": B.Src("e191", E.DEV, bad)}))
+    card = json.loads((ROOT / "validation/calibration_card.json").read_text())["missing_middle_uptake_refit"]
+    assert card["statement"] == B.e191_plain(d) and card["decision"] == "D-347"

@@ -55,6 +55,7 @@ SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/exp
                    "validation/accuracy/e188_result.json",  # D-332: the E-188 confirmation result (limit 71, freeze-4 records, disclosures)
                    "validation/d336/diagnostic.json",  # D-336: the ranges-only arm on the spent E-188 rows (no longer cited since D-345)
                    "validation/accuracy/e189_result.json",  # D-345: the E-189 result behind the freeze-3 fallback (limit 72, W11, disclosures)
+                   "validation/accuracy/e191/dev_readings.json",  # D-347: the E-191 refit, stopped at its development gate (beside D-287)
                    "validation/protocol_v2.json")  # D-303: the held-out episode count and minimum in limit 51
 # Deliverables outside docs/generated/ (Paul, 2026-10-19: remaining documents; numbers anchored for R14). CHECKED_DOCS are checked like a brief (every
 # digit anchored). ANCHORED_DOCS carry many cited records, dates and section numbers, so only their anchors are checked:
@@ -116,7 +117,9 @@ LITERALS: dict[str, object] = {
             # D-336: the ranges-only adoption and its diagnostic
             "D-336", "E-189", "validation/d336/diagnostic.json", "limit 72", "pipeline/d336_ranges.py", "D-341",
             # D-345: the E-189 fallback (freeze-3 ranges restored)
-            "D-345"},
+            "D-345",
+            # D-347: E-191 closed at its development gate (the note beside D-287)
+            "E-191", "D-347"},
     # D-222: digit runs inside Model and Assumptions limit titles quoted in briefs (limit 3: "No cost step for 3–6 home buildings")
     # and the scored measure's building size ("2–4 unit buildings").
     "lim": {"3–6", "2–4", "2-4"},  # D-312: limit 69 uses a hyphen (no dashes in new text)
@@ -126,6 +129,8 @@ LITERALS: dict[str, object] = {
     "d336": {"chosen after the confirmation result; diagnostic, not a test", "log(x + 1)"},
     # D-345: the E-189 disclosure's outcome set and the sentence-initial version label
     "e189": {"2026 county permits", "Freeze-3"},
+    # D-347: the E-191 note's version label and the rate's unit
+    "e191": {"freeze-3", "1,000 eligible lots"},
     # D-332: E-188's registered gate and check ids and candidate components (docs/FREEZE-4-REGISTRATION.md sections 2 and 5)
     "check": re.compile(r"G1|C[1-5]|N(?:[1-9]|1[01])"),
 }

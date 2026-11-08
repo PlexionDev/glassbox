@@ -22,6 +22,9 @@ What:   Rewrites the blocks between `<!-- gen:<name> start -->` and `<!-- gen:<n
                              docs/MODEL_AND_ASSUMPTIONS.md), e188_registration (docs/FREEZE-4-REGISTRATION.md section 9),
                              e188_implementation (docs/FREEZE-4-IMPLEMENTATION.md section 10), e188_disclosures
                              (docs/DISCLOSURES.md), e188_weakness (docs/WEAKNESSES.md W10);
+          ma_e191            limit 66 (D-347): E-191, the missing-middle uptake refit, stopped at its development gate; the note
+                             beside D-287 (also in overview_mm_sensitivity, the Policy Scenario Comparison and the calibration card's
+                             missing_middle_uptake_refit), every figure from validation/accuracy/e191/dev_readings.json;
           ma_terms_limit     limit 67 (D-302, D-334): the Pennsylvania truth rows whose terms never cleared, removed by
                              D-334: each row's terms (paraphrased), its freeze-3 role, any Part C ruling on its county
                              (D-304, from validation/accuracy/partC_coverage_audit.json) and the removal's effect on the fit
@@ -45,7 +48,7 @@ import re
 import sys
 from pathlib import Path
 
-from pipeline.briefs import Ctx, Lit, Src, inline_md, mm_sensitivity
+from pipeline.briefs import Ctx, Lit, Src, e191_note, e191_plain, inline_md, mm_sensitivity
 
 ROOT = Path(__file__).resolve().parent.parent
 OVERVIEW = ROOT / "docs/MODEL_ASSUMPTIONS_OVERVIEW.md"
@@ -68,7 +71,9 @@ SOURCES = {"hum": "validation/humming.json", "card": "validation/calibration_car
            "diag": "validation/builder_econ/diagnosis_ranking.json",  # D-314: finding (c), diagnostic, development data, not a test
            "e188": "validation/accuracy/e188_result.json",
            # D-345: the E-189 result (scored once, never edited): the D-336 county ranges too wide, freeze-3's restored
-           "e189": "validation/accuracy/e189_result.json"}  # D-332: e188 is the E-188 confirmation result, scored once (never edited)
+           "e189": "validation/accuracy/e189_result.json",  # D-332: e188 is the E-188 confirmation result, scored once (never edited)
+           # D-347: the E-191 refit, stopped at its development gate (the note beside D-287)
+           "e191": "validation/accuracy/e191/dev_readings.json"}
 CASE_NAMES = {"ca_adu_2017": "California ADU laws", "mpls_2040_2019": "Minneapolis's citywide plan (three homes and parking)",
               "nh_adu_2017": "New Hampshire ADU law", "portland_rip_2020": "Portland Residential Infill Project",
               "houston_lot_size_2013": "Houston minimum lot size", "austin_home_2023": "Austin HOME"}
@@ -149,7 +154,17 @@ def overview_read(c: Ctx) -> str:
 
 def overview_mm_sensitivity(c: Ctx) -> str:
     """D-287 (Paul, 2026-10-24): the Census-basis sensitivity note beside the missing-middle and HB 2185 results."""
-    return md(["**Missing middle and ", Lit("ref", "HB 2185"), ".** ", *mm_sensitivity(c)])
+    return md(["**Missing middle and ", Lit("ref", "HB 2185"), ".** ", *mm_sensitivity(c), " ", *e191_note(c)])
+
+
+def ma_e191(c: Ctx) -> str:
+    """D-347: limit 66's E-191 line (the note beside D-287) with the development readings behind it."""
+    e = "e191"
+    return md([*e191_note(c), " The full fit chose ", c.n(e, "/estimate", "exact"), "; held out, the mean loss was ",
+               c.n(e, "/loco_mean_wis_log", "dp2"), " against ", Lit("e191", "freeze-3"), "'s ", c.n(e, "/freeze3_mean_wis_log", "dp2"),
+               ", and the Minneapolis fold chose the grid's lowest rate, ", c.n(e, "/folds/mpls_2040_2019/chosen", "exact"),
+               ", so the rate was not identified and the development gate, written before the runs, said stop. Nothing was "
+               "registered or scored, and the sealed Spokane case was not used."])
 
 
 def overview_sobol(c: Ctx) -> str:
@@ -484,6 +499,15 @@ def render_card(c: Ctx) -> str:
                  "county_coverage_80": {"d336": e["county"]["arms"]["d336"]["coverage80"], "freeze3": e["county"]["arms"]["freeze3"]["coverage80"]},
                  "county_rows": e["rows"]["county"], "states": e["rows"]["county_states"]},
     }
+    # D-347: the E-191 note beside the missing-middle sensitivity (D-287); the card is JSON, so plain text
+    d = c.s["e191"].data
+    card["missing_middle_uptake_refit"] = {
+        "decision": "D-347", "experiment": "E-191", "status": "stopped at the development gate; not registered, not scored; Spokane not used",
+        "statement": e191_plain(d), "source": SOURCES["e191"],
+        "readings": {"full_fit": d["estimate"], "loco_mean_wis_log": d["loco_mean_wis_log"], "freeze3_mean_wis_log": d["freeze3_mean_wis_log"],
+                     "fold_choices": {k: v["chosen"] for k, v in d["folds"].items()}, "development_gate": d["development_gate"]},
+        "beside": "D-287 (validation/revision1/sensitivity.json)",
+    }
     return json.dumps(card, indent=1, ensure_ascii=False) + "\n"
 
 
@@ -691,7 +715,7 @@ d345_disclosures = d345_weakness = d345_ranges
 
 BLOCKS = {OVERVIEW: {**{name: run_id_block(src) for name, src in RUN_ID_BLOCKS.items()}, "overview_humming": overview_humming, "overview_range": overview_range, "overview_read": overview_read,
                      "overview_sobol": overview_sobol, "overview_mm_sensitivity": overview_mm_sensitivity},
-          MA: {"ma_retrocasts": ma_retrocasts, "ma_terms_limit": ma_terms_limit, "ma_builder_g0": ma_builder_g0, "ma_e188": ma_e188, "ma_d345": d345_ranges},
+          MA: {"ma_retrocasts": ma_retrocasts, "ma_terms_limit": ma_terms_limit, "ma_builder_g0": ma_builder_g0, "ma_e188": ma_e188, "ma_d345": d345_ranges, "ma_e191": ma_e191},
           PARTA: {"parta_terms": parta_terms},
           V2SPEC: {"v2_truth_terms": v2_truth_terms},
           F4REG: {"e188_registration": e188_registration}, F4IMP: {"e188_implementation": e188_implementation},

@@ -117,6 +117,7 @@ CARD = "validation/calibration_card.json"
 POWER = "validation/experiments/e108c/power.json"
 E074 = "validation/experiments/e074/posthoc.json"  # D-228: the held re-tune's alternative estimate
 REV1 = "validation/revision1/sensitivity.json"  # D-287: the Census-basis sensitivity (revision candidate 1, not adopted)
+E191 = "validation/accuracy/e191/dev_readings.json"  # D-347: the E-191 refit, stopped at its development gate (beside D-287)
 MA_DOC = ROOT / "docs/MODEL_AND_ASSUMPTIONS.md"
 BIAS_EXP, BIAS_FULL, BIAS_BUST = "/windows/e058_existing", "/windows/full_cycle", "/windows/bust"
 BIAS_V = "/overall/median_signed_log_error"
@@ -1076,6 +1077,44 @@ def mm_sensitivity(c: Ctx) -> list[Seg]:
             "PA missing middle near ", c.n("rev1", "/near/pa_missing_middle", "int"), " and ", Lit("ref", "HB 2185"), " near ",
             c.n("rev1", "/near/pa_hb2185", "int"), " (New Hampshire missing middle near ", c.n("rev1", "/near/nh_missing_middle", "int"),
             "), ", SENS_TAIL]
+
+
+def _e191_ok(c: Ctx) -> None:
+    """D-347: the note below states a stop; refuse to write it if the readings say otherwise."""
+    e = c.s["e191"]
+    if (e.v("/experiment") != "E-191" or e.v("/development_gate") != "stop" or e.v("/loco_beats_freeze3")
+            or not e.v("/folds/portland_rip_2020/chosen") < e.v("/production_rate")
+            or sorted(e.v("/folds/portland_rip_2020/fit_on")) != ["austin_home_2023", "mpls_2040_2019"]):
+        raise BriefError(f"{E191} no longer reads as a stop with Minneapolis and Austin below freeze-3's rate: rewrite the D-347 note")
+
+
+def e191_note(c: Ctx, short: bool = False) -> list[Seg]:
+    """D-347 (Paul, 2026-11-08, "1, then what's next"): beside the D-287 note, E-191 closed at its development gate.
+    Every number from validation/accuracy/e191/dev_readings.json; the rate Minneapolis and Austin point to is the
+    Portland fold's choice (fitted on those two cases). short: the same meaning in fewer words, for the Policy
+    Scenario Comparison's page limit (R16)."""
+    _e191_ok(c)
+    if short:
+        return ["Refit (", Lit("ref", "E-191"), ", ", Lit("ref", "D-347"), "; stopped): ", Lit("e191", "freeze-3"), "'s rate stays; held out, "
+                "a refit did not beat it. Minneapolis and Austin point to a rate a quarter lower (",
+                c.n("e191", "/folds/portland_rip_2020/chosen", "exact"), " against ", c.n("e191", "/production_rate", "exact"),
+                "); Portland's starting forecast alone runs above its actual."]
+    return ["Refit (", Lit("ref", "E-191"), ", ", Lit("ref", "D-347"), "; stopped, not adopted): a refit of the uptake rate on the "
+            "three tuning cases did not beat ", Lit("e191", "freeze-3"), " when each case was held out, so ", Lit("e191", "freeze-3"),
+            "'s rate stays. Two of the three cases (Minneapolis, Austin) point to a rate about a quarter lower (",
+            c.n("e191", "/folds/portland_rip_2020/chosen", "exact"), " against ", c.n("e191", "/production_rate", "exact"), " homes per ",
+            Lit("e191", "1,000 eligible lots"), " a year). In Portland the starting forecast before any reform effect already runs above "
+            "the actual count, so the rate alone cannot close its gap."]
+
+
+def e191_plain(e: dict) -> str:
+    """D-347: the same note as plain text (the calibration card is JSON, not an anchored document)."""
+    assert e["development_gate"] == "stop" and not e["loco_beats_freeze3"]
+    return ("Refit (E-191, D-347; stopped, not adopted): a refit of the uptake rate on the three tuning cases did not beat freeze-3 "
+            "when each case was held out, so freeze-3's rate stays. Two of the three cases (Minneapolis, Austin) point to a rate about "
+            f"a quarter lower ({fmt_exact(e['folds']['portland_rip_2020']['chosen'])} against {fmt_exact(e['production_rate'])} homes "
+            "per 1,000 eligible lots a year). In Portland the starting forecast before any reform effect already runs above the actual "
+            "count, so the rate alone cannot close its gap.")
 
 
 def mm_sensitivity_cell(c: Ctx) -> list[Seg]:
@@ -2059,7 +2098,8 @@ PSC_HTML = f"{GEN}/policy-scenario-comparison/comparison.html"
 PSC_RELS = {"run": f"{RUNS}/pa.json", "nh": f"{RUNS}/nh.json", "hb2186": f"{RUNS}/pa_hb2186.json", "sb1346": f"{RUNS}/pa_sb1346.json",
             "hb2185": f"{RUNS}/pa_hb2185.json", "bill_hb2186": "bills/definitions/hb2186.json", "bill_sb1346": "bills/definitions/sb1346.json",
             "bill_hb2185": "bills/definitions/hb2185.json", "bill_hb2155": "bills/definitions/hb2155.json", "cycle": CYCLE, "dur": DUR,
-            "card": CARD, "power": POWER, "k1": K1, "e166": E166, "e074": E074, "reach": REACH, "med": MED, "rev1": REV1}
+            "card": CARD, "power": POWER, "k1": K1, "e166": E166, "e074": E074, "reach": REACH, "med": MED, "rev1": REV1,
+            "e191": E191}
 # Confidence labels follow the app's published display rules (D-174) and the committed validation results; they are read
 # here as words, not numbers.
 DISPLAY_RULES = "app/display_rules.json"
@@ -2159,7 +2199,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
                      [confidence(c, "run", inc[k], k)], [*mm_caution(c), " ", *mm_alternative_row(c)] if k == "missing_middle_benchmark" else
                      [PSC_NOTES[k], " ", *fee_basis(c, "run")] if k == "fee_benchmark" else [PSC_NOTES[k]]])
     doc.add("table", [["Rank"], ["Benchmark"], ["Pennsylvania"], ["New Hampshire"], ["Confidence (Pennsylvania)"], ["Note"]], rows)
-    doc.add("p", mm_sensitivity(c))  # D-287: full width (R16)
+    doc.add("p", [*mm_sensitivity(c), " ", *e191_note(c, short=True)])  # D-287: full width (R16); D-347: the E-191 note beside it
     doc.add("p", ["Ranked by the Pennsylvania central estimate. " + (
         "New Hampshire's order is the same." if order_nh == order else
         "In New Hampshire: " + ", ".join(name(k).removeprefix("the ").removesuffix(" benchmark") for k in order_nh) + ".")

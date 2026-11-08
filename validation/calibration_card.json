@@ -1198,5 +1198,24 @@
    "county_rows": 2943,
    "states": 50
   }
+ },
+ "missing_middle_uptake_refit": {
+  "decision": "D-347",
+  "experiment": "E-191",
+  "status": "stopped at the development gate; not registered, not scored; Spokane not used",
+  "statement": "Refit (E-191, D-347; stopped, not adopted): a refit of the uptake rate on the three tuning cases did not beat freeze-3 when each case was held out, so freeze-3's rate stays. Two of the three cases (Minneapolis, Austin) point to a rate about a quarter lower (1.5 against 2 homes per 1,000 eligible lots a year). In Portland the starting forecast before any reform effect already runs above the actual count, so the rate alone cannot close its gap.",
+  "source": "validation/accuracy/e191/dev_readings.json",
+  "readings": {
+   "full_fit": 0.3,
+   "loco_mean_wis_log": 0.7588,
+   "freeze3_mean_wis_log": 0.6835,
+   "fold_choices": {
+    "mpls_2040_2019": 0.05,
+    "portland_rip_2020": 1.5,
+    "austin_home_2023": 0.15
+   },
+   "development_gate": "stop"
+  },
+  "beside": "D-287 (validation/revision1/sensitivity.json)"
  }
 }

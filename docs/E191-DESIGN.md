@@ -1,6 +1,8 @@
-# E-191: missing-middle uptake refit (design and development readings; NOT registered)
+# E-191: missing-middle uptake refit (design and development readings; closed, NOT registered)
 
-**Status (2026-11-08, D-346): not registered. Nothing is scored, no seal is opened, production is unchanged.** The design below was written, and its development rule coded in `pipeline/e191_uptake.py`, before any development run. The development gate it sets returned **STOP**, so no registration file was written and the sealed Spokane case is not requested. The rule was written before the runs but not committed before them; this is disclosed. Paul decides what happens next (section 8).
+**Status (2026-11-08, D-347): closed. Stopped at the development gate; not registered, not scored; Spokane not spent and kept in reserve; freeze-3's rate stays.** Paul chose option 1 of section 8 ("1, then what's next"; D-347). A disclosure line now sits beside the D-287 sensitivity note (Model and Assumptions limit 66, the Model and Assumptions Overview, the Policy Scenario Comparison and the calibration card), every number from `validation/accuracy/e191/dev_readings.json`. The earlier status follows, as written.
+
+*Earlier status (D-346):* not registered. Nothing is scored, no seal is opened, production is unchanged. The design below was written, and its development rule coded in `pipeline/e191_uptake.py`, before any development run. The development gate it sets returned **STOP**, so no registration file was written and the sealed Spokane case is not requested. The rule was written before the runs but not committed before them; this is disclosed. Paul decides what happens next (section 8).
 
 Records: `validation/accuracy/e191/dev_readings.json` (development readings, recomputed by `tests/python/test_e191.py`), `validation/accuracy/e191/posthoc.json` (post hoc, labelled so). Code: `pipeline/e191_uptake.py`, `cli/e191-candidate.ts` (the opt-in flag `--e191-mm-rate`, off by default).
 
@@ -76,6 +78,8 @@ It is a 2-4 unit reform case, and it is the only unseen historical one left. Thr
 Spending Spokane on a candidate whose development gate says STOP would use the last unseen case on a change the tuning cases do not support.
 
 ## 8. For Paul
+
+**Decided (D-347): option 1, close.**
 
 1. **Close:** keep freeze-3; record E-191 as not registered (development gate STOP). The existing disclosure (limit 66, D-287) stands.
 2. **Redesign:** a new registration that leaves out cases whose no-reform baseline already runs above the actual (Portland), stated as post hoc; it would test a rate near 1.5 on Spokane once, labelled not fully blind.

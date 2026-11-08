@@ -6895,9 +6895,10 @@
    "title": "Missing-middle uptake refit: one rate (mm_portland_rate_per_1000) estimated on the three tuning cases, to be confirmed once on the sealed Spokane case",
    "hypothesis": "A single shared mature rate, estimated on Minneapolis, Portland and Austin (BPS 2-4 units, production settings, start level and anchor fixed), carries from case to case better than freeze-3's rate of 2.",
    "change": "None to production. Opt-in flag cli/run.ts --e191-mm-rate (cli/e191-candidate.ts, stamped 'E-191 candidate arm, not production'); harness pipeline/e191_uptake.py; design note docs/E191-DESIGN.md; development readings validation/accuracy/e191/dev_readings.json; post hoc validation/accuracy/e191/posthoc.json.",
-   "decisions": "D-346",
-   "decision": "not registered",
-   "note": "Not registered: the development gate written before any run returned STOP. Full fit r* 0.3 (inside the grid, mean WIS on log(units + 1) 0.522 vs freeze-3 0.684), but the Minneapolis fold sits at the grid floor 0.05 and leave-one-case-out is worse than freeze-3 (0.759 vs 0.684). Nothing scored; no seal opened; Spokane not requested. Post hoc (decides nothing): without Portland, r* 1.5, leave-one-case-out 0.261 vs 0.271. For Paul (docs/E191-DESIGN.md section 8)."
+   "decisions": "D-346, D-347",
+   "decision": "stopped at development gate, not registered, not scored; Spokane not spent",
+   "note": "Closed (D-347, Paul 2026-11-08: option 1, close). Stopped at the development gate written before any run; not registered, not scored; Spokane not spent and kept in reserve; freeze-3 rate kept. Readings (validation/accuracy/e191/dev_readings.json): full fit 0.3; leave-one-case-out mean 0.759 against freeze-3's 0.684 (WIS on log(units + 1)); one fold (Minneapolis) at the grid floor 0.05, so the rate is not identified. POST HOC (validation/accuracy/e191/posthoc.json; chosen after the result, decides nothing): without Portland the fit is 1.5, leave-one-case-out 0.261 against 0.271. Disclosed beside D-287 (Model and Assumptions limit 66).",
+   "closed": "2026-11-08"
   }
  ]
 }
