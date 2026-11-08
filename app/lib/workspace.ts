@@ -20,8 +20,8 @@ export const GEO_KINDS: { id: GeoKind; label: string; one: string }[] = [
   { id: "house", label: "House district", one: "House district" },
   { id: "senate", label: "Senate district", one: "Senate district" },
 ];
-export type PolicyId = "current" | "hb2186" | "sb1346" | "hb2185" | "adu" | "middle" | "parking" | "tod" | "fees";
-export const POLICIES: PolicyId[] = ["current", "hb2186", "sb1346", "hb2185"];
+export type PolicyId = "current" | "hb2186" | "sb1346" | "hb2185" | "hb2155" | "adu" | "middle" | "parking" | "tod" | "fees" | "fees_documented";
+export const POLICIES: PolicyId[] = ["current", "hb2186", "sb1346", "hb2185", "hb2155", "middle", "tod", "fees", "fees_documented"];
 /** Policies per workspace state (Phase D): Pennsylvania's library bills; New Hampshire's benchmark runs. */
 export const POLICIES_BY_STATE: Record<string, PolicyId[]> = { PA: POLICIES, NH: ["current", "adu", "middle", "parking", "tod", "fees"] };
 export const FIRST_YEAR = 1990;

@@ -34,7 +34,11 @@ import { assertNoMaskedBundles } from "./no-inspection-check.ts";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const OUT = join(ROOT, "app", "public", "bundles", "pa", "workspace.json");
 const ECON: Economy[] = ["typical", "expansion", "downturn"];
-export const WORKSPACE_BILLS = ["hb2186", "sb1346", "hb2185"] as const;
+/** The library bills (each with its own published run) and, since Phase F (D-350), the contest benchmark presets and
+ *  HB 2155 that the published current-law run carries (missing middle, transit, fees, parking). */
+export const WORKSPACE_BILLS = ["hb2186", "sb1346", "hb2185", "hb2155", "middle", "tod", "fees", "fees_documented"] as const;
+/** Bundle runs with a committed yearly block (validation/yearly/pa_<run>_yearly_outputs.json). */
+export const WORKSPACE_RUNS = ["current", "hb2186", "sb1346", "hb2185"] as const;
 
 type Json = Record<string, unknown>;
 type Q = [number, number, number];
@@ -251,7 +255,7 @@ export function buildWorkspace(outputsDir: string) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1] && process.argv.includes("--extract-yearly")) {
   const dir = process.argv[process.argv.indexOf("--extract-yearly") + 1]!;
-  for (const key of ["current", ...new Set(WORKSPACE_BILLS)]) {
+  for (const key of WORKSPACE_RUNS) {
     const y = extractYearly(key, join(dir, `pa-${key}`, "run_42.json"));
     writeFileSync(join(ROOT, yearlyBlockPath(key)), JSON.stringify(y) + "\n");
     console.log(`wrote ${yearlyBlockPath(key)}: run ${y.run_id}`);

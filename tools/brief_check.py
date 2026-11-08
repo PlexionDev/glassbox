@@ -739,6 +739,14 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
     problems += fp
     stats["numbers"] += fnum
     stats["files"] += 1 if fnum else 0
+    lp, lnum = levers_problems(root)
+    problems += lp
+    stats["numbers"] += lnum
+    stats["files"] += 1 if lnum else 0
+    ap, anum = accuracy_problems(root)
+    problems += ap
+    stats["numbers"] += anum
+    stats["files"] += 1 if anum else 0
     if not gen.exists():
         return problems, stats
     problems += panel_problems(root)
@@ -1050,6 +1058,170 @@ def workspace_problems(root: Path) -> tuple[list[str], int]:
                 n += 3
             if [h["state"][t][i] for t in types] != [sum(v[k] for v in rows.values()) for k in range(3)]:
                 probs.append(f"{HISTORY}: state {y} is not the sum of the county file")
+    return probs, n
+
+
+# --------------------------------------------------------------------------- live levers and accuracy (R14, Phase F, D-350)
+LEVERS = "app/public/bundles/pa/levers.json"
+ACCURACY = "app/public/bundles/accuracy.json"
+
+
+def _walk_cites(x, where: str, out: list) -> None:
+    if isinstance(x, dict) and {"run", "ptr", "q"} <= x.keys():
+        out.append((where, x))
+        return
+    if isinstance(x, dict):
+        for k, v in x.items():
+            _walk_cites(v, f"{where}/{k}", out)
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            _walk_cites(v, f"{where}/{i}", out)
+
+
+def levers_problems(root: Path) -> tuple[list[str], int]:
+    """The live-lever extract (app/scripts/build-levers.ts): every cite { run, ptr, q } holds ordered P10 <= P50 <= P90
+    integer triples of a recorded lever run with the published runs' model hash; each official run reproduces the
+    published figures (every cite at a pointer workspace.json also cites for that published run is equal, and its state
+    five-year figures equal the PA answer bundle's); the held-out error of the straight-line estimate is recomputed from
+    the cites. Where the run files are present (GLASSBOX_LEVER_OUTPUTS, else <root>/outputs), each file's SHA-256 and
+    every cite are checked against them. Returns (problems, numbers checked)."""
+    import hashlib
+    import os
+    path = root / LEVERS
+    if not path.is_file():
+        return [], 0
+    doc = json.loads(path.read_text())
+    probs: list[str] = []
+    n = 0
+    pa = json.loads((root / "app/public/bundles/pa/answers.json").read_text())
+    if doc.get("model_code_sha256") != pa["runs"]["current"]["model_code_sha256"]:
+        probs.append(f"{LEVERS}: model code hash differs from the published runs'")
+    runs = doc["runs"]
+    cites: list = []
+    _walk_cites(doc["blocks"], "/blocks", cites)
+
+    def ok(t) -> bool:
+        return isinstance(t, list) and len(t) == 3 and all(isinstance(v, int) for v in t) and t[0] <= t[1] <= t[2]
+
+    for where, c in cites:
+        series = c["q"] if c["q"] and isinstance(c["q"][0], list) else [c["q"]]
+        if c["run"] not in runs or not all(ok(t) for t in series) or not where.startswith(f"/blocks/{c['run']}/"):
+            probs.append(f"{LEVERS}: {where}: not ordered P10/P50/P90 triples of its own recorded run")
+            continue
+        n += 3 * len(series)
+    # official runs reproduce the published runs
+    ws = json.loads((root / "app/public/bundles/pa/workspace.json").read_text())
+    wcites: list = []
+    _walk_cites({k: v for k, v in ws.items() if k != "runs"}, "", wcites)
+    published = {"official_current": "current", "official_hb2186": "hb2186", "official_sb1346": "sb1346", "official_hb2185": "hb2185"}
+    for oid, key in published.items():
+        mine = {c["ptr"]: c["q"] for w, c in cites if c["run"] == oid}
+        compared = 0
+        for _, c in wcites:
+            if c["run"] == key and c["ptr"] in mine:
+                compared += 1
+                if mine[c["ptr"]] != c["q"]:
+                    probs.append(f"{LEVERS}: {oid} {c['ptr']} differs from the published run {key}")
+        if not compared:
+            probs.append(f"{LEVERS}: {oid}: nothing compared with the published run {key}")
+    for ch in pa["choices"]:
+        oid = "official_current" if ch["run"] == "current" else f"official_{ch['run']}"
+        b = doc["blocks"].get(oid, {}).get(ch["scenario"])
+        if not b:
+            continue
+        for e, cond in ch["conditions"].items():
+            got = (b["state"]["added_five_year"].get(e) or {}).get("q")
+            want = [cond["five_year"]["p10"], cond["five_year"]["p50"], cond["five_year"]["p90"]]
+            if got != want:
+                probs.append(f"{LEVERS}: {oid} {ch['scenario']} {e} differs from the answer bundle's {ch['id']}")
+    # the straight-line estimate's held-out error, recomputed
+    for lever, e in doc.get("emulator", {}).items():
+        mx = [0.0, 0.0, 0.0]
+        for c in e["checks"]:
+            a, b = c["between"]
+            va, vb = runs[a]["settings"][lever], runs[b]["settings"][lever]
+            t = 0 if vb == va else (c["value"] - va) / (vb - va)
+            A, B, H = (doc["blocks"][r][c["scenario"]] for r in (a, b, c["run"]))
+            qa, qb, qh = (x["state"]["added_five_year"]["typical"]["q"] for x in (A, B, H))
+            est = [qa[i] + (qb[i] - qa[i]) * t for i in range(3)]
+            if qh != c["full_state"] or any(abs(est[i] - c["estimate_state"][i]) > 0.051 for i in range(3)):
+                probs.append(f"{LEVERS}: emulator {lever} {c['run']} {c['scenario']}: estimate or full run differs from the cites")
+            rel = [0 if qh[i] == 0 else (est[i] - qh[i]) / qh[i] for i in range(3)]
+            if any(abs(rel[i] - c["rel_error_state"][i]) > 1e-4 for i in range(3)):
+                probs.append(f"{LEVERS}: emulator {lever} {c['run']}: relative error differs")
+            ab = sorted(abs((A["counties"][g]["q"][1] + (B["counties"][g]["q"][1] - A["counties"][g]["q"][1]) * t) - H["counties"][g]["q"][1]) for g in H["counties"])
+            if abs(ab[(len(ab) - 1) // 2] - c["county_p50_median_abs_error"]) > 0.051 or abs(ab[-1] - c["county_p50_max_abs_error"]) > 0.051:
+                probs.append(f"{LEVERS}: emulator {lever} {c['run']}: county error differs")
+            mx = [max(mx[i], abs(c["rel_error_state"][i])) for i in range(3)]
+            n += 3
+        if any(abs(mx[i] - e["max_abs_rel_error_state"][i]) > 1e-9 for i in range(3)):
+            probs.append(f"{LEVERS}: emulator {lever}: largest error differs from its checks")
+    # against the run files, where present
+    outputs = Path(os.environ.get("GLASSBOX_LEVER_OUTPUTS") or (root / "outputs"))
+    loaded: dict = {}
+    for rid, rec in runs.items():
+        f = outputs / rec["path"]
+        if not f.is_file():
+            if os.environ.get("GLASSBOX_LEVER_OUTPUTS"):
+                probs.append(f"{LEVERS}: run {rid} missing from {outputs}")
+            continue
+        raw = f.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != rec["sha256"]:
+            probs.append(f"{LEVERS}: run {rid} SHA-256 differs in {outputs}")
+            continue
+        loaded[rid] = json.loads(raw)
+    for where, c in cites:
+        d = loaded.get(c["run"])
+        if d is None:
+            continue
+        try:
+            v = pointer_get(d, c["ptr"])
+        except (KeyError, IndexError):
+            probs.append(f"{LEVERS}: {where}: pointer {c['ptr']} not in run {c['run']}")
+            continue
+        vv = v if isinstance(v, list) else [v]
+        series = c["q"] if c["q"] and isinstance(c["q"][0], list) else [c["q"]]
+        if [[x["p10"], x["p50"], x["p90"]] for x in vv] != series:
+            probs.append(f"{LEVERS}: {where} differs from run {c['run']} at {c['ptr']}")
+    return probs, n
+
+
+def accuracy_problems(root: Path) -> tuple[list[str], int]:
+    """The accuracy extract (app/scripts/build-accuracy.ts): the calibration card must have the recorded SHA-256 and
+    every copied field must equal the card at the item's pointer. Returns (problems, numbers checked)."""
+    import hashlib
+    path = root / ACCURACY
+    if not path.is_file():
+        return [], 0
+    doc = json.loads(path.read_text())
+    sp = root / doc["source"]["path"]
+    if not sp.is_file() or hashlib.sha256(sp.read_bytes()).hexdigest() != doc["source"]["sha256"]:
+        return [f"{ACCURACY}: source {doc['source']['path']} missing or changed"], 0
+    card = json.loads(sp.read_text())
+    probs: list[str] = []
+    n = 0
+
+    def count(x) -> int:
+        if isinstance(x, bool) or x is None:
+            return 0
+        if isinstance(x, (int, float)):
+            return 1
+        if isinstance(x, dict):
+            return sum(count(v) for v in x.values())
+        if isinstance(x, list):
+            return sum(count(v) for v in x)
+        return 0
+
+    for it in doc["items"]:
+        try:
+            s = pointer_get(card, it["ptr"])
+        except (KeyError, IndexError):
+            probs.append(f"{ACCURACY}: {it['id']}: pointer {it['ptr']} not in the card")
+            continue
+        for k, v in it["value"].items():
+            if s.get(k) != v:
+                probs.append(f"{ACCURACY}: {it['id']} {k} differs from the card")
+        n += count(it["value"])
     return probs, n
 
 

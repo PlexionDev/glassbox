@@ -165,9 +165,10 @@ test("D-320 follow-up: judgment sensitivity is statewide only, so a county label
   assert.equal(judgmentScope(f, { kind: "state", id: null }).statewide, false);
   const c = judgmentScope(f, { kind: "county", id: "42003" });
   assert.equal(c.statewide, true);
-  assert.match(c.heading, /^statewide sensitivity \(L8 for Pennsylvania\)$/);
-  assert.match(c.column, /Statewide L8 median for Pennsylvania/);
-  assert.match(c.note ?? "", /not comparable with the county's L8/);
+  // Phase F (D-350): the same labels in plain words (the stack's L8 is "the last step"; the code stays in the sources view)
+  assert.match(c.heading, /^statewide sensitivity \(lots left after the last step, for Pennsylvania\)$/);
+  assert.match(c.column, /Statewide median of lots left after the last step, for Pennsylvania/);
+  assert.match(c.note ?? "", /not comparable with the county's lots left after the last step/);
   // the figures in the table are the state's, of another size than the county's own L8
   const l8 = (geo: { kind: "county" | "state"; id: string | null }) => {
     const p = funnelFor(f, geo, "hb2186");

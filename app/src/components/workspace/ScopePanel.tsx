@@ -10,6 +10,7 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { formatCount } from "../../../lib/stats.ts";
 import { MAP_LEVELS, MEASURES, NOT_AVAILABLE, classify, formatShare, rankRows, searchPlaces, type AreaRow, type MapLevel, type Measure, type Place, type StateAbbr } from "../../../lib/scope.ts";
+import { PanelSources } from "./Sources.tsx";
 import { WorkspaceMap, type GFC, type WsGeo } from "./WorkspaceMap.tsx";
 
 const SHOW = 12;
@@ -123,7 +124,8 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
           </div>
           {ranked.length > SHOW && <button type="button" className="ws-more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? `Show the top ${SHOW}` : `Show all ${ranked.length}`}</button>}
           {share && <p className="ws-note">Share change: the added-homes median over the current-path median (display arithmetic on two published medians). The runs carry no range for the share, so none is shown.</p>}
-          <p className="ws-src">Source: {source}. Hover a figure for its file and pointer.</p>
+          <p className="ws-note">Hover a figure for its file and pointer.</p>
+          <PanelSources panel="ranked" lines={[`Source: ${source}`]} />
         </div>
       </div>
     </div>

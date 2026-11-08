@@ -65,7 +65,8 @@ test("selecting a county or district changes every panel's source path", () => {
 
 test("the workspace screen prints each panel's scoped source and wires the map, place list and ranked list to the scope", () => {
   const ui = readFileSync(join(ROOT, "app", "src", "components", "workspace", "Workspace.tsx"), "utf8");
-  for (const p of PANELS) assert.match(ui, new RegExp(`scopedSrc\\(src\\.${p}\\)`), p);
+  // Phase F (D-350): each panel's scoped source sits behind its "Show sources" toggle (hidden, not removed)
+  for (const p of PANELS) assert.match(ui, new RegExp(`read\\(src\\.${p}\\)`), p);
   assert.match(ui, /onPickArea=\{onPickArea\}/);
   assert.match(ui, /onPickPlace=/);
   const sp = readFileSync(join(ROOT, "app", "src", "components", "workspace", "ScopePanel.tsx"), "utf8");
