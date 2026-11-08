@@ -54,6 +54,11 @@ REGION = {**{s: "Northeast" for s in ("09", "23", "25", "33", "44", "50", "34", 
 SIZE_EDGES = (20, 100, 1000)
 SHARE_CAP = 1.25  # guard G-D: the estimated share is clipped here (registration guards.G-D)
 M_DIST, M_NOWORSE = "county_coverage80_distance_points", "county_coverage80_no_worse_points"  # D-207 bins on the as-of five-year total 2021-2025
+# Carried by every result, dry run included, and printed by the scorer (coordinator, 2026-11-07).
+NOT_FULLY_BLIND = ("NOT FULLY BLIND. The D-336 county ranges were adopted after the E-188 result was known and after the "
+                   "D-336 diagnostic on the spent E-188 rows. This is a check of ranges chosen with that knowledge, not an "
+                   "independent confirmation. State-level readings are also not fully blind (D-339): earlier experiments "
+                   "read April 2026 state year-to-date files.")
 
 
 def size_band(t5: float) -> str:
@@ -430,6 +435,7 @@ def score(root: Path, mode: str, fixture: Path | None) -> dict:
     obs = parse_outcomes(root, mode, files)
     res = {"experiment": "E-189", "decision": json.loads((root / U.UNLOCK).read_text())["decision"], "mode": mode,
            "label": "one partial year, one period: at most consistent or inconsistent with the registered bar",
+           "not_fully_blind": NOT_FULLY_BLIND,
            "registration_sha256": U.sha(root / U.REGISTRATION), "protocol_sha256": U.sha(root / U.PROTOCOL), "unlock_sha256": unlock_sha,
            "start_marker": {"file": U.STARTED, "sha256": U.sha(root / U.STARTED), "commit": mc},
            "outcome": files, "masked_states_dropped": obs["masked_states_dropped"]}
@@ -488,25 +494,29 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
         _git(clone, "fetch", "-q", "origin", check=True)
         _git(clone, "branch", "-q", f"--set-upstream-to=origin/{INTEGRATION}", branch, check=True)
         step("clone, bare remote, branch tracks origin/phase3/cross-validation", True)
-        # dummy D-336 arm (freeze-3 quantiles widened in log space: synthetic), dummy audit, both frozen like the real ones
+        # the D-336 arm: the real frozen forecast when the repository has it (a forecast, not an outcome) and its ledger
+        # row; otherwise a dummy (freeze-3 quantiles widened in log space: synthetic), frozen like the real one
         f3 = json.loads((clone / F.forecast_path("freeze3")).read_text())
-        d = json.loads(json.dumps(f3)) | {"arm": "d336", "dry_run_dummy": "synthetic: freeze-3 quantiles widened by 1.2 in log(x + 1) about the median"}
-        for blk in (d["counties"], d["states"]):
-            for v in blk.values():
-                for y in F.YEARS:
-                    m = math.log1p(v[y]["p50"])
-                    v[y] = {k: round(math.expm1(m + 1.2 * (math.log1p(x) - m)), 2) for k, x in v[y].items()}
-        (clone / F.forecast_path("d336")).write_text(json.dumps(d, sort_keys=True) + "\n")
-        F.append_ledger("d336", clone)
-        # the clone's copy of the registration gets dummy G-E readings, its G-F dry_run_commit (the cloned commit) and
-        # status REGISTERED, so the shared unlock lints and accepts it there; the repository's registration is untouched
+        d336_arm = "real" if (clone / F.forecast_path("d336")).is_file() and F.ledger_row("d336", clone) else "dummy"
+        if d336_arm == "dummy":
+            d = json.loads(json.dumps(f3)) | {"arm": "d336", "dry_run_dummy": "synthetic: freeze-3 quantiles widened by 1.2 in log(x + 1) about the median"}
+            for blk in (d["counties"], d["states"]):
+                for v in blk.values():
+                    for y in F.YEARS:
+                        m = math.log1p(v[y]["p50"])
+                        v[y] = {k: round(math.expm1(m + 1.2 * (math.log1p(x) - m)), 2) for k, x in v[y].items()}
+            (clone / F.forecast_path("d336")).write_text(json.dumps(d, sort_keys=True) + "\n")
+            F.append_ledger("d336", clone)
+        # the clone's copy of the registration gets dummy G-E readings where none are numeric yet, its G-F dry_run_commit
+        # (the cloned commit) and status REGISTERED, so the shared unlock lints and accepts it there; the repository's
+        # registration is untouched
         reg = U.registration(clone)
         for row in reg["guards"]["G-E"]["component_audit"]:
-            row["readings"] = {k: 0.0 for k in row["readings"]}
+            row["readings"] = {k: (x if isinstance(x, (int, float)) and not isinstance(x, bool) else 0.0) for k, x in row["readings"].items()}
         reg["guards"]["G-F"]["dry_run_commit"] = head
         reg["status"] = "REGISTERED (dry-run clone copy with dummy G-E readings; never in the repository)"
         (clone / U.REGISTRATION).write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
-        rc = commit_push(clone, [F.forecast_path("d336"), F.LEDGER, U.REGISTRATION], "E-189 dry run: dummy D-336 forecast and registration copy", branch)
+        rc = commit_push(clone, [F.forecast_path("d336"), F.LEDGER, U.REGISTRATION], f"E-189 dry run: {d336_arm} D-336 forecast and registration copy", branch)
         step("commit and push through the hooks (Rules Gate with gitleaks and the R20 lint)", True, rc)
         bad = subprocess.run(["uv", "run", "--frozen", "python", "-m", "pipeline.e189_unlock", "check", "dry_run"], cwd=clone, capture_output=True, text=True)
         step("unlock refused before the review record and unlock exist", bad.returncode != 0, bad.stdout[-400:])
@@ -541,9 +551,10 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
                "what": "pipeline/e189_score.py dry-run: the full scoring path on a dummy dataset in a throwaway clone with a bare remote",
                "code_manifest": {rel: U.sha(root / rel) for rel in U.CODE_MANIFEST},
                "forecast_freeze3_sha256": U.sha(root / F.forecast_path("freeze3")), "shares_sha256": U.sha(root / U.SHARES),
+               "d336_arm": d336_arm, **({"forecast_d336_sha256": U.sha(root / F.forecast_path("d336"))} if d336_arm == "real" else {}),
                "registration_sha256": U.sha(root / U.REGISTRATION),
                "dummy_result": {"month": res["month"], "rows": res["rows"], "primary": res["readings"]["primary"],
-                                "protocol_v2_result": res["readings"]["protocol_v2_result"]},
+                                "protocol_v2_result": res["readings"]["protocol_v2_result"], "not_fully_blind": res.get("not_fully_blind")},
                "steps": steps}
         return rec
     finally:
@@ -560,7 +571,7 @@ def main() -> int:
     a = ap.parse_args()
     if a.cmd == "score":
         res = score(ROOT, a.mode, Path(a.fixture) if a.fixture else None)
-        print(f"wrote {U.RESULT}: primary reading {res['readings']['primary']}; protocol v2 {res['readings']['protocol_v2_result']}", file=sys.stderr)
+        print(f"{NOT_FULLY_BLIND}\nwrote {U.RESULT}: primary reading {res['readings']['primary']}; protocol v2 {res['readings']['protocol_v2_result']}", file=sys.stderr)
         return 0
     rec = dry_run(ROOT, a.keep)
     (ROOT / U.DRY_RUN).write_text(json.dumps(rec, indent=1) + "\n")

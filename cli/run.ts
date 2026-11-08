@@ -1157,15 +1157,23 @@ async function main(): Promise<void> {
     if (baseline.counties.some((c, i) => c.geoid !== input.counties[i]!.geoid)) throw new Error("--e189-forecast: county order differs from the input");
     const sy = stateYears(yd, baseline.years.length, draws);
     const rnd = (o: Record<string, number>) => Object.fromEntries(Object.entries(o).map(([k, x]) => [k, Math.round(x * 100) / 100]));
+    // D-341: with the D-336 layer on, a county's quantiles are those of its D-336 range draws with freeze-3's P50 in the
+    // middle (as published, d336Range); the state's stay freeze-3's (per-draw sums of the freeze-3 draws). Off: freeze-3's.
+    const alt = baseline.d336?.countyYearDraws;
+    if (baseline.d336 && !alt) throw new Error("--e189-forecast: D-336 county year draws missing");
+    const countyQ = (i: number, h: number) => {
+      const f3 = quantiles(yd[i]![h]!);
+      return alt ? { ...quantiles(alt[i]![h]!), p50: f3.p50! } : f3;
+    };
     const doc = {
       experiment: "E-189", decision: "D-337", state_fips: stateFips, last_data_year: lastDataYear, years: baseline.years,
       draws, seed, method: baseline.method,
       model_code_sha256: (() => { const h = createHash("sha256"); for (const f of readdirSync("model/src").filter((n) => n.endsWith(".ts")).sort()) h.update(readFileSync(`model/src/${f}`)); return h.digest("hex"); })(),
-      settings: { first_report_year: FIRST_REPORT_YEAR, baseline_e188: values["baseline-e188"] ?? null, pins: pins.map(([id, x]) => `${id}=${x}`) },
+      settings: { first_report_year: FIRST_REPORT_YEAR, baseline_e188: values["baseline-e188"] ?? null, pins: pins.map(([id, x]) => `${id}=${x}`), ...(alt ? { ranges: "d336_counties_freeze3_state" } : {}) },
       state: Object.fromEntries(baseline.years.map((y, h) => [String(y), rnd(quantiles(sy[h]!))])),
       // county type (model/src/eligibility.ts rule) and the as-of five-year total (data years last-4..last; the size band input)
       counties: Object.fromEntries(baseline.counties.map((c, i) => [c.geoid, { type: countyType(c.geoid), t5: input.counties[i]!.units.slice(-5).reduce((a, b) => a + b, 0),
-        ...Object.fromEntries(baseline.years.map((y, h) => [String(y), rnd(quantiles(yd[i]![h]!))])) }])),
+        ...Object.fromEntries(baseline.years.map((y, h) => [String(y), rnd(countyQ(i, h))])) }])),
     };
     mkdirSync(resolve(E189_OUT, ".."), { recursive: true });
     writeFileSync(E189_OUT, JSON.stringify(doc) + "\n");

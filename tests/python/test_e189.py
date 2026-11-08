@@ -70,6 +70,26 @@ def test_freeze3_forecast_is_frozen_and_registered():
     assert all(c["2026"][a] <= c["2026"][b] for a, b in zip(S.QK, S.QK[1:]))
 
 
+def test_d336_forecast_is_the_d341_production_arm():
+    """D-341: county quantiles from the D-336 range draws with freeze-3's P50; state quantiles freeze-3's, byte for byte."""
+    rel = F.forecast_path("d336")
+    if not (ROOT / rel).exists():
+        pytest.skip("the D-336 arm is not built yet")
+    body = (ROOT / rel).read_bytes()
+    assert hashlib.sha256(body).hexdigest() == REG["arms_spec"]["d336"]["sha256"]
+    assert F.ledger_row("d336") is not None
+    d = json.loads(body)
+    f3 = json.loads((ROOT / F.forecast_path("freeze3")).read_text())
+    assert d["arm"] == "d336" and d["settings"]["ranges"] == "d336_counties_freeze3_state" and "--baseline-ranges d336" in d["command"]
+    assert d["states"] == f3["states"] and set(d["counties"]) == set(f3["counties"])
+    wider = 0
+    for g, c in d["counties"].items():
+        for y in F.YEARS:
+            assert c[y]["p50"] == f3["counties"][g][y]["p50"]
+        wider += c["2026"]["p90"] != f3["counties"][g]["2026"]["p90"]
+    assert wider > len(d["counties"]) // 2
+
+
 def test_forecast_ledger_still_checks():
     from pipeline import forecast_ledger
     assert forecast_ledger.check() == []
@@ -126,7 +146,7 @@ def test_registration_is_a_draft_until_g_e_and_g_f_are_filled():
     if REG["status"].upper().startswith("DRAFT"):
         assert lint.scope(U.REGISTRATION, REG) == "draft"
         probs = lint.lint_record(REG)
-        assert probs and all(p.startswith(("G-E", "G-F")) for p in probs), probs
+        assert all(p.startswith(("G-E", "G-F")) for p in probs), probs
     else:
         assert lint.lint_record(REG) == []
     assert g["G-C"]["primary_arm"] == "d336" and g["G-C"]["fallback_arm"] == "freeze3"

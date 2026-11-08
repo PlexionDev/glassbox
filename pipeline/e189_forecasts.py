@@ -5,15 +5,17 @@ What:   `build --arm freeze3` runs `node cli/run.ts --state S --e189-forecast <t
         settings, data through 2025, the five-year window starting in 2026 with no bridge year; cli/run.ts exits after
         the baseline), keeps the years 2026 and 2027 and writes validation/accuracy/e189/forecast_<arm>.json: per state
         and county the draw quantiles p05-p95 of each year, the county type and the as-of five-year total (2021-2025).
-        State quantiles are per-draw sums over the state's counties. Extra run flags for another arm are passed with
-        --run-arg (the D-336 arm adds the flags its adopted build needs; it is frozen by that build, not here).
+        State quantiles are per-draw sums over the state's counties. Extra run flags for an arm are passed with
+        --run-arg. Since D-336 and D-341 the production default is the D-336 county range layer, so the arms are built
+        with an explicit --baseline-ranges: freeze3 (freeze-3's ranges; reproduces the frozen freeze-3 file) or d336
+        (D-341: county quantiles from the D-336 range draws with freeze-3's P50, state quantiles freeze-3's).
         `ledger --arm A` appends the arm's row to validation/forecast_ledger.jsonl (append-only; pipeline/forecast_ledger.py
         checks that committed rows are never edited or removed).
         No value is printed: the command reports counts and the file's SHA-256 only.
 Why:    A forecast can be checked later only if what it said, and when, is fixed in a record that cannot be quietly
         rewritten (D-273). E-189 scores the 2026 year to date; the 2027 rows are frozen now for a later test.
-Usage:  uv run --frozen python -m pipeline.e189_forecasts build --arm freeze3
-        uv run --frozen python -m pipeline.e189_forecasts ledger --arm freeze3
+Usage:  uv run --frozen python -m pipeline.e189_forecasts build --arm d336 --run-arg=--baseline-ranges --run-arg=d336
+        uv run --frozen python -m pipeline.e189_forecasts ledger --arm d336
 """
 
 from __future__ import annotations
