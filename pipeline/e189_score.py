@@ -1,23 +1,28 @@
 """E-189 scoring (docs/E189-REGISTRATION.md; D-337): the one score of the 2026 year-to-date check, and its dry run.
 
-What:   `score` (the real run, `make e189-score`): REFUSES unless validation/accuracy/e189_scoring_unlock.json is valid in
-        mode "score" (pipeline/e189_unlock.py), the result and the start marker do not exist, the marker is in no commit,
-        the branch is a named branch tracking origin/phase3/cross-validation (or its own origin branch) and a dry-run push
-        of HEAD succeeds. Then, once:
-          1. writes the start marker validation/accuracy/e189_scoring_started.json, commits it and pushes it (explicit
-             refspec) before any 2026 value is read; a failed commit or push stops the run with nothing read;
-          2. reads the County and State directory listings (file names and posting times only) and sets M, the latest month
-             m with both co26{mm}y.txt and st26{mm}y.txt posted (registration section 2); refuses if M < 6;
-          3. downloads those two files through pipeline.http (the source guard), parses them with sealed county-years and
-             sealed state-years dropped before their measures are read (pipeline/g1_data.py, pipeline/sealed.py), and drops
-             any state pipeline/no_inspection.py masks at that time;
+What:   `score` (the real run, `make e189-score`; order of E-189 amendment 1): REFUSES unless the release archive is off
+        (the scorer sets GLASSBOX_ARCHIVE=0 itself and checks it), validation/accuracy/e189_scoring_unlock.json is valid
+        in mode "score" (pipeline/e189_unlock.py), the result and the start marker do not exist, the marker is in no
+        commit, the branch is a named branch tracking origin/phase3/cross-validation (or its own origin branch) and a
+        dry-run push of HEAD succeeds. Then, once:
+          1. before the marker: reads the County and State directory listings through pipeline.http (file names and
+             posting times only, never a value), refuses if either parses to nothing, sets M (the latest month m with
+             both co26{mm}y.txt and st26{mm}y.txt posted) and refuses if M < 6; checks terms, robots and the bandwidth
+             gate for the two outcome URLs; the tree must still be clean;
+          2. writes the start marker validation/accuracy/e189_scoring_started.json (with M and the listings' URL, time,
+             bytes and SHA-256), commits it and pushes it (explicit refspec); a failed commit or push stops the run;
+          3. downloads the two files through pipeline.http.download (each recorded with URL, UTC time, bytes and
+             SHA-256; the tree must stay clean), parses them with sealed county-years and sealed state-years dropped
+             before their measures are read (pipeline/g1_data.py, pipeline/sealed.py), and drops any state
+             pipeline/no_inspection.py masks at that time; a network failure or refusal here is a recovery case;
           4. evaluate(): every registered metric for both arms (section 4), the readings and the verdict (section 5);
-          5. writes validation/accuracy/e189_result.json, commits it with the downloaded files' SHA-256 and pushes it.
+          5. writes validation/accuracy/e189_result.json, commits it and pushes it.
         `dry-run` (`make e189-dry-run`): the same path end to end on a dummy dataset in a throwaway clone of HEAD, with
         its own bare remote: the branch tracks phase3/cross-validation there, the repository hooks run on every commit
-        (Rules Gate, gitleaks), the unlock is a mode "dry_run" unlock bound to dummy D-336 forecasts, a dummy audit and a
-        dummy review record, the outcome files are synthetic files in the BPS layout, and the scorer commits and pushes
-        the marker and the result, then must refuse a second run. Writes validation/accuracy/e189/dry_run.json (the commit
+        (Rules Gate, gitleaks), the unlock is a mode "dry_run" unlock bound to the frozen forecasts and a dummy review
+        record, pipeline.http.open_url is stubbed to serve synthetic listings and outcome files in the BPS layout (every
+        other line of pipeline.http runs, archive off as in the real run), the tree must stay clean through download and
+        parse, and the scorer commits and pushes the marker and the result, then must refuse a second run. Writes validation/accuracy/e189/dry_run.json (the commit
         it ran on and every file SHA-256 it ran with). Nothing real is fetched or read; no 2026 value exists in the run.
 Usage:  uv run --frozen python -m pipeline.e189_score score
         uv run --frozen python -m pipeline.e189_score dry-run
@@ -30,6 +35,7 @@ import datetime as dt
 import hashlib
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -73,35 +79,135 @@ def latest_month(county: dict[str, str], state: dict[str, str]) -> int | None:
     return max(ok) if ok else None
 
 
-def outcome_files(root: Path, mode: str, fixture: Path | None) -> dict:
-    """Listings, M and the two outcome files on disk (refused before a valid unlock)."""
-    U.refuse("e189 outcome files", root, mode)
-    if mode == "dry_run":
-        if fixture is None:
-            raise SystemExit("e189-score: a dry run reads only its dummy dataset (--fixture)")
-        lists = json.loads((fixture / "listing.json").read_text())
-        src = {"County": fixture / "County", "State": fixture / "State"}
-    else:
-        if fixture is not None:
-            raise SystemExit("e189-score: the real run never reads a fixture")
-        from pipeline.g1_data import listing
-        lists = {"County": listing(BPS + "County/"), "State": listing(BPS + "State/")}
-        src = None
-    m = latest_month(lists["County"], lists["State"])
+ARCHIVE_ENV = "GLASSBOX_ARCHIVE"
+
+
+def archive_off() -> dict:
+    """Amendment 1 (item 1): the scoring run never writes the release archive. pipeline/http.py's download() and
+    fetch_bytes() call pipeline/release_archive.py, which writes tracked files (validation/release_archive_manifest.json
+    and its shards) and copies under data/archive; a dirty tree after the marker would make the unlock refuse the parse.
+    The scorer sets GLASSBOX_ARCHIVE=0 itself (the make target sets it too) and refuses unless the archive reads as off.
+    Provenance is kept in the result instead: URL, UTC time, bytes and SHA-256 of every file fetched."""
+    os.environ.update({ARCHIVE_ENV: "0"})  # forced off for this process (not a key)
+    from pipeline import release_archive
+    if release_archive.enabled():
+        raise SystemExit("e189-score: refused: the release archive is not off (GLASSBOX_ARCHIVE=0); nothing written")
+    return {"release_archive": "off (GLASSBOX_ARCHIVE=0, set and checked by the scorer; amendment 1)"}
+
+
+def _utc() -> str:
+    return dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+
+
+def listings(root: Path, mode: str) -> dict:
+    """Before the marker (amendment 1, item 2): the County and State directory listings, file names and posting times
+    only (a listing holds no permit value), through pipeline.http (fetch_bytes); M and the M >= 6 rule. Refuses before
+    the marker if a listing parses to nothing or M < 6. Refused before a valid unlock."""
+    U.refuse("e189 listings", root, mode)
+    from pipeline import g1_data, http
+    out: dict = {"listings": {}, "names": {}}
+    for folder in ("County", "State"):
+        url = BPS + f"{folder}/"
+        t = _utc()
+        body = http.fetch_bytes(url)
+        names = g1_data.parse_listing(body)
+        if not names:
+            raise SystemExit(f"e189-score: refused before the marker: the {folder} listing parsed to nothing; nothing read")
+        out["names"][folder] = names
+        out["listings"][folder] = {"url": url, "fetched_utc": t, "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
+                                   "files_listed": len(names)}
+    m = latest_month(out["names"]["County"], out["names"]["State"])
     if m is None or m < MIN_MONTH:
-        raise SystemExit(f"e189-score: refused: the latest month with both year-to-date files posted is {m}; E-189 needs {MIN_MONTH} or later")
-    out = {"month": m, "files": {}}
-    for folder, name in (("County", f"co{YEAR % 100}{m:02d}y.txt"), ("State", f"st{YEAR % 100}{m:02d}y.txt")):
+        raise SystemExit(f"e189-score: refused before the marker: the latest month with both year-to-date files posted is {m}; E-189 needs {MIN_MONTH} or later")
+    out["month"] = m
+    out["targets"] = {folder: f"{'co' if folder == 'County' else 'st'}{YEAR % 100}{m:02d}y.txt" for folder in ("County", "State")}
+    return out
+
+
+def preflight_urls(root: Path, mode: str, lst: dict) -> dict:
+    """Before the marker: the terms and robots check (pipeline/source_access.py) and the bandwidth gate (schedule
+    window, monthly budget, per-run cap) for the two outcome URLs, so the checks that can refuse do so before the marker.
+    A network failure or a refusal on the downloads after the marker is a recovery case (amendment 1)."""
+    from pipeline import bandwidth, source_access
+    urls = [BPS + f"{folder}/{name}" for folder, name in lst["targets"].items()]
+    for u in urls:
+        source_access.check(u)
+        bandwidth.meter().gate(u, bandwidth.current_source())
+    return {"checked": urls, "checks": "terms basis and robots (pipeline/source_access.py), bandwidth gate (pipeline/bandwidth.py)"}
+
+
+def download_outcomes(root: Path, mode: str, lst: dict) -> dict:
+    """After the marker: the two outcome files through pipeline.http.download (refused before a valid unlock), each
+    recorded with URL, UTC time, bytes and SHA-256; then the tree must still be clean (no archive or other tracked write)."""
+    U.refuse("e189 outcome files", root, mode)
+    from pipeline import http
+    out = {"month": lst["month"], "files": {}}
+    for folder, name in lst["targets"].items():
         dest = root / RAW / folder / name
         dest.parent.mkdir(parents=True, exist_ok=True)
-        if src is not None:
-            shutil.copyfile(src[folder] / name, dest)
-        else:
-            from pipeline.http import download
-            download(BPS + f"{folder}/{name}", dest)
-        out["files"][folder] = {"file": name, "url": BPS + f"{folder}/{name}", "posted": lists[folder][name],
-                                "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(), "path": dest.relative_to(root).as_posix()}
+        url = BPS + f"{folder}/{name}"
+        t = _utc()
+        got = http.download(url, dest)
+        sha = hashlib.sha256(dest.read_bytes()).hexdigest()
+        if sha != got["sha256"]:
+            raise SystemExit(f"e189-score: {name}: SHA-256 on disk differs from the download's")
+        out["files"][folder] = {"file": name, "url": url, "posted": lst["names"][folder][name], "fetched_utc": t,
+                                "bytes": dest.stat().st_size, "sha256": sha, "path": dest.relative_to(root).as_posix()}
+    dirty = tree_dirty(root)
+    if dirty:
+        raise SystemExit(f"e189-score: the tree changed during the downloads ({dirty[:3]}); recovery case (amendment 1)")
+    out["tree_clean_after_download"] = True
     return out
+
+
+def tree_dirty(root: Path) -> list[str]:
+    """Modified, staged or untracked files (git-ignored outputs excepted), as the shared unlock's clean-tree check."""
+    p = _git(root, "status", "--porcelain", "--untracked-files=all")
+    return [ln for ln in p.stdout.splitlines() if ln.strip()]
+
+
+class _StubResponse:
+    """A minimal HTTP response for the dry run's open_url stub (status, headers, read, context manager)."""
+
+    def __init__(self, body: bytes, ctype: str):
+        import email.message
+        self._b, self.status, self._pos = body, 200, 0
+        self.headers = email.message.Message()
+        self.headers["Content-Length"] = str(len(body))
+        self.headers["Content-Type"] = ctype
+
+    def read(self, n: int = -1) -> bytes:
+        chunk = self._b[self._pos:] if n is None or n < 0 else self._b[self._pos:self._pos + n]
+        self._pos += len(chunk)
+        return chunk
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def install_dry_run_stub(fixture: Path) -> None:
+    """Dry run only: pipeline.http.open_url serves the synthetic fixture (listings, outcome files and a permissive
+    robots.txt) instead of the network; every other line of pipeline.http (fetch_bytes, download, the archive hooks with
+    the archive off, validators, SHA-256) and of pipeline/source_access.py runs as in the real run."""
+    from pipeline import http
+
+    def stub(url: str, *, timeout: float, extra_headers=None, data=None, follow_redirects=True, context=None):
+        if not url.startswith("https://www2.census.gov/"):
+            raise SystemExit(f"e189 dry run: the stub serves only www2.census.gov fixture paths, not {url}")
+        rel = url.removeprefix("https://www2.census.gov/")
+        if rel == "robots.txt":
+            return _StubResponse(b"User-agent: *\nAllow: /\n", "text/plain")
+        rel = rel.removeprefix("econ/bps/")
+        if rel in ("County/", "State/"):
+            return _StubResponse((fixture / "listing" / f"{rel[:-1]}.html").read_bytes(), "text/html")
+        f = fixture / rel
+        if not f.is_file():
+            raise SystemExit(f"e189 dry run: no fixture file for {url}")
+        return _StubResponse(f.read_bytes(), "text/plain")
+    http.open_url = stub
 
 
 def parse_outcomes(root: Path, mode: str, files: dict) -> dict:
@@ -192,7 +298,7 @@ def ci(vals: list[float]) -> list[float]:
     return [_pct(vals, 2.5), _pct(vals, 97.5)]
 
 
-def band_reading(point: float, lo: float, hi: float, band=(0.70, 0.90)) -> str:
+def band_reading(point: float, lo: float, hi: float, band: tuple[float, float]) -> str:
     """consistent: point inside the band; inconsistent: point outside and the 95% interval clear of the band; else inconclusive."""
     if band[0] <= point <= band[1]:
         return "consistent"
@@ -277,7 +383,7 @@ def evaluate(reg: dict, fc: dict[str, dict], shares: dict, obs: dict, month: int
                 st = row_stats([y[i] for i in idx], scaled([qa[a][i] for i in idx], [s_pri[i] for i in idx]))
                 pt = _mean(st["in80"])
                 lo, hi = ci([_mean([st["in80"][i] for i in b]) for b in gb])
-                r = band_reading(pt, lo, hi)
+                r = band_reading(pt, lo, hi, tuple(reg["pass_bar"]["band"]))
                 cell[a] = {"coverage80": pt, "interval95": [lo, hi], "coverage50": _mean(st["in50"]),
                            "median_log_error": _median(st["err"]), "reading": r}
                 if a == "d336" and r == "inconsistent" and not small:
@@ -351,7 +457,7 @@ def readings(reg: dict, res: dict, flags: list[str]) -> dict:
         out["primary_why"] = f"{n} county rows in {k} states (needs {pb['insufficient']['county_rows']} in {pb['insufficient']['county_states']}) or no D-336 arm"
     else:
         d = res["county"]["arms"]["d336"]
-        p1 = band_reading(d["coverage80"], *d["intervals95"]["coverage80"])
+        p1 = band_reading(d["coverage80"], *d["intervals95"]["coverage80"], tuple(pb["band"]))
         pr = res["county"]["paired"]
         x = pr["coverage80_distance_points_d336_minus_freeze3"]
         p2 = "consistent" if x <= pb["no_worse_points"] else ("inconsistent" if pr["one_sided_lower95"] > pb["no_worse_points"] else "inconclusive")
@@ -363,7 +469,7 @@ def readings(reg: dict, res: dict, flags: list[str]) -> dict:
                          "inconclusive": pb["fallback"]["inconclusive"], "inconsistent": pb["fallback"]["inconsistent"],
                          "INSUFFICIENT EVIDENCE": pb["fallback"]["insufficient"]}[out["primary"]]
     st = res.get("state", {}).get("arms", {})
-    out["secondary"] = {f"{lvl}_{a}_coverage80": band_reading(v["coverage80"], *v["intervals95"]["coverage80"])
+    out["secondary"] = {f"{lvl}_{a}_coverage80": band_reading(v["coverage80"], *v["intervals95"]["coverage80"], tuple(pb["band"]))
                         for lvl, blk in (("county", res["county"]["arms"]), ("state", st)) for a, v in blk.items()}
     if res["rows"]["states"] < pb["insufficient"]["state_rows"]:
         out["secondary"]["state_level"] = "INSUFFICIENT EVIDENCE (fewer states than the protocol's calibration minimum)"
@@ -414,30 +520,50 @@ def marker_in_history(root: Path) -> bool:
 # ------------------------------------------------------------------------------------------------------------------ score
 
 def score(root: Path, mode: str, fixture: Path | None) -> dict:
+    """The one scoring run (module header; amendment 1 order). Before the marker: archive off, unlock, scored-once checks,
+    push preflight, the two directory listings (names and posting times only), M >= 6, and the terms, robots and
+    bandwidth checks of the two outcome URLs. After the marker: the two downloads, the parse, the evaluation, the result."""
+    if mode == "score" and fixture is not None:
+        raise SystemExit("e189-score: the real run never reads a fixture")
+    if mode == "dry_run":
+        if fixture is None:
+            raise SystemExit("e189-score: a dry run reads only its dummy dataset (--fixture)")
+        install_dry_run_stub(fixture)
+    prov = archive_off()
     why = U.unlock_problem(root, mode)
     if why:
         raise SystemExit(f"e189-score: refused ({why}); docs/E189-REGISTRATION.md section 8")
     if (root / U.RESULT).exists() or (root / U.STARTED).exists() or marker_in_history(root):
         raise SystemExit("e189-score: refused: E-189 is scored once (a result or start marker exists, or the marker is in the git history)")
     branch = push_preflight(root)
+    lst = listings(root, mode)
+    pre = preflight_urls(root, mode, lst)
+    dirty = tree_dirty(root)
+    if dirty:
+        raise SystemExit(f"e189-score: refused before the marker: the tree changed during the listing checks ({dirty[:3]})")
     unlock_sha = U.sha(root / U.UNLOCK)
     head = _git(root, "rev-parse", "HEAD", check=True).stdout.strip()
-    marker = {"experiment": "E-189", "mode": mode, "started_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
-              "git_head": head, "unlock_sha256": unlock_sha,
-              "rule": "while this file or validation/accuracy/e189_result.json exists, or this file is in the git history, pipeline/e189_score.py refuses"}
+    marker = {"experiment": "E-189", "mode": mode, "started_utc": _utc(), "git_head": head, "unlock_sha256": unlock_sha,
+              "month": lst["month"], "targets": lst["targets"], "listings": lst["listings"],
+              "rule": "while this file or validation/accuracy/e189_result.json exists, or this file is in the git history, pipeline/e189_score.py refuses",
+              "recovery": "a network failure or a refusal on the two downloads after this marker is a recovery case under a recorded decision; any file that landed is recorded as exposure (amendment 1)"}
     (root / U.STARTED).write_text(json.dumps(marker, indent=1) + "\n")
     mc = commit_push(root, [U.STARTED], "E-189 start marker: the one scoring run has started (scored once; pipeline/e189_score.py)", branch)
     reg = U.registration(root)
     from pipeline import e189_forecasts as F
     fc = {a: json.loads((root / F.forecast_path(a)).read_text()) for a in reg["arms"]}
     shares = json.loads((root / U.SHARES).read_text())
-    files = outcome_files(root, mode, fixture)
+    files = download_outcomes(root, mode, lst)
     obs = parse_outcomes(root, mode, files)
+    if tree_dirty(root):
+        raise SystemExit("e189-score: the tree changed during the parse; recovery case (amendment 1)")
+    files["tree_clean_after_parse"] = True
     res = {"experiment": "E-189", "decision": json.loads((root / U.UNLOCK).read_text())["decision"], "mode": mode,
            "label": "one partial year, one period: at most consistent or inconsistent with the registered bar",
            "not_fully_blind": NOT_FULLY_BLIND,
            "registration_sha256": U.sha(root / U.REGISTRATION), "protocol_sha256": U.sha(root / U.PROTOCOL), "unlock_sha256": unlock_sha,
            "start_marker": {"file": U.STARTED, "sha256": U.sha(root / U.STARTED), "commit": mc},
+           "provenance": {**prov, "listings": lst["listings"], "preflight": pre},
            "outcome": files, "masked_states_dropped": obs["masked_states_dropped"]}
     res |= evaluate(reg, fc, shares, obs, files["month"])
     (root / U.RESULT).write_text(json.dumps(res, indent=1) + "\n")
@@ -464,9 +590,12 @@ def _fixture(clone: Path, fixture: Path, fc: dict, month: int, seed: int = 189) 
     (fixture / "County" / f"co{YEAR % 100}{month:02d}y.txt").write_text(hdr + "\n".join(rows) + "\n")
     srows = [",".join([f"{YEAR}{month:02d}", s, "1", "1", "Dummy State", *map(str, [0, u, 0] + [0] * 9 + [0, u, 0] + [0] * 9)]) for s, u in sorted(st.items())]
     (fixture / "State" / f"st{YEAR % 100}{month:02d}y.txt").write_text(hdr + "\n".join(srows) + "\n")
-    names = {"County": {f"co{YEAR % 100}{m:02d}y.txt": "2026-10-28 08:00" for m in range(1, month + 1)},
-             "State": {f"st{YEAR % 100}{m:02d}y.txt": "2026-10-28 08:00" for m in range(1, month + 1)}}
-    (fixture / "listing.json").write_text(json.dumps(names))
+    # directory listings in the www2.census.gov layout (names and posting times only), served by the dry run's stub
+    (fixture / "listing").mkdir()
+    for folder, pre in (("County", "co"), ("State", "st")):
+        rows = "".join(f'<tr><td><a href="{pre}{YEAR % 100}{m:02d}y.txt">{pre}{YEAR % 100}{m:02d}y.txt</a></td>'
+                       f'<td align="right">2026-10-28 08:00  </td><td align="right">1.2M</td></tr>\n' for m in range(1, month + 1))
+        (fixture / "listing" / f"{folder}.html").write_text(f"<html><body><table>\n{rows}</table></body></html>\n")
 
 
 def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
@@ -532,9 +661,22 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
         step("unlock commit through the hooks (gitleaks on the SHA-256 manifest); the shared unlock accepts it", ok.returncode == 0, uc + " " + ok.stdout[-600:])
         _fixture(clone, fixture, f3, month=9)
         env_cmd = ["uv", "run", "--frozen", "python", "-m", "pipeline.e189_score", "score", "--mode", "dry_run", "--fixture", str(fixture)]
-        p = subprocess.run(env_cmd, cwd=clone, capture_output=True, text=True)
-        step("scorer: marker commit and push, outcome read, result commit and push", p.returncode == 0, p.stdout + p.stderr)
+        arch = clone / "data/archive"
+        before = {q for q in arch.rglob("*")} if arch.exists() else set()
+        env = {k: v for k, v in os.environ.items() if k != ARCHIVE_ENV}  # the scorer must turn the archive off itself
+        p = subprocess.run(env_cmd, cwd=clone, capture_output=True, text=True, env=env)
+        step("scorer through pipeline.http (open_url stubbed with the synthetic files): listings and M before the marker, "
+             "marker commit and push, downloads and parse, result commit and push", p.returncode == 0, p.stdout + p.stderr)
         res = json.loads((clone / U.RESULT).read_text())
+        after = {q for q in arch.rglob("*")} if arch.exists() else set()
+        clean = not tree_dirty(clone)
+        ok = (res["outcome"].get("tree_clean_after_download") is True and res["outcome"].get("tree_clean_after_parse") is True
+              and clean and after == before and res["provenance"]["release_archive"].startswith("off")
+              and all(f.get("sha256") and f.get("bytes") and f.get("fetched_utc") and f.get("url") for f in res["outcome"]["files"].values())
+              and "listings" in json.loads(_git(clone, "show", f"{res['start_marker']['commit']}:{U.STARTED}").stdout))
+        step("tree clean through download and parse; archive off (nothing under data/archive, manifest untouched); "
+             "URL, UTC time, bytes and SHA-256 recorded; listings and M in the marker", ok,
+             json.dumps({"clean": clean, "archive_new_files": len(after - before), "outcome": res["outcome"]})[:600])
         remote_log = _git(bare, "log", "--format=%s", branch).stdout
         step("marker and result are on the remote branch", "E-189 start marker" in remote_log and "E-189 scored once" in remote_log, remote_log[:400])
         p2 = subprocess.run(env_cmd, cwd=clone, capture_output=True, text=True)

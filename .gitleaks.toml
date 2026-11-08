@@ -14,12 +14,13 @@ condition = "AND"
 paths = ['''^validation/accuracy/e188_scoring_(unlock|started)(_[0-9a-f]{12})?\.json$''']
 regexes = ['''^[0-9a-f]{64}$''']
 
-# D-337: the same narrow exception for E-189. Its scoring unlock and start marker, and its dry-run record, are manifests of
+# D-337: the same narrow exception for E-189 (the result added by E-189 amendment 1). Its scoring unlock, start marker,
+# result and dry-run record are manifests of
 # SHA-256 values keyed by file path (the code manifest names pipeline/source_access.py). Allowed only when BOTH the file is
-# one of those three records AND the matched value is a bare 64-hex SHA-256; every other rule, file and value is scanned.
+# one of those four records AND the matched value is a bare 64-hex SHA-256; every other rule, file and value is scanned.
 [[allowlists]]
-description = "E-189 scoring manifests and dry-run record: SHA-256 values only (D-337)"
+description = "E-189 scoring manifests, result and dry-run record: SHA-256 values only (D-337; result by amendment 1)"
 targetRules = ["generic-api-key"]
 condition = "AND"
-paths = ['''^validation/accuracy/e189_scoring_(unlock|started)\.json$''', '''^validation/accuracy/e189/dry_run\.json$''']
+paths = ['''^validation/accuracy/e189_scoring_(unlock|started)\.json$''', '''^validation/accuracy/e189/dry_run\.json$''', '''^validation/accuracy/e189_result\.json$''']
 regexes = ['''^[0-9a-f]{64}$''']

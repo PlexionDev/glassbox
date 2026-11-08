@@ -392,7 +392,7 @@ e188-development:
 # E-189 (D-337; docs/E189-REGISTRATION.md): the 2026 year-to-date check, scored ONCE. It refuses unless
 # validation/accuracy/e189_scoring_unlock.json is valid (pipeline/e189_unlock.py) and no result or start marker exists.
 e189-score:
-	uv run --frozen python -m pipeline.e189_score score
+	GLASSBOX_ARCHIVE=0 uv run --frozen python -m pipeline.e189_score score
 
 # E-189 dry run (guard G-F): the full scoring path on a dummy dataset in a throwaway clone with its own bare remote
 # (commit, push, hooks with gitleaks, branch tracking); writes validation/accuracy/e189/dry_run.json. Reads no real value.
