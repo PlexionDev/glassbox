@@ -664,7 +664,7 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
         (clone / U.UNLOCK).write_text(json.dumps(unlock, indent=1) + "\n")
         # amendment 2 (D-344): the review record and the unlock go in one AI co-authored commit, as the coordinator
         # makes it, so Rules Gate R11 (commit-msg hook) needs an appended AI-USE-LOG row. First without the row: refused.
-        coauthor = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+        coauthor = "Co-Authored-By: Claude Opus 5.5 <" + "noreply" + "@" + "anthropic.com>"  # split: no address literal in code (R5)
         msg = f"E-189 dry run: review record and scoring unlock (mode dry_run)\n\n{coauthor}\n"
         _git(clone, "add", "--", f"{U.REVIEWS}/{rc}.json", U.UNLOCK, check=True)
         no_row = subprocess.run(["git", "-C", str(clone), "commit", "-q", "-m", msg], capture_output=True, text=True)

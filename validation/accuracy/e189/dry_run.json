@@ -1,14 +1,14 @@
 {
  "experiment": "E-189",
  "result": "pass",
- "commit": "bea60b83f2c52ff304ad44e1d6558c50647c4c56",
+ "commit": "a595fb75d4b9671ac30a56354bc47720350d098d",
  "branch": "stageE189/ytd-reg",
- "ran_utc": "2026-11-08T05:27:19+00:00",
+ "ran_utc": "2026-11-08T05:57:04+00:00",
  "what": "pipeline/e189_score.py dry-run: the full scoring path on a dummy dataset in a throwaway clone with a bare remote",
  "code_manifest": {
   "pipeline/__init__.py": "4aaffbf10a8e032b9cc980107db8d37eadf3f8857c4347c761c005936015c5b9",
-  "pipeline/e189_score.py": "c5304db7d347e0a6223bd5ca2c5075ebec4eac7464c5ed57b7f284964c7552d6",
-  "pipeline/e189_unlock.py": "238acc8a45bac2621cee3bc9bb51f0a73371a42fce12fd1655cb1c3ae60b0495",
+  "pipeline/e189_score.py": "1e279c3e1166849445830d103fbc8b0757e979663f73459662dbe39d785ab56f",
+  "pipeline/e189_unlock.py": "102c9c4052d087edd927b788f35735264bedc05f7e6fe17901105921a0c15165",
   "pipeline/e189_shares.py": "ca9016a64f9f43d7fe357b7702472d96ffbaf1a558222ac88faec9e5be9261be",
   "pipeline/e189_forecasts.py": "6cbab1f6676207fdd22e898d3a05d694bf84f00409800676b076e13d54c375f3",
   "pipeline/g1_data.py": "ab4ffe8caec1d6370b593ef7e3cfbeb3ccab90d8ba8be16625dde34199eda91c",
@@ -20,7 +20,7 @@
   "pipeline/bandwidth.py": "e1a7a15b77beec95efac85487daae50945f811003053f1547b1e50a7ab29fbd6",
   "pipeline/release_archive.py": "f9bbcdfc70c37ce65aeb20b530d412b480c121fcaa771947aff6fc55f9be2c05",
   "pipeline/forecast_ledger.py": "4c51ef80184450d208817130bc37c93aba654fe2264802c110800d1ddfc29dc1",
-  "pipeline/scoring_unlock.py": "a2a96d9cafaf4b5d10e067df27da8600aae79ef5184c66149b740834c5bd5ef5",
+  "pipeline/scoring_unlock.py": "5d96c908528b5afc3bfd81411c546af9e2e22fc47feb6a707e6c42cd9548a1fd",
   "pipeline/per_phase.py": "ae2efc1c2773845a32bc87903ef328939343f354a4e11d7464f0f689608640f3",
   "pipeline/bandwidth.yaml": "efa15be5dcf4c0e8ad1d63f4a2ef72c12e92aa8f6fafb2950d93f6eff0019b8d",
   "pipeline/sources.yaml": "2102e317e2e2b35c51e89de6f52be0380d065f9df5f28a7cbee63ef469b4e84f",
@@ -32,7 +32,7 @@
  "shares_sha256": "8a95d290cb5f506eeca08acbb5a42f6b0489eb4b66b9f3f748206b0e1c9c7005",
  "d336_arm": "real",
  "forecast_d336_sha256": "d8a9dfbd198ac8f452a584ef57cfe0a9367f89bad48afdc8cc854669187ef179",
- "registration_sha256": "27930b0693adbae38f9f9c2d40c0a6dc68f59d8608466b3a4756113865a0a655",
+ "registration_sha256": "1d39f1b3867a0854853733497ea85c7bce12a7e22700d6fe88036f19ddd1db87",
  "dummy_result": {
   "month": 9,
   "rows": {
@@ -54,7 +54,7 @@
   {
    "step": "commit and push through the hooks (Rules Gate with gitleaks and the R20 lint)",
    "ok": true,
-   "detail": "7d958c28ac77894b16c8ab2d127411e9f7bd6ae0"
+   "detail": "2a23013907c564266c3eaa79811b23931b9619e2"
   },
   {
    "step": "unlock refused before the review record and unlock exist",
@@ -62,9 +62,19 @@
    "detail": "locked: validation/accuracy/e189_scoring_unlock.json does not exist\n"
   },
   {
-   "step": "unlock commit through the hooks (gitleaks on the SHA-256 manifest); the shared unlock accepts it",
+   "step": "an AI co-authored review and unlock commit without an AI-USE-LOG row is refused by the hooks (R11)",
    "ok": true,
-   "detail": "01bc4f1c6508e3fe7cb5ef56100a86526dc8b901 valid\n"
+   "detail": "pection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-e189/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nFAIL  R11  AI-use log updated\n            this commit: AI-assisted (trailer or AI co-author) but does not update docs/AI-USE-LOG.md\n\nRules Gate: FAILED R11\n"
+  },
+  {
+   "step": "review and unlock commit with the co-author line and an appended AI-USE-LOG row through the hooks (R11, gitleaks on the SHA-256 manifest), pushed; the shared unlock accepts it",
+   "ok": true,
+   "detail": "f4b417d82d1a769341813a78e61f15b55cde0c79 valid\n"
+  },
+  {
+   "step": "an AI-USE-LOG edit that is not an append is refused by the shared unlock",
+   "ok": true,
+   "detail": "the branch tracks 'nothing', not phase3/cross-validation; docs/AI-USE-LOG.md changed after the reviewed commit other than by rows appended at the end"
   },
   {
    "step": "scorer through pipeline.http (open_url stubbed with the synthetic files): listings and M before the marker, marker commit and push, downloads and parse, result commit and push",
@@ -74,12 +84,12 @@
   {
    "step": "tree clean through download and parse; archive off (nothing under data/archive, manifest untouched); URL, UTC time, bytes and SHA-256 recorded; listings and M in the marker",
    "ok": true,
-   "detail": "{\"clean\": true, \"archive_new_files\": 0, \"outcome\": {\"month\": 9, \"files\": {\"County\": {\"file\": \"co2609y.txt\", \"url\": \"https://www2.census.gov/econ/bps/County/co2609y.txt\", \"posted\": \"2026-10-28 08:00\", \"fetched_utc\": \"2026-11-08T05:27:11+00:00\", \"bytes\": 243666, \"sha256\": \"7c54c4ed44fe414235e8391cb401ac41318d50707ab9d4acfa113ff62ddc2cb5\", \"path\": \"data/raw_asof/e189/County/co2609y.txt\"}, \"State\": {\"file\": \"st2609y.txt\", \"url\": \"https://www2.census.gov/econ/bps/State/st2609y.txt\", \"posted\": \"2026-10-28 08:00\", \"fetched_utc\": \"2026-11-08T05:27:11+00:00\", \"bytes\": 4251, \"sha256\": \"ab2b1d0fbad6492bc"
+   "detail": "{\"clean\": true, \"archive_new_files\": 0, \"outcome\": {\"month\": 9, \"files\": {\"County\": {\"file\": \"co2609y.txt\", \"url\": \"https://www2.census.gov/econ/bps/County/co2609y.txt\", \"posted\": \"2026-10-28 08:00\", \"fetched_utc\": \"2026-11-08T05:56:57+00:00\", \"bytes\": 243666, \"sha256\": \"7c54c4ed44fe414235e8391cb401ac41318d50707ab9d4acfa113ff62ddc2cb5\", \"path\": \"data/raw_asof/e189/County/co2609y.txt\"}, \"State\": {\"file\": \"st2609y.txt\", \"url\": \"https://www2.census.gov/econ/bps/State/st2609y.txt\", \"posted\": \"2026-10-28 08:00\", \"fetched_utc\": \"2026-11-08T05:56:57+00:00\", \"bytes\": 4251, \"sha256\": \"ab2b1d0fbad6492bc"
   },
   {
    "step": "marker and result are on the remote branch",
    "ok": true,
-   "detail": "E-189 scored once (dry_run): primary reading inconsistent\nE-189 start marker: the one scoring run has started (scored once; pipeline/e189_score.py)\nE-189 dry run: scoring unlock (mode dry_run)\nE-189 dry run: dummy review record\nE-189 dry run: real D-336 forecast and registration copy\nE-189 amendment 1 machinery: archive off in the scoring run, listings and M before the marker, manifest from the im"
+   "detail": "E-189 scored once (dry_run): primary reading inconsistent\nE-189 start marker: the one scoring run has started (scored once; pipeline/e189_score.py)\nE-189 dry run: review record and scoring unlock (mode dry_run)\nE-189 dry run: real D-336 forecast and registration copy\nE-189 amendment 2 machinery: AI-USE-LOG rows may be appended after the reviewed commit; R1 zero-row guard\nMerge origin/phase3/cross-"
   },
   {
    "step": "a second run is refused (scored once)",
@@ -94,7 +104,7 @@
   {
    "step": "the dry-run unlock never unlocks a real score",
    "ok": true,
-   "detail": "unlock mode is 'dry_run', this run is 'score' (a dry-run unlock never scores, a scoring unlock never dry-runs); validation/accuracy/e189/dry_run.json is not a passing dry run on the unlock's dry_run_commit (G-F); the dry run ran on other code (pipeline/__init__.py changed since); dry-run again (G-F)"
+   "detail": "unlock mode is 'dry_run', this run is 'score' (a dry-run unlock never scores, a scoring unlock never dry-runs); validation/accuracy/e189/dry_run.json is not a passing dry run on the unlock's dry_run_commit (G-F); the dry run ran on other code (pipeline/e189_score.py changed since); dry-run again (G-F)"
   }
  ]
 }

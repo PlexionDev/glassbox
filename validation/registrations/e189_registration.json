@@ -1,5 +1,5 @@
 {
- "status": "REGISTERED 2026-11-07 (D-337; guards D-338; exposure D-339; counties-only arm D-341; checked after D-342). Every rule is fixed and committed before any 2026 permit value was read for E-189; nothing scored. The D-336 arm is frozen in the ledger; the G-E development readings are filled; the dry run passed on the merged state (guards.G-F). Amendment 1 (D-343, machinery only: validation/registrations/e189_registration_amendment_1.json) changed the scoring path, not the bar. The registration's SHA-256 is recorded in validation/experiments.json (E-189) and the registering commit message",
+ "status": "REGISTERED 2026-11-07 (D-337; guards D-338; exposure D-339; counties-only arm D-341; checked after D-342). Every rule is fixed and committed before any 2026 permit value was read for E-189; nothing scored. The D-336 arm is frozen in the ledger; the G-E development readings are filled; the dry run passed on the merged state (guards.G-F). Amendment 1 (D-343, machinery only: validation/registrations/e189_registration_amendment_1.json) changed the scoring path, not the bar; amendment 2 (D-344, machinery only: validation/registrations/e189_registration_amendment_2.json) lets an AI-USE-LOG row be appended after the reviewed commit and fixes the zero-row case. The registration's SHA-256 is recorded in validation/experiments.json (E-189) and the registering commit message",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.3",
  "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
@@ -307,7 +307,9 @@
   "once": "the scorer refuses if the result or the start marker exists or the marker is in any commit; the marker is committed and pushed before any 2026 value is read",
   "branch": "a named branch tracking origin/phase3/cross-validation; push with an explicit refspec; a dry-run push must succeed before the marker (D-335)",
   "result": "validation/accuracy/e189_result.json, committed and pushed by the scorer",
-  "order_amendment_1": "before the marker: release archive off (set and checked by the scorer), unlock, scored-once checks, push preflight, the County and State directory listings through pipeline.http (names and posting times only), a listing that parses to nothing refused, M and M >= 6, the terms, robots and bandwidth checks of the two outcome URLs, a clean tree. After the marker: the two downloads (each with URL, UTC time, bytes and SHA-256), a clean-tree check, the parse, a clean-tree check, the evaluation and the result. A network failure or a refusal on the two downloads after the marker is a recovery case under a recorded decision, with any file that landed recorded as exposure (amendment 1)"
+  "order_amendment_1": "before the marker: release archive off (set and checked by the scorer), unlock, scored-once checks, push preflight, the County and State directory listings through pipeline.http (names and posting times only), a listing that parses to nothing refused, M and M >= 6, the terms, robots and bandwidth checks of the two outcome URLs, a clean tree. After the marker: the two downloads (each with URL, UTC time, bytes and SHA-256), a clean-tree check, the parse, a clean-tree check, the evaluation and the result. A network failure or a refusal on the two downloads after the marker is a recovery case under a recorded decision, with any file that landed recorded as exposure (amendment 1)",
+  "after_reviewed_commit_amendment_2": "after the reviewed commit only the review record, the unlock, the start marker and table rows appended at the end of docs/AI-USE-LOG.md may change (Rules Gate R11 makes every AI co-authored commit append a row); an existing AI-USE-LOG line changed or removed, or a non-row line, refuses; the log is not in the code manifest (pipeline/scoring_unlock.py ai_log_append_problem; amendment 2)",
+  "result_push_rule_amendment_2": "if the result commit's hook or push fails after the result is written, the existing result commit (or, if the commit itself failed, the result file as written) is committed or re-pushed as it is under a recorded decision; E-189 is never rescored and the result is never recomputed (reviewer finding R2)"
  },
  "exposure_disclosure": {
   "statement": "E-189 code reads no 2026 permit value before the unlock. Earlier work did read some 2026 values, and this registration discloses it",
@@ -347,7 +349,8 @@
   "validation/accuracy/e189/forecast_d336.json",
   "validation/accuracy/e189/component_audit.json",
   "pipeline/e189_component_audit.py",
-  "validation/registrations/e189_registration_amendment_1.json"
+  "validation/registrations/e189_registration_amendment_1.json",
+  "validation/registrations/e189_registration_amendment_2.json"
  ],
  "adequacy": {
   "protocol_sha256": "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002",
@@ -685,7 +688,7 @@
    "code": "pipeline/e189_component_audit.py"
   },
   "G-F": {
-   "dry_run_commit": "bea60b83f2c52ff304ad44e1d6558c50647c4c56",
+   "dry_run_commit": "a595fb75d4b9671ac30a56354bc47720350d098d",
    "dataset": "synthetic 2026 county and state year-to-date files and directory listings in the BPS layout, made from the freeze-3 2026 medians x 0.7 x lognormal noise (seed 189); no real value. pipeline.http.open_url is stubbed to serve them (and a permissive robots.txt), so fetch_bytes, download, the archive hooks (off, as in the real run), validators, SHA-256 and pipeline/source_access.py run as in the real run. The arms are the real frozen forecasts",
    "steps": [
     "commit",
@@ -696,7 +699,7 @@
    ],
    "record": "validation/accuracy/e189/dry_run.json",
    "note": "make e189-dry-run runs the full scoring path on a dummy dataset in a throwaway clone with its own bare remote (commit, push, hooks with gitleaks, branch tracking, the second-run refusal); its record validation/accuracy/e189/dry_run.json names the commit it ran on, and the unlock refuses if any code-manifest file changed since",
-   "result": "pass (validation/accuracy/e189/dry_run.json) on bea60b83 (amendment 1 machinery): 10 of 10 steps, including the hooks with gitleaks and R20 on three commits, listings and M before the marker, the marker and result pushed to the clone's bare remote, the tree clean through download and parse with the archive off (nothing under data/archive, manifest untouched) and URL, UTC time, bytes and SHA-256 recorded, the shared unlock accepting the dry-run unlock, the second-run and deleted-marker refusals, and the dry-run unlock refused for a real score; the result carries the not fully blind label. The synthetic reading means nothing. Earlier passes: 24d4d01d, c16a2f6a, b8d02f35 (before amendment 1)"
+   "result": "pass (validation/accuracy/e189/dry_run.json) on a595fb75 (amendment 2 machinery): 12 of 12 steps, including the hooks with gitleaks and R20, the review record and unlock in one AI co-authored commit with an appended AI-USE-LOG row through the real hooks (R11 refusing the same commit without the row), the shared unlock refusing an AI-USE-LOG edit that is not an append, listings and M before the marker, the marker and result pushed to the clone's bare remote, the tree clean through download and parse with the archive off and every fetch recorded, the second-run and deleted-marker refusals, and the dry-run unlock refused for a real score; the result carries the not fully blind label. The synthetic reading means nothing. Earlier passes: 24d4d01d, c16a2f6a, b8d02f35, bea60b83"
   },
   "G-G": {
    "review_record": "validation/reviews/<commit>.json",
@@ -724,6 +727,13 @@
    "amendment": 1,
    "file": "validation/registrations/e189_registration_amendment_1.json",
    "decision": "D-343",
+   "date": "2026-11-08",
+   "kind": "machinery only (scoring path); pass bar, arms, thresholds and fallback unchanged; no 2026 value read"
+  },
+  {
+   "amendment": 2,
+   "file": "validation/registrations/e189_registration_amendment_2.json",
+   "decision": "D-344",
    "date": "2026-11-08",
    "kind": "machinery only (scoring path); pass bar, arms, thresholds and fallback unchanged; no 2026 value read"
   }
