@@ -1,0 +1,442 @@
+{
+ "what": "D-340 terms hunt reads (pipeline/terms_hunt.py); bodies in outputs/terms_hunt/raw/<sha256>.bin",
+ "reads": {
+  "pasda": [
+   {
+    "url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=AdamsCounty_Parcels202610.xml",
+    "accessed_utc": "2026-11-08T01:42:46Z",
+    "verdict": "read",
+    "bytes": 25956,
+    "sha256": "4d290e02dcbc604be87e059e8aa812226395f9a15bcf7b1b43c5be8930b9e566"
+   },
+   {
+    "url": "https://www.pasda.psu.edu/",
+    "accessed_utc": "2026-11-08T01:43:47Z",
+    "verdict": "read",
+    "bytes": 63523,
+    "sha256": "63353f5e8f2c54eec3dbf95820c24d28edd0f490d6dd0b50a666e18abd5e17dd"
+   },
+   {
+    "url": "https://www.pasda.psu.edu/about.html",
+    "accessed_utc": "2026-11-08T01:49:56Z",
+    "verdict": "read",
+    "bytes": 12113,
+    "sha256": "df40680747706fe597b948eaaaeae4a0a428e6d10a0f9d8f4540ddad2426201f"
+   },
+   {
+    "url": "https://www.pasda.psu.edu/help.html",
+    "accessed_utc": "2026-11-08T01:50:57Z",
+    "verdict": "read",
+    "bytes": 7294,
+    "sha256": "89ed7a39e6a39bfb728b2da3d530d604123decbfc7123e03db1d564a6baf5419"
+   },
+   {
+    "url": "https://www.pasda.psu.edu/participate.html",
+    "accessed_utc": "2026-11-08T01:51:27Z",
+    "verdict": "read",
+    "bytes": 6335,
+    "sha256": "030d0ec91372735052590185ba11dcc1949ab6aa69c878cdc4823ceaed3216e4"
+   },
+   {
+    "url": "https://www.psu.edu/ur/legal.html",
+    "accessed_utc": "2026-11-08T01:51:58Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.psu.edu/legal-statements: disallowed by https://www.psu.edu/robots.txt for the project User-Agent"
+   },
+   {
+    "url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=BucksCounty_Zoning202511.xml",
+    "accessed_utc": "2026-11-08T01:51:59Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 500: Internal Server Error"
+   }
+  ],
+  "philadelphia": [
+   {
+    "url": "https://opendataphilly.org/datasets/zoning-base-districts/",
+    "accessed_utc": "2026-11-08T01:44:17Z",
+    "verdict": "read",
+    "bytes": 66975,
+    "sha256": "d645ed5c94d5e44f20e43e572e1d736d693d0299c1404ee8a1947244d457e58f"
+   },
+   {
+    "url": "https://www.phila.gov/terms-of-use/",
+    "accessed_utc": "2026-11-08T01:44:44Z",
+    "verdict": "read",
+    "bytes": 51908,
+    "sha256": "6ded7d6e42008afc92eb936951b7ccf4698256b2f5ba88b5b360e2b699b5f5f9"
+   },
+   {
+    "url": "https://opendataphilly.org/pages/faq/",
+    "accessed_utc": "2026-11-08T01:44:46Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://opendataphilly.org/datasets/licenses-and-inspections-building-and-zoning-permits/",
+    "accessed_utc": "2026-11-08T01:44:47Z",
+    "verdict": "read",
+    "bytes": 19230,
+    "sha256": "7bfd62668dbb44c751a1f2e3b4dd2f1bb3ee745ed199c170dced865698e77ece"
+   },
+   {
+    "url": "https://opendataphilly.org/datasets/philadelphia-properties-and-assessment-history/",
+    "accessed_utc": "2026-11-08T01:44:48Z",
+    "verdict": "read",
+    "bytes": 20162,
+    "sha256": "c4488079fb733176f09496255ae3f36a28106a6d4d7809d234ec39c5106fc887"
+   },
+   {
+    "url": "https://www.phila.gov/programs/open-data-program/",
+    "accessed_utc": "2026-11-08T01:44:49Z",
+    "verdict": "read",
+    "bytes": 60740,
+    "sha256": "8885870e00007edb7c401a42311e54f0633463cb322d63e78e5d8f036c05ca60"
+   },
+   {
+    "url": "https://www.pasda.psu.edu/uci/SearchResults.aspx?Keyword=philadelphia+zoning",
+    "accessed_utc": "2026-11-08T01:52:55Z",
+    "verdict": "read",
+    "bytes": 30534,
+    "sha256": "06f9f424205aa579ee3f32b7bc88e562d181ce3748198e981a72223353536223"
+   },
+   {
+    "url": "https://metadata.phila.gov/",
+    "accessed_utc": "2026-11-08T01:53:56Z",
+    "verdict": "read",
+    "bytes": 8345,
+    "sha256": "6075544af6c6a42246a98306eaeae2d087fe1af5d10c670f0753336a1e3b88d6"
+   }
+  ],
+  "nh_town_zoning": [
+   {
+    "url": "https://services2.arcgis.com/QKs1u1Zs6RQO4G4r/arcgis/rest/services/Zoning2021/FeatureServer?f=json",
+    "accessed_utc": "2026-11-08T01:45:37Z",
+    "verdict": "refused by guard",
+    "reason": "https://services2.arcgis.com/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://services1.arcgis.com/TBWWZRJoZeMDaqgb/arcgis/rest/services/Zoning/FeatureServer?f=json",
+    "accessed_utc": "2026-11-08T01:45:37Z",
+    "verdict": "refused by guard",
+    "reason": "https://services1.arcgis.com/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://gis.concordnh.gov/arcgis/rest/services/PubWebGIS2020/MapServer?f=json",
+    "accessed_utc": "2026-11-08T01:45:37Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://www.peterboroughnh.gov/how_do_i/view_read/tax_maps___gis/gis_maps.php",
+    "accessed_utc": "2026-11-08T01:46:02Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.peterboroughnh.gov/robots.txt: robots redirect refused (leaves the organisation's domain: https://cms5.revize.com/revize/peterboroughnh/robots.txt)"
+   },
+   {
+    "url": "https://keenenh.gov/node/106",
+    "accessed_utc": "2026-11-08T01:46:03Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=owner%3A*%20title%3AZoning2021&f=json",
+    "accessed_utc": "2026-11-08T01:46:05Z",
+    "verdict": "read",
+    "bytes": 49091,
+    "sha256": "44994c86b264fa99494e17885353e9a48585209a56d3d6025437b4d32fa0d651"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=title%3AZoning%20AND%20orgid%3ATBWWZRJoZeMDaqgb&f=json",
+    "accessed_utc": "2026-11-08T01:46:07Z",
+    "verdict": "read",
+    "bytes": 4136,
+    "sha256": "bf62f7975ae0ead4210c6908dd0fdf7b86400a5543ed97c773d110df6c54e8d5"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=title%3AZoning2021%20AND%20orgid%3AQKs1u1Zs6RQO4G4r&f=json",
+    "accessed_utc": "2026-11-08T01:46:07Z",
+    "verdict": "read",
+    "bytes": 5062,
+    "sha256": "97565ead894e19d0dc2588ab9b608b8680ce8426068bbd70473e40af1b621730"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/a9e9e340087f467c8547ef59bb17a4f1?f=json",
+    "accessed_utc": "2026-11-08T01:46:25Z",
+    "verdict": "read",
+    "bytes": 1331,
+    "sha256": "967853f8c6e31d69c2f7029a424391800e073ebbd0b30d95e5772eb6a02699ce"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/6158019be6574c779754839a95849ad4?f=json",
+    "accessed_utc": "2026-11-08T01:46:27Z",
+    "verdict": "read",
+    "bytes": 1240,
+    "sha256": "fbe7cd4e42a05d11308d27427d5baba7882f978e183ba81e76088975561e82c3"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/fea09ab2c1b64177b14e87ad677d6013?f=json",
+    "accessed_utc": "2026-11-08T01:46:28Z",
+    "verdict": "read",
+    "bytes": 1564,
+    "sha256": "84afc090ded433510caf89cab2c59c68c1d7d423a0e7694b812ae0bf22a22064"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/9c9a72ad387a433f819c98d573368037?f=json",
+    "accessed_utc": "2026-11-08T01:46:29Z",
+    "verdict": "read",
+    "bytes": 1311,
+    "sha256": "71f5dd2adaa09baa50e78ccea0a1e627dc988be2aaaabb4af21fd99f18a2386c"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=orgid%3AQKs1u1Zs6RQO4G4r%20AND%20title%3Azoning&f=json&num=50",
+    "accessed_utc": "2026-11-08T01:46:30Z",
+    "verdict": "read",
+    "bytes": 29066,
+    "sha256": "a2a723d19df4d176a5b4f3c5ce499ad3920953193a8251f08523fa3c6f2c785f"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=title%3Azoning%20AND%20owner%3ASWRPC*&f=json&num=30",
+    "accessed_utc": "2026-11-08T01:46:47Z",
+    "verdict": "read",
+    "bytes": 58,
+    "sha256": "b8de9b56529e927c85936ada5477e3fb2b6074f9ed709ef423d16e5b19b11d55"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Southwest%20Region%20Planning%20Commission%20zoning&f=json&num=30",
+    "accessed_utc": "2026-11-08T01:46:48Z",
+    "verdict": "read",
+    "bytes": 478230,
+    "sha256": "e423eb8ec39d587ac2b0733621521db068bf5925fe261c8a33b576bd229768d8"
+   },
+   {
+    "url": "https://gis.concordnh.gov/arcgis/rest/services?f=json",
+    "accessed_utc": "2026-11-08T01:46:50Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://www.concordnh.gov/Disclaimer.aspx",
+    "accessed_utc": "2026-11-08T01:46:51Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/21b3501b4aa84344bdff68e41ec4fc7b?f=json",
+    "accessed_utc": "2026-11-08T01:47:00Z",
+    "verdict": "read",
+    "bytes": 2319,
+    "sha256": "a589055aa3b5d8c9b395c63fb499934d3ae0ffda54e4adce04cc433fbdc4af0e"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/21b3501b4aa84344bdff68e41ec4fc7b/data?f=json",
+    "accessed_utc": "2026-11-08T01:47:12Z",
+    "verdict": "read",
+    "bytes": 3442,
+    "sha256": "7b7be57e15fd241b9d7fb6646839707051c9e0ebebf16cfb9b9df5554d076778"
+   }
+  ],
+  "adu_transfer_cells": [
+   {
+    "url": "https://www.oregon.gov/Pages/Terms-and-Conditions.aspx",
+    "accessed_utc": "2026-11-08T01:47:24Z",
+    "verdict": "read",
+    "bytes": 108554,
+    "sha256": "092722979ecd984c2086dd998f2d3cf836e73414ba67f194b7f0d97b856f88b2"
+   },
+   {
+    "url": "https://www.oregon.gov/lcd/UP/Pages/Reporting.aspx",
+    "accessed_utc": "2026-11-08T01:47:26Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://www.oregon.gov/lcd/housing/pages/resources.aspx",
+    "accessed_utc": "2026-11-08T01:47:26Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://data.oregon.gov/api/catalog/v1?q=housing%20production&limit=20",
+    "accessed_utc": "2026-11-08T01:47:27Z",
+    "verdict": "read",
+    "bytes": 125732,
+    "sha256": "97599ab7d4a40881b90a2c1a9d5e1d2763dd0e754487c7616cde985bdbfd1455"
+   },
+   {
+    "url": "https://data.oregon.gov/api/catalog/v1?q=accessory%20dwelling&limit=20",
+    "accessed_utc": "2026-11-08T01:47:30Z",
+    "verdict": "read",
+    "bytes": 220053,
+    "sha256": "d88dd6be31d619b89f8c7f4872d3934bf0be25cab9d5d8eb37184a5a9cd19cf2"
+   },
+   {
+    "url": "https://www.oregon.gov/ohcs/about-us/Pages/production-dashboard-sources-methods-definitions.aspx",
+    "accessed_utc": "2026-11-08T01:47:31Z",
+    "verdict": "read",
+    "bytes": 100077,
+    "sha256": "6970160349063780ecd74c44a3315dee1926d149ab0fa1ec5e443d25d6f1f7ac"
+   },
+   {
+    "url": "https://www.oregon.gov/lcd/housing/pages/reporting.aspx",
+    "accessed_utc": "2026-11-08T01:48:03Z",
+    "verdict": "read",
+    "bytes": 74863,
+    "sha256": "4951c0c339c1b215b8b8a674d4c9508e7b4df9667f982769ae16f69aaf33b3ab"
+   },
+   {
+    "url": "https://www.oregon.gov/lcd/HAPO/Pages/Housing_Production_Research_Legislative_Reports.aspx",
+    "accessed_utc": "2026-11-08T01:48:06Z",
+    "verdict": "read",
+    "bytes": 78943,
+    "sha256": "d3b1b7189ecfdc808f55c4b43c96d6a5fe9a91a711a7bcb8891e6f9b06fdda9c"
+   },
+   {
+    "url": "https://www.oregon.gov/lcd/Pages/disclaimer.aspx",
+    "accessed_utc": "2026-11-08T01:48:07Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://data.oregon.gov/api/catalog/v1?domains=data.oregon.gov&q=housing&limit=50",
+    "accessed_utc": "2026-11-08T01:48:08Z",
+    "verdict": "read",
+    "bytes": 254477,
+    "sha256": "0ab259743a82d6692eb89b94b1fc2e6085821c2308f50b67f9acd1dc8d69280d"
+   },
+   {
+    "url": "https://www.nheconomy.com/getmedia/72d2974f-fe8a-4f7e-b40e-a3f9898d31d4/Dwelling-Unit-Response-Form-2025_branded_with-MHF_1.pdf",
+    "accessed_utc": "2026-11-08T01:54:59Z",
+    "verdict": "read",
+    "bytes": 380380,
+    "sha256": "a1100252669b621ceac6ade928e7690c0f42cb404531566d8a8c97116eece6bd"
+   },
+   {
+    "url": "https://www.nheconomy.com/terms-of-use",
+    "accessed_utc": "2026-11-08T01:55:00Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   }
+  ],
+  "conditional_registry": [
+   {
+    "url": "https://www.fhfa.gov/research/papers/wp1901",
+    "accessed_utc": "2026-11-08T01:48:55Z",
+    "verdict": "read",
+    "bytes": 79616,
+    "sha256": "6a6a040ef11e941c2882f02e04fa8dcd1c1d20f6e7753bf34053aa66d506e760"
+   },
+   {
+    "url": "https://www.fhfa.gov/data/residential-land-prices",
+    "accessed_utc": "2026-11-08T01:48:57Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://www.fhfa.gov/website-policies",
+    "accessed_utc": "2026-11-08T01:48:57Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://fema.maps.arcgis.com/sharing/rest/content/items/9da4eeb936544335a6db0cd7a8448a51?f=json",
+    "accessed_utc": "2026-11-08T01:48:58Z",
+    "verdict": "read",
+    "bytes": 38370,
+    "sha256": "dcad76cee6bd0b2eda4d02d397c37ed6cb2fea234a667a1008b9d4feaae5f394"
+   },
+   {
+    "url": "https://www.fema.gov/about/openfema/terms-conditions",
+    "accessed_utc": "2026-11-08T01:49:00Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.fema.gov/about/openfema/terms-conditions: refused by the AI-agent rule (H24, D-272): robots disallow Meta-ExternalAgent for 1 of 1 needed paths (e.g. /about/openfema/terms-conditions)"
+   },
+   {
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Transit_Map_Stops/FeatureServer/0?f=json",
+    "accessed_utc": "2026-11-08T01:49:00Z",
+    "verdict": "refused by guard",
+    "reason": "https://services.arcgis.com/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://data.ca.gov/api/3/action/package_show?id=housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
+    "accessed_utc": "2026-11-08T01:49:00Z",
+    "verdict": "refused by guard",
+    "reason": "https://data.ca.gov/api/3/action/package_show?id=housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year: disallowed by https://data.ca.gov/robots.txt for the project User-Agent"
+   },
+   {
+    "url": "https://www.bts.gov/geospatial/national-transportation-atlas-database",
+    "accessed_utc": "2026-11-08T01:49:00Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.bts.gov/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
+    "accessed_utc": "2026-11-08T01:49:21Z",
+    "verdict": "read",
+    "bytes": 86300,
+    "sha256": "9f174e2502b66aef11a482f5beaf9e70161921c09a9df82b25840a08970ffe2e"
+   },
+   {
+    "url": "https://data.ca.gov/robots.txt",
+    "accessed_utc": "2026-11-08T01:49:23Z",
+    "verdict": "read",
+    "bytes": 139,
+    "sha256": "f75b06e46987c7ba5d5c23bff0427d48a89a1beefa1226ef588080de8fea2085"
+   },
+   {
+    "url": "https://data.ca.gov/pages/terms-of-use",
+    "accessed_utc": "2026-11-08T01:49:41Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://www.fhfa.gov/disclaimers",
+    "accessed_utc": "2026-11-08T01:49:43Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   }
+  ],
+  "legal_context": [
+   {
+    "url": "https://www.law.cornell.edu/supremecourt/text/18-1150",
+    "accessed_utc": "2026-11-08T01:54:06Z",
+    "verdict": "read",
+    "bytes": 136167,
+    "sha256": "40e3c9ae31eaad6607eafbe089adc9aa20ae5cd196fdf521a4ea2ff48cc98eda"
+   },
+   {
+    "url": "https://www.law.cornell.edu/supremecourt/text/499/340",
+    "accessed_utc": "2026-11-08T01:54:08Z",
+    "verdict": "read",
+    "bytes": 89702,
+    "sha256": "e770019a8600998e910f8a2fd88464a3d533c3634fd49a9c801ae2edb3eff77a"
+   },
+   {
+    "url": "https://www.supremecourt.gov/opinions/19pdf/18-1150_7m58.pdf",
+    "accessed_utc": "2026-11-08T01:54:18Z",
+    "verdict": "read",
+    "bytes": 249837,
+    "sha256": "9ded90c0155c51f1b573df19db1a44cb73892118c012f1547b95d4e7cd173e86"
+   },
+   {
+    "url": "https://gc.nh.gov/rsa/html/VI/91-A/91-A-mrg.htm",
+    "accessed_utc": "2026-11-08T01:54:20Z",
+    "verdict": "read",
+    "bytes": 64436,
+    "sha256": "854c723249282e712ab79df7ac8f77fad2ff9d718cfce5525785700dc9f5b817"
+   },
+   {
+    "url": "https://www.gencourt.state.nh.us/rsa/html/VI/91-A/91-A-4.htm",
+    "accessed_utc": "2026-11-08T01:54:21Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.gencourt.state.nh.us/robots.txt: robots redirect refused (leaves the organisation's domain: https://gc.nh.gov/robots.txt)"
+   },
+   {
+    "url": "https://www.legis.state.pa.us/cfdocs/legis/LI/uconsCheck.cfm?txtType=HTM&yr=2008&sessInd=0&smthLwInd=0&act=3",
+    "accessed_utc": "2026-11-08T01:54:21Z",
+    "verdict": "read",
+    "bytes": 41746,
+    "sha256": "5ab7438cba8cb7f7b731ed54e865934b2c1b829320452e05a7518c38afe39930"
+   }
+  ]
+ }
+}

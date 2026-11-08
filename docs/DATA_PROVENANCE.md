@@ -216,6 +216,24 @@ The legal package (`packages/law/`, acquisition in `pipeline/law/`) reads offici
 | `legistar_webapi` | City Clerks of Pittsburgh and Philadelphia, through the Legistar Web API (webapi.legistar.com, operated by Granicus for the cities' legislative records) | Adopted ordinances (title and text) of the City of Pittsburgh and the City of Philadelphia, used only as examples for the Pennsylvania local ordinance profile of the drafting knowledge base (PLAN-A, D-291); at most 10 ordinances | downloaded (automated, after the terms and robots check) | 2026-10-25 / 2026-10-25 |
 <!-- law-sources:end -->
 
+## Terms hunt (D-340, Paul 2026-11-07)
+
+Licence, access date and verdict for each source D-334 listed as an open terms question. Every page was read through the source guard on 2026-11-07 (US Eastern); evidence in `validation/terms_hunt/evidence.json`, the reading in [TERMS-HUNT-2026-11.md](TERMS-HUNT-2026-11.md) and `validation/parta/terms_review.json` (`terms_hunt_d340`). Verdicts only: no data or model input has been changed or removed; each waits for Paul's ruling. Not legal advice.
+
+| Source | Licence or terms found | Accessed | Verdict |
+| ------ | ---------------------- | -------- | ------- |
+| ADU transfer cells (Oregon DLCD city reports, six NH town reports; limit 65) | None recorded (no source URL was kept); Oregon.gov site terms: as is, hold harmless, no reuse licence | 2026-11-07 | SWAP: refit on openly licensed city ADU series (Austin, Minneapolis, Seattle) or rebuild Oregon from a DLCD file with terms (request drafted) |
+| PASDA Distribution_Liability (every PASDA dataset) | Indemnity for injury, death or property damage claims; as is; no limit on use, redistribution or commercial use | 2026-11-07 | CLEARS; Paul to rule on accepting the indemnity |
+| City of Philadelphia License (office aggregates, Part C, truth row 42101, zoning sibling 42101) | City reserves all rights; hold harmless; incorporates the City Terms of Use: commercial use prohibited without prior written permission | 2026-11-07 | ASK (request drafted); treat as OUT until the City answers |
+| Keene zoning (City of Keene AGOL item) | No licence stated; sister items say "Planning Purposes Only. Copyright City of Keene" | 2026-11-07 | ASK (request drafted); fallback SWAP to the SWRPC 2020 regional compilation (disclaimer-only) |
+| Peterborough zoning (Town AGOL item) | No licence stated; Town GIS disclaimer page refused by the guard | 2026-11-07 | ASK (request drafted); fallback SWAP to SWRPC |
+| Concord zoning (stored, unused) | No licence stated; service gone (HTTP 404) | 2026-11-07 | OUT |
+| `fhfa_land_county`, `fhfa_land_tract` | No terms posted; federal agency publication (Paul, 2026-10-17) | 2026-11-07 | CLEARS |
+| `fema_nri_county` | U.S. Government work; FEMA NRI terms (attribution, version and date, deletion on request) | 2026-11-07 | CLEARS; a fresh download is now refused by the guard (AI-agent rule on fema.gov) |
+| `openfema_nfip_policies` | Public domain; OpenFEMA terms | 2026-10-15 record (terms page refused 2026-11-07) | CLEARS; fresh API reads refused by the guard |
+| `bts_ntm_rail_stops` | CC BY 3.0 US | 2026-10-15 record (hosts refused 2026-11-07) | CLEARS; hosts answer robots with HTTP 403 |
+| `hcd_apr_adu_county` | No restrictions on public use (data.ca.gov); licence not specified | 2026-11-07 | CLEARS; the aggregate query path is now disallowed by data.ca.gov robots |
+
 # Cleaning and Preparation
 
 | Dataset | Steps | Assumptions embedded |
