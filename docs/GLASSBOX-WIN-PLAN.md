@@ -61,6 +61,14 @@ The only fixed date is the submission deadline (December 16, 2026, 11:59 PM ET; 
 ### N6. Internal expert reviews
 - Run independent reviewer agents (a housing economist, a public finance economist, a state legislative staffer, a replication reviewer) against the tool and documents at each phase; record findings and fixes in the repo as part of the transparency story.
 
+### N7. Fiscal impact (secondary outcome)
+- **What:** alongside the homes headline, each scenario shows what the reform means for public budgets, with ranges, in the format legislators already read in fiscal notes.
+- **Revenue:** property tax on new homes (using published millage and assessment ratios); realty transfer taxes on sales; permit and impact fees; sales tax on construction materials where it applies; income tax from construction employment, kept conservative.
+- **Costs, for balance:** added demand on schools, roads and services, from published per-household service costs and per-pupil spending.
+- **By government:** state, county, municipality and school district shown separately.
+- **Rules:** homes stay the headline outcome; fiscal is supporting insight. Open data only (published tax rates, assessment ratios, Census of Governments and state finance data); no paid models such as IMPLAN or RIMS II. Every formula and assumption shown on screen; no inflated multiplier effects.
+- **Feeds:** the economic study generator (W9) and the Policy Scenario Comparison.
+
 ## 3. Build order, ranked by points
 | # | Item | Done when |
 | --- | --- | --- |
@@ -72,6 +80,7 @@ The only fixed date is the submission deadline (December 16, 2026, 11:59 PM ET; 
 | W6 | **Fast emulator** for live levers | Live response with its error versus the full model reported; "Run full model" gives exact results |
 | W7 | **Stackable pending bills (N2)** | Pending lists loaded for Pennsylvania and the two other states; combined effects and interactions shown without double counting |
 | W8 | **Thin-data mode (N4)** | Two thin-data states run end to end with the data panel and wider, labeled ranges |
+| W8a | **Fiscal impact panel (N7)** | Pennsylvania scenarios show revenue and costs by government level, with ranges and every formula visible; the same calculation runs for the two other states |
 | W9 | **Generators:** place study, then economic study, then draft legislation | Each generates for every Pennsylvania district and county, all checks passing, every figure traced to the model |
 | W10 | **Jobs and projects layer (N3)** | Live for Pennsylvania with sourced projects and ranges; other states only if the evidence standard holds |
 | W11 | **Validation package** | Blind tests, calibration card, coverage checks, held-out reform results and limits current in the app and documents |
