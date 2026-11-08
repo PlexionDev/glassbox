@@ -1,0 +1,30 @@
+{
+ "experiment": "E-189",
+ "mode": "score",
+ "started_utc": "2026-11-08T06:23:12+00:00",
+ "git_head": "58733efc363fb5a9de7c05e62d61c0714e29aa9e",
+ "unlock_sha256": "5959cb459c6742fea36983e9c1293d4bdaf6c9e529db611046aba40b67827f89",
+ "month": 9,
+ "targets": {
+  "County": "co2609y.txt",
+  "State": "st2609y.txt"
+ },
+ "listings": {
+  "County": {
+   "url": "https://www2.census.gov/econ/bps/County/",
+   "fetched_utc": "2026-11-08T06:23:10+00:00",
+   "bytes": 150539,
+   "sha256": "60eed0a70eba3a24a28059b93909b0c1da49fc81def7323c0f431b789c4e5fe9",
+   "files_listed": 680
+  },
+  "State": {
+   "url": "https://www2.census.gov/econ/bps/State/",
+   "fetched_utc": "2026-11-08T06:23:11+00:00",
+   "bytes": 209688,
+   "sha256": "9aa49586311c91550d0889280d40b6603415c7e89dd1c720c94c21675ffbcc7f",
+   "files_listed": 976
+  }
+ },
+ "rule": "while this file or validation/accuracy/e189_result.json exists, or this file is in the git history, pipeline/e189_score.py refuses",
+ "recovery": "a network failure or a refusal on the two downloads after this marker is a recovery case under a recorded decision; any file that landed is recorded as exposure (amendment 1)"
+}
