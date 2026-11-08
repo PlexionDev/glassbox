@@ -273,6 +273,21 @@ Licence, access date and verdict for each source D-334 listed as an open terms q
 | `bts_ntm_rail_stops` | CC BY 3.0 US | 2026-10-15 record (hosts refused 2026-11-07) | CLEARS; hosts answer robots with HTTP 403 |
 | `hcd_apr_adu_county` | No restrictions on public use (data.ca.gov); licence not specified | 2026-11-07 | CLEARS; the aggregate query path is now disallowed by data.ca.gov robots |
 
+## States added for replicability (D-353, 2026-11-08)
+
+Indiana (full data), Kansas and Oklahoma (thin data) were added to the app with their own runs, district bundles and a per-state baseline and data panel (`app/public/bundles/<abbr>/state_panel.json`). **No new source was fetched**: every input is already in the registry or in a committed table. The rows below record the state-specific inputs the new panels show, with their licences, and the sources left out.
+
+| Source | Used for | Licence or terms | Access | Status |
+| ------ | -------- | ---------------- | ------ | ------ |
+| Parcel Boundaries of Indiana Current (Indiana Geographic Information Office, IndianaMap; catalog `IN-parcels-statewide`), single-family parcel counts and lot-size bins by county, `validation/eligible_lots_truth.json` (count queries only, no records) | Indiana's eligible lots and lot room in 84 of 91 fitted counties | Item licence: citation of the Indiana GIS Data Harvest Program requested, not required; provided as is. No limit on use, redistribution or commercial use | Counted before this branch (the stored rows); not re-read here | Used; facts (counts) only |
+| Kansas SB 418 (2026), enrolled text (kslegislature.gov; statute register `KS-SB418-2026`) | The two Kansas law lines in the baseline panel (lot-size cap and approval clock, `--lot-size-cap ks_sb418 --approval-clock ks_sb418`) | Official legislative text (a government edict); read and hashed for the statute register (D-116, D-121) | Retrieved 2026-10-17 | Used as already encoded |
+| Census Building Permits Survey, ACS, BLS QCEW and LAUS, FHFA, NTD, BTS rail stops, TIGER/Line 2026 districts | Every figure in the three states | As in the registry above (public domain; BTS CC BY 3.0 US) | As in the registry | Used (national stack) |
+| Kansas: Johnson County AIMS parcels (`KS-parcels-johnson`) | Not used | Parcel data only through a paid data request | Catalog check 2026-10-14 | Refused (paid) |
+| Kansas: Wyandotte tax-map parcels (`KS-parcels-wyandotte`) | Not used | "Unauthorized redistribution not permitted" | Catalog check 2026-10-14 | Refused (restricted) |
+| Kansas: Sedgwick County parcels and Wichita zoning (`KS-parcels-sedgwick`, `KS-zoning-wichita`); no statewide parcel service (`KS-parcels-none-statewide`) | Not used | Terms not verified | Catalog check 2026-10-14 | Left out: terms not clearly open (D-334) |
+| Oklahoma: Oklahoma County and Tulsa County parcels (`OK-parcels-oklahoma-tulsa`); no statewide layer (`OK-parcels-none`) | Not used | Terms not found | Catalog check 2026-10-14 | Left out: terms not clearly open (D-334) |
+| Indiana transit GTFS (`IN-transit-note`) | Not used | Unverified | Catalog check 2026-10-14 | Left out: terms not clearly open |
+
 # Cleaning and Preparation
 
 | Dataset | Steps | Assumptions embedded |

@@ -1,4 +1,4 @@
-// Static multi-page build: /, /compare/, /chamber/, /map/, /hero-prototype/ and /workspace/ (local prototypes). No server, no database.
+// Static multi-page build: /, /compare/, /chamber/, /map/, /hero-prototype/, /workspace/ and /states/ (local prototypes). No server, no database.
 import { copyFileSync, createReadStream, existsSync, mkdirSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -67,6 +67,7 @@ export default defineConfig({
         map: resolve(root, "map/index.html"),
         hero: resolve(root, "hero-prototype/index.html"),
         workspace: resolve(root, "workspace/index.html"),
+        states: resolve(root, "states/index.html"),
       },
     },
   },
