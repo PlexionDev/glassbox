@@ -7844,23 +7844,18 @@
     "state": 0.7333333333333333
    }
   },
-  "d336": {
-   "decision": "D-336",
-   "label": "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3.",
-   "source": "validation/d336/diagnostic.json",
-   "diagnostic_label": "chosen after the confirmation result; diagnostic, not a test",
-   "confirmation_coverage_80": {
-    "y1_5": {
-     "county": 0.8459,
-     "state": 0.9556
-    },
-    "y2_6": {
-     "county": 0.8297,
-     "state": 0.8978
-    }
-   }
+  "ranges": {
+   "decision": "D-345",
+   "experiment": "E-189",
+   "source": "validation/accuracy/e189_result.json",
+   "primary": "inconsistent",
+   "county_coverage_80": {
+    "d336": 0.9364593951749915,
+    "freeze3": 0.9099558273870201
+   },
+   "text": "County ranges were briefly D-336 (D-341). E-189 found them too wide on 2026 county permits (93.6% of outcomes inside the 80% range, above the 70 to 90% bar), so freeze-3 ranges were restored (D-345). Freeze-3's own county coverage was 91.0%, also slightly wide."
   },
-  "note": "E-188 (freeze-4) was scored once on county origins 1995-2004 and failed; freeze-4 is not adopted. Its range layer is published for county ranges only (D-336, D-341: state ranges stay freeze-3's) on freeze-3's medians. The criteria above read freeze-3's committed back-tests and are unchanged by D-336, whose ranges are not yet scored on unseen data"
+  "note": "E-188 (freeze-4) was scored once on county origins 1995-2004 and failed; freeze-4 is not adopted. The published medians and ranges are freeze-3's (D-345). The criteria above read freeze-3's committed back-tests"
  },
  "summary": {
   "met": 2,
@@ -7878,7 +7873,7 @@
   "validation/release_validation_states.json": "84f259b51c4f5609af906a8a717de3fff0d50885445d01b84538dc3fd7f57eb7",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
-  "validation/calibration_card.json": "a3ee17b285f58f50186972c55a11cfb6768d9546d2211748cbc0df74f6d8970b",
+  "validation/calibration_card.json": "dbdd545e3aa9da8cddf244b062e83561ea797a9e6644bb12bdb343aae3998e2e",
   "validation/retrocasts/fresh_cases.json": "92e80f0ea2d93e23275b58a29b0d6ccb11c88d2c305a26be80e8d55af21d311c",
   "validation/sensitivity_sobol.json": "d5ffbcfb1f4dd8d4f332be32084832f5b4670875cc415de48e2e5ec25b622e71",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",
@@ -7896,7 +7891,7 @@
   "validation/scoring_v4/humming_rows_h2_6.json": "1c29254417af53130b2800aa2156745b4a3e1a7d27e41eecd71a575f2fb08a13",
   "validation/scoring_v4/manifest.json": "99ee3adc41523edd93bf36fd415aa3ffa40d979976edae3f6b4e95f334d9b730",
   "validation/accuracy/e188_result.json": "0280172181cbffc8625269fb6cf4bf393b7471af31e4564d4e715a6c6c69a4d4",
-  "validation/d336/diagnostic.json": "abe357f1b28fe83c78cee32e68e2ff09ddb96cbd81a202cc58ab21f5c82aaa3a",
+  "validation/accuracy/e189_result.json": "199434be60c7844b6a0a7b1c6f6ad81e29cdbedbe016d957fe29f0ffe0c8ebb8",
   "validation/retrocasts/ca_adu_2017/quantiles.json": "89d20e62de021a4de3f8f6b36733a6b3457974e2a1140ff8f8a846bb09843f00",
   "validation/retrocasts/mpls_2040_2019/quantiles.json": "ca1bd641c538dbe977a96e8954cef3b1651eb927b008b0e1bc201eef488d8b72",
   "validation/retrocasts/nh_adu_2017/quantiles.json": "4ef15099914aeb84ab8f8a7ecda2a49fe7bc193b95ea30f5ee08e30ba54e7926",

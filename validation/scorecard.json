@@ -1,9 +1,9 @@
 {
- "generated": "2026-11-07T21:51:21",
+ "generated": "2026-11-08T02:21:30",
  "run_ids": {
-  "42": "c1d2a12c827c",
+  "42": "5a2697a73cbf",
   "42_counties": 67,
-  "33": "fb3daf290e29",
+  "33": "0df628db17d5",
   "33_counties": 10
  },
  "rows": [
@@ -197,49 +197,33 @@
   },
   {
    "area": "Range honesty",
-   "metric": "Baseline, D-336 published county ranges: actual five-year county permits inside the 80% range on the spent E-188 confirmation rows, years 1 to 5 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.741)",
+   "metric": "Baseline, freeze-3 ranges (published since D-345): 2026 year-to-date county permits (January to month 9) inside the share-scaled 80% range (E-189, one partial year, 2943 counties in 50 states; not fully blind; protocol v2: INSUFFICIENT EVIDENCE by construction)",
    "target": "70 to 90%",
-   "value": 0.8459,
+   "value": 0.9099558273870201,
    "status": "reported",
-   "source": "validation/d336/diagnostic.json",
+   "source": "validation/accuracy/e189_result.json",
    "detail": {
-    "development": 0.8496
+    "interval95": [
+     0.8951522540679672,
+     0.9256357659593579
+    ],
+    "wis": 0.26078815021081586
    },
    "coverage_level": 80
   },
   {
    "area": "Range honesty",
-   "metric": "Baseline, D-336 published county ranges: actual five-year county permits inside the 80% range on the spent E-188 confirmation rows, years 2 to 6 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.702)",
+   "metric": "Baseline, D-336 county ranges (not published since D-345; E-189 read them inconsistent): 2026 year-to-date county permits (January to month 9) inside the share-scaled 80% range (E-189, one partial year, 2943 counties in 50 states; not fully blind; protocol v2: INSUFFICIENT EVIDENCE by construction)",
    "target": "70 to 90%",
-   "value": 0.8297,
+   "value": 0.9364593951749915,
    "status": "reported",
-   "source": "validation/d336/diagnostic.json",
+   "source": "validation/accuracy/e189_result.json",
    "detail": {
-    "development": 0.8353
-   },
-   "coverage_level": 80
-  },
-  {
-   "area": "Range honesty",
-   "metric": "Baseline, D-336 state layer (not published, D-341) ranges: actual five-year state permits inside the 80% range on the spent E-188 confirmation rows, years 1 to 5 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.644)",
-   "target": "70 to 90%",
-   "value": 0.9556,
-   "status": "reported",
-   "source": "validation/d336/diagnostic.json",
-   "detail": {
-    "development": 0.9223
-   },
-   "coverage_level": 80
-  },
-  {
-   "area": "Range honesty",
-   "metric": "Baseline, D-336 state layer (not published, D-341) ranges: actual five-year state permits inside the 80% range on the spent E-188 confirmation rows, years 2 to 6 (chosen after the confirmation result; diagnostic, not a test; freeze-3 0.489)",
-   "target": "70 to 90%",
-   "value": 0.8978,
-   "status": "reported",
-   "source": "validation/d336/diagnostic.json",
-   "detail": {
-    "development": 0.8978
+    "interval95": [
+     0.9260627078852006,
+     0.9478724000093903
+    ],
+    "wis": 0.2786927336070242
    },
    "coverage_level": 80
   },
@@ -997,30 +981,23 @@
    "area": "Component accuracy",
    "metric": "Zoning share (borrowed from siblings): typical hide-one-state error (share points)",
    "target": "report with worst cases",
-   "value": 0.224,
+   "value": 0.211,
    "status": "reported",
    "source": "validation/zoning_validation.json",
    "detail": {
     "all": {
-     "n": 38,
-     "typical_abs": 0.224,
-     "rmse": 0.4135,
-     "p10": -0.75,
-     "p90": 0.218
+     "n": 35,
+     "typical_abs": 0.211,
+     "rmse": 0.4181,
+     "p10": -0.763,
+     "p90": 0.205
     },
     "county": {
-     "n": 36,
-     "typical_abs": 0.224,
-     "rmse": 0.4062,
-     "p10": -0.75,
-     "p90": 0.218
-    },
-    "town": {
-     "n": 2,
-     "typical_abs": 0.708,
-     "rmse": 0.5284,
-     "p10": -0.708,
-     "p90": 0.239
+     "n": 35,
+     "typical_abs": 0.211,
+     "rmse": 0.4181,
+     "p10": -0.763,
+     "p90": 0.205
     }
    }
   },
@@ -1164,28 +1141,28 @@
    "area": "Speed",
    "metric": "Full state build, command line (production draws, sensitivity panel computed)",
    "target": "PA build < 2 min (Paul, D-064 amendment)",
-   "value": 51.0,
+   "value": 50.5,
    "status": "meets",
    "source": "outputs/profile/profile_<fips>.json (`make profile`)",
    "detail": {
     "42": {
-     "total_s": 51.0,
+     "total_s": 50.5,
      "draws": 5000,
-     "peak_rss_mb": 1855,
+     "peak_rss_mb": 1695,
      "slowest_phase": {
       "phase": "assemble and write output",
-      "ms": 27100,
-      "heap_mb": 174
+      "ms": 26457,
+      "heap_mb": 142
      }
     },
     "33": {
-     "total_s": 21.2,
+     "total_s": 21.5,
      "draws": 5000,
-     "peak_rss_mb": 1056,
+     "peak_rss_mb": 1149,
      "slowest_phase": {
       "phase": "assemble and write output",
-      "ms": 12436,
-      "heap_mb": 111
+      "ms": 12433,
+      "heap_mb": 141
      }
     }
    }

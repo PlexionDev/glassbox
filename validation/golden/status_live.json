@@ -4,83 +4,46 @@
  "total": 7,
  "states": {
   "12": {
-   "status": "accepted (D-342)",
-   "report": "accepted (D-342)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     7988,
-     10874
-    ]
-   },
-   "seconds": 8.1
+   "status": "accepted (D-345)",
+   "report": "accepted (D-345)",
+   "changed": {},
+   "seconds": 8
   },
   "33": {
-   "status": "accepted (D-342)",
-   "report": "accepted (D-342)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     22,
-     21
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     704,
-     729
-    ]
-   },
-   "seconds": 4.8
+   "status": "accepted (D-345)",
+   "report": "accepted (D-345)",
+   "changed": {},
+   "seconds": 4.7
   },
   "39": {
-   "status": "accepted (D-342)",
-   "report": "accepted (D-342)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     2552,
-     2952
-    ]
-   },
-   "seconds": 8.8
+   "status": "accepted (D-345)",
+   "report": "accepted (D-345)",
+   "changed": {},
+   "seconds": 8.6
   },
   "42": {
-   "status": "accepted (D-342)",
-   "report": "accepted (D-342)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     3223,
-     3750
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     5850,
-     5972
-    ]
-   },
-   "seconds": 8.8
+   "status": "accepted (D-345)",
+   "report": "accepted (D-345)",
+   "changed": {},
+   "seconds": 8.7
   },
   "48": {
-   "status": "accepted (D-342)",
-   "report": "accepted (D-342)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     12936,
-     16824
-    ]
-   },
-   "seconds": 18.2
+   "status": "accepted (D-345)",
+   "report": "accepted (D-345)",
+   "changed": {},
+   "seconds": 17.9
   },
   "53": {
-   "status": "accepted (D-342)",
-   "report": "accepted (D-342)",
-   "changed": {
-    "adu_benchmark_five_year_p50": [
-     3421,
-     4388
-    ]
-   },
-   "seconds": 6.1
+   "status": "accepted (D-345)",
+   "report": "accepted (D-345)",
+   "changed": {},
+   "seconds": 6
   },
   "06": {
-   "status": "match",
-   "report": "match",
-   "seconds": 7.8
+   "status": "accepted (D-345)",
+   "report": "accepted (D-345)",
+   "changed": {},
+   "seconds": 7.5
   }
  }
 }
