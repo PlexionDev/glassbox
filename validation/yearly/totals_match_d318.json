@@ -5,8 +5,8 @@
  "runs": {
   "pa-current": {
    "pass": true,
-   "run_id": "7fbda59bd55e",
-   "committed_run_id": "7fbda59bd55e",
+   "run_id": "8a0eac86a401",
+   "committed_run_id": "8a0eac86a401",
    "command": "node cli/run.ts --state 42 --economy typical",
    "in_run": {
     "pass": true,
@@ -31,8 +31,8 @@
      "economy:typical:with_reform": {
       "units": 6,
       "draws_compared": 30000,
-      "draws_bitwise_equal": 17531,
-      "max_rel_diff": 4.32e-16,
+      "draws_bitwise_equal": 17562,
+      "max_rel_diff": 4.27e-16,
       "published_compared": 6,
       "published_mismatches": 0
      },
@@ -55,7 +55,7 @@
      "economy:expansion:with_reform": {
       "units": 6,
       "draws_compared": 30000,
-      "draws_bitwise_equal": 16067,
+      "draws_bitwise_equal": 16059,
       "max_rel_diff": 4.67e-16,
       "published_compared": 6,
       "published_mismatches": 0
@@ -79,8 +79,8 @@
      "economy:downturn:with_reform": {
       "units": 6,
       "draws_compared": 30000,
-      "draws_bitwise_equal": 17045,
-      "max_rel_diff": 4.35e-16,
+      "draws_bitwise_equal": 17144,
+      "max_rel_diff": 5e-16,
       "published_compared": 6,
       "published_mismatches": 0
      },
@@ -103,8 +103,8 @@
      "state:with_reform": {
       "units": 6,
       "draws_compared": 30000,
-      "draws_bitwise_equal": 17531,
-      "max_rel_diff": 4.32e-16,
+      "draws_bitwise_equal": 17562,
+      "max_rel_diff": 4.27e-16,
       "published_compared": 0,
       "published_mismatches": 0
      },
@@ -143,8 +143,8 @@
      "districts:added": {
       "units": 1518,
       "draws_compared": 7590000,
-      "draws_bitwise_equal": 4676308,
-      "max_rel_diff": 6.3e-16,
+      "draws_bitwise_equal": 4666417,
+      "max_rel_diff": 6.82e-16,
       "published_compared": 1518,
       "published_mismatches": 0
      },
@@ -171,8 +171,8 @@
   },
   "pa-hb2186": {
    "pass": true,
-   "run_id": "ce693630a14c",
-   "committed_run_id": "ce693630a14c",
+   "run_id": "a18fe8297b80",
+   "committed_run_id": "a18fe8297b80",
    "command": "node cli/run.ts --state 42 --economy typical --adu-headline all_types",
    "in_run": {
     "pass": true,
@@ -197,8 +197,8 @@
      "economy:typical:with_reform": {
       "units": 7,
       "draws_compared": 35000,
-      "draws_bitwise_equal": 20479,
-      "max_rel_diff": 4.32e-16,
+      "draws_bitwise_equal": 20540,
+      "max_rel_diff": 4.27e-16,
       "published_compared": 7,
       "published_mismatches": 0
      },
@@ -221,7 +221,7 @@
      "economy:expansion:with_reform": {
       "units": 7,
       "draws_compared": 35000,
-      "draws_bitwise_equal": 18760,
+      "draws_bitwise_equal": 18652,
       "max_rel_diff": 4.67e-16,
       "published_compared": 7,
       "published_mismatches": 0
@@ -245,8 +245,8 @@
      "economy:downturn:with_reform": {
       "units": 7,
       "draws_compared": 35000,
-      "draws_bitwise_equal": 19867,
-      "max_rel_diff": 4.35e-16,
+      "draws_bitwise_equal": 20032,
+      "max_rel_diff": 5e-16,
       "published_compared": 7,
       "published_mismatches": 0
      },
@@ -269,8 +269,8 @@
      "state:with_reform": {
       "units": 7,
       "draws_compared": 35000,
-      "draws_bitwise_equal": 20479,
-      "max_rel_diff": 4.32e-16,
+      "draws_bitwise_equal": 20540,
+      "max_rel_diff": 4.27e-16,
       "published_compared": 0,
       "published_mismatches": 0
      },
@@ -309,8 +309,8 @@
      "districts:added": {
       "units": 1771,
       "draws_compared": 8855000,
-      "draws_bitwise_equal": 5413706,
-      "max_rel_diff": 6.45e-16,
+      "draws_bitwise_equal": 5401793,
+      "max_rel_diff": 6.82e-16,
       "published_compared": 1771,
       "published_mismatches": 0
      },
@@ -337,8 +337,8 @@
   },
   "pa-sb1346": {
    "pass": true,
-   "run_id": "fbfdf1a2e95c",
-   "committed_run_id": "fbfdf1a2e95c",
+   "run_id": "7900087b8269",
+   "committed_run_id": "7900087b8269",
    "command": "node cli/run.ts --state 42 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
    "in_run": {
     "pass": true,
@@ -363,7 +363,7 @@
      "economy:typical:with_reform": {
       "units": 7,
       "draws_compared": 35000,
-      "draws_bitwise_equal": 20528,
+      "draws_bitwise_equal": 20598,
       "max_rel_diff": 4.4e-16,
       "published_compared": 7,
       "published_mismatches": 0
@@ -387,7 +387,7 @@
      "economy:expansion:with_reform": {
       "units": 7,
       "draws_compared": 35000,
-      "draws_bitwise_equal": 18717,
+      "draws_bitwise_equal": 18722,
       "max_rel_diff": 5.12e-16,
       "published_compared": 7,
       "published_mismatches": 0
@@ -411,8 +411,8 @@
      "economy:downturn:with_reform": {
       "units": 7,
       "draws_compared": 35000,
-      "draws_bitwise_equal": 20083,
-      "max_rel_diff": 4.5e-16,
+      "draws_bitwise_equal": 20023,
+      "max_rel_diff": 4.37e-16,
       "published_compared": 7,
       "published_mismatches": 0
      },
@@ -435,7 +435,7 @@
      "state:with_reform": {
       "units": 7,
       "draws_compared": 35000,
-      "draws_bitwise_equal": 20528,
+      "draws_bitwise_equal": 20598,
       "max_rel_diff": 4.4e-16,
       "published_compared": 0,
       "published_mismatches": 0
@@ -475,8 +475,8 @@
      "districts:added": {
       "units": 2024,
       "draws_compared": 10120000,
-      "draws_bitwise_equal": 6772566,
-      "max_rel_diff": 6.45e-16,
+      "draws_bitwise_equal": 6763952,
+      "max_rel_diff": 6.82e-16,
       "published_compared": 2024,
       "published_mismatches": 0
      },
@@ -503,8 +503,8 @@
   },
   "pa-hb2185": {
    "pass": true,
-   "run_id": "65eec74c676e",
-   "committed_run_id": "65eec74c676e",
+   "run_id": "6355254829b3",
+   "committed_run_id": "6355254829b3",
    "command": "node cli/run.ts --state 42 --economy typical --set middle_max_units=4 --middle-parking market",
    "in_run": {
     "pass": true,
@@ -529,8 +529,8 @@
      "economy:typical:with_reform": {
       "units": 6,
       "draws_compared": 30000,
-      "draws_bitwise_equal": 17534,
-      "max_rel_diff": 4.32e-16,
+      "draws_bitwise_equal": 17608,
+      "max_rel_diff": 4.27e-16,
       "published_compared": 6,
       "published_mismatches": 0
      },
@@ -553,7 +553,7 @@
      "economy:expansion:with_reform": {
       "units": 6,
       "draws_compared": 30000,
-      "draws_bitwise_equal": 16070,
+      "draws_bitwise_equal": 16037,
       "max_rel_diff": 4.67e-16,
       "published_compared": 6,
       "published_mismatches": 0
@@ -577,8 +577,8 @@
      "economy:downturn:with_reform": {
       "units": 6,
       "draws_compared": 30000,
-      "draws_bitwise_equal": 17085,
-      "max_rel_diff": 4.35e-16,
+      "draws_bitwise_equal": 17170,
+      "max_rel_diff": 5e-16,
       "published_compared": 6,
       "published_mismatches": 0
      },
@@ -601,8 +601,8 @@
      "state:with_reform": {
       "units": 6,
       "draws_compared": 30000,
-      "draws_bitwise_equal": 17534,
-      "max_rel_diff": 4.32e-16,
+      "draws_bitwise_equal": 17608,
+      "max_rel_diff": 4.27e-16,
       "published_compared": 0,
       "published_mismatches": 0
      },
@@ -641,8 +641,8 @@
      "districts:added": {
       "units": 1518,
       "draws_compared": 7590000,
-      "draws_bitwise_equal": 4675342,
-      "max_rel_diff": 6.3e-16,
+      "draws_bitwise_equal": 4668117,
+      "max_rel_diff": 6.82e-16,
       "published_compared": 1518,
       "published_mismatches": 0
      },
@@ -669,8 +669,8 @@
   },
   "nh-current": {
    "pass": true,
-   "run_id": "402535260c3a",
-   "committed_run_id": "402535260c3a",
+   "run_id": "a02eece4b084",
+   "committed_run_id": "a02eece4b084",
    "command": "node cli/run.ts --state 33 --economy typical",
    "in_run": {
     "pass": true,
@@ -695,8 +695,8 @@
      "economy:typical:with_reform": {
       "units": 5,
       "draws_compared": 25000,
-      "draws_bitwise_equal": 13153,
-      "max_rel_diff": 4.42e-16,
+      "draws_bitwise_equal": 13122,
+      "max_rel_diff": 4.43e-16,
       "published_compared": 5,
       "published_mismatches": 0
      },
@@ -719,8 +719,8 @@
      "economy:expansion:with_reform": {
       "units": 5,
       "draws_compared": 25000,
-      "draws_bitwise_equal": 13680,
-      "max_rel_diff": 4.45e-16,
+      "draws_bitwise_equal": 13756,
+      "max_rel_diff": 4.42e-16,
       "published_compared": 5,
       "published_mismatches": 0
      },
@@ -743,7 +743,7 @@
      "economy:downturn:with_reform": {
       "units": 5,
       "draws_compared": 25000,
-      "draws_bitwise_equal": 13224,
+      "draws_bitwise_equal": 13219,
       "max_rel_diff": 4.39e-16,
       "published_compared": 5,
       "published_mismatches": 0
@@ -767,8 +767,8 @@
      "state:with_reform": {
       "units": 5,
       "draws_compared": 25000,
-      "draws_bitwise_equal": 13153,
-      "max_rel_diff": 4.42e-16,
+      "draws_bitwise_equal": 13122,
+      "max_rel_diff": 4.43e-16,
       "published_compared": 0,
       "published_mismatches": 0
      },
@@ -807,7 +807,7 @@
      "districts:added": {
       "units": 940,
       "draws_compared": 4700000,
-      "draws_bitwise_equal": 2990328,
+      "draws_bitwise_equal": 2982065,
       "max_rel_diff": 5.79e-16,
       "published_compared": 940,
       "published_mismatches": 0
@@ -835,8 +835,8 @@
   },
   "nh-sb282": {
    "pass": true,
-   "run_id": "082ea1afabbf",
-   "committed_run_id": "082ea1afabbf",
+   "run_id": "81bcd5985426",
+   "committed_run_id": "81bcd5985426",
    "command": "node cli/run.ts --state 33 --economy typical --single-stair nh_sb282",
    "in_run": {
     "pass": true,
@@ -861,8 +861,8 @@
      "economy:typical:with_reform": {
       "units": 5,
       "draws_compared": 25000,
-      "draws_bitwise_equal": 13153,
-      "max_rel_diff": 4.42e-16,
+      "draws_bitwise_equal": 13122,
+      "max_rel_diff": 4.43e-16,
       "published_compared": 5,
       "published_mismatches": 0
      },
@@ -885,8 +885,8 @@
      "economy:expansion:with_reform": {
       "units": 5,
       "draws_compared": 25000,
-      "draws_bitwise_equal": 13680,
-      "max_rel_diff": 4.45e-16,
+      "draws_bitwise_equal": 13756,
+      "max_rel_diff": 4.42e-16,
       "published_compared": 5,
       "published_mismatches": 0
      },
@@ -909,7 +909,7 @@
      "economy:downturn:with_reform": {
       "units": 5,
       "draws_compared": 25000,
-      "draws_bitwise_equal": 13224,
+      "draws_bitwise_equal": 13219,
       "max_rel_diff": 4.39e-16,
       "published_compared": 5,
       "published_mismatches": 0
@@ -933,8 +933,8 @@
      "state:with_reform": {
       "units": 5,
       "draws_compared": 25000,
-      "draws_bitwise_equal": 13153,
-      "max_rel_diff": 4.42e-16,
+      "draws_bitwise_equal": 13122,
+      "max_rel_diff": 4.43e-16,
       "published_compared": 0,
       "published_mismatches": 0
      },
@@ -973,7 +973,7 @@
      "districts:added": {
       "units": 1128,
       "draws_compared": 5640000,
-      "draws_bitwise_equal": 3535536,
+      "draws_bitwise_equal": 3527273,
       "max_rel_diff": 5.79e-16,
       "published_compared": 1128,
       "published_mismatches": 0

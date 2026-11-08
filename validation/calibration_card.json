@@ -249,7 +249,7 @@
    "decisions": "D-101, D-052",
    "effect_estimation": "Not run (D-084 gate not reachable): the law is statewide, so there are no untreated New Hampshire towns; no comparison series of town ADU permits for 2014–2019 exists in the data; BPS permits do not separate ADUs. Descriptively (no attribution): the two towns' permits were 14 in 2016 and 15 and 16 in 2018 and 2019.",
    "settings": "override settings, not production (D-252): replaced adu_all_in_cost_per_sqft_ca, adu_ramp_years, adu_transfer_factor_outside_ca, adu_uptake_home_value_elasticity, yield_dispersion; added adu_prior_mature_rate_not_urban, adu_prior_mature_rate_urban",
-   "provenance_flag": "Its outcome (Londonderry and Pelham permits, nh_towns_se.csv) comes from the same hand-compiled New Hampshire town reports, never committed, with no source URL recorded and terms not cleared (D-285). Read it with that caution."
+   "provenance_flag": "Its outcome (Londonderry and Pelham permits, nh_towns_se.csv) comes from the same hand-compiled New Hampshire town reports, never committed, with no source URL recorded and terms not cleared (D-285). Read it with that caution. Since D-342 the ADU transfer cells built from those reports are removed from the model; this row, scored once at freeze-3, stays as a record with this flag."
   },
   {
    "case": "portland_rip_2020",
@@ -713,11 +713,11 @@
   "source": "validation/revision1/frozen_episode_scores.json (from stageR/revision1 263808c6)"
  },
  "adu_transfer_factor_inputs": {
-  "decision": "D-285",
-  "text": "Outside California, ADU uptake is scaled by a transfer factor (D-065, D-137) fitted on two hand-compiled sets of place data: Oregon DLCD HB 4006 city reports (58 cities, 2021–2023) and the annual reports of six New Hampshire towns (2020–2022). Neither set was committed to the repository, no source URL was recorded, and their terms of use were never cleared (recorded as under review). The frozen model uses only the four summary cells derived from them (validation/adu_transfer.json, lines 59–111). This factor is Pennsylvania's most decisive ADU assumption and sets New Hampshire's ADU median.",
-  "revision_candidate": "A fallback that drops the two states' fitted contribution and keeps the pooled prior (a flat-prior fallback) is under evaluation, not adopted; adopting it would be a model change under a new freeze tag.",
+  "decision": "D-285; removed by D-342",
+  "text": "Outside California, ADU uptake is scaled by a transfer factor (D-065, D-137) fitted on two hand-compiled sets of place data: Oregon DLCD HB 4006 city reports (58 cities, 2021–2023) and the annual reports of six New Hampshire towns (2020–2022). Neither set was committed to the repository, no source URL was recorded, and their terms of use were never cleared (recorded as under review). The freeze-3 model used only the four summary cells derived from them (validation/adu_transfer.json, lines 59–111, until D-342 removed them). This factor is Pennsylvania's most decisive ADU assumption and sets New Hampshire's ADU median.",
+  "revision_candidate": "Applied by D-342 (2026-11-07): the four cells are removed (their documents cannot be named, so their terms cannot be read) and every state but California uses the flat prior adu_transfer_factor_outside_ca, kept unchanged and labelled judgment. A refit on openly licensed city ADU series is a backlog item that needs its own registration.",
   "limits": "Model and Assumptions limits 31, 39 and 65",
-  "source": "private diagnosis of 2026-10-24 (not in the repository); validation/adu_transfer.json; D-283"
+  "source": "private diagnosis of 2026-10-24 (not in the repository); validation/adu_transfer.json removed_d342; D-283; D-342"
  },
  "exploratory_checks": [
   {
@@ -916,7 +916,7 @@
   ]
  },
  "known_terms_problems": {
-  "description": "Inputs whose source terms our data rules do not clear, or did not when first reviewed: kept at model-freeze-3 and disclosed together as one known terms limitation (Paul, 2026-10-25, D-299; 2026-10-26, D-302), then removed from the model with every input whose terms never cleared (Paul, 2026-11-07, D-334). The scores on this card were made once at model-freeze-3 with these rows and are not rescored.",
+  "description": "Inputs whose source terms our data rules do not clear, or did not when first reviewed: kept at model-freeze-3 and disclosed together as one known terms limitation (Paul, 2026-10-25, D-299; 2026-10-26, D-302), then removed from the model with every input whose terms never cleared (Paul, 2026-11-07, D-334), and the inputs the D-340 terms hunt did not clear (D-342). The scores on this card were made once at model-freeze-3 with these rows and are not rescored.",
   "items": [
    {
     "input": "16 Pennsylvania rows of the D-042 lot-count truth set (validation/eligible_lots_truth.json)",
@@ -1129,6 +1129,57 @@
     ],
     "decisions": "D-297, D-299, D-302, D-334",
     "limit": "docs/MODEL_AND_ASSUMPTIONS.md limit 67"
+   },
+   {
+    "input": "City of Philadelphia data, New Hampshire town zoning layers with no stated licence, and the ADU transfer cells",
+    "rows": [
+     {
+      "input": "Philadelphia truth row 42101 (validation/eligible_lots_truth.json)",
+      "terms_class": "restricted",
+      "terms_say": "the City of Philadelphia License incorporates the City's Terms of Use, which prohibit commercial use without the City's prior written permission",
+      "freeze3_effect": "a rowhouse special case only: no lot-count fit used it"
+     },
+     {
+      "input": "Philadelphia zoning sibling 42101 (validation/zoning_siblings.json)",
+      "terms_class": "restricted",
+      "terms_say": "as above",
+      "freeze3_effect": "Philadelphia's own zoning share and one of Pennsylvania's reliable anchors for borrowed zoning"
+     },
+     {
+      "input": "Part C county row PA-parcels-philadelphia-opendataphilly",
+      "terms_class": "restricted",
+      "terms_say": "as above",
+      "freeze3_effect": "none (Part C feeds E-185, deferred and unscored)"
+     },
+     {
+      "input": "Center City Philadelphia office aggregates (validation/office_stock.json, E-092)",
+      "terms_class": "restricted",
+      "terms_say": "as above",
+      "freeze3_effect": "the office-conversion lever's Philadelphia stock and acquisition price; that market is no longer estimated"
+     },
+     {
+      "input": "Keene and Peterborough zoning siblings (New Hampshire)",
+      "terms_class": "needs ruling",
+      "terms_say": "no licence or terms stated; no stated licence is not clearly open (D-334 principle); the regional swap cannot be fetched under the guard",
+      "freeze3_effect": "New Hampshire's two reliable zoning anchors; New Hampshire now borrows with wider, labelled ranges"
+     },
+     {
+      "input": "Concord zoning row (New Hampshire)",
+      "terms_class": "needs ruling",
+      "terms_say": "no licence or terms stated; the service is gone",
+      "freeze3_effect": "none (stored, not used)"
+     },
+     {
+      "input": "ADU transfer cells, Oregon and New Hampshire (validation/adu_transfer.json, limit 65)",
+      "terms_class": "not reachable",
+      "terms_say": "no source URL was recorded, so the documents behind them cannot be named or their terms read",
+      "freeze3_effect": "pooled the ADU transfer factor; every non-California state now uses the flat prior"
+     }
+    ],
+    "freeze3_records": "the scores made once at model-freeze-3 used these inputs and stay as records; not rescored",
+    "removed_d342": "removed from every fit and output (D-342); the published runs are remade",
+    "decisions": "D-340, D-342",
+    "limit": "docs/MODEL_AND_ASSUMPTIONS.md limits 65, 67 and 73"
    }
   ]
  },

@@ -59,6 +59,16 @@ def in_test_pool(r: dict) -> bool:
     return bool(r["use_as_sibling"]) or "statewide middle-housing reform" in (r.get("sibling_note") or "") and r.get("unit") == "county"
 
 
+NOT_AVAILABLE = {
+    "NH": ("not available since D-342 (2026-11-07): Keene and Peterborough, New Hampshire's two reliable town anchors, are "
+           "removed (no licence stated on either layer; the SWRPC regional swap cannot be fetched under the guard, robots "
+           "HTTP 403), and too few New Hampshire tuning places remain for a hide-one-place or hide-one-state town check. "
+           "New Hampshire counties borrow from the remaining New Hampshire sibling with the observed borrowing errors of the "
+           "states that still have checks as their range (low confidence). The earlier NH figures (2 towns, typical error "
+           "0.947 hiding one place; 0.708 hiding the state) rested on the removed layers and are withdrawn."),
+}
+
+
 def _err(r: dict, pred: float, how: str) -> dict:
     return {"key": zoning_key(r), "place": r.get("town") or r["jurisdiction"], "state": r["state"], "unit": r.get("unit", "county"),
             "actual": r["share_sf_only"], "predicted": round(pred, 3), "error": round(r["share_sf_only"] - pred, 3), "test": how}
@@ -77,6 +87,11 @@ def validate(final: bool = False) -> dict:
         "hide_one_state_errors": other_states,
         "locked": "scored once with --final (D-057)",
     }
+    # D-342: New Hampshire's two reliable town anchors (Keene, Peterborough) are removed (no stated licence), so its
+    # same-state and hide-one-state town checks can no longer be run. Recorded as not available, never filled in.
+    gone = {st: why for st, why in NOT_AVAILABLE.items() if st not in out["by_state"]}
+    if gone:
+        out["not_available"] = gone
     if final:
         test = [_err(r, statistics.median(q["share_sf_only"] for q in tune if q["state"] == r["state"]), "locked, same-state median")
                 for r in crossval.held_out(rows, "sibling_zoning", key="key") if any(q["state"] == r["state"] for q in tune)]

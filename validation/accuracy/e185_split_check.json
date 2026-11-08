@@ -6,7 +6,7 @@
  "inputs": {
   "partC_coverage_audit": {
    "path": "validation/accuracy/partC_coverage_audit.json",
-   "sha256": "efad1bc5d5f20c3acfe803f6d6e925b73a07c2b52de51b42a87897ab3326c8f6"
+   "sha256": "b42563a9ce372bb52e94768184bf791ee0237ca8a9aa167d620af4418297c9e5"
   },
   "protocol": {
    "path": "validation/protocol_v2.json",
@@ -152,6 +152,17 @@
    ]
   },
   "registration_says": "D-057 locked PA units may sit in the test half and never move into development (section 6, row 2)"
+ },
+ "withdrawn_after_registration": {
+  "decision": "D-342",
+  "counties": [
+   {
+    "geoid": "42101",
+    "county": "Philadelphia",
+    "half_as_registered": "test"
+   }
+  ],
+  "note": "withdrawn from Part C after registration: the City of Philadelphia's Terms of Use prohibit commercial use without prior written permission; the registered split above is unchanged; E-185 stays deferred and unscored, and a run would have one test county fewer"
  },
  "pass_possible": false,
  "possible_results": [

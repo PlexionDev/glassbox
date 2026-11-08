@@ -1974,7 +1974,7 @@ sources:
     parta_only: true
     url: https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1670
     files: "https://www.pasda.psu.edu/download/weconservepa/FarmEasements202610.zip (fetched once 2026-11-05; quarantined outside the repository, not used)"
-    license: "NOT USED (D-319): PASDA metadata Use_Constraints carry an indemnity clause (known-terms item 14: needs a ruling), so the terms are not clearly open; the file's site-name field very probably holds landowner or family names; and it is not the registered source (PA Department of Agriculture)"
+    license: "NOT USED (D-319): PASDA metadata Use_Constraints carry an indemnity clause (known-terms item 14; D-342 accepts PASDA's distribution indemnity, but each dataset's own Use_Constraints still govern, and this file's do not clearly clear), so the terms are not clearly open; the file's site-name field very probably holds landowner or family names; and it is not the registered source (PA Department of Agriculture)"
     license_status: not-usable
     disabled: "D-319 (2026-11-05): taken out of Part A; the fetched zip and its release-archive copy are quarantined in the private folder pending Paul's ruling on deletion; step 8 is not available"
     terms_url: https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=FarmEasements202610.xml

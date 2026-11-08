@@ -354,7 +354,7 @@ const { values } = parseArgs({ options: {
   // Office-to-residential conversion with public gap funding (P1 lever 7, E-091, D-127; off unless given): market (no
   // public money), cap_pdcp (gap grant capped at the Pittsburgh programme's average award), budget_pdcp (a five-year
   // budget the size of its committed awards) or full_gap (every gap closed: upper bound). Pennsylvania only (downtown
-  // Pittsburgh and Center City Philadelphia); other states get a "not estimated" block. Its parameters are in
+  // Pittsburgh; Center City Philadelphia withdrawn by D-342, OC_WITHDRAWN); other states get a "not estimated" block. Its parameters are in
   // assumptions/levers/office_conversion.yaml, read only with this flag. Adds an office_conversion_scenario block and a
   // separate net-homes line, "homes from office conversion (not new-construction permits)"; no other output changes.
   "office-conversion": { type: "string" },
@@ -384,7 +384,11 @@ const MH_SHIPMENTS = "validation/manufactured_shipments.json"; // Census MHS shi
 const MH_PLACEMENTS = "validation/manufactured_placements.json"; // Census MHS placements line (pipeline/mh_placements.py; E-088)
 const LIHTC_LINE = "validation/lihtc_expansion.json"; // federal LIHTC expansion line (pipeline/lihtc_expansion.py; E-116)
 const OC_PARAMS = "assumptions/levers/office_conversion.yaml"; // P1 lever 7 (E-091): read only with --office-conversion
-const OC_STOCK = "validation/office_stock.json"; // count and aggregate queries (pipeline/office_stock.py)
+const OC_STOCK = "validation/office_stock.json"; // removal record of the office aggregates (pipeline/office_stock.py; D-334, D-342)
+// D-342 (2026-11-07): markets of model/src/officeConversion.ts PA_OFFICE_MARKETS that are not estimated, with the reason.
+const OC_WITHDRAWN: Record<string, string> = {
+  philadelphia: "D-342: Center City Philadelphia is not estimated. Its convertible floor area and acquisition price came from the City of Philadelphia's OPA property data, whose Terms of Use prohibit commercial use without the City's prior written permission, so the data and the market's parameters are removed (validation/office_stock.json).",
+};
 const OC_RENTS = "validation/downtown_rents.json"; // ACS B25111 downtown rents behind oc_rent_month_* (pipeline/downtown_rents.py; E-092)
 const TOD_ANCHOR_GEOID = "24031"; // Montgomery County, MD: strong-market anchor for the TOD market factor (D-053)
 const SENSITIVITY_DRAWS = values["sensitivity-draws"] ? Number(values["sensitivity-draws"]) : 1000; // tornado re-runs use fewer draws; same seed
@@ -1194,7 +1198,7 @@ async function main(): Promise<void> {
   // --- municipal exclusions (bill overlays, D-093): the share of each county the reform reaches. Every other increment
   // reads c.reformReach; these do not (the run's excluded_places.not_applied, and the district split's scope, D-205).
   const EXCLUSION_NOT_APPLIED: Record<string, string> = { tod_benchmark: "station-area homes are not split by place", value_gap: "describes counties, not a reform",
-    office_conversion_scenario: "the two downtown office markets are estimated as they are; the exclusion does not change them" };
+    office_conversion_scenario: "the downtown office market is estimated as it is; the exclusion does not change it" };
   let exclusionOut: Record<string, unknown> | undefined;
   if (EXCLUDE.length) {
     const rows = new Map((await read<{ geoid: string; units_1_detached: number | null; units_in_structure_total: number | null; vintage: number }>("acs5_place_housing", ["geoid", "units_1_detached", "units_in_structure_total", "vintage"])).map((r) => [r.geoid, r]));
@@ -2570,7 +2574,7 @@ async function main(): Promise<void> {
     const op0: Draws = applyPins(new Map([...params, ...drawParameters([ocFile!], ocFile!.parameters.map((q) => q.id), draws, seed)]));
     const op = SC_ENV ? SC_ENV.credit(op0) : op0;
     const ocTreasury = SC_ENV?.treasuryForProjects ?? treasuryForProjects;
-    const markets = PA_OFFICE_MARKETS.map((m) => {
+    const markets = PA_OFFICE_MARKETS.filter((m) => !(m.key in OC_WITHDRAWN)).map((m) => {
       const i = contexts.findIndex((x) => x.geoid === m.geoid);
       if (i < 0) throw new Error(`--office-conversion: county ${m.geoid} (${m.countyName}) missing from the run`);
       return { ...m, absorption: SC_ENV ? SC_ENV.absorption[i] : contexts[i]!.absorptionDraws };
@@ -2583,7 +2587,7 @@ async function main(): Promise<void> {
     const total = (x: ReturnType<typeof run>, k: "market" | "layered" | "added") => x[k].stateTotalDraws;
     const zero = (ids: string[]) => { const q: Draws = new Map(op); for (const id of ids) q.set(id, new Float64Array(draws)); return q; };
     const plus = (ids: string[], dx: number) => { const q: Draws = new Map(op); for (const id of ids) q.set(id, Float64Array.from(get(op, id), (x) => x + dx)); return q; };
-    const noStock = run("full_gap", zero(PA_OFFICE_MARKETS.map((m) => m.stockShareParam)));
+    const noStock = run("full_gap", zero(markets.map((m) => m.stockShareParam)));
     const costIds = ["oc_cost_body_min", "oc_cost_body_mode", "oc_cost_body_max", "oc_cost_deep_min", "oc_cost_deep_mode", "oc_cost_deep_max"];
     const dearer = { market: run("market", plus(costIds, 50)), full: run("full_gap", plus(costIds, 50)) };
     const budget = get(op, "oc_budget_usd");
@@ -2636,7 +2640,7 @@ async function main(): Promise<void> {
       programme_homes_within_capacity_and_stock: Object.values(all).every((x) => x.markets.every((m) => every((d) => m.addedHomes[d]! <= m.capacityHomes[d]! * (1 + 1e-9) + 1e-6 && m.addedHomes[d]! + m.marketHomes[d]! + m.layeredHomes[d]! <= m.stockHomes[d]! * (markets.find((y) => y.key === m.key)!.absorption?.[d] ?? 1) * (1 + 1e-9) + 1e-6))),
       unit_mix_limits_not_above_two_bedroom_with_current_mix_ranges: allLayers.markets.every((m) => every((d) => m.limitRatio[d]! <= 1 + 1e-12 && m.limitRatio[d]! > 0)),
     };
-    const layerTable = PA_OFFICE_MARKETS.map((m) => ({ key: m.key, label: m.label,
+    const layerTable = markets.map((m) => ({ key: m.key, label: m.label,
       gap_per_home_after: Object.fromEntries(layerSets.map(([name]) => { const x = layerRuns.get(name)!.markets.find((y) => y.key === m.key)!; return [name, roundRange(pooledRange(sub(x.gapAfter), sub(x.weights)))]; })),
       share_of_stock_penciling_without_grant: Object.fromEntries(layerSets.map(([name]) => { const x = layerRuns.get(name)!.markets.find((y) => y.key === m.key)!; return [name, roundTo3(range(Float64Array.from(x.marketShare, (s, d) => s + x.layeredShare[d]!)))]; })),
     }));
@@ -3080,7 +3084,7 @@ async function main(): Promise<void> {
       ["approval_clock_scenario", clock], ["single_stair_scenario", stair?.costChannel], ["manufactured_housing_scenario", mfd as Res | undefined],
     ];
     const notSplit: Record<string, string> = {};
-    if (officeConv) notSplit.office_conversion_scenario = "estimated for two downtown office markets, not county by county";
+    if (officeConv) notSplit.office_conversion_scenario = "estimated for downtown Pittsburgh's office market, not county by county";
     const scen = named.filter(([, r]) => r).flatMap(([id, r]) => {
       if (!r!.countyYearDraws) { notSplit[id] = "the scenario keeps no county-year draws"; return []; }
       return [{ id, counties: r!.counties, countyYearDraws: r!.countyYearDraws, exclusionApplies: !notReachedByExclusion.has(id) }];
@@ -3356,13 +3360,14 @@ async function main(): Promise<void> {
       method: "E-086 (off by default; levers/single_stair.yaml): flow = baseline × share in 2+ unit buildings × ss_small_building_share (10-29 homes, Census SOC) × coverage (statewide 1; local option ss_local_option_adoption_share; CO ss_co_scope_share_<density class> × ss_noncombustible_share). Channel A (M2): cost cut = ss_cost_saving_share (Pew 2025: 6-13% of construction) × (1 − land_share_of_cost); share_penciling_now shifted by 1 ÷ (1 − cut) (σ), uplift × ss_midrise_share × the story limit's reach (ss_share_4_stories, ss_share_5_stories). Channel B (M1): ss_small_lot_gain × (stories − 3) ÷ 3. Both ramped over ss_ramp_years, × demand absorption.",
       limits: "Not modeled: zoning height and density limits on small lots (in ss_midrise_share and ss_small_lot_gain, judgment); the rent premium for family-sized, dual-aspect units; elevator rules (disclosed lever); NH's review-board conditions; CO's 4,000 sq ft floor cap, reporting and 2037 sunset; TN/TX/ID travel-distance, floor-area and stair-width conditions (taken as met by small-lot designs); which towns adopt a local option (one judgment share); the federal ROAD Act's HUD guidelines (non-binding); county differences in building-size mix (one national/regional range)." } } : {}),
     ...(officeConv ? { office_conversion_scenario: !oc
-      ? { variant: officeConv.variant, estimated: false, not_estimated: "office-to-residential conversion is estimated for Pennsylvania only (downtown Pittsburgh and Center City Philadelphia); this state has no sourced office value, rent or convertible stock in the lever's parameter file, so it is not estimated (E-091)", parameters_file: OC_PARAMS }
+      ? { variant: officeConv.variant, estimated: false, not_estimated: "office-to-residential conversion is estimated for Pennsylvania only (downtown Pittsburgh; Center City Philadelphia withdrawn, D-342); this state has no sourced office value, rent or convertible stock in the lever's parameter file, so it is not estimated (E-091)", parameters_file: OC_PARAMS }
       : (() => {
         const r = oc.r, rr = (x: Float64Array) => roundRange(range(x)), fr = (x: Float64Array) => { const f = finiteRange(x); return f ? { p10: Math.round(f.p10), p50: Math.round(f.p50), p90: Math.round(f.p90), draws: f.draws, of_draws: draws } : null; };
         const perMarket = (m: (typeof r.markets)[number]) => fr(Float64Array.from(m.spend, (x, d) => (m.addedHomes[d]! > 0 ? x / m.addedHomes[d]! : NaN)));
         return {
           variant: oc.variant, estimated: true, label: r.terms.label, register_ids: r.terms.register, parameters_file: OC_PARAMS,
           layers: r.layers, layer_register_ids: r.layers.map((l) => OFFICE_LAYER_REGISTER[l]),
+          markets_not_estimated: PA_OFFICE_MARKETS.filter((m) => m.key in OC_WITHDRAWN).map((m) => ({ key: m.key, label: m.label, geoid: m.geoid, why: OC_WITHDRAWN[m.key] })),
           measure: "homes from office conversion: homes in conversions started over the run's years; NOT new-construction permits (Census building-permit counts cover new buildings), so never added to permit totals",
           headline_basis: "homes the programme grant adds; conversions that pencil with no public money, or with the tax-credit and abatement layers alone, are reported apart",
           homes_added_by_programme: { ...scenarioJson(r.added), note: "homes from office conversion added by the programme grant; increment_vs_baseline here is relative to no conversions, NOT a building-permit increment" },
@@ -3412,7 +3417,7 @@ async function main(): Promise<void> {
           plausibility_checks_by_draw: oc.checks,
           checks_note: "consistency checks: regression guards on the formulas (the subsidy-per-home direction check is conditional on nothing penciling without the grant), not evidence of plausibility",
           method: "E-091, E-092 (off by default; levers/adaptive_reuse.yaml). Feasibility method of Gupta, Martinez and Van Nieuwerburgh (The Hamilton Project, 2023), none of its figures used: per market and draw, value per home V = monthly rent (ACS B25111 downtown new-vintage medians) × 12 × (1 − opex_vacancy_share) ÷ (10-year Treasury + risk_premium_small_builder + oc_conversion_premium); each building's cost per home = (distressed acquisition + its conversion cost) per sq ft × (1 + oc_carry_share) × gross sq ft per home (JCHS); gap = cost − V, less the chosen layers' net value (federal 20% credit and Pennsylvania 25% credit on QREs of certified historic buildings, × credit prices; 4% LIHTC on 40% of homes at 60% AMI, net of the rent lost; Pittsburgh's Downtown LERTA, 10 years of taxes on the improvement up to 250,000 USD a year per taxing body, net of 10% of homes at 50% AMI). The programme closes the remaining gaps (cap, budget or all), smallest first, from the whole convertible stock up to its capacity (E-097: oc_programme_homes_per_year × years per downtown, from URA's PDCP approvals). Unfunded homes = stock × share taken ÷ gross sq ft per home × the year's pace share (cumulative ≤ 1) × county demand absorption; LIHTC and LERTA rent limits weighted by unit mix (E-097).",
-          limits: "Not modeled: other Pennsylvania downtowns and every other state (not estimated); Philadelphia's own tax abatement; the 30% Pennsylvania credit for workforce housing; the LIHTC bond-financing test and the historic credit's basis reduction of LIHTC basis (IRC 50(c); bias over on layers); the 4% acquisition credit; whether each downtown tract is a QCT or DDA (judgment boost); per-building historic listing (judgment share); the statewide Pennsylvania credit limit (reported, not enforced); LERTA's 60%-at-80%-AMI and jobs options; programme windfalls (programmes pay exactly the remaining gap: grant per added home is a lower bound); office- and apartment-market feedback beyond county absorption; time to complete (homes counted when conversion starts). Rents are 2020-2024 ACS medians of new-vintage downtown homes (few tracts; Pittsburgh three values); acquisition is per office sq ft read as per gross sq ft. Convertible stock and pace are judgment; programme capacity is URA's funding-limited approval record (a lower bound on capacity; Philadelphia given Pittsburgh's), so programme homes lean low. Review of E-092: the rent limits are now weighted by a judgment unit mix (E-097) against all-size ACS rent medians, so the set-aside rent loss rests on that mix; LERTA assesses the improvement at market value even when LIHTC restricts rents, and its 250,000 USD cap is pooled over the three taxing bodies (small bias toward the layers); set-aside rent losses are capitalised without end although LERTA's term is 10 years (small bias against).",
+          limits: "Not modeled: Center City Philadelphia (withdrawn, D-342: no cleared source for its office stock and prices), other Pennsylvania downtowns and every other state (not estimated); the 30% Pennsylvania credit for workforce housing; the LIHTC bond-financing test and the historic credit's basis reduction of LIHTC basis (IRC 50(c); bias over on layers); the 4% acquisition credit; whether each downtown tract is a QCT or DDA (judgment boost); per-building historic listing (judgment share); the statewide Pennsylvania credit limit (reported, not enforced); LERTA's 60%-at-80%-AMI and jobs options; programme windfalls (programmes pay exactly the remaining gap: grant per added home is a lower bound); office- and apartment-market feedback beyond county absorption; time to complete (homes counted when conversion starts). Rents are 2020-2024 ACS medians of new-vintage downtown homes (few tracts; Pittsburgh three values); acquisition is per office sq ft read as per gross sq ft. Convertible stock and pace are judgment; programme capacity is URA's funding-limited approval record (a lower bound on capacity), so programme homes lean low. Review of E-092: the rent limits are now weighted by a judgment unit mix (E-097) against all-size ACS rent medians, so the set-aside rent loss rests on that mix; LERTA assesses the improvement at market value even when LIHTC restricts rents, and its 250,000 USD cap is pooled over the three taxing bodies (small bias toward the layers); set-aside rent losses are capitalised without end although LERTA's term is 10 years (small bias against).",
         };
       })() } : {}),
     ...(mfd ? { manufactured_housing_scenario: { ...scenarioJson(mfd), variant: mfd.variant, label: mfd.terms.label, register_ids: mfd.terms.register, parameters_file: MHL_PARAMS,

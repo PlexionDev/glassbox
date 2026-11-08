@@ -2,6 +2,8 @@
 
 **Applied (D-334).** D-334 (Paul, 2026-11-07): every input whose access terms never cleared is dropped from Glassbox: removal set (c): the rows are deleted from validation/eligible_lots_truth.json (field removed_d334) and the eligible-lot validation, eligible_k, the lot-size cap bins and every published run are remade; the refit reproduces after.c_next_version exactly. This page is the D-302 record; the scores made once at freeze-3 are not rescored.
 
+**Applied (D-342).** D-342 (2026-11-07): the City of Philadelphia License incorporates the City's Terms of Use, which prohibit commercial use without written permission: Philadelphia's row, classed clear in this D-302 record, is removed from validation/eligible_lots_truth.json (field removed_d342); it was a rowhouse special case in no fit, so the eligible-lot validation and eligible_k are unchanged; this record is not rerun.
+
 **Diagnostic at D-302, not applied then.** Freeze-3 records, the truth file, the locked set and the registered scores were left unchanged at D-302. Figures are read from `validation/accuracy/truth_terms_review.json`, made by `validation/accuracy/truth_terms_review.py`; a test checks that this page is rendered from that file.
 
 **Ruling (D-302).** Freeze-3 keeps all 16 rows and discloses them together as one known terms limitation; the next version, shown beside freeze-3, keeps only rows with clear terms; the six unchecked rows were read through the source guard and kept only if they clear. Disclosure: Model and Assumptions limit 67 (docs/MODEL_AND_ASSUMPTIONS.md), the calibration card's known_terms_problems (validation/calibration_card.json) and docs/ACCURACY-PARTA-REGISTRATION.md.

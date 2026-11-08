@@ -1,71 +1,37 @@
 {
  "method": "D-057: locked ~20% of places held out; hide-one-place = median of the other tuning siblings in the same state; hide-one-state = median of the other states' tuning siblings (no data in the state)",
  "by_state": {
-  "NH": {
-   "n": 2,
-   "sibling_median": 0.473,
-   "sibling_min": 0.0,
-   "sibling_max": 0.947,
-   "typical_abs_error": 0.947,
-   "worst_abs_error": 0.947,
-   "counties": [
-    {
-     "geoid": "33005",
-     "county": "Keene",
-     "actual": 0.947,
-     "predicted_from_others": 0.0,
-     "error": 0.947,
-     "confidence": "high"
-    },
-    {
-     "geoid": "33011",
-     "county": "Peterborough",
-     "actual": 0.0,
-     "predicted_from_others": 0.947,
-     "error": -0.947,
-     "confidence": "high"
-    }
-   ]
-  },
   "PA": {
-   "n": 4,
-   "sibling_median": 0.772,
-   "sibling_min": 0.713,
+   "n": 3,
+   "sibling_median": 0.785,
+   "sibling_min": 0.758,
    "sibling_max": 0.838,
-   "typical_abs_error": 0.049,
-   "worst_abs_error": 0.08,
+   "typical_abs_error": 0.053,
+   "worst_abs_error": 0.066,
    "counties": [
     {
      "geoid": "42017",
      "county": "Bucks County",
      "actual": 0.838,
-     "predicted_from_others": 0.758,
-     "error": 0.08,
+     "predicted_from_others": 0.772,
+     "error": 0.066,
      "confidence": "low"
     },
     {
      "geoid": "42091",
      "county": "Montgomery County",
      "actual": 0.785,
-     "predicted_from_others": 0.758,
-     "error": 0.027,
+     "predicted_from_others": 0.798,
+     "error": -0.013,
      "confidence": "low"
     },
     {
      "geoid": "42027",
      "county": "Centre County",
      "actual": 0.758,
-     "predicted_from_others": 0.785,
-     "error": -0.027,
+     "predicted_from_others": 0.811,
+     "error": -0.053,
      "confidence": "medium-low"
-    },
-    {
-     "geoid": "42101",
-     "county": "Philadelphia County",
-     "actual": 0.713,
-     "predicted_from_others": 0.785,
-     "error": -0.072,
-     "confidence": "high"
     }
    ]
   },
@@ -338,25 +304,18 @@
  },
  "hide_one_state": {
   "all": {
-   "n": 38,
-   "typical_abs": 0.224,
-   "rmse": 0.4135,
-   "p10": -0.75,
-   "p90": 0.218
+   "n": 35,
+   "typical_abs": 0.211,
+   "rmse": 0.4181,
+   "p10": -0.763,
+   "p90": 0.205
   },
   "county": {
-   "n": 36,
-   "typical_abs": 0.224,
-   "rmse": 0.4062,
-   "p10": -0.75,
-   "p90": 0.218
-  },
-  "town": {
-   "n": 2,
-   "typical_abs": 0.708,
-   "rmse": 0.5284,
-   "p10": -0.708,
-   "p90": 0.239
+   "n": 35,
+   "typical_abs": 0.211,
+   "rmse": 0.4181,
+   "p10": -0.763,
+   "p90": 0.205
   }
  },
  "hide_one_state_errors": [
@@ -391,23 +350,13 @@
    "test": "hide-one-state"
   },
   {
-   "key": "42101",
-   "place": "Philadelphia County",
-   "state": "PA",
-   "unit": "county",
-   "actual": 0.713,
-   "predicted": 0.643,
-   "error": 0.07,
-   "test": "hide-one-state"
-  },
-  {
    "key": "53001",
    "place": "Adams County",
    "state": "WA",
    "unit": "county",
    "actual": 0.022,
-   "predicted": 0.772,
-   "error": -0.75,
+   "predicted": 0.785,
+   "error": -0.763,
    "test": "hide-one-state"
   },
   {
@@ -416,8 +365,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.005,
-   "predicted": 0.772,
-   "error": -0.767,
+   "predicted": 0.785,
+   "error": -0.78,
    "test": "hide-one-state"
   },
   {
@@ -426,8 +375,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.234,
-   "predicted": 0.772,
-   "error": -0.538,
+   "predicted": 0.785,
+   "error": -0.551,
    "test": "hide-one-state"
   },
   {
@@ -436,8 +385,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.949,
-   "predicted": 0.772,
-   "error": 0.177,
+   "predicted": 0.785,
+   "error": 0.164,
    "test": "hide-one-state"
   },
   {
@@ -446,8 +395,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.535,
-   "predicted": 0.772,
-   "error": -0.237,
+   "predicted": 0.785,
+   "error": -0.25,
    "test": "hide-one-state"
   },
   {
@@ -456,8 +405,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.684,
-   "predicted": 0.772,
-   "error": -0.088,
+   "predicted": 0.785,
+   "error": -0.101,
    "test": "hide-one-state"
   },
   {
@@ -466,8 +415,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.047,
-   "predicted": 0.772,
-   "error": -0.725,
+   "predicted": 0.785,
+   "error": -0.738,
    "test": "hide-one-state"
   },
   {
@@ -476,8 +425,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.703,
-   "predicted": 0.772,
-   "error": -0.069,
+   "predicted": 0.785,
+   "error": -0.082,
    "test": "hide-one-state"
   },
   {
@@ -486,8 +435,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.014,
-   "predicted": 0.772,
-   "error": -0.758,
+   "predicted": 0.785,
+   "error": -0.771,
    "test": "hide-one-state"
   },
   {
@@ -496,8 +445,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.911,
-   "predicted": 0.772,
-   "error": 0.139,
+   "predicted": 0.785,
+   "error": 0.126,
    "test": "hide-one-state"
   },
   {
@@ -506,8 +455,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.911,
-   "predicted": 0.772,
-   "error": 0.139,
+   "predicted": 0.785,
+   "error": 0.126,
    "test": "hide-one-state"
   },
   {
@@ -516,8 +465,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.875,
-   "predicted": 0.772,
-   "error": 0.103,
+   "predicted": 0.785,
+   "error": 0.09,
    "test": "hide-one-state"
   },
   {
@@ -526,8 +475,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.015,
-   "predicted": 0.772,
-   "error": -0.757,
+   "predicted": 0.785,
+   "error": -0.77,
    "test": "hide-one-state"
   },
   {
@@ -536,8 +485,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.773,
-   "predicted": 0.772,
-   "error": 0.001,
+   "predicted": 0.785,
+   "error": -0.012,
    "test": "hide-one-state"
   },
   {
@@ -546,8 +495,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.114,
-   "predicted": 0.772,
-   "error": -0.658,
+   "predicted": 0.785,
+   "error": -0.671,
    "test": "hide-one-state"
   },
   {
@@ -556,8 +505,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.796,
-   "predicted": 0.772,
-   "error": 0.024,
+   "predicted": 0.785,
+   "error": 0.011,
    "test": "hide-one-state"
   },
   {
@@ -566,8 +515,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.996,
-   "predicted": 0.772,
-   "error": 0.224,
+   "predicted": 0.785,
+   "error": 0.211,
    "test": "hide-one-state"
   },
   {
@@ -576,8 +525,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.972,
-   "predicted": 0.772,
-   "error": 0.2,
+   "predicted": 0.785,
+   "error": 0.187,
    "test": "hide-one-state"
   },
   {
@@ -586,8 +535,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.997,
-   "predicted": 0.772,
-   "error": 0.225,
+   "predicted": 0.785,
+   "error": 0.212,
    "test": "hide-one-state"
   },
   {
@@ -596,8 +545,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.145,
-   "predicted": 0.772,
-   "error": -0.627,
+   "predicted": 0.785,
+   "error": -0.64,
    "test": "hide-one-state"
   },
   {
@@ -606,8 +555,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.99,
-   "predicted": 0.772,
-   "error": 0.218,
+   "predicted": 0.785,
+   "error": 0.205,
    "test": "hide-one-state"
   },
   {
@@ -616,8 +565,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.173,
-   "predicted": 0.772,
-   "error": -0.599,
+   "predicted": 0.785,
+   "error": -0.612,
    "test": "hide-one-state"
   },
   {
@@ -626,8 +575,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.894,
-   "predicted": 0.772,
-   "error": 0.122,
+   "predicted": 0.785,
+   "error": 0.109,
    "test": "hide-one-state"
   },
   {
@@ -636,8 +585,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.603,
-   "predicted": 0.772,
-   "error": -0.169,
+   "predicted": 0.785,
+   "error": -0.182,
    "test": "hide-one-state"
   },
   {
@@ -646,8 +595,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.022,
-   "predicted": 0.772,
-   "error": -0.75,
+   "predicted": 0.785,
+   "error": -0.763,
    "test": "hide-one-state"
   },
   {
@@ -656,8 +605,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.996,
-   "predicted": 0.772,
-   "error": 0.224,
+   "predicted": 0.785,
+   "error": 0.211,
    "test": "hide-one-state"
   },
   {
@@ -666,8 +615,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.29,
-   "predicted": 0.772,
-   "error": -0.482,
+   "predicted": 0.785,
+   "error": -0.495,
    "test": "hide-one-state"
   },
   {
@@ -676,8 +625,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.482,
-   "predicted": 0.772,
-   "error": -0.29,
+   "predicted": 0.785,
+   "error": -0.303,
    "test": "hide-one-state"
   },
   {
@@ -686,8 +635,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.497,
-   "predicted": 0.772,
-   "error": -0.275,
+   "predicted": 0.785,
+   "error": -0.288,
    "test": "hide-one-state"
   },
   {
@@ -696,8 +645,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.924,
-   "predicted": 0.772,
-   "error": 0.152,
+   "predicted": 0.785,
+   "error": 0.139,
    "test": "hide-one-state"
   },
   {
@@ -706,8 +655,8 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.402,
-   "predicted": 0.772,
-   "error": -0.37,
+   "predicted": 0.785,
+   "error": -0.383,
    "test": "hide-one-state"
   },
   {
@@ -716,30 +665,13 @@
    "state": "WA",
    "unit": "county",
    "actual": 0.91,
-   "predicted": 0.772,
-   "error": 0.138,
-   "test": "hide-one-state"
-  },
-  {
-   "key": "33005:Keene",
-   "place": "Keene",
-   "state": "NH",
-   "unit": "town",
-   "actual": 0.947,
-   "predicted": 0.708,
-   "error": 0.239,
-   "test": "hide-one-state"
-  },
-  {
-   "key": "33011:Peterborough",
-   "place": "Peterborough",
-   "state": "NH",
-   "unit": "town",
-   "actual": 0.0,
-   "predicted": 0.708,
-   "error": -0.708,
+   "predicted": 0.785,
+   "error": 0.125,
    "test": "hide-one-state"
   }
  ],
- "locked": "scored once with --final (D-057)"
+ "locked": "scored once with --final (D-057)",
+ "not_available": {
+  "NH": "not available since D-342 (2026-11-07): Keene and Peterborough, New Hampshire's two reliable town anchors, are removed (no licence stated on either layer; the SWRPC regional swap cannot be fetched under the guard, robots HTTP 403), and too few New Hampshire tuning places remain for a hide-one-place or hide-one-state town check. New Hampshire counties borrow from the remaining New Hampshire sibling with the observed borrowing errors of the states that still have checks as their range (low confidence). The earlier NH figures (2 towns, typical error 0.947 hiding one place; 0.708 hiding the state) rested on the removed layers and are withdrawn."
+ }
 }

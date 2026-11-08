@@ -82,11 +82,11 @@ def test_present_conditions():
 
 def test_d302_not_allowed_counties():
     """D-302: Allegheny, Centre, Crawford, Dauphin and Washington are not allowed for Part C; none was usable, so the
-    usable list is still the 11 counties."""
+    usable list stayed at 11 counties (10 since Philadelphia was withdrawn, D-342)."""
     by = {r["county"]: r for r in AUDIT["counties"]}
     five = {"Allegheny", "Centre", "Crawford", "Dauphin", "Washington"}
     assert {c for c, r in by.items() if r["tier"] == A.NOT_ALLOWED} == five == set(AUDIT["not_allowed_d302"]["counties"])
-    assert AUDIT["totals"][A.NOT_ALLOWED] == 5 and AUDIT["totals"]["P1"] + AUDIT["totals"]["P2"] == 11 == len(AUDIT["usable"])
+    assert AUDIT["totals"][A.NOT_ALLOWED] == 5 and AUDIT["totals"]["P1"] + AUDIT["totals"]["P2"] == 10 == len(AUDIT["usable"])
     assert all("before the ruling: not usable" in by[c]["reason"] for c in five)
     cat = {r["id"]: r for r in json.loads((ROOT / "data-catalog/catalog.json").read_text())}
     for c in five:
@@ -94,12 +94,31 @@ def test_d302_not_allowed_counties():
 
 
 def test_d304_franklin_not_allowed():
-    """D-304: Franklin is not allowed for Part C (sold under signed terms); it was not usable, so 11 counties stay usable."""
+    """D-304: Franklin is not allowed for Part C (sold under signed terms); it was not usable, so 11 counties stayed usable
+    (10 since D-342)."""
     by = {r["county"]: r for r in AUDIT["counties"]}
     assert {c for c, r in by.items() if r["tier"] == A.NOT_ALLOWED_304} == {"Franklin"} == set(AUDIT["not_allowed_d304"]["counties"])
     assert "before the ruling: not usable" in by["Franklin"]["reason"] and "signed terms" in by["Franklin"]["reason"]
-    assert AUDIT["totals"][A.NOT_ALLOWED_304] == 1 and len(AUDIT["usable"]) == 11
+    assert AUDIT["totals"][A.NOT_ALLOWED_304] == 1 and len(AUDIT["usable"]) == 10
     assert sum(AUDIT["totals"].values()) == 67
     cat = {r["id"]: r for r in json.loads((ROOT / "data-catalog/catalog.json").read_text())}
     row = cat["PA-parcels-franklin"]
     assert "D-304" in row["notes"] and row["status"] == "restricted_not_used" and row["license_ok"] == "no"
+
+
+def test_d342_philadelphia_not_allowed():
+    """D-342: Philadelphia's OpenDataPhilly layer is out of Part C (the City's Terms of Use prohibit commercial use without
+    prior written permission); its counts are removed and its dataset row is not allowed; 10 counties stay usable."""
+    by = {r["county"]: r for r in AUDIT["counties"]}
+    assert {c for c, r in by.items() if r["tier"] == A.NOT_ALLOWED_342} == {"Philadelphia"} == set(AUDIT["not_allowed_d342"]["counties"])
+    assert "Philadelphia" not in AUDIT["usable"] and "P1 under the D-301 audit" in by["Philadelphia"]["reason"]
+    assert all(c["counts"] is None for c in by["Philadelphia"]["candidates"])
+    counts = json.loads((ROOT / "validation/accuracy/partC_counts.json").read_text())
+    assert not any(k.startswith("42101:") for k in counts)
+    rows = {r["dataset"]: r for r in yaml.safe_load((ROOT / "pipeline/access_extra.yaml").read_text())["datasets"]}
+    assert rows["PA-parcels-philadelphia-opendataphilly"]["allowed"] is False and "D-342" in rows["PA-parcels-philadelphia-opendataphilly"]["ruling"]
+    hosts = {e["host"] for e in yaml.safe_load((ROOT / "pipeline/access_extra.yaml").read_text())["hosts"]}
+    assert "phl.carto.com" not in hosts
+    cat = {r["id"]: r for r in json.loads((ROOT / "data-catalog/catalog.json").read_text())}
+    for cid in ("PA-assessment-philadelphia-opa", "PA-zoning-philadelphia-base"):
+        assert "D-342" in cat[cid]["notes"] and cat[cid]["license_ok"] == "no", cid

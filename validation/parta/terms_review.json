@@ -300,5 +300,177 @@
    "reads": []
   }
  ],
- "no_ruling_needed": "each 'stays out' follows the rule (used only if clearly open); the farmland easement files' deletion waits for Paul's ruling; no step uses any of these sources"
+ "no_ruling_needed": "each 'stays out' follows the rule (used only if clearly open); the farmland easement files' deletion waits for Paul's ruling; no step uses any of these sources",
+ "terms_hunt_d340": {
+  "decision": "D-340 (Paul, 2026-11-07: \"hunt\")",
+  "date": "2026-11-07",
+  "report": "docs/TERMS-HUNT-2026-11.md",
+  "evidence": "validation/terms_hunt/evidence.json (pipeline/terms_hunt.py)",
+  "drafts": "private folder, drafts/terms-requests/ (not sent)",
+  "note": "verdicts only; no data or model input changed; each waits for Paul's ruling. Not legal advice.",
+  "rows": [
+   {
+    "id": "adu_transfer_cells",
+    "source": "ADU transfer cells: Oregon DLCD HB 4006 city reports (2021-2023) and six New Hampshire town reports (2020-2022); validation/adu_transfer.json lines 59-111 (limit 65)",
+    "license": "none recorded: no source URL was recorded; Oregon.gov site terms give no reuse licence (as is, hold harmless and indemnify)",
+    "access_date": "2026-11-07",
+    "verdict": "SWAP",
+    "basis": "the documents behind the cells cannot be named, so their terms cannot be read; replacement routes: refit on openly licensed city ADU series (Austin Public Domain U.S. Government, Minneapolis City copyright waiver, Seattle PDDL in the catalog licence field), or rebuild Oregon from a DLCD file with terms (request drafted), or New Hampshire OPD's ADU question from the 2025 survey for later years; a model change, waits for Paul",
+    "terms_clear": false,
+    "ask_draft": "oregon-dlcd.txt",
+    "terms_url": "https://www.oregon.gov/Pages/Terms-and-Conditions.aspx"
+   },
+   {
+    "id": "pasda_distribution_liability",
+    "source": "PASDA Distribution_Liability paragraph, on every PASDA metadata record (zoning siblings Bucks, Carbon, Centre, Delaware, Montgomery mirror; PASDA parcel truth and Part C rows)",
+    "license": "Distribution_Liability: user indemnifies and holds harmless the developers and distributors against suits for injury, death or property damage from use of or defects in the FILES; as is; no warranty; no restriction on use, redistribution or commercial use; per-dataset Use_Constraints govern separately",
+    "access_date": "2026-11-07",
+    "verdict": "CLEARS",
+    "basis": "the clause allocates liability and restricts nothing; Glassbox publishes derived counts and shares, not PASDA files; open judgment for Paul: whether the project accepts an indemnity owed as user (known-terms item 14)",
+    "terms_clear": true,
+    "ask_draft": null,
+    "terms_url": "https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=AdamsCounty_Parcels202610.xml"
+   },
+   {
+    "id": "philadelphia_city_license",
+    "source": "City of Philadelphia License (OpenDataPhilly): office aggregates (validation/office_stock.json), Part C Philadelphia, truth row 42101, zoning sibling 42101",
+    "license": "City of Philadelphia License: browsing is acceptance of the licence and the City's terms of use; City reserves all rights; as is; hold harmless incl. attorneys' fees; the incorporated phila.gov Terms of Use: commercial use prohibited without the City's prior written permission",
+    "access_date": "2026-11-07",
+    "verdict": "ASK",
+    "basis": "fails the contest rule as written (commercial downstream use needs permission); same licence D-107 held out for L&I permits, and its reasoning applies to these uses; treat as OUT until the City answers",
+    "terms_clear": false,
+    "ask_draft": "city-of-philadelphia.txt",
+    "terms_url": "https://www.phila.gov/terms-of-use/"
+   },
+   {
+    "id": "nh_zoning_keene",
+    "source": "City of Keene Zoning2021 (ArcGIS item a9e9e340087f467c8547ef59bb17a4f1), NH zoning sibling 33005",
+    "license": "no licence stated (licence and access fields empty); sister City items: Planning Purposes Only. Copyright City of Keene",
+    "access_date": "2026-11-07",
+    "verdict": "ASK",
+    "basis": "adopted zoning map (edicts doctrine) and a factual share, but no stated terms, so not clearly open; feature host refused by the guard (robots HTTP 403); fallback SWAP to the SWRPC 2020 regional compilation (disclaimer-only)",
+    "terms_clear": null,
+    "ask_draft": "city-of-keene.txt",
+    "terms_url": "https://www.arcgis.com/home/item.html?id=a9e9e340087f467c8547ef59bb17a4f1"
+   },
+   {
+    "id": "nh_zoning_peterborough",
+    "source": "Town of Peterborough Zoning (ArcGIS item fea09ab2c1b64177b14e87ad677d6013, Zoning 2026), NH zoning sibling 33011",
+    "license": "no licence stated (licence and access fields empty); Town GIS disclaimer page refused by the guard (robots redirect off the Town's domain)",
+    "access_date": "2026-11-07",
+    "verdict": "ASK",
+    "basis": "as Keene; feature host refused by the guard (robots HTTP 403); fallback SWAP to SWRPC",
+    "terms_clear": null,
+    "ask_draft": "town-of-peterborough.txt",
+    "terms_url": "https://www.arcgis.com/home/item.html?id=fea09ab2c1b64177b14e87ad677d6013"
+   },
+   {
+    "id": "nh_zoning_concord",
+    "source": "City of Concord PubWebGIS2020 MapServer/58 (stored, use_as_sibling false)",
+    "license": "no licence or terms stated; service and disclaimer URLs return HTTP 404",
+    "access_date": "2026-11-07",
+    "verdict": "OUT",
+    "basis": "no terms, service gone, no output uses it; removal changes no number",
+    "terms_clear": null,
+    "ask_draft": null,
+    "terms_url": null
+   },
+   {
+    "id": "fhfa_land_county_tract",
+    "source": "FHFA residential land prices v4.0, county and tract (sources fhfa_land_county, fhfa_land_tract)",
+    "license": "no explicit terms posted; treated as a U.S. federal agency publication (Paul, 2026-10-17)",
+    "access_date": "2026-11-07",
+    "verdict": "CLEARS",
+    "basis": "Paul's ruling; WP 19-01 page posts no terms; file URL passes the guard",
+    "terms_clear": true,
+    "ask_draft": null,
+    "terms_url": "https://www.fhfa.gov/research/papers/wp1901"
+   },
+   {
+    "id": "fema_nri_county",
+    "source": "FEMA National Risk Index v1.20 county table",
+    "license": "U.S. Government work; FEMA NRI terms (attribution sentence, cite version and date, no rebuilding of underlying datasets, FEMA may request deletion, no logos)",
+    "access_date": "2026-11-07",
+    "verdict": "CLEARS",
+    "basis": "terms re-read in the ArcGIS item licence field, unchanged; a fresh download is now refused by the guard (fema.gov robots disallow an AI agent on the path); stored table kept",
+    "terms_clear": true,
+    "ask_draft": null,
+    "terms_url": "https://fema.maps.arcgis.com/home/item.html?id=9da4eeb936544335a6db0cd7a8448a51"
+   },
+   {
+    "id": "openfema_nfip_policies",
+    "source": "OpenFEMA NFIP policies v3, county aggregates",
+    "license": "public domain; OpenFEMA terms (not-endorsed notice, no re-identification)",
+    "access_date": "2026-11-07",
+    "verdict": "CLEARS",
+    "basis": "on the 2026-10-15 record; the OpenFEMA terms page and API are now refused by the guard (AI-agent rule)",
+    "terms_clear": true,
+    "ask_draft": null,
+    "terms_url": "https://www.fema.gov/about/openfema/terms-conditions"
+   },
+   {
+    "id": "bts_ntm_rail_stops",
+    "source": "BTS National Transit Map rail stops",
+    "license": "CC BY 3.0 US; agency GTFS submitted to the NTD public domain",
+    "access_date": "2026-11-07",
+    "verdict": "CLEARS",
+    "basis": "on the 2026-10-15 record; services.arcgis.com and www.bts.gov answer robots with HTTP 403 today, nothing re-read",
+    "terms_clear": true,
+    "ask_draft": null,
+    "terms_url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Transit_Map_Agencies/FeatureServer/0"
+   },
+   {
+    "id": "hcd_apr_adu_county",
+    "source": "California HCD Annual Progress Reports, ADU county-year sums",
+    "license": "data.ca.gov Rights: No restrictions on public use; licence field: not specified",
+    "access_date": "2026-11-07",
+    "verdict": "CLEARS",
+    "basis": "rights statement re-read; data.ca.gov robots now disallow /api/ and /datastore/, so the aggregate query cannot be re-run by script",
+    "terms_clear": true,
+    "ask_draft": null,
+    "terms_url": "https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year"
+   }
+  ]
+ },
+ "rulings_d342": {
+  "decision": "D-342 (Paul, 2026-11-07: \"You use your own judgment but make sure we don't break the rules\"; the coordinator's rulings on the D-340 verdicts)",
+  "date": "2026-11-07",
+  "rows": [
+   {
+    "id": "pasda_distribution_liability",
+    "ruling": "ACCEPT",
+    "applied": "no input changed; the clause is an indemnity for injury, death or property damage claims plus an as-is disclaimer and restricts no use, redistribution of derived numbers or commercial use; Glassbox publishes derived counts, not PASDA files; each dataset's own Use_Constraints still govern (the datasets already held out on theirs stay out); known-terms item 14 is ruled for this clause"
+   },
+   {
+    "id": "philadelphia_city_license",
+    "ruling": "REMOVE",
+    "applied": "the office aggregates (validation/office_stock.json, E-092; the phl.carto.com host and query code), the Part C row PA-parcels-philadelphia-opendataphilly (not allowed, D-342 tier), truth row 42101 PA-assessment-philadelphia-opa and zoning sibling 42101 PA-zoning-philadelphia-base are removed; the office-conversion lever no longer estimates Center City Philadelphia; no request sent (contacting outside parties is Paul's call); the draft stays in the private folder untouched"
+   },
+   {
+    "id": "adu_transfer_cells",
+    "ruling": "REMOVE",
+    "applied": "the Oregon and New Hampshire cells and their summary blocks are removed from validation/adu_transfer.json; every non-California state uses the flat prior adu_transfer_factor_outside_ca (limit 65 fallback); the refit on Austin, Minneapolis and Seattle is a backlog item only (needs its own registration with guards G-A to G-G)"
+   },
+   {
+    "id": "keene_zoning",
+    "ruling": "REMOVE",
+    "applied": "sibling row 33005 Keene removed from validation/zoning_siblings.json"
+   },
+   {
+    "id": "peterborough_zoning",
+    "ruling": "REMOVE",
+    "applied": "sibling row 33011 Peterborough removed; New Hampshire falls to the borrowed-sibling path with wider, labelled ranges; its hide-one-state zoning check is marked not available (validation/zoning_validation.json not_available)"
+   },
+   {
+    "id": "concord_zoning",
+    "ruling": "REMOVE",
+    "applied": "stored, unused row 33013 Concord removed; no output changes"
+   },
+   {
+    "id": "conditional_registry_rows",
+    "ruling": "KEEP; document the refetch limit",
+    "applied": "fema_nri_county, openfema_nfip_policies, bts_ntm_rail_stops and hcd_apr_adu_county: terms clear, but the guard refuses a fresh scripted fetch (checked 2026-11-07); make data marks each limited and keeps its stored table (tests/python/test_refetch_limited_d342.py, no network); documented in docs/DATA_PROVENANCE.md, README.md and docs/REPLICATION.md; nothing works around robots or a 403"
+   }
+  ]
+ }
 }

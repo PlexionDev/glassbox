@@ -1,12 +1,9 @@
-"""Office aggregates for the office-conversion lever (E-092): aggregate rows only; the WPRDC counts removed (D-334)."""
+"""Office aggregates for the office-conversion lever (E-092): the WPRDC counts (D-334) and the Philadelphia aggregates (D-342) removed."""
 
 from __future__ import annotations
 
 import json
-import urllib.parse
 from pathlib import Path
-
-import pytest
 
 from pipeline import office_stock
 
@@ -18,19 +15,21 @@ def test_wprdc_counts_removed():
     the code that queried WPRDC."""
     doc = json.loads((ROOT / "validation/office_stock.json").read_text())
     assert "rows" not in doc and "D-334" in doc["removed_d334"]
-    assert "wprdc" not in json.dumps(doc["philadelphia"]).lower()
     src = (ROOT / "pipeline/office_stock.py").read_text()
     assert "data.wprdc.org" not in src and not hasattr(office_stock, "query_url")
 
 
-def test_carto_aggregate_keeps_one_row_only():
-    assert office_stock.aggregate({"rows": [{"n": 13, "p50": 95.3712}]}) == {"n": 13, "p50": 95.37}
-    with pytest.raises(SystemExit):
-        office_stock.aggregate({"rows": [{"a": 1}, {"a": 2}]})
+def test_philadelphia_aggregates_removed():
+    """D-342: the Center City Philadelphia aggregates (City of Philadelphia Terms of Use: no commercial use without
+    written permission) are gone, the query code and host with them, and the lever no longer estimates that market."""
     doc = json.loads((ROOT / "validation/office_stock.json").read_text())
-    q = doc["philadelphia"]["queries"]
-    assert q["stock"]["result"]["sqft_pre1980"] <= q["stock"]["result"]["sqft"]
-    assert q["sales_since_2022"]["result"]["p10"] <= q["sales_since_2022"]["result"]["p50"] <= q["sales_since_2022"]["result"]["p90"]
+    assert "philadelphia" not in doc and "D-342" in doc["removed_d342"] and doc["markets_estimated"] == ["downtown Pittsburgh"]
+    src = (ROOT / "pipeline/office_stock.py").read_text()
+    assert "phl.carto.com/api" not in src and not hasattr(office_stock, "carto") and "open_url" not in src
+    assert doc == office_stock.DOC
+    params = (ROOT / "assumptions/levers/office_conversion.yaml").read_text()
+    assert "oc_stock_base_gsf_philadelphia" not in params and "oc_acq_psf_philadelphia" not in params
+    assert 'philadelphia: "D-342' in (ROOT / "cli/run.ts").read_text()
 
 
 def test_downtown_rents_parse_and_summary():

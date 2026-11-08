@@ -1,10 +1,10 @@
 {
  "design": "density classes (homes per sq mi of land): rural < 75 ≤ suburban < 750 ≤ urban; ~20% of truth counties locked by a salted GEOID hash (validation/locked_test_set.json, D-057) and scored only with --final; models chosen by hide-one-county error on the rest, also reported hide-one-state; rowhouse-dominant counties (attached ≥ 50% of single-unit homes) and dense cores (single-family detached < 10% of homes) reported separately; New York seasonal homes (class 260) added back to match ACS",
  "counts": {
-  "all": 245,
+  "all": 244,
   "train": 190,
   "test": 49,
-  "special_cases": 6,
+  "special_cases": 5,
   "by_class": {
    "rural": {
     "train": 112,
@@ -27,7 +27,7 @@
    "MD": 24,
    "NY": 36,
    "OH": 42,
-   "PA": 5,
+   "PA": 4,
    "UT": 6,
    "WA": 25
   }
@@ -9881,15 +9881,6 @@
    "attached_share": 0.407,
    "sfd_share_of_homes": 0.011,
    "parcels_over_acs": 0.023
-  },
-  {
-   "geoid": "42101",
-   "county": "Philadelphia",
-   "state": "PA",
-   "group": "rowhouse",
-   "attached_share": 0.868,
-   "sfd_share_of_homes": 0.085,
-   "parcels_over_acs": 0.429
   }
  ]
 }

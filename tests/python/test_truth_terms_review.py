@@ -62,10 +62,13 @@ def test_labels_counts_and_before_figures():
     # D-334: set (c) is applied, so the truth file now holds exactly the rows that clear
     doc = json.loads((ROOT / "validation/eligible_lots_truth.json").read_text())
     truth = doc["rows"]
+    # D-342: Philadelphia (42101), clear in this D-302 record, was removed later (the City's Terms of Use)
+    d342 = doc["removed_d342"]["geoids"]
+    assert d342 == ["42101"] == d["applied_d342"]["geoids"]
     assert sorted(doc["removed_d334"]["geoids"]) == sorted(d["removal_sets"]["c_next_version"]) == sorted(r["geoid"] for r in d["non_clear_rows"])
-    assert d["rows_total"] == len(truth) + len(d["removal_sets"]["c_next_version"]) == sum(d["counts"]["all"].values())
-    assert d["rows_pennsylvania"] == sum(1 for r in truth if r["state"] == "PA") + len(d["removal_sets"]["c_next_version"]) == sum(d["counts"]["pennsylvania"].values())
-    assert {r["geoid"] for r in d["clear_rows"]} == {r["geoid"] for r in truth}
+    assert d["rows_total"] == len(truth) + len(d342) + len(d["removal_sets"]["c_next_version"]) == sum(d["counts"]["all"].values())
+    assert d["rows_pennsylvania"] == sum(1 for r in truth if r["state"] == "PA") + len(d342) + len(d["removal_sets"]["c_next_version"]) == sum(d["counts"]["pennsylvania"].values())
+    assert {r["geoid"] for r in d["clear_rows"]} == {r["geoid"] for r in truth} | set(d342)
     assert set(d["removal_sets"]["a_restricted"]) == {r["geoid"] for r in d["non_clear_rows"] if r["terms_class"] == "restricted"}
     # D-302: (b) is the 16 rows that did not clear at the first review (the non-clear rows and the six read for D-302);
     # (c), the next version's removal set, is every row not clear after that reading

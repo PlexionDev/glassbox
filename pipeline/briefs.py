@@ -836,7 +836,7 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
         out.append(["Manufactured homes placed are a separate line: they are not building permits and are never added to permit counts."])
     elif spec.kind == "lever" and spec.block == "office_conversion_scenario":
         out.append(["Homes from office conversion are a separate line: they are not new-construction permits and are never added to permit counts."])
-        out.append(["Covers downtown Pittsburgh and Center City Philadelphia only; other downtowns are not estimated."])
+        out.append(["Covers downtown Pittsburgh only; Center City Philadelphia is no longer estimated (no source with cleared terms for its office stock and prices), nor are other downtowns."])
     else:
         out.append(["The estimate counts homes likely to be permitted, not homes completed or capacity on paper."])
     if full and spec.kind == "state":

@@ -7945,7 +7945,7 @@
    }
   ],
   "not_split": {
-   "office_conversion_scenario": "estimated for two downtown office markets, not county by county"
+   "office_conversion_scenario": "estimated for downtown Pittsburgh's office market, not county by county"
   },
   "scenarios": [
    "adu_benchmark",
@@ -10332,17 +10332,17 @@
    {
     "variant": "me_ld1829",
     "five_year_total": {
-     "p10": 332,
-     "p50": 1134,
-     "p90": 5829
+     "p10": 333,
+     "p50": 1136,
+     "p90": 5801
     }
    },
    {
     "variant": "ks_sb418",
     "five_year_total": {
-     "p10": 444,
-     "p50": 1480,
-     "p90": 8443
+     "p10": 443,
+     "p50": 1482,
+     "p90": 8429
     }
    },
    {
@@ -11040,16 +11040,7 @@
      "five_year_total": {
       "p10": 0,
       "p50": 0,
-      "p90": 69
-     }
-    },
-    {
-     "geoid": "42101",
-     "name": "Philadelphia County",
-     "five_year_total": {
-      "p10": 0,
-      "p50": 0,
-      "p90": 515
+      "p90": 56
      }
     }
    ],
@@ -11058,38 +11049,38 @@
      {
       "p10": 0,
       "p50": 0,
-      "p90": 115
+      "p90": 11
      },
      {
       "p10": 0,
       "p50": 0,
-      "p90": 115
+      "p90": 11
      },
      {
       "p10": 0,
       "p50": 0,
-      "p90": 115
+      "p90": 11
      },
      {
       "p10": 0,
       "p50": 0,
-      "p90": 115
+      "p90": 11
      },
      {
       "p10": 0,
       "p50": 0,
-      "p90": 115
+      "p90": 11
      }
     ],
     "five_year_total": {
      "p10": 0,
      "p50": 0,
-     "p90": 576
+     "p90": 56
     }
    }
   },
   "label": "gap grant per home capped at the Pittsburgh Downtown Conversion Program's average award (URA 2024-2025, about 50,700 USD a home)",
-  "limits": "Not modeled: other Pennsylvania downtowns and every other state (not estimated); Philadelphia's own tax abatement; the 30% Pennsylvania credit for workforce housing; the LIHTC bond-financing test and the historic credit's basis reduction of LIHTC basis (IRC 50(c); bias over on layers); the 4% acquisition credit; whether each downtown tract is a QCT or DDA (judgment boost); per-building historic listing (judgment share); the statewide Pennsylvania credit limit (reported, not enforced); LERTA's 60%-at-80%-AMI and jobs options; programme windfalls (programmes pay exactly the remaining gap: grant per added home is a lower bound); office- and apartment-market feedback beyond county absorption; time to complete (homes counted when conversion starts). Rents are 2020-2024 ACS medians of new-vintage downtown homes (few tracts; Pittsburgh three values); acquisition is per office sq ft read as per gross sq ft. Convertible stock and pace are judgment; programme capacity is URA's funding-limited approval record (a lower bound on capacity; Philadelphia given Pittsburgh's), so programme homes lean low. Review of E-092: the rent limits are now weighted by a judgment unit mix (E-097) against all-size ACS rent medians, so the set-aside rent loss rests on that mix; LERTA assesses the improvement at market value even when LIHTC restricts rents, and its 250,000 USD cap is pooled over the three taxing bodies (small bias toward the layers); set-aside rent losses are capitalised without end although LERTA's term is 10 years (small bias against).",
+  "limits": "Not modeled: Center City Philadelphia (withdrawn, D-342: no cleared source for its office stock and prices), other Pennsylvania downtowns and every other state (not estimated); the 30% Pennsylvania credit for workforce housing; the LIHTC bond-financing test and the historic credit's basis reduction of LIHTC basis (IRC 50(c); bias over on layers); the 4% acquisition credit; whether each downtown tract is a QCT or DDA (judgment boost); per-building historic listing (judgment share); the statewide Pennsylvania credit limit (reported, not enforced); LERTA's 60%-at-80%-AMI and jobs options; programme windfalls (programmes pay exactly the remaining gap: grant per added home is a lower bound); office- and apartment-market feedback beyond county absorption; time to complete (homes counted when conversion starts). Rents are 2020-2024 ACS medians of new-vintage downtown homes (few tracts; Pittsburgh three values); acquisition is per office sq ft read as per gross sq ft. Convertible stock and pace are judgment; programme capacity is URA's funding-limited approval record (a lower bound on capacity), so programme homes lean low. Review of E-092: the rent limits are now weighted by a judgment unit mix (E-097) against all-size ACS rent medians, so the set-aside rent loss rests on that mix; LERTA assesses the improvement at market value even when LIHTC restricts rents, and its 250,000 USD cap is pooled over the three taxing bodies (small bias toward the layers); set-aside rent losses are capitalised without end although LERTA's term is 10 years (small bias against).",
   "measure": "homes from office conversion: homes in conversions started over the run's years; NOT new-construction permits (Census building-permit counts cover new buildings), so never added to permit totals",
   "method": "E-091, E-092 (off by default; levers/adaptive_reuse.yaml). Feasibility method of Gupta, Martinez and Van Nieuwerburgh (The Hamilton Project, 2023), none of its figures used: per market and draw, value per home V = monthly rent (ACS B25111 downtown new-vintage medians) × 12 × (1 − opex_vacancy_share) ÷ (10-year Treasury + risk_premium_small_builder + oc_conversion_premium); each building's cost per home = (distressed acquisition + its conversion cost) per sq ft × (1 + oc_carry_share) × gross sq ft per home (JCHS); gap = cost − V, less the chosen layers' net value (federal 20% credit and Pennsylvania 25% credit on QREs of certified historic buildings, × credit prices; 4% LIHTC on 40% of homes at 60% AMI, net of the rent lost; Pittsburgh's Downtown LERTA, 10 years of taxes on the improvement up to 250,000 USD a year per taxing body, net of 10% of homes at 50% AMI). The programme closes the remaining gaps (cap, budget or all), smallest first, from the whole convertible stock up to its capacity (E-097: oc_programme_homes_per_year × years per downtown, from URA's PDCP approvals). Unfunded homes = stock × share taken ÷ gross sq ft per home × the year's pace share (cumulative ≤ 1) × county demand absorption; LIHTC and LERTA rent limits weighted by unit mix (E-097).",
   "other_variants": [
@@ -11111,38 +11102,38 @@
    {
     "variant": "budget_pdcp",
     "homes_added_by_programme": {
-     "p10": 156,
-     "p50": 242,
-     "p90": 506
+     "p10": 119,
+     "p50": 169,
+     "p90": 277
     },
     "programme_cost_five_year_usd": {
      "p10": 16475000,
      "p50": 16475000,
      "p90": 16475000
     },
-    "programme_grant_per_added_home_p50": 68008,
-    "public_money_per_home_induced_p50": 68008
+    "programme_grant_per_added_home_p50": 97432,
+    "public_money_per_home_induced_p50": 97432
    },
    {
     "variant": "full_gap",
     "homes_added_by_programme": {
-     "p10": 1199,
-     "p50": 1446,
-     "p90": 1858
+     "p10": 599,
+     "p50": 723,
+     "p90": 928
     },
     "programme_cost_five_year_usd": {
-     "p10": 91047118,
-     "p50": 156217061,
-     "p90": 244420109
+     "p10": 54145357,
+     "p50": 92888729,
+     "p90": 144250137
     },
-    "programme_grant_per_added_home_p50": 108156,
-    "public_money_per_home_induced_p50": 108156
+    "programme_grant_per_added_home_p50": 127627,
+    "public_money_per_home_induced_p50": 127627
    }
   ],
   "programme_grant_per_added_home": {
-   "p10": 28326,
-   "p50": 40290,
-   "p90": 46960
+   "p10": 33930,
+   "p50": 42718,
+   "p90": 48180
   }
  },
  "outcome": "housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not",
@@ -11354,9 +11345,9 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "e14a41191ba6",
+ "run_id": "f1d8db33fcf0",
  "sensitivity": {
-  "cache": "outputs/cache/sensitivity_42_09b17223f563c04a.json",
+  "cache": "outputs/cache/sensitivity_42_4df55740c93b8044.json",
   "computed_for": "[[\"allow-rail-only-tod\",false],[\"approval-clock\",\"wy_hb2\"],[\"commercial-by-right\",\"tx\"],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"lot-size-cap\",\"tx_sb15\"],[\"manufactured\",\"road301\"],[\"middle-parking\",\"required\"],[\"office-conversion\",\"cap_pdcp\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"single-stair\",\"mt_sb213\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"42\"],[\"without-placements-line\",false]]"
  },
  "single_stair_scenario": {
@@ -12095,8 +12086,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 15509848,
-  "full_run_sha256": "1ef1d81aee8bd941792d43bf72110ce661c78ade3b4df5a7d57aeceacb0c23d4",
+  "full_run_bytes": 15504842,
+  "full_run_sha256": "406c62ac0881a5780f354d249962163ebbbf2ae118cc6375f289d13e1d334da3",
   "remake": "make briefs-runs"
  }
 }

@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 559,
+  "inputs_registered": 552,
   "inputs_used_by_tests": 396,
   "used_dated": 396,
   "used_undated": 0,
-  "registered_dated": 559,
+  "registered_dated": 552,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -9873,11 +9873,11 @@
    "id": "param:adu_transfer_factor_outside_ca",
    "kind": "parameter",
    "file": "assumptions/scenarios.yaml",
-   "evidence_grade": "derived",
+   "evidence_grade": "judgment",
    "url": null,
-   "set_in_repository": "2026-10-17",
+   "set_in_repository": "2026-11-07",
    "archive": "assumptions/scenarios.yaml (git history)",
-   "release_date": "2026-10-17",
+   "release_date": "2026-11-07",
    "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
   },
   "param:adu_transfer_type_share": {
@@ -12775,29 +12775,16 @@
    "release_date": "2026-10-15",
    "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
   },
-  "param:oc_acq_psf_philadelphia": {
-   "id": "param:oc_acq_psf_philadelphia",
-   "kind": "parameter",
-   "file": "assumptions/levers/office_conversion.yaml",
-   "evidence_grade": "derived",
-   "url": null,
-   "set_in_repository": "2026-10-17",
-   "archive": "assumptions/levers/office_conversion.yaml (git history)",
-   "cited_year_without_url": 2026,
-   "release_date": "2026-10-17",
-   "release_basis": "value set in this repository (last_reviewed); its citation names 2026 but gives no URL"
-  },
   "param:oc_acq_psf_pittsburgh": {
    "id": "param:oc_acq_psf_pittsburgh",
    "kind": "parameter",
    "file": "assumptions/levers/office_conversion.yaml",
-   "evidence_grade": "derived",
+   "evidence_grade": "judgment",
    "url": null,
-   "set_in_repository": "2026-10-17",
+   "set_in_repository": "2026-11-07",
    "archive": "assumptions/levers/office_conversion.yaml (git history)",
-   "cited_year_without_url": 2026,
-   "release_date": "2026-10-17",
-   "release_basis": "value set in this repository (last_reviewed); its citation names 2026 but gives no URL"
+   "release_date": "2026-11-07",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
   },
   "param:oc_budget_usd": {
    "id": "param:oc_budget_usd",
@@ -12945,17 +12932,6 @@
    "release_date": "2026-10-17",
    "release_basis": "value set in this repository (last_reviewed); its citation names 2026 but gives no URL"
   },
-  "param:oc_historic_share_philadelphia": {
-   "id": "param:oc_historic_share_philadelphia",
-   "kind": "parameter",
-   "file": "assumptions/levers/office_conversion.yaml",
-   "evidence_grade": "judgment",
-   "url": null,
-   "set_in_repository": "2026-10-17",
-   "archive": "assumptions/levers/office_conversion.yaml (git history)",
-   "release_date": "2026-10-17",
-   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
-  },
   "param:oc_historic_share_pittsburgh": {
    "id": "param:oc_historic_share_pittsburgh",
    "kind": "parameter",
@@ -13102,30 +13078,8 @@
    "release_date": "2026-10-17",
    "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
   },
-  "param:oc_rent_limit50_philadelphia": {
-   "id": "param:oc_rent_limit50_philadelphia",
-   "kind": "parameter",
-   "file": "assumptions/levers/office_conversion.yaml",
-   "evidence_grade": "derived",
-   "url": null,
-   "set_in_repository": "2026-10-17",
-   "archive": "assumptions/levers/office_conversion.yaml (git history)",
-   "release_date": "2026-10-17",
-   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
-  },
   "param:oc_rent_limit50_pittsburgh": {
    "id": "param:oc_rent_limit50_pittsburgh",
-   "kind": "parameter",
-   "file": "assumptions/levers/office_conversion.yaml",
-   "evidence_grade": "derived",
-   "url": null,
-   "set_in_repository": "2026-10-17",
-   "archive": "assumptions/levers/office_conversion.yaml (git history)",
-   "release_date": "2026-10-17",
-   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
-  },
-  "param:oc_rent_limit60_philadelphia": {
-   "id": "param:oc_rent_limit60_philadelphia",
    "kind": "parameter",
    "file": "assumptions/levers/office_conversion.yaml",
    "evidence_grade": "derived",
@@ -13146,18 +13100,6 @@
    "release_date": "2026-10-17",
    "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
   },
-  "param:oc_rent_month_philadelphia": {
-   "id": "param:oc_rent_month_philadelphia",
-   "kind": "parameter",
-   "file": "assumptions/levers/office_conversion.yaml",
-   "evidence_grade": "derived",
-   "url": null,
-   "set_in_repository": "2026-10-17",
-   "archive": "assumptions/levers/office_conversion.yaml (git history)",
-   "cited_year_without_url": 2024,
-   "release_date": "2026-10-17",
-   "release_basis": "value set in this repository (last_reviewed); its citation names 2024 but gives no URL"
-  },
   "param:oc_rent_month_pittsburgh": {
    "id": "param:oc_rent_month_pittsburgh",
    "kind": "parameter",
@@ -13170,18 +13112,6 @@
    "release_date": "2026-10-17",
    "release_basis": "value set in this repository (last_reviewed); its citation names 2024 but gives no URL"
   },
-  "param:oc_stock_base_gsf_philadelphia": {
-   "id": "param:oc_stock_base_gsf_philadelphia",
-   "kind": "parameter",
-   "file": "assumptions/levers/office_conversion.yaml",
-   "evidence_grade": "derived",
-   "url": null,
-   "set_in_repository": "2026-10-17",
-   "archive": "assumptions/levers/office_conversion.yaml (git history)",
-   "cited_year_without_url": 2026,
-   "release_date": "2026-10-17",
-   "release_basis": "value set in this repository (last_reviewed); its citation names 2026 but gives no URL"
-  },
   "param:oc_stock_base_gsf_pittsburgh": {
    "id": "param:oc_stock_base_gsf_pittsburgh",
    "kind": "parameter",
@@ -13193,17 +13123,6 @@
    "cited_year_without_url": 2026,
    "release_date": "2026-11-07",
    "release_basis": "value set in this repository (last_reviewed); its citation names 2026 but gives no URL"
-  },
-  "param:oc_stock_share_philadelphia": {
-   "id": "param:oc_stock_share_philadelphia",
-   "kind": "parameter",
-   "file": "assumptions/levers/office_conversion.yaml",
-   "evidence_grade": "judgment",
-   "url": null,
-   "set_in_repository": "2026-10-17",
-   "archive": "assumptions/levers/office_conversion.yaml (git history)",
-   "release_date": "2026-10-17",
-   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
   },
   "param:oc_stock_share_pittsburgh": {
    "id": "param:oc_stock_share_pittsburgh",

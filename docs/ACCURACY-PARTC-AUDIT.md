@@ -56,7 +56,7 @@ Field cells: the non-null share among residential parcels (use: among all parcel
 | Northampton | Northampton County Land_Records_LGM MapServer | unknown | listed | listed | listed | listed | listed | n/a | not usable | not run |
 | Northumberland | Northumberland County GIS server | unknown | no | no | no | no | no | n/a | not usable | not run |
 | Perry | PASDA | open | no | no | no | no | no | 2021-08 | not usable | not run |
-| Philadelphia | OpenDataPhilly: OPA properties (opa_properties_public, Carto SQL) | open | 1.000 | 1.000 | 1.000 | 1.000 | 0.998 | 2026-10 | P1 | flagged (0.46), explained (rowhouse county, D-042) |
+| Philadelphia | OpenDataPhilly: OPA properties (opa_properties_public, Carto SQL) | restricted | listed | listed | listed | listed | listed | n/a | not allowed (D-342) | not run |
 | Pike | Pike County PikeCo_Parcels MapServer | unknown | no | no | no | no | no | n/a | not usable | not run |
 | Potter | Potter County GIS data request terms | restricted | no | no | no | no | no | n/a | not usable | not run |
 | Schuylkill | Schuylkill County | restricted | no | no | no | no | no | n/a | not usable | not run |
@@ -74,6 +74,6 @@ Field cells: the non-null share among residential parcels (use: among all parcel
 | Wyoming | PASDA | restricted | listed | listed | listed | listed | listed | 2024-05 | not usable | not run |
 | York | PASDA York parcels 2022-09 | restricted | no | no | no | no | no | n/a | not usable | not run |
 
-**Totals:** P1 2, P2 9, not usable 50, not allowed (D-302) 5, not allowed (D-304) 1 (of 67).
+**Totals:** P1 1, P2 9, not usable 50, not allowed (D-302) 5, not allowed (D-304) 1, not allowed (D-342) 1 (of 67).
 
-**Usable (11):** Adams, Bedford, Bradford, Bucks, Butler, Cumberland, Forest, Indiana, Montgomery, Philadelphia, Venango.
+**Usable (10):** Adams, Bedford, Bradford, Bucks, Butler, Cumberland, Forest, Indiana, Montgomery, Venango.
