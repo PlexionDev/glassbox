@@ -30,7 +30,9 @@ import {
 } from "../../../lib/workspace.ts";
 import { funnelFor, type NextFunnelFile } from "../../../lib/funnel.ts";
 import { leversQuery, overlayWorkspace, parseLevers, resolveLevers, resultLabel, type LeversFile, type Resolved, type Settings } from "../../../lib/levers.ts";
-import { answerLine, caveats, confidencePlain } from "../../../lib/results.ts";
+import { answerLine, caveatSet, confidencePlain } from "../../../lib/results.ts";
+import { CaveatLine } from "./CaveatLine.tsx";
+import { DOC_KINDS } from "../../../lib/outputs/generate.ts";
 import { plainCodes } from "../../../lib/plain.ts";
 import type { AccuracyFile } from "../../../lib/accuracy.ts";
 import { useAnswers } from "../useAnswers.ts";
@@ -163,7 +165,7 @@ export function Workspace() {
   const badge = <p className={`ws-badge ${yours ? "ws-badge-yours" : "ws-badge-official"}`} data-yours={yours ? "true" : "false"}>{resultLabel(resolved)}</p>;
   const backToOfficial = yours ? <button type="button" className="ws-more ws-reset" onClick={reset} data-reset="levers">Back to official</button> : null;
 
-  const middleNotes = choice && isMiddle(view.policy) ? caveats(choice, view.economy, [E191_NOTE]) : choice ? caveats(choice, view.economy) : [];
+  const caveatsHere = caveatSet(choice, view.economy, choice && isMiddle(view.policy) ? [E191_NOTE] : []);
   const districtNote = district ? st === "PA"
     ? "District figures: each county's simulated homes are split over its district parts by where homes were built, as in the published district results."
     : `${plainCodes((nhB.manifest.note ?? "").split(". ")[0] ?? "")}.${showDistrictCaveat(nhB.manifest) ? ` ${plainCodes(DISTRICT_CAVEAT)}.` : ""}`
@@ -309,11 +311,11 @@ export function Workspace() {
 
       <section className={`ws-card ws-answer ${yours ? "ws-answer-yours" : ""}`} id="ws-answer" aria-labelledby="ws-answer-title">
         <h1 id="ws-answer-title" className="ws-h1 ws-answer-line"><span className="ws-fig" title={answerSrc} data-src={answerSrc}>{answer}</span></h1>
+        <CaveatLine set={caveatsHere} where="answer" />
         <div className="ws-answer-meta">
           {badge}{backToOfficial}
           {conf && <p className="ws-conf">{conf}</p>}
         </div>
-        {middleNotes.map((n) => <p key={n} className="ws-caveat">{n}</p>)}
         {districtNote && <p className="ws-note">{districtNote}</p>}
         <PanelSources panel="answer" lines={[answerSrc ? `Figure: ${answerSrc}` : null, choice ? `Confidence: display rules in bundles/${st.toLowerCase()}/answers.json#/display_rules` : null]} codes={[...(choice?.sensitivity_note ? ["D-287"] : []), ...(isMiddle(view.policy) ? ["E-191", "D-347"] : []), ...(district && st === "PA" ? ["E-181"] : [])]} />
       </section>
@@ -395,7 +397,7 @@ export function Workspace() {
             onLevel={(l) => { setLevel(l); setNationalPick(null); }} onMeasure={setMeasure} onPickArea={onPickArea}
             places={places} placeKey={`${view.geo.kind}:${view.geo.id ?? ""}`}
             onPickPlace={(p) => { if (p.kind === "state") { set({ geo: { kind: "state", id: null } }); setLevel(defaultLevel(st)); setNationalPick(null); } else scopeTo({ kind: p.kind, id: p.id }); }}
-            context={context} caveats={measure !== "current" && isMiddle(view.policy) ? middleNotes : []}
+            context={context} caveats={measure !== "current" && isMiddle(view.policy) ? caveatsHere : null}
             source={`${level === "states" ? "bundles/hero.json (current path) and the state's own bundles (added homes)" : st === "PA" ? `bundles/pa/workspace.json${yours ? " and bundles/pa/levers.json (your assumptions)" : ""}, ${MAP_LEVELS.find((l) => l.id === level)!.label.toLowerCase()}` : "bundles/nh/districts/draws.json"}; boundaries: Census cartographic files 1:500,000 (2024) and TIGER/Line 2026 districts, public domain`}
             levelNote={levelNote} />
           <PanelSources panel="map" lines={[read(src.map)]} />
@@ -419,7 +421,10 @@ export function Workspace() {
           <ul className="ws-out-list">
             <li><button type="button" className="ws-more" onClick={() => download(fileName, areaCsv(name, csvRows))}>Download this area's figures (CSV){yoursTag}</button> <span className="ws-note">P10, P50 and P90 with each figure's source; blank where not available.</span></li>
             {placeFile && <li><a href={placeFile}>Place data for {name}</a> <span className="ws-note">(Census figures for this area, JSON)</span></li>}
-            <li className="ws-note">District report, briefing memo and draft text for {name}: coming in a later phase.</li>
+            {st === "PA" ? DOC_KINDS.map((d) => (
+              <li key={d.id}><a href={`${BASE}outputs/${viewQuery(view, lastYear)}${yours && leversQuery(view.policy, user) ? `&${leversQuery(view.policy, user)}` : ""}&doc=${d.id}`} data-output={d.id}>{d.label} for {name}{yoursTag}</a> <span className="ws-note">{d.plain}. Print to PDF from the page.</span></li>
+            )) : <li className="ws-note">District report, briefing memo, research paper and draft legislation: {NOT_AVAILABLE} for New Hampshire (built for Pennsylvania).</li>}
+            {st === "PA" && <li><a href={`${BASE}outputs/`}>Standing pages: every county and district, each tracked bill</a></li>}
           </ul>
           <PanelSources panel="outputs" lines={[read(src.outputs)]} />
         </section>

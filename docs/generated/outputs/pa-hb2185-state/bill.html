@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="glassbox-sources" content="{&quot;acc&quot;:&quot;app/public/bundles/accuracy.json&quot;,&quot;ans&quot;:&quot;app/public/bundles/pa/answers.json&quot;,&quot;bills&quot;:&quot;app/public/bundles/pa/bills.json&quot;,&quot;hist&quot;:&quot;app/public/bundles/pa/history.json&quot;,&quot;lit&quot;:&quot;knowledge/econ-style/sources.json&quot;,&quot;lv&quot;:&quot;app/public/bundles/pa/levers.json&quot;,&quot;place&quot;:&quot;app/public/bundles/pa/places/state/42.json&quot;,&quot;stplace&quot;:&quot;app/public/bundles/pa/places/state/42.json&quot;,&quot;traps&quot;:&quot;knowledge/traps/catalog.json&quot;,&quot;ws&quot;:&quot;app/public/bundles/pa/workspace.json&quot;}">
+<title>Draft legislation: Pennsylvania, HB 2185</title>
+<style>
+/*
+ * Generated documents (Phase I outputs: district report, briefing memo, plain-language summary, research paper, draft
+ * legislation, data downloads): screen and print rules. Inlined into the standalone HTML files by
+ * app/scripts/build-outputs.ts and loaded by the outputs page. Print to PDF from the browser: Letter, the toolbar
+ * hidden, tables kept whole where they fit, and the your-assumptions line repeated at the top of every printed page.
+ */
+:root { --doc-ink: #1b1f24; --doc-muted: #59636e; --doc-rule: #d0d7de; --doc-accent: #0b5cad; --doc-panel: #f6f8fa; --doc-bg: #ffffff;
+  --doc-yours: #fff4d6; --doc-yours-edge: #b7791f; --doc-t0: #7f9bb8; --doc-t1: #c9a227; --doc-t2: #5b8c5a; --doc-band: #dfe7f1; --doc-median: #24476b; --doc-policy: #b4532a; --doc-pband: #f3d9cc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --doc-ink: #e6edf3; --doc-muted: #9da7b3; --doc-rule: #3d444d; --doc-accent: #6cb6ff; --doc-panel: #161b22; --doc-bg: #0d1117; --doc-yours: #3b2f12; --doc-band: #22324a; --doc-pband: #4a2a1d; --doc-median: #9cc3ef; } }
+:root[data-theme="dark"] { --doc-ink: #e6edf3; --doc-muted: #9da7b3; --doc-rule: #3d444d; --doc-accent: #6cb6ff; --doc-panel: #161b22; --doc-bg: #0d1117; --doc-yours: #3b2f12; --doc-band: #22324a; --doc-pband: #4a2a1d; --doc-median: #9cc3ef; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--doc-bg); color: var(--doc-ink); font: 10.5pt/1.45 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+main.doc { max-width: 7.6in; margin: 0 auto; padding: 24px 16px 40px; }
+main.doc h1 { font-size: 16pt; line-height: 1.25; margin: 0 0 6px; }
+main.doc h2 { font-size: 12pt; margin: 18px 0 4px; border-bottom: 1px solid var(--doc-rule); padding-bottom: 2px; }
+main.doc h3 { font-size: 10.5pt; margin: 12px 0 2px; }
+main.doc p { margin: 5px 0; overflow-wrap: anywhere; }
+main.doc ul, main.doc ol { margin: 4px 0; padding-left: 20px; }
+main.doc li { margin: 3px 0; overflow-wrap: anywhere; }
+.n { font-variant-numeric: tabular-nums; }
+.caveat-line { background: var(--doc-panel); border-left: 3px solid var(--doc-yours-edge); padding: 4px 8px; }
+.yours-banner { background: var(--doc-yours); border: 1px solid var(--doc-yours-edge); border-radius: 4px; padding: 6px 10px; margin: 0 0 10px; font-weight: 600; }
+table.yours-wrap { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: inherit; }
+table.yours-wrap > tbody > tr > td, table.yours-wrap > thead > tr > td { border: 0; padding: 0; }
+.yours-run { display: none; }
+p.floor { border-left: 3px solid var(--doc-accent); padding-left: 8px; }
+p.bill { padding-left: 11px; }
+p.code code { font: 9pt/1.35 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+figure { margin: 8px 0; }
+figcaption { font-size: 9.5pt; color: var(--doc-muted); margin-bottom: 3px; }
+.tbl-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 9.5pt; }
+thead { display: table-header-group; }
+th, td { border-bottom: 1px solid var(--doc-rule); padding: 2px 6px; text-align: left; vertical-align: top; }
+td.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+details.more summary { cursor: pointer; color: var(--doc-accent); }
+svg.doc-chart { width: 100%; height: auto; display: block; background: var(--doc-panel); border-radius: 4px; }
+.c-t0 { fill: var(--doc-t0); } .c-t1 { fill: var(--doc-t1); } .c-t2 { fill: var(--doc-t2); }
+.c-band { fill: var(--doc-band); } .c-median { fill: none; stroke: var(--doc-median); stroke-width: 2.5; }
+.c-pband { fill: var(--doc-pband); opacity: 0.85; } .c-pline { fill: none; stroke: var(--doc-policy); stroke-width: 2.5; }
+.c-axis { stroke: var(--doc-rule); }
+a { color: var(--doc-accent); }
+@media (max-width: 480px) { main.doc { padding: 16px 16px 32px; } main.doc h1 { font-size: 14pt; } table { font-size: 9pt; } }
+@page { size: Letter; margin: 0.6in 0.55in 0.5in; }
+@media print {
+  :root { --doc-ink: #000; --doc-bg: #fff; --doc-panel: #f4f4f4; }
+  main.doc { max-width: none; padding: 0; }
+  a { color: inherit; }
+  figure, .caveat-line, tr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .tbl-scroll { overflow: visible; }
+  details.more > *:not(summary) { display: block; }
+  table.yours-wrap > thead { display: table-header-group; }
+  td.yours-run { display: table-cell; padding: 0 0 6px; font-size: 8.5pt; font-weight: 600; color: var(--doc-yours-edge); border-bottom: 1px solid var(--doc-yours-edge); }
+}
+
+</style>
+</head>
+<body>
+<main class="doc doc-bill"><h1>Draft legislation: Pennsylvania, <span class="k" data-lit="bill">HB 2185</span></h1>
+<p>Glassbox, an open model of housing legislation. Estimates relative to current law, typical economy. Official figures from the published runs. Informational: it describes likely effects and does not recommend a vote.</p>
+<p>Effect of the selected policy: <span class="k" data-lit="bill">HB 2185</span> would likely add about <span class="n" data-src="ws" data-path="/state/policy/hb2185/added_five_year/typical/q/1" data-rule="int">6,364</span> homes in Pennsylvania over five years (<span class="n" data-src="ws" data-path="/forecast_years/0" data-rule="exact">2027</span> to <span class="n" data-src="ws" data-path="/forecast_years/4" data-rule="exact">2031</span>), between <span class="n" data-src="ws" data-path="/state/policy/hb2185/added_five_year/typical/q/0" data-rule="int">3,530</span> and <span class="n" data-src="ws" data-path="/state/policy/hb2185/added_five_year/typical/q/2" data-rule="int">10,398</span>, relative to current law.</p>
+<p>A starting draft for legislative counsel, not final language. Not legal advice. <span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/header/legal_text" data-rule="str_plain">Starter draft generated by Glassbox. Not legal advice. Requires review by legislative counsel / the state's bill-drafting office before introduction. The floor clause is template wording, not official text; its effect on local rules is a question for counsel (D-276).</span></p>
+<h2>Bill text</h2>
+<p><span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/title/legal_text" data-rule="str_plain">An Act amending the act of July 31, 1968 (P.L.805, No.247), entitled &quot;An act to empower cities of the second class A, and third class, boroughs, incorporated towns, townships of the first and second classes including those within a county of the second class and counties of the second through eighth classes, individually or jointly, to plan their development and to govern the same by zoning, subdivision and land development ordinances, planned residential development and other ordinances, by official maps, by the reservation of certain land for future public purpose and by the acquisition of such land; to promote the conservation of energy through the use of planning practices and to promote the effective utilization of renewable energy sources; providing for the establishment of planning commissions, planning departments, planning committees and zoning hearing boards, authorizing them to charge fees, make inspections and hold public hearings; providing for mediation; providing for transferable development rights; providing for appropriations, appeals to courts and penalties for violations; and repealing acts and parts of acts,&quot; in general provisions, further providing for definitions; and, in zoning, providing for duplex, triplex and quadplex housing.</span></p>
+<h3><span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/parts/0/label/legal_text" data-rule="str_plain">Section 1.</span></h3>
+<p><span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/parts/0/lead/legal_text" data-rule="str_plain">Section 107(a) of the act of July 31, 1968 (P.L.805, No.247), known as the Pennsylvania Municipalities Planning Code, is amended by adding definitions to read:</span></p>
+<p class="bill"><span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/parts/0/paras/0/legal_text" data-rule="str_plain">Section 107. Definitions.--(a) * * *</span></p>
+<p class="bill">&quot;Duplex housing,&quot; a residential building with two dwelling units separated by a horizontal or vertical wall.</p>
+<p class="bill">* * *</p>
+<p class="bill">&quot;Triplex housing,&quot; a residential building with three dwelling units separated by a horizontal or vertical wall.</p>
+<p class="bill">* * *</p>
+<p class="bill">&quot;Quadplex housing,&quot; a residential building with four dwelling units separated by a horizontal or vertical wall.</p>
+<p class="bill">* * *</p>
+<p class="bill">&quot;Single-family residence,&quot; a structure maintained and used as a single dwelling unit. A dwelling unit that shares one or more walls with another dwelling unit is a single-family residence if the dwelling unit has direct access to a street or thoroughfare and does not share heating facilities, hot water equipment or another facility or service with another dwelling unit.</p>
+<p class="bill">* * *</p>
+<p class="bill">&quot;Dwelling unit,&quot; a residential living unit that provides complete independent living facilities for one or more persons and includes permanent provisions for living, sleeping, eating, cooking and sanitation.</p>
+<p class="bill">* * *</p>
+<h3><span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/parts/1/label/legal_text" data-rule="str_plain">Section 2.</span></h3>
+<p>The act is amended by adding a section to read:</p>
+<p class="bill"><span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/parts/1/paras/0/legal_text" data-rule="str_plain">Section 603.3. Duplex, Triplex and Quadplex Housing.--</span></p>
+<p class="bill">(a) Permitted use by right.--A zoning ordinance of a municipality shall allow duplex housing, triplex housing or quadplex housing as a permitted use by right on any lot on which a single-family residence is permitted by right in the municipality. Zoning, subdivision and design regulations of a municipality that apply to duplex housing, triplex housing or quadplex housing shall be objective and may not be more restrictive than zoning, subdivision and design regulations applicable to single-family residences.</p>
+<p class="bill"><span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/parts/1/paras/2/legal_text" data-rule="str_plain">(b) Prohibited regulations.--A municipality may not adopt or enforce a zoning, subdivision or design regulation that: (1) is more restrictive for duplex housing, triplex housing or quadplex housing than for a single-family residence; (2) is more restrictive for a structure with two to four dwelling units than for a similarly sized structure with one dwelling unit; (3) has the effect of physically precluding construction of duplex housing, triplex housing or quadplex housing; (4) has the effect of precluding the use of a new or existing structure for two to four dwelling units if the structure could otherwise be used for one dwelling unit; (5) has the effect of precluding any individual dwelling unit from containing not less than 500 square feet of floor area; (6) requires the property owner to reside at the property; or (7) requires a minimum number of parking spaces to be provided.</span></p>
+<p class="bill"><span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/parts/1/paras/3/legal_text" data-rule="str_plain">(c) Time for decision.--A municipality shall approve or deny an application under this section within 60 days after receipt of a completed application. If a municipality denies an application, the municipality shall provide the applicant with a written list of defective or deficient items and a description of how the applicant may remedy the items. If a municipality does not approve or deny a completed application within 60 days, the application shall be deemed approved.</span></p>
+<p class="bill">(d) Construction.--Nothing in this section shall be construed to affect a municipality's authority to apply regulations that are generally applicable to other projects in the municipality related to sewer and water access, building codes, storm water mitigation or historic preservation.</p>
+<p class="floor">Floor clause. (e) Minimum standards.--The provisions of this section establish minimum standards. A municipality may adopt or apply an ordinance provision that is more permissive than this section. A provision of a municipal ordinance that is more restrictive than this section is void to the extent of the conflict.</p>
+<h3><span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/parts/2/label/legal_text" data-rule="str_plain">Section 3.</span></h3>
+<p><span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/parts/2/lead/legal_text" data-rule="str_plain">This act shall take effect in 60 days.</span></p>
+<p>About the floor clause: <span class="n" data-src="bills" data-path="/floor_caveat/legal_text" data-rule="str_plain">The floor clause (minimum standards; a more permissive local rule allowed; a conflicting local provision void to the extent of the conflict) is template wording added by project decision D-276, not official text of a library clause: whether it displaces conflicting local rules, and how it applies to home rule charters, is a question for legislative counsel.</span></p>
+<h2>Companion sheet</h2>
+<p>What each provision does in the model, and the estimated effect from a stored full model run at the same lever settings.</p>
+<figure class="tbl" data-table="provisions"><figcaption>Each provision of the bill and the lever it maps to (modeled, set, structural, or not modeled with the direction it biases the estimate).</figcaption><div class="tbl-scroll"><table><thead><tr><th scope="col">Provision</th><th scope="col">Lever</th><th scope="col">Mapping</th><th scope="col">Bias if not modeled</th></tr></thead><tbody><tr><td>definitions</td><td>missing_middle</td><td>structural</td><td>none</td></tr><tr><td>shared_definitions</td><td>missing_middle</td><td>structural</td><td>none</td></tr><tr><td>by_right_use</td><td>missing_middle</td><td>set</td><td>none</td></tr><tr><td>objective_standards</td><td>missing_middle</td><td>not_modeled</td><td>over</td></tr><tr><td>parity_with_single_family</td><td>missing_middle</td><td>not_modeled</td><td>over</td></tr><tr><td><span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/lever_settings/5/id" data-rule="str_plain">prohibited_regulations_item_1</span></td><td>missing_middle</td><td>not_modeled</td><td>over</td></tr><tr><td><span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/lever_settings/6/id" data-rule="str_plain">prohibited_regulations_item_2</span></td><td>missing_middle</td><td>not_modeled</td><td>over</td></tr><tr><td><span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/lever_settings/7/id" data-rule="str_plain">prohibited_regulations_item_3</span></td><td>missing_middle</td><td>not_modeled</td><td>over</td></tr><tr><td><span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/lever_settings/8/id" data-rule="str_plain">prohibited_regulations_item_4</span></td><td>missing_middle</td><td>not_modeled</td><td>over</td></tr><tr><td><span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/lever_settings/9/id" data-rule="str_plain">prohibited_regulations_item_5</span></td><td>missing_middle</td><td>not_modeled</td><td>over</td></tr><tr><td><span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/lever_settings/10/id" data-rule="str_plain">prohibited_regulations_item_6</span></td><td>missing_middle</td><td>default</td><td>none</td></tr><tr><td><span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/lever_settings/11/id" data-rule="str_plain">prohibited_regulations_item_7</span></td><td>parking_minimums</td><td>option</td><td>none</td></tr><tr><td>decision_deadline</td><td>permit_shot_clocks</td><td>not_modeled</td><td>unknown</td></tr><tr><td>written_deficiency_list</td><td>permit_shot_clocks</td><td>not_modeled</td><td>unknown</td></tr><tr><td>deemed_approval</td><td>permit_shot_clocks</td><td>not_modeled</td><td>unknown</td></tr><tr><td>construction</td><td>missing_middle</td><td>default</td><td>none</td></tr><tr><td>floor_clause</td><td>missing_middle</td><td>default</td><td>none</td></tr><tr><td>mpc_reach</td><td>missing_middle</td><td>option</td><td>none</td></tr><tr><td>planning_agency_review</td><td>infrastructure_funds</td><td>default</td><td>none</td></tr><tr><td>proof_of_concurrency</td><td>infrastructure_funds</td><td>default</td><td>none</td></tr><tr><td>population_thresholds</td><td>missing_middle</td><td>default</td><td>none</td></tr><tr><td>permitting_parity</td><td>missing_middle</td><td>not_modeled</td><td>over</td></tr><tr><td>reasonable_accommodations</td><td>missing_middle</td><td>not_modeled</td><td>over</td></tr><tr><td>administrative_approval</td><td>permit_shot_clocks</td><td>not_modeled</td><td>over</td></tr><tr><td>prohibited_exactions</td><td>impact_fees</td><td>not_modeled</td><td>over</td></tr><tr><td>building_code_threshold</td><td>missing_middle</td><td>not_modeled</td><td>unknown</td></tr></tbody></table></div></figure>
+<p>Estimated effect over five years, typical economy, from stored run <span class="n" data-src="lv" data-path="/runs/official_hb2185/run_id" data-rule="str_plain">0d4440b838e7</span>: Pennsylvania <span class="n" data-src="lv" data-path="/blocks/official_hb2185/missing_middle_benchmark/state/added_five_year/typical/q/1" data-rule="int">6,364</span> homes (<span class="k" data-lit="interval">80%</span> range <span class="n" data-src="lv" data-path="/blocks/official_hb2185/missing_middle_benchmark/state/added_five_year/typical/q/0" data-rule="int">3,530</span> to <span class="n" data-src="lv" data-path="/blocks/official_hb2185/missing_middle_benchmark/state/added_five_year/typical/q/2" data-rule="int">10,398</span>).</p>
+<p>The stored run at these settings covers Philadelphia and Pittsburgh. This starter bill amends the Municipalities Planning Code, which is read as not reaching them (a question for counsel), so its own effect is somewhat lower; its own run is not stored, and its command is below.</p>
+<p>This bill's own model command: <span class="n" data-src="bills" data-path="/variants/mm_u4_no_parking_minimums/model_command" data-rule="str_plain">node cli/run.ts --state 42 --set middle_max_units=4 --exclude-places 4260000:42101,4261000:42003 --middle-parking market</span></p>
+<figure class="tbl" data-table="bill-checks"><figcaption>The law package's checks on this draft (pass, flag for counsel, or pending).</figcaption><div class="tbl-scroll"><table><thead><tr><th scope="col">Check</th><th scope="col">Status</th></tr></thead><tbody><tr><td>cited sections exist in the snapshot</td><td>pass</td></tr><tr><td>defined terms defined once and used</td><td>pass</td></tr><tr><td>effective date present; severability per convention</td><td>pass</td></tr><tr><td>source parts carried, or left out with their effect and setting logged</td><td>pass</td></tr><tr><td>cross-act transplants: definitions and scope</td><td>flag</td></tr><tr><td>added subsections are free in the amended section</td><td>pass</td></tr><tr><td>terms used are defined (in the bill, the target act or a logged mapping)</td><td>pass</td></tr><tr><td>act-wide use of newly defined terms</td><td>pass</td></tr><tr><td>population and density thresholds match the run</td><td>pass</td></tr><tr><td>conflict treatment or adoption default for each mandate</td><td>pass</td></tr><tr><td>reverse cross-references to the amended sections</td><td>flag</td></tr><tr><td>each provision maps to a lever or is not modeled with a bias</td><td>pass</td></tr><tr><td>reach check run</td><td>flag</td></tr><tr><td>banned words and neutrality (generated wording)</td><td>pass</td></tr><tr><td>number validator (appendix numbers match the run bundle)</td><td>pending</td></tr></tbody></table></div></figure></main>
+</body>
+</html>

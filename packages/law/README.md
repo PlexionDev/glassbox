@@ -176,6 +176,11 @@ finds in the snapshot) are in `pipeline/law/pa_curated.json`. Open States bulk f
   run ID; snapshot date), whose numbers the Rules Gate's R14 validator checks against the run file.
 - Golden bills (`fixtures/starter/`) are rebuilt by the tests from the fixture snapshot and must match byte for byte.
 
+**Dashboard copy (D-352):** `node packages/law/src/cli.ts starter-variants --out app/public/bundles/pa/bills.json` writes
+the starter bills for every setting the dashboard's levers can express (ADU at its defaults; missing middle at 2, 3 and 4
+homes per building, with and without the no-parking-minimums provision), from the committed snapshot extract, as data
+the dashboard's draft-legislation output lays out (the model side never imports this package).
+
 ## Loophole finder (L5: Pennsylvania)
 
 `make law-loopholes` writes the durability report for HB 2186 and SB 1346 to `outputs/law/loopholes/` (git-ignored).

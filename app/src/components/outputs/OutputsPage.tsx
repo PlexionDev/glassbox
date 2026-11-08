@@ -1,0 +1,147 @@
+/**
+ * The outputs page (/outputs/, docs/GLASSBOX-DASHBOARD-SPEC.md Section 11; Phase I): the district report, briefing
+ * memo, plain-language summary, research paper, draft legislation and data downloads for the area, policy, economy and
+ * lever settings in the address (the workspace's own query string), generated in the browser by app/lib/outputs from the
+ * site's committed bundles. Without a document in the address it is the standing index: every Pennsylvania county,
+ * House and Senate district and the state, with each tracked bill.
+ *
+ * Print to PDF from the browser (the toolbar is hidden in print; theme/outputs-doc.css has the print rules). Every
+ * document passes the number check (checkDoc) before it is shown; a failure is shown instead of the document. Your
+ * assumptions: the banner sits at the top and repeats on every printed page. Downloads: the HTML file, a CSV for every
+ * table and chart, and the chart as a shareable SVG or PNG image.
+ */
+import { useEffect, useMemo, useState, type ReactElement } from "react";
+import type { Economy } from "../../../lib/answers.ts";
+import { fetchReader } from "../../../lib/loader.ts";
+import { parseLevers } from "../../../lib/levers.ts";
+import { checkDoc, bodyHtml, docCsvs, docHtml, figuresOf } from "../../../lib/outputs/doc.ts";
+import { chartImageFor, DOC_KINDS, generate, makeCtx, TRACKED_BILLS, type Bundles, type DocKind, type OutView } from "../../../lib/outputs/generate.ts";
+import type { Palette } from "../../../lib/outputs/chart.ts";
+import { parseView, type Geo, type PolicyId } from "../../../lib/workspace.ts";
+import docCss from "../../theme/outputs-doc.css?raw";
+import palette from "../../theme/chart-palette.json";
+import lit from "../../../../knowledge/econ-style/sources.json";
+import traps from "../../../../knowledge/traps/catalog.json";
+
+const BASE = import.meta.env.BASE_URL;
+type Base = Omit<Bundles, "place" | "lit" | "traps">;
+
+function save(name: string, data: Blob) {
+  const url = URL.createObjectURL(data);
+  const a = document.createElement("a");
+  a.href = url; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function savePng(name: string, svg: string) {
+  const img = new Image();
+  const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+  img.onload = () => {
+    const c = document.createElement("canvas");
+    c.width = img.width * 2; c.height = img.height * 2;
+    const g = c.getContext("2d")!;
+    g.scale(2, 2); g.drawImage(img, 0, 0);
+    URL.revokeObjectURL(url);
+    c.toBlob((b) => b && save(name, b), "image/png");
+  };
+  img.src = url;
+}
+const placeFile = (g: Geo) => `places/${g.kind === "state" || !g.id ? "state/42" : `${g.kind}/${g.id}`}.json`;
+const slug = (g: Geo) => (g.kind === "state" ? "state" : `${g.kind}-${g.id}`);
+
+export function OutputsPage() {
+  const search = window.location.search;
+  const params = new URLSearchParams(search);
+  const docKind = (DOC_KINDS.some((d) => d.id === params.get("doc")) ? params.get("doc") : null) as DocKind | null;
+  const wv = parseView(search, 2031);
+  const view: OutView = { geo: wv.geo, policy: wv.policy, economy: wv.economy as Economy, user: parseLevers(search) };
+  const [base, setBase] = useState<Base | null>(null);
+  const [place, setPlace] = useState<unknown>(null);
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => {
+    const r = fetchReader(`${BASE}bundles`);
+    const pa = (f: string) => r.json(`pa/${f}`);
+    Promise.all([pa("workspace.json"), pa("history.json"), pa("answers.json"), r.json("accuracy.json"), pa("levers.json"), pa("bills.json"), pa("places/state/42.json")])
+      .then(([ws, hist, ans, acc, lv, bills, stplace]) => setBase({ ws, hist, ans, acc, lv, bills, stplace } as Base)).catch((e: unknown) => setErr(String(e)));
+    pa(placeFile(view.geo)).then(setPlace).catch((e: unknown) => setErr(String(e)));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const built = useMemo(() => {
+    if (!base || !place || !docKind || wv.state !== "PA") return null;
+    const b: Bundles = { ...base, place, lit: lit as Bundles["lit"], traps: traps as Bundles["traps"] };
+    try {
+      const c = makeCtx(b, view);
+      const d = generate(c, docKind);
+      const problems = checkDoc(d, c.r, { yours: c.yours });
+      return { d, c, problems, figures: figuresOf(d).length };
+    } catch (e) { return { error: String(e) } as const; }
+  }, [base, place, docKind]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const q = (over: Record<string, string | null>) => {
+    const p = new URLSearchParams(search);
+    for (const [k, v] of Object.entries(over)) { if (v === null) p.delete(k); else p.set(k, v); }
+    return `?${p.toString()}`;
+  };
+  const toolbar = (
+    <nav className="out-toolbar" aria-label="Outputs">
+      <a href={`${BASE}workspace/${q({ doc: null })}`}>Back to the workspace</a>
+      <span className="out-sep" aria-hidden="true" />
+      {DOC_KINDS.map((d) => <a key={d.id} href={q({ doc: d.id })} aria-current={d.id === docKind ? "page" : undefined}>{d.label}</a>)}
+      <a href={`${BASE}outputs/`}>All standing pages</a>
+    </nav>
+  );
+
+  if (wv.state !== "PA") return <main className="out-page">{toolbar}<p className="out-note">Outputs are built for Pennsylvania only: New Hampshire's outputs are not available yet.</p></main>;
+  if (err) return <main className="out-page">{toolbar}<p role="alert" className="out-note">The outputs page could not load its files: {err}</p></main>;
+  if (!docKind) return <StandingIndex toolbar={toolbar} base={base} />;
+  if (!built) return <main className="out-page">{toolbar}<p aria-live="polite" className="out-note">Building the document.</p></main>;
+  if ("error" in built) return <main className="out-page">{toolbar}<p role="alert" className="out-note">This document could not be built: {built.error}</p></main>;
+  const { d, c, problems, figures } = built;
+  if (problems.length) return <main className="out-page">{toolbar}<div role="alert" className="out-note"><p>The number check failed, so the document is not shown:</p><ul>{problems.slice(0, 10).map((p) => <li key={p}>{p}</li>)}</ul></div></main>;
+  const file = `glassbox-pa-${view.policy}-${slug(view.geo)}-${docKind}${c.yours ? "-yours" : ""}`;
+  const csvs = docCsvs(d);
+  const image = chartImageFor(c, palette as Palette);
+  return (
+    <div className="out-page">
+      {toolbar}
+      <div className="out-actions" aria-label="Save and print">
+        <button type="button" onClick={() => window.print()}>Print or save as PDF</button>
+        <button type="button" onClick={() => save(`${file}.html`, new Blob([docHtml(d, docCss)], { type: "text/html" }))}>Download HTML</button>
+        {csvs.map((f) => <button key={f.name} type="button" onClick={() => save(`${file}-${f.name}`, new Blob([f.csv], { type: "text/csv" }))}>CSV: {f.name.replace(/\.csv$/, "").replace(/-/g, " ")}</button>)}
+        {(docKind === "summary" || docKind === "report") && <>
+          <button type="button" onClick={() => save(`${file}-chart.svg`, new Blob([image.svg], { type: "image/svg+xml" }))}>Chart image (SVG)</button>
+          <button type="button" onClick={() => savePng(`${file}-chart.png`, image.svg)}>Chart image (PNG)</button>
+        </>}
+        <span className="out-note" data-number-check="pass">Number check passed: {figures} figures, each read from its file and position (hover a number for it in the downloaded HTML).</span>
+      </div>
+      <div className="out-doc" dangerouslySetInnerHTML={{ __html: bodyHtml(d) }} />
+    </div>
+  );
+}
+
+/** Every Pennsylvania area with each tracked bill: a standing page per area and bill. */
+function StandingIndex({ toolbar, base }: { toolbar: ReactElement; base: Base | null }) {
+  const [filter, setFilter] = useState("");
+  if (!base) return <main className="out-page">{toolbar}<p aria-live="polite" className="out-note">Loading the list of places.</p></main>;
+  const areas: { geo: Geo; name: string; kind: string }[] = [
+    { geo: { kind: "state", id: null }, name: "Pennsylvania", kind: "State" },
+    ...Object.entries(base.ws.counties).map(([id, x]) => ({ geo: { kind: "county", id } as Geo, name: x.name, kind: "County" })).sort((a, b) => a.name.localeCompare(b.name)),
+    ...(["house", "senate"] as const).flatMap((ch) => Object.keys(base.ws.districts[ch]).map((id) => ({ geo: { kind: ch, id } as Geo, name: `${ch === "house" ? "House" : "Senate"} District ${Number(id)}`, kind: ch === "house" ? "House district" : "Senate district" }))),
+  ];
+  const label = (p: PolicyId) => base.ans.choices.find((c) => c.id === p)?.label.replace(/\s*\(.*\)\s*$/, "") ?? p;
+  const shown = areas.filter((a) => a.name.toLowerCase().includes(filter.toLowerCase()));
+  return (
+    <main className="out-page">
+      {toolbar}
+      <h1 className="out-h1">Standing pages: every Pennsylvania area, each tracked bill</h1>
+      <p className="out-note">A district report for each county, House district, Senate district and the state, under each bill in the library, from the current published runs. Open one, then switch to the memo, summary, paper, draft bill or data downloads in the bar above.</p>
+      <label className="out-filter">Find a place <input type="search" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="County or district" /></label>
+      <table className="out-index">
+        <thead><tr><th scope="col">Area</th><th scope="col">Kind</th>{TRACKED_BILLS.map((b) => <th key={b} scope="col">{label(b)}</th>)}</tr></thead>
+        <tbody>{shown.map((a) => (
+          <tr key={`${a.geo.kind}:${a.geo.id}`}><td>{a.name}</td><td>{a.kind}</td>
+            {TRACKED_BILLS.map((b) => <td key={b}><a href={`?state=PA&geo=${a.geo.kind === "state" ? "state" : `${a.geo.kind}:${a.geo.id}`}&policy=${b}&doc=report`}>Report</a></td>)}</tr>
+        ))}</tbody>
+      </table>
+    </main>
+  );
+}

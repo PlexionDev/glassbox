@@ -11,6 +11,8 @@ import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { formatCount } from "../../../lib/stats.ts";
 import { MAP_LEVELS, MEASURES, NOT_AVAILABLE, classify, formatShare, rankRows, searchPlaces, type AreaRow, type MapLevel, type Measure, type Place, type StateAbbr } from "../../../lib/scope.ts";
 import { PanelSources } from "./Sources.tsx";
+import { CaveatLine } from "./CaveatLine.tsx";
+import type { CaveatSet } from "../../../lib/results.ts";
 import { WorkspaceMap, type GFC, type WsGeo } from "./WorkspaceMap.tsx";
 
 const SHOW = 12;
@@ -21,7 +23,7 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
   measure: Measure; onMeasure: (m: Measure) => void; focus: StateAbbr; rows: AreaRow[]; selId: string | null;
   onPickArea: (id: string) => void; places: Place[]; placeKey: string; onPickPlace: (p: Place) => void;
   /** What the figures are: policy, economy, period. */
-  context: string; caveats: string[]; source: string; levelNote: string | null;
+  context: string; caveats: CaveatSet | null; source: string; levelNote: string | null;
 }) {
   const cls = useMemo(() => classify(rows), [rows]);
   const ranked = useMemo(() => rankRows(rows), [rows]);
@@ -80,7 +82,7 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
               {naCount > 0 && <li><span className="ws-swatch ws-choro-na" aria-hidden="true" />{NOT_AVAILABLE} ({naCount} {naCount === 1 ? "area" : "areas"})</li>}
             </ul>
           </div>
-          {caveats.map((c) => <p key={c} className="ws-caveat">{c}</p>)}
+          <CaveatLine set={caveats} where="map" />
 
           <div className="ws-places">
             <label htmlFor="ws-place-search" className="ws-h3">Find a place</label>
