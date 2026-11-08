@@ -689,10 +689,6 @@
    "p10": 120694,
    "p50": 138620,
    "p90": 169533
-  },
-  "ranges": {
-   "label": "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3.",
-   "sum_note": "County ranges no longer add up to the state range: they come from different range models (D-341). Medians are unchanged."
   }
  },
  "commercial_by_right_scenario": {
@@ -11345,9 +11341,9 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "f1d8db33fcf0",
+ "run_id": "f57ba3a2a186",
  "sensitivity": {
-  "cache": "outputs/cache/sensitivity_42_4df55740c93b8044.json",
+  "cache": "outputs/cache/sensitivity_42_6e010601c65e2a49.json",
   "computed_for": "[[\"allow-rail-only-tod\",false],[\"approval-clock\",\"wy_hb2\"],[\"commercial-by-right\",\"tx\"],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"lot-size-cap\",\"tx_sb15\"],[\"manufactured\",\"road301\"],[\"middle-parking\",\"required\"],[\"office-conversion\",\"cap_pdcp\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"single-stair\",\"mt_sb213\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"42\"],[\"without-placements-line\",false]]"
  },
  "single_stair_scenario": {
@@ -12086,8 +12082,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 15504842,
-  "full_run_sha256": "406c62ac0881a5780f354d249962163ebbbf2ae118cc6375f289d13e1d334da3",
+  "full_run_bytes": 15491008,
+  "full_run_sha256": "7cea9bcdca211bf9d9a4fc49ce28f2f08c4cabc7062fffd0cd13550f17cf4da9",
   "remake": "make briefs-runs"
  }
 }

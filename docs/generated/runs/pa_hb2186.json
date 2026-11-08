@@ -688,10 +688,6 @@
    "p10": 120694,
    "p50": 138620,
    "p90": 169533
-  },
-  "ranges": {
-   "label": "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3.",
-   "sum_note": "County ranges no longer add up to the state range: they come from different range models (D-341). Medians are unchanged."
   }
  },
  "conditions": {
@@ -3666,7 +3662,7 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "f62019414caa",
+ "run_id": "8d90aaa3818b",
  "scenarios": [
   {
    "current_law_alone_five_year": {
@@ -3714,7 +3710,7 @@
   }
  ],
  "sensitivity": {
-  "cache": "outputs/cache/sensitivity_42_7613497fa80b4545.json",
+  "cache": "outputs/cache/sensitivity_42_312dc5b0fcf2a0d2.json",
   "computed_for": "[[\"adu-headline\",\"all_types\"],[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"42\"],[\"without-placements-line\",false]]",
   "scenarios": {
    "adu": {
@@ -4060,8 +4056,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 13269966,
-  "full_run_sha256": "f63db4789ecb2f187e7e9ddd6868d5049b0d79b7e07ae3ab205188c6a6d6ba72",
+  "full_run_bytes": 13256151,
+  "full_run_sha256": "6effcf8b53dec39b1a98f3f09c1402bfc88d9c6b31fe55b6c60e20d91f416f33",
   "remake": "make briefs-runs"
  }
 }

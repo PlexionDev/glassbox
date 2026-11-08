@@ -41,7 +41,7 @@ The registration block has this shape (all fields required unless marked optiona
 
 **E-188 evidence.** The momentum change already did worse than freeze-3 at development origin 2005, the one origin where a boom ran into the bust. At origins 2006 to 2008, deep in the bust, it helped a great deal, so the pooled bust reading looked like a large gain. The phase label was set by the years inside each window, not by where the origin sat in the cycle, and nothing showed results origin by origin. Both confirmation bust origins were onsets, and the check failed there.
 
-**Enforced by.** R20 requires `per_phase` with the metrics, the unit, every origin or period, a phase for each one (exactly one), and a margin for each metric. `pipeline/per_phase.py` computes the readings and the flag; `unaddressed_flags()` lists raised flags with no response under `guards.G-A.<metric>.response` in the result.
+**Enforced by.** R20 requires `per_phase` with the metrics, the unit, every origin or period, a phase for each one (exactly one), and a margin for each metric. `pipeline/per_phase.py` computes the readings and the flag; `unaddressed_flags()` lists raised flags with no response under `guards.G-A.<metric>.response` in the result. A result committed unedited (E-189 on) is answered in a file beside it, `<result>_ga_response.json` with the same keys (`validation/accuracy/e189_ga_response.json`, D-345), passed to `unaddressed_flags()` in place of the result.
 
 ## G-B. No bundling
 

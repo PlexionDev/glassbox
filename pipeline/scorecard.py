@@ -178,16 +178,15 @@ def build() -> dict:
              "statewide": bb["statewide"]["coverage_80"], "statewide_by_origin": bb["statewide"]["coverage_80_by_origin"]}, coverage_level=80)
     else:
         add("Range honesty", "Baseline: held-out years inside the 80% range (back-test)", "70–90%", None, "not yet measured", "cli/baseline-backtest.ts")
-    # D-336: the published ranges since the ruling; their only readings are on the spent E-188 rows (a diagnostic chosen after
-    # the confirmation result, not a test), so they are reported, never gating
-    d336 = _load(V / "d336/diagnostic.json")
-    if d336:
-        for lv in ("county", "state"):
-            for w, lab in (("y1_5", "years 1 to 5"), ("y2_6", "years 2 to 6")):
-                c = d336["confirmation"][w][lv]["d336"]["coverage_80"]
-                add("Range honesty", f"Baseline, D-336 {'published county' if lv == 'county' else 'state layer (not published, D-341)'} ranges: actual five-year {lv} permits inside the 80% range on the spent E-188 confirmation "
-                    f"rows, {lab} (chosen after the confirmation result; diagnostic, not a test; freeze-3 {d336['confirmation'][w][lv]['freeze3']['coverage_80']:.3f})",
-                    "70 to 90%", c, "reported", "validation/d336/diagnostic.json", {"development": d336["development"][w][lv]["d336"]["coverage_80"]}, coverage_level=80)
+    # D-345: E-189 (scored once, never edited): one partial year of 2026 county permits, report only (protocol v2:
+    # INSUFFICIENT EVIDENCE by construction), so reported, never gating. Production publishes freeze-3's ranges since D-345.
+    e189 = _load(V / "accuracy/e189_result.json")
+    if e189:
+        for arm, lab in (("freeze3", "freeze-3 ranges (published since D-345)"), ("d336", "D-336 county ranges (not published since D-345; E-189 read them inconsistent)")):
+            a = e189["county"]["arms"][arm]
+            add("Range honesty", f"Baseline, {lab}: 2026 year-to-date county permits (January to month {e189['month']}) inside the share-scaled 80% range "
+                f"(E-189, one partial year, {e189['rows']['county']} counties in {e189['rows']['county_states']} states; not fully blind; protocol v2: INSUFFICIENT EVIDENCE by construction)",
+                "70 to 90%", a["coverage80"], "reported", "validation/accuracy/e189_result.json", {"interval95": a["intervals95"].get("coverage80"), "wis": a["wis"]}, coverage_level=80)
     add("Range honesty", "ADU uptake: held-out counties inside the 80% range", "70–90%", None, "not yet measured",
         "Stage A item 1 (uptake ranges per county)")
     # D-207 (Paul, 2026-10-19): coverage and weighted interval score by horizon, county size, county type and cycle phase;

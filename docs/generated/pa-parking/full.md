@@ -3,7 +3,7 @@
 
 # Pennsylvania: Parking benchmark, homes likely to be permitted relative to current law, <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span>–<span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span>
 
-Reform brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">3cb3c8df183b</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span>
+Reform brief · Glassbox · run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">5a2697a73cbf</span></code> · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span>
 
 ## Bottom line
 
@@ -206,7 +206,7 @@ Assumption files: <span class="n" data-src="run" data-path="/assumptions_version
 
 ## Reproduce and edit
 
-<span class="n" data-src="run" data-path="/baseline/ranges/label" data-rule="str">County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3.</span> <span class="n" data-src="run" data-path="/baseline/ranges/sum_note" data-rule="str">County ranges no longer add up to the state range: they come from different range models (D-341). Medians are unchanged.</span> Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">3cb3c8df183b</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">0cee953560435be1</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42</span></code>.
+Reproduce: run <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">5a2697a73cbf</span></code>, model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">0cee953560435be1</span></code>: <code><span class="n" data-src="run" data-path="/reproduce/command" data-rule="str">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42</span></code>.
 
 Data mode: <span class="n" data-src="run" data-path="/reproduce/data_mode" data-rule="str">mixed</span>. <span class="n" data-src="run" data-path="/reproduce/note" data-rule="str">Live downloads can change when publishers revise data; the table checksums show whether yours match.</span>
 

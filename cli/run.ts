@@ -300,8 +300,9 @@ const { values } = parseArgs({ options: {
   // assumption changes; production runs never pass it. The frozen E-189 forecasts are built with it (pipeline/e189_forecasts.py).
   "e189-forecast": { type: "string" },
   // D-336 (Paul, 2026-11-07, "Adopt register"): the range layer of the current-law baseline. Default: assumptions/baseline.yaml
-  // range_model_d336 (1 = D-336: freeze-3 medians with the E-188 ranges from validation/baseline_range_errors_d336.json;
-  // 0 = freeze-3 ranges). "freeze3" or "d336" overrides it (the freeze-3 comparison). County panels only; enters the run ID.
+  // range_model_d336 (0 = freeze-3 ranges, production since D-345, the E-189 fallback; 1 = D-336: freeze-3 medians with the
+  // E-188 ranges from validation/baseline_range_errors_d336.json, a diagnostic arm only). "freeze3" or "d336" overrides it.
+  // County panels only; enters the run ID.
   "baseline-ranges": { type: "string" },
   // E-119 (D-153): eligible-lot ranges with a between-state term and partial pooling (on) or the pooled
   // hide-one-county errors (off); overrides assumptions/eligibility.yaml's eligible_lot_state_pooling entry if present
@@ -724,7 +725,8 @@ const totalQ = (r: Range, draws: ArrayLike<number> | undefined) => {
   return q.p10 === out.p10 && q.p50 === out.p50 && q.p90 === out.p90 ? { ...out, quantiles: q } : out;
 };
 const D336_SUM_NOTE = "County ranges no longer add up to the state range: they come from different range models (D-341). Medians are unchanged.";
-const D336_LABEL = "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3.";
+// D-345: the D-336 county layer is a diagnostic arm only (E-189 found it too wide; production ranges are freeze-3's)
+const D336_LABEL = "County ranges: the D-336 layer, a diagnostic arm only, not published (D-345: E-189 found it too wide). State ranges: freeze-3.";
 const roundTo3 = (r: Range) => ({ p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) });
 const roundTo2 = (r: Range) => ({ p10: Number(r.p10.toFixed(2)), p50: Number(r.p50.toFixed(2)), p90: Number(r.p90.toFixed(2)) });
 const scenarioJson = (s: ScenarioResult & { currentLawAlone?: Range }) => ({
@@ -3517,7 +3519,7 @@ async function main(): Promise<void> {
         state_shock_pool: d336?.pick === "all" ? "full pool" : `${d336?.pick} regime`,
         freeze3_comparison: { label: "Freeze-3 county ranges (E-036), shown for comparison; not the published county ranges (the state's published ranges are freeze-3's)",
           counties: baseline.d336.freeze3.counties.map((c) => ({ geoid: c.geoid, five_year_total: roundRange(c.total) })) },
-      } : { decision: "E-036", label: "Ranges: freeze-3 (E-036)." },
+      } : undefined, // D-345: freeze-3 ranges everywhere (one range model), so no ranges label or sum note
     },
     scenarios: [
       { ...scenarioJson(adu), ...(aduTransfer ? { decisive_assumption: aduTransfer } : {}),

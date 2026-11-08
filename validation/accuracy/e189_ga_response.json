@@ -1,0 +1,17 @@
+{
+ "experiment": "E-189",
+ "decision": "D-345",
+ "date": "2026-11-08",
+ "result": "validation/accuracy/e189_result.json",
+ "result_sha256": "199434be60c7844b6a0a7b1c6f6ad81e29cdbedbe016d957fe29f0ffe0c8ebb8",
+ "what": "Written responses to the G-A flags E-189 raised (docs/TEST-GUARDS.md, guard G-A). The result is never edited, so its responses sit in this file beside it, under the same keys the result's rule names (guards.G-A.<metric>.response). pipeline/per_phase.py unaddressed_flags(result['per_phase']['reports'], this file) must return no metric (tests/python/test_e189_ga_response.py).",
+ "guards": {
+  "G-A": {
+   "county_coverage80_no_worse_points": {
+    "response": "Both arms over-covered on 2026 county permits: freeze-3 held 91.0% and D-336 93.6% of outcomes inside the 80% range, so D-336 was further from 80% (by 2.65 points pooled; one-sided lower bound 1.88, within the 3-point margin). The flag is raised because the gap was beyond 3 points in five groups (suburban 5.36, urban 6.17, South 3.07, 20 to 100 homes 3.42, under 20 homes 5.64) and in the expansion phase as a whole (3.04, mean of the 12 units). The flag does not change the reading: the primary reading was already inconsistent on P1 (D-336 county coverage above the 70 to 90% band), so the pre-declared fallback (guard G-C) applied and production returned to the freeze-3 ranges (D-345). This response was written before any wording about E-189 changed.",
+    "groups_beyond_margin": ["county_type=suburban", "county_type=urban", "census_region=South", "size_band=20_to_100", "size_band=under_20", "phase expansion"],
+    "action": "fallback applied (guard G-C): freeze-3 ranges restored in production (D-345)"
+   }
+  }
+ }
+}

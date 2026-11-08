@@ -117,27 +117,22 @@ parameters:
     last_reviewed: 2026-10-16
 
   - id: range_model_d336
-    label: "Range layer of the current-law baseline's county ranges (1 = D-336: freeze-3 medians with the E-188 ranges; 0 = freeze-3 ranges); state ranges stay freeze-3's (D-341)"
-    value: 1
+    label: "Range layer of the current-law baseline's county ranges (0 = freeze-3 ranges, published since D-345; 1 = the D-336 county layer, kept as a diagnostic arm only)"
+    value: 0
     distribution: { type: fixed }
     units: switch (1 or 0)
-    source: "docs/DECISIONS.md D-336 (Paul, 2026-11-07: \"Adopt register\"); validation/baseline_range_errors_d336.json (pipeline/d336_ranges.py)"
+    source: "docs/DECISIONS.md D-345 (E-189 fallback, guard G-C), D-341, D-336; validation/accuracy/e189_result.json"
     citation: >-
-      E-188 (validation/accuracy/e188_result.json, FAIL, scored once): momentum (C4) caused every failed check; the range
-      layer (C1 and C2) raised the champion's 80% coverage on the confirmation set from 74.1% to 81.6% (county, years 1 to
-      5), 70.2% to 80.0% (county, years 2 to 6), 64.4% to 84.1% and 48.9% to 73.3% (state). D-336 adopts that layer alone,
-      on freeze-3's medians, after the confirmation result; it is not independently confirmed and is being tested on 2026
-      year-to-date permits (E-189).
+      E-189 (validation/accuracy/e189_result.json, scored once): the D-336 county ranges held 93.6% of 2026 county
+      year-to-date outcomes inside the 80% range, above the registered 70 to 90% bar (inconsistent), so production returns
+      to the freeze-3 ranges, the pre-declared fallback. Freeze-3's own county coverage was 91.0%, also slightly wide.
     rationale: >-
-      Ranges are mapped on log(x + 1), the scale the errors are measured on (C1), and built from two parts (C2): a county
-      residual by county type and as-of size band, and one state shock per state and draw shared by the state's counties,
-      drawn from freeze-3's own state errors in the same as-of regime. Medians stay freeze-3's, byte for byte. D-341 (Paul,
-      "Yes counties only"): only county ranges use it; state and district ranges stay freeze-3's, so county ranges no
-      longer add up to the state range. County panels only (city series, as-of and refit runs and the expansion and
-      downturn economies keep their own ranges).
-      0 restores the freeze-3 ranges (also --baseline-ranges freeze3).
+      0 (D-345): county, district and state ranges all come from freeze-3's draws, one range model, so county ranges add up
+      to the state range again; medians are freeze-3's, unchanged. 1 restores the D-336 county layer (D-336, D-341: freeze-3
+      medians with the E-188 range layer on county panels; pipeline/d336_ranges.py; validation/baseline_range_errors_d336.json),
+      for diagnostics only (also --baseline-ranges d336).
     evidence: rule
-    last_reviewed: 2026-11-07
+    last_reviewed: 2026-11-08
 
   - id: mean_reversion_halfwidth
     label: Uncertainty around the estimated persistence of shocks (ρ ± this)

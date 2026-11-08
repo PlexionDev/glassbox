@@ -1,9 +1,9 @@
 {
  "_extract": {
   "what": "current-law baseline of the published production run for the hero prototype's national view (pipeline/hero_baselines.py, Paul 2026-10-25); same JSON Pointers as the full run",
-  "full_run_bytes": 5382858,
-  "full_run_sha256": "8e1dd8fd82078157c2f2075d926f1b420281d0bd859d4a5c986bc01be64af632",
-  "remake": "node cli/run.ts --state 38 --sensitivity skip (model-freeze-3 medians with the D-336 ranges)"
+  "full_run_bytes": 5371105,
+  "full_run_sha256": "b28037fce356ad34ffdb68b4606fe9958add44dce62ff595d95c60fc7eb7bd3c",
+  "remake": "node cli/run.ts --state 38 --sensitivity skip (model-freeze-3 medians and ranges; D-345)"
  },
  "baseline": {
   "five_year_total": {
@@ -14,10 +14,6 @@
     "p05": 8415,
     "p95": 33306
    }
-  },
-  "ranges": {
-   "decision": "D-341",
-   "label": "County ranges: D-336 (adopted after the E-188 result, not independently confirmed; being tested on 2026 county permits, E-189). State ranges: freeze-3."
   }
  },
  "forecast_years": [
@@ -229,6 +225,6 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "3dac3a8588cb",
+ "run_id": "9ed55781a0a4",
  "state_fips": "38"
 }

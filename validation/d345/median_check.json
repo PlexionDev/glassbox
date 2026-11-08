@@ -1,0 +1,214 @@
+{
+ "decision": "D-345",
+ "what": "Checks for D-345 (production ranges back to freeze-3 after E-189): runs of this branch (range_model_d336 0) against the same runs of integration commit 4a70cdf0, once at its default (D-341: county ranges D-336, state ranges freeze-3) and once with --baseline-ranges freeze3 (freeze-3's ranges at post-D-342 settings). Every median byte-identical to both; the state's published baseline ranges byte-identical to both; every range end, county and state, identical to the freeze-3 run, so county ranges equal freeze-3's; no ranges block (no label, no sum note) in the new runs (tools/d345_check.py and this record). Washington's state figures are not printed.",
+ "base_commit": "4a70cdf0",
+ "all_ok": true,
+ "runs": {
+  "production_42": {
+   "medians_compared": 41336,
+   "median_mismatches_vs_d341": 0,
+   "state_baseline_ranges_byte_identical_vs_d341": true,
+   "county_five_year_ranges_changed_vs_d341": 67,
+   "range_ends_changed_vs_d341": 6125,
+   "counties": 67,
+   "median_mismatches_vs_freeze3": 0,
+   "range_ends_compared_vs_freeze3": 82762,
+   "range_ends_changed_vs_freeze3": 0,
+   "county_ranges_equal_freeze3": true,
+   "state_baseline_ranges_byte_identical_vs_freeze3": true,
+   "other_fields_different_vs_freeze3": [
+    "sensitivity.cache",
+    "sensitivity.computed_for",
+    "baseline.ranges"
+   ],
+   "ranges_block_in_new_run": false,
+   "state_five_year_total": {
+    "p10": 120694,
+    "p50": 138620,
+    "p90": 169533
+   },
+   "ok": true
+  },
+  "production_33": {
+   "medians_compared": 19878,
+   "median_mismatches_vs_d341": 0,
+   "state_baseline_ranges_byte_identical_vs_d341": true,
+   "county_five_year_ranges_changed_vs_d341": 10,
+   "range_ends_changed_vs_d341": 830,
+   "counties": 10,
+   "median_mismatches_vs_freeze3": 0,
+   "range_ends_compared_vs_freeze3": 39830,
+   "range_ends_changed_vs_freeze3": 0,
+   "county_ranges_equal_freeze3": true,
+   "state_baseline_ranges_byte_identical_vs_freeze3": true,
+   "other_fields_different_vs_freeze3": [
+    "sensitivity.cache",
+    "sensitivity.computed_for",
+    "baseline.ranges"
+   ],
+   "ranges_block_in_new_run": false,
+   "state_five_year_total": {
+    "p10": 21278,
+    "p50": 26678,
+    "p90": 37232
+   },
+   "ok": true
+  },
+  "golden_42": {
+   "medians_compared": 41336,
+   "median_mismatches_vs_d341": 0,
+   "state_baseline_ranges_byte_identical_vs_d341": true,
+   "county_five_year_ranges_changed_vs_d341": 67,
+   "range_ends_changed_vs_d341": 6117,
+   "counties": 67,
+   "median_mismatches_vs_freeze3": 0,
+   "range_ends_compared_vs_freeze3": 82762,
+   "range_ends_changed_vs_freeze3": 0,
+   "county_ranges_equal_freeze3": true,
+   "state_baseline_ranges_byte_identical_vs_freeze3": true,
+   "other_fields_different_vs_freeze3": [
+    "baseline.ranges"
+   ],
+   "ranges_block_in_new_run": false,
+   "state_five_year_total": {
+    "p10": 121085,
+    "p50": 137478,
+    "p90": 173023
+   },
+   "ok": true
+  },
+  "golden_33": {
+   "medians_compared": 19878,
+   "median_mismatches_vs_d341": 0,
+   "state_baseline_ranges_byte_identical_vs_d341": true,
+   "county_five_year_ranges_changed_vs_d341": 10,
+   "range_ends_changed_vs_d341": 830,
+   "counties": 10,
+   "median_mismatches_vs_freeze3": 0,
+   "range_ends_compared_vs_freeze3": 39830,
+   "range_ends_changed_vs_freeze3": 0,
+   "county_ranges_equal_freeze3": true,
+   "state_baseline_ranges_byte_identical_vs_freeze3": true,
+   "other_fields_different_vs_freeze3": [
+    "baseline.ranges"
+   ],
+   "ranges_block_in_new_run": false,
+   "state_five_year_total": {
+    "p10": 21599,
+    "p50": 26898,
+    "p90": 39627
+   },
+   "ok": true
+  },
+  "golden_06": {
+   "medians_compared": 21187,
+   "median_mismatches_vs_d341": 0,
+   "state_baseline_ranges_byte_identical_vs_d341": true,
+   "county_five_year_ranges_changed_vs_d341": 58,
+   "range_ends_changed_vs_d341": 4667,
+   "counties": 58,
+   "median_mismatches_vs_freeze3": 0,
+   "range_ends_compared_vs_freeze3": 42448,
+   "range_ends_changed_vs_freeze3": 0,
+   "county_ranges_equal_freeze3": true,
+   "state_baseline_ranges_byte_identical_vs_freeze3": true,
+   "other_fields_different_vs_freeze3": [
+    "baseline.ranges"
+   ],
+   "ranges_block_in_new_run": false,
+   "state_five_year_total": {
+    "p10": 493701,
+    "p50": 596138,
+    "p90": 825723
+   },
+   "ok": true
+  },
+  "golden_48": {
+   "medians_compared": 61404,
+   "median_mismatches_vs_d341": 0,
+   "state_baseline_ranges_byte_identical_vs_d341": true,
+   "county_five_year_ranges_changed_vs_d341": 219,
+   "range_ends_changed_vs_d341": 18136,
+   "counties": 219,
+   "median_mismatches_vs_freeze3": 0,
+   "range_ends_compared_vs_freeze3": 122898,
+   "range_ends_changed_vs_freeze3": 0,
+   "county_ranges_equal_freeze3": true,
+   "state_baseline_ranges_byte_identical_vs_freeze3": true,
+   "other_fields_different_vs_freeze3": [
+    "baseline.ranges"
+   ],
+   "ranges_block_in_new_run": false,
+   "state_five_year_total": {
+    "p10": 1062609,
+    "p50": 1208887,
+    "p90": 1447836
+   },
+   "ok": true
+  },
+  "golden_12": {
+   "medians_compared": 26537,
+   "median_mismatches_vs_d341": 0,
+   "state_baseline_ranges_byte_identical_vs_d341": true,
+   "county_five_year_ranges_changed_vs_d341": 67,
+   "range_ends_changed_vs_d341": 5594,
+   "counties": 67,
+   "median_mismatches_vs_freeze3": 0,
+   "range_ends_compared_vs_freeze3": 53148,
+   "range_ends_changed_vs_freeze3": 0,
+   "county_ranges_equal_freeze3": true,
+   "state_baseline_ranges_byte_identical_vs_freeze3": true,
+   "other_fields_different_vs_freeze3": [
+    "baseline.ranges"
+   ],
+   "ranges_block_in_new_run": false,
+   "state_five_year_total": {
+    "p10": 892086,
+    "p50": 989016,
+    "p90": 1135028
+   },
+   "ok": true
+  },
+  "golden_39": {
+   "medians_compared": 27285,
+   "median_mismatches_vs_d341": 0,
+   "state_baseline_ranges_byte_identical_vs_d341": true,
+   "county_five_year_ranges_changed_vs_d341": 88,
+   "range_ends_changed_vs_d341": 6844,
+   "counties": 88,
+   "median_mismatches_vs_freeze3": 0,
+   "range_ends_compared_vs_freeze3": 54644,
+   "range_ends_changed_vs_freeze3": 0,
+   "county_ranges_equal_freeze3": true,
+   "state_baseline_ranges_byte_identical_vs_freeze3": true,
+   "other_fields_different_vs_freeze3": [
+    "baseline.ranges"
+   ],
+   "ranges_block_in_new_run": false,
+   "state_five_year_total": {
+    "p10": 147757,
+    "p50": 172573,
+    "p90": 231266
+   },
+   "ok": true
+  },
+  "golden_53": {
+   "medians_compared": 15985,
+   "median_mismatches_vs_d341": 0,
+   "state_baseline_ranges_byte_identical_vs_d341": true,
+   "county_five_year_ranges_changed_vs_d341": 39,
+   "range_ends_changed_vs_d341": 3219,
+   "counties": 39,
+   "median_mismatches_vs_freeze3": 0,
+   "range_ends_compared_vs_freeze3": 32044,
+   "range_ends_changed_vs_freeze3": 0,
+   "county_ranges_equal_freeze3": true,
+   "state_baseline_ranges_byte_identical_vs_freeze3": true,
+   "other_fields_different_vs_freeze3": [
+    "baseline.ranges"
+   ],
+   "ranges_block_in_new_run": false,
+   "ok": true
+  }
+ }
+}

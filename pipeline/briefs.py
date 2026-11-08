@@ -706,8 +706,11 @@ def headline(c: Ctx, r: str, base: str, subject: list[Seg], noun: str = "additio
 
 
 def reproduce_line(c: Ctx, full_href: str | None) -> list[Seg]:
-    # D-336: the label every range carries, read from the run (baseline.ranges.label)
-    segs: list[Seg] = [c.n("run", "/baseline/ranges/label", "str"), " ", c.n("run", "/baseline/ranges/sum_note", "str"), " Reproduce: run ", c.n("run", "/run_id", "str", code=True), ", model code ",
+    # D-336: a labelled range layer's label (and its sum note) goes with every range, read from the run (baseline.ranges);
+    # D-345: production runs use freeze-3's ranges everywhere (one range model) and carry no ranges block, so no label
+    g = c.s["run"].data.get("baseline", {}).get("ranges")
+    lab: list[Seg] = ([c.n("run", "/baseline/ranges/label", "str"), " "] if g else []) + ([c.n("run", "/baseline/ranges/sum_note", "str"), " "] if g and "sum_note" in g else [])
+    segs: list[Seg] = [*lab, "Reproduce: run ", c.n("run", "/run_id", "str", code=True), ", model code ",
                        c.n("run", "/reproduce/model_code_sha256", "str", code=True), ": ",
                        c.n("run", "/reproduce/command", "str", code=True), "."]
     if full_href:
@@ -2139,8 +2142,8 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     doc.add("p", ["The baseline (current law, no policy change) and all five benchmark scenarios of the challenge, statewide, over ",
                   *years(c), ", for Pennsylvania (the showcase state, with its pending bills) and New Hampshire. Under current law, ",
                   *c.rng("run", b), " homes are likely to be permitted in Pennsylvania (central ", c.n("run", b + "/p50"), ") and ",
-                  *c.rng("nh", b), " in New Hampshire (central ", c.n("nh", b + "/p50"), "), ", Lit("interval", "80%"), " ranges. ",
-                  c.n("run", "/baseline/ranges/label", "str")])  # D-336, D-341 (statewide figures here: state ranges are freeze-3's; four-page limit)
+                  *c.rng("nh", b), " in New Hampshire (central ", c.n("nh", b + "/p50"), "), ", Lit("interval", "80%"), " ranges.",
+                  *([" ", c.n("run", "/baseline/ranges/label", "str")] if "ranges" in c.s["run"].data.get("baseline", {}) else [])])  # D-336 label if a run carries one (none since D-345)
     doc.add("ul", [[SCEN[k]["title"], ": ", *SCEN[k]["defn"](c, "run", scen_index(c, "run", k)), "."] for k in SCEN_ORDER])
     doc.add("p", ["State-specific scenarios: four pending Pennsylvania bills, each run from its printed text (table below)."])
 
