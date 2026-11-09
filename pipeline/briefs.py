@@ -265,6 +265,12 @@ def fmt_exact(v) -> str:
 Seg = str | Num | Lit | Link
 
 
+def plain_dashes(s: str) -> str:
+    """En and em dashes in words (the same two rules as tools/brief_check.py plain_dashes and the app's plainText)."""
+    s = re.sub(r"(\d)\s*[\u2013\u2014]\s*(\d)", r"\1 to \2", s)
+    return re.sub(r"\s*[\u2013\u2014]\s*", ", ", s)
+
+
 class Ctx:
     """Sources for one brief, and anchored-number helpers."""
 
@@ -297,6 +303,8 @@ class Ctx:
             text = fmt_dp(100 * (math.exp(-v) - 1), 0) + "%"
         elif rule == "str":
             text = str(v)
+            if re.search(r"[\u2013\u2014]", text):  # D-366: a quoted string with dashes is shown in words (rule str_plain, D-352)
+                rule, text = "str_plain", plain_dashes(text)
         elif rule == "prefix":
             text = str(v)[:chars]
         elif rule == "ratio_exp_neg":
@@ -327,7 +335,7 @@ class Ctx:
         return Num(table[round(share, 2)], src, pointer, rule)
 
     def rng(self, src: str, base: str, rule: str = "sig2") -> list[Seg]:
-        return [self.n(src, base + "/p10", rule), "–", self.n(src, base + "/p90", rule)]
+        return [self.n(src, base + "/p10", rule), " to ", self.n(src, base + "/p90", rule)]
 
 
 # --------------------------------------------------------------------------- blocks and emitters
@@ -528,7 +536,7 @@ SCEN = {
     },
     "missing_middle_benchmark": {
         "name": "the missing-middle benchmark", "title": "Missing-middle benchmark", "sens": "middle",
-        "defn": lambda c, r, i: [Lit("def", "2–6"), " homes per building on lots now restricted to single-family use, up to ",
+        "defn": lambda c, r, i: [Lit("def", "2 to 6"), " homes per building on lots now restricted to single-family use, up to ",
                               Lit("def", "3 stories"), ", with setbacks and lot coverage not binding; current parking rules apply"],
         # D-362: no small multi-home building pays off on its own in the developer-choice layer (Model and Assumptions
         # limit 56), so the observed rate, not a pay-off share, carries the estimate
@@ -662,7 +670,7 @@ def scen_index(c: Ctx, r: str, scenario: str) -> int:
 
 
 def years(c: Ctx, r: str = "run") -> list[Seg]:
-    return [c.year(r, "/forecast_years/0"), "–", c.year(r, "/forecast_years/4")]
+    return [c.year(r, "/forecast_years/0"), " to ", c.year(r, "/forecast_years/4")]
 
 
 def state_name(c: Ctx) -> str:
@@ -973,7 +981,7 @@ def start_years(c: Ctx, window: str) -> list[Seg]:
             runs[-1].append(j)
         else:
             runs.append([j])
-    parts = [[c.year("cycle", f"{window}/start_years/{r[0]}")] + (["–", c.year("cycle", f"{window}/start_years/{r[-1]}")] if len(r) > 1 else [])
+    parts = [[c.year("cycle", f"{window}/start_years/{r[0]}")] + ([" to ", c.year("cycle", f"{window}/start_years/{r[-1]}")] if len(r) > 1 else [])
              for r in runs]
     out: list[Seg] = []
     for k, part in enumerate(parts):
@@ -1024,9 +1032,10 @@ def ma_limit(n: int) -> tuple[str, str]:
 def title_segs(title: str) -> list[Seg]:
     """A limit title with its digit runs as literals (limit 3's '3–6')."""
     out: list[Seg] = []
-    for part in re.split(r"(\d+–\d+)", title):
+    title = re.sub(r"(\d)\s*[\u2013\u2014]\s*(\d)", r"\1 to \2", title)
+    for part in re.split(r"(\d+ to \d+)", title):
         if part:
-            out.append(Lit("lim", part) if re.fullmatch(r"\d+–\d+", part) else part)
+            out.append(Lit("lim", part) if re.fullmatch(r"\d+ to \d+", part) else part)
     return out
 
 
@@ -1057,15 +1066,16 @@ def mm_caution(c: Ctx, words: str = "Likely high") -> list[Seg]:
     pc = f"/retrocasts/{mm_portland_row(c)}"
     return [f"{words}: missing-middle results likely run high. In the Portland retrocast the central estimate (",
             c.n("card", pc + "/forecast_80pct/p50", "int"), ") was about ", c.n("card", pc + "/log_error", "ratio_exp_neg"),
-            "× the measured outcome in ", Lit("lim", "2–4"), " unit buildings (", c.n("card", pc + "/actual", "int"),
+            "× the measured outcome in ", Lit("lim", "2 to 4"), " unit buildings (", c.n("card", pc + "/actual", "int"),
             "); part of the gap is measurement (", Lit("ref", "E-074"), ", ", Lit("ref", "D-099"), ")."]
 
 
 def mm_caution_plain(card: dict) -> str:
-    """The D-223 caution as plain text for the app (app/display_rules.json), from the calibration card."""
+    """The D-223 caution as plain text for the app (app/display_rules.json), from the calibration card. The stored text keeps
+    its range dash; the app shows it in words (plainDeep at the loader, D-366)."""
     r = next(x for x in card["retrocasts"] if x.get("case") == "portland_rip_2020")
     return (f"Likely high: missing-middle results likely run high. In the Portland retrocast the central estimate "
-            f"({fmt_int(r['forecast_80pct']['p50'])}) was about {round(math.exp(-r['log_error']))}× the measured outcome in 2–4 unit "
+            f"({fmt_int(r['forecast_80pct']['p50'])}) was about {round(math.exp(-r['log_error']))}× the measured outcome in 2\u20134 unit "
             f"buildings ({fmt_int(r['actual'])}); part of the gap is measurement (E-074, D-099).")
 
 
@@ -1215,12 +1225,12 @@ def mm_limits_note(c: Ctx, full: bool, portland: bool = True) -> list[list[Seg]]
     return [
         [f"Missing-middle results likely run high (lever bias: {mm_lever_bias()}; Model and Assumptions ", Lit("ref", "limit 13"), "): ", t13,
          f" (likely bias: {b13})", *([". In the city retrocasts Portland's outcome, ", c.n("card", pc + "/actual", "int"),
-         " units in ", Lit("lim", "2–4"), " unit buildings, fell below its ", Lit("interval", "80%"), " range (central ",
+         " units in ", Lit("lim", "2 to 4"), " unit buildings, fell below its ", Lit("interval", "80%"), " range (central ",
          c.n("card", pc + "/forecast_80pct/p50", "int"), "; ", Lit("ref", "D-099"), "); part of the gap is measurement, since that count "
          "misses much of what the model counts as middle housing (", Lit("ref", "E-074"), ", ", Lit("ref", "D-113"), ")."] if portland else
          ["; the Portland retrocast figures are in the ranking table (", Lit("ref", "D-113"), ")."])],
         [t33, " (", Lit("ref", "limit 33"), "; ", Lit("ref", "E-107"), ", ", Lit("ref", "E-108c"), "): measured change ",
-         c.n("power", pw + "/effect_share", "dp2"), " of the pre-period level of permits for ", Lit("lim", "2–4"), " unit buildings; expected effect over the minimum detectable effect ",
+         c.n("power", pw + "/effect_share", "dp2"), " of the pre-period level of permits for ", Lit("lim", "2 to 4"), " unit buildings; expected effect over the minimum detectable effect ",
          c.n("power", pw + "/expected_over_mde_placebo", "dp2"), " on the placebo-distribution measure, which governs, and ",
          c.n("power", pw + "/expected_over_mde", "dp2"), " on the diagnostic measure."],
         ["Also simplified (Model and Assumptions ", Lit("ref", "limit 3"), ", ", Lit("ref", "limit 4"), ", ", Lit("ref", "limit 5"), "): ",
@@ -1383,7 +1393,7 @@ def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = Fal
                 row = [[c.text(r, b + "/district")], [*c.rng(r, inc), " (central ", c.n(r, inc + "/p50"), ")"]]
                 if det:
                     d2 = f"{b}/homes_added_five_year/adu_benchmark/homes_added_five_year"
-                    row.append([*c.rng(r, d2)] if c.s[r].has(d2) and c.s[r].v(d2) else ["—"])
+                    row.append([*c.rng(r, d2)] if c.s[r].has(d2) and c.s[r].v(d2) else ["none"])
                 if reach:
                     row.append(reach_cell(c, ch, c.s[r].v(b + "/district")))
                 rows.append(row)
@@ -1874,7 +1884,7 @@ def durability_blocks(c: Ctx, spec: Spec) -> list[tuple]:
         for k, x in enumerate(e["biases"]):
             why += (["; "] if why else []) + [f"{x['direction']}: ", c.text("dur", f"{b}/biases/{k}/reason")]
         est.append([c.text("dur", b + "/bill"), ", ", c.text("dur", b + "/label"), ": ", c.n("dur", b + "/p50"), " homes at stake over five years (",
-                    *label, c.n("dur", b + "/p10"), "–", c.n("dur", b + "/p90"), "); ", c.text("dur", b + "/status"), " (pushes it ", *why, ")",
+                    *label, c.n("dur", b + "/p10"), " to ", c.n("dur", b + "/p90"), "); ", c.text("dur", b + "/status"), " (pushes it ", *why, ")",
                     "; run ", *join([c.text("dur", f"{b}/runs/{k}/run_id") for k in range(len(e["runs"]))], " and "), "."])
     return [("p", ["Each bill's text was scanned for the limiting-practice types in the law package's library: practices other states' legislatures "
                    "have since prohibited (snapshot ", c.text("dur", "/as_of"), "). The evidence grade is shown for each: an enacted prohibition "
@@ -1923,7 +1933,7 @@ def method_chain(c: Ctx, spec: Spec, doc: Doc, i: int | None, why: str) -> None:
         d = ptr("scenarios", i, "decisive_assumption", "transfer_by_type")
         for t in c.s[r].v(d).keys():
             items.append(["Transfer factor from California, ", t, " counties: about ", c.n(r, f"{d}/{escape_token(t)}/factor_geometric_centre", "dp2"),
-                          " (", c.n(r, f"{d}/{escape_token(t)}/factor_80pct_normal_approx/0", "dp2"), "–",
+                          " (", c.n(r, f"{d}/{escape_token(t)}/factor_80pct_normal_approx/0", "dp2"), " to ",
                           c.n(r, f"{d}/{escape_token(t)}/factor_80pct_normal_approx/1", "dp2"), ")."])
         if c.s[r].has(ptr("scenarios", i, "current_law_alone_five_year")):
             cl = ptr("scenarios", i, "current_law_alone_five_year")
@@ -1945,7 +1955,7 @@ def method_chain(c: Ctx, spec: Spec, doc: Doc, i: int | None, why: str) -> None:
     elif spec.scenario == "fee_benchmark":
         resp = ptr("scenarios", i, "implied_output_response_per_1pct_cost_cut")
         items.append(["Median over the simulation draws: ", c.n(r, resp + "/p50", "dp1"), "% more homes per ", c.n(r, resp, "keynum"),
-                      "% cut in development cost (", Lit("interval", "80%"), " range ", c.n(r, resp + "/p10", "dp1"), "–", c.n(r, resp + "/p90", "dp1"),
+                      "% cut in development cost (", Lit("interval", "80%"), " range ", c.n(r, resp + "/p10", "dp1"), " to ", c.n(r, resp + "/p90", "dp1"),
                       "%). The literature note's model figure differs slightly: it is the response to a very small cost change, drawn over two "
                       "inputs (the share of projects that pay and σ), where this is the run's finite cut over all four cost inputs."])
         k = scen_index(c, r, "fee_companion_documented_fees")
@@ -2047,7 +2057,7 @@ def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
     full.add("p", ["Reforms are run one at a time on the same simulated futures; their results are not additive."])
     full.add("h2", ["Method chain and the math"])
     full.add("p", ["Current law: each county's permits are carried forward from their recent level (fitted to ",
-                   c.year(r, "/history_years/0"), "–", c.year(r, "/history_years/1"), "), with shocks drawn from its own "
+                   c.year(r, "/history_years/0"), " to ", c.year(r, "/history_years/1"), "), with shocks drawn from its own "
                    "history that fade at rate ρ about ", c.n(r, "/persistence/rho_estimate", "dp2"), " a year (estimated from ",
                    c.n(r, "/persistence/counties_used", "int"), " counties), and scaled by the share of projects that pay off "
                    "at the stated rates and costs. Counties are summed draw by draw."])
@@ -2339,7 +2349,7 @@ def lens_bottleneck(c: Ctx, i: int, band: bool = True) -> list[Seg]:
     out: list[Seg] = ["Bottleneck: ", c.text("lens", b + "/label")]
     if not band:
         return out + ["."]
-    return out + [" — ", c.text("lens", b + "/lens_band")] + ([] if c.s["lens"].v(b + "/lens_band").endswith(".") else ["."])
+    return out + [", ", c.text("lens", b + "/lens_band")] + ([] if c.s["lens"].v(b + "/lens_band").endswith(".") else ["."])
 
 
 def lens_brief_line(c: Ctx, spec: Spec, short: bool = False) -> list[Seg]:
@@ -2389,8 +2399,8 @@ def lens_blocks(c: Ctx, spec: Spec) -> list[tuple]:
         if x["outcome"] in ("no input", "not assessed"):
             unread.append([c.text("lens", b + "/label"), " (", c.text("lens", b + "/outcome"), ")"])
             continue
-        value: list[Seg] = [c.n("lens", b + "/value", "sig2")] if isinstance(x["value"], (int, float)) else ["—"]
-        mean: list[Seg] = [c.text("lens", b + "/lens_band")] if x["lens_band"] else ["—"]
+        value: list[Seg] = [c.n("lens", b + "/value", "sig2")] if isinstance(x["value"], (int, float)) else ["none"]
+        mean: list[Seg] = [c.text("lens", b + "/lens_band")] if x["lens_band"] else ["none"]
         if "homes_share" in x:
             mean += [" (homes: green ", c.n("lens", b + "/homes_share/green", "pct"), ", yellow ", c.n("lens", b + "/homes_share/yellow", "pct"),
                      ", red ", c.n("lens", b + "/homes_share/red", "pct"), "; mixed)" if x["mixed"] else ")"]
@@ -2422,8 +2432,8 @@ def lens_blocks(c: Ctx, spec: Spec) -> list[tuple]:
             for k in with_run:
                 o = f"/results/{i}/options/{k}"
                 orows.append([[c.text("lens", o + "/label")], [c.text("lens", o + "/status")], [c.n("lens", o + "/effect/p50")],
-                              [c.n("lens", o + "/effect/p10"), "–", c.n("lens", o + "/effect/p90")]])
-            out.append(("table", [["Lever"], ["Library status"], ["Homes added in its own run, central"], ["Range (", Lit("quantile", "P10"), "–", Lit("quantile", "P90"), ")"]], orows, {2, 3}))
+                              [c.n("lens", o + "/effect/p10"), " to ", c.n("lens", o + "/effect/p90")]])
+            out.append(("table", [["Lever"], ["Library status"], ["Homes added in its own run, central"], ["Range (", Lit("quantile", "P10"), " to ", Lit("quantile", "P90"), ")"]], orows, {2, 3}))
             out.append(("p", ["Each effect is the lever's own paired run against current law at this result's level, not added to this result."]))
         rest = [k for k in range(len(opts)) if k not in with_run]
         if rest:

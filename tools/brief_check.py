@@ -86,7 +86,7 @@ LITERALS: dict[str, object] = {
     "interval": {"80%", "50%"},  # D-362: the 50% range level beside the 80% one in the range-reliability disclosure
     "quantile": {"P05", "P10", "P50", "P90", "P95"},
     # Benchmark definitions fixed by the challenge (docs/CHALLENGE_SPEC.md), and the Treasury maturity.
-    "def": {"600 sq ft", "2–6", "3 stories", "$50,000", "50%", "10-year",
+    "def": {"600 sq ft", "2 to 6", "3 stories", "$50,000", "50%", "10-year",
             "15 minutes"},  # D-239/D-279: the frequent-bus standard (PRC 21155(b) service interval)
     # Decision, experiment, weakness and limit references; statute sections.
     "ref": {"K7", "E-166", "limit 43", "input medians", "E-065", "E-117", "limit 23", "Title 53", "E-043", "E-058", "E-108b", "T2", "T9", "limit 32", "D-093", "D-175", "53 Pa.C.S. § 2962", "§ 18", "§ 107",
@@ -132,7 +132,7 @@ LITERALS: dict[str, object] = {
             "D-339", "limit 58", "limit 10", "limit 11", "D-146", "D-354", "D-358", "W12"},
     # D-222: digit runs inside Model and Assumptions limit titles quoted in briefs (limit 3: "No cost step for 3–6 home buildings")
     # and the scored measure's building size ("2–4 unit buildings").
-    "lim": {"3–6", "2–4", "2-4"},  # D-312: limit 69 uses a hyphen (no dashes in new text)
+    "lim": {"3 to 6", "2 to 4", "2-4"},  # D-312: limit 69 uses a hyphen (no dashes in new text)
     # D-332: the E-188 result's window and version labels, and the D-211 80% coverage band it is read against
     "e188": {"years 1 to 5", "years 2 to 6", "freeze-3", "freeze-4", "70 to 90%", "1995 to 2004"},
     # D-336: the diagnostic's label and the scale of C1 (the D-336 ranges label left with D-345)

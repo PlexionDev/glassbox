@@ -26,6 +26,7 @@ from pathlib import Path
 
 from pipeline import cycle_bias
 from pipeline.no_inspection import is_masked
+from pipeline.provenance_doc import plain_dashes
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_JSON = ROOT / "validation/external_benchmarks.json"
@@ -329,7 +330,7 @@ def _noproj(rid: str, state: str, headline: str, bill: str | None, glassbox: dic
 
 
 def _fmt(x: float | None) -> str:
-    return "—" if x is None else f"{x:,.0f}"
+    return "n/a" if x is None else f"{x:,.0f}"
 
 
 def render_table(doc: dict) -> str:
@@ -344,18 +345,18 @@ def render_table(doc: dict) -> str:
         if r["no_comparable_published_projection"]:
             ctx = r.get("context")
             extra = f" Context: {ctx['share_of_plan_gap']:.1%} of the Housing Action Plan's added production." if ctx else ""
-            lines.append(f"| {head} | {gbtxt} | No comparable published projection (searched: see below) | — | — | {r['gap_explanation']}{extra}{' ' + r['limit_23'] if r['limit_23'] else ''} |")
+            lines.append(f"| {head} | {gbtxt} | No comparable published projection (searched: see below) | n/a | n/a | {r['gap_explanation']}{extra}{' ' + r['limit_23'] if r['limit_23'] else ''} |")
             first = False
         for i, c in enumerate(r["comparisons"]):
             src = doc["sources"][c["source"]]
-            ratio = "—" if c["ratio_glassbox_p50_to_published"] is None else f"{c['ratio_glassbox_p50_to_published']:.2f}"
+            ratio = "n/a" if c["ratio_glassbox_p50_to_published"] is None else f"{c['ratio_glassbox_p50_to_published']:.2f}"
             comp = _fmt(c["comparable_five_year"])
             if c["comparable_five_year_range"]:
                 comp += f" ({c['comparable_five_year_range'][0]:,}–{c['comparable_five_year_range'][1]:,})"
             lead = first and i == 0
             note = c["gap_explanation"] + (f" {r['limit_23']}" if (r["limit_23"] and lead) else "")
             lines.append(f"| {head if lead else '″'} | {gbtxt if lead else '″'} | {src['publisher'].split(';')[0].split(' (')[0]}, {src['date']}: {c['published_figure']} | {comp} | {ratio} | {note} |")
-    return "\n".join(lines)
+    return plain_dashes("\n".join(lines))  # D-366: no en or em dash in the document
 
 
 def render_searched(doc: dict) -> str:
@@ -367,7 +368,7 @@ def render_searched(doc: dict) -> str:
         out.append("")
     out.append("**Not used:**\n")
     out += [f"- {x}" for x in doc["not_used"]]
-    return "\n".join(out)
+    return plain_dashes("\n".join(out))
 
 
 BEGIN, END = "<!-- BEGIN TABLE (pipeline/external_benchmarks.py) -->", "<!-- END TABLE -->"

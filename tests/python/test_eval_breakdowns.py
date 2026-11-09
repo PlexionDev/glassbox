@@ -67,7 +67,7 @@ def test_exact_coverage_text():
     assert humming.cov_txt(0.4, "50") == "0.400 vs 50% target (band 40–60%)"
     assert scorecard.cov_txt(0.749, 80) == "0.749 vs 80% target (band 70–90%)"
     md = (ROOT / "docs/HUMMING.md").read_text()
-    assert "| 0.727 vs 80% target (band 70–90%) |" in md
+    assert "| 0.727 vs 80% target (band 70 to 90%) |" in md  # D-366: the document shows ranges in words
 
 
 def test_proposed_rule_judgement():

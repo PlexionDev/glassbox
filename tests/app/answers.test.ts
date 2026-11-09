@@ -32,8 +32,8 @@ for (const st of ["pa", "nh"]) {
       // D-228, D-271: odds lines only for a back-tested result with no held alternative estimate
       const o = oddsSentences(a, c, "typical");
       assert.equal(o === null, !showsOdds(c));
-      if (o) assert.match(o.any, /^Chance it adds any homes \(more than zero over \d{4}–\d{4}, relative to current law\): (about|over|under) \d+%\.$/);
-      if (o) assert.match(o.meaningful, /^Chance it clears the meaningful threshold: (about|over|under) \d+%\. The threshold is at least [\d,]+ more homes over \d{4}–\d{4} than under current law, which is 1% of the [\d,]+ homes likely to be permitted under current law, or about 5% of one average year's permits\.$/);
+      if (o) assert.match(o.any, /^Chance it adds any homes \(more than zero over \d{4} to \d{4}, relative to current law\): (about|over|under) \d+%\.$/);
+      if (o) assert.match(o.meaningful, /^Chance it clears the meaningful threshold: (about|over|under) \d+%\. The threshold is at least [\d,]+ more homes over \d{4} to \d{4} than under current law, which is 1% of the [\d,]+ homes likely to be permitted under current law, or about 5% of one average year's permits\.$/);
       assert.match(confidenceSentence(a, c, "typical")!, /^Confidence: (high|medium|low), the lowest of three grades/);
       assert.equal(confidenceLabel(a, c, "typical")!.inputs.length, 3);
       // D-228 (Paul, C1): missing-middle choices carry the held alternative estimate and no odds steps in Show the math.

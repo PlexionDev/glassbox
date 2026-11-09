@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from pipeline import humming
+from pipeline.provenance_doc import plain_dashes
 
 ROOT = Path(__file__).resolve().parents[2]
 STATUSES = {"met", "not met", "not yet measurable"}
@@ -237,7 +238,7 @@ def test_bias_disclosure_reports_both_figures():
     assert len(weak) == 1 and weak[0]["disclosure"].startswith(text)
     hum = json.loads((ROOT / "validation/humming.json").read_text())
     assert next(c for c in hum["criteria"] if c["id"] == 4)["disclosure"] == text
-    assert text in (ROOT / "docs/HUMMING.md").read_text()
+    assert plain_dashes(text) in (ROOT / "docs/HUMMING.md").read_text()  # D-366: the document quotes it with dashes in words
 
 
 def test_cycle_bias_sign_and_refusal(tmp_path):

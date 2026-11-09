@@ -15,6 +15,7 @@ Usage:  uv run python -m pipeline.provenance_doc [--check]
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -26,8 +27,15 @@ MARKS = ("<!-- registry:begin (generated from pipeline/sources.yaml by pipeline/
          "<!-- registry:end -->")
 
 
+def plain_dashes(s: str) -> str:
+    """No en or em dash in the document (D-366): figures take "to", words joined without spaces a hyphen, the rest a comma."""
+    s = re.sub(r"(\d)\s*[\u2013\u2014]\s*(\d)", r"\1 to \2", s)
+    s = re.sub(r"([A-Za-z])[\u2013\u2014](?=[A-Za-z])", r"\1-", s)
+    return re.sub(r"\s*[\u2013\u2014]\s*", ", ", s)
+
+
 def cell(v) -> str:
-    return " ".join(str(v if v is not None else "—").split()).replace("|", "\\|")
+    return plain_dashes(" ".join(str(v if v is not None else "none").split())).replace("|", "\\|")
 
 
 def registry_table() -> str:
@@ -37,7 +45,7 @@ def registry_table() -> str:
     out = ["| ID | Dataset | Publisher and address | Version / vintage | Access date | Licence / terms |",
            "| --- | --- | --- | --- | --- | --- |"]
     for s in items:
-        out.append(f"| `{cell(s['id'])}` | {cell(s.get('name'))} | {cell(s.get('publisher'))} — {cell(s.get('url'))} | "
+        out.append(f"| `{cell(s['id'])}` | {cell(s.get('name'))} | {cell(s.get('publisher'))}, {cell(s.get('url'))} | "
                    f"{cell(s.get('version'))} | {cell(s.get('access_date'))} | {cell(s.get('license'))} |")
     return "\n".join(out)
 

@@ -18,8 +18,8 @@ import { useAnswers, useStateIndex } from "./useAnswers.ts";
 // that do not read the baseline (ADU, missing middle, TOD and some levers); expansion has no stress path.
 const ECONOMY_DETAIL: Record<Economy, string> = {
   typical: "Today's baseline: the run's simulated futures as published.",
-  expansion: "Current-law homes shifted by how far the baseline missed in the 2010–2019 expansion start years (back-test, by county type). There is no expansion stress path.",
-  downturn: "Current-law homes shifted by how far the baseline missed in the 2005–2009 bust start years (back-test, by county type). Downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship.",
+  expansion: "Current-law homes shifted by how far the baseline missed in the 2010 to 2019 expansion start years (back-test, by county type). There is no expansion stress path.",
+  downturn: "Current-law homes shifted by how far the baseline missed in the 2005 to 2009 bust start years (back-test, by county type). Downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship.",
 };
 
 function Option({ name, checked, disabled = false, onChange, title, detail }: { name: string; checked: boolean; disabled?: boolean; onChange: () => void; title: string; detail?: string }) {

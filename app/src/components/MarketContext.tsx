@@ -6,6 +6,7 @@
 // carries no sampling error for either, and the Pulse reading is one old survey cycle, so neither belongs in a list of
 // current readings; the tab says so and gives each one's data date (D-361).
 import { useEffect, useState } from "react";
+import { plainDeep } from "../../lib/workspace.ts";
 
 type Reading = { value: number | null; date: string; source: string; change_1y_points?: number | null; change_pct?: number | null; scope?: string; note?: string; article?: string };
 type Row = { fips?: string; cbsa?: string; abbr?: string; name: string; readings: Record<string, Reading> };
@@ -46,7 +47,7 @@ export function usePulse(): { doc: PulseDoc | null; error: string | null } {
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     let live = true;
-    cache ??= fetch(`${BASE}pulse/pulse.json`).then((r) => (r.ok ? (r.json() as Promise<PulseDoc>) : Promise.reject(new Error(`HTTP ${r.status}`))));
+    cache ??= fetch(`${BASE}pulse/pulse.json`).then((r) => (r.ok ? (r.json().then((d) => plainDeep(d) as PulseDoc)) : Promise.reject(new Error(`HTTP ${r.status}`))));
     cache.then((d) => { if (live) setDoc(d); }, (e: Error) => { cache = null; if (live) setError(e.message); });
     return () => { live = false; };
   }, []);

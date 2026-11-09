@@ -76,7 +76,7 @@ test("the label is the lowest grade; one weak input lowers it", () => {
   assert.equal(o.threshold, 10);
   assert.deepEqual(o.any, chanceAbove(grid, 0));
   assert.ok(o.any.p > o.meaningful.p);
-  assert.match(thresholdText(a, c("high", "high", grid), "typical")!, /^at least 10 more homes over 2026–2030 than under current law, which is 1% of the 1,000 homes likely to be permitted under current law, or about 5% of one average year's permits$/);
+  assert.match(thresholdText(a, c("high", "high", grid), "typical")!, /^at least 10 more homes over 2026 to 2030 than under current law, which is 1% of the 1,000 homes likely to be permitted under current law, or about 5% of one average year's permits$/);
 });
 
 test("every configured choice maps to a mechanism with a validation entry; the inputs load from the committed files", () => {
