@@ -117,9 +117,9 @@ class Table:
         self.path = Path(gdbtable)
         self.data = self.path.read_bytes()
         b = self.data
-        magic, self.n_valid = struct.unpack_from("<iI", b, 0)
-        if magic not in (3, 4, 6):
-            raise FormatError(f"{gdbtable}: not a file geodatabase table (magic {magic})")
+        sig, self.n_valid = struct.unpack_from("<iI", b, 0)
+        if sig not in (3, 4, 6):
+            raise FormatError(f"{gdbtable}: not a file geodatabase table (header {sig})")
         fo = struct.unpack_from("<Q", b, 32)[0]
         size, version, _flags, nf = struct.unpack_from("<IIIH", b, fo)
         end = fo + 4 + size

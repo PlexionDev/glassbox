@@ -123,7 +123,7 @@ def load(data_dir: Path) -> list[dict]:
 
 
 def ols(xs: list[list[float]], ys: list[float]) -> list[float]:
-    """Least squares with an intercept, by the normal equations (few predictors, standard library only).
+    """Least squares with an intercept, by the normal equations (few input columns, standard library only).
     An input column that is zero in every fitted row (a density class with no county left in a hide-one fold, D-363) has
     no information: its coefficient is 0, so that class takes the base level, and the rest is solved as usual."""
     if xs and xs[0]:
