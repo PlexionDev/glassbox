@@ -1,13 +1,14 @@
 {
  "decision": "D-362",
  "what": "Regeneration record (D-362, D-363): the published run files tied to a commit, the freeze-3.3 tag and the model code hash",
- "built_from_commit": "8f772d16a79a0456095051ac83e30c5b11960ff2",
+ "built_from_commit": "381080cc8435da3ae4f4cb32173cffeabdf0572b",
  "model_code_sha256": "0cee953560435be1",
  "tag": {
   "tag": "freeze-3.3",
-  "tag_commit": null,
-  "checked": false,
-  "why": "tag not present in this clone"
+  "tag_commit": "381080cc8435da3ae4f4cb32173cffeabdf0572b",
+  "checked": true,
+  "model_src_unchanged_since_tag": true,
+  "run_files_changed_since_tag": []
  },
  "run_files": [
   {
