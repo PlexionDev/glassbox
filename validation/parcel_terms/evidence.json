@@ -1,0 +1,818 @@
+{
+ "what": "D363 reads (pipeline/terms_hunt.py); bodies in outputs/parcel_terms/raw/<sha256>.bin",
+ "reads": {
+  "hostprobe": [
+   {
+    "url": "https://www.mass.gov/info-details/massgis-data-property-tax-parcels",
+    "accessed_utc": "2026-11-09T01:44:48Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.mass.gov/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/",
+    "accessed_utc": "2026-11-09T01:44:48Z",
+    "verdict": "refused by guard",
+    "reason": "https://s3.us-east-1.amazonaws.com/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://maps.vcgi.vermont.gov/gisdata/metadata/CadastralParcels_VTPARCELS.htm",
+    "accessed_utc": "2026-11-09T01:44:48Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://maps.vcgi.vermont.gov/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "https://archives.vcgi.vermont.gov/files/",
+    "accessed_utc": "2026-11-09T01:44:49Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://vcgi.vermont.gov/",
+    "accessed_utc": "2026-11-09T01:44:49Z",
+    "verdict": "refused by guard",
+    "reason": "https://vcgi.vermont.gov/: refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /); robots disallow Claude-Web for 1 of 1 needed paths (e.g. /); robots disallow anthropic-ai for 1 of 1 needed paths (e.g. /); robots disallow GPTBot for 1 of 1 needed paths"
+   },
+   {
+    "url": "https://geodata.vermont.gov/",
+    "accessed_utc": "2026-11-09T01:44:49Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.sco.wisc.edu/parcels/data/",
+    "accessed_utc": "2026-11-09T01:44:49Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://nj.gov/njgin/edata/parcels/",
+    "accessed_utc": "2026-11-09T01:44:50Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.nj.gov/njgin/edata/parcels/",
+    "accessed_utc": "2026-11-09T01:44:50Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://gis1.oit.ohio.gov/geodatadownload/",
+    "accessed_utc": "2026-11-09T01:44:50Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://geo.wa.gov/",
+    "accessed_utc": "2026-11-09T01:44:50Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://data.wa.gov/",
+    "accessed_utc": "2026-11-09T01:44:52Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://gis.utah.gov/",
+    "accessed_utc": "2026-11-09T01:44:52Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://opendata.gis.utah.gov/",
+    "accessed_utc": "2026-11-09T01:44:53Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://data.ct.gov/",
+    "accessed_utc": "2026-11-09T01:44:53Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://geodata.ct.gov/",
+    "accessed_utc": "2026-11-09T01:44:53Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://portal.ct.gov/",
+    "accessed_utc": "2026-11-09T01:44:53Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.indianamap.org/",
+    "accessed_utc": "2026-11-09T01:44:54Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.in.gov/gis/",
+    "accessed_utc": "2026-11-09T01:44:54Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://hub.arcgis.com/",
+    "accessed_utc": "2026-11-09T01:44:54Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://opendata.arcgis.com/",
+    "accessed_utc": "2026-11-09T01:44:54Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.arcgis.com/home/item.html",
+    "accessed_utc": "2026-11-09T01:44:55Z",
+    "guard_basis": "sources.yaml:city_permits_minneapolis (City of Minneapolis rights waiver ('has waived all copyright and related or neighboring rights'), CC0-style, with an as-is disclaimer; ok; terms https://www.arcgis.com/home/item.html?id=df4bfccbe60b42a6a93fb7bc1fd84cc0)",
+    "verdict": "guard allows (check only; no data read)"
+   },
+   {
+    "url": "https://catalog.data.gov/dataset",
+    "accessed_utc": "2026-11-09T01:44:55Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://opendata.maryland.gov/",
+    "accessed_utc": "2026-11-09T01:44:55Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://imap.maryland.gov/",
+    "accessed_utc": "2026-11-09T01:44:55Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://data.imap.maryland.gov/",
+    "accessed_utc": "2026-11-09T01:44:55Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://planning.maryland.gov/",
+    "accessed_utc": "2026-11-09T01:44:56Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.nyc.gov/site/planning/data-maps/open-data/dwn-pluto-mappluto.page",
+    "accessed_utc": "2026-11-09T01:44:56Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://opendata.cityofnewyork.us/",
+    "accessed_utc": "2026-11-09T01:44:56Z",
+    "verdict": "refused by guard",
+    "reason": "https://opendata.cityofnewyork.us/robots.txt: robots redirect refused (leaves the organisation's domain: https://www.nyc.gov/opendata)"
+   },
+   {
+    "url": "https://s-media.nyc.gov/",
+    "accessed_utc": "2026-11-09T01:44:56Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://opendata.dc.gov/",
+    "accessed_utc": "2026-11-09T01:44:57Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://octo.dc.gov/",
+    "accessed_utc": "2026-11-09T01:44:57Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   }
+  ],
+  "pages1": [
+   {
+    "url": "https://archives.vcgi.vermont.gov/files/Historical%20Snapshots%20of%20Vermont%20Parcel%20GIS%20Data/A__readme.html",
+    "accessed_utc": "2026-11-09T01:45:13Z",
+    "verdict": "read",
+    "bytes": 7007,
+    "sha256": "2309c8507600003627901a77966c477bb5e3f49a1d0f10626d57864ca9e11c80"
+   },
+   {
+    "url": "https://archives.vcgi.vermont.gov/files/Historical%20Snapshots%20of%20Vermont%20Parcel%20GIS%20Data/",
+    "accessed_utc": "2026-11-09T01:45:15Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: The specified blob does not exist."
+   },
+   {
+    "url": "https://www.sco.wisc.edu/parcels/data/",
+    "accessed_utc": "2026-11-09T01:45:16Z",
+    "verdict": "read",
+    "bytes": 93849,
+    "sha256": "eade191a025ff667fb56ca8bcf0751fe9c995fae5c7cfe5bf0c294b56551a4bb"
+   },
+   {
+    "url": "https://www.nj.gov/njgin/edata/parcels/",
+    "accessed_utc": "2026-11-09T01:45:17Z",
+    "verdict": "read",
+    "bytes": 51554,
+    "sha256": "a799a125eb99940dca332858eeb73d9d667a31652debc8b4becf7da0e75fce74"
+   },
+   {
+    "url": "https://www.nj.gov/dep/gis/digidownload/metadata/html/Cad_parcel_mod4.html",
+    "accessed_utc": "2026-11-09T01:45:19Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not found"
+   },
+   {
+    "url": "https://gis1.oit.ohio.gov/geodatadownload/",
+    "accessed_utc": "2026-11-09T01:45:19Z",
+    "verdict": "read",
+    "bytes": 98629,
+    "sha256": "f7d1bd86f7368b7f577d9254674044c67227bc7487a8dfc4f27d7bd1d8d79424"
+   },
+   {
+    "url": "https://www.nyc.gov/site/planning/data-maps/open-data/dwn-pluto-mappluto.page",
+    "accessed_utc": "2026-11-09T01:45:21Z",
+    "verdict": "read",
+    "bytes": 7521,
+    "sha256": "b990b32fcfe57f035b8ce9ddac6524cca92681c32dc46287e780f32fce70491d"
+   },
+   {
+    "url": "https://www.in.gov/gis/",
+    "accessed_utc": "2026-11-09T01:45:23Z",
+    "verdict": "read",
+    "bytes": 37600,
+    "sha256": "53c5eb575bcb9681ff7d0d7f79c4c3e7eff3e40149fd3609345e8d274cd0d855"
+   }
+  ],
+  "arcgis_item_search": [
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=orgid%3AMlJ0G8iWUyC7jAmu%20parcels",
+    "accessed_utc": "2026-11-09T01:46:14Z",
+    "verdict": "read",
+    "bytes": 116305,
+    "sha256": "93981a71ff5670f62543eccd63ff085c85f1dff231aefb01108354cf96fb583c"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=orgid%3AjsIt88o09Q0r1j8h%20parcels",
+    "accessed_utc": "2026-11-09T01:46:16Z",
+    "verdict": "read",
+    "bytes": 16570,
+    "sha256": "44abca2e22a8ee93f21760827b25f749999e784e4b01926bc1c5ea35329ddec6"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=orgid%3A99lidPhWCzftIe9K%20housing%20unit%20inventory",
+    "accessed_utc": "2026-11-09T01:46:17Z",
+    "verdict": "read",
+    "bytes": 15996,
+    "sha256": "fb0daeaff1cba579bd56551fe12ab67ef19b215f2316209f38701282d7e58f26"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=orgid%3ABkFxaEFNwHqX3tAw%20VTPARCELS",
+    "accessed_utc": "2026-11-09T01:46:18Z",
+    "verdict": "read",
+    "bytes": 57826,
+    "sha256": "2f548462a13cff766e6b54a132ce3fc53ea5e086703a73cbab31047a80b0733a"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=orgid%3AhGdibHYSPO59RG1h%20parcels",
+    "accessed_utc": "2026-11-09T01:46:19Z",
+    "verdict": "read",
+    "bytes": 107132,
+    "sha256": "7fe2d814572d6e0da341030e56b15b5bb1e058c636f3ec533dc72a55131a3259"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=orgid%3AXVOqAjTOJ5P6ngMu%20parcels",
+    "accessed_utc": "2026-11-09T01:46:20Z",
+    "verdict": "read",
+    "bytes": 314357,
+    "sha256": "86572269f67e4a2a63ef94251ce6bd1a60f8832efb3be193660a57ca1edb0931"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=orgid%3A3FL1kr7L4LvwA2Kb%20CAMA",
+    "accessed_utc": "2026-11-09T01:46:21Z",
+    "verdict": "read",
+    "bytes": 231882,
+    "sha256": "55b312b2c30adf9d6fc9a459d802b17c47543a01701398dab8034ba1ff6a67b3"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=orgid%3An6uYoouQZW75n5WI%20parcels",
+    "accessed_utc": "2026-11-09T01:46:22Z",
+    "verdict": "read",
+    "bytes": 8663,
+    "sha256": "9ed6a2f44162dc2177ae7d09734ac0fb6c12fed7e2ac49b00ad231b7898dde4c"
+   }
+  ],
+  "arcgis_item_records": [
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/0f4c2ca4b589499c8df7779a01bef002?f=json",
+    "accessed_utc": "2026-11-09T01:47:10Z",
+    "verdict": "read",
+    "bytes": 3347,
+    "sha256": "805d7bb39166da9ad79fb56e31e0e5035558e9de76d84908a36d84edca4870c7"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/2b603a599a0842a3b2284c04c8927f35?f=json",
+    "accessed_utc": "2026-11-09T01:47:12Z",
+    "verdict": "read",
+    "bytes": 4092,
+    "sha256": "c149e0f464e175e90a653ef21233cc639081c5371dd252abab5e2d4ce47b52a8"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/bbdc62867c2340949f530a71666223ab?f=json",
+    "accessed_utc": "2026-11-09T01:47:13Z",
+    "verdict": "read",
+    "bytes": 3827,
+    "sha256": "d8a01595b405cca14fb63ab45e720f764b11069fe96d34187ef0bbc8644ead76"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/09cf47e1cf82465e99164762a04f3ce6?f=json",
+    "accessed_utc": "2026-11-09T01:47:14Z",
+    "verdict": "read",
+    "bytes": 6886,
+    "sha256": "1b14d5cfdb054d90fa8c7eb0f9e4bf3e69dd1f2b3e1cf6ec96fffcdddbba4d5b"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/73d4c766167848b795f1048cad3919c7?f=json",
+    "accessed_utc": "2026-11-09T01:47:15Z",
+    "verdict": "read",
+    "bytes": 4003,
+    "sha256": "a2c72030d9c687361b28b8b9241368748fce382e85f002b036df911d780d7a2c"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/406cf6860390467d9f328ed19daa359d?f=json",
+    "accessed_utc": "2026-11-09T01:47:16Z",
+    "verdict": "read",
+    "bytes": 8056,
+    "sha256": "2dcbc5ed4b815e39fdaeda34da7e2719f89b1630690253ddabd3241f98906bd0"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/852937c223e94fcf8e167a23b500935d?f=json",
+    "accessed_utc": "2026-11-09T01:47:16Z",
+    "verdict": "read",
+    "bytes": 8079,
+    "sha256": "c4b3d4b4ba21a706766e2782cef84fde35a5b56b4717c85191944f214ecaebdd"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/82a733423a244c43a9d4bf552954cea9?f=json",
+    "accessed_utc": "2026-11-09T01:47:18Z",
+    "verdict": "read",
+    "bytes": 26570,
+    "sha256": "318f0805ccfc65ec1a7a633ea44e429a4c95bab8604a95d654ac464a8fc622f6"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/2386813b23ea4e51a009f7d1d6b76e02?f=json",
+    "accessed_utc": "2026-11-09T01:47:19Z",
+    "verdict": "read",
+    "bytes": 6325,
+    "sha256": "e945745a19e2dedbed2e48ec84687668543dbe8226be3cfcbbf6e521fb90cc8f"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/26ab5fad8d5d4258a7492a14de83bc0e?f=json",
+    "accessed_utc": "2026-11-09T01:47:20Z",
+    "verdict": "read",
+    "bytes": 4047,
+    "sha256": "88c87f8bad3cd43c2d8285fe8759b5e83a434d57291af594a8274c4366b33aa4"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/b5f19318e90841d4bcf15e97b55851b7?f=json",
+    "accessed_utc": "2026-11-09T01:47:21Z",
+    "verdict": "read",
+    "bytes": 3037,
+    "sha256": "d64b59a31906c4f4c3a1526cc68de83f956d07af521c13c665cf348a5c6d9dca"
+   }
+  ],
+  "candidate_data_urls": [
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/0f4c2ca4b589499c8df7779a01bef002/data",
+    "accessed_utc": "2026-11-09T01:47:48Z",
+    "guard_basis": "sources.yaml:city_permits_minneapolis (City of Minneapolis rights waiver ('has waived all copyright and related or neighboring rights'), CC0-style, with an as-is disclaimer; ok; terms https://www.arcgis.com/home/item.html?id=df4bfccbe60b42a6a93fb7bc1fd84cc0)",
+    "verdict": "guard allows (check only; no data read)"
+   },
+   {
+    "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassachusettsPropertyTaxParcels/FeatureServer",
+    "accessed_utc": "2026-11-09T01:47:48Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://arcgisserver.digital.mass.gov/robots.txt: robots unavailable (HTTP 502); try again later"
+   },
+   {
+    "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/L3Parcels_feature_service/FeatureServer",
+    "accessed_utc": "2026-11-09T01:47:48Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://arcgisserver.digital.mass.gov/robots.txt: robots unavailable (HTTP 502); try again later"
+   },
+   {
+    "url": "https://geoapps.nj.gov/njgin/parcel/parcels_MOD4_Statewide.gdb.zip",
+    "accessed_utc": "2026-11-09T01:47:49Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query",
+    "accessed_utc": "2026-11-09T01:47:50Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://archives.vcgi.vermont.gov/files/Historical%20Snapshots%20of%20Vermont%20Parcel%20GIS%20Data/SNAPSHOT_VTPARCELS_20260309.zip",
+    "accessed_utc": "2026-11-09T01:47:50Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://web.s3.wisc.edu/parcels/v12_parcels/V12.0.0_Wisconsin_Parcels_2026_10.3_Compressed.zip",
+    "accessed_utc": "2026-11-09T01:47:50Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://ohioparcels-geohio.hub.arcgis.com/",
+    "accessed_utc": "2026-11-09T01:47:50Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://data-harvest-ingov.hub.arcgis.com/",
+    "accessed_utc": "2026-11-09T01:47:50Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://maps.vcgi.vermont.gov/gisdata/metadata/CadastralParcels_VTPARCELS.htm",
+    "accessed_utc": "2026-11-09T01:47:51Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://maps.vcgi.vermont.gov/robots.txt: robots unavailable (URLError); try again later"
+   }
+  ],
+  "terms_pages": [
+   {
+    "url": "https://www.nj.gov/nj/legal.html",
+    "accessed_utc": "2026-11-09T01:47:51Z",
+    "verdict": "read",
+    "bytes": 1088,
+    "sha256": "51679b0620b265db6ba78afbe17d855f78eaf300c1831da7298589fce582a46b"
+   },
+   {
+    "url": "https://data.ct.gov/api/catalog/v1?domains=data.ct.gov&q=CAMA%20parcel&limit=20",
+    "accessed_utc": "2026-11-09T01:47:53Z",
+    "verdict": "read",
+    "bytes": 247410,
+    "sha256": "d43949a9e7cfd3504f42aee11f341136c4690d6c4bf9620c49ff2862c7bad5f1"
+   },
+   {
+    "url": "https://gis.utah.gov/products/sgid/planning/housing-unit-inventory/",
+    "accessed_utc": "2026-11-09T01:47:59Z",
+    "verdict": "read",
+    "bytes": 56782,
+    "sha256": "3afb5bb4447a297051f3348a3c9a210360539c31b341a2f572297bd741bdb323"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=%22Parcel%20Boundaries%20of%20Indiana%22",
+    "accessed_utc": "2026-11-09T01:48:01Z",
+    "verdict": "read",
+    "bytes": 93255,
+    "sha256": "4aec8725aa40440437f65725abcdb55aef971373beef3c527dad6c9b6a16fd2a"
+   }
+  ],
+  "terms_pages2": [
+   {
+    "url": "https://www.nj.gov/nj/legal.shtml",
+    "accessed_utc": "2026-11-09T01:49:10Z",
+    "verdict": "read",
+    "bytes": 25267,
+    "sha256": "e3d09267d512131c0341987faf063580e87dc17999b1d423d9fea99a9860e0fa"
+   },
+   {
+    "url": "https://www.nyc.gov/content/planning/pages/resources?search=pluto",
+    "accessed_utc": "2026-11-09T01:49:12Z",
+    "verdict": "read",
+    "bytes": 15855,
+    "sha256": "304ae7ea76f0b46780deb3caef4fc0e449f10e89100bd43d00c3a0ba3b3a031c"
+   },
+   {
+    "url": "https://data.cityofnewyork.us/api/views/64uk-42ks.json",
+    "accessed_utc": "2026-11-09T01:49:13Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://data.cityofnewyork.us/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "https://www.nyc.gov/home/terms-of-use.page",
+    "accessed_utc": "2026-11-09T01:49:14Z",
+    "verdict": "read",
+    "bytes": 512434,
+    "sha256": "2cdc08a2e55bf48042b52f7b3b5d1757db96b5cc241258d4e544c186e25d7812"
+   },
+   {
+    "url": "https://www.nyc.gov/opendata",
+    "accessed_utc": "2026-11-09T01:49:15Z",
+    "verdict": "read",
+    "bytes": 508565,
+    "sha256": "091d0a45307b396775b8b00989f5536a408145cbacf76cce8705f29c2a8d29cc"
+   },
+   {
+    "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40?f=json",
+    "accessed_utc": "2026-11-09T01:49:16Z",
+    "verdict": "read",
+    "bytes": 63643,
+    "sha256": "88cd7c453787e85c3786d8ec64e0172dbf1e42aa27e0797e15e667589cd66c54"
+   },
+   {
+    "url": "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0?f=json",
+    "accessed_utc": "2026-11-09T01:49:17Z",
+    "verdict": "read",
+    "bytes": 16127,
+    "sha256": "103d993a559aacb573624f3a8d667cb16375c8b4e5e52de92b898c448b88e90f"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=%22MD_PropertyData%22%20OR%20%22Maryland%20Property%20Data%22",
+    "accessed_utc": "2026-11-09T01:49:19Z",
+    "verdict": "read",
+    "bytes": 70066,
+    "sha256": "83d527786de9f6cef66ec1e095dec410313e557ed5447e3c2da7d926f08cac80"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=title%3A%22Owner%20Polygons%22%20DC",
+    "accessed_utc": "2026-11-09T01:49:20Z",
+    "verdict": "read",
+    "bytes": 4226,
+    "sha256": "94009f2a32b971b967a902cde2bae284279a5edc04ee2fd6fb0a5585bd7bef67"
+   },
+   {
+    "url": "https://opendata.maryland.gov/api/catalog/v1?domains=opendata.maryland.gov&q=property%20parcel&limit=20",
+    "accessed_utc": "2026-11-09T01:49:21Z",
+    "verdict": "read",
+    "bytes": 119877,
+    "sha256": "cbf3e4a6da876110d05a9336b4a30c406b62b0ec760f76356c7d1c786bdf9675"
+   },
+   {
+    "url": "https://data.ct.gov/api/views/ibe8-9i3q.json",
+    "accessed_utc": "2026-11-09T01:49:23Z",
+    "verdict": "read",
+    "bytes": 247104,
+    "sha256": "88a53953ff4a51776f91534c8fb3fd86edde9283fd6105441a9d3726a1a1e928"
+   },
+   {
+    "url": "https://data.ct.gov/api/views/rny9-6ak2.json",
+    "accessed_utc": "2026-11-09T01:49:25Z",
+    "verdict": "read",
+    "bytes": 242013,
+    "sha256": "43fda2b1a76c9ce8e9bca8b49feacb206a588bd760bf5aac0a96614fb7d9f668"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=owner%3AIndianaMap%20parcel",
+    "accessed_utc": "2026-11-09T01:49:26Z",
+    "verdict": "read",
+    "bytes": 142988,
+    "sha256": "87cbae9d3d08d835e1a5487d74186e9208bfa78ed9c52871d6976e96ec2a0c44"
+   }
+  ],
+  "candidate_data_urls2": [
+   {
+    "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/L3Parcels_feature_service/FeatureServer",
+    "accessed_utc": "2026-11-09T01:49:26Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://arcgisserver.digital.mass.gov/robots.txt: robots unavailable (HTTP 502); try again later"
+   },
+   {
+    "url": "https://maps.vcgi.vermont.gov/gisdata/metadata/CadastralParcels_VTPARCELS.htm",
+    "accessed_utc": "2026-11-09T01:49:27Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://maps.vcgi.vermont.gov/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "https://data.ct.gov/resource/ibe8-9i3q.json",
+    "accessed_utc": "2026-11-09T01:49:27Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   }
+  ],
+  "terms_pages3": [
+   {
+    "url": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "accessed_utc": "2026-11-09T01:49:55Z",
+    "verdict": "read",
+    "bytes": 521827,
+    "sha256": "087f1c5da06a2bb60288df38003164f92f58a23dac87be33f2f0051f22124fe1"
+   },
+   {
+    "url": "https://www.nyc.gov/main/terms-of-use",
+    "accessed_utc": "2026-11-09T01:49:57Z",
+    "verdict": "read",
+    "bytes": 512433,
+    "sha256": "5cbf40a2eab34870afb76325e9f0f1b9d72dc0530431ab071bcec45f6e8ce2ae"
+   },
+   {
+    "url": "https://data.cityofnewyork.us/api/views/64uk-42ks.json",
+    "accessed_utc": "2026-11-09T01:49:58Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://data.cityofnewyork.us/robots.txt: robots unavailable (URLError); try again later"
+   }
+  ],
+  "terms_pages4": [
+   {
+    "url": "https://opendata.maryland.gov/api/views/8dzc-9xpq.json",
+    "accessed_utc": "2026-11-09T01:50:39Z",
+    "verdict": "read",
+    "bytes": 6152,
+    "sha256": "15cd5fffa824c8e8dc427e774f9bb738a16484159282d089db9e08dd6ae2c398"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/042c633a05df48fa8561f245fccdd750?f=json",
+    "accessed_utc": "2026-11-09T01:50:41Z",
+    "verdict": "read",
+    "bytes": 7246,
+    "sha256": "06726ce8fa0c7a82ba8c1fc2b6cd3020f073cb9f139a83dd5c4acbc6036dd4bd"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/5b39adeecca243cdad33780ca654dc9e?f=json",
+    "accessed_utc": "2026-11-09T01:50:43Z",
+    "verdict": "read",
+    "bytes": 3499,
+    "sha256": "d0169a96bf4cbb06776f7d583ad2f5aa8369d7f00ac32e8ee45adaeb70d019c0"
+   },
+   {
+    "url": "https://opendata.dc.gov/api/search/v1/collections/all/items?q=owner%20polygons&limit=10",
+    "accessed_utc": "2026-11-09T01:50:44Z",
+    "verdict": "read",
+    "bytes": 20569,
+    "sha256": "4f2139b7b47589419f46fb8e2b543aa51545848d683092d216ee2824fdade391"
+   },
+   {
+    "url": "https://octo.dc.gov/page/district-columbia-data-policy",
+    "accessed_utc": "2026-11-09T01:50:45Z",
+    "verdict": "read",
+    "bytes": 56860,
+    "sha256": "387bb67967e493cd31388bb98f0f0671b54af2a5cb8f3e9c74041d62fcfae2ef"
+   },
+   {
+    "url": "https://data.ct.gov/api/catalog/v1?domains=data.ct.gov&q=parcel%20layer&only=files,datasets&limit=20",
+    "accessed_utc": "2026-11-09T01:50:47Z",
+    "verdict": "read",
+    "bytes": 99209,
+    "sha256": "448c540e69af3e7b6525e1f71899f039c5e5523bda5b2df7b228f528960ec4ec"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=owner%3Aogrip_agol%20type%3A%22File%20Geodatabase%22",
+    "accessed_utc": "2026-11-09T01:50:49Z",
+    "verdict": "read",
+    "bytes": 5540,
+    "sha256": "fc824b11a3ce35210c5c7ed82fa0fd0825c2aca12b6dd99abdf048fb168d6d79"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=owner%3AUtahAGRC%20housing",
+    "accessed_utc": "2026-11-09T01:50:49Z",
+    "verdict": "read",
+    "bytes": 397892,
+    "sha256": "2e2289d9feb3068102eedbf724335943912f7b3022d8e7f5a25f979f04c2774d"
+   }
+  ],
+  "retry_robots": [
+   {
+    "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/L3Parcels_feature_service/FeatureServer",
+    "accessed_utc": "2026-11-09T01:50:51Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://arcgisserver.digital.mass.gov/robots.txt: robots unavailable (HTTP 502); try again later"
+   },
+   {
+    "url": "https://maps.vcgi.vermont.gov/gisdata/metadata/CadastralParcels_VTPARCELS.htm",
+    "accessed_utc": "2026-11-09T01:50:51Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://maps.vcgi.vermont.gov/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "https://data.cityofnewyork.us/resource/64uk-42ks.json",
+    "accessed_utc": "2026-11-09T01:50:51Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://data.cityofnewyork.us/robots.txt: robots unavailable (URLError); try again later"
+   }
+  ],
+  "terms_pages5": [
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=owner%3ADCGISopendata%20%22Owner%20Polygons%22",
+    "accessed_utc": "2026-11-09T01:51:14Z",
+    "verdict": "read",
+    "bytes": 58,
+    "sha256": "eb377edb67c6139fe23b10e95ac87ab2a569ffbe2d810f5c963bc32b3c3dd2ed"
+   }
+  ],
+  "terms_pages6": [
+   {
+    "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40/metadata",
+    "accessed_utc": "2026-11-09T01:51:27Z",
+    "verdict": "read",
+    "bytes": 337253,
+    "sha256": "c80779c68f7d9efe71d78489f49015f2549cd3c50ea310ed3e1a411193559e2e"
+   },
+   {
+    "url": "https://opendata.dc.gov/api/search/v1/collections/all/items?q=%22Common%20Ownership%22&limit=10",
+    "accessed_utc": "2026-11-09T01:51:29Z",
+    "verdict": "read",
+    "bytes": 38163,
+    "sha256": "19013fd2009fe9cb86fd6fb133568a7c923b50ae97b9775ea4f679eed7d2fb3b"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=20&q=%22Owner%20Polygons%22%20%22Common%20Ownership%22",
+    "accessed_utc": "2026-11-09T01:51:31Z",
+    "verdict": "read",
+    "bytes": 7905,
+    "sha256": "7e166029740029df78f4c64bce1b842c0c10b56aa7b9edd9e45c2e0390dd3384"
+   }
+  ],
+  "candidate_data_urls3": [
+   {
+    "url": "https://data.ct.gov/api/views/ibe8-9i3q/files/a6cf8a35-1407-4981-951c-05ca75c11e7c?download=true&filename=2026_Parcel_Layer.zip",
+    "accessed_utc": "2026-11-09T01:52:01Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/L3Parcels_feature_service/FeatureServer/0/query",
+    "accessed_utc": "2026-11-09T01:52:06Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://arcgisserver.digital.mass.gov/robots.txt: robots unavailable (HTTP 502); try again later"
+   },
+   {
+    "url": "https://data.cityofnewyork.us/resource/64uk-42ks.json",
+    "accessed_utc": "2026-11-09T01:52:06Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://data.cityofnewyork.us/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0/query",
+    "accessed_utc": "2026-11-09T01:52:06Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40/query",
+    "accessed_utc": "2026-11-09T01:52:06Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   }
+  ],
+  "retry_robots2": [
+   {
+    "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/L3Parcels_feature_service/FeatureServer/0/query",
+    "accessed_utc": "2026-11-09T01:53:20Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://arcgisserver.digital.mass.gov/robots.txt: robots unavailable (HTTP 502); try again later"
+   },
+   {
+    "url": "https://data.cityofnewyork.us/resource/64uk-42ks.json",
+    "accessed_utc": "2026-11-09T01:53:20Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://data.cityofnewyork.us/robots.txt: robots unavailable (URLError); try again later"
+   }
+  ],
+  "guard_after_registry": [
+   {
+    "url": "https://geoapps.nj.gov/njgin/parcel/parcels_MOD4_Statewide.gdb.zip",
+    "accessed_utc": "2026-11-09T01:54:54Z",
+    "guard_basis": "access_extra.yaml:D-363 phase 2 (pending): NJ truth rows from NJOGIS's own statewide download, parcels_MOD4_Statewide.gdb.zip (NJOGIS item licence (as is; acknowledgement of NJOGIS requested) and the nj.gov Legal Statement: 'anyone may view, copy or distribute State information found here without ob",
+    "verdict": "guard allows (check only; no data read)"
+   },
+   {
+    "url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query",
+    "accessed_utc": "2026-11-09T01:54:59Z",
+    "guard_basis": "access_extra.yaml:D-363 phase 2 (pending): NJ truth count queries on NJOGIS's own server (Framework/Cadastral/MapServer/0, Parcels and MOD-IV Composite of New Jersey) (as geoapps.nj.gov above (same NJOGIS dataset and licence, ArcGIS item 852937c223e94fcf8e167a23b500935d, read 2026-11-08); robots che",
+    "verdict": "guard allows (check only; no data read)"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/0f4c2ca4b589499c8df7779a01bef002/data",
+    "accessed_utc": "2026-11-09T01:55:00Z",
+    "guard_basis": "sources.yaml:city_permits_minneapolis (City of Minneapolis rights waiver ('has waived all copyright and related or neighboring rights'), CC0-style, with an as-is disclaimer; ok; terms https://www.arcgis.com/home/item.html?id=df4bfccbe60b42a6a93fb7bc1fd84cc0)",
+    "verdict": "guard allows (check only; no data read)"
+   },
+   {
+    "url": "https://archives.vcgi.vermont.gov/files/Historical%20Snapshots%20of%20Vermont%20Parcel%20GIS%20Data/SNAPSHOT_VTPARCELS_20260309.zip",
+    "accessed_utc": "2026-11-09T01:55:00Z",
+    "guard_basis": "access_extra.yaml:D-363 phase 2 (pending): VT truth rows from VCGI's own parcel snapshot file (SNAPSHOT_VTPARCELS_20260309.zip) (VCGI item licence: a planning-purposes and no-warranty disclaimer, no limit on use or redistribution (ArcGIS item 09cf47e1cf82465e99164762a04f3ce6, read 2026-11-08); robot",
+    "verdict": "guard allows (check only; no data read)"
+   },
+   {
+    "url": "https://web.s3.wisc.edu/parcels/v12_parcels/V12.0.0_Wisconsin_Parcels_2026_10.3_Compressed.zip",
+    "accessed_utc": "2026-11-09T01:55:00Z",
+    "guard_basis": "access_extra.yaml:D-363 phase 2 (pending): WI truth rows from the State Cartographer's Office V12 statewide parcel file (V12.0.0_Wisconsin_Parcels_2026_10.3_Compressed.zip) (Wisconsin State Cartographer's Office, Statewide Parcel Map Initiative: 'This data is provided free of charge' with a no-warra",
+    "verdict": "guard allows (check only; no data read)"
+   },
+   {
+    "url": "https://data.ct.gov/api/views/ibe8-9i3q/files/a6cf8a35-1407-4981-951c-05ca75c11e7c?download=true&filename=2026_Parcel_Layer.zip",
+    "accessed_utc": "2026-11-09T01:55:02Z",
+    "guard_basis": "access_extra.yaml:D-363 phase 2 (pending): CT truth rows from the CT GIS Office's 2026 parcel layer file attached to data.ct.gov dataset ibe8-9i3q (CC0 (licence field of the CT GIS Office's own Connecticut CAMA and Parcel Layer item 82a733423a244c43a9d4bf552954cea9, read 2026-11-08); the data.ct.gov",
+    "verdict": "guard allows (check only; no data read)"
+   },
+   {
+    "url": "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0/query",
+    "accessed_utc": "2026-11-09T01:55:04Z",
+    "guard_basis": "access_extra.yaml:D-363 phase 2 (pending): MD truth count queries on the original MD iMAP layer (PlanningCadastre/MD_PropertyData/MapServer/0) (MD iMAP item licence: 'can be freely distributed as long as the metadata entry is not modified or deleted', derived data to acknowledge the State of Marylan",
+    "verdict": "guard allows (check only; no data read)"
+   },
+   {
+    "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40/query",
+    "accessed_utc": "2026-11-09T01:55:04Z",
+    "guard_basis": "access_extra.yaml:D-363 phase 2 (pending): DC truth count query on the original DC GIS layer (Property_and_Land_WebMercator/MapServer/40) (CC BY 4.0: the layer's own metadata (MapServer/40/metadata, useLimit) and the DCGISopendata item 1f6708b1f3774306bef2fa81e612a725, read 2026-11-08; robots checke",
+    "verdict": "guard allows (check only; no data read)"
+   },
+   {
+    "url": "https://data.cityofnewyork.us/resource/64uk-42ks.json",
+    "accessed_utc": "2026-11-09T01:55:04Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://data.cityofnewyork.us/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_Current/FeatureServer/0/query",
+    "accessed_utc": "2026-11-09T01:55:04Z",
+    "verdict": "refused by guard",
+    "reason": "https://gisdata.in.gov/robots.txt: robots unreadable (an HTML page)"
+   },
+   {
+    "url": "https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/OhioStatewidePacels_full_view/FeatureServer/0/query",
+    "accessed_utc": "2026-11-09T01:55:07Z",
+    "verdict": "refused by guard",
+    "reason": "https://services2.arcgis.com/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/HousingUnitInventory/FeatureServer/0/query",
+    "accessed_utc": "2026-11-09T01:55:07Z",
+    "verdict": "refused by guard",
+    "reason": "https://services1.arcgis.com/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query",
+    "accessed_utc": "2026-11-09T01:55:07Z",
+    "verdict": "refused by guard",
+    "reason": "https://services1.arcgis.com/robots.txt: robots unreadable (HTTP 403)"
+   }
+  ]
+ }
+}

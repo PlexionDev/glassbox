@@ -8,7 +8,11 @@ What:   Reads terms, licence, disclaimer and metadata pages for the sources list
         (git-ignored) so the reading in docs/TERMS-HUNT-2026-11.md can be checked against them. Hosts are registered
         with register_gated() on the D-340 basis for the read only: terms, licence, disclaimer and metadata pages;
         no data query, count or download. A refusal or an HTTP 403 is recorded and never worked around.
-Usage:  uv run python -m pipeline.terms_hunt <source id> <url> [<url> ...]
+        D-363 phase 1 (Paul, 2026-11-08; the parcel-truth copy search, docs/PARCEL-TERMS-2026-11.md): the same reads
+        under --run d363, which records them in validation/parcel_terms/evidence.json (release archive source
+        parcel_terms); --check runs only the guard (source_access.check(): terms basis, robots, AI-agent rule,
+        Crawl-delay; only robots.txt is fetched) on a data or download URL and records the verdict, with no data read.
+Usage:  uv run python -m pipeline.terms_hunt [--run d363] [--check] <source id> <url> [<url> ...]
 """
 
 from __future__ import annotations
@@ -28,19 +32,33 @@ OUT = ROOT / "validation/terms_hunt/evidence.json"
 RAW = ROOT / "outputs/terms_hunt/raw"
 BASIS = "D-340 terms hunt (Paul, 2026-11-07): terms, licence, disclaimer and metadata pages only"
 SOURCE = "terms_hunt"
+RUNS = {  # --run <name>: evidence file, raw folder, guard basis, release archive source
+    "d340": (OUT, RAW, BASIS, SOURCE),
+    "d363": (ROOT / "validation/parcel_terms/evidence.json", ROOT / "outputs/parcel_terms/raw",
+             "D-363 phase 1 parcel copy search (Paul, 2026-11-08): terms, licence, disclaimer and metadata pages only", "parcel_terms"),
+}
 
 
-def read(url: str) -> dict:
+def read(url: str, run: str = "d340", check_only: bool = False) -> dict:
+    _, raw, basis, source = RUNS[run]
     host = urlparse(url).hostname or ""
     row = {"url": url, "accessed_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     try:
-        source_access.register_gated([host], BASIS)
+        if check_only and source_access.registry().get(host):
+            row["guard_basis"] = source_access.check(url)[:300]  # the recorded basis, not the read-only one
+            row |= {"verdict": "guard allows (check only; no data read)"}
+            return row
+        source_access.register_gated([host], basis)
         source_access.check(url)
-        with bandwidth.source(SOURCE):
+        if check_only:
+            source_access.unregister_gated([host])
+            row |= {"verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"}
+            return row
+        with bandwidth.source(source):
             b = fetch_bytes(url, timeout=30)
         sha = hashlib.sha256(b).hexdigest()
-        RAW.mkdir(parents=True, exist_ok=True)
-        (RAW / f"{sha}.bin").write_bytes(b)
+        raw.mkdir(parents=True, exist_ok=True)
+        (raw / f"{sha}.bin").write_bytes(b)
         row |= {"verdict": "read", "bytes": len(b), "sha256": sha}
     except source_access.AccessRefused as e:
         row |= {"verdict": "refused by guard", "reason": str(e)[:300]}
@@ -50,16 +68,26 @@ def read(url: str) -> dict:
 
 
 def main(argv: list[str]) -> None:
+    run, check_only = "d340", False
+    while argv and argv[0].startswith("--"):
+        flag = argv.pop(0)
+        if flag == "--run":
+            run = argv.pop(0)
+        elif flag == "--check":
+            check_only = True
+        else:
+            raise SystemExit(f"unknown flag {flag}")
+    out, raw, _, _ = RUNS[run]
     sid, urls = argv[0], argv[1:]
-    old = json.loads(OUT.read_text()) if OUT.exists() else {
-        "what": "D-340 terms hunt reads (pipeline/terms_hunt.py); bodies in outputs/terms_hunt/raw/<sha256>.bin",
+    old = json.loads(out.read_text()) if out.exists() else {
+        "what": f"{run.upper()} reads (pipeline/terms_hunt.py); bodies in {raw.relative_to(ROOT)}/<sha256>.bin",
         "reads": {}}
-    OUT.parent.mkdir(parents=True, exist_ok=True)
+    out.parent.mkdir(parents=True, exist_ok=True)
     for u in urls:
-        r = read(u)
+        r = read(u, run, check_only)
         old["reads"].setdefault(sid, []).append(r)
         print(sid, r["verdict"], u, r.get("sha256", ""), r.get("reason", ""), flush=True)
-        OUT.write_text(json.dumps(old, indent=1) + "\n")  # after every read, so an interrupted run keeps its record
+        out.write_text(json.dumps(old, indent=1) + "\n")  # after every read, so an interrupted run keeps its record
 
 
 if __name__ == "__main__":
