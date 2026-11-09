@@ -7,7 +7,7 @@
  * Figures under changed settings are marked "your assumptions"; parts that exist for official settings only say so.
  */
 import { ECONOMY_LABEL, type AnswersFile, type Choice, type Economy } from "../../../lib/answers.ts";
-import { MECHANISM, MECHANISM_LABEL, accuracyFor, caseName, type AccuracyFile } from "../../../lib/accuracy.ts";
+import { MECHANISM, MECHANISM_LABEL, ROLE_LABEL, accuracyFor, caseName, type AccuracyFile, type AccuracyRow } from "../../../lib/accuracy.ts";
 import { plainCodes } from "../../../lib/plain.ts";
 import { MIDDLE_WHY_NOTE, funnelStages, lensItems, storyLines, type ResultKind } from "../../../lib/results.ts";
 import { formatCount } from "../../../lib/stats.ts";
@@ -136,8 +136,16 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
         {acc.rows.length > 0 && <RangeRows ownScale title="Past reforms: the 80% range against what happened" rows={acc.rows.map((r) => ({ label: `${caseName(r.id)}: ${r.verdict}`, q: r.forecast ? [r.forecast.p10, r.forecast.p50, r.forecast.p90] : null, mark: r.actual, markLabel: "actual", src: `${accuracy.source.path}#${r.ptr}`, cls: r.inside ? "ws-acc-in" : "ws-acc-out" }))} />}
         {acc.none && <p className="ws-na">{acc.none}</p>}
         {!mech && <p className="ws-na">Choose a policy to see the tests for its kind of reform.</p>}
-        <h4 className="ws-h4">Blind tests (both failed)</h4>
-        <RangeRows ownScale title="Blind tests: the 80% range against what happened" rows={acc.blind.map((r) => ({ label: `${caseName(r.id)}: ${r.verdict}`, q: r.forecast ? [r.forecast.p10, r.forecast.p50, r.forecast.p90] : null, mark: r.actual, markLabel: "actual", src: `${accuracy.source.path}#${r.ptr}`, cls: "ws-acc-out" }))} />
+        {acc.rows.length > 0 && <RoleList rows={acc.rows} accSrc={accuracy.source.path} />}
+        <h4 className="ws-h4">Blind tests</h4>
+        <RangeRows ownScale title="Blind tests: the 80% range against what happened" rows={acc.blind.map((r) => ({ label: `${caseName(r.id)}: ${r.verdict}`, q: r.forecast ? [r.forecast.p10, r.forecast.p50, r.forecast.p90] : null, mark: r.actual, markLabel: "actual", src: `${accuracy.source.path}#${r.ptr}`, inside: r.inside }))} />
+        <RoleList rows={acc.blind} accSrc={accuracy.source.path} />
+        {acc.tests.length > 0 && <>
+          <h4 className="ws-h4">Tests scored after the model was frozen</h4>
+          <ul className="ws-acc-notes" data-acc="tests">
+            {acc.tests.map((t) => <li key={t.id} title={`${accuracy.source.path}#${t.ptr}`} data-src={`${accuracy.source.path}#${t.ptr}`}><strong>{t.id}</strong> ({ROLE_LABEL[t.role] ?? t.role}{t.window ? `; scored: ${t.window}` : ""}): {t.verdict}{t.benchmark ? `. Simple benchmark, ${plainCodes(t.benchmark)}` : ""}</li>)}
+          </ul>
+        </>}
         <ul className="ws-acc-notes">
           {acc.blind.map((r) => <li key={r.id}>{caseName(r.id)}: {plainCodes(r.plain)}</li>)}
           {acc.notes.cycle?.plain ? <li>{plainCodes(String(acc.notes.cycle.plain))}</li> : null}
@@ -155,5 +163,16 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
         ...steps.map((s) => `${s.label}: ${s.source ?? ""}`),
       ]} codes={choice ? [...(choice.sensitivity_note ? ["D-287"] : []), ...(choice.headline_caution ? ["D-223"] : [])] : []} />
     </div>
+  );
+}
+
+/** D-364: each case's role, scored window and stored simple benchmark, read as stored from the accuracy record. */
+function RoleList({ rows, accSrc }: { rows: AccuracyRow[]; accSrc: string }) {
+  const shown = rows.filter((r) => r.role);
+  if (shown.length === 0) return null;
+  return (
+    <ul className="ws-acc-notes" data-acc="roles">
+      {shown.map((r) => <li key={r.id} data-src={`${accSrc}#${r.ptr}`}>{caseName(r.id)}: {ROLE_LABEL[r.role!]}{r.window ? `; scored: ${r.window}` : ""}{r.benchmark ? `; simple benchmark, ${plainCodes(r.benchmark)}` : ""}</li>)}
+    </ul>
   );
 }
