@@ -7,7 +7,7 @@
  * Figures read as stored (lib/market.ts); geometry only, look in theme/workspace.css.
  */
 import { ECONOMY_LABEL } from "../../../lib/answers.ts";
-import { periodLabel, periodYear, readout, valueText, type MarketBundle, type MarketSignal, type TurnCell, type TurnRow } from "../../../lib/market.ts";
+import { periodLabel, periodYear, readout, segments, valueText, type MarketBundle, type MarketSignal, type TurnCell, type TurnRow } from "../../../lib/market.ts";
 import { formatCount } from "../../../lib/stats.ts";
 import { PanelSources } from "./Sources.tsx";
 
@@ -50,7 +50,10 @@ function SignalChart({ s }: { s: MarketSignal }) {
   const ticks = [first, ...[2000, 2010, 2020].filter((t) => t > first + 3 && t < last - 3), last];
   const at = (yr: number) => s.history.findIndex((h) => periodYear(h[0]) === yr);
   const b0 = at(2006), b1 = s.history.map((h) => periodYear(h[0])).lastIndexOf(2007);
-  const label = `${s.title}, ${periodLabel(s.history[0]![0])} to ${periodLabel(s.history[n - 1]![0])}, ${s.unit}. Latest ${readout(s)}. Lowest ${valueText(Math.min(...vals))}, highest ${valueText(Math.max(...vals))}. The shaded years are 2006 to 2007.`;
+  const segs = segments(s);
+  const breaks = s.breaks ?? [];
+  const breakWords = breaks.length ? ` The survey question changed at ${breaks.map((b) => periodLabel(b.period)).join(" and ")}; each question is drawn as its own segment.` : "";
+  const label = `${s.title}, ${periodLabel(s.history[0]![0])} to ${periodLabel(s.history[n - 1]![0])}, ${s.unit}. Latest ${readout(s)}. Lowest ${valueText(Math.min(...vals))}, highest ${valueText(Math.max(...vals))}. The shaded years are 2006 to 2007, the years the caution below names.${breakWords}`;
   return (
     <figure className="ws-chart ws-signal-chart">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
@@ -59,10 +62,12 @@ function SignalChart({ s }: { s: MarketSignal }) {
           <g key={v}><line className={v === 0 ? "ws-signal-zero" : "ws-grid-line"} x1={P.l} x2={W - P.r} y1={y(v)} y2={y(v)} /><text className="ws-axis" x={P.l - 5} y={y(v) + 4} textAnchor="end">{valueText(v)}</text></g>
         ))}
         {ticks.map((t) => { const i = at(t); return i < 0 ? null : <text key={t} className="ws-axis" x={x(i)} y={H - 6} textAnchor={t === first ? "start" : t === last ? "end" : "middle"}>{t}</text>; })}
-        <path className="ws-signal-line" d={`M${s.history.map((h, i) => `${x(i).toFixed(1)},${y(h[1]).toFixed(1)}`).join("L")}`} />
+        {segs.map((g) => <path key={g.from} className="ws-signal-line" data-segment={g.points[0]![0]} d={`M${g.points.map((h, k) => `${x(g.from + k).toFixed(1)},${y(h[1]).toFixed(1)}`).join("L")}`} />)}
+        {breaks.map((b, k) => { const i = s.history.findIndex((h) => h[0] === b.period); return i < 0 ? null : (
+          <g key={b.period} data-break={b.period}><line className="ws-signal-break" x1={x(i - 0.5)} x2={x(i - 0.5)} y1={P.t} y2={H - P.b} /><text className="ws-axis" x={x(i - 0.5) + 3} y={P.t + 9 + 11 * (k % 2)}>{`new question ${b.period.slice(0, 4)}`}</text></g>); })}
         <circle className="ws-signal-dot" cx={x(n - 1)} cy={y(vals[n - 1]!)} r={3.5}><title>{readout(s)}</title></circle>
       </svg>
-      <figcaption className="ws-note">Shaded: 2006 to 2007. {s.series_note}</figcaption>
+      <figcaption className="ws-note">Shaded: 2006 to 2007, the years the caution below names.{breaks.length ? ` Dashed lines: the survey question changed at ${breaks.map((b) => periodLabel(b.period)).join(" and ")}, and the line breaks there.` : ""} {s.series_note}</figcaption>
     </figure>
   );
 }
@@ -87,7 +92,7 @@ export function MarketNow({ m }: { m: MarketBundle }) {
                   <p className="ws-signal-title">{s.title}</p>
                   <p className="ws-signal-now"><span className="ws-fig" title={`${s.unit_long}: ${where}`} data-src={where}><strong>{valueText(s.latest.value)}</strong> {s.unit}</span>, {periodLabel(s.latest.period)} <span className="ws-note">({src.publisher}, as published{src.raw_file.accessed ? `; read ${src.raw_file.accessed}` : ""})</span></p>
                   <SignalChart s={s} />
-                  <p className="ws-signal-meaning"><strong>What it has signalled:</strong> {s.meaning}</p>
+                  <p className="ws-signal-meaning"><strong>What it has moved with:</strong> {s.meaning}</p>
                 </div>
               );
             })}

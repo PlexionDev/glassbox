@@ -5,7 +5,8 @@
  *      Where a run is not stored for an area and economy, the cell says "not available" with the reason; nothing is
  *      filled in or scaled.
  *   2. Market conditions now: two public national signals (the Federal Reserve's Senior Loan Officer Opinion Survey and
- *      Census New Residential Sales), as published, with their dates and history, from app/public/bundles/market.json
+ *      Census New Residential Sales), as published, with their dates and history (a spliced survey series is drawn as
+ *      one segment per survey question, never one joined line), from app/public/bundles/market.json
  *      (pipeline/market_signals.py; numbers checked by tools/brief_check.py, R14).
  * The two parts never meet: nothing here reads a signal to choose, rank or suggest an economy. The user chooses the
  * economy; Glassbox compares policies under it and does not forecast the cycle (D-169). The signal half of this module
@@ -85,6 +86,8 @@ export function nhTurnRows(a: AnswersFile, b: Bundle, geo: Geo, choice: Choice |
 export interface MarketSignal {
   id: string; group: "a" | "b"; source: string; title: string; unit: string; unit_long: string; period: "quarter" | "month";
   meaning: string; series_note: string; latest: { period: string; value: number }; first: string; series_codes: string[];
+  /** Where a spliced series changes survey question: the first period of each later question (empty if unspliced). */
+  breaks?: { period: string; series: string }[];
   history: [string, number][];
 }
 export interface MarketSource { publisher: string; name: string; url: string; page: string; licence: string; terms_url: string; attribution: string; raw_file: { sha256: string; accessed: string | null; file: string } }
@@ -117,6 +120,19 @@ export const valueText = (v: number): string => v.toFixed(1);
 /** The plain, dated readout of one signal, as published; no reading of what it implies. */
 export function readout(s: MarketSignal): string {
   return `${valueText(s.latest.value)} ${s.unit}, ${periodLabel(s.latest.period)}`;
+}
+/**
+ * A signal's history cut at each change of survey question, one run of points per question, so a chart never joins
+ * two questions with one line (levels across a change are not strictly comparable).
+ */
+export function segments(s: MarketSignal): { from: number; points: [string, number][] }[] {
+  const at = new Set((s.breaks ?? []).map((b) => b.period));
+  const out: { from: number; points: [string, number][] }[] = [];
+  s.history.forEach((h, i) => {
+    if (i === 0 || at.has(h[0])) out.push({ from: i, points: [] });
+    out[out.length - 1]!.points.push(h);
+  });
+  return out;
 }
 /** The year of a history period ("2026 Q4" or "2026-09"), for the chart's axis. */
 export const periodYear = (p: string): number => Number(p.slice(0, 4));

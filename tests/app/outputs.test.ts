@@ -10,12 +10,14 @@ import { test } from "node:test";
 import { parseAnswers } from "../../app/lib/answers.ts";
 import { caveats, caveatSet, MIDDLE_SHORT } from "../../app/lib/results.ts";
 import { E191_NOTE } from "../../app/lib/scope.ts";
-import { BANNED, checkDoc, docCsvs, docHtml, figuresOf, ptrGet } from "../../app/lib/outputs/doc.ts";
+import { BANNED, checkDoc, docCsvs, docHtml, figuresOf, ptrGet, segsText } from "../../app/lib/outputs/doc.ts";
+import { chartImage, chartKey, keyLayout, ML, MR, textWidth, wrap, type ChartSpec, type Palette } from "../../app/lib/outputs/chart.ts";
 import { billFor, DOC_KINDS, generate, makeCtx, type DocKind, type OutView } from "../../app/lib/outputs/generate.ts";
 import type { Geo, PolicyId } from "../../app/lib/workspace.ts";
 import { bundles, CSS, render, SAMPLES, SAMPLE_BILLS } from "../../app/scripts/build-outputs.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
+const PALETTE = JSON.parse(readFileSync(join(ROOT, "app/src/theme/chart-palette.json"), "utf8")) as Palette;
 const KINDS = DOC_KINDS.map((d) => d.id);
 const GEOS: Geo[] = [{ kind: "state", id: null }, { kind: "county", id: "42003" }, { kind: "house", id: "012" }, { kind: "senate", id: "037" }];
 const build = (geo: Geo, policy: PolicyId, kind: DocKind, user: OutView["user"] = {}) => {
@@ -149,4 +151,94 @@ test("caveat cleanup: one short line beside the answer and under the map, every 
   assert.match(ws, /<CaveatLine set=\{caveatsHere\} where="answer" \/>/);
   assert.match(scope, /<CaveatLine set=\{caveats\} where="map" \/>/);
   assert.doesNotMatch(ws + scope, /\.map\(\(\w\) => <p key=\{\w\} className="ws-caveat">/);
+});
+
+// ---------------------------------------------------------------- D-361: charts, the bill pair, district scope, the draft's reach
+
+test("document charts carry a scale, years, a unit and a key, every figure an anchor, and the SVG itself no text", () => {
+  for (const geo of GEOS) for (const policy of ["hb2186", "hb2185"] as PolicyId[]) for (const kind of ["report", "summary", "paper"] as DocKind[]) {
+    const { d } = build(geo, policy, kind);
+    const ch = d.blocks.find((b) => b.b === "chart") as Extract<(typeof d.blocks)[number], { b: "chart" }>;
+    assert.ok(ch, `${kind} ${geo.kind}: chart`);
+    assert.doesNotMatch(ch.svg, /<text/, "the SVG has no text: labels are anchored HTML");
+    const ys = (ch.over ?? []).filter((l) => l.cls === "y"), xs = (ch.over ?? []).filter((l) => l.cls === "x");
+    assert.ok(ys.length >= 1 && ys.every((l) => l.segs.length === 1 && typeof l.segs[0] !== "string"), "scale labels are anchored figures");
+    assert.equal(xs.length, 4, "first and last counted year, first and last modelled year");
+    for (const l of xs) assert.ok(typeof l.segs[0] !== "string" && l.segs[0]!.t === "n" && l.segs[0]!.rule === "exact");
+    assert.match(segsText(ch.note ?? []), /homes permitted a year/);
+    const key = (ch.key ?? []).map((k) => segsText(k.segs));
+    assert.deepEqual(key.slice(0, 3), ["Single-family, permits counted", "Two to four units, permits counted", "Five or more units, permits counted"]);
+    assert.ok(key.includes("If nothing changes, median") && key.includes("If nothing changes, 80% range"));
+    assert.ok(key.some((k) => /, median$/.test(k) && /^With /.test(k)) && key.some((k) => /^With .*80% range$/.test(k)), "the policy's line and band are in the key");
+    for (const l of ch.over ?? []) assert.ok((l.left ?? 0) >= 0 && (l.left ?? 0) <= 100 && (l.right ?? 0) >= 0 && l.top >= 0 && l.top <= 100, "labels sit on the plot");
+  }
+  const html = docHtml(build(GEOS[1]!, "hb2185", "report").d, CSS);
+  assert.match(html, /<ul class="doc-chart-key">/);
+  assert.match(html, /class="doc-chart-label y"[^>]*><span class="n" data-src="(hist|ws)"/);
+});
+
+test("the shareable chart image keeps every key entry, the title and the source inside its canvas", () => {
+  const W = 720;
+  for (const n of [3, 4]) for (const withPolicy of [false, true]) {
+    const stacks = Array.from({ length: n }, (_, k) => ({ key: `t${k}`, label: ["Single-family", "Two to four units", "Five or more units", "Manufactured homes"][k]!, values: [10, 20, 30] }));
+    const spec: ChartSpec = { years: [2023, 2024, 2025], stacks, path: { years: [2027, 2028], q: [[5, 10, 20], [6, 11, 22]] }, policy: withPolicy ? { years: [2027, 2028], q: [[7, 12, 25], [8, 13, 26]], label: "With HB 2185" } : null };
+    const key = chartKey(spec);
+    assert.equal(key.length, n + 2 + (withPolicy ? 2 : 0), "every series has a key entry, the two lines included");
+    for (const l of keyLayout(key, ML, W - MR)) assert.ok(l.x >= ML && l.x + l.width <= W - MR + 0.01, `${l.label} inside the canvas (${l.x}, ${l.width})`);
+    const svg = chartImage(spec, "Allegheny County: homes permitted each year, and the path ahead with HB 2185, a long title that has to wrap onto a second line", "Glassbox. Census Building Permits Survey; published Glassbox runs (see the report's sources).", PALETTE);
+    const vb = /viewBox="0 (-?\d+) (\d+) (\d+)"/.exec(svg)!;
+    const [top, , h] = [Number(vb[1]), Number(vb[2]), Number(vb[3])];
+    for (const m of svg.matchAll(/<(?:text|rect)[^>]* x="([\d.]+)" y="(-?[\d.]+)"/g)) {
+      assert.ok(Number(m[1]) >= 0 && Number(m[1]) < W, `x ${m[1]}`);
+      assert.ok(Number(m[2]) >= top && Number(m[2]) <= top + h, `y ${m[2]} in ${top}..${top + h}`);
+    }
+    for (const k of key) assert.ok(svg.includes(`>${k.label.replace(/&/g, "&amp;")}<`), `${k.label} is drawn`);
+  }
+  for (const t of wrap("a long line of words that must wrap onto several lines to fit", 120)) assert.ok(textWidth(t) <= 120 || !t.includes(" "));
+});
+
+test("HB 2186 and SB 1346 documents carry the other chamber's bill; district documents the paired difference", () => {
+  for (const kind of ["memo", "report", "summary"] as DocKind[]) {
+    for (const geo of GEOS) {
+      const t = visible(docHtml(build(geo, "hb2186", kind).d, CSS));
+      assert.match(t, /Compared with the other chamber's bill/, `${kind} ${geo.kind}`);
+      assert.match(t, /SB 1346/);
+      if (geo.kind === "house" || geo.kind === "senate") assert.match(t, /Paired difference in this district/);
+      else assert.match(t, /stored by district only/);
+    }
+    assert.doesNotMatch(visible(docHtml(build(GEOS[2]!, "hb2185", kind).d, CSS)), /Compared with the other chamber's bill/);
+  }
+  const { c, d } = build({ kind: "senate", id: "037" }, "sb1346", "memo");
+  assert.deepEqual(checkDoc(d, c.r, { yours: false }), []);
+  const n = figuresOf(d).filter((x) => x.src === "pair");
+  assert.deepEqual(n.map((x) => x.ptr), ["/differences/hb2186_minus_sb1346/senate/037/p50", "/differences/hb2186_minus_sb1346/senate/037/p10", "/differences/hb2186_minus_sb1346/senate/037/p90"]);
+  assert.match(visible(docHtml(d, CSS)), /HB 2186/);
+});
+
+test("district documents say plainly what is and is not available at district level", () => {
+  for (const geo of [GEOS[2]!, GEOS[3]!]) for (const kind of ["memo", "report"] as DocKind[]) {
+    const t = visible(docHtml(build(geo, "hb2185", kind).d, CSS));
+    assert.match(t, /What a district document has, and what it does not/);
+    assert.match(t, /Available for this district:/); assert.match(t, /Not available for a district: eligible lots/);
+  }
+  assert.doesNotMatch(visible(docHtml(build(GEOS[1]!, "hb2185", "memo").d, CSS)), /What a district document has/);
+});
+
+test("draft legislation: the scans' snapshot extract is stated, each check's detail is shown, and the reach gap is bounded from stored runs", () => {
+  const bills = JSON.parse(readFileSync(join(ROOT, "app/public/bundles/pa/bills.json"), "utf8"));
+  assert.ok(bills.mpc_snapshot.count >= 1 && bills.mpc_snapshot.sections.length === bills.mpc_snapshot.count);
+  for (const v of Object.values(bills.variants) as { checks: { check: string; note: string | null; scope: string | null }[] }[]) {
+    assert.ok(v.checks.every((x) => typeof x.note === "string" && x.note.length > 0));
+    assert.equal(v.checks.find((x) => x.check === "act-wide use of newly defined terms")!.scope, "snapshot extract");
+  }
+  const state = visible(docHtml(build(GEOS[0]!, "hb2185", "bill").d, CSS));
+  assert.match(state, /holds five of its sections \(sections 107, 503, 508, 603 and 604\)/);
+  assert.match(state, /the snapshot's extract of the act only/);
+  assert.match(state, /Philadelphia County \(all of it the city of Philadelphia\) adds/);
+  assert.match(state, /by at least the Philadelphia County homes and by at most those and Allegheny County's together/);
+  assert.match(visible(docHtml(build(GEOS[1]!, "hb2185", "bill").d, CSS)), /the stored figure is an upper bound/);
+  assert.match(visible(docHtml(build({ kind: "county", id: "42101" }, "hb2185", "bill").d, CSS)), /its own effect here is none/);
+  assert.match(visible(docHtml(build({ kind: "county", id: "42001" }, "hb2185", "bill").d, CSS)), /this draft's effect here is the stored figure above/);
+  assert.match(visible(docHtml(build(GEOS[2]!, "hb2185", "bill").d, CSS)), /this draft's effect here is the stored figure above/);
+  assert.match(visible(docHtml(build(GEOS[3]!, "hb2185", "bill").d, CSS)), /is likely lower than the stored figure above/);
 });

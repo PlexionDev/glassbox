@@ -9,7 +9,8 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { parseAnswers } from "../../app/lib/answers.ts";
 import { loadBundle, type BundleReader } from "../../app/lib/loader.ts";
-import { nhTurnRows, paTurnRows, parseMarket, periodLabel, readout, SAME_AS_TYPICAL_NOTE, sameAsTypical, valueText, TURN_ECONOMIES } from "../../app/lib/market.ts";
+import { nhTurnRows, paTurnRows, parseMarket, periodLabel, readout, SAME_AS_TYPICAL_NOTE, sameAsTypical, segments, valueText, TURN_ECONOMIES } from "../../app/lib/market.ts";
+import { insideClass } from "../../app/lib/chartMarks.ts";
 import { CODE_GLOSSARY } from "../../app/lib/plain.ts";
 import { citeSource, triple, type WorkspaceFile } from "../../app/lib/workspace.ts";
 
@@ -152,4 +153,54 @@ test("expansion equal to typical is explained by the policy family (D-173), neve
   assert.match(SAME_AS_TYPICAL_NOTE, /\(D-173\)\.$/);
   assert.doesNotMatch(SAME_AS_TYPICAL_NOTE, /[\u2013\u2014]/);
   assert.ok(CODE_GLOSSARY["D-173"] && CODE_GLOSSARY["D-359"]);
+});
+
+// ---------------------------------------------------------------- D-361
+
+test("spliced survey series are drawn as one segment per survey question, never one joined line", () => {
+  const m = market.signals.find((s) => s.id === "sloos_mortgage")!, c = market.signals.find((s) => s.id === "sloos_construction")!;
+  assert.deepEqual(m.breaks!.map((b) => b.period), ["2007 Q2", "2015 Q1"]);
+  assert.deepEqual(c.breaks!.map((b) => b.period), ["2013 Q4"]);
+  for (const s of market.signals) {
+    const segs = segments(s);
+    assert.equal(segs.length, (s.breaks ?? []).length + 1, s.id);
+    assert.deepEqual(segs.flatMap((g) => g.points), s.history, `${s.id}: every point once, in order`);
+    segs.slice(1).forEach((g, i) => assert.equal(g.points[0]![0], s.breaks![i]!.period));
+  }
+  const panel = src("app/src/components/workspace/MarketPanel.tsx");
+  assert.match(panel, /segs\.map\(\(g\) => <path key=\{g\.from\} className="ws-signal-line"/);
+  assert.doesNotMatch(panel, /<path className="ws-signal-line" d=\{`M\$\{s\.history/, "no single path through the whole history");
+});
+
+test("the signals claim no tested lead and keep the failure line", () => {
+  for (const s of market.signals) {
+    assert.doesNotMatch(s.meaning, /have come before|has come before|moved ahead of|warned early/, s.id);
+    assert.match(s.meaning, /not been tested|no lead time has been tested/, s.id);
+  }
+  assert.doesNotMatch(market.about, /moved ahead of past housing turns/);
+  assert.match(market.about, /has not tested whether either one moves ahead/);
+  assert.match(market.caution, /did worse than no relation at all in 2020 to 2024/);
+  assert.match(market.caution, /No lead time and no record of false alarms has been tested/);
+  assert.doesNotMatch(src("app/src/components/workspace/MarketPanel.tsx"), /What it has signalled/);
+});
+
+test("the market context tab leaves out survey readings that have no sampling error in the file, and says so", () => {
+  const ctx = src("app/src/components/MarketContext.tsx");
+  assert.match(ctx, /behind_on_housing_payments: "the Household Pulse reading/);
+  assert.match(ctx, /expected_home_price_change: "the Survey of Consumer Expectations reading/);
+  assert.match(ctx, /<Readings row=\{shown\(st\)\}/);
+  assert.match(ctx, /sampling error is not in the data file/);
+  assert.doesNotMatch(ctx.split("\n").filter((l) => !l.trim().startsWith("//") && !l.includes("u2013")).join("\n"), /[\u2013\u2014]/, "no dashes on screen");
+});
+
+test("accuracy marks are coloured by the published inside flag, never by the verdict", () => {
+  assert.equal(insideClass(true), "ws-acc-in");
+  assert.equal(insideClass(false), "ws-acc-out");
+  assert.equal(insideClass(null), "ws-acc-na");
+  assert.equal(insideClass(undefined, "x"), "x");
+  const acc = read("bundles/accuracy.json") as { items: { kind: string; id: string; value: { inside_80pct?: boolean; verdict?: string } }[] };
+  const blind = acc.items.filter((i) => i.kind === "blind");
+  assert.ok(blind.some((b) => b.value.inside_80pct === true && String(b.value.verdict).startsWith("FAIL")), "a blind test failed with its outcome inside the range");
+  for (const b of blind) assert.equal(insideClass(b.value.inside_80pct ?? null), b.value.inside_80pct === true ? "ws-acc-in" : b.value.inside_80pct === false ? "ws-acc-out" : "ws-acc-na");
+  assert.match(src("app/src/components/workspace/Charts.tsx"), /r\.inside !== undefined \? insideClass\(r\.inside\)/);
 });

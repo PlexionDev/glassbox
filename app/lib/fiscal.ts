@@ -36,7 +36,7 @@ export interface FiscalBundle {
   cautions: string[]; not_available: string[]; formulas: Record<string, string>; parameters: FiscalParam[];
   kinds: Record<string, string>; levels: Record<string, string>;
   closure: { what: string; method: string; tolerance_all_revenue_form: number; levels: Record<string, { gap_over_all_revenue: Record<string, number | boolean>; gap_over_property_tax: Record<string, number | string> }> };
-  scenarios: Record<string, { key: string; label: string; homes_source: Record<string, string>; state: Record<string, unknown>; counties: Record<string, Record<string, unknown>> }>;
+  scenarios: Record<string, { key: string; label: string; homes_source: Record<string, string>; home_mix?: { rule?: string; statewide?: Record<string, number> }; state: Record<string, unknown>; counties: Record<string, Record<string, unknown>> }>;
 }
 
 export const NA = "not available";
@@ -51,19 +51,36 @@ export const FISCAL_TEXT = {
   readings: "Two readings sit side by side for every local level. New residents only (the default) counts the residents and pupils of reform-added homes at an assumed share new to the county, because the costs of residents already in the county were already being paid. Every occupant counted treats all of them as new: the upper bound on costs. Current-law homes are counted in full in both.",
   counted: "Counted: property tax, other local revenue per resident or pupil (such as earned income and local services taxes and charges), realty transfer tax on resales, and, one time while the homes are built, sales tax on materials, permit and impact fees and state income tax on construction wages. Costs: yearly county, municipal and school spending per resident or pupil.",
   notCounted: "Not counted: multiplier effects of any kind; capital costs of new schools, roads and water or sewer capacity beyond yearly spending; and all state costs.",
-  biases: [
-    "Average cost: costs are average spending per resident or pupil; where services and schools have room, the added cost is lower (costs lean high). The marginal-cost reading shows the lower figure.",
+  /** The fiscal ranges are spreads over the stated inputs (many assumed), not tested intervals: never "80% range". */
+  range: "range under the stated assumptions",
+  rangeNote: "Dollar ranges run from the tenth to the ninetieth percentile of draws over the stated inputs, several of them assumed (labelled below). They are ranges under the stated assumptions, not tested intervals: no dollar amount here has been checked against a past reform.",
+  biasesHigh: [
+    "Capital costs left out: new schools, roads and water or sewer capacity beyond yearly spending are not counted, and borrowing is taken out of the spending base, so capital paid for with debt is outside the costs. Local costs lean low, so local nets lean high.",
+    "State costs left out: the state line counts revenue only, so it leans high.",
+    "One-time construction revenue counted as wholly new: sales tax on materials and income tax on construction wages assume the work adds to building rather than displacing other construction work, so one-time revenue leans high.",
+    "One share for every level: a household that moves between two municipalities or two school districts inside a county is not new to the county but is new to the one it moves into, so in the default reading municipal and school costs lean low and their nets lean high.",
+  ],
+  biasesLow: [
+    "Average cost: costs are average spending per resident or pupil; where services and schools have room, the added cost is lower (costs lean high, nets lean low). The marginal-cost reading shows the lower figure.",
     "Aid: a new pupil brings no state aid in the default reading, so school districts carry the full cost per pupil (school revenue leans low). The average-aid reading shows the other case.",
-    "Residential share: county and municipal costs and revenue are both apportioned by residents over residents plus private jobs, so both lean high.",
     "Value: buildings of several homes and ADUs are valued at construction value, which runs below market value, so their property and transfer tax lean low. The market-value reading shows the higher figure.",
-    "New residents: the share new to the county is assumed, not measured; every occupant counted bounds costs from above.",
     "Left out on the revenue side: ADU fees, the transfer tax on a new home's first sale and local transfer tax above the default rate, so revenue leans low.",
   ],
+  biasesOther: [
+    "Residential share: county and municipal costs and revenue are both apportioned by residents over residents plus private jobs, so both lean high and the net can lean either way.",
+    "New residents: the share new to the county is assumed, not measured, and the sign of a local net can turn on it (see the sign table); every occupant counted bounds costs from above.",
+  ],
+  biasesOverall: "Overall direction: none can be stated. The items above lean both ways and none is sized against the others, and the sign of each local net also turns on the assumed share new to the county.",
+  /** The default valuation set against the supply model's own condition for building. */
+  valuation: "The default values buildings of several homes and ADUs at construction cost. That is the opposite of the supply model's own condition for building, under which homes are counted only where their market value covers cost plus a required return, so the default reads their value low by construction; the market-value reading is the one consistent with that condition. The school-district net can change sign between the two readings.",
+  /** Missing-middle scenarios: the home counts' known lean passes into every amount. */
+  middle: "Missing-middle home counts likely run high: the blind tests and the Portland past-reform check of this kind of reform ran high. Every amount here takes the homes as given, so that lean passes straight into the dollars (revenue, costs and nets all larger in size than likely), and homes torn down to make way for the new buildings are not netted out.",
+  signLead: "The sign of a local net depends on the assumed share of residents new to the county. The default reading spreads that share over its assumed range; every occupant counted sets it to one. Nets at single shares inside the range are not stored, so the share at which a net crosses zero is not reported.",
   check: "Consistency check: for the average existing home in each county, revenue and costs assembled the same way come out close. This is a consistency check, not validation: it cannot detect errors in aid, in who is new to the county, or in average versus marginal cost.",
   district: `${NA} for districts (counted by county)`,
   yours: "Your assumptions are on, but these public budget figures are for the official settings only: your changes are not reflected here.",
   economy: "Public budget figures are for the typical economy only.",
-  memoLine: "Supporting detail; homes are the headline. Revenue and costs are shown by level of government and never added across levels; state costs, multiplier effects and capital costs are not counted; the share of residents new to the county is assumed.",
+  memoLine: "Supporting detail; homes are the headline. Revenue and costs are shown by level of government and never added across levels; state costs, multiplier effects and capital costs are not counted; the share of residents new to the county is assumed, and the sign of a local net can turn on it. Dollar ranges are ranges under the stated assumptions, not tested intervals.",
 };
 
 /** Sensitivities, each with a plain name (the stored label says what changes). The first five are the reviews' list. */
@@ -255,6 +272,61 @@ export function paramValue(p: FiscalParam): string {
   if (typeof p.range === "string") return p.range;
   if (p.value && typeof p.value === "object") return Object.entries(p.value as Record<string, unknown>).map(([k, v]) => `${k.replace(/_/g, " ")} ${v}`).join(", ");
   return "see source";
+}
+
+// ---------------------------------------------------------------- the sign of local nets, and two cautions
+
+export type SignWord = "positive" | "negative" | "crosses zero";
+/** Where a stored net's range sits against zero (display only; the stored P10 and P90 are compared with zero). */
+export function signOf(c: Cell): SignWord | null {
+  if (!("fig" in c)) return null;
+  const [lo, , hi] = c.fig.q;
+  return lo > 0 ? "positive" : hi < 0 ? "negative" : "crosses zero";
+}
+export interface SignRow { level: LevelId; label: string; def: Cell; gross: Cell; defSign: SignWord | null; grossSign: SignWord | null; flips: boolean }
+/**
+ * Each local level's net in the two stored readings (the default, over the assumed share new to the county, and every
+ * occupant counted, share one), with where each range sits against zero. flips: one reading is wholly positive and the
+ * other wholly negative. Nothing is computed beyond comparing stored range ends with zero.
+ */
+export function signRows(v: FiscalView): SignRow[] {
+  const nn = v.readings.find((r) => r.id === "net_new"), gr = v.readings.find((r) => r.id === "gross");
+  if (!nn || !gr || nn.note !== null) return [];
+  return LOCAL.map((l) => {
+    const def = nn.rows.find((x) => x.level === l)!.net, gross = gr.rows.find((x) => x.level === l)!.net;
+    const ds = signOf(def), gs = signOf(gross);
+    return { level: l, label: LEVELS.find((x) => x.id === l)!.label, def, gross, defSign: ds, grossSign: gs, flips: (ds === "positive" && gs === "negative") || (ds === "negative" && gs === "positive") };
+  });
+}
+/** One plain sentence on which levels' net changes sign between the two stored readings. */
+export function signSentence(rows: SignRow[]): string {
+  if (!rows.length) return "The share new to the county applies to reform-added homes only; current-law homes are counted in full in both readings, so their nets do not depend on it.";
+  const flip = rows.filter((r) => r.flips), cross = rows.filter((r) => !r.flips && r.defSign !== r.grossSign);
+  const names = (rs: SignRow[]) => { const n = rs.map((r) => r.label.split(" (")[0]!.toLowerCase()); return n.length > 1 ? `${n.slice(0, -1).join(", ")} and ${n[n.length - 1]}` : n[0]!; };
+  const parts: string[] = [];
+  for (const d of ["positive", "negative"] as const) {
+    const g = flip.filter((r) => r.defSign === d);
+    if (g.length) parts.push(`The sign changes with the share for ${names(g)}: wholly ${d} in the default reading and wholly ${g[0]!.grossSign} when every occupant is counted.`);
+  }
+  for (const r of cross) parts.push(`For ${names([r])}, the net's range ${r.defSign === "crosses zero" ? "crosses zero" : `is wholly ${r.defSign}`} in the default reading and ${r.grossSign === "crosses zero" ? "crosses zero" : `is wholly ${r.grossSign}`} when every occupant is counted, so its sign is not settled by the share alone.`);
+  if (!parts.length) parts.push("Between the two stored readings, no local level's net range moves to the other side of zero.");
+  return parts.join(" ");
+}
+/** True for missing-middle scenarios (the stored home mix rule is "mm"), where FISCAL_TEXT.middle applies. A current-law
+ *  or benchmark mix that merely includes some buildings of 2 to 4 homes (rule "bps") is not one. */
+export const isMiddle = (b: FiscalBundle, scenario: string): boolean => b.scenarios[scenario]?.home_mix?.rule === "mm";
+/**
+ * Statewide: the school district under the market-value reading against the default. The market-value reading stores
+ * revenue and costs, not a net, so its medians are compared (not subtracted) with each other; changes is true when that
+ * order disagrees with the side of zero the default net's median is on.
+ */
+export function marketValueSchool(b: FiscalBundle, v: FiscalView): { revenue: FCite; costs: FCite; net: FCite; changes: boolean } | null {
+  if (v.area !== "state") return null;
+  const p = `/scenarios/${esc(v.scenario)}/state/sensitivities/multi_home_at_market_value`;
+  const revenue = cite(b, `${p}/annual_revenue_at_build_out/school_district`), costs = cite(b, `${p}/annual_costs_at_build_out/school_district`);
+  const def = v.readings.find((r) => r.isDefault)?.rows.find((x) => x.level === "school_district")?.net;
+  if (!revenue || !costs || !def || !("fig" in def)) return null;
+  return { revenue, costs, net: def.fig, changes: (revenue.q[1] > costs.q[1]) !== (def.fig.q[1] > 0) };
 }
 
 // ---------------------------------------------------------------- display
