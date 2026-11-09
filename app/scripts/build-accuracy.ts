@@ -3,7 +3,9 @@
  *
  * What: copies, from the approved calibration card (validation/calibration_card.json, D-285), the rows the Accuracy panel
  *       shows: the six retrocasts (past reforms re-run with data from before them), the two blind tests (both failed),
- *       the six held-out register-v2 episodes, the locked ADU set's result and the baseline's cycle statement. Each item
+ *       the six held-out register-v2 episodes, the locked ADU set's result, the baseline's cycle statement and, appended
+ *       last (D-362), the card's accuracy record: every check with its role (tuning or confirmatory), scored years, result
+ *       and stored simple benchmark, including the post-freeze tests E-188, E-189 and E-191. Each item
  *       keeps the JSON Pointer it was read from and only fields copied as stored; the source's SHA-256 is recorded.
  *       The Rules Gate's number check (tools/brief_check.py accuracy_problems) compares every item with the card.
  *       Nothing is computed. The card is a committed output; no sealed or locked file is read.
@@ -33,6 +35,12 @@ export function buildAccuracy(): AccuracyFile {
   for (const [id, e] of Object.entries(v2.episodes as Record<string, Json>)) items.push({ kind: "episode", id, ptr: `/register_v2_episodes/episodes/${id}`, value: pick(e, ["family", "actual", "forecast_80pct", "inside_80pct", "settings"]) });
   items.push({ kind: "note", id: "locked_adu", ptr: "/locked_test_set/adu_uptake", value: pick((card.locked_test_set as Json).adu_uptake as Json, ["result", "rule"]) });
   items.push({ kind: "note", id: "cycle", ptr: "/baseline_cycle_statement", value: pick(card.baseline_cycle_statement as Json, ["text", "plain"]) });
+  // D-362: the card's accuracy record, appended so earlier items keep their positions: each check's role (tuning cases
+  // apart from confirmatory ones), the years it scored, inside or outside its 80% range, and its stored simple benchmark.
+  const rec = card.accuracy_record as Json;
+  items.push({ kind: "note", id: "roles", ptr: "/accuracy_record", value: pick(rec, ["decision", "roles", "description"]) });
+  (rec.rows as Json[]).forEach((r, i) => items.push({ kind: "record", id: String(r.id), ptr: `/accuracy_record/rows/${i}`,
+    value: pick(r, ["id", "role", "kind", "scored_first", "scored_last", "scored_window", "inside_80pct", "interval_score_80", "verdict", "freeze3_coverage", "freeze3", "county_rows", "states", "naive_benchmark", "source"]) }));
   return {
     about: "Accuracy rows for the workspace (Phase F), copied as stored from the approved calibration card by app/scripts/build-accuracy.ts; each item names the JSON Pointer it was read from.",
     decision: "D-350",

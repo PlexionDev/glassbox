@@ -111,6 +111,7 @@ Rules that go with the labels:
 
 **Compare.** For each held-out reform episode, the model's effect (scenario minus current law, paired draws) is set against an independent estimate of the same effect: same units, same building types, same post years. Two kinds of estimate count:
 - group-time difference-in-differences (Callaway and Sant'Anna 2021) with never-treated or not-yet-treated donors;
+  (note added under D-362, not an amendment: the repository's existing effect checks, for the tuning and fresh cases, compute a single-unit mean-change difference-in-differences against equal-weighted donors, not this estimator; a Scoreboard B episode with several treated places needs the group-time form built first);
 - synthetic control.
 
 **Measurement model.**
