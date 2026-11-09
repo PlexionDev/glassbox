@@ -93,10 +93,18 @@ test("Pennsylvania rows: every figure equals its workspace cite; current paths a
   assert.ok(down.every((r) => r.q === null && r.value === null && /typical economy only/.test(r.note ?? "")));
   const none = paAreaRows(w, names, "senate", "current", "typical", "added");
   assert.ok(none.every((r) => r.value === null && r.note));
-  // a district the bill does not reach: 0 in every draw, marked
+  // a district the bill does not reach for a settled reason: 0 in every draw, marked
+  const tod = paAreaRows(w, names, "house", "tod", "typical", "added");
+  const nr = tod.filter((r) => r.reached === false);
+  assert.ok(nr.length > 0 && nr.every((r) => r.q && r.q[0] === 0 && r.q[2] === 0 && !r.reach));
+  // D-360: where the bill's reading leaves the place out (SB 1346 in Philadelphia and Pittsburgh), "uncertain reach", never a ranked 0
   const sb = paAreaRows(w, names, "house", "sb1346", "typical", "added");
-  const nr = sb.filter((r) => r.reached === false);
-  assert.ok(nr.length > 0 && nr.every((r) => r.q && r.q[0] === 0 && r.q[2] === 0));
+  const un = sb.filter((r) => r.reach === "uncertain");
+  assert.equal(un.length, Object.values(w.districts.house).filter((u) => u.policy.sb1346?.reached === false).length);
+  assert.ok(un.length > 0 && un.every((r) => r.q === null && r.value === null && /^uncertain reach: .*question for counsel/.test(r.note ?? "")));
+  const phl = paAreaRows(w, names, "county", "sb1346", "typical", "added").find((r) => r.id === "42101")!;
+  assert.equal(phl.reach, "uncertain");
+  assert.equal(paAreaRows(w, names, "county", "sb1346", "typical", "added").find((r) => r.id === "42003")!.reach, undefined);
   // share: a ratio of the two medians, no range
   const sh = paAreaRows(w, names, "county", "hb2185", "typical", "share");
   const r = sh.find((x) => x.id === "42003")!;

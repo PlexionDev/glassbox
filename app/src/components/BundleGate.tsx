@@ -16,7 +16,7 @@ export const BUNDLE_URL = `${import.meta.env.BASE_URL}bundles/${stateFolder(read
 export function districtIntro(b: Bundle): string {
   const bills = b.manifest.scenarios.map((s) => s.bill);
   const named = bills.length > 1 ? `${bills.slice(0, -1).join(", ")} and ${bills[bills.length - 1]}` : bills[0] ?? "";
-  return `Added homes likely to be permitted over 2027–2031 under ${named}, by legislative district, relative to current law. Homes likely permitted are shown by district, never by party or vote; how county figures are shared out to districts is in the note below the table.`;
+  return `Added homes likely to be permitted over 2027 to 2031 under ${named}, by legislative district, relative to current law. Homes likely permitted are shown by district, never by party or vote; how county figures are shared out to districts is in the note below the table.`;
 }
 
 export function BundleGate({ children, url = BUNDLE_URL }: { children: (b: Bundle) => ReactNode; url?: string }) {

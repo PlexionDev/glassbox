@@ -21,7 +21,7 @@ import { fetchReader, loadBundle } from "../../../lib/loader.ts";
 import { formatCount } from "../../../lib/stats.ts";
 import { DISTRICT_CAVEAT, showDistrictCaveat, statFor } from "../../../lib/select.ts";
 import {
-  E191_NOTE, MAP_LEVELS, MEASURES, NOT_AVAILABLE, WORKSPACE_STATES, areaCsv, levelsFor, nhAreaRows, paAreaRows, panelSources, stateRows,
+  E191_NOTE, MAP_LEVELS, MEASURES, NOT_AVAILABLE, REACH_READINGS, UNCERTAIN_REACH, WORKSPACE_STATES, areaCsv, levelsFor, nhAreaRows, paAreaRows, panelSources, reachOf, stateRows,
   type AreaRow, type HeroFile, type MapLevel, type Measure, type Place, type StateAbbr,
 } from "../../../lib/scope.ts";
 import {
@@ -30,7 +30,9 @@ import {
 } from "../../../lib/workspace.ts";
 import { funnelFor, type NextFunnelFile } from "../../../lib/funnel.ts";
 import { leversQuery, overlayWorkspace, parseLevers, resolveLevers, resultLabel, type LeversFile, type Resolved, type Settings } from "../../../lib/levers.ts";
-import { answerLine, caveatSet, confidencePlain } from "../../../lib/results.ts";
+import { MEDIANS_NOTE, answerLine, confidencePlain, workspaceCaveats } from "../../../lib/results.ts";
+import { bustCoverage, lowerEstimates, parseDisplayFigures, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
+import { BustCoverage, LowerEstimates } from "./RangeContext.tsx";
 import { CaveatLine } from "./CaveatLine.tsx";
 import { DOC_KINDS } from "../../../lib/outputs/generate.ts";
 import { plainCodes } from "../../../lib/plain.ts";
@@ -90,6 +92,7 @@ export function Workspace() {
   const [fiscalErr, setFiscalErr] = useState<string | null>(null);
   const [market, setMarket] = useState<MarketBundle | null>(null);
   const [marketErr, setMarketErr] = useState<string | null>(null);
+  const [figs, setFigs] = useState<DisplayFiguresFile | null>(null);
   const [allSources, setAllSources] = useState(false);
   useEffect(() => {
     const r = fetchReader(`${BASE}bundles/pa`);
@@ -104,6 +107,8 @@ export function Workspace() {
     loadBundle(fetchReader(`${BASE}bundles/nh/districts`)).then(setNhB).catch(fail);
     r.json("fiscal.json").then((x) => setFiscal(parseFiscal(x))).catch((e: unknown) => setFiscalErr(String(e)));
     fetchReader(`${BASE}bundles`).json("market.json").then((x) => setMarket(parseMarket(x))).catch((e: unknown) => setMarketErr(String(e)));
+    // D-360: lower estimates and bust-window coverage beside the ranges; if the file fails to load, those lines are left out
+    fetchReader(`${BASE}bundles`).json("display_figures.json").then((x) => setFigs(parseDisplayFigures(x))).catch(() => setFigs(null));
   }, []);
   const lastYear = ws ? ws.forecast_years[ws.forecast_years.length - 1]! : 2031;
   const [rawView, setView] = useState<View>(() => parseView(window.location.search, 2031));
@@ -175,7 +180,8 @@ export function Workspace() {
   const badge = <p className={`ws-badge ${yours ? "ws-badge-yours" : "ws-badge-official"}`} data-yours={yours ? "true" : "false"}>{resultLabel(resolved)}</p>;
   const backToOfficial = yours ? <button type="button" className="ws-more ws-reset" onClick={reset} data-reset="levers">Back to official</button> : null;
 
-  const caveatsHere = caveatSet(choice, view.economy, choice && isMiddle(view.policy) ? [E191_NOTE] : []);
+  const reachReading = st === "PA" ? REACH_READINGS[view.policy] ?? null : null;
+  const caveatsHere = workspaceCaveats(choice, view.economy, { extra: choice && isMiddle(view.policy) ? [E191_NOTE] : [], reachNote: reachReading?.note ?? null });
   const districtNote = district ? st === "PA"
     ? "District figures: each county's simulated homes are split over its district parts by where homes were built, as in the published district results."
     : `${plainCodes((nhB.manifest.note ?? "").split(". ")[0] ?? "")}.${showDistrictCaveat(nhB.manifest) ? ` ${plainCodes(DISTRICT_CAVEAT)}.` : ""}`
@@ -203,6 +209,11 @@ export function Workspace() {
 
   // ------------------------------------------------ scoped figures and outputs
   const forecast = st === "PA" ? forecastFor(wsE, view.geo, view.policy, view.economy) : null;
+  // a place the bill does not reach: settled (0 homes) or a reading that is a question for counsel ("uncertain reach")
+  const reach = st === "PA" && choice ? reachOf(view.policy, { reached: forecast?.reached ?? null, county: view.geo.kind === "county" ? view.geo.id : null, q: triple(forecast?.addedFive ?? null) }) : null;
+  const unreached = (what: string) => reach === "uncertain"
+    ? <span data-reach="uncertain">{UNCERTAIN_REACH}: Glassbox reads {what} as not reaching {reachReading?.cities ?? "this place"}, so it counts no added homes here; a question for counsel</span>
+    : <span>0 homes: {what} does not reach this {view.geo.kind === "county" ? "county" : "district"}</span>;
   const nhFig = (() => {
     if (st !== "NH") return null;
     if (district) {
@@ -241,9 +252,12 @@ export function Workspace() {
   const addedQ = st === "PA" ? triple(forecast?.addedFive ?? null) : nhFig?.added ?? null;
   const currentQ = st === "PA" ? triple(forecast?.currentFive ?? null) : nhFig?.current ?? null;
   const answer = answerLine({
-    policy: policyLabel, based: policyLabel, q: forecast?.reached === false ? [0, 0, 0] : addedQ, current: currentQ, area: name, period,
+    policy: policyLabel, based: policyLabel, q: addedQ, current: currentQ, area: name, period,
     kind: resolved.kind, economy: view.economy, reason: resolved.kind === "none" ? "no stored run for this combination" : st === "NH" ? nhFig?.addedWhy : "not in the runs for this area and economy",
+    reach, uncertainWhere: reachReading?.cities ?? null,
   });
+  const lower = view.geo.kind === "state" && choice && !yours && isMiddle(view.policy) ? lowerEstimates(figs, st, view.policy) : null;
+  const bust = bustCoverage(figs);
   const answerSrc = choice ? (st === "PA" ? citeSource(wsE, forecast?.addedFive ?? null) : src.results) : st === "PA" ? citeSource(wsE, forecast?.currentFive ?? null) : src.results;
   const conf = confidencePlain(answers, choice, view.economy, { state: view.geo.kind === "state", kind: resolved.kind });
 
@@ -269,6 +283,8 @@ export function Workspace() {
       const q = c?.conditions[view.economy]?.five_year; return { label, q: q ? [q.p10, q.p50, q.p90] : null, src: "bundles/nh/answers.json", kind: "official" };
     }
     const f = forecastFor(w, view.geo, p, view.economy);
+    const r = reachOf(p, { reached: f?.reached ?? null, county: view.geo.kind === "county" ? view.geo.id : null, q: triple(f?.addedFive ?? null) });
+    if (r === "uncertain") return { label, q: null, src: citeSource(w, f?.addedFive ?? null), kind: k, note: `${UNCERTAIN_REACH} (a question for counsel)` };
     return { label, q: f?.reached === false ? [0, 0, 0] : triple(f?.addedFive ?? null), src: citeSource(w, f?.addedFive ?? null), kind: k };
   };
   // "If the market turns" (D-359): official stored runs under each economy; the signals never set the economy
@@ -325,6 +341,8 @@ export function Workspace() {
       <section className={`ws-card ws-answer ${yours ? "ws-answer-yours" : ""}`} id="ws-answer" aria-labelledby="ws-answer-title">
         <h1 id="ws-answer-title" className="ws-h1 ws-answer-line"><span className="ws-fig" title={answerSrc} data-src={answerSrc}>{answer}</span></h1>
         <CaveatLine set={caveatsHere} where="answer" />
+        <LowerEstimates rows={lower} range={addedQ ? `${formatCount(addedQ[0])} to ${formatCount(addedQ[2])}` : null} />
+        {(addedQ || (!choice && currentQ)) && !reach && <BustCoverage line={bust} />}
         <div className="ws-answer-meta">
           {badge}{backToOfficial}
           {conf && <p className="ws-conf">{conf}</p>}
@@ -348,7 +366,7 @@ export function Workspace() {
             return <>
               <p className="ws-sub">History: Census building permits, {hist.years[0]} to {hist.years[hist.years.length - 1]}, by building type{view.geo.kind === "state" ? " (sum of the county files)" : view.geo.kind === "county" ? "" : " (place files allocated to districts by where homes were built)"}. Path: {period}, if nothing changes{policyLabel ? (forecast?.withPolicyByYear ? `, and with ${policyLabel}${yoursTag} (each line with its own 80% range from the simulated futures)` : `, and added homes under ${policyLabel}${yoursTag} over five years`) : ""}; {ECONOMY_LABEL[view.economy].toLowerCase()} economy. ADUs: {hist.adu}.</p>
               {yours && badge}
-              <Timeline history={history} forecast={forecast} w={wsE} from={view.from} to={view.to} onZoom={(from, to) => set({ from, to })}
+              <Timeline history={history} forecast={forecast} w={wsE} from={view.from} to={view.to} onZoom={(from, to) => set({ from, to })} reach={reach} uncertainWhere={reachReading?.cities ?? null}
                 policyLabel={policyLabel ? `${policyLabel}${yoursTag}` : null} typeLabels={hist.types} economyNote={economyNote} />
               {history?.unplaced && history.unplaced.some((v) => v > 0) && (
                 <p className="ws-note">Some years have permits in this district's counties that could not be placed (a permit office in a file before 2007 with no later row): {history.years.filter((_, i) => history.unplaced![i]! > 0).join(", ")}. Hover a year for the count.</p>
@@ -368,7 +386,7 @@ export function Workspace() {
               {choice && <>
                 <dt>With {policyLabel}{yoursTag}</dt><dd>{forecast?.withPolicyFive ? fig(forecast.withPolicyFive, `with ${policyLabel}, five years`) : <span className="ws-na">not available for this area{yours ? " under your assumptions" : " and economy"}</span>}</dd>
                 <dt>Added homes under {policyLabel}{yoursTag}</dt>
-                <dd>{forecast?.reached === false ? <span>0 homes: {policyLabel} does not reach this district</span> : fig(forecast?.addedFive ?? null, `added homes under ${policyLabel}, five years`)}</dd>
+                <dd>{reach ? unreached(policyLabel ?? "the bill") : fig(forecast?.addedFive ?? null, `added homes under ${policyLabel}, five years`)}</dd>
               </>}
             </dl>
           ) : (
@@ -380,8 +398,10 @@ export function Workspace() {
               </>}
             </dl>
           )}
+          {choice && <p className="ws-note" data-medians="five">{MEDIANS_NOTE}</p>}
           {backToOfficial}
           <RangesNote ranges={answers.ranges} />
+          <BustCoverage line={bust} />
           <p className="ws-note">Hover a figure for its exact source.</p>
           <PanelSources panel="five" lines={[
             st === "PA" ? `Published runs ${Object.values(ws.runs).map((r) => r.run_id).join(", ")} (model ${ws.model_code_sha256}: model freeze 3 with the approved Phase B shared-lot accounting, D-292), their yearly figures (D-318); Census Building Permits Survey.` : `New Hampshire answer bundle (runs ${Object.values(nh.runs).map((r) => r.run_id).join(", ")}) and district bundle (run ${nhB.manifest.run_id}).`,
@@ -394,9 +414,9 @@ export function Workspace() {
         <section className={`ws-card ws-policy ${yours ? "ws-policy-yours" : ""}`} aria-labelledby="ws-pol-title">
           <h2 id="ws-pol-title" className="ws-h2">Policy panel{choice ? `: ${policyLabel}` : ""}</h2>
           {choice && <p className="ws-sub">{plainCodes(choice.description)}</p>}
-          {choice && <p>Effect in {name}{yoursTag}: {st === "PA"
-            ? forecast?.reached === false ? <>0 homes ({policyLabel} does not reach this district)</> : fig(forecast?.addedFive ?? null, `added homes under ${policyLabel}`)
-            : nhFig?.added ? qText(nhFig.added) : <span className="ws-na">{NOT_AVAILABLE}</span>} over five years, relative to current law.</p>}
+          {choice && <p>Effect in {name}{yoursTag}: {st === "PA" && reach ? <>{unreached(policyLabel ?? "the bill")}.</> : <>{st === "PA"
+            ? fig(forecast?.addedFive ?? null, `added homes under ${policyLabel}`)
+            : nhFig?.added ? qText(nhFig.added) : <span className="ws-na">{NOT_AVAILABLE}</span>} over five years, relative to current law.</>}</p>}
           <LeverPanel f={lv} policy={view.policy} policyLabel={policyLabel} user={user} onChange={setUser} onReset={reset} resolved={resolved} areaName={name} available={st === "PA"} />
           <PanelSources panel="policy" lines={[read(src.levers)]} />
         </section>
