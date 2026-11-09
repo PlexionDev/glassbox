@@ -1,0 +1,197 @@
+// Public budgets (win plan N7, W8a; D-357): the fiscal bundles are pruned copies of validation/fiscal at the same
+// pointers; the panel model (lib/fiscal.ts) shows revenue and costs by level of government in both readings, never an
+// all-levels net, the state's costs as "not counted", lines without published rates as "not available", districts
+// and states without fiscal figures as "not available"; every figure it shows reads back from the bundle and from
+// validation/fiscal at the same pointer; and the district report, memo and research paper carry the section.
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { FISCAL_STATES, FISCAL_TEXT, LEVELS, fiscalView, get, parseFiscal, scenarioFor, type Cell, type FCite, type FiscalBundle, type FiscalView } from "../../app/lib/fiscal.ts";
+import { BANNED, checkDoc, docHtml, figuresOf } from "../../app/lib/outputs/doc.ts";
+import { generate, makeCtx, type DocKind } from "../../app/lib/outputs/generate.ts";
+import type { Geo, PolicyId } from "../../app/lib/workspace.ts";
+import { bundles, CSS } from "../../app/scripts/build-outputs.ts";
+import { buildFiscal, FISCAL_BUNDLES } from "../../app/scripts/build-fiscal.ts";
+
+const ROOT = join(import.meta.dirname, "..", "..");
+const raw = (p: string) => readFileSync(join(ROOT, p));
+const bundle = (abbr: string): FiscalBundle => parseFiscal(JSON.parse(raw(`app/public/bundles/${abbr}/fiscal.json`).toString("utf8")));
+const source = (fips: string) => JSON.parse(raw(`validation/fiscal/fiscal_${fips}.json`).toString("utf8")) as unknown;
+const FIPS: Record<string, string> = { pa: "42", in: "18", ks: "20" };
+const STATE = { kind: "state", id: null };
+const ok = (v: ReturnType<typeof fiscalView>): FiscalView => { assert.ok(v.ok, v.ok ? "" : v.why); return v as FiscalView; };
+
+function cellsOf(v: FiscalView): Cell[] {
+  return [
+    ...v.readings.flatMap((r) => r.rows.flatMap((x) => [x.revenue, x.costs, x.net])),
+    ...v.oneTime.map((o) => o.cell), ...v.lines.map((l) => l.cell),
+    ...v.sensitivities.flatMap((s) => s.rows.flatMap((x) => [x.revenue, x.costs])),
+  ];
+}
+const figs = (v: FiscalView): FCite[] => [...cellsOf(v).flatMap((c) => ("fig" in c ? [c.fig] : [])), ...(v.homes ? [v.homes] : [])];
+const ptrAt = (doc: unknown, ptr: string): unknown => ptr.slice(1).split("/").reduce<unknown>((x, t) => (x as Record<string, unknown>)?.[t.replace(/~1/g, "/").replace(/~0/g, "~")], doc);
+
+test("each fiscal bundle is current, records its source checksum, and keeps every source value at its pointer", () => {
+  for (const s of FISCAL_BUNDLES) {
+    const b = bundle(s.abbr);
+    assert.equal(b._bundle.source.path, `validation/fiscal/fiscal_${s.fips}.json`);
+    assert.equal(b._bundle.source.sha256, createHash("sha256").update(raw(b._bundle.source.path)).digest("hex"), `${s.abbr}: source checksum`);
+    assert.equal(JSON.stringify(b) + "\n", JSON.stringify(buildFiscal(s.fips)) + "\n", `${s.abbr}: rebuild matches (node app/scripts/build-fiscal.ts)`);
+    const src = source(s.fips) as Record<string, unknown>;
+    for (const k of Object.keys(src)) if (k !== "crosscheck_school_millage") assert.ok(k in b, `${s.abbr}: ${k} kept`);
+    assert.deepEqual(b.cautions, src.cautions);
+    assert.deepEqual(b.scenarios, src.scenarios);
+  }
+  assert.deepEqual(Object.keys(FISCAL_STATES).sort(), ["IN", "KS", "PA"]);
+});
+
+test("every figure the panel shows reads back from the bundle and from validation/fiscal at the same pointer", () => {
+  const cases: [string, string, { kind: string; id: string | null }][] = [
+    ["pa", "hb2185", STATE], ["pa", "hb2186", { kind: "county", id: "42003" }], ["pa", "current", STATE], ["pa", "fees", STATE], ["pa", "sb1346", { kind: "county", id: "42101" }],
+    ["in", "current", STATE], ["in", "adu", STATE], ["ks", "current", STATE], ["ks", "middle", STATE],
+  ];
+  for (const [abbr, policy, geo] of cases) {
+    const b = bundle(abbr);
+    const src = source(FIPS[abbr]!);
+    const v = ok(fiscalView(b, policy, geo, abbr));
+    const fs = figs(v);
+    assert.ok(fs.length > 10, `${abbr} ${policy}: ${fs.length} figures`);
+    for (const f of fs) {
+      const at = get(b, f.ptr) as Record<string, number>;
+      assert.deepEqual([at.p10, at.p50, at.p90], f.q, `${abbr} ${policy} ${f.ptr}: bundle`);
+      const s = ptrAt(src, f.ptr) as Record<string, number>;
+      assert.deepEqual([s.p10, s.p50, s.p90], f.q, `${abbr} ${policy} ${f.ptr}: validation/fiscal`);
+      assert.ok(f.q[0] <= f.q[1] && f.q[1] <= f.q[2], `${f.ptr}: ordered`);
+    }
+  }
+});
+
+test("no all-levels net anywhere: the panel never reads a sum across levels, and nets exist only inside a reading", () => {
+  for (const abbr of ["pa", "in", "ks"]) {
+    const b = bundle(abbr);
+    for (const key of Object.keys(b.scenarios)) {
+      const policy = { current_law: "current", adu_benchmark: "adu", missing_middle_benchmark: "middle", parking_benchmark: "parking", tod_benchmark: "tod", fee_benchmark: "fees" }[key] ?? key;
+      const v = ok(fiscalView(b, policy, STATE, abbr));
+      for (const f of figs(v)) assert.doesNotMatch(f.ptr, /sum_across_levels/, `${abbr} ${key}`);
+      for (const r of v.readings) for (const x of r.rows) {
+        if ("fig" in x.net) {
+          assert.ok(r.isDefault, `${abbr} ${key}: a net only in the reading that stores it`);
+          assert.equal(x.net.fig.ptr, `${v.base}/annual_net_by_level_at_build_out/${x.level}`);
+          assert.notEqual(x.level, "state");
+        }
+      }
+    }
+  }
+  const src = readFileSync(join(ROOT, "app/src/components/FiscalPanel.tsx"), "utf8") + readFileSync(join(ROOT, "app/lib/fiscal.ts"), "utf8");
+  assert.doesNotMatch(src.replace(/\/\*\*[\s\S]*?\*\//g, ""), /sum_across_levels/);
+});
+
+test("both readings are shown for every local level; the state shows revenue only, with costs not counted", () => {
+  const v = ok(fiscalView(bundle("pa"), "hb2185", STATE, "Pennsylvania"));
+  assert.deepEqual(v.readings.map((r) => [r.id, r.label]), [["net_new", "New residents only"], ["gross", "Every occupant counted"]]);
+  assert.equal(v.readings.find((r) => r.isDefault)!.id, "net_new");
+  for (const r of v.readings) {
+    assert.deepEqual(r.rows.map((x) => x.level), LEVELS.map((l) => l.id));
+    const st = r.rows.find((x) => x.level === "state")!;
+    assert.deepEqual(st.costs, { text: "not counted" });
+    assert.ok("text" in st.net && /no state net/.test(st.net.text));
+    assert.ok("fig" in st.revenue);
+    for (const x of r.rows.filter((y) => y.level !== "state")) assert.ok("fig" in x.revenue && "fig" in x.costs, `${r.id} ${x.level}`);
+  }
+  // the gross reading's net is not stored, so it reads not available rather than being made up
+  const g = v.readings.find((r) => r.id === "gross")!;
+  for (const x of g.rows.filter((y) => y.level !== "state")) assert.ok("text" in x.net && /not available/.test(x.net.text));
+  assert.match(g.netNote ?? "", /default reading only/);
+  assert.equal(v.readings.find((r) => r.id === "net_new")!.netNote, null);
+  for (const s of v.sensitivities) assert.deepEqual(s.rows.find((x) => x.level === "state")!.costs, { text: "not counted" });
+  // the reviews' five sensitivities, each labelled
+  for (const id of ["marginal_cost", "average_aid", "multi_home_at_market_value", "occupancy", "renter_turnover"]) {
+    const s = v.sensitivities.find((x) => x.id === id);
+    assert.ok(s && s.label.length > 20, id);
+  }
+  // current law: every occupant counted is the default; the net-new reading is not applied, with the stored reason
+  const cl = ok(fiscalView(bundle("pa"), "current", STATE, "Pennsylvania"));
+  assert.equal(cl.readings.find((r) => r.isDefault)!.id, "gross");
+  assert.match(cl.readings.find((r) => r.id === "net_new")!.note ?? "", /^not applied/);
+});
+
+test("Indiana and Kansas: lines without published rates read not available; Oklahoma, New Hampshire and districts read not available", () => {
+  for (const abbr of ["in", "ks"]) {
+    const v = ok(fiscalView(bundle(abbr), "current", STATE, abbr));
+    assert.ok(v.ratesMissing);
+    for (const key of ["sales_use_tax_on_materials", "income_tax_on_construction_wages", "realty_transfer_tax_on_resales"]) {
+      const l = v.lines.find((x) => x.level === "state" && x.label.toLowerCase().startsWith(key.split("_")[0]!));
+      assert.ok(l && "text" in l.cell && /^not available/.test(l.cell.text), `${abbr} ${key}`);
+    }
+    const st = v.readings.find((r) => r.isDefault)!.rows.find((x) => x.level === "state")!;
+    assert.ok("text" in st.revenue && /^not available/.test(st.revenue.text), `${abbr}: state revenue is not shown as zero`);
+    const ot = v.oneTime.find((o) => o.level === "state")!;
+    assert.ok("text" in ot.cell && /^not available/.test(ot.cell.text));
+    const mt = v.lines.find((x) => x.level === "municipality" && /transfer/.test(x.label))!;
+    assert.ok("text" in mt.cell && /^not available/.test(mt.cell.text));
+  }
+  for (const name of ["Oklahoma", "New Hampshire"]) {
+    const v = fiscalView(null, "current", STATE, name);
+    assert.ok(!v.ok && v.why === `not available for ${name} (no fiscal figures are built for it)`);
+  }
+  for (const kind of ["house", "senate"]) {
+    const v = fiscalView(bundle("pa"), "hb2186", { kind, id: "012" }, "Pennsylvania");
+    assert.ok(!v.ok && v.why === "not available for districts (counted by county)");
+  }
+  const v = fiscalView(bundle("pa"), "fees_documented", STATE, "Pennsylvania");
+  assert.ok(!v.ok && /^not available/.test(v.why));
+  assert.equal(scenarioFor(bundle("pa"), "hb2155")!.key, "parking_benchmark");
+});
+
+test("the plain-words framing is neutral: no dashes, no banned words, no loaded phrases, no figures", () => {
+  const all = [...Object.values(FISCAL_TEXT).flat()].join(" ");
+  assert.doesNotMatch(all, /[–—]/);
+  for (const w of BANNED) assert.doesNotMatch(all, w);
+  assert.doesNotMatch(all.replace(/they do not recommend/g, ""), /pays? for itself|costs? taxpayers|burden|windfall|drain|boon|should|must|recommend/i);
+  assert.doesNotMatch(all, /\d/);
+  assert.match(FISCAL_TEXT.check, /consistency check, not validation/);
+  assert.match(FISCAL_TEXT.headline, /Homes are the headline/);
+  assert.match(FISCAL_TEXT.notCounted, /multiplier/);
+  assert.match(FISCAL_TEXT.notCounted, /capital costs/);
+  assert.match(FISCAL_TEXT.notCounted, /all state costs/);
+});
+
+const GEOS: Geo[] = [{ kind: "state", id: null }, { kind: "county", id: "42003" }, { kind: "house", id: "012" }, { kind: "senate", id: "037" }];
+const doc = (geo: Geo, policy: PolicyId, kind: DocKind, user = {}) => { const c = makeCtx(bundles(geo), { geo, policy, economy: "typical", user }); return { c, d: generate(c, kind) }; };
+const text = (html: string) => html.replace(/<style>[\s\S]*?<\/style>/, "").replace(/<head>[\s\S]*?<\/head>/, "").replace(/<[^>]+>/g, " ");
+
+test("the district report, memo and research paper include the Public budgets section under the same rules", () => {
+  for (const geo of GEOS) for (const policy of ["hb2186", "hb2185"] as PolicyId[]) for (const kind of ["report", "memo", "paper"] as DocKind[]) {
+    const { c, d } = doc(geo, policy, kind);
+    assert.deepEqual(checkDoc(d, c.r, { yours: false }), [], `${kind} ${geo.kind}`);
+    const html = docHtml(d, CSS);
+    const t = text(html);
+    assert.match(html, /<h2>Public budgets<\/h2>/, `${kind} ${geo.kind}: section`);
+    const fis = figuresOf(d).filter((n) => n.src === "fiscal");
+    for (const n of fis) assert.doesNotMatch(n.ptr, /sum_across_levels/);
+    if (geo.kind === "house" || geo.kind === "senate") { assert.match(t, /not available for districts \(counted by county\)/); assert.equal(fis.length, 0); continue; }
+    assert.ok(fis.length > 20, `${kind} ${geo.kind}: ${fis.length} fiscal figures`);
+    assert.match(t, /new residents only/i);
+    assert.match(t, /every occupant counted/i);
+    assert.match(t, /State government[^|]*?not counted/);
+    if (kind === "memo") {
+      const tables = d.blocks.filter((b) => b.b === "table" && b.name.startsWith("public-budgets"));
+      assert.equal(tables.length, 1, "memo: one short table");
+      assert.match(t, new RegExp(FISCAL_TEXT.memoLine.slice(0, 60).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    } else {
+      assert.match(t, /consistency check, not validation/i);
+      assert.match(t, /Which way the remaining biases lean/);
+    }
+    if (kind === "paper") {
+      for (const s of ["Marginal cost", "Average aid", "Market value", "Occupancy", "Renter turnover"]) assert.match(t, new RegExp(s));
+      assert.match(t, /Formulas/);
+      assert.match(t, /measured/); assert.match(t, /estimated/); assert.match(t, /assumed/);
+    }
+  }
+  // your assumptions: the section says the figures are for the official settings only
+  const { c, d } = doc({ kind: "state", id: null }, "hb2185", "report", { homes_per_lot: 3 });
+  assert.ok(c.yours);
+  assert.match(text(docHtml(d, CSS)), /public budget figures are for the official settings only/);
+});

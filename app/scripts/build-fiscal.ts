@@ -1,0 +1,63 @@
+/**
+ * Builds the public-budgets bundles (win plan N7, W8a; D-357): app/public/bundles/<abbr>/fiscal.json for the states with
+ * fiscal outputs (Pennsylvania, Indiana and Kansas), from validation/fiscal/fiscal_<fips>.json (pipeline/fiscal.py,
+ * D-354, D-355, D-356).
+ *
+ * What: a pruned copy of the fiscal output, at the same JSON Pointers: every kept value is copied as stored, nothing is
+ *       computed, rounded or renamed. Dropped: the school-millage cross-check (a check of the inputs, not shown) and
+ *       each closure level's per-county rows (the statewide summary of the consistency check is kept). The source's
+ *       SHA-256 is recorded under "_bundle". The Rules Gate's number check (tools/brief_check.py fiscal_bundle_problems)
+ *       re-reads the source and compares every kept value at its pointer, so the panel and the generated outputs, which
+ *       read this bundle, are anchored to validation/fiscal.
+ * Run:  node app/scripts/build-fiscal.ts [--check]   (--check: fail if a committed bundle differs from a fresh build)
+ */
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+export const FISCAL_BUNDLES: { fips: string; abbr: string }[] = [
+  { fips: "42", abbr: "pa" },
+  { fips: "18", abbr: "in" },
+  { fips: "20", abbr: "ks" },
+];
+export const DROPPED = ["/crosscheck_school_millage", "/closure/levels/<level>/by_county"];
+type Json = Record<string, unknown>;
+
+export function buildFiscal(fips: string): Json {
+  const src = `validation/fiscal/fiscal_${fips}.json`;
+  const buf = readFileSync(join(ROOT, src));
+  const doc = JSON.parse(buf.toString("utf8")) as Json;
+  if ("_bundle" in doc) throw new Error(`${src}: already has a _bundle key`);
+  delete doc.crosscheck_school_millage;
+  const levels = ((doc.closure as Json | undefined)?.levels ?? {}) as Record<string, Json>;
+  for (const l of Object.values(levels)) delete l.by_county;
+  return {
+    _bundle: {
+      about: "Public budgets by level of government for the app (D-357): a pruned copy of the fiscal output at the same JSON Pointers, values as stored. Built by app/scripts/build-fiscal.ts; checked against the source by the Rules Gate's number check.",
+      decision: "D-357",
+      source: { path: src, sha256: createHash("sha256").update(buf).digest("hex") },
+      dropped: DROPPED,
+    },
+    ...doc,
+  };
+}
+
+export const bundlePath = (abbr: string) => join(ROOT, "app", "public", "bundles", abbr, "fiscal.json");
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const check = process.argv.includes("--check");
+  const bad: string[] = [];
+  for (const s of FISCAL_BUNDLES) {
+    const text = JSON.stringify(buildFiscal(s.fips)) + "\n";
+    const out = bundlePath(s.abbr);
+    if (check) { if (!existsSync(out) || readFileSync(out, "utf8") !== text) bad.push(out); continue; }
+    writeFileSync(out, text);
+    console.log(`wrote app/public/bundles/${s.abbr}/fiscal.json (${Math.round(text.length / 1024)} KB) from validation/fiscal/fiscal_${s.fips}.json`);
+  }
+  if (check) {
+    if (bad.length) { console.error(`fiscal bundles differ from a fresh build: ${bad.join(", ")}; rerun node app/scripts/build-fiscal.ts`); process.exit(1); }
+    console.log("fiscal bundles current");
+  }
+}

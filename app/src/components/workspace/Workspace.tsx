@@ -44,6 +44,8 @@ import { Results, type CompareSide } from "./Results.tsx";
 import { GlobalSourcesToggle, PanelSources, SourcesContext } from "./Sources.tsx";
 import { areasFor, statesOf, type GFC, type WsGeo } from "./WorkspaceMap.tsx";
 import { RangesNote } from "../RangesNote.tsx";
+import { FiscalPanel } from "../FiscalPanel.tsx";
+import { parseFiscal, type FiscalBundle } from "../../../lib/fiscal.ts";
 
 const BASE = import.meta.env.BASE_URL;
 const ECONOMIES: Economy[] = ["typical", "expansion", "downturn"];
@@ -82,6 +84,8 @@ export function Workspace() {
   const [hero, setHero] = useState<HeroFile | null>(null);
   const [nhB, setNhB] = useState<Bundle | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [fiscal, setFiscal] = useState<FiscalBundle | null>(null);
+  const [fiscalErr, setFiscalErr] = useState<string | null>(null);
   const [allSources, setAllSources] = useState(false);
   useEffect(() => {
     const r = fetchReader(`${BASE}bundles/pa`);
@@ -94,6 +98,7 @@ export function Workspace() {
     fetchReader(`${BASE}bundles`).json("hero.json").then((x) => setHero(x as HeroFile)).catch(fail);
     fetchReader(`${BASE}hero`).json("geo.json").then((x) => setGeo(x as WsGeo)).catch(fail);
     loadBundle(fetchReader(`${BASE}bundles/nh/districts`)).then(setNhB).catch(fail);
+    r.json("fiscal.json").then((x) => setFiscal(parseFiscal(x))).catch((e: unknown) => setFiscalErr(String(e)));
   }, []);
   const lastYear = ws ? ws.forecast_years[ws.forecast_years.length - 1]! : 2031;
   const [rawView, setView] = useState<View>(() => parseView(window.location.search, 2031));
@@ -389,6 +394,12 @@ export function Workspace() {
           <Results answers={answers} choice={choice} policyLabel={policyLabel} kind={resolved.kind} forecast={forecast} w={st === "PA" ? wsE : null}
             economy={view.economy} area={name} years={fy} lots={lots} byEconomy={byEconomy} compare={compare} compareOptions={compareOptions} compareId={cmpId} onCompare={setCmp}
             accuracy={acc} district={district} scopeNote={view.geo.kind === "state" ? null : "This area's figure is its share of the statewide run (by county; districts split by where homes were built)."} />
+        </section>
+
+        <section className="ws-card ws-fiscal" id="ws-fiscal" aria-labelledby="ws-fiscal-title">
+          <h2 id="ws-fiscal-title" className="ws-h2">Public budgets for {name}{policyLabel ? `: ${policyLabel}` : ": current law"}</h2>
+          <FiscalPanel b={st === "PA" ? fiscal : null} file="app/public/bundles/pa/fiscal.json" stateName={st === "PA" ? "Pennsylvania" : "New Hampshire"} policy={view.policy}
+            geo={view.geo} yours={yours} economy={view.economy} loadError={st === "PA" ? fiscalErr : null} />
         </section>
 
         <section className="ws-card ws-map-card" aria-labelledby="ws-map-title">

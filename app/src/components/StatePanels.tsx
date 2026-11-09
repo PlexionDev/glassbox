@@ -13,6 +13,14 @@ import { BundleGate } from "./BundleGate.tsx";
 import { DistrictMap } from "./DistrictMap.tsx";
 import { readParam, writeParams } from "./url.ts";
 import { useStateIndex } from "./useAnswers.ts";
+import { FiscalPanel } from "./FiscalPanel.tsx";
+import { FISCAL_STATES, parseFiscal, scenarioFor, type FiscalBundle } from "../../lib/fiscal.ts";
+
+/** The public-budget scenarios a state page offers (current law and the five benchmarks). */
+const FISCAL_CHOICES: { id: string; label: string }[] = [
+  { id: "current", label: "Current law" }, { id: "adu", label: "ADU benchmark" }, { id: "middle", label: "Missing-middle benchmark" },
+  { id: "parking", label: "Parking benchmark" }, { id: "tod", label: "Transit-oriented benchmark" }, { id: "fees", label: "Fee benchmark" },
+];
 
 const BASE = import.meta.env.BASE_URL;
 const reader = fetchReader(`${BASE}bundles`);
@@ -30,7 +38,17 @@ export function StatePanels() {
   const [err, setErr] = useState<string | null>(null);
   const [chamber, setChamber] = useState<"house" | "senate">("house");
   const [allCounties, setAllCounties] = useState(false);
-  useEffect(() => writeParams({ state: abbr }), [abbr]);
+  const [fiscal, setFiscal] = useState<FiscalBundle | null>(null);
+  const [fiscalErr, setFiscalErr] = useState<string | null>(null);
+  const [fiscalPolicy, setFiscalPolicy] = useState<string>(() => readParam("budget") ?? "current");
+  useEffect(() => writeParams({ state: abbr, budget: fiscalPolicy === "current" ? null : fiscalPolicy }), [abbr, fiscalPolicy]);
+  useEffect(() => {
+    let live = true;
+    setFiscal(null); setFiscalErr(null);
+    const f = FISCAL_STATES[abbr];
+    if (f) reader.json(`${f}/fiscal.json`).then((x) => live && setFiscal(parseFiscal(x))).catch((e: unknown) => live && setFiscalErr(String(e)));
+    return () => { live = false; };
+  }, [abbr]);
   useEffect(() => {
     let live = true;
     setPanel(null); setErr(null);
@@ -99,6 +117,19 @@ export function StatePanels() {
               <tbody>{dists.map((d) => <tr key={d.district} title={citeText(p, d.five_year)}><th scope="row">{Number(d.district) || d.district}</th><td className="num">{formatCount(d.five_year.q[0])}</td><td className="num">{formatCount(d.five_year.q[1])}</td><td className="num">{formatCount(d.five_year.q[2])}</td></tr>)}</tbody>
             </table></div></details> : <p className="na">Districts: {NOT_AVAILABLE}</p>}
           <p className="step-note">{p.baseline.note}</p>
+        </section>
+
+        <section className="panel" aria-labelledby="fp-title" id="fiscal-panel">
+          <h2 id="fp-title">Public budgets: {p.state}</h2>
+          {FISCAL_STATES[p.abbr] ? <>
+            <label className="field">Policy{" "}
+              <select value={fiscalPolicy} onChange={(e) => setFiscalPolicy(e.target.value)} aria-label="Policy for public budgets">
+                {FISCAL_CHOICES.filter((c) => !fiscal || scenarioFor(fiscal, c.id)).map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+              </select>
+            </label>
+            {(fiscal || fiscalErr) ? <FiscalPanel b={fiscal} file={`app/public/bundles/${FISCAL_STATES[p.abbr]}/fiscal.json`} stateName={p.state} policy={fiscalPolicy} geo={{ kind: "state", id: null }} yours={false} economy="typical" loadError={fiscalErr} />
+              : <p aria-live="polite">Loading the public budgets.</p>}
+          </> : <FiscalPanel b={null} file="" stateName={p.state} policy="current" geo={{ kind: "state", id: null }} yours={false} economy="typical" />}
         </section>
 
         <section className="panel" aria-labelledby="dp-title" id="data-panel">

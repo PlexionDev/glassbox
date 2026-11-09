@@ -25,6 +25,7 @@ import { E191_NOTE } from "../scope.ts";
 import { forecastFor, type Cite, type Geo, type HistoryFile, type PolicyId, type WorkspaceFile } from "../workspace.ts";
 import { chartImage, chartSvg, type ChartSpec, type Palette, type Q } from "./chart.ts";
 import { bills, esc, I80, lit, prefix, Reader, year, type Block, type Doc, type N, type Seg } from "./doc.ts";
+import { FISCAL_TEXT, LEVELS, SENSITIVITIES, closureRows, fiscalView, type Cell, type FCite, type FiscalBundle, type Reading } from "../fiscal.ts";
 
 // ---------------------------------------------------------------- inputs
 
@@ -39,6 +40,8 @@ export interface Bundles {
   place: unknown; stplace: unknown;
   lit: { sources: { id: string; short: string; authors: string; year: number; title: string; venue: string | null; read?: unknown }[] };
   traps: { traps: { id: string; name: string; applies_to: string[]; address: { study?: string } }[] };
+  /** Public budgets (bundles/pa/fiscal.json, a pruned copy of validation/fiscal/fiscal_42.json; D-357). */
+  fiscal: FiscalBundle;
 }
 export interface OutView { geo: Geo; policy: PolicyId; economy: Economy; user: Settings }
 export type DocKind = "report" | "memo" | "summary" | "paper" | "bill" | "data";
@@ -61,6 +64,7 @@ export function sourcePaths(geo: Geo): Record<string, string> {
   return {
     ws: `${B}/pa/workspace.json`, hist: `${B}/pa/history.json`, ans: `${B}/pa/answers.json`, acc: `${B}/accuracy.json`, lv: `${B}/pa/levers.json`,
     bills: `${B}/pa/bills.json`, place: placePath(geo), stplace: `${B}/pa/places/state/42.json`, lit: "knowledge/econ-style/sources.json", traps: "knowledge/traps/catalog.json",
+    fiscal: `${B}/pa/fiscal.json`,
   };
 }
 
@@ -93,7 +97,7 @@ export interface Ctx {
 
 export function makeCtx(b: Bundles, v: OutView): Ctx {
   const paths = sourcePaths(v.geo);
-  const r = new Reader({ ws: b.ws, hist: b.hist, ans: b.ans, acc: b.acc, lv: b.lv, bills: b.bills, place: b.place, stplace: b.stplace, lit: b.lit, traps: b.traps }, paths);
+  const r = new Reader({ ws: b.ws, hist: b.hist, ans: b.ans, acc: b.acc, lv: b.lv, bills: b.bills, place: b.place, stplace: b.stplace, lit: b.lit, traps: b.traps, fiscal: b.fiscal }, paths);
   const ci = b.ans.choices.findIndex((c) => c.id === v.policy);
   const choice = v.policy === "current" ? null : b.ans.choices[ci] ?? null;
   const resolved = resolveLevers(b.lv, v.policy, v.user);
@@ -389,6 +393,95 @@ function docOf(c: Ctx, kind: DocKind, blocks: Block[]): Doc {
   return { kind, title: hd.title, sources: c.paths, banner: hd.banner, blocks: [...hd.lead, ...blocks] };
 }
 
+// ---------------------------------------------------------------- public budgets (D-357)
+
+/** A stored amount in dollars: three significant figures (whole dollars for a zero), anchored to the fiscal bundle. */
+function money(c: Ctx, ptr: string): N { return c.r.n("fiscal", ptr, (c.r.get("fiscal", ptr) as number) === 0 ? "int" : "sig3"); }
+function moneyRange(c: Ctx, f: FCite): Seg[] { return [money(c, `${f.ptr}/p50`), " (", money(c, `${f.ptr}/p10`), " to ", money(c, `${f.ptr}/p90`), ")"]; }
+function cellSegs(c: Ctx, x: Cell): Seg[] { return "fig" in x ? moneyRange(c, x.fig) : [x.text]; }
+const MONEY_CAPTION: Seg[] = ["Dollars a year once the homes are lived in: median, then the ", I80, " range."];
+
+function readingTable(c: Ctx, r: Reading, name: string): Block[] {
+  const cap: Seg[] = [r.label, r.isDefault ? " (default)" : "", `: ${r.plain}. `, ...MONEY_CAPTION];
+  if (r.note !== null) return [p(r.label, ": ", c.r.q("fiscal", `/scenarios/${esc(fiscalKey(c)!)}/state/by_attribution/net_new`), ".")];
+  return [{ b: "table", name, caption: cap, head: ["Level", "Revenue", "Costs", "Net for this level"],
+    rows: r.rows.map((x): Seg[][] => [[x.label], cellSegs(c, x.revenue), cellSegs(c, x.costs), cellSegs(c, x.net)]) }, ...(r.netNote ? [p(r.netNote)] : [])];
+}
+function fiscalKey(c: Ctx): string | null {
+  const v = fiscalView(c.b.fiscal, c.v.policy, c.v.geo, "Pennsylvania");
+  return v.ok ? v.scenario : null;
+}
+function closureSegs(c: Ctx): Seg[] {
+  const rows = closureRows(c.b.fiscal);
+  const tol = c.r.has("fiscal", "/closure/tolerance_all_revenue_form") ? [", each checked against ", c.r.n("fiscal", "/closure/tolerance_all_revenue_form", "pct", 0)] : [];
+  return ["Statewide, weighted by residents, revenue minus costs for the average existing home is ",
+    ...rows.flatMap((x, i): Seg[] => [i === 0 ? "" : i === rows.length - 1 ? " and " : ", ", c.r.n("fiscal", x.allPtr, "pct", 1), ` of all revenue for ${x.label.split(" (")[0]!.toLowerCase()}`]), ...tol, "."];
+}
+
+/**
+ * The "Public budgets" section: the same rules as the workspace panel (lib/fiscal.ts). Mode memo: a short table and
+ * one caveat line. Mode report: both readings, one-time amounts, what is counted, the biases and the consistency
+ * check. Mode paper: the report's section plus the statewide lines, the labelled sensitivities, every formula and
+ * every assumption with its label and source, and the stored cautions.
+ */
+export function fiscalBlocks(c: Ctx, mode: "memo" | "report" | "paper"): Block[] {
+  const v = fiscalView(c.b.fiscal, c.v.policy, c.v.geo, "Pennsylvania");
+  const out: Block[] = [h2("Public budgets")];
+  const flags: Block[] = [...(c.yours ? [p(FISCAL_TEXT.yours)] : []), ...(c.v.economy !== "typical" ? [p(FISCAL_TEXT.economy)] : [])];
+  if (!v.ok) return [...out, p(mode === "memo" ? FISCAL_TEXT.memoLine : FISCAL_TEXT.headline), p("Public budgets: ", v.why, ".")];
+  const sp = `/scenarios/${esc(v.scenario)}`;
+  if (mode === "memo") {
+    const [nn, gr] = v.readings as [Reading, Reading];
+    const pair = (x: Cell | undefined): Seg[] => (x ? cellSegs(c, x) : [NA]);
+    const rows = LEVELS.map(({ id }, i): Seg[][] => {
+      const a = nn.note === null ? nn.rows[i] : null, g = gr.rows[i]!;
+      return [[g.label], a ? pair(a.revenue) : ["not applied"], a ? pair(a.costs) : ["not applied"], nn.isDefault ? (a ? pair(a.net) : ["not applied"]) : pair(g.net), pair(g.revenue), pair(g.costs)];
+    });
+    return [...out, p(FISCAL_TEXT.memoLine), ...flags, { b: "table", name: "public-budgets", caption: [...MONEY_CAPTION.slice(0, 1), I80, " range. Net is for the default reading, level by level; there is no state net."],
+      head: ["Level", "Revenue, new residents only", "Costs, new residents only", `Net, ${nn.isDefault ? "new residents only" : "every occupant counted"}`, "Revenue, every occupant counted", "Costs, every occupant counted"], rows }];
+  }
+  out.push(p(FISCAL_TEXT.headline), ...flags);
+  if (v.homes) out.push(p("These amounts rest on ", c.r.n("fiscal", `${v.homes.ptr}/p50`), " homes (", I80, " range ", c.r.n("fiscal", `${v.homes.ptr}/p10`), " to ", c.r.n("fiscal", `${v.homes.ptr}/p90`), ") in ", v.area === "county" ? c.r.q("fiscal", `${v.base}/name`) : "Pennsylvania", " over five years (", c.r.q("fiscal", `${sp}/label`), "), drawn from the run's stored range, so they can differ slightly from the headline."));
+  out.push(p(FISCAL_TEXT.levels, " ", FISCAL_TEXT.state), p(FISCAL_TEXT.readings));
+  v.readings.forEach((r) => out.push(...readingTable(c, r, `public-budgets-${r.id.replace("_", "-")}`)));
+  if (v.countyRangesNote) out.push(p(v.countyRangesNote));
+  out.push({ b: "table", name: "public-budgets-one-time", caption: ["One-time revenue while the homes are built, dollars over the five years: median, then the ", I80, " range. Kept apart from the yearly amounts and not added to them."],
+    head: ["Level", "One-time revenue"], rows: v.oneTime.map((o): Seg[][] => [[o.label], cellSegs(c, o.cell)]) });
+  out.push(h3("What is counted and what is not"), p(FISCAL_TEXT.counted), p(FISCAL_TEXT.notCounted),
+    { b: "list", items: c.b.fiscal.not_available.map((_, j): Seg[] => [c.r.q("fiscal", `/not_available/${j}`)]) });
+  out.push(h3("Which way the remaining biases lean"), { b: "list", items: FISCAL_TEXT.biases.map((x): Seg[] => [x]) });
+  out.push(h3("Consistency check, not validation"), p(FISCAL_TEXT.check), p(...closureSegs(c)));
+  if (mode === "paper") {
+    if (v.lines.length) out.push({ b: "table", name: "public-budgets-lines", caption: ["Each revenue and cost line, statewide, default reading: median, then the ", I80, " range (dollars)."], head: ["Level", "Line", "Kind", "Dollars"],
+      rows: v.lines.map((l): Seg[][] => [[LEVELS.find((x) => x.id === l.level)!.label], [l.label], [l.kind === "one_time" ? "one time, five years" : l.kind === "revenue" ? "revenue a year" : "costs a year"], cellSegs(c, l.cell)]) });
+    out.push(h3("Sensitivities"), p("Each reading changes one stated choice; statewide revenue and costs a year by level, median, then the ", I80, " range (dollars)."));
+    out.push({ b: "table", name: "public-budgets-sensitivities", caption: ["Labelled sensitivities of the public budgets, statewide."], head: ["Reading", "What changes", "Level", "Revenue", "Costs"],
+      rows: v.sensitivities.flatMap((s) => s.rows.map((x): Seg[][] => [[SENSITIVITIES.find((y) => y.id === s.id)!.name], [c.r.q("fiscal", `${s.ptr}/label`)], [x.label], cellSegs(c, x.revenue), cellSegs(c, x.costs)])) });
+    out.push(h3("Formulas"), { b: "list", items: Object.keys(c.b.fiscal.formulas).map((k): Seg[] => [k.replace(/_/g, " "), ": ", c.r.q("fiscal", `/formulas/${esc(k)}`)]) });
+    out.push(h3("Assumptions and inputs"), { b: "table", name: "public-budgets-parameters", caption: ["Every parameter of the fiscal calculation, labelled measured, estimated or assumed, with its source."], head: ["Input", "Value", "Label", "Source or reason"],
+      rows: c.b.fiscal.parameters.map((x, j): Seg[][] => [[c.r.q("fiscal", `/parameters/${j}/id`)], paramSegs(c, j), [c.r.q("fiscal", `/parameters/${j}/label`)],
+        ([["source", x.source], ["citation", x.citation], ["why", x.why], ["note", x.note]] as const).filter(([, y]) => y).flatMap(([k], i): Seg[] => [i ? "; " : "", c.r.q("fiscal", `/parameters/${j}/${k}`)])]) });
+    out.push(h3("Cautions as stored"), { b: "list", items: c.b.fiscal.cautions.map((_, j): Seg[] => [c.r.q("fiscal", `/cautions/${j}`)]) },
+      p("Consistency check method: ", c.r.q("fiscal", "/closure/method")), p("Rebuild: ", c.r.q("fiscal", "/built_by"), "; source file checksum ", prefix(c.r, "fiscal", "/_bundle/source/sha256"), "."));
+  }
+  return out;
+}
+/** A parameter's value as anchored figures: a number, an estimate with its standard error, a distribution or a range. */
+function paramSegs(c: Ctx, j: number): Seg[] {
+  const x = c.b.fiscal.parameters[j]!;
+  const P = `/parameters/${j}`;
+  const ex = (ptr: string): N => c.r.n("fiscal", ptr, "exact");
+  const d = x.distribution as Record<string, unknown> | undefined;
+  if (d?.type === "triangular") return [ex(`${P}/distribution/min`), " to ", ex(`${P}/distribution/max`), ", most likely ", ex(`${P}/distribution/mode`), " (triangular)"];
+  if (d?.type === "uniform") return [ex(`${P}/distribution/min`), " to ", ex(`${P}/distribution/max`), " (uniform)"];
+  if (typeof x.value === "number") return [ex(`${P}/value`), ...(x.units ? [" ", c.r.q("fiscal", `${P}/units`)] : [])];
+  if (typeof x.est === "number") return [ex(`${P}/est`), ...(typeof x.se === "number" ? [" (standard error ", ex(`${P}/se`), ")"] : [])];
+  if (x.range && typeof x.range === "object" && "low" in (x.range as object)) return [ex(`${P}/range/low`), " to ", ex(`${P}/range/high`)];
+  if (typeof x.range === "string") return [c.r.q("fiscal", `${P}/range`)];
+  if (x.value && typeof x.value === "object") return Object.keys(x.value as object).flatMap((k, i): Seg[] => [i ? ", " : "", k.replace(/_/g, " "), " ", ex(`${P}/value/${esc(k)}`)]);
+  return ["see source"];
+}
+
 // ---------------------------------------------------------------- 1. district report
 
 export function districtReport(c: Ctx): Doc {
@@ -399,6 +492,7 @@ export function districtReport(c: Ctx): Doc {
     h2("If nothing changes"), p("The current-law path: ", ...range(c.fig(forecast(c)?.currentFive ?? null)), " over five years (", ...c.period, ")."), byYearTable(c, "path-by-year"),
     h2("With ", ...c.policy), ...(c.choice ? [p(...answerSegs(c)), fiveYearTable(c, "five-year"), ...funnelBlocks(c)] : [p("No bill selected: choose one in the workspace.")]),
     h2("Main drivers"), ...driversBlocks(c),
+    ...fiscalBlocks(c, "report"),
     ...limitsBlocks(c), ...caveatsFull(c), ...howMadeBlocks(c, false), ...ledgerBlocks(c),
   ]);
 }
@@ -412,6 +506,7 @@ export function briefingMemo(c: Ctx): Doc {
     h2("Bottom line"), p(...answerSegs(c)), ...caveatShort(c), ...confidenceBlock(c),
     h2("Key figures"), fiveYearTable(c, "key-figures"),
     h2("The policy"), ...desc, ...funnelBlocks(c),
+    ...fiscalBlocks(c, "memo"),
     h2("Questions staff may hear"), { b: "list", items: [
       ["Is this the number of homes the law allows? No. It is homes likely to be permitted over five years, relative to current law. The law allows far more than are likely built; the gap is costs, owners' choices, demand and time."],
       ["Does it count homes that would have been built anyway? No. Those are in the current-law path and are subtracted, on the same simulated futures."],
@@ -469,6 +564,7 @@ export function researchPaper(c: Ctx): Doc {
     if (ch.sensitivity_note) blocks.push(p("Missing-middle sensitivity: ", c.r.q("ans", `${base}/sensitivity_note`)));
   }
   blocks.push(...ledgerBlocks(c));
+  blocks.push(...fiscalBlocks(c, "paper"));
   const mech = ch ? MECHANISM[ch.scenario] ?? null : null;
   const accRows = accuracyFor(c.b.acc, mech);
   const accIdx = (kind: string, id: string) => c.b.acc.items.findIndex((i) => i.kind === kind && i.id === id);
