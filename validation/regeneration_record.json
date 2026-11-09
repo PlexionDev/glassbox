@@ -1,14 +1,13 @@
 {
  "decision": "D-362",
- "what": "Regeneration record (D-362): the published run files tied to a commit, the freeze-3.2 tag and the model code hash",
- "built_from_commit": "c66453e4254ee4fbf44e355a25c5f72437771fa6",
+ "what": "Regeneration record (D-362, D-363): the published run files tied to a commit, the freeze-3.3 tag and the model code hash",
+ "built_from_commit": "8f772d16a79a0456095051ac83e30c5b11960ff2",
  "model_code_sha256": "0cee953560435be1",
  "tag": {
-  "tag": "freeze-3.2",
-  "tag_commit": "2237fe22658a1078c89d64fd35ad0f4e1d70c0a8",
-  "checked": true,
-  "model_src_unchanged_since_tag": true,
-  "run_files_changed_since_tag": []
+  "tag": "freeze-3.3",
+  "tag_commit": null,
+  "checked": false,
+  "why": "tag not present in this clone"
  },
  "run_files": [
   {
@@ -165,7 +164,7 @@
   },
   {
    "file": "docs/generated/runs/lever_pins_42.json",
-   "sha256": "eb2e82816c2df4a5089445726f48cce88550800ee4b0e4e5a931fe70d3a6c182",
+   "sha256": "c7208d081e50a3b8d94e9a1424e1c759c92f4a23f6c38f3ab58f1a0e08e330c6",
    "run_id": null,
    "model_code_sha256": []
   },
@@ -259,15 +258,15 @@
   },
   {
    "file": "docs/generated/runs/nh.json",
-   "sha256": "32b76ff62e96a5855913568a897e4f5fc44513e6813825bda41e05665486e41e",
-   "run_id": "0df628db17d5",
+   "sha256": "0abcf2f67a37ff4482690ec990366f74df6a606e71e2d3f2df6f3707dd2f67a0",
+   "run_id": "8640cd9a96b2",
    "model_code_sha256": [
     "0cee953560435be1"
    ]
   },
   {
    "file": "docs/generated/runs/nh_lenses.json",
-   "sha256": "3868103f990ca87c656a275267b2be1659f65d897216feb9f26745ced84b3c24",
+   "sha256": "a18a5c485b22f87876d8d254947ad5b666e23009efb97278e24edd3642c162b8",
    "run_id": null,
    "model_code_sha256": []
   },
@@ -329,29 +328,29 @@
   },
   {
    "file": "docs/generated/runs/pa.json",
-   "sha256": "e849dca2503fd8d0818530c0f26e3087adfb966d98e99b1cc2409720773c1c59",
-   "run_id": "5a2697a73cbf",
+   "sha256": "744c13048d30c03598a62848a57686887d305e2cee27edfe3db3548a662fd06e",
+   "run_id": "fd366090b092",
    "model_code_sha256": [
     "0cee953560435be1"
    ]
   },
   {
    "file": "docs/generated/runs/pa_durability.json",
-   "sha256": "13363f99d6aa4d878e16cfaa342718c9cd5e6ee7e7076d0fe113590110743cb2",
+   "sha256": "182f717dc7be324f2672db8c43ebba5335b4625281cb4cb847be2c7a752f30f3",
    "run_id": null,
    "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/pa_hb2185.json",
-   "sha256": "ba4b43b6bb688130da20ed3bf80412ea9e6d9e403a035593353df77a74d88400",
-   "run_id": "49b4209e2cb2",
+   "sha256": "2df024407f632fa7a494475c99b6e241be0d2b768c7b293d8ab7b792e00cf4e3",
+   "run_id": "6c605f808c06",
    "model_code_sha256": [
     "0cee953560435be1"
    ]
   },
   {
    "file": "docs/generated/runs/pa_hb2185_reach_uncertain.json",
-   "sha256": "651ea41c3bc23a2a88af62874de5cf13b78135284c81a24c148a1432381834f8",
+   "sha256": "b1163d34244652c759621e847479664671ec024bf3b9914e2e4c13d174eadf22",
    "run_id": null,
    "model_code_sha256": [
     "0cee953560435be1"
@@ -359,30 +358,30 @@
   },
   {
    "file": "docs/generated/runs/pa_hb2186.json",
-   "sha256": "2789227f0568e46cccdf642c8ae51c48ce73374f0708374882a29d2cdb08dadf",
-   "run_id": "8d90aaa3818b",
+   "sha256": "eb68e47365dfb65450724bfed445472e8e0dcc63c548d95d93c74495fb2b21ba",
+   "run_id": "f5ea4c564839",
    "model_code_sha256": [
     "0cee953560435be1"
    ]
   },
   {
    "file": "docs/generated/runs/pa_lenses.json",
-   "sha256": "c9124593f82a7fc3e971c5cd3633ee4204970e8402b927a1c57e4e226388f248",
+   "sha256": "d8e1ff914afca04f2e3d4ac42b35cc52553adc9aaff10e89d16143d738586587",
    "run_id": null,
    "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/pa_levers.json",
-   "sha256": "8c24ae004cc5f52f987ec737bd7f4e2691547816755dc5849e45481e874985b9",
-   "run_id": "f57ba3a2a186",
+   "sha256": "39329751a41bd7a93155768aa0531a59f59d284e9b081730fc161460168af741",
+   "run_id": "d4fda47d457b",
    "model_code_sha256": [
     "0cee953560435be1"
    ]
   },
   {
    "file": "docs/generated/runs/pa_sb1346.json",
-   "sha256": "8bc0f6114ee51a609ff2cc1454e913cecf2cecd19f529ead1da58667cb27ec55",
-   "run_id": "d098bfc80b1c",
+   "sha256": "55b526e75f776e6d0dda73b3c7efa1b38a1e299583ce585eac8d5132e49a27e8",
+   "run_id": "b29649fc8020",
    "model_code_sha256": [
     "0cee953560435be1"
    ]

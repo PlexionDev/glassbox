@@ -65,7 +65,7 @@
 #                     answer and district bundles and their baseline and data panels (D-353)
 #   make accuracy-bundle  app/public/bundles/accuracy.json from the calibration card (D-350, D-362)
 #   make outputs-samples  the R14-checked output samples in docs/generated/outputs, then a check that they are current (D-352)
-#   make regeneration-record  validation/regeneration_record.json: published run hashes, model code hash, the freeze-3.2 tag
+#   make regeneration-record  validation/regeneration_record.json: published run hashes, model code hash, the freeze-3.3 tag (pending until cut at the merge; D-363)
 #                     (D-362); make test checks it
 # No API keys are needed for any target.
 

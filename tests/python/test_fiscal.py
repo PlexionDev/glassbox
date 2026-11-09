@@ -337,8 +337,11 @@ def _numbers_sha(out: dict) -> str:
 # D-358: the gross reading's yearly net per local level was added; every value stored before it is unchanged. Pinned at
 # 3c7ba2bf as a hash of the whole file; since D-361 changed caution and assumption wording only, the pin is on every
 # value that is not text (pointer and value), read from validation/fiscal/fiscal_<fips>.json as committed at c66453e4.
+# D-363: Pennsylvania's reform homes moved (the eligible-lot refit on the remaining parcel-truth rows), so its fiscal
+# amounts moved with them; the method is unchanged and Indiana's and Kansas's pins (whose fiscal runs did not change)
+# still hold. Pennsylvania re-pinned at the D-363 regeneration.
 OLD_NUMBERS_SHA = {
-    "42": "ec7fc76f2f7733d71fb8c7841633434a5c3933fc00260fe4fcd661b488d318f1",
+    "42": "9e5ac7f3cf056f3127fc3ef1cbb471a20e46c97c45dc458514a9223b2a357a41",
     "18": "a49feab281f14210f1f0ea04c1cd77d56c13389a1bb4412febf32c9c7cbe57b5",
     "20": "bda8935184e9064f56deda2d1b00f2fa67de1db031d101eec3cde14b93340451",
 }
@@ -362,8 +365,8 @@ def test_existing_values_unchanged_by_gross_net(st):
 # D-361: the cautions (pipeline/fiscal.py CAUTIONS) and the assumption wording (pipeline/fiscal_assumptions.yaml) changed;
 # every calculated number is byte-identical. Pinned: every value that is not text, with its pointer, in
 # validation/fiscal/fiscal_<fips>.json as committed at c66453e4 (before the wording change).
-NUMBERS_SHA_C66453E4 = {
-    "42": "0ddf2a52a403befb7e2de9c4db8b301e65d428d13a597a2c06e76393b4b03abc",
+NUMBERS_SHA_C66453E4 = {  # Pennsylvania re-pinned at the D-363 regeneration (its homes moved; see OLD_NUMBERS_SHA)
+    "42": "5050ec33ad53e1d6d106f4ad90aed8bd093807582b16f7f4f2ab14737a04e06b",
     "18": "a2262c39868ba5c396cbb8b8bd22d273084e282d594561623702bf5ad3ba3910",
     "20": "d12dbd82f3a0888f493a8caf7b5565fec50b663a4919976aed0572a7a3536892",
 }

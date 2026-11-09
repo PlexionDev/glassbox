@@ -66,9 +66,12 @@ def test_labels_counts_and_before_figures():
     d342 = doc["removed_d342"]["geoids"]
     assert d342 == ["42101"] == d["applied_d342"]["geoids"]
     assert sorted(doc["removed_d334"]["geoids"]) == sorted(d["removal_sets"]["c_next_version"]) == sorted(r["geoid"] for r in d["non_clear_rows"])
-    assert d["rows_total"] == len(truth) + len(d342) + len(d["removal_sets"]["c_next_version"]) == sum(d["counts"]["all"].values())
+    # D-363: rows whose host the source guard refuses and that no same-publisher copy could recover were dropped, and
+    # New York City's were held out; both are listed in the truth file's removed_d363 ledger (none is in Pennsylvania)
+    d363 = [r["geoid"] for k in ("dropped", "held_out") for r in doc["removed_d363"][k]["rows_detail"]]
+    assert d["rows_total"] == len(truth) + len(d342) + len(d["removal_sets"]["c_next_version"]) + len(d363) == sum(d["counts"]["all"].values())
     assert d["rows_pennsylvania"] == sum(1 for r in truth if r["state"] == "PA") + len(d342) + len(d["removal_sets"]["c_next_version"]) == sum(d["counts"]["pennsylvania"].values())
-    assert {r["geoid"] for r in d["clear_rows"]} == {r["geoid"] for r in truth} | set(d342)
+    assert {r["geoid"] for r in d["clear_rows"]} == {r["geoid"] for r in truth} | set(d342) | set(d363)
     assert set(d["removal_sets"]["a_restricted"]) == {r["geoid"] for r in d["non_clear_rows"] if r["terms_class"] == "restricted"}
     # D-302: (b) is the 16 rows that did not clear at the first review (the non-clear rows and the six read for D-302);
     # (c), the next version's removal set, is every row not clear after that reading
@@ -82,16 +85,14 @@ def test_labels_counts_and_before_figures():
     c = d["after"]["c_next_version"]
     flagged = [k for k, n in c["smallest_hide_one_state_pool_by_class"].items() if n == d["minimum_class_pool"]["value"]]
     assert len(flagged) == len(d["next_version"]["validation_flags"])
-    # D-334: the committed validation and assumptions are the refit without set (c), so they equal its "after" figures
+    # D-334: the refit without set (c) is this record's "after"; D-363 has since refitted the committed validation on the
+    # rows left after its own removal, so the committed figures are D-363's (assumptions/eligibility.yaml says so)
     v = json.loads((ROOT / "validation/eligible_lots_validation.json").read_text())
     b = d["after"]["c_next_version"]
-    assert b["lot_count_tuning_counties"] == v["counts"]["train"]
-    assert b["hide_one_county_typical_abs"]["all"] == v["lot_count"]["train_leave_one_out"]["all"]["typical_abs"]
-    assert b["hide_one_state_typical_abs"]["all"] == v["lot_count"]["train_hide_one_state"]["all"]["typical_abs"]
-    assert b["between_state_variance"] == v["lot_count"]["state_pooling"]["between_state_variance"]
-    params = {p["id"]: p["value"] for p in yaml.safe_load((ROOT / "assumptions/eligibility.yaml").read_text())["parameters"]}
+    assert b["lot_count_tuning_counties"] == 190 and v["counts"]["train"] == 72
+    params = {p["id"]: p for p in yaml.safe_load((ROOT / "assumptions/eligibility.yaml").read_text())["parameters"]}
     for c in ("rural", "suburban", "urban"):
-        assert b[f"eligible_k_{c}"] == params[f"eligible_k_{c}"]
+        assert "D-363" in params[f"eligible_k_{c}"]["source"] and f"{b[f'eligible_k_{c}']}" in params[f"eligible_k_{c}"]["rationale"]
     # scored locked units agree with the registered freeze-3 scores (their n only)
     f = json.loads((ROOT / "validation/final_accuracy.json").read_text())
     assert d["scored_locked_units_check"]["lot_count"] == f["eligible_lots"]["all"]["n"]

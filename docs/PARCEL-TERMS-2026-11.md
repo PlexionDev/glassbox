@@ -54,3 +54,26 @@ The 368 rows in scope: 338 the guard refuses today and 30 whose terms were uncle
 | Total in scope | 368 | 338 refused + 30 unclear |
 
 Of the 338 refused rows, 155 are recoverable (WI 72, WA 39, NJ 21, VT 14, CT 9) and 183 drop. Of the 30 unclear rows, 25 are recoverable (MD 24, DC 1) and 5 are held out (NYC).
+
+## Phases 2 and 3 (applied 2026-11-08, coordinator's rulings under D-363)
+
+**Rulings:** Hub exports stay excluded (a cache of a refused service). Connecticut counts: the publisher's CC0 on its own layer covers its own file; the empty licence field on the data.ct.gov record is disclosed. Massachusetts and New York City were checked once more through the guard before phase 2: MassGIS's server still answered robots with HTTP 502, so Massachusetts is dropped; New York City's robots.txt still could not be read, so it stays held out.
+
+**Phase 2 (data).** The five files were downloaded through `pipeline/http.py` only (`pipeline/parcel_truth_files.py download`; SHA-256 and download time in the release archive, sources `parcel_truth_wa`, `_vt`, `_wi`, `_ct`, `_nj`), plus the Census 2020 Vermont county subdivision list (town to county) and Connecticut's CAMA use-code columns (data.ct.gov `ibe8-9i3q`, only link, state use, description, occupancy and model). Each file's attribute table is read by `pipeline/fgdb.py` (standard library; attributes only, geometry never decoded) and counted by `pipeline/parcel_truth_count.py` with the original query's `where` clause, read from the row's `query_url` and evaluated by `pipeline/where_clause.py`, and the original county key; `tests/python/test_parcel_truth_files.py` checks that the clause and key applied are the recorded ones. Results are in `validation/parcel_truth_files/counts.json`; the truth rows carry `counted_from_file_d363`, and `removed_d363` lists every dropped and held-out row with its old counts.
+
+| State | Rows | File | Single-family parcels, file vs 2026-10-15 service |
+|---|---|---|---|
+| WA | 39 | `Current_Parcels.gdb.zip` (Geoportal) | equal in every county, lot bins and totals too |
+| NJ | 21 | `parcels_MOD4_Statewide.gdb.zip` (NJOGIS) | equal in every county, lot bins and totals too |
+| WI | 72 | `V12.0.0_Wisconsin_Parcels_2026_10.3_Uncompressed.zip` (SCO) | equal in every county; lot bins from the file's true area, a few lots per county move between bins |
+| VT | 14 | `SNAPSHOT_VTPARCELS_20260309.zip` (VCGI; older vintage, 2024 Grand List) | 214,308 vs 215,189 (0.4% fewer) |
+| CT | 9 | `2026_Parcel_Layer.zip` with the CAMA table (OPM) | 860,742 vs 849,721 (1.3% more; Western region 5.4%); parcel totals equal |
+
+**Phase 3 (model and outputs).** The eligible-lot validation is refitted on the 232 remaining rows (72 tuning counties in six states for the detached ratio), keeping the model forms freeze-3 chose; `eligible_k_rural` 0.9034 to 0.9912, `eligible_k_suburban` 0.9619 to 0.9630, `eligible_k_urban` 0.8906 to 0.9629 (two urban tuning counties left). Every published run, brief, block and bundle is remade; before-and-after figures for Pennsylvania, New Hampshire, Indiana, Kansas and Oklahoma are in `validation/accuracy/d363_before_after.json`. Current-law baselines are unchanged in all 51 published state runs.
+
+| Outcome | Rows | By state |
+|---|---|---|
+| Recovered from files | 155 | WI 72, WA 39, NJ 21, VT 14, CT 9 |
+| Kept, terms confirmed | 25 | MD 24, DC 1 |
+| Dropped | 183 | IN 92, OH 71, MA 14, UT 6 |
+| Held out | 5 | NY (New York City) 5 |

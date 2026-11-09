@@ -132,8 +132,9 @@ test("state data panels: a parking row and a zoning note everywhere; Indiana is 
   }
   const ind = parseStatePanel(read("app/public/bundles/in/state_panel.json"));
   assert.notEqual(ind.data_mode.label, "Full data");
-  assert.match(ind.data_mode.confidence, /zoning is assumed/);
-  assert.match(ind.data_mode.confidence, /Pennsylvania judgment values/);
+  // D-363: Indiana is thin data (its parcel rows were removed), so it carries the thin-data sentence
+  assert.equal(ind.data_mode.mode, "thin");
+  assert.match(ind.data_mode.confidence, /lots, lot room and zoning are borrowed or assumed/);
   const ks = parseStatePanel(read("app/public/bundles/ks/state_panel.json"));
   assert.equal(ks.laws.filter((l) => l.reach).length, 1);
   const says = register.find((r) => r.id === "KS-SB418-2026")!.claims.map((c) => c.primary_text_says).join(" ");

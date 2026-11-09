@@ -47,8 +47,10 @@ test("each panel reads the runs behind its committed answer bundle; the baseline
   }
 });
 
-test("data mode follows the stated rule: Indiana full; Kansas, Oklahoma and New Hampshire thin", () => {
-  const want: Record<string, string> = { IN: "full", KS: "thin", OK: "thin", NH: "thin" };
+// D-363: Indiana's parcel rows were removed (its host refuses the source guard and no same-publisher copy passes it),
+// so under the same rule it is thin data now, like Kansas, Oklahoma and New Hampshire.
+test("data mode follows the stated rule: Indiana, Kansas, Oklahoma and New Hampshire thin (Indiana since D-363)", () => {
+  const want: Record<string, string> = { IN: "thin", KS: "thin", OK: "thin", NH: "thin" };
   for (const s of PANEL_STATES) {
     const p = panel(s);
     assert.equal(p.data_mode.rule, RULE);
@@ -71,7 +73,7 @@ test("every data panel row says what is available, used, missing and how it was 
   }
   assert.match(panel("KS").data_panel.find((r) => r.id === "zoning")!.filled, /assumed/);
   assert.match(panel("NH").data_panel.find((r) => r.id === "zoning")!.filled, /borrowed/);
-  assert.match(panel("IN").data_panel.find((r) => r.id === "eligible_lots")!.filled, /measured/);
+  assert.match(panel("IN").data_panel.find((r) => r.id === "eligible_lots")!.filled, /borrowed/);  // D-363: no measured lots left
 });
 
 test("laws: Kansas SB 418 as its own lines, never added to the path; states without a law say not available", () => {
