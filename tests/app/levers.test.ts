@@ -157,6 +157,18 @@ test("accuracy: rows for the policy's kind of reform and, always, the two failed
   assert.match(accuracyFor(acc, "tod").none ?? "", /No past/);
 });
 
+test("accuracy record (D-362): tuning cases apart from confirmatory ones, every check with its scored years, the post-freeze tests present", () => {
+  const all = accuracyFor(acc, "missing_middle");
+  const tuning = all.record.filter((r) => r.role === "tuning");
+  assert.deepEqual(tuning.map((r) => r.id).sort(), ["austin_home_2023", "ca_adu_2017", "houston_lot_size_2013", "mpls_2040_2019", "nh_adu_2017", "portland_rip_2020"]);
+  assert.ok(tuning.every((r) => !r.confirmatory), "a tuning case is never counted as a test");
+  assert.deepEqual(all.tests.map((r) => r.id), ["E-188", "E-189", "E-191"]);
+  assert.ok(all.record.every((r) => r.window.length > 0), "every check states the years it scored");
+  assert.ok(all.rows.every((r) => r.role && r.window), "every panel row carries its role and window");
+  assert.equal(all.record.find((r) => r.id === "grand_rapids_housing_now_2018")?.inside, true, "Grand Rapids fell inside its 80% range");
+  assert.match(all.record.find((r) => r.id === "E-189")?.benchmark ?? "", /no simple-benchmark arm/);
+});
+
 test("lever extract equals a rebuild from the stored runs (when outputs/levers is present)", { skip: existsSync(join(ROOT, "outputs", "levers")) && readdirSync(join(ROOT, "outputs", "levers")).length ? false : "lever runs not present (app/scripts/lever-grid.ts)" }, async () => {
   const { buildLevers } = await import("../../app/scripts/build-levers.ts");
   assert.deepEqual(JSON.parse(JSON.stringify(buildLevers(join(ROOT, "outputs")))), lv);

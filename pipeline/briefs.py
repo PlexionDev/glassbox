@@ -527,9 +527,11 @@ SCEN = {
         "name": "the missing-middle benchmark", "title": "Missing-middle benchmark", "sens": "middle",
         "defn": lambda c, r, i: [Lit("def", "2–6"), " homes per building on lots now restricted to single-family use, up to ",
                               Lit("def", "3 stories"), ", with setbacks and lot coverage not binding; current parking rules apply"],
-        "why": "Lots now zoned for single-family homes only, times the share where a small multi-home building pays off, "
-               "times the permitting rate observed in Portland after its Residential Infill Project, less homes that "
-               "would have been built anyway.",
+        # D-362: no small multi-home building pays off on its own in the developer-choice layer (Model and Assumptions
+        # limit 56), so the observed rate, not a pay-off share, carries the estimate
+        "why": "Lots now zoned for single-family homes only, times the permitting rate observed in Portland after its "
+               "Residential Infill Project, less homes that would have been built anyway; in the model's builder-return "
+               "layer no small multi-home building pays off on its own.",
         "skeptic": "Early results after Portland's and Minneapolis's reforms show small multi-home buildings arriving "
                    "slowly. The estimate uses an observed permitting rate rather than the number of lots that become eligible.",
     },

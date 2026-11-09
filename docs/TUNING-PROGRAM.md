@@ -94,7 +94,7 @@ Priority by impact on results (from sensitivity):
 4. Austin HOME phases 1–2; the other of Minneapolis/Portland; New Hampshire 2017 ADU (directional)
 **Two comparisons per case:**
 - **Forecast vs outcome:** did the as-of forecast contain what happened?
-- **Model effect vs estimated actual effect:** estimate the reform's real effect with sibling-blend synthetic control and Callaway–Sant'Anna DiD (event-study charts, pre-trend checks), then compare to the model's effect.
+- **Model effect vs estimated actual effect:** estimate the reform's real effect with sibling-blend synthetic control and a single-unit mean-change difference-in-differences against equal-weighted donors (event-study charts, pre-trend checks; not the Callaway and Sant'Anna group-time estimator, D-362), then compare to the model's effect.
   - *Methods note (E-107, D-147):* single-case estimates are also run pooled by reform type (ADU; missing middle; lot size) on national county donors with the longest post windows the outcome years allow (pipeline/e107_pooled.py): synthetic control with 25 preselected donors per treated county, stacked DiD, and placebo permutation across placebo units of the treated unit's kind and fake dates. Separation = p ≤ 0.10 and outside the placebo 90% band in both variants. Result: no pool or case separates; all stay inconclusive.
 **Placebos:** fake reform dates and untreated places for every case.
 

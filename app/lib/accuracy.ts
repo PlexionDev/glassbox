@@ -5,10 +5,12 @@
  * What: picks the rows that test the selected policy's kind of reform (the display rules' mechanism list: ADU, missing
  *       middle, parking, transit, fees) and always the two blind tests, both of which failed, so the screen never shows
  *       only the cases that went well. Every value is read as stored. Plain words replace the card's internal labels.
+ *       D-362: every row also carries its role (tuned on the case, or scored once), the years it scored and its stored
+ *       simple benchmark, and the post-freeze tests (E-188, E-189, E-191) come back as `tests`.
  * Inputs/outputs: plain JSON values; no I/O.
  */
 export interface Trio { p10: number; p50: number; p90: number }
-export interface AccuracyItem { kind: "retrocast" | "blind" | "episode" | "note"; id: string; ptr: string; value: Record<string, unknown> }
+export interface AccuracyItem { kind: "retrocast" | "blind" | "episode" | "note" | "record"; id: string; ptr: string; value: Record<string, unknown> }
 export interface AccuracyFile { about: string; decision: string; source: { path: string; sha256: string; approved: string }; items: AccuracyItem[] }
 
 export type Mechanism = "adu" | "missing_middle" | "parking" | "tod" | "fees";
@@ -28,6 +30,36 @@ export const MECHANISM_LABEL: Record<Mechanism, string> = {
 export interface AccuracyRow {
   id: string; kind: "past reform, tuning" | "blind test" | "held-out reform"; what: string; forecast: Trio | null; actual: number | null;
   inside: boolean | null; verdict: string; plain: string; ptr: string;
+  /** D-362, from the card's accuracy record: tuning or confirmatory, the years scored, the stored simple benchmark. */
+  role?: Role; window?: string; benchmark?: string | null;
+}
+/** D-362: a check's role. Tuning cases are in-sample; the other roles are scored once on outcomes not used to set the model. */
+export type Role = "tuning" | "held_out" | "blind" | "confirmation" | "development";
+export const ROLE_LABEL: Record<Role, string> = {
+  tuning: "tuned on this case (in-sample)", held_out: "held out, scored once", blind: "blind test, scored once",
+  confirmation: "post-freeze test, scored once", development: "development only, decides nothing",
+};
+/** D-362: a check from the card's accuracy record (every check, the post-freeze tests E-188, E-189 and E-191 included). */
+export interface RecordRow { id: string; role: Role; confirmatory: boolean; kind: string; window: string; inside: boolean | null; verdict: string; benchmark: string | null; ptr: string }
+
+/** The scored years in words ("2018 to 2019"), or the stored window text. */
+export function windowText(v: Record<string, unknown>): string {
+  if (typeof v.scored_first === "number" && typeof v.scored_last === "number") return v.scored_first === v.scored_last ? String(v.scored_first) : `${v.scored_first} to ${v.scored_last}`;
+  return typeof v.scored_window === "string" ? v.scored_window : "";
+}
+function benchmarkText(v: Record<string, unknown>): string | null {
+  const b = v.naive_benchmark as { what?: unknown; reading?: unknown } | undefined;
+  if (!b) return null;
+  return typeof b.reading === "string" ? `${String(b.what)}: ${b.reading}` : String(b.what ?? "") || null;
+}
+/** Every check in the card's accuracy record, tuning rows first and marked, so they are never read as tests. */
+export function accuracyRecord(f: AccuracyFile): RecordRow[] {
+  return f.items.filter((i) => i.kind === "record").map((it): RecordRow => {
+    const v = it.value, role = v.role as Role;
+    return { id: it.id, role, confirmatory: role !== "tuning" && role !== "development", kind: String(v.kind ?? ""), window: windowText(v),
+      inside: typeof v.inside_80pct === "boolean" ? v.inside_80pct : null, verdict: String(v.verdict ?? (v.inside_80pct === true ? "inside the 80% range" : v.inside_80pct === false ? "outside the 80% range" : "")),
+      benchmark: benchmarkText(v), ptr: it.ptr };
+  });
 }
 const trio = (x: unknown): Trio | null => x && typeof x === "object" && "p50" in (x as object) ? x as Trio : null;
 const num = (x: unknown) => typeof x === "number" ? x : null;
@@ -38,7 +70,7 @@ export function direction(f: Trio | null, actual: number | null): string {
   return f.p50 > actual ? "The median ran high." : f.p50 < actual ? "The median ran low." : "The median matched.";
 }
 
-export function accuracyFor(f: AccuracyFile, mech: Mechanism | null): { rows: AccuracyRow[]; blind: AccuracyRow[]; notes: Record<string, Record<string, unknown>>; none: string | null } {
+export function accuracyFor(f: AccuracyFile, mech: Mechanism | null): { rows: AccuracyRow[]; blind: AccuracyRow[]; notes: Record<string, Record<string, unknown>>; none: string | null; record: RecordRow[]; tests: RecordRow[] } {
   const notes = Object.fromEntries(f.items.filter((i) => i.kind === "note").map((i) => [i.id, i.value]));
   const rows: AccuracyRow[] = [];
   if (mech) {
@@ -62,7 +94,14 @@ export function accuracyFor(f: AccuracyFile, mech: Mechanism | null): { rows: Ac
       verdict: String(v.verdict ?? "").startsWith("FAIL") ? "failed" : String(v.verdict ?? ""), plain: String(v.summary ?? ""), ptr: it.ptr };
   });
   const none = mech && rows.length === 0 ? `No past ${MECHANISM_LABEL[mech]} reform has been scored for this kind of result.` : null;
-  return { rows, blind, notes, none };
+  // D-362: each row carries its role, scored window and stored benchmark from the accuracy record (by case id)
+  const record = accuracyRecord(f);
+  for (const r of [...rows, ...blind]) {
+    const x = record.find((y) => y.id === r.id);
+    if (x) Object.assign(r, { role: x.role, window: x.window, benchmark: x.benchmark });
+  }
+  const tests = record.filter((x) => x.id.startsWith("E-"));
+  return { rows, blind, notes, none, record, tests };
 }
 
 /** Plain name for a case id (shown on screen; the id stays in the sources view). */
