@@ -42,7 +42,7 @@ export function Assumptions({ choice, run, onShowMath }: { choice: Choice; run: 
               const end: End = pinned?.id === r.id ? pinned.end : "central";
               return (
                 <tr key={r.id} className={v !== null ? "row-pinned" : undefined}>
-                  <th scope="row">{r.label}{r.variance_share !== undefined && <span className="text-small"> (about {Math.round(r.variance_share * 100)}% of the variance)</span>}</th>
+                  <th scope="row">{r.label}{r.variance_share !== undefined && <span className="text-small"> (about {Math.round(r.variance_share * 100)}%: share explained by a straight-line fit, squared correlation; it understates factors that act together)</span>}</th>
                   <td><span className="badge">{r.evidence}</span></td>
                   <td className="num">{sig(r.low_value)} to {sig(r.high_value)}</td>
                   <td>
