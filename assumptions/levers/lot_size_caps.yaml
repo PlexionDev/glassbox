@@ -1,4 +1,4 @@
-version: lever-lot-size-caps-v2
+version: lever-lot-size-caps-v3
 # P1 lever 2, statewide minimum-lot-size caps / starter homes (E-079, D-114). Read ONLY when cli/run.ts gets
 # --lot-size-cap tx_sb15|me_ld1829|ks_sb418|id_s1352; this sub-folder is not loaded with assumptions/*.yaml, so no
 # other run changes. Statute terms (caps, coverage) come from validation/statute_register.json, verified or corrected
@@ -199,94 +199,94 @@ parameters:
   # Lot-size shares (M1): lots of at least twice the cap, by density class (D-046), p10 / p50 / p90 across truth counties.
   - id: lsc_share_ge_6000_rural
     label: "Share of single-family lots of at least 6,000 sq ft (splittable at a 3,000 sq ft cap), rural counties"
-    value: 0.89
-    distribution: { type: triangular, min: 0.809, mode: 0.89, max: 0.952 }
+    value: 0.905
+    distribution: { type: triangular, min: 0.802, mode: 0.905, max: 0.956 }
     units: share of single-family detached lots
-    source: Parcel lot-size bins, 113 rural truth counties (training split), log-interpolated within bins
+    source: Parcel lot-size bins, 37 rural truth counties (training split), log-interpolated within bins
     citation: validation/lot_size_cap_bins.json
     rationale: Range = p10 / p50 / p90 across counties.
     evidence: derived
-    last_reviewed: 2026-10-17
+    last_reviewed: 2026-11-08
   - id: lsc_share_ge_6000_suburban
     label: "Share of single-family lots of at least 6,000 sq ft, suburban counties"
-    value: 0.86
-    distribution: { type: triangular, min: 0.765, mode: 0.86, max: 0.934 }
+    value: 0.888
+    distribution: { type: triangular, min: 0.765, mode: 0.888, max: 0.949 }
     units: share of single-family detached lots
-    source: Parcel lot-size bins, 76 suburban truth counties (training split)
+    source: Parcel lot-size bins, 38 suburban truth counties (training split)
     citation: validation/lot_size_cap_bins.json
     rationale: Range = p10 / p50 / p90 across counties.
     evidence: derived
-    last_reviewed: 2026-10-17
+    last_reviewed: 2026-11-08
   - id: lsc_share_ge_6000_urban
     label: "Share of single-family lots of at least 6,000 sq ft, urban counties"
-    value: 0.734
-    distribution: { type: triangular, min: 0.235, mode: 0.734, max: 0.856 }
+    value: 0.891
+    distribution: { type: triangular, min: 0.78, mode: 0.891, max: 0.955 }
     units: share of single-family detached lots
-    source: Parcel lot-size bins, 8 urban truth counties (training split; few counties, low confidence)
+    source: Parcel lot-size bins; D-363 fallback, two urban truth counties (Maryland) left, so all 77 training truth counties of every class (the national distribution; it leans to larger lots than urban counties have)
     citation: validation/lot_size_cap_bins.json
     rationale: Range = p10 / p50 / p90 across counties.
     evidence: derived
-    last_reviewed: 2026-10-17
+    last_reviewed: 2026-11-08
   - id: lsc_share_ge_10000_rural
     label: "Share of single-family lots of at least 10,000 sq ft (splittable at a 5,000 sq ft cap), rural counties"
-    value: 0.718
-    distribution: { type: triangular, min: 0.576, mode: 0.718, max: 0.853 }
+    value: 0.783
+    distribution: { type: triangular, min: 0.509, mode: 0.783, max: 0.89 }
     units: share of single-family detached lots
-    source: Parcel lot-size bins, 113 rural truth counties (training split)
+    source: Parcel lot-size bins, 37 rural truth counties (training split)
     citation: validation/lot_size_cap_bins.json
     rationale: Range = p10 / p50 / p90 across counties.
     evidence: derived
-    last_reviewed: 2026-10-17
+    last_reviewed: 2026-11-08
   - id: lsc_share_ge_10000_suburban
     label: "Share of single-family lots of at least 10,000 sq ft, suburban counties"
-    value: 0.648
-    distribution: { type: triangular, min: 0.484, mode: 0.648, max: 0.839 }
+    value: 0.734
+    distribution: { type: triangular, min: 0.481, mode: 0.734, max: 0.855 }
     units: share of single-family detached lots
-    source: Parcel lot-size bins, 76 suburban truth counties (training split)
+    source: Parcel lot-size bins, 38 suburban truth counties (training split)
     citation: validation/lot_size_cap_bins.json
     rationale: Range = p10 / p50 / p90 across counties.
     evidence: derived
-    last_reviewed: 2026-10-17
+    last_reviewed: 2026-11-08
   - id: lsc_share_ge_10000_urban
     label: "Share of single-family lots of at least 10,000 sq ft, urban counties"
-    value: 0.418
-    distribution: { type: triangular, min: 0.064, mode: 0.418, max: 0.513 }
+    value: 0.75
+    distribution: { type: triangular, min: 0.488, mode: 0.75, max: 0.872 }
     units: share of single-family detached lots
-    source: Parcel lot-size bins, 8 urban truth counties (training split; low confidence)
+    source: Parcel lot-size bins; D-363 fallback, two urban truth counties (Maryland) left, so all 77 training truth counties of every class (the national distribution; it leans to larger lots than urban counties have)
     citation: validation/lot_size_cap_bins.json
     rationale: Range = p10 / p50 / p90 across counties.
     evidence: derived
-    last_reviewed: 2026-10-17
+    last_reviewed: 2026-11-08
   - id: lsc_share_ge_20000_rural
     label: "Share of single-family lots of at least 20,000 sq ft (splittable at a 10,000 sq ft cap), rural counties"
-    value: 0.526
-    distribution: { type: triangular, min: 0.391, mode: 0.526, max: 0.675 }
+    value: 0.604
+    distribution: { type: triangular, min: 0.34, mode: 0.604, max: 0.727 }
     units: share of single-family detached lots
-    source: Parcel lot-size bins, 113 rural truth counties (training split)
+    source: Parcel lot-size bins, 37 rural truth counties (training split)
     citation: validation/lot_size_cap_bins.json
     rationale: Range = p10 / p50 / p90 across counties.
     evidence: derived
-    last_reviewed: 2026-10-17
+    last_reviewed: 2026-11-08
   - id: lsc_share_ge_20000_suburban
     label: "Share of single-family lots of at least 20,000 sq ft, suburban counties"
-    value: 0.426
-    distribution: { type: triangular, min: 0.297, mode: 0.426, max: 0.646 }
+    value: 0.501
+    distribution: { type: triangular, min: 0.302, mode: 0.501, max: 0.688 }
     units: share of single-family detached lots
-    source: Parcel lot-size bins, 76 suburban truth counties (training split)
+    source: Parcel lot-size bins, 38 suburban truth counties (training split)
     citation: validation/lot_size_cap_bins.json
     rationale: Range = p10 / p50 / p90 across counties.
     evidence: derived
-    last_reviewed: 2026-10-17
+    last_reviewed: 2026-11-08
   - id: lsc_share_ge_20000_urban
     label: "Share of single-family lots of at least 20,000 sq ft, urban counties"
-    value: 0.223
-    distribution: { type: triangular, min: 0.015, mode: 0.223, max: 0.286 }
+    value: 0.537
+    distribution: { type: triangular, min: 0.302, mode: 0.537, max: 0.699 }
     units: share of single-family detached lots
-    source: Parcel lot-size bins, 8 urban truth counties (training split; low confidence)
+    source: Parcel lot-size bins; D-363 fallback, two urban truth counties (Maryland) left, so all 77 training truth counties of every class (the national distribution; it leans to larger lots than urban counties have)
     citation: validation/lot_size_cap_bins.json
     rationale: Range = p10 / p50 / p90 across counties.
     evidence: derived
-    last_reviewed: 2026-10-17
+    last_reviewed: 2026-11-08
 
   # Infrastructure (coverage conditions mapped to density classes): public sewer and water.
   - id: lsc_sewered_share_urban

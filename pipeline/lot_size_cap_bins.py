@@ -32,6 +32,9 @@ BINS = [("lt_0115", 1_000 / SQFT_PER_ACRE, 0.115), ("b0115_025", 0.115, 0.25), (
 THRESHOLDS_SQFT = [6_000, 10_000, 20_000]
 CAPS_SQFT = [3_000, 5_000, 10_000]  # the statutory caps; a split needs a lot of at least twice the cap
 MAX_HOMES = 4  # homes per split lot, capped as in the Houston case (ls_max_homes_per_split_lot)
+# D-363: a density class with fewer truth counties than this (urban: two after the rows no copy could recover were
+# dropped) takes its ranges from every training county of all classes, the national distribution, and says so.
+MIN_CLASS_COUNTIES = 5
 
 
 def share_at_least(bins: dict, sqft: float) -> float:
@@ -78,11 +81,13 @@ def main() -> None:
     out = {"description": __doc__.split("Usage:")[0].strip(), "source": "validation/eligible_lots_truth.json",
            "decision": "D-114", "experiment": "E-079", "thresholds_sqft": THRESHOLDS_SQFT, "by_class": {}}
     for cls, _, _ in eligible_lots.DENSITY_CLASSES:
-        rows = [p for p in pts if p["class"] == cls]
+        own = [p for p in pts if p["class"] == cls]
+        rows = own if len(own) >= MIN_CLASS_COUNTIES else pts
         shares = {t: [share_at_least(truth[p["geoid"]]["lot_bins_acres"], t) for p in rows] for t in THRESHOLDS_SQFT}
         out["by_class"][cls] = {
             "n": len(rows),
             "states": sorted({p["state"] for p in rows}),
+            **({} if rows is own else {"fallback": f"D-363: {len(own)} {cls} truth counties ({', '.join(sorted({p['state'] for p in own}))}), fewer than {MIN_CLASS_COUNTIES}; ranges from all {len(pts)} training counties of every class"}),
             **{f"ge_{t}": {"p10": round(quantile(v, 0.1), 3), "p50": round(quantile(v, 0.5), 3), "p90": round(quantile(v, 0.9), 3)}
                for t, v in shares.items() if v},
             **{f"homes_per_split_lot_cap_{c}": {q: round(quantile([homes_per_split_lot(truth[p["geoid"]]["lot_bins_acres"], c) for p in rows], x), 2)

@@ -52,28 +52,28 @@ hosts:
   # datasets the guard refuses or whose terms were unclear. Terms read through the guard on 2026-11-08 (US Eastern;
   # validation/parcel_terms/evidence.json). Recorded so the guard can judge them; no data was read in phase 1.
   - host: geoapps.nj.gov
-    used_by: "D-363 phase 2 (pending): NJ truth rows from NJOGIS's own statewide download, parcels_MOD4_Statewide.gdb.zip"
+    used_by: "D-363 phase 2 (pipeline/parcel_truth_files.py): NJ truth rows from NJOGIS's own statewide download, parcels_MOD4_Statewide.gdb.zip"
     terms_basis: "NJOGIS item licence (as is; acknowledgement of NJOGIS requested) and the nj.gov Legal Statement: 'anyone may view, copy or distribute State information found here without obligation to the State' (www.nj.gov/nj/legal.shtml, read 2026-11-08); robots checked by the guard"
   - host: maps.nj.gov
-    used_by: "D-363 phase 2 (pending): NJ truth count queries on NJOGIS's own server (Framework/Cadastral/MapServer/0, Parcels and MOD-IV Composite of New Jersey)"
+    used_by: "D-363 phase 2 (pipeline/parcel_truth_files.py): NJ truth count queries on NJOGIS's own server (Framework/Cadastral/MapServer/0, Parcels and MOD-IV Composite of New Jersey)"
     terms_basis: "as geoapps.nj.gov above (same NJOGIS dataset and licence, ArcGIS item 852937c223e94fcf8e167a23b500935d, read 2026-11-08); robots checked by the guard"
   - host: archives.vcgi.vermont.gov
-    used_by: "D-363 phase 2 (pending): VT truth rows from VCGI's own parcel snapshot file (SNAPSHOT_VTPARCELS_20260309.zip)"
+    used_by: "D-363 phase 2 (pipeline/parcel_truth_files.py): VT truth rows from VCGI's own parcel snapshot file (SNAPSHOT_VTPARCELS_20260309.zip)"
     terms_basis: "VCGI item licence: a planning-purposes and no-warranty disclaimer, no limit on use or redistribution (ArcGIS item 09cf47e1cf82465e99164762a04f3ce6, read 2026-11-08); robots checked by the guard"
   - host: web.s3.wisc.edu
-    used_by: "D-363 phase 2 (pending): WI truth rows from the State Cartographer's Office V12 statewide parcel file (V12.0.0_Wisconsin_Parcels_2026_10.3_Compressed.zip)"
+    used_by: "D-363 phase 2 (pipeline/parcel_truth_files.py): WI truth rows from the State Cartographer's Office V12 statewide parcel file (V12.0.0_Wisconsin_Parcels_2026_10.3_Uncompressed.zip)"
     terms_basis: "Wisconsin State Cartographer's Office, Statewide Parcel Map Initiative: 'This data is provided free of charge' with a no-warranty statement (www.sco.wisc.edu/parcels/data/, read 2026-11-08); item licence 'free for public consumption'; robots checked by the guard"
   - host: data.ct.gov
-    used_by: "D-363 phase 2 (pending): CT truth rows from the CT GIS Office's 2026 parcel layer file attached to data.ct.gov dataset ibe8-9i3q"
+    used_by: "D-363 phase 2 (pipeline/parcel_truth_files.py): CT truth rows from the CT GIS Office's 2026 parcel layer file attached to data.ct.gov dataset ibe8-9i3q and the use-code columns of the same dataset's CAMA table (link, state_use, state_use_description, occupancy, model only)"
     terms_basis: "CC0 (licence field of the CT GIS Office's own Connecticut CAMA and Parcel Layer item 82a733423a244c43a9d4bf552954cea9, read 2026-11-08); the data.ct.gov record names the Office of Policy and Management and leaves its licence field empty; robots checked by the guard"
   - host: mdgeodata.md.gov
-    used_by: "D-363 phase 2 (pending): MD truth count queries on the original MD iMAP layer (PlanningCadastre/MD_PropertyData/MapServer/0)"
+    used_by: "D-363 phase 2 (pipeline/parcel_truth_files.py): MD truth count queries on the original MD iMAP layer (PlanningCadastre/MD_PropertyData/MapServer/0)"
     terms_basis: "MD iMAP item licence: 'can be freely distributed as long as the metadata entry is not modified or deleted', derived data to acknowledge the State of Maryland (item 042c633a05df48fa8561f245fccdd750); opendata.maryland.gov lists the layer as Public Domain (8dzc-9xpq); both read 2026-11-08; robots checked by the guard"
   - host: maps2.dcgis.dc.gov
-    used_by: "D-363 phase 2 (pending): DC truth count query on the original DC GIS layer (Property_and_Land_WebMercator/MapServer/40)"
+    used_by: "D-363 phase 2 (pipeline/parcel_truth_files.py): DC truth count query on the original DC GIS layer (Property_and_Land_WebMercator/MapServer/40)"
     terms_basis: "CC BY 4.0: the layer's own metadata (MapServer/40/metadata, useLimit) and the DCGISopendata item 1f6708b1f3774306bef2fa81e612a725, read 2026-11-08; robots checked by the guard"
   - host: data.cityofnewyork.us
-    used_by: "D-363 phase 2 (pending): NYC truth count query on the original NYC Open Data PLUTO dataset (64uk-42ks)"
+    used_by: "D-363 phase 2 (pipeline/parcel_truth_files.py): NYC truth count query on the original NYC Open Data PLUTO dataset (64uk-42ks)"
     terms_basis: "NYC Open Data FAQ: 'There are no restrictions on the use of Open Data.' (www.nyc.gov/opendata/get-started/FAQs, read 2026-11-08); robots checked by the guard (unavailable on 2026-11-08, URLError; no read until it answers)"
 
 # Per-dataset terms rows (Part C parcel coverage audit, D-290 decision 3, approved D-297). Config only: the guard
@@ -1045,7 +1045,7 @@ datasets:
     terms_quote: 'anyone may view, copy or distribute State information found here without obligation to the State'
     terms_basis: 'read through the source guard, validation/parcel_terms/evidence.json'
     guard_verdict: 'robots and AI-agent rule allow both URLs (2026-11-08); host basis recorded above'
-    ruling: 'D-363 phase 1: copy found and terms recorded; not downloaded; phase 2 decides use'
+    ruling: 'D-363: copy found and terms recorded (phase 1); counts rebuilt from it (phase 2, validation/parcel_truth_files/counts.json)'
     allowed: true
   - dataset: WA-truth-geoportal-current-parcels-gdb
     state: WA
@@ -1061,7 +1061,7 @@ datasets:
     terms_quote: 'makes these data and services available as a convenience to the public'
     terms_basis: 'read through the source guard, validation/parcel_terms/evidence.json'
     guard_verdict: 'guard allows (2026-11-08; host already recorded); the file may redirect to a storage host, which the guard checks at download'
-    ruling: 'D-363 phase 1: copy found and terms recorded; not downloaded; phase 2 decides use'
+    ruling: 'D-363: copy found and terms recorded (phase 1); counts rebuilt from it (phase 2, validation/parcel_truth_files/counts.json)'
     allowed: true
   - dataset: VT-truth-vcgi-parcel-snapshot
     state: VT
@@ -1077,7 +1077,7 @@ datasets:
     terms_quote: 'is intended for planning purposes only'
     terms_basis: 'read through the source guard, validation/parcel_terms/evidence.json'
     guard_verdict: 'robots and AI-agent rule allow (2026-11-08); host basis recorded above; snapshot of 2026-03-09 (2024 Grand List), older than the 2026-10-15 counts'
-    ruling: 'D-363 phase 1: copy found and terms recorded; not downloaded; phase 2 decides use'
+    ruling: 'D-363: copy found and terms recorded (phase 1); counts rebuilt from it (phase 2, validation/parcel_truth_files/counts.json)'
     allowed: true
   - dataset: WI-truth-sco-v12-statewide-file
     state: WI
@@ -1085,7 +1085,7 @@ datasets:
     publisher: 'Wisconsin State Cartographer''s Office for the Wisconsin Land Information Program (DOA)'
     original_host: 'services3.arcgis.com (robots HTTP 403; refused)'
     host: web.s3.wisc.edu
-    url: 'https://web.s3.wisc.edu/parcels/v12_parcels/V12.0.0_Wisconsin_Parcels_2026_10.3_Compressed.zip'
+    url: 'https://web.s3.wisc.edu/parcels/v12_parcels/V12.0.0_Wisconsin_Parcels_2026_10.3_Uncompressed.zip'
     terms_url: 'https://www.sco.wisc.edu/parcels/data/'
     terms_read_at: '2026-11-08'
     terms_class: disclaimer-only
@@ -1093,7 +1093,7 @@ datasets:
     terms_quote: 'This data is provided free of charge'
     terms_basis: 'read through the source guard, validation/parcel_terms/evidence.json'
     guard_verdict: 'robots and AI-agent rule allow (2026-11-08); host basis recorded above'
-    ruling: 'D-363 phase 1: copy found and terms recorded; not downloaded; phase 2 decides use'
+    ruling: 'D-363: copy found and terms recorded (phase 1); counts rebuilt from it (phase 2, validation/parcel_truth_files/counts.json)'
     allowed: true
   - dataset: CT-truth-opm-2026-parcel-layer-file
     state: CT
@@ -1109,7 +1109,7 @@ datasets:
     terms_quote: 'CC0'
     terms_basis: 'read through the source guard, validation/parcel_terms/evidence.json'
     guard_verdict: 'robots and AI-agent rule allow (2026-11-08); host basis recorded above'
-    ruling: 'D-363 phase 1: copy found and terms recorded; not downloaded; phase 2 decides use'
+    ruling: 'D-363: copy found and terms recorded (phase 1); counts rebuilt from it (phase 2, validation/parcel_truth_files/counts.json)'
     allowed: true
   - dataset: MD-truth-imap-parcel-points
     state: MD
@@ -1125,7 +1125,7 @@ datasets:
     terms_quote: 'can be freely distributed as long as the metadata entry is not modified or deleted'
     terms_basis: 'read through the source guard, validation/parcel_terms/evidence.json'
     guard_verdict: 'robots and AI-agent rule allow (2026-11-08); host basis recorded above; original host, terms now confirmed'
-    ruling: 'D-363 phase 1: copy found and terms recorded; not downloaded; phase 2 decides use'
+    ruling: 'D-363: copy found and terms recorded (phase 1); terms confirmed on the original host; the counts read there on 2026-10-15 are kept (phase 2)'
     allowed: true
   - dataset: DC-truth-dcgis-owner-polygons
     state: DC
@@ -1141,7 +1141,7 @@ datasets:
     terms_quote: 'This work is licensed under a Creative Commons Attribution 4.0 International License'
     terms_basis: 'read through the source guard, validation/parcel_terms/evidence.json'
     guard_verdict: 'robots and AI-agent rule allow (2026-11-08); host basis recorded above; original host, terms now confirmed'
-    ruling: 'D-363 phase 1: copy found and terms recorded; not downloaded; phase 2 decides use'
+    ruling: 'D-363: copy found and terms recorded (phase 1); terms confirmed on the original host; the counts read there on 2026-10-15 are kept (phase 2)'
     allowed: true
   - dataset: NY-truth-nyc-open-data-pluto
     state: NY
@@ -1157,5 +1157,5 @@ datasets:
     terms_quote: 'There are no restrictions on the use of Open Data.'
     terms_basis: 'read through the source guard, validation/parcel_terms/evidence.json'
     guard_verdict: 'robots unavailable through the guard on 2026-11-08 (URLError on repeated tries; transient, not a refusal); no read until the guard reads them'
-    ruling: 'D-363 phase 1: copy found and terms recorded; not downloaded; phase 2 decides use'
+    ruling: 'D-363: copy found and terms recorded (phase 1); terms confirmed; held out in phase 2 because the guard could not read robots.txt (validation/eligible_lots_truth.json removed_d363)'
     allowed: true

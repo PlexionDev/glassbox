@@ -813,6 +813,43 @@
     "verdict": "refused by guard",
     "reason": "https://services1.arcgis.com/robots.txt: robots unreadable (HTTP 403)"
    }
+  ],
+  "phase2_final_check": [
+   {
+    "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/L3Parcels_feature_service/FeatureServer/0/query",
+    "accessed_utc": "2026-11-09T02:29:22Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://arcgisserver.digital.mass.gov/robots.txt: robots unavailable (HTTP 502); try again later"
+   },
+   {
+    "url": "https://data.cityofnewyork.us/resource/64uk-42ks.json",
+    "accessed_utc": "2026-11-09T02:29:23Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://data.cityofnewyork.us/robots.txt: robots unavailable (URLError); try again later"
+   }
+  ],
+  "phase2_pages": [
+   {
+    "url": "https://www.sco.wisc.edu/parcels/data-county/",
+    "accessed_utc": "2026-11-09T02:31:27Z",
+    "verdict": "read",
+    "bytes": 12166,
+    "sha256": "389ca89879ad061708c6cc02b18c02cdf5e9844a219a3ec5db1dcbcf814d3161"
+   },
+   {
+    "url": "https://www.sco.wisc.edu/parcels/data-county/js/Distribution_Map.js",
+    "accessed_utc": "2026-11-09T02:31:42Z",
+    "verdict": "read",
+    "bytes": 7663,
+    "sha256": "db141fa55bb5faeb77d1e4bc936a82636e7c767203392c2ad0bd131732ea0851"
+   },
+   {
+    "url": "https://www.sco.wisc.edu/parcels/data-county/js/Distribution_Map_Data.js",
+    "accessed_utc": "2026-11-09T02:31:57Z",
+    "verdict": "read",
+    "bytes": 202165,
+    "sha256": "1d52336bb24acf721ffbc1ab79e08b67d4d30ab9346d5a06792c699aab2fa551"
+   }
   ]
  }
 }
