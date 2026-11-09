@@ -53,7 +53,7 @@
 #   make prereg-fresh-dry-run  the same command on a synthetic repository, twice; fails unless byte-identical
 #   make bulk-archives  reproducible .tar.gz / .tar.zst archives with SHA256SUMS of the app bundles and input tables
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
-#   make dashboard-data  every dashboard extract below, in order (D-362): lever-grid, fiscal-bundles, state-bundles,
+#   make dashboard-data  every dashboard extract below, in order (D-362): lever-grid, bill-combos, fiscal-bundles, state-bundles,
 #                     accuracy-bundle, outputs-samples, then regeneration-record
 #   make lever-grid   the stored lever runs (29 full runs on the live path, 5,000 draws, about 1 minute each; needs the
 #                     live tables of make data-live) -> outputs/levers/, then app/public/bundles/pa/levers.json (D-350)
@@ -64,12 +64,14 @@
 #   make state-bundles  Indiana, Kansas and Oklahoma: their app runs (about 1 minute each), the Kansas SB 418 law run, their
 #                     answer and district bundles and their baseline and data panels (D-353)
 #   make accuracy-bundle  app/public/bundles/accuracy.json from the calibration card (D-350, D-362)
+#   make bill-combos  combined pending bills (D-367): the four PA bill runs on the lever grid's path, with and without the
+#                     ledger dump (about 6 min; needs make data-live) -> outputs/combos/, then app/public/bundles/pa/combos.json
 #   make outputs-samples  the R14-checked output samples in docs/generated/outputs, then a check that they are current (D-352)
 #   make regeneration-record  validation/regeneration_record.json: published run hashes, model code hash, the freeze-3.3 tag (pending until cut at the merge; D-363)
 #                     (D-362); make test checks it
 # No API keys are needed for any target.
 
-.PHONY: dashboard-data lever-grid hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom fiscal-data fiscal
+.PHONY: dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom fiscal-data fiscal
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -470,11 +472,15 @@ fiscal:
 # Dashboard data (D-362): each extract the app and the generated outputs read, with the command that remakes it.
 # Every step copies stored values; none changes a model number (each builder's own check refuses a mismatch).
 LEVER_DATA ?= data/processed
-dashboard-data: lever-grid fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record
+dashboard-data: lever-grid bill-combos fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record
 
 lever-grid:
 	node app/scripts/lever-grid.ts --data-dir $(LEVER_DATA) $(if $(LEVER_JOBS),--jobs $(LEVER_JOBS),)
 	node app/scripts/build-levers.ts
+
+bill-combos:
+	node app/scripts/combo-runs.ts --data-dir $(LEVER_DATA) $(if $(LEVER_JOBS),--jobs $(LEVER_JOBS),)
+	node app/scripts/build-combos.ts
 
 hero-baselines:
 	uv run --frozen python -m pipeline.hero_baselines --run

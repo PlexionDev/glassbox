@@ -5,6 +5,8 @@ import { formatCount } from "../../lib/stats.ts";
 import { AboutLabels } from "./AboutLabels.tsx";
 import { RangeText, openAboutLabels } from "./AnswerCard.tsx";
 import { RangeBar } from "./RangeBar.tsx";
+import { CombinedPanel, useCombos } from "./CombinedPanel.tsx";
+import { comboFor } from "../../lib/combos.ts";
 import { ShowMath, type MathFocus } from "./ShowMath.tsx";
 import { readParam, writeParams } from "./url.ts";
 import { useAnswers, useStateIndex } from "./useAnswers.ts";
@@ -19,6 +21,7 @@ export function Compare() {
   const [math, setMath] = useState<MathFocus | null>(null);
   const folder = index?.states.find((s) => s.abbr === stateAbbr)?.folder ?? null;
   const { answers, error } = useAnswers(folder);
+  const combos = useCombos(folder);
 
   // Default picks: the first two bills, or the first two choices.
   useEffect(() => {
@@ -99,6 +102,7 @@ export function Compare() {
               );
             })}
           </section>
+          {combos && (() => { const combo = comboFor(combos, picks); return combo ? <CombinedPanel f={combos} combo={combo} economy={econ} /> : null; })()}
           {chosen.length >= 2 && (
             <section className="panel" aria-labelledby="drivers-title">
               <h2 id="drivers-title">What drives the difference</h2>
@@ -108,7 +112,7 @@ export function Compare() {
                   return <li key={c.id}><strong>{c.label}:</strong> {top ? `${top.label} (${top.evidence}), median ${formatCount(top.result_at_low)} to ${formatCount(top.result_at_high)} across its range` : "no precomputed sensitivity panel"}.</li>;
                 })}
               </ul>
-              <p className="text-note">Bills run with their own overlays (for example SB 1346's excluded cities) are separate runs; their ranges are not paired draw by draw with the other runs, so differences between runs are not themselves ranges.</p>
+              <p className="text-note">Differences between cards are not themselves ranges: medians do not add or subtract. For two or more Pennsylvania bills, the combined panel above works them out draw by draw on the same simulated futures.</p>
             </section>
           )}
           <AboutLabels answers={answers} />

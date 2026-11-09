@@ -783,6 +783,10 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
     problems += lp
     stats["numbers"] += lnum
     stats["files"] += 1 if lnum else 0
+    cbp, cbn = combos_problems(root)
+    problems += cbp
+    stats["numbers"] += cbn
+    stats["files"] += 1 if cbn else 0
     ap, anum = accuracy_problems(root)
     problems += ap
     stats["numbers"] += anum
@@ -1401,6 +1405,8 @@ def workspace_problems(root: Path) -> tuple[list[str], int]:
 
 # --------------------------------------------------------------------------- live levers and accuracy (R14, Phase F, D-350)
 LEVERS = "app/public/bundles/pa/levers.json"
+COMBOS = "app/public/bundles/pa/combos.json"
+COMBOS_CHECKS = "validation/combos/checks.json"
 ACCURACY = "app/public/bundles/accuracy.json"
 
 
@@ -1414,6 +1420,110 @@ def _walk_cites(x, where: str, out: list) -> None:
     elif isinstance(x, list):
         for i, v in enumerate(x):
             _walk_cites(v, f"{where}/{i}", out)
+
+
+def combos_problems(root: Path) -> tuple[list[str], int]:
+    """D-367 combined bills (app/scripts/build-combos.ts): every cite { run, ptr, q } of the bundle is an ordered P10/P50/P90
+    integer triple; each bill alone equals the PA answer bundle under each economy and SB 1346's clock line equals its
+    separate line; the four runs carry the lever grid's official run IDs and the published model hash; the committed
+    check record (validation/combos/checks.json) shows the dump left every run byte-identical, paired draws, null
+    recovery, combined <= sum and the interaction identity, and holds the same figures as the bundle. Where the results
+    file and run files are present (GLASSBOX_COMBO_OUTPUTS, else <root>/outputs), every cite is checked against them.
+    Returns (problems, numbers checked)."""
+    import hashlib
+    import itertools
+    import os
+    path = root / COMBOS
+    if not path.is_file():
+        return [], 0
+    doc = json.loads(path.read_text())
+    rec = json.loads((root / COMBOS_CHECKS).read_text())
+    pa = json.loads((root / "app/public/bundles/pa/answers.json").read_text())
+    lev = json.loads((root / LEVERS).read_text())
+    probs: list[str] = []
+    n = 0
+    if doc.get("model_code_sha256") != pa["runs"]["current"]["model_code_sha256"]:
+        probs.append(f"{COMBOS}: model code hash differs from the published runs'")
+    for k, r in doc["runs"].items():
+        if lev["runs"].get(r["lever_official_run"], {}).get("run_id") != r["run_id"]:
+            probs.append(f"{COMBOS}: run {k} is not the lever grid's {r['lever_official_run']}")
+    bills = ["hb2186", "sb1346", "hb2185", "hb2155"]
+    want_ids = {"+".join(c) for m in range(2, 5) for c in itertools.combinations(bills, m)}
+    if {c["id"] for c in doc["combos"]} != want_ids or len(doc["combos"]) != 11:
+        probs.append(f"{COMBOS}: not the eleven combinations of two or more bills")
+    ch = {c["id"]: c for c in pa["choices"]}
+    clock = next(line for line in ch["sb1346"]["separate_lines"] if line["id"] == "approval_clock")["five_year"]
+    tri = lambda o: [o["p10"], o["p50"], o["p90"]]  # noqa: E731
+    cites: list = []
+    _walk_cites(doc["combos"], "/combos", cites)
+    for where, c in cites:
+        t = c["q"]
+        if not (isinstance(t, list) and len(t) == 3 and all(isinstance(v, int) for v in t) and t[0] <= t[1] <= t[2]) or (c["run"] != "combos" and c["run"] not in doc["runs"]):
+            probs.append(f"{COMBOS}: {where}: not an ordered P10/P50/P90 triple of a recorded run")
+            continue
+        n += 3
+    recs = {r["id"]: r for r in rec["combinations"]}
+    for cb in doc["combos"]:
+        for e, ec in cb["economies"].items():
+            for b, c in ec["alone"].items():
+                if c["q"] != tri(ch[b]["conditions"][e]["five_year"]):
+                    probs.append(f"{COMBOS}: {cb['id']} {e}: {b} alone differs from the answer bundle")
+            if "clock" in ec and ec["clock"]["q"] != tri(clock):
+                probs.append(f"{COMBOS}: {cb['id']} {e}: clock line differs from SB 1346's separate line")
+            r = recs.get(cb["id"], {}).get(e, {})
+            if [ec["combined"]["q"], ec["interaction"]["q"]] != [tri(r.get("combined", {"p10": None, "p50": None, "p90": None})), tri(r.get("interaction", {"p10": None, "p50": None, "p90": None}))]:
+                probs.append(f"{COMBOS}: {cb['id']} {e}: figures differ from {COMBOS_CHECKS}")
+        for e in ("typical", "expansion", "downturn"):
+            k = recs.get(cb["id"], {}).get(f"checks_{e}") or {}
+            if not (k.get("combined_not_above_sum_max", 1) <= 1e-9 and k.get("interaction_identity_max_abs", 1) <= 1e-6):
+                probs.append(f"{COMBOS}: {cb['id']} {e}: combined above the sum or interaction identity off")
+        if cb["shared_lots"] and not (recs[cb["id"]]["checks_typical"].get("overlap_lots_state_median", 0) > 0):
+            probs.append(f"{COMBOS}: {cb['id']}: shared lots without named overlapping lots")
+    if not all(v["identical"] and v["run_id"] == v["official_run_id"] and v.get("equals_lever_grid_file") and v.get("sha256") == lev["runs"][doc["runs"][k]["lever_official_run"]]["sha256"]
+               for k, v in rec["flag_off_identical"].items()):
+        probs.append(f"{COMBOS_CHECKS}: a run with the ledger dump differs from the run without it, or from the lever grid's stored run file")
+    nest = rec.get("adu_reach_nesting") or {}
+    if not (nest.get("flags_differ_only_by_reach_and_clock") and nest.get("reach_max_excess", 1) <= 0 and nest.get("adu_max_excess", 1) <= 1e-9):
+        probs.append(f"{COMBOS_CHECKS}: HB 2186's modelled reach is not shown to hold SB 1346's")
+    if any(v != 0 for v in rec["paired_draws_max_abs_difference"].values()):
+        probs.append(f"{COMBOS_CHECKS}: runs not paired")
+    if any(v > 1e-9 for r in rec["null_recovery_max_relative_difference"].values() for v in r.values()):
+        probs.append(f"{COMBOS_CHECKS}: null recovery fails")
+    if any(v["combined"] != v["published"] or v["interaction_max_abs"] != 0 for v in rec["single_bill_combinations"].values()):
+        probs.append(f"{COMBOS_CHECKS}: a combination of one bill differs from its published run")
+    if rec.get("results_sha256") != doc["results"]["sha256"]:
+        probs.append(f"{COMBOS}: results SHA-256 differs from {COMBOS_CHECKS}")
+    # against the results and run files, where present
+    outputs = Path(os.environ.get("GLASSBOX_COMBO_OUTPUTS") or (root / "outputs"))
+    res_f = outputs / "combos" / "results.json"
+    loaded: dict = {}
+    if res_f.is_file():
+        raw = res_f.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != doc["results"]["sha256"]:
+            probs.append(f"{COMBOS}: results file SHA-256 differs in {outputs}")
+        else:
+            loaded["combos"] = json.loads(raw)
+    elif os.environ.get("GLASSBOX_COMBO_OUTPUTS"):
+        probs.append(f"{COMBOS}: results file missing from {outputs}")
+    for k, r in doc["runs"].items():
+        f = outputs / "combos" / "runs" / k / "run_42.json"
+        if f.is_file():
+            raw = f.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != r["sha256"]:
+                probs.append(f"{COMBOS}: run {k} SHA-256 differs in {outputs}")
+            else:
+                loaded[k] = json.loads(raw)
+    for where, c in cites:
+        d = loaded.get(c["run"])
+        if d is None:
+            continue
+        try:
+            v = pointer_get(d, c["ptr"])
+        except (KeyError, IndexError):
+            v = None
+        if not isinstance(v, dict) or tri(v) != c["q"]:
+            probs.append(f"{COMBOS}: {where}: differs from {c['run']} at {c['ptr']}")
+    return probs, n
 
 
 def levers_problems(root: Path) -> tuple[list[str], int]:

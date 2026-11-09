@@ -20,7 +20,7 @@ test("every run.ts flag is either hashed into the sensitivity key or listed as a
 test("only flags the key covers in their own form, or that cannot change the panel, are exempt", () => {
   const covered: Record<string, RegExp> = { state: /stateFips/, draws: /mainDraws/, "sensitivity-draws": /SENSITIVITY_DRAWS/, set: /pins\.map/,
     "demand-shock": /demandShock/, "credit-shock": /creditShock/, economy: /ECONOMY/ };
-  const harmless = new Set(["out-dir", "data-dir", "sensitivity", "live"]);
+  const harmless = new Set(["out-dir", "data-dir", "sensitivity", "live", "ledger-dump"]); // ledger-dump (D-367) only writes files beside the run
   for (const f of accounted) {
     if (harmless.has(f)) continue;
     assert.ok(covered[f], `${f} is exempt but not covered in its own form: hash it with the other flags`);
