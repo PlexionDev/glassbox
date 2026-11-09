@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 561,
+  "inputs_registered": 563,
   "inputs_used_by_tests": 396,
   "used_dated": 396,
   "used_undated": 0,
-  "registered_dated": 561,
+  "registered_dated": 563,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -15005,6 +15005,17 @@
    "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
    "release_rule": "the release public on each origin's information date is used (pipeline/retrocast.py and the source's version string)"
   },
+  "source:census_nrs_for_sale": {
+   "id": "source:census_nrs_for_sale",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://www.census.gov/construction/nrs/xls/fsale_cust.xlsx",
+   "version": "Monthly, 1963 onward (1990 onward kept); downloaded 2026-11-08 (latest month 2026-09)",
+   "access_date": "2026-11-08",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_date": "2026-10-27",
+   "release_basis": "stated in the version string (pipeline/sources.yaml)"
+  },
   "source:census_pl_blocks": {
    "id": "source:census_pl_blocks",
    "kind": "time_series",
@@ -15254,6 +15265,17 @@
    "access_date": "2026-10-16",
    "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
    "release_rule": "values as first published and not revised (Census BPS annual files are final when released; Treasury daily yields and SLOOS responses are not revised: data/asof manifests and validation/retrocasts/<case>/prereg.json); each year is used only after its release, so the series is strict at any origin"
+  },
+  "source:fed_sloos_market": {
+   "id": "source:fed_sloos_market",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://www.federalreserve.gov/releases/sloos/data/FRB_SLOOS_xml.zip",
+   "version": "Quarterly survey, 1990 Q3 onward; downloaded 2026-11-08 (latest period 2026 Q4, as labelled by the Board)",
+   "access_date": "2026-11-08",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_date": "2026-11-02",
+   "release_basis": "stated in the version string (pipeline/sources.yaml)"
   },
   "source:fema_nfhl_county": {
    "id": "source:fema_nfhl_county",

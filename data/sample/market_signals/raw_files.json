@@ -1,0 +1,16 @@
+{
+ "census_nrs_for_sale": {
+  "accessed": "2026-11-08",
+  "bytes": 59385,
+  "file": "fsale_cust.xlsx",
+  "sha256": "7af12b4a6334aa2c33994a1ac4968ff14fba3a6c2da6aa30f129da5d9936f30a",
+  "url": "https://www.census.gov/construction/nrs/xls/fsale_cust.xlsx"
+ },
+ "fed_sloos_market": {
+  "accessed": "2026-11-08",
+  "bytes": 245661,
+  "file": "FRB_SLOOS_xml.zip",
+  "sha256": "8e6d3a27c225864dd2ff1eba64f3f4bfd74e1a39c22e1afe44e8b82c93a38ca1",
+  "url": "https://www.federalreserve.gov/releases/sloos/data/FRB_SLOOS_xml.zip"
+ }
+}

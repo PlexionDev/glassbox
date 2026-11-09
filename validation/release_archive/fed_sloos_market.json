@@ -1,0 +1,7 @@
+{
+  "source_id": "fed_sloos_market",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"fed_sloos_market","file":"FRB_SLOOS_xml.zip","url":"https://www.federalreserve.gov/releases/sloos/data/FRB_SLOOS_xml.zip","downloaded_at":"2026-11-09T00:20:47.053024+00:00","download_date":"2026-11-09","date_basis":"recorded at acquisition","archived_at":"2026-11-09T00:20:47.053114+00:00","sha256":"8e6d3a27c225864dd2ff1eba64f3f4bfd74e1a39c22e1afe44e8b82c93a38ca1","bytes":245661,"archive_path":"fed_sloos_market/2026-11-09/FRB_SLOOS_xml.zip","release_label":"#3ac8e56c90","publisher_last_modified":"Mon, 02 Nov 2026 19:00:01 GMT","terms_basis":"#4a0a0fd00b"}
+  ]
+}

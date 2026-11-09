@@ -28,7 +28,7 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setWidth(Math.max(320, Math.round(e!.contentRect.width))));
+    const ro = new ResizeObserver(([e]) => setWidth(Math.max(260, Math.round(e!.contentRect.width))));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
