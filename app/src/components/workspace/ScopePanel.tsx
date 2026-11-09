@@ -9,7 +9,8 @@
  */
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { formatCount } from "../../../lib/stats.ts";
-import { MAP_LEVELS, MEASURES, NOT_AVAILABLE, classify, formatShare, rankRows, searchPlaces, type AreaRow, type MapLevel, type Measure, type Place, type StateAbbr } from "../../../lib/scope.ts";
+import { MAP_LEVELS, MEASURES, NOT_AVAILABLE, UNCERTAIN_REACH, classify, formatShare, rankRows, searchPlaces, type AreaRow, type MapLevel, type Measure, type Place, type StateAbbr } from "../../../lib/scope.ts";
+import { UNIFORM_NOTE } from "../../../lib/results.ts";
 import { PanelSources } from "./Sources.tsx";
 import { CaveatLine } from "./CaveatLine.tsx";
 import type { CaveatSet } from "../../../lib/results.ts";
@@ -34,7 +35,8 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
   const m = MEASURES.find((x) => x.id === measure)!;
   const share = measure === "share";
   const fmt = (v: number) => (share ? formatShare(v) : formatCount(v));
-  const naCount = rows.filter((r) => r.value === null).length;
+  const unsure = rows.filter((r) => r.reach === "uncertain").length;
+  const naCount = rows.filter((r) => r.value === null).length - unsure;
   const sel = rows.find((r) => r.id === selId) ?? null;
   const levelLabel = level === "states" ? "States and DC" : MAP_LEVELS.find((l) => l.id === level)!.label;
 
@@ -80,7 +82,9 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
                 <li key={i}><span className={`ws-swatch ${CHORO[i] ?? ""}`} aria-hidden="true" />{b[0] === b[1] ? fmt(b[0]) : `${fmt(b[0])} to ${fmt(b[1])}`}{share ? "" : b[1] === 1 ? " home" : " homes"}</li>
               ))}
               {naCount > 0 && <li><span className="ws-swatch ws-choro-na" aria-hidden="true" />{NOT_AVAILABLE} ({naCount} {naCount === 1 ? "area" : "areas"})</li>}
+              {unsure > 0 && <li data-reach="uncertain"><span className="ws-swatch ws-choro-na" aria-hidden="true" />{UNCERTAIN_REACH}: the bill's reach here is a question for counsel, so no figure is shaded ({unsure} {unsure === 1 ? "area" : "areas"})</li>}
             </ul>
+            {measure !== "current" && <p className="ws-note" data-uniform="map">{UNIFORM_NOTE}</p>}
           </div>
           <CaveatLine set={caveats} where="map" />
 
@@ -117,7 +121,7 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
                   <tr key={r.id} className={r.id === selId ? "ws-rank-sel" : undefined} aria-current={r.id === selId ? "true" : undefined}>
                     <td>{r.value === null ? "" : i + 1}</td>
                     <th scope="row"><button type="button" className="ws-linkish" onClick={() => onPickArea(r.id)}>{r.name}</button></th>
-                    <td title={r.src}>{r.value === null ? <span className="ws-na">{NOT_AVAILABLE}</span> : r.reached === false ? "0 (not reached)" : fmt(r.value)}</td>
+                    <td title={r.src}>{r.reach === "uncertain" ? <span className="ws-na" data-reach="uncertain">{UNCERTAIN_REACH}</span> : r.value === null ? <span className="ws-na">{NOT_AVAILABLE}</span> : r.reached === false ? "0 (not reached)" : fmt(r.value)}</td>
                     <td title={r.note ?? r.cite}>{r.q ? `${formatCount(r.q[0])} to ${formatCount(r.q[2])}` : <span className="ws-na">{r.value === null ? r.note ?? NOT_AVAILABLE : "no range"}</span>}</td>
                   </tr>
                 ))}
@@ -125,6 +129,7 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
             </table>
           </div>
           {ranked.length > SHOW && <button type="button" className="ws-more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? `Show the top ${SHOW}` : `Show all ${ranked.length}`}</button>}
+          {measure !== "current" && <p className="ws-note" data-uniform="rank">Ranks follow the medians; where two areas' 80% ranges overlap, their order is not settled. The note under the map says why places differ.</p>}
           {share && <p className="ws-note">Share change: the added-homes median over the current-path median (display arithmetic on two published medians). The runs carry no range for the share, so none is shown.</p>}
           <p className="ws-note">Hover a figure for its file and pointer.</p>
           <PanelSources panel="ranked" lines={[`Source: ${source}`]} />

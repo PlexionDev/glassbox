@@ -59,6 +59,7 @@ export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, re
                       {c.options.map((o) => <label key={o.value}><input type="radio" name={`lv-${d.id}`} value={o.value} checked={v === o.value} onChange={() => set(c.lever, o.value)} /> {o.label}</label>)}
                     </div>}
                   <p className="ws-note">{d.plain} Official: {settingText(c.lever, off)} ({d.source}). Evidence: {d.evidence}.</p>
+                  {d.caveat && <p className="ws-caveat" data-lever-caveat={c.lever}>{d.caveat}</p>}
                 </div>
               );
             })}

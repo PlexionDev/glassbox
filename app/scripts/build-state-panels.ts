@@ -49,7 +49,23 @@ export const STATES: StateDef[] = [
   { abbr: "NH", fips: "33", name: "New Hampshire", lawRuns: [], bundleLaws: [{ register_id: "NH-SB282-2025", clause: "single-stair rule for residential buildings up to four floors", choice: "single_stair" }] },
 ];
 export const FULL_DATA_SHARE = 0.5;
-export const RULE = "Full data: at least half of the state's counties have eligible lots measured from open parcel counts. Thin data: fewer (win plan N4).";
+/** The parking assumption every state's run reads (assumptions/scenarios.yaml): a Pennsylvania judgment range. */
+export const PARKING_ASSUMPTION = "parking_spaces_required_per_unit";
+/**
+ * Each law line's reach, as the statute register records it (validation/statute_register.json claims); only what the
+ * register states, plus what Glassbox has not assessed. tests/app/statePanels.test.ts checks each phrase against the register.
+ */
+export const REACH_NOTES: Record<string, string> = {
+  "KS-SB418-2026": "Reach, as the statute register records it: the lot-size section binds all political subdivisions and makes conflicting local rules null and void as applied; the third-party review section applies only where a political subdivision opts in by ordinance or resolution. Glassbox has not assessed home rule or charter ordinances in Kansas: its reach check covers Pennsylvania and New Hampshire only.",
+};
+/** The zoning-share note every data panel carries: what the single-family-only share is in this state's run. */
+export function zoningNote(z: { own: number; sibling: number; assumed: number; of: number }, name: string): string {
+  if (z.assumed && z.assumed === z.of) return `Zoning is assumed, not measured, in every county of ${name}: with no sibling zoning data, the single-family-only share is set to one (every single-family lot treated as restricted) with no range. That is the upper end of what a missing-middle reform can change, so the missing-middle figure leans high, and its range carries no zoning error at all.`;
+  if (z.assumed) return `Zoning is assumed, not measured, in some counties of ${name}: there the single-family-only share is set to one with no range (the upper end of what a missing-middle reform can change); elsewhere it is measured or borrowed (see the zoning row).`;
+  if (z.sibling) return `Zoning is borrowed, not measured, in ${z.sibling === z.of ? "every county of" : "most of"} ${name}: the single-family-only share comes from same-state sibling places, with the errors seen when zoning is borrowed as its range. No county's share is set to one.`;
+  return `Zoning is measured from each county's own open layer in ${name}; no county's share is set to one.`;
+}
+export const RULE = "Lot data mode: full when at least half of the state's counties have eligible lots measured from open parcel counts, thin when fewer (win plan N4). Zoning is a separate input: where it is assumed, the label says so.";
 
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 export function at(doc: J, ptr: string): J {
@@ -94,6 +110,7 @@ export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], regist
   const laws = register.filter((r) => r.jurisdiction === def.abbr);
   const usedLaws = new Set([...def.lawRuns.flatMap((l) => l.lines.map((x) => x.register_id)), ...(def.bundleLaws ?? []).map((x) => x.register_id)]);
   const aduLaw = (run.scenarios as J[]).find((s) => s.scenario === "adu_benchmark")?.current_law_alone_five_year;
+  if (!JSON.stringify(run).includes(PARKING_ASSUMPTION)) throw new Error(`${def.abbr}: the run does not carry ${PARKING_ASSUMPTION} (the parking row would be wrong)`);
   const filled = (m: number, b: number, a: number) => [m && "measured", b && "borrowed", a && "assumed"].filter(Boolean).join(", ") || "not filled";
   return [
     { id: "permits", input: "Building permits by county (the outcome measure and the current-law path)",
@@ -124,6 +141,11 @@ export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], regist
       used: "The contest fee benchmark ($50,000 per home cut by half) needs no local data; the documented-fee companion " + (feesMissing ? "is not estimated." : "is estimated."),
       missing: feesMissing ? "Documented local fees." : "None.", filled: feesMissing ? "not filled" : "measured",
       how: feesMissing ? "Not filled: the documented-fee companion reads not available; the fee level in the cost of a home uses the pooled fee prior (fee rows from other states, by county density class)." : "Measured." },
+    { id: "parking", input: "Local parking minimums (spaces zoning requires per home)",
+      available: "No compilation of local parking minimums for this state's towns.",
+      used: `One judgment range for the spaces zoning typically requires per home, set for Pennsylvania${def.abbr === "PA" ? "" : ` and used unchanged for ${def.name}`}.`,
+      missing: "Local parking minimums.", filled: "assumed",
+      how: `Assumed: the same Pennsylvania judgment range in every county${def.abbr === "PA" ? "" : `; nothing about ${def.name}'s own parking rules is measured`}. The parking benchmark's figure is the gap between those minimums and none, so it rests on this assumption.` },
     { id: "adu_uptake", input: "ADU uptake (how many owners build one)", available: "No state ADU permit series with clear terms.", used: "California's ADU permits (HCD) scaled by the out-of-state transfer prior.",
       missing: "A local ADU uptake series.", filled: "borrowed", how: "Borrowed from California, scaled by a judgment transfer factor (0.25 to 1.2) labelled as such." },
     { id: "middle_uptake", input: "Missing-middle uptake", available: "No local series.", used: "Portland's middle-housing reform (Multnomah County) as the sibling.",
@@ -177,6 +199,7 @@ function lawLines(def: StateDef, runs: Record<string, { doc: J }>, answers: J, r
     const r = reg(l.register_id);
     out.push({ law: `${r.bill} (${r.session})`, citation: plain(String(r.codified_at)), status: `${r.status}; effective ${plain(String(r.effective_date))}`, clause: l.clause,
       effect_label: "Added homes over five years relative to the path (typical economy)", effect: cite(runs[lr.key]!.doc, lr.key, `/${l.block}/increment_vs_baseline/five_year_total`),
+      ...(REACH_NOTES[l.register_id] && !out.some((o) => o.reach === REACH_NOTES[l.register_id]) ? { reach: REACH_NOTES[l.register_id] } : {}),
       in_trend: "Enacted in 2026, after the last permit year (2025), so the trend path does not carry it yet; shown as its own line and never added to the path. Each clause is a separate estimate on the same futures; the two are not added." });
   }
   for (const b of def.bundleLaws ?? []) {
@@ -199,17 +222,25 @@ export function buildPanel(def: StateDef, runs: Record<string, { doc: J; path: s
   const lots = count(current, "/eligible_lots/counties", "basis", ["parcel count"]);
   const mode = lots.n >= FULL_DATA_SHARE * lots.of ? "full" : "thin";
   const laws = lawLines(def, runs, answers, register, current);
+  const zr = current.zoning_single_family_only_share.counties as J[];
+  const z = { own: zr.filter((c) => /own/.test(String(c.basis))).length, sibling: zr.filter((c) => /sibling/.test(String(c.basis)) && !/no sibling/.test(String(c.basis))).length,
+    assumed: zr.filter((c) => /no sibling/.test(String(c.basis))).length, of: zr.length };
+  const zoningAssumed = z.assumed > 0;
   return {
     schema_version: "0.1", decision: "D-353", state: def.name, abbr: def.abbr, fips: def.fips,
     about: "Baseline panel and data panel (app/scripts/build-state-panels.ts): every figure copied from the state's published runs with its run and JSON Pointer; counts are rows of the run's own per-county basis fields. No model was run here.",
     runs: Object.fromEntries(Object.entries(runs).map(([k, r]) => [k, { path: r.path, run_id: r.doc.run_id, sha256: r.sha256, model_code_sha256: r.doc.reproduce.model_code_sha256, command: r.doc.reproduce.command }])),
-    data_mode: { mode, label: mode === "full" ? "Full data" : "Thin data", rule: RULE, measured_lots: lots,
-      confidence: mode === "thin" ? "Low confidence for every lot-based scenario: lots, lot room and zoning are borrowed or assumed (labelled in the data panel)." : "Lot inputs measured for most counties; uptake is still borrowed from other places (labelled)." },
+    // D-360: "full" (the lot rule) is not full data where zoning is assumed; the label says what is measured and what is not.
+    data_mode: { mode, label: mode === "full" ? (zoningAssumed ? "Lots measured, zoning assumed" : "Full data") : "Thin data", rule: RULE, measured_lots: lots,
+      confidence: mode === "thin" ? "Low confidence for every lot-based scenario: lots, lot room and zoning are borrowed or assumed (labelled in the data panel)."
+        : zoningAssumed ? "Lot counts are measured for most counties, but zoning is assumed, not measured (the single-family-only share is set to one), parking minimums use Pennsylvania judgment values, and uptake is borrowed from other places (each labelled in the data panel). Parcel counts also include lots that cannot be built on (no slope, wetland or flood test)."
+        : "Lot inputs measured for most counties; uptake is still borrowed from other places (labelled)." },
+    zoning_note: plain(zoningNote(z, def.name)),
     baseline: baselinePanel(current, "current"),
     laws: laws.length ? laws : [],
     laws_note: laws.length ? "Laws enacted before the last permit year are already in the permit history the path is fitted to; later laws are their own lines." : `No state housing law for ${def.name} is in the statute register, so no law line is shown: not available. The path is the state's permit trend through 2025 and carries the laws in force in those years only implicitly.`,
     data_panel: dataPanel(current, def, ledger, catalog, register),
-    ranges_note: "Thin-data mode widens ranges only through the model's existing mechanisms: borrowed eligible lots carry the observed errors of the national estimate (wider than a measured count), and borrowed zoning carries the borrowing errors. The current-law path's range comes from the same back-test errors in every state; data thinness does not widen it (that would be a model change, not made: the model is frozen, D-348).",
+    ranges_note: `Thin-data mode widens ranges only through the model's existing mechanisms: borrowed eligible lots carry the observed errors of the national estimate (wider than a measured count), and ${zoningAssumed ? "assumed zoning (the share set to one) carries no error at all, so it adds no width; borrowed zoning, where used, carries the borrowing errors" : "borrowed zoning carries the borrowing errors"}. The current-law path's range comes from the same back-test errors in every state; data thinness does not widen it (that would be a model change, not made: the model is frozen, D-348).`,
   };
 }
 

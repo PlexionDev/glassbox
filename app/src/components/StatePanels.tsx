@@ -15,6 +15,8 @@ import { readParam, writeParams } from "./url.ts";
 import { useStateIndex } from "./useAnswers.ts";
 import { FiscalPanel } from "./FiscalPanel.tsx";
 import { FISCAL_STATES, parseFiscal, scenarioFor, type FiscalBundle } from "../../lib/fiscal.ts";
+import { bustCoverage, parseDisplayFigures, type DisplayFiguresFile } from "../../lib/displayFigures.ts";
+import { BustCoverage } from "./workspace/RangeContext.tsx";
 
 /** The public-budget scenarios a state page offers (current law and the five benchmarks). */
 const FISCAL_CHOICES: { id: string; label: string }[] = [
@@ -41,6 +43,8 @@ export function StatePanels() {
   const [fiscal, setFiscal] = useState<FiscalBundle | null>(null);
   const [fiscalErr, setFiscalErr] = useState<string | null>(null);
   const [fiscalPolicy, setFiscalPolicy] = useState<string>(() => readParam("budget") ?? "current");
+  const [figs, setFigs] = useState<DisplayFiguresFile | null>(null);
+  useEffect(() => { reader.json("display_figures.json").then((x) => setFigs(parseDisplayFigures(x))).catch(() => setFigs(null)); }, []);
   useEffect(() => writeParams({ state: abbr, budget: fiscalPolicy === "current" ? null : fiscalPolicy }), [abbr, fiscalPolicy]);
   useEffect(() => {
     let live = true;
@@ -80,7 +84,8 @@ export function StatePanels() {
 
         <section className="panel" aria-labelledby="bp-title" id="baseline-panel">
           <h2 id="bp-title">Baseline panel: {p.state} under current law</h2>
-          <p>If nothing changes, about <strong><Fig p={p} c={p.baseline.state.five_year} /></strong> are likely to be permitted in {p.state} over {years[0]} to {years[years.length - 1]} (typical economy).</p>
+          <p>If nothing changes, about <strong><Fig p={p} c={p.baseline.state.five_year} /></strong> are likely to be permitted in {p.state} over {years[0]} to {years[years.length - 1]} (typical economy). About one outcome in five falls outside the 80% range.</p>
+          <BustCoverage line={bustCoverage(figs)} className="step-note" />
           <div className="table-wrap">
             <table className="data-table">
               <caption>Homes likely permitted per year, current law</caption>
@@ -94,7 +99,7 @@ export function StatePanels() {
             <caption>State housing laws and their effect over five years</caption>
             <thead><tr><th scope="col">Law</th><th scope="col">Status</th><th scope="col">Effect over five years</th><th scope="col">In the path?</th></tr></thead>
             <tbody>{p.laws.map((l, i) => <tr key={i}>
-              <td>{l.law}{l.clause ? `: ${l.clause}` : ""} <span className="step-note">({l.citation})</span></td>
+              <td>{l.law}{l.clause ? `: ${l.clause}` : ""} <span className="step-note">({l.citation})</span>{l.reach && <span className="step-note" data-reach-note="1"> {l.reach}</span>}</td>
               <td>{l.status}</td>
               <td>{l.effect_label}: <Fig p={p} c={l.effect} /></td>
               <td>{l.in_trend}</td>
@@ -141,6 +146,7 @@ export function StatePanels() {
               <td data-label="How the gap was filled"><span className={`filled filled-${filledClass(r.filled)}`}>{r.filled}</span>. {r.how}</td>
             </tr>)}</tbody>
           </table></div>
+          {p.zoning_note && <p className="step-note" data-zoning-note="1"><strong>Zoning share:</strong> {p.zoning_note}</p>}
           <p className="step-note">{p.ranges_note}</p>
         </section>
 

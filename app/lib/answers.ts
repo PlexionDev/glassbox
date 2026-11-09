@@ -265,7 +265,9 @@ export function rangeGrade(rules: DisplayRules, q: Quant): { grade: Grade; ratio
  * Data-tier grade (worked out when the bundle is built): the ledger tier's grade, lowered to the place-data grade
  * for reforms that count eligible lots. `place` counts the state's counties by eligible-lot confidence.
  */
-export function dataGrade(rules: DisplayRules, tier: string, mechanism: string, place: Record<string, number> | null): GradedInput {
+/** D-360: mechanisms whose figure rests on the single-family-only zoning share; where that share is assumed, not measured, the data grade drops. */
+export const ZONING_MECHANISMS = ["missing_middle"];
+export function dataGrade(rules: DisplayRules, tier: string, mechanism: string, place: Record<string, number> | null, zoning?: { assumed: number; of: number } | null): GradedInput {
   const d = rules.confidence.data;
   const ledger = d.ledger_grade[tier];
   if (!ledger) throw new Error(`display rules: no grade for data tier ${tier}`);
@@ -278,6 +280,12 @@ export function dataGrade(rules: DisplayRules, tier: string, mechanism: string, 
     const pg: Grade = hi >= d.place.high_min_share_high ? "high" : hm >= d.place.medium_min_share_high_or_medium ? "medium" : "low";
     grade = lowestGrade([ledger, pg]);
     parts.push(`eligible-lot counts at high confidence in ${place.high ?? 0} of ${n} counties and at medium in ${place.medium ?? 0} (${pg})`);
+  }
+  // Assumed zoning (the share set to one, no range) caps the grade: low where most counties are assumed, medium where some are.
+  if (ZONING_MECHANISMS.includes(mechanism) && zoning && zoning.assumed > 0 && zoning.of > 0) {
+    const zg: Grade = zoning.assumed / zoning.of > 0.5 ? "low" : "medium";
+    grade = lowestGrade([grade, zg]);
+    parts.push(`zoning assumed, not measured, in ${zoning.assumed} of ${zoning.of} counties (${zg})`);
   }
   return { grade, reason: parts.join("; ") };
 }
@@ -371,7 +379,7 @@ export function answerParts(a: AnswersFile, c: Choice, e: Economy): Part[] | nul
     `${what} over ${periodLabel(a.forecast_years)} under ${under}${standIn}, relative to current law: 80% range `,
     { figure: formatCount(q.p10), label: "low end of the 80% range (P10)" }, " to ", { figure: formatCount(q.p90), label: "high end of the 80% range (P90)" },
     ", median ", { figure: formatCount(q.p50), label: "median (P50)" },
-    `, under ${ECONOMY_LABEL[e].toLowerCase()} economic conditions.`,
+    `, under ${ECONOMY_LABEL[e].toLowerCase()} economic conditions (about one outcome in five falls outside the 80% range).`,
   ];
 }
 

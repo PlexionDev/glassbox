@@ -9,7 +9,7 @@
 import { ECONOMY_LABEL, type AnswersFile, type Choice, type Economy } from "../../../lib/answers.ts";
 import { MECHANISM, MECHANISM_LABEL, accuracyFor, caseName, type AccuracyFile } from "../../../lib/accuracy.ts";
 import { plainCodes } from "../../../lib/plain.ts";
-import { funnelStages, lensItems, storyLines, type ResultKind } from "../../../lib/results.ts";
+import { MIDDLE_WHY_NOTE, funnelStages, lensItems, storyLines, type ResultKind } from "../../../lib/results.ts";
 import { formatCount } from "../../../lib/stats.ts";
 import { citeSource, series, triple, type ForecastSeries, type Q, type WorkspaceFile } from "../../../lib/workspace.ts";
 import { BandChart, RangeRows, Tornado } from "./Charts.tsx";
@@ -29,7 +29,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
   const tag = yours ? " (your assumptions)" : "";
   const src = (c: Parameters<typeof citeSource>[1]) => (w && c ? citeSource(w, c) : "");
   const added = triple(forecast?.addedFive ?? null);
-  const stages = funnelStages({ lots, built: { q: added, src: src(forecast?.addedFive ?? null) }, policy: policyLabel, district });
+  const stages = funnelStages({ lots, built: { q: added, src: src(forecast?.addedFive ?? null) }, policy: policyLabel, district, mechanism: choice?.mechanism ?? null });
   const story = storyLines({ policy: policyLabel, lotsText: lots.text ?? (lots.q ? `about ${formatCount(lots.q[1])} eligible single-family lots (${formatCount(lots.q[0])} to ${formatCount(lots.q[2])})` : null), built: added, area, kind });
   const addY = series(forecast?.addedByYear ?? null);
   const curY = series(forecast?.currentByYear ?? null);
@@ -117,13 +117,14 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
             <li><span className="ws-chain-label">Method</span><span className="ws-chain-val">{plainCodes(choice.math.equation.replace(/\s*\(CLAUDE\.md[^)]*\)/, ""))}</span></li>
             {steps.map((s) => <li key={s.label} title={s.source ?? ""} data-src={s.source ?? ""}><span className="ws-chain-label">{plainCodes(s.label)}</span><span className="ws-chain-val">{plainCodes(s.value)}</span></li>)}
           </ol>
+          {choice.mechanism === "missing_middle" && <p className="ws-caveat" data-why="missing-middle">{MIDDLE_WHY_NOTE}</p>}
         </> : <p className="ws-na">Choose a policy.</p>}
       </section>
 
       <section className="ws-res-block" aria-labelledby="ws-rl">
         <h3 id="ws-rl" className="ws-h3">Five Lenses</h3>
         {lens ? <>
-          <ul className="ws-lenses">{lens.lenses.map((l) => <li key={l.name} className={`ws-lens ws-lens-${l.outcome.split(" ")[0]}`}><strong>{l.name}</strong>: {l.plain}</li>)}</ul>
+          <ul className="ws-lenses">{lens.lenses.map((l) => <li key={l.name} className={`ws-lens ws-lens-${l.outcome.split(" ")[0]}`}><strong>{l.name}</strong>: {l.plain}{l.reads ? <span className="ws-note"> ({l.reads})</span> : null}</li>)}</ul>
           <p>{lens.bottleneck}</p>
           <p className="ws-note">Statewide, official settings. Money and Builder lenses are interim and not graded yet.</p>
         </> : <p className="ws-na">Coming later: no lens result is stored for this policy.</p>}

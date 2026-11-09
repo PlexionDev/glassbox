@@ -102,11 +102,15 @@ export interface LeverDef {
   source: string;
   /** How well tested: tested, limited evidence or untested (spec Section 0 rule 5). */
   evidence: string;
+  /** Live levers: a caveat shown beside the control (a fixed sentence, no figure). */
+  caveat?: string;
   /** Coming later: why, and whether the model itself must change. */
   why?: string;
   modelChange?: boolean;
 }
 const pct = (v: number) => `${Math.round(v * 100)}%`;
+/** Beside the cost levers: the response to a cost change rests on a fit across California counties. */
+export const COST_RESPONSE_NOTE = "The response to a cost change rests on a spread of project returns fitted across California counties: an association, not a measured cause, and below the published long-run US estimates of how construction responds.";
 export const LEVER_GROUPS: LeverDef[] = [
   { id: "adu_types", group: "What's allowed", label: "Kinds of ADU counted", plain: "Count every kind of ADU the bill allows (detached, attached additions, garage and interior conversions), or detached ADUs only.", status: "live",
     control: { lever: "adu_types", kind: "choice", options: [{ value: "all", label: "Every kind the bill allows" }, { value: "detached", label: "Detached ADUs only" }] },
@@ -120,7 +124,8 @@ export const LEVER_GROUPS: LeverDef[] = [
     why: "The model applies owner-occupancy rules to current local ADU law only; a switch for a bill needs a model change.", modelChange: true },
   { id: "homes_per_lot", group: "What's allowed", label: "Homes allowed per lot", plain: "How many homes a single-family lot may hold (2 to 6).", status: "live",
     control: { lever: "homes_per_lot", kind: "slider", min: 2, max: 6, step: 1, unit: "homes", format: (v) => `${v} homes` },
-    source: "HB 2185: up to 4; contest missing-middle definition: 2 to 6", evidence: "limited evidence: the missing-middle result likely runs high (see the caveats)" },
+    source: "HB 2185: up to 4; contest missing-middle definition: 2 to 6", evidence: "limited evidence: the missing-middle result likely runs high (see the caveats)",
+    caveat: "Settings of 4, 5 and 6 give nearly the same result: the rate is applied with homes per project held fixed, so the model has almost no response to building size there. Local standards (lot size, setbacks, lot coverage, height and the building code) are assumed not to bind, so no setting is checked against what fits on a lot." },
   { id: "max_stories", group: "What's allowed", label: "Maximum stories", plain: "The height limit for these buildings.", status: "coming later", source: "Contest missing-middle definition: 3 stories", evidence: "untested",
     why: "The height limit is recorded but not used in the calculation; using it needs a model change.", modelChange: true },
   { id: "min_lot_size", group: "What's allowed", label: "Minimum lot size", plain: "The smallest lot a home may sit on.", status: "coming later", source: "No Pennsylvania bill in the library sets one", evidence: "untested",
@@ -131,12 +136,14 @@ export const LEVER_GROUPS: LeverDef[] = [
     why: "No Pennsylvania definition or stored full runs yet (no model change needed for a Pennsylvania definition in the lever file).", modelChange: false },
   { id: "mm_parking", group: "Costs and requirements", label: "Parking minimums for these homes", plain: "Whether towns may still require parking spaces for duplexes to sixplexes. Without a minimum, builders still add the spaces lenders and tenants want.", status: "live",
     control: { lever: "mm_parking", kind: "choice", options: [{ value: "required", label: "Current minimums stay" }, { value: "none", label: "No parking minimum" }] },
-    source: "HB 2185: no parking minimums; contest missing-middle definition: current rules", evidence: "limited evidence: the parking response comes from Buffalo and Seattle studies" },
+    source: "HB 2185: no parking minimums; contest missing-middle definition: current rules", evidence: "limited evidence: the parking response comes from Buffalo and Seattle studies",
+    caveat: COST_RESPONSE_NOTE },
   { id: "parking_per_home", group: "Costs and requirements", label: "Parking per home (0, 0.5, 1 or 2)", plain: "A cap on how many spaces a town may require per home.", status: "coming later", source: "Parking benchmark and HB 2155: no minimum", evidence: "untested",
     why: "The parking calculation either keeps minimums or removes them; a partial cap needs a model change.", modelChange: true },
   { id: "fee_cut", group: "Costs and requirements", label: "Size of the fee cut", plain: "How much of the development fees per home are cut.", status: "live",
     control: { lever: "fee_cut", kind: "slider", min: 0.1, max: 1, step: 0.05, unit: "", format: pct },
-    source: "Contest fee definition: 50% of $50,000 per home", evidence: "limited evidence: one past fee reform scored inside its range" },
+    source: "Contest fee definition: 50% of $50,000 per home", evidence: "limited evidence: one past fee reform scored inside its range",
+    caveat: COST_RESPONSE_NOTE },
   { id: "fee_amount", group: "Costs and requirements", label: "Fees per home before the cut", plain: "The fee level the cut applies to.", status: "coming later", source: "Contest fee definition: $50,000 per home", evidence: "untested",
     why: "Fixed at the contest's $50,000 in this version; no stored full runs at other amounts yet (no model change needed).", modelChange: false },
   { id: "adu_clock", group: "Costs and requirements", label: "Approval deadline (14 days, deemed approved)", plain: "A town must decide an ADU permit within 14 days or it is approved. Shown as its own line, never added to the headline.", status: "live",
