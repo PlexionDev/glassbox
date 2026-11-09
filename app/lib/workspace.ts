@@ -205,3 +205,13 @@ export function geoName(h: HistoryFile, geo: Geo, districtNames: Record<string, 
 export function plainText(s: string): string {
   return s.replace(/(\d)\s*[\u2013\u2014]\s*(\d)/g, "$1 to $2").replace(/\s*[\u2013\u2014]\s*/g, ", ");
 }
+
+/** plainText over every string value of a parsed JSON document (bundle prose is copied from records, D-366).
+ *  Numbers, keys and structure are untouched. A dash joining two words with no spaces (a place name such as
+ *  Dallas and Fort Worth joined by a dash) becomes a hyphen so the name still reads as one. */
+export function plainDeep<T>(x: T): T {
+  if (typeof x === "string") return plainText(x.replace(/([A-Za-z])[\u2013\u2014](?=[A-Za-z])/g, "$1-")) as T;
+  if (Array.isArray(x)) return x.map(plainDeep) as T;
+  if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, plainDeep(v)])) as T;
+  return x;
+}

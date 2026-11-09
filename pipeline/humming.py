@@ -57,6 +57,7 @@ from statistics import median
 import yaml
 
 from pipeline import cycle_bias
+from pipeline.provenance_doc import plain_dashes
 from pipeline import protocol_v2
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1117,7 +1118,7 @@ def calibration_svg(plot: dict) -> str:
     o.append(f'<text x="14" y="{y(0.5)}" text-anchor="middle" transform="rotate(-90 14 {y(0.5)})">observed coverage</text>')
     o.append(f'<text x="{x(0.5)}" y="16" text-anchor="middle">Bars: 95% state-cluster bootstrap ({REPS} replicates). Dashed: perfect calibration.</text>')
     o.append("</svg>")
-    return "\n".join(o) + "\n"
+    return plain_dashes("\n".join(o) + "\n")  # D-366: no en or em dash in the document
 
 
 def pit_svg(plot: dict) -> str:

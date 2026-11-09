@@ -21,7 +21,7 @@ export const ECONOMIES: readonly Economy[] = ["typical", "expansion", "downturn"
 export const ECONOMY_LABEL: Record<Economy, string> = { typical: "Typical", expansion: "Expansion", downturn: "Downturn" };
 export const ECONOMY_FRAMING = "Compares policies under a chosen economy; it does not forecast the cycle.";
 /** The plain cycle-bias disclosure shown next to the economy choice (CLAUDE.md §7 item 2, D-168). */
-export const CYCLE_BIAS = "The baseline ran high in the 2005–2009 bust and low in the 2010s expansion (D-168).";
+export const CYCLE_BIAS = "The baseline ran high in the 2005 to 2009 bust and low in the 2010s expansion (D-168).";
 
 export interface Quant {
   p10: number;
@@ -356,7 +356,7 @@ export function thresholdText(a: AnswersFile, c: Choice, e: Economy): string | n
 }
 
 export function periodLabel(years: number[]): string {
-  return years.length ? `${years[0]}–${years[years.length - 1]}` : "the five years";
+  return years.length ? `${years[0]} to ${years[years.length - 1]}` : "the five years";
 }
 
 export function quantFor(c: Choice, e: Economy): { five_year: Quant; baseline_five_year: Quant } | null {
@@ -433,7 +433,7 @@ export function derivedSteps(a: AnswersFile, c: Choice, e: Economy): MathStep[] 
   if (!r || !o || !k) return [];
   const rules = a.display_rules;
   const share = rules.odds.meaningful.share_of_current_law;
-  const grid = r.five_year.quantiles ? "the 5th–95th percentile grid of the result" : "the result's 10th, 50th and 90th percentiles (this economy's block carries no finer grid)";
+  const grid = r.five_year.quantiles ? "the 5th to 95th percentile grid of the result" : "the result's 10th, 50th and 90th percentiles (this economy's block carries no finer grid)";
   const src = e === "typical" || c.conditions[e]?.same_as_typical ? "increment_vs_baseline.five_year_total.quantiles" : `economy_conditions.conditions.${e}.increments_five_year.${c.scenario}`;
   const read = (ch: ReturnType<typeof chanceAbove>) => `${formatChance(ch)}, read from ${grid} with straight-line steps between grid points${ch.bound === "exact" ? "" : "; beyond the grid only a bound is given"}`;
   const rg = rangeGrade(rules, r.five_year);

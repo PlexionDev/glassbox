@@ -13,6 +13,7 @@
  * column names are matched through alias lists, extra columns are ignored,
  * and missing optional files or columns become warnings, not errors.
  */
+import { plainDeep } from "./workspace.ts";
 import {
   CHAMBERS,
   LONG_RANGE_LABEL,
@@ -408,7 +409,7 @@ export function validateLongRange(raw: unknown, draws: DrawsFile | SummariesFile
       if (draws.districts[ch as Chamber]?.[d] === undefined) throw new BundleError("district_mismatch", `long-range file lists ${ch} district ${d}, which has no draws`);
       if (!isObj(v) || !isStr(v.status) || !(v.note === null || isStr(v.note))) bad(`${ch}/${d}: needs status and a note (string or null)`);
       const y = (v as Record<string, unknown>).first_likely_surplus_year;
-      if (!(y === null || (Number.isInteger(y) && (y as number) >= 2027 && (y as number) <= 2040))) bad(`${ch}/${d}: first_likely_surplus_year must be null or a year 2027–2040`);
+      if (!(y === null || (Number.isInteger(y) && (y as number) >= 2027 && (y as number) <= 2040))) bad(`${ch}/${d}: first_likely_surplus_year must be null or a year 2027 to 2040`);
       const nr = (v as Record<string, unknown>).notes_with_reform;
       if (!(nr === undefined || nr === null || (isObj(nr) && Object.values(nr).every(isStr)))) bad(`${ch}/${d}: notes_with_reform must be null or an object of text`);
     }
@@ -486,7 +487,7 @@ export function fetchReader(baseUrl: string): BundleReader {
     async json(path) {
       const res = await fetch(`${baseUrl.replace(/\/$/, "")}/${path}`);
       if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-      return res.json();
+      return plainDeep(await res.json()); // no en or em dash reaches the screen (D-366)
     },
   };
 }
