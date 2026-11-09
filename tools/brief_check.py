@@ -787,6 +787,10 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
     problems += ap
     stats["numbers"] += anum
     stats["files"] += 1 if anum else 0
+    dfp, dfn = display_figures_problems(root)
+    problems += dfp
+    stats["numbers"] += dfn
+    stats["files"] += 1 if dfn else 0
     sp, snum, sfiles = state_panel_problems(root)
     problems += sp
     stats["numbers"] += snum
@@ -1556,6 +1560,51 @@ def accuracy_problems(root: Path) -> tuple[list[str], int]:
             if s.get(k) != v:
                 probs.append(f"{ACCURACY}: {it['id']} {k} differs from the card")
         n += count(it["value"])
+    return probs, n
+
+
+# --------------------------------------------------------------------------- display figures (R14 extension, D-360)
+DISPLAY_FIGURES = "app/public/bundles/display_figures.json"
+DISPLAY_FIGURE_SOURCES = ("validation/revision1/sensitivity.json", "validation/experiments/e074/posthoc.json", "validation/accuracy/e188_result.json")
+
+
+def display_figures_problems(root: Path) -> tuple[list[str], int]:
+    """The figures shown beside ranges that no other bundle carries (app/scripts/build-display-figures.ts, D-360): each
+    source must be a listed committed record with the recorded SHA-256, and each figure's text must show the value at its
+    pointer under its rule. Returns (problems, numbers checked)."""
+    import hashlib
+    path = root / DISPLAY_FIGURES
+    if not path.is_file():
+        return [], 0
+    doc = json.loads(path.read_text())
+    probs: list[str] = []
+    docs: dict = {}
+    for key, src in (doc.get("sources") or {}).items():
+        rel = src.get("path", "")
+        f = root / rel
+        if rel not in DISPLAY_FIGURE_SOURCES or not f.is_file():
+            probs.append(f"{DISPLAY_FIGURES}: source {key} ({rel!r}) is not a listed committed record")
+            continue
+        raw = f.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != src.get("sha256"):
+            probs.append(f"{DISPLAY_FIGURES}: source {rel} SHA-256 differs (rebuild with node app/scripts/build-display-figures.ts)")
+            continue
+        docs[key] = json.loads(raw)
+    n = 0
+    for fid, fig in (doc.get("figures") or {}).items():
+        src = docs.get(fig.get("src"))
+        if src is None:
+            probs.append(f"{DISPLAY_FIGURES}: {fid} cites an unchecked source {fig.get('src')!r}")
+            continue
+        try:
+            v = pointer_get(src, fig["ptr"])
+        except (KeyError, IndexError):
+            probs.append(f"{DISPLAY_FIGURES}: {fid}: pointer {fig['ptr']} not found")
+            continue
+        err = check_rule(fig.get("rule", ""), fig.get("text", ""), v, pointer=fig["ptr"], dp=int(fig.get("dp", 0)))
+        if err:
+            probs.append(f"{DISPLAY_FIGURES}: {fid}: {err}")
+        n += 1
     return probs, n
 
 

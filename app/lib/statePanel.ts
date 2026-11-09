@@ -15,7 +15,7 @@ export interface PanelCite { run?: string; file?: string; ptr: string; q: Q }
 export interface PanelCount { n: number; of: number; ptr: string; field: string; values: string[] }
 export type Filled = "measured" | "borrowed" | "assumed" | "not filled";
 export interface DataRow { id: string; input: string; available: string; used: string; missing: string; filled: string; how: string; counts?: Record<string, PanelCount> }
-export interface LawLine { law: string; citation: string; status: string; clause?: string; effect_label: string; effect: PanelCite | null; in_trend: string }
+export interface LawLine { law: string; citation: string; status: string; clause?: string; effect_label: string; effect: PanelCite | null; in_trend: string; reach?: string }
 export interface AreaLine { five_year: PanelCite; by_year: PanelCite[] }
 export interface StatePanelFile {
   schema_version: string; decision: string; state: string; abbr: string; fips: string; about: string;
@@ -24,6 +24,8 @@ export interface StatePanelFile {
   baseline: { years: number[]; state: AreaLine; counties: ({ geoid: string; name: string } & AreaLine)[];
     districts: { house: ({ district: string } & AreaLine)[]; senate: ({ district: string } & AreaLine)[] }; note: string };
   laws: LawLine[]; laws_note: string; data_panel: DataRow[]; ranges_note: string;
+  /** D-360: what the single-family-only zoning share is in this state's run (assumed, borrowed or measured). */
+  zoning_note?: string;
 }
 
 export const NOT_AVAILABLE = "not available";
