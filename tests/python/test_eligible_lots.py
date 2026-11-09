@@ -17,8 +17,11 @@ def test_validation_reproduces_from_fixtures(tmp_path):
 
 def test_design_spans_classes_and_holds_out_a_test_set():
     c = json.loads(OUT.read_text())["counts"]
-    for cls in ("rural", "suburban", "urban"):
+    for cls in ("rural", "suburban"):
         assert c["by_class"][cls]["train"] >= 5 and c["by_class"][cls]["test"] >= 2, cls
+    # D-363: the urban class kept two tuning counties and one locked county once the rows no copy could recover were
+    # dropped (seven and three before); urban national estimates stay low confidence (model/src/eligibility.ts).
+    assert c["by_class"]["urban"]["train"] >= 2 and c["by_class"]["urban"]["test"] >= 1
     assert c["test"] >= 0.2 * (c["train"] + c["test"])
     assert len(c["by_state"]) >= 6
 

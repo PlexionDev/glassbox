@@ -42,6 +42,11 @@ SEASONAL = __import__("re").compile(r"Seasonal 260 excluded \((\d+)\)")
 USABLE_CONFIDENCE = {"high", "medium"}
 DENSITY_CLASSES = [("rural", 0.0, 75.0), ("suburban", 75.0, 750.0), ("urban", 750.0, math.inf)]  # homes per sq mi of land
 ROOM_ACRES = "lt_0115"  # bin of lots under 0.115 acre (~5,000 sq ft): too small
+# D-363 (input-data change after model-freeze-3): the model forms production reads stay the ones freeze-3 chose
+# (lot count: one ratio per density class; lot room: ln(density) and the pre-1940 share). Their coefficients are refitted
+# on the remaining truth rows. The hide-one-county choice among the candidates is still computed and reported
+# (`free_choice`); a different free choice is a next-version item, not applied after the freeze.
+FROZEN_LOT_MODEL, FROZEN_ROOM_MODEL = "density_class", "log_density_pre1940"
 
 
 # --------------------------------------------------------------------------- data
@@ -118,7 +123,18 @@ def load(data_dir: Path) -> list[dict]:
 
 
 def ols(xs: list[list[float]], ys: list[float]) -> list[float]:
-    """Least squares with an intercept, by the normal equations (few predictors, standard library only)."""
+    """Least squares with an intercept, by the normal equations (few input columns, standard library only).
+    An input column that is zero in every fitted row (a density class with no county left in a hide-one fold, D-363) has
+    no information: its coefficient is 0, so that class takes the base level, and the rest is solved as usual."""
+    if xs and xs[0]:
+        empty = [j for j in range(len(xs[0])) if all(x[j] == 0 for x in xs)]
+        if empty:
+            keep = [j for j in range(len(xs[0])) if j not in empty]
+            sub = ols([[x[j] for j in keep] for x in xs], ys)
+            out = [sub[0]] + [0.0] * len(xs[0])
+            for i, j in enumerate(keep):
+                out[1 + j] = sub[1 + i]
+            return out
     X = [[1.0, *x] for x in xs]
     k = len(X[0])
     A = [[sum(r[i] * r[j] for r in X) for j in range(k)] for i in range(k)]
@@ -321,7 +337,8 @@ def validate(data_dir: Path, final: bool = False) -> dict:
     lot_y = LOT_Y
     lot_loo = {name: [e["error"] for e in errors_for(train, f, lot_y, train, lot_err, True)] for name, f in LOT_MODELS.items()}
     choice = {name: sum(abs(x) for x in es) / len(es) for name, es in lot_loo.items()}
-    best = robust_choice(lot_loo)
+    free_best = robust_choice(lot_loo)
+    best = FROZEN_LOT_MODEL
     beta = ols([LOT_MODELS[best](q) for q in train], [lot_y(q) for q in train])
     lot_train = errors_for(train, LOT_MODELS[best], lot_y, train, lot_err, True)
     lot_state = errors_for(train, LOT_MODELS[best], lot_y, train, lot_err, True, hide_state=True)
@@ -339,7 +356,8 @@ def validate(data_dir: Path, final: bool = False) -> dict:
     room_err = lambda p, pred: p["room_share"] - expit(pred)
     room_loo = {name: [e["error"] for e in errors_for(rtrain, f, room_y, rtrain, room_err, True)] for name, f in ROOM_MODELS.items()}
     rchoice = {name: sum(abs(x) for x in es) / len(es) for name, es in room_loo.items()}
-    rbest = robust_choice(room_loo)
+    free_rbest = robust_choice(room_loo)
+    rbest = FROZEN_ROOM_MODEL
     rbeta = ols([ROOM_MODELS[rbest](q) for q in rtrain], [room_y(q) for q in rtrain])
     room_train = errors_for(rtrain, ROOM_MODELS[rbest], room_y, rtrain, room_err, True)
     room_state = errors_for(rtrain, ROOM_MODELS[rbest], room_y, rtrain, room_err, True, hide_state=True)
@@ -365,6 +383,8 @@ def validate(data_dir: Path, final: bool = False) -> dict:
         "lot_count": {
             "model_selection_loo_mae_log": {k: round(v, 4) for k, v in choice.items()},
             "chosen": best,
+            "free_choice": free_best,
+            "chosen_basis": "the model form freeze-3 chose, kept after the freeze (D-363); free_choice is the hide-one-county choice on these rows",
             "coefficients": [round(b, 5) for b in beta],
             "features": best,
             "train_leave_one_out": by_class(lot_train, "error"),
@@ -391,6 +411,8 @@ def validate(data_dir: Path, final: bool = False) -> dict:
             "n_with_acreage": len(room_pts),
             "model_selection_loo_mae_share": {k: round(v, 4) for k, v in rchoice.items()},
             "chosen": rbest,
+            "free_choice": free_rbest,
+            "chosen_basis": "the model form freeze-3 chose, kept after the freeze (D-363); free_choice is the hide-one-county choice on these rows",
             "coefficients": [round(b, 5) for b in rbeta],
             "train_leave_one_out": by_class(room_train, "error"),
             "train_hide_one_state": by_class(room_state, "error"),

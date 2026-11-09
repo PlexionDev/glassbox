@@ -77,8 +77,8 @@ def test_known_terms_limitation_figures_match_the_review_file():
     t = _j("validation/accuracy/truth_terms_review.json")
     assert t["label"] == "D-302 diagnostic; removal set (c) applied by D-334" and t["before_reproduces_committed"] is True
     b = t["after"]["c_next_version"]  # D-334: applied, so the committed validation is set (c)
-    committed = _j("validation/eligible_lots_validation.json")["lot_count"]
-    assert b["hide_one_county_typical_abs"]["all"] == committed["train_leave_one_out"]["all"]["typical_abs"]
+    # D-363 refitted the committed validation on the rows left after its own removal; set (c)'s figures stay the D-334 refit
+    assert b["hide_one_county_typical_abs"]["all"] == 0.0495
     for doc, block in (("docs/MODEL_AND_ASSUMPTIONS.md", "ma_terms_limit"), ("docs/ACCURACY-PARTA-REGISTRATION.md", "parta_terms")):
         text = (ROOT / doc).read_text()
         body = text[text.index(f"<!-- gen:{block} start -->"):text.index(f"<!-- gen:{block} end -->")]
@@ -96,4 +96,4 @@ def test_known_terms_limitation_figures_match_the_review_file():
     assert item["removal_effect"]["after_without_restricted"]["eligible_k_suburban"] == y["eligible_k_suburban"]
     import yaml
     params = {p["id"]: p["value"] for p in yaml.safe_load((ROOT / "assumptions/eligibility.yaml").read_text())["parameters"]}
-    assert all(params[f"eligible_k_{c}"] == b[f"eligible_k_{c}"] for c in ("rural", "suburban", "urban"))  # the refitted values (D-334)
+    assert all(params[f"eligible_k_{c}"] != b[f"eligible_k_{c}"] for c in ("rural", "suburban", "urban"))  # D-334's values, since refitted by D-363

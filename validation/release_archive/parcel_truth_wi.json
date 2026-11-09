@@ -1,0 +1,7 @@
+{
+  "source_id": "parcel_truth_wi",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"parcel_truth_wi","file":"V12.0.0_Wisconsin_Parcels_2026_10.3_Uncompressed.zip","url":"https://web.s3.wisc.edu/parcels/v12_parcels/V12.0.0_Wisconsin_Parcels_2026_10.3_Uncompressed.zip","downloaded_at":"2026-11-09T02:38:29.868147+00:00","download_date":"2026-11-09","date_basis":"recorded at acquisition","archived_at":"2026-11-09T02:38:29.868185+00:00","sha256":"b22bfaad251676f7fad76b57649060dd5d2280c4b5c3efa4bb82d8c35957e7df","bytes":759926092,"archive_path":"parcel_truth_wi/2026-11-09/V12.0.0_Wisconsin_Parcels_2026_10.3_Uncompressed.zip","release_label":null,"publisher_last_modified":"Tue, 30 Jun 2026 21:11:02 GMT","terms_basis":"#5812c883ea"}
+  ]
+}

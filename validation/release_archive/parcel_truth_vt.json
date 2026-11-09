@@ -1,0 +1,8 @@
+{
+  "source_id": "parcel_truth_vt",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"parcel_truth_vt","file":"SNAPSHOT_VTPARCELS_20260309.zip","url":"https://archives.vcgi.vermont.gov/files/Historical%20Snapshots%20of%20Vermont%20Parcel%20GIS%20Data/SNAPSHOT_VTPARCELS_20260309.zip","downloaded_at":"2026-11-09T02:33:06.834603+00:00","download_date":"2026-11-09","date_basis":"recorded at acquisition","archived_at":"2026-11-09T02:33:06.834633+00:00","sha256":"faa3b00963ceef6308312fcfeb2a16f87643b01269efd5ab93c7517f90ac0ffa","bytes":214104764,"archive_path":"parcel_truth_vt/2026-11-09/SNAPSHOT_VTPARCELS_20260309.zip","release_label":null,"publisher_last_modified":"Wed, 06 May 2026 17:36:18 GMT","terms_basis":"#921d4d7466"},
+    {"source_id":"parcel_truth_vt","file":"census/2020_gaz_cousubs_50.txt","url":"https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_gaz_cousubs_50.txt","downloaded_at":"2026-11-09T02:39:59.180035+00:00","download_date":"2026-11-09","date_basis":"recorded at acquisition","archived_at":"2026-11-09T02:39:59.180137+00:00","sha256":"8d4b13011b693a82f6fff13c21528163e8c54ff3dae85d69e1d3a0f89741a2ee","bytes":51446,"archive_path":"parcel_truth_vt/2026-11-09/census/2020_gaz_cousubs_50.txt","release_label":null,"publisher_last_modified":"Fri, 22 Jan 2021 14:18:26 GMT","terms_basis":"#88099c2886"}
+  ]
+}

@@ -1,0 +1,2731 @@
+{
+ "what": "D-363 phase 2: parcel-truth counts rebuilt from the publishers' files (pipeline/parcel_truth_count.py)",
+ "states": {
+  "WA": {
+   "file": "Current_Parcels.gdb.zip",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/0f4c2ca4b589499c8df7779a01bef002/data",
+   "sha256": "890e1175d8fbb3fe3dcc36b761107bfb0065583229123b9e3aefdd7fbb10028c",
+   "table": "Parcels_2026",
+   "projection": "NAD_1983_HARN_StatePlane_Washington_South_FIPS_4602_Feet",
+   "county_key": "COUNTY_NM",
+   "where": "LANDUSE_CD=11",
+   "rule": null,
+   "area_field": "Shape_Area",
+   "area_note": "Shape_Area of the file's polygons, NAD83(HARN) Washington State Plane South, US feet (EPSG:2927, as the service's Shape__Area) / 43,560",
+   "total_where": null,
+   "rows_read": 3321859,
+   "rows_with_no_county": {},
+   "counties": {
+    "53001": {
+     "county": "Adams",
+     "sf_parcels": 4626,
+     "total_parcels": 13719,
+     "lot_bins_acres": {
+      "lt_0115": 178,
+      "b0115_025": 2330,
+      "b025_1": 1118,
+      "b1_10": 931,
+      "ge_10": 69,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 4626,
+      "total_parcels": 13719
+     }
+    },
+    "53003": {
+     "county": "Asotin",
+     "sf_parcels": 8506,
+     "total_parcels": 13629,
+     "lot_bins_acres": {
+      "lt_0115": 222,
+      "b0115_025": 2653,
+      "b025_1": 4099,
+      "b1_10": 1396,
+      "ge_10": 136,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 8506,
+      "total_parcels": 13629
+     }
+    },
+    "53005": {
+     "county": "Benton",
+     "sf_parcels": 51457,
+     "total_parcels": 79508,
+     "lot_bins_acres": {
+      "lt_0115": 1738,
+      "b0115_025": 25838,
+      "b025_1": 23457,
+      "b1_10": 415,
+      "ge_10": 9,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 51457,
+      "total_parcels": 79508
+     }
+    },
+    "53007": {
+     "county": "Chelan",
+     "sf_parcels": 28017,
+     "total_parcels": 48714,
+     "lot_bins_acres": {
+      "lt_0115": 1676,
+      "b0115_025": 10005,
+      "b025_1": 8698,
+      "b1_10": 6198,
+      "ge_10": 1439,
+      "missing": 1
+     },
+     "before": {
+      "sf_parcels": 28017,
+      "total_parcels": 48714
+     }
+    },
+    "53009": {
+     "county": "Clallam",
+     "sf_parcels": 27603,
+     "total_parcels": 54516,
+     "lot_bins_acres": {
+      "lt_0115": 352,
+      "b0115_025": 8447,
+      "b025_1": 8051,
+      "b1_10": 10571,
+      "ge_10": 182,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 27603,
+      "total_parcels": 54516
+     }
+    },
+    "53011": {
+     "county": "Clark",
+     "sf_parcels": 154282,
+     "total_parcels": 194316,
+     "lot_bins_acres": {
+      "lt_0115": 24194,
+      "b0115_025": 78248,
+      "b025_1": 23384,
+      "b1_10": 24060,
+      "ge_10": 4396,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 154282,
+      "total_parcels": 194316
+     }
+    },
+    "53013": {
+     "county": "Columbia",
+     "sf_parcels": 1902,
+     "total_parcels": 5477,
+     "lot_bins_acres": {
+      "lt_0115": 134,
+      "b0115_025": 721,
+      "b025_1": 574,
+      "b1_10": 400,
+      "ge_10": 73,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 1902,
+      "total_parcels": 5477
+     }
+    },
+    "53015": {
+     "county": "Cowlitz",
+     "sf_parcels": 37465,
+     "total_parcels": 57514,
+     "lot_bins_acres": {
+      "lt_0115": 4516,
+      "b0115_025": 13028,
+      "b025_1": 7424,
+      "b1_10": 11527,
+      "ge_10": 970,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 37465,
+      "total_parcels": 57514
+     }
+    },
+    "53017": {
+     "county": "Douglas",
+     "sf_parcels": 12880,
+     "total_parcels": 29832,
+     "lot_bins_acres": {
+      "lt_0115": 259,
+      "b0115_025": 5447,
+      "b025_1": 5491,
+      "b1_10": 1463,
+      "ge_10": 220,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 12880,
+      "total_parcels": 29832
+     }
+    },
+    "53019": {
+     "county": "Ferry",
+     "sf_parcels": 2548,
+     "total_parcels": 9229,
+     "lot_bins_acres": {
+      "lt_0115": 52,
+      "b0115_025": 226,
+      "b025_1": 474,
+      "b1_10": 1044,
+      "ge_10": 752,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 2548,
+      "total_parcels": 9229
+     }
+    },
+    "53021": {
+     "county": "Franklin",
+     "sf_parcels": 22062,
+     "total_parcels": 34528,
+     "lot_bins_acres": {
+      "lt_0115": 900,
+      "b0115_025": 14508,
+      "b025_1": 6047,
+      "b1_10": 601,
+      "ge_10": 6,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 22062,
+      "total_parcels": 34528
+     }
+    },
+    "53023": {
+     "county": "Garfield",
+     "sf_parcels": 886,
+     "total_parcels": 4159,
+     "lot_bins_acres": {
+      "lt_0115": 50,
+      "b0115_025": 382,
+      "b025_1": 273,
+      "b1_10": 132,
+      "ge_10": 49,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 886,
+      "total_parcels": 4159
+     }
+    },
+    "53025": {
+     "county": "Grant",
+     "sf_parcels": 22981,
+     "total_parcels": 59368,
+     "lot_bins_acres": {
+      "lt_0115": 1835,
+      "b0115_025": 15402,
+      "b025_1": 5277,
+      "b1_10": 407,
+      "ge_10": 60,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 22981,
+      "total_parcels": 59368
+     }
+    },
+    "53027": {
+     "county": "Grays Harbor",
+     "sf_parcels": 29067,
+     "total_parcels": 61944,
+     "lot_bins_acres": {
+      "lt_0115": 2875,
+      "b0115_025": 12623,
+      "b025_1": 7769,
+      "b1_10": 5046,
+      "ge_10": 754,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 29067,
+      "total_parcels": 61944
+     }
+    },
+    "53029": {
+     "county": "Island",
+     "sf_parcels": 37793,
+     "total_parcels": 52666,
+     "lot_bins_acres": {
+      "lt_0115": 1099,
+      "b0115_025": 10657,
+      "b025_1": 13112,
+      "b1_10": 11558,
+      "ge_10": 1367,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 37793,
+      "total_parcels": 52666
+     }
+    },
+    "53031": {
+     "county": "Jefferson",
+     "sf_parcels": 15650,
+     "total_parcels": 32754,
+     "lot_bins_acres": {
+      "lt_0115": 892,
+      "b0115_025": 4243,
+      "b025_1": 5947,
+      "b1_10": 4258,
+      "ge_10": 310,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 15650,
+      "total_parcels": 32754
+     }
+    },
+    "53033": {
+     "county": "King",
+     "sf_parcels": 490445,
+     "total_parcels": 635192,
+     "lot_bins_acres": {
+      "lt_0115": 80226,
+      "b0115_025": 268573,
+      "b025_1": 107633,
+      "b1_10": 32088,
+      "ge_10": 1925,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 490445,
+      "total_parcels": 635192
+     }
+    },
+    "53035": {
+     "county": "Kitsap",
+     "sf_parcels": 97148,
+     "total_parcels": 139602,
+     "lot_bins_acres": {
+      "lt_0115": 11984,
+      "b0115_025": 26409,
+      "b025_1": 34497,
+      "b1_10": 23819,
+      "ge_10": 439,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 97148,
+      "total_parcels": 139602
+     }
+    },
+    "53037": {
+     "county": "Kittitas",
+     "sf_parcels": 16920,
+     "total_parcels": 38844,
+     "lot_bins_acres": {
+      "lt_0115": 639,
+      "b0115_025": 5747,
+      "b025_1": 4192,
+      "b1_10": 5427,
+      "ge_10": 915,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 16920,
+      "total_parcels": 38844
+     }
+    },
+    "53039": {
+     "county": "Klickitat",
+     "sf_parcels": 6350,
+     "total_parcels": 21643,
+     "lot_bins_acres": {
+      "lt_0115": 592,
+      "b0115_025": 1338,
+      "b025_1": 1499,
+      "b1_10": 1981,
+      "ge_10": 940,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 6350,
+      "total_parcels": 21643
+     }
+    },
+    "53041": {
+     "county": "Lewis",
+     "sf_parcels": 24441,
+     "total_parcels": 57929,
+     "lot_bins_acres": {
+      "lt_0115": 1006,
+      "b0115_025": 6403,
+      "b025_1": 5420,
+      "b1_10": 9139,
+      "ge_10": 2473,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 24441,
+      "total_parcels": 57929
+     }
+    },
+    "53043": {
+     "county": "Lincoln",
+     "sf_parcels": 9149,
+     "total_parcels": 36743,
+     "lot_bins_acres": {
+      "lt_0115": 5581,
+      "b0115_025": 2076,
+      "b025_1": 320,
+      "b1_10": 644,
+      "ge_10": 523,
+      "missing": 5
+     },
+     "before": {
+      "sf_parcels": 9149,
+      "total_parcels": 36743
+     }
+    },
+    "53045": {
+     "county": "Mason",
+     "sf_parcels": 13994,
+     "total_parcels": 60563,
+     "lot_bins_acres": {
+      "lt_0115": 386,
+      "b0115_025": 4421,
+      "b025_1": 4506,
+      "b1_10": 4504,
+      "ge_10": 177,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 13994,
+      "total_parcels": 60563
+     }
+    },
+    "53047": {
+     "county": "Okanogan",
+     "sf_parcels": 14945,
+     "total_parcels": 57593,
+     "lot_bins_acres": {
+      "lt_0115": 750,
+      "b0115_025": 3084,
+      "b025_1": 3867,
+      "b1_10": 5307,
+      "ge_10": 1937,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 14945,
+      "total_parcels": 57593
+     }
+    },
+    "53049": {
+     "county": "Pacific",
+     "sf_parcels": 20398,
+     "total_parcels": 56864,
+     "lot_bins_acres": {
+      "lt_0115": 7701,
+      "b0115_025": 6855,
+      "b025_1": 2959,
+      "b1_10": 2703,
+      "ge_10": 180,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 20398,
+      "total_parcels": 56864
+     }
+    },
+    "53051": {
+     "county": "Pend Oreille",
+     "sf_parcels": 5413,
+     "total_parcels": 16852,
+     "lot_bins_acres": {
+      "lt_0115": 204,
+      "b0115_025": 1025,
+      "b025_1": 1158,
+      "b1_10": 2025,
+      "ge_10": 1001,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 5413,
+      "total_parcels": 16852
+     }
+    },
+    "53053": {
+     "county": "Pierce",
+     "sf_parcels": 246417,
+     "total_parcels": 339590,
+     "lot_bins_acres": {
+      "lt_0115": 29573,
+      "b0115_025": 109965,
+      "b025_1": 73769,
+      "b1_10": 31770,
+      "ge_10": 1340,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 246417,
+      "total_parcels": 339590
+     }
+    },
+    "53055": {
+     "county": "San Juan",
+     "sf_parcels": 9784,
+     "total_parcels": 17401,
+     "lot_bins_acres": {
+      "lt_0115": 238,
+      "b0115_025": 607,
+      "b025_1": 3105,
+      "b1_10": 4989,
+      "ge_10": 845,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 9784,
+      "total_parcels": 17401
+     }
+    },
+    "53057": {
+     "county": "Skagit",
+     "sf_parcels": 37993,
+     "total_parcels": 83089,
+     "lot_bins_acres": {
+      "lt_0115": 3466,
+      "b0115_025": 14626,
+      "b025_1": 11896,
+      "b1_10": 7319,
+      "ge_10": 686,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 37993,
+      "total_parcels": 83089
+     }
+    },
+    "53059": {
+     "county": "Skamania",
+     "sf_parcels": 4661,
+     "total_parcels": 8362,
+     "lot_bins_acres": {
+      "lt_0115": 59,
+      "b0115_025": 337,
+      "b025_1": 1667,
+      "b1_10": 2123,
+      "ge_10": 475,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 4661,
+      "total_parcels": 8362
+     }
+    },
+    "53061": {
+     "county": "Snohomish",
+     "sf_parcels": 220881,
+     "total_parcels": 318594,
+     "lot_bins_acres": {
+      "lt_0115": 30117,
+      "b0115_025": 96105,
+      "b025_1": 53271,
+      "b1_10": 33993,
+      "ge_10": 7395,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 220881,
+      "total_parcels": 318594
+     }
+    },
+    "53063": {
+     "county": "Spokane",
+     "sf_parcels": 146587,
+     "total_parcels": 214022,
+     "lot_bins_acres": {
+      "lt_0115": 6219,
+      "b0115_025": 76844,
+      "b025_1": 44127,
+      "b1_10": 15029,
+      "ge_10": 4368,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 146587,
+      "total_parcels": 214022
+     }
+    },
+    "53065": {
+     "county": "Stevens",
+     "sf_parcels": 15330,
+     "total_parcels": 42943,
+     "lot_bins_acres": {
+      "lt_0115": 246,
+      "b0115_025": 2484,
+      "b025_1": 3532,
+      "b1_10": 6262,
+      "ge_10": 2806,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 15330,
+      "total_parcels": 42943
+     }
+    },
+    "53067": {
+     "county": "Thurston",
+     "sf_parcels": 84798,
+     "total_parcels": 130367,
+     "lot_bins_acres": {
+      "lt_0115": 12893,
+      "b0115_025": 29890,
+      "b025_1": 23999,
+      "b1_10": 16974,
+      "ge_10": 1042,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 84798,
+      "total_parcels": 130367
+     }
+    },
+    "53069": {
+     "county": "Wahkiakum",
+     "sf_parcels": 1697,
+     "total_parcels": 4441,
+     "lot_bins_acres": {
+      "lt_0115": 61,
+      "b0115_025": 144,
+      "b025_1": 629,
+      "b1_10": 790,
+      "ge_10": 73,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 1697,
+      "total_parcels": 4441
+     }
+    },
+    "53071": {
+     "county": "Walla Walla",
+     "sf_parcels": 16790,
+     "total_parcels": 31045,
+     "lot_bins_acres": {
+      "lt_0115": 889,
+      "b0115_025": 8363,
+      "b025_1": 4757,
+      "b1_10": 2463,
+      "ge_10": 318,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 16790,
+      "total_parcels": 31045
+     }
+    },
+    "53073": {
+     "county": "Whatcom",
+     "sf_parcels": 68690,
+     "total_parcels": 117813,
+     "lot_bins_acres": {
+      "lt_0115": 12064,
+      "b0115_025": 27204,
+      "b025_1": 17356,
+      "b1_10": 11211,
+      "ge_10": 855,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 68690,
+      "total_parcels": 117813
+     }
+    },
+    "53075": {
+     "county": "Whitman",
+     "sf_parcels": 12760,
+     "total_parcels": 34998,
+     "lot_bins_acres": {
+      "lt_0115": 3339,
+      "b0115_025": 5175,
+      "b025_1": 2747,
+      "b1_10": 1249,
+      "ge_10": 250,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 12760,
+      "total_parcels": 34998
+     }
+    },
+    "53077": {
+     "county": "Yakima",
+     "sf_parcels": 62799,
+     "total_parcels": 105496,
+     "lot_bins_acres": {
+      "lt_0115": 3515,
+      "b0115_025": 29166,
+      "b025_1": 14667,
+      "b1_10": 14449,
+      "ge_10": 1002,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 62799,
+      "total_parcels": 105496
+     }
+    }
+   }
+  },
+  "NJ": {
+   "file": "parcels_MOD4_Statewide.gdb.zip",
+   "url": "https://geoapps.nj.gov/njgin/parcel/parcels_MOD4_Statewide.gdb.zip",
+   "sha256": "c32b59d652cb55a7235340e710ae16f881e6043e3eb03426a190e7c7f4769512",
+   "table": "Cad_parcel_mod4",
+   "projection": "NAD_1983_StatePlane_New_Jersey_FIPS_2900_Feet",
+   "county_key": "COUNTY",
+   "where": "PROP_CLASS='2' AND DWELL=1 AND (PCLQCODE IS NULL OR PCLQCODE NOT LIKE 'C%')",
+   "rule": null,
+   "area_field": "CALC_ACRE",
+   "area_note": "CALC_ACRE, as the service",
+   "total_where": null,
+   "rows_read": 3481240,
+   "rows_with_no_county": {
+    "null": 403260
+   },
+   "counties": {
+    "34001": {
+     "county": "Atlantic",
+     "sf_parcels": 75127,
+     "total_parcels": 144352,
+     "lot_bins_acres": {
+      "lt_0115": 15403,
+      "b0115_025": 21468,
+      "b025_1": 18186,
+      "b1_10": 10790,
+      "ge_10": 847,
+      "missing": 8433
+     },
+     "before": {
+      "sf_parcels": 75127,
+      "total_parcels": 144352
+     }
+    },
+    "34003": {
+     "county": "Bergen",
+     "sf_parcels": 188395,
+     "total_parcels": 281646,
+     "lot_bins_acres": {
+      "lt_0115": 35615,
+      "b0115_025": 75830,
+      "b025_1": 52198,
+      "b1_10": 7735,
+      "ge_10": 109,
+      "missing": 16908
+     },
+     "before": {
+      "sf_parcels": 188395,
+      "total_parcels": 281646
+     }
+    },
+    "34005": {
+     "county": "Burlington",
+     "sf_parcels": 123344,
+     "total_parcels": 174852,
+     "lot_bins_acres": {
+      "lt_0115": 15864,
+      "b0115_025": 45527,
+      "b025_1": 37267,
+      "b1_10": 12825,
+      "ge_10": 573,
+      "missing": 11288
+     },
+     "before": {
+      "sf_parcels": 123344,
+      "total_parcels": 174852
+     }
+    },
+    "34007": {
+     "county": "Camden",
+     "sf_parcels": 143195,
+     "total_parcels": 191292,
+     "lot_bins_acres": {
+      "lt_0115": 36875,
+      "b0115_025": 53733,
+      "b025_1": 34087,
+      "b1_10": 3847,
+      "ge_10": 397,
+      "missing": 14256
+     },
+     "before": {
+      "sf_parcels": 143195,
+      "total_parcels": 191292
+     }
+    },
+    "34009": {
+     "county": "Cape May",
+     "sf_parcels": 42608,
+     "total_parcels": 95290,
+     "lot_bins_acres": {
+      "lt_0115": 12363,
+      "b0115_025": 16480,
+      "b025_1": 6080,
+      "b1_10": 3722,
+      "ge_10": 192,
+      "missing": 3771
+     },
+     "before": {
+      "sf_parcels": 42608,
+      "total_parcels": 95290
+     }
+    },
+    "34011": {
+     "county": "Cumberland",
+     "sf_parcels": 37002,
+     "total_parcels": 63411,
+     "lot_bins_acres": {
+      "lt_0115": 1959,
+      "b0115_025": 7150,
+      "b025_1": 18313,
+      "b1_10": 7534,
+      "ge_10": 409,
+      "missing": 1637
+     },
+     "before": {
+      "sf_parcels": 37002,
+      "total_parcels": 63411
+     }
+    },
+    "34013": {
+     "county": "Essex",
+     "sf_parcels": 97306,
+     "total_parcels": 178089,
+     "lot_bins_acres": {
+      "lt_0115": 26537,
+      "b0115_025": 32577,
+      "b025_1": 23421,
+      "b1_10": 1249,
+      "ge_10": 45,
+      "missing": 13477
+     },
+     "before": {
+      "sf_parcels": 97306,
+      "total_parcels": 178089
+     }
+    },
+    "34015": {
+     "county": "Gloucester",
+     "sf_parcels": 81523,
+     "total_parcels": 112792,
+     "lot_bins_acres": {
+      "lt_0115": 5153,
+      "b0115_025": 25106,
+      "b025_1": 25388,
+      "b1_10": 11973,
+      "ge_10": 361,
+      "missing": 13542
+     },
+     "before": {
+      "sf_parcels": 81523,
+      "total_parcels": 112792
+     }
+    },
+    "34017": {
+     "county": "Hudson",
+     "sf_parcels": 25612,
+     "total_parcels": 143305,
+     "lot_bins_acres": {
+      "lt_0115": 20763,
+      "b0115_025": 1672,
+      "b025_1": 69,
+      "b1_10": 10,
+      "ge_10": 483,
+      "missing": 2615
+     },
+     "before": {
+      "sf_parcels": 25612,
+      "total_parcels": 143305
+     }
+    },
+    "34019": {
+     "county": "Hunterdon",
+     "sf_parcels": 37043,
+     "total_parcels": 52902,
+     "lot_bins_acres": {
+      "lt_0115": 2777,
+      "b0115_025": 2473,
+      "b025_1": 8803,
+      "b1_10": 21230,
+      "ge_10": 478,
+      "missing": 1282
+     },
+     "before": {
+      "sf_parcels": 37043,
+      "total_parcels": 52902
+     }
+    },
+    "34021": {
+     "county": "Mercer",
+     "sf_parcels": 95746,
+     "total_parcels": 127186,
+     "lot_bins_acres": {
+      "lt_0115": 30956,
+      "b0115_025": 25013,
+      "b025_1": 28782,
+      "b1_10": 5714,
+      "ge_10": 238,
+      "missing": 5043
+     },
+     "before": {
+      "sf_parcels": 95746,
+      "total_parcels": 127186
+     }
+    },
+    "34023": {
+     "county": "Middlesex",
+     "sf_parcels": 163101,
+     "total_parcels": 243019,
+     "lot_bins_acres": {
+      "lt_0115": 41553,
+      "b0115_025": 65393,
+      "b025_1": 39856,
+      "b1_10": 3954,
+      "ge_10": 49,
+      "missing": 12296
+     },
+     "before": {
+      "sf_parcels": 163101,
+      "total_parcels": 243019
+     }
+    },
+    "34025": {
+     "county": "Monmouth",
+     "sf_parcels": 184435,
+     "total_parcels": 249796,
+     "lot_bins_acres": {
+      "lt_0115": 19883,
+      "b0115_025": 49147,
+      "b025_1": 56127,
+      "b1_10": 19877,
+      "ge_10": 797,
+      "missing": 38604
+     },
+     "before": {
+      "sf_parcels": 184435,
+      "total_parcels": 249796
+     }
+    },
+    "34027": {
+     "county": "Morris",
+     "sf_parcels": 135715,
+     "total_parcels": 177533,
+     "lot_bins_acres": {
+      "lt_0115": 9760,
+      "b0115_025": 32070,
+      "b025_1": 67464,
+      "b1_10": 22350,
+      "ge_10": 326,
+      "missing": 3745
+     },
+     "before": {
+      "sf_parcels": 135715,
+      "total_parcels": 177533
+     }
+    },
+    "34029": {
+     "county": "Ocean",
+     "sf_parcels": 225784,
+     "total_parcels": 299346,
+     "lot_bins_acres": {
+      "lt_0115": 37329,
+      "b0115_025": 104520,
+      "b025_1": 44215,
+      "b1_10": 12250,
+      "ge_10": 344,
+      "missing": 27126
+     },
+     "before": {
+      "sf_parcels": 225784,
+      "total_parcels": 299346
+     }
+    },
+    "34031": {
+     "county": "Passaic",
+     "sf_parcels": 74242,
+     "total_parcels": 125785,
+     "lot_bins_acres": {
+      "lt_0115": 17147,
+      "b0115_025": 25234,
+      "b025_1": 24298,
+      "b1_10": 2901,
+      "ge_10": 58,
+      "missing": 4604
+     },
+     "before": {
+      "sf_parcels": 74242,
+      "total_parcels": 125785
+     }
+    },
+    "34033": {
+     "county": "Salem",
+     "sf_parcels": 19318,
+     "total_parcels": 31223,
+     "lot_bins_acres": {
+      "lt_0115": 1454,
+      "b0115_025": 4989,
+      "b025_1": 6406,
+      "b1_10": 5327,
+      "ge_10": 218,
+      "missing": 924
+     },
+     "before": {
+      "sf_parcels": 19318,
+      "total_parcels": 31223
+     }
+    },
+    "34035": {
+     "county": "Somerset",
+     "sf_parcels": 80110,
+     "total_parcels": 117387,
+     "lot_bins_acres": {
+      "lt_0115": 8267,
+      "b0115_025": 19327,
+      "b025_1": 28642,
+      "b1_10": 20308,
+      "ge_10": 212,
+      "missing": 3354
+     },
+     "before": {
+      "sf_parcels": 80110,
+      "total_parcels": 117387
+     }
+    },
+    "34037": {
+     "county": "Sussex",
+     "sf_parcels": 49816,
+     "total_parcels": 74214,
+     "lot_bins_acres": {
+      "lt_0115": 1871,
+      "b0115_025": 8688,
+      "b025_1": 18875,
+      "b1_10": 13794,
+      "ge_10": 332,
+      "missing": 6256
+     },
+     "before": {
+      "sf_parcels": 49816,
+      "total_parcels": 74214
+     }
+    },
+    "34039": {
+     "county": "Union",
+     "sf_parcels": 103469,
+     "total_parcels": 147628,
+     "lot_bins_acres": {
+      "lt_0115": 26984,
+      "b0115_025": 45429,
+      "b025_1": 23054,
+      "b1_10": 1458,
+      "ge_10": 71,
+      "missing": 6473
+     },
+     "before": {
+      "sf_parcels": 103469,
+      "total_parcels": 147628
+     }
+    },
+    "34041": {
+     "county": "Warren",
+     "sf_parcels": 30015,
+     "total_parcels": 46932,
+     "lot_bins_acres": {
+      "lt_0115": 4213,
+      "b0115_025": 5684,
+      "b025_1": 8787,
+      "b1_10": 9345,
+      "ge_10": 207,
+      "missing": 1779
+     },
+     "before": {
+      "sf_parcels": 30015,
+      "total_parcels": 46932
+     }
+    }
+   }
+  },
+  "WI": {
+   "file": "V12.0.0_Wisconsin_Parcels_2026_10.3_Uncompressed.zip",
+   "url": "https://web.s3.wisc.edu/parcels/v12_parcels/V12.0.0_Wisconsin_Parcels_2026_10.3_Uncompressed.zip",
+   "sha256": "b22bfaad251676f7fad76b57649060dd5d2280c4b5c3efa4bb82d8c35957e7df",
+   "table": "V1200_WisconsinParcels_2026",
+   "projection": "NAD_1983_HARN_Wisconsin_TM",
+   "county_key": "CONAME",
+   "where": "PROPCLASS='1' AND IMPVALUE>0",
+   "rule": null,
+   "area_field": "Shape_Area",
+   "area_note": "Shape_Area of the file's polygons, Wisconsin Transverse Mercator metres (EPSG:3071, an equal-scale projection) / 4,046.856; the service's Web Mercator area was latitude-corrected to the same quantity",
+   "total_where": null,
+   "rows_read": 3574646,
+   "rows_with_no_county": {
+    "MENOMONIE": 1
+   },
+   "counties": {
+    "55001": {
+     "county": "Adams",
+     "sf_parcels": 16593,
+     "total_parcels": 38489,
+     "lot_bins_acres": {
+      "lt_0115": 720,
+      "b0115_025": 932,
+      "b025_1": 8154,
+      "b1_10": 6401,
+      "ge_10": 386,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 16593,
+      "total_parcels": 38489
+     }
+    },
+    "55003": {
+     "county": "Ashland",
+     "sf_parcels": 5200,
+     "total_parcels": 21352,
+     "lot_bins_acres": {
+      "lt_0115": 409,
+      "b0115_025": 1911,
+      "b025_1": 1416,
+      "b1_10": 1302,
+      "ge_10": 162,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 5200,
+      "total_parcels": 21352
+     }
+    },
+    "55005": {
+     "county": "Barron",
+     "sf_parcels": 16984,
+     "total_parcels": 45011,
+     "lot_bins_acres": {
+      "lt_0115": 651,
+      "b0115_025": 2936,
+      "b025_1": 7953,
+      "b1_10": 5250,
+      "ge_10": 194,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 16984,
+      "total_parcels": 45011
+     }
+    },
+    "55007": {
+     "county": "Bayfield",
+     "sf_parcels": 8227,
+     "total_parcels": 35897,
+     "lot_bins_acres": {
+      "lt_0115": 434,
+      "b0115_025": 722,
+      "b025_1": 2254,
+      "b1_10": 4526,
+      "ge_10": 291,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 8227,
+      "total_parcels": 35897
+     }
+    },
+    "55009": {
+     "county": "Brown",
+     "sf_parcels": 78654,
+     "total_parcels": 105679,
+     "lot_bins_acres": {
+      "lt_0115": 1612,
+      "b0115_025": 26230,
+      "b025_1": 38064,
+      "b1_10": 11717,
+      "ge_10": 1031,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 78654,
+      "total_parcels": 105679
+     }
+    },
+    "55011": {
+     "county": "Buffalo",
+     "sf_parcels": 4216,
+     "total_parcels": 24414,
+     "lot_bins_acres": {
+      "lt_0115": 293,
+      "b0115_025": 957,
+      "b025_1": 1789,
+      "b1_10": 1109,
+      "ge_10": 68,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 4216,
+      "total_parcels": 24414
+     }
+    },
+    "55013": {
+     "county": "Burnett",
+     "sf_parcels": 11634,
+     "total_parcels": 34015,
+     "lot_bins_acres": {
+      "lt_0115": 231,
+      "b0115_025": 529,
+      "b025_1": 4558,
+      "b1_10": 6087,
+      "ge_10": 229,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 11634,
+      "total_parcels": 34015
+     }
+    },
+    "55015": {
+     "county": "Calumet",
+     "sf_parcels": 17400,
+     "total_parcels": 29685,
+     "lot_bins_acres": {
+      "lt_0115": 269,
+      "b0115_025": 4512,
+      "b025_1": 9944,
+      "b1_10": 2622,
+      "ge_10": 53,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 17400,
+      "total_parcels": 29685
+     }
+    },
+    "55017": {
+     "county": "Chippewa",
+     "sf_parcels": 21974,
+     "total_parcels": 52868,
+     "lot_bins_acres": {
+      "lt_0115": 980,
+      "b0115_025": 4216,
+      "b025_1": 9914,
+      "b1_10": 6700,
+      "ge_10": 164,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 21974,
+      "total_parcels": 52868
+     }
+    },
+    "55019": {
+     "county": "Clark",
+     "sf_parcels": 8585,
+     "total_parcels": 35567,
+     "lot_bins_acres": {
+      "lt_0115": 100,
+      "b0115_025": 1527,
+      "b025_1": 3722,
+      "b1_10": 3023,
+      "ge_10": 213,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 8585,
+      "total_parcels": 35567
+     }
+    },
+    "55021": {
+     "county": "Columbia",
+     "sf_parcels": 18837,
+     "total_parcels": 43719,
+     "lot_bins_acres": {
+      "lt_0115": 988,
+      "b0115_025": 4865,
+      "b025_1": 8443,
+      "b1_10": 4408,
+      "ge_10": 133,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 18837,
+      "total_parcels": 43719
+     }
+    },
+    "55023": {
+     "county": "Crawford",
+     "sf_parcels": 4797,
+     "total_parcels": 23135,
+     "lot_bins_acres": {
+      "lt_0115": 227,
+      "b0115_025": 1548,
+      "b025_1": 1854,
+      "b1_10": 1085,
+      "ge_10": 83,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 4797,
+      "total_parcels": 23135
+     }
+    },
+    "55025": {
+     "county": "Dane",
+     "sf_parcels": 159380,
+     "total_parcels": 218857,
+     "lot_bins_acres": {
+      "lt_0115": 10927,
+      "b0115_025": 52935,
+      "b025_1": 63744,
+      "b1_10": 26526,
+      "ge_10": 5248,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 159380,
+      "total_parcels": 218857
+     }
+    },
+    "55027": {
+     "county": "Dodge",
+     "sf_parcels": 25236,
+     "total_parcels": 47987,
+     "lot_bins_acres": {
+      "lt_0115": 1194,
+      "b0115_025": 8268,
+      "b025_1": 11014,
+      "b1_10": 4650,
+      "ge_10": 110,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 25236,
+      "total_parcels": 47987
+     }
+    },
+    "55029": {
+     "county": "Door",
+     "sf_parcels": 21550,
+     "total_parcels": 43560,
+     "lot_bins_acres": {
+      "lt_0115": 4528,
+      "b0115_025": 1664,
+      "b025_1": 6266,
+      "b1_10": 8412,
+      "ge_10": 680,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 21550,
+      "total_parcels": 43560
+     }
+    },
+    "55031": {
+     "county": "Douglas",
+     "sf_parcels": 14528,
+     "total_parcels": 47729,
+     "lot_bins_acres": {
+      "lt_0115": 2164,
+      "b0115_025": 4753,
+      "b025_1": 3634,
+      "b1_10": 3710,
+      "ge_10": 267,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 14528,
+      "total_parcels": 47729
+     }
+    },
+    "55033": {
+     "county": "Dunn",
+     "sf_parcels": 11252,
+     "total_parcels": 36011,
+     "lot_bins_acres": {
+      "lt_0115": 312,
+      "b0115_025": 2035,
+      "b025_1": 3844,
+      "b1_10": 4802,
+      "ge_10": 259,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 11252,
+      "total_parcels": 36011
+     }
+    },
+    "55035": {
+     "county": "Eau Claire",
+     "sf_parcels": 30760,
+     "total_parcels": 52015,
+     "lot_bins_acres": {
+      "lt_0115": 1458,
+      "b0115_025": 10305,
+      "b025_1": 11584,
+      "b1_10": 6946,
+      "ge_10": 467,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 30760,
+      "total_parcels": 52015
+     }
+    },
+    "55037": {
+     "county": "Florence",
+     "sf_parcels": 3557,
+     "total_parcels": 12168,
+     "lot_bins_acres": {
+      "lt_0115": 139,
+      "b0115_025": 311,
+      "b025_1": 1043,
+      "b1_10": 1878,
+      "ge_10": 186,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 3557,
+      "total_parcels": 12168
+     }
+    },
+    "55039": {
+     "county": "Fond du Lac",
+     "sf_parcels": 32072,
+     "total_parcels": 60408,
+     "lot_bins_acres": {
+      "lt_0115": 1291,
+      "b0115_025": 11105,
+      "b025_1": 12393,
+      "b1_10": 7076,
+      "ge_10": 207,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 32072,
+      "total_parcels": 60408
+     }
+    },
+    "55041": {
+     "county": "Forest",
+     "sf_parcels": 7136,
+     "total_parcels": 21022,
+     "lot_bins_acres": {
+      "lt_0115": 129,
+      "b0115_025": 907,
+      "b025_1": 2424,
+      "b1_10": 3371,
+      "ge_10": 305,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 7136,
+      "total_parcels": 21022
+     }
+    },
+    "55043": {
+     "county": "Grant",
+     "sf_parcels": 14218,
+     "total_parcels": 48765,
+     "lot_bins_acres": {
+      "lt_0115": 530,
+      "b0115_025": 4817,
+      "b025_1": 6372,
+      "b1_10": 2444,
+      "ge_10": 55,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 14218,
+      "total_parcels": 48765
+     }
+    },
+    "55045": {
+     "county": "Green",
+     "sf_parcels": 11148,
+     "total_parcels": 28052,
+     "lot_bins_acres": {
+      "lt_0115": 355,
+      "b0115_025": 3929,
+      "b025_1": 3229,
+      "b1_10": 3532,
+      "ge_10": 103,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 11148,
+      "total_parcels": 28052
+     }
+    },
+    "55047": {
+     "county": "Green Lake",
+     "sf_parcels": 8342,
+     "total_parcels": 19471,
+     "lot_bins_acres": {
+      "lt_0115": 155,
+      "b0115_025": 1652,
+      "b025_1": 4120,
+      "b1_10": 2356,
+      "ge_10": 59,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 8342,
+      "total_parcels": 19471
+     }
+    },
+    "55049": {
+     "county": "Iowa",
+     "sf_parcels": 6706,
+     "total_parcels": 31740,
+     "lot_bins_acres": {
+      "lt_0115": 267,
+      "b0115_025": 1647,
+      "b025_1": 3433,
+      "b1_10": 1242,
+      "ge_10": 117,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 6706,
+      "total_parcels": 31740
+     }
+    },
+    "55051": {
+     "county": "Iron",
+     "sf_parcels": 5102,
+     "total_parcels": 17963,
+     "lot_bins_acres": {
+      "lt_0115": 445,
+      "b0115_025": 622,
+      "b025_1": 1624,
+      "b1_10": 2056,
+      "ge_10": 355,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 5102,
+      "total_parcels": 17963
+     }
+    },
+    "55053": {
+     "county": "Jackson",
+     "sf_parcels": 5824,
+     "total_parcels": 27652,
+     "lot_bins_acres": {
+      "lt_0115": 89,
+      "b0115_025": 1087,
+      "b025_1": 1926,
+      "b1_10": 2535,
+      "ge_10": 187,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 5824,
+      "total_parcels": 27652
+     }
+    },
+    "55055": {
+     "county": "Jefferson",
+     "sf_parcels": 25970,
+     "total_parcels": 45169,
+     "lot_bins_acres": {
+      "lt_0115": 2524,
+      "b0115_025": 7241,
+      "b025_1": 11486,
+      "b1_10": 4649,
+      "ge_10": 70,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 25970,
+      "total_parcels": 45169
+     }
+    },
+    "55057": {
+     "county": "Juneau",
+     "sf_parcels": 10630,
+     "total_parcels": 31381,
+     "lot_bins_acres": {
+      "lt_0115": 386,
+      "b0115_025": 1327,
+      "b025_1": 3319,
+      "b1_10": 5343,
+      "ge_10": 255,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 10630,
+      "total_parcels": 31381
+     }
+    },
+    "55059": {
+     "county": "Kenosha",
+     "sf_parcels": 52811,
+     "total_parcels": 68499,
+     "lot_bins_acres": {
+      "lt_0115": 3967,
+      "b0115_025": 24000,
+      "b025_1": 16654,
+      "b1_10": 6844,
+      "ge_10": 1346,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 52811,
+      "total_parcels": 68499
+     }
+    },
+    "55061": {
+     "county": "Kewaunee",
+     "sf_parcels": 6726,
+     "total_parcels": 16750,
+     "lot_bins_acres": {
+      "lt_0115": 267,
+      "b0115_025": 1273,
+      "b025_1": 2488,
+      "b1_10": 2623,
+      "ge_10": 75,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 6726,
+      "total_parcels": 16750
+     }
+    },
+    "55063": {
+     "county": "La Crosse",
+     "sf_parcels": 34060,
+     "total_parcels": 54142,
+     "lot_bins_acres": {
+      "lt_0115": 2265,
+      "b0115_025": 15196,
+      "b025_1": 11910,
+      "b1_10": 4450,
+      "ge_10": 239,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 34060,
+      "total_parcels": 54142
+     }
+    },
+    "55065": {
+     "county": "Lafayette",
+     "sf_parcels": 4613,
+     "total_parcels": 21562,
+     "lot_bins_acres": {
+      "lt_0115": 226,
+      "b0115_025": 1488,
+      "b025_1": 1787,
+      "b1_10": 1078,
+      "ge_10": 34,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 4613,
+      "total_parcels": 21562
+     }
+    },
+    "55067": {
+     "county": "Langlade",
+     "sf_parcels": 9520,
+     "total_parcels": 29492,
+     "lot_bins_acres": {
+      "lt_0115": 109,
+      "b0115_025": 1496,
+      "b025_1": 3861,
+      "b1_10": 3708,
+      "ge_10": 346,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 9520,
+      "total_parcels": 29492
+     }
+    },
+    "55069": {
+     "county": "Lincoln",
+     "sf_parcels": 12047,
+     "total_parcels": 30616,
+     "lot_bins_acres": {
+      "lt_0115": 422,
+      "b0115_025": 2175,
+      "b025_1": 4508,
+      "b1_10": 4341,
+      "ge_10": 601,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 12047,
+      "total_parcels": 30616
+     }
+    },
+    "55071": {
+     "county": "Manitowoc",
+     "sf_parcels": 27865,
+     "total_parcels": 49744,
+     "lot_bins_acres": {
+      "lt_0115": 1478,
+      "b0115_025": 10901,
+      "b025_1": 8672,
+      "b1_10": 6631,
+      "ge_10": 183,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 27865,
+      "total_parcels": 49744
+     }
+    },
+    "55073": {
+     "county": "Marathon",
+     "sf_parcels": 40996,
+     "total_parcels": 83708,
+     "lot_bins_acres": {
+      "lt_0115": 1392,
+      "b0115_025": 10358,
+      "b025_1": 19037,
+      "b1_10": 9897,
+      "ge_10": 312,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 40996,
+      "total_parcels": 83708
+     }
+    },
+    "55075": {
+     "county": "Marinette",
+     "sf_parcels": 22928,
+     "total_parcels": 57986,
+     "lot_bins_acres": {
+      "lt_0115": 327,
+      "b0115_025": 3771,
+      "b025_1": 6499,
+      "b1_10": 11446,
+      "ge_10": 885,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 22928,
+      "total_parcels": 57986
+     }
+    },
+    "55077": {
+     "county": "Marquette",
+     "sf_parcels": 7885,
+     "total_parcels": 22030,
+     "lot_bins_acres": {
+      "lt_0115": 109,
+      "b0115_025": 846,
+      "b025_1": 3218,
+      "b1_10": 3328,
+      "ge_10": 384,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 7885,
+      "total_parcels": 22030
+     }
+    },
+    "55078": {
+     "county": "Menominee",
+     "sf_parcels": 1546,
+     "total_parcels": 4514,
+     "lot_bins_acres": {
+      "lt_0115": 0,
+      "b0115_025": 19,
+      "b025_1": 1350,
+      "b1_10": 176,
+      "ge_10": 1,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 1546,
+      "total_parcels": 4514
+     }
+    },
+    "55079": {
+     "county": "Milwaukee",
+     "sf_parcels": 248280,
+     "total_parcels": 280676,
+     "lot_bins_acres": {
+      "lt_0115": 69552,
+      "b0115_025": 113032,
+      "b025_1": 46121,
+      "b1_10": 14878,
+      "ge_10": 4697,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 248280,
+      "total_parcels": 280676
+     }
+    },
+    "55081": {
+     "county": "Monroe",
+     "sf_parcels": 11455,
+     "total_parcels": 39367,
+     "lot_bins_acres": {
+      "lt_0115": 604,
+      "b0115_025": 3129,
+      "b025_1": 4167,
+      "b1_10": 3440,
+      "ge_10": 115,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 11455,
+      "total_parcels": 39367
+     }
+    },
+    "55083": {
+     "county": "Oconto",
+     "sf_parcels": 19398,
+     "total_parcels": 42142,
+     "lot_bins_acres": {
+      "lt_0115": 173,
+      "b0115_025": 2058,
+      "b025_1": 7631,
+      "b1_10": 9160,
+      "ge_10": 376,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 19398,
+      "total_parcels": 42142
+     }
+    },
+    "55085": {
+     "county": "Oneida",
+     "sf_parcels": 27252,
+     "total_parcels": 58355,
+     "lot_bins_acres": {
+      "lt_0115": 211,
+      "b0115_025": 2301,
+      "b025_1": 9192,
+      "b1_10": 14186,
+      "ge_10": 1362,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 27252,
+      "total_parcels": 58355
+     }
+    },
+    "55087": {
+     "county": "Outagamie",
+     "sf_parcels": 60599,
+     "total_parcels": 94426,
+     "lot_bins_acres": {
+      "lt_0115": 3162,
+      "b0115_025": 23152,
+      "b025_1": 24361,
+      "b1_10": 9523,
+      "ge_10": 401,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 60599,
+      "total_parcels": 94426
+     }
+    },
+    "55089": {
+     "county": "Ozaukee",
+     "sf_parcels": 30833,
+     "total_parcels": 41165,
+     "lot_bins_acres": {
+      "lt_0115": 145,
+      "b0115_025": 5556,
+      "b025_1": 13817,
+      "b1_10": 9853,
+      "ge_10": 1462,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 30833,
+      "total_parcels": 41165
+     }
+    },
+    "55091": {
+     "county": "Pepin",
+     "sf_parcels": 2396,
+     "total_parcels": 9693,
+     "lot_bins_acres": {
+      "lt_0115": 41,
+      "b0115_025": 446,
+      "b025_1": 1076,
+      "b1_10": 792,
+      "ge_10": 41,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 2396,
+      "total_parcels": 9693
+     }
+    },
+    "55093": {
+     "county": "Pierce",
+     "sf_parcels": 11103,
+     "total_parcels": 28378,
+     "lot_bins_acres": {
+      "lt_0115": 624,
+      "b0115_025": 2252,
+      "b025_1": 3949,
+      "b1_10": 4062,
+      "ge_10": 216,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 11103,
+      "total_parcels": 28378
+     }
+    },
+    "55095": {
+     "county": "Polk",
+     "sf_parcels": 18070,
+     "total_parcels": 48937,
+     "lot_bins_acres": {
+      "lt_0115": 647,
+      "b0115_025": 1917,
+      "b025_1": 6962,
+      "b1_10": 8136,
+      "ge_10": 408,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 18070,
+      "total_parcels": 48937
+     }
+    },
+    "55097": {
+     "county": "Portage",
+     "sf_parcels": 20806,
+     "total_parcels": 47509,
+     "lot_bins_acres": {
+      "lt_0115": 304,
+      "b0115_025": 4190,
+      "b025_1": 9909,
+      "b1_10": 5970,
+      "ge_10": 433,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 20806,
+      "total_parcels": 47509
+     }
+    },
+    "55099": {
+     "county": "Price",
+     "sf_parcels": 5904,
+     "total_parcels": 27890,
+     "lot_bins_acres": {
+      "lt_0115": 111,
+      "b0115_025": 959,
+      "b025_1": 2036,
+      "b1_10": 2637,
+      "ge_10": 161,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 5904,
+      "total_parcels": 27890
+     }
+    },
+    "55101": {
+     "county": "Racine",
+     "sf_parcels": 65148,
+     "total_parcels": 84569,
+     "lot_bins_acres": {
+      "lt_0115": 9291,
+      "b0115_025": 21804,
+      "b025_1": 23231,
+      "b1_10": 9948,
+      "ge_10": 874,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 65148,
+      "total_parcels": 84569
+     }
+    },
+    "55103": {
+     "county": "Richland",
+     "sf_parcels": 4345,
+     "total_parcels": 20907,
+     "lot_bins_acres": {
+      "lt_0115": 324,
+      "b0115_025": 1234,
+      "b025_1": 1549,
+      "b1_10": 1135,
+      "ge_10": 103,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 4345,
+      "total_parcels": 20907
+     }
+    },
+    "55105": {
+     "county": "Rock",
+     "sf_parcels": 54681,
+     "total_parcels": 73143,
+     "lot_bins_acres": {
+      "lt_0115": 2487,
+      "b0115_025": 22855,
+      "b025_1": 22228,
+      "b1_10": 6712,
+      "ge_10": 399,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 54681,
+      "total_parcels": 73143
+     }
+    },
+    "55107": {
+     "county": "Rusk",
+     "sf_parcels": 5724,
+     "total_parcels": 29163,
+     "lot_bins_acres": {
+      "lt_0115": 130,
+      "b0115_025": 937,
+      "b025_1": 2126,
+      "b1_10": 2357,
+      "ge_10": 172,
+      "missing": 2
+     },
+     "before": {
+      "sf_parcels": 5724,
+      "total_parcels": 29163
+     }
+    },
+    "55109": {
+     "county": "St. Croix",
+     "sf_parcels": 30820,
+     "total_parcels": 54900,
+     "lot_bins_acres": {
+      "lt_0115": 1888,
+      "b0115_025": 5863,
+      "b025_1": 9135,
+      "b1_10": 13498,
+      "ge_10": 436,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 30820,
+      "total_parcels": 54900
+     }
+    },
+    "55111": {
+     "county": "Sauk",
+     "sf_parcels": 21311,
+     "total_parcels": 50762,
+     "lot_bins_acres": {
+      "lt_0115": 466,
+      "b0115_025": 5295,
+      "b025_1": 9644,
+      "b1_10": 5644,
+      "ge_10": 262,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 21311,
+      "total_parcels": 50762
+     }
+    },
+    "55113": {
+     "county": "Sawyer",
+     "sf_parcels": 11753,
+     "total_parcels": 42906,
+     "lot_bins_acres": {
+      "lt_0115": 1121,
+      "b0115_025": 452,
+      "b025_1": 3892,
+      "b1_10": 6117,
+      "ge_10": 171,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 11753,
+      "total_parcels": 42906
+     }
+    },
+    "55115": {
+     "county": "Shawano",
+     "sf_parcels": 14501,
+     "total_parcels": 40318,
+     "lot_bins_acres": {
+      "lt_0115": 151,
+      "b0115_025": 3171,
+      "b025_1": 6036,
+      "b1_10": 4823,
+      "ge_10": 320,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 14501,
+      "total_parcels": 40318
+     }
+    },
+    "55117": {
+     "county": "Sheboygan",
+     "sf_parcels": 38169,
+     "total_parcels": 62042,
+     "lot_bins_acres": {
+      "lt_0115": 6448,
+      "b0115_025": 13392,
+      "b025_1": 12587,
+      "b1_10": 5514,
+      "ge_10": 228,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 38169,
+      "total_parcels": 62042
+     }
+    },
+    "55119": {
+     "county": "Taylor",
+     "sf_parcels": 5051,
+     "total_parcels": 25650,
+     "lot_bins_acres": {
+      "lt_0115": 73,
+      "b0115_025": 679,
+      "b025_1": 1991,
+      "b1_10": 2124,
+      "ge_10": 184,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 5051,
+      "total_parcels": 25650
+     }
+    },
+    "55121": {
+     "county": "Trempealeau",
+     "sf_parcels": 8557,
+     "total_parcels": 33157,
+     "lot_bins_acres": {
+      "lt_0115": 187,
+      "b0115_025": 2087,
+      "b025_1": 3486,
+      "b1_10": 2673,
+      "ge_10": 124,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 8557,
+      "total_parcels": 33157
+     }
+    },
+    "55123": {
+     "county": "Vernon",
+     "sf_parcels": 7205,
+     "total_parcels": 35555,
+     "lot_bins_acres": {
+      "lt_0115": 228,
+      "b0115_025": 2071,
+      "b025_1": 2711,
+      "b1_10": 2010,
+      "ge_10": 185,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 7205,
+      "total_parcels": 35555
+     }
+    },
+    "55125": {
+     "county": "Vilas",
+     "sf_parcels": 23247,
+     "total_parcels": 49901,
+     "lot_bins_acres": {
+      "lt_0115": 1969,
+      "b0115_025": 470,
+      "b025_1": 5926,
+      "b1_10": 13941,
+      "ge_10": 941,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 23247,
+      "total_parcels": 49901
+     }
+    },
+    "55127": {
+     "county": "Walworth",
+     "sf_parcels": 43351,
+     "total_parcels": 69231,
+     "lot_bins_acres": {
+      "lt_0115": 1416,
+      "b0115_025": 9892,
+      "b025_1": 18851,
+      "b1_10": 10583,
+      "ge_10": 2609,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 43351,
+      "total_parcels": 69231
+     }
+    },
+    "55129": {
+     "county": "Washburn",
+     "sf_parcels": 9527,
+     "total_parcels": 34927,
+     "lot_bins_acres": {
+      "lt_0115": 291,
+      "b0115_025": 825,
+      "b025_1": 3417,
+      "b1_10": 4775,
+      "ge_10": 219,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 9527,
+      "total_parcels": 34927
+     }
+    },
+    "55131": {
+     "county": "Washington",
+     "sf_parcels": 46046,
+     "total_parcels": 63682,
+     "lot_bins_acres": {
+      "lt_0115": 439,
+      "b0115_025": 8013,
+      "b025_1": 19041,
+      "b1_10": 15128,
+      "ge_10": 3425,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 46046,
+      "total_parcels": 63682
+     }
+    },
+    "55133": {
+     "county": "Waukesha",
+     "sf_parcels": 137600,
+     "total_parcels": 164715,
+     "lot_bins_acres": {
+      "lt_0115": 857,
+      "b0115_025": 18270,
+      "b025_1": 78654,
+      "b1_10": 35541,
+      "ge_10": 4278,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 137600,
+      "total_parcels": 164715
+     }
+    },
+    "55135": {
+     "county": "Waupaca",
+     "sf_parcels": 17991,
+     "total_parcels": 43171,
+     "lot_bins_acres": {
+      "lt_0115": 232,
+      "b0115_025": 3697,
+      "b025_1": 6716,
+      "b1_10": 6869,
+      "ge_10": 477,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 17991,
+      "total_parcels": 43171
+     }
+    },
+    "55137": {
+     "county": "Waushara",
+     "sf_parcels": 12254,
+     "total_parcels": 31328,
+     "lot_bins_acres": {
+      "lt_0115": 204,
+      "b0115_025": 1335,
+      "b025_1": 4603,
+      "b1_10": 5649,
+      "ge_10": 463,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 12254,
+      "total_parcels": 31328
+     }
+    },
+    "55139": {
+     "county": "Winnebago",
+     "sf_parcels": 54854,
+     "total_parcels": 80772,
+     "lot_bins_acres": {
+      "lt_0115": 4761,
+      "b0115_025": 23306,
+      "b025_1": 21223,
+      "b1_10": 5465,
+      "ge_10": 99,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 54854,
+      "total_parcels": 80772
+     }
+    },
+    "55141": {
+     "county": "Wood",
+     "sf_parcels": 24851,
+     "total_parcels": 46484,
+     "lot_bins_acres": {
+      "lt_0115": 397,
+      "b0115_025": 6471,
+      "b025_1": 12232,
+      "b1_10": 5466,
+      "ge_10": 285,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 24851,
+      "total_parcels": 46484
+     }
+    }
+   }
+  },
+  "VT": {
+   "file": "SNAPSHOT_VTPARCELS_20260309.zip",
+   "url": "https://archives.vcgi.vermont.gov/files/Historical%20Snapshots%20of%20Vermont%20Parcel%20GIS%20Data/SNAPSHOT_VTPARCELS_20260309.zip",
+   "sha256": "faa3b00963ceef6308312fcfeb2a16f87643b01269efd5ab93c7517f90ac0ffa",
+   "table": "Cadastral_VTPARCELS_poly_standardized_parcels",
+   "projection": "NAD_1983_StatePlane_Vermont_FIPS_4400",
+   "county_key": "TNAME",
+   "where": "PROPTYPE='PARCEL' AND CAT IN ('R1','R2')",
+   "rule": null,
+   "area_field": "SHAPE_Area",
+   "area_note": "SHAPE_Area of the file's polygons, NAD83 Vermont State Plane metres (EPSG:32145, as the service) / 4,046.856",
+   "total_where": "PROPTYPE='PARCEL'",
+   "rows_read": 336805,
+   "rows_with_no_county": {
+    "null": 78
+   },
+   "counties": {
+    "50001": {
+     "county": "Addison",
+     "sf_parcels": 11631,
+     "total_parcels": 18376,
+     "lot_bins_acres": {
+      "lt_0115": 96,
+      "b0115_025": 533,
+      "b025_1": 2902,
+      "b1_10": 4819,
+      "ge_10": 3281,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 11714,
+      "total_parcels": 18007
+     }
+    },
+    "50003": {
+     "county": "Bennington",
+     "sf_parcels": 14601,
+     "total_parcels": 21908,
+     "lot_bins_acres": {
+      "lt_0115": 253,
+      "b0115_025": 1230,
+      "b025_1": 4155,
+      "b1_10": 6733,
+      "ge_10": 2230,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 14662,
+      "total_parcels": 21095
+     }
+    },
+    "50005": {
+     "county": "Caledonia",
+     "sf_parcels": 10445,
+     "total_parcels": 18097,
+     "lot_bins_acres": {
+      "lt_0115": 155,
+      "b0115_025": 837,
+      "b025_1": 2320,
+      "b1_10": 3914,
+      "ge_10": 3219,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 10493,
+      "total_parcels": 17521
+     }
+    },
+    "50007": {
+     "county": "Chittenden",
+     "sf_parcels": 42593,
+     "total_parcels": 59695,
+     "lot_bins_acres": {
+      "lt_0115": 2069,
+      "b0115_025": 7562,
+      "b025_1": 16778,
+      "b1_10": 10653,
+      "ge_10": 5531,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 42589,
+      "total_parcels": 58303
+     }
+    },
+    "50009": {
+     "county": "Essex",
+     "sf_parcels": 2657,
+     "total_parcels": 6282,
+     "lot_bins_acres": {
+      "lt_0115": 25,
+      "b0115_025": 210,
+      "b025_1": 729,
+      "b1_10": 880,
+      "ge_10": 813,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 2778,
+      "total_parcels": 5918
+     }
+    },
+    "50011": {
+     "county": "Franklin",
+     "sf_parcels": 15422,
+     "total_parcels": 23266,
+     "lot_bins_acres": {
+      "lt_0115": 311,
+      "b0115_025": 1426,
+      "b025_1": 4991,
+      "b1_10": 5916,
+      "ge_10": 2778,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 15442,
+      "total_parcels": 22484
+     }
+    },
+    "50013": {
+     "county": "Grand Isle",
+     "sf_parcels": 2617,
+     "total_parcels": 6369,
+     "lot_bins_acres": {
+      "lt_0115": 7,
+      "b0115_025": 72,
+      "b025_1": 704,
+      "b1_10": 1260,
+      "ge_10": 574,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 2630,
+      "total_parcels": 6125
+     }
+    },
+    "50015": {
+     "county": "Lamoille",
+     "sf_parcels": 8727,
+     "total_parcels": 15170,
+     "lot_bins_acres": {
+      "lt_0115": 35,
+      "b0115_025": 292,
+      "b025_1": 1557,
+      "b1_10": 4845,
+      "ge_10": 1998,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 8794,
+      "total_parcels": 14616
+     }
+    },
+    "50017": {
+     "county": "Orange",
+     "sf_parcels": 10515,
+     "total_parcels": 17134,
+     "lot_bins_acres": {
+      "lt_0115": 47,
+      "b0115_025": 302,
+      "b025_1": 1874,
+      "b1_10": 4447,
+      "ge_10": 3845,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 10555,
+      "total_parcels": 16672
+     }
+    },
+    "50019": {
+     "county": "Orleans",
+     "sf_parcels": 10155,
+     "total_parcels": 18684,
+     "lot_bins_acres": {
+      "lt_0115": 148,
+      "b0115_025": 743,
+      "b025_1": 2575,
+      "b1_10": 3432,
+      "ge_10": 3257,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 10275,
+      "total_parcels": 18110
+     }
+    },
+    "50021": {
+     "county": "Rutland",
+     "sf_parcels": 22221,
+     "total_parcels": 34248,
+     "lot_bins_acres": {
+      "lt_0115": 371,
+      "b0115_025": 2931,
+      "b025_1": 7934,
+      "b1_10": 7209,
+      "ge_10": 3776,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 22298,
+      "total_parcels": 33288
+     }
+    },
+    "50023": {
+     "county": "Washington",
+     "sf_parcels": 19767,
+     "total_parcels": 30423,
+     "lot_bins_acres": {
+      "lt_0115": 640,
+      "b0115_025": 2511,
+      "b025_1": 5444,
+      "b1_10": 7235,
+      "ge_10": 3937,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 19879,
+      "total_parcels": 29847
+     }
+    },
+    "50025": {
+     "county": "Windham",
+     "sf_parcels": 19634,
+     "total_parcels": 31122,
+     "lot_bins_acres": {
+      "lt_0115": 376,
+      "b0115_025": 1404,
+      "b025_1": 4575,
+      "b1_10": 8610,
+      "ge_10": 4669,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 19690,
+      "total_parcels": 30281
+     }
+    },
+    "50027": {
+     "county": "Windsor",
+     "sf_parcels": 23323,
+     "total_parcels": 35953,
+     "lot_bins_acres": {
+      "lt_0115": 274,
+      "b0115_025": 1840,
+      "b025_1": 5919,
+      "b1_10": 9656,
+      "ge_10": 5634,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 23390,
+      "total_parcels": 33807
+     }
+    }
+   }
+  },
+  "CT": {
+   "file": "2026_Parcel_Layer.zip",
+   "url": "https://data.ct.gov/api/views/ibe8-9i3q/files/a6cf8a35-1407-4981-951c-05ca75c11e7c?download=true&filename=2026_Parcel_Layer.zip",
+   "sha256": "b2368b18cffb5e7655d18a02d461d7bc36c328ef6c6c2b650b9794ff63de89f9",
+   "table": "Parcels_2026",
+   "projection": "NAD_1983_2011_StatePlane_Connecticut_FIPS_0600_Ft_US",
+   "county_key": "COG",
+   "where": null,
+   "rule": "Connecticut sf_codes rule, pipeline/parcel_truth_count.py ct_explicit/ct_generic",
+   "area_field": "Shape_Area",
+   "area_note": "Shape_Area of the file's polygons, NAD83(2011) Connecticut State Plane US feet (EPSG:6434, as the service's Shape__Area) / 43,560",
+   "total_where": null,
+   "rows_read": 1320686,
+   "rows_with_no_county": {},
+   "counties": {
+    "09110": {
+     "county": "Capitol Planning Region",
+     "sf_parcels": 231733,
+     "total_parcels": 349772,
+     "lot_bins_acres": {
+      "lt_0115": 12185,
+      "b0115_025": 47399,
+      "b025_1": 123860,
+      "b1_10": 45738,
+      "ge_10": 2550,
+      "missing": 1
+     },
+     "before": {
+      "sf_parcels": 229051,
+      "total_parcels": 349772
+     }
+    },
+    "09120": {
+     "county": "Greater Bridgeport Planning Region",
+     "sf_parcels": 62973,
+     "total_parcels": 102667,
+     "lot_bins_acres": {
+      "lt_0115": 6006,
+      "b0115_025": 22787,
+      "b025_1": 21526,
+      "b1_10": 12499,
+      "ge_10": 155,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 62895,
+      "total_parcels": 102667
+     }
+    },
+    "09130": {
+     "county": "Lower Connecticut River Valley Planning Region",
+     "sf_parcels": 56650,
+     "total_parcels": 85454,
+     "lot_bins_acres": {
+      "lt_0115": 3043,
+      "b0115_025": 7533,
+      "b025_1": 23605,
+      "b1_10": 21197,
+      "ge_10": 1272,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 55974,
+      "total_parcels": 85454
+     }
+    },
+    "09140": {
+     "county": "Naugatuck Valley Planning Region",
+     "sf_parcels": 109651,
+     "total_parcels": 168819,
+     "lot_bins_acres": {
+      "lt_0115": 10960,
+      "b0115_025": 23949,
+      "b025_1": 50410,
+      "b1_10": 23548,
+      "ge_10": 784,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 109892,
+      "total_parcels": 168819
+     }
+    },
+    "09150": {
+     "county": "Northeastern Connecticut Planning Region",
+     "sf_parcels": 29886,
+     "total_parcels": 49398,
+     "lot_bins_acres": {
+      "lt_0115": 972,
+      "b0115_025": 1779,
+      "b025_1": 9134,
+      "b1_10": 15717,
+      "ge_10": 2284,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 29322,
+      "total_parcels": 49398
+     }
+    },
+    "09160": {
+     "county": "Northwest Hills Planning Region",
+     "sf_parcels": 38856,
+     "total_parcels": 63233,
+     "lot_bins_acres": {
+      "lt_0115": 3208,
+      "b0115_025": 3701,
+      "b025_1": 11510,
+      "b1_10": 17350,
+      "ge_10": 3087,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 38678,
+      "total_parcels": 63233
+     }
+    },
+    "09170": {
+     "county": "South Central Connecticut Planning Region",
+     "sf_parcels": 122851,
+     "total_parcels": 192159,
+     "lot_bins_acres": {
+      "lt_0115": 10158,
+      "b0115_025": 36761,
+      "b025_1": 53594,
+      "b1_10": 21998,
+      "ge_10": 340,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 122630,
+      "total_parcels": 192159
+     }
+    },
+    "09180": {
+     "county": "Southeastern Connecticut Planning Region",
+     "sf_parcels": 72016,
+     "total_parcels": 114585,
+     "lot_bins_acres": {
+      "lt_0115": 2676,
+      "b0115_025": 12173,
+      "b025_1": 32117,
+      "b1_10": 22929,
+      "ge_10": 2121,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 72088,
+      "total_parcels": 114585
+     }
+    },
+    "09190": {
+     "county": "Western Connecticut Planning Region",
+     "sf_parcels": 136126,
+     "total_parcels": 194599,
+     "lot_bins_acres": {
+      "lt_0115": 10245,
+      "b0115_025": 22899,
+      "b025_1": 46881,
+      "b1_10": 55340,
+      "ge_10": 761,
+      "missing": 0
+     },
+     "before": {
+      "sf_parcels": 129191,
+      "total_parcels": 194599
+     }
+    }
+   }
+  }
+ }
+}

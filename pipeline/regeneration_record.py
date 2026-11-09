@@ -1,14 +1,17 @@
-"""Regeneration record (D-362): the published run files tied to a commit, the freeze-3.2 tag and the model code hash.
+"""Regeneration record (D-362, D-363): the published run files tied to a commit, the freeze-3.3 tag and the model code hash.
 
 What:   validation/regeneration_record.json lists every published run extract (docs/generated/runs/*.json) with its
         SHA-256 and the model code hash it carries, beside the hash of model/src computed from the tree
         (pipeline.freeze_regenerate.model_code_hash, the same hash cli/run.ts writes), the commit the record was built
-        from, the freeze-3.2 tag's commit, and whether model/src and every listed run file are unchanged between that tag
+        from, the freeze-3.3 tag's commit, and whether model/src and every listed run file are unchanged between that tag
         and the built-from commit. It also counts every model code hash in the app bundles (app/public/bundles) and
         requires each to equal the model hash; bundle file hashes are not listed, because the bundles are display
         extracts rebuilt from these runs. `--check` recomputes every hash from the working tree and fails on any
         difference (make test runs it through tests/python/test_regeneration_record.py); where git or the tag is not
         available (a shallow clone), the tag comparison is reported as not checked rather than failed.
+        D-363: the record is built on the branch before the coordinator cuts the freeze-3.3 tag at the merge, so it may
+        say the tag is pending (not yet in the clone). That passes only while the tag does not exist; once it exists
+        the record must be rebuilt (`make regeneration-record`), or the check fails on the tag's commit.
 Why:    Published files named "freeze-3.2" in the decisions log need a record a reader can check: which code produced
         each number, at which tagged state. The freeze-3 regeneration record (validation/freeze_regeneration.json) covers
         the earlier freeze only.
@@ -33,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RECORD = "validation/regeneration_record.json"
 RUNS = "docs/generated/runs"
 BUNDLES = "app/public/bundles"
-TAG = "freeze-3.2"
+TAG = "freeze-3.3"
 
 
 def _git(root: Path, *args: str) -> str | None:
@@ -106,11 +109,12 @@ def check(root: Path = ROOT) -> list[str]:
     if n == 0 or distinct != [model]:
         probs.append(f"{BUNDLES}: model code hashes {distinct} ({n} found), expected only {model}")
     t = rec["tag"]
-    if not t["checked"] or not t["model_src_unchanged_since_tag"] or t["run_files_changed_since_tag"]:
-        probs.append(f"{RECORD}: the record does not show model/src and the run files unchanged since {TAG}")
     live = tag_state(root, list(now))
+    pending = not t["checked"] and t.get("tag_commit") is None and not live["checked"] and live.get("tag_commit") is None
+    if not pending and (not t["checked"] or not t["model_src_unchanged_since_tag"] or t["run_files_changed_since_tag"]):
+        probs.append(f"{RECORD}: the record does not show model/src and the run files unchanged since {TAG}")
     if live["checked"]:
-        if live["tag_commit"] != t["tag_commit"]:
+        if live["tag_commit"] != t.get("tag_commit"):
             probs.append(f"{RECORD}: {TAG} now points at {live['tag_commit']}, the record says {t['tag_commit']}")
         if not live["model_src_unchanged_since_tag"]:
             probs.append(f"model/src differs from {TAG}: the published runs are no longer the tagged model's")
@@ -129,7 +133,7 @@ def main() -> int:
     for p in probs:
         print(p, file=sys.stderr)
     if not probs:
-        print(f"{RECORD}: every run file, the model code hash and the {TAG} tag match")
+        print(f"{RECORD}: every run file and the model code hash match; {TAG} " + ("tag matches" if json.loads((ROOT / RECORD).read_text())["tag"]["checked"] else "tag pending (rebuild the record once the tag is cut)"))
     return 1 if probs else 0
 
 

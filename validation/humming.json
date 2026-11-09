@@ -12,7 +12,7 @@
    "name": "Calibration",
    "target": "80% ranges cover 70-90% and 50% ranges cover 40-60% on held-out counties, held-out states and retrocasts",
    "status": "not met",
-   "summary": "county five-year 80%: 0.780 vs 80% target (band 70–90%) [D-211 pass / v2 insufficient evidence]; state five-year 80%: 0.940 vs 80% target (band 70–90%) [D-211 fail / v2 insufficient evidence]; state all: 80 0.94 (gap +0.04); state all: 50 0.617 (gap +0.017); retrocast (fresh) Raleigh, Grand Rapids: 80 0.5 (gap -0.2); retrocast (fresh) Raleigh, Grand Rapids: 50 0.0 (gap -0.4)",
+   "summary": "county five-year 80%: 0.780 vs 80% target (band 70–90%) [D-211 pass / v2 insufficient evidence]; state five-year 80%: 0.940 vs 80% target (band 70–90%) [D-211 fail / v2 insufficient evidence]; state all: 80 0.94 (gap +0.04); state all: 50 0.617 (gap +0.017); county eligible lots, hide-one-county: 50 0.614 (gap +0.014); retrocast (fresh) Raleigh, Grand Rapids: 80 0.5 (gap -0.2); retrocast (fresh) Raleigh, Grand Rapids: 50 0.0 (gap -0.4)",
    "not_yet_measurable": [],
    "definitions": {
     "central_range": "L% range = draws' quantiles (1 - L)/2 and (1 + L)/2; 80% = p10-p90 as published, 50% = p25-p75 from the same draws",
@@ -1118,38 +1118,38 @@
      "horizon": "current",
      "breakdown": "eligible lots, hide-one-county",
      "source": "validation/eligible_lots_validation.json lot_count.production_ranges (training counties; locked counties excluded)",
-     "n_obs": 190,
-     "n_independent_cases": 9,
+     "n_obs": 70,
+     "n_independent_cases": 5,
      "n_folds": null,
-     "coverage_80": 0.795,
+     "coverage_80": 0.8,
      "ci95_80": [
-      0.741,
-      0.887
+      0.605,
+      0.941
      ],
-     "coverage_50": 0.537,
+     "coverage_50": 0.614,
      "ci95_50": [
-      0.424,
-      0.714
+      0.455,
+      0.775
      ],
      "median_width_abs": null,
      "median_width_rel": {
-      "50": 0.105,
-      "80": 0.226
+      "50": 0.07,
+      "80": 0.166
      },
      "gating": true,
      "gating_50": true,
      "note": "range = production's state-pooled range (E-119): partially pooled state shift + between-state normal term + within-state errors of the same density class, every part refitted without the held-out unit (the state's other counties as evidence); independent cases = states; relative width = exp(hi) - exp(lo)",
      "status_80": "met",
      "gap_80": 0.0,
-     "status_50": "met",
-     "gap_50": 0.0,
+     "status_50": "not met",
+     "gap_50": 0.014,
      "standards": {
       "D-211": {
        "80": "pass: inside the band",
-       "50": "pass: inside the band"
+       "50": "pass: outside the band by 0.014, within the 2-point margin and 2 SEs (0.163)"
       },
       "protocol_v2": {
-       "80": "insufficient evidence: support not recorded (rows 190 of 100; clusters 9 of 10; independent periods not recorded of 3)",
+       "80": "insufficient evidence: support not recorded (rows 70 of 100; clusters 5 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1159,23 +1159,23 @@
      "horizon": "current",
      "breakdown": "lot room, hide-one-county (share points)",
      "source": "validation/eligible_lots_validation.json (training counties; locked counties excluded)",
-     "n_obs": 197,
-     "n_independent_cases": 9,
+     "n_obs": 75,
+     "n_independent_cases": 5,
      "n_folds": null,
-     "coverage_80": 0.766,
+     "coverage_80": 0.773,
      "ci95_80": [
-      0.618,
-      0.861
+      0.704,
+      0.848
      ],
-     "coverage_50": 0.492,
+     "coverage_50": 0.467,
      "ci95_50": [
-      0.353,
-      0.583
+      0.365,
+      0.549
      ],
      "median_width_abs": null,
      "median_width_rel": {
-      "50": 0.041,
-      "80": 0.084
+      "50": 0.054,
+      "80": 0.121
      },
      "gating": true,
      "gating_50": true,
@@ -1190,7 +1190,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "insufficient evidence: support not recorded (rows 197 of 100; clusters 9 of 10; independent periods not recorded of 3)",
+       "80": "insufficient evidence: support not recorded (rows 75 of 100; clusters 5 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -1200,23 +1200,23 @@
      "horizon": "current",
      "breakdown": "eligible lots, hide-one-state",
      "source": "validation/eligible_lots_validation.json lot_count.production_ranges (training counties; locked counties excluded)",
-     "n_obs": 190,
-     "n_independent_cases": 9,
+     "n_obs": 70,
+     "n_independent_cases": 5,
      "n_folds": null,
-     "coverage_80": 0.753,
+     "coverage_80": 0.829,
      "ci95_80": [
-      0.625,
-      0.94
+      0.6,
+      0.985
      ],
-     "coverage_50": 0.574,
+     "coverage_50": 0.586,
      "ci95_50": [
-      0.383,
-      0.839
+      0.355,
+      0.98
      ],
      "median_width_abs": null,
      "median_width_rel": {
-      "50": 0.146,
-      "80": 0.29
+      "50": 0.129,
+      "80": 0.256
      },
      "gating": true,
      "gating_50": true,
@@ -1231,7 +1231,7 @@
        "50": "pass: inside the band"
       },
       "protocol_v2": {
-       "80": "insufficient evidence: support not recorded (rows 190 of 100; clusters 9 of 10; independent periods not recorded of 3)",
+       "80": "insufficient evidence: support not recorded (rows 70 of 100; clusters 5 of 10; independent periods not recorded of 3)",
        "50": "v2: no target for 50% ranges"
       }
      }
@@ -3699,19 +3699,19 @@
     {
      "part": "eligible lots (hide-one-county), rural",
      "status": "met",
-     "median_signed_log_error": 0.005,
+     "median_signed_log_error": -0.018,
      "gap": null
     },
     {
      "part": "eligible lots (hide-one-county), suburban",
      "status": "met",
-     "median_signed_log_error": -0.005,
+     "median_signed_log_error": 0.006,
      "gap": null
     },
     {
      "part": "eligible lots (hide-one-county), urban",
      "status": "met",
-     "median_signed_log_error": 0.054,
+     "median_signed_log_error": -0.0,
      "gap": null
     },
     {
@@ -7869,11 +7869,11 @@
   "validation/baseline_humming_rows_rolling.json": "94ab2a94c9d690bbc748aa160abdef3c162b1985d9a08fd567b0b3fb533ef5f7",
   "validation/baseline_benchmarks_rolling.json": "ad78e407f79a7d25ad613081843e78e3a49b2a07a7f517d790ea9ce60c7ccffd",
   "validation/baseline_humming_rows_builder.json": "605dd39c76a19e081417638c70e2f8f2a3e8cc3f5c1a1e1a0de02bfa863a1403",
-  "validation/eligible_lots_validation.json": "329aa104f57f7118b80ae1c215e75b2dd6096defaf63ed1c9fde59dd6faf8bbc",
+  "validation/eligible_lots_validation.json": "56acbb761e231b5fdc75a5ed582c3cb249b1891ad7c083271ae16f52099f0552",
   "validation/release_validation_states.json": "84f259b51c4f5609af906a8a717de3fff0d50885445d01b84538dc3fd7f57eb7",
   "validation/e056_city_range_bins.json": "71369f916a66585c69f84b50e0689ba06968754593cc6e3982596ff37db0bf4f",
   "validation/sigma_calibration.json": "147d221cb07f9b655accce93af50f740d5ebcc7efc168b063c4cb2e48c688cfd",
-  "validation/calibration_card.json": "dbdd545e3aa9da8cddf244b062e83561ea797a9e6644bb12bdb343aae3998e2e",
+  "validation/calibration_card.json": "81ffde9f343b0e627235c33db51201db27082aacb987116d9476a936789a2a61",
   "validation/retrocasts/fresh_cases.json": "92e80f0ea2d93e23275b58a29b0d6ccb11c88d2c305a26be80e8d55af21d311c",
   "validation/sensitivity_sobol.json": "d5ffbcfb1f4dd8d4f332be32084832f5b4670875cc415de48e2e5ec25b622e71",
   "validation/stress_tests.json": "255fe352a024949d73d1dbf9d8759fcdca9c66a4b5197223719873a7803f17fb",
@@ -7906,7 +7906,7 @@
   "levers/infrastructure_funds.yaml": "2b6e1ae8d0333e7b72daaae8e7b66d86e2b847e3cd940f7bcdda924f77bfcaf4",
   "levers/lihtc_expansion.yaml": "960718499bf3cfbedf7197320abf041295b310da913769376c032237dc69e994",
   "levers/manufactured_housing.yaml": "f749e71c12bdb9873d172e71a2b44ea633f8133dea6fa0394d4cc92219f856cc",
-  "levers/min_lot_size_caps.yaml": "e782d7cbe995a9b12f9ac56f155b8201c2e48e5d2f93548223ecbc8aadad7d14",
+  "levers/min_lot_size_caps.yaml": "54675918221e6e9061afd6989c9dc60a29bc129ac6e8be4f8ed184ea955229fb",
   "levers/occupancy_coliving.yaml": "99df4d14d499f31244b1ad94eccbf5238ee2874cbb02a4498f034a5a2a13fdd9",
   "levers/permit_shot_clocks.yaml": "67b98c24ece483bb17962a01bdca15fd53bf09307156ae9d6ab663c4121c7a26",
   "levers/single_stair.yaml": "5ca581d712f6c3e870bc9f87855dc5283986198b40d7682804e8d11fa1e46e59",

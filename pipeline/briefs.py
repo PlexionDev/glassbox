@@ -238,6 +238,9 @@ def fmt_sig(v: float, n: int = 2) -> str:
     e = math.floor(math.log10(abs(v)))
     places = -(e - n + 1)
     r = round(v, places)
+    if r and abs(r) >= 10 ** (e + 1):  # rounding carried to the next power of ten (0.996 -> 1.0, not 1.00; D-363)
+        places -= 1
+        r = round(v, places)
     if places <= 0:
         s = f"{int(round(r)):,}"
     else:
