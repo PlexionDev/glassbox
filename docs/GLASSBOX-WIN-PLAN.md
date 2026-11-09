@@ -39,6 +39,7 @@ The only fixed date is the submission deadline (December 16, 2026, 11:59 PM ET; 
 - **Rule:** pending bills never enter the baseline.
 
 ### N3. Jobs and major projects demand layer
+- **Status: cut (D-368).** Not built; stated as a limit in the Model and Assumptions Overview (limit 83).
 - **What:** large announced economic projects (plants, data centers, energy facilities, major employers) that change local housing demand.
 - **How:** sourced only from open public records available in every state (state economic development announcements and press releases, federal and state job and wage data, public grant and incentive records). Each project carries location, expected jobs, timing and status.
 - **Ranges, not press releases:** expected jobs weighted by status (announced, permitted, under construction, operating) using rates measured from past projects where possible, otherwise labeled assumptions.
@@ -82,7 +83,7 @@ The only fixed date is the submission deadline (December 16, 2026, 11:59 PM ET; 
 | W8 | **Thin-data mode (N4)** | Two thin-data states run end to end with the data panel and wider, labeled ranges |
 | W8a | **Fiscal impact panel (N7)** | Pennsylvania scenarios show revenue and costs by government level, with ranges and every formula visible; the same calculation runs for the two other states |
 | W9 | **Generators:** place study, then economic study, then draft legislation | Each generates for every Pennsylvania district and county, all checks passing, every figure traced to the model |
-| W10 | **Jobs and projects layer (N3)** | Live for Pennsylvania with sourced projects and ranges; other states only if the evidence standard holds |
+| W10 | **Jobs and projects layer (N3)** | Cut (D-368): not built; stated as a limit (limit 83) |
 | W11 | **Validation package** | Blind tests, calibration card, coverage checks, held-out reform results and limits current in the app and documents |
 | W12 | **Internal expert reviews (N6)** | Each reviewer's findings recorded and addressed or disclosed |
 | W13 | **Submission documents** | Model and Assumptions Overview (25 pages max), Policy Scenario Comparison (4 pages max, non-technical), disclosures, data provenance |
