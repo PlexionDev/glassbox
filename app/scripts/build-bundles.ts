@@ -386,6 +386,12 @@ export function lensesInterim(strip: { outcome: string; basis: string }[]): bool
   return strip.some((x) => x.basis !== "full" || x.outcome.startsWith("interim") || x.outcome === "not assessed");
 }
 
+/** D-360: how many counties' single-family-only zoning share is assumed (no sibling data: every lot treated as restricted). */
+export function zoningCounts(run: AnyRec): { assumed: number; of: number } | null {
+  const rows = (run.zoning_single_family_only_share?.counties as AnyRec[] | undefined) ?? null;
+  return rows ? { assumed: rows.filter((c) => /no sibling/.test(String(c.basis))).length, of: rows.length } : null;
+}
+
 export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<string, { run: AnyRec; json: string }>, created: string, districtsFolder: string | null, labels: LabelInputs): AnswersFile {
   const refs: Record<string, RunRef> = {};
   for (const [k, { run, json }] of Object.entries(runs)) {
@@ -406,7 +412,7 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
     choices.push({
       id: c.id, kind: c.kind, label: c.label, description: c.description, stand_in: c.stand_in ?? null, mechanism, run: c.run, scenario: c.scenario,
       confidence_inputs: {
-        data: dataGrade(labels.rules, labels.tier, mechanism, Object.keys(place).length ? place : null),
+        data: dataGrade(labels.rules, labels.tier, mechanism, Object.keys(place).length ? place : null, zoningCounts(r.run)),
         validation: validationGrade(labels.rules, mechanism, labels.retrocasts, labels.levers),
       },
       measure: "Homes likely to be permitted over five years, relative to current law (Census building permits)",

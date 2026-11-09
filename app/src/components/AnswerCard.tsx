@@ -72,7 +72,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
       ))}
       {mh && (
         <p className="separate-line">
-          <strong>Separate line, not added above: manufactured homes placed {answers.forecast_years[0]}–{answers.forecast_years[answers.forecast_years.length - 1]} under current law{typicalOnly ? " (typical economy)" : ""}.</strong>{" "}
+          <strong>Separate line, not added above: manufactured homes placed {answers.forecast_years[0]} to {answers.forecast_years[answers.forecast_years.length - 1]} under current law{typicalOnly ? " (typical economy)" : ""}.</strong>{" "}
           <RangeText q={mh} choice={choice} what="manufactured homes placed, current law" onShowMath={onShowMath} steps={answers.context.manufactured_steps} />. <span className="text-small">{answers.context.manufactured_note}</span>
         </p>
       )}
@@ -83,6 +83,9 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
           <p><span className="badge">literature benchmark</span> Rents and home values, not measured by Glassbox.</p>
           {choice.literature.status === "estimated" && choice.literature.rent_change_pct ? (
             <p className="text-note">Applying published elasticities to these added homes: rents change by an 80% range of {choice.literature.rent_change_pct.p10}% to {choice.literature.rent_change_pct.p90}%, median {choice.literature.rent_change_pct.p50}%{choice.literature.value_change_pct ? `; home values ${choice.literature.value_change_pct.p10}% to ${choice.literature.value_change_pct.p90}%, median ${choice.literature.value_change_pct.p50}%` : ""}, relative to current law. {choice.literature.reading}</p>
+          ) : null}
+          {choice.literature.status === "estimated" && choice.literature.rent_change_pct ? (
+            <p className="text-note" data-one-signed="1">This range is one-signed by construction: the benchmark never lets added homes raise rents or values, and its upper end of zero also stands for the studies that find little or no rent effect. It is a market-wide average and says nothing about particular neighbourhoods, renters or owners, or income groups.</p>
           ) : (
             <p className="text-note">Not estimated. {choice.literature.reason}</p>
           )}

@@ -9,6 +9,7 @@ import { formatCount, summarize } from "../../lib/stats.ts";
 import { RangeBar } from "./RangeBar.tsx";
 import { NotAssessedLines } from "./DistrictFigure.tsx";
 import { RangesNote } from "./RangesNote.tsx";
+import { REACH_READINGS } from "../../lib/scope.ts";
 
 const CHAMBER_LABEL: Record<Chamber, string> = { house: "House", senate: "Senate" };
 
@@ -106,7 +107,9 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
                 {scenarios.map((s) => {
                   const st = r.stats[s.id]!;
                   const dt = detailFor(bundle, chamber, r.id, s.id);
-                  if (dt && !dt.reached) return <td colSpan={3} key={s.id} className="text-small">0 homes (not reached by the bill)</td>;
+                  if (dt && !dt.reached) return REACH_READINGS[s.id as keyof typeof REACH_READINGS]?.modelled === "excluded"
+                    ? <td colSpan={3} key={s.id} className="text-small" data-reach="uncertain">uncertain reach: a question for counsel (no homes counted under the reading Glassbox uses)</td>
+                    : <td colSpan={3} key={s.id} className="text-small">0 homes (not reached by the bill)</td>;
                   const p = dt ? `${dt.source}/homes_added_five_year` : undefined;
                   return (
                     <Fragment key={s.id}>
@@ -118,7 +121,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
                 })}
                 {diffs.map((x) => {
                   const st = differenceFor(bundle, x.id, chamber, r.id);
-                  return <td className="num" key={x.id}>{st ? <>{formatCount(st.p10)} to {formatCount(st.p90)} ({formatCount(st.p50)})</> : "—"}</td>;
+                  return <td className="num" key={x.id}>{st ? <>{formatCount(st.p10)} to {formatCount(st.p90)} ({formatCount(st.p50)})</> : "not available"}</td>;
                 })}
                 {medianDiff && (() => {
                   const d = r.stats[scenarios[1]!.id]!.p50 - r.stats[scenarios[0]!.id]!.p50;

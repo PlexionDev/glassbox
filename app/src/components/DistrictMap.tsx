@@ -13,6 +13,11 @@ import { MarketContext, MarketContextError, hasMarketContext, usePulse } from ".
 import { Tabs } from "./Tabs.tsx";
 import { DistrictDetailLines, NotAssessedLines, RangeText } from "./DistrictFigure.tsx";
 import { RangesNote } from "./RangesNote.tsx";
+import { REACH_READINGS, uncertainReachText } from "../../lib/scope.ts";
+import { UNIFORM_NOTE } from "../../lib/results.ts";
+
+/** D-360: where a bill's reading leaves places out and that reading is a question for counsel, its unreached districts read "uncertain reach". */
+const isUncertain = (scenario: string) => REACH_READINGS[scenario as keyof typeof REACH_READINGS]?.modelled === "excluded";
 
 function boundsOf(g: Bundle["geometry"]): [[number, number], [number, number]] {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -44,6 +49,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
   // D-271: the shading is one bill or a paired difference ("diff:<id>", one bill minus another, draw by draw).
   const diff = scenario.startsWith("diff:") ? diffs.find((x) => `diff:${x.id}` === scenario) ?? null : null;
   // D-205, D-241: a district the bill does not reach adds 0 homes in every draw; it is hatched as "not reached" and labelled 0 homes.
+  const unsure = !diff && isUncertain(scenario);
   const notReached = useMemo(() => new Set(diff ? [] : districtIds(bundle, chamber).filter((id) => detailFor(bundle, chamber, id, scenario)?.reached === false)), [bundle, chamber, scenario, diff]);
   const values = useMemo(() => {
     const v: Record<string, number> = {};
@@ -166,17 +172,18 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
       <div className="map-grid">
         {bundle.geometry ? (
           <div>
-            <div ref={el} className="map-canvas" role="img" aria-label={`Map of ${chamber} districts shaded by ${measureLabel} for ${viewLabel}${notReached.size ? `; ${notReached.size} districts the bill does not reach are hatched` : ""}. A table with the same numbers follows.`} />
+            <div ref={el} className="map-canvas" role="img" aria-label={`Map of ${chamber} districts shaded by ${measureLabel} for ${viewLabel}${notReached.size ? `; ${notReached.size} districts ${unsure ? "where the bill's reach is uncertain" : "the bill does not reach"} are hatched` : ""}. A table with the same numbers follows.`} />
             <div className="map-legend" aria-hidden="true">
               <span>{formatCount(lo)}</span>
               <span className="map-ramp" />
               <span>{formatCount(hi)}</span>
               <span className="text-small"> {unit}, {measureLabel.toLowerCase()}{diff ? `, ${diff.label}` : ""}</span>
-              {notReached.size > 0 && <><span className="map-not-reached" /><span className="text-small">0 homes (not reached by the bill)</span></>}
+              {notReached.size > 0 && <><span className="map-not-reached" /><span className="text-small">{unsure ? "uncertain reach: a question for counsel (no homes counted under the reading Glassbox uses)" : "0 homes (not reached by the bill)"}</span></>}
             </div>
             <p className="text-small">{diff
               ? `Colour scale for this difference only (its lowest to its highest district value); it is not comparable with the bill views. ${diff.method}`
               : `One colour scale for every bill and every measure in the ${chamber === "house" ? "House" : "Senate"}: ${formatCount(lo)} to ${formatCount(hi)} ${unit}, so the same shade means the same number across views.`}</p>
+            <p className="text-small" data-uniform="district-map">{UNIFORM_NOTE}</p>
             {showDistrictCaveat(bundle.manifest) && <p className="text-small"><strong>{DISTRICT_CAVEAT}</strong>: each county's homes are shared out to its districts by population, with no allowance for where in the county they are built.</p>}
           </div>
         ) : (
@@ -191,7 +198,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
                   {(() => {
                     const dt = detailFor(bundle, chamber, selected, s.id);
                     const head = <><strong>{s.bill}</strong>{s.stand_in && <> <span className="badge badge-stand-in">{s.stand_in}</span></>}</>;
-                    if (dt && !dt.reached) return <p>{head}: 0 homes (not reached by the bill).</p>;
+                    if (dt && !dt.reached) return isUncertain(s.id) ? <p data-reach="uncertain">{head}: {uncertainReachText(s.id)}.</p> : <p>{head}: 0 homes (not reached by the bill).</p>;
                     return (
                       <>
                         <p>{head}: likely to be permitted over five years, 80% range {dt ? <RangeText s={st} path={`${dt.source}/homes_added_five_year`} run={s.run_id} /> : <>{formatCount(st.p10)} to {formatCount(st.p90)} (median {formatCount(st.p50)})</>} added {s.unit}, relative to current law.{s.run_id && <span className="text-small"> Run {s.run_id}: {s.command}</span>}</p>
@@ -238,7 +245,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
             {districtIds(bundle, chamber).map((id) => (
               <tr key={id} aria-selected={selected === id}>
                 <th scope="row"><button type="button" className="link-button" onClick={() => setSelected(id)}>{districtName(bundle, chamber, id)}</button></th>
-                <td className="num">{notReached.has(id) ? "0 homes (not reached)" : formatCount(values[id] ?? 0)}</td>
+                <td className="num">{notReached.has(id) ? (unsure ? "uncertain reach" : "0 homes (not reached)") : formatCount(values[id] ?? 0)}</td>
               </tr>
             ))}
           </tbody>
