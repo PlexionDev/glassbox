@@ -61,6 +61,7 @@ SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/exp
                    # each checked here against its runs (workspace, history, places, levers, accuracy) or by its own
                    # tests (answers.json caveats, bills.json from the law package), and the two reference files
                    "app/public/bundles/", "knowledge/econ-style/sources.json", "knowledge/traps/catalog.json",
+                   "validation/baseline_benchmarks.json", "validation/baseline_benchmarks_rolling.json",  # D-362: small-county range reliability
                    "validation/fiscal/")  # D-354: fiscal amounts by level of government (pipeline/fiscal.py), for W9 and the Policy Scenario Comparison
 # Deliverables outside docs/generated/ (Paul, 2026-10-19: remaining documents; numbers anchored for R14). CHECKED_DOCS are checked like a brief (every
 # digit anchored). ANCHORED_DOCS carry many cited records, dates and section numbers, so only their anchors are checked:
@@ -82,7 +83,7 @@ PDF_SOURCES = "docs/generated/pdf_sources.json"
 
 # Literal kinds: text that contains digits but is not a model number. Each kind is a closed list or a narrow pattern.
 LITERALS: dict[str, object] = {
-    "interval": {"80%"},
+    "interval": {"80%", "50%"},  # D-362: the 50% range level beside the 80% one in the range-reliability disclosure
     "quantile": {"P05", "P10", "P50", "P90", "P95"},
     # Benchmark definitions fixed by the challenge (docs/CHALLENGE_SPEC.md), and the Treasury maturity.
     "def": {"600 sq ft", "2–6", "3 stories", "$50,000", "50%", "10-year",
@@ -126,7 +127,9 @@ LITERALS: dict[str, object] = {
             # D-345: the E-189 fallback (freeze-3 ranges restored)
             "D-345",
             # D-347: E-191 closed at its development gate (the note beside D-287)
-            "E-191", "D-347"},
+            "E-191", "D-347",
+            # D-362: range reliability, placebo power, the parking restatement, the Skill margin and the Overview's fiscal note
+            "D-339", "limit 58", "limit 10", "limit 11", "D-146", "D-354", "D-358", "W12"},
     # D-222: digit runs inside Model and Assumptions limit titles quoted in briefs (limit 3: "No cost step for 3–6 home buildings")
     # and the scored measure's building size ("2–4 unit buildings").
     "lim": {"3–6", "2–4", "2-4"},  # D-312: limit 69 uses a hyphen (no dashes in new text)
@@ -135,7 +138,7 @@ LITERALS: dict[str, object] = {
     # D-336: the diagnostic's label and the scale of C1 (the D-336 ranges label left with D-345)
     "d336": {"chosen after the confirmation result; diagnostic, not a test", "log(x + 1)"},
     # D-345: the E-189 disclosure's outcome set and the sentence-initial version label
-    "e189": {"2026 county permits", "Freeze-3"},
+    "e189": {"2026 county permits", "Freeze-3", "2026"},  # D-362: the year of the E-189 outcomes, in the range-reliability disclosure
     # D-347: the E-191 note's version label and the rate's unit
     "e191": {"freeze-3", "1,000 eligible lots"},
     # D-332: E-188's registered gate and check ids and candidate components (docs/FREEZE-4-REGISTRATION.md sections 2 and 5)
@@ -784,6 +787,10 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
     problems += ap
     stats["numbers"] += anum
     stats["files"] += 1 if anum else 0
+    dfp, dfn = display_figures_problems(root)
+    problems += dfp
+    stats["numbers"] += dfn
+    stats["files"] += 1 if dfn else 0
     sp, snum, sfiles = state_panel_problems(root)
     problems += sp
     stats["numbers"] += snum
@@ -1553,6 +1560,51 @@ def accuracy_problems(root: Path) -> tuple[list[str], int]:
             if s.get(k) != v:
                 probs.append(f"{ACCURACY}: {it['id']} {k} differs from the card")
         n += count(it["value"])
+    return probs, n
+
+
+# --------------------------------------------------------------------------- display figures (R14 extension, D-360)
+DISPLAY_FIGURES = "app/public/bundles/display_figures.json"
+DISPLAY_FIGURE_SOURCES = ("validation/revision1/sensitivity.json", "validation/experiments/e074/posthoc.json", "validation/accuracy/e188_result.json")
+
+
+def display_figures_problems(root: Path) -> tuple[list[str], int]:
+    """The figures shown beside ranges that no other bundle carries (app/scripts/build-display-figures.ts, D-360): each
+    source must be a listed committed record with the recorded SHA-256, and each figure's text must show the value at its
+    pointer under its rule. Returns (problems, numbers checked)."""
+    import hashlib
+    path = root / DISPLAY_FIGURES
+    if not path.is_file():
+        return [], 0
+    doc = json.loads(path.read_text())
+    probs: list[str] = []
+    docs: dict = {}
+    for key, src in (doc.get("sources") or {}).items():
+        rel = src.get("path", "")
+        f = root / rel
+        if rel not in DISPLAY_FIGURE_SOURCES or not f.is_file():
+            probs.append(f"{DISPLAY_FIGURES}: source {key} ({rel!r}) is not a listed committed record")
+            continue
+        raw = f.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != src.get("sha256"):
+            probs.append(f"{DISPLAY_FIGURES}: source {rel} SHA-256 differs (rebuild with node app/scripts/build-display-figures.ts)")
+            continue
+        docs[key] = json.loads(raw)
+    n = 0
+    for fid, fig in (doc.get("figures") or {}).items():
+        src = docs.get(fig.get("src"))
+        if src is None:
+            probs.append(f"{DISPLAY_FIGURES}: {fid} cites an unchecked source {fig.get('src')!r}")
+            continue
+        try:
+            v = pointer_get(src, fig["ptr"])
+        except (KeyError, IndexError):
+            probs.append(f"{DISPLAY_FIGURES}: {fid}: pointer {fig['ptr']} not found")
+            continue
+        err = check_rule(fig.get("rule", ""), fig.get("text", ""), v, pointer=fig["ptr"], dp=int(fig.get("dp", 0)))
+        if err:
+            probs.append(f"{DISPLAY_FIGURES}: {fid}: {err}")
+        n += 1
     return probs, n
 
 

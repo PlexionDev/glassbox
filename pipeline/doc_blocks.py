@@ -22,6 +22,12 @@ What:   Rewrites the blocks between `<!-- gen:<name> start -->` and `<!-- gen:<n
                              docs/MODEL_AND_ASSUMPTIONS.md), e188_registration (docs/FREEZE-4-REGISTRATION.md section 9),
                              e188_implementation (docs/FREEZE-4-IMPLEMENTATION.md section 10), e188_disclosures
                              (docs/DISCLOSURES.md), e188_weakness (docs/WEAKNESSES.md W10);
+          ma_reliability     limit 74 (D-362): how often the published ranges held outcomes in the three evidence sets (back-test,
+                             E-188 confirmation origins, 2026 county permits) at the 80% and 50% levels, by county size,
+                             and the state ranges' missing proper-score comparison; also reliability_weakness (docs/WEAKNESSES.md W13);
+          ma_placebo_power   limit 79 (D-362): the effect checks' placebo design has no power at the expected effect sizes (E-108c);
+          ma_parking_restated limit 82 (D-362): the parking cost centre and the share-of-the-old-minimum structure, restated;
+          overview_fiscal    the Overview's Public budgets paragraph (D-354 to D-358; D-362);
           ma_e191            limit 66 (D-347): E-191, the missing-middle uptake refit, stopped at its development gate; the note
                              beside D-287 (also in overview_mm_sensitivity, the Policy Scenario Comparison and the calibration card's
                              missing_middle_uptake_refit), every figure from validation/accuracy/e191/dev_readings.json;
@@ -73,7 +79,11 @@ SOURCES = {"hum": "validation/humming.json", "card": "validation/calibration_car
            # D-345: the E-189 result (scored once, never edited): the D-336 county ranges too wide, freeze-3's restored
            "e189": "validation/accuracy/e189_result.json",  # D-332: e188 is the E-188 confirmation result, scored once (never edited)
            # D-347: the E-191 refit, stopped at its development gate (the note beside D-287)
-           "e191": "validation/accuracy/e191/dev_readings.json"}
+           "e191": "validation/accuracy/e191/dev_readings.json",
+           # D-362: range reliability by evidence set and county size, placebo power and the parking cost centre
+           "bench": "validation/baseline_benchmarks_rolling.json", "benchold": "validation/baseline_benchmarks.json",
+           "power": "validation/experiments/e108c/power.json", "med": "validation/input_medians.json",
+           "eps": "validation/revision1/frozen_episode_scores.json"}  # D-362: the held-out episodes' scored years and no-reform comparator
 CASE_NAMES = {"ca_adu_2017": "California ADU laws", "mpls_2040_2019": "Minneapolis's citywide plan (three homes and parking)",
               "nh_adu_2017": "New Hampshire ADU law", "portland_rip_2020": "Portland Residential Infill Project",
               "houston_lot_size_2013": "Houston minimum lot size", "austin_home_2023": "Austin HOME"}
@@ -114,6 +124,17 @@ def overview_humming(c: Ctx) -> str:
             k1 = crit(c, 1)
             fig = ["county ", *pct(c, "hum", f"{k1}/rows/{ci}/coverage_80"), ", state ", *pct(c, "hum", f"{k1}/rows/{si}/coverage_80"),
                    " inside the ", Lit("interval", "80%"), " range (origin-safe start years, revised historical data)"]
+        elif cr["id"] == 3:
+            # D-362: "met" is the rule's reading (D-146: at least a tie at county level); the plain margins sit beside it
+            k3 = crit(c, 3)
+            parts = c.s["hum"].v(f"{k3}/parts")
+            pc = next(i for i, x in enumerate(parts) if x["part"].startswith("county level"))
+            ps = next(i for i, x in enumerate(parts) if x["part"].startswith("state level"))
+            fig = ["met by its rule (", Lit("ref", "D-146"), "), by small margins: county mean absolute log error ", c.n("hum", f"{k3}/parts/{pc}/model", "exact"),
+                   " against ", c.n("hum", f"{k3}/parts/{pc}/benchmark", "exact"), " for the three-year average (difference ",
+                   c.n("hum", f"{k3}/parts/{pc}/model_minus_benchmark", "exact"), ", SE ", c.n("hum", f"{k3}/parts/{pc}/se_clustered_by_state", "exact"),
+                   "); state ", c.n("hum", f"{k3}/parts/{ps}/model", "exact"), " against ", c.n("hum", f"{k3}/parts/{ps}/benchmark", "exact"),
+                   " for last year (SE ", c.n("hum", f"{k3}/parts/{ps}/se_state_bootstrap", "exact"), ")"]
         elif cr["id"] == 4:
             k4 = crit(c, 4)
             p0 = next(i for i, x in enumerate(c.s["hum"].v(f"{k4}/parts")) if "median_signed_log_error" in x)
@@ -508,7 +529,72 @@ def render_card(c: Ctx) -> str:
                      "fold_choices": {k: v["chosen"] for k, v in d["folds"].items()}, "development_gate": d["development_gate"]},
         "beside": "D-287 (validation/revision1/sensitivity.json)",
     }
+    card["accuracy_record"] = accuracy_record(c, card)
     return json.dumps(card, indent=1, ensure_ascii=False) + "\n"
+
+
+# D-362: one record of every accuracy check the card holds, each with its role (tuning cases kept apart from
+# confirmatory ones), the years it scored, whether the outcome fell inside the 80% range, and the simple benchmark it
+# was compared with where one is stored. Built from the card's own rows, the held-out episodes' score file and the
+# E-188, E-189 and E-191 result files; nothing is computed except the first and last scored year.
+ROLES = {
+    "tuning": "tuning: the case's outcome was seen while the method or its settings were set, so a result inside the range is an in-sample check, not a test",
+    "held_out": "held out: scored once against the frozen model on a reform not used to set it (override or production settings as stated)",
+    "blind": "blind test: pre-registered before the outcome was read and scored once",
+    "confirmation": "post-freeze test: registered before scoring and scored once on outcomes held out from development",
+    "development": "development only: run on data already seen and stopped before registration; decides nothing",
+}
+
+
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+
+
+def _first_last(years: list) -> dict:
+    return {"scored_first": min(years), "scored_last": max(years)}
+
+
+def accuracy_record(c: Ctx, card: dict) -> dict:
+    rows: list[dict] = []
+    for r in card["retrocasts"]:
+        nr = r["no_reform_comparator"]
+        rows.append({"id": r["case"], "role": "tuning", "kind": "past reform, re-run as of its date", **_first_last(r["scored_years"]),
+                     "inside_80pct": r["inside_80pct"], "interval_score_80": r["proper_scores"]["interval_score_80"],
+                     "naive_benchmark": {"what": nr["what"], "reading": nr["reading"]}})
+    eps = c.s["eps"].data["episodes"]
+    for k in card["register_v2_episodes"]["episodes"]:
+        e = eps[k]
+        rows.append({"id": k, "role": "held_out", "kind": f"held-out reform ({e['settings']})", **_first_last(e["years"]),
+                     "inside_80pct": e["frozen"]["inside_80"], "interval_score_80": e["frozen"]["interval_score_80"],
+                     "naive_benchmark": {"what": "the frozen model's own no-reform baseline for the same area and years",
+                                         "interval_score_80": e["no_reform_baseline"]["interval_score_80"], "inside_80pct": e["no_reform_baseline"]["inside_80"]}})
+    for f in card["fresh_cases"]["cases"]:
+        rows.append({"id": f["case"], "role": "blind", "kind": "blind test", **_first_last(f["scored_years"]), "inside_80pct": f["inside_80pct"],
+                     "interval_score_80": f["proper_scores"]["interval_score_80"], "verdict": f["verdict"].split(":")[0],
+                     "naive_benchmark": {"what": "interval scores of the simple benchmarks scored with the case (pre-registered)",
+                                         "interval_score_80": f["benchmark_interval_scores_80"]}})
+    e8, e9, e1 = c.s["e188"].data, c.s["e189"].data, c.s["e191"].data
+    cal = lambda w, lvl: {k: e8["humming_criteria"][w]["freeze3"]["1_calibration"][lvl][k] for k in ("coverage_80", "coverage_50")}  # noqa: E731
+    rows.append({"id": "E-188", "role": "confirmation", "kind": "freeze-4 candidate against freeze-3, county origins 1995 to 2004 (D-332)",
+                 "scored_window": "years 1 to 5 and years 2 to 6 after each origin", "verdict": e8["verdict"],
+                 "freeze3_coverage": {w: {"county": cal(w, "county"), "state": cal(w, "state")} for w in ("y1_5", "y2_6")},
+                 "naive_benchmark": {"what": "none in the range check; the candidate was scored against freeze-3 (the simple benchmarks are scored on these origins in docs/HUMMING.md, criterion three)"},
+                 "source": E188_FILE})
+    a9 = lambda lvl: {k: e9[lvl]["arms"]["freeze3"][k] for k in ("coverage80", "coverage50", "median_log_error", "wis")}  # noqa: E731
+    rows.append({"id": "E-189", "role": "confirmation", "kind": "freeze-3 and D-336 county ranges on 2026 county permits (D-337, D-345); not fully blind (D-339)",
+                 "scored_window": f"2026, January to {MONTHS[e9['month'] - 1]} (year to date, one partial year)", "verdict": e9["readings"]["primary"],
+                 "freeze3": {"county": a9("county"), "state": a9("state")}, "county_rows": e9["rows"]["county"], "states": e9["rows"]["states"],
+                 "naive_benchmark": {"what": "none: E-189 registered no simple-benchmark arm, so it cannot say whether the ranges' medians beat last year's count; its two arms share one median"},
+                 "source": E189_FILE})
+    rows.append({"id": "E-191", "role": "development", "kind": "missing-middle uptake refit on the three tuning cases, each held out in turn (D-346, D-347)",
+                 "scored_window": "development data only (the scored years of Minneapolis, Portland and Austin)", "verdict": e1["development_gate"],
+                 "naive_benchmark": {"what": "freeze-3's own rate, the comparator of the development gate", "freeze3_mean_wis_log": e1["freeze3_mean_wis_log"],
+                                     "refit_mean_wis_log": e1["loco_mean_wis_log"]},
+                 "source": SOURCES["e191"]})
+    return {"decision": "D-362", "roles": ROLES,
+            "description": "Every accuracy check on this card in one list: its role (tuning cases apart from confirmatory ones), the years it scored, "
+                           "whether the outcome fell inside the 80% range and the simple benchmark it was compared with where one is stored. Copied "
+                           "from the rows above, validation/revision1/frozen_episode_scores.json and the E-188, E-189 and E-191 result files.",
+            "rows": rows}
 
 
 ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"]
@@ -713,14 +799,165 @@ def d345_plain(c: Ctx) -> str:
 d345_disclosures = d345_weakness = d345_ranges
 
 
+# ------------------------------------------------------------------------------------------- range reliability (D-362)
+
+# D-362: one disclosure of how often the published ranges held outcomes, read from the three evidence sets that score
+# them (the back-test of docs/HUMMING.md, the E-188 confirmation origins and the 2026 county permits of E-189), at both
+# range levels, by county size, and with what is not measurable at state level. Every figure is an anchor; the words
+# that describe directions are checked against the files first, so a different result stops the generator.
+E188_F3 = "/humming_criteria/y1_5/freeze3/1_calibration"
+NYM_TEXT = "not yet measurable"
+Y26 = Lit("e189", "2026")
+SIZE_WORDS = (("under 20", "fewer than twenty homes"), ("20 to 100", "twenty to one hundred"),
+              ("over 100 to 1,000", "over one hundred to one thousand"), ("over 1,000", "over one thousand"))
+
+
+def _reliability_facts(c: Ctx) -> dict:
+    """The directions the D-362 text states in words; any change stops the generator (rewrite the text)."""
+    ci, si, _, _ = coverage_rows(c)
+    h, e8, e9 = c.s["hum"].data["criteria"][0]["rows"], c.s["e188"].data, c.s["e189"].data
+    cal = e8["humming_criteria"]["y1_5"]["freeze3"]["1_calibration"]["county"]
+    county = {"back": (h[ci]["coverage_80"], h[ci]["coverage_50"]), "e188": (cal["coverage_80"], cal["coverage_50"]),
+              "e189": (e9["county"]["arms"]["freeze3"]["coverage80"], e9["county"]["arms"]["freeze3"]["coverage50"])}
+    for k, (c80, c50) in county.items():
+        if k != "e189" and not (c80 < 0.8 and c50 < 0.5 and (0.5 - c50) > (0.8 - c80)):
+            raise SystemExit(f"D-362: county coverage in {k} is not short at both levels with the 50% range further short: rewrite the text")
+        if k == "e189" and not (c80 > 0.8 and c50 > 0.5 and (c50 - 0.5) > (c80 - 0.8)):
+            raise SystemExit("D-362: 2026 county coverage is not over at both levels with the 50% range further over: rewrite the text")
+    parts4 = c.s["hum"].data["criteria"][3]["parts"]
+    sp = next(i for i, x in enumerate(parts4) if x["part"].startswith("baseline state five-year totals"))
+    e9s = e9["state"]["arms"]["freeze3"]
+    if not (parts4[sp]["median_signed_log_error"] > 0 and e9s["median_log_error"] < 0 and e9s["intervals95"]["median_log_error"][1] < 0):
+        raise SystemExit("D-362: the state median no longer runs low in the back-test and high in 2026: rewrite the text")
+    p6 = c.s["hum"].data["criteria"][1]["parts"][6]
+    if not (p6["part"] == "state interval score vs benchmarks" and p6["status"] == NYM_TEXT and "dependence" in p6["reason"]):
+        raise SystemExit("D-362: the state interval-score comparison is no longer 'not yet measurable': rewrite the text")
+    sz = e9["groups"]["size_band"]
+    if not sz["under_20"]["freeze3"]["coverage80"] < sz["over_1000"]["freeze3"]["coverage80"]:
+        raise SystemExit("D-362: in 2026 the smallest counties no longer have the lowest 80% coverage: rewrite the text")
+    rb = c.s["bench"].data["by_size_band"]["under_20"]["forecasters"]
+    if not (rb["model"]["coverage_80"] < rb["last3"]["coverage_80"] and rb["last1"]["mase_median"] < rb["model"]["mase_median"]):
+        raise SystemExit("D-362: the small-county benchmark comparison changed: rewrite the text")
+    if [x["id"] for x in c.s["hum"].data["criteria"][:4]] != [1, 2, 3, 4]:
+        raise SystemExit("D-362: humming criteria moved; update the pointers")
+    return {"ci": ci, "si": si, "state_bias_part": sp}
+
+
+def reliability_sets(c: Ctx, f: dict) -> list:
+    """County and state coverage at both range levels in the three evidence sets, and the shape it shows."""
+    ci, si = f["ci"], f["si"]
+    o = "/criteria/0/leak_free_origins/origins"
+    hp = lambda r, k: c.n("hum", f"/criteria/0/rows/{r}/{k}", "pct", dp=1)  # noqa: E731
+    e8 = lambda lvl, k: c.n("e188", f"{E188_F3}/{lvl}/{k}", "pct", dp=1)  # noqa: E731
+    e9 = lambda lvl, k: c.n("e189", f"/{lvl}/arms/freeze3/{k}", "pct", dp=1)  # noqa: E731
+    return ["How often the published (", F3W, ") ranges held outcomes depends on the evidence set, and the two range levels move apart. County ",
+            Lit("interval", "80%"), " and ", Lit("interval", "50%"), " ranges held ", hp(ci, "coverage_80"), " and ", hp(ci, "coverage_50"),
+            " of outcomes in the back-test (start years ", c.n("hum", o + "/0", "str"), ", ", c.n("hum", o + "/1", "str"), " and ", c.n("hum", o + "/2", "str"),
+            ", revised historical data), ", e8("county", "coverage_80"), " and ", e8("county", "coverage_50"), " on the ", Lit("ref", "E-188"),
+            " confirmation origins (", Lit("e188", "1995 to 2004"), ", ", Lit("e188", "years 1 to 5"), "), and ", e9("county", "coverage80"), " and ",
+            e9("county", "coverage50"), " on ", Lit("e189", "2026 county permits"), " (", Lit("ref", "E-189"), ", one partial year). State ranges held ",
+            hp(si, "coverage_80"), " and ", hp(si, "coverage_50"), " in the back-test, ", e8("state", "coverage_80"), " and ", e8("state", "coverage_50"),
+            " on the confirmation origins, and ", e9("state", "coverage80"), " and ", e9("state", "coverage50"), " in ", Y26, " (",
+            c.n("e189", "/rows/states", "int"), " states). At county level the ", Lit("interval", "50%"), " ranges miss their level by more than the ",
+            Lit("interval", "80%"), " ranges in every set: further short in the back-test and on the confirmation origins, further over in ", Y26, ". "
+            "That points to the shape of the ranges, not only their width. The same ranges run short in one period and wide in another, so an ",
+            Lit("interval", "80%"), " range is not a tested promise that four outcomes in five fall inside; the calibration and PIT charts are in "
+            "docs/HUMMING.md (criterion one). "]
+
+
+def reliability_small(c: Ctx) -> list:
+    """Small and near-zero counties: where county ranges fail, on every evidence set that reports county size."""
+    eb = c.s["hum"].v("/criteria/0/eval_breakdowns/rows")
+    idx = {x["bin"]: i for i, x in enumerate(eb) if x["breakdown"].startswith("county size")}
+    segs: list = ["Small counties are where county ranges fail. In the back-test by county size (homes permitted in the five years before the start; ",
+                  Lit("ref", "D-207"), "), ", Lit("interval", "80%"), " ranges held "]
+    for j, (b, words) in enumerate(SIZE_WORDS):
+        if j:
+            segs.append(", " if j < len(SIZE_WORDS) - 1 else " and ")
+        segs += [c.n("hum", f"/criteria/0/eval_breakdowns/rows/{idx[b]}/coverage_80", "pct", dp=1), " in counties with ", words]
+    bb = "/by_size_band/under_20/forecasters"
+    segs += [". In the rolling back-test the model's ", Lit("interval", "80%"), " ranges in the smallest counties held ",
+             c.n("bench", f"{bb}/model/coverage_80", "pct", dp=1), ", fewer than the three-year average's (", c.n("bench", f"{bb}/last3/coverage_80", "pct", dp=1),
+             "), and last year's count had the lower median scaled error there (", c.n("bench", f"{bb}/last1/mase_median", "dp2"), " against ",
+             c.n("bench", f"{bb}/model/mase_median", "dp2"), "). In ", Y26, " every band ran wide but the order held: ",
+             c.n("e189", "/groups/size_band/under_20/freeze3/coverage80", "pct", dp=1), " in the smallest band against ",
+             c.n("e189", "/groups/size_band/over_1000/freeze3/coverage80", "pct", dp=1), " in the largest, and ", c.n("e189", "/county/arms/freeze3/zeros", "int"),
+             " of the ", c.n("e189", "/county/arms/freeze3/rows", "int"), " counties scored had no permits. The scaled error is not defined for a county with a "
+             "flat history, so ", c.n("benchold", "/all/mase_counties", "int"), " of ", c.n("benchold", "/all/counties", "int"),
+             " county rows carry it. Errors are measured on log((actual + one)/(estimate + one)) while ranges are mapped on the median's own scale (",
+             Lit("ref", "limit 58"), "). "]
+    return segs
+
+
+def reliability_state(c: Ctx, f: dict) -> list:
+    """State ranges: no proper-score comparison, few independent periods, and a median that changed sign."""
+    return ["State ranges have no proper-score comparison with a simple benchmark: the benchmarks have county ranges only, and a state range for them "
+            "would need a dependence assumption between counties that is not defined (", c.text("hum", "/criteria/1/parts/6/status"),
+            ", criterion two). The back-test state figure rests on three start years whose five-year windows overlap (", Lit("ref", "D-220"),
+            "). The state median ran low in the back-test (median signed log error ",
+            c.n("hum", f"/criteria/3/parts/{f['state_bias_part']}/median_signed_log_error", "dp2"), ", where a positive value means the model ran low) and high in ", Y26, " (",
+            c.n("e189", "/state/arms/freeze3/median_log_error", "dp2"), ", bootstrap interval ", c.n("e189", "/state/arms/freeze3/intervals95/median_log_error/0", "dp2"),
+            " to ", c.n("e189", "/state/arms/freeze3/intervals95/median_log_error/1", "dp2"), "; the state readings there are not fully blind, ", Lit("ref", "D-339"), ")."]
+
+
+def reliability(c: Ctx) -> str:
+    f = _reliability_facts(c)
+    return md(reliability_sets(c, f) + reliability_small(c) + reliability_state(c, f))
+
+
+ma_reliability = reliability_weakness = reliability
+
+
+# ------------------------------------------------------------------------------------------- methods limits (D-362)
+
+def ma_placebo_power(c: Ctx) -> str:
+    """The placebo design of the effect checks has little power at the expected effect sizes (E-108c)."""
+    rows = c.s["power"].v("/rows")
+    if any(r["powered"] for r in rows) or c.s["power"].v("/powered_rows") != [] or any(r["centring"]["main"]["median"] >= 0 for r in rows):
+        raise SystemExit("D-362: E-108c now has a powered row or a non-negative placebo median: rewrite the placebo-power text")
+    key = lambda i: rows[i]["expected_over_mde_placebo"]  # noqa: E731
+    lo, hi = min(range(len(rows)), key=key), max(range(len(rows)), key=key)
+    neg = min(range(len(rows)), key=lambda i: rows[i]["centring"]["main"]["median"])
+    return md(["In ", Lit("ref", "E-108c"), " the effect a case or pool is expected to show is ", c.n("power", f"/rows/{lo}/expected_over_mde_placebo", "dp2"), " to ",
+               c.n("power", f"/rows/{hi}/expected_over_mde_placebo", "dp2"), " times the smallest effect its placebo distribution could detect, so no case or pool "
+               "is powered, and every placebo median is below zero (down to ", c.n("power", f"/rows/{neg}/centring/main/median", "dp2"),
+               " of the pre-period level). An \"inconclusive\" label from this design is a property of the design, not a finding about the reforms: it neither "
+               "supports nor weakens a lever."])
+
+
+def ma_parking_restated(c: Ctx) -> str:
+    """Limit 55 and the share-of-the-old-minimum structure, restated together (no model change)."""
+    i = next(j for j, p in enumerate(c.s["med"].v("/parameters")) if p["id"] == "parking_cost_per_space")
+    return md(["The cost per parking space has a stated centre of ", c.n("med", f"/parameters/{i}/stated_central", "int"), " dollars, but the median of its draws, "
+               "which the parking results reflect, is about ", c.n("med", f"/parameters/{i}/draw_median", "sig2"), " dollars (", Lit("ref", "limit 55"),
+               "). After a repeal the spaces still built are a share of the old minimum (spaces required times one minus the share dropped; ",
+               Lit("ref", "limit 10"), " and ", Lit("ref", "limit 11"), "), not a level set by demand, so a stricter old minimum leaves more spaces built after "
+               "the repeal and can make the repeal worth less in the missing-middle path. Both are disclosed, not changed: the model is frozen."])
+
+
+# ------------------------------------------------------------------------------------------- the Overview's fiscal note (D-362)
+
+def overview_fiscal(c: Ctx) -> str:
+    """The Public budgets panel (D-354 to D-358), described once, so the Overview no longer says fiscal effects are not estimated."""
+    return md(["**Public budgets (supporting insight; ", Lit("ref", "D-354"), " to ", Lit("ref", "D-358"), ").** For Pennsylvania, Indiana and Kansas a Public budgets "
+               "panel shows the yearly revenue and service costs the homes in each published run would bring, separately for the county, the municipalities, "
+               "the school districts and the state, as ranges from the run's homes under stated inputs. The state line is revenue only, so no state net is "
+               "shown, and no net across levels is made. The default reading counts residents of reform-added homes at an assumed share new to the county, "
+               "uses average cost and leaves out aid the state treats as fixed; the every-occupant reading and labelled sensitivities (marginal cost, market "
+               "value) sit beside it. These ranges come from assumed inputs and have not been tested against actual budgets; the consistency check is not "
+               "validation. Capital costs of schools, roads and water or sewer capacity, and legislative-district amounts, are not estimated. Homes stay the "
+               "headline (docs/WEAKNESSES.md, ", Lit("ref", "W12"), ")."])
+
+
 BLOCKS = {OVERVIEW: {**{name: run_id_block(src) for name, src in RUN_ID_BLOCKS.items()}, "overview_humming": overview_humming, "overview_range": overview_range, "overview_read": overview_read,
-                     "overview_sobol": overview_sobol, "overview_mm_sensitivity": overview_mm_sensitivity},
-          MA: {"ma_retrocasts": ma_retrocasts, "ma_terms_limit": ma_terms_limit, "ma_builder_g0": ma_builder_g0, "ma_e188": ma_e188, "ma_d345": d345_ranges, "ma_e191": ma_e191},
+                     "overview_sobol": overview_sobol, "overview_mm_sensitivity": overview_mm_sensitivity, "overview_fiscal": overview_fiscal},
+          MA: {"ma_retrocasts": ma_retrocasts, "ma_terms_limit": ma_terms_limit, "ma_builder_g0": ma_builder_g0, "ma_e188": ma_e188, "ma_d345": d345_ranges, "ma_e191": ma_e191,
+               "ma_reliability": ma_reliability, "ma_placebo_power": ma_placebo_power, "ma_parking_restated": ma_parking_restated},
           PARTA: {"parta_terms": parta_terms},
           V2SPEC: {"v2_truth_terms": v2_truth_terms},
           F4REG: {"e188_registration": e188_registration}, F4IMP: {"e188_implementation": e188_implementation},
           DISCLOSURES: {"e188_disclosures": e188_disclosures, "d345_disclosures": d345_disclosures},
-          WEAKNESSES: {"e188_weakness": e188_weakness, "d345_weakness": d345_weakness}}
+          WEAKNESSES: {"e188_weakness": e188_weakness, "d345_weakness": d345_weakness, "reliability_weakness": reliability_weakness}}
 
 
 RUN_SOURCES = ("run", "nh", "hb2186", "sb1346", "hb2185", "levers")

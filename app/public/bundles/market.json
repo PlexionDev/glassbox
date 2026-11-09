@@ -14,8 +14,8 @@
   "used_in_estimates": false
  },
  "label": "Market conditions now",
- "about": "Two public national signals that have moved ahead of past housing turns, shown as published with their dates. They are context, not a forecast. Glassbox does not forecast the housing cycle and does not read these signals to pick an economy: you choose the economy above.",
- "caution": "These signals have warned early before: banks tightened lending standards and the months' supply of new homes for sale rose around 2006 to 2007. But they have also misled: a national credit gauge looked loose for years before the 2006 turn. They are context, not a forecast.",
+ "about": "Two public national signals on lending and on new homes for sale, shown as published with their dates. They are context, not a forecast: Glassbox has not tested whether either one moves ahead of housing turns. Glassbox does not forecast the housing cycle and does not read these signals to pick an economy: you choose the economy above.",
+ "caution": "These signals moved with the last major turn: banks tightened lending standards and the months' supply of new homes for sale rose around 2006 to 2007. But they have also misled: a national credit gauge looked loose for years before the 2006 turn, and a county relation between construction-lending tightening and permits, fitted on 2006 to 2019, did worse than no relation at all in 2020 to 2024, when lenders tightened while permits rose. No lead time and no record of false alarms has been tested for any of them. They are context, not a forecast.",
  "not_shown_rule": "A source is left out when its terms are not clearly open for downstream use, including commercial use.",
  "signals": [
   {
@@ -26,8 +26,8 @@
    "unit": "net percent of banks",
    "unit_long": "net percent of banks tightening (share tightening minus share easing)",
    "period": "quarter",
-   "meaning": "When more banks tighten mortgage standards than ease them, fewer buyers qualify; sustained tightening has come with weaker home sales and building.",
-   "series_note": "One line from three survey questions: all mortgage loans to early 2007, prime mortgages to 2014, then GSE-eligible mortgages. The question changed in 2007 and 2015, so levels across those breaks are not strictly comparable.",
+   "meaning": "When more banks tighten mortgage standards than ease them, fewer buyers qualify. Tightening came with weaker home sales and building around 2006 to 2007; whether it moves ahead of a turn, and how often it moved without one, has not been tested here.",
+   "series_note": "Three survey questions in turn: all mortgage loans to early 2007, prime mortgages to 2014, then GSE-eligible mortgages. The question changed in 2007 and 2015, so the chart draws each question as its own segment, with a break at each change; levels across a break are not strictly comparable.",
    "latest": {
     "period": "2026 Q4",
     "value": 0.0
@@ -37,6 +37,16 @@
     "H0.SUBLPDHMS_N.Q",
     "SUBLPDHMSP_N.Q",
     "SUBLPDHMSE_N.Q"
+   ],
+   "breaks": [
+    {
+     "period": "2007 Q2",
+     "series": "SUBLPDHMSP_N.Q"
+    },
+    {
+     "period": "2015 Q1",
+     "series": "SUBLPDHMSE_N.Q"
+    }
    ],
    "history": [
     [
@@ -633,8 +643,8 @@
    "unit": "net percent of banks",
    "unit_long": "net percent of banks tightening (share tightening minus share easing)",
    "period": "quarter",
-   "meaning": "When more banks tighten standards for construction and land loans than ease them, builders find it harder to finance new projects; sustained tightening has come before and during falls in building.",
-   "series_note": "One line from two survey questions: all commercial real estate loans to 2013, then construction and land development loans. The question changed in 2013, so levels across that break are not strictly comparable.",
+   "meaning": "When more banks tighten standards for construction and land loans than ease them, builders find it harder to finance new projects. Tightening came with the fall in building from 2007 to 2009, but a county relation fitted to it on 2006 to 2019 did worse than no relation at all in 2020 to 2024; no lead time has been tested.",
+   "series_note": "Two survey questions in turn: all commercial real estate loans to 2013, then construction and land development loans. The question changed in 2013, so the chart draws each question as its own segment, with a break at the change; levels across the break are not strictly comparable.",
    "latest": {
     "period": "2026 Q4",
     "value": 15.5
@@ -643,6 +653,12 @@
    "series_codes": [
     "SUBLPDRCS_N.Q",
     "SUBLPDRCSC_N.Q"
+   ],
+   "breaks": [
+    {
+     "period": "2013 Q4",
+     "series": "SUBLPDRCSC_N.Q"
+    }
    ],
    "history": [
     [
@@ -1239,7 +1255,7 @@
    "unit": "months",
    "unit_long": "months it would take to sell the new homes for sale at the current sales pace (seasonally adjusted)",
    "period": "month",
-   "meaning": "A rising months' supply means new homes are selling more slowly than they are being offered; high readings have come before builders cut back on starting new homes.",
+   "meaning": "A rising months' supply means new homes are selling more slowly than they are being offered. High readings came with builders cutting back on new homes from 2006 to 2009; whether they move ahead of cutbacks, and how often they rose without one, has not been tested here.",
    "series_note": "United States, seasonally adjusted. The latest months are first estimates and are revised in later releases.",
    "latest": {
     "period": "2026-09",
@@ -1247,6 +1263,7 @@
    },
    "first": "1990-01",
    "series_codes": [],
+   "breaks": [],
    "history": [
     [
      "1990-01",

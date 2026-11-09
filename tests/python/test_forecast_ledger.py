@@ -86,3 +86,26 @@ def test_merged_lines_that_each_appended_rows_stand_and_nothing_slips_in(tmp_pat
     assert any("append-only" in p for p in fl.check(root))
     (root / fl.REL).write_text(base + row("aa"))  # line b's row removed
     assert any("append-only" in p for p in fl.check(root))
+
+
+def test_scoring_terms_name_ledger_rows_and_record_the_dropped_entry():
+    """D-362: every scorable published state run and the E-189 rows carry terms; the dropped prospective entry is recorded."""
+    rows = fl.read_rows((ROOT / fl.TERMS).read_text())
+    notes = [t for t in rows if t["kind"] == "note"]
+    assert [t["id"] for t in notes] == ["prospective-entry-dropped"]
+    terms = [t for t in rows if t["kind"] == "terms"]
+    have = {(t["run_id"], t["sha256"]) for t in terms}
+    want = {(t["run_id"], t["sha256"]) for t in fl.scorable(ROOT, fl.read_rows((ROOT / fl.REL).read_text()))}
+    assert want <= have, "a scorable ledger row has no terms: run python -m pipeline.forecast_ledger terms"
+    assert all(t["resolution_date"] and t["outcome_source"].startswith("U.S. Census Bureau") and "not registered" in t["status"] for t in terms)
+    assert not any(t["file"].startswith("docs/generated/runs/pa_") for t in terms), "a bill's added homes cannot be scored"
+
+
+def test_scoring_terms_refuse_a_row_the_ledger_does_not_hold(tmp_path):
+    root = _repo(tmp_path)
+    fl.append(root)
+    (root / fl.TERMS).write_text(json.dumps({**fl.DROPPED_NOTE}) + "\n" + json.dumps(
+        {"kind": "terms", "decision": "D-362", "run_id": "zzz", "sha256": "0" * 64, "file": "docs/generated/runs/zz.json", "target": "t",
+         "pointers": ["/baseline/five_year_total"], "resolution": "r", "resolution_date": "2032-12-31", "outcome_source": "U.S. Census Bureau",
+         "scoring_rule": "s", "status": fl.STATUS}) + "\n")
+    assert any("name no row" in p for p in fl.check(root))

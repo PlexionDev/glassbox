@@ -5,8 +5,9 @@ What:   Two estimators of a reform's effect on the scored permit series, each wi
             place's pre-reform series (each series indexed to its own pre-reform mean), giving a no-reform
             counterfactual after the reform; placebos in space (each donor treated in turn) and in time (a fake reform
             date inside the pre-period); leave-one-donor-out for every donor with positive weight;
-          - Callaway–Sant'Anna difference-in-differences (one treated cohort, never-treated donors, base = mean of the
-            last pre-reform years, outcome log(1 + units)): ATT by event time (an event study, with the pre-reform
+          - single-unit mean-change difference-in-differences against equal-weighted donors (one treated place, one
+            cohort, never-treated donors, base = mean of the last pre-reform years, outcome log(1 + units); no group-time
+            aggregation, covariates or sampling-based interval, so not the Callaway and Sant'Anna estimator; D-362): ATT by event time (an event study, with the pre-reform
             ATTs as the pre-trend check), turned into units through each treated unit's own level; placebo
             distribution from donors treated in turn; leave-one-donor-out.
         Both run twice: with the main base years and with base years moved one year earlier, out of the reform's
@@ -201,7 +202,8 @@ def synth(treated: dict[int, float], donors: dict[str, dict[int, float]], pre: l
 
 
 def did(treated: dict[str, dict[int, float]], controls: dict[str, dict[int, float]], years: list[int], base: int | list[int], post: list[int]) -> dict:
-    """Callaway–Sant'Anna with one cohort and never-treated controls: ATT(e) on log(1+y) against a base level — the mean
+    """Single-unit mean-change difference-in-differences against equal-weighted never-treated donors (one cohort; not the
+    Callaway and Sant'Anna group-time estimator, D-362): ATT(e) on log(1+y) against a base level, the mean
     of log(1+y) over the base years (the last pre-reform years; one year makes the base hostage to a single value)."""
     lg = lambda v: math.log1p(max(v, 0.0))
     bases = base if isinstance(base, list) else [base]

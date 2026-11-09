@@ -25,9 +25,14 @@ export type Block =
   | { b: "h"; level: 2 | 3; segs: Seg[] }
   | { b: "list"; items: Seg[][]; ordered?: boolean }
   | { b: "table"; name: string; caption: Seg[]; head: (string | Seg[])[]; rows: Seg[][][] }
-  | { b: "chart"; name: string; caption: Seg[]; svg: string; image: string; table: string }
+  | { b: "chart"; name: string; caption: Seg[]; svg: string; image: string; table: string; aspect?: string; over?: ChartLabel[]; key?: ChartKeyItem[]; note?: Seg[] }
   | { b: "details"; summary: Seg[]; body: Block[] }
   | { b: "pre"; segs: Seg[] };
+
+/** A label laid over a document chart (a scale value, a year, the unit or the divider), placed in percent of the plot. */
+export interface ChartLabel { cls: string; left?: number; right?: number; top: number; segs: Seg[] }
+/** One entry of a document chart's key: the series class, a filled or line swatch, and its name. */
+export interface ChartKeyItem { cls: string; kind: "fill" | "line"; segs: Seg[] }
 
 export interface Doc {
   kind: string;
@@ -177,7 +182,13 @@ function blockHtml(b: Block): string {
     case "list": { const t = b.ordered ? "ol" : "ul"; return `<${t}>${b.items.map((i) => `<li>${segsHtml(i)}</li>`).join("")}</${t}>`; }
     case "pre": return `<p class="code"><code>${segsHtml(b.segs)}</code></p>`;
     case "table": return `<figure class="tbl" data-table="${H(b.name)}"><figcaption>${segsHtml(b.caption)}</figcaption><div class="tbl-scroll"><table><thead><tr>${b.head.map((h) => `<th scope="col">${typeof h === "string" ? H(h) : segsHtml(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c, i) => `<td${i > 0 && c.some((x) => typeof x !== "string" && x.t === "n" && x.rule !== "str_plain" && x.rule !== "str") ? ' class="r"' : ""}>${segsHtml(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></figure>`;
-    case "chart": return `<figure class="chart" data-chart="${H(b.name)}" data-table="${H(b.table)}"><figcaption>${segsHtml(b.caption)}</figcaption>${b.svg}</figure>`;
+    case "chart": {
+      const pos = (l: ChartLabel) => [l.left !== undefined ? `left:${l.left.toFixed(1)}%` : "", l.right !== undefined ? `right:${l.right.toFixed(1)}%` : "", `top:${l.top.toFixed(1)}%`].filter(Boolean).join(";");
+      const over = (b.over ?? []).map((l) => `<span class="doc-chart-label ${H(l.cls)}" style="${pos(l)}">${segsHtml(l.segs)}</span>`).join("");
+      const key = b.key?.length ? `<ul class="doc-chart-key">${b.key.map((k) => `<li><span class="doc-key-sw doc-key-${k.kind} k-${H(k.cls)}" aria-hidden="true"></span>${segsHtml(k.segs)}</li>`).join("")}</ul>` : "";
+      const plot = b.over?.length ? `<div class="doc-chart-plot"${b.aspect ? ` style="aspect-ratio:${H(b.aspect)}"` : ""}>${b.svg}${over}</div>` : b.svg;
+      return `<figure class="chart" data-chart="${H(b.name)}" data-table="${H(b.table)}"><figcaption>${segsHtml(b.caption)}</figcaption>${plot}${key}${b.note ? `<p class="doc-chart-note">${segsHtml(b.note)}</p>` : ""}</figure>`;
+    }
     case "details": return `<details class="more"><summary>${segsHtml(b.summary)}</summary>${b.body.map(blockHtml).join("\n")}</details>`;
   }
 }
@@ -236,7 +247,7 @@ export function allSegs(d: Doc): Seg[] {
       if (b.b === "p" || b.b === "h" || b.b === "pre") out.push(...b.segs);
       else if (b.b === "list") b.items.forEach((i) => out.push(...i));
       else if (b.b === "table") { out.push(...b.caption); b.head.forEach((h) => (typeof h === "string" ? out.push(h) : out.push(...h))); b.rows.forEach((r) => r.forEach((c) => out.push(...c))); }
-      else if (b.b === "chart") out.push(...b.caption);
+      else if (b.b === "chart") { out.push(...b.caption); (b.over ?? []).forEach((l) => out.push(...l.segs)); (b.key ?? []).forEach((k) => out.push(...k.segs)); out.push(...(b.note ?? [])); }
       else if (b.b === "details") { out.push(...b.summary); walk(b.body); }
     }
   };

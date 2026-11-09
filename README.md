@@ -26,6 +26,7 @@ The code in this repository builds every input table from public sources (`pipel
 ### Summary of availability
 
 - [x] All data **are** publicly available (no keys, accounts or fees).
+- [x] Some data **cannot be fetched again by script**: four sources whose terms clear are now refused by the source guard (FEMA NRI, OpenFEMA NFIP, BTS rail stops, California HCD APR; D-342), so a replicator gets their committed tables, not fresh copies; and the published runs record data mode "mixed" (their input tables were built over more than one pipeline pass, in more than one mode), so each table's checksum in a run's Reproduce block, not one mode, says what was used. Details in [data/README.md](data/README.md).
 - [ ] Some data **cannot be made** publicly available.
 - [ ] **No data can be made** publicly available.
 
@@ -65,7 +66,11 @@ All dependencies are permissively licensed (checked by `make rules-check`, R2). 
 | ---- | ------------------------------- | ------- |
 | `make setup` | 1–2 min | < 1 GB |
 | `make data` (offline extracts, default) | 1–2 min | < 100 MB |
-| `make test` | about 5 min (pytest about 4.5 min; measured on a clean checkout, D-331) | none |
+| `make test` | about 5 min (pytest about 4.5 min; measured on a clean checkout on 2026-11-07, D-331, before the dashboard and fiscal work of D-349 to D-359, which added tests; not re-measured) | none |
+| `make lever-grid` (29 stored lever runs, live path, 5,000 draws; needs `make data-live`) | about 30 min (about 1 min a run) | < 1 GB in `outputs/levers/` |
+| `make hero-baselines` (every state's published current-law run; prerequisite of `make fiscal-data` for Indiana and Kansas) | about 1 h | < 1 GB |
+| `make fiscal-bundles` (fiscal calculation from committed inputs, seeded, then the three Public budgets bundles) | about 7 min (about 2 min a state) | none |
+| `make state-bundles` (Indiana, Kansas, Oklahoma runs, the Kansas SB 418 law run and their bundles and panels) | about 1 min per missing run | < 200 MB |
 | `make app` (Pennsylvania and New Hampshire, 5,000 draws, full sensitivity panel) | 10–15 min | < 50 MB |
 | `make data-live` (all national sources; FEMA flood zones and USGS seismic values dominate) | 2–3 h | ~3 GB |
 | `make data-flood-national` (optional) | ~70 min | ~1 GB |
@@ -105,9 +110,16 @@ Apache License 2.0 ([LICENSE](LICENSE)); third-party data attributions in [NOTIC
 6. `make rules-check` — the Rules Gate: secrets, licenses, data, personal data, provenance, copy guide ([RULES-GATE.md](RULES-GATE.md)).
    `make sbom` writes the CycloneDX SBOMs (Python, root npm, app npm) to `outputs/sbom/` and checks that every installed package is in them with a license.
 7. `make briefs` — the one-page and full briefs and the Policy Scenario Comparison from the committed run files, every number checked against its run (R14).
-8. `make golden-ci` and `make eval-recompute` — the golden-run check on fixtures, and every scorecard number recomputed from the saved forecasts (the latter needs `data/eval/`, which is not committed).
+8. `make dashboard-data`: every extract the web app and its generated outputs read, each remade from stored runs and committed records (none changes a model number):
+   - `make lever-grid`: the 29 stored lever runs (`app/scripts/lever-grid.ts`, needs the live tables of `make data-live`), then `app/public/bundles/pa/levers.json` (`app/scripts/build-levers.ts`; official settings must reproduce the published figures);
+   - `make fiscal-bundles`: the fiscal calculation from the committed inputs (`make fiscal`), then `app/public/bundles/<pa|in|ks>/fiscal.json` (`app/scripts/build-fiscal.ts`). To refetch the fiscal inputs first: `make hero-baselines` (Indiana's and Kansas's full runs), then `make fiscal-data` (network);
+   - `make state-bundles`: the Indiana, Kansas and Oklahoma runs, the Kansas SB 418 law run, their answer and district bundles and their baseline and data panels (`app/scripts/build-bundles.ts --run --only IN,KS,OK`, `app/scripts/build-state-panels.ts`);
+   - `make accuracy-bundle`: `app/public/bundles/accuracy.json` from the calibration card;
+   - `make outputs-samples`: the R14-checked samples in `docs/generated/outputs` (`app/scripts/build-outputs.ts --sample`), then a check that they are current;
+   - `make regeneration-record`: `validation/regeneration_record.json`, which ties every published run file's SHA-256 to the model code hash and the `freeze-3.2` tag (checked by `make test`).
+9. `make golden-ci` and `make eval-recompute` — the golden-run check on fixtures, and every scorecard number recomputed from the saved forecasts (the latter needs `data/eval/`, which is not committed).
 
-`make all` runs steps 1–4 offline. `scripts/setup.sh`, `scripts/run.sh` and `scripts/test.sh` are thin wrappers around the same targets.
+`make all` runs steps 1–4 offline. Production is freeze-3 with the post-freeze accounting fixes, tagged `freeze-3.2`; every published run carries model code hash `0cee953560435be1` (validation/regeneration_record.json). `scripts/setup.sh`, `scripts/run.sh` and `scripts/test.sh` are thin wrappers around the same targets.
 
 ## Bandwidth protection
 
@@ -150,6 +162,13 @@ Glassbox limits bandwidth in both directions (D-190).
 | Briefs and the Policy Scenario Comparison | `pipeline/briefs.py` | `docs/generated/`, `docs/POLICY_SCENARIO_COMPARISON.md` |
 | Humming criteria and calibration card | `pipeline/humming.py` | `validation/humming.json`, `docs/HUMMING.md`, `validation/calibration_card.json` |
 | Forecast ledger (append-only: run ID, date, hash of each published forecast) | `pipeline/forecast_ledger.py` | `validation/forecast_ledger.jsonl` |
+| Scoring terms for the ledger rows that can be scored (target, resolution date, outcome source, scoring rule; append-only) | `pipeline/forecast_ledger.py terms` | `validation/forecast_ledger_scoring.jsonl` |
+| Regeneration record (published run hashes, model code hash, `freeze-3.2` tag) | `pipeline/regeneration_record.py` | `validation/regeneration_record.json` |
+| Stored lever runs and the live-lever extract | `app/scripts/lever-grid.ts`, `app/scripts/build-levers.ts` | `outputs/levers/`, `app/public/bundles/pa/levers.json` |
+| Fiscal amounts by level of government and the Public budgets bundles | `pipeline/fiscal.py`, `app/scripts/build-fiscal.ts` | `validation/fiscal/fiscal_<fips>.json`, `app/public/bundles/<abbr>/fiscal.json` |
+| Indiana, Kansas and Oklahoma bundles and panels | `app/scripts/build-bundles.ts`, `app/scripts/build-state-panels.ts` | `app/public/bundles/<in|ks|ok>/` |
+| Accuracy extract (every check with its role, scored years and stored benchmark) | `app/scripts/build-accuracy.ts` | `app/public/bundles/accuracy.json` |
+| Generated output samples (district report, memo, summary, paper, draft legislation, data) | `app/scripts/build-outputs.ts --sample` | `docs/generated/outputs/` |
 
 ## How certain are the results?
 

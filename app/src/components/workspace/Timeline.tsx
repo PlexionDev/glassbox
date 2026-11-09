@@ -10,6 +10,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatCount } from "../../../lib/stats.ts";
 import { citeSource, series, triple, yearTotal, type ForecastSeries, type HistorySeries, type WorkspaceFile } from "../../../lib/workspace.ts";
+import { UNCERTAIN_REACH } from "../../../lib/scope.ts";
+import type { Reach } from "../../../lib/results.ts";
 
 const TYPE_CLASS: Record<string, string> = { "1": "ws-t1", "2-4": "ws-t24", "5+": "ws-t5" };
 const H = 360, PAD = { l: 64, r: 16, t: 16, b: 34 };
@@ -17,10 +19,13 @@ const H = 360, PAD = { l: 64, r: 16, t: 16, b: 34 };
 /** Places an overlay over the forecast years (geometry only; its look is in workspace.css). */
 const placeBox = (left: number, width: number) => (node: HTMLDivElement | null) => { if (node) { node.style.left = `${left}px`; node.style.width = `${width}px`; } };
 
-export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, typeLabels, economyNote }: {
+export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, typeLabels, economyNote, reach = null, uncertainWhere = null }: {
   history: HistorySeries | null; forecast: ForecastSeries | null; w: WorkspaceFile; from: number; to: number;
   onZoom: (from: number, to: number) => void; policyLabel: string | null; typeLabels: Record<string, string>; economyNote: string | null;
+  /** "uncertain": the bill's reading leaves this place out (a question for counsel), so no added figure is shown as settled. */
+  reach?: Reach; uncertainWhere?: string | null;
 }) {
+  const unsure = reach === "uncertain";
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(900);
   const [hover, setHover] = useState<number | null>(null);
@@ -34,7 +39,7 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
   }, []);
 
   const cur = series(forecast?.currentByYear ?? null);
-  const add = series(forecast?.addedByYear ?? null);
+  const add = unsure ? null : series(forecast?.addedByYear ?? null);
   const pol = series(forecast?.withPolicyByYear ?? null);
   const fy = forecast?.years ?? [];
   const lastHist = history ? history.years[history.years.length - 1]! : 2025;
@@ -129,7 +134,7 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
             <strong>{fy[0]} to {fy[fy.length - 1]}, five-year totals</strong>
             <small>{economyNote ?? "Year by year: not available here."}</small>
             {!cur && <span>If nothing changes: {five ? `${formatCount(five[1])} (80% range ${formatCount(five[0])} to ${formatCount(five[2])})` : "not available"}</span>}
-            {policyLabel && <span>Added under {policyLabel}: {forecast?.reached === false ? "0 (not reached)" : added ? `${formatCount(added[1])} (${formatCount(added[0])} to ${formatCount(added[2])})` : "not available"}</span>}
+            {policyLabel && <span>Added under {policyLabel}: {unsure ? `${UNCERTAIN_REACH} (a question for counsel)` : forecast?.reached === false ? "0 (not reached)" : added ? `${formatCount(added[1])} (${formatCount(added[0])} to ${formatCount(added[2])})` : "not available"}</span>}
           </div>
         );
       })()}
@@ -156,7 +161,8 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
             <span>Added homes: median {formatCount(add[fi]![1])}, 80% range {formatCount(add[fi]![0])} to {formatCount(add[fi]![2])}</span>
             <small>{citeSource(w, forecast!.addedByYear)}/{fi}. Ranges from the simulated futures, draw by draw; medians do not add.</small>
           </>}
-          {fi >= 0 && policyLabel && forecast?.reached === false && <span>{policyLabel} does not reach this district: 0 added homes.</span>}
+          {fi >= 0 && policyLabel && unsure && <span>{policyLabel}: {UNCERTAIN_REACH}. Glassbox reads the bill as not reaching {uncertainWhere ?? "this place"}; whether it does is a question for counsel.</span>}
+          {fi >= 0 && policyLabel && !unsure && forecast?.reached === false && <span>{policyLabel} does not reach this district: 0 added homes.</span>}
           {fi >= 0 && !cur && <span>Year by year: not available here.</span>}
         </div>
       )}
@@ -167,7 +173,7 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
           <thead><tr><th scope="col">Year</th>{Object.values(typeLabels).map((l) => <th key={l} scope="col">{l}</th>)}<th scope="col">If nothing changes (P10, P50, P90)</th>{policyLabel && <th scope="col">With {policyLabel} (P10, P50, P90)</th>}{policyLabel && <th scope="col">Added homes (P10, P50, P90)</th>}</tr></thead>
           <tbody>
             {history?.years.filter(inRange).map((yr) => { const i = history.years.indexOf(yr); return <tr key={yr}><th scope="row">{yr}</th>{Object.keys(typeLabels).map((t) => <td key={t}>{fmt(history.byType[t]?.[i])}</td>)}<td>not applicable</td>{policyLabel && <td>not applicable</td>}{policyLabel && <td>not applicable</td>}</tr>; })}
-            {fy.filter(inRange).map((yr) => { const i = fy.indexOf(yr); return <tr key={yr}><th scope="row">{yr}</th>{Object.keys(typeLabels).map((t) => <td key={t}>not applicable</td>)}<td>{cur ? cur[i]!.map(formatCount).join(", ") : "not available"}</td>{policyLabel && <td>{pol ? pol[i]!.map(formatCount).join(", ") : "not available"}</td>}{policyLabel && <td>{add ? add[i]!.map(formatCount).join(", ") : "not available"}</td>}</tr>; })}
+            {fy.filter(inRange).map((yr) => { const i = fy.indexOf(yr); return <tr key={yr}><th scope="row">{yr}</th>{Object.keys(typeLabels).map((t) => <td key={t}>not applicable</td>)}<td>{cur ? cur[i]!.map(formatCount).join(", ") : "not available"}</td>{policyLabel && <td>{pol ? pol[i]!.map(formatCount).join(", ") : "not available"}</td>}{policyLabel && <td>{unsure ? UNCERTAIN_REACH : add ? add[i]!.map(formatCount).join(", ") : "not available"}</td>}</tr>; })}
           </tbody>
         </table>
       </details>

@@ -22,6 +22,7 @@ import type { Bundle, Chamber } from "./contract.ts";
 import { statFor } from "./select.ts";
 import type { Cite, Geo, GeoKind, PolicyId, Q, WorkspaceFile } from "./workspace.ts";
 import { triple } from "./workspace.ts";
+import type { Reach } from "./results.ts";
 
 export type Measure = "added" | "current" | "share";
 export const MEASURES: { id: Measure; label: string; short: string }[] = [
@@ -47,6 +48,33 @@ export const NOT_AVAILABLE = "not available";
 /** E-191 (D-347): shown beside every missing-middle figure with the D-287 note; no figure in it, so nothing to anchor. */
 export const E191_NOTE = "Refit (E-191, D-347; stopped): freeze-3's missing-middle uptake rate stays; held out, a refit did not beat it. Minneapolis and Austin point to a lower rate; Portland's starting forecast alone runs above its actual.";
 
+/**
+ * Bills whose reach in some places rests on the project's reading of the statute, which is a question for counsel
+ * (app/bundles.config.json reach_reading for SB 1346; the HB 2186 Title 53 reading; tests/app/scope.test.ts ties this
+ * list to the bundle config and to the published zeros). Where the reading leaves a place out, the screen says
+ * "uncertain reach" instead of a settled 0 homes; the figures themselves are unchanged.
+ */
+export interface ReachReading { cities: string; modelled: "covered" | "excluded"; counties: string[]; note: string }
+export const REACH_READINGS: Partial<Record<PolicyId, ReachReading>> = {
+  hb2186: { cities: "Philadelphia and Pittsburgh", modelled: "covered", counties: [],
+    note: "Reach in Philadelphia and Pittsburgh is a question for counsel. Glassbox reads HB 2186 as covering both cities (its own reading of Title 53, not a court decision) and counts their homes in this figure." },
+  sb1346: { cities: "Philadelphia and Pittsburgh", modelled: "excluded", counties: ["42101"],
+    note: "Reach in Philadelphia and Pittsburgh is a question for counsel. Glassbox reads SB 1346 as not covering them (the Municipalities Planning Code does not name first- or second-class cities) and counts none of their homes; whether \"home rule municipality\" brings them in is not settled." },
+};
+export const UNCERTAIN_REACH = "uncertain reach";
+/** A place's reach under a bill: "uncertain" where the bill's reading leaves it out, "not_reached" where it reaches no home for a settled reason, else null. */
+export function reachOf(policy: PolicyId | string, o: { reached?: boolean | null; county?: string | null; q?: Q | null }): Reach {
+  const r = REACH_READINGS[policy as PolicyId];
+  const zero = o.reached === false || (!!o.q && o.q[0] === 0 && o.q[1] === 0 && o.q[2] === 0);
+  if (r?.modelled === "excluded" && (o.reached === false || (!!o.county && r.counties.includes(o.county) && zero))) return "uncertain";
+  return o.reached === false ? "not_reached" : null;
+}
+/** The note shown where a place's reach is uncertain. */
+export function uncertainReachText(policy: PolicyId | string): string {
+  const r = REACH_READINGS[policy as PolicyId];
+  return `${UNCERTAIN_REACH}: Glassbox reads the bill as not reaching ${r?.cities ?? "this place"}, so it counts no added homes here; a question for counsel`;
+}
+
 /** One area's figure under the chosen measure: q is P10, P50, P90 as stored (null for the share, which has no range). */
 export interface AreaRow {
   id: string;
@@ -62,6 +90,8 @@ export interface AreaRow {
   note: string | null;
   /** District and bill: false where the bill reaches no home in the district (0 in every draw). */
   reached: boolean | null;
+  /** "uncertain" where the bill's reading leaves the place out (a question for counsel): no figure is shaded or ranked. */
+  reach?: Reach;
 }
 
 const na = (id: string, name: string, note: string, src = ""): AreaRow => ({ id, name, q: null, value: null, src, cite: "", note, reached: null });
@@ -73,7 +103,7 @@ const fromCite = (id: string, name: string, c: Cite | null | undefined, src: str
 };
 /** Share change from two rows: the added median over the current-path median; no range. */
 function shareRow(added: AreaRow, current: AreaRow): AreaRow {
-  if (!added.q || !current.q) return na(added.id, added.name, added.note ?? current.note ?? NOT_AVAILABLE, added.src);
+  if (!added.q || !current.q) return { ...na(added.id, added.name, added.note ?? current.note ?? NOT_AVAILABLE, added.src), ...(added.reach ? { reach: added.reach } : {}) };
   if (current.q[1] <= 0) return na(added.id, added.name, "the current-path median is 0, so no share", added.src);
   return {
     id: added.id, name: added.name, q: null, value: added.q[1] / current.q[1], src: `${added.src} over ${current.src}`,
@@ -97,9 +127,11 @@ export function paAreaRows(w: WorkspaceFile, names: Record<string, string>, leve
       ? fromCite(id, name, u.current.five_year, `${PA_WS}${base}/current/five_year`, NOT_AVAILABLE)
       : na(id, name, `not available under ${economy === "expansion" ? "an expansion" : "a downturn"}: the runs carry county and district current paths for the typical economy only`, `${PA_WS}${base}/current/five_year`);
     const p = policy === "current" ? null : u.policy[policy] ?? null;
+    const reach = p ? reachOf(policy, { reached: p.reached ?? null, county: level === "county" ? id : null, q: triple(p.added_five_year[economy] ?? null) }) : null;
     const added = policy === "current"
       ? na(id, name, "choose a bill to see added homes")
       : !p ? na(id, name, "not available: no run of this bill for this area")
+      : reach === "uncertain" ? { ...na(id, name, uncertainReachText(policy), `${PA_WS}${base}/policy/${policy}/added_five_year/${economy}`), reach }
       : fromCite(id, name, p.added_five_year[economy], `${PA_WS}${base}/policy/${policy}/added_five_year/${economy}`,
         `not available under ${economy === "expansion" ? "an expansion" : economy === "downturn" ? "a downturn" : "this economy"} for this area`, p.reached ?? null);
     return measure === "current" ? current : measure === "added" ? added : shareRow(added, typical ? current : na(id, name, current.note ?? NOT_AVAILABLE));

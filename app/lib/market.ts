@@ -5,7 +5,8 @@
  *      Where a run is not stored for an area and economy, the cell says "not available" with the reason; nothing is
  *      filled in or scaled.
  *   2. Market conditions now: two public national signals (the Federal Reserve's Senior Loan Officer Opinion Survey and
- *      Census New Residential Sales), as published, with their dates and history, from app/public/bundles/market.json
+ *      Census New Residential Sales), as published, with their dates and history (a spliced survey series is drawn as
+ *      one segment per survey question, never one joined line), from app/public/bundles/market.json
  *      (pipeline/market_signals.py; numbers checked by tools/brief_check.py, R14).
  * The two parts never meet: nothing here reads a signal to choose, rank or suggest an economy. The user chooses the
  * economy; Glassbox compares policies under it and does not forecast the cycle (D-169). The signal half of this module
@@ -15,13 +16,13 @@
 import type { AnswersFile, Choice, Economy } from "./answers.ts";
 import type { Bundle, Chamber } from "./contract.ts";
 import { statFor } from "./select.ts";
-import { NOT_AVAILABLE } from "./scope.ts";
+import { NOT_AVAILABLE, reachOf, uncertainReachText } from "./scope.ts";
 import { citeSource, forecastFor, triple, type Geo, type PolicyId, type Q, type WorkspaceFile } from "./workspace.ts";
 
 // ---------------------------------------------------------------- 1. side by side under each economy
 
 export const TURN_ECONOMIES: Economy[] = ["typical", "expansion", "downturn"];
-export interface TurnCell { q: Q | null; src: string; why: string | null; zero?: boolean }
+export interface TurnCell { q: Q | null; src: string; why: string | null; zero?: boolean; uncertain?: boolean }
 export interface TurnRow { economy: Economy; chosen: boolean; current: TurnCell; added: TurnCell | null; note: string | null }
 
 /**
@@ -47,7 +48,10 @@ export function paTurnRows(w: WorkspaceFile, geo: Geo, policy: PolicyId, chosen:
       geo.kind === "state" ? "no stored current-law path for this economy" : `the runs store the current-law path for ${area} under the typical economy only`);
     let added: TurnCell | null = null;
     if (policy !== "current") {
-      if (f?.reached === false) added = { q: [0, 0, 0], src: citeSource(w, f.addedFive), why: null, zero: true };
+      const reach = reachOf(policy, { reached: f?.reached ?? null, county: geo.kind === "county" ? geo.id : null, q: triple(f?.addedFive ?? null) });
+      // a place the bill's reading leaves out where reach is a question for counsel reads "uncertain reach", not 0 homes
+      if (reach === "uncertain") added = { q: null, src: citeSource(w, f?.addedFive ?? null), why: uncertainReachText(policy), uncertain: true };
+      else if (f?.reached === false) added = { q: [0, 0, 0], src: citeSource(w, f.addedFive), why: null, zero: true };
       else added = cell(triple(f?.addedFive ?? null), citeSource(w, f?.addedFive ?? null), `no stored run for this bill in ${area} under this economy`);
     }
     return { economy: e, chosen: e === chosen, current, added, note: noteFor(e, mechanism, added) };
@@ -85,6 +89,8 @@ export function nhTurnRows(a: AnswersFile, b: Bundle, geo: Geo, choice: Choice |
 export interface MarketSignal {
   id: string; group: "a" | "b"; source: string; title: string; unit: string; unit_long: string; period: "quarter" | "month";
   meaning: string; series_note: string; latest: { period: string; value: number }; first: string; series_codes: string[];
+  /** Where a spliced series changes survey question: the first period of each later question (empty if unspliced). */
+  breaks?: { period: string; series: string }[];
   history: [string, number][];
 }
 export interface MarketSource { publisher: string; name: string; url: string; page: string; licence: string; terms_url: string; attribution: string; raw_file: { sha256: string; accessed: string | null; file: string } }
@@ -117,6 +123,19 @@ export const valueText = (v: number): string => v.toFixed(1);
 /** The plain, dated readout of one signal, as published; no reading of what it implies. */
 export function readout(s: MarketSignal): string {
   return `${valueText(s.latest.value)} ${s.unit}, ${periodLabel(s.latest.period)}`;
+}
+/**
+ * A signal's history cut at each change of survey question, one run of points per question, so a chart never joins
+ * two questions with one line (levels across a change are not strictly comparable).
+ */
+export function segments(s: MarketSignal): { from: number; points: [string, number][] }[] {
+  const at = new Set((s.breaks ?? []).map((b) => b.period));
+  const out: { from: number; points: [string, number][] }[] = [];
+  s.history.forEach((h, i) => {
+    if (i === 0 || at.has(h[0])) out.push({ from: i, points: [] });
+    out[out.length - 1]!.points.push(h);
+  });
+  return out;
 }
 /** The year of a history period ("2026 Q4" or "2026-09"), for the chart's axis. */
 export const periodYear = (p: string): number => Number(p.slice(0, 4));

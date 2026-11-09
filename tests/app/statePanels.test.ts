@@ -119,6 +119,7 @@ test("data panel rows from a synthetic thin run: borrowed lots, assumed zoning, 
     eligible_lots: { counties: [{ basis: "national estimate", lot_room_basis: "model (density, housing age)" }, { basis: "national estimate", lot_room_basis: "model (density, housing age)" }] },
     zoning_single_family_only_share: { counties: [{ basis: "no sibling zoning data for this state" }, { basis: "no sibling zoning data for this state" }] },
     not_estimated_outputs: [{ output: "fee_companion_documented_fees" }], demand_absorption: { counties: [{}, {}] }, value_gap: { counties: [{}, {}] }, scenarios: [],
+    assumptions: [{ id: "parking_spaces_required_per_unit" }],
   };
   const rows = dataPanel(run, { abbr: "ZZ", fips: "99", name: "Test", lawRuns: [] }, { overall_tier: "T4", parcels_tier: "T4", zoning_tier: "T4", land_use_tier: "T4", transit_gtfs: "national only" }, [], []);
   const by = (id: string) => rows.find((r) => r.id === id)!;

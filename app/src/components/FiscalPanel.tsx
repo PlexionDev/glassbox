@@ -12,7 +12,7 @@
  * Inputs: the bundle (null when the state has none), the policy, the area, and whether your assumptions are on.
  */
 import { plainCodes } from "../../lib/plain.ts";
-import { FISCAL_TEXT, LEVELS, closureRows, exactWords, fiscalView, paramValue, dollars, type Cell, type FiscalBundle, type Reading } from "../../lib/fiscal.ts";
+import { FISCAL_TEXT, LEVELS, closureRows, exactWords, fiscalView, isMiddle, marketValueSchool, paramValue, dollars, signRows, signSentence, type Cell, type FiscalBundle, type Reading } from "../../lib/fiscal.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { Fig, PanelSources } from "./workspace/Sources.tsx";
 
@@ -32,7 +32,7 @@ function ReadingTable({ r, file }: { r: Reading; file: string }) {
       <p className="fiscal-reading-head">{r.label}{r.isDefault ? " (default)" : ""}</p>
       <p className="ws-note">{r.plain}.</p>
       {applied ? <div className="fiscal-wrap"><table className="fiscal-table">
-        <caption>Dollars a year once the homes are lived in: median, then the 80% range</caption>
+        <caption>Dollars a year once the homes are lived in: median, then the {FISCAL_TEXT.range} (P10 to P90)</caption>
         <thead><tr><th scope="col">Level</th><th scope="col" className="num">Revenue</th><th scope="col" className="num">Costs</th><th scope="col" className="num">Net for this level</th></tr></thead>
         <tbody>{r.rows.map((x) => <tr key={x.level} data-fiscal-level={x.level}>
           <th scope="row">{x.label}</th>
@@ -65,20 +65,40 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
   const tol = b.closure?.tolerance_all_revenue_form;
   const params = b.parameters;
   const hs = b.scenarios[v.scenario]!.homes_source;
+  const signs = signRows(v);
+  const shareParam = params.find((p) => p.id === "new_resident_share_local");
+  const share = shareParam ? paramValue(shareParam) : null;
+  const mv = marketValueSchool(b, v);
   return (
     <div className="fiscal-panel" data-fiscal="ok" data-fiscal-scenario={v.scenario} data-fiscal-area={v.area}>
       <p className="fiscal-lead">{FISCAL_TEXT.headline}</p>
       {flags}
       {v.homes && <p>These amounts rest on <Fig src={`${file}#${v.homes.ptr} (${exactWords(v.homes).replace(" dollars", " homes")})`}><strong>{formatCount(v.homes.q[1])}</strong> homes (80% range {formatCount(v.homes.q[0])} to {formatCount(v.homes.q[2])})</Fig> in {v.name} over five years ({words(v.scenarioLabel)}), drawn from the run's stored range, so they can differ slightly from the headline.</p>}
+      {isMiddle(b, v.scenario) && <p className="fiscal-flag" data-fiscal-middle="true">{FISCAL_TEXT.middle}</p>}
       <p>{FISCAL_TEXT.levels} {FISCAL_TEXT.state}</p>
+      <p className="ws-note" data-fiscal-range="assumptions">{FISCAL_TEXT.rangeNote}</p>
       <h3>Yearly amounts by level of government: two readings</h3>
       <p className="ws-note">{FISCAL_TEXT.readings}</p>
       <div className="fiscal-readings">{v.readings.map((r) => <ReadingTable key={r.id} r={r} file={file} />)}</div>
       {v.countyRangesNote && <p className="ws-note">{v.countyRangesNote}</p>}
 
+      <h3>The sign of each local net across the assumed share</h3>
+      <p className="ws-note">{FISCAL_TEXT.signLead}{share ? ` Assumed share: ${share}.` : ""}</p>
+      {signs.length > 0 && <div className="fiscal-wrap"><table className="fiscal-table" data-fiscal-table="sign">
+        <caption>Net a year for each local level in the two stored readings: median, then the {FISCAL_TEXT.range}, and where the range sits against zero</caption>
+        <thead><tr><th scope="col">Level</th><th scope="col" className="num">Default (share over its assumed range)</th><th scope="col" className="num">Every occupant counted (share one)</th><th scope="col">Sign</th></tr></thead>
+        <tbody>{signs.map((r) => <tr key={r.level} data-fiscal-level={r.level} data-flips={r.flips ? "true" : "false"}>
+          <th scope="row">{r.label}</th>
+          <td className="num"><CellView c={r.def} file={file} /> <span className="fiscal-range">{r.defSign ?? ""}</span></td>
+          <td className="num"><CellView c={r.gross} file={file} /> <span className="fiscal-range">{r.grossSign ?? ""}</span></td>
+          <td>{r.flips ? "changes with the share" : r.defSign === r.grossSign ? "same in both" : "not settled by the share"}</td>
+        </tr>)}</tbody>
+      </table></div>}
+      <p data-fiscal-sign="sentence">{signSentence(signs)}</p>
+
       <h3>One-time amounts while the homes are built</h3>
       <div className="fiscal-wrap"><table className="fiscal-table" data-fiscal-table="one-time">
-        <caption>Dollars over the five years: median, then the 80% range. Kept apart from the yearly amounts and not added to them.</caption>
+        <caption>Dollars over the five years: median, then the {FISCAL_TEXT.range} (P10 to P90). Kept apart from the yearly amounts and not added to them.</caption>
         <thead><tr><th scope="col">Level</th><th scope="col" className="num">One-time revenue</th></tr></thead>
         <tbody>{v.oneTime.map((o) => <tr key={o.level} data-fiscal-level={o.level}><th scope="row">{o.label}</th><td className="num"><CellView c={o.cell} file={file} /></td></tr>)}</tbody>
       </table></div>
@@ -92,7 +112,7 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
       </details>}
 
       <details className="fiscal-details" data-fiscal-details="sensitivities">
-        <summary>Sensitivities, statewide: other readings of the same homes</summary>
+        <summary>Sensitivities, statewide: other readings of the same homes (median, then the {FISCAL_TEXT.range})</summary>
         <p className="ws-note">Each reading changes one stated choice and shows revenue and costs by level. Statewide only.{v.area === "county" ? ` These are for ${stateName}, not ${v.name}.` : ""}</p>
         {v.sensitivities.map((s) => <div key={s.id} data-fiscal-sensitivity={s.id}>
           <h4>{s.name}</h4>
@@ -109,7 +129,16 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
       <p>{FISCAL_TEXT.notCounted}</p>
       {v.ratesMissing && <p className="fiscal-flag" data-fiscal-rates="missing">No published state tax rates are recorded for {stateName}, so its sales, income and transfer tax lines read not available.</p>}
       <h3>Which way the remaining biases lean</h3>
-      <ul className="fiscal-list">{FISCAL_TEXT.biases.map((x) => <li key={x}>{x}</li>)}</ul>
+      <p className="fiscal-reading-head">Leaning toward a higher local net (in the policy's favour)</p>
+      <ul className="fiscal-list" data-fiscal-bias="high">{FISCAL_TEXT.biasesHigh.map((x) => <li key={x}>{x}</li>)}</ul>
+      <p className="fiscal-reading-head">Leaning toward a lower local net</p>
+      <ul className="fiscal-list" data-fiscal-bias="low">{FISCAL_TEXT.biasesLow.map((x) => <li key={x}>{x}</li>)}</ul>
+      <p className="fiscal-reading-head">Either way, or larger in size</p>
+      <ul className="fiscal-list" data-fiscal-bias="other">{[...FISCAL_TEXT.biasesOther, ...(isMiddle(b, v.scenario) ? [FISCAL_TEXT.middle] : [])].map((x) => <li key={x}>{x}</li>)}</ul>
+      <p data-fiscal-bias="overall"><strong>{FISCAL_TEXT.biasesOverall}</strong></p>
+      <h3>Valuation</h3>
+      <p data-fiscal-valuation="true">{FISCAL_TEXT.valuation}</p>
+      {mv && <p className="ws-note" data-fiscal-mv-school={mv.changes ? "changes" : "same"}>Statewide, under the market-value reading, school districts' revenue a year has a median of <Fig src={`${file}#${mv.revenue.ptr} (${exactWords(mv.revenue)})`}>{dollars(mv.revenue.q[1])}</Fig> and their costs a median of <Fig src={`${file}#${mv.costs.ptr} (${exactWords(mv.costs)})`}>{dollars(mv.costs.q[1])}</Fig>; the default reading's school net has a median of <Fig src={`${file}#${mv.net.ptr} (${exactWords(mv.net)})`}>{dollars(mv.net.q[1])}</Fig>. {mv.changes ? "So the school net's sign changes with the valuation basis." : "The school net's median is on the same side of zero under both valuations."} The market-value reading stores revenue and costs, not a net, so its medians are compared here, not subtracted.</p>}
 
       <h3>Consistency check (not validation)</h3>
       <p>{FISCAL_TEXT.check}</p>

@@ -21,18 +21,20 @@ import type { AccuracyFile } from "../accuracy.ts";
 import { accuracyFor, caseName, MECHANISM } from "../accuracy.ts";
 import { effectiveSettings, ledger, overlayWorkspace, POLICY_LEVERS, resolveLevers, resultLabel, settingText, type LeversFile, type Resolved, type Settings } from "../levers.ts";
 import { caveatSet, confidencePlain } from "../results.ts";
-import { E191_NOTE } from "../scope.ts";
+import { E191_NOTE, REACH_READINGS, reachOf, uncertainReachText } from "../scope.ts";
 import { forecastFor, type Cite, type Geo, type HistoryFile, type PolicyId, type WorkspaceFile } from "../workspace.ts";
-import { chartImage, chartSvg, type ChartSpec, type Palette, type Q } from "./chart.ts";
-import { bills, esc, I80, lit, prefix, Reader, year, type Block, type Doc, type N, type Seg } from "./doc.ts";
-import { FISCAL_TEXT, LEVELS, SENSITIVITIES, closureRows, fiscalView, type Cell, type FCite, type FiscalBundle, type Reading } from "../fiscal.ts";
+import { chartImage, chartPlace, chartSvg, Hh, MB, ML, MR, MT, W, type ChartSpec, type Palette, type Q } from "./chart.ts";
+import { bills, esc, I80, lit, prefix, Reader, year, type Block, type ChartKeyItem, type ChartLabel, type Doc, type N, type Seg } from "./doc.ts";
+import { FISCAL_TEXT, LEVELS, SENSITIVITIES, closureRows, fiscalView, isMiddle, marketValueSchool, signRows, signSentence, type Cell, type FCite, type FiscalBundle, type FiscalView, type Reading } from "../fiscal.ts";
 
 // ---------------------------------------------------------------- inputs
 
 export interface BillsFile {
   counsel_caveat: { legal_text: string }; floor_caveat: { legal_text: string };
   variants: Record<string, { kind: string; settings: Record<string, unknown>; snapshot_date: string; header: unknown; title: unknown; parts: { id: string; kind: string; label: unknown; lead: unknown; paras: { legal_text: string; provision: string | null; floor: boolean }[] }[];
-    provenance: { provision: string; source: string; tier: string | null }[]; lever_settings: { id: string; lever: string; mapping: string; bias?: string }[]; model_command: string; checks: { check: string; status: string }[] }>;
+    provenance: { provision: string; source: string; tier: string | null }[]; lever_settings: { id: string; lever: string; mapping: string; bias?: string }[]; model_command: string; checks: { check: string; status: string; note?: string | null; scope?: string | null }[] }>;
+  /** The Municipalities Planning Code sections the law package's snapshot holds (the scans of the act read only these). */
+  mpc_snapshot?: { sections: string[]; sections_text: string; count: number; note: string };
 }
 export interface Bundles {
   ws: WorkspaceFile; hist: HistoryFile; ans: AnswersFile; acc: AccuracyFile; lv: LeversFile; bills: BillsFile;
@@ -42,6 +44,8 @@ export interface Bundles {
   traps: { traps: { id: string; name: string; applies_to: string[]; address: { study?: string } }[] };
   /** Public budgets (bundles/pa/fiscal.json, a pruned copy of validation/fiscal/fiscal_42.json; D-357). */
   fiscal: FiscalBundle;
+  /** The district bundle's summaries (bundles/pa/districts/draws.json): the paired HB 2186 minus SB 1346 difference by district. */
+  pair: { differences?: Record<string, Record<string, Record<string, { p10: number; p50: number; p90: number }>>>; detail?: Record<string, Record<string, Record<string, { reached: boolean }>>> };
 }
 export interface OutView { geo: Geo; policy: PolicyId; economy: Economy; user: Settings }
 export type DocKind = "report" | "memo" | "summary" | "paper" | "bill" | "data";
@@ -64,7 +68,7 @@ export function sourcePaths(geo: Geo): Record<string, string> {
   return {
     ws: `${B}/pa/workspace.json`, hist: `${B}/pa/history.json`, ans: `${B}/pa/answers.json`, acc: `${B}/accuracy.json`, lv: `${B}/pa/levers.json`,
     bills: `${B}/pa/bills.json`, place: placePath(geo), stplace: `${B}/pa/places/state/42.json`, lit: "knowledge/econ-style/sources.json", traps: "knowledge/traps/catalog.json",
-    fiscal: `${B}/pa/fiscal.json`,
+    fiscal: `${B}/pa/fiscal.json`, pair: `${B}/pa/districts/draws.json`,
   };
 }
 
@@ -97,7 +101,7 @@ export interface Ctx {
 
 export function makeCtx(b: Bundles, v: OutView): Ctx {
   const paths = sourcePaths(v.geo);
-  const r = new Reader({ ws: b.ws, hist: b.hist, ans: b.ans, acc: b.acc, lv: b.lv, bills: b.bills, place: b.place, stplace: b.stplace, lit: b.lit, traps: b.traps, fiscal: b.fiscal }, paths);
+  const r = new Reader({ ws: b.ws, hist: b.hist, ans: b.ans, acc: b.acc, lv: b.lv, bills: b.bills, place: b.place, stplace: b.stplace, lit: b.lit, traps: b.traps, fiscal: b.fiscal, pair: b.pair }, paths);
   const ci = b.ans.choices.findIndex((c) => c.id === v.policy);
   const choice = v.policy === "current" ? null : b.ans.choices[ci] ?? null;
   const resolved = resolveLevers(b.lv, v.policy, v.user);
@@ -159,6 +163,8 @@ export function answerSegs(c: Ctx): Seg[] {
       : ["If nothing changes: the five-year path for ", ...c.name, ` is ${NA}${econ}.`];
   }
   const who: Seg[] = c.yours ? ["Your policy, based on ", ...bills(c.policyText), ","] : bills(c.policyText);
+  const reach = reachOf(c.v.policy, { reached: f?.reached ?? null, county: c.v.geo.kind === "county" ? c.v.geo.id : null, q: f?.addedFive ? (f.addedFive.q as Q) : null });
+  if (reach === "uncertain") return [...who, " in ", ...c.name, ": ", uncertainReachText(c.v.policy), "."];
   if (f?.reached === false) return [...who, " does not reach ", ...c.name, ": it adds no homes there (the bill's reach)."];
   const q = c.fig(f?.addedFive ?? null);
   if (!q) return [...who, " added homes in ", ...c.name, `: ${NA} for this area and economy${c.resolved.kind === "none" ? " (no stored run for this combination of settings)" : ""}.`];
@@ -173,6 +179,13 @@ function bannerSegs(c: Ctx): Seg[] | null {
 }
 
 /** Caveats: one short line (linked to the full list) and the full list, each read as stored. */
+/** The bill's stored reach reading for Philadelphia and Pittsburgh (a question for counsel), as template text with bill numbers as literals. */
+export function reachNoteBlocks(c: Ctx): Block[] {
+  const r = REACH_READINGS[c.v.policy];
+  if (!r) return [];
+  const segs: Seg[] = r.note.split(/(Title 53)/).filter(Boolean).flatMap((x): Seg[] => (x === "Title 53" ? [lit("ref", x)] : bills(x)));
+  return [{ b: "p", cls: "caveat-line", segs }];
+}
 function caveatShort(c: Ctx): Block[] {
   const set = caveatSet(c.choice, c.v.economy, c.choice?.mechanism === "missing_middle" ? [E191_NOTE] : []);
   return set ? [{ b: "p", cls: "caveat-line", segs: [set.short, " More: see Caveats in full."] }] : [];
@@ -258,10 +271,54 @@ function chartSpec(c: Ctx): ChartSpec {
     policy: wp && c.choice ? { years: c.b.ws.forecast_years, q: wp, label: `With ${c.policyText}` } : null,
   };
 }
+/**
+ * The document chart: the SVG (no text) with its scale, years and divider laid over it as HTML and its key under it,
+ * every figure an anchor. The scale is labelled at stored figures (the largest one the chart draws, and the one nearest
+ * half of it), so no label is a number the run did not store; bars and ranges start from zero at the bottom line.
+ */
 function chartBlock(c: Ctx, name: string, table: string): Block {
   const spec = chartSpec(c);
+  const pl = chartPlace(spec);
+  const f = forecast(c);
+  const cands: { v: number; seg: N }[] = [];
+  const types = Object.keys(c.b.hist.types);
+  c.b.hist.years.forEach((_, i) => types.forEach((t) => {
+    const ptr = historyPtr(c, c.v.geo, t, i);
+    if (ptr && c.r.has("hist", ptr)) cands.push({ v: c.r.get("hist", ptr) as number, seg: c.r.n("hist", ptr, "exact") });
+  }));
+  for (const cite of [f?.currentByYear ?? null, c.choice ? f?.withPolicyByYear ?? null : null]) {
+    if (!cite) continue;
+    c.b.ws.forecast_years.forEach((_, i) => { const q = c.fig(cite, i); if (q) for (const n of q) if (n.rule !== "lerp") cands.push({ v: c.r.get(n.src, n.ptr) as number, seg: n }); });
+  }
+  const top = cands.filter((x) => x.v > 0).sort((a, b) => b.v - a.v)[0] ?? null;
+  const mid = top ? cands.filter((x) => x.v > 0 && x.v < top.v && Math.abs(x.v - top.v / 2) <= top.v * 0.2).sort((a, b) => Math.abs(a.v - top.v / 2) - Math.abs(b.v - top.v / 2))[0] ?? null : null;
+  const ticks = [top, mid].filter((x): x is { v: number; seg: N } => !!x);
   const label = `Homes permitted each year in the area by building type, then the five-year path if nothing changes with its range${spec.policy ? `, and with ${c.policyText}` : ""}. Figures in the table that follows.`;
-  return { b: "chart", name, table, caption: ["Permits by year, then the path ahead (figures in the tables). The shaded band is the ", I80, " range."], svg: chartSvg(spec, label), image: name };
+  const over: ChartLabel[] = ticks.map((t) => ({ cls: "y", left: (100 * ML) / W, top: pl.yPct(t.v), segs: [t.seg] }));
+  const base = (100 * (Hh - MB)) / Hh;
+  const half = (100 * (W - ML - MR)) / W / (Math.max(...spec.years, ...(spec.path?.years ?? [])) - Math.min(...spec.years, ...(spec.path?.years ?? [])) + 1) / 2;
+  const h = c.b.hist, fy = c.b.ws.forecast_years;
+  if (h.years.length) {
+    over.push({ cls: "x", left: pl.xPct(h.years[0]!) - half, top: base, segs: [year(c.r, "hist", "/years/0")] });
+    over.push({ cls: "x", right: 100 - pl.xPct(h.years[h.years.length - 1]!) - half, top: base, segs: [year(c.r, "hist", `/years/${h.years.length - 1}`)] });
+  }
+  if (spec.path || spec.policy) {
+    over.push({ cls: "x", left: pl.xPct(fy[0]!) - half, top: base, segs: [year(c.r, "ws", "/forecast_years/0")] });
+    over.push({ cls: "x", right: (100 * MR) / W, top: base, segs: [year(c.r, "ws", `/forecast_years/${fy.length - 1}`)] });
+  }
+  if (pl.dividerPct !== null) {
+    over.push({ cls: "div", right: 100 - pl.dividerPct + 0.6, top: (100 * MT) / Hh, segs: ["permits counted"] });
+    over.push({ cls: "div", left: pl.dividerPct + 0.6, top: (100 * MT) / Hh, segs: ["modelled path"] });
+  }
+  const with_: Seg[] = c.choice ? bills(`With ${c.policyText}`) : [];
+  const key: ChartKeyItem[] = [
+    ...types.map((t, k): ChartKeyItem => ({ cls: `t${k}`, kind: "fill", segs: [`${typeWords(t)}, permits counted`] })),
+    ...(spec.path ? [{ cls: "median", kind: "line", segs: ["If nothing changes, median"] }, { cls: "band", kind: "fill", segs: ["If nothing changes, ", I80, " range"] }] as ChartKeyItem[] : []),
+    ...(spec.policy ? [{ cls: "pline", kind: "line", segs: [...with_, ", median"] }, { cls: "pband", kind: "fill", segs: [...with_, ", ", I80, " range"] }] as ChartKeyItem[] : []),
+  ];
+  return { b: "chart", name, table, caption: ["Permits by year, then the path ahead (figures in the tables). The shaded band is the ", I80, " range."],
+    svg: chartSvg(spec, label, ticks.map((t) => t.v)), image: name, aspect: `${W} / ${Hh}`, over, key,
+    note: ["Vertical scale: homes permitted a year (Census building permits, then the modelled path). Bars and ranges start from zero at the bottom line; each labelled line is a figure from the tables. Left of the dashed line, permits counted; right of it, the modelled five-year path."] };
 }
 /** The shareable image of a document's chart (title, years, scale and legend written in). */
 export function chartImageFor(c: Ctx, p: Palette): { name: string; svg: string } {
@@ -393,13 +450,57 @@ function docOf(c: Ctx, kind: DocKind, blocks: Block[]): Doc {
   return { kind, title: hd.title, sources: c.paths, banner: hd.banner, blocks: [...hd.lead, ...blocks] };
 }
 
+// ---------------------------------------------------------------- the other chamber's bill, and what a district has
+
+const PAIR: Partial<Record<PolicyId, PolicyId>> = { hb2186: "sb1346", sb1346: "hb2186" };
+const PAIR_ID = "hb2186_minus_sb1346";
+/**
+ * For HB 2186 and SB 1346, the two chambers' ADU bills: both bills' added homes for this area and the state side by
+ * side (official runs, typical economy), and for a district the paired difference, HB 2186 minus SB 1346 on the same
+ * simulated futures, from the district bundle. Medians of the two bills do not subtract to the difference's median.
+ */
+export function pairBlocks(c: Ctx): Block[] {
+  const other = PAIR[c.v.policy];
+  if (!other) return [];
+  const order: PolicyId[] = ["hb2186", "sb1346"];
+  const cell = (geo: Geo, pol: PolicyId): Seg[] => {
+    const f = forecastFor(c.b.ws, geo, pol, "typical");
+    if (reachOf(pol, { reached: f?.reached ?? null, county: geo.kind === "county" ? geo.id : null, q: f?.addedFive ? (f.addedFive.q as Q) : null }) === "uncertain") return [uncertainReachText(pol)];
+    if (f?.reached === false) return ["none (the bill does not reach this area)"];
+    return range(c.fig(f?.addedFive ?? null));
+  };
+  const geos: { geo: Geo; label: Seg[] }[] = [{ geo: c.v.geo, label: c.name }, ...(c.v.geo.kind === "state" ? [] : [{ geo: { kind: "state", id: null } as Geo, label: ["Pennsylvania"] as Seg[] }])];
+  const out: Block[] = [h2("Compared with the other chamber's bill"),
+    p("The House and Senate ADU bills side by side, official runs, typical economy, homes added over five years relative to current law. They differ mainly in reach in Philadelphia and Pittsburgh: this bill's reading is stated above, and the other bill's is:"),
+    ...reachNoteBlocks({ ...c, v: { ...c.v, policy: other } }),
+    { b: "table", name: "bill-pair", caption: ["Added homes under each bill: median, then the ", I80, " range."], head: ["Area", ...order.map((x): Seg[] => bills(x === "hb2186" ? "HB 2186" : "SB 1346"))],
+      rows: geos.map((g): Seg[][] => [g.label, ...order.map((x) => cell(g.geo, x))]) }];
+  const ch = c.v.geo.kind;
+  const dp = `/differences/${PAIR_ID}/${ch}/${c.v.geo.id}`;
+  if ((ch === "house" || ch === "senate") && c.r.has("pair", `${dp}/p50`)) {
+    out.push(p("Paired difference in this district, ", ...bills("HB 2186 minus SB 1346"), " on the same simulated futures: ", c.r.n("pair", `${dp}/p50`), " homes (", I80, " range ", c.r.n("pair", `${dp}/p10`), " to ", c.r.n("pair", `${dp}/p90`), "). This is the difference itself; subtracting the two medians above need not give it."));
+  } else {
+    out.push(p("The paired difference between the two bills is stored by district only (in the district bundle); for this area the two bills' figures are shown side by side, and their medians do not subtract to the difference."));
+  }
+  return out;
+}
+
+/** District documents: what is and is not available at district level, said plainly in one place. */
+export function districtScopeBlocks(c: Ctx): Block[] {
+  if (!c.district) return [];
+  return [h2("What a district document has, and what it does not"),
+    p("Available for this district: the homes likely to be permitted over five years if nothing changes and with the policy, each with its ", I80, " range; the same by year; permits by building type over time; the area today from the Census American Community Survey; the district's share of the statewide added homes", PAIR[c.v.policy] ? "; and the paired difference between the House and Senate ADU bills" : "", "."),
+    p("Not available for a district: eligible lots (counted by county); public budgets (counted by county; the county documents have them); the split of added homes by building type; the confidence grade, the assumption sensitivity and the Five Lenses (graded or computed statewide only). District figures are each county's simulated homes shared out to its district parts by where homes were built in recent years, so a district range is a share of county ranges, not a separate estimate.")];
+}
+
 // ---------------------------------------------------------------- public budgets (D-357)
 
 /** A stored amount in dollars: three significant figures (whole dollars for a zero), anchored to the fiscal bundle. */
 function money(c: Ctx, ptr: string): N { return c.r.n("fiscal", ptr, (c.r.get("fiscal", ptr) as number) === 0 ? "int" : "sig3"); }
 function moneyRange(c: Ctx, f: FCite): Seg[] { return [money(c, `${f.ptr}/p50`), " (", money(c, `${f.ptr}/p10`), " to ", money(c, `${f.ptr}/p90`), ")"]; }
 function cellSegs(c: Ctx, x: Cell): Seg[] { return "fig" in x ? moneyRange(c, x.fig) : [x.text]; }
-const MONEY_CAPTION: Seg[] = ["Dollars a year once the homes are lived in: median, then the ", I80, " range."];
+const RANGE_WORDS = (): Seg[] => [`${FISCAL_TEXT.range} (`, Pq("P10"), " to ", Pq("P90"), ")"];
+const MONEY_CAPTION: Seg[] = ["Dollars a year once the homes are lived in: median, then the ", ...RANGE_WORDS(), "."];
 
 function readingTable(c: Ctx, r: Reading, name: string): Block[] {
   const cap: Seg[] = [r.label, r.isDefault ? " (default)" : "", `: ${r.plain}. `, ...MONEY_CAPTION];
@@ -430,31 +531,37 @@ export function fiscalBlocks(c: Ctx, mode: "memo" | "report" | "paper"): Block[]
   const flags: Block[] = [...(c.yours ? [p(FISCAL_TEXT.yours)] : []), ...(c.v.economy !== "typical" ? [p(FISCAL_TEXT.economy)] : [])];
   if (!v.ok) return [...out, p(mode === "memo" ? FISCAL_TEXT.memoLine : FISCAL_TEXT.headline), p("Public budgets: ", v.why, ".")];
   const sp = `/scenarios/${esc(v.scenario)}`;
+  const middle: Block[] = isMiddle(c.b.fiscal, v.scenario) ? [{ b: "p", cls: "caveat-line", segs: [FISCAL_TEXT.middle] }] : [];
   if (mode === "memo") {
-    const [nn, gr] = v.readings as [Reading, Reading];
-    const pair = (x: Cell | undefined): Seg[] => (x ? cellSegs(c, x) : [NA]);
-    const rows = LEVELS.map(({ id }, i): Seg[][] => {
-      const a = nn.note === null ? nn.rows[i] : null, g = gr.rows[i]!;
-      return [[g.label], a ? pair(a.revenue) : ["not applied"], a ? pair(a.costs) : ["not applied"], nn.isDefault ? (a ? pair(a.net) : ["not applied"]) : pair(g.net), pair(g.revenue), pair(g.costs)];
-    });
-    return [...out, p(FISCAL_TEXT.memoLine), ...flags, { b: "table", name: "public-budgets", caption: [...MONEY_CAPTION.slice(0, 1), I80, " range. Net is for the default reading, level by level; there is no state net."],
-      head: ["Level", "Revenue, new residents only", "Costs, new residents only", `Net, ${nn.isDefault ? "new residents only" : "every occupant counted"}`, "Revenue, every occupant counted", "Costs, every occupant counted"], rows }];
+    // Both readings, each with its own net, one table each (a single seven-column table does not fit a printed page).
+    return [...out, p(FISCAL_TEXT.memoLine), ...flags, ...middle, ...v.readings.flatMap((r) => readingTable(c, r, `public-budgets-${r.id.replace("_", "-")}`)),
+      p(signSentence(signRows(v))), p("There is no state net and no net across levels.")];
   }
   out.push(p(FISCAL_TEXT.headline), ...flags);
   if (v.homes) out.push(p("These amounts rest on ", c.r.n("fiscal", `${v.homes.ptr}/p50`), " homes (", I80, " range ", c.r.n("fiscal", `${v.homes.ptr}/p10`), " to ", c.r.n("fiscal", `${v.homes.ptr}/p90`), ") in ", v.area === "county" ? c.r.q("fiscal", `${v.base}/name`) : "Pennsylvania", " over five years (", c.r.q("fiscal", `${sp}/label`), "), drawn from the run's stored range, so they can differ slightly from the headline."));
-  out.push(p(FISCAL_TEXT.levels, " ", FISCAL_TEXT.state), p(FISCAL_TEXT.readings));
+  out.push(...middle, p(FISCAL_TEXT.levels, " ", FISCAL_TEXT.state), p(FISCAL_TEXT.rangeNote), p(FISCAL_TEXT.readings));
   v.readings.forEach((r) => out.push(...readingTable(c, r, `public-budgets-${r.id.replace("_", "-")}`)));
   if (v.countyRangesNote) out.push(p(v.countyRangesNote));
-  out.push({ b: "table", name: "public-budgets-one-time", caption: ["One-time revenue while the homes are built, dollars over the five years: median, then the ", I80, " range. Kept apart from the yearly amounts and not added to them."],
+  out.push(...signBlocks(c, v));
+  out.push({ b: "table", name: "public-budgets-one-time", caption: ["One-time revenue while the homes are built, dollars over the five years: median, then the ", ...RANGE_WORDS(), ". Kept apart from the yearly amounts and not added to them."],
     head: ["Level", "One-time revenue"], rows: v.oneTime.map((o): Seg[][] => [[o.label], cellSegs(c, o.cell)]) });
   out.push(h3("What is counted and what is not"), p(FISCAL_TEXT.counted), p(FISCAL_TEXT.notCounted),
     { b: "list", items: c.b.fiscal.not_available.map((_, j): Seg[] => [c.r.q("fiscal", `/not_available/${j}`)]) });
-  out.push(h3("Which way the remaining biases lean"), { b: "list", items: FISCAL_TEXT.biases.map((x): Seg[] => [x]) });
+  out.push(h3("Which way the remaining biases lean"),
+    p("Leaning toward a higher local net (in the policy's favour):"), { b: "list", items: FISCAL_TEXT.biasesHigh.map((x): Seg[] => [x]) },
+    p("Leaning toward a lower local net:"), { b: "list", items: FISCAL_TEXT.biasesLow.map((x): Seg[] => [x]) },
+    p("Either way, or larger in size:"), { b: "list", items: [...FISCAL_TEXT.biasesOther, ...(middle.length ? [FISCAL_TEXT.middle] : [])].map((x): Seg[] => [x]) },
+    p(FISCAL_TEXT.biasesOverall));
+  out.push(h3("Valuation"), p(FISCAL_TEXT.valuation));
+  const mv = marketValueSchool(c.b.fiscal, v);
+  if (mv) out.push(p("Statewide, under the market-value reading, school districts' revenue a year has a median of ", money(c, `${mv.revenue.ptr}/p50`), " and their costs a median of ", money(c, `${mv.costs.ptr}/p50`),
+    "; the default reading's school net has a median of ", money(c, `${mv.net.ptr}/p50`), ". ", mv.changes ? "So the school net's sign changes with the valuation basis." : "The school net's median is on the same side of zero under both valuations.",
+    " The market-value reading stores revenue and costs, not a net, so its medians are compared here, not subtracted."));
   out.push(h3("Consistency check, not validation"), p(FISCAL_TEXT.check), p(...closureSegs(c)));
   if (mode === "paper") {
-    if (v.lines.length) out.push({ b: "table", name: "public-budgets-lines", caption: ["Each revenue and cost line, statewide, default reading: median, then the ", I80, " range (dollars)."], head: ["Level", "Line", "Kind", "Dollars"],
+    if (v.lines.length) out.push({ b: "table", name: "public-budgets-lines", caption: ["Each revenue and cost line, statewide, default reading: median, then the ", ...RANGE_WORDS(), " (dollars)."], head: ["Level", "Line", "Kind", "Dollars"],
       rows: v.lines.map((l): Seg[][] => [[LEVELS.find((x) => x.id === l.level)!.label], [l.label], [l.kind === "one_time" ? "one time, five years" : l.kind === "revenue" ? "revenue a year" : "costs a year"], cellSegs(c, l.cell)]) });
-    out.push(h3("Sensitivities"), p("Each reading changes one stated choice; statewide revenue and costs a year by level, median, then the ", I80, " range (dollars)."));
+    out.push(h3("Sensitivities"), p("Each reading changes one stated choice; statewide revenue and costs a year by level, median, then the ", ...RANGE_WORDS(), " (dollars)."));
     out.push({ b: "table", name: "public-budgets-sensitivities", caption: ["Labelled sensitivities of the public budgets, statewide."], head: ["Reading", "What changes", "Level", "Revenue", "Costs"],
       rows: v.sensitivities.flatMap((s) => s.rows.map((x): Seg[][] => [[SENSITIVITIES.find((y) => y.id === s.id)!.name], [c.r.q("fiscal", `${s.ptr}/label`)], [x.label], cellSegs(c, x.revenue), cellSegs(c, x.costs)])) });
     out.push(h3("Formulas"), { b: "list", items: Object.keys(c.b.fiscal.formulas).map((k): Seg[] => [k.replace(/_/g, " "), ": ", c.r.q("fiscal", `/formulas/${esc(k)}`)]) });
@@ -464,6 +571,17 @@ export function fiscalBlocks(c: Ctx, mode: "memo" | "report" | "paper"): Block[]
     out.push(h3("Cautions as stored"), { b: "list", items: c.b.fiscal.cautions.map((_, j): Seg[] => [c.r.q("fiscal", `/cautions/${j}`)]) },
       p("Consistency check method: ", c.r.q("fiscal", "/closure/method")), p("Rebuild: ", c.r.q("fiscal", "/built_by"), "; source file checksum ", prefix(c.r, "fiscal", "/_bundle/source/sha256"), "."));
   }
+  return out;
+}
+/** The sign of each local net across the assumed share new to the county: the two stored readings side by side. */
+function signBlocks(c: Ctx, v: FiscalView): Block[] {
+  const rows = signRows(v);
+  const j = c.b.fiscal.parameters.findIndex((x) => x.id === "new_resident_share_local");
+  const out: Block[] = [h3("The sign of each local net across the assumed share"), p(FISCAL_TEXT.signLead, ...(j >= 0 ? [" Assumed share: ", ...paramSegs(c, j), "."] : []))];
+  if (rows.length) out.push({ b: "table", name: "public-budgets-sign", caption: ["Net a year for each local level in the two stored readings: median, then the ", ...RANGE_WORDS(), ", and where the range sits against zero."],
+    head: ["Level", "Default (share over its assumed range)", "Every occupant counted (share one)", "Sign"],
+    rows: rows.map((r): Seg[][] => [[r.label], [...cellSegs(c, r.def), r.defSign ? `, ${r.defSign}` : ""], [...cellSegs(c, r.gross), r.grossSign ? `, ${r.grossSign}` : ""], [r.flips ? "changes with the share" : r.defSign === r.grossSign ? "same in both" : "not settled by the share"]]) });
+  out.push(p(signSentence(rows)));
   return out;
 }
 /** A parameter's value as anchored figures: a number, an estimate with its standard error, a distribution or a range. */
@@ -486,13 +604,15 @@ function paramSegs(c: Ctx, j: number): Seg[] {
 
 export function districtReport(c: Ctx): Doc {
   return docOf(c, "report", [
-    p(...answerSegs(c)), ...caveatShort(c), ...confidenceBlock(c),
+    p(...answerSegs(c)), ...caveatShort(c), ...reachNoteBlocks(c), ...confidenceBlock(c),
     h2(...c.name, " today"), todayTable(c, "area-today"),
     h2("Permits over time, by type, against the state"), chartBlock(c, "chart-permits", "permits-by-year"), ...historyBlocks(c, "permits-by-year"),
     h2("If nothing changes"), p("The current-law path: ", ...range(c.fig(forecast(c)?.currentFive ?? null)), " over five years (", ...c.period, ")."), byYearTable(c, "path-by-year"),
     h2("With ", ...c.policy), ...(c.choice ? [p(...answerSegs(c)), fiveYearTable(c, "five-year"), ...funnelBlocks(c)] : [p("No bill selected: choose one in the workspace.")]),
+    ...pairBlocks(c),
     h2("Main drivers"), ...driversBlocks(c),
     ...fiscalBlocks(c, "report"),
+    ...districtScopeBlocks(c),
     ...limitsBlocks(c), ...caveatsFull(c), ...howMadeBlocks(c, false), ...ledgerBlocks(c),
   ]);
 }
@@ -503,9 +623,11 @@ export function briefingMemo(c: Ctx): Doc {
   const desc = c.choice ? [p("What it does: ", c.r.q("ans", `/choices/${c.ci}/description`))] : [];
   return docOf(c, "memo", [
     p("To: members and staff. From: Glassbox (generated from the published runs). Subject: ", ...c.policy, " in ", ...c.name, "."),
-    h2("Bottom line"), p(...answerSegs(c)), ...caveatShort(c), ...confidenceBlock(c),
+    h2("Bottom line"), p(...answerSegs(c)), ...caveatShort(c), ...reachNoteBlocks(c), ...confidenceBlock(c),
     h2("Key figures"), fiveYearTable(c, "key-figures"),
+    ...pairBlocks(c),
     h2("The policy"), ...desc, ...funnelBlocks(c),
+    ...districtScopeBlocks(c),
     ...fiscalBlocks(c, "memo"),
     h2("Questions staff may hear"), { b: "list", items: [
       ["Is this the number of homes the law allows? No. It is homes likely to be permitted over five years, relative to current law. The law allows far more than are likely built; the gap is costs, owners' choices, demand and time."],
@@ -523,9 +645,10 @@ export function plainSummary(c: Ctx): Doc {
   const f = forecast(c);
   const cur = c.fig(f?.currentFive ?? null);
   return docOf(c, "summary", [
-    h2("In one sentence"), p(...answerSegs(c)), ...caveatShort(c),
+    h2("In one sentence"), p(...answerSegs(c)), ...caveatShort(c), ...reachNoteBlocks(c),
     h2("What this means"), p("If nothing changes, about ", ...(cur ? [cur[1], " homes are likely to be permitted in ", ...c.name, " over the next five years, somewhere between ", cur[0], " and ", cur[2], "."] : [`the path for this area is ${NA}.`])),
     ...(c.choice ? [p(...bills(c.policyText), " changes what may be built. Not every lot it opens will get a new home: builders and owners decide based on costs, rents, financing and demand, so the likely number is far smaller than what the law allows.")] : []),
+    ...pairBlocks(c),
     h2("The chart"), chartBlock(c, "chart-permits", "path-by-year"), byYearTable(c, "path-by-year"),
     p("Shareable chart images (SVG and PNG) of this chart are on the outputs page, with the same figures."),
     h2("What this does not say"), { b: "list", items: [["Who can afford the new homes: the figures count homes, not prices or rents."], ["When homes are finished: these are permits, not completions."], ["How anyone should vote: this is information, not a recommendation."]] },
@@ -601,7 +724,7 @@ function caseWords(id: string): string {
 
 // ---------------------------------------------------------------- 5. draft legislation
 
-export type BillPick = { ok: true; id: string; leverRun: string; scenario: string; notes: string[] } | { ok: false; why: string };
+export type BillPick = { ok: true; id: string; leverRun: string; scenario: string; notes: string[]; narrower?: boolean } | { ok: false; why: string };
 /** The starter bill these lever settings can be written as, or why the generator cannot write them yet. */
 export function billFor(policy: PolicyId, user: Settings): BillPick {
   const fam = POLICY_LEVERS[policy]?.family ?? null;
@@ -620,9 +743,39 @@ export function billFor(policy: PolicyId, user: Settings): BillPick {
     const none = s.mm_parking === "none";
     const run = none ? (u === 4 ? "official_hb2185" : `mm_u${u}_market`) : `mm_u${u}_required`;
     return { ok: true, id: `mm_u${u}_${none ? "no_parking_minimums" : "parking_minimums_kept"}`, leverRun: run, scenario: "missing_middle_benchmark",
-      notes: ["The stored run at these settings covers Philadelphia and Pittsburgh. This starter bill amends the Municipalities Planning Code, which is read as not reaching them (a question for counsel), so its own effect is somewhat lower; its own run is not stored, and its command is below."] };
+      notes: ["The stored run at these settings covers Philadelphia and Pittsburgh. This starter bill amends the Municipalities Planning Code, which is read as not reaching them (a question for counsel), so its own effect is lower; its own run is not stored, and its command is below. How much lower, from the stored runs:"], narrower: true };
   }
   return { ok: false, why: "Coming later. The law package has starter-bill templates for ADU and missing-middle bills only; this policy's kind of bill is not a template yet." };
+}
+
+/**
+ * The gap between the stored run (which covers Philadelphia and Pittsburgh) and a starter text read as not reaching
+ * them, from stored runs only. The model's reach rule removes an excluded city's eligible lots and changes nothing else
+ * (in the paired ADU runs, which exclude the same two cities, every other county is unchanged), so: statewide, the
+ * starter is lower by at least the stored Philadelphia County homes and at most those and Allegheny County's; a county
+ * with neither city keeps the stored figure; Philadelphia County gets none; Allegheny County's stored figure is an
+ * upper bound. A district reads the paired ADU runs: not reached there, the same there, or different there.
+ */
+function reachGapBlocks(c: Ctx, blk: string, q: (ptr: string) => Seg[]): Block[] {
+  const PHILA = "42101", ALLEGHENY = "42003";
+  const g = c.v.geo;
+  const rule = "under the model's reach rule (an excluded city's eligible lots are removed and nothing else changes; in the paired ADU runs, which exclude the same two cities, every other county is unchanged)";
+  if (g.kind === "state") return [p("In the stored run, Philadelphia County (all of it the city of Philadelphia) adds ", ...q(`${blk}/counties/${PHILA}`), ", and Allegheny County, which contains Pittsburgh, adds ", ...q(`${blk}/counties/${ALLEGHENY}`),
+    `. Statewide, this draft's own effect is lower than the stored run's by at least the Philadelphia County homes and by at most those and Allegheny County's together, ${rule}. Medians do not subtract, so no single statewide figure for the draft is given.`)];
+  if (g.kind === "county") {
+    if (g.id === PHILA) return [p("This draft does not reach this county (all of it is the city of Philadelphia): its own effect here is none, and the stored figure above does not apply to it.")];
+    if (g.id === ALLEGHENY) return [p(`This county contains Pittsburgh, which this draft does not reach: its own effect here is lower than the stored figure above, by Pittsburgh's part, which no stored run gives on its own; the stored figure is an upper bound, ${rule}.`)];
+    return [p(`No part of this county is in Philadelphia or Pittsburgh: ${rule}, this draft's effect here is the stored figure above.`)];
+  }
+  const ch = g.kind, id = g.id!;
+  const dp = `/differences/${PAIR_ID}/${ch}/${id}`;
+  if (c.b.pair.detail?.[ch]?.[id]?.sb1346?.reached === false) return [p("This district lies wholly in Philadelphia or Pittsburgh (the paired ADU runs reach none of it without the two cities): this draft's own effect here is none, and the stored figure above does not apply to it.")];
+  if (!c.r.has("pair", `${dp}/p50`)) return [p("Whether this district lies partly in Philadelphia or Pittsburgh is not stored, so the gap here is not estimated; the stored figure above is an upper bound.")];
+  const d = c.b.pair.differences![PAIR_ID]![ch]![id]!;
+  const diff: Seg[] = [" (paired ADU difference here, with the two cities minus without them: ", c.r.n("pair", `${dp}/p50`), " homes, ", I80, " range ", c.r.n("pair", `${dp}/p10`), " to ", c.r.n("pair", `${dp}/p90`), ")"];
+  if (d.p10 === 0 && d.p50 === 0 && d.p90 === 0) return [p("In the paired ADU runs, which leave out the same two cities, this district's homes are the same with and without them", ...diff, `, so ${rule}, this draft's effect here is the stored figure above.`)];
+  const lower = d.p10 >= 0 && d.p50 > 0;
+  return [p("In the paired ADU runs, which leave out the same two cities, this district's homes differ with and without them", ...diff, `: leaving out the two cities changes this district, so this draft's own effect here ${lower ? "is likely lower than" : "likely differs from"} the stored figure above, by an amount no stored run gives for this bill (the ADU difference shows the kind of change, not its size for this bill).`)];
 }
 
 export function draftLegislation(c: Ctx): Doc {
@@ -647,8 +800,12 @@ export function draftLegislation(c: Ctx): Doc {
   const q = (ptr: string): Seg[] => (c.r.has("lv", `${ptr}/q/1`) ? [c.r.n("lv", `${ptr}/q/1`), " homes (", I80, " range ", c.r.n("lv", `${ptr}/q/0`), " to ", c.r.n("lv", `${ptr}/q/2`), ")"] : [NA]);
   blocks.push(p("Estimated effect over five years, typical economy, from stored run ", c.r.q("lv", `/runs/${esc(pick.leverRun)}/run_id`), ": ", ...c.name, " ", ...q(area), c.v.geo.kind === "state" ? "." : "; Pennsylvania ", ...(c.v.geo.kind === "state" ? [] : [...q(`${blk}/state/added_five_year/typical`), "."])));
   for (const n of pick.notes) blocks.push(p(n));
+  if (pick.narrower) blocks.push(...reachGapBlocks(c, blk, q));
   blocks.push(p("This bill's own model command: ", c.r.q("bills", `${vb}/model_command`)));
-  blocks.push({ b: "table", name: "bill-checks", caption: ["The law package's checks on this draft (pass, flag for counsel, or pending)."], head: ["Check", "Status"], rows: v.checks.map((_, j): Seg[][] => [[c.r.q("bills", `${vb}/checks/${j}/check`)], [c.r.q("bills", `${vb}/checks/${j}/status`)]]) });
+  if (c.b.bills.mpc_snapshot) blocks.push(p(c.r.q("bills", "/mpc_snapshot/note")));
+  blocks.push({ b: "table", name: "bill-checks", caption: ["The law package's checks on this draft (pass, flag for counsel, or pending), what each read, and its detail."], head: ["Check", "Status", "What it read", "Detail"],
+    rows: v.checks.map((x, j): Seg[][] => [[c.r.q("bills", `${vb}/checks/${j}/check`)], [c.r.q("bills", `${vb}/checks/${j}/status`)],
+      [x.scope ? "the snapshot's extract of the act only" : "the bill and the package's records"], [x.note ? c.r.q("bills", `${vb}/checks/${j}/note`) : NA]]) });
   return docOf(c, "bill", blocks);
 }
 
