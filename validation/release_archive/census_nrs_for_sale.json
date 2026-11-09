@@ -1,0 +1,7 @@
+{
+  "source_id": "census_nrs_for_sale",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"census_nrs_for_sale","file":"fsale_cust.xlsx","url":"https://www.census.gov/construction/nrs/xls/fsale_cust.xlsx","downloaded_at":"2026-11-09T00:20:48.647694+00:00","download_date":"2026-11-09","date_basis":"recorded at acquisition","archived_at":"2026-11-09T00:20:48.647727+00:00","sha256":"7af12b4a6334aa2c33994a1ac4968ff14fba3a6c2da6aa30f129da5d9936f30a","bytes":59385,"archive_path":"census_nrs_for_sale/2026-11-09/fsale_cust.xlsx","release_label":"#640c6152dc","publisher_last_modified":"Tue, 27 Oct 2026 14:00:15 GMT","terms_basis":"#7ca4c51cbe"}
+  ]
+}

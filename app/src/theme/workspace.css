@@ -269,3 +269,31 @@ html { scroll-padding-top: 150px; }
   .ws-row-num, .ws-row-label { overflow-wrap: anywhere; }
   .ws-answer-line { font-size: 19px; }
 }
+
+/* "If the market turns" (D-358): side by side under each economy, and market conditions now */
+.ws-turn-link { align-self: center; font-size: 14px; font-weight: 600; color: var(--hero-cobalt); text-decoration: underline; text-underline-offset: 2px; }
+.ws-market { margin-top: 16px; }
+.ws-market .ws-h3 { margin-top: 16px; }
+.ws-market .ws-h3:first-of-type { margin-top: 6px; }
+.ws-turn-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 6px; }
+.ws-turn-table caption { text-align: left; font-size: 13px; color: var(--hero-muted); padding-bottom: 6px; caption-side: top; }
+.ws-turn-table th, .ws-turn-table td { text-align: left; vertical-align: top; padding: 7px 8px; border-top: 1px solid var(--hero-line); }
+.ws-turn-table thead th { font-size: 12px; font-weight: 600; color: var(--hero-ink-soft); }
+.ws-turn-on { background: var(--ws-row-sel); }
+.ws-market-now { margin-top: 4px; }
+.ws-signal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ws-signal { margin-bottom: 12px; }
+.ws-signal-title { font-weight: 600; font-size: 14px; margin: 6px 0 2px; }
+.ws-signal-now { margin: 0 0 4px; font-size: 14px; }
+.ws-signal-meaning { font-size: 13.5px; margin: 4px 0 0; line-height: 1.45; }
+.ws-signal-chart { cursor: default; touch-action: auto; margin: 0; }
+.ws-signal-line { fill: none; stroke: var(--ws-median); stroke-width: 1.6; }
+.ws-signal-dot { fill: var(--ws-median); }
+.ws-signal-zero { stroke: var(--hero-ink-soft); stroke-width: 1; }
+.ws-signal-band { fill: var(--ws-gap); }
+.ws-market-caution { margin-top: 4px; }
+@media (max-width: 980px) {
+  .ws-signal-grid { grid-template-columns: minmax(0, 1fr); }
+  .ws-turn-table { font-size: 13px; }
+  .ws-turn-table th, .ws-turn-table td { padding: 6px 4px; }
+}

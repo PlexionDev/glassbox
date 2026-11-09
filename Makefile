@@ -2,6 +2,8 @@
 #   make setup        install pinned Python (uv) and Node (npm ci) dependencies; install git hooks
 #   make data         the pipeline on the small offline extracts in data/sample/ (default; minutes, no network)
 #   make data-live    download every dataset from its authoritative source -> data/processed/ (demo states for NFIP)
+#                     (both also rebuild app/public/bundles/market.json, the market conditions panel, D-358: offline
+#                     from the committed extracts in data/sample/market_signals/, or live from federalreserve.gov and census.gov)
 #   make test         Python + TypeScript test suites (network disabled)
 #   make app          run the tool for the demo states, Pennsylvania and New Hampshire (CLI until the web app)
 #   make all          setup + data + test + app
@@ -70,6 +72,7 @@ setup:
 
 data:
 	uv run --frozen python -m pipeline.run $(PIPELINE_FLAGS)
+	uv run --frozen python -m pipeline.market_signals $(if $(filter 1,$(FIXTURES)),build,live)
 
 data-live:
 	$(MAKE) data FIXTURES=0

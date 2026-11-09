@@ -2215,3 +2215,47 @@ sources:
     limitations: >-
       Private employers only (government and self-employed left out), so jobs lean low and the residential share leans
       high.
+
+  # ---------------------------------------------------------------- market conditions now (D-358; pipeline/market_signals.py)
+  # Context beside the economy choice only: never an input to any estimate, never mapped to an economy (D-169).
+  - id: fed_sloos_market
+    name: Senior Loan Officer Opinion Survey, net percentage of banks tightening standards for residential mortgages and for construction and land development loans (market conditions panel)
+    publisher: Board of Governors of the Federal Reserve System
+    market_only: true
+    url: https://www.federalreserve.gov/releases/sloos/data/FRB_SLOOS_xml.zip
+    files: "FRB_SLOOS_xml.zip (SLOOS_data.xml); tidy extract data/sample/market_signals/sloos_market_extract.csv"
+    license: Public domain (Board website policy, read 2026-11-08 at www.federalreserve.gov/disclaimer.htm, "may be copied and distributed without permission"; cite the Board as the source)
+    license_status: ok
+    terms_url: https://www.federalreserve.gov/disclaimer.htm
+    version: "Quarterly survey, 1990 Q3 onward; downloaded 2026-11-08 (latest period 2026 Q4, as labelled by the Board)"
+    access_date: 2026-11-08
+    access_method: http_download
+    cleaning: >-
+      Two signals, each one spliced line, values as published: residential mortgages = all mortgage loans
+      (H0.SUBLPDHMS_N.Q, to 2007 Q1), prime mortgages (SUBLPDHMSP_N.Q, 2007 Q2 to 2014 Q4), GSE-eligible mortgages
+      (SUBLPDHMSE_N.Q, from 2015 Q1); construction and land development = all commercial real estate loans
+      (SUBLPDRCS_N.Q, to 2013 Q3), construction and land development loans (SUBLPDRCSC_N.Q, from 2013 Q4). Each later
+      series starts at its first published quarter. Suppressed values dropped. From 1990.
+    limitations: >-
+      National only. The survey questions changed in 2007, 2013 and 2015, so levels across the breaks are not strictly
+      comparable. A net percentage measures the direction of change in standards, not their level. Shown as context
+      only; no estimate reads it and Glassbox never maps it to an economy.
+
+  - id: census_nrs_for_sale
+    name: New Residential Sales, new houses for sale and months' supply at the current sales rate, seasonally adjusted, United States (market conditions panel)
+    publisher: U.S. Census Bureau and U.S. Department of Housing and Urban Development (Survey of Construction)
+    market_only: true
+    url: https://www.census.gov/construction/nrs/xls/fsale_cust.xlsx
+    files: "fsale_cust.xlsx (Monthly sheet); tidy extract data/sample/market_signals/nrs_months_supply_extract.csv"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "Monthly, 1963 onward (1990 onward kept); downloaded 2026-11-08 (latest month 2026-09)"
+    access_date: 2026-11-08
+    access_method: http_download
+    cleaning: >-
+      Monthly sheet, the seasonally adjusted United States months' supply column, values as published. From 1990.
+    limitations: >-
+      National only (regional months' supply is not published in this table). The latest months are first estimates and
+      are revised in later releases. Shown as context only; no estimate reads it and Glassbox never maps it to an
+      economy.

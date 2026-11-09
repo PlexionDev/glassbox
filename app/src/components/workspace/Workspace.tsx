@@ -46,6 +46,8 @@ import { areasFor, statesOf, type GFC, type WsGeo } from "./WorkspaceMap.tsx";
 import { RangesNote } from "../RangesNote.tsx";
 import { FiscalPanel } from "../FiscalPanel.tsx";
 import { parseFiscal, type FiscalBundle } from "../../../lib/fiscal.ts";
+import { nhTurnRows, paTurnRows, parseMarket, type MarketBundle } from "../../../lib/market.ts";
+import { MarketPanel } from "./MarketPanel.tsx";
 
 const BASE = import.meta.env.BASE_URL;
 const ECONOMIES: Economy[] = ["typical", "expansion", "downturn"];
@@ -86,6 +88,8 @@ export function Workspace() {
   const [err, setErr] = useState<string | null>(null);
   const [fiscal, setFiscal] = useState<FiscalBundle | null>(null);
   const [fiscalErr, setFiscalErr] = useState<string | null>(null);
+  const [market, setMarket] = useState<MarketBundle | null>(null);
+  const [marketErr, setMarketErr] = useState<string | null>(null);
   const [allSources, setAllSources] = useState(false);
   useEffect(() => {
     const r = fetchReader(`${BASE}bundles/pa`);
@@ -99,6 +103,7 @@ export function Workspace() {
     fetchReader(`${BASE}hero`).json("geo.json").then((x) => setGeo(x as WsGeo)).catch(fail);
     loadBundle(fetchReader(`${BASE}bundles/nh/districts`)).then(setNhB).catch(fail);
     r.json("fiscal.json").then((x) => setFiscal(parseFiscal(x))).catch((e: unknown) => setFiscalErr(String(e)));
+    fetchReader(`${BASE}bundles`).json("market.json").then((x) => setMarket(parseMarket(x))).catch((e: unknown) => setMarketErr(String(e)));
   }, []);
   const lastYear = ws ? ws.forecast_years[ws.forecast_years.length - 1]! : 2031;
   const [rawView, setView] = useState<View>(() => parseView(window.location.search, 2031));
@@ -266,6 +271,8 @@ export function Workspace() {
     const f = forecastFor(w, view.geo, p, view.economy);
     return { label, q: f?.reached === false ? [0, 0, 0] : triple(f?.addedFive ?? null), src: citeSource(w, f?.addedFive ?? null), kind: k };
   };
+  // "If the market turns" (D-358): official stored runs under each economy; the signals never set the economy
+  const turnRows = st === "PA" ? paTurnRows(ws, view.geo, view.policy, view.economy) : nhTurnRows(nh, nhB, view.geo, choice, view.economy);
   const compare: CompareSide[] = choice ? [sideFor(view.policy, wsE, resolved.kind), ...(cmpId ? [sideFor(cmpId as PolicyId, ws, "official")] : [])] : [];
 
   return (
@@ -307,6 +314,7 @@ export function Workspace() {
             {ECONOMIES.map((e) => <option key={e} value={e}>{ECONOMY_LABEL[e]}</option>)}
           </select>
         </label>
+        <a className="ws-turn-link" href="#ws-market" data-turn-link="true">If the market turns</a>
         <button type="button" className="ws-share" onClick={() => void navigator.clipboard?.writeText(window.location.href)}>Copy link to this view</button>
         <GlobalSourcesToggle />
       </header>
@@ -323,6 +331,11 @@ export function Workspace() {
         </div>
         {districtNote && <p className="ws-note">{districtNote}</p>}
         <PanelSources panel="answer" lines={[answerSrc ? `Figure: ${answerSrc}` : null, choice ? `Confidence: display rules in bundles/${st.toLowerCase()}/answers.json#/display_rules` : null]} codes={[...(choice?.sensitivity_note ? ["D-287"] : []), ...(isMiddle(view.policy) ? ["E-191", "D-347"] : []), ...(district && st === "PA" ? ["E-181"] : [])]} />
+      </section>
+
+      <section className="ws-card ws-market" id="ws-market" aria-labelledby="ws-market-title">
+        <h2 id="ws-market-title" className="ws-h2">If the market turns: {name}{policyLabel ? `, ${policyLabel}` : ", current law"}</h2>
+        <MarketPanel rows={turnRows} policyLabel={policyLabel} area={name} period={period} market={market} marketError={marketErr} yours={yours} chosenLabel={ECONOMY_LABEL[view.economy]} />
       </section>
 
       <main className="ws-grid">

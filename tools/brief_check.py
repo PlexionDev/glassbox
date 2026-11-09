@@ -790,6 +790,10 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
     problems += fbp
     stats["numbers"] += fbn
     stats["files"] += fbf
+    mbp, mbn = market_bundle_problems(root)
+    problems += mbp
+    stats["numbers"] += mbn
+    stats["files"] += 1 if mbn else 0
     if not gen.exists():
         return problems, stats
     problems += panel_problems(root)
@@ -887,6 +891,116 @@ def fiscal_bundle_problems(root: Path) -> tuple[list[str], int, int]:
 
         walk(doc, src, "")
     return probs, n, files
+
+
+# --------------------------------------------------------------------------- market conditions now (R14 extension, D-358)
+MARKET_BUNDLE = "app/public/bundles/market.json"
+MARKET_EXTRACTS = "data/sample/market_signals/"
+MARKET_SIGNAL_ROWS = {"sloos_mortgage": ("sloos", "mortgage"), "sloos_construction": ("sloos", "construction"), "nrs_months_supply": ("nrs", None)}
+MARKET_PROSE = ("label", "about", "caution", "not_shown_rule")
+MARKET_SIGNAL_PROSE = ("title", "unit", "unit_long", "meaning", "series_note")
+# D-358, D-169: the signals are context; no text or field may tie them to an economy or read them as a forecast.
+MARKET_NO_ECONOMY = re.compile(r"\b(typical|expansion|downturn|recession|boom|bust|expects?|expected|predict\w*|will (?:fall|rise|turn|drop))\b", re.I)
+MARKET_KEYS_BANNED = re.compile(r"economy|typical|expansion|downturn|scenario|condition", re.I)
+
+
+def market_bundle_problems(root: Path) -> tuple[list[str], int]:
+    """The market-conditions bundle (pipeline/market_signals.py build, D-358): every number in it is re-read here from
+    the committed extracts it names (data/sample/market_signals/, SHA-256 recorded): each signal's whole history in
+    order, its latest value and period (the last history point), each value with exactly one decimal as the extract
+    writes it. Plain-words fields carry no figure other than a year; no field name or text ties a signal to an economy
+    or reads it as a forecast; the bundle is marked as not used in any estimate; each source records its licence,
+    terms page and raw file checksum. Returns (problems, numbers checked)."""
+    import csv
+    import hashlib
+    path = root / MARKET_BUNDLE
+    if not path.is_file():
+        return [], 0
+    probs: list[str] = []
+    n = 0
+    doc = json.loads(path.read_text())
+    meta = doc.get("_bundle") or {}
+    if meta.get("used_in_estimates") is not False:
+        probs.append(f"{MARKET_BUNDLE}: must be marked used_in_estimates false")
+    rows: dict[str, list[dict]] = {}
+    for key, ex in (meta.get("extracts") or {}).items():
+        rel = ex.get("path", "")
+        if not rel.startswith(MARKET_EXTRACTS) or ".." in rel or not (root / rel).is_file():
+            probs.append(f"{MARKET_BUNDLE}: extract {rel!r} is not a committed file under {MARKET_EXTRACTS}")
+            continue
+        raw = (root / rel).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != ex.get("sha256"):
+            probs.append(f"{MARKET_BUNDLE}: extract {rel} SHA-256 differs (rebuild: uv run python -m pipeline.market_signals build)")
+            continue
+        rows[key] = list(csv.DictReader(raw.decode("utf-8").splitlines()))
+
+    def walk_keys(x, where: str) -> None:
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if MARKET_KEYS_BANNED.search(k):
+                    probs.append(f"{MARKET_BUNDLE}: field {where}/{k} names an economy or scenario")
+                walk_keys(v, f"{where}/{k}")
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                walk_keys(v, f"{where}/{i}")
+    walk_keys(doc, "")
+
+    def prose(text, where: str) -> None:
+        if not isinstance(text, str) or not text:
+            probs.append(f"{MARKET_BUNDLE}: {where} is missing")
+            return
+        if re.search(r"\d", re.sub(r"\b(?:19|20)\d{2}\b", "", text)):
+            probs.append(f"{MARKET_BUNDLE}: {where} carries a figure other than a year")
+        if MARKET_NO_ECONOMY.search(text):
+            probs.append(f"{MARKET_BUNDLE}: {where} ties the signals to an economy or a forecast ({MARKET_NO_ECONOMY.search(text).group(0)!r})")
+        if re.search(r"[\u2013\u2014]", text):
+            probs.append(f"{MARKET_BUNDLE}: {where} has an en or em dash")
+    for k in MARKET_PROSE:
+        prose(doc.get(k), k)
+    if "not a forecast" not in (doc.get("caution") or ""):
+        probs.append(f"{MARKET_BUNDLE}: the caution must say the signals are not a forecast")
+    for sid, src in (doc.get("sources") or {}).items():
+        for k in ("licence", "terms_url", "url", "attribution"):
+            if not src.get(k):
+                probs.append(f"{MARKET_BUNDLE}: source {sid} lacks {k}")
+        if not re.fullmatch(r"[0-9a-f]{64}", (src.get("raw_file") or {}).get("sha256", "")):
+            probs.append(f"{MARKET_BUNDLE}: source {sid} lacks its raw file SHA-256")
+    seen = set()
+    for i, s in enumerate(doc.get("signals") or []):
+        where = f"/signals/{i}"
+        seen.add(s.get("id"))
+        for k in MARKET_SIGNAL_PROSE:
+            prose(s.get(k), f"{where}/{k}")
+        if s.get("source") not in (doc.get("sources") or {}):
+            probs.append(f"{MARKET_BUNDLE}: {where} cites an unrecorded source")
+        spec = MARKET_SIGNAL_ROWS.get(s.get("id"))
+        if not spec:
+            probs.append(f"{MARKET_BUNDLE}: {where} is not a known signal ({s.get('id')})")
+            continue
+        key, sig = spec
+        ex = rows.get(key)
+        if ex is None:
+            continue
+        want = [(r["quarter"], r["value"]) for r in ex if r["signal"] == sig] if key == "sloos" else [(r["month"], r["value"]) for r in ex]
+        for p_, v in want:
+            if not re.fullmatch(r"-?\d+\.\d", v):
+                probs.append(f"{MARKET_BUNDLE}: extract value {v!r} ({key} {p_}) is not written with one decimal")
+                break
+        got = s.get("history") or []
+        if [(h[0], float(h[1])) for h in got] != [(p_, float(v)) for p_, v in want]:
+            probs.append(f"{MARKET_BUNDLE}: {where}/history differs from {key} extract")
+        n += len(got)
+        last = want[-1] if want else None
+        lat = s.get("latest") or {}
+        if not last or lat.get("period") != last[0] or float(lat.get("value", "nan")) != float(last[1]):
+            probs.append(f"{MARKET_BUNDLE}: {where}/latest is not the extract's last row")
+        n += 1
+        if s.get("first") != (want[0][0] if want else None):
+            probs.append(f"{MARKET_BUNDLE}: {where}/first is not the extract's first row")
+    for sid in MARKET_SIGNAL_ROWS:
+        if sid not in seen:
+            probs.append(f"{MARKET_BUNDLE}: signal {sid} is missing")
+    return probs, n
 
 
 # --------------------------------------------------------------------------- state panels (R14 extension, D-353)

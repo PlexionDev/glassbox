@@ -1,0 +1,111 @@
+/**
+ * "If the market turns" (D-358): the panel beside the economy choice. Two parts, kept apart on purpose:
+ *   1. Side by side: the chosen bill's five-year added homes and the current-law path under each of the three economies
+ *      (typical, expansion, downturn), read as stored from the published runs (the same cites the results panel reads).
+ *      Where a run is not stored for an area and economy, the cell says "not available" with the reason; nothing is
+ *      filled in or scaled.
+ *   2. Market conditions now: two public national signals (the Federal Reserve's Senior Loan Officer Opinion Survey and
+ *      Census New Residential Sales), as published, with their dates and history, from app/public/bundles/market.json
+ *      (pipeline/market_signals.py; numbers checked by tools/brief_check.py, R14).
+ * The two parts never meet: nothing here reads a signal to choose, rank or suggest an economy. The user chooses the
+ * economy; Glassbox compares policies under it and does not forecast the cycle (D-169). The signal half of this module
+ * takes no economy and returns none; tests/app/market.test.ts checks that.
+ * Inputs/outputs: plain JSON values; no I/O.
+ */
+import type { AnswersFile, Choice, Economy } from "./answers.ts";
+import type { Bundle, Chamber } from "./contract.ts";
+import { statFor } from "./select.ts";
+import { NOT_AVAILABLE } from "./scope.ts";
+import { citeSource, forecastFor, triple, type Geo, type PolicyId, type Q, type WorkspaceFile } from "./workspace.ts";
+
+// ---------------------------------------------------------------- 1. side by side under each economy
+
+export const TURN_ECONOMIES: Economy[] = ["typical", "expansion", "downturn"];
+export interface TurnCell { q: Q | null; src: string; why: string | null; zero?: boolean }
+export interface TurnRow { economy: Economy; chosen: boolean; current: TurnCell; added: TurnCell | null }
+
+const cell = (q: Q | null, src: string, why: string): TurnCell => (q ? { q, src, why: null } : { q: null, src: "", why: `${NOT_AVAILABLE}: ${why}` });
+
+/** Pennsylvania: the published runs' cites (app/public/bundles/pa/workspace.json), official settings. */
+export function paTurnRows(w: WorkspaceFile, geo: Geo, policy: PolicyId, chosen: Economy): TurnRow[] {
+  const area = geo.kind === "state" ? "the state" : geo.kind === "county" ? "counties" : "districts";
+  return TURN_ECONOMIES.map((e) => {
+    const f = forecastFor(w, geo, policy, e);
+    const cur = triple(f?.currentFive ?? null);
+    const current = cell(cur, citeSource(w, f?.currentFive ?? null),
+      geo.kind === "state" ? "no stored current-law path for this economy" : `the runs store the current-law path for ${area} under the typical economy only`);
+    let added: TurnCell | null = null;
+    if (policy !== "current") {
+      if (f?.reached === false) added = { q: [0, 0, 0], src: citeSource(w, f.addedFive), why: null, zero: true };
+      else added = cell(triple(f?.addedFive ?? null), citeSource(w, f?.addedFive ?? null), `no stored run for this bill in ${area} under this economy`);
+    }
+    return { economy: e, chosen: e === chosen, current, added };
+  });
+}
+
+/** New Hampshire: the state from its answer bundle; districts from its district bundle (typical economy only). */
+export function nhTurnRows(a: AnswersFile, b: Bundle, geo: Geo, choice: Choice | null, chosen: Economy): TurnRow[] {
+  const district = geo.kind === "house" || geo.kind === "senate";
+  return TURN_ECONOMIES.map((e) => {
+    let current: TurnCell;
+    let added: TurnCell | null = null;
+    if (district) {
+      current = cell(null, "", "the New Hampshire district bundle has no current-law path by district");
+      if (choice) {
+        const has = e === "typical" && b.draws.districts[geo.kind as Chamber]?.[geo.id!]?.[choice.id] !== undefined;
+        const s = has ? statFor(b, geo.kind as Chamber, geo.id!, choice.id) : null;
+        added = cell(s ? [s.p10, s.p50, s.p90] : null, "bundles/nh/districts/draws.json",
+          e === "typical" ? "the district bundle covers the ADU and missing-middle benchmarks only" : "districts are stored under the typical economy only");
+      }
+    } else {
+      const base = e === "typical" ? a.context.baseline_five_year : a.choices.find((c) => c.conditions[e]?.baseline_five_year)?.conditions[e]?.baseline_five_year ?? null;
+      current = cell(base ? [base.p10, base.p50, base.p90] : null, `bundles/nh/answers.json (${e} current-law path)`, "no stored current-law path for this economy");
+      if (choice) {
+        const c = choice.conditions[e]?.five_year;
+        added = cell(c ? [c.p10, c.p50, c.p90] : null, `bundles/nh/answers.json (${choice.id}, ${e})`, "not in the run for this economy");
+      }
+    }
+    return { economy: e, chosen: e === chosen, current, added };
+  });
+}
+
+// ---------------------------------------------------------------- 2. market conditions now (published readings in, plain text out)
+
+export interface MarketSignal {
+  id: string; group: "a" | "b"; source: string; title: string; unit: string; unit_long: string; period: "quarter" | "month";
+  meaning: string; series_note: string; latest: { period: string; value: number }; first: string; series_codes: string[];
+  history: [string, number][];
+}
+export interface MarketSource { publisher: string; name: string; url: string; page: string; licence: string; terms_url: string; attribution: string; raw_file: { sha256: string; accessed: string | null; file: string } }
+export interface MarketBundle {
+  _bundle: { built_by: string; extracts: Record<string, { path: string; sha256: string }>; used_in_estimates: false };
+  label: string; about: string; caution: string; not_shown_rule: string;
+  signals: MarketSignal[]; sources: Record<string, MarketSource>; not_shown: { name: string; reason: string }[];
+}
+
+export function parseMarket(x: unknown): MarketBundle {
+  const m = x as MarketBundle;
+  if (!m || !Array.isArray(m.signals) || typeof m.caution !== "string" || !m.sources) throw new Error("market.json: not a market bundle");
+  if (m._bundle?.used_in_estimates !== false) throw new Error("market.json: signals must be marked as not used in estimates");
+  for (const s of m.signals) {
+    if (!m.sources[s.source]) throw new Error(`market.json: ${s.id} cites unknown source ${s.source}`);
+    const last = s.history[s.history.length - 1];
+    if (!last || last[0] !== s.latest.period || last[1] !== s.latest.value) throw new Error(`market.json: ${s.id} latest is not the last history point`);
+  }
+  return m;
+}
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** "2026-09" as "September 2026"; a quarter ("2026 Q4") as stored. */
+export function periodLabel(p: string): string {
+  const m = /^(\d{4})-(\d{2})$/.exec(p);
+  return m ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : p;
+}
+/** A value as published (one decimal, as the extract writes it). */
+export const valueText = (v: number): string => v.toFixed(1);
+/** The plain, dated readout of one signal, as published; no reading of what it implies. */
+export function readout(s: MarketSignal): string {
+  return `${valueText(s.latest.value)} ${s.unit}, ${periodLabel(s.latest.period)}`;
+}
+/** The year of a history period ("2026 Q4" or "2026-09"), for the chart's axis. */
+export const periodYear = (p: string): number => Number(p.slice(0, 4));
