@@ -271,8 +271,8 @@ export function Workspace() {
     const f = forecastFor(w, view.geo, p, view.economy);
     return { label, q: f?.reached === false ? [0, 0, 0] : triple(f?.addedFive ?? null), src: citeSource(w, f?.addedFive ?? null), kind: k };
   };
-  // "If the market turns" (D-358): official stored runs under each economy; the signals never set the economy
-  const turnRows = st === "PA" ? paTurnRows(ws, view.geo, view.policy, view.economy) : nhTurnRows(nh, nhB, view.geo, choice, view.economy);
+  // "If the market turns" (D-359): official stored runs under each economy; the signals never set the economy
+  const turnRows = st === "PA" ? paTurnRows(ws, view.geo, view.policy, view.economy, choice?.mechanism ?? null) : nhTurnRows(nh, nhB, view.geo, choice, view.economy);
   const compare: CompareSide[] = choice ? [sideFor(view.policy, wsE, resolved.kind), ...(cmpId ? [sideFor(cmpId as PolicyId, ws, "official")] : [])] : [];
 
   return (

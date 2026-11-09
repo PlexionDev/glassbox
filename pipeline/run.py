@@ -36,7 +36,7 @@ SAMPLE_DIR = ROOT / "data/sample"
 def load_sources(path: Path = SOURCES, retrocast: bool = False) -> list[dict]:
     """Sources `make data` builds; retrocast-only ones (D-072) are fetched by pipeline.retrocast into as-of folders,
     districts-only ones (D-081) by districts.build, city-permit ones (D-107) by pipeline.city_permits, knowledge-base
-    ones (D-291) by pipeline.kb_place_data, builder economics ones (R1 section 3.3) by pipeline.builder_econ_fetch, fiscal ones (W8a, D-354) by pipeline.fiscal_fetch, market-signal ones (D-358) by pipeline.market_signals."""
+    ones (D-291) by pipeline.kb_place_data, builder economics ones (R1 section 3.3) by pipeline.builder_econ_fetch, fiscal ones (W8a, D-354) by pipeline.fiscal_fetch, market-signal ones (D-359) by pipeline.market_signals."""
     return [x for x in yaml.safe_load(path.read_text())["sources"]
             if not x.get("districts_only") and not x.get("city_permits_only") and not x.get("kb_only") and not x.get("builder_econ_only") and not x.get("fiscal_only") and not x.get("market_only") and not x.get("parta_only") and (retrocast or not x.get("retrocast_only"))]
 

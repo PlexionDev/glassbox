@@ -1,5 +1,5 @@
 /**
- * "If the market turns" (D-358): the panel beside the economy choice. Two parts, kept apart on purpose:
+ * "If the market turns" (D-359): the panel beside the economy choice. Two parts, kept apart on purpose:
  *   1. Side by side: the chosen bill's five-year added homes and the current-law path under each of the three economies
  *      (typical, expansion, downturn), read as stored from the published runs (the same cites the results panel reads).
  *      Where a run is not stored for an area and economy, the cell says "not available" with the reason; nothing is
@@ -22,12 +22,23 @@ import { citeSource, forecastFor, triple, type Geo, type PolicyId, type Q, type 
 
 export const TURN_ECONOMIES: Economy[] = ["typical", "expansion", "downturn"];
 export interface TurnCell { q: Q | null; src: string; why: string | null; zero?: boolean }
-export interface TurnRow { economy: Economy; chosen: boolean; current: TurnCell; added: TurnCell | null }
+export interface TurnRow { economy: Economy; chosen: boolean; current: TurnCell; added: TurnCell | null; note: string | null }
+
+/**
+ * Policy families whose increments do not read the baseline (docs/MODEL_AND_ASSUMPTIONS.md, economy conditions; D-169,
+ * D-173): their expansion figures are the typical figures by construction, because there is no expansion stress path
+ * (only the downturn has one). The note is driven by the family, never by comparing numbers.
+ */
+export const SAME_AS_TYPICAL_FAMILIES = ["adu", "missing_middle", "tod"] as const;
+export const SAME_AS_TYPICAL_NOTE = "Same as typical: ADU, missing-middle and transit-area effects do not depend on the baseline, and only the downturn has its own stress path (D-173).";
+export const sameAsTypical = (mechanism: string | null | undefined): boolean => (SAME_AS_TYPICAL_FAMILIES as readonly string[]).includes(mechanism ?? "");
+const noteFor = (e: Economy, mechanism: string | null | undefined, added: TurnCell | null): string | null =>
+  e === "expansion" && added?.q && !added.zero && sameAsTypical(mechanism) ? SAME_AS_TYPICAL_NOTE : null;
 
 const cell = (q: Q | null, src: string, why: string): TurnCell => (q ? { q, src, why: null } : { q: null, src: "", why: `${NOT_AVAILABLE}: ${why}` });
 
 /** Pennsylvania: the published runs' cites (app/public/bundles/pa/workspace.json), official settings. */
-export function paTurnRows(w: WorkspaceFile, geo: Geo, policy: PolicyId, chosen: Economy): TurnRow[] {
+export function paTurnRows(w: WorkspaceFile, geo: Geo, policy: PolicyId, chosen: Economy, mechanism: string | null): TurnRow[] {
   const area = geo.kind === "state" ? "the state" : geo.kind === "county" ? "counties" : "districts";
   return TURN_ECONOMIES.map((e) => {
     const f = forecastFor(w, geo, policy, e);
@@ -39,7 +50,7 @@ export function paTurnRows(w: WorkspaceFile, geo: Geo, policy: PolicyId, chosen:
       if (f?.reached === false) added = { q: [0, 0, 0], src: citeSource(w, f.addedFive), why: null, zero: true };
       else added = cell(triple(f?.addedFive ?? null), citeSource(w, f?.addedFive ?? null), `no stored run for this bill in ${area} under this economy`);
     }
-    return { economy: e, chosen: e === chosen, current, added };
+    return { economy: e, chosen: e === chosen, current, added, note: noteFor(e, mechanism, added) };
   });
 }
 
@@ -65,7 +76,7 @@ export function nhTurnRows(a: AnswersFile, b: Bundle, geo: Geo, choice: Choice |
         added = cell(c ? [c.p10, c.p50, c.p90] : null, `bundles/nh/answers.json (${choice.id}, ${e})`, "not in the run for this economy");
       }
     }
-    return { economy: e, chosen: e === chosen, current, added };
+    return { economy: e, chosen: e === chosen, current, added, note: noteFor(e, choice?.mechanism, added) };
   });
 }
 

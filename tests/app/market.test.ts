@@ -1,4 +1,4 @@
-// "If the market turns" (D-358): the side-by-side rows read the stored runs under each economy, with "not available"
+// "If the market turns" (D-359): the side-by-side rows read the stored runs under each economy, with "not available"
 // and a reason where a run is not stored; every figure the panel shows reads back from its bundle (workspace.json, the
 // New Hampshire bundles, market.json); and nothing maps a market signal to an economy (D-169): the signal half of
 // lib/market.ts takes and returns no economy, the panel has no economy setter, and the economy is only ever set from the
@@ -9,7 +9,8 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { parseAnswers } from "../../app/lib/answers.ts";
 import { loadBundle, type BundleReader } from "../../app/lib/loader.ts";
-import { nhTurnRows, paTurnRows, parseMarket, periodLabel, readout, valueText, TURN_ECONOMIES } from "../../app/lib/market.ts";
+import { nhTurnRows, paTurnRows, parseMarket, periodLabel, readout, SAME_AS_TYPICAL_NOTE, sameAsTypical, valueText, TURN_ECONOMIES } from "../../app/lib/market.ts";
+import { CODE_GLOSSARY } from "../../app/lib/plain.ts";
 import { citeSource, triple, type WorkspaceFile } from "../../app/lib/workspace.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -24,7 +25,7 @@ const STATE = { kind: "state" as const, id: null };
 const ptrAt = (doc: unknown, ptr: string): unknown => ptr.slice(1).split("/").reduce<unknown>((x, t) => (x as Record<string, unknown>)?.[t], doc);
 
 test("Pennsylvania statewide: every economy has the current-law path and the bill's added homes, read back from the run cites", () => {
-  const rows = paTurnRows(w, STATE, "hb2186", "downturn");
+  const rows = paTurnRows(w, STATE, "hb2186", "downturn", "adu");
   assert.deepEqual(rows.map((r) => r.economy), TURN_ECONOMIES);
   assert.deepEqual(rows.map((r) => r.chosen), [false, false, true]);
   for (const r of rows) {
@@ -36,12 +37,12 @@ test("Pennsylvania statewide: every economy has the current-law path and the bil
     assert.match(r.current.src, /^published run /);
   }
   // current law only: no added column
-  assert.ok(paTurnRows(w, STATE, "current", "typical").every((r) => r.added === null && r.current.q));
+  assert.ok(paTurnRows(w, STATE, "current", "typical", null).every((r) => r.added === null && r.current.q));
 });
 
 test("Pennsylvania counties and districts: what is not stored reads \"not available\" with its reason, never a filled-in figure", () => {
   for (const geo of [{ kind: "county" as const, id: "42003" }, { kind: "house" as const, id: "101" }, { kind: "senate" as const, id: "001" }]) {
-    const rows = paTurnRows(w, geo, "hb2186", "typical");
+    const rows = paTurnRows(w, geo, "hb2186", "typical", "adu");
     const [typ, exp, down] = rows;
     assert.ok(typ!.current.q && typ!.added!.q, `${geo.kind}: typical is stored`);
     for (const r of [exp!, down!]) {
@@ -53,7 +54,7 @@ test("Pennsylvania counties and districts: what is not stored reads \"not availa
     assert.match(down!.added!.why!, /^not available: no stored run for this bill in (counties|districts) under this economy$/);
   }
   // a bill with no stored expansion run by county
-  const fees = paTurnRows(w, { kind: "county", id: "42003" }, "fees", "typical");
+  const fees = paTurnRows(w, { kind: "county", id: "42003" }, "fees", "typical", "fees");
   assert.equal(fees[1]!.added!.q, null);
   assert.match(fees[1]!.added!.why!, /^not available/);
 });
@@ -122,4 +123,33 @@ test("on-screen text: no en or em dashes, no banned words", () => {
     assert.doesNotMatch(s, /[–—]/, f);
     assert.doesNotMatch(s, /engine|predict|algorithm|smart|proprietary|guarantee|magic|black[- ]box|ai-powered/i, f);
   }
+});
+
+test("expansion equal to typical is explained by the policy family (D-173), never by comparing numbers", () => {
+  const pa = parseAnswers(read("bundles/pa/answers.json"));
+  for (const c of pa.choices) {
+    const rows = paTurnRows(w, STATE, c.id as never, "typical", c.mechanism);
+    const family = ["adu", "missing_middle", "tod"].includes(c.mechanism);
+    assert.equal(rows[1]!.note, family ? SAME_AS_TYPICAL_NOTE : null, `${c.id} (${c.mechanism})`);
+    assert.equal(rows[0]!.note, null);
+    assert.equal(rows[2]!.note, null);
+    // the family's expansion figure is the typical one, as the note says
+    if (family) assert.deepEqual(rows[1]!.added!.q, rows[0]!.added!.q, c.id);
+  }
+  // driven by the family: a family policy gets the note even if its numbers were to differ; another family never does
+  const fake = { ...w, state: { ...w.state, policy: { ...w.state.policy, hb2186: { ...w.state.policy.hb2186!, added_five_year: { ...w.state.policy.hb2186!.added_five_year, expansion: { ...w.state.policy.hb2186!.added_five_year.expansion!, q: [1, 2, 3] } } } } } } as WorkspaceFile;
+  assert.equal(paTurnRows(fake, STATE, "hb2186", "typical", "adu")[1]!.note, SAME_AS_TYPICAL_NOTE);
+  assert.equal(paTurnRows(w, STATE, "hb2186", "typical", "parking")[1]!.note, null);
+  assert.ok(sameAsTypical("tod") && !sameAsTypical("fees") && !sameAsTypical(null));
+  // not shown where the expansion figure is not available, or when no bill is chosen
+  assert.equal(paTurnRows(w, { kind: "county", id: "42003" }, "hb2186", "typical", "adu")[2]!.note, null);
+  assert.ok(paTurnRows(w, STATE, "current", "typical", null).every((r) => r.note === null));
+  // New Hampshire reads the family from the choice
+  const nhAdu = nh.choices.find((c) => c.id === "adu")!;
+  assert.equal(nhTurnRows(nh, { districts: [], draws: { districts: {} } } as never, STATE, nhAdu, "typical")[1]!.note, SAME_AS_TYPICAL_NOTE);
+  // the note's only figure is its decision reference, which the R14 literal list allows; plain, no dashes
+  assert.deepEqual(SAME_AS_TYPICAL_NOTE.match(/\d+/g), ["173"]);
+  assert.match(SAME_AS_TYPICAL_NOTE, /\(D-173\)\.$/);
+  assert.doesNotMatch(SAME_AS_TYPICAL_NOTE, /[\u2013\u2014]/);
+  assert.ok(CODE_GLOSSARY["D-173"] && CODE_GLOSSARY["D-359"]);
 });

@@ -1,4 +1,4 @@
-"""Market conditions now (D-358; pipeline/market_signals.py, tools/brief_check.py market_bundle_problems).
+"""Market conditions now (D-359; pipeline/market_signals.py, tools/brief_check.py market_bundle_problems).
 
 The committed bundle is exactly what `make data` rebuilds from the committed extracts; the splice keeps each later survey
 series from its first quarter and drops suppressed values; every number in the bundle is checked against the extracts
@@ -100,3 +100,9 @@ def test_plain_words_are_neutral_without_dashes_or_banned_words():
         assert "–" not in t and "—" not in t
         assert not any(b in t.lower() for b in banned), t
     assert "not a forecast" in doc["caution"] and "2006" in doc["caution"]
+
+
+def test_r14_allows_the_same_as_typical_note_reference():
+    note = (ROOT / "app/lib/market.ts").read_text()
+    assert "(D-173)." in note
+    assert B.literal_ok("ref", "D-173")

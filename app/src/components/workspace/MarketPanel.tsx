@@ -1,5 +1,5 @@
 /**
- * "If the market turns" (D-358), the card beside the economy choice: (1) the chosen bill's five-year added homes and the
+ * "If the market turns" (D-359), the card beside the economy choice: (1) the chosen bill's five-year added homes and the
  * current-law path under typical, expansion and downturn economies side by side, from the stored runs, with "not
  * available" where a run is not stored; (2) market conditions now: two public national signals with their dates, a
  * short history chart each, what each has historically signalled, and the caution that they are context, not a
@@ -30,7 +30,7 @@ export function SideBySide({ rows, policyLabel, area, period }: { rows: TurnRow[
           <tr key={r.economy} className={r.chosen ? "ws-turn-on" : ""} data-economy={r.economy} aria-current={r.chosen ? "true" : undefined}>
             <th scope="row">{ECONOMY_LABEL[r.economy]}{r.chosen ? " (chosen)" : ""}</th>
             <td><Cell c={r.current} what={`current-law path, ${r.economy}`} /></td>
-            <td><Cell c={r.added} what={`added homes, ${r.economy}`} /></td>
+            <td><Cell c={r.added} what={`added homes, ${r.economy}`} />{r.note && <span className="ws-turn-note" data-note="same-as-typical">{r.note}</span>}</td>
           </tr>
         ))}
       </tbody>
@@ -116,7 +116,7 @@ export function MarketPanel({ rows, policyLabel, area, period, market, marketErr
         market ? `Signals: bundles/market.json, built by ${market._bundle.built_by} from ${Object.values(market._bundle.extracts).map((e) => `${e.path} (SHA-256 ${e.sha256})`).join(" and ")}` : null,
         ...(market ? Object.entries(market.sources).map(([id, s]) => `${id}: ${s.name}; ${s.url}; file SHA-256 ${s.raw_file.sha256}; licence: ${s.licence}; terms ${s.terms_url}`) : []),
         market ? `Series: ${market.signals.map((s) => `${s.id} ${s.series_codes.join(", ") || "months' supply, seasonally adjusted"} (from ${periodLabel(s.first)})`).join("; ")}` : null,
-      ]} codes={["D-169", "D-358"]} />
+      ]} codes={["D-169", "D-359", ...(rows.some((r) => r.note) ? ["D-173"] : [])]} />
     </>
   );
 }

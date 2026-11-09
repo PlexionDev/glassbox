@@ -105,6 +105,8 @@ LITERALS: dict[str, object] = {
             "D-252", "D-273", "D-083", "D-084", "limit 52", "limit 53", "limit 54", "limit 55", "limit 56", "limit 57", "limit 58", "limit 59",
             # D-279: SEPTA's frequent-bus stops not included for Pennsylvania
             "D-279",
+            # D-359: the "same as typical" note beside expansion figures of ADU, missing-middle and transit-area policies
+            "D-173",
             # D-287: the Census-basis sensitivity note beside missing-middle and HB 2185 results
             "D-287", "HB 2185", "D-281",
             # D-302: the known terms limitation (limit 67) in Model and Assumptions and the Part A registration
@@ -893,19 +895,19 @@ def fiscal_bundle_problems(root: Path) -> tuple[list[str], int, int]:
     return probs, n, files
 
 
-# --------------------------------------------------------------------------- market conditions now (R14 extension, D-358)
+# --------------------------------------------------------------------------- market conditions now (R14 extension, D-359)
 MARKET_BUNDLE = "app/public/bundles/market.json"
 MARKET_EXTRACTS = "data/sample/market_signals/"
 MARKET_SIGNAL_ROWS = {"sloos_mortgage": ("sloos", "mortgage"), "sloos_construction": ("sloos", "construction"), "nrs_months_supply": ("nrs", None)}
 MARKET_PROSE = ("label", "about", "caution", "not_shown_rule")
 MARKET_SIGNAL_PROSE = ("title", "unit", "unit_long", "meaning", "series_note")
-# D-358, D-169: the signals are context; no text or field may tie them to an economy or read them as a forecast.
+# D-359, D-169: the signals are context; no text or field may tie them to an economy or read them as a forecast.
 MARKET_NO_ECONOMY = re.compile(r"\b(typical|expansion|downturn|recession|boom|bust|expects?|expected|predict\w*|will (?:fall|rise|turn|drop))\b", re.I)
 MARKET_KEYS_BANNED = re.compile(r"economy|typical|expansion|downturn|scenario|condition", re.I)
 
 
 def market_bundle_problems(root: Path) -> tuple[list[str], int]:
-    """The market-conditions bundle (pipeline/market_signals.py build, D-358): every number in it is re-read here from
+    """The market-conditions bundle (pipeline/market_signals.py build, D-359): every number in it is re-read here from
     the committed extracts it names (data/sample/market_signals/, SHA-256 recorded): each signal's whole history in
     order, its latest value and period (the last history point), each value with exactly one decimal as the extract
     writes it. Plain-words fields carry no figure other than a year; no field name or text ties a signal to an economy

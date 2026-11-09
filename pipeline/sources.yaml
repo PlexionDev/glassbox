@@ -2216,7 +2216,7 @@ sources:
       Private employers only (government and self-employed left out), so jobs lean low and the residential share leans
       high.
 
-  # ---------------------------------------------------------------- market conditions now (D-358; pipeline/market_signals.py)
+  # ---------------------------------------------------------------- market conditions now (D-359; pipeline/market_signals.py)
   # Context beside the economy choice only: never an input to any estimate, never mapped to an economy (D-169).
   - id: fed_sloos_market
     name: Senior Loan Officer Opinion Survey, net percentage of banks tightening standards for residential mortgages and for construction and land development loans (market conditions panel)

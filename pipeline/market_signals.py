@@ -1,4 +1,4 @@
-"""Market conditions now: two public leading signals beside the economy choice ("If the market turns" panel; D-358).
+"""Market conditions now: two public leading signals beside the economy choice ("If the market turns" panel; D-359).
 
 What:   fetch    downloads, through pipeline.http (the terms and robots guard of pipeline/source_access.py, the AI-agent
                  rule and Crawl-delay, bandwidth protection and the release archive; no email in any header):
@@ -117,7 +117,7 @@ SOURCES = {
         "attribution": "Source: U.S. Census Bureau and U.S. Department of Housing and Urban Development, Survey of Construction.",
     },
 }
-# Sources considered and left out because their terms are not clearly open (none so far; FRED is not used: D-358).
+# Sources considered and left out because their terms are not clearly open (none so far; FRED is not used: D-359).
 NOT_SHOWN: list[dict] = []
 
 
@@ -250,7 +250,7 @@ def bundle_doc() -> dict:
                         "history": h})
     doc = {
         "_bundle": {
-            "built_by": "pipeline/market_signals.py build (D-358)",
+            "built_by": "pipeline/market_signals.py build (D-359)",
             "extracts": {"sloos": {"path": SLOOS_EXTRACT.relative_to(ROOT).as_posix(), "sha256": sha256(SLOOS_EXTRACT)},
                          "nrs": {"path": NRS_EXTRACT.relative_to(ROOT).as_posix(), "sha256": sha256(NRS_EXTRACT)}},
             "used_in_estimates": False,

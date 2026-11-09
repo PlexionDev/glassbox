@@ -55,7 +55,7 @@ html { scroll-padding-top: 150px; }
 .ws-caveat-item { margin: 0; background: var(--hero-badge-medium-bg); border-radius: 10px; padding: 8px 12px; }
 
 /* Timeline */
-.ws-timeline { position: relative; }
+.ws-timeline { position: relative; max-width: 100%; }
 .ws-timeline-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }
 .ws-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--hero-ink-soft); }
 .ws-legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -166,15 +166,19 @@ html { scroll-padding-top: 150px; }
   .ws-bar { position: static; }
   .ws { --ws-bar-clearance: 12px; }
   html { scroll-padding-top: 12px; }
-  .ws-grid { grid-template-columns: 1fr; grid-template-areas: "tl" "five" "pol" "res" "fis" "map" "fun" "out"; }
+  .ws-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tl" "five" "pol" "res" "fis" "map" "fun" "out"; }
   .ws-chart-grid { grid-template-columns: 1fr; }
+  .ws-timeline { overflow-x: auto; }
   .ws-row { grid-template-columns: 1fr; }
   .ws-answer-line { font-size: 19px; }
   .ws-scope-cols { grid-template-columns: 1fr; }
   .ws-map { height: 320px; }
   .ws-card { padding: 14px 12px; }
   .ws-rank-wrap { max-height: 420px; }
-  .ws-funnel-cols { grid-template-columns: 1fr; }
+  .ws-funnel-cols { grid-template-columns: minmax(0, 1fr); }
+  .ws-funnel-col table { display: block; max-width: 100%; overflow-x: auto; }
+  .ws-dl { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); }
+  .ws-dl dd, .ws-dl dt { min-width: 0; overflow-wrap: anywhere; }
   .ws-stage-head { grid-template-columns: 34px minmax(0, 1fr); }
   .ws-stage-count { grid-column: 2; text-align: left; white-space: normal; }
   .ws-field, .ws-field select, .ws-field-wide select { min-width: 0; width: 100%; }
@@ -270,7 +274,7 @@ html { scroll-padding-top: 150px; }
   .ws-answer-line { font-size: 19px; }
 }
 
-/* "If the market turns" (D-358): side by side under each economy, and market conditions now */
+/* "If the market turns" (D-359): side by side under each economy, and market conditions now */
 .ws-turn-link { align-self: center; font-size: 14px; font-weight: 600; color: var(--hero-cobalt); text-decoration: underline; text-underline-offset: 2px; }
 .ws-market { margin-top: 16px; }
 .ws-market .ws-h3 { margin-top: 16px; }
@@ -297,3 +301,4 @@ html { scroll-padding-top: 150px; }
   .ws-turn-table { font-size: 13px; }
   .ws-turn-table th, .ws-turn-table td { padding: 6px 4px; }
 }
+.ws-turn-note { display: block; margin-top: 3px; font-size: 12.5px; color: var(--hero-muted); line-height: 1.4; }
