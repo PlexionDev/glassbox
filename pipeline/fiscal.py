@@ -542,6 +542,11 @@ def summarise_reading(draws: list[dict]) -> dict:
             for kind, k in (("annual_revenue_at_build_out", "annual_revenue"), ("annual_costs_at_build_out", "annual_costs"), ("one_time_five_year", "one_time"))}
 
 
+def gross_net_by_level(draws: list[dict]) -> dict:
+    """Yearly net of the gross reading, local levels only, from the same draws (revenue minus cost draw by draw, then the percentiles)."""
+    return {lv: pct([sum(d["annual_revenue"][lv].values()) - sum(d["annual_costs"][lv].values()) for d in draws]) for lv in LOCAL}
+
+
 def mix_for(spec: dict, inp: Inputs, g: str | None, ext: dict) -> dict:
     if spec["mix"] in TYPES:
         return {spec["mix"]: 1.0}
@@ -607,7 +612,7 @@ def run_scenario(inp: Inputs, spec: dict, params: dict, n: int, root: Path = ROO
     sens = {k: {"label": SENSITIVITIES[k][1], "changes": SENSITIVITIES[k][0], **summarise_reading(r_draws[k])} for k in SENSITIVITIES}
     by_attr = {"default": "net_new" if reform else "gross",
                "net_new": summarise_reading(r_draws["main"]) if reform else "not applied: current-law homes are not reform-added homes, so every resident is counted (gross)",
-               "gross": summarise_reading(r_draws["gross_attribution"]),
+               "gross": {**summarise_reading(r_draws["gross_attribution"]), "annual_net_at_build_out": gross_net_by_level(r_draws["gross_attribution"])},
                "note": "the net-new reading counts the assumed share of residents and pupils new to the county; the gross reading counts all of them and bounds costs from above"}
     basis = {"default (net-new for reforms, gross for current law; average cost)": "main", "gross, average cost": "gross_attribution", "net-new, marginal cost": "marginal_cost", "gross, marginal cost": "gross_marginal"}
     rng_out = {}
@@ -641,7 +646,8 @@ def run_scenario(inp: Inputs, spec: dict, params: dict, n: int, root: Path = ROO
             homes.append(h)
         g_read = summarise_reading(gdraws)
         out["counties"][g] = {"name": inp.d["counties"][g]["name"], **summarise(draws, homes, detail=False),
-                              "gross_reading": {k: g_read[k] for k in ("annual_revenue_at_build_out", "annual_costs_at_build_out")}}
+                              "gross_reading": {**{k: g_read[k] for k in ("annual_revenue_at_build_out", "annual_costs_at_build_out")},
+                                                          "annual_net_at_build_out": gross_net_by_level(gdraws)}}
     return out
 
 
@@ -755,6 +761,7 @@ def build(fips: str, n: int = DRAWS, root: Path = ROOT) -> dict:
                   "annual_revenue_at_build_out": "yearly revenue once the five years' homes are all lived in",
                   "annual_costs_at_build_out": "yearly costs once the five years' homes are all lived in",
                   "annual_net_by_level_at_build_out": "yearly revenue minus yearly costs, level by level; no net across levels is made",
+                  "gross_reading_annual_net_at_build_out": "yearly revenue minus yearly costs in the every-occupant-counted reading, local levels only, from the same draws (by_attribution/gross for the state, gross_reading for each county); no state net, no net across levels",
                   "sum_across_levels_not_a_budget_result": "a sum across levels, stored for reference only: not a budget result",
                   "sensitivities": "statewide revenue and costs under each labelled alternative reading",
                   "costs_range_across_attribution_and_cost_basis": "statewide costs by level under gross and net-new attribution and average and marginal cost"},

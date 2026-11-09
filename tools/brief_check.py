@@ -886,6 +886,22 @@ def fiscal_bundle_problems(root: Path) -> tuple[list[str], int, int]:
                     probs.append(f"{rel}: {ptr} differs from {src_rel}")
 
         walk(doc, src, "")
+        # D-358: the every-occupant-counted reading stores its yearly net for the local levels (statewide and for each
+        # county), with ordered P10 <= P50 <= P90, and no state net
+        for sk, sc in (src.get("scenarios") or {}).items():
+            blocks = [(f"/scenarios/{sk}/state/by_attribution/gross", ((sc.get("state") or {}).get("by_attribution") or {}).get("gross"))]
+            blocks += [(f"/scenarios/{sk}/counties/{g}/gross_reading", c.get("gross_reading")) for g, c in (sc.get("counties") or {}).items()]
+            for ptr, blk in blocks:
+                if not isinstance(blk, dict):
+                    continue
+                net = blk.get("annual_net_at_build_out")
+                if not isinstance(net, dict) or set(net) != {"county", "municipality", "school_district"}:
+                    probs.append(f"{src_rel}: {ptr}/annual_net_at_build_out is missing or is not the three local levels")
+                    continue
+                for lv, q in net.items():
+                    n += 3
+                    if not (q["p10"] <= q["p50"] <= q["p90"]):
+                        probs.append(f"{src_rel}: {ptr}/annual_net_at_build_out/{lv} is not ordered P10 <= P50 <= P90")
     return probs, n, files
 
 

@@ -6,8 +6,8 @@
  * What: for a scenario and an area (the state or a county), revenue and costs for each level of government (state,
  *       county, municipality, school district), each as stored with its P10, P50 and P90 and the JSON Pointer it was
  *       read from, in two readings side by side: "new residents only" (net-new, the default for reform-added homes) and
- *       "every occupant counted" (gross, the bound on costs). A per-level net is shown only where the file stores one,
- *       and only inside the reading it belongs to (the reading named by by_attribution.default); there is no net across
+ *       "every occupant counted" (gross, the bound on costs). A per-level net is shown for each reading from the file
+ *       (the default reading's net, and the gross reading's net stored from the same draws); there is no net across
  *       levels and none for the state, whose costs are not counted. Lines a state has no published rate for read "not
  *       available". Nothing is computed: every figure is read as stored; rounding is for display only.
  * Display rules (two independent public-finance reviews, D-355, D-356): homes stay the headline; neutral words only;
@@ -143,9 +143,7 @@ export const unavailableWhy = (policy: string): string => policy === "fees_docum
 
 export type Cell = { fig: FCite } | { text: string };
 export interface LevelRow { level: LevelId; label: string; revenue: Cell; costs: Cell; net: Cell }
-export interface Reading { id: "net_new" | "gross"; label: string; plain: string; isDefault: boolean; note: string | null; netNote: string | null; rows: LevelRow[] }
-/** Why a reading shows no net (the file stores a net for its default reading only). */
-export const NET_NOT_STORED = "Net for this reading: not available, because the fiscal figures store a per-level net, with its range, for the default reading only (a range cannot be made by subtracting two ranges).";
+export interface Reading { id: "net_new" | "gross"; label: string; plain: string; isDefault: boolean; note: string | null; rows: LevelRow[] }
 export interface LineRow { level: LevelId; kind: "one_time" | "revenue" | "costs"; label: string; cell: Cell }
 export interface SensRow { id: string; name: string; label: string; ptr: string; rows: { level: LevelId; label: string; revenue: Cell; costs: Cell }[] }
 export interface FiscalView {
@@ -190,7 +188,7 @@ export function fiscalView(b: FiscalBundle | null, policy: string, geo: { kind: 
         level: l, label: lvLabel(l),
         revenue: fig(cite(b, readingPtr(rid, "annual_revenue_at_build_out", l))),
         costs: fig(cite(b, readingPtr(rid, "annual_costs_at_build_out", l))),
-        net: rid === def ? fig(cite(b, `${base}/annual_net_by_level_at_build_out/${l}`)) : { text: NA },
+        net: fig(cite(b, rid === def ? `${base}/annual_net_by_level_at_build_out/${l}` : county ? `${base}/gross_reading/annual_net_at_build_out/${l}` : `${sp}/state/by_attribution/${rid}/annual_net_at_build_out/${l}`)),
       };
     });
     return {
@@ -198,7 +196,6 @@ export function fiscalView(b: FiscalBundle | null, policy: string, geo: { kind: 
       label: rid === "net_new" ? "New residents only" : "Every occupant counted",
       plain: rid === "net_new" ? "residents and pupils of reform-added homes counted at the assumed share new to the county (assumed)" : "every resident and pupil counted as new, the upper bound on costs",
       note: rid === "net_new" && !netNewApplies ? String(netNew) : null,
-      netNote: applies && rid !== def ? NET_NOT_STORED : null,
     };
   });
   const oneTime = LEVELS.map(({ id: l }) => {

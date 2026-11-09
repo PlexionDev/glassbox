@@ -228,7 +228,7 @@ def test_pennsylvania_scenarios_present_with_every_level():
         assert ba["default"] == ("gross" if sc["key"] == "current_law" else "net_new")
         assert isinstance(ba["gross"], dict) and (isinstance(ba["net_new"], dict) or sc["key"] == "current_law")
         for c in sc["counties"].values():
-            assert set(c["gross_reading"]) == {"annual_revenue_at_build_out", "annual_costs_at_build_out"}
+            assert set(c["gross_reading"]) == {"annual_revenue_at_build_out", "annual_costs_at_build_out", "annual_net_at_build_out"}  # D-358
         assert len(sc["counties"]) == 67
     assert set(out["formulas"]) and all(isinstance(v, str) and len(v) > 40 for v in out["formulas"].values())
     assert all(p["label"] in ("measured", "estimated", "assumed", "not available") for p in out["parameters"])
@@ -237,7 +237,7 @@ def test_pennsylvania_scenarios_present_with_every_level():
 def test_no_net_across_levels_and_used_parameters_published():
     for st in STATES:
         text = (ROOT / f"validation/fiscal/fiscal_{st}.json").read_text()
-        assert '"all_levels"' not in text and "annual_net_at_build_out" not in text
+        assert '"all_levels"' not in text  # D-358: the gross net is stored for the three local levels only (checked separately)
         out = json.loads(text)
         ids = {p["id"]: p for p in out["parameters"]}
         assert "state_service_spending_per_resident" not in ids
@@ -315,3 +315,44 @@ def test_no_banned_words_or_dashes_in_fiscal_text():
         hits = [m.group(0) for p in pats for m in p.finditer(text)]
         assert not hits, (f, hits[:5])
         assert "\u2014" not in text and "\u2013" not in text, f
+
+
+# D-358: the gross reading's yearly net per local level was added; every value stored before it is unchanged.
+# SHA-256 of the canonical JSON (sorted keys, compact) of validation/fiscal/fiscal_<fips>.json as committed at 3c7ba2bf.
+OLD_CANON_SHA = {
+    "42": "47fddfc963aed00b82f451bfe037f9b9d66a5b377fc2a9f00a8233301644eb6b",
+    "18": "1e2021baf346977c9b582fe2f5b3015e5b87263f9ce8249bdebc0df0cc28721b",
+    "20": "d04ebf575aa2952e10d91af6c7bc7cbae547e5dd171536f20262601bbbf0968a",
+}
+
+
+def _strip_gross_net(out: dict) -> dict:
+    del out["kinds"]["gross_reading_annual_net_at_build_out"]
+    for sc in out["scenarios"].values():
+        del sc["state"]["by_attribution"]["gross"]["annual_net_at_build_out"]
+        for c in sc["counties"].values():
+            del c["gross_reading"]["annual_net_at_build_out"]
+    return out
+
+
+@pytest.mark.parametrize("st", ["42", "18", "20"])
+def test_existing_values_unchanged_by_gross_net(st):
+    import hashlib
+    out = _strip_gross_net(json.loads((ROOT / f"validation/fiscal/fiscal_{st}.json").read_text()))
+    canon = json.dumps(out, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    assert hashlib.sha256(canon).hexdigest() == OLD_CANON_SHA[st]
+
+
+@pytest.mark.parametrize("st", ["42", "18", "20"])
+def test_gross_net_local_levels_only_and_between_revenue_and_cost_bounds(st):
+    out = json.loads((ROOT / f"validation/fiscal/fiscal_{st}.json").read_text())
+    for sc in out["scenarios"].values():
+        blocks = [sc["state"]["by_attribution"]["gross"]] + [c["gross_reading"] for c in sc["counties"].values()]
+        for b in blocks:
+            net = b["annual_net_at_build_out"]
+            assert set(net) == {"county", "municipality", "school_district"}
+            for lv, q in net.items():
+                assert q["p10"] <= q["p50"] <= q["p90"]
+                rev, cost = b["annual_revenue_at_build_out"][lv], b["annual_costs_at_build_out"][lv]
+                # draw by draw net lies between (revenue P10 - cost P90) and (revenue P90 - cost P10)
+                assert rev["p10"] - cost["p90"] - 1e-6 <= q["p50"] <= rev["p90"] - cost["p10"] + 1e-6

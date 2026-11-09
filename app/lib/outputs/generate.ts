@@ -405,7 +405,7 @@ function readingTable(c: Ctx, r: Reading, name: string): Block[] {
   const cap: Seg[] = [r.label, r.isDefault ? " (default)" : "", `: ${r.plain}. `, ...MONEY_CAPTION];
   if (r.note !== null) return [p(r.label, ": ", c.r.q("fiscal", `/scenarios/${esc(fiscalKey(c)!)}/state/by_attribution/net_new`), ".")];
   return [{ b: "table", name, caption: cap, head: ["Level", "Revenue", "Costs", "Net for this level"],
-    rows: r.rows.map((x): Seg[][] => [[x.label], cellSegs(c, x.revenue), cellSegs(c, x.costs), cellSegs(c, x.net)]) }, ...(r.netNote ? [p(r.netNote)] : [])];
+    rows: r.rows.map((x): Seg[][] => [[x.label], cellSegs(c, x.revenue), cellSegs(c, x.costs), cellSegs(c, x.net)]) }];
 }
 function fiscalKey(c: Ctx): string | null {
   const v = fiscalView(c.b.fiscal, c.v.policy, c.v.geo, "Pennsylvania");
