@@ -3,7 +3,7 @@
  *
  * What: for the policy and area in scope, revenue and costs for each level of government (state, county, municipality,
  *       school district) in two readings side by side ("new residents only", the default, and "every occupant
- *       counted", the bound on costs), a per-level net only inside the reading that stores one, one-time amounts
+ *       counted", the bound on costs), a per-level net in each reading, one-time amounts
  *       kept apart from yearly ones, the statewide lines and the labelled sensitivities on demand, what is counted and
  *       what is not, which way each remaining bias leans, the consistency check, and every formula and assumption with
  *       its label and source. Every figure is read as stored from bundles/<abbr>/fiscal.json (lib/fiscal.ts) and shows
@@ -40,7 +40,7 @@ function ReadingTable({ r, file }: { r: Reading; file: string }) {
           <td className="num" data-col="costs"><CellView c={x.costs} file={file} /></td>
           <td className="num" data-col="net"><CellView c={x.net} file={file} /></td>
         </tr>)}</tbody>
-      </table>{r.netNote && <p className="ws-note" data-fiscal-net-note="true">{r.netNote}</p>}</div> : <p className="fiscal-na" data-not-applied="true">Not applied: {words(r.note!.replace(/^not applied:\s*/, ""))}.</p>}
+      </table></div> : <p className="fiscal-na" data-not-applied="true">Not applied: {words(r.note!.replace(/^not applied:\s*/, ""))}.</p>}
     </div>
   );
 }

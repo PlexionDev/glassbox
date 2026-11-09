@@ -82,3 +82,21 @@ def test_a_sum_across_levels_or_a_changed_fiscal_figure_fails(tmp_path):
     probs, _, _ = bc.check_text_file(tmp_path, tmp_path / REPORT, {}, cited=cited)
     assert probs  # the shown text no longer matches the value at the new pointer
     assert bc.no_all_levels_net(REPORT, cited)
+
+
+def test_gross_net_missing_or_unordered_caught(tmp_path):
+    p = _bundle_tree(tmp_path)
+    src = tmp_path / "validation/fiscal/fiscal_20.json"
+    doc = json.loads(src.read_text())
+    sc = next(iter(doc["scenarios"].values()))
+    del sc["state"]["by_attribution"]["gross"]["annual_net_at_build_out"]["school_district"]
+    c = next(iter(sc["counties"].values()))["gross_reading"]["annual_net_at_build_out"]["county"]
+    c["p10"], c["p90"] = c["p90"] + 1, c["p10"] - 1
+    src.write_text(json.dumps(doc))
+    import hashlib
+    b = json.loads(p.read_text())
+    b["_bundle"]["source"]["sha256"] = hashlib.sha256(src.read_bytes()).hexdigest()
+    p.write_text(json.dumps(b))
+    probs, _, _ = bc.fiscal_bundle_problems(tmp_path)
+    assert any("by_attribution/gross/annual_net_at_build_out is missing" in x for x in probs)
+    assert any("gross_reading/annual_net_at_build_out/county is not ordered" in x for x in probs)

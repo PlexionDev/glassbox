@@ -68,7 +68,7 @@ test("every figure the panel shows reads back from the bundle and from validatio
   }
 });
 
-test("no all-levels net anywhere: the panel never reads a sum across levels, and nets exist only inside a reading", () => {
+test("no all-levels net anywhere: the panel never reads a sum across levels, and each reading's net is read from its own stored block", () => {
   for (const abbr of ["pa", "in", "ks"]) {
     const b = bundle(abbr);
     for (const key of Object.keys(b.scenarios)) {
@@ -77,8 +77,8 @@ test("no all-levels net anywhere: the panel never reads a sum across levels, and
       for (const f of figs(v)) assert.doesNotMatch(f.ptr, /sum_across_levels/, `${abbr} ${key}`);
       for (const r of v.readings) for (const x of r.rows) {
         if ("fig" in x.net) {
-          assert.ok(r.isDefault, `${abbr} ${key}: a net only in the reading that stores it`);
-          assert.equal(x.net.fig.ptr, `${v.base}/annual_net_by_level_at_build_out/${x.level}`);
+          assert.equal(x.net.fig.ptr, r.isDefault ? `${v.base}/annual_net_by_level_at_build_out/${x.level}`
+            : v.area === "county" ? `${v.base}/gross_reading/annual_net_at_build_out/${x.level}` : `${v.base}/by_attribution/${r.id}/annual_net_at_build_out/${x.level}`, `${abbr} ${key}`);
           assert.notEqual(x.level, "state");
         }
       }
@@ -100,11 +100,8 @@ test("both readings are shown for every local level; the state shows revenue onl
     assert.ok("fig" in st.revenue);
     for (const x of r.rows.filter((y) => y.level !== "state")) assert.ok("fig" in x.revenue && "fig" in x.costs, `${r.id} ${x.level}`);
   }
-  // the gross reading's net is not stored, so it reads not available rather than being made up
-  const g = v.readings.find((r) => r.id === "gross")!;
-  for (const x of g.rows.filter((y) => y.level !== "state")) assert.ok("text" in x.net && /not available/.test(x.net.text));
-  assert.match(g.netNote ?? "", /default reading only/);
-  assert.equal(v.readings.find((r) => r.id === "net_new")!.netNote, null);
+  // the gross reading's net is stored (from the same draws), so each reading shows a net with its range at every local level
+  for (const r of v.readings) for (const x of r.rows.filter((y) => y.level !== "state")) assert.ok("fig" in x.net, `${r.id} ${x.level} net`);
   for (const s of v.sensitivities) assert.deepEqual(s.rows.find((x) => x.level === "state")!.costs, { text: "not counted" });
   // the reviews' five sensitivities, each labelled
   for (const id of ["marginal_cost", "average_aid", "multi_home_at_market_value", "occupancy", "renter_turnover"]) {
