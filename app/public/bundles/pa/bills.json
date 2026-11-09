@@ -7,6 +7,18 @@
  "floor_caveat": {
   "legal_text": "The floor clause (minimum standards; a more permissive local rule allowed; a conflicting local provision void to the extent of the conflict) is template wording added by project decision D-276, not official text of a library clause: whether it displaces conflicting local rules, and how it applies to home rule charters, is a question for legislative counsel."
  },
+ "mpc_snapshot": {
+  "sections": [
+   "107",
+   "503",
+   "508",
+   "603",
+   "604"
+  ],
+  "sections_text": "107, 503, 508, 603 and 604",
+  "count": 5,
+  "note": "The checks that scan the act read the package's snapshot of the Municipalities Planning Code, which holds five of its sections (sections 107, 503, 508, 603 and 604), not the whole act. A pass on those checks means nothing was found in those sections; other sections of the act were not read."
+ },
  "variants": {
   "adu_default": {
    "kind": "adu",
@@ -467,59 +479,87 @@
    "checks": [
     {
      "check": "cited sections exist in the snapshot",
-     "status": "pass"
+     "status": "pass",
+     "note": "amends MPC 107, MPC 603 (in the 2026-10-18 snapshot); adds MPC 603.2 (not in it)",
+     "scope": "snapshot extract"
     },
     {
      "check": "defined terms defined once and used",
-     "status": "pass"
+     "status": "pass",
+     "note": "3 terms",
+     "scope": "snapshot extract"
     },
     {
      "check": "effective date present; severability per convention",
-     "status": "pass"
+     "status": "pass",
+     "note": "This act shall take effect in 60 days. Severability: no clause, by convention PA:pa_severability_practice (1 Pa.C.S. § 1925 default).",
+     "scope": null
     },
     {
      "check": "source parts carried, or left out with their effect and setting logged",
-     "status": "pass"
+     "status": "pass",
+     "note": "Not carried: MCA 76-2-345 (5) (expands; setting include_adoption_default off); SB 1346 PN 1747 Section 603(l) (current law; no setting).",
+     "scope": null
     },
     {
      "check": "cross-act transplants: definitions and scope",
-     "status": "pass"
+     "status": "pass",
+     "note": "No provision is transplanted from another act.",
+     "scope": null
     },
     {
      "check": "added subsections are free in the amended section",
-     "status": "flag"
+     "status": "flag",
+     "note": "MPC 603(l), the subsection before the new (m), is not in the snapshot's text of MPC 603 (it may hold an extract): confirm (m) is the next letter",
+     "scope": "snapshot extract"
     },
     {
      "check": "terms used are defined (in the bill, the target act or a logged mapping)",
-     "status": "pass"
+     "status": "pass",
+     "note": "2 source-defined terms used, each defined or mapped.",
+     "scope": "snapshot extract"
     },
     {
      "check": "act-wide use of newly defined terms",
-     "status": "pass"
+     "status": "pass",
+     "note": "No other section in the 2026-10-18 snapshot of the MPC uses \"Accessory dwelling unit\", \"Dwelling unit\", \"Recreational vehicle\" (the snapshot may hold an extract of the act).",
+     "scope": "snapshot extract"
     },
     {
      "check": "conflict treatment or adoption default for each mandate",
-     "status": "pass"
+     "status": "pass",
+     "note": "Mandates (by_right_use, ordinance_required, ministerial_deadline) carry floor_clause.",
+     "scope": null
     },
     {
      "check": "reverse cross-references to the amended sections",
-     "status": "flag"
+     "status": "flag",
+     "note": "MPC 503 cites section 107: confirm each still reads correctly with the bill.",
+     "scope": "snapshot extract"
     },
     {
      "check": "each provision maps to a lever or is not modeled with a bias",
-     "status": "pass"
+     "status": "pass",
+     "note": "28 rows (2 for provisions left out); not modeled: covenant_carve_out (bias over), reasonable_regulation (bias over), no_hearing (bias unknown), review_fee (bias over), no_permit_renewals (bias unknown), written_denial (bias unknown), half_house_cap (bias over), height (bias over), setbacks (bias over), passageway (bias over), nonconformity_sprinklers (bias under), utility_fee_relief (bias under), adoption_default (bias over)",
+     "scope": null
     },
     {
      "check": "reach check run",
-     "status": "flag"
+     "status": "flag",
+     "note": "An MPC amendment reaches city of the second class A; city of the third class; borough; incorporated town; township of the first or second class; county of the second through eighth class; home rule municipality (other than first- and second-class cities). Not reached: county of the first class (Philadelphia County (coterminous with the city)). Uncertain: city of the first class (Philadelphia), modeled as not reached (project reading (D-093), not a court decision; whether \"home rule municipality\" brings them in is a question for counsel); city of the second class (Pittsburgh), modeled as not reached (project reading (D-093), not a court decision; whether \"home rule municipality\" brings them in is a question for counsel). Questions for counsel: (1) Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading. (2) Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading.",
+     "scope": null
     },
     {
      "check": "banned words and neutrality (generated wording)",
-     "status": "pass"
+     "status": "pass",
+     "note": "none found",
+     "scope": null
     },
     {
      "check": "number validator (appendix numbers match the run bundle)",
-     "status": "pending"
+     "status": "pending",
+     "note": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)",
+     "scope": null
     }
    ]
   },
@@ -834,63 +874,93 @@
    "checks": [
     {
      "check": "cited sections exist in the snapshot",
-     "status": "pass"
+     "status": "pass",
+     "note": "amends MPC 107 (in the 2026-10-18 snapshot); adds MPC 603.3 (not in it)",
+     "scope": "snapshot extract"
     },
     {
      "check": "defined terms defined once and used",
-     "status": "pass"
+     "status": "pass",
+     "note": "3 terms",
+     "scope": "snapshot extract"
     },
     {
      "check": "effective date present; severability per convention",
-     "status": "pass"
+     "status": "pass",
+     "note": "This act shall take effect in 60 days. Severability: no clause, by convention PA:pa_severability_practice (1 Pa.C.S. § 1925 default).",
+     "scope": null
     },
     {
      "check": "source parts carried, or left out with their effect and setting logged",
-     "status": "pass"
+     "status": "pass",
+     "note": "Not carried: HB 2185 PN 2841 § 602(b) (limits; setting include_planning_agency_review off); HB 2185 PN 2841 § 602(c) (limits; setting include_proof_of_concurrency off); HB 2185 PN 2841 § 602(d) (limits; setting include_population_thresholds off); HB 2185 PN 2841 § 603(b) (expands; setting include_permitting_parity off); HB 2185 PN 2841 § 603(c) (expands; setting include_reasonable_accommodations off); HB 2185 PN 2841 § 603(d) (expands; setting include_administrative_approval off); HB 2185 PN 2841 § 603(f) (expands; setting include_prohibited_exactions off).",
+     "scope": null
     },
     {
      "check": "cross-act transplants: definitions and scope",
-     "status": "flag"
+     "status": "flag",
+     "note": "Transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into the MPC. Flags: \"Application\" is mapped to \"Application for development\" by a logged note only: the text of decision_deadline still says \"application\" (question for counsel); construction: \"this section\" in PN 2841 § 603 referred to that section only; in the new section it also covers parts from PN 2841 § 602 (scope widened: question for counsel). Logged: \"Application\" mapped to MPC 107 \"Application for development\" (the source's 'Application' (a subdivision, zoning permit, building permit or other application to provide the housing) is read as the MPC's 'application for development', which may cover a different set of filings; question for counsel); \"Duplex housing\" carried over; \"Dwelling unit\" carried over; \"Municipality\" mapped to MPC 107 \"Municipality\" (the MPC's own definition applies in place of the source's, which widens and narrows the bill's reach: classes gained, counties of the second through eighth class (county zoning), home rule municipalities and any similar general purpose unit of government later created, which HB 2185's definition does not name; classes lost, cities of the first and second class, which the MPC's definition does not name (reach check)); \"Single-family residence\" carried over; decision_deadline: \"this chapter\" read as \"this section\".",
+     "scope": null
     },
     {
      "check": "added subsections are free in the amended section",
-     "status": "pass"
+     "status": "pass",
+     "note": "the bill adds no subsection to an existing section",
+     "scope": "snapshot extract"
     },
     {
      "check": "terms used are defined (in the bill, the target act or a logged mapping)",
-     "status": "pass"
+     "status": "pass",
+     "note": "5 source-defined terms used, each defined or mapped.",
+     "scope": "snapshot extract"
     },
     {
      "check": "act-wide use of newly defined terms",
-     "status": "pass"
+     "status": "pass",
+     "note": "No other section in the 2026-10-18 snapshot of the MPC uses \"Duplex housing\", \"Single-family residence\", \"Dwelling unit\" (the snapshot may hold an extract of the act).",
+     "scope": "snapshot extract"
     },
     {
      "check": "population and density thresholds match the run",
-     "status": "pass"
+     "status": "pass",
+     "note": "Not carried: the text applies the permission wherever single-family homes are allowed, as the run does.",
+     "scope": null
     },
     {
      "check": "conflict treatment or adoption default for each mandate",
-     "status": "pass"
+     "status": "pass",
+     "note": "Mandates (by_right_use, decision_deadline) carry floor_clause.",
+     "scope": null
     },
     {
      "check": "reverse cross-references to the amended sections",
-     "status": "flag"
+     "status": "flag",
+     "note": "MPC 503 cites section 107: confirm each still reads correctly with the bill.",
+     "scope": "snapshot extract"
     },
     {
      "check": "each provision maps to a lever or is not modeled with a bias",
-     "status": "pass"
+     "status": "pass",
+     "note": "25 rows (7 for provisions left out); not modeled: objective_standards (bias over), parity_with_single_family (bias over), prohibited_regulations_item_1 (bias over), prohibited_regulations_item_2 (bias over), prohibited_regulations_item_3 (bias over), prohibited_regulations_item_4 (bias over), prohibited_regulations_item_5 (bias over), decision_deadline (bias unknown), written_deficiency_list (bias unknown), deemed_approval (bias unknown), permitting_parity (bias over), reasonable_accommodations (bias over), administrative_approval (bias over), prohibited_exactions (bias over)",
+     "scope": null
     },
     {
      "check": "reach check run",
-     "status": "flag"
+     "status": "flag",
+     "note": "An MPC amendment reaches city of the second class A; city of the third class; borough; incorporated town; township of the first or second class; county of the second through eighth class; home rule municipality (other than first- and second-class cities). Not reached: county of the first class (Philadelphia County (coterminous with the city)). Uncertain: city of the first class (Philadelphia), modeled as not reached (project reading (D-093), not a court decision; whether \"home rule municipality\" brings them in is a question for counsel); city of the second class (Pittsburgh), modeled as not reached (project reading (D-093), not a court decision; whether \"home rule municipality\" brings them in is a question for counsel). Questions for counsel: (1) Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading. (2) Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading.",
+     "scope": null
     },
     {
      "check": "banned words and neutrality (generated wording)",
-     "status": "pass"
+     "status": "pass",
+     "note": "none found",
+     "scope": null
     },
     {
      "check": "number validator (appendix numbers match the run bundle)",
-     "status": "pending"
+     "status": "pending",
+     "note": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)",
+     "scope": null
     }
    ]
   },
@@ -1205,63 +1275,93 @@
    "checks": [
     {
      "check": "cited sections exist in the snapshot",
-     "status": "pass"
+     "status": "pass",
+     "note": "amends MPC 107 (in the 2026-10-18 snapshot); adds MPC 603.3 (not in it)",
+     "scope": "snapshot extract"
     },
     {
      "check": "defined terms defined once and used",
-     "status": "pass"
+     "status": "pass",
+     "note": "3 terms",
+     "scope": "snapshot extract"
     },
     {
      "check": "effective date present; severability per convention",
-     "status": "pass"
+     "status": "pass",
+     "note": "This act shall take effect in 60 days. Severability: no clause, by convention PA:pa_severability_practice (1 Pa.C.S. § 1925 default).",
+     "scope": null
     },
     {
      "check": "source parts carried, or left out with their effect and setting logged",
-     "status": "pass"
+     "status": "pass",
+     "note": "Not carried: HB 2185 PN 2841 § 602(b) (limits; setting include_planning_agency_review off); HB 2185 PN 2841 § 602(c) (limits; setting include_proof_of_concurrency off); HB 2185 PN 2841 § 602(d) (limits; setting include_population_thresholds off); HB 2185 PN 2841 § 603(a(7)) (expands; setting include_no_parking_minimums off); HB 2185 PN 2841 § 603(b) (expands; setting include_permitting_parity off); HB 2185 PN 2841 § 603(c) (expands; setting include_reasonable_accommodations off); HB 2185 PN 2841 § 603(d) (expands; setting include_administrative_approval off); HB 2185 PN 2841 § 603(f) (expands; setting include_prohibited_exactions off).",
+     "scope": null
     },
     {
      "check": "cross-act transplants: definitions and scope",
-     "status": "flag"
+     "status": "flag",
+     "note": "Transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into the MPC. Flags: \"Application\" is mapped to \"Application for development\" by a logged note only: the text of decision_deadline still says \"application\" (question for counsel); construction: \"this section\" in PN 2841 § 603 referred to that section only; in the new section it also covers parts from PN 2841 § 602 (scope widened: question for counsel). Logged: \"Application\" mapped to MPC 107 \"Application for development\" (the source's 'Application' (a subdivision, zoning permit, building permit or other application to provide the housing) is read as the MPC's 'application for development', which may cover a different set of filings; question for counsel); \"Duplex housing\" carried over; \"Dwelling unit\" carried over; \"Municipality\" mapped to MPC 107 \"Municipality\" (the MPC's own definition applies in place of the source's, which widens and narrows the bill's reach: classes gained, counties of the second through eighth class (county zoning), home rule municipalities and any similar general purpose unit of government later created, which HB 2185's definition does not name; classes lost, cities of the first and second class, which the MPC's definition does not name (reach check)); \"Single-family residence\" carried over; decision_deadline: \"this chapter\" read as \"this section\".",
+     "scope": null
     },
     {
      "check": "added subsections are free in the amended section",
-     "status": "pass"
+     "status": "pass",
+     "note": "the bill adds no subsection to an existing section",
+     "scope": "snapshot extract"
     },
     {
      "check": "terms used are defined (in the bill, the target act or a logged mapping)",
-     "status": "pass"
+     "status": "pass",
+     "note": "5 source-defined terms used, each defined or mapped.",
+     "scope": "snapshot extract"
     },
     {
      "check": "act-wide use of newly defined terms",
-     "status": "pass"
+     "status": "pass",
+     "note": "No other section in the 2026-10-18 snapshot of the MPC uses \"Duplex housing\", \"Single-family residence\", \"Dwelling unit\" (the snapshot may hold an extract of the act).",
+     "scope": "snapshot extract"
     },
     {
      "check": "population and density thresholds match the run",
-     "status": "pass"
+     "status": "pass",
+     "note": "Not carried: the text applies the permission wherever single-family homes are allowed, as the run does.",
+     "scope": null
     },
     {
      "check": "conflict treatment or adoption default for each mandate",
-     "status": "pass"
+     "status": "pass",
+     "note": "Mandates (by_right_use, decision_deadline) carry floor_clause.",
+     "scope": null
     },
     {
      "check": "reverse cross-references to the amended sections",
-     "status": "flag"
+     "status": "flag",
+     "note": "MPC 503 cites section 107: confirm each still reads correctly with the bill.",
+     "scope": "snapshot extract"
     },
     {
      "check": "each provision maps to a lever or is not modeled with a bias",
-     "status": "pass"
+     "status": "pass",
+     "note": "25 rows (8 for provisions left out); not modeled: objective_standards (bias over), parity_with_single_family (bias over), prohibited_regulations_item_1 (bias over), prohibited_regulations_item_2 (bias over), prohibited_regulations_item_3 (bias over), prohibited_regulations_item_4 (bias over), prohibited_regulations_item_5 (bias over), decision_deadline (bias unknown), written_deficiency_list (bias unknown), deemed_approval (bias unknown), permitting_parity (bias over), reasonable_accommodations (bias over), administrative_approval (bias over), prohibited_exactions (bias over)",
+     "scope": null
     },
     {
      "check": "reach check run",
-     "status": "flag"
+     "status": "flag",
+     "note": "An MPC amendment reaches city of the second class A; city of the third class; borough; incorporated town; township of the first or second class; county of the second through eighth class; home rule municipality (other than first- and second-class cities). Not reached: county of the first class (Philadelphia County (coterminous with the city)). Uncertain: city of the first class (Philadelphia), modeled as not reached (project reading (D-093), not a court decision; whether \"home rule municipality\" brings them in is a question for counsel); city of the second class (Pittsburgh), modeled as not reached (project reading (D-093), not a court decision; whether \"home rule municipality\" brings them in is a question for counsel). Questions for counsel: (1) Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading. (2) Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading.",
+     "scope": null
     },
     {
      "check": "banned words and neutrality (generated wording)",
-     "status": "pass"
+     "status": "pass",
+     "note": "none found",
+     "scope": null
     },
     {
      "check": "number validator (appendix numbers match the run bundle)",
-     "status": "pending"
+     "status": "pending",
+     "note": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)",
+     "scope": null
     }
    ]
   },
@@ -1592,63 +1692,93 @@
    "checks": [
     {
      "check": "cited sections exist in the snapshot",
-     "status": "pass"
+     "status": "pass",
+     "note": "amends MPC 107 (in the 2026-10-18 snapshot); adds MPC 603.3 (not in it)",
+     "scope": "snapshot extract"
     },
     {
      "check": "defined terms defined once and used",
-     "status": "pass"
+     "status": "pass",
+     "note": "4 terms",
+     "scope": "snapshot extract"
     },
     {
      "check": "effective date present; severability per convention",
-     "status": "pass"
+     "status": "pass",
+     "note": "This act shall take effect in 60 days. Severability: no clause, by convention PA:pa_severability_practice (1 Pa.C.S. § 1925 default).",
+     "scope": null
     },
     {
      "check": "source parts carried, or left out with their effect and setting logged",
-     "status": "pass"
+     "status": "pass",
+     "note": "Not carried: HB 2185 PN 2841 § 602(b) (limits; setting include_planning_agency_review off); HB 2185 PN 2841 § 602(c) (limits; setting include_proof_of_concurrency off); HB 2185 PN 2841 § 602(d) (limits; setting include_population_thresholds off); HB 2185 PN 2841 § 603(b) (expands; setting include_permitting_parity off); HB 2185 PN 2841 § 603(c) (expands; setting include_reasonable_accommodations off); HB 2185 PN 2841 § 603(d) (expands; setting include_administrative_approval off); HB 2185 PN 2841 § 603(f) (expands; setting include_prohibited_exactions off).",
+     "scope": null
     },
     {
      "check": "cross-act transplants: definitions and scope",
-     "status": "flag"
+     "status": "flag",
+     "note": "Transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into the MPC. Flags: \"Application\" is mapped to \"Application for development\" by a logged note only: the text of decision_deadline still says \"application\" (question for counsel); construction: \"this section\" in PN 2841 § 603 referred to that section only; in the new section it also covers parts from PN 2841 § 602 (scope widened: question for counsel). Logged: \"Application\" mapped to MPC 107 \"Application for development\" (the source's 'Application' (a subdivision, zoning permit, building permit or other application to provide the housing) is read as the MPC's 'application for development', which may cover a different set of filings; question for counsel); \"Duplex housing\" carried over; \"Dwelling unit\" carried over; \"Municipality\" mapped to MPC 107 \"Municipality\" (the MPC's own definition applies in place of the source's, which widens and narrows the bill's reach: classes gained, counties of the second through eighth class (county zoning), home rule municipalities and any similar general purpose unit of government later created, which HB 2185's definition does not name; classes lost, cities of the first and second class, which the MPC's definition does not name (reach check)); \"Single-family residence\" carried over; \"Triplex housing\" carried over; decision_deadline: \"this chapter\" read as \"this section\".",
+     "scope": null
     },
     {
      "check": "added subsections are free in the amended section",
-     "status": "pass"
+     "status": "pass",
+     "note": "the bill adds no subsection to an existing section",
+     "scope": "snapshot extract"
     },
     {
      "check": "terms used are defined (in the bill, the target act or a logged mapping)",
-     "status": "pass"
+     "status": "pass",
+     "note": "6 source-defined terms used, each defined or mapped.",
+     "scope": "snapshot extract"
     },
     {
      "check": "act-wide use of newly defined terms",
-     "status": "pass"
+     "status": "pass",
+     "note": "No other section in the 2026-10-18 snapshot of the MPC uses \"Duplex housing\", \"Triplex housing\", \"Single-family residence\", \"Dwelling unit\" (the snapshot may hold an extract of the act).",
+     "scope": "snapshot extract"
     },
     {
      "check": "population and density thresholds match the run",
-     "status": "pass"
+     "status": "pass",
+     "note": "Not carried: the text applies the permission wherever single-family homes are allowed, as the run does.",
+     "scope": null
     },
     {
      "check": "conflict treatment or adoption default for each mandate",
-     "status": "pass"
+     "status": "pass",
+     "note": "Mandates (by_right_use, decision_deadline) carry floor_clause.",
+     "scope": null
     },
     {
      "check": "reverse cross-references to the amended sections",
-     "status": "flag"
+     "status": "flag",
+     "note": "MPC 503 cites section 107: confirm each still reads correctly with the bill.",
+     "scope": "snapshot extract"
     },
     {
      "check": "each provision maps to a lever or is not modeled with a bias",
-     "status": "pass"
+     "status": "pass",
+     "note": "26 rows (7 for provisions left out); not modeled: objective_standards (bias over), parity_with_single_family (bias over), prohibited_regulations_item_1 (bias over), prohibited_regulations_item_2 (bias over), prohibited_regulations_item_3 (bias over), prohibited_regulations_item_4 (bias over), prohibited_regulations_item_5 (bias over), decision_deadline (bias unknown), written_deficiency_list (bias unknown), deemed_approval (bias unknown), permitting_parity (bias over), reasonable_accommodations (bias over), administrative_approval (bias over), prohibited_exactions (bias over), building_code_threshold (bias unknown)",
+     "scope": null
     },
     {
      "check": "reach check run",
-     "status": "flag"
+     "status": "flag",
+     "note": "An MPC amendment reaches city of the second class A; city of the third class; borough; incorporated town; township of the first or second class; county of the second through eighth class; home rule municipality (other than first- and second-class cities). Not reached: county of the first class (Philadelphia County (coterminous with the city)). Uncertain: city of the first class (Philadelphia), modeled as not reached (project reading (D-093), not a court decision; whether \"home rule municipality\" brings them in is a question for counsel); city of the second class (Pittsburgh), modeled as not reached (project reading (D-093), not a court decision; whether \"home rule municipality\" brings them in is a question for counsel). Questions for counsel: (1) Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading. (2) Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading.",
+     "scope": null
     },
     {
      "check": "banned words and neutrality (generated wording)",
-     "status": "pass"
+     "status": "pass",
+     "note": "none found",
+     "scope": null
     },
     {
      "check": "number validator (appendix numbers match the run bundle)",
-     "status": "pending"
+     "status": "pending",
+     "note": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)",
+     "scope": null
     }
    ]
   },
@@ -1979,63 +2109,93 @@
    "checks": [
     {
      "check": "cited sections exist in the snapshot",
-     "status": "pass"
+     "status": "pass",
+     "note": "amends MPC 107 (in the 2026-10-18 snapshot); adds MPC 603.3 (not in it)",
+     "scope": "snapshot extract"
     },
     {
      "check": "defined terms defined once and used",
-     "status": "pass"
+     "status": "pass",
+     "note": "4 terms",
+     "scope": "snapshot extract"
     },
     {
      "check": "effective date present; severability per convention",
-     "status": "pass"
+     "status": "pass",
+     "note": "This act shall take effect in 60 days. Severability: no clause, by convention PA:pa_severability_practice (1 Pa.C.S. § 1925 default).",
+     "scope": null
     },
     {
      "check": "source parts carried, or left out with their effect and setting logged",
-     "status": "pass"
+     "status": "pass",
+     "note": "Not carried: HB 2185 PN 2841 § 602(b) (limits; setting include_planning_agency_review off); HB 2185 PN 2841 § 602(c) (limits; setting include_proof_of_concurrency off); HB 2185 PN 2841 § 602(d) (limits; setting include_population_thresholds off); HB 2185 PN 2841 § 603(a(7)) (expands; setting include_no_parking_minimums off); HB 2185 PN 2841 § 603(b) (expands; setting include_permitting_parity off); HB 2185 PN 2841 § 603(c) (expands; setting include_reasonable_accommodations off); HB 2185 PN 2841 § 603(d) (expands; setting include_administrative_approval off); HB 2185 PN 2841 § 603(f) (expands; setting include_prohibited_exactions off).",
+     "scope": null
     },
     {
      "check": "cross-act transplants: definitions and scope",
-     "status": "flag"
+     "status": "flag",
+     "note": "Transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into the MPC. Flags: \"Application\" is mapped to \"Application for development\" by a logged note only: the text of decision_deadline still says \"application\" (question for counsel); construction: \"this section\" in PN 2841 § 603 referred to that section only; in the new section it also covers parts from PN 2841 § 602 (scope widened: question for counsel). Logged: \"Application\" mapped to MPC 107 \"Application for development\" (the source's 'Application' (a subdivision, zoning permit, building permit or other application to provide the housing) is read as the MPC's 'application for development', which may cover a different set of filings; question for counsel); \"Duplex housing\" carried over; \"Dwelling unit\" carried over; \"Municipality\" mapped to MPC 107 \"Municipality\" (the MPC's own definition applies in place of the source's, which widens and narrows the bill's reach: classes gained, counties of the second through eighth class (county zoning), home rule municipalities and any similar general purpose unit of government later created, which HB 2185's definition does not name; classes lost, cities of the first and second class, which the MPC's definition does not name (reach check)); \"Single-family residence\" carried over; \"Triplex housing\" carried over; decision_deadline: \"this chapter\" read as \"this section\".",
+     "scope": null
     },
     {
      "check": "added subsections are free in the amended section",
-     "status": "pass"
+     "status": "pass",
+     "note": "the bill adds no subsection to an existing section",
+     "scope": "snapshot extract"
     },
     {
      "check": "terms used are defined (in the bill, the target act or a logged mapping)",
-     "status": "pass"
+     "status": "pass",
+     "note": "6 source-defined terms used, each defined or mapped.",
+     "scope": "snapshot extract"
     },
     {
      "check": "act-wide use of newly defined terms",
-     "status": "pass"
+     "status": "pass",
+     "note": "No other section in the 2026-10-18 snapshot of the MPC uses \"Duplex housing\", \"Triplex housing\", \"Single-family residence\", \"Dwelling unit\" (the snapshot may hold an extract of the act).",
+     "scope": "snapshot extract"
     },
     {
      "check": "population and density thresholds match the run",
-     "status": "pass"
+     "status": "pass",
+     "note": "Not carried: the text applies the permission wherever single-family homes are allowed, as the run does.",
+     "scope": null
     },
     {
      "check": "conflict treatment or adoption default for each mandate",
-     "status": "pass"
+     "status": "pass",
+     "note": "Mandates (by_right_use, decision_deadline) carry floor_clause.",
+     "scope": null
     },
     {
      "check": "reverse cross-references to the amended sections",
-     "status": "flag"
+     "status": "flag",
+     "note": "MPC 503 cites section 107: confirm each still reads correctly with the bill.",
+     "scope": "snapshot extract"
     },
     {
      "check": "each provision maps to a lever or is not modeled with a bias",
-     "status": "pass"
+     "status": "pass",
+     "note": "26 rows (8 for provisions left out); not modeled: objective_standards (bias over), parity_with_single_family (bias over), prohibited_regulations_item_1 (bias over), prohibited_regulations_item_2 (bias over), prohibited_regulations_item_3 (bias over), prohibited_regulations_item_4 (bias over), prohibited_regulations_item_5 (bias over), decision_deadline (bias unknown), written_deficiency_list (bias unknown), deemed_approval (bias unknown), permitting_parity (bias over), reasonable_accommodations (bias over), administrative_approval (bias over), prohibited_exactions (bias over), building_code_threshold (bias unknown)",
+     "scope": null
     },
     {
      "check": "reach check run",
-     "status": "flag"
+     "status": "flag",
+     "note": "An MPC amendment reaches city of the second class A; city of the third class; borough; incorporated town; township of the first or second class; county of the second through eighth class; home rule municipality (other than first- and second-class cities). Not reached: county of the first class (Philadelphia County (coterminous with the city)). Uncertain: city of the first class (Philadelphia), modeled as not reached (project reading (D-093), not a court decision; whether \"home rule municipality\" brings them in is a question for counsel); city of the second class (Pittsburgh), modeled as not reached (project reading (D-093), not a court decision; whether \"home rule municipality\" brings them in is a question for counsel). Questions for counsel: (1) Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading. (2) Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading.",
+     "scope": null
     },
     {
      "check": "banned words and neutrality (generated wording)",
-     "status": "pass"
+     "status": "pass",
+     "note": "none found",
+     "scope": null
     },
     {
      "check": "number validator (appendix numbers match the run bundle)",
-     "status": "pending"
+     "status": "pending",
+     "note": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)",
+     "scope": null
     }
    ]
   },
@@ -2376,63 +2536,93 @@
    "checks": [
     {
      "check": "cited sections exist in the snapshot",
-     "status": "pass"
+     "status": "pass",
+     "note": "amends MPC 107 (in the 2026-10-18 snapshot); adds MPC 603.3 (not in it)",
+     "scope": "snapshot extract"
     },
     {
      "check": "defined terms defined once and used",
-     "status": "pass"
+     "status": "pass",
+     "note": "5 terms",
+     "scope": "snapshot extract"
     },
     {
      "check": "effective date present; severability per convention",
-     "status": "pass"
+     "status": "pass",
+     "note": "This act shall take effect in 60 days. Severability: no clause, by convention PA:pa_severability_practice (1 Pa.C.S. § 1925 default).",
+     "scope": null
     },
     {
      "check": "source parts carried, or left out with their effect and setting logged",
-     "status": "pass"
+     "status": "pass",
+     "note": "Not carried: HB 2185 PN 2841 § 602(b) (limits; setting include_planning_agency_review off); HB 2185 PN 2841 § 602(c) (limits; setting include_proof_of_concurrency off); HB 2185 PN 2841 § 602(d) (limits; setting include_population_thresholds off); HB 2185 PN 2841 § 603(b) (expands; setting include_permitting_parity off); HB 2185 PN 2841 § 603(c) (expands; setting include_reasonable_accommodations off); HB 2185 PN 2841 § 603(d) (expands; setting include_administrative_approval off); HB 2185 PN 2841 § 603(f) (expands; setting include_prohibited_exactions off).",
+     "scope": null
     },
     {
      "check": "cross-act transplants: definitions and scope",
-     "status": "flag"
+     "status": "flag",
+     "note": "Transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into the MPC. Flags: \"Application\" is mapped to \"Application for development\" by a logged note only: the text of decision_deadline still says \"application\" (question for counsel); construction: \"this section\" in PN 2841 § 603 referred to that section only; in the new section it also covers parts from PN 2841 § 602 (scope widened: question for counsel). Logged: \"Application\" mapped to MPC 107 \"Application for development\" (the source's 'Application' (a subdivision, zoning permit, building permit or other application to provide the housing) is read as the MPC's 'application for development', which may cover a different set of filings; question for counsel); \"Duplex housing\" carried over; \"Dwelling unit\" carried over; \"Municipality\" mapped to MPC 107 \"Municipality\" (the MPC's own definition applies in place of the source's, which widens and narrows the bill's reach: classes gained, counties of the second through eighth class (county zoning), home rule municipalities and any similar general purpose unit of government later created, which HB 2185's definition does not name; classes lost, cities of the first and second class, which the MPC's definition does not name (reach check)); \"Quadplex housing\" carried over; \"Single-family residence\" carried over; \"Triplex housing\" carried over; decision_deadline: \"this chapter\" read as \"this section\".",
+     "scope": null
     },
     {
      "check": "added subsections are free in the amended section",
-     "status": "pass"
+     "status": "pass",
+     "note": "the bill adds no subsection to an existing section",
+     "scope": "snapshot extract"
     },
     {
      "check": "terms used are defined (in the bill, the target act or a logged mapping)",
-     "status": "pass"
+     "status": "pass",
+     "note": "7 source-defined terms used, each defined or mapped.",
+     "scope": "snapshot extract"
     },
     {
      "check": "act-wide use of newly defined terms",
-     "status": "pass"
+     "status": "pass",
+     "note": "No other section in the 2026-10-18 snapshot of the MPC uses \"Duplex housing\", \"Triplex housing\", \"Quadplex housing\", \"Single-family residence\", \"Dwelling unit\" (the snapshot may hold an extract of the act).",
+     "scope": "snapshot extract"
     },
     {
      "check": "population and density thresholds match the run",
-     "status": "pass"
+     "status": "pass",
+     "note": "Not carried: the text applies the permission wherever single-family homes are allowed, as the run does.",
+     "scope": null
     },
     {
      "check": "conflict treatment or adoption default for each mandate",
-     "status": "pass"
+     "status": "pass",
+     "note": "Mandates (by_right_use, decision_deadline) carry floor_clause.",
+     "scope": null
     },
     {
      "check": "reverse cross-references to the amended sections",
-     "status": "flag"
+     "status": "flag",
+     "note": "MPC 503 cites section 107: confirm each still reads correctly with the bill.",
+     "scope": "snapshot extract"
     },
     {
      "check": "each provision maps to a lever or is not modeled with a bias",
-     "status": "pass"
+     "status": "pass",
+     "note": "26 rows (7 for provisions left out); not modeled: objective_standards (bias over), parity_with_single_family (bias over), prohibited_regulations_item_1 (bias over), prohibited_regulations_item_2 (bias over), prohibited_regulations_item_3 (bias over), prohibited_regulations_item_4 (bias over), prohibited_regulations_item_5 (bias over), decision_deadline (bias unknown), written_deficiency_list (bias unknown), deemed_approval (bias unknown), permitting_parity (bias over), reasonable_accommodations (bias over), administrative_approval (bias over), prohibited_exactions (bias over), building_code_threshold (bias unknown)",
+     "scope": null
     },
     {
      "check": "reach check run",
-     "status": "flag"
+     "status": "flag",
+     "note": "An MPC amendment reaches city of the second class A; city of the third class; borough; incorporated town; township of the first or second class; county of the second through eighth class; home rule municipality (other than first- and second-class cities). Not reached: county of the first class (Philadelphia County (coterminous with the city)). Uncertain: city of the first class (Philadelphia), modeled as not reached (project reading (D-093), not a court decision; whether \"home rule municipality\" brings them in is a question for counsel); city of the second class (Pittsburgh), modeled as not reached (project reading (D-093), not a court decision; whether \"home rule municipality\" brings them in is a question for counsel). Questions for counsel: (1) Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading. (2) Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading.",
+     "scope": null
     },
     {
      "check": "banned words and neutrality (generated wording)",
-     "status": "pass"
+     "status": "pass",
+     "note": "none found",
+     "scope": null
     },
     {
      "check": "number validator (appendix numbers match the run bundle)",
-     "status": "pending"
+     "status": "pending",
+     "note": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)",
+     "scope": null
     }
    ]
   },
@@ -2773,63 +2963,93 @@
    "checks": [
     {
      "check": "cited sections exist in the snapshot",
-     "status": "pass"
+     "status": "pass",
+     "note": "amends MPC 107 (in the 2026-10-18 snapshot); adds MPC 603.3 (not in it)",
+     "scope": "snapshot extract"
     },
     {
      "check": "defined terms defined once and used",
-     "status": "pass"
+     "status": "pass",
+     "note": "5 terms",
+     "scope": "snapshot extract"
     },
     {
      "check": "effective date present; severability per convention",
-     "status": "pass"
+     "status": "pass",
+     "note": "This act shall take effect in 60 days. Severability: no clause, by convention PA:pa_severability_practice (1 Pa.C.S. § 1925 default).",
+     "scope": null
     },
     {
      "check": "source parts carried, or left out with their effect and setting logged",
-     "status": "pass"
+     "status": "pass",
+     "note": "Not carried: HB 2185 PN 2841 § 602(b) (limits; setting include_planning_agency_review off); HB 2185 PN 2841 § 602(c) (limits; setting include_proof_of_concurrency off); HB 2185 PN 2841 § 602(d) (limits; setting include_population_thresholds off); HB 2185 PN 2841 § 603(a(7)) (expands; setting include_no_parking_minimums off); HB 2185 PN 2841 § 603(b) (expands; setting include_permitting_parity off); HB 2185 PN 2841 § 603(c) (expands; setting include_reasonable_accommodations off); HB 2185 PN 2841 § 603(d) (expands; setting include_administrative_approval off); HB 2185 PN 2841 § 603(f) (expands; setting include_prohibited_exactions off).",
+     "scope": null
     },
     {
      "check": "cross-act transplants: definitions and scope",
-     "status": "flag"
+     "status": "flag",
+     "note": "Transplanted from 53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841 into the MPC. Flags: \"Application\" is mapped to \"Application for development\" by a logged note only: the text of decision_deadline still says \"application\" (question for counsel); construction: \"this section\" in PN 2841 § 603 referred to that section only; in the new section it also covers parts from PN 2841 § 602 (scope widened: question for counsel). Logged: \"Application\" mapped to MPC 107 \"Application for development\" (the source's 'Application' (a subdivision, zoning permit, building permit or other application to provide the housing) is read as the MPC's 'application for development', which may cover a different set of filings; question for counsel); \"Duplex housing\" carried over; \"Dwelling unit\" carried over; \"Municipality\" mapped to MPC 107 \"Municipality\" (the MPC's own definition applies in place of the source's, which widens and narrows the bill's reach: classes gained, counties of the second through eighth class (county zoning), home rule municipalities and any similar general purpose unit of government later created, which HB 2185's definition does not name; classes lost, cities of the first and second class, which the MPC's definition does not name (reach check)); \"Quadplex housing\" carried over; \"Single-family residence\" carried over; \"Triplex housing\" carried over; decision_deadline: \"this chapter\" read as \"this section\".",
+     "scope": null
     },
     {
      "check": "added subsections are free in the amended section",
-     "status": "pass"
+     "status": "pass",
+     "note": "the bill adds no subsection to an existing section",
+     "scope": "snapshot extract"
     },
     {
      "check": "terms used are defined (in the bill, the target act or a logged mapping)",
-     "status": "pass"
+     "status": "pass",
+     "note": "7 source-defined terms used, each defined or mapped.",
+     "scope": "snapshot extract"
     },
     {
      "check": "act-wide use of newly defined terms",
-     "status": "pass"
+     "status": "pass",
+     "note": "No other section in the 2026-10-18 snapshot of the MPC uses \"Duplex housing\", \"Triplex housing\", \"Quadplex housing\", \"Single-family residence\", \"Dwelling unit\" (the snapshot may hold an extract of the act).",
+     "scope": "snapshot extract"
     },
     {
      "check": "population and density thresholds match the run",
-     "status": "pass"
+     "status": "pass",
+     "note": "Not carried: the text applies the permission wherever single-family homes are allowed, as the run does.",
+     "scope": null
     },
     {
      "check": "conflict treatment or adoption default for each mandate",
-     "status": "pass"
+     "status": "pass",
+     "note": "Mandates (by_right_use, decision_deadline) carry floor_clause.",
+     "scope": null
     },
     {
      "check": "reverse cross-references to the amended sections",
-     "status": "flag"
+     "status": "flag",
+     "note": "MPC 503 cites section 107: confirm each still reads correctly with the bill.",
+     "scope": "snapshot extract"
     },
     {
      "check": "each provision maps to a lever or is not modeled with a bias",
-     "status": "pass"
+     "status": "pass",
+     "note": "26 rows (8 for provisions left out); not modeled: objective_standards (bias over), parity_with_single_family (bias over), prohibited_regulations_item_1 (bias over), prohibited_regulations_item_2 (bias over), prohibited_regulations_item_3 (bias over), prohibited_regulations_item_4 (bias over), prohibited_regulations_item_5 (bias over), decision_deadline (bias unknown), written_deficiency_list (bias unknown), deemed_approval (bias unknown), permitting_parity (bias over), reasonable_accommodations (bias over), administrative_approval (bias over), prohibited_exactions (bias over), building_code_threshold (bias unknown)",
+     "scope": null
     },
     {
      "check": "reach check run",
-     "status": "flag"
+     "status": "flag",
+     "note": "An MPC amendment reaches city of the second class A; city of the third class; borough; incorporated town; township of the first or second class; county of the second through eighth class; home rule municipality (other than first- and second-class cities). Not reached: county of the first class (Philadelphia County (coterminous with the city)). Uncertain: city of the first class (Philadelphia), modeled as not reached (project reading (D-093), not a court decision; whether \"home rule municipality\" brings them in is a question for counsel); city of the second class (Pittsburgh), modeled as not reached (project reading (D-093), not a court decision; whether \"home rule municipality\" brings them in is a question for counsel). Questions for counsel: (1) Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading. (2) Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading.",
+     "scope": null
     },
     {
      "check": "banned words and neutrality (generated wording)",
-     "status": "pass"
+     "status": "pass",
+     "note": "none found",
+     "scope": null
     },
     {
      "check": "number validator (appendix numbers match the run bundle)",
-     "status": "pending"
+     "status": "pending",
+     "note": "runs at PDF export (Rules Gate R14 validator, tools/brief_check.py)",
+     "scope": null
     }
    ]
   }

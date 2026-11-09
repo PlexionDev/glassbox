@@ -60,8 +60,8 @@ export function OutputsPage() {
   useEffect(() => {
     const r = fetchReader(`${BASE}bundles`);
     const pa = (f: string) => r.json(`pa/${f}`);
-    Promise.all([pa("workspace.json"), pa("history.json"), pa("answers.json"), r.json("accuracy.json"), pa("levers.json"), pa("bills.json"), pa("places/state/42.json"), pa("fiscal.json")])
-      .then(([ws, hist, ans, acc, lv, bills, stplace, fiscal]) => setBase({ ws, hist, ans, acc, lv, bills, stplace, fiscal } as Base)).catch((e: unknown) => setErr(String(e)));
+    Promise.all([pa("workspace.json"), pa("history.json"), pa("answers.json"), r.json("accuracy.json"), pa("levers.json"), pa("bills.json"), pa("places/state/42.json"), pa("fiscal.json"), pa("districts/draws.json")])
+      .then(([ws, hist, ans, acc, lv, bills, stplace, fiscal, pair]) => setBase({ ws, hist, ans, acc, lv, bills, stplace, fiscal, pair } as Base)).catch((e: unknown) => setErr(String(e)));
     pa(placeFile(view.geo)).then(setPlace).catch((e: unknown) => setErr(String(e)));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 

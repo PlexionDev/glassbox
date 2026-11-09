@@ -254,6 +254,7 @@ html { scroll-padding-top: 150px; }
 .ws-row-med { fill: var(--ws-median); }
 .ws-row-mark { fill: var(--ws-acc-out); }
 .ws-acc-in .ws-row-mark { fill: var(--ws-acc-in); }
+.ws-acc-na .ws-row-mark { fill: var(--hero-ink-soft); }
 .ws-cmp { margin-bottom: 8px; }
 .ws-chain { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 5px; font-size: 13.5px; }
 .ws-chain li { display: grid; grid-template-columns: minmax(160px, 38%) 1fr; gap: 8px; }
@@ -295,6 +296,7 @@ html { scroll-padding-top: 150px; }
 .ws-signal-dot { fill: var(--ws-median); }
 .ws-signal-zero { stroke: var(--hero-ink-soft); stroke-width: 1; }
 .ws-signal-band { fill: var(--ws-gap); }
+.ws-signal-break { stroke: var(--hero-ink-soft); stroke-width: 1; stroke-dasharray: 3 3; }
 .ws-market-caution { margin-top: 4px; }
 @media (max-width: 980px) {
   .ws-signal-grid { grid-template-columns: minmax(0, 1fr); }

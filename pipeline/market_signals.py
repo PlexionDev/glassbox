@@ -17,7 +17,8 @@ What:   fetch    downloads, through pipeline.http (the terms and robots guard of
                    - nrs_months_supply_extract.csv: month, months' supply of new houses for sale at the current sales
                      rate, seasonally adjusted, United States, as published (Monthly sheet). From 1990 on.
         build    reads the committed extracts (never the raw files) and writes app/public/bundles/market.json: each
-                 signal's latest value and period, its history, one plain sentence on what it has historically signalled,
+                 signal's latest value and period, its history, the periods where a spliced series changes survey question
+                 (breaks), one plain sentence on what it has moved with in the past (no tested lead is claimed),
                  the caution, and each source's licence, terms and file checksum. Deterministic: the same extracts give
                  the same bytes, so `make data` (offline) rebuilds the committed bundle exactly.
 Why:    Context beside the economy choice, so a staffer can see current lending and supply conditions while choosing
@@ -64,12 +65,15 @@ SPLICES = {
 # Plain words shown on screen. No figure appears in these texts except years (R14: tools/brief_check.py).
 TEXT = {
     "label": "Market conditions now",
-    "about": ("Two public national signals that have moved ahead of past housing turns, shown as published with their dates. "
-              "They are context, not a forecast. Glassbox does not forecast the housing cycle and does not read these signals "
-              "to pick an economy: you choose the economy above."),
-    "caution": ("These signals have warned early before: banks tightened lending standards and the months' supply of new homes "
-                "for sale rose around 2006 to 2007. But they have also misled: a national credit gauge looked loose for years "
-                "before the 2006 turn. They are context, not a forecast."),
+    "about": ("Two public national signals on lending and on new homes for sale, shown as published with their dates. "
+              "They are context, not a forecast: Glassbox has not tested whether either one moves ahead of housing turns. "
+              "Glassbox does not forecast the housing cycle and does not read these signals to pick an economy: you choose "
+              "the economy above."),
+    "caution": ("These signals moved with the last major turn: banks tightened lending standards and the months' supply of new "
+                "homes for sale rose around 2006 to 2007. But they have also misled: a national credit gauge looked loose for "
+                "years before the 2006 turn, and a county relation between construction-lending tightening and permits, fitted "
+                "on 2006 to 2019, did worse than no relation at all in 2020 to 2024, when lenders tightened while permits rose. "
+                "No lead time and no record of false alarms has been tested for any of them. They are context, not a forecast."),
     "not_shown_rule": "A source is left out when its terms are not clearly open for downstream use, including commercial use.",
 }
 SIGNALS = [
@@ -77,26 +81,29 @@ SIGNALS = [
      "title": "Banks tightening standards for residential mortgages",
      "unit": "net percent of banks", "unit_long": "net percent of banks tightening (share tightening minus share easing)",
      "period": "quarter",
-     "meaning": ("When more banks tighten mortgage standards than ease them, fewer buyers qualify; sustained tightening has "
-                 "come with weaker home sales and building."),
-     "series_note": ("One line from three survey questions: all mortgage loans to early 2007, prime mortgages to 2014, then "
-                     "GSE-eligible mortgages. The question changed in 2007 and 2015, so levels across those breaks are not "
-                     "strictly comparable.")},
+     "meaning": ("When more banks tighten mortgage standards than ease them, fewer buyers qualify. Tightening came with weaker "
+                 "home sales and building around 2006 to 2007; whether it moves ahead of a turn, and how often it moved "
+                 "without one, has not been tested here."),
+     "series_note": ("Three survey questions in turn: all mortgage loans to early 2007, prime mortgages to 2014, then "
+                     "GSE-eligible mortgages. The question changed in 2007 and 2015, so the chart draws each question as its "
+                     "own segment, with a break at each change; levels across a break are not strictly comparable.")},
     {"id": "sloos_construction", "group": "a", "source": SLOOS_ID, "signal": "construction",
      "title": "Banks tightening standards for construction and land development loans",
      "unit": "net percent of banks", "unit_long": "net percent of banks tightening (share tightening minus share easing)",
      "period": "quarter",
      "meaning": ("When more banks tighten standards for construction and land loans than ease them, builders find it harder "
-                 "to finance new projects; sustained tightening has come before and during falls in building."),
-     "series_note": ("One line from two survey questions: all commercial real estate loans to 2013, then construction and land "
-                     "development loans. The question changed in 2013, so levels across that break are not strictly "
-                     "comparable.")},
+                 "to finance new projects. Tightening came with the fall in building from 2007 to 2009, but a county relation "
+                 "fitted to it on 2006 to 2019 did worse than no relation at all in 2020 to 2024; no lead time has been tested."),
+     "series_note": ("Two survey questions in turn: all commercial real estate loans to 2013, then construction and land "
+                     "development loans. The question changed in 2013, so the chart draws each question as its own segment, "
+                     "with a break at the change; levels across the break are not strictly comparable.")},
     {"id": "nrs_months_supply", "group": "b", "source": NRS_ID,
      "title": "Months' supply of new homes for sale",
      "unit": "months", "unit_long": "months it would take to sell the new homes for sale at the current sales pace (seasonally adjusted)",
      "period": "month",
-     "meaning": ("A rising months' supply means new homes are selling more slowly than they are being offered; high readings "
-                 "have come before builders cut back on starting new homes."),
+     "meaning": ("A rising months' supply means new homes are selling more slowly than they are being offered. High readings "
+                 "came with builders cutting back on new homes from 2006 to 2009; whether they move ahead of cutbacks, and "
+                 "how often they rose without one, has not been tested here."),
      "series_note": "United States, seasonally adjusted. The latest months are first estimates and are revised in later releases."},
 ]
 SOURCES = {
@@ -233,6 +240,14 @@ def history_for(sig: dict, sloos: list[dict], nrs: list[dict]) -> list[list]:
     return [[r["month"], float(r["value"])] for r in nrs]
 
 
+def breaks_for(sig: dict, sloos: list[dict]) -> list[dict]:
+    """Where a spliced signal changes survey question: the first period of each later series (empty for unspliced)."""
+    if sig["source"] != SLOOS_ID:
+        return []
+    rows = [r for r in sloos if r["signal"] == sig["signal"]]
+    return [{"period": b["quarter"], "series": b["series"]} for a, b in zip(rows, rows[1:]) if a["series"] != b["series"]]
+
+
 def bundle_doc() -> dict:
     """The bundle as a value, from the committed extracts only."""
     sloos, nrs = read_csv(SLOOS_EXTRACT), read_csv(NRS_EXTRACT)
@@ -247,6 +262,7 @@ def bundle_doc() -> dict:
                         "latest": {"period": h[-1][0], "value": h[-1][1]},
                         "first": h[0][0],
                         "series_codes": list(dict.fromkeys(series)),
+                        "breaks": breaks_for(s, sloos),
                         "history": h})
     doc = {
         "_bundle": {

@@ -1,7 +1,10 @@
 // Market context tab (track B, D-193; Paul 2026-10-18: a tab within the state and district views, not a page of its own).
-// Shows one state's current readings from four open sources, and a district's metro where one maps cleanly, read from
+// Shows one state's current readings from open sources, and a district's metro where one maps cleanly, read from
 // public/pulse/pulse.json (pipeline/sentiment/panel.py). Context only: no reading enters any estimate unless a
 // pre-registered test adopts it. Masked states (D-157) are absent from the data file, so they get no tab (hasMarketContext).
+// The two survey estimates in the file (Household Pulse, Survey of Consumer Expectations) are not shown here: the file
+// carries no sampling error for either, and the Pulse reading is one old survey cycle, so neither belongs in a list of
+// current readings; the tab says so and gives each one's data date (D-361).
 import { useEffect, useState } from "react";
 
 type Reading = { value: number | null; date: string; source: string; change_1y_points?: number | null; change_pct?: number | null; scope?: string; note?: string; article?: string };
@@ -19,6 +22,22 @@ const LABELS: Record<string, string> = {
   behind_on_housing_payments: "Adults behind on rent or mortgage (%)",
   article_views: "Wikipedia article views, last 12 months",
 };
+
+/** Survey estimates left out of the current readings: no sampling error in the file (and, for the Pulse, an old cycle). */
+export const NOT_SHOWN_SURVEYS: Record<string, string> = {
+  behind_on_housing_payments: "the Household Pulse reading of adults behind on rent or mortgage",
+  expected_home_price_change: "the Survey of Consumer Expectations reading of expected home price change",
+};
+/** On-screen text has no en or em dashes (the file's label carries one). */
+const nodash = (t: string) => t.replace(/\s*[\u2013\u2014]\s*/g, ": ");
+const shown = (row: Row): Row => ({ ...row, readings: Object.fromEntries(Object.entries(row.readings).filter(([k]) => !(k in NOT_SHOWN_SURVEYS))) });
+function surveysLeftOut(rows: Row[]): string | null {
+  const parts = Object.entries(NOT_SHOWN_SURVEYS).flatMap(([k, what]) => {
+    const r = rows.map((x) => x.readings[k]).find((x) => x);
+    return r ? [`${what} (data ${r.date})`] : [];
+  });
+  return parts.length ? `Not shown here: ${parts.join(" and ")}. Both are survey estimates whose sampling error is not in the data file, and the Household Pulse reading is a single survey cycle that ended in 2024, so neither is shown as a current reading.` : null;
+}
 
 let cache: Promise<PulseDoc> | null = null;
 /** The panel file, fetched once per page from this site's own origin. */
@@ -69,24 +88,26 @@ export function MarketContext({ doc, stateFips, chamber, district }: { doc: Puls
   if (!st) return null;
   const code = chamber && district ? doc.district_metros.by_state[stateFips]?.[chamber]?.[district] : undefined;
   const metro = code ? doc.metros.find((m) => m.cbsa === code) : undefined;
-  const used = new Set([...Object.values(st.readings), ...Object.values(metro?.readings ?? {})].map((r) => r.source));
+  const left = surveysLeftOut([st, ...(metro ? [metro] : [])]);
+  const used = new Set([...Object.values(shown(st).readings), ...Object.values(metro ? shown(metro).readings : {})].map((r) => r.source));
   return (
     <div className="market-context">
-      <p className="notice pulse-label"><strong>{doc.label}.</strong> {doc.about}</p>
+      <p className="notice pulse-label"><strong>{nodash(doc.label)}.</strong> {nodash(doc.about.replace(/from four open sources/, "from open sources"))}</p>
       <h3>{st.name}</h3>
-      <Readings row={st} sources={doc.sources} />
-      {district && (metro ? <><h3>{metro.name} (metro area)</h3><Readings row={metro} sources={doc.sources} /></>
+      <Readings row={shown(st)} sources={doc.sources} />
+      {left && <p className="text-note" data-surveys-left-out="true">{left}</p>}
+      {district && (metro ? <><h3>{metro.name} (metro area)</h3><Readings row={shown(metro)} sources={doc.sources} /></>
         : <p className="text-small">No metro area shown for this district: {doc.district_metros.rule}, and this district does not.</p>)}
       <h3>Sources and attribution</h3>
       <ul className="pulse-sources">
         {Object.entries(doc.sources).filter(([id]) => used.has(id)).map(([id, s]) => (
           <li key={id}>
-            <strong>{s.publisher}</strong> — {s.used_in_forecast ? "used in the forecast" : "not used in the forecast"}. {s.attribution_in_file ?? s.attribution}{" "}
+            <strong>{s.publisher}</strong>: {s.used_in_forecast ? "used in the forecast" : "not used in the forecast"}. {s.attribution_in_file ?? s.attribution}{" "}
             <a href={s.terms}>Terms</a>. <span className="mono">Vintage {s.vintage}; manifest SHA-256 {s.manifest_sha256}</span>
           </li>
         ))}
       </ul>
-      <p className="text-note">Units: {Object.entries(doc.units).filter(([k]) => k in LABELS).map(([k, u]) => `${LABELS[k]}: ${u}`).join(". ")}.</p>
+      <p className="text-note">Units: {Object.entries(doc.units).filter(([k]) => k in LABELS && !(k in NOT_SHOWN_SURVEYS)).map(([k, u]) => `${LABELS[k]}: ${u}`).join(". ")}.</p>
     </div>
   );
 }

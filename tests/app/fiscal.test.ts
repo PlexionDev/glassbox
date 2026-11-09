@@ -8,8 +8,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { FISCAL_STATES, FISCAL_TEXT, LEVELS, fiscalView, get, parseFiscal, scenarioFor, type Cell, type FCite, type FiscalBundle, type FiscalView } from "../../app/lib/fiscal.ts";
-import { BANNED, checkDoc, docHtml, figuresOf } from "../../app/lib/outputs/doc.ts";
+import { FISCAL_STATES, FISCAL_TEXT, LEVELS, fiscalView, get, isMiddle, marketValueSchool, parseFiscal, scenarioFor, signRows, signSentence, type Cell, type FCite, type FiscalBundle, type FiscalView } from "../../app/lib/fiscal.ts";
+import { BANNED, checkDoc, docHtml, figuresOf, segsText, type Seg } from "../../app/lib/outputs/doc.ts";
 import { generate, makeCtx, type DocKind } from "../../app/lib/outputs/generate.ts";
 import type { Geo, PolicyId } from "../../app/lib/workspace.ts";
 import { bundles, CSS } from "../../app/scripts/build-outputs.ts";
@@ -174,8 +174,10 @@ test("the district report, memo and research paper include the Public budgets se
     assert.match(t, /every occupant counted/i);
     assert.match(t, /State government[^|]*?not counted/);
     if (kind === "memo") {
-      const tables = d.blocks.filter((b) => b.b === "table" && b.name.startsWith("public-budgets"));
-      assert.equal(tables.length, 1, "memo: one short table");
+      // D-361: both readings with their own net, one short table each (a seven-column table does not fit a page)
+      const tables = d.blocks.filter((b) => b.b === "table" && b.name.startsWith("public-budgets")) as Extract<(typeof d.blocks)[number], { b: "table" }>[];
+      assert.deepEqual(tables.map((x) => x.name), ["public-budgets-net-new", "public-budgets-gross"], "memo: one table per reading");
+      for (const x of tables) assert.ok(x.head.includes("Net for this level"), `${x.name}: has its net`);
       assert.match(t, new RegExp(FISCAL_TEXT.memoLine.slice(0, 60).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     } else {
       assert.match(t, /consistency check, not validation/i);
@@ -191,4 +193,66 @@ test("the district report, memo and research paper include the Public budgets se
   const { c, d } = doc({ kind: "state", id: null }, "hb2185", "report", { homes_per_lot: 3 });
   assert.ok(c.yours);
   assert.match(text(docHtml(d, CSS)), /public budget figures are for the official settings only/);
+});
+
+// ---------------------------------------------------------------- D-361: range label, sign, biases, cautions
+
+test("fiscal ranges are labelled ranges under the stated assumptions, never 80% ranges, on the panel and in the documents", () => {
+  const panel = readFileSync(join(ROOT, "app/src/components/FiscalPanel.tsx"), "utf8");
+  for (const line of panel.split("\n").filter((l) => /<caption>|<summary>/.test(l))) assert.doesNotMatch(line, /80% range/, line.trim().slice(0, 80));
+  assert.match(FISCAL_TEXT.range, /range under the stated assumptions/);
+  for (const geo of [{ kind: "state", id: null }, { kind: "county", id: "42003" }] as Geo[]) for (const kind of ["report", "memo", "paper"] as DocKind[]) {
+    const { d } = doc(geo, "hb2185", kind);
+    const caps = d.blocks.filter((b) => b.b === "table" && b.name.startsWith("public-budgets")).map((b) => segsText((b as { caption: Seg[] }).caption));
+    assert.ok(caps.length > 0);
+    for (const c of caps) { assert.doesNotMatch(c, /80% range/, c); }
+    assert.ok(caps.some((c) => /range under the stated assumptions/.test(c)), `${kind} ${geo.kind}`);
+  }
+});
+
+test("the sign table: each local net in both stored readings, and the flip named where the stored ranges show it", () => {
+  const b = parseFiscal(JSON.parse(readFileSync(join(ROOT, "app/public/bundles/pa/fiscal.json"), "utf8")));
+  const v = fiscalView(b, "hb2185", { kind: "state", id: null }, "Pennsylvania") as FiscalView;
+  const rows = signRows(v);
+  assert.deepEqual(rows.map((r) => r.level), ["county", "municipality", "school_district"]);
+  for (const r of rows) {
+    const d = (r.def as { fig: FCite }).fig.q, g = (r.gross as { fig: FCite }).fig.q;
+    assert.equal(r.flips, (d[0] > 0 && g[2] < 0) || (d[2] < 0 && g[0] > 0));
+  }
+  // stored values: the county net is wholly positive in the default reading and wholly negative in the gross reading
+  const county = rows.find((r) => r.level === "county")!;
+  assert.equal(county.defSign, "positive"); assert.equal(county.grossSign, "negative"); assert.ok(county.flips);
+  assert.match(signSentence(rows), /sign changes with the share for county government and municipalities/);
+  // current law counts every home in full: no sign table, and a sentence that says why
+  const cur = fiscalView(b, "current", { kind: "state", id: null }, "Pennsylvania") as FiscalView;
+  assert.deepEqual(signRows(cur), []);
+  assert.match(signSentence([]), /current-law homes are counted in full/);
+  for (const kind of ["report", "paper"] as DocKind[]) assert.ok(doc({ kind: "state", id: null }, "hb2185", kind).d.blocks.some((x) => x.b === "table" && x.name === "public-budgets-sign"), kind);
+});
+
+test("the bias list names the items in the policy's favour, the items against it, and says no overall direction can be stated", () => {
+  assert.ok(FISCAL_TEXT.biasesHigh.length >= 4 && FISCAL_TEXT.biasesLow.length >= 4);
+  const high = FISCAL_TEXT.biasesHigh.join(" ");
+  for (const w of [/Capital costs left out/, /State costs left out/, /wholly new/, /One share for every level/]) assert.match(high, w);
+  assert.match(FISCAL_TEXT.biasesOverall, /none can be stated/);
+  const t = text(docHtml(doc({ kind: "state", id: null }, "hb2185", "report").d, CSS));
+  assert.match(t, /in the policy's favour/); assert.match(t, /Overall direction: none can be stated/);
+});
+
+test("missing-middle scenarios carry the likely-high caveat into the dollars; the valuation note and the school sign under market value", () => {
+  const b = parseFiscal(JSON.parse(readFileSync(join(ROOT, "app/public/bundles/pa/fiscal.json"), "utf8")));
+  assert.ok(isMiddle(b, "hb2185") && isMiddle(b, "missing_middle_benchmark"));
+  assert.ok(!isMiddle(b, "hb2186") && !isMiddle(b, "current_law"));
+  assert.match(text(docHtml(doc({ kind: "county", id: "42003" }, "hb2185", "memo").d, CSS)), /Missing-middle home counts likely run high/);
+  assert.doesNotMatch(text(docHtml(doc({ kind: "county", id: "42003" }, "hb2186", "memo").d, CSS)), /Missing-middle home counts likely run high/);
+  assert.match(FISCAL_TEXT.valuation, /opposite of the supply model's own condition/);
+  const v = fiscalView(b, "hb2185", { kind: "state", id: null }, "Pennsylvania") as FiscalView;
+  const mv = marketValueSchool(b, v)!;
+  assert.ok(mv.revenue.q[1] > mv.costs.q[1] && mv.net.q[1] < 0 && mv.changes, "stored: the school net's sign changes with the valuation");
+  assert.match(text(docHtml(doc({ kind: "state", id: null }, "hb2185", "report").d, CSS)), /school net's sign changes with the valuation basis/);
+  // the stored cautions say the same, so the paper's "Cautions as stored" carries them
+  assert.ok(b.cautions.some((x) => /range under the stated assumptions/.test(x)));
+  assert.ok(b.cautions.some((x) => /opposite of the supply model's own condition/.test(x)));
+  assert.ok(b.cautions.some((x) => /Missing-middle scenarios/.test(x)));
+  assert.ok(b.cautions.some((x) => /no overall direction can be stated/.test(x)));
 });

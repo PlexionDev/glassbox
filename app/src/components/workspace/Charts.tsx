@@ -2,10 +2,12 @@
  * Results charts (docs/GLASSBOX-DASHBOARD-SPEC.md Section 8.4; Phase F): small SVG charts that draw stored figures only.
  *   - BandChart: lines by year, each with its own 80% band (fan chart; policy against the current path);
  *   - RangeRows: one row per item, its 80% range as a bar and its median as a mark, on one scale (economies, building
- *     types, two policies side by side, accuracy rows with the actual outcome as a second mark);
+ *     types, two policies side by side, accuracy rows with the actual outcome as a second mark, coloured by the
+ *     published inside flag when the row passes one: lib/chartMarks.ts);
  *   - Tornado: the precomputed sensitivity panel, each assumption's median at the low and high end of its range.
  * Every chart is followed by, or labelled with, its numbers for screen readers. Geometry only; look in theme/workspace.css.
  */
+import { insideClass } from "../../../lib/chartMarks.ts";
 import { formatCount } from "../../../lib/stats.ts";
 
 type Q = [number, number, number];
@@ -35,7 +37,10 @@ export function BandChart({ title, years, lines }: { title: string; years: numbe
   );
 }
 
-export interface RangeRow { label: string; q: Q | null; note?: string; mark?: number | null; markLabel?: string; cls?: string; src?: string; highlight?: boolean }
+export interface RangeRow { label: string; q: Q | null; note?: string; mark?: number | null; markLabel?: string; cls?: string; src?: string; highlight?: boolean;
+  /** Accuracy rows: the published flag for whether the actual outcome fell inside the 80% range (null: not published). When given, it sets the mark's colour class, so a mark is never drawn as outside when the record says inside. */
+  inside?: boolean | null }
+
 export function RangeRows({ title, rows, ownScale = false }: { title: string; rows: RangeRow[]; ownScale?: boolean }) {
   const max = niceMax(Math.max(1, ...rows.flatMap((r) => [r.q?.[2] ?? 0, r.mark ?? 0])));
   return (
@@ -44,7 +49,7 @@ export function RangeRows({ title, rows, ownScale = false }: { title: string; ro
         const m = ownScale ? niceMax(Math.max(1, r.q?.[2] ?? 0, r.mark ?? 0)) : max;
         const sx = (v: number) => `${(Math.max(0, v) / m) * 100}`;
         return (
-          <div key={r.label} role="row" className={`ws-row ${r.cls ?? ""} ${r.highlight ? "ws-row-on" : ""}`}>
+          <div key={r.label} role="row" className={`ws-row ${r.inside !== undefined ? insideClass(r.inside) : r.cls ?? ""} ${r.highlight ? "ws-row-on" : ""}`} data-inside={r.inside === undefined ? undefined : String(r.inside)}>
             <span role="rowheader" className="ws-row-label">{r.label}</span>
             <span role="cell" className="ws-row-bar">
               {r.q ? (

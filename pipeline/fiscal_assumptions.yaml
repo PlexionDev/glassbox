@@ -11,7 +11,11 @@ parameters:
       (Mast 2023, Journal of Urban Economics 133:103383; Bratu, Harjunen and Saarimaa 2023, Journal of Urban Economics
       133:103528; both in validation/evidence/k12_w6_rent_price.json). Neither reports the share of a chain that ends in a
       resident new to a county, so the range is assumed: the costs of residents already in the county were already being
-      paid. The gross figure (share 1) is kept beside it as an upper bound on costs.
+      paid. The gross figure (share 1) is kept beside it as an upper bound on costs. The sign of a local net can turn on
+      this share: a net that is positive over the assumed range can be negative at share 1. Nets at single shares inside
+      the range are not stored. The same share is applied at the municipal and school levels, although a move between
+      two municipalities or school districts inside one county is new to the one it moves into, so those costs lean low
+      in the default reading.
   new_resident_share_state:
     label: assumed
     distribution: {type: triangular, min: 0.10, mode: 0.26, max: 0.50}

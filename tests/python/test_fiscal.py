@@ -317,12 +317,30 @@ def test_no_banned_words_or_dashes_in_fiscal_text():
         assert "\u2014" not in text and "\u2013" not in text, f
 
 
-# D-358: the gross reading's yearly net per local level was added; every value stored before it is unchanged.
-# SHA-256 of the canonical JSON (sorted keys, compact) of validation/fiscal/fiscal_<fips>.json as committed at 3c7ba2bf.
-OLD_CANON_SHA = {
-    "42": "47fddfc963aed00b82f451bfe037f9b9d66a5b377fc2a9f00a8233301644eb6b",
-    "18": "1e2021baf346977c9b582fe2f5b3015e5b87263f9ce8249bdebc0df0cc28721b",
-    "20": "d04ebf575aa2952e10d91af6c7bc7cbae547e5dd171536f20262601bbbf0968a",
+def _numbers(out: dict, path: str = ""):
+    """Every value that is not text, with its JSON Pointer, in key order: the calculated content of an output."""
+    if isinstance(out, dict):
+        for k in sorted(out):
+            yield from _numbers(out[k], f"{path}/{k}")
+    elif isinstance(out, list):
+        for i, v in enumerate(out):
+            yield from _numbers(v, f"{path}/{i}")
+    elif not isinstance(out, str):
+        yield [path, out]
+
+
+def _numbers_sha(out: dict) -> str:
+    import hashlib
+    return hashlib.sha256(json.dumps(list(_numbers(out)), separators=(",", ":")).encode()).hexdigest()
+
+
+# D-358: the gross reading's yearly net per local level was added; every value stored before it is unchanged. Pinned at
+# 3c7ba2bf as a hash of the whole file; since D-361 changed caution and assumption wording only, the pin is on every
+# value that is not text (pointer and value), read from validation/fiscal/fiscal_<fips>.json as committed at c66453e4.
+OLD_NUMBERS_SHA = {
+    "42": "ec7fc76f2f7733d71fb8c7841633434a5c3933fc00260fe4fcd661b488d318f1",
+    "18": "a49feab281f14210f1f0ea04c1cd77d56c13389a1bb4412febf32c9c7cbe57b5",
+    "20": "bda8935184e9064f56deda2d1b00f2fa67de1db031d101eec3cde14b93340451",
 }
 
 
@@ -337,10 +355,43 @@ def _strip_gross_net(out: dict) -> dict:
 
 @pytest.mark.parametrize("st", ["42", "18", "20"])
 def test_existing_values_unchanged_by_gross_net(st):
-    import hashlib
     out = _strip_gross_net(json.loads((ROOT / f"validation/fiscal/fiscal_{st}.json").read_text()))
-    canon = json.dumps(out, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
-    assert hashlib.sha256(canon).hexdigest() == OLD_CANON_SHA[st]
+    assert _numbers_sha(out) == OLD_NUMBERS_SHA[st]
+
+
+# D-361: the cautions (pipeline/fiscal.py CAUTIONS) and the assumption wording (pipeline/fiscal_assumptions.yaml) changed;
+# every calculated number is byte-identical. Pinned: every value that is not text, with its pointer, in
+# validation/fiscal/fiscal_<fips>.json as committed at c66453e4 (before the wording change).
+NUMBERS_SHA_C66453E4 = {
+    "42": "0ddf2a52a403befb7e2de9c4db8b301e65d428d13a597a2c06e76393b4b03abc",
+    "18": "a2262c39868ba5c396cbb8b8bd22d273084e282d594561623702bf5ad3ba3910",
+    "20": "d12dbd82f3a0888f493a8caf7b5565fec50b663a4919976aed0572a7a3536892",
+}
+
+
+@pytest.mark.parametrize("st", ["42", "18", "20"])
+def test_wording_change_leaves_every_number_identical(st):
+    out = json.loads((ROOT / f"validation/fiscal/fiscal_{st}.json").read_text())
+    assert _numbers_sha(out) == NUMBERS_SHA_C66453E4[st]
+
+
+def test_numbers_pin_sees_a_changed_number_and_ignores_text():
+    out = json.loads((ROOT / "validation/fiscal/fiscal_20.json").read_text())
+    base = _numbers_sha(out)
+    out["cautions"] = [*out["cautions"], "a new sentence"]
+    assert _numbers_sha(out) == base
+    q = out["scenarios"]["current_law"]["state"]["annual_net_by_level_at_build_out"]["county"]
+    q["p50"] += 1
+    assert _numbers_sha(out) != base
+
+
+def test_cautions_state_the_range_basis_the_sign_the_valuation_and_both_directions():
+    text = " ".join(F.CAUTIONS)
+    assert "range under the stated assumptions" in text and "not a tested interval" in text
+    assert "sign can turn on that assumed share" in text and "not stored" in text
+    assert "opposite of the supply model's own condition" in text and "school-district net can change sign" in text
+    assert "Missing-middle scenarios" in text and "likely run high" in text
+    assert "in the policy's favour" in text and "no overall direction can be stated" in text
 
 
 @pytest.mark.parametrize("st", ["42", "18", "20"])
