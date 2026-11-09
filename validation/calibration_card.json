@@ -1217,5 +1217,289 @@
    "development_gate": "stop"
   },
   "beside": "D-287 (validation/revision1/sensitivity.json)"
+ },
+ "accuracy_record": {
+  "decision": "D-362",
+  "roles": {
+   "tuning": "tuning: the case's outcome was seen while the method or its settings were set, so a result inside the range is an in-sample check, not a test",
+   "held_out": "held out: scored once against the frozen model on a reform not used to set it (override or production settings as stated)",
+   "blind": "blind test: pre-registered before the outcome was read and scored once",
+   "confirmation": "post-freeze test: registered before scoring and scored once on outcomes held out from development",
+   "development": "development only: run on data already seen and stopped before registration; decides nothing"
+  },
+  "description": "Every accuracy check on this card in one list: its role (tuning cases apart from confirmatory ones), the years it scored, whether the outcome fell inside the 80% range and the simple benchmark it was compared with where one is stored. Copied from the rows above, validation/revision1/frozen_episode_scores.json and the E-188, E-189 and E-191 result files.",
+  "rows": [
+   {
+    "id": "ca_adu_2017",
+    "role": "tuning",
+    "kind": "past reform, re-run as of its date",
+    "scored_first": 2018,
+    "scored_last": 2019,
+    "inside_80pct": true,
+    "interval_score_80": 15594.0,
+    "naive_benchmark": {
+     "what": "no model no-reform baseline exists for gross ADU permits; comparator = the pre-2017 statewide ADU flow stated in the pre-registered scoring rule (about 1,300 a year × 2 years = 2,600), scored as a zero-width 80% range",
+     "reading": "the model's range scores far better than a no-reform flow (15,594 vs 190,180); in-sample, not a fresh test"
+    }
+   },
+   {
+    "id": "mpls_2040_2019",
+    "role": "tuning",
+    "kind": "past reform, re-run as of its date",
+    "scored_first": 2020,
+    "scored_last": 2024,
+    "inside_80pct": true,
+    "interval_score_80": 1186.0,
+    "naive_benchmark": {
+     "what": "the model's no-reform city 2–4 unit baseline, same quantity and draws (22 / 111 / 962; E-055 as-of rerun, same seed as the pre-registered run)",
+     "reading": "the with-reform range (interval score 1,186, mean pinball 58.2) beats both point benchmarks (1,550 and 1,530) but not the full no-reform baseline distribution (940, mean pinball 57.2): on this case the reform layer adds no measurable skill; in-sample, not a fresh test"
+    }
+   },
+   {
+    "id": "nh_adu_2017",
+    "role": "tuning",
+    "kind": "past reform, re-run as of its date",
+    "scored_first": 2018,
+    "scored_last": 2019,
+    "inside_80pct": true,
+    "interval_score_80": 35.0,
+    "naive_benchmark": {
+     "what": "the same towns' permits_issued in 2016 (before the law) × 2 years = 28, scored as a zero-width 80% range (pre-registered)",
+     "reading": "the pre-law flow scores better than the model's range (30 vs 35): over 2018–2019 these two towns permitted about what they did before the law"
+    }
+   },
+   {
+    "id": "portland_rip_2020",
+    "role": "tuning",
+    "kind": "past reform, re-run as of its date",
+    "scored_first": 2021,
+    "scored_last": 2025,
+    "inside_80pct": false,
+    "interval_score_80": 19311.0,
+    "naive_benchmark": {
+     "what": "the model's no-reform city 2–4 unit baseline, same quantity and draws, from the pre-registered run 973c6ce0bbc5 (91 / 707 / 11,192)",
+     "reading": "the with-reform range (interval score 19,311, mean pinball 1,009) is worse than the no-reform baseline distribution (11,101; mean pinball 435) and than both point benchmarks (3,920 and 4,350): on this case the reform layer subtracts skill; the baseline alone (median 707) was also above the actual"
+    }
+   },
+   {
+    "id": "houston_lot_size_2013",
+    "role": "tuning",
+    "kind": "past reform, re-run as of its date",
+    "scored_first": 2014,
+    "scored_last": 2018,
+    "inside_80pct": true,
+    "interval_score_80": 26017.0,
+    "naive_benchmark": {
+     "what": "the model's no-reform city 1-unit baseline, same quantity and draws (6,268 / 14,111 / 32,616; pre-registered as reported_not_scored.baseline_1_place)",
+     "reading": "the with-reform range (interval score 26,017, mean pinball 2,495) beats both point benchmarks (113,110 and 80,970) and, narrowly, the full no-reform baseline distribution (26,348, mean pinball 2,763): the lot-size increment moved the forecast toward the actual, but by far less than the miss; in-sample, not a fresh test"
+    }
+   },
+   {
+    "id": "austin_home_2023",
+    "role": "tuning",
+    "kind": "past reform, re-run as of its date",
+    "scored_first": 2024,
+    "scored_last": 2025,
+    "inside_80pct": true,
+    "interval_score_80": 4817.0,
+    "naive_benchmark": {
+     "what": "the model's own no-reform city baseline over 2024–2025 (50 / 402 / 4,735, pre-registered as reported_not_scored), scored as a range; and the last-5-as-of-years average (2018–2022) × 2 = 444, scored as a zero-width range",
+     "reading": "the with-reform range (4,817) scores worse than the no-reform baseline range (4,685) and far worse than the last-5-year average (626): over 2024–2025 the reform layer added no skill on this measure"
+    }
+   },
+   {
+    "id": "dc_zr16_adu_2016",
+    "role": "held_out",
+    "kind": "held-out reform (override settings, not production)",
+    "scored_first": 2017,
+    "scored_last": 2021,
+    "inside_80pct": true,
+    "interval_score_80": 28898.0,
+    "naive_benchmark": {
+     "what": "the frozen model's own no-reform baseline for the same area and years",
+     "interval_score_80": 28906.0,
+     "inside_80pct": true
+    }
+   },
+   {
+    "id": "vt_act179_2020",
+    "role": "held_out",
+    "kind": "held-out reform (production)",
+    "scored_first": 2021,
+    "scored_last": 2025,
+    "inside_80pct": true,
+    "interval_score_80": 11565.0,
+    "naive_benchmark": {
+     "what": "the frozen model's own no-reform baseline for the same area and years",
+     "interval_score_80": 11561.0,
+     "inside_80pct": true
+    }
+   },
+   {
+    "id": "ut_hb82_2021",
+    "role": "held_out",
+    "kind": "held-out reform (production)",
+    "scored_first": 2022,
+    "scored_last": 2025,
+    "inside_80pct": false,
+    "interval_score_80": 143258.0,
+    "naive_benchmark": {
+     "what": "the frozen model's own no-reform baseline for the same area and years",
+     "interval_score_80": 118508.0,
+     "inside_80pct": false
+    }
+   },
+   {
+    "id": "tucson_casitas_2022",
+    "role": "held_out",
+    "kind": "held-out reform (production)",
+    "scored_first": 2023,
+    "scored_last": 2025,
+    "inside_80pct": true,
+    "interval_score_80": 28078.0,
+    "naive_benchmark": {
+     "what": "the frozen model's own no-reform baseline for the same area and years",
+     "interval_score_80": 28127.0,
+     "inside_80pct": true
+    }
+   },
+   {
+    "id": "saint_paul_parking_2021",
+    "role": "held_out",
+    "kind": "held-out reform (production)",
+    "scored_first": 2022,
+    "scored_last": 2025,
+    "inside_80pct": true,
+    "interval_score_80": 14325.0,
+    "naive_benchmark": {
+     "what": "the frozen model's own no-reform baseline for the same area and years",
+     "interval_score_80": 13478.0,
+     "inside_80pct": true
+    }
+   },
+   {
+    "id": "fl_impact_fee_caps_2021",
+    "role": "held_out",
+    "kind": "held-out reform (production)",
+    "scored_first": 2022,
+    "scored_last": 2025,
+    "inside_80pct": true,
+    "interval_score_80": 273237.0,
+    "naive_benchmark": {
+     "what": "the frozen model's own no-reform baseline for the same area and years",
+     "interval_score_80": 273237.0,
+     "inside_80pct": true
+    }
+   },
+   {
+    "id": "raleigh_missing_middle_2021",
+    "role": "blind",
+    "kind": "blind test",
+    "scored_first": 2021,
+    "scored_last": 2025,
+    "inside_80pct": false,
+    "interval_score_80": 4680.0,
+    "verdict": "FAIL (D-083)",
+    "naive_benchmark": {
+     "what": "interval scores of the simple benchmarks scored with the case (pre-registered)",
+     "interval_score_80": {
+      "no_reform_baseline_median": 1810.0,
+      "last5_average_x_years": 1830.0,
+      "no_reform_baseline_distribution": 1187.0
+     }
+    }
+   },
+   {
+    "id": "grand_rapids_housing_now_2018",
+    "role": "blind",
+    "kind": "blind test",
+    "scored_first": 2019,
+    "scored_last": 2023,
+    "inside_80pct": true,
+    "interval_score_80": 340.0,
+    "verdict": "FAIL (D-083)",
+    "naive_benchmark": {
+     "what": "interval scores of the simple benchmarks scored with the case (pre-registered)",
+     "interval_score_80": {
+      "no_reform_baseline_median": 1010.0,
+      "last5_average_x_years": 440.0,
+      "no_reform_baseline_distribution": 182.0
+     }
+    }
+   },
+   {
+    "id": "E-188",
+    "role": "confirmation",
+    "kind": "freeze-4 candidate against freeze-3, county origins 1995 to 2004 (D-332)",
+    "scored_window": "years 1 to 5 and years 2 to 6 after each origin",
+    "verdict": "FAIL",
+    "freeze3_coverage": {
+     "y1_5": {
+      "county": {
+       "coverage_80": 0.7408219521363237,
+       "coverage_50": 0.43277784738754543
+      },
+      "state": {
+       "coverage_80": 0.6444444444444445,
+       "coverage_50": 0.3814814814814815
+      }
+     },
+     "y2_6": {
+      "county": {
+       "coverage_80": 0.7016541353383459,
+       "coverage_50": 0.38842105263157894
+      },
+      "state": {
+       "coverage_80": 0.4888888888888889,
+       "coverage_50": 0.28444444444444444
+      }
+     }
+    },
+    "naive_benchmark": {
+     "what": "none in the range check; the candidate was scored against freeze-3 (the simple benchmarks are scored on these origins in docs/HUMMING.md, criterion three)"
+    },
+    "source": "validation/accuracy/e188_result.json"
+   },
+   {
+    "id": "E-189",
+    "role": "confirmation",
+    "kind": "freeze-3 and D-336 county ranges on 2026 county permits (D-337, D-345); not fully blind (D-339)",
+    "scored_window": "2026, January to September (year to date, one partial year)",
+    "verdict": "inconsistent",
+    "freeze3": {
+     "county": {
+      "coverage80": 0.9099558273870201,
+      "coverage50": 0.6989466530750934,
+      "median_log_error": 0.01398967383862597,
+      "wis": 0.26078815021081586
+     },
+     "state": {
+      "coverage80": 0.8085106382978723,
+      "coverage50": 0.5319148936170213,
+      "median_log_error": -0.12167056444249517,
+      "wis": 0.12356765643019986
+     }
+    },
+    "county_rows": 2943,
+    "states": 47,
+    "naive_benchmark": {
+     "what": "none: E-189 registered no simple-benchmark arm, so it cannot say whether the ranges' medians beat last year's count; its two arms share one median"
+    },
+    "source": "validation/accuracy/e189_result.json"
+   },
+   {
+    "id": "E-191",
+    "role": "development",
+    "kind": "missing-middle uptake refit on the three tuning cases, each held out in turn (D-346, D-347)",
+    "scored_window": "development data only (the scored years of Minneapolis, Portland and Austin)",
+    "verdict": "stop",
+    "naive_benchmark": {
+     "what": "freeze-3's own rate, the comparator of the development gate",
+     "freeze3_mean_wis_log": 0.6835,
+     "refit_mean_wis_log": 0.7588
+    },
+    "source": "validation/accuracy/e191/dev_readings.json"
+   }
+  ]
  }
 }

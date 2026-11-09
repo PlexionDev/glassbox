@@ -58,7 +58,7 @@ Two kinds of reform: the ADU, missing-middle and transit-oriented benchmarks ope
 
 - Transit-oriented benchmark: Homes already near major stops, times added homes from upzoning as a share of those homes, scaled by how many mid-rise projects pay off locally compared with a strong-market anchor (Montgomery County, Maryland).
 - Development-fee benchmark: A lower fee lowers development cost, so more projects pay off; how many depends on how widely project returns vary within a county.
-- Missing-middle benchmark: Lots now zoned for single-family homes only, times the share where a small multi-home building pays off, times the permitting rate observed in Portland after its Residential Infill Project, less homes that would have been built anyway.
+- Missing-middle benchmark: Lots now zoned for single-family homes only, times the permitting rate observed in Portland after its Residential Infill Project, less homes that would have been built anyway; in the model's builder-return layer no small multi-home building pays off on its own.
 - ADU benchmark: Single-family lots with room for a backyard home, times the share where one pays off at local rents and costs, times an uptake rate borrowed from California and scaled to evidence from Oregon and New Hampshire; ADUs that local rules already allow, and homes that would have been built anyway, are subtracted.
 - Parking benchmark: Removing the cost of spaces builders would no longer provide raises the share of projects that pay off; builders still provide most spaces, so the saving is partial.
 

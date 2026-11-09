@@ -27,7 +27,7 @@ The benchmark: <span class="k" data-lit="def">2–6</span> homes per building on
 
 Added homes in each county and year = eligible sites × the share where a project pays off at local rents, costs and the required return × uptake × homes per project × how much new supply local demand absorbs × builder capacity − homes that would have been built anyway. Counties are summed draw by draw over paired simulated futures, so the reform and current law face the same economy.
 
-For this result: Lots now zoned for single-family homes only, times the share where a small multi-home building pays off, times the permitting rate observed in Portland after its Residential Infill Project, less homes that would have been built anyway.
+For this result: Lots now zoned for single-family homes only, times the permitting rate observed in Portland after its Residential Infill Project, less homes that would have been built anyway; in the model's builder-return layer no small multi-home building pays off on its own.
 
 Eligible lots by county, demand absorption, values, costs and every county's increment are in the run file cited in the sources (pruned to the fields this brief reads); the full run is remade by the command below.
 
