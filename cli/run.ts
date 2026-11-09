@@ -31,6 +31,7 @@ import { assertAduTuningRows } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics, districtCountyShares, districtPyramids } from "./demographics-county.ts";
 import { basisPlaces, districtIncrements, placeSplitShares, type E181County } from "./district-increments.ts";
+import { LedgerDump } from "./bill-package.ts";
 import { loadavg } from "node:os";
 import { InputHash, liveCached, liveCodeKey, type CacheStatus } from "./live-cache.ts";
 import { HISTORY_NOTE, YearlyCheck, districtYearDraws, plusYears, stateYears, type Allocate, type R as YR } from "./yearly-outputs.ts";
@@ -257,6 +258,10 @@ const { values } = parseArgs({ options: {
   // the with-reform total and every other figure are unchanged, so registered retrocast records reproduce as before.
   // No default, so a run without it records nothing new (panel flags and the sensitivity cache key stay as before).
   "shared-lots-diagnostic": { type: "boolean" },
+  // D-367 (combined bills): write this run's per-county, per-draw lot inputs and increments under each economy to this
+  // folder (cli/bill-package.ts), so bills from separate runs can be combined on one lot ledger. Reading only: it is not
+  // in the run ID, the reproduce command or the sensitivity key, and no figure in the run file changes. Needs --economy.
+  "ledger-dump": { type: "string" },
   // D-275 (A3): a fresh case whose as-of California ADU table is truncated_current (D-255) runs without the ADU
   // component (cli/fresh-no-adu.ts); stamped in the run's provenance and part of the run ID.
   "fresh-without-adu": { type: "boolean", default: false },
@@ -488,11 +493,11 @@ const UNDER = underEconomy(ECONOMY); // every CLI result carries it (E-134)
 const LIVE_DRAWS = 1000; // live recompute; published ranges use the production count (baseline.yaml draws)
 // D-254: run flags already in the sensitivity cache key in their own form (state, draws, pins, shocks, economy), or that
 // cannot change the panel (where files go, the cache mode, live serving). Every other flag is hashed into the key.
-const SENS_KEY_ACCOUNTED = new Set(["state", "draws", "sensitivity-draws", "set", "demand-shock", "credit-shock", "economy", "out-dir", "data-dir", "sensitivity", "live"]);
+const SENS_KEY_ACCOUNTED = new Set(["state", "draws", "sensitivity-draws", "set", "demand-shock", "credit-shock", "economy", "out-dir", "data-dir", "sensitivity", "live", "ledger-dump"]);
 // D-254: the run flags a sensitivity panel depends on, in one canonical form. A panel records the flags of the run that
 // built it (computed_for); every run records its own (reproduce.panel_flags). R14 (tools/brief_check.py) requires the two
 // to agree in every published run, so a panel built by another run can never be published again.
-const PANEL_FLAGS = JSON.stringify(Object.entries(values).filter(([k, v]) => !["out-dir", "data-dir", "sensitivity", "live"].includes(k) && v !== undefined && !(k === "economy" && v === "typical"))
+const PANEL_FLAGS = JSON.stringify(Object.entries(values).filter(([k, v]) => !["out-dir", "data-dir", "sensitivity", "live", "ledger-dump"].includes(k) && v !== undefined && !(k === "economy" && v === "typical"))
   .sort(([a], [b]) => (a < b ? -1 : 1)));
 const SENS_MODE = values.live && values.sensitivity === "auto" ? "cache-only" : values.sensitivity!;
 if (!["auto", "compute", "cache-only", "skip"].includes(SENS_MODE)) throw new Error(`--sensitivity ${SENS_MODE}: use auto, compute, cache-only or skip`);
@@ -2129,6 +2134,10 @@ async function main(): Promise<void> {
   // five-year draws and published figure (ycheck). Reporting only: no figure elsewhere in the run changes.
   const ycheck = new YearlyCheck();
   const econYearly: Record<string, unknown> = {};
+  // D-367: the ledger dump for combined bills (cli/bill-package.ts); reads the results below and changes none of them.
+  if (values["ledger-dump"] && !ECON) throw new Error("--ledger-dump needs --economy (the dump holds every economy condition)");
+  const LEDGER = values["ledger-dump"] ? new LedgerDump(values["ledger-dump"], { state: stateFips, draws, years, mmMinUnits: v(bench, "middle_min_units"), mmMaxUnits: v(bench, "middle_max_units"), params,
+    aduRoomShare: aduRef.roomShare, mmRoomShare: mmRef.roomShare, counties: contexts }) : undefined;
   const economyOut = ECON ? timed("economy conditions", () => {
     const entry = (c: Economy) => {
       const b = c === ECONOMY ? baseline : runBase(input, draws, params, { economy: c });
@@ -2136,7 +2145,11 @@ async function main(): Promise<void> {
       const stressed = c === "downturn";
       const st = stressed === (ECONOMY === "downturn") ? undefined : scenarios(params, draws, b.countyYearDraws!, stressed ? downturnEnv : undefined);
       const r = { adu: st ? st.adu() : adu, middle: st ? st.middle() : middle, tod: st ? st.tod() : tod, parking: sc ? sc.parking() : parking, fees: sc ? sc.fees() : fees, feesLocal: sc && documentedFees ? sc.feesLocal() : feesLocal };
-      const all = aduAll ? (st ? sumAllTypes(r.adu, runTypes(stressed ? downturnEnv : undefined)) : aduAll) : undefined;
+      const typesC = aduAll && st ? runTypes(stressed ? downturnEnv : undefined) : aduTypes;
+      const all = aduAll ? (st ? sumAllTypes(r.adu, typesC) : aduAll) : undefined;
+      // D-367: the lot inputs and increments of this condition, for combined bills (reading only)
+      LEDGER?.economy(c, { baseline: b, middle: r.middle, parking: r.parking, ...(all ? { adu: { parts: [{ name: "detached", r: r.adu }, ...typesC.map((t) => ({ name: t.scenario, r: t }))], all } } : {}),
+        ...(c === "typical" && clock ? { clock } : {}) });
       const list = [r.adu, r.middle, r.parking, r.tod, r.fees, ...(r.feesLocal ? [r.feesLocal] : []), ...(all ? [all] : [])];
       // D-318: the same figures by year (the current path, each increment, and the bill line from per-draw sums)
       const bY = stateYears(b.countyYearDraws!, years.length, draws);

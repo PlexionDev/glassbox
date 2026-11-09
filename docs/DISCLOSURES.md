@@ -290,6 +290,17 @@ Three states were added to show the method runs beyond Pennsylvania and New Hamp
 
 The current-law path's range comes from the same back-test errors in every state; thin data does not widen it (that would be a model change, not made: the model is frozen, D-348). Ranges for lot-based scenarios are wider where lots are borrowed, through the existing error terms.
 
+# Combined Pending Bills (D-367)
+
+The compare page shows any two or more of the four Pennsylvania bills (HB 2186, SB 1346, HB 2185, HB 2155) together: each bill alone, the bills combined, and the interaction (combined minus the sum of the bills alone, draw by draw, with its own range). What a reader should know:
+
+- **No combined reform has been observed.** The combined effect and the interaction cannot be back-tested; they come from the model's accounting, not from measured evidence (limit 84).
+- **Shared lots follow fixed rules, not builder economics.** Where an ADU bill and HB 2185 reach the same single-family lot, the lot takes one project, each project type at its own yearly rate (the shared-lot rules of D-288); the developer-choice ranking is not applied, so which project a shared lot gets is not decided by which pays better.
+- **Reach, lever by lever.** Each part keeps the reach of the bill that carries it; where HB 2186 and SB 1346 both carry ADUs, the wider reach (HB 2186's, which covers Philadelphia and Pittsburgh) applies. SB 1346's 14-day approval clock stays its own line on SB 1346's reach and is never added to the combined total.
+- **A new run input, not a model change.** The combination reads per-county, per-draw inputs the bill runs already compute, written by a new `--ledger-dump` input of `cli/run.ts` (off by default). The model code (model/src) is unchanged, so the model code hash and every published run ID and figure stay as they were; each run is byte-identical with and without the input (validation/combos/checks.json). Missing middle's yearly rate per lot is recovered from its own run's first-year increment, and each lever run alone through the combination reproduces its own run.
+- **Runs on the lever grid's path.** The four bill runs are the lever grid's official runs (live path, production draw count), whose figures equal the published ones; their run IDs differ from the published bundle runs' because the draw count is stated in the command.
+- **Not split by district; not in the generated documents.** Combined figures are statewide under each economy and by county under the typical economy. They are not split by legislative district (the district split is made inside each bill's own run), and the briefing memo and district report describe one policy at a time, so they carry no combined line.
+
 # Dependency Licenses
 
 All dependencies are checked automatically by `make rules-check` (R2) against an allowlist of permissive licenses (MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, Python-2.0, Zlib). The SBOM is the source of truth; CI produces CycloneDX SBOMs on every push. The table below lists the main direct dependencies only; the SBOM lists every package with its license.
