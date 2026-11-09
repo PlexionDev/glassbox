@@ -1479,8 +1479,12 @@ def combos_problems(root: Path) -> tuple[list[str], int]:
                 probs.append(f"{COMBOS}: {cb['id']} {e}: combined above the sum or interaction identity off")
         if cb["shared_lots"] and not (recs[cb["id"]]["checks_typical"].get("overlap_lots_state_median", 0) > 0):
             probs.append(f"{COMBOS}: {cb['id']}: shared lots without named overlapping lots")
-    if not all(v["identical"] and v["run_id"] == v["official_run_id"] for v in rec["flag_off_identical"].values()):
-        probs.append(f"{COMBOS_CHECKS}: a run with the ledger dump differs from the run without it")
+    if not all(v["identical"] and v["run_id"] == v["official_run_id"] and v.get("equals_lever_grid_file") and v.get("sha256") == lev["runs"][doc["runs"][k]["lever_official_run"]]["sha256"]
+               for k, v in rec["flag_off_identical"].items()):
+        probs.append(f"{COMBOS_CHECKS}: a run with the ledger dump differs from the run without it, or from the lever grid's stored run file")
+    nest = rec.get("adu_reach_nesting") or {}
+    if not (nest.get("flags_differ_only_by_reach_and_clock") and nest.get("reach_max_excess", 1) <= 0 and nest.get("adu_max_excess", 1) <= 1e-9):
+        probs.append(f"{COMBOS_CHECKS}: HB 2186's modelled reach is not shown to hold SB 1346's")
     if any(v != 0 for v in rec["paired_draws_max_abs_difference"].values()):
         probs.append(f"{COMBOS_CHECKS}: runs not paired")
     if any(v > 1e-9 for r in rec["null_recovery_max_relative_difference"].values() for v in r.values()):

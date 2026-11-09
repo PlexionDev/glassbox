@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { parseAnswers } from "../../app/lib/answers.ts";
-import { COMBO_BILLS, COMBO_LIMITS, comboFor, comboIdOf, explain, rangeText, reachLine, type CombosFile } from "../../app/lib/combos.ts";
+import { COMBO_BILLS, COMBO_LIMITS, comboFor, comboIdOf, explain, interactionIsMinusSb1346, mediansAdd, rangeText, reachLine, type CombosFile } from "../../app/lib/combos.ts";
 import { hasCode } from "../../app/lib/plain.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -39,14 +39,14 @@ test("plain words: explanation, reach rule and limits hold no figure, code or da
   for (const c of f.combos) {
     const lines = [...explain(f, c), reachLine(c), ...COMBO_LIMITS];
     for (const l of lines) {
-      assert.ok(!/\d/.test(l.replace(/\b(HB|SB) \d{4}\b/g, "").replace("14-day", "")), `figure in: ${l}`);
+      assert.ok(!/\d/.test(l.replace(/\b(HB|SB) \d{4}\b/g, "").replace("14-day", "").replace(/limit \d+/g, "")), `figure in: ${l}`);
       assert.ok(!hasCode(l), `code in: ${l}`);
       assert.ok(!DASH.test(l), `dash in: ${l}`);
     }
-    assert.ok(explain(f, c).some((l) => l.startsWith("Medians do not add")));
     assert.match(reachLine(c), /wider reach applies/);
     assert.equal(c.bills.includes("sb1346"), explain(f, c).some((l) => l.includes("not added to it")));
-    if (c.shared_lots) assert.ok(explain(f, c).some((l) => l.startsWith("Competition for the same lots")));
+    if (c.shared_lots) assert.ok(explain(f, c).some((l) => l.startsWith("Competition for the same lots") && l.includes("That rule alone") && !l.includes("a little below")));
+    if (c.bills.includes("sb1346") && c.bills.includes("hb2186")) assert.ok(explain(f, c).some((l) => l.includes("in the model") && l.includes("without zoning")));
   }
   assert.equal(rangeText([-13731, -8004, -4432]), "minus 8,004 (80% range minus 13,731 to minus 4,432)");
 });
@@ -58,4 +58,23 @@ test("the compare page renders the combined panel from the bundle with sources b
   assert.match(src, /PanelSources panel="combined-bills"/);
   assert.match(src, /Interaction/);
   assert.ok(!DASH.test(src));
+});
+
+test("medians: the 'medians do not add' line only where they do not; HB 2186 with SB 1346 alone reads as minus SB 1346", () => {
+  const pair = f.combos.find((c) => c.id === "hb2186+sb1346")!;
+  for (const e of Object.values(pair.economies)) assert.ok(interactionIsMinusSb1346(e!));
+  const ledger = f.combos.find((c) => c.id === "hb2186+hb2185")!;
+  assert.ok(!interactionIsMinusSb1346(ledger.economies.typical!));
+  assert.ok(!mediansAdd(ledger, ledger.economies.typical!), "combined median minus the medians alone is not the interaction's median here");
+  const src = readFileSync(join(ROOT, "app", "src", "components", "CombinedPanel.tsx"), "utf8");
+  assert.match(src, /interactionIsMinusSb1346\(e\)/);
+  assert.match(src, /!mediansAdd\(combo, e\)/);
+  assert.match(src, /typical economy/);
+  assert.match(src, /lever grid's runs, whose figures equal the published runs'/);
+});
+
+test("limits state the shared-demand lean and SB 1346's two provisions not modelled", () => {
+  assert.ok(COMBO_LIMITS.some((l) => l.includes("competition for the same lots only") && l.includes("likely runs high") && l.includes("limit 49")));
+  assert.ok(COMBO_LIMITS.some((l) => l.includes("without zoning") && l.includes("likely run low")));
+  assert.ok(COMBO_LIMITS.some((l) => l.includes("more than one ADU") && l.includes("likely run low")));
 });

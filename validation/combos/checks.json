@@ -5,25 +5,25 @@
   "current": {
    "run_id": "cd8f06116289",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical",
-   "sha256": "49b8758fb51b14d07742b40eb053bb7dbe90422e06c78f7983b86fd463a77723",
+   "sha256": "2ac5981e238899968ed041e90f3c4353b8e717efeab90034b3bef0ec1918f927",
    "lever_official_run": "official_current"
   },
   "hb2186": {
    "run_id": "9a816c880ad6",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types",
-   "sha256": "c9dbacbc214b12e5235646b04b6d73478ee68e908345ba9a4d8b6cf06682202f",
+   "sha256": "9e4db22fed5e24a6ad30e6981627a61ea39a63e89fd46fc2c329761d0ad3b060",
    "lever_official_run": "official_hb2186"
   },
   "sb1346": {
    "run_id": "e44ea3df7bd4",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
-   "sha256": "2507abf3c5992daf72a3920aa2c5635e7d5d8fe1764c68b1f896d7ee1767c54f",
+   "sha256": "14b68c4ca7a3046336ade2b2615d747fecdf7fd0889701b426c8307ddbed3a37",
    "lever_official_run": "official_sb1346"
   },
   "hb2185": {
    "run_id": "8837aef5bbd4",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market",
-   "sha256": "4eda8fe1cf8bf73e39086c29bd832168dd0e497c1d8f4286c5a44f13b2f2564f",
+   "sha256": "a7a35e97d8bb097c334b070cf3c0ac8c65237308e5f82d1848662f1beee0153c",
    "lever_official_run": "official_hb2185"
   }
  },
@@ -31,23 +31,40 @@
   "current": {
    "identical": true,
    "run_id": "cd8f06116289",
-   "official_run_id": "cd8f06116289"
+   "official_run_id": "cd8f06116289",
+   "sha256": "2ac5981e238899968ed041e90f3c4353b8e717efeab90034b3bef0ec1918f927",
+   "lever_grid_sha256": "2ac5981e238899968ed041e90f3c4353b8e717efeab90034b3bef0ec1918f927",
+   "equals_lever_grid_file": true
   },
   "hb2186": {
    "identical": true,
    "run_id": "9a816c880ad6",
-   "official_run_id": "9a816c880ad6"
+   "official_run_id": "9a816c880ad6",
+   "sha256": "9e4db22fed5e24a6ad30e6981627a61ea39a63e89fd46fc2c329761d0ad3b060",
+   "lever_grid_sha256": "9e4db22fed5e24a6ad30e6981627a61ea39a63e89fd46fc2c329761d0ad3b060",
+   "equals_lever_grid_file": true
   },
   "sb1346": {
    "identical": true,
    "run_id": "e44ea3df7bd4",
-   "official_run_id": "e44ea3df7bd4"
+   "official_run_id": "e44ea3df7bd4",
+   "sha256": "14b68c4ca7a3046336ade2b2615d747fecdf7fd0889701b426c8307ddbed3a37",
+   "lever_grid_sha256": "14b68c4ca7a3046336ade2b2615d747fecdf7fd0889701b426c8307ddbed3a37",
+   "equals_lever_grid_file": true
   },
   "hb2185": {
    "identical": true,
    "run_id": "8837aef5bbd4",
-   "official_run_id": "8837aef5bbd4"
+   "official_run_id": "8837aef5bbd4",
+   "sha256": "a7a35e97d8bb097c334b070cf3c0ac8c65237308e5f82d1848662f1beee0153c",
+   "lever_grid_sha256": "a7a35e97d8bb097c334b070cf3c0ac8c65237308e5f82d1848662f1beee0153c",
+   "equals_lever_grid_file": true
   }
+ },
+ "adu_reach_nesting": {
+  "reach_max_excess": 0,
+  "adu_max_excess": 0,
+  "flags_differ_only_by_reach_and_clock": true
  },
  "single_bill_combinations": {
   "hb2186|typical": {
@@ -229,14 +246,14 @@
    "hb2185_middle_alone": 1.1070793688164836e-15
   }
  },
- "results_sha256": "64d8643f6f4a59589e6ea85af71775341b3b09a8d15dcb664e5399caa9a5f59b",
+ "results_sha256": "93c84837a8a416a9b2a16f7c5c7f9b605baa7671333f5dc4e654c9e299d8aa52",
  "combinations": [
   {
    "id": "hb2186+sb1346",
    "shared_lots": false,
    "checks_typical": {
     "combined_not_above_sum_max": 0,
-    "county_draws_where_shared_lots_bind": 330000,
+    "county_draws_combined_below_sum": 330000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 3.2741809263825417e-11,
     "ledger": false
@@ -351,14 +368,14 @@
    },
    "checks_expansion": {
     "combined_not_above_sum_max": 0,
-    "county_draws_where_shared_lots_bind": 330000,
+    "county_draws_combined_below_sum": 330000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 3.2741809263825417e-11,
     "ledger": false
    },
    "checks_downturn": {
     "combined_not_above_sum_max": 0,
-    "county_draws_where_shared_lots_bind": 330000,
+    "county_draws_combined_below_sum": 330000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 1.4551915228366852e-11,
     "ledger": false
@@ -369,7 +386,7 @@
    "shared_lots": true,
    "checks_typical": {
     "combined_not_above_sum_max": 0,
-    "county_draws_where_shared_lots_bind": 335000,
+    "county_draws_combined_below_sum": 335000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 2.9103830456733704e-11,
     "ledger": true,
@@ -485,7 +502,7 @@
    },
    "checks_expansion": {
     "combined_not_above_sum_max": 0,
-    "county_draws_where_shared_lots_bind": 335000,
+    "county_draws_combined_below_sum": 335000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 2.9103830456733704e-11,
     "ledger": true,
@@ -493,7 +510,7 @@
    },
    "checks_downturn": {
     "combined_not_above_sum_max": 0,
-    "county_draws_where_shared_lots_bind": 334986,
+    "county_draws_combined_below_sum": 334986,
     "county_draws": 335000,
     "interaction_identity_max_abs": 2.1827872842550278e-11,
     "ledger": true,
@@ -505,7 +522,7 @@
    "shared_lots": true,
    "checks_typical": {
     "combined_not_above_sum_max": 2.2737367544323206e-13,
-    "county_draws_where_shared_lots_bind": 330000,
+    "county_draws_combined_below_sum": 330000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 4.001776687800884e-11,
     "ledger": true,
@@ -636,7 +653,7 @@
    },
    "checks_expansion": {
     "combined_not_above_sum_max": 2.2737367544323206e-13,
-    "county_draws_where_shared_lots_bind": 330000,
+    "county_draws_combined_below_sum": 330000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 4.001776687800884e-11,
     "ledger": true,
@@ -644,7 +661,7 @@
    },
    "checks_downturn": {
     "combined_not_above_sum_max": 2.2737367544323206e-13,
-    "county_draws_where_shared_lots_bind": 329986,
+    "county_draws_combined_below_sum": 329986,
     "county_draws": 335000,
     "interaction_identity_max_abs": 2.9103830456733704e-11,
     "ledger": true,
@@ -656,7 +673,7 @@
    "shared_lots": true,
    "checks_typical": {
     "combined_not_above_sum_max": 0,
-    "county_draws_where_shared_lots_bind": 335000,
+    "county_draws_combined_below_sum": 335000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 5.820766091346741e-11,
     "ledger": true,
@@ -802,7 +819,7 @@
    },
    "checks_expansion": {
     "combined_not_above_sum_max": 0,
-    "county_draws_where_shared_lots_bind": 335000,
+    "county_draws_combined_below_sum": 335000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 5.820766091346741e-11,
     "ledger": true,
@@ -810,7 +827,7 @@
    },
    "checks_downturn": {
     "combined_not_above_sum_max": 0,
-    "county_draws_where_shared_lots_bind": 335000,
+    "county_draws_combined_below_sum": 335000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 3.2741809263825417e-11,
     "ledger": true,
@@ -822,7 +839,7 @@
    "shared_lots": false,
    "checks_typical": {
     "combined_not_above_sum_max": 2.9103830456733704e-11,
-    "county_draws_where_shared_lots_bind": 0,
+    "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
     "interaction_identity_max_abs": 4.656612873077393e-10,
     "ledger": false
@@ -937,14 +954,14 @@
    },
    "checks_expansion": {
     "combined_not_above_sum_max": 1.1641532182693481e-10,
-    "county_draws_where_shared_lots_bind": 0,
+    "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
     "interaction_identity_max_abs": 2.0372681319713593e-10,
     "ledger": false
    },
    "checks_downturn": {
     "combined_not_above_sum_max": 3.637978807091713e-12,
-    "county_draws_where_shared_lots_bind": 0,
+    "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
     "interaction_identity_max_abs": 2.1827872842550278e-11,
     "ledger": false
@@ -955,7 +972,7 @@
    "shared_lots": false,
    "checks_typical": {
     "combined_not_above_sum_max": 2.9103830456733704e-11,
-    "county_draws_where_shared_lots_bind": 0,
+    "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
     "interaction_identity_max_abs": 4.656612873077393e-10,
     "ledger": false
@@ -1085,14 +1102,14 @@
    },
    "checks_expansion": {
     "combined_not_above_sum_max": 2.9103830456733704e-11,
-    "county_draws_where_shared_lots_bind": 0,
+    "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
     "interaction_identity_max_abs": 1.7462298274040222e-10,
     "ledger": false
    },
    "checks_downturn": {
     "combined_not_above_sum_max": 3.637978807091713e-12,
-    "county_draws_where_shared_lots_bind": 0,
+    "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
     "interaction_identity_max_abs": 2.1827872842550278e-11,
     "ledger": false
@@ -1103,7 +1120,7 @@
    "shared_lots": false,
    "checks_typical": {
     "combined_not_above_sum_max": 2.9103830456733704e-11,
-    "county_draws_where_shared_lots_bind": 330000,
+    "county_draws_combined_below_sum": 330000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 4.0745362639427185e-10,
     "ledger": false
@@ -1248,14 +1265,14 @@
    },
    "checks_expansion": {
     "combined_not_above_sum_max": 1.1641532182693481e-10,
-    "county_draws_where_shared_lots_bind": 330000,
+    "county_draws_combined_below_sum": 330000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 2.0372681319713593e-10,
     "ledger": false
    },
    "checks_downturn": {
     "combined_not_above_sum_max": 3.637978807091713e-12,
-    "county_draws_where_shared_lots_bind": 330000,
+    "county_draws_combined_below_sum": 330000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 2.546585164964199e-11,
     "ledger": false
@@ -1266,7 +1283,7 @@
    "shared_lots": false,
    "checks_typical": {
     "combined_not_above_sum_max": 5.820766091346741e-11,
-    "county_draws_where_shared_lots_bind": 0,
+    "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
     "interaction_identity_max_abs": 1.7462298274040222e-10,
     "ledger": false
@@ -1381,14 +1398,14 @@
    },
    "checks_expansion": {
     "combined_not_above_sum_max": 1.4551915228366852e-11,
-    "county_draws_where_shared_lots_bind": 0,
+    "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
     "interaction_identity_max_abs": 1.0186340659856796e-10,
     "ledger": false
    },
    "checks_downturn": {
     "combined_not_above_sum_max": 7.275957614183426e-12,
-    "county_draws_where_shared_lots_bind": 0,
+    "county_draws_combined_below_sum": 0,
     "county_draws": 335000,
     "interaction_identity_max_abs": 5.093170329928398e-11,
     "ledger": false
@@ -1399,7 +1416,7 @@
    "shared_lots": true,
    "checks_typical": {
     "combined_not_above_sum_max": 0,
-    "county_draws_where_shared_lots_bind": 335000,
+    "county_draws_combined_below_sum": 335000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 1.7462298274040222e-10,
     "ledger": true,
@@ -1545,7 +1562,7 @@
    },
    "checks_expansion": {
     "combined_not_above_sum_max": 0,
-    "county_draws_where_shared_lots_bind": 335000,
+    "county_draws_combined_below_sum": 335000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 1.7462298274040222e-10,
     "ledger": true,
@@ -1553,7 +1570,7 @@
    },
    "checks_downturn": {
     "combined_not_above_sum_max": 0,
-    "county_draws_where_shared_lots_bind": 334986,
+    "county_draws_combined_below_sum": 334986,
     "county_draws": 335000,
     "interaction_identity_max_abs": 7.275957614183426e-11,
     "ledger": true,
@@ -1565,7 +1582,7 @@
    "shared_lots": true,
    "checks_typical": {
     "combined_not_above_sum_max": 2.9103830456733704e-11,
-    "county_draws_where_shared_lots_bind": 330000,
+    "county_draws_combined_below_sum": 330000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 1.7462298274040222e-10,
     "ledger": true,
@@ -1726,7 +1743,7 @@
    },
    "checks_expansion": {
     "combined_not_above_sum_max": 1.4551915228366852e-11,
-    "county_draws_where_shared_lots_bind": 330000,
+    "county_draws_combined_below_sum": 330000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 1.4551915228366852e-10,
     "ledger": true,
@@ -1734,7 +1751,7 @@
    },
    "checks_downturn": {
     "combined_not_above_sum_max": 7.275957614183426e-12,
-    "county_draws_where_shared_lots_bind": 329986,
+    "county_draws_combined_below_sum": 329986,
     "county_draws": 335000,
     "interaction_identity_max_abs": 5.820766091346741e-11,
     "ledger": true,
@@ -1746,7 +1763,7 @@
    "shared_lots": true,
    "checks_typical": {
     "combined_not_above_sum_max": 0,
-    "county_draws_where_shared_lots_bind": 335000,
+    "county_draws_combined_below_sum": 335000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 1.7462298274040222e-10,
     "ledger": true,
@@ -1922,7 +1939,7 @@
    },
    "checks_expansion": {
     "combined_not_above_sum_max": 0,
-    "county_draws_where_shared_lots_bind": 335000,
+    "county_draws_combined_below_sum": 335000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 1.7462298274040222e-10,
     "ledger": true,
@@ -1930,7 +1947,7 @@
    },
    "checks_downturn": {
     "combined_not_above_sum_max": 0,
-    "county_draws_where_shared_lots_bind": 335000,
+    "county_draws_combined_below_sum": 335000,
     "county_draws": 335000,
     "interaction_identity_max_abs": 7.275957614183426e-11,
     "ledger": true,

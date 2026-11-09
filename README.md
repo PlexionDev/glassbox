@@ -167,7 +167,7 @@ Glassbox limits bandwidth in both directions (D-190).
 | Scoring terms for the ledger rows that can be scored (target, resolution date, outcome source, scoring rule; append-only) | `pipeline/forecast_ledger.py terms` | `validation/forecast_ledger_scoring.jsonl` |
 | Regeneration record (published run hashes, model code hash, `freeze-3.2` tag) | `pipeline/regeneration_record.py` | `validation/regeneration_record.json` |
 | Stored lever runs and the live-lever extract | `app/scripts/lever-grid.ts`, `app/scripts/build-levers.ts` | `outputs/levers/`, `app/public/bundles/pa/levers.json` |
-| Combined pending bills (each alone, combined on one lot ledger, interaction) | `app/scripts/combo-runs.ts`, `cli/bill-package.ts`, `app/scripts/build-combos.ts` | `outputs/combos/`, `app/public/bundles/pa/combos.json`, `validation/combos/checks.json` |
+| Combined pending bills (each alone, combined on one lot ledger, interaction) | `app/scripts/combo-runs.ts`, `cli/bill-package.ts`, `app/scripts/build-combos.ts` | `outputs/combos/`, `app/public/bundles/pa/combos.json`, `validation/combos/checks.json`, `validation/combos/state_draws.json` |
 | Fiscal amounts by level of government and the Public budgets bundles | `pipeline/fiscal.py`, `app/scripts/build-fiscal.ts` | `validation/fiscal/fiscal_<fips>.json`, `app/public/bundles/<abbr>/fiscal.json` |
 | Indiana, Kansas and Oklahoma bundles and panels | `app/scripts/build-bundles.ts`, `app/scripts/build-state-panels.ts` | `app/public/bundles/<in|ks|ok>/` |
 | Accuracy extract (every check with its role, scored years and stored benchmark) | `app/scripts/build-accuracy.ts` | `app/public/bundles/accuracy.json` |

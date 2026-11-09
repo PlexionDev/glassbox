@@ -53,7 +53,7 @@ def test_eleven_combinations_with_alone_combined_and_interaction():
         ledger = ("hb2186" in r["id"] or "sb1346" in r["id"]) and "hb2185" in r["id"]
         assert r["shared_lots"] == ledger
         if ledger:
-            assert r["checks_typical"]["overlap_lots_state_median"] > 0 and r["checks_typical"]["county_draws_where_shared_lots_bind"] > 0
+            assert r["checks_typical"]["overlap_lots_state_median"] > 0 and r["checks_typical"]["county_draws_combined_below_sum"] > 0
             assert r["typical"]["interaction"]["p90"] < 0
         if r["id"] in ("hb2186+hb2155", "sb1346+hb2155", "hb2185+hb2155"):
             assert r["typical"]["interaction"] == {"p10": 0, "p50": 0, "p90": 0}

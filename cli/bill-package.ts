@@ -124,7 +124,7 @@ export class LedgerDump {
 // ---------------------------------------------------------------- part 2: reading dumps and combining
 
 export class Dump {
-  readonly geo: { state: string; draws: number; years: number[]; counties: string[]; names: string[]; reach_lots: number[]; index: Record<string, [number, number]> };
+  readonly geo: { state: string; draws: number; years: number[]; counties: string[]; names: string[]; reach_lots: number[]; index: Record<string, [number, number]>; run_id?: string; run_sha256?: string };
   private geoBin: Float64Array;
   private econCache = new Map<Econ, { head: { adu_parts: { name: string; needs_yard_room: boolean }[] | null; clock: boolean; index: Record<string, [number, number]> }; bin: Float64Array }>();
   readonly dir: string;
@@ -300,7 +300,7 @@ export function combine(bills: readonly Bill[], c: Econ, dumps: Record<string, D
     alone: Object.fromEntries(bills.map((b) => [b, alone[b]!.stateTotalDraws])), combined: combined.stateTotalDraws, interaction, levers: leverState, ...(clock ? { clock } : {}),
     county: { alone: aloneCounty, combined: combCounty, interaction: interCounty, ...(overlap ? { overlap_lots_median: overlap.map((o) => range(o).p50) } : {}) },
     checks: {
-      combined_not_above_sum_max: worstAbove, county_draws_where_shared_lots_bind: binding, county_draws: nC * D,
+      combined_not_above_sum_max: worstAbove, county_draws_combined_below_sum: binding, county_draws: nC * D,
       interaction_identity_max_abs: idErr, ledger: !!overlap,
       ...(overlap ? { overlap_lots_state_median: range(stateOf(overlap, D)).p50 } : {}),
     },
@@ -321,6 +321,22 @@ export function nullRecovery(c: Econ, dumps: Record<string, Dump>): Record<strin
   for (const b of ["hb2186", "sb1346"] as const) out[`${b}_adu_alone`] = rel(ledgerPackage(c, dumps[b], undefined).adu, dumps[b]!.countyYear(c, "adu_all"));
   out.hb2185_middle_alone = rel(ledgerPackage(c, undefined, dumps.hb2185).mm, dumps.hb2185!.countyYear(c, "middle"));
   return out;
+}
+
+/**
+ * The union rule for ADUs takes HB 2186's run whenever HB 2186 is in a package, which is right only if HB 2186's modelled
+ * reach holds SB 1346's: in every county SB 1346's reach share is at most HB 2186's, and SB 1346's ADUs are at most
+ * HB 2186's in every county and draw under every economy. Returns the largest excess of each (0 = holds).
+ */
+export function aduNesting(dumps: Record<string, Dump>): { reach_max_excess: number; adu_max_excess: number } {
+  const hb = dumps.hb2186!, sb = dumps.sb1346!;
+  let reach = 0, adu = 0;
+  hb.geo.counties.forEach((g, i) => { if (sb.geo.counties[i] !== g) throw new Error("ADU dumps list counties in different orders"); reach = Math.max(reach, sb.geo.reach_lots[i]! - hb.geo.reach_lots[i]!); });
+  for (const c of ECONOMIES) {
+    const a = sumCY(hb.countyYear(c, "adu_all"), hb.geo.draws), b = sumCY(sb.countyYear(c, "adu_all"), sb.geo.draws);
+    for (let i = 0; i < a.length; i++) for (let d = 0; d < a[i]!.length; d++) adu = Math.max(adu, b[i]![d]! - a[i]![d]!);
+  }
+  return { reach_max_excess: Math.max(0, reach), adu_max_excess: Math.max(0, adu) };
 }
 
 /** Paired draws: the same baseline and lot draws in every run's dump (largest absolute difference; 0 = identical). */

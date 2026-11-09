@@ -10,7 +10,9 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { adoptionIncrement, aduTypesOnOneLedger, runLedger, summarize, type AduLedgerInputs, type CountyContext, type Draws } from "../../model/index.ts";
-import { BILLS, Dump, LedgerDump, combinations, combine, comboId, ledgerPackage, nullRecovery, packageCells, pairing, type Econ } from "../../cli/bill-package.ts";
+import { BILLS, Dump, LedgerDump, aduNesting, combinations, combine, comboId, ledgerPackage, nullRecovery, packageCells, pairing, type Econ } from "../../cli/bill-package.ts";
+import { sb1346FlagsAreHb2186Plus } from "../../app/scripts/build-combos.ts";
+import { flagsOf } from "../../app/scripts/combo-runs.ts";
 
 const D = 40, years = [2027, 2028, 2029, 2030, 2031], Y = years.length;
 const draw = (f: (d: number) => number) => Float64Array.from({ length: D }, (_, d) => f(d));
@@ -83,7 +85,8 @@ test("null recovery: each lever alone through the ledger reproduces its own run 
   for (const c of ["typical", "downturn"] as Econ[]) for (const [k, v] of Object.entries(nullRecovery(c, dumps))) assert.ok(v <= 1e-12, `${c} ${k}: ${v}`);
 });
 
-test("a combination of one bill equals that bill's run, with no interaction", () => {
+// Wiring check, true by construction (combine() reads a lone bill's own run as both alone and combined): it guards the plumbing only.
+test("wiring: a combination of one bill equals that bill's run, with no interaction", () => {
   for (const b of BILLS) {
     const r = combine([b], "typical", dumps);
     assert.deepEqual(Array.from(r.combined), Array.from(r.alone[b]!), b);
@@ -105,7 +108,7 @@ test("overlapping lots: lots with room for both, single-family-only and reached 
   const r = combine(["hb2186", "hb2185"], "typical", dumps);
   assert.equal(r.checks.ledger, true);
   assert.ok((r.checks.combined_not_above_sum_max as number) <= 1e-9);
-  assert.ok((r.checks.county_draws_where_shared_lots_bind as number) > 0, "the shared lots bind somewhere");
+  assert.ok((r.checks.county_draws_combined_below_sum as number) > 0, "the shared lots bind somewhere");
   assert.ok(r.interaction.every((x) => x < 0), "every draw loses homes to the shared lots");
   // no single-family-only lots in the middle base -> no overlapping lots -> combined = sum exactly
   const cellsNone = packageCells({ lots: 1000, roomAdu: 800, roomMm: 900, reachAdu: 1, reachMm: 1, sfOnly: 0 });
@@ -115,6 +118,8 @@ test("overlapping lots: lots with room for both, single-family-only and reached 
   for (let t = 0; t < Y; t++) assert.ok(Math.abs(both.homes.get("adu")![t]! + both.homes.get("mm")![t]! - a.homes.get("adu")![t]! - m.homes.get("mm")![t]!) < 1e-9);
 });
 
+// The first half is a wiring check, true by construction (the ADU lever is read from HB 2186's run); the union rule itself is
+// checked by the nesting tests below and by build-combos on the real runs. The second half (SB 1346 with HB 2185) is not.
 test("reach lever by lever: ADUs take the union of HB 2186 and SB 1346; SB 1346 with HB 2185 keeps ADUs out of excluded places", () => {
   const u = combine(["hb2186", "sb1346"], "typical", dumps);
   assert.deepEqual(Array.from(u.combined), Array.from(u.alone.hb2186!), "union reach = HB 2186's ADUs");
@@ -127,10 +132,26 @@ test("reach lever by lever: ADUs take the union of HB 2186 and SB 1346; SB 1346 
   assert.ok(s.county!.interaction[0]!.every((x) => Math.abs(x) < 1e-9), "and no interaction there");
 });
 
-test("interaction = combined minus the sum of the alone effects, draw by draw; parking adds in full", () => {
+// Wiring check, true by construction (the interaction is defined as this difference); tests/python/test_combos_recompute.py
+// recomputes the composable combinations independently from the runs' own draws.
+test("wiring: interaction = combined minus the sum of the alone effects, draw by draw; parking adds in full", () => {
   for (const ids of combinations()) {
     const r = combine(ids, "typical", dumps);
     for (let d = 0; d < D; d++) assert.ok(Math.abs(r.interaction[d]! - (r.combined[d]! - ids.reduce((t, b) => t + r.alone[b]![d]!, 0))) < 1e-9);
     if (ids.length === 2 && ids.includes("hb2155")) assert.ok(r.interaction.every((x) => Math.abs(x) < 1e-9), comboId(ids));
   }
+});
+
+test("M3: SB 1346's run is HB 2186's flags plus its excluded places and its clock, nothing else", () => {
+  assert.ok(sb1346FlagsAreHb2186Plus());
+  assert.ok(flagsOf("sb1346").includes("--exclude-places") && flagsOf("sb1346").includes("--approval-clock"));
+});
+
+test("M3: HB 2186's modelled reach holds SB 1346's (reach share and ADUs in every county and draw); a violation is caught", () => {
+  const ok = aduNesting(dumps);
+  assert.equal(ok.reach_max_excess, 0);
+  assert.equal(ok.adu_max_excess, 0);
+  // swap the two bills: SB 1346 in the HB 2186 slot must fail both checks
+  const bad = aduNesting({ ...dumps, hb2186: dumps.sb1346!, sb1346: dumps.hb2186! });
+  assert.ok(bad.reach_max_excess > 0 && bad.adu_max_excess > 0, JSON.stringify(bad));
 });

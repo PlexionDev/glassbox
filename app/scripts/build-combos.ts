@@ -20,8 +20,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { BILL_LABEL, BILL_RUN, ECONOMIES, Dump, combinations, combine, comboId, nullRecovery, pairing, roundQ, type Bill, type Econ } from "../../cli/bill-package.ts";
-import { COMBO_RUNS, commandOf, dumpDir, runPath } from "./combo-runs.ts";
+import { BILL_LABEL, BILL_RUN, ECONOMIES, Dump, aduNesting, combinations, combine, comboId, nullRecovery, pairing, roundQ, type Bill, type Econ } from "../../cli/bill-package.ts";
+import { COMBO_RUNS, commandOf, dumpDir, flagsOf, runPath } from "./combo-runs.ts";
 import { ROOT } from "./lever-grid.ts";
 import { pointer } from "./build-workspace.ts";
 import type { CombosFile, Combo, ComboCite, Q } from "../lib/combos.ts";
@@ -33,7 +33,7 @@ const CHECKS = join(ROOT, "validation", "combos", "checks.json");
 const SCEN: Record<Bill, string> = { hb2186: "adu_all_types", sb1346: "adu_all_types", hb2185: "missing_middle_benchmark", hb2155: "parking_benchmark" };
 const REACH: Record<Bill, string> = {
   hb2186: "every municipality with zoning, Philadelphia and Pittsburgh included",
-  sb1346: "every municipality the Municipalities Planning Code covers, so not Philadelphia or Pittsburgh",
+  sb1346: "every municipality the Municipalities Planning Code covers, so not Philadelphia or Pittsburgh (in the model: its reach into municipalities without zoning is not modelled)",
   hb2185: "every municipality, Philadelphia and Pittsburgh included (their reach is uncertain; see the bill's note)",
   hb2155: "every municipality",
 };
@@ -47,18 +47,26 @@ export function countyPtr(doc: Json, scenario: string, i: number): string {
   return `/scenarios/${k}/counties/${i}/five_year_total`;
 }
 
+/** SB 1346's run flags are HB 2186's plus its place exclusions and its 14-day clock, and nothing else. */
+export function sb1346FlagsAreHb2186Plus(): boolean {
+  const sb = [...flagsOf("sb1346")], drop = (f: string) => { const k = sb.indexOf(f); if (k >= 0) sb.splice(k, 2); return k >= 0; };
+  return drop("--exclude-places") && drop("--approval-clock") && JSON.stringify(sb) === JSON.stringify(flagsOf("hb2186"));
+}
+
 export function buildCombos(outputs: string) {
   const answers = JSON.parse(readFileSync(join(ROOT, "app/public/bundles/pa/answers.json"), "utf8")) as Json;
-  const levers = JSON.parse(readFileSync(join(ROOT, "app/public/bundles/pa/levers.json"), "utf8")) as { runs: Record<string, { run_id: string }>; model_code_sha256: string };
+  const levers = JSON.parse(readFileSync(join(ROOT, "app/public/bundles/pa/levers.json"), "utf8")) as { runs: Record<string, { run_id: string; sha256: string }>; model_code_sha256: string };
   const modelHash = levers.model_code_sha256;
   // 1. runs: the dump changes nothing (bytes), and each is the lever grid's official run
   const docs: Record<string, Json> = {}, runs: CombosFile["runs"] = {};
-  const flagOff: Record<string, { identical: boolean; run_id: string; official_run_id: string }> = {};
+  const flagOff: Record<string, { identical: boolean; run_id: string; official_run_id: string; sha256: string; lever_grid_sha256: string; equals_lever_grid_file: boolean }> = {};
   for (const [run, official] of Object.entries(COMBO_RUNS)) {
     const on = readFileSync(runPath(outputs, run)), off = readFileSync(runPath(outputs, run, "off"));
     const doc = JSON.parse(on.toString("utf8")) as Json;
     const id = String(doc.run_id), want = levers.runs[official]!.run_id;
-    flagOff[run] = { identical: on.equals(off), run_id: id, official_run_id: want };
+    // L4: the flag-off run file is the lever grid's stored official run file, byte for byte
+    flagOff[run] = { identical: on.equals(off), run_id: id, official_run_id: want, sha256: sha(off), lever_grid_sha256: levers.runs[official]!.sha256, equals_lever_grid_file: sha(off) === levers.runs[official]!.sha256 };
+    if (!flagOff[run]!.equals_lever_grid_file) throw new Error(`${run}: the run without the dump (${sha(off)}) differs from the lever grid's stored ${official} file (${levers.runs[official]!.sha256})`);
     if (!on.equals(off)) throw new Error(`${run}: the run with --ledger-dump is not byte-identical to the run without it`);
     if (id !== want) throw new Error(`${run}: run ID ${id} is not the lever grid's ${official} (${want})`);
     if ((doc.reproduce as Json).model_code_sha256 !== modelHash) throw new Error(`${run}: model code hash differs from the published runs'`);
@@ -66,6 +74,11 @@ export function buildCombos(outputs: string) {
     runs[run] = { run_id: id, command: commandOf(run), sha256: sha(on), lever_official_run: official };
   }
   const dumps = Object.fromEntries(Object.keys(COMBO_RUNS).map((r) => [r, new Dump(dumpDir(outputs, r))]));
+  // L3: each dump was written by the run file beside it
+  for (const [r, dp] of Object.entries(dumps)) if (dp.geo.run_id !== runs[r]!.run_id || dp.geo.run_sha256 !== runs[r]!.sha256) throw new Error(`${r}: the dump was not written by this run (run ${dp.geo.run_id ?? "unrecorded"})`);
+  // M3: the ADU union rule takes HB 2186's run, so HB 2186's modelled reach must hold SB 1346's
+  const nesting = { ...aduNesting(dumps), flags_differ_only_by_reach_and_clock: sb1346FlagsAreHb2186Plus() };
+  if (!nesting.flags_differ_only_by_reach_and_clock || nesting.reach_max_excess > 0 || nesting.adu_max_excess > 1e-9) throw new Error(`HB 2186's modelled reach does not hold SB 1346's: ${JSON.stringify(nesting)}`);
   // 2. paired draws
   const paired = pairing(dumps);
   for (const [k, v] of Object.entries(paired)) if (v !== 0) throw new Error(`${k}: not paired with the current-law run (largest difference ${v})`);
@@ -141,7 +154,7 @@ export function buildCombos(outputs: string) {
     results[id] = res;
     const aduBill = bills.includes("hb2186") ? "hb2186" : bills.includes("sb1346") ? "sb1346" : undefined;
     const reach = [
-      ...(aduBill ? [{ lever: "ADUs", bill: bills.includes("hb2186") && bills.includes("sb1346") ? "HB 2186's reach, the wider of HB 2186 and SB 1346" : BILL_LABEL[aduBill], where: REACH[aduBill] }] : []),
+      ...(aduBill ? [{ lever: "ADUs", bill: bills.includes("hb2186") && bills.includes("sb1346") ? "HB 2186's modelled reach, which holds SB 1346's modelled reach" : BILL_LABEL[aduBill], where: REACH[aduBill] }] : []),
       ...(bills.includes("hb2185") ? [{ lever: "duplexes to quadplexes", bill: "HB 2185", where: REACH.hb2185 }] : []),
       ...(bills.includes("hb2155") ? [{ lever: "parking minimums", bill: "HB 2155", where: REACH.hb2155 }] : []),
       ...(bills.includes("sb1346") ? [{ lever: "the 14-day ADU approval clock (own line)", bill: "SB 1346", where: REACH.sb1346 }] : []),
@@ -149,6 +162,11 @@ export function buildCombos(outputs: string) {
     combos.push({ id, bills: [...bills], shared_lots: !!aduBill && bills.includes("hb2185"), reach, economies: econ, counties: countyRows, checks });
     summary.push({ id, ...Object.fromEntries(ECONOMIES.map((c) => [c, res[c]])) });
   }
+  // per-draw statewide alone effects, copied from each run's own dump, for an independent recomputation (tests/python/test_combos_recompute.py)
+  const stateDraws = { decision: "D-367", about: "Statewide five-year draws of each bill alone, read from its own run's ledger dump (summed over counties and years in the run's order); for recomputing the combinations that need no lot ledger.",
+    runs: Object.fromEntries(Object.entries(runs).map(([k, v]) => [k, v.run_id])),
+    economies: Object.fromEntries(ECONOMIES.map((c) => [c, Object.fromEntries((["hb2186", "sb1346", "hb2185", "hb2155"] as Bill[]).map((b) => [b, Array.from(combine([b], c, dumps).alone[b]!)]))])) };
+  writeFileSync(join(ROOT, "validation", "combos", "state_draws.json"), JSON.stringify(stateDraws) + "\n");
   const resultsDoc = { decision: "D-367", about: "Combined pending bills: statewide and county figures of every combination (app/scripts/build-combos.ts from cli/bill-package.ts); P10, P50, P90 of the draws, rounded.", runs: Object.fromEntries(Object.entries(runs).map(([k, v]) => [k, v.run_id])), ...results };
   const resultsBuf = JSON.stringify(resultsDoc, null, 1) + "\n";
   mkdirSync(join(outputs, "combos"), { recursive: true });
@@ -161,7 +179,7 @@ export function buildCombos(outputs: string) {
   };
   const checkRecord = {
     decision: "D-367", built_with: "node app/scripts/combo-runs.ts --data-dir data/processed && node app/scripts/build-combos.ts (make bill-combos)",
-    runs, flag_off_identical: flagOff, single_bill_combinations: singles, paired_draws_max_abs_difference: paired, null_recovery_max_relative_difference: nulls,
+    runs, flag_off_identical: flagOff, adu_reach_nesting: nesting, single_bill_combinations: singles, paired_draws_max_abs_difference: paired, null_recovery_max_relative_difference: nulls,
     results_sha256: sha(resultsBuf),
     combinations: combos.map((c) => ({ id: c.id, shared_lots: c.shared_lots, checks_typical: c.checks, ...Object.fromEntries(ECONOMIES.map((e) => [e, (results[c.id] as Json)[e]])), checks_expansion: (results[c.id] as Json).checks_expansion, checks_downturn: (results[c.id] as Json).checks_downturn })),
   };

@@ -7,7 +7,7 @@
  */
 import { useEffect, useState } from "react";
 import type { Economy } from "../../lib/answers.ts";
-import { COMBO_LIMITS, explain, fmt, rangeText, reachLine, type Combo, type ComboCite, type CombosFile, type Q } from "../../lib/combos.ts";
+import { COMBO_LIMITS, explain, fmt, interactionIsMinusSb1346, mediansAdd, rangeText, reachLine, type Combo, type ComboCite, type CombosFile, type Q } from "../../lib/combos.ts";
 import { fetchReader } from "../../lib/loader.ts";
 import { BUNDLES_URL } from "./useAnswers.ts";
 import { RangeBar } from "./RangeBar.tsx";
@@ -57,13 +57,15 @@ export function CombinedPanel({ f, combo, economy }: { f: CombosFile; combo: Com
             <td title={src(f, e.interaction)} data-src={src(f, e.interaction)}>{rangeText(e.interaction.q)}</td>
             <td className="text-small">combined minus the sum of the bills alone, draw by draw</td>
           </tr>
-          {e.clock && <Row label="SB 1346 14-day approval clock (own line, not added)" q={e.clock.q} max={max} title={src(f, e.clock)} />}
+          {e.clock && <Row label={`SB 1346 14-day approval clock (own line, not added${economy !== "typical" ? "; typical economy" : ""})`} q={e.clock.q} max={max} title={src(f, e.clock)} />}
         </tbody>
       </table>
       <h3>Where the interaction comes from</h3>
       <ul>{explain(f, combo).map((t) => <li key={t}>{t}</li>)}</ul>
       <p className="text-small">{reachLine(combo)}</p>
-      {e.interaction.q[1] !== 0 && <p className="text-small">The interaction's median ({fmt(e.interaction.q[1])}) is not the combined median minus the medians alone: medians do not add.</p>}
+      {interactionIsMinusSb1346(e)
+        ? <p className="text-small">In the model the interaction equals minus SB 1346 alone, draw by draw: SB 1346 adds no ADU that HB 2186 does not already add.</p>
+        : !mediansAdd(combo, e) && <p className="text-small">The interaction's median ({fmt(e.interaction.q[1])}) is not the combined median minus the medians alone: medians do not add.</p>}
       <details open={counties} onToggle={(ev) => setCounties((ev.target as HTMLDetailsElement).open)}>
         <summary>By county (typical economy)</summary>
         {counties && (
@@ -85,6 +87,7 @@ export function CombinedPanel({ f, combo, economy }: { f: CombosFile; combo: Com
         ...combo.bills.map((b) => `${f.bills[b].label} alone: ${src(f, e.alone[b]!)}`),
         `Combined: ${src(f, e.combined)}; interaction: ${src(f, e.interaction)}`,
         ...Object.entries(f.runs).map(([k, r]) => `Run ${k}: ${r.run_id}, ${r.command}, file SHA-256 ${r.sha256}`),
+        "The alone figures cite the lever grid's runs, whose figures equal the published runs'; their run IDs differ because their command states the draw count.",
         `Shared lots: ${combo.shared_lots ? "yes, ADUs and missing middle on one lot ledger per county and draw (cli/bill-package.ts)" : "no lot shared between levers in this combination"}; checks: validation/combos/checks.json`,
       ]} codes={["D-288", "D-367"]} />
     </section>
