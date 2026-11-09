@@ -159,7 +159,14 @@ QUOTE_FIELDS = {
     # tests); place-data reasons; the law package's starter-bill text and checks (bills.json); reference entries
     "headline_caution", "sensitivity_note", "alternative_estimate", "reach_note", "stand_in", "stress_label", "description",
     "value", "equation", "strip", "bottleneck", "reason", "legal_text", "model_command", "check", "study", "authors", "venue",
+    # D-357: text the public-budgets sections quote verbatim from the fiscal bundle (app/public/bundles/pa/fiscal.json,
+    # a pruned copy of validation/fiscal/fiscal_42.json checked by fiscal_bundle_problems): stored cautions, the list of
+    # what is not available, each parameter's reason, citation and range text, and the rebuild command
+    "cautions", "not_available", "why", "citation", "range", "built_by",
 }
+# D-357: the fiscal bundle's formulas (/formulas/<name>, plain-words method text) and parameter ids (/parameters/<i>/id,
+# some carry a county code) are quoted verbatim; the field is the formula's name, so these are matched by pointer.
+FISCAL_QUOTE_POINTERS = re.compile(r"/formulas/[a-z_]+|/parameters/\d+/id")
 PREFIX_FIELDS = {"model_code_sha256", "table_sha256", "fetched_at", "sha256", "run_json_sha256"}  # D-352: run-file records in the app bundles
 
 NUMBER_TEXT = re.compile(r"^[−+-]?\$?\d[\d,]*(?:\.\d+)?(?:%|×)?$")
@@ -238,7 +245,8 @@ def check_rule(rule: str, text: str, value, value2=None, pointer: str = "", dp: 
                 return f"text {text!r} != value {value!r} (dashes in words)"
             # D-352: a starter bill's provision ids (bills.json lever_settings), quoted as identifiers
             provision_id = field == "id" and re.fullmatch(r"/variants/[a-z0-9_]+/lever_settings/\d+/id", pointer) is not None
-            if re.search(r"\d", text) and field not in QUOTE_FIELDS and not provision_id:
+            fiscal_quote = FISCAL_QUOTE_POINTERS.fullmatch(pointer) is not None
+            if re.search(r"\d", text) and field not in QUOTE_FIELDS and not provision_id and not fiscal_quote:
                 return f"string field {field!r} carries digits but is not a listed quote field"
             return None
         if rule == "str":
@@ -778,6 +786,10 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
     problems += sp
     stats["numbers"] += snum
     stats["files"] += sfiles
+    fbp, fbn, fbf = fiscal_bundle_problems(root)
+    problems += fbp
+    stats["numbers"] += fbn
+    stats["files"] += fbf
     if not gen.exists():
         return problems, stats
     problems += panel_problems(root)
@@ -788,6 +800,7 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
         cited = set()
         p, n, vis = check_text_file(root, path, cache, cited=cited)
         problems += p + bias_problems(path.relative_to(root).as_posix(), cited, False)
+        problems += no_all_levels_net(path.relative_to(root).as_posix(), cited)
         stats["files"] += 1
         stats["numbers"] += n
         visible[path.relative_to(root).as_posix()] = vis
@@ -804,6 +817,76 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
                 problems.append(f"{rel}: PDFs are present but this page has none (re-run make briefs-pdf)")
     return problems, stats
 
+
+
+# --------------------------------------------------------------------------- public budgets (R14 extension, D-357)
+FISCAL_DROPPED = (re.compile(r"/crosscheck_school_millage(/.*)?"), re.compile(r"/closure/levels/[a-z_]+/by_county(/.*)?"))
+ALL_LEVELS = "sum_across_levels_not_a_budget_result"
+
+
+def no_all_levels_net(rel: str, cited: set) -> list[str]:
+    """D-357: a generated document never shows a sum across levels of government (each level has its own budget)."""
+    return [f"{rel}: shows a sum across levels of government ({ptr}); each level has its own budget"
+            for src, ptr in sorted(cited, key=str) if src and "fiscal" in src and ALL_LEVELS in (ptr or "")]
+
+
+def fiscal_bundle_problems(root: Path) -> tuple[list[str], int, int]:
+    """The public-budgets bundles (app/scripts/build-fiscal.ts, D-357): app/public/bundles/<abbr>/fiscal.json is a pruned
+    copy of validation/fiscal/fiscal_<fips>.json at the same JSON Pointers. The source must have the recorded SHA-256;
+    every value kept in the bundle must equal the source at its pointer; and only the listed parts may be left out (the
+    school-millage cross-check and each closure level's per-county rows), so no caution, line or reading can be
+    dropped. Returns (problems, numbers checked, files checked)."""
+    import hashlib
+    probs: list[str] = []
+    n = files = 0
+    for path in sorted((root / "app/public/bundles").glob("*/fiscal.json")):
+        rel = path.relative_to(root).as_posix()
+        files += 1
+        doc = json.loads(path.read_text())
+        meta = doc.pop("_bundle", None) or {}
+        src_rel = (meta.get("source") or {}).get("path", "")
+        if not src_rel.startswith("validation/fiscal/") or ".." in src_rel:
+            probs.append(f"{rel}: source {src_rel!r} is not a validation/fiscal output")
+            continue
+        sp = root / src_rel
+        if not sp.is_file():
+            probs.append(f"{rel}: source {src_rel} does not exist")
+            continue
+        raw = sp.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != meta["source"].get("sha256"):
+            probs.append(f"{rel}: source {src_rel} SHA-256 differs (rebuild with node app/scripts/build-fiscal.ts)")
+            continue
+        src = json.loads(raw)
+
+        def walk(b, s, ptr: str) -> None:
+            nonlocal n
+            if isinstance(b, dict):
+                if not isinstance(s, dict):
+                    probs.append(f"{rel}: {ptr or '/'} is an object, the source is not")
+                    return
+                for k in s:
+                    if k not in b and not any(r.fullmatch(f"{ptr}/{k}") for r in FISCAL_DROPPED):
+                        probs.append(f"{rel}: {ptr}/{k} is in the source but left out of the bundle")
+                for k, v in b.items():
+                    if k not in s:
+                        probs.append(f"{rel}: {ptr}/{k} is not in the source")
+                        continue
+                    walk(v, s[k], f"{ptr}/{k.replace('~', '~0').replace('/', '~1')}")
+            elif isinstance(b, list):
+                if not isinstance(s, list) or len(s) != len(b):
+                    probs.append(f"{rel}: {ptr} differs in length from the source")
+                    return
+                for i, (x, y) in enumerate(zip(b, s)):
+                    walk(x, y, f"{ptr}/{i}")
+            else:
+                if isinstance(b, (int, float)) and not isinstance(b, bool):
+                    n += 1
+                # numbers compare by value (JSON writes 1.0 as 1); a bool never equals a number here
+                if b != s or isinstance(b, bool) != isinstance(s, bool):
+                    probs.append(f"{rel}: {ptr} differs from {src_rel}")
+
+        walk(doc, src, "")
+    return probs, n, files
 
 
 # --------------------------------------------------------------------------- state panels (R14 extension, D-353)
