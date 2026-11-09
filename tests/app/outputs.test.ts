@@ -242,3 +242,17 @@ test("draft legislation: the scans' snapshot extract is stated, each check's det
   assert.match(visible(docHtml(build(GEOS[2]!, "hb2185", "bill").d, CSS)), /this draft's effect here is the stored figure above/);
   assert.match(visible(docHtml(build(GEOS[3]!, "hb2185", "bill").d, CSS)), /is likely lower than the stored figure above/);
 });
+
+test("HB 2186 and SB 1346 documents carry the stored reach notes; SB 1346 places it leaves out read uncertain reach, not 0 homes", () => {
+  for (const policy of ["hb2186", "sb1346"] as PolicyId[]) for (const kind of ["memo", "summary", "report"] as DocKind[]) for (const geo of GEOS) {
+    const t = visible(docHtml(build(geo, policy, kind).d, CSS));
+    assert.match(t, /Reach in Philadelphia and Pittsburgh is a question for counsel/, `${policy} ${kind} ${geo.kind}`);
+  }
+  for (const geo of [{ kind: "house", id: "180" }, { kind: "county", id: "42101" }] as Geo[]) for (const kind of ["memo", "summary", "report"] as DocKind[]) {
+    const { c, d } = build(geo, "sb1346", kind);
+    assert.deepEqual(checkDoc(d, c.r, { yours: false }), []);
+    const t = visible(docHtml(d, CSS));
+    assert.match(t, /uncertain reach/, `${kind} ${geo.kind}`);
+    assert.doesNotMatch(t, /adds no homes there|about\s+0\s+homes/);
+  }
+});

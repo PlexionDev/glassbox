@@ -21,7 +21,7 @@ import type { AccuracyFile } from "../accuracy.ts";
 import { accuracyFor, caseName, MECHANISM } from "../accuracy.ts";
 import { effectiveSettings, ledger, overlayWorkspace, POLICY_LEVERS, resolveLevers, resultLabel, settingText, type LeversFile, type Resolved, type Settings } from "../levers.ts";
 import { caveatSet, confidencePlain } from "../results.ts";
-import { E191_NOTE } from "../scope.ts";
+import { E191_NOTE, REACH_READINGS, reachOf, uncertainReachText } from "../scope.ts";
 import { forecastFor, type Cite, type Geo, type HistoryFile, type PolicyId, type WorkspaceFile } from "../workspace.ts";
 import { chartImage, chartPlace, chartSvg, Hh, MB, ML, MR, MT, W, type ChartSpec, type Palette, type Q } from "./chart.ts";
 import { bills, esc, I80, lit, prefix, Reader, year, type Block, type ChartKeyItem, type ChartLabel, type Doc, type N, type Seg } from "./doc.ts";
@@ -163,6 +163,8 @@ export function answerSegs(c: Ctx): Seg[] {
       : ["If nothing changes: the five-year path for ", ...c.name, ` is ${NA}${econ}.`];
   }
   const who: Seg[] = c.yours ? ["Your policy, based on ", ...bills(c.policyText), ","] : bills(c.policyText);
+  const reach = reachOf(c.v.policy, { reached: f?.reached ?? null, county: c.v.geo.kind === "county" ? c.v.geo.id : null, q: f?.addedFive ? (f.addedFive.q as Q) : null });
+  if (reach === "uncertain") return [...who, " in ", ...c.name, ": ", uncertainReachText(c.v.policy), "."];
   if (f?.reached === false) return [...who, " does not reach ", ...c.name, ": it adds no homes there (the bill's reach)."];
   const q = c.fig(f?.addedFive ?? null);
   if (!q) return [...who, " added homes in ", ...c.name, `: ${NA} for this area and economy${c.resolved.kind === "none" ? " (no stored run for this combination of settings)" : ""}.`];
@@ -177,6 +179,13 @@ function bannerSegs(c: Ctx): Seg[] | null {
 }
 
 /** Caveats: one short line (linked to the full list) and the full list, each read as stored. */
+/** The bill's stored reach reading for Philadelphia and Pittsburgh (a question for counsel), as template text with bill numbers as literals. */
+export function reachNoteBlocks(c: Ctx): Block[] {
+  const r = REACH_READINGS[c.v.policy];
+  if (!r) return [];
+  const segs: Seg[] = r.note.split(/(Title 53)/).filter(Boolean).flatMap((x): Seg[] => (x === "Title 53" ? [lit("ref", x)] : bills(x)));
+  return [{ b: "p", cls: "caveat-line", segs }];
+}
 function caveatShort(c: Ctx): Block[] {
   const set = caveatSet(c.choice, c.v.economy, c.choice?.mechanism === "missing_middle" ? [E191_NOTE] : []);
   return set ? [{ b: "p", cls: "caveat-line", segs: [set.short, " More: see Caveats in full."] }] : [];
@@ -456,12 +465,14 @@ export function pairBlocks(c: Ctx): Block[] {
   const order: PolicyId[] = ["hb2186", "sb1346"];
   const cell = (geo: Geo, pol: PolicyId): Seg[] => {
     const f = forecastFor(c.b.ws, geo, pol, "typical");
+    if (reachOf(pol, { reached: f?.reached ?? null, county: geo.kind === "county" ? geo.id : null, q: f?.addedFive ? (f.addedFive.q as Q) : null }) === "uncertain") return [uncertainReachText(pol)];
     if (f?.reached === false) return ["none (the bill does not reach this area)"];
     return range(c.fig(f?.addedFive ?? null));
   };
   const geos: { geo: Geo; label: Seg[] }[] = [{ geo: c.v.geo, label: c.name }, ...(c.v.geo.kind === "state" ? [] : [{ geo: { kind: "state", id: null } as Geo, label: ["Pennsylvania"] as Seg[] }])];
   const out: Block[] = [h2("Compared with the other chamber's bill"),
-    p(...bills("The House and Senate ADU bills side by side, official runs, typical economy, homes added over five years relative to current law. They differ mainly in reach: SB 1346 is read as not reaching Philadelphia and Pittsburgh, and HB 2186 as reaching them (a project reading of its "), lit("ref", "Title 53"), " form, not a court decision); both readings are questions for counsel."),
+    p("The House and Senate ADU bills side by side, official runs, typical economy, homes added over five years relative to current law. They differ mainly in reach in Philadelphia and Pittsburgh: this bill's reading is stated above, and the other bill's is:"),
+    ...reachNoteBlocks({ ...c, v: { ...c.v, policy: other } }),
     { b: "table", name: "bill-pair", caption: ["Added homes under each bill: median, then the ", I80, " range."], head: ["Area", ...order.map((x): Seg[] => bills(x === "hb2186" ? "HB 2186" : "SB 1346"))],
       rows: geos.map((g): Seg[][] => [g.label, ...order.map((x) => cell(g.geo, x))]) }];
   const ch = c.v.geo.kind;
@@ -593,7 +604,7 @@ function paramSegs(c: Ctx, j: number): Seg[] {
 
 export function districtReport(c: Ctx): Doc {
   return docOf(c, "report", [
-    p(...answerSegs(c)), ...caveatShort(c), ...confidenceBlock(c),
+    p(...answerSegs(c)), ...caveatShort(c), ...reachNoteBlocks(c), ...confidenceBlock(c),
     h2(...c.name, " today"), todayTable(c, "area-today"),
     h2("Permits over time, by type, against the state"), chartBlock(c, "chart-permits", "permits-by-year"), ...historyBlocks(c, "permits-by-year"),
     h2("If nothing changes"), p("The current-law path: ", ...range(c.fig(forecast(c)?.currentFive ?? null)), " over five years (", ...c.period, ")."), byYearTable(c, "path-by-year"),
@@ -612,7 +623,7 @@ export function briefingMemo(c: Ctx): Doc {
   const desc = c.choice ? [p("What it does: ", c.r.q("ans", `/choices/${c.ci}/description`))] : [];
   return docOf(c, "memo", [
     p("To: members and staff. From: Glassbox (generated from the published runs). Subject: ", ...c.policy, " in ", ...c.name, "."),
-    h2("Bottom line"), p(...answerSegs(c)), ...caveatShort(c), ...confidenceBlock(c),
+    h2("Bottom line"), p(...answerSegs(c)), ...caveatShort(c), ...reachNoteBlocks(c), ...confidenceBlock(c),
     h2("Key figures"), fiveYearTable(c, "key-figures"),
     ...pairBlocks(c),
     h2("The policy"), ...desc, ...funnelBlocks(c),
@@ -634,7 +645,7 @@ export function plainSummary(c: Ctx): Doc {
   const f = forecast(c);
   const cur = c.fig(f?.currentFive ?? null);
   return docOf(c, "summary", [
-    h2("In one sentence"), p(...answerSegs(c)), ...caveatShort(c),
+    h2("In one sentence"), p(...answerSegs(c)), ...caveatShort(c), ...reachNoteBlocks(c),
     h2("What this means"), p("If nothing changes, about ", ...(cur ? [cur[1], " homes are likely to be permitted in ", ...c.name, " over the next five years, somewhere between ", cur[0], " and ", cur[2], "."] : [`the path for this area is ${NA}.`])),
     ...(c.choice ? [p(...bills(c.policyText), " changes what may be built. Not every lot it opens will get a new home: builders and owners decide based on costs, rents, financing and demand, so the likely number is far smaller than what the law allows.")] : []),
     ...pairBlocks(c),

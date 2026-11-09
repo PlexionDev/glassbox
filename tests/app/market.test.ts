@@ -204,3 +204,14 @@ test("accuracy marks are coloured by the published inside flag, never by the ver
   for (const b of blind) assert.equal(insideClass(b.value.inside_80pct ?? null), b.value.inside_80pct === true ? "ws-acc-in" : b.value.inside_80pct === false ? "ws-acc-out" : "ws-acc-na");
   assert.match(src("app/src/components/workspace/Charts.tsx"), /r\.inside !== undefined \? insideClass\(r\.inside\)/);
 });
+
+test("SB 1346: places its reading leaves out read uncertain reach in the side-by-side rows, not 0 homes", () => {
+  for (const geo of [{ kind: "house" as const, id: "180" }, { kind: "county" as const, id: "42101" }]) {
+    const rows = paTurnRows(w, geo, "sb1346", "typical", "adu");
+    const typical = rows.find((r) => r.economy === "typical")!;
+    assert.ok(typical.added && typical.added.q === null && typical.added.uncertain, `${geo.kind} ${geo.id}`);
+    assert.match(typical.added!.why!, /^uncertain reach: .*question for counsel/);
+  }
+  const hb = paTurnRows(w, { kind: "house", id: "180" }, "hb2186", "typical", "adu").find((r) => r.economy === "typical")!;
+  assert.ok(!hb.added?.uncertain);
+});

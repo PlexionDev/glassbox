@@ -15,7 +15,7 @@ const W = 520, H = 150, P = { l: 40, r: 10, t: 10, b: 22 };
 
 function Cell({ c, what }: { c: TurnCell | null; what: string }) {
   if (!c) return <span className="ws-na">choose a bill</span>;
-  if (!c.q) return <span className="ws-na">{c.why}</span>;
+  if (!c.q) return <span className="ws-na" data-reach={c.uncertain ? "uncertain" : undefined}>{c.why}</span>;
   if (c.zero) return <span className="ws-fig" title={`${what}: ${c.src}`} data-src={c.src}>0 homes (the bill does not reach this district)</span>;
   return <span className="ws-fig" title={`${what}: ${c.src}`} data-src={c.src}><strong>{formatCount(c.q[1])}</strong> homes ({formatCount(c.q[0])} to {formatCount(c.q[2])})</span>;
 }

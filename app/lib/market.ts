@@ -16,13 +16,13 @@
 import type { AnswersFile, Choice, Economy } from "./answers.ts";
 import type { Bundle, Chamber } from "./contract.ts";
 import { statFor } from "./select.ts";
-import { NOT_AVAILABLE } from "./scope.ts";
+import { NOT_AVAILABLE, reachOf, uncertainReachText } from "./scope.ts";
 import { citeSource, forecastFor, triple, type Geo, type PolicyId, type Q, type WorkspaceFile } from "./workspace.ts";
 
 // ---------------------------------------------------------------- 1. side by side under each economy
 
 export const TURN_ECONOMIES: Economy[] = ["typical", "expansion", "downturn"];
-export interface TurnCell { q: Q | null; src: string; why: string | null; zero?: boolean }
+export interface TurnCell { q: Q | null; src: string; why: string | null; zero?: boolean; uncertain?: boolean }
 export interface TurnRow { economy: Economy; chosen: boolean; current: TurnCell; added: TurnCell | null; note: string | null }
 
 /**
@@ -48,7 +48,10 @@ export function paTurnRows(w: WorkspaceFile, geo: Geo, policy: PolicyId, chosen:
       geo.kind === "state" ? "no stored current-law path for this economy" : `the runs store the current-law path for ${area} under the typical economy only`);
     let added: TurnCell | null = null;
     if (policy !== "current") {
-      if (f?.reached === false) added = { q: [0, 0, 0], src: citeSource(w, f.addedFive), why: null, zero: true };
+      const reach = reachOf(policy, { reached: f?.reached ?? null, county: geo.kind === "county" ? geo.id : null, q: triple(f?.addedFive ?? null) });
+      // a place the bill's reading leaves out where reach is a question for counsel reads "uncertain reach", not 0 homes
+      if (reach === "uncertain") added = { q: null, src: citeSource(w, f?.addedFive ?? null), why: uncertainReachText(policy), uncertain: true };
+      else if (f?.reached === false) added = { q: [0, 0, 0], src: citeSource(w, f.addedFive), why: null, zero: true };
       else added = cell(triple(f?.addedFive ?? null), citeSource(w, f?.addedFive ?? null), `no stored run for this bill in ${area} under this economy`);
     }
     return { economy: e, chosen: e === chosen, current, added, note: noteFor(e, mechanism, added) };
