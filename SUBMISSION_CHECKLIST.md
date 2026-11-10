@@ -21,6 +21,7 @@ See docs/REPO_SETUP_GUIDE.md for turning on the repository security settings.
 - [ ] Source code (public GitHub repo)
 - [ ] Software Bill of Materials (SBOM)
 - [ ] Policy scenario comparison (≤ 4 pages)
+- [ ] Page limits checked on printed PDFs: run `make briefs-pdf`, then the Rules Gate (`make rules-check`) with the PDFs present, so R16 checks the page limits (it skips when no PDFs exist; D-369). Known gap to resolve at release: with PDFs present, brief_check reports 48 "PDFs are present but this page has none" problems for docs/generated/outputs/*, which are printed by a different target
 
 ## Scope and disclosures
 

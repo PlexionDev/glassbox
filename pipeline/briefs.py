@@ -2264,11 +2264,10 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
                   *c.rng("run", mh), " are likely to be placed over the same years (central ", c.n("run", mh + "/p50"),
                   "), outside every figure above."])
     # D-369 (Paul, 2026-11-09): the combined-bills finding (D-367), in plain words, with the disclosed lean beside it
-    pair, four = combo_ptr(c, "hb2186+sb1346"), combo_ptr(c, "hb2186+sb1346+hb2185+hb2155")
+    pair = combo_ptr(c, "hb2186+sb1346")
     v = lambda q: c.s["combos"].v(q)
     if any(v(f"{pair}/combined/{q}") != v(f"{pair}/alone/hb2186/{q}") for q in ("p10", "p50", "p90")) or not (
-            v(f"{pair}/combined/p50") > v(f"{pair}/alone/sb1346/p50")) or not (
-            0.9 * abs(v(f"{four}/interaction/p50")) <= abs(v(f"{pair}/interaction/p50")) <= abs(v(f"{four}/interaction/p50"))):
+            v(f"{pair}/combined/p50") > v(f"{pair}/alone/sb1346/p50")):
         raise BriefError("combined bills: the HB 2186 and SB 1346 wording no longer matches validation/combos/checks.json")
     hb, sb = c.text("bill_hb2186", "/bill"), c.text("bill_sb1346", "/bill")
     doc.add("h3", ["Passing bills together"])
@@ -2278,9 +2277,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
                   "runs high, because the model lets bills compete for the same lots but not for the same buyers or builders; for this "
                   "pair it may also run low, because ", sb, "'s reach into municipalities without zoning and its option for more than "
                   "one ADU per lot are not modelled (Model and Assumptions ", Lit("ref", "limit 84"), ", ", Lit("ref", "D-367"),
-                  "). All four bills together add ", *c.rng("combos", four + "/combined"), " (central ", c.n("combos", four + "/combined/p50"),
-                  "), less than their separate results summed almost entirely because of this overlap. Combined figures are not split "
-                  "by legislative district."])
+                  ")."])
 
     doc.add("h2", ["What Drives the Differences"])
     doc.add("p", ["Two kinds of reform: the ADU, missing-middle and transit-oriented benchmarks open new sites; the parking and fee "
@@ -2314,7 +2311,12 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
         ["How the literature compares, and ADU county detail: stated in the transit-oriented and ADU full briefs."],
         ["Where homes move from: building is counted where it happens and is not netted against places that do not reform; "
          "fiscal effects, displacement and who lives in the new homes are not estimated."],
-        *mm_limits_note(c, True, portland=False),  # D-271 (A5): the table's caution already states the Portland figures
+        # D-271 (A5): the table's caution already states the Portland figures; D-369 (D-271 precedent): limits 33, 3, 4, 5
+        # and 46 are a pointer here, stated in full in the missing-middle full brief and the Model and Assumptions Overview
+        mm_limits_note(c, True, portland=False)[0],
+        ["Portland's measured change (inconclusive, ", Lit("ref", "limit 33"), ") and the missing-middle simplifications (",
+         Lit("ref", "limit 3"), ", ", Lit("ref", "limit 4"), ", ", Lit("ref", "limit 5"), " and ", Lit("ref", "limit 46"),
+         "): stated in the missing-middle full brief and the Model and Assumptions Overview."],
         ["Votes: results describe places, never a member's position or record."],
     ])
     # D-271 (A5): the reproduce commands are in each full brief and the header names the runs, so no closing line here
