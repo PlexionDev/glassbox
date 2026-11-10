@@ -32,13 +32,20 @@ def test_comparison_carries_the_combined_bills_subsection():
     sources = json.loads(re.match(r"<!-- glassbox-sources: (.*?) -->\n", md).group(1))
     assert sources["combos"] == "validation/combos/checks.json"
     head = next(line for line in md.splitlines() if line.startswith("**Relative to current law"))
-    assert "together adds little beyond passing either one, because they reach mostly the same lots" in head
+    assert "together adds little beyond passing either one, because in the model they reach mostly the same lots" in head
     part = md.split("### Passing bills together", 1)[1].split("\n## ", 1)[0]
     base = f"/combinations/{_index('hb2186+sb1346')}/typical/combined"
     for q in ("p10", "p50", "p90"):
         assert f'data-src="combos" data-path="{base}/{q}"' in part, q
     assert 'data-lit="ref">limit 84<' in part and 'data-lit="ref">D-367<' in part
     assert "cannot be added" in part
+    clock = f"/combinations/{_index('hb2186+sb1346')}/typical/clock"
+    for q in ("p10", "p50", "p90"):
+        assert f'data-src="combos" data-path="{clock}/{q}"' in part, q
+    plain = re.sub(r"<[^>]+>", "", part)
+    assert "deemed-approval clause adds a separate" in plain and "not added in" in plain
+    assert "Combined figures for bills generally likely run high" in plain
+    assert "so that lean adds nothing here" in plain and "it likely runs low because" in plain
     cannot = md.split("## What the Tool Cannot Say", 1)[1]
     assert "stated in the missing-middle full brief and the Model and Assumptions Overview" in cannot
     for lim in ("limit 33", "limit 3", "limit 4", "limit 5", "limit 46"):
@@ -53,14 +60,43 @@ def test_combo_lookup_is_by_id():
         briefs.combo_ptr(c, "hb9999")
 
 
+def _mutated_guard(tmp_path, change) -> None:
+    doc = json.loads(CHECKS.read_text())
+    change(doc, doc["combinations"][_index("hb2186+sb1346")])
+    f = tmp_path / "checks.json"
+    f.write_text(json.dumps(doc))
+    c = briefs.Ctx({"combos": briefs.Src("combos", "validation/combos/checks.json", json.loads(f.read_text()))})
+    briefs.combo_guard(c)
+
+
+def test_combo_guard_passes_the_committed_file():
+    c = briefs.Ctx({"combos": briefs.Src("combos", "validation/combos/checks.json", json.loads(CHECKS.read_text()))})
+    assert briefs.combo_guard(c) == f"/combinations/{_index('hb2186+sb1346')}/typical"
+
+
+@pytest.mark.parametrize("change", [
+    lambda d, e: e.__setitem__("shared_lots", True),
+    lambda d, e: d["adu_reach_nesting"].__setitem__("reach_max_excess", 1),
+    lambda d, e: d["adu_reach_nesting"].__setitem__("flags_differ_only_by_reach_and_clock", False),
+    lambda d, e: e["typical"]["combined"].__setitem__("p90", e["typical"]["combined"]["p90"] + 1),
+    lambda d, e: e["typical"]["alone"]["sb1346"].__setitem__("p50", e["typical"]["combined"]["p50"]),
+    lambda d, e: e["typical"]["alone"]["sb1346"].__setitem__("p50", int(0.8 * e["typical"]["alone"]["hb2186"]["p50"])),
+], ids=["shared_lots", "reach_excess", "flags", "combined_not_hb2186", "not_above_sb1346", "sb1346_under_90pct"])
+def test_combo_guard_refuses_a_mutated_copy(tmp_path, change):
+    """D-369: the wording is refused when a temporary, mutated copy of checks.json no longer supports it."""
+    with pytest.raises(briefs.BriefError, match="no longer matches"):
+        _mutated_guard(tmp_path, change)
+
+
 def test_comparison_print_spacing_is_scoped_to_it():
     """D-369: the tighter print line spacing (1.38, still single-spaced) applies to the comparison alone, through its
-    body class and a rule carried only in its file; type size and the shared stylesheet are unchanged."""
+    body class and a print rule in its own file; the other generated pages carry neither."""
     html = (ROOT / briefs.PSC_HTML).read_text()
-    assert f'<body class="full {briefs.PSC_CLASS}">' in html
-    assert briefs.PSC_PRINT_CSS in html and f"body.{briefs.PSC_CLASS} " in briefs.PSC_PRINT_CSS
-    assert "line-height: 1.38" in briefs.PSC_PRINT_CSS and "font" not in briefs.PSC_PRINT_CSS
-    assert briefs.PSC_PRINT_CSS not in briefs.CSS and "comparison" not in briefs.CSS
-    for other in (ROOT / "docs/generated").glob("*/full.html"):
+    assert '<body class="full comparison">' in html
+    rule = re.search(r"@media print \{ body\.comparison \{ ([^}]*) \} \}", html)
+    assert rule and rule.group(1).strip() == "line-height: 1.38;", "the rule is scoped and only sets line height"
+    for other in (ROOT / "docs/generated").glob("*/*.html"):
+        if other.name == "comparison.html":
+            continue
         text = other.read_text()
-        assert briefs.PSC_PRINT_CSS not in text and f"class=\"full {briefs.PSC_CLASS}\"" not in text, other
+        assert "body.comparison" not in text and 'class="full comparison"' not in text, other
