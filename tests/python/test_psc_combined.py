@@ -5,6 +5,7 @@
   validation/combos/checks.json at the entry with that id, beside limit 84 and D-367.
 - "What the Tool Cannot Say" points to limits 33, 3, 4, 5 and 46 instead of restating them (D-271 precedent).
 - Entries are looked up by id, never by position.
+- The comparison's print line spacing (1.38) is scoped to it by a body class (four-page limit, R16).
 No network; reads committed files only.
 """
 
@@ -50,3 +51,16 @@ def test_combo_lookup_is_by_id():
     assert briefs.combo_ptr(c, "hb2186+sb1346") == f"/combinations/{_index('hb2186+sb1346')}/typical"
     with pytest.raises(briefs.BriefError, match="0 entries"):
         briefs.combo_ptr(c, "hb9999")
+
+
+def test_comparison_print_spacing_is_scoped_to_it():
+    """D-369: the tighter print line spacing (1.38, still single-spaced) applies to the comparison alone, through its
+    body class and a rule carried only in its file; type size and the shared stylesheet are unchanged."""
+    html = (ROOT / briefs.PSC_HTML).read_text()
+    assert f'<body class="full {briefs.PSC_CLASS}">' in html
+    assert briefs.PSC_PRINT_CSS in html and f"body.{briefs.PSC_CLASS} " in briefs.PSC_PRINT_CSS
+    assert "line-height: 1.38" in briefs.PSC_PRINT_CSS and "font" not in briefs.PSC_PRINT_CSS
+    assert briefs.PSC_PRINT_CSS not in briefs.CSS and "comparison" not in briefs.CSS
+    for other in (ROOT / "docs/generated").glob("*/full.html"):
+        text = other.read_text()
+        assert briefs.PSC_PRINT_CSS not in text and f"class=\"full {briefs.PSC_CLASS}\"" not in text, other

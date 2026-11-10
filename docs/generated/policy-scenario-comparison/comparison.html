@@ -37,9 +37,10 @@ body.brief h2 { margin-top: 8px; }
 @page { size: Letter; margin: 0.45in 0.5in; }
 @media print { main { max-width: none; padding: 0; } a { color: inherit; } .panel { break-inside: avoid; } }
 @media (max-width: 600px) { table { font-size: 8.5pt; } }
+@media print { body.comparison { line-height: 1.38; } }
 </style>
 </head>
-<body class="full">
+<body class="full comparison">
 <main>
 <h1>Policy Scenario Comparison: Pennsylvania and New Hampshire, <span class="n" data-src="run" data-path="/forecast_years/0" data-rule="exact">2027</span> to <span class="n" data-src="run" data-path="/forecast_years/4" data-rule="exact">2031</span></h1>
 <p class="meta">Glassbox · runs <code><span class="n" data-src="run" data-path="/run_id" data-rule="str">fd366090b092</span></code> (Pennsylvania) and <code><span class="n" data-src="nh" data-path="/run_id" data-rule="str">8640cd9a96b2</span></code> (New Hampshire), model code <code><span class="n" data-src="run" data-path="/reproduce/model_code_sha256" data-rule="str">0cee953560435be1</span></code> · reproduce: each full brief's command · outcome: <span class="n" data-src="run" data-path="/outcome" data-rule="str">housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not</span> · figures as of <span class="k" data-lit="ref">model-freeze-3</span>, the frozen model; a labelled next version may be shown beside them (<span class="k" data-lit="ref">D-302</span>)</p>

@@ -505,14 +505,20 @@ def blocks_md(blocks, where, level=2) -> list[str]:
     return out
 
 
-def render_html(doc: Doc, where: str) -> str:
+# D-369: the comparison alone prints at a slightly tighter line spacing (still single-spaced; type size and margins as
+# every other document) to meet its four-page limit; the rule is scoped to its body class and carried in its file only
+PSC_CLASS = "comparison"
+PSC_PRINT_CSS = f"@media print {{ body.{PSC_CLASS} {{ line-height: 1.38; }} }}"
+
+
+def render_html(doc: Doc, where: str, body_class: str = "", extra_css: str = "") -> str:
     title_text = html.escape(plain(doc.title), quote=False)
     sources = html.escape(json.dumps(doc.sources, sort_keys=True), quote=True)
     body = "\n".join(blocks_html(doc.blocks, where))
     return (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            f'<meta name="glassbox-sources" content="{sources}">\n<title>{title_text}</title>\n<style>{CSS}</style>\n</head>\n'
-            f'<body class="{doc.kind}">\n<main>\n<h1>{inline_html(doc.title, where)}</h1>\n{body}\n</main>\n</body>\n</html>\n')
+            f'<meta name="glassbox-sources" content="{sources}">\n<title>{title_text}</title>\n<style>{CSS}{extra_css}</style>\n</head>\n'
+            f'<body class="{doc.kind}{" " + body_class if body_class else ""}">\n<main>\n<h1>{inline_html(doc.title, where)}</h1>\n{body}\n</main>\n</body>\n</html>\n')
 
 
 def render_md(doc: Doc, where: str) -> str:
@@ -2557,7 +2563,7 @@ def render_all(load) -> tuple[dict[str, str], dict[str, Src]]:
         psc_src[name] = all_src[rel]
     psc = build_comparison(psc_src)
     out[PSC_MD] = render_md(psc, "policy-scenario-comparison")
-    out[PSC_HTML] = render_html(psc, "policy-scenario-comparison")
+    out[PSC_HTML] = render_html(psc, "policy-scenario-comparison", PSC_CLASS, PSC_PRINT_CSS + "\n")
     return out, all_src
 
 
