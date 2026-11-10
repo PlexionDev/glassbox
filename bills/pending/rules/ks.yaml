@@ -1,0 +1,227 @@
+# Kansas pending-bill list (D-372; win plan W7 / N2). Hand-written readings; bills/pending_records.py `build` adds
+# each bill's published status and locates every quote in the hashed text (bills/sources/KS_*.txt).
+state: Kansas
+state_fips: "20"
+biennium: b2025_26
+as_of: "2026-11-10"
+records: >-
+  Kansas Legislature, kslegislature.gov: the Legislature's documented read-only REST API (bill_status list and
+  detail, biennia, committees) and each bill's printed text (PDF). Nothing from any other site.
+terms_reading: >-
+  kslegislature.gov has no terms-of-use page of its own: its footer links Accessibility, Contact and a Privacy Policy
+  that points to the Kansas.gov portal's policy page, and carries a copyright line. Its API documentation offers
+  read-only access to legislative data for researchers and downstream tools, without a key, at 30 requests a minute
+  (requests here were 2.5 s apart). The Kansas.gov portal's Terms of Use Agreement (portal.kansas.gov, read
+  2026-11-10) governs the Kansas.gov website, which Information Network of Kansas owns; it grants a personal-use
+  licence except where law allows more (it names the Kansas Open Records Act). Read here as governing
+  portal.kansas.gov, not the Legislature's own site and API; bill text is official legislative text, quoted under 15
+  words with citation. Whether the portal terms reach kslegislature.gov is a judgment for Paul.
+scan_reading: >-
+  Every measure of the 2025-2026 biennium was read from the API's bill_status list. The record marks every unpassed
+  bill dead (most entries: died in committee, session date 2026-04-10). The two not marked dead or enacted are not
+  pending: HB 2758's own history ends with a death in Senate committee, and HCR 5037 is the sine die resolution,
+  never introduced. The API lists only the b2025_26 and b2023_24 biennia, so no 2027-2028 bill is in the record yet,
+  and no 2026 special or joint committee studies housing or zoning (the nearest is the 2026 Special Committee on the
+  State Fire Code). The title screen's other matches were read by title and set aside: property tax, eviction,
+  tenant screening, energy siting, data centers, conservation easements, child welfare planning, election and
+  public-nuisance bills change no housing supply lever.
+pending_summary: >-
+  Nothing is pending. The 2025-2026 Kansas Legislature has adjourned and its biennium has ended; every bill that did
+  not pass is marked dead in the official record, none carries into 2027, and no 2027 bill or interim housing study
+  is in the record as of 2026-11-10. Listed instead: the most recent session's bills that bear on the model's
+  levers, with their final status.
+app_label: >-
+  No pending housing bills in Kansas: the 2025-2026 Legislature has adjourned. Shown: its housing bills with their
+  final status (enacted, or did not pass). New bills can be filed for the 2027 session.
+bills:
+  - bill: SB 418
+    text_version: Enrolled
+    text_version_slug: enrolled
+    session: 2025-2026 Legislature, 2026 session
+    chamber: Senate
+    pending: false
+    lever_reading: >-
+      Enacted (approved by the Governor 2026-04-07) and already in the Kansas baseline panel as two law lines
+      (--lot-size-cap ks_sb418 and --approval-clock ks_sb418; statute register KS-SB418-2026, D-353). Not a pending
+      bill, so it never enters a pending scenario.
+    levers:
+      - library_lever: min_lot_size_caps
+        app_lever: min_lot_size
+        model_status: scenario flag
+        section: New Sec. 3(a)(4)
+        quote: a minimum residential lot size of 3,000 square feet subject to
+        reading: Local rules must allow a 3,000 square foot lot for new homes under 2,500 square feet.
+      - library_lever: permit_shot_clocks
+        model_status: scenario flag
+        section: New Sec. 1(c)(2)
+        quote: unless the application is denied within 30 days of receipt by the
+        reading: A complete by-right application is deemed approved unless denied within 30 days (60 or 90 with a plat).
+    definition: {written: false, path: null, reason: Enacted and already encoded in the baseline (D-353); not pending.}
+    app_label: Enacted 2026; already in the Kansas baseline
+  - bill: HB 2088
+    text_version: Enrolled
+    text_version_slug: enrolled
+    session: 2025-2026 Legislature, 2025 session
+    chamber: House
+    pending: false
+    lever_reading: >-
+      Enacted (approved by the Governor 2025-04-07; in force on publication in the statute book, Sec. 5): the fast-track
+      permits act. A local government must approve or deny a complete building permit application for a single-family
+      residential improvement within 60 days, or it is deemed approved (Sec. 3(a), (b)); an incomplete application must
+      be flagged within 15 days. This is the model's approval clock lever (permit_shot_clocks, the same mechanism as
+      Wyoming's HB 2 variant), but no ks_hb2088 variant exists and the Kansas baseline panel does not list this law: a
+      law-ledger gap, not a pending bill (adding it would change the published Kansas baseline; not done). Question for
+      counsel: which clock governs a single-family by-right permit that both this act (60 days) and SB 418 (30 days)
+      reach, and whether an applicant's written choice of phased permitting (Sec. 3(a)(1)(B)) removes the clock.
+    levers:
+      - library_lever: permit_shot_clocks
+        model_status: scenario flag (no variant)
+        section: Sec. 3(b)
+        quote: the application shall be deemed approved by the local government.
+        reading: No written decision within 60 days of a complete application means the permit is deemed approved.
+      - library_lever: permit_shot_clocks
+        model_status: scenario flag (no variant)
+        section: Sec. 2(c)
+        quote: development of a single-family residential improvement upon real
+        reading: The clock covers building permits for single-family residential improvements.
+    definition: {written: false, path: null, reason: "Enacted law, not a pending bill; it belongs in the Kansas law ledger (N1), a baseline change for Paul."}
+    app_label: Enacted 2025; not yet in the Kansas baseline
+  - bill: HB 2701
+    text_version: As introduced
+    text_version_slug: introduced
+    session: 2025-2026 Legislature, 2026 session
+    chamber: House
+    pending: false
+    lever_reading: >-
+      Would have let a city or county's zoning regulations differ within one district for classes of buildings or uses
+      (amending K.S.A. 12-756(a)). It widens local discretion and neither requires nor forbids any housing type, so no
+      lever expresses it. Question for counsel: what the inserted words making uniformity subject to the zoning
+      regulations add.
+    levers:
+      - model_status: none
+        section: Sec. 1, K.S.A. 12-756(a)
+        quote: need not be uniform for each class or kind of building or
+        reading: Zoning regulations need not be uniform within a district.
+    definition: {written: false, path: null, reason: Died in committee; changes no model lever.}
+    app_label: Most recent session (2026), did not pass
+  - bill: SB 112
+    text_version: As introduced
+    text_version_slug: introduced
+    session: 2025-2026 Legislature, 2025 session
+    chamber: Senate
+    pending: false
+    lever_reading: >-
+      Would have barred cities and counties from requiring a grant of right-of-way as a condition of a building permit
+      unless the owner consents and is paid fair compensation. An in-kind exaction, closest to the fee lever; the
+      model's live fee lever is a cut to cash fees per home, so this needs the coming-later fee level lever (fee_amount)
+      with exactions counted.
+    levers:
+      - library_lever: impact_fees
+        app_lever: fee_amount
+        model_status: coming later
+        section: Sec. 1(a) (cities; Sec. 2(a) the same for counties)
+        quote: No city shall require a real property owner to grant a
+        reading: No right-of-way dedication as a permit condition without consent and fair compensation.
+    definition: {written: false, path: null, reason: Died in committee; the lever it needs is not built.}
+    app_label: Most recent session, did not pass
+  - bill: HB 2025
+    text_version: As introduced
+    text_version_slug: introduced
+    session: 2025-2026 Legislature, 2025 session
+    chamber: House
+    pending: false
+    lever_reading: >-
+      Would have ended a city's planning, zoning and subdivision authority over land outside its limits (the three-mile
+      fringe, K.S.A. 12-749 and 12-715b to 12-715d). It moves which government regulates fringe land and changes no
+      lever's setting; modelling it would need city fringe geography the model lacks. The printed text shows struck
+      words, which text extraction cannot mark, so the quote is taken from the title.
+    levers:
+      - model_status: none
+        section: Title; Sec. 1, K.S.A. 12-749
+        quote: eliminating the authority of a city to adopt planning and zoning regulations
+        reading: Ends city regulation of land outside the city limits.
+    definition: {written: false, path: null, reason: Died in committee; changes no model lever.}
+    app_label: Most recent session, did not pass
+  - bill: SB 37
+    text_version: As introduced
+    text_version_slug: introduced
+    session: 2025-2026 Legislature, 2025 session
+    chamber: Senate
+    pending: false
+    lever_reading: >-
+      The Senate twin of HB 2025, same reading. The printed text shows struck words, which text extraction cannot
+      mark, so the quote is taken from the title.
+    levers:
+      - model_status: none
+        section: Title; Sec. 1, K.S.A. 12-749
+        quote: eliminating the authority of a city to adopt planning and zoning regulations
+        reading: Ends city regulation of land outside the city limits.
+    definition: {written: false, path: null, reason: Died in committee; changes no model lever.}
+    app_label: Most recent session, did not pass
+  - bill: HB 2739
+    text_version: Enrolled
+    text_version_slug: enrolled
+    session: 2025-2026 Legislature, 2026 session
+    chamber: House
+    pending: false
+    lever_reading: >-
+      Enacted (approved by the Governor 2026-04-07): state fire code adoption rules, and homes built with Kansas
+      moderate income housing program grants or housing investor tax credits no longer count as publicly assisted for
+      the state's design and accessibility standards (K.S.A. 58-1401). A building-standards cost change for state-aided
+      homes; no model lever (the nearest is the not-yet-available residential code option).
+    levers:
+      - model_status: none
+        section: Sec. 3, K.S.A. 58-1401(b)(4)
+        quote: from the Kansas moderate income housing program, administered by
+        reading: Moderate income housing program grants no longer trigger the state standards.
+    definition: {written: false, path: null, reason: Enacted; changes no model lever.}
+    app_label: Enacted 2026; no model lever
+  - bill: HB 2641
+    text_version: As introduced
+    text_version_slug: introduced
+    session: 2025-2026 Legislature, 2026 session
+    chamber: House
+    pending: false
+    lever_reading: >-
+      Would have required compensation of at least 150% of the loss in value when a government action limits an owner's
+      right to use or divide land. It would raise the cost of restrictive rules to local governments but sets no zoning
+      rule, so no lever expresses it. Question for counsel: whether a zoning rule in force before the act, or a new
+      restriction under an existing code, is a governmental action under its definitions.
+    levers:
+      - model_status: none
+        section: New Sec. 3(a)(2)
+        quote: not less than 150% of the diminution in the real property's value or interest
+        reading: Compensation for a regulatory taking is at least 150% of the value lost.
+    definition: {written: false, path: null, reason: Died in committee; changes no model lever.}
+    app_label: Most recent session (2026), did not pass
+  - bill: SB 194
+    text_version: Enrolled
+    text_version_slug: enrolled
+    session: 2025-2026 Legislature, 2025 session
+    chamber: Senate
+    pending: false
+    lever_reading: >-
+      Enacted (approved by the Governor 2025-03-26): voids private covenants on state university land that limit it to
+      single-family use and carry racial restrictions. Private covenants, not zoning; the homes-per-lot lever acts on
+      zoning, so no lever expresses it.
+    levers:
+      - model_status: none
+        section: Sec. 1(a)
+        quote: shall be void and unenforceable.
+        reading: Such covenants are void.
+    definition: {written: false, path: null, reason: Enacted; changes no model lever.}
+    app_label: Enacted 2025; no model lever
+  - bill: HB 2282
+    text_version: As introduced
+    text_version_slug: introduced
+    session: 2025-2026 Legislature, 2025 session
+    chamber: House
+    pending: false
+    lever_reading: The House twin of SB 194, same reading; it died in committee after SB 194 was enacted.
+    levers:
+      - model_status: none
+        section: Sec. 1(a)
+        quote: any purpose other than a single-family residence and contains discriminatory
+        reading: Covenants of this kind on state university land would be void.
+    definition: {written: false, path: null, reason: Died in committee; changes no model lever.}
+    app_label: Most recent session, did not pass

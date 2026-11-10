@@ -1,0 +1,681 @@
+{
+ "schema_version": 1,
+ "state": "Kansas",
+ "state_fips": "20",
+ "as_of": "2026-11-10",
+ "records": "Kansas Legislature, kslegislature.gov: the Legislature's documented read-only REST API (bill_status list and detail, biennia, committees) and each bill's printed text (PDF). Nothing from any other site.",
+ "pending_summary": "Nothing is pending. The 2025-2026 Kansas Legislature has adjourned and its biennium has ended; every bill that did not pass is marked dead in the official record, none carries into 2027, and no 2027 bill or interim housing study is in the record as of 2026-11-10. Listed instead: the most recent session's bills that bear on the model's levers, with their final status.",
+ "app_label": "No pending housing bills in Kansas: the 2025-2026 Legislature has adjourned. Shown: its housing bills with their final status (enacted, or did not pass). New bills can be filed for the 2027 session.",
+ "access": {
+  "robots": {
+   "host": "www.kslegislature.gov",
+   "robots_url": "https://www.kslegislature.gov/robots.txt",
+   "checked_utc": "2026-11-10T22:37:42Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  },
+  "terms_checked": [
+   {
+    "url": "https://www.kslegislature.gov/",
+    "accessed_utc": "2026-11-10T22:37:42Z",
+    "verdict": "read",
+    "sha256": "0e5e8cde733ae149ac78fb3d49b0fbb507b6487a704258b67067b398bc1a2954"
+   },
+   {
+    "url": "https://www.kslegislature.gov/b2025_26/resources/",
+    "accessed_utc": "2026-11-10T22:37:46Z",
+    "verdict": "read",
+    "sha256": "6cbb6299503957bc2e032a779aa4e686b4d8eebb206800a4bd8e2607ab5a94b6"
+   },
+   {
+    "url": "https://www.kslegislature.gov/b2025_26/api/docs/",
+    "accessed_utc": "2026-11-10T22:37:49Z",
+    "verdict": "read",
+    "sha256": "47f320cfb308f629dea12baff76c500410ebc6ac4ee6ed74c7d7aa0645a43a98"
+   },
+   {
+    "url": "https://portal.kansas.gov/portal-policies/",
+    "accessed_utc": "2026-11-10T22:37:52Z",
+    "verdict": "read",
+    "sha256": "0b85b6d8c1bfcad6e22248cf5563aad472694f12165c61554a23ede5979aa124"
+   },
+   {
+    "url": "https://portal.kansas.gov/portal-policies/terms-of-use-agreement/",
+    "accessed_utc": "2026-11-10T22:37:58Z",
+    "verdict": "read",
+    "sha256": "81285e8cd694571f642d71154c5308cd55368592209bee549019a4a733263017"
+   }
+  ],
+  "terms_reading": "kslegislature.gov has no terms-of-use page of its own: its footer links Accessibility, Contact and a Privacy Policy that points to the Kansas.gov portal's policy page, and carries a copyright line. Its API documentation offers read-only access to legislative data for researchers and downstream tools, without a key, at 30 requests a minute (requests here were 2.5 s apart). The Kansas.gov portal's Terms of Use Agreement (portal.kansas.gov, read 2026-11-10) governs the Kansas.gov website, which Information Network of Kansas owns; it grants a personal-use licence except where law allows more (it names the Kansas Open Records Act). Read here as governing portal.kansas.gov, not the Legislature's own site and API; bill text is official legislative text, quoted under 15 words with citation. Whether the portal terms reach kslegislature.gov is a judgment for Paul.",
+  "biennium_scan": {
+   "biennium": "b2025_26",
+   "measures": 1484,
+   "by_measure_state": {
+    "dead": 1100,
+    "enacted": 382,
+    "introduced": 2
+   },
+   "not_dead_or_enacted": {
+    "HB2758": [
+     {
+      "session_date": "2026-04-10",
+      "occurred": "2026-04-27T09:52:08",
+      "chamber": "Senate",
+      "status": "Died in Senate Committee"
+     }
+    ],
+    "HCR5037": []
+   },
+   "title_screen": {
+    "pattern": "zoning|planning|subdivision|building permit|accessory dwelling|lot size|setback|parking|impact fee|by-right|single-family|duplex|townhouse|multifamily|density|land use|concerning housing|housing code|regulatory taking|property rights",
+    "matches": {
+     "HB2025": "Dead / Failed",
+     "HB2043": "Vetoed",
+     "HB2075": "Approved by Governor",
+     "HB2079": "Dead / Failed",
+     "HB2088": "Approved by Governor",
+     "HB2125": "Approved by Governor",
+     "HB2172": "Approved by Governor",
+     "HB2204": "Dead / Failed",
+     "HB2228": "Vetoed",
+     "HB2282": "Dead / Failed",
+     "HB2345": "Dead / Failed",
+     "HB2357": "Approved by Governor",
+     "HB2363": "Dead / Failed",
+     "HB2383": "Dead / Failed",
+     "HB2504": "Dead / Failed",
+     "HB2593": "Vetoes Overridden",
+     "HB2634": "Dead / Failed",
+     "HB2636": "Dead / Failed",
+     "HB2641": "Dead / Failed",
+     "HB2682": "Dead / Failed",
+     "HB2693": "Dead / Failed",
+     "HB2701": "Dead / Failed",
+     "HB2734": "Dead / Failed",
+     "HB2739": "Approved by Governor",
+     "HB2745": "Vetoed",
+     "HB2780": "Dead / Failed",
+     "SB100": "Dead / Failed",
+     "SB112": "Dead / Failed",
+     "SB194": "Approved by Governor",
+     "SB207": "Dead / Failed",
+     "SB242": "Dead / Failed",
+     "SB343": "Dead / Failed",
+     "SB37": "Dead / Failed",
+     "SB417": "Dead / Failed",
+     "SB418": "Approved by Governor",
+     "SB462": "Vetoes Overridden",
+     "SB466": "Dead / Failed",
+     "SB485": "Dead / Failed",
+     "SB488": "Dead / Failed",
+     "SB51": "Approved by Governor",
+     "SB526": "Dead / Failed",
+     "SB57": "Dead / Failed",
+     "SB66": "Dead / Failed",
+     "SB73": "Dead / Failed",
+     "SB83": "Dead / Failed",
+     "SCR1621": "Dead / Failed"
+    }
+   },
+   "record_reads": {
+    "biennia": {
+     "url": "https://www.kslegislature.gov/api/v1/biennia/",
+     "accessed_utc": "2026-11-10T22:38:33Z",
+     "sha256": "7ddfb13de4ba331069462fa4580252165c136e86b3cfb905060b490e353ddcb6",
+     "summary": {
+      "active": "b2025_26",
+      "archived": [
+       "b2023_24"
+      ]
+     }
+    },
+    "committees": {
+     "url": "https://www.kslegislature.gov/api/v1/committees/?page_size=500",
+     "accessed_utc": "2026-11-10T22:38:36Z",
+     "sha256": "4b04c17f79406be1b4aed215d9485c6edd391fb5ad6b0bd50dba0c3e9b8a2774",
+     "summary": {
+      "active_special_or_joint": [
+       "2025 Special Committee on Campaign Contributions and Transparency",
+       "2025 Special Committee on Commerce",
+       "2025 Special Committee on Federal and State Affairs",
+       "2025 Special Committee on Health and Social Services",
+       "2025 Special Committee on Pharmaceutical Studies",
+       "2025 Special Committee on Taxation",
+       "2025 Special Committee on Telecommunications",
+       "2025 Special Committee on the State Budget",
+       "2026 Special Committee on Application and Eligibility for Public Assistance Programs",
+       "2026 Special Committee on Energy, Utilities, and Telecommunications",
+       "2026 Special Committee on Protecting Children from Online Harm",
+       "2026 Special Committee on Sexually Violent Predator Treatment Program Reform",
+       "2026 Special Committee on Statewide Trade Licensing",
+       "2026 Special Committee on the 340B Program",
+       "2026 Special Committee on the Kansas Board of Emergency Medical Services",
+       "2026 Special Committee on the State Budget",
+       "2026 Special Committee on the State Fire Code",
+       "Education Funding Task Force",
+       "House Select Committee on Government Oversight",
+       "House Select Investigating Committee",
+       "J. Russell (Russ) Jennings Joint Committee on Corrections and Juvenile Justice Oversight",
+       "Joint Committee on Administrative Rules and Regulations",
+       "Joint Committee on Child Welfare System Oversight",
+       "Joint Committee on Fiduciary Financial Institutions Oversight",
+       "Joint Committee on Information Technology",
+       "Joint Committee on Kansas Security",
+       "Joint Committee on Pensions, Investments and Benefits",
+       "Joint Committee on Special Claims Against the State",
+       "Joint Committee on State -Tribal Relations",
+       "Joint Committee on State Building Construction",
+       "Legislative Budget Committee",
+       "Legislative Coordinating Council",
+       "Legislative Post Audit Committee"
+      ]
+     }
+    }
+   },
+   "reading": "Every measure of the 2025-2026 biennium was read from the API's bill_status list. The record marks every unpassed bill dead (most entries: died in committee, session date 2026-04-10). The two not marked dead or enacted are not pending: HB 2758's own history ends with a death in Senate committee, and HCR 5037 is the sine die resolution, never introduced. The API lists only the b2025_26 and b2023_24 biennia, so no 2027-2028 bill is in the record yet, and no 2026 special or joint committee studies housing or zoning (the nearest is the 2026 Special Committee on the State Fire Code). The title screen's other matches were read by title and set aside: property tax, eviction, tenant screening, energy siting, data centers, conservation easements, child welfare planning, election and public-nuisance bills change no housing supply lever."
+  }
+ },
+ "bills": [
+  {
+   "bill": "SB 418",
+   "title": "Enacting the by-right housing development act to provide a streamlined permit approval process for by-right housing developments, allowing third-party review of new residential construction development documents and inspection of improvements, requiring political subdivisions to allow certain building provisions for certain single-family residences of a certain size, excluding owner initiated rezoning to a single-family residential district from protest petition provisions and providing for all land within the corporate limits of a city that is zoned for any type of residential use to be considered zoned for single-family residential use.",
+   "session": "2025-2026 Legislature, 2026 session",
+   "chamber": "Senate",
+   "prime_sponsor": "Senator Rose, Senator Masterson",
+   "status": {
+    "label": "Approved by Governor",
+    "measure_state": "enacted",
+    "pending": false,
+    "last_action": "Approved by Governor on Tuesday, April 7, 2026",
+    "last_action_date": "2026-04-09",
+    "last_action_recorded": "2026-04-07T16:19:05",
+    "last_action_chamber": "Senate",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB418/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "Enrolled",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_418/sb418_enrolled.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "b864360449aee557635fb1a10db7559ad136b5c15ee23dfaea2845ecfcd45a50",
+    "text_path": "bills/sources/KS_SB418_enrolled.txt",
+    "text_sha256": "917a21e16554f269e6a1d8901a0f0fecd97a92670ec93c0f95791816e97b578f"
+   },
+   "levers": [
+    {
+     "library_lever": "min_lot_size_caps",
+     "app_lever": "min_lot_size",
+     "model_status": "scenario flag",
+     "section": "New Sec. 3(a)(4)",
+     "reading": "Local rules must allow a 3,000 square foot lot for new homes under 2,500 square feet.",
+     "citation": {
+      "page": 4,
+      "line": 44,
+      "page_end": 4,
+      "line_end": 44,
+      "quote": "a minimum residential lot size of 3,000 square feet subject to"
+     }
+    },
+    {
+     "library_lever": "permit_shot_clocks",
+     "model_status": "scenario flag",
+     "section": "New Sec. 1(c)(2)",
+     "reading": "A complete by-right application is deemed approved unless denied within 30 days (60 or 90 with a plat).",
+     "citation": {
+      "page": 2,
+      "line": 5,
+      "page_end": 2,
+      "line_end": 5,
+      "quote": "unless the application is denied within 30 days of receipt by the"
+     }
+    }
+   ],
+   "lever_reading": "Enacted (approved by the Governor 2026-04-07) and already in the Kansas baseline panel as two law lines (--lot-size-cap ks_sb418 and --approval-clock ks_sb418; statute register KS-SB418-2026, D-353). Not a pending bill, so it never enters a pending scenario.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Enacted and already encoded in the baseline (D-353); not pending."
+   },
+   "app_label": "Enacted 2026; already in the Kansas baseline"
+  },
+  {
+   "bill": "HB 2088",
+   "title": "Requiring local governments to meet specified deadlines for issuing building permits and requiring the department of health and environment to issue a response to an applicant's submitted notice of intent to discharge stormwater runoff from construction activities within 45 days of submission.",
+   "session": "2025-2026 Legislature, 2025 session",
+   "chamber": "House",
+   "prime_sponsor": "House Committee on Commerce, Labor and Economic Development",
+   "status": {
+    "label": "Approved by Governor",
+    "measure_state": "enacted",
+    "pending": false,
+    "last_action": "Approved by Governor on Monday, April 7, 2025",
+    "last_action_date": "2025-04-10",
+    "last_action_recorded": "2025-04-09T12:43:12",
+    "last_action_chamber": "House",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2088/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "Enrolled",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2088/hb2088_enrolled.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "e8946d91bf4b6f9820709b67e21e5b132c08fefdf16a2c4ef30ddc1d7bc89984",
+    "text_path": "bills/sources/KS_HB2088_enrolled.txt",
+    "text_sha256": "845ac3006c17c6b48900f6bc7371a225f200c0d1534049caf8b0733180252561"
+   },
+   "levers": [
+    {
+     "library_lever": "permit_shot_clocks",
+     "model_status": "scenario flag (no variant)",
+     "section": "Sec. 3(b)",
+     "reading": "No written decision within 60 days of a complete application means the permit is deemed approved.",
+     "citation": {
+      "page": 2,
+      "line": 16,
+      "page_end": 2,
+      "line_end": 17,
+      "quote": "the application shall be deemed approved by the local government."
+     }
+    },
+    {
+     "library_lever": "permit_shot_clocks",
+     "model_status": "scenario flag (no variant)",
+     "section": "Sec. 2(c)",
+     "reading": "The clock covers building permits for single-family residential improvements.",
+     "citation": {
+      "page": 1,
+      "line": 24,
+      "page_end": 1,
+      "line_end": 24,
+      "quote": "development of a single-family residential improvement upon real"
+     }
+    }
+   ],
+   "lever_reading": "Enacted (approved by the Governor 2025-04-07; in force on publication in the statute book, Sec. 5): the fast-track permits act. A local government must approve or deny a complete building permit application for a single-family residential improvement within 60 days, or it is deemed approved (Sec. 3(a), (b)); an incomplete application must be flagged within 15 days. This is the model's approval clock lever (permit_shot_clocks, the same mechanism as Wyoming's HB 2 variant), but no ks_hb2088 variant exists and the Kansas baseline panel does not list this law: a law-ledger gap, not a pending bill (adding it would change the published Kansas baseline; not done). Question for counsel: which clock governs a single-family by-right permit that both this act (60 days) and SB 418 (30 days) reach, and whether an applicant's written choice of phased permitting (Sec. 3(a)(1)(B)) removes the clock.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Enacted law, not a pending bill; it belongs in the Kansas law ledger (N1), a baseline change for Paul."
+   },
+   "app_label": "Enacted 2025; not yet in the Kansas baseline"
+  },
+  {
+   "bill": "HB 2701",
+   "title": "Permitting nonuniform zoning regulations within a zoning district.",
+   "session": "2025-2026 Legislature, 2026 session",
+   "chamber": "House",
+   "prime_sponsor": "House Committee on Commerce, Labor and Economic Development",
+   "status": {
+    "label": "Dead / Failed",
+    "measure_state": "dead",
+    "pending": false,
+    "last_action": "Died in Committee",
+    "last_action_date": "2026-04-10",
+    "last_action_recorded": "2026-05-05T10:46:28",
+    "last_action_chamber": "House",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2701/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "As introduced",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2701/hb2701_00_0000.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "bb363449293e67c710eb381991db41c19643b78eaedbfc737469c30683c2c236",
+    "text_path": "bills/sources/KS_HB2701_introduced.txt",
+    "text_sha256": "dfae708cfd77ff073c7f1996cce0aa7d0e93a78e6b4a81f9296e06e5a3cc6a45"
+   },
+   "levers": [
+    {
+     "model_status": "none",
+     "section": "Sec. 1, K.S.A. 12-756(a)",
+     "reading": "Zoning regulations need not be uniform within a district.",
+     "citation": {
+      "page": 1,
+      "line": 19,
+      "page_end": 1,
+      "line_end": 19,
+      "quote": "need not be uniform for each class or kind of building or"
+     }
+    }
+   ],
+   "lever_reading": "Would have let a city or county's zoning regulations differ within one district for classes of buildings or uses (amending K.S.A. 12-756(a)). It widens local discretion and neither requires nor forbids any housing type, so no lever expresses it. Question for counsel: what the inserted words making uniformity subject to the zoning regulations add.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Died in committee; changes no model lever."
+   },
+   "app_label": "Most recent session (2026), did not pass"
+  },
+  {
+   "bill": "SB 112",
+   "title": "Prohibiting cities and counties from requiring land as part of a right-of-way as a condition for issuing a building permit unless the property owner consents and is paid fair compensation.",
+   "session": "2025-2026 Legislature, 2025 session",
+   "chamber": "Senate",
+   "prime_sponsor": "Senate Committee on Local Government, Transparency and Ethics",
+   "status": {
+    "label": "Dead / Failed",
+    "measure_state": "dead",
+    "pending": false,
+    "last_action": "Died in Committee",
+    "last_action_date": "2026-04-10",
+    "last_action_recorded": "2026-04-29T11:16:21",
+    "last_action_chamber": "Senate",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB112/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "As introduced",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_112/sb112_00_0000.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "e4ed580bda9dfe5f23ebcb634c7661c9f1ccea7c2b1379a9b61b86648144dd13",
+    "text_path": "bills/sources/KS_SB112_introduced.txt",
+    "text_sha256": "61ecf69d96f71228b8885f7afb51bd35bec20441e95e91bdf4e00857d6a05590"
+   },
+   "levers": [
+    {
+     "library_lever": "impact_fees",
+     "app_lever": "fee_amount",
+     "model_status": "coming later",
+     "section": "Sec. 1(a) (cities; Sec. 2(a) the same for counties)",
+     "reading": "No right-of-way dedication as a permit condition without consent and fair compensation.",
+     "citation": {
+      "page": 1,
+      "line": 10,
+      "page_end": 1,
+      "line_end": 10,
+      "quote": "No city shall require a real property owner to grant a"
+     }
+    }
+   ],
+   "lever_reading": "Would have barred cities and counties from requiring a grant of right-of-way as a condition of a building permit unless the owner consents and is paid fair compensation. An in-kind exaction, closest to the fee lever; the model's live fee lever is a cut to cash fees per home, so this needs the coming-later fee level lever (fee_amount) with exactions counted.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Died in committee; the lever it needs is not built."
+   },
+   "app_label": "Most recent session, did not pass"
+  },
+  {
+   "bill": "HB 2025",
+   "title": "Repealing the three-mile extraterritorial planning and zoning authority for cities.",
+   "session": "2025-2026 Legislature, 2025 session",
+   "chamber": "House",
+   "prime_sponsor": "House Committee on Federal and State Affairs",
+   "status": {
+    "label": "Dead / Failed",
+    "measure_state": "dead",
+    "pending": false,
+    "last_action": "Died in Committee",
+    "last_action_date": "2026-04-10",
+    "last_action_recorded": "2026-05-05T10:03:26",
+    "last_action_chamber": "House",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2025/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "As introduced",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2025/hb2025_00_0000.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "0305775bdc01f7e113c4fc880f0ee2cc91debf8b3ca5dd28409e6897aa16917a",
+    "text_path": "bills/sources/KS_HB2025_introduced.txt",
+    "text_sha256": "00b59c048102bcbcc463a724dc2cacc37629d4aa8842c407ebf6c1b4c17e99c0"
+   },
+   "levers": [
+    {
+     "model_status": "none",
+     "section": "Title; Sec. 1, K.S.A. 12-749",
+     "reading": "Ends city regulation of land outside the city limits.",
+     "citation": {
+      "page": 1,
+      "line": 6,
+      "page_end": 1,
+      "line_end": 7,
+      "quote": "eliminating the authority of a city to adopt planning and zoning regulations"
+     }
+    }
+   ],
+   "lever_reading": "Would have ended a city's planning, zoning and subdivision authority over land outside its limits (the three-mile fringe, K.S.A. 12-749 and 12-715b to 12-715d). It moves which government regulates fringe land and changes no lever's setting; modelling it would need city fringe geography the model lacks. The printed text shows struck words, which text extraction cannot mark, so the quote is taken from the title.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Died in committee; changes no model lever."
+   },
+   "app_label": "Most recent session, did not pass"
+  },
+  {
+   "bill": "SB 37",
+   "title": "Repealing the three-mile extraterritorial planning and zoning authority for cities.",
+   "session": "2025-2026 Legislature, 2025 session",
+   "chamber": "Senate",
+   "prime_sponsor": "Senate Committee on Federal and State Affairs",
+   "status": {
+    "label": "Dead / Failed",
+    "measure_state": "dead",
+    "pending": false,
+    "last_action": "Died in Committee",
+    "last_action_date": "2026-04-10",
+    "last_action_recorded": "2026-04-29T11:11:09",
+    "last_action_chamber": "Senate",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB37/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "As introduced",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_37/sb37_00_0000.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "56c530378819cce55a059fd1c75c248eb3920337bddf66bfcf8e81d389281ce9",
+    "text_path": "bills/sources/KS_SB37_introduced.txt",
+    "text_sha256": "705a389f6216394dc0216af297d99efe59d9466b5247f4a48a3cabc38e316605"
+   },
+   "levers": [
+    {
+     "model_status": "none",
+     "section": "Title; Sec. 1, K.S.A. 12-749",
+     "reading": "Ends city regulation of land outside the city limits.",
+     "citation": {
+      "page": 1,
+      "line": 5,
+      "page_end": 1,
+      "line_end": 6,
+      "quote": "eliminating the authority of a city to adopt planning and zoning regulations"
+     }
+    }
+   ],
+   "lever_reading": "The Senate twin of HB 2025, same reading. The printed text shows struck words, which text extraction cannot mark, so the quote is taken from the title.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Died in committee; changes no model lever."
+   },
+   "app_label": "Most recent session, did not pass"
+  },
+  {
+   "bill": "HB 2739",
+   "title": "Relating to housing code requirements, removing the definition of apartment houses from chapter 31 of the Kansas Statutes Annotated, providing requirements for adoption of the international fire code, 2024 edition, and providing that certain state accessibility standards are not applicable to moderate income housing program and Kansas investor tax credit housing act projects.",
+   "session": "2025-2026 Legislature, 2026 session",
+   "chamber": "House",
+   "prime_sponsor": "House Committee on Commerce, Labor and Economic Development",
+   "status": {
+    "label": "Approved by Governor",
+    "measure_state": "enacted",
+    "pending": false,
+    "last_action": "Approved by Governor on Tuesday, April 7, 2026",
+    "last_action_date": "2026-04-09",
+    "last_action_recorded": "2026-04-08T08:07:54",
+    "last_action_chamber": "House",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2739/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "Enrolled",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2739/hb2739_enrolled.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "21b5f2e2e22507041789712ac30676497ac6d7d0a6639e69b383cbf6ea2ca226",
+    "text_path": "bills/sources/KS_HB2739_enrolled.txt",
+    "text_sha256": "d4f05afd1a4a81da08f1ce3a64902beb850e9641059e8d3a962c632cd94fa33a"
+   },
+   "levers": [
+    {
+     "model_status": "none",
+     "section": "Sec. 3, K.S.A. 58-1401(b)(4)",
+     "reading": "Moderate income housing program grants no longer trigger the state standards.",
+     "citation": {
+      "page": 3,
+      "line": 39,
+      "page_end": 3,
+      "line_end": 39,
+      "quote": "from the Kansas moderate income housing program, administered by"
+     }
+    }
+   ],
+   "lever_reading": "Enacted (approved by the Governor 2026-04-07): state fire code adoption rules, and homes built with Kansas moderate income housing program grants or housing investor tax credits no longer count as publicly assisted for the state's design and accessibility standards (K.S.A. 58-1401). A building-standards cost change for state-aided homes; no model lever (the nearest is the not-yet-available residential code option).",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Enacted; changes no model lever."
+   },
+   "app_label": "Enacted 2026; no model lever"
+  },
+  {
+   "bill": "HB 2641",
+   "title": "Enacting the Kansas property rights protection act to require just compensation be provided to landowners for governmental actions that impose burdens upon or diminish the value of private property.",
+   "session": "2025-2026 Legislature, 2026 session",
+   "chamber": "House",
+   "prime_sponsor": "Representative Rhiley",
+   "status": {
+    "label": "Dead / Failed",
+    "measure_state": "dead",
+    "pending": false,
+    "last_action": "Died in Committee",
+    "last_action_date": "2026-04-10",
+    "last_action_recorded": "2026-05-05T10:39:18",
+    "last_action_chamber": "House",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2641/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "As introduced",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2641/hb2641_00_0000.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "c0469737668acb831d2e46b18db7ce14ab2406ceb468d9fcca463f1d7704a115",
+    "text_path": "bills/sources/KS_HB2641_introduced.txt",
+    "text_sha256": "86689253221da55d5e8bf9d4ceb77f77bdcff210e76ba6731bf2edadeaccfa49"
+   },
+   "levers": [
+    {
+     "model_status": "none",
+     "section": "New Sec. 3(a)(2)",
+     "reading": "Compensation for a regulatory taking is at least 150% of the value lost.",
+     "citation": {
+      "page": 2,
+      "line": 22,
+      "page_end": 2,
+      "line_end": 22,
+      "quote": "not less than 150% of the diminution in the real property's value or interest"
+     }
+    }
+   ],
+   "lever_reading": "Would have required compensation of at least 150% of the loss in value when a government action limits an owner's right to use or divide land. It would raise the cost of restrictive rules to local governments but sets no zoning rule, so no lever expresses it. Question for counsel: whether a zoning rule in force before the act, or a new restriction under an existing code, is a governmental action under its definitions.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Died in committee; changes no model lever."
+   },
+   "app_label": "Most recent session (2026), did not pass"
+  },
+  {
+   "bill": "SB 194",
+   "title": "Providing that covenants, conditions or restrictions established between January 1, 1948, and December 31, 1958, that restrict the use of real property owned by state educational institutions for only single-family residence purposes and contain discriminatory provisions to restrict ownership or tenancy by race are against public policy and therefore void.",
+   "session": "2025-2026 Legislature, 2025 session",
+   "chamber": "Senate",
+   "prime_sponsor": "Senate Committee on Federal and State Affairs",
+   "status": {
+    "label": "Approved by Governor",
+    "measure_state": "enacted",
+    "pending": false,
+    "last_action": "Approved by Governor on Wednesday, March 26, 2025",
+    "last_action_date": "2025-04-10",
+    "last_action_recorded": "2025-03-28T10:40:11",
+    "last_action_chamber": "Senate",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB194/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "Enrolled",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_194/sb194_enrolled.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "978203e68f104d2e7e9ddcfea6d0fd2692a0bd6011c35d04b2b52e8830fa6301",
+    "text_path": "bills/sources/KS_SB194_enrolled.txt",
+    "text_sha256": "15a111f1186d884686ff03956e25da07d1e5edd27d97d8c216bbeeca5159e744"
+   },
+   "levers": [
+    {
+     "model_status": "none",
+     "section": "Sec. 1(a)",
+     "reading": "Such covenants are void.",
+     "citation": {
+      "page": 1,
+      "line": 17,
+      "page_end": 1,
+      "line_end": 17,
+      "quote": "shall be void and unenforceable."
+     }
+    }
+   ],
+   "lever_reading": "Enacted (approved by the Governor 2025-03-26): voids private covenants on state university land that limit it to single-family use and carry racial restrictions. Private covenants, not zoning; the homes-per-lot lever acts on zoning, so no lever expresses it.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Enacted; changes no model lever."
+   },
+   "app_label": "Enacted 2025; no model lever"
+  },
+  {
+   "bill": "HB 2282",
+   "title": "Providing that covenants, conditions or restrictions established between January 1, 1948, and December 31, 1958, that restrict the use of real property owned by state educational institutions for only single-family residence purposes and contain discriminatory provisions to restrict ownership or tenancy by race are against public policy and void.",
+   "session": "2025-2026 Legislature, 2025 session",
+   "chamber": "House",
+   "prime_sponsor": "House Committee on Financial Institutions and Pensions",
+   "status": {
+    "label": "Dead / Failed",
+    "measure_state": "dead",
+    "pending": false,
+    "last_action": "Died in Committee",
+    "last_action_date": "2026-04-10",
+    "last_action_recorded": "2026-05-05T10:24:08",
+    "last_action_chamber": "House",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2282/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "As introduced",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2282/hb2282_00_0000.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "baf0bce49e59d26226f2a4c906632d16e681c84ec136970fb9e033961e3da1a4",
+    "text_path": "bills/sources/KS_HB2282_introduced.txt",
+    "text_sha256": "3a9cf02f9a57a124d62b3daf3973e69b0ff2f2738094dba608a2d0eb8856839c"
+   },
+   "levers": [
+    {
+     "model_status": "none",
+     "section": "Sec. 1(a)",
+     "reading": "Covenants of this kind on state university land would be void.",
+     "citation": {
+      "page": 1,
+      "line": 17,
+      "page_end": 1,
+      "line_end": 18,
+      "quote": "any purpose other than a single-family residence and contains discriminatory"
+     }
+    }
+   ],
+   "lever_reading": "The House twin of SB 194, same reading; it died in committee after SB 194 was enacted.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Died in committee; changes no model lever."
+   },
+   "app_label": "Most recent session, did not pass"
+  }
+ ]
+}

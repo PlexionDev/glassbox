@@ -1,0 +1,21 @@
+{
+ "schema_version": 1,
+ "state": "Indiana",
+ "state_fips": "18",
+ "as_of": "2026-11-10",
+ "records": "Indiana General Assembly, iga.in.gov: the only official source named for Indiana bills. Nothing was read from it.",
+ "pending_summary": "Not established. Indiana's official legislative record could not be read under the project's access rules, so no pending list, status or lever reading is given, and none is guessed. The 2026 session has adjourned; whether any housing bill is prefiled for 2027 or under interim study is unknown here.",
+ "app_label": "Indiana bill records are not available: the Indiana General Assembly's site cannot be read under the project's access rules. No pending bills are shown.",
+ "access": {
+  "robots": {
+   "host": "iga.in.gov",
+   "robots_url": "https://iga.in.gov/robots.txt",
+   "checked_utc": "2026-11-10T22:37:42Z",
+   "verdict": "refused",
+   "reason": "AccessRefused: https://iga.in.gov/robots.txt: robots unreadable (an HTML page)"
+  },
+  "terms_checked": [],
+  "terms_reading": "Not read. The source guard reads a host's robots rules before anything else, and iga.in.gov answers its robots.txt with an HTML page, which the guard treats as unreadable and refuses (the law corpus recorded the same refusal on 2026-10-18, pipeline/law/jurisdictions.json; checked again 2026-11-10). The refusal is final: no other host, cache, archive or third-party mirror was used, and no terms page was reached."
+ },
+ "bills": []
+}

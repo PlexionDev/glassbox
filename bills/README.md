@@ -49,3 +49,22 @@ uv run python -m bills.reader fetch                    # refresh texts from pale
 ```
 
 Limits: HB 2185's population and density thresholds (follow-up: Census county-subdivision population and land area, bulk files, no key) and every effective-date delay need model inputs that do not exist yet (listed as not_modeled in each definition).
+
+## Pending bills for Indiana and Kansas (D-372)
+
+`pending_records.py` builds a per-state pending-bill list (win plan W7 / N2) for the two other full-run states, from official legislative records only: `fetch` reads through the source guard (`pipeline/source_access.py`, `pipeline/http.py`); `build` and `check` run offline.
+
+| Path | What |
+| ---- | ---- |
+| `pending/<in,ks>.json` | The list: access record (robots, terms pages checked, the Kansas biennium scan), what is pending, the app label, and each listed bill's status, chamber, last action and date, levers changed (cited), whether a definition was written |
+| `pending/rules/<in,ks>.yaml` | Hand-written readings and labels |
+| `pending/status/ks.json` | Status records as published by the Kansas Legislature's API |
+| `sources/KS_*.txt`, `sources/pending_manifest.json` | Printed texts as numbered lines (lines counted from the top of each page) and the read records with SHA-256 |
+| `schema/pending_list.schema.json` | Schema every list validates against |
+
+As of 2026-11-10: Kansas has nothing pending (the 2025-2026 biennium has ended; its housing bills are listed with their final status); Indiana's record (iga.in.gov) cannot be read (robots rules answer with an HTML page, refused by the guard), so no list is given.
+
+```sh
+uv run python -m bills.pending_records check    # lists match the readings, status extracts and hashed texts
+uv run python -m bills.pending_records fetch    # network: re-read the records through the guard, then `build`
+```
