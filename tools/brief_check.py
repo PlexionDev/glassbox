@@ -62,7 +62,8 @@ SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/exp
                    # tests (answers.json caveats, bills.json from the law package), and the two reference files
                    "app/public/bundles/", "knowledge/econ-style/sources.json", "knowledge/traps/catalog.json",
                    "validation/baseline_benchmarks.json", "validation/baseline_benchmarks_rolling.json",  # D-362: small-county range reliability
-                   "validation/fiscal/")  # D-354: fiscal amounts by level of government (pipeline/fiscal.py), for W9 and the Policy Scenario Comparison
+                   "validation/fiscal/",  # D-354: fiscal amounts by level of government (pipeline/fiscal.py), for W9 and the Policy Scenario Comparison
+                   "validation/combos/checks.json")  # D-367 combined bills, featured in the Policy Scenario Comparison (D-369)
 # Deliverables outside docs/generated/ (Paul, 2026-10-19: remaining documents; numbers anchored for R14). CHECKED_DOCS are checked like a brief (every
 # digit anchored). ANCHORED_DOCS carry many cited records, dates and section numbers, so only their anchors are checked:
 # each anchor must match its source, and digits outside anchors are not read.
@@ -129,7 +130,9 @@ LITERALS: dict[str, object] = {
             # D-347: E-191 closed at its development gate (the note beside D-287)
             "E-191", "D-347",
             # D-362: range reliability, placebo power, the parking restatement, the Skill margin and the Overview's fiscal note
-            "D-339", "limit 58", "limit 10", "limit 11", "D-146", "D-354", "D-358", "W12"},
+            "D-339", "limit 58", "limit 10", "limit 11", "D-146", "D-354", "D-358", "W12",
+            # D-369: the combined-bills subsection of the Policy Scenario Comparison (D-367, limit 84)
+            "D-367", "limit 84"},
     # D-222: digit runs inside Model and Assumptions limit titles quoted in briefs (limit 3: "No cost step for 3–6 home buildings")
     # and the scored measure's building size ("2–4 unit buildings").
     "lim": {"3 to 6", "2 to 4", "2-4"},  # D-312: limit 69 uses a hyphen (no dashes in new text)

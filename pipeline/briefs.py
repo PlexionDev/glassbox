@@ -2110,11 +2110,12 @@ def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
 # and as HTML (printed to PDF by make briefs-pdf) beside the briefs.
 PSC_MD = "docs/POLICY_SCENARIO_COMPARISON.md"
 PSC_HTML = f"{GEN}/policy-scenario-comparison/comparison.html"
+COMBOS_CHECKS = "validation/combos/checks.json"  # D-367 combined bills, D-369: featured in the comparison
 PSC_RELS = {"run": f"{RUNS}/pa.json", "nh": f"{RUNS}/nh.json", "hb2186": f"{RUNS}/pa_hb2186.json", "sb1346": f"{RUNS}/pa_sb1346.json",
             "hb2185": f"{RUNS}/pa_hb2185.json", "bill_hb2186": "bills/definitions/hb2186.json", "bill_sb1346": "bills/definitions/sb1346.json",
             "bill_hb2185": "bills/definitions/hb2185.json", "bill_hb2155": "bills/definitions/hb2155.json", "cycle": CYCLE, "dur": DUR,
             "card": CARD, "power": POWER, "k1": K1, "e166": E166, "e074": E074, "reach": REACH, "med": MED, "rev1": REV1,
-            "e191": E191}
+            "e191": E191, "combos": COMBOS_CHECKS}
 # Confidence labels follow the app's published display rules (D-174) and the committed validation results; they are read
 # here as words, not numbers.
 DISPLAY_RULES = "app/display_rules.json"
@@ -2161,6 +2162,14 @@ def confidence(c: Ctx, r: str, base: str, scenario: str) -> str:
     return "low (" + "; ".join(why for g, why in grades if rank[g] == worst) + ")"
 
 
+def combo_ptr(c: Ctx, cid: str) -> str:
+    """The typical-economy pointer of one combination in validation/combos/checks.json, looked up by id (D-367)."""
+    hits = [j for j, x in enumerate(c.s["combos"].v("/combinations")) if x["id"] == cid]
+    if len(hits) != 1:
+        raise BriefError(f"combined bills: {len(hits)} entries with id {cid}")
+    return ptr("combinations", hits[0], "typical")
+
+
 def build_comparison(sources: dict[str, Src]) -> Doc:
     c = Ctx(sources)
     b = "/baseline/five_year_total"
@@ -2191,7 +2200,9 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
                   " · reproduce: each full brief's command · outcome: ", c.text("run", "/outcome"), " · figures as of ", Lit("ref", "model-freeze-3"),
                   ", the frozen model; a labelled next version may be shown beside them (", Lit("ref", "D-302"), ")"], "meta")
     doc.add("p", ["Relative to current law, " + name(order[0]) + " has the largest central estimate in Pennsylvania and " + name(order[-1])
-                  + " the smallest. " + head_tail + " None of the five has yet been confirmed by outcome data as a reform effect."], "headline")
+                  + " the smallest. " + head_tail + " None of the five has yet been confirmed by outcome data as a reform effect. Passing ",
+                  c.text("bill_hb2186", "/bill"), " and ", c.text("bill_sb1346", "/bill"), " together adds little beyond passing either one, "
+                  "because they reach mostly the same lots."], "headline")
 
     doc.add("h2", ["Scenarios Addressed"])
     doc.add("p", ["The baseline (current law, no policy change) and all five benchmark scenarios of the challenge, statewide, over ",
@@ -2252,6 +2263,24 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     doc.add("p", ["Manufactured homes placed are a separate line in net homes and are never mixed into permit counts: in Pennsylvania ",
                   *c.rng("run", mh), " are likely to be placed over the same years (central ", c.n("run", mh + "/p50"),
                   "), outside every figure above."])
+    # D-369 (Paul, 2026-11-09): the combined-bills finding (D-367), in plain words, with the disclosed lean beside it
+    pair, four = combo_ptr(c, "hb2186+sb1346"), combo_ptr(c, "hb2186+sb1346+hb2185+hb2155")
+    v = lambda q: c.s["combos"].v(q)
+    if any(v(f"{pair}/combined/{q}") != v(f"{pair}/alone/hb2186/{q}") for q in ("p10", "p50", "p90")) or not (
+            v(f"{pair}/combined/p50") > v(f"{pair}/alone/sb1346/p50")) or not (
+            0.9 * abs(v(f"{four}/interaction/p50")) <= abs(v(f"{pair}/interaction/p50")) <= abs(v(f"{four}/interaction/p50"))):
+        raise BriefError("combined bills: the HB 2186 and SB 1346 wording no longer matches validation/combos/checks.json")
+    hb, sb = c.text("bill_hb2186", "/bill"), c.text("bill_sb1346", "/bill")
+    doc.add("h3", ["Passing bills together"])
+    doc.add("p", ["Passed together, ", hb, " and ", sb, " add ", *c.rng("combos", pair + "/combined"), " homes (central ",
+                  c.n("combos", pair + "/combined/p50"), "), the same as ", hb, " alone and only Philadelphia and Pittsburgh more than ",
+                  sb, " alone, because they reach mostly the same lots. So their two results cannot be added. The combined figure likely "
+                  "runs high, because the model lets bills compete for the same lots but not for the same buyers or builders; for this "
+                  "pair it may also run low, because ", sb, "'s reach into municipalities without zoning and its option for more than "
+                  "one ADU per lot are not modelled (Model and Assumptions ", Lit("ref", "limit 84"), ", ", Lit("ref", "D-367"),
+                  "). All four bills together add ", *c.rng("combos", four + "/combined"), " (central ", c.n("combos", four + "/combined/p50"),
+                  "), less than their separate results summed almost entirely because of this overlap. Combined figures are not split "
+                  "by legislative district."])
 
     doc.add("h2", ["What Drives the Differences"])
     doc.add("p", ["Two kinds of reform: the ADU, missing-middle and transit-oriented benchmarks open new sites; the parking and fee "
