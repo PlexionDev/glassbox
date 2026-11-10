@@ -61,7 +61,7 @@
 #                     prerequisite of make fiscal-data for Indiana and Kansas)
 #   make fiscal-bundles  the fiscal calculation from the committed inputs (make fiscal), then the Public budgets bundles
 #                     app/public/bundles/<pa|in|ks>/fiscal.json (D-354 to D-358)
-#   make state-bundles  Indiana, Kansas and Oklahoma: their app runs (about 1 minute each), the Kansas SB 418 law run, their
+#   make state-bundles  Indiana, Kansas and Oklahoma: their app runs (about 1 minute each), the Kansas law run (SB 418 and HB 2088, D-375), their
 #                     answer and district bundles and their baseline and data panels (D-353)
 #   make accuracy-bundle  app/public/bundles/accuracy.json from the calibration card (D-350, D-362)
 #   make bill-combos  combined pending bills (D-367): the four PA bill runs on the lever grid's path, with and without the
@@ -490,7 +490,7 @@ fiscal-bundles: fiscal
 
 state-bundles:
 	node app/scripts/build-bundles.ts --run --only IN,KS,OK
-	test -f outputs/app-runs/ks-sb418/run_20.json || node cli/run.ts --state 20 --economy typical --lot-size-cap ks_sb418 --approval-clock ks_sb418 --out-dir outputs/app-runs/ks-sb418
+	test -f outputs/app-runs/ks-law/run_20.json || node cli/run.ts --state 20 --economy typical --lot-size-cap ks_sb418 --approval-clock ks_sb418_hb2088 --out-dir outputs/app-runs/ks-law
 	node app/scripts/build-state-panels.ts --only IN,KS,OK
 
 accuracy-bundle:

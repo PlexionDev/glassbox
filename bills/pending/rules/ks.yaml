@@ -41,9 +41,9 @@ bills:
     chamber: Senate
     pending: false
     lever_reading: >-
-      Enacted (approved by the Governor 2026-04-07) and already in the Kansas baseline panel as two law lines
-      (--lot-size-cap ks_sb418 and --approval-clock ks_sb418; statute register KS-SB418-2026, D-353). Not a pending
-      bill, so it never enters a pending scenario.
+      Enacted (approved by the Governor 2026-04-07) and already in the Kansas baseline panel as law lines
+      (--lot-size-cap ks_sb418, and since D-375 --approval-clock ks_sb418_hb2088, its clocks run together with HB 2088's;
+      statute register KS-SB418-2026, D-353). Not a pending bill, so it never enters a pending scenario.
     levers:
       - library_lever: min_lot_size_caps
         app_lever: min_lot_size
@@ -69,23 +69,24 @@ bills:
       permits act. A local government must approve or deny a complete building permit application for a single-family
       residential improvement within 60 days, or it is deemed approved (Sec. 3(a), (b)); an incomplete application must
       be flagged within 15 days. This is the model's approval clock lever (permit_shot_clocks, the same mechanism as
-      Wyoming's HB 2 variant), but no ks_hb2088 variant exists and the Kansas baseline panel does not list this law: a
-      law-ledger gap, not a pending bill (adding it would change the published Kansas baseline; not done). Question for
-      counsel: which clock governs a single-family by-right permit that both this act (60 days) and SB 418 (30 days)
+      Wyoming's HB 2 variant). It was missing from the Kansas baseline panel (found by D-372) and is added by D-375 as
+      enacted current law: variant ks_hb2088, and the Kansas law line ks_sb418_hb2088, where SB 418's 30-day by-right
+      clock and its New Sec. 2 opt-in review come first and HB 2088's 60-day clock covers the single-family building
+      permits neither reaches (the shorter clock where two reach a permit). Not a pending bill. Question for counsel: which clock governs a single-family by-right permit that both this act (60 days) and SB 418 (30 days)
       reach, and whether an applicant's written choice of phased permitting (Sec. 3(a)(1)(B)) removes the clock.
     levers:
       - library_lever: permit_shot_clocks
-        model_status: scenario flag (no variant)
+        model_status: scenario flag
         section: Sec. 3(b)
         quote: the application shall be deemed approved by the local government.
         reading: No written decision within 60 days of a complete application means the permit is deemed approved.
       - library_lever: permit_shot_clocks
-        model_status: scenario flag (no variant)
+        model_status: scenario flag
         section: Sec. 2(c)
         quote: development of a single-family residential improvement upon real
         reading: The clock covers building permits for single-family residential improvements.
-    definition: {written: false, path: null, reason: "Enacted law, not a pending bill; it belongs in the Kansas law ledger (N1), a baseline change for Paul."}
-    app_label: Enacted 2025; not yet in the Kansas baseline
+    definition: {written: false, path: null, reason: "Enacted law, not a pending bill; added to the Kansas law ledger by D-375 (statute register KS-HB2088-2025)."}
+    app_label: Enacted 2025; in the Kansas baseline panel since D-375
   - bill: HB 2701
     text_version: As introduced
     text_version_slug: introduced

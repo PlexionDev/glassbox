@@ -1408,6 +1408,69 @@
    "notes": "Enacted 2026 per the Governor's signed-legislation list. The signing date (2026-05-11) comes from a secondary source only, because the legis.ga.gov status API needs a token (not used) and its SPA page did not render. The shot clock in 12-7-9 applies to Erosion and Sedimentation Act land-disturbance permits, not building permits generally. The 2-business-day deemed approval applies to private-provider INSPECTION reports under 8-2-26(g); plan review by private providers already existed in 8-2-26(g) and is not newly created here. For a housing model, this is a modest timeline lever on site and land-disturbance permits."
   },
   {
+   "id": "KS-HB2088-2025",
+   "lever": "shot_clocks_third_party",
+   "jurisdiction": "KS",
+   "bill": "HB 2088",
+   "act_name": "fast-track permits act (Sec. 1)",
+   "session": "2025-2026 Legislature, 2025 Session",
+   "chamber_of_origin": "House",
+   "status": "enacted",
+   "chapter_or_public_law": null,
+   "date_signed": "2025-04-07 (Kansas Legislature bill status record: Approved by Governor on Monday, April 7, 2025)",
+   "effective_date": "on publication in the statute book (Sec. 5; 2025 Session Laws; exact date not retrieved)",
+   "codified_at": "New sections (K.S.A. supp., numbers not retrieved)",
+   "sources": [
+    {
+     "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2088/hb2088_enrolled.pdf",
+     "kind": "enrolled bill text",
+     "retrieved": "2026-11-10",
+     "file": null,
+     "sha256_raw": "e8946d91bf4b6f9820709b67e21e5b132c08fefdf16a2c4ef30ddc1d7bc89984",
+     "text_file": "bills/sources/KS_HB2088_enrolled.txt",
+     "sha256_text": "845ac3006c17c6b48900f6bc7371a225f200c0d1534049caf8b0733180252561",
+     "text_capture": "pipeline.http through the source guard (D-372, bills/pending_records.py)"
+    },
+    {
+     "url": "https://www.kslegislature.gov/api/v1/bill_status/HB2088/",
+     "kind": "bill status record (Kansas Legislature API)",
+     "retrieved": "2026-11-10",
+     "file": null,
+     "sha256_raw": "4e35c38e431e4fc16ee35d9f8da877c885d01d219b6b9e95861f634cce399a6b",
+     "text_file": "bills/pending/status/ks.json",
+     "sha256_text": null,
+     "text_capture": "pipeline.http through the source guard (D-372)"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "KS HB 2088 deemed approval of single-family building permits (60 days; lever 3, D-375)",
+     "primary_text_says": "Sec. 3(a)(1)(A): a local government must approve or deny a complete application, and give written notice, within 60 days of receipt; an incomplete application must be flagged within 15 days, or the 60 days run from first receipt (Sec. 3(a)(2)). Sec. 3(b): no written notice within 60 days means the application is deemed approved. Scope (Sec. 2(c)): a request for a building permit related to the development of a single-family residential improvement; not an appeal to a zoning board of appeals. Sec. 3(a)(1)(B): the clock does not apply if the applicant agrees in writing to phased permitting. Sec. 3(f): a shorter local period still applies. Statewide (Sec. 2(e): any municipality, city, county, township, district or other political subdivision). Weekends counted, holidays not (Sec. 3(e)).",
+     "quotes": [
+      {
+       "section": "Sec. 3(b)",
+       "text": "application shall be deemed approved by the local government."
+      },
+      {
+       "section": "Sec. 3(a)(1)(A)",
+       "text": "notice of such decision to the applicant within 60 days of receipt of a"
+      },
+      {
+       "section": "Sec. 2(c)",
+       "text": "development of a single-family residential improvement upon real"
+      },
+      {
+       "section": "Sec. 3(a)(1)(B)",
+       "text": "agrees in writing to proceed with phased permitting."
+      }
+     ],
+     "verdict": "verified"
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "Enacted 2025, in force from publication in the statute book (mid-2025), so the 2025 permit year carries at most a few months of it. Applied with SB 418 as one Kansas law line (approval clock variant ks_sb418_hb2088, D-375): where both clocks reach a permit the shorter one is modelled. Which clock governs a permit both reach, and whether phased permitting removes the clock, are questions for counsel."
+  },
+  {
    "id": "PA-SB1346-2025",
    "lever": "shot_clocks_third_party",
    "jurisdiction": "PA",
