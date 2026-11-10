@@ -4,11 +4,11 @@ This checklist is advisory and is not a guarantee that a submission will be deem
 
 ## Eligibility gates
 
-- [ ] Reproducible setup from documented commands
-- [ ] Automated tests covering core logic, with a documented run command
-- [ ] No committed secrets; secret scanning enabled, zero unresolved alerts
-- [ ] Dependabot alerts and CodeQL enabled; no unaddressed critical/high findings
-- [ ] Approved OSI-compliant license (Apache-2.0 default; MIT/BSD-2/BSD-3 allowed)
+- [x] Reproducible setup from documented commands: `make setup` (or `scripts/setup.sh`) from a clean checkout; rechecked from a fresh clone on 2026-11-10 (D-371; docs/GATE-DRY-RUN.md)
+- [x] Automated tests covering core logic, with a documented run command: `make test` (or `scripts/test.sh`); rechecked from a fresh clone on 2026-11-10 (D-371)
+- [ ] No committed secrets; secret scanning enabled, zero unresolved alerts. In the repository: gitleaks on every commit (pre-commit hook) and over the full history (`make rules-check`, CI), no leaks (SECURITY.md). At release, in GitHub settings: secret scanning and push protection on, then confirm zero alerts
+- [ ] Dependabot alerts and CodeQL enabled; no unaddressed critical/high findings. In the repository: `.github/dependabot.yml` (Actions, uv, npm at `/` and `/app`), `.github/workflows/codeql.yml` (triggers off while private, D-120). At release: integration on the default branch, code scanning on (this workflow or default setup, not both), first run checked
+- [x] Approved OSI-compliant license (Apache-2.0 default; MIT/BSD-2/BSD-3 allowed): `LICENSE` and `NOTICE`; every dependency permissive (R2)
 
 See docs/REPO_SETUP_GUIDE.md for turning on the repository security settings.
 
@@ -21,7 +21,7 @@ See docs/REPO_SETUP_GUIDE.md for turning on the repository security settings.
 - [ ] Source code (public GitHub repo)
 - [ ] Software Bill of Materials (SBOM)
 - [ ] Policy scenario comparison (≤ 4 pages)
-- [ ] Page limits checked on printed PDFs: run `make briefs-pdf`, then the Rules Gate (`make rules-check`) with the PDFs present, so R16 checks the page limits (it skips when no PDFs exist; D-369). Known gap to resolve at release: with PDFs present, brief_check reports 48 "PDFs are present but this page has none" problems for docs/generated/outputs/*, which are printed by a different target
+- [ ] Page limits checked on printed PDFs: run `make outputs-samples`, then `make briefs-pdf` (prints every HTML page under docs/generated: the briefs, the Policy Scenario Comparison and the dashboard output samples in docs/generated/outputs; D-371), then the Rules Gate (`make rules-check`) with the PDFs present, so R14 checks each PDF against its page and R16 the page limits (both skip the PDFs when none exist; D-369). Open at D-371: the eight sample briefing memos print at three pages against the "One to two pages" the outputs page states (R16, memo.pdf limit 2); needs a ruling
 
 ## Scope and disclosures
 

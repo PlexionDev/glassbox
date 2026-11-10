@@ -501,6 +501,35 @@ def check_text_file(root: Path, path: Path, cache: dict, anchors_only: bool = Fa
     return problems, checked, norm(" ".join(scan.visible))
 
 
+class _ListMarkers(HTMLParser):
+    """The numbers a browser draws for ordered-list items (1., 2., ...): printed in the PDF, absent from the HTML text."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack: list[int | None] = []
+        self.markers: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "ol":
+            self.stack.append(int(dict(attrs).get("start") or 1) - 1)
+        elif tag == "ul":
+            self.stack.append(None)
+        elif tag == "li" and self.stack and self.stack[-1] is not None:
+            self.stack[-1] += 1
+            self.markers.append(str(self.stack[-1]))
+
+    def handle_endtag(self, tag):
+        if tag in ("ol", "ul") and self.stack:
+            self.stack.pop()
+
+
+def list_marker_digits(html_text: str) -> list[str]:
+    scan = _ListMarkers()
+    scan.feed(html_text)
+    scan.close()
+    return re.findall(r"\d", "".join(scan.markers))
+
+
 def check_pdf(root: Path, pdf: Path, html_visible: dict[str, str], recorded: dict) -> list[str]:
     rel = pdf.relative_to(root).as_posix()
     html_rel = rel[:-4] + ".html"
@@ -515,7 +544,9 @@ def check_pdf(root: Path, pdf: Path, html_visible: dict[str, str], recorded: dic
     text = " ".join(page.extract_text() or "" for page in PdfReader(str(pdf)).pages)
     # The same digits, counted (text extraction may read table cells out of order, and wrapping can split a token;
     # neither changes the count of each digit). The recorded hash above ties the PDF to the exact HTML.
-    if sorted(re.findall(r"\d", text)) != sorted(re.findall(r"\d", html_visible.get(html_rel, ""))):
+    # Ordered-list item numbers are drawn by the browser, so they appear in the PDF but not in the HTML text (D-371).
+    shown = re.findall(r"\d", html_visible.get(html_rel, "")) + list_marker_digits(html_path.read_text())
+    if sorted(re.findall(r"\d", text)) != sorted(shown):
         problems.append(f"{rel}: the digits in the PDF differ from those in {html_rel}")
     return problems
 
