@@ -2235,7 +2235,7 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     # D-271 (A5): the comparison's paragraphs are trimmed to meet its page limit at the earlier type size; D-369: each
     # reform's σ-shape change (E-166) is stated in its full brief, so the comparison points there
     doc.add("p", ["Sensitivity, σ shape (", Lit("ref", "E-166"), ", not adopted): a lognormal σ moves Pennsylvania's medians; each "
-                  "reform's change is in its full brief (Model and Assumptions ", Lit("ref", "limit 43"), ")."])
+                  "reform's change is in its full brief; a sensitivity result, not a forecast (Model and Assumptions ", Lit("ref", "limit 43"), ")."])
     doc.add("h3", ["Pennsylvania bills"])
     adu = "/adu_all_types_scenario/increment_vs_baseline/five_year_total"
     mm = ptr("scenarios", scen_index(c, "hb2185", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total")
