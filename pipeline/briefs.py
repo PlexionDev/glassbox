@@ -505,14 +505,20 @@ def blocks_md(blocks, where, level=2) -> list[str]:
     return out
 
 
-def render_html(doc: Doc, where: str) -> str:
+# D-369: the comparison alone prints at a slightly tighter line spacing (still single-spaced; type size and margins as
+# every other document) to meet its four-page limit; the rule is scoped to its body class and carried in its file only
+PSC_CLASS = "comparison"
+PSC_PRINT_CSS = f"@media print {{ body.{PSC_CLASS} {{ line-height: 1.38; }} }}"
+
+
+def render_html(doc: Doc, where: str, body_class: str = "", extra_css: str = "") -> str:
     title_text = html.escape(plain(doc.title), quote=False)
     sources = html.escape(json.dumps(doc.sources, sort_keys=True), quote=True)
     body = "\n".join(blocks_html(doc.blocks, where))
     return (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            f'<meta name="glassbox-sources" content="{sources}">\n<title>{title_text}</title>\n<style>{CSS}</style>\n</head>\n'
-            f'<body class="{doc.kind}">\n<main>\n<h1>{inline_html(doc.title, where)}</h1>\n{body}\n</main>\n</body>\n</html>\n')
+            f'<meta name="glassbox-sources" content="{sources}">\n<title>{title_text}</title>\n<style>{CSS}{extra_css}</style>\n</head>\n'
+            f'<body class="{doc.kind}{" " + body_class if body_class else ""}">\n<main>\n<h1>{inline_html(doc.title, where)}</h1>\n{body}\n</main>\n</body>\n</html>\n')
 
 
 def render_md(doc: Doc, where: str) -> str:
@@ -2110,11 +2116,12 @@ def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
 # and as HTML (printed to PDF by make briefs-pdf) beside the briefs.
 PSC_MD = "docs/POLICY_SCENARIO_COMPARISON.md"
 PSC_HTML = f"{GEN}/policy-scenario-comparison/comparison.html"
+COMBOS_CHECKS = "validation/combos/checks.json"  # D-367 combined bills, D-369: featured in the comparison
 PSC_RELS = {"run": f"{RUNS}/pa.json", "nh": f"{RUNS}/nh.json", "hb2186": f"{RUNS}/pa_hb2186.json", "sb1346": f"{RUNS}/pa_sb1346.json",
             "hb2185": f"{RUNS}/pa_hb2185.json", "bill_hb2186": "bills/definitions/hb2186.json", "bill_sb1346": "bills/definitions/sb1346.json",
             "bill_hb2185": "bills/definitions/hb2185.json", "bill_hb2155": "bills/definitions/hb2155.json", "cycle": CYCLE, "dur": DUR,
             "card": CARD, "power": POWER, "k1": K1, "e166": E166, "e074": E074, "reach": REACH, "med": MED, "rev1": REV1,
-            "e191": E191}
+            "e191": E191, "combos": COMBOS_CHECKS}
 # Confidence labels follow the app's published display rules (D-174) and the committed validation results; they are read
 # here as words, not numbers.
 DISPLAY_RULES = "app/display_rules.json"
@@ -2161,6 +2168,32 @@ def confidence(c: Ctx, r: str, base: str, scenario: str) -> str:
     return "low (" + "; ".join(why for g, why in grades if rank[g] == worst) + ")"
 
 
+def combo_ptr(c: Ctx, cid: str) -> str:
+    """The typical-economy pointer of one combination in validation/combos/checks.json, looked up by id (D-367)."""
+    hits = [j for j, x in enumerate(c.s["combos"].v("/combinations")) if x["id"] == cid]
+    if len(hits) != 1:
+        raise BriefError(f"combined bills: {len(hits)} entries with id {cid}")
+    return ptr("combinations", hits[0], "typical")
+
+
+def combo_guard(c: Ctx) -> str:
+    """D-369: the comparison's HB 2186 and SB 1346 wording holds only while validation/combos/checks.json shows the pair
+    on no shared lots, SB 1346's run differing from HB 2186's only by reach and clock with its reach inside HB 2186's,
+    the combined figures equal to HB 2186's own run, above SB 1346 alone, and SB 1346's central at least 90% of
+    HB 2186's (so passing both adds little beyond either). Returns the pair's typical-economy pointer."""
+    pair = combo_ptr(c, "hb2186+sb1346")
+    v = lambda q: c.s["combos"].v(q)
+    ok = (v(pair.removesuffix("/typical") + "/shared_lots") is False
+          and v("/adu_reach_nesting/reach_max_excess") == 0
+          and v("/adu_reach_nesting/flags_differ_only_by_reach_and_clock") is True
+          and all(v(f"{pair}/combined/{q}") == v(f"{pair}/alone/hb2186/{q}") for q in ("p10", "p50", "p90"))
+          and v(f"{pair}/combined/p50") > v(f"{pair}/alone/sb1346/p50")
+          and v(f"{pair}/alone/sb1346/p50") >= 0.9 * v(f"{pair}/alone/hb2186/p50"))
+    if not ok:
+        raise BriefError("combined bills: the HB 2186 and SB 1346 wording no longer matches validation/combos/checks.json")
+    return pair
+
+
 def build_comparison(sources: dict[str, Src]) -> Doc:
     c = Ctx(sources)
     b = "/baseline/five_year_total"
@@ -2191,7 +2224,9 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
                   " · reproduce: each full brief's command · outcome: ", c.text("run", "/outcome"), " · figures as of ", Lit("ref", "model-freeze-3"),
                   ", the frozen model; a labelled next version may be shown beside them (", Lit("ref", "D-302"), ")"], "meta")
     doc.add("p", ["Relative to current law, " + name(order[0]) + " has the largest central estimate in Pennsylvania and " + name(order[-1])
-                  + " the smallest. " + head_tail + " None of the five has yet been confirmed by outcome data as a reform effect."], "headline")
+                  + " the smallest. " + head_tail + " None of the five has yet been confirmed by outcome data as a reform effect. Passing ",
+                  c.text("bill_hb2186", "/bill"), " and ", c.text("bill_sb1346", "/bill"), " together adds little beyond passing either one, "
+                  "because in the model they reach mostly the same lots."], "headline")
 
     doc.add("h2", ["Scenarios Addressed"])
     doc.add("p", ["The baseline (current law, no policy change) and all five benchmark scenarios of the challenge, statewide, over ",
@@ -2221,13 +2256,10 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
         + " Confidence: the lowest of range width, data quality and checks against past reforms (the app's label rules)."])
     doc.add("p", ["Note on the parking and fee results. ", *understatement_note(c), " ", *over_side_note(True)])
     doc.add("p", k1_note(c))
-    shp: list[Seg] = []
-    for k, (run, scen) in enumerate([("pa", "fee_benchmark"), ("pa", "parking_benchmark"), ("pa", "adu_benchmark"), ("pa_hb2186", "adu_all_types_scenario"),
-                                     ("pa", "missing_middle_benchmark"), ("pa_hb2185", "missing_middle_benchmark"), ("pa", "tod_benchmark")]):
-        shp += [", " if k else "", SHAPE_WHAT[scen] if run not in ("pa_hb2185", "pa_hb2186") else c.text(f"bill_{run[3:]}", "/bill"), " "] + shape_change(c, run, scen)
-    # D-271 (Paul, A5): the comparison's paragraphs are trimmed to meet its page limit at the earlier type size
-    doc.add("p", ["Sensitivity, σ shape (", Lit("ref", "E-166"), ", not adopted): with σ drawn from a lognormal instead of the production "
-                  "triangle, Pennsylvania's medians move by ", *shp, "; a sensitivity result, not a forecast (Model and Assumptions ", Lit("ref", "limit 43"), ")."])
+    # D-271 (A5): the comparison's paragraphs are trimmed to meet its page limit at the earlier type size; D-369: each
+    # reform's σ-shape change (E-166) is stated in its full brief, so the comparison points there
+    doc.add("p", ["Sensitivity, σ shape (", Lit("ref", "E-166"), ", not adopted): a lognormal σ raises the fee and parking medians and "
+                  "lowers the others; each reform's change is in its full brief; a sensitivity result, not a forecast (Model and Assumptions ", Lit("ref", "limit 43"), ")."])
     doc.add("h3", ["Pennsylvania bills"])
     adu = "/adu_all_types_scenario/increment_vs_baseline/five_year_total"
     mm = ptr("scenarios", scen_index(c, "hb2185", "missing_middle_benchmark"), "increment_vs_baseline", "five_year_total")
@@ -2252,6 +2284,19 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     doc.add("p", ["Manufactured homes placed are a separate line in net homes and are never mixed into permit counts: in Pennsylvania ",
                   *c.rng("run", mh), " are likely to be placed over the same years (central ", c.n("run", mh + "/p50"),
                   "), outside every figure above."])
+    # D-369 (Paul, 2026-11-09): the combined-bills finding (D-367), in plain words, with the disclosed leans beside it
+    pair = combo_guard(c)
+    hb, sb = c.text("bill_hb2186", "/bill"), c.text("bill_sb1346", "/bill")
+    doc.add("h3", ["Passing bills together"])
+    doc.add("p", ["Passed together, ", hb, " and ", sb, " add ", *c.rng("combos", pair + "/combined"), " homes (central ",
+                  c.n("combos", pair + "/combined/p50"), "): the same as ", hb, " alone, and more than ", sb, " alone only by the homes "
+                  "in Philadelphia and Pittsburgh, because in the model they reach mostly the same lots, so their two results cannot be added. ", sb, "'s deemed-approval "
+                  "clause adds a separate ", *c.rng("combos", pair + "/clock"), " (central ", c.n("combos", pair + "/clock/p50"),
+                  "), not added in. Combined figures for bills generally likely run high, "
+                  "because the model shares lots between bills but not buyers or builders; for this pair the combined figure is ", hb,
+                  "'s own run, so that lean adds nothing here, and it likely runs low because ", sb, "'s reach into municipalities "
+                  "without zoning and its option for more than one ADU per lot are not modelled (Model and Assumptions ",
+                  Lit("ref", "limit 84"), ", ", Lit("ref", "D-367"), ")."])
 
     doc.add("h2", ["What Drives the Differences"])
     doc.add("p", ["Two kinds of reform: the ADU, missing-middle and transit-oriented benchmarks open new sites; the parking and fee "
@@ -2285,7 +2330,12 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
         ["How the literature compares, and ADU county detail: stated in the transit-oriented and ADU full briefs."],
         ["Where homes move from: building is counted where it happens and is not netted against places that do not reform; "
          "fiscal effects, displacement and who lives in the new homes are not estimated."],
-        *mm_limits_note(c, True, portland=False),  # D-271 (A5): the table's caution already states the Portland figures
+        # D-271 (A5): the table's caution already states the Portland figures; D-369 (D-271 precedent): limits 33, 3, 4, 5
+        # and 46 are a pointer here, stated in full in the missing-middle full brief and the Model and Assumptions Overview
+        mm_limits_note(c, True, portland=False)[0],
+        ["Portland's negative measured change (inconclusive; Model and Assumptions ", Lit("ref", "limit 33"),
+         ") and the missing-middle simplifications (", Lit("ref", "limit 3"), ", ", Lit("ref", "limit 4"), ", ", Lit("ref", "limit 5"), " and ", Lit("ref", "limit 46"),
+         "): stated in the missing-middle full brief and the Model and Assumptions Overview."],
         ["Votes: results describe places, never a member's position or record."],
     ])
     # D-271 (A5): the reproduce commands are in each full brief and the header names the runs, so no closing line here
@@ -2529,7 +2579,7 @@ def render_all(load) -> tuple[dict[str, str], dict[str, Src]]:
         psc_src[name] = all_src[rel]
     psc = build_comparison(psc_src)
     out[PSC_MD] = render_md(psc, "policy-scenario-comparison")
-    out[PSC_HTML] = render_html(psc, "policy-scenario-comparison")
+    out[PSC_HTML] = render_html(psc, "policy-scenario-comparison", PSC_CLASS, PSC_PRINT_CSS + "\n")
     return out, all_src
 
 
