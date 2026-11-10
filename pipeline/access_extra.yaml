@@ -1159,3 +1159,10 @@ datasets:
     guard_verdict: 'robots unavailable through the guard on 2026-11-08 (URLError on repeated tries; transient, not a refusal); no read until the guard reads them'
     ruling: 'D-363: copy found and terms recorded (phase 1); terms confirmed; held out in phase 2 because the guard could not read robots.txt (validation/eligible_lots_truth.json removed_d363)'
     allowed: true
+  # D-373 (2026-11-10): F4 lever evidence register, sources read once for a frozen value (levers/f4/levers_f4.yaml).
+  - host: seattle.gov
+    used_by: "levers/f4/levers_f4.yaml adu_per_lot (City of Seattle OPCD, 2024 ADU Annual Report, Exhibits 4 and 5; read 2026-11-10)"
+    terms_basis: "City of Seattle public report; the City's Terms of Use page (www.seattle.gov/terms-of-use, read through the guard 2026-11-10) covers posted comments, translation and links and restricts no reading or reuse of public documents; robots checked by the guard"
+  - host: www.seattle.gov
+    used_by: "D-373: the City of Seattle Terms of Use page itself (terms reading only)"
+    terms_basis: "as seattle.gov above"

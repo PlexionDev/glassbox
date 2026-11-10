@@ -1717,6 +1717,26 @@ sources:
     limitations: >-
       Model-based estimates without margins of error; each vintage revises earlier years.
 
+  - id: census_gazetteer_cousubs
+    name: Census Gazetteer Files 2020, county subdivisions (land and water area of every county subdivision)
+    publisher: U.S. Census Bureau
+    f4_only: true
+    url: https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_cousubs_national.zip
+    files: "2020_Gaz_cousubs_national.zip (one tab-delimited text file, 2020_Gaz_cousubs_national.txt)"
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "2020 Gazetteer (2020 Census boundaries); zip SHA-256 2225787f98a05729614a0827c805c19e2a3a79b69d62bd94ea1e07a6d4530c66, 1,496,760 bytes"
+    access_date: 2026-11-10
+    access_method: http_download
+    cleaning: >-
+      Design input only so far (D-373, levers/f4/levers_f4.yaml, reach_population): read once through the guard on
+      2026-11-10 (Pennsylvania has 2,573 county-subdivision rows); ALAND_SQMI is the land area HB 2185 section 602(d)
+      divides the 2020 decennial population by. The 2020 vintage matches the decennial census the bill names (the 2024
+      and 2025 files were also read and are not used). No table is built yet; the reach_population build adds the adapter.
+    limitations: >-
+      Land area at 2020 boundaries; municipalities merged or re-bounded since 2020 need the later file and a note.
+
   - id: census_tiger_sld_2024
     name: TIGER/Line 2024 State Legislative Districts (upper and lower), to check that ACS 2024 district geography equals the TIGER/Line 2026 districts
     publisher: U.S. Census Bureau
