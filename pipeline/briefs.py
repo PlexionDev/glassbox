@@ -2290,9 +2290,9 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     doc.add("h3", ["Passing bills together"])
     doc.add("p", ["Passed together, ", hb, " and ", sb, " add ", *c.rng("combos", pair + "/combined"), " homes (central ",
                   c.n("combos", pair + "/combined/p50"), "): the same as ", hb, " alone, and more than ", sb, " alone only by the homes "
-                  "in Philadelphia and Pittsburgh, because in the model they reach mostly the same lots. ", sb, "'s deemed-approval "
+                  "in Philadelphia and Pittsburgh, because in the model they reach mostly the same lots, so their two results cannot be added. ", sb, "'s deemed-approval "
                   "clause adds a separate ", *c.rng("combos", pair + "/clock"), " (central ", c.n("combos", pair + "/clock/p50"),
-                  "), not added in. So their two results cannot be added. Combined figures for bills generally likely run high, "
+                  "), not added in. Combined figures for bills generally likely run high, "
                   "because the model shares lots between bills but not buyers or builders; for this pair the combined figure is ", hb,
                   "'s own run, so that lean adds nothing here, and it likely runs low because ", sb, "'s reach into municipalities "
                   "without zoning and its option for more than one ADU per lot are not modelled (Model and Assumptions ",
