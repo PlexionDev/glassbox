@@ -67,6 +67,8 @@ STATES = {
     "in": {
         "fips": "18", "name": "Indiana", "host": "iga.in.gov",
         "terms_pages": [],  # nothing on iga.in.gov is read: its robots rules are unreadable (an HTML page)
+        # coordinator ruling 3 (2026-11-10): the keyed API's terms page, only on a host whose robots the guard can read
+        "api_hosts": ["api.iga.in.gov", "docs.api.iga.in.gov"],
     },
 }
 
@@ -149,6 +151,10 @@ def fetch(states: list[str]) -> None:
             r = _read(u)
             r.pop("_body", None)
             rec["terms_reads"].append(r)
+        if st.get("api_hosts"):
+            rec["api_robots"] = [robots_verdict(h) for h in st["api_hosts"]]
+            for r in rec["api_robots"]:
+                print(abbr, r["host"], r["verdict"], r.get("reason", ""), flush=True)
         if abbr == "in":
             print(abbr, rec["robots"]["verdict"], rec["robots"].get("reason", ""), flush=True)
             continue
@@ -249,6 +255,7 @@ def build_state(abbr: str) -> dict:
         "access": {"robots": man["robots"], "terms_checked": [{k: r.get(k) for k in ("url", "accessed_utc", "verdict", "sha256", "reason") if r.get(k)}
                                                                for r in man.get("terms_reads", [])],
                    "terms_reading": rules["terms_reading"]},
+        **({"api_access": {"robots": man["api_robots"], "reading": rules["api_reading"]}} if man.get("api_robots") else {}),
         "bills": [],
     }
     if "biennium_scan" in man:

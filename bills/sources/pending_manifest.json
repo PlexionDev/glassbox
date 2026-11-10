@@ -5,11 +5,27 @@
    "robots": {
     "host": "iga.in.gov",
     "robots_url": "https://iga.in.gov/robots.txt",
-    "checked_utc": "2026-11-10T22:37:42Z",
+    "checked_utc": "2026-11-10T22:57:16Z",
     "verdict": "refused",
     "reason": "AccessRefused: https://iga.in.gov/robots.txt: robots unreadable (an HTML page)"
    },
-   "terms_reads": []
+   "terms_reads": [],
+   "api_robots": [
+    {
+     "host": "api.iga.in.gov",
+     "robots_url": "https://api.iga.in.gov/robots.txt",
+     "checked_utc": "2026-11-10T22:57:16Z",
+     "verdict": "refused",
+     "reason": "AccessRefused: https://api.iga.in.gov/robots.txt: robots unreadable (HTTP 403)"
+    },
+    {
+     "host": "docs.api.iga.in.gov",
+     "robots_url": "https://docs.api.iga.in.gov/robots.txt",
+     "checked_utc": "2026-11-10T22:57:16Z",
+     "verdict": "refused",
+     "reason": "AccessRefused: https://docs.api.iga.in.gov/robots.txt: robots unreadable (HTTP 403)"
+    }
+   ]
   },
   "ks": {
    "robots": {

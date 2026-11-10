@@ -145,6 +145,8 @@ def test_indiana_refusal_recorded_and_nothing_listed():
     assert d["access"]["robots"]["verdict"] == "refused"
     assert "robots unreadable" in d["access"]["robots"]["reason"]
     assert d["bills"] == [] and d["access"]["terms_checked"] == []
+    assert {r["host"] for r in d["api_access"]["robots"]} == {"api.iga.in.gov", "docs.api.iga.in.gov"}
+    assert all(r["verdict"] == "refused" for r in d["api_access"]["robots"])  # no API page read, no key requested
 
 
 def test_kansas_nothing_pending_and_scan_complete():
