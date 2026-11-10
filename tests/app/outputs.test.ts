@@ -10,9 +10,9 @@ import { test } from "node:test";
 import { parseAnswers } from "../../app/lib/answers.ts";
 import { caveats, caveatSet, MIDDLE_SHORT } from "../../app/lib/results.ts";
 import { E191_NOTE } from "../../app/lib/scope.ts";
-import { BANNED, checkDoc, docCsvs, docHtml, figuresOf, ptrGet, segsText } from "../../app/lib/outputs/doc.ts";
+import { BANNED, checkDoc, docCsvs, docHtml, figuresOf, ptrGet, segsText, type Seg } from "../../app/lib/outputs/doc.ts";
 import { chartImage, chartKey, keyLayout, ML, MR, textWidth, wrap, type ChartSpec, type Palette } from "../../app/lib/outputs/chart.ts";
-import { billFor, DOC_KINDS, generate, makeCtx, type DocKind, type OutView } from "../../app/lib/outputs/generate.ts";
+import { answerSegs, billFor, DOC_KINDS, generate, makeCtx, type DocKind, type OutView } from "../../app/lib/outputs/generate.ts";
 import type { Geo, PolicyId } from "../../app/lib/workspace.ts";
 import { bundles, CSS, render, SAMPLES, SAMPLE_BILLS } from "../../app/scripts/build-outputs.ts";
 
@@ -198,7 +198,9 @@ test("the shareable chart image keeps every key entry, the title and the source 
 });
 
 test("HB 2186 and SB 1346 documents carry the other chamber's bill; district documents the paired difference", () => {
-  for (const kind of ["memo", "report", "summary"] as DocKind[]) {
+  // The briefing memo points to the district report for it (D-371).
+  for (const geo of GEOS) assert.match(visible(docHtml(build(geo, "hb2186", "memo").d, CSS)), /District report: [^)]*\): the other chamber's bill side by side/);
+  for (const kind of ["report", "summary"] as DocKind[]) {
     for (const geo of GEOS) {
       const t = visible(docHtml(build(geo, "hb2186", kind).d, CSS));
       assert.match(t, /Compared with the other chamber's bill/, `${kind} ${geo.kind}`);
@@ -208,7 +210,7 @@ test("HB 2186 and SB 1346 documents carry the other chamber's bill; district doc
     }
     assert.doesNotMatch(visible(docHtml(build(GEOS[2]!, "hb2185", kind).d, CSS)), /Compared with the other chamber's bill/);
   }
-  const { c, d } = build({ kind: "senate", id: "037" }, "sb1346", "memo");
+  const { c, d } = build({ kind: "senate", id: "037" }, "sb1346", "report");
   assert.deepEqual(checkDoc(d, c.r, { yours: false }), []);
   const n = figuresOf(d).filter((x) => x.src === "pair");
   assert.deepEqual(n.map((x) => x.ptr), ["/differences/hb2186_minus_sb1346/senate/037/p50", "/differences/hb2186_minus_sb1346/senate/037/p10", "/differences/hb2186_minus_sb1346/senate/037/p90"]);
@@ -216,12 +218,14 @@ test("HB 2186 and SB 1346 documents carry the other chamber's bill; district doc
 });
 
 test("district documents say plainly what is and is not available at district level", () => {
-  for (const geo of [GEOS[2]!, GEOS[3]!]) for (const kind of ["memo", "report"] as DocKind[]) {
-    const t = visible(docHtml(build(geo, "hb2185", kind).d, CSS));
+  for (const geo of [GEOS[2]!, GEOS[3]!]) {
+    const t = visible(docHtml(build(geo, "hb2185", "report").d, CSS));
     assert.match(t, /What a district document has, and what it does not/);
     assert.match(t, /Available for this district:/); assert.match(t, /Not available for a district: eligible lots/);
+    assert.match(visible(docHtml(build(geo, "hb2185", "memo").d, CSS)), /what a district document has and does not have/);
   }
-  assert.doesNotMatch(visible(docHtml(build(GEOS[1]!, "hb2185", "memo").d, CSS)), /What a district document has/);
+  assert.doesNotMatch(visible(docHtml(build(GEOS[1]!, "hb2185", "report").d, CSS)), /What a district document has/);
+  assert.doesNotMatch(visible(docHtml(build(GEOS[1]!, "hb2185", "memo").d, CSS)), /what a district document has/);
 });
 
 test("draft legislation: the scans' snapshot extract is stated, each check's detail is shown, and the reach gap is bounded from stored runs", () => {
@@ -254,5 +258,35 @@ test("HB 2186 and SB 1346 documents carry the stored reach notes; SB 1346 places
     const t = visible(docHtml(d, CSS));
     assert.match(t, /uncertain reach/, `${kind} ${geo.kind}`);
     assert.doesNotMatch(t, /adds no homes there|about\s+0\s+homes/);
+  }
+});
+
+test("the briefing memo keeps the answer, baseline, leans, limits and runs, and every part it moves is in the district report it names (D-371)", () => {
+  for (const geo of GEOS) for (const policy of ["hb2186", "hb2185", "sb1346"] as PolicyId[]) {
+    const memo = build(geo, policy, "memo");
+    const report = build(geo, policy, "report");
+    assert.deepEqual(checkDoc(memo.d, memo.c.r, { yours: false }), []);
+    const flat = (html: string) => html.replace(/<style>[\s\S]*?<\/style>/, "").replace(/<head>[\s\S]*?<\/head>/, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+    const m = flat(docHtml(memo.d, CSS));
+    const r = flat(docHtml(report.d, CSS));
+    const tag = `${policy} ${geo.kind}`;
+    // kept: the answer with its range, the current-law baseline, the short caveat, the policy's own limits, the runs
+    const answer = segsText(answerSegs(memo.c));
+    const paras = (d: typeof memo.d) => d.blocks.filter((b): b is { b: "p"; segs: Seg[] } => b.b === "p").map((b) => segsText(b.segs));
+    assert.ok(paras(memo.d).includes(answer) && paras(report.d).includes(answer), `${tag}: the memo's answer, as in the report`);
+    assert.match(m, /If nothing changes \(current law\): .* homes \(80% range .* to .*\) over five years/, tag);
+    const set = caveatSet(memo.c.choice, "typical", memo.c.choice?.mechanism === "missing_middle" ? [E191_NOTE] : []);
+    if (set) assert.ok(m.includes(set.short.replace(/\s+/g, " ")), `${tag}: short caveat`);
+    for (const lim of memo.c.choice?.limits ?? []) assert.ok(m.includes(lim.replace(/\s+/g, " ")), `${tag}: limit kept`);
+    for (const k of Object.keys(memo.c.b.ws.runs).filter((k) => k === "current" || k === memo.c.choice?.run)) assert.ok(m.includes(memo.c.b.ws.runs[k]!.run_id), `${tag}: run ${k}`);
+    // the pointer names the report, which carries each moved part
+    const name = segsText(report.d.title);
+    assert.ok(m.includes(`(${name}):`), `${tag}: pointer names ${name}`);
+    assert.doesNotMatch(m, /Caveats in full|Public budgets|From unlocked to likely built|How the numbers were made/, tag);
+    for (const h of ["Public budgets", "From unlocked to likely built", "Limits", "Main drivers", "How the numbers were made"]) assert.ok(r.includes(h), `${tag}: report has ${h}`);
+    if (/the caveats in full/.test(m)) assert.ok(r.includes("Caveats in full"), tag);
+    if (/other chamber's bill/.test(m)) assert.ok(r.includes("Compared with the other chamber's bill"), tag);
+    if (/what a district document has/.test(m)) assert.ok(r.includes("What a district document has"), tag);
+    for (const s of ["multiplier effects", "never added across levels", "not tested intervals"]) if (!/not available for districts/.test(r)) assert.ok(r.includes(s) || r.toLowerCase().includes(s), `${tag}: report fiscal ${s}`);
   }
 });

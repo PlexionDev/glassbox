@@ -52,7 +52,7 @@ Repeated for the gates the repository itself can meet, on the integration tip e2
 | 5 | CodeQL | **Blocked** (licence terms and setting) | Unchanged: code scanning not enabled (403); `.github/workflows/codeql.yml` in place with its triggers off; its header comment, which said the analysis runs on every push, now matches the file. |
 | 6 | Licence | **Pass** | `LICENSE` Apache-2.0, `NOTICE`; R2 and R3 pass. |
 | 7 | SBOM | **Pass** | `make sbom` in the clean clone: CycloneDX for Python, root npm and app npm; `SBOM check: PASS`. GitHub's SPDX export waits for the dependency graph on the public repository. |
-| 8 | Dry run of the full gate checklist | **Pass except R16 on the sample memos** | `make rules-check` with every PDF printed (`make briefs-pdf`, which now prints the dashboard output samples too, D-371): R14 passes on all 81 PDFs; R16 fails only on the eight sample briefing memos, which print at three pages against the "One to two pages" the outputs page states (open for a ruling). |
+| 8 | Dry run of the full gate checklist | **Pass** | `make rules-check` with every PDF printed (`make briefs-pdf`, which now prints the dashboard output samples too, D-371): R14 passes on all 81 PDFs; R16 passes after the briefing memo was cut to its stated two pages (coordinator ruling, D-371; it had printed at three). |
 
 ## Commands to repeat this dry run
 
