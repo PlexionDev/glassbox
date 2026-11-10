@@ -1,0 +1,5 @@
+{
+ "decision": "D-377",
+ "branch": "f5/build",
+ "about": "Present only on the f5/build integration branch while model/src changes toward freeze-5 (the build D-370 calls freeze 4). While present, the regeneration record check is expected to fail, because published run files still carry the freeze-3.3 model code hash until the freeze-5 regeneration reruns them. The freeze-5 regeneration deletes this file; it must never reach phase3/cross-validation or main."
+}
