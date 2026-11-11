@@ -55,6 +55,7 @@ SOURCE_CLASS: dict[str, tuple[str, str | None, str | None]] = {
     "bls_cpi_ppi_snapshot": (TC, None, "2026-10-01"),  # D-296: the files hold 2026 M09 values, so not released before October 2026
     "census_tiger_sld_2024": (SR, None, "2024-01-01"),
     "census_gazetteer_cousubs": (SR, None, "2020-01-01"),  # D-373: 2020 Gazetteer county subdivisions (F4 design input)
+    "census_cousub_reach": (SR, None, "2025-01-01"),  # D-381: PL 94-171 2020, Gazetteer 2020 and ACS 2020-2024 B25024 (latest file, ACS 2024 5-year)
     # Part A eligible-lot stack (next version, E-185; D-319): single releases, earliest possible date the day after the data period
     "parta_acs_tables": (SR, None, "2025-01-01"), "parta_census_1990_stf3a": (SR, None, "1991-01-01"), "parta_census_1990_ua": (SR, None, "1991-01-01"),
     "parta_ahs_puf": (SR, None, "2024-01-01"), "parta_cbsa_2013": (SR, None, "2016-01-01"),

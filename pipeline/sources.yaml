@@ -1737,6 +1737,40 @@ sources:
     limitations: >-
       Land area at 2020 boundaries; municipalities merged or re-bounded since 2020 need the later file and a note.
 
+  # D-381 (F4 wave 1, group D, reach_population): HB 2185 section 602(d) inputs by municipality. Fetched once by
+  # `python -m adapters.national.census_cousub_reach freeze` through pipeline.http and the source guard (the census
+  # terms basis above); the table is frozen in data/frozen/census_cousub_reach/ with its SHA-256 (data/frozen/manifest.json)
+  # and make data never fetches it (f4_only).
+  - id: census_cousub_reach
+    name: Census 2020 decennial population (PL 94-171 P1), 2020 Gazetteer land area and ACS 5-year homes by structure type (B25024), county subdivisions, for HB 2185 section 602(d)
+    publisher: U.S. Census Bureau
+    f4_only: true
+    adapter: adapters.national.census_cousub_reach
+    table: cousub_reach
+    url: https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/
+    files: "Pennsylvania/pa2020.pl.zip (PL 94-171 geographic header and segment 1); https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_cousubs_national.zip; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25024.dat"
+    fetch:
+      states: [PA]
+      acs_vintage: 2024
+      timeout_s: 900
+    license: Public domain (U.S. Government work, 17 U.S.C. 105)
+    license_status: ok
+    terms_url: https://www.census.gov/about/policies/open-gov/open-data.html
+    version: "2020 Census Redistricting Data (PL 94-171) table P1 cell 1, summary levels 060 and 050; 2020 Gazetteer county subdivisions; ACS 2020-2024 5-year B25024, summary levels 060 and 050"
+    access_date: 2026-11-10
+    access_method: http_download
+    cleaning: >-
+      One row per county subdivision (summary level 060) of each state in fetch.states: 2020 total population (P1_001N,
+      joined on LOGRECNO and checked against the header's POP100), land area (Gazetteer ALAND_SQMI), all homes and
+      single-family detached homes (B25024_E001, B25024_E002) with their 90% margins. Rows with no land (Lake Erie in
+      Pennsylvania) are dropped. A municipality is the state code plus the 5-digit county subdivision code; its parts in
+      different counties are summed before HB 2185's population and density tests, and the result applies to every
+      part. Checked at build: the parts' population and land equal each county's 2020 PL 94-171 totals (POP100,
+      AREALAND); the parts' homes equal the county's B25024 totals.
+    limitations: >-
+      2020 boundaries. ACS homes are survey estimates; small townships carry wide margins. The density test uses whole
+      municipal land, as section 602(d) reads; a zoning district's own density is not available.
+
   - id: census_tiger_sld_2024
     name: TIGER/Line 2024 State Legislative Districts (upper and lower), to check that ACS 2024 district geography equals the TIGER/Line 2026 districts
     publisher: U.S. Census Bureau

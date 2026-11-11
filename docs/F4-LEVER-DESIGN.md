@@ -37,6 +37,7 @@ Read and frozen in the register:
 - **Census 2020 Gazetteer**, county subdivisions (SHA-256 2225787f…0c66). Cleared by the same recorded census terms basis; recorded afterwards as `census_gazetteer_cousubs`. 2,573 Pennsylvania rows, one of them Lake Erie water with no land (dropped): 2,572 county-subdivision rows forming 2,560 municipalities, 12 of them in more than one county.
 - **City of Seattle OPCD, 2024 ADU Annual Report** (SHA-256 70915fa9…6289). **Cleared by a direct `register_gated` call**, not by a recorded host row: the Terms of Use page and then the report were read under that basis, and the `seattle.gov` rows in `pipeline/access_extra.yaml` were written after the reads (robots checked by the guard). Exhibit 4: 798 ADUs in Neighborhood Residential zones, 18 (2%) on lots that already had one, 182 lots built two at once; Exhibit 5: 28 of 353 ADU-only sites built two.
 - **HB 2185 § 602(d)** (repository bill text, no fetch).
+- **Census 2020 PL 94-171, Pennsylvania** (`pa2020.pl.zip`, SHA-256 2d33a7da…26ae) and **ACS 2020-2024 B25024** (`acsdt5y2024-b25024.dat`, SHA-256 26ff26c6…d2ef), read on 2026-11-10 (D-381) by `python -m adapters.national.census_cousub_reach freeze` through `pipeline/http.py` and the guard, cleared by the recorded census terms basis; source `census_cousub_reach`. Frozen in `data/frozen/census_cousub_reach/` (listed with SHA-256 in `data/frozen/manifest.json`): 2,572 county-subdivision parts, 2,560 municipalities, 13,002,700 residents, 5,806,452 homes, 3,287,467 single-family detached; each county's parts sum exactly to its population, land and B25024 totals. On whole municipalities, the largest building § 602(d) allows is four homes in 1,102 municipalities, three in 108, two in 158 and none in 1,192.
 
 Probes that gave no value: **portal.ct.gov** (the state privacy page, twice, and a content search for the opt-out record) under a direct `register_gated` basis; portal.ct.gov has no recorded terms basis, the search was a content search, not terms reading, and nothing from it is used (the release-archive rows say so). Census index pages (to find the SOC table). eScholarship and data.ca.gov were refused by the guard before any request.
 
@@ -58,7 +59,7 @@ Unreadable or closed:
 | single_stair | Builder economics, site inventory | single-stair lever file (borrowed, measured, some judgment) | channel A at 4 ≤ 5 ≤ 6 stories; existing variants identical | yes (variant table in model/src) | single-stair lever (D-122, D-126) |
 | parking_per_home | Builder economics | spaces required (assumed); share dropped (borrowed); cost per space (borrowed) | cap 0 is official; cap ≥ requirement gives zero; non-increasing in cap | yes | parking benchmark; HB 2185 market parking (D-093) |
 | fee_amount | Builder economics | fee level (borrowed); PA documented fees (measured); output response (borrowed) | $0 gives zero; non-decreasing in amount | no (run-time pin) | fee benchmark |
-| reach_population | Reach | land area by municipality (measured); 2020 population and homes by municipality (measured: to be measured, not yet read); alternative-reading share (assumed) | non-increasing in threshold; municipal sums equal county | yes (exclusions.ts; tiers in benchmarks.ts) | place exclusions (D-093) |
+| reach_population | Reach | land area by municipality (measured); 2020 population and homes by municipality (measured, read and frozen, D-381); alternative-reading share (assumed) | non-increasing in threshold; municipal sums equal county | yes (exclusions.ts; tiers in benchmarks.ts) | place exclusions (D-093) |
 | tod_frequency | Site inventory (stops) | GTFS stops (measured); headway rule (borrowed); TOD rate (borrowed) | longer headway gives a superset of stops; rail-only labelled | no (adapter and flag) | TOD benchmark (D-050, D-239, D-247) |
 | opt_out | Reach | opt-out share, restrictive-town odds, floor credit (assumed) | share 1, floor 0 gives zero; monotone | yes | reach_population (same file) |
 | by_right | Builder economics, uptake | approval odds, extra months, deterrence, permit-risk share (assumed) | hearing ≤ by right; odds 1, months 0, deterrence 0 nests | yes | approval-clock lever (D-116); design_standards; starts after D-375 |
@@ -210,9 +211,9 @@ Each section gives (1) what it changes and where, (2) inputs, (3) checks, (4) di
 
 | Input | Label | Source | Central | Range |
 | --- | --- | --- | --- | --- |
-| `f4_municipal_population_2020` | measured | 2020 Census PL 94-171 P1, county subdivisions (the census the bill names): to be measured, not yet read | per source | exact once read |
+| `f4_municipal_population_2020` | measured | 2020 Census PL 94-171 P1, county subdivisions (the census the bill names; read and frozen, D-381): 13,002,700 residents in 2,572 parts | per source | exact |
 | `f4_municipal_land_area` | measured | 2020 Gazetteer, county subdivisions (read): 2,572 rows after the Lake Erie water row, 2,560 municipalities | per source | exact |
-| `f4_municipal_homes` | measured | ACS B25024, county subdivisions: to be measured, not yet read | per source | ACS margins |
+| `f4_municipal_homes` | measured | ACS 2020-2024 B25024, county subdivisions (read and frozen, D-381): parts sum exactly to the county totals | per source | ACS margins |
 | `f4_district_reading_share` | assumed | Alternative reading in which a district's own density counts (sensitivity only) | 0 | 0 to 0.5 |
 
 3. **Checks.** "Statewide" is official; the Philadelphia and Pittsburgh exclusion nests. A threshold above the largest municipality gives zero. Non-increasing in the threshold. Municipal homes and land areas sum to the county totals. **Published comparison:** none needed. **Error bar:** one full run per threshold.
@@ -333,4 +334,4 @@ One integrator owns `cli/run.ts`, `app/scripts/lever-grid.ts`, `app/lib/levers.t
 6. **adu_per_lot**: the second-unit rate is now read (Seattle 2024) but comes from one strong market; California's second-unit share stayed unreadable.
 7. **min_lot_size**: the mechanism rests on one tuning place (Houston).
 
-Strongest: fee_amount, reach_population (the bill's own formula with census data, once the population and homes are read) and tod_frequency, though the TOD rate itself is borrowed and wide.
+Strongest: fee_amount, reach_population (the bill's own formula with census data, population and homes read and frozen, D-381) and tod_frequency, though the TOD rate itself is borrowed and wide.
