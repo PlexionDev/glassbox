@@ -12,8 +12,8 @@ What:   `dev`      the G-E component audit on the fit window (development data, 
                    dummy review record; then the scoring path (reader, fit, evaluate) on the synthetic rows with
                    pipeline.http.open_url stubbed. Writes validation/builder_econ/e193/dry_run.json.
         `score`    the single registered score of tranche A: refuses unless pipeline.scoring_unlock holds for E-193;
-                   writes the start marker, downloads the four September 2026 files (archive off) through
-                   pipeline/e193_place_reader.fetch_test_files, parses tranche A only, evaluates, writes the result.
+                   writes the start marker, downloads the four September 2026 files and the SOC public use file (P6;
+                   both gated, archive off) through pipeline/e193_place_reader, parses tranche A only, evaluates, writes the result.
 Fit:    logit with standardized inputs, each |b| at most 3 (G-D estimated_capped), fit window outcome years 2016 to 2024:
         outcome years 2010 to 2015 are left out (recorded): the benchmark's population growth needs two ACS 5-year
         releases five years apart posted by the origin, and the first release (2005-2009) was posted in December 2010,
@@ -345,7 +345,7 @@ def _diff(a, b):
 
 # ---------------------------------------------------------------------------------------------- evaluate (test)
 
-def evaluate(fit_rows: list[dict], test_rows: list[dict]) -> dict:
+def evaluate(fit_rows: list[dict], test_rows: list[dict], p6: dict | None = None) -> dict:
     mb, mc = fit(fit_rows, "incumbent"), fit(fit_rows, "rebuilt")
     pb, pc = prob_of(mb, test_rows), prob_of(mc, test_rows)
     rd, boot = readings(test_rows, pb, pc), bootstrap(test_rows, pb, pc)
@@ -364,10 +364,66 @@ def evaluate(fit_rows: list[dict], test_rows: list[dict]) -> dict:
             (g["c1"] is not None and 0.80 <= g["c1"] <= 1.25) for kk, g in cal.items() if kk != "pooled" and (g.get("rows", 0) >= 100)),
         "P4_slope": c2["slope"] is not None and 0.67 <= c2["slope"] <= 1.5,
         "P5_regions": all((v["brier_skill"] is None or v["brier_skill"] >= -0.01) and (v["auc_gain"] is None or v["auc_gain"] >= -0.02) for v in reg.values()),
-        "P6_soc_component": None,  # the SOC public use file check: scored at the real run only (file never fetched)
+        "P6_soc_component": None if p6 is None else p6["pass"],
         "P7_no_exception": True,
     }
-    return {"coefficients": {"incumbent": mb, "rebuilt": mc}, "readings": rd, "bootstrap": boot, "by_region": reg, "calibration": cal, "c2": c2, "components": comps}
+    return {"p6": p6, "coefficients": {"incumbent": mb, "rebuilt": mc}, "readings": rd, "bootstrap": boot, "by_region": reg, "calibration": cal, "c2": c2, "components": comps}
+
+
+# ---------------------------------------------------------------------------------------------- P6 (SOC public use file)
+
+DIVISION = {**{s: 1 for s in ("09", "23", "25", "33", "44", "50")}, **{s: 2 for s in ("34", "36", "42")},
+            **{s: 3 for s in ("17", "18", "26", "39", "55")}, **{s: 4 for s in ("19", "20", "27", "29", "31", "38", "46")},
+            **{s: 5 for s in ("10", "11", "12", "13", "24", "37", "45", "51", "54")}, **{s: 6 for s in ("01", "21", "28", "47")},
+            **{s: 7 for s in ("05", "22", "40", "48")}, **{s: 8 for s in ("04", "08", "16", "30", "32", "35", "49", "56")},
+            **{s: 9 for s in ("02", "06", "15", "41", "53")}}
+
+
+def _wmedian(pairs):
+    pairs = sorted(pairs)
+    tot, acc = sum(w for _, w in pairs), 0.0
+    for v, w in pairs:
+        acc += w
+        if acc >= tot / 2:
+            return v
+    return None
+
+
+def soc_division_medians(path: Path, year: int = 2025) -> dict[int, float]:
+    """Weighted median sales price (SLPR, WEIGHT) of new single-family houses sold in `year` (SALE yyyymm), by Census
+    division (DIV 1 to 9); variable names from the SOC microdata documentation (socmicro_info.pdf)."""
+    import openpyxl
+    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    it = wb.worksheets[0].iter_rows(values_only=True)
+    head = [str(h).strip().upper() for h in next(it)]
+    ix = {k: head.index(k) for k in ("SLPR", "DIV", "SALE", "WEIGHT")}
+    by = defaultdict(list)
+    for r in it:
+        try:
+            sale, price, div, w = int(r[ix["SALE"]] or 0), float(r[ix["SLPR"]] or 0), int(r[ix["DIV"]] or 0), float(r[ix["WEIGHT"]] or 0)
+        except (TypeError, ValueError):
+            continue
+        if sale // 100 == year and price > 0 and 1 <= div <= 9 and w > 0:
+            by[div].append((price, w))
+    return {d: _wmedian(v) for d, v in sorted(by.items())}
+
+
+def p6_component(test_rows: list[dict], X: dict, soc: dict[int, float]) -> dict:
+    """The layer's new single-family value (place median value x its new-unit value premium) by division, median over
+    the test places, against the SOC median: pass in at least 7 of 9 divisions within a factor of 1.25."""
+    lay = defaultdict(list)
+    for r in test_rows:
+        p = X["places"].get(r["fips"])
+        if p and p.get("value") and p.get("valuePremium"):
+            lay[DIVISION[r["state"]]].append(p["value"] * p["valuePremium"])
+    out = {}
+    for d in range(1, 10):
+        v = sorted(lay.get(d, []))
+        m = v[len(v) // 2] if v else None
+        ratio = m / soc[d] if m and soc.get(d) else None
+        out[d] = {"layer": m, "soc": soc.get(d), "ratio": ratio, "within_1_25": ratio is not None and 1 / 1.25 <= ratio <= 1.25}
+    n = sum(x["within_1_25"] for x in out.values())
+    return {"divisions": out, "within": n, "pass": n >= 7}
 
 
 # ---------------------------------------------------------------------------------------------- dry run (G-F)
@@ -400,6 +456,63 @@ def synthetic_files(dest: Path, seed: int = 193) -> int:
             n += 1
         (dest / f"{rr}2609y.txt").write_text("\n".join(out) + "\n", encoding="latin-1")
     return n
+
+
+def _dry_soc(clone: Path, test_rows: list[dict], X: dict) -> tuple[bool, dict | None]:
+    import io
+    import openpyxl
+    from pipeline import e193_place_reader as RD, http
+    try:
+        RD.fetch_soc_puf(root=Path(tempfile.mkdtemp()))
+        return False, None  # must refuse outside an unlocked checkout
+    except RD.TestWindowRefused:
+        pass
+    rng = random.Random(193)
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.append(["SLPR", "DIV", "SALE", "WEIGHT"])
+    for _ in range(2000):
+        ws.append([rng.randint(250, 600) * 1000, rng.randint(1, 9), 202500 + rng.randint(1, 12), 30.0])
+    buf = io.BytesIO()
+    wb.save(buf)
+    body = buf.getvalue()
+
+    class _R:
+        def __init__(self, b, ct):
+            import email.message
+            self._b, self.status, self._p = b, 200, 0
+            self.headers = email.message.Message()
+            self.headers["Content-Length"] = str(len(b))
+            self.headers["Content-Type"] = ct
+
+        def read(self, n=-1):
+            c = self._b[self._p:] if n is None or n < 0 else self._b[self._p:self._p + n]
+            self._p += len(c)
+            return c
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+    real = http.open_url
+
+    def stub(url, *, timeout, extra_headers=None, data=None, follow_redirects=True, context=None):
+        if url.endswith("/robots.txt"):
+            return _R(b"User-agent: *\nAllow: /\n", "text/plain")
+        if url == RD.SOC_PUF:
+            return _R(body, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+        raise SystemExit(f"e193 dry run: the stub serves only the SOC file, not {url}")
+    http.open_url = stub
+    old_raw = RD.TEST_RAW
+    RD.TEST_RAW = Path(tempfile.mkdtemp()) / "raw_asof"
+    try:
+        rec = RD.fetch_soc_puf(root=clone)
+        p6 = p6_component(test_rows, X, soc_division_medians(RD.TEST_RAW / "soc25.xlsx"))
+        return bool(rec.get("sha256")) and len(p6["divisions"]) == 9, p6
+    finally:
+        http.open_url = real
+        RD.TEST_RAW = old_raw
 
 
 def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
@@ -493,7 +606,10 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
             for r in test_rows:
                 fr = dict(r, y=int(rng.random() < 0.3), y2=int(rng.random() < 0.25), y34=int(rng.random() < 0.1))
                 fit_rows.append(fr)
-            res = evaluate(fit_rows, test_rows)
+            # P6 through the gated fetch with pipeline.http.open_url stubbed to serve a synthetic SOC file (no real value)
+            soc_ok, p6 = _dry_soc(clone, test_rows, X)
+            step("P6: SOC file fetched only through the gated path (refused before the unlock, served by the stub after), division medians and the 7 of 9 rule computed", soc_ok, json.dumps(p6.get("within") if p6 else None))
+            res = evaluate(fit_rows, test_rows, p6)
             step("evaluate: both arms fit, every gating component computed on the dummy rows", all(k in res["components"] for k in ("P1_brier_skill", "P5_regions")),
                  json.dumps(res["readings"])[:300])
         rec = {"experiment": "E-193", "result": "pass" if all(s["ok"] for s in steps) else "fail", "commit": head, "branch": branch,
@@ -519,7 +635,9 @@ def score(root: Path = ROOT) -> dict:
     if result.exists() or (root / STARTED).exists():
         raise SystemExit("e193 score: refused: scored once (the result or the start marker exists)")
     (root / STARTED).write_text(json.dumps({"experiment": "E-193", "tranche": "A", "utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"), **info}, indent=1) + "\n")
+    from pipeline.e193_place_reader import fetch_soc_puf
     files = fetch_test_files(root, tranches=("A",))
+    files["soc_puf"] = fetch_soc_puf(root)
     u = universe(2026, root=root, tranches=("A",))
     for r in u:
         r["key"] = f"2026:{r['fips']}"
@@ -527,7 +645,8 @@ def score(root: Path = ROOT) -> dict:
     S = json.loads((WORK / "s_2025_draws.json").read_text())["rows"]
     test_rows = assemble(2026, u, S, past_shares(2026), X)
     fit_rows = [r for y in FIT_YEARS for r in assemble(y, universe(y), json.loads((WORK / f"s_dev_{y - 1}.json").read_text())["rows"], past_shares(y), inputs(y - 1))]
-    res = {"experiment": "E-193", "registration": "E-193", "tranche": "A", "unlock": info, "files": files, **evaluate(fit_rows, test_rows)}
+    p6 = p6_component(test_rows, X, soc_division_medians(ROOT / "data/raw_asof/e193/soc25.xlsx"))
+    res = {"experiment": "E-193", "registration": "E-193", "tranche": "A", "unlock": info, "files": files, **evaluate(fit_rows, test_rows, p6)}
     c = res["components"]
     res["pass"] = all(v is True for k, v in c.items())
     result.write_text(json.dumps(res, indent=1) + "\n")

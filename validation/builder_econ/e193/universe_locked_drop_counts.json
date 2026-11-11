@@ -1,0 +1,188 @@
+{
+ "experiment": "E-193",
+ "what": "identifier counts of the universe (2025 annual place files: FIPS place code, population 5,000 or more; no value column read) with and without the demand-family locked counties (crossval.locked, the guard call), by state and tranche (seed 20261111); groups by county density class from outputs/e193/place_inputs_2025.json (ACS 2019-2023 county housing units over Census land area)",
+ "note": "for the registration lane's universe amendment and adequacy rerun (coordinator ruling 1, D-393)",
+ "registered": {
+  "places": 4123,
+  "states": 48,
+  "by_state": {
+   "01": 101,
+   "02": 9,
+   "04": 60,
+   "05": 68,
+   "06": 417,
+   "08": 74,
+   "09": 20,
+   "10": 8,
+   "11": 1,
+   "12": 215,
+   "13": 123,
+   "16": 33,
+   "17": 318,
+   "18": 100,
+   "19": 82,
+   "20": 61,
+   "21": 51,
+   "22": 58,
+   "23": 20,
+   "24": 21,
+   "25": 56,
+   "26": 128,
+   "27": 119,
+   "28": 64,
+   "29": 122,
+   "31": 33,
+   "32": 13,
+   "33": 14,
+   "34": 187,
+   "35": 19,
+   "36": 164,
+   "37": 61,
+   "38": 14,
+   "39": 191,
+   "40": 76,
+   "41": 62,
+   "44": 8,
+   "45": 58,
+   "46": 19,
+   "47": 89,
+   "48": 337,
+   "49": 84,
+   "50": 8,
+   "51": 48,
+   "53": 118,
+   "54": 27,
+   "55": 147,
+   "56": 17
+  },
+  "tranches": {
+   "B": {
+    "all": {
+     "rows": 2170,
+     "states": 20
+    },
+    "suburban": {
+     "rows": 867,
+     "states": 19
+    },
+    "urban": {
+     "rows": 566,
+     "states": 11
+    },
+    "rural": {
+     "rows": 737,
+     "states": 18
+    }
+   },
+   "A": {
+    "all": {
+     "rows": 1953,
+     "states": 28
+    },
+    "suburban": {
+     "rows": 1038,
+     "states": 25
+    },
+    "rural": {
+     "rows": 729,
+     "states": 26
+    },
+    "urban": {
+     "rows": 186,
+     "states": 11
+    }
+   }
+  }
+ },
+ "locked_drop": {
+  "places": 3458,
+  "states": 47,
+  "by_state": {
+   "01": 83,
+   "02": 9,
+   "04": 46,
+   "05": 55,
+   "06": 377,
+   "08": 57,
+   "09": 20,
+   "10": 3,
+   "12": 189,
+   "13": 92,
+   "16": 28,
+   "17": 274,
+   "18": 88,
+   "19": 61,
+   "20": 48,
+   "21": 42,
+   "22": 54,
+   "23": 16,
+   "24": 17,
+   "25": 25,
+   "26": 111,
+   "27": 89,
+   "28": 53,
+   "29": 107,
+   "31": 28,
+   "32": 13,
+   "33": 7,
+   "34": 154,
+   "35": 15,
+   "36": 124,
+   "37": 46,
+   "38": 10,
+   "39": 174,
+   "40": 66,
+   "41": 57,
+   "44": 8,
+   "45": 36,
+   "46": 14,
+   "47": 70,
+   "48": 295,
+   "49": 62,
+   "50": 8,
+   "51": 45,
+   "53": 106,
+   "54": 24,
+   "55": 141,
+   "56": 11
+  },
+  "tranches": {
+   "B": {
+    "all": {
+     "rows": 1816,
+     "states": 20
+    },
+    "suburban": {
+     "rows": 691,
+     "states": 18
+    },
+    "urban": {
+     "rows": 509,
+     "states": 10
+    },
+    "rural": {
+     "rows": 616,
+     "states": 18
+    }
+   },
+   "A": {
+    "all": {
+     "rows": 1642,
+     "states": 27
+    },
+    "suburban": {
+     "rows": 867,
+     "states": 25
+    },
+    "rural": {
+     "rows": 613,
+     "states": 26
+    },
+    "urban": {
+     "rows": 162,
+     "states": 10
+    }
+   }
+  }
+ }
+}

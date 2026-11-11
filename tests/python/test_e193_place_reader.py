@@ -38,6 +38,8 @@ def test_2026_values_refused_before_any_file_opens(tmp_path, monkeypatch):
             R.read_rows("sep_ytd", [2026], values=False, tranches=tr, raw=tmp_path)
     with pytest.raises(R.TestWindowRefused):
         R.fetch_test_files()
+    with pytest.raises(R.TestWindowRefused):  # P6: the SOC public use file is gated like the 2026 rows
+        R.fetch_soc_puf()
     assert not [p for p in opened if "2609y" in p.name]
 
 

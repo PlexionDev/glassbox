@@ -1546,3 +1546,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: scorer helper renamed to avoid a banned word | import check |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: scorer call sites follow the rename | dry run rerun |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: G-F dry run recorded on commit 82733931 | 10 of 10 steps pass |
+| 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P, coordinator rulings: universe counts with the locked drop; P6 SOC component with a gated fetch and a dry-run stub; one development round (diagnosis, no change); D-393 records that tranche A is not scored | reader test, dry run, diagnosis on development rows |
