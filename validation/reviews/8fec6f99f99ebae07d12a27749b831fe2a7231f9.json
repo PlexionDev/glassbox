@@ -1,0 +1,24 @@
+{
+ "commit": "8fec6f99f99ebae07d12a27749b831fe2a7231f9",
+ "experiment": "E-194",
+ "decision": "D-397",
+ "reviewer": "independent G-G reviewer (critic agent, read-only)",
+ "commit_reviewed": "8fec6f99f99ebae07d12a27749b831fe2a7231f9",
+ "dry_run_commit": "a5fefd48b80ed60118206b8b05a8b6f3f28c2c9e",
+ "code_sha256": "61bf55e6773a2052ae6aa6dea7eebda26e7bec3001298186039597b2a517ee34",
+ "date": "2026-11-11",
+ "verdict": "cleared for scoring",
+ "findings_closed": [
+  "B1 CPI file read after the marker: preflight before marker; file present at registered path in permit-f5-L, SHA-256 matches",
+  "M fetch failures after the marker: retries with back-off; HEAD 200 preflight; source access and bandwidth checked before the marker",
+  "M vacancy sensitivity not computed: same draws, same pass",
+  "M outcome vintage not pinned: vintage 2024, one row per county, rent and permits SHA-256 registered and recorded",
+  "M red not tested: green or yellow only",
+  "M state confounding: van Elteren by state; minimum over strata used",
+  "M credit to stock plus flow: agreement share, disagreement test, conditional sentence by fixed rule, green label",
+  "minors: missing input excluded, positive rents, marker test, constants asserted, unlock wording, stranded-marker rule"
+ ],
+ "open": [],
+ "notes": "pipeline/http.py adds only an optional method argument; release archive source 'e' holds national and lookup files only",
+ "findings": []
+}
