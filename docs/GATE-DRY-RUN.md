@@ -84,12 +84,12 @@ uv export --frozen --all-groups --no-hashes -o req.txt && uvx --from pip-audit==
 | npm | `app/package-lock.json` | @maplibre/geojson-vt | 6.3.0 | runtime | ISC |
 | npm | `app/package-lock.json` | @maplibre/maplibre-gl-style-spec | 26.4.4 | runtime | ISC |
 | npm | `app/package-lock.json` | @maplibre/mlt | 1.3.0 | runtime | (MIT OR Apache-2.0) |
-| npm | `app/package-lock.json` | @maplibre/vt-pbf | 4.3.2 | runtime | MIT |
+| npm | `app/package-lock.json` | @maplibre/vt-pbf | 4.3.3 (was 4.3.2, with maplibre-gl 6.16.0; D-376) | runtime | MIT |
 | npm | `app/package-lock.json` | @napi-rs/lzma-linux-x64-gnu | 1.5.1 | dev | MIT |
 | npm | `app/package-lock.json` | @rollup/rollup-* (25 platform packages) | 4.64.7 | dev, one per platform; only the local one installs | MIT |
 | npm | `app/package-lock.json` | @types/estree | 1.0.9 | dev | MIT |
 | npm | `app/package-lock.json` | @types/geojson | 7946.0.16 | runtime | MIT |
-| npm | `app/package-lock.json` | @types/node | 26.6.5 | dev | MIT |
+| npm | `app/package-lock.json` | @types/node | 26.6.6 (was 26.6.5; D-376) | dev | MIT |
 | npm | `app/package-lock.json` | @types/react | 19.3.0 | dev | MIT |
 | npm | `app/package-lock.json` | @types/react-dom | 19.3.0 | dev | MIT |
 | npm | `app/package-lock.json` | @typescript/typescript-* (20 platform packages) | 7.0.2 | dev, one per platform; only the local one installs | Apache-2.0 |
@@ -102,7 +102,7 @@ uv export --frozen --all-groups --no-hashes -o req.txt && uvx --from pip-audit==
 | npm | `app/package-lock.json` | gl-matrix | 3.4.4 | runtime | MIT |
 | npm | `app/package-lock.json` | json-stringify-pretty-compact | 4.0.0 | runtime | MIT |
 | npm | `app/package-lock.json` | kdbush | 4.1.0 | runtime | ISC |
-| npm | `app/package-lock.json` | maplibre-gl | 6.14.0 | runtime | BSD-3-Clause |
+| npm | `app/package-lock.json` | maplibre-gl | 6.16.0 (was 6.14.0; D-376) | runtime | BSD-3-Clause |
 | npm | `app/package-lock.json` | minimist | 1.2.8 | runtime | MIT |
 | npm | `app/package-lock.json` | murmurhash-js | 1.0.0 | runtime | MIT |
 | npm | `app/package-lock.json` | nanoid | 3.3.20 | dev | MIT |
@@ -124,10 +124,10 @@ uv export --frozen --all-groups --no-hashes -o req.txt && uvx --from pip-audit==
 | npm | `app/package-lock.json` | tinyqueue | 3.0.0 | runtime | ISC |
 | npm | `app/package-lock.json` | typescript | 7.0.2 | dev | Apache-2.0 |
 | npm | `app/package-lock.json` | undici-types | 8.9.0 | dev | MIT |
-| npm | `app/package-lock.json` | vite | 7.3.7 | dev | MIT |
-| npm | `package-lock.json` | @types/node | 26.6.5 | dev | MIT |
+| npm | `app/package-lock.json` | vite | 7.3.7 (kept: vite 8 needs lightningcss, MPL-2.0; D-376) | dev | MIT |
+| npm | `package-lock.json` | @types/node | 26.6.6 (was 26.6.5; D-376) | dev | MIT |
 | npm | `package-lock.json` | @typescript/typescript-* (20 platform packages) | 7.0.2 | dev, one per platform; only the local one installs | Apache-2.0 |
-| npm | `package-lock.json` | hyparquet | 1.31.4 | runtime | MIT |
+| npm | `package-lock.json` | hyparquet | 1.32.0 (was 1.31.4; D-376) | runtime | MIT |
 | npm | `package-lock.json` | typescript | 7.0.2 | dev | Apache-2.0 |
 | npm | `package-lock.json` | undici-types | 8.9.0 | dev | MIT |
 | npm | `package-lock.json` | yaml | 2.9.1 | runtime | ISC |
@@ -138,13 +138,13 @@ uv export --frozen --all-groups --no-hashes -o req.txt && uvx --from pip-audit==
 | python | `uv.lock` | packaging | 26.3 | dev (tests, license check) | Apache-2.0 OR BSD-2-Clause |
 | python | `uv.lock` | pip-licenses | 5.5.5 | dev (tests, license check) | MIT |
 | python | `uv.lock` | pluggy | 1.6.0 | dev (tests, license check) | MIT License |
-| python | `uv.lock` | polars | 2.0.0 | runtime (pipeline) | MIT License |
-| python | `uv.lock` | polars-runtime-32 | 2.0.0 | runtime (pipeline) | MIT License |
+| python | `uv.lock` | polars | 2.1.0 (was 2.0.0; D-376) | runtime (pipeline) | MIT License |
+| python | `uv.lock` | polars-runtime-32 | 2.1.0 (was 2.0.0; D-376) | runtime (pipeline) | MIT License |
 | python | `uv.lock` | prettytable | 3.18.0 | dev (tests, license check) | BSD-3-Clause |
 | python | `uv.lock` | pygments | 2.21.0 | dev (tests, license check) | BSD-2-Clause |
 | python | `uv.lock` | pypdf | 6.21.4 (was 6.20.1; D-331) | runtime (pipeline) | BSD-3-Clause |
 | python | `uv.lock` | pyshp | 3.1.6 | runtime (pipeline) | MIT |
-| python | `uv.lock` | pytest | 9.1.1 | dev (tests, license check) | MIT |
+| python | `uv.lock` | pytest | 9.2.0 (was 9.1.1; D-376) | dev (tests, license check) | MIT |
 | python | `uv.lock` | pytest-socket | 0.8.1 | dev (tests, license check) | MIT |
 | python | `uv.lock` | pyyaml | 6.0.3 | runtime (pipeline) | MIT License |
 | python | `uv.lock` | wcwidth | 0.9.2 | dev (tests, license check) | MIT License |
