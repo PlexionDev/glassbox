@@ -68,7 +68,7 @@ for kind, aid, name, base in AREAS:
     places = {"state": 2560, "county": 130 if aid == "42003" else 34, "house": 6, "senate": 18, "municipality": 1}[kind]
     blds = int(base * 0.0004 * (0.5 + h(aid, "obs")))
     pd = {"schema_version": "f5-pencils-1", "kind": kind, "id": aid, "name": name,
-          "observed": {"buildings": blds, "homes": blds * 3 - (blds // 4), "places_with_any": min(places, max(0 if blds == 0 else 1, int(places * 0.4))), "places_total": places,
+          "observed": {"buildings": blds, "homes": blds * 3 - (blds // 4), "places_with_any": min(places, max(0 if blds == 0 else 1, int(places * 0.4))), "places_total": places, "covered": True,
                        "source": f"{FIX} pencils/{kind}/{aid}.json#/observed"},
           "modelled": {"bills": {b: {"settings": {k: {"share": strio(0.2), "lots": trio(base * 0.1), "homes": trio(base * 0.12), "source": f"{FIX} pencils/{kind}/{aid}.json#/modelled/bills/{b}/settings/{k}"} for k in SETTINGS[b]}} for b in BILLS}}}
     if kind == "municipality" and aid == "4200102928":

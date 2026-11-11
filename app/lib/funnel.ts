@@ -111,8 +111,8 @@ export interface FunnelIndex {
   steps: StepId[];
   areas: { state: string[]; county: string[]; house: string[]; senate: string[]; municipality: MuniEntry[] };
 }
-/** D-387: homes_added (optional) is the headline, homes the bill adds; homes stays as the gross detail, including the existing house. */
-export interface LotsHomes { lots: Trio; homes: Trio; homes_added?: Trio; note?: string; source: string }
+/** D-395 (lane U/F): homes is homes added, the headline; homes_gross (optional) is the detail, including the existing house. */
+export interface LotsHomes { lots: Trio; homes: Trio; homes_gross?: Trio; note?: string; source: string }
 export interface F5Step { applies: boolean; why_not_applied?: string; share: Trio; removed: Trio; basis: Basis; county_rate: boolean; source: string }
 export interface F5Block {
   reach: "reached" | "partly_reached" | "not_reached" | "uncertain";
@@ -135,7 +135,7 @@ export interface PassRecord { path: string; registration: string; tranche: "A" |
 export interface PencilsModelled { share: Trio; lots: Trio; homes: Trio; source: string }
 export interface PencilsArea {
   schema_version: string; kind: AreaKind; id: string; name: string;
-  observed: { buildings: number; homes: number; places_with_any: number; places_total: number; source: string };
+  observed: { buildings: number; homes: number; places_with_any: number; places_total: number; /** D-395 */ covered?: boolean; source: string };
   modelled?: { bills: Partial<Record<BillId, { settings: Record<string, PencilsModelled> }>> };
 }
 export interface LensStripItem { lens: LensId; outcome: string; basis: "full" | "limited" | "county_value"; basis_label?: string; fragile: boolean }
@@ -179,8 +179,10 @@ const basisText = (s: F5Step) => `${BASIS_WORDS[s.basis]}${s.county_rate ? "; co
 const range = (t: Trio) => `80% range ${formatCount(t.p10)} to ${formatCount(t.p90)}`;
 const homesText = (t: Trio) => `${formatCount(t.p50)} homes (${range(t)})`;
 // D-387: added homes are the headline where the funnel carries them; the gross count is the detail
-const headlineOf = (x: LotsHomes) => (x.homes_added ? `${homesText(x.homes_added)} added` : homesText(x.homes));
-const grossOf = (x: LotsHomes) => (x.homes_added ? `; ${homesText(x.homes)} in all, including the existing house` : "");
+const headlineOf = (x: LotsHomes) => `${homesText(x.homes)} added`;
+const grossOf = (x: LotsHomes) => (x.homes_gross && JSON.stringify(x.homes_gross) !== JSON.stringify(x.homes) ? `; ${homesText(x.homes_gross)} in all, including the existing house` : "");
+/** The note under Unlocked: the area's own note, else the lots note lane U/F writes into the source. */
+const noteOf = (x: LotsHomes) => x.note ?? (/lots (estimated from [^;]+)/.exec(x.source)?.[1] ? `Lots ${/lots (estimated from [^;]+)/.exec(x.source)![1]}.` : null);
 const lotsText = (t: Trio) => `on ${formatCount(t.p50)} lots (${range(t)})`;
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
@@ -262,7 +264,7 @@ export function funnelView(o: {
     id: "unlocked", ...STAGE_TEXT.unlocked, homes: b.unlocked.homes, observed: false, rows: [], src: `${f("/unlocked")} (${b.unlocked.source})`,
     headline: notReached ? NOT_REACHED : headlineOf(b.unlocked),
     detail: notReached ? null : `${lotsText(b.unlocked.lots)}${hpl ? `; homes ${hpl}` : ""}${grossOf(b.unlocked)}`,
-    notes: b.unlocked.note && !notReached ? [{ text: b.unlocked.note, src: `${f("/unlocked/note")}` }] : [],
+    notes: noteOf(b.unlocked) && !notReached ? [{ text: noteOf(b.unlocked)!, src: `${f("/unlocked")}` }] : [],
   };
   const rows: StepRow[] = STEP_IDS.map((id) => {
     const s = b.fits.steps[id];
@@ -286,8 +288,9 @@ export function funnelView(o: {
     notes: [{ text: `Passed its registered test (${o.pIndex.registration}, tranche ${o.pIndex.tranche}).`, src: `${o.pIndex.pass_record!.path} (SHA-256 ${o.pIndex.pass_record!.sha256})` }],
   } : {
     id: "pencils", label: OBSERVED_LABEL, plain: OBSERVED_PLAIN, homes: null, observed: true, rows: [], src: `${o.paths.pencils}#/observed (${obs.source})`,
-    headline: obs.buildings === 0 ? `No building with two to four homes, ${yrs}` : `${formatCount(obs.buildings)} ${obs.buildings === 1 ? "building" : "buildings"} with two to four homes (${formatCount(obs.homes)} homes), ${yrs}`,
-    detail: o.area.kind === "municipality" ? null : `${formatCount(obs.places_with_any)} of ${formatCount(obs.places_total)} municipalities permitted at least one.`,
+    // D-395: an area with no municipality in the BPS is not an observed zero
+    headline: obs.covered === false ? `Not in the Building Permits Survey ${yrs}` : obs.buildings === 0 ? `No building with two to four homes, ${yrs}` : `${formatCount(obs.buildings)} ${obs.buildings === 1 ? "building" : "buildings"} with two to four homes (${formatCount(obs.homes)} homes), ${yrs}`,
+    detail: o.area.kind === "municipality" || obs.covered === false ? null : `${formatCount(obs.places_with_any)} of ${formatCount(obs.places_total)} municipalities permitted at least one.`,
     notes: [{ text: observedWhy(o.pIndex), src: `${o.paths.pencils.replace(/pencils\/.*$/, "pencils/index.json")}#/registration` }],
   };
   const bq: Trio | null = o.built ? { p10: o.built.q[0], p50: o.built.q[1], p90: o.built.q[2] } : b.likely_built.homes;

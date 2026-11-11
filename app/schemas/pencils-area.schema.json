@@ -30,6 +30,7 @@
         "homes",
         "places_with_any",
         "places_total",
+        "covered",
         "source"
       ],
       "additionalProperties": false,
@@ -49,10 +50,14 @@
         },
         "places_total": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 0
         },
         "source": {
           "$ref": "common.schema.json#/$defs/source"
+        },
+        "covered": {
+          "type": "boolean",
+          "description": "D-395: false where no municipality of the area is in the Building Permits Survey 2021 to 2025; the screen then says \"Not in the Building Permits Survey 2021 to 2025\" instead of a count."
         }
       }
     },

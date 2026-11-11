@@ -76,18 +76,19 @@
           "$ref": "common.schema.json#/$defs/trio"
         },
         "homes": {
-          "$ref": "common.schema.json#/$defs/trio"
+          "$ref": "common.schema.json#/$defs/trio",
+          "description": "Homes the bill adds (D-391: HB 2186 and SB 1346 one ADU per lot; HB 2185 the building section 602(d) allows less the existing house): the headline."
         },
         "source": {
           "$ref": "common.schema.json#/$defs/source"
         },
-        "homes_added": {
-          "$ref": "common.schema.json#/$defs/trio",
-          "description": "D-387 (queued for the app): homes the bill adds over five years in this area, the headline; homes above stays as the gross detail. Optional until the funnel writes it."
-        },
         "note": {
           "type": "string",
-          "description": "D-387: a plain note beside the figures (for example how added homes were shared to the area). Optional."
+          "description": "Optional plain note shown under Unlocked; without it the lots note in the source is shown."
+        },
+        "homes_gross": {
+          "$ref": "common.schema.json#/$defs/trio",
+          "description": "D-395: homes in all, including the existing house (lane U/F); shown as the detail."
         }
       }
     },
@@ -237,6 +238,10 @@
                   "$ref": "#/$defs/step"
                 }
               }
+            },
+            "homes_gross": {
+              "$ref": "common.schema.json#/$defs/trio",
+              "description": "D-395: homes in all, including the existing house (lane U/F); shown as the detail."
             }
           }
         },

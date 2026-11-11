@@ -178,11 +178,13 @@ def build_areas(rows: list[dict], munis: dict[str, str], county_names: dict[str,
     areas: dict = {}
 
     def put(kind, aid, nm, b, h, anyn, tot, note=""):
+        # D-395: covered is false where no municipality of the area is in the BPS 2021 to 2025 (the screen says so);
+        # places_total counts the covered municipalities only, so it can be 0
         areas[(kind, aid)] = {"schema_version": "f5-pencils-1", "kind": kind, "id": aid, "name": nm,
-                              "observed": {"buildings": b, "homes": h, "places_with_any": anyn, "places_total": max(1, tot),
+                              "observed": {"buildings": b, "homes": h, "places_with_any": anyn, "places_total": tot, "covered": tot > 0,
                                            "source": f"pencils/{kind}/{aid}.json#/observed: {SRC}{note}"}}
     for m in munis:
-        put("municipality", m, munis[m], part[m][0], part[m][1], int(anyb[m]), 1, "" if covered[m] else f"; {NOT_COVERED}")
+        put("municipality", m, munis[m], part[m][0], part[m][1], int(anyb[m]), int(covered[m]), "" if covered[m] else f"; {NOT_COVERED}")
     counties = sorted({m[:5] for m in munis})
     for c in counties:
         ms = [m for m in munis if m[:5] == c]
