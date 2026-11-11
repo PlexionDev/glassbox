@@ -40,6 +40,10 @@ RUNS = {  # --run <name>: evidence file, raw folder, guard basis, release archiv
              "D-363 phase 1 parcel copy search (Paul, 2026-11-08): terms, licence, disclaimer and metadata pages only", "parcel_terms"),
     "d389": (ROOT / "validation/parcel_terms/evidence_d389.json", ROOT / "outputs/parcel_terms_d389/raw",
              "D-389 E-192 host check (coordinator, 2026-11-10): terms, licence, disclaimer and metadata pages only", "parcel_terms"),
+    # Coordinator ruling after D-396 (item 15): Kansas tax rate pages for the fiscal calculation; terms and disclaimer
+    # pages read first, before any host is recorded
+    "ks_rates": (ROOT / "validation/fiscal/ks_rates_terms_evidence.json", ROOT / "outputs/fiscal_terms/raw",
+                 "Item 15 after D-396 (coordinator): Kansas Department of Revenue terms, disclaimer and policy pages only", "terms_hunt"),
 }
 
 

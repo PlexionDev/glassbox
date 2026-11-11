@@ -13,6 +13,7 @@
 import { useEffect, useMemo, useState, type ReactElement } from "react";
 import type { Economy } from "../../../lib/answers.ts";
 import { fetchReader } from "../../../lib/loader.ts";
+import { scenarioFor } from "../../../lib/fiscal.ts";
 import { parseLevers } from "../../../lib/levers.ts";
 import { checkDoc, bodyHtml, docCsvs, docHtml, figuresOf } from "../../../lib/outputs/doc.ts";
 import { chartImageFor, DOC_KINDS, f5Paths, generate, makeCtx, TRACKED_BILLS, type Bundles, type DocKind, type F5Docs, type OutView } from "../../../lib/outputs/generate.ts";
@@ -58,11 +59,17 @@ export function OutputsPage() {
   const [place, setPlace] = useState<unknown>(null);
   const [err, setErr] = useState<string | null>(null);
   const [f5, setF5] = useState<F5Docs | null | undefined>(undefined);
+  // D-402: a district's public budgets come from the scenario's district file
+  const [fd, setFd] = useState<Record<string, unknown> | null | undefined>(view.geo.kind === "house" || view.geo.kind === "senate" ? undefined : null);
   useEffect(() => {
     const r = fetchReader(`${BASE}bundles`);
     const pa = (f: string) => r.json(`pa/${f}`);
     Promise.all([pa("workspace.json"), pa("history.json"), pa("answers.json"), r.json("accuracy.json"), pa("levers.json"), pa("bills.json"), pa("places/state/42.json"), pa("fiscal.json"), pa("districts/draws.json")])
-      .then(([ws, hist, ans, acc, lv, bills, stplace, fiscal, pair]) => setBase({ ws, hist, ans, acc, lv, bills, stplace, fiscal, pair } as Base)).catch((e: unknown) => setErr(String(e)));
+      .then(([ws, hist, ans, acc, lv, bills, stplace, fiscal, pair]) => {
+        setBase({ ws, hist, ans, acc, lv, bills, stplace, fiscal, pair } as Base);
+        const key = view.geo.kind === "house" || view.geo.kind === "senate" ? scenarioFor(fiscal as never, view.policy)?.key : null;
+        if (key) pa(`fiscal_districts/${key}.json`).then((x) => setFd({ [key]: x })).catch(() => setFd(null)); else setFd(null);
+      }).catch((e: unknown) => setErr(String(e)));
     pa(placeFile(view.geo)).then(setPlace).catch((e: unknown) => setErr(String(e)));
     // D-392: the freeze-5 funnel files for the area, when they are in the build (absent: the legacy funnel lines)
     const fp = f5Paths(view.geo);
@@ -75,15 +82,15 @@ export function OutputsPage() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const built = useMemo(() => {
-    if (!base || !place || !docKind || wv.state !== "PA" || f5 === undefined) return null;
-    const b: Bundles = { ...base, place, lit: lit as Bundles["lit"], traps: traps as Bundles["traps"], ...(f5 ? { f5 } : {}) };
+    if (!base || !place || !docKind || wv.state !== "PA" || f5 === undefined || fd === undefined) return null;
+    const b: Bundles = { ...base, place, lit: lit as Bundles["lit"], traps: traps as Bundles["traps"], ...(f5 ? { f5 } : {}), ...(fd ? { fiscalDistricts: fd } : {}) };
     try {
       const c = makeCtx(b, view);
       const d = generate(c, docKind);
       const problems = checkDoc(d, c.r, { yours: c.yours });
       return { d, c, problems, figures: figuresOf(d).length };
     } catch (e) { return { error: String(e) } as const; }
-  }, [base, place, docKind, f5]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [base, place, docKind, f5, fd]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const q = (over: Record<string, string | null>) => {
     const p = new URLSearchParams(search);

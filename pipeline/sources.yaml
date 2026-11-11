@@ -2212,6 +2212,27 @@ sources:
       Local realty transfer tax rates above 1 percent (home rule places) are not listed, so the 1 percent default
       applies everywhere and leans low there; local earned income taxes are not used.
 
+  - id: fiscal_ks_tax_rates
+    name: Kansas Department of Revenue tax pages (state sales and use tax, individual income tax rates) for the fiscal calculation
+    publisher: State of Kansas, Department of Revenue
+    fiscal_only: true
+    url: https://www.ksrevenue.gov/taxindex.html
+    files: "Kansas Department of Revenue tax pages (HTML), as listed in pipeline/fiscal_fetch.py STATE_FILES 20"
+    license: Public government record; statutory tax rates are facts of law (K.S.A. 79-3603, 79-32,110), stated with citation
+    license_status: conditional-documented
+    conditions: >-
+      The Terms of Service page sets no restriction on reading or automated access and notes that some information may
+      be protected by copyright; only the published statutory rates are used, each cited to its page and statute
+      (validation/fiscal/ks_rates_terms_evidence.json).
+    terms_url: https://www.ksrevenue.gov/termsofservice.html
+    version: "Pages as read 2026-11-11"
+    access_date: 2026-11-11
+    access_method: http_download
+    cleaning: >-
+      Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.yaml state 20).
+    limitations: >-
+      Local sales tax rates and any local transfer charges are not read; Kansas levies no state real estate transfer tax.
+
   - id: fiscal_pa_school_millage
     name: Pennsylvania Department of Education, school district real estate tax rates 2025-26 (mills), for a cross-check of the school share of property tax
     publisher: Commonwealth of Pennsylvania, Department of Education

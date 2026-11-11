@@ -19,7 +19,7 @@ import { formatCount } from "./stats.ts";
 export type Q3 = [number, number, number];
 export interface Range { p10: number; p50: number; p90: number }
 /** A figure as stored: its P10, P50 and P90 and the pointer of the {p10, p50, p90} object in the bundle. */
-export interface FCite { ptr: string; q: Q3 }
+export interface FCite { ptr: string; q: Q3; /** D-402: a district figure lives in its own file */ file?: string; src?: "fiscald" }
 export type LevelId = "state" | "county" | "municipality" | "school_district";
 export const LEVELS: { id: LevelId; label: string }[] = [
   { id: "state", label: "State government" },
@@ -105,6 +105,7 @@ export const LINES: { level: LevelId; kind: "one_time" | "revenue" | "costs"; ke
   { level: "county", kind: "costs", key: "services_for_residents", label: "Services for residents", rate: false },
   { level: "municipality", kind: "one_time", key: "permit_connection_and_impact_fees", label: "Permit, connection and impact fees", rate: false },
   { level: "municipality", kind: "one_time", key: "fees_at_the_benchmark_level_after_the_cut", label: "Fees at the benchmark level after the cut", rate: false },
+  { level: "municipality", kind: "one_time", key: "fees_at_the_county_level_after_the_cut", label: "Fees at each county's documented level after the cut", rate: false },
   { level: "municipality", kind: "one_time", key: "fees_given_up_on_current_law_homes", label: "Fees given up on current-law homes", rate: false },
   { level: "municipality", kind: "one_time", key: "local_sales_tax_on_materials", label: "Local sales tax on materials", rate: false },
   { level: "municipality", kind: "revenue", key: "property_tax", label: "Property tax", rate: false },
@@ -147,14 +148,12 @@ export function parseFiscal(x: unknown): FiscalBundle {
 
 /** The fiscal scenario a workspace or state-page policy reads (null: no fiscal figures for it). */
 export function scenarioFor(b: FiscalBundle, policy: string): { key: string; note: string | null } | null {
-  const MAP: Record<string, string> = { current: "current_law", adu: "adu_benchmark", middle: "missing_middle_benchmark", parking: "parking_benchmark", tod: "tod_benchmark", fees: "fee_benchmark", hb2186: "hb2186", sb1346: "sb1346", hb2185: "hb2185", hb2155: "parking_benchmark" };
+  const MAP: Record<string, string> = { current: "current_law", adu: "adu_benchmark", middle: "missing_middle_benchmark", parking: "parking_benchmark", tod: "tod_benchmark", fees: "fee_benchmark", hb2186: "hb2186", sb1346: "sb1346", hb2185: "hb2185", hb2155: "parking_benchmark", fees_documented: "fee_companion_documented_fees" };
   const key = MAP[policy] ?? (policy in b.scenarios ? policy : null);
   if (!key || !(key in b.scenarios)) return null;
   return { key, note: policy === "hb2155" ? "This bill uses the parking benchmark's run, so these are the parking benchmark's figures." : null };
 }
-export const unavailableWhy = (policy: string): string => policy === "fees_documented"
-  ? `${NA}: the fiscal figures cover current law, the five benchmarks and the bills with their own runs, not the fee cut on documented local fees`
-  : `${NA} for this policy`;
+export const unavailableWhy = (_policy: string): string => `${NA} for this policy`;
 
 // ---------------------------------------------------------------- the panel model
 
@@ -164,9 +163,11 @@ export interface Reading { id: "net_new" | "gross"; label: string; plain: string
 export interface LineRow { level: LevelId; kind: "one_time" | "revenue" | "costs"; label: string; cell: Cell }
 export interface SensRow { id: string; name: string; label: string; ptr: string; rows: { level: LevelId; label: string; revenue: Cell; costs: Cell }[] }
 export interface FiscalView {
-  ok: true; scenario: string; scenarioLabel: string; area: "state" | "county"; name: string; base: string;
+  ok: true; scenario: string; scenarioLabel: string; area: "state" | "county" | "district"; name: string; base: string;
   homes: FCite | null; readings: Reading[]; oneTime: { level: LevelId; label: string; cell: Cell }[];
   lines: LineRow[]; sensitivities: SensRow[]; ratesMissing: string | null; countyRangesNote: string | null;
+  /** D-402: a district's figures: the label and why district medians do not add to the county median */
+  districtNotes: string[] | null;
 }
 export type FiscalPick = FiscalView | { ok: false; why: string };
 
@@ -174,20 +175,35 @@ const fig = (c: FCite | null, why = NA): Cell => (c ? { fig: c } : { text: why }
 /** The stored note when the state has no published tax rates recorded (Indiana, Kansas), else null. */
 export const ratesMissing = (b: FiscalBundle): string | null => b.not_available.find((s) => /published tax rates/.test(s)) ?? null;
 
-export function fiscalView(b: FiscalBundle | null, policy: string, geo: { kind: string; id: string | null }, stateName: string): FiscalPick {
+export const districtFile = (abbr: string, key: string) => `app/public/bundles/${abbr}/fiscal_districts/${key}.json`;
+export function fiscalView(b: FiscalBundle | null, policy: string, geo: { kind: string; id: string | null }, stateName: string, areaName?: string, districts?: unknown): FiscalPick {
   if (!b) return { ok: false, why: `${NA} for ${stateName} (no fiscal figures are built for it)` };
-  if (geo.kind === "house" || geo.kind === "senate") return { ok: false, why: FISCAL_TEXT.district };
   const pick = scenarioFor(b, policy);
   if (!pick) return { ok: false, why: unavailableWhy(policy) };
   const s = b.scenarios[pick.key]!;
   const sp = `/scenarios/${esc(pick.key)}`;
+  // D-402: a House or Senate district reads its own block, built draw by draw from the run's district parts
+  const chamber = geo.kind === "house" ? "lower" : geo.kind === "senate" ? "upper" : null;
+  // the scenario names its district file; the caller loads it (districts) and passes it in
+  const hasDistricts = !!(s as { districts?: { file?: string } }).districts?.file;
+  if (chamber && !hasDistricts) return { ok: false, why: FISCAL_TEXT.district };
+  if (chamber && !districts) return { ok: false, why: "the district figures are loading" };
+  if (chamber && !((districts as Record<string, Record<string, unknown>>)[chamber]?.[geo.id!])) return { ok: false, why: FISCAL_TEXT.district };
   const county = geo.kind === "county" && geo.id ? geo.id : null;
   if (geo.kind === "county" && (!county || !(county in s.counties))) return { ok: false, why: `${NA} for this county` };
-  const base = county ? `${sp}/counties/${esc(county)}` : `${sp}/state`;
-  const name = county ? String(s.counties[county]!.name ?? county) : b.state_name;
+  const local = county ? `${sp}/counties/${esc(county)}` : chamber ? `/${chamber}/${esc(geo.id!)}` : null;
+  const base = local ?? `${sp}/state`;
+  const dfile = chamber ? districtFile(b.state_fips === "42" ? "pa" : b.state_fips, pick.key) : null;
+  /** a figure of this area: from the district file for a district, else the bundle */
+  const C = (ptr: string): FCite | null => {
+    if (!chamber || !ptr.startsWith(base)) return cite(b, ptr);
+    const c = cite(districts as FiscalBundle, ptr);
+    return c ? { ...c, file: dfile!, src: "fiscald" } : null;
+  };
+  const name = county ? String(s.counties[county]!.name ?? county) : chamber ? areaName ?? `${geo.kind === "house" ? "State House" : "State Senate"} District ${Number(geo.id)}` : b.state_name;
   const noRates = ratesMissing(b);
   const statePresent = LINES.some((l) => l.level === "state" && has(b, `${sp}/state/${l.kind === "one_time" ? "one_time_five_year" : "annual_revenue_at_build_out"}/state/${l.key}`));
-  const stateRevenueCell = (ptr: string): Cell => (statePresent ? fig(cite(b, ptr)) : { text: `${NA} (no published state tax rates recorded)` });
+  const stateRevenueCell = (ptr: string): Cell => (statePresent ? fig(C(ptr)) : { text: `${NA} (no published state tax rates recorded)` });
   const def = String(get(b, `${sp}/state/by_attribution/default`) ?? "net_new") as "net_new" | "gross";
   const netNew = get(b, `${sp}/state/by_attribution/net_new`);
   const netNewApplies = typeof netNew === "object" && netNew !== null;
@@ -195,7 +211,7 @@ export function fiscalView(b: FiscalBundle | null, policy: string, geo: { kind: 
 
   // the stored blocks of each reading: the default reading is the top-level block; the other is by_attribution (state) or gross_reading (county)
   const readingPtr = (rid: "net_new" | "gross", what: "annual_revenue_at_build_out" | "annual_costs_at_build_out", l: LevelId): string =>
-    rid === def ? `${base}/${what}/${l}/total` : county ? `${base}/gross_reading/${what}/${l}` : `${sp}/state/by_attribution/${rid}/${what}/${l}`;
+    rid === def ? `${base}/${what}/${l}/total` : local ? `${base}/gross_reading/${what}/${l}` : `${sp}/state/by_attribution/${rid}/${what}/${l}`;
   const readings: Reading[] = (["net_new", "gross"] as const).map((rid) => {
     const applies = rid === "gross" || netNewApplies;
     const rows: LevelRow[] = LEVELS.map(({ id: l }) => {
@@ -203,9 +219,9 @@ export function fiscalView(b: FiscalBundle | null, policy: string, geo: { kind: 
       if (l === "state") return { level: l, label: lvLabel(l), revenue: stateRevenueCell(readingPtr(rid, "annual_revenue_at_build_out", l)), costs: { text: "not counted" }, net: { text: "no state net" } };
       return {
         level: l, label: lvLabel(l),
-        revenue: fig(cite(b, readingPtr(rid, "annual_revenue_at_build_out", l))),
-        costs: fig(cite(b, readingPtr(rid, "annual_costs_at_build_out", l))),
-        net: fig(cite(b, rid === def ? `${base}/annual_net_by_level_at_build_out/${l}` : county ? `${base}/gross_reading/annual_net_at_build_out/${l}` : `${sp}/state/by_attribution/${rid}/annual_net_at_build_out/${l}`)),
+        revenue: fig(C(readingPtr(rid, "annual_revenue_at_build_out", l))),
+        costs: fig(C(readingPtr(rid, "annual_costs_at_build_out", l))),
+        net: fig(C(rid === def ? `${base}/annual_net_by_level_at_build_out/${l}` : local ? `${base}/gross_reading/annual_net_at_build_out/${l}` : `${sp}/state/by_attribution/${rid}/annual_net_at_build_out/${l}`)),
       };
     });
     return {
@@ -218,17 +234,18 @@ export function fiscalView(b: FiscalBundle | null, policy: string, geo: { kind: 
   const oneTime = LEVELS.map(({ id: l }) => {
     const ptr = `${base}/one_time_five_year/${l}/total`;
     const comps = Object.keys((get(b, `${sp}/state/one_time_five_year/${l}`) ?? {}) as object).filter((k) => k !== "total");
-    const cell: Cell = l === "state" ? stateRevenueCell(ptr) : comps.length ? fig(cite(b, ptr)) : { text: "none counted" };
+    const cell: Cell = l === "state" ? stateRevenueCell(ptr) : comps.length ? fig(C(ptr)) : { text: "none counted" };
     return { level: l, label: lvLabel(l), cell };
   });
-  const lines: LineRow[] = county ? [] : LINES.map((x) => {
+  const lines: LineRow[] = local ? [] : LINES.map((x) => {
     const block = x.kind === "one_time" ? "one_time_five_year" : x.kind === "revenue" ? "annual_revenue_at_build_out" : "annual_costs_at_build_out";
-    const c = cite(b, `${sp}/state/${block}/${x.level}/${esc(x.key)}`);
-    const optional = /fees_at_the_benchmark|fees_given_up/.test(x.key);
+    const c = C(`${sp}/state/${block}/${x.level}/${esc(x.key)}`);
+    const optional = /fees_at_the_benchmark|fees_at_the_county_level|fees_given_up/.test(x.key);
     if (!c && optional) return null;
     if (!c && x.key === "permit_connection_and_impact_fees" && has(b, `${sp}/state/${block}/${x.level}/fees_given_up_on_current_law_homes`)) return null;
     if (!c && x.level === "county" && x.key === "local_sales_tax_on_materials" && !has(b, `${sp}/state/${block}/municipality/local_sales_tax_on_materials`)) return { level: x.level, kind: x.kind, label: x.label, cell: { text: `${NA} (no local sales tax rate recorded)` } };
-    return { level: x.level, kind: x.kind, label: x.label, cell: c ? { fig: c } : { text: x.rate && noRates ? `${NA} (no published tax rate recorded)` : NA } };
+    // item 15: a state with recorded rates but none for this tax (Kansas levies no real estate transfer tax read here)
+    return { level: x.level, kind: x.kind, label: x.label, cell: c ? { fig: c } : { text: x.rate && noRates ? `${NA} (no published tax rate recorded)` : x.rate ? "not counted (no rate is recorded for this tax in this state)" : NA } };
   }).filter((x): x is LineRow => !!x);
   const sensitivities: SensRow[] = SENSITIVITIES.filter((x) => has(b, `${sp}/state/sensitivities/${x.id}`)).map((x) => {
     const p = `${sp}/state/sensitivities/${x.id}`;
@@ -236,14 +253,16 @@ export function fiscalView(b: FiscalBundle | null, policy: string, geo: { kind: 
       id: x.id, name: x.name, label: String(get(b, `${p}/label`)), ptr: p,
       rows: LEVELS.map(({ id: l }) => ({
         level: l, label: lvLabel(l),
-        revenue: l === "state" ? stateRevenueCell(`${p}/annual_revenue_at_build_out/${l}`) : fig(cite(b, `${p}/annual_revenue_at_build_out/${l}`)),
-        costs: l === "state" ? { text: "not counted" } : fig(cite(b, `${p}/annual_costs_at_build_out/${l}`)),
+        revenue: l === "state" ? stateRevenueCell(`${p}/annual_revenue_at_build_out/${l}`) : fig(C(`${p}/annual_revenue_at_build_out/${l}`)),
+        costs: l === "state" ? { text: "not counted" } : fig(C(`${p}/annual_costs_at_build_out/${l}`)),
       })),
     };
   });
   return {
-    ok: true, scenario: pick.key, scenarioLabel: s.label, area: county ? "county" : "state", name, base,
-    homes: cite(b, `${base}/homes_five_year`), readings, oneTime, lines, sensitivities, ratesMissing: noRates,
+    ok: true, scenario: pick.key, scenarioLabel: s.label, area: county ? "county" : chamber ? "district" : "state", name, base,
+    homes: C(`${base}/homes_five_year`), readings, oneTime, lines, sensitivities, ratesMissing: noRates,
+    districtNotes: chamber ? [`Figures ${String(get(b, `${sp}/districts/label`) ?? "")}, draw by draw, with each county's own revenue and cost rates.`, String(get(b, `${sp}/districts/medians_note`) ?? ""),
+      "Line-by-line amounts and the sensitivities are computed statewide only."].filter((x) => x && !/Figures ,/.test(x)) : null,
     countyRangesNote: county ? "County ranges come from the county's own range of homes, so county ranges do not add up to the state range. Line-by-line amounts and the sensitivities are computed statewide only." : null,
   };
 }

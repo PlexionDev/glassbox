@@ -223,7 +223,8 @@ test("district documents say plainly what is and is not available at district le
   for (const geo of [GEOS[2]!, GEOS[3]!]) {
     const t = visible(docHtml(build(geo, "hb2185", "report").d, CSS));
     assert.match(t, /What a district document has, and what it does not/);
-    assert.match(t, /Available for this district:/); assert.match(t, /Not available for a district: eligible lots/);
+    assert.match(t, /Available for this district:/); assert.match(t, /Counted for the state or the county, not for a district: the split of added homes by building type/);
+    assert.match(t, /Public budgets for a district are shared from the county by the district's share of added homes/);
     assert.match(visible(docHtml(build(geo, "hb2185", "memo").d, CSS)), /what a district document has and does not have/);
   }
   assert.doesNotMatch(visible(docHtml(build(GEOS[1]!, "hb2185", "report").d, CSS)), /What a district document has/);

@@ -12,7 +12,7 @@
  * Run:  node app/scripts/build-fiscal.ts [--check]   (--check: fail if a committed bundle differs from a fresh build)
  */
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -46,6 +46,18 @@ export function buildFiscal(fips: string): Json {
 
 export const bundlePath = (abbr: string) => join(ROOT, "app", "public", "bundles", abbr, "fiscal.json");
 
+/** D-402: each scenario's district file (validation/fiscal/districts_<fips>/<scenario>.json), copied whole with its
+ *  source's SHA-256 to app/public/bundles/<abbr>/fiscal_districts/<scenario>.json (checked by the Rules Gate). */
+export function districtBundles(fips: string): { name: string; text: string }[] {
+  const doc = JSON.parse(readFileSync(join(ROOT, `validation/fiscal/fiscal_${fips}.json`), "utf8")) as { scenarios: Record<string, { districts?: { file?: string } }> };
+  return Object.entries(doc.scenarios).filter(([, s]) => s.districts?.file).map(([key, s]) => {
+    const src = s.districts!.file!;
+    const buf = readFileSync(join(ROOT, src));
+    const body = JSON.parse(buf.toString("utf8")) as Json;
+    return { name: `${key}.json`, text: JSON.stringify({ _bundle: { about: "District public budgets (D-402): a copy of the district file at the same JSON Pointers, values as stored.", decision: "D-402", source: { path: src, sha256: createHash("sha256").update(buf).digest("hex") } }, ...body }) + "\n" };
+  });
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const check = process.argv.includes("--check");
   const bad: string[] = [];
@@ -55,6 +67,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (check) { if (!existsSync(out) || readFileSync(out, "utf8") !== text) bad.push(out); continue; }
     writeFileSync(out, text);
     console.log(`wrote app/public/bundles/${s.abbr}/fiscal.json (${Math.round(text.length / 1024)} KB) from validation/fiscal/fiscal_${s.fips}.json`);
+  }
+  for (const s of FISCAL_BUNDLES) for (const d of districtBundles(s.fips)) {
+    const out = join(ROOT, "app", "public", "bundles", s.abbr, "fiscal_districts", d.name);
+    if (check) { if (!existsSync(out) || readFileSync(out, "utf8") !== d.text) bad.push(out); continue; }
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, d.text);
   }
   if (check) {
     if (bad.length) { console.error(`fiscal bundles differ from a fresh build: ${bad.join(", ")}; rerun node app/scripts/build-fiscal.ts`); process.exit(1); }

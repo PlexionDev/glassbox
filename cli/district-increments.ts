@@ -251,6 +251,11 @@ export function districtIncrements(a: {
   /** Optional: receives each district's five-year draws (after the split; not rounded) for paired comparisons across
    *  runs on the same draws (build-bundles, D-271). Read only; never changes a figure. */
   drawsSink?: (ch: Chamber, scenario: string, district: string, v: Float64Array) => void;
+  // READ-ONLY-SINK (D-402; cli/run.ts leaves this block out of the run ID, so adding it changes no run ID)
+  /** each district's five-year draws from each of its county parts (they add to the district draw by draw), for the
+   *  district public budgets (pipeline/fiscal.py). Never changes a figure. */
+  partSink?: (ch: Chamber, scenario: string, district: string, county: string, v: Float64Array) => void;
+  // END-READ-ONLY-SINK
   /** D-388: the run's opt-out (absent: none). In counties with an opted-out town, the scenarios the exclusions reach are
    *  shared by `optOut.outside` (opted-out towns at the floor share) instead of the ACS or outside-place shares; in a
    *  county that also holds a reached basis place, the inside component keeps the basis places' own shares and the two
@@ -507,6 +512,9 @@ export function districtIncrements(a: {
           const w = randomShare[k]!.get(`${di}|${p.county}`);
           if (w) for (let d = 0; d < a.draws; d++) v[d]! += w[d]! * t[d]!;
           else for (let d = 0; d < a.draws; d++) v[d]! += p.share * t[d]!;
+          // READ-ONLY-SINK (D-402: the same products, recomputed for the part dump; v is not touched)
+          if (a.partSink) a.partSink(ch, s.id, x.district, p.county, Float64Array.from({ length: a.draws }, (_, d) => (w ? w[d]! : p.share) * t[d]!));
+          // END-READ-ONLY-SINK
         }
         for (let d = 0; d < a.draws; d++) stateSum[k]![d]! += v[d]!;
         a.drawsSink?.(ch, s.id, x.district, v);

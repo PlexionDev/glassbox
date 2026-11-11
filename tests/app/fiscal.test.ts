@@ -115,8 +115,18 @@ test("both readings are shown for every local level; the state shows revenue onl
   assert.match(cl.readings.find((r) => r.id === "net_new")!.note ?? "", /^not applied/);
 });
 
-test("Indiana and Kansas: lines without published rates read not available; Oklahoma, New Hampshire and districts read not available", () => {
-  for (const abbr of ["in", "ks"]) {
+test("Indiana: lines without published rates read not available; Kansas reads its recorded rates (item 15); Oklahoma and New Hampshire read not available; districts and the documented-fee cut have their own figures (D-402)", () => {
+  {
+    const v = ok(fiscalView(bundle("ks"), "current", STATE, "Kansas"));
+    assert.equal(v.ratesMissing, null);
+    for (const key of ["sales", "income"]) {
+      const l = v.lines.find((x) => x.level === "state" && x.label.toLowerCase().startsWith(key))!;
+      assert.ok(l && "fig" in l.cell, `ks ${key}`);
+    }
+    const rt = v.lines.find((x) => x.level === "state" && /transfer/i.test(x.label))!;
+    assert.ok(rt && "text" in rt.cell && /^not counted/.test(rt.cell.text));
+  }
+  for (const abbr of ["in"]) {
     const v = ok(fiscalView(bundle(abbr), "current", STATE, abbr));
     assert.ok(v.ratesMissing);
     for (const key of ["sales_use_tax_on_materials", "income_tax_on_construction_wages", "realty_transfer_tax_on_resales"]) {
@@ -135,11 +145,18 @@ test("Indiana and Kansas: lines without published rates read not available; Okla
     assert.ok(!v.ok && v.why === `not available for ${name} (no fiscal figures are built for it)`);
   }
   for (const kind of ["house", "senate"]) {
-    const v = fiscalView(bundle("pa"), "hb2186", { kind, id: "012" }, "Pennsylvania");
-    assert.ok(!v.ok && v.why === "not available for districts (counted by county)");
+    assert.equal((fiscalView(bundle("pa"), "hb2186", { kind, id: "012" }, "Pennsylvania") as { why?: string }).why, "the district figures are loading");
+    const dfile = JSON.parse(readFileSync(join(ROOT, "app/public/bundles/pa/fiscal_districts/hb2186.json"), "utf8"));
+    const v = ok(fiscalView(bundle("pa"), "hb2186", { kind, id: "012" }, "Pennsylvania", undefined, dfile));
+    assert.ok(v.readings[0]!.rows.some((x) => "fig" in x.revenue && x.revenue.fig.file === "app/public/bundles/pa/fiscal_districts/hb2186.json"));
+    assert.equal(v.area, "district");
+    assert.ok(v.homes && v.readings.every((r) => r.rows.some((x) => "fig" in x.revenue)));
+    assert.ok(v.districtNotes!.some((t) => /shared from the county by the district's share of added homes/.test(t)));
+    assert.ok(v.districtNotes!.some((t) => /District medians do not add up to the county median/.test(t)));
   }
-  const v = fiscalView(bundle("pa"), "fees_documented", STATE, "Pennsylvania");
-  assert.ok(!v.ok && /^not available/.test(v.why));
+  const v = ok(fiscalView(bundle("pa"), "fees_documented", STATE, "Pennsylvania"));
+  assert.equal(v.scenario, "fee_companion_documented_fees");
+  assert.ok(v.lines.some((x) => /documented level after the cut/.test(x.label) && "fig" in x.cell));
   assert.equal(scenarioFor(bundle("pa"), "hb2155")!.key, "parking_benchmark");
 });
 
@@ -172,9 +189,9 @@ test("the district report and research paper include the Public budgets section 
     const html = docHtml(d, CSS);
     const t = text(html);
     assert.match(html, /<h2>Public budgets<\/h2>/, `${kind} ${geo.kind}: section`);
-    const fis = figuresOf(d).filter((n) => n.src === "fiscal");
+    const fis = figuresOf(d).filter((n) => n.src === "fiscal" || n.src === "fiscald");
     for (const n of fis) assert.doesNotMatch(n.ptr, /sum_across_levels/);
-    if (geo.kind === "house" || geo.kind === "senate") { assert.match(t, /not available for districts \(counted by county\)/); assert.equal(fis.length, 0); continue; }
+    if (geo.kind === "house" || geo.kind === "senate") { assert.match(t, /shared from the county by the district's share of added homes/); assert.ok(fis.length > 10, `${kind} ${geo.kind}: ${fis.length}`); continue; }
     assert.ok(fis.length > 20, `${kind} ${geo.kind}: ${fis.length} fiscal figures`);
     assert.match(t, /new residents only/i);
     assert.match(t, /every occupant counted/i);

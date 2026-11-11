@@ -12,7 +12,9 @@
  * Inputs: the bundle (null when the state has none), the policy, the area, and whether your assumptions are on.
  */
 import { plainCodes } from "../../lib/plain.ts";
-import { FISCAL_TEXT, LEVELS, closureRows, exactWords, fiscalView, isMiddle, marketValueSchool, paramValue, dollars, signRows, signSentence, type Cell, type FiscalBundle, type Reading } from "../../lib/fiscal.ts";
+import { useEffect, useState } from "react";
+import { fetchReader } from "../../lib/loader.ts";
+import { FISCAL_TEXT, LEVELS, closureRows, districtFile, exactWords, fiscalView, scenarioFor, isMiddle, marketValueSchool, paramValue, dollars, signRows, signSentence, type Cell, type FiscalBundle, type Reading } from "../../lib/fiscal.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { Fig, PanelSources } from "./workspace/Sources.tsx";
 
@@ -21,7 +23,7 @@ const pct = (v: number) => `${(100 * v).toFixed(1)}%`;
 
 function CellView({ c, file }: { c: Cell; file: string }) {
   if ("text" in c) return <span className="fiscal-na">{c.text}</span>;
-  const src = `${file}#${c.fig.ptr} (${exactWords(c.fig)})`;
+  const src = `${c.fig.file ?? file}#${c.fig.ptr} (${exactWords(c.fig)})`;
   return <Fig src={src}><strong>{dollars(c.fig.q[1])}</strong><span className="fiscal-range">{dollars(c.fig.q[0])} to {dollars(c.fig.q[2])}</span></Fig>;
 }
 
@@ -45,11 +47,21 @@ function ReadingTable({ r, file }: { r: Reading; file: string }) {
   );
 }
 
-export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, loadError }: {
+export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, loadError, areaName }: {
   b: FiscalBundle | null; file: string; stateName: string; policy: string; geo: { kind: string; id: string | null };
-  yours: boolean; economy: string; loadError?: string | null;
+  yours: boolean; economy: string; loadError?: string | null; areaName?: string;
 }) {
-  const v = fiscalView(b, policy, geo, stateName);
+  // D-402: a district's figures live in the scenario's district file, loaded when a district is in scope
+  const dkey = b && (geo.kind === "house" || geo.kind === "senate") ? scenarioFor(b, policy)?.key ?? null : null;
+  const dpath = dkey && (b!.scenarios[dkey] as { districts?: { file?: string } } | undefined)?.districts?.file ? districtFile(b!.state_fips === "42" ? "pa" : b!.state_fips, dkey) : null;
+  const [dd, setDd] = useState<{ path: string; data: unknown } | null>(null);
+  useEffect(() => {
+    if (!dpath) return;
+    let live = true;
+    fetchReader(`${import.meta.env.BASE_URL}bundles`).json(dpath.replace(/^app\/public\/bundles\//, "")).then((x) => { if (live) setDd({ path: dpath, data: x }); }).catch(() => { if (live) setDd({ path: dpath, data: null }); });
+    return () => { live = false; };
+  }, [dpath]);
+  const v = fiscalView(b, policy, geo, stateName, areaName, dd && dd.path === dpath ? dd.data ?? undefined : undefined);
   const flags = <>
     {yours && <p className="fiscal-flag" data-fiscal-yours="true">{FISCAL_TEXT.yours}</p>}
     {economy !== "typical" && <p className="fiscal-flag" data-fiscal-economy="true">{FISCAL_TEXT.economy}</p>}
@@ -73,7 +85,7 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
     <div className="fiscal-panel" data-fiscal="ok" data-fiscal-scenario={v.scenario} data-fiscal-area={v.area}>
       <p className="fiscal-lead">{FISCAL_TEXT.headline}</p>
       {flags}
-      {v.homes && <p>These amounts rest on <Fig src={`${file}#${v.homes.ptr} (${exactWords(v.homes).replace(" dollars", " homes")})`}><strong>{formatCount(v.homes.q[1])}</strong> homes (80% range {formatCount(v.homes.q[0])} to {formatCount(v.homes.q[2])})</Fig> in {v.name} over five years ({words(v.scenarioLabel)}), drawn from the run's stored range, so they can differ slightly from the headline.</p>}
+      {v.homes && <p>These amounts rest on <Fig src={`${v.homes.file ?? file}#${v.homes.ptr} (${exactWords(v.homes).replace(" dollars", " homes")})`}><strong>{formatCount(v.homes.q[1])}</strong> homes (80% range {formatCount(v.homes.q[0])} to {formatCount(v.homes.q[2])})</Fig> in {v.name} over five years ({words(v.scenarioLabel)}), drawn from the run's stored range, so they can differ slightly from the headline.</p>}
       {isMiddle(b, v.scenario) && <p className="fiscal-flag" data-fiscal-middle="true">{FISCAL_TEXT.middle}</p>}
       <p>{FISCAL_TEXT.levels} {FISCAL_TEXT.state}</p>
       <p className="ws-note" data-fiscal-range="assumptions">{FISCAL_TEXT.rangeNote}</p>
@@ -81,6 +93,7 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
       <p className="ws-note">{FISCAL_TEXT.readings}</p>
       <div className="fiscal-readings">{v.readings.map((r) => <ReadingTable key={r.id} r={r} file={file} />)}</div>
       {v.countyRangesNote && <p className="ws-note">{v.countyRangesNote}</p>}
+      {v.districtNotes?.map((t) => <p key={t} className="ws-note" data-fiscal-district="1">{t}</p>)}
 
       <h3>The sign of each local net across the assumed share</h3>
       <p className="ws-note">{FISCAL_TEXT.signLead}{share ? ` Assumed share: ${share}.` : ""}</p>
@@ -170,7 +183,7 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
 
       <PanelSources panel="fiscal" lines={[
         `Public budgets: ${file} (a pruned copy of ${b._bundle.source.path} at the same JSON Pointers, SHA-256 ${b._bundle.source.sha256}), built by node app/scripts/build-fiscal.ts`,
-        `This area: ${file}#${v.base}`,
+        `This area: ${v.homes?.file ?? file}#${v.base}`,
         `Homes: ${hs.file}#${hs.pointer} (run ${hs.run_id}); ${words(hs.note ?? "")}`,
         `Calculation: pipeline/fiscal.py with pipeline/fiscal_assumptions.yaml; rebuild: ${b.built_by}`,
         `Method record: ${b.decision} (fiscal method and its two reviews), D-357 (this panel)`,

@@ -1,0 +1,33 @@
+{
+ "what": "KS_RATES reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_ks_tax_rates": [
+   {
+    "url": "https://www.ksrevenue.gov/",
+    "accessed_utc": "2026-11-11T12:15:53Z",
+    "verdict": "read",
+    "bytes": 39733,
+    "sha256": "ecbf3978c01b36ce383abc8e537592760bb96187ebd008708c62a7c318e99280"
+   },
+   {
+    "url": "https://www.ksrevenue.gov/disclaimer.html",
+    "accessed_utc": "2026-11-11T12:15:55Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.ksrevenue.org/404.html: host www.ksrevenue.org has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   },
+   {
+    "url": "https://www.ksrevenue.gov/privacy.html",
+    "accessed_utc": "2026-11-11T12:15:55Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.ksrevenue.org/404.html: host www.ksrevenue.org has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   },
+   {
+    "url": "https://www.ksrevenue.gov/termsofservice.html",
+    "accessed_utc": "2026-11-11T12:16:06Z",
+    "verdict": "read",
+    "bytes": 17844,
+    "sha256": "7549bf55c964d864ac07da8c6dac117a07d6610c685e2caa83d64e7a30a86e72"
+   }
+  ]
+ }
+}

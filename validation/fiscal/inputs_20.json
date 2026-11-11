@@ -15313,10 +15313,42 @@
    "file": "EC2223BASIC.zip",
    "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
    "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 3004102,
+   "file": "ip25.pdf",
+   "sha256": "8cbc2ea8d4f877a0d57e1e008c203ec06aa087fb3d4ab7319d91c157ee628871",
+   "source": "fiscal_ks_tax_rates"
+  },
+  {
+   "bytes": 22712,
+   "file": "bustaxtypessales.html",
+   "sha256": "4b178bc59bbc47d790c96297e0e0a59fb39e3d32279f0a1b3e27c36c3614ea56",
+   "source": "fiscal_ks_tax_rates"
   }
  ],
- "rates": null,
- "rates_not_available": "not available: no published rates recorded for this state in pipeline/fiscal_rates.yaml",
+ "rates": {
+  "local_sales_tax": {},
+  "local_transfer_tax_split": null,
+  "rates": {
+   "personal_income_tax": {
+    "citation": "K.S.A. 79-32,110",
+    "label": "estimated",
+    "note": "Kansas taxes income at 5.2 percent up to $23,000 of taxable income (single filers; $46,000 joint) and 5.58 percent above; the upper rate is used for construction wages, so the line leans high for workers below the threshold.",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, 2025 Individual Income Tax booklet, Tax Computation Worksheet)",
+    "value": 0.0558
+   },
+   "sales_use_tax_state": {
+    "citation": "K.S.A. 79-3603",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; Kansas guidance on how contractors are taxed on materials was not read, and local sales taxes are not added.",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Sales (Retailers) page)",
+    "value": 0.065
+   }
+  }
+ },
+ "rates_built_by": "uv run --frozen python -m pipeline.fiscal_inputs --state 20 --rates-only",
+ "rates_not_available": null,
  "run": {
   "extract": "docs/generated/runs/ks.json",
   "full_run_sha256": "ad3b2683c798e955b79fa241143676c043b85951aecc8c473e4967a8e0b3be84",

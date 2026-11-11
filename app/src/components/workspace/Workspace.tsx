@@ -442,7 +442,7 @@ export function Workspace() {
         <section className="ws-card ws-fiscal" id="ws-fiscal" aria-labelledby="ws-fiscal-title">
           <h2 id="ws-fiscal-title" className="ws-h2">Public budgets for {name}{policyLabel ? `: ${policyLabel}` : ": current law"}</h2>
           <FiscalPanel b={st === "PA" ? fiscal : null} file="app/public/bundles/pa/fiscal.json" stateName={st === "PA" ? "Pennsylvania" : "New Hampshire"} policy={view.policy}
-            geo={view.geo} yours={yours} economy={view.economy} loadError={st === "PA" ? fiscalErr : null} />
+            geo={view.geo} yours={yours} economy={view.economy} loadError={st === "PA" ? fiscalErr : null} areaName={name} />
         </section>
 
         <section className="ws-card ws-map-card" aria-labelledby="ws-map-title">

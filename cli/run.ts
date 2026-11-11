@@ -3462,7 +3462,9 @@ async function main(): Promise<void> {
   }
   // D-241 (review): the district split and allocation live in cli/district-increments.ts; a change there changes outputs,
   // so the run ID hashes it too (model_code_sha256 stays the model/src hash the law pin and the freeze tag read).
-  runId.update("cli/district-increments.ts:").update(readFileSync("cli/district-increments.ts"));
+  // D-402: the read-only sink blocks (READ-ONLY-SINK to END-READ-ONLY-SINK) are left out, so a dump that changes no
+  // figure changes no run ID; the rest of the file is hashed byte for byte as before
+  runId.update("cli/district-increments.ts:").update(readFileSync("cli/district-increments.ts", "utf8").replace(/\n[^\n]*\/\/ READ-ONLY-SINK[\s\S]*?\/\/ END-READ-ONLY-SINK[^\n]*/g, ""));
   // Reproduce: everything needed to rerun this exact result (CLAUDE.md §18).
   const provenance = JSON.parse(readFileSync(`${DATA}/provenance.json`, "utf8")) as {
     mode: string;
@@ -3521,6 +3523,11 @@ async function main(): Promise<void> {
   // D-271: GLASSBOX_DISTRICT_DRAWS=<scenario ids> writes those scenarios' district draws beside the run file
   // (district_draws_<fips>.json), so two runs on the same draws can be compared draw by draw; no figure changes.
   const DISTRICT_DRAWS = new Set((process.env.GLASSBOX_DISTRICT_DRAWS ?? "").split(",").filter(Boolean));
+  // D-402 (read only): GLASSBOX_DISTRICT_PART_DRAWS=<dir> writes each district's five-year draws from each of its county
+  // parts, every scenario (Float32), for the district public budgets; no figure, run ID or panel key changes.
+  const PART_DIR = process.env.GLASSBOX_DISTRICT_PART_DRAWS;
+  const partDraws: { ch: string; id: string; d: string; c: string; v: Float32Array }[] = [];
+  const partSinkArg = PART_DIR ? { partSink: (ch: "lower" | "upper", id: string, d: string, c: string, v: Float64Array) => { partDraws.push({ ch, id, d, c, v: Float32Array.from(v) }); } } : {};
   const districtDraws: { ch: "lower" | "upper"; id: string; d: string; v: Float32Array }[] = [];
   const districtIncrementsBlock = asOf ? undefined : await (async () => {
     // D-317: the key extends the long-range key (the core scenario draws, the district baseline balance, the shares'
@@ -3609,13 +3616,13 @@ async function main(): Promise<void> {
     })() : undefined;
     const scenMain = tierSetup ? scen.filter((x) => x.id !== MMID) : scen;
     const out = districtIncrements({ shares, outside, exclude: DISTRICT_EXCLUDE, scenarios: scenMain, draws, baselineBalance2031: districtBaselineBalance2031, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}), ...(optOutArg ? { optOut: optOutArg } : {}),
-      drawsSink: (ch: "lower" | "upper", id: string, d: string, v: Float64Array) => { fiveDraws.set(`${ch}|${id}|${d}`, v); if (DISTRICT_DRAWS.has(id)) districtDraws.push({ ch, id, d, v: Float32Array.from(v) }); } });
+      ...partSinkArg, drawsSink: (ch: "lower" | "upper", id: string, d: string, v: Float64Array) => { fiveDraws.set(`${ch}|${id}|${d}`, v); if (DISTRICT_DRAWS.has(id)) districtDraws.push({ ch, id, d, v: Float32Array.from(v) }); } });
     if (!haveBlocks && basisInRun.length) (out.allocation_basis as Record<string, unknown>).not_applied = "no 2020 block assignment in the data directory: whole-county ACS shares for the reached basis places (D-229)";
     // An accounting identity, not a test of the model: districts must add to the state draw by draw.
     if (tierSetup) {
       const mm = scen.filter((x) => x.id === MMID);
       const o2 = districtIncrements({ shares, outside: tierSetup.outside, exclude: tierSetup.exclude, scenarios: mm, draws, baselineBalance2031: districtBaselineBalance2031, ...(tierSetup.split ? { split: tierSetup.split } : {}), ...(allocation ? { allocation } : {}),
-        drawsSink: (ch: "lower" | "upper", id: string, d: string, v: Float64Array) => { fiveDraws.set(`${ch}|${id}|${d}`, v); if (DISTRICT_DRAWS.has(id)) districtDraws.push({ ch, id, d, v: Float32Array.from(v) }); } });
+        ...partSinkArg, drawsSink: (ch: "lower" | "upper", id: string, d: string, v: Float64Array) => { fiveDraws.set(`${ch}|${id}|${d}`, v); if (DISTRICT_DRAWS.has(id)) districtDraws.push({ ch, id, d, v: Float32Array.from(v) }); } });
       type DRow = { district: string; homes_added_five_year: Record<string, unknown>; balance_2027_2031?: Record<string, unknown> };
       for (const ch of ["lower", "upper"] as const) {
         const byD = new Map((o2[ch] as DRow[]).map((x) => [x.district, x]));
@@ -4272,6 +4279,15 @@ async function main(): Promise<void> {
   mkdirSync(OUT_DIR, { recursive: true });
   const path = `${OUT_DIR}/run_${stateFips}.json`;
   writeFileSync(path, JSON.stringify(out, null, 2) + "\n");
+  if (PART_DIR) {
+    mkdirSync(PART_DIR, { recursive: true });
+    const n = draws, buf = Buffer.alloc(partDraws.length * n * 4);
+    partDraws.forEach((x, i) => Buffer.from(x.v.buffer, x.v.byteOffset, n * 4).copy(buf, i * n * 4));
+    writeFileSync(`${PART_DIR}/district_parts_${stateFips}.f32`, buf);
+    writeFileSync(`${PART_DIR}/district_parts_${stateFips}.json`, JSON.stringify({ what: "each district's five-year draws from each county part, every scenario (D-402; read only)", run_id: id, draws: n,
+      layout: "Float32 little-endian, one block of draws per part, in the order of parts", data: `district_parts_${stateFips}.f32`,
+      parts: partDraws.map((x) => ({ chamber: x.ch, scenario: x.id, district: x.d, county: x.c })) }) + "\n");
+  }
   if (DISTRICT_DRAWS.size) {
     const series: Record<string, Record<string, Record<string, number[]>>> = {};
     for (const x of districtDraws) ((series[x.ch] ??= {})[x.id] ??= {})[x.d] = Array.from(x.v, (y) => Math.round(y * 1000) / 1000);

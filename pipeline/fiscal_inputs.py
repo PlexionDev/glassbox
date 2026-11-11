@@ -388,6 +388,9 @@ def econ_census(fips: str) -> tuple[dict | None, list[dict]]:
 
 # -------------------------------------------------------------------------------------------------- published rates
 def page_text(p: Path) -> str:
+    if p.suffix == ".pdf":  # item 15: a published booklet (the Kansas rate schedule), its text extracted page by page
+        import pypdf
+        return re.sub(r"\s+", " ", " ".join((pg.extract_text() or "") for pg in pypdf.PdfReader(str(p)).pages))
     s = p.read_text(encoding="utf-8", errors="replace").replace('\\"', '"').replace("\\r\\n", " ").replace("\\n", " ")
     s = re.sub(r"<script.*?</script>|<style.*?</style>", " ", s, flags=re.S)
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s)))
@@ -511,7 +514,24 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", default="42")
     ap.add_argument("--outputs", default=str(ROOT / "outputs"), help="folder holding briefs/runs/ and hero_baselines/ (the published full runs)")
+    ap.add_argument("--rates-only", action="store_true", help="item 15 after D-396: re-read only the published rates (pipeline/fiscal_rates.yaml) into the committed inputs file; every other block is kept as committed")
     a = ap.parse_args()
+    if a.rates_only:
+        p = OUT_DIR / f"inputs_{a.state}.json"
+        out = json.loads(p.read_text())
+        try:
+            rt, rt_recs = rates(a.state)
+        except InputError as e:
+            print(f"fiscal inputs: {e}", file=sys.stderr)
+            return 1
+        out["rates"] = rt
+        out["rates_not_available"] = None if rt else "not available: no published rates recorded for this state in pipeline/fiscal_rates.yaml"
+        src = {r.get("source") for r in rt_recs}
+        out["files"] = [f for f in out.get("files", []) if f.get("source") not in src] + rt_recs
+        out["rates_built_by"] = f"uv run --frozen python -m pipeline.fiscal_inputs --state {a.state} --rates-only"
+        p.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+        print(f"rates re-read into {p.relative_to(ROOT)}")
+        return 0
     try:
         out = build(a.state, Path(a.outputs))
     except InputError as e:

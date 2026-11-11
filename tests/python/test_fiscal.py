@@ -198,7 +198,7 @@ def test_committed_ranges_are_ordered_and_levels_add_up(st):
                 if lines:  # the medians of the lines need not add to the median of the total, but each line is inside the total's level
                     assert set(lines) <= {"property_tax", "realty_transfer_tax_on_resales", "sales_use_tax_on_materials", "local_sales_tax_on_materials",
                                           "income_tax_on_construction_wages", "permit_connection_and_impact_fees", "fees_at_the_benchmark_level_after_the_cut",
-                                          "fees_given_up_on_current_law_homes", "services_for_residents", "schools", "other_revenue_per_resident",
+                                          "fees_at_the_county_level_after_the_cut", "fees_given_up_on_current_law_homes", "services_for_residents", "schools", "other_revenue_per_resident",
                                           "other_revenue_per_pupil"}, (key, kind, lv)
         assert st_["annual_costs_at_build_out"]["state"]["total"]["p90"] == 0, key  # D-355: no yearly state cost
         assert "costs" not in st_["annual_per_home_by_level_at_build_out"]["state"], key  # D-356: state revenue only
@@ -214,7 +214,9 @@ def test_fee_lines_once_per_scenario_in_committed_output():
         documented = "permit_connection_and_impact_fees" in m
         bench = "fees_at_the_benchmark_level_after_the_cut" in m or "fees_given_up_on_current_law_homes" in m
         assert not (documented and bench), key
-        assert bench == (key == "fee_benchmark"), key
+        # item 5 (after D-396): the documented-fee cut gives up fees too, at each county's level
+        assert bench == (key in ("fee_benchmark", "fee_companion_documented_fees")), key
+        assert ("fees_at_the_county_level_after_the_cut" in m) == (key == "fee_companion_documented_fees"), key
         for lv in ("state", "county", "school_district"):
             assert not any("fee" in k for k in sc["state"]["one_time_five_year"][lv]), (key, lv)
 
@@ -343,11 +345,15 @@ def _numbers_sha(out: dict) -> str:
 OLD_NUMBERS_SHA = {
     "42": "9e5ac7f3cf056f3127fc3ef1cbb471a20e46c97c45dc458514a9223b2a357a41",
     "18": "a49feab281f14210f1f0ea04c1cd77d56c13389a1bb4412febf32c9c7cbe57b5",
-    "20": "bda8935184e9064f56deda2d1b00f2fa67de1db031d101eec3cde14b93340451",
+    "20": "eb8a9c65a77d176e4e2ac615f723cb896a11b739275eb3dc6a32fecc6f3623d6",  # item 15 after D-396: Kansas sales and income tax rates recorded (was bda89351...),
 }
 
 
 def _strip_gross_net(out: dict) -> dict:
+    # D-402 additions (district blocks, the documented-fee scenario) are left out, so the pin still checks every earlier value
+    out["scenarios"].pop("fee_companion_documented_fees", None)
+    for sc in out["scenarios"].values():
+        sc.pop("districts", None)
     del out["kinds"]["gross_reading_annual_net_at_build_out"]
     for sc in out["scenarios"].values():
         del sc["state"]["by_attribution"]["gross"]["annual_net_at_build_out"]
@@ -366,9 +372,12 @@ def test_existing_values_unchanged_by_gross_net(st):
 # every calculated number is byte-identical. Pinned: every value that is not text, with its pointer, in
 # validation/fiscal/fiscal_<fips>.json as committed at c66453e4 (before the wording change).
 NUMBERS_SHA_C66453E4 = {  # Pennsylvania re-pinned at the D-363 regeneration (its homes moved; see OLD_NUMBERS_SHA)
-    "42": "5050ec33ad53e1d6d106f4ad90aed8bd093807582b16f7f4f2ab14737a04e06b",
+    # D-402 (after D-396): Pennsylvania gains the district blocks and the documented-fee scenario (every earlier number
+    # unchanged, checked against the committed file before the rebuild: was 5050ec33...); Kansas gains its published
+    # sales and income tax rates (item 15: was d12dbd82...)
+    "42": "ac87d5ce350f8f7a720594cec2705e70fee2840b0b9bccbc0faed303eb0b55e3",  # district blocks in their own files (validation/fiscal/districts_42)
     "18": "a2262c39868ba5c396cbb8b8bd22d273084e282d594561623702bf5ad3ba3910",
-    "20": "d12dbd82f3a0888f493a8caf7b5565fec50b663a4919976aed0572a7a3536892",
+    "20": "4601c9218e5a8c288f16fa3e573ea8fb4916a98074805ff66134a263043b9273",
 }
 
 

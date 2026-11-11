@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 612,
+  "inputs_registered": 613,
   "inputs_used_by_tests": 396,
   "used_dated": 396,
   "used_undated": 0,
-  "registered_dated": 612,
+  "registered_dated": 613,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -15953,6 +15953,18 @@
    "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
    "release_earliest": "2023-01-01",
    "release_latest": "2026-11-08",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:fiscal_ks_tax_rates": {
+   "id": "source:fiscal_ks_tax_rates",
+   "kind": "time_series",
+   "class": "truncated_current",
+   "url": "https://www.ksrevenue.gov/taxindex.html",
+   "version": "Pages as read 2026-11-11",
+   "access_date": "2026-11-11",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2026-11-11",
+   "release_latest": "2026-11-11",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
   "source:fiscal_pa_clr": {

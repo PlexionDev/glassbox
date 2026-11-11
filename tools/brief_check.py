@@ -907,7 +907,8 @@ def fiscal_bundle_problems(root: Path) -> tuple[list[str], int, int]:
     import hashlib
     probs: list[str] = []
     n = files = 0
-    for path in sorted((root / "app/public/bundles").glob("*/fiscal.json")):
+    # D-402: the district files (fiscal_districts/<scenario>.json) are whole copies of validation/fiscal/districts_<fips>/
+    for path in sorted([*(root / "app/public/bundles").glob("*/fiscal.json"), *(root / "app/public/bundles").glob("*/fiscal_districts/*.json")]):
         rel = path.relative_to(root).as_posix()
         files += 1
         doc = json.loads(path.read_text())

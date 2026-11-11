@@ -40,7 +40,16 @@ export function bundles(geo: Geo): Bundles {
     stplace: J("app/public/bundles/pa/places/state/42.json"), lit: J("knowledge/econ-style/sources.json"), traps: J("knowledge/traps/catalog.json"),
     fiscal: J("app/public/bundles/pa/fiscal.json"), pair: J("app/public/bundles/pa/districts/draws.json"),
   };
-  return { ...base, place: J(placePath(geo)), ...f5For(geo) };
+  return { ...base, place: J(placePath(geo)), ...f5For(geo), ...(geo.kind === "house" || geo.kind === "senate" ? { fiscalDistricts: fiscalDistricts() } : {}) };
+}
+
+/** D-402: every scenario's district public budgets (bundles/pa/fiscal_districts), read once. */
+let fdCache: Record<string, unknown> | null = null;
+function fiscalDistricts(): Record<string, unknown> {
+  if (fdCache) return fdCache;
+  const dir = join(ROOT, "app/public/bundles/pa/fiscal_districts");
+  fdCache = existsSync(dir) ? Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => [f.replace(/\.json$/, ""), J(`app/public/bundles/pa/fiscal_districts/${f}`)])) : {};
+  return fdCache;
 }
 
 /** D-392: the freeze-5 funnel files for the area when they are in the build (the funnel and Pencils files both, the lenses optional). */

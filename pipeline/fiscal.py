@@ -217,6 +217,13 @@ def scenario_specs(fips: str, root: Path = ROOT, inputs: dict | None = None) -> 
         specs.append({"key": name, "label": labels[name] + ": homes added relative to current law", "extract": src, "current_law_extract": cl,
                       "homes": ptr + inc, "counties": ptr + "/counties", "mix": mix_of[name], "fee": "benchmark_cut" if name == "fee_benchmark" else "documented",
                       "fee_saving_ptr": ptr + "/saving_per_home" if name == "fee_benchmark" else None})
+    # item 5 (after D-396): the fee cut on documented local fees, its homes from the verified full run copied into the
+    # inputs file (validation/fiscal/inputs_<fips>.json run_scenarios), fees cut by the same share at each county's level
+    rs = (inputs or {}).get("run_scenarios") or {}
+    if "fee_companion_documented_fees" in rs:
+        k = "fee_companion_documented_fees"
+        specs.append({"key": k, "label": "Fee cut on documented local fees: homes added relative to current law", "extract": f"validation/fiscal/inputs_{fips}.json", "current_law_extract": cl,
+                      "homes": f"/run_scenarios/{k}/five_year_total", "counties": f"/run_scenarios/{k}/counties", "mix": "bps", "fee": "documented_cut"})
     for d in sorted((root / "bills/definitions").glob("*.json")):
         bill = json.loads(d.read_text())
         ext = root / EXTRACTS / f"{usps}_{d.stem}.json"
@@ -469,6 +476,8 @@ def per_home(inp: Inputs, g: str, p: dict, mix: dict, fee_mode: str, fee_cut: di
                 add(out, "one_time", "municipality", "permit_connection_and_impact_fees", share * p["fee"])
             elif fee_mode == "benchmark_cut":
                 add(out, "one_time", "municipality", "fees_at_the_benchmark_level_after_the_cut", share * fee_cut["after"])
+            elif fee_mode == "documented_cut":
+                add(out, "one_time", "municipality", "fees_at_the_county_level_after_the_cut", share * p["fee"] * (1 - fee_cut["cut"]))
         if value is not None and p["share"]:
             for lv, s in p["share"].items():
                 add(out, "annual_revenue", lv, "property_tax", share * value * p["rate"] * s)
@@ -565,7 +574,125 @@ def mix_for(spec: dict, inp: Inputs, g: str | None, ext: dict) -> dict:
     return {k: v / tot for k, v in u.items()} if tot else {"sf": 1.0}
 
 
-def run_scenario(inp: Inputs, spec: dict, params: dict, n: int, root: Path = ROOT) -> dict:
+# D-402: district public budgets, draw by draw. Each published run's district parts (each district's five-year homes from
+# each county part, per draw, from cli/run.ts GLASSBOX_DISTRICT_PART_DRAWS on the official lever runs, which reproduce
+# the published runs byte for byte) times the county's per-home revenue and cost draws, paired by draw index (the first
+# n run draws with the n fiscal draws); P10, P50 and P90 across draws, so each district's range is a joint one.
+PART_RUN = {"current_law": ("official_current", "baseline_homes_permitted"), "adu_benchmark": ("official_current", "adu_benchmark"),
+            "missing_middle_benchmark": ("official_current", "missing_middle_benchmark"), "parking_benchmark": ("official_current", "parking_benchmark"),
+            "tod_benchmark": ("official_current", "tod_benchmark"), "fee_benchmark": ("official_current", "fee_benchmark"),
+            "fee_companion_documented_fees": ("official_current", "fee_companion_documented_fees"),
+            "hb2186": ("official_hb2186", "adu_all_types"), "sb1346": ("official_sb1346", "adu_all_types"), "hb2185": ("official_hb2185", "missing_middle_benchmark")}
+DISTRICT_LABEL = "shared from the county by the district's share of added homes"
+DISTRICT_MEDIANS_NOTE = ("District medians do not add up to the county median: each draw splits the county's homes among its districts at "
+                         "random, so the parts add up draw by draw, but the middle of each part is not the middle of the whole.")
+
+
+def split_districts(out: dict, fips: str, root: Path = ROOT) -> dict:
+    """D-402: the district blocks go to their own files (validation/fiscal/districts_<fips>/<scenario>.json; the Rules
+    Gate keeps every committed file under 5 MB); the scenario keeps the file, its SHA-256, the label, the note and the
+    identity check's result."""
+    d = root / OUT_DIR.relative_to(ROOT) / f"districts_{fips}"
+    for key, sc in out["scenarios"].items():
+        blk = sc.get("districts")
+        if not blk or "file" in blk:
+            continue
+        d.mkdir(parents=True, exist_ok=True)
+        text = json.dumps({"scenario": key, "state_fips": fips, **blk}, indent=1, sort_keys=True) + "\n"
+        p = d / f"{key}.json"
+        p.write_text(text)
+        sc["districts"] = {"file": str(p.relative_to(root)), "sha256": hashlib.sha256(text.encode()).hexdigest(), "label": blk["label"], "medians_note": blk["medians_note"],
+                           "identity": {k: blk["identity"][k] for k in ("rule", "max_relative_gap", "pass")}}
+    return out
+
+
+def saving_of(fee_cut: dict, params: dict, g: str | None, i: int | None) -> float:
+    """Fees given up per current-law home: the benchmark's fixed saving, or the cut share of the county's fee draw."""
+    if not fee_cut.get("per_county"):
+        return fee_cut["saving"]
+    f = params[g][i]["fee"] if g is not None and i is not None else None
+    return fee_cut["cut"] * f if f is not None else 0.0
+
+
+def load_parts(parts_dir: Path, runs: tuple[str, ...]) -> dict:
+    """{run: {"index": ..., "sha256": ..., "parts": {(scenario, chamber, district, county): list[float]}}} from the part dumps."""
+    import array
+    out = {}
+    for r in runs:
+        idx_p = parts_dir / r / "district_parts_42.json"
+        if not idx_p.is_file():
+            continue
+        idx = json.loads(idx_p.read_text())
+        raw = (parts_dir / r / idx["data"]).read_bytes()
+        a = array.array("f"); a.frombytes(raw)
+        n = idx["draws"]
+        parts = {}
+        for i, x in enumerate(idx["parts"]):
+            parts[(x["scenario"], x["chamber"], x["district"], x["county"])] = a[i * n:(i + 1) * n]
+        out[r] = {"run_id": idx["run_id"], "draws": n, "sha256": hashlib.sha256(raw).hexdigest(), "parts": parts}
+    return out
+
+
+def district_block(inp: Inputs, spec: dict, params: dict, n: int, mixes: dict, fee_cut: dict | None, base: dict, parts: dict) -> dict | None:
+    pr = PART_RUN.get(spec["key"])
+    if not pr or pr[0] not in parts:
+        return None
+    run = parts[pr[0]]
+    if run["draws"] < n:
+        raise ValueError(f"district parts of {pr[0]}: {run['draws']} draws, fewer than the {n} fiscal draws")
+    mine = {k: v for k, v in run["parts"].items() if k[0] == pr[1]}
+    if not mine:
+        raise ValueError(f"district parts of {pr[0]}: no scenario {pr[1]}")
+    cl = {k[1:]: v for k, v in parts["official_current"]["parts"].items() if k[0] == "baseline_homes_permitted"} if fee_cut and "official_current" in parts else {}
+    out: dict = {"label": DISTRICT_LABEL, "medians_note": DISTRICT_MEDIANS_NOTE,
+                 "method": "each district's homes from each county part in each draw (the run's own split, E-181) times that county's per-home revenue and cost draws, paired by draw index (the first fiscal-draws run draws); P10, P50 and P90 across draws",
+                 "parts_source": {"run": pr[0], "scenario": pr[1], "run_id": run["run_id"], "draws_file_sha256": run["sha256"], "draws_used": n},
+                 "lower": {}, "upper": {}, "identity": {}}
+    by_d: dict = {}
+    for (_, ch, d, c), v in mine.items():
+        by_d.setdefault((ch, d), []).append((c, v))
+    for (ch, d), cs in sorted(by_d.items()):
+        draws, gdraws, homes = [], [], []
+        for i in range(n):
+            accs = []
+            h = 0.0
+            for opts in (base, {"attribution": "gross"}):
+                acc = zero()
+                for c, v in cs:
+                    if c not in params or c not in mixes:
+                        continue
+                    scale_add(acc, per_home(inp, c, params[c][i], mixes[c], spec["fee"], fee_cut, opts), float(v[i]))
+                    if fee_cut and (ch, d, c) in cl:
+                        acc["one_time"]["municipality"]["fees_given_up_on_current_law_homes"] = acc["one_time"]["municipality"].get("fees_given_up_on_current_law_homes", 0.0) - saving_of(fee_cut, params, c, i) * float(cl[(ch, d, c)][i])
+                accs.append(acc)
+            h = sum(float(v[i]) for c, v in cs if c in params and c in mixes)
+            draws.append(accs[0]); gdraws.append(accs[1]); homes.append(h)
+        g_read = summarise_reading(gdraws)
+        out[ch][d] = {**summarise(draws, homes, detail=False),
+                      "gross_reading": {**{k: g_read[k] for k in ("annual_revenue_at_build_out", "annual_costs_at_build_out")}, "annual_net_at_build_out": gross_net_by_level(gdraws)}}
+    # the pass condition: a county's parts add up to the same county draw in both chambers, draw by draw; the median sums
+    # are reported beside it for information only
+    county_sum: dict = {}
+    for (_, ch, d, c), v in mine.items():
+        s = county_sum.setdefault((ch, c), [0.0] * n)
+        for i in range(n):
+            s[i] += float(v[i])
+    worst = 0.0
+    med_sum: dict = {}
+    for (ch, c), s in county_sum.items():
+        o = county_sum.get(("upper" if ch == "lower" else "lower", c))
+        if o:
+            worst = max(worst, max(abs(a - b) / max(1.0, abs(a)) for a, b in zip(s, o)))
+        parts_med = sum(sorted(float(v[i]) for i in range(n))[n // 2] for (_, ch2, d, c2), v in mine.items() if ch2 == ch and c2 == c)
+        med_sum[f"{ch}:{c}"] = {"sum_of_part_medians": round(parts_med, 1), "median_of_county_draws": round(sorted(s)[n // 2], 1)}
+    out["identity"] = {"rule": "per draw, each county's district parts add up to the same county draw in the House and the Senate split (the run splits the county draw itself)",
+                       "max_relative_gap": worst, "pass": worst <= 1e-6, "median_sums_for_information": med_sum}
+    if not out["identity"]["pass"]:
+        raise ValueError(f"district parts of {pr[0]} {pr[1]}: the chambers' county sums differ by {worst}")
+    return out
+
+
+def run_scenario(inp: Inputs, spec: dict, params: dict, n: int, root: Path = ROOT, parts: dict | None = None) -> dict:
     ext = json.loads((root / spec["extract"]).read_text())
     fips = inp.d["state_fips"]
     fee_cut = None
@@ -576,6 +703,10 @@ def run_scenario(inp: Inputs, spec: dict, params: dict, n: int, root: Path = ROO
         if abs(before * cut - saving) > 0.5:
             raise ValueError(f"fee benchmark: the run's saving per home {saving} is not {before} x {cut}")
         fee_cut = {"before": before, "after": before * (1 - cut), "saving": saving}
+    elif spec["fee"] == "documented_cut":
+        b = {p["id"]: p["value"] for p in yaml.safe_load((root / "assumptions/benchmarks.yaml").read_text())["parameters"]}
+        fee_cut = {"cut": b["fee_cut_share"], "per_county": True,
+                   "rule": "each county's documented fee level (the fee parameter draw) cut by the benchmark's share; fees given up on current-law homes at the same per-home cut"}
     state_q = pointer_get(ext, spec["homes"])
     if spec["counties"]:
         county_q = {c["geoid"]: c["five_year_total"] for c in pointer_get(ext, spec["counties"])}
@@ -584,12 +715,14 @@ def run_scenario(inp: Inputs, spec: dict, params: dict, n: int, root: Path = ROO
     base_ext = json.loads((root / spec["current_law_extract"]).read_text())
     current_law_state = base_ext["baseline"]["five_year_total"]
     counties = sorted(g for g in county_q if g in params)
+    cl_med = {g: c["current_law_homes_five_year"]["p50"] for g, c in inp.d["counties"].items() if c.get("current_law_homes_five_year")}
+    cl_w = {g: v / sum(cl_med.values()) for g, v in cl_med.items()} if cl_med else {}
     w_tot = sum(county_q[g]["p50"] for g in counties)
     weights = {g: county_q[g]["p50"] / w_tot for g in counties} if w_tot else {}
 
-    def fee_given_up(acc: dict, cl_homes: float) -> None:
+    def fee_given_up(acc: dict, cl_homes: float, g: str | None = None, i: int | None = None) -> None:
         if fee_cut:
-            acc["one_time"]["municipality"]["fees_given_up_on_current_law_homes"] = -fee_cut["saving"] * cl_homes
+            acc["one_time"]["municipality"]["fees_given_up_on_current_law_homes"] = -saving_of(fee_cut, params, g, i) * cl_homes
 
     # statewide: the main reading and each sensitivity, on the same homes and parameter draws
     mixes = {g: mix_for(spec, inp, g, ext) for g in counties}
@@ -609,7 +742,10 @@ def run_scenario(inp: Inputs, spec: dict, params: dict, n: int, root: Path = ROO
             for g in counties:
                 if weights[g] > 0:
                     scale_add(acc, per_home(inp, g, params[g][i], mixes[g], spec["fee"], fee_cut, opts), h * weights[g])
-            fee_given_up(acc, clq(u[i]))
+            if fee_cut and fee_cut.get("per_county"):  # current-law homes shared by the counties' current-law medians
+                acc["one_time"]["municipality"]["fees_given_up_on_current_law_homes"] = -sum(saving_of(fee_cut, params, g, i) * clq(u[i]) * cl_w.get(g, 0.0) for g in counties)
+            else:
+                fee_given_up(acc, clq(u[i]))
             r_draws[name].append(acc)
         s_homes.append(h)
     s_draws = r_draws["main"]
@@ -645,13 +781,17 @@ def run_scenario(inp: Inputs, spec: dict, params: dict, n: int, root: Path = ROO
                 acc = zero()
                 scale_add(acc, per_home(inp, g, params[g][i], mix, spec["fee"], fee_cut, opts), h)
                 if clq:
-                    fee_given_up(acc, clq(u[i]))
+                    fee_given_up(acc, clq(u[i]), g, i)
                 sink.append(acc)
             homes.append(h)
         g_read = summarise_reading(gdraws)
         out["counties"][g] = {"name": inp.d["counties"][g]["name"], **summarise(draws, homes, detail=False),
                               "gross_reading": {**{k: g_read[k] for k in ("annual_revenue_at_build_out", "annual_costs_at_build_out")},
                                                           "annual_net_at_build_out": gross_net_by_level(gdraws)}}
+    if parts:
+        db = district_block(inp, spec, params, n, mixes, fee_cut, base, parts)
+        if db:
+            out["districts"] = db
     return out
 
 
@@ -723,7 +863,7 @@ def parameter_table(inp: Inputs) -> list[dict]:
     return rows
 
 
-def not_available(inp: Inputs) -> list[str]:
+def not_available(inp: Inputs, has_parts: bool = False) -> list[str]:
     out = []
     if not inp.rates:
         out.append("published tax rates (pipeline/fiscal_rates.yaml has no entry): sales, income and transfer tax lines left out")
@@ -739,25 +879,28 @@ def not_available(inp: Inputs) -> list[str]:
         out.append(f"Census of Governments missing for counties {', '.join(no_cog)}: property tax and service lines left out there")
     out += [
         "ADU fees: no open fee sample for ADUs (left at zero)",
-        "Local realty transfer tax above 1 percent (home rule places): not available by place; the 1 percent default is used. Local earned income and services taxes enter only at the county average per resident, not at each place's rate",
+        *(["Local realty transfer tax above 1 percent (home rule places): not available by place; the 1 percent default is used. Local earned income and services taxes enter only at the county average per resident, not at each place's rate"] if inp.d.get("state_fips") == "42" else []),
         "Residents' state income, sales and fuel taxes and the state's yearly costs for them: left out together (D-355)",
         "First sale of a new home: its transfer tax is not counted (resales only)",
         "Capital costs of new school buildings, roads and water or sewer capacity beyond yearly spending: not counted",
-        "Legislative district amounts: the published runs keep only the median homes per district, so no district range is made",
+        *(["Legislative district amounts: the published runs keep only the median homes per district, so no district range is made"] if not has_parts else []),
     ]
+    if inp.rates and "realty_transfer_tax_state" not in inp.rates:
+        out.append("Real estate transfer tax: no rate is recorded for this state, so transfer tax on resales is not counted")
     return out
 
 
-def build(fips: str, n: int = DRAWS, root: Path = ROOT) -> dict:
+def build(fips: str, n: int = DRAWS, root: Path = ROOT, parts_dir: Path | None = None) -> dict:
     data = json.loads((root / OUT_DIR.relative_to(ROOT) / f"inputs_{fips}.json").read_text())
     inp = Inputs(data)
     specs = scenario_specs(fips, root, data)
+    parts = load_parts(parts_dir, tuple(sorted({r for r, _ in PART_RUN.values()}))) if parts_dir else None
     shared = statewide_draws(inp, n)
     params = {g: county_params(inp, g, n, shared) for g in sorted(data["counties"])}
     return {
         "what": "Public revenue and service costs that the homes in each published run would bring, by level of government, statewide and by county, P10, P50 and P90 (dollars). Supporting insight: homes are the headline.",
         "decision": "D-354, revised by D-355 and D-356", "state_fips": fips, "state_name": data["state_name"], "draws": n, "seed": SEED,
-        "built_by": f"uv run --frozen python -m pipeline.fiscal --state {fips}" + (f" --draws {n}" if n != DRAWS else ""),
+        "built_by": f"uv run --frozen python -m pipeline.fiscal --state {fips}" + (f" --draws {n}" if n != DRAWS else "") + (f" --district-parts {parts_dir.relative_to(root) if parts_dir.is_relative_to(root) else parts_dir}" if parts_dir else ""),
         "inputs": f"validation/fiscal/inputs_{fips}.json",
         "levels": {"state": "the state government", "county": "the county government", "municipality": "cities, boroughs and townships (and their authorities, for fees)",
                    "school_district": "the school districts"},
@@ -769,11 +912,12 @@ def build(fips: str, n: int = DRAWS, root: Path = ROOT) -> dict:
                   "sum_across_levels_not_a_budget_result": "a sum across levels, stored for reference only: not a budget result",
                   "sensitivities": "statewide revenue and costs under each labelled alternative reading",
                   "costs_range_across_attribution_and_cost_basis": "statewide costs by level under gross and net-new attribution and average and marginal cost"},
-        "formulas": FORMULAS, "parameters": parameter_table(inp), "not_available": not_available(inp), "cautions": CAUTIONS,
+        "formulas": FORMULAS, "parameters": parameter_table(inp), "not_available": not_available(inp, parts is not None), "cautions": CAUTIONS,
         "crosscheck_school_millage": crosscheck(data),
         "closure": closure(inp),
         "default_reading": "net-new for reform-added homes (gross for current-law homes), average cost, aid not counted where the state treats it as fixed, full district cost per pupil; the gross reading is stored beside it (by_attribution, and gross_reading for each county)",
-        "scenarios": {s["key"]: run_scenario(inp, s, params, n, root) for s in specs},
+        **({"district_parts": f"--district-parts (D-402): {DISTRICT_LABEL}"} if parts_dir else {}),
+        "scenarios": {s["key"]: run_scenario(inp, s, params, n, root, parts) for s in specs},
     }
 
 
@@ -855,8 +999,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", default="42")
     ap.add_argument("--draws", type=int, default=DRAWS)
+    ap.add_argument("--district-parts", type=Path, default=None, help="D-402: folder of <run>/district_parts_42.json and .f32 (GLASSBOX_DISTRICT_PART_DRAWS)")
     a = ap.parse_args()
-    out = build(a.state, a.draws)
+    out = split_districts(build(a.state, a.draws, parts_dir=a.district_parts), a.state)
     if not out["scenarios"]:
         print(f"fiscal: no published runs for state {a.state}", file=sys.stderr)
         return 1

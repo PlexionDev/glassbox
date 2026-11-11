@@ -34,6 +34,13 @@ USPS = {"42": "pa", "33": "nh", "44": "ri", "09": "ct", "18": "in", "20": "ks", 
 
 # State-specific files: (source id, url, file name).
 STATE_FILES: dict[str, list[tuple[str, str, str]]] = {
+    # item 15 after D-396: the Kansas Department of Revenue pages the Kansas rates are read from
+    "20": [("fiscal_ks_tax_rates", "https://www.ksrevenue.gov/taxindex.html", "taxindex.html"),
+           ("fiscal_ks_tax_rates", "https://www.ksrevenue.gov/bustaxtypessales.html", "bustaxtypessales.html"),
+           ("fiscal_ks_tax_rates", "https://www.ksrevenue.gov/perstaxtypesii.html", "perstaxtypesii.html"),
+           ("fiscal_ks_tax_rates", "https://www.ksrevenue.gov/forms-perstax.html", "forms-perstax.html"),
+           ("fiscal_ks_tax_rates", "https://www.ksrevenue.gov/forms-ii.html", "forms-ii.html"),
+           ("fiscal_ks_tax_rates", "https://www.ksrevenue.gov/pdf/ip25.pdf", "ip25.pdf")],
     "42": [
         ("fiscal_pa_tax_rates", f"{PAGOV}/agencies/revenue/resources/tax-rates", "tax_rates.html"),
         ("fiscal_pa_tax_rates", f"{PAGOV}/agencies/revenue/resources/tax-types-and-information/realty-transfer-tax/new-home-construction",
