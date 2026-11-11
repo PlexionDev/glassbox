@@ -25,12 +25,12 @@
  "gating": [
   "A"
  ],
- "candidate": "fits_room: the Fits stage's room share per county, roomShareWithSetbacks(room, g) (model/src/eligibility.ts) with setbackRoomFactorDraws (model/src/lotFit.ts, D-382), at official lever settings and each bill's central setbacks",
+ "candidate": "fits_room: the Fits stage's room share per county at official lever settings: for the ADU bills (HB 2186, SB 1346) the share of lots at or above a fixed T_adu = 0.14918 acre in every draw, min(1, room x S(T_adu) / S(0.115 acre)) with S from the density class's lot-size bins (log-uniform within a bin); for HB 2185 the room share at 0.115 acre (model/src/eligibility.ts, model/src/lotFit.ts on f5)",
  "benchmark": "the measured share in each evidence county (count queries only)",
  "test_set": {
   "outcome": "for each evidence county and each threshold T: single-family residential parcels with lot area at least T divided by single-family residential parcels with a usable lot area; count queries only (returnCountOnly), no record, geometry, owner or address field downloaded",
   "unit": "county",
-  "thresholds": "one component per distinct threshold: T_adu for HB 2186 and for SB 1346 (smallestLotForAdu at each bill's central setbacks, official settings; if equal, one component) and 0.115 acre for HB 2185 (as Part A uses); the values are read from the model at the scoring commit and recorded in the dry run before any count",
+  "thresholds": "two components: T_adu = 0.14918 acre (smallestLotForAdu at the ADU bills' setbacks, 4 ft side and rear, at central geometry; HB 2186 and SB 1346 give the same value), fixed in every draw, and 0.115 acre for HB 2185 (as Part A uses); both written to 5 decimals in every query",
   "code_maps": "the residential clause (single-family detached use codes) and the lot-area field of each state's layer are fixed from the layer metadata and recorded in the dry run before any count is read (MN: the statewide layer's use and area fields; NC likewise for the second set)",
   "origins": [
    2026
@@ -203,14 +203,14 @@
     "acres": 0.14918,
     "binding": "house width",
     "setting": "4 ft side and rear for ADUs (HB 2186, SB 1346)",
-    "stage": "min(1, room x S(T(setting, d)) / S(0.115 acre)), class bins log-uniform (D-391 revision)"
+    "stage": "min(1, room x S(T_adu) / S(0.115 acre)), T_adu fixed in every draw, class bins log-uniform (D-391)"
    },
    "mm": {
     "sqft": 5009.4,
     "acres": 0.115,
     "stage": "room share"
    },
-   "source": "validation/accuracy/e192/model_ranges.json (smallestLotForAdu at the bills' setbacks; 0.115 acre), read from the model before any count",
+   "source": "validation/accuracy/e192/model_ranges.json (T_adu fixed at 0.14918 acre in every draw; 0.115 acre), read from the model before any count",
    "query_rounding": "each count query's where clause states T in acres rounded to 5 decimals (0.14918 and 0.11500), as tools/f2_room_counts.py queries() formats it; the stub and synthetic keys use the same rounding, so a query, its record and its score use one value"
   },
   "code_maps_fixed": {
@@ -241,11 +241,13 @@
   "pool_rule_registered": "all 37 registered first-set counties stay in the evidence set; none is added or removed after this registration. A county whose use field holds only numeric codes or values the residential clause does not take ends with fewer than 100 usable single-family parcels and is dropped and counted under the registered drop rule (F2_n), not removed by hand",
   "adu_range_amendment": {
    "decision": "D-393 follow-up after the G-G review (coordinator, 2026-11-11), before any count",
-   "now": "the ADU model range is the share of lots at or above T_adu (0.14918 acre): min(1, room x S(T_adu) / S(0.115 acre)) per draw, S from the density class's lot-size bins, log-uniform within a bin; central_adu the same at central values (validation/accuracy/e192/model_ranges.json, tools/f2_model_ranges.ts, lane U/F's 11010b49). The measured side is unchanged: the share of single-family parcels at or above T_adu",
+   "now": "the ADU model range is the share of lots at or above a fixed T_adu = 0.14918 acre in every draw: min(1, room x S(T_adu) / S(0.115 acre)) per draw, S from the density class's lot-size bins, log-uniform within a bin; central_adu the same at central values (lane U/F's 89e80b24). The measured side is unchanged: the share of single-family parcels at or above T_adu",
    "superseded": "roomShareWithSetbacks(room, g) with g from setbackRoomFactorDraws at the ADU bills' setbacks, centred on the 0.115-acre central value (model_ranges.json SHA-256 aa5218dbc5c5550a0936dfde74aed404ed6d37acef44fa7cc03484d1339d42c2, registered on a5f25b56)",
    "reason": "a method error found from the definitions by the G-G review, not from any result: the superseded range was a share of lots at or above 0.115 acre scaled by a setback factor, while the measured share counts lots at or above T_adu, so the two did not measure the same thing. No count or measured share of an evidence county existed when it was found",
-   "model_ranges_sha256": "9a60232a9e3d7f741777dfb3ae9e13c756725249f82331229ab9e96aa66afe76"
-  }
+   "model_ranges_sha256": "4b5fbbc54a04bbdaeedbd760ff19a40ab4df2bfde8c124df9a8e2502157470eb",
+   "superseded_second": "11010b49's version, in which T(setting, d) was redrawn with the setback draws inside the ADU range (model_ranges.json SHA-256 9a60232a9e3d7f741777dfb3ae9e13c756725249f82331229ab9e96aa66afe76, registered on 97f90867); replaced after the second G-G review because the measured threshold is a fixed 0.14918 acre, so the model range must be at that same threshold in every draw (a definition fix, not from any result)"
+  },
+  "model_ranges_input": "validation/accuracy/e192/model_ranges.json is a committed input built on f5 (branch f5/funnel-uf, commit 89e80b24cc8434c19da384ff127eba7ad688e2b7) by tools/f2_model_ranges.ts from the f5 lever code (model/src/lotFit.ts, model/src/eligibility.ts), SHA-256 4b5fbbc54a04bbdaeedbd760ff19a40ab4df2bfde8c124df9a8e2502157470eb; the scoring branch carries it as an input and does not rebuild it. E-192's Fits room claim applies to that lever code as merged into the production build; if that code changes before it is merged, the claim does not carry over without a new check"
  },
  "holdout": {
   "unit": "market",
@@ -358,7 +360,7 @@
   },
   "G-D": {
    "coefficients": [],
-   "none_reason": "E-192 estimates no coefficient. The ADU range is the share of lots at or above T_adu: the room share times S(T_adu) / S(0.115 acre) from the density class's lot-size bins (log-uniform within a bin), capped at 1; the 0.115-acre range is the room share. The room model's coefficients and the class bins are freeze-3.3's (estimated on the D-042/D-046 truth set, refitted under D-363). This replaces the setback-factor text after the G-G review (test_set.adu_range_amendment)"
+   "none_reason": "E-192 estimates no coefficient. The ADU range is the share of lots at or above a fixed T_adu = 0.14918 acre in every draw: the room share times S(T_adu) / S(0.115 acre) from the density class's lot-size bins (log-uniform within a bin), capped at 1; the 0.115-acre range is the room share. The room model's coefficients and the class bins are freeze-3.3's (estimated on the D-042/D-046 truth set, refitted under D-363) (test_set.adu_range_amendment)"
   },
   "G-E": {
    "component_audit": [
@@ -366,7 +368,7 @@
      "component": "C1_bill_threshold_setbacks",
      "phase": "single_cross_section",
      "readings": {
-      "coverage80": 0.8281,
+      "coverage80": 0.3846,
       "median_log_ratio": 0.0076
      },
      "readings_mm_threshold": {
@@ -378,19 +380,19 @@
       "adu": {
        "rural": {
         "n": 133,
-        "coverage80": 0.8421,
+        "coverage80": 0.3985,
         "median_log_ratio": 0.0277,
         "flag": false
        },
        "suburban": {
         "n": 74,
-        "coverage80": 0.8919,
+        "coverage80": 0.4324,
         "median_log_ratio": -0.0232,
         "flag": false
        },
        "urban": {
         "n": 14,
-        "coverage80": 0.3571,
+        "coverage80": 0.0,
         "median_log_ratio": -0.3403,
         "flag": true
        }
@@ -417,9 +419,9 @@
       }
      },
      "what": "development reading (guards.G-E.development_reading_rule): the registered scorer tools/f2_score.py on the 221 D-042/D-046 truth counties with lot-size bins (already seen) against their development ranges (validation/accuracy/e192/dev_ranges.json); S(>= 0.115) exact, S(>= T_adu) log-uniform within the 0.115 to 0.25 acre bin (approximate); tools/f2_dev_reading.py, validation/accuracy/e192/dev_reading.json",
-     "dev_reading_sha256": "0e441d974d3ed12dd5deccee81dad7d7a62a1d61385e312c930bb67335af77fa",
+     "dev_reading_sha256": "3bb186b7c874598071688532842daff8baa39d77ca9aebf452637e9090c39b42",
      "caveats": "in sample: the room model was fit on these counties, so the reading is optimistic; the log-uniform split shares the model's within-bin assumption, so it checks the base share and the bins more than the within-bin shape",
-     "observation": "both thresholds pass the registered bars in development (ADU coverage 0.828, median log ratio 0.008; 0.115 acre 0.796, 0.001); the urban class raises the G-A flag at both (ADU coverage 0.357, median log ratio -0.340; 0.115 acre 0.0, -0.232; 14 counties): the model sits above measured urban room shares. The first evidence set holds one urban county",
+     "observation": "at the fixed T_adu the development reading FAILS the coverage bar at the ADU threshold: coverage 0.385 (bar 0.6; rural 0.399, suburban 0.432, urban 0.0) with median log ratio 0.008; the 0.115-acre threshold passes (coverage 0.796, median log ratio 0.001). The median is centred, so the ADU range is too narrow rather than biased: with T_adu fixed, the range carries only the room model's error, not the uncertainty of the within-bin split S(T_adu) / S(0.115). The urban class raises the G-A flag at both thresholds (14 counties). In sample; the log-uniform split shares the model's within-bin assumption",
      "superseded": {
       "model_only_reading": {
        "readings": {
@@ -431,15 +433,28 @@
         "median_log_ratio": -0.0035
        },
        "what": "model-only development reading (coordinator ruling, 2026-11-11), from validation/accuracy/e192/model_ranges.json (tools/f2_model_ranges.ts; 5,000 draws, seed 20261014): over the 37 first-set counties, coverage80 is the share whose central room share (roomShareCentral) lies inside the stage's own P10 to P90, and median_log_ratio is the median of ln(central / P50). No parcel value enters it, so it checks the range's construction only, not its accuracy; the measured comparison is the score itself"
+      },
+      "second": {
+       "readings": {
+        "coverage80": 0.8281,
+        "median_log_ratio": 0.0076
+       },
+       "readings_mm_threshold": {
+        "coverage80": 0.7964,
+        "median_log_ratio": 0.0011
+       },
+       "dev_reading_sha256": "0e441d974d3ed12dd5deccee81dad7d7a62a1d61385e312c930bb67335af77fa",
+       "note": "on 11010b49's ranges (T redrawn per draw)"
       }
-     }
+     },
+     "dev_ranges_sha256": "c300dbc61d078cf0c5fa4e26d63fbd2d2d1519a7631c86fa40189e08aaef9437"
     }
    ],
    "development_reading_rule": {
     "decision": "coordinator ruling 2026-11-11 (D-394 follow-up), fixed before any truth-county share is computed",
     "counties": "the D-042/D-046 truth counties with lot-size bins in validation/eligible_lots_truth.json (already seen; development use allowed), excluding none by outcome",
     "measured": "S(>= 0.115) = (b0115_025 + b025_1 + b1_10 + ge_10) / (all bins, missing excluded), exact at the bin edge; S(>= 0.14918) = S(>= 0.25) + b0115_025 x ln(0.25 / 0.14918) / ln(0.25 / 0.115) / total: log-uniform lot area within the 0.115 to 0.25 acre bin. Approximate, labelled so, used for G-E only",
-    "model": "each county's ADU range (at T_adu) and 0.115-acre range from the development mode of tools/f2_model_ranges.ts (a separate output file; it can never overwrite validation/accuracy/e192/model_ranges.json)",
+    "model": "each county's ADU range (at the fixed T_adu = 0.14918 acre) and 0.115-acre range from the development mode of tools/f2_model_ranges.ts (validation/accuracy/e192/dev_ranges.json; it can never overwrite validation/accuracy/e192/model_ranges.json)",
     "scorer": "the registered scorer tools/f2_score.py on these shares and ranges (same components and rules)",
     "caveat": "the log-uniform split shares the model's own within-bin assumption, so this reading checks the base share and the bins more than the within-bin shape"
    }
