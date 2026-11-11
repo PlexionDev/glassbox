@@ -9,8 +9,8 @@ version: lever-approval-process-v1
 # test or any other scored validation result.
 # Distribution rule (D-384, coordinator): for F4 inputs the frozen central is the median of the draws. Each drawn input
 # is a two-piece uniform: half the mass uniform from the low end to the central, half from the central to the high end,
-# so the draws' median is exactly the register's central and the range is the register's. Until group H's rng.ts change
-# merges, model/src/approvalClock.ts carries the identical definition (sampleTwoPieceUniform) and its own validator.
+# so the draws' median is exactly the register's central and the range is the register's. Drawn and validated by the
+# shared type in model/src/rng.ts and model/src/assumptions.ts (group H; local helpers removed at integration, D-386).
 # The two user settings (approval odds, design premium) are not drawn: they are fixed at the value the user picks, shown
 # with their ranges (D-373 ruling M11), as the parking cap is (D-383).
 # ac_permit_risk_share, ac_permit_months_now, risk_premium_small_builder, construction_rate_spread, land_share_of_cost

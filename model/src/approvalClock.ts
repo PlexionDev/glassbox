@@ -42,9 +42,7 @@
  */
 
 import type { Draws } from "./params.ts";
-import { drawParameters, get, streamSeed } from "./params.ts";
-import { makeRng, type Rng } from "./rng.ts";
-import { validateAssumptions, type AssumptionFile } from "./assumptions.ts";
+import { get } from "./params.ts";
 import type { AdoptionInputs } from "./scenario.ts";
 import { normalCdf } from "./normal.ts";
 import { pencilAfterCostRatio, summarize, type CountyContext, type ScenarioResult } from "./benchmarks.ts";
@@ -530,48 +528,4 @@ export function approvalProcessAduBill(incByRight: readonly number[], incLever: 
     lawAlone: incByRight.map((x) => x * lawShare),
     covered: incByRight.slice(),
   };
-}
-
-// D-384 distribution rule, local copy. Group H adds the type `two_piece_uniform` to model/src/rng.ts, the validator,
-// Sobol and the other samplers; until that merges into f5/build this file carries the identical definition so the
-// lever file can be validated and drawn here. The integrator replaces both helpers with rng.ts's `sample` and the
-// shared validator (docs/f5-wiring/E.md); draws are identical (same per-parameter stream, same inverse CDF).
-
-/** D-384: half the mass uniform on [min, median], half on [median, max], by one uniform; the draws' median is `median`. */
-export function sampleTwoPieceUniform(min: number, median: number, max: number, rng: Rng): number {
-  const u = rng();
-  return u < 0.5 ? min + (median - min) * (2 * u) : median + (max - median) * (2 * u - 1);
-}
-
-type TwoPiece = { type: "two_piece_uniform"; min: number; median: number; max: number };
-const isTwoPiece = (dist: unknown): dist is TwoPiece => (dist as { type?: string } | null)?.type === "two_piece_uniform";
-
-/** The shared validator, with two_piece_uniform checked as D-384 states (min ≤ median ≤ max, min < max, value = median). */
-export function validateApprovalProcessFile(file: unknown, name = "approval_process.yaml"): string[] {
-  const f = file as AssumptionFile | null;
-  if (!f || !Array.isArray(f.parameters)) return validateAssumptions(file, name);
-  const errors = validateAssumptions({ ...f, parameters: f.parameters.map((p) => (isTwoPiece(p.distribution) ? { ...p, distribution: { type: "fixed" } } : p)) }, name);
-  for (const p of f.parameters) {
-    const dist = p.distribution as unknown;
-    if (!isTwoPiece(dist)) continue;
-    const where = `${name}:${p.id}`;
-    if (!(dist.min <= dist.median && dist.median <= dist.max && dist.min < dist.max)) errors.push(`${where}: two_piece_uniform needs min ≤ median ≤ max and min < max`);
-    if (p.value !== dist.median) errors.push(`${where}: value ${p.value} must equal the two_piece_uniform median ${dist.median}`);
-  }
-  return errors;
-}
-
-/** Draws of the lever file's parameters: each on its own stream (as drawParameters), two_piece_uniform by the helper. */
-export function drawApprovalProcessParameters(file: AssumptionFile, draws: number, seed: number): Draws {
-  const out: Draws = new Map();
-  for (const p of file.parameters) {
-    const dist = p.distribution as unknown;
-    if (!isTwoPiece(dist)) {
-      out.set(p.id, drawParameters([file], [p.id], draws, seed).get(p.id)!);
-      continue;
-    }
-    const rng = makeRng(streamSeed(seed, p.id));
-    out.set(p.id, Float64Array.from({ length: draws }, () => sampleTwoPieceUniform(dist.min, dist.median, dist.max, rng)));
-  }
-  return out;
 }

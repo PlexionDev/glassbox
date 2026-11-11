@@ -10,8 +10,8 @@ import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 import {
   APPROVAL_PROCESS_EVIDENCE_LABEL, APPROVAL_PROCESS_PARAMS, approvalProcessAduBill, BY_RIGHT_OFFICIAL, DESIGN_COST_PREMIUM_SETTING, DESIGN_STANDARDS_OFFICIAL,
-  RELIEF_APPROVAL_ODDS_SETTING, adoptionIncrement, approvalCarry, approvalProcessAdoption, approvalProcessEffect, drawApprovalProcessParameters,
-  makeRng, proForma, sampleTwoPieceUniform, validateApprovalProcessFile,
+  RELIEF_APPROVAL_ODDS_SETTING, adoptionIncrement, approvalCarry, approvalProcessAdoption, approvalProcessEffect, drawParameters,
+  makeRng, proForma, sample, validateAssumptions,
   type AdoptionInputs, type ApprovalProcessEffect, type AssumptionFile, type ByRightSetting, type DesignStandardsSetting, type Draws,
 } from "../../model/index.ts";
 import { FROZEN_DIGESTS, FROZEN_VARIANTS, approvalClockCase, clockParams, proFormaCase, scenarioCase } from "./approval-process-frozen.ts";
@@ -21,10 +21,13 @@ const D = 32; // clockParams draws
 const YEARS = 5;
 const file = parse(readFileSync(APPROVAL_PROCESS_PARAMS, "utf8")) as AssumptionFile & { settings: Record<string, { official: string; values: string[]; user_settings: { id: string; central: number; range: number[] }[] }>; evidence_label: string };
 
+/** The lever file's draws through the shared sampler (D-384 two_piece_uniform in model/src/rng.ts; D-386). */
+const drawLever = (n: number, seed: number): Draws => drawParameters([file], file.parameters.map((q) => q.id), n, seed);
+
 /** Production-like draws: the approval-clock and core parameters (seeded, over their ranges) plus the lever file's own draws. */
 function leverParams(over: Record<string, number> = {}, seed = 7): Draws {
   const p = clockParams();
-  for (const [k, v] of drawApprovalProcessParameters(file, D, seed)) p.set(k, v);
+  for (const [k, v] of drawLever(D, seed)) p.set(k, v);
   for (const [k, v] of Object.entries(over)) p.set(k, new Float64Array(D).fill(v));
   return p;
 }
@@ -187,7 +190,7 @@ test("approval-clock bounds hold: cost ratio >= 1, premium add in [0, premium x 
 });
 
 test("lever file: validates, its inputs equal the register's centrals and ranges, settings and label as ruled", () => {
-  assert.deepEqual(validateApprovalProcessFile(file), []);
+  assert.deepEqual(validateAssumptions(file, "approval_process.yaml"), []);
   const reg = parse(readFileSync("levers/f4/levers_f4.yaml", "utf8")) as { levers: { id: string; inputs: { id: string; central: number; range: number[]; label_assumption_driven?: boolean }[] }[] };
   const ids = new Set(file.parameters.map((q) => q.id));
   for (const lv of reg.levers.filter((l) => l.id === "by_right" || l.id === "design_standards")) {
@@ -218,18 +221,19 @@ test("lever file: validates, its inputs equal the register's centrals and ranges
   assert.equal(APPROVAL_PROCESS_EVIDENCE_LABEL, "assumption-driven: shows direction, not size");
   // The validator catches a central that is not the median.
   const bad = { ...file, parameters: file.parameters.map((q) => (q.id === "f4_relief_extra_months" ? { ...q, value: 4 } : q)) };
-  assert.ok(validateApprovalProcessFile(bad).some((m) => m.includes("must equal the two_piece_uniform median")));
+  assert.ok(validateAssumptions(bad, "approval_process.yaml").some((m) => m.includes("must equal the two-piece uniform's median")));
 });
 
 test("D-384 two-piece uniform: the definition, draws' median at the central, range kept, one stream per parameter", () => {
   // The definition: u below 0.5 maps onto [min, median], from 0.5 onto [median, max].
   const fixedU = (u: number) => () => u;
-  assert.equal(sampleTwoPieceUniform(1, 3, 9, fixedU(0)), 1);
-  assert.equal(sampleTwoPieceUniform(1, 3, 9, fixedU(0.25)), 2);
-  assert.equal(sampleTwoPieceUniform(1, 3, 9, fixedU(0.5)), 3);
-  assert.equal(sampleTwoPieceUniform(1, 3, 9, fixedU(0.75)), 6);
+  const tp = { type: "two_piece_uniform", min: 1, median: 3, max: 9 } as const;
+  assert.equal(sample(tp, 3, fixedU(0)), 1);
+  assert.equal(sample(tp, 3, fixedU(0.25)), 2);
+  assert.equal(sample(tp, 3, fixedU(0.5)), 3);
+  assert.equal(sample(tp, 3, fixedU(0.75)), 6);
   const N = 20001;
-  const big = drawApprovalProcessParameters(file, N, 385);
+  const big = drawLever(N, 385);
   for (const q of file.parameters) {
     const a = Float64Array.from(big.get(q.id)!).sort();
     const dist = q.distribution as unknown as { type: string; min: number; max: number };
@@ -239,8 +243,8 @@ test("D-384 two-piece uniform: the definition, draws' median at the central, ran
     assert.ok(a[0]! >= dist.min && a[N - 1]! <= dist.max, `${q.id}: outside its range`);
   }
   // Same seed, same draws; another seed, other draws.
-  assert.deepEqual(drawApprovalProcessParameters(file, 50, 1), drawApprovalProcessParameters(file, 50, 1));
-  assert.notDeepEqual(drawApprovalProcessParameters(file, 50, 1).get("f4_relief_extra_months"), drawApprovalProcessParameters(file, 50, 2).get("f4_relief_extra_months"));
+  assert.deepEqual(drawLever(50, 1), drawLever(50, 1));
+  assert.notDeepEqual(drawLever(50, 1).get("f4_relief_extra_months"), drawLever(50, 2).get("f4_relief_extra_months"));
 });
 
 test("hearing with local review: reviewed lots wait the plain lots' months plus the design split, at the drawn time shares", () => {
@@ -250,6 +254,7 @@ test("hearing with local review: reviewed lots wait the plain lots' months plus 
   const e = approvalProcessEffect({ byRight: "hearing", design: "local_review", params: p, treasury10y: T10, draws: D });
   for (let d = 0; d < D; d++) {
     assert.ok(Math.abs(e.reviewed.extraMonths[d]! - X[d]!) < 1e-12, "reviewed lots wait X under a hearing (no double count)");
+    assert.ok(Math.abs(e.plain.extraMonths[d]! - X[d]! * (1 - ts[d]!)) < 1e-12, "plain lots wait X x (1 - ts) under a hearing");
     assert.ok(Math.abs(e.reviewed.extraMonths[d]! - (e.plain.extraMonths[d]! + ts[d]! * X[d]!)) < 1e-12, "reviewed = plain + ts x X");
   }
   const eo = approvalProcessEffect({ byRight: "hearing", design: "objective", params: p, treasury10y: T10, draws: D });
@@ -290,6 +295,7 @@ test("ADU bills: current law held at by right, the whole loss charged to the bil
   const h = run("hearing", "local_review", p), o = official(p);
   h.forEach((cd, i) => cd.forEach((yd, d) => {
     const s = approvalProcessAduBill(o[i]![d]!, yd, 0.3);
+    assert.deepEqual(s.covered, o[i]![d]!, "covered is the by-right increment");
     s.bill.forEach((x, t) => assert.ok(x >= 0 && x <= o[i]![d]![t]! * 0.7 + 1e-9));
     assert.deepEqual(s.lawAlone, o[i]![d]!.map((x) => x * 0.3));
   }));
