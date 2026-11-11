@@ -214,13 +214,14 @@
   },
   "code_maps_fixed": {
    "file": "validation/accuracy/e192/code_maps.json",
-   "sha256": "9d2572aac6da33008a1222e93d18c869e72a12c04340597f00b5111527e077f9",
+   "sha256": "46239c8db9829736e1275fa5eda4f28726a0652a18dc33cf62043ddf9aaba3b0",
    "inputs": "validation/accuracy/e192/codemap_inputs/ (layer metadata, distinct use values, MN county codes; read 2026-11-11 through the guard, no count; validation/accuracy/e192/codemap_reads.json)",
    "residential_values": {
-    "NC": 329,
-    "MN": 53
+    "MN": 7,
+    "NC": 224
    },
-   "county_field_note": "the Minnesota layer's co_code holds the 5-digit FIPS; tools/f2_room_counts.py county_value accepts that form (commit ebbd217d)"
+   "county_field_note": "the Minnesota layer's co_code holds the 5-digit FIPS; tools/f2_room_counts.py county_value accepts that form (commit ebbd217d, kept through the merge of 11060e8e)",
+   "amendment": "D-393 residential clause amendment (coordinator ruling, 2026-11-11), from the value lists alone, no count: codemap rerun under lane U/F's tightened rule (11060e8e), then tools/f2_clause_review.py excludes every taken value naming a multi-unit (X1), condominium or attached (X2), commercial (X3), institutional (X4), seasonal or recreational (X5), manufactured-home park (X6), mixed or other non-single-dwelling (X7) or vacant-land (X8) use; every value included or excluded, with its rule, is in validation/accuracy/e192/residential_clause_review.json"
   }
  },
  "holdout": {
@@ -400,7 +401,7 @@
    "record": "validation/accuracy/e192/dry_run.json",
    "ran_utc": "2026-11-11T05:36:49+00:00",
    "result": "pass, 11 of 11 steps (tools/f2_room_counts.py dry-run; the clone's code map is synthetic, the commit holds the real one)",
-   "rerun_required": "the dry run on ebbd217d passed (11 of 11) but predates lane U/F's fix to the stub path; G-F.dry_run_commit is replaced by a fresh dry run on the commit holding the fix before the status turns REGISTERED"
+   "rerun_required": "the dry runs on ebbd217d and on lane U/F's 11060e8e predate the amended code map; G-F.dry_run_commit is set to lane U/F's dry run on the commit holding its precheck tests, before the status turns REGISTERED"
   },
   "G-G": {
    "review_record": "validation/reviews/<commit>.json",
