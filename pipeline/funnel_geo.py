@@ -180,6 +180,9 @@ const out = { g: {}, g_central: {}, adu_ratio: {}, t_adu_central: smallestLotFor
 for (const cls of ["rural", "suburban", "urban"]) {
   out.g[cls] = Object.fromEntries(setbacks.map((s) => [s, Array.from(setbackRoomFactorDraws(p, cls, s, draws))]));
   out.g_central[cls] = setbackRoomFactor(binsForClass(central, cls, 0), setbacks[1], geometryAt(central, 0));
+  out.adu_ratio_central = out.adu_ratio_central || {};
+  out.adu_ratio_central[cls] = Object.fromEntries(setbacks.map((s) => { const b = binsForClass(central, cls, 0);
+    return [s, shareAtLeast(b, smallestLotForAdu(s, geometryAt(central, 0)).sqft) / shareAtLeast(b, 0.115 * SQFT_PER_ACRE)]; }));
   // the ADU room ratio: S(T(setting)) / S(0.115 acre), the share of lots holding a house and an ADU over the share the
   // room model is defined on (log-uniform within bins, as lotFit.ts shareAtLeast)
   out.adu_ratio[cls] = Object.fromEntries(setbacks.map((s) => [s, Array.from({ length: draws }, (_, d) => {
@@ -376,6 +379,11 @@ class Base:
                 LOTFIT_CACHE.write_text(json.dumps({"key": key, "value": self._lotfit}))
         return self._lotfit
 
+    def adu_width_k(self) -> float:
+        if not hasattr(self, "_k"):
+            self._k = json.loads(ADU_WIDTH.read_text())["k"]
+        return self._k
+
     def sf_only(self, county: str) -> pl.Series:
         """The county's single-family-only zoned share per draw (parta/l0.ts zoningShare, as cli/run.ts draws it)."""
         if county not in self._sf:
@@ -395,6 +403,17 @@ class Base:
 
 
 # --------------------------------------------------------------------------------------------- stages
+
+
+ADU_WIDTH = ROOT / "validation/accuracy/e192/width_calibration.json"  # k, calibrated on development data (tools/f2_width_calibration.py)
+_ROOM_COEF = json.loads((ROOT / "validation/eligible_lots_validation.json").read_text())["lot_room"]["coefficients"]
+
+
+def room_central(density: float, pre1940: float) -> float:
+    """model/src/eligibility.ts roomShareCentral: the lot-room model without error."""
+    b = (list(_ROOM_COEF) + [0.0, 0.0])[:3]
+    z = b[0] + b[1] * math.log(max(density, 1e-6)) + b[2] * pre1940
+    return 1 / (1 + math.exp(-z))
 
 
 def added_homes(homes: pl.Series, lots: pl.Series, bill: str) -> pl.Series:
@@ -421,7 +440,13 @@ def county_steps(base: Base, county: str, bill: str, settings: dict) -> dict[str
             # detached ADU need T_adu (smallestLotForAdu, 6,498 sq ft at central geometry); the ADU room is the share
             # at or above T_adu at the setting: room x S(T(setting)) / S(0.115 acre), capped at 1
             room = (room * pl.Series(lf["adu_ratio"][c["density_class"]][sb], dtype=pl.Float64)).clip(upper_bound=1.0)
-    fs = base.flood[county]["share"]
+            # ADU range width (D-391, coordinator rulings): k calibrated on development data only
+            # (validation/accuracy/e192/width_calibration.json), applied per draw around the county's ADU room median m:
+            # x -> min(1, m (x / m)^k), so the median stays and only the spread widens
+            k = base.adu_width_k()
+            if k != 1 and not settings.get("adu_unwidened"):
+                room = widened_room(base, county, bill, settings, room, k)
+    fs = base.flood[county]["share"]  # (q4 below)
     q4 = zero if "q4" in off else pl.Series([min(1.0, fs * a) for a in lf["flood_avoid"]], dtype=pl.Float64)
     if "q5" in off:
         q5 = zero
@@ -431,6 +456,40 @@ def county_steps(base: Base, county: str, bill: str, settings: dict) -> dict[str
     q7 = pl.Series(q7c, dtype=pl.Float64) if (bill == "HB 2185" and q7c is not None) else zero
     q8 = zero if "q8" in off else pl.Series(base.judgment_draws("protected_share"), dtype=pl.Float64)
     return {"q2": q2, "room": room, "q4": q4, "q5": q5, "q7": q7, "q8": q8}
+
+
+def widened_room(base: Base, county: str, bill: str, settings: dict, room: pl.Series, k: float) -> pl.Series:
+    """The ADU range width (D-391; k calibrated on development data, coordinator rulings): the county's Fits lots per
+    draw, F = E x (its reached share of detached homes) x (the other steps' kept share) x room, are widened around their
+    own median M, F' = M (F / M)^k, by setting room' = F' / (E x reached x others), capped at 1. The county's P50 stays
+    exactly; only the spread widens; every sum stays exact because the widening is a per-draw room share."""
+    D = base.draws
+    c = base.l0["counties"][county]
+    e = pl.Series([float(x) for x in c["l0"]], dtype=pl.Float64)
+    noise = settings.get("noise", True)
+    reading = settings.get("_reading", "run")
+    reached = pl.Series([0.0] * D)
+    for p in base.by_county[county]:
+        r = base.reach["municipalities"][p["muni"]][bill]
+        if reading == "all" or r[reading]["reached"]:
+            reached = reached + base.w(p["geoid"], noise)
+    st = {"q2": base.q2(county, bill)}
+    lf = base.lotfit()
+    off = set(settings.get("steps_off", ()))
+    zero = pl.Series([0.0] * D)
+    q4 = zero if "q4" in off else pl.Series([min(1.0, base.flood[county]["share"] * a) for a in lf["flood_avoid"]], dtype=pl.Float64)
+    q5 = zero if "q5" in off else pl.Series([h * (1 - o) for h, o in zip(base.judgment_draws("historic_share"), base.judgment_draws("omega5"))], dtype=pl.Float64)
+    q8 = zero if "q8" in off else pl.Series(base.judgment_draws("protected_share"), dtype=pl.Float64)
+    others = (1 - st["q2"]) * (1 - q4) * (1 - q5) * (1 - q8)  # the ADU bills keep q7 lots
+    base_f = e * reached * others
+    f = base_f * room
+    m = q3(f)[1]
+    if not m > 0:
+        return room
+    fw = f.to_list()
+    bw = base_f.to_list()
+    rl = room.to_list()
+    return pl.Series([min(1.0, (m * (x / m) ** k) / b) if b > 0 and x > 0 else r for x, b, r in zip(fw, bw, rl)], dtype=pl.Float64)
 
 
 def keep_chain(st: dict[str, pl.Series]) -> list[pl.Series]:
