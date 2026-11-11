@@ -6,9 +6,9 @@ For the integrator, who owns `cli/run.ts`, `app/scripts/lever-grid.ts`, `app/lib
 
 | File | What |
 | --- | --- |
-| `model/src/lotFit.ts` (new) | `storyCostShare`, `storyCostShareDraws` and `homesPerProject` (coordinator rulings F1, F2), `twoPieceUniform` and `drawLotFitParameters` (D-384 draws, local until `rng.ts` has the type), `shareAtLeast`, `smallestLotForAdu` (T), `setbackRoomFactor` and `setbackRoomFactorDraws` (g), `homesOnLot`, `homesThatFit` (f), `storiesFactor` and `storiesFactorDraws` (f(setting) / f(official)), `storyCostFactor`, `geometryAt`, `buildingFitAt`, `binsForClass`, `SETBACK_SETTINGS`, `OFFICIAL_SETBACKS`, `STORY_SETTINGS`, `OFFICIAL_STORIES` |
+| `model/src/lotFit.ts` (new) | `storyCostShare`, `storyCostShareDraws` and `homesPerProject` (coordinator rulings F1, F2), `shareAtLeast`, `smallestLotForAdu` (T), `setbackRoomFactor` and `setbackRoomFactorDraws` (g), `homesOnLot`, `homesThatFit` (f), `storiesFactor` and `storiesFactorDraws` (f(setting) / f(official)), `storyCostFactor`, `geometryAt`, `buildingFitAt`, `binsForClass`, `SETBACK_SETTINGS`, `OFFICIAL_SETBACKS`, `STORY_SETTINGS`, `OFFICIAL_STORIES` |
 | `model/src/eligibility.ts` | `roomShareWithSetbacks(room, g)`: room x g capped at 1, a new array; at g = 1 every draw is returned unchanged |
-| `assumptions/levers/lot_fit.yaml` (new) | the register's 13 `f4_` inputs (ranged ones as `two_piece_uniform: {low, high}` beside a fixed distribution) and 15 fixed `lf_bin_share_<class>_<bin>` values; read only with these levers |
+| `assumptions/levers/lot_fit.yaml` (new) | the register's 13 `f4_` inputs (ranged ones as the shared `two_piece_uniform` distribution type, D-384, unified at integration, D-386) and 15 fixed `lf_bin_share_<class>_<bin>` values; read only with these levers |
 | `pipeline/lot_size_cap_bins.py`, `validation/lot_size_cap_bins.json` | new thresholds 4,000, 5,000, 6,500, 8,000 and 12,000 sq ft and `bin_shares_mean` per class; the 6,000, 10,000 and 20,000 values are unchanged (tested) |
 
 ## 1. Exports (`model/index.ts`)
@@ -29,8 +29,8 @@ export * from "./src/lotFit.ts";
 Rules, as for the other lever files:
 - `const LF_PARAMS = "assumptions/levers/lot_fit.yaml";` loaded, validated (`validateAssumptions`) and drawn only when either flag is given at a non-official value. With both flags at official, the file is not read and the run ID is unchanged apart from the code hash.
 - When it is read: `runId.update(readFileSync(LF_PARAMS))` and `runId.update(readFileSync("validation/lot_size_cap_bins.json"))`.
-- Draw with `drawLotFitParameters(lotFitFile, D, seed)` (lotFit.ts), **not** `drawParameters`: the ranged inputs are D-384 two-piece uniforms written as `two_piece_uniform: {low, high}` beside a fixed distribution, which `drawParameters` would hold at the central value. It uses the same per-id streams as `drawParameters` (seed XOR the id's hash), so adding these ids moves no other parameter's draws.
-- **Unify with group H:** once `model/src/rng.ts` carries the two-piece uniform type (group H), rewrite each `two_piece_uniform` entry in `lot_fit.yaml` as that distribution type, replace `twoPieceUniform` and `drawLotFitParameters` with the shared sampler and `drawParameters`, keep the test `D-384 draws` in `tests/model/lot-fit.test.ts` (half the mass on each side of the central value) and regenerate `validation/input_medians.json` and the documents it feeds once (they list only non-fixed distributions, so the new inputs appear only then).
+- Draw with `drawParameters([lotFitFile], ids, D, seed)`: the ranged inputs are the shared D-384 `two_piece_uniform` type (model/src/rng.ts). Per-id streams (seed XOR the id's hash), so adding these ids moves no other parameter's draws.
+- **Unified with group H (D-386, done at integration):** every ranged `lot_fit.yaml` entry is now `distribution: { type: two_piece_uniform, min, median, max }` with `median` equal to `value`; the local helper and `drawLotFitParameters` are removed; the draws of all 28 inputs are identical to the helper's (SHA-256 of 20,000 draws at seeds 1, 3, 7 and 42). The test `D-384 draws` in `tests/model/lot-fit.test.ts` stays. `validation/input_medians.json` and the documents it feeds were regenerated once after the merges.
 - `--max-stories 4` also needs `ss_cost_saving_share` from `assumptions/levers/single_stair.yaml` (not repeated in `lot_fit.yaml`); draw it with the same `drawParameters` call and seed so it equals the single-stair run's draws.
 - Neither flag with `--place` or `--as-of` (county and state results only), as `--single-stair`.
 
@@ -70,7 +70,7 @@ const u = (d: number) => Math.min(maxUnits, Math.max(minUnits, Math.round(units[
 const homesPerLot = Float64Array.from({ length: D }, (_, d) => u(d));
 const storiesFactor = stories === OFFICIAL_STORIES ? undefined
   : contexts.map((c) => storiesFactorDraws(lf, c.densityClass!, stories, homesPerLot, D));
-const premium = get(lf, "f4_cost_premium_above_3_stories") /* lf = drawLotFitParameters(lotFitFile, D, seed) */, stair = get(q, "ss_cost_saving_share");
+const premium = get(lf, "f4_cost_premium_above_3_stories") /* lf = drawParameters([lotFitFile], ids, D, seed) */, stair = get(q, "ss_cost_saving_share");
 const singleStairStories = /* the PA single_stair lever setting in stories, or null when off */ null;
 // The taller form carries the full premium and stair (share 1); chooseStoryForm (below) keeps it only where it is the
 // better form. storyCostShareDraws is reported (share of projects using the extra height), not applied to cost.

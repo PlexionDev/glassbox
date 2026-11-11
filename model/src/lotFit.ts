@@ -29,18 +29,16 @@
  *         setbacks lever's ADU settings.
  * Draws (D-384): every new F4 input with a range is drawn from a two-piece uniform, half the mass between low and
  *         central and half between central and high, so its frozen central value is the median of its draws.
- *         Until model/src/rng.ts has that type (group H), lot_fit.yaml records it as `two_piece_uniform: {low, high}`
- *         beside a fixed distribution, and drawLotFitParameters (below) draws it; drawParameters would hold it fixed.
+ *         lot_fit.yaml writes it as the shared distribution type `two_piece_uniform` (model/src/rng.ts), drawn by
+ *         drawParameters (D-386).
  * Invariants (tested): g = 1 at the official setting; the bill setting gives g = 1 exactly at central values (house
  *         width binds); smaller ADU setbacks never lower g; homes per project non-decreasing in stories and never
  *         above homes per lot; floor area <= stories x lot area x coverage; storyCostFactor(3) = 1; s in [0, 1].
- * Pure: no I/O. Inputs come from assumptions/levers/lot_fit.yaml through drawLotFitParameters (and
- * ss_cost_saving_share from assumptions/levers/single_stair.yaml through drawParameters).
+ * Pure: no I/O. Inputs come from assumptions/levers/lot_fit.yaml through drawParameters (and
+ * ss_cost_saving_share from assumptions/levers/single_stair.yaml through the same call).
  */
 
-import { get, streamSeed, type Draws } from "./params.ts";
-import { makeRng, sample } from "./rng.ts";
-import type { AssumptionFile } from "./assumptions.ts";
+import { get, type Draws } from "./params.ts";
 import type { DensityClass } from "./eligibility.ts";
 
 export const SQFT_PER_ACRE = 43_560;
@@ -53,34 +51,6 @@ export const LOT_BINS_ACRES: readonly (readonly [string, number, number])[] = [
   ["b1_10", 1.0, 10.0],
   ["ge_10", 10.0, 100.0],
 ];
-
-/**
- * D-384 two-piece uniform: u in [0, 1) maps to low + 2u (central - low) below the median and to
- * central + (2u - 1)(high - central) above it, so half the draws fall on each side of central (its median).
- * A local helper until model/src/rng.ts carries the type (group H); the integrator unifies the two.
- */
-export function twoPieceUniform(u: number, low: number, central: number, high: number): number {
-  if (!(low <= central && central <= high)) throw new Error("two-piece uniform needs low <= central <= high");
-  return u < 0.5 ? low + 2 * u * (central - low) : central + (2 * u - 1) * (high - central);
-}
-
-type LotFitParameter = AssumptionFile["parameters"][number] & { two_piece_uniform?: { low: number; high: number } };
-
-/**
- * Draws for every lot_fit.yaml parameter, on the same per-id streams as drawParameters (seed XOR the id's hash): a
- * parameter with `two_piece_uniform` is drawn from it around its value; any other from its distribution.
- */
-export function drawLotFitParameters(file: AssumptionFile, draws: number, seed: number): Draws {
-  const out: Draws = new Map();
-  for (const p of file.parameters as LotFitParameter[]) {
-    const rng = makeRng(streamSeed(seed, p.id));
-    const arr = new Float64Array(draws);
-    const t = p.two_piece_uniform;
-    for (let d = 0; d < draws; d++) arr[d] = t ? twoPieceUniform(rng(), t.low, p.value, t.high) : sample(p.distribution, p.value, rng);
-    out.set(p.id, arr);
-  }
-  return out;
-}
 
 /** Lots (counts or shares) per bin key. */
 export type LotBins = Record<string, number>;

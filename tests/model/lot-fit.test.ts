@@ -9,16 +9,17 @@ import { parse } from "yaml";
 import { drawParameters, pencilAfterCostRatio, validateAssumptions, type AssumptionFile, type Draws } from "../../model/index.ts";
 import { roomShareWithSetbacks } from "../../model/src/eligibility.ts";
 import {
-  LOT_BINS_ACRES, OFFICIAL_SETBACKS, OFFICIAL_STORIES, SETBACK_SETTINGS, aduSetbacks, binsForClass, buildingFitAt, drawLotFitParameters, geometryAt,
-  homesOnLot, homesThatFit, twoPieceUniform, setbackRoomFactor, setbackRoomFactorDraws, shareAtLeast, smallestLotForAdu, storiesFactor, storiesFactorDraws, storyCostFactor, storyCostShare, storyCostShareDraws, homesPerProject, chooseStoryForm,
+  LOT_BINS_ACRES, OFFICIAL_SETBACKS, OFFICIAL_STORIES, SETBACK_SETTINGS, aduSetbacks, binsForClass, buildingFitAt, geometryAt,
+  homesOnLot, homesThatFit, setbackRoomFactor, setbackRoomFactorDraws, shareAtLeast, smallestLotForAdu, storiesFactor, storiesFactorDraws, storyCostFactor, storyCostShare, storyCostShareDraws, homesPerProject, chooseStoryForm,
   type LotGeometry,
 } from "../../model/src/lotFit.ts";
+import { sample, type Distribution } from "../../model/src/rng.ts";
 
 const FILE = parse(readFileSync("assumptions/levers/lot_fit.yaml", "utf8")) as AssumptionFile;
 const IDS = FILE.parameters.map((p) => p.id);
 const CENTRAL: Draws = new Map(FILE.parameters.map((p) => [p.id, Float64Array.of(p.value)]));
 const N = 2000;
-const DRAWS = drawLotFitParameters(FILE, N, 1);
+const DRAWS = drawParameters([FILE], IDS, N, 1);
 const CLASSES = ["rural", "suburban", "urban"] as const;
 const BILL = "4 ft side and rear for ADUs (HB 2186, SB 1346)" as const;
 const NONE = "no side or rear setback for the ADU" as const;
@@ -34,11 +35,13 @@ test("lot_fit.yaml validates and matches the D-373 register's central values and
     const p = byId.get(i.id);
     assert.ok(p, `${i.id} missing from lot_fit.yaml`);
     assert.equal(p.value, i.central, i.id);
-    // D-384: a ranged new input is a two-piece uniform around its central value (fixed distribution until rng.ts has the type).
-    assert.equal(p.distribution.type, "fixed", i.id);
-    const t = (p as unknown as { two_piece_uniform?: { low: number; high: number } }).two_piece_uniform;
-    if (i.range![0] === i.range![1]) assert.equal(t, undefined, i.id);
-    else assert.deepEqual([t!.low, t!.high], i.range, i.id);
+    // D-384: a ranged new input is the shared two-piece uniform type with its central value as the median (D-386).
+    const d = p.distribution;
+    if (i.range![0] === i.range![1]) assert.equal(d.type, "fixed", i.id);
+    else {
+      assert.equal(d.type, "two_piece_uniform", i.id);
+      if (d.type === "two_piece_uniform") { assert.deepEqual([d.min, d.max], i.range, i.id); assert.equal(d.median, p.value, i.id); }
+    }
     n++;
   }
   assert.equal(n, 13);
@@ -241,25 +244,29 @@ test("every setbacks setting is handled; settings and official values are the re
 });
 
 test("D-384 draws: two-piece uniform puts half the mass on each side of the central value; lot_fit draws follow it", () => {
-  assert.equal(twoPieceUniform(0, 15, 25, 35), 15);
-  assert.equal(twoPieceUniform(0.25, 15, 25, 35), 20);
-  assert.equal(twoPieceUniform(0.5, 15, 25, 35), 25);
-  assert.equal(twoPieceUniform(0.75, 4, 10, 35), 22.5);
-  assert.throws(() => twoPieceUniform(0.3, 5, 1, 9));
-  const big = drawLotFitParameters(FILE, 20000, 7);
-  for (const p of FILE.parameters as (AssumptionFile["parameters"][number] & { two_piece_uniform?: { low: number; high: number } })[]) {
+  // The shared sampler (model/src/rng.ts): u below 0.5 maps onto the lower half, u at or above 0.5 onto the upper half.
+  const at = (u: number, dist: Distribution) => sample(dist, Number.NaN, () => u);
+  assert.equal(at(0, { type: "two_piece_uniform", min: 15, median: 25, max: 35 }), 15);
+  assert.equal(at(0.25, { type: "two_piece_uniform", min: 15, median: 25, max: 35 }), 20);
+  assert.equal(at(0.5, { type: "two_piece_uniform", min: 15, median: 25, max: 35 }), 25);
+  assert.equal(at(0.75, { type: "two_piece_uniform", min: 4, median: 10, max: 35 }), 22.5);
+  const bad = { ...FILE, parameters: [{ ...FILE.parameters[0]!, value: 1, distribution: { type: "two_piece_uniform" as const, min: 5, median: 1, max: 9 } }] };
+  assert.ok(validateAssumptions(bad, "bad").length > 0, "a median outside its range is refused");
+  const big = drawParameters([FILE], IDS, 20000, 7);
+  let ranged = 0;
+  for (const p of FILE.parameters) {
     const x = big.get(p.id)!;
-    const t = p.two_piece_uniform;
-    if (!t) { assert.ok(x.every((v) => v === p.value), `${p.id}: fixed`); continue; }
+    const t = p.distribution;
+    if (t.type === "fixed") { assert.ok(x.every((v) => v === p.value), `${p.id}: fixed`); continue; }
+    assert.equal(t.type, "two_piece_uniform", p.id);
+    if (t.type !== "two_piece_uniform") continue;
+    ranged++;
     const below = x.filter((v) => v < p.value).length / x.length, above = x.filter((v) => v > p.value).length / x.length;
-    assert.ok(x.every((v) => v >= t.low && v <= t.high), `${p.id}: inside its range`);
-    if (t.low < p.value) assert.ok(Math.abs(below - 0.5) < 0.02, `${p.id}: ${below} below central`);
-    if (t.high > p.value) assert.ok(Math.abs(above - 0.5) < 0.02, `${p.id}: ${above} above central`);
+    assert.ok(x.every((v) => v >= t.min && v <= t.max), `${p.id}: inside its range`);
+    if (t.min < p.value) assert.ok(Math.abs(below - 0.5) < 0.02, `${p.id}: ${below} below central`);
+    if (t.max > p.value) assert.ok(Math.abs(above - 0.5) < 0.02, `${p.id}: ${above} above central`);
   }
-  // Same per-id streams as drawParameters: a fixed input agrees, and a ranged input uses the stream's own uniforms.
-  const fixedIds = FILE.parameters.filter((p) => !("two_piece_uniform" in p)).map((p) => p.id);
-  const viaShared = drawParameters([FILE], fixedIds, 50, 3), viaLocal = drawLotFitParameters(FILE, 50, 3);
-  for (const id of fixedIds) assert.deepEqual(viaLocal.get(id), viaShared.get(id));
+  assert.equal(ranged, 12, "every ranged lot_fit input is a two-piece uniform");
 });
 
 test("height is optional: with the better of the 3-story and taller forms, missing-middle output is non-decreasing in stories", () => {

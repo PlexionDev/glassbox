@@ -9,17 +9,16 @@ version: lever-lot-fit-v1
 # assumes; register input f4_within_bin_shape, assumed and assumption-driven; uniform is the sensitivity shape). No
 # value here was set from a retrocast, an E-series result or any scored validation result.
 # Draws (D-384, coordinator rule for every new F4 input): the frozen central `value` is the median of the draws. Each
-# ranged input is a two-piece uniform, half the mass between `low` and `value` and half between `value` and `high`.
-# Until model/src/rng.ts carries that type (group H), it is written as `two_piece_uniform: {low, high}` beside a fixed
-# distribution and drawn by model/src/lotFit.ts drawLotFitParameters; drawParameters would hold these inputs fixed.
-# The integrator moves them to the shared type once it exists (docs/f5-wiring/F.md).
+# ranged input is the shared distribution type `two_piece_uniform` (model/src/rng.ts, group H), half the mass between
+# `min` and `median` and half between `median` and `max`, with `median` equal to `value`; drawn by drawParameters like
+# any other input. Moved to the shared type at integration (D-386); the draws are identical to the earlier local
+# helper's for every input and seed checked.
 parameters:
   # ---------------------------------------------------------------- max_stories
   - id: f4_gross_sqft_per_home
     label: "Gross floor area per home in a 2 to 6 home building (exterior dimensions, all floors, common areas included)"
     value: 1004
-    distribution: { type: fixed }
-    two_piece_uniform: { low: 850, high: 1350 }
+    distribution: { type: two_piece_uniform, min: 850, median: 1004, max: 1350 }
     units: gross sq ft per home
     source: >-
       U.S. Census Bureau, Survey of Construction, Number of Multifamily Units Completed by Square Feet per Unit
@@ -35,8 +34,7 @@ parameters:
   - id: f4_max_building_coverage
     label: "Largest share of a lot a building may cover in Pennsylvania single-family districts"
     value: 0.35
-    distribution: { type: fixed }
-    two_piece_uniform: { low: 0.25, high: 0.5 }
+    distribution: { type: two_piece_uniform, min: 0.25, median: 0.35, max: 0.5 }
     units: share of lot area
     source: Judgment; no statewide survey of Pennsylvania coverage limits was found
     citation: judgment (register input f4_max_building_coverage, assumption-driven)
@@ -47,8 +45,7 @@ parameters:
   - id: f4_cost_premium_above_3_stories
     label: "Structural hard-cost premium per home for a fourth story, stairs excluded"
     value: 0.03
-    distribution: { type: fixed }
-    two_piece_uniform: { low: 0, high: 0.1 }
+    distribution: { type: two_piece_uniform, min: 0, median: 0.03, max: 0.1 }
     units: share of hard cost
     source: Judgment
     citation: judgment (register input f4_cost_premium_above_3_stories)
@@ -60,8 +57,7 @@ parameters:
   - id: f4_house_footprint_sqft
     label: "Footprint of the existing house (H)"
     value: 1200
-    distribution: { type: fixed }
-    two_piece_uniform: { low: 800, high: 1800 }
+    distribution: { type: two_piece_uniform, min: 800, median: 1200, max: 1800 }
     units: sq ft
     source: Judgment; no open table of existing-house footprints was read (SOC covers new homes only)
     citation: judgment (register input f4_house_footprint_sqft, assumption-driven)
@@ -72,8 +68,7 @@ parameters:
   - id: f4_house_aspect_ratio
     label: "House depth over width (q)"
     value: 1.25
-    distribution: { type: fixed }
-    two_piece_uniform: { low: 1, high: 2 }
+    distribution: { type: two_piece_uniform, min: 1, median: 1.25, max: 2 }
     units: ratio
     source: Judgment
     citation: judgment (register input f4_house_aspect_ratio, assumption-driven)
@@ -84,8 +79,7 @@ parameters:
   - id: f4_adu_footprint_sqft
     label: "Footprint of the detached ADU (A), a square in the rear yard"
     value: 600
-    distribution: { type: fixed }
-    two_piece_uniform: { low: 300, high: 600 }
+    distribution: { type: two_piece_uniform, min: 300, median: 600, max: 600 }
     units: sq ft
     source: Contest ADU definition, at least 600 sq ft (assumptions/benchmarks.yaml adu_min_size_sqft), built on one floor; a two-floor ADU halves it
     citation: docs/CHALLENGE_SPEC.md; assumptions/benchmarks.yaml adu_min_size_sqft
@@ -96,8 +90,7 @@ parameters:
   - id: f4_front_setback_ft
     label: "Typical front setback (F), house and building"
     value: 25
-    distribution: { type: fixed }
-    two_piece_uniform: { low: 15, high: 40 }
+    distribution: { type: two_piece_uniform, min: 15, median: 25, max: 40 }
     units: feet
     source: Judgment; no statewide survey
     citation: judgment (register input f4_front_setback_ft, assumption-driven)
@@ -108,8 +101,7 @@ parameters:
   - id: f4_local_side_setback_ft
     label: "Typical side setback: the house's (s_h), the building's, and under local rules the ADU's (s_a)"
     value: 10
-    distribution: { type: fixed }
-    two_piece_uniform: { low: 5, high: 15 }
+    distribution: { type: two_piece_uniform, min: 5, median: 10, max: 15 }
     units: feet
     source: Judgment; no statewide survey
     citation: judgment (register input f4_local_side_setback_ft, assumption-driven)
@@ -120,8 +112,7 @@ parameters:
   - id: f4_local_rear_setback_ft
     label: "Typical rear setback for an accessory building under local rules (r_a for the ADU)"
     value: 10
-    distribution: { type: fixed }
-    two_piece_uniform: { low: 4, high: 35 }
+    distribution: { type: two_piece_uniform, min: 4, median: 10, max: 35 }
     units: feet
     source: Judgment; no statewide survey
     citation: judgment (register input f4_local_rear_setback_ft, assumption-driven)
@@ -132,8 +123,7 @@ parameters:
   - id: f4_local_principal_rear_setback_ft
     label: "Typical rear setback of a principal building under local rules (the 2 to 6 home building in the max_stories fit)"
     value: 25
-    distribution: { type: fixed }
-    two_piece_uniform: { low: 15, high: 35 }
+    distribution: { type: two_piece_uniform, min: 15, median: 25, max: 35 }
     units: feet
     source: >-
       Judgment (coordinator ruling under D-382); no statewide survey. The same 15, 25 and 35 ft as the Part A
@@ -161,8 +151,7 @@ parameters:
   - id: f4_lot_depth_to_width
     label: "Lot depth over width (r)"
     value: 2.5
-    distribution: { type: fixed }
-    two_piece_uniform: { low: 1.5, high: 4 }
+    distribution: { type: two_piece_uniform, min: 1.5, median: 2.5, max: 4 }
     units: ratio
     source: Judgment; parcel shapes are not in the model
     citation: judgment (register input f4_lot_depth_to_width, assumption-driven)
@@ -173,8 +162,7 @@ parameters:
   - id: f4_building_separation_ft
     label: "Distance kept between the house and a detached ADU (e)"
     value: 10
-    distribution: { type: fixed }
-    two_piece_uniform: { low: 6, high: 20 }
+    distribution: { type: two_piece_uniform, min: 6, median: 10, max: 20 }
     units: feet
     source: Judgment; fire-separation code text not read
     citation: judgment (register input f4_building_separation_ft, assumption-driven)
