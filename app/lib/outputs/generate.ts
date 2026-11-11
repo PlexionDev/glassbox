@@ -833,8 +833,8 @@ export function billFor(policy: PolicyId, user: Settings): BillPick {
   const fam = POLICY_LEVERS[policy]?.family ?? null;
   const s = effectiveSettings(policy, user);
   if (fam === "adu") {
-    if (s.adu_reach === "covered") return { ok: false, why: "Coming later. The law package's ADU starter bill amends the Municipalities Planning Code, which is read as not reaching Philadelphia and Pittsburgh, and a Title 53 form (the one that reaches them, as this setting does) is not a template yet. Set Philadelphia and Pittsburgh to not covered, with the deadline on, to get the starter bill." };
-    if (s.adu_clock !== "on") return { ok: false, why: "Coming later. The law package's ADU starter bill always carries the decision deadline; a version without it is not a template yet." };
+    if (s.adu_reach === "covered") return { ok: false, why: "This setting covers Philadelphia and Pittsburgh. Under current law the two cities zone under their own city-class statutes, not the Municipalities Planning Code, so an ADU bill reaches them only if it also amends Title 53 for cities of the first and second class. The law package's ADU starter bill amends the Municipalities Planning Code alone, which is read as not reaching the two cities, so no starter text is written for this setting. Set Philadelphia and Pittsburgh to not covered, with the deadline on, to get the starter bill." };
+    if (s.adu_clock !== "on") return { ok: false, why: "The law package's ADU starter bill always carries the decision deadline, so no starter text is written without it. Turn the deadline on to get the starter bill." };
     const notes: string[] = [];
     if (s.adu_min_size !== 600) notes.push("The smallest-ADU setting is the model's assumption about the ADU built, not a clause of the bill, so the bill text does not change with it.");
     if (s.adu_types === "detached") notes.push("Counting detached ADUs only is a choice about the estimate, not a clause of the bill; the bill allows the kinds of ADU its text lists.");
@@ -842,13 +842,13 @@ export function billFor(policy: PolicyId, user: Settings): BillPick {
   }
   if (fam === "mm") {
     const u = s.homes_per_lot ?? 6;
-    if (u < 2 || u > 4) return { ok: false, why: "Coming later. The law package's missing-middle starter bill writes two to four homes per building (from the text of the House bill on duplexes to quadplexes); five or six homes per lot is not a template yet." };
+    if (u < 2 || u > 4) return { ok: false, why: "The law package's missing-middle starter bill writes two to four homes per building (from the text of the House bill on duplexes to quadplexes), so no starter text is written for five or six homes per lot. Set homes per lot to 2, 3 or 4 to get the starter bill." };
     const none = s.mm_parking === "none";
     const run = none ? (u === 4 ? "official_hb2185" : `mm_u${u}_market`) : `mm_u${u}_required`;
     return { ok: true, id: `mm_u${u}_${none ? "no_parking_minimums" : "parking_minimums_kept"}`, leverRun: run, scenario: "missing_middle_benchmark",
       notes: ["The stored run at these settings covers Philadelphia and Pittsburgh. This starter bill amends the Municipalities Planning Code, which is read as not reaching them (a question for counsel), so its own effect is lower; its own run is not stored, and its command is below. How much lower, from the stored runs:"], narrower: true };
   }
-  return { ok: false, why: "Coming later. The law package has starter-bill templates for ADU and missing-middle bills only; this policy's kind of bill is not a template yet." };
+  return { ok: false, why: "The law package writes starter bills for ADU and missing-middle policies; this policy changes fees, parking or transit-area rules, which it does not write as a bill. The figures and the other documents for this policy are complete." };
 }
 
 /**
@@ -884,8 +884,8 @@ function reachGapBlocks(c: Ctx, blk: string, q: (ptr: string) => Seg[]): Block[]
 export function draftLegislation(c: Ctx): Doc {
   const pick = billFor(c.v.policy, c.v.user);
   const blocks: Block[] = [p("Effect of the selected policy: ", ...answerSegs(c))];
-  if (c.v.geo.kind === "county") blocks.push(p("Scope is a county: a local ordinance form is coming later (the generator writes state bills only). The statewide bill for these settings follows."));
-  if (!pick.ok) { blocks.push(h2("Not available yet"), p(...pick.why.split(/(Title 53)/).filter(Boolean).map((x): Seg => (x === "Title 53" ? lit("ref", x) : x)))); return docOf(c, "bill", blocks); }
+  if (c.v.geo.kind === "county") blocks.push(p("Scope is a county: the generator writes state bills, which apply in every county, so the statewide bill for these settings follows."));
+  if (!pick.ok) { blocks.push(h2("No starter text for these settings"), p(...pick.why.split(/(Title 53)/).filter(Boolean).map((x): Seg => (x === "Title 53" ? lit("ref", x) : x)))); return docOf(c, "bill", blocks); }
   const vb = `/variants/${pick.id}`;
   const v = c.b.bills.variants[pick.id]!;
   blocks.push(p(c.r.q("bills", "/counsel_caveat/legal_text"), " ", c.r.q("bills", `${vb}/header/legal_text`)));

@@ -111,9 +111,11 @@ test("draft legislation: the starter bill with the floor clause and the counsel 
     assert.match(html, /void to the extent of the conflict/);
   }
   const later = docHtml(build(GEOS[2]!, "hb2186", "bill").d, CSS);
-  assert.match(later, /Not available yet/);
-  assert.match(later, /Coming later/);
-  assert.match(docHtml(build(GEOS[1]!, "hb2185", "bill").d, CSS), /local ordinance form is coming later/);
+  // coordinator ruling: the draft legislation says plainly why no starter text is written, never "coming later"
+  assert.match(later, /No starter text for these settings/);
+  assert.match(later, /zone under their own city-class statutes, not the Municipalities Planning Code/);
+  assert.doesNotMatch(later, /[Cc]oming later|not available yet|[Nn]ot yet/);
+  assert.match(docHtml(build(GEOS[1]!, "hb2185", "bill").d, CSS), /the generator writes state bills, which apply in every county/);
 });
 
 test("data downloads: every table becomes a CSV with each figure's file and pointer", () => {
