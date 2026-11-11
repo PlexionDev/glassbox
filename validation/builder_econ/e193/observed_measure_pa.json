@@ -1,0 +1,41 @@
+{
+ "years": [
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "state": {
+  "buildings": 2770,
+  "homes": 7277,
+  "places_with_any": 255,
+  "places_total": 2573,
+  "source": "pencils/state/42.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates"
+ },
+ "areas": {
+  "state": 1,
+  "county": 67,
+  "house": 203,
+  "senate": 50,
+  "municipality": 2573
+ },
+ "county_parts_split": [],
+ "stats": {
+  "rows": 11552,
+  "dropped_on_identifiers": 0,
+  "unlinked_buildings": 22
+ },
+ "places_index_geographies": {
+  "state": 1,
+  "county": 67,
+  "municipality": 2573,
+  "senate": 50,
+  "house": 203
+ },
+ "checks": {
+  "counties_add_to_state": true,
+  "house_add_to_state": true,
+  "senate_add_to_state": true
+ }
+}

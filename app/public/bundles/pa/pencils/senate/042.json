@@ -1,0 +1,13 @@
+{
+ "schema_version": "f5-pencils-1",
+ "kind": "senate",
+ "id": "042",
+ "name": "State Senate District 42",
+ "observed": {
+  "buildings": 13,
+  "homes": 32,
+  "places_with_any": 3,
+  "places_total": 18,
+  "source": "pencils/senate/042.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates"
+ }
+}

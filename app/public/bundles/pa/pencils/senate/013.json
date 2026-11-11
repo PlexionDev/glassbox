@@ -1,0 +1,13 @@
+{
+ "schema_version": "f5-pencils-1",
+ "kind": "senate",
+ "id": "013",
+ "name": "State Senate District 13",
+ "observed": {
+  "buildings": 25,
+  "homes": 66,
+  "places_with_any": 8,
+  "places_total": 33,
+  "source": "pencils/senate/013.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates"
+ }
+}

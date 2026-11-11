@@ -1,0 +1,425 @@
+{
+ "files": [
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne1009y.txt",
+   "path": "data/raw/e193_sep_ytd/ne1009y.txt",
+   "bytes": 417392,
+   "sha256": "6dcad54e0099642ad3d37a8e0067dc946a7f6baa8ef2d66029301d5f426040db",
+   "fetched_utc": "2026-11-11T05:01:39+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw1009y.txt",
+   "path": "data/raw/e193_sep_ytd/mw1009y.txt",
+   "bytes": 451912,
+   "sha256": "f6b451833415fae9ec29fdf199809d1fadfb3cbdee1357ffb96f6f03b3e4c71a",
+   "fetched_utc": "2026-11-11T05:01:40+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so1009y.txt",
+   "path": "data/raw/e193_sep_ytd/so1009y.txt",
+   "bytes": 339316,
+   "sha256": "46d7387c65407bf07af1af4e764b8cd4651997efe6c3a83e2dd123e81e6176f5",
+   "fetched_utc": "2026-11-11T05:01:41+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1009y.txt",
+   "path": "data/raw/e193_sep_ytd/we1009y.txt",
+   "bytes": 204707,
+   "sha256": "acde3467345e126295871f804c63fb7d80bc90a83ac3dc34f307afd3fafdcf82",
+   "fetched_utc": "2026-11-11T05:01:42+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne1109y.txt",
+   "path": "data/raw/e193_sep_ytd/ne1109y.txt",
+   "bytes": 416919,
+   "sha256": "4d62d2d3959418b7688f0c80c727d4ae7e20adad6d9e0b3832c49d858e38d69e",
+   "fetched_utc": "2026-11-11T05:01:43+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw1109y.txt",
+   "path": "data/raw/e193_sep_ytd/mw1109y.txt",
+   "bytes": 457665,
+   "sha256": "261a2e296daa077e7ab59e1476261838c25c1aa30479e7aee939b7b3192b87a6",
+   "fetched_utc": "2026-11-11T05:01:44+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so1109y.txt",
+   "path": "data/raw/e193_sep_ytd/so1109y.txt",
+   "bytes": 338587,
+   "sha256": "0e0a9864878501561d760cbca6baf7f7ad28e84976eedcf1d2679dac3366ce11",
+   "fetched_utc": "2026-11-11T05:01:45+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1109y.txt",
+   "path": "data/raw/e193_sep_ytd/we1109y.txt",
+   "bytes": 204540,
+   "sha256": "92d7703f6b3c483b82d110a0609baae81bc1d4b2f8a78f9ed432e3452ae40ae7",
+   "fetched_utc": "2026-11-11T05:01:46+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne1209y.txt",
+   "path": "data/raw/e193_sep_ytd/ne1209y.txt",
+   "bytes": 418453,
+   "sha256": "cada046b883869b44326ad3180d1aee1b939de1407243a33b3901b252a287ebe",
+   "fetched_utc": "2026-11-11T05:01:47+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw1209y.txt",
+   "path": "data/raw/e193_sep_ytd/mw1209y.txt",
+   "bytes": 461464,
+   "sha256": "fb334dc664e0274c2f17a49bf6d76687dcf37ddd0a2322c78246781b3c00e55d",
+   "fetched_utc": "2026-11-11T05:01:48+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so1209y.txt",
+   "path": "data/raw/e193_sep_ytd/so1209y.txt",
+   "bytes": 344917,
+   "sha256": "f8d930f6d41cedac84f6afff8043151bc56aab391f9f2983b6c62d5d08a845f0",
+   "fetched_utc": "2026-11-11T05:01:49+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1209y.txt",
+   "path": "data/raw/e193_sep_ytd/we1209y.txt",
+   "bytes": 208350,
+   "sha256": "1edda93c7f0de6692a062eb1efc9d2ae427c7c8cba2ab7a20e78c6fea3501d4c",
+   "fetched_utc": "2026-11-11T05:01:51+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne1309y.txt",
+   "path": "data/raw/e193_sep_ytd/ne1309y.txt",
+   "bytes": 423177,
+   "sha256": "e5b42d183ca0ae7f6482ecd0599adabf445c2dbb00735cf5b5b3ecf4ef8f98ed",
+   "fetched_utc": "2026-11-11T05:01:52+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw1309y.txt",
+   "path": "data/raw/e193_sep_ytd/mw1309y.txt",
+   "bytes": 476901,
+   "sha256": "dd01564e87f6e6d5cc8b63d63a64b1c9393330bc1b2031e1236b3b0ec672d05b",
+   "fetched_utc": "2026-11-11T05:01:53+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so1309y.txt",
+   "path": "data/raw/e193_sep_ytd/so1309y.txt",
+   "bytes": 356076,
+   "sha256": "092f20b7f214d99052ac4d2b2ebe267eeafad5c74c012400529b458166ac697d",
+   "fetched_utc": "2026-11-11T05:01:55+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1309y.txt",
+   "path": "data/raw/e193_sep_ytd/we1309y.txt",
+   "bytes": 215800,
+   "sha256": "18e148c29a969520b38ed8a475984759a8a160d2208390895922158a654c4898",
+   "fetched_utc": "2026-11-11T05:01:56+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne1409y.txt",
+   "path": "data/raw/e193_sep_ytd/ne1409y.txt",
+   "bytes": 431067,
+   "sha256": "2e4dbf70481c48e1db56d1ff6b2b9135a7432782eb0462a4f2156de2487089c4",
+   "fetched_utc": "2026-11-11T05:01:57+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw1409y.txt",
+   "path": "data/raw/e193_sep_ytd/mw1409y.txt",
+   "bytes": 476741,
+   "sha256": "3eb437a2c89ca0a21d0bc2ec20a4717118bc32d3098e94163e336fb79f7957cf",
+   "fetched_utc": "2026-11-11T05:01:58+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so1409y.txt",
+   "path": "data/raw/e193_sep_ytd/so1409y.txt",
+   "bytes": 357554,
+   "sha256": "312ce79b648c22db8092de1007ba5fb6aac0b2ed08d50a2e96c84ea00b564535",
+   "fetched_utc": "2026-11-11T05:01:59+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1409y.txt",
+   "path": "data/raw/e193_sep_ytd/we1409y.txt",
+   "bytes": 202434,
+   "sha256": "4c9d6e0ce566b0bd53483ff24d147cfbca7bfe3f76a090974ab602872c74e2f7",
+   "fetched_utc": "2026-11-11T05:02:00+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne1509y.txt",
+   "path": "data/raw/e193_sep_ytd/ne1509y.txt",
+   "bytes": 373480,
+   "sha256": "ee4343402514445ab6cd06cb7590e93a464a521b601ec7b0e652eabc59a8c528",
+   "fetched_utc": "2026-11-11T05:02:01+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw1509y.txt",
+   "path": "data/raw/e193_sep_ytd/mw1509y.txt",
+   "bytes": 422924,
+   "sha256": "0cca62be86b0f4fcce45863803e02fa75d202cbf7031e3cfe75429e70301dc8f",
+   "fetched_utc": "2026-11-11T05:02:01+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so1509y.txt",
+   "path": "data/raw/e193_sep_ytd/so1509y.txt",
+   "bytes": 349507,
+   "sha256": "3ee44f58210e52d8d1e767d008bab0fa8085c1fea2278688ac780ac69e36f907",
+   "fetched_utc": "2026-11-11T05:02:03+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1509y.txt",
+   "path": "data/raw/e193_sep_ytd/we1509y.txt",
+   "bytes": 188705,
+   "sha256": "46cc86e6f32ade3f57e3ec561706ef845783afefe13b9a88fed908a110b8551c",
+   "fetched_utc": "2026-11-11T05:02:04+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne1609y.txt",
+   "path": "data/raw/e193_sep_ytd/ne1609y.txt",
+   "bytes": 374345,
+   "sha256": "2080ff7f0a20c23130e3b594a3ee5b2cb6d8bddaebdef1c910e0a503b4af837e",
+   "fetched_utc": "2026-11-11T05:02:05+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw1609y.txt",
+   "path": "data/raw/e193_sep_ytd/mw1609y.txt",
+   "bytes": 423162,
+   "sha256": "fe9d59a27de79a7853a80ce7b408598cff7d380e12535ead35dc560b6d5c6bd9",
+   "fetched_utc": "2026-11-11T05:02:05+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so1609y.txt",
+   "path": "data/raw/e193_sep_ytd/so1609y.txt",
+   "bytes": 350081,
+   "sha256": "3f8d15e16c6646e65012b9ee0c394c1c8f4f8bd4974a69d937ff3d855388d381",
+   "fetched_utc": "2026-11-11T05:02:06+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1609y.txt",
+   "path": "data/raw/e193_sep_ytd/we1609y.txt",
+   "bytes": 189487,
+   "sha256": "0b2e7914b4c591f6ba2cc50e6fd9b707ab1a71856fdf964773a3400c1074f97e",
+   "fetched_utc": "2026-11-11T05:02:07+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne1709y.txt",
+   "path": "data/raw/e193_sep_ytd/ne1709y.txt",
+   "bytes": 371555,
+   "sha256": "57b57790f219bc8673517ccd64b03c2aca4cd32c5bc4195637fe65d264e6273c",
+   "fetched_utc": "2026-11-11T05:02:08+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw1709y.txt",
+   "path": "data/raw/e193_sep_ytd/mw1709y.txt",
+   "bytes": 421728,
+   "sha256": "77c829e47594cdf8b114e29c9d63f9ef1a4116ae74bab2072f7673fc75f3d388",
+   "fetched_utc": "2026-11-11T05:02:10+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so1709y.txt",
+   "path": "data/raw/e193_sep_ytd/so1709y.txt",
+   "bytes": 349390,
+   "sha256": "bdb9bfc8ece8140b1305a82ae514859154f2d28d80c640ac869aca1c6913be74",
+   "fetched_utc": "2026-11-11T05:02:10+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1709y.txt",
+   "path": "data/raw/e193_sep_ytd/we1709y.txt",
+   "bytes": 189135,
+   "sha256": "19fd9305ae4d76c89d61474e4a0d5262b049662d031ad5d3747bffec03918666",
+   "fetched_utc": "2026-11-11T05:02:11+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne1809y.txt",
+   "path": "data/raw/e193_sep_ytd/ne1809y.txt",
+   "bytes": 371931,
+   "sha256": "12ceb210142ee5898c3d61e979c7f7393295fa8611a441da08e0c4775f599e66",
+   "fetched_utc": "2026-11-11T05:02:12+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw1809y.txt",
+   "path": "data/raw/e193_sep_ytd/mw1809y.txt",
+   "bytes": 421205,
+   "sha256": "623bec27ddf68e56837ab03db2ff41ce00551268b41acfac4c4954cdf5300ff3",
+   "fetched_utc": "2026-11-11T05:02:13+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so1809y.txt",
+   "path": "data/raw/e193_sep_ytd/so1809y.txt",
+   "bytes": 350938,
+   "sha256": "5807e08680262d58148c2ff712fe9b8987a37ed8d0b225bddbab9961a966db95",
+   "fetched_utc": "2026-11-11T05:02:15+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1809y.txt",
+   "path": "data/raw/e193_sep_ytd/we1809y.txt",
+   "bytes": 190636,
+   "sha256": "0bcd969460e0326925c5388c4418a082a2d6fed599d7ef3b6bdb3a53c8e5d629",
+   "fetched_utc": "2026-11-11T05:02:16+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne1909y.txt",
+   "path": "data/raw/e193_sep_ytd/ne1909y.txt",
+   "bytes": 373998,
+   "sha256": "a43c77abd27f63548bf8ce0b921935f42762208730c31aff2754dcc1017e63f4",
+   "fetched_utc": "2026-11-11T05:02:16+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw1909y.txt",
+   "path": "data/raw/e193_sep_ytd/mw1909y.txt",
+   "bytes": 421635,
+   "sha256": "61426d1bf6c96be76e6757c85478df5a619bf3f576bd861ef8c41a5bcce8594d",
+   "fetched_utc": "2026-11-11T05:02:17+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so1909y.txt",
+   "path": "data/raw/e193_sep_ytd/so1909y.txt",
+   "bytes": 350563,
+   "sha256": "0e1993884d1962eee7746fe692ba389ef523457c7b1ec64fa6c2999c02af81c1",
+   "fetched_utc": "2026-11-11T05:02:18+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we1909y.txt",
+   "path": "data/raw/e193_sep_ytd/we1909y.txt",
+   "bytes": 190053,
+   "sha256": "f5827852267f70e51bf2beb9d2efee1a25d4378b77ae080f01773608409ed841",
+   "fetched_utc": "2026-11-11T05:02:20+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne2009y.txt",
+   "path": "data/raw/e193_sep_ytd/ne2009y.txt",
+   "bytes": 374001,
+   "sha256": "c508db016a624d780c1ebef6c3a87c3fcd23aea4639b8db17bedd4c936d154de",
+   "fetched_utc": "2026-11-11T05:02:20+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2009y.txt",
+   "path": "data/raw/e193_sep_ytd/mw2009y.txt",
+   "bytes": 423013,
+   "sha256": "7cfca02ab0628f9756c03eb090adc8b73af113dcfebec5d558299870d8399277",
+   "fetched_utc": "2026-11-11T05:02:21+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2009y.txt",
+   "path": "data/raw/e193_sep_ytd/so2009y.txt",
+   "bytes": 351872,
+   "sha256": "1cc7a92e13255ed3a97bb669f8e52dd5d6a9418caf2dc033bf8368bfd45262bc",
+   "fetched_utc": "2026-11-11T05:02:22+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2009y.txt",
+   "path": "data/raw/e193_sep_ytd/we2009y.txt",
+   "bytes": 190970,
+   "sha256": "02ee03ab8bb6f28fe7738388c04bd067149e3b41c64fa06ca48463d20f7f9788",
+   "fetched_utc": "2026-11-11T05:02:24+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne2109y.txt",
+   "path": "data/raw/e193_sep_ytd/ne2109y.txt",
+   "bytes": 375854,
+   "sha256": "c5947f4db4e9e01b21f75dbb96e64b539611d6028f9126f94a882f9617cc7540",
+   "fetched_utc": "2026-11-11T05:02:24+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2109y.txt",
+   "path": "data/raw/e193_sep_ytd/mw2109y.txt",
+   "bytes": 424771,
+   "sha256": "b22130c499d8ff127133a13554e92a484f187395c4e27f9a201c06cb475ad925",
+   "fetched_utc": "2026-11-11T05:02:26+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2109y.txt",
+   "path": "data/raw/e193_sep_ytd/so2109y.txt",
+   "bytes": 352617,
+   "sha256": "a1840b6cea9e9612860e067958004739fa404bcb9dcf2128d2a50341bdd77ab8",
+   "fetched_utc": "2026-11-11T05:02:26+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2109y.txt",
+   "path": "data/raw/e193_sep_ytd/we2109y.txt",
+   "bytes": 190973,
+   "sha256": "24c8e9e4963ddff2dc5e4244bb6d77fc689351a9a4db363f60cc1a07618735ce",
+   "fetched_utc": "2026-11-11T05:02:27+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne2209y.txt",
+   "path": "data/raw/e193_sep_ytd/ne2209y.txt",
+   "bytes": 839426,
+   "sha256": "df0107fbe966adbbb7b40e123622d8a686b6da78d92606d7480da8c7bb78a238",
+   "fetched_utc": "2026-11-11T05:02:29+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2209y.txt",
+   "path": "data/raw/e193_sep_ytd/mw2209y.txt",
+   "bytes": 1174422,
+   "sha256": "be181bd3c20c90591c4e67444b1e92073e26d4adeafb26c9d2772f50167ba37f",
+   "fetched_utc": "2026-11-11T05:02:30+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2209y.txt",
+   "path": "data/raw/e193_sep_ytd/so2209y.txt",
+   "bytes": 681301,
+   "sha256": "fed0af4d4ed771dab52475ef914ea807a7bd6d5b4c057a876a632059d519bdfa",
+   "fetched_utc": "2026-11-11T05:02:31+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2209y.txt",
+   "path": "data/raw/e193_sep_ytd/we2209y.txt",
+   "bytes": 319178,
+   "sha256": "036fd654f4543f7014ee984ae9747a1053fbf6ac1d2e38e90a5c67ad0d53d986",
+   "fetched_utc": "2026-11-11T05:02:31+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne2309y.txt",
+   "path": "data/raw/e193_sep_ytd/ne2309y.txt",
+   "bytes": 838303,
+   "sha256": "acac75c759caf904d8a9805eb899584e7eaa5ad9f21e61c03750feee254de0a5",
+   "fetched_utc": "2026-11-11T05:02:33+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2309y.txt",
+   "path": "data/raw/e193_sep_ytd/mw2309y.txt",
+   "bytes": 1171016,
+   "sha256": "810d80e354c286381bb2d2c7fc3729da68b52e6412d84c7bbe21ede87246dd20",
+   "fetched_utc": "2026-11-11T05:02:34+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2309y.txt",
+   "path": "data/raw/e193_sep_ytd/so2309y.txt",
+   "bytes": 677709,
+   "sha256": "8c539e477f7e266b46b1eab1ee44d7b9c089824c3099f7c2e56d25205de33b30",
+   "fetched_utc": "2026-11-11T05:02:35+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2309y.txt",
+   "path": "data/raw/e193_sep_ytd/we2309y.txt",
+   "bytes": 318089,
+   "sha256": "c73f5c7be142be70526c8c27072ebf77d9fd10332b437bd929ca8e947a5d3fdd",
+   "fetched_utc": "2026-11-11T05:02:35+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne2409y.txt",
+   "path": "data/raw/e193_sep_ytd/ne2409y.txt",
+   "bytes": 839488,
+   "sha256": "ac27a103c16446c0d9b992375b66363bc8103805854b5af44f634929b2d81c95",
+   "fetched_utc": "2026-11-11T05:02:37+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2409y.txt",
+   "path": "data/raw/e193_sep_ytd/mw2409y.txt",
+   "bytes": 1172419,
+   "sha256": "1e5f343624afa5ff60ffc8159d78a795fb749e2bf844a4f18d45691405108b9d",
+   "fetched_utc": "2026-11-11T05:02:37+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2409y.txt",
+   "path": "data/raw/e193_sep_ytd/so2409y.txt",
+   "bytes": 677160,
+   "sha256": "fe6dfe2752e2ebdab4a624b815d2b52fb273c9c8afac905e47d986e50a9afa9f",
+   "fetched_utc": "2026-11-11T05:02:39+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2409y.txt",
+   "path": "data/raw/e193_sep_ytd/we2409y.txt",
+   "bytes": 317221,
+   "sha256": "0f738280daa978fd1b68b3aa1ec2f42ad846350ef7dfff450b0d1cbb4e25b696",
+   "fetched_utc": "2026-11-11T05:02:40+00:00"
+  }
+ ],
+ "refused": []
+}

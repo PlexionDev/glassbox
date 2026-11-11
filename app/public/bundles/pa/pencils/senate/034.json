@@ -1,0 +1,13 @@
+{
+ "schema_version": "f5-pencils-1",
+ "kind": "senate",
+ "id": "034",
+ "name": "State Senate District 34",
+ "observed": {
+  "buildings": 31,
+  "homes": 81,
+  "places_with_any": 8,
+  "places_total": 77,
+  "source": "pencils/senate/034.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates"
+ }
+}

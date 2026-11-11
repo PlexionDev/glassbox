@@ -1,0 +1,13 @@
+{
+ "schema_version": "f5-pencils-1",
+ "kind": "house",
+ "id": "039",
+ "name": "State House District 39",
+ "observed": {
+  "buildings": 18,
+  "homes": 69,
+  "places_with_any": 2,
+  "places_total": 12,
+  "source": "pencils/house/039.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates"
+ }
+}
