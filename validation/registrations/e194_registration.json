@@ -33,7 +33,7 @@
  "measure": {
   "id": "stock_plus_flow_v1",
   "formula": "balance = headship_gap + rental_vacancy_gap + flow; positive = shortage",
-  "headship_gap": "max(0, sum over the bands 15_24, 25_34, 35_44, 45_54, 55_64, 65_74, 75_84, 85_plus of population_b x rate_b - householders_b); population: B01001 (male and female lines of the band); householders: B25007 (owner and renter lines of the band); rate_b = w x census_2000_b + (1 - w) x current_acs_2020_2024_b, the two national rate sets the current code builds (validation/lenses/market_stock.json national_rates), w uniform on [0, 1] per draw",
+  "headship_gap": "max(0, sum over the bands 15_24, 25_34, 35_44, 45_54, 55_64, 65_74, 75_84, 85_plus of population_b x rate_b - householders_b); population: B01001 (male and female lines of the band); householders: B25007 (owner and renter lines of the band); rate_b = w x census_2000_b + (1 - w) x acs_2015_2019_b, w uniform on [0, 1] per draw; acs_2015_2019_b = national householders over national population of the band from the nation row (summary level 010) of the ACS 5-year 2015-2019 United States sequence files (B25007, B01001), contemporaneous with the window; census_2000_b from validation/lenses/market_stock.json national_rates.census_2000",
   "rental_vacancy_gap": "max(0, 0.05 x renter_units - vacant_for_rent); renter_units = B25003_003 (renter occupied) + B25004_003 (rented, not occupied) + B25004_002 (for rent); vacant_for_rent = B25004_002",
   "flow": "(households 2015-2019 - households 2010-2014) - units permitted 2013 to 2017; households = B25003_001; the two ACS periods' midpoints are mid-2012 and mid-2017, so the five-year window is mid-2012 to mid-2017 and the permits are its five calendar years 2013 to 2017 (Building Permits Survey county file, units_total, all structure types)",
   "net_new_homes_note": "the Building Permits Survey counts units authorized; it records no demolitions, so homes permitted stand for net new homes (overstating supply where homes were demolished)",
@@ -41,22 +41,21 @@
    "stock": "ACS 5-year 2015-2019 (vintage 2019)",
    "households_start": "ACS 5-year 2010-2014 (vintage 2014)",
    "permits": "data/processed/permits_county_annual.parquet, 2013 to 2017, read through pipeline.sealed.read_county_permits",
-   "national_rates": "validation/lenses/market_stock.json national_rates (ACS 2020-2024 and Census 2000), as the current code builds them"
+   "national_rates": "ACS 5-year 2015-2019 national rates (nation row of the 2019 United States sequence files, read by the scorer at scoring and recorded in the result) and Census 2000 national rates (validation/lenses/market_stock.json), mixed per draw"
   },
-  "files": "https://www2.census.gov/programs-surveys/acs/summary_file/{2014,2019}/data/5_year_seq_by_state/{Washington,NorthCarolina,Michigan}/All_Geographies_Not_Tracts_Block_Groups/ (g{v}5{st}.csv and the sequence zips the lookup names), with documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt, through pipeline.http (terms basis and robots of www2.census.gov)",
+  "files": "https://www2.census.gov/programs-surveys/acs/summary_file/{2014,2019}/data/5_year_seq_by_state/{Washington,NorthCarolina,Michigan}/All_Geographies_Not_Tracts_Block_Groups/ (g{v}5{st}.csv and the sequence zips the lookup names), with documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt, through pipeline.http (terms basis and robots of www2.census.gov); the national rates from .../2019/data/5_year_seq_by_state/UnitedStates/All_Geographies_Not_Tracts_Block_Groups/ (g20195us.csv and the sequence zips of B25007 and B01001)",
   "range": "5,000 draws per county (seed 20261111, keyed by county): each ACS estimate (a band's cells summed, its margin the root sum of squares) drawn normal with standard error margin / 1.645 and floored at zero, the rate weight w uniform; permits fixed. P10, P50 and P90 of the draws. The run's own draws are of the 2027-2031 forecast and do not exist for an observed window, so the band comes from the published margins of error and the two reference rates",
-  "shortage": "P10 > 0 (shortage across the band); the sign is also reported at P50",
-  "rates_lookahead_note": "the current national rate set is ACS 2020-2024, after the window: national rates only, no county outcome, kept because the ruling names the gap as the current code builds it"
+  "shortage": "P10 > 0 (shortage across the band); the sign is also reported at P50"
  },
  "outcome": {
   "measure": "real change in median gross rent: (rent_2020_2024 / rent_2015_2019) / (D_2024 / D_2019) - 1; rent_2015_2019 = B25064_001 of the ACS 5-year 2015-2019 (2019 dollars), rent_2020_2024 = median_gross_rent_usd of data/processed/acs5_housing.parquet (ACS 5-year 2020-2024, 2024 dollars); five years after the measure's mid-2017 end",
   "deflator": {
-   "series": "CPI-U all items less shelter (CUUR0000SA0L2), annual averages (period M13) 2019 and 2024",
+   "series": "CPI-U all items (CUUR0000SA0), annual averages (period M13) 2019 and 2024",
    "path": "data/archive/bls_cpi_ppi_snapshot/2026-10-25/cu.data.1.AllItems",
    "accepted_sha256": [
     "f3c22c8592d9134fa5ab305fa2df6e37dfd2388f10168985fdbc84082deb4ff0"
    ],
-   "fallback": "the BLS rule (D-217) refuses any bls.gov fetch except QCEW and the D-296 snapshot, and the snapshot's cu.data.1.AllItems holds CPI-U all items (CUUR0000SA0) but not less shelter; unless the coordinator admits the less-shelter series before scoring (by amendment adding its file and SHA-256 here), CPI-U all items from the snapshot is used. One national factor divides every county's change alike, so it changes no rank: the test, the groups and the Spearman correlation are identical under either deflator; only the printed real growth levels differ"
+   "note": "coordinator ruling 1 (2026-11-11): CPI-U all items from the D-296 snapshot; the less-shelter series is not fetched. One national factor divides every county's change alike, so the groups, the test and the Spearman correlation are unchanged by the deflator"
   },
   "missing": "a county without a rent in either period, or without either household count or five permit years, is counted and left out"
  },
@@ -200,7 +199,7 @@
    ]
   },
   "G-F": {
-   "dry_run_commit": "56c2e2f87e4016aea59883c33c4c8e8785c693fa",
+   "dry_run_commit": "pending: set after the dry run of the amended scorer",
    "dataset": "synthetic ACS cells, permits, rents and CPI ratio for the pool counties (seed 194), validation/accuracy/e194/dry_run/synthetic_inputs.json",
    "steps": [
     "commit",
@@ -208,8 +207,7 @@
     "gitleaks",
     "branch_tracking",
     "unlock"
-   ],
-   "record": "validation/accuracy/e194/dry_run.json"
+   ]
   },
   "G-G": {
    "review_record": "validation/reviews/<commit>.json",
@@ -224,5 +222,20 @@
   ],
   "components": [],
   "pass_possible": null
- }
+ },
+ "amendments": [
+  {
+   "id": 1,
+   "date": "2026-11-11",
+   "by": "coordinator (lead developer), rulings 1 to 4",
+   "before_any_computing": true,
+   "changes": [
+    "national headship rates: the ACS 2020-2024 set (a look-ahead past the window) replaced by ACS 2015-2019 national rates, contemporaneous with the window; the per-draw uniform mix with Census 2000 kept",
+    "deflator: CPI-U all items (accepted); the less-shelter series is not fetched",
+    "range from the published margins of error and the rate weight (accepted as registered); vacancy gap at 5% of renter units (accepted)"
+   ],
+   "superseded_registration_sha256": "84d31d9e0aa9c6212a02eff72433399efcfbad30dd35dcb507e9bf8d8a4e9545",
+   "dry_run": "re-run on the amended scorer (G-F)"
+  }
+ ]
 }

@@ -52,12 +52,35 @@ def test_sequence_file_reading():
 def test_measure_is_seeded_and_signed():
     c19 = {f"B01001_{l:03d}": (100.0, 0.0) for l in range(1, 50)} | {f"B25007_{l:03d}": (10.0, 0.0) for l in range(1, 22)}
     c19 |= {"B25003_001": (1000.0, 0.0), "B25003_003": (400.0, 0.0), "B25004_002": (5.0, 0.0), "B25004_003": (5.0, 0.0)}
-    rates = json.loads((ROOT / m.STOCK).read_text())["national_rates"]
+    rates = {"acs_2015_2019": {b: 0.5 for b in m.BANDS}, "census_2000": json.loads((ROOT / m.STOCK).read_text())["national_rates"]["census_2000"]}
     a = m.measure("53001", c19, {"B25003_001": (900.0, 0.0)}, 50.0, rates)
     b = m.measure("53001", c19, {"B25003_001": (900.0, 0.0)}, 50.0, rates)
     assert a == b and a["shortage"] and a["parts_p50"]["flow"] == 50.0
     assert a["parts_p50"]["vacancy"] == round(0.05 * 410 - 5, 1)
     assert not m.measure("53001", c19, {"B25003_001": (900.0, 0.0)}, 1e7, rates)["shortage"]
+
+
+def test_national_rates_from_the_nation_row():
+    look = "File ID,Table ID,Sequence Number,Line Number,Start Position,Total Cells in Table,Total Cells in Sequence,Table Title,Subject Area\n" \
+           "ACSSF,B01001,0001,,7,49 CELLS,,SEX BY AGE,Age\n" + "".join(f"ACSSF,B01001,0001,{l},,,,x,\n" for l in range(1, 50)) + \
+           "ACSSF,B25007,0002,,7,21 CELLS,,TENURE BY AGE,Housing\n" + "".join(f"ACSSF,B25007,0002,{l},,,,x,\n" for l in range(1, 22))
+    geo = "ACSSF,US,010,00,0000001,,,,,,,x\nACSSF,US,040,00,0000002,,,,,01,,x\n"
+    def z(name, cells):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as f:
+            f.writestr(f"e{name}", "ACSSF,2019e5,us,000,0001,0000001," + ",".join(cells) + "\n")
+            f.writestr(f"m{name}", "ACSSF,2019m5,us,000,0001,0000001," + ",".join("0" for _ in cells) + "\n")
+        return buf.getvalue()
+    files = {"Lookup.txt": look.encode(), "g20195us.csv": geo.encode(), "20195us0001000.zip": z("20195us0001000.txt", ["100"] * 49), "20195us0002000.zip": z("20195us0002000.txt", ["10"] * 21)}
+    rates = m.national_rates_2019(lambda url: next(v for k, v in files.items() if url.endswith(k)))
+    assert rates["25_34"] == 20 / 400 and rates["85_plus"] == 20 / 200  # owner + renter over male + female lines
+
+
+def test_no_lookahead_rates():
+    src = (ROOT / "tools/e194_market_balance.py").read_text()
+    assert "current_acs_2020_2024" not in src and "acs_2015_2019" in src
+    reg = json.loads((ROOT / m.REGISTRATION).read_text())
+    assert "ACS 5-year 2015-2019" in reg["measure"]["vintages"]["national_rates"] and "2020-2024" not in reg["measure"]["headship_gap"]
 
 
 def test_registration_and_pool_agree():

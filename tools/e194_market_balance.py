@@ -19,8 +19,9 @@ Measure (registration "measure"): for each county, 5,000 seeded draws of
             balance = headship gap + rental vacancy gap + (household growth - homes permitted)
         headship gap  = max(0, sum over the eight householder age bands of population x national householders per
                         person - the county's householders), the national rate a per-draw mix (uniform weight) of the
-                        two the current code builds (validation/lenses/market_stock.json national_rates: ACS 2020-2024
-                        and Census 2000), ACS 2015-2019 county cells (B01001, B25007);
+                        ACS 2015-2019 national rates (the nation row of the 2019 United States sequence files, B25007
+                        over B01001 per band; contemporaneous with the window, amendment 1) and the Census 2000 rates
+                        (validation/lenses/market_stock.json national_rates.census_2000), ACS 2015-2019 county cells;
         vacancy gap   = max(0, 0.05 x renter units - homes vacant for rent), renter units = renter occupied + rented not
                         occupied + for rent (B25003, B25004), ACS 2015-2019;
         flow          = households ACS 2015-2019 - households ACS 2010-2014 (B25003 total, the two periods' midpoints
@@ -28,7 +29,7 @@ Measure (registration "measure"): for each county, 5,000 seeded draws of
         each ACS estimate drawn normal with its margin of error / 1.645 (band sums with the root-sum-square margin),
         floored at zero; permits fixed. Shortage: P10 > 0. Positive means shortage.
 Outcome: real change in median gross rent, ACS 2015-2019 (B25064, 2019 dollars) to ACS 2020-2024 (2024 dollars), over the
-        CPI's 2024/2019 annual-average ratio. Test: one-sided Mann-Whitney (shortage counties higher), alpha 0.05;
+        CPI-U all items 2024/2019 annual-average ratio. Test: one-sided Mann-Whitney (shortage counties higher), alpha 0.05;
         Spearman reported, not a gate.
 Usage:  uv run --frozen python tools/e194_market_balance.py pool | synthetic | score [--stub FILE] | dry-run --registration FILE
 """
@@ -70,13 +71,14 @@ SEED, DRAWS, ALPHA, NATURAL_RENTAL_VACANCY, MIN_GROUP = 20261111, 5000, 0.05, 0.
 PERMIT_YEARS = range(2013, 2018)
 GUARD_YEARS = range(2010, 2026)  # inputs 2010-2019, outcome 2020-2024, permits to 2017
 BASE = "https://www2.census.gov/programs-surveys/acs/summary_file/{v}"
-CPI_SERIES = ("CUUR0000SA0L2", "CUUR0000SA0")  # less shelter if supplied by an admitted fetch; else all items (rank-invariant)
+CPI_SERIES = ("CUUR0000SA0",)  # CPI-U all items (coordinator ruling 1, 2026-11-11; rank-invariant)
 BANDS = ["15_24", "25_34", "35_44", "45_54", "55_64", "65_74", "75_84", "85_plus"]
 # B01001 line numbers (male; female = +24) per band; B25007 owner lines per band (renter = +10)
 POP_LINES = {"15_24": [6, 7, 8, 9, 10], "25_34": [11, 12], "35_44": [13, 14], "45_54": [15, 16], "55_64": [17, 18, 19], "65_74": [20, 21, 22],
              "75_84": [23, 24], "85_plus": [25]}
 HH_LINES = {"15_24": [3], "25_34": [4], "35_44": [5], "45_54": [6], "55_64": [7, 8], "65_74": [9], "75_84": [10], "85_plus": [11]}
 TABLES = {2014: ["B25003"], 2019: ["B25003", "B25004", "B25007", "B01001", "B25064", "B25001"]}
+NATION_TABLES = ["B25007", "B01001"]
 
 
 def sha(p: Path) -> str:
@@ -186,6 +188,30 @@ def read_acs(fetch, state: str, vintage: int, counties: set[str]) -> dict[str, d
 DEV_STATES = {"42": ("pa", "Pennsylvania"), "33": ("nh", "NewHampshire")}
 
 
+def national_rates_2019(fetch) -> dict[str, float]:
+    """ACS 2015-2019 national householders per person by band: the nation row (summary level 010, component 00) of the
+    2019 United States sequence files, B25007 (owner and renter lines) over B01001 (male and female lines)."""
+    base = BASE.format(v=2019)
+    look = lookup_positions(fetch(f"{base}/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt").decode("latin-1"), NATION_TABLES)
+    d = f"{base}/data/5_year_seq_by_state/UnitedStates/All_Geographies_Not_Tracts_Block_Groups"
+    logrec = {r[4]: "US" for r in csv.reader(io.StringIO(fetch(f"{d}/g20195us.csv").decode("latin-1"))) if len(r) > 4 and r[2] == "010" and r[3] == "00"}
+    if len(logrec) != 1:
+        raise SystemExit(f"e194: {len(logrec)} nation rows in the 2019 United States geography file")
+    c: dict[str, tuple[float | None, float]] = {}
+    for t, spec in look.items():
+        e, _m = seq_cells(fetch(f"{d}/20195us{spec['seq']:04d}000.zip"), logrec)["US"]
+        for line in spec["lines"]:
+            c[f"{t}_{line:03d}"] = (num(e[spec["start"] + line - 2]), 0.0)
+    out = {}
+    for b in BANDS:
+        pop = _band(c, "B01001", POP_LINES[b] + [l + 24 for l in POP_LINES[b]])[0]
+        hh = _band(c, "B25007", HH_LINES[b] + [l + 10 for l in HH_LINES[b]])[0]
+        if not (pop > 0 and hh > 0):
+            raise SystemExit(f"e194: no national ACS 2015-2019 rate for band {b}")
+        out[b] = hh / pop
+    return out
+
+
 # --------------------------------------------------------------------------------------------- the measure
 
 
@@ -217,7 +243,7 @@ def measure(geoid: str, c19: dict, c14: dict, permits: float, rates: dict) -> di
     r = random.Random(f"{SEED}:{geoid}")
     keys = sorted(cells)
     out, parts = [], {"headship": [], "vacancy": [], "flow": []}
-    now, r2000 = rates["current_acs_2020_2024"], rates["census_2000"]
+    now, r2000 = rates["acs_2015_2019"], rates["census_2000"]
     for _ in range(DRAWS):
         v = {k: max(0.0, r.gauss(cells[k][0] or 0.0, (cells[k][1] or 0.0) / 1.645)) for k in keys}
         w = r.random()
@@ -345,18 +371,20 @@ def real_inputs(root: Path, counties: list[str], reg: dict) -> dict:
     rent24 = {str(g): r for g, r in pl.scan_parquet(root / "data/processed/acs5_housing.parquet").select("geoid", "median_gross_rent_usd")
               .filter(pl.col("geoid").is_in(counties)).collect().iter_rows()}
     cp = Path(reg["outcome"]["deflator"]["path"])
+    rates = {"acs_2015_2019": national_rates_2019(fetch), "census_2000": json.loads((root / STOCK).read_text())["national_rates"]["census_2000"]}
     cpi = cpi_ratio(cp if cp.is_absolute() else root / cp, set(reg["outcome"]["deflator"]["accepted_sha256"]))
-    return {"acs": acs, "permits": permits, "permit_years": years, "rent24": rent24, "cpi": cpi, "fetch_log": log}
+    return {"acs": acs, "permits": permits, "permit_years": years, "rent24": rent24, "cpi": cpi, "rates": rates, "fetch_log": log}
 
 
 def stub_inputs(path: Path) -> dict:
     d = json.loads(path.read_text())
     tup = lambda m: {k: tuple(v) for k, v in m.items()}  # noqa: E731
     return {"acs": {int(v): {g: tup(c) for g, c in x.items()} for v, x in d["acs"].items()}, "permits": d["permits"],
-            "permit_years": {g: 5 for g in d["permits"]}, "rent24": d["rent24"], "cpi": d["cpi"], "fetch_log": [{"stub": "no request leaves the process"}]}
+            "permit_years": {g: 5 for g in d["permits"]}, "rent24": d["rent24"], "cpi": d["cpi"], "rates": d["rates"], "fetch_log": [{"stub": "no request leaves the process"}]}
 
 
-def compute(inputs: dict, counties: list[str], rates: dict) -> dict:
+def compute(inputs: dict, counties: list[str]) -> dict:
+    rates = inputs["rates"]
     rows = []
     for g in counties:
         c19, c14 = inputs["acs"][2019].get(g), inputs["acs"][2014].get(g)
@@ -368,7 +396,7 @@ def compute(inputs: dict, counties: list[str], rates: dict) -> dict:
         m["units"] = c19.get("B25001_001", (None, 0))[0]
         m["rent_growth"] = round((r24 / r19) / inputs["cpi"]["ratio"] - 1, 6) if r19 and r24 else None
         rows.append(m)
-    return {"counties": rows, "readings": evaluate(rows)}
+    return {"national_rates": {k: {b: round(v[b], 6) for b in BANDS} for k, v in rates.items()}, "counties": rows, "readings": evaluate(rows)}
 
 
 # --------------------------------------------------------------------------------------------- scoring (once)
@@ -420,13 +448,12 @@ def score_cmd(root: Path, stub: str | None) -> dict:
     pl_ = json.loads((root / POOL).read_text())
     if hashlib.sha256(",".join(pl_["counties"]).encode()).hexdigest() != reg["test_set"]["counties_sha256"]:
         raise SystemExit("e194 score: refused: the pool is not the registered county set")
-    rates = json.loads((root / STOCK).read_text())["national_rates"]
     (root / STARTED).write_text(json.dumps({"experiment": EXPERIMENT, "unlock": info, "started_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
                                             "pool_sha256": sha(root / POOL), "stub": bool(stub)}, indent=1) + "\n")
     marker = commit_push(root, [STARTED], "E-194 start marker: the one scoring run has started (scored once; tools/e194_market_balance.py)")
     try:
         inputs = stub_inputs(Path(stub)) if stub else real_inputs(root, pl_["counties"], reg)
-        out = compute(inputs, pl_["counties"], rates)
+        out = compute(inputs, pl_["counties"])
     except BaseException as e:
         (root / RESULT).parent.mkdir(parents=True, exist_ok=True)
         (root / RESULT).write_text(json.dumps({"experiment": EXPERIMENT, "stub": bool(stub), "start_marker": {"commit": marker}, "unlock": info,
@@ -467,8 +494,9 @@ def synthetic(counties: list[str], seed: int = 194) -> dict:
         acs["2014"][g] = {"B25003_001": [round(hh * r.uniform(0.94, 1.0)), round(hh * 0.01)]}
         permits[g] = round(hh * r.uniform(0.0, 0.5))
         rent24[g] = round(c19["B25064_001"][0] * r.uniform(1.1, 1.4))
+    rates = {"acs_2015_2019": {b: round(r.uniform(0.1, 0.6), 4) for b in BANDS}, "census_2000": {b: round(r.uniform(0.1, 0.6), 4) for b in BANDS}}
     return {"what": "SYNTHETIC inputs for the E-194 dry run (seed 194); not a measurement", "seed": seed, "acs": acs, "permits": permits, "rent24": rent24,
-            "cpi": {"series": "synthetic", "ratio": 1.2}}
+            "cpi": {"series": "synthetic", "ratio": 1.2}, "rates": rates}
 
 
 def dry_run(root: Path, registration: Path, keep: bool = False) -> dict:
