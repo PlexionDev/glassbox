@@ -258,7 +258,33 @@
     "not_changed": "the 0.115-acre range (development coverage 0.796); the pass rule; the class reading stays reported, not gating",
     "data": "development counties only (the D-042/D-046 truth counties, already seen); no evidence-county value exists or is read",
     "guard": "k is searched on the grid up to the cap of G-D (5.00); if no k up to the cap reaches 0.80, E-192 is not registered",
-    "history": "per-draw T: development ADU coverage 0.828; fixed T_adu: 0.385; fixed T_adu with the within-bin split: 0.448; then this calibration (D-394)"
+    "history": "per-draw T: development ADU coverage 0.828; fixed T_adu: 0.385; fixed T_adu with the within-bin split: 0.448; then this calibration (D-394)",
+    "result": {
+     "k": 2.04,
+     "coverage_at_1": 0.448,
+     "coverage_at_k": 0.8009,
+     "by_class": {
+      "rural": {
+       "n": 133,
+       "coverage_at_1": 0.4361,
+       "coverage_at_k": 0.8496
+      },
+      "suburban": {
+       "n": 74,
+       "coverage_at_1": 0.5541,
+       "coverage_at_k": 0.8649
+      },
+      "urban": {
+       "n": 14,
+       "coverage_at_1": 0.0,
+       "coverage_at_k": 0.0
+      }
+     },
+     "record": "validation/accuracy/e192/width_calibration.json",
+     "sha256": "8db25e9f8c30f9eaf5cb4c832e1ff70c798c626cd953015347a32c41a5577320",
+     "tool": "tools/f2_width_calibration.py",
+     "note": "estimated on development data only; covers 0.80 of the development counties by construction; urban counties stay uncovered at k (0.0 of 14), disclosed"
+    }
    }
   },
   "model_ranges_input": "validation/accuracy/e192/model_ranges.json is a committed input built on f5 (branch f5/funnel-uf, commit 89e80b24cc8434c19da384ff127eba7ad688e2b7) by tools/f2_model_ranges.ts from the f5 lever code (model/src/lotFit.ts, model/src/eligibility.ts), SHA-256 4b5fbbc54a04bbdaeedbd760ff19a40ab4df2bfde8c124df9a8e2502157470eb; the scoring branch carries it as an input and does not rebuild it. E-192's Fits room claim applies to that lever code as merged into the production build; if that code changes before it is merged, the claim does not carry over without a new check"
@@ -385,7 +411,8 @@
      ],
      "tested_horizons": [
       "cross_section"
-     ]
+     ],
+     "value": 2.04
     }
    ],
    "note": "the ADU range is the share of lots at or above a fixed T_adu = 0.14918 acre in every draw (room share times the within-bin split ratio drawn per draw between its uniform and log-uniform forms), widened by k around central_adu; the 0.115-acre range is the room share. The room model's coefficients and the class bins are freeze-3.3's"
