@@ -27,6 +27,7 @@ import { parse as parseYaml } from "yaml";
 import { param, type AssumptionFile } from "../model/src/assumptions.ts";
 import { eligibleLots, roomShareCentral, roomShareWithSetbacks, type DensityClass, type EligibilitySettings } from "../model/src/eligibility.ts";
 import { drawParameters, streamSeed } from "../model/src/params.ts";
+import { makeRng } from "../model/src/rng.ts";
 import { binsForClass, geometryAt, shareAtLeast, smallestLotForAdu, SQFT_PER_ACRE } from "../model/src/lotFit.ts";
 import { range } from "../model/src/stats.ts";
 
@@ -81,12 +82,23 @@ const tAdu = smallestLotForAdu(BILL_SETBACKS, geometryAt(central, 0));
 // in every draw, the threshold the measurement uses: room x S(T_adu) / S(0.115 acre) from the class bins (log-uniform
 // within bins), capped at 1. The funnel's own ADU stage keeps T per draw (the model's geometry uncertainty); a per-draw
 // T here added uncertainty the measured side does not have and widened the ADU range about 2.6 times.
-const ratio = (cls: DensityClass) => Float64Array.from({ length: DRAWS }, (_, d) => {
+// D-391 (coordinator ruling): the within-bin split is a model assumption with two named forms (lotFit.ts shareAtLeast's
+// shape option), so its uncertainty belongs in the estimate: per draw the ratio is drawn uniformly between its
+// log-uniform and uniform values (one stream per class); central_adu keeps the log-uniform value. Nothing here is
+// estimated from development data.
+const formRatio = (cls: DensityClass, d: number, shape: "log-uniform" | "uniform") => {
   const b = binsForClass(lp, cls, d);
-  return shareAtLeast(b, tAdu.sqft) / shareAtLeast(b, 0.115 * SQFT_PER_ACRE);
-});
+  return shareAtLeast(b, tAdu.sqft, shape) / shareAtLeast(b, 0.115 * SQFT_PER_ACRE, shape);
+};
+const ratio = (cls: DensityClass) => {
+  const rng = makeRng(streamSeed(seed, `f2_bin_shape|${cls}`));
+  return Float64Array.from({ length: DRAWS }, (_, d) => {
+    const a = formRatio(cls, d, "log-uniform"), b = formRatio(cls, d, "uniform");
+    return a + (b - a) * rng();
+  });
+};
 const g = { rural: ratio("rural"), suburban: ratio("suburban"), urban: ratio("urban") };
-const centralRatio = (cls: DensityClass) => { const b = binsForClass(central, cls, 0); return shareAtLeast(b, tAdu.sqft) / shareAtLeast(b, 0.115 * SQFT_PER_ACRE); };
+const centralRatio = (cls: DensityClass, shape: "log-uniform" | "uniform" = "log-uniform") => { const b = binsForClass(central, cls, 0); return shareAtLeast(b, tAdu.sqft, shape) / shareAtLeast(b, 0.115 * SQFT_PER_ACRE, shape); };
 const r4 = (x: number) => Number(x.toFixed(4));
 const out: Record<string, Record<string, unknown>> = {};
 const skipped: string[] = [];
@@ -103,7 +115,7 @@ for (const [setName, counties] of Object.entries(sets)) {
     const c0 = roomShareCentral(pr.density, pr.pre1940, rc);
     const ra = range(adu), rm = range(e.roomShare);
     out[setName][geoid] = { density_class: e.densityClass, central: r4(c0), central_adu: r4(Math.min(1, c0 * centralRatio(e.densityClass))),
-      adu: { p10: r4(ra.p10), p50: r4(ra.p50), p90: r4(ra.p90) }, mm: { p10: r4(rm.p10), p50: r4(rm.p50), p90: r4(rm.p90) } };
+      adu: { p10: r4(ra.p10), p50: r4(ra.p50), p90: r4(ra.p90) }, adu_draw_bounds: { min: r4(Math.min(...adu)), max: r4(Math.max(...adu)) }, mm: { p10: r4(rm.p10), p50: r4(rm.p50), p90: r4(rm.p90) } };
   }
 }
 mkdirSync("validation/accuracy/e192", { recursive: true });
@@ -111,9 +123,10 @@ writeFileSync(OUT, JSON.stringify({
   what: DEV ? "E-192 (F2) development ranges (G-E): the Fits room share per D-042/D-046 truth county with lot-size bins (already seen; development use allowed), model only; never the evidence file (tools/f2_model_ranges.ts --dev, D-391)"
     : "E-192 (F2): the Fits stage's room share per evidence county, P10, P50, P90 over the run's draws, and the central value; model only, no parcel value (tools/f2_model_ranges.ts, D-391)",
   draws: DRAWS, seed, ...(DEV ? { mode: "development", skipped_no_acs_or_land: skipped } : { registration: REG }),
-  thresholds: { adu: { sqft: Number(tAdu.sqft.toFixed(2)), acres: Number((tAdu.sqft / SQFT_PER_ACRE).toFixed(5)), binding: tAdu.binding, setting: BILL_SETBACKS, stage: "min(1, room x S(T_adu) / S(0.115 acre)), T_adu fixed in every draw, class bins log-uniform (D-391)" },
+  thresholds: { adu: { sqft: Number(tAdu.sqft.toFixed(2)), acres: Number((tAdu.sqft / SQFT_PER_ACRE).toFixed(5)), binding: tAdu.binding, setting: BILL_SETBACKS, stage: "min(1, room x r), r = S(T_adu) / S(0.115 acre) from the class bins drawn uniformly between its log-uniform and uniform within-bin values, T_adu fixed in every draw (D-391)",
+    ratio_by_form: Object.fromEntries((["rural", "suburban", "urban"] as const).map((c) => [c, { "log-uniform": Number(centralRatio(c).toFixed(6)), uniform: Number(centralRatio(c, "uniform").toFixed(6)) }])) },
     mm: { sqft: Number((0.115 * SQFT_PER_ACRE).toFixed(2)), acres: 0.115, stage: "room share" } },
-  central_rule: "mm: the room model without error (roomShareCentral); adu: that times S(T_adu) / S(0.115 acre) from the class bins at central values, capped at 1",
+  central_rule: "mm: the room model without error (roomShareCentral); adu: that times S(T_adu) / S(0.115 acre) from the class bins, log-uniform within bins, capped at 1",
   sets: out,
 }, null, 1) + "\n");
 console.log(`${OUT}: ${Object.values(out).reduce((n, s) => n + Object.keys(s).length, 0)} counties`);
