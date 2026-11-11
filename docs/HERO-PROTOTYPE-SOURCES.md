@@ -38,7 +38,7 @@ Both are fetched by `pipeline/hero_sources.py` through the guard (robots checked
 
 ## Map library and logo
 
-MapLibre GL JS 6.14.0 (BSD-3-Clause), already a dependency. No new dependency, no deck.gl. Logo: supplied by Paul; derived web asset (`app/src/theme/assets/glassbox-logo-bar-1x.png`, `-2x.png`, the mark and wordmark without the tagline, transparent background, alt text "Glassbox"; `glassbox-logo-full.png` with the tagline, an optional theme variant not used in the bar). The originals stay in the private folder, unmodified and not committed.
+MapLibre GL JS 6.16.0 (BSD-3-Clause; 6.14.0 when this page was written, raised in D-376), already a dependency. No new dependency, no deck.gl. Logo: supplied by Paul; derived web asset (`app/src/theme/assets/glassbox-logo-bar-1x.png`, `-2x.png`, the mark and wordmark without the tagline, transparent background, alt text "Glassbox"; `glassbox-logo-full.png` with the tagline, an optional theme variant not used in the bar). The originals stay in the private folder, unmodified and not committed.
 
 ## Gaps (shown as nothing, with a note on screen)
 

@@ -84,7 +84,7 @@ uv export --frozen --all-groups --no-hashes -o req.txt && uvx --from pip-audit==
 | npm | `app/package-lock.json` | @maplibre/geojson-vt | 6.3.0 | runtime | ISC |
 | npm | `app/package-lock.json` | @maplibre/maplibre-gl-style-spec | 26.4.4 | runtime | ISC |
 | npm | `app/package-lock.json` | @maplibre/mlt | 1.3.0 | runtime | (MIT OR Apache-2.0) |
-| npm | `app/package-lock.json` | @maplibre/vt-pbf | 4.3.2 | runtime | MIT |
+| npm | `app/package-lock.json` | @maplibre/vt-pbf | 4.3.3 (was 4.3.2, with maplibre-gl 6.16.0; D-376) | runtime | MIT |
 | npm | `app/package-lock.json` | @napi-rs/lzma-linux-x64-gnu | 1.5.1 | dev | MIT |
 | npm | `app/package-lock.json` | @rollup/rollup-* (25 platform packages) | 4.64.7 | dev, one per platform; only the local one installs | MIT |
 | npm | `app/package-lock.json` | @types/estree | 1.0.9 | dev | MIT |
