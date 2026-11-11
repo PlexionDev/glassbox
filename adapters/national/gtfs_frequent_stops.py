@@ -664,7 +664,9 @@ def cached_feeds(fetched_at: str, basis: list[dict], releases: list[dict], archi
 def rebuild(headway_minutes: int, out: Path, archive: Path | None = None, manifest: Path | None = None) -> dict:
     """Writes the frequent-stop table at `headway_minutes` to `out` from the cached feeds (no refetch) exactly as the
     pipeline writes it (clean, PII column drop, Snappy Parquet). Returns headway, departures per peak, rows, feeds and
-    SHA-256; at 15 minutes `matches_official` says whether the bytes equal the pinned official table."""
+    SHA-256. At 15 minutes, `matches_official` says whether the rows equal the official table's (sorted, every column,
+    same schema) and `bytes_match_official` whether the file bytes equal the pin; the bytes depend on the polars version
+    that writes them (uv.lock moved to polars 2.1.0 under D-376 after the pin was written), the rows do not."""
     from pipeline import release_archive
     from pipeline.pii import drop_pii_columns
     need = min_departures(headway_minutes)
@@ -683,7 +685,10 @@ def rebuild(headway_minutes: int, out: Path, archive: Path | None = None, manife
     rec = {"headway_minutes": headway_minutes, "min_departures_per_peak": need, "rows": table.height,
            "feeds_read": len(selected), "feeds_with_stops": table["feed_id"].n_unique() if table.height else 0, "sha256": sha}
     if headway_minutes == OFFICIAL_HEADWAY:
-        rec["matches_official"] = sha == pin["sha256"]
+        official = pl.read_parquet(ROOT / OFFICIAL_TABLE)
+        cols = official.columns
+        rec["matches_official"] = official.schema == table.schema and official.sort(cols).equals(table.sort(cols))
+        rec["bytes_match_official"] = sha == pin["sha256"]
     return rec
 
 

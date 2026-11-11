@@ -183,11 +183,16 @@ OFFICIAL = ROOT / "data/processed/frequent_bus_stops.parquet"
 @pytest.mark.skipif(not OFFICIAL.exists() or not (ROOT / "data/archive/gtfs_frequent_stops").is_dir(),
                     reason="needs the official table and the cached feeds (data/archive)")
 def test_rebuild_at_15_reproduces_the_pinned_table(tmp_path):
-    """The rebuild from the cached feeds at the official setting gives the pinned table byte for byte."""
+    """The rebuild from the cached feeds at the official setting gives the official table's rows: same schema, same
+    rows in every column once sorted, and in the order written. The file bytes depend on the polars version (D-376), so
+    they are reported, not required; freeze-5 re-records this table's hash."""
     pin = G.official_pin()
     assert hashlib.sha256(OFFICIAL.read_bytes()).hexdigest() == pin["sha256"]
     rec = G.rebuild(15, tmp_path / "h15.parquet")
-    assert rec["matches_official"] and rec["sha256"] == pin["sha256"] and rec["rows"] == pin["rows"], rec
+    assert rec["matches_official"] and rec["rows"] == pin["rows"], rec
+    a, off = pl.read_parquet(tmp_path / "h15.parquet"), pl.read_parquet(OFFICIAL)
+    assert a.schema == off.schema and a.sort(off.columns).equals(off.sort(off.columns)) and a.equals(off)
+    assert isinstance(rec["bytes_match_official"], bool)
     rec20 = G.rebuild(20, tmp_path / "h20.parquet")
-    a, b = pl.read_parquet(tmp_path / "h15.parquet"), pl.read_parquet(tmp_path / "h20.parquet")
+    b = pl.read_parquet(tmp_path / "h20.parquet")
     assert rec20["rows"] >= rec["rows"] and _cells(a) <= _cells(b)
