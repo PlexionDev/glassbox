@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 591,
+  "inputs_registered": 592,
   "inputs_used_by_tests": 396,
   "used_dated": 396,
   "used_undated": 0,
-  "registered_dated": 591,
+  "registered_dated": 592,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -10794,6 +10794,17 @@
   },
   "param:f4_house_footprint_sqft": {
    "id": "param:f4_house_footprint_sqft",
+   "kind": "parameter",
+   "file": "assumptions/levers/lot_fit.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-11-10",
+   "archive": "assumptions/levers/lot_fit.yaml (git history)",
+   "release_date": "2026-11-10",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:f4_local_principal_rear_setback_ft": {
+   "id": "param:f4_local_principal_rear_setback_ft",
    "kind": "parameter",
    "file": "assumptions/levers/lot_fit.yaml",
    "evidence_grade": "judgment",

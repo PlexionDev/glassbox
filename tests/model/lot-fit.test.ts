@@ -9,8 +9,8 @@ import { parse } from "yaml";
 import { drawParameters, validateAssumptions, type AssumptionFile, type Draws } from "../../model/index.ts";
 import { roomShareWithSetbacks } from "../../model/src/eligibility.ts";
 import {
-  LOT_BINS_ACRES, OFFICIAL_SETBACKS, OFFICIAL_STORIES, SETBACK_SETTINGS, aduSetbacks, binsForClass, buildingFitAt, geometryAt, homesOnLot,
-  homesThatFit, setbackRoomFactor, setbackRoomFactorDraws, shareAtLeast, smallestLotForAdu, storiesFactor, storiesFactorDraws, storyCostFactor,
+  LOT_BINS_ACRES, OFFICIAL_SETBACKS, OFFICIAL_STORIES, SETBACK_SETTINGS, aduSetbacks, binsForClass, buildingFitAt, drawLotFitParameters, geometryAt,
+  homesOnLot, homesThatFit, twoPieceUniform, setbackRoomFactor, setbackRoomFactorDraws, shareAtLeast, smallestLotForAdu, storiesFactor, storiesFactorDraws, storyCostFactor,
   type LotGeometry,
 } from "../../model/src/lotFit.ts";
 
@@ -18,7 +18,7 @@ const FILE = parse(readFileSync("assumptions/levers/lot_fit.yaml", "utf8")) as A
 const IDS = FILE.parameters.map((p) => p.id);
 const CENTRAL: Draws = new Map(FILE.parameters.map((p) => [p.id, Float64Array.of(p.value)]));
 const N = 2000;
-const DRAWS = drawParameters([FILE], IDS, N, 1);
+const DRAWS = drawLotFitParameters(FILE, N, 1);
 const CLASSES = ["rural", "suburban", "urban"] as const;
 const BILL = "4 ft side and rear for ADUs (HB 2186, SB 1346)" as const;
 const NONE = "no side or rear setback for the ADU" as const;
@@ -34,12 +34,14 @@ test("lot_fit.yaml validates and matches the D-373 register's central values and
     const p = byId.get(i.id);
     assert.ok(p, `${i.id} missing from lot_fit.yaml`);
     assert.equal(p.value, i.central, i.id);
-    const d = p.distribution as { type: string; min?: number; max?: number };
-    if (i.range![0] === i.range![1]) assert.equal(d.type, "fixed", i.id);
-    else assert.deepEqual([d.min, d.max], i.range, i.id);
+    // D-384: a ranged new input is a two-piece uniform around its central value (fixed distribution until rng.ts has the type).
+    assert.equal(p.distribution.type, "fixed", i.id);
+    const t = (p as unknown as { two_piece_uniform?: { low: number; high: number } }).two_piece_uniform;
+    if (i.range![0] === i.range![1]) assert.equal(t, undefined, i.id);
+    else assert.deepEqual([t!.low, t!.high], i.range, i.id);
     n++;
   }
-  assert.equal(n, 12);
+  assert.equal(n, 13);
   const ss = parse(readFileSync("assumptions/levers/single_stair.yaml", "utf8")) as AssumptionFile;
   const stair = ss.parameters.find((p) => p.id === "ss_cost_saving_share")!;
   assert.equal(stair.value, 0.095);
@@ -162,9 +164,16 @@ test("max_stories: official factor is exactly 1 in every draw; 4 stories >= 1 >=
   assert.equal(homesOnLot(10000, 1, b).footprint, 0.35 * 10000);
   assert.equal(homesOnLot(10000, 1, b).homes, 3);
   assert.equal(homesOnLot(10000, 3, b).homes, 4);
-  // A 4,000 sq ft lot is 40 ft by 100 ft: envelope 20 x 65 = 1,300 sq ft below coverage 1,400, so 2 stories hold 2 homes.
-  assert.ok(Math.abs(homesOnLot(4000, 2, b).footprint - 1300) < 1e-9);
-  assert.equal(homesOnLot(4000, 2, b).homes, 2);
+  // A 4,000 sq ft lot is 40 ft by 100 ft: with the principal building's 25 ft rear setback the envelope is
+  // 20 x (100 - 25 - 25) = 1,000 sq ft, below coverage 1,400, so 2 stories hold 1 home and 3 stories hold 2.
+  assert.ok(Math.abs(homesOnLot(4000, 2, b).footprint - 1000) < 1e-9);
+  assert.equal(homesOnLot(4000, 2, b).homes, 1);
+  assert.equal(homesOnLot(4000, 3, b).homes, 2);
+  // The building uses the principal rear setback, never the ADU's (coordinator ruling, D-382).
+  const swapped: Draws = new Map(CENTRAL);
+  swapped.set("f4_local_rear_setback_ft", Float64Array.of(4));
+  assert.deepEqual(buildingFitAt(swapped, 0, 4), b);
+  assert.equal(b.rearSetback, 25);
 });
 
 test("storyCostFactor: 1 up to 3 stories; above 3 the premium plus the second stair unless single_stair covers the height", () => {
@@ -185,4 +194,26 @@ test("every setbacks setting is handled; settings and official values are the re
   const g = geometryAt(CENTRAL, 0);
   for (const s of SETBACK_SETTINGS) assert.ok(smallestLotForAdu(s, g).sqft > 0);
   assert.throws(() => aduSetbacks("other" as never, g));
+});
+
+test("D-384 draws: two-piece uniform puts half the mass on each side of the central value; lot_fit draws follow it", () => {
+  assert.equal(twoPieceUniform(0, 15, 25, 35), 15);
+  assert.equal(twoPieceUniform(0.25, 15, 25, 35), 20);
+  assert.equal(twoPieceUniform(0.5, 15, 25, 35), 25);
+  assert.equal(twoPieceUniform(0.75, 4, 10, 35), 22.5);
+  assert.throws(() => twoPieceUniform(0.3, 5, 1, 9));
+  const big = drawLotFitParameters(FILE, 20000, 7);
+  for (const p of FILE.parameters as (AssumptionFile["parameters"][number] & { two_piece_uniform?: { low: number; high: number } })[]) {
+    const x = big.get(p.id)!;
+    const t = p.two_piece_uniform;
+    if (!t) { assert.ok(x.every((v) => v === p.value), `${p.id}: fixed`); continue; }
+    const below = x.filter((v) => v < p.value).length / x.length, above = x.filter((v) => v > p.value).length / x.length;
+    assert.ok(x.every((v) => v >= t.low && v <= t.high), `${p.id}: inside its range`);
+    if (t.low < p.value) assert.ok(Math.abs(below - 0.5) < 0.02, `${p.id}: ${below} below central`);
+    if (t.high > p.value) assert.ok(Math.abs(above - 0.5) < 0.02, `${p.id}: ${above} above central`);
+  }
+  // Same per-id streams as drawParameters: a fixed input agrees, and a ranged input uses the stream's own uniforms.
+  const fixedIds = FILE.parameters.filter((p) => !("two_piece_uniform" in p)).map((p) => p.id);
+  const viaShared = drawParameters([FILE], fixedIds, 50, 3), viaLocal = drawLotFitParameters(FILE, 50, 3);
+  for (const id of fixedIds) assert.deepEqual(viaLocal.get(id), viaShared.get(id));
 });

@@ -21,16 +21,23 @@
  *         r w >= F + q sqrt(H / q) + e + sqrt(A) + r_a; T = r w_min^2. The bills' cap touches only s_a and r_a.
  *         Within a bin, lot areas are assumed log-uniform (as pipeline/lot_size_cap_bins.py assumes; labelled assumed
  *         and assumption-driven). Buildable footprint for a 2 to 6 home building = min(coverage x lot area, the
- *         rectangle inside the front setback F, the side setbacks s_h and the local rear setback); no bill changes
- *         these, so f does not move with the setbacks lever's ADU settings.
+ *         rectangle inside the front setback F, the side setbacks s_h and the principal building's own rear setback,
+ *         f4_local_principal_rear_setback_ft, not the ADU's); no bill changes these, so f does not move with the
+ *         setbacks lever's ADU settings.
+ * Draws (D-384): every new F4 input with a range is drawn from a two-piece uniform, half the mass between low and
+ *         central and half between central and high, so its frozen central value is the median of its draws.
+ *         Until model/src/rng.ts has that type (group H), lot_fit.yaml records it as `two_piece_uniform: {low, high}`
+ *         beside a fixed distribution, and drawLotFitParameters (below) draws it; drawParameters would hold it fixed.
  * Invariants (tested): g = 1 at the official setting; the bill setting gives g = 1 exactly at central values (house
  *         width binds); smaller ADU setbacks never lower g; homes per project non-decreasing in stories and never
  *         above homes per lot; floor area <= stories x lot area x coverage; storyCostFactor(3) = 1.
- * Pure: no I/O. Inputs come from assumptions/levers/lot_fit.yaml (and ss_cost_saving_share from
- * assumptions/levers/single_stair.yaml) through drawParameters.
+ * Pure: no I/O. Inputs come from assumptions/levers/lot_fit.yaml through drawLotFitParameters (and
+ * ss_cost_saving_share from assumptions/levers/single_stair.yaml through drawParameters).
  */
 
-import { get, type Draws } from "./params.ts";
+import { get, streamSeed, type Draws } from "./params.ts";
+import { makeRng, sample } from "./rng.ts";
+import type { AssumptionFile } from "./assumptions.ts";
 import type { DensityClass } from "./eligibility.ts";
 
 export const SQFT_PER_ACRE = 43_560;
@@ -43,6 +50,34 @@ export const LOT_BINS_ACRES: readonly (readonly [string, number, number])[] = [
   ["b1_10", 1.0, 10.0],
   ["ge_10", 10.0, 100.0],
 ];
+
+/**
+ * D-384 two-piece uniform: u in [0, 1) maps to low + 2u (central - low) below the median and to
+ * central + (2u - 1)(high - central) above it, so half the draws fall on each side of central (its median).
+ * A local helper until model/src/rng.ts carries the type (group H); the integrator unifies the two.
+ */
+export function twoPieceUniform(u: number, low: number, central: number, high: number): number {
+  if (!(low <= central && central <= high)) throw new Error("two-piece uniform needs low <= central <= high");
+  return u < 0.5 ? low + 2 * u * (central - low) : central + (2 * u - 1) * (high - central);
+}
+
+type LotFitParameter = AssumptionFile["parameters"][number] & { two_piece_uniform?: { low: number; high: number } };
+
+/**
+ * Draws for every lot_fit.yaml parameter, on the same per-id streams as drawParameters (seed XOR the id's hash): a
+ * parameter with `two_piece_uniform` is drawn from it around its value; any other from its distribution.
+ */
+export function drawLotFitParameters(file: AssumptionFile, draws: number, seed: number): Draws {
+  const out: Draws = new Map();
+  for (const p of file.parameters as LotFitParameter[]) {
+    const rng = makeRng(streamSeed(seed, p.id));
+    const arr = new Float64Array(draws);
+    const t = p.two_piece_uniform;
+    for (let d = 0; d < draws; d++) arr[d] = t ? twoPieceUniform(rng(), t.low, p.value, t.high) : sample(p.distribution, p.value, rng);
+    out.set(p.id, arr);
+  }
+  return out;
+}
 
 /** Lots (counts or shares) per bin key. */
 export type LotBins = Record<string, number>;
@@ -163,7 +198,7 @@ export interface BuildingFit {
   grossSqftPerHome: number;
   /** Largest share of the lot a building may cover. */
   coverage: number;
-  /** Front setback F, side setbacks s_h and rear setback of the building, ft; no bill changes these. */
+  /** Front setback F, side setbacks s_h and the principal building's rear setback, ft; no bill changes these. */
   frontSetback: number;
   sideSetback: number;
   rearSetback: number;
@@ -208,7 +243,7 @@ export function buildingFitAt(params: Draws, d: number, homesPerLot: number): Bu
   const v = (id: string) => get(params, id)[d]!;
   return {
     homesPerLot, grossSqftPerHome: v("f4_gross_sqft_per_home"), coverage: v("f4_max_building_coverage"),
-    frontSetback: v("f4_front_setback_ft"), sideSetback: v("f4_local_side_setback_ft"), rearSetback: v("f4_local_rear_setback_ft"),
+    frontSetback: v("f4_front_setback_ft"), sideSetback: v("f4_local_side_setback_ft"), rearSetback: v("f4_local_principal_rear_setback_ft"),
     lotDepthToWidth: v("f4_lot_depth_to_width"),
   };
 }

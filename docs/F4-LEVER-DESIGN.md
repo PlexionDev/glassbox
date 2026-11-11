@@ -28,6 +28,8 @@ Decision D-373 (revised after independent review). Machine-readable register: `l
 
 **Published comparisons.** Every comparison uses the EVIDENCE-BASE consistency rule on the quantity the lever implies: it fails if the lever's central value lies outside the published range, or its P10 to P90 band excludes the published centre, or (three or more estimates) its band is narrower than their interquartile range. A failure puts an on-screen label beside the result ("disagrees with published evidence: see limits") and a line in the limits. It never triggers a re-tune.
 
+**Draws (D-384).** The frozen central value of every new F4 input is the median of its draws: each new ranged input is drawn from a two-piece uniform, half the mass between low and central and half between central and high. Existing published parameters keep their distributions. With these draws (20,000, seed 1, D-382) the setbacks house width binds in about 57% of draws, depth in about 40% and ADU width in about 3%; the cap lowers T in about 43% (the triangle shares in 4.5 are the D-373 evaluation). Central values are unchanged.
+
 **Evidence label (coordinator ruling M11).** An on-screen label "assumption-driven: shows direction, not size" sits beside any result whose spread is driven by an input marked as such in the register: design_standards, by_right, opt_out, adu_per_lot's California second-unit share, owner_occupancy's blocked share, and the lot-shape inputs of setbacks and max_stories. The opt-out share, the hearing approval odds and the design premium are user settings, shown with their ranges.
 
 ## 2. Sources read for this register, how each host was cleared, and what stayed unreadable
@@ -52,7 +54,7 @@ Unreadable or closed:
 | --- | --- | --- | --- | --- | --- |
 | adu_per_lot | Site inventory (ledger), uptake | second-ADU rate (borrowed, Seattle); California second-unit share (assumed); unit cost and rent (borrowed) | 0 gives zero; 2 ≥ 1; rate 0 makes 2 equal 1 | yes | lot ledger (D-288, D-367); ADU types (D-175) |
 | owner_occupancy | Uptake, reach (ADU runs only) | renter share (measured); adopting share (borrowed, two readings); blocked share (assumed); owner-lot drag (assumed) | allowed ≤ barred; renter share 0 makes them equal | yes | ADU benchmark; local ADU law (D-109) |
-| max_stories | Site inventory, builder economics | lot bins (measured); gross floor area per home (measured, SOC basis); coverage, fourth-story premium (assumed); second stair (borrowed) | official through the same lot-fit, ratio 1; non-decreasing in stories | yes | setbacks (shared lot-fit); single_stair |
+| max_stories | Site inventory, builder economics | lot bins (measured); gross floor area per home (measured, SOC basis); coverage, principal rear setback, fourth-story premium (assumed); second stair (borrowed) | official through the same lot-fit, ratio 1; non-decreasing in stories | yes | setbacks (shared lot-fit); single_stair |
 | min_lot_size | Site inventory, builder economics, uptake | lot-size lever file (borrowed; Houston-tuned); sewered and binding shares (assumed, existing) | smaller cap ≥ larger cap; existing variants identical | yes (variant table in model/src) | lot-size lever (D-114) |
 | setbacks | Site inventory | training-split lot bins (measured); ADU footprint and 4 ft cap (borrowed); within-bin shape, house footprint and shape, setbacks, lot shape, separation (assumed) | g = 1 at official; bill setting gives g = 1 at central values (house width binds); smaller setbacks never lower g | yes | max_stories (shared lot-fit); lot room (D-046), not refit |
 | single_stair | Builder economics, site inventory | single-stair lever file (borrowed, measured, some judgment) | channel A at 4 ≤ 5 ≤ 6 stories; existing variants identical | yes (variant table in model/src) | single-stair lever (D-122, D-126) |
@@ -109,6 +111,7 @@ Each section gives (1) what it changes and where, (2) inputs, (3) checks, (4) di
 | `lot_area_bins` | measured | Training-split parcel bins (`validation/lot_size_cap_bins.json`); no refit on the D-046 truth counties | per source | per class |
 | `f4_gross_sqft_per_home` | measured | Census SOC, sheet MFUMedAvgSqft: United States 2025 published median (gross); low end just under the Northeast 2024 median (857), high end just above the United States 2023 for-sale median (1,345); 1,400 closes the third bin (1,200 to 1,399) | 1004 | 850 to 1350 |
 | `f4_max_building_coverage` | assumed | Judgment; no Pennsylvania survey | 0.35 | 0.25 to 0.5 |
+| `f4_local_principal_rear_setback_ft` | assumed | Judgment (coordinator ruling, D-382): the 2 to 6 home building's own rear setback, not the ADU's; 15, 25 and 35 ft as Part A's yards where a bill is silent | 25 | 15 to 35 |
 | `f4_cost_premium_above_3_stories` | assumed | Judgment (structure, stairs excluded) | 0.03 | 0 to 0.1 |
 | `ss_cost_saving_share` | borrowed | Pew (2025) via the single-stair lever file: second stair and corridor | 0.095 | 0.06 to 0.13 |
 

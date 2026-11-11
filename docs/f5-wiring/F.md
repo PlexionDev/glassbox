@@ -6,9 +6,9 @@ For the integrator, who owns `cli/run.ts`, `app/scripts/lever-grid.ts`, `app/lib
 
 | File | What |
 | --- | --- |
-| `model/src/lotFit.ts` (new) | `shareAtLeast`, `smallestLotForAdu` (T), `setbackRoomFactor` and `setbackRoomFactorDraws` (g), `homesOnLot`, `homesThatFit` (f), `storiesFactor` and `storiesFactorDraws` (f(setting) / f(official)), `storyCostFactor`, `geometryAt`, `buildingFitAt`, `binsForClass`, `SETBACK_SETTINGS`, `OFFICIAL_SETBACKS`, `STORY_SETTINGS`, `OFFICIAL_STORIES` |
+| `model/src/lotFit.ts` (new) | `twoPieceUniform` and `drawLotFitParameters` (D-384 draws, local until `rng.ts` has the type), `shareAtLeast`, `smallestLotForAdu` (T), `setbackRoomFactor` and `setbackRoomFactorDraws` (g), `homesOnLot`, `homesThatFit` (f), `storiesFactor` and `storiesFactorDraws` (f(setting) / f(official)), `storyCostFactor`, `geometryAt`, `buildingFitAt`, `binsForClass`, `SETBACK_SETTINGS`, `OFFICIAL_SETBACKS`, `STORY_SETTINGS`, `OFFICIAL_STORIES` |
 | `model/src/eligibility.ts` | `roomShareWithSetbacks(room, g)`: room x g capped at 1, a new array; at g = 1 every draw is returned unchanged |
-| `assumptions/levers/lot_fit.yaml` (new) | the register's `f4_` inputs and 15 fixed `lf_bin_share_<class>_<bin>` values; read only with these levers |
+| `assumptions/levers/lot_fit.yaml` (new) | the register's 13 `f4_` inputs (ranged ones as `two_piece_uniform: {low, high}` beside a fixed distribution) and 15 fixed `lf_bin_share_<class>_<bin>` values; read only with these levers |
 | `pipeline/lot_size_cap_bins.py`, `validation/lot_size_cap_bins.json` | new thresholds 4,000, 5,000, 6,500, 8,000 and 12,000 sq ft and `bin_shares_mean` per class; the 6,000, 10,000 and 20,000 values are unchanged (tested) |
 
 ## 1. Exports (`model/index.ts`)
@@ -29,7 +29,8 @@ export * from "./src/lotFit.ts";
 Rules, as for the other lever files:
 - `const LF_PARAMS = "assumptions/levers/lot_fit.yaml";` loaded, validated (`validateAssumptions`) and drawn only when either flag is given at a non-official value. With both flags at official, the file is not read and the run ID is unchanged apart from the code hash.
 - When it is read: `runId.update(readFileSync(LF_PARAMS))` and `runId.update(readFileSync("validation/lot_size_cap_bins.json"))`.
-- Draw with `drawParameters([lotFitFile], lotFitFile.parameters.map((p) => p.id), D, seed)`. `drawParameters` seeds each id on its own, so adding these ids moves no other parameter's draws.
+- Draw with `drawLotFitParameters(lotFitFile, D, seed)` (lotFit.ts), **not** `drawParameters`: the ranged inputs are D-384 two-piece uniforms written as `two_piece_uniform: {low, high}` beside a fixed distribution, which `drawParameters` would hold at the central value. It uses the same per-id streams as `drawParameters` (seed XOR the id's hash), so adding these ids moves no other parameter's draws.
+- **Unify with group H:** once `model/src/rng.ts` carries the two-piece uniform type (group H), rewrite each `two_piece_uniform` entry in `lot_fit.yaml` as that distribution type, replace `twoPieceUniform` and `drawLotFitParameters` with the shared sampler and `drawParameters`, keep the test `D-384 draws` in `tests/model/lot-fit.test.ts` (half the mass on each side of the central value) and regenerate `validation/input_medians.json` and the documents it feeds once (they list only non-fixed distributions, so the new inputs appear only then).
 - `--max-stories 4` also needs `ss_cost_saving_share` from `assumptions/levers/single_stair.yaml` (not repeated in `lot_fit.yaml`); draw it with the same `drawParameters` call and seed so it equals the single-stair run's draws.
 - Neither flag with `--place` or `--as-of` (county and state results only), as `--single-stair`.
 
@@ -69,7 +70,7 @@ const u = (d: number) => Math.min(maxUnits, Math.max(minUnits, Math.round(units[
 const homesPerLot = Float64Array.from({ length: D }, (_, d) => u(d));
 const storiesFactor = stories === OFFICIAL_STORIES ? undefined
   : contexts.map((c) => storiesFactorDraws(lf, c.densityClass!, stories, homesPerLot, D));
-const premium = get(lf, "f4_cost_premium_above_3_stories"), stair = get(q, "ss_cost_saving_share");
+const premium = get(lf, "f4_cost_premium_above_3_stories") /* lf = drawLotFitParameters(lotFitFile, D, seed) */, stair = get(q, "ss_cost_saving_share");
 const singleStairStories = /* the PA single_stair lever setting in stories, or null when off */ null;
 const storyCost = stories <= OFFICIAL_STORIES ? undefined
   : Float64Array.from({ length: D }, (_, d) => storyCostFactor(stories, singleStairStories, premium[d]!, stair[d]!));
@@ -98,6 +99,12 @@ With both flags absent or official (`--setbacks local`, `--max-stories 3`): ever
 
 Discrete levers: one stored full run per setting, no straight line between them (register emulator rule). setbacks: 3 runs; max_stories: 4 runs.
 
-## 8. Stated interpretation
+## 8. Building rear setback (coordinator ruling)
 
-The register gives one local rear setback (`f4_local_rear_setback_ft`, described as the ADU's). The max_stories fit also uses it as the rear line of the 2 to 6 home building's buildable rectangle (footprint = min(coverage x lot, the rectangle inside the front setback, both side setbacks and that rear setback)), stated in `lotFit.ts` and `lot_fit.yaml`. No bill setting changes these, so f does not move with the setbacks lever.
+The 2 to 6 home building's buildable rectangle (footprint = min(coverage x lot, the rectangle inside the front setback, both side setbacks and the rear setback)) uses its own input, `f4_local_principal_rear_setback_ft` (assumed, 25 ft, 15 to 35 ft), never the ADU's `f4_local_rear_setback_ft`. No bill setting changes these, so f does not move with the setbacks lever.
+
+## 9. Records left for the integrator
+
+- `validation/input_medians.json` and the documents that cite it by position are unchanged on this branch; regenerate once after all groups merge (section 2).
+- The law package's model pin fails on this branch by design; the f5/build merge step re-pins.
+- `validation/vintage_register.json` registers the 28 `lot_fit.yaml` parameters; other groups' branches add theirs to the same file, so expect a merge conflict there and regenerate it (`tools/vintage_register.py`).

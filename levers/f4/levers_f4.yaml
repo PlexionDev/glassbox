@@ -61,6 +61,14 @@ comparison_failure: >-
   A failure puts an on-screen label beside the lever's result ("disagrees with published evidence: see limits") and a
   line in the limits. It never triggers a re-tune of any value in this register.
 
+draw_rule: >-
+  D-384 (coordinator rule for every new F4 input): the frozen central value of every new F4 input is the median of its
+  draws, not the mode of a triangle. Each new ranged input is drawn from a two-piece uniform, half the mass between the
+  low end and the central value and half between the central value and the high end. Existing published parameters
+  keep their distributions (ss_cost_saving_share stays uniform 0.06 to 0.13, whose median is its central 0.095). The
+  setbacks geometry shares below were evaluated with triangles under D-373; with two-piece uniforms (20,000 draws,
+  seed 1, D-382) the house width binds in about 57% of draws, depth in about 40% and ADU width in about 3%, and the cap
+  lowers T in about 43%. Central values, and so g = 1 at the bill setting, are unchanged.
 evidence_label_rule: >-
   Approved by the coordinator (M11): an on-screen evidence label "assumption-driven: shows direction, not size" sits
   beside any result whose spread is driven by an input marked `label_assumption_driven: true` below (design_standards,
@@ -305,6 +313,16 @@ levers:
         units: share of lot area
         verified: false
         label_assumption_driven: true
+      - id: f4_local_principal_rear_setback_ft
+        what: "Typical rear setback of a principal building (the 2 to 6 home building) under local rules; used only in the max_stories building fit"
+        label: assumed
+        source: "Judgment (coordinator ruling, D-382): an ADU's rear setback is usually far smaller than a principal building's, so it is not reused. The same 15, 25 and 35 ft as the Part A registration's front and rear yards where a bill is silent (docs/ACCURACY-PARTA-REGISTRATION.md 5a; a convention, D-299, no published range found)."
+        licence: n/a
+        central: 25
+        range: [15, 35]
+        units: feet
+        verified: false
+        label_assumption_driven: true
       - id: f4_cost_premium_above_3_stories
         what: "Structural hard-cost premium per home for a fourth story, stairs excluded"
         label: assumed
@@ -497,7 +515,7 @@ levers:
         verified: false
         label_assumption_driven: true
       - id: f4_local_rear_setback_ft
-        what: "Typical rear setback for an accessory building under local rules (r_a)"
+        what: "Typical rear setback for an accessory building under local rules (r_a); the ADU only, not the max_stories building"
         label: assumed
         source: "Judgment; no statewide survey."
         licence: n/a
