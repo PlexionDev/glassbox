@@ -1550,3 +1550,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391: E-192 dry run record on 142219b3 (11 of 11 steps) | dry_run.json |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391 revision after E-192 G-G review: ADU room at T_adu in pipeline/funnel_geo.py and tools/f2_model_ranges.ts (bundle and model_ranges.json regenerated), development mode and dev_ranges.json, scorer unrounded gates and boundary tests, count tool retries, query log in finally, unlock per request, POST for long clauses, NC stub step | F2 tool and funnel tests; dry run rerun |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391: E-192 dry run record on 11010b49 (12 of 12 steps) | dry_run.json |
+| 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391: urban room disclosure on the Fits room step (E-192 development reading cited), bundle rebuilt; no value changed | funnel tests |

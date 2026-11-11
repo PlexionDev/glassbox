@@ -621,6 +621,10 @@ SCHEMA_VERSION = "f5-funnel-geo-1"
 LEDGER_SCENARIO = {"HB 2186": "adu_all", "SB 1346": "adu_all", "HB 2185": "middle"}
 RUNS_DIR = OUT_DIR / "runs"
 SHARED_LABEL = "shared from the county by homes that fit"
+URBAN_ROOM_NOTE = ("room on the lot likely runs high in dense urban counties: in E-192's development reading on the 221 truth "
+                   "counties (validation/accuracy/e192/dev_reading.json, f5/e192-register; D-391) the model's room share sat above "
+                   "measured shares in the 14 urban counties (ADU threshold: 80% range coverage 0.357, median log ratio -0.340; "
+                   "0.115 acre: coverage 0.0, median log ratio -0.232); development data, so no value is changed")
 LB_ABOVE_FITS = ("above the homes that fit here: the published HB 2185 run applies the bill in every municipality, while Unlocked and "
                  "Fits apply section 602(d); freeze-5 runs HB 2185 with its 602(d) reach")
 LOTS_NOTE = "estimated from Census detached homes and county parcel records; the range reflects how well Census counts match parcel records (about 4% typical error)"
@@ -724,7 +728,7 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
         counties = sorted({g[:5] for g in ids})
         step_src = {
             "q2": lambda: "outputs/parta/proxy_inputs.json#/step2 with pipeline/parta/funnel.py q2_draws (AHS association share x r_t x (1 - o_b))",
-            "room": lambda: ptrs(counties, "outputs/funnel_geo/l0_draws.json#/counties/{c}/room_share") + ("; x S(T_adu) / S(0.115 acre), model/src/lotFit.ts shareAtLeast and smallestLotForAdu" if bill in ADU_BILLS else ""),
+            "room": lambda: (URBAN_ROOM_NOTE + "; " if any(base.l0["counties"][c]["density_class"] == "urban" for c in counties) else "") + ptrs(counties, "outputs/funnel_geo/l0_draws.json#/counties/{c}/room_share") + ("; x S(T_adu) / S(0.115 acre), model/src/lotFit.ts shareAtLeast and smallestLotForAdu" if bill in ADU_BILLS else ""),
             "q4": lambda: "; ".join(f"data/processed/hazard_flood_county.parquet#geoid={c} ({base.flood[c]['basis']})" for c in counties[:3]) + (f" and {len(counties) - 3} more counties" if len(counties) > 3 else "") + " x assumptions/hazards.yaml#hz_flood_new_building_share",
             "q5": lambda: "pipeline/funnel_geo.py#JUDGMENT/historic_share and #JUDGMENT/omega5 (estimated, no measured source)",
             "q7": lambda: "outputs/parta/proxy_inputs.json#/step7 (1990 sewer fit on the block groups section 602(d) reaches)" if bill == "HB 2185" else "not applied",
