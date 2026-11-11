@@ -203,7 +203,7 @@
     "acres": 0.14918,
     "binding": "house width",
     "setting": "4 ft side and rear for ADUs (HB 2186, SB 1346)",
-    "stage": "roomShareWithSetbacks(room, g)"
+    "stage": "min(1, room x S(T(setting, d)) / S(0.115 acre)), class bins log-uniform (D-391 revision)"
    },
    "mm": {
     "sqft": 5009.4,
@@ -238,7 +238,14 @@
    }
   },
   "scoring_reads": "live count endpoints only: tools/f2_room_counts.py score sends count queries (where, returnCountOnly, f) to the recorded layer URLs through pipeline.http. It never reads the Part C copies of the Minnesota or North Carolina records downloaded in D-306 (data/partc_parcels/27*/, 37*/) or their archived page bytes; pipeline/e192_closed.py refuses those paths in every pipeline reader until E-192 and its fail path are closed (D-394)",
-  "pool_rule_registered": "all 37 registered first-set counties stay in the evidence set; none is added or removed after this registration. A county whose use field holds only numeric codes or values the residential clause does not take ends with fewer than 100 usable single-family parcels and is dropped and counted under the registered drop rule (F2_n), not removed by hand"
+  "pool_rule_registered": "all 37 registered first-set counties stay in the evidence set; none is added or removed after this registration. A county whose use field holds only numeric codes or values the residential clause does not take ends with fewer than 100 usable single-family parcels and is dropped and counted under the registered drop rule (F2_n), not removed by hand",
+  "adu_range_amendment": {
+   "decision": "D-393 follow-up after the G-G review (coordinator, 2026-11-11), before any count",
+   "now": "the ADU model range is the share of lots at or above T_adu (0.14918 acre): min(1, room x S(T_adu) / S(0.115 acre)) per draw, S from the density class's lot-size bins, log-uniform within a bin; central_adu the same at central values (validation/accuracy/e192/model_ranges.json, tools/f2_model_ranges.ts, lane U/F's 11010b49). The measured side is unchanged: the share of single-family parcels at or above T_adu",
+   "superseded": "roomShareWithSetbacks(room, g) with g from setbackRoomFactorDraws at the ADU bills' setbacks, centred on the 0.115-acre central value (model_ranges.json SHA-256 aa5218dbc5c5550a0936dfde74aed404ed6d37acef44fa7cc03484d1339d42c2, registered on a5f25b56)",
+   "reason": "a method error found from the definitions by the G-G review, not from any result: the superseded range was a share of lots at or above 0.115 acre scaled by a setback factor, while the measured share counts lots at or above T_adu, so the two did not measure the same thing. No count or measured share of an evidence county existed when it was found",
+   "model_ranges_sha256": "9a60232a9e3d7f741777dfb3ae9e13c756725249f82331229ab9e96aa66afe76"
+  }
  },
  "holdout": {
   "unit": "market",
@@ -349,7 +356,7 @@
   },
   "G-D": {
    "coefficients": [],
-   "none_reason": "E-192 estimates no coefficient. The ADU range is the room share with the setback factor g drawn at the ADU bills' setbacks (4 ft side and rear; roomShareWithSetbacks with setbackRoomFactorDraws, D-382), not g = 1; the 0.115-acre range is the room share without g. The room model's coefficients are freeze-3.3's (estimated on the D-042/D-046 truth set, refitted under D-363). Text corrected after the G-G review; lane U/F's redefinition of the ADU range at T_adu (D-393 follow-up) will replace this sentence before registration"
+   "none_reason": "E-192 estimates no coefficient. The ADU range is the share of lots at or above T_adu: the room share times S(T_adu) / S(0.115 acre) from the density class's lot-size bins (log-uniform within a bin), capped at 1; the 0.115-acre range is the room share. The room model's coefficients and the class bins are freeze-3.3's (estimated on the D-042/D-046 truth set, refitted under D-363). This replaces the setback-factor text after the G-G review (test_set.adu_range_amendment)"
   },
   "G-E": {
    "component_audit": [
@@ -357,51 +364,73 @@
      "component": "C1_bill_threshold_setbacks",
      "phase": "single_cross_section",
      "readings": {
-      "coverage80": 0.973,
-      "median_log_ratio": -0.0153
+      "coverage80": 0.8281,
+      "median_log_ratio": 0.0076
      },
      "readings_mm_threshold": {
-      "coverage80": 0.973,
-      "median_log_ratio": -0.0035
+      "coverage80": 0.7964,
+      "median_log_ratio": 0.0011
      },
+     "n": 221,
      "by_class": {
-      "rural": {
-       "n": 28,
-       "adu": {
-        "coverage80": 1.0,
-        "median_log_ratio": -0.0157
+      "adu": {
+       "rural": {
+        "n": 133,
+        "coverage80": 0.8421,
+        "median_log_ratio": 0.0277,
+        "flag": false
        },
-       "mm": {
-        "coverage80": 1.0,
-        "median_log_ratio": -0.0035
+       "suburban": {
+        "n": 74,
+        "coverage80": 0.8919,
+        "median_log_ratio": -0.0232,
+        "flag": false
+       },
+       "urban": {
+        "n": 14,
+        "coverage80": 0.3571,
+        "median_log_ratio": -0.3403,
+        "flag": true
        }
       },
-      "suburban": {
-       "n": 8,
-       "adu": {
-        "coverage80": 1.0,
-        "median_log_ratio": -0.0107
+      "mm": {
+       "rural": {
+        "n": 133,
+        "coverage80": 0.8797,
+        "median_log_ratio": 0.007,
+        "flag": false
        },
-       "mm": {
-        "coverage80": 1.0,
-        "median_log_ratio": -0.0009
-       }
-      },
-      "urban": {
-       "n": 1,
-       "adu": {
-        "coverage80": 0.0,
-        "median_log_ratio": -0.0262
+       "suburban": {
+        "n": 74,
+        "coverage80": 0.7973,
+        "median_log_ratio": -0.0109,
+        "flag": false
        },
-       "mm": {
+       "urban": {
+        "n": 14,
         "coverage80": 0.0,
-        "median_log_ratio": -0.0256
+        "median_log_ratio": -0.2319,
+        "flag": true
        }
       }
      },
-     "what": "model-only development reading (coordinator ruling, 2026-11-11), from validation/accuracy/e192/model_ranges.json (tools/f2_model_ranges.ts; 5,000 draws, seed 20261014): over the 37 first-set counties, coverage80 is the share whose central room share (roomShareCentral) lies inside the stage's own P10 to P90, and median_log_ratio is the median of ln(central / P50). No parcel value enters it, so it checks the range's construction only, not its accuracy; the measured comparison is the score itself",
-     "model_ranges_sha256": "aa5218dbc5c5550a0936dfde74aed404ed6d37acef44fa7cc03484d1339d42c2",
-     "observation": "the ranges are narrow (median P90 minus P10 about 0.10) and their P90 sits at 1 in most counties; the single urban county's central lies outside its range"
+     "what": "development reading (guards.G-E.development_reading_rule): the registered scorer tools/f2_score.py on the 221 D-042/D-046 truth counties with lot-size bins (already seen) against their development ranges (validation/accuracy/e192/dev_ranges.json); S(>= 0.115) exact, S(>= T_adu) log-uniform within the 0.115 to 0.25 acre bin (approximate); tools/f2_dev_reading.py, validation/accuracy/e192/dev_reading.json",
+     "dev_reading_sha256": "0e441d974d3ed12dd5deccee81dad7d7a62a1d61385e312c930bb67335af77fa",
+     "caveats": "in sample: the room model was fit on these counties, so the reading is optimistic; the log-uniform split shares the model's within-bin assumption, so it checks the base share and the bins more than the within-bin shape",
+     "observation": "both thresholds pass the registered bars in development (ADU coverage 0.828, median log ratio 0.008; 0.115 acre 0.796, 0.001); the urban class raises the G-A flag at both (ADU coverage 0.357, median log ratio -0.340; 0.115 acre 0.0, -0.232; 14 counties): the model sits above measured urban room shares. The first evidence set holds one urban county",
+     "superseded": {
+      "model_only_reading": {
+       "readings": {
+        "coverage80": 0.973,
+        "median_log_ratio": -0.0153
+       },
+       "readings_mm_threshold": {
+        "coverage80": 0.973,
+        "median_log_ratio": -0.0035
+       },
+       "what": "model-only development reading (coordinator ruling, 2026-11-11), from validation/accuracy/e192/model_ranges.json (tools/f2_model_ranges.ts; 5,000 draws, seed 20261014): over the 37 first-set counties, coverage80 is the share whose central room share (roomShareCentral) lies inside the stage's own P10 to P90, and median_log_ratio is the median of ln(central / P50). No parcel value enters it, so it checks the range's construction only, not its accuracy; the measured comparison is the score itself"
+      }
+     }
     }
    ],
    "development_reading_rule": {
