@@ -140,7 +140,7 @@ def status_extract(rec: dict, url: str) -> dict:
     """The fields of one Kansas bill_status record the list uses, copied as published."""
     hist = sorted(rec.get("HISTORY") or [], key=lambda h: (h.get("occurred_datetime") or "", h.get("session_date") or ""), reverse=True)
     return {
-        "bill_no": rec["BILLNO"], "name": rec.get("NAME"), "short_title": rec.get("SHORTTITLE"),
+        "bill_no": rec["BILLNO"], "name": rec.get("NAME"), "short_title": rec.get("SHORTTITLE"), "long_title": rec.get("LONGTITLE"),
         "status": rec.get("STATUS"), "measure_state": rec.get("measure_state"),
         "original_sponsor": rec.get("ORIGINAL_SPONSOR"), "effective_date": rec.get("EFFECTIVEDATE"),
         "versions": [{"version": v.get("VERSION"), "document": v.get("document")} for v in rec.get("versions") or []],
@@ -161,6 +161,53 @@ def previous_hashes(rec: dict, status_file: Path) -> dict[str, str]:
     return out
 
 
+def _visible(body: bytes) -> str:
+    """A page's visible text: scripts, styles, comments and tags removed, entities decoded, whitespace collapsed."""
+    import html
+    page = re.sub(r"(?is)<script.*?</script>|<style.*?</style>|<!--.*?-->", " ", body.decode("utf-8", errors="replace"))
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page))).strip()
+
+
+def _previous_body(sha: str) -> bytes | None:
+    """A terms page as last read: the copy fetch keeps (git-ignored), else the release archive's copy of those bytes."""
+    p = RAW / "terms" / f"{sha}.html"
+    if p.exists():
+        return p.read_bytes()
+    shard = ROOT / "validation" / "release_archive" / f"{SOURCE}.json"
+    if shard.exists():
+        for r in json.loads(shard.read_text())["releases"]:
+            q = ROOT / "data" / "archive" / r["archive_path"]
+            if r["sha256"] == sha and q.exists():
+                return q.read_bytes()
+    return None
+
+
+def terms_pages_note(prev: dict[str, str], reads: list[dict], bodies: dict[str, bytes]) -> str:
+    """How each terms page read now differs from its last read: by bytes, and by visible text (scripts, styles and tags
+    removed); a differing visible text names the changed words (D-372 second review: written by fetch itself)."""
+    import difflib
+    parts = []
+    for r in reads:
+        u, old = r["url"], prev.get(r["url"])
+        if not old or not r.get("sha256"):
+            parts.append(f"{u}: no earlier read to compare")
+            continue
+        if old == r["sha256"]:
+            parts.append(f"{u}: same bytes")
+            continue
+        before = _previous_body(old)
+        if before is None:
+            parts.append(f"{u}: bytes differ; the earlier copy is not kept, so the visible text was not compared")
+            continue
+        a, b = _visible(before).split(), _visible(bodies[u]).split()
+        if a == b:
+            parts.append(f"{u}: bytes differ, visible text identical")
+            continue
+        ch = [f"'{' '.join(a[i1:i2])}' to '{' '.join(b[j1:j2])}'" for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b).get_opcodes() if op != "equal"]
+        parts.append(f"{u}: bytes differ, visible text differs only in " + "; ".join(ch[:5]) + (" (and more)" if len(ch) > 5 else ""))
+    return " | ".join(parts)
+
+
 def fetch(states: list[str]) -> None:
     man = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {"what": "D-372 reads (bills/pending_records.py fetch)", "states": {}}
     for abbr in states:
@@ -170,9 +217,14 @@ def fetch(states: list[str]) -> None:
         now: dict[str, str] = {}
         rec["robots"] = robots_verdict(st["host"])
         rec["terms_reads"] = []
+        bodies: dict[str, bytes] = {}
         for u in st["terms_pages"]:
             r = _read(u)
-            r.pop("_body", None)
+            body = r.pop("_body", None)
+            if body is not None:
+                bodies[u] = body
+                (RAW / "terms").mkdir(parents=True, exist_ok=True)
+                (RAW / "terms" / f"{r['sha256']}.html").write_bytes(body)  # kept (git-ignored) for the next comparison
             rec["terms_reads"].append(r)
             if r.get("sha256"):
                 now[u] = r["sha256"]
@@ -270,18 +322,21 @@ def fetch(states: list[str]) -> None:
             pdf = RAW / f"{no}_{b['text_version_slug']}.pdf"
             pdf.write_bytes(body)
             lines = pdf_lines(pdf)
-            tp = SOURCES / f"KS_{no}_{b['text_version_slug']}.txt"
+            keep = b.get("commit_text", True)
+            tp = (SOURCES if keep else RAW) / f"KS_{no}_{b['text_version_slug']}.txt"  # a text not committed stays git-ignored
             tp.write_text(lines)
             texts[b["bill"]] = {"pdf_url": pu, "version": b["text_version"], "retrieved": r["accessed_utc"][:10], "pdf_sha256": r["sha256"],
-                                "pdf_bytes": r["bytes"], "text_path": str(tp.relative_to(ROOT)), "text_sha256": sha256_text(lines),
+                                "pdf_bytes": r["bytes"], "text_path": str(tp.relative_to(ROOT)) if keep else None, "text_sha256": sha256_text(lines),
                                 "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; "
-                                              "bare margin line numbers dropped; whitespace collapsed"}
+                                              "bare margin line numbers dropped; whitespace collapsed",
+                                **({} if keep else {"not_committed": b["text_note"]})}
             print(abbr, b["bill"], extracts[b["bill"]]["status"], r["sha256"][:12], flush=True)
         rec["texts"] = texts
         # A re-fetch against the last record: each URL read both times, with whether its bytes are the same.
         rec["refetch_check"] = {"checked_utc": _now(), "rows": [
             {"url": u, "previous": prev[u], "now": now[u], "same": prev[u] == now[u]} for u in sorted(set(prev) & set(now))],
-            "new": sorted(set(now) - set(prev)), "not_reread": sorted(set(prev) - set(now))}
+            "new": sorted(set(now) - set(prev)), "not_reread": sorted(set(prev) - set(now)),
+            "terms_pages_note": terms_pages_note(prev, rec["terms_reads"], bodies)}
         STATUS.mkdir(parents=True, exist_ok=True)
         (STATUS / f"{abbr}.json").write_text(json.dumps({"state": st["name"], "as_of": _now()[:10], "bills": extracts}, indent=1) + "\n")
     MANIFEST.write_text(json.dumps(man, indent=1) + "\n")
@@ -322,15 +377,24 @@ def build_state(abbr: str) -> dict:
     for b in rules.get("bills", []):
         st = status["bills"][b["bill"]]
         txt_rec = man["texts"][b["bill"]]
-        text_body = (ROOT / txt_rec["text_path"]).read_text()
-        if sha256_text(text_body) != txt_rec["text_sha256"]:
-            raise ValueError(f"{txt_rec['text_path']}: SHA-256 differs from the manifest; rerun fetch")
-        text = BillText(text_body)
+        text = None
+        if txt_rec["text_path"]:
+            text_body = (ROOT / txt_rec["text_path"]).read_text()
+            if sha256_text(text_body) != txt_rec["text_sha256"]:
+                raise ValueError(f"{txt_rec['text_path']}: SHA-256 differs from the manifest; rerun fetch")
+            text = BillText(text_body)
         last = st["history"][0]
         levers = []
         for lv in b["levers"]:
             row = {k: lv[k] for k in ("library_lever", "app_lever", "model_status", "section", "reading") if k in lv}
-            row["citation"] = locate(text, lv["quote"], f"{abbr}:{b['bill']}:{lv.get('library_lever') or lv.get('app_lever')}")
+            where = f"{abbr}:{b['bill']}:{lv.get('library_lever') or lv.get('app_lever')}"
+            if text is not None:
+                row["citation"] = locate(text, lv["quote"], where)
+            else:  # printed text not committed: the quote is located in the official long title of the status record
+                n = (st.get("long_title") or "").count(lv["quote"])
+                if n != 1 or len(lv["quote"].split()) > MAX_QUOTE_WORDS:
+                    raise ValueError(f"{where}: quote found {n} times in the long title (must be once, under 15 words)")
+                row["citation"] = {"source": "bill status record, long title", "quote": lv["quote"]}
             levers.append(row)
         out["bills"].append({
             "bill": b["bill"], "title": st["short_title"], "session": b["session"], "chamber": b["chamber"],
@@ -339,7 +403,7 @@ def build_state(abbr: str) -> dict:
                        "last_action": last["status"], "last_action_date": last["session_date"], "last_action_recorded": last["occurred"],
                        "last_action_chamber": last["chamber"],
                        "source_url": st["source_url"], "as_of": status["as_of"]},
-            "text": {k: txt_rec[k] for k in ("version", "pdf_url", "retrieved", "pdf_sha256", "text_path", "text_sha256")},
+            "text": {k: txt_rec[k] for k in ("version", "pdf_url", "retrieved", "pdf_sha256", "text_path", "text_sha256", "not_committed") if k in txt_rec},
             "levers": levers, "lever_reading": b["lever_reading"],
             "definition": b["definition"], "app_label": b["app_label"],
         })

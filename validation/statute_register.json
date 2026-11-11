@@ -8,7 +8,7 @@
   "corrected",
   "not enacted",
   "not found",
-  "unverified — secondary only"
+  "unverified, secondary only"
  ],
  "statutes": [
   {
@@ -707,11 +707,11 @@
      "claim": "NH 2025 commercial-to-residential law",
      "primary_text_says": "Primary text not reachable: gc.nh.gov returned empty replies to curl and socket hang-ups to WebFetch. Secondary tracker reports HB 631 enacted as ch. 201 (signed 2025-07-15, effective 2026-07-01), creating RSA 674:77-78: municipalities must allow multifamily residential on commercially zoned land where roads/water/sewer are available or provided; may restrict near industrial/manufacturing zones, may require ground-floor retail; adaptive-reuse conversions exempt from setback/height/frontage if envelope unchanged; no density/parking terms.",
      "quotes": [],
-     "verdict": "unverified — secondary only",
+     "verdict": "unverified, secondary only",
      "correction": null
     }
    ],
-   "overall_verdict": "unverified — secondary only",
+   "overall_verdict": "unverified, secondary only",
    "notes": "Needs primary check at https://gc.nh.gov/legislation/2025/HB0631.html or RSA 674:77-78 from a network that can reach gc.nh.gov."
   },
   {
@@ -744,11 +744,11 @@
      "claim": "5 states before 2025 and 9 more in 2025 allow housing on commercial land",
      "primary_text_says": "Secondary only. Per search summary, Pew (2025-09-15) counts states allowing homes in commercial zones OR near transit: pre-2025 CA, CO, FL, MA, OR; 2025 AZ, HI, ME, MT, NV, NH, RI, TX, WA. The count mixes commercial-zone and transit-area laws, so it is not a pure commercial-by-right count; of these, primary text here confirms only TX, FL, CA, ME, MT, AZ, and the MT and AZ laws checked here predate 2025 (MT SB 245 = 2023; AZ HB 2297 = 2024), so Pew's 2025 MT/AZ entries probably refer to later laws not checked here (MCA 76-2-304 was amended again in 2025 by chs. 591 and 682).",
      "quotes": [],
-     "verdict": "unverified — secondary only",
+     "verdict": "unverified, secondary only",
      "correction": null
     }
    ],
-   "overall_verdict": "unverified — secondary only",
+   "overall_verdict": "unverified, secondary only",
    "notes": "Do not use as a statute count. Pew page itself returned 403 to WebFetch."
   },
   {
@@ -1111,7 +1111,7 @@
       }
      ],
      "verdict": "corrected",
-     "correction": "5,000 sq ft cap applies only to lots served by public water AND sewer; since P.L. 2026 c. 733 (retroactive to 9/24/2025) it holds only in designated growth areas — outside growth areas the cap is 10,000 sq ft."
+     "correction": "5,000 sq ft cap applies only to lots served by public water AND sewer; since P.L. 2026 c. 733 (retroactive to 9/24/2025) it holds only in designated growth areas; outside growth areas the cap is 10,000 sq ft."
     },
     {
      "claim": "3 units/lot",
@@ -1246,7 +1246,7 @@
    ],
    "claims": [
     {
-     "claim": "UT HB 184 — minimum lot size / starter homes",
+     "claim": "UT HB 184: minimum lot size / starter homes",
      "primary_text_says": "2026 HB 184 (Rep. Ward) would have let owners in first-, second-, third-class counties request a 'preferred land use regulation' (starter homes on any lot size with >=35 ft frontage, or a 5,400 sq ft min lot) that becomes a permitted use if not denied within 45 days. House committee motion to recommend failed 3-6-1 (2/18/2026); enacting clause struck and filed 3/6/2026. 2025 HB 184 is an unrelated bill ('School Trust Land Amendments').",
      "quotes": [
       {
@@ -1840,11 +1840,11 @@
      "claim": "19 states + DC introduced bills since 2022",
      "primary_text_says": "No primary compilation exists. Stateline (June 2026), citing Pew, says 19 states and DC introduced bills between 2022 and 2025 to STUDY OR ALLOW single-stairway apartment buildings, and seven states passed such bills in 2025 alone.",
      "quotes": [],
-     "verdict": "unverified — secondary only",
+     "verdict": "unverified, secondary only",
      "correction": "Count covers bills to 'study or allow' (not only to allow), window 2022-2025, per Pew."
     }
    ],
-   "overall_verdict": "unverified — secondary only",
+   "overall_verdict": "unverified, secondary only",
    "notes": "Same Stateline piece reports Connecticut enacted a single-stair law in 2024 and repealed it in 2026, and that California's 2023 law was study-only (State Fire Marshal report released early 2026); IL, NY, RI bills failed in 2026. None of these verified against primary text here."
   },
   {
@@ -2587,7 +2587,7 @@
      "claim": "~1.14M additional units (Novogradac estimate)",
      "primary_text_says": "Not in statute; secondary estimate only.",
      "quotes": [],
-     "verdict": "unverified — secondary only",
+     "verdict": "unverified, secondary only",
      "correction": null,
      "estimate": true
     }
@@ -3390,7 +3390,7 @@
      "claim": "~200,000 latent lots",
      "primary_text_says": "No such figure in the enrolled text. Secondary reporting quotes sponsor Rep. Roberts at ~180,000-190,000 entitled-but-unbuilt units; a League of Cities-cited op-ed says ~200,000 parcels.",
      "quotes": [],
-     "verdict": "unverified — secondary only",
+     "verdict": "unverified, secondary only",
      "correction": "Use as a secondary estimate (range 180k-200k), not statutory.",
      "estimate": true
     }

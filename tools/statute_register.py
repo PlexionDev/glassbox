@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTER = ROOT / "validation/statute_register.json"
 TABLE = ROOT / "docs/STATUTE-REGISTER.md"
 
-VERDICTS = ("verified", "corrected", "not enacted", "not found", "unverified — secondary only")
+VERDICTS = ("verified", "corrected", "not enacted", "not found", "unverified, secondary only")
 LEVERS = {
     "commercial_by_right": "1. Housing by right on commercial land (P1)",
     "lot_size_caps": "2. Minimum-lot-size caps / starter homes (P1)",
@@ -42,7 +42,7 @@ LEVERS = {
 MAX_QUOTE_WORDS = 14
 # Worst first: an entry's overall verdict is the worst of its claims' verdicts,
 # leaving out claims marked "estimate" (a non-statutory figure quoted beside the law).
-SEVERITY = ("not found", "not enacted", "corrected", "unverified — secondary only", "verified")
+SEVERITY = ("not found", "not enacted", "corrected", "unverified, secondary only", "verified")
 
 
 def words(s: str) -> int:
@@ -136,7 +136,7 @@ def md_escape(s: object) -> str:
 
 def plain(text: str) -> str:
     """The table as plain text (D-372 review): no em or en dashes. A figure range reads "X to Y"; any other dash
-    becomes a comma (the register's own verdict for secondary-only claims, written with an em dash, reads "unverified, secondary only")."""
+    becomes a comma (the generator writes no dash of its own; this pass covers dashes in recorded claim text)."""
     text = re.sub(r"(\d)\s*[\u2013\u2014]\s*(\d)", r"\1 to \2", text)
     return re.sub(r"\s*[\u2013\u2014]\s*", ", ", text)
 
@@ -153,7 +153,7 @@ def render(reg: dict) -> str:
         f"Retrieved {reg['retrieved']}. Method: docs/DECISIONS.md D-105.",
         "",
         "Verdicts: **verified** (primary text matches the catalog) · **corrected** (a number, date, bill number or scope "
-        "is wrong; the correct fact is given) · **not enacted** · **not found** · **unverified — secondary only** "
+        "is wrong; the correct fact is given) · **not enacted** · **not found** · **unverified, secondary only** "
         "(no primary text reached; nothing here may be encoded from it). Quotes are under 15 words.",
         "",
         "## Summary",

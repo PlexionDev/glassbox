@@ -399,12 +399,19 @@
               "pattern": "^[0-9a-f]{64}$"
             },
             "text_path": {
-              "type": "string",
+              "type": [
+                "string",
+                "null"
+              ],
               "pattern": "^bills/sources/KS_.+\\.txt$"
             },
             "text_sha256": {
               "type": "string",
               "pattern": "^[0-9a-f]{64}$"
+            },
+            "not_committed": {
+              "type": "string",
+              "minLength": 1
             }
           }
         },
@@ -490,10 +497,6 @@
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "page",
-            "line",
-            "page_end",
-            "line_end",
             "quote"
           ],
           "properties": {
@@ -516,6 +519,12 @@
             "quote": {
               "type": "string",
               "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "enum": [
+                "bill status record, long title"
+              ]
             }
           }
         }

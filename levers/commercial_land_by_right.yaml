@@ -48,7 +48,7 @@ jurisdictions:
   - place: New Hampshire
     measure: HB 631 (2025), reported multifamily on commercially zoned land from 2026-07-01
     primary_text: {status: unverified, register_id: NH-HB631-2025, verified_by: null}
-    note: Register "unverified — secondary only"; not encoded as law. New Hampshire runs are what-if runs of the variants.
+    note: Register "unverified, secondary only"; not encoded as law. New Hampshire runs are what-if runs of the variants.
 mechanisms:
   - mechanism: M1
     change: Commercial parcels become eligible for multifamily or mixed-use buildings; base = ACS homes × commercial parcels per 1,000 homes.
