@@ -1,14 +1,14 @@
 {
  "experiment": "E-192",
  "result": "pass",
- "commit": "ba387f239468d2290522b8beb6bbd81d1f92abce",
- "ran_utc": "2026-11-11T05:56:13+00:00",
+ "commit": "142219b3c3c6fde8a0fceeb532272d4f4dcdc8f5",
+ "ran_utc": "2026-11-11T06:06:21+00:00",
  "what": "tools/f2_room_counts.py dry-run: the scoring path on the synthetic county file (seed 192) in a throwaway clone with a bare remote",
  "registration_draft_sha256": "b4d79a13abb37038328cd2d18c9c6c398fdd3788bcb65fe537e5124d794eba8c",
  "model_ranges_sha256": "aa5218dbc5c5550a0936dfde74aed404ed6d37acef44fa7cc03484d1339d42c2",
  "synthetic_sha256": "45eebf16593b987320b703e07fcd720f38457e77d00887fcaa29d0ea498aff77",
  "code_sha256": {
-  "tools/f2_room_counts.py": "c334db473f0f0253c7e875f64dadbc41934a9dd54dc28c2e8dea081909884d2d",
+  "tools/f2_room_counts.py": "0bfc029cdf6a7a14128385553fea7a61408a7ab497fe5289eb202bc9af8830dc",
   "tools/f2_score.py": "53aec3f6145761bf45c47d7fd328c9e4da4a204bd79a11550cfbc41c60d0c9ac",
   "tools/f2_model_ranges.ts": "6563335e46524abc00a49d55b4f70001262a2e0046dc41b229b0f00887233dbd"
  },
@@ -42,7 +42,7 @@
   {
    "step": "the count tool refuses to run without the scoring unlock",
    "ok": true,
-   "detail": "root=root)  # refuses without it\n  File \"/private/var/folders/6w/2xxv160x367_t_wf_5sg1fzh0000gn/T/e192-dry-run-2uj3xso3/clone/pipeline/scoring_unlock.py\", line 212, in require_scoring_unlock\n    raise ScoringRefused(f\"{experiment} scoring refused:\\n  \" + \"\\n  \".join(probs))\npipeline.scoring_unlock.ScoringRefused: E-192 scoring refused:\n  validation/accuracy/e192_scoring_unlock.json does not exist\n"
+   "detail": "root=root)  # refuses without it\n  File \"/private/var/folders/6w/2xxv160x367_t_wf_5sg1fzh0000gn/T/e192-dry-run-87g1h9y0/clone/pipeline/scoring_unlock.py\", line 212, in require_scoring_unlock\n    raise ScoringRefused(f\"{experiment} scoring refused:\\n  \" + \"\\n  \".join(probs))\npipeline.scoring_unlock.ScoringRefused: E-192 scoring refused:\n  validation/accuracy/e192_scoring_unlock.json does not exist\n"
   },
   {
    "step": "review and unlock commit through the hooks",
@@ -66,7 +66,7 @@
   {
    "step": "marker and result are on the remote branch",
    "ok": true,
-   "detail": "E-192 scored once (stub): FAIL\nE-192 start marker: the one scoring run has started (scored once; tools/f2_room_counts.py)\nE-192 dry run: review record and scoring unlock\nE-192 dry run: registration copy and code map\nD-391 revision after independent review: E-192 scoring safety, guard pre-check, resi"
+   "detail": "E-192 scored once (stub): FAIL\nE-192 start marker: the one scoring run has started (scored once; tools/f2_room_counts.py)\nE-192 dry run: review record and scoring unlock\nE-192 dry run: registration copy and code map\nD-391: fix the stub-origin test line\nD-391: E-192 guard pre-check on every county UR"
   },
   {
    "step": "a second run is refused (scored once)",
