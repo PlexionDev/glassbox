@@ -107,16 +107,24 @@ def test_bills_carry_sources_and_status(abbr):
         assert b["chamber"] in ("House", "Senate") and b["prime_sponsor"]
         # pending only when the record does not mark the bill dead or enacted
         assert st["pending"] == (st["measure_state"] not in ("dead", "enacted")), b["bill"]
-        assert sha256_text(Path(tx["text_path"]).read_text()) == tx["text_sha256"]
+        if tx["text_path"]:
+            assert sha256_text(Path(tx["text_path"]).read_text()) == tx["text_sha256"]
+        else:  # read and hashed, not committed: the reason is stated
+            assert tx["not_committed"] and len(tx["text_sha256"]) == 64
 
 
 @pytest.mark.parametrize("abbr", STATES)
 def test_citations_and_lever_ids(abbr):
+    status = json.loads(Path(f"bills/pending/status/{abbr}.json").read_text())["bills"] if abbr == "ks" else {}
     for b in load(abbr)["bills"]:
-        text = BillText(Path(b["text"]["text_path"]).read_text())
+        text = BillText(Path(b["text"]["text_path"]).read_text()) if b["text"]["text_path"] else None
         for lv in b["levers"]:
             c = lv["citation"]
             assert len(c["quote"].split()) <= MAX_QUOTE_WORDS
+            if text is None:  # cited from the official long title in the status record
+                assert c["source"] == "bill status record, long title"
+                assert status[b["bill"]]["long_title"].count(c["quote"]) == 1
+                continue
             assert text.cite(c["quote"]) == c
             assert c["quote"] in text.span(c)
             if "library_lever" in lv:
@@ -170,7 +178,9 @@ def test_fetch_gate_and_refetch_recorded():
     rc = ks["refetch_check"]
     terms = set(pr.STATES["ks"]["terms_pages"])
     assert rc["rows"] and all(r["same"] for r in rc["rows"] if r["url"] not in terms)
-    assert {r["url"] for r in rc["rows"] if not r["same"]} <= terms and rc["terms_pages_note"]
+    assert {r["url"] for r in rc["rows"] if not r["same"]} <= terms
+    # fetch writes the terms note itself: one entry per terms page
+    assert all(u in rc["terms_pages_note"] for u in terms)
     assert any("22:28:54Z" in r["utc"] for r in man["read_log"]["rows"]) and any("23:09Z" == r["utc"] for r in man["read_log"]["rows"])
     # the gate refuses before any data read when no terms basis is recorded
     import pytest as _pt

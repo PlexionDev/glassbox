@@ -28,14 +28,16 @@ scan_reading: >-
   those not listed below were read by title and set aside: property tax valuation and relief, eviction and other
   landlord-tenant rules, squatters, mobile home park services, energy siting, data centers, conservation easements,
   child welfare planning, election, public-nuisance and beverage tax bills change no housing supply lever.
+  HB 2619 is listed, but its printed text is not committed (it carries a word the Rules Gate's strategy screen
+  refuses); its reading cites the official long title.
 pending_summary: >-
   Nothing is pending. The 2025-2026 Kansas Legislature has adjourned and its biennium has ended; every bill that did
   not pass is marked dead in the official record, none carries into 2027, and no 2027 bill is in the record as of
-  2026-11-10. Listed instead: the most recent session's bills bearing on the model's
-  supply levers, with their final status.
+  2026-11-10. Listed instead: housing bills from the most recent session, with the model lever each would touch, if
+  any, and their final status.
 app_label: >-
-  No pending housing bills in Kansas: the 2025-2026 Legislature has adjourned. Shown: its bills bearing on the
-  model's supply levers, with their final status (enacted, or did not pass). New bills can be filed for the 2027 session.
+  No pending housing bills in Kansas: the 2025-2026 Legislature has adjourned. Shown: housing bills from the most
+  recent session, with the model lever each would touch, if any, and their final status (enacted, or did not pass). New bills can be filed for the 2027 session.
 bills:
   - bill: SB 418
     text_version: Enrolled
@@ -369,6 +371,27 @@ bills:
         reading: The Kansas affordable housing tax credit would be discontinued.
     definition: {written: false, path: null, reason: "Died in committee; the lever it needs is not modelled."}
     app_label: Most recent session, did not pass
+  - bill: HB 2619
+    text_version: As introduced
+    text_version_slug: introduced
+    commit_text: false
+    text_note: "The printed text is read and hashed but not committed: it contains a word the Rules Gate's strategy screen (R13) refuses in any committed file (an ordinary word in the bill's list of exempt sales, not strategy content). The lever reading cites the official long title in the bill status record."
+    session: 2025-2026 Legislature, 2026 session
+    chamber: House
+    pending: false
+    lever_reading: >-
+      Would have exempted from sales tax the sale of manufactured, mobile and modular homes, and materials and services
+      a contractor uses to build or remodel affordable housing for certain not-for-profit organizations; died in
+      committee. A cost cut on factory-built homes and some affordable construction; no modelled lever carries a sales
+      tax change, so it needs a construction cost input the model lacks.
+    levers:
+      - library_lever: manufactured_housing
+        model_status: not modelled
+        section: Title; Sec. 1, K.S.A. 79-3606
+        quote: sales tax exemption for sales of manufactured homes, mobile homes or modular homes
+        reading: Sales tax removed on factory-built homes and some affordable construction.
+    definition: {written: false, path: null, reason: "Died in committee; the lever it needs is not modelled."}
+    app_label: Most recent session (2026), did not pass
   - bill: HB 2621
     text_version: As introduced
     text_version_slug: introduced

@@ -4,46 +4,46 @@
  "state_fips": "20",
  "as_of": "2026-11-10",
  "records": "Kansas Legislature, kslegislature.gov: the Legislature's documented read-only REST API (bill_status list and detail, biennia, committees) and each bill's printed text (PDF). Nothing from any other site.",
- "pending_summary": "Nothing is pending. The 2025-2026 Kansas Legislature has adjourned and its biennium has ended; every bill that did not pass is marked dead in the official record, none carries into 2027, and no 2027 bill is in the record as of 2026-11-10. Listed instead: the most recent session's bills bearing on the model's supply levers, with their final status.",
- "app_label": "No pending housing bills in Kansas: the 2025-2026 Legislature has adjourned. Shown: its bills bearing on the model's supply levers, with their final status (enacted, or did not pass). New bills can be filed for the 2027 session.",
+ "pending_summary": "Nothing is pending. The 2025-2026 Kansas Legislature has adjourned and its biennium has ended; every bill that did not pass is marked dead in the official record, none carries into 2027, and no 2027 bill is in the record as of 2026-11-10. Listed instead: housing bills from the most recent session, with the model lever each would touch, if any, and their final status.",
+ "app_label": "No pending housing bills in Kansas: the 2025-2026 Legislature has adjourned. Shown: housing bills from the most recent session, with the model lever each would touch, if any, and their final status (enacted, or did not pass). New bills can be filed for the 2027 session.",
  "access": {
   "robots": {
    "host": "www.kslegislature.gov",
    "robots_url": "https://www.kslegislature.gov/robots.txt",
-   "checked_utc": "2026-11-10T23:51:06Z",
+   "checked_utc": "2026-11-11T00:48:28Z",
    "verdict": "robots read",
    "root_allowed": true
   },
   "terms_checked": [
    {
     "url": "https://www.kslegislature.gov/",
-    "accessed_utc": "2026-11-10T23:51:06Z",
+    "accessed_utc": "2026-11-11T00:48:28Z",
     "verdict": "read",
-    "sha256": "9570910b909e5c3da1e53b8b3ee866dc245e4dfe85937319030d1c9c89d9795a"
+    "sha256": "3a1f9ff82724fc6b4c0a5e5f65a226960966906e640a756a8f1fca00d51ca9a7"
    },
    {
     "url": "https://www.kslegislature.gov/b2025_26/resources/",
-    "accessed_utc": "2026-11-10T23:51:10Z",
+    "accessed_utc": "2026-11-11T00:48:32Z",
     "verdict": "read",
-    "sha256": "3cae18663153e5d3f17c3bc8f304127ed64c560a0e08f494d3e94867155ef00c"
+    "sha256": "9f41dc9b33a2d7c33b5610fc2c5c509b503a4aed9552cec73aedddd2ef7abc01"
    },
    {
     "url": "https://www.kslegislature.gov/b2025_26/api/docs/",
-    "accessed_utc": "2026-11-10T23:51:13Z",
+    "accessed_utc": "2026-11-11T00:48:35Z",
     "verdict": "read",
-    "sha256": "46827b92de2a093e49cc1d7faf2a3220f0fa8a7063eb2b17626707c9e124c5a1"
+    "sha256": "cc54d608558a60a1caf85b73c41c1e65d864d374f53f843a3d33e8a18774b2d1"
    },
    {
     "url": "https://portal.kansas.gov/portal-policies/",
-    "accessed_utc": "2026-11-10T23:51:16Z",
+    "accessed_utc": "2026-11-11T00:48:38Z",
     "verdict": "read",
-    "sha256": "21ad862d126e7d642c437b633002b62dfe802406bd43bf737bbb3c0577861d90"
+    "sha256": "aeb6c8d4a13ce91f8cf88f0a9844260b67a590ef90a9214499a74d28572f3e0f"
    },
    {
     "url": "https://portal.kansas.gov/portal-policies/terms-of-use-agreement/",
-    "accessed_utc": "2026-11-10T23:51:21Z",
+    "accessed_utc": "2026-11-11T00:48:44Z",
     "verdict": "read",
-    "sha256": "d6cd9ddce7331de143824529492e480d909422503a0b05ac540ef52980ee8788"
+    "sha256": "4fbddeb658efa327255b11c987f8274dc6a62155d028dfb3c7dd5e3cb6a54ca0"
    }
   ],
   "terms_reading": "kslegislature.gov has no terms-of-use page of its own: its footer links Accessibility, Contact and a Privacy Policy that points to the Kansas.gov portal's policy page, and carries a copyright line. Its API documentation offers read-only access to legislative data for researchers and downstream tools, without a key, at 30 requests a minute (requests here were 2.5 s apart). The Kansas.gov portal's Terms of Use Agreement (portal.kansas.gov, read 2026-11-10) governs the Kansas.gov website, which Information Network of Kansas owns; it grants a personal-use licence except where law allows more (it names the Kansas Open Records Act). Read here as governing portal.kansas.gov, not the Legislature's own site and API; bill text is official legislative text, quoted under 15 words with citation. Accepted by the coordinator's ruling (2026-11-10, D-372): the Legislature publishes its read-only API for researchers and downstream tools on its own pages, the portal terms cover the Kansas.gov portal, and bill text is official legislative text.",
@@ -146,7 +146,7 @@
    "record_reads": {
     "biennia": {
      "url": "https://www.kslegislature.gov/api/v1/biennia/",
-     "accessed_utc": "2026-11-10T23:51:55Z",
+     "accessed_utc": "2026-11-11T00:49:21Z",
      "sha256": "7ddfb13de4ba331069462fa4580252165c136e86b3cfb905060b490e353ddcb6",
      "summary": {
       "active": "b2025_26",
@@ -157,7 +157,7 @@
     },
     "committees": {
      "url": "https://www.kslegislature.gov/api/v1/committees/?page_size=500",
-     "accessed_utc": "2026-11-10T23:51:58Z",
+     "accessed_utc": "2026-11-11T00:49:24Z",
      "sha256": "4b04c17f79406be1b4aed215d9485c6edd391fb5ad6b0bd50dba0c3e9b8a2774",
      "summary": {
       "active_special_or_joint": [
@@ -199,7 +199,7 @@
     },
     "interim_schedule": {
      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/recent_docs/interim_schedule_11052026.pdf",
-     "accessed_utc": "2026-11-10T23:52:01Z",
+     "accessed_utc": "2026-11-11T00:49:27Z",
      "sha256": "58b317e010c557a62bb0d582b07fd26d492d600fe09c6ebc9ac7a597ee4b4cf4",
      "summary": {
       "covers": "November 9, 2026, through November 27, 2026",
@@ -207,7 +207,7 @@
      }
     }
    },
-   "reading": "Every measure of the 2025-2026 biennium was read from the API's bill_status list. The record marks every unpassed bill dead (most entries: died in committee, session date 2026-04-10). The two not marked dead or enacted are not pending: HB 2758's own history ends with a death in Senate committee, and HCR 5037 is the sine die resolution, never introduced. The API lists only the b2025_26 and b2023_24 biennia, so no 2027-2028 bill is in the record yet. No active special or joint committee in the API's committee list has housing or zoning in its name (the nearest is the 2026 Special Committee on the State Fire Code), and the Legislative Research Department's interim meeting notice of 2026-11-05 (November 9 to 27, 2026) lists no committee with housing or zoning in its name. The title screen (widened in the D-372 review to housing finance, factory-built homes and tenant-screening rules) gave 72 matches; those not listed below were read by title and set aside: property tax valuation and relief, eviction and other landlord-tenant rules, squatters, mobile home park services, energy siting, data centers, conservation easements, child welfare planning, election, public-nuisance and beverage tax bills change no housing supply lever."
+   "reading": "Every measure of the 2025-2026 biennium was read from the API's bill_status list. The record marks every unpassed bill dead (most entries: died in committee, session date 2026-04-10). The two not marked dead or enacted are not pending: HB 2758's own history ends with a death in Senate committee, and HCR 5037 is the sine die resolution, never introduced. The API lists only the b2025_26 and b2023_24 biennia, so no 2027-2028 bill is in the record yet. No active special or joint committee in the API's committee list has housing or zoning in its name (the nearest is the 2026 Special Committee on the State Fire Code), and the Legislative Research Department's interim meeting notice of 2026-11-05 (November 9 to 27, 2026) lists no committee with housing or zoning in its name. The title screen (widened in the D-372 review to housing finance, factory-built homes and tenant-screening rules) gave 72 matches; those not listed below were read by title and set aside: property tax valuation and relief, eviction and other landlord-tenant rules, squatters, mobile home park services, energy siting, data centers, conservation easements, child welfare planning, election, public-nuisance and beverage tax bills change no housing supply lever. HB 2619 is listed, but its printed text is not committed (it carries a word the Rules Gate's strategy screen refuses); its reading cites the official long title."
   }
  },
  "bills": [
@@ -226,12 +226,12 @@
     "last_action_recorded": "2026-04-07T16:19:05",
     "last_action_chamber": "Senate",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB418/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "Enrolled",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_418/sb418_enrolled.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "b864360449aee557635fb1a10db7559ad136b5c15ee23dfaea2845ecfcd45a50",
     "text_path": "bills/sources/KS_SB418_enrolled.txt",
     "text_sha256": "917a21e16554f269e6a1d8901a0f0fecd97a92670ec93c0f95791816e97b578f"
@@ -288,12 +288,12 @@
     "last_action_recorded": "2025-04-09T12:43:12",
     "last_action_chamber": "House",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2088/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "Enrolled",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2088/hb2088_enrolled.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "e8946d91bf4b6f9820709b67e21e5b132c08fefdf16a2c4ef30ddc1d7bc89984",
     "text_path": "bills/sources/KS_HB2088_enrolled.txt",
     "text_sha256": "845ac3006c17c6b48900f6bc7371a225f200c0d1534049caf8b0733180252561"
@@ -349,12 +349,12 @@
     "last_action_recorded": "2026-05-05T10:46:28",
     "last_action_chamber": "House",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2701/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "As introduced",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2701/hb2701_00_0000.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "bb363449293e67c710eb381991db41c19643b78eaedbfc737469c30683c2c236",
     "text_path": "bills/sources/KS_HB2701_introduced.txt",
     "text_sha256": "dfae708cfd77ff073c7f1996cce0aa7d0e93a78e6b4a81f9296e06e5a3cc6a45"
@@ -396,12 +396,12 @@
     "last_action_recorded": "2026-04-29T11:16:21",
     "last_action_chamber": "Senate",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB112/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "As introduced",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_112/sb112_00_0000.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "e4ed580bda9dfe5f23ebcb634c7661c9f1ccea7c2b1379a9b61b86648144dd13",
     "text_path": "bills/sources/KS_SB112_introduced.txt",
     "text_sha256": "61ecf69d96f71228b8885f7afb51bd35bec20441e95e91bdf4e00857d6a05590"
@@ -445,12 +445,12 @@
     "last_action_recorded": "2026-05-05T10:03:26",
     "last_action_chamber": "House",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2025/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "As introduced",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2025/hb2025_00_0000.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "0305775bdc01f7e113c4fc880f0ee2cc91debf8b3ca5dd28409e6897aa16917a",
     "text_path": "bills/sources/KS_HB2025_introduced.txt",
     "text_sha256": "00b59c048102bcbcc463a724dc2cacc37629d4aa8842c407ebf6c1b4c17e99c0"
@@ -492,12 +492,12 @@
     "last_action_recorded": "2026-04-29T11:11:09",
     "last_action_chamber": "Senate",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB37/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "As introduced",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_37/sb37_00_0000.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "56c530378819cce55a059fd1c75c248eb3920337bddf66bfcf8e81d389281ce9",
     "text_path": "bills/sources/KS_SB37_introduced.txt",
     "text_sha256": "705a389f6216394dc0216af297d99efe59d9466b5247f4a48a3cabc38e316605"
@@ -539,12 +539,12 @@
     "last_action_recorded": "2026-04-08T08:07:54",
     "last_action_chamber": "House",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2739/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "Enrolled",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2739/hb2739_enrolled.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "21b5f2e2e22507041789712ac30676497ac6d7d0a6639e69b383cbf6ea2ca226",
     "text_path": "bills/sources/KS_HB2739_enrolled.txt",
     "text_sha256": "d4f05afd1a4a81da08f1ce3a64902beb850e9641059e8d3a962c632cd94fa33a"
@@ -586,12 +586,12 @@
     "last_action_recorded": "2026-05-05T10:39:18",
     "last_action_chamber": "House",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2641/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "As introduced",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2641/hb2641_00_0000.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "c0469737668acb831d2e46b18db7ce14ab2406ceb468d9fcca463f1d7704a115",
     "text_path": "bills/sources/KS_HB2641_introduced.txt",
     "text_sha256": "86689253221da55d5e8bf9d4ceb77f77bdcff210e76ba6731bf2edadeaccfa49"
@@ -633,12 +633,12 @@
     "last_action_recorded": "2025-03-28T10:40:11",
     "last_action_chamber": "Senate",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB194/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "Enrolled",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_194/sb194_enrolled.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "978203e68f104d2e7e9ddcfea6d0fd2692a0bd6011c35d04b2b52e8830fa6301",
     "text_path": "bills/sources/KS_SB194_enrolled.txt",
     "text_sha256": "15a111f1186d884686ff03956e25da07d1e5edd27d97d8c216bbeeca5159e744"
@@ -680,12 +680,12 @@
     "last_action_recorded": "2026-05-05T10:24:08",
     "last_action_chamber": "House",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2282/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "As introduced",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2282/hb2282_00_0000.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "baf0bce49e59d26226f2a4c906632d16e681c84ec136970fb9e033961e3da1a4",
     "text_path": "bills/sources/KS_HB2282_introduced.txt",
     "text_sha256": "3a9cf02f9a57a124d62b3daf3973e69b0ff2f2738094dba608a2d0eb8856839c"
@@ -727,12 +727,12 @@
     "last_action_recorded": "2025-04-25T11:37:30",
     "last_action_chamber": "House",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2289/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "Enrolled",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2289/hb2289_enrolled.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "090f9e0b959738d5b59c0498dbb702a7b5324d39d5471241b69c64045457c6f3",
     "text_path": "bills/sources/KS_HB2289_enrolled.txt",
     "text_sha256": "850b64b9a6bc400ff28319daea238977a79aec662cb26bd014f48ee4520d3fa0"
@@ -775,12 +775,12 @@
     "last_action_recorded": "2026-04-09T17:55:47",
     "last_action_chamber": "House",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2596/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "Enrolled",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2596/hb2596_enrolled.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "a1c7e963974bab309f6f5163bb3bb512d27bcbca47dec4e0f6e4ccb9d220ba93",
     "text_path": "bills/sources/KS_HB2596_enrolled.txt",
     "text_sha256": "72419b614281776e8c0acc7b5e31e98f2bdee268186a76bae1dfef731957918a"
@@ -823,12 +823,12 @@
     "last_action_recorded": "2026-04-10T16:45:13",
     "last_action_chamber": "House",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB391/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "Enrolled",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_391/sb391_enrolled.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "25afd026d39bc4519ff8e03bc6e11eadf1f73f54cc62fd928bbb64899cda50dd",
     "text_path": "bills/sources/KS_SB391_enrolled.txt",
     "text_sha256": "c89436166ecdd090310da1521929a380d6dcabd7fa3972e313e285a03b80d48c"
@@ -870,12 +870,12 @@
     "last_action_recorded": "2026-04-27T09:51:19",
     "last_action_chamber": "Senate",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2504/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "As introduced",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2504/hb2504_00_0000.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "c3ff09b27c05d4ae6816a157c3d0334e707b7eb770a2e759252e176d40855b2a",
     "text_path": "bills/sources/KS_HB2504_introduced.txt",
     "text_sha256": "47d4ae32f7de4f4feade127e3d27d6e6063aedf82cab2048d52cd4d4b90c0424"
@@ -917,12 +917,12 @@
     "last_action_recorded": "2026-04-27T09:18:20",
     "last_action_chamber": "Senate",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2096/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "As introduced",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2096/hb2096_00_0000.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "8974f503d3710f9c895bf9c38353de31cf2f64bb2f82e777e6b313fdc49d4475",
     "text_path": "bills/sources/KS_HB2096_introduced.txt",
     "text_sha256": "ed6af2cde1bc92f20d966c0460db04d6f0796c5c8f599af226fca6624cbe4bbf"
@@ -965,12 +965,12 @@
     "last_action_recorded": "2026-04-29T11:13:29",
     "last_action_chamber": "Senate",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB72/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "As introduced",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_72/sb72_00_0000.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "f8f80acbb6fe7deb3893acd5f1443dcc80db02f7e020e645d35d786907bad51e",
     "text_path": "bills/sources/KS_SB72_introduced.txt",
     "text_sha256": "c5b11562b6b9d76608b1c2dc3db7ed99b340ba9cee05925e44e8be0810f863e0"
@@ -1013,12 +1013,12 @@
     "last_action_recorded": "2026-04-27T09:18:32",
     "last_action_chamber": "Senate",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2119/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "As Amended by Senate Committee on Commerce",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2119/hb2119_02_0000.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "f610c03aa3ca0cba06320030edba10dccc86830a917dbae7017ee43d43ff7700",
     "text_path": "bills/sources/KS_HB2119_senate_commerce.txt",
     "text_sha256": "99b91eb3dd389eaabadecca8c6c9bf70b98ff131252a553c1ce00bcf3e47f7f8"
@@ -1061,12 +1061,12 @@
     "last_action_recorded": "2026-04-29T14:14:47",
     "last_action_chamber": "Senate",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB283/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "As introduced",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_283/sb283_00_0000.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "1d7d43d1ebc12bd49c89a041f2545ced0be1673175aa1686b7769b745d7c942e",
     "text_path": "bills/sources/KS_SB283_introduced.txt",
     "text_sha256": "873456a139468139063644163d387c39a8a4a3acc718617acf3614f56445bc28"
@@ -1095,6 +1095,52 @@
    "app_label": "Most recent session, did not pass"
   },
   {
+   "bill": "HB 2619",
+   "title": "Providing a sales tax exemption for sales of manufactured homes mobile homes and modular homes and materials and services used by a contractor when constructing or remodeling affordable housing for certain organizations.",
+   "session": "2025-2026 Legislature, 2026 session",
+   "chamber": "House",
+   "prime_sponsor": "House Committee on Taxation",
+   "status": {
+    "label": "Dead / Failed",
+    "measure_state": "dead",
+    "pending": false,
+    "last_action": "Died in Committee",
+    "last_action_date": "2026-04-10",
+    "last_action_recorded": "2026-05-05T10:37:17",
+    "last_action_chamber": "House",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2619/",
+    "as_of": "2026-11-11"
+   },
+   "text": {
+    "version": "As introduced",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2619/hb2619_00_0000.pdf",
+    "retrieved": "2026-11-11",
+    "pdf_sha256": "62c7450252c82aa24514d29a1dff158060b1f89630fae6ffa5174712061d6b18",
+    "text_path": null,
+    "text_sha256": "de3e85ad11002a98c79f2722d63f7583b60800d3ce2256ff95a75f859c3c0b0b",
+    "not_committed": "The printed text is read and hashed but not committed: it contains a word the Rules Gate's strategy screen (R13) refuses in any committed file (an ordinary word in the bill's list of exempt sales, not strategy content). The lever reading cites the official long title in the bill status record."
+   },
+   "levers": [
+    {
+     "library_lever": "manufactured_housing",
+     "model_status": "not modelled",
+     "section": "Title; Sec. 1, K.S.A. 79-3606",
+     "reading": "Sales tax removed on factory-built homes and some affordable construction.",
+     "citation": {
+      "source": "bill status record, long title",
+      "quote": "sales tax exemption for sales of manufactured homes, mobile homes or modular homes"
+     }
+    }
+   ],
+   "lever_reading": "Would have exempted from sales tax the sale of manufactured, mobile and modular homes, and materials and services a contractor uses to build or remodel affordable housing for certain not-for-profit organizations; died in committee. A cost cut on factory-built homes and some affordable construction; no modelled lever carries a sales tax change, so it needs a construction cost input the model lacks.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Died in committee; the lever it needs is not modelled."
+   },
+   "app_label": "Most recent session (2026), did not pass"
+  },
+  {
    "bill": "HB 2621",
    "title": "Providing a property tax exemption for real property owned by a not-for-profit organization and used to provide affordable housing.",
    "session": "2025-2026 Legislature, 2026 session",
@@ -1109,12 +1155,12 @@
     "last_action_recorded": "2026-05-05T10:37:20",
     "last_action_chamber": "House",
     "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2621/",
-    "as_of": "2026-11-10"
+    "as_of": "2026-11-11"
    },
    "text": {
     "version": "As introduced",
     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2621/hb2621_00_0000.pdf",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-11-11",
     "pdf_sha256": "abfd3d5d3d1f24c0f8bf97df34101f04336b12627836a4d1e9f9f4b23bab7331",
     "text_path": "bills/sources/KS_HB2621_introduced.txt",
     "text_sha256": "0754f5339742e976c4dd2b1b86068b72bffe4ec1d9a4e04323aa39bf7d4f03ed"
