@@ -88,3 +88,9 @@ U5 as written stays in the tests as a strict xfail (its failure is the record). 
 - **Ask (registration lane, routed by the coordinator):** record `enterprise.gisdata.mn.gov` and `services.nconemap.gov` in the guard's sources on the branch the scorer runs from (`pipeline/access_extra.yaml` hosts, as on `f5/funnel-reg`), so the scorer's pre-marker `source_access.check` passes; without them the scorer refuses to start.
 - **Integrator, hazard add-on (freeze-5):** use the same partial-map flood share for Westmoreland (42129) that the funnel uses: its digital flood map covers about 2% of its land and its mapped-area SFHA share is 0.895, so the add-on now charges flood costs to about half its new buildings. Taking the share of the county's land (SFHA land over county land) is a published figure change; disclose it with the freeze-5 regeneration.
 - **Integrator, eligibility dump:** write unrounded draws (parta/l0.ts rounds each draw to a whole lot, so the funnel's county quantiles can differ from the run's by 1 lot).
+
+## E-192 G-G review revision (D-391)
+
+- The funnel's ADU room is the share of lots at or above T_adu (room x S(T(setting)) / S(0.115 acre)); `tools/f2_model_ranges.ts` uses the same basis for E-192. HB 2185 stays at 0.115 acre. The published model's ADU uptake path is not changed.
+- `node tools/f2_model_ranges.ts --dev` writes the development ranges for G-E (D-042/D-046 truth counties with bins) to `validation/accuracy/e192/dev_ranges.json` only.
+- Count queries longer than 1,800 characters go as POST forms; retries, the query log and the per-request unlock check are in `tools/f2_room_counts.py`.

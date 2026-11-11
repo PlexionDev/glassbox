@@ -87,7 +87,7 @@ FLOOD_FULL_COVERAGE = 0.9
 # existing lots, so it does not enter Unlocked or Fits (recorded in docs/f5-wiring/UF.md).
 OFFICIAL = {"setbacks": "local rules", "max_stories": 3, "adu_per_lot": 1, "min_lot_size": "none", "steps_off": (), "noise": True}
 # Part A's step definitions (F1): local setbacks (g = 1), no flood, historic or protected step, no municipal noise.
-PART_A_EQUIVALENT = OFFICIAL | {"setbacks": "local rules", "steps_off": ("q4", "q5", "q8"), "noise": False}
+PART_A_EQUIVALENT = OFFICIAL | {"setbacks": "local rules", "steps_off": ("q4", "q5", "q8"), "noise": False, "adu_room_basis": "0.115 acre"}
 GRID = ([OFFICIAL | {"setbacks": s, "adu_per_lot": a} for s in ("bill", "local rules", "no side or rear setback for the ADU") for a in (1, 2)]
         + [OFFICIAL | {"max_stories": k} for k in (1, 2, 4)])
 
@@ -115,7 +115,7 @@ SPLIT = "split by 2020 block housing units"
 def step_basis(bill: str) -> dict[str, str]:
     return {
         "q2": "estimated from proxy, with range (AHS 2015 to 2023 association share times judgment r_t; 0 where the bill voids such covenants)",
-        "room": "measured where the county's parcels are usable, otherwise modelled (density and housing age)" + ("; times the setback factor at the bill's 4 ft ADU setbacks, capped at 1" if bill in ADU_BILLS else "; lots of at least 0.115 acre"),
+        "room": "measured where the county's parcels are usable, otherwise modelled (density and housing age)" + ("; lots large enough for the house and an ADU (S(T_adu) / S(0.115 acre) from the class lot bins), capped at 1" if bill in ADU_BILLS else "; lots of at least 0.115 acre"),
         "q4": "proxy, with range: share of land, not of homes, in the mapped Special Flood Hazard Area times the flood-avoidance factor (judgment 0.3 to 1.0)",
         "q5": "estimated (no measured source)",
         "q7": "estimated from proxy, with range (1990 sewer fit on density and age, uncalibrated), over the block groups section 602(d) reaches" if bill == "HB 2185" else "counted, not removed: ADUs are kept on lots without public sewer",
@@ -170,16 +170,22 @@ NODE_LOTFIT = """
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { drawParameters } from "./model/src/params.ts";
-import { setbackRoomFactorDraws, setbackRoomFactor, binsForClass, geometryAt, buildingFitAt, homesThatFit } from "./model/src/lotFit.ts";
+import { setbackRoomFactorDraws, setbackRoomFactor, binsForClass, geometryAt, buildingFitAt, homesThatFit, shareAtLeast, smallestLotForAdu, SQFT_PER_ACRE } from "./model/src/lotFit.ts";
 const { draws, seed, setbacks } = JSON.parse(readFileSync(0, "utf8"));
 const lf = parse(readFileSync("assumptions/levers/lot_fit.yaml", "utf8"));
 const hz = parse(readFileSync("assumptions/hazards.yaml", "utf8"));
 const p = drawParameters([lf], lf.parameters.map((q) => q.id), draws, seed);
 const central = new Map(lf.parameters.map((q) => [q.id, Float64Array.of(q.value)]));
-const out = { g: {}, g_central: {}, fit: {}, flood_avoid: Array.from(drawParameters([hz], ["hz_flood_new_building_share"], draws, seed).get("hz_flood_new_building_share")) };
+const out = { g: {}, g_central: {}, adu_ratio: {}, t_adu_central: smallestLotForAdu(setbacks[0], geometryAt(central, 0)).sqft, fit: {}, flood_avoid: Array.from(drawParameters([hz], ["hz_flood_new_building_share"], draws, seed).get("hz_flood_new_building_share")) };
 for (const cls of ["rural", "suburban", "urban"]) {
   out.g[cls] = Object.fromEntries(setbacks.map((s) => [s, Array.from(setbackRoomFactorDraws(p, cls, s, draws))]));
   out.g_central[cls] = setbackRoomFactor(binsForClass(central, cls, 0), setbacks[1], geometryAt(central, 0));
+  // the ADU room ratio: S(T(setting)) / S(0.115 acre), the share of lots holding a house and an ADU over the share the
+  // room model is defined on (log-uniform within bins, as lotFit.ts shareAtLeast)
+  out.adu_ratio[cls] = Object.fromEntries(setbacks.map((s) => [s, Array.from({ length: draws }, (_, d) => {
+    const b = binsForClass(p, cls, d);
+    return shareAtLeast(b, smallestLotForAdu(s, geometryAt(p, d)).sqft) / shareAtLeast(b, 0.115 * SQFT_PER_ACRE);
+  })]));
   out.fit[cls] = {};
   for (const h of [2, 3, 4]) {
     out.fit[cls][h] = {};
@@ -408,7 +414,13 @@ def county_steps(base: Base, county: str, bill: str, settings: dict) -> dict[str
     room = pl.Series(c["room_share"], dtype=pl.Float64)
     if bill in ADU_BILLS:
         sb = BILL_SETBACKS if settings["setbacks"] == "bill" else settings["setbacks"]
-        room = (room * pl.Series(lf["g"][c["density_class"]][sb], dtype=pl.Float64)).clip(upper_bound=1.0)  # g = 1 leaves room exactly
+        if settings.get("adu_room_basis") == "0.115 acre":  # Part A's ADU room (the F1 equality check): g only
+            room = (room * pl.Series(lf["g"][c["density_class"]][sb], dtype=pl.Float64)).clip(upper_bound=1.0)
+        else:
+            # D-391 revision (G-G review): the room model counts lots of at least 0.115 acre, but a house and a
+            # detached ADU need T_adu (smallestLotForAdu, 6,498 sq ft at central geometry); the ADU room is the share
+            # at or above T_adu at the setting: room x S(T(setting)) / S(0.115 acre), capped at 1
+            room = (room * pl.Series(lf["adu_ratio"][c["density_class"]][sb], dtype=pl.Float64)).clip(upper_bound=1.0)
     fs = base.flood[county]["share"]
     q4 = zero if "q4" in off else pl.Series([min(1.0, fs * a) for a in lf["flood_avoid"]], dtype=pl.Float64)
     if "q5" in off:
@@ -712,7 +724,7 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
         counties = sorted({g[:5] for g in ids})
         step_src = {
             "q2": lambda: "outputs/parta/proxy_inputs.json#/step2 with pipeline/parta/funnel.py q2_draws (AHS association share x r_t x (1 - o_b))",
-            "room": lambda: ptrs(counties, "outputs/funnel_geo/l0_draws.json#/counties/{c}/room_share") + ("; times g, model/src/lotFit.ts setbackRoomFactorDraws" if bill in ADU_BILLS else ""),
+            "room": lambda: ptrs(counties, "outputs/funnel_geo/l0_draws.json#/counties/{c}/room_share") + ("; x S(T_adu) / S(0.115 acre), model/src/lotFit.ts shareAtLeast and smallestLotForAdu" if bill in ADU_BILLS else ""),
             "q4": lambda: "; ".join(f"data/processed/hazard_flood_county.parquet#geoid={c} ({base.flood[c]['basis']})" for c in counties[:3]) + (f" and {len(counties) - 3} more counties" if len(counties) > 3 else "") + " x assumptions/hazards.yaml#hz_flood_new_building_share",
             "q5": lambda: "pipeline/funnel_geo.py#JUDGMENT/historic_share and #JUDGMENT/omega5 (estimated, no measured source)",
             "q7": lambda: "outputs/parta/proxy_inputs.json#/step7 (1990 sewer fit on the block groups section 602(d) reaches)" if bill == "HB 2185" else "not applied",

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import math
 from pathlib import Path
 
 import pytest
@@ -27,7 +28,8 @@ MODEL = json.loads((ROOT / C.MODEL).read_text())
 def test_queries_are_count_only_and_anything_else_is_refused():
     cm = C.synthetic_code_maps(MODEL)["states"]["MN"]
     c = sorted(MODEL["sets"]["first_set"])[0]
-    for url in C.queries(cm, c, 0.115):
+    for url, body in C.queries(cm, c, 0.115):
+        assert body is None  # short MN clause: a GET
         C.assert_count_only(url)
         assert "returnCountOnly=true" in url and "outFields" not in url and "returnGeometry" not in url
     for bad in (cm["layer"] + "/query?where=1%3D1&outFields=owner_name&f=json", cm["layer"] + "/query?where=1%3D1&returnCountOnly=false&f=json",
@@ -162,7 +164,7 @@ def test_precheck_covers_every_first_set_county_url(monkeypatch):
     # per county: the usable-parcel query (shared by both thresholds) and one at-least query per threshold
     assert len(seen) == 3 * len(MODEL["sets"]["first_set"]) and len(set(seen)) == len(seen)
     cm = C.synthetic_code_maps(MODEL)["states"]["MN"]
-    assert {u for c in MODEL["sets"]["first_set"] for a in (0.115, MODEL["thresholds"]["adu"]["acres"]) for u in C.queries(cm, c, a)} == set(seen)
+    assert {u for c in MODEL["sets"]["first_set"] for a in (0.115, MODEL["thresholds"]["adu"]["acres"]) for u, _ in C.queries(cm, c, a)} == set(seen)
 
 
 def _repo(path: Path, bare: bool = False, origin: str | None = None) -> Path:
@@ -194,3 +196,161 @@ def test_stub_origin_problem_accepts_only_the_dry_runs_bare_repository(tmp_path)
         assert "is not the dry run's bare repository" in C.stub_origin_problem(_repo(tmp_path / "e", origin=str(bare_out)))
     finally:
         shutil.rmtree(ROOT / "outputs/e192_test_origin", ignore_errors=True)
+
+
+def _model(n: int = 10, p10: float = 0.4, p90: float = 0.6, central: float = 0.5) -> dict:
+    r = {"p10": p10, "p50": central, "p90": p90}
+    return {"sets": {"first_set": {f"27{2 * i + 1:03d}": {"density_class": "rural", "central": central, "central_adu": central, "adu": r, "mm": r} for i in range(n)}}}
+
+
+def _rows(model: dict, shares: list[float], den: int = 1_000_000) -> dict:
+    return {c: {t: {"usable": den, "at_least": round(den * sh)} for t in S.THRESHOLDS} for c, sh in zip(model["sets"]["first_set"], shares)}
+
+
+def test_scorer_coverage_boundary_at_0_6():
+    m = _model()
+    at = S.score(_rows(m, [0.5] * 6 + [0.9] * 4), m)
+    assert at["thresholds"]["mm"]["components"]["F2_coverage"]["result"] == S.PASS  # exactly 0.6 passes
+    below = S.score(_rows(m, [0.5] * 5 + [0.9] * 5), m)
+    assert below["thresholds"]["mm"]["components"]["F2_coverage"]["result"] == S.FAIL
+
+
+def test_scorer_log_ratio_boundary_gates_on_unrounded_values():
+    m = _model(p10=0.0, p90=1.0)
+    ok = S.score(_rows(m, [0.5 * math.exp(0.1499)] * 10), m)
+    assert ok["thresholds"]["mm"]["components"]["F2_log_ratio"]["result"] == S.PASS
+    over = S.score(_rows(m, [0.5 * math.exp(0.15004)] * 10), m)
+    comp = over["thresholds"]["mm"]["components"]["F2_log_ratio"]
+    assert comp["value"] == 0.15 and comp["result"] == S.FAIL  # displays as 0.15, gates on 0.15004
+
+
+def test_scorer_zero_floor_counts_a_zero_share_far_below():
+    m = _model(p10=0.0, p90=1.0)
+    r = S.score(_rows(m, [0.0] * 10), m)
+    comp = r["thresholds"]["mm"]["components"]
+    assert comp["F2_n"]["value"] == 10 and comp["F2_coverage"]["result"] == S.PASS  # a zero share is kept (inside [0, 1])
+    assert comp["F2_log_ratio"]["value"] == round(math.log(S.ZERO_FLOOR / 0.5), 4) and comp["F2_log_ratio"]["result"] == S.FAIL
+
+
+def test_scorer_drops_a_count_outside_zero_to_usable():
+    m = _model()
+    rows = _rows(m, [0.5] * 10)
+    first = next(iter(rows))
+    rows[first]["mm"] = {"usable": 1000, "at_least": 1001}
+    r = S.score(rows, m)
+    assert any("outside [0, usable]" in x and x.startswith(first) for x in r["dropped"]["mm"])
+    assert r["thresholds"]["mm"]["components"]["F2_n"]["value"] == 9
+
+
+def test_long_clause_goes_as_post_and_is_still_count_only():
+    nc = C.synthetic_nc_code_map(MODEL)
+    county = next(iter(nc["county_values"]))
+    for url, body in C.queries(nc, county, 0.115):
+        assert body is not None and url.endswith("/query") and "?" not in url
+        C.assert_count_only(url, body)
+    with pytest.raises(SystemExit):
+        C.assert_count_only(nc["layer"] + "/query", b"where=1%3D1&outFields=ownname&f=json")
+    with pytest.raises(SystemExit):
+        C.assert_count_only(nc["layer"] + "/query?f=json", b"where=1%3D1&returnCountOnly=true&f=json")
+
+
+def test_retry_identical_request_on_5xx_and_timeout_then_drop(tmp_path):
+    import urllib.error
+    calls = []
+
+    def flaky(req):
+        calls.append(req)
+        if len(calls) == 1:
+            raise urllib.error.HTTPError(req[0], 503, "busy", {}, None)
+        if len(calls) == 2:
+            raise TimeoutError("timed out")
+        return b'{"count": 7}'
+    m = {"thresholds": MODEL["thresholds"], "sets": {"first_set": {k: v for k, v in list(MODEL["sets"]["first_set"].items())[:1]}}}
+    out = C.run_counts(flaky, C.synthetic_code_maps(MODEL), m, tmp_path / "log.json")
+    assert calls[0] == calls[1] == calls[2]
+    first = list(out["counts"].values())[0]["adu"]
+    assert first["usable"] == 7 and [q["try"] for q in out["queries"][:3]] == [1, 2, 3]
+    calls.clear()
+
+    def down(req):
+        calls.append(req)
+        raise urllib.error.HTTPError(req[0], 502, "bad gateway", {}, None)
+    out = C.run_counts(down, C.synthetic_code_maps(MODEL), m, tmp_path / "log2.json")
+    assert list(out["counts"].values())[0]["adu"]["usable"] is None and len(calls) == 4 * C.TRIES
+    calls.clear()
+
+    def bad_request(req):
+        calls.append(req)
+        raise urllib.error.HTTPError(req[0], 400, "bad request", {}, None)
+    C.run_counts(bad_request, C.synthetic_code_maps(MODEL), m, tmp_path / "log3.json")
+    assert len(calls) == 4  # a 4xx is not retried
+
+
+def test_query_log_is_written_on_a_hard_stop(tmp_path):
+    from pipeline.bandwidth import BandwidthStop
+    n = []
+
+    def stop_on_third(req):
+        n.append(1)
+        if len(n) == 3:
+            raise BandwidthStop("cap")
+        return b'{"count": 5}'
+    with pytest.raises(BandwidthStop):
+        C.run_counts(stop_on_third, C.synthetic_code_maps(MODEL), MODEL, tmp_path / "log.json")
+    log = json.loads((tmp_path / "log.json").read_text())
+    assert log["stopped"].startswith("BandwidthStop") and len(log["queries"]) == 3 and "hard stop" in log["queries"][-1]["error"]
+
+
+def test_real_fetch_checks_the_scoring_unlock_before_every_request(monkeypatch):
+    from pipeline import http, scoring_unlock
+    order = []
+
+    def unlock(*a, **k):
+        order.append("unlock")
+        raise _Called()
+    monkeypatch.setattr(scoring_unlock, "require_scoring_unlock", unlock)
+    monkeypatch.setattr(http, "open_url", lambda *a, **k: order.append("open"))
+    cm = C.synthetic_code_maps(MODEL)["states"]["MN"]
+    with pytest.raises(_Called):
+        C.real_fetcher(ROOT)(C.queries(cm, next(iter(cm["county_values"])), 0.115)[0])
+    assert order == ["unlock"]
+
+
+def test_county_code_distinct_read_shape():
+    for st, field in (("MN", "co_code"), ("NC", "stcntyfips")):
+        url = C.values_url(st, field)
+        C.assert_values_only(url, st)
+        assert f"outFields={field}" in url and "returnDistinctValues=true" in url and "returnGeometry=false" in url
+
+
+def _node(*args: str):
+    import subprocess
+    return subprocess.run(["node", "tools/f2_model_ranges.ts", *args], cwd=ROOT, capture_output=True, text=True)
+
+
+def test_development_mode_never_writes_the_evidence_file():
+    before = (ROOT / C.MODEL).read_bytes()
+    r = _node("--dev", "--draws", "20", "--out", C.MODEL)
+    assert r.returncode != 0 and "development mode writes only" in r.stderr
+    assert (ROOT / C.MODEL).read_bytes() == before
+
+
+def test_registered_mode_refuses_a_truth_row_county(tmp_path):
+    truth = sorted({r["geoid"] for r in json.loads((ROOT / "validation/eligible_lots_truth.json").read_text())["rows"]})
+    reg = {"test_set": {"first_set": {"states": {"X": {"counties": [truth[0]]}}}, "second_set": {"states": {}}}}
+    (tmp_path / "reg.json").write_text(json.dumps(reg))
+    before = (ROOT / C.MODEL).read_bytes()
+    r = _node("--registration", str(tmp_path / "reg.json"), "--draws", "20")
+    assert r.returncode != 0 and "has a truth row" in r.stderr
+    assert (ROOT / C.MODEL).read_bytes() == before
+    r2 = _node("--registration", str(tmp_path / "reg.json"), "--draws", "20", "--out", "validation/accuracy/e192/dev_ranges.json")
+    assert r2.returncode != 0 and "registered mode writes only" in r2.stderr
+
+
+def test_development_ranges_cover_truth_counties_on_both_bases():
+    dev = json.loads((ROOT / "validation/accuracy/e192/dev_ranges.json").read_text())
+    assert dev["mode"] == "development" and set(dev["sets"]) == {"development"}
+    for v in dev["sets"]["development"].values():
+        for t in ("adu", "mm"):
+            assert 0 <= v[t]["p10"] <= v[t]["p50"] <= v[t]["p90"] <= 1
+        assert v["central_adu"] <= v["central"]
