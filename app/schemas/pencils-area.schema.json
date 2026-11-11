@@ -2,44 +2,110 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pencils-area.schema.json",
   "title": "app/public/bundles/pa/pencils/<kind>/<id>.json (lane P): the observed measure for every area, and the modelled stage once it has passed",
-  "allOf": [{ "$ref": "common.schema.json#/$defs/area_head" }],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/area_head"
+    }
+  ],
   "type": "object",
-  "required": ["schema_version", "kind", "id", "name", "observed"],
+  "required": [
+    "schema_version",
+    "kind",
+    "id",
+    "name",
+    "observed"
+  ],
   "additionalProperties": false,
   "properties": {
-    "schema_version": { "const": "f5-pencils-1" },
-    "kind": true, "id": true, "name": true,
+    "schema_version": {
+      "const": "f5-pencils-1"
+    },
+    "kind": true,
+    "id": true,
+    "name": true,
     "observed": {
-      "type": "object", "required": ["buildings", "homes", "places_with_any", "places_total", "source"], "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "buildings",
+        "homes",
+        "places_with_any",
+        "places_total",
+        "source"
+      ],
+      "additionalProperties": false,
       "description": "Counts, not a range: buildings with 2 to 4 homes permitted in the area over the index's five years, the homes in them, and how many of the area's municipalities permitted at least one (a municipality: 0 or 1 of 1). Districts: municipalities shared out by 2020 block housing units, counted whole where any part lies in the district.",
       "properties": {
-        "buildings": { "type": "integer", "minimum": 0 },
-        "homes": { "type": "integer", "minimum": 0 },
-        "places_with_any": { "type": "integer", "minimum": 0 },
-        "places_total": { "type": "integer", "minimum": 1 },
-        "source": { "$ref": "common.schema.json#/$defs/source" }
+        "buildings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "homes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "places_with_any": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "places_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/source"
+        }
       }
     },
     "modelled": {
-      "type": "object", "required": ["bills"], "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "bills"
+      ],
+      "additionalProperties": false,
       "description": "Present only after the registered test passes (index status passed). Pencils lots = Fits lots x S (plan 2.2 item 5), at today's costs and rents.",
       "properties": {
         "bills": {
           "type": "object",
-          "propertyNames": { "$ref": "common.schema.json#/$defs/bill_id" },
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/bill_id"
+          },
           "additionalProperties": {
-            "type": "object", "required": ["settings"], "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "settings"
+            ],
+            "additionalProperties": false,
             "properties": {
               "settings": {
-                "type": "object", "required": ["official"],
-                "propertyNames": { "$ref": "common.schema.json#/$defs/setting_key" },
+                "type": "object",
+                "required": [
+                  "official"
+                ],
+                "propertyNames": {
+                  "$ref": "common.schema.json#/$defs/setting_key"
+                },
                 "additionalProperties": {
-                  "type": "object", "required": ["share", "lots", "homes", "source"], "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "share",
+                    "lots",
+                    "homes",
+                    "source"
+                  ],
+                  "additionalProperties": false,
                   "properties": {
-                    "share": { "$ref": "common.schema.json#/$defs/share_trio" },
-                    "lots": { "$ref": "common.schema.json#/$defs/trio" },
-                    "homes": { "$ref": "common.schema.json#/$defs/trio" },
-                    "source": { "$ref": "common.schema.json#/$defs/source" }
+                    "share": {
+                      "$ref": "common.schema.json#/$defs/share_trio"
+                    },
+                    "lots": {
+                      "$ref": "common.schema.json#/$defs/trio"
+                    },
+                    "homes": {
+                      "$ref": "common.schema.json#/$defs/trio"
+                    },
+                    "source": {
+                      "$ref": "common.schema.json#/$defs/source"
+                    }
                   }
                 }
               }
@@ -48,5 +114,6 @@
         }
       }
     }
-  }
+  },
+  "description": "Checked by tests/app/f5-funnel.test.ts (fixtures always; the shipped bundles once present)."
 }

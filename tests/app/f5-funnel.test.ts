@@ -490,3 +490,17 @@ test("the phrase check catches the legacy wording it exists to remove, and allow
   assert.ok(screenProblems("Pencils: not a model estimate", "x").length > 0);
   assert.deepEqual(screenProblems(`${OBSERVED_LABEL}: 12 buildings`, "x"), []);
 });
+
+test("a fixture lens index puts the fixture marker on the lens strip (data-f5=fixture); a shipped one does not", () => {
+  const s = sets().find((x) => x.name === "fixtures")!;
+  assert.ok(s.li?.fixture);
+  const la = J(fileOf(FIX, "lenses", { kind: "county", id: "42003" })) as LensArea;
+  const v = (fixture: boolean) => lensView({ area: la, index: { ...s.li!, fixture }, policy: "hb2186", settingKey: "official", path: "x" });
+  const on = v(true), off = v(false);
+  assert.ok(on.ok && on.fixture === true && off.ok && off.fixture === false);
+  // the lens strip renders the marker exactly when the view says fixture
+  const src = readFileSync(join(ROOT, "app/src/components/workspace/Funnel.tsx"), "utf8");
+  const strip = src.slice(src.indexOf("export function LensStrip"), src.indexOf("export function Funnel("));
+  assert.ok(strip.length > 100, "LensStrip not found");
+  assert.match(strip, /\{pick\.fixture && <p className="ws-caveat" data-f5="fixture">Test fixture: these lens results are synthetic/);
+});
