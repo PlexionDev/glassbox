@@ -478,3 +478,23 @@ def test_stub_requests_use_the_layers_five_digit_county_codes():
     syn = json.loads((ROOT / C.SYNTHETIC).read_text())
     assert all(v == k and len(v) == 5 for k, v in cm["county_values"].items())
     assert all(len(k) == 5 for k in syn["by_county_value"])
+
+
+@pytest.mark.parametrize("name", ["model_ranges", "dev_ranges"])
+def test_adu_range_carries_both_within_bin_forms_and_central_keeps_log_uniform(name):
+    """D-391: per draw the ADU ratio is drawn between its log-uniform and uniform within-bin values. Every county's
+    draws span both forms' values at its median room share, and central_adu is the log-uniform value."""
+    d = json.loads((ROOT / f"validation/accuracy/e192/{name}.json").read_text())
+    rb = d["thresholds"]["adu"]["ratio_by_form"]
+    for cls, r in rb.items():
+        assert r["log-uniform"] != r["uniform"]
+    inside80 = n = 0
+    for s in d["sets"].values():
+        for v in s.values():
+            r = rb[v["density_class"]]
+            forms = [min(1.0, v["mm"]["p50"] * r[k]) for k in ("log-uniform", "uniform")]
+            assert all(v["adu_draw_bounds"]["min"] - 1e-4 <= x <= v["adu_draw_bounds"]["max"] + 1e-4 for x in forms)
+            assert abs(v["central_adu"] - min(1.0, v["central"] * r["log-uniform"])) <= 2e-4
+            n += 1
+            inside80 += all(v["adu"]["p10"] - 1e-4 <= x <= v["adu"]["p90"] + 1e-4 for x in forms)
+    print(f"{name}: both forms inside the 80% range in {inside80} of {n} counties")
