@@ -561,7 +561,483 @@ PATIENT_SEARCH = {
     "result": "(ii) used: RHFS holding-period share, labelled judgment, with the D-311 range"}
 
 
+# --------------------------------------------------------------------------------------------- F5 lane P: place inputs (E-193)
+# Place-level inputs for origins 2009 to 2025 (docs/F5-FUNNEL-PLAN.md section 2.2 item 4; E-193 fit and test origin).
+# Only inputs: ACS 5-year place tables (identifier and value columns of ACS releases; no permit outcome). Every file is
+# fetched through pipeline.http (terms basis sources.yaml census rows on www2.census.gov, robots and the AI-agent rule
+# through pipeline.source_access); a refusal is final for the file and is recorded. No mirror or cache is used.
+
+PLACE_RAW = RAW / "builder_econ_place"
+PLACE_TABLES = ("b01003", "b25001", "b25024", "b25034", "b25064", "b25077", "b19013", "b19080", "b25103", "b25111", "b25107", "b25127")
+SEQ_RELEASES = tuple(range(2009, 2020))  # sequence-based summary files (2020: no origin uses it; see release_for_origin)
+# Releases 2009 to 2013 enter only as the earlier end of the five-year population growth (benchmark b2), so only B01003
+# is fetched for them; every other release used at an origin gets every table.
+GROWTH_ONLY_RELEASES = (2009, 2010, 2011, 2012, 2013)
+
+
+def tables_for(rel: int) -> tuple[str, ...]:
+    return ("b01003",) if rel in GROWTH_ONLY_RELEASES else PLACE_TABLES
+TB_RELEASES = (2021, 2022, 2023, 2024)  # table-based summary files (national, one file per table)
+ACS_SF = "https://www2.census.gov/programs-surveys/acs/summary_file/"
+STATE_AB = {"01": "al", "02": "ak", "04": "az", "05": "ar", "06": "ca", "08": "co", "09": "ct", "10": "de", "11": "dc", "12": "fl",
+            "13": "ga", "15": "hi", "16": "id", "17": "il", "18": "in", "19": "ia", "20": "ks", "21": "ky", "22": "la", "23": "me",
+            "24": "md", "25": "ma", "26": "mi", "27": "mn", "28": "ms", "29": "mo", "30": "mt", "31": "ne", "32": "nv", "33": "nh",
+            "34": "nj", "35": "nm", "36": "ny", "37": "nc", "38": "nd", "39": "oh", "40": "ok", "41": "or", "42": "pa", "44": "ri",
+            "45": "sc", "46": "sd", "47": "tn", "48": "tx", "49": "ut", "50": "vt", "51": "va", "53": "wa", "54": "wv", "55": "wi", "56": "wy"}
+
+
+def _listing(url: str) -> list[str]:
+    import re
+    from pipeline import http
+    import time
+    import urllib.error
+    for attempt in range(6):
+        try:
+            with http.open_url(url, timeout=120) as r:
+                text = r.read().decode("latin-1")
+            break
+        except urllib.error.HTTPError as e:  # 429 or 5xx: back off and retry, then give up
+            if e.code not in (429, 500, 502, 503, 504) or attempt == 5:
+                raise
+            time.sleep(30 * (attempt + 1))
+    return [h for h in re.findall(r'href="([^"?/][^"]*)"', text) if not h.startswith(("http", "mailto"))]
+
+
+def _lookup_url(rel: int) -> str:
+    if rel <= 2012:
+        return f"{ACS_SF}{rel}/documentation/5_year/user_tools/Sequence_Number_and_Table_Number_Lookup.txt"
+    return f"{ACS_SF}{rel}/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt"
+
+
+def _seq_numbers(path: Path, tables: tuple[str, ...]) -> dict[str, int]:
+    rows = list(csv.reader(io.StringIO(path.read_text(encoding="latin-1"))))
+    head = {h.strip().lower(): i for i, h in enumerate(rows[0])}
+    tid = next(i for h, i in head.items() if h in ("table id", "tblid"))
+    seq = next(i for h, i in head.items() if h in ("sequence number", "seq"))
+    out: dict[str, int] = {}
+    for r in rows[1:]:
+        if len(r) > max(tid, seq) and r[tid].strip().lower() in tables and r[seq].strip().isdigit():
+            out.setdefault(r[tid].strip().lower(), int(r[seq]))
+    return out
+
+
+def place_fetch(releases=None, log=print) -> dict:
+    """Download the ACS place inputs; returns {release: {files: [...], refused: [...]}} (also written to fetch_log.json)."""
+    from pipeline import bandwidth, http
+    from pipeline.source_access import AccessRefused
+    rec = _fetch_log()
+    rels = releases or (*SEQ_RELEASES, *TB_RELEASES)
+
+    def get(url: str, dest: Path, r: dict) -> None:
+        try:
+            with bandwidth.source("builder_econ_place"):
+                d = http.download(url, dest, timeout_s=900)
+            lm = bandwidth.validators(dest).get("last_modified")
+            r["files"].append({"url": url, "path": str(dest.relative_to(ROOT)), "bytes": d["bytes"], "sha256": d["sha256"], "last_modified": lm})
+        except (AccessRefused, RuntimeError, OSError) as e:  # a refusal is final for this file (no mirror, no cache)
+            r["refused"].append({"url": url, "why": str(e)[:300]})
+            log(f"REFUSED {url}: {e}")
+
+    for rel in rels:
+        key = str(rel)
+        if rec.get(key, {}).get("complete"):
+            continue
+        r = {"files": [], "refused": [], "complete": False}
+        base = PLACE_RAW / key
+        if rel in TB_RELEASES:
+            for t in tables_for(rel):
+                get(f"{ACS_SF}{rel}/table-based-SF/data/5YRData/acsdt5y{rel}-{t}.dat", base / f"acsdt5y{rel}-{t}.dat", r)
+        else:
+            lk = base / "seq_lookup.txt"
+            get(_lookup_url(rel), lk, r)
+            seqs = sorted(set(_seq_numbers(lk, tables_for(rel)).values())) if lk.exists() else []
+            r["sequences"] = seqs
+            folders = _listing(f"{ACS_SF}{rel}/data/5_year_seq_by_state/")
+            for st, ab in STATE_AB.items():
+                folder = next((f for f in folders if f.rstrip("/").lower().replace(" ", "") == _state_folder(st).lower()), None)
+                if folder is None:
+                    r["refused"].append({"url": f"{ACS_SF}{rel}/data/5_year_seq_by_state/", "why": f"no folder for state {st}"})
+                    continue
+                u = f"{ACS_SF}{rel}/data/5_year_seq_by_state/{folder}All_Geographies_Not_Tracts_Block_Groups/"
+                names = set(_listing(u))
+                geo = next((n for n in (f"g{rel}5{ab}.csv", f"g{rel}5{ab}.txt") if n in names), None)
+                for n in ([geo] if geo else []) + [f"{rel}5{ab}{s:04d}000.zip" for s in seqs]:
+                    get(u + n, base / ab / n, r)
+            log(f"{rel}: {len(r['files'])} files, {len(r['refused'])} refused")
+        r["complete"] = True
+        rec[key] = r
+        base.mkdir(parents=True, exist_ok=True)
+        (PLACE_RAW / f"fetch_log_{key}.json").write_text(json.dumps({key: r}, indent=1) + "\n")  # one file per release (parallel runs)
+    return rec
+
+
+def _fetch_log() -> dict:
+    """The fetch records: the first combined log, then one file per release (later ones win)."""
+    rec: dict = {}
+    for f in sorted(PLACE_RAW.glob("fetch_log*.json")):
+        rec.update(json.loads(f.read_text()))
+    return rec
+
+
+STATE_NAMES = {"01": "Alabama", "02": "Alaska", "04": "Arizona", "05": "Arkansas", "06": "California", "08": "Colorado", "09": "Connecticut",
+               "10": "Delaware", "11": "DistrictOfColumbia", "12": "Florida", "13": "Georgia", "15": "Hawaii", "16": "Idaho", "17": "Illinois",
+               "18": "Indiana", "19": "Iowa", "20": "Kansas", "21": "Kentucky", "22": "Louisiana", "23": "Maine", "24": "Maryland",
+               "25": "Massachusetts", "26": "Michigan", "27": "Minnesota", "28": "Mississippi", "29": "Missouri", "30": "Montana", "31": "Nebraska",
+               "32": "Nevada", "33": "NewHampshire", "34": "NewJersey", "35": "NewMexico", "36": "NewYork", "37": "NorthCarolina",
+               "38": "NorthDakota", "39": "Ohio", "40": "Oklahoma", "41": "Oregon", "42": "Pennsylvania", "44": "RhodeIsland",
+               "45": "SouthCarolina", "46": "SouthDakota", "47": "Tennessee", "48": "Texas", "49": "Utah", "50": "Vermont", "51": "Virginia",
+               "53": "Washington", "54": "WestVirginia", "55": "Wisconsin", "56": "Wyoming"}
+
+
+def _state_folder(st: str) -> str:
+    return STATE_NAMES[st]
+
+
+# --------------------------------------------------------------------------------------------- F5 lane P: place build
+
+PLACE_OUT = ROOT / "outputs/e193"
+NES_YEARS = (2012, 2014, 2016, 2018, 2020, 2022)
+EC_GC = {2017: "2020-01-01", 2022: "2025-01-01"}  # Economic Census basic statistics usable from (release dates, R2-R3 record)
+RHFS = {2015: (2017, 0.4269), 2021: (2023, 0.395058)}  # survey: (usable from origin, share; validation/builder_econ/r2_inputs.json)
+
+
+def _last_modified(rel: int) -> str | None:
+    """Latest Last-Modified among a release's fetched files (when Census placed them on its server; this precedes the public
+    release, and a file re-placed later only makes the date later)."""
+    import email.utils
+    log = _fetch_log()
+    lms = [email.utils.parsedate_to_datetime(f["last_modified"]) for f in log.get(str(rel), {}).get("files", []) if f.get("last_modified")]
+    return max(lms).date().isoformat() if lms else None
+
+
+def release_for_origin(origin: int) -> int | None:
+    """The latest full-table ACS 5-year release whose files carry a Last-Modified date on or before 31 December of the origin
+    year. Last-Modified is when Census placed the files on its server, which precedes the public release by days to
+    weeks (2021 release: files 2022-11-22, public 2022-12-08), so the rule is stated as Last-Modified on or before
+    31 December, not as the publication date."""
+    ok = [r for r in (*SEQ_RELEASES, *TB_RELEASES) if r not in GROWTH_ONLY_RELEASES and (lm := _last_modified(r)) and lm <= f"{origin}-12-31"]
+    return max(ok) if ok else None
+
+
+def _labels(rel: int) -> dict[str, dict[str, str]]:
+    """{table: {"003": label}} from the release's own sequence lookup or table shells."""
+    out: dict[str, dict[str, str]] = defaultdict(dict)
+    if rel in TB_RELEASES:
+        shells = PLACE_RAW / str(rel) / "table_shells.txt"
+        if not shells.exists():
+            shells = PLACE_RAW / "2023" / "table_shells.txt"  # 2024: the 2023 shells (same lines for these tables, checked by the band parser)
+        for r in csv.reader(io.StringIO(shells.read_text(encoding="utf-8-sig")), delimiter="|"):
+            if len(r) > 4 and "_" in r[3]:
+                t, ln = r[3].split("_")
+                out[t.lower()][ln] = r[4].strip().rstrip(":")
+        return out
+    rows = list(csv.reader(io.StringIO((PLACE_RAW / str(rel) / "seq_lookup.txt").read_text(encoding="latin-1"))))
+    head = {h.strip().lower(): i for i, h in enumerate(rows[0])}
+    tid = next(i for h, i in head.items() if h in ("table id", "tblid"))
+    linec = next(i for h, i in head.items() if h.startswith("line number") or h == "order")
+    titlec = next(i for h, i in head.items() if h in ("table title", "title", "long table title"))
+    for r in rows[1:]:
+        if len(r) > titlec and r[linec].strip() not in ("", ".") and "." not in r[linec]:
+            out[r[tid].strip().lower()][f"{int(float(r[linec])):03d}"] = r[titlec].strip().rstrip(":")
+    return out
+
+
+def _band(label: str) -> tuple[int, int | None] | None:
+    import re
+    lab = label.lower()
+    if m := re.search(r"built (\d{4}) or later", lab):
+        return int(m.group(1)), None
+    if m := re.search(r"built (\d{4}) to (\d{4})", lab):
+        return int(m.group(1)), int(m.group(2))
+    if m := re.search(r"built (\d{4}) or earlier", lab):
+        return 0, int(m.group(1))
+    return None
+
+
+def _acs_release(rel: int) -> dict:
+    """{key: {"b25064": {"E001": v, "M001": m}, ...}} for places ("p" + 7 digits), counties ("c" + 5) and states ("s" + 2)
+    of one release; cached under outputs/e193 (git-ignored; public Census figures)."""
+    cache = PLACE_OUT / f"acs_{rel}.json.gz"
+    if cache.exists():
+        return json.loads(gzip.decompress(cache.read_bytes()))
+    tabs = tables_for(rel)
+    out: dict[str, dict] = defaultdict(dict)
+    keyof = {"160": "p", "050": "c", "040": "s"}
+    if rel in TB_RELEASES:
+        for t in tabs:
+            with (PLACE_RAW / str(rel) / f"acsdt5y{rel}-{t}.dat").open(encoding="latin-1") as f:
+                cols = f.readline().rstrip("\r\n").split("|")
+                for line in f:
+                    k = keyof.get(line[:3])
+                    if k is None or line[3:5] != "00":
+                        continue
+                    v = line.rstrip("\r\n").split("|")
+                    g = v[0].split("US", 1)[1]
+                    out[k + g][t] = {c.split("_", 1)[1]: num(x) for c, x in zip(cols[1:], v[1:])}
+    else:
+        lookup = list(csv.reader(io.StringIO((PLACE_RAW / str(rel) / "seq_lookup.txt").read_text(encoding="latin-1"))))
+        head = {h.strip().lower(): i for i, h in enumerate(lookup[0])}
+        tid = next(i for h, i in head.items() if h in ("table id", "tblid"))
+        seqc = next(i for h, i in head.items() if h in ("sequence number", "seq"))
+        linec = next(i for h, i in head.items() if h.startswith("line number") or h == "order")
+        startc = next(i for h, i in head.items() if h in ("start position", "position"))
+        cellc = next(i for h, i in head.items() if h.startswith("total cells in table") or h == "cells")
+        info: dict[str, dict] = {}
+        for r in lookup[1:]:
+            if len(r) <= max(tid, seqc, startc) or r[tid].strip().lower() not in tabs:
+                continue
+            t = r[tid].strip().lower()
+            if r[startc].strip() not in ("", "."):
+                import re
+                n = re.search(r"\d+", r[cellc] or "")
+                info.setdefault(t, {"seq": int(r[seqc]), "start": int(r[startc]), "lines": []})
+            elif r[linec].strip() not in ("", ".") and "." not in r[linec] and t in info and int(float(r[linec])) > 0:
+                info[t]["lines"].append(int(float(r[linec])))
+        import re
+        for st, ab in STATE_AB.items():
+            d = PLACE_RAW / str(rel) / ab
+            geo_f = next((d / n for n in (f"g{rel}5{ab}.csv", f"g{rel}5{ab}.txt") if (d / n).exists()), None)
+            if geo_f is None:
+                continue
+            geo: dict[str, str] = {}
+            with geo_f.open(encoding="latin-1") as f:
+                for line in f:
+                    if geo_f.suffix == ".csv":
+                        r = next(csv.reader([line]))
+                        sl, comp, lr, gid = r[2], r[3], r[4], r[48] if len(r) > 48 else ""
+                    else:
+                        sl, comp, lr = line[8:11], line[11:13], line[13:20]
+                        m = re.search(r"\d{3}00US(\d+)", line)
+                        gid = m.group(0) if m else ""
+                    if comp == "00" and sl in keyof and "US" in gid:
+                        geo[lr.strip().lstrip("0") or "0"] = keyof[sl] + gid.split("US", 1)[1]
+            for t, i in info.items():
+                z = d / f"{rel}5{ab}{i['seq']:04d}000.zip"
+                if not z.exists():
+                    continue
+                with zipfile.ZipFile(z) as zf:
+                    names = {n.lower(): n for n in zf.namelist()}
+                    for kind in ("e", "m"):
+                        nm = names.get(f"{kind}{rel}5{ab}{i['seq']:04d}000.txt")
+                        if nm is None:
+                            continue
+                        for r in csv.reader(io.StringIO(zf.read(nm).decode("latin-1"))):
+                            key = geo.get(r[5].strip().lstrip("0") or "0")
+                            if key is None:
+                                continue
+                            rec = out[key].setdefault(t, {})
+                            for ln in i["lines"]:
+                                idx = i["start"] - 1 + ln - 1
+                                rec[f"{kind.upper()}{ln:03d}"] = num(r[idx]) if idx < len(r) else None
+    PLACE_OUT.mkdir(parents=True, exist_ok=True)
+    cache.write_bytes(gzip.compress(json.dumps(out).encode()))
+    return out
+
+
+def _bands_of(labels: dict[str, str]) -> list[tuple[str, tuple[int, int | None]]]:
+    """Year-built bands of a table, newest first: [(line, (from, to))]."""
+    bs = [(ln, b) for ln, lab in sorted(labels.items()) if (b := _band(lab)) is not None]
+    return sorted(bs, key=lambda x: -x[1][0])
+
+
+def _premium_rows(rows: dict, table: str, labels: dict[str, str], rel: int) -> tuple[dict[str, tuple[float | None, float]], list[float], list[str]]:
+    bands = _bands_of(labels)[:4]
+    ages = [band_age(rel, lo, hi) for _, (lo, hi) in bands]
+    lines = [ln for ln, _ in bands]
+    out = {}
+    for k, d in rows.items():
+        t = d.get(table)
+        if not t or not k.startswith("p"):
+            continue
+        allm = t.get("E001")
+        meds = [t.get(f"E{ln}") for ln in lines]
+        a0 = age_zero(meds, ages)
+        if a0 is None or not allm:
+            out[k] = (None, float("nan"))
+            continue
+        mm = t.get(f"M{lines[0]}")
+        se = math.hypot(mm / 1.645 / meds[0] if mm else float("nan"), (t.get("M001") or 0) / 1.645 / allm)
+        out[k] = (math.log(a0 / allm), se)
+    return out, ages, lines
+
+
+def place_build(origin: int) -> dict:
+    """Place, county and state inputs of the rebuilt layer at one origin (information date 31 December of the origin)."""
+    from pipeline.sealed import read_county_permits
+    rel = release_for_origin(origin)
+    if rel is None:
+        raise SystemExit(f"origin {origin}: no full-table ACS release posted by {origin}-12-31")
+    partner = rel - 5
+    A, P = _acs_release(rel), _acs_release(partner)
+    lab = _labels(rel)
+    # ---- dollars: CPI-U all items, annual (data/frozen/bls_cpi_ppi, D-296); costs moved to the ACS dollar year rel
+    c = pl.read_parquet(ROOT / "data/frozen/bls_cpi_ppi/bls_cpi_ppi_series.parquet").filter((pl.col("series_id") == "CUUR0000SA0") & (pl.col("period") == "M13"))
+    cpi = dict(zip(c["year"].to_list(), c["value"].to_list()))
+    # ---- county valuation per unit: BPS county annual files rel-2..rel (posted by origin), sealed county-years dropped
+    years = [rel - 2, rel - 1, rel]
+    assert max(years) <= origin - 1
+    perm = read_county_permits().filter(pl.col("year").is_in(years))
+    shrink_units = 30.0  # t1_bps_shrink_units (turbo/assumptions/t1_judgment.yaml)
+    tot: dict[str, dict[str, list[float]]] = defaultdict(lambda: {t: [0.0, 0.0] for t in ("1", "2", "34", "5p")})
+    st_tot: dict[str, dict[str, list[float]]] = defaultdict(lambda: {t: [0.0, 0.0] for t in ("1", "2", "34", "5p")})
+    for r in perm.iter_rows(named=True):
+        k = cpi[rel] / cpi[int(r["year"])]
+        for t in ("1", "2", "34", "5p"):
+            v, u = (r[f"value_{t}"] or 0) * k, r[f"units_{t}"] or 0
+            tot[r["geoid"]][t][0] += v; tot[r["geoid"]][t][1] += u
+            st_tot[r["geoid"][:2]][t][0] += v; st_tot[r["geoid"][:2]][t][1] += u
+    nat = {t: sum(x[t][0] for x in st_tot.values()) / max(1, sum(x[t][1] for x in st_tot.values())) for t in ("1", "2", "34", "5p")}
+    st_hard = {s: {t: (x[t][0] / x[t][1] if x[t][1] > 0 else nat[t]) for t in x} for s, x in st_tot.items()}
+    land = pl.read_parquet(ROOT / "data/frozen/fhfa_land/fhfa_land_county.parquet")
+    hpi = pl.read_parquet(ROOT / "data/processed/hpi_county_annual.parquet")
+    hv = {(g, int(y)): v for g, y, v in hpi.select("geoid", "year", "hpi").iter_rows() if v is not None}
+    area = dict(pl.read_parquet(ROOT / "data/processed/county_land_area.parquet").select("geoid", "land_sqmi").iter_rows())
+    nes_y = max(y for y in NES_YEARS if y <= origin - 2) if origin - 2 >= NES_YEARS[0] else NES_YEARS[0]
+    nes: dict[str, float] = {}
+    with zipfile.ZipFile(RAW / "census_nonemployer_county" / f"nonemp{nes_y % 100:02d}co.zip") as z:
+        with z.open(z.namelist()[0]) as fb:
+            r = csv.reader(io.TextIOWrapper(fb, encoding="latin-1"))
+            h = [x.strip().lower() for x in next(r)]
+            si, ci, ni, ei = h.index("st"), h.index("cty"), h.index("naics"), h.index("estab")
+            for row in r:
+                if len(row) > max(si, ci, ni, ei) and row[ni].strip() == "2361" and row[ci] != "000":
+                    nes[row[si].zfill(2) + row[ci].zfill(3)] = float(row[ei] or 0)
+    counties: dict[str, dict] = {}
+    chu = {k[1:]: (d.get("b25001") or {}).get("E001") for k, d in A.items() if k.startswith("c")}
+    st_nes: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0])
+    for g, n in chu.items():
+        if n:
+            st_nes[g[:2]][0] += nes.get(g, 0.0); st_nes[g[:2]][1] += n
+    land_rows = {r["geoid"]: r for r in land.iter_rows(named=True)}
+    st_land = {s: statistics.median([r["land_value_per_acre"] / 43560 for g, r in land_rows.items() if g[:2] == s and r["land_value_per_acre"]] or [float("nan")]) for s in STATE_AB}
+    st_lot = {s: statistics.median([r["lot_size_sqft"] for g, r in land_rows.items() if g[:2] == s and r["lot_size_sqft"]] or [float("nan")]) for s in STATE_AB}
+    for g, n in chu.items():
+        x = tot.get(g)
+        st = g[:2]
+        hp = {}
+        for t in ("1", "2", "34", "5p"):
+            sv = st_hard.get(st, nat)[t]
+            if x and x[t][1] > 0:
+                hp[t] = (x[t][0] + shrink_units * sv) / (x[t][1] + shrink_units)
+            else:
+                hp[t] = sv
+        L = land_rows.get(g)
+        a, b = hv.get((g, origin - 1)), hv.get((g, 2023))
+        scale = a / b if a and b else 1.0
+        dens = n / area[g] if n and area.get(g) else float("nan")
+        cls = "urban" if dens >= 750 else "suburban" if dens >= 75 else "rural"
+        rate = (nes.get(g, 0.0) / n * 1000) if n else float("nan")
+        st_rate = st_nes[st][0] / st_nes[st][1] * 1000 if st_nes[st][1] else float("nan")
+        counties[g] = {"hard": hp, "landPerSqft": ((L["land_value_per_acre"] / 43560) if L and L["land_value_per_acre"] else st_land.get(st, float("nan"))) * scale,
+                       "roomLotSqft": max(5000.0, (L["lot_size_sqft"] if L and L["lot_size_sqft"] else st_lot.get(st, 5000.0))),
+                       "cls": cls, "density": dens, "nesRatio": (rate / st_rate) if st_rate and math.isfinite(rate) else 1.0}
+    # ---- places
+    b11, b07, b27 = lab["b25111"], lab["b25107"], lab.get("b25127", {})
+    rent_rows, ages, rent_lines = _premium_rows(A, "b25111", b11, rel)
+    val_rows, _, _ = _premium_rows(A, "b25107", b07, rel)
+    by_state = defaultdict(dict)
+    for k, v in rent_rows.items():
+        by_state[k[1:3]][k] = v
+    rent_sh, val_sh, st_out = {}, {}, {}
+    for s, rows in by_state.items():
+        try:
+            sh, mean, tau2 = eb_shrink(rows)
+        except ZeroDivisionError:  # no usable place estimate in the state: the place keeps no premium (skipped at the stage)
+            continue
+        rent_sh.update(sh)
+        try:
+            vs, vmean, _ = eb_shrink({k: val_rows.get(k, (None, float("nan"))) for k in rows})
+            val_sh.update(vs)
+        except ZeroDivisionError:
+            vmean = 0.0  # no value estimate in the state: premium 1 (all-stock value), recorded in states[st]["value_premium"]
+        srow = (A.get("s" + s) or {}).get("b25111") or {}
+        st_out[s] = {"rent_premium": math.exp(mean), "value_premium": math.exp(vmean), "tau2_rent": tau2,
+                     "age_gradient": age_gradient([srow.get(f"E{ln}") for ln in rent_lines], ages)}
+    # owner-occupied share of 2-4 unit homes built 2000 or later (B25127), shrunk toward the state by homes (n0 = 200)
+    own_lines, all_lines = [], []
+    cur_ten = cur_band = None
+    for ln, labl in sorted(b27.items()):
+        ll = labl.lower()
+        if ll.startswith("owner occupied"):
+            cur_ten = "own"
+        elif ll.startswith("renter occupied"):
+            cur_ten = "rent"
+        elif _band(labl):
+            cur_band = _band(labl)
+        elif ll == "2 to 4" and cur_band and cur_band[0] >= 2000 and cur_ten:
+            all_lines.append(ln)
+            if cur_ten == "own":
+                own_lines.append(ln)
+    st_own: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0])
+    own_raw = {}
+    for k, d in A.items():
+        if not k.startswith("p"):
+            continue
+        t = d.get("b25127") or {}
+        o = sum(t.get(f"E{ln}") or 0 for ln in own_lines)
+        n = sum(t.get(f"E{ln}") or 0 for ln in all_lines)
+        own_raw[k] = (o, n)
+        st_own[k[1:3]][0] += o; st_own[k[1:3]][1] += n
+    places = {}
+    for k, d in A.items():
+        if not k.startswith("p"):
+            continue
+        g = k[1:]
+        E = lambda t, ln="001": (d.get(t) or {}).get(f"E{ln}")
+        b24 = d.get("b25024") or {}
+        b34 = d.get("b25034") or {}
+        yb = sorted(b34)
+        e_lines = sorted(x for x in yb if x.startswith("E") and x != "E001")
+        pre1950 = ((b34.get(e_lines[-1]) or 0) + (b34.get(e_lines[-2]) or 0)) / b34["E001"] if len(e_lines) >= 2 and b34.get("E001") else None
+        pre1940 = (b34.get(e_lines[-1]) or 0) / b34["E001"] if e_lines and b34.get("E001") else None
+        pop, pop0 = E("b01003"), (P.get(k, {}).get("b01003") or {}).get("E001")
+        so = st_own[g[:2]]
+        o, n = own_raw.get(k, (0, 0))
+        st_share = so[0] / so[1] if so[1] else 0.0
+        own_share = (o + 200 * st_share) / (n + 200)
+        sname = g[:2]
+        places[g] = {"pop": pop, "pop_partner": pop0, "hu": E("b25001"), "detached": b24.get("E002"), "u2": b24.get("E004"), "u34": b24.get("E005"),
+                     "pre1950": pre1950, "pre1940": pre1940, "rent": E("b25064"), "value": E("b25077"), "income": E("b19013"), "p80": E("b19080", "004"),
+                     "tax": E("b25103"),
+                     "rentPremium": math.exp(rent_sh[k]["log"]) if k in rent_sh else (st_out.get(sname) or {}).get("rent_premium"),
+                     "valuePremium": math.exp(val_sh[k]["log"]) if k in val_sh else (st_out.get(sname) or {}).get("value_premium"),
+                     "ownerUnitShareNew2_4": own_share}
+    soc = json.loads((ROOT / "validation/turbo/builder_split.json").read_text())["regions"]
+    socy = [str(y) for y in (origin - 3, origin - 2, origin - 1)]
+    soc_out = {}
+    for reg, rows in soc.items():
+        rr = [rows[y] for y in socy if y in rows]
+        tt = sum(x["sf_starts_thousands"] for x in rr)
+        soc_out[reg] = {"contractor_built_share": sum(x["contractor_built"] for x in rr) / tt, "owner_built_share": sum(x["owner_built"] for x in rr) / tt}
+    gc_year = max((y for y, d in EC_GC.items() if d <= f"{origin}-12-31"), default=2017)
+    gc = json.loads((ROOT / "validation/builder_econ/r2_inputs.json").read_text())["gc"][str(gc_year)]["gross_operating_surplus_share"]
+    rh = max((v for v in RHFS.values() if v[0] <= origin), default=RHFS[2015], key=lambda v: v[0])
+    tr = pl.read_parquet(ROOT / "data/processed/treasury_yields_annual.parquet").filter(pl.col("year") == origin)
+    out = {"origin": origin, "information_date": f"{origin}-12-31", "acs_release": rel, "acs_release_posted": _last_modified(rel),
+           "growth_partner_release": partner, "dollar_year": rel, "cost_years": years, "nes_year": nes_y, "gc_year": gc_year, "gc_share": gc,
+           "patient_share": rh[1], "soc_years": socy, "soc": soc_out, "treasury10y": float(tr["ust_10y_pct"][0]) / 100,
+           "limits": [] + (["Economic Census 2017 basic statistics used before their release (revised-history input)"] if EC_GC[gc_year] > f"{origin}-12-31" else [])
+           + (["RHFS 2015 used before its release (revised-history input)"] if rh[0] > origin else [])
+           + ["FHFA land: version 4.0 (June 2024) carried to the origin by the county HPI (revised-history input before 2024)" if origin < 2024 else "FHFA land: version 4.0 (June 2024) carried by the county HPI"]
+           + ["SOC regional series: Census's current revised file"],
+           "states": st_out, "counties": counties, "places": places}
+    PLACE_OUT.mkdir(parents=True, exist_ok=True)
+    import re
+    text = re.sub(r"(?<![\w\"])(NaN|-?Infinity)(?![\w\"])", "null", json.dumps(out, default=float))  # JSON has no NaN: missing is null
+    (PLACE_OUT / f"place_inputs_{origin}.json").write_text(text + "\n")
+    return out
+
+
 def main() -> int:
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "place-build":
+        for o in sys.argv[2:]:
+            r = place_build(int(o))
+            print(f"origin {o}: release {r['acs_release']} (posted {r['acs_release_posted']}), {len(r['places'])} places, {len(r['counties'])} counties")
+        return 0
+    if len(sys.argv) > 1 and sys.argv[1] == "place-fetch":
+        place_fetch([int(x) for x in sys.argv[2:]] or None)
+        return 0
     GC.update(gc_share())
     out = {"what": "Derived inputs of the rebuilt builder layer (next version) for its development origins; docs/BUILDER-ECONOMICS-R1.md sections 1-2",
            "made_by": "pipeline/builder_econ_inputs.py", "rho": rho_loadings(), "gc": GC, "hmda_crosscheck": hmda_crosscheck(),

@@ -1,0 +1,8 @@
+{
+  "source_id": "census_soc_puf_doc",
+  "note": "terms_basis and release_label values starting '#' are keys of 'texts' in the index",
+  "releases": [
+    {"source_id":"census_soc_puf_doc","file":"socmicro_info.pdf","url":"https://www.census.gov/construction/chars/pdf/socmicro_info.pdf","downloaded_at":"2026-11-11T07:17:37.380230+00:00","download_date":"2026-11-11","date_basis":"recorded at acquisition","archived_at":"2026-11-11T07:17:37.380263+00:00","sha256":"5dc51d26b96bdea66eaff03efc6d08da68c38b7c2b0edfdffa6748611878770e","bytes":576202,"archive_path":"census_soc_puf_doc/2026-11-11/socmicro_info.pdf","release_label":null,"publisher_last_modified":"Thu, 01 Jun 2023 20:04:43 GMT","terms_basis":"#c0fc382d96"},
+    {"source_id":"census_soc_puf_doc","file":"using_socmicro.pdf","url":"https://www.census.gov/construction/chars/pdf/using_socmicro.pdf","downloaded_at":"2026-11-11T07:17:36.262070+00:00","download_date":"2026-11-11","date_basis":"recorded at acquisition","archived_at":"2026-11-11T07:17:36.262167+00:00","sha256":"2061f26349270a3ca3f7cbad5a656875e815124ed750b349fb605583aede5f20","bytes":1708436,"archive_path":"census_soc_puf_doc/2026-11-11/using_socmicro.pdf","release_label":null,"publisher_last_modified":"Mon, 02 Jun 2014 12:48:36 GMT","terms_basis":"#c0fc382d96"}
+  ]
+}

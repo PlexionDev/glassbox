@@ -63,9 +63,13 @@ GIT_REMOTE_ALLOW = {
                                          "local path, no remote reached)",
     ("tools/f2_room_counts.py", "clone"): "E-192 dry run only (D-391): clones this checkout into a throwaway local folder (git clone "
                                           "of a local path, no remote reached)",
+    ("pipeline/e193_score.py", "clone"): "dry run only (D-393): clones this checkout into a throwaway local folder (git clone of a "
+                                         "local path, no remote reached)",
 }
 # Process calls whose command is built in a variable: each file and what the variable holds (checked by hand, 2026-10-18).
 VARIABLE_CMD = {
+    "pipeline/e193_score.py": "cmd = node tools/pencils_check.ts --origin O --rows FILE --out FILE (the E-193 layer, offline); the dry "
+                              "run's git -C <throwaway clone> commit and push go to its own local bare remote (D-393)",
     "pipeline/e189_score.py": "cmd = git -C <checkout> ... (commit, push to origin with an explicit refspec, push --dry-run; the dry "
                               "run's throwaway clone pushes to its own local bare remote) or uv run python -m pipeline.e189_score / "
                               "pipeline.e189_unlock inside that clone (offline); outcome files through pipeline.http.download (D-337)",

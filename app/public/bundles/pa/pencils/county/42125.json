@@ -1,0 +1,13 @@
+{
+ "schema_version": "f5-pencils-1",
+ "kind": "county",
+ "id": "42125",
+ "name": "Washington County",
+ "observed": {
+  "buildings": 61,
+  "homes": 212,
+  "places_with_any": 5,
+  "places_total": 66,
+  "source": "pencils/county/42125.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates"
+ }
+}

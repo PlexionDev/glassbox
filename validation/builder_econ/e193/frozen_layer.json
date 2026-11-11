@@ -1,0 +1,48 @@
+{
+ "experiment": "E-193",
+ "what": "the frozen rebuilt layer: S for the test origin 2025 (tranche A and B places, identifiers of the 2025 annual files, 24 draws) and for every fit year, computed before any 2026 place value exists on disk; place inputs posted by 31 December of each origin",
+ "test_origin": {
+  "origin": 2025,
+  "acs_release": "2019-2023 (posted 2024-10-31; the 2020-2024 files are dated 2026-01-29, after the information date)",
+  "rows": 3390,
+  "skipped": 68,
+  "draws": 24,
+  "seed": 20261020
+ },
+ "files": {
+  "outputs/e193/place_inputs_2015.json": "e3e1d5e5cfe85ab0b7a5188c6a2ee174728cde5c1750fd96cacc52f4d46b9dac",
+  "outputs/e193/place_inputs_2016.json": "2e856017447ffeb33e459860679056059e9b39b49e9e9be8bf514c137886aa50",
+  "outputs/e193/place_inputs_2017.json": "fe2f217a9486808fa4da0efef104992152e366dfb5d907ee2a246d9bbf782f35",
+  "outputs/e193/place_inputs_2018.json": "b05f5d3712eae6920c451080031df7a19330b7da3018017c2ae07c890fb79add",
+  "outputs/e193/place_inputs_2019.json": "83bd752ba4a343d3cfa04b667bddbdab4bd8ec720e01cc66364873d775abf94c",
+  "outputs/e193/place_inputs_2020.json": "2095523dcc166a2e94d3122964f9a3d612989db59cc1265840aa29816f135072",
+  "outputs/e193/place_inputs_2021.json": "11a8c3f03dc175a215bab2a1247d531885db069eb59516650e6105b3649a6a07",
+  "outputs/e193/place_inputs_2022.json": "156ecef937434d701996d62f96dcf01c973d3c6b8bd865e58cababc824b57c8f",
+  "outputs/e193/place_inputs_2023.json": "23d630fabc25932d6885e385b3e0eaf144eb71e376b07307a623e18fdc096b7a",
+  "outputs/e193/place_inputs_2025.json": "42feb25113edca6b8e802c3dfefbfc76059d2d95ed3af69e6ea184e7037e8f9d",
+  "outputs/e193/s_dev_2015.json": "e02c819269e4d8cacdacebf937d137d6cd8b74a44681e7e2920a4a986e6664dc",
+  "outputs/e193/s_dev_2016.json": "ca158b13fe62051ffa8f1ce6522485043d6053415f636dcd7c875ac905d60678",
+  "outputs/e193/s_dev_2017.json": "1c1192524ebafee37414a7c8dc4b3e381612a394e3720556ae92fac80f3cb087",
+  "outputs/e193/s_dev_2018.json": "64d5aeabe8c94473ee3ea28b3f96daea870f3af1168ce247ff55a3c4bf46a832",
+  "outputs/e193/s_dev_2019.json": "a1136e59f5bc2cd57ea256ad01bf258d4288321ae783fdebfa207b53c88387a0",
+  "outputs/e193/s_dev_2020.json": "ed85af68c015858f2c3a86d6cce186e004b67fb5537e0545b30dec99d9b698cd",
+  "outputs/e193/s_dev_2021.json": "ef1f230159cbf54d641a9f666cf040cc2c62e5ad70ccbaea2ee369c5c33d816a",
+  "outputs/e193/s_dev_2022.json": "3464875b473f491a557abd0e75bd1d17661ab921f1cc5bff24193e84e551fab1",
+  "outputs/e193/s_dev_2023.json": "2baf1d8d21de0defe861975e710af18804147413f8c46165a57dea9fa400be4f",
+  "outputs/e193/s_2025_draws.json": "6d4102644768ce2ae53e5f4d605480ba6ae10182c1c8c42005d290eb9b89a247",
+  "outputs/e193/rows_2026_test.json": "dc34ad75234c226c817c49a261682f46fb7d28881dd0a249df6af4e5e0798d50"
+ },
+ "code": {
+  "turbo/src/rebuild/basis.ts": "2043488918993445903cd85511b43df163be5f0c1f16227e7f4321d1a49aff91",
+  "turbo/src/rebuild/layer.ts": "cf58dc855fd6095b053f0aa241eebe8ca8163d2f8a771973d19ca1fa01bb46d0",
+  "turbo/src/rebuild/market.ts": "aff6e11fedc80dae9a4476862c4b564eb0f0a774f6fd81653083bcb6cc9c45b2",
+  "turbo/src/rebuild/mix.ts": "890c92740f52255d2fe0ec06d82febedf837431c86077bdc6f076b5354f24ae6",
+  "turbo/src/rebuild/revenue.ts": "7e7eb2f267b9845df0e6fe29d84158ddc497a98609eec670e4074d9ea2042c42",
+  "turbo/src/rebuild/v2.ts": "7ef5461b79ee84134d59a83d6410a8f03e76ad2ce13c442efa571021d8dd95f8",
+  "turbo/assumptions/rebuild_r2r3_v2.yaml": "8e4980579fe46cdbd7c1747062bed4d2df7707c4a46233e318d9280cb8fd1747",
+  "tools/pencils_check.ts": "f55ed9735802bbbbacaec90a94494774c8c3f38cc46ba164ad3bdc216307417f",
+  "pipeline/builder_econ_inputs.py": "9b0593a0689c519e785cc729a69af8b67da29688df48511c9ec881eae401fcd2"
+ },
+ "note": "outputs/e193 is git-ignored (public Census figures and derived shares); these SHA-256 values pin it. Rebuild: pipeline/builder_econ_inputs.py place-build <origin>; node tools/pencils_check.ts",
+ "scope": "the layer only: its inputs, its S files, its terms and the code that computes them; the reader and the scorer are pinned by the G-F dry-run commit (validation/builder_econ/e193/dry_run.json), not here. Re-pinned 2026-11-11 after a docstring-only change to pipeline/builder_econ_inputs.py (no input or S file changed)"
+}

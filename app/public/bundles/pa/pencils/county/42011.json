@@ -1,0 +1,13 @@
+{
+ "schema_version": "f5-pencils-1",
+ "kind": "county",
+ "id": "42011",
+ "name": "Berks County",
+ "observed": {
+  "buildings": 46,
+  "homes": 118,
+  "places_with_any": 14,
+  "places_total": 72,
+  "source": "pencils/county/42011.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates"
+ }
+}

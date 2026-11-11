@@ -1,0 +1,13 @@
+{
+ "schema_version": "f5-pencils-1",
+ "kind": "county",
+ "id": "42079",
+ "name": "Luzerne County",
+ "observed": {
+  "buildings": 21,
+  "homes": 65,
+  "places_with_any": 10,
+  "places_total": 56,
+  "source": "pencils/county/42079.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates; includes 3 buildings in the county's unincorporated area (no municipality)"
+ }
+}

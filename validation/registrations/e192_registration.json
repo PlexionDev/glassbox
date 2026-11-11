@@ -1,0 +1,427 @@
+{
+ "status": "DRAFT (R20 scope) 2026-11-10, D-389 and D-390: every rule below is fixed and committed before any lot-area count of an evidence county was read; nothing scored. Fields added later, each from data other than the evidence counties: guards.G-E development readings (on the D-042/D-046 truth counties with lot-size bins), guards.G-F.dry_run_commit (after the dry run). Only then does status change to REGISTERED; the scoring unlock refuses a draft",
+ "protocol": "validation/protocol_v2.json",
+ "protocol_version": "2.4",
+ "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
+ "experiment": "E-192",
+ "registered": "2026-11-10",
+ "decision": "D-389",
+ "ruling": {
+  "by": "coordinator (lead developer)",
+  "date": "2026-11-10",
+  "text": "F2: proceed; register E-192 now (D-389). Ruling 2: spend the unread E-185 test counties on F2 (D-390); applied through the guards, none of the four is unseen for lot room, so none is spent"
+ },
+ "memo": "docs/F5-FUNNEL-PLAN.md section 1.5 (F2) and section 6 rulings 2 and 7 (where the plan and this file differ, this file governs)",
+ "title": "F2: the Fits stage's lot-room share against measured parcel lot areas in counties never used for lot room",
+ "label": "historical_forecast",
+ "supplied_paths": [],
+ "vintage_label": "revised-history diagnostic",
+ "vintage_note": "the measured value is the current published parcel layer (vintage recorded per state at the count); the model's room share is the freeze-3.3 lot-room model at official lever settings, the stage's 80% range per county from the run's 5,000 draws, seed and county error",
+ "gate": "report_only",
+ "gate_note": "protocol v2 gates forecast scoreboards; F2 is a component count check, so its protocol gate is report_only and its pass rule (f2_test) is a registered decision rule for showing the Fits room step as checked on fresh evidence, combined with the protocol's combine rule; never a scoreboard PASS",
+ "scoreboards": [
+  "A"
+ ],
+ "gating": [
+  "A"
+ ],
+ "candidate": "fits_room: the Fits stage's room share per county, roomShareWithSetbacks(room, g) (model/src/eligibility.ts) with setbackRoomFactorDraws (model/src/lotFit.ts, D-382), at official lever settings and each bill's central setbacks",
+ "benchmark": "the measured share in each evidence county (count queries only)",
+ "test_set": {
+  "outcome": "for each evidence county and each threshold T: single-family residential parcels with lot area at least T divided by single-family residential parcels with a usable lot area; count queries only (returnCountOnly), no record, geometry, owner or address field downloaded",
+  "unit": "county",
+  "thresholds": "one component per distinct threshold: T_adu for HB 2186 and for SB 1346 (smallestLotForAdu at each bill's central setbacks, official settings; if equal, one component) and 0.115 acre for HB 2185 (as Part A uses); the values are read from the model at the scoring commit and recorded in the dry run before any count",
+  "code_maps": "the residential clause (single-family detached use codes) and the lot-area field of each state's layer are fixed from the layer metadata and recorded in the dry run before any count is read (MN: the statewide layer's use and area fields; NE and NC likewise for the second set)",
+  "origins": [
+   2026
+  ],
+  "horizon_years": 0,
+  "last_outcome_year": 2026,
+  "rows": 37,
+  "rows_note": "the first evidence set; a county whose query fails or returns under 100 usable single-family parcels is dropped and counted",
+  "state_fips": [
+   "27"
+  ],
+  "groups": {
+   "rural": {
+    "rows": 28,
+    "clusters": 28
+   },
+   "suburban": {
+    "rows": 8,
+    "clusters": 8
+   },
+   "urban": {
+    "rows": 1,
+    "clusters": 1
+   }
+  },
+  "pool_rule": "counties of the states the Part C multistate survey (validation/accuracy/partC_multistate_survey.json, D-306) found qualifying, at tier P1 or P2 and not sanity-flagged, plus the PA Part C usable counties, with every county removed that: is listed in validation/eligible_lots_validation.json (D-042, D-046 fit and test counties); has a row in validation/eligible_lots_truth.json (measured lot-size bins already read); is a D-057 locked unit in the eligible_lots or lot_room family (the guard's membership call, pipeline/crossval.locked); is an E-185 development county (Bedford, Forest, Montgomery) or a removed input (Philadelphia, D-342); is a sealed, tuning or case county (Wake, Durham, Kent, Hennepin, Travis, Multnomah, Harris; pipeline/sealed.is_sealed). Computed 2026-11-10 from identifiers, audit tiers and the guards' calls only",
+  "pool_result": "no county on the three hosts the plan named (PASDA, gis.ccpa.net, gisservices.its.ny.gov) remains: every remaining PA and NY candidate, and every WI and NJ candidate, has measured lot-size bins in the truth file. The unseen pool is Minnesota (37), Nebraska (76) and North Carolina (50)",
+  "e185_counties": "Adams (42001), Bradford (42015), Cumberland (42041) and Venango (42121) are not spent: each has measured lot-size bins in validation/eligible_lots_truth.json since 2026-10-14; Cumberland is also a D-042/D-046 lot-room county, Venango a D-057 locked lot-room unit and Bradford a D-057 locked eligible-lots unit (D-390)",
+  "first_set_rule": "states of the unseen pool in ascending order of u = int(sha256('20261110|<state fips>')[:12], 16) / 16^12, whole states, until the set holds at least 20 counties; the remaining states form the second set",
+  "first_set": {
+   "states": {
+    "MN": {
+     "state_fips": "27",
+     "u": 0.632418,
+     "host": "enterprise.gisdata.mn.gov",
+     "terms_class": "open",
+     "lot_area_field": "acres_poly",
+     "use_field": "useclass1",
+     "counties": [
+      "27001",
+      "27003",
+      "27019",
+      "27021",
+      "27025",
+      "27027",
+      "27029",
+      "27031",
+      "27035",
+      "27037",
+      "27045",
+      "27055",
+      "27059",
+      "27061",
+      "27063",
+      "27071",
+      "27075",
+      "27077",
+      "27085",
+      "27095",
+      "27097",
+      "27099",
+      "27109",
+      "27111",
+      "27117",
+      "27123",
+      "27131",
+      "27137",
+      "27139",
+      "27141",
+      "27145",
+      "27147",
+      "27157",
+      "27161",
+      "27163",
+      "27169",
+      "27171"
+     ]
+    }
+   },
+   "counties": 37,
+   "by_class": {
+    "rural": 28,
+    "suburban": 8,
+    "urban": 1
+   }
+  },
+  "second_set": {
+   "states": {
+    "NE": {
+     "state_fips": "31",
+     "u": 0.66348,
+     "host": "gis.ne.gov",
+     "terms_class": "disclaimer-only",
+     "lot_area_field": "GIS_Acres",
+     "use_field": "Property_Parcel_Type",
+     "counties": [
+      "31001",
+      "31003",
+      "31011",
+      "31013",
+      "31015",
+      "31017",
+      "31019",
+      "31021",
+      "31023",
+      "31025",
+      "31027",
+      "31029",
+      "31033",
+      "31035",
+      "31037",
+      "31039",
+      "31041",
+      "31043",
+      "31045",
+      "31047",
+      "31049",
+      "31051",
+      "31053",
+      "31055",
+      "31057",
+      "31059",
+      "31061",
+      "31065",
+      "31067",
+      "31069",
+      "31071",
+      "31077",
+      "31079",
+      "31081",
+      "31083",
+      "31087",
+      "31089",
+      "31091",
+      "31093",
+      "31095",
+      "31097",
+      "31099",
+      "31101",
+      "31105",
+      "31111",
+      "31115",
+      "31119",
+      "31121",
+      "31123",
+      "31125",
+      "31127",
+      "31129",
+      "31131",
+      "31133",
+      "31135",
+      "31137",
+      "31139",
+      "31141",
+      "31143",
+      "31145",
+      "31147",
+      "31149",
+      "31151",
+      "31153",
+      "31155",
+      "31157",
+      "31159",
+      "31161",
+      "31167",
+      "31169",
+      "31171",
+      "31175",
+      "31177",
+      "31179",
+      "31181",
+      "31185"
+     ]
+    },
+    "NC": {
+     "state_fips": "37",
+     "u": 0.679598,
+     "host": "services.nconemap.gov",
+     "terms_class": "open",
+     "lot_area_field": "gisacres",
+     "use_field": "parusedesc",
+     "counties": [
+      "37001",
+      "37015",
+      "37017",
+      "37019",
+      "37021",
+      "37023",
+      "37029",
+      "37039",
+      "37047",
+      "37049",
+      "37051",
+      "37053",
+      "37055",
+      "37061",
+      "37065",
+      "37067",
+      "37071",
+      "37079",
+      "37081",
+      "37083",
+      "37085",
+      "37089",
+      "37091",
+      "37097",
+      "37101",
+      "37109",
+      "37119",
+      "37121",
+      "37123",
+      "37125",
+      "37127",
+      "37129",
+      "37139",
+      "37141",
+      "37145",
+      "37147",
+      "37151",
+      "37157",
+      "37161",
+      "37163",
+      "37167",
+      "37169",
+      "37171",
+      "37179",
+      "37181",
+      "37185",
+      "37189",
+      "37191",
+      "37195",
+      "37197"
+     ]
+    }
+   },
+   "counties": 126,
+   "by_class": {
+    "rural": 98,
+    "suburban": 26,
+    "urban": 2
+   },
+   "use": "the fail path's evidence: read only after the first result is recorded and a rebuilt room step is registered fresh; never pooled with the first set"
+  },
+  "host_prerequisite": "done 2026-11-11 (coordinator ruling after D-389): each host's terms and metadata pages were read and its count-query URL passed robots and the AI-agent rule through the guard, with no data read (pipeline/terms_hunt.py --run d389; validation/parcel_terms/evidence_d389.json); all three cleared and are recorded in pipeline/access_extra.yaml hosts: enterprise.gisdata.mn.gov (MnGeo: right to use for any purpose), gis.ne.gov (layer licenceInfo: general use and analysis, no restriction stated), services.nconemap.gov (NC OneMap: free and unrestricted use policy)",
+  "host_refusal_rule": "a guard refusal or unclear terms for a state's host, at any later check (the dry run or the scoring run, before any count), is final for that state: the state is removed and never re-admitted for E-192. If it is a first-set state, the first set is recomputed by first_set_rule from the remaining unseen-pool states (in hash order) before any count is read, and the recomputation is recorded; the second set is then the states left over. If fewer than 10 evidence counties remain in the first set, F2 is INSUFFICIENT EVIDENCE (not passed) and the G-C fallback applies. A second-set state refused is dropped from the fail path the same way"
+ },
+ "holdout": {
+  "unit": "market",
+  "episodes": [],
+  "states": [],
+  "rule": "evidence counties: no lot-area count of any of them is read before the scoring commit; the second set stays closed until the fail path opens it"
+ },
+ "margins": {},
+ "noninferiority": [],
+ "seed": 20261110,
+ "development": {
+  "episodes": [],
+  "states": [],
+  "counties_note": "development is the D-042/D-046 truth counties with lot-size bins (validation/eligible_lots_truth.json), already seen; none is an evidence county"
+ },
+ "place_specific_exceptions": [],
+ "f2_test": {
+  "components": [
+   {
+    "id": "F2_n",
+    "metric": "evidence_counties",
+    "gating": true,
+    "rule": "at least 10 evidence counties with a measured share for the threshold; fewer is INSUFFICIENT EVIDENCE (not passed)"
+   },
+   {
+    "id": "F2_coverage",
+    "metric": "coverage80",
+    "gating": true,
+    "rule": "share of evidence counties whose measured share lies inside the stage's 80% range for that county's room share at least 0.6, for each threshold (with a true rate of 0.8, a lower reading has under 4% chance at n = 10)"
+   },
+   {
+    "id": "F2_log_ratio",
+    "metric": "median_log_ratio",
+    "gating": true,
+    "rule": "median over evidence counties of ln(measured / central) within [-0.15, 0.15], for each threshold"
+   },
+   {
+    "id": "F2_by_class",
+    "metric": "coverage80_by_density_class",
+    "gating": false,
+    "rule": "coverage and median log ratio reported per density class (rural, suburban, urban); a class more than 0.2 below the pooled coverage raises the G-A flag, answered in writing"
+   }
+  ],
+  "combine": "protocol v2 combine rule over the gating components and thresholds"
+ },
+ "fail_path": "if F2 fails: the Fits room step is not shown as checked on fresh evidence; it is rebuilt only for reasons from data or published evidence (a lot-area source, a documented method error), never from the first set's counts, which are not inspected beyond the registered report; the rebuilt step is registered fresh and checked once on the second set (Nebraska and North Carolina, fixed now); a host refusal or unclear terms is handled by test_set.host_refusal_rule (final for that state)",
+ "reader": {
+  "module": "tools/f2_room_counts.py (lane U/F)",
+  "rule": "refuses every count query against an evidence county until the scoring unlock holds; count queries only; each query's URL, UTC time and response in the result; release archive off in the scoring run"
+ },
+ "scoring": {
+  "unlock": "validation/accuracy/e192_scoring_unlock.json",
+  "call": "pipeline.scoring_unlock.require_scoring_unlock('validation/accuracy/e192_scoring_unlock.json', experiment='E-192', allowed_after=('validation/accuracy/e192_scoring_started.json',))",
+  "requires": "a decision D-nnn; the scoring commit with its review record (G-G); the dry-run commit equal to guards.G-F; this registration and its SHA-256, not a draft and passing the R20 lint; the branch tracking phase3/cross-validation; a clean tree; HEAD equal to or descending from the scoring commit with only the review record, the unlock, the start marker and appended AI-USE-LOG rows changed"
+ },
+ "guards": {
+  "G-A": {
+   "per_phase": {
+    "metrics": [
+     "coverage80",
+     "median_log_ratio"
+    ],
+    "unit": "period",
+    "units": [
+     "current_layers"
+    ],
+    "phases": {
+     "single_cross_section": [
+      "current_layers"
+     ]
+    },
+    "margins": {
+     "coverage80": 0.2,
+     "median_log_ratio": 0.15
+    }
+   },
+   "density_classes": {
+    "units": [
+     "rural",
+     "suburban",
+     "urban"
+    ],
+    "rule": "each metric reported per density class with margin 0.2 on coverage; a raised flag is answered in writing"
+   },
+   "note": "one cross-section of current parcel layers: the single phase is named now"
+  },
+  "G-B": {
+   "arms": [
+    {
+     "id": "incumbent",
+     "changes": []
+    },
+    {
+     "id": "fits_room",
+     "changes": [
+      "C1_bill_threshold_setbacks"
+     ]
+    }
+   ],
+   "change_gates": {}
+  },
+  "G-C": {
+   "primary_arm": "fits_room",
+   "fallback_arm": "incumbent",
+   "fallback_effect": "the Fits room step keeps the freeze-3.3 room share at official settings (validated on the D-042/D-046 counties only), labelled 'not confirmed on fresh counties (E-192)'; the setback lever's room effect is not shown as checked; the fail path above applies"
+  },
+  "G-D": {
+   "coefficients": [],
+   "none_reason": "E-192 estimates no coefficient: it scores at official lever settings, where the setback factor g is 1 (group F test), and the room model's coefficients are freeze-3.3's (estimated on the D-042/D-046 truth set, refitted under D-363)"
+  },
+  "G-E": {
+   "component_audit": [
+    {
+     "component": "C1_bill_threshold_setbacks",
+     "phase": "single_cross_section",
+     "readings": {
+      "coverage80": "pending: hide-one-county reading on the truth counties with lot-size bins",
+      "median_log_ratio": "pending: the same rows"
+     },
+     "by_class": "pending"
+    }
+   ]
+  },
+  "G-F": {
+   "dry_run_commit": "pending: set after the dry run, to the commit it ran on",
+   "dataset": "a stubbed count service in the ArcGIS REST layout answering fixed synthetic counts for the first-set counties (seed 192)",
+   "steps": [
+    "commit",
+    "push",
+    "gitleaks",
+    "branch_tracking",
+    "unlock"
+   ]
+  },
+  "G-G": {
+   "review_record": "validation/reviews/<commit>.json",
+   "required": true
+  }
+ },
+ "adequacy": {
+  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
+  "independent_periods": 1,
+  "macro_episodes_touched": [
+   "M2022"
+  ],
+  "components": [],
+  "pass_possible": null
+ }
+}

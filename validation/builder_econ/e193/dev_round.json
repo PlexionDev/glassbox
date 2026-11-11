@@ -1,0 +1,225 @@
+{
+ "experiment": "E-193",
+ "what": "development round (coordinator rulings 3 and 6, D-393): development data only, outcome years 2016 to 2024; no 2026 row read",
+ "made_by": "uv run --frozen python -m pipeline.e193_dev_round",
+ "diagnosis": {
+  "rows": 23647,
+  "built_share": 0.27293102719160994,
+  "S_zero_share": 0.1795153719287859,
+  "built_share_S_zero": 0.22850412249705537,
+  "built_share_S_positive": 0.2826512730646325,
+  "auc_pooled": {
+   "full": 0.501941721945594,
+   "C2": 0.5029125310996067,
+   "C3": 0.49572366608580964,
+   "C4": 0.4993979558453851,
+   "C5": 0.5010278683945627,
+   "C6": 0.501756458526561,
+   "C7": 0.5015808784612312,
+   "C8": 0.5018083944664316,
+   "C9": 0.5084664909370028,
+   "C10": 0.501941721945594
+  },
+  "auc_within_state": {
+   "S_full": 0.5402839956399503,
+   "log_housing_units": 0.6719867221062934,
+   "past_share": 0.7829357099757929,
+   "growth": 0.592119396754761
+  },
+  "auc_within_state_year": {
+   "S_full": 0.5433755902115238
+  },
+  "auc_by_year": {
+   "2016": 0.5143480071783744,
+   "2017": 0.4520338575617531,
+   "2018": 0.46544108161840586,
+   "2019": 0.49635554278091615,
+   "2020": 0.500285954418598,
+   "2021": 0.5067294009440511,
+   "2022": 0.5239371220294402,
+   "2023": 0.503230989684856,
+   "2024": 0.5103257465166499
+  },
+  "auc_economic_inputs_alone": {
+   "rent": 0.4792965256667631,
+   "value": 0.5310148762087092,
+   "rent_over_2unit_cost": 0.4841841364911466,
+   "value_over_1unit_cost": 0.5510519294332336,
+   "land": 0.4929791450030353
+  }
+ },
+ "rate_level": {
+  "finding": "the median S by origin falls as the 10-year Treasury rises: the hurdle H moves one for one with the Treasury (pass-through k) while rents and values do not, so S is near 0 everywhere at high rates and the level of S is mostly the rate of its origin year",
+  "by_origin": [
+   {
+    "origin": 2015,
+    "treasury10y": 0.021382868525896416,
+    "median_S": 0.013192,
+    "zero_share": 0.18766404199475065,
+    "places": 2286
+   },
+   {
+    "origin": 2016,
+    "treasury10y": 0.0183744,
+    "median_S": 0.129159,
+    "zero_share": 0.02480829950383401,
+    "places": 2217
+   },
+   {
+    "origin": 2017,
+    "treasury10y": 0.0232948,
+    "median_S": 0.046545,
+    "zero_share": 0.1063193851409052,
+    "places": 2342
+   },
+   {
+    "origin": 2018,
+    "treasury10y": 0.029112449799196787,
+    "median_S": 0.0101445,
+    "zero_share": 0.25169491525423726,
+    "places": 2360
+   },
+   {
+    "origin": 2019,
+    "treasury10y": 0.021414,
+    "median_S": 0.0447095,
+    "zero_share": 0.12596401028277635,
+    "places": 2334
+   },
+   {
+    "origin": 2020,
+    "treasury10y": 0.00889203187250996,
+    "median_S": 0.2106305,
+    "zero_share": 0.04564666103127642,
+    "places": 2366
+   },
+   {
+    "origin": 2021,
+    "treasury10y": 0.014468525896414343,
+    "median_S": 0.076828,
+    "zero_share": 0.09023886759068121,
+    "places": 3391
+   },
+   {
+    "origin": 2022,
+    "treasury10y": 0.029505622489959835,
+    "median_S": 0.0154,
+    "zero_share": 0.2738685166831847,
+    "places": 3027
+   },
+   {
+    "origin": 2023,
+    "treasury10y": 0.03959,
+    "median_S": 0.001371,
+    "zero_share": 0.4154632972322503,
+    "places": 3324
+   },
+   {
+    "origin": 2025,
+    "treasury10y": 0.04293212851405622,
+    "median_S": 0.000583,
+    "zero_share": 0.4457227138643068,
+    "places": 3390
+   }
+  ]
+ },
+ "suspects": [
+  {
+   "suspect": "S collapsing to 0 from a hurdle or threshold",
+   "finding": "S is 0 in 18% of development place-years (45% at the test origin, identifiers only); places with S = 0 built at 0.229 against 0.283 where S > 0: the zero mass is not where the signal is lost, since S > 0 places carry no ranking either (pooled AUC of S 0.502)",
+   "method_error": false
+  },
+  {
+   "suspect": "the 0.05 realistic-type cut",
+   "finding": "the mix enters only through which types count; with every lot weighted to the developer alone (C6) the pooled AUC is 0.502, the same; the cut is the plan's stage definition (2.2 item 5)",
+   "method_error": false
+  },
+  {
+   "suspect": "county density standing in for place density",
+   "finding": "density enters only the room share of the lot cells; the plan (1.3) keeps the room model on the county inputs it was fit and validated on, so a place density would be an unvalidated use, not a correction",
+   "method_error": false
+  },
+  {
+   "suspect": "missing LIHTC and PUMS inputs",
+   "finding": "LIHTC is refused at its host (robots 403, final) so the nonprofit share is 0 everywhere; the PUMS product adjustment is a state-level factor, which cannot change any within-state ranking; neither is a method error in the layer",
+   "method_error": false
+  },
+  {
+   "suspect": "any single R2/R3 change",
+   "finding": "switching each of C2 to C10 off leaves the pooled AUC of S between 0.496 and 0.508",
+   "method_error": false
+  },
+  {
+   "suspect": "the economics inputs themselves",
+   "finding": "each economic input alone ranks place-years at a pooled AUC of 0.46 to 0.55 (rent 0.48, value 0.53, rent over 2-unit cost 0.48, value over 1-unit cost 0.55, land 0.49), against 0.81 for the past share and 0.66 for size; within states S reaches 0.54 against 0.67 for size and 0.78 for the past share",
+   "method_error": false
+  }
+ ],
+ "changes": [],
+ "changes_note": "no change was made: no method error, published evidence or data correction explains the missing signal; a change chosen to raise a development reading would be tuning on the reading",
+ "readings_after_round": {
+  "brier_skill": 0.0007198885330338411,
+  "auc_gain": -0.0020188085606710387,
+  "c1_pooled": 1.01501856524572,
+  "c2_slope": -0.03897796626169419
+ },
+ "bars": {
+  "brier_skill": ">= 0.02",
+  "auc_gain": "> 0",
+  "c1_pooled": "[0.90, 1.11]",
+  "c2_slope": "[0.67, 1.5]"
+ },
+ "clears": {
+  "brier_skill": false,
+  "auc_gain": false,
+  "c1_pooled": true,
+  "c2_slope": false
+ },
+ "within_state_within_year": {
+  "brier_skill": 0.0015814646677914102,
+  "auc_gain_state_year": 0.0005431908450392516,
+  "auc_gain_within_state": -0.001847832472710459,
+  "c1_pooled": 1.0185173674257566,
+  "c2_slope_within_year": -0.04651726486059959,
+  "rows": 16802,
+  "state_year_cells": 259,
+  "by_region": {
+   "Northeast": {
+    "brier_skill": -0.004998163149240176,
+    "auc_gain": -0.008303180966258247,
+    "rows": 1852,
+    "states": 8,
+    "built_share": 0.28077753779697623
+   },
+   "Midwest": {
+    "brier_skill": 0.001698232650537257,
+    "auc_gain": -0.0001852847145090153,
+    "rows": 5401,
+    "states": 12,
+    "built_share": 0.2540270320311053
+   },
+   "South": {
+    "brier_skill": 0.0026801374576619352,
+    "auc_gain": -2.3735666890713214e-05,
+    "rows": 5517,
+    "states": 16,
+    "built_share": 0.2552111654884901
+   },
+   "West": {
+    "brier_skill": 0.002496447739157137,
+    "auc_gain": -0.0016199537493605456,
+    "rows": 4032,
+    "states": 11,
+    "built_share": 0.35342261904761907
+   }
+  },
+  "clears": {
+   "brier_skill": false,
+   "auc_gain": true,
+   "c1_pooled": true,
+   "c2_slope": false
+  },
+  "clears_all": false
+ },
+ "decision": "neither the pooled nor the within-state, within-year development readings clear the bars; under coordinator ruling 4 tranche A is not scored now, the funnel ships the observed measure, and E-193 stays registered-unscored for a later rebuild"
+}

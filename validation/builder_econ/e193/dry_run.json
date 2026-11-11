@@ -1,0 +1,74 @@
+{
+ "experiment": "E-193",
+ "result": "pass",
+ "commit": "33b652197a9be013859b7e752600aeb50d85a6a2",
+ "branch": "f5/pencils",
+ "ran_utc": "2026-11-11T07:46:42+00:00",
+ "what": "pipeline/e193_score.py dry-run: commit, push, gitleaks, branch tracking and unlock in a throwaway clone with a bare remote; then score() itself (mode dry_run: marker committed and pushed before any fetch, gated fetches served by the stub, parse, P6, evaluate, result committed and pushed, second run refused) on synthetic September 2026 files and a synthetic SOC file (seed 193) with a dummy layer",
+ "dataset": {
+  "synthetic_rows": 20070,
+  "seed": 193,
+  "layer": "dummy frozen layer (S uniform, seed 193)",
+  "rule": "2-unit building with probability 0.3, 3-4 unit with 0.15; identifiers of the 2025 annual files"
+ },
+ "outcome_block": "imputed block (the first of the two value blocks: Bldgs, Units, Value for 1, 2, 3-4, 5+), as the BPS place file layout carries it; the reported block is the second",
+ "steps": [
+  {
+   "step": "branch_tracking: the clone's branch tracks origin/phase3/cross-validation (bare remote)",
+   "ok": true,
+   "detail": "origin/phase3/cross-validation"
+  },
+  {
+   "step": "commit: through the repository hooks (Rules Gate, R20 lint, gitleaks in pre-commit)",
+   "ok": true,
+   "detail": "limits             \n            no exported PDFs yet\nPASS  R17  No network calls from model or tests      \nPASS  R18  No API keys required                      \nPASS  R19  Copy guide: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            1 registrations linted, 0 grandfathered (before D-338)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed"
+  },
+  {
+   "step": "gitleaks: no leak in the dry-run commits",
+   "ok": true,
+   "detail": "2:45AM INF Unknown SCM platform. Use --platform to include links in findings. host=\n2:45AM INF 1 commits scanned.\n2:45AM INF scanned ~1368 bytes (1.37 KB) in 49.9ms\n2:45AM INF no leaks found"
+  },
+  {
+   "step": "push: through the pre-push hook to the bare remote",
+   "ok": true
+  },
+  {
+   "step": "unlock: refused before the review record and unlock exist",
+   "ok": true,
+   "detail": "validation/accuracy/e193_scoring_unlock.json does not exist"
+  },
+  {
+   "step": "unlock: the shared unlock accepts the dummy review and unlock in the clone",
+   "ok": true,
+   "detail": "PASS  R1   No secrets (gitleaks)                     \n            staged changes\nPASS  R3   Our license is Apache-2.0                 \nPASS  R4   No large or raw data in repo              \nPASS  R5   No personal data                          \nPASS  R6   Data provenance complete"
+  },
+  {
+   "step": "refusal: the 2026 files are refused outside an unlocked checkout",
+   "ok": true
+  },
+  {
+   "step": "refusal: the SOC file are refused outside an unlocked checkout",
+   "ok": true
+  },
+  {
+   "step": "score(): the start marker committed through the hooks and pushed before any fetch; the 2026 files and the SOC file through the gated reader; tranche A parsed; P6 and every gating component computed; the result committed and pushed",
+   "ok": true,
+   "detail": "{\"rows\": 1611, \"readings\": {\"brier_skill\": -0.0024528557431355846, \"auc_gain\": -0.000849866010628729, \"rows\": 1611, \"states\": 27, \"built_share\": 0.3960273122284296}, \"p6_within\": 4}"
+  },
+  {
+   "step": "archive off and tree clean through download and parse",
+   "ok": true,
+   "detail": "archive entries 36210 -> 36210"
+  },
+  {
+   "step": "a second run is refused (marker in the history)",
+   "ok": true,
+   "detail": "E-193 scoring refused:\n  files changed after the reviewed commit (unreviewed): ['validation/builder_econ/e193/e193_result_tranche_A.json']"
+  },
+  {
+   "step": "reader: tranche B refused without its fresh registration",
+   "ok": true,
+   "detail": "E-193 2026 place values are refused until the scoring unlock holds:\n  files changed after the reviewed commit (unreviewed): ['validation/builder_econ/e193/e193_result_tranche_A.json']\n  tranche B is c"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "schema_version": "f5-pencils-1",
+ "kind": "municipality",
+ "id": "4202979544",
+ "name": "Valley township",
+ "observed": {
+  "buildings": 0,
+  "homes": 0,
+  "places_with_any": 0,
+  "places_total": 1,
+  "source": "pencils/municipality/4202979544.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates"
+ }
+}

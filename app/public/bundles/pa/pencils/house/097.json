@@ -1,0 +1,13 @@
+{
+ "schema_version": "f5-pencils-1",
+ "kind": "house",
+ "id": "097",
+ "name": "State House District 97",
+ "observed": {
+  "buildings": 16,
+  "homes": 43,
+  "places_with_any": 4,
+  "places_total": 6,
+  "source": "pencils/house/097.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates; municipal totals shared out by 2020 block housing units; not where the permits were issued; county unincorporated areas shared by the county's 2020 block housing units"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "schema_version": "f5-pencils-1",
+ "kind": "county",
+ "id": "42099",
+ "name": "Perry County",
+ "observed": {
+  "buildings": 6,
+  "homes": 15,
+  "places_with_any": 1,
+  "places_total": 5,
+  "source": "pencils/county/42099.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates"
+ }
+}

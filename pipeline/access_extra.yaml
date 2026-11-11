@@ -85,6 +85,19 @@ hosts:
     used_by: "D-373: the City of Seattle Terms of Use page itself (terms reading only)"
     terms_basis: "as seattle.gov above"
 
+  # D-389 (coordinator, 2026-11-10): E-192 (F2) parcel hosts, recorded only after their terms and metadata pages were
+  # read and their query URLs passed robots and the AI-agent rule through the guard (pipeline/terms_hunt.py --run d389;
+  # validation/parcel_terms/evidence_d389.json; no data read). Count queries only (returnCountOnly), at scoring.
+  - host: enterprise.gisdata.mn.gov
+    used_by: "E-192 first evidence set (Minnesota): count queries on us_mn_state_mngeo/plan_parcels_open/FeatureServer/1, at scoring only"
+    terms_basis: "MnGeo disclaimer page (mn.gov/mngeo/gis-data-and-maps/disclaimer.jsp, read 2026-11-11): 'you and/or your organization have the right to use it for any purpose'; as-is disclaimer; robots checked by the guard 2026-11-11"
+  - host: gis.ne.gov
+    used_by: "E-192 second evidence set (Nebraska, fail path only): count queries on StatewideParcelsExternal/FeatureServer/0"
+    terms_basis: "layer item licenseInfo (portal item 7075c70fd53449d58f26642852234b2d, read 2026-11-11): 'for general use and analysis'; authority lies with the counties; no use restriction stated; only derived counts are published; robots checked by the guard 2026-11-11"
+  - host: services.nconemap.gov
+    used_by: "E-192 second evidence set (North Carolina, fail path only): count queries on NC1Map_Parcels/MapServer/1"
+    terms_basis: "NC OneMap terms page (www.nconemap.gov/pages/terms, item e60514c3b78542ef9902e3d7f7a671c1, read 2026-11-11): 'free and unrestricted use policy'; no written release required; robots checked by the guard 2026-11-11"
+
 # Per-dataset terms rows (Part C parcel coverage audit, D-290 decision 3, approved D-297). Config only: the guard
 # reads the hosts list above, never this list, so a dataset row does not clear a host and a host basis does not
 # clear a dataset. Quotes are 15 words or fewer; staff names, emails and phone numbers on the pages are never copied.

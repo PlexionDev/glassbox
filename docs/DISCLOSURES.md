@@ -69,6 +69,8 @@ Paul, 2026-10-17: Grand Rapids and Raleigh stay fresh cases, with the national-t
 
 **Repo-wide searches without the sealed-path exclusions (2026-11-08, D-363).** During D-363 phases 2 and 3, some repo-wide `rg` and `grep` searches did not exclude `validation/retrocasts/` or the locked and sealed files. One search listed the file names of the retrocast pre-registration files. No line of content from any sealed, locked or retrocast file was shown, recorded or used, and nothing from them entered the refit or any output. Searches now go through `rg`, which the repository's `.ignore` file keeps out of those paths.
 
+**Branch-wide search listing two retrocast file names (2026-11-11, D-393).** While checking committed files for local absolute paths, one branch-wide `git grep -l "/Users/"` (file names only; `git grep` does not follow the `.ignore` file) listed two file names under `validation/retrocasts/`: the Grand Rapids and Raleigh retrocast score files, both already scored under D-281. No line of content from either file was shown, recorded or used. Every later search used a pathspec excluding the sealed and locked paths. No sealed reserve (Spokane, Montana) or locked file was touched.
+
 # No-Inspection Rule: Washington, North Carolina, Michigan, Montana (D-157)
 
 **Production sealing is deferred.** The production state forecast (cli/run.ts) still sums every county-year, so its outputs for Washington, North Carolina, Michigan and Montana include the sealed fresh cases' post-reform county-years (Spokane; Raleigh with Wake and Durham; Grand Rapids with Kent; Montana). Back-tests and fits drop those county-years (D-087, D-151); the production forecast does not yet (D-151 trial, held).

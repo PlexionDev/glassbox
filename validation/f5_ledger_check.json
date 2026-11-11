@@ -1,0 +1,89 @@
+{
+ "what": "F5 funnel plan (docs/F5-FUNNEL-PLAN.md section 2.3): ledger check, before any registration, of whether the three Pencils evidence candidates are unseen",
+ "date": "2026-11-10",
+ "lane": "registrations lane, branch f5/funnel-reg",
+ "method": "Read only validation/experiments.json, docs/EXPERIMENTS.md, docs/DECISIONS.md, validation/registrations/*, pipeline/sources.yaml, validation/release_archive_manifest.json and validation/release_archive/*.json (the fetch log), plus file names under data/raw and data/archive and the source of the readers that open the place files. No permit, sale price or other value was read. No sealed path (validation/locked_test_set.json, validation/sealed_county_years.json, validation/retrocasts/*, validation/fresh_adu/, data/asof/, past versions of assumptions/scenarios.yaml) was opened, listed, hashed, searched or git-historied; the archived Raleigh-case copy of so2025a.txt was not opened (only its release-archive record was read).",
+ "verdict": "STOP: candidate A is not unseen. Nothing registered; no decision row written for the registrations; nothing computed, fetched or scored.",
+ "candidates": {
+  "A_bps_place_annual_2025": {
+   "unseen": false,
+   "fetch": [
+    {
+     "source_id": "census_bps_place_national",
+     "commit": "3a9c1b94 (2026-10-22, 'P2.7 (E-181, D-269): BPS place files 1990-2009 and 2025 fetched and archived')",
+     "files": [
+      {
+       "file": "ne2025a.txt",
+       "downloaded_at": "2026-10-22T12:43:17Z",
+       "sha256": "69d27190a552942370ef317a67918da3eae3c8d23ec8200229296f76434f4875",
+       "bytes": 847668
+      },
+      {
+       "file": "mw2025a.txt",
+       "downloaded_at": "2026-10-22T12:44:42Z",
+       "sha256": "e4d21352c78155af560517e0d7e0c92687cc5f8a5c92cb845af97e042df48681",
+       "bytes": 1198782
+      },
+      {
+       "file": "so2025a.txt",
+       "downloaded_at": "2026-10-22T12:45:44Z",
+       "sha256": "6987bd46cbd0a984b2237f03b1afca554262c1159ea4fccbfdb3d9938fab2ab6",
+       "bytes": 692949
+      },
+      {
+       "file": "we2025a.txt",
+       "downloaded_at": "2026-10-22T12:46:34Z",
+       "sha256": "c8208d2708ad75003c7c890e201dd522816e503a5fc1150f85b272b725f9d8c5",
+       "bytes": 322164
+      }
+     ],
+     "record": "validation/release_archive/census_bps_place_national.json; files in data/raw/census_bps_place_national"
+    },
+    {
+     "source_id": "census_bps_place",
+     "file": "so2025a.txt",
+     "downloaded_at": "2026-10-24T03:13:32Z",
+     "sha256": "6987bd46cbd0a984b2237f03b1afca554262c1159ea4fccbfdb3d9938fab2ab6",
+     "record": "validation/release_archive/census_bps_place.json (sealed: true, sealed_by case:raleigh_missing_middle_2021; not opened)"
+    }
+   ],
+   "values_read": [
+    {
+     "by": "pipeline/district_allocation_e181.py production() (E-181, scored PASS and adopted, D-269)",
+     "how": "PROD_ORIGIN = 2025; Data(range(2011, 2026)) calls load(values=True), which parses the units-by-structure-size columns (1, 2, 3-4, 5+) of every kept place row of all four 2025 region files; mean shares use place permits 2021-2025 and the error grids use observed place outcomes 2021-2025 (residual_grids at origin 2025, window origin 2020)",
+     "output": "validation/district_allocation_e181/<state>.json, 51 files, each with \"origin\": 2025 (committed d8902ee7, 2026-10-22); used by the published district split (cli/district-split-e181.ts)",
+     "scope": "every state not dropped by the seal guard or the D-157 mask, all building types including 2 and 3-4 unit buildings"
+    },
+    {
+     "by": "pipeline/workspace_history.py (FIRST, LAST = 1990, 2025)",
+     "how": "load(range(1990, 2026)) with values, Northeast files, Pennsylvania rows allocated to districts",
+     "output": "app/public/bundles/pa/history.json (years to 2025)",
+     "scope": "Pennsylvania (already excluded from the Pencils test)"
+    },
+    {
+     "by": "pipeline/retrocast_outcomes.py and pipeline/effect_estimation.py tuning cases (D-102)",
+     "how": "the case place's rows only: Austin (South files 2024-2025), Portland (West files 2022-2025)",
+     "scope": "Travis and Multnomah places (already excluded by the plan)"
+    }
+   ],
+   "identifiers_only": [
+    {
+     "by": "tools/p27_location_counts.py (P2.7 adequacy, no registration)",
+     "how": "identifiers, county, months reported and population of the 2010-2025 files; no units column",
+     "output": "validation/p2/district_location_counts.json"
+    }
+   ],
+   "note": "D-269's applied text records the place files 1990-2025 as fetched. E-181's scored window (held-out origins 1999-2014, development 2020-2024) did not include 2025, but its adopted production split read 2025 place values nationally and fits its published error grids on outcome years 2021-2025, so the 2025 place outcome is not unseen evidence under D-370. The plan's statement that the ledger must confirm no 2025 place row was read does not hold."
+  },
+  "B_bps_place_monthly_2026": {
+   "unseen": true,
+   "evidence": "No URL under www2.census.gov/econ/bps/Place/ other than annual a.txt files appears in any release-archive shard (census_bps_place, census_bps_place_national, census_bps_county, pipeline.retrocast); no monthly place file under data/raw or data/archive; no registration or ledger entry names a monthly place file. The G1 and E-189 monthly reads are county and state files, not place files."
+  },
+  "C_soc_public_use_file": {
+   "unseen": true,
+   "evidence": "No SOC public use data file in the release archive or data/raw. census_soc_characteristics holds two published tables (contractpricesqft_cust.xls, squarefeet_cust.xls) and data/frozen/census_soc the quarterly starts table, neither the public use file. Only the file's documentation (socmicro_info.pdf) was consulted, for the D-311 builder-type search (pipeline/builder_econ_inputs.py PATIENT_SEARCH); docs/BUILDER-ECONOMICS-R2-R3.md line 134 records the file as not needed."
+  }
+ },
+ "consequence": "The Pencils registration of plan section 2.4 (tranches A and B on 2025 place rows) cannot be written as fresh evidence. Candidate B (2026 monthly place files, plan tranche C) and candidate C stay unseen. F2 does not use BPS rows and is not affected by this finding, but was not registered because the instruction was to stop before anything is registered.",
+ "followed_by": "D-389 (coordinator, 2026-11-10): Pencils rerouted to candidate B (BPS monthly place files, January to September 2026) and registered as E-193; candidate A recorded as not usable in docs/F5-FUNNEL-PLAN.md section 2.3"
+}
