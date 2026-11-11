@@ -193,7 +193,7 @@ if (need("official", "explicit official flags", ["f5x_official_0_flags_current",
   for (const id of ids) {
     generic(L, id, ["lot_size_cap_total", "lot_size_cap_splits", "lot_size_cap_subdivisions"]);
     const c = run(id).lot_size_cap_scenario.plausibility_checks_by_draw;
-    for (const k of ["non_negative", "m2_direction", "smaller_cap_not_lower", "pa_smaller_cap_not_fewer_total", "pa_smaller_cap_not_fewer_splits", "pa_smaller_cap_not_fewer_subdivisions"]) record(L, `${id}: ${k}`, c[k] === true, String(c[k]));
+    for (const k of ["non_negative", "m2_direction", "smaller_cap_not_lower", "pa_smaller_cap_not_fewer_total", "pa_smaller_cap_not_fewer_splits", "pa_smaller_cap_not_fewer_subdivisions", "pa_split_lots_at_most_lots_twice_the_cap", "pa_split_homes_at_most_lots_times_homes_less_one"]) record(L, `${id}: ${k}`, c[k] === true, String(c[k]));
     record(L, `${id}: other variants are statute rows only`, (run(id).lot_size_cap_scenario.other_variants as Json[]).every((o) => !String(o.variant).startsWith("pa_")), (run(id).lot_size_cap_scenario.other_variants as Json[]).map((o) => o.variant).join(", "));
     same(L, `${id}: other scenarios unchanged`, id, "official_current", OTHERS_ALL);
   }
@@ -235,7 +235,7 @@ if (need("official", "explicit official flags", ["f5x_official_0_flags_current",
   }
   // District check 6: the districts whose 2020 populated blocks all lie in excluded municipalities (from the frozen
   // block to county-subdivision map and the block assignment) must be exactly the run's districts_not_reached.
-  const districtsWhollyExcluded = async (codes: Set<string>) => {
+  const districtsWhollyExcluded = async (codes: Set<string>, munis = false) => {
     const { parquetReadObjects, asyncBufferFromFile } = await import("hyparquet");
     const bc = await parquetReadObjects({ file: await asyncBufferFromFile("data/frozen/census_cousub_reach/block_cousub_pa.parquet") }) as { block: string; cousub: string }[];
     const cousubOf = new Map(bc.map((r) => [r.block, r.block.slice(0, 5) + r.cousub]));
@@ -245,7 +245,8 @@ if (need("official", "explicit official flags", ["f5x_official_0_flags_current",
       const all = new Map<string, boolean>();
       for (const r of rows) {
         if (r.state_fips !== "42" || !(Number(r.pop) > 0) || !r[col]) continue;
-        const inside = codes.has(cousubOf.get(r.block) ?? "");
+        const cs = cousubOf.get(r.block) ?? "";
+        const inside = munis ? codes.has(cs.slice(0, 2) + cs.slice(5)) : codes.has(cs);
         all.set(r[col]!, (all.get(r[col]!) ?? true) && inside);
       }
       for (const [d, w] of all) if (w) out[ch].add(d);
@@ -266,6 +267,54 @@ if (need("official", "explicit official flags", ["f5x_official_0_flags_current",
     }
   }
   if (need(L, "counties example", ["f5x_reach_counties_example_current"])) generic(L, "f5x_reach_counties_example_current", ["missing_middle_benchmark"]);
+
+  // ---------------------------------------------------------------------------------------------- D-388 opt_out (I.md)
+  const O = "opt_out", OPT_SC: Record<string, string[]> = { current: ["missing_middle_benchmark", "parking_benchmark", "fee_benchmark", "adu_benchmark"], hb2186: ["adu_all_types", "adu_benchmark"], sb1346: ["adu_all_types", "adu_benchmark"], hb2185: ["missing_middle_benchmark"] };
+  const offOf = (b: string) => (b === "current" ? "official_current" : `official_${b}`);
+  for (const [b, names] of Object.entries(OPT_SC)) for (const m of ["no_floor", "floor"]) for (const sd of [1, 2, 3]) {
+    const ids = [offOf(b), ...["0p25", "0p5", "0p7"].map((x) => `f5_opt_${m}_${x}_s${sd}_${b}`)];
+    if (!need(O, `${b} ${m} seed ${sd}: share runs`, ids)) continue;
+    for (const id of ids.slice(1)) {
+      generic(O, id, names);
+      const o = run(id).excluded_places?.opt_out;
+      record(O, `${id}: label, disclosure, bias and the seed recorded`, o?.label === "assumption-driven: shows direction, not size" && typeof o?.disclosure === "string" && o?.bias === "unknown" && o?.selection_seed === sd, `seed ${o?.selection_seed}, ${o?.municipalities_opted_out} towns, share taken ${o?.share_taken}`);
+      same(O, `${id}: TOD unchanged (not split by place)`, id, offOf(b), ["tod_benchmark"]);
+    }
+    for (const n of names) chain(O, `${b} ${m} seed ${sd}: ${n} non-increasing in the share 0 to 0.25 to 0.5 to 0.7 (county, year, draw)`, ids, n, "ge");
+  }
+  for (const [b, names] of Object.entries(OPT_SC)) for (const x of ["0p25", "0p5", "0p7"]) {
+    const a = `f5_opt_no_floor_${x}_s1_${b}`, f = `f5_opt_floor_${x}_s1_${b}`;
+    if (need(O, `${b} ${x}: floor pair`, [a, f])) for (const n of names) { const r = order(cube(a, n)!, cube(f, n)!, "le"); record(O, `${b} share ${x}: no floor <= floor, ${n}`, r.pass, r.detail); }
+  }
+  if (need(O, "share 0", ["f5x_opt_floor_0_current", "official_current"])) same(O, "share 0 equals no opt-out exactly", "f5x_opt_floor_0_current", "official_current", OTHERS_ALL);
+  if (need(O, "floor credit 0", ["f5x_opt_floor0_current", "f5_opt_no_floor_0p25_s1_current"])) same(O, "a floor of 0 equals no floor (share 0.25, seed 1)", "f5x_opt_floor0_current", "f5_opt_no_floor_0p25_s1_current", OPT_SC.current!);
+  if (need(O, "share 1", ["f5x_opt_no_floor_1_current"])) {
+    for (const n of OPT_SC.current!) { const c = cube("f5x_opt_no_floor_1_current", n); const r = c ? allZero(c) : { pass: false, detail: "missing" }; record(O, `share 1 with no floor gives 0: ${n} (every county, year and draw)`, r.pass, r.detail); }
+    const d = run("f5x_opt_no_floor_1_current"); const bad: string[] = [];
+    for (const side of ["lower", "upper"]) for (const row of d.district_increments[side] as Json[]) for (const s of OPT_SC.current!) { const h = row.homes_added_five_year?.[s]; if (h && (h.homes_added_five_year?.p90 ?? 0) > 0) bad.push(`${side} ${row.district} ${s}`); }
+    record(O, "share 1 with no floor gives 0 in every district", !bad.length, bad.slice(0, 5).join(", "));
+  }
+  for (const id of ["f5x_opt_weight1_current", "f5x_opt_weight4_current", "f5x_opt_floor0p5_current", "f5x_opt_reach10000_current"]) if (need(O, `${id} sensitivity`, [id])) generic(O, id, OPT_SC.current!);
+  for (const x of ["0p25", "0p5", "0p7"]) {
+    const id = `f5_opt_floor_${x}_s1_sb1346`;
+    if (!need(O, `${id}: nesting`, [id, "official_sb1346"])) continue;
+    const a = run(id).excluded_places.counties as Record<string, Json>, b = run("official_sb1346").excluded_places.counties as Record<string, Json>;
+    const bad = Object.entries(b).filter(([g, v]) => (a[g]?.lots_reached ?? 1) > v.lots_reached + 1e-9).map(([g]) => g);
+    const ppp = (run(id).excluded_places.opt_out.opted_out_municipalities as string[]).filter((m) => m === "4260000" || m === "4261000");
+    record(O, `${id}: each county's reach at most the place-only reach, and Philadelphia and Pittsburgh never opt out`, !bad.length && !ppp.length, `${bad.join(", ")} ${ppp.join(", ")}`);
+  }
+  // check 8: at no floor, districts wholly in opted-out towns get 0 (= districts_not_reached); at a floor they get homes
+  for (const [id, floor] of [["f5_opt_no_floor_0p5_s1_current", false], ["f5_opt_floor_0p5_s1_current", true]] as const) {
+    if (!need(O, `${id}: districts`, [id])) continue;
+    const d = run(id), munis = new Set(d.excluded_places.opt_out.opted_out_municipalities as string[]);
+    const want = await districtsWhollyExcluded(munis, true);
+    const nr = d.district_increments.checks.districts_not_reached as Record<string, string[]>;
+    for (const s of OPT_SC.current!) for (const ch of ["lower", "upper"] as const) {
+      const got = new Set(nr[`${ch}:${s}`] ?? []), w = want[ch];
+      if (!floor) { const miss = [...w].filter((x) => !got.has(x)), extra = [...got].filter((x) => !w.has(x)); record(O, `${id}: ${ch} districts wholly in opted-out towns = districts_not_reached, ${s}`, !miss.length && !extra.length, `${w.size} expected${miss.length ? `; not listed: ${miss.slice(0, 6).join(", ")}` : ""}${extra.length ? `; extra: ${extra.slice(0, 6).join(", ")}` : ""}`); }
+      else { const zero = [...w].filter((x) => got.has(x)); record(O, `${id}: ${ch} districts wholly in opted-out towns still get homes at a floor, ${s}`, !zero.length, `${w.size} such districts${zero.length ? `; at 0: ${zero.slice(0, 6).join(", ")}` : ""}`); }
+    }
+  }
 }
 
 // ------------------------------------------------------------------------------------------------ E by_right, design_standards
@@ -423,10 +472,14 @@ for (const [base, n] of [["middle", "missing_middle_benchmark"], ["hb2185", "mis
   emu("relief_odds", n, [`f5_hearing_0p8_${base}`, 0.8], [`f5_hearing_0p95_${base}`, 0.95], [`f5_hearing_0p875_${base}`, 0.875]);
   emu("design_premium", n, [`f5_local_review_0p02_${base}`, 0.02], [`f5_local_review_0p05_${base}`, 0.05], [`f5_local_review_0p035_${base}`, 0.035]);
 }
+for (const [b, n] of [["current", "missing_middle_benchmark"], ["hb2186", "adu_all_types"], ["sb1346", "adu_all_types"], ["hb2185", "missing_middle_benchmark"]] as const) for (const m of ["no_floor", "floor"]) {
+  emu("opt_out_share", n, [b === "current" ? "official_current" : `official_${b}`, 0], [`f5_opt_${m}_0p25_s1_${b}`, 0.25], [`f5_opt_${m}_0p125_s1_${b}`, 0.125]);
+  emu("opt_out_share", n, [`f5_opt_${m}_0p25_s1_${b}`, 0.25], [`f5_opt_${m}_0p5_s1_${b}`, 0.5], [`f5_opt_${m}_0p375_s1_${b}`, 0.375]);
+}
 emu("fee_amount", "fee_benchmark", ["f5_fee_amount_25000", 25000], ["official_current", 50000], ["f5_fee_amount_37500", 37500]);
 emu("fee_amount", "fee_benchmark", ["official_current", 50000], ["f5_fee_amount_75000", 75000], ["f5_fee_amount_62500", 62500]);
 emu("fee_amount", "fee_benchmark", ["f5_fee_amount_75000", 75000], ["f5_fee_amount_100000", 100000], ["f5_fee_amount_87500", 87500]);
-for (const lv of ["relief_odds", "design_premium", "fee_amount"]) {
+for (const lv of ["relief_odds", "design_premium", "fee_amount", "opt_out_share"]) {
   const rows = emulator.filter((e) => e.lever === lv);
   record(lv, "emulator thresholds at every held-out setting (record; a failure means full runs only, no straight line)", rows.every((e) => e.pass), rows.filter((e) => !e.pass).map((e) => `${e.held_out}: state error ${e.state_abs_error.join("/")} vs ${e.state_threshold}, ${e.counties_failing.length} counties`).join("; "));
 }
@@ -453,6 +506,10 @@ for (const [base, off, n] of [["middle", "official_current", "missing_middle_ben
   for (const x of ["0", "0p02", "0p035", "0p05", "0p08"]) row("design_standards", `local review, premium ${x.replace("p", ".")} (${base})`, `f5_local_review_${x}_${base}`, n);
 }
 
+for (const [b, n] of [["current", "missing_middle_benchmark"], ["hb2186", "adu_all_types"], ["sb1346", "adu_all_types"], ["hb2185", "missing_middle_benchmark"]] as const) for (const m of ["no_floor", "floor"]) for (const x of ["0p25", "0p5", "0p7"]) {
+  const ids = [1, 2, 3].map((sd) => `f5_opt_${m}_${x}_s${sd}_${b}`);
+  if (ids.every(has)) table.push({ lever: "opt_out", setting: `${m.replace("_", " ")}, share ${x.replace("p", ".")} (${b}, ${n})`, run: ids[0], scenario: n, statewide_five_year: total(run(ids[0]!), n), seed_p50s: ids.map((id) => total(run(id), n).p50) });
+}
 const failed = results.filter((r) => !r.pass);
 const out = { decision: "D-387", comparisons, what: "full-run checks of the F5 levers, written before the lever results were read; a failure is reported, never tuned", runs: RUNS, checks: results.length, failed: failed.length, failures: failed, results, emulator, lever_table: table };
 mkdirSync(dirname(values.out!), { recursive: true });

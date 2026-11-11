@@ -10,7 +10,7 @@
  */
 import { formatCount } from "../../../lib/stats.ts";
 import {
-  LEVER_GROUPS, OPTIONS, POLICY_LEVERS, commandFor, effectiveSettings, ledger, settingText,
+  LEVER_GROUPS, OPTIONS, POLICY_LEVERS, SEPARATE_LINES, commandFor, effectiveSettings, ledger, separateLines, settingText,
   type LeverId, type LeversFile, type Resolved, type Settings,
 } from "../../../lib/levers.ts";
 import type { PolicyId } from "../../../lib/workspace.ts";
@@ -66,6 +66,7 @@ export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, re
           </fieldset>
           <div className="ws-lever-result" aria-live="polite" data-result-kind={resolved.kind}>
             {resolved.kind === "official" && <p className="ws-note">Every figure is official: the published run, no setting changed.</p>}
+            {resolved.kind === "exact" && resolved.seedSpread && <p className="ws-note" data-seed-spread="1">Which towns opt out is one seeded choice. Across three such choices the statewide central estimate is {resolved.seedSpread.p50.map((x) => formatCount(x)).join(", ")} homes (the first is shown).</p>}
             {resolved.kind === "exact" && <p>Your settings match a stored full model run (run {f.runs[resolved.run]!.run_id}, {formatCount(f.draws)} simulated futures). Figures marked "your assumptions" below come from it: an untested combination, so no confidence grade is given.</p>}
             {resolved.kind === "approximate" && <>
               <p><strong>Approximate.</strong> No stored full run at exactly {settingText(resolved.lever, resolved.value)}; the figures are a straight line between the full runs at {resolved.nearest.map((n) => settingText(resolved.lever, n.value)).join(" and ")}.</p>
@@ -89,6 +90,31 @@ export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, re
           )}
           {resolved.kind === "approximate" && err && <p className="ws-note">Measured on held-out full runs: {err.checks.filter((c) => c.scenario === resolved.scenario).map((c) => `${settingText(resolved.lever, c.value)}: full model ${formatCount(c.full_state[1])}, straight line ${formatCount(c.estimate_state[1])}`).join("; ")}.</p>}
         </>}
+      {available && policy === "current" && (
+        // D-394: the what-if lines of their own, read from their stored full runs; never added to a headline
+        <fieldset className="ws-lever-set" data-separate-lines="1">
+          <legend className="ws-h3">What-if lines of their own (never added to a headline)</legend>
+          {LEVER_GROUPS.filter((d) => d.control && SEPARATE_LINES.some((l) => l.lever === d.id)).map((d) => {
+            const c = d.control!;
+            if (c.kind !== "choice") return null;
+            const v = eff[c.lever] ?? p?.official[c.lever];
+            return (
+              <div key={d.id} className="ws-lever" data-lever={c.lever}>
+                <div className="ws-lever-head"><span className="ws-lever-name" id={`lv-${d.id}`}>{d.label}</span><span className="ws-lever-val">{settingText(c.lever, v)}</span></div>
+                <div role="radiogroup" aria-labelledby={`lv-${d.id}`} className="ws-lever-choices">
+                  {c.options.map((o) => <label key={o.value}><input type="radio" name={`lv-${d.id}`} value={o.value} checked={v === o.value} onChange={() => set(c.lever, o.value)} /> {o.label}</label>)}
+                </div>
+                <p className="ws-note">{d.plain} Official: {settingText(c.lever, p?.official[c.lever])} ({d.source}). Evidence: {d.evidence}.</p>
+                {d.caveat && <p className="ws-caveat" data-lever-caveat={c.lever}>{d.caveat}</p>}
+              </div>
+            );
+          })}
+          {separateLines(f, eff).map((x) => {
+            const q = x.block.state.added_five_year.typical?.q as [number, number, number] | undefined;
+            return q ? <p key={x.lever} className="ws-note" data-separate-line={x.lever}>{x.label}: about {formatCount(q[1])} homes over five years statewide ({formatCount(q[0])} to {formatCount(q[2])}), a stored full model run (run {f.runs[x.run]!.run_id}); its own line, not added to any headline.</p> : null;
+          })}
+        </fieldset>
+      )}
       <details className="ws-table ws-lever-all">
         <summary>All levers ({LEVER_GROUPS.filter((d) => d.status === "live").length} live, {LEVER_GROUPS.filter((d) => d.status !== "live").length} coming later)</summary>
         {(["What's allowed", "Costs and requirements", "Where it applies", "Process"] as const).map((g) => (

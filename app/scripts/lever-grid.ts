@@ -79,6 +79,8 @@ export const ADU_DETACHED: Record<"hb2186" | "sb1346", string[]> = { hb2186: [],
 /** Missing-middle entries: the contest benchmark (current-law run) and HB 2185. */
 export const MM_BASES: Record<"middle" | "hb2185", string[]> = { middle: BASES.current!, hb2185: BASES.hb2185! };
 const tag = (x: number | string) => String(x).replace(".", "p").replace("-", "_");
+/** D-388: the bundle runs an opt-out acts on (every scenario that reads reach). */
+const OPT_BASES = [{ base: "current", flags: BASES.current! }, { base: "hb2186", flags: BASES.hb2186! }, { base: "sb1346", flags: [...EXCLUDE_PHL_PGH, ...CLOCK_SB1346, ...BASES.hb2186!] }, { base: "hb2185", flags: BASES.hb2185! }];
 const bills = ["hb2186", "sb1346"] as const, mms = ["middle", "hb2185"] as const;
 // The detached HB 2186 base has no flags of its own, so its runs are the middle runs (which carry every ADU and missing-
 // middle scenario); only SB 1346's detached base (its exclusions and clock) needs runs of its own.
@@ -97,11 +99,17 @@ export const F5_GRID: GridRun[] = [
   ...[4, 5, 6].map((n) => ({ id: `f5_single_stair_${n}`, flags: ["--single-stair", `pa_whatif_${n}`] })),
   ...["rail", "10", "20", "30"].map((x) => ({ id: `f5_tod_stops_${x}`, flags: ["--tod-stops", x] })),
   ...[0, 10000, 25000, 75000, 100000].map((x) => ({ id: `f5_fee_amount_${x}`, flags: ["--set", `fee_baseline_per_unit_usd=${x}`] })),
+  // D-388 opt_out: full runs at shares 0.25, 0.5 and 0.7, with and without a floor, each at the three selection seeds
+  // (required: their spread is shown beside the result); share 0 is no opt-out (checked)
+  ...OPT_BASES.flatMap(({ base, flags }) => (["no-floor", "floor"] as const).flatMap((m) => [0.25, 0.5, 0.7].flatMap((x) => [1, 2, 3].map((sd) => ({
+    id: `f5_opt_${tag(m)}_${tag(x)}_s${sd}_${base}`, flags: [...flags, "--opt-out", m, "--opt-out-share", String(x), "--opt-out-seed", String(sd)] }))))),
 ];
 export const F5_HELD_OUT: GridRun[] = [
   ...process4.flatMap(({ base, flags }) => [0.6, 0.875].map((o) => ({ id: `f5_hearing_${tag(o)}_${base}`, flags: [...flags, "--by-right", "hearing", "--relief-odds", String(o)], heldOut: true }))),
   ...process4.map(({ base, flags }) => ({ id: `f5_local_review_0p035_${base}`, flags: [...flags, "--design-standards", "local_review", "--design-premium", "0.035"], heldOut: true })),
   ...[37500, 62500, 87500].map((x) => ({ id: `f5_fee_amount_${x}`, flags: ["--set", `fee_baseline_per_unit_usd=${x}`], heldOut: true })),
+  ...OPT_BASES.flatMap(({ base, flags }) => (["no-floor", "floor"] as const).flatMap((m) => [0.125, 0.375].map((x) => ({
+    id: `f5_opt_${tag(m)}_${tag(x)}_s1_${base}`, flags: [...flags, "--opt-out", m, "--opt-out-share", String(x), "--opt-out-seed", "1"], heldOut: true })))),
 ];
 /** D-387 check-only runs (tools/d387-checks.ts): not settings the app offers, so not in levers.json. */
 export const CHECK_RUNS: GridRun[] = [
@@ -120,6 +128,15 @@ export const CHECK_RUNS: GridRun[] = [
   { id: "f5x_repeat_max_stories_4_middle", flags: ["--max-stories", "4"] },
   { id: "f5x_repeat_hearing_0p7_middle", flags: ["--by-right", "hearing", "--relief-odds", "0.7"] },
   { id: "f5x_repeat_tod_stops_30", flags: ["--tod-stops", "30"] },
+  // D-388 checks: share 0 equals no opt-out; share 1 without a floor gives 0; the weight and floor sensitivities; the
+  // opt-out with a population reach
+  { id: "f5x_opt_floor_0_current", flags: ["--opt-out", "floor", "--opt-out-share", "0"] },
+  { id: "f5x_opt_no_floor_1_current", flags: ["--opt-out", "no-floor", "--opt-out-share", "1"] },
+  { id: "f5x_opt_weight1_current", flags: ["--opt-out", "floor", "--opt-out-weight", "1"] },
+  { id: "f5x_opt_weight4_current", flags: ["--opt-out", "floor", "--opt-out-weight", "4"] },
+  { id: "f5x_opt_floor0_current", flags: ["--opt-out", "floor", "--floor-credit", "0"] },
+  { id: "f5x_opt_floor0p5_current", flags: ["--opt-out", "floor", "--floor-credit", "0.5"] },
+  { id: "f5x_opt_reach10000_current", flags: ["--reach-population", "10000", "--opt-out", "floor"] },
   { id: "f5x_official_0_flags_current", flags: ["--parking-cap", "0.0", "--max-stories", "3", "--by-right", "by_right", "--tod-stops", "15"] },
 ];
 export const ALL_RUNS = [...GRID, ...HELD_OUT, ...F5_GRID, ...F5_HELD_OUT];

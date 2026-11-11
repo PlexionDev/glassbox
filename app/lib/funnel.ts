@@ -111,7 +111,8 @@ export interface FunnelIndex {
   steps: StepId[];
   areas: { state: string[]; county: string[]; house: string[]; senate: string[]; municipality: MuniEntry[] };
 }
-export interface LotsHomes { lots: Trio; homes: Trio; source: string }
+/** D-387: homes_added (optional) is the headline, homes the bill adds; homes stays as the gross detail, including the existing house. */
+export interface LotsHomes { lots: Trio; homes: Trio; homes_added?: Trio; note?: string; source: string }
 export interface F5Step { applies: boolean; why_not_applied?: string; share: Trio; removed: Trio; basis: Basis; county_rate: boolean; source: string }
 export interface F5Block {
   reach: "reached" | "partly_reached" | "not_reached" | "uncertain";
@@ -177,6 +178,9 @@ const basisText = (s: F5Step) => `${BASIS_WORDS[s.basis]}${s.county_rate ? "; co
 
 const range = (t: Trio) => `80% range ${formatCount(t.p10)} to ${formatCount(t.p90)}`;
 const homesText = (t: Trio) => `${formatCount(t.p50)} homes (${range(t)})`;
+// D-387: added homes are the headline where the funnel carries them; the gross count is the detail
+const headlineOf = (x: LotsHomes) => (x.homes_added ? `${homesText(x.homes_added)} added` : homesText(x.homes));
+const grossOf = (x: LotsHomes) => (x.homes_added ? `; ${homesText(x.homes)} in all, including the existing house` : "");
 const lotsText = (t: Trio) => `on ${formatCount(t.p50)} lots (${range(t)})`;
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
@@ -256,9 +260,9 @@ export function funnelView(o: {
   const hpl = b.homes_per_lot ? (b.homes_per_lot.min === b.homes_per_lot.max ? `${b.homes_per_lot.min} per lot` : `${b.homes_per_lot.min} to ${b.homes_per_lot.max} per lot`) : null;
   const unlocked: StageView = {
     id: "unlocked", ...STAGE_TEXT.unlocked, homes: b.unlocked.homes, observed: false, rows: [], src: `${f("/unlocked")} (${b.unlocked.source})`,
-    headline: notReached ? NOT_REACHED : homesText(b.unlocked.homes),
-    detail: notReached ? null : `${lotsText(b.unlocked.lots)}${hpl ? `; homes ${hpl}` : ""}`,
-    notes: [],
+    headline: notReached ? NOT_REACHED : headlineOf(b.unlocked),
+    detail: notReached ? null : `${lotsText(b.unlocked.lots)}${hpl ? `; homes ${hpl}` : ""}${grossOf(b.unlocked)}`,
+    notes: b.unlocked.note && !notReached ? [{ text: b.unlocked.note, src: `${f("/unlocked/note")}` }] : [],
   };
   const rows: StepRow[] = STEP_IDS.map((id) => {
     const s = b.fits.steps[id];
@@ -270,7 +274,7 @@ export function funnelView(o: {
   });
   const fits: StageView = {
     id: "fits", ...STAGE_TEXT.fits, homes: b.fits.homes, observed: false, rows, src: `${f("/fits")} (${b.fits.source})`,
-    headline: notReached ? NOT_REACHED : homesText(b.fits.homes), detail: notReached ? null : lotsText(b.fits.lots), notes: [],
+    headline: notReached ? NOT_REACHED : headlineOf(b.fits), detail: notReached ? null : `${lotsText(b.fits.lots)}${grossOf(b.fits)}`, notes: [],
   };
   const pm = pencilsPassed(o.pIndex) ? o.pArea.modelled?.bills[bill]?.settings[key] ?? null : null;
   const obs = o.pArea.observed;

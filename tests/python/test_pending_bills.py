@@ -77,10 +77,9 @@ def load(abbr: str) -> dict:
 
 
 def test_app_levers_parsed():
-    # D-387: the coming-later levers are now a subset of opt_out (group I), min_lot_size and single_stair (no workspace
-    # view yet) and fee_amount (live once its K1 comparison has run); every other lever is live.
+    # D-387, D-394: every lever is live except, until their workspace views exist, min_lot_size and single_stair.
     later = {k for k, s in APP_LEVERS.items() if s == "coming later"}
-    assert len(APP_LEVERS) >= 20 and later <= {"opt_out", "min_lot_size", "single_stair", "fee_amount"} and "opt_out" in later
+    assert len(APP_LEVERS) >= 20 and later <= {"min_lot_size", "single_stair"}
 
 
 @pytest.mark.parametrize("abbr", STATES)

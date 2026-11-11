@@ -9,7 +9,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { F5_OFFICIAL, LEVER_RUN_SETTINGS, PROCESS_DETACHED, commandFor, resolveLevers, type LeversFile, type Q, type Settings } from "../../app/lib/levers.ts";
+import { F5_OFFICIAL, LEVER_RUN_SETTINGS, PROCESS_DETACHED, commandFor, resolveLevers, separateLines, type LeversFile, type Q, type Settings } from "../../app/lib/levers.ts";
 import { ALL_RUNS, CHECK_RUNS, F5_GRID, F5_HELD_OUT } from "../../app/scripts/lever-grid.ts";
 
 const RUNS = process.env.GLASSBOX_LEVER_RUNS;
@@ -64,6 +64,21 @@ test("a hearing on every ADU type is refused; the tiers apply to HB 2185 only; a
   assert.equal(resolveLevers(f, "fees", { fee_amount: 60000 }).kind, pass ? "approximate" : "none");
 });
 
+test("the what-if lines of their own read their stored runs; an opt-out shows the three-seed spread", { skip }, async () => {
+  const f = await lv();
+  for (const [s, id, scen] of [[{ min_lot_size: "5000" }, "f5_min_lot_size_5000", "lot_size_cap_scenario"], [{ single_stair: "6" }, "f5_single_stair_6", "single_stair_scenario"]] as const) {
+    const [x] = separateLines(f, s as Settings);
+    assert.equal(x?.run, id);
+    const d = JSON.parse(readFileSync(join(RUNS!, "levers", id, "run_42.json"), "utf8")) as Record<string, { increment_vs_baseline: { five_year_total: T } }>;
+    const t = d[scen]!.increment_vs_baseline.five_year_total;
+    assert.deepEqual(x!.block.state.added_five_year.typical!.q, [t.p10, t.p50, t.p90]);
+  }
+  assert.deepEqual(separateLines(f, { min_lot_size: "none", single_stair: "off" }), []);
+  const r = resolveLevers(f, "middle", { opt_out: "floor", opt_out_share: 0.5 });
+  assert.equal(r.kind, "exact");
+  if (r.kind === "exact") { assert.equal(r.run, "f5_opt_floor_0p5_s1_current"); assert.deepEqual(r.seedSpread?.runs, [1, 2, 3].map((sd) => `f5_opt_floor_0p5_s${sd}_current`)); }
+});
+
 test("the reproduce command carries each lever's flag only away from official", () => {
   assert.doesNotMatch(commandFor("hb2185", {})!, /--max-stories|--parking-cap|--reach-population|--by-right/);
   assert.match(commandFor("hb2185", { max_stories: "4" })!, /--max-stories 4/);
@@ -74,4 +89,5 @@ test("the reproduce command carries each lever's flag only away from official", 
   assert.doesNotMatch(h, /--adu-headline/);
   assert.match(commandFor("fees", { fee_amount: 75000 })!, /--set fee_baseline_per_unit_usd=75000/);
   assert.doesNotMatch(commandFor("fees", { fee_amount: F5_OFFICIAL.fee_amount })!, /fee_baseline/);
+  assert.match(commandFor("middle", { opt_out: "no_floor", opt_out_share: 0.5 })!, /--opt-out no-floor --opt-out-share 0.5 --opt-out-seed 1/);
 });

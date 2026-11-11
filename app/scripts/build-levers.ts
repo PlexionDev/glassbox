@@ -51,10 +51,13 @@ function f5ScenariosOf(id: string): string[] {
   if (id.startsWith("f5_parking_cap_")) return id.endsWith("_hb2185") ? ["missing_middle_benchmark", "parking_benchmark"] : ["parking_benchmark"];
   if (id.startsWith("f5_hearing_") || id.startsWith("f5_local_review_")) return ["adu_benchmark", "missing_middle_benchmark"];
   if (/^f5_reach_\d+_current$/.test(id) || id === "f5_reach_counties_example_current") return ["missing_middle_benchmark", "fee_benchmark", "parking_benchmark", "adu_benchmark"];
+  if (id.startsWith("f5_opt_")) return id.endsWith("_current") ? ["missing_middle_benchmark", "fee_benchmark", "parking_benchmark", "adu_benchmark"] : id.endsWith("_hb2185") ? ["missing_middle_benchmark"] : ["adu_all_types", "adu_benchmark"];
   if (/_hb2185$/.test(id)) return ["missing_middle_benchmark"];
   if (id.startsWith("f5_tod_stops_")) return ["tod_benchmark"];
   if (id.startsWith("f5_fee_amount_")) return ["fee_benchmark"];
-  return []; // min_lot_size and single_stair: separate lines with no workspace view yet; every scenario must stay official
+  if (id.startsWith("f5_min_lot_size_")) return ["lot_size_cap_scenario"];
+  if (id.startsWith("f5_single_stair_")) return ["single_stair_scenario"];
+  return [];
 }
 /** The official run whose other scenarios a lever run must leave unchanged. */
 function officialOf(r: GridRun): string {
@@ -97,7 +100,9 @@ export function buildLevers(outputsDir: string, opts: { checkPublished?: boolean
   };
   const Y = "/yearly_outputs";
   const econ = (e: Economy) => `${Y}/economies/conditions/${e}`;
-  const scenPtr = (doc: Json, s: string) => s === "adu_all_types" ? "/adu_all_types_scenario" : `/scenarios/${(doc.scenarios as Json[]).findIndex((x) => x.scenario === s)}`;
+  // D-394: the what-if lines of their own are top-level blocks with no economy or yearly figures (five-year, typical only)
+  const OWN_LINE = new Set(["lot_size_cap_scenario", "single_stair_scenario"]);
+  const scenPtr = (doc: Json, s: string) => s === "adu_all_types" ? "/adu_all_types_scenario" : OWN_LINE.has(s) ? `/${s}` : `/scenarios/${(doc.scenarios as Json[]).findIndex((x) => x.scenario === s)}`;
 
   const blocks: LeversFile["blocks"] = {};
   for (const r of ALL_RUNS) {
@@ -106,6 +111,18 @@ export function buildLevers(outputsDir: string, opts: { checkPublished?: boolean
     for (const s of scenariosOf(r)) {
       const sp = scenPtr(doc, s);
       const ys = (e: Economy) => `${econ(e)}/scenarios/${s}`;
+      if (OWN_LINE.has(s)) {
+        const state: LeverBlock["state"] = { added_by_year: {}, with_policy_by_year: {}, added_five_year: { typical: cite(r.id, `${sp}/increment_vs_baseline/five_year_total`) }, with_policy_five_year: {} };
+        const counties: Record<string, LeverCite> = {};
+        (pointer(doc, `${sp}/counties`) as Json[]).forEach((c, i) => { counties[String(c.geoid)] = cite(r.id, `${sp}/counties/${i}/five_year_total`)!; });
+        const districts: LeverBlock["districts"] = { house: {}, senate: {} };
+        for (const [ch, side] of [["house", "lower"], ["senate", "upper"]] as const) ((doc.district_increments as Json)[side] as Json[]).forEach((d, i) => {
+          const h = (d.homes_added_five_year as Json)?.[s] as { reached: boolean } | undefined;
+          if (h) districts[ch][String(d.district)] = { reached: h.reached, added: cite(r.id, `/district_increments/${side}/${i}/homes_added_five_year/${s}/homes_added_five_year`)! };
+        });
+        blocks[r.id]![s] = { state, counties, districts };
+        continue;
+      }
       const state: LeverBlock["state"] = {
         added_by_year: Object.fromEntries(ECON.map((e) => [e, cite(r.id, `${ys(e)}/added_by_year`)])),
         with_policy_by_year: Object.fromEntries(ECON.map((e) => [e, cite(r.id, `${ys(e)}/with_reform_by_year`)])),
@@ -140,7 +157,7 @@ export function buildLevers(outputsDir: string, opts: { checkPublished?: boolean
     if (o === r.id) continue;
     const d = docs[r.id]!, od = docs[o]!;
     // leaving places out applies to every lot- and cost-based scenario of the run (its excluded_places.applies_to)
-    const own = new Set([...scenariosOf(r), ...(r.id === "adu_reach_out_noclock" || r.id.startsWith("f5_reach_") ? ((d.excluded_places as Json).applies_to as string[]) : [])]);
+    const own = new Set([...scenariosOf(r), ...(r.id === "adu_reach_out_noclock" || r.id.startsWith("f5_reach_") || r.id.startsWith("f5_opt_") ? ((d.excluded_places as Json).applies_to as string[]) : [])]);
     for (const s of (d.scenarios as Json[]).map((x) => String(x.scenario))) {
       if (own.has(s)) continue;
       const x = pointer(d, `${scenPtr(d, s)}/increment_vs_baseline/five_year_total`);
@@ -201,7 +218,7 @@ export function emulatorError(f: Pick<LeversFile, "runs" | "blocks" | "held_out"
   for (const h of f.held_out) {
     const rec = f.runs[h]!;
     // D-387: the F5 sliders (fee level, hearing odds, review premium) interpolate at the held-out run's other settings.
-    const f5 = Object.entries(rec.settings).find(([k]) => ["fee_amount", "relief_odds", "design_premium"].includes(k)) as [string, number] | undefined;
+    const f5 = Object.entries(rec.settings).find(([k]) => ["fee_amount", "relief_odds", "design_premium", "opt_out_share"].includes(k)) as [string, number] | undefined;
     const [lever, value] = f5 ?? Object.entries(rec.settings).find(([k]) => ["fee_cut", "tod_radius", "adu_min_size"].includes(k))! as [string, number];
     const base = f5 ? Object.fromEntries(Object.entries(rec.settings).filter(([k]) => k !== lever)) : undefined;
     for (const [scen, full] of Object.entries(f.blocks[h]!)) {

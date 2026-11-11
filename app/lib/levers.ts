@@ -62,11 +62,21 @@ export interface Settings {
   /** Objective design standards (official) or local case-by-case review [--design-standards], with its cost premium [--design-premium]. */
   design_standards?: "objective" | "local_review";
   design_premium?: number;
+  /** D-388 local opt-out [--opt-out]: none (official), no floor, or a floor; the share of reached lots in towns that opt
+   *  out [--opt-out-share, 0 to 0.7]; the selection seed of the stored run [--opt-out-seed] (1 is shown, 2 and 3 give the spread). */
+  opt_out?: "none" | "no_floor" | "floor";
+  opt_out_share?: number;
+  opt_out_seed?: number;
+  /** D-394: what-if lines of their own, never added to a headline: a statewide cap on minimum lot size (sq ft) and
+   *  single-stair buildings allowed to a height (stories) [--lot-size-cap pa_cap_*, --single-stair pa_whatif_*]. */
+  min_lot_size?: "none" | "3000" | "5000" | "10000";
+  single_stair?: "off" | "4" | "5" | "6";
 }
 /** D-387: the official value of each F5 lever; a stored run that records no value for one was made at this value. */
 export const F5_OFFICIAL: Settings = {
   adu_per_lot: "1", owner_occupancy: "barred", setbacks: "local", max_stories: "3", parking_per_home: "0", fee_amount: 50000,
   reach_population: "statewide", tod_frequency: "15", by_right: "by_right", relief_odds: 0.8, design_standards: "objective", design_premium: 0.02,
+  opt_out: "none", opt_out_share: 0.25, opt_out_seed: 1, min_lot_size: "none", single_stair: "off",
 };
 /** Evidence labels the register asks for beside a result moved by these levers (D-373 M11; D-383). */
 export const ASSUMPTION_DRIVEN = "assumption-driven: shows direction, not size";
@@ -131,28 +141,35 @@ function F5_RUN_SETTINGS(): Record<string, Settings> {
     out[`f5_reach_${n}_hb2185`] = { ...mm.hb2185, reach_population: n };
   }
   out.f5_reach_hb2185_ds0_hb2185 = { ...mm.hb2185, reach_population: "hb2185" };
-  for (const n of [3000, 5000, 10000]) out[`f5_min_lot_size_${n}`] = {};
-  for (const n of [4, 5, 6]) out[`f5_single_stair_${n}`] = {};
+  for (const n of ["3000", "5000", "10000"] as const) out[`f5_min_lot_size_${n}`] = { min_lot_size: n };
+  for (const n of ["4", "5", "6"] as const) out[`f5_single_stair_${n}`] = { single_stair: n };
   for (const x of ["rail", "10", "20", "30"] as const) out[`f5_tod_stops_${x}`] = { tod_radius: 0.5, tod_frequency: x };
   for (const x of [0, 10000, 25000, 37500, 62500, 75000, 87500, 100000]) out[`f5_fee_amount_${x}`] = { fee_cut: 0.5, fee_amount: x };
+  const optBases: [string, Settings][] = [["current", { ...MM(6, "required"), fee_cut: 0.5, tod_radius: 0.5, fee_amount: 50000 }], ["hb2186", adu.hb2186], ["sb1346", adu.sb1346], ["hb2185", mm.hb2185]];
+  for (const [base, st] of optBases) for (const m of ["no_floor", "floor"] as const) {
+    for (const x of [0.25, 0.5, 0.7]) for (const sd of [1, 2, 3]) out[`f5_opt_${m}_${tag(x)}_s${sd}_${base}`] = { ...st, opt_out: m, opt_out_share: x, opt_out_seed: sd };
+    for (const x of [0.125, 0.375]) out[`f5_opt_${m}_${tag(x)}_s1_${base}`] = { ...st, opt_out: m, opt_out_share: x, opt_out_seed: 1 };
+  }
   return out;
 }
 
 type Family = "adu" | "mm" | "fee" | "tod" | "parking";
 export interface PolicyLevers { family: Family | null; scenario: string; official: Settings; levers: LeverId[] }
 /** Each workspace policy's levers and official settings (the bill text or the contest benchmark definition). */
-const F5_ADU: LeverId[] = ["adu_per_lot", "owner_occupancy", "setbacks", "by_right", "relief_odds", "design_standards", "design_premium", "reach_population"];
-const F5_MM: LeverId[] = ["max_stories", "by_right", "relief_odds", "design_standards", "design_premium", "reach_population"];
+const F5_ADU: LeverId[] = ["adu_per_lot", "owner_occupancy", "setbacks", "by_right", "relief_odds", "design_standards", "design_premium", "reach_population", "opt_out", "opt_out_share"];
+const F5_MM: LeverId[] = ["max_stories", "by_right", "relief_odds", "design_standards", "design_premium", "reach_population", "opt_out", "opt_out_share"];
 const off = (ks: LeverId[]): Settings => Object.fromEntries(ks.map((k) => [k, F5_OFFICIAL[k]])) as Settings;
 export const POLICY_LEVERS: Partial<Record<PolicyId, PolicyLevers>> = {
   hb2186: { family: "adu", scenario: "adu_all_types", official: { ...ADU(600, "covered", "off"), adu_types: "all", ...off(F5_ADU) }, levers: ["adu_types", "adu_min_size", "adu_reach", "adu_clock", ...F5_ADU] },
   sb1346: { family: "adu", scenario: "adu_all_types", official: { ...ADU(600, "excluded", "on"), adu_types: "all", ...off(F5_ADU) }, levers: ["adu_types", "adu_min_size", "adu_reach", "adu_clock", ...F5_ADU] },
   hb2185: { family: "mm", scenario: "missing_middle_benchmark", official: { ...MM(4, "none"), ...off([...F5_MM, "parking_per_home"]) }, levers: ["homes_per_lot", "mm_parking", ...F5_MM, "parking_per_home"] },
   middle: { family: "mm", scenario: "missing_middle_benchmark", official: { ...MM(6, "required"), ...off(F5_MM) }, levers: ["homes_per_lot", "mm_parking", ...F5_MM] },
-  fees: { family: "fee", scenario: "fee_benchmark", official: { fee_cut: 0.5, ...off(["fee_amount", "reach_population"]) }, levers: ["fee_cut", "fee_amount", "reach_population"] },
+  fees: { family: "fee", scenario: "fee_benchmark", official: { fee_cut: 0.5, ...off(["fee_amount", "reach_population", "opt_out", "opt_out_share"]) }, levers: ["fee_cut", "fee_amount", "reach_population", "opt_out", "opt_out_share"] },
   fees_documented: { family: "fee", scenario: "fee_companion_documented_fees", official: { fee_cut: 0.5 }, levers: ["fee_cut"] },
   tod: { family: "tod", scenario: "tod_benchmark", official: { tod_radius: 0.5, ...off(["tod_frequency"]) }, levers: ["tod_radius", "tod_frequency"] },
-  hb2155: { family: "parking", scenario: "parking_benchmark", official: off(["parking_per_home", "reach_population"]), levers: ["parking_per_home", "reach_population"] },
+  // D-394: current law carries the two what-if lines of their own (no bill sets either in Pennsylvania)
+  current: { family: null, scenario: "current", official: { min_lot_size: "none", single_stair: "off" }, levers: ["min_lot_size", "single_stair"] },
+  hb2155: { family: "parking", scenario: "parking_benchmark", official: off(["parking_per_home", "reach_population", "opt_out", "opt_out_share"]), levers: ["parking_per_home", "reach_population", "opt_out", "opt_out_share"] },
 };
 
 // ---------------------------------------------------------------- the lever list (spec Section 7)
@@ -203,14 +220,18 @@ export const LEVER_GROUPS: LeverDef[] = [
     control: { lever: "max_stories", kind: "choice", options: [{ value: "1", label: "1 story" }, { value: "2", label: "2 stories" }, { value: "3", label: "3 stories" }, { value: "4", label: "4 stories" }] },
     source: "Contest missing-middle definition: 3 stories", evidence: `${ASSUMPTION_DRIVEN}`,
     caveat: "Whether a building fits rests on an assumed coverage limit and typical lot, with homes sized at the published gross floor area; Pennsylvania's local height and coverage rules were not surveyed. Results are relative to the 3-story official fit. Bias: unknown. Why 4 stories gives the same result as 3: on the typical lot a fourth story adds well under 1% more homes per building (the building's size is capped by the homes allowed per lot), while it adds about 13% to hard cost (a structural premium and a second stair), so no county takes the taller form and the 3-story figures stand." },
-  { id: "min_lot_size", group: "What's allowed", label: "Minimum lot size", plain: "The smallest lot a home may sit on.", status: "coming later", source: "No Pennsylvania bill in the library sets one", evidence: "untested",
-    why: "Full model runs at 3,000, 5,000 and 10,000 sq ft exist and pass their checks (D-387), but the result is a separate lot-size line and the workspace has no view for it yet (no model change needed).", modelChange: false },
+  { id: "min_lot_size", group: "What's allowed", label: "Minimum lot size", plain: "A statewide cap on the smallest lot a home may sit on, for lot splits and new subdivisions. Shown as its own line, never added to a headline.", status: "live",
+    control: { lever: "min_lot_size", kind: "choice", options: [{ value: "none", label: "No cap (current law)" }, { value: "3000", label: "3,000 sq ft" }, { value: "5000", label: "5,000 sq ft" }, { value: "10000", label: "10,000 sq ft" }] },
+    source: "No Pennsylvania bill in the library sets one (what-if)", evidence: "limited evidence: the split mechanism was tuned on one place, Houston",
+    caveat: "No Pennsylvania bill sets a lot-size cap; the setting is a what-if. The split mechanism was tuned on one place, Houston (T5), six of its parameters come from that case, and its split-rate prior pools published counts that include Houston; Pennsylvania's sewer limits and subdivision review are carried only as assumed shares. The new-subdivision channel has no binding share, a likely upward bias. Bias: over." },
   { id: "setbacks", group: "What's allowed", label: "Setbacks and lot coverage", plain: "How close an ADU may sit to the side and rear lot lines. Smaller setbacks let more lots fit an ADU.", status: "live",
     control: { lever: "setbacks", kind: "choice", options: [{ value: "local", label: "Local rules" }, { value: "bill_4ft", label: "4 ft side and rear (HB 2186, SB 1346)" }, { value: "none", label: "No side or rear setback" }] },
     source: "Local rules (contest definition: assumed not to bind); HB 2186 § 6305(6) and SB 1346 § 603.2(h): at most 4 ft", evidence: `${ASSUMPTION_DRIVEN}`,
     caveat: "The bills' 4-foot cap on ADU side and rear setbacks opens a lot only where an ADU setback is the binding dimension; where the house's width and its own side setbacks bind, as at central values, the cap changes nothing. Smallest usable lot sizes come from assumed footprints, setbacks and lot shapes, and lot areas inside a size bin are assumed log-uniform. California's reference keeps its official room share. Bias: unknown." },
-  { id: "single_stair", group: "What's allowed", label: "Single-stair buildings", plain: "Small apartment buildings with one stairway.", status: "coming later", source: "Modeled for New Hampshire's SB 282 (cost saving only)", evidence: "untested",
-    why: "Full model runs at 4, 5 and 6 stories exist for Pennsylvania what-if rows and pass their checks (D-387), but the result is a separate single-stair line and the workspace has no view for it yet (no model change needed).", modelChange: false },
+  { id: "single_stair", group: "What's allowed", label: "Single-stair buildings", plain: "Small apartment buildings with one stairway, allowed up to a height. Shown as its own line, never added to a headline.", status: "live",
+    control: { lever: "single_stair", kind: "choice", options: [{ value: "off", label: "Off (three stories, today's code)" }, { value: "4", label: "Up to 4 stories" }, { value: "5", label: "Up to 5 stories" }, { value: "6", label: "Up to 6 stories" }] },
+    source: "No Pennsylvania single-stair bill in the library (what-if); the terms of New Hampshire's SB 282 and Montana's SB 213", evidence: "untested: no past single-stair reform scored",
+    caveat: "Pennsylvania has no single-stair bill in the library; the setting is a what-if. The headline is the cost channel only; the small-lot channel is a possible additional effect, shown apart and never added. Bias: unknown." },
   { id: "mm_parking", group: "Costs and requirements", label: "Parking minimums for these homes", plain: "Whether towns may still require parking spaces for duplexes to sixplexes. Without a minimum, builders still add the spaces lenders and tenants want.", status: "live",
     control: { lever: "mm_parking", kind: "choice", options: [{ value: "required", label: "Current minimums stay" }, { value: "none", label: "No parking minimum" }] },
     source: "HB 2185: no parking minimums; contest missing-middle definition: current rules", evidence: `${DISAGREES_WITH_EVIDENCE} (with no parking minimum); limited evidence: the parking response comes from Buffalo and Seattle studies`,
@@ -247,8 +268,13 @@ export const LEVER_GROUPS: LeverDef[] = [
     control: { lever: "tod_frequency", kind: "choice", options: [{ value: "rail", label: "Rail only" }, { value: "10", label: "Every 10 minutes" }, { value: "15", label: "Every 15 minutes" }, { value: "20", label: "Every 20 minutes" }, { value: "30", label: "Every 30 minutes" }] },
     source: "Rail stops and buses every 15 minutes or better (California PRC 21155(b))", evidence: DISAGREES_WITH_EVIDENCE,
     caveat: "Five studies of upzonings near transit and in high-income areas found added homes over about five years of 0 to 4.5% of the homes already there, with a median of 2.4%. The model's middle 80% of outcomes in Pennsylvania is about 0.5% to 2.4% of station-area homes, below that median and narrower than the studies' spread, so TOD results likely run low; the assumption is not re-tuned. Looser frequency rules add bus stops whose areas take a rate measured mostly around rail and citywide upzonings; Los Angeles's bus-defined incentive areas showed no permitted-home effect. Bias: over. SEPTA and Pittsburgh Regional Transit bus feeds are excluded under their terms; in Pennsylvania rail only, 10 and 15 minutes give the same result, and looser settings add stops in smaller systems only." },
-  { id: "opt_out", group: "Where it applies", label: "Local opt-out and the floor clause", plain: "Whether towns may opt out, and the minimum they must allow.", status: "coming later", source: "Not in the library bills as read", evidence: "untested",
-    why: "Needs a model change.", modelChange: true },
+  { id: "opt_out", group: "Where it applies", label: "Local opt-out and the floor clause", plain: "Whether towns may opt out, and whether an opted-out town must still allow a minimum share (the floor clause). Whole towns opt out; towns that restrict ADUs today are assumed more likely to.", status: "live",
+    control: { lever: "opt_out", kind: "choice", options: [{ value: "none", label: "No opt-out" }, { value: "no_floor", label: "Opt-out, no floor" }, { value: "floor", label: "Opt-out with a floor (20%)" }] },
+    source: "Not in the library bills as read (no opt-out)", evidence: ASSUMPTION_DRIVEN,
+    caveat: "How many towns opt out, and which, is assumed and set by the user; the result moves almost one for one with that share. The range shown does not include which towns opt out: the towns are one seeded choice, and the spread across three such choices is shown beside the result. Bias: unknown: if large suburban towns opt out first, the result runs high; if small towns do, low." },
+  { id: "opt_out_share", group: "Where it applies", label: "Share of lots in towns that opt out", plain: "The share of the reached single-family lots that lie in towns that opt out (only with an opt-out).", status: "live",
+    control: { lever: "opt_out_share", kind: "slider", min: 0, max: 0.7, step: 0.025, unit: "", format: pct },
+    source: "A user setting (register range 0 to 0.7, central 0.25)", evidence: ASSUMPTION_DRIVEN },
   { id: "by_right", group: "Process", label: "By right or a relief path", plain: "Whether approval is automatic or needs a hearing; a hearing adds months, deters some owners and approves a share of applications.", status: "live",
     control: { lever: "by_right", kind: "choice", options: [{ value: "by_right", label: "By right" }, { value: "hearing", label: "Hearing" }] },
     source: "Library bills: by right", evidence: `${ASSUMPTION_DRIVEN}`,
@@ -329,20 +355,22 @@ export function leversQuery(policy: PolicyId, user: Settings): string {
 
 // ---------------------------------------------------------------- resolving settings to stored runs
 
-const SLIDERS: LeverId[] = ["fee_cut", "tod_radius", "adu_min_size", "fee_amount", "relief_odds", "design_premium"];
+const SLIDERS: LeverId[] = ["fee_cut", "tod_radius", "adu_min_size", "fee_amount", "relief_odds", "design_premium", "opt_out_share"];
 /** D-387: sliders whose straight line is shown only when both emulator thresholds pass at every held-out setting
  *  (register: one tenth of the statewide P10 to P90 width; one fifth of a county's width where its P90 exceeds 10). */
-const GATED: LeverId[] = ["fee_amount", "relief_odds", "design_premium"];
+const GATED: LeverId[] = ["fee_amount", "relief_odds", "design_premium", "opt_out_share"];
 const near = (x: number, y: number) => Math.abs(x - y) < 1e-9;
 /** The settings that pick a stored run for a family (the ADU kinds lever reads another scenario of the same run). */
 function runKey(family: Family, s: Settings): Settings {
   const pick = (ks: LeverId[]) => Object.fromEntries(ks.filter((k) => s[k] !== undefined).map((k) => [k, s[k]])) as Settings;
   // the hearing odds and the review premium count only with their own setting on
-  const process = { ...pick(["by_right", "design_standards"]), ...(s.by_right === "hearing" ? pick(["relief_odds"]) : {}), ...(s.design_standards === "local_review" ? pick(["design_premium"]) : {}) };
+  // D-388: the opt-out keys count only with an opt-out (the seed picks the stored run; 1 is the one shown)
+  const opt = s.opt_out && s.opt_out !== "none" ? { opt_out: s.opt_out, opt_out_share: s.opt_out_share ?? F5_OFFICIAL.opt_out_share, opt_out_seed: s.opt_out_seed ?? 1 } : pick(["opt_out"]);
+  const process = { ...opt, ...pick(["by_right", "design_standards"]), ...(s.by_right === "hearing" ? pick(["relief_odds"]) : {}), ...(s.design_standards === "local_review" ? pick(["design_premium"]) : {}) };
   if (family === "adu") return { adu_min_size: s.adu_min_size, adu_reach: s.adu_reach, adu_clock: s.adu_clock, ...pick(["adu_per_lot", "owner_occupancy", "setbacks", "reach_population"]), ...process };
   if (family === "mm") return { homes_per_lot: s.homes_per_lot, mm_parking: s.mm_parking, ...pick(["max_stories", "reach_population"]), ...(s.mm_parking === "none" ? pick(["parking_per_home"]) : {}), ...process };
-  if (family === "fee") return { fee_cut: s.fee_cut, ...pick(["fee_amount", "reach_population"]) };
-  if (family === "parking") return { ...pick(["parking_per_home", "reach_population"]) };
+  if (family === "fee") return { fee_cut: s.fee_cut, ...pick(["fee_amount", "reach_population"]), ...opt };
+  if (family === "parking") return { ...pick(["parking_per_home", "reach_population"]), ...opt };
   return { tod_radius: s.tod_radius, ...pick(["tod_frequency"]) };
 }
 function matches(rec: Settings, want: Settings): boolean {
@@ -395,7 +423,7 @@ export const PROCESS_DETACHED = "A hearing or local design review is modelled on
 export const CLOCK_REACH = "The 14-day deadline is SB 1346's clause. It amends the Municipalities Planning Code, which is read as not reaching Philadelphia and Pittsburgh, so the model runs it only with those two cities not covered. Set \"Philadelphia and Pittsburgh covered\" to \"Not covered\" to see it.";
 export type Resolved =
   | { kind: "official" }
-  | { kind: "exact"; run: string; scenario: string; block: LeverBlock }
+  | { kind: "exact"; run: string; scenario: string; block: LeverBlock; /** D-388: the statewide P50 at the three selection seeds (seed 1 shown) */ seedSpread?: { p50: number[]; runs: string[] } }
   | { kind: "approximate"; lever: LeverId; value: number; scenario: string; estimate: Estimate; error: LeversFile["emulator"][string] | null; nearest: { run: string; value: number }[] }
   | { kind: "none"; reason: string };
 
@@ -409,7 +437,15 @@ export function resolveLevers(f: LeversFile, policy: PolicyId, user: Settings): 
   if (p.family === "adu" && s.adu_clock === "on" && s.adu_reach === "covered") return { kind: "none", reason: CLOCK_REACH };
   if (s.reach_population === "hb2185" && policy !== "hb2185") return { kind: "none", reason: "HB 2185 section 602(d)'s tiers are that bill's own reach; they apply to HB 2185 only." };
   const run = findRun(f, p.family, s, { scenario });
-  if (run && f.blocks[run]?.[scenario]) return { kind: "exact", run, scenario, block: f.blocks[run]![scenario]! };
+  if (run && f.blocks[run]?.[scenario]) {
+    const block = f.blocks[run]![scenario]!;
+    if (s.opt_out && s.opt_out !== "none") {
+      const seeds = [1, 2, 3].map((sd) => findRun(f, p.family!, { ...s, opt_out_seed: sd }, { scenario })).filter((x): x is string => !!x);
+      const p50 = seeds.map((id) => ((f.blocks[id]![scenario]!.state.added_five_year.typical!.q as Q)[1]));
+      return { kind: "exact", run, scenario, block, ...(seeds.length === 3 ? { seedSpread: { p50, runs: seeds } } : {}) };
+    }
+    return { kind: "exact", run, scenario, block };
+  }
   const slider = SLIDERS.find((k) => k in runKey(p.family!, s) && s[k] !== p.official[k]) ?? SLIDERS.find((k) => k in runKey(p.family!, s));
   if (slider) {
     const others = { ...s, [slider]: p.official[slider] } as Settings;
@@ -464,6 +500,23 @@ export function overlayWorkspace(w: WorkspaceFile, f: LeversFile, policy: Policy
   return out;
 }
 
+/** D-394: the what-if lines of their own (min_lot_size, single_stair): the stored full run at the setting, statewide
+ *  and by county, never added to a headline. Null at the official setting or with no stored run. */
+export const SEPARATE_LINES: { lever: "min_lot_size" | "single_stair"; scenario: string; run: (v: string) => string; label: (v: string) => string }[] = [
+  { lever: "min_lot_size", scenario: "lot_size_cap_scenario", run: (v) => `f5_min_lot_size_${v}`, label: (v) => `Minimum lot size capped at ${Number(v).toLocaleString("en-US")} sq ft (what-if)` },
+  { lever: "single_stair", scenario: "single_stair_scenario", run: (v) => `f5_single_stair_${v}`, label: (v) => `Single-stair buildings allowed to ${v} stories (what-if)` },
+];
+export function separateLines(f: Pick<LeversFile, "runs" | "blocks">, user: Settings): { lever: string; label: string; run: string; block: LeverBlock }[] {
+  const out: { lever: string; label: string; run: string; block: LeverBlock }[] = [];
+  for (const l of SEPARATE_LINES) {
+    const v = user[l.lever];
+    if (!v || v === F5_OFFICIAL[l.lever]) continue;
+    const id = l.run(v), block = f.blocks[id]?.[l.scenario];
+    if (f.runs[id] && block) out.push({ lever: l.lever, label: l.label(v), run: id, block });
+  }
+  return out;
+}
+
 /** The plain line that marks a changed result everywhere it appears. */
 export const YOUR_ASSUMPTIONS = "Your assumptions";
 export function resultLabel(r: Resolved): string {
@@ -508,6 +561,11 @@ export function commandFor(policy: PolicyId, user: Settings): string | null {
   flag("by_right", "by-right");
   if (s.by_right === "hearing") f.push(`--relief-odds ${s.relief_odds ?? F5_OFFICIAL.relief_odds}`);
   flag("design_standards", "design-standards");
+  if (s.opt_out && s.opt_out !== "none") {
+    f.push(`--opt-out ${s.opt_out.replace("_", "-")}`);
+    if (s.opt_out_share !== undefined && s.opt_out_share !== F5_OFFICIAL.opt_out_share) f.push(`--opt-out-share ${s.opt_out_share}`);
+    f.push(`--opt-out-seed ${s.opt_out_seed ?? 1}`);
+  }
   if (s.design_standards === "local_review") f.push(`--design-premium ${s.design_premium ?? F5_OFFICIAL.design_premium}`);
   return `make setup && make data-live && node cli/run.ts ${f.join(" ")}`;
 }
