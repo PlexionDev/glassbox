@@ -46,6 +46,7 @@ def test_residential_clause_rules():
 def test_mn_county_code_is_the_alphabetical_number():
     assert C.county_value("MN", "27001", ["01", "02"]) == "01" and C.county_value("MN", "27171", ["86"]) == "86"
     assert C.county_value("NC", "37001") == "37001"
+    assert C.county_value("MN", "27001", ["27001", "27003"]) == "27001"  # the layer's value list holds the 5-digit FIPS (read 2026-11-11)
 
 
 def test_score_refuses_without_the_scoring_unlock(tmp_path):

@@ -23,7 +23,8 @@ Rules (fixed before any count, D-391): the residential clause is the use field's
         for one dwelling (single family, one unit, a detached house) and none that name two or more units, apartments,
         condominiums, townhouses, mobile or manufactured homes, seasonal or recreational use, vacant or unimproved land,
         farms, or commercial, industrial, exempt or public use. MN: area acres_poly, use useclass1, county co_code
-        (MN county code k is FIPS 27 + (2k - 1), the state's alphabetical numbering); NC: area gisacres, use parusedesc,
+        (MN county code k is FIPS 27 + (2k - 1), the state's alphabetical numbering, or the 5-digit FIPS where the
+        field's value list holds that form; the distinct-values read of 2026-11-11 holds the 5-digit FIPS); NC: area gisacres, use parusedesc,
         county stcntyfips. The use field's value list is the one input still to read (one distinct-values query per
         layer, through the guard, no counts, recorded before the dry run that precedes scoring).
 Usage:  uv run --frozen python tools/f2_room_counts.py codemap --state MN --metadata META.json --values VALUES.json
@@ -95,12 +96,13 @@ def residential_values(values: list[str]) -> tuple[list[str], list[str]]:
 
 
 def county_value(state: str, geoid: str, county_values: list[str] | None = None) -> str:
-    """The county field's value for a county FIPS (MN: co_code k with 27 + (2k - 1); NC: the 5-digit FIPS)."""
+    """The county field's value for a county FIPS (MN: co_code k with 27 + (2k - 1), or the 5-digit FIPS where the
+    field's value list holds that form, as the 2026-11-11 read showed; NC: the 5-digit FIPS)."""
     form = LAYERS[state]["county_form"]
     if form == "fips5":
         return geoid
     k = (int(geoid[2:]) + 1) // 2
-    cands = list(dict.fromkeys([f"{k}", f"{k:02d}", f"{k:03d}"]))
+    cands = list(dict.fromkeys([f"{k}", f"{k:02d}", f"{k:03d}", geoid]))
     if county_values is not None:
         hit = [c for c in cands if c in county_values]
         if len(hit) != 1:

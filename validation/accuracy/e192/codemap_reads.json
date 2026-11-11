@@ -1,0 +1,63 @@
+{
+ "what": "E-192 code-map inputs (coordinator ruling, 2026-11-11): each layer's metadata and the distinct values of its use field (and MN's county code and name), read through the guard with returnDistinctValues and no count, statistic or record field; release archive off",
+ "reads": [
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1?f=json",
+   "utc": "2026-11-11T05:27:57Z",
+   "bytes": 22819,
+   "sha256": "00860a8ed84d09a01301c2ba3d25f9a6d22d4307fa6ca202abd622ca04e1c0b0"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=1%3D1&outFields=useclass1&returnDistinctValues=true&returnGeometry=false&f=json",
+   "utc": "2026-11-11T05:28:55Z",
+   "bytes": 92062,
+   "sha256": "714d5f2c11e96f3844e92b3324921e7b3e3fef39bf98e70dbaded4d27f2c517d"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=1%3D1&outFields=co_code%2Cco_name&returnDistinctValues=true&returnGeometry=false&f=json",
+   "utc": "2026-11-11T05:29:56Z",
+   "bytes": 118,
+   "sha256": "f694c9ce12394ccd4d4fdda300ae8ab6480bf7c3a5fbfac508786ad4cb7fd615",
+   "error": {
+    "code": 503,
+    "message": "Error handling service request :Wait timeout for the request exceeded.",
+    "details": []
+   }
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+IN+%28%271%27%2C+%2701%27%2C+%27001%27%29&outFields=co_code%2Cco_name&returnDistinctValues=true&returnGeometry=false&f=json",
+   "utc": "2026-11-11T05:31:31Z",
+   "bytes": 159,
+   "sha256": "f0f0a3a2ca87b77ed0bb3e1a5f8491ce7e4e690a0115d683b237b2427bbd0b91"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+IN+%28%272%27%2C+%2702%27%2C+%27002%27%29&outFields=co_code%2Cco_name&returnDistinctValues=true&returnGeometry=false&f=json",
+   "utc": "2026-11-11T05:32:31Z",
+   "bytes": 118,
+   "sha256": "f694c9ce12394ccd4d4fdda300ae8ab6480bf7c3a5fbfac508786ad4cb7fd615",
+   "error": {
+    "code": 503,
+    "message": "Error handling service request :Wait timeout for the request exceeded.",
+    "details": []
+   }
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=1%3D1&outFields=co_code%2Cco_name&returnDistinctValues=true&returnGeometry=false&f=json",
+   "utc": "2026-11-11T05:33:35Z",
+   "bytes": 3582,
+   "sha256": "2ba4b37106d6de83664d79117a6ca4c2de5f38cba8116c5f412a5a532d7798bf"
+  },
+  {
+   "url": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1?f=json",
+   "utc": "2026-11-11T05:33:36Z",
+   "bytes": 12387,
+   "sha256": "56ccc00d331c835c3ce13f700c9b29e4d6aaf7af715dc2c8172b9c67d2a77e63"
+  },
+  {
+   "url": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1/query?where=1%3D1&outFields=parusedesc&returnDistinctValues=true&returnGeometry=false&f=json",
+   "utc": "2026-11-11T05:33:41Z",
+   "bytes": 230917,
+   "sha256": "198cbd3b0341d1354491ddf2a28724b847a4ce7dd5cf8975d2291d24a5618590"
+  }
+ ]
+}
