@@ -109,7 +109,7 @@
         },
         "id": {
           "type": "string",
-          "pattern": "^(42|42[0-9]{3}|[0-9]{3}|42[0-9]{8})$",
+          "pattern": "^(42|33|(42|33)[0-9]{3}|[0-9]{3}|(42|33)[0-9]{8})$",
           "description": "state 42; county 5-digit FIPS; House and Senate 3-digit district (zero padded); municipality 10-digit state+county+county subdivision code (as app/public/bundles/pa/places/municipality)."
         },
         "name": {

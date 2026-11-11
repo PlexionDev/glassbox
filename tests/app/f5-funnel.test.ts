@@ -609,3 +609,18 @@ test("fee and parking policies: no funnel, said plainly (they unlock no lots); t
     assert.ok(p.ok, policy);
   }
 });
+
+test("New Hampshire's observed Pencils files (after D-402) validate against the app schemas; floterial districts carry their plain line", () => {
+  const dir = join(ROOT, "app/public/bundles/nh/pencils");
+  if (!existsSync(join(dir, "index.json"))) return;
+  assert.deepEqual(validate(J(join(dir, "index.json")), loadSchema("pencils-index.schema.json"), "pencils-index.schema.json"), []);
+  let n = 0, fl = 0;
+  for (const k of ["state", "county", "house", "senate", "municipality"]) for (const f of readdirSync(join(dir, k))) {
+    const x = J(join(dir, k, f)) as { floterial?: boolean; observed: { office_note?: string } };
+    assert.deepEqual(validate(x, loadSchema("pencils-area.schema.json"), "pencils-area.schema.json"), [], `${k}/${f}`);
+    if (x.floterial) { fl++; assert.match(x.observed.office_note ?? "", /not added into any total across districts/); }
+    n++;
+  }
+  assert.equal(fl, 39);
+  assert.ok(n > 400);
+});

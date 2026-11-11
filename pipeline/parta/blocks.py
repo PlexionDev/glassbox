@@ -22,13 +22,14 @@ SUMLEV, GEOCODE, COUNTY, COUSUB, TRACT, BLKGRP, AREALAND, POP100, HU100, LAT, LO
 FIELDS = ("block", "county", "cousub", "bg", "aland_m2", "pop", "hu", "lat", "lon")
 
 
-def rows(path: Path = PL):
-    with zipfile.ZipFile(path) as z, io.TextIOWrapper(z.open("pageo2020.pl"), encoding="latin-1", newline="") as f:
+def rows(path: Path = PL, st: str = "42", usps: str = "pa"):
+    """Every 2020 block of the state's PL file (Pennsylvania by default; New Hampshire for its observed Pencils measure)."""
+    with zipfile.ZipFile(path) as z, io.TextIOWrapper(z.open(f"{usps}geo2020.pl"), encoding="latin-1", newline="") as f:
         for line in f:
             p = line.rstrip("\r\n").split("|")
             if p[SUMLEV] != "750":
                 continue
-            st_co = "42" + p[COUNTY]
+            st_co = st + p[COUNTY]
             yield {"block": p[GEOCODE], "county": st_co, "cousub": st_co + p[COUSUB], "bg": st_co + p[TRACT] + p[BLKGRP],
                    "aland_m2": int(p[AREALAND]), "pop": int(p[POP100]), "hu": int(p[HU100]), "lat": float(p[LAT]), "lon": float(p[LON])}
 

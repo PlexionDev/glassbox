@@ -2233,6 +2233,30 @@ sources:
     limitations: >-
       Local sales tax rates and any local transfer charges are not read; Kansas levies no state real estate transfer tax.
 
+  - id: nh_house_districts
+    name: New Hampshire RSA 662:5, State Representative Districts (which towns and wards make up each base and floterial House district)
+    publisher: State of New Hampshire, General Court
+    districts_only: true  # read only by pipeline/pencils_observed.py --state 33 (floterial composition); no adapter
+    url: https://gc.nh.gov/rsa/html/LXIII/662/662-5.htm
+    files: "662-5.htm (HTML page)"
+    license: Official statute text, a public record
+    license_status: ok
+    conditions: >-
+      As reviewed for the law corpus (pipeline/law/sources.json nh_gc): no terms-of-use page; one request per 11 seconds;
+      recorded for gc.nh.gov in pipeline/access_extra.yaml.
+    terms_url: https://gc.nh.gov/
+    version: "RSA 662:5 as read 2026-11-11 (2022, 9:1, eff. Mar. 23, 2022)"
+    access_date: 2026-11-11
+    access_method: http_download
+    cleaning: >-
+      Each district's towns and wards are read by pipeline/pencils_observed.py nh_rsa_districts (2020 county subdivision
+      names, longest first; "<city> Ward <n>" after a known city; "&" read as "and", apostrophes dropped, and the
+      abbreviations "E.", "S." and "Wentworth's Location" matched); each floterial district must be covered exactly by
+      the base districts of its county whose towns and wards lie in it (checked).
+    limitations: >-
+      Used only to say which base districts a floterial district overlays; the base districts themselves come from the
+      2020 block assignment (data/processed/districts).
+
   - id: fiscal_pa_school_millage
     name: Pennsylvania Department of Education, school district real estate tax rates 2025-26 (mills), for a cross-check of the school share of property tax
     publisher: Commonwealth of Pennsylvania, Department of Education

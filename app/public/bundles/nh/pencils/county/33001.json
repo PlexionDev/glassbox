@@ -1,0 +1,14 @@
+{
+ "schema_version": "f5-pencils-1",
+ "kind": "county",
+ "id": "33001",
+ "name": "Belknap County",
+ "observed": {
+  "buildings": 62,
+  "homes": 148,
+  "places_with_any": 7,
+  "places_total": 11,
+  "covered": true,
+  "source": "pencils/county/33001.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates"
+ }
+}

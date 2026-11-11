@@ -38,6 +38,7 @@ import { plainCodes } from "../../../lib/plain.ts";
 import type { AccuracyFile } from "../../../lib/accuracy.ts";
 import { useAnswers } from "../useAnswers.ts";
 import { Funnel, f5Setting, f5Views, useF5 } from "./Funnel.tsx";
+import { NhPencils } from "./NhPencils.tsx";
 import { Timeline } from "./Timeline.tsx";
 import { ScopePanel } from "./ScopePanel.tsx";
 import { LeverPanel } from "./LeverPanel.tsx";
@@ -464,7 +465,7 @@ export function Workspace() {
               addedFive={forecastFor(ws, view.geo, view.policy, "typical")?.addedFive ?? null}
               addedFiveYours={runKey ? forecastFor(wsE, view.geo, view.policy, "typical")?.addedFive ?? null : null} />
             {view.economy !== "typical" && <p className="ws-note">The funnel is shown for the typical economy, whatever the economy chosen above.</p>}
-          </> : <p className="ws-note">Funnel: {NOT_AVAILABLE} for New Hampshire (the funnel files are built for Pennsylvania only).</p>}
+          </> : <NhPencils geo={view.geo} />}
           <PanelSources panel="funnel" lines={[read(src.funnel)]} />
         </section>
 

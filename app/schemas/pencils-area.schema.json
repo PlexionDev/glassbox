@@ -122,6 +122,10 @@
           }
         }
       }
+    },
+    "floterial": {
+      "const": true,
+      "description": "New Hampshire (after D-402): a floterial House district, the sum of the base districts it overlays; never added into a total across districts"
     }
   },
   "description": "Checked by tests/app/f5-funnel.test.ts (fixtures always; the shipped bundles once present)."

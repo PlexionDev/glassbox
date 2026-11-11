@@ -1,0 +1,16 @@
+{
+ "schema_version": "f5-pencils-1",
+ "kind": "house",
+ "id": "625",
+ "name": "State House District Merrimack 25 (floterial)",
+ "floterial": true,
+ "observed": {
+  "buildings": 8,
+  "homes": 17,
+  "places_with_any": 2,
+  "places_total": 2,
+  "covered": true,
+  "office_note": "Floterial House districts overlap base districts: a town's permits count in its base district and also in its floterial district, so floterial districts are not added into any total across districts.",
+  "source": "pencils/house/625.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates; the sum of base districts 602, 603 (RSA 662:5; municipal totals shared out by 2020 block housing units; not where the permits were issued)"
+ }
+}

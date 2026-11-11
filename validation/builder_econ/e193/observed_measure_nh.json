@@ -1,0 +1,234 @@
+{
+ "years": [
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "state": {
+  "buildings": 658,
+  "homes": 1653,
+  "places_with_any": 92,
+  "places_total": 249,
+  "covered": true,
+  "source": "pencils/state/33.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates"
+ },
+ "areas": {
+  "state": 1,
+  "county": 10,
+  "house": 203,
+  "senate": 24,
+  "municipality": 260
+ },
+ "floterial_districts": {
+  "Belknap 8": [
+   "003",
+   "004"
+  ],
+  "Carroll 7": [
+   "105",
+   "106"
+  ],
+  "Carroll 8": [
+   "103",
+   "104"
+  ],
+  "Cheshire 15": [
+   "201",
+   "202",
+   "203",
+   "204",
+   "205",
+   "206"
+  ],
+  "Cheshire 16": [
+   "207",
+   "208",
+   "209"
+  ],
+  "Cheshire 17": [
+   "210",
+   "211",
+   "212"
+  ],
+  "Cheshire 18": [
+   "213",
+   "214"
+  ],
+  "Coos 7": [
+   "304",
+   "305"
+  ],
+  "Grafton 17": [
+   "413",
+   "414",
+   "415"
+  ],
+  "Grafton 18": [
+   "409",
+   "410",
+   "411",
+   "416"
+  ],
+  "Hillsborough 37": [
+   "534",
+   "543"
+  ],
+  "Hillsborough 38": [
+   "513",
+   "514"
+  ],
+  "Hillsborough 39": [
+   "515",
+   "516",
+   "520"
+  ],
+  "Hillsborough 40": [
+   "518",
+   "519",
+   "521",
+   "522",
+   "523"
+  ],
+  "Hillsborough 41": [
+   "517",
+   "524",
+   "525",
+   "526"
+  ],
+  "Hillsborough 44": [
+   "528",
+   "529"
+  ],
+  "Hillsborough 45": [
+   "535",
+   "536"
+  ],
+  "Merrimack 25": [
+   "602",
+   "603"
+  ],
+  "Merrimack 26": [
+   "601",
+   "604",
+   "605"
+  ],
+  "Merrimack 27": [
+   "610",
+   "611",
+   "614"
+  ],
+  "Merrimack 28": [
+   "615",
+   "616",
+   "617"
+  ],
+  "Merrimack 29": [
+   "618",
+   "623",
+   "624"
+  ],
+  "Merrimack 30": [
+   "619",
+   "620",
+   "621",
+   "622"
+  ],
+  "Rockingham 31": [
+   "702",
+   "703"
+  ],
+  "Rockingham 32": [
+   "706",
+   "707",
+   "708"
+  ],
+  "Rockingham 33": [
+   "710",
+   "711",
+   "712"
+  ],
+  "Rockingham 34": [
+   "714",
+   "715"
+  ],
+  "Rockingham 35": [
+   "716",
+   "717"
+  ],
+  "Rockingham 36": [
+   "719",
+   "720"
+  ],
+  "Rockingham 37": [
+   "721",
+   "722"
+  ],
+  "Rockingham 38": [
+   "723",
+   "724"
+  ],
+  "Rockingham 39": [
+   "726",
+   "727",
+   "728"
+  ],
+  "Rockingham 40": [
+   "729",
+   "730"
+  ],
+  "Strafford 18": [
+   "803",
+   "804"
+  ],
+  "Strafford 19": [
+   "805",
+   "806",
+   "807",
+   "808",
+   "809"
+  ],
+  "Strafford 20": [
+   "810",
+   "811"
+  ],
+  "Strafford 21": [
+   "813",
+   "814",
+   "815",
+   "816",
+   "817"
+  ],
+  "Sullivan 7": [
+   "902",
+   "903"
+  ],
+  "Sullivan 8": [
+   "904",
+   "905",
+   "906"
+  ]
+ },
+ "municipalities_not_covered": [
+  "3300311780",
+  "3300332500",
+  "3300923860",
+  "3300940660",
+  "3300942820",
+  "3300958500",
+  "3300961060",
+  "3300965940",
+  "3300978740",
+  "3300980500",
+  "3301500000"
+ ],
+ "link_stats": {
+  "rows": 1098,
+  "by_id": 1093,
+  "by_code": 0,
+  "by_name": 0,
+  "unincorporated_rows": 5
+ },
+ "checks": "asserted: every county equals the BPS county table 2021 to 2025; the state equals its sum; base House districts and Senate districts add to the state (floterial districts left out); every area 2b <= homes <= 4b; no row with permits unlinked; every floterial district is covered exactly by its base districts"
+}

@@ -191,6 +191,14 @@ export function commonSetting(want: string, policy: PolicyId, files: { fa: Funne
   return ok ? want : "official";
 }
 
+/** The observed measure's headline (D-395, D-401): office note, not in the survey, an observed zero, or the count. */
+export function observedHeadline(obs: PencilsArea["observed"], yrs: string): string {
+  return obs.covered === false && obs.office_note ? obs.office_note : obs.covered === false ? `Not in the Building Permits Survey ${yrs}` : obs.buildings === 0 ? `No building with two to four homes, ${yrs}` : `${formatCount(obs.buildings)} ${obs.buildings === 1 ? "building" : "buildings"} with two to four homes (${formatCount(obs.homes)} homes), ${yrs}`;
+}
+/** "N of M municipalities permitted at least one", or nothing where the area is not in the survey. */
+export function observedDetail(obs: PencilsArea["observed"]): string | null {
+  return obs.covered === false ? null : `${formatCount(obs.places_with_any)} of ${formatCount(obs.places_total)} municipalities permitted at least one.`;
+}
 /** The setting to show: the stored lever run when the area file has it, else the bill's official settings. */
 export function settingFor(index: FunnelIndex, runKey: string | null): string {
   if (!runKey) return "official";
@@ -264,8 +272,8 @@ export function funnelView(o: {
     id: "pencils", label: OBSERVED_LABEL, plain: OBSERVED_PLAIN, homes: null, observed: true, rows: [], src: `${o.paths.pencils}#/observed (${obs.source})`,
     // D-395: an area with no municipality in the BPS is not an observed zero
     // D-401: a municipality counted only inside a county permit office's total shows the office note, never a zero
-    headline: obs.covered === false && obs.office_note ? obs.office_note : obs.covered === false ? `Not in the Building Permits Survey ${yrs}` : obs.buildings === 0 ? `No building with two to four homes, ${yrs}` : `${formatCount(obs.buildings)} ${obs.buildings === 1 ? "building" : "buildings"} with two to four homes (${formatCount(obs.homes)} homes), ${yrs}`,
-    detail: o.area.kind === "municipality" || obs.covered === false ? null : `${formatCount(obs.places_with_any)} of ${formatCount(obs.places_total)} municipalities permitted at least one.`,
+    headline: observedHeadline(obs, yrs),
+    detail: o.area.kind === "municipality" ? null : observedDetail(obs),
     notes: [{ text: observedWhy(o.pIndex), src: `${o.paths.pencils.replace(/pencils\/.*$/, "pencils/index.json")}#/registration` },
       ...(obs.office_note && obs.covered !== false ? [{ text: `${obs.office_note}.`, src: `${o.paths.pencils}#/observed/office_note` }] : [])],
   };

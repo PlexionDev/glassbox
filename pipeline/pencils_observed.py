@@ -56,8 +56,9 @@ def _norm(name: str) -> str:
     return re.sub(r"[^a-z]", "", n)
 
 
-def bps_rows(years=OBS_YEARS, raw: Path | None = None) -> list[dict]:
-    """PA rows of the annual place files, sealed county-years, sealed places and masked states dropped on identifiers."""
+def bps_rows(years=OBS_YEARS, raw: Path | None = None, st: str = "42") -> list[dict]:
+    """The state's rows of the annual place files (Pennsylvania by default), sealed county-years, sealed places and masked
+    states dropped on identifiers."""
     from pipeline.district_allocation import _sealed_places
     from pipeline.no_inspection import is_masked
     from pipeline.sealed import is_sealed
@@ -70,14 +71,14 @@ def bps_rows(years=OBS_YEARS, raw: Path | None = None) -> list[dict]:
                 h = next(r)
                 mc, fc, nc = h.index("FIPS MCD"), h.index("FIPS Place"), h.index("Place")
                 for rec in r:
-                    if len(rec) < 30 or not rec[0].strip().isdigit() or rec[1].strip().zfill(2) != "42":
+                    if len(rec) < 30 or not rec[0].strip().isdigit() or rec[1].strip().zfill(2) != st:
                         continue
-                    county = "42" + rec[3].strip().zfill(3)
-                    fp = "42" + rec[fc].strip().zfill(5) if rec[fc].strip().strip("0") else None
-                    if county.endswith("000") or is_sealed(county, y) or (fp and fp in sp) or "state:42" in sp or is_masked("42"):
+                    county = st + rec[3].strip().zfill(3)
+                    fp = st + rec[fc].strip().zfill(5) if rec[fc].strip().strip("0") else None
+                    if county.endswith("000") or is_sealed(county, y) or (fp and fp in sp) or f"state:{st}" in sp or is_masked(st):
                         continue
                     imp = rec[-24:-12]
-                    out.append({"year": y, "county": county, "id6": "42" + rec[2].strip(), "name": rec[nc].strip(),
+                    out.append({"year": y, "county": county, "id6": st + rec[2].strip(), "name": rec[nc].strip(),
                                 "mcd": county + rec[mc].strip().zfill(5) if rec[mc].strip().strip("0") else None,
                                 "b": int(imp[3]) + int(imp[6]), "h": int(imp[4]) + int(imp[7])})
     return out
@@ -169,8 +170,15 @@ def share_pair(b: int, h: int, shares: dict[str, float]) -> dict[str, tuple[int,
     return {k: (bs[k], hs[k]) for k in bs}
 
 
-def build_areas(rows: list[dict], munis: dict[str, str], county_names: dict[str, str], muni_hu: dict, hu: dict, chu: dict) -> tuple[dict, dict]:
-    """Every area's observed block from the linked rows (pure; tested with synthetic inputs)."""
+PA_DISTRICTS = {"house": [(f"{i:03d}", f"State House District {i}") for i in range(1, 204)],
+                "senate": [(f"{i:03d}", f"State Senate District {i}") for i in range(1, 51)]}
+
+
+def build_areas(rows: list[dict], munis: dict[str, str], county_names: dict[str, str], muni_hu: dict, hu: dict, chu: dict,
+                st: str = "42", st_name: str = "Pennsylvania", districts: dict | None = None) -> tuple[dict, dict]:
+    """Every area's observed block from the linked rows (pure; tested with synthetic inputs). Pennsylvania by default;
+    New Hampshire passes its own state code, name and district lists (codes and names)."""
+    districts = districts or PA_DISTRICTS
     obs, unin, stats = link(rows, munis)
     by_code = defaultdict(list)
     for m in munis:
@@ -221,7 +229,7 @@ def build_areas(rows: list[dict], munis: dict[str, str], county_names: dict[str,
         cnote = (f"{served} municipalities are reported by the county permit office, not by municipality ({u['b']} buildings with two to four homes, 2021 to 2025, included here)" if served else None)
         put("county", c, county_names[c], sum(part[m][0] for m in ms) + u["b"], sum(part[m][1] for m in ms) + u["h"],
             sum(anyb[m] for m in ms), sum(covered[m] for m in ms), note, cnote)
-    for kind, n in (("house", 203), ("senate", 50)):
+    for kind in ("house", "senate"):
         tot = defaultdict(lambda: [0, 0])
         members = defaultdict(set)
         for m in munis:
@@ -245,30 +253,30 @@ def build_areas(rows: list[dict], munis: dict[str, str], county_names: dict[str,
                 for d, (b, h) in share_pair(u["b"], u["h"], sh).items():
                     tot[d][0] += b
                     tot[d][1] += h
-        for i in range(1, n + 1):
-            d = f"{i:03d}"
+        for d, dname in districts[kind]:
             nserved = sum(1 for m in members[d] if m in by_office)
             dnote = (f"{nserved} municipalities here are reported by a county permit office, not by municipality; the office's total is shared by 2020 housing units" if nserved else None)
-            put(kind, d, f"State {'House' if kind == 'house' else 'Senate'} District {i}", tot[d][0], tot[d][1],
+            put(kind, d, dname, tot[d][0], tot[d][1],
                 sum(anyb[m] for m in members[d]), sum(covered[m] for m in members[d] if covered[m]),
                 f"; {DISTRICT_NOTE}; county permit office totals shared by the 2020 block housing units of the municipalities they serve", dnote)
     ub = sum(u["b"] for u in unin.values())
     uh = sum(u["h"] for u in unin.values())
-    put("state", "42", "Pennsylvania", sum(p[0] for p in part.values()) + ub, sum(p[1] for p in part.values()) + uh,
+    put("state", st, st_name, sum(p[0] for p in part.values()) + ub, sum(p[1] for p in part.values()) + uh,
         sum(anyb.values()), sum(covered.values()))
-    info = {"covered": covered, "unincorporated": unin, "stats": stats, "counties": counties, "by_office": by_office}
+    info = {"covered": covered, "unincorporated": unin, "stats": stats, "counties": counties, "by_office": by_office, "state": st, "districts": districts}
     return areas, info
 
 
 def check(areas: dict, info: dict, county_table: dict[str, tuple[int, int]]) -> list[str]:
     """The asserted checks of the module docstring; returns the problems (empty: all hold)."""
-    st = areas[("state", "42")]["observed"]
+    st = areas[("state", info.get("state", "42"))]["observed"]
     probs = [f"county {c}: {areas[('county', c)]['observed']['buildings']}/{areas[('county', c)]['observed']['homes']} vs BPS county {county_table.get(c)}"
              for c in info["counties"] if (areas[("county", c)]["observed"]["buildings"], areas[("county", c)]["observed"]["homes"]) != tuple(county_table.get(c, (0, 0)))]
     if (st["buildings"], st["homes"]) != (sum(v[0] for v in county_table.values()), sum(v[1] for v in county_table.values())):
         probs.append(f"state {st['buildings']}/{st['homes']} vs the BPS county table")
-    for kind, n in (("house", 203), ("senate", 50)):
-        s = [sum(areas[(kind, f'{i:03d}')]["observed"][k] for i in range(1, n + 1)) for k in ("buildings", "homes")]
+    for kind in ("house", "senate"):
+        # base districts only (New Hampshire's floterial House districts overlap them and are left out of the sum)
+        s = [sum(areas[(kind, d)]["observed"][k] for d, _ in info.get("districts", PA_DISTRICTS)[kind]) for k in ("buildings", "homes")]
         if s != [st["buildings"], st["homes"]]:
             probs.append(f"{kind} districts add to {s}, state {st['buildings']}/{st['homes']}")
     for (kind, aid), a in areas.items():
@@ -323,6 +331,145 @@ def write_observed_bundles(dest: Path = PENCILS_DIR) -> dict:
     return summary
 
 
+# ------------------------------------------------------------------------------------------------- New Hampshire
+NH_COUNTIES = ("Belknap", "Carroll", "Cheshire", "Coos", "Grafton", "Hillsborough", "Merrimack", "Rockingham", "Strafford", "Sullivan")
+NH_RSA = ROOT / "data/raw/nh_house_districts/662-5.htm"  # RSA 662:5 as read from gc.nh.gov through the guard
+NH_PENCILS_DIR = ROOT / "app/public/bundles/nh/pencils"
+FLOTERIAL_NOTE = ("Floterial House districts overlap base districts: a town's permits count in its base district and also "
+                  "in its floterial district, so floterial districts are not added into any total across districts.")
+
+
+def nh_rsa_districts(text: str, names: set[str]) -> dict[tuple[str, int], tuple[frozenset, int]]:
+    """RSA 662:5 read into {(county, district number): (its towns and wards, seats)}. A town is matched against the
+    2020 county subdivision names (longest name first); a ward is "<city> Ward <n>"."""
+    import html as _html
+    nz = lambda x: x.replace("&", "and").replace("'", "")  # noqa: E731 ("Dix's Grant" is "Dixs grant" in the 2020 names)
+    t = nz(re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", text))))
+    out: dict = {}
+    by_len = sorted({nz(n) for n in names}, key=lambda x: -len(x))
+    for ci, cty in enumerate(NH_COUNTIES):
+        start = t.find(f"{cty} County District No.")
+        end = t.find(f"{NH_COUNTIES[ci + 1]} County District No.") if ci + 1 < len(NH_COUNTIES) else len(t)
+        sec = t[start:end]
+        for m in re.finditer(r"District No\. (\d+) (.*?) (\d+)(?= District No\.| [IVX]+\. | Source\.|$)", sec):
+            n, body, seats = int(m.group(1)), m.group(2), int(m.group(3))
+            members, rest = [], body
+            while rest:
+                rest = rest.strip()
+                hit = next((nm for nm in by_len if rest.lower().startswith(nm.lower()) and (len(rest) == len(nm) or rest[len(nm)] == " ")), None)
+                w = re.match(re.escape(hit) + r" Ward (\d+)", rest) if hit else None  # a ward of a city: "Keene Ward 1"
+                if w:
+                    members.append(f"{hit} Ward {w.group(1)}")
+                    rest = rest[len(w.group(0)):]
+                elif hit:
+                    members.append(hit)
+                    rest = rest[len(hit):]
+                else:
+                    raise SystemExit(f"RSA 662:5 {cty} {n}: cannot read {rest[:60]!r}")
+            out[(cty, n)] = (frozenset(members), seats)
+    return out
+
+
+def nh_floterials(rsa: dict, base_codes: dict[tuple[str, int], str], floterial_keys: list[tuple[str, int]]) -> dict[tuple[str, int], list[str]]:
+    """Each floterial district's base districts: those of its county whose towns and wards all lie in it; they must
+    cover it exactly (checked)."""
+    out = {}
+    for key in floterial_keys:
+        fset = rsa[key][0]
+        bases = [k for k in base_codes if k[0] == key[0] and rsa[k][0] <= fset]
+        cover = frozenset().union(*(rsa[k][0] for k in bases)) if bases else frozenset()
+        if cover != fset:
+            raise SystemExit(f"floterial {key}: its base districts cover {sorted(cover)}, not {sorted(fset)}")
+        out[key] = sorted(base_codes[k] for k in bases)
+    return out
+
+
+def write_observed_bundles_nh(dest: Path = NH_PENCILS_DIR) -> dict:
+    """New Hampshire's observed measure (coordinator, after D-402): state, counties, towns, the 164 base House districts,
+    the 39 floterial House districts (each the sum of the base districts it overlays; never added into a total) and the
+    24 Senate districts; town to district by 2020 block housing units; the county-table check."""
+    import polars as pl
+    import yaml
+    from pipeline.parta.blocks import rows as pl_blocks
+    from pipeline.sealed import read_county_permits
+    st = "33"
+    plz = ROOT / "data/raw/census_pl_occupancy/nh2020.pl.zip"
+    import io as _io
+    import zipfile as _zip
+    munis, cnames = {}, {}
+    with _zip.ZipFile(plz) as z, _io.TextIOWrapper(z.open("nhgeo2020.pl"), encoding="latin-1", newline="") as f:
+        for line in f:
+            p = line.rstrip("\r\n").split("|")
+            if p[2] == "060":
+                munis[p[9]] = p[87]
+            elif p[2] == "050":
+                cnames[p[9]] = p[87]
+    asg = pl.read_parquet(ROOT / "data/processed/districts/sld_block_assignment.parquet", columns=["block", "state_fips", "sldl_district", "sldu_district"]).filter(pl.col("state_fips") == st)
+    dist = {b: (l, u) for b, l, u in asg.select("block", "sldl_district", "sldu_district").iter_rows()}
+    hu: dict = defaultdict(lambda: defaultdict(int))
+    chu: dict = defaultdict(lambda: defaultdict(int))
+    muni_hu: dict = defaultdict(int)
+    for b in pl_blocks(plz, st, "nh"):
+        l, u = dist[b["block"]]
+        for key in (("house", l), ("senate", u)):
+            hu[b["cousub"]][key] += b["hu"]
+            chu[b["county"]][key] += b["hu"]
+        muni_hu[b["cousub"]] += b["hu"]
+    nd = json.loads((ROOT / "app/public/bundles/nh/districts/districts.json").read_text())
+    districts = {"house": [(x["district"], x["name"]) for x in nd if x["chamber"] == "house"],
+                 "senate": [(x["district"], x["name"]) for x in nd if x["chamber"] == "senate"]}
+    areas, info = build_areas(bps_rows(st=st), munis, cnames, muni_hu, hu, chu, st=st, st_name="New Hampshire", districts=districts)
+    # floterial House districts from RSA 662:5 (districts/seats.yaml lists which are floterial)
+    seats = yaml.safe_load((ROOT / "districts/seats.yaml").read_text())["states"]["33"]["sldl"]
+    flot = [(k.split("|")[0], int(k.split("|")[1])) for k in seats["floterial_districts"]]
+    base_codes = {}
+    for code, name in districts["house"]:
+        m = re.match(r"State House District (\w+) (\d+)$", name)
+        base_codes[(m.group(1), int(m.group(2)))] = code
+    names = {re.sub(r" (town|city|township)$", "", v, flags=re.I) for v in munis.values()}
+    names |= {"Wentworth's Location"}  # RSA 662:5 spelling of the 2020 "Wentworth location"
+    # RSA 662:5 abbreviates the compass word in some names ("E. Kingston", "S. Hampton")
+    names |= {re.sub(r"^(East|West|North|South) ", lambda m: m.group(1)[0] + ". ", n) for n in names if re.match(r"(East|West|North|South) ", n)}
+    names |= {n.title() for n in names}
+    if not NH_RSA.is_file():  # fetched through the guard (source nh_house_districts)
+        from pipeline import bandwidth, http
+        with bandwidth.source("nh_house_districts"):
+            http.download("https://gc.nh.gov/rsa/html/LXIII/662/662-5.htm", NH_RSA, timeout_s=60)
+    rsa = nh_rsa_districts(NH_RSA.read_text(errors="replace"), names)
+    fl = nh_floterials(rsa, base_codes, flot)
+    for key, bases in fl.items():
+        code = f"{NH_COUNTIES.index(key[0])}{key[1]:02d}"
+        if any(c == code for c, _ in districts["house"]):
+            raise SystemExit(f"floterial {key}: code {code} is a base district")
+        obs = [areas[("house", c)]["observed"] for c in bases]
+        b, h = sum(o["buildings"] for o in obs), sum(o["homes"] for o in obs)
+        areas[("house", code)] = {"schema_version": "f5-pencils-1", "kind": "house", "id": code, "name": f"State House District {key[0]} {key[1]:02d} (floterial)", "floterial": True,
+                                  "observed": {"buildings": b, "homes": h, "places_with_any": sum(o["places_with_any"] for o in obs), "places_total": sum(o["places_total"] for o in obs),
+                                               "covered": any(o["covered"] for o in obs), "office_note": FLOTERIAL_NOTE,
+                                               "source": f"pencils/house/{code}.json#/observed: {SRC}; the sum of base districts {', '.join(bases)} (RSA 662:5; {DISTRICT_NOTE})"}}
+    cp = read_county_permits().filter((pl.col("state_fips") == st) & pl.col("year").is_between(OBS_YEARS[0], OBS_YEARS[-1]))
+    ct = {g: (int(b), int(h)) for g, b, h in cp.group_by("geoid").agg((pl.col("bldgs_2") + pl.col("bldgs_34")).sum(), (pl.col("units_2") + pl.col("units_34")).sum()).iter_rows()}
+    if probs := check(areas, info, ct):
+        raise SystemExit("pencils observed measure (New Hampshire): checks failed:\n  " + "\n  ".join(probs[:20]))
+    index = {"schema_version": "f5-pencils-1", "fixture": False, "status": "not_passed", "registration": "E-193", "tranche": None, "pass_record": None,
+             "observed": {"label": OBS_LABEL, "first_year": OBS_YEARS[0], "last_year": OBS_YEARS[-1], "floterial_note": FLOTERIAL_NOTE,
+                          "source": f"pencils/index.json#/observed: {SRC}; districts: {DISTRICT_NOTE}; floterial House districts are the sum of the base districts they overlay (RSA 662:5) and are not added into totals; built by pipeline/pencils_observed.py --state 33"}}
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / "index.json").write_text(json.dumps(index, indent=1) + "\n")
+    for (kind, aid), rec in areas.items():
+        (dest / kind).mkdir(exist_ok=True)
+        (dest / kind / f"{aid}.json").write_text(json.dumps(rec, indent=1) + "\n")
+    s = areas[("state", st)]["observed"]
+    summary = {"years": list(OBS_YEARS), "state": s, "areas": {k: sum(1 for a in areas if a[0] == k) for k in ("state", "county", "house", "senate", "municipality")},
+               "floterial_districts": {f"{k[0]} {k[1]}": v for k, v in fl.items()},
+               "municipalities_not_covered": sorted(m for m, c in info["covered"].items() if not c),
+               "link_stats": {k: v for k, v in info["stats"].items() if k != "unlinked"},
+               "checks": "asserted: every county equals the BPS county table 2021 to 2025; the state equals its sum; base House districts and Senate districts add to the state (floterial districts left out); every area 2b <= homes <= 4b; no row with permits unlinked; every floterial district is covered exactly by its base districts"}
+    (ROOT / "validation/builder_econ/e193/observed_measure_nh.json").write_text(json.dumps(summary, indent=1) + "\n")
+    return summary
+
+
 if __name__ == "__main__":
-    s = write_observed_bundles()
+    import sys
+    s = write_observed_bundles_nh() if "--state" in sys.argv and sys.argv[sys.argv.index("--state") + 1] == "33" else write_observed_bundles()
     print(json.dumps({k: v for k, v in s.items() if k != "municipalities_not_covered"}, indent=1), len(s["municipalities_not_covered"]), "not covered")

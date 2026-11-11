@@ -1,0 +1,14 @@
+{
+ "schema_version": "f5-pencils-1",
+ "kind": "state",
+ "id": "33",
+ "name": "New Hampshire",
+ "observed": {
+  "buildings": 658,
+  "homes": 1653,
+  "places_with_any": 92,
+  "places_total": 249,
+  "covered": true,
+  "source": "pencils/state/33.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates"
+ }
+}

@@ -247,7 +247,7 @@ export function panelSources(state: StateAbbr, geo: Geo, policy: PolicyId, econo
     return {
       timeline: `${NOT_AVAILABLE}: no permit history extract or yearly fields are committed for New Hampshire (${district ? `${geo.kind} district ${geo.id}` : "state"})`,
       results,
-      funnel: `${NOT_AVAILABLE}: the funnel files are built for Pennsylvania only (${district ? `${geo.kind} district ${geo.id}` : "New Hampshire"})`,
+      funnel: `bundles/nh/pencils/${district && geo.id ? `${geo.kind}/${geo.id}` : "state/33"}.json (the observed Pencils measure; the other funnel stages are built for Pennsylvania)`,
       levers: policy === "current" ? `${base} (current law)` : results,
       outputs: `${results} (figures for download)`,
       map: district ? `bundles/nh/districts/draws.json#/districts/${geo.kind}, ${base} outlined` : "bundles/hero.json#/baselines (New Hampshire in scope)",

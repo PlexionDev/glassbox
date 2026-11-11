@@ -1,0 +1,15 @@
+{
+ "schema_version": "f5-pencils-1",
+ "fixture": false,
+ "status": "not_passed",
+ "registration": "E-193",
+ "tranche": null,
+ "pass_record": null,
+ "observed": {
+  "label": "Where small buildings were permitted in the last five years (observed, not a model estimate)",
+  "first_year": 2021,
+  "last_year": 2025,
+  "floterial_note": "Floterial House districts overlap base districts: a town's permits count in its base district and also in its floterial district, so floterial districts are not added into any total across districts.",
+  "source": "pencils/index.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates; districts: municipal totals shared out by 2020 block housing units; not where the permits were issued; floterial House districts are the sum of the base districts they overlay (RSA 662:5) and are not added into totals; built by pipeline/pencils_observed.py --state 33"
+ }
+}

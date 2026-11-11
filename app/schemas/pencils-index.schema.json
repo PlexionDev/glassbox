@@ -104,6 +104,10 @@
         },
         "source": {
           "$ref": "common.schema.json#/$defs/source"
+        },
+        "floterial_note": {
+          "type": "string",
+          "description": "New Hampshire (after D-402): the plain line on floterial House districts, shown on screen"
         }
       }
     }
