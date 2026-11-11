@@ -403,6 +403,10 @@ export function interpolate(f: Pick<LeversFile, "runs" | "blocks" | "grid">, lev
   const cands = Object.keys(f.runs)
     .filter((id) => (!opts.gridOnly || f.grid.includes(id)) && matches(f.runs[id]!.settings, base) && typeof (f.runs[id]!.settings as Record<string, unknown>)[lever] === "number" && f.blocks[id]?.[scenario])
     .map((id) => ({ id, v: (f.runs[id]!.settings as Record<string, number>)[lever]! }))
+    // D-388: no opt-out is share 0 (the runs at the other settings with opt_out none)
+    .concat(lever === "opt_out_share" ? Object.keys(f.runs).filter((id) => (!opts.gridOnly || f.grid.includes(id)) && f.blocks[id]?.[scenario]
+      && matches(f.runs[id]!.settings, Object.fromEntries(Object.entries(base).filter(([k]) => k !== "opt_out" && k !== "opt_out_seed")) as Settings)
+      && ((f.runs[id]!.settings as Settings).opt_out ?? "none") === "none").map((id) => ({ id, v: 0 })) : [])
     .sort((x, y) => x.v - y.v);
   const lo = [...cands].reverse().find((c) => c.v <= value + 1e-9);
   const hi = cands.find((c) => c.v >= value - 1e-9);

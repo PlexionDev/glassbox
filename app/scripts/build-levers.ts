@@ -218,7 +218,7 @@ export function emulatorError(f: Pick<LeversFile, "runs" | "blocks" | "held_out"
   for (const h of f.held_out) {
     const rec = f.runs[h]!;
     // D-387: the F5 sliders (fee level, hearing odds, review premium) interpolate at the held-out run's other settings.
-    const f5 = Object.entries(rec.settings).find(([k]) => ["fee_amount", "relief_odds", "design_premium", "opt_out_share"].includes(k)) as [string, number] | undefined;
+    const f5 = (["opt_out_share", "relief_odds", "design_premium", "fee_amount"].map((k) => [k, (rec.settings as Record<string, number>)[k]]).find(([, v]) => typeof v === "number") as [string, number] | undefined);
     const [lever, value] = f5 ?? Object.entries(rec.settings).find(([k]) => ["fee_cut", "tod_radius", "adu_min_size"].includes(k))! as [string, number];
     const base = f5 ? Object.fromEntries(Object.entries(rec.settings).filter(([k]) => k !== lever)) : undefined;
     for (const [scen, full] of Object.entries(f.blocks[h]!)) {

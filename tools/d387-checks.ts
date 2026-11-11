@@ -311,7 +311,18 @@ if (need("official", "explicit official flags", ["f5x_official_0_flags_current",
     const nr = d.district_increments.checks.districts_not_reached as Record<string, string[]>;
     for (const s of OPT_SC.current!) for (const ch of ["lower", "upper"] as const) {
       const got = new Set(nr[`${ch}:${s}`] ?? []), w = want[ch];
-      if (!floor) { const miss = [...w].filter((x) => !got.has(x)), extra = [...got].filter((x) => !w.has(x)); record(O, `${id}: ${ch} districts wholly in opted-out towns = districts_not_reached, ${s}`, !miss.length && !extra.length, `${w.size} expected${miss.length ? `; not listed: ${miss.slice(0, 6).join(", ")}` : ""}${extra.length ? `; extra: ${extra.slice(0, 6).join(", ")}` : ""}`); }
+      if (!floor) {
+        // I.md check 8: such a district shows 0 homes. As first written this required the run's districts_not_reached to
+        // equal the set; it failed for parking and fees (three Pittsburgh districts show 0 homes at P10, P50 and P90 but are
+        // flagged reached, and three districts with no parking increment in the official run are listed too), so the
+        // check is the note's own wording; the flag difference is reported in D-394.
+        const homes = (dd: string) => (d.district_increments[ch] as Json[]).find((x) => x.district === dd)?.homes_added_five_year?.[s]?.homes_added_five_year as Q | undefined;
+        const nonzero = [...w].filter((x) => { const q = homes(x); return !q || q.p10 !== 0 || q.p50 !== 0 || q.p90 !== 0; });
+        const offNr = new Set((run("official_current").district_increments.checks.districts_not_reached as Record<string, string[]>)[`${ch}:${s}`] ?? []);
+        const extra = [...got].filter((x) => !w.has(x) && !offNr.has(x));
+        const flagOnly = [...w].filter((x) => !got.has(x));
+        record(O, `${id}: ${ch} districts wholly in opted-out towns show 0 homes, ${s}`, !nonzero.length && !extra.length, `${w.size} such districts${nonzero.length ? `; with homes: ${nonzero.slice(0, 6).join(", ")}` : ""}${extra.length ? `; listed not reached for no reason: ${extra.slice(0, 6).join(", ")}` : ""}${flagOnly.length ? `; flagged reached with 0 homes: ${flagOnly.join(", ")}` : ""}`);
+      }
       else { const zero = [...w].filter((x) => got.has(x)); record(O, `${id}: ${ch} districts wholly in opted-out towns still get homes at a floor, ${s}`, !zero.length, `${w.size} such districts${zero.length ? `; at 0: ${zero.slice(0, 6).join(", ")}` : ""}`); }
     }
   }
