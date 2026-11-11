@@ -1,0 +1,349 @@
+version: lever-lot-fit-v1
+# F4 levers setbacks and max_stories (D-373 register levers/f4/levers_f4.yaml; docs/F4-LEVER-DESIGN.md 4.3 and 4.5;
+# built under D-382). Read ONLY when a run sets the setbacks or max_stories lever; this sub-folder is not loaded with
+# assumptions/*.yaml, so no other run changes. One lot-fit function (model/src/lotFit.ts) serves every setting, the
+# official one included, and effects are reported as f(setting) / f(official), so official settings change nothing.
+# Ids and values are the register's (a test holds them together). The second-stair and corridor share above 3 stories
+# is ss_cost_saving_share in assumptions/levers/single_stair.yaml (Pew 2025, 0.095, 0.06 to 0.13); it is read from
+# there, not repeated here. Within a lot-size bin, lot areas are assumed log-uniform (as pipeline/lot_size_cap_bins.py
+# assumes; register input f4_within_bin_shape, assumed and assumption-driven; uniform is the sensitivity shape). No
+# value here was set from a retrocast, an E-series result or any scored validation result.
+# Draws (D-384, coordinator rule for every new F4 input): the frozen central `value` is the median of the draws. Each
+# ranged input is a two-piece uniform, half the mass between `low` and `value` and half between `value` and `high`.
+# Until model/src/rng.ts carries that type (group H), it is written as `two_piece_uniform: {low, high}` beside a fixed
+# distribution and drawn by model/src/lotFit.ts drawLotFitParameters; drawParameters would hold these inputs fixed.
+# The integrator moves them to the shared type once it exists (docs/f5-wiring/F.md).
+parameters:
+  # ---------------------------------------------------------------- max_stories
+  - id: f4_gross_sqft_per_home
+    label: "Gross floor area per home in a 2 to 6 home building (exterior dimensions, all floors, common areas included)"
+    value: 1004
+    distribution: { type: fixed }
+    two_piece_uniform: { low: 850, high: 1350 }
+    units: gross sq ft per home
+    source: >-
+      U.S. Census Bureau, Survey of Construction, Number of Multifamily Units Completed by Square Feet per Unit
+      (mfu_squarefeet_cust.xls, SHA-256 403be17c...1e17, read 2026-11-10), sheet MFUMedAvgSqft; public domain
+    citation: >-
+      Published median, all units, United States 2025: 1,004 sq ft (central). Low end 850, just under the Northeast 2024
+      median of 857; high end 1,350, just above the United States for-sale median of 2023 (1,345). The area is gross
+      (sheet footnote 1), so no separate circulation share is added.
+    rationale: The SOC basis already counts common areas, so homes sized at this area need no circulation add-on (nothing counted twice).
+    evidence: sourced
+    last_reviewed: 2026-11-10
+
+  - id: f4_max_building_coverage
+    label: "Largest share of a lot a building may cover in Pennsylvania single-family districts"
+    value: 0.35
+    distribution: { type: fixed }
+    two_piece_uniform: { low: 0.25, high: 0.5 }
+    units: share of lot area
+    source: Judgment; no statewide survey of Pennsylvania coverage limits was found
+    citation: judgment (register input f4_max_building_coverage, assumption-driven)
+    rationale: Floor area built never exceeds stories x lot area x coverage; the range spans common local limits.
+    evidence: judgment
+    last_reviewed: 2026-11-10
+
+  - id: f4_cost_premium_above_3_stories
+    label: "Structural hard-cost premium per home for a fourth story, stairs excluded"
+    value: 0.03
+    distribution: { type: fixed }
+    two_piece_uniform: { low: 0, high: 0.1 }
+    units: share of hard cost
+    source: Judgment
+    citation: judgment (register input f4_cost_premium_above_3_stories)
+    rationale: Applied by storyCostFactor only above 3 stories; the second stair is costed separately from ss_cost_saving_share.
+    evidence: judgment
+    last_reviewed: 2026-11-10
+
+  # ---------------------------------------------------------------- setbacks: the geometry of T
+  - id: f4_house_footprint_sqft
+    label: "Footprint of the existing house (H)"
+    value: 1200
+    distribution: { type: fixed }
+    two_piece_uniform: { low: 800, high: 1800 }
+    units: sq ft
+    source: Judgment; no open table of existing-house footprints was read (SOC covers new homes only)
+    citation: judgment (register input f4_house_footprint_sqft, assumption-driven)
+    rationale: The house's width plus its own side setbacks is the binding width at central values.
+    evidence: judgment
+    last_reviewed: 2026-11-10
+
+  - id: f4_house_aspect_ratio
+    label: "House depth over width (q)"
+    value: 1.25
+    distribution: { type: fixed }
+    two_piece_uniform: { low: 1, high: 2 }
+    units: ratio
+    source: Judgment
+    citation: judgment (register input f4_house_aspect_ratio, assumption-driven)
+    rationale: A rectangular house of footprint H has width sqrt(H / q) and depth q sqrt(H / q).
+    evidence: judgment
+    last_reviewed: 2026-11-10
+
+  - id: f4_adu_footprint_sqft
+    label: "Footprint of the detached ADU (A), a square in the rear yard"
+    value: 600
+    distribution: { type: fixed }
+    two_piece_uniform: { low: 300, high: 600 }
+    units: sq ft
+    source: Contest ADU definition, at least 600 sq ft (assumptions/benchmarks.yaml adu_min_size_sqft), built on one floor; a two-floor ADU halves it
+    citation: docs/CHALLENGE_SPEC.md; assumptions/benchmarks.yaml adu_min_size_sqft
+    rationale: One floor gives 600 sq ft; two floors give 300.
+    evidence: rule
+    last_reviewed: 2026-11-10
+
+  - id: f4_front_setback_ft
+    label: "Typical front setback (F), house and building"
+    value: 25
+    distribution: { type: fixed }
+    two_piece_uniform: { low: 15, high: 40 }
+    units: feet
+    source: Judgment; no statewide survey
+    citation: judgment (register input f4_front_setback_ft, assumption-driven)
+    rationale: No bill changes it.
+    evidence: judgment
+    last_reviewed: 2026-11-10
+
+  - id: f4_local_side_setback_ft
+    label: "Typical side setback: the house's (s_h), the building's, and under local rules the ADU's (s_a)"
+    value: 10
+    distribution: { type: fixed }
+    two_piece_uniform: { low: 5, high: 15 }
+    units: feet
+    source: Judgment; no statewide survey
+    citation: judgment (register input f4_local_side_setback_ft, assumption-driven)
+    rationale: The bills' 4 ft cap lowers only the ADU's side setback; the house keeps this one.
+    evidence: judgment
+    last_reviewed: 2026-11-10
+
+  - id: f4_local_rear_setback_ft
+    label: "Typical rear setback for an accessory building under local rules (r_a for the ADU)"
+    value: 10
+    distribution: { type: fixed }
+    two_piece_uniform: { low: 4, high: 35 }
+    units: feet
+    source: Judgment; no statewide survey
+    citation: judgment (register input f4_local_rear_setback_ft, assumption-driven)
+    rationale: The bills' cap lowers only the ADU's. Used for the ADU only; the 2 to 6 home building uses f4_local_principal_rear_setback_ft.
+    evidence: judgment
+    last_reviewed: 2026-11-10
+
+  - id: f4_local_principal_rear_setback_ft
+    label: "Typical rear setback of a principal building under local rules (the 2 to 6 home building in the max_stories fit)"
+    value: 25
+    distribution: { type: fixed }
+    two_piece_uniform: { low: 15, high: 35 }
+    units: feet
+    source: >-
+      Judgment (coordinator ruling under D-382); no statewide survey. The same 15, 25 and 35 ft as the Part A
+      registration's front and rear yards where a bill is silent (docs/ACCURACY-PARTA-REGISTRATION.md 5a; a convention,
+      D-299, no published range found)
+    citation: judgment (register input f4_local_principal_rear_setback_ft, assumption-driven); docs/ACCURACY-PARTA-REGISTRATION.md 5a
+    rationale: >-
+      A principal building's rear setback is usually far larger than an accessory building's, so the ADU's rear setback
+      would overstate the buildable footprint of a 2 to 6 home building. Used only in the max_stories building fit; no
+      bill changes it.
+    evidence: judgment
+    last_reviewed: 2026-11-10
+
+  - id: f4_bill_setback_cap_ft
+    label: "Largest ADU side and rear setback a town may require under the bills"
+    value: 4
+    distribution: { type: fixed }
+    units: feet
+    source: HB 2186 6305(6) and SB 1346 603.2(h) (bills/sources), at most 4 feet for new ADUs; none for conversions
+    citation: bills/sources (public bill text)
+    rationale: The cap touches only the ADU's side and rear setbacks (s_a, r_a); the front setback, the house's side setbacks and the separation are unchanged.
+    evidence: rule
+    last_reviewed: 2026-11-10
+
+  - id: f4_lot_depth_to_width
+    label: "Lot depth over width (r)"
+    value: 2.5
+    distribution: { type: fixed }
+    two_piece_uniform: { low: 1.5, high: 4 }
+    units: ratio
+    source: Judgment; parcel shapes are not in the model
+    citation: judgment (register input f4_lot_depth_to_width, assumption-driven)
+    rationale: Long, narrow lots make depth bind and the cap matter; wide lots make it irrelevant.
+    evidence: judgment
+    last_reviewed: 2026-11-10
+
+  - id: f4_building_separation_ft
+    label: "Distance kept between the house and a detached ADU (e)"
+    value: 10
+    distribution: { type: fixed }
+    two_piece_uniform: { low: 6, high: 20 }
+    units: feet
+    source: Judgment; fire-separation code text not read
+    citation: judgment (register input f4_building_separation_ft, assumption-driven)
+    rationale: No bill changes it.
+    evidence: judgment
+    last_reviewed: 2026-11-10
+
+  # ---------------------------------------------------------------- lot-area bins (training split), per density class
+  - id: lf_bin_share_rural_lt_0115
+    label: "Share of single-family lots under 0.115 acre (lower edge 1,000 sq ft), rural counties (mean of county shares)"
+    value: 0.059323
+    distribution: { type: fixed }
+    units: share of single-family detached lots of known area
+    source: Parcel lot-size bins, 37 rural training-split truth counties (room_split = train), validation/eligible_lots_truth.json through pipeline/lot_size_cap_bins.py.
+    citation: validation/lot_size_cap_bins.json by_class.rural.bin_shares_mean.lt_0115
+    rationale: The share above any threshold is linear in the bin shares, so the class mean of bin shares gives the mean of the counties' shares at every threshold the lot fit reads.
+    evidence: derived
+    last_reviewed: 2026-11-10
+
+  - id: lf_bin_share_rural_b0115_025
+    label: "Share of single-family lots 0.115 to 0.25 acre, rural counties (mean of county shares)"
+    value: 0.23944
+    distribution: { type: fixed }
+    units: share of single-family detached lots of known area
+    source: Parcel lot-size bins, 37 rural training-split truth counties (room_split = train), validation/eligible_lots_truth.json through pipeline/lot_size_cap_bins.py.
+    citation: validation/lot_size_cap_bins.json by_class.rural.bin_shares_mean.b0115_025
+    rationale: The share above any threshold is linear in the bin shares, so the class mean of bin shares gives the mean of the counties' shares at every threshold the lot fit reads.
+    evidence: derived
+    last_reviewed: 2026-11-10
+
+  - id: lf_bin_share_rural_b025_1
+    label: "Share of single-family lots 0.25 to 1 acre, rural counties (mean of county shares)"
+    value: 0.326914
+    distribution: { type: fixed }
+    units: share of single-family detached lots of known area
+    source: Parcel lot-size bins, 37 rural training-split truth counties (room_split = train), validation/eligible_lots_truth.json through pipeline/lot_size_cap_bins.py.
+    citation: validation/lot_size_cap_bins.json by_class.rural.bin_shares_mean.b025_1
+    rationale: The share above any threshold is linear in the bin shares, so the class mean of bin shares gives the mean of the counties' shares at every threshold the lot fit reads.
+    evidence: derived
+    last_reviewed: 2026-11-10
+
+  - id: lf_bin_share_rural_b1_10
+    label: "Share of single-family lots 1 to 10 acres, rural counties (mean of county shares)"
+    value: 0.298955
+    distribution: { type: fixed }
+    units: share of single-family detached lots of known area
+    source: Parcel lot-size bins, 37 rural training-split truth counties (room_split = train), validation/eligible_lots_truth.json through pipeline/lot_size_cap_bins.py.
+    citation: validation/lot_size_cap_bins.json by_class.rural.bin_shares_mean.b1_10
+    rationale: The share above any threshold is linear in the bin shares, so the class mean of bin shares gives the mean of the counties' shares at every threshold the lot fit reads.
+    evidence: derived
+    last_reviewed: 2026-11-10
+
+  - id: lf_bin_share_rural_ge_10
+    label: "Share of single-family lots 10 acres or more (upper edge 100 acres), rural counties (mean of county shares)"
+    value: 0.075369
+    distribution: { type: fixed }
+    units: share of single-family detached lots of known area
+    source: Parcel lot-size bins, 37 rural training-split truth counties (room_split = train), validation/eligible_lots_truth.json through pipeline/lot_size_cap_bins.py.
+    citation: validation/lot_size_cap_bins.json by_class.rural.bin_shares_mean.ge_10
+    rationale: The share above any threshold is linear in the bin shares, so the class mean of bin shares gives the mean of the counties' shares at every threshold the lot fit reads.
+    evidence: derived
+    last_reviewed: 2026-11-10
+
+  - id: lf_bin_share_suburban_lt_0115
+    label: "Share of single-family lots under 0.115 acre (lower edge 1,000 sq ft), suburban counties (mean of county shares)"
+    value: 0.067678
+    distribution: { type: fixed }
+    units: share of single-family detached lots of known area
+    source: Parcel lot-size bins, 38 suburban training-split truth counties (room_split = train), validation/eligible_lots_truth.json through pipeline/lot_size_cap_bins.py.
+    citation: validation/lot_size_cap_bins.json by_class.suburban.bin_shares_mean.lt_0115
+    rationale: The share above any threshold is linear in the bin shares, so the class mean of bin shares gives the mean of the counties' shares at every threshold the lot fit reads.
+    evidence: derived
+    last_reviewed: 2026-11-10
+
+  - id: lf_bin_share_suburban_b0115_025
+    label: "Share of single-family lots 0.115 to 0.25 acre, suburban counties (mean of county shares)"
+    value: 0.271012
+    distribution: { type: fixed }
+    units: share of single-family detached lots of known area
+    source: Parcel lot-size bins, 38 suburban training-split truth counties (room_split = train), validation/eligible_lots_truth.json through pipeline/lot_size_cap_bins.py.
+    citation: validation/lot_size_cap_bins.json by_class.suburban.bin_shares_mean.b0115_025
+    rationale: The share above any threshold is linear in the bin shares, so the class mean of bin shares gives the mean of the counties' shares at every threshold the lot fit reads.
+    evidence: derived
+    last_reviewed: 2026-11-10
+
+  - id: lf_bin_share_suburban_b025_1
+    label: "Share of single-family lots 0.25 to 1 acre, suburban counties (mean of county shares)"
+    value: 0.380462
+    distribution: { type: fixed }
+    units: share of single-family detached lots of known area
+    source: Parcel lot-size bins, 38 suburban training-split truth counties (room_split = train), validation/eligible_lots_truth.json through pipeline/lot_size_cap_bins.py.
+    citation: validation/lot_size_cap_bins.json by_class.suburban.bin_shares_mean.b025_1
+    rationale: The share above any threshold is linear in the bin shares, so the class mean of bin shares gives the mean of the counties' shares at every threshold the lot fit reads.
+    evidence: derived
+    last_reviewed: 2026-11-10
+
+  - id: lf_bin_share_suburban_b1_10
+    label: "Share of single-family lots 1 to 10 acres, suburban counties (mean of county shares)"
+    value: 0.247669
+    distribution: { type: fixed }
+    units: share of single-family detached lots of known area
+    source: Parcel lot-size bins, 38 suburban training-split truth counties (room_split = train), validation/eligible_lots_truth.json through pipeline/lot_size_cap_bins.py.
+    citation: validation/lot_size_cap_bins.json by_class.suburban.bin_shares_mean.b1_10
+    rationale: The share above any threshold is linear in the bin shares, so the class mean of bin shares gives the mean of the counties' shares at every threshold the lot fit reads.
+    evidence: derived
+    last_reviewed: 2026-11-10
+
+  - id: lf_bin_share_suburban_ge_10
+    label: "Share of single-family lots 10 acres or more (upper edge 100 acres), suburban counties (mean of county shares)"
+    value: 0.033178
+    distribution: { type: fixed }
+    units: share of single-family detached lots of known area
+    source: Parcel lot-size bins, 38 suburban training-split truth counties (room_split = train), validation/eligible_lots_truth.json through pipeline/lot_size_cap_bins.py.
+    citation: validation/lot_size_cap_bins.json by_class.suburban.bin_shares_mean.ge_10
+    rationale: The share above any threshold is linear in the bin shares, so the class mean of bin shares gives the mean of the counties' shares at every threshold the lot fit reads.
+    evidence: derived
+    last_reviewed: 2026-11-10
+
+  - id: lf_bin_share_urban_lt_0115
+    label: "Share of single-family lots under 0.115 acre (lower edge 1,000 sq ft), urban counties (mean of county shares)"
+    value: 0.062519
+    distribution: { type: fixed }
+    units: share of single-family detached lots of known area
+    source: Parcel lot-size bins, 77 training-split truth counties (room_split = train), validation/eligible_lots_truth.json through pipeline/lot_size_cap_bins.py. D-363 fallback, fewer than five urban training counties, so all 77 training counties of every class (the national distribution).
+    citation: validation/lot_size_cap_bins.json by_class.urban.bin_shares_mean.lt_0115
+    rationale: The share above any threshold is linear in the bin shares, so the class mean of bin shares gives the mean of the counties' shares at every threshold the lot fit reads.
+    evidence: derived
+    last_reviewed: 2026-11-10
+
+  - id: lf_bin_share_urban_b0115_025
+    label: "Share of single-family lots 0.115 to 0.25 acre, urban counties (mean of county shares)"
+    value: 0.26229
+    distribution: { type: fixed }
+    units: share of single-family detached lots of known area
+    source: Parcel lot-size bins, 77 training-split truth counties (room_split = train), validation/eligible_lots_truth.json through pipeline/lot_size_cap_bins.py. D-363 fallback, fewer than five urban training counties, so all 77 training counties of every class (the national distribution).
+    citation: validation/lot_size_cap_bins.json by_class.urban.bin_shares_mean.b0115_025
+    rationale: The share above any threshold is linear in the bin shares, so the class mean of bin shares gives the mean of the counties' shares at every threshold the lot fit reads.
+    evidence: derived
+    last_reviewed: 2026-11-10
+
+  - id: lf_bin_share_urban_b025_1
+    label: "Share of single-family lots 0.25 to 1 acre, urban counties (mean of county shares)"
+    value: 0.354738
+    distribution: { type: fixed }
+    units: share of single-family detached lots of known area
+    source: Parcel lot-size bins, 77 training-split truth counties (room_split = train), validation/eligible_lots_truth.json through pipeline/lot_size_cap_bins.py. D-363 fallback, fewer than five urban training counties, so all 77 training counties of every class (the national distribution).
+    citation: validation/lot_size_cap_bins.json by_class.urban.bin_shares_mean.b025_1
+    rationale: The share above any threshold is linear in the bin shares, so the class mean of bin shares gives the mean of the counties' shares at every threshold the lot fit reads.
+    evidence: derived
+    last_reviewed: 2026-11-10
+
+  - id: lf_bin_share_urban_b1_10
+    label: "Share of single-family lots 1 to 10 acres, urban counties (mean of county shares)"
+    value: 0.267732
+    distribution: { type: fixed }
+    units: share of single-family detached lots of known area
+    source: Parcel lot-size bins, 77 training-split truth counties (room_split = train), validation/eligible_lots_truth.json through pipeline/lot_size_cap_bins.py. D-363 fallback, fewer than five urban training counties, so all 77 training counties of every class (the national distribution).
+    citation: validation/lot_size_cap_bins.json by_class.urban.bin_shares_mean.b1_10
+    rationale: The share above any threshold is linear in the bin shares, so the class mean of bin shares gives the mean of the counties' shares at every threshold the lot fit reads.
+    evidence: derived
+    last_reviewed: 2026-11-10
+
+  - id: lf_bin_share_urban_ge_10
+    label: "Share of single-family lots 10 acres or more (upper edge 100 acres), urban counties (mean of county shares)"
+    value: 0.052721
+    distribution: { type: fixed }
+    units: share of single-family detached lots of known area
+    source: Parcel lot-size bins, 77 training-split truth counties (room_split = train), validation/eligible_lots_truth.json through pipeline/lot_size_cap_bins.py. D-363 fallback, fewer than five urban training counties, so all 77 training counties of every class (the national distribution).
+    citation: validation/lot_size_cap_bins.json by_class.urban.bin_shares_mean.ge_10
+    rationale: The share above any threshold is linear in the bin shares, so the class mean of bin shares gives the mean of the counties' shares at every threshold the lot fit reads.
+    evidence: derived
+    last_reviewed: 2026-11-10

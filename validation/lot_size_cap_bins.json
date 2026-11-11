@@ -1,5 +1,5 @@
 {
- "description": "Lot-size distribution for the minimum-lot-size cap lever (P1 lever 2; E-079, D-114).\n\nWhat:   For each density class (rural / suburban / urban, D-046), the share of single-family detached lots at least\n        as large as a split threshold (twice a statutory cap: 6,000, 10,000 and 20,000 sq ft), across the truth\n        counties' parcel lot-size bins. Writes validation/lot_size_cap_bins.json (aggregates only).\nWhy:    M1 of the lever: a lot can be split under a cap only if it holds two lots of the cap's size.\nMethod: Counts per acreage bin come from validation/eligible_lots_truth.json (count/statistics queries; no parcel\n        records). Within a bin the share above a threshold is interpolated as if lot areas were spread evenly on a log\n        scale between the bin's edges. Only counties whose acreage covers at least 80% of single-family parcels\n        (the lot-room rule of D-046), ordinary groups (not rowhouse-dominant or dense-core) and the lot-room training\n        split (the locked D-057 test counties are left out) are used. Output per class and threshold: n, p10, p50,\n        p90 across counties; and, per cap, the mean homes a splittable lot holds (floor(area / cap), at most 4, over\n        lots of at least twice the cap).",
+ "description": "Lot-size distribution for the minimum-lot-size cap lever (P1 lever 2; E-079, D-114).\n\nWhat:   For each density class (rural / suburban / urban, D-046), the share of single-family detached lots at least\n        as large as a split threshold (twice a statutory cap: 6,000, 10,000 and 20,000 sq ft), across the truth\n        counties' parcel lot-size bins. Writes validation/lot_size_cap_bins.json (aggregates only).\nWhy:    M1 of the lever: a lot can be split under a cap only if it holds two lots of the cap's size.\nMethod: Counts per acreage bin come from validation/eligible_lots_truth.json (count/statistics queries; no parcel\n        records). Within a bin the share above a threshold is interpolated as if lot areas were spread evenly on a log\n        scale between the bin's edges. Only counties whose acreage covers at least 80% of single-family parcels\n        (the lot-room rule of D-046), ordinary groups (not rowhouse-dominant or dense-core) and the lot-room training\n        split (the locked D-057 test counties are left out) are used. Output per class and threshold: n, p10, p50,\n        p90 across counties; and, per cap, the mean homes a splittable lot holds (floor(area / cap), at most 4, over\n        lots of at least twice the cap).\n        Lot fit (D-382, F4 levers setbacks and max_stories): the same shares at the lot-fit thresholds (smallest lots\n        that hold a house and a detached ADU fall near 6,500 sq ft at central values), and per class the mean over the\n        same counties of each county's share of lots in each bin, so the model can read the share at any threshold\n        (the share above a threshold is linear in the bin shares, so it equals the mean of the county shares). Each\n        threshold is computed on its own: adding thresholds leaves the 6,000, 10,000 and 20,000 values unchanged.",
  "source": "validation/eligible_lots_truth.json",
  "decision": "D-114",
  "experiment": "E-079",
@@ -8,6 +8,36 @@
   10000,
   20000
  ],
+ "lot_fit_thresholds_sqft": [
+  4000,
+  5000,
+  6500,
+  8000,
+  12000
+ ],
+ "lot_fit_decision": "D-382",
+ "bin_edges_acres": {
+  "lt_0115": [
+   0.02295684113865932,
+   0.115
+  ],
+  "b0115_025": [
+   0.115,
+   0.25
+  ],
+  "b025_1": [
+   0.25,
+   1.0
+  ],
+  "b1_10": [
+   1.0,
+   10.0
+  ],
+  "ge_10": [
+   10.0,
+   100.0
+  ]
+ },
  "by_class": {
   "rural": {
    "n": 37,
@@ -32,6 +62,31 @@
     "p50": 0.604,
     "p90": 0.727
    },
+   "ge_4000": {
+    "p10": 0.907,
+    "p50": 0.965,
+    "p90": 0.985
+   },
+   "ge_5000": {
+    "p10": 0.893,
+    "p50": 0.959,
+    "p90": 0.983
+   },
+   "ge_6500": {
+    "p10": 0.76,
+    "p50": 0.885,
+    "p90": 0.946
+   },
+   "ge_8000": {
+    "p10": 0.644,
+    "p50": 0.838,
+    "p90": 0.919
+   },
+   "ge_12000": {
+    "p10": 0.436,
+    "p50": 0.738,
+    "p90": 0.855
+   },
    "homes_per_split_lot_cap_3000": {
     "p10": 3.24,
     "p50": 3.7,
@@ -46,6 +101,13 @@
     "p10": 3.38,
     "p50": 3.51,
     "p90": 3.66
+   },
+   "bin_shares_mean": {
+    "lt_0115": 0.059323,
+    "b0115_025": 0.23944,
+    "b025_1": 0.326914,
+    "b1_10": 0.298955,
+    "ge_10": 0.075369
    }
   },
   "suburban": {
@@ -72,6 +134,31 @@
     "p50": 0.501,
     "p90": 0.688
    },
+   "ge_4000": {
+    "p10": 0.868,
+    "p50": 0.956,
+    "p90": 0.98
+   },
+   "ge_5000": {
+    "p10": 0.847,
+    "p50": 0.949,
+    "p90": 0.976
+   },
+   "ge_6500": {
+    "p10": 0.726,
+    "p50": 0.87,
+    "p90": 0.936
+   },
+   "ge_8000": {
+    "p10": 0.608,
+    "p50": 0.81,
+    "p90": 0.899
+   },
+   "ge_12000": {
+    "p10": 0.412,
+    "p50": 0.675,
+    "p90": 0.815
+   },
    "homes_per_split_lot_cap_3000": {
     "p10": 3.22,
     "p50": 3.6,
@@ -86,6 +173,13 @@
     "p10": 3.11,
     "p50": 3.38,
     "p90": 3.62
+   },
+   "bin_shares_mean": {
+    "lt_0115": 0.067678,
+    "b0115_025": 0.271012,
+    "b025_1": 0.380462,
+    "b1_10": 0.247669,
+    "ge_10": 0.033178
    }
   },
   "urban": {
@@ -113,6 +207,31 @@
     "p50": 0.537,
     "p90": 0.699
    },
+   "ge_4000": {
+    "p10": 0.882,
+    "p50": 0.963,
+    "p90": 0.984
+   },
+   "ge_5000": {
+    "p10": 0.863,
+    "p50": 0.957,
+    "p90": 0.981
+   },
+   "ge_6500": {
+    "p10": 0.735,
+    "p50": 0.874,
+    "p90": 0.943
+   },
+   "ge_8000": {
+    "p10": 0.626,
+    "p50": 0.816,
+    "p90": 0.909
+   },
+   "ge_12000": {
+    "p10": 0.413,
+    "p50": 0.701,
+    "p90": 0.827
+   },
    "homes_per_split_lot_cap_3000": {
     "p10": 3.2,
     "p50": 3.66,
@@ -127,6 +246,13 @@
     "p10": 3.14,
     "p50": 3.46,
     "p90": 3.65
+   },
+   "bin_shares_mean": {
+    "lt_0115": 0.062519,
+    "b0115_025": 0.26229,
+    "b025_1": 0.354738,
+    "b1_10": 0.267732,
+    "ge_10": 0.052721
    }
   }
  }
