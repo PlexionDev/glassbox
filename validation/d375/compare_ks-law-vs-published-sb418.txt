@@ -1,4 +1,4 @@
-moved (allowed): /approval_clock_scenario/clauses: 324 values
+moved (allowed): /approval_clock_scenario/clauses: 322 values
 moved (allowed): /approval_clock_scenario/counties: 131 values
 moved (allowed): /approval_clock_scenario/effect_note: 1 values
 moved (allowed): /approval_clock_scenario/increment_over_prior_law: 1 values
@@ -17,5 +17,5 @@ moved (allowed): /reproduce/command: 1 values
 moved (allowed): /reproduce/panel_flags: 1 values
 moved (allowed): /sensitivity/computed_for: 1 values
 moved (allowed): /yearly_outputs/checks: 1 values
-moved (allowed): /yearly_outputs/districts: 3101 values
-outputs/app-runs/ks-law/run_20.json: 0 unexpected differences, 4428 allowed
+moved (allowed): /yearly_outputs/districts: 3096 values
+outputs/app-runs/ks-law/run_20.json: 0 unexpected differences, 4421 allowed

@@ -1,6 +1,6 @@
 {
  "decision": "D-375",
- "what": "tools/d375_compare.py of each rerun (model code 46add9fddb1fdebc) against the published run (outputs/app-runs as published, freeze-3.3 code 0cee953560435be1); ignored only: run ID, reproduce hashes, the sensitivity cache file name and the two new Kansas entries in other_variants; allowed moves listed for the Kansas law run only",
+ "what": "tools/d375_compare.py of each rerun (model code efae73788f46b44d) against the published run (outputs/app-runs as published, freeze-3.3 code 0cee953560435be1); ignored only: run ID, reproduce hashes, the sensitivity cache file name and the two new Kansas entries in other_variants; allowed moves listed for the Kansas law run only",
  "rows": [
   {
    "run": "in-current",
@@ -21,7 +21,7 @@
    "command": "node cli/run.ts --state 20 --economy typical --lot-size-cap ks_sb418 --approval-clock ks_sb418_hb2088 (make state-bundles), against the published SB 418 law run",
    "file": "validation/d375/compare_ks-law-vs-published-sb418.txt",
    "unexpected": 0,
-   "allowed": 4428
+   "allowed": 4421
   },
   {
    "run": "ks-sb418",
