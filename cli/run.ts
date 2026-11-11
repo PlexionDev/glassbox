@@ -1811,8 +1811,10 @@ async function main(): Promise<void> {
   const localTowns: Map<string, LocalAduTown[]> | undefined = TRACKER && !aduLawInForce(stateFips) ? new Map() : undefined;
   if (localTowns && TRACKER) {
     const excluded = new Set(EXCLUDE.map((e) => e.place));
+    // D-381: towns in municipalities a reach setting leaves out leave the mix too (10-digit county subdivision codes).
+    const reachExcluded = new Set(reachRows.map((r) => r.place));
     for (const t of TRACKER.municipalities) {
-      if (t.adu.status === "unknown" || (t.place_geoid && excluded.has(t.place_geoid))) continue;
+      if (t.adu.status === "unknown" || (t.place_geoid && excluded.has(t.place_geoid)) || reachExcluded.has(t.geoid)) continue;
       const c = contexts.find((x) => x.geoid === t.county);
       if (!c) continue; // county not in this run (fixtures, or no full permit record)
       const countyLots = TRACKER.county_sf_detached[t.county];

@@ -1,0 +1,354 @@
+{
+ "decision": "D-387",
+ "what": "official settings after the F5 wiring against the committed run files (tools/d387_compare.py; every value the published file holds must be equal)",
+ "allowed": {
+  "state runs": "reproduce.assumptions_versions eligibility-v4 to eligibility-v5 (D-363, before D-387; values equal)",
+  "pa_levers": "D-380 lot-share moves exactly as D-380 states: me_ld1829 349 / 1,199 / 6,298 to 349 / 1,197 / 6,399; ks_sb418 447 / 1,502 / 8,589 to 448 / 1,504 / 8,558; lever-lot-size-caps-v3 to v4; D-375's two Kansas clock variants skipped as tools/d375_compare.py does",
+  "labels": "D-383 evidence_label and evidence_limit added beside the parking results (new fields, no value changed)"
+ },
+ "rows": [
+  {
+   "run": "ak",
+   "against": "docs/generated/runs/ak.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "al",
+   "against": "docs/generated/runs/al.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "ar",
+   "against": "docs/generated/runs/ar.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "az",
+   "against": "docs/generated/runs/az.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "ca",
+   "against": "docs/generated/runs/ca.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "co",
+   "against": "docs/generated/runs/co.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "ct",
+   "against": "docs/generated/runs/ct.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "dc",
+   "against": "docs/generated/runs/dc.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "de",
+   "against": "docs/generated/runs/de.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "fl",
+   "against": "docs/generated/runs/fl.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "ga",
+   "against": "docs/generated/runs/ga.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "hi",
+   "against": "docs/generated/runs/hi.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "ia",
+   "against": "docs/generated/runs/ia.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "id",
+   "against": "docs/generated/runs/id.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "il",
+   "against": "docs/generated/runs/il.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "in",
+   "against": "docs/generated/runs/in.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "ks",
+   "against": "docs/generated/runs/ks.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "ky",
+   "against": "docs/generated/runs/ky.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "la",
+   "against": "docs/generated/runs/la.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "ma",
+   "against": "docs/generated/runs/ma.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "md",
+   "against": "docs/generated/runs/md.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "me",
+   "against": "docs/generated/runs/me.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "mi",
+   "against": "docs/generated/runs/mi.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "mn",
+   "against": "docs/generated/runs/mn.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "mo",
+   "against": "docs/generated/runs/mo.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "ms",
+   "against": "docs/generated/runs/ms.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "mt",
+   "against": "docs/generated/runs/mt.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "nc",
+   "against": "docs/generated/runs/nc.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "nd",
+   "against": "docs/generated/runs/nd.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "ne",
+   "against": "docs/generated/runs/ne.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "nh",
+   "against": "docs/generated/runs/nh.json",
+   "unexpected": 0,
+   "allowed": 0
+  },
+  {
+   "run": "nj",
+   "against": "docs/generated/runs/nj.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "nm",
+   "against": "docs/generated/runs/nm.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "nv",
+   "against": "docs/generated/runs/nv.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "ny",
+   "against": "docs/generated/runs/ny.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "oh",
+   "against": "docs/generated/runs/oh.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "ok",
+   "against": "docs/generated/runs/ok.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "or",
+   "against": "docs/generated/runs/or.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "pa",
+   "against": "docs/generated/runs/pa.json",
+   "unexpected": 0,
+   "allowed": 0
+  },
+  {
+   "run": "pa_hb2185",
+   "against": "docs/generated/runs/pa_hb2185.json",
+   "unexpected": 0,
+   "allowed": 0
+  },
+  {
+   "run": "pa_hb2186",
+   "against": "docs/generated/runs/pa_hb2186.json",
+   "unexpected": 0,
+   "allowed": 0
+  },
+  {
+   "run": "pa_levers",
+   "against": "docs/generated/runs/pa_levers.json",
+   "unexpected": 0,
+   "allowed": 5
+  },
+  {
+   "run": "pa_sb1346",
+   "against": "docs/generated/runs/pa_sb1346.json",
+   "unexpected": 0,
+   "allowed": 0
+  },
+  {
+   "run": "ri",
+   "against": "docs/generated/runs/ri.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "sc",
+   "against": "docs/generated/runs/sc.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "sd",
+   "against": "docs/generated/runs/sd.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "tn",
+   "against": "docs/generated/runs/tn.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "tx",
+   "against": "docs/generated/runs/tx.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "ut",
+   "against": "docs/generated/runs/ut.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "va",
+   "against": "docs/generated/runs/va.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "vt",
+   "against": "docs/generated/runs/vt.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "wa",
+   "against": "docs/generated/runs/wa.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "wi",
+   "against": "docs/generated/runs/wi.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "wv",
+   "against": "docs/generated/runs/wv.json",
+   "unexpected": 0,
+   "allowed": 1
+  },
+  {
+   "run": "wy",
+   "against": "docs/generated/runs/wy.json",
+   "unexpected": 0,
+   "allowed": 1
+  }
+ ],
+ "bundles": [
+  {
+   "bundle": "app/public/bundles/ks/state_panel.json",
+   "cites_equal": 1611,
+   "unexpected": 0,
+   "allowed": "law lot-size line 112 / 354 / 1,624 to 112 / 355 / 1,642 (D-380's stated after-figure)"
+  },
+  {
+   "bundle": "app/public/bundles/nh/answers.json",
+   "check": "single_stair choice (SB 282) five-year P10 / P50 / P90 and every quantile equal; other variants the five statute rows"
+  }
+ ],
+ "pre_wiring": "official Pennsylvania run equal in value to the run made on a03347c4 before the wiring (full compare; only the two D-383 label fields added)"
+}

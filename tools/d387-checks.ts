@@ -220,7 +220,9 @@ for (const id of ["official_current", "official_hb2186", "official_sb1346", "off
       chain(L, `${base}: non-decreasing in the odds 0.5 to 0.95, ${n}`, odds, n, "le");
       chain(L, `${base}: non-increasing in the premium 0 to 0.08, ${n}`, prem, n, "ge");
     }
-    const keep = base.endsWith("detached") ? ["missing_middle_benchmark", "parking_benchmark", "tod_benchmark", "fee_benchmark"] : ["parking_benchmark", "tod_benchmark", "fee_benchmark"];
+    // The flags act on every ADU and missing-middle scenario of a run (E.md), so only parking, TOD and fees must stay.
+    // (As first written this list also held missing middle for the detached-ADU bases; corrected to the lever's scope.)
+    const keep = ["parking_benchmark", "tod_benchmark", "fee_benchmark"];
     same(L, `${base}: other scenarios unchanged (hearing 0.8)`, `f5_hearing_0p8_${base}`, off, keep);
     if (names.includes("adu_benchmark")) for (const id of [`f5_hearing_0p8_${base}`, `f5_local_review_0p05_${base}`]) {
       const a = scen(run(id), "adu_benchmark")!.current_law_alone_five_year, b = scen(run(off), "adu_benchmark")!.current_law_alone_five_year;

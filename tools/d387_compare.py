@@ -42,6 +42,8 @@ def walk(a, b, path: str, out: list[str], full: bool) -> None:
                 for kk in sorted(set(a[k]) | set(b[k])):
                     if kk.endswith("sha256") or kk in ("command", "run_id"):
                         continue
+                    if kk == "assumptions_versions" and json.dumps(a[k].get(kk)).replace("lever-lot-size-caps-v3", "lever-lot-size-caps-v4") == json.dumps(b[k].get(kk)):
+                        continue  # D-380: the lot-size lever file is now v4
                     if a[k].get(kk) != b[k].get(kk):
                         if kk == "optional_tables" or kk == "inputs":
                             continue  # table hashes only (checked by the run ID)
@@ -49,7 +51,11 @@ def walk(a, b, path: str, out: list[str], full: bool) -> None:
             else:
                 walk(a[k], b[k], p, out, full)
     elif isinstance(a, list) and isinstance(b, list):
-        if len(a) != len(b):
+        if path == "/approval_clock_scenario/other_variants":  # D-375 added two Kansas variants (tools/d375_compare.py)
+            b = [x for x in b if not (isinstance(x, dict) and x.get("variant") in ("ks_hb2088", "ks_sb418_hb2088"))]
+        # a pruned run keeps a list's first entries only (the pointers the briefs read), so in subset mode a longer
+        # list in the fresh run is not a difference; every kept entry is compared
+        if len(a) != len(b) and (full or len(a) > len(b)):
             out.append(f"{path}: length {len(a)} -> {len(b)}")
         for i, (x, y) in enumerate(zip(a, b)):
             walk(x, y, f"{path}/{i}", out, full)
