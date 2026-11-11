@@ -2129,6 +2129,7 @@ sources:
     limitations: >-
       Average current spending (capital and debt service left out), not the extra cost of one more pupil; a district
       spanning counties is counted in its coded county.
+      New Hampshire (D-404): also the per-pupil current spending of each New Hampshire town's school districts, because the state Department of Education site refuses automated access (robots.txt answers HTTP 403 to the guard; validation/fiscal/nh_fiscal_terms_evidence.json) and the coordinator ruled the refusal final, with no manual download.
 
   - id: fiscal_acs5_values
     name: American Community Survey 5-year, B25077 median value, B25103 median real estate taxes and B25107 median value by year built, with margins of error, for the ranges of new-home values and tax rates
@@ -2147,6 +2148,7 @@ sources:
       (built 2020 or later); margins turned into standard errors (MOE / 1.645).
     limitations: >-
       Owner-reported values and taxes; medians, so the ratio of the two medians is not the median rate.
+      New Hampshire (D-404): also each town's effective property tax rate (median taxes paid over median home value, B25103 over B25077, county subdivision; estimated, not the statutory rate), because the state Department of Revenue Administration site refuses automated access (robots.txt answers HTTP 403 to the guard; validation/fiscal/nh_fiscal_terms_evidence.json) and the coordinator ruled the refusal final, with no manual download. Kansas (after D-402): B19013 and B11001 for the income tax brackets.
 
   - id: fiscal_bps_valuation
     name: Building Permits Survey, county and state annual files 2020-2024, for construction value per home by building size and the mix of new homes
