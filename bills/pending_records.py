@@ -162,8 +162,10 @@ def previous_hashes(rec: dict, status_file: Path) -> dict[str, str]:
 
 
 def _visible(body: bytes) -> str:
-    from pipeline.law.access import visible_text
-    return visible_text(body.decode("utf-8", errors="replace"))
+    """A page's visible text: scripts, styles, comments and tags removed, entities decoded, whitespace collapsed."""
+    import html
+    page = re.sub(r"(?is)<script.*?</script>|<style.*?</style>|<!--.*?-->", " ", body.decode("utf-8", errors="replace"))
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page))).strip()
 
 
 def _previous_body(sha: str) -> bytes | None:
