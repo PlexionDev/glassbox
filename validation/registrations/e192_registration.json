@@ -274,7 +274,8 @@
    },
    "use": "the fail path's evidence: read only after the first result is recorded and a rebuilt room step is registered fresh; never pooled with the first set"
   },
-  "host_prerequisite": "each first-set host is recorded in pipeline/access_extra.yaml hosts with its terms basis (the D-306 survey reading) by the coordinator, and passes pipeline/source_access.check, before the dry run; a host the guard refuses removes its state, and the set is recomputed by the rule above before any count"
+  "host_prerequisite": "done 2026-11-11 (coordinator ruling after D-389): each host's terms and metadata pages were read and its count-query URL passed robots and the AI-agent rule through the guard, with no data read (pipeline/terms_hunt.py --run d389; validation/parcel_terms/evidence_d389.json); all three cleared and are recorded in pipeline/access_extra.yaml hosts: enterprise.gisdata.mn.gov (MnGeo: right to use for any purpose), gis.ne.gov (layer licenceInfo: general use and analysis, no restriction stated), services.nconemap.gov (NC OneMap: free and unrestricted use policy)",
+  "host_refusal_rule": "a guard refusal or unclear terms for a state's host, at any later check (the dry run or the scoring run, before any count), is final for that state: the state is removed and never re-admitted for E-192. If it is a first-set state, the first set is recomputed by first_set_rule from the remaining unseen-pool states (in hash order) before any count is read, and the recomputation is recorded; the second set is then the states left over. If fewer than 10 evidence counties remain in the first set, F2 is INSUFFICIENT EVIDENCE (not passed) and the G-C fallback applies. A second-set state refused is dropped from the fail path the same way"
  },
  "holdout": {
   "unit": "market",
@@ -320,7 +321,7 @@
   ],
   "combine": "protocol v2 combine rule over the gating components and thresholds"
  },
- "fail_path": "if F2 fails: the Fits room step is not shown as checked on fresh evidence; it is rebuilt only for reasons from data or published evidence (a lot-area source, a documented method error), never from the first set's counts, which are not inspected beyond the registered report; the rebuilt step is registered fresh and checked once on the second set (Nebraska and North Carolina, fixed now)",
+ "fail_path": "if F2 fails: the Fits room step is not shown as checked on fresh evidence; it is rebuilt only for reasons from data or published evidence (a lot-area source, a documented method error), never from the first set's counts, which are not inspected beyond the registered report; the rebuilt step is registered fresh and checked once on the second set (Nebraska and North Carolina, fixed now); a host refusal or unclear terms is handled by test_set.host_refusal_rule (final for that state)",
  "reader": {
   "module": "tools/f2_room_counts.py (lane U/F)",
   "rule": "refuses every count query against an evidence county until the scoring unlock holds; count queries only; each query's URL, UTC time and response in the result; release archive off in the scoring run"
