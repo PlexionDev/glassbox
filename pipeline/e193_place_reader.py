@@ -218,26 +218,26 @@ def fetch_fit_files(years=FIT_YEARS) -> dict:
     return rec
 
 
-def fetch_test_files(root: Path = ROOT, tranches=("A",)) -> dict:
+def fetch_test_files(root: Path = ROOT, tranches=("A",), dest: Path | None = None) -> dict:
     """The only path to a 2026 file (scoring only): unlock and start marker first, release archive off."""
     check_request("sep_ytd", [TEST_YEAR], values=True, tranches=tranches, root=root)
     os.environ.update({"GLASSBOX_ARCHIVE": "0"})  # E-189 amendment 1: the outcome bytes stay out of the release archive
     files = {}
     for rr, folder in REGIONS.items():
         url = f"{BPS_PLACE}{folder}/{rr}{TEST_YEAR % 100:02d}09y.txt"
-        files[rr] = _download(url, TEST_RAW / f"{rr}{TEST_YEAR % 100:02d}09y.txt")
+        files[rr] = _download(url, (dest or root / "data/raw_asof/e193") / f"{rr}{TEST_YEAR % 100:02d}09y.txt")
     return {"release_archive": "off (GLASSBOX_ARCHIVE=0)", "files": files}
 
 
 SOC_PUF = "https://www.census.gov/construction/chars/xls/soc25.xlsx"  # houses sold in 2025 (microdata page, read 2026-11-11)
 
 
-def fetch_soc_puf(root: Path = ROOT, tranches=("A",)) -> dict:
+def fetch_soc_puf(root: Path = ROOT, tranches=("A",), dest: Path | None = None) -> dict:
     """The Survey of Construction public use file for component P6: unseen until the score, so it is fetched only after
     the scoring unlock and the start marker hold (the same gate as the 2026 rows), with the release archive off."""
     check_request("sep_ytd", [TEST_YEAR], values=True, tranches=tranches, root=root)
     os.environ.update({"GLASSBOX_ARCHIVE": "0"})
-    return _download(SOC_PUF, TEST_RAW / "soc25.xlsx")
+    return _download(SOC_PUF, (dest or root / "data/raw_asof/e193") / "soc25.xlsx")
 
 
 if __name__ == "__main__":

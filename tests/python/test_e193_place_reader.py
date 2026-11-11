@@ -28,19 +28,21 @@ def _write(raw: Path, name: str, lines: list[str]) -> None:
 
 
 def test_2026_values_refused_before_any_file_opens(tmp_path, monkeypatch):
+    # root=tmp_path: no unlock, marker or registration exists there, so nothing can reach a real file
     opened = []
     real = Path.open
     monkeypatch.setattr(Path, "open", lambda self, *a, **k: opened.append(self) or real(self, *a, **k))
     for tr in (("A",), ("B",), ("A", "B")):
         with pytest.raises(R.TestWindowRefused):
-            R.read_rows("sep_ytd", [2026], tranches=tr, raw=tmp_path)
+            R.read_rows("sep_ytd", [2026], tranches=tr, raw=tmp_path, root=tmp_path)
         with pytest.raises(R.TestWindowRefused):
-            R.read_rows("sep_ytd", [2026], values=False, tranches=tr, raw=tmp_path)
+            R.read_rows("sep_ytd", [2026], values=False, tranches=tr, raw=tmp_path, root=tmp_path)
     with pytest.raises(R.TestWindowRefused):
-        R.fetch_test_files()
+        R.fetch_test_files(root=tmp_path, dest=tmp_path / "x")
     with pytest.raises(R.TestWindowRefused):  # P6: the SOC public use file is gated like the 2026 rows
-        R.fetch_soc_puf()
-    assert not [p for p in opened if "2609y" in p.name]
+        R.fetch_soc_puf(root=tmp_path, dest=tmp_path / "x")
+    assert not [p for p in opened if "2609y" in p.name or p.name == "soc25.xlsx"]
+    assert not (tmp_path / "x").exists()
 
 
 def test_values_after_the_vintage_refused(tmp_path):
@@ -90,6 +92,15 @@ def test_locked_counties_dropped_through_the_guard_call(tmp_path):
     counts: dict = {}
     assert R.read_rows("sep_ytd", [2014], raw=tmp_path, counts=counts)[2014] == []
     assert counts == {"locked_county": 1}
+
+
+def test_sealed_county_year_dropped_on_identifiers(tmp_path, monkeypatch):
+    import pipeline.sealed as sealed
+    monkeypatch.setattr(sealed, "is_sealed", lambda g, y: g == "48491" and y >= 2014)  # synthetic seal (the guard call is replaced)
+    _write(tmp_path, "1409y.txt", [_line("48", "491", "22222", 60000, _vals("X"))])
+    counts: dict = {}
+    assert R.read_rows("sep_ytd", [2014], raw=tmp_path, counts=counts)[2014] == []
+    assert counts == {"sealed_county_year": 1}
 
 
 def test_reader_opens_no_sealed_or_locked_file_itself():

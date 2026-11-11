@@ -423,7 +423,11 @@ def p6_component(test_rows: list[dict], X: dict, soc: dict[int, float]) -> dict:
         ratio = m / soc[d] if m and soc.get(d) else None
         out[d] = {"layer": m, "soc": soc.get(d), "ratio": ratio, "within_1_25": ratio is not None and 1 / 1.25 <= ratio <= 1.25}
     n = sum(x["within_1_25"] for x in out.values())
-    return {"divisions": out, "within": n, "pass": n >= 7}
+    return {"divisions": out, "within": n, "pass": n >= 7, "divisions_with_places": sum(1 for d in out.values() if d["layer"] is not None),
+            "notes": ["tranche A has places in 8 of the 9 divisions (none in the Middle Atlantic: NJ and NY are in tranche B, PA is excluded), "
+                      "so the rule of 7 of 9 needs 7 of those 8; a division with no place counts as not within",
+                      "dollar years differ: the layer's value is in the ACS release's dollars (2019-2023 release: 2023 dollars) and the SOC "
+                      "median is of 2025 sale prices; no deflator is applied, as registered (a known downward bias of the ratio)"]}
 
 
 # ---------------------------------------------------------------------------------------------- dry run (G-F)
@@ -458,16 +462,11 @@ def synthetic_files(dest: Path, seed: int = 193) -> int:
     return n
 
 
-def _dry_soc(clone: Path, test_rows: list[dict], X: dict) -> tuple[bool, dict | None]:
+def soc_fixture_bytes(seed: int = 193) -> bytes:
+    """A synthetic SOC file (SLPR, DIV, SALE, WEIGHT), no real value."""
     import io
     import openpyxl
-    from pipeline import e193_place_reader as RD, http
-    try:
-        RD.fetch_soc_puf(root=Path(tempfile.mkdtemp()))
-        return False, None  # must refuse outside an unlocked checkout
-    except RD.TestWindowRefused:
-        pass
-    rng = random.Random(193)
+    rng = random.Random(seed)
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.append(["SLPR", "DIV", "SALE", "WEIGHT"])
@@ -475,44 +474,49 @@ def _dry_soc(clone: Path, test_rows: list[dict], X: dict) -> tuple[bool, dict | 
         ws.append([rng.randint(250, 600) * 1000, rng.randint(1, 9), 202500 + rng.randint(1, 12), 30.0])
     buf = io.BytesIO()
     wb.save(buf)
-    body = buf.getvalue()
+    return buf.getvalue()
 
-    class _R:
-        def __init__(self, b, ct):
-            import email.message
-            self._b, self.status, self._p = b, 200, 0
-            self.headers = email.message.Message()
-            self.headers["Content-Length"] = str(len(b))
-            self.headers["Content-Type"] = ct
 
-        def read(self, n=-1):
-            c = self._b[self._p:] if n is None or n < 0 else self._b[self._p:self._p + n]
-            self._p += len(c)
-            return c
+class _StubResponse:
+    def __init__(self, body: bytes, ctype: str):
+        import email.message
+        self._b, self.status, self._p = body, 200, 0
+        self.headers = email.message.Message()
+        self.headers["Content-Length"] = str(len(body))
+        self.headers["Content-Type"] = ctype
 
-        def __enter__(self):
-            return self
+    def read(self, n=-1):
+        c = self._b[self._p:] if n is None or n < 0 else self._b[self._p:self._p + n]
+        self._p += len(c)
+        return c
 
-        def __exit__(self, *a):
-            return False
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def install_dry_run_stub(fixture: Path):
+    """Dry run only: pipeline.http.open_url serves the synthetic September 2026 files, the synthetic SOC file and a
+    permissive robots.txt; everything else in pipeline.http and pipeline.source_access runs as in the real run. Returns
+    the function that restores the real open_url."""
+    from pipeline import e193_place_reader as RD, http
     real = http.open_url
+    soc = soc_fixture_bytes()
 
     def stub(url, *, timeout, extra_headers=None, data=None, follow_redirects=True, context=None):
         if url.endswith("/robots.txt"):
-            return _R(b"User-agent: *\nAllow: /\n", "text/plain")
+            return _StubResponse(b"User-agent: *\nAllow: /\n", "text/plain")
         if url == RD.SOC_PUF:
-            return _R(body, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
-        raise SystemExit(f"e193 dry run: the stub serves only the SOC file, not {url}")
+            return _StubResponse(soc, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+        if url.startswith(RD.BPS_PLACE):
+            f = fixture / url.rsplit("/", 1)[1]
+            if f.is_file():
+                return _StubResponse(f.read_bytes(), "text/plain")
+        raise SystemExit(f"e193 dry run: the stub serves only the fixture files, not {url}")
     http.open_url = stub
-    old_raw = RD.TEST_RAW
-    RD.TEST_RAW = Path(tempfile.mkdtemp()) / "raw_asof"
-    try:
-        rec = RD.fetch_soc_puf(root=clone)
-        p6 = p6_component(test_rows, X, soc_division_medians(RD.TEST_RAW / "soc25.xlsx"))
-        return bool(rec.get("sha256")) and len(p6["divisions"]) == 9, p6
-    finally:
-        http.open_url = real
-        RD.TEST_RAW = old_raw
+    return lambda: setattr(http, "open_url", real)
 
 
 def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
@@ -577,45 +581,47 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
         _git(clone, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
         after = SU.unlock_problems(unlock, experiment="E-193", allowed_after=("validation/accuracy/e193_scoring_started.json",), root=clone)
         step("unlock: the shared unlock accepts the dummy review and unlock in the clone", c2.returncode == 0 and not after, (c2.stdout + c2.stderr + "; ".join(after))[:500])
-        # scoring path on synthetic rows (no 2026 value exists in this run)
+        # the scoring path itself: score(mode "dry_run") in the clone, on synthetic files served by the stub; the stub is
+        # installed before any refusal check, so no step of the dry run can reach a real file
         fx = tmp / "fixture"
         n = synthetic_files(fx)
-        marker = clone / "validation/accuracy/e193_scoring_started.json"
-        marker.write_text(json.dumps({"experiment": "E-193", "dry_run": True}) + "\n")
-        log.write_text(log.read_text() + f"| {dt.date.today().isoformat()} | Claude Code / Claude Opus 5.5 | E-193 dry run: start marker (throwaway clone) | dummy; never in the repository |\n")
-        _git(clone, "add", "-A", check=True)
-        c3 = subprocess.run(["git", "-C", str(clone), "-c", "user.email=" + "paul" + "@" + "plexion.com", "commit", "-q", "-m", f"E-193 dry run: start marker\n\n{coauthor}\n"], capture_output=True, text=True)
-        p3 = _git(clone, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
-        step("start marker committed through the hooks and pushed before any 2026 file is read", c3.returncode == 0 and p3.returncode == 0, c3.stdout + c3.stderr + p3.stderr)
         from pipeline import e193_place_reader as RD
-        u = universe(2026, raw=fx, root=clone, tranches=("A",))
-        step("reader: synthetic 2026 rows of tranche A parsed only after the unlock and marker; tranche B refused", bool(u), f"{len(u)} tranche A places of {n} synthetic rows")
+        restore = install_dry_run_stub(fx)
         try:
-            universe(2026, raw=fx, root=clone, tranches=("A", "B"))
-            step("reader: tranche B refused without its fresh registration", False)
-        except RD.TestWindowRefused as e:
-            step("reader: tranche B refused without its fresh registration", True, str(e)[:200])
-        rng = random.Random(193)
-        dummy_S = {f"2026:{r['fips']}": {"full": rng.random()} for r in u}
-        X = inputs(2025) if (WORK / "place_inputs_2025.json").exists() else None
-        if X is None:
-            step("evaluate: dummy layer on the synthetic rows", False, "outputs/e193/place_inputs_2025.json missing")
-        else:
-            test_rows = assemble(2026, u, dummy_S, {}, X)
-            fit_rows = []
-            for r in test_rows:
-                fr = dict(r, y=int(rng.random() < 0.3), y2=int(rng.random() < 0.25), y34=int(rng.random() < 0.1))
-                fit_rows.append(fr)
-            # P6 through the gated fetch with pipeline.http.open_url stubbed to serve a synthetic SOC file (no real value)
-            soc_ok, p6 = _dry_soc(clone, test_rows, X)
-            step("P6: SOC file fetched only through the gated path (refused before the unlock, served by the stub after), division medians and the 7 of 9 rule computed", soc_ok, json.dumps(p6.get("within") if p6 else None))
-            res = evaluate(fit_rows, test_rows, p6)
-            step("evaluate: both arms fit, every gating component computed on the dummy rows", all(k in res["components"] for k in ("P1_brier_skill", "P5_regions")),
-                 json.dumps(res["readings"])[:300])
+            for what, fn in (("2026 files", lambda: RD.fetch_test_files(root=tmp, dest=tmp / "x")),
+                             ("SOC file", lambda: RD.fetch_soc_puf(root=tmp, dest=tmp / "x"))):
+                try:
+                    fn()
+                    step(f"refusal: the {what} are refused outside an unlocked checkout", False)
+                except RD.TestWindowRefused:
+                    step(f"refusal: the {what} are refused outside an unlocked checkout", True)
+            arch = ROOT / "data/archive"
+            before = sum(1 for _ in arch.rglob("*")) if arch.exists() else 0
+            res = score(clone, mode="dry_run", branch=branch)
+            after = sum(1 for _ in arch.rglob("*")) if arch.exists() else 0
+            remote = _git(bare, "log", "--format=%s", branch).stdout
+            step("score(): the start marker committed through the hooks and pushed before any fetch; the 2026 files and the SOC file "
+                 "through the gated reader; tranche A parsed; P6 and every gating component computed; the result committed and pushed",
+                 "E-193 start marker" in remote and "E-193 scored once" in remote and {"P1_brier_skill", "P6_soc_component"} <= set(res["components"]),
+                 json.dumps({"rows": res["rows"], "readings": res["readings"], "p6_within": res["p6"]["within"]})[:400])
+            step("archive off and tree clean through download and parse", after == before and not _git(clone, "status", "--porcelain").stdout.strip(),
+                 f"archive entries {before} -> {after}")
+            try:
+                score(clone, mode="dry_run", branch=branch)
+                step("a second run is refused (marker in the history)", False)
+            except SystemExit as e:
+                step("a second run is refused (marker in the history)", "refused" in str(e), str(e)[:200])
+            try:
+                RD.read_rows("sep_ytd", [2026], raw=clone / "data/raw_asof/e193", root=clone, tranches=("A", "B"))
+                step("reader: tranche B refused without its fresh registration", False)
+            except RD.TestWindowRefused as e:
+                step("reader: tranche B refused without its fresh registration", True, str(e)[:200])
+        finally:
+            restore()
         rec = {"experiment": "E-193", "result": "pass" if all(s["ok"] for s in steps) else "fail", "commit": head, "branch": branch,
                "ran_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
-               "what": "pipeline/e193_score.py dry-run: commit, push, gitleaks, branch tracking and unlock in a throwaway clone with a bare remote; reader and evaluate on synthetic September 2026 files (seed 193) with a dummy layer",
-               "dataset": {"synthetic_rows": n, "seed": 193, "rule": "2-unit building with probability 0.3, 3-4 unit with 0.15; identifiers of the 2025 annual files"},
+               "what": "pipeline/e193_score.py dry-run: commit, push, gitleaks, branch tracking and unlock in a throwaway clone with a bare remote; then score() itself (mode dry_run: marker committed and pushed before any fetch, gated fetches served by the stub, parse, P6, evaluate, result committed and pushed, second run refused) on synthetic September 2026 files and a synthetic SOC file (seed 193) with a dummy layer",
+               "dataset": {"synthetic_rows": n, "seed": 193, "layer": "dummy frozen layer (S uniform, seed 193)", "rule": "2-unit building with probability 0.3, 3-4 unit with 0.15; identifiers of the 2025 annual files"},
                "outcome_block": "imputed block (the first of the two value blocks: Bldgs, Units, Value for 1, 2, 3-4, 5+), as the BPS place file layout carries it; the reported block is the second",
                "steps": steps}
         return rec
@@ -626,30 +632,66 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
 
 # ---------------------------------------------------------------------------------------------- score (tranche A, once)
 
-def score(root: Path = ROOT) -> dict:
-    """The single registered score of tranche A (never run by lane P)."""
-    from pipeline.e193_place_reader import STARTED, UNLOCK, fetch_test_files
+def marker_in_history(root: Path) -> bool:
+    from pipeline.e193_place_reader import STARTED
+    p = _git(root, "log", "--all", "--format=%H", "--", STARTED)
+    return p.returncode == 0 and bool(p.stdout.strip())
+
+
+def commit_push(root: Path, files: list[str], msg: str, branch: str) -> str:
+    _git(root, "add", "--", *files, check=True)
+    c = subprocess.run(["git", "-C", str(root), "commit", "-q", "-m", msg], capture_output=True, text=True)  # the operator's identity
+    if c.returncode:
+        raise SystemExit(f"e193 score: commit failed ({msg[:60]}); nothing further done\n{(c.stdout + c.stderr)[-2000:]}")
+    head = _git(root, "rev-parse", "HEAD", check=True).stdout.strip()
+    p = _git(root, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
+    if p.returncode:
+        raise SystemExit(f"e193 score: push of {head} failed; nothing further done\n{p.stderr[-2000:]}")
+    return head
+
+
+def score(root: Path = ROOT, mode: str = "score", branch: str | None = None) -> dict:
+    """The single registered score of tranche A (never run by lane P). Order: archive off; the scoring unlock; the
+    scored-once checks (result, marker, marker in the git history); the start marker committed through the hooks and
+    pushed; only then the four September 2026 files and the SOC file through the gated reader; tranche A parsed;
+    evaluate; the result committed and pushed. mode "dry_run" is this same function inside the dry run's throwaway clone,
+    with pipeline.http.open_url stubbed and a dummy frozen layer; it refuses to run in the repository itself."""
+    import os
+    from pipeline.e193_place_reader import STARTED, UNLOCK, fetch_soc_puf, fetch_test_files
     from pipeline.scoring_unlock import require_scoring_unlock
+    if mode not in ("score", "dry_run"):
+        raise SystemExit(f"e193 score: unknown mode {mode}")
+    if mode == "dry_run" and root.resolve() == ROOT.resolve():
+        raise SystemExit("e193 score: refused: mode dry_run runs only in a throwaway clone")
+    os.environ.update({"GLASSBOX_ARCHIVE": "0"})
     info = require_scoring_unlock(UNLOCK, experiment="E-193", allowed_after=(STARTED,), root=root)
-    result = OUT / "e193_result_tranche_A.json"
-    if result.exists() or (root / STARTED).exists():
-        raise SystemExit("e193 score: refused: scored once (the result or the start marker exists)")
-    (root / STARTED).write_text(json.dumps({"experiment": "E-193", "tranche": "A", "utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"), **info}, indent=1) + "\n")
-    from pipeline.e193_place_reader import fetch_soc_puf
-    files = fetch_test_files(root, tranches=("A",))
-    files["soc_puf"] = fetch_soc_puf(root)
-    u = universe(2026, root=root, tranches=("A",))
+    result = "validation/builder_econ/e193/e193_result_tranche_A.json"
+    if (root / result).exists() or (root / STARTED).exists() or marker_in_history(root):
+        raise SystemExit("e193 score: refused: tranche A is scored once (a result or start marker exists, or the marker is in the git history)")
+    branch = branch or _git(root, "symbolic-ref", "--short", "HEAD").stdout.strip()
+    (root / STARTED).write_text(json.dumps({"experiment": "E-193", "tranche": "A", "mode": mode, "started_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+                                            "git_head": info["head"], "rule": "while this file or the result exists, or this file is in the git history, the scorer refuses"}, indent=1) + "\n")
+    mc = commit_push(root, [STARTED], f"E-193 start marker ({mode})", branch)
+    raw = root / "data/raw_asof/e193"
+    files = fetch_test_files(root, tranches=("A",), dest=raw)
+    files["soc_puf"] = fetch_soc_puf(root, dest=raw)
+    u = universe(2026, raw=raw, root=root, tranches=("A",))
     for r in u:
         r["key"] = f"2026:{r['fips']}"
     X = inputs(2025)
-    S = json.loads((WORK / "s_2025_draws.json").read_text())["rows"]
+    if mode == "dry_run":
+        rng = random.Random(193)
+        S = {r["key"]: {"full": rng.random()} for r in u}
+    else:
+        S = json.loads((WORK / "s_2025_draws.json").read_text())["rows"]
     test_rows = assemble(2026, u, S, past_shares(2026), X)
     fit_rows = [r for y in FIT_YEARS for r in assemble(y, universe(y), json.loads((WORK / f"s_dev_{y - 1}.json").read_text())["rows"], past_shares(y), inputs(y - 1))]
-    p6 = p6_component(test_rows, X, soc_division_medians(ROOT / "data/raw_asof/e193/soc25.xlsx"))
-    res = {"experiment": "E-193", "registration": "E-193", "tranche": "A", "unlock": info, "files": files, **evaluate(fit_rows, test_rows, p6)}
-    c = res["components"]
-    res["pass"] = all(v is True for k, v in c.items())
-    result.write_text(json.dumps(res, indent=1) + "\n")
+    p6 = p6_component(test_rows, X, soc_division_medians(raw / "soc25.xlsx"))
+    res = {"experiment": "E-193", "registration": "E-193", "tranche": "A", "mode": mode, "unlock": info, "start_marker_commit": mc,
+           "files": files, "rows": len(test_rows), **evaluate(fit_rows, test_rows, p6)}
+    res["pass"] = all(v is True for v in res["components"].values())
+    (root / result).write_text(json.dumps(res, indent=1, default=str) + "\n")
+    res["result_commit"] = commit_push(root, [result], f"E-193 scored once ({mode})", branch)
     return res
 
 

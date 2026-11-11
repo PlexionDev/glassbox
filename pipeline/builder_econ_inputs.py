@@ -702,7 +702,8 @@ RHFS = {2015: (2017, 0.4269), 2021: (2023, 0.395058)}  # survey: (usable from or
 
 
 def _last_modified(rel: int) -> str | None:
-    """Latest Last-Modified among a release's fetched files (the date the files were posted; conservative)."""
+    """Latest Last-Modified among a release's fetched files (when Census placed them on its server; this precedes the public
+    release, and a file re-placed later only makes the date later)."""
     import email.utils
     log = _fetch_log()
     lms = [email.utils.parsedate_to_datetime(f["last_modified"]) for f in log.get(str(rel), {}).get("files", []) if f.get("last_modified")]
@@ -710,7 +711,10 @@ def _last_modified(rel: int) -> str | None:
 
 
 def release_for_origin(origin: int) -> int | None:
-    """The latest full-table ACS 5-year release whose files were posted by 31 December of the origin year."""
+    """The latest full-table ACS 5-year release whose files carry a Last-Modified date on or before 31 December of the origin
+    year. Last-Modified is when Census placed the files on its server, which precedes the public release by days to
+    weeks (2021 release: files 2022-11-22, public 2022-12-08), so the rule is stated as Last-Modified on or before
+    31 December, not as the publication date."""
     ok = [r for r in (*SEQ_RELEASES, *TB_RELEASES) if r not in GROWTH_ONLY_RELEASES and (lm := _last_modified(r)) and lm <= f"{origin}-12-31"]
     return max(ok) if ok else None
 

@@ -5,9 +5,9 @@
  "name": "State House District 149",
  "observed": {
   "buildings": 2,
-  "homes": 8,
+  "homes": 6,
   "places_with_any": 2,
   "places_total": 4,
-  "source": "pencils/house/149.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates"
+  "source": "pencils/house/149.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates; municipal totals shared out by 2020 block housing units; not where the permits were issued; county unincorporated areas shared by the county's 2020 block housing units"
  }
 }

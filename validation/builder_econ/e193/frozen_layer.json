@@ -33,17 +33,16 @@
   "outputs/e193/rows_2026_test.json": "dc34ad75234c226c817c49a261682f46fb7d28881dd0a249df6af4e5e0798d50"
  },
  "code": {
-  "turbo/src/rebuild/v2.ts": "7ef5461b79ee84134d59a83d6410a8f03e76ad2ce13c442efa571021d8dd95f8",
-  "turbo/src/rebuild/layer.ts": "cf58dc855fd6095b053f0aa241eebe8ca8163d2f8a771973d19ca1fa01bb46d0",
   "turbo/src/rebuild/basis.ts": "2043488918993445903cd85511b43df163be5f0c1f16227e7f4321d1a49aff91",
+  "turbo/src/rebuild/layer.ts": "cf58dc855fd6095b053f0aa241eebe8ca8163d2f8a771973d19ca1fa01bb46d0",
   "turbo/src/rebuild/market.ts": "aff6e11fedc80dae9a4476862c4b564eb0f0a774f6fd81653083bcb6cc9c45b2",
   "turbo/src/rebuild/mix.ts": "890c92740f52255d2fe0ec06d82febedf837431c86077bdc6f076b5354f24ae6",
   "turbo/src/rebuild/revenue.ts": "7e7eb2f267b9845df0e6fe29d84158ddc497a98609eec670e4074d9ea2042c42",
+  "turbo/src/rebuild/v2.ts": "7ef5461b79ee84134d59a83d6410a8f03e76ad2ce13c442efa571021d8dd95f8",
   "turbo/assumptions/rebuild_r2r3_v2.yaml": "8e4980579fe46cdbd7c1747062bed4d2df7707c4a46233e318d9280cb8fd1747",
   "tools/pencils_check.ts": "f55ed9735802bbbbacaec90a94494774c8c3f38cc46ba164ad3bdc216307417f",
-  "pipeline/builder_econ_inputs.py": "f16b1fe3596f2ea8ac0bf822b438ebd108cfa7589c49379c5221573ce47cb4d5",
-  "pipeline/e193_place_reader.py": "708f02681e19454cb6f444367b00d38158948d18a3db08a951e6f3951360a834",
-  "pipeline/e193_score.py": "e4be138d0930fd0d007d4849cd29a841b1253b185b72a77a42ca8457c29e88df"
+  "pipeline/builder_econ_inputs.py": "9b0593a0689c519e785cc729a69af8b67da29688df48511c9ec881eae401fcd2"
  },
- "note": "outputs/e193 is git-ignored (public Census figures and derived shares); these SHA-256 values pin it. Rebuild: pipeline/builder_econ_inputs.py place-build <origin>; node tools/pencils_check.ts"
+ "note": "outputs/e193 is git-ignored (public Census figures and derived shares); these SHA-256 values pin it. Rebuild: pipeline/builder_econ_inputs.py place-build <origin>; node tools/pencils_check.ts",
+ "scope": "the layer only: its inputs, its S files, its terms and the code that computes them; the reader and the scorer are pinned by the G-F dry-run commit (validation/builder_econ/e193/dry_run.json), not here. Re-pinned 2026-11-11 after a docstring-only change to pipeline/builder_econ_inputs.py (no input or S file changed)"
 }

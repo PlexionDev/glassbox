@@ -4,10 +4,10 @@
  "id": "020",
  "name": "State Senate District 20",
  "observed": {
-  "buildings": 15,
-  "homes": 44,
+  "buildings": 16,
+  "homes": 47,
   "places_with_any": 8,
-  "places_total": 123,
-  "source": "pencils/senate/020.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates"
+  "places_total": 113,
+  "source": "pencils/senate/020.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates; municipal totals shared out by 2020 block housing units; not where the permits were issued; county unincorporated areas shared by the county's 2020 block housing units"
  }
 }
