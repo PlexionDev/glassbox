@@ -458,3 +458,19 @@ def test_likely_built_not_above_fits_added_except_the_labelled_hb2185_areas(chec
         kind, aid, bill = x.split()
         doc = json.loads((ROOT / f"app/public/bundles/pa/funnel_geo/{kind}/{aid}.json").read_text())
         assert "freeze-5 runs HB 2185 with its 602(d) reach" in doc["bills"][bill]["settings"]["official"]["likely_built"]["source"]
+
+
+def test_bundle_likely_built_basis_strings_are_pinned():
+    """The app schema's enum (f5/build): municipalities shared_from_county_by_fits, every other area run."""
+    d = ROOT / "app/public/bundles/pa/funnel_geo"
+    if not (d / "index.json").exists():
+        pytest.skip("bundle not built")
+    seen = set()
+    for kind in ("state", "county", "house", "senate", "municipality"):
+        want = "shared_from_county_by_fits" if kind == "municipality" else "run"
+        for f in sorted((d / kind).glob("*.json")):
+            for bill in json.loads(f.read_text())["bills"].values():
+                for blk in bill["settings"].values():
+                    assert blk["likely_built"]["basis"] == want, (kind, f.name)
+                    seen.add(blk["likely_built"]["basis"])
+    assert seen == {"run", "shared_from_county_by_fits"}
