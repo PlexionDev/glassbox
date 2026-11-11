@@ -1,5 +1,5 @@
 {
- "status": "DRAFT (R20 scope) 2026-11-11, D-397: every rule below is fixed and committed before any input or outcome value of an evidence county was read; nothing computed. Fields added later, each from data other than the evidence counties: guards.G-E development readings (Pennsylvania and New Hampshire counties), guards.G-F.dry_run_commit (after the dry run on synthetic inputs). Only then does status change to REGISTERED; the scoring unlock refuses a draft",
+ "status": "REGISTERED 2026-11-11, D-397: every rule fixed and committed before any input or outcome value of an evidence county was read; amendment 1 before any computing; G-E read on the development counties (PA, NH) once, nothing in the measure changed after it; G-F dry run on the final scorer. Awaiting the independent G-G review; no scoring branch or unlock until it clears",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.4",
  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
@@ -221,7 +221,7 @@
    ]
   },
   "G-F": {
-   "dry_run_commit": "63a1a917259cbfcc077fdca2a4e5921daff36017",
+   "dry_run_commit": "faedefe1e69fea6fd9e9a180f8d57863c956e1e9",
    "dataset": "synthetic ACS cells, permits, rents and CPI ratio for the pool counties (seed 194), validation/accuracy/e194/dry_run/synthetic_inputs.json",
    "steps": [
     "commit",

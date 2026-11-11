@@ -1605,3 +1605,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-397 E-194 dry run on the amended scorer (pass, every step) recorded; G-F dry_run_commit set to 63a1a917 | validation/accuracy/e194/dry_run.json |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-397 E-194 G-E development reading on PA and NH (PASS, p 0.00097, read once) with the develop command; registration G-E filled | validation/accuracy/e194/development.json |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-397 E-194 development fetch: release archive records of the 17 ACS files read for PA and NH | validation/release_archive |
+| 2026-11-11 | Claude Code / Claude Opus 5.5 | D-397 E-194 dry run on the final scorer (pass) recorded; G-F set to faedefe1; status REGISTERED, awaiting G-G | validation/accuracy/e194/dry_run.json |
