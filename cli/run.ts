@@ -338,7 +338,8 @@ const { values } = parseArgs({ options: {
   // read only with this flag. Generalises the case-only --lot-size scenario (E-071) with each county as its own reference.
   "lot-size-cap": { type: "string" },
   // Permit shot clocks / deemed approval and third-party review (P1 lever 3, E-080, D-116; off unless given): wy_hb2,
-  // az_sb1353, ks_sb418, ga_sb447 (statute register variants, new 1-unit homes) or pa_sb1346 (PROPOSAL: the pending
+  // az_sb1353, ks_sb418, ks_hb2088, ks_sb418_hb2088 (Kansas's two clock laws as one line, D-375), ga_sb447 (statute
+  // register variants, new 1-unit homes) or pa_sb1346 (PROPOSAL: the pending
   // bill's 14-day ADU clause, on the ADU benchmark). Its parameters are in assumptions/levers/approval_clocks.yaml,
   // read only with this flag. Adds an approval_clock_scenario block; no other output changes.
   "approval-clock": { type: "string" },
@@ -2005,20 +2006,20 @@ async function main(): Promise<void> {
     const r = run(terms);
     // E-080 plausibility checks, draw by draw: never negative; a later clock (twice the days) never raises homes; no time
     // cut and no certainty gives no homes; the effect stays inside its own ranges.
-    const later = run({ ...terms, clockDays: terms.clockDays * 2, ...(terms.fallback ? { fallback: { ...terms.fallback, clockDays: terms.fallback.clockDays * 2 } } : {}) });
+    const later = run({ ...terms, clockDays: terms.clockDays * 2, ...(terms.fallbacks ? { fallbacks: terms.fallbacks.map((f) => ({ ...f, clockDays: f.clockDays * 2 })) } : {}) });
     const zp: Draws = new Map(ap);
     for (const id of ["ac_time_cut_deemed", "ac_time_cut_third_party", "ac_time_cut_fee_refund", "ac_certainty_deemed", "ac_certainty_third_party", "ac_certainty_fee_refund"]) zp.set(id, new Float64Array(draws));
     const zero = run(terms, zp);
     const e = r.effect, prem = get(ap, "risk_premium_small_builder"), rs = get(ap, "ac_permit_risk_share");
     const inRange = (x: typeof e) => every((d) => x.saved[d]! <= x.excess[d]! + 1e-12 && x.excess[d]! <= x.monthsNow[d]! + 1e-12 && x.premiumCut[d]! <= prem[d]! * rs[d]! + 1e-15
       && x.costRatio[d]! >= 1 && x.aduCostRatio[d]! >= 1 && x.returnRatio[d]! >= 1);
-    const fbr = "fallback" in r ? r.fallback : undefined;
+    const fbr = "fallbacks" in r ? r.fallbacks : undefined;
     const checks = {
       non_negative: r.countyYearDraws!.every((cy) => cy.every((yd) => yd.every((u) => u >= -1e-9))),
       later_clock_not_higher: every((d) => later.stateTotalDraws[d]! <= r.stateTotalDraws[d]! + 1e-9),
       no_cut_no_homes: every((d) => Math.abs(zero.stateTotalDraws[d]!) < 1e-9),
       // E-084: a variant with a fallback clause checks both clauses' effects.
-      within_ranges: inRange(e) && (!fbr || inRange(fbr.effect)),
+      within_ranges: inRange(e) && (!fbr || fbr.every((f) => inRange(f.effect))),
       // E-083 (ADU variant): the clock never lowers the ADUs a current law already allows, draw by draw.
       ...("alreadyAllowedNonNegative" in r ? { already_allowed_not_negative: r.alreadyAllowedNonNegative } : {}),
     };
@@ -3380,14 +3381,27 @@ async function main(): Promise<void> {
       effect: { months_now_mean: roundTo2(range(clock.effect.monthsNow)), clock_months: roundTo2(range(clock.effect.clockMonths)), expected_months_beyond_clock: roundTo2(range(clock.effect.excess)),
         months_saved: roundTo2(range(clock.effect.saved)), cost_before_over_after_new_homes: roundTo3(range(clock.effect.costRatio)), cost_before_over_after_adu: roundTo3(range(clock.effect.aduCostRatio)),
         premium_cut_pp: roundTo3(range(clock.effect.premiumCut.map((x) => x * 100))), required_return_before_over_after: roundTo3(range(clock.effect.returnRatio)) },
-      ...("fallback" in clock && clock.fallback ? { effect_note: `remedy, stage, effect and by_county (coverage, pencil_uplift) describe the first clause only (${APPROVAL_CLOCK_VARIANTS[clock.variant].clause}); the five-year totals combine both clauses; see clauses`, clauses: (() => {
-        const t = APPROVAL_CLOCK_VARIANTS[clock.variant], f = clock.fallback, eff = (x: typeof f.effect) => ({ clock_months: roundTo2(range(x.clockMonths)), months_saved: roundTo2(range(x.saved)), premium_cut_pp: roundTo3(range(x.premiumCut.map((y) => y * 100))) });
+      ...("fallbacks" in clock && clock.fallbacks ? { effect_note: `remedy, stage, effect and by_county (coverage, pencil_uplift) describe the first clause only (${APPROVAL_CLOCK_VARIANTS[clock.variant].clause}); the five-year totals combine ${clock.fallbacks.length === 1 ? "both clauses" : `all ${clock.fallbacks.length + 1} clauses`}; see clauses`, clauses: (() => {
+        // E-084, D-375: one entry per clause in order; each fallback reaches its share of the homes the earlier clauses leave.
+        const t = APPROVAL_CLOCK_VARIANTS[clock.variant], fs = clock.fallbacks!, eff = (x: typeof fs[number]["effect"]) => ({ clock_months: roundTo2(range(x.clockMonths)), months_saved: roundTo2(range(x.saved)), premium_cut_pp: roundTo3(range(x.premiumCut.map((y) => y * 100))) });
         return [
-          { clause: t.clause, remedy: t.remedy, five_year_total: roundRange(range(f.ownStateTotalDraws)), effect: eff(clock.effect), coverage_by_county: contexts.map((c, i) => ({ geoid: c.geoid, coverage: roundTo2(clock.coverage[i]!) })) },
-          { clause: t.fallback!.clause, remedy: t.fallback!.remedy, five_year_total: roundRange(range(f.stateTotalDraws)), effect: eff(f.effect), coverage_of_the_rest_by_county: contexts.map((c, i) => ({ geoid: c.geoid, coverage: roundTo2(f.coverage[i]!) })),
-            note: "reaches its share of the homes the first clause does not reach (reach taken as independent); clause totals are p10/p50/p90 of each part, not additive" },
+          { clause: t.clause, remedy: t.remedy, five_year_total: roundRange(range(clock.ownStateTotalDraws!)), effect: eff(clock.effect), coverage_by_county: contexts.map((c, i) => ({ geoid: c.geoid, coverage: roundTo2(clock.coverage[i]!) })) },
+          ...fs.map((f, k) => ({ clause: t.fallbacks![k]!.clause, remedy: t.fallbacks![k]!.remedy, five_year_total: roundRange(range(f.stateTotalDraws)), effect: eff(f.effect), coverage_of_the_rest_by_county: contexts.map((c, i) => ({ geoid: c.geoid, coverage: roundTo2(f.coverage[i]!) })),
+            note: t.combine === "larger_uplift" ? (t.fallbacks![k]!.priorLaw
+                ? "the homes credited to this clause only: it leaves out the homes where a later clause (SB 418's 30-day clock) has the larger effect; this clause's effect alone is prior_law_alone (D-375); clause totals are p10/p50/p90 of each part, not additive"
+                : "the homes credited to this clause: it reaches its own share independently, and a home several clauses reach is credited the largest uplift among them (D-375); clause totals are p10/p50/p90 of each part, not additive")
+              : k === 0 ? "reaches its share of the homes the first clause does not reach (reach taken as independent); clause totals are p10/p50/p90 of each part, not additive"
+              : "reaches its share of the homes no earlier clause reaches (reach taken as independent); clause totals are p10/p50/p90 of each part, not additive" })),
         ];
       })() } : {}),
+      // D-375 (review): a law line measured against a prior law: that law alone, and the line's increment over it (draw by draw).
+      ...("priorLawStateTotalDraws" in clock && clock.priorLawStateTotalDraws ? (() => {
+        const t = APPROVAL_CLOCK_VARIANTS[clock.variant], k = t.fallbacks!.findIndex((f) => f.priorLaw), pl = clock.priorLawStateTotalDraws!;
+        return {
+          prior_law_alone: { clause: t.fallbacks![k]!.clause, five_year_total: roundRange(range(pl)), note: "the prior-law clause alone on the same draws (every home it reaches credited its uplift)" },
+          increment_over_prior_law: { five_year_total: roundRange(range(Float64Array.from(clock.stateTotalDraws, (x, d) => x - pl[d]!))), note: "the line minus the prior law alone, draw by draw: what the later clauses add" },
+        };
+      })() : {}),
       ...("upliftDraws" in clock ? { by_county: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, coverage: roundTo2(clock.coverage[i]!), pencil_uplift: roundTo3(clock.uplift[i]!) })) } : {}),
       ...("aduWith" in clock ? { adu_benchmark_five_year: { without_clock: roundRange(clock.aduWithout), with_clock: roundRange(clock.aduWith) },
         adu_covered_five_year: { without_clock: roundRange(clock.aduCoveredWithout), with_clock: roundRange(clock.aduCoveredWith),

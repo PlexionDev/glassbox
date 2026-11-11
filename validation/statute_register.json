@@ -8,7 +8,7 @@
   "corrected",
   "not enacted",
   "not found",
-  "unverified — secondary only"
+  "unverified, secondary only"
  ],
  "statutes": [
   {
@@ -707,11 +707,11 @@
      "claim": "NH 2025 commercial-to-residential law",
      "primary_text_says": "Primary text not reachable: gc.nh.gov returned empty replies to curl and socket hang-ups to WebFetch. Secondary tracker reports HB 631 enacted as ch. 201 (signed 2025-07-15, effective 2026-07-01), creating RSA 674:77-78: municipalities must allow multifamily residential on commercially zoned land where roads/water/sewer are available or provided; may restrict near industrial/manufacturing zones, may require ground-floor retail; adaptive-reuse conversions exempt from setback/height/frontage if envelope unchanged; no density/parking terms.",
      "quotes": [],
-     "verdict": "unverified — secondary only",
+     "verdict": "unverified, secondary only",
      "correction": null
     }
    ],
-   "overall_verdict": "unverified — secondary only",
+   "overall_verdict": "unverified, secondary only",
    "notes": "Needs primary check at https://gc.nh.gov/legislation/2025/HB0631.html or RSA 674:77-78 from a network that can reach gc.nh.gov."
   },
   {
@@ -744,11 +744,11 @@
      "claim": "5 states before 2025 and 9 more in 2025 allow housing on commercial land",
      "primary_text_says": "Secondary only. Per search summary, Pew (2025-09-15) counts states allowing homes in commercial zones OR near transit: pre-2025 CA, CO, FL, MA, OR; 2025 AZ, HI, ME, MT, NV, NH, RI, TX, WA. The count mixes commercial-zone and transit-area laws, so it is not a pure commercial-by-right count; of these, primary text here confirms only TX, FL, CA, ME, MT, AZ, and the MT and AZ laws checked here predate 2025 (MT SB 245 = 2023; AZ HB 2297 = 2024), so Pew's 2025 MT/AZ entries probably refer to later laws not checked here (MCA 76-2-304 was amended again in 2025 by chs. 591 and 682).",
      "quotes": [],
-     "verdict": "unverified — secondary only",
+     "verdict": "unverified, secondary only",
      "correction": null
     }
    ],
-   "overall_verdict": "unverified — secondary only",
+   "overall_verdict": "unverified, secondary only",
    "notes": "Do not use as a statute count. Pew page itself returned 403 to WebFetch."
   },
   {
@@ -1111,7 +1111,7 @@
       }
      ],
      "verdict": "corrected",
-     "correction": "5,000 sq ft cap applies only to lots served by public water AND sewer; since P.L. 2026 c. 733 (retroactive to 9/24/2025) it holds only in designated growth areas — outside growth areas the cap is 10,000 sq ft."
+     "correction": "5,000 sq ft cap applies only to lots served by public water AND sewer; since P.L. 2026 c. 733 (retroactive to 9/24/2025) it holds only in designated growth areas; outside growth areas the cap is 10,000 sq ft."
     },
     {
      "claim": "3 units/lot",
@@ -1246,7 +1246,7 @@
    ],
    "claims": [
     {
-     "claim": "UT HB 184 — minimum lot size / starter homes",
+     "claim": "UT HB 184: minimum lot size / starter homes",
      "primary_text_says": "2026 HB 184 (Rep. Ward) would have let owners in first-, second-, third-class counties request a 'preferred land use regulation' (starter homes on any lot size with >=35 ft frontage, or a 5,400 sq ft min lot) that becomes a permitted use if not denied within 45 days. House committee motion to recommend failed 3-6-1 (2/18/2026); enacting clause struck and filed 3/6/2026. 2025 HB 184 is an unrelated bill ('School Trust Land Amendments').",
      "quotes": [
       {
@@ -1406,6 +1406,69 @@
    ],
    "overall_verdict": "corrected",
    "notes": "Enacted 2026 per the Governor's signed-legislation list. The signing date (2026-05-11) comes from a secondary source only, because the legis.ga.gov status API needs a token (not used) and its SPA page did not render. The shot clock in 12-7-9 applies to Erosion and Sedimentation Act land-disturbance permits, not building permits generally. The 2-business-day deemed approval applies to private-provider INSPECTION reports under 8-2-26(g); plan review by private providers already existed in 8-2-26(g) and is not newly created here. For a housing model, this is a modest timeline lever on site and land-disturbance permits."
+  },
+  {
+   "id": "KS-HB2088-2025",
+   "lever": "shot_clocks_third_party",
+   "jurisdiction": "KS",
+   "bill": "HB 2088",
+   "act_name": "fast-track permits act (Sec. 1)",
+   "session": "2025-2026 Legislature, 2025 Session",
+   "chamber_of_origin": "House",
+   "status": "enacted",
+   "chapter_or_public_law": null,
+   "date_signed": "2025-04-07 (Kansas Legislature bill status record: Approved by Governor on Monday, April 7, 2025)",
+   "effective_date": "on publication in the 2025 statute book (Sec. 5; date not retrieved)",
+   "codified_at": "New sections (K.S.A. supp., numbers not retrieved)",
+   "sources": [
+    {
+     "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2088/hb2088_enrolled.pdf",
+     "kind": "enrolled bill text",
+     "retrieved": "2026-11-10",
+     "file": null,
+     "sha256_raw": "e8946d91bf4b6f9820709b67e21e5b132c08fefdf16a2c4ef30ddc1d7bc89984",
+     "text_file": "bills/sources/KS_HB2088_enrolled.txt",
+     "sha256_text": "845ac3006c17c6b48900f6bc7371a225f200c0d1534049caf8b0733180252561",
+     "text_capture": "pipeline.http through the source guard (D-372, bills/pending_records.py)"
+    },
+    {
+     "url": "https://www.kslegislature.gov/api/v1/bill_status/HB2088/",
+     "kind": "bill status record (Kansas Legislature API)",
+     "retrieved": "2026-11-10",
+     "file": null,
+     "sha256_raw": "4e35c38e431e4fc16ee35d9f8da877c885d01d219b6b9e95861f634cce399a6b",
+     "text_file": "bills/pending/status/ks.json",
+     "sha256_text": null,
+     "text_capture": "pipeline.http through the source guard (D-372)"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "KS HB 2088 deemed approval of single-family building permits (60 days; lever 3, D-375)",
+     "primary_text_says": "Sec. 3(a)(1)(A): a local government must approve or deny a complete application, and give written notice, within 60 days of receipt; an incomplete application must be flagged within 15 days, or the 60 days run from first receipt (Sec. 3(a)(2)). Sec. 3(b): no written notice within 60 days means the application is deemed approved. Scope (Sec. 2(c)): a request for a building permit related to the development of a single-family residential improvement; not an appeal to a zoning board of appeals. Sec. 3(a)(1)(B): the clock does not apply if the applicant agrees in writing to phased permitting. Sec. 3(f): a shorter local period still applies. Statewide (Sec. 2(e): any municipality, city, county, township, district or other political subdivision). Weekends counted, holidays not (Sec. 3(e)).",
+     "quotes": [
+      {
+       "section": "Sec. 3(b)",
+       "text": "application shall be deemed approved by the local government."
+      },
+      {
+       "section": "Sec. 3(a)(1)(A)",
+       "text": "notice of such decision to the applicant within 60 days of receipt of a"
+      },
+      {
+       "section": "Sec. 2(c)",
+       "text": "development of a single-family residential improvement upon real"
+      },
+      {
+       "section": "Sec. 3(a)(1)(B)",
+       "text": "agrees in writing to proceed with phased permitting."
+      }
+     ],
+     "verdict": "verified"
+    }
+   ],
+   "overall_verdict": "verified",
+   "notes": "In force on publication in the 2025 statute book (date not retrieved), so the 2025 permit year may carry a few months of it. Applied with SB 418's 30-day by-right clock as one Kansas law line (approval clock variant ks_sb418_hb2088, D-375): each clause reaches its own share and a home both reach is credited the larger effect; HB 2088 is the prior law SB 418 is measured against; SB 418 New Sec. 2 (a reviewer substitution) is not counted. Questions for counsel: which act governs a permit both reach; whether townhouses are within a single-family residential improvement (Sec. 2(c)); whether phased permitting (Sec. 3(a)(1)(B)) removes the clock (not modelled). Sec. 3(a)(2) allows a denial with leave to resubmit, which restarts the clock (no such cycles modelled); Sec. 3(e) excludes holidays (the model uses 60 calendar days)."
   },
   {
    "id": "PA-SB1346-2025",
@@ -1777,11 +1840,11 @@
      "claim": "19 states + DC introduced bills since 2022",
      "primary_text_says": "No primary compilation exists. Stateline (June 2026), citing Pew, says 19 states and DC introduced bills between 2022 and 2025 to STUDY OR ALLOW single-stairway apartment buildings, and seven states passed such bills in 2025 alone.",
      "quotes": [],
-     "verdict": "unverified — secondary only",
+     "verdict": "unverified, secondary only",
      "correction": "Count covers bills to 'study or allow' (not only to allow), window 2022-2025, per Pew."
     }
    ],
-   "overall_verdict": "unverified — secondary only",
+   "overall_verdict": "unverified, secondary only",
    "notes": "Same Stateline piece reports Connecticut enacted a single-stair law in 2024 and repealed it in 2026, and that California's 2023 law was study-only (State Fire Marshal report released early 2026); IL, NY, RI bills failed in 2026. None of these verified against primary text here."
   },
   {
@@ -2524,7 +2587,7 @@
      "claim": "~1.14M additional units (Novogradac estimate)",
      "primary_text_says": "Not in statute; secondary estimate only.",
      "quotes": [],
-     "verdict": "unverified — secondary only",
+     "verdict": "unverified, secondary only",
      "correction": null,
      "estimate": true
     }
@@ -3327,7 +3390,7 @@
      "claim": "~200,000 latent lots",
      "primary_text_says": "No such figure in the enrolled text. Secondary reporting quotes sponsor Rep. Roberts at ~180,000-190,000 entitled-but-unbuilt units; a League of Cities-cited op-ed says ~200,000 parcels.",
      "quotes": [],
-     "verdict": "unverified — secondary only",
+     "verdict": "unverified, secondary only",
      "correction": "Use as a secondary estimate (range 180k-200k), not statutory.",
      "estimate": true
     }

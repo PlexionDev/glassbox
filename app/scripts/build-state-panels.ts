@@ -21,7 +21,7 @@
  * Data mode rule (stated on screen, decided before the runs were read): "full data" when at least half of the state's
  *       counties have eligible lots measured from open parcel counts; otherwise "thin data" (N4).
  * Run:  node app/scripts/build-state-panels.ts [--only KS,OK]   (after build-bundles.ts --run and the law runs below)
- *       Law run (Kansas SB 418): node cli/run.ts --state 20 --economy typical --lot-size-cap ks_sb418 --approval-clock ks_sb418 --out-dir outputs/app-runs/ks-sb418
+ *       Law run (Kansas SB 418 and HB 2088, D-375): node cli/run.ts --state 20 --economy typical --lot-size-cap ks_sb418 --approval-clock ks_sb418_hb2088 --out-dir outputs/app-runs/ks-law
  */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -36,14 +36,23 @@ export interface Cite { run: string; ptr: string; q: Q }
 export interface Count { n: number; of: number; ptr: string; field: string; values: string[] }
 
 /** A stored law run: the flags it adds to the state's current run, and which blocks of it are the law's effect. */
-interface LawRun { key: string; flags: string[]; lines: { register_id: string; clause: string; block: string }[] }
+interface LawRun { key: string; flags: string[]; lines: { register_id: string; clause: string; block: string; ptr?: string; in_trend?: string; law?: string; also_register_id?: string; effect_label?: string }[] }
 interface StateDef { abbr: string; fips: string; name: string; lawRuns: LawRun[]; bundleLaws?: { register_id: string; clause: string; choice: string }[] }
 
 export const STATES: StateDef[] = [
   { abbr: "IN", fips: "18", name: "Indiana", lawRuns: [] },
-  { abbr: "KS", fips: "20", name: "Kansas", lawRuns: [{ key: "sb418", flags: ["--lot-size-cap", "ks_sb418", "--approval-clock", "ks_sb418"], lines: [
+  // D-375 (review): Kansas's clock laws as one line (HB 2088's 60-day deemed approval of every single-family building permit,
+  // SB 418's 30-day by-right deemed approval and New Sec. 2's opt-in review, each home credited the larger uplift), then
+  // HB 2088 alone (prior law) and what SB 418's clocks add over it. The parts are not added to each other or to the path.
+  { abbr: "KS", fips: "20", name: "Kansas", lawRuns: [{ key: "law", flags: ["--lot-size-cap", "ks_sb418", "--approval-clock", "ks_sb418_hb2088"], lines: [
     { register_id: "KS-SB418-2026", clause: "New Sec. 3: 3,000 sq ft lots for new single-family homes under 2,500 sq ft", block: "lot_size_cap_scenario" },
-    { register_id: "KS-SB418-2026", clause: "New Sec. 1(c)(2) and New Sec. 2: 30-day deemed approval of by-right applications, and opt-in third-party review", block: "approval_clock_scenario" },
+    { register_id: "KS-HB2088-2025", also_register_id: "KS-SB418-2026", law: "HB 2088 (2025) and SB 418 (2026) together", clause: "Permit clocks of both acts: HB 2088's 60-day deemed approval of every single-family building permit and SB 418's 30-day deemed approval of by-right applications; a home both reach is credited the larger effect. SB 418's opt-in third-party review substitutes a reviewer and decides nothing, so it adds nothing here", block: "approval_clock_scenario",
+      in_trend: "HB 2088 took effect on publication in the 2025 statute book (date not retrieved), so the last permit year (2025) may carry a few months of it; SB 418 was enacted in 2026, after the last permit year. The line is shown on its own and never added to the path. Which act governs a permit both reach is a question for counsel." },
+    { register_id: "KS-HB2088-2025", clause: "Sec. 3: 60-day deemed approval of single-family building permits, alone (the prior law SB 418 is measured against; part of the line above, not added to it)", block: "approval_clock_scenario", ptr: "/approval_clock_scenario/prior_law_alone/five_year_total",
+      in_trend: "Took effect on publication in the 2025 statute book (date not retrieved), so the last permit year (2025) may carry a few months of it; shown as its own line and never added to the path." },
+    { register_id: "KS-SB418-2026", clause: "New Sec. 1(c)(2): what SB 418's 30-day deemed approval adds over HB 2088 alone, on the by-right applications where it has the larger effect (part of the line above, not added to it)", block: "approval_clock_scenario", ptr: "/approval_clock_scenario/increment_over_prior_law/five_year_total",
+      effect_label: "Added homes over HB 2088 alone (five years, typical economy)",
+      in_trend: "SB 418 was enacted in 2026, after the last permit year (2025), so the path does not carry it; HB 2088, the law it is measured against, took effect on publication in the 2025 statute book (date not retrieved). Shown as its own line and never added to the path." },
   ] }] },
   { abbr: "OK", fips: "40", name: "Oklahoma", lawRuns: [] },
   { abbr: "NH", fips: "33", name: "New Hampshire", lawRuns: [], bundleLaws: [{ register_id: "NH-SB282-2025", clause: "single-stair rule for residential buildings up to four floors", choice: "single_stair" }] },
@@ -197,10 +206,14 @@ function lawLines(def: StateDef, runs: Record<string, { doc: J }>, answers: J, r
     in_trend: "In force before the last permit year, so its homes are already in the permit history the path is fitted to." });
   for (const lr of def.lawRuns) for (const l of lr.lines) {
     const r = reg(l.register_id);
-    out.push({ law: `${r.bill} (${r.session})`, citation: plain(String(r.codified_at)), status: `${r.status}; effective ${plain(String(r.effective_date))}`, clause: l.clause,
-      effect_label: "Added homes over five years relative to the path (typical economy)", effect: cite(runs[lr.key]!.doc, lr.key, `/${l.block}/increment_vs_baseline/five_year_total`),
+    const r2 = l.also_register_id ? reg(l.also_register_id) : null;
+    out.push({ law: l.law ?? `${r.bill} (${r.session})`,
+      citation: r2 ? `${r.bill}: ${plain(String(r.codified_at))}; ${r2.bill}: ${plain(String(r2.codified_at))}` : plain(String(r.codified_at)),
+      status: r2 ? `${r.bill}: ${r.status}, effective ${plain(String(r.effective_date))}; ${r2.bill}: ${r2.status}, effective ${plain(String(r2.effective_date))}` : `${r.status}; effective ${plain(String(r.effective_date))}`,
+      clause: l.clause,
+      effect_label: l.effect_label ?? "Added homes over five years relative to the path (typical economy)", effect: cite(runs[lr.key]!.doc, lr.key, l.ptr ?? `/${l.block}/increment_vs_baseline/five_year_total`),
       ...(REACH_NOTES[l.register_id] && !out.some((o) => o.reach === REACH_NOTES[l.register_id]) ? { reach: REACH_NOTES[l.register_id] } : {}),
-      in_trend: "Enacted in 2026, after the last permit year (2025), so the trend path does not carry it yet; shown as its own line and never added to the path. Each clause is a separate estimate on the same futures; the two are not added." });
+      in_trend: l.in_trend ?? "Enacted in 2026, after the last permit year (2025), so the trend path does not carry it yet; shown as its own line and never added to the path. Each clause is a separate estimate on the same futures; the two are not added." });
   }
   for (const b of def.bundleLaws ?? []) {
     const r = reg(b.register_id);

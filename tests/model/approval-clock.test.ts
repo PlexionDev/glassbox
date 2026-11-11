@@ -27,7 +27,7 @@ const county = (extra: Partial<CountyContext> = {}): CountyContext => ({
 });
 const years = [2027, 2028, 2029, 2030, 2031];
 const baseline = (n: number, perYear = 1000) => Array.from({ length: n }, () => years.map(() => fill(perYear)));
-const NEW_HOME: ApprovalClockVariant[] = ["wy_hb2", "az_sb1353", "ks_sb418", "ga_sb447"];
+const NEW_HOME: ApprovalClockVariant[] = ["wy_hb2", "az_sb1353", "ks_sb418", "ks_hb2088", "ks_sb418_hb2088", "ga_sb447"];
 const T10 = 0.043;
 const run = (variant: ApprovalClockVariant, c: CountyContext[], p = params(), terms = APPROVAL_CLOCK_VARIANTS[variant]) =>
   runApprovalClock({ counties: c, baselineCountyYear: baseline(c.length), variant, terms, years, draws: D, params: p, treasury10y: T10 });
@@ -98,7 +98,7 @@ test("no coverage, or no time cut and no certainty ⇒ no homes", () => {
 test("direction: a later clock never raises homes; more months today never lowers them; deemed approval beats a fee refund on the same terms", () => {
   for (const v of NEW_HOME) {
     const t = APPROVAL_CLOCK_VARIANTS[v];
-    const a = run(v, [county()]), b = run(v, [county()], params(), { ...t, clockDays: t.clockDays * 2, ...(t.fallback ? { fallback: { ...t.fallback, clockDays: t.fallback.clockDays * 2 } } : {}) });
+    const a = run(v, [county()]), b = run(v, [county()], params(), { ...t, clockDays: t.clockDays * 2, ...(t.fallbacks ? { fallbacks: t.fallbacks.map((f) => ({ ...f, clockDays: f.clockDays * 2 })) } : {}) });
     for (let d = 0; d < D; d++) assert.ok(b.stateTotalDraws[d]! <= a.stateTotalDraws[d]! + 1e-9, v);
     const slow = run(v, [county()], params({ ac_permit_months_now: [2, 3.5, 5, 7], ac_site_permit_months_now: [2, 3, 4, 5] }));
     for (let d = 0; d < D; d++) assert.ok(slow.stateTotalDraws[d]! >= a.stateTotalDraws[d]! - 1e-9, v);
@@ -144,7 +144,8 @@ test("SB 1346 scope (E-083): every ADU permit the clause covers; Planning Code m
 });
 
 test("KS SB 418 (E-084): deemed approval on the by-right, permit-stage share; opt-in third-party review on the rest", () => {
-  const t = APPROVAL_CLOCK_VARIANTS.ks_sb418, f = t.fallback!;
+  const t = APPROVAL_CLOCK_VARIANTS.ks_sb418, f = t.fallbacks![0]!;
+  assert.equal(t.fallbacks!.length, 1);
   assert.equal(t.remedy, "deemed_approval");
   assert.equal(t.clockDays, 30);
   assert.equal(t.coverage, "ks_by_right");
@@ -171,8 +172,8 @@ test("KS SB 418 (E-084): deemed approval on the by-right, permit-stage share; op
       const got = r.countyYearDraws![0]![h]![d]!;
       assert.ok(Math.abs(got - want) <= 1e-9 * Math.max(1, want), `draw ${d} year ${h}: ${got} vs ${want}`);
     }
-    own += r.fallback!.ownStateTotalDraws[d]!; rest += r.fallback!.stateTotalDraws[d]!;
-    assert.ok(Math.abs(r.fallback!.ownStateTotalDraws[d]! + r.fallback!.stateTotalDraws[d]! - r.stateTotalDraws[d]!) <= 1e-9 * Math.max(1, r.stateTotalDraws[d]!));
+    own += r.ownStateTotalDraws![d]!; rest += r.fallbacks![0]!.stateTotalDraws[d]!;
+    assert.ok(Math.abs(r.ownStateTotalDraws![d]! + r.fallbacks![0]!.stateTotalDraws[d]! - r.stateTotalDraws[d]!) <= 1e-9 * Math.max(1, r.stateTotalDraws[d]!));
   }
   assert.ok(own > 0 && rest > 0);
   // No reach by the deemed approval (stage share 0, or every home excluded) gives the third-party clause alone (E-082's ks_sb418).
@@ -184,7 +185,7 @@ test("KS SB 418 (E-084): deemed approval on the by-right, permit-stage share; op
   const lo = run("ks_sb418", [c], params({ ac_ks_deemed_permit_stage_share: 0.2 })), hi = run("ks_sb418", [c], params({ ac_ks_deemed_permit_stage_share: 0.8 }));
   for (let d = 0; d < D; d++) assert.ok(hi.stateTotalDraws[d]! >= lo.stateTotalDraws[d]! - 1e-9);
   // Single-clause variants carry no fallback block, and their draws are exactly the E-080 expression (bit for bit).
-  assert.equal(run("wy_hb2", [c]).fallback, undefined);
+  assert.equal(run("wy_hb2", [c]).fallbacks, undefined);
   for (const v of ["wy_hb2", "az_sb1353", "ga_sb447"] as ApprovalClockVariant[]) {
     const t1 = APPROVAL_CLOCK_VARIANTS[v], r1 = run(v, [c], p), e1 = clockEffect(t1, p, T10, D);
     for (let d = 0; d < D; d++) {
@@ -198,4 +199,79 @@ test("KS SB 418 (E-084): deemed approval on the by-right, permit-stage share; op
   }
   const file = parse(readFileSync("assumptions/levers/approval_clocks.yaml", "utf8")) as { parameters: { id: string; evidence: string }[] };
   for (const id of ["ac_ks_by_right_excluded_share", "ac_ks_deemed_permit_stage_share"]) assert.equal(file.parameters.find((q) => q.id === id)?.evidence, "judgment");
+});
+
+test("D-375 KS HB 2088 and the Kansas law line: larger uplift per home, at least each act alone, parts add up, varied inputs", () => {
+  const h = APPROVAL_CLOCK_VARIANTS.ks_hb2088, k = APPROVAL_CLOCK_VARIANTS.ks_sb418_hb2088;
+  assert.deepEqual([h.remedy, h.clockDays, h.coverage, h.stage], ["deemed_approval", 60, "ks_single_family_permits", "building_permit"]);
+  assert.deepEqual(h.register, ["KS-HB2088-2025"]);
+  assert.deepEqual(k.register, ["KS-SB418-2026", "KS-HB2088-2025"]);
+  assert.equal(k.combine, "larger_uplift");
+  assert.deepEqual([k.coverage, ...k.fallbacks!.map((f) => f.coverage)], ["ks_by_right", "ks_single_family_permits"]);
+  assert.deepEqual(k.fallbacks!.map((f) => !!f.priorLaw), [true]);
+  // Varied inputs: a seeded generator draws every share, cut, certainty, duration and spread anew in each trial.
+  let seed = 375;
+  const rnd = (lo: number, hi: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return lo + (hi - lo) * (seed / 2147483648); };
+  const vec = (lo: number, hi: number) => Array.from({ length: D }, () => rnd(lo, hi));
+  // Trials 0-24 run the variant as published (HB 2088 coverage 1); trials 25-49 override HB 2088's coverage to a share
+  // below 1 (the opt-in share, drawn anew), so the brute force also covers homes no clause reaches.
+  for (let trial = 0; trial < 50; trial++) {
+    const p = params({ ac_ks_by_right_excluded_share: vec(0, 1), ac_ks_deemed_permit_stage_share: vec(0, 1), ac_ks_opt_in_share: vec(0, 0.95),
+      ac_time_cut_deemed: vec(0, 1), ac_time_cut_third_party: vec(0, 1), ac_certainty_deemed: vec(0, 1), ac_certainty_third_party: vec(0, 1),
+      ac_permit_months_now: vec(0.5, 8), ac_permit_months_log_sd: vec(0.3, 2.5), ac_permit_risk_share: vec(0, 0.2), ac_third_party_review_months: vec(0, 2),
+      yield_dispersion: vec(0.3, 2), share_penciling_now: vec(0.1, 0.9) });
+    const c = county({ shareMultiUnit: rnd(0, 0.6) });
+    const partial = trial >= 25;
+    const hbTerms = partial ? { ...h, coverage: "ks_opt_in" as const } : h;
+    const kTerms = partial ? { ...k, fallbacks: [{ ...k.fallbacks![0]!, coverage: "ks_opt_in" as const }] } : k;
+    const r = run("ks_sb418_hb2088", [c], p, kTerms), s418 = run("ks_sb418", [c], p), hb = run("ks_hb2088", [c], p, hbTerms);
+    // Independent brute force over the subsets of clauses that can reach a home, from each clause's one-clause run on
+    // every home (coverage 1), whose total is that clause's uplift times the same factors.
+    const one = (t: typeof h) => run("ks_hb2088", [c], p, { ...t, fallbacks: undefined, combine: undefined, coverage: "ks_single_family_permits" });
+    const uOwn = one(k), uHb = one(k.fallbacks![0]!);
+    const g = (id: string, d: number) => p.get(id)![d]!;
+    for (let d = 0; d < D; d++) {
+      const cs = [(1 - g("ac_ks_by_right_excluded_share", d)) * g("ac_ks_deemed_permit_stage_share", d), partial ? g("ac_ks_opt_in_share", d) : 1];
+      const us = [uOwn.stateTotalDraws[d]!, uHb.stateTotalDraws[d]!];
+      let want = 0, shareSum = 0;
+      for (let m = 1; m < 4; m++) {
+        let pr = 1, best = 0;
+        for (let j = 0; j < 2; j++) { const inS = (m >> j) & 1; pr *= inS ? cs[j]! : 1 - cs[j]!; if (inS) best = Math.max(best, us[j]!); }
+        want += pr * best; shareSum += pr;
+      }
+      assert.ok(shareSum >= 0 && shareSum <= 1 + 1e-12, `trial ${trial} draw ${d}: shares ${shareSum}`);
+      if (partial) assert.ok(shareSum < 1 + 1e-12);
+      const tol = 1e-9 * Math.max(1, want);
+      assert.ok(Math.abs(r.stateTotalDraws[d]! - want) <= tol, `trial ${trial} draw ${d}: ${r.stateTotalDraws[d]} vs brute force ${want}`);
+      // At least HB 2088 alone in every draw; at least SB 418's deemed-approval clause alone (ks_sb418 without New Sec. 2).
+      assert.ok(r.stateTotalDraws[d]! >= hb.stateTotalDraws[d]! - tol, `trial ${trial} draw ${d}: below HB 2088 alone`);
+      assert.ok(r.stateTotalDraws[d]! >= s418.ownStateTotalDraws![d]! - tol, `trial ${trial} draw ${d}: below SB 418's clock alone`);
+      const parts = r.ownStateTotalDraws![d]! + r.fallbacks!.reduce((a, f) => a + f.stateTotalDraws[d]!, 0);
+      assert.ok(Math.abs(parts - r.stateTotalDraws[d]!) <= tol, `trial ${trial} draw ${d}: parts`);
+      assert.ok(r.fallbacks![0]!.stateTotalDraws[d]! <= hb.stateTotalDraws[d]! + tol, `trial ${trial} draw ${d}: HB 2088 part above HB 2088 alone`);
+      assert.ok(Math.abs(r.priorLawStateTotalDraws![d]! - hb.stateTotalDraws[d]!) <= tol, `trial ${trial} draw ${d}: prior law`);
+      assert.ok(r.ownStateTotalDraws![d]! >= 0 && r.fallbacks!.every((f) => f.stateTotalDraws[d]! >= 0));
+    }
+  }
+  assert.equal(run("ks_hb2088", [county()]).coverage[0]!.p50, 1);
+  assert.throws(() => run("ks_sb418_hb2088", [county()], params(), { ...k, fallbacks: [{ ...h, fallbacks: [h] }] }), /no fallbacks of its own/);
+});
+
+test("D-375 SB 418 New Sec. 2 is credited 0 in every draw of the Kansas law line (a reviewer substitution, not a clock)", () => {
+  const k = APPROVAL_CLOCK_VARIANTS.ks_sb418_hb2088;
+  // No third-party-review clause is in the line.
+  assert.ok([k, ...k.fallbacks!].every((t) => t.remedy !== "third_party_review" && t.coverage !== "ks_opt_in"));
+  for (const over of [{}, { ac_ks_opt_in_share: 1, ac_time_cut_third_party: 1, ac_certainty_third_party: 1 }] as Record<string, number>[]) {
+    const p = params(over), c = county();
+    const r = run("ks_sb418_hb2088", [c], p);
+    assert.equal(r.fallbacks!.length, 1);
+    for (let d = 0; d < D; d++) {
+      // The line is its two clauses and nothing else: SB 418 New Sec. 1(c)(2) plus HB 2088, so Sec. 2 is credited 0.
+      const sec2 = r.stateTotalDraws[d]! - r.ownStateTotalDraws![d]! - r.fallbacks![0]!.stateTotalDraws[d]!;
+      assert.ok(Math.abs(sec2) <= 1e-9 * Math.max(1, r.stateTotalDraws[d]!), `draw ${d}: Sec. 2 credited ${sec2}`);
+    }
+    // Raising the opt-in share and the review's strength leaves the line unchanged.
+    const base = run("ks_sb418_hb2088", [c], params());
+    if (Object.keys(over).length) assert.deepEqual(Array.from(r.stateTotalDraws), Array.from(base.stateTotalDraws));
+  }
 });

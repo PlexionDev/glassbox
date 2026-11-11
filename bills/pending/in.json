@@ -1,0 +1,40 @@
+{
+ "schema_version": 1,
+ "state": "Indiana",
+ "state_fips": "18",
+ "as_of": "2026-11-10",
+ "records": "Indiana General Assembly, iga.in.gov: the only official source named for Indiana bills. Nothing was read from it.",
+ "pending_summary": "Not established. Indiana's official legislative record could not be read under the project's access rules, so no pending list, status or lever reading is given, and none is guessed.",
+ "app_label": "Indiana bill records are not available: the Indiana General Assembly's site cannot be read under the project's access rules. No pending bills are shown.",
+ "access": {
+  "robots": {
+   "host": "iga.in.gov",
+   "robots_url": "https://iga.in.gov/robots.txt",
+   "checked_utc": "2026-11-11T00:48:27Z",
+   "verdict": "refused",
+   "reason": "AccessRefused: https://iga.in.gov/robots.txt: robots unreadable (an HTML page)"
+  },
+  "terms_checked": [],
+  "terms_reading": "Not read. The source guard reads a host's robots rules before anything else, and iga.in.gov answers its robots.txt with an HTML page, which the guard treats as unreadable and refuses (the law corpus recorded the same refusal on 2026-10-18, pipeline/law/jurisdictions.json; checked again 2026-11-10). The refusal is final: no other host, cache, archive or third-party mirror was used, and no terms page was reached."
+ },
+ "api_access": {
+  "robots": [
+   {
+    "host": "api.iga.in.gov",
+    "robots_url": "https://api.iga.in.gov/robots.txt",
+    "checked_utc": "2026-11-11T00:48:27Z",
+    "verdict": "refused",
+    "reason": "AccessRefused: https://api.iga.in.gov/robots.txt: robots unreadable (HTTP 403)"
+   },
+   {
+    "host": "docs.api.iga.in.gov",
+    "robots_url": "https://docs.api.iga.in.gov/robots.txt",
+    "checked_utc": "2026-11-11T00:48:28Z",
+    "verdict": "refused",
+    "reason": "AccessRefused: https://docs.api.iga.in.gov/robots.txt: robots unreadable (HTTP 403)"
+   }
+  ],
+  "reading": "The Indiana General Assembly's keyed API (coordinator ruling 3, 2026-11-10): its terms page was to be read only on a host whose robots rules the guard can read. Both API hosts tried, api.iga.in.gov and docs.api.iga.in.gov, answer robots.txt with HTTP 403, which the guard refuses as unreadable; no page on either was read, so what signing up for a key would require is not known from the record. No sign-up and no key request was made, and no other host was tried."
+ },
+ "bills": []
+}

@@ -71,7 +71,7 @@ All dependencies are permissively licensed (checked by `make rules-check`, R2). 
 | `make bill-combos` (8 bill runs, live path, 5,000 draws, with and without the ledger dump; needs `make data-live`) | about 6 min (about 3 min combining) | about 1.5 GB in `outputs/combos/` |
 | `make hero-baselines` (every state's published current-law run; prerequisite of `make fiscal-data` for Indiana and Kansas) | about 1 h | < 1 GB |
 | `make fiscal-bundles` (fiscal calculation from committed inputs, seeded, then the three Public budgets bundles) | about 7 min (about 2 min a state) | none |
-| `make state-bundles` (Indiana, Kansas, Oklahoma runs, the Kansas SB 418 law run and their bundles and panels) | about 1 min per missing run | < 200 MB |
+| `make state-bundles` (Indiana, Kansas, Oklahoma runs, the Kansas law run (SB 418 and HB 2088) and their bundles and panels) | about 1 min per missing run | < 200 MB |
 | `make app` (Pennsylvania and New Hampshire, 5,000 draws, full sensitivity panel) | 10–15 min | < 50 MB |
 | `make data-live` (all national sources; FEMA flood zones and USGS seismic values dominate) | 2–3 h | ~3 GB |
 | `make data-flood-national` (optional) | ~70 min | ~1 GB |
@@ -115,7 +115,7 @@ Apache License 2.0 ([LICENSE](LICENSE)); third-party data attributions in [NOTIC
    - `make lever-grid`: the 29 stored lever runs (`app/scripts/lever-grid.ts`, needs the live tables of `make data-live`), then `app/public/bundles/pa/levers.json` (`app/scripts/build-levers.ts`; official settings must reproduce the published figures);
    - `make bill-combos`: combined pending bills (D-367): the four Pennsylvania bill runs on the lever grid's path, each with and without the ledger dump (`app/scripts/combo-runs.ts`), then every combination of two or more bills on one lot ledger (`cli/bill-package.ts`) into `app/public/bundles/pa/combos.json` and the check record `validation/combos/checks.json` (`app/scripts/build-combos.ts`; it refuses unless each run is byte-identical with and without the dump, the runs are paired, each lever alone reproduces its run and each bill alone equals its published figures);
    - `make fiscal-bundles`: the fiscal calculation from the committed inputs (`make fiscal`), then `app/public/bundles/<pa|in|ks>/fiscal.json` (`app/scripts/build-fiscal.ts`). To refetch the fiscal inputs first: `make hero-baselines` (Indiana's and Kansas's full runs), then `make fiscal-data` (network);
-   - `make state-bundles`: the Indiana, Kansas and Oklahoma runs, the Kansas SB 418 law run, their answer and district bundles and their baseline and data panels (`app/scripts/build-bundles.ts --run --only IN,KS,OK`, `app/scripts/build-state-panels.ts`);
+   - `make state-bundles`: the Indiana, Kansas and Oklahoma runs, the Kansas law run (SB 418 and HB 2088), their answer and district bundles and their baseline and data panels (`app/scripts/build-bundles.ts --run --only IN,KS,OK`, `app/scripts/build-state-panels.ts`);
    - `make accuracy-bundle`: `app/public/bundles/accuracy.json` from the calibration card;
    - `make outputs-samples`: the R14-checked samples in `docs/generated/outputs` (`app/scripts/build-outputs.ts --sample`), then a check that they are current;
    - `make regeneration-record`: `validation/regeneration_record.json`, which ties every published run file's SHA-256 to the model code hash and the `freeze-3.2` tag (checked by `make test`).

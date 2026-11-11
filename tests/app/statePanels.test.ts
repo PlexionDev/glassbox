@@ -76,11 +76,24 @@ test("every data panel row says what is available, used, missing and how it was 
   assert.match(panel("IN").data_panel.find((r) => r.id === "eligible_lots")!.filled, /borrowed/);  // D-363: no measured lots left
 });
 
-test("laws: Kansas SB 418 as its own lines, never added to the path; states without a law say not available", () => {
+test("laws: Kansas SB 418 and HB 2088 (D-375) as their own lines, never added to the path; states without a law say not available", () => {
   const ks = panel("KS");
-  assert.equal(ks.laws.length, 2);
-  for (const l of ks.laws) { assert.equal(l.effect?.run, "sb418"); assert.match(l.in_trend, /never added to the path/); }
-  assert.ok(ks.runs.sb418, "the law run is recorded");
+  assert.equal(ks.laws.length, 4);
+  for (const l of ks.laws) { assert.equal(l.effect?.run, "law"); assert.match(l.in_trend, /never added to the path/); }
+  assert.ok(ks.runs.law, "the law run is recorded");
+  assert.match(String(ks.runs.law.command), /--approval-clock ks_sb418_hb2088/);
+  // The clocks line names both acts; HB 2088 alone (prior law) and SB 418's increment over it are parts, each at most the line.
+  const both = ks.laws[1]!, hb = ks.laws[2]!, inc = ks.laws[3]!;
+  assert.match(both.law, /HB 2088 .* and SB 418/);
+  assert.match(both.in_trend, /HB 2088/); assert.match(both.in_trend, /SB 418/); assert.match(both.in_trend, /date not retrieved/);
+  assert.match(hb.law, /^HB 2088 \(2025-2026 Legislature/);
+  assert.equal(hb.effect!.ptr, "/approval_clock_scenario/prior_law_alone/five_year_total");
+  assert.equal(inc.effect!.ptr, "/approval_clock_scenario/increment_over_prior_law/five_year_total");
+  assert.ok(hb.effect!.q[1] <= both.effect!.q[1] && inc.effect!.q[1] <= both.effect!.q[1] && inc.effect!.q[0] >= 0);
+  // Both acts' citations and status on the line that runs them together; the increment line has its own label.
+  assert.match(both.citation, /HB 2088: .*; SB 418: /); assert.match(both.status, /HB 2088: enacted.*; SB 418: enacted/);
+  assert.equal(inc.effect_label, "Added homes over HB 2088 alone (five years, typical economy)");
+  assert.match(inc.in_trend, /SB 418/); assert.match(inc.in_trend, /HB 2088/);
   for (const s of ["IN", "OK"]) { assert.equal(panel(s).laws.length, 0); assert.match(panel(s).laws_note, /not available/); }
   const nh = panel("NH");
   assert.ok(nh.laws.some((l) => l.effect === null && /not available/.test(l.in_trend)), "a register law with no stored run reads not available");
