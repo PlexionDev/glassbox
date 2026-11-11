@@ -13,7 +13,7 @@
     "bls_qcew_county": {"shards":["release_archive/bls_qcew_county.json"],"releases":31,"files":20,"stored_bytes":739355203,"undated":11,"first":"2026-10-16","last":"2026-10-21"},
     "bts_ntm_rail_stops": {"shards":["release_archive/bts_ntm_rail_stops.json"],"releases":25,"files":9,"stored_bytes":6956121,"undated":8,"first":"2026-10-16","last":"2026-10-21"},
     "builder_econ_acs": {"shards":["release_archive/builder_econ_acs.json"],"releases":10,"files":10,"stored_bytes":503177438,"undated":0,"first":"2026-10-26","last":"2026-10-26"},
-    "builder_econ_place": {"shards":["release_archive/builder_econ_place.json"],"releases":2728,"files":2728,"stored_bytes":6415937025,"undated":0,"first":"2026-11-11","last":"2026-11-11"},
+    "builder_econ_place": {"shards":["release_archive/builder_econ_place~1.json","release_archive/builder_econ_place~2.json"],"releases":4156,"files":4156,"stored_bytes":8660379359,"undated":0,"first":"2026-11-11","last":"2026-11-11"},
     "builder_econ_pums": {"shards":["release_archive/builder_econ_pums.json"],"releases":3,"files":3,"stored_bytes":92012823,"undated":0,"first":"2026-10-26","last":"2026-10-26"},
     "census_acs5_asof": {"shards":["release_archive/census_acs5_asof~1.json","release_archive/census_acs5_asof~2.json"],"releases":3817,"files":3808,"stored_bytes":7572503012,"undated":9,"first":"2026-10-15","last":"2026-10-23"},
     "census_acs5_county": {"shards":["release_archive/census_acs5_county.json"],"releases":13,"files":13,"stored_bytes":440470949,"undated":0,"first":"2026-10-15","last":"2026-10-15"},

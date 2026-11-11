@@ -1,0 +1,1010 @@
+{
+ "experiment": "E-193",
+ "guard": "G-E",
+ "label": "development data (fit window, already seen); not a test",
+ "design": "rolling origin: for each outcome year in 2019 to 2024, both arms fit on the earlier fit years (2016 on) and read on that year; readings pooled over those years",
+ "fit_years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "left_out": {
+  "2010": "no five-year ACS population growth posted by the origin (first 5-year release posted December 2010)",
+  "2011": "no five-year ACS population growth posted by the origin (first 5-year release posted December 2010)",
+  "2012": "no five-year ACS population growth posted by the origin (first 5-year release posted December 2010)",
+  "2013": "no five-year ACS population growth posted by the origin (first 5-year release posted December 2010)",
+  "2014": "no five-year ACS population growth posted by the origin (first 5-year release posted December 2010)",
+  "2015": "no five-year ACS population growth posted by the origin (first 5-year release posted December 2010)"
+ },
+ "s_basis": "draws",
+ "rows_by_year": {
+  "2016": 2286,
+  "2017": 2217,
+  "2018": 2342,
+  "2019": 2360,
+  "2020": 2334,
+  "2021": 2366,
+  "2022": 3391,
+  "2023": 3027,
+  "2024": 3324
+ },
+ "rebuilt": {
+  "pooled": {
+   "brier_skill": 0.0007198885330338411,
+   "auc_gain": -0.0020188085606710387,
+   "rows": 16802,
+   "states": 47,
+   "built_share": 0.2812165218426378
+  },
+  "by_region": {
+   "Northeast": {
+    "brier_skill": -0.003123768023493678,
+    "auc_gain": -0.007867576384511368,
+    "rows": 1852,
+    "states": 8,
+    "built_share": 0.28077753779697623
+   },
+   "Midwest": {
+    "brier_skill": 0.0011911487498946771,
+    "auc_gain": -0.0005347598937968934,
+    "rows": 5401,
+    "states": 12,
+    "built_share": 0.2540270320311053
+   },
+   "South": {
+    "brier_skill": 0.001529974029472747,
+    "auc_gain": -0.0006599077025795999,
+    "rows": 5517,
+    "states": 16,
+    "built_share": 0.2552111654884901
+   },
+   "West": {
+    "brier_skill": 0.0006355316819705026,
+    "auc_gain": -0.0013607044826010504,
+    "rows": 4032,
+    "states": 11,
+    "built_share": 0.35342261904761907
+   }
+  },
+  "calibration": {
+   "pooled": 1.01501856524572,
+   "rural": {
+    "c1": 1.1178429791878053,
+    "rows": 4969,
+    "states": 44
+   },
+   "suburban": {
+    "c1": 1.0085710811884758,
+    "rows": 8014,
+    "states": 43
+   },
+   "urban": {
+    "c1": 0.8698233902636567,
+    "rows": 3819,
+    "states": 20
+   }
+  },
+  "c2": {
+   "slope": -0.03897796626169419,
+   "rows": 16802
+  }
+ },
+ "component_audit": [
+  {
+   "component": "C1",
+   "readings": {
+    "brier_skill": 0.0007198885330338411,
+    "auc_gain": -0.0020188085606710387
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.003123768023493678,
+     "auc_gain": -0.007867576384511368
+    },
+    "Midwest": {
+     "brier_skill": 0.0011911487498946771,
+     "auc_gain": -0.0005347598937968934
+    },
+    "South": {
+     "brier_skill": 0.001529974029472747,
+     "auc_gain": -0.0006599077025795999
+    },
+    "West": {
+     "brier_skill": 0.0006355316819705026,
+     "auc_gain": -0.0013607044826010504
+    }
+   },
+   "note": "no switch: the one basis is the frame every other change sits on; the rebuilt layer's own readings are shown"
+  },
+  {
+   "component": "C2",
+   "readings": {
+    "brier_skill": 0.0007439944927157827,
+    "auc_gain": -0.0023311452395180297
+   },
+   "contribution": {
+    "brier_skill": -2.4105959681941513e-05,
+    "auc_gain": 0.00031233667884699107
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.003500019823673428,
+     "auc_gain": -0.008156183500216754
+    },
+    "Midwest": {
+     "brier_skill": 0.0013665931675606036,
+     "auc_gain": -0.0004906947720521027
+    },
+    "South": {
+     "brier_skill": 0.0015148068546141369,
+     "auc_gain": -0.0006785411967320173
+    },
+    "West": {
+     "brier_skill": 0.0006667223126645139,
+     "auc_gain": -0.0025063056221159867
+    }
+   },
+   "note": "readings with this change switched off (tools/pencils_check.ts variant); contribution = rebuilt minus switched off"
+  },
+  {
+   "component": "C3",
+   "readings": {
+    "brier_skill": 0.00017050017129782713,
+    "auc_gain": -0.0017169780367578334
+   },
+   "contribution": {
+    "brier_skill": 0.000549388361736014,
+    "auc_gain": -0.00030183052391320525
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.004851131745259085,
+     "auc_gain": 6.915748340026451e-05
+    },
+    "Midwest": {
+     "brier_skill": 0.0002616701592594861,
+     "auc_gain": -0.0002601701816914807
+    },
+    "South": {
+     "brier_skill": 0.0026713869078833774,
+     "auc_gain": -0.0009963580968366942
+    },
+    "West": {
+     "brier_skill": -0.0008611122247819125,
+     "auc_gain": -0.005653405078648674
+    }
+   },
+   "note": "readings with this change switched off (tools/pencils_check.ts variant); contribution = rebuilt minus switched off"
+  },
+  {
+   "component": "C4",
+   "readings": {
+    "brier_skill": 0.0008949700742114652,
+    "auc_gain": -0.002091618001339905
+   },
+   "contribution": {
+    "brier_skill": -0.0001750815411776241,
+    "auc_gain": 7.280944066886648e-05
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.0034087260877244674,
+     "auc_gain": -0.007811459684313557
+    },
+    "Midwest": {
+     "brier_skill": 0.0013722841030340271,
+     "auc_gain": -0.0005864369567259997
+    },
+    "South": {
+     "brier_skill": 0.0016762690813095782,
+     "auc_gain": -0.0007932429564868615
+    },
+    "West": {
+     "brier_skill": 0.0009866656027571752,
+     "auc_gain": -0.0014622943458150286
+    }
+   },
+   "note": "readings with this change switched off (tools/pencils_check.ts variant); contribution = rebuilt minus switched off"
+  },
+  {
+   "component": "C5",
+   "readings": {
+    "brier_skill": -0.00020135531422771358,
+    "auc_gain": -0.0015139492527500222
+   },
+   "contribution": {
+    "brier_skill": 0.0009212438472615547,
+    "auc_gain": -0.0005048593079210165
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.0027389290604580285,
+     "auc_gain": -0.0031380637375714032
+    },
+    "Midwest": {
+     "brier_skill": 0.0008006332534146177,
+     "auc_gain": -0.00022618921029656422
+    },
+    "South": {
+     "brier_skill": 0.0005931770452151097,
+     "auc_gain": -0.0004962551542595645
+    },
+    "West": {
+     "brier_skill": -0.0012880082298034612,
+     "auc_gain": -0.0032178865442698194
+    }
+   },
+   "note": "readings with this change switched off (tools/pencils_check.ts variant); contribution = rebuilt minus switched off"
+  },
+  {
+   "component": "C6",
+   "readings": {
+    "brier_skill": 0.002116879836195018,
+    "auc_gain": -0.0011499036754631293
+   },
+   "contribution": {
+    "brier_skill": -0.001396991303161177,
+    "auc_gain": -0.0008689048852079093
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.003215683167190786,
+     "auc_gain": -0.0022378429929873767
+    },
+    "Midwest": {
+     "brier_skill": 0.0010294852963019796,
+     "auc_gain": 0.0009396805746547757
+    },
+    "South": {
+     "brier_skill": 0.0021975886456961913,
+     "auc_gain": -0.004306534970067048
+    },
+    "West": {
+     "brier_skill": 0.005002083003693536,
+     "auc_gain": 0.0019532421656679455
+    }
+   },
+   "note": "readings with this change switched off (tools/pencils_check.ts variant); contribution = rebuilt minus switched off"
+  },
+  {
+   "component": "C7",
+   "readings": {
+    "brier_skill": 0.001302248424108754,
+    "auc_gain": -0.0015085696060411437
+   },
+   "contribution": {
+    "brier_skill": -0.0005823598910749128,
+    "auc_gain": -0.000510238954629895
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.0029778080964515397,
+     "auc_gain": -0.0075349250380342125
+    },
+    "Midwest": {
+     "brier_skill": 0.0010081928936027662,
+     "auc_gain": -0.00046054951939790884
+    },
+    "South": {
+     "brier_skill": 0.0020985796288810477,
+     "auc_gain": -4.7650666470916425e-05
+    },
+    "West": {
+     "brier_skill": 0.002220195171568684,
+     "auc_gain": -0.000394033298486408
+    }
+   },
+   "note": "readings with this change switched off (tools/pencils_check.ts variant); contribution = rebuilt minus switched off"
+  },
+  {
+   "component": "C8",
+   "readings": {
+    "brier_skill": 0.001105001547208495,
+    "auc_gain": -0.0013048984587939495
+   },
+   "contribution": {
+    "brier_skill": -0.00038511301417465393,
+    "auc_gain": -0.0007139101018770891
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.004117746598988115,
+     "auc_gain": -0.0032160693396963425
+    },
+    "Midwest": {
+     "brier_skill": 0.0015101519527878082,
+     "auc_gain": -0.00026659702893420495
+    },
+    "South": {
+     "brier_skill": 0.002447331523064644,
+     "auc_gain": -0.0003972141203928206
+    },
+    "West": {
+     "brier_skill": 0.0009983864386936547,
+     "auc_gain": -0.0023679165974772095
+    }
+   },
+   "note": "readings with this change switched off (tools/pencils_check.ts variant); contribution = rebuilt minus switched off"
+  },
+  {
+   "component": "C9",
+   "readings": {
+    "brier_skill": 0.0012906989655528944,
+    "auc_gain": -0.0009587574965463091
+   },
+   "contribution": {
+    "brier_skill": -0.0005708104325190533,
+    "auc_gain": -0.0010600510641247296
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.0029837726231991546,
+     "auc_gain": -0.004520844782782946
+    },
+    "Midwest": {
+     "brier_skill": 0.0011236038616951882,
+     "auc_gain": -0.0003894035292685098
+    },
+    "South": {
+     "brier_skill": 0.0018009178204508869,
+     "auc_gain": -0.00012256767316866368
+    },
+    "West": {
+     "brier_skill": 0.002364285750148354,
+     "auc_gain": -0.00020553808668111184
+    }
+   },
+   "note": "readings with this change switched off (tools/pencils_check.ts variant); contribution = rebuilt minus switched off"
+  },
+  {
+   "component": "C10",
+   "readings": {
+    "brier_skill": 0.0007198885330338411,
+    "auc_gain": -0.0020188085606710387
+   },
+   "contribution": {
+    "brier_skill": 0.0,
+    "auc_gain": 0.0
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.003123768023493678,
+     "auc_gain": -0.007867576384511368
+    },
+    "Midwest": {
+     "brier_skill": 0.0011911487498946771,
+     "auc_gain": -0.0005347598937968934
+    },
+    "South": {
+     "brier_skill": 0.001529974029472747,
+     "auc_gain": -0.0006599077025795999
+    },
+    "West": {
+     "brier_skill": 0.0006355316819705026,
+     "auc_gain": -0.0013607044826010504
+    }
+   },
+   "note": "readings with this change switched off (tools/pencils_check.ts variant); contribution = rebuilt minus switched off"
+  }
+ ],
+ "variants": {
+  "full": {
+   "pooled": {
+    "brier_skill": 0.0007198885330338411,
+    "auc_gain": -0.0020188085606710387,
+    "rows": 16802,
+    "states": 47,
+    "built_share": 0.2812165218426378
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.003123768023493678,
+     "auc_gain": -0.007867576384511368,
+     "rows": 1852,
+     "states": 8,
+     "built_share": 0.28077753779697623
+    },
+    "Midwest": {
+     "brier_skill": 0.0011911487498946771,
+     "auc_gain": -0.0005347598937968934,
+     "rows": 5401,
+     "states": 12,
+     "built_share": 0.2540270320311053
+    },
+    "South": {
+     "brier_skill": 0.001529974029472747,
+     "auc_gain": -0.0006599077025795999,
+     "rows": 5517,
+     "states": 16,
+     "built_share": 0.2552111654884901
+    },
+    "West": {
+     "brier_skill": 0.0006355316819705026,
+     "auc_gain": -0.0013607044826010504,
+     "rows": 4032,
+     "states": 11,
+     "built_share": 0.35342261904761907
+    }
+   },
+   "calibration": {
+    "pooled": 1.01501856524572,
+    "rural": {
+     "c1": 1.1178429791878053,
+     "rows": 4969,
+     "states": 44
+    },
+    "suburban": {
+     "c1": 1.0085710811884758,
+     "rows": 8014,
+     "states": 43
+    },
+    "urban": {
+     "c1": 0.8698233902636567,
+     "rows": 3819,
+     "states": 20
+    }
+   },
+   "c2": {
+    "slope": -0.03897796626169419,
+    "rows": 16802
+   }
+  },
+  "C2": {
+   "pooled": {
+    "brier_skill": 0.0007439944927157827,
+    "auc_gain": -0.0023311452395180297,
+    "rows": 16802,
+    "states": 47,
+    "built_share": 0.2812165218426378
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.003500019823673428,
+     "auc_gain": -0.008156183500216754,
+     "rows": 1852,
+     "states": 8,
+     "built_share": 0.28077753779697623
+    },
+    "Midwest": {
+     "brier_skill": 0.0013665931675606036,
+     "auc_gain": -0.0004906947720521027,
+     "rows": 5401,
+     "states": 12,
+     "built_share": 0.2540270320311053
+    },
+    "South": {
+     "brier_skill": 0.0015148068546141369,
+     "auc_gain": -0.0006785411967320173,
+     "rows": 5517,
+     "states": 16,
+     "built_share": 0.2552111654884901
+    },
+    "West": {
+     "brier_skill": 0.0006667223126645139,
+     "auc_gain": -0.0025063056221159867,
+     "rows": 4032,
+     "states": 11,
+     "built_share": 0.35342261904761907
+    }
+   },
+   "calibration": {
+    "pooled": 1.0149779971740969,
+    "rural": {
+     "c1": 1.117390506966518,
+     "rows": 4969,
+     "states": 44
+    },
+    "suburban": {
+     "c1": 1.0085958019564143,
+     "rows": 8014,
+     "states": 43
+    },
+    "urban": {
+     "c1": 0.8701435237434416,
+     "rows": 3819,
+     "states": 20
+    }
+   },
+   "c2": {
+    "slope": -0.03917762246458071,
+    "rows": 16802
+   }
+  },
+  "C3": {
+   "pooled": {
+    "brier_skill": 0.00017050017129782713,
+    "auc_gain": -0.0017169780367578334,
+    "rows": 16802,
+    "states": 47,
+    "built_share": 0.2812165218426378
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.004851131745259085,
+     "auc_gain": 6.915748340026451e-05,
+     "rows": 1852,
+     "states": 8,
+     "built_share": 0.28077753779697623
+    },
+    "Midwest": {
+     "brier_skill": 0.0002616701592594861,
+     "auc_gain": -0.0002601701816914807,
+     "rows": 5401,
+     "states": 12,
+     "built_share": 0.2540270320311053
+    },
+    "South": {
+     "brier_skill": 0.0026713869078833774,
+     "auc_gain": -0.0009963580968366942,
+     "rows": 5517,
+     "states": 16,
+     "built_share": 0.2552111654884901
+    },
+    "West": {
+     "brier_skill": -0.0008611122247819125,
+     "auc_gain": -0.005653405078648674,
+     "rows": 4032,
+     "states": 11,
+     "built_share": 0.35342261904761907
+    }
+   },
+   "calibration": {
+    "pooled": 1.0199934440209009,
+    "rural": {
+     "c1": 1.1206365617580172,
+     "rows": 4969,
+     "states": 44
+    },
+    "suburban": {
+     "c1": 1.0138329800537735,
+     "rows": 8014,
+     "states": 43
+    },
+    "urban": {
+     "c1": 0.8766813961096726,
+     "rows": 3819,
+     "states": 20
+    }
+   },
+   "c2": {
+    "slope": -0.03951305438601783,
+    "rows": 16802
+   }
+  },
+  "C4": {
+   "pooled": {
+    "brier_skill": 0.0008949700742114652,
+    "auc_gain": -0.002091618001339905,
+    "rows": 16802,
+    "states": 47,
+    "built_share": 0.2812165218426378
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.0034087260877244674,
+     "auc_gain": -0.007811459684313557,
+     "rows": 1852,
+     "states": 8,
+     "built_share": 0.28077753779697623
+    },
+    "Midwest": {
+     "brier_skill": 0.0013722841030340271,
+     "auc_gain": -0.0005864369567259997,
+     "rows": 5401,
+     "states": 12,
+     "built_share": 0.2540270320311053
+    },
+    "South": {
+     "brier_skill": 0.0016762690813095782,
+     "auc_gain": -0.0007932429564868615,
+     "rows": 5517,
+     "states": 16,
+     "built_share": 0.2552111654884901
+    },
+    "West": {
+     "brier_skill": 0.0009866656027571752,
+     "auc_gain": -0.0014622943458150286,
+     "rows": 4032,
+     "states": 11,
+     "built_share": 0.35342261904761907
+    }
+   },
+   "calibration": {
+    "pooled": 1.0144438430304243,
+    "rural": {
+     "c1": 1.115893779161493,
+     "rows": 4969,
+     "states": 44
+    },
+    "suburban": {
+     "c1": 1.008232603853578,
+     "rows": 8014,
+     "states": 43
+    },
+    "urban": {
+     "c1": 0.8704281550677985,
+     "rows": 3819,
+     "states": 20
+    }
+   },
+   "c2": {
+    "slope": -0.04114191272995661,
+    "rows": 16802
+   }
+  },
+  "C5": {
+   "pooled": {
+    "brier_skill": -0.00020135531422771358,
+    "auc_gain": -0.0015139492527500222,
+    "rows": 16802,
+    "states": 47,
+    "built_share": 0.2812165218426378
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.0027389290604580285,
+     "auc_gain": -0.0031380637375714032,
+     "rows": 1852,
+     "states": 8,
+     "built_share": 0.28077753779697623
+    },
+    "Midwest": {
+     "brier_skill": 0.0008006332534146177,
+     "auc_gain": -0.00022618921029656422,
+     "rows": 5401,
+     "states": 12,
+     "built_share": 0.2540270320311053
+    },
+    "South": {
+     "brier_skill": 0.0005931770452151097,
+     "auc_gain": -0.0004962551542595645,
+     "rows": 5517,
+     "states": 16,
+     "built_share": 0.2552111654884901
+    },
+    "West": {
+     "brier_skill": -0.0012880082298034612,
+     "auc_gain": -0.0032178865442698194,
+     "rows": 4032,
+     "states": 11,
+     "built_share": 0.35342261904761907
+    }
+   },
+   "calibration": {
+    "pooled": 1.0138119765806555,
+    "rural": {
+     "c1": 1.118851743906392,
+     "rows": 4969,
+     "states": 44
+    },
+    "suburban": {
+     "c1": 1.007815380417199,
+     "rows": 8014,
+     "states": 43
+    },
+    "urban": {
+     "c1": 0.8649618405637971,
+     "rows": 3819,
+     "states": 20
+    }
+   },
+   "c2": {
+    "slope": -0.02639051301944295,
+    "rows": 16802
+   }
+  },
+  "C6": {
+   "pooled": {
+    "brier_skill": 0.002116879836195018,
+    "auc_gain": -0.0011499036754631293,
+    "rows": 16802,
+    "states": 47,
+    "built_share": 0.2812165218426378
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.003215683167190786,
+     "auc_gain": -0.0022378429929873767,
+     "rows": 1852,
+     "states": 8,
+     "built_share": 0.28077753779697623
+    },
+    "Midwest": {
+     "brier_skill": 0.0010294852963019796,
+     "auc_gain": 0.0009396805746547757,
+     "rows": 5401,
+     "states": 12,
+     "built_share": 0.2540270320311053
+    },
+    "South": {
+     "brier_skill": 0.0021975886456961913,
+     "auc_gain": -0.004306534970067048,
+     "rows": 5517,
+     "states": 16,
+     "built_share": 0.2552111654884901
+    },
+    "West": {
+     "brier_skill": 0.005002083003693536,
+     "auc_gain": 0.0019532421656679455,
+     "rows": 4032,
+     "states": 11,
+     "built_share": 0.35342261904761907
+    }
+   },
+   "calibration": {
+    "pooled": 1.0200301679608001,
+    "rural": {
+     "c1": 1.1239153650164686,
+     "rows": 4969,
+     "states": 44
+    },
+    "suburban": {
+     "c1": 1.0108312071828374,
+     "rows": 8014,
+     "states": 43
+    },
+    "urban": {
+     "c1": 0.8795516336726025,
+     "rows": 3819,
+     "states": 20
+    }
+   },
+   "c2": {
+    "slope": -0.03534886464572168,
+    "rows": 16802
+   }
+  },
+  "C7": {
+   "pooled": {
+    "brier_skill": 0.001302248424108754,
+    "auc_gain": -0.0015085696060411437,
+    "rows": 16802,
+    "states": 47,
+    "built_share": 0.2812165218426378
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.0029778080964515397,
+     "auc_gain": -0.0075349250380342125,
+     "rows": 1852,
+     "states": 8,
+     "built_share": 0.28077753779697623
+    },
+    "Midwest": {
+     "brier_skill": 0.0010081928936027662,
+     "auc_gain": -0.00046054951939790884,
+     "rows": 5401,
+     "states": 12,
+     "built_share": 0.2540270320311053
+    },
+    "South": {
+     "brier_skill": 0.0020985796288810477,
+     "auc_gain": -4.7650666470916425e-05,
+     "rows": 5517,
+     "states": 16,
+     "built_share": 0.2552111654884901
+    },
+    "West": {
+     "brier_skill": 0.002220195171568684,
+     "auc_gain": -0.000394033298486408,
+     "rows": 4032,
+     "states": 11,
+     "built_share": 0.35342261904761907
+    }
+   },
+   "calibration": {
+    "pooled": 1.0168467943130117,
+    "rural": {
+     "c1": 1.1188634924930785,
+     "rows": 4969,
+     "states": 44
+    },
+    "suburban": {
+     "c1": 1.0100207550066405,
+     "rows": 8014,
+     "states": 43
+    },
+    "urban": {
+     "c1": 0.8734301516134486,
+     "rows": 3819,
+     "states": 20
+    }
+   },
+   "c2": {
+    "slope": -0.04461229145943359,
+    "rows": 16802
+   }
+  },
+  "C8": {
+   "pooled": {
+    "brier_skill": 0.001105001547208495,
+    "auc_gain": -0.0013048984587939495,
+    "rows": 16802,
+    "states": 47,
+    "built_share": 0.2812165218426378
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.004117746598988115,
+     "auc_gain": -0.0032160693396963425,
+     "rows": 1852,
+     "states": 8,
+     "built_share": 0.28077753779697623
+    },
+    "Midwest": {
+     "brier_skill": 0.0015101519527878082,
+     "auc_gain": -0.00026659702893420495,
+     "rows": 5401,
+     "states": 12,
+     "built_share": 0.2540270320311053
+    },
+    "South": {
+     "brier_skill": 0.002447331523064644,
+     "auc_gain": -0.0003972141203928206,
+     "rows": 5517,
+     "states": 16,
+     "built_share": 0.2552111654884901
+    },
+    "West": {
+     "brier_skill": 0.0009983864386936547,
+     "auc_gain": -0.0023679165974772095,
+     "rows": 4032,
+     "states": 11,
+     "built_share": 0.35342261904761907
+    }
+   },
+   "calibration": {
+    "pooled": 1.0173964309089525,
+    "rural": {
+     "c1": 1.119341766728594,
+     "rows": 4969,
+     "states": 44
+    },
+    "suburban": {
+     "c1": 1.0109107166726248,
+     "rows": 8014,
+     "states": 43
+    },
+    "urban": {
+     "c1": 0.8732881336320003,
+     "rows": 3819,
+     "states": 20
+    }
+   },
+   "c2": {
+    "slope": -0.0415814939287104,
+    "rows": 16802
+   }
+  },
+  "C9": {
+   "pooled": {
+    "brier_skill": 0.0012906989655528944,
+    "auc_gain": -0.0009587574965463091,
+    "rows": 16802,
+    "states": 47,
+    "built_share": 0.2812165218426378
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.0029837726231991546,
+     "auc_gain": -0.004520844782782946,
+     "rows": 1852,
+     "states": 8,
+     "built_share": 0.28077753779697623
+    },
+    "Midwest": {
+     "brier_skill": 0.0011236038616951882,
+     "auc_gain": -0.0003894035292685098,
+     "rows": 5401,
+     "states": 12,
+     "built_share": 0.2540270320311053
+    },
+    "South": {
+     "brier_skill": 0.0018009178204508869,
+     "auc_gain": -0.00012256767316866368,
+     "rows": 5517,
+     "states": 16,
+     "built_share": 0.2552111654884901
+    },
+    "West": {
+     "brier_skill": 0.002364285750148354,
+     "auc_gain": -0.00020553808668111184,
+     "rows": 4032,
+     "states": 11,
+     "built_share": 0.35342261904761907
+    }
+   },
+   "calibration": {
+    "pooled": 1.0159392734462291,
+    "rural": {
+     "c1": 1.1183947251995916,
+     "rows": 4969,
+     "states": 44
+    },
+    "suburban": {
+     "c1": 1.008796285309358,
+     "rows": 8014,
+     "states": 43
+    },
+    "urban": {
+     "c1": 0.8727218536754593,
+     "rows": 3819,
+     "states": 20
+    }
+   },
+   "c2": {
+    "slope": -0.0388556325660585,
+    "rows": 16802
+   }
+  },
+  "C10": {
+   "pooled": {
+    "brier_skill": 0.0007198885330338411,
+    "auc_gain": -0.0020188085606710387,
+    "rows": 16802,
+    "states": 47,
+    "built_share": 0.2812165218426378
+   },
+   "by_region": {
+    "Northeast": {
+     "brier_skill": -0.003123768023493678,
+     "auc_gain": -0.007867576384511368,
+     "rows": 1852,
+     "states": 8,
+     "built_share": 0.28077753779697623
+    },
+    "Midwest": {
+     "brier_skill": 0.0011911487498946771,
+     "auc_gain": -0.0005347598937968934,
+     "rows": 5401,
+     "states": 12,
+     "built_share": 0.2540270320311053
+    },
+    "South": {
+     "brier_skill": 0.001529974029472747,
+     "auc_gain": -0.0006599077025795999,
+     "rows": 5517,
+     "states": 16,
+     "built_share": 0.2552111654884901
+    },
+    "West": {
+     "brier_skill": 0.0006355316819705026,
+     "auc_gain": -0.0013607044826010504,
+     "rows": 4032,
+     "states": 11,
+     "built_share": 0.35342261904761907
+    }
+   },
+   "calibration": {
+    "pooled": 1.01501856524572,
+    "rural": {
+     "c1": 1.1178429791878053,
+     "rows": 4969,
+     "states": 44
+    },
+    "suburban": {
+     "c1": 1.0085710811884758,
+     "rows": 8014,
+     "states": 43
+    },
+    "urban": {
+     "c1": 0.8698233902636567,
+     "rows": 3819,
+     "states": 20
+    }
+   },
+   "c2": {
+    "slope": -0.03897796626169419,
+    "rows": 16802
+   }
+  }
+ },
+ "terms_sha256": "8e4980579fe46cdbd7c1747062bed4d2df7707c4a46233e318d9280cb8fd1747",
+ "made_by": "pipeline/e193_score.py dev"
+}

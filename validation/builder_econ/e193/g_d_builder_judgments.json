@@ -1,0 +1,195 @@
+{
+ "experiment": "E-193",
+ "guard": "G-D",
+ "terms": "turbo/assumptions/rebuild_r2r3_v2.yaml",
+ "note": "every builder judgment of the frozen terms file, with its value, reason and registered range; none set from a permit outcome",
+ "judgments": [
+  {
+   "name": "rb_land_surplus_share",
+   "value": 0.5,
+   "source": "reasoned_with_sensitivity",
+   "reason": "R1 fix 4: vacant multi-unit lots priced as multi-unit land, not as FHFA single-family land.",
+   "range": [
+    0,
+    1
+   ],
+   "units": "share"
+  },
+  {
+   "name": "rb_selling_cost",
+   "value": 0.06,
+   "source": "reasoned_with_sensitivity",
+   "reason": "R1 fix 4 (iii): an existing owner pays no purchase price; the cost is the value given up.",
+   "range": [
+    0.05,
+    0.08
+   ],
+   "units": "share of market value"
+  },
+  {
+   "name": "rb_hold_years",
+   "value": 10,
+   "source": "reasoned_with_sensitivity",
+   "reason": "R1 fix 1: one unlevered basis for rentals and sales.",
+   "range": [
+    10,
+    10
+   ],
+   "units": "years"
+  },
+  {
+   "name": "rb_premium_owner_occupant",
+   "value": 0.02,
+   "source": "reasoned_with_sensitivity",
+   "reason": "R3 owner-occupant type.",
+   "range": [
+    0.01,
+    0.035
+   ],
+   "units": "decimal over the 10-year Treasury"
+  },
+  {
+   "name": "rb_rental_income_credit",
+   "value": 0.75,
+   "source": "reasoned_with_sensitivity",
+   "reason": "Owner-occupant financing gates (R1 §2.2).",
+   "range": [
+    0.5,
+    0.75
+   ],
+   "units": "share of gross rent"
+  },
+  {
+   "name": "rb_landowner_transfer_ratio",
+   "value": 0.75,
+   "source": "reasoned_with_sensitivity",
+   "reason": "R3 existing-landowner share.",
+   "range": [
+    0.5,
+    1
+   ],
+   "units": "ratio"
+  },
+  {
+   "name": "rb_self_perform_saving_factor",
+   "value": 1,
+   "source": "reasoned_with_sensitivity",
+   "reason": "R3 small self-performing builder.",
+   "range": [
+    0.5,
+    1.5
+   ],
+   "units": "ratio to the derived share"
+  },
+  {
+   "name": "rb_premium_patient_2_4",
+   "value": 0.03,
+   "source": "reasoned_with_sensitivity",
+   "reason": "R3 patient holder: lower required return, longer horizon.",
+   "range": [
+    0.02,
+    0.04
+   ],
+   "units": "decimal over the 10-year Treasury"
+  },
+  {
+   "name": "rb_patient_hold_years",
+   "value": 25,
+   "source": "reasoned_with_sensitivity",
+   "reason": "R3 patient holder.",
+   "range": [
+    20,
+    30
+   ],
+   "units": "years"
+  },
+  {
+   "name": "rb_premium_nonprofit",
+   "value": 0.005,
+   "source": "reasoned_with_sensitivity",
+   "reason": "R3 nonprofit type.",
+   "range": [
+    0,
+    0.015
+   ],
+   "units": "decimal over the 10-year Treasury"
+  },
+  {
+   "name": "rb_nonprofit_dscr",
+   "value": 1.15,
+   "source": "reasoned_with_sensitivity",
+   "reason": "R3 nonprofit gate.",
+   "range": [
+    1.1,
+    1.25
+   ],
+   "units": "ratio"
+  },
+  {
+   "name": "rb_lihtc_credit_price",
+   "value": 0.85,
+   "source": "reasoned_with_sensitivity",
+   "reason": "R3 nonprofit: equity = 0.70 x eligible basis x price.",
+   "range": [
+    0.75,
+    0.95
+   ],
+   "units": "dollars per dollar of credit present value"
+  },
+  {
+   "name": "rb_ibc_step_share",
+   "value": 0.05,
+   "source": "reasoned_with_sensitivity",
+   "reason": "Code line at 3+ units (R1 §2.2).",
+   "range": [
+    0.02,
+    0.1
+   ],
+   "units": "share of hard cost"
+  },
+  {
+   "name": "rb_sprinkler_13r_per_unit",
+   "value": 6000,
+   "source": "reasoned_with_sensitivity",
+   "reason": "Code line at 3+ units (R1 §2.2).",
+   "range": [
+    3000,
+    12000
+   ],
+   "units": "dollars per unit"
+  },
+  {
+   "name": "rb_accessibility_4p_share",
+   "value": 0.005,
+   "source": "reasoned_with_sensitivity",
+   "reason": "Code line (R1 §2.2).",
+   "range": [
+    0.0025,
+    0.015
+   ],
+   "units": "share of hard cost"
+  },
+  {
+   "name": "rb_shrink_n0",
+   "value": 200,
+   "source": "reasoned_with_sensitivity",
+   "reason": "R3 share by place.",
+   "range": [
+    200,
+    200
+   ],
+   "units": "homes"
+  },
+  {
+   "name": "rb2_homes_per_3_4_building",
+   "value": 3.5,
+   "source": "reasoned_with_sensitivity",
+   "reason": "Rule 2 needs buildings; ACS publishes homes by building size class, so the 3-4 class is converted at its midpoint.",
+   "range": [
+    3,
+    4
+   ],
+   "units": "homes per building"
+  }
+ ]
+}

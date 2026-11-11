@@ -1,0 +1,65 @@
+{
+ "experiment": "E-193",
+ "result": "pass",
+ "commit": "98658185b31617ac0cb8fcab82cba86bf08c2486",
+ "branch": "f5/pencils",
+ "ran_utc": "2026-11-11T05:59:45+00:00",
+ "what": "pipeline/e193_score.py dry-run: commit, push, gitleaks, branch tracking and unlock in a throwaway clone with a bare remote; reader and evaluate on synthetic September 2026 files (seed 193) with a dummy layer",
+ "dataset": {
+  "synthetic_rows": 20070,
+  "seed": 193,
+  "rule": "2-unit building with probability 0.3, 3-4 unit with 0.15; identifiers of the 2025 annual files"
+ },
+ "outcome_block": "imputed block (the first of the two value blocks: Bldgs, Units, Value for 1, 2, 3-4, 5+), as the BPS place file layout carries it; the reported block is the second",
+ "steps": [
+  {
+   "step": "branch_tracking: the clone's branch tracks origin/phase3/cross-validation (bare remote)",
+   "ok": true,
+   "detail": "origin/phase3/cross-validation"
+  },
+  {
+   "step": "commit: through the repository hooks (Rules Gate, R20 lint, gitleaks in pre-commit)",
+   "ok": true,
+   "detail": "=/Users/paulmartinez/Projects/permit-f5-P/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-P/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+  },
+  {
+   "step": "gitleaks: no leak in the dry-run commits",
+   "ok": true,
+   "detail": "\u001b[90m12:59AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mUnknown SCM platform. Use --platform to include links in findings.\u001b[0m \u001b[36mhost=\u001b[0m\n\u001b[90m12:59AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1m1 commits scanned.\u001b[0m\n\u001b[90m12:59AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mscanned ~1368 bytes (1.37 KB) in 58.6ms\u001b[0m\n\u001b[90m12:59AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mno leaks found\u001b[0m\n"
+  },
+  {
+   "step": "push: through the pre-push hook to the bare remote",
+   "ok": true
+  },
+  {
+   "step": "unlock: refused before the review record and unlock exist",
+   "ok": true,
+   "detail": "validation/accuracy/e193_scoring_unlock.json does not exist"
+  },
+  {
+   "step": "unlock: the shared unlock accepts the dummy review and unlock in the clone",
+   "ok": true,
+   "detail": "warning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-P/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R1   No secrets (gitleaks)                     \n            staged changes\nPASS  R3   Our license is Apache-2.0                 \nPASS  R4   No large or raw data in repo              \nPASS  R5   No personal data                          \nPASS  R6   Data provenance complete                  \n    "
+  },
+  {
+   "step": "start marker committed through the hooks and pushed before any 2026 file is read",
+   "ok": true,
+   "detail": "=/Users/paulmartinez/Projects/permit-f5-P/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-P/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+  },
+  {
+   "step": "reader: synthetic 2026 rows of tranche A parsed only after the unlock and marker; tranche B refused",
+   "ok": true,
+   "detail": "1642 tranche A places of 20070 synthetic rows"
+  },
+  {
+   "step": "reader: tranche B refused without its fresh registration",
+   "ok": true,
+   "detail": "E-193 2026 place values are refused until the scoring unlock holds:\n  tranche B is closed: validation/registrations/e193b_registration.json (a fresh registration pushed before it opens) does not exist"
+  },
+  {
+   "step": "evaluate: both arms fit, every gating component computed on the dummy rows",
+   "ok": true,
+   "detail": "{\"brier_skill\": 0.00022570109140507277, \"auc_gain\": -0.027113382060832577, \"rows\": 1611, \"states\": 27, \"built_share\": 0.3960273122284296}"
+  }
+ ]
+}

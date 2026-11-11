@@ -33,4 +33,4 @@ Until a pass is recorded, nothing outside `turbo/src/rebuild/` imports it (the i
 
 ## The Pencils bundle
 
-`app/public/bundles/pa/pencils/` holds the observed measure (coordinator ruling 4) for every area, `status: "not_passed"`, `pass_record: null`, built by `uv run --frozen python -m pipeline.builder_econ_inputs observed`. No `modelled` block is written before a recorded pass.
+`app/public/bundles/pa/pencils/` holds the observed measure (coordinator ruling 4) for every area, `status: "not_passed"`, `pass_record: null`, built by `uv run --frozen python -m pipeline.pencils_observed`. No `modelled` block is written before a recorded pass.

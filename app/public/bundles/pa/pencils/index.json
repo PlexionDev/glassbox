@@ -9,6 +9,6 @@
   "label": "Where small buildings were permitted in the last five years (observed, not a model estimate)",
   "first_year": 2021,
   "last_year": 2025,
-  "source": "pencils/index.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates; districts: municipalities shared out by 2020 block housing units (PL 94-171, 2026 block equivalency files); built by pipeline/builder_econ_inputs.py observed"
+  "source": "pencils/index.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates; districts: municipalities shared out by 2020 block housing units (PL 94-171, 2026 block equivalency files); built by pipeline/pencils_observed.py"
  }
 }

@@ -1,0 +1,113 @@
+{
+ "source": "ACS 5-year summary files, www2.census.gov (sources.yaml census rows; U.S. Government work, 17 U.S.C. 105; terms https://www.census.gov/about/policies/open-gov/open-data.html), through pipeline.http and pipeline.source_access",
+ "per_file_sha256": "in data/raw/builder_econ_place/fetch_log*.json and validation/release_archive_manifest.json",
+ "releases": {
+  "2009": {
+   "files": 103,
+   "bytes": 266680243,
+   "refused": [],
+   "latest_last_modified": "Mon, 23 Nov 2015 15:21:09 GMT"
+  },
+  "2010": {
+   "files": 103,
+   "bytes": 208152112,
+   "refused": [],
+   "latest_last_modified": "Tue, 29 Nov 2011 14:08:28 GMT"
+  },
+  "2011": {
+   "files": 103,
+   "bytes": 197310113,
+   "refused": [],
+   "latest_last_modified": "Wed, 28 Nov 2012 16:00:58 GMT"
+  },
+  "2012": {
+   "files": 103,
+   "bytes": 193279753,
+   "refused": [],
+   "latest_last_modified": "Fri, 27 Feb 2015 22:15:42 GMT"
+  },
+  "2013": {
+   "files": 102,
+   "bytes": 134903920,
+   "refused": [],
+   "latest_last_modified": "Wed, 29 Apr 2015 21:21:58 GMT"
+  },
+  "2014": {
+   "files": 510,
+   "bytes": 761130338,
+   "refused": [
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2014/data/5_year_seq_by_state/Michigan/All_Geographies_Not_Tracts_Block_Groups/20145mi0105000.zip",
+     "why": "https://www2.census.gov/programs-surveys/acs/summary_file/2014/data/5_year_seq_by_state/Michigan/All_Geographies_Not_Tracts_Block_Groups/20145mi0105000.zip: expected a zip but got Content-Type text/html starting b'<htm'; not saved"
+    }
+   ],
+   "latest_last_modified": "Thu, 19 Nov 2015 23:19:03 GMT"
+  },
+  "2015": {
+   "files": 561,
+   "bytes": 819062751,
+   "refused": [
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2015/data/5_year_seq_by_state/Kansas/All_Geographies_Not_Tracts_Block_Groups/20155ks0103000.zip",
+     "why": "https://www2.census.gov/programs-surveys/acs/summary_file/2015/data/5_year_seq_by_state/Kansas/All_Geographies_Not_Tracts_Block_Groups/20155ks0103000.zip: expected a zip but got Content-Type text/html starting b'<htm'; not saved"
+    }
+   ],
+   "latest_last_modified": "Tue, 01 Nov 2016 14:56:40 GMT"
+  },
+  "2016": {
+   "files": 562,
+   "bytes": 827155345,
+   "refused": [],
+   "latest_last_modified": "Wed, 29 Nov 2017 16:01:57 GMT"
+  },
+  "2017": {
+   "files": 562,
+   "bytes": 829184021,
+   "refused": [],
+   "latest_last_modified": "Thu, 29 Nov 2018 09:14:34 GMT"
+  },
+  "2018": {
+   "files": 562,
+   "bytes": 831656991,
+   "refused": [],
+   "latest_last_modified": "Wed, 27 Nov 2019 16:29:17 GMT"
+  },
+  "2019": {
+   "files": 561,
+   "bytes": 833877044,
+   "refused": [
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Hawaii/All_Geographies_Not_Tracts_Block_Groups/20195hi0117000.zip",
+     "why": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Hawaii/All_Geographies_Not_Tracts_Block_Groups/20195hi0117000.zip: expected a zip but got Content-Type text/html starting b'<htm'; not saved"
+    }
+   ],
+   "latest_last_modified": "Tue, 03 Nov 2020 18:53:45 GMT"
+  },
+  "2021": {
+   "files": 12,
+   "bytes": 504287904,
+   "refused": [],
+   "latest_last_modified": "Tue, 22 Nov 2022 21:22:31 GMT"
+  },
+  "2022": {
+   "files": 12,
+   "bytes": 502811540,
+   "refused": [],
+   "latest_last_modified": "Mon, 30 Oct 2023 16:37:36 GMT"
+  },
+  "2023": {
+   "files": 12,
+   "bytes": 500164008,
+   "refused": [],
+   "latest_last_modified": "Thu, 31 Oct 2024 14:55:00 GMT"
+  },
+  "2024": {
+   "files": 12,
+   "bytes": 501540629,
+   "refused": [],
+   "latest_last_modified": "Thu, 29 Jan 2026 13:17:27 GMT"
+  }
+ },
+ "nonemployer": "census_nonemployer_county nonemp12co, 14, 16, 18, 20, 22 (validation/release_archive)",
+ "fit_outcome_files": "validation/builder_econ/e193/fit_outcome_files.json"
+}
