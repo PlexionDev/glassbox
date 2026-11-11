@@ -1,0 +1,21 @@
+{
+ "what": "NH_FISCAL reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_nh_tax_rates": [
+   {
+    "url": "https://www.revenue.nh.gov/",
+    "accessed_utc": "2026-11-11T15:19:09Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.revenue.nh.gov/robots.txt: robots unreadable (HTTP 403)"
+   }
+  ],
+  "fiscal_nh_school_costs": [
+   {
+    "url": "https://www.education.nh.gov/",
+    "accessed_utc": "2026-11-11T15:19:10Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.education.nh.gov/robots.txt: robots unreadable (HTTP 403)"
+   }
+  ]
+ }
+}

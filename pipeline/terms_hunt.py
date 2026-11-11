@@ -42,6 +42,10 @@ RUNS = {  # --run <name>: evidence file, raw folder, guard basis, release archiv
              "D-389 E-192 host check (coordinator, 2026-11-10): terms, licence, disclaimer and metadata pages only", "parcel_terms"),
     # Coordinator ruling after D-396 (item 15): Kansas tax rate pages for the fiscal calculation; terms and disclaimer
     # pages read first, before any host is recorded
+    # Coordinator after D-403: New Hampshire town property tax rates and per-pupil school costs, staged for the
+    # regeneration; terms and policy pages read first
+    "nh_fiscal": (ROOT / "validation/fiscal/nh_fiscal_terms_evidence.json", ROOT / "outputs/fiscal_terms/raw",
+                  "Staging after D-403 (coordinator): New Hampshire Department of Revenue Administration and Department of Education terms and policy pages only", "terms_hunt"),
     "ks_rates": (ROOT / "validation/fiscal/ks_rates_terms_evidence.json", ROOT / "outputs/fiscal_terms/raw",
                  "Item 15 after D-396 (coordinator): Kansas Department of Revenue terms, disclaimer and policy pages only", "terms_hunt"),
 }
