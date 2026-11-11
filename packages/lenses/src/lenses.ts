@@ -27,7 +27,7 @@ export const INTERIM_UNCOLORED = "interim, uncolored";
  */
 export const FALLBACK_LABEL = "limited: does not test whether the building pays";
 export const FALLBACK_CHECKS: ReadonlySet<string> = new Set(["money.buyer_affordability", "money.subsidy_layers", "builder.value_gap", "builder.capacity"]);
-export const LAYER_REASON = "Needs the building-economics layer (the building's own rent, cost and loan terms), which has not passed its registered test, so it does not set the colour.";
+export const LAYER_REASON = "Needs the building-economics layer, which has not passed its registered test.";
 /** Money and Builder basis: "interim" (the package's default since D-237) or "fallback" (plan section 3.4). */
 export interface ReviewOptions { moneyBuilder?: "interim" | "fallback" }
 export interface Product { label: string; homes_per_building: number; replaces_a_home: boolean; residential_code: boolean; lot_reference: string }

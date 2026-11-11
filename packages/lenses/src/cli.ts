@@ -6,7 +6,7 @@
  *         node packages/lenses/src/cli.ts thresholds-check     checks thresholds.yaml (exit 1 on any problem)
  *         node packages/lenses/src/cli.ts thresholds-md [--out <file>]   writes the readable register (default docs/LENSES-THRESHOLDS.md)
  *         node packages/lenses/src/cli.ts status               package version and whether the model and law package are present
- *         node packages/lenses/src/cli.ts f5-bundle [--runs-dir outputs/levers] [--out-dir app/public/bundles/pa/lenses] [--check]
+ *         node packages/lenses/src/cli.ts f5-bundle [--runs-dir outputs/levers|outputs/lenses/levers] [--out-dir app/public/bundles/pa/lenses] [--check]
  *           the freeze-5 lens bundle (src/f5.ts) from the stored lever runs; --check recomputes and compares with the
  *           files on disk, writing nothing (exit 1 on any difference)
  *         node packages/lenses/src/cli.ts compute [--state 42|33] [--out-dir outputs/lenses]
@@ -335,7 +335,8 @@ export function main(argv: string[]): number {
     return 0;
   }
   if (cmd === "f5-bundle") {
-    const runsDir = resolve(values["runs-dir"] ?? join(root, "outputs/levers"));
+    // the stored lever runs: outputs/levers (lever-grid.ts) or a copy in outputs/lenses/levers
+    const runsDir = resolve(values["runs-dir"] ?? [join(root, "outputs/levers"), join(root, "outputs/lenses/levers")].find((d) => existsSync(join(d, "official_current/run_42.json"))) ?? join(root, "outputs/levers"));
     const outDir = resolve(values["out-dir"] ?? join(root, "app/public/bundles/pa/lenses"));
     const t0 = Date.now();
     const b = buildF5(f5Inputs(root, runsDir, loadRegister(), leverSubsidies(root)));

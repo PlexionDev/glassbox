@@ -20,7 +20,8 @@
  *           register's approved ranges (D-244 rule, applied to the colors shipped here).
  * Why:    Plan section 3.3: store a lens result for every place, computed only from run files, with the register and
  *         thresholds unchanged.
- * Inputs: the stored lever runs (outputs/levers/<id>/run_42.json, checked against the SHA-256 in levers.json), the
+ * Inputs: the stored lever runs (outputs/levers/<id>/run_42.json, or a copy in another folder, checked against the
+ *         SHA-256 in levers.json; anchors always name outputs/levers, where app/scripts/lever-grid.ts writes them), the
  *         law outputs, the market stock file, the funnel bundle (area list and reach). Output: plain JSON values.
  */
 
@@ -42,8 +43,8 @@ export const MARKET_LABEL = "limited: does not test homes against households ove
 export const RULES_LIMITED_LABEL = "limited: the law package has not read this bill's terms";
 export const NO_INPUT_LABEL = "limited: its checks have no input in this area";
 export const COUNTY_LABEL = "county value";
-export const FIVE_YEAR_REASON = "Limited: the five-year balance counts flows of homes and households and cannot see a shortage that already exists (a recorded design limit). A stock-plus-flow rebuild needs a sanity rule registered on counties none of whose outcomes has been read, and every county was read in the earlier check or its diagnosis, so it does not set the colour.";
-export const CONTEXT_REASON = "Shown for context; the threshold register gives it no colour.";
+export const FIVE_YEAR_REASON = "A flow measure that cannot see a shortage that already exists (a recorded design limit); no county with unread outcomes remains to register a rebuilt measure's check.";
+export const CONTEXT_REASON = "Shown for context; the register gives it no colour.";
 
 export interface PolicyDef { id: PolicyId; label: string; block: string; kind: Block["kind"]; bill?: string; product: string; family: Family; official: string; parking_rule?: Block["parking_rule"] }
 /** The policies the app shows (app/schemas/common.schema.json policy_id), each with the block its run carries. */
@@ -54,9 +55,10 @@ export function policies(cfg: { states: Record<string, { blocks: Block[] }> }): 
     { id: "hb2186", label: "HB 2186", block: "adu_all_types_scenario", kind: "bill", bill: "HB 2186", product: "adu", family: "adu", official: "official_hb2186" },
     { id: "sb1346", label: "SB 1346", block: "adu_all_types_scenario", kind: "bill", bill: "SB 1346", product: "adu", family: "adu", official: "official_sb1346" },
     { id: "hb2185", label: "HB 2185", block: "missing_middle_benchmark", kind: "bill", bill: "HB 2185", product: "middle", family: "mm", official: "official_hb2185" },
-    // HB 2155 runs as the parking benchmark (bills/definitions/hb2155.json overlay); its section 511 bars every minimum.
+    // HB 2155 runs as the parking benchmark unchanged (bills/definitions/hb2155.json overlay: section 511 bars every
+    // minimum), so it reads the benchmark's own parking rule (results.json).
     { id: "hb2155", label: "HB 2155", block: "parking_benchmark", kind: "scenario", bill: "HB 2155", product: bench("parking_benchmark").product, family: "parking", official: "official_current",
-      parking_rule: { spaces_required_per_home: 0, basis: "HB 2155 section 511: no municipality or county may require a minimum number of parking spaces (bills/definitions/hb2155.json); the bill runs as the parking benchmark." } },
+      parking_rule: bench("parking_benchmark").parking_rule },
     { id: "middle", label: "Missing-middle benchmark", block: "missing_middle_benchmark", kind: "scenario", product: bench("missing_middle_benchmark").product, family: "mm", official: "official_current" },
     { id: "tod", label: "Transit-area benchmark", block: "tod_benchmark", kind: "scenario", product: bench("tod_benchmark").product, family: "tod", official: "official_current" },
     { id: "fees", label: "Fee benchmark", block: "fee_benchmark", kind: "scenario", product: bench("fee_benchmark").product, family: "fee", official: "official_current" },
@@ -152,7 +154,7 @@ function sourceOf(e: Entry, c: Check, ctx: RunCtx, p: PolicyDef, prod: Product, 
       return `${law.reach}#/results/${k}/reach/rows`;
     }
     case "rules.open_loopholes": return `${lp}#/findings/${bill}; ${law.durability}#/estimates; ${f}#${incrementPtr(run, p.block)}`;
-    case "rules.parking": return p.parking_rule ? (p.id === "hb2155" ? "bills/definitions/hb2155.json#/clauses/0/values/parking_minimum_allowed" : `packages/lenses/results.json#/states/42/blocks/${cfgBlockIndex(p.block)}/parking_rule/spaces_required_per_home`)
+    case "rules.parking": return p.parking_rule ? `packages/lenses/results.json#/states/42/blocks/${cfgBlockIndex(p.block)}/parking_rule/spaces_required_per_home`
       : `${f}#/scenarios/${(run["scenarios"] as Doc[]).findIndex((s) => s.scenario === "parking_benchmark")}/spaces_required_per_home/p50`;
     case "site.teardown": case "money.loan_type": case "builder.code_cost_jump": return `packages/lenses/results.json#/products/${p.product}`;
     case "market.substitution": return `${f}#${blockPtr(run, p.block)}/current_law_alone_five_year/p50; ${f}#${incrementPtr(run, p.block)}`;
@@ -263,7 +265,7 @@ function assembleBlock(inp: F5Inputs, ctx: RunCtx, lawLoaded: Doc, p: PolicyDef,
       if (r && REACH[r]) {
         const v = REACH[r]!;
         const col = (["green", "yellow", "red"] as Color[]).find((x) => (((reachCheck.rule as any)[x] as unknown[]) ?? []).map(String).includes(v))!;
-        const src = `app/public/bundles/pa/funnel_geo/${kind}/${id}.json#/bills/${funnelBill}/settings/official/reach`;
+        const src = `app/public/bundles/pa/funnel_geo/${kind}/${id}.json#/bills/${funnelBill}/settings/official/reach, where ${r} reads ${v}`;
         return { f5: toCheck({ id: e.id, view: "colored", color: col, value: v, reason: "" }, c, "rules", src, false), share: 1 };
       }
     }
@@ -384,6 +386,7 @@ export function buildF5(inp: F5Inputs, opts: { fragility?: boolean } = {}): F5Bu
     kind: "glassbox.lens_f5_bundle", lenses_package_version: PACKAGE_VERSION, register: inp.reg.version, money_builder_basis: "fallback",
     runs: runsUsed, funnel_index_sha256: createHash("sha256").update(JSON.stringify(inp.funnelIndex)).digest("hex"),
     law: Object.fromEntries(Object.entries(inp.law).map(([k, v]) => [k, { path: v, sha256: sha256(join(inp.root, v)) }])),
+    law_snapshot: existsSync(join(inp.root, "data/law/pa/latest.json")) ? JSON.parse(readFileSync(join(inp.root, "data/law/pa/latest.json"), "utf8")) : null,
     market_stock: { path: inp.stockPath, sha256: sha256(join(inp.root, inp.stockPath)) },
     fragility_variants: variants.length, areas: areas.length, results: [...areaResults.values()].reduce((n, m) => n + [...m.values()].reduce((a, s) => a + s.size, 0), 0),
   };
@@ -394,7 +397,8 @@ export function buildF5(inp: F5Inputs, opts: { fragility?: boolean } = {}): F5Bu
 export function f5Inputs(root: string, runsDir: string, reg: Register, subsidies: Subsidy[]): F5Inputs {
   const J = (p: string) => JSON.parse(readFileSync(join(root, p), "utf8"));
   const fg = "app/public/bundles/pa/funnel_geo";
-  const rel = runsDir.startsWith(root + "/") ? runsDir.slice(root.length + 1) : runsDir;
+  // anchors name each run where the lever grid stores it (levers.json path under outputs/), wherever this build read it
+  const rel = "outputs/levers";
   const cache = new Map<string, Doc>();
   const area = (kind: AreaKind, id: string) => { const k = `${kind}/${id}`; if (!cache.has(k)) cache.set(k, J(`${fg}/${k}.json`)); return cache.get(k)!; };
   return {

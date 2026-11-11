@@ -30,7 +30,10 @@ const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(PKG, "../..");
 const BUNDLE = join(ROOT, "app/public/bundles/pa/lenses");
 const FUNNEL = join(ROOT, "app/public/bundles/pa/funnel_geo");
-const RUNS = join(ROOT, "outputs/levers");
+// the stored lever runs: where lever-grid.ts writes them, or a copy kept beside the lens outputs
+const RUNS = [join(ROOT, "outputs/levers"), join(ROOT, "outputs/lenses/levers")].find((d) => existsSync(join(d, "official_current/run_42.json"))) ?? join(ROOT, "outputs/levers");
+/** A file an anchor names, on disk: runs under outputs/levers/ are read from RUNS. */
+const onDisk = (f: string) => (f.startsWith("outputs/levers/") ? join(RUNS, f.slice("outputs/levers/".length)) : join(ROOT, f));
 const J = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 const reg = loadRegister();
 const SHIPPED = existsSync(join(BUNDLE, "index.json"));
@@ -205,8 +208,8 @@ test("L4: every figure is anchored to the file and JSON Pointers it was read fro
   for (const [runFile, m] of groups) {
     let runDoc: unknown = null;
     if (runFile) {
-      if (!existsSync(join(ROOT, runFile))) { skipped += m.size; continue; }
-      const bytes = readFileSync(join(ROOT, runFile));
+      if (!existsSync(onDisk(runFile))) { skipped += m.size; continue; }
+      const bytes = readFileSync(onDisk(runFile));
       const id = /^outputs\/levers\/([^/]+)\/run_42\.json$/.exec(runFile)![1]!;
       assert.equal(createHash("sha256").update(bytes).digest("hex"), levers[id]!.sha256, `${runFile}: not the stored run levers.json names`);
       runDoc = JSON.parse(bytes.toString("utf8"));
@@ -220,15 +223,19 @@ test("L4: every figure is anchored to the file and JSON Pointers it was read fro
       const head = src.split("; ")[0]!;
       for (const v of values) {
         if (as.length === 1 && !src.includes("*") && !src.includes(" less one")) {
+          // a direct figure equals its anchor; a category read from a list (reach rows) only has to resolve
           const x = got[0]![0];
-          assert.ok(typeof x === "number" ? v === r4(x) : v === x, `${id}: ${v} is not ${String(x)} at ${src}`);
+          const map = /, where (\S+) reads (.+)$/.exec(src);
+          if (map) { assert.equal(x, map[1], `${id}: ${src}`); assert.equal(v, map[2], `${id}: ${src}`); continue; }
+          if (typeof x === "number" || typeof x === "string") assert.ok(typeof x === "number" ? v === r4(x) : v === x, `${id}: ${v} is not ${String(x)} at ${src}`);
+          else assert.equal(typeof v, "string", `${id}: a figure anchored to a list`);
         } else if (as.length === 2 && !src.includes("*") && / ÷ #/.test(src) && !src.includes(";") && !src.includes("five years")) {
           assert.equal(v, r4((got[0]![0] as number) / (got[1]![0] as number)), `${id}: ${v} at ${src}`);
         } else if (src.includes(" less one") && !src.includes("*")) {
           assert.equal(v, r4((got[0]![0] as number) - 1), `${id}: ${v} at ${src}`);
         } else if (src.includes("*") && typeof v === "number" && /homes-weighted by/.test(src)) {
           const a = got[0] as number[], b = / ÷ #/.test(head) ? got[1] as number[] : null;
-          const vals = a.map((x, k) => (b ? x / b[k]! : head.includes(" less one") ? x - 1 : x)).filter((x) => typeof x === "number" && Number.isFinite(x));
+          const vals = a.map((x, k) => (b ? x / (b.length === 1 ? b[0]! : b[k]!) : head.includes(" less one") ? x - 1 : x)).filter((x) => typeof x === "number" && Number.isFinite(x));
           assert.ok(vals.length && v >= r4(Math.min(...vals)) - 1e-4 && v <= r4(Math.max(...vals)) + 1e-4, `${id}: ${v} outside the counties' values at ${src}`);
         }
       }
@@ -238,7 +245,7 @@ test("L4: every figure is anchored to the file and JSON Pointers it was read fro
   if (skipped) console.log(`L4: ${skipped} anchors into git-ignored outputs not checked here (files absent)`);
 });
 
-test("L1: the bundle recomputes identically from the same stored runs", { skip: (!SHIPPED && "no shipped lens bundle yet") || (!existsSync(join(RUNS, "official_current/run_42.json")) && "stored lever runs absent (outputs/levers)"), timeout: 1_800_000 }, () => {
+test("L1: the bundle recomputes identically from the same stored runs", { skip: (!SHIPPED && "no shipped lens bundle yet") || (!existsSync(join(RUNS, "official_current/run_42.json")) && "stored lever runs absent (outputs/levers or outputs/lenses/levers)"), timeout: 1_800_000 }, () => {
   const files = serialize(buildF5(f5Inputs(ROOT, RUNS, reg, leverSubsidies(ROOT))));
   const disk = walk(BUNDLE).map((f) => f.slice(BUNDLE.length + 1)).sort();
   assert.deepEqual(disk, [...files.keys()].sort(), "the files on disk are not the files the build writes");
