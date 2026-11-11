@@ -67,7 +67,7 @@ export interface Settings {
   opt_out?: "none" | "no_floor" | "floor";
   opt_out_share?: number;
   opt_out_seed?: number;
-  /** D-394: what-if lines of their own, never added to a headline: a statewide cap on minimum lot size (sq ft) and
+  /** D-400: what-if lines of their own, never added to a headline: a statewide cap on minimum lot size (sq ft) and
    *  single-stair buildings allowed to a height (stories) [--lot-size-cap pa_cap_*, --single-stair pa_whatif_*]. */
   min_lot_size?: "none" | "3000" | "5000" | "10000";
   single_stair?: "off" | "4" | "5" | "6";
@@ -176,7 +176,7 @@ export const POLICY_LEVERS: Partial<Record<PolicyId, PolicyLevers>> = {
   fees: { family: "fee", scenario: "fee_benchmark", official: { fee_cut: 0.5, ...off(["fee_amount", "reach_population", "opt_out", "opt_out_share"]) }, levers: ["fee_cut", "fee_amount", "reach_population", "opt_out", "opt_out_share"] },
   fees_documented: { family: "fee", scenario: "fee_companion_documented_fees", official: { fee_cut: 0.5 }, levers: ["fee_cut"] },
   tod: { family: "tod", scenario: "tod_benchmark", official: { tod_radius: 0.5, ...off(["tod_frequency"]) }, levers: ["tod_radius", "tod_frequency"] },
-  // D-394: current law carries the two what-if lines of their own (no bill sets either in Pennsylvania)
+  // D-400: current law carries the two what-if lines of their own (no bill sets either in Pennsylvania)
   current: { family: null, scenario: "current", official: { min_lot_size: "none", single_stair: "off" }, levers: ["min_lot_size", "single_stair"] },
   hb2155: { family: "parking", scenario: "parking_benchmark", official: off(["parking_per_home", "reach_population", "opt_out", "opt_out_share"]), levers: ["parking_per_home", "reach_population", "opt_out", "opt_out_share"] },
 };
@@ -583,7 +583,7 @@ export function overlayWorkspace(w: WorkspaceFile, f: LeversFile, policy: Policy
   return out;
 }
 
-/** D-394: the what-if lines of their own (min_lot_size, single_stair): the stored full run at the setting, statewide
+/** D-400: the what-if lines of their own (min_lot_size, single_stair): the stored full run at the setting, statewide
  *  and by county, never added to a headline. Null at the official setting or with no stored run. */
 export const SEPARATE_LINES: { lever: "min_lot_size" | "single_stair"; scenario: string; run: (v: string) => string; label: (v: string) => string }[] = [
   { lever: "min_lot_size", scenario: "lot_size_cap_scenario", run: (v) => `f5_min_lot_size_${v}`, label: (v) => `Minimum lot size capped at ${Number(v).toLocaleString("en-US")} sq ft (what-if)` },

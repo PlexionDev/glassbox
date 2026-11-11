@@ -1,6 +1,6 @@
 {
  "experiment": "E-193",
- "what": "development round (coordinator rulings 3 and 6, D-393): development data only, outcome years 2016 to 2024; no 2026 row read",
+ "what": "development round (coordinator rulings 3 and 6, D-399): development data only, outcome years 2016 to 2024; no 2026 row read",
  "made_by": "uv run --frozen python -m pipeline.e193_dev_round",
  "diagnosis": {
   "rows": 23647,

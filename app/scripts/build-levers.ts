@@ -102,7 +102,7 @@ export function buildLevers(outputsDir: string, opts: { checkPublished?: boolean
   };
   const Y = "/yearly_outputs";
   const econ = (e: Economy) => `${Y}/economies/conditions/${e}`;
-  // D-394: the what-if lines of their own are top-level blocks with no economy or yearly figures (five-year, typical only)
+  // D-400: the what-if lines of their own are top-level blocks with no economy or yearly figures (five-year, typical only)
   const OWN_LINE = new Set(["lot_size_cap_scenario", "single_stair_scenario"]);
   const scenPtr = (doc: Json, s: string) => s === "adu_all_types" ? "/adu_all_types_scenario" : OWN_LINE.has(s) ? `/${s}` : `/scenarios/${(doc.scenarios as Json[]).findIndex((x) => x.scenario === s)}`;
 

@@ -586,7 +586,7 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
         (clone / "validation/reviews").mkdir(parents=True, exist_ok=True)
         (clone / f"validation/reviews/{rc}.json").write_text(json.dumps(review, indent=1) + "\n")
         (clone / unlock).parent.mkdir(parents=True, exist_ok=True)
-        (clone / unlock).write_text(json.dumps({"experiment": "E-193", "decision": "D-393", "scoring_commit": rc, "dry_run_commit": head,
+        (clone / unlock).write_text(json.dumps({"experiment": "E-193", "decision": "D-399", "scoring_commit": rc, "dry_run_commit": head,
                                                 "registration": "validation/registrations/e193_registration.json",
                                                 "registration_sha256": sha(clone / "validation/registrations/e193_registration.json")}, indent=1) + "\n")
         log.write_text(log.read_text() + f"| {dt.date.today().isoformat()} | Claude Code / Claude Opus 5.5 | E-193 dry run: review record and unlock (throwaway clone) | dummy review; never in the repository |\n")

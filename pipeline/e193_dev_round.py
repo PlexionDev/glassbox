@@ -1,4 +1,4 @@
-"""E-193 development round (coordinator rulings 3 and 6, D-393): why the rebuilt pencil share S carries no signal, on
+"""E-193 development round (coordinator rulings 3 and 6, D-399): why the rebuilt pencil share S carries no signal, on
 development data only (fit window outcome years 2016 to 2024, already seen); no 2026 row is read.
 
 What:   From the G-E audit's inputs (outputs/e193/s_dev_<origin>.json and place_inputs_<origin>.json, pinned in
@@ -107,7 +107,7 @@ def main() -> int:
     z = [r for r in rows if r["S"]["full"] == 0]
     nz = [r for r in rows if r["S"]["full"] > 0]
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
-    rec = {"experiment": "E-193", "what": "development round (coordinator rulings 3 and 6, D-393): development data only, outcome years 2016 to 2024; no 2026 row read",
+    rec = {"experiment": "E-193", "what": "development round (coordinator rulings 3 and 6, D-399): development data only, outcome years 2016 to 2024; no 2026 row read",
            "made_by": "uv run --frozen python -m pipeline.e193_dev_round",
            "diagnosis": {"rows": len(rows), "built_share": sum(y) / len(y), "S_zero_share": sum(s == 0 for s in S) / len(S),
                          "built_share_S_zero": sum(r["y"] for r in z) / len(z), "built_share_S_positive": sum(r["y"] for r in nz) / len(nz),

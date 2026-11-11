@@ -1,4 +1,4 @@
-"""Pencils observed measure (pipeline/pencils_observed.py; D-393): linking, possible pairs, sums and county reconciliation,
+"""Pencils observed measure (pipeline/pencils_observed.py; D-399): linking, possible pairs, sums and county reconciliation,
 on synthetic rows and on the shipped bundles."""
 
 import json

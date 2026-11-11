@@ -1,4 +1,4 @@
-"""Pencils observed measure (coordinator ruling 4, D-389; lane P, D-393): what the funnel shows in place of the modelled
+"""Pencils observed measure (coordinator ruling 4, D-389; lane P, D-399): what the funnel shows in place of the modelled
 Pencils stage until an E-193 tranche passes.
 
 What:   Buildings with 2 to 4 homes (BPS 2-unit and 3-4-unit columns, imputed block) permitted in 2021 to 2025, the homes

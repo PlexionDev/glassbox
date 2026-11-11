@@ -100,7 +100,7 @@ export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, re
           {resolved.kind === "approximate" && err && <p className="ws-note">Measured on held-out full runs: {err.checks.filter((c) => c.scenario === resolved.scenario).map((c) => `${settingText(resolved.lever, c.value)}: full model ${formatCount(c.full_state[1])}, straight line ${formatCount(c.estimate_state[1])}`).join("; ")}.</p>}
         </>}
       {available && policy === "current" && (
-        // D-394: the what-if lines of their own, read from their stored full runs; never added to a headline
+        // D-400: the what-if lines of their own, read from their stored full runs; never added to a headline
         <fieldset className="ws-lever-set" data-separate-lines="1">
           <legend className="ws-h3">What-if lines of their own (never added to a headline)</legend>
           {LEVER_GROUPS.filter((d) => d.control && SEPARATE_LINES.some((l) => l.lever === d.id)).map((d) => {

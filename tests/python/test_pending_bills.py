@@ -77,7 +77,7 @@ def load(abbr: str) -> dict:
 
 
 def test_app_levers_parsed():
-    # D-387, D-394: every lever is live except, until their workspace views exist, min_lot_size and single_stair.
+    # D-387, D-400: every lever is live except, until their workspace views exist, min_lot_size and single_stair.
     later = {k for k, s in APP_LEVERS.items() if s == "coming later"}
     assert len(APP_LEVERS) >= 20 and later <= {"min_lot_size", "single_stair"}
 

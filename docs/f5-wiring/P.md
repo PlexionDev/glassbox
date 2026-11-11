@@ -1,4 +1,4 @@
-# F5 wiring note, lane P (Pencils): what the rebuilt layer needs from the integrator (D-393)
+# F5 wiring note, lane P (Pencils): what the rebuilt layer needs from the integrator (D-399)
 
 Plan: docs/F5-FUNNEL-PLAN.md section 2.2 item 3 and section 4 (lane 2b). Lane P edits no integrator file (`cli/run.ts`, `model/index.ts`, `model/src/benchmarks.ts`, `app/scripts/lever-grid.ts`, `app/lib/levers.ts`).
 
