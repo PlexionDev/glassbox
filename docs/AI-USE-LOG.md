@@ -1557,3 +1557,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391: E-192 dry run record on d237d041 (12 of 12 steps) | dry_run.json |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391: ADU range width k = 2.04 from the registration lane's development calibration (width_calibration.json and tools/f2_width_calibration.py merged; tool reads adu_unwidened) applied in tools/f2_model_ranges.ts (both modes) and the funnel ADU Fits stage; model_ranges.json, dev_ranges.json and the bundle regenerated; tests | F2 tool tests (59 with the guard), funnel tests |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391: E-192 dry run record on 3327b1df (12 of 12 steps) | dry_run.json |
+| 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391: funnel ADU width centred on each county Fits median (county P50s unchanged; state +0.9%); bundle regenerated; test | funnel tests |
