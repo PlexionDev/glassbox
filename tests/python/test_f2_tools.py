@@ -178,7 +178,7 @@ def test_stub_origin_problem_accepts_only_the_dry_runs_bare_repository(tmp_path)
     import shutil
     import tempfile
     assert "not a local folder" in C.stub_origin_problem(_repo(tmp_path / "a", origin="https://github.com/example/repo.git"))
-    assert "not a local folder" in C.stub_origin_problem(_repo(tmp_path / "b", origin="git" + "@" + "github.com:example/repo.git")  # scp-style origin, written split (R5))
+    assert "not a local folder" in C.stub_origin_problem(_repo(tmp_path / "b", origin="git" + "@" + "github.com:example/repo.git"))  # scp-style origin, written split (R5)
     dry = Path(tempfile.mkdtemp(prefix="e192-dry-run-"))
     try:
         nonbare = _repo(dry / "remote.git")
