@@ -31,7 +31,7 @@
   "outcome": "for each evidence county and each threshold T: single-family residential parcels with lot area at least T divided by single-family residential parcels with a usable lot area; count queries only (returnCountOnly), no record, geometry, owner or address field downloaded",
   "unit": "county",
   "thresholds": "one component per distinct threshold: T_adu for HB 2186 and for SB 1346 (smallestLotForAdu at each bill's central setbacks, official settings; if equal, one component) and 0.115 acre for HB 2185 (as Part A uses); the values are read from the model at the scoring commit and recorded in the dry run before any count",
-  "code_maps": "the residential clause (single-family detached use codes) and the lot-area field of each state's layer are fixed from the layer metadata and recorded in the dry run before any count is read (MN: the statewide layer's use and area fields; NE and NC likewise for the second set)",
+  "code_maps": "the residential clause (single-family detached use codes) and the lot-area field of each state's layer are fixed from the layer metadata and recorded in the dry run before any count is read (MN: the statewide layer's use and area fields; NC likewise for the second set)",
   "origins": [
    2026
   ],
@@ -57,7 +57,7 @@
    }
   },
   "pool_rule": "counties of the states the Part C multistate survey (validation/accuracy/partC_multistate_survey.json, D-306) found qualifying, at tier P1 or P2 and not sanity-flagged, plus the PA Part C usable counties, with every county removed that: is listed in validation/eligible_lots_validation.json (D-042, D-046 fit and test counties); has a row in validation/eligible_lots_truth.json (measured lot-size bins already read); is a D-057 locked unit in the eligible_lots or lot_room family (the guard's membership call, pipeline/crossval.locked); is an E-185 development county (Bedford, Forest, Montgomery) or a removed input (Philadelphia, D-342); is a sealed, tuning or case county (Wake, Durham, Kent, Hennepin, Travis, Multnomah, Harris; pipeline/sealed.is_sealed). Computed 2026-11-10 from identifiers, audit tiers and the guards' calls only",
-  "pool_result": "no county on the three hosts the plan named (PASDA, gis.ccpa.net, gisservices.its.ny.gov) remains: every remaining PA and NY candidate, and every WI and NJ candidate, has measured lot-size bins in the truth file. The unseen pool is Minnesota (37), Nebraska (76) and North Carolina (50)",
+  "pool_result": "no county on the three hosts the plan named (PASDA, gis.ccpa.net, gisservices.its.ny.gov) remains: every remaining PA and NY candidate, and every WI and NJ candidate, has measured lot-size bins in the truth file. The unseen pool was Minnesota (37), Nebraska (76) and North Carolina (50); Nebraska was removed on its terms (removed_states), leaving Minnesota and North Carolina",
   "e185_counties": "Adams (42001), Bradford (42015), Cumberland (42041) and Venango (42121) are not spent: each has measured lot-size bins in validation/eligible_lots_truth.json since 2026-10-14; Cumberland is also a D-042/D-046 lot-room county, Venango a D-057 locked lot-room unit and Bradford a D-057 locked eligible-lots unit (D-390)",
   "first_set_rule": "states of the unseen pool in ascending order of u = int(sha256('20261110|<state fips>')[:12], 16) / 16^12, whole states, until the set holds at least 20 counties; the remaining states form the second set",
   "first_set": {
@@ -119,92 +119,6 @@
   },
   "second_set": {
    "states": {
-    "NE": {
-     "state_fips": "31",
-     "u": 0.66348,
-     "host": "gis.ne.gov",
-     "terms_class": "disclaimer-only",
-     "lot_area_field": "GIS_Acres",
-     "use_field": "Property_Parcel_Type",
-     "counties": [
-      "31001",
-      "31003",
-      "31011",
-      "31013",
-      "31015",
-      "31017",
-      "31019",
-      "31021",
-      "31023",
-      "31025",
-      "31027",
-      "31029",
-      "31033",
-      "31035",
-      "31037",
-      "31039",
-      "31041",
-      "31043",
-      "31045",
-      "31047",
-      "31049",
-      "31051",
-      "31053",
-      "31055",
-      "31057",
-      "31059",
-      "31061",
-      "31065",
-      "31067",
-      "31069",
-      "31071",
-      "31077",
-      "31079",
-      "31081",
-      "31083",
-      "31087",
-      "31089",
-      "31091",
-      "31093",
-      "31095",
-      "31097",
-      "31099",
-      "31101",
-      "31105",
-      "31111",
-      "31115",
-      "31119",
-      "31121",
-      "31123",
-      "31125",
-      "31127",
-      "31129",
-      "31131",
-      "31133",
-      "31135",
-      "31137",
-      "31139",
-      "31141",
-      "31143",
-      "31145",
-      "31147",
-      "31149",
-      "31151",
-      "31153",
-      "31155",
-      "31157",
-      "31159",
-      "31161",
-      "31167",
-      "31169",
-      "31171",
-      "31175",
-      "31177",
-      "31179",
-      "31181",
-      "31185"
-     ]
-    },
     "NC": {
      "state_fips": "37",
      "u": 0.679598,
@@ -266,16 +180,23 @@
      ]
     }
    },
-   "counties": 126,
+   "counties": 50,
    "by_class": {
-    "rural": 98,
-    "suburban": 26,
-    "urban": 2
+    "rural": 24,
+    "suburban": 25,
+    "urban": 1
    },
    "use": "the fail path's evidence: read only after the first result is recorded and a rebuilt room step is registered fresh; never pooled with the first set"
   },
-  "host_prerequisite": "done 2026-11-11 (coordinator ruling after D-389): each host's terms and metadata pages were read and its count-query URL passed robots and the AI-agent rule through the guard, with no data read (pipeline/terms_hunt.py --run d389; validation/parcel_terms/evidence_d389.json); all three cleared and are recorded in pipeline/access_extra.yaml hosts: enterprise.gisdata.mn.gov (MnGeo: right to use for any purpose), gis.ne.gov (layer licenceInfo: general use and analysis, no restriction stated), services.nconemap.gov (NC OneMap: free and unrestricted use policy)",
-  "host_refusal_rule": "a guard refusal or unclear terms for a state's host, at any later check (the dry run or the scoring run, before any count), is final for that state: the state is removed and never re-admitted for E-192. If it is a first-set state, the first set is recomputed by first_set_rule from the remaining unseen-pool states (in hash order) before any count is read, and the recomputation is recorded; the second set is then the states left over. If fewer than 10 evidence counties remain in the first set, F2 is INSUFFICIENT EVIDENCE (not passed) and the G-C fallback applies. A second-set state refused is dropped from the fail path the same way"
+  "host_prerequisite": "done 2026-11-11 (coordinator ruling after D-389): each host's terms and metadata pages were read and its count-query URL passed robots and the AI-agent rule through the guard, with no data read (pipeline/terms_hunt.py --run d389; validation/parcel_terms/evidence_d389.json). Recorded in pipeline/access_extra.yaml hosts: enterprise.gisdata.mn.gov (MnGeo: right to use for any purpose) and services.nconemap.gov (NC OneMap: free and unrestricted use policy). Nebraska (gis.ne.gov) not recorded: terms not clearly open (test_set.removed_states)",
+  "host_refusal_rule": "a guard refusal or unclear terms for a state's host, at any later check (the dry run or the scoring run, before any count), is final for that state: the state is removed and never re-admitted for E-192. If it is a first-set state, the first set is recomputed by first_set_rule from the remaining unseen-pool states (in hash order) before any count is read, and the recomputation is recorded; the second set is then the states left over. If fewer than 10 evidence counties remain in the first set, F2 is INSUFFICIENT EVIDENCE (not passed) and the G-C fallback applies. A second-set state refused is dropped from the fail path the same way",
+  "removed_states": {
+   "NE": {
+    "state_fips": "31",
+    "counties": 76,
+    "why": "host gis.ne.gov terms read 2026-11-11 through the guard: the layer licence says 'for general use and analysis' with authority left to the counties; not clearly open, and unclear terms stay out (coordinator ruling after D-389, 2026-11-10). Final for E-192 under host_refusal_rule; never re-admitted"
+   }
+  }
  },
  "holdout": {
   "unit": "market",
@@ -321,7 +242,7 @@
   ],
   "combine": "protocol v2 combine rule over the gating components and thresholds"
  },
- "fail_path": "if F2 fails: the Fits room step is not shown as checked on fresh evidence; it is rebuilt only for reasons from data or published evidence (a lot-area source, a documented method error), never from the first set's counts, which are not inspected beyond the registered report; the rebuilt step is registered fresh and checked once on the second set (Nebraska and North Carolina, fixed now); a host refusal or unclear terms is handled by test_set.host_refusal_rule (final for that state)",
+ "fail_path": "if F2 fails: the Fits room step is not shown as checked on fresh evidence; it is rebuilt only for reasons from data or published evidence (a lot-area source, a documented method error), never from the first set's counts, which are not inspected beyond the registered report; the rebuilt step is registered fresh and checked once on the second set (North Carolina, 50 counties, fixed now; Nebraska removed on its terms); a host refusal or unclear terms is handled by test_set.host_refusal_rule (final for that state)",
  "reader": {
   "module": "tools/f2_room_counts.py (lane U/F)",
   "rule": "refuses every count query against an evidence county until the scoring unlock holds; count queries only; each query's URL, UTC time and response in the result; release archive off in the scoring run"
