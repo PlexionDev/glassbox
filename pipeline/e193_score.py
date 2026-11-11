@@ -404,7 +404,8 @@ def synthetic_files(dest: Path, seed: int = 193) -> int:
 
 def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
     from pipeline import scoring_unlock as SU
-    if _git(root, "status", "--porcelain", "--untracked-files=no").stdout.strip():
+    dirty = [ln for ln in _git(root, "status", "--porcelain", "--untracked-files=no").stdout.splitlines() if "validation/release_archive" not in ln]
+    if dirty:  # a running download may touch the release archive records only; the clone takes HEAD either way
         raise SystemExit("e193 dry-run: commit first (the dry run clones HEAD)")
     head = _git(root, "rev-parse", "HEAD", check=True).stdout.strip()
     branch = _git(root, "symbolic-ref", "--short", "HEAD").stdout.strip()
