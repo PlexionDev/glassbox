@@ -419,10 +419,12 @@ function funnelBlocksF5(c: Ctx, f: F5Docs): Block[] {
   const pencils: Seg[] = none && pm ? [`${STAGE_TEXT.pencils.label}: none; the bill does not reach this area.`] : pm
     ? [`${STAGE_TEXT.pencils.label}: `, c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p50`), " (", I80, " range ", c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p10`), " to ", c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p90`), "), at today's costs and rents."]
     // D-396: an area with no municipality in the Building Permits Survey says so, as on screen, never "0 buildings"
+    : f.pa.observed.covered === false && f.pa.observed.office_note ? [`${OBSERVED_LABEL}: `, c.r.q("pa", "/observed/office_note"), "."]
     : f.pa.observed.covered === false ? [`${OBSERVED_LABEL}: not in the Building Permits Survey `, year(c.r, "pi", "/observed/first_year"), " to ", year(c.r, "pi", "/observed/last_year"), ", so there is no count for this area."]
     : [`${OBSERVED_LABEL}: `, c.r.n("pa", "/observed/buildings"), " buildings with two to four homes (", c.r.n("pa", "/observed/homes"), " homes) permitted from ", year(c.r, "pi", "/observed/first_year"), " to ", year(c.r, "pi", "/observed/last_year"),
       ...(gate ? [". The model's test of whether buildings pay passed (", c.r.q("pi", "/registration"), "), but this area has no modelled figure for this stage in the bundle; this observed count stands in its place."] as Seg[]
-        : [". The model's own test of whether buildings pay has not passed (", c.r.q("pi", "/registration"), "), so its figure for this stage is not shown; this observed count stands in its place."] as Seg[])];
+        : [". The model's own test of whether buildings pay has not passed (", c.r.q("pi", "/registration"), "), so its figure for this stage is not shown; this observed count stands in its place."] as Seg[]),
+      ...(f.pa.observed.office_note ? [" ", c.r.q("pa", "/observed/office_note"), "."] as Seg[] : [])];
   const built = none ? null : c.fig(forecast(c)?.addedFive ?? null);
   const builtSegs: Seg[] = none ? [`${STAGE_TEXT.built.label}: none.`] : built ? [`${STAGE_TEXT.built.label}: `, ...range(built), c.yours ? ", under your assumptions." : "."] : [`${STAGE_TEXT.built.label}: `, ...tri(`${base}/likely_built/homes`), " homes."];
   return [h3("From homes allowed to homes likely built"), ...(f.fi.fixture || f.pi.fixture || !!f.li?.fixture ? [p("Test fixture: these funnel and lens figures are synthetic and stand in for the funnel bundle.")] : []), { b: "list", ordered: true, items: [

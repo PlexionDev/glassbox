@@ -85,7 +85,7 @@ export interface PassRecord { path: string; registration: string; tranche: "A" |
 export interface PencilsModelled { share: Trio; lots: Trio; homes: Trio; source: string }
 export interface PencilsArea {
   schema_version: string; kind: AreaKind; id: string; name: string;
-  observed: { buildings: number; homes: number; places_with_any: number; places_total: number; /** D-395 */ covered?: boolean; source: string };
+  observed: { buildings: number; homes: number; places_with_any: number; places_total: number; /** D-395 */ covered?: boolean; /** D-401 */ office_note?: string; source: string };
   modelled?: { bills: Partial<Record<BillId, { settings: Record<string, PencilsModelled> }>> };
 }
 export interface LensStripItem { lens: LensId; outcome: string; basis: "full" | "limited" | "county_value"; basis_label?: string; fragile: boolean }
@@ -261,9 +261,11 @@ export function funnelView(o: {
   } : {
     id: "pencils", label: OBSERVED_LABEL, plain: OBSERVED_PLAIN, homes: null, observed: true, rows: [], src: `${o.paths.pencils}#/observed (${obs.source})`,
     // D-395: an area with no municipality in the BPS is not an observed zero
-    headline: obs.covered === false ? `Not in the Building Permits Survey ${yrs}` : obs.buildings === 0 ? `No building with two to four homes, ${yrs}` : `${formatCount(obs.buildings)} ${obs.buildings === 1 ? "building" : "buildings"} with two to four homes (${formatCount(obs.homes)} homes), ${yrs}`,
+    // D-401: a municipality counted only inside a county permit office's total shows the office note, never a zero
+    headline: obs.covered === false && obs.office_note ? obs.office_note : obs.covered === false ? `Not in the Building Permits Survey ${yrs}` : obs.buildings === 0 ? `No building with two to four homes, ${yrs}` : `${formatCount(obs.buildings)} ${obs.buildings === 1 ? "building" : "buildings"} with two to four homes (${formatCount(obs.homes)} homes), ${yrs}`,
     detail: o.area.kind === "municipality" || obs.covered === false ? null : `${formatCount(obs.places_with_any)} of ${formatCount(obs.places_total)} municipalities permitted at least one.`,
-    notes: [{ text: observedWhy(o.pIndex), src: `${o.paths.pencils.replace(/pencils\/.*$/, "pencils/index.json")}#/registration` }],
+    notes: [{ text: observedWhy(o.pIndex), src: `${o.paths.pencils.replace(/pencils\/.*$/, "pencils/index.json")}#/registration` },
+      ...(obs.office_note && obs.covered !== false ? [{ text: `${obs.office_note}.`, src: `${o.paths.pencils}#/observed/office_note` }] : [])],
   };
   const bq: Trio | null = o.built ? { p10: o.built.q[0], p50: o.built.q[1], p90: o.built.q[2] } : b.likely_built.homes;
   const built: StageView = {

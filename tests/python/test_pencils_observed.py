@@ -37,8 +37,25 @@ def test_link_by_bps_id_keeps_the_places_list_code_and_credits_unincorporated_ro
     obs, unin, stats = O.link(rows, munis)
     assert obs["4200359032"]["b"] == 3 and obs["4200359032"]["h"] == 7
     assert obs["4200300100"]["b"] == 1 and stats["by_name"] == 1
-    assert unin["42003"] == {"b": 3, "h": 8}
+    assert (unin["42003"]["b"], unin["42003"]["h"], unin["42003"]["rows"]) == (3, 8, 1)
     assert stats["unlinked"] == []
+
+
+def test_county_permit_office_rows_cover_the_municipalities_without_their_own_row():
+    munis = {"4200100116": "Abbottstown borough", "4200102928": "Arendtsville borough", "4206500100": "Big Run borough", "4206500200": "Brookville borough"}
+    rows = [{"year": 2023, "county": "42001", "id6": "42002200", "name": "Adams County", "mcd": None, "b": 0, "h": 0},
+            {"year": 2023, "county": "42065", "id6": "42325600", "name": "Jefferson County", "mcd": None, "b": 2, "h": 5},
+            {"year": 2023, "county": "42065", "id6": "42000300", "name": "Brookville borough", "mcd": "4206500200", "b": 1, "h": 2}]
+    hu = {m: {("house", "001"): 10, ("senate", "001"): 10} for m in munis}
+    chu = {c: {("house", "001"): 20, ("senate", "001"): 20} for c in ("42001", "42065")}
+    areas, info = O.build_areas(rows, munis, {"42001": "Adams County", "42065": "Jefferson County"}, {m: 10 for m in munis}, hu, chu)
+    adams = areas[("municipality", "4200100116")]["observed"]
+    assert adams["buildings"] == 0 and "no building with 2 to 4 homes" in adams["source"]
+    assert areas[("county", "42001")]["observed"]["places_total"] == 2
+    big_run = areas[("municipality", "4206500100")]["observed"]
+    assert "within its county total (2 buildings)" in big_run["source"]
+    assert areas[("county", "42065")]["observed"]["buildings"] == 3 and areas[("county", "42065")]["observed"]["places_total"] == 1
+    assert O.check(areas, info, {"42001": (0, 0), "42065": (3, 7)}) == []
 
 
 def test_check_catches_impossible_pairs_and_county_mismatch():

@@ -9,6 +9,7 @@
   "places_with_any": 0,
   "places_total": 0,
   "covered": false,
-  "source": "pencils/municipality/4206372304.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates; not in the Building Permits Survey 2021 to 2025"
+  "source": "pencils/municipality/4206372304.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates; reported by the county permit office within its county total (15 buildings), not by municipality",
+  "office_note": "Counted in the county permit office's total for Indiana County (15 buildings with two to four homes, 2021 to 2025), not by municipality"
  }
 }

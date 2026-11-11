@@ -7,8 +7,9 @@
   "buildings": 0,
   "homes": 0,
   "places_with_any": 0,
-  "places_total": 1,
+  "places_total": 7,
   "covered": true,
-  "source": "pencils/county/42023.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates"
+  "source": "pencils/county/42023.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates; 6 municipalities reported by the county permit office (0 buildings, 0 homes, included here)",
+  "office_note": "6 municipalities are reported by the county permit office, not by municipality (0 buildings with two to four homes, 2021 to 2025, included here)"
  }
 }

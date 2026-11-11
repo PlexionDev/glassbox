@@ -9,6 +9,7 @@
   "places_with_any": 1,
   "places_total": 20,
   "covered": true,
-  "source": "pencils/house/117.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates; municipal totals shared out by 2020 block housing units; not where the permits were issued; county unincorporated areas shared by the county's 2020 block housing units"
+  "source": "pencils/house/117.json#/observed: Census Building Permits Survey annual place files 2021 to 2025 (data/raw/census_bps_place_national), 2-unit and 3-4-unit buildings, imputed estimates; municipal totals shared out by 2020 block housing units; not where the permits were issued; county permit office totals shared by the 2020 block housing units of the municipalities they serve",
+  "office_note": "9 municipalities here are reported by a county permit office, not by municipality; the office's total is shared by 2020 housing units"
  }
 }

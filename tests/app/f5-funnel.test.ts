@@ -531,9 +531,13 @@ test("D-396 M6: the generated report uses the screen's headline, gross detail an
   assert.match(t, /Homes the bill allows: [\d,]+ homes \( ?80% range [\d,]+ to [\d,]+ ?\) added, on /);
   assert.match(t, /homes \( ?80% range [\d,]+ to [\d,]+ ?\) in all, including the existing house/);
   assert.match(t, /Lots estimated from /);
-  const adams = text({ kind: "county", id: "42001" });
-  assert.match(adams, /not in the Building Permits Survey 2021 to 2025 ?, so there is no count for this area/);
-  assert.doesNotMatch(adams, /0 buildings with two to four homes/);
+  // D-401: Adams, Jefferson and House 91 are observed zeros reported by the county permit office, with its note
+  for (const geo of [{ kind: "county" as const, id: "42001" }, { kind: "county" as const, id: "42065" }, { kind: "house" as const, id: "091" }]) {
+    const t2 = text(geo);
+    assert.match(t2, /0 buildings with two to four homes \( ?0 homes\) permitted from 2021 to 2025/, geo.id);
+    assert.match(t2, /reported by (?:the|a) county permit office/, geo.id);
+    assert.doesNotMatch(t2, /not in the Building Permits Survey/, geo.id);
+  }
 });
 
 test("D-398: the room step's check is worded exactly under Fits, for every area (fixtures and the shipped bundle) and in the report", async () => {
@@ -555,4 +559,33 @@ test("D-398: the room step's check is worded exactly under Fits, for every area 
   const { render } = await import("../../app/scripts/build-outputs.ts");
   const t = render({ geo: { kind: "county", id: "42003" }, policy: "hb2186", economy: "typical", user: {} } as never, "report").html.replace(/<[^>]+>/g, "");
   assert.ok(t.includes(ROOM_CHECK), "report carries the room check");
+});
+
+test("D-401: county permit office rows: 19 municipalities not in the survey, 65 counted only in an office total (office note, never a zero), office-zero areas observed zeros with the note", () => {
+  const s = sets().find((x) => x.name === "shipped");
+  if (!s) return;
+  const fi = s.fi;
+  let notIn = 0, inOffice = 0;
+  // counted over every municipality file of the observed measure (one has no funnel file); the headline where it has one
+  for (const f of readdirSync(join(SHIP, "pencils", "municipality"))) {
+    const id = f.replace(/\.json$/, "");
+    const pa = J(join(SHIP, "pencils", "municipality", f)) as PencilsArea;
+    if (pa.observed.covered !== false) continue;
+    if (pa.observed.office_note) inOffice++; else notIn++;
+    if (!existsSync(fileOf(SHIP, "funnel_geo", { kind: "municipality", id }))) continue;
+    const p = funnelView({ index: fi, area: J(fileOf(SHIP, "funnel_geo", { kind: "municipality", id })) as FunnelArea, pIndex: s.pi, pArea: pa, policy: "hb2185", settingKey: "official", paths: { funnel: "F", pencils: "P" } });
+    if (!p.ok) continue;
+    const h = p.view.stages[2]!.headline;
+    if (pa.observed.office_note) { assert.equal(h, pa.observed.office_note); assert.doesNotMatch(h, /^No building|^0 /); }
+    else assert.equal(h, "Not in the Building Permits Survey 2021 to 2025");
+  }
+  assert.equal(notIn, 19);
+  assert.equal(inOffice, 65);
+  for (const a of [{ kind: "county" as AreaKind, id: "42001" }, { kind: "county" as AreaKind, id: "42065" }, { kind: "house" as AreaKind, id: "091" }]) {
+    const pa = J(fileOf(SHIP, "pencils", a)) as PencilsArea;
+    const p = funnelView({ index: fi, area: J(fileOf(SHIP, "funnel_geo", a)) as FunnelArea, pIndex: s.pi, pArea: pa, policy: "hb2185", settingKey: "official", paths: { funnel: "F", pencils: "P" } });
+    assert.ok(p.ok);
+    assert.equal(p.view.stages[2]!.headline, "No building with two to four homes, 2021 to 2025", a.id);
+    assert.ok(p.view.stages[2]!.notes.some((n) => n.text === `${pa.observed.office_note}.`), a.id);
+  }
 });

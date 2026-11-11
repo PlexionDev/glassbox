@@ -58,6 +58,10 @@
         "covered": {
           "type": "boolean",
           "description": "D-395: false where no municipality of the area is in the Building Permits Survey 2021 to 2025; the screen then says \"Not in the Building Permits Survey 2021 to 2025\" instead of a count."
+        },
+        "office_note": {
+          "type": "string",
+          "description": "D-401: where a county permit office reports for municipalities without their own row: a municipality counted only inside the office's total shows this note instead of a count; a county, district or office-zero municipality shows it under the observed figure."
         }
       }
     },
