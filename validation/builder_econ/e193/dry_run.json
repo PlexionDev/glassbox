@@ -1,9 +1,9 @@
 {
  "experiment": "E-193",
  "result": "pass",
- "commit": "82733931c66f4e386ed310ecf7b4ca9066a6e6d8",
+ "commit": "12dc4f7ea241773870ab5ba88398ca603e845542",
  "branch": "f5/pencils",
- "ran_utc": "2026-11-11T07:13:44+00:00",
+ "ran_utc": "2026-11-11T07:20:33+00:00",
  "what": "pipeline/e193_score.py dry-run: commit, push, gitleaks, branch tracking and unlock in a throwaway clone with a bare remote; reader and evaluate on synthetic September 2026 files (seed 193) with a dummy layer",
  "dataset": {
   "synthetic_rows": 20070,
@@ -25,7 +25,7 @@
   {
    "step": "gitleaks: no leak in the dry-run commits",
    "ok": true,
-   "detail": "\u001b[90m2:13AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mUnknown SCM platform. Use --platform to include links in findings.\u001b[0m \u001b[36mhost=\u001b[0m\n\u001b[90m2:13AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1m1 commits scanned.\u001b[0m\n\u001b[90m2:13AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mscanned ~1368 bytes (1.37 KB) in 65.1ms\u001b[0m\n\u001b[90m2:13AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mno leaks found\u001b[0m\n"
+   "detail": "\u001b[90m2:20AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mUnknown SCM platform. Use --platform to include links in findings.\u001b[0m \u001b[36mhost=\u001b[0m\n\u001b[90m2:20AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1m1 commits scanned.\u001b[0m\n\u001b[90m2:20AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mscanned ~1368 bytes (1.37 KB) in 99.1ms\u001b[0m\n\u001b[90m2:20AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mno leaks found\u001b[0m\n"
   },
   {
    "step": "push: through the pre-push hook to the bare remote",
@@ -55,6 +55,11 @@
    "step": "reader: tranche B refused without its fresh registration",
    "ok": true,
    "detail": "E-193 2026 place values are refused until the scoring unlock holds:\n  tranche B is closed: validation/registrations/e193b_registration.json (a fresh registration pushed before it opens) does not exist"
+  },
+  {
+   "step": "P6: SOC file fetched only through the gated path (refused before the unlock, served by the stub after), division medians and the 7 of 9 rule computed",
+   "ok": true,
+   "detail": "4"
   },
   {
    "step": "evaluate: both arms fit, every gating component computed on the dummy rows",
