@@ -311,8 +311,8 @@ def dev(central: bool = False) -> dict:
             mb, mc = fit(train, "incumbent"), fit(train, "rebuilt", v)
             test = data[y]
             pooled_rows += test
-            pb_all += predict(mb, test)
-            pc_all += predict(mc, test)
+            pb_all += prob_of(mb, test)
+            pc_all += prob_of(mc, test)
         audit[v] = {"pooled": readings(pooled_rows, pb_all, pc_all), "by_region": by_region(pooled_rows, pb_all, pc_all),
                     "calibration": calibration(pooled_rows, pc_all), "c2": c2_slope(pooled_rows, v)}
     full = audit["full"]
@@ -347,13 +347,13 @@ def _diff(a, b):
 
 def evaluate(fit_rows: list[dict], test_rows: list[dict]) -> dict:
     mb, mc = fit(fit_rows, "incumbent"), fit(fit_rows, "rebuilt")
-    pb, pc = predict(mb, test_rows), predict(mc, test_rows)
+    pb, pc = prob_of(mb, test_rows), prob_of(mc, test_rows)
     rd, boot = readings(test_rows, pb, pc), bootstrap(test_rows, pb, pc)
     reg = by_region(test_rows, pb, pc)
     cal = calibration(test_rows, pc)
     m2 = {k: fit(fit_rows, "rebuilt", ykey=k) for k in ("y2", "y34")}
     for k, m in m2.items():
-        pk = predict(m, test_rows)
+        pk = prob_of(m, test_rows)
         e = sum(pk)
         cal[k] = {"c1": sum(r[k] for r in test_rows) / e if e > 0 else None, "rows": len(test_rows)}
     c2 = c2_slope(test_rows)
