@@ -6,11 +6,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
-import { drawParameters, validateAssumptions, type AssumptionFile, type Draws } from "../../model/index.ts";
+import { drawParameters, pencilAfterCostRatio, validateAssumptions, type AssumptionFile, type Draws } from "../../model/index.ts";
 import { roomShareWithSetbacks } from "../../model/src/eligibility.ts";
 import {
   LOT_BINS_ACRES, OFFICIAL_SETBACKS, OFFICIAL_STORIES, SETBACK_SETTINGS, aduSetbacks, binsForClass, buildingFitAt, drawLotFitParameters, geometryAt,
-  homesOnLot, homesThatFit, twoPieceUniform, setbackRoomFactor, setbackRoomFactorDraws, shareAtLeast, smallestLotForAdu, storiesFactor, storiesFactorDraws, storyCostFactor, storyCostShare, storyCostShareDraws, homesPerProject,
+  homesOnLot, homesThatFit, twoPieceUniform, setbackRoomFactor, setbackRoomFactorDraws, shareAtLeast, smallestLotForAdu, storiesFactor, storiesFactorDraws, storyCostFactor, storyCostShare, storyCostShareDraws, homesPerProject, chooseStoryForm,
   type LotGeometry,
 } from "../../model/src/lotFit.ts";
 
@@ -260,4 +260,36 @@ test("D-384 draws: two-piece uniform puts half the mass on each side of the cent
   const fixedIds = FILE.parameters.filter((p) => !("two_piece_uniform" in p)).map((p) => p.id);
   const viaShared = drawParameters([FILE], fixedIds, 50, 3), viaLocal = drawLotFitParameters(FILE, 50, 3);
   for (const id of fixedIds) assert.deepEqual(viaLocal.get(id), viaShared.get(id));
+});
+
+test("height is optional: with the better of the 3-story and taller forms, missing-middle output is non-decreasing in stories", () => {
+  // Synthetic pro forma: the share that pencils moves with the cost ratio as in runMissingMiddleBenchmark
+  // (pencilAfterCostRatio); output per lot = pencil x (homes per project - 1).
+  let biteWithoutChoice = 0;
+  for (const p0 of [0.05, 0.2, 0.5, 0.8]) for (const sigma of [0.3, 0.6, 1.5]) for (const premium of [0, 0.03, 0.1]) for (const stair of [0.06, 0.13])
+    for (const u of [2, 4, 6]) for (const cls of CLASSES) {
+      const b = buildingFitAt(CENTRAL, 0, u), bins = binsForClass(CENTRAL, cls, 0);
+      const form = (st: number) => ({
+        pencil: pencilAfterCostRatio(p0, 1 / storyCostFactor(st, null, premium, stair, 1), sigma),
+        homesPerProject: homesPerProject(u, storiesFactor(bins, st, b), 6),
+      });
+      const official = form(3);
+      let prev = -Infinity;
+      for (const st of [1, 2, 3, 4]) {
+        const f = chooseStoryForm(st, official, form(st));
+        const out = f.pencil * (f.homesPerProject - 1);
+        assert.ok(out >= prev - 1e-12, `p0 ${p0} sigma ${sigma} premium ${premium} stair ${stair} u ${u} ${cls}: ${st} stories ${out} < ${prev}`);
+        prev = out;
+        if (st === 4) {
+          const raw = form(4), off = official.pencil * (official.homesPerProject - 1);
+          if (raw.pencil * (raw.homesPerProject - 1) < off - 1e-12) biteWithoutChoice++;
+          assert.ok(out >= off - 1e-12);
+        }
+      }
+    }
+  assert.ok(biteWithoutChoice > 0, "without the choice some 4-story cases fall below 3 stories (the rule is needed)");
+  // At 3 stories or fewer the setting's own form is used; above, a tie goes to the taller form.
+  assert.deepEqual(chooseStoryForm(2, { pencil: 0.5, homesPerProject: 4 }, { pencil: 0.5, homesPerProject: 3 }), { pencil: 0.5, homesPerProject: 3, usesHeight: false });
+  assert.deepEqual(chooseStoryForm(4, { pencil: 0.5, homesPerProject: 4 }, { pencil: 0.5, homesPerProject: 4.2 }), { pencil: 0.5, homesPerProject: 4.2, usesHeight: true });
+  assert.deepEqual(chooseStoryForm(4, { pencil: 0.5, homesPerProject: 4 }, { pencil: 0.4, homesPerProject: 5 }), { pencil: 0.5, homesPerProject: 4, usesHeight: false });
 });

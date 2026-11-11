@@ -57,8 +57,8 @@ Add two optional arguments to `runMissingMiddleBenchmark` so the official call i
 ```ts
 /** D-382: f(setting) / f(official) per county and draw (lotFit.ts storiesFactorDraws); absent = 1. */
 storiesFactor?: Float64Array[];
-/** D-382: hard-cost factor per county and draw (lotFit.ts storyCostFactor with storyCostShare); absent = 1. */
-storyCostFactor?: Float64Array[];
+/** D-382: hard-cost factor of the taller form per draw (lotFit.ts storyCostFactor, share 1); absent = 1. */
+storyCostFactor?: Float64Array;
 ```
 
 In the caller:
@@ -72,18 +72,24 @@ const storiesFactor = stories === OFFICIAL_STORIES ? undefined
   : contexts.map((c) => storiesFactorDraws(lf, c.densityClass!, stories, homesPerLot, D));
 const premium = get(lf, "f4_cost_premium_above_3_stories") /* lf = drawLotFitParameters(lotFitFile, D, seed) */, stair = get(q, "ss_cost_saving_share");
 const singleStairStories = /* the PA single_stair lever setting in stories, or null when off */ null;
-// F1: the premium and stair fall only on the share s of projects that gain homes from the height (s by density class).
+// The taller form carries the full premium and stair (share 1); chooseStoryForm (below) keeps it only where it is the
+// better form. storyCostShareDraws is reported (share of projects using the extra height), not applied to cost.
 const storyCost = stories <= OFFICIAL_STORIES ? undefined
-  : contexts.map((c) => { const s = storyCostShareDraws(lf, c.densityClass!, stories, homesPerLot, D);
-      return Float64Array.from({ length: D }, (_, d) => storyCostFactor(stories, singleStairStories, premium[d]!, stair[d]!, s[d]!)); });
+  : Float64Array.from({ length: D }, (_, d) => storyCostFactor(stories, singleStairStories, premium[d]!, stair[d]!, 1));
+const storyShareReported = stories <= OFFICIAL_STORIES ? undefined
+  : contexts.map((c) => storyCostShareDraws(lf, c.densityClass!, stories, homesPerLot, D));
 ```
 
 Inside `runMissingMiddleBenchmark`, county `ci`, draw `d`:
 
-1. **Cost.** In the county call of `yieldOf` (today line 700), multiply the hard-cost scaler by the story cost factor: the third argument becomes `(c.costScaler / refScaler) * (c.hazard?.costMultiplier.middle[d] ?? 1) * (args.storyCostFactor?.[ci]?.[d] ?? 1)`. Do not apply it to `yRef` (Portland's own buildings sit under Portland's own rules), and do not touch `proforma.ts` (group E's file).
-2. **Homes per project.** Let `k = args.storiesFactor?.[ci]?.[d] ?? 1` and `uEff = homesPerProject(u, k, args.maxUnits)` = `min(u * k, maxUnits)` (ruling F2: a taller limit never makes a building larger than the scenario allows). Keep `uptake = rate / 1000 / u / anchor` (projects per lot do not change) and the pro forma at `u` homes. Use `netNewUnits: Math.max(0, uEff - 1)` in `adoptionIncrement`, and `uEff` in place of `u` in the two gross totals (`grossCountyTotal` and `grossNetSubCountyTotal`, guarded by `uEff > 1`). With `k = 1` every expression is the one in use today, so the official run is identical in value.
+1. **Two forms, the better one taken (coordinator ruling: a height permission never lowers homes).** For county `ci`, draw `d`:
+   - 3-story form: `pOff` = today's `pCounty` (official cost, `k = 1`), `uOff = u`.
+   - Setting form: `yC` with the hard-cost scaler times `args.storyCostFactor?.[d] ?? 1` (the full premium and stair), so the third argument of the county `yieldOf` call (today line 700) becomes `(c.costScaler / refScaler) * (c.hazard?.costMultiplier.middle[d] ?? 1) * storyCost`; `pSet` from it as today; `uSet = homesPerProject(u, k, args.maxUnits)` = `min(u * k, maxUnits)` with `k = args.storiesFactor?.[ci]?.[d] ?? 1` (ruling F2).
+   - `const form = chooseStoryForm(stories, { pencil: pOff, homesPerProject: uOff }, { pencil: pSet, homesPerProject: uSet })`: above 3 stories the higher share that pencils with that form's homes per project (a tie goes to the taller form); at 3 stories or fewer the setting's own form (a lower limit is a restriction, not an option).
+   - Use `form.pencil` as `pPencil` and `uEff = form.homesPerProject` below. Do not apply the cost factor to `yRef` (Portland's own buildings sit under Portland's own rules), and do not touch `proforma.ts` (group E's file). Report `storyShareReported` (the lot-weighted share of projects using the extra height) and the share of county draws where `form.usesHeight`.
+2. **Homes per project.** With `uEff` from step 1. Keep `uptake = rate / 1000 / u / anchor` (projects per lot do not change) and the pro forma at `u` homes. Use `netNewUnits: Math.max(0, uEff - 1)` in `adoptionIncrement`, and `uEff` in place of `u` in the two gross totals (`grossCountyTotal` and `grossNetSubCountyTotal`, guarded by `uEff > 1`). With `k = 1` every expression is the one in use today, so the official run is identical in value.
 
-The `single_stair` setting skips the second stair only when it allows at least that many stories with one stair (`storyCostFactor(4, 4, ...)` charges the premium alone, still times s).
+The `single_stair` setting skips the second stair only when it allows at least that many stories with one stair (`storyCostFactor(4, 4, ...)` charges the premium alone).
 
 **Cost basis (open question (ii)).** `ss_cost_saving_share` is Pew's share of construction cost. `singleStair.ts` (`singleStairEffect`, line 119) has no explicit hard cost, so it turns the share into a cut in total development cost as saving x (1 minus land share), soft costs scaling with construction. Here the share multiplies the pro forma's hard (construction) cost directly; `proForma` then adds soft cost as a share of hard cost and keeps land, parking and fees separate. Both treat the stair as a share of construction cost with soft costs scaling; they differ only in that singleStair.ts stands in for every non-construction cost by the land share, while the missing-middle pro forma has land, parking and fees as separate lines, so applying it to hard cost is the same basis, not a second one.
 
@@ -95,7 +101,7 @@ With both flags absent or official (`--setbacks local`, `--max-stories 3`): ever
 
 1. Official: a Pennsylvania run with no flags and one with `--setbacks local --max-stories 3`: every scenario's county and state P10, P50 and P90 equal the published freeze-3.3 values, and `combos.json` cites are unchanged.
 2. Setbacks, one full run per setting: ADU and ADU-bill homes satisfy local <= bill-4ft <= none in every county and draw; missing-middle, TOD, parking and fee results identical to the official run; California's reference room share printed in the run equal in all three; no county's room share x g above 1.
-3. Max stories, one full run per setting (1, 2, 3, 4): ADU, TOD, parking and fee results identical to the official run; the 3-story run identical to the published one; homes per project min(u x k, maxUnits) never above maxUnits and non-decreasing 1 <= 2 <= 3 <= 4 in every county and draw; **missing-middle homes non-decreasing in stories (mandatory)** in every county and draw, 1 <= 2 <= 3 <= 4; storyCostFactor equal to 1 + s x (premium + stair) with single_stair off and 1 + s x premium with single_stair at 4 or more, with s in [0, 1] and 0 at 3 stories or fewer. If the 4-story check fails anywhere, report it as a failed check (D-370 rule 6), do not tune.
+3. Max stories, one full run per setting (1, 2, 3, 4): ADU, TOD, parking and fee results identical to the official run; the 3-story run identical to the published one; homes per project min(u x k, maxUnits) never above maxUnits and non-decreasing 1 <= 2 <= 3 <= 4 in every county and draw; **missing-middle homes non-decreasing in stories (mandatory)** in every county and draw, 1 <= 2 <= 3 <= 4; the taller form's storyCostFactor equal to 1 + premium + stair with single_stair off and 1 + premium with single_stair at 4 or more; the reported share s in [0, 1] and 0 at 3 stories or fewer. The non-decreasing check holds by construction (chooseStoryForm; function-level test in tests/model/lot-fit.test.ts); a failure in the full run means the wiring departs from section 4 and is a failed check (D-370 rule 6), not a reason to tune.
 4. Common checks: same seed gives identical results; P10 <= P50 <= P90; counties and districts sum to the state; outputs >= 0.
 5. Labels: the on-screen "assumption-driven: shows direction, not size" label beside both levers' results (register M11), and the disclosure texts of 4.3 and 4.5.
 

@@ -12,8 +12,9 @@
  *             f(setting) / f(official) that the run applies to homes per project.
  *         (3) storyCostFactor: 1 + s x (fourth-story premium + second-stair share) above 3 stories, s the share of
  *             projects that gain homes from the extra height (storyCostShare), the stair skipped when the single_stair
- *             setting covers that height; the integrator applies it to hard cost. homesPerProject caps u x k at the
- *             building's largest size.
+ *             setting covers that height; homesPerProject caps u x k at the building's largest size. In the run
+ *             the taller form carries the full premium and stair (share 1) and chooseStoryForm keeps the better of it
+ *             and the 3-story form, so a height permission never lowers homes; storyCostShare is reported only.
  * Why:    HB 2186 6305(6) and SB 1346 603.2(h) cap ADU side and rear setbacks at 4 ft; the cap only opens a lot where
  *         an ADU setback is the binding dimension. Height limits decide how many homes a lot holds.
  * Method: Geometry as written in the register. Lot: a rectangle of width w and depth r w. House: a rectangle of
@@ -294,6 +295,26 @@ export function storyCostShareDraws(params: Draws, cls: DensityClass, stories: n
   if (stories <= OFFICIAL_STORIES) return out;
   for (let d = 0; d < draws; d++) out[d] = storyCostShare(binsForClass(params, cls, d), stories, buildingFitAt(params, d, homesPerLot[d]!));
   return out;
+}
+
+/** One building form for a project: the share of projects that pencil and the homes each holds. */
+export interface StoryForm {
+  pencil: number;
+  homesPerProject: number;
+}
+
+/**
+ * Coordinator ruling (D-382): a height permission is optional, so it never lowers homes. Above 3 stories the builder
+ * takes the better of the 3-story form (official cost, k = 1) and the taller form (full premium and stair, k for that
+ * height, capped): the higher share that pencils, with that form's homes per project (a tie goes to the taller form,
+ * which holds at least as many homes). At 3 stories or fewer the limit is a restriction, not an option: the setting's
+ * own form is used. Output, pencil x (homes - 1), is then non-decreasing in stories (tested).
+ */
+export function chooseStoryForm(stories: number, official: StoryForm, atSetting: StoryForm): StoryForm & { usesHeight: boolean } {
+  if (stories <= OFFICIAL_STORIES) return { ...atSetting, usesHeight: false };
+  return atSetting.pencil >= official.pencil && atSetting.homesPerProject >= official.homesPerProject
+    ? { ...atSetting, usesHeight: true }
+    : { ...official, usesHeight: false };
 }
 
 /**
