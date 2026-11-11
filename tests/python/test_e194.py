@@ -42,7 +42,17 @@ def test_van_elteren_and_rule():
     two = rows + [_row(i, True, 0.5, "37") for i in range(5)]
     assert m.evaluate(two)["van_elteren"]["strata_used"] == ["53"]
     rep = ev["reported_not_gating"]
-    assert set(rep) >= {"pooled_mann_whitney", "per_state_rank_biserial", "surplus_test", "vacancy_sensitivity", "household_growth_only_classifier"}
+    assert set(rep) >= {"pooled_mann_whitney", "per_state_rank_biserial", "surplus_test", "vacancy_sensitivity", "household_growth_only_classifier",
+                        "classifier_agreement", "disagreement_test"}
+    assert rep["classifier_agreement"]["share"] == 1.0 and rep["disagreement_test"]["n_balance_only"] == 0
+    # the minimum counts the strata the test used: 12 + 12 in WA pass; 5 more short counties in a one-group state do not count
+    assert m.evaluate(two)["in_strata_used"] == {"n_shortage": 12, "n_other": 12}
+    small = rows[:3] + rows[12:24] + [_row(100 + i, True, 0.5, "37") for i in range(20)]
+    assert m.evaluate(small)["result"] == "INSUFFICIENT EVIDENCE"  # 23 short pooled, but the one stratum used (WA) holds 3
+    # the app sentence is a fixed rule on the household-growth-only p
+    assert ev["app_sentence"] == m.APP_SENTENCE_IF_HOUSEHOLDS_ALSO
+    mixed = [dict(r, household_growth_only_shortage=(i % 2 == 0)) for i, r in enumerate(rows)]
+    assert m.evaluate(mixed)["app_sentence"] == m.APP_SENTENCE
 
 
 def test_retry_backs_off_then_raises():
@@ -150,3 +160,6 @@ def test_registration_and_pool_agree():
     assert "van Elteren" in reg["test"]["rule"] and "never red" in reg["pass_effect"]
     assert reg["outcome"]["rent_parquet_sha256"] == m.sha(ROOT / m.RENT)
     assert "appended AI-USE-LOG rows" in reg["scoring"]["requires"]
+    assert reg["app_sentence"] == m.APP_SENTENCE and reg["app_sentence_if_household_growth_also"] == m.APP_SENTENCE_IF_HOUSEHOLDS_ALSO
+    assert reg["green_label"] == "demand ahead of homes added, across the range"
+    assert reg["measure"]["permits_table_sha256"] == m.sha(ROOT / m.PERMITS_TABLE)

@@ -356,20 +356,40 @@ def _test(ok: list[dict], flag) -> dict:
     return {"n_flagged": len(a), "n_other": len(b), "share_flagged": round(len(a) / len(ok), 4) if ok else None, "van_elteren": ve}
 
 
+APP_SENTENCE = ("In one past window (2012 to 2017, rents 2017 to 2022, including the pandemic years), counties this measure marked short on homes in "
+                "three other states saw higher later rent growth. This shows a pattern, not cause.")
+APP_SENTENCE_IF_HOUSEHOLDS_ALSO = ("In one past window (2012 to 2017, with rents from 2017 to 2022, including the pandemic years), counties this check marked "
+                                   "short on homes in three other states saw faster rent growth afterwards. Counties picked by household growth alone showed "
+                                   "nearly the same pattern, so this test does not show that the housing-gap part of the check adds anything beyond household "
+                                   "growth. This shows a pattern, not cause.")
+
+
+def app_sentence(household_only_p: float | None) -> str:
+    """Amendment 3, a fixed rule: the conditional sentence when the household-growth-only classifier also has p < 0.05,
+    else the registered sentence. Shown with the check only after a pass."""
+    return APP_SENTENCE_IF_HOUSEHOLDS_ALSO if household_only_p is not None and household_only_p < ALPHA else APP_SENTENCE
+
+
 def evaluate(rows: list[dict]) -> dict:
     """The registered rule (amendment 2): the van Elteren test stratified by state, one-sided, alpha 0.05, each group at
     least 10 counties pooled; the pooled Mann-Whitney, the per-state rank-biserials and every other reading reported only."""
     ok = [r for r in rows if r.get("rent_growth") is not None and "missing" not in r]
     a = [r["rent_growth"] for r in ok if r["shortage"]]
     b = [r["rent_growth"] for r in ok if not r["shortage"]]
-    adequate = len(a) >= MIN_GROUP and len(b) >= MIN_GROUP
     ve = van_elteren_greater([(r["geoid"][:2], r["rent_growth"], r["shortage"]) for r in ok])
+    # amendment 3: the 10-county minimum counts the strata the test used (both groups present)
+    used = [r for r in ok if r["geoid"][:2] in ve["strata_used"]]
+    n_a, n_b = sum(1 for r in used if r["shortage"]), sum(1 for r in used if not r["shortage"])
+    adequate = n_a >= MIN_GROUP and n_b >= MIN_GROUP
     result = "INSUFFICIENT EVIDENCE" if not adequate else "PASS" if ve["p_one_sided"] < ALPHA else "FAIL"
     per_state = {}
     for s in sorted({r["geoid"][:2] for r in ok}):
         sa = [r["rent_growth"] for r in ok if r["geoid"].startswith(s) and r["shortage"]]
         sb = [r["rent_growth"] for r in ok if r["geoid"].startswith(s) and not r["shortage"]]
         per_state[s] = {"n_shortage": len(sa), "n_other": len(sb), **({"rank_biserial": mann_whitney_greater(sa, sb)["rank_biserial"]} if sa and sb else {})}
+    hh = _test(ok, lambda r: r["household_growth_only_shortage"])
+    agree = sum(1 for r in ok if r["shortage"] == r["household_growth_only_shortage"])
+    dis = [r for r in ok if r["shortage"] != r["household_growth_only_shortage"]]
     rest = [r["rent_growth"] for r in ok if not r["surplus"]]
     sur = [r["rent_growth"] for r in ok if r["surplus"]]
     missing: dict[str, int] = {}
@@ -381,7 +401,9 @@ def evaluate(rows: list[dict]) -> dict:
             missing["outcome"] = missing.get("outcome", 0) + 1
     return {"result": result, "rule": f"shortage counties (P10 > 0) show higher real rent growth than the others: van Elteren test stratified by state, "
             f"one-sided, p < {ALPHA}; each group at least {MIN_GROUP} counties pooled, else INSUFFICIENT EVIDENCE (not passed)",
-            "van_elteren": ve, "n_shortage": len(a), "n_other": len(b), "counties_scored": len(ok), "excluded": missing,
+            "van_elteren": ve, "n_shortage": len(a), "n_other": len(b), "in_strata_used": {"n_shortage": n_a, "n_other": n_b},
+            "counties_scored": len(ok), "excluded": missing,
+            "app_sentence": app_sentence(hh["van_elteren"]["p_one_sided"]),
             "reported_not_gating": {
                 "pooled_mann_whitney": mann_whitney_greater(a, b) if a and b else None,
                 "per_state_rank_biserial": per_state,
@@ -392,7 +414,12 @@ def evaluate(rows: list[dict]) -> dict:
                 "surplus_test": {"rule": "P90 < 0 counties show lower real rent growth than the rest: one-sided Mann-Whitney", "n_surplus": len(sur), "n_rest": len(rest),
                                  "mann_whitney": mann_whitney_greater(rest, sur) if rest and sur else None},
                 "vacancy_sensitivity": {k: _test(ok, lambda r, k=k: r["sensitivity_shortage"][k]) for k in (f"{v:.2f}" for v in VACANCY_SENSITIVITY)},
-                "household_growth_only_classifier": _test(ok, lambda r: r["household_growth_only_shortage"])}}
+                "household_growth_only_classifier": hh,
+                "classifier_agreement": {"share": round(agree / len(ok), 4) if ok else None, "agree": agree, "disagree": len(dis)},
+                "disagreement_test": {"rule": "counties where the two classifiers disagree: balance-only shortage counties against household-growth-only "
+                                              "shortage counties, van Elteren stratified by state, one-sided (balance-only higher)",
+                                      "n_balance_only": sum(1 for r in dis if r["shortage"]), "n_household_growth_only": sum(1 for r in dis if not r["shortage"]),
+                                      "van_elteren": van_elteren_greater([(r["geoid"][:2], r["rent_growth"], r["shortage"]) for r in dis])}}}
 
 
 # --------------------------------------------------------------------------------------------- inputs (real or stub)
@@ -425,8 +452,6 @@ FETCH_BOUND_BYTES = 600 * 2**20  # the evidence fetch's upper bound against the 
 def fetch_with_retry(get, url: str, retries: int = 4) -> bytes:
     """get(url) with the back-off pipeline.http.download uses: HTTP 429 and 5xx, timeouts and dropped connections are
     retried after 2, 4, 8 and 16 seconds; anything else, or the last failure, is raised (amendment 2)."""
-    import http.client
-    import socket
     import urllib.error
     for attempt in range(retries + 1):
         try:
@@ -436,8 +461,9 @@ def fetch_with_retry(get, url: str, retries: int = 4) -> bytes:
                 SLEEP(2 ** attempt * 2)
                 continue
             raise
-        except (urllib.error.URLError, TimeoutError, socket.timeout, http.client.IncompleteRead, ConnectionResetError):
-            if attempt < retries:
+        except Exception as e:  # timeouts (TimeoutError), dropped connections, URLError, IncompleteRead
+            transient = isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionResetError)) or type(e).__name__ == "IncompleteRead"
+            if transient and attempt < retries:
                 SLEEP(2 ** attempt * 2)
                 continue
             raise
@@ -487,6 +513,10 @@ def preflight(root: Path, reg: dict, states, cpi_path: Path | None, fetch, stub:
     if not all(isinstance(r2000.get(b), (int, float)) and r2000[b] > 0 for b in BANDS):
         raise SystemExit("e194 preflight: refused: market_stock.json lacks a Census 2000 national rate")
     checks.append("market_stock.json Census 2000 rates for all eight bands")
+    psha = sha(root / PERMITS_TABLE)
+    if psha != reg["measure"]["permits_table_sha256"]:
+        raise SystemExit(f"e194 preflight: refused: {PERMITS_TABLE} SHA-256 {psha} is not the registered one")
+    out["permits_table_sha256"] = psha
     want = {"year", "geoid", "units_total"}
     if not want <= set(pl.read_parquet_schema(root / PERMITS_TABLE)):
         raise SystemExit("e194 preflight: refused: the permits table lacks year, geoid or units_total")
@@ -506,13 +536,21 @@ def preflight(root: Path, reg: dict, states, cpi_path: Path | None, fetch, stub:
     checks.append("ACS 2015-2019 national rates read from the nation row; sequence lookups 2014 and 2019 read")
     urls = evidence_urls(look, states)
     meter = bandwidth.meter()
+    from pipeline import http
+
+    def head(u: str) -> int:
+        with http.open_url(u, timeout=60, method="HEAD") as r:
+            return r.status
     for u in urls:
         source_access.check(u)
         meter.gate(u, "e194_market_balance")
+        st = fetch_with_retry(head, u)
+        if st != 200:
+            raise SystemExit(f"e194 preflight: refused: HEAD {u} answered {st}, not 200")
     budget = meter.cfg["monthly_budget_bytes"]
     if budget is not None and meter.month_used() + FETCH_BOUND_BYTES > budget:
         raise SystemExit("e194 preflight: refused: the month's bandwidth budget cannot hold the evidence fetch")
-    checks.append(f"source access and the bandwidth meter allow all {len(urls)} input URLs")
+    checks.append(f"source access and the bandwidth meter allow all {len(urls)} input URLs, and each answers HEAD with 200")
     return {"checks": checks, "evidence_urls": urls, **out}
 
 
@@ -537,7 +575,7 @@ def real_inputs(root: Path, counties: list[str], states, fetch, pre: dict) -> di
     rent24 = {str(g): r for g, r in rows.iter_rows()}
     rates = {"acs_2015_2019": pre["rates_2019"], "census_2000": json.loads((root / STOCK).read_text())["national_rates"]["census_2000"]}
     return {"acs": acs, "permits": permits, "permit_years": years, "rent24": rent24, "cpi": pre["cpi"], "rates": rates,
-            "rent_parquet_sha256": sha(root / RENT)}
+            "rent_parquet_sha256": sha(root / RENT), "permits_table_sha256": pre["permits_table_sha256"]}
 
 
 def stub_inputs(path: Path) -> dict:
@@ -564,7 +602,7 @@ def compute(inputs: dict, counties: list[str]) -> dict:
             continue
         r19, r24 = c19.get("B25064_001", (None, 0))[0], inputs["rent24"].get(g)
         m["units"] = c19.get("B25001_001", (None, 0))[0]
-        m["rent_growth"] = round((r24 / r19) / inputs["cpi"]["ratio"] - 1, 6) if r19 and r24 else None
+        m["rent_growth"] = round((r24 / r19) / inputs["cpi"]["ratio"] - 1, 6) if (r19 or 0) > 0 and (r24 or 0) > 0 else None
         rows.append(m)
     return {"national_rates": {k: {b: round(v[b], 6) for b in BANDS} for k, v in rates.items()}, "counties": rows, "readings": evaluate(rows)}
 
@@ -635,7 +673,8 @@ def score_cmd(root: Path, stub: str | None) -> dict:
         commit_push(root, [RESULT], f"E-194 stopped after the start marker ({type(e).__name__}); scored once, not rerun")
         raise
     res = {"experiment": EXPERIMENT, "stub": bool(stub), "start_marker": {"commit": marker}, "unlock": info, "release_archive": "off",
-           "preflight": pre["checks"], "cpi": inputs["cpi"], "rent_parquet_sha256": inputs.get("rent_parquet_sha256"), "fetch_log": inputs["fetch_log"], **out}
+           "preflight": pre["checks"], "cpi": inputs["cpi"], "rent_parquet_sha256": inputs.get("rent_parquet_sha256"),
+           "permits_table_sha256": inputs.get("permits_table_sha256"), "fetch_log": inputs["fetch_log"], **out}
     (root / RESULT).parent.mkdir(parents=True, exist_ok=True)
     (root / RESULT).write_text(json.dumps(res, indent=1) + "\n")
     commit_push(root, [RESULT], f"E-194 scored once{' (stub)' if stub else ''}: {out['readings']['result']}")
@@ -781,7 +820,8 @@ def develop(root: Path, cpi_path: Path | None) -> dict:
     out = compute(inputs, keep)
     return {"experiment": EXPERIMENT, "what": "G-E development reading: the registered measure and rule on Pennsylvania and New Hampshire counties (development, never evidence)",
             "registration_sha256": sha(root / REGISTRATION), "code_sha256": sha(Path(__file__)), "counties_in_states": len(allc), "kept": len(keep),
-            "preflight": pre["checks"], "cpi": inputs["cpi"], "rent_parquet_sha256": inputs["rent_parquet_sha256"], "fetch_log": inputs["fetch_log"], **out}
+            "preflight": pre["checks"], "cpi": inputs["cpi"], "rent_parquet_sha256": inputs["rent_parquet_sha256"],
+            "permits_table_sha256": inputs["permits_table_sha256"], "fetch_log": inputs["fetch_log"], **out}
 
 
 def main() -> int:
