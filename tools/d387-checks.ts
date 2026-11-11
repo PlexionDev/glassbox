@@ -24,6 +24,12 @@ const run = (id: string): Json => {
   return docs.get(id)!;
 };
 const has = (id: string) => existsSync(join(RUNS, id, "run_42.json"));
+/** A check that needs runs fails loudly when one is missing (never skipped). */
+const need = (lever: string, check: string, ids: string[]): boolean => {
+  const miss = ids.filter((id) => !has(id));
+  if (miss.length) results.push({ lever, check, pass: false, detail: `run missing: ${miss.join(", ")}` });
+  return !miss.length;
+};
 type Cube = { C: number; Y: number; D: number; v: Float32Array; counties: string[] };
 const cubes = new Map<string, Cube | null>();
 /** One scenario's values [county][year][draw] from a run's dump (null when the run has no such scenario). */
@@ -100,8 +106,27 @@ function generic(lever: string, id: string, moved: string[]) {
   for (const n of moved) { const c = cube(id, n); if (c) { const r = nonNeg(c); record(lever, `${id}: ${n} >= 0`, r.pass, r.detail); } }
 }
 
+/** The EVIDENCE-BASE consistency rule (docs/F4-LEVER-DESIGN.md): fails if the central value is outside the published
+ *  range, or the P10 to P90 band excludes the published centre, or (three or more estimates) the band is narrower than
+ *  their interquartile range. */
+function comparison(central: number, band: [number, number], pub: { min: number; max: number; median: number; iqr: [number, number]; n: number }) {
+  const reasons: string[] = [];
+  if (central < pub.min || central > pub.max) reasons.push(`central ${central.toFixed(3)} outside the published range ${pub.min} to ${pub.max}`);
+  if (pub.median < band[0] || pub.median > band[1]) reasons.push(`band ${band[0].toFixed(3)} to ${band[1].toFixed(3)} excludes the published centre ${pub.median}`);
+  if (pub.n >= 3 && band[1] - band[0] < pub.iqr[1] - pub.iqr[0]) reasons.push(`band width ${(band[1] - band[0]).toFixed(3)} narrower than the interquartile range ${pub.iqr[0]} to ${pub.iqr[1]}`);
+  return { pass: !reasons.length, reasons };
+}
+const K10 = { min: 0, max: 4.5, median: 2.4, iqr: [0, 4.1] as [number, number], n: 5 }; // % of affected-area stock, docs/EVIDENCE-BASE.md
+const K1 = { min: 1.0, max: 2.77, median: 1.74, iqr: [1.52, 2.04] as [number, number], n: 4 }; // short run, docs/EVIDENCE-BASE.md
+const comparisons: Json[] = [];
+
 // ------------------------------------------------------------------------------------------------ official live runs
-for (const id of ["official_current", "official_hb2186", "official_sb1346", "official_hb2185"]) if (has(id)) generic("official", id, []);
+for (const id of ["official_current", "official_hb2186", "official_sb1346", "official_hb2185"]) if (need("official", `${id} present`, [id])) generic("official", id, []);
+// An explicit official setting (spelled 0.0, 3, by_right, 15) is the run without the flag: same run ID and every value.
+if (need("official", "explicit official flags", ["f5x_official_0_flags_current", "official_current"])) {
+  record("official", "explicit official flags give the official run ID", run("f5x_official_0_flags_current").run_id === run("official_current").run_id, `${run("f5x_official_0_flags_current").run_id} vs ${run("official_current").run_id}`);
+  same("official", "explicit official flags give every official value", "f5x_official_0_flags_current", "official_current", OTHERS_ALL);
+}
 
 // ------------------------------------------------------------------------------------------------ A tod_frequency
 {
@@ -127,13 +152,24 @@ for (const id of ["official_current", "official_hb2186", "official_sb1346", "off
   for (const id of ids.slice(0, 2).concat(ids.slice(3))) same(L, `${id}: other scenarios unchanged`, id, "official_current", others(["tod_benchmark"]));
   const rail = run("f5_tod_stops_rail");
   const tb = scen(rail, "tod_benchmark")!;
-  record(L, "rail only carries its own label and never tod_rail_only", !!tb.tod_stops?.label && !JSON.stringify(rail).includes("tod_rail_only\":true"), tb.tod_stops?.label ?? "no label");
+  const railFlag = (x: unknown): boolean => !!x && typeof x === "object" && (Object.keys(x as object).includes("tod_rail_only") || Object.values(x as object).some(railFlag));
+  record(L, "rail only carries its own label and never the tod_rail_only field", typeof tb.tod_stops?.label === "string" && !railFlag(rail), tb.tod_stops?.label ?? "no label");
   record(L, "Pennsylvania line on every non-official setting", ids.filter((x) => x !== "official_current").every((id) => !!scen(run(id), "tod_benchmark")!.tod_stops?.pennsylvania), "");
   // Published comparison (K10: 0 to 4.5%, median 2.4%, IQR 0 to 4.1%, n 5): implied five-year added homes as a share of
   // station-area homes, at each setting. A failure is a label and a limits line, never a re-tune.
-  const k10 = ids.map((id, i) => { const homes = Object.values(ix[i]!.tod_station_area_homes_by_county as Record<string, number>).reduce((a, b) => a + b, 0); const q = total(run(id), "tod_benchmark"); return { id, p10: q.p10 / homes, p50: q.p50 / homes, p90: q.p90 / homes }; });
-  record(L, "published comparison K10 (record only): implied share of station-area homes", k10.every((x) => x.p50 >= 0 && x.p50 <= 0.045), k10.map((x) => `${x.id} P50 ${(100 * x.p50).toFixed(2)}% (P10 ${(100 * x.p10).toFixed(2)}%, P90 ${(100 * x.p90).toFixed(2)}%)`).join("; "));
-  if (has("f5x_repeat_tod_stops_30")) same(L, "same seed gives identical results (30 minutes, run twice)", "f5_tod_stops_30", "f5x_repeat_tod_stops_30", ["tod_benchmark"]);
+  // Published comparison K10 under the rule; the central value is the P50 (the TOD rate's own central sits in the share).
+  // A failure is a label and a limits line on every TOD result, never a re-tune (coordinator ruling, D-387).
+  for (const [i, id] of ids.entries()) {
+    const homes = Object.values(ix[i]!.tod_station_area_homes_by_county as Record<string, number>).reduce((a, b) => a + b, 0);
+    const q = total(run(id), "tod_benchmark"), pc = (x: number) => (100 * x) / homes;
+    const c = comparison(pc(q.p50), [pc(q.p10), pc(q.p90)], K10);
+    comparisons.push({ key: "K10", lever: L, run: id, quantity: "five-year added homes, % of station-area homes", p10: pc(q.p10), p50: pc(q.p50), p90: pc(q.p90), ...c });
+  }
+  const k10 = comparisons.filter((c) => c.key === "K10");
+  record(L, "published comparison K10 (rule recorded; a failure means the label and limits line)", true, k10.map((c) => `${c.run} ${c.pass ? "passes" : "fails"}: P10 ${c.p10.toFixed(2)}%, P50 ${c.p50.toFixed(2)}%, P90 ${c.p90.toFixed(2)}%${c.pass ? "" : ` (${c.reasons.join("; ")})`}`).join(" | "));
+  const lab = ids.every((id) => scen(run(id), "tod_benchmark")!.evidence_label === "disagrees with published evidence: see limits" && !!scen(run(id), "tod_benchmark")!.evidence_limit);
+  record(L, "K10 fails, so every TOD result carries the label and the limits line", k10.some((c) => !c.pass) ? lab : true, "");
+  if (need(L, "repeat run", ["f5x_repeat_tod_stops_30"])) same(L, "same seed gives identical results (30 minutes, run twice)", "f5_tod_stops_30", "f5x_repeat_tod_stops_30", ["tod_benchmark"]);
 }
 
 // ------------------------------------------------------------------------------------------------ B single_stair
@@ -162,7 +198,7 @@ for (const id of ["official_current", "official_hb2186", "official_sb1346", "off
     same(L, `${id}: other scenarios unchanged`, id, "official_current", OTHERS_ALL);
   }
   for (const n of ["lot_size_cap_total", "lot_size_cap_splits", "lot_size_cap_subdivisions"]) chain(L, `smaller cap never gives fewer homes: ${n} (county, year, draw)`, ids, n, "ge");
-  if (has("f5x_lsc_binding0")) {
+  if (need(L, "binding share 0", ["f5x_lsc_binding0"])) {
     const z = cube("f5x_lsc_binding0", "lot_size_cap_splits"), t = cube("f5x_lsc_binding0", "lot_size_cap_total"), s = cube("f5x_lsc_binding0", "lot_size_cap_subdivisions");
     record(L, "binding share 0 gives zero split homes", z ? allZero(z).pass : false, z ? allZero(z).detail : "missing");
     record(L, "binding share 0: total equals the subdivision channel", !!(t && s) && equal(t!, s!).pass, t && s ? equal(t, s).detail : "missing");
@@ -172,47 +208,76 @@ for (const id of ["official_current", "official_hb2186", "official_sb1346", "off
 // ------------------------------------------------------------------------------------------------ D reach_population
 {
   const L = "reach_population";
-  for (const [base, names] of [["current", ["missing_middle_benchmark", "parking_benchmark", "fee_benchmark", "adu_benchmark"]], ["hb2186", ["adu_all_types", "adu_benchmark"]], ["hb2185", ["missing_middle_benchmark"]]] as const) {
+  for (const [base, names] of [["current", ["missing_middle_benchmark", "parking_benchmark", "fee_benchmark", "adu_benchmark"]], ["hb2186", ["adu_all_types", "adu_benchmark"]], ["sb1346", ["adu_all_types", "adu_benchmark"]], ["hb2185", ["missing_middle_benchmark"]]] as const) {
     const off = base === "current" ? "official_current" : `official_${base}`;
     const ids = [off, `f5_reach_5000_${base}`, `f5_reach_10000_${base}`, `f5_reach_20000_${base}`];
+    if (!need(L, `${base}: reach runs`, ids)) continue;
     for (const id of ids.slice(1)) generic(L, id, [...names]);
     for (const n of names) chain(L, `${base}: ${n} non-increasing from statewide to 5,000 to 10,000 to 20,000 (county, year, draw)`, ids, n, "ge");
     same(L, `${base}: TOD unchanged at 20,000 (not split by place)`, `f5_reach_20000_${base}`, off, ["tod_benchmark"]);
   }
-  if (has("f5x_reach_2000000_current")) for (const n of ["missing_middle_benchmark", "parking_benchmark", "fee_benchmark", "adu_benchmark"]) {
+  if (need(L, "threshold above Philadelphia's population", ["f5x_reach_2000000_current"])) for (const n of ["missing_middle_benchmark", "parking_benchmark", "fee_benchmark", "adu_benchmark"]) {
     const c = cube("f5x_reach_2000000_current", n); const r = c ? allZero(c) : { pass: false, detail: "missing" };
     record(L, `threshold above Philadelphia's population gives 0: ${n}`, r.pass, r.detail);
   }
-  if (has("f5x_reach_10000_sb1346")) {
+  if (need(L, "nesting with --exclude-places", ["f5x_reach_10000_sb1346", "official_sb1346"])) {
     const a = run("f5x_reach_10000_sb1346").excluded_places.counties as Record<string, Json>, b = run("official_sb1346").excluded_places.counties as Record<string, Json>;
     const bad = Object.entries(b).filter(([g, x]) => (a[g]?.lots_reached ?? 1) > x.lots_reached + 1e-9).map(([g]) => g);
     record(L, "with --exclude-places, each county's reach is at most the place-only reach (nesting)", !bad.length, bad.join(", ") || `${Object.keys(b).length} counties with places`);
   }
-  const t0 = run("f5_reach_hb2185_ds0_hb2185").excluded_places.reach_population.counties as Record<string, Json>;
-  const t5 = run("f5_reach_hb2185_ds0p5_hb2185").excluded_places.reach_population.counties as Record<string, Json>;
-  const half = Object.entries(t0).filter(([g, x]) => Math.abs((1 - t5[g]!.lots_reached_2_or_more) - 0.5 * (1 - x.lots_reached_2_or_more)) > 2e-4).map(([g]) => g);
-  record(L, "hb2185 at district share 0.5: each county's excluded lot share is half that at 0 (2-home tier, 4-decimal records)", !half.length, half.slice(0, 5).join(", "));
-  for (const id of ["f5_reach_hb2185_ds0_hb2185", "f5_reach_hb2185_ds0p5_hb2185"]) { generic(L, id, ["missing_middle_benchmark"]); same(L, `${id}: other scenarios unchanged (602(d) acts on missing middle only)`, id, "official_hb2185", others(["missing_middle_benchmark"])); }
-  chain(L, "hb2185: district share 0.5 never below share 0 (county, year, draw)", ["f5_reach_hb2185_ds0_hb2185", "f5_reach_hb2185_ds0p5_hb2185"], "missing_middle_benchmark", "le");
-  // districts outside every reached municipality get no homes in the scenarios the reach applies to
-  const d = run("f5_reach_20000_current");
-  const applies = d.excluded_places.applies_to as string[];
-  const bad: string[] = [];
-  for (const side of ["lower", "upper"]) for (const row of d.district_increments[side] as Json[]) for (const s of applies) {
-    const h = row.homes_added_five_year?.[s]; if (h && h.reached === false && (h.homes_added_five_year?.p90 ?? 0) > 0) bad.push(`${side} ${row.district} ${s}`);
+  if (need(L, "hb2185 district share", ["f5_reach_hb2185_ds0_hb2185", "f5x_reach_hb2185_ds0p5_hb2185"])) {
+    const t0 = run("f5_reach_hb2185_ds0_hb2185").excluded_places.reach_population.counties as Record<string, Json>;
+    const t5 = run("f5x_reach_hb2185_ds0p5_hb2185").excluded_places.reach_population.counties as Record<string, Json>;
+    const half = Object.entries(t0).filter(([g, x]) => Math.abs((1 - t5[g]!.lots_reached_2_or_more) - 0.5 * (1 - x.lots_reached_2_or_more)) > 2e-4).map(([g]) => g);
+    record(L, "hb2185 at district share 0.5: each county's excluded lot share is half that at 0 (2-home tier, 4-decimal records)", !half.length, half.slice(0, 5).join(", "));
+    for (const id of ["f5_reach_hb2185_ds0_hb2185", "f5x_reach_hb2185_ds0p5_hb2185"]) { generic(L, id, ["missing_middle_benchmark"]); same(L, `${id}: other scenarios unchanged (602(d) acts on missing middle only)`, id, "official_hb2185", others(["missing_middle_benchmark"])); }
+    chain(L, "hb2185: district share 0.5 never below share 0 (county, year, draw)", ["f5_reach_hb2185_ds0_hb2185", "f5x_reach_hb2185_ds0p5_hb2185"], "missing_middle_benchmark", "le");
   }
-  record(L, "20,000: districts not reached show 0 homes", !bad.length, bad.slice(0, 5).join(", "));
-  generic(L, "f5_reach_counties_example_current", ["missing_middle_benchmark"]);
+  // District check 6: the districts whose 2020 populated blocks all lie in excluded municipalities (from the frozen
+  // block to county-subdivision map and the block assignment) must be exactly the run's districts_not_reached.
+  const districtsWhollyExcluded = async (codes: Set<string>) => {
+    const { parquetReadObjects, asyncBufferFromFile } = await import("hyparquet");
+    const bc = await parquetReadObjects({ file: await asyncBufferFromFile("data/frozen/census_cousub_reach/block_cousub_pa.parquet") }) as { block: string; cousub: string }[];
+    const cousubOf = new Map(bc.map((r) => [r.block, r.block.slice(0, 5) + r.cousub]));
+    const rows = await parquetReadObjects({ file: await asyncBufferFromFile("data/processed/districts/sld_block_assignment.parquet"), columns: ["block", "state_fips", "pop", "sldu_district", "sldl_district"] }) as { block: string; state_fips: string; pop: number | bigint; sldu_district: string | null; sldl_district: string | null }[];
+    const out: Record<"lower" | "upper", Set<string>> = { lower: new Set(), upper: new Set() };
+    for (const [ch, col] of [["upper", "sldu_district"], ["lower", "sldl_district"]] as const) {
+      const all = new Map<string, boolean>();
+      for (const r of rows) {
+        if (r.state_fips !== "42" || !(Number(r.pop) > 0) || !r[col]) continue;
+        const inside = codes.has(cousubOf.get(r.block) ?? "");
+        all.set(r[col]!, (all.get(r[col]!) ?? true) && inside);
+      }
+      for (const [d, w] of all) if (w) out[ch].add(d);
+    }
+    return out;
+  };
+  for (const [id, scenarios, codesOf] of [["f5_reach_20000_current", ["missing_middle_benchmark", "parking_benchmark", "fee_benchmark", "adu_benchmark"], (d: Json) => d.excluded_places.reach_population.excluded_county_subdivisions as string[]],
+    ["f5_reach_hb2185_ds0_hb2185", ["missing_middle_benchmark"], (d: Json) => d.district_increments.hb2185_tiers_district_excluded_county_subdivisions as string[]]] as const) {
+    if (!need(L, `${id}: districts wholly outside the reach`, [id])) continue;
+    const d = run(id), codes = codesOf(d);
+    if (!codes) { record(L, `${id}: districts wholly in excluded municipalities equal districts_not_reached`, false, "the run lists no excluded county subdivisions"); continue; }
+    const want = await districtsWhollyExcluded(new Set(codes));
+    const nr = d.district_increments.checks.districts_not_reached as Record<string, string[]>;
+    for (const s of scenarios) for (const ch of ["lower", "upper"] as const) {
+      const got = new Set(nr[`${ch}:${s}`] ?? []), w = want[ch];
+      const missing = [...w].filter((x) => !got.has(x)), extra = [...got].filter((x) => !w.has(x));
+      record(L, `${id}: ${ch} districts wholly in excluded municipalities = districts_not_reached, ${s}`, !missing.length && !extra.length, `${w.size} expected${missing.length ? `; not listed: ${missing.slice(0, 8).join(", ")}` : ""}${extra.length ? `; listed but not wholly excluded: ${extra.slice(0, 8).join(", ")}` : ""}`);
+    }
+  }
+  if (need(L, "counties example", ["f5x_reach_counties_example_current"])) generic(L, "f5x_reach_counties_example_current", ["missing_middle_benchmark"]);
 }
 
 // ------------------------------------------------------------------------------------------------ E by_right, design_standards
 {
   const L = "by_right / design_standards";
-  const bases: [string, string, string[]][] = [["middle", "official_current", ["missing_middle_benchmark", "adu_benchmark"]], ["hb2185", "official_hb2185", ["missing_middle_benchmark"]],
-    ["hb2186_detached", "official_current", ["adu_benchmark"]], ["sb1346_detached", "official_sb1346", ["adu_benchmark"]]];
+  // The middle runs also serve HB 2186's detached ADUs (no ADU flags); every base checks both ADU and missing middle.
+  const bases: [string, string, string[]][] = [["middle", "official_current", ["missing_middle_benchmark", "adu_benchmark"]], ["hb2185", "official_hb2185", ["missing_middle_benchmark", "adu_benchmark"]],
+    ["sb1346_detached", "official_sb1346", ["adu_benchmark", "missing_middle_benchmark"]]];
   for (const [base, off, names] of bases) {
     const odds = ["0p5", "0p6", "0p7", "0p8", "0p875", "0p95"].map((o) => `f5_hearing_${o}_${base}`);
     const prem = ["0", "0p02", "0p035", "0p05", "0p08"].map((x) => `f5_local_review_${x}_${base}`);
+    if (!need(L, `${base}: process runs`, [off, ...odds, ...prem])) continue;
     for (const id of [...odds, ...prem]) generic(L, id, names);
     for (const n of names) {
       for (const id of odds) { const r = order(cube(id, n)!, cube(off, n)!, "le"); record(L, `${id}: hearing <= by right, ${n}`, r.pass, r.detail); }
@@ -229,11 +294,16 @@ for (const id of ["official_current", "official_hb2186", "official_sb1346", "off
       record(L, `${id}: current-law ADUs identical to the official run`, JSON.stringify(a) === JSON.stringify(b), `${JSON.stringify(a)} vs ${JSON.stringify(b)}`);
     }
   }
-  if (has("f5x_hearing_neutral_middle")) same(L, "odds 1, extra months 0, deterrence 0 equals by right (middle and detached ADUs)", "f5x_hearing_neutral_middle", "official_current", ["missing_middle_benchmark", "adu_benchmark"]);
-  if (has("f5x_hearing_neutral_hb2185")) same(L, "odds 1, extra months 0, deterrence 0 equals by right (HB 2185)", "f5x_hearing_neutral_hb2185", "official_hb2185", ["missing_middle_benchmark"]);
-  if (has("f5x_review_neutral_middle")) same(L, "local review with premium 0 and time share 0 equals objective (middle and detached ADUs)", "f5x_review_neutral_middle", "official_current", ["missing_middle_benchmark", "adu_benchmark"]);
-  if (has("f5x_review_neutral_hb2185")) same(L, "local review with premium 0 and time share 0 equals objective (HB 2185)", "f5x_review_neutral_hb2185", "official_hb2185", ["missing_middle_benchmark"]);
-  if (has("f5x_repeat_hearing_0p7_middle")) same(L, "same seed gives identical results (hearing 0.7, run twice)", "f5_hearing_0p7_middle", "f5x_repeat_hearing_0p7_middle", ["missing_middle_benchmark", "adu_benchmark"]);
+  if (need(L, "neutral hearing (middle)", ["f5x_hearing_neutral_middle"])) same(L, "odds 1, extra months 0, deterrence 0 equals by right (middle and detached ADUs)", "f5x_hearing_neutral_middle", "official_current", ["missing_middle_benchmark", "adu_benchmark"]);
+  if (need(L, "neutral hearing (HB 2185)", ["f5x_hearing_neutral_hb2185"])) same(L, "odds 1, extra months 0, deterrence 0 equals by right (HB 2185)", "f5x_hearing_neutral_hb2185", "official_hb2185", ["missing_middle_benchmark"]);
+  if (need(L, "neutral review (middle)", ["f5x_review_neutral_middle"])) same(L, "local review with premium 0 and time share 0 equals objective (middle and detached ADUs)", "f5x_review_neutral_middle", "official_current", ["missing_middle_benchmark", "adu_benchmark"]);
+  if (need(L, "neutral review (HB 2185)", ["f5x_review_neutral_hb2185"])) same(L, "local review with premium 0 and time share 0 equals objective (HB 2185)", "f5x_review_neutral_hb2185", "official_hb2185", ["missing_middle_benchmark"]);
+  // E check 5: the E-083 covered draws (SB 1346's clock run) identical to the official run under either lever
+  for (const id of ["f5_hearing_0p8_sb1346_detached", "f5_local_review_0p05_sb1346_detached"]) if (need(L, `${id}: covered draws`, [id, "official_sb1346"])) {
+    const a = cube(id, "adu_covered"), b = cube("official_sb1346", "adu_covered");
+    record(L, `${id}: E-083 covered ADU draws identical to the official run`, !!(a && b) && equal(a!, b!).pass, a && b ? equal(a, b).detail : "covered draws missing");
+  }
+  if (need(L, "repeat run", ["f5x_repeat_hearing_0p7_middle"])) same(L, "same seed gives identical results (hearing 0.7, run twice)", "f5_hearing_0p7_middle", "f5x_repeat_hearing_0p7_middle", ["missing_middle_benchmark", "adu_benchmark"]);
 }
 
 // ------------------------------------------------------------------------------------------------ F setbacks, max_stories
@@ -243,6 +313,9 @@ for (const id of ["official_current", "official_hb2186", "official_sb1346", "off
     const ids = [`official_${b}`, `f5_setbacks_bill_4ft_${b}`, `f5_setbacks_none_${b}`];
     for (const id of ids.slice(1)) { generic(L, id, ["adu_all_types", "adu_benchmark"]); same(L, `${id}: other scenarios unchanged`, id, `official_${b}`, ["missing_middle_benchmark", "parking_benchmark", "tod_benchmark", "fee_benchmark"]); }
     for (const n of ["adu_all_types", "adu_benchmark"]) chain(L, `${b}: local <= bill 4 ft <= none, ${n} (county, year, draw)`, ids, n, "le");
+    const ref = ids.map((id) => run(id).lever_settings?.california_reference_room_share);
+    record(L, `${b}: California's reference room share equal in every setting`, ref.every((x) => x !== undefined && x === ref[0]), ref.join(", "));
+    for (const id of ids.slice(1)) { const c = scen(run(id), "adu_benchmark")!.setbacks?.checks; record(L, `${id}: room share x g never above 1`, c?.room_share_times_g_at_most_1 === true, String(c?.room_share_times_g_at_most_1)); }
   }
   const M = "max_stories";
   for (const b of ["middle", "hb2185"]) {
@@ -252,10 +325,14 @@ for (const id of ["official_current", "official_hb2186", "official_sb1346", "off
     chain(M, `${b}: missing-middle homes non-decreasing in stories 1 <= 2 <= 3 <= 4 (county, year, draw; mandatory)`, ids, "missing_middle_benchmark", "le");
     const ms = scen(run(`f5_max_stories_4_${b}`), "missing_middle_benchmark")!.max_stories;
     record(M, `${b}: taller form's cost factor above 1 and share of projects using the height in [0, 1]`, ms?.taller_form_cost_factor?.p10 >= 1 && Object.values(ms?.share_of_projects_using_the_extra_height_by_density_class ?? {}).every((q: any) => q.p10 >= 0 && q.p90 <= 1), JSON.stringify(ms?.taller_form_cost_factor));
+    for (const n of [1, 2, 4]) {
+      const c = scen(run(`f5_max_stories_${n}_${b}`), "missing_middle_benchmark")!.max_stories?.checks ?? {};
+      for (const k of ["taller_form_cost_factor_exact", "homes_per_project_at_most_max_units", "homes_per_project_non_decreasing_1_to_4"]) record(M, `f5_max_stories_${n}_${b}: ${k}`, c[k] === true, String(c[k]));
+    }
     const ms2 = scen(run(`f5_max_stories_2_${b}`), "missing_middle_benchmark")!.max_stories;
     record(M, `${b}: no cost factor or share at 3 stories or fewer`, !ms2?.taller_form_cost_factor, "");
   }
-  if (has("f5x_repeat_max_stories_4_middle")) same(M, "same seed gives identical results (4 stories, run twice)", "f5_max_stories_4_middle", "f5x_repeat_max_stories_4_middle", ["missing_middle_benchmark"]);
+  if (need(M, "repeat run", ["f5x_repeat_max_stories_4_middle"])) same(M, "same seed gives identical results (4 stories, run twice)", "f5_max_stories_4_middle", "f5x_repeat_max_stories_4_middle", ["missing_middle_benchmark"]);
 }
 
 // ------------------------------------------------------------------------------------------------ G parking_per_home
@@ -267,7 +344,7 @@ for (const id of ["official_current", "official_hb2186", "official_sb1346", "off
   for (const id of h.slice(1)) { generic(L, id, ["missing_middle_benchmark"]); same(L, `${id}: other scenarios unchanged`, id, "official_hb2185", others(["missing_middle_benchmark", "parking_benchmark"])); }
   const z = allZero(cube("f5_parking_cap_2_parking", "parking_benchmark")!);
   record(L, "cap 2 gives 0 parking homes in every county, year and draw", z.pass, z.detail);
-  if (has("mm_u4_required")) same(L, "cap 2 on the HB 2185 market-parking run equals the minimums-kept run", "f5_parking_cap_2_hb2185", "mm_u4_required", ["missing_middle_benchmark"]);
+  if (need(L, "minimums-kept run", ["mm_u4_required"])) same(L, "cap 2 on the HB 2185 market-parking run equals the minimums-kept run", "f5_parking_cap_2_hb2185", "mm_u4_required", ["missing_middle_benchmark"]);
   chain(L, "parking homes non-increasing in the cap 0 >= 0.5 >= 1 >= 2 (county, year, draw)", p, "parking_benchmark", "ge");
   chain(L, "HB 2185 missing middle non-increasing in the cap (county, year, draw)", h, "missing_middle_benchmark", "ge");
   const sp = p.map((id) => { const s = scen(run(id), "parking_benchmark")!; return { id, built: s.spaces_built_anyway_per_home, req: s.spaces_required_per_home }; });
@@ -292,9 +369,15 @@ for (const id of ["official_current", "official_hb2186", "official_sb1346", "off
     const conv = Object.keys(p1).filter((k) => /conversion/.test(k));
     record(L, `${b}: conversions at setting 2 equal setting 1's (they cannot repeat on a lot)`, conv.length > 0 && conv.every((k) => JSON.stringify(p1[k]) === JSON.stringify(p2[k])), conv.map((k) => `${k} ${JSON.stringify(p2[k])}`).join("; "));
   }
-  if (has("f5x_adu2_rate0_hb2186")) same(L, "setting 2 with second-unit rate 0 equals setting 1", "f5x_adu2_rate0_hb2186", "official_hb2186", ["adu_all_types", "adu_benchmark"]);
-  if (has("f5x_adu2_ca1_hb2186")) same(L, "setting 2 with California's second-unit share 1 equals setting 1", "f5x_adu2_ca1_hb2186", "official_hb2186", ["adu_all_types", "adu_benchmark"]);
-  if (has("f5x_owner_adopt0_hb2186")) same(L, "may require with adopting share 0 equals barred", "f5x_owner_adopt0_hb2186", "official_hb2186", ["adu_all_types", "adu_benchmark"]);
+  for (const b of ["hb2186", "sb1346"]) {
+    const c = run(`f5_adu_per_lot_2_${b}`).adu_all_types_scenario ? scen(run(`f5_adu_per_lot_2_${b}`), "adu_benchmark")!.adu_rules?.checks : undefined;
+    for (const k of ["detached_and_attached_at_most_2_x_lots_with_room", "conversions_at_most_eligible_lots"]) record(L, `${b}: ${k}`, c?.[k] === true, String(c?.[k]));
+    const law = (id: string) => scen(run(id), "adu_benchmark")!.current_law_alone_five_year;
+    record(L, `${b}: setting 0 keeps current-law ADUs at setting 1's`, JSON.stringify(law(`f5_adu_per_lot_0_${b}`)) === JSON.stringify(law(`official_${b}`)), `${JSON.stringify(law(`f5_adu_per_lot_0_${b}`))} vs ${JSON.stringify(law(`official_${b}`))}`);
+  }
+  if (need(L, "second-unit rate 0", ["f5x_adu2_rate0_hb2186"])) same(L, "setting 2 with second-unit rate 0 equals setting 1", "f5x_adu2_rate0_hb2186", "official_hb2186", ["adu_all_types", "adu_benchmark"]);
+  if (need(L, "California share 1", ["f5x_adu2_ca1_hb2186"])) same(L, "setting 2 with California's second-unit share 1 equals setting 1", "f5x_adu2_ca1_hb2186", "official_hb2186", ["adu_all_types", "adu_benchmark"]);
+  if (need(L, "adopting share 0", ["f5x_owner_adopt0_hb2186"])) same(L, "may require with adopting share 0 equals barred", "f5x_owner_adopt0_hb2186", "official_hb2186", ["adu_all_types", "adu_benchmark"]);
 }
 
 // ------------------------------------------------------------------------------------------------ fee_amount
@@ -303,6 +386,17 @@ for (const id of ["official_current", "official_hb2186", "official_sb1346", "off
   const ids = ["f5_fee_amount_0", "f5_fee_amount_10000", "f5_fee_amount_25000", "f5_fee_amount_37500", "official_current", "f5_fee_amount_62500", "f5_fee_amount_75000", "f5_fee_amount_87500", "f5_fee_amount_100000"];
   for (const id of ids) if (id !== "official_current") { generic(L, id, ["fee_benchmark"]); same(L, `${id}: other scenarios unchanged`, id, "official_current", others(["fee_benchmark"])); }
   const z = allZero(cube("f5_fee_amount_0", "fee_benchmark")!); record(L, "$0 gives zero increment", z.pass, z.detail);
+  // Published comparison K1 (short run) at each grid setting: the implied output response per 1% cost cut, under the
+  // rule (central: the run's central-input value; band: P10 to P90 over the draws). $0 has no cut, so nothing to compare.
+  for (const id of ids.filter((x) => x !== "f5_fee_amount_0")) {
+    const f = scen(run(id), "fee_benchmark")!;
+    const band = f.implied_output_response_per_1pct_cost_cut, central = f.central_input_diagnostics?.implied_output_response_per_1pct_cost_cut;
+    if (!band || central === undefined) { record(L, `${id}: K1 inputs present`, false, "no implied response in the run"); continue; }
+    const c = comparison(central, [band.p10, band.p90], K1);
+    comparisons.push({ key: "K1", lever: L, run: id, quantity: "% more homes per 1% cut in development cost", central, p10: band.p10, p50: band.p50, p90: band.p90, ...c });
+  }
+  const k1 = comparisons.filter((c) => c.key === "K1");
+  record(L, "published comparison K1 at each grid setting (rule recorded; sets the lever's evidence label)", true, k1.map((c) => `${c.run} ${c.pass ? "passes" : "fails"}: central ${c.central}, band ${c.p10} to ${c.p90}${c.pass ? "" : ` (${c.reasons.join("; ")})`}`).join(" | "));
   chain(L, "non-decreasing in the fee level at the official cut share (county, year, draw)", ids, "fee_benchmark", "le");
 }
 
@@ -324,7 +418,7 @@ function emu(lever: string, scenario: string, lo: [string, number], hi: [string,
   const countyFails = Object.entries(F0).filter(([g, f]) => f.p90 > 10 && Math.abs(L0[g]!.p50 + (H0[g]!.p50 - L0[g]!.p50) * t - f.p50) > 0.2 * (f.p90 - f.p10) + 1e-9).map(([g]) => g);
   emulator.push({ lever, scenario, held_out: held[0], value: held[1], between: [lo[0], hi[0]], state_full: full, state_estimate: est.map((x) => Math.round(x)), state_abs_error: stateErr.map((x) => Math.round(x)), state_threshold: Math.round(0.1 * width), state_pass: statePass, counties_failing: countyFails, pass: statePass && !countyFails.length });
 }
-for (const [base, n] of [["middle", "missing_middle_benchmark"], ["hb2185", "missing_middle_benchmark"], ["hb2186_detached", "adu_benchmark"], ["sb1346_detached", "adu_benchmark"]] as const) {
+for (const [base, n] of [["middle", "missing_middle_benchmark"], ["hb2185", "missing_middle_benchmark"], ["middle", "adu_benchmark"], ["sb1346_detached", "adu_benchmark"]] as const) {
   emu("relief_odds", n, [`f5_hearing_0p5_${base}`, 0.5], [`f5_hearing_0p7_${base}`, 0.7], [`f5_hearing_0p6_${base}`, 0.6]);
   emu("relief_odds", n, [`f5_hearing_0p8_${base}`, 0.8], [`f5_hearing_0p95_${base}`, 0.95], [`f5_hearing_0p875_${base}`, 0.875]);
   emu("design_premium", n, [`f5_local_review_0p02_${base}`, 0.02], [`f5_local_review_0p05_${base}`, 0.05], [`f5_local_review_0p035_${base}`, 0.035]);
@@ -349,10 +443,10 @@ for (const n of [4, 5, 6]) table.push({ lever: "single_stair", setting: `${n} st
 for (const n of [3000, 5000, 10000]) { const t = table.find((x) => x.run === `f5_min_lot_size_${n}`); if (!t) table.push({ lever: "min_lot_size", setting: `${n} sq ft`, run: `f5_min_lot_size_${n}`, scenario: "lot_size_cap_scenario", statewide_five_year: run(`f5_min_lot_size_${n}`).lot_size_cap_scenario.increment_vs_baseline.five_year_total }); }
 for (const c of ["0 official", "0p5", "1", "2"]) { row("parking_per_home", `${c.replace("p", ".")} (parking)`, c.startsWith("0 ") ? "official_current" : `f5_parking_cap_${c}_parking`, "parking_benchmark"); row("parking_per_home", `${c.replace("p", ".")} (HB 2185)`, c.startsWith("0 ") ? "official_hb2185" : `f5_parking_cap_${c}_hb2185`, "missing_middle_benchmark"); }
 for (const x of [0, 10000, 25000, 37500, 50000, 62500, 75000, 87500, 100000]) row("fee_amount", `$${x.toLocaleString("en-US")}${x === 50000 ? " official" : ""}`, x === 50000 ? "official_current" : `f5_fee_amount_${x}`, "fee_benchmark");
-for (const [b, names] of [["current", ["missing_middle_benchmark", "parking_benchmark", "fee_benchmark", "adu_benchmark"]], ["hb2186", ["adu_all_types"]], ["hb2185", ["missing_middle_benchmark"]]] as const) for (const n of names) for (const s of ["statewide", "5000", "10000", "20000"]) row("reach_population", `${s} (${b}, ${n})`, s === "statewide" ? (b === "current" ? "official_current" : `official_${b}`) : `f5_reach_${s}_${b}`, n);
-row("reach_population", "hb2185 tiers (district share 0)", "f5_reach_hb2185_ds0_hb2185", "missing_middle_benchmark"); row("reach_population", "hb2185 tiers (district share 0.5, sensitivity)", "f5_reach_hb2185_ds0p5_hb2185", "missing_middle_benchmark");
+for (const [b, names] of [["current", ["missing_middle_benchmark", "parking_benchmark", "fee_benchmark", "adu_benchmark"]], ["hb2186", ["adu_all_types"]], ["sb1346", ["adu_all_types"]], ["hb2185", ["missing_middle_benchmark"]]] as const) for (const n of names) for (const s of ["statewide", "5000", "10000", "20000"]) row("reach_population", `${s} (${b}, ${n})`, s === "statewide" ? (b === "current" ? "official_current" : `official_${b}`) : `f5_reach_${s}_${b}`, n);
+row("reach_population", "hb2185 tiers (district share 0)", "f5_reach_hb2185_ds0_hb2185", "missing_middle_benchmark"); row("reach_population", "hb2185 tiers (district share 0.5, sensitivity)", "f5x_reach_hb2185_ds0p5_hb2185", "missing_middle_benchmark");
 for (const x of ["rail", "10", "15", "20", "30"]) row("tod_frequency", x === "15" ? "15 minutes official" : x === "rail" ? "rail only" : `${x} minutes`, x === "15" ? "official_current" : `f5_tod_stops_${x}`, "tod_benchmark");
-for (const [base, off, n] of [["middle", "official_current", "missing_middle_benchmark"], ["hb2185", "official_hb2185", "missing_middle_benchmark"], ["hb2186_detached", "official_current", "adu_benchmark"], ["sb1346_detached", "official_sb1346", "adu_benchmark"]] as const) {
+for (const [base, off, n] of [["middle", "official_current", "missing_middle_benchmark"], ["hb2185", "official_hb2185", "missing_middle_benchmark"], ["middle", "official_current", "adu_benchmark"], ["sb1346_detached", "official_sb1346", "adu_benchmark"]] as const) {
   row("by_right", `by right official (${base})`, off, n);
   for (const o of ["0p5", "0p6", "0p7", "0p8", "0p875", "0p95"]) row("by_right", `hearing, odds ${o.replace("p", ".")} (${base})`, `f5_hearing_${o}_${base}`, n);
   row("design_standards", `objective official (${base})`, off, n);
@@ -360,7 +454,7 @@ for (const [base, off, n] of [["middle", "official_current", "missing_middle_ben
 }
 
 const failed = results.filter((r) => !r.pass);
-const out = { decision: "D-387", what: "full-run checks of the F5 levers, written before the lever results were read; a failure is reported, never tuned", runs: RUNS, checks: results.length, failed: failed.length, failures: failed, results, emulator, lever_table: table };
+const out = { decision: "D-387", comparisons, what: "full-run checks of the F5 levers, written before the lever results were read; a failure is reported, never tuned", runs: RUNS, checks: results.length, failed: failed.length, failures: failed, results, emulator, lever_table: table };
 mkdirSync(dirname(values.out!), { recursive: true });
 writeFileSync(values.out!, JSON.stringify(out, null, 1) + "\n");
 console.log(`d387 checks: ${results.length} checks, ${failed.length} failed`);

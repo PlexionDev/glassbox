@@ -1,53 +1,67 @@
 /**
- * D-387: the F5 levers in the app's lever library: a stored run is found for each discrete setting, a run made before
- * D-387 counts as official on the new levers, a hearing or local review on every ADU type is refused (the shared lot
- * ledger carries no odds or review split), a gated slider shows no straight line unless its emulator checks passed,
- * and the reproduce command carries each lever's flag only away from its official value.
+ * D-387: the F5 levers in the app's lever library, on the real lever extract: app/scripts/build-levers.ts run on the
+ * stored lever grid (GLASSBOX_LEVER_RUNS=<outputs dir holding levers/<id>/run_42.json>; skipped when absent, since the
+ * stored runs are git-ignored). Before the freeze-5 regeneration the runs carry the new model code hash, so the build's
+ * published-figure guards are off (checkPublished false); every other guard of the build runs. The reproduce command
+ * test needs no runs.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { F5_OFFICIAL, LEVER_RUN_SETTINGS, PROCESS_DETACHED, commandFor, findRun, resolveLevers, type LeverBlock, type LeversFile } from "../../app/lib/levers.ts";
-import { ALL_RUNS, F5_GRID, F5_HELD_OUT } from "../../app/scripts/lever-grid.ts";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { F5_OFFICIAL, LEVER_RUN_SETTINGS, PROCESS_DETACHED, commandFor, resolveLevers, type LeversFile, type Q, type Settings } from "../../app/lib/levers.ts";
+import { ALL_RUNS, CHECK_RUNS, F5_GRID, F5_HELD_OUT } from "../../app/scripts/lever-grid.ts";
 
-const block = (): LeverBlock => ({ state: { added_by_year: {}, with_policy_by_year: {}, added_five_year: { typical: { run: "x", ptr: "/", q: [1, 2, 3] } }, with_policy_five_year: {} }, counties: {}, districts: { house: {}, senate: {} } });
-const file = (ids: string[], scen: Record<string, string[]>): LeversFile => ({
-  schema_version: "t", about: "t", decision: "t", model_code_sha256: "t", draws: 5000, grid: ids, held_out: [], official: [],
-  runs: Object.fromEntries(ids.map((id) => [id, { path: id, run_id: id, sha256: "", command: "", held_out: false, settings: LEVER_RUN_SETTINGS[id]! }])),
-  blocks: Object.fromEntries(ids.map((id) => [id, Object.fromEntries((scen[id] ?? []).map((s) => [s, block()]))])), emulator: {},
-});
+const RUNS = process.env.GLASSBOX_LEVER_RUNS;
+const have = !!RUNS && existsSync(join(RUNS, "levers", "official_current", "run_42.json"));
+const skip = have ? false : "stored F5 lever runs not present (GLASSBOX_LEVER_RUNS)";
+let built: LeversFile | undefined;
+const lv = async () => (built ??= (await import("../../app/scripts/build-levers.ts")).buildLevers(RUNS!, { checkPublished: false }));
+type T = { p10: number; p50: number; p90: number };
+const stateOf = (id: string, scenario: string): Q => {
+  const d = JSON.parse(readFileSync(join(RUNS!, "levers", id, "run_42.json"), "utf8")) as { scenarios: { scenario: string; increment_vs_baseline: { five_year_total: T } }[]; adu_all_types_scenario?: { increment_vs_baseline: { five_year_total: T } } };
+  const t = scenario === "adu_all_types" ? d.adu_all_types_scenario!.increment_vs_baseline.five_year_total : d.scenarios.find((x) => x.scenario === scenario)!.increment_vs_baseline.five_year_total;
+  return [t.p10, t.p50, t.p90];
+};
 
-test("every F5 grid and held-out run has recorded settings and a unique id", () => {
+test("every F5 grid and held-out run has recorded settings; check-only runs have none and are not in the app's runs", () => {
   for (const r of [...F5_GRID, ...F5_HELD_OUT]) assert.ok(LEVER_RUN_SETTINGS[r.id], r.id);
+  for (const r of CHECK_RUNS) { assert.equal(LEVER_RUN_SETTINGS[r.id], undefined, r.id); assert.ok(!ALL_RUNS.some((x) => x.id === r.id), r.id); }
   assert.equal(new Set(ALL_RUNS.map((r) => r.id)).size, ALL_RUNS.length);
+  // no two app runs share a base and settings (the detached HB 2186 runs are the middle runs)
+  const keys = [...F5_GRID, ...F5_HELD_OUT].map((r) => r.flags.join(" "));
+  assert.equal(new Set(keys).size, keys.length);
 });
 
-test("discrete settings find their stored run; runs made before D-387 count as official on the new levers", () => {
-  const f = file(["official_current", "official_hb2185", "f5_parking_cap_1_parking", "f5_parking_cap_1_hb2185", "f5_max_stories_4_middle", "f5_tod_stops_30"],
-    { f5_parking_cap_1_parking: ["parking_benchmark"], f5_parking_cap_1_hb2185: ["missing_middle_benchmark"], f5_max_stories_4_middle: ["missing_middle_benchmark"], f5_tod_stops_30: ["tod_benchmark"] });
-  const p = resolveLevers(f, "hb2155", { parking_per_home: "1" });
-  assert.equal(p.kind, "exact"); if (p.kind === "exact") assert.equal(p.run, "f5_parking_cap_1_parking");
-  const h = resolveLevers(f, "hb2185", { parking_per_home: "1" });
-  assert.equal(h.kind, "exact"); if (h.kind === "exact") assert.equal(h.run, "f5_parking_cap_1_hb2185");
-  const m = resolveLevers(f, "middle", { max_stories: "4" });
-  assert.equal(m.kind, "exact"); if (m.kind === "exact") assert.equal(m.run, "f5_max_stories_4_middle");
-  assert.equal(findRun(f, "mm", { homes_per_lot: 6, mm_parking: "required", max_stories: F5_OFFICIAL.max_stories }), "official_current");
-  const t = resolveLevers(f, "tod", { tod_frequency: "30" });
-  assert.equal(t.kind, "exact");
+test("each discrete setting resolves to its stored run, whose state figure is the one shown", { skip }, async () => {
+  const f = await lv();
+  const cases: [string, Settings, string, string][] = [
+    ["hb2186", { adu_per_lot: "2" }, "f5_adu_per_lot_2_hb2186", "adu_all_types"], ["sb1346", { owner_occupancy: "may_require" }, "f5_owner_may_require_sb1346", "adu_all_types"],
+    ["hb2186", { setbacks: "none" }, "f5_setbacks_none_hb2186", "adu_all_types"], ["middle", { max_stories: "2" }, "f5_max_stories_2_middle", "missing_middle_benchmark"],
+    ["hb2185", { max_stories: "1" }, "f5_max_stories_1_hb2185", "missing_middle_benchmark"], ["hb2155", { parking_per_home: "1" }, "f5_parking_cap_1_parking", "parking_benchmark"],
+    ["hb2185", { parking_per_home: "2" }, "f5_parking_cap_2_hb2185", "missing_middle_benchmark"], ["tod", { tod_frequency: "30" }, "f5_tod_stops_30", "tod_benchmark"],
+    ["middle", { reach_population: "10000" }, "f5_reach_10000_current", "missing_middle_benchmark"], ["hb2155", { reach_population: "5000" }, "f5_reach_5000_current", "parking_benchmark"],
+    ["sb1346", { reach_population: "20000" }, "f5_reach_20000_sb1346", "adu_all_types"], ["hb2185", { reach_population: "hb2185" }, "f5_reach_hb2185_ds0_hb2185", "missing_middle_benchmark"],
+    ["middle", { by_right: "hearing", relief_odds: 0.7 }, "f5_hearing_0p7_middle", "missing_middle_benchmark"],
+    ["hb2186", { by_right: "hearing", relief_odds: 0.7, adu_types: "detached" }, "f5_hearing_0p7_middle", "adu_benchmark"],
+    ["sb1346", { design_standards: "local_review", design_premium: 0.05, adu_types: "detached" }, "f5_local_review_0p05_sb1346_detached", "adu_benchmark"],
+    ["fees", { fee_amount: 75000 }, "f5_fee_amount_75000", "fee_benchmark"],
+  ];
+  for (const [p, s, id, scen] of cases) {
+    const r = resolveLevers(f, p as "hb2186", s);
+    assert.equal(r.kind, "exact", `${p} ${JSON.stringify(s)}`);
+    if (r.kind !== "exact") continue;
+    assert.equal(r.run, id, `${p} ${JSON.stringify(s)}`);
+    assert.deepEqual(r.block.state.added_five_year.typical!.q, stateOf(id, scen), `${p} ${JSON.stringify(s)}: the figure shown is the run's`);
+  }
 });
 
-test("a hearing or local review on every ADU type is refused; on detached ADUs it resolves", () => {
-  const f = file(["official_current", "f5_hearing_0p7_hb2186_detached"], { f5_hearing_0p7_hb2186_detached: ["adu_benchmark"] });
-  const all = resolveLevers(f, "hb2186", { by_right: "hearing", relief_odds: 0.7 });
-  assert.deepEqual(all, { kind: "none", reason: PROCESS_DETACHED });
-  const det = resolveLevers(f, "hb2186", { by_right: "hearing", relief_odds: 0.7, adu_types: "detached" });
-  assert.equal(det.kind, "exact");
-});
-
-test("a gated slider shows no straight line unless its emulator checks passed", () => {
-  const f = file(["official_current", "f5_fee_amount_25000", "f5_fee_amount_75000"], { official_current: ["fee_benchmark"], f5_fee_amount_25000: ["fee_benchmark"], f5_fee_amount_75000: ["fee_benchmark"] });
-  assert.equal(resolveLevers(f, "fees", { fee_amount: 60000 }).kind, "none");
-  const g = { ...f, emulator: { fee_amount: { lever: "fee_amount", checks: [], max_abs_rel_error_state: [0, 0, 0] as [number, number, number], thresholds_pass: true } } } as LeversFile;
-  assert.equal(resolveLevers(g, "fees", { fee_amount: 60000 }).kind, "approximate");
+test("a hearing on every ADU type is refused; the tiers apply to HB 2185 only; a gated slider follows its emulator record", { skip }, async () => {
+  const f = await lv();
+  assert.deepEqual(resolveLevers(f, "hb2186", { by_right: "hearing", relief_odds: 0.7 }), { kind: "none", reason: PROCESS_DETACHED });
+  assert.equal(resolveLevers(f, "middle", { reach_population: "hb2185" }).kind, "none");
+  const pass = (f.emulator.fee_amount as { thresholds_pass?: boolean } | undefined)?.thresholds_pass === true;
+  assert.equal(resolveLevers(f, "fees", { fee_amount: 60000 }).kind, pass ? "approximate" : "none");
 });
 
 test("the reproduce command carries each lever's flag only away from official", () => {
@@ -59,4 +73,5 @@ test("the reproduce command carries each lever's flag only away from official", 
   assert.match(h, /--by-right hearing --relief-odds 0.6/);
   assert.doesNotMatch(h, /--adu-headline/);
   assert.match(commandFor("fees", { fee_amount: 75000 })!, /--set fee_baseline_per_unit_usd=75000/);
+  assert.doesNotMatch(commandFor("fees", { fee_amount: F5_OFFICIAL.fee_amount })!, /fee_baseline/);
 });

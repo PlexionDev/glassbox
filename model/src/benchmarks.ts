@@ -224,7 +224,7 @@ export interface ReferenceContext {
 }
 
 /** Eligible lots for draw d: lots × (room share ÷ reference room share), when both are known. */
-function lotsWithRoom(c: CountyContext, ref: ReferenceContext, d: number): number {
+export function lotsWithRoom(c: CountyContext, ref: ReferenceContext, d: number): number {
   const lots = c.eligibleLotsDraws?.[d] ?? c.sfDetached;
   const room = c.roomShareDraws?.[d];
   return room !== undefined && ref.roomShare ? lots * (room / ref.roomShare) : lots;
@@ -558,6 +558,8 @@ export function runAduBenchmark(args: {
         ? adoptionIncrement(ai, years.length)
         : aduPerLotIncrement(ai, years.length, args.aduPerLot, sf);
       const of = args.ownerFactor?.[ci]?.[d];
+      // Current law alone is what the current law allows, so at setting 0 (the bill allows none) it keeps setting 1's increment.
+      const incLaw = args.aduPerLot === 0 ? adoptionIncrement(ai, years.length) : inc;
       // D-385: the bill's increment under a hearing or local review; current law held at its by-right figure.
       let billInc: number[] | undefined;
       if (apA) {
@@ -574,7 +576,7 @@ export function runAduBenchmark(args: {
         L.rampYears[d] = ai.rampYears; L.substitution[d] = ai.substitutionShare; L.netNewUnits[d] = ai.netNewUnits; L.lawShare[d] = lawShare;
       }
       for (let h = 0; h < years.length; h++) {
-        lawAlone[d]! += inc[h]! * lawShare;
+        lawAlone[d]! += incLaw[h]! * lawShare;
         yd[h]![d] = billInc ? billInc[h]! : of === undefined ? inc[h]! * (1 - lawShare) : inc[h]! * (1 - lawShare) * of;
         if (covered) covered[ci]![h]![d] = inc[h]!;
         const g = subst[d]! < 1 ? yd[h]![d]! / (1 - subst[d]!) : 0, a = c.absorptionDraws?.[d] ?? 1;

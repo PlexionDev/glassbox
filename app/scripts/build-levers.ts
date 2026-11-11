@@ -24,7 +24,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseAnswers, type Economy } from "../lib/answers.ts";
-import { ALL_RUNS, GRID, HELD_OUT, OFFICIAL, ROOT, commandOf, runFile, type GridRun } from "./lever-grid.ts";
+import { ALL_RUNS, F5_GRID, F5_HELD_OUT, GRID, HELD_OUT, OFFICIAL, ROOT, commandOf, runFile, type GridRun } from "./lever-grid.ts";
 import { pointer } from "./build-workspace.ts";
 import { assertNoMaskedBundles } from "./no-inspection-check.ts";
 import { LEVER_RUN_SETTINGS, interpolate, type LeverBlock, type LeversFile, type LeverCite, type Q } from "../lib/levers.ts";
@@ -71,7 +71,10 @@ function officialOf(r: GridRun): string {
 /** Published bundle run each official lever run reproduces. */
 const PUBLISHED: Record<string, string> = { official_current: "current", official_hb2186: "hb2186", official_sb1346: "sb1346", official_hb2185: "hb2185" };
 
-export function buildLevers(outputsDir: string): LeversFile {
+/** `checkPublished` false (tests on a lever grid made before the freeze-5 regeneration only): skip the guards that the
+ *  runs carry the published runs' model code hash and reproduce the published figures; every other guard stays. */
+export function buildLevers(outputsDir: string, opts: { checkPublished?: boolean } = {}): LeversFile {
+  const checkPublished = opts.checkPublished ?? true;
   const a = parseAnswers(JSON.parse(readFileSync(join(ROOT, "app/public/bundles/pa/answers.json"), "utf8")));
   const ws = JSON.parse(readFileSync(join(ROOT, "app/public/bundles/pa/workspace.json"), "utf8")) as Json;
   const modelHash = a.runs.current!.model_code_sha256;
@@ -81,7 +84,7 @@ export function buildLevers(outputsDir: string): LeversFile {
     const rel = `levers/${r.id}/run_42.json`;
     const buf = readFileSync(runFile(outputsDir, r.id));
     const doc = JSON.parse(buf.toString("utf8")) as Json;
-    if ((doc.reproduce as Json).model_code_sha256 !== modelHash) throw new Error(`${rel}: model code hash is not the published runs' ${modelHash}`);
+    if (checkPublished && (doc.reproduce as Json).model_code_sha256 !== modelHash) throw new Error(`${rel}: model code hash is not the published runs' ${modelHash}`);
     if (!(doc.yearly_outputs as Json | undefined) || ((doc.yearly_outputs as Json).checks as Json)?.pass !== true) throw new Error(`${rel}: no passing yearly check block`);
     docs[r.id] = doc;
     runs[r.id] = { path: rel, run_id: String(doc.run_id), sha256: sha(buf), command: commandOf(r), held_out: !!r.heldOut, settings: LEVER_RUN_SETTINGS[r.id]! };
@@ -155,7 +158,7 @@ export function buildLevers(outputsDir: string): LeversFile {
     } else if (Array.isArray(x)) x.forEach(walk);
   };
   walk(ws);
-  for (const [id, key] of Object.entries(PUBLISHED)) {
+  for (const [id, key] of Object.entries(checkPublished ? PUBLISHED : {})) {
     let compared = 0;
     for (const c of wsCites.filter((w) => w.run === key)) {
       const mine = cite(id, c.ptr);
@@ -164,7 +167,7 @@ export function buildLevers(outputsDir: string): LeversFile {
     }
     if (compared === 0) throw new Error(`${id}: nothing compared with the published run ${key}`);
   }
-  for (const ch of a.choices) {
+  for (const ch of checkPublished ? a.choices : []) {
     const id = ch.run === "current" ? "official_current" : `official_${ch.run}`;
     const s = ch.scenario;
     const b = blocks[id]?.[s];
@@ -182,8 +185,8 @@ export function buildLevers(outputsDir: string): LeversFile {
     decision: "D-350",
     model_code_sha256: modelHash,
     draws: 5000,
-    grid: GRID.map((r) => r.id),
-    held_out: HELD_OUT.map((r) => r.id),
+    grid: [...GRID, ...F5_GRID].map((r) => r.id),
+    held_out: [...HELD_OUT, ...F5_HELD_OUT].map((r) => r.id),
     official: OFFICIAL.map((r) => r.id),
     runs, blocks,
     emulator: {},

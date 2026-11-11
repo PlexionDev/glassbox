@@ -160,7 +160,7 @@ export const APPROVAL_CLOCK_VARIANTS: Record<ApprovalClockVariant, ApprovalClock
     clockDays: 45, addThirdPartyMonths: false, coverage: "ga_site_permits",
   },
   pa_sb1346: {
-    label: "PROPOSAL — Pennsylvania SB 1346 (PN 1747, pending, not law), § 603.2(b): every ADU permit application on a lot with an existing single-family detached home deemed approved 14 days after a complete application (ADUs a current law already allows included); municipalities under the Planning Code",
+    label: "PROPOSAL: Pennsylvania SB 1346 (PN 1747, pending, not law), § 603.2(b): every ADU permit application on a lot with an existing single-family detached home deemed approved 14 days after a complete application (ADUs a current law already allows included); municipalities under the Planning Code",
     register: ["PA-SB1346-2025"], proposal: true, remedy: "deemed_approval", stage: "adu_permit",
     clockDays: 14, addThirdPartyMonths: false, coverage: "adu", aduScope: "covered",
     ownStateExclusions: { stateFips: "42", places: ["4260000:42101", "4261000:42003"], reason: "§ 603.2 amends the Municipalities Planning Code: the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel (bills/definitions/sb1346.json, clause jurisdiction; D-204)" },

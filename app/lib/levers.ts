@@ -92,7 +92,7 @@ const MM = (n: number, p: "required" | "none"): Settings => ({ homes_per_lot: n,
 const ADU = (size: number, reach: "covered" | "excluded", clock: "off" | "on"): Settings => ({ adu_min_size: size, adu_reach: reach, adu_clock: clock });
 /** The settings each stored run was made at (app/scripts/lever-grid.ts holds the flags). */
 export const LEVER_RUN_SETTINGS: Record<string, Settings> = {
-  official_current: { ...MM(6, "required"), fee_cut: 0.5, tod_radius: 0.5 },
+  official_current: { ...MM(6, "required"), fee_cut: 0.5, tod_radius: 0.5, fee_amount: 50000 },
   official_hb2186: ADU(600, "covered", "off"),
   official_sb1346: ADU(600, "excluded", "on"),
   official_hb2185: MM(4, "none"),
@@ -118,7 +118,8 @@ function F5_RUN_SETTINGS(): Record<string, Settings> {
   }
   for (const b of ["middle", "hb2185"] as const) for (const n of ["1", "2", "4"] as const) out[`f5_max_stories_${n}_${b}`] = { ...mm[b], max_stories: n };
   for (const c of ["0.5", "1", "2"] as const) { out[`f5_parking_cap_${tag(c)}_parking`] = { parking_per_home: c }; out[`f5_parking_cap_${tag(c)}_hb2185`] = { ...mm.hb2185, parking_per_home: c }; }
-  const bases: [string, Settings][] = [["hb2186_detached", adu.hb2186], ["sb1346_detached", adu.sb1346], ["middle", mm.middle], ["hb2185", mm.hb2185]];
+  // The middle runs carry the detached ADU benchmark too (no ADU flags), so they also serve HB 2186's detached setting.
+  const bases: [string, Settings][] = [["sb1346_detached", adu.sb1346], ["middle", { ...mm.middle, ...adu.hb2186 }], ["hb2185", mm.hb2185]];
   for (const [base, st] of bases) {
     for (const o of [0.5, 0.6, 0.7, 0.8, 0.875, 0.95]) out[`f5_hearing_${tag(o)}_${base}`] = { ...st, by_right: "hearing", relief_odds: o };
     for (const x of [0, 0.02, 0.035, 0.05, 0.08]) out[`f5_local_review_${tag(x)}_${base}`] = { ...st, design_standards: "local_review", design_premium: x };
@@ -126,11 +127,10 @@ function F5_RUN_SETTINGS(): Record<string, Settings> {
   for (const n of ["5000", "10000", "20000"] as const) {
     out[`f5_reach_${n}_current`] = { ...MM(6, "required"), fee_cut: 0.5, tod_radius: 0.5, reach_population: n };
     out[`f5_reach_${n}_hb2186`] = { ...adu.hb2186, reach_population: n };
+    out[`f5_reach_${n}_sb1346`] = { ...adu.sb1346, reach_population: n };
     out[`f5_reach_${n}_hb2185`] = { ...mm.hb2185, reach_population: n };
   }
   out.f5_reach_hb2185_ds0_hb2185 = { ...mm.hb2185, reach_population: "hb2185" };
-  out.f5_reach_hb2185_ds0p5_hb2185 = { ...mm.hb2185, reach_population: "hb2185" }; // the district-reading sensitivity (not a setting)
-  out.f5_reach_counties_example_current = { ...MM(6, "required"), fee_cut: 0.5, tod_radius: 0.5 }; // a check run, not a setting
   for (const n of [3000, 5000, 10000]) out[`f5_min_lot_size_${n}`] = {};
   for (const n of [4, 5, 6]) out[`f5_single_stair_${n}`] = {};
   for (const x of ["rail", "10", "20", "30"] as const) out[`f5_tod_stops_${x}`] = { tod_radius: 0.5, tod_frequency: x };
@@ -166,7 +166,7 @@ export interface LeverDef {
   status: LeverStatus;
   /** Live levers: the control. */
   control?: { lever: LeverId; kind: "slider"; min: number; max: number; step: number; unit: string; format: (v: number) => string } |
-    { lever: LeverId; kind: "choice"; options: { value: string; label: string }[] };
+    { lever: LeverId; kind: "choice"; options: { value: string; label: string; /** offered only on these policies (D-387) */ only?: PolicyId[] }[] };
   /** Source of the official setting. */
   source: string;
   /** How well tested: tested, limited evidence or untested (spec Section 0 rule 5). */
@@ -190,7 +190,7 @@ export const LEVER_GROUPS: LeverDef[] = [
   { id: "adu_per_lot", group: "What's allowed", label: "ADUs per lot (0, 1 or 2)", plain: "How many ADUs one lot may have. A second unit is a detached or attached ADU; garage and interior conversions cannot repeat on one lot.", status: "live",
     control: { lever: "adu_per_lot", kind: "choice", options: [{ value: "0", label: "None" }, { value: "1", label: "One per lot" }, { value: "2", label: "Two per lot" }] },
     source: "Contest ADU definition and the ADU bills: one per lot", evidence: `${ASSUMPTION_DRIVEN} (at two per lot; Seattle 2024: 28 of 353 ADU-only sites built two)`,
-    caveat: "A second ADU per lot uses Seattle's 2024 share of ADU-only sites that built two (8%). California's reference rate already includes some second units; an assumed share (0 to 30%) is removed from the second-unit increment only. Seattle's counts mostly reflect lots that built both units at once, but the model uses them as a yearly rate on lots already holding one ADU. Likely bias: over." },
+    caveat: "A second ADU per lot uses Seattle's 2024 share of ADU-only sites that built two (8%). California's reference rate already includes some second units; an assumed share (0 to 30%) is removed from the second-unit increment only. Seattle's counts mostly reflect lots that built both units at once, but the model uses them as a yearly rate on lots already holding one ADU. Likely bias: over. Why two per lot adds only a few homes statewide (about 4 over five years): the second unit's yearly rate is 8% of the first ADU's, and it applies only to lots that already have a first ADU, which within five years are a small share of lots; garage and interior conversions add no second unit." },
   { id: "owner_occupancy", group: "What's allowed", label: "Owner must live on site", plain: "Whether towns may require the owner to live in the house or the ADU. The ADU bills bar it.", status: "live",
     control: { lever: "owner_occupancy", kind: "choice", options: [{ value: "barred", label: "Towns may not require it" }, { value: "may_require", label: "Towns may require it" }] },
     source: "HB 2186 § 6305(10) and SB 1346 § 603.2(l) bar towns from requiring it; ADU runs only (HB 2185's own bar, § 603(a)(6), is untouched; family-only rules are § 6305(11), not this lever)", evidence: `${ASSUMPTION_DRIVEN}`,
@@ -202,31 +202,29 @@ export const LEVER_GROUPS: LeverDef[] = [
   { id: "max_stories", group: "What's allowed", label: "Maximum stories", plain: "The height limit for 2 to 6 home buildings. Above three stories a taller building is an option a builder takes only where it adds homes and still pays.", status: "live",
     control: { lever: "max_stories", kind: "choice", options: [{ value: "1", label: "1 story" }, { value: "2", label: "2 stories" }, { value: "3", label: "3 stories" }, { value: "4", label: "4 stories" }] },
     source: "Contest missing-middle definition: 3 stories", evidence: `${ASSUMPTION_DRIVEN}`,
-    caveat: "Homes per building come from one lot-fit calculation (lot sizes by bin, coverage, setbacks and floor area per home), relative to three stories; a fourth story carries a structural premium and a second stair unless single-stair buildings are allowed that high. Coverage may bind too often or too rarely. Bias: unknown." },
+    caveat: "Whether a building fits rests on an assumed coverage limit and typical lot, with homes sized at the published gross floor area; Pennsylvania's local height and coverage rules were not surveyed. Results are relative to the 3-story official fit. Bias: unknown. Why 4 stories gives the same result as 3: on the typical lot a fourth story adds well under 1% more homes per building (the building's size is capped by the homes allowed per lot), while it adds about 13% to hard cost (a structural premium and a second stair), so no county takes the taller form and the 3-story figures stand." },
   { id: "min_lot_size", group: "What's allowed", label: "Minimum lot size", plain: "The smallest lot a home may sit on.", status: "coming later", source: "No Pennsylvania bill in the library sets one", evidence: "untested",
     why: "Full model runs at 3,000, 5,000 and 10,000 sq ft exist and pass their checks (D-387), but the result is a separate lot-size line and the workspace has no view for it yet (no model change needed).", modelChange: false },
   { id: "setbacks", group: "What's allowed", label: "Setbacks and lot coverage", plain: "How close an ADU may sit to the side and rear lot lines. Smaller setbacks let more lots fit an ADU.", status: "live",
     control: { lever: "setbacks", kind: "choice", options: [{ value: "local", label: "Local rules" }, { value: "bill_4ft", label: "4 ft side and rear (HB 2186, SB 1346)" }, { value: "none", label: "No side or rear setback" }] },
     source: "Local rules (contest definition: assumed not to bind); HB 2186 § 6305(6) and SB 1346 § 603.2(h): at most 4 ft", evidence: `${ASSUMPTION_DRIVEN}`,
-    caveat: "Depends on the assumed lot shape: long, narrow lots make depth bind and the cap matter; wide lots make it irrelevant. At the central lot shape the house width binds, so the 4 ft setting changes little. Bias: unknown." },
+    caveat: "The bills' 4-foot cap on ADU side and rear setbacks opens a lot only where an ADU setback is the binding dimension; where the house's width and its own side setbacks bind, as at central values, the cap changes nothing. Smallest usable lot sizes come from assumed footprints, setbacks and lot shapes, and lot areas inside a size bin are assumed log-uniform. California's reference keeps its official room share. Bias: unknown." },
   { id: "single_stair", group: "What's allowed", label: "Single-stair buildings", plain: "Small apartment buildings with one stairway.", status: "coming later", source: "Modeled for New Hampshire's SB 282 (cost saving only)", evidence: "untested",
     why: "Full model runs at 4, 5 and 6 stories exist for Pennsylvania what-if rows and pass their checks (D-387), but the result is a separate single-stair line and the workspace has no view for it yet (no model change needed).", modelChange: false },
   { id: "mm_parking", group: "Costs and requirements", label: "Parking minimums for these homes", plain: "Whether towns may still require parking spaces for duplexes to sixplexes. Without a minimum, builders still add the spaces lenders and tenants want.", status: "live",
     control: { lever: "mm_parking", kind: "choice", options: [{ value: "required", label: "Current minimums stay" }, { value: "none", label: "No parking minimum" }] },
-    source: "HB 2185: no parking minimums; contest missing-middle definition: current rules", evidence: "limited evidence: the parking response comes from Buffalo and Seattle studies",
-    caveat: COST_RESPONSE_NOTE },
+    source: "HB 2185: no parking minimums; contest missing-middle definition: current rules", evidence: `${DISAGREES_WITH_EVIDENCE} (with no parking minimum); limited evidence: the parking response comes from Buffalo and Seattle studies`,
+    caveat: "With no parking minimum, builders provide the spaces they would build anyway. Two checks give different answers on the share of required spaces builders drop: the model's middle 80% of draws, 0.229 to 0.381, leaves out the published centre, 0.400 (Buffalo 0.205, Seattle 0.400, Champaign 0.540), and is narrower than the published spread, so results with no minimum likely run low. The assumption is not re-tuned. " + COST_RESPONSE_NOTE },
   { id: "parking_per_home", group: "Costs and requirements", label: "Parking per home (0, 0.5, 1 or 2)", plain: "A cap on how many spaces a town may require per home. A cap saves only the spaces between the cap and what builders would build anyway.", status: "live",
     control: { lever: "parking_per_home", kind: "choice", options: [{ value: "0", label: "No minimum" }, { value: "0.5", label: "0.5 per home" }, { value: "1", label: "1 per home" }, { value: "2", label: "2 per home" }] },
     source: "Parking benchmark and HB 2155: no minimum; with HB 2185, for its missing-middle homes", evidence: DISAGREES_WITH_EVIDENCE,
-    caveat: "Two checks give different answers on the share of required parking spaces builders drop when a minimum is removed. The earlier evidence check compared the full assumed range, 0.21 to 0.40, with the published range and called it consistent. The lever check compares the model's middle 80% of draws, 0.229 to 0.381, with the published centre, 0.400, and spread (Buffalo 0.205, Seattle 0.400, Champaign 0.540); that band leaves out the centre and is narrower than the published spread. So the model likely assumes builders drop fewer spaces than the evidence suggests, and the parking results likely run low. The assumption is not re-tuned; every result read through this share carries the label \"disagrees with published evidence\"." },
+    caveat: "A partial cap saves only the spaces between the cap and what builders would build anyway. One representative project per county and draw gives a kink where the cap meets builders' own choice. Bias: under. Why a cap of 0.5 equals no minimum: builders already provide about 1 space per home without a minimum, more than the cap, so the cap never binds; at 1 space it binds only where builders would provide fewer, which cuts the parking result by about a fifth and barely moves HB 2185's missing-middle homes. Two checks give different answers on the share of required parking spaces builders drop when a minimum is removed: the model's middle 80% of draws, 0.229 to 0.381, leaves out the published centre, 0.400, and is narrower than the published spread, so the parking results likely run low. The assumption is not re-tuned." },
   { id: "fee_cut", group: "Costs and requirements", label: "Size of the fee cut", plain: "How much of the development fees per home are cut.", status: "live",
     control: { lever: "fee_cut", kind: "slider", min: 0.1, max: 1, step: 0.05, unit: "", format: pct },
     source: "Contest fee definition: 50% of $50,000 per home", evidence: "limited evidence: one past fee reform scored inside its range",
     caveat: COST_RESPONSE_NOTE },
-  { id: "fee_amount", group: "Costs and requirements", label: "Fees per home before the cut", plain: "The fee level the cut applies to.", status: "live",
-    control: { lever: "fee_amount", kind: "slider", min: 0, max: 100000, step: 2500, unit: "USD", format: (v) => `$${Math.round(v).toLocaleString("en-US")}` },
-    source: "Contest fee definition: $50,000 per home", evidence: "limited evidence: one past fee reform scored inside its range",
-    caveat: "A higher fee level means a larger dollar cut at the same share. The response comes from the spread of project returns fitted across California counties; the full cut is assumed to reach builders. Part of a fee cut may go to land sellers over time, so the result likely runs high." },
+  { id: "fee_amount", group: "Costs and requirements", label: "Fees per home before the cut", plain: "The fee level the cut applies to.", status: "coming later", source: "Contest fee definition: $50,000 per home", evidence: "untested",
+    why: "Full runs at $0 to $100,000 exist (D-387); the lever goes live once its published comparison (K1) is run on the committed grid and its evidence label is set from that result.", modelChange: false },
   { id: "adu_clock", group: "Costs and requirements", label: "Approval deadline (14 days, deemed approved)", plain: "A town must decide an ADU permit within 14 days or it is approved. Shown as its own line, never added to the headline.", status: "live",
     control: { lever: "adu_clock", kind: "choice", options: [{ value: "off", label: "No deadline" }, { value: "on", label: "14-day deadline" }] },
     source: "SB 1346's 14-day clause", evidence: "untested: no past reform scored for approval deadlines" },
@@ -234,22 +232,22 @@ export const LEVER_GROUPS: LeverDef[] = [
     control: { lever: "adu_reach", kind: "choice", options: [{ value: "covered", label: "Covered" }, { value: "excluded", label: "Not covered" }] },
     source: "HB 2186 covers them; SB 1346 is read as not covering them (a question for counsel)", evidence: "rule: a reading of the bill text" },
   { id: "reach_population", group: "Where it applies", label: "Only towns above a population, or HB 2185's tiers", plain: "Limit the policy to towns of at least a given 2020 population, or apply HB 2185's own tiers (section 602(d)) to its missing-middle homes.", status: "live",
-    control: { lever: "reach_population", kind: "choice", options: [{ value: "statewide", label: "Statewide" }, { value: "5000", label: "Towns of 5,000 or more" }, { value: "10000", label: "Towns of 10,000 or more" }, { value: "20000", label: "Towns of 20,000 or more" }, { value: "hb2185", label: "HB 2185 section 602(d) tiers (HB 2185 only)" }] },
+    control: { lever: "reach_population", kind: "choice", options: [{ value: "statewide", label: "Statewide" }, { value: "5000", label: "Towns of 5,000 or more (what-if)" }, { value: "10000", label: "Towns of 10,000 or more (what-if)" }, { value: "20000", label: "Towns of 20,000 or more (what-if)" }, { value: "hb2185", label: "HB 2185 section 602(d) tiers (the bill's own reading)", only: ["hb2185"] }] },
     source: "Statewide in every library bill; HB 2185 § 602(d) by whole municipality (2020 census population and Census land area)", evidence: "rule: a reading of the bill text",
-    caveat: "HB 2185's thresholds are applied with 2020 census population and Census land area by municipality, as the bill reads; if a zoning district's own density were meant instead, more lots would qualify (shown as a sensitivity up to half of the excluded lots). Bias: under." },
+    caveat: "Towns of 5,000, 10,000 or 20,000 people or more are what-if settings: no library bill limits its reach that way. HB 2185 section 602(d)'s tiers are the bill's own reading, applied to its missing-middle homes only. HB 2185's thresholds are applied with 2020 census population and Census land area by municipality, as the bill reads; if a zoning district's own density were meant instead, more lots would qualify (shown as a sensitivity up to half of the excluded lots). Bias: under." },
   { id: "tod_radius", group: "Where it applies", label: "Distance from a major transit stop", plain: "How far from a rail stop or frequent bus stop the higher density applies.", status: "live",
     control: { lever: "tod_radius", kind: "slider", min: 0.25, max: 0.75, step: 0.05, unit: "mile", format: (v) => `${v.toFixed(2)} mile` },
-    source: "Glassbox's definition: half a mile, the most common radius in state laws", evidence: "limited evidence: no past transit-oriented reform scored" },
+    source: "Glassbox's definition: half a mile, the most common radius in state laws", evidence: `${DISAGREES_WITH_EVIDENCE}; limited evidence: no past transit-oriented reform scored` },
   { id: "tod_frequency", group: "Where it applies", label: "Transit frequency that counts", plain: "How often buses must run in both weekday peaks for a stop to count as a major transit stop.", status: "live",
     control: { lever: "tod_frequency", kind: "choice", options: [{ value: "rail", label: "Rail only" }, { value: "10", label: "Every 10 minutes" }, { value: "15", label: "Every 15 minutes" }, { value: "20", label: "Every 20 minutes" }, { value: "30", label: "Every 30 minutes" }] },
-    source: "Rail stops and buses every 15 minutes or better (California PRC 21155(b))", evidence: "limited evidence: no past transit-oriented reform scored",
-    caveat: "Looser frequency rules add bus stops whose areas take a rate measured mostly around rail and citywide upzonings; Los Angeles's bus-defined incentive areas showed no permitted-home effect. Bias: over. SEPTA and Pittsburgh Regional Transit bus feeds are excluded under their terms; in Pennsylvania rail only, 10 and 15 minutes give the same result, and looser settings add stops in smaller systems only." },
+    source: "Rail stops and buses every 15 minutes or better (California PRC 21155(b))", evidence: DISAGREES_WITH_EVIDENCE,
+    caveat: "Five studies of upzonings near transit and in high-income areas found added homes over about five years of 0 to 4.5% of the homes already there, with a median of 2.4%. The model's middle 80% of outcomes in Pennsylvania is about 0.5% to 2.4% of station-area homes, below that median and narrower than the studies' spread, so TOD results likely run low; the assumption is not re-tuned. Looser frequency rules add bus stops whose areas take a rate measured mostly around rail and citywide upzonings; Los Angeles's bus-defined incentive areas showed no permitted-home effect. Bias: over. SEPTA and Pittsburgh Regional Transit bus feeds are excluded under their terms; in Pennsylvania rail only, 10 and 15 minutes give the same result, and looser settings add stops in smaller systems only." },
   { id: "opt_out", group: "Where it applies", label: "Local opt-out and the floor clause", plain: "Whether towns may opt out, and the minimum they must allow.", status: "coming later", source: "Not in the library bills as read", evidence: "untested",
     why: "Needs a model change.", modelChange: true },
   { id: "by_right", group: "Process", label: "By right or a relief path", plain: "Whether approval is automatic or needs a hearing; a hearing adds months, deters some owners and approves a share of applications.", status: "live",
     control: { lever: "by_right", kind: "choice", options: [{ value: "by_right", label: "By right" }, { value: "hearing", label: "Hearing" }] },
     source: "Library bills: by right", evidence: `${ASSUMPTION_DRIVEN}`,
-    caveat: "Approval odds (set by the user, 0.5 to 0.95), delay and the share of owners a hearing deters are assumptions; no Pennsylvania hearing data were read. On ADUs it runs on detached ADUs only. Bias: unknown." },
+    caveat: "Approval odds (set by the user, 0.5 to 0.95), delay and the share of owners a hearing deters are assumptions; no Pennsylvania hearing data were read. On ADUs it runs on detached ADUs only. Bias: unknown. Why a hearing cuts output so much: about one owner in five is assumed never to apply (deterrence, central 20%), only the approval odds' share of the rest are approved each year (central 80%), and the wait adds about 2 months on average, raising cost and the return builders need; together they cut missing-middle homes by about 40% and detached ADUs by about 45% at the central odds. Limits: the risk channel likely runs low (the bounded form of the clock's premium); the wait uses the single-family permit mean for every building type (overstates it for missing middle, understates it for ADUs); one statewide review share; approval odds act on the yearly rate, so denied owners apply again (leans over on hearing output)." },
   { id: "relief_odds", group: "Process", label: "Hearing approval odds", plain: "The share of hearing applications approved (only with a hearing).", status: "live",
     control: { lever: "relief_odds", kind: "slider", min: 0.5, max: 0.95, step: 0.05, unit: "", format: pct },
     source: "A user setting (register range 0.5 to 0.95, central 0.8)", evidence: `${ASSUMPTION_DRIVEN}` },
@@ -339,7 +337,7 @@ function runKey(family: Family, s: Settings): Settings {
   if (family === "adu") return { adu_min_size: s.adu_min_size, adu_reach: s.adu_reach, adu_clock: s.adu_clock, ...pick(["adu_per_lot", "owner_occupancy", "setbacks", "reach_population"]), ...process };
   if (family === "mm") return { homes_per_lot: s.homes_per_lot, mm_parking: s.mm_parking, ...pick(["max_stories", "reach_population"]), ...(s.mm_parking === "none" ? pick(["parking_per_home"]) : {}), ...process };
   if (family === "fee") return { fee_cut: s.fee_cut, ...pick(["fee_amount", "reach_population"]) };
-  if (family === "parking") return { homes_per_lot: undefined, ...pick(["parking_per_home", "reach_population"]) };
+  if (family === "parking") return { ...pick(["parking_per_home", "reach_population"]) };
   return { tod_radius: s.tod_radius, ...pick(["tod_frequency"]) };
 }
 function matches(rec: Settings, want: Settings): boolean {
@@ -349,9 +347,10 @@ function matches(rec: Settings, want: Settings): boolean {
     return typeof v === "number" ? typeof r === "number" && near(r, v) : r === v;
   });
 }
-export function findRun(f: Pick<LeversFile, "runs">, family: Family, s: Settings, opts: { gridOnly?: boolean; grid?: string[] } = {}): string | null {
+export function findRun(f: Pick<LeversFile, "runs"> & Partial<Pick<LeversFile, "blocks">>, family: Family, s: Settings, opts: { gridOnly?: boolean; grid?: string[]; scenario?: string } = {}): string | null {
   const want = runKey(family, s);
-  const ids = Object.keys(f.runs).filter((id) => matches(f.runs[id]!.settings, want) && (!opts.gridOnly || opts.grid?.includes(id)));
+  // D-387: only runs that hold the scenario asked for (a parking cap run and a missing-middle run can share settings)
+  const ids = Object.keys(f.runs).filter((id) => matches(f.runs[id]!.settings, want) && (!opts.gridOnly || opts.grid?.includes(id)) && (!opts.scenario || !f.blocks || !!f.blocks[id]?.[opts.scenario]));
   // the official run when it is one of them (it reproduces the published figures), else the first stored run
   return ids.find((id) => id.startsWith("official_")) ?? ids[0] ?? null;
 }
@@ -403,7 +402,8 @@ export function resolveLevers(f: LeversFile, policy: PolicyId, user: Settings): 
   if (p.family === "adu" && processOn && s.adu_types !== "detached") return { kind: "none", reason: PROCESS_DETACHED };
   const scenario = p.family === "adu" && s.adu_types === "detached" ? "adu_benchmark" : p.scenario;
   if (p.family === "adu" && s.adu_clock === "on" && s.adu_reach === "covered") return { kind: "none", reason: CLOCK_REACH };
-  const run = findRun(f, p.family, s);
+  if (s.reach_population === "hb2185" && policy !== "hb2185") return { kind: "none", reason: "HB 2185 section 602(d)'s tiers are that bill's own reach; they apply to HB 2185 only." };
+  const run = findRun(f, p.family, s, { scenario });
   if (run && f.blocks[run]?.[scenario]) return { kind: "exact", run, scenario, block: f.blocks[run]![scenario]! };
   const slider = SLIDERS.find((k) => k in runKey(p.family!, s) && s[k] !== p.official[k]) ?? SLIDERS.find((k) => k in runKey(p.family!, s));
   if (slider) {

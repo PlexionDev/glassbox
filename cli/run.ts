@@ -202,6 +202,8 @@ import {
   type FeePool,
   aduTypesOnOneLedger,
   checkAduLedgerOnRealInputs,
+  lotsWithRoom,
+  homesPerProject,
   // F5 levers (D-387)
   type AduPerLot,
   type OwnerOccupancy,
@@ -442,13 +444,18 @@ const { values } = parseArgs({ options: {
 } });
 const stateFips = values.state!.padStart(2, "0");
 // D-387: an explicit official F5 lever setting is the run without the flag (same figures, same run ID, same panel key).
-const F5_OFFICIAL: Record<string, string[]> = {
-  "adu-per-lot": ["1"], "owner-occupancy": ["barred"], setbacks: ["local"], "max-stories": ["3"], "parking-cap": ["0"],
-  "by-right": ["by_right"], "design-standards": ["objective"], "reach-population": ["statewide"], "tod-stops": ["15"],
+// Numeric settings compare as numbers (0.0, 3.0, 0.80 are official); the hearing odds, review premium and district
+// share at their defaults are the run without the flag too.
+const F5_OFFICIAL: Record<string, string | number> = {
+  "adu-per-lot": 1, "owner-occupancy": "barred", setbacks: "local", "max-stories": 3, "parking-cap": 0, "by-right": "by_right",
+  "design-standards": "objective", "reach-population": "statewide", "tod-stops": 15, "relief-odds": 0.8, "design-premium": 0.02, "reach-district-share": 0,
 };
 for (const [k, off] of Object.entries(F5_OFFICIAL)) {
   const x = (values as Record<string, unknown>)[k];
-  if (typeof x === "string" && off.includes(x.trim())) delete (values as Record<string, unknown>)[k];
+  if (typeof x !== "string") continue;
+  const same = typeof off === "number" ? x.trim() !== "" && Number.isFinite(Number(x)) && Number(x) === off : x.trim() === off;
+  if (same) delete (values as Record<string, unknown>)[k];
+  else if (typeof off === "number" && Number.isFinite(Number(x))) (values as Record<string, unknown>)[k] = String(Number(x)); // one spelling per setting
 }
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
 const ADU_TRANSFER_CELLS = "validation/adu_transfer.json"; // E-100: out-of-state ADU evidence cells (aggregates)
@@ -477,6 +484,12 @@ const TOD_PENNSYLVANIA_NOTE = "SEPTA and Pittsburgh Regional Transit bus feeds a
 const PARKING_EVIDENCE = {
   evidence_label: "disagrees with published evidence: see limits",
   evidence_limit: "Two checks give different answers on the share of required parking spaces builders drop when a minimum is removed. The earlier evidence check (docs/EVIDENCE-BASE.md) compared the full assumed range, 0.21 to 0.40, with the published range and called it consistent. The lever check (docs/F4-LEVER-DESIGN.md) compares the model's middle 80% of draws, 0.229 to 0.381, with the published centre, 0.400, and spread (Buffalo 0.205, Seattle 0.400, Champaign 0.540); that band leaves out the centre and is narrower than the published spread. So the model likely assumes builders drop fewer spaces than the evidence suggests, and the parking results likely run low. The assumption is not re-tuned; every result read through this share carries the label \"disagrees with published evidence\".",
+};
+// D-387 (coordinator ruling): the TOD comparison with K10 fails at every frequency setting, 15 minutes included, so every
+// TOD result carries the label and this limits line, with no re-tune.
+const TOD_EVIDENCE = {
+  evidence_label: "disagrees with published evidence: see limits",
+  evidence_limit: "Five studies of upzonings near transit and in high-income areas found added homes over about five years of 0 to 4.5% of the homes already there, with a median of 2.4%. In Pennsylvania's official run the model's middle 80% of outcomes is about 0.5% to 2.4% of station-area homes, which sits below that median and is narrower than the studies' spread. So the TOD results likely run low. The assumption is not re-tuned; every TOD result carries the label \"disagrees with published evidence\".",
 };
 const PARKING_CAP_DISCLOSURE = "A partial cap saves only the spaces between the cap and what builders would build anyway. One representative project per county and draw gives a kink where the cap meets builders' own choice.";
 /** D-387: a lever's disclosure and bias from the register (levers/f4/levers_f4.yaml), read only when the lever is set. */
@@ -708,6 +721,8 @@ if ((F5_ADU_RULES || F5_APPROVAL || F5_SETBACKS) && values["ledger-dump"]) throw
 if (F5_APPROVAL && values["adu-headline"]) throw new Error("--by-right hearing and --design-standards local_review: not with --adu-headline all_types (the shared lot ledger carries no approval odds, deterrence or review split); use the detached ADU benchmark");
 if (F5_APPROVAL && F5_ADU_RULES) throw new Error("--by-right / --design-standards with --adu-per-lot / --owner-occupancy: not combined (untested)");
 if (F5_APPROVAL && F5_STORIES !== undefined) throw new Error("--by-right / --design-standards with --max-stories: not combined (untested)");
+if (F5_STORIES !== undefined && F5_REACH === "hb2185") throw new Error("--max-stories with --reach-population hb2185: not combined (the 602(d) tiers fix homes per building by tier)");
+if ((F5_STORIES !== undefined || F5_PARKING_CAP !== undefined || F5_REACH !== undefined || F5_TOD !== undefined) && values["ledger-dump"]) throw new Error("--max-stories, --parking-cap, --reach-population and --tod-stops: not with --ledger-dump (combined bills stay at official settings)");
 if (values.manufactured !== undefined && !Object.keys(MANUFACTURED_VARIANTS).includes(values.manufactured)) throw new Error(`--manufactured ${values.manufactured}: ${Object.keys(MANUFACTURED_VARIANTS).join(", ")}`);
 if (values.manufactured !== undefined && (values.place || values["as-of"])) throw new Error("--manufactured: county and state results only (not with --place or --as-of)");
 // In its own state a variant would add a law the baseline history already reflects (Utah's code since 2024-05-01; Idaho's
@@ -1459,6 +1474,8 @@ async function main(): Promise<void> {
     reachRows = reachExclusions(reachParts, reachCounty, setting, EXCLUDE.map((e) => e.place));
     reachOut = { setting: x, ...(x === "hb2185" ? { district_reading_share: F5_DISTRICT_SHARE } : {}), parts_excluded: reachRows.length,
       municipalities_excluded: new Set(reachRows.map((r) => municipality(r.place))).size,
+      // lane U/F (docs/f5-wiring/UF.md): the exact county parts left out, so the funnel can set them to 0
+      excluded_county_subdivisions: reachRows.map((r) => r.place),
       source: `${REACH_PARTS} and ${REACH_COUNTIES} (2020 census population and land area, ACS B25024 homes; D-381)`,
       disclosure: REACH_DISCLOSURE, bias: "under" };
   }
@@ -1923,6 +1940,7 @@ async function main(): Promise<void> {
     contexts.forEach((c, i) => { c.absorptionDraws = env.absorption[i]; });
     try { return f(); } finally { contexts.forEach((c, i) => { c.absorptionDraws = keep[i]; }); }
   };
+  let coveredForDump: Float64Array[][] | undefined;
   // --- D-387 F5 lever arguments for one scenario call (q: that call's draws, D: its draw count). At official settings
   // each helper returns {} (or the contexts themselves), so the published calls are unchanged.
   const approvalFor = (x: Draws, D: number, treasury: number): ApprovalProcessEffect => approvalProcessEffect({
@@ -2286,7 +2304,9 @@ async function main(): Promise<void> {
       const sc = scenarios(p, draws, baseline.countyYearDraws!);
       // E-083: the covered draws (every ADU on the reached lots, current-law ADUs included) are always computed; the
       // increment counts them when the clause covers every ADU permit (aduScope "covered"), else the newly allowed only.
-      const without = sc.adu({ reportCovered: true }), withClock = sc.adu({ countyApproval: { costFactor: effect.aduCostRatio.map((x) => 1 / x), premiumCut: effect.premiumCut }, reportCovered: true });
+      const without = sc.adu({ reportCovered: true });
+      coveredForDump ??= without.coveredCountyYearDraws; // D-387: the E-083 covered draws, for the lever checks' dump
+      const withClock = sc.adu({ countyApproval: { costFactor: effect.aduCostRatio.map((x) => 1 / x), premiumCut: effect.premiumCut }, reportCovered: true });
       const diff = (a: Float64Array[][], b: Float64Array[][]) => a.map((yd, i) => yd.map((x, h) => Float64Array.from(x, (u, d) => u - b[i]![h]![d]!)));
       const newly = diff(withClock.countyYearDraws!, without.countyYearDraws!);
       const all = diff(withClock.coveredCountyYearDraws!, without.coveredCountyYearDraws!);
@@ -3436,7 +3456,7 @@ async function main(): Promise<void> {
       ["approval_clock_scenario", clock], ["single_stair_scenario", stair?.costChannel], ["manufactured_housing_scenario", mfd], ["office_conversion_scenario", officeConv ? true : undefined]] as [string, unknown][])
       .map(([id, r]) => [id, !r ? null : typeof r !== "object" ? r : { counties: ((r as { counties?: { geoid: string }[] }).counties ?? []).map((c) => c.geoid), draws: (r as { countyYearDraws?: Float64Array[][] }).countyYearDraws ?? null }]);
     const r = await liveCached({ on: LIVE_CACHE && !!lrKey, block: "district_increments", stateFips, key: () => liveBase().add("long_range", lrKey!).add("extra", extra)
-      .add("baseline", baseline.countyYearDraws ?? null).add("contexts", contexts.map((c) => [c.geoid, c.densityClass ?? null])).add("basis", DISTRICT_BASIS)
+      .add("baseline", baseline.countyYearDraws ?? null).add("contexts", contexts.map((c) => [c.geoid, c.densityClass ?? null])).add("basis", DISTRICT_BASIS).add("reach_population", [F5_REACH ?? null, F5_DISTRICT_SHARE])
       .file(`${DATA}/districts/sld_block_assignment.parquet`).file(`${DATA}/acs5_place_housing.parquet`).file(`${DATA}/acs5_households_age.parquet`).digest() }, async () => (await (async () => {
     const shares = await districtCountyShares(DATA, stateFips);
     if (!shares.upper.length && !shares.lower.length) return undefined;
@@ -3451,8 +3471,12 @@ async function main(): Promise<void> {
     for (const b of basis) if (EXCLUDE.some((e) => e.county === b.county) && !excludedKeys.has(`${b.place}:${b.county}`))
       throw new Error(`district allocation: county ${b.county} has a basis place this run excludes and one it reaches (${b.place}); not supported (D-229)`);
     const basisInRun = basis.filter((b) => contexts.some((c) => c.geoid === b.county) && !excludedKeys.has(`${b.place}:${b.county}`));
-    const reached = !haveBlocks ? [] : basis.filter((b) => !excludedKeys.has(`${b.place}:${b.county}`) && !EXCLUDE.some((e) => e.county === b.county) && contexts.some((c) => c.geoid === b.county));
+    // D-381: a county with reach exclusions is an excluded county in the split (its blocks in excluded municipalities get
+    // no share), so its basis place is not split separately (the county's homes go to its reached parts by 2020 population).
+    const reachCounties = new Set(reachRows.map((r) => r.county));
+    const reached = !haveBlocks ? [] : basis.filter((b) => !excludedKeys.has(`${b.place}:${b.county}`) && !EXCLUDE.some((e) => e.county === b.county) && !reachCounties.has(b.county) && contexts.some((c) => c.geoid === b.county));
     const reachForDistricts = reachRows.map((e) => ({ place: e.place, county: e.county })); // D-381: 10-digit county subdivisions
+    const DISTRICT_EXCLUDE = [...EXCLUDE, ...reachForDistricts];
     const { outside, inside } = await placeSplitShares(DATA, [...EXCLUDE, ...reachForDistricts, ...reached]);
     const split = reached.length ? await (async () => {
       const rows = new Map((await read<{ geoid: string; units_1_detached: number | null; units_in_structure_total: number | null }>("acs5_place_housing", ["geoid", "units_1_detached", "units_in_structure_total"])).map((r) => [r.geoid, r]));
@@ -3494,10 +3518,37 @@ async function main(): Promise<void> {
       : ALLOC ? { seed, kappa: (g: string) => { const cls = clsOf(g); return (cls && ALLOC.kappa[cls]) ?? ALLOC.kappa.all ?? 0; },
       ...(ALLOC.zero_logit ? { experiment: ALLOC.experiment, zeroLogit: (g: string) => { const cls = clsOf(g); return ((cls && ALLOC.zero_logit![cls]) ?? ALLOC.zero_logit!.all)!; } } : {}) } : undefined;
     const fiveDraws = new Map<string, Float64Array>(); // D-318: each district's five-year draws, for the yearly check (read only)
-    const out = districtIncrements({ shares, outside, exclude: EXCLUDE, scenarios: scen, draws, baselineBalance2031: districtBaselineBalance2031, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}),
+    // D-381 HB 2185 section 602(d): missing middle is split with the municipalities outside every tier excluded (their
+    // blocks get no share); counties holding a D-229 basis place keep the basis split for it (stated in the note).
+    const MMID = "missing_middle_benchmark";
+    const tierSetup = REACH_TIERS && haveBlocks ? await (async () => {
+      const basisCounties = new Set(reached.map((b) => b.county));
+      const all = reachExclusions(reachParts, reachCounty, { hb2185Homes: 2 }, []);
+      const rows = all.filter((r) => !basisCounties.has(r.county)).map((r) => ({ place: r.place, county: r.county }));
+      const sh = await placeSplitShares(DATA, [...rows, ...reached]);
+      return { exclude: rows, outside: sh.outside, split: split ? { ...split, inside: sh.inside } : undefined,
+        note: `D-381: missing middle under HB 2185 section 602(d) is split over the municipalities in a tier; blocks in the ${new Set(rows.map((r) => municipality(r.place))).size} municipalities outside every tier get no share${F5_DISTRICT_SHARE > 0 ? " (the district-reading share is a county-level sensitivity; districts keep the bill reading's split)" : ""}.${[...new Set(all.filter((r) => basisCounties.has(r.county)).map((r) => r.county))].length ? ` In ${[...new Set(all.filter((r) => basisCounties.has(r.county)).map((r) => r.county))].join(", ")} (a county with a D-229 basis place) the basis split is kept and the tier exclusion is not applied in the district split.` : ""}` };
+    })() : undefined;
+    const scenMain = tierSetup ? scen.filter((x) => x.id !== MMID) : scen;
+    const out = districtIncrements({ shares, outside, exclude: DISTRICT_EXCLUDE, scenarios: scenMain, draws, baselineBalance2031: districtBaselineBalance2031, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}),
       drawsSink: (ch: "lower" | "upper", id: string, d: string, v: Float64Array) => { fiveDraws.set(`${ch}|${id}|${d}`, v); if (DISTRICT_DRAWS.has(id)) districtDraws.push({ ch, id, d, v: Float32Array.from(v) }); } });
     if (!haveBlocks && basisInRun.length) (out.allocation_basis as Record<string, unknown>).not_applied = "no 2020 block assignment in the data directory: whole-county ACS shares for the reached basis places (D-229)";
     // An accounting identity, not a test of the model: districts must add to the state draw by draw.
+    if (tierSetup) {
+      const mm = scen.filter((x) => x.id === MMID);
+      const o2 = districtIncrements({ shares, outside: tierSetup.outside, exclude: tierSetup.exclude, scenarios: mm, draws, baselineBalance2031: districtBaselineBalance2031, ...(tierSetup.split ? { split: tierSetup.split } : {}), ...(allocation ? { allocation } : {}),
+        drawsSink: (ch: "lower" | "upper", id: string, d: string, v: Float64Array) => { fiveDraws.set(`${ch}|${id}|${d}`, v); if (DISTRICT_DRAWS.has(id)) districtDraws.push({ ch, id, d, v: Float32Array.from(v) }); } });
+      type DRow = { district: string; homes_added_five_year: Record<string, unknown>; balance_2027_2031?: Record<string, unknown> };
+      for (const ch of ["lower", "upper"] as const) {
+        const byD = new Map((o2[ch] as DRow[]).map((x) => [x.district, x]));
+        for (const row of out[ch] as DRow[]) { const x = byD.get(row.district); if (!x) continue; row.homes_added_five_year[MMID] = x.homes_added_five_year[MMID]; if (x.balance_2027_2031 && row.balance_2027_2031) row.balance_2027_2031[MMID] = x.balance_2027_2031[MMID]; }
+      }
+      const c1 = out.checks as Record<string, Record<string, unknown>>, c2 = o2.checks as Record<string, Record<string, unknown>>;
+      for (const k of Object.keys(c2)) if (c2[k] && typeof c2[k] === "object") c1[k] = { ...(c1[k] ?? {}), ...c2[k] };
+      if (Array.isArray((out as { scenarios?: string[] }).scenarios)) (out as { scenarios: string[] }).scenarios.push(MMID);
+      (out as Record<string, unknown>).hb2185_tiers_allocation_note = tierSetup.note;
+      (out as Record<string, unknown>).hb2185_tiers_district_excluded_county_subdivisions = tierSetup.exclude.map((e) => e.place);
+    }
     const failed = Object.entries((out.checks as { districts_sum_to_state_per_draw: Record<string, boolean> }).districts_sum_to_state_per_draw).filter(([, ok]) => !ok).map(([k]) => k)
       // E-176: a county whose district parts do not add to its draw in every draw fails that output too
       .concat(Object.entries(((out as { allocation_uncertainty?: { districts_sum_to_county_per_draw?: Record<string, boolean> } }).allocation_uncertainty?.districts_sum_to_county_per_draw) ?? {}).filter(([, ok]) => !ok).map(([k]) => k))
@@ -3528,7 +3579,10 @@ async function main(): Promise<void> {
     // the district's five-year draws and published figure; the bill line = district current path + increment, per draw.
     const yearly = timed("yearly district outputs", () => {
       const allocate: Allocate = (sh, sc, sink) => {
-        districtIncrements({ shares: sh, outside, exclude: EXCLUDE, scenarios: sc, draws, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}), drawsSink: sink });
+        districtIncrements({ shares: sh, outside, exclude: DISTRICT_EXCLUDE, scenarios: sc, draws, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}), drawsSink: sink });
+      };
+      const allocateTier: Allocate = (sh, sc, sink) => {
+        districtIncrements({ shares: sh, outside: tierSetup!.outside, exclude: tierSetup!.exclude, scenarios: sc, draws, ...(tierSetup!.split ? { split: tierSetup!.split } : {}), ...(allocation ? { allocation } : {}), drawsSink: sink });
       };
       type Row = { district: string; homes_added_five_year: Record<string, { reached: boolean | null; homes_added_five_year: YR | null } | undefined>; baseline_homes_permitted_five_year?: YR | null };
       const rowsOf = (ch: "lower" | "upper") => new Map((out[ch] as Row[]).map((x) => [x.district, x]));
@@ -3550,7 +3604,9 @@ async function main(): Promise<void> {
       }
       for (const sx of scen) {
         if (sx.id === E181_BASELINE || sx.id === E181_BASELINE_D336) continue;
-        const y = districtYearDraws({ shares, outside, inside: split?.inside, scenario: sx, draws, allocate });
+        const tier = tierSetup && sx.id === MMID;
+        const y = tier ? districtYearDraws({ shares, outside: tierSetup!.outside, inside: tierSetup!.split?.inside, scenario: sx, draws, allocate: allocateTier })
+          : districtYearDraws({ shares, outside, inside: split?.inside, scenario: sx, draws, allocate });
         for (const ch of ["lower", "upper"] as const) for (const [dist, yd] of y[ch]) {
           const h = rows[ch].get(dist)?.homes_added_five_year[sx.id];
           const sc = res[ch][dist]!.scenarios as Record<string, unknown>;
@@ -3636,9 +3692,23 @@ async function main(): Promise<void> {
       labels: [aduRulesEvidenceLabel("adu_per_lot", F5_ADU_PER_LOT ?? 1), aduRulesEvidenceLabel("owner_occupancy", F5_OWNER ?? "barred")].filter((x): x is string => !!x),
       disclosure: { ...(F5_ADU_PER_LOT !== undefined ? { adu_per_lot: ADU_RULES_DISCLOSURE.adu_per_lot } : {}), ...(F5_OWNER ? { owner_occupancy: ADU_RULES_DISCLOSURE.owner_occupancy } : {}) },
       ...(F5_ADU_PER_LOT === 2 ? { limits: ADU_RULES_LIMITS.adu_per_lot } : {}),
-      ...(F5_OWNER ? { owner_rule_readings: OWNER_RULE_READINGS, family_only_rules: "the 12 Pennsylvania towns that allow family occupancy only fall under HB 2186 section 6305(11), a separate clause this lever leaves alone" } : {}) } } : {}),
+      ...(F5_OWNER ? { owner_rule_readings: OWNER_RULE_READINGS, family_only_rules: "the 12 Pennsylvania towns that allow family occupancy only fall under HB 2186 section 6305(11), a separate clause this lever leaves alone" } : {}),
+      ...(F5_ADU_PER_LOT === 2 && aduAll ? { checks: (() => {
+        // H check 5: five-year ADUs on the shared ledger at most 2 x lots with room (detached and attached) and at most the
+        // eligible lots (conversions), per county and draw
+        const ac = aduCounties(), P = aduAll.parts as Record<string, { countyYearDraws?: Float64Array[][] }>;
+        const sum = (names: string[], i: number, d: number) => names.reduce((t, n) => t + (P[n]?.countyYearDraws?.[i]?.reduce((u, x) => u + x[d]!, 0) ?? 0), 0);
+        const yardN = Object.keys(P).filter((n) => n === "detached" || /attached/.test(n)), convN = Object.keys(P).filter((n) => /conversion/.test(n));
+        let yardOk = true, convOk = true;
+        for (let i = 0; i < contexts.length; i++) for (let d = 0; d < draws; d++) {
+          if (sum(yardN, i, d) > 2 * lotsWithRoom(ac[i]!, aduRef, d) + 1e-6) yardOk = false;
+          if (sum(convN, i, d) > (ac[i]!.eligibleLotsDraws?.[d] ?? ac[i]!.sfDetached) + 1e-6) convOk = false;
+        }
+        return { detached_and_attached_at_most_2_x_lots_with_room: yardOk, conversions_at_most_eligible_lots: convOk, parts: { yard: yardN, conversions: convN } };
+      })() } : {}) } } : {}),
     ...(F5_SETBACKS ? { setbacks: { setting: F5_SETBACKS, room_factor_by_density_class: Object.fromEntries([...(gByClass ?? new Map<string, Float64Array>())].map(([k, g]) => [k, rangeOf(g)])),
       applies_to: "ADU runs only (lots with room for a detached or attached ADU); California's reference room share and every other scenario unchanged",
+      checks: { room_share_times_g_at_most_1: aduCounties().every((c) => !c.roomShareDraws || c.roomShareDraws.every((x) => x <= 1 + 1e-12)), california_reference_room_share: aduRef.roomShare ?? null },
       label: ASSUMPTION_DRIVEN_LABEL, disclosure: registerDisclosure("setbacks") } } : {}),
     ...(approvalJson ? { approval_process: approvalJson } : {}),
   };
@@ -3649,13 +3719,44 @@ async function main(): Promise<void> {
         ...(a?.storyCostFactor ? { taller_form_cost_factor: rangeOf(a.storyCostFactor), share_of_projects_using_the_extra_height_by_density_class: Object.fromEntries([...a.shareByClass].map(([k, x]) => [k, rangeOf(x)])),
           share_of_county_draws_taking_the_taller_form: middle.storyHeightUsedShare !== undefined ? Number(middle.storyHeightUsedShare.toFixed(4)) : null, single_stair_stories: SINGLE_STAIR_STORIES } : {}),
         rule: "a height permission never lowers homes: above 3 stories each county and draw takes the better of the 3-story form and the taller form (D-382)",
+        checks: (() => {
+          // F checks 3: the taller form's cost factor is exactly 1 + premium + stair (single_stair off) or 1 + premium (single
+          // stair at the height or above); homes per project u x k never above maxUnits and non-decreasing from 1 to 4 stories
+          const lf = withF5(params, draws), maxU = v(bench, "middle_max_units"), minU = v(bench, "middle_min_units"), units = get(lf, "mm_units_per_project");
+          const hp = Float64Array.from({ length: draws }, (_, d) => Math.min(maxU, Math.max(minU, Math.round(units[d]!))));
+          const byStories = [1, 2, 3, 4].map((st) => new Map((["rural", "suburban", "urban"] as const).map((k) => [k, storiesFactorDraws(lf, k, st, hp, draws)])));
+          let le = true, nd = true;
+          for (const k of ["rural", "suburban", "urban"] as const) for (let d = 0; d < draws; d++) {
+            const h = byStories.map((m) => homesPerProject(hp[d]!, m.get(k)![d]!, maxU));
+            if (h.some((x) => x > maxU + 1e-12)) le = false;
+            if (h.some((x, i) => i > 0 && x < h[i - 1]! - 1e-12)) nd = false;
+          }
+          const a = storiesCache.get(get(params, "mm_units_per_project"));
+          const exact = !a?.storyCostFactor || Array.from(a.storyCostFactor).every((x, d) => {
+            const prem = get(lf, "f4_cost_premium_above_3_stories")[d]!, stair = get(lf, "ss_cost_saving_share")[d]!;
+            return Math.abs(x - (SINGLE_STAIR_STORIES !== null && SINGLE_STAIR_STORIES >= F5_STORIES! ? 1 + prem : 1 + prem + stair)) < 1e-12;
+          });
+          return { taller_form_cost_factor_exact: exact, homes_per_project_at_most_max_units: le, homes_per_project_non_decreasing_1_to_4: nd };
+        })(),
         label: ASSUMPTION_DRIVEN_LABEL, disclosure: registerDisclosure("max_stories") } };
     })() : {}),
     ...(approvalJson ? { approval_process: approvalJson } : {}),
     ...(F5_REACH === "hb2185" ? { reach_population: reachOut } : {}),
   };
+  // D-387 (lane U/F): every run records every lever setting and its lever-grid key (GLASSBOX_GRID_KEY, set by
+  // app/scripts/lever-grid.ts), and California's reference room share (setbacks never move it).
+  const leverSettings = {
+    adu_per_lot: F5_ADU_PER_LOT ?? 1, owner_occupancy: F5_OWNER ?? "barred", setbacks: F5_SETBACKS ?? OFFICIAL_SETBACKS, max_stories: F5_STORIES ?? OFFICIAL_STORIES,
+    parking_per_home: F5_PARKING_CAP ?? 0, fee_amount: v(bench, "fee_baseline_per_unit_usd"), reach_population: F5_REACH ?? "statewide", ...(F5_REACH === "hb2185" ? { reach_district_share: F5_DISTRICT_SHARE } : {}),
+    tod_frequency: F5_TOD ?? "15", by_right: F5_HEARING ? "hearing" : "by_right", ...(F5_HEARING ? { relief_odds: F5_ODDS ?? RELIEF_APPROVAL_ODDS_SETTING.central } : {}),
+    design_standards: F5_REVIEW ? "local_review" : "objective", ...(F5_REVIEW ? { design_premium: F5_PREMIUM ?? DESIGN_COST_PREMIUM_SETTING.central } : {}),
+    min_lot_size: values["lot-size-cap"]?.startsWith("pa_cap_") ? Number(values["lot-size-cap"].slice(7)) : "none",
+    single_stair: values["single-stair"]?.startsWith("pa_whatif_") ? Number(values["single-stair"].slice(10)) : "off",
+    grid_key: process.env.GLASSBOX_GRID_KEY ?? null, california_reference_room_share: aduRef.roomShare ?? null,
+  };
   const out = {
     run_id: id,
+    lever_settings: leverSettings,
     reproduce: {
       settings: SETTINGS, // D-252: "production", or the override stamp
       command,
@@ -3938,7 +4039,7 @@ async function main(): Promise<void> {
         ...(F5_PARKING_CAP !== undefined ? { parking_cap: { spaces_per_home: F5_PARKING_CAP, saving: "the spaces between the requirement and the larger of the cap and builders' own choice, max(cap, required × (1 − parking_share_dropped)) (D-383)",
           disclosure: PARKING_CAP_DISCLOSURE, bias: "under" } } : {}) },
       {
-        ...scenarioJson(tod),
+        ...scenarioJson(tod), ...TOD_EVIDENCE,
         major_transit_stop: (freqBusStops.length || existsSync(FREQ_TABLE)) && !TOD_RAIL
           ? (F5_TOD && !TOD_RAIL ? "D-378 (tod_frequency): " : "") + "D-239: a rail (subway, commuter rail) or light-rail station (California PRC 21064.3; street-running trolley stops excluded), or a stop served by a bus route (BRT included) with a headway of " + (F5_TOD && !TOD_RAIL ? F5_TOD : "15") + " minutes or less in both weekday peaks (07:00-09:00 and 16:00-18:00; California PRC 21155(b) service interval), from the GTFS feeds NTD reporters submit to FTA (public domain under FTA's NTD requirement; only the weblinks FTA publishes, D-241; skipped links are listed by the adapter). Stations: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US); bus: adapters/national/gtfs_frequent_stops.py"
           : "California PRC 21064.3 style: rail (subway, commuter rail) and light-rail stations; street-running trolley stops and intersections of 15-minute bus routes qualify only by the frequency test, which awaits schedule data (excluded here). Stops: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US)",
@@ -4106,7 +4207,7 @@ async function main(): Promise<void> {
     const series: [string, Float64Array[][] | undefined][] = [["adu_benchmark", adu.countyYearDraws], ["missing_middle_benchmark", middle.countyYearDraws], ["parking_benchmark", parking.countyYearDraws],
       ["tod_benchmark", tod.countyYearDraws], ["fee_benchmark", fees.countyYearDraws], ["adu_all_types", aduAll?.countyYearDraws],
       ["lot_size_cap_total", lotCap?.countyYearDraws], ["lot_size_cap_splits", lotCap?.split.countyYearDraws], ["lot_size_cap_subdivisions", lotCap?.subdivision.countyYearDraws],
-      ["single_stair_cost_channel", stair?.costChannel.countyYearDraws]];
+      ["single_stair_cost_channel", stair?.costChannel.countyYearDraws], ["adu_covered", coveredForDump]];
     const index: Record<string, unknown> = { run_id: id, draws, years: years.length, counties: contexts.map((c) => c.geoid), files: [] as string[] };
     for (const [name, cy] of series) {
       if (!cy) continue;
@@ -4120,6 +4221,14 @@ async function main(): Promise<void> {
     index.tod_station_area_homes_by_county = Object.fromEntries(contexts.map((c, i) => [c.geoid, todHomes[i]]));
     index.county_homes_from_tracts = Object.fromEntries(contexts.map((c) => [c.geoid, tractRows.filter((t) => t.geoid === c.geoid).reduce((x, t) => x + t.housingUnits, 0)]));
     writeFileSync(`${dir}/index.json`, JSON.stringify(index) + "\n");
+  }
+  // D-387 (lane U/F, docs/f5-wiring/UF.md): GLASSBOX_ELIGIBILITY_DUMP=<path> writes the eligible-lot and lot-room draws at
+  // the run's lever settings (room share after the setbacks factor), in parta/l0.ts's shape. Reading only.
+  if (process.env.GLASSBOX_ELIGIBILITY_DUMP) {
+    const ac = aduCounties();
+    writeFileSync(process.env.GLASSBOX_ELIGIBILITY_DUMP, JSON.stringify({ what: "eligible lots (l0) and lot-room share per county and draw at the run's lever settings (D-387; docs/f5-wiring/UF.md)", run_id: id, draws, seed, lever_settings: leverSettings,
+      counties: Object.fromEntries(contexts.map((c, i) => [c.geoid, { density_class: c.densityClass ?? null, basis: eligibility[i]?.basis ?? null,
+        l0: Array.from(c.eligibleLotsDraws ?? new Float64Array(draws).fill(c.sfDetached), (x) => Math.round(x)), room_share: ac[i]!.roomShareDraws ? Array.from(ac[i]!.roomShareDraws!, (x) => Number(x.toFixed(5))) : null }])) }) + "\n");
   }
   mark("assemble and write output");
   writeFileSync(`${OUT_DIR}/profile_${stateFips}.json`, JSON.stringify({

@@ -114,7 +114,9 @@ test("levers: homes per lot says 4 to 6 barely move the result (true of the stor
   const hpl = LEVER_GROUPS.find((d) => d.id === "homes_per_lot")!;
   assert.match(hpl.caveat!, /4, 5 and 6 give nearly the same result/);
   assert.match(hpl.caveat!, /assumed not to bind/);
-  for (const id of ["fee_cut", "mm_parking"]) assert.equal(LEVER_GROUPS.find((d) => d.id === id)!.caveat, COST_RESPONSE_NOTE);
+  // D-387: mm_parking's caveat also carries the ratified "disagrees with published evidence" limits line, then the note
+  assert.equal(LEVER_GROUPS.find((d) => d.id === "fee_cut")!.caveat, COST_RESPONSE_NOTE);
+  assert.ok(LEVER_GROUPS.find((d) => d.id === "mm_parking")!.caveat!.endsWith(COST_RESPONSE_NOTE));
   assert.match(COST_RESPONSE_NOTE, /California counties/);
 });
 

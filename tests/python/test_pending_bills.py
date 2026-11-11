@@ -77,8 +77,10 @@ def load(abbr: str) -> dict:
 
 
 def test_app_levers_parsed():
-    # D-387: ten of the 13 coming-later levers went live; opt_out (group I), min_lot_size and single_stair remain.
-    assert len(APP_LEVERS) >= 20 and sum(s == "coming later" for s in APP_LEVERS.values()) == 3
+    # D-387: the coming-later levers are now a subset of opt_out (group I), min_lot_size and single_stair (no workspace
+    # view yet) and fee_amount (live once its K1 comparison has run); every other lever is live.
+    later = {k for k, s in APP_LEVERS.items() if s == "coming later"}
+    assert len(APP_LEVERS) >= 20 and later <= {"opt_out", "min_lot_size", "single_stair", "fee_amount"} and "opt_out" in later
 
 
 @pytest.mark.parametrize("abbr", STATES)

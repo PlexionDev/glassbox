@@ -80,7 +80,9 @@ export const ADU_DETACHED: Record<"hb2186" | "sb1346", string[]> = { hb2186: [],
 export const MM_BASES: Record<"middle" | "hb2185", string[]> = { middle: BASES.current!, hb2185: BASES.hb2185! };
 const tag = (x: number | string) => String(x).replace(".", "p").replace("-", "_");
 const bills = ["hb2186", "sb1346"] as const, mms = ["middle", "hb2185"] as const;
-const process4 = [...bills.map((b) => ({ base: `${b}_detached`, flags: ADU_DETACHED[b] })), ...mms.map((b) => ({ base: b, flags: MM_BASES[b] }))];
+// The detached HB 2186 base has no flags of its own, so its runs are the middle runs (which carry every ADU and missing-
+// middle scenario); only SB 1346's detached base (its exclusions and clock) needs runs of its own.
+const process4 = [{ base: "sb1346_detached", flags: ADU_DETACHED.sb1346 }, ...mms.map((b) => ({ base: b, flags: MM_BASES[b] }))];
 export const F5_GRID: GridRun[] = [
   ...bills.flatMap((b) => [0, 2].map((n) => ({ id: `f5_adu_per_lot_${n}_${b}`, flags: [...ADU_BILLS[b], "--adu-per-lot", String(n)] }))),
   ...bills.map((b) => ({ id: `f5_owner_may_require_${b}`, flags: [...ADU_BILLS[b], "--owner-occupancy", "may-require"] })),
@@ -89,9 +91,8 @@ export const F5_GRID: GridRun[] = [
   ...[0.5, 1, 2].flatMap((c) => [{ id: `f5_parking_cap_${tag(c)}_parking`, flags: ["--parking-cap", String(c)] }, { id: `f5_parking_cap_${tag(c)}_hb2185`, flags: [...BASES.hb2185!, "--parking-cap", String(c)] }]),
   ...process4.flatMap(({ base, flags }) => [0.5, 0.7, 0.8, 0.95].map((o) => ({ id: `f5_hearing_${tag(o)}_${base}`, flags: [...flags, "--by-right", "hearing", "--relief-odds", String(o)] }))),
   ...process4.flatMap(({ base, flags }) => [0, 0.02, 0.05, 0.08].map((x) => ({ id: `f5_local_review_${tag(x)}_${base}`, flags: [...flags, "--design-standards", "local_review", "--design-premium", String(x)] }))),
-  ...(["current", "hb2186", "hb2185"] as const).flatMap((b) => [5000, 10000, 20000].map((n) => ({ id: `f5_reach_${n}_${b}`, flags: [...(b === "hb2186" ? ADU_BILLS.hb2186 : b === "hb2185" ? BASES.hb2185! : BASES.current!), "--reach-population", String(n)] }))),
-  ...[0, 0.5].map((x) => ({ id: `f5_reach_hb2185_ds${tag(x)}_hb2185`, flags: [...BASES.hb2185!, "--reach-population", "hb2185", ...(x ? ["--reach-district-share", String(x)] : [])] })),
-  { id: "f5_reach_counties_example_current", flags: ["--reach-population", "counties:42003,42101"] },
+  ...(["current", "hb2186", "sb1346", "hb2185"] as const).flatMap((b) => [5000, 10000, 20000].map((n) => ({ id: `f5_reach_${n}_${b}`, flags: [...(b === "hb2186" ? ADU_BILLS.hb2186 : b === "sb1346" ? ADU_BILLS.sb1346 : b === "hb2185" ? BASES.hb2185! : BASES.current!), "--reach-population", String(n)] }))),
+  { id: "f5_reach_hb2185_ds0_hb2185", flags: [...BASES.hb2185!, "--reach-population", "hb2185"] },
   ...[3000, 5000, 10000].map((n) => ({ id: `f5_min_lot_size_${n}`, flags: ["--lot-size-cap", `pa_cap_${n}`] })),
   ...[4, 5, 6].map((n) => ({ id: `f5_single_stair_${n}`, flags: ["--single-stair", `pa_whatif_${n}`] })),
   ...["rail", "10", "20", "30"].map((x) => ({ id: `f5_tod_stops_${x}`, flags: ["--tod-stops", x] })),
@@ -102,26 +103,52 @@ export const F5_HELD_OUT: GridRun[] = [
   ...process4.map(({ base, flags }) => ({ id: `f5_local_review_0p035_${base}`, flags: [...flags, "--design-standards", "local_review", "--design-premium", "0.035"], heldOut: true })),
   ...[37500, 62500, 87500].map((x) => ({ id: `f5_fee_amount_${x}`, flags: ["--set", `fee_baseline_per_unit_usd=${x}`], heldOut: true })),
 ];
+/** D-387 check-only runs (tools/d387-checks.ts): not settings the app offers, so not in levers.json. */
+export const CHECK_RUNS: GridRun[] = [
+  { id: "f5x_reach_hb2185_ds0p5_hb2185", flags: [...BASES.hb2185!, "--reach-population", "hb2185", "--reach-district-share", "0.5"] },
+  { id: "f5x_reach_counties_example_current", flags: ["--reach-population", "counties:42003,42101"] },
+  { id: "f5x_lsc_binding0", flags: ["--lot-size-cap", "pa_cap_5000", "--set", "lsc_binding_share=0"] },
+  { id: "f5x_reach_2000000_current", flags: ["--reach-population", "2000000"] },
+  { id: "f5x_reach_10000_sb1346", flags: [...ADU_BILLS.sb1346, "--reach-population", "10000"] },
+  { id: "f5x_hearing_neutral_middle", flags: ["--by-right", "hearing", "--relief-odds", "1", "--set", "f4_relief_extra_months=0", "--set", "f4_relief_deterrence=0"] },
+  { id: "f5x_hearing_neutral_hb2185", flags: [...BASES.hb2185!, "--by-right", "hearing", "--relief-odds", "1", "--set", "f4_relief_extra_months=0", "--set", "f4_relief_deterrence=0"] },
+  { id: "f5x_review_neutral_middle", flags: ["--design-standards", "local_review", "--design-premium", "0", "--set", "f4_design_time_share=0"] },
+  { id: "f5x_review_neutral_hb2185", flags: [...BASES.hb2185!, "--design-standards", "local_review", "--design-premium", "0", "--set", "f4_design_time_share=0"] },
+  { id: "f5x_adu2_rate0_hb2186", flags: [...ADU_BILLS.hb2186, "--adu-per-lot", "2", "--set", "f4_second_adu_relative_rate=0"] },
+  { id: "f5x_adu2_ca1_hb2186", flags: [...ADU_BILLS.hb2186, "--adu-per-lot", "2", "--set", "f4_ca_second_unit_share=1"] },
+  { id: "f5x_owner_adopt0_hb2186", flags: [...ADU_BILLS.hb2186, "--owner-occupancy", "may-require", "--set", "f4_owner_rule_adopting_share=0"] },
+  { id: "f5x_repeat_max_stories_4_middle", flags: ["--max-stories", "4"] },
+  { id: "f5x_repeat_hearing_0p7_middle", flags: ["--by-right", "hearing", "--relief-odds", "0.7"] },
+  { id: "f5x_repeat_tod_stops_30", flags: ["--tod-stops", "30"] },
+  { id: "f5x_official_0_flags_current", flags: ["--parking-cap", "0.0", "--max-stories", "3", "--by-right", "by_right", "--tod-stops", "15"] },
+];
 export const ALL_RUNS = [...GRID, ...HELD_OUT, ...F5_GRID, ...F5_HELD_OUT];
+/** Every run the grid script can make: the app's runs and the check-only runs. */
+export const RUNNABLE = [...ALL_RUNS, ...CHECK_RUNS];
 export const runFile = (outputs: string, id: string) => join(outputs, "levers", id, "run_42.json");
 export const commandOf = (r: GridRun) => `node cli/run.ts ${[...COMMON, ...r.flags].join(" ")}`;
 
 async function main() {
   const { values } = parseArgs({ options: { "data-dir": { type: "string" }, jobs: { type: "string", default: "4" }, only: { type: "string" }, prefix: { type: "string" }, outputs: { type: "string", default: join(ROOT, "outputs") }, force: { type: "boolean", default: false },
     // D-387: also write each run's per-draw scenario values (cli/run.ts GLASSBOX_SCENARIO_DRAWS) for the lever checks.
-    "scenario-draws": { type: "boolean", default: false } } });
+    "scenario-draws": { type: "boolean", default: false },
+    // D-387 (lane U/F): also write each run's eligible-lot and lot-room draws (cli/run.ts GLASSBOX_ELIGIBILITY_DUMP).
+    eligibility: { type: "boolean", default: false },
+    // D-387 (lane U/F): --ledger-dump on every stored run that allows it (no F5 lever flag; cli/run.ts refuses the rest).
+    ledger: { type: "boolean", default: false } } });
   if (!values["data-dir"]) throw new Error("--data-dir <data/processed> is required");
   const only = values.only ? new Set(values.only.split(",")) : null;
-  const todo = ALL_RUNS.filter((r) => (!only || only.has(r.id)) && (!values.prefix || r.id.startsWith(values.prefix)) && (values.force || !existsSync(runFile(values.outputs!, r.id))));
+  const todo = RUNNABLE.filter((r) => (!only || only.has(r.id)) && (!values.prefix || r.id.startsWith(values.prefix)) && (values.force || !existsSync(runFile(values.outputs!, r.id))));
   const jobs = Math.max(1, Number(values.jobs));
   let next = 0;
   const worker = async () => {
     while (next < todo.length) {
       const r = todo[next++]!;
       const out = dirname(runFile(values.outputs!, r.id));
-      const args = ["cli/run.ts", ...COMMON, ...r.flags, "--data-dir", values["data-dir"]!, "--out-dir", out];
+      const ledgerOk = values.ledger && !r.id.startsWith("f5");
+      const args = ["cli/run.ts", ...COMMON, ...r.flags, "--data-dir", values["data-dir"]!, "--out-dir", out, ...(ledgerOk ? ["--ledger-dump", join(out, "ledger")] : [])];
       const t0 = Date.now();
-      const code = await new Promise<number>((res) => { const p = spawn(process.execPath, args, { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"], env: values["scenario-draws"] ? { ...process.env, GLASSBOX_SCENARIO_DRAWS: "1" } : process.env }); p.on("close", (c) => res(c ?? 1)); });
+      const code = await new Promise<number>((res) => { const p = spawn(process.execPath, args, { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"], env: { ...process.env, GLASSBOX_GRID_KEY: r.id, ...(values["scenario-draws"] ? { GLASSBOX_SCENARIO_DRAWS: "1" } : {}), ...(values.eligibility ? { GLASSBOX_ELIGIBILITY_DUMP: join(out, "eligibility_42.json") } : {}) } }); p.on("close", (c) => res(c ?? 1)); });
       console.log(`${r.id}: ${code === 0 ? "done" : `failed (${code})`} in ${Math.round((Date.now() - t0) / 1000)} s`);
       if (code !== 0) process.exitCode = 1;
     }
