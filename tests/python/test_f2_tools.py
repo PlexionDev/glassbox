@@ -498,3 +498,53 @@ def test_adu_range_carries_both_within_bin_forms_and_central_keeps_log_uniform(n
             n += 1
             inside80 += all(v["adu"]["p10"] - 1e-4 <= x <= v["adu"]["p90"] + 1e-4 for x in forms)
     print(f"{name}: both forms inside the 80% range in {inside80} of {n} counties")
+
+
+WIDTH = json.loads((ROOT / "validation/accuracy/e192/width_calibration.json").read_text())
+
+
+@pytest.mark.parametrize("name", ["model_ranges", "dev_ranges"])
+def test_adu_band_is_the_width_formula_with_the_calibrated_k(name):
+    d = json.loads((ROOT / f"validation/accuracy/e192/{name}.json").read_text())
+    k = WIDTH["k"]
+    assert d["adu_width"]["k"] == k and d["adu_width"]["calibration"] == "validation/accuracy/e192/width_calibration.json"
+    for s in d["sets"].values():
+        for v in list(s.values())[:25]:
+            c, u = v["central_adu"], v["adu_unwidened"]
+            lo, hi = c * (u["p10"] / c) ** k, min(1.0, c * (u["p90"] / c) ** k)
+            assert abs(v["adu"]["p10"] - min(lo, u["p50"])) <= 1e-4 and abs(v["adu"]["p90"] - max(hi, u["p50"])) <= 1e-4
+            assert v["adu"]["p50"] == u["p50"]
+
+
+def test_widened_dev_ranges_cover_at_least_0_80_of_the_development_reading():
+    dev = json.loads((ROOT / "validation/accuracy/e192/dev_ranges.json").read_text())["sets"]["development"]
+    measured = json.loads((ROOT / "validation/accuracy/e192/dev_reading.json").read_text())["measured"]
+    inside = [dev[g]["adu"]["p10"] <= m["adu"] <= dev[g]["adu"]["p90"] for g, m in measured.items()]
+    assert len(inside) == 221 and sum(inside) / len(inside) >= 0.80
+
+
+def test_k_reproduces_from_the_calibration_rule():
+    spec = __import__("importlib.util").util.spec_from_file_location("w", ROOT / "tools/f2_width_calibration.py")
+    w = __import__("importlib.util").util.module_from_spec(spec)
+    spec.loader.exec_module(w)
+    dev = json.loads((ROOT / "validation/accuracy/e192/dev_ranges.json").read_text())["sets"]["development"]
+    measured = json.loads((ROOT / "validation/accuracy/e192/dev_reading.json").read_text())["measured"]
+    rows = [(m["adu"], dev[g]["central_adu"], dev[g]["adu_unwidened"]["p10"], dev[g]["adu_unwidened"]["p90"]) for g, m in sorted(measured.items())]
+    k = next(round(i * 0.01, 2) for i in range(1, 501) if w.coverage(rows, i * 0.01) >= 0.80)
+    assert k == WIDTH["k"]
+
+
+def test_the_0115_acre_range_is_not_widened():
+    import subprocess
+    before = json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "d237d0417d044c8d7c866bed683b150d0f707664:validation/accuracy/e192/model_ranges.json"],
+                                       capture_output=True, text=True, check=True).stdout)
+    for set_name, s in MODEL["sets"].items():
+        for g, v in s.items():
+            assert v["mm"] == before["sets"][set_name][g]["mm"] and v["central"] == before["sets"][set_name][g]["central"]
+            assert v["central_adu"] == before["sets"][set_name][g]["central_adu"]
+
+
+def test_the_funnel_reads_the_same_k():
+    from pipeline import funnel_geo
+    assert funnel_geo.ADU_WIDTH == ROOT / "validation/accuracy/e192/width_calibration.json"
+    assert json.loads(funnel_geo.ADU_WIDTH.read_text())["k"] == MODEL["adu_width"]["k"] == WIDTH["k"]
