@@ -34,10 +34,18 @@ def coming_later_ids() -> list[str]:
     return re.findall(r'\{ id: "([a-z_]+)",[^\n]*status: "coming later"', src)
 
 
+def live_ids() -> list[str]:
+    src = (ROOT / "app/lib/levers.ts").read_text()
+    return re.findall(r'\{ id: "([a-z_]+)",[^\n]*status: "live"', src)
+
+
 def test_register_covers_every_coming_later_lever():
+    # D-373: the register holds the 13 levers that were coming later; since D-387 each is either live in the app or still
+    # coming later (opt_out, and the two separate lines the workspace has no view for yet), never missing.
     ids = [lv["id"] for lv in REG["levers"]]
     assert len(ids) == len(set(ids)) == 13
-    assert sorted(ids) == sorted(coming_later_ids())
+    assert set(coming_later_ids()) <= set(ids)
+    assert set(ids) <= set(coming_later_ids()) | set(live_ids())
 
 
 def test_every_input_is_labelled_and_sourced():

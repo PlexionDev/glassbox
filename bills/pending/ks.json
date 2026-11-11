@@ -410,7 +410,7 @@
     {
      "library_lever": "impact_fees",
      "app_lever": "fee_amount",
-     "model_status": "coming later",
+     "model_status": "not modelled",
      "section": "Sec. 1(a) (cities; Sec. 2(a) the same for counties)",
      "reading": "No right-of-way dedication as a permit condition without consent and fair compensation.",
      "citation": {
@@ -422,11 +422,11 @@
      }
     }
    ],
-   "lever_reading": "Would have barred cities and counties from requiring a grant of right-of-way as a condition of a building permit unless the owner consents and is paid fair compensation. An in-kind exaction, closest to the fee lever; the model's live fee lever is a cut to cash fees per home, so this needs the coming-later fee level lever (fee_amount) with exactions counted.",
+   "lever_reading": "Would have barred cities and counties from requiring a grant of right-of-way as a condition of a building permit unless the owner consents and is paid fair compensation. An in-kind exaction, closest to the fee lever; the model's fee levers (the cut and, since D-387, the fee level, fee_amount) act on cash fees per home only, so an exaction of land is not counted and this clause is not modelled.",
    "definition": {
     "written": false,
     "path": null,
-    "reason": "Died in committee; the lever it needs is not built."
+    "reason": "Died in committee; the fee levers do not count exactions."
    },
    "app_label": "Most recent session, did not pass"
   },

@@ -37,15 +37,34 @@ const triple = (v: unknown): Q => { const o = v as { p10: number; p50: number; p
 
 /** Scenarios each run family's lever acts on (the official current-law run carries every benchmark). */
 function scenariosOf(r: GridRun): string[] {
+  if (r.id.startsWith("f5_")) return f5ScenariosOf(r.id);
   if (r.id === "official_current") return ["missing_middle_benchmark", "fee_benchmark", "fee_companion_documented_fees", "tod_benchmark"];
   if (r.id.startsWith("mm_") || r.id === "official_hb2185") return ["missing_middle_benchmark"];
   if (r.id.startsWith("fee_cut_")) return ["fee_benchmark", "fee_companion_documented_fees"];
   if (r.id.startsWith("tod_")) return ["tod_benchmark"];
   return ["adu_all_types", "adu_benchmark"];
 }
+/** D-387: the scenarios each F5 lever run acts on (docs/f5-wiring/*.md). */
+function f5ScenariosOf(id: string): string[] {
+  if (/^f5_(adu_per_lot|owner|setbacks)_/.test(id) || /^f5_reach_\d+_hb2186$/.test(id)) return ["adu_all_types", "adu_benchmark"];
+  if (id.startsWith("f5_max_stories_")) return ["missing_middle_benchmark"];
+  if (id.startsWith("f5_parking_cap_")) return id.endsWith("_hb2185") ? ["missing_middle_benchmark", "parking_benchmark"] : ["parking_benchmark"];
+  if (id.startsWith("f5_hearing_") || id.startsWith("f5_local_review_")) return ["adu_benchmark", "missing_middle_benchmark"];
+  if (/^f5_reach_\d+_current$/.test(id) || id === "f5_reach_counties_example_current") return ["missing_middle_benchmark", "fee_benchmark", "parking_benchmark", "adu_benchmark"];
+  if (/_hb2185$/.test(id)) return ["missing_middle_benchmark"];
+  if (id.startsWith("f5_tod_stops_")) return ["tod_benchmark"];
+  if (id.startsWith("f5_fee_amount_")) return ["fee_benchmark"];
+  return []; // min_lot_size and single_stair: separate lines with no workspace view yet; every scenario must stay official
+}
 /** The official run whose other scenarios a lever run must leave unchanged. */
 function officialOf(r: GridRun): string {
   if (r.id.startsWith("official_")) return r.id;
+  if (r.id.startsWith("f5_")) {
+    if (r.id.endsWith("_hb2186")) return "official_hb2186";
+    if (r.id.endsWith("_sb1346") || r.id.endsWith("_sb1346_detached")) return "official_sb1346";
+    if (r.id.endsWith("_hb2185")) return "official_hb2185";
+    return "official_current";
+  }
   if (r.id.startsWith("adu_")) return "official_hb2186";
   return "official_current";
 }
@@ -118,7 +137,7 @@ export function buildLevers(outputsDir: string): LeversFile {
     if (o === r.id) continue;
     const d = docs[r.id]!, od = docs[o]!;
     // leaving places out applies to every lot- and cost-based scenario of the run (its excluded_places.applies_to)
-    const own = new Set([...scenariosOf(r), ...(r.id === "adu_reach_out_noclock" ? ((d.excluded_places as Json).applies_to as string[]) : [])]);
+    const own = new Set([...scenariosOf(r), ...(r.id === "adu_reach_out_noclock" || r.id.startsWith("f5_reach_") ? ((d.excluded_places as Json).applies_to as string[]) : [])]);
     for (const s of (d.scenarios as Json[]).map((x) => String(x.scenario))) {
       if (own.has(s)) continue;
       const x = pointer(d, `${scenPtr(d, s)}/increment_vs_baseline/five_year_total`);
@@ -178,9 +197,12 @@ export function emulatorError(f: Pick<LeversFile, "runs" | "blocks" | "held_out"
   const out: LeversFile["emulator"] = {};
   for (const h of f.held_out) {
     const rec = f.runs[h]!;
-    const [lever, value] = Object.entries(rec.settings).find(([k]) => ["fee_cut", "tod_radius", "adu_min_size"].includes(k))! as [string, number];
+    // D-387: the F5 sliders (fee level, hearing odds, review premium) interpolate at the held-out run's other settings.
+    const f5 = Object.entries(rec.settings).find(([k]) => ["fee_amount", "relief_odds", "design_premium"].includes(k)) as [string, number] | undefined;
+    const [lever, value] = f5 ?? Object.entries(rec.settings).find(([k]) => ["fee_cut", "tod_radius", "adu_min_size"].includes(k))! as [string, number];
+    const base = f5 ? Object.fromEntries(Object.entries(rec.settings).filter(([k]) => k !== lever)) : undefined;
     for (const [scen, full] of Object.entries(f.blocks[h]!)) {
-      const est = interpolate(f, lever, value, scen, { gridOnly: true });
+      const est = interpolate(f, lever, value, scen, { gridOnly: true, ...(base ? { base } : {}) });
       if (!est) throw new Error(`${h}: no grid runs on both sides of ${lever}=${value}`);
       const fq = full.state.added_five_year.typical!.q as Q;
       const eq = est.state as Q;
@@ -191,6 +213,13 @@ export function emulatorError(f: Pick<LeversFile, "runs" | "blocks" | "held_out"
       const r1 = (v: number) => Math.round(v * 10) / 10;
       e.checks.push({ run: h, value, scenario: scen, between: est.between, full_state: fq, estimate_state: eq.map(r1) as Q, rel_error_state: rel, county_p50_median_abs_error: r1(cabs[Math.floor((cabs.length - 1) / 2)] ?? 0), county_p50_max_abs_error: r1(cabs[cabs.length - 1] ?? 0) });
       e.max_abs_rel_error_state = e.max_abs_rel_error_state.map((m, i) => Math.max(m, Math.abs(rel[i]!))) as Q;
+      // D-387 register emulator rule: statewide P10, P50 and P90 within one tenth of the statewide P10 to P90 width; each
+      // county's P50 within one fifth of its width where its P90 exceeds 10 homes. Recorded for the F5 sliders; the app
+      // shows their straight line only when every held-out setting passes.
+      const width = fq[2] - fq[0];
+      const statePass = fq.every((v, i) => Math.abs(eq[i]! - v) <= 0.1 * width + 1e-9);
+      const countyPass = Object.entries(full.counties).every(([g, c]) => { const q = c.q as Q; return q[2] <= 10 || Math.abs((est.counties[g]?.[1] ?? 0) - q[1]) <= 0.2 * (q[2] - q[0]) + 1e-9; });
+      if (f5) (e as { thresholds_pass?: boolean }).thresholds_pass = ((e as { thresholds_pass?: boolean }).thresholds_pass ?? true) && statePass && countyPass;
     }
   }
   return out;

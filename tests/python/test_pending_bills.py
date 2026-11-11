@@ -77,7 +77,8 @@ def load(abbr: str) -> dict:
 
 
 def test_app_levers_parsed():
-    assert len(APP_LEVERS) >= 20 and sum(s == "coming later" for s in APP_LEVERS.values()) == 13
+    # D-387: ten of the 13 coming-later levers went live; opt_out (group I), min_lot_size and single_stair remain.
+    assert len(APP_LEVERS) >= 20 and sum(s == "coming later" for s in APP_LEVERS.values()) == 3
 
 
 @pytest.mark.parametrize("abbr", STATES)

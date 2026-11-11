@@ -38,7 +38,39 @@ export interface Settings {
   adu_reach?: "covered" | "excluded";
   adu_clock?: "off" | "on";
   adu_types?: "all" | "detached";
+  // F5 levers (D-387; docs/f5-wiring/*.md; cli/run.ts flags in brackets)
+  /** ADUs per lot: 0, 1 (official) or 2 [--adu-per-lot]. */
+  adu_per_lot?: "0" | "1" | "2";
+  /** Owner occupancy: towns barred from requiring it (official, the ADU bills) or may require it [--owner-occupancy]. */
+  owner_occupancy?: "barred" | "may_require";
+  /** ADU side and rear setbacks [--setbacks]. */
+  setbacks?: "local" | "bill_4ft" | "none";
+  /** Story limit for 2 to 6 home buildings: 1 to 4, 3 official [--max-stories]. */
+  max_stories?: "1" | "2" | "3" | "4";
+  /** Cap on parking spaces a town may require per home: 0 (official), 0.5, 1, 2 [--parking-cap]. */
+  parking_per_home?: "0" | "0.5" | "1" | "2";
+  /** Fees per home before the cut, USD (official $50,000) [--set fee_baseline_per_unit_usd]. */
+  fee_amount?: number;
+  /** Where the policy applies [--reach-population]: statewide (official), towns of at least 5,000, 10,000 or 20,000
+   *  people, or HB 2185 section 602(d)'s tiers (missing middle in HB 2185 only). */
+  reach_population?: "statewide" | "5000" | "10000" | "20000" | "hb2185";
+  /** Bus frequency that counts for TOD [--tod-stops]: rail only, 10, 15 (official), 20 or 30 minutes. */
+  tod_frequency?: "rail" | "10" | "15" | "20" | "30";
+  /** By right (official) or a hearing [--by-right], with the hearing's approval odds [--relief-odds]. */
+  by_right?: "by_right" | "hearing";
+  relief_odds?: number;
+  /** Objective design standards (official) or local case-by-case review [--design-standards], with its cost premium [--design-premium]. */
+  design_standards?: "objective" | "local_review";
+  design_premium?: number;
 }
+/** D-387: the official value of each F5 lever; a stored run that records no value for one was made at this value. */
+export const F5_OFFICIAL: Settings = {
+  adu_per_lot: "1", owner_occupancy: "barred", setbacks: "local", max_stories: "3", parking_per_home: "0", fee_amount: 50000,
+  reach_population: "statewide", tod_frequency: "15", by_right: "by_right", relief_odds: 0.8, design_standards: "objective", design_premium: 0.02,
+};
+/** Evidence labels the register asks for beside a result moved by these levers (D-373 M11; D-383). */
+export const ASSUMPTION_DRIVEN = "assumption-driven: shows direction, not size";
+export const DISAGREES_WITH_EVIDENCE = "disagrees with published evidence: see limits";
 export type LeverId = keyof Settings;
 export interface LeverRunRecord { path: string; run_id: string; sha256: string; command: string; held_out: boolean; settings: Settings }
 export interface EmulatorCheck {
@@ -70,20 +102,57 @@ export const LEVER_RUN_SETTINGS: Record<string, Settings> = {
   ...Object.fromEntries([0.25, 0.35, 0.65, 0.75].map((r) => [`tod_r${Math.round(r * 100)}`, { tod_radius: r }])),
   ...Object.fromEntries([400, 500, 800, 900, 1000].map((s) => [`adu_min_${s}`, ADU(s, "covered", "off")])),
   adu_reach_out_noclock: ADU(600, "excluded", "off"),
+  ...F5_RUN_SETTINGS(),
 };
+/** Settings of the F5 grid runs (app/scripts/lever-grid.ts F5_GRID and F5_HELD_OUT hold the flags). */
+function F5_RUN_SETTINGS(): Record<string, Settings> {
+  const out: Record<string, Settings> = {};
+  const adu = { hb2186: ADU(600, "covered", "off"), sb1346: ADU(600, "excluded", "on") } as const;
+  const mm = { middle: MM(6, "required"), hb2185: MM(4, "none") } as const;
+  const tag = (x: number | string) => String(x).replace(".", "p").replace("-", "_");
+  for (const b of ["hb2186", "sb1346"] as const) {
+    for (const n of ["0", "2"] as const) out[`f5_adu_per_lot_${n}_${b}`] = { ...adu[b], adu_per_lot: n };
+    out[`f5_owner_may_require_${b}`] = { ...adu[b], owner_occupancy: "may_require" };
+    out[`f5_setbacks_bill_4ft_${b}`] = { ...adu[b], setbacks: "bill_4ft" };
+    out[`f5_setbacks_none_${b}`] = { ...adu[b], setbacks: "none" };
+  }
+  for (const b of ["middle", "hb2185"] as const) for (const n of ["1", "2", "4"] as const) out[`f5_max_stories_${n}_${b}`] = { ...mm[b], max_stories: n };
+  for (const c of ["0.5", "1", "2"] as const) { out[`f5_parking_cap_${tag(c)}_parking`] = { parking_per_home: c }; out[`f5_parking_cap_${tag(c)}_hb2185`] = { ...mm.hb2185, parking_per_home: c }; }
+  const bases: [string, Settings][] = [["hb2186_detached", adu.hb2186], ["sb1346_detached", adu.sb1346], ["middle", mm.middle], ["hb2185", mm.hb2185]];
+  for (const [base, st] of bases) {
+    for (const o of [0.5, 0.6, 0.7, 0.8, 0.875, 0.95]) out[`f5_hearing_${tag(o)}_${base}`] = { ...st, by_right: "hearing", relief_odds: o };
+    for (const x of [0, 0.02, 0.035, 0.05, 0.08]) out[`f5_local_review_${tag(x)}_${base}`] = { ...st, design_standards: "local_review", design_premium: x };
+  }
+  for (const n of ["5000", "10000", "20000"] as const) {
+    out[`f5_reach_${n}_current`] = { ...MM(6, "required"), fee_cut: 0.5, tod_radius: 0.5, reach_population: n };
+    out[`f5_reach_${n}_hb2186`] = { ...adu.hb2186, reach_population: n };
+    out[`f5_reach_${n}_hb2185`] = { ...mm.hb2185, reach_population: n };
+  }
+  out.f5_reach_hb2185_ds0_hb2185 = { ...mm.hb2185, reach_population: "hb2185" };
+  out.f5_reach_hb2185_ds0p5_hb2185 = { ...mm.hb2185, reach_population: "hb2185" }; // the district-reading sensitivity (not a setting)
+  out.f5_reach_counties_example_current = { ...MM(6, "required"), fee_cut: 0.5, tod_radius: 0.5 }; // a check run, not a setting
+  for (const n of [3000, 5000, 10000]) out[`f5_min_lot_size_${n}`] = {};
+  for (const n of [4, 5, 6]) out[`f5_single_stair_${n}`] = {};
+  for (const x of ["rail", "10", "20", "30"] as const) out[`f5_tod_stops_${x}`] = { tod_radius: 0.5, tod_frequency: x };
+  for (const x of [0, 10000, 25000, 37500, 62500, 75000, 87500, 100000]) out[`f5_fee_amount_${x}`] = { fee_cut: 0.5, fee_amount: x };
+  return out;
+}
 
-type Family = "adu" | "mm" | "fee" | "tod";
+type Family = "adu" | "mm" | "fee" | "tod" | "parking";
 export interface PolicyLevers { family: Family | null; scenario: string; official: Settings; levers: LeverId[] }
 /** Each workspace policy's levers and official settings (the bill text or the contest benchmark definition). */
+const F5_ADU: LeverId[] = ["adu_per_lot", "owner_occupancy", "setbacks", "by_right", "relief_odds", "design_standards", "design_premium", "reach_population"];
+const F5_MM: LeverId[] = ["max_stories", "by_right", "relief_odds", "design_standards", "design_premium", "reach_population"];
+const off = (ks: LeverId[]): Settings => Object.fromEntries(ks.map((k) => [k, F5_OFFICIAL[k]])) as Settings;
 export const POLICY_LEVERS: Partial<Record<PolicyId, PolicyLevers>> = {
-  hb2186: { family: "adu", scenario: "adu_all_types", official: { ...ADU(600, "covered", "off"), adu_types: "all" }, levers: ["adu_types", "adu_min_size", "adu_reach", "adu_clock"] },
-  sb1346: { family: "adu", scenario: "adu_all_types", official: { ...ADU(600, "excluded", "on"), adu_types: "all" }, levers: ["adu_types", "adu_min_size", "adu_reach", "adu_clock"] },
-  hb2185: { family: "mm", scenario: "missing_middle_benchmark", official: MM(4, "none"), levers: ["homes_per_lot", "mm_parking"] },
-  middle: { family: "mm", scenario: "missing_middle_benchmark", official: MM(6, "required"), levers: ["homes_per_lot", "mm_parking"] },
-  fees: { family: "fee", scenario: "fee_benchmark", official: { fee_cut: 0.5 }, levers: ["fee_cut"] },
+  hb2186: { family: "adu", scenario: "adu_all_types", official: { ...ADU(600, "covered", "off"), adu_types: "all", ...off(F5_ADU) }, levers: ["adu_types", "adu_min_size", "adu_reach", "adu_clock", ...F5_ADU] },
+  sb1346: { family: "adu", scenario: "adu_all_types", official: { ...ADU(600, "excluded", "on"), adu_types: "all", ...off(F5_ADU) }, levers: ["adu_types", "adu_min_size", "adu_reach", "adu_clock", ...F5_ADU] },
+  hb2185: { family: "mm", scenario: "missing_middle_benchmark", official: { ...MM(4, "none"), ...off([...F5_MM, "parking_per_home"]) }, levers: ["homes_per_lot", "mm_parking", ...F5_MM, "parking_per_home"] },
+  middle: { family: "mm", scenario: "missing_middle_benchmark", official: { ...MM(6, "required"), ...off(F5_MM) }, levers: ["homes_per_lot", "mm_parking", ...F5_MM] },
+  fees: { family: "fee", scenario: "fee_benchmark", official: { fee_cut: 0.5, ...off(["fee_amount", "reach_population"]) }, levers: ["fee_cut", "fee_amount", "reach_population"] },
   fees_documented: { family: "fee", scenario: "fee_companion_documented_fees", official: { fee_cut: 0.5 }, levers: ["fee_cut"] },
-  tod: { family: "tod", scenario: "tod_benchmark", official: { tod_radius: 0.5 }, levers: ["tod_radius"] },
-  hb2155: { family: null, scenario: "parking_benchmark", official: {}, levers: [] },
+  tod: { family: "tod", scenario: "tod_benchmark", official: { tod_radius: 0.5, ...off(["tod_frequency"]) }, levers: ["tod_radius", "tod_frequency"] },
+  hb2155: { family: "parking", scenario: "parking_benchmark", official: off(["parking_per_home", "reach_population"]), levers: ["parking_per_home", "reach_population"] },
 };
 
 // ---------------------------------------------------------------- the lever list (spec Section 7)
@@ -118,53 +187,79 @@ export const LEVER_GROUPS: LeverDef[] = [
   { id: "adu_min_size", group: "What's allowed", label: "Smallest ADU allowed", plain: "The smallest ADU a builder may put on a lot. Bigger minimums cost more to build.", status: "live",
     control: { lever: "adu_min_size", kind: "slider", min: 400, max: 1000, step: 50, unit: "sq ft", format: (v) => `${v} sq ft` },
     source: "Contest ADU definition: at least 600 sq ft", evidence: "untested away from 600 sq ft" },
-  { id: "adu_per_lot", group: "What's allowed", label: "ADUs per lot (0, 1 or 2)", plain: "How many ADUs one lot may have.", status: "coming later", source: "Contest ADU definition: one per lot", evidence: "untested",
-    why: "The model counts one ADU per lot. A second ADU per lot needs a model change.", modelChange: true },
-  { id: "owner_occupancy", group: "What's allowed", label: "Owner must live on site", plain: "Whether the owner must live in the house or the ADU.", status: "coming later", source: "HB 2186 and SB 1346 bar towns from requiring it (ADU bills)", evidence: "untested",
-    why: "The model applies owner-occupancy rules to current local ADU law only; a switch for a bill needs a model change.", modelChange: true },
+  { id: "adu_per_lot", group: "What's allowed", label: "ADUs per lot (0, 1 or 2)", plain: "How many ADUs one lot may have. A second unit is a detached or attached ADU; garage and interior conversions cannot repeat on one lot.", status: "live",
+    control: { lever: "adu_per_lot", kind: "choice", options: [{ value: "0", label: "None" }, { value: "1", label: "One per lot" }, { value: "2", label: "Two per lot" }] },
+    source: "Contest ADU definition and the ADU bills: one per lot", evidence: `${ASSUMPTION_DRIVEN} (at two per lot; Seattle 2024: 28 of 353 ADU-only sites built two)`,
+    caveat: "A second ADU per lot uses Seattle's 2024 share of ADU-only sites that built two (8%). California's reference rate already includes some second units; an assumed share (0 to 30%) is removed from the second-unit increment only. Seattle's counts mostly reflect lots that built both units at once, but the model uses them as a yearly rate on lots already holding one ADU. Likely bias: over." },
+  { id: "owner_occupancy", group: "What's allowed", label: "Owner must live on site", plain: "Whether towns may require the owner to live in the house or the ADU. The ADU bills bar it.", status: "live",
+    control: { lever: "owner_occupancy", kind: "choice", options: [{ value: "barred", label: "Towns may not require it" }, { value: "may_require", label: "Towns may require it" }] },
+    source: "HB 2186 § 6305(10) and SB 1346 § 603.2(l) bar towns from requiring it; ADU runs only (HB 2185's own bar, § 603(a)(6), is untouched; family-only rules are § 6305(11), not this lever)", evidence: `${ASSUMPTION_DRIVEN}`,
+    caveat: "Where towns may require owners on site, the model removes ADUs on rented houses by an assumed blocked share and an adopting share between Pennsylvania's tracked towns (7 of 20 owner-only, 35%) and New Hampshire's survey (179 of 227, 79%), shown separately. The 12 Pennsylvania towns with family-only rules fall under § 6305(11), which this lever leaves alone. Bias: unknown." },
   { id: "homes_per_lot", group: "What's allowed", label: "Homes allowed per lot", plain: "How many homes a single-family lot may hold (2 to 6).", status: "live",
     control: { lever: "homes_per_lot", kind: "slider", min: 2, max: 6, step: 1, unit: "homes", format: (v) => `${v} homes` },
     source: "HB 2185: up to 4; contest missing-middle definition: 2 to 6", evidence: "limited evidence: the missing-middle result likely runs high (see the caveats)",
     caveat: "Settings of 4, 5 and 6 give nearly the same result: the rate is applied with homes per project held fixed, so the model has almost no response to building size there. Local standards (lot size, setbacks, lot coverage, height and the building code) are assumed not to bind, so no setting is checked against what fits on a lot." },
-  { id: "max_stories", group: "What's allowed", label: "Maximum stories", plain: "The height limit for these buildings.", status: "coming later", source: "Contest missing-middle definition: 3 stories", evidence: "untested",
-    why: "The height limit is recorded but not used in the calculation; using it needs a model change.", modelChange: true },
+  { id: "max_stories", group: "What's allowed", label: "Maximum stories", plain: "The height limit for 2 to 6 home buildings. Above three stories a taller building is an option a builder takes only where it adds homes and still pays.", status: "live",
+    control: { lever: "max_stories", kind: "choice", options: [{ value: "1", label: "1 story" }, { value: "2", label: "2 stories" }, { value: "3", label: "3 stories" }, { value: "4", label: "4 stories" }] },
+    source: "Contest missing-middle definition: 3 stories", evidence: `${ASSUMPTION_DRIVEN}`,
+    caveat: "Homes per building come from one lot-fit calculation (lot sizes by bin, coverage, setbacks and floor area per home), relative to three stories; a fourth story carries a structural premium and a second stair unless single-stair buildings are allowed that high. Coverage may bind too often or too rarely. Bias: unknown." },
   { id: "min_lot_size", group: "What's allowed", label: "Minimum lot size", plain: "The smallest lot a home may sit on.", status: "coming later", source: "No Pennsylvania bill in the library sets one", evidence: "untested",
-    why: "Modeled for other states' laws as a separate line; no Pennsylvania setting or stored full runs yet (no model change needed).", modelChange: false },
-  { id: "setbacks", group: "What's allowed", label: "Setbacks and lot coverage", plain: "How far buildings sit from lot lines and how much of the lot they cover.", status: "coming later", source: "Contest definition: assumed not to bind", evidence: "untested",
-    why: "The model assumes these do not bind; a setting needs a model change.", modelChange: true },
+    why: "Full model runs at 3,000, 5,000 and 10,000 sq ft exist and pass their checks (D-387), but the result is a separate lot-size line and the workspace has no view for it yet (no model change needed).", modelChange: false },
+  { id: "setbacks", group: "What's allowed", label: "Setbacks and lot coverage", plain: "How close an ADU may sit to the side and rear lot lines. Smaller setbacks let more lots fit an ADU.", status: "live",
+    control: { lever: "setbacks", kind: "choice", options: [{ value: "local", label: "Local rules" }, { value: "bill_4ft", label: "4 ft side and rear (HB 2186, SB 1346)" }, { value: "none", label: "No side or rear setback" }] },
+    source: "Local rules (contest definition: assumed not to bind); HB 2186 § 6305(6) and SB 1346 § 603.2(h): at most 4 ft", evidence: `${ASSUMPTION_DRIVEN}`,
+    caveat: "Depends on the assumed lot shape: long, narrow lots make depth bind and the cap matter; wide lots make it irrelevant. At the central lot shape the house width binds, so the 4 ft setting changes little. Bias: unknown." },
   { id: "single_stair", group: "What's allowed", label: "Single-stair buildings", plain: "Small apartment buildings with one stairway.", status: "coming later", source: "Modeled for New Hampshire's SB 282 (cost saving only)", evidence: "untested",
-    why: "No Pennsylvania definition or stored full runs yet (no model change needed for a Pennsylvania definition in the lever file).", modelChange: false },
+    why: "Full model runs at 4, 5 and 6 stories exist for Pennsylvania what-if rows and pass their checks (D-387), but the result is a separate single-stair line and the workspace has no view for it yet (no model change needed).", modelChange: false },
   { id: "mm_parking", group: "Costs and requirements", label: "Parking minimums for these homes", plain: "Whether towns may still require parking spaces for duplexes to sixplexes. Without a minimum, builders still add the spaces lenders and tenants want.", status: "live",
     control: { lever: "mm_parking", kind: "choice", options: [{ value: "required", label: "Current minimums stay" }, { value: "none", label: "No parking minimum" }] },
     source: "HB 2185: no parking minimums; contest missing-middle definition: current rules", evidence: "limited evidence: the parking response comes from Buffalo and Seattle studies",
     caveat: COST_RESPONSE_NOTE },
-  { id: "parking_per_home", group: "Costs and requirements", label: "Parking per home (0, 0.5, 1 or 2)", plain: "A cap on how many spaces a town may require per home.", status: "coming later", source: "Parking benchmark and HB 2155: no minimum", evidence: "untested",
-    why: "The parking calculation either keeps minimums or removes them; a partial cap needs a model change.", modelChange: true },
+  { id: "parking_per_home", group: "Costs and requirements", label: "Parking per home (0, 0.5, 1 or 2)", plain: "A cap on how many spaces a town may require per home. A cap saves only the spaces between the cap and what builders would build anyway.", status: "live",
+    control: { lever: "parking_per_home", kind: "choice", options: [{ value: "0", label: "No minimum" }, { value: "0.5", label: "0.5 per home" }, { value: "1", label: "1 per home" }, { value: "2", label: "2 per home" }] },
+    source: "Parking benchmark and HB 2155: no minimum; with HB 2185, for its missing-middle homes", evidence: DISAGREES_WITH_EVIDENCE,
+    caveat: "Two checks give different answers on the share of required parking spaces builders drop when a minimum is removed. The earlier evidence check compared the full assumed range, 0.21 to 0.40, with the published range and called it consistent. The lever check compares the model's middle 80% of draws, 0.229 to 0.381, with the published centre, 0.400, and spread (Buffalo 0.205, Seattle 0.400, Champaign 0.540); that band leaves out the centre and is narrower than the published spread. So the model likely assumes builders drop fewer spaces than the evidence suggests, and the parking results likely run low. The assumption is not re-tuned; every result read through this share carries the label \"disagrees with published evidence\"." },
   { id: "fee_cut", group: "Costs and requirements", label: "Size of the fee cut", plain: "How much of the development fees per home are cut.", status: "live",
     control: { lever: "fee_cut", kind: "slider", min: 0.1, max: 1, step: 0.05, unit: "", format: pct },
     source: "Contest fee definition: 50% of $50,000 per home", evidence: "limited evidence: one past fee reform scored inside its range",
     caveat: COST_RESPONSE_NOTE },
-  { id: "fee_amount", group: "Costs and requirements", label: "Fees per home before the cut", plain: "The fee level the cut applies to.", status: "coming later", source: "Contest fee definition: $50,000 per home", evidence: "untested",
-    why: "Fixed at the contest's $50,000 in this version; no stored full runs at other amounts yet (no model change needed).", modelChange: false },
+  { id: "fee_amount", group: "Costs and requirements", label: "Fees per home before the cut", plain: "The fee level the cut applies to.", status: "live",
+    control: { lever: "fee_amount", kind: "slider", min: 0, max: 100000, step: 2500, unit: "USD", format: (v) => `$${Math.round(v).toLocaleString("en-US")}` },
+    source: "Contest fee definition: $50,000 per home", evidence: "limited evidence: one past fee reform scored inside its range",
+    caveat: "A higher fee level means a larger dollar cut at the same share. The response comes from the spread of project returns fitted across California counties; the full cut is assumed to reach builders. Part of a fee cut may go to land sellers over time, so the result likely runs high." },
   { id: "adu_clock", group: "Costs and requirements", label: "Approval deadline (14 days, deemed approved)", plain: "A town must decide an ADU permit within 14 days or it is approved. Shown as its own line, never added to the headline.", status: "live",
     control: { lever: "adu_clock", kind: "choice", options: [{ value: "off", label: "No deadline" }, { value: "on", label: "14-day deadline" }] },
     source: "SB 1346's 14-day clause", evidence: "untested: no past reform scored for approval deadlines" },
   { id: "adu_reach", group: "Where it applies", label: "Philadelphia and Pittsburgh covered", plain: "Whether the ADU rules reach Philadelphia and Pittsburgh.", status: "live",
     control: { lever: "adu_reach", kind: "choice", options: [{ value: "covered", label: "Covered" }, { value: "excluded", label: "Not covered" }] },
     source: "HB 2186 covers them; SB 1346 is read as not covering them (a question for counsel)", evidence: "rule: a reading of the bill text" },
-  { id: "reach_population", group: "Where it applies", label: "Only towns above a population, or chosen counties", plain: "Limit the policy to larger towns or to some counties.", status: "coming later", source: "Statewide in every library bill", evidence: "untested",
-    why: "The model can leave out any list of places, but no stored full runs exist for other lists yet (no model change needed).", modelChange: false },
+  { id: "reach_population", group: "Where it applies", label: "Only towns above a population, or HB 2185's tiers", plain: "Limit the policy to towns of at least a given 2020 population, or apply HB 2185's own tiers (section 602(d)) to its missing-middle homes.", status: "live",
+    control: { lever: "reach_population", kind: "choice", options: [{ value: "statewide", label: "Statewide" }, { value: "5000", label: "Towns of 5,000 or more" }, { value: "10000", label: "Towns of 10,000 or more" }, { value: "20000", label: "Towns of 20,000 or more" }, { value: "hb2185", label: "HB 2185 section 602(d) tiers (HB 2185 only)" }] },
+    source: "Statewide in every library bill; HB 2185 § 602(d) by whole municipality (2020 census population and Census land area)", evidence: "rule: a reading of the bill text",
+    caveat: "HB 2185's thresholds are applied with 2020 census population and Census land area by municipality, as the bill reads; if a zoning district's own density were meant instead, more lots would qualify (shown as a sensitivity up to half of the excluded lots). Bias: under." },
   { id: "tod_radius", group: "Where it applies", label: "Distance from a major transit stop", plain: "How far from a rail stop or frequent bus stop the higher density applies.", status: "live",
     control: { lever: "tod_radius", kind: "slider", min: 0.25, max: 0.75, step: 0.05, unit: "mile", format: (v) => `${v.toFixed(2)} mile` },
     source: "Glassbox's definition: half a mile, the most common radius in state laws", evidence: "limited evidence: no past transit-oriented reform scored" },
-  { id: "tod_frequency", group: "Where it applies", label: "Transit frequency that counts", plain: "How often buses must run for a stop to count.", status: "coming later", source: "Rail stops and buses every 15 minutes or better", evidence: "untested",
-    why: "Changing the frequency rule needs the stop table rebuilt from the transit data; no model change.", modelChange: false },
+  { id: "tod_frequency", group: "Where it applies", label: "Transit frequency that counts", plain: "How often buses must run in both weekday peaks for a stop to count as a major transit stop.", status: "live",
+    control: { lever: "tod_frequency", kind: "choice", options: [{ value: "rail", label: "Rail only" }, { value: "10", label: "Every 10 minutes" }, { value: "15", label: "Every 15 minutes" }, { value: "20", label: "Every 20 minutes" }, { value: "30", label: "Every 30 minutes" }] },
+    source: "Rail stops and buses every 15 minutes or better (California PRC 21155(b))", evidence: "limited evidence: no past transit-oriented reform scored",
+    caveat: "Looser frequency rules add bus stops whose areas take a rate measured mostly around rail and citywide upzonings; Los Angeles's bus-defined incentive areas showed no permitted-home effect. Bias: over. SEPTA and Pittsburgh Regional Transit bus feeds are excluded under their terms; in Pennsylvania rail only, 10 and 15 minutes give the same result, and looser settings add stops in smaller systems only." },
   { id: "opt_out", group: "Where it applies", label: "Local opt-out and the floor clause", plain: "Whether towns may opt out, and the minimum they must allow.", status: "coming later", source: "Not in the library bills as read", evidence: "untested",
     why: "Needs a model change.", modelChange: true },
-  { id: "by_right", group: "Process", label: "By right or a relief path", plain: "Whether approval is automatic or needs a hearing, with approval rates from evidence.", status: "coming later", source: "Library bills: by right", evidence: "untested",
-    why: "The model treats allowed homes as by right; a relief path with its odds needs a model change.", modelChange: true },
-  { id: "design_standards", group: "Process", label: "Objective design standards", plain: "Clear, written design rules instead of case-by-case review.", status: "coming later", source: "Not in the model", evidence: "untested",
-    why: "Needs a model change.", modelChange: true },
+  { id: "by_right", group: "Process", label: "By right or a relief path", plain: "Whether approval is automatic or needs a hearing; a hearing adds months, deters some owners and approves a share of applications.", status: "live",
+    control: { lever: "by_right", kind: "choice", options: [{ value: "by_right", label: "By right" }, { value: "hearing", label: "Hearing" }] },
+    source: "Library bills: by right", evidence: `${ASSUMPTION_DRIVEN}`,
+    caveat: "Approval odds (set by the user, 0.5 to 0.95), delay and the share of owners a hearing deters are assumptions; no Pennsylvania hearing data were read. On ADUs it runs on detached ADUs only. Bias: unknown." },
+  { id: "relief_odds", group: "Process", label: "Hearing approval odds", plain: "The share of hearing applications approved (only with a hearing).", status: "live",
+    control: { lever: "relief_odds", kind: "slider", min: 0.5, max: 0.95, step: 0.05, unit: "", format: pct },
+    source: "A user setting (register range 0.5 to 0.95, central 0.8)", evidence: `${ASSUMPTION_DRIVEN}` },
+  { id: "design_standards", group: "Process", label: "Objective design standards", plain: "Clear, written design rules instead of case-by-case review; review adds a cost premium and months on reviewed lots.", status: "live",
+    control: { lever: "design_standards", kind: "choice", options: [{ value: "objective", label: "Objective standards" }, { value: "local_review", label: "Local case-by-case review" }] },
+    source: "Objective standards, no premium (the official setting)", evidence: `${ASSUMPTION_DRIVEN}`,
+    caveat: "The cost (set by the user, 0 to 8%) and delay of case-by-case design review are assumptions; no study measuring them was read. This is the lever with the least evidence. On ADUs it runs on detached ADUs only. Bias: unknown." },
+  { id: "design_premium", group: "Process", label: "Design review cost premium", plain: "Extra hard cost on lots under case-by-case review (only with local review).", status: "live",
+    control: { lever: "design_premium", kind: "slider", min: 0, max: 0.08, step: 0.005, unit: "", format: (v) => `${(v * 100).toFixed(1)}%` },
+    source: "A user setting (register range 0 to 8%, central 2%)", evidence: `${ASSUMPTION_DRIVEN}` },
 ];
 
 export interface OptionDef { id: string; label: string; plain: string; status: "not yet available"; why: string; evidence: string; cost: string }
@@ -231,18 +326,26 @@ export function leversQuery(policy: PolicyId, user: Settings): string {
 
 // ---------------------------------------------------------------- resolving settings to stored runs
 
-const SLIDERS: LeverId[] = ["fee_cut", "tod_radius", "adu_min_size"];
+const SLIDERS: LeverId[] = ["fee_cut", "tod_radius", "adu_min_size", "fee_amount", "relief_odds", "design_premium"];
+/** D-387: sliders whose straight line is shown only when both emulator thresholds pass at every held-out setting
+ *  (register: one tenth of the statewide P10 to P90 width; one fifth of a county's width where its P90 exceeds 10). */
+const GATED: LeverId[] = ["fee_amount", "relief_odds", "design_premium"];
 const near = (x: number, y: number) => Math.abs(x - y) < 1e-9;
 /** The settings that pick a stored run for a family (the ADU kinds lever reads another scenario of the same run). */
 function runKey(family: Family, s: Settings): Settings {
-  if (family === "adu") return { adu_min_size: s.adu_min_size, adu_reach: s.adu_reach, adu_clock: s.adu_clock };
-  if (family === "mm") return { homes_per_lot: s.homes_per_lot, mm_parking: s.mm_parking };
-  if (family === "fee") return { fee_cut: s.fee_cut };
-  return { tod_radius: s.tod_radius };
+  const pick = (ks: LeverId[]) => Object.fromEntries(ks.filter((k) => s[k] !== undefined).map((k) => [k, s[k]])) as Settings;
+  // the hearing odds and the review premium count only with their own setting on
+  const process = { ...pick(["by_right", "design_standards"]), ...(s.by_right === "hearing" ? pick(["relief_odds"]) : {}), ...(s.design_standards === "local_review" ? pick(["design_premium"]) : {}) };
+  if (family === "adu") return { adu_min_size: s.adu_min_size, adu_reach: s.adu_reach, adu_clock: s.adu_clock, ...pick(["adu_per_lot", "owner_occupancy", "setbacks", "reach_population"]), ...process };
+  if (family === "mm") return { homes_per_lot: s.homes_per_lot, mm_parking: s.mm_parking, ...pick(["max_stories", "reach_population"]), ...(s.mm_parking === "none" ? pick(["parking_per_home"]) : {}), ...process };
+  if (family === "fee") return { fee_cut: s.fee_cut, ...pick(["fee_amount", "reach_population"]) };
+  if (family === "parking") return { homes_per_lot: undefined, ...pick(["parking_per_home", "reach_population"]) };
+  return { tod_radius: s.tod_radius, ...pick(["tod_frequency"]) };
 }
 function matches(rec: Settings, want: Settings): boolean {
   return Object.entries(want).every(([k, v]) => {
-    const r = (rec as Record<string, unknown>)[k];
+    // a run that records no value for an F5 lever was made at its official value (runs made before D-387)
+    const r = (rec as Record<string, unknown>)[k] ?? (F5_OFFICIAL as Record<string, unknown>)[k];
     return typeof v === "number" ? typeof r === "number" && near(r, v) : r === v;
   });
 }
@@ -255,15 +358,16 @@ export function findRun(f: Pick<LeversFile, "runs">, family: Family, s: Settings
 
 export interface Estimate { between: [string, string]; state: Q; counties: Record<string, Q>; districts: Record<"house" | "senate", Record<string, Q>> }
 const lerp = (a: Q, b: Q, t: number): Q => [0, 1, 2].map((i) => a[i]! + (b[i]! - a[i]!) * t) as Q;
-const familyOf = (lever: string): Family => lever === "fee_cut" ? "fee" : lever === "tod_radius" ? "tod" : "adu";
+const familyOf = (lever: string): Family => lever === "fee_cut" || lever === "fee_amount" ? "fee" : lever === "tod_radius" ? "tod" : "adu";
 /**
  * The straight line between the two nearest stored runs on either side of a slider setting, for the five-year figures
  * (typical economy). The other settings of the family stay at the value of the runs (ADU: Philadelphia and Pittsburgh
  * covered, no deadline). gridOnly: use the grid runs only (how the held-out error is measured; also what the app uses).
  */
-export function interpolate(f: Pick<LeversFile, "runs" | "blocks" | "grid">, lever: string, value: number, scenario: string, opts: { gridOnly?: boolean } = { gridOnly: true }): Estimate | null {
+export function interpolate(f: Pick<LeversFile, "runs" | "blocks" | "grid">, lever: string, value: number, scenario: string, opts: { gridOnly?: boolean; base?: Settings } = { gridOnly: true }): Estimate | null {
   const fam = familyOf(lever);
-  const base = fam === "adu" ? { adu_reach: "covered", adu_clock: "off" } as Settings : {};
+  // D-387: the F5 sliders interpolate between runs at the user's other settings (opts.base, the run key without the slider).
+  const base = opts.base ?? (fam === "adu" ? { adu_reach: "covered", adu_clock: "off" } as Settings : {});
   const cands = Object.keys(f.runs)
     .filter((id) => (!opts.gridOnly || f.grid.includes(id)) && matches(f.runs[id]!.settings, base) && typeof (f.runs[id]!.settings as Record<string, unknown>)[lever] === "number" && f.blocks[id]?.[scenario])
     .map((id) => ({ id, v: (f.runs[id]!.settings as Record<string, number>)[lever]! }))
@@ -281,6 +385,8 @@ export function interpolate(f: Pick<LeversFile, "runs" | "blocks" | "grid">, lev
   return { between: [lo.id, hi.id], state: lerp(q(A.state.added_five_year.typical)!, q(B.state.added_five_year.typical)!, t), counties, districts };
 }
 
+/** D-385: cli/run.ts refuses a hearing or local review on the shared all-types lot ledger. */
+export const PROCESS_DETACHED = "A hearing or local design review is modelled on detached ADUs only: the shared lot ledger for every ADU type carries no approval odds, deterrence or review split. Set \"Kinds of ADU counted\" to detached ADUs only.";
 /** cli/run.ts refuses the clock with Philadelphia and Pittsburgh covered (bills/definitions/sb1346.json, clause jurisdiction). */
 export const CLOCK_REACH = "The 14-day deadline is SB 1346's clause. It amends the Municipalities Planning Code, which is read as not reaching Philadelphia and Pittsburgh, so the model runs it only with those two cities not covered. Set \"Philadelphia and Pittsburgh covered\" to \"Not covered\" to see it.";
 export type Resolved =
@@ -293,6 +399,8 @@ export function resolveLevers(f: LeversFile, policy: PolicyId, user: Settings): 
   const p = POLICY_LEVERS[policy];
   if (!p || !p.family || ledger(policy, user).length === 0) return { kind: "official" };
   const s = effectiveSettings(policy, user);
+  const processOn = s.by_right === "hearing" || s.design_standards === "local_review";
+  if (p.family === "adu" && processOn && s.adu_types !== "detached") return { kind: "none", reason: PROCESS_DETACHED };
   const scenario = p.family === "adu" && s.adu_types === "detached" ? "adu_benchmark" : p.scenario;
   if (p.family === "adu" && s.adu_clock === "on" && s.adu_reach === "covered") return { kind: "none", reason: CLOCK_REACH };
   const run = findRun(f, p.family, s);
@@ -301,9 +409,15 @@ export function resolveLevers(f: LeversFile, policy: PolicyId, user: Settings): 
   if (slider) {
     const others = { ...s, [slider]: p.official[slider] } as Settings;
     const fam = p.family;
-    const baseOk = fam !== "adu" || (others.adu_reach === "covered" && others.adu_clock === "off");
+    const gated = GATED.includes(slider);
+    if (gated && !(f.emulator[slider] as { thresholds_pass?: boolean } | undefined)?.thresholds_pass) {
+      return { kind: "none", reason: "Between stored settings the straight-line estimate is shown only when it passed both emulator checks on held-out full runs; it did not, so only the stored settings are available." };
+    }
+    const key = runKey(fam, s);
+    delete (key as Record<string, unknown>)[slider];
+    const baseOk = gated || fam !== "adu" || (others.adu_reach === "covered" && others.adu_clock === "off");
     const value = Number(s[slider]);
-    const est = baseOk ? interpolate(f, slider, value, scenario, { gridOnly: true }) : null;
+    const est = baseOk ? interpolate(f, slider, value, scenario, { gridOnly: true, ...(gated ? { base: key } : {}) }) : null;
     if (est) {
       const nearest = est.between.map((id) => ({ run: id, value: (f.runs[id]!.settings as Record<string, number>)[slider]! }));
       return { kind: "approximate", lever: slider, value, scenario, estimate: est, error: f.emulator[slider] ?? null, nearest };
@@ -370,6 +484,25 @@ export function commandFor(policy: PolicyId, user: Settings): string | null {
     if (s.mm_parking === "none") f.push("--middle-parking market");
   } else if (p.family === "fee") {
     if (s.fee_cut !== 0.5) f.push(`--set fee_cut_share=${s.fee_cut}`);
-  } else if (s.tod_radius !== 0.5) f.push(`--set tod_radius_miles=${s.tod_radius}`);
+    if (s.fee_amount !== undefined && s.fee_amount !== F5_OFFICIAL.fee_amount) f.push(`--set fee_baseline_per_unit_usd=${s.fee_amount}`);
+  } else if (p.family === "tod") {
+    if (s.tod_radius !== 0.5) f.push(`--set tod_radius_miles=${s.tod_radius}`);
+    if (s.tod_frequency !== undefined && s.tod_frequency !== F5_OFFICIAL.tod_frequency) f.push(`--tod-stops ${s.tod_frequency}`);
+  }
+  // D-387: the F5 lever flags, each only away from its official value (cli/run.ts treats an official value as absent)
+  const flag = (k: LeverId, name: string, v: (x: never) => string = (x) => String(x)) => { if (s[k] !== undefined && s[k] !== F5_OFFICIAL[k]) f.push(`--${name} ${v(s[k] as never)}`); };
+  if (p.family === "adu" && s.adu_types === "detached" && (s.by_right === "hearing" || s.design_standards === "local_review")) {
+    const i = f.indexOf("--adu-headline all_types"); if (i >= 0) f.splice(i, 1);
+  }
+  flag("adu_per_lot", "adu-per-lot");
+  flag("owner_occupancy", "owner-occupancy", (x: string) => x.replace("_", "-"));
+  flag("setbacks", "setbacks", (x: string) => x.replace("_", "-"));
+  flag("max_stories", "max-stories");
+  if (p.family === "parking" || s.mm_parking === "none") flag("parking_per_home", "parking-cap");
+  flag("reach_population", "reach-population");
+  flag("by_right", "by-right");
+  if (s.by_right === "hearing") f.push(`--relief-odds ${s.relief_odds ?? F5_OFFICIAL.relief_odds}`);
+  flag("design_standards", "design-standards");
+  if (s.design_standards === "local_review") f.push(`--design-premium ${s.design_premium ?? F5_OFFICIAL.design_premium}`);
   return `make setup && make data-live && node cli/run.ts ${f.join(" ")}`;
 }
