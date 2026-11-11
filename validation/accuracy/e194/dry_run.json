@@ -1,14 +1,14 @@
 {
  "experiment": "E-194",
  "result": "pass",
- "commit": "56c2e2f87e4016aea59883c33c4c8e8785c693fa",
- "ran_utc": "2026-11-11T11:05:26+00:00",
+ "commit": "63a1a917259cbfcc077fdca2a4e5921daff36017",
+ "ran_utc": "2026-11-11T11:08:33+00:00",
  "what": "tools/e194_market_balance.py dry-run: the scoring path on the synthetic inputs (seed 194) in a throwaway clone with a bare remote",
- "registration_draft_sha256": "0202a6a724b13dfc3115f4432fd1c370cafc7df7f6cf2eec3a16c5544f6bdf58",
+ "registration_draft_sha256": "8685c99a2c6d773d76a2cbcd0fa00bcbadfc201f5a592bb5ba9d4d6485d1fbdf",
  "pool_sha256": "d561ad837479dace39733b291e1e8a253fbb8c9fc7770c5888fd26a38115baf2",
- "synthetic_sha256": "b01413a3fc0c7597ad46d056816e5c31831eff4093fa588ff56dc9c0c2e53944",
+ "synthetic_sha256": "40730e719a45f570d5ddde5be5a0e734979727c1eec5a39f6a74002afe7d0a26",
  "code_sha256": {
-  "tools/e194_market_balance.py": "13efaf65fa99d2210f9481c1270012f17a0b142c9a2f00130c55b195467c6ebc"
+  "tools/e194_market_balance.py": "939ee473b35a82ef3cc468e0f39c68adca781b5fdb639108e459a33a4f273500"
  },
  "dummy_result": {
   "result": "FAIL",
@@ -36,7 +36,7 @@
   {
    "step": "the scorer refuses to run without the scoring unlock",
    "ok": true,
-   "detail": "wed_after=(STARTED,), root=root)\n  File \"/private/var/folders/6w/2xxv160x367_t_wf_5sg1fzh0000gn/T/e194-dry-run-9seuaemh/clone/pipeline/scoring_unlock.py\", line 212, in require_scoring_unlock\n    raise ScoringRefused(f\"{experiment} scoring refused:\\n  \" + \"\\n  \".join(probs))\npipeline.scoring_unlock.ScoringRefused: E-194 scoring refused:\n  validation/accuracy/e194_scoring_unlock.json does not exist\n"
+   "detail": "wed_after=(STARTED,), root=root)\n  File \"/private/var/folders/6w/2xxv160x367_t_wf_5sg1fzh0000gn/T/e194-dry-run-h16x191z/clone/pipeline/scoring_unlock.py\", line 212, in require_scoring_unlock\n    raise ScoringRefused(f\"{experiment} scoring refused:\\n  \" + \"\\n  \".join(probs))\npipeline.scoring_unlock.ScoringRefused: E-194 scoring refused:\n  validation/accuracy/e194_scoring_unlock.json does not exist\n"
   },
   {
    "step": "review and unlock commit through the hooks",
@@ -60,7 +60,7 @@
   {
    "step": "marker and result are on the remote branch",
    "ok": true,
-   "detail": "E-194 scored once (stub): FAIL\nE-194 start marker: the one scoring run has started (scored once; tools/e194_market_balance.py)\nE-194 dry run: review record and scoring unlock\nE-194 dry run: registration copy\nD-397: E-194 registered as a draft: the five-year balance as a stock-plus-flow measure again"
+   "detail": "E-194 scored once (stub): FAIL\nE-194 start marker: the one scoring run has started (scored once; tools/e194_market_balance.py)\nE-194 dry run: review record and scoring unlock\nE-194 dry run: registration copy\nD-397: E-194 amendment 1: ACS 2015-2019 national headship rates (no look-ahead); CPI-U all i"
   },
   {
    "step": "a second run is refused (scored once)",

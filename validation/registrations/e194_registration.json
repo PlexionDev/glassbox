@@ -199,7 +199,7 @@
    ]
   },
   "G-F": {
-   "dry_run_commit": "pending: set after the dry run of the amended scorer",
+   "dry_run_commit": "63a1a917259cbfcc077fdca2a4e5921daff36017",
    "dataset": "synthetic ACS cells, permits, rents and CPI ratio for the pool counties (seed 194), validation/accuracy/e194/dry_run/synthetic_inputs.json",
    "steps": [
     "commit",
@@ -207,7 +207,8 @@
     "gitleaks",
     "branch_tracking",
     "unlock"
-   ]
+   ],
+   "record": "validation/accuracy/e194/dry_run.json"
   },
   "G-G": {
    "review_record": "validation/reviews/<commit>.json",
