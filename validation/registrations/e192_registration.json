@@ -1,5 +1,5 @@
 {
- "status": "DRAFT (R20 scope), hold point 2026-11-11 (coordinator): every rule is fixed and nothing is read or scored; G-E holds the model-only development reading and the code maps and thresholds are fixed. Not REGISTERED until lane U/F's fix to the stub path of tools/f2_room_counts.py score (and tests/python/test_f2_tools.py) lands and is verified, and G-F is rerun on that commit. No scoring unlock file may be committed on any branch before then",
+ "status": "REGISTERED 2026-11-11 (D-389, D-390, D-391, D-393; coordinator rulings of 2026-11-10 and 2026-11-11). Every rule was fixed before any lot-area count of an evidence county was read; nothing scored. G-E holds the model-only development reading (model_ranges.json); the code maps (D-393 residential clause) and thresholds are fixed; G-F is the dry run on a3c54551 (pass, 11 of 11). Scored once, only through pipeline/scoring_unlock.py after an independent G-G review of the scoring commit; no scoring unlock exists yet",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.4",
  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
@@ -389,7 +389,7 @@
    ]
   },
   "G-F": {
-   "dry_run_commit": "ebbd217d989edb3ba29881c10289032f93965608",
+   "dry_run_commit": "a3c54551bb84eca8c33a4b241addc51eecdd0760",
    "dataset": "a stubbed count service in the ArcGIS REST layout answering fixed synthetic counts for the first-set counties (seed 192); the synthetic county file validation/accuracy/e192/dry_run/synthetic_counts.json and a synthetic code map, in a throwaway clone with a bare remote",
    "steps": [
     "commit",
@@ -399,9 +399,9 @@
     "unlock"
    ],
    "record": "validation/accuracy/e192/dry_run.json",
-   "ran_utc": "2026-11-11T05:36:49+00:00",
-   "result": "pass, 11 of 11 steps (tools/f2_room_counts.py dry-run; the clone's code map is synthetic, the commit holds the real one)",
-   "rerun_required": "the dry runs on ebbd217d and on lane U/F's 11060e8e predate the amended code map; G-F.dry_run_commit is set to lane U/F's dry run on the commit holding its precheck tests, before the status turns REGISTERED"
+   "ran_utc": "2026-11-11T06:18:50+00:00",
+   "result": "pass, 11 of 11 steps (tools/f2_room_counts.py dry-run on the merge of lane U/F's f6e40127 with the D-393 clause change; the commit holds the real code map, the clone uses the synthetic one)",
+   "earlier_runs": "ebbd217d (pass, before the stub-path fix) and lane U/F's runs on 11060e8e and 142219b3 (before the D-393 code map) are superseded"
   },
   "G-G": {
    "review_record": "validation/reviews/<commit>.json",
