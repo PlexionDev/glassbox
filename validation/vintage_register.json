@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 564,
+  "inputs_registered": 565,
   "inputs_used_by_tests": 396,
   "used_dated": 396,
   "used_undated": 0,
-  "registered_dated": 564,
+  "registered_dated": 565,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -13191,6 +13191,16 @@
    "archive": "assumptions/scenarios.yaml (git history)",
    "release_date": "2026-10-14",
    "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:pc_cap_spaces_per_home": {
+   "id": "param:pc_cap_spaces_per_home",
+   "kind": "setting",
+   "file": "assumptions/levers/parking_cap.yaml",
+   "evidence_grade": "setting",
+   "url": null,
+   "set_in_repository": "2026-11-10",
+   "archive": "assumptions/levers/parking_cap.yaml (git history)",
+   "release_rule": "no information content (a run setting)"
   },
   "param:portland_rip_2020:fees_per_unit_portland": {
    "id": "param:portland_rip_2020:fees_per_unit_portland",

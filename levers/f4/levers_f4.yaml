@@ -650,6 +650,8 @@ levers:
       limit: "A partial cap saves only the spaces between the cap and what builders would build anyway. One representative project per county and draw gives a kink where the cap meets builders' own choice."
       bias: under
       bias_reason: "Projects vary in the spaces they want; a cap near the typical choice still binds some of them."
+      comparison_limit: "Two checks give different answers on the share of required parking spaces builders drop when a minimum is removed. The earlier evidence check (docs/EVIDENCE-BASE.md) compared the full assumed range, 0.21 to 0.40, with the published range and called it consistent. The lever check (docs/F4-LEVER-DESIGN.md) compares the model's middle 80% of draws, 0.229 to 0.381, with the published centre, 0.400, and spread (Buffalo 0.205, Seattle 0.400, Champaign 0.540); that band leaves out the centre and is narrower than the published spread. So the model likely assumes builders drop fewer spaces than the evidence suggests, and the parking results likely run low. The assumption is not re-tuned; every result read through this share carries the label \"disagrees with published evidence\"."
+      comparison_ruling: "Coordinator ruling (lead developer, 2026-11-10; D-383): the label applies to every published result read through parking_share_dropped (parking benchmark in every state, HB 2155, the HB 2185 market-parking run, the parking_per_home lever rows, and their bundles, briefs and combos.json cites); no re-tune."
     depends_on: ["parking benchmark (D-026, D-086)", "HB 2185 market parking (D-093)"]
     files: ["model/src/parkingCap.ts (new)", "assumptions/levers/parking_cap.yaml (new)", "model/src/benchmarks.ts (integrator)"]
     build_wave: 1
