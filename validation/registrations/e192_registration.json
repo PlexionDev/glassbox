@@ -1,5 +1,5 @@
 {
- "status": "DRAFT (R20 scope) 2026-11-11: the third G-G review (of fa115a77) returned NOT CLEARED, narrowly; lane U/F's fixes (exact registered band without a P50 clamp, post-count hardening, 429 retries, a test skip) and the text rulings are being applied; then e192/score is refreshed, the dry run rerun and the status set to REGISTERED for a narrow re-review. Nothing read or scored; no scoring unlock exists",
+ "status": "REGISTERED 2026-11-11 on e192/score (D-389, D-390, D-391, D-393, D-394; coordinator rulings of 2026-11-10 and 2026-11-11, after three G-G reviews that returned NOT CLEARED). Every rule was fixed before any lot-area count of an evidence county was read; nothing scored. The ADU range is at a fixed T_adu with the within-bin split carried and its width calibrated on development data (k = 2.04, the exact registered band; test_set.adu_range_amendment); G-E is the calibration record (0.80 by construction); the code maps (D-393 clause) and thresholds are fixed; one state, one layer, one vintage (f2_test.independence_note); scoring reads only the live count endpoints and the D-306 Part C copies stay closed (D-394); G-F is the dry run on 764fd310 (pass, 12 of 12). Scored once, only through pipeline/scoring_unlock.py after an independent G-G review of the scoring commit; no scoring unlock exists",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.4",
  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
@@ -363,7 +363,7 @@
   "call": "pipeline.scoring_unlock.require_scoring_unlock('validation/accuracy/e192_scoring_unlock.json', experiment='E-192', allowed_after=('validation/accuracy/e192_scoring_started.json',))",
   "requires": "a decision D-nnn; the scoring commit with its review record (G-G); the dry-run commit equal to guards.G-F; this registration and its SHA-256, not a draft and passing the R20 lint; the branch tracking phase3/cross-validation; a clean tree; HEAD equal to or descending from the scoring commit with only the review record, the unlock, the start marker and appended AI-USE-LOG rows changed",
   "branch_plan": "approved and executed (D-394, 2026-11-11): e192/score is cut from origin/phase3/cross-validation (03cc144f) and carries only E-192's files, copied by path from f5/e192-register: tools/f2_room_counts.py, tools/f2_score.py, tools/f2_clause_review.py, tools/f2_dev_reading.py, tools/f2_width_calibration.py and tools/f2_model_ranges.ts (provenance of the committed ranges; not run there); pipeline/e192_closed.py with its hooks in pipeline/partc_parcels.py and pipeline/release_archive.py; protocol v2.4: pipeline/protocol_v2.py, validation/protocol_v2.json, validation/protocol_archive/protocol_v2_2.3_38356196.json, docs/VALIDATION-PROTOCOL-V2.md; pipeline/access_extra.yaml (the MN and NC host rows), pipeline/terms_hunt.py (run d389) and validation/parcel_terms/evidence_d389.json; validation/accuracy/e192/** and validation/registrations/e192_registration.json; tests: tests/python/test_f2_tools.py, test_e192_closed.py, and the protocol-2.4 changes to test_protocol_v2.py, test_e188.py, test_e189.py and test_e185_split_check.py, with phase3's E-185 assertions kept, and test_outbound_guard.py; records: the E-192 entry of validation/experiments.json (docs/EXPERIMENTS.md regenerated), the decision rows D-389, D-390, D-391, D-393 and D-394, and AI-use log rows. Branch-only edits: tests whose f5 code is absent there (tools/f2_model_ranges.ts, pipeline/funnel_geo.py) skip. No other f5 work enters phase3",
-  "branch": "e192/score, tracking origin/phase3/cross-validation (cut from 03cc144f); the scoring commit offered for the G-G review descends from 34cc9629; no scoring unlock exists"
+  "branch": "e192/score, tracking origin/phase3/cross-validation (cut from 03cc144f); the scoring commit offered for the G-G review descends from 764fd310; no scoring unlock exists"
  },
  "guards": {
   "G-A": {
@@ -582,7 +582,7 @@
    }
   },
   "G-F": {
-   "dry_run_commit": "34cc962928f1d7e08770da844a75b3330559b05b",
+   "dry_run_commit": "764fd310d624829c79f1517619365af9a84df9b3",
    "dataset": "a stubbed count service in the ArcGIS REST layout answering fixed synthetic counts for the first-set counties (seed 192); the synthetic county file validation/accuracy/e192/dry_run/synthetic_counts.json and a synthetic code map, in a throwaway clone with a bare remote",
    "steps": [
     "commit",
@@ -592,9 +592,9 @@
     "unlock"
    ],
    "record": "validation/accuracy/e192/dry_run.json",
-   "ran_utc": "2026-11-11T08:20:12+00:00",
-   "result": "pass, 12 of 12 steps (tools/f2_room_counts.py dry-run on the head of e192/score, tracking phase3/cross-validation; real 5-digit MN county codes; an end-to-end North Carolina POST request to the stub; the commit holds the real code map, the clone uses the synthetic one)",
-   "earlier_runs": "ebbd217d, a3c54551, b56ccb36 and lane U/F's runs on 11060e8e, 142219b3, 11010b49, 89e80b24, d237d041 and 3327b1df are superseded",
+   "ran_utc": "2026-11-11T08:45:43+00:00",
+   "result": "pass, 12 of 12 steps (tools/f2_room_counts.py dry-run on the head of e192/score, tracking phase3/cross-validation; real 5-digit MN county codes; an end-to-end North Carolina POST request; the commit holds the real code map, the clone uses the synthetic one)",
+   "earlier_runs": "ebbd217d, a3c54551, b56ccb36, 34cc9629 and lane U/F's runs on 11060e8e, 142219b3, 11010b49, 89e80b24, d237d041, 3327b1df and e9c4ba6d are superseded",
    "second_run_refusal": "in the dry run the second scoring run is refused by the scoring unlock (pipeline/scoring_unlock.py, the HEAD-descent check after the marker and result commits), before tools/f2_room_counts.py reaches its own scored-once marker check; that marker check (a start marker or result anywhere in history refuses) is covered by unit tests in tests/python/test_f2_tools.py, among them test_a_crashed_run_is_refused_by_the_marker_check"
   },
   "G-G": {
