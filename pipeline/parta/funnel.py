@@ -81,8 +81,8 @@ def judgment(reg: dict, am1: dict) -> dict[str, dict]:
 
 
 class Inputs:
-    def __init__(self):
-        self.l0 = json.loads(L0.read_text())
+    def __init__(self, l0_path: Path = L0):
+        self.l0 = json.loads(l0_path.read_text())
         self.px = json.loads(PROXY.read_text())
         self.golden = json.loads(GOLDEN.read_text())["findings"]
         self.jv = judgment(json.loads(REG.read_text()), json.loads(AMEND1.read_text()))
@@ -130,13 +130,16 @@ def hoa_draws(inp: Inputs, county: str, n0: float) -> tuple[list[float], dict]:
     return draws, basis
 
 
-def sewer_draws(inp: Inputs, county: str) -> list[float]:
+def sewer_draws(inp: Inputs, county: str, weights: dict[str, float] | None = None) -> list[float]:
     """p_sewer,c per draw: 2020 block groups' detached homes x the 1990 logit, coefficients from their covariance and
     one county log-odds shift from the hide-one-county residual spread; no CWNS calibration (not available)."""
     fit = inp.px["step7"]["fit"]
     b, L = fit["coefficients"], chol(fit["covariance"])
     sd = math.sqrt(sum(r["log_odds_error"] ** 2 for r in fit["hide_one_county"]) / len(fit["hide_one_county"]))
     bgs = inp.px["step7"]["block_groups_2020"].get(county, [])
+    if weights is not None:  # pipeline/funnel_geo.py: only the part of each block group a bill reaches (D-391)
+        bgs = [g | {"lots": g["lots"] * weights.get(g["bg"], 0.0)} for g in bgs]
+        bgs = [g for g in bgs if g["lots"] > 0]
     tot = sum(g["lots"] for g in bgs)
     if tot <= 0:
         return None  # no 2020 block-group detached homes: the sewer share is not estimated (step 7 null, passed through)
@@ -165,6 +168,18 @@ def room_ratio(inp: Inputs, cls: str, setting: str) -> float:
     return sum(s3[g][key] for g in dev) / len(dev)
 
 
+def q2_draws(inp: Inputs, county: str, bill: str, settings: dict) -> tuple[list[float], int, dict, dict]:
+    """Step 2 share per draw: p_HOA,c x r_t x (1 - o_b) (registration §3.1); also read by pipeline/funnel_geo.py."""
+    t = BILLS[bill]
+    o_b, finding = inp.o_b(bill)
+    hoa, hoa_basis = hoa_draws(inp, county, settings["n0"])
+    rr = rng(f"r_t|{t}")
+    rkey = "r_t_adu" if t == "adu" else "r_t_2_6"
+    rv = inp.jv[rkey]
+    r_t = [settings[rkey] if settings.get(rkey) is not None else tri(rr, rv["low"], rv["central"], rv["high"]) for _ in range(inp.draws)]
+    return [hoa[d] * r_t[d] * (1 - o_b) for d in range(inp.draws)], o_b, finding, hoa_basis
+
+
 def county_funnel(inp: Inputs, county: str, bill: str, settings: dict, no_parcels: bool = False) -> dict:
     c = dict(inp.l0["counties"][county])
     if no_parcels:  # A4 proxy mode: the county as if it had no parcels (registration §5)
@@ -178,13 +193,7 @@ def county_funnel(inp: Inputs, county: str, bill: str, settings: dict, no_parcel
     share_reached = sum(m["share"] for m in ms if reached(m, bill))
     q1 = [1 - share_reached * (c["sf_only_share"][d] if t == "units_2_6" else 1.0) for d in range(D)]
     # step 2
-    o_b, finding = inp.o_b(bill)
-    hoa, hoa_basis = hoa_draws(inp, county, settings["n0"])
-    rr = rng(f"r_t|{t}")
-    rkey = "r_t_adu" if t == "adu" else "r_t_2_6"
-    rv = inp.jv[rkey]
-    r_t = [settings[rkey] if settings.get(rkey) is not None else tri(rr, rv["low"], rv["central"], rv["high"]) for _ in range(D)]
-    q2 = [hoa[d] * r_t[d] * (1 - o_b) for d in range(D)]
+    q2, o_b, finding, hoa_basis = q2_draws(inp, county, bill, settings)
     # step 3
     ratio = room_ratio(inp, c["density_class"], settings["room_min_acres"])
     q3 = [1 - min(1.0, c["room_share"][d] * ratio) for d in range(D)]

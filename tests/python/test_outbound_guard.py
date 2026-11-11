@@ -61,6 +61,8 @@ GIT_REMOTE_ALLOW = {
                                           "(the private repository), as `pipeline.retrocast timestamp` pushes its tag (D-083)",
     ("pipeline/e189_score.py", "clone"): "dry run only (D-337): clones this checkout into a throwaway local folder (git clone of a "
                                          "local path, no remote reached)",
+    ("tools/f2_room_counts.py", "clone"): "E-192 dry run only (D-391): clones this checkout into a throwaway local folder (git clone "
+                                          "of a local path, no remote reached)",
 }
 # Process calls whose command is built in a variable: each file and what the variable holds (checked by hand, 2026-10-18).
 VARIABLE_CMD = {
