@@ -236,15 +236,17 @@ def stub_origin_problem(root: Path) -> str | None:
 
 
 def access_precheck(code_maps: dict, model: dict) -> list[str]:
-    """Before the start marker: each first-set state's count URL through source_access.check (terms basis, robots, the
-    AI-agent rule). Any refusal stops the run before anything is written."""
+    """Before the start marker: every first-set county's count URLs (both thresholds) through source_access.check (terms
+    basis, robots, the AI-agent rule). Any refusal stops the run before anything is written."""
+    from pipeline import source_access
+    thr = (model["thresholds"]["adu"]["acres"], model["thresholds"]["mm"]["acres"])
     out = []
-    for st, cm in code_maps["states"].items():
-        if not any(c in cm["county_values"] for c in model["sets"]["first_set"]):
-            continue
-        from pipeline import source_access
-        url = count_url(cm["layer"], "1=1")
-        out.append(f"{url}: {source_access.check(url)}")
+    for county in sorted(model["sets"]["first_set"]):
+        cm = next(m for m in code_maps["states"].values() if county in m["county_values"])
+        for acres in thr:
+            for url in queries(cm, county, acres):
+                if not any(x.startswith(url + ": ") for x in out):  # the usable-parcel query is shared by both thresholds
+                    out.append(f"{url}: {source_access.check(url)}")
     return out
 
 

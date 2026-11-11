@@ -143,3 +143,69 @@ def test_d393_values_naming_one_dwelling_unit_are_taken_and_ambiguous_ones_are_n
                          "Ag Non-Contiguous,residential\\single Unit", "100 Res 1 Unit/949 Native Prairie", "Non-Homestead Qualifying Single Res Unit"}
     assert {"Res X-Tra Full Homestead", "Residential Lake Shore", "Resid On Leased Land", "Residential", "Homestead", "Res 2-3 Units",
             "1 To 3 Unit Dwelling", "Res V Land"} <= set(rest)
+
+
+@pytest.mark.parametrize("stop", ["AccessRefused", "RobotsUnavailable", "BandwidthStop"])
+def test_guard_refusal_before_the_marker_stops_the_run(stop, tmp_path, monkeypatch):
+    """Every first-set county's count URLs pass source_access.check before the start marker; a refusal of any kind is
+    a hard stop with nothing written (on a temporary root; the unlock is stubbed to return)."""
+    from pipeline import bandwidth, scoring_unlock, source_access
+    exc = {"AccessRefused": source_access.AccessRefused, "RobotsUnavailable": source_access.RobotsUnavailable, "BandwidthStop": bandwidth.BandwidthStop}[stop]
+    (tmp_path / C.CODE_MAPS).parent.mkdir(parents=True)
+    (tmp_path / C.CODE_MAPS).write_text(json.dumps(C.synthetic_code_maps(MODEL)))
+    (tmp_path / C.MODEL).write_text(json.dumps(MODEL))
+    monkeypatch.setenv("GLASSBOX_ARCHIVE", "0")
+    monkeypatch.setattr(scoring_unlock, "require_scoring_unlock", lambda *a, **k: {"stub": True})
+    seen = []
+
+    def check(url):
+        seen.append(url)
+        if len(seen) == 3:
+            raise exc("refused")
+        return "basis"
+    monkeypatch.setattr(source_access, "check", check)
+    with pytest.raises(SystemExit, match="refused before the start marker"):
+        C.score_cmd(tmp_path, None)
+    assert len(seen) == 3 and not (tmp_path / C.STARTED).exists() and not (tmp_path / C.RESULT).exists()
+
+
+def test_precheck_covers_every_first_set_county_url(monkeypatch):
+    from pipeline import source_access
+    seen = []
+    monkeypatch.setattr(source_access, "check", lambda url: seen.append(url) or "basis")
+    C.access_precheck(C.synthetic_code_maps(MODEL), MODEL)
+    # per county: the usable-parcel query (shared by both thresholds) and one at-least query per threshold
+    assert len(seen) == 3 * len(MODEL["sets"]["first_set"]) and len(set(seen)) == len(seen)
+    cm = C.synthetic_code_maps(MODEL)["states"]["MN"]
+    assert {u for c in MODEL["sets"]["first_set"] for a in (0.115, MODEL["thresholds"]["adu"]["acres"]) for u in C.queries(cm, c, a)} == set(seen)
+
+
+def _repo(path: Path, bare: bool = False, origin: str | None = None) -> Path:
+    import subprocess
+    path.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "init", "-q", *(["--bare"] if bare else []), str(path)], check=True)
+    if origin:
+        subprocess.run(["git", "-C", str(path), "remote", "add", "origin", origin], check=True)
+    return path
+
+
+def test_stub_origin_problem_accepts_only_the_dry_runs_bare_repository(tmp_path):
+    import shutil
+    import tempfile
+    assert "not a local folder" in C.stub_origin_problem(_repo(tmp_path / "a", origin="https://github.com/example/repo.git"))
+    assert "not a local folder" in C.stub_origin_problem(_repo(tmp_path / "b", origin="git" + "@" + "github.com:example/repo.git"))  # scp-style origin, written split (R5)
+    dry = Path(tempfile.mkdtemp(prefix="e192-dry-run-"))
+    try:
+        nonbare = _repo(dry / "remote.git")
+        assert "not a bare repository" in C.stub_origin_problem(_repo(tmp_path / "c", origin=str(nonbare)))
+        shutil.rmtree(nonbare)
+        good = _repo(dry / "remote.git", bare=True)
+        assert C.stub_origin_problem(_repo(tmp_path / "d", origin=str(good))) is None
+    finally:
+        shutil.rmtree(dry, ignore_errors=True)
+    outside = ROOT / "outputs/e192_test_origin/e192-dry-run-x"
+    try:
+        bare_out = _repo(outside / "remote.git", bare=True)
+        assert "is not the dry run's bare repository" in C.stub_origin_problem(_repo(tmp_path / "e", origin=str(bare_out)))
+    finally:
+        shutil.rmtree(ROOT / "outputs/e192_test_origin", ignore_errors=True)
