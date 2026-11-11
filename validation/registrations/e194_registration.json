@@ -1,0 +1,227 @@
+{
+ "status": "DRAFT (R20 scope) 2026-11-11, D-397: every rule below is fixed and committed before any input or outcome value of an evidence county was read; nothing computed. Fields added later, each from data other than the evidence counties: guards.G-E development readings (Pennsylvania and New Hampshire counties), guards.G-F.dry_run_commit (after the dry run on synthetic inputs). Only then does status change to REGISTERED; the scoring unlock refuses a draft",
+ "protocol": "validation/protocol_v2.json",
+ "protocol_version": "2.4",
+ "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
+ "experiment": "E-194",
+ "registered": "2026-11-11",
+ "decision": "D-397",
+ "ruling": {
+  "by": "coordinator (lead developer)",
+  "date": "2026-11-11",
+  "text": "Rebuild the five-year balance as the plan's stock-plus-flow measure (F5-FUNNEL-PLAN.md 3.3 item 5); stock: the headship gap plus the vacancy gap against a 5% natural rental vacancy rate; flow: household growth minus homes permitted over the same five-year window; balance = stock + flow, positive = shortage; shortage only if P10 > 0. Outcome independent of vacancy: real change in median gross rent over the five years after the window, deflated by CPI-U less shelter; one-sided Mann-Whitney, alpha 0.05; Spearman reported, not a gate. WA, NC and MI counties, guarded counties dropped through the guard calls. Score once; on a fail Market's basis stays limited, the failure is disclosed, and the rebuild is on fresh evidence, never retuned on this result."
+ },
+ "memo": "docs/F5-FUNNEL-PLAN.md section 3.3 item 5 and section 3.4; D-246 (the earlier rule, spent); D-397 (where this file and the memo differ, this file governs)",
+ "title": "E-194: the Market lens's five-year balance as a stock-plus-flow measure, against later real rent growth in fresh counties",
+ "label": "historical_forecast",
+ "supplied_paths": [],
+ "vintage_label": "revised-history diagnostic",
+ "vintage_note": "inputs are the published ACS 5-year 2010-2014 and 2015-2019 releases and the Building Permits Survey county file as published today; the outcome is ACS 5-year 2015-2019 and 2020-2024 median gross rent",
+ "gate": "report_only",
+ "gate_note": "protocol v2 gates forecast scoreboards; E-194 is a component check of one lens check, so its protocol gate is report_only and its pass rule (test) is a registered decision rule for coloring market.five_year_balance; never a scoreboard PASS",
+ "scoreboards": [
+  "A"
+ ],
+ "gating": [
+  "A"
+ ],
+ "requirements_checked": {
+  "rent_not_an_input": "confirmed from the code only: the measure's inputs are ACS B01001, B25007 (headship gap; tools/market-stock.ts reads B25003, B25004, B25007, B01001 and the Census 2000 national record), B25003 and B25004 (rental vacancy gap and households) and the Building Permits Survey county units (pipeline.sealed.read_county_permits); no rent field (B25064, B25070 or the run's rent_price_effects) enters it",
+  "outcome_years_unscored": "confirmed from the decision log only: no earlier validation scored county rent or its change as an outcome. ACS median gross rent appears only as a model input (D-117 rent and value effects; D-282, where the ADU set lacking a county's rent is a missing input; the Money and Builder checks; the E-193 place inputs) and the national CPI rent index as a builder-economics input (D-309, D-311). No D-246 measure was ever computed for WA, NC or MI: validation/lenses/market_stock.json left the no-inspection states out (its note), so their stock and balance were never read",
+  "rent_burden_fallback": "not used: rent passes both requirements"
+ },
+ "measure": {
+  "id": "stock_plus_flow_v1",
+  "formula": "balance = headship_gap + rental_vacancy_gap + flow; positive = shortage",
+  "headship_gap": "max(0, sum over the bands 15_24, 25_34, 35_44, 45_54, 55_64, 65_74, 75_84, 85_plus of population_b x rate_b - householders_b); population: B01001 (male and female lines of the band); householders: B25007 (owner and renter lines of the band); rate_b = w x census_2000_b + (1 - w) x current_acs_2020_2024_b, the two national rate sets the current code builds (validation/lenses/market_stock.json national_rates), w uniform on [0, 1] per draw",
+  "rental_vacancy_gap": "max(0, 0.05 x renter_units - vacant_for_rent); renter_units = B25003_003 (renter occupied) + B25004_003 (rented, not occupied) + B25004_002 (for rent); vacant_for_rent = B25004_002",
+  "flow": "(households 2015-2019 - households 2010-2014) - units permitted 2013 to 2017; households = B25003_001; the two ACS periods' midpoints are mid-2012 and mid-2017, so the five-year window is mid-2012 to mid-2017 and the permits are its five calendar years 2013 to 2017 (Building Permits Survey county file, units_total, all structure types)",
+  "net_new_homes_note": "the Building Permits Survey counts units authorized; it records no demolitions, so homes permitted stand for net new homes (overstating supply where homes were demolished)",
+  "vintages": {
+   "stock": "ACS 5-year 2015-2019 (vintage 2019)",
+   "households_start": "ACS 5-year 2010-2014 (vintage 2014)",
+   "permits": "data/processed/permits_county_annual.parquet, 2013 to 2017, read through pipeline.sealed.read_county_permits",
+   "national_rates": "validation/lenses/market_stock.json national_rates (ACS 2020-2024 and Census 2000), as the current code builds them"
+  },
+  "files": "https://www2.census.gov/programs-surveys/acs/summary_file/{2014,2019}/data/5_year_seq_by_state/{Washington,NorthCarolina,Michigan}/All_Geographies_Not_Tracts_Block_Groups/ (g{v}5{st}.csv and the sequence zips the lookup names), with documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt, through pipeline.http (terms basis and robots of www2.census.gov)",
+  "range": "5,000 draws per county (seed 20261111, keyed by county): each ACS estimate (a band's cells summed, its margin the root sum of squares) drawn normal with standard error margin / 1.645 and floored at zero, the rate weight w uniform; permits fixed. P10, P50 and P90 of the draws. The run's own draws are of the 2027-2031 forecast and do not exist for an observed window, so the band comes from the published margins of error and the two reference rates",
+  "shortage": "P10 > 0 (shortage across the band); the sign is also reported at P50",
+  "rates_lookahead_note": "the current national rate set is ACS 2020-2024, after the window: national rates only, no county outcome, kept because the ruling names the gap as the current code builds it"
+ },
+ "outcome": {
+  "measure": "real change in median gross rent: (rent_2020_2024 / rent_2015_2019) / (D_2024 / D_2019) - 1; rent_2015_2019 = B25064_001 of the ACS 5-year 2015-2019 (2019 dollars), rent_2020_2024 = median_gross_rent_usd of data/processed/acs5_housing.parquet (ACS 5-year 2020-2024, 2024 dollars); five years after the measure's mid-2017 end",
+  "deflator": {
+   "series": "CPI-U all items less shelter (CUUR0000SA0L2), annual averages (period M13) 2019 and 2024",
+   "path": "data/archive/bls_cpi_ppi_snapshot/2026-10-25/cu.data.1.AllItems",
+   "accepted_sha256": [
+    "f3c22c8592d9134fa5ab305fa2df6e37dfd2388f10168985fdbc84082deb4ff0"
+   ],
+   "fallback": "the BLS rule (D-217) refuses any bls.gov fetch except QCEW and the D-296 snapshot, and the snapshot's cu.data.1.AllItems holds CPI-U all items (CUUR0000SA0) but not less shelter; unless the coordinator admits the less-shelter series before scoring (by amendment adding its file and SHA-256 here), CPI-U all items from the snapshot is used. One national factor divides every county's change alike, so it changes no rank: the test, the groups and the Spearman correlation are identical under either deflator; only the printed real growth levels differ"
+  },
+  "missing": "a county without a rent in either period, or without either household count or five permit years, is counted and left out"
+ },
+ "test_set": {
+  "unit": "county",
+  "state_fips": [
+   "53",
+   "37",
+   "26"
+  ],
+  "rows": 160,
+  "by_state": {
+   "53": 16,
+   "37": 74,
+   "26": 70
+  },
+  "pool_rule": "every county of Washington, North Carolina and Michigan (identifiers from the ACS county list) less every county pipeline.sealed.is_sealed marks in any year 2010 to 2025 and every county pipeline.crossval.locked lists in any family; computed 2026-11-11 from identifiers and the guards' calls only (validation/accuracy/e194/pool.json)",
+  "dropped": {
+   "sealed": 4,
+   "locked": 58
+  },
+  "counties_sha256": "42147ce71f7c77ce3dfe77f7677c4d67eb92b70beb6446d4ca828eeb8551abef",
+  "pool_file": "validation/accuracy/e194/pool.json"
+ },
+ "holdout": {
+  "unit": "county",
+  "rule": "no input or outcome value of any evidence county is read before the scoring commit; Montana and the sealed reserve stay closed"
+ },
+ "development": {
+  "states": [
+   "42",
+   "33"
+  ],
+  "note": "development readings (G-E) on Pennsylvania and New Hampshire counties, never evidence counties, with the same reader and rule"
+ },
+ "seed": 20261111,
+ "test": {
+  "rule": "shortage counties (P10 > 0) show higher real rent growth than the other counties: one-sided Mann-Whitney U (normal approximation, tie correction, continuity correction 0.5), p < 0.05",
+  "alpha": 0.05,
+  "adequacy": "each group at least 10 counties with an outcome; fewer is INSUFFICIENT EVIDENCE (not passed)",
+  "reported_not_gating": [
+   "Spearman correlation of the balance P50 (homes) with real rent growth",
+   "the same per 1,000 homes (B25001)",
+   "rank-biserial correlation",
+   "per state counts and rank-biserial",
+   "the sign at the median"
+  ]
+ },
+ "pass_effect": "market.five_year_balance is colored from the same measure at the latest window (stock ACS 2020-2024, flow mid-2017 to mid-2022: households ACS 2015-2019 to 2020-2024 less permits 2018 to 2022): green when P10 > 0 (shortage across the band: demand), red when P90 < 0 (surplus across the band), yellow otherwise; the register's rule for the check changes by a recorded entry citing this result; Market's basis becomes full",
+ "fail_path": "on FAIL or INSUFFICIENT EVIDENCE: Market's basis stays limited and the check stays not used, the failure is disclosed (DISCLOSURES, the lens reason), and any rebuild is registered fresh on fresh evidence; nothing is retuned on this result",
+ "reader": {
+  "module": "tools/e194_market_balance.py",
+  "rule": "refuses every input read of an evidence county until the scoring unlock holds; release archive off in the scoring run; every fetched file's URL, UTC time, size and SHA-256 in the result"
+ },
+ "scoring": {
+  "unlock": "validation/accuracy/e194_scoring_unlock.json",
+  "call": "pipeline.scoring_unlock.require_scoring_unlock('validation/accuracy/e194_scoring_unlock.json', experiment='E-194', allowed_after=('validation/accuracy/e194_scoring_started.json',))",
+  "requires": "a decision D-nnn; the scoring commit with its review record (G-G); the dry-run commit equal to guards.G-F; this registration and its SHA-256, not a draft and passing the R20 lint; the branch tracking phase3/cross-validation; a clean tree; HEAD equal to or descending from the scoring commit with only the review record, the unlock and the start marker changed"
+ },
+ "guards": {
+  "G-A": {
+   "per_phase": {
+    "metrics": [
+     "mann_whitney_p"
+    ],
+    "unit": "period",
+    "units": [
+     "window_2012_2017_outcome_2017_2022"
+    ],
+    "phases": {
+     "expansion_window_pandemic_outcome": [
+      "window_2012_2017_outcome_2017_2022"
+     ]
+    },
+    "margins": {
+     "mann_whitney_p": 0.05
+    }
+   },
+   "states": {
+    "units": [
+     "53",
+     "37",
+     "26"
+    ],
+    "rule": "each state's rank-biserial is reported; a state below -0.1 (shortage counties lower) raises the flag, answered in writing"
+   },
+   "note": "one cross-section: the window mid-2012 to mid-2017 lies in an expansion and the outcome years 2017 to 2022 hold the pandemic; the single phase is named now"
+  },
+  "G-B": {
+   "arms": [
+    {
+     "id": "incumbent_limited",
+     "changes": []
+    },
+    {
+     "id": "stock_plus_flow",
+     "changes": [
+      "C1_stock_plus_flow"
+     ]
+    }
+   ],
+   "change_gates": {}
+  },
+  "G-C": {
+   "primary_arm": "stock_plus_flow",
+   "fallback_arm": "incumbent_limited",
+   "fallback_effect": "market.five_year_balance stays not used and Market's basis limited; the fail path above applies"
+  },
+  "G-D": {
+   "coefficients": [
+    {
+     "name": "natural_rental_vacancy",
+     "source": "reasoned_with_sensitivity",
+     "value": 0.05,
+     "reason": "coordinator ruling (2026-11-11): a 5% natural rental vacancy rate, within the 5 to 8% band the housing literature uses for a balanced rental market",
+     "sensitivity": {
+      "values": [
+       0.04,
+       0.06
+      ],
+      "reading": "the share of counties classed shortage and the test p at 0.04 and 0.06 are reported beside the result; not gating"
+     },
+     "horizons": [
+      "2012-2017"
+     ],
+     "tested_horizons": [
+      "2012-2017"
+     ]
+    }
+   ]
+  },
+  "G-E": {
+   "component_audit": [
+    {
+     "component": "C1_stock_plus_flow",
+     "phase": "expansion_window_pandemic_outcome",
+     "readings": {
+      "mann_whitney_p": "pending: the development reading on Pennsylvania and New Hampshire counties with the same reader and rule"
+     }
+    }
+   ]
+  },
+  "G-F": {
+   "dry_run_commit": "pending: set after the dry run, to the commit it ran on",
+   "dataset": "synthetic ACS cells, permits, rents and CPI ratio for the pool counties (seed 194), validation/accuracy/e194/dry_run/synthetic_inputs.json",
+   "steps": [
+    "commit",
+    "push",
+    "gitleaks",
+    "branch_tracking",
+    "unlock"
+   ]
+  },
+  "G-G": {
+   "review_record": "validation/reviews/<commit>.json",
+   "required": true
+  }
+ },
+ "adequacy": {
+  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
+  "independent_periods": 1,
+  "macro_episodes_touched": [
+   "M2022"
+  ],
+  "components": [],
+  "pass_possible": null
+ }
+}
