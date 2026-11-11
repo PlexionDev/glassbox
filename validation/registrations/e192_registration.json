@@ -1,5 +1,5 @@
 {
- "status": "DRAFT (R20 scope) 2026-11-11: coordinator ruling: the ADU range's width is calibrated on development data (k, test_set.adu_range_amendment.width_calibration), then tested on the fresh Minnesota counties. Rule written before anything is computed. Nothing read or scored; no scoring unlock exists",
+ "status": "REGISTERED 2026-11-11 on e192/score (D-389, D-390, D-391, D-393, D-394; coordinator rulings of 2026-11-10 and 2026-11-11, after two G-G reviews that returned NOT CLEARED). Every rule was fixed before any lot-area count of an evidence county was read; nothing scored. The ADU range is at a fixed T_adu with the within-bin split carried and its width calibrated on development data (k = 2.04; test_set.adu_range_amendment); G-E is the calibration record (0.80 by construction); the code maps (D-393 clause) and thresholds are fixed; the counties are one state, one layer, one vintage (f2_test.independence_note); scoring reads only the live count endpoints and the D-306 Part C copies stay closed (D-394); G-F is the dry run on 34cc9629 (pass, 12 of 12). Scored once, only through pipeline/scoring_unlock.py after a new independent G-G review of the scoring commit; no scoring unlock exists",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.4",
  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
@@ -359,7 +359,7 @@
   "call": "pipeline.scoring_unlock.require_scoring_unlock('validation/accuracy/e192_scoring_unlock.json', experiment='E-192', allowed_after=('validation/accuracy/e192_scoring_started.json',))",
   "requires": "a decision D-nnn; the scoring commit with its review record (G-G); the dry-run commit equal to guards.G-F; this registration and its SHA-256, not a draft and passing the R20 lint; the branch tracking phase3/cross-validation; a clean tree; HEAD equal to or descending from the scoring commit with only the review record, the unlock, the start marker and appended AI-USE-LOG rows changed",
   "branch_plan": "approved and executed (D-394, 2026-11-11): the scoring branch is cut from origin/phase3/cross-validation as e192/score and carries only E-192's files, copied by path from f5/e192-register: tools/f2_room_counts.py, tools/f2_score.py, tools/f2_clause_review.py, pipeline/e192_closed.py with its reader hooks in pipeline/partc_parcels.py and pipeline/release_archive.py, validation/accuracy/e192/**, this registration, protocol v2.4 (validation/protocol_v2.json, its 2.3 archive, pipeline/protocol_v2.py and its tests), the MN and NC host rows of pipeline/access_extra.yaml, the E-192 ledger entry and its decision and AI-use rows, and tests/python/test_f2_tools.py and test_e192_closed.py. No other f5 work enters phase3. The branch tracks origin/phase3/cross-validation as pipeline/scoring_unlock.py requires; the full test suite and Rules Gate run on it, the final G-F dry run runs on its head, and that head is the commit offered for the G-G review. f5/build keeps the same files by its normal merge",
-  "branch": "e192/score, tracking origin/phase3/cross-validation (cut from 03cc144f); the scoring commit offered for the G-G review descends from b56ccb36; no scoring unlock exists"
+  "branch": "e192/score, tracking origin/phase3/cross-validation (cut from 03cc144f); the scoring commit offered for the G-G review descends from 34cc9629; no scoring unlock exists"
  },
  "guards": {
   "G-A": {
@@ -578,7 +578,7 @@
    }
   },
   "G-F": {
-   "dry_run_commit": "b56ccb361a881629501e894f92c97ca8c2c36d26",
+   "dry_run_commit": "34cc962928f1d7e08770da844a75b3330559b05b",
    "dataset": "a stubbed count service in the ArcGIS REST layout answering fixed synthetic counts for the first-set counties (seed 192); the synthetic county file validation/accuracy/e192/dry_run/synthetic_counts.json and a synthetic code map, in a throwaway clone with a bare remote",
    "steps": [
     "commit",
@@ -588,9 +588,9 @@
     "unlock"
    ],
    "record": "validation/accuracy/e192/dry_run.json",
-   "ran_utc": "2026-11-11T07:36:06+00:00",
-   "result": "pass, 12 of 12 steps (tools/f2_room_counts.py dry-run on the head of the scoring branch e192/score, cut from phase3/cross-validation; includes a North Carolina long-clause POST request to the stub; the commit holds the real code map, the clone uses the synthetic one)",
-   "earlier_runs": "ebbd217d, a3c54551 and lane U/F's runs on 11060e8e, 142219b3 and 11010b49 are superseded"
+   "ran_utc": "2026-11-11T08:20:12+00:00",
+   "result": "pass, 12 of 12 steps (tools/f2_room_counts.py dry-run on the head of e192/score, tracking phase3/cross-validation; real 5-digit MN county codes; an end-to-end North Carolina POST request to the stub; the commit holds the real code map, the clone uses the synthetic one)",
+   "earlier_runs": "ebbd217d, a3c54551, b56ccb36 and lane U/F's runs on 11060e8e, 142219b3, 11010b49, 89e80b24, d237d041 and 3327b1df are superseded"
   },
   "G-G": {
    "review_record": "validation/reviews/<commit>.json",

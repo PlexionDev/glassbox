@@ -1,14 +1,14 @@
 {
  "experiment": "E-192",
  "result": "pass",
- "commit": "3327b1dff7e71c515033feccdb7c622d19fb0749",
- "ran_utc": "2026-11-11T08:05:49+00:00",
+ "commit": "34cc962928f1d7e08770da844a75b3330559b05b",
+ "ran_utc": "2026-11-11T08:20:12+00:00",
  "what": "tools/f2_room_counts.py dry-run: the scoring path on the synthetic county file (seed 192) in a throwaway clone with a bare remote",
- "registration_draft_sha256": "b4d79a13abb37038328cd2d18c9c6c398fdd3788bcb65fe537e5124d794eba8c",
+ "registration_draft_sha256": "eb5222856d130e17284734a3175cd54e4b0818d60c4057727d7cf27c6a88bd75",
  "model_ranges_sha256": "a76872dd8e95e6139ca556fa78acae711bda8dcdc7e823c1d92bf0ca79b89c5a",
  "synthetic_sha256": "fc2af49ed904c46395ddf1ef245dd8ca8685872276025a5d7a00dac6e8d57a94",
  "code_sha256": {
-  "tools/f2_room_counts.py": "c4cc044c206e794d347d502ceb0479eccc5fbccbd256bf681df27aaa01dca9fc",
+  "tools/f2_room_counts.py": "b7920430294decbd8439d3fa201797d2caeb86b9ba33bc096ef54dd28b074a56",
   "tools/f2_score.py": "24ce9cb104e9f60282cfcf22278916f2cdd7510c061899e90f0db8005e94e32c",
   "tools/f2_model_ranges.ts": "7f56a85e376c65618d6d5515bd93ac69ef9b61f9f33498d2238aa617a3d1268c"
  },
@@ -28,7 +28,7 @@
   {
    "step": "commit through the hooks (Rules Gate with gitleaks and the R20 lint)",
    "ok": true,
-   "detail": "Users/paulmartinez/Projects/permit-f5-UF/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-UF/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   "detail": "martinez/Projects/permit-e192-score/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-e192-score/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
   },
   {
    "step": "push to the bare remote",
@@ -42,12 +42,12 @@
   {
    "step": "the count tool refuses to run without the scoring unlock",
    "ok": true,
-   "detail": "root=root)  # refuses without it\n  File \"/private/var/folders/6w/2xxv160x367_t_wf_5sg1fzh0000gn/T/e192-dry-run-rrkjvx7v/clone/pipeline/scoring_unlock.py\", line 212, in require_scoring_unlock\n    raise ScoringRefused(f\"{experiment} scoring refused:\\n  \" + \"\\n  \".join(probs))\npipeline.scoring_unlock.ScoringRefused: E-192 scoring refused:\n  validation/accuracy/e192_scoring_unlock.json does not exist\n"
+   "detail": "root=root)  # refuses without it\n  File \"/private/var/folders/6w/2xxv160x367_t_wf_5sg1fzh0000gn/T/e192-dry-run-50wjk1ns/clone/pipeline/scoring_unlock.py\", line 212, in require_scoring_unlock\n    raise ScoringRefused(f\"{experiment} scoring refused:\\n  \" + \"\\n  \".join(probs))\npipeline.scoring_unlock.ScoringRefused: E-192 scoring refused:\n  validation/accuracy/e192_scoring_unlock.json does not exist\n"
   },
   {
    "step": "review and unlock commit through the hooks",
    "ok": true,
-   "detail": "Users/paulmartinez/Projects/permit-f5-UF/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-UF/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   "detail": "martinez/Projects/permit-e192-score/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-e192-score/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
   },
   {
    "step": "the shared unlock accepts it",
@@ -56,7 +56,7 @@
   {
    "step": "score on the stubbed count service: marker commit and push, count-only queries, scorer, result commit and push",
    "ok": true,
-   "detail": "E-192 FAIL (stub)\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-UF/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n"
+   "detail": "E-192 FAIL (stub)\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-e192-score/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n"
   },
   {
    "step": "every query count-only (where, returnCountOnly, f), with URL, UTC time and response; archive untouched; tree clean",
@@ -71,7 +71,7 @@
   {
    "step": "marker and result are on the remote branch",
    "ok": true,
-   "detail": "E-192 scored once (stub): FAIL\nE-192 start marker: the one scoring run has started (scored once; tools/f2_room_counts.py)\nE-192 dry run: review record and scoring unlock\nE-192 dry run: registration copy and code map\nD-391: ADU range width k = 2.04 (development calibration) applied to E-192 ranges an"
+   "detail": "E-192 scored once (stub): FAIL\nE-192 start marker: the one scoring run has started (scored once; tools/f2_room_counts.py)\nE-192 dry run: review record and scoring unlock\nE-192 dry run: registration copy and code map\nD-394: e192/score refreshed for the third G-G review (E-192 files only; phase3's E-1"
   },
   {
    "step": "a second run is refused (scored once)",
