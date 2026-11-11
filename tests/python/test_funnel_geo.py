@@ -334,23 +334,59 @@ def _run_all_checks() -> dict[str, list]:
             got = col.county_from_parts[(bill, c)]["u_lots"].to_list()
             if any(round(a) != round(b) or abs(a - b) > TOL for a, b in zip(got, draws)):
                 v["U3 base changed"].append(f"{c} {bill}")
+    # B1 to B4 (D-391, benchmarks; written before any benchmark result): the missing-middle and TOD funnels
+    col = Collector()
+    funnel_geo.compute(base, funnel_geo.OFFICIAL, reading="run", on_area=col, levels=("municipality", "county", "state"), likely=likely)
+    col.finish()
+    for k, x in col.v.items():
+        if k.startswith("U5 above ACS"):  # U5 as written is retired (recorded as a strict xfail above), not a benchmark check
+            continue
+        if any(b in str(t) for t in x for b in ("middle", "tod")):
+            v[f"B {k}"] += [str(t) for t in x if "middle" in str(t) or "tod" in str(t)][:5]
+    for c, draws in el.items():
+        mid = col.county_from_parts[("middle", c)]["u_lots"]
+        expect = base.eligible_lots_series(c) * base.sf_only(c)
+        if Collector.differ(mid, expect, 1e-6 * max(1.0, float(expect.max()))):
+            v["B2 middle Unlocked lots differ from the lot base x the single-family-only share"].append(c)
+        tod = col.county_from_parts[("tod", c)]["u_lots"]
+        if (tod - base.eligible_lots_series(c)).max() > TOL:
+            v["B3 TOD Unlocked lots above the lot base"].append(c)
+    tod_share = base.tod()
+    if round(sum(tod_share["county_homes"].values())) != 865140 or abs(sum(tod_share["tract_homes"][t] * x for t, x in tod_share["share"].items()) - sum(tod_share["county_homes"].values())) > 1e-6:
+        v["B1 station-area homes differ from the run's (865,140)"].append("total")
+    for c, x in tod_share["county_homes"].items():
+        mine = sum(tod_share["tract_homes"][t] * sh for t, sh in tod_share["share"].items() if t.startswith(c))
+        if abs(mine - x) > 1e-6:
+            v["B1 station-area homes differ from the run's by county"].append(c)
+    zero_tod = [g for g, sh in base.part_station_share().items() if sh == 0]
+    for g in zero_tod[:200]:
+        r = json.loads((ROOT / f"app/public/bundles/pa/funnel_geo/municipality/{g}.json").read_text())["bills"].get("tod") if (ROOT / f"app/public/bundles/pa/funnel_geo/municipality/{g}.json").exists() else None
+        if r is not None and (r["settings"]["official"]["reach"] != "not_reached" or r["settings"]["official"]["unlocked"]["lots"]["p90"] != 0):
+            v["B3 a municipality part outside every station area shows TOD lots"].append(g)
+    if likely is not None and "middle" in likely:
+        for c, lb in likely["middle"].items():
+            a = col.areas[("county", c, "middle")]
+            if (lb - (a["f_homes"] - a["f_lots"])).max() > TOL:
+                v["B4 middle likely built above Fits added (county draws)"].append(c)
     # F1 over the grid (counties and state); HB 2185 Fits homes must move with max_stories, never down as it rises
     stories: dict = {}
     for settings in funnel_geo.GRID:
         col = Collector()
         funnel_geo.compute(base, settings, reading="run", on_area=col, levels=("county", "state"))
         if settings["setbacks"] == funnel_geo.OFFICIAL["setbacks"] and settings["adu_per_lot"] == 1:
-            stories[settings["max_stories"]] = {b: col.areas[("state", "42", b)]["f_homes"].median() for b in BILLS}
+            stories[settings["max_stories"]] = {b: col.areas[("state", "42", b)]["f_homes"].median() for b in BILLS + ("middle",)}
         for k, x in col.v.items():
             if k.startswith("F1"):
                 v[f"{k} [grid]"] += [f"{settings} {t}" for t in x[:3]]
     if 3 not in stories:  # the official setting itself
         col = Collector()
         funnel_geo.compute(base, funnel_geo.OFFICIAL, reading="run", on_area=col, levels=("state",))
-        stories[3] = {b: col.areas[("state", "42", b)]["f_homes"].median() for b in BILLS}
+        stories[3] = {b: col.areas[("state", "42", b)]["f_homes"].median() for b in BILLS + ("middle",)}
     ks = sorted(stories)
     if ks != [1, 2, 3, 4] or any(stories[a]["HB 2185"] > stories[b]["HB 2185"] for a, b in zip(ks, ks[1:])) or stories[1]["HB 2185"] == stories[4]["HB 2185"]:
         v["F1 HB 2185 Fits homes do not rise with max_stories"].append(str({k: round(x["HB 2185"]) for k, x in stories.items()}))
+    if any(stories[a]["middle"] > stories[b]["middle"] for a, b in zip(ks, ks[1:])) or stories[1]["middle"] == stories[4]["middle"]:
+        v["F1 middle Fits homes do not rise with max_stories"].append(str({k: round(x["middle"]) for k, x in stories.items()}))
     if len({round(x["HB 2186"]) for x in stories.values()}) != 1:
         v["F1 ADU Fits homes move with max_stories"].append(str({k: round(x["HB 2186"]) for k, x in stories.items()}))
     # F1: Part A L8 where the step definitions are unchanged
@@ -448,8 +484,9 @@ if __name__ == "__main__":  # the checks fixture runs this file in its own proce
 
 @needs_inputs
 def test_likely_built_not_above_fits_added_except_the_labelled_hb2185_areas(checks):
-    """Likely built <= Fits added homes in every county draw. Expected exceptions until the HB 2185 run uses the bill's
-    section 602(d) reach (freeze-5): Forest County, labelled in its bundle files (D-391)."""
+    """Likely built <= Fits added homes in every county draw (bills and missing middle). Expected exceptions until the
+    HB 2185 run uses the bill's section 602(d) reach (freeze-5): Forest County, labelled. TOD has no county draws in the
+    run's dump; its areas above Fits by P50 are labelled (the benchmark builds on all station-area homes)."""
     bad = checks.get("LB likely built above Fits added (county draws)", [])
     print(f"Likely built above Fits added: {bad}")
     assert all(x.startswith("county 42053 hb2185") for x in bad), bad
@@ -457,7 +494,9 @@ def test_likely_built_not_above_fits_added_except_the_labelled_hb2185_areas(chec
     for x in meta["likely_built_above_fits"]:
         kind, aid, bill = x.split()
         doc = json.loads((ROOT / f"app/public/bundles/pa/funnel_geo/{kind}/{aid}.json").read_text())
-        assert "freeze-5 runs HB 2185 with its 602(d) reach" in doc["bills"][bill]["settings"]["official"]["likely_built"]["source"]
+        src = doc["bills"][bill]["settings"]["official"]["likely_built"]["source"]
+        assert ("freeze-5 runs HB 2185 with its 602(d) reach" in src) if bill == "hb2185" else ("the TOD benchmark adds homes over all station-area homes" in src)
+        assert bill in ("hb2185", "tod")
 
 
 def test_bundle_likely_built_basis_strings_are_pinned():
@@ -495,3 +534,13 @@ def test_adu_width_does_not_move_county_medians():
     for b in ("hb2186", "sb1346"):
         a, c = new["bills"][b]["settings"]["official"]["fits"]["lots"], before["bills"][b]["settings"]["official"]["fits"]["lots"]
         assert abs(a["p50"] - c["p50"]) <= 0.01 * c["p50"] and a["p10"] < c["p10"] and a["p90"] > c["p90"]
+
+
+
+@needs_inputs
+def test_benchmark_funnels_middle_and_tod(checks):
+    """B1 station-area homes equal the run's (865,140, county by county); B2 missing-middle Unlocked lots = the lot base
+    x the single-family-only share in every draw; B3 TOD Unlocked lots never above the lot base, and 0 with the label
+    outside every station area; B4 missing-middle Likely built <= Fits added homes in every county draw; and U2, F1 for
+    both (collected with the bills)."""
+    assert _bad(checks, "B") == {}

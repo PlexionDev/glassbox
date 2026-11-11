@@ -21,6 +21,14 @@
   "hb2185": {
    "name": "HB 2185",
    "kind": "middle"
+  },
+  "middle": {
+   "name": "Missing-middle benchmark",
+   "kind": "middle"
+  },
+  "tod": {
+   "name": "Transit-oriented density benchmark",
+   "kind": "tod"
   }
  },
  "settings": {
