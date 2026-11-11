@@ -38,7 +38,8 @@ def main() -> int:
     rows, cls = [], []
     for g, s in sorted(measured.items()):
         rg = ranges[g]
-        rows.append((s["adu"], rg["central_adu"], rg["adu"]["p10"], rg["adu"]["p90"]))
+        base = rg.get("adu_unwidened", rg["adu"])  # the band before widening (dev_ranges.json carries both since D-391)
+        rows.append((s["adu"], rg["central_adu"], base["p10"], base["p90"]))
         cls.append(rg["density_class"])
     k = None
     for i in range(1, int(round(CAP / STEP)) + 1):
