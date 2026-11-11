@@ -3387,7 +3387,9 @@ async function main(): Promise<void> {
         return [
           { clause: t.clause, remedy: t.remedy, five_year_total: roundRange(range(clock.ownStateTotalDraws!)), effect: eff(clock.effect), coverage_by_county: contexts.map((c, i) => ({ geoid: c.geoid, coverage: roundTo2(clock.coverage[i]!) })) },
           ...fs.map((f, k) => ({ clause: t.fallbacks![k]!.clause, remedy: t.fallbacks![k]!.remedy, five_year_total: roundRange(range(f.stateTotalDraws)), effect: eff(f.effect), coverage_of_the_rest_by_county: contexts.map((c, i) => ({ geoid: c.geoid, coverage: roundTo2(f.coverage[i]!) })),
-            note: t.combine === "larger_uplift" ? "the homes credited to this clause: it reaches its own share independently, and a home several clauses reach is credited the largest uplift among them (D-375); clause totals are p10/p50/p90 of each part, not additive"
+            note: t.combine === "larger_uplift" ? (t.fallbacks![k]!.priorLaw
+                ? "the homes credited to this clause only: it leaves out the homes where a later clause (SB 418's 30-day clock) has the larger effect; this clause's effect alone is prior_law_alone (D-375); clause totals are p10/p50/p90 of each part, not additive"
+                : "the homes credited to this clause: it reaches its own share independently, and a home several clauses reach is credited the largest uplift among them (D-375); clause totals are p10/p50/p90 of each part, not additive")
               : k === 0 ? "reaches its share of the homes the first clause does not reach (reach taken as independent); clause totals are p10/p50/p90 of each part, not additive"
               : "reaches its share of the homes no earlier clause reaches (reach taken as independent); clause totals are p10/p50/p90 of each part, not additive" })),
         ];

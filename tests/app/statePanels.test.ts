@@ -90,6 +90,10 @@ test("laws: Kansas SB 418 and HB 2088 (D-375) as their own lines, never added to
   assert.equal(hb.effect!.ptr, "/approval_clock_scenario/prior_law_alone/five_year_total");
   assert.equal(inc.effect!.ptr, "/approval_clock_scenario/increment_over_prior_law/five_year_total");
   assert.ok(hb.effect!.q[1] <= both.effect!.q[1] && inc.effect!.q[1] <= both.effect!.q[1] && inc.effect!.q[0] >= 0);
+  // Both acts' citations and status on the line that runs them together; the increment line has its own label.
+  assert.match(both.citation, /HB 2088: .*; SB 418: /); assert.match(both.status, /HB 2088: enacted.*; SB 418: enacted/);
+  assert.equal(inc.effect_label, "Added homes over HB 2088 alone (five years, typical economy)");
+  assert.match(inc.in_trend, /SB 418/); assert.match(inc.in_trend, /HB 2088/);
   for (const s of ["IN", "OK"]) { assert.equal(panel(s).laws.length, 0); assert.match(panel(s).laws_note, /not available/); }
   const nh = panel("NH");
   assert.ok(nh.laws.some((l) => l.effect === null && /not available/.test(l.in_trend)), "a register law with no stored run reads not available");

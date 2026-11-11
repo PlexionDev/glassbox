@@ -130,24 +130,26 @@ export const APPROVAL_CLOCK_VARIANTS: Record<ApprovalClockVariant, ApprovalClock
     register: ["KS-SB418-2026"], proposal: false, remedy: "deemed_approval", stage: "building_permit",
     clockDays: 30, addThirdPartyMonths: false, coverage: "ks_by_right",
     clause: "New Sec. 1(c)(2) deemed approval (by-right applications, 30 days)",
+    // E-084 simplification kept for ks_sb418 alone (D-375 limit): New Sec. 2 is run as a 45-day review clock (30 + 15
+    // days), not its statutory timing; it substitutes a reviewer and decides nothing itself.
     fallbacks: [KS_SB418_SEC2],
   },
   // D-375: HB 2088 (2025, fast-track permits act), Sec. 3(a)(1)(A) and 3(b): a complete building permit application for a
   // single-family residential improvement (Sec. 2(c)) is deemed approved if no written decision comes within 60 days;
   // statewide. Alone, a what-if of the 2025 law before SB 418; Kansas's law line is ks_sb418_hb2088.
   ks_hb2088: KS_HB2088,
-  // D-375 (review reading of the two acts): HB 2088 (2025, prior law) gives every single-family building permit a 60-day
-  // deemed approval; SB 418 adds a 30-day deemed approval for by-right applications on its share; SB 418 New Sec. 2 is a
-  // reviewer-substitution option in subdivisions that opt in, not a decision clock, so it takes no homes from HB 2088.
-  // Each clause reaches its own share independently and a home several reach is credited the larger uplift, draw by draw.
+  // D-375 (second review, reading of the two acts): HB 2088 (2025, prior law) gives every single-family building permit a
+  // 60-day deemed approval; SB 418 adds a 30-day deemed approval for by-right applications on its share. SB 418 New Sec. 2
+  // substitutes a reviewer where a subdivision opts in and decides nothing itself, so it is not a clause of this line.
+  // Each clause reaches its own share independently and a home both reach is credited the larger uplift, draw by draw.
   // Which act governs a permit both reach is a question for counsel.
   ks_sb418_hb2088: {
-    label: "Kansas HB 2088 (2025) and SB 418 (2026): HB 2088's 60-day deemed approval of every single-family building permit; SB 418 New Sec. 1(c)(2)'s 30-day deemed approval of by-right applications on its share; SB 418 New Sec. 2's opt-in third-party review where a subdivision opts in; each home credited the larger uplift of the clauses that reach it",
+    label: "Kansas HB 2088 (2025) and SB 418 (2026): HB 2088's 60-day deemed approval of every single-family building permit; SB 418 New Sec. 1(c)(2)'s 30-day deemed approval of by-right applications on its share; a home both reach credited the larger uplift; SB 418 New Sec. 2 (a reviewer substitution, not a decision clock) not counted",
     register: ["KS-SB418-2026", "KS-HB2088-2025"], proposal: false, remedy: "deemed_approval", stage: "building_permit",
     clockDays: 30, addThirdPartyMonths: false, coverage: "ks_by_right",
     clause: "SB 418 New Sec. 1(c)(2) deemed approval (by-right applications, 30 days)",
     combine: "larger_uplift",
-    fallbacks: [{ ...KS_HB2088, clause: "HB 2088 Sec. 3(b) deemed approval (single-family building permits, 60 days; prior law)", priorLaw: true }, KS_SB418_SEC2],
+    fallbacks: [{ ...KS_HB2088, clause: "HB 2088 Sec. 3(b) deemed approval (single-family building permits, 60 days; prior law)", priorLaw: true }],
   },
   ga_sb447: {
     label: "Georgia SB 447 (2026): land-disturbance permits decided within 45 days or the fee is refunded (plus mandamus); no deemed approval; the 2-business-day private-provider inspection rule is not encoded",
