@@ -30,7 +30,7 @@ import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "h
 import { assertAduTuningRows } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics, districtCountyShares, districtPyramids } from "./demographics-county.ts";
-import { basisPlaces, districtIncrements, placeSplitShares, type E181County } from "./district-increments.ts";
+import { basisPlaces, districtIncrements, optOutOutsideShares, placeSplitShares, type E181County } from "./district-increments.ts";
 import { LedgerDump } from "./bill-package.ts";
 import { loadavg } from "node:os";
 import { InputHash, liveCached, liveCodeKey, type CacheStatus } from "./live-cache.ts";
@@ -241,6 +241,9 @@ import {
   type CountyHomes,
   type ExcludedPlace,
   type ReachSetting,
+  type OptOutSetting,
+  optOutExclusions,
+  restrictiveTowns,
   municipality,
 } from "../model/index.ts";
 import { leverRentPrice, leversInRun as leversInRunOf, type LeverEvidence } from "./rent-price-levers.ts";
@@ -441,6 +444,15 @@ const { values } = parseArgs({ options: {
   "reach-district-share": { type: "string" },
   // D-378: frequent bus stops that count for TOD: rail (rail only), 10, 15 (official), 20 or 30 minutes peak headway.
   "tod-stops": { type: "string" },
+  // D-388 opt_out (docs/f5-wiring/I.md): none (official), no-floor or floor; the share of reached single-family lots in
+  // towns that opt out (0 to 0.7 in the app, default 0.25), the floor credit (0 to 0.5, default 0.2, with floor only),
+  // the restrictive-town weight (1 to 4, default 2; sensitivity runs) and the selection seed (1, 2 or 3; always in the
+  // run key with an opt-out); assumptions/levers/opt_out.yaml.
+  "opt-out": { type: "string" },
+  "opt-out-share": { type: "string" },
+  "floor-credit": { type: "string" },
+  "opt-out-weight": { type: "string" },
+  "opt-out-seed": { type: "string" },
 } });
 const stateFips = values.state!.padStart(2, "0");
 // D-387: an explicit official F5 lever setting is the run without the flag (same figures, same run ID, same panel key).
@@ -449,6 +461,7 @@ const stateFips = values.state!.padStart(2, "0");
 const F5_OFFICIAL: Record<string, string | number> = {
   "adu-per-lot": 1, "owner-occupancy": "barred", setbacks: "local", "max-stories": 3, "parking-cap": 0, "by-right": "by_right",
   "design-standards": "objective", "reach-population": "statewide", "tod-stops": 15, "relief-odds": 0.8, "design-premium": 0.02, "reach-district-share": 0,
+  "opt-out": "none", "opt-out-share": 0.25, "floor-credit": 0.2, "opt-out-weight": 2,
 };
 for (const [k, off] of Object.entries(F5_OFFICIAL)) {
   const x = (values as Record<string, unknown>)[k];
@@ -457,6 +470,9 @@ for (const [k, off] of Object.entries(F5_OFFICIAL)) {
   if (same) delete (values as Record<string, unknown>)[k];
   else if (typeof off === "number" && Number.isFinite(Number(x))) (values as Record<string, unknown>)[k] = String(Number(x)); // one spelling per setting
 }
+// D-388: with an opt-out the selection seed is always in the run key (seed 1 included), so the three seed runs differ.
+if (values["opt-out"] !== undefined && values["opt-out-seed"] === undefined) (values as Record<string, unknown>)["opt-out-seed"] = "1";
+if (values["opt-out-seed"] !== undefined) (values as Record<string, unknown>)["opt-out-seed"] = String(Number(values["opt-out-seed"]));
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
 const ADU_TRANSFER_CELLS = "validation/adu_transfer.json"; // E-100: out-of-state ADU evidence cells (aggregates)
 const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling for missing middle
@@ -472,6 +488,7 @@ const SLK_PARAMS = "assumptions/reporting/stress_lockin.yaml"; // D-165 high loc
 const FMR_CROSSCHECK = "validation/w6/hud_fmr_county.json"; // HUD FMR at county internal points (cross-check only)
 const ACL_PARAMS = "assumptions/levers/approval_clocks.yaml"; // P1 lever 3 (E-080): read only with --approval-clock
 const SST_PARAMS = "assumptions/levers/single_stair.yaml"; // P1 lever 4 (E-086): read only with --single-stair
+const OPT_PARAMS = "assumptions/levers/opt_out.yaml"; // D-388 opt_out: read only with --opt-out
 const LF_PARAMS = "assumptions/levers/lot_fit.yaml"; // D-382 setbacks and max_stories: read only away from official
 const LF_BINS = "validation/lot_size_cap_bins.json"; // D-382: the lot bins lot_fit.yaml's shares come from (run ID)
 const PC_PARAMS = "assumptions/levers/parking_cap.yaml"; // D-383 parking_per_home: settings only (no draws)
@@ -701,6 +718,22 @@ if (F5_ODDS !== undefined && !((F5_ODDS >= RELIEF_APPROVAL_ODDS_SETTING.range[0]
 const F5_PREMIUM = values["design-premium"] === undefined ? undefined : Number(values["design-premium"]);
 if (F5_PREMIUM !== undefined && !(F5_PREMIUM >= DESIGN_COST_PREMIUM_SETTING.range[0] && F5_PREMIUM <= DESIGN_COST_PREMIUM_SETTING.range[1])) throw new Error(`--design-premium ${values["design-premium"]}: ${DESIGN_COST_PREMIUM_SETTING.range.join(" to ")}`);
 const F5_APPROVAL = F5_HEARING || F5_REVIEW;
+// D-388 opt_out
+const F5_OPT = values["opt-out"] === undefined ? undefined : ({ "no-floor": "no-floor", floor: "floor" } as Record<string, "no-floor" | "floor">)[values["opt-out"]] ?? (() => { throw new Error(`--opt-out ${values["opt-out"]}: none (official), no-floor or floor`); })();
+for (const k of ["opt-out-share", "floor-credit", "opt-out-weight", "opt-out-seed"]) if (values[k as "opt-out-seed"] !== undefined && !F5_OPT) throw new Error(`--${k}: only with --opt-out no-floor or floor`);
+if (values["floor-credit"] !== undefined && F5_OPT !== "floor") throw new Error("--floor-credit: only with --opt-out floor");
+const F5_OPT_SHARE = values["opt-out-share"] === undefined ? undefined : Number(values["opt-out-share"]);
+if (F5_OPT_SHARE !== undefined && !(F5_OPT_SHARE >= 0 && F5_OPT_SHARE <= 1)) throw new Error(`--opt-out-share ${values["opt-out-share"]}: 0 to 1 (the app offers 0 to 0.7)`);
+const F5_FLOOR = values["floor-credit"] === undefined ? undefined : Number(values["floor-credit"]);
+if (F5_FLOOR !== undefined && !(F5_FLOOR >= 0 && F5_FLOOR <= 0.5)) throw new Error(`--floor-credit ${values["floor-credit"]}: 0 to 0.5 (a floor of 1 keeps the whole reform, which is no opt-out)`);
+const F5_OPT_WEIGHT = values["opt-out-weight"] === undefined ? undefined : Number(values["opt-out-weight"]);
+if (F5_OPT_WEIGHT !== undefined && !(F5_OPT_WEIGHT >= 1 && F5_OPT_WEIGHT <= 4)) throw new Error(`--opt-out-weight ${values["opt-out-weight"]}: 1 to 4`);
+const F5_OPT_SEED = values["opt-out-seed"] === undefined ? 1 : Number(values["opt-out-seed"]);
+if (![1, 2, 3].includes(F5_OPT_SEED)) throw new Error(`--opt-out-seed ${values["opt-out-seed"]}: 1, 2 or 3`);
+if (F5_OPT && (values.place || values["as-of"])) throw new Error("--opt-out: county and state results only (not with --place or --as-of; the town tracker is not read as of a date)");
+if (F5_OPT && stateFips !== "42") throw new Error("--opt-out: Pennsylvania only (the county-subdivision table and the town tracker are frozen for Pennsylvania only)");
+if (F5_OPT && values["reach-population"] === "hb2185") throw new Error("--opt-out with --reach-population hb2185: not combined (coordinator ruling 3, D-388: under the district reading a non-qualifying town is only partly out; and the 602(d) tiers and an opt-out on one run are untested)");
+if (F5_OPT && values["ledger-dump"]) throw new Error("--opt-out: not with --ledger-dump (combined bills stay at official settings)");
 const F5_ADU_RULES = F5_ADU_PER_LOT !== undefined || F5_OWNER !== undefined;
 const F5_LOT_FIT = F5_SETBACKS !== undefined || F5_STORIES !== undefined;
 const F5_REACH = values["reach-population"];
@@ -1453,7 +1486,11 @@ async function main(): Promise<void> {
   let reachOut: Record<string, unknown> | undefined;
   const reachParts: MunicipalPart[] = [];
   const reachCounty: CountyHomes = new Map();
-  if (F5_REACH !== undefined) {
+  let optRows: ExcludedPlace[] = [];
+  let optOut: Record<string, unknown> | undefined;
+  let optFloor = 0;
+  const optWeight = new Map<string, number>(); // D-388: opted-out municipality -> floor share it keeps
+  if (F5_REACH !== undefined || F5_OPT) {
     const manifest = JSON.parse(readFileSync("data/frozen/manifest.json", "utf8")) as { files: { file: string; sha256: string }[] };
     const csv = (path: string) => {
       const want = manifest.files.find((f) => f.file === path)?.sha256;
@@ -1465,6 +1502,8 @@ async function main(): Promise<void> {
     };
     for (const r of csv(REACH_PARTS)) if (r.geoid!.startsWith(stateFips)) reachParts.push({ geoid: r.geoid!, pop2020: +r.pop_2020!, landSqM: +r.aland_m2!, sfDetached: +r.sf_detached!, housingUnits: +r.homes_all! });
     for (const r of csv(REACH_COUNTIES)) reachCounty.set(r.county!, { sfDetached: +r.sf_detached!, housingUnits: +r.homes_all! });
+  }
+  if (F5_REACH !== undefined) {
     const x = F5_REACH;
     const setting: ReachSetting = x === "hb2185" ? "statewide"
       : x.startsWith("counties:") ? { counties: x.slice("counties:".length).split(",").filter(Boolean) }
@@ -1479,7 +1518,26 @@ async function main(): Promise<void> {
       source: `${REACH_PARTS} and ${REACH_COUNTIES} (2020 census population and land area, ACS B25024 homes; D-381)`,
       disclosure: REACH_DISCLOSURE, bias: "under" };
   }
-  if (EXCLUDE.length || reachRows.length) {
+  // D-388 opt_out (docs/f5-wiring/I.md): one seeded selection of whole municipalities per run, after places and reach.
+  if (F5_OPT) {
+    const optFile = parseYaml(readFileSync(OPT_PARAMS, "utf8")) as AssumptionFile & { disclosure: string; bias: string; bias_reason: string; evidence_label: string; selection_seeds: string[] };
+    const errs = validateAssumptions(optFile, OPT_PARAMS); if (errs.length) throw new Error(errs.join("\n"));
+    if (!TRACKER) throw new Error("--opt-out: the town tracker (assumptions/local_implementation/42.json) is needed for the restrictive-town weight");
+    optFloor = F5_OPT === "no-floor" ? 0 : (F5_FLOOR ?? param(optFile, "f4_floor_credit").value);
+    const setting: OptOutSetting = { share: F5_OPT_SHARE ?? param(optFile, "f4_opt_out_share").value, floor: optFloor,
+      restrictiveWeight: F5_OPT_WEIGHT ?? param(optFile, "f4_opt_out_restrictive_weight").value, restrictive: restrictiveTowns(TRACKER.municipalities as { geoid: string; adu: { status: string } }[]) };
+    const stream = optFile.selection_seeds[F5_OPT_SEED - 1]!;
+    const already = [...EXCLUDE.map((e) => e.place), ...new Set(reachRows.map((e) => municipality(e.place)))];
+    const opt = optOutExclusions(reachParts, reachCounty, setting, makeRng(streamSeed(seed, stream)), already, "statewide");
+    optRows = opt.rows;
+    for (const m of opt.municipalities) optWeight.set(m, optFloor);
+    optOut = { setting: F5_OPT === "no-floor" ? "opt-out, no floor" : "opt-out with a floor", share_setting: setting.share, floor_credit: optFloor, restrictive_weight: setting.restrictiveWeight,
+      selection_seed: F5_OPT_SEED, selection_stream: stream, municipalities_opted_out: opt.municipalities.length,
+      share_taken: opt.reachedSfDetached > 0 ? Number((opt.optedOutSfDetached / opt.reachedSfDetached).toFixed(4)) : 0,
+      opted_out_municipalities: opt.municipalities, label: optFile.evidence_label, disclosure: optFile.disclosure, bias: optFile.bias, bias_reason: optFile.bias_reason,
+      seeds_note: "one seeded choice of towns per run; the spread across the three selection seeds is shown beside the result (D-388 ruling 1)" };
+  }
+  if (EXCLUDE.length || reachRows.length || optRows.length) {
     const rows = new Map((await read<{ geoid: string; units_1_detached: number | null; units_in_structure_total: number | null; vintage: number }>("acs5_place_housing", ["geoid", "units_1_detached", "units_in_structure_total", "vintage"])).map((r) => [r.geoid, r]));
     const need = (g: string) => {
       const r = rows.get(g);
@@ -1491,17 +1549,18 @@ async function main(): Promise<void> {
       if (!contexts.some((c) => c.geoid === county)) throw new Error(`--exclude-places: county ${county} is not a county of this run`);
       const p = need(place), c = need(county);
       return { place, county, placeSfDetached: p.units_1_detached!, countySfDetached: c.units_1_detached!, placeHousingUnits: p.units_in_structure_total!, countyHousingUnits: c.units_in_structure_total! };
-    }), ...reachRows]);
+    }), ...reachRows, ...optRows]);
     for (const c of contexts) { const r = reach.get(c.geoid); if (r) c.reformReach = { lots: r.lots, units: r.units }; }
     // D-381: with a reach setting a county may list hundreds of county subdivisions, so their count is written instead.
-    const placesOf = (ps: string[]) => (reachRows.length ? { places: ps.filter((x) => x.length === 7), county_subdivisions_excluded: ps.filter((x) => x.length === 10).length } : { places: ps });
+    const placesOf = (ps: string[]) => (reachRows.length || optRows.length ? { places: ps.filter((x) => x.length === 7), county_subdivisions_excluded: ps.filter((x) => x.length === 10).length } : { places: ps });
     exclusionOut = {
       places: EXCLUDE.map((e) => `${e.place}:${e.county}`),
       ...(reachOut ? { reach_population: reachOut } : {}),
+      ...(optOut ? { opt_out: optOut } : {}),
       counties: Object.fromEntries([...reach].map(([g, r]) => [g, { ...placesOf(r.places), lots_reached: Number(r.lots.toFixed(4)), homes_reached: Number(r.units.toFixed(4)) }])),
       applies_to: [] as string[], // filled once the scenarios are built: every scenario of the run not in not_applied (D-205)
       not_applied: EXCLUSION_NOT_APPLIED,
-      method: !EXCLUDE.length ? "D-381: each county's increment × the share of its single-family detached homes (lot-based scenarios) or of all its homes (parking, fees) in the municipalities the setting reaches; ACS 2020-2024 5-year B25024 county subdivisions and counties of the same release (data/frozen/census_cousub_reach)."
+      method: !EXCLUDE.length ? (optRows.length && !reachRows.length ? "D-388: each county's increment × the share of its single-family detached homes (lot-based scenarios) or of all its homes (parking, fees) outside the towns that opt out, those towns counted at the floor share; ACS 2020-2024 5-year B25024 county subdivisions (data/frozen/census_cousub_reach)." : "D-381: each county's increment × the share of its single-family detached homes (lot-based scenarios) or of all its homes (parking, fees) in the municipalities the setting reaches; ACS 2020-2024 5-year B25024 county subdivisions and counties of the same release (data/frozen/census_cousub_reach).")
         : `Each county's increment × the share of its single-family detached homes (lot-based scenarios) or of all its homes (parking, fees) outside the excluded places; ACS ${Number(rows.get(EXCLUDE[0]!.county)!.vintage) - 4}–${rows.get(EXCLUDE[0]!.county)!.vintage} 5-year B25024, places and counties of the same release. In a state with an ADU law in force, its 'current law alone' note covers the reformed area only.`,
     };
   }
@@ -1832,6 +1891,9 @@ async function main(): Promise<void> {
     const reachExcluded = new Set(reachRows.map((r) => r.place));
     for (const t of TRACKER.municipalities) {
       if (t.adu.status === "unknown" || (t.place_geoid && excluded.has(t.place_geoid)) || reachExcluded.has(t.geoid)) continue;
+      // D-388: an opted-out tracked town stays in the mix at its weight times the floor (left out at floor 0)
+      const ow = optWeight.get(municipality(t.geoid)) ?? 1;
+      if (ow === 0) continue;
       const c = contexts.find((x) => x.geoid === t.county);
       if (!c) continue; // county not in this run (fixtures, or no full permit record)
       const countyLots = TRACKER.county_sf_detached[t.county];
@@ -1839,7 +1901,7 @@ async function main(): Promise<void> {
       const reach = c.reformReach?.lots ?? 1;
       if (!(reach > 0)) continue;
       const list = localTowns.get(t.county) ?? [];
-      list.push({ weight: t.sf_detached / countyLots! / reach, status: t.adu.status, ownerRequired: t.adu.occupancy === "owner_required",
+      list.push({ weight: (t.sf_detached * ow) / countyLots! / reach, status: t.adu.status, ownerRequired: t.adu.occupancy === "owner_required",
         parkingSpaces: t.adu.parking_spaces_required ?? TRACKER.parking_unknown_spaces, renterShareDetached: t.renter_share_detached });
       localTowns.set(t.county, list);
     }
@@ -2280,7 +2342,14 @@ async function main(): Promise<void> {
         const rows = (["pa_cap_3000", "pa_cap_5000", "pa_cap_10000"] as LotSizeCapVariant[]).map((x) => (x === variant ? r : run(x)));
         const ge = (a: Float64Array[][], b: Float64Array[][]) => a.every((cy, ci) => cy.every((yd, h) => yd.every((u, d) => u >= b[ci]![h]![d]! - 1e-9)));
         const ordered = (f: (x: typeof r) => Float64Array[][]) => ge(f(rows[0]!), f(rows[1]!)) && ge(f(rows[1]!), f(rows[2]!));
-        return { pa_smaller_cap_not_fewer_total: ordered((x) => x.countyYearDraws!), pa_smaller_cap_not_fewer_splits: ordered((x) => x.split.countyYearDraws!),
+        // C check 3: split-eligible lots at most the lots at least twice the cap, and five-year split homes at most those
+        // lots times (homes per split lot minus 1)
+        const capSq = Number(variant.slice("pa_cap_".length)), sid = (cls: string) => `lsc_share_ge_${2 * capSq}_${cls}`;
+        const bound = Float64Array.from({ length: draws }, (_, d) => contexts.reduce((t, c) => t + (c.eligibleLotsDraws?.[d] ?? c.sfDetached) * get(lp, sid(c.densityClass!))[d]! * (c.reformReach?.lots ?? 1), 0));
+        const el = r.eligibleLotsTotalDraws;
+        const splitHomesOk = every((d) => r.split.stateTotalDraws[d]! <= el[d]! * (rh(uV[d]!) - 1) + 1e-6);
+        return { pa_split_lots_at_most_lots_twice_the_cap: every((d) => el[d]! <= bound[d]! + 1e-6), pa_split_homes_at_most_lots_times_homes_less_one: splitHomesOk,
+          pa_smaller_cap_not_fewer_total: ordered((x) => x.countyYearDraws!), pa_smaller_cap_not_fewer_splits: ordered((x) => x.split.countyYearDraws!),
           pa_smaller_cap_not_fewer_subdivisions: ordered((x) => x.subdivision.countyYearDraws!) };
       })() : {}),
     };
@@ -3402,14 +3471,15 @@ async function main(): Promise<void> {
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
     + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (ADU_ALL ? " --adu-headline all_types" : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "") + (values["baseline-split"] ? ` --baseline-split ${values["baseline-split"]}` : "") + (values["baseline-e188"] ? ` --baseline-e188 ${values["baseline-e188"]}` : "") + (values["baseline-ranges"] ? ` --baseline-ranges ${values["baseline-ranges"]}` : "") + (E191_RATE !== undefined ? ` --e191-mm-rate ${values["e191-mm-rate"]}` : "");
   // D-387: F5 lever flags (absent at official settings, so the published commands and run IDs are unchanged).
-  const drawFlags = drawFlags0 + ["adu-per-lot", "owner-occupancy", "setbacks", "max-stories", "parking-cap", "by-right", "relief-odds", "design-standards", "design-premium", "reach-population", "reach-district-share", "tod-stops"]
+  const drawFlags = drawFlags0 + ["adu-per-lot", "owner-occupancy", "setbacks", "max-stories", "parking-cap", "by-right", "relief-odds", "design-standards", "design-premium", "reach-population", "reach-district-share", "tod-stops", "opt-out", "opt-out-share", "floor-credit", "opt-out-weight", "opt-out-seed"]
     .filter((k) => (values as Record<string, unknown>)[k] !== undefined).map((k) => ` --${k} ${(values as Record<string, unknown>)[k]}`).join("");
   if (aduRulesFile) runId.update(readFileSync(ADU_RULES_PARAMS));
   if (lotFitFile) runId.update(readFileSync(LF_PARAMS)).update(readFileSync(LF_BINS));
   if (apFile) runId.update(readFileSync(APPROVAL_PROCESS_PARAMS)).update(readFileSync(ACL_PARAMS));
   if (stairFile && !SST) runId.update(readFileSync(SST_PARAMS));
   if (pcFile) runId.update(readFileSync(PC_PARAMS));
-  if (F5_REACH !== undefined) runId.update(readFileSync(REACH_PARTS)).update(readFileSync(REACH_COUNTIES));
+  if (F5_REACH !== undefined || F5_OPT) runId.update(readFileSync(REACH_PARTS)).update(readFileSync(REACH_COUNTIES));
+  if (F5_OPT) runId.update(readFileSync(OPT_PARAMS)).update(TRACKER_TEXT);
   runId.update(drawFlags);
   const ovFlag = SETTINGS.status === OVERRIDE_LABEL ? ` --override-settings ${JSON.stringify(SETTINGS.reason)}` : ""; // D-252
   const command = asOf
@@ -3456,7 +3526,7 @@ async function main(): Promise<void> {
       ["approval_clock_scenario", clock], ["single_stair_scenario", stair?.costChannel], ["manufactured_housing_scenario", mfd], ["office_conversion_scenario", officeConv ? true : undefined]] as [string, unknown][])
       .map(([id, r]) => [id, !r ? null : typeof r !== "object" ? r : { counties: ((r as { counties?: { geoid: string }[] }).counties ?? []).map((c) => c.geoid), draws: (r as { countyYearDraws?: Float64Array[][] }).countyYearDraws ?? null }]);
     const r = await liveCached({ on: LIVE_CACHE && !!lrKey, block: "district_increments", stateFips, key: () => liveBase().add("long_range", lrKey!).add("extra", extra)
-      .add("baseline", baseline.countyYearDraws ?? null).add("contexts", contexts.map((c) => [c.geoid, c.densityClass ?? null])).add("basis", DISTRICT_BASIS).add("reach_population", [F5_REACH ?? null, F5_DISTRICT_SHARE])
+      .add("baseline", baseline.countyYearDraws ?? null).add("contexts", contexts.map((c) => [c.geoid, c.densityClass ?? null])).add("basis", DISTRICT_BASIS).add("reach_population", [F5_REACH ?? null, F5_DISTRICT_SHARE]).add("opt_out", optRows.map((r) => r.place).concat(String(optFloor)))
       .file(`${DATA}/districts/sld_block_assignment.parquet`).file(`${DATA}/acs5_place_housing.parquet`).file(`${DATA}/acs5_households_age.parquet`).digest() }, async () => (await (async () => {
     const shares = await districtCountyShares(DATA, stateFips);
     if (!shares.upper.length && !shares.lower.length) return undefined;
@@ -3477,6 +3547,11 @@ async function main(): Promise<void> {
     const reached = !haveBlocks ? [] : basis.filter((b) => !excludedKeys.has(`${b.place}:${b.county}`) && !EXCLUDE.some((e) => e.county === b.county) && !reachCounties.has(b.county) && contexts.some((c) => c.geoid === b.county));
     const reachForDistricts = reachRows.map((e) => ({ place: e.place, county: e.county })); // D-381: 10-digit county subdivisions
     const DISTRICT_EXCLUDE = [...EXCLUDE, ...reachForDistricts];
+    // D-388: the opt-out through districtIncrements's own argument, its shares from optOutOutsideShares (I.md)
+    const optOutArg = optRows.length && haveBlocks ? {
+      rows: optRows, floor: optFloor, basisPlaces: reached.map((b) => b.place),
+      outside: await optOutOutsideShares(DATA, optRows.map((r) => ({ place: r.place, county: r.county })), optFloor, [...EXCLUDE, ...reachForDistricts, ...reached]),
+    } : undefined;
     const { outside, inside } = await placeSplitShares(DATA, [...EXCLUDE, ...reachForDistricts, ...reached]);
     const split = reached.length ? await (async () => {
       const rows = new Map((await read<{ geoid: string; units_1_detached: number | null; units_in_structure_total: number | null }>("acs5_place_housing", ["geoid", "units_1_detached", "units_in_structure_total"])).map((r) => [r.geoid, r]));
@@ -3530,7 +3605,7 @@ async function main(): Promise<void> {
         note: `D-381: missing middle under HB 2185 section 602(d) is split over the municipalities in a tier; blocks in the ${new Set(rows.map((r) => municipality(r.place))).size} municipalities outside every tier get no share${F5_DISTRICT_SHARE > 0 ? " (the district-reading share is a county-level sensitivity; districts keep the bill reading's split)" : ""}.${[...new Set(all.filter((r) => basisCounties.has(r.county)).map((r) => r.county))].length ? ` In ${[...new Set(all.filter((r) => basisCounties.has(r.county)).map((r) => r.county))].join(", ")} (a county with a D-229 basis place) the basis split is kept and the tier exclusion is not applied in the district split.` : ""}` };
     })() : undefined;
     const scenMain = tierSetup ? scen.filter((x) => x.id !== MMID) : scen;
-    const out = districtIncrements({ shares, outside, exclude: DISTRICT_EXCLUDE, scenarios: scenMain, draws, baselineBalance2031: districtBaselineBalance2031, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}),
+    const out = districtIncrements({ shares, outside, exclude: DISTRICT_EXCLUDE, scenarios: scenMain, draws, baselineBalance2031: districtBaselineBalance2031, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}), ...(optOutArg ? { optOut: optOutArg } : {}),
       drawsSink: (ch: "lower" | "upper", id: string, d: string, v: Float64Array) => { fiveDraws.set(`${ch}|${id}|${d}`, v); if (DISTRICT_DRAWS.has(id)) districtDraws.push({ ch, id, d, v: Float32Array.from(v) }); } });
     if (!haveBlocks && basisInRun.length) (out.allocation_basis as Record<string, unknown>).not_applied = "no 2020 block assignment in the data directory: whole-county ACS shares for the reached basis places (D-229)";
     // An accounting identity, not a test of the model: districts must add to the state draw by draw.
@@ -3579,7 +3654,7 @@ async function main(): Promise<void> {
     // the district's five-year draws and published figure; the bill line = district current path + increment, per draw.
     const yearly = timed("yearly district outputs", () => {
       const allocate: Allocate = (sh, sc, sink) => {
-        districtIncrements({ shares: sh, outside, exclude: DISTRICT_EXCLUDE, scenarios: sc, draws, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}), drawsSink: sink });
+        districtIncrements({ shares: sh, outside, exclude: DISTRICT_EXCLUDE, scenarios: sc, draws, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}), ...(optOutArg ? { optOut: optOutArg } : {}), drawsSink: sink });
       };
       const allocateTier: Allocate = (sh, sc, sink) => {
         districtIncrements({ shares: sh, outside: tierSetup!.outside, exclude: tierSetup!.exclude, scenarios: sc, draws, ...(tierSetup!.split ? { split: tierSetup!.split } : {}), ...(allocation ? { allocation } : {}), drawsSink: sink });
@@ -3752,6 +3827,7 @@ async function main(): Promise<void> {
     design_standards: F5_REVIEW ? "local_review" : "objective", ...(F5_REVIEW ? { design_premium: F5_PREMIUM ?? DESIGN_COST_PREMIUM_SETTING.central } : {}),
     min_lot_size: values["lot-size-cap"]?.startsWith("pa_cap_") ? Number(values["lot-size-cap"].slice(7)) : "none",
     single_stair: values["single-stair"]?.startsWith("pa_whatif_") ? Number(values["single-stair"].slice(10)) : "off",
+    opt_out: F5_OPT ?? "none", ...(F5_OPT ? { opt_out_share: F5_OPT_SHARE ?? 0.25, floor_credit: optFloor, opt_out_seed: F5_OPT_SEED, ...(F5_OPT_WEIGHT !== undefined ? { opt_out_weight: F5_OPT_WEIGHT } : {}) } : {}),
     grid_key: process.env.GLASSBOX_GRID_KEY ?? null, california_reference_room_share: aduRef.roomShare ?? null,
   };
   const out = {

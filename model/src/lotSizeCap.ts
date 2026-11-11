@@ -266,7 +266,7 @@ export function runLotSizeCap(args: {
 }): ScenarioResult & {
   split: ScenarioResult; subdivision: ScenarioResult;
   splitGrossNetOfSubstitutionCountyTotalDraws: Float64Array[];
-  eligibleLotsTotal: Range; m2Factor: Range[]; m2FactorDraws: Float64Array[]; subdivisionUplift: Range[];
+  eligibleLotsTotal: Range; eligibleLotsTotalDraws: Float64Array; m2Factor: Range[]; m2FactorDraws: Float64Array[]; subdivisionUplift: Range[];
 } {
   const { counties, years, draws: D, params } = args;
   const terms = args.terms ?? LOT_SIZE_CAP_VARIANTS[args.variant];
@@ -393,6 +393,8 @@ export function runLotSizeCap(args: {
     subdivision: summarize("lot_size_cap_subdivision", years, counties, subCY, D),
     splitGrossNetOfSubstitutionCountyTotalDraws: splitGross,
     eligibleLotsTotal: range(eligibleTotal),
+    /** D-387 (C check 3): the state's split-eligible lots per draw, for the bound checks in cli/run.ts. */
+    eligibleLotsTotalDraws: eligibleTotal,
     m2Factor: m2.map(range),
     m2FactorDraws: m2,
     subdivisionUplift: uplift.map(range),
