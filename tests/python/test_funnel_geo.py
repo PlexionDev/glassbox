@@ -391,9 +391,13 @@ def test_u5b_unlocked_never_above_the_lot_base_in_any_draw_or_area(checks):
 
 
 @needs_inputs
-@pytest.mark.xfail(strict=True, reason="U5c failed when first run (D-391): 2 of the 4 parcel-count counties (a measured count over k, no range) lie below the band; the 62 national-estimate and 1 special-case counties are inside; awaiting the coordinator's ruling")
 def test_u5c_county_median_within_the_base_methods_validated_band(checks):
-    assert _bad(checks, "U5c") == {}
+    """Reported, not gating (coordinator ruling, D-391): for national-estimate counties U5c restates the model's own
+    distribution; for parcel-count counties it tests the ACS method against measured counts, not the funnel. Its
+    result as first run: 2 of the 4 parcel-count counties outside the band (Bedford below, Cumberland above). The funnel's own checks are U5a and U5b."""
+    assert "_ran" in checks
+    outside = checks.get("U5c county P50 outside the method band", [])
+    print(f"U5c (reported, not gating): {len(outside)} of 67 counties outside the band: {outside}")
 
 
 @needs_inputs

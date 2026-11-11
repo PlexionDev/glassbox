@@ -1542,3 +1542,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391: E-192 marker and result commits carry the operator identity only, as E-189 (R11 needs no log row for them) | dry run rerun |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391: E-192 dry-run county codes fixed at two digits without a value list; dry run rerun | tests/python/test_f2_tools.py |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391: E-192 G-F dry run on the synthetic county file (11 of 11 steps pass), dry_run.json, D-391 row and UF.md updated | no real host queried; nothing scored |
+| 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391 (coordinator ruling on U5c): U5c a reported, not gating check that prints its result; ruling and reasoning recorded; Cumberland corrected to above its band; app schema note field asked in UF.md | tests/python/test_funnel_geo.py |
