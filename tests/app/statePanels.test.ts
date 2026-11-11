@@ -83,9 +83,10 @@ test("laws: Kansas SB 418 and HB 2088 (D-375) as their own lines, never added to
   assert.ok(ks.runs.law, "the law run is recorded");
   assert.match(String(ks.runs.law.command), /--approval-clock ks_sb418_hb2088/);
   // The clocks line names both acts; HB 2088 alone (prior law) and SB 418's increment over it are parts, each at most the line.
-  const both = ks.laws[1]!, hb = ks.laws.find((l) => l.law.startsWith("HB 2088 ("))!, inc = ks.laws[3]!;
+  const both = ks.laws[1]!, hb = ks.laws[2]!, inc = ks.laws[3]!;
   assert.match(both.law, /HB 2088 .* and SB 418/);
   assert.match(both.in_trend, /HB 2088/); assert.match(both.in_trend, /SB 418/); assert.match(both.in_trend, /date not retrieved/);
+  assert.match(hb.law, /^HB 2088 \(2025-2026 Legislature/);
   assert.equal(hb.effect!.ptr, "/approval_clock_scenario/prior_law_alone/five_year_total");
   assert.equal(inc.effect!.ptr, "/approval_clock_scenario/increment_over_prior_law/five_year_total");
   assert.ok(hb.effect!.q[1] <= both.effect!.q[1] && inc.effect!.q[1] <= both.effect!.q[1] && inc.effect!.q[0] >= 0);

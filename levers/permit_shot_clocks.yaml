@@ -28,7 +28,7 @@ jurisdictions:
   - place: Kansas
     measure: HB 2088 (2025, fast-track permits act) Sec. 3(a)(1)(A), 3(b); a complete building permit application for a single-family residential improvement (Sec. 2(c)) deemed approved if no written decision within 60 days; incompleteness noticed within 15 days; statewide; not if the applicant agrees in writing to phased permitting
     primary_text: {status: verified, register_id: KS-HB2088-2025, verified_by: null}
-    note: 'Variant ks_hb2088 (D-375; coverage every new single-family building permit), and the Kansas law line ks_sb418_hb2088: SB 418 New Sec. 1(c)(2) on its by-right share, New Sec. 2 on the opt-in share of the rest, HB 2088 on what is left, so each home takes one clause and the shorter clock where two reach a permit. Which clock governs a permit both acts reach is a question for counsel. Phased permitting not modeled.'
+    note: 'Variant ks_hb2088 (D-375; coverage every new single-family building permit), and the Kansas law line ks_sb418_hb2088: HB 2088 (prior law), SB 418 New Sec. 1(c)(2) on its by-right share and New Sec. 2 on the opt-in share, each reaching its own share, a home several reach credited the largest uplift (combine larger_uplift). Questions for counsel: which act governs a permit both reach; townhouses; phased permitting (not modeled). Sec. 3(e) excludes holidays; the model uses 60 calendar days.'
   - place: Georgia
     measure: SB 447 (2026), O.C.G.A. 12-7-9(c), 12-7-11(a); 45-day land-disturbance permit clock (resubmissions 20 and 14 days) with a fee refund and mandamus, not deemed approval; private-provider inspection reports deemed approved after 2 business days
     primary_text: {status: verified, register_id: GA-SB447-2026, verified_by: null}
