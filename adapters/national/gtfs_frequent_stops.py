@@ -37,6 +37,14 @@ Limits: Links FTA lists can be stale or refused (robots, redirects to hosts with
         A transient download failure (5xx, 429, timeout, connection, robots unavailable) of a feed the terms keep uses
         the newest archived copy (release archive), recorded per feed as "archived copy, fetched <date>, sha256"; a
         refusal stays skipped (D-272).
+Lever:  tod_frequency (D-373 register levers/f4/levers_f4.yaml; built under D-378). The peak headway that makes a bus
+        stop count is a setting: 10, 15 (official, PRC 21155(b)), 20 or 30 minutes, i.e. at least ceil(120 / h)
+        departures of one route and direction in each two-hour peak. rebuild() remakes the table at a headway from the
+        feeds already cached in the release archive (the files the official table was built from, chosen by the
+        committed feed record validation/gtfs_feed_basis.json and the fetch time pinned in
+        validation/freeze3/freeze_manifest.json; no network). At 15 minutes it reproduces the pinned table byte for
+        byte. "Rail only" is not a table: it is the separate labelled run setting RAIL_ONLY (no bus stops), never the
+        D-247 fallback --allow-rail-only-tod.
 """
 
 from __future__ import annotations
@@ -45,7 +53,9 @@ import csv
 import hashlib
 import io
 import json
+import math
 import re
+import tempfile
 import zipfile
 from collections import defaultdict
 from datetime import date, timedelta
@@ -59,6 +69,13 @@ WEBLINKS = "ntd_gtfs_weblinks.json"
 BUS_MODES = {"MB", "RB", "CB", "TB"}
 PEAKS = ((7 * 3600, 9 * 3600), (16 * 3600, 18 * 3600))
 MIN_DEPARTURES = 8  # 2 hours / 15 minutes
+# Lever tod_frequency (D-373, D-378): register input f4_headway_threshold, borrowed from PRC 21155(b), central 15,
+# range 10 to 30; the settings are the register's ("rail only", 10, 15, 20, 30).
+OFFICIAL_HEADWAY = 15
+HEADWAYS = (10, 15, 20, 30)
+RAIL_ONLY = "rail"
+RAIL_ONLY_LABEL = ("TOD counts rail stations only (lever tod_frequency, setting 'rail only'): no bus stop counts. "
+                   "A user setting, not the D-247 fallback for a missing bus table (--allow-rail-only-tod).")
 BUS = lambda t: t == 3 or 700 <= t <= 799  # noqa: E731
 KEY_IN_URL = re.compile(r"[?&][\w-]*(key|token)=|/(api[_-]?key|token)/", re.I)
 BASIS = ("FTA NTD GTFS weblinks (data.transportation.gov 2u7n-ub22, Public Domain U.S. Government): FTA requires reporters "
@@ -459,8 +476,17 @@ def _service_by_date(z: zipfile.ZipFile) -> dict[date, set[str]]:
     return on
 
 
-def frequent_stops(path: Path) -> tuple[list[dict], str | None]:
-    """Frequent stops of one feed and its service date, or ([], reason)."""
+def min_departures(headway_minutes: int) -> int:
+    """Departures per two-hour peak that a headway of at most `headway_minutes` means: ceil(120 / h) (15 gives 8)."""
+    if isinstance(headway_minutes, bool) or not isinstance(headway_minutes, int) or headway_minutes <= 0:
+        raise ValueError(f"headway must be a positive whole number of minutes, got {headway_minutes!r}")
+    return math.ceil(120 / headway_minutes)
+
+
+def frequent_stops(path: Path, headway_minutes: int = OFFICIAL_HEADWAY) -> tuple[list[dict], str | None]:
+    """Frequent stops of one feed and its service date, or ([], reason). `headway_minutes` is the lever setting
+    (tod_frequency); the default is the official 15-minute rule."""
+    need = min_departures(headway_minutes)
     try:
         z = zipfile.ZipFile(path)
     except zipfile.BadZipFile:
@@ -528,7 +554,7 @@ def frequent_stops(path: Path) -> tuple[list[dict], str | None]:
     counts = {key: [len(v[0]), len(v[1])] for key, v in seen.items()}
     best: dict[str, tuple[int, int]] = {}
     for (stop, _route, _dir), (am, pm) in counts.items():
-        if am >= MIN_DEPARTURES and pm >= MIN_DEPARTURES:
+        if am >= need and pm >= need:
             cur = best.get(stop)
             if cur is None or min(am, pm) > min(cur):
                 best[stop] = (am, pm)
@@ -547,7 +573,7 @@ def frequent_stops(path: Path) -> tuple[list[dict], str | None]:
     return out, None
 
 
-def clean(raw_dir: Path, source: dict) -> pl.DataFrame:
+def clean(raw_dir: Path, source: dict, headway_minutes: int = OFFICIAL_HEADWAY) -> pl.DataFrame:
     selected = json.loads((raw_dir / "selected_feeds.json").read_text()) if (raw_dir / "selected_feeds.json").exists() else []
     rows, notes = [], []
     for f in selected:
@@ -555,7 +581,7 @@ def clean(raw_dir: Path, source: dict) -> pl.DataFrame:
         if not p.exists():
             notes.append({**f, "skipped": "download missing"})
             continue
-        stops, why = frequent_stops(p)
+        stops, why = frequent_stops(p, headway_minutes)
         if why:
             notes.append({**f, "skipped": why})
         for s in stops:
@@ -569,3 +595,110 @@ def clean(raw_dir: Path, source: dict) -> pl.DataFrame:
         return df
     return (df.with_columns(cell=(pl.col("lat") * 2000).round(0).cast(pl.Int64).cast(pl.Utf8) + "," + (pl.col("lon") * 2000).round(0).cast(pl.Int64).cast(pl.Utf8))
             .unique(["feed_id", "cell"], keep="first", maintain_order=True).drop("cell").sort("feed_id", "stop_id"))
+
+
+# --- Lever tod_frequency: the table at another headway, from the cached feeds (D-373, D-378) -------------------------
+ROOT = Path(__file__).resolve().parents[2]
+FEED_BASIS = ROOT / "validation/gtfs_feed_basis.json"
+FREEZE_MANIFEST = ROOT / "validation/freeze3/freeze_manifest.json"
+OFFICIAL_TABLE = f"data/processed/{TABLE}.parquet"
+
+
+def table_path(headway_minutes: int, processed: Path | None = None) -> Path:
+    """Where the table for a setting lives: the official file at 15 minutes, a labelled sibling otherwise."""
+    d = processed or ROOT / "data/processed"
+    min_departures(headway_minutes)
+    return d / (f"{TABLE}.parquet" if headway_minutes == OFFICIAL_HEADWAY else f"{TABLE}_h{headway_minutes}.parquet")
+
+
+def official_pin() -> dict:
+    """The pinned record of the official table (path, SHA-256, rows, provenance with its fetch time)."""
+    pins = json.loads(FREEZE_MANIFEST.read_text())["pinned_inputs"]
+    return next(p for p in pins if p["path"] == OFFICIAL_TABLE)
+
+
+def _archived_releases(manifest: Path | None = None) -> list[dict]:
+    """This source's release rows only (its own shards of the release archive index)."""
+    from pipeline import release_archive
+    m = manifest or release_archive.manifest_path()
+    info = json.loads(m.read_text())["sources"]["gtfs_frequent_stops"]
+    return [r for sh in info["shards"] for r in json.loads((m.parent / sh).read_text())["releases"]]
+
+
+def cached_feeds(fetched_at: str, basis: list[dict], releases: list[dict], archive: Path) -> tuple[list[dict], dict[int, Path]]:
+    """The selected-feed records and archived files the official table was built from, with no network: the feeds
+    `basis` (the committed feed record) keeps, their agency, NTD id and state from the weblinks file as archived, and
+    for each feed the newest archived copy fetched at or before `fetched_at` (or the archived copy the record names)
+    whose bytes still match their SHA-256. A kept feed with no such copy raises (the rebuild would not be the same
+    feed set)."""
+    def newest(url: str, sha: str | None = None) -> dict | None:
+        rows = [r for r in releases if r.get("url") == url and r.get("archive_path") and r.get("sha256")
+                and (r.get("downloaded_at") or "") <= fetched_at and (sha is None or r["sha256"] == sha)]
+        return max(rows, key=lambda r: r.get("downloaded_at") or "", default=None)
+    web = newest(next(r["url"] for r in releases if r.get("file") == WEBLINKS))
+    if web is None:
+        raise FileNotFoundError(f"no archived {WEBLINKS} fetched at or before {fetched_at}")
+    chosen, _ = select(json.loads((archive / web["archive_path"]).read_text()))
+    by_url = {f["url"]: f for f in chosen}
+    selected, files = [], {}
+    for b in basis:
+        if b.get("result") != "kept":
+            continue
+        f = dict(by_url[b["link"]])
+        ch = b.get("official_channel") or {}
+        url = ch.get("download_url") or b["link"]
+        copy = re.search(r"sha256 ([0-9a-f]{64})", b.get("copy") or "")
+        rel = newest(url, copy.group(1) if copy else None)
+        if rel is None:
+            raise FileNotFoundError(f"no archived copy of kept feed {url} fetched at or before {fetched_at}")
+        path = archive / rel["archive_path"]
+        if hashlib.sha256(path.read_bytes()).hexdigest() != rel["sha256"]:
+            raise ValueError(f"archived copy {path} does not match its recorded SHA-256")
+        if ch.get("download_url"):
+            f.update(download_url=url, licence=f"{ch['licence']} ({ch['channel']}; {ch['dataset_page']}; D-279)")
+        selected.append({**f, "sha256": rel["sha256"], "bytes": rel.get("bytes")})
+        files[f["feed_id"]] = path
+    return selected, files
+
+
+def rebuild(headway_minutes: int, out: Path, archive: Path | None = None, manifest: Path | None = None) -> dict:
+    """Writes the frequent-stop table at `headway_minutes` to `out` from the cached feeds (no refetch) exactly as the
+    pipeline writes it (clean, PII column drop, Snappy Parquet). Returns headway, departures per peak, rows, feeds and
+    SHA-256; at 15 minutes `matches_official` says whether the bytes equal the pinned official table."""
+    from pipeline import release_archive
+    from pipeline.pii import drop_pii_columns
+    need = min_departures(headway_minutes)
+    pin = official_pin()
+    selected, files = cached_feeds(pin["provenance"]["fetched_at"], json.loads(FEED_BASIS.read_text()),
+                                   _archived_releases(manifest), archive or release_archive.archive_dir())
+    with tempfile.TemporaryDirectory() as tmp:  # a raw folder of links to the archived files, so clean() runs unchanged
+        raw = Path(tmp)
+        for fid, path in files.items():
+            (raw / f"gtfs_{fid}.zip").symlink_to(path.resolve())
+        (raw / "selected_feeds.json").write_text(json.dumps(selected, indent=1) + "\n")
+        table = drop_pii_columns(clean(raw, {"id": "gtfs_frequent_stops"}, headway_minutes))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    table.write_parquet(out, compression="snappy")
+    sha = hashlib.sha256(out.read_bytes()).hexdigest()
+    rec = {"headway_minutes": headway_minutes, "min_departures_per_peak": need, "rows": table.height,
+           "feeds_read": len(selected), "feeds_with_stops": table["feed_id"].n_unique() if table.height else 0, "sha256": sha}
+    if headway_minutes == OFFICIAL_HEADWAY:
+        rec["matches_official"] = sha == pin["sha256"]
+    return rec
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="Rebuild the frequent-bus-stop table at a peak headway from the cached feeds (lever tod_frequency).")
+    ap.add_argument("--headway", type=int, required=True, choices=HEADWAYS)
+    ap.add_argument("--out", type=Path, help="output file (default: the setting's file under data/processed)")
+    a = ap.parse_args(argv)
+    if a.out is None and a.headway == OFFICIAL_HEADWAY:
+        ap.error("the official table is not overwritten: give --out to check the 15-minute rebuild")
+    rec = rebuild(a.headway, a.out or table_path(a.headway))
+    print(json.dumps(rec, indent=1))
+    return 0 if rec.get("matches_official", True) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
