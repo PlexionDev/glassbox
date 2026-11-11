@@ -66,7 +66,7 @@ OUT_DIR = ROOT / "outputs/funnel_geo"
 L0 = OUT_DIR / "l0_draws.json"
 LOTFIT_CACHE = OUT_DIR / "lotfit_draws.json"
 DRAWS_CACHE = OUT_DIR / "draws_cache.parquet"  # municipal detached-home draws, step 2 and step 7 shares (slow to draw)
-CACHE_VERSION = 1
+CACHE_VERSION = 2
 BLOCKS = ROOT / "outputs/parta/blocks_pa.csv"
 PROXY = ROOT / "outputs/parta/proxy_inputs.json"
 SLD = ROOT / "data/processed/districts/sld_block_assignment.parquet"
@@ -85,7 +85,7 @@ FLOOD_FULL_COVERAGE = 0.9
 # Official settings: the bills as written (ADU setbacks capped at 4 ft by HB 2186 6305(6) and SB 1346 603.2(h)), three
 # stories, one ADU per lot, no lot-size cap. min_lot_size changes lot splits and new subdivisions, not the room of
 # existing lots, so it does not enter Unlocked or Fits (recorded in docs/f5-wiring/UF.md).
-OFFICIAL = {"setbacks": "bill", "max_stories": 3, "adu_per_lot": 1, "min_lot_size": "none", "steps_off": (), "noise": True}
+OFFICIAL = {"setbacks": "local rules", "max_stories": 3, "adu_per_lot": 1, "min_lot_size": "none", "steps_off": (), "noise": True}
 # Part A's step definitions (F1): local setbacks (g = 1), no flood, historic or protected step, no municipal noise.
 PART_A_EQUIVALENT = OFFICIAL | {"setbacks": "local rules", "steps_off": ("q4", "q5", "q8"), "noise": False}
 GRID = ([OFFICIAL | {"setbacks": s, "adu_per_lot": a} for s in ("bill", "local rules", "no side or rear setback for the ADU") for a in (1, 2)]
@@ -118,7 +118,7 @@ def step_basis(bill: str) -> dict[str, str]:
         "room": "measured where the county's parcels are usable, otherwise modelled (density and housing age)" + ("; times the setback factor at the bill's 4 ft ADU setbacks, capped at 1" if bill in ADU_BILLS else "; lots of at least 0.115 acre"),
         "q4": "proxy, with range: share of land, not of homes, in the mapped Special Flood Hazard Area times the flood-avoidance factor (judgment 0.3 to 1.0)",
         "q5": "estimated (no measured source)",
-        "q7": "estimated from proxy, with range (1990 sewer fit on density and age, uncalibrated)" if bill == "HB 2185" else "counted, not removed: ADUs are kept on lots without public sewer",
+        "q7": "estimated from proxy, with range (1990 sewer fit on density and age, uncalibrated), over the block groups section 602(d) reaches" if bill == "HB 2185" else "counted, not removed: ADUs are kept on lots without public sewer",
         "q8": "estimated (no measured source)",
     }
 
@@ -222,6 +222,7 @@ class Base:
         self._flood()
         self._central = {"n0": self.parta.jv["n0"]["central"], "room_min_acres": "central", "omega7": self.parta.jv["omega7"]["central"], "r_t_adu": None, "r_t_2_6": None}
         self._x: dict[str, pl.Series] = {}
+        self._sf: dict[str, pl.Series] = {}
         self._prepare()
 
     def _cache_key(self) -> dict:
@@ -244,9 +245,11 @@ class Base:
                     c, b = rest.split("|")
                     self._q2[(c, b)] = df[col]
                 elif kind == "q7":
-                    self._q7[rest] = df[col].to_list()
-            for c in nulls:
-                self._q7[c] = None
+                    c, rd = rest.split("|")
+                    self._q7[(c, rd)] = df[col].to_list()
+            for k in nulls:
+                c, rd = k.split("|")
+                self._q7[(c, rd)] = None
             return
         cols = {}
         for r in self.parts:
@@ -257,12 +260,13 @@ class Base:
         for c in sorted(self.l0["counties"]):
             for b in BILLS:
                 cols[f"q2|{c}|{b}"] = self.q2(c, b)
-            q7 = self.q7_count(c)
-            if q7 is not None:
-                cols[f"q7|{c}"] = pl.Series(q7, dtype=pl.Float64)
+            for rd in ("run", "alternative"):
+                q7 = self.q7_count(c, rd)
+                if q7 is not None:
+                    cols[f"q7|{c}|{rd}"] = pl.Series(q7, dtype=pl.Float64)
         DRAWS_CACHE.parent.mkdir(parents=True, exist_ok=True)
         pl.DataFrame(cols).write_parquet(DRAWS_CACHE)
-        DRAWS_CACHE.with_suffix(".json").write_text(json.dumps({"key": key, "q7_none": [c for c, v in self._q7.items() if v is None]}, indent=1) + "\n")
+        DRAWS_CACHE.with_suffix(".json").write_text(json.dumps({"key": key, "q7_none": [f"{c}|{rd}" for (c, rd), v in self._q7.items() if v is None]}, indent=1) + "\n")
 
     # lot base -----------------------------------------------------------------
     def eligible_lots(self) -> dict[str, list[float]]:
@@ -284,7 +288,7 @@ class Base:
     # districts ----------------------------------------------------------------
     def _blocks(self) -> None:
         sld = pl.read_parquet(SLD, columns=["block", "sldl_district", "sldu_district"]).filter(pl.col("block").str.starts_with("42"))
-        hu = pl.read_csv(BLOCKS, schema_overrides={"block": pl.String, "county": pl.String, "cousub": pl.String}).select("block", "county", "cousub", "hu", "pop", "aland_m2", "lat")
+        hu = pl.read_csv(BLOCKS, schema_overrides={"block": pl.String, "county": pl.String, "cousub": pl.String, "bg": pl.String}).select("block", "county", "cousub", "bg", "hu", "pop", "aland_m2", "lat")
         j = hu.join(sld, on="block", how="left").rename({"cousub": "geoid"})
         if j["geoid"].str.len_chars().min() != 10 or j["sldl_district"].null_count() or j["sldu_district"].null_count():
             raise SystemExit("funnel_geo: a 2020 block has no 10-digit county subdivision, House or Senate district")
@@ -329,11 +333,26 @@ class Base:
             self.flood[c] = {"share": round(s if full else s * cov, 6), "map_coverage": round(cov, 3),
                              "basis": "share of mapped land" if full else f"partial digital map ({cov:.0%} of land mapped): flood land counted only where mapped (reads low)"}
 
-    def q7_count(self, county: str) -> list[float] | None:
-        if county not in self._q7:
-            p = parta.sewer_draws(self.parta, county)
-            self._q7[county] = None if p is None else [1 - x for x in p]
-        return self._q7[county]
+    def q7_count(self, county: str, reading: str = "run") -> list[float] | None:
+        """HB 2185's no-sewer share per draw over the block groups the bill reaches: each 2020 block group weighted by
+        the share of its housing units in municipalities section 602(d) reaches under the reading (the proxy is fitted
+        and applied by block group, so the share follows the reached places, not the whole county)."""
+        key = (county, "run" if reading == "all" else reading)
+        if key not in self._q7:
+            p = parta.sewer_draws(self.parta, county, self.bg_reach_weights(county, key[1]))
+            self._q7[key] = None if p is None else [1 - x for x in p]
+        return self._q7[key]
+
+    def bg_reach_weights(self, county: str, reading: str) -> dict[str, float]:
+        rm = self.reach["municipalities"]
+        t = self.block_table.filter(pl.col("county") == county).select("bg", "geoid", "hu")
+        out: dict[str, list[float]] = {}
+        for bg, geoid, hu in t.iter_rows():
+            reached = rm[geoid[:2] + geoid[5:]]["HB 2185"][reading]["reached"] if (geoid[:2] + geoid[5:]) in rm else False
+            a = out.setdefault(bg, [0.0, 0.0])
+            a[0] += hu * reached
+            a[1] += hu
+        return {bg: (x / y if y > 0 else 0.0) for bg, (x, y) in out.items()}
 
     def lotfit(self) -> dict:
         if self._lotfit is None:
@@ -351,6 +370,12 @@ class Base:
                 LOTFIT_CACHE.write_text(json.dumps({"key": key, "value": self._lotfit}))
         return self._lotfit
 
+    def sf_only(self, county: str) -> pl.Series:
+        """The county's single-family-only zoned share per draw (parta/l0.ts zoningShare, as cli/run.ts draws it)."""
+        if county not in self._sf:
+            self._sf[county] = pl.Series(self.l0["counties"][county]["sf_only_share"], dtype=pl.Float64)
+        return self._sf[county]
+
     def judgment_draws(self, vid: str) -> list[float]:
         if vid not in self._judgment:
             r = stream(self.seed, f"judgment|{vid}")
@@ -364,6 +389,11 @@ class Base:
 
 
 # --------------------------------------------------------------------------------------------- stages
+
+
+def added_homes(homes: pl.Series, lots: pl.Series, bill: str) -> pl.Series:
+    """Homes added: for HB 2185 the building's homes less the existing house on each lot; for the ADU bills the ADUs."""
+    return homes - lots if bill == "HB 2185" else homes
 
 
 def county_steps(base: Base, county: str, bill: str, settings: dict) -> dict[str, pl.Series]:
@@ -385,7 +415,7 @@ def county_steps(base: Base, county: str, bill: str, settings: dict) -> dict[str
         q5 = zero
     else:
         q5 = pl.Series([h * (1 - o) for h, o in zip(base.judgment_draws("historic_share"), base.judgment_draws("omega5"))], dtype=pl.Float64)
-    q7c = base.q7_count(county)
+    q7c = base.q7_count(county, settings.get("_reading", "run"))
     q7 = pl.Series(q7c, dtype=pl.Float64) if (bill == "HB 2185" and q7c is not None) else zero
     q8 = zero if "q8" in off else pl.Series(base.judgment_draws("protected_share"), dtype=pl.Float64)
     return {"q2": q2, "room": room, "q4": q4, "q5": q5, "q7": q7, "q8": q8}
@@ -409,7 +439,7 @@ def compute(base: Base, settings: dict, reading: str = "run", on_area=None, leve
     lf = base.lotfit()
     noise = settings.get("noise", True)
     E = {c: pl.Series([float(x) for x in v["l0"]], dtype=pl.Float64) for c, v in base.l0["counties"].items()}
-    chains = {(c, b): keep_chain(county_steps(base, c, b, settings)) for c in E for b in BILLS}
+    chains = {(c, b): keep_chain(county_steps(base, c, b, settings | {"_reading": reading})) for c in E for b in BILLS}
     drop = {k: [ch[i] - ch[i + 1] for i in range(len(STEPS))] for k, ch in chains.items()}
     fit = {(cls, h, st): pl.Series(v3, dtype=pl.Float64) for cls, v1 in lf["fit"].items() for h, v2 in v1.items() for st, v3 in v2.items()}
     zero = pl.Series([0.0] * D)
@@ -431,6 +461,10 @@ def compute(base: Base, settings: dict, reading: str = "run", on_area=None, leve
         if bill in ADU_BILLS:
             h = settings["adu_per_lot"]
         a = base.w(part["geoid"], noise)
+        if bill == "HB 2185" and reading != "all":
+            # lots already zoned for 2 to 4 homes are not unlocked by the bill: only the county's single-family-only
+            # zoned share (Part A step 1 for 2 to 6 unit bills; D-045 zoning share, drawn as the run draws it)
+            a = a * base.sf_only(c)
         fa = a * h if bill in ADU_BILLS else a * fit[(base.l0["counties"][c]["density_class"], str(h), str(settings["max_stories"]))]
         return {"a": a, "ha": a * h, "fa": fa}
 
@@ -480,7 +514,8 @@ def compute(base: Base, settings: dict, reading: str = "run", on_area=None, leve
             fh_county = {}
             for c, by_bill in acc["county"].items():
                 if bill in by_bill[c]:
-                    fh_county[c] = metrics(c, bill, by_bill[c][bill])["f_homes"]
+                    mc = metrics(c, bill, by_bill[c][bill])
+                    fh_county[c] = added_homes(mc["f_homes"], mc["f_lots"], bill)
             for p in sorted(base.parts, key=lambda r: r["geoid"]):
                 g = p["geoid"]
                 m = metrics(p["county"], bill, weights(p, bill))
@@ -488,9 +523,9 @@ def compute(base: Base, settings: dict, reading: str = "run", on_area=None, leve
                 if likely is not None:
                     tot = fh_county.get(p["county"])
                     lb = likely[bill][p["county"]]
-                    # shared by Fits homes; in a draw where the county has no Fits homes, by detached homes (w)
+                    # shared by Fits added homes; in a draw where the county has none, by detached homes (w)
                     wv = base.w(g, noise)
-                    share = wv if tot is None else (m["f_homes"] / tot).zip_with(tot > 0, wv)
+                    share = wv if tot is None else (added_homes(m["f_homes"], m["f_lots"], bill) / tot).zip_with(tot > 0, wv)
                     m["likely_built"] = share * lb
                 if on_area is not None:
                     ev = {"metrics": m, "pieces": {ch_: {did: {k: m[k] * s for k in METRICS4} for did, s in base.pieces[g][ch_].items()} for ch_ in chambers}}
@@ -537,14 +572,14 @@ def emit(level: str, aid: str, bill: str, m: dict, acs_pair, on_area, out: dict)
 def summarise(m: dict, bill: str, not_reached: bool, brief: bool = False) -> dict:
     if not_reached:
         z = {"p10": 0, "p50": 0, "p90": 0}
-        out = {"label": NOT_REACHED, "unlocked": {"homes": z, "homes_added": z, "lots": z}, "fits": {"homes": z, "homes_added": z, "lots": z},
+        out = {"label": NOT_REACHED, "unlocked": {"homes": z, "homes_gross": z, "lots": z}, "fits": {"homes": z, "homes_gross": z, "lots": z},
                "steps": {st: {"removed": z, "share": {"p10": 0.0, "p50": 0.0, "p90": 0.0}} for st in STEPS}}
         if "likely_built" in m:
             out["likely_built"] = rng3(m["likely_built"])
         return out
-    added = (lambda h, l: h - l) if bill == "HB 2185" else (lambda h, l: h)
-    s = {"unlocked": {"homes": rng3(m["u_homes"]), "homes_added": rng3(added(m["u_homes"], m["u_lots"])), "lots": rng3(m["u_lots"])},
-         "fits": {"homes": rng3(m["f_homes"]), "homes_added": rng3(added(m["f_homes"], m["f_lots"])), "lots": rng3(m["f_lots"])}}
+    # headline homes are homes added (for HB 2185, less the existing house); gross is the detail
+    s = {"unlocked": {"homes": rng3(added_homes(m["u_homes"], m["u_lots"], bill)), "homes_gross": rng3(m["u_homes"]), "lots": rng3(m["u_lots"])},
+         "fits": {"homes": rng3(added_homes(m["f_homes"], m["f_lots"], bill)), "homes_gross": rng3(m["f_homes"]), "lots": rng3(m["f_lots"])}}
     if "likely_built" in m:
         s["likely_built"] = rng3(m["likely_built"])
     if not brief:
@@ -574,6 +609,8 @@ SCHEMA_VERSION = "f5-funnel-geo-1"
 LEDGER_SCENARIO = {"HB 2186": "adu_all", "SB 1346": "adu_all", "HB 2185": "middle"}
 RUNS_DIR = OUT_DIR / "runs"
 SHARED_LABEL = "shared from the county by homes that fit"
+LB_ABOVE_FITS = ("above the homes that fit here: the published HB 2185 run applies the bill in every municipality, while Unlocked and "
+                 "Fits apply section 602(d); freeze-5 runs HB 2185 with its 602(d) reach")
 LOTS_NOTE = "estimated from Census detached homes and county parcel records; the range reflects how well Census counts match parcel records (about 4% typical error)"
 WHY_NOT = {"q7": "HB 2186 and SB 1346 do not require a sewer connection test for an accessory dwelling unit here: lots without public sewer are counted and kept (Part A decision 5)"}
 
@@ -632,7 +669,11 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
     parts_of = area_parts(base)
     part = {p["geoid"]: p for p in base.parts}
     rm = base.reach["municipalities"]
-    src_base = f"pipeline/funnel_geo.py, lot base of run {ws['runs']['current']['run_id']}"
+    lb_above: list[str] = []
+    lot_run = json.loads((RUNS_DIR / "hb2186" / "run_42.json").read_text())
+    lot_idx = {c["geoid"]: i for i, c in enumerate(lot_run["eligible_lots"]["counties"])}
+    bill_runs = {b: json.loads((RUNS_DIR / BILL_ID[b] / "run_42.json").read_text())["run_id"] for b in BILLS}
+    ptrs = lambda cs, tail: ", ".join(f"{tail.format(c=c, i=lot_idx[c])}" for c in cs[:3]) + (f" and {len(cs) - 3} more counties" if len(cs) > 3 else "")
     BUNDLE.mkdir(parents=True, exist_ok=True)
     for old in BUNDLE.rglob("*.json"):
         old.unlink()
@@ -640,12 +681,13 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
         (BUNDLE / lv).mkdir(exist_ok=True)
 
     def lh(x: dict, ptr: str) -> dict:
-        return {"lots": x["lots"], "homes": x["homes"], "source": ptr}
+        return {"lots": x["lots"], "homes": x["homes"], "homes_gross": x["homes_gross"], "source": ptr}
 
     def likely(level: str, aid: str, bill: str, r: dict) -> dict:
         b = BILL_ID[bill]
         if level == "municipality":
-            return {"homes": r["likely_built"], "source": f"run {ws['runs'][b]['run_id']} county draws ({LEDGER_SCENARIO[bill]}), {SHARED_LABEL} (D-391)", "basis": "shared_from_county"}
+            i = lot_idx[aid[:5]]
+            return {"homes": r["likely_built"], "source": f"outputs/funnel_geo/runs/{b}/ledger/typical.json#/index (keys {LEDGER_SCENARIO[bill]}/{i}/0 to 4, run {bill_runs[bill]}, county {aid[:5]} draws), {SHARED_LABEL} (D-391)", "basis": "shared_from_county_by_fits"}
         if level == "state":
             cite, ptr = ws["state"]["policy"][b]["added_five_year"]["typical"], f"workspace.json#/state/policy/{b}/added_five_year/typical"
         elif level == "county":
@@ -668,22 +710,34 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
             hs = [OFFICIAL["adu_per_lot"] if bill in ADU_BILLS else rm[part[g]["muni"]][bill]["run"]["homes_per_lot"] for g in reached_run]
             out["homes_per_lot"] = {"min": min(hs), "max": max(hs)}
         counties = sorted({g[:5] for g in ids})
+        step_src = {
+            "q2": lambda: "outputs/parta/proxy_inputs.json#/step2 with pipeline/parta/funnel.py q2_draws (AHS association share x r_t x (1 - o_b))",
+            "room": lambda: ptrs(counties, "outputs/funnel_geo/l0_draws.json#/counties/{c}/room_share") + ("; times g, model/src/lotFit.ts setbackRoomFactorDraws" if bill in ADU_BILLS else ""),
+            "q4": lambda: "; ".join(f"data/processed/hazard_flood_county.parquet#geoid={c} ({base.flood[c]['basis']})" for c in counties[:3]) + (f" and {len(counties) - 3} more counties" if len(counties) > 3 else "") + " x assumptions/hazards.yaml#hz_flood_new_building_share",
+            "q5": lambda: "pipeline/funnel_geo.py#JUDGMENT/historic_share and #JUDGMENT/omega5 (estimated, no measured source)",
+            "q7": lambda: "outputs/parta/proxy_inputs.json#/step7 (1990 sewer fit on the block groups section 602(d) reaches)" if bill == "HB 2185" else "not applied",
+            "q8": lambda: "pipeline/funnel_geo.py#JUDGMENT/protected_share (estimated, no measured source)",
+        }
         steps = {}
         for st in STEPS:
             basis = {"q2": "proxy", "q4": "proxy", "q7": "proxy", "q5": "judgment", "q8": "judgment"}.get(st) or ("measured" if all(measured.get(c) for c in counties) else "modelled")
             row = {"applies": True, "share": r["steps"][st]["share"], "removed": r["steps"][st]["removed"], "basis": basis,
-                   "county_rate": level in ("municipality", "house", "senate"), "source": f"{src_base}, step {st}"}
+                   "county_rate": level in ("municipality", "house", "senate"), "source": step_src[st]()}
             if st == "q7" and bill in ADU_BILLS:
                 row["applies"] = False
                 row["why_not_applied"] = WHY_NOT["q7"]
             steps[st] = row
-        out["unlocked"] = lh(r["unlocked"], f"{src_base}; lots {LOTS_NOTE}")
-        out["fits"] = {**lh(r["fits"], src_base), "steps": steps}
+        lot_src = ptrs(counties, f"outputs/funnel_geo/runs/hb2186/run_42.json#/eligible_lots/counties/{{i}} (run {lot_run['run_id']})") + " x data/frozen/census_cousub_reach/cousub_reach_pa.csv x outputs/funnel_geo/reach_muni.json" + ("; x the single-family-only zoned share" if bill == "HB 2185" else "")
+        out["unlocked"] = lh(r["unlocked"], f"{lot_src}; homes added (homes_gross includes the existing house); lots {LOTS_NOTE}")
+        out["fits"] = {**lh(r["fits"], f"{lot_src}; then the six steps below, county rates; homes added (homes_gross includes the existing house)"), "steps": steps}
         out["likely_built"] = likely(level, aid, bill, r)
+        if out["likely_built"]["homes"]["p50"] > out["fits"]["homes"]["p50"]:
+            out["likely_built"]["source"] += "; " + LB_ABOVE_FITS
+            lb_above.append(f"{level} {aid} {b}")
         if status == "uncertain":
             a = alt[level][aid][bill]
-            out["other_reading"] = {"label": reading_note(base, bill), "unlocked": lh(a["unlocked"], src_base + ", other reading"),
-                                    "fits": lh(a["fits"], src_base + ", other reading")}
+            out["other_reading"] = {"label": reading_note(base, bill), "unlocked": lh(a["unlocked"], lot_src + "; other reading"),
+                                    "fits": lh(a["fits"], lot_src + "; other reading")}
         return out
 
     def doc(level: str, aid: str) -> dict:
@@ -709,7 +763,7 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
     cur = ws["runs"]["current"]
     index = {
         "schema_version": SCHEMA_VERSION, "fixture": False, "decision": "D-391", "draws": base.draws, "seed": base.seed,
-        "run": {"path": cur["path"], "run_id": cur["run_id"], "sha256": cur["sha256"]},
+        "run": {"path": "outputs/funnel_geo/runs/hb2186/run_42.json", "run_id": lot_run["run_id"], "sha256": sha(RUNS_DIR / "hb2186" / "run_42.json")},
         "bills": {"hb2186": {"name": "HB 2186", "kind": "adu"}, "sb1346": {"name": "SB 1346", "kind": "adu"}, "hb2185": {"name": "HB 2185", "kind": "middle"}},
         "settings": {"official": {"lever_run": None}},
         "steps": list(STEPS),
@@ -721,14 +775,16 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
     meta = {
         "what": "Unlocked and Fits by county, municipality county part, House and Senate district and state (F5 funnel plan section 1; D-391)",
         "labels": LABELS, "step_words": STEP_WORDS, "step_basis": {b: step_basis(b) for b in BILLS},
-        "homes": "HB 2186 and SB 1346: one ADU per Unlocked lot. HB 2185: homes in the building section 602(d) allows (2, 3 or 4, gross: the existing house counts as one)",
+        "homes": "homes is homes added for every bill (HB 2186 and SB 1346: one ADU per lot; HB 2185: the building section 602(d) allows less the existing house); homes_gross is the HB 2185 building's homes including the existing house (equal to homes for the ADU bills)",
         "likely_built_municipal_rule": "each county's five-year added homes from the bill's run, shared among its municipality county parts in proportion to their Fits homes for the same bill and setting, draw by draw, so parts add to the county in every draw (" + SHARED_LABEL + ")",
         "reach": {"readings": base.reach["readings"], "law_source": base.reach["law_source"], "not_applied": base.reach["not_applied"]},
         "judgment": JUDGMENT, "flood": {c: base.flood[c] for c in sorted(base.flood)},
         "inputs": {"lot_base": {"file": str(base.l0_path.relative_to(ROOT)), "sha256": sha(base.l0_path)}, "group_d": base.reach["group_d"],
                    "flood": {"file": str(FLOOD.relative_to(ROOT)), "sha256": sha(FLOOD)}, "proxies": {"file": str(PROXY.relative_to(ROOT)), "sha256": sha(PROXY)}},
-        "bias": "Fits runs high where steps rest on judgment or proxy: flood is a share of land, historic review and protected land are judgment ranges, deed restrictions outside associations are not estimated, sewer capacity is not modelled, and every municipality is treated as zoned",
+        "bias": "Fits runs high where steps rest on judgment or proxy: flood is a share of land, historic review and protected land are judgment ranges, deed restrictions outside associations are not estimated, sewer capacity is not modelled, and every municipality is treated as zoned. The HB 2185 sewer share is taken over the block groups section 602(d) reaches (denser, older places, more often sewered); before D-391's revision it was the whole county's, which overstated the no-sewer share and so understated Fits; the 1990 fit itself is uncalibrated, direction unknown",
     }
+    meta["likely_built_above_fits"] = lb_above
+    meta["runs_read"] = {"lot_base_and_hb2186": lot_run["run_id"], **{BILL_ID[b]: bill_runs[b] for b in BILLS}, "workspace_cites": {k: ws["runs"][k]["run_id"] for k in ("hb2186", "sb1346", "hb2185")}}
     (OUT_DIR / "funnel_geo_meta.json").write_text(json.dumps(meta, indent=1) + "\n")
 
 

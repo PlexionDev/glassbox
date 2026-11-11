@@ -300,6 +300,13 @@ def _run_all_checks() -> dict[str, list]:
                         got = lb_sum.get((bill, c))
                         if got is None or Collector.differ(got, lb, 1e-6):
                             v["likely built shared parts to county"].append(f"{bill} {c}")
+                    # Likely built <= Fits added homes in every draw (counties: the run's county draws; municipality
+                    # parts take shares of them, so they hold where their county holds)
+                    for c, lb in by_c.items():
+                        a = col.areas[("county", c, bill)]
+                        fadd = a["f_homes"] - a["f_lots"] if bill == "HB 2185" else a["f_homes"]
+                        if (lb - fadd).max() > TOL:
+                            v["LB likely built above Fits added (county draws)"].append(f"county {c} {bill.replace(' ', '').lower()} in {int(((lb - fadd) > TOL).sum())} draws")
     # U5c: each county's P50 lot base within the base method's own validated error band around ACS detached homes
     for c, lo, hi, ratio in _u5c_bands(base):
         if not (lo <= ratio <= hi):
@@ -309,6 +316,17 @@ def _run_all_checks() -> dict[str, list]:
     funnel_geo.compute(base, funnel_geo.OFFICIAL, reading="all", on_area=col, levels=("municipality", "county"))
     col.finish()
     el = base.eligible_lots()
+    run_file = funnel_geo.RUNS_DIR / "hb2186/run_42.json"
+    if run_file.exists():  # U3 also against the run file's own P10, P50, P90 (model/src/stats.ts range, rounded)
+        trio = {c["geoid"]: c["eligible_lots"] for c in json.loads(run_file.read_text())["eligible_lots"]["counties"]}
+        for c, draws in el.items():
+            s_ = sorted(draws)
+            q = [s_[math.floor((len(s_) - 1) * p)] + ((len(s_) - 1) * p - math.floor((len(s_) - 1) * p)) * (s_[min(math.floor((len(s_) - 1) * p) + 1, len(s_) - 1)] - s_[math.floor((len(s_) - 1) * p)]) for p in (0.1, 0.5, 0.9)]
+            # parta/l0.ts stores each draw rounded to a whole lot, so a quantile may differ from the run's by at most 1
+            if any(abs(x - trio[c][k]) > 1 for x, k in zip(q, ("p10", "p50", "p90"))):
+                v["U3 lot base differs from the run file's trio"].append(c)
+    else:
+        v["U3 run file missing"].append(str(run_file))
     if len(el) != 67:
         v["U3 counties"].append(str(len(el)))
     for c, draws in el.items():
@@ -316,13 +334,25 @@ def _run_all_checks() -> dict[str, list]:
             got = col.county_from_parts[(bill, c)]["u_lots"].to_list()
             if any(round(a) != round(b) or abs(a - b) > TOL for a, b in zip(got, draws)):
                 v["U3 base changed"].append(f"{c} {bill}")
-    # F1 over the grid (counties and state)
+    # F1 over the grid (counties and state); HB 2185 Fits homes must move with max_stories, never down as it rises
+    stories: dict = {}
     for settings in funnel_geo.GRID:
         col = Collector()
         funnel_geo.compute(base, settings, reading="run", on_area=col, levels=("county", "state"))
+        if settings["setbacks"] == funnel_geo.OFFICIAL["setbacks"] and settings["adu_per_lot"] == 1:
+            stories[settings["max_stories"]] = {b: col.areas[("state", "42", b)]["f_homes"].median() for b in BILLS}
         for k, x in col.v.items():
             if k.startswith("F1"):
                 v[f"{k} [grid]"] += [f"{settings} {t}" for t in x[:3]]
+    if 3 not in stories:  # the official setting itself
+        col = Collector()
+        funnel_geo.compute(base, funnel_geo.OFFICIAL, reading="run", on_area=col, levels=("state",))
+        stories[3] = {b: col.areas[("state", "42", b)]["f_homes"].median() for b in BILLS}
+    ks = sorted(stories)
+    if ks != [1, 2, 3, 4] or any(stories[a]["HB 2185"] > stories[b]["HB 2185"] for a, b in zip(ks, ks[1:])) or stories[1]["HB 2185"] == stories[4]["HB 2185"]:
+        v["F1 HB 2185 Fits homes do not rise with max_stories"].append(str({k: round(x["HB 2185"]) for k, x in stories.items()}))
+    if len({round(x["HB 2186"]) for x in stories.values()}) != 1:
+        v["F1 ADU Fits homes move with max_stories"].append(str({k: round(x["HB 2186"]) for k, x in stories.items()}))
     # F1: Part A L8 where the step definitions are unchanged
     col = Collector()
     funnel_geo.compute(base, funnel_geo.PART_A_EQUIVALENT, reading="run", on_area=col, levels=("county",))
@@ -381,12 +411,14 @@ def test_u5_as_written_within_acs_plus_margin(checks):
 
 
 @needs_inputs
-def test_u5a_ranges_ordered(checks):
+def test_u5a_ranges_ordered_construction_check(checks):
+    """Construction check (fails only on a code error); no upper-bound range check gates (D-391)."""
     assert _bad(checks, "U5 order") == {} and _bad(checks, "U5 negative") == {}
 
 
 @needs_inputs
-def test_u5b_unlocked_never_above_the_lot_base_in_any_draw_or_area(checks):
+def test_u5b_unlocked_never_above_the_lot_base_construction_check(checks):
+    """Construction check (fails only on a code error): the law-only count is drawn from the lot base."""
     assert _bad(checks, "U5b") == {}
 
 
@@ -412,3 +444,17 @@ def test_municipal_likely_built_parts_add_to_the_county_in_every_draw(checks):
 
 if __name__ == "__main__":  # the checks fixture runs this file in its own process
     print("CHECKS" + json.dumps(_run_all_checks()))
+
+
+@needs_inputs
+def test_likely_built_not_above_fits_added_except_the_labelled_hb2185_areas(checks):
+    """Likely built <= Fits added homes in every county draw. Expected exceptions until the HB 2185 run uses the bill's
+    section 602(d) reach (freeze-5): Forest County, labelled in its bundle files (D-391)."""
+    bad = checks.get("LB likely built above Fits added (county draws)", [])
+    print(f"Likely built above Fits added: {bad}")
+    assert all(x.startswith("county 42053 hb2185") for x in bad), bad
+    meta = json.loads((ROOT / "outputs/funnel_geo/funnel_geo_meta.json").read_text())
+    for x in meta["likely_built_above_fits"]:
+        kind, aid, bill = x.split()
+        doc = json.loads((ROOT / f"app/public/bundles/pa/funnel_geo/{kind}/{aid}.json").read_text())
+        assert "freeze-5 runs HB 2185 with its 602(d) reach" in doc["bills"][bill]["settings"]["official"]["likely_built"]["source"]

@@ -130,13 +130,16 @@ def hoa_draws(inp: Inputs, county: str, n0: float) -> tuple[list[float], dict]:
     return draws, basis
 
 
-def sewer_draws(inp: Inputs, county: str) -> list[float]:
+def sewer_draws(inp: Inputs, county: str, weights: dict[str, float] | None = None) -> list[float]:
     """p_sewer,c per draw: 2020 block groups' detached homes x the 1990 logit, coefficients from their covariance and
     one county log-odds shift from the hide-one-county residual spread; no CWNS calibration (not available)."""
     fit = inp.px["step7"]["fit"]
     b, L = fit["coefficients"], chol(fit["covariance"])
     sd = math.sqrt(sum(r["log_odds_error"] ** 2 for r in fit["hide_one_county"]) / len(fit["hide_one_county"]))
     bgs = inp.px["step7"]["block_groups_2020"].get(county, [])
+    if weights is not None:  # pipeline/funnel_geo.py: only the part of each block group a bill reaches (D-391)
+        bgs = [g | {"lots": g["lots"] * weights.get(g["bg"], 0.0)} for g in bgs]
+        bgs = [g for g in bgs if g["lots"] > 0]
     tot = sum(g["lots"] for g in bgs)
     if tot <= 0:
         return None  # no 2020 block-group detached homes: the sewer share is not estimated (step 7 null, passed through)
