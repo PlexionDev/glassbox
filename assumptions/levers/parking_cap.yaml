@@ -1,0 +1,33 @@
+version: lever-parking-cap-v1
+# F4 lever parking_per_home (D-373 register, levers/f4/levers_f4.yaml; built under D-383). Read ONLY when the
+# integrator's parking-cap flag is given; this sub-folder is not loaded with assumptions/*.yaml, so no other run
+# changes. The formula is coded in model/src/parkingCap.ts:
+#   spaces saved per home = clamp(R - max(c, R (1 - s)), 0, R s)
+# R, s and the cost per space are the existing parking inputs in assumptions/scenarios.yaml
+# (parking_spaces_required_per_unit, parking_share_dropped, parking_cost_per_space); they are not repeated here
+# (D-373 ruling M2: no duplicate inputs). The only new value is the cap itself, a setting the user picks.
+settings:
+  official: 0
+  values: [0, 0.5, 1, 2]
+  units: spaces per home
+parameters:
+  - id: pc_cap_spaces_per_home
+    label: "Most parking spaces a town may require per home (the cap)"
+    value: 0
+    distribution: { type: fixed }
+    units: spaces per home
+    source: >-
+      Setting. Official value 0 from HB 2155 PN 2789 § 511 (bills/sources/HB2155_PN2789.txt, p2 l9: a municipality
+      "may not require a minimum number of vehicular" parking spaces) and the contest's parking scenario
+      ("Reduce or eliminate minimum parking requirements", docs/CHALLENGE_SPEC.md). Other settings (0.5, 1, 2) are
+      the register's what-if caps (levers/f4/levers_f4.yaml, D-373).
+    citation: bills/rules/hb2155.yaml clause parking_minimums ; docs/F4-LEVER-DESIGN.md section 4.7
+    rationale: >-
+      0 is no minimum: builders keep R (1 - s) spaces and save R s, which is today's parking benchmark and the
+      HB 2185 market-parking run (D-026, D-093), so the official setting changes no published figure. A cap at or
+      above R is current law and saves nothing. A cap between R (1 - s) and R saves only the spaces between the
+      requirement and the cap. One representative project per county and draw gives a kink where the cap meets
+      builders' own choice; projects that want more or fewer spaces are not spread, so a cap near the typical
+      choice understates (bias under, register).
+    evidence: setting
+    last_reviewed: 2026-11-10
