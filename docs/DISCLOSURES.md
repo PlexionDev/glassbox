@@ -302,6 +302,18 @@ The compare page shows any two or more of the four Pennsylvania bills (HB 2186, 
 - **Runs on the lever grid's path.** The four bill runs are the lever grid's official runs (live path, production draw count), whose figures equal the published ones; their run IDs differ from the published bundle runs' because the draw count is stated in the command.
 - **Not split by district; not in the per-policy documents.** Combined figures are statewide under each economy and by county under the typical economy. They are not split by legislative district (the district split is made inside each bill's own run), and the briefing memo and district report describe one policy at a time, so they carry no combined line. The Policy Scenario Comparison states the HB 2186 and SB 1346 pair (D-369).
 
+# Lot-Size Shares Drawn as Nested Quantities (D-380)
+
+**What was wrong.** The lot-size cap lever draws the share of single-family lots of at least 6,000, 10,000 and 20,000 sq ft (by density class; `assumptions/levers/lot_size_caps.yaml`) on nine independent random streams. These shares are nested: a lot of at least 10,000 sq ft is also at least 6,000. Independent streams let a single draw give more lots above the higher threshold, which is incoherent. Found while building the F4 minimum-lot-size lever, from the mathematics of the shares, not from any validation result.
+
+**Fix (freeze-5).** The nine shares are drawn from one shared uniform per draw, each from its own distribution's inverse CDF (`model/src/lotSizeCap.ts` `drawNestedLotShares`). Each share keeps its own distribution; the nesting now holds in every draw, and a smaller cap never gives fewer homes in any draw. Rows that read no lot share (Texas SB 15-style and Idaho S 1352, new subdivisions only) do not move.
+
+**What moved (five-year homes added, P10 / P50 / P90, before and after; scratch reruns reproduced the published "before" values).**
+- Pennsylvania lever run, other variants: Maine LD 1829 349 / 1,199 / 6,298 to 346 / 1,194 / 6,225; Kansas SB 418 447 / 1,502 / 8,589 to 447 / 1,502 / 8,501. In the lot-size full brief (two significant figures) Maine's P90 reads 6,200 (was 6,300) and Kansas's 8,500 (was 8,600); the Texas headline (16 / 45 / 133) is unchanged.
+- Kansas law run (SB 418 lot-size line, Kansas state panel): 112 / 354 / 1,624 to 112 / 355 / 1,636; lot splits 13 / 137 / 1,410 to 13 / 137 / 1,395; new subdivisions unchanged (49 / 139 / 388); its Maine comparison 84 / 291 / 1,230 to 85 / 291 / 1,235.
+
+These figures are republished in the freeze-5 regeneration.
+
 # Dependency Licenses
 
 All dependencies are checked automatically by `make rules-check` (R2) against an allowlist of permissive licenses (MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, Python-2.0, Zlib). The SBOM is the source of truth; CI produces CycloneDX SBOMs on every push. The table below lists the main direct dependencies only; the SBOM lists every package with its license.

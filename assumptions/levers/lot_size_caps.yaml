@@ -205,6 +205,8 @@ parameters:
     last_reviewed: 2026-10-17
 
   # Lot-size shares (M1): lots of at least twice the cap, by density class (D-046), p10 / p50 / p90 across truth counties.
+  # Nested quantities: from freeze-5 the nine shares are drawn from one shared uniform per draw (each from its own
+  # distribution's inverse CDF; model/src/lotSizeCap.ts drawNestedLotShares; D-380), so a higher threshold never has the larger share.
   - id: lsc_share_ge_6000_rural
     label: "Share of single-family lots of at least 6,000 sq ft (splittable at a 3,000 sq ft cap), rural counties"
     value: 0.905

@@ -35,8 +35,10 @@
  *         split lot holds more homes than Houston's.
  */
 
+import { param, type AssumptionFile } from "./assumptions.ts";
 import type { Draws } from "./params.ts";
-import { get } from "./params.ts";
+import { get, streamSeed } from "./params.ts";
+import { makeRng, sample } from "./rng.ts";
 import { pencilAfterCostRatio, runMinLotSizeScenario, summarize, type CountyContext, type ScenarioResult } from "./benchmarks.ts";
 import { proForma } from "./proforma.ts";
 import { ramp } from "./scenario.ts";
@@ -108,7 +110,7 @@ export const MIN_LOT_SIZE_LEVER = {
   houstonOverlayParameters: ["lsc_share_penciling_split", "lsc_binding_share", "lsc_ramp_years", "lsc_substitution_share", "lsc_rent_to_median_ratio", "lsc_land_to_median_value"],
   /** The split-rate prior's similarity pooling and shared draw (E-099, E-102 to E-104); Houston's two areas are evidence places. */
   splitPriorParameters: ["lsc_sim_weight_value", "lsc_sim_weight_density", "lsc_sim_weight_land", "lsc_sim_bandwidth", "lsc_split_rate_z"],
-  disclosure: "No Pennsylvania bill sets a lot-size cap; the setting is a what-if. The split mechanism was tuned on one place, Houston (T5), six of its parameters come from that case, and its split-rate prior (lsc_sim_weight_value, lsc_sim_weight_density, lsc_sim_weight_land, lsc_sim_bandwidth, lsc_split_rate_z) pools published counts that include Houston; Pennsylvania's sewer limits and subdivision review are carried only as assumed shares.",
+  disclosure: "No Pennsylvania bill sets a lot-size cap; the setting is a what-if. The split mechanism was tuned on one place, Houston (T5), six of its parameters come from that case, and its split-rate prior (lsc_sim_weight_value, lsc_sim_weight_density, lsc_sim_weight_land, lsc_sim_bandwidth, lsc_split_rate_z) pools published counts that include Houston; Pennsylvania's sewer limits and subdivision review are carried only as assumed shares. The new-subdivision channel has no binding share: lsc_lot_shrink_take stands in for it, a likely upward bias.",
   bias: "over" as const,
   biasReason: "Houston's market and its lack of zoning favour splits more than most Pennsylvania places; sewer limits slow splits more than a share shows.",
   comparison: "None available: Houston is the mechanism's tuning case, so a comparison with it would be circular.",
@@ -138,6 +140,33 @@ export function splitShareId(capSqft: number, cls: "rural" | "suburban" | "urban
   const t = { 3000: 6000, 5000: 10000, 10000: 20000 }[capSqft];
   if (!t) throw new Error(`lot-size cap ${capSqft}: no lot-size share for a split threshold`);
   return `lsc_share_ge_${t}_${cls}`;
+}
+
+/**
+ * The nine lot-size share parameters (lots of at least 6,000, 10,000 and 20,000 sq ft, by density class). They are
+ * nested quantities: in every draw the share at a higher threshold cannot exceed the share at a lower one.
+ */
+export const LOT_SHARE_IDS = [6000, 10000, 20000].flatMap((t) => (["rural", "suburban", "urban"] as const).map((cls) => `lsc_share_ge_${t}_${cls}`));
+/** The random stream of the shared quantile (one uniform per draw for all nine shares). */
+export const LOT_SHARE_STREAM = "lsc_share_ge_shared_quantile";
+
+/**
+ * D-380 (coordinator ruling): the nine lot shares drawn comonotonically, one shared uniform u per draw, each share its
+ * own distribution's inverse CDF at u, so the nesting holds in every draw by construction (each smaller threshold's
+ * distribution has a higher minimum, mode and maximum, tested on the lever file). Replaces the nine independent
+ * streams drawParameters gives them; each share keeps its own distribution. Reason: the shares are nested
+ * quantities, so independent streams are incoherent; not any validation result.
+ */
+export function drawNestedLotShares(file: AssumptionFile, draws: number, seed: number): Draws {
+  const rng = makeRng(streamSeed(seed, LOT_SHARE_STREAM));
+  const u = Float64Array.from({ length: draws }, () => rng());
+  const out: Draws = new Map();
+  for (const id of LOT_SHARE_IDS) {
+    const p = param(file, id);
+    if (!["fixed", "uniform", "triangular"].includes(p.distribution.type)) throw new Error(`${id}: a nested lot share needs a fixed, uniform or triangular distribution (one uniform per draw)`);
+    out.set(id, Float64Array.from(u, (x) => sample(p.distribution, p.value, () => x)));
+  }
+  return out;
 }
 
 /** Homes on a split lot as the split scenario counts them: rounded, at least 2, at most `max` (4). */

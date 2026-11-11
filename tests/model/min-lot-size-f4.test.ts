@@ -9,7 +9,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
-import { LOT_SIZE_CAP_VARIANTS, MIN_LOT_SIZE_LEVER, minLotSizeVariant, runLotSizeCap, splitShareId, tracing, type CountyContext, type Draws, type LotSizeCapTerms, type LotSizeCapVariant, type MinLotSizeSetting } from "../../model/index.ts";
+import { LOT_SHARE_IDS, LOT_SIZE_CAP_VARIANTS, MIN_LOT_SIZE_LEVER, drawNestedLotShares, drawParameters, sample, type AssumptionFile, minLotSizeVariant, runLotSizeCap, splitShareId, tracing, type CountyContext, type Draws, type LotSizeCapTerms, type LotSizeCapVariant, type MinLotSizeSetting } from "../../model/index.ts";
 
 const D = 4;
 const fill = (x: number) => new Float64Array(D).fill(x);
@@ -48,7 +48,7 @@ const run = (variant: LotSizeCapVariant, p: Draws = toDraws(TEST), opts: { terms
 const CAPS = [3000, 5000, 10000] as const;
 const paRow = (cap: (typeof CAPS)[number]) => minLotSizeVariant(cap)!;
 
-test("the four statute rows are unchanged in terms and in every result (values recorded before the Pennsylvania rows were added)", () => {
+test("the four statute rows are unchanged in terms and, for given draws, in every result (values recorded before the Pennsylvania rows were added)", () => {
   const frozen = {
     tx_sb15: { label: "Texas SB 15-style: lots up to 3,000 sq ft on new unplatted tracts of 5+ acres zoned single-family, in cities over 150,000 in counties over 300,000", register: ["TX-SB15-2025"], split: [], subdivision: [{ capSqft: 3000, coverage: "covered_places" }], smallHomesOnly: false },
     me_ld1829: { label: "Maine LD 1829 as amended by P.L. 2026 c. 733: 5,000 sq ft on sewered lots in growth areas, 10,000 sq ft on sewered lots outside them", register: ["ME-LD1829-2025"], split: [{ capSqft: 5000, coverage: "sewered_growth" }, { capSqft: 10000, coverage: "sewered_outside_growth" }], subdivision: [{ capSqft: 5000, coverage: "sewered_growth" }, { capSqft: 10000, coverage: "sewered_outside_growth" }], smallHomesOnly: false },
@@ -163,4 +163,40 @@ test("disclosure, bias and comparison equal the register's; the Houston overlay 
     assert.ok(source.includes(id), `${id} not named in the register`);
   }
   for (const id of MIN_LOT_SIZE_LEVER.splitPriorParameters) assert.ok(MIN_LOT_SIZE_LEVER.disclosure.includes(id), `${id} not in the disclosure`);
+});
+
+test("D-380 ruling: the nine lot shares are drawn from one shared quantile, so the nesting holds in every draw by construction", () => {
+  const file = parse(readFileSync("assumptions/levers/lot_size_caps.yaml", "utf8")) as AssumptionFile;
+  const q = (id: string, u: number) => { const p = file.parameters.find((x) => x.id === id)!; return sample(p.distribution, p.value, () => u); };
+  for (const cls of ["rural", "suburban", "urban"]) for (let k = 0; k <= 10000; k++) {
+    const u = k / 10000;
+    assert.ok(q(`lsc_share_ge_6000_${cls}`, u) >= q(`lsc_share_ge_10000_${cls}`, u) && q(`lsc_share_ge_10000_${cls}`, u) >= q(`lsc_share_ge_20000_${cls}`, u), `${cls} u = ${u}`);
+  }
+  const N = 5000;
+  const a = drawNestedLotShares(file, N, 42), b = drawNestedLotShares(file, N, 42);
+  assert.deepEqual([...a.keys()].sort(), [...LOT_SHARE_IDS].sort());
+  for (const id of LOT_SHARE_IDS) assert.deepEqual(Array.from(a.get(id)!), Array.from(b.get(id)!));
+  for (const cls of ["rural", "suburban", "urban"]) for (let d = 0; d < N; d++)
+    assert.ok(a.get(`lsc_share_ge_6000_${cls}`)![d]! >= a.get(`lsc_share_ge_10000_${cls}`)![d]! && a.get(`lsc_share_ge_10000_${cls}`)![d]! >= a.get(`lsc_share_ge_20000_${cls}`)![d]!);
+});
+
+test("D-380 ruling: on the lever file's real distributions a smaller cap gives fewer homes in no draw (independent streams did reverse)", () => {
+  const file = parse(readFileSync("assumptions/levers/lot_size_caps.yaml", "utf8")) as AssumptionFile;
+  const N = 2000, seed = 42;
+  const shared = new Map(Object.entries(SHARED).map(([k, v]) => [k, Array.isArray(v) ? Float64Array.from({ length: N }, (_, d) => v[d % v.length]!) : new Float64Array(N).fill(v)]));
+  const independent: Draws = new Map([...drawParameters([file], file.parameters.map((x) => x.id), N, seed), ...shared]);
+  const nested: Draws = new Map([...independent, ...drawNestedLotShares(file, N, seed)]);
+  const cs = COUNTIES.map((c) => ({ ...c, absorptionDraws: undefined }));
+  const at = (p: Draws, c: (typeof CAPS)[number]) => runLotSizeCap({ counties: cs, feesPerHome: cs.map(() => new Float64Array(N).fill(8000)), baselineCountyYear: cs.map(() => years.map(() => new Float64Array(N).fill(1000))),
+    variant: paRow(c), years, draws: N, params: p, treasury10y: 0.043, splitPrior: new Map(cs.map((x) => [x.geoid, { mu: new Float64Array(N).fill(Math.log(2)), sigma: new Float64Array(N).fill(0.8) }])) });
+  const reversals = (p: Draws) => {
+    const r = CAPS.map((c) => at(p, c));
+    let n = 0;
+    for (let k = 1; k < CAPS.length; k++) for (const ch of ["split", "subdivision"] as const) for (let i = 0; i < cs.length; i++) for (let d = 0; d < N; d++)
+      if (r[k - 1]![ch].countyYearDraws![i]!.reduce((s, yd) => s + yd[d]!, 0) < r[k]![ch].countyYearDraws![i]!.reduce((s, yd) => s + yd[d]!, 0) - 1e-9) n++;
+    for (let k = 1; k < CAPS.length; k++) for (let d = 0; d < N; d++) if (r[k - 1]!.stateTotalDraws[d]! < r[k]!.stateTotalDraws[d]! - 1e-9) n++;
+    return n;
+  };
+  assert.equal(reversals(nested), 0);
+  assert.ok(reversals(independent) > 0, "the independent streams are expected to reverse the order in some draws");
 });

@@ -35,21 +35,41 @@ if (variant) runLotSizeCap({ counties, baselineCountyYear, variant, years, draws
 3. **`smaller_cap_not_lower` check** (halved subdivision caps) works unchanged for the Pennsylvania rows.
 4. Optionally `tools/judge_sweep.py` keeps its four statute variants; nothing there needs the new rows.
 
-## Published runs that must stay identical in value
+## Integrator edit 0 (coordinator ruling, D-380): nested lot shares drawn from one shared quantile
 
-At setting `"none"` nothing runs, so every published figure is unchanged. In particular, after the integrator's edits and a rerun:
+The nine lot-size shares (`lsc_share_ge_6000|10000|20000_*`) are nested quantities. `cli/run.ts` draws them through `drawParameters`, one independent stream each, so a draw can give more lots of at least 10,000 sq ft than of at least 6,000. Replace those nine draws with `drawNestedLotShares` (exported from `model/src/lotSizeCap.ts`): one shared uniform per draw on its own stream (`LOT_SHARE_STREAM`), each share from its own distribution's inverse CDF. In `runLotSizeCapLever`, change
 
-- `docs/generated/runs/pa_levers.json`: `/lot_size_cap_scenario` (tx_sb15) and its `other_variants` (me_ld1829, ks_sb418, id_s1352) identical in value, with no added rows.
-- `docs/generated/runs/lever_pins_42.json` (`--lot-size-cap tx_sb15`).
-- `outputs/app-runs/ks-sb418` (`--lot-size-cap ks_sb418 --approval-clock ks_sb418`) and the Kansas state panel built from it (`app/scripts/build-state-panels.ts`).
-- `docs/generated/runs/pa_lenses.json` and `nh_lenses.json` (`min_lot_size_caps` lens rows), `docs/generated/pa-lever-lot-size-cap/` brief, and every other run, bundle and `combos.json` cite (none reads the new rows).
+```ts
+const lp: Draws = applyPins(new Map([...params, ...drawParameters([lscFile!], lscFile!.parameters.map((q) => q.id), draws, seed)]));
+```
 
-The four statute rows' terms and results are pinned in `tests/model/min-lot-size-f4.test.ts` against values recorded from the code before this change.
+to
+
+```ts
+const lp: Draws = applyPins(new Map([...params, ...drawParameters([lscFile!], lscFile!.parameters.map((q) => q.id), draws, seed), ...drawNestedLotShares(lscFile!, draws, seed)]));
+```
+
+and add `drawNestedLotShares` to the `model/index.ts` import list in `cli/run.ts`. Pins still apply after it (`applyPins`). No other code draws these parameters in a run (`rg lscFile cli/run.ts`). This edit **moves published figures** for the statute rows that read the lot shares (Maine and Kansas; Texas and Idaho have no split tier and do not move); the values are in D-380 and below. The integrator republishes them in the freeze-5 regeneration under D-380 and the DISCLOSURES entry "Lot-Size Shares Drawn as Nested Quantities (D-380)".
+
+## Published runs: identical in value, or moved by edit 0
+
+At setting `"none"` nothing new runs. Edits 1 and 2 change no published value. Edit 0 moves the statute rows that read the lot shares (scratch reruns at the default draws; "before" reproduced the published files):
+
+| Published figure | Before (P10 / P50 / P90) | After |
+| --- | --- | --- |
+| `pa_levers.json` `/lot_size_cap_scenario/other_variants` me_ld1829 | 349 / 1,199 / 6,298 | 346 / 1,194 / 6,225 |
+| `pa_levers.json` `/lot_size_cap_scenario/other_variants` ks_sb418 | 447 / 1,502 / 8,589 | 447 / 1,502 / 8,501 |
+| `docs/generated/pa-lever-lot-size-cap/full` rows (two significant figures) | Maine P90 6,300; Kansas P90 8,600 | 6,200; 8,500 (other cells unchanged) |
+| Kansas SB 418 law run (`--state 20 --economy typical --lot-size-cap ks_sb418 --approval-clock ks_sb418`), five-year total; Kansas state panel `effect.q` | 112 / 354 / 1,624 | 112 / 355 / 1,636 |
+| same run, lot splits | 13 / 137 / 1,410 | 13 / 137 / 1,395 |
+| same run, other_variants me_ld1829 | 84 / 291 / 1,230 | 85 / 291 / 1,235 |
+
+Unchanged: the Pennsylvania tx_sb15 headline (16 / 45 / 133) and `lever_pins_42.json` (Texas reads no lot share), id_s1352 everywhere, new-subdivision channels, the PA and NH lens rows (`min_lot_size_caps` has no paired run or cites the tx_sb15 headline), `app/public/bundles/ks/answers.json` (no lot-size figure found), and every other run, bundle and `combos.json` cite. The four statute rows' terms, and their results for given draws, are pinned in `tests/model/min-lot-size-f4.test.ts`.
 
 ## Full-run checks for the integrator (wave 2)
 
 1. `"none"`: no lever run; every published figure identical in value (compare against the freeze-3.3 files as the D-377 regeneration does).
-2. Smaller cap never gives fewer homes. **Read this before writing the check.** The lot-share parameters `lsc_share_ge_6000|10000|20000_*` are drawn independently (one random stream per parameter id, `model/src/params.ts drawParameters`), so in a full run a single draw can have more lots of at least 10,000 sq ft than of at least 6,000 sq ft. On a synthetic county with the lever file's real distributions (2,000 draws, seed 42; not a Pennsylvania result) the 3,000 cap gave fewer total homes than the 5,000 cap in up to 0.2% of draws and the 5,000 cap fewer than the 10,000 cap in up to 0.9% (split channel alone up to 1.7% and 7.9%). The function-level check (nested shares, every county, year, draw and channel) passes. In full runs, check the state and every county at P10, P50 and P90 (for every density class the smaller cap's share distribution has a higher minimum, mode and maximum than the larger cap's, so these quantiles are expected to keep the order; a failure is reported, never re-tuned), not draw by draw; a draw-by-draw check would need the three shares drawn from one shared quantile, a model change outside this spec (see D-380).
+2. Smaller cap never gives fewer homes, in every county, year and draw (coordinator ruling, D-380). This holds by construction once the nested lot-share draw below is wired; check it draw by draw on the state and every county, for each channel and the total.
 3. Splits never exceed the lots at least twice the cap: `eligible_lots_for_splits` at most `sfDetached x lsc_share_ge_(2 x cap)` summed over counties, and the split homes over the five years at most those lots times (homes per split lot minus one).
 4. Homes per split lot within 2 to 4 (`roundHomes`, `MAX_HOMES = 4`).
 5. Binding share 0 gives zero split homes (pin `lsc_binding_share` to 0). The subdivision channel has no binding share in the existing mechanism, so the total at binding share 0 equals the subdivision channel alone (D-380).

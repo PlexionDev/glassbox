@@ -387,14 +387,14 @@ levers:
         - "'none' (official): every published figure identical in value; the four existing variants (TX, ME, KS, ID) identical in value."
         - "A smaller cap never gives fewer homes than a larger one."
         - "Split lots never exceed lots at least twice the cap; homes per split lot within [2, 4]."
-        - "Binding share 0 gives zero."
+        - "Binding share 0 gives zero split homes; the new-subdivision channel has no binding share (lsc_lot_shrink_take stands in for it, a disclosed upward bias), so the lever total at binding share 0 is that channel alone (D-380)."
       published_comparison: "None available: Houston is the mechanism's tuning case, so a comparison with it would be circular."
       emulator: "Discrete: one full run per cap."
     values_from: "The existing lever file; nothing is re-chosen here."
     values_exception: "The split mechanism was tuned on the Houston T5 case (E-093, E-096, E-098; D-129) and six parameters come from its overlay; carried unchanged and disclosed."
     user_settings: []
     disclosure:
-      limit: "No Pennsylvania bill sets a lot-size cap; the setting is a what-if. The split mechanism was tuned on one place, Houston (T5), six of its parameters come from that case, and its split-rate prior (lsc_sim_weight_value, lsc_sim_weight_density, lsc_sim_weight_land, lsc_sim_bandwidth, lsc_split_rate_z) pools published counts that include Houston; Pennsylvania's sewer limits and subdivision review are carried only as assumed shares."
+      limit: "No Pennsylvania bill sets a lot-size cap; the setting is a what-if. The split mechanism was tuned on one place, Houston (T5), six of its parameters come from that case, and its split-rate prior (lsc_sim_weight_value, lsc_sim_weight_density, lsc_sim_weight_land, lsc_sim_bandwidth, lsc_split_rate_z) pools published counts that include Houston; Pennsylvania's sewer limits and subdivision review are carried only as assumed shares. The new-subdivision channel has no binding share: lsc_lot_shrink_take stands in for it, a likely upward bias."
       bias: over
       bias_reason: "Houston's market and its lack of zoning favour splits more than most Pennsylvania places; sewer limits slow splits more than a share shows."
     depends_on: ["lot-size cap lever (E-079, D-114; tuned E-093, E-096, E-098)"]
