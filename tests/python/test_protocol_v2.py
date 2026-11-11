@@ -532,8 +532,7 @@ def test_e185_registration_is_checked_under_2_2_and_unscored():
     assert reg["experiment"] == "E-185" and reg["protocol_version"] == "2.2" and P.check_registration(reg) == []
     assert "nothing scored" in reg["status"]
     entry = next(e for e in json.loads((P.ROOT / "validation/experiments.json").read_text())["experiments"] if e["id"] == "E-185")
-    assert entry["registration"] == "validation/registrations/e185_registration.json" and "after" not in entry
-    assert entry["decision"] in ("pending", "closed unscored")  # D-390: closed unscored, never scored
+    assert entry["registration"] == "validation/registrations/e185_registration.json" and entry["decision"] == "pending" and "after" not in entry
 
 
 def test_eligible_lot_test_is_machine_checked():
@@ -578,7 +577,7 @@ def test_e185_amendment_1_is_pre_score_and_touches_judgment_values_only():
     assert block["file"] == "validation/accuracy/e185_amendment_1.json"
     assert block["sha256"] == hashlib.sha256(am_path.read_bytes()).hexdigest()
     assert am["registration_sha256"] == hashlib.sha256(reg_path.read_bytes()).hexdigest()
-    assert am["nothing_scored"] and not am["gating_thresholds_changed"] and entry["decision"] in ("pending", "closed unscored")  # D-390: closed, never scored
+    assert am["nothing_scored"] and not am["gating_thresholds_changed"] and entry["decision"] == "pending"
     amended = {**reg, "judgment_values": am["judgment_values_as_amended"]}
     assert P.check_registration(amended) == [] and P.check_eligible_lot_test(amended, PROTO) == []
     old = {v["id"]: v for v in reg["judgment_values"]["values"]}

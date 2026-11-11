@@ -70,7 +70,7 @@ def test_amendment_2_is_pre_score_linked_and_registration_checks_pass():
     assert link["file"] == "validation/accuracy/e185_amendment_2.json"
     assert link["sha256"] == hashlib.sha256(am_path.read_bytes()).hexdigest()
     assert am["registration_sha256"] == hashlib.sha256(reg_path.read_bytes()).hexdigest()
-    assert am["nothing_scored"] and not am["gating_thresholds_changed"] and entry["decision"] in ("pending", "closed unscored")  # D-390: closed, never scored
+    assert am["nothing_scored"] and not am["gating_thresholds_changed"] and entry["decision"] == "pending"
     amended = {**reg, "holdout": am["holdout_as_amended"]}
     proto = P.load_protocol()
     assert P.check_registration(reg) == [] and P.check_registration(amended) == []

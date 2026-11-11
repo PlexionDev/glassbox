@@ -53,7 +53,7 @@ def test_amendment_3_is_pre_score_linked_and_fixes_the_code():
     am = json.loads(am_path.read_text())
     e = next(x for x in json.loads((root / "validation/experiments.json").read_text())["experiments"] if x["id"] == "E-185")
     link = e["amendment_before_score"]["amendment_3"]
-    assert link["sha256"] == hashlib.sha256(am_path.read_bytes()).hexdigest() and e["decision"] in ("pending", "closed unscored")  # D-390: closed, never scored
+    assert link["sha256"] == hashlib.sha256(am_path.read_bytes()).hexdigest() and e["decision"] == "pending"
     assert am["rule"]["code"]["sha256"] == hashlib.sha256((root / am["rule"]["code"]["path"]).read_bytes()).hexdigest()
     reg_path = root / "validation/registrations/e185_registration.json"
     assert am["registration_sha256"] == hashlib.sha256(reg_path.read_bytes()).hexdigest()
