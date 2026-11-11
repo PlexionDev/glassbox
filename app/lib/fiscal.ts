@@ -266,6 +266,7 @@ export function paramValue(p: FiscalParam): string {
   const d = p.distribution;
   if (d && d.type === "triangular") return `${d.min} to ${d.max}, most likely ${d.mode} (triangular)`;
   if (d && d.type === "uniform") return `${d.min} to ${d.max} (uniform)`;
+  if (d && d.type === "two_piece_uniform") return `${d.min} to ${d.max}, median ${d.median} (two-piece uniform)`;
   if (typeof p.value === "number") return `${p.value}${p.units ? ` ${p.units}` : ""}`;
   if (typeof p.est === "number") return `${p.est}${p.se !== undefined ? ` (standard error ${p.se})` : ""}`;
   if (p.range && typeof p.range === "object") { const r = p.range as Record<string, unknown>; if ("low" in r) return `${r.low} to ${r.high}`; }

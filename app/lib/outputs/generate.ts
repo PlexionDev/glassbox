@@ -592,6 +592,7 @@ function paramSegs(c: Ctx, j: number): Seg[] {
   const d = x.distribution as Record<string, unknown> | undefined;
   if (d?.type === "triangular") return [ex(`${P}/distribution/min`), " to ", ex(`${P}/distribution/max`), ", most likely ", ex(`${P}/distribution/mode`), " (triangular)"];
   if (d?.type === "uniform") return [ex(`${P}/distribution/min`), " to ", ex(`${P}/distribution/max`), " (uniform)"];
+  if (d?.type === "two_piece_uniform") return [ex(`${P}/distribution/min`), " to ", ex(`${P}/distribution/max`), ", median ", ex(`${P}/distribution/median`), " (two-piece uniform)"];
   if (typeof x.value === "number") return [ex(`${P}/value`), ...(x.units ? [" ", c.r.q("fiscal", `${P}/units`)] : [])];
   if (typeof x.est === "number") return [ex(`${P}/est`), ...(typeof x.se === "number" ? [" (standard error ", ex(`${P}/se`), ")"] : [])];
   if (x.range && typeof x.range === "object" && "low" in (x.range as object)) return [ex(`${P}/range/low`), " to ", ex(`${P}/range/high`)];

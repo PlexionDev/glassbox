@@ -165,13 +165,14 @@ def load_all() -> list[dict]:
 
 def _dist_errors(d: dict, value, where: str) -> list[str]:
     t = d.get("type")
-    need = {"fixed": [], "uniform": ["min", "max"], "triangular": ["min", "mode", "max"], "normal": ["mean", "sd"]}[t]
+    need = {"fixed": [], "uniform": ["min", "max"], "triangular": ["min", "mode", "max"], "normal": ["mean", "sd"],
+            "two_piece_uniform": ["min", "median", "max"]}[t]
     missing = [k for k in need if k not in d]
     if missing:
         return [f"{where}: {t} distribution needs {missing}"]
-    if t in ("uniform", "triangular"):
+    if t in ("uniform", "triangular", "two_piece_uniform"):
         lo, hi = d["min"], d["max"]
-        if not lo < hi or (t == "triangular" and not lo <= d["mode"] <= hi):
+        if not lo < hi or (t == "triangular" and not lo <= d["mode"] <= hi) or (t == "two_piece_uniform" and not lo <= d["median"] <= hi):
             return [f"{where}: {t} bounds out of order"]
         if not lo <= value <= hi:
             return [f"{where}: value {value} outside [{lo}, {hi}]"]

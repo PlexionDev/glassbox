@@ -68,7 +68,7 @@ export function spansZeroWidely(dist: Distribution, value: number, limit: number
 }
 
 function bounds(dist: Distribution, value: number): [number, number] {
-  return dist.type === "uniform" || dist.type === "triangular" ? [dist.min, dist.max] : dist.type === "fixed" ? [value, value] : [-Infinity, Infinity];
+  return dist.type === "uniform" || dist.type === "triangular" || dist.type === "two_piece_uniform" ? [dist.min, dist.max] : dist.type === "fixed" ? [value, value] : [-Infinity, Infinity];
 }
 
 const r3 = (x: number) => Number(x.toFixed(3));

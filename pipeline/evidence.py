@@ -217,6 +217,8 @@ def _dist_range(p: dict) -> dict:
         return {"min": d["mean"] - Z975 * d["sd"], "central": d["mean"], "max": d["mean"] + Z975 * d["sd"]}
     if d["type"] == "lognormal":  # D-224: 2.5th-97.5th percentiles, as for normal
         return {"min": d["median"] * math.exp(-Z975 * d["sdlog"]), "central": d["median"], "max": d["median"] * math.exp(Z975 * d["sdlog"])}
+    if d["type"] == "two_piece_uniform":  # D-384: the central is the median of the draws
+        return {"min": d["min"], "central": d["median"], "max": d["max"]}
     raise ValueError(d["type"])
 
 
@@ -231,6 +233,8 @@ def _draw(rng: random.Random, d: dict, v: float) -> float:
         return rng.gauss(d["mean"], d["sd"])
     if d["type"] == "lognormal":
         return d["median"] * math.exp(d["sdlog"] * rng.gauss(0.0, 1.0))
+    if d["type"] == "two_piece_uniform":  # D-384: half the mass on each side of the median
+        return rng.uniform(d["min"], d["median"]) if rng.random() < 0.5 else rng.uniform(d["median"], d["max"])
     raise ValueError(d["type"])
 
 

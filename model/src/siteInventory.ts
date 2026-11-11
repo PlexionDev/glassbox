@@ -187,7 +187,8 @@ export function composedPencil(pBefore: number, costRatios: readonly number[], s
 /**
  * ADUs-per-lot rule for the all-ADU-types ledger (F4 lever adu_per_lot, aduRules.ts). Omitted, or setting 1, is
  * production: one ADU per lot (design J2). Setting 0: no ADU action. Setting 2: each type also takes lots that hold one
- * ADU (A → AA) at its own hazard × the draw's second-unit factor (aduRules.ts secondUnitFactorDraws).
+ * ADU (A → AA) at its own hazard × the draw's second-unit factor (aduRules.ts secondUnitFactorDraws); only types
+ * that add a unit (detached and attached, needsYardRoom) do, since a conversion cannot repeat on one lot.
  */
 export interface AduLotRules {
   aduPerLot: AduPerLot;
@@ -224,7 +225,9 @@ export function aduLedgerCase(parts: { name: string; inputs: AduLedgerInputs[] }
   if (rules.aduPerLot === 0) return { cells, actions: [] };
   const f = rules.secondUnitFactor?.[d];
   if (f === undefined) throw new Error("site inventory: two ADUs per lot needs the second-unit factor per draw");
-  return { cells, actions: [...actions, ...actions.map((a) => secondAduAction(a, f))] };
+  // D-384 review H2: only types that add a unit (detached, attached: needsYardRoom) take a second; conversions cannot repeat.
+  const repeat = actions.filter((_, k) => parts[k]!.inputs[i]!.needsYardRoom);
+  return { cells, actions: [...actions, ...repeat.map((a) => secondAduAction(a, f))] };
 }
 
 /**

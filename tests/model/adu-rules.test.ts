@@ -13,6 +13,9 @@ import {
   ADU_RULES_DISCLOSURE, ADU_RULES_PARAMS, ASSUMPTION_DRIVEN_LABEL, OWNER_RULE_READINGS, aduPerLotIncrement, aduRulesEvidenceLabel, ownerRuleFactor, ownerRuleFactors,
   secondAduAction, secondAduIncrement, secondUnitFactor, secondUnitFactorDraws,
 } from "../../model/src/aduRules.ts";
+import { paramValue } from "../../app/lib/fiscal.ts";
+import { aduLedgerCase } from "../../model/src/siteInventory.ts";
+import { ADU_RULES_LIMITS } from "../../model/src/aduRules.ts";
 import { FROZEN_D, FROZEN_Y, aduTypesCase, aduTypesParts, comboLedgerCase, digest } from "./adu-rules-ledger-frozen.ts";
 
 const Y = 5;
@@ -57,6 +60,7 @@ test("adu_per_lot: 0 gives zero; 2 >= 1 every year; rate 0 or California share 1
   assert.deepEqual(aduPerLotIncrement(ai, Y, 2, secondUnitFactor(0.3, 1)), one);
   assert.equal(secondUnitFactor(0.08, 0.1), 0.08 * 0.9);
   assert.throws(() => aduPerLotIncrement(ai, Y, 3 as 1), /0, 1 or 2/);
+  assert.throws(() => aduPerLotIncrement(ai, Y, 2), /needs the second-unit factor/, "no silent zero at setting 2");
   assert.throws(() => secondUnitFactor(-0.1, 0), /between 0 and 1/);
   assert.throws(() => secondUnitFactor(0.1, 1.2), /between 0 and 1/);
 });
@@ -111,6 +115,22 @@ test("adu_per_lot on the all-ADU-types ledger: 0 gives zero, 2 >= 1 in every cou
   })));
   assert.ok(added > 0);
   assert.throws(() => aduTypesOnOneLedger(parts, FROZEN_Y, FROZEN_D, { aduPerLot: 2 }), /second-unit factor/);
+  // H2: conversions cannot repeat on one lot: no second-unit action, and their homes are setting 1's exactly
+  const conv = parts.filter((p) => !p.inputs[0]!.needsYardRoom);
+  assert.ok(conv.length > 0);
+  for (const p of conv) one.get(p.name)!.forEach((c, i) => c.forEach((y, t) => y.forEach((x, d) => assert.equal(two.get(p.name)![i]![t]![d], x, `${p.name} took a second unit`))));
+  for (let i = 0; i < parts[0]!.inputs.length; i++) for (let d = 0; d < FROZEN_D; d++) {
+    const { cells, actions } = aduLedgerCase(parts, i, d, { aduPerLot: 2, secondUnitFactor: fac });
+    const second = actions.filter((x) => x.lever.endsWith("#second")).map((x) => x.lever).sort();
+    assert.deepEqual(second, parts.filter((p) => p.inputs[i]!.needsYardRoom).map((p) => `${p.name}#second`).sort());
+    // H5: per cell and year, lots with ADUs never exceed lots (A + AA <= lots) and ADUs never exceed 2 x lots (A + 2 x AA <= 2 x lots)
+    const r = runLedger(cells, actions, FROZEN_Y);
+    cells.forEach((cl, k) => r.status[k]!.byYear.forEach((st) => {
+      assert.ok(st.A + st.AA <= cl.lots * (1 + 1e-12), `cell ${cl.id}: A + AA above lots`);
+      assert.ok(st.A + 2 * st.AA <= 2 * cl.lots * (1 + 1e-12), `cell ${cl.id}: ADUs above 2 x lots`);
+      assert.ok(st.AA >= 0 && st.A >= 0);
+    }));
+  }
 });
 
 // ---------------------------------------------------------------- owner_occupancy
@@ -243,4 +263,10 @@ test("adding the two-piece uniform changes no existing type's draws (digest take
   const h = createHash("sha256");
   for (const [d, v] of dists) { const rng = makeRng(20261110); const a = new Float64Array(2000); for (let i = 0; i < 2000; i++) a[i] = sample(d, v, rng); h.update(Buffer.from(a.buffer)); }
   assert.equal(h.digest("hex"), "f1e0ce0289f8944a00a3ffc107a38aaf8efacb8f1f043ec9162e8dffcba8e6c3");
+});
+
+test("two-piece uniform is listed on screen (fiscal list) and the review's limits lines are present", () => {
+  assert.equal(paramValue({ id: "x", label: "x", distribution: { type: "two_piece_uniform", min: 0.02, median: 0.08, max: 0.3 } }), "0.02 to 0.3, median 0.08 (two-piece uniform)");
+  assert.ok(ADU_RULES_LIMITS.adu_per_lot.some((l) => l.startsWith("Seattle's counts mostly reflect lots that built both units at once")));
+  assert.ok(ADU_RULES_LIMITS.adu_per_lot.some((l) => /garage and interior conversions cannot repeat/.test(l)));
 });

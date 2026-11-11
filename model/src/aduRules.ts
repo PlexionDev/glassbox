@@ -14,6 +14,8 @@
  *            so setting 1 is unchanged. On the shared lot ledger (siteInventory.ts) the second unit is the transition
  *            A (house + ADU) → AA (house + two ADUs), one per ADU type that may use the lot, at that type's own
  *            per-lot rate (so the ADU types' existing cost, size and rent ratios price each type's second unit).
+ *            Only types that add a unit (detached and attached; needsYardRoom) take a second: a garage or interior
+ *            conversion cannot repeat on one lot (D-384 review H2).
  *         2. owner_occupancy ("barred" or "towns may require"). HB 2186 § 6305(10) and SB 1346 § 603.2(l) bar the
  *            rule, so "barred" is official. "Towns may require" multiplies an ADU bill's increment, county by county,
  *            by the owner factor
@@ -58,6 +60,14 @@ export const ADU_RULES_DISCLOSURE = {
     bias: "unknown",
     assumptionDriven: ["adu_owner_rule_blocks_share"],
   },
+} as const;
+
+/** Limits lines for the limits list (D-384 review), beside the register's disclosures. */
+export const ADU_RULES_LIMITS = {
+  adu_per_lot: [
+    "Seattle's counts mostly reflect lots that built both units at once, but the model uses them as a yearly rate on lots already holding one ADU. Likely bias: over.",
+    "Only detached and attached ADUs may add a second unit on a lot; garage and interior conversions cannot repeat on one lot, so they add no second unit.",
+  ],
 } as const;
 
 /**
@@ -125,14 +135,15 @@ export function secondAduIncrement(inp: AdoptionInputs, years: number, factor: n
  * The ADU increment per reported year under an ADUs-per-lot setting, before the current-law split: 0 gives zeros,
  * 1 is adoptionIncrement itself (the same call, so bit for bit production), 2 adds secondAduIncrement.
  */
-export function aduPerLotIncrement(inp: AdoptionInputs, years: number, setting: AduPerLot, factor = 0): number[] {
+export function aduPerLotIncrement(inp: AdoptionInputs, years: number, setting: AduPerLot, factor?: number): number[] {
   checkSetting(setting);
+  if (setting === 2 && factor === undefined) throw new Error("ADU rules: two ADUs per lot needs the second-unit factor");
   if (setting === 1) return adoptionIncrement(inp, years);
   if (setting === 0) {
     adoptionIncrement(inp, years); // same input checks as the other settings
     return new Array<number>(years).fill(0);
   }
-  const first = adoptionIncrement(inp, years), second = secondAduIncrement(inp, years, factor);
+  const first = adoptionIncrement(inp, years), second = secondAduIncrement(inp, years, factor!);
   return first.map((x, t) => x + second[t]!);
 }
 
