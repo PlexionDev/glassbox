@@ -1,4 +1,4 @@
-version: lever-lot-size-caps-v3
+version: lever-lot-size-caps-v4
 # P1 lever 2, statewide minimum-lot-size caps / starter homes (E-079, D-114). Read ONLY when cli/run.ts gets
 # --lot-size-cap tx_sb15|me_ld1829|ks_sb418|id_s1352 (or a pa_cap_* row below); this sub-folder is not loaded with assumptions/*.yaml, so no
 # other run changes. Statute terms (caps, coverage) come from validation/statute_register.json, verified or corrected
@@ -205,8 +205,9 @@ parameters:
     last_reviewed: 2026-10-17
 
   # Lot-size shares (M1): lots of at least twice the cap, by density class (D-046), p10 / p50 / p90 across truth counties.
-  # Nested quantities: from freeze-5 the nine shares are drawn from one shared uniform per draw (each from its own
-  # distribution's inverse CDF; model/src/lotSizeCap.ts drawNestedLotShares; D-380), so a higher threshold never has the larger share.
+  # Nested quantities (v4, D-380): within each density class the three shares are drawn from one shared uniform per draw
+  # (each from its own distribution's inverse CDF; one stream per class; model/src/lotSizeCap.ts drawNestedLotShares), so a
+  # higher threshold never has the larger share; a pin that breaks the nesting is refused (assertNestedLotShares).
   - id: lsc_share_ge_6000_rural
     label: "Share of single-family lots of at least 6,000 sq ft (splittable at a 3,000 sq ft cap), rural counties"
     value: 0.905

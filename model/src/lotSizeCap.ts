@@ -147,26 +147,49 @@ export function splitShareId(capSqft: number, cls: "rural" | "suburban" | "urban
  * nested quantities: in every draw the share at a higher threshold cannot exceed the share at a lower one.
  */
 export const LOT_SHARE_IDS = [6000, 10000, 20000].flatMap((t) => (["rural", "suburban", "urban"] as const).map((cls) => `lsc_share_ge_${t}_${cls}`));
-/** The random stream of the shared quantile (one uniform per draw for all nine shares). */
+/** The random streams of the shared quantiles: one per density class (stream key + "_" + class). */
 export const LOT_SHARE_STREAM = "lsc_share_ge_shared_quantile";
+const LOT_SHARE_CLASSES = ["rural", "suburban", "urban"] as const;
+const LOT_SHARE_THRESHOLDS = [6000, 10000, 20000] as const;
 
 /**
- * D-380 (coordinator ruling): the nine lot shares drawn comonotonically, one shared uniform u per draw, each share its
- * own distribution's inverse CDF at u, so the nesting holds in every draw by construction (each smaller threshold's
- * distribution has a higher minimum, mode and maximum, tested on the lever file). Replaces the nine independent
- * streams drawParameters gives them; each share keeps its own distribution. Reason: the shares are nested
- * quantities, so independent streams are incoherent; not any validation result.
+ * D-380 (coordinator rulings): the lot shares are drawn comonotonically within each density class: one shared uniform
+ * u per draw and class, on the class's own stream, and each of the class's three shares is its own distribution's
+ * inverse CDF at u. The nesting within a class then holds in every draw by construction (each smaller threshold's
+ * distribution has a higher minimum, mode and maximum, tested on the lever file); classes stay independent (no
+ * cross-class correlation is assumed). Replaces the nine independent streams drawParameters gives them; each share
+ * keeps its own distribution. Reason: the shares are nested quantities; not any validation result.
  */
 export function drawNestedLotShares(file: AssumptionFile, draws: number, seed: number): Draws {
-  const rng = makeRng(streamSeed(seed, LOT_SHARE_STREAM));
-  const u = Float64Array.from({ length: draws }, () => rng());
   const out: Draws = new Map();
-  for (const id of LOT_SHARE_IDS) {
-    const p = param(file, id);
-    if (!["fixed", "uniform", "triangular"].includes(p.distribution.type)) throw new Error(`${id}: a nested lot share needs a fixed, uniform or triangular distribution (one uniform per draw)`);
-    out.set(id, Float64Array.from(u, (x) => sample(p.distribution, p.value, () => x)));
+  for (const cls of LOT_SHARE_CLASSES) {
+    const rng = makeRng(streamSeed(seed, `${LOT_SHARE_STREAM}_${cls}`));
+    const u = Float64Array.from({ length: draws }, () => rng());
+    for (const t of LOT_SHARE_THRESHOLDS) {
+      const id = `lsc_share_ge_${t}_${cls}`;
+      const p = param(file, id);
+      if (!["fixed", "uniform", "triangular"].includes(p.distribution.type)) throw new Error(`${id}: a nested lot share needs a fixed, uniform or triangular distribution (one uniform per draw)`);
+      out.set(id, Float64Array.from(u, (x) => sample(p.distribution, p.value, () => x)));
+    }
   }
   return out;
+}
+
+/**
+ * Refuses lot shares that break the nesting within a class in any draw (for example a pin of one share above the
+ * share at a lower threshold): lots of at least 20,000 sq ft are also at least 10,000 and at least 6,000.
+ */
+export function assertNestedLotShares(params: Draws): void {
+  for (const cls of LOT_SHARE_CLASSES) {
+    const [a, b, c] = LOT_SHARE_THRESHOLDS.map((t) => params.get(`lsc_share_ge_${t}_${cls}`));
+    if (!a || !b || !c) continue;
+    for (let d = 0; d < a.length; d++) {
+      if (!(a[d]! >= b[d]! && b[d]! >= c[d]!)) {
+        throw new Error(`lot-size cap: lot shares not nested for ${cls} counties in draw ${d} (6,000 sq ft ${a[d]}, 10,000 ${b[d]}, 20,000 ${c[d]}): `
+          + "draw them with drawNestedLotShares, and pin a share only to a value that keeps share(6,000) >= share(10,000) >= share(20,000) in every draw (D-380)");
+      }
+    }
+  }
 }
 
 /** Homes on a split lot as the split scenario counts them: rounded, at least 2, at most `max` (4). */
@@ -253,6 +276,7 @@ export function runLotSizeCap(args: {
     if (!c.densityClass) throw new Error(`lot-size cap: no density class for ${c.name}`);
     return c.densityClass;
   };
+  assertNestedLotShares(params);
   const g = (id: string) => get(params, id);
   const growth = g("lsc_me_growth_area_share");
   const coverage = (c: CountyContext, cov: Coverage, d: number): number => {

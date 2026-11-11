@@ -35,9 +35,9 @@ if (variant) runLotSizeCap({ counties, baselineCountyYear, variant, years, draws
 3. **`smaller_cap_not_lower` check** (halved subdivision caps) works unchanged for the Pennsylvania rows.
 4. Optionally `tools/judge_sweep.py` keeps its four statute variants; nothing there needs the new rows.
 
-## Integrator edit 0 (coordinator ruling, D-380): nested lot shares drawn from one shared quantile
+## Integrator edit 0 (coordinator rulings, D-380): lot shares nested within each density class
 
-The nine lot-size shares (`lsc_share_ge_6000|10000|20000_*`) are nested quantities. `cli/run.ts` draws them through `drawParameters`, one independent stream each, so a draw can give more lots of at least 10,000 sq ft than of at least 6,000. Replace those nine draws with `drawNestedLotShares` (exported from `model/src/lotSizeCap.ts`): one shared uniform per draw on its own stream (`LOT_SHARE_STREAM`), each share from its own distribution's inverse CDF. In `runLotSizeCapLever`, change
+The nine lot-size shares (`lsc_share_ge_6000|10000|20000_*`) are nested quantities within a density class. `cli/run.ts` draws them through `drawParameters`, one independent stream each, so a draw can give more lots of at least 10,000 sq ft than of at least 6,000. Replace those nine draws with `drawNestedLotShares` (exported from `model/src/lotSizeCap.ts`): within each class one shared uniform per draw on the class's own stream (`LOT_SHARE_STREAM` + `_rural`, `_suburban`, `_urban`), each share from its own distribution's inverse CDF; the classes stay independent. In `runLotSizeCapLever`, change
 
 ```ts
 const lp: Draws = applyPins(new Map([...params, ...drawParameters([lscFile!], lscFile!.parameters.map((q) => q.id), draws, seed)]));
@@ -49,7 +49,11 @@ to
 const lp: Draws = applyPins(new Map([...params, ...drawParameters([lscFile!], lscFile!.parameters.map((q) => q.id), draws, seed), ...drawNestedLotShares(lscFile!, draws, seed)]));
 ```
 
-and add `drawNestedLotShares` to the `model/index.ts` import list in `cli/run.ts`. Pins still apply after it (`applyPins`). No other code draws these parameters in a run (`rg lscFile cli/run.ts`). This edit **moves published figures** for the statute rows that read the lot shares (Maine and Kansas; Texas and Idaho have no split tier and do not move); the values are in D-380 and below. The integrator republishes them in the freeze-5 regeneration under D-380 and the DISCLOSURES entry "Lot-Size Shares Drawn as Nested Quantities (D-380)".
+and add `drawNestedLotShares` to the `model/index.ts` import list in `cli/run.ts`. No other code draws these parameters in a run (`rg lscFile cli/run.ts`).
+
+**Pins are refused if they break the nesting.** `runLotSizeCap` now calls `assertNestedLotShares(params)` and throws ("lot shares not nested for <class> counties in draw d ...") when, in any draw, a class's share at a higher threshold exceeds its share at a lower one. A `--pin` of one lot share (for example the 10,000 share at its maximum) is refused unless the pinned value keeps share(6,000) >= share(10,000) >= share(20,000) in every draw; a tornado or grid that pins a lot share must pin the class's three shares together at one quantile. **Until edit 0 is wired, any `--lot-size-cap` run whose row has a split tier (me_ld1829, ks_sb418, pa_cap_*) throws**, because the old independent streams break the nesting in some draws; tx_sb15 and id_s1352 runs too, since the check reads all nine shares. Wire edit 0 before any lot-size run.
+
+The lever file is now `lever-lot-size-caps-v4`, so every lot-size run's `assumptions_versions` shows the change.
 
 ## Published runs: identical in value, or moved by edit 0
 
@@ -57,14 +61,16 @@ At setting `"none"` nothing new runs. Edits 1 and 2 change no published value. E
 
 | Published figure | Before (P10 / P50 / P90) | After |
 | --- | --- | --- |
-| `pa_levers.json` `/lot_size_cap_scenario/other_variants` me_ld1829 | 349 / 1,199 / 6,298 | 346 / 1,194 / 6,225 |
-| `pa_levers.json` `/lot_size_cap_scenario/other_variants` ks_sb418 | 447 / 1,502 / 8,589 | 447 / 1,502 / 8,501 |
-| `docs/generated/pa-lever-lot-size-cap/full` rows (two significant figures) | Maine P90 6,300; Kansas P90 8,600 | 6,200; 8,500 (other cells unchanged) |
-| Kansas SB 418 law run (`--state 20 --economy typical --lot-size-cap ks_sb418 --approval-clock ks_sb418`), five-year total; Kansas state panel `effect.q` | 112 / 354 / 1,624 | 112 / 355 / 1,636 |
-| same run, lot splits | 13 / 137 / 1,410 | 13 / 137 / 1,395 |
-| same run, other_variants me_ld1829 | 84 / 291 / 1,230 | 85 / 291 / 1,235 |
+| `pa_levers.json` `/lot_size_cap_scenario/other_variants` me_ld1829 | 349 / 1,199 / 6,298 | 349 / 1,197 / 6,399 |
+| `pa_levers.json` `/lot_size_cap_scenario/other_variants` ks_sb418 | 447 / 1,502 / 8,589 | 448 / 1,504 / 8,558 |
+| `docs/generated/pa-lever-lot-size-cap/full` rows (two significant figures) | Maine P90 6,300 | 6,400 (every other cell unchanged) |
+| Kansas SB 418 law run (`--state 20 --economy typical --lot-size-cap ks_sb418 --approval-clock ks_sb418`), five-year total; Kansas state panel `effect.q` | 112 / 354 / 1,624 | 112 / 355 / 1,642 |
+| same run, lot splits | 13 / 137 / 1,410 | 13 / 137 / 1,408 |
+| same run, eligible lots for splits | 104,196 / 176,672 / 271,826 | 104,462 / 176,934 / 272,641 |
+| same run, other_variants me_ld1829 | 84 / 291 / 1,230 | 84 / 290 / 1,228 |
+| every lot-size run, `assumptions_versions` | lever-lot-size-caps-v3 | lever-lot-size-caps-v4 |
 
-Unchanged: the Pennsylvania tx_sb15 headline (16 / 45 / 133) and `lever_pins_42.json` (Texas reads no lot share), id_s1352 everywhere, new-subdivision channels, the PA and NH lens rows (`min_lot_size_caps` has no paired run or cites the tx_sb15 headline), `app/public/bundles/ks/answers.json` (no lot-size figure found), and every other run, bundle and `combos.json` cite. The four statute rows' terms, and their results for given draws, are pinned in `tests/model/min-lot-size-f4.test.ts`.
+Unchanged in value: the Pennsylvania tx_sb15 headline (16 / 45 / 133) and `lever_pins_42.json` (Texas reads no lot share; its version string shows v4), id_s1352 everywhere, new-subdivision channels, the PA and NH lens rows (`min_lot_size_caps` has no paired run or cites the tx_sb15 headline), `app/public/bundles/ks/answers.json` (no lot-size figure found), and every other run, bundle and `combos.json` cite. The four statute rows' terms, and their results for given draws, are pinned in `tests/model/min-lot-size-f4.test.ts`.
 
 ## Full-run checks for the integrator (wave 2)
 

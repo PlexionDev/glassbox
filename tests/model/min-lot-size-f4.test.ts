@@ -9,7 +9,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
-import { LOT_SHARE_IDS, LOT_SIZE_CAP_VARIANTS, MIN_LOT_SIZE_LEVER, drawNestedLotShares, drawParameters, sample, type AssumptionFile, minLotSizeVariant, runLotSizeCap, splitShareId, tracing, type CountyContext, type Draws, type LotSizeCapTerms, type LotSizeCapVariant, type MinLotSizeSetting } from "../../model/index.ts";
+import { LOT_SHARE_IDS, LOT_SIZE_CAP_VARIANTS, MIN_LOT_SIZE_LEVER, assertNestedLotShares, drawNestedLotShares, drawParameters, sample, type AssumptionFile, minLotSizeVariant, runLotSizeCap, splitShareId, tracing, type CountyContext, type Draws, type LotSizeCapTerms, type LotSizeCapVariant, type MinLotSizeSetting } from "../../model/index.ts";
 
 const D = 4;
 const fill = (x: number) => new Float64Array(D).fill(x);
@@ -165,7 +165,7 @@ test("disclosure, bias and comparison equal the register's; the Houston overlay 
   for (const id of MIN_LOT_SIZE_LEVER.splitPriorParameters) assert.ok(MIN_LOT_SIZE_LEVER.disclosure.includes(id), `${id} not in the disclosure`);
 });
 
-test("D-380 ruling: the nine lot shares are drawn from one shared quantile, so the nesting holds in every draw by construction", () => {
+test("D-380 rulings: within each density class the three lot shares share one quantile per draw, so the nesting holds in every draw; classes are independent", () => {
   const file = parse(readFileSync("assumptions/levers/lot_size_caps.yaml", "utf8")) as AssumptionFile;
   const q = (id: string, u: number) => { const p = file.parameters.find((x) => x.id === id)!; return sample(p.distribution, p.value, () => u); };
   for (const cls of ["rural", "suburban", "urban"]) for (let k = 0; k <= 10000; k++) {
@@ -178,25 +178,58 @@ test("D-380 ruling: the nine lot shares are drawn from one shared quantile, so t
   for (const id of LOT_SHARE_IDS) assert.deepEqual(Array.from(a.get(id)!), Array.from(b.get(id)!));
   for (const cls of ["rural", "suburban", "urban"]) for (let d = 0; d < N; d++)
     assert.ok(a.get(`lsc_share_ge_6000_${cls}`)![d]! >= a.get(`lsc_share_ge_10000_${cls}`)![d]! && a.get(`lsc_share_ge_10000_${cls}`)![d]! >= a.get(`lsc_share_ge_20000_${cls}`)![d]!);
+  assert.doesNotThrow(() => assertNestedLotShares(a));
+  // One stream per class: the classes' quantiles differ (no cross-class correlation by construction).
+  const cdf = (id: string, x: number) => { const p = file.parameters.find((y) => y.id === id)!.distribution as { min: number; mode: number; max: number };
+    return x <= p.mode ? (x - p.min) ** 2 / ((p.max - p.min) * (p.mode - p.min)) : 1 - (p.max - x) ** 2 / ((p.max - p.min) * (p.max - p.mode)); };
+  const uOf = (cls: string) => Array.from(a.get(`lsc_share_ge_6000_${cls}`)!, (x) => cdf(`lsc_share_ge_6000_${cls}`, x));
+  const [ur, us, uu] = ["rural", "suburban", "urban"].map(uOf);
+  const corr = (x: number[], y: number[]) => { const mx = x.reduce((p, v) => p + v, 0) / x.length, my = y.reduce((p, v) => p + v, 0) / y.length;
+    let sxy = 0, sxx = 0, syy = 0; for (let d = 0; d < x.length; d++) { sxy += (x[d]! - mx) * (y[d]! - my); sxx += (x[d]! - mx) ** 2; syy += (y[d]! - my) ** 2; } return sxy / Math.sqrt(sxx * syy); };
+  for (const [x, y] of [[ur, us], [ur, uu], [us, uu]] as const) assert.ok(Math.abs(corr(x!, y!)) < 0.06, "classes must not share a quantile");
 });
 
-test("D-380 ruling: on the lever file's real distributions a smaller cap gives fewer homes in no draw (independent streams did reverse)", () => {
+test("D-380 ruling: each nested share's empirical quantiles match its own triangular distribution's quantiles", () => {
+  const file = parse(readFileSync("assumptions/levers/lot_size_caps.yaml", "utf8")) as AssumptionFile;
+  const N = 20000;
+  const a = drawNestedLotShares(file, N, 7);
+  for (const id of LOT_SHARE_IDS) {
+    const p = file.parameters.find((x) => x.id === id)!;
+    assert.equal(p.distribution.type, "triangular");
+    const sorted = Array.from(a.get(id)!).sort((x, y) => x - y);
+    for (const pr of [0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95]) {
+      const want = sample(p.distribution, p.value, () => pr);
+      const got = sorted[Math.floor(pr * N)]!;
+      const { min, max } = p.distribution as { min: number; max: number };
+      assert.ok(Math.abs(got - want) < 0.01 * (max - min), `${id} p${pr * 100}: ${got} vs ${want}`);
+    }
+  }
+});
+
+test("D-380 ruling: lot shares that break the nesting within a class are refused (a bad pin, or the old independent streams)", () => {
+  const file = parse(readFileSync("assumptions/levers/lot_size_caps.yaml", "utf8")) as AssumptionFile;
+  const N = 2000;
+  const nested = drawNestedLotShares(file, N, 42);
+  const pinned = new Map(nested); pinned.set("lsc_share_ge_10000_suburban", new Float64Array(N).fill(0.855)); // the 10,000 share's maximum
+  assert.throws(() => assertNestedLotShares(pinned), /not nested for suburban/);
+  assert.throws(() => run("pa_cap_5000", new Map([...toDraws(TEST), ["lsc_share_ge_20000_urban", fill(0.5)]])), /not nested for urban/);
+  const independent = drawParameters([file], LOT_SHARE_IDS, N, 42);
+  assert.throws(() => assertNestedLotShares(independent), /not nested/);
+});
+
+test("D-380 ruling: on the lever file's real distributions a smaller cap gives fewer homes in no draw", () => {
   const file = parse(readFileSync("assumptions/levers/lot_size_caps.yaml", "utf8")) as AssumptionFile;
   const N = 2000, seed = 42;
   const shared = new Map(Object.entries(SHARED).map(([k, v]) => [k, Array.isArray(v) ? Float64Array.from({ length: N }, (_, d) => v[d % v.length]!) : new Float64Array(N).fill(v)]));
-  const independent: Draws = new Map([...drawParameters([file], file.parameters.map((x) => x.id), N, seed), ...shared]);
-  const nested: Draws = new Map([...independent, ...drawNestedLotShares(file, N, seed)]);
+  const nested: Draws = new Map([...drawParameters([file], file.parameters.map((x) => x.id), N, seed), ...shared, ...drawNestedLotShares(file, N, seed)]);
   const cs = COUNTIES.map((c) => ({ ...c, absorptionDraws: undefined }));
-  const at = (p: Draws, c: (typeof CAPS)[number]) => runLotSizeCap({ counties: cs, feesPerHome: cs.map(() => new Float64Array(N).fill(8000)), baselineCountyYear: cs.map(() => years.map(() => new Float64Array(N).fill(1000))),
-    variant: paRow(c), years, draws: N, params: p, treasury10y: 0.043, splitPrior: new Map(cs.map((x) => [x.geoid, { mu: new Float64Array(N).fill(Math.log(2)), sigma: new Float64Array(N).fill(0.8) }])) });
-  const reversals = (p: Draws) => {
-    const r = CAPS.map((c) => at(p, c));
-    let n = 0;
-    for (let k = 1; k < CAPS.length; k++) for (const ch of ["split", "subdivision"] as const) for (let i = 0; i < cs.length; i++) for (let d = 0; d < N; d++)
+  const r = CAPS.map((c) => runLotSizeCap({ counties: cs, feesPerHome: cs.map(() => new Float64Array(N).fill(8000)), baselineCountyYear: cs.map(() => years.map(() => new Float64Array(N).fill(1000))),
+    variant: paRow(c), years, draws: N, params: nested, treasury10y: 0.043, splitPrior: new Map(cs.map((x) => [x.geoid, { mu: new Float64Array(N).fill(Math.log(2)), sigma: new Float64Array(N).fill(0.8) }])) }));
+  let n = 0;
+  for (let k = 1; k < CAPS.length; k++) {
+    for (const ch of ["split", "subdivision"] as const) for (let i = 0; i < cs.length; i++) for (let d = 0; d < N; d++)
       if (r[k - 1]![ch].countyYearDraws![i]!.reduce((s, yd) => s + yd[d]!, 0) < r[k]![ch].countyYearDraws![i]!.reduce((s, yd) => s + yd[d]!, 0) - 1e-9) n++;
-    for (let k = 1; k < CAPS.length; k++) for (let d = 0; d < N; d++) if (r[k - 1]!.stateTotalDraws[d]! < r[k]!.stateTotalDraws[d]! - 1e-9) n++;
-    return n;
-  };
-  assert.equal(reversals(nested), 0);
-  assert.ok(reversals(independent) > 0, "the independent streams are expected to reverse the order in some draws");
+    for (let d = 0; d < N; d++) if (r[k - 1]!.stateTotalDraws[d]! < r[k]!.stateTotalDraws[d]! - 1e-9) n++;
+  }
+  assert.equal(n, 0);
 });
