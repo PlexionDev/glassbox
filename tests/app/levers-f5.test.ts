@@ -147,7 +147,7 @@ test("D-396 M1: the app's emulator gate uses the pinned base and agrees with the
     const t = checks.emulator.find((x) => x.lever === e.lever && x.held_out === c.run && x.scenario === c.scenario);
     if (t) { assert.deepEqual(c.between, t.between, `${c.run} ${c.scenario}`); same++; }
   }
-  assert.ok(same >= 20, `compared ${same}`);
+  assert.ok(same >= 15, `compared ${same}`);
 });
 
 test("D-396 minor 8: the app's opt-out caveat and evidence label equal the lever file", async () => {

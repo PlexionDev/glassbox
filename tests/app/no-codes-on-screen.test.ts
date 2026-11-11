@@ -25,7 +25,7 @@ test("the funnel for every county, district and the state (and a sample of munic
   const fi = J(join(PUB, "pa/funnel_geo/index.json")) as FunnelIndex;
   const pi = J(join(PUB, "pa/pencils/index.json")) as PencilsIndex;
   const areas: { kind: AreaKind; id: string | null }[] = [{ kind: "state", id: null }];
-  for (const k of ["county", "house", "senate"] as const) for (const a of fi.areas[k] as { id: string }[]) areas.push({ kind: k, id: a.id });
+  for (const k of ["county", "house", "senate"] as const) for (const id of fi.areas[k] as unknown as string[]) areas.push({ kind: k, id });
   fi.areas.municipality.filter((_, i) => i % 10 === 0).forEach((m) => areas.push({ kind: "municipality", id: m.id }));
   let n = 0;
   for (const a of areas) {

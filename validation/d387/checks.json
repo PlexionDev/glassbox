@@ -169,7 +169,7 @@
   }
  ],
  "what": "full-run checks of the F5 levers, written before the lever results were read; a failure is reported, never tuned",
- "runs": "/private/tmp/claude-501/-Users-paulmartinez-Documents-Permit/d03e7cc6-a13f-4eda-adc7-caf8026001d0/scratchpad/levers-v3/levers",
+ "runs": "/private/tmp/claude-501/-Users-paulmartinez-Documents-Permit/d03e7cc6-a13f-4eda-adc7-caf8026001d0/scratchpad/levers-v4/levers",
  "checks": 1226,
  "failed": 0,
  "failures": [],
@@ -226,7 +226,7 @@
    "lever": "official",
    "check": "explicit official flags give the official run ID",
    "pass": true,
-   "detail": "0b29c51f25e8 vs 0b29c51f25e8"
+   "detail": "4e1ad561b1d3 vs 4e1ad561b1d3"
   },
   {
    "lever": "official",
@@ -4874,49 +4874,49 @@
   },
   {
    "lever": "opt_out",
-   "check": "f5_opt_no_floor_0p5_s1_current: lower districts wholly in opted-out towns show 0 homes, missing_middle_benchmark",
+   "check": "f5_opt_no_floor_0p5_s1_current: lower districts not reached = districts wholly in opted-out towns (plus those the official run does not reach), each at 0 homes, missing_middle_benchmark",
    "pass": true,
    "detail": "27 such districts"
   },
   {
    "lever": "opt_out",
-   "check": "f5_opt_no_floor_0p5_s1_current: upper districts wholly in opted-out towns show 0 homes, missing_middle_benchmark",
+   "check": "f5_opt_no_floor_0p5_s1_current: upper districts not reached = districts wholly in opted-out towns (plus those the official run does not reach), each at 0 homes, missing_middle_benchmark",
    "pass": true,
    "detail": "4 such districts"
   },
   {
    "lever": "opt_out",
-   "check": "f5_opt_no_floor_0p5_s1_current: lower districts wholly in opted-out towns show 0 homes, parking_benchmark",
-   "pass": true,
-   "detail": "27 such districts; flagged reached with 0 homes: 019, 024, 023"
-  },
-  {
-   "lever": "opt_out",
-   "check": "f5_opt_no_floor_0p5_s1_current: upper districts wholly in opted-out towns show 0 homes, parking_benchmark",
-   "pass": true,
-   "detail": "4 such districts"
-  },
-  {
-   "lever": "opt_out",
-   "check": "f5_opt_no_floor_0p5_s1_current: lower districts wholly in opted-out towns show 0 homes, fee_benchmark",
-   "pass": true,
-   "detail": "27 such districts; flagged reached with 0 homes: 019, 024, 023"
-  },
-  {
-   "lever": "opt_out",
-   "check": "f5_opt_no_floor_0p5_s1_current: upper districts wholly in opted-out towns show 0 homes, fee_benchmark",
-   "pass": true,
-   "detail": "4 such districts"
-  },
-  {
-   "lever": "opt_out",
-   "check": "f5_opt_no_floor_0p5_s1_current: lower districts wholly in opted-out towns show 0 homes, adu_benchmark",
+   "check": "f5_opt_no_floor_0p5_s1_current: lower districts not reached = districts wholly in opted-out towns (plus those the official run does not reach), each at 0 homes, parking_benchmark",
    "pass": true,
    "detail": "27 such districts"
   },
   {
    "lever": "opt_out",
-   "check": "f5_opt_no_floor_0p5_s1_current: upper districts wholly in opted-out towns show 0 homes, adu_benchmark",
+   "check": "f5_opt_no_floor_0p5_s1_current: upper districts not reached = districts wholly in opted-out towns (plus those the official run does not reach), each at 0 homes, parking_benchmark",
+   "pass": true,
+   "detail": "4 such districts"
+  },
+  {
+   "lever": "opt_out",
+   "check": "f5_opt_no_floor_0p5_s1_current: lower districts not reached = districts wholly in opted-out towns (plus those the official run does not reach), each at 0 homes, fee_benchmark",
+   "pass": true,
+   "detail": "27 such districts"
+  },
+  {
+   "lever": "opt_out",
+   "check": "f5_opt_no_floor_0p5_s1_current: upper districts not reached = districts wholly in opted-out towns (plus those the official run does not reach), each at 0 homes, fee_benchmark",
+   "pass": true,
+   "detail": "4 such districts"
+  },
+  {
+   "lever": "opt_out",
+   "check": "f5_opt_no_floor_0p5_s1_current: lower districts not reached = districts wholly in opted-out towns (plus those the official run does not reach), each at 0 homes, adu_benchmark",
+   "pass": true,
+   "detail": "27 such districts"
+  },
+  {
+   "lever": "opt_out",
+   "check": "f5_opt_no_floor_0p5_s1_current: upper districts not reached = districts wholly in opted-out towns (plus those the official run does not reach), each at 0 homes, adu_benchmark",
    "pass": true,
    "detail": "4 such districts"
   },

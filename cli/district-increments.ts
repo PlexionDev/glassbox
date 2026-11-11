@@ -267,6 +267,8 @@ export function districtIncrements(a: {
     if (a.shares[ch].length && !a.optOut!.outside[ch].has(c)) throw new Error(`district allocation: no opt-out shares for county ${c} (optOutOutsideShares)`);
   }
   const optBasis = new Set(a.optOut?.basisPlaces ?? []);
+  /** D-396: counties where the run's exclusions include county subdivisions a population reach leaves out */
+  const reachRowCounties = new Set(a.exclude.filter((e) => e.place.length === 10).map((e) => e.county));
   /** outside shares of a county: the opt-out shares where a town opts out, else the run's outside-place shares */
   const outsideOf = (ch: Chamber, c: string) => (optCounties.has(c) ? a.optOut!.outside[ch].get(c) : a.outside[ch].get(c));
   /** mass of the outside component in a reached basis county: D-229's reach share, or after an opt-out the reached homes
@@ -365,6 +367,10 @@ export function districtIncrements(a: {
         if (!tot) continue;
         // D-388: E-181's spread is not applied in counties with towns that opt out (fixed block-weighted shares)
         if (s.exclusionApplies && optCounties.has(county)) continue;
+        // D-396: nor in counties where a population reach leaves county subdivisions out (D-381 rows, 10-digit codes):
+        // E-181's outside component is "outside the basis places", so its excluded mode would give the reached basis
+        // place (Pittsburgh under a reach setting) no homes; the fixed block shares outside the excluded parts are used
+        if (s.exclusionApplies && reachRowCounties.has(county)) continue;
         const S = ps.reduce((t, p) => t + p.share, 0);
         const fixed = new Map(ps.map((p) => [p.di, p.share]));
         const cu = e.counties.get(county);

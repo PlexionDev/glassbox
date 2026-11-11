@@ -104,5 +104,6 @@ def test_plain_words_are_neutral_without_dashes_or_banned_words():
 
 def test_r14_allows_the_same_as_typical_note_reference():
     note = (ROOT / "app/lib/market.ts").read_text()
-    assert "(D-173)." in note
+    # D-396: the code is no longer on screen (the sources view lists D-173); the reference stays allowed for R14
+    assert "own stress path (D-173)." not in note
     assert B.literal_ok("ref", "D-173")

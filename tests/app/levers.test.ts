@@ -169,7 +169,11 @@ test("accuracy record (D-362): tuning cases apart from confirmatory ones, every 
   assert.match(all.record.find((r) => r.id === "E-189")?.benchmark ?? "", /no simple-benchmark arm/);
 });
 
-test("lever extract equals a rebuild from the stored runs (when outputs/levers is present)", { skip: existsSync(join(ROOT, "outputs", "levers")) && readdirSync(join(ROOT, "outputs", "levers")).length ? false : "lever runs not present (app/scripts/lever-grid.ts)" }, async () => {
+// D-396 (lane L): on only when outputs/levers holds every run of the current lever grid (the F5 grid included), not
+// whenever it holds some runs, so an environment with an older stored grid skips instead of failing.
+const { ALL_RUNS } = await import("../../app/scripts/lever-grid.ts");
+const fullGrid = ALL_RUNS.every((r) => existsSync(join(ROOT, "outputs", "levers", r.id, "run_42.json")));
+test("lever extract equals a rebuild from the stored runs (when outputs/levers holds the whole current grid)", { skip: fullGrid ? false : "the current lever grid (F5 runs included) is not all in outputs/levers (app/scripts/lever-grid.ts)" }, async () => {
   const { buildLevers } = await import("../../app/scripts/build-levers.ts");
   assert.deepEqual(JSON.parse(JSON.stringify(buildLevers(join(ROOT, "outputs")))), lv);
 });
