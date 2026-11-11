@@ -463,6 +463,9 @@ const F5_OFFICIAL: Record<string, string | number> = {
   "design-standards": "objective", "reach-population": "statewide", "tod-stops": 15, "relief-odds": 0.8, "design-premium": 0.02, "reach-district-share": 0,
   "opt-out": "none", "opt-out-share": 0.25, "floor-credit": 0.2, "opt-out-weight": 2,
 };
+// D-396 minor 2: the opt-out companions are refused without an opt-out at any value, the official value included, so
+// the presence of each flag is read before official values are normalised away.
+const OPT_GIVEN = Object.fromEntries(["opt-out-share", "floor-credit", "opt-out-weight", "opt-out-seed"].map((k) => [k, (values as Record<string, unknown>)[k] !== undefined])) as Record<string, boolean>;
 for (const [k, off] of Object.entries(F5_OFFICIAL)) {
   const x = (values as Record<string, unknown>)[k];
   if (typeof x !== "string") continue;
@@ -720,8 +723,8 @@ if (F5_PREMIUM !== undefined && !(F5_PREMIUM >= DESIGN_COST_PREMIUM_SETTING.rang
 const F5_APPROVAL = F5_HEARING || F5_REVIEW;
 // D-388 opt_out
 const F5_OPT = values["opt-out"] === undefined ? undefined : ({ "no-floor": "no-floor", floor: "floor" } as Record<string, "no-floor" | "floor">)[values["opt-out"]] ?? (() => { throw new Error(`--opt-out ${values["opt-out"]}: none (official), no-floor or floor`); })();
-for (const k of ["opt-out-share", "floor-credit", "opt-out-weight", "opt-out-seed"]) if (values[k as "opt-out-seed"] !== undefined && !F5_OPT) throw new Error(`--${k}: only with --opt-out no-floor or floor`);
-if (values["floor-credit"] !== undefined && F5_OPT !== "floor") throw new Error("--floor-credit: only with --opt-out floor");
+for (const k of ["opt-out-share", "floor-credit", "opt-out-weight", "opt-out-seed"]) if (OPT_GIVEN[k] && !F5_OPT) throw new Error(`--${k}: only with --opt-out no-floor or floor (refused at any value, D-396)`);
+if (OPT_GIVEN["floor-credit"] && F5_OPT !== "floor") throw new Error("--floor-credit: only with --opt-out floor (refused at any value, D-396)");
 const F5_OPT_SHARE = values["opt-out-share"] === undefined ? undefined : Number(values["opt-out-share"]);
 if (F5_OPT_SHARE !== undefined && !(F5_OPT_SHARE >= 0 && F5_OPT_SHARE <= 1)) throw new Error(`--opt-out-share ${values["opt-out-share"]}: 0 to 1 (the app offers 0 to 0.7)`);
 const F5_FLOOR = values["floor-credit"] === undefined ? undefined : Number(values["floor-credit"]);
@@ -1560,8 +1563,8 @@ async function main(): Promise<void> {
       counties: Object.fromEntries([...reach].map(([g, r]) => [g, { ...placesOf(r.places), lots_reached: Number(r.lots.toFixed(4)), homes_reached: Number(r.units.toFixed(4)) }])),
       applies_to: [] as string[], // filled once the scenarios are built: every scenario of the run not in not_applied (D-205)
       not_applied: EXCLUSION_NOT_APPLIED,
-      method: !EXCLUDE.length ? (optRows.length && !reachRows.length ? "D-388: each county's increment × the share of its single-family detached homes (lot-based scenarios) or of all its homes (parking, fees) outside the towns that opt out, those towns counted at the floor share; ACS 2020-2024 5-year B25024 county subdivisions (data/frozen/census_cousub_reach)." : "D-381: each county's increment × the share of its single-family detached homes (lot-based scenarios) or of all its homes (parking, fees) in the municipalities the setting reaches; ACS 2020-2024 5-year B25024 county subdivisions and counties of the same release (data/frozen/census_cousub_reach).")
-        : `Each county's increment × the share of its single-family detached homes (lot-based scenarios) or of all its homes (parking, fees) outside the excluded places; ACS ${Number(rows.get(EXCLUDE[0]!.county)!.vintage) - 4}–${rows.get(EXCLUDE[0]!.county)!.vintage} 5-year B25024, places and counties of the same release. In a state with an ADU law in force, its 'current law alone' note covers the reformed area only.`,
+      method: (!EXCLUDE.length ? (optRows.length && !reachRows.length ? "D-388: each county's increment × the share of its single-family detached homes (lot-based scenarios) or of all its homes (parking, fees) outside the towns that opt out, those towns counted at the floor share; ACS 2020-2024 5-year B25024 county subdivisions (data/frozen/census_cousub_reach)." : "D-381: each county's increment × the share of its single-family detached homes (lot-based scenarios) or of all its homes (parking, fees) in the municipalities the setting reaches; ACS 2020-2024 5-year B25024 county subdivisions and counties of the same release (data/frozen/census_cousub_reach).")
+        : `Each county's increment × the share of its single-family detached homes (lot-based scenarios) or of all its homes (parking, fees) outside the excluded places; ACS ${Number(rows.get(EXCLUDE[0]!.county)!.vintage) - 4}–${rows.get(EXCLUDE[0]!.county)!.vintage} 5-year B25024, places and counties of the same release. In a state with an ADU law in force, its 'current law alone' note covers the reformed area only.`) + (optRows.length && (EXCLUDE.length || reachRows.length) ? " D-388: towns that opt out are left out as well (one seeded choice of whole towns; an opted-out town counted at the floor share), after the places and the reach setting." : ""),
     };
   }
 

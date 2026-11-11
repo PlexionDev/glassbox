@@ -282,7 +282,10 @@ export function districtIncrements(a: {
       const x = basis === "lots" ? r.placeSfDetached / r.countySfDetached : r.placeHousingUnits / r.countyHousingUnits;
       if (optBasis.has(r.place.slice(0, 2) + r.place.slice(5, 10))) ei += x; else eo += x;
     }
-    const out = Math.max(0, f - eo), ins = Math.max(0, 1 - f - ei);
+    // D-396 M5: a component the opt-out empties leaves float residue (about 1e-16) after the subtraction; below 1e-12
+    // it is 0, so the emptied component gets no mass and its districts no homes
+    const clamp = (x: number) => (x < 1e-12 ? 0 : x);
+    const out = clamp(f - eo), ins = clamp(1 - f - ei);
     return out + ins > 0 ? out / (out + ins) : f;
   };
   const checks: Record<string, unknown> = { districts_sum_to_state_per_draw: {} as Record<string, boolean>, districts_not_reached: {} as Record<string, string[]>,
@@ -501,7 +504,9 @@ export function districtIncrements(a: {
         }
         for (let d = 0; d < a.draws; d++) stateSum[k]![d]! += v[d]!;
         a.drawsSink?.(ch, s.id, x.district, v);
-        const reached = ps.some((p) => p.share > 0 && totals[k]!.has(p.county) && totals[k]!.get(p.county)!.some((y) => y !== 0));
+        // D-396 M5: reached is read from the district's own draws (any draw above 1e-9 in size), not from its county parts,
+        // so a district whose parts all carry zero weight is not reached even when its counties have homes
+        const reached = v.some((y) => Math.abs(y) > 1e-9);
         if (!reached) {
           ((checks.districts_not_reached as Record<string, string[]>)[`${ch}:${s.id}`] ??= []).push(x.district);
           // D-241: a district the scenario does not reach adds exactly 0 homes in every draw; shown as 0, not blank.

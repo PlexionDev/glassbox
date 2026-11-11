@@ -69,8 +69,8 @@ const out = districtIncrements({ shares, outside, exclude: EXCLUDE, scenarios: s
 | Flag | Values | Default | Notes |
 | --- | --- | --- | --- |
 | `--opt-out` | `none`, `no-floor`, `floor` | `none` | Acts on every scenario that reads `c.reformReach` (the scope of `--exclude-places`, D-205; TOD excepted as today). Refuse with `--as-of` (the tracker is not read as of a date) and `--place`. Refuse outside Pennsylvania until another state's county-subdivision table and tracker are frozen. |
-| `--opt-out-share` | 0 to 0.7 (the app's range); the function accepts 0 to 1 | 0.25 | The user setting. |
-| `--opt-out-floor` | 0 to 0.5 | 0.2 | Only with `floor`. |
+| `--opt-out-share` | 0 to 0.7 (the app's range); the function accepts 0 to 1 | 0.25 | The user setting. Refused without `--opt-out` at any value, 0.25 included (D-396). The app offers only the stored shares 0.125, 0.25, 0.375, 0.5 and 0.7, each at the three seeds. |
+| `--floor-credit` | 0 to 0.5 | 0.2 | Only with `floor`. Built as `--floor-credit` (this note first called it `--opt-out-floor`; recorded under D-396). Refused without `--opt-out floor` at any value, 0.2 included (D-396). |
 | `--opt-out-weight` | 1 to 4 | 2 | Sensitivity runs only. |
 | `--opt-out-seed` | 1, 2, 3 | 1 | The selection stream: 1 is `f4_opt_out`, 2 is `f4_opt_out_2`, 3 is `f4_opt_out_3` (`selection_seeds` in the lever file). Required runs: all three at every stored share (ruling 1). |
 
@@ -78,7 +78,7 @@ Each enters the run key (D-254) and the Reproduce command only when not at its d
 
 ## Published runs that must stay identical in value
 
-- Every published run at the default (`none`): all PA, NH and other-state runs, the workspace and answer bundles, district figures, every `combos.json` cite. With `none` skip the block entirely, so no run file gains a field.
+- Every published run at the default (`none`): all PA, NH and other-state runs, the workspace and answer bundles, district figures, every `combos.json` cite. With `none` the opt-out block is skipped entirely: no `excluded_places.opt_out` and no opt-out district split. The run file's `lever_settings` (D-387) still records `opt_out: "none"`, as it records every lever's setting, so a new run file at `none` carries that one field and no figure changes (corrected under D-396).
 - The SB 1346 runs (`--exclude-places 4260000:42101,4261000:42003`): at `none` and at share 0 `optOutExclusions` returns no rows and `reformReach` is identical bit for bit (tested with `Object.is`); the district shares for Allegheny and Philadelphia are deep-equal to today's.
 - The HB 2185 and HB 2186 runs: no exclusion, unchanged.
 
