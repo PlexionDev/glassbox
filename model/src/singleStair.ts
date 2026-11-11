@@ -7,6 +7,10 @@
  *         board), CO HB25-1273 (2025, mandate for municipalities of 100,000+ with an accredited fire service, 5 stories,
  *         Type I, II or IV construction), and the local options TN SB 2834 (2024), TX SB 2835 (2025) and ID H 706 (2026).
  *         The federal ROAD Act (Sec. 102) only directs HUD guidelines and preempts nothing: not encoded.
+ *         F4 lever single_stair (D-373, D-379): three Pennsylvania what-if rows, pa_whatif_4, pa_whatif_5 and pa_whatif_6
+ *         (statewide, any construction type, story limit 4, 5 or 6), the lever's settings 4, 5 and 6; "off" (official,
+ *         today's three stories under the IBC) runs nothing. Pennsylvania has no single-stair bill in the library, so
+ *         these rows carry no register id; same mechanism and parameters as the statute rows, no new mechanism.
  * Why:    Mechanism M2 (levers/single_stair.yaml): a second stair and the corridor joining the two cost a share of
  *         construction in a 4-6 story building on a small lot; and M1: small lots too narrow for two remote stairs can
  *         take a taller building.
@@ -34,7 +38,10 @@ import { pencilAfterCostRatio, summarize, type CountyContext, type ScenarioResul
 import { ramp } from "./scenario.ts";
 import { range, type Range } from "./stats.ts";
 
-export type SingleStairVariant = "mt_sb213" | "nh_sb282" | "co_hb1273" | "tn_sb2834" | "tx_sb2835" | "id_h706";
+export type SingleStairStatuteVariant = "mt_sb213" | "nh_sb282" | "co_hb1273" | "tn_sb2834" | "tx_sb2835" | "id_h706";
+/** Pennsylvania what-if rows of the F4 lever (D-373, D-379): no statute, a statewide story limit of 4, 5 or 6. */
+export type SingleStairPaVariant = "pa_whatif_4" | "pa_whatif_5" | "pa_whatif_6";
+export type SingleStairVariant = SingleStairStatuteVariant | SingleStairPaVariant;
 /** Who a variant reaches: every county (a state building code rule), towns that opt in, or CO's large cities. */
 export type SingleStairCoverage = "statewide" | "local_option" | "co_large_cities";
 
@@ -76,7 +83,42 @@ export const SINGLE_STAIR_VARIANTS: Record<SingleStairVariant, SingleStairTerms>
     label: "Idaho H 706 (2026, Idaho Code 39-4109C): local governments MAY allow R-2 single-stair buildings of up to 6 stories (5 with an occupiable roof), 4 units and 6,000 sq ft per floor, NFPA 13 sprinklers; LOCAL OPTION",
     register: ["ID-H0706-2026"], maxStories: 6, coverage: "local_option", noncombustibleOnly: false,
   },
+  pa_whatif_4: {
+    label: "Pennsylvania what-if, single stair up to 4 stories (F4 lever, D-379): Pennsylvania has no single-stair bill in the library; small apartment buildings of up to 4 stories above grade plane with one stairway, statewide, any construction type",
+    register: [], maxStories: 4, coverage: "statewide", noncombustibleOnly: false,
+  },
+  pa_whatif_5: {
+    label: "Pennsylvania what-if, single stair up to 5 stories (F4 lever, D-379): Pennsylvania has no single-stair bill in the library; small apartment buildings of up to 5 stories above grade plane with one stairway, statewide, any construction type",
+    register: [], maxStories: 5, coverage: "statewide", noncombustibleOnly: false,
+  },
+  pa_whatif_6: {
+    label: "Pennsylvania what-if, single stair up to 6 stories (F4 lever, D-379): Pennsylvania has no single-stair bill in the library; small apartment buildings of up to 6 stories above grade plane with one stairway, statewide, any construction type",
+    register: [], maxStories: 6, coverage: "statewide", noncombustibleOnly: false,
+  },
 };
+
+/** The six enacted-statute rows (E-086, D-122), in their published order; published runs list only these as other variants. */
+export const SINGLE_STAIR_STATUTE_VARIANTS: readonly SingleStairStatuteVariant[] = ["mt_sb213", "nh_sb282", "co_hb1273", "tn_sb2834", "tx_sb2835", "id_h706"];
+
+/** F4 lever single_stair settings (levers/f4/levers_f4.yaml): "off" is official (three stories, no run); 4, 5, 6 pick a row. */
+export type SingleStairLeverSetting = "off" | 4 | 5 | 6;
+export const SINGLE_STAIR_LEVER_SETTINGS: readonly SingleStairLeverSetting[] = ["off", 4, 5, 6];
+export const SINGLE_STAIR_LEVER_OFFICIAL: SingleStairLeverSetting = "off";
+
+/** The Pennsylvania row a lever setting runs, or null for "off" (current law: no single-stair increment). */
+export function singleStairLeverVariant(setting: SingleStairLeverSetting): SingleStairPaVariant | null {
+  switch (setting) {
+    case "off": return null;
+    case 4: return "pa_whatif_4";
+    case 5: return "pa_whatif_5";
+    case 6: return "pa_whatif_6";
+    default: throw new Error(`single-stair lever setting '${String(setting)}': off, 4, 5 or 6`);
+  }
+}
+
+/** On-screen disclosure for the lever (levers/f4/levers_f4.yaml single_stair.disclosure.limit; bias unknown). */
+export const SINGLE_STAIR_LEVER_DISCLOSURE =
+  "Pennsylvania has no single-stair bill in the library; the setting is a what-if. The headline is the cost channel only (D-126); the small-lot channel is shown apart as a possible additional effect with limited evidence.";
 
 /** Share of the 4-6 story single-stair flow a story limit reaches: 4 → s4, 5 → s4 + s5, 6 → 1 (s4 + s5 ≤ 1). */
 export function storyReach(maxStories: number, s4: number, s5: number): number {
@@ -174,7 +216,7 @@ export function runSingleStair(args: {
     }
     return yd;
   });
-  const notes = [`${terms.label}; register ${terms.register.join(", ")}`];
+  const notes = [`${terms.label}; register ${terms.register.length ? terms.register.join(", ") : "none (what-if, no statute)"}`];
   return {
     ...summarize(`single_stair_${args.variant}`, years, counties, countyYear, D, notes),
     effect: eff, coverage: cover.map(range),
