@@ -17,7 +17,7 @@
  * Inputs/outputs: plain JSON values; no I/O.
  */
 import type { Economy } from "./answers.ts";
-import type { Cite, PolicyCites, PolicyId, WorkspaceFile } from "./workspace.ts";
+import type { Cite, Geo, PolicyCites, PolicyId, WorkspaceFile } from "./workspace.ts";
 
 export type Q = [number, number, number];
 export interface LeverCite { run: string; ptr: string; q: Q | Q[] }
@@ -78,6 +78,9 @@ export const F5_OFFICIAL: Settings = {
   reach_population: "statewide", tod_frequency: "15", by_right: "by_right", relief_odds: 0.8, design_standards: "objective", design_premium: 0.02,
   opt_out: "none", opt_out_share: 0.25, opt_out_seed: 1, min_lot_size: "none", single_stair: "off",
 };
+/** D-396 M2: the stored opt-out shares; the slider snaps to them (no straight line between opt-out runs). */
+export const OPT_SHARES = [0.125, 0.25, 0.375, 0.5, 0.7];
+
 /** Evidence labels the register asks for beside a result moved by these levers (D-373 M11; D-383). */
 export const ASSUMPTION_DRIVEN = "assumption-driven: shows direction, not size";
 export const DISAGREES_WITH_EVIDENCE = "disagrees with published evidence: see limits";
@@ -94,6 +97,12 @@ export interface LeversFile {
   runs: Record<string, LeverRunRecord>;
   blocks: Record<string, Record<string, LeverBlock>>;
   emulator: Record<string, { lever: string; checks: EmulatorCheck[]; max_abs_rel_error_state: Q }>;
+  /** D-396 M2: each area's largest town, and which of them each opt-out run's seeded choice opted out. */
+  opt_out_towns?: {
+    source: string;
+    largest: { state: { muni: string; name: string } | null; county: Record<string, { muni: string; name: string }>; house: Record<string, { muni: string; name: string }>; senate: Record<string, { muni: string; name: string }> };
+    opted_out: Record<string, string[]>;
+  };
 }
 
 // ---------------------------------------------------------------- stored runs and their settings
@@ -147,8 +156,8 @@ function F5_RUN_SETTINGS(): Record<string, Settings> {
   for (const x of [0, 10000, 25000, 37500, 62500, 75000, 87500, 100000]) out[`f5_fee_amount_${x}`] = { fee_cut: 0.5, fee_amount: x };
   const optBases: [string, Settings][] = [["current", { ...MM(6, "required"), fee_cut: 0.5, tod_radius: 0.5, fee_amount: 50000 }], ["hb2186", adu.hb2186], ["sb1346", adu.sb1346], ["hb2185", mm.hb2185]];
   for (const [base, st] of optBases) for (const m of ["no_floor", "floor"] as const) {
-    for (const x of [0.25, 0.5, 0.7]) for (const sd of [1, 2, 3]) out[`f5_opt_${m}_${tag(x)}_s${sd}_${base}`] = { ...st, opt_out: m, opt_out_share: x, opt_out_seed: sd };
-    for (const x of [0.125, 0.375]) out[`f5_opt_${m}_${tag(x)}_s1_${base}`] = { ...st, opt_out: m, opt_out_share: x, opt_out_seed: 1 };
+    // D-396 M2: every stored share at the three selection seeds (the slider snaps to these shares)
+    for (const x of OPT_SHARES) for (const sd of [1, 2, 3]) out[`f5_opt_${m}_${tag(x)}_s${sd}_${base}`] = { ...st, opt_out: m, opt_out_share: x, opt_out_seed: sd };
   }
   return out;
 }
@@ -182,7 +191,8 @@ export interface LeverDef {
   plain: string;
   status: LeverStatus;
   /** Live levers: the control. */
-  control?: { lever: LeverId; kind: "slider"; min: number; max: number; step: number; unit: string; format: (v: number) => string } |
+  /** stops: the slider moves only between these values (D-396 M2: the stored opt-out shares). */
+  control?: { lever: LeverId; kind: "slider"; min: number; max: number; step: number; unit: string; format: (v: number) => string; stops?: number[] } |
     { lever: LeverId; kind: "choice"; options: { value: string; label: string; /** offered only on these policies (D-387) */ only?: PolicyId[] }[] };
   /** Source of the official setting. */
   source: string;
@@ -271,10 +281,10 @@ export const LEVER_GROUPS: LeverDef[] = [
   { id: "opt_out", group: "Where it applies", label: "Local opt-out and the floor clause", plain: "Whether towns may opt out, and whether an opted-out town must still allow a minimum share (the floor clause). Whole towns opt out; towns that restrict ADUs today are assumed more likely to.", status: "live",
     control: { lever: "opt_out", kind: "choice", options: [{ value: "none", label: "No opt-out" }, { value: "no_floor", label: "Opt-out, no floor" }, { value: "floor", label: "Opt-out with a floor (20%)" }] },
     source: "Not in the library bills as read (no opt-out)", evidence: ASSUMPTION_DRIVEN,
-    caveat: "How many towns opt out, and which, is assumed and set by the user; the result moves almost one for one with that share. The range shown does not include which towns opt out: the towns are one seeded choice, and the spread across three such choices is shown beside the result. Bias: unknown: if large suburban towns opt out first, the result runs high; if small towns do, low." },
+    caveat: "How many towns opt out, and which, is assumed and set by the user; the result moves almost one for one with that share. The range shown does not include which towns opt out: the towns are one seeded choice, and the spread across three such choices is shown beside the result. Bias: unknown. If large suburban towns opt out first, the result runs high; if small towns do, low." },
   { id: "opt_out_share", group: "Where it applies", label: "Share of lots in towns that opt out", plain: "The share of the reached single-family lots that lie in towns that opt out (only with an opt-out).", status: "live",
-    control: { lever: "opt_out_share", kind: "slider", min: 0, max: 0.7, step: 0.025, unit: "", format: pct },
-    source: "A user setting (register range 0 to 0.7, central 0.25)", evidence: ASSUMPTION_DRIVEN },
+    control: { lever: "opt_out_share", kind: "slider", min: 0.125, max: 0.7, step: 0.125, unit: "", format: (v) => `${+(v * 100).toFixed(1)}%`, stops: OPT_SHARES },
+    source: "A user setting (register range 0 to 0.7, central 0.25); the stored shares are 12.5%, 25%, 37.5%, 50% and 70%, each run in full at three choices of towns", evidence: ASSUMPTION_DRIVEN },
   { id: "by_right", group: "Process", label: "By right or a relief path", plain: "Whether approval is automatic or needs a hearing; a hearing adds months, deters some owners and approves a share of applications.", status: "live",
     control: { lever: "by_right", kind: "choice", options: [{ value: "by_right", label: "By right" }, { value: "hearing", label: "Hearing" }] },
     source: "Library bills: by right", evidence: `${ASSUMPTION_DRIVEN}`,
@@ -324,6 +334,17 @@ export function ledger(policy: PolicyId, user: Settings): LedgerRow[] {
     return { lever: k, label: d.label, from: settingText(k, p.official[k]), to: settingText(k, eff[k]) };
   });
 }
+/** D-396 minor 7: the evidence labels of the changed levers (assumption-driven, disagrees with evidence), shown beside
+ *  every result under your assumptions, on screen and in the documents. */
+export function evidenceLabels(policy: PolicyId, user: Settings): string[] {
+  const out = new Set<string>();
+  for (const r of ledger(policy, user)) {
+    const ev = LEVER_GROUPS.find((x) => x.control?.lever === r.lever)?.evidence ?? "";
+    if (ev.includes(ASSUMPTION_DRIVEN)) out.add(ASSUMPTION_DRIVEN);
+    if (ev.includes(DISAGREES_WITH_EVIDENCE)) out.add(DISAGREES_WITH_EVIDENCE);
+  }
+  return [...out];
+}
 export function settingText(k: LeverId, v: unknown): string {
   const d = LEVER_GROUPS.find((x) => x.control?.lever === k);
   if (!d?.control || v === undefined) return String(v ?? "");
@@ -341,7 +362,7 @@ export function parseLevers(search: string): Settings {
     if (!d?.control || v === undefined) continue;
     if (d.control.kind === "slider") {
       const n = Number(v);
-      if (Number.isFinite(n) && n >= d.control.min - 1e-9 && n <= d.control.max + 1e-9) (out as Record<string, unknown>)[k!] = n;
+      if (Number.isFinite(n) && n >= d.control.min - 1e-9 && n <= d.control.max + 1e-9 && (!d.control.stops || d.control.stops.some((x) => Math.abs(x - n) < 1e-9))) (out as Record<string, unknown>)[k!] = n;
     } else if (d.control.options.some((o) => o.value === v)) (out as Record<string, unknown>)[k!] = v;
   }
   return out;
@@ -355,10 +376,11 @@ export function leversQuery(policy: PolicyId, user: Settings): string {
 
 // ---------------------------------------------------------------- resolving settings to stored runs
 
-const SLIDERS: LeverId[] = ["fee_cut", "tod_radius", "adu_min_size", "fee_amount", "relief_odds", "design_premium", "opt_out_share"];
+// D-396 M2: the opt-out share is not a straight-line slider; it snaps to the stored shares
+const SLIDERS: LeverId[] = ["fee_cut", "tod_radius", "adu_min_size", "fee_amount", "relief_odds", "design_premium"];
 /** D-387: sliders whose straight line is shown only when both emulator thresholds pass at every held-out setting
  *  (register: one tenth of the statewide P10 to P90 width; one fifth of a county's width where its P90 exceeds 10). */
-const GATED: LeverId[] = ["fee_amount", "relief_odds", "design_premium", "opt_out_share"];
+const GATED: LeverId[] = ["fee_amount", "relief_odds", "design_premium"];
 const near = (x: number, y: number) => Math.abs(x - y) < 1e-9;
 /** The settings that pick a stored run for a family (the ADU kinds lever reads another scenario of the same run). */
 function runKey(family: Family, s: Settings): Settings {
@@ -388,7 +410,25 @@ export function findRun(f: Pick<LeversFile, "runs"> & Partial<Pick<LeversFile, "
   return ids.find((id) => id.startsWith("official_")) ?? ids[0] ?? null;
 }
 
-export interface Estimate { between: [string, string]; state: Q; counties: Record<string, Q>; districts: Record<"house" | "senate", Record<string, Q>> }
+/**
+ * D-396 C1: a run may anchor a slider only when every F5 key that is neither the slider nor in the base is at its
+ * official value. A key that counts only with another setting is not compared when that setting is off (the opt-out
+ * share and seed without an opt-out, the hearing odds without a hearing, the review premium without local review).
+ */
+export function pinnedOfficial(rec: Settings, base: Settings, lever: string): boolean {
+  const r = rec as Record<string, unknown>;
+  const val = (k: string) => r[k] ?? (F5_OFFICIAL as Record<string, unknown>)[k];
+  return Object.entries(F5_OFFICIAL).every(([k, v]) => {
+    if (k === lever || k in base) return true;
+    if ((k === "opt_out_share" || k === "opt_out_seed") && val("opt_out") === "none") return true;
+    if (k === "relief_odds" && val("by_right") !== "hearing") return true;
+    if (k === "design_premium" && val("design_standards") !== "local_review") return true;
+    const x = val(k);
+    return typeof v === "number" ? typeof x === "number" && near(x, v) : x === v;
+  });
+}
+
+export interface Estimate { between: [string, string]; /** the slider value at each anchor (D-396 minor 5) */ at: [number, number]; state: Q; counties: Record<string, Q>; districts: Record<"house" | "senate", Record<string, Q>> }
 const lerp = (a: Q, b: Q, t: number): Q => [0, 1, 2].map((i) => a[i]! + (b[i]! - a[i]!) * t) as Q;
 const familyOf = (lever: string): Family => lever === "fee_cut" || lever === "fee_amount" ? "fee" : lever === "tod_radius" ? "tod" : "adu";
 /**
@@ -398,15 +438,14 @@ const familyOf = (lever: string): Family => lever === "fee_cut" || lever === "fe
  */
 export function interpolate(f: Pick<LeversFile, "runs" | "blocks" | "grid">, lever: string, value: number, scenario: string, opts: { gridOnly?: boolean; base?: Settings } = { gridOnly: true }): Estimate | null {
   const fam = familyOf(lever);
-  // D-387: the F5 sliders interpolate between runs at the user's other settings (opts.base, the run key without the slider).
+  // D-387: the sliders interpolate between runs at the user's other settings (opts.base, the run key without the slider).
+  // D-396 C1: every F5 key outside the base is pinned at its official value, so no run made at another F5 setting (an
+  // opt-out, a reach, a fee level, another slider) can anchor this slider's line.
   const base = opts.base ?? (fam === "adu" ? { adu_reach: "covered", adu_clock: "off" } as Settings : {});
+  const ok = (id: string) => matches(f.runs[id]!.settings, base) && pinnedOfficial(f.runs[id]!.settings, base, lever);
   const cands = Object.keys(f.runs)
-    .filter((id) => (!opts.gridOnly || f.grid.includes(id)) && matches(f.runs[id]!.settings, base) && typeof (f.runs[id]!.settings as Record<string, unknown>)[lever] === "number" && f.blocks[id]?.[scenario])
+    .filter((id) => (!opts.gridOnly || f.grid.includes(id)) && ok(id) && typeof (f.runs[id]!.settings as Record<string, unknown>)[lever] === "number" && f.blocks[id]?.[scenario])
     .map((id) => ({ id, v: (f.runs[id]!.settings as Record<string, number>)[lever]! }))
-    // D-388: no opt-out is share 0 (the runs at the other settings with opt_out none)
-    .concat(lever === "opt_out_share" ? Object.keys(f.runs).filter((id) => (!opts.gridOnly || f.grid.includes(id)) && f.blocks[id]?.[scenario]
-      && matches(f.runs[id]!.settings, Object.fromEntries(Object.entries(base).filter(([k]) => k !== "opt_out" && k !== "opt_out_seed")) as Settings)
-      && ((f.runs[id]!.settings as Settings).opt_out ?? "none") === "none").map((id) => ({ id, v: 0 })) : [])
     .sort((x, y) => x.v - y.v);
   const lo = [...cands].reverse().find((c) => c.v <= value + 1e-9);
   const hi = cands.find((c) => c.v >= value - 1e-9);
@@ -418,7 +457,7 @@ export function interpolate(f: Pick<LeversFile, "runs" | "blocks" | "grid">, lev
   for (const [g, c] of Object.entries(A.counties)) { const b = q(B.counties[g]); if (b) counties[g] = lerp(q(c)!, b, t); }
   const districts: Estimate["districts"] = { house: {}, senate: {} };
   for (const ch of ["house", "senate"] as const) for (const [d, x] of Object.entries(A.districts[ch])) { const b = q(B.districts[ch][d]?.added); if (b) districts[ch][d] = lerp(q(x.added)!, b, t); }
-  return { between: [lo.id, hi.id], state: lerp(q(A.state.added_five_year.typical)!, q(B.state.added_five_year.typical)!, t), counties, districts };
+  return { between: [lo.id, hi.id], at: [lo.v, hi.v], state: lerp(q(A.state.added_five_year.typical)!, q(B.state.added_five_year.typical)!, t), counties, districts };
 }
 
 /** D-385: cli/run.ts refuses a hearing or local review on the shared all-types lot ledger. */
@@ -452,23 +491,61 @@ export function resolveLevers(f: LeversFile, policy: PolicyId, user: Settings): 
   }
   const slider = SLIDERS.find((k) => k in runKey(p.family!, s) && s[k] !== p.official[k]) ?? SLIDERS.find((k) => k in runKey(p.family!, s));
   if (slider) {
-    const others = { ...s, [slider]: p.official[slider] } as Settings;
     const fam = p.family;
     const gated = GATED.includes(slider);
     if (gated && !(f.emulator[slider] as { thresholds_pass?: boolean } | undefined)?.thresholds_pass) {
       return { kind: "none", reason: "Between stored settings the straight-line estimate is shown only when it passed both emulator checks on held-out full runs; it did not, so only the stored settings are available." };
     }
+    // D-396 C1: every slider interpolates at the policy's run key without the slider (other F5 keys pinned official)
     const key = runKey(fam, s);
     delete (key as Record<string, unknown>)[slider];
-    const baseOk = gated || fam !== "adu" || (others.adu_reach === "covered" && others.adu_clock === "off");
     const value = Number(s[slider]);
-    const est = baseOk ? interpolate(f, slider, value, scenario, { gridOnly: true, ...(gated ? { base: key } : {}) }) : null;
+    const est = interpolate(f, slider, value, scenario, { gridOnly: true, base: key });
     if (est) {
-      const nearest = est.between.map((id) => ({ run: id, value: (f.runs[id]!.settings as Record<string, number>)[slider]! }));
+      // D-396 minor 5: each anchor's value as the line read it, so no anchor shows blank
+      const nearest = est.between.map((id, i) => ({ run: id, value: est.at[i]! }));
       return { kind: "approximate", lever: slider, value, scenario, estimate: est, error: f.emulator[slider] ?? null, nearest };
     }
   }
   return { kind: "none", reason: "No stored full run for this combination of changes. Change one lever at a time from the bill's settings, or reset to official." };
+}
+
+/**
+ * D-396 M3: the opt-out share is measured on single-family detached lots in every scenario (one definition). Fee and
+ * parking results fall faster than the share because large cities hold far more of all homes than of detached lots.
+ * The example: at a 25% share, how far the statewide median falls under each, across both opt-out forms and the three
+ * choices of towns (stored runs on the current-law base). Null when the runs are not in the file.
+ */
+export const OPT_SHARE_DEFINITION = "The opt-out share is the share of single-family detached lots in towns that opt out, the same measure in every policy. Fee and parking results fall faster than that share, because large cities hold far more of all homes than of detached lots.";
+export function optOutShareExample(f: Pick<LeversFile, "blocks">): { scenario: "fee_benchmark" | "parking_benchmark"; low: number; high: number }[] | null {
+  const out: { scenario: "fee_benchmark" | "parking_benchmark"; low: number; high: number }[] = [];
+  for (const scenario of ["fee_benchmark", "parking_benchmark"] as const) {
+    const base = (f.blocks.official_current?.[scenario]?.state.added_five_year.typical?.q as Q | undefined)?.[1];
+    const falls = (["no_floor", "floor"] as const).flatMap((m) => [1, 2, 3].map((sd) => (f.blocks[`f5_opt_${m}_0p25_s${sd}_current`]?.[scenario]?.state.added_five_year.typical?.q as Q | undefined)?.[1]));
+    if (!base || falls.some((x) => x === undefined)) return null;
+    const pc = falls.map((x) => 1 - x! / base);
+    out.push({ scenario, low: Math.min(...pc), high: Math.max(...pc) });
+  }
+  return out;
+}
+
+/**
+ * D-396 M2: for an opt-out result, the area in view's median added homes at the three selection seeds (seed 1 shown),
+ * and the area's largest town when the shown seed's choice opted it out. Null without an opt-out or a seed missing.
+ */
+export function optOutView(f: LeversFile, r: Resolved, geo: Geo): { p50: number[]; largestOut: string | null } | null {
+  if (r.kind !== "exact" || !r.seedSpread) return null;
+  const at = (id: string): number | null => {
+    const b = f.blocks[id]?.[r.scenario];
+    if (!b) return null;
+    const c = geo.kind === "state" || !geo.id ? b.state.added_five_year.typical : geo.kind === "county" ? b.counties[geo.id] : b.districts[geo.kind]?.[geo.id]?.added;
+    return c ? (c.q as Q)[1] : null;
+  };
+  const p50 = r.seedSpread.runs.map(at);
+  if (p50.some((x) => x === null)) return null;
+  const t = f.opt_out_towns;
+  const town = !t ? null : geo.kind === "state" || !geo.id ? t.largest.state : t.largest[geo.kind][geo.id] ?? null;
+  return { p50: p50 as number[], largestOut: town && t!.opted_out[r.run]?.includes(town.muni) ? town.name : null };
 }
 
 /**

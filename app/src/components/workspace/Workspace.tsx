@@ -28,7 +28,7 @@ import {
   GEO_KINDS, POLICIES_BY_STATE, citeSource, forecastFor, geoName, historyFor, parseView, plainText, triple, viewQuery,
   type Cite, type Geo, type GeoKind, type HistoryFile, type PolicyId, type Q, type View, type WorkspaceFile,
 } from "../../../lib/workspace.ts";
-import { leversQuery, overlayWorkspace, parseLevers, resolveLevers, resultLabel, type LeversFile, type Resolved, type Settings } from "../../../lib/levers.ts";
+import { evidenceLabels, leversQuery, overlayWorkspace, parseLevers, resolveLevers, resultLabel, type LeversFile, type Resolved, type Settings } from "../../../lib/levers.ts";
 import { MEDIANS_NOTE, answerLine, confidencePlain, workspaceCaveats } from "../../../lib/results.ts";
 import { bustCoverage, lowerEstimates, parseDisplayFigures, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
 import { BustCoverage, LowerEstimates } from "./RangeContext.tsx";
@@ -426,13 +426,14 @@ export function Workspace() {
           {choice && <p>Effect in {name}{yoursTag}: {st === "PA" && reach ? <>{unreached(policyLabel ?? "the bill")}.</> : <>{st === "PA"
             ? fig(forecast?.addedFive ?? null, `added homes under ${policyLabel}`)
             : nhFig?.added ? qText(nhFig.added) : <span className="ws-na">{NOT_AVAILABLE}</span>} over five years, relative to current law.</>}</p>}
-          <LeverPanel f={lv} policy={view.policy} policyLabel={policyLabel} user={user} onChange={setUser} onReset={reset} resolved={resolved} areaName={name} available={st === "PA"} />
+          <LeverPanel f={lv} policy={view.policy} policyLabel={policyLabel} user={user} onChange={setUser} onReset={reset} resolved={resolved} areaName={name} available={st === "PA"} geo={view.geo} />
           <PanelSources panel="policy" lines={[read(src.levers)]} />
         </section>
 
         <section className="ws-card ws-res" aria-labelledby="ws-res-title">
           <h2 id="ws-res-title" className="ws-h2">Results for {name}{policyLabel ? `: ${policyLabel}${yoursTag}` : ""}</h2>
           {yours && badge}
+          {yours && evidenceLabels(view.policy, user).length > 0 && <p className="ws-caveat" data-evidence-label="1">Evidence for your changes: {evidenceLabels(view.policy, user).join("; ")}.</p>}
           <Results answers={answers} choice={choice} policyLabel={policyLabel} kind={resolved.kind} forecast={forecast} w={st === "PA" ? wsE : null}
             economy={view.economy} area={name} years={fy} lots={lots} byEconomy={byEconomy} compare={compare} compareOptions={compareOptions} compareId={cmpId} onCompare={setCmp}
             accuracy={acc} district={district} scopeNote={view.geo.kind === "state" ? null : "This area's figure is its share of the statewide run (by county; districts split by where homes were built)."} f5={f5r} />

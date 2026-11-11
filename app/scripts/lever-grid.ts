@@ -99,17 +99,16 @@ export const F5_GRID: GridRun[] = [
   ...[4, 5, 6].map((n) => ({ id: `f5_single_stair_${n}`, flags: ["--single-stair", `pa_whatif_${n}`] })),
   ...["rail", "10", "20", "30"].map((x) => ({ id: `f5_tod_stops_${x}`, flags: ["--tod-stops", x] })),
   ...[0, 10000, 25000, 75000, 100000].map((x) => ({ id: `f5_fee_amount_${x}`, flags: ["--set", `fee_baseline_per_unit_usd=${x}`] })),
-  // D-388 opt_out: full runs at shares 0.25, 0.5 and 0.7, with and without a floor, each at the three selection seeds
-  // (required: their spread is shown beside the result); share 0 is no opt-out (checked)
-  ...OPT_BASES.flatMap(({ base, flags }) => (["no-floor", "floor"] as const).flatMap((m) => [0.25, 0.5, 0.7].flatMap((x) => [1, 2, 3].map((sd) => ({
+  // D-388 opt_out: full runs at every stored share, with and without a floor, each at the three selection seeds
+  // (required: their spread is shown beside the result); share 0 is no opt-out (checked). D-396 M2: 0.125 and 0.375
+  // are stored shares too (the slider snaps to the stored shares; no straight line), so they run at all three seeds.
+  ...OPT_BASES.flatMap(({ base, flags }) => (["no-floor", "floor"] as const).flatMap((m) => [0.125, 0.25, 0.375, 0.5, 0.7].flatMap((x) => [1, 2, 3].map((sd) => ({
     id: `f5_opt_${tag(m)}_${tag(x)}_s${sd}_${base}`, flags: [...flags, "--opt-out", m, "--opt-out-share", String(x), "--opt-out-seed", String(sd)] }))))),
 ];
 export const F5_HELD_OUT: GridRun[] = [
   ...process4.flatMap(({ base, flags }) => [0.6, 0.875].map((o) => ({ id: `f5_hearing_${tag(o)}_${base}`, flags: [...flags, "--by-right", "hearing", "--relief-odds", String(o)], heldOut: true }))),
   ...process4.map(({ base, flags }) => ({ id: `f5_local_review_0p035_${base}`, flags: [...flags, "--design-standards", "local_review", "--design-premium", "0.035"], heldOut: true })),
   ...[37500, 62500, 87500].map((x) => ({ id: `f5_fee_amount_${x}`, flags: ["--set", `fee_baseline_per_unit_usd=${x}`], heldOut: true })),
-  ...OPT_BASES.flatMap(({ base, flags }) => (["no-floor", "floor"] as const).flatMap((m) => [0.125, 0.375].map((x) => ({
-    id: `f5_opt_${tag(m)}_${tag(x)}_s1_${base}`, flags: [...flags, "--opt-out", m, "--opt-out-share", String(x), "--opt-out-seed", "1"], heldOut: true })))),
 ];
 /** D-387 check-only runs (tools/d387-checks.ts): not settings the app offers, so not in levers.json. */
 export const CHECK_RUNS: GridRun[] = [

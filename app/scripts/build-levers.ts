@@ -27,7 +27,7 @@ import { parseAnswers, type Economy } from "../lib/answers.ts";
 import { ALL_RUNS, F5_GRID, F5_HELD_OUT, GRID, HELD_OUT, OFFICIAL, ROOT, commandOf, runFile, type GridRun } from "./lever-grid.ts";
 import { pointer } from "./build-workspace.ts";
 import { assertNoMaskedBundles } from "./no-inspection-check.ts";
-import { LEVER_RUN_SETTINGS, interpolate, type LeverBlock, type LeversFile, type LeverCite, type Q } from "../lib/levers.ts";
+import { LEVER_RUN_SETTINGS, interpolate, type LeverBlock, type LeversFile, type LeverCite, type Q, type Settings } from "../lib/levers.ts";
 
 const OUT = join(ROOT, "app", "public", "bundles", "pa", "levers.json");
 const ECON: Economy[] = ["typical", "expansion", "downturn"];
@@ -38,7 +38,9 @@ const triple = (v: unknown): Q => { const o = v as { p10: number; p50: number; p
 /** Scenarios each run family's lever acts on (the official current-law run carries every benchmark). */
 function scenariosOf(r: GridRun): string[] {
   if (r.id.startsWith("f5_")) return f5ScenariosOf(r.id);
-  if (r.id === "official_current") return ["missing_middle_benchmark", "fee_benchmark", "fee_companion_documented_fees", "tod_benchmark"];
+  // D-396 C1: the current-law run's parking and ADU benchmarks too, so the opt-out and reach runs on those scenarios
+  // have their official anchor (share 0) in the same run settings rather than a parking-cap or reach run
+  if (r.id === "official_current") return ["missing_middle_benchmark", "fee_benchmark", "fee_companion_documented_fees", "tod_benchmark", "parking_benchmark", "adu_benchmark"];
   if (r.id.startsWith("mm_") || r.id === "official_hb2185") return ["missing_middle_benchmark"];
   if (r.id.startsWith("fee_cut_")) return ["fee_benchmark", "fee_companion_documented_fees"];
   if (r.id.startsWith("tod_")) return ["tod_benchmark"];
@@ -207,9 +209,41 @@ export function buildLevers(outputsDir: string, opts: { checkPublished?: boolean
     official: OFFICIAL.map((r) => r.id),
     runs, blocks,
     emulator: {},
+    opt_out_towns: optOutTowns(docs),
   };
   file.emulator = emulatorError(file);
   return file;
+}
+
+/**
+ * D-396 M2: each area's largest town (2020 population, data/frozen/census_cousub_reach; districts from the funnel's
+ * municipality list) and, per opt-out run, which of those towns the run's seeded choice opted out, so the screen can say
+ * when the area's largest town is out in the seed shown.
+ */
+function optOutTowns(docs: Record<string, Json>): NonNullable<LeversFile["opt_out_towns"]> {
+  const [head, ...lines] = readFileSync(join(ROOT, "data/frozen/census_cousub_reach/cousub_reach_pa.csv"), "utf8").trim().split("\n");
+  const cols = head!.split(",");
+  const rows = lines.map((l) => { const x = l.split(","); return Object.fromEntries(cols.map((c, i) => [c, x[i]!])) as Record<string, string>; });
+  const pop = new Map<string, number>(), name = new Map<string, string>(), muniOf = new Map<string, string>();
+  for (const r of rows) { pop.set(r.muni!, (pop.get(r.muni!) ?? 0) + Number(r.pop_2020)); name.set(r.muni!, r.name!); muniOf.set(r.geoid!, r.muni!); }
+  const fi = JSON.parse(readFileSync(join(ROOT, "app/public/bundles/pa/funnel_geo/index.json"), "utf8")) as { areas: { municipality: { id: string; county: string; house: string[]; senate: string[] }[] } };
+  const largest: NonNullable<LeversFile["opt_out_towns"]>["largest"] = { state: null, county: {}, house: {}, senate: {} };
+  const better = (cur: { muni: string } | null | undefined, m: string) => !cur || (pop.get(m) ?? 0) > (pop.get(cur.muni) ?? 0) || ((pop.get(m) ?? 0) === (pop.get(cur.muni) ?? 0) && m < cur.muni);
+  const town = (m: string) => ({ muni: m, name: name.get(m)! });
+  for (const e of fi.areas.municipality) {
+    const m = muniOf.get(e.id);
+    if (!m) continue;
+    if (better(largest.state, m)) largest.state = town(m);
+    if (better(largest.county[e.county], m)) largest.county[e.county] = town(m);
+    for (const ch of ["house", "senate"] as const) for (const d of e[ch]) if (better(largest[ch][d], m)) largest[ch][d] = town(m);
+  }
+  const watch = new Set([largest.state!.muni, ...(["county", "house", "senate"] as const).flatMap((k) => Object.values(largest[k]).map((t) => t.muni))]);
+  const opted_out: Record<string, string[]> = {};
+  for (const [id, d] of Object.entries(docs)) {
+    const list = ((d.excluded_places as Json | undefined)?.opt_out as Json | undefined)?.opted_out_municipalities as string[] | undefined;
+    if (list) opted_out[id] = list.filter((m) => watch.has(m)).sort();
+  }
+  return { source: "data/frozen/census_cousub_reach/cousub_reach_pa.csv (2020 population) and bundles/pa/funnel_geo/index.json (districts); each opt-out run's excluded_places.opt_out.opted_out_municipalities", largest, opted_out };
 }
 
 /** Held-out error of the straight-line estimate, per lever (recomputed by R14 levers_problems). */
@@ -220,9 +254,11 @@ export function emulatorError(f: Pick<LeversFile, "runs" | "blocks" | "held_out"
     // D-387: the F5 sliders (fee level, hearing odds, review premium) interpolate at the held-out run's other settings.
     const f5 = (["opt_out_share", "relief_odds", "design_premium", "fee_amount"].map((k) => [k, (rec.settings as Record<string, number>)[k]]).find(([, v]) => typeof v === "number") as [string, number] | undefined);
     const [lever, value] = f5 ?? Object.entries(rec.settings).find(([k]) => ["fee_cut", "tod_radius", "adu_min_size"].includes(k))! as [string, number];
-    const base = f5 ? Object.fromEntries(Object.entries(rec.settings).filter(([k]) => k !== lever)) : undefined;
+    // D-396 M1: the same pinned base as the app: the held-out run's own settings without the slider (lib/levers.ts
+    // interpolate pins every other F5 key at official)
+    const base = Object.fromEntries(Object.entries(rec.settings).filter(([k]) => k !== lever)) as Settings;
     for (const [scen, full] of Object.entries(f.blocks[h]!)) {
-      const est = interpolate(f, lever, value, scen, { gridOnly: true, ...(base ? { base } : {}) });
+      const est = interpolate(f, lever, value, scen, { gridOnly: true, base });
       if (!est) throw new Error(`${h}: no grid runs on both sides of ${lever}=${value}`);
       const fq = full.state.added_five_year.typical!.q as Q;
       const eq = est.state as Q;

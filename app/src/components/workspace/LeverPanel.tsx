@@ -10,18 +10,21 @@
  */
 import { formatCount } from "../../../lib/stats.ts";
 import {
-  LEVER_GROUPS, OPTIONS, POLICY_LEVERS, SEPARATE_LINES, commandFor, effectiveSettings, ledger, separateLines, settingText,
+  LEVER_GROUPS, OPTIONS, OPT_SHARE_DEFINITION, POLICY_LEVERS, SEPARATE_LINES, commandFor, effectiveSettings, ledger, optOutShareExample, optOutView, separateLines, settingText,
   type LeverId, type LeversFile, type Resolved, type Settings,
 } from "../../../lib/levers.ts";
-import type { PolicyId } from "../../../lib/workspace.ts";
+import type { Geo, PolicyId } from "../../../lib/workspace.ts";
 import { useState } from "react";
 import { PanelSources } from "./Sources.tsx";
 
 const pct1 = (x: number) => `${(Math.abs(x) * 100).toFixed(1)}%`;
 
-export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, resolved, areaName, available }: {
+/** D-396 M4: shown with any opt-out result in a district view. */
+export const OPT_DISTRICT_NOTE = "District ranges are narrower here because the E-181 spread is not applied in counties with towns that opt out (what-if setting).";
+
+export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, resolved, areaName, available, geo }: {
   f: LeversFile; policy: PolicyId; policyLabel: string | null; user: Settings; onChange: (s: Settings) => void; onReset: () => void;
-  resolved: Resolved; areaName: string; available: boolean;
+  resolved: Resolved; areaName: string; available: boolean; geo: Geo;
 }) {
   const [full, setFull] = useState(false);
   const p = POLICY_LEVERS[policy];
@@ -31,6 +34,8 @@ export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, re
   const own = new Set(p?.levers ?? []);
   const cmd = commandFor(policy, user);
   const err = resolved.kind === "approximate" ? resolved.error : null;
+  const opt = optOutView(f, resolved, geo);
+  const example = p && (p.family === "fee" || p.family === "parking") ? optOutShareExample(f) : null;
   return (
     <div className="ws-levers">
       {!available ? <p className="ws-note">Live levers: not available for New Hampshire yet (stored full runs exist for Pennsylvania only).</p>
@@ -53,20 +58,27 @@ export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, re
                     <span className="ws-lever-name" id={`lv-${d.id}`}>{d.label}</span>
                     <span className="ws-lever-val">{settingText(c.lever, v)}{changed ? " (yours)" : " (official)"}</span>
                   </div>
-                  {c.kind === "slider"
+                  {c.kind === "slider" && c.stops
+                    // D-396 M2: snaps to the stored settings (each a full run); no straight line between them
+                    ? <input type="range" aria-labelledby={`lv-${d.id}`} aria-valuetext={settingText(c.lever, v)} min={0} max={c.stops.length - 1} step={1}
+                      value={Math.max(0, c.stops.findIndex((x) => Math.abs(x - Number(v)) < 1e-9))} onChange={(e) => set(c.lever, c.stops![Number(e.target.value)])} data-stops={c.stops.join(" ")} />
+                    : c.kind === "slider"
                     ? <input type="range" aria-labelledby={`lv-${d.id}`} aria-valuetext={settingText(c.lever, v)} min={c.min} max={c.max} step={c.step} value={Number(v)} onChange={(e) => set(c.lever, Number(e.target.value))} />
                     : <div role="radiogroup" aria-labelledby={`lv-${d.id}`} className="ws-lever-choices">
                       {c.options.filter((o) => !o.only || o.only.includes(policy)).map((o) => <label key={o.value}><input type="radio" name={`lv-${d.id}`} value={o.value} checked={v === o.value} onChange={() => set(c.lever, o.value)} /> {o.label}</label>)}
                     </div>}
                   <p className="ws-note">{d.plain} Official: {settingText(c.lever, off)} ({d.source}). Evidence: {d.evidence}.</p>
                   {d.caveat && <p className="ws-caveat" data-lever-caveat={c.lever}>{d.caveat}</p>}
+                  {c.lever === "opt_out_share" && example && <p className="ws-caveat" data-opt-share-note="1">{OPT_SHARE_DEFINITION} For example, at a 25% share the statewide fee result falls by {example.map((x) => `${Math.round(x.low * 100)}% to ${Math.round(x.high * 100)}%${x.scenario === "fee_benchmark" ? "" : " for parking"}`).join(" and ")} (both opt-out forms, three choices of towns).</p>}
                 </div>
               );
             })}
           </fieldset>
           <div className="ws-lever-result" aria-live="polite" data-result-kind={resolved.kind}>
             {resolved.kind === "official" && <p className="ws-note">Every figure is official: the published run, no setting changed.</p>}
-            {resolved.kind === "exact" && resolved.seedSpread && <p className="ws-note" data-seed-spread="1">Which towns opt out is one seeded choice. Across three such choices the statewide central estimate is {resolved.seedSpread.p50.map((x) => formatCount(x)).join(", ")} homes (the first is shown).</p>}
+            {opt && <p className="ws-note" data-seed-spread="1">Which towns opt out is one seeded choice. Across three such choices the central estimate for {areaName} is {opt.p50.map((x) => formatCount(x)).join(", ")} homes (the first is shown).</p>}
+            {opt?.largestOut && <p className="ws-caveat" data-largest-out="1">In the choice of towns shown, {areaName}'s largest town, {opt.largestOut}, opts out.</p>}
+            {opt && (geo.kind === "house" || geo.kind === "senate") && <p className="ws-note" data-opt-district="1">{OPT_DISTRICT_NOTE}</p>}
             {resolved.kind === "exact" && <p>Your settings match a stored full model run (run {f.runs[resolved.run]!.run_id}, {formatCount(f.draws)} simulated futures). Figures marked "your assumptions" below come from it: an untested combination, so no confidence grade is given.</p>}
             {resolved.kind === "approximate" && <>
               <p><strong>Approximate.</strong> No stored full run at exactly {settingText(resolved.lever, resolved.value)}; the figures are a straight line between the full runs at {resolved.nearest.map((n) => settingText(resolved.lever, n.value)).join(" and ")}.</p>

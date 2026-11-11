@@ -9,7 +9,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { F5_OFFICIAL, LEVER_RUN_SETTINGS, PROCESS_DETACHED, commandFor, resolveLevers, separateLines, type LeversFile, type Q, type Settings } from "../../app/lib/levers.ts";
+import { F5_OFFICIAL, LEVER_RUN_SETTINGS, POLICY_LEVERS, PROCESS_DETACHED, commandFor, effectiveSettings, resolveLevers, separateLines, type LeversFile, type Q, type Settings } from "../../app/lib/levers.ts";
 import { ALL_RUNS, CHECK_RUNS, F5_GRID, F5_HELD_OUT } from "../../app/scripts/lever-grid.ts";
 
 const RUNS = process.env.GLASSBOX_LEVER_RUNS;
@@ -90,4 +90,87 @@ test("the reproduce command carries each lever's flag only away from official", 
   assert.match(commandFor("fees", { fee_amount: 75000 })!, /--set fee_baseline_per_unit_usd=75000/);
   assert.doesNotMatch(commandFor("fees", { fee_amount: F5_OFFICIAL.fee_amount })!, /fee_baseline/);
   assert.match(commandFor("middle", { opt_out: "no_floor", opt_out_share: 0.5 })!, /--opt-out no-floor --opt-out-share 0.5 --opt-out-seed 1/);
+});
+
+test("D-396 C1: every slider's straight line is anchored on its own runs only (other F5 keys at the policy's settings)", { skip }, async () => {
+  const f = await lv();
+  // the reviewer's case: a fee cut of 0.55 once took an opt-out run as its lower anchor (4,521)
+  const r = resolveLevers(f, "fees", { fee_cut: 0.55 });
+  assert.equal(r.kind, "approximate");
+  if (r.kind === "approximate") {
+    assert.deepEqual(r.estimate.between, ["official_current", "fee_cut_75"]);
+    assert.notEqual(Math.round(r.estimate.state[1]), 4521);
+  }
+  const sliders: Partial<Record<keyof Settings, number[]>> = {};
+  for (const id of f.grid) for (const k of ["fee_cut", "tod_radius", "adu_min_size", "fee_amount", "relief_odds", "design_premium"] as const) {
+    const v = (f.runs[id]!.settings as Record<string, unknown>)[k];
+    if (typeof v === "number") (sliders[k] ??= []).push(v);
+  }
+  let seen = 0;
+  for (const [policy, p] of Object.entries(POLICY_LEVERS)) for (const [k, vs] of Object.entries(sliders) as [keyof Settings, number[]][]) {
+    if (!p!.levers.includes(k)) continue;
+    const u = [...new Set(vs)].sort((x, y) => x - y);
+    const extra: Settings = k === "relief_odds" ? { by_right: "hearing" } : k === "design_premium" ? { design_standards: "local_review" } : {};
+    for (let i = 0; i + 1 < u.length; i++) {
+      const res = resolveLevers(f, policy as never, { ...extra, adu_types: "detached", [k]: (u[i]! + u[i + 1]!) / 2 } as Settings);
+      if (res.kind !== "approximate") continue;
+      seen++;
+      const want = effectiveSettings(policy as never, { ...extra, adu_types: "detached" } as Settings) as Record<string, unknown>;
+      for (const id of res.estimate.between) {
+        const rec = f.runs[id]!.settings as Record<string, unknown>;
+        for (const [key, off] of Object.entries(F5_OFFICIAL)) {
+          if (key === k) continue;
+          if ((key === "opt_out_share" || key === "opt_out_seed") && (rec.opt_out ?? "none") === "none") continue;
+          if (key === "relief_odds" && (rec.by_right ?? "by_right") !== "hearing") continue;
+          if (key === "design_premium" && (rec.design_standards ?? "objective") !== "local_review") continue;
+          assert.equal(rec[key] ?? off, want[key] ?? off, `${policy} ${k}: anchor ${id} has ${key} ${String(rec[key])}`);
+        }
+        assert.ok(f.grid.includes(id), `${id} is a grid run`);
+      }
+    }
+  }
+  assert.ok(seen > 10, `straight-line results checked: ${seen}`);
+});
+
+test("D-396 M1: the app's emulator gate uses the pinned base and agrees with the checks tool", { skip }, async () => {
+  const f = await lv();
+  const checks = JSON.parse(readFileSync(join(import.meta.dirname, "..", "..", "validation", "d387", "checks.json"), "utf8")) as {
+    results: { lever: string; check: string; pass: boolean }[]; emulator: { lever: string; scenario: string; held_out: string; between: [string, string] }[];
+  };
+  for (const lever of ["fee_amount", "relief_odds", "design_premium"]) {
+    const tool = checks.results.find((x) => x.lever === lever && /emulator thresholds/.test(x.check))!;
+    assert.equal((f.emulator[lever] as { thresholds_pass?: boolean }).thresholds_pass, tool.pass, lever);
+  }
+  // where both measure the same held-out setting and scenario, they take the same two anchors
+  let same = 0;
+  for (const e of Object.values(f.emulator)) for (const c of e.checks) {
+    const t = checks.emulator.find((x) => x.lever === e.lever && x.held_out === c.run && x.scenario === c.scenario);
+    if (t) { assert.deepEqual(c.between, t.between, `${c.run} ${c.scenario}`); same++; }
+  }
+  assert.ok(same >= 20, `compared ${same}`);
+});
+
+test("D-396 minor 8: the app's opt-out caveat and evidence label equal the lever file", async () => {
+  const { parse } = await import("yaml");
+  const { LEVER_GROUPS, ASSUMPTION_DRIVEN } = await import("../../app/lib/levers.ts");
+  const y = parse(readFileSync(join(import.meta.dirname, "..", "..", "assumptions", "levers", "opt_out.yaml"), "utf8")) as { disclosure: string; bias: string; bias_reason: string; evidence_label: string };
+  const d = LEVER_GROUPS.find((x) => x.id === "opt_out")!;
+  assert.equal(d.caveat, `${y.disclosure} Bias: ${y.bias}. ${y.bias_reason}`);
+  assert.equal(y.evidence_label, ASSUMPTION_DRIVEN);
+  assert.equal(d.evidence, ASSUMPTION_DRIVEN);
+});
+
+test("D-396 M2: the opt-out share snaps to the stored shares, each stored at three seeds; no straight line", async () => {
+  const { LEVER_GROUPS, OPT_SHARES, parseLevers } = await import("../../app/lib/levers.ts");
+  const c = LEVER_GROUPS.find((x) => x.id === "opt_out_share")!.control!;
+  assert.ok(c.kind === "slider" && c.stops);
+  assert.deepEqual(c.kind === "slider" ? c.stops : null, OPT_SHARES);
+  for (const x of OPT_SHARES) for (const m of ["no_floor", "floor"]) for (const b of ["current", "hb2186", "sb1346", "hb2185"]) for (const sd of [1, 2, 3]) {
+    const id = `f5_opt_${m}_${String(x).replace(".", "p")}_s${sd}_${b}`;
+    assert.ok(F5_GRID.some((r) => r.id === id), id);
+    assert.ok(LEVER_RUN_SETTINGS[id], id);
+  }
+  assert.ok(!F5_HELD_OUT.some((r) => r.id.startsWith("f5_opt_")));
+  assert.deepEqual(parseLevers("?lv=opt_out:floor,opt_out_share:0.3"), { opt_out: "floor" });
+  assert.deepEqual(parseLevers("?lv=opt_out:floor,opt_out_share:0.375"), { opt_out: "floor", opt_out_share: 0.375 });
 });

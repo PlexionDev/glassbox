@@ -19,11 +19,11 @@ import type { AnswersFile, Choice, Economy } from "../answers.ts";
 import { ECONOMY_LABEL } from "../answers.ts";
 import type { AccuracyFile } from "../accuracy.ts";
 import { accuracyFor, caseName, MECHANISM } from "../accuracy.ts";
-import { effectiveSettings, ledger, overlayWorkspace, POLICY_LEVERS, resolveLevers, resultLabel, settingText, type LeversFile, type Resolved, type Settings } from "../levers.ts";
+import { effectiveSettings, evidenceLabels, ledger, overlayWorkspace, POLICY_LEVERS, resolveLevers, resultLabel, settingText, type LeversFile, type Resolved, type Settings } from "../levers.ts";
 import { caveatSet, confidencePlain } from "../results.ts";
 import { E191_NOTE, REACH_READINGS, reachOf, uncertainReachText } from "../scope.ts";
 import { forecastFor, type Cite, type Geo, type HistoryFile, type PolicyId, type WorkspaceFile } from "../workspace.ts";
-import { BASIS_WORDS, OBSERVED_LABEL, STAGE_TEXT, STEP_IDS, STEP_WORDS, pencilsPassed, LENS_NAMES, OUTCOME_WORDS, type BillId, type FunnelArea, type FunnelIndex, type LensArea, type LensIndex, type PencilsArea, type PencilsIndex } from "../funnel.ts";
+import { BASIS_WORDS, OBSERVED_LABEL, STAGE_TEXT, STEP_IDS, STEP_WORDS, pencilsPassed, unlockedNote, LENS_NAMES, OUTCOME_WORDS, type BillId, type FunnelArea, type FunnelIndex, type LotsHomes, type LensArea, type LensIndex, type PencilsArea, type PencilsIndex } from "../funnel.ts";
 import { chartImage, chartPlace, chartSvg, Hh, MB, ML, MR, MT, W, type ChartSpec, type Palette, type Q } from "./chart.ts";
 import { bills, esc, I80, lit, prefix, Reader, year, type Block, type ChartKeyItem, type ChartLabel, type Doc, type N, type Seg } from "./doc.ts";
 import { FISCAL_TEXT, LEVELS, SENSITIVITIES, closureRows, fiscalView, isMiddle, marketValueSchool, signRows, signSentence, type Cell, type FCite, type FiscalBundle, type FiscalView, type Reading } from "../fiscal.ts";
@@ -190,7 +190,9 @@ function bannerSegs(c: Ctx): Seg[] | null {
   if (!c.yours) return null;
   const rows = ledger(c.v.policy, c.v.user);
   const val = (s: string): Seg => (/\d/.test(s) ? lit("setting", s) : s);
-  return [`${resultLabel(c.resolved)}. Changed from official: `, ...rows.flatMap((x, i): Seg[] => [i ? "; " : "", `${x.label}, from `, val(x.from), " to ", val(x.to)]), ". Official figures are one click away in the workspace."];
+  // D-396 minor 7: the changed levers' evidence labels beside the result, as on screen
+  const labels = evidenceLabels(c.v.policy, c.v.user);
+  return [`${resultLabel(c.resolved)}. Changed from official: `, ...rows.flatMap((x, i): Seg[] => [i ? "; " : "", `${x.label}, from `, val(x.from), " to ", val(x.to)]), ". ", ...(labels.length ? [`Evidence: ${labels.join("; ")}. `] : []), "Official figures are one click away in the workspace."];
 }
 
 /** Caveats: one short line (linked to the full list) and the full list, each read as stored. */
@@ -395,8 +397,14 @@ function funnelBlocksF5(c: Ctx, f: F5Docs): Block[] {
   const b = byBill.settings.official;
   const tri = (ptr: string): Seg[] => [c.r.n("fa", `${ptr}/p50`), " (", I80, " range ", c.r.n("fa", `${ptr}/p10`), " to ", c.r.n("fa", `${ptr}/p90`), ")"];
   const none = b.reach === "not_reached";
-  const stage = (label: string, ptr: string): Seg[] => none ? [`${label}: none; the bill does not reach this area.`]
-    : [`${label}: `, ...tri(`${ptr}/homes`), " homes on ", ...tri(`${ptr}/lots`), " lots."];
+  /** "N homes (80% range a to b)", as the screen writes a homes figure */
+  const homesTri = (ptr: string): Seg[] => [c.r.n("fa", `${ptr}/p50`), " homes (", I80, " range ", c.r.n("fa", `${ptr}/p10`), " to ", c.r.n("fa", `${ptr}/p90`), ")"];
+  // D-396 M6: the screen's headline (homes added), then the lots, the gross count where it differs and, under Unlocked,
+  // the note (lib/funnel.ts headlineOf, grossOf, noteOf)
+  const stage = (label: string, ptr: string, x: LotsHomes): Seg[] => none ? [`${label}: none; the bill does not reach this area.`]
+    : [`${label}: `, ...homesTri(`${ptr}/homes`), " added, on ", ...tri(`${ptr}/lots`), " lots",
+      ...(x.homes_gross && JSON.stringify(x.homes_gross) !== JSON.stringify(x.homes) ? ["; ", ...homesTri(`${ptr}/homes_gross`), " in all, including the existing house"] as Seg[] : []),
+      ".", ...(ptr.endsWith("/unlocked") && unlockedNote(x) ? [" ", ...(x.note ? [c.r.q("fa", `${ptr}/note`)] : [unlockedNote(x)!])] as Seg[] : [])];
   const steps: Seg[][] = STEP_IDS.map((id) => {
     const s = b.fits.steps[id];
     const sp = `${base}/fits/steps/${id}`;
@@ -408,14 +416,16 @@ function funnelBlocksF5(c: Ctx, f: F5Docs): Block[] {
   const gate = pencilsPassed(f.pi);
   const pencils: Seg[] = none && pm ? [`${STAGE_TEXT.pencils.label}: none; the bill does not reach this area.`] : pm
     ? [`${STAGE_TEXT.pencils.label}: `, c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p50`), " (", I80, " range ", c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p10`), " to ", c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p90`), "), at today's costs and rents."]
+    // D-396: an area with no municipality in the Building Permits Survey says so, as on screen, never "0 buildings"
+    : f.pa.observed.covered === false ? [`${OBSERVED_LABEL}: not in the Building Permits Survey `, year(c.r, "pi", "/observed/first_year"), " to ", year(c.r, "pi", "/observed/last_year"), ", so there is no count for this area."]
     : [`${OBSERVED_LABEL}: `, c.r.n("pa", "/observed/buildings"), " buildings with two to four homes (", c.r.n("pa", "/observed/homes"), " homes) permitted from ", year(c.r, "pi", "/observed/first_year"), " to ", year(c.r, "pi", "/observed/last_year"),
       ...(gate ? [". The model's test of whether buildings pay passed (", c.r.q("pi", "/registration"), "), but this area has no modelled figure for this stage in the bundle; this observed count stands in its place."] as Seg[]
         : [". The model's own test of whether buildings pay has not passed (", c.r.q("pi", "/registration"), "), so its figure for this stage is not shown; this observed count stands in its place."] as Seg[])];
   const built = none ? null : c.fig(forecast(c)?.addedFive ?? null);
   const builtSegs: Seg[] = none ? [`${STAGE_TEXT.built.label}: none.`] : built ? [`${STAGE_TEXT.built.label}: `, ...range(built), c.yours ? ", under your assumptions." : "."] : [`${STAGE_TEXT.built.label}: `, ...tri(`${base}/likely_built/homes`), " homes."];
   return [h3("From homes allowed to homes likely built"), ...(f.fi.fixture || f.pi.fixture || !!f.li?.fixture ? [p("Test fixture: these funnel and lens figures are synthetic and stand in for the funnel bundle.")] : []), { b: "list", ordered: true, items: [
-    stage(STAGE_TEXT.unlocked.label, `${base}/unlocked`),
-    stage(STAGE_TEXT.fits.label, `${base}/fits`),
+    stage(STAGE_TEXT.unlocked.label, `${base}/unlocked`, b.unlocked),
+    stage(STAGE_TEXT.fits.label, `${base}/fits`, b.fits),
     pencils,
     builtSegs,
   ] }, ...(c.yours ? [p("The first three stages are at the bill's official settings.")] : []), p("What stands between allowed and fits, step by step:"), { b: "list", items: steps }];
