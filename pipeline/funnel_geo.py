@@ -219,6 +219,21 @@ for (const cls of ["rural", "suburban", "urban"]) {
     out.tod_fit_all[cls].push(homesThatFit(all, 4, buildingFitAt(p, d, Math.round(mid[d]))));
   }
 }
+// homes per lot over each class's lots at central values (median and P90 over lots, not the mean), TOD form
+import { homesOnLot, LOT_BINS_ACRES } from "./model/src/lotFit.ts";
+const cmid = Math.round(hz.parameters.find((q) => q.id === "midrise_units_per_building").value);
+out.tod_per_lot = {};
+for (const cls of ["rural", "suburban", "urban"]) {
+  const b = binsForClass(central, cls, 0), bf = buildingFitAt(central, 0, cmid);
+  const pts = [];
+  for (const [k, lo, hi] of LOT_BINS_ACRES) for (let i = 0; i < 400; i++) {
+    const a = Math.exp(Math.log(lo) + ((i + 0.5) * (Math.log(hi) - Math.log(lo))) / 400);
+    pts.push({ a, w: (b[k] ?? 0) / 400, h: homesOnLot(a * 43560, 4, bf).homes });
+  }
+  const q = (xs, p) => { const s = [...xs].sort((x, y) => x.h - y.h), tot = s.reduce((t, x) => t + x.w, 0); let c = 0; for (const x of s) { c += x.w; if (c >= p * tot) return x.h; } return s[s.length - 1].h; };
+  const fitsPts = pts.filter((x) => x.a >= 0.115);
+  out.tod_per_lot[cls] = { unlocked: { p50: q(pts, 0.5), p90: q(pts, 0.9) }, fits: { p50: q(fitsPts, 0.5), p90: q(fitsPts, 0.9) } };
+}
 console.log(JSON.stringify(out));
 """
 
@@ -689,6 +704,8 @@ def compute(base: Base, settings: dict, reading: str = "run", on_area=None, leve
                 if likely is not None and bill in likely:
                     tot = fh_county.get(p["county"])
                     lb = likely[bill][p["county"]]
+                    if tot is not None:  # B5: the county's run figure capped at its Fits added homes, draw by draw
+                        lb = lb.zip_with(lb <= tot, tot)
                     # shared by Fits added homes; in a draw where the county has none, by detached homes (w)
                     wv = base.w(g, noise)
                     share = wv if tot is None else (added_homes(m["f_homes"], m["f_lots"], bill) / tot).zip_with(tot > 0, wv)
@@ -712,6 +729,10 @@ def compute(base: Base, settings: dict, reading: str = "run", on_area=None, leve
                     m = mc if m is None else {k: m[k] + mc[k] for k in mc}
                 if m is None:
                     m = metrics("42001", bill, None)
+                if lv == "county" and likely is not None and bill in likely:
+                    fadd = added_homes(m["f_homes"], m["f_lots"], bill)
+                    lb = likely[bill][aid]
+                    m = m | {"likely_built": lb.zip_with(lb <= fadd, fadd), "likely_built_run": lb}  # B5 cap, and the run's own
                 emit(lv, aid, bill, m, acs[lv][aid], on_area, out)
     return {lv: dict(v) for lv, v in out.items()}
 
@@ -748,6 +769,8 @@ def summarise(m: dict, bill: str, not_reached: bool, brief: bool = False) -> dic
          "fits": {"homes": rng3(added_homes(m["f_homes"], m["f_lots"], bill)), "homes_gross": rng3(m["f_homes"]), "lots": rng3(m["f_lots"])}}
     if "likely_built" in m:
         s["likely_built"] = rng3(m["likely_built"])
+    if "likely_built_run" in m:
+        s["likely_built_run"] = rng3(m["likely_built_run"])
     if not brief:
         sh = area_shares(m)
         s["steps"] = {st: {"removed": rng3(m[f"removed_{st}"]), "share": share3(sh[st])} for st in STEPS}
@@ -780,10 +803,11 @@ URBAN_ROOM_NOTE = ("room on the lot likely runs high in dense urban counties: in
                    "counties (validation/accuracy/e192/dev_reading.json, f5/e192-register; D-391) the model's room share sat above "
                    "measured shares in the 14 urban counties (ADU threshold: 80% range coverage 0.357, median log ratio -0.340; "
                    "0.115 acre: coverage 0.0, median log ratio -0.232); development data, so no value is changed")
-LB_ABOVE_FITS_TOD = ("above the homes that fit on single-family lots here: the TOD benchmark adds homes over all station-area homes "
-                     "(row houses and apartments included), while the funnel counts single-family lots")
-LB_ABOVE_FITS = ("above the homes that fit here: the published HB 2185 run applies the bill in every municipality, while Unlocked and "
-                 "Fits apply section 602(d); freeze-5 runs HB 2185 with its 602(d) reach")
+LB_ABOVE_FITS_TOD = ("the TOD benchmark adds homes over all station-area homes, row houses and apartments included, which sit on "
+                     "lots the funnel's single-family lot base cannot see")
+LB_ABOVE_FITS_OTHER = "the run's homes exceed the homes that fit on the lots the funnel counts here"
+LB_ABOVE_FITS = ("the published HB 2185 run applies the bill in every municipality, while Unlocked and Fits apply section 602(d); "
+                 "freeze-5 runs HB 2185 with its 602(d) reach")
 LOTS_NOTE = "estimated from Census detached homes and county parcel records; the range reflects how well Census counts match parcel records (about 4% typical error)"
 WHY_NOT = {"q7": "HB 2186 and SB 1346 do not require a sewer connection test for an accessory dwelling unit here: lots without public sewer are counted and kept (Part A decision 5)"}
 
@@ -921,13 +945,31 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
                 row["applies"] = False
                 row["why_not_applied"] = WHY_NOT["q7"]
             steps[st] = row
-        lot_src = ptrs(counties, f"outputs/funnel_geo/runs/hb2186/run_42.json#/eligible_lots/counties/{{i}} (run {lot_run['run_id']})") + " x data/frozen/census_cousub_reach/cousub_reach_pa.csv x outputs/funnel_geo/reach_muni.json" + ("; x the single-family-only zoned share" if bill in ("HB 2185", "middle") else "") + ("; x the station-area share (outputs/funnel_geo/tod_shares.json, model/src/tod.ts stationAreas)" if bill == "tod" else "")
+        lot_src = ptrs(counties, f"outputs/funnel_geo/runs/hb2186/run_42.json#/eligible_lots/counties/{{i}} (run {lot_run['run_id']})") + " x data/frozen/census_cousub_reach/cousub_reach_pa.csv x outputs/funnel_geo/reach_muni.json" + ("; x the single-family-only zoned share" if bill in ("HB 2185", "middle") else "") + ("; x the station-area share (outputs/funnel_geo/tod_shares.json, model/src/tod.ts stationAreas); assumed: 4 stories near transit; the benchmark names no height" if bill == "tod" else "")
         out["unlocked"] = lh(r["unlocked"], f"{lot_src}; homes added (homes_gross includes the existing house); lots {LOTS_NOTE}")
         out["fits"] = {**lh(r["fits"], f"{lot_src}; then the six steps below, county rates; homes added (homes_gross includes the existing house)"), "steps": steps}
-        out["likely_built"] = likely(level, aid, bill, r)
-        if out["likely_built"]["homes"]["p50"] > out["fits"]["homes"]["p50"]:
-            out["likely_built"]["source"] += "; " + (LB_ABOVE_FITS_TOD if bill == "tod" else LB_ABOVE_FITS)
-            lb_above.append(f"{level} {aid} {b}")
+        lbk = likely(level, aid, bill, r)
+        fit_h = out["fits"]["homes"]
+        why = LB_ABOVE_FITS_TOD if bill == "tod" else LB_ABOVE_FITS if bill == "HB 2185" else LB_ABOVE_FITS_OTHER
+        if level == "county" and "likely_built_run" in r:
+            run_q = r["likely_built_run"]
+            if r["likely_built"] != run_q:  # capped draw by draw (B5)
+                lbk["homes"] = r["likely_built"]
+                lbk["source"] += f"; capped at the homes that fit here draw by draw: the run's own figure is {run_q['p50']:,} (80% range {run_q['p10']:,} to {run_q['p90']:,}), because " + why
+                lb_above.append(f"{level} {aid} {b}")
+        elif level == "municipality" and bill != "tod":
+            cr = run["county"][aid[:5]][bill]
+            if cr.get("likely_built_run") is not None and cr["likely_built"] != cr["likely_built_run"]:
+                lbk["source"] += "; its county's run figure is capped at the homes that fit, draw by draw, before sharing, because " + why
+                lb_above.append(f"{level} {aid} {b}")
+        else:  # only the run's range exists here: capped quantile by quantile (B5)
+            capped = {q: min(lbk["homes"][q], fit_h[q]) for q in ("p10", "p50", "p90")}
+            if capped != lbk["homes"]:
+                run_q = lbk["homes"]
+                lbk["homes"] = capped
+                lbk["source"] += f"; capped at the homes that fit here: the run's own figure is {run_q['p50']:,} (80% range {run_q['p10']:,} to {run_q['p90']:,}), because " + why
+                lb_above.append(f"{level} {aid} {b}")
+        out["likely_built"] = lbk
         if status == "uncertain":
             a = alt[level][aid][bill]
             out["other_reading"] = {"label": reading_note(base, bill), "unlocked": lh(a["unlocked"], lot_src + "; other reading"),

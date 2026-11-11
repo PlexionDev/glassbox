@@ -298,7 +298,10 @@ def _run_all_checks() -> dict[str, list]:
                 for bill, by_c in likely.items():
                     for c, lb in by_c.items():
                         got = lb_sum.get((bill, c))
-                        if got is None or Collector.differ(got, lb, 1e-6):
+                        a_ = col.areas[("county", c, bill)]
+                        fadd_ = a_["f_homes"] - a_["f_lots"] if bill in ("HB 2185", "middle", "tod") else a_["f_homes"]
+                        capped = lb.zip_with(lb <= fadd_, fadd_)  # B5: parts share the county's capped figure
+                        if got is None or Collector.differ(got, capped, 1e-6):
                             v["likely built shared parts to county"].append(f"{bill} {c}")
                     # Likely built <= Fits added homes in every draw (counties: the run's county draws; municipality
                     # parts take shares of them, so they hold where their county holds)
@@ -495,8 +498,11 @@ def test_likely_built_not_above_fits_added_except_the_labelled_hb2185_areas(chec
         kind, aid, bill = x.split()
         doc = json.loads((ROOT / f"app/public/bundles/pa/funnel_geo/{kind}/{aid}.json").read_text())
         src = doc["bills"][bill]["settings"]["official"]["likely_built"]["source"]
-        assert ("freeze-5 runs HB 2185 with its 602(d) reach" in src) if bill == "hb2185" else ("the TOD benchmark adds homes over all station-area homes" in src)
-        assert bill in ("hb2185", "tod")
+        assert "capped at the homes that fit" in src or "capped at the homes that fit, draw by draw" in src
+        if bill == "hb2185":
+            assert "freeze-5 runs HB 2185 with its 602(d) reach" in src
+        if bill == "tod":
+            assert "the TOD benchmark adds homes over all station-area homes" in src
 
 
 def test_bundle_likely_built_basis_strings_are_pinned():
