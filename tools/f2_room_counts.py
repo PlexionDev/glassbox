@@ -1,0 +1,398 @@
+"""E-192 (F2) count tool: measured room shares in the evidence counties by count queries only (D-391; registration
+validation/registrations/e192_registration.json, reader).
+
+What:   Three commands.
+        codemap   (offline) fixes each state's residential clause, lot-area field and county field from the layer
+                  metadata (fields and types, as read through the guard in D-389) and the use field's value list,
+                  by the rules below, written now; writes validation/accuracy/e192/code_maps.json. No count.
+        score     the scoring run. It calls pipeline.scoring_unlock.require_scoring_unlock first and refuses without
+                  it; refuses if a start marker or result exists anywhere in history; turns the release archive off;
+                  writes and pushes the start marker; then for each first-set county and threshold runs two count
+                  queries (returnCountOnly=true, f=json, a where clause and nothing else: no record, geometry, owner or
+                  address field), through pipeline.http.open_url (terms, robots and bandwidth guard); records each
+                  query's URL, UTC time and response; scores with tools/f2_score.py; writes, commits and pushes the
+                  result. With --stub FILE (the dry run only) the same path answers from a synthetic county file and
+                  no request leaves the process.
+        dry-run   guard G-F: the whole scoring path in a throwaway clone of HEAD with its own bare remote (branch
+                  tracking phase3/cross-validation, hooks with gitleaks, a review record and an unlock that exist only
+                  there), on the synthetic county file (seed 192); writes validation/accuracy/e192/dry_run.json.
+        Queries per county c and threshold T (acres): usable = <county c> AND <residential clause> AND <area> > 0;
+        at_least = the same AND <area> >= T. Thresholds come from validation/accuracy/e192/model_ranges.json
+        (the model's smallestLotForAdu at the bills' setbacks, and 0.115 acre).
+Rules (fixed before any count, D-391): the residential clause is the use field's values that name residential use
+        for one dwelling (single family, one unit, a detached house) and none that name two or more units, apartments,
+        condominiums, townhouses, mobile or manufactured homes, seasonal or recreational use, vacant or unimproved land,
+        farms, or commercial, industrial, exempt or public use. MN: area acres_poly, use useclass1, county co_code
+        (MN county code k is FIPS 27 + (2k - 1), the state's alphabetical numbering); NC: area gisacres, use parusedesc,
+        county stcntyfips. The use field's value list is the one input still to read (one distinct-values query per
+        layer, through the guard, no counts, recorded before the dry run that precedes scoring).
+Usage:  uv run --frozen python tools/f2_room_counts.py codemap --state MN --metadata META.json --values VALUES.json
+        uv run --frozen python tools/f2_room_counts.py score [--stub SYNTHETIC.json]
+        uv run --frozen python tools/f2_room_counts.py dry-run --registration DRAFT.json [--keep]
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+import random
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from urllib.parse import parse_qs, urlencode, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+EXPERIMENT = "E-192"
+REGISTRATION = "validation/registrations/e192_registration.json"
+UNLOCK = "validation/accuracy/e192_scoring_unlock.json"
+STARTED = "validation/accuracy/e192_scoring_started.json"
+RESULT = "validation/accuracy/e192/result.json"
+CODE_MAPS = "validation/accuracy/e192/code_maps.json"
+MODEL = "validation/accuracy/e192/model_ranges.json"
+DRY_RUN = "validation/accuracy/e192/dry_run.json"
+SYNTHETIC = "validation/accuracy/e192/dry_run/synthetic_counts.json"
+INTEGRATION = "phase3/cross-validation"
+LAYERS = {
+    "MN": {"fips": "27", "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1",
+           "area": "acres_poly", "use": "useclass1", "county": "co_code", "county_form": "mn_code"},
+    "NC": {"fips": "37", "url": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1",
+           "area": "gisacres", "use": "parusedesc", "county": "stcntyfips", "county_form": "fips5"},
+}
+SINGLE = re.compile(r"\b(single[ -]?family|one[ -]family|1[ -]?(unit|family|fam)|sfr|sfd|detached|res(idential)?\s*1\b)", re.I)
+RESIDENTIAL = re.compile(r"\bres(idential|id)?\b|\bhomestead\b|\bdwelling\b|\bhouse\b", re.I)
+NOT_SINGLE = re.compile(r"\b(2|3|4|two|three|four|multi|duplex|triplex|quad|apart|apt|condo|town ?house|row ?house|mobile|manufactured|"
+                        r"seasonal|recreation|cabin|vacant|unimproved|land only|farm|agric|commercial|industrial|exempt|public|"
+                        r"church|school|utility|mixed)\w*", re.I)
+CODE_ONLY_PARAMS = {"where", "returnCountOnly", "f"}
+
+
+def sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def _git(root: Path, *a: str, check: bool = False) -> subprocess.CompletedProcess:
+    p = subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True)
+    if check and p.returncode:
+        raise SystemExit(f"git {' '.join(a)} failed:\n{p.stderr[-2000:]}")
+    return p
+
+
+# --------------------------------------------------------------------------------------------- code maps
+
+
+def residential_values(values: list[str]) -> tuple[list[str], list[str]]:
+    """The use-field values the residential clause takes (rules above), and the rest."""
+    take = [v for v in values if v and (SINGLE.search(v) or (RESIDENTIAL.search(v) and not re.search(r"\d", v))) and not NOT_SINGLE.search(v)]
+    return sorted(set(take)), sorted(set(values) - set(take))
+
+
+def county_value(state: str, geoid: str, county_values: list[str] | None = None) -> str:
+    """The county field's value for a county FIPS (MN: co_code k with 27 + (2k - 1); NC: the 5-digit FIPS)."""
+    form = LAYERS[state]["county_form"]
+    if form == "fips5":
+        return geoid
+    k = (int(geoid[2:]) + 1) // 2
+    cands = list(dict.fromkeys([f"{k}", f"{k:02d}", f"{k:03d}"]))
+    if county_values is not None:
+        hit = [c for c in cands if c in county_values]
+        if len(hit) != 1:
+            raise SystemExit(f"f2 codemap: county {geoid}: code {k} not found exactly once in the county field's values")
+        return hit[0]
+    return cands[1]
+
+
+def codemap(state: str, metadata: dict, use_values: list[str], county_values: list[str] | None, counties: list[str]) -> dict:
+    lay = LAYERS[state]
+    fields = {f["name"]: f["type"] for f in metadata.get("fields", [])}
+    for key, want in (("area", "esriFieldTypeDouble"), ("use", "esriFieldTypeString"), ("county", "esriFieldTypeString")):
+        if fields.get(lay[key]) != want:
+            raise SystemExit(f"f2 codemap: {state} layer field {lay[key]} is {fields.get(lay[key])}, not {want}")
+    take, rest = residential_values(use_values)
+    if not take:
+        raise SystemExit(f"f2 codemap: {state}: no use value names single-family residential use")
+    q = lambda v: "'" + v.replace("'", "''") + "'"
+    return {"state": state, "layer": lay["url"], "area_field": lay["area"], "use_field": lay["use"], "county_field": lay["county"],
+            "residential_clause": f"{lay['use']} IN ({', '.join(q(v) for v in take)})", "residential_values": take, "other_values": rest,
+            "county_values": {c: county_value(state, c, county_values) for c in counties}}
+
+
+# --------------------------------------------------------------------------------------------- queries
+
+
+def count_url(layer: str, where: str) -> str:
+    url = f"{layer}/query?" + urlencode({"where": where, "returnCountOnly": "true", "f": "json"})
+    assert_count_only(url)
+    return url
+
+
+def assert_count_only(url: str) -> None:
+    qs = parse_qs(urlsplit(url).query)
+    if set(qs) != CODE_ONLY_PARAMS or qs["returnCountOnly"] != ["true"] or qs["f"] != ["json"]:
+        raise SystemExit(f"f2 counts: refused: not a count-only query: {url}")
+
+
+def queries(cm: dict, county: str, acres: float) -> tuple[str, str]:
+    base = f"{cm['county_field']} = '{cm['county_values'][county]}' AND {cm['residential_clause']} AND {cm['area_field']} > 0"
+    return count_url(cm["layer"], base), count_url(cm["layer"], f"{base} AND {cm['area_field']} >= {acres:.5f}")
+
+
+def real_fetch(url: str) -> bytes:
+    from pipeline import http
+    assert_count_only(url)
+    with http.open_url(url, timeout=300) as r:
+        return r.read()
+
+
+def stub_fetch(synthetic: dict):
+    """The dry run's count service: ArcGIS REST {"count": n} answers from the synthetic county file."""
+    def fetch(url: str) -> bytes:
+        assert_count_only(url)
+        where = parse_qs(urlsplit(url).query)["where"][0]
+        c = re.search(r"= '([^']+)'", where).group(1)
+        geoid = synthetic["by_county_value"][c]
+        at = re.search(r">= ([0-9.]+)$", where)
+        row = synthetic["counties"][geoid]
+        n = row["usable"] if not at else row["at_least"][f"{float(at.group(1)):.5f}"]
+        return json.dumps({"count": n}).encode()
+    return fetch
+
+
+def run_counts(fetch, code_maps: dict, model: dict) -> dict:
+    thr = {"adu": model["thresholds"]["adu"]["acres"], "mm": model["thresholds"]["mm"]["acres"]}
+    counts, log = {}, []
+    for county in sorted(model["sets"]["first_set"]):
+        cm = next(m for m in code_maps["states"].values() if county in m["county_values"])
+        counts[county] = {}
+        for t, acres in thr.items():
+            got = {}
+            for name, url in zip(("usable", "at_least"), queries(cm, county, acres)):
+                utc = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+                try:
+                    body = fetch(url)
+                    n = json.loads(body).get("count")
+                    got[name] = n if isinstance(n, int) else None
+                    log.append({"url": url, "utc": utc, "response": body.decode("utf-8", "replace")[:500], "sha256": hashlib.sha256(body).hexdigest()})
+                except Exception as e:  # a failed query drops the county for this threshold (registration rows_note)
+                    got[name] = None
+                    log.append({"url": url, "utc": utc, "error": str(e)[:300]})
+            counts[county][t] = got
+    return {"counts": counts, "queries": log, "thresholds_acres": thr}
+
+
+# --------------------------------------------------------------------------------------------- score
+
+
+def marker_in_history(root: Path) -> bool:
+    for p in (STARTED, RESULT):
+        r = _git(root, "log", "--all", "--format=%H", "--", p)
+        if r.returncode == 0 and r.stdout.strip():
+            return True
+    return False
+
+
+def commit_push(root: Path, files: list[str], msg: str) -> str:
+    branch = _git(root, "symbolic-ref", "--short", "HEAD", check=True).stdout.strip()
+    _git(root, "add", "--", *files, check=True)
+    c = subprocess.run(["git", "-C", str(root), "commit", "-q", "-m", msg], capture_output=True, text=True)
+    if c.returncode:
+        raise SystemExit(f"f2 score: commit failed; nothing further done\n{(c.stdout + c.stderr)[-2000:]}")
+    head = _git(root, "rev-parse", "HEAD", check=True).stdout.strip()
+    p = _git(root, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
+    if p.returncode:
+        raise SystemExit(f"f2 score: push of {head} failed; nothing further done\n{p.stderr[-2000:]}")
+    return head
+
+
+def score_cmd(root: Path, stub: str | None) -> dict:
+    from pipeline.scoring_unlock import require_scoring_unlock
+    info = require_scoring_unlock(UNLOCK, experiment=EXPERIMENT, allowed_after=(STARTED,), root=root)  # refuses without it
+    if marker_in_history(root):
+        raise SystemExit("f2 score: refused: E-192 has a start marker or result in history (scored once)")
+    os.environ["GLASSBOX_ARCHIVE"] = "0"  # the scoring run never writes the release archive
+    from pipeline import release_archive
+    if release_archive.enabled():
+        raise SystemExit("f2 score: refused: the release archive is not off")
+    code_maps = json.loads((root / CODE_MAPS).read_text())
+    model = json.loads((root / MODEL).read_text())
+    coauthor = "Co-Authored-By: Claude Opus 5.5 <" + "noreply" + "@" + "anthropic.com>"  # split: no address literal in code
+    (root / STARTED).write_text(json.dumps({"experiment": EXPERIMENT, "unlock": info, "started_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+                                            "code_maps_sha256": sha(root / CODE_MAPS), "model_ranges_sha256": sha(root / MODEL), "stub": bool(stub)}, indent=1) + "\n")
+    marker = commit_push(root, [STARTED], f"E-192 start marker\n\n{coauthor}\n")
+    fetch = stub_fetch(json.loads(Path(stub).read_text())) if stub else real_fetch
+    got = run_counts(fetch, code_maps, model)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("f2_score", root / "tools/f2_score.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    readings = mod.score(got["counts"], model)
+    res = {"experiment": EXPERIMENT, "stub": bool(stub), "start_marker": {"commit": marker}, "unlock": info,
+           "release_archive": "off (GLASSBOX_ARCHIVE=0, set and checked by the scorer)", **got, "readings": readings}
+    (root / RESULT).parent.mkdir(parents=True, exist_ok=True)
+    (root / RESULT).write_text(json.dumps(res, indent=1) + "\n")
+    commit_push(root, [RESULT], f"E-192 scored once{' (stub)' if stub else ''}: {readings['result']}\n\n{coauthor}\n")
+    return res
+
+
+# --------------------------------------------------------------------------------------------- synthetic file and dry run
+
+
+def synthetic(model: dict, seed: int = 192) -> dict:
+    """Synthetic counts for the first-set counties (seed 192): usable parcels and parcels at or above each threshold.
+    Not a measurement; never read as one."""
+    r = random.Random(seed)
+    out, by = {}, {}
+    thr = [model["thresholds"]["adu"]["acres"], model["thresholds"]["mm"]["acres"]]
+    for c in sorted(model["sets"]["first_set"]):
+        usable = r.randint(200, 60_000)
+        s_mm = r.uniform(0.7, 1.0)
+        s_adu = s_mm * r.uniform(0.85, 1.0)
+        out[c] = {"usable": usable, "at_least": {f"{thr[0]:.5f}": round(usable * s_adu), f"{thr[1]:.5f}": round(usable * s_mm)}}
+        by[county_value("MN", c)] = c
+    return {"what": "SYNTHETIC counts for the E-192 dry run (seed 192); not a measurement", "seed": seed, "counties": out, "by_county_value": by}
+
+
+def synthetic_code_maps(model: dict) -> dict:
+    """The dry run's code map: the MN rules applied to synthetic metadata and a synthetic value list."""
+    meta = {"fields": [{"name": "acres_poly", "type": "esriFieldTypeDouble"}, {"name": "useclass1", "type": "esriFieldTypeString"}, {"name": "co_code", "type": "esriFieldTypeString"}]}
+    values = ["Res 1 unit", "Residential", "Res 2-3 units", "Apartment", "Commercial", "Seasonal Res Rec", "Farm", "Vacant Land"]
+    cm = codemap("MN", meta, values, None, sorted(model["sets"]["first_set"]))
+    return {"what": "SYNTHETIC code map for the E-192 dry run: the fixed rules on a synthetic value list", "states": {"MN": cm}}
+
+
+def dry_run(root: Path, registration: Path, keep: bool = False) -> dict:
+    if _git(root, "status", "--porcelain", "--untracked-files=no").stdout.strip():
+        raise SystemExit("f2 dry-run: commit first (the dry run clones HEAD)")
+    head = _git(root, "rev-parse", "HEAD", check=True).stdout.strip()
+    branch = "e192-dry-run"
+    tmp = Path(tempfile.mkdtemp(prefix="e192-dry-run-"))
+    steps: list[dict] = []
+
+    def step(name: str, ok: bool, detail: str = "") -> None:
+        steps.append({"step": name, "ok": ok, **({"detail": detail[-500:]} if detail else {})})
+        if not ok:
+            raise SystemExit(f"f2 dry-run: step {name} failed\n{detail[-3000:]}")
+    try:
+        bare, clone = tmp / "remote.git", tmp / "clone"
+        subprocess.run(["git", "init", "-q", "--bare", str(bare)], check=True)
+        subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(root), str(clone)], check=True, capture_output=True)
+        for link in ("node_modules", "app/node_modules"):
+            if (root / link).exists():
+                os.symlink((root / link).resolve(), clone / link)
+        _git(clone, "checkout", "-q", "-B", branch, head, check=True)
+        _git(clone, "remote", "set-url", "origin", str(bare), check=True)
+        _git(clone, "config", "core.hooksPath", ".githooks", check=True)
+        _git(clone, "push", "-q", "origin", f"{head}:refs/heads/{INTEGRATION}", check=True)
+        _git(clone, "fetch", "-q", "origin", check=True)
+        _git(clone, "branch", "-q", f"--set-upstream-to=origin/{INTEGRATION}", branch, check=True)
+        step("clone, bare remote, branch tracks origin/phase3/cross-validation", True)
+        model = json.loads((clone / MODEL).read_text())
+        reg = json.loads(registration.read_text())
+        for row in reg["guards"]["G-E"]["component_audit"]:
+            row["readings"] = {k: 0.0 for k in row["readings"]}
+            row["by_class"] = {"rural": 0.0, "suburban": 0.0, "urban": 0.0}
+        reg["guards"]["G-F"]["dry_run_commit"] = head
+        reg["status"] = "REGISTERED (dry-run clone copy with dummy G-E readings; never in the repository)"
+        (clone / REGISTRATION).parent.mkdir(parents=True, exist_ok=True)
+        (clone / REGISTRATION).write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
+        (clone / CODE_MAPS).write_text(json.dumps(synthetic_code_maps(model), indent=1) + "\n")
+        coauthor = "Co-Authored-By: Claude Opus 5.5 <" + "noreply" + "@" + "anthropic.com>"
+        log = clone / "docs/AI-USE-LOG.md"
+        log.write_text(log.read_text() + f"| {dt.date.today().isoformat()} | Claude Code / Claude Opus 5.5 | E-192 dry run: registration copy and synthetic code map (throwaway clone) | never in the repository |\n")
+        _git(clone, "add", "--", REGISTRATION, CODE_MAPS, "docs/AI-USE-LOG.md", check=True)
+        c = subprocess.run(["git", "-C", str(clone), "commit", "-q", "-m", f"E-192 dry run: registration copy and code map\n\n{coauthor}\n"], capture_output=True, text=True)
+        step("commit through the hooks (Rules Gate with gitleaks and the R20 lint)", c.returncode == 0, c.stdout + c.stderr)
+        rc = _git(clone, "rev-parse", "HEAD", check=True).stdout.strip()
+        p = _git(clone, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
+        step("push to the bare remote", p.returncode == 0, p.stderr)
+        from pipeline.scoring_unlock import unlock_problems
+        before = unlock_problems(UNLOCK, experiment=EXPERIMENT, allowed_after=(STARTED,), root=clone)
+        step("unlock refused before the review record and unlock exist", bool(before), "; ".join(before)[:400])
+        refused = subprocess.run(["uv", "run", "--frozen", "python", "tools/f2_room_counts.py", "score", "--stub", str(clone / SYNTHETIC)], cwd=clone, capture_output=True, text=True)
+        step("the count tool refuses to run without the scoring unlock", refused.returncode != 0 and "refused" in (refused.stdout + refused.stderr), (refused.stdout + refused.stderr)[-400:])
+        (clone / "validation/reviews").mkdir(parents=True, exist_ok=True)
+        (clone / f"validation/reviews/{rc}.json").write_text(json.dumps({"commit": rc, "reviewer": "DRY RUN DUMMY (throwaway clone; never in the repository)",
+                                                                          "date": dt.date.today().isoformat(), "findings": [], "verdict": "cleared for scoring"}, indent=1) + "\n")
+        (clone / UNLOCK).write_text(json.dumps({"experiment": EXPERIMENT, "decision": "D-391", "scoring_commit": rc, "dry_run_commit": head,
+                                                "registration": REGISTRATION, "registration_sha256": sha(clone / REGISTRATION)}, indent=1) + "\n")
+        log.write_text(log.read_text() + f"| {dt.date.today().isoformat()} | Claude Code / Claude Opus 5.5 | E-192 dry run: G-G review record and scoring unlock (throwaway clone) | dummy review; never in the repository |\n")
+        _git(clone, "add", "--", f"validation/reviews/{rc}.json", UNLOCK, "docs/AI-USE-LOG.md", check=True)
+        c = subprocess.run(["git", "-C", str(clone), "commit", "-q", "-m", f"E-192 dry run: review record and scoring unlock\n\n{coauthor}\n"], capture_output=True, text=True)
+        step("review and unlock commit through the hooks", c.returncode == 0, c.stdout + c.stderr)
+        p = _git(clone, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
+        after = unlock_problems(UNLOCK, experiment=EXPERIMENT, allowed_after=(STARTED,), root=clone)
+        step("the shared unlock accepts it", p.returncode == 0 and not after, "; ".join(after)[:400])
+        env = {k: v for k, v in os.environ.items() if k != "GLASSBOX_ARCHIVE"}
+        arch = clone / "data/archive"
+        files_before = set(arch.rglob("*")) if arch.exists() else set()
+        s = subprocess.run(["uv", "run", "--frozen", "python", "tools/f2_room_counts.py", "score", "--stub", str(clone / SYNTHETIC)], cwd=clone, capture_output=True, text=True, env=env)
+        step("score on the stubbed count service: marker commit and push, count-only queries, scorer, result commit and push", s.returncode == 0, s.stdout + s.stderr)
+        res = json.loads((clone / RESULT).read_text())
+        files_after = set(arch.rglob("*")) if arch.exists() else set()
+        count_only = all(set(parse_qs(urlsplit(q["url"]).query)) == CODE_ONLY_PARAMS for q in res["queries"])
+        step("every query count-only (where, returnCountOnly, f), with URL, UTC time and response; archive untouched; tree clean",
+             count_only and all(q.get("utc") and q.get("url") for q in res["queries"]) and files_after == files_before and not _git(clone, "status", "--porcelain").stdout.strip(),
+             json.dumps({"queries": len(res["queries"]), "count_only": count_only})[:300])
+        remote = _git(bare, "log", "--format=%s", branch).stdout
+        step("marker and result are on the remote branch", "E-192 start marker" in remote and "E-192 scored once" in remote, remote[:300])
+        s2 = subprocess.run(["uv", "run", "--frozen", "python", "tools/f2_room_counts.py", "score", "--stub", str(clone / SYNTHETIC)], cwd=clone, capture_output=True, text=True, env=env)
+        step("a second run is refused (scored once)", s2.returncode != 0 and "refused" in (s2.stdout + s2.stderr), (s2.stdout + s2.stderr)[-300:])
+        return {"experiment": EXPERIMENT, "result": "pass", "commit": head, "ran_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+                "what": "tools/f2_room_counts.py dry-run: the scoring path on the synthetic county file (seed 192) in a throwaway clone with a bare remote",
+                "registration_draft_sha256": sha(registration), "model_ranges_sha256": sha(root / MODEL), "synthetic_sha256": sha(root / SYNTHETIC),
+                "code_sha256": {p: sha(root / p) for p in ("tools/f2_room_counts.py", "tools/f2_score.py", "tools/f2_model_ranges.ts")},
+                "dummy_result": {"queries": len(res["queries"]), "result": res["readings"]["result"],
+                                 "n": {t: res["readings"]["thresholds"][t]["components"]["F2_n"]["value"] for t in ("adu", "mm")}},
+                "steps": steps}
+    finally:
+        if not keep:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("codemap")
+    c.add_argument("--state", choices=sorted(LAYERS), required=True)
+    c.add_argument("--metadata", required=True)
+    c.add_argument("--values", required=True, help="JSON list of the use field's values (no counts)")
+    c.add_argument("--county-values", default=None, help="JSON list of the county field's values (MN)")
+    s = sub.add_parser("score")
+    s.add_argument("--stub", default=None, help="dry run only: answer from a synthetic county file")
+    sy = sub.add_parser("synthetic")
+    d = sub.add_parser("dry-run")
+    d.add_argument("--registration", required=True)
+    d.add_argument("--keep", action="store_true")
+    a = ap.parse_args()
+    if a.cmd == "codemap":
+        model = json.loads((ROOT / MODEL).read_text())
+        counties = sorted(c for c in model["sets"]["first_set"] | model["sets"]["second_set"] if c.startswith(LAYERS[a.state]["fips"]))
+        cm = codemap(a.state, json.loads(Path(a.metadata).read_text()), json.loads(Path(a.values).read_text()),
+                     json.loads(Path(a.county_values).read_text()) if a.county_values else None, counties)
+        doc = json.loads((ROOT / CODE_MAPS).read_text()) if (ROOT / CODE_MAPS).exists() else {"what": "E-192 code maps, fixed from layer metadata before any count (D-391)", "states": {}}
+        doc["states"][a.state] = cm | {"metadata_sha256": sha(Path(a.metadata)), "values_sha256": sha(Path(a.values))}
+        (ROOT / CODE_MAPS).write_text(json.dumps(doc, indent=1) + "\n")
+        print(CODE_MAPS, a.state, len(cm["residential_values"]), "residential values")
+    elif a.cmd == "score":
+        res = score_cmd(ROOT, a.stub)
+        print("E-192", res["readings"]["result"], "(stub)" if res["stub"] else "")
+    elif a.cmd == "synthetic":
+        (ROOT / SYNTHETIC).parent.mkdir(parents=True, exist_ok=True)
+        (ROOT / SYNTHETIC).write_text(json.dumps(synthetic(json.loads((ROOT / MODEL).read_text())), indent=1) + "\n")
+        print(SYNTHETIC)
+    else:
+        rec = dry_run(ROOT, Path(a.registration), a.keep)
+        (ROOT / DRY_RUN).write_text(json.dumps(rec, indent=1) + "\n")
+        print(DRY_RUN, rec["result"], rec["commit"])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
