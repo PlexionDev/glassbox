@@ -8,6 +8,7 @@ For the integrator who owns `cli/run.ts`, `app/scripts/lever-grid.ts`, `app/lib/
 | --- | --- |
 | `model/src/aduRules.ts` (new) | Both levers' mechanics, settings, labels and disclosures. Not yet exported from `model/index.ts`. |
 | `model/src/siteInventory.ts` | Lot status `AA` (house plus two ADUs); `AduLotRules`; optional `rules` argument on `aduLedgerCase` and `aduTypesOnOneLedger`. Omitted, the code path is the old one. |
+| `model/src/rng.ts` and its consumers | New distribution type `two_piece_uniform` (sampler, validator in `assumptions.ts`, inverse CDFs in `sobol.ts` and `turbo/src/rebuild/market.ts`, range in `rentPrice.ts`, median in `pipeline/input_medians.py`); existing types' draws unchanged (tested). |
 | `assumptions/levers/adu_rules.yaml` (new) | `f4_second_adu_relative_rate`, `f4_ca_second_unit_share`, `f4_owner_rule_adopting_share`, `f4_owner_rule_owner_lot_drag`. Read only with the flags below. |
 | `tests/model/adu-rules.test.ts`, `tests/model/adu-rules-ledger-frozen.ts` (new) | The register's checks, and the frozen official-settings ledger digests. |
 
@@ -81,7 +82,7 @@ Function-level guard already in `make test`: `tests/model/adu-rules.test.ts` hol
 - `packages/law/model-pin.json`: not re-pinned here (coordinator). At merge: re-pin to the merged model/src hash (`node packages/law/src/cli.ts status`) and accept the four starter-bill goldens (`GLASSBOX_LAW_ACCEPT_GOLDEN=1`); on this branch they differ in `model_code_sha256` only (checked).
 - `validation/input_medians.json`: not regenerated here. `uv run python -m pipeline.input_medians` adds the four parameters inside the indexed list, which shifts the `med/parameters/<n>` pointers cited by `docs/MODEL_AND_ASSUMPTIONS.md` and the generated briefs; after it, run `uv run python -m pipeline.doc_blocks` and `make briefs` (tests/python/test_briefs.py, test_doc_blocks.py). Do it once, after every group's lever file is merged.
 - `validation/vintage_register.json`: regenerated here for the four parameters (`uv run python tools/vintage_register.py`); regenerate again after merging other groups' lever files.
-- Draw medians run above the register's centres (triangular modes): second-ADU rate 0.125 against 0.08, California share 0.127 against 0.1, adopting share 0.563 against 0.55, drag 0.044 against 0; say so beside the setting-2 result.
+- Distribution rule (D-384): for F4 inputs the frozen central is the median of the draws. Every input in `adu_rules.yaml` is a `two_piece_uniform` (half the mass from the low end to the central, half from the central to the high end; `model/src/rng.ts`), so draw medians equal the register's centrals (0.08, 0.1, 0.55, 0) and the ranges are unchanged. Other groups' F4 inputs follow the same rule.
 
 ## 7. Full-run checks for wave 2 (integrator; not run by group H)
 

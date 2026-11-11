@@ -6,8 +6,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { parse } from "yaml";
-import { adoptionIncrement, aduTypesOnOneLedger, runLedger, LOT_STATUSES, validateAssumptions, type AdoptionInputs, type AssumptionFile, type LotAction, type LotCell } from "../../model/index.ts";
+import { adoptionIncrement, aduTypesOnOneLedger, runLedger, LOT_STATUSES, validateAssumptions, makeRng, sample, inverseCdf, drawParameters, type Distribution, type AdoptionInputs, type AssumptionFile, type LotAction, type LotCell } from "../../model/index.ts";
 import {
   ADU_RULES_DISCLOSURE, ADU_RULES_PARAMS, ASSUMPTION_DRIVEN_LABEL, OWNER_RULE_READINGS, aduPerLotIncrement, aduRulesEvidenceLabel, ownerRuleFactor, ownerRuleFactors,
   secondAduAction, secondAduIncrement, secondUnitFactor, secondUnitFactorDraws,
@@ -167,9 +168,10 @@ test("adu_rules.yaml validates and every value and range is the register's (D-37
   for (const q of file.parameters) {
     const reg = [...lever("adu_per_lot").inputs, ...lever("owner_occupancy").inputs].find((x) => x.id === q.id)!;
     assert.equal(q.value, reg.central, q.id);
-    const dist = q.distribution as { min: number; max: number; mode: number };
+    const dist = q.distribution as { type: string; min: number; max: number; median: number };
+    assert.equal(dist.type, "two_piece_uniform", `${q.id}: D-384, for F4 inputs the frozen central is the median of the draws`);
     assert.deepEqual([dist.min, dist.max], reg.range, q.id);
-    assert.equal(dist.mode, reg.central, `${q.id}: the register's centre is the mode`);
+    assert.equal(dist.median, reg.central, q.id);
   }
   // the blocked share stays the existing parameter, with the register's range
   const scen = parse(readFileSync("assumptions/scenarios.yaml", "utf8")) as AssumptionFile;
@@ -201,4 +203,44 @@ test("secondUnitFactorDraws reads the levers' draws", () => {
   const p = new Map([["f4_second_adu_relative_rate", Float64Array.from([0.02, 0.08, 0.3])], ["f4_ca_second_unit_share", Float64Array.from([0, 0.1, 0.3])]]);
   assert.deepEqual([...secondUnitFactorDraws(p)], [0.02, 0.08 * 0.9, 0.3 * 0.7]);
   assert.throws(() => secondUnitFactorDraws(new Map()), /no draws/);
+});
+
+// ---------------------------------------------------------------- the two-piece uniform (D-384: F4 centrals are draw medians)
+
+test("two-piece uniform: median exactly the central, bounds held, deterministic by seed, inverse CDF agrees", () => {
+  for (const [lo, m, hi] of [[0.02, 0.08, 0.3], [0, 0.1, 0.3], [0.3, 0.55, 0.85], [0, 0, 0.15]] as const) {
+    const dist: Distribution = { type: "two_piece_uniform", min: lo, median: m, max: hi };
+    const a = makeRng(7), b = makeRng(7), xs: number[] = [];
+    for (let i = 0; i < 20001; i++) {
+      const x = sample(dist, m, a);
+      assert.equal(x, sample(dist, m, b), "same seed, same draw");
+      assert.ok(x >= lo && x <= hi, `${x} outside [${lo}, ${hi}]`);
+      xs.push(x);
+    }
+    xs.sort((p, q) => p - q);
+    assert.ok(Math.abs(xs[10000]! - m) <= 0.01 * (hi - lo), `sample median ${xs[10000]} vs ${m}`);
+    assert.equal(inverseCdf(dist, m, 0.5), m, "the 50th percentile is the central exactly");
+    assert.equal(inverseCdf(dist, m, 0), lo);
+    assert.ok(Math.abs(inverseCdf(dist, m, 0.25) - (lo + m) / 2) < 1e-15 && Math.abs(inverseCdf(dist, m, 0.75) - (m + hi) / 2) < 1e-15);
+    // one uniform per draw: the sampler is the inverse CDF of the generator's next number
+    const r1 = makeRng(11), r2 = makeRng(11);
+    for (let i = 0; i < 100; i++) assert.equal(sample(dist, m, r1), inverseCdf(dist, m, r2()));
+  }
+  const file = parse(readFileSync(ADU_RULES_PARAMS, "utf8")) as AssumptionFile;
+  const draws = drawParameters([file], file.parameters.map((q) => q.id), 4001, 42);
+  for (const q of file.parameters) {
+    const x = [...draws.get(q.id)!].sort((p, r) => p - r);
+    const d = q.distribution as { min: number; max: number };
+    assert.ok(Math.abs(x[2000]! - q.value) <= 0.02 * (d.max - d.min), `${q.id}: draw median ${x[2000]} vs ${q.value}`);
+    assert.ok(x[0]! >= d.min && x.at(-1)! <= d.max);
+  }
+  assert.deepEqual(validateAssumptions({ version: "t", parameters: [{ id: "x", label: "x", value: 0.2, distribution: { type: "two_piece_uniform", min: 0, median: 0.1, max: 0.3 }, units: "u", source: "s", citation: "c", rationale: "r", last_reviewed: "2026-11-10" }] }, "t").length, 1, "value must equal the median");
+  assert.deepEqual(validateAssumptions({ version: "t", parameters: [{ id: "x", label: "x", value: 0.4, distribution: { type: "two_piece_uniform", min: 0, median: 0.4, max: 0.3 }, units: "u", source: "s", citation: "c", rationale: "r", last_reviewed: "2026-11-10" }] }, "t").length, 1, "median within the range");
+});
+
+test("adding the two-piece uniform changes no existing type's draws (digest taken on origin/f5/build's rng.ts)", () => {
+  const dists: [Distribution, number][] = [[{ type: "fixed" }, 3], [{ type: "uniform", min: -1, max: 2 }, 0], [{ type: "triangular", min: 0.29, mode: 0.57, max: 1.2 }, 0.57], [{ type: "normal", mean: 1, sd: 0.3 }, 1], [{ type: "lognormal", median: 0.57, sdlog: 0.55 }, 0.57]];
+  const h = createHash("sha256");
+  for (const [d, v] of dists) { const rng = makeRng(20261110); const a = new Float64Array(2000); for (let i = 0; i < 2000; i++) a[i] = sample(d, v, rng); h.update(Buffer.from(a.buffer)); }
+  assert.equal(h.digest("hex"), "f1e0ce0289f8944a00a3ffc107a38aaf8efacb8f1f043ec9162e8dffcba8e6c3");
 });

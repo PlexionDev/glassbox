@@ -81,6 +81,9 @@ function validateDistribution(d: Distribution | undefined, value: number | undef
       return v >= d.min && v <= d.max ? [] : [`${where}: value ${v} outside [${d.min}, ${d.max}]`];
     case "normal":
       return d.sd > 0 ? [] : [`${where}: normal needs sd > 0`];
+    case "two_piece_uniform":
+      if (!(d.min <= d.median && d.median <= d.max && d.min < d.max)) return [`${where}: two_piece_uniform needs min ≤ median ≤ max and min < max`];
+      return v === d.median ? [] : [`${where}: value ${v} must equal the two-piece uniform's median ${d.median}`];
     default:
       return [`${where}: unknown distribution type '${(d as { type: string }).type}'`];
   }

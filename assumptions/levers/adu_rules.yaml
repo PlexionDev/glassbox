@@ -5,6 +5,9 @@ version: lever-adu-rules-v1
 # assumptions/*.yaml, so no other run changes. Mechanics in model/src/aduRules.ts.
 # Values come from the register (Seattle's 2024 ADU report, the Pennsylvania tracker, the New Hampshire survey, and
 # judgment); none was chosen from a retrocast, an E-series result, a blind test or any other scored validation result.
+# Distribution rule (D-384, coordinator): for F4 inputs the frozen central is the median of the draws. Each input is a
+# two-piece uniform: half the mass uniform from the low end to the central, half from the central to the high end, so
+# the draws' median is exactly the register's central and the range is the register's.
 # The blocked share (adu_owner_rule_blocks_share) and each county's renter share are read from assumptions/scenarios.yaml
 # and the county tables, not repeated here.
 parameters:
@@ -12,7 +15,7 @@ parameters:
   - id: f4_second_adu_relative_rate
     label: "Second ADUs per first ADU, on lots that may hold two"
     value: 0.08
-    distribution: { type: triangular, min: 0.02, mode: 0.08, max: 0.30 }
+    distribution: { type: two_piece_uniform, min: 0.02, median: 0.08, max: 0.30 }
     units: second ADUs per first ADU
     source: >-
       City of Seattle OPCD, 2024 ADU Annual Report (seattle.gov/documents/Departments/OPCD/OngoingInitiatives/
@@ -23,7 +26,7 @@ parameters:
       with more than one DADU): 0.079. Exhibit 4: 18 of 798 ADUs were added to lots that already had one (0.023); 182
       two-ADU lots of the 598 lots without a pre-existing ADU, redevelopment with a new house included (0.304).
     rationale: >-
-      Mode at the ADU-only share (a second ADU without rebuilding the house, the case a PA ADU bill reaches). Low end:
+      Median at the ADU-only share (a second ADU without rebuilding the house, the case a PA ADU bill reaches). Low end:
       second ADUs added later to a lot with one. High end: every two-ADU lot, redevelopment included. Applied as a
       multiple of the first-ADU hazard on lots that hold one ADU. Bias over: Seattle is a strong market.
     evidence: derived
@@ -32,7 +35,7 @@ parameters:
   - id: f4_ca_second_unit_share
     label: "Share of California's per-lot ADU rate already coming from a second unit on the same lot"
     value: 0.1
-    distribution: { type: triangular, min: 0.0, mode: 0.1, max: 0.3 }
+    distribution: { type: two_piece_uniform, min: 0.0, median: 0.1, max: 0.3 }
     units: share
     source: Judgment (assumption-driven label)
     citation: >-
@@ -48,7 +51,7 @@ parameters:
   - id: f4_owner_rule_adopting_share
     label: "Share of single-family lots in towns that would require the owner on site if an ADU bill let them"
     value: 0.55
-    distribution: { type: triangular, min: 0.3, mode: 0.55, max: 0.85 }
+    distribution: { type: two_piece_uniform, min: 0.3, median: 0.55, max: 0.85 }
     units: share of single-family lots
     source: >-
       Two readings that disagree: Pennsylvania tracker (assumptions/local_implementation/42.json; D-109), owner-only
@@ -66,7 +69,7 @@ parameters:
   - id: f4_owner_rule_owner_lot_drag
     label: "Fall in ADU uptake on owner-occupied lots when an owner rule binds future owners"
     value: 0.0
-    distribution: { type: triangular, min: 0.0, mode: 0.0, max: 0.15 }
+    distribution: { type: two_piece_uniform, min: 0.0, median: 0.0, max: 0.15 }
     units: share
     source: Judgment; no published estimate read
     citation: judgment

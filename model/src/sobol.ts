@@ -36,6 +36,8 @@ export function inverseCdf(dist: Distribution, value: number, u: number): number
       const c = (mode - min) / (max - min);
       return u < c ? min + Math.sqrt(u * (max - min) * (mode - min)) : max - Math.sqrt((1 - u) * (max - min) * (max - mode));
     }
+    case "two_piece_uniform": // D-384: as rng.ts sample()
+      return u < 0.5 ? dist.min + (dist.median - dist.min) * (2 * u) : dist.median + (dist.max - dist.median) * (2 * u - 1);
     case "normal": {
       // Standard-normal quantile (normal.ts) scaled to the input: the pooled fee draws (fees_pool_z_*, E-101) and the
       // insurance-trend draw (ins_trend_z, E-136) are normal. u = 0 (probability 2⁻³² per uniform with rng.ts's 32-bit
