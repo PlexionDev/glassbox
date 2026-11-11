@@ -10,7 +10,7 @@ import { drawParameters, validateAssumptions, type AssumptionFile, type Draws } 
 import { roomShareWithSetbacks } from "../../model/src/eligibility.ts";
 import {
   LOT_BINS_ACRES, OFFICIAL_SETBACKS, OFFICIAL_STORIES, SETBACK_SETTINGS, aduSetbacks, binsForClass, buildingFitAt, drawLotFitParameters, geometryAt,
-  homesOnLot, homesThatFit, twoPieceUniform, setbackRoomFactor, setbackRoomFactorDraws, shareAtLeast, smallestLotForAdu, storiesFactor, storiesFactorDraws, storyCostFactor,
+  homesOnLot, homesThatFit, twoPieceUniform, setbackRoomFactor, setbackRoomFactorDraws, shareAtLeast, smallestLotForAdu, storiesFactor, storiesFactorDraws, storyCostFactor, storyCostShare, storyCostShareDraws, homesPerProject,
   type LotGeometry,
 } from "../../model/src/lotFit.ts";
 
@@ -176,13 +176,57 @@ test("max_stories: official factor is exactly 1 in every draw; 4 stories >= 1 >=
   assert.equal(b.rearSetback, 25);
 });
 
-test("storyCostFactor: 1 up to 3 stories; above 3 the premium plus the second stair unless single_stair covers the height", () => {
-  for (const s of [1, 2, 3]) assert.equal(storyCostFactor(s, null, 0.03, 0.095), 1);
-  assert.equal(storyCostFactor(4, null, 0.03, 0.095), 1 + 0.03 + 0.095);
-  assert.equal(storyCostFactor(4, 4, 0.03, 0.095), 1 + 0.03);
-  assert.equal(storyCostFactor(4, 6, 0.03, 0.095), 1 + 0.03);
-  assert.equal(storyCostFactor(5, 4, 0.03, 0.095), 1 + 0.03 + 0.095, "a 4-story single-stair rule does not cover 5 stories");
-  assert.ok(storyCostFactor(4, null, 0.03, 0.095) > storyCostFactor(4, 4, 0.03, 0.095));
+test("storyCostFactor: 1 up to 3 stories; above 3, 1 + s x (premium + second stair), the stair skipped where single_stair covers the height", () => {
+  for (const st of [1, 2, 3]) assert.equal(storyCostFactor(st, null, 0.03, 0.095, 1), 1);
+  assert.equal(storyCostFactor(4, null, 0.03, 0.095, 1), 1 + 0.03 + 0.095);
+  assert.equal(storyCostFactor(4, null, 0.03, 0.095, 0.5), 1 + 0.5 * (0.03 + 0.095));
+  assert.equal(storyCostFactor(4, null, 0.03, 0.095, 0), 1, "no project uses the height: no cost");
+  assert.equal(storyCostFactor(4, 4, 0.03, 0.095, 1), 1 + 0.03);
+  assert.equal(storyCostFactor(4, 6, 0.03, 0.095, 1), 1 + 0.03);
+  assert.equal(storyCostFactor(5, 4, 0.03, 0.095, 1), 1 + 0.03 + 0.095, "a 4-story single-stair rule does not cover 5 stories");
+  assert.ok(storyCostFactor(4, null, 0.03, 0.095, 0.4) > storyCostFactor(4, 4, 0.03, 0.095, 0.4));
+});
+
+test("F1: s, the share of projects that gain homes from a 4th story, by hand on one-bin lots and in [0, 1] across draws", () => {
+  const b = buildingFitAt(CENTRAL, 0, 4);
+  // Every lot 0.25 to 1 acre (10,890 to 43,560 sq ft): coverage gives at least 3,811 sq ft of footprint, 3 stories
+  // already hold the 4 homes allowed, so a 4th story adds none: s = 0.
+  assert.equal(storyCostShare({ b025_1: 1 }, 4, b), 0);
+  // With 6 homes allowed, some 0.115 to 0.25 acre lots gain a home from a 4th story; check s against a direct count.
+  const b6 = buildingFitAt(CENTRAL, 0, 6);
+  const bins = { b0115_025: 1 };
+  let num = 0, den = 0;
+  for (let i = 0; i < 400; i++) {
+    const a = Math.exp(Math.log(0.115) + ((i + 0.5) * (Math.log(0.25) - Math.log(0.115))) / 400) * 43560;
+    const t = homesOnLot(a, 4, b6).homes;
+    if (t < 2) continue;
+    den++;
+    if (t > homesOnLot(a, 3, b6).homes) num++;
+  }
+  assert.ok(num > 0 && num < den);
+  assert.ok(Math.abs(storyCostShare(bins, 4, b6) - num / den) < 1e-12);
+  assert.equal(storyCostShare(bins, 3, b6), 0);
+  for (const cls of CLASSES) {
+    const units = Float64Array.from({ length: 200 }, (_, d) => 2 + (d % 5));
+    for (const v of storyCostShareDraws(DRAWS, cls, 4, units, 200)) assert.ok(v >= 0 && v <= 1);
+    for (const v of storyCostShareDraws(DRAWS, cls, 3, units, 200)) assert.equal(v, 0);
+  }
+});
+
+test("F2: homes per project = min(u x k, maxUnits); never above the building's largest size, equal to u at k = 1", () => {
+  assert.equal(homesPerProject(4, 1, 6), 4);
+  assert.equal(homesPerProject(6, 1.006, 6), 6);
+  assert.equal(homesPerProject(4, 0.85, 6), 4 * 0.85);
+  for (let d = 0; d < 200; d++) {
+    for (const u of [2, 4, 6]) {
+      const b = buildingFitAt(DRAWS, d, u);
+      for (const st of [1, 2, 4]) {
+        const k = storiesFactor(binsForClass(DRAWS, "suburban", d), st, b);
+        const h = homesPerProject(u, k, 6);
+        assert.ok(h <= 6 && h <= u * k + 1e-12 && h >= 0, `draw ${d} u ${u} stories ${st}: ${h}`);
+      }
+    }
+  }
 });
 
 test("every setbacks setting is handled; settings and official values are the register's", () => {

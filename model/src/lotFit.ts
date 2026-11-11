@@ -10,8 +10,10 @@
  *         (2) max_stories: f(stories) = mean over the class's lot-area bins of the homes that fit on a lot,
  *             min(homes per lot, floor(stories x buildable footprint / gross floor area per home)), and the ratio
  *             f(setting) / f(official) that the run applies to homes per project.
- *         (3) storyCostFactor: 1 + fourth-story premium + second-stair share above 3 stories, the stair skipped when the
- *             single_stair setting covers that height; the integrator applies it to hard cost.
+ *         (3) storyCostFactor: 1 + s x (fourth-story premium + second-stair share) above 3 stories, s the share of
+ *             projects that gain homes from the extra height (storyCostShare), the stair skipped when the single_stair
+ *             setting covers that height; the integrator applies it to hard cost. homesPerProject caps u x k at the
+ *             building's largest size.
  * Why:    HB 2186 6305(6) and SB 1346 603.2(h) cap ADU side and rear setbacks at 4 ft; the cap only opens a lot where
  *         an ADU setback is the binding dimension. Height limits decide how many homes a lot holds.
  * Method: Geometry as written in the register. Lot: a rectangle of width w and depth r w. House: a rectangle of
@@ -30,7 +32,7 @@
  *         beside a fixed distribution, and drawLotFitParameters (below) draws it; drawParameters would hold it fixed.
  * Invariants (tested): g = 1 at the official setting; the bill setting gives g = 1 exactly at central values (house
  *         width binds); smaller ADU setbacks never lower g; homes per project non-decreasing in stories and never
- *         above homes per lot; floor area <= stories x lot area x coverage; storyCostFactor(3) = 1.
+ *         above homes per lot; floor area <= stories x lot area x coverage; storyCostFactor(3) = 1; s in [0, 1].
  * Pure: no I/O. Inputs come from assumptions/levers/lot_fit.yaml through drawLotFitParameters (and
  * ss_cost_saving_share from assumptions/levers/single_stair.yaml through drawParameters).
  */
@@ -256,12 +258,52 @@ export function storiesFactorDraws(params: Draws, cls: DensityClass, stories: nu
 }
 
 /**
- * Hard-cost factor for the story limit: 1 at 3 stories or fewer; above 3, 1 + fourth-story structural premium +
- * second-stair and corridor share, the stair skipped when the single_stair setting (stories allowed with one stair,
- * null = off) covers that height.
+ * Homes per project the run uses under a story limit (coordinator ruling F2): u x k, capped at the building's largest
+ * size (the benchmark's maxUnits), so a taller limit never makes a building larger than the scenario allows.
  */
-export function storyCostFactor(stories: number, singleStairStories: number | null, premiumAbove3: number, secondStairShare: number): number {
+export function homesPerProject(u: number, k: number, maxUnits: number): number {
+  return Math.min(u * k, maxUnits);
+}
+
+/**
+ * s, the share of projects that use a height above 3 stories (coordinator ruling F1: a height permission is optional,
+ * so only projects that gain homes from it pay for it): over the class's lots (log-uniform inside each bin), among lots
+ * that hold a 2 to 6 home project at the setting (at least 2 homes), the lot-weighted share where the setting fits more
+ * homes than 3 stories. 0 at 3 stories or fewer.
+ */
+export function storyCostShare(bins: LotBins, stories: number, b: BuildingFit, steps = 400): number {
+  if (stories <= OFFICIAL_STORIES) return 0;
+  let num = 0, den = 0;
+  for (const [k, lo, hi] of LOT_BINS_ACRES) {
+    const n = bins[k] ?? 0;
+    if (!n) continue;
+    for (let i = 0; i < steps; i++) {
+      const a = Math.exp(Math.log(lo) + ((i + 0.5) * (Math.log(hi) - Math.log(lo))) / steps) * SQFT_PER_ACRE;
+      const tall = homesOnLot(a, stories, b).homes;
+      if (tall < 2) continue;
+      den += n / steps;
+      if (tall > homesOnLot(a, OFFICIAL_STORIES, b).homes) num += n / steps;
+    }
+  }
+  return den > 0 ? num / den : 0;
+}
+
+/** s per draw for one density class (homesPerLot[d] is the run's homes per project). */
+export function storyCostShareDraws(params: Draws, cls: DensityClass, stories: number, homesPerLot: ArrayLike<number>, draws: number): Float64Array {
+  const out = new Float64Array(draws);
+  if (stories <= OFFICIAL_STORIES) return out;
+  for (let d = 0; d < draws; d++) out[d] = storyCostShare(binsForClass(params, cls, d), stories, buildingFitAt(params, d, homesPerLot[d]!));
+  return out;
+}
+
+/**
+ * Hard-cost factor for the story limit: 1 at 3 stories or fewer; above 3, 1 + s x (fourth-story structural premium +
+ * second-stair and corridor share), s from storyCostShare, the stair skipped when the single_stair setting (stories
+ * allowed with one stair, null = off) covers that height. The stair share is Pew's share of construction cost, applied
+ * to hard (construction) cost, the same basis as singleStair.ts (docs/f5-wiring/F.md).
+ */
+export function storyCostFactor(stories: number, singleStairStories: number | null, premiumAbove3: number, secondStairShare: number, share: number): number {
   if (stories <= OFFICIAL_STORIES) return 1;
   const stairCovered = singleStairStories !== null && singleStairStories >= stories;
-  return 1 + premiumAbove3 + (stairCovered ? 0 : secondStairShare);
+  return 1 + share * (premiumAbove3 + (stairCovered ? 0 : secondStairShare));
 }

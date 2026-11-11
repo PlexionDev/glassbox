@@ -65,10 +65,7 @@ draw_rule: >-
   D-384 (coordinator rule for every new F4 input): the frozen central value of every new F4 input is the median of its
   draws, not the mode of a triangle. Each new ranged input is drawn from a two-piece uniform, half the mass between the
   low end and the central value and half between the central value and the high end. Existing published parameters
-  keep their distributions (ss_cost_saving_share stays uniform 0.06 to 0.13, whose median is its central 0.095). The
-  setbacks geometry shares below were evaluated with triangles under D-373; with two-piece uniforms (20,000 draws,
-  seed 1, D-382) the house width binds in about 57% of draws, depth in about 40% and ADU width in about 3%, and the cap
-  lowers T in about 43%. Central values, and so g = 1 at the bill setting, are unchanged.
+  keep their distributions (ss_cost_saving_share stays uniform 0.06 to 0.13, whose median is its central 0.095).  Central values, and so g = 1 at the bill setting, are unchanged.
 evidence_label_rule: >-
   Approved by the coordinator (M11): an on-screen evidence label "assumption-driven: shows direction, not size" sits
   beside any result whose spread is driven by an input marked `label_assumption_driven: true` below (design_standards,
@@ -280,9 +277,9 @@ levers:
     settings: {official: 3, values: [1, 2, 3, 4], kind: discrete}
     model_part:
       stages: [site_inventory, builder_economics]
-      functions: ["model/src/lotFit.ts (new): f(stories, setbacks) = mean homes that fit per project, min(homes per lot, floor(stories x buildable footprint / gross floor area per home)) over the lot-area bins; storyCostFactor(stories, single_stair setting) = 1 + fourth-story premium + second-stair share when stories exceed 3 and single_stair does not cover them", "model/src/benchmarks.ts runMissingMiddleBenchmark (integrator wiring: homes per project x f(setting) / f(official); hard cost x storyCostFactor, applied by the integrator so group E's proforma.ts is not touched)"]
+      functions: ["model/src/lotFit.ts (new): f(stories, setbacks) = mean homes that fit per project, min(homes per lot, floor(stories x buildable footprint / gross floor area per home)) over the lot-area bins; storyCostShare s = the lot-weighted share of 2 to 6 home projects that gain homes from the height above 3 stories; storyCostFactor = 1 + s x (fourth-story premium + second-stair share, the stair skipped where single_stair covers the height) when stories exceed 3 (coordinator ruling F1: a height permission is optional, so only projects that use it pay for it)", "model/src/benchmarks.ts runMissingMiddleBenchmark (integrator wiring: homes per project = min(u x f(setting) / f(official), maxUnits) (ruling F2); hard cost x storyCostFactor, applied by the integrator so group E's proforma.ts is not touched)"]
     model_change: true
-    change: "Every setting, official included, goes through the same lot-fit function; effects are reported relative to f(official), so the official run's figures are unchanged. Above 3 stories a second stair is costed unless the single_stair setting covers that height."
+    change: "Every setting, official included, goes through the same lot-fit function; effects are reported relative to f(official), so the official run's figures are unchanged. Above 3 stories the fourth-story premium and a second stair are costed only on the share of projects that gain homes from the height (the stair skipped where the single_stair setting covers it); homes per project never exceed the building's largest size."
     inputs:
       - id: lot_area_bins
         what: "Lot-area distribution of single-family lots by density class"
@@ -346,7 +343,9 @@ levers:
         - "3 stories (official): f(official) / f(official) = 1, so every published figure is identical in value."
         - "Homes per project are non-decreasing in stories and never exceed homes per lot."
         - "Floor area built never exceeds stories x lot area x coverage."
-        - "At 4 stories with single_stair at 4 or more, the second-stair cost is not charged; with it off, it is."
+        - "At 4 stories with single_stair at 4 or more, the second-stair cost is not charged; with it off, it is; either cost applies only to the share s of projects that gain homes from the height, and s = 0 at 3 stories or fewer."
+        - "Homes per project = min(u x f(setting) / f(official), maxUnits)."
+        - "Full run (mandatory, integrator): missing-middle homes non-decreasing in stories."
       published_comparison: "None available: no study of story limits and middle-housing output was found."
       emulator: "Discrete: one full run per setting."
     values_from: "Census and parcel aggregates, Pew, and judgment; not from any validation result."
@@ -440,9 +439,11 @@ levers:
       w_min the largest of the three. The bills' 4 ft cap touches only s_a and r_a (HB 2186 6305(6), SB 1346 603.2(h));
       F, s_h and e are unchanged. Evaluated at central values on 2026-11-10: house width binds (w_min 51.0 ft, T about
       6,498 sq ft) under local rules, the bill setting and no ADU setback alike, so g = 1 at the bill setting. Across the
-      assumed ranges (triangular, 20,000 draws, seed 1) the house width binds in about 65% of draws, depth in about 35%
-      and ADU width in about 0.5%; the cap lowers T in about 35% of draws, those where depth binds.
-    change: "A factor on the fitted lot-room share (eligibility.ts roomShareCentral and its draws), not a refit: the room model and the truth counties of validation/eligible_lots_truth.json are untouched. g = 1 at the official setting. The California reference room share is held at its official value: California already caps ADU side and rear setbacks at 4 feet, so its calibration reflects 4-foot rules (statute text unreadable; stated, not verified). The room model's 5,000 sq ft definition is documentation only; no code reads a threshold. No effect is forced: where the house width binds, the cap changes nothing."
+      assumed ranges, drawn as D-384 two-piece uniforms (20,000 draws, seed 1; D-382), the house width binds in about 57%
+      of draws, depth in about 40% and ADU width in about 3%; the cap lowers T in about 43% of draws, those where depth or
+      ADU width binds. History: with D-373's triangular draws the shares were about 65%, 35% and 0.5%, the cap lowering T
+      in about 35%.
+    change: "A factor on the fitted lot-room share (eligibility.ts roomShareCentral and its draws), not a refit: the room model and the truth counties of validation/eligible_lots_truth.json are untouched. g = 1 at the official setting. The California reference room share is held at its official value: California already caps ADU side and rear setbacks at 4 feet, so its calibration reflects 4-foot rules (statute text unreadable; stated, not verified). The room model's 5,000 sq ft definition is documentation only; no code reads a threshold. No effect is forced: where the house width binds, the cap changes nothing. Approximation (open question (i), D-382): the fitted room share is defined at the 0.115 acre bin edge (about 5,009 sq ft), not at T(official) (about 6,500 sq ft at central values), yet g scales it in proportion. That treats the counties' lots with room as if they spread like the class bins above T; because the room share counts more lots than S(T(official)), the proportional scaling adds R x (g minus 1) lots where the bins add S(T(setting)) minus S(T(official)), so the gain is likely overstated (bias high) wherever the cap matters."
     inputs:
       - id: lot_area_bins_training
         what: "Lot counts per acreage bin, training split only"

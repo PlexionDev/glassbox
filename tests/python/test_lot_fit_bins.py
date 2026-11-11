@@ -55,9 +55,35 @@ def test_existing_values_unchanged_by_new_thresholds():
         assert abs(sum(v["bin_shares_mean"].values()) - 1) < 1e-5, cls
 
 
+# The values before D-382 (validation/lot_size_cap_bins.json at a6e01dda), written out so a change to them fails here
+# even if the committed file were regenerated with it (coordinator ruling F3).
+BEFORE_D382 = {
+    "rural": {"ge_6000": (0.802, 0.905, 0.956), "ge_10000": (0.509, 0.783, 0.89), "ge_20000": (0.34, 0.604, 0.727),
+              "homes_per_split_lot_cap_3000": (3.24, 3.7, 3.84), "homes_per_split_lot_cap_5000": (3.46, 3.63, 3.74),
+              "homes_per_split_lot_cap_10000": (3.38, 3.51, 3.66)},
+    "suburban": {"ge_6000": (0.765, 0.888, 0.949), "ge_10000": (0.481, 0.734, 0.855), "ge_20000": (0.302, 0.501, 0.688),
+                 "homes_per_split_lot_cap_3000": (3.22, 3.6, 3.79), "homes_per_split_lot_cap_5000": (3.38, 3.5, 3.7),
+                 "homes_per_split_lot_cap_10000": (3.11, 3.38, 3.62)},
+    "urban": {"ge_6000": (0.78, 0.891, 0.955), "ge_10000": (0.488, 0.75, 0.872), "ge_20000": (0.302, 0.537, 0.699),
+              "homes_per_split_lot_cap_3000": (3.2, 3.66, 3.81), "homes_per_split_lot_cap_5000": (3.38, 3.59, 3.73),
+              "homes_per_split_lot_cap_10000": (3.14, 3.46, 3.65)},
+}
+
+
+def _check_before(by_class: dict) -> None:
+    for cls, keys in BEFORE_D382.items():
+        for k, (p10, p50, p90) in keys.items():
+            assert by_class[cls][k] == {"p10": p10, "p50": p50, "p90": p90}, (cls, k)
+
+
+def test_committed_file_keeps_values_before_d382():
+    _check_before(COMMITTED["by_class"])
+
+
 @pytest.mark.skipif(not HAVE_DATA, reason="processed ACS and land tables not built (make data)")
 def test_regeneration_matches_committed_file():
     out = lsb.build()
+    _check_before(out["by_class"])
     for cls, v in COMMITTED["by_class"].items():
         new = out["by_class"][cls]
         for k in ("n", "states", "ge_6000", "ge_10000", "ge_20000", "homes_per_split_lot_cap_3000",
