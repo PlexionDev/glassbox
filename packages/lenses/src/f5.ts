@@ -11,13 +11,17 @@
  *           color (coordinator ruling 1, 2026-11-11); the layer checks are listed as not used, with the reason.
  *         - A rolled-up check (state, district) states the share of homes behind each color and the color rule in
  *           its band (coordinator ruling 2).
- *         - market.five_year_balance is listed as not used with its named basis and reason (FIVE_YEAR_REASON): the
- *           Market lens reads "limited" (MARKET_LABEL).
+ *         - market.five_year_balance is listed as not used with its reason (FIVE_YEAR_REASON); the Market lens takes
+ *           its color from its other checks, with its basis limited (MARKET_LABEL).
+ *         - The bottleneck sentence names any limited Rules, Money or Builder lens and any of their checks that reads as
+ *           a barrier (coordinator review ruling 1).
  *         - Counties and districts carry the bill's statewide Rules checks (the law's terms are the same in every
- *           place); the reach check takes the area's own reach from the funnel bundle where it has one.
+ *           place); the reach check takes the area's own reach from the funnel bundle where it has one, with its own
+ *           words and band, and says why when it differs from the statewide reading (review ruling 2).
  *         - Municipalities (plan 3.3 item 3): each bill at its official setting, the bundle's only setting at
  *           municipal level. Rules takes the municipality's own reach; Site, Market, Money and Builder take the
- *           county's values, marked county_value.
+ *           county's values, marked county_value (coordinator ruling: the room model is validated on counties); where
+ *           the bill does not reach the municipality, those four lenses read "does not apply" and show no county value.
  *         - Every check carries its source: the file and JSON Pointers its figure was read from (checked by the
  *           anchor test, tests/f5.test.ts L4). Fragile marks a colored lens whose color changes anywhere within the
  *           register's approved ranges (D-244 rule, applied to the colors shipped here).
@@ -25,7 +29,8 @@
  *         thresholds unchanged.
  * Inputs: the stored lever runs (outputs/levers/<id>/run_42.json, or a copy in another folder, checked against the
  *         SHA-256 in levers.json; anchors always name outputs/levers, where app/scripts/lever-grid.ts writes them), the
- *         law outputs, the market stock file, the funnel bundle (area list and reach). Output: plain JSON values.
+ *         law outputs (committed copies in validation/lenses/law/), the market stock file, the funnel bundle (area list
+ *         and reach). Output: plain JSON values.
  */
 
 import { createHash } from "node:crypto";
@@ -44,10 +49,13 @@ type Outcome = Color | "limited";
 
 export const MARKET_LABEL = "limited: does not test homes against households over five years";
 export const RULES_LIMITED_LABEL = "limited: the law package has not read this bill's terms";
-export const NO_INPUT_LABEL = "limited: its checks have no input in this area";
+export const NO_INPUT_LABEL = "its checks have no input in this area";
+export const NOT_REACHED_LABEL = "does not apply: the bill does not reach this municipality";
+export const NOT_REACHED_REASON = "Does not apply: the bill does not reach this municipality, so no county figure is shown.";
 export const COUNTY_LABEL = "county value";
-export const FIVE_YEAR_REASON = "A flow measure that cannot see a shortage that already exists (a recorded design limit); no county with unread outcomes remains to register a rebuilt measure's check.";
-export const CONTEXT_REASON = "Shown for context; the register gives it no colour.";
+export const FIVE_YEAR_REASON = "The five-year balance check is being rebuilt as a stock-plus-flow measure; until a registered check on fresh counties passes, it does not set the color.";
+export const CONTEXT_REASON = "Shown for context; the register gives it no color.";
+const contextReason = (shown: string) => (shown ? `Shown for context (${shown}); the register gives it no color.` : CONTEXT_REASON);
 
 export interface PolicyDef { id: PolicyId; label: string; block: string; kind: Block["kind"]; bill?: string; product: string; family: Family; official: string; parking_rule?: Block["parking_rule"] }
 /** The policies the app shows (app/schemas/common.schema.json policy_id), each with the block its run carries. */
@@ -94,6 +102,23 @@ export function settingsPlan(levers: Doc, pols: PolicyDef[]): { policy: PolicyDe
 /** No en or em dash in any shipped string (APP.md): a range dash reads "to". */
 export const nodash = (s: string) => s.replace(/(\d)\s*[–—]\s*(\d)/g, "$1 to $2").replace(/\s*[–—]\s*/g, ", ");
 export const r4 = (v: number) => { const x = Math.abs(v) >= 1000 ? Math.round(v) : Number(v.toFixed(4)); return Object.is(x, -0) ? 0 : x; };
+/** Percent with one decimal, no sign. */
+const pct1 = (v: number) => `${(Math.abs(v) * 100).toFixed(1)}%`;
+/**
+ * A figure shown in plain words where a bare number would mislead (review minor): flags, and the checks whose value can
+ * fall below zero. Every other figure stays a number. Applied to the rounded value, so the anchor test recomputes it.
+ */
+export function plainValue(id: string, v: number | string | null): number | string | null {
+  if (id === "market.long_range" && (v === "true" || v === "false")) return v === "true" ? "likely tips into surplus in the 2030s" : "no likely surplus in the 2030s";
+  if (typeof v !== "number" || v >= 0) return v;
+  switch (id) {
+    case "site.hazard_cost": return `${pct1(v)} of hard cost below the reference (no hazard add-on)`;
+    case "site.hazard_insurance": return `$${Math.round(-v).toLocaleString("en-US")} a year below the reference insurance`;
+    case "builder.value_gap": return `value exceeds cost by ${pct1(v)} of value`;
+    case "market.vacancy_gap": return `homes above a healthy vacancy: ${pct1(v)} of homes`;
+  }
+  return v;
+}
 const enc = (s: string) => s.replace(/~/g, "~0").replace(/\//g, "~1").replace(/ /g, "%20");
 
 // ---------------------------------------------------------------- sources (file and JSON Pointers)
@@ -132,7 +157,7 @@ function countyPtrs(id: string, c: RunCtx, p: PolicyDef, prod: Product, at: (k: 
 /** The source of one check of one result. */
 function sourceOf(e: Entry, c: Check, ctx: RunCtx, p: PolicyDef, prod: Product, law: { reach: string; loopholes: string; durability: string }, geo: { level: string; id: string; chamber?: string; dIndex?: number }): string {
   const reg = `packages/lenses/thresholds.yaml (${c.id})`;
-  if (e.view === "not_used" || e.view === "not_assessed" || e.value === null) return reg;
+  if (e.view === "not_used" || e.view === "not_assessed" || (e.value === null && e.view !== "colored")) return reg;
   const f = ctx.path, run = ctx.run;
   if (c.level === "county") {
     if (geo.level === "county") {
@@ -154,13 +179,25 @@ function sourceOf(e: Entry, c: Check, ctx: RunCtx, p: PolicyDef, prod: Product, 
     }
     case "rules.reach": {
       const k = (lawDocs.reach?.results as any[] | undefined)?.findIndex((x) => String(x.target) === p.bill || String(x.target).startsWith(`${p.bill} `)) ?? -1;
-      return `${law.reach}#/results/${k}/reach/rows`;
+      return `${law.reach}#/results/${k}/reach/rows/*/covered (rows naming places)`;
     }
-    case "rules.open_loopholes": return `${lp}#/findings/${bill}; ${law.durability}#/estimates; ${f}#${incrementPtr(run, p.block)}`;
+    case "rules.open_loopholes": {
+      // the exact estimates summed: open and partly open categories, the last estimate of each category (lenses.ts)
+      const findings = (lawDocs.loopholes?.findings?.[p.bill!] as any[] | undefined) ?? [];
+      const open = new Set(findings.filter((x) => x.status !== "closed").map((x) => x.category));
+      const lib = new Map<string, string>(((lawDocs.loopholes?.library as any[]) ?? []).map((l) => [l.label, l.id]));
+      const ests = [...((lawDocs.loopholes?.estimates as any[]) ?? []).map((e, i) => ({ bill: e.bill, cat: e.category, p50: e.p50, src: `${lp}#/estimates/${i}/p50` })),
+        ...((lawDocs.durability?.estimates as any[]) ?? []).map((e, i) => ({ bill: e.bill, cat: lib.get(e.label), p50: e.p50, src: `${law.durability}#/estimates/${i}/p50` }))]
+        .filter((e) => e.bill === p.bill && e.cat && open.has(e.cat) && typeof e.p50 === "number");
+      const last = [...new Map(ests.map((e) => [e.cat, e.src])).values()];
+      return `open: ${lp}#/findings/${bill}/*/status; at stake: ${last.length ? last.join(" + ") : "none"}; over ${f}#${incrementPtr(run, p.block)}`;
+    }
     case "rules.parking": return p.parking_rule ? `packages/lenses/results.json#/states/42/blocks/${cfgBlockIndex(p.block)}/parking_rule/spaces_required_per_home`
       : `${f}#/scenarios/${(run["scenarios"] as Doc[]).findIndex((s) => s.scenario === "parking_benchmark")}/spaces_required_per_home/p50`;
-    case "site.teardown": case "money.loan_type": case "builder.code_cost_jump": return `packages/lenses/results.json#/products/${p.product}`;
-    case "market.substitution": return `${f}#${blockPtr(run, p.block)}/current_law_alone_five_year/p50; ${f}#${incrementPtr(run, p.block)}`;
+    case "site.teardown": return `packages/lenses/results.json#/products/${p.product}/replaces_a_home`;
+    case "money.loan_type": return `packages/lenses/results.json#/products/${p.product}/homes_per_building`;
+    case "builder.code_cost_jump": return `packages/lenses/results.json#/products/${p.product}/residential_code`;
+    case "market.substitution": return `${f}#${blockPtr(run, p.block)}/current_law_alone_five_year/p50 ÷ (itself + #${incrementPtr(run, p.block)})`;
     case "market.price_effect": return `${f}#/rent_price_effects/scenarios/${(run["rent_price_effects"]?.scenarios as Doc[]).findIndex((s) => s.scenario === p.block)}/status`;
     case "money.subsidy_layers": return "levers/*.yaml (entries with mechanism M3)";
     case "builder.capacity": return `${f}#${incrementPtr(run, p.block)} ÷ five years ÷ #/baseline/recent_annual_mean`;
@@ -168,7 +205,8 @@ function sourceOf(e: Entry, c: Check, ctx: RunCtx, p: PolicyDef, prod: Product, 
   return reg;
 }
 // set per build: the law documents and results.json blocks the sources point into
-let lawDocs: { reach: Doc | null; loopholes: Doc | null } = { reach: null, loopholes: null };
+let lawDocs: { reach: Doc | null; loopholes: Doc | null; durability: Doc | null } = { reach: null, loopholes: null, durability: null };
+let mixedAt = 0.1;
 let cfgBlocks: Block[] = [];
 const cfgBlockIndex = (block: string) => cfgBlocks.findIndex((b) => b.block === block && !b.bill);
 
@@ -183,10 +221,10 @@ type Assembled = Lens[];
 const LENS_NAMES: Record<string, string> = { rules: "Rules", site: "Site", market: "Market", money: "Money", builder: "Builder" };
 const RANK: Record<Color, number> = { green: 0, yellow: 1, red: 2 };
 
-function reasonOf(e: Entry, c: Check): string {
+function reasonOf(e: Entry, c: Check, shown: string): string {
   if (c.id === "market.five_year_balance") return FIVE_YEAR_REASON;
   if (e.view === "not_used") return LAYER_REASON;
-  if (e.view === "not_colored") return CONTEXT_REASON;
+  if (e.view === "not_colored") return contextReason(shown);
   if (e.view === "no_input") {
     const d = e.reason.replace(/^no input\s*/, "").replace(/^\((.*)\)$/, "$1").trim();
     return d ? `No input here: ${nodash(d)}.` : "No input here: the run publishes no figure for this check in this area.";
@@ -194,26 +232,48 @@ function reasonOf(e: Entry, c: Check): string {
   return LAYER_REASON;
 }
 
+function shownOf(v: number | string | null, units: string): string {
+  if (v === null) return "";
+  if (typeof v === "string") return v;
+  return /share/.test(units) ? `${(v * 100).toFixed(1)}% (${units})` : `${v} ${units}`;
+}
+
 function toCheck(e: Entry, c: Check, lens: string, source: string, countyValue: boolean): F5Check {
   const colored = e.view === "colored" && !!e.color;
   const layer = e.view === "not_used" || e.view === "not_assessed";
-  const value = layer ? null : typeof e.value === "number" ? r4(e.value) : e.value;
+  const value = layer ? null : plainValue(c.id, typeof e.value === "number" ? r4(e.value) : e.value);
+  const units = nodash(c.units);
   let band = colored ? nodash(c.bands[e.color!]) : c.rule.kind === "numeric" || c.rule.kind === "categorical" ? nodash(c.bands.green) : "";
-  if (colored && e.rollup) band += ` ${rollupText(e.rollup.shares)}`;
-  const out: F5Check = { lens, id: c.id, label: nodash(c.label), outcome: colored ? e.color! : "not_used", value, units: nodash(c.units), band, source, used: colored };
-  if (!colored) out.not_used_reason = reasonOf(e, c);
+  if (colored && e.rollup) band += ` ${rollupText(e.rollup, value !== null)}`;
+  const out: F5Check = { lens, id: c.id, label: nodash(c.label), outcome: colored ? e.color! : "not_used", value, units, band, source, used: colored };
+  if (!colored) out.not_used_reason = reasonOf(e, c, shownOf(value, units));
   if (countyValue) out.county_value = true;
   return out;
 }
 
+/** Whole percents that sum to 100 (largest remainder), from shares that sum to one. */
+export function percents(sh: Record<Color, number>): Record<Color, number> {
+  const cols: Color[] = ["red", "yellow", "green"];
+  const tot = cols.reduce((a, k) => a + sh[k], 0) || 1;
+  const raw = cols.map((k) => (100 * sh[k]) / tot);
+  const fl = raw.map(Math.floor);
+  let left = 100 - fl.reduce((a, b) => a + b, 0);
+  const order = raw.map((x, i) => ({ i, r: x - fl[i]! })).sort((a, b) => b.r - a.r || a.i - b.i);
+  for (const o of order) { if (left <= 0) break; fl[o.i]! += 1; left--; }
+  return { red: fl[0]!, yellow: fl[1]!, green: fl[2]! };
+}
+
+export const COLOR_WORD: Record<Color, string> = { red: "a barrier", yellow: "a partial barrier", green: "clear" };
 /**
- * Coordinator ruling 2 (2026-11-11): a rolled-up check (state, district) states the share of homes behind each color
- * beside its homes-weighted value, and the color rule. Words as the app reads the colors.
+ * Coordinator ruling 2 and the review: a rolled-up check (state, district) states the share of homes behind each color
+ * (whole percents summing to 100), the register's mixed marker, and the color rule; the mean sentence only when a value
+ * is shown. A district inside one county says so.
  */
-export function rollupText(sh: Record<Color, number>): string {
-  const word: Record<Color, string> = { red: "a barrier", yellow: "a partial barrier", green: "clear" };
-  const parts = (["red", "yellow", "green"] as Color[]).filter((k) => Math.round(100 * sh[k]) > 0).map((k) => `${Math.round(100 * sh[k])}% of homes ${word[k]}`);
-  return `Across the counties, homes-weighted: ${parts.join("; ")}. The value shown is the homes-weighted mean; the color is the one that holds the most homes.`;
+export function rollupText(r: { shares: Record<Color, number>; mixed: boolean; counties: number }, hasValue: boolean): string {
+  if (r.counties === 1) return "This area lies in one county; the figure and color are that county's.";
+  const pc = percents(r.shares);
+  const parts = (["red", "yellow", "green"] as Color[]).filter((k) => pc[k] > 0).map((k) => `${pc[k]}% of homes ${COLOR_WORD[k]}`);
+  return `Across the counties, homes-weighted: ${parts.join("; ")}.${r.mixed ? ` Mixed: counties that read as a barrier hold ${Math.round(100 * mixedAt)}% of the homes or more.` : ""}${hasValue ? " The figure shown is the homes-weighted mean;" : ""} the color is the one that holds the most homes.`.replace(/\. the color/, ". The color");
 }
 
 /** Coordinator ruling 1 (2026-11-11): on the fallback basis Money and Builder never take a color; their checks keep theirs. */
@@ -225,14 +285,31 @@ function lensOf(id: string, checks: { f5: F5Check; share: number }[], basis: F5S
   if (used.length && !NEVER_COLORED.has(id)) outcome = used.reduce((w, x) => (RANK[x.f5.outcome as Color] > RANK[w] ? x.f5.outcome as Color : w), "green" as Color);
   let b = basis, l = label;
   if (outcome === "limited" && b === "full") { b = "limited"; l = NO_INPUT_LABEL; }
+  // an uncolored lens shows "limited (<label>)", so its label does not repeat the word (review minor); the fallback
+  // label is the app's contract and stays as it is
+  else if (outcome === "limited" && l && l !== FALLBACK_LABEL && l !== NOT_REACHED_LABEL) l = `${l.replace(/(^|; )limited: /, "$1")}; ${NO_INPUT_LABEL}`;
   const severity = used.filter((x) => x.f5.outcome === "red").reduce((m, x) => Math.max(m, x.share), 0);
   return { id, name: LENS_NAMES[id]!, outcome, basis: b, ...(l ? { label: l } : {}), checks: checks.map((x) => x.f5), severity };
 }
 
-/** Bottleneck (D-244 rule on the colors shipped): the earliest red lens, or the most severe of several; no digits. */
-export function bottleneckOf(lenses: { id: string; name: string; outcome: Outcome; severity: number; checks: F5Check[] }[]): { lens: string | null; text: string } {
+const LIMIT_WHY: Record<string, string> = { money: "they do not test whether the building pays", builder: "they do not test whether the building pays" };
+/**
+ * Bottleneck (D-244 rule on the colors shipped): the earliest red lens, or the most severe of several; no digits.
+ * Review ruling 1: when no colored lens is red, the sentence names each limited Rules, Money or Builder lens and any of
+ * their checks that reads as a barrier, so "no bottleneck" never hides one.
+ */
+export function bottleneckOf(lenses: { id: string; name: string; outcome: Outcome; basis?: string; label?: string; severity: number; checks: F5Check[] }[]): { lens: string | null; text: string } {
   const red = lenses.filter((l) => l.outcome === "red");
-  if (!red.length) return { lens: null, text: "No lens reads as a barrier, so there is no bottleneck." };
+  if (!red.length) {
+    const lim = lenses.filter((l) => ["rules", "money", "builder"].includes(l.id) && (l.outcome === "limited" || l.basis === "limited"));
+    if (!lim.length) return { lens: null, text: "No lens reads as a barrier, so there is no bottleneck." };
+    const why = [...new Set(lim.map((l) => LIMIT_WHY[l.id] ?? (l.label ?? "").replace(/^limited: /, "")))].filter(Boolean).join("; ");
+    const names = lim.map((l) => l.name);
+    const nm = names.length === 1 ? names[0]! : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+    const bars = lim.flatMap((l) => l.checks.filter((c) => c.used && c.outcome === "red").map((c) => c.label.replace(/\.$/, "")));
+    const tail = bars.length ? `; ${bars.length === 1 ? (names.length === 1 ? "one of its checks reads" : "one of their checks reads") : (names.length === 1 ? "some of its checks read" : "some of their checks read")} as a barrier: ${[...new Set(bars)].join(", ")}.` : ".";
+    return { lens: null, text: `No colored lens reads as a barrier. ${nm} ${names.length === 1 ? "is" : "are"} limited (${why}), so a bottleneck there cannot be named${tail}` };
+  }
   const b = red.reduce((best, x) => (x.severity > best.severity + 1e-12 ? x : best), red[0]!);
   const first = b.checks.find((c) => c.used && c.outcome === "red")!;
   const why = b === red[0] ? (red.length > 1 ? "the earliest of the lenses that read as a barrier" : "the earliest lens that reads as a barrier") : "the lens with the largest share of homes behind a barrier";
@@ -261,10 +338,21 @@ function assembleBlock(inp: F5Inputs, ctx: RunCtx, lawLoaded: Doc, p: PolicyDef,
   // the funnel bill whose reach applies: the policy's own; ADU settings that exclude the two cities read SB 1346's
   const funnelBill = p.family === "adu" ? (runSettings["adu_reach"] === "excluded" ? "sb1346" : "hb2186") : p.id === "hb2185" ? "hb2185" : null;
   const reachCheck = checksById.get("rules.reach")!;
+  // the register's reach categories, for the color only; the area reading has its own words (review ruling 2)
   const REACH: Record<string, string> = { reached: "all reached", uncertain: "some uncertain", partly_reached: "some not reached", not_reached: "some not reached" };
+  const AREA_WORD: Record<AreaKind, string> = { state: "the state", county: "this county", house: "this district", senate: "this district", municipality: "this municipality" };
+  const reachText = (r: string, kind: AreaKind): { value: string; band: string } => {
+    const a = AREA_WORD[kind];
+    if (r === "reached") return { value: `${a} is inside the bill's reach`, band: `The bill reaches all of ${a}.` };
+    if (r === "partly_reached") return { value: `part of ${a} is outside the bill's reach`, band: `Part of ${a} is outside the bill's reach (homes the bill allows: none there).` };
+    if (r === "not_reached") return { value: `${a} is outside the bill's reach`, band: `The bill does not reach ${a} (homes the bill allows: none).` };
+    return { value: `whether the bill reaches ${a} is a question for counsel`, band: `Whether the bill reaches part of ${a} is a question for counsel; the funnel shows both readings.` };
+  };
+  const stateReach = state0().lenses.find((l) => l.id === "rules")!.checks.find((e) => e.id === "rules.reach");
 
   const out = new Map<string, Assembled>();
   const state = results[0]!;
+  function state0() { return results[0]!; }
   const stateRules = state.lenses.find((l) => l.id === "rules")!;
   const share = (e: Entry) => (e.rollup ? e.rollup.shares.red : 1);
   const lensBasis = (id: string, pkgBasis: string, muni: boolean): { basis: F5Strip["basis"]; label?: string } => {
@@ -280,10 +368,14 @@ function assembleBlock(inp: F5Inputs, ctx: RunCtx, lawLoaded: Doc, p: PolicyDef,
       const fa = inp.funnelArea(kind, id);
       const r = fa?.["bills"]?.[funnelBill]?.settings?.official?.reach as string | undefined;
       if (r && REACH[r]) {
-        const v = REACH[r]!;
-        const col = (["green", "yellow", "red"] as Color[]).find((x) => (((reachCheck.rule as any)[x] as unknown[]) ?? []).map(String).includes(v))!;
-        const src = `app/public/bundles/pa/funnel_geo/${kind}/${id}.json#/bills/${funnelBill}/settings/official/reach, where ${r} reads ${v}`;
-        return { f5: toCheck({ id: e.id, view: "colored", color: col, value: v, reason: "" }, c, "rules", src, false), share: 1 };
+        const col = (["green", "yellow", "red"] as Color[]).find((x) => (((reachCheck.rule as any)[x] as unknown[]) ?? []).map(String).includes(REACH[r]!))!;
+        const t = reachText(r, kind);
+        const src = `app/public/bundles/pa/funnel_geo/${kind}/${id}.json#/bills/${funnelBill}/settings/official/reach, where ${r} reads ${t.value}`;
+        // one sentence where the area reading differs from the statewide law-row reading, saying why
+        const sv = stateReach && typeof stateReach.value === "string" ? stateReach.value : null;
+        const differs = sv !== null && sv !== REACH[r];
+        const band = t.band + (differs ? ` The statewide reading differs ("${sv}") because the law's reach rows cover every class of local government in the state; this reading is for the places in ${AREA_WORD[kind]}.` : "");
+        return { f5: { lens: "rules", id: e.id, label: "Whether the bill reaches this area (funnel reading)", outcome: col, value: t.value, units: "area reach", band, source: src, used: true }, share: 1 };
       }
     }
     const src = `statewide reading: ${sourceOf(e, c, ctx, p, prod, inp.law, { level: "state", id: "42" })}`;
@@ -309,8 +401,15 @@ function assembleBlock(inp: F5Inputs, ctx: RunCtx, lawLoaded: Doc, p: PolicyDef,
     for (const m of inp.funnelIndex["areas"].municipality as { id: string; county: string }[]) {
       const county = out.get(key("county", m.county));
       if (!county) throw new Error(`${p.id}: no county result for ${m.county} (municipality ${m.id})`);
+      const reach = funnelBill ? inp.funnelArea("municipality", m.id)?.["bills"]?.[funnelBill]?.settings?.official?.reach : undefined;
       const lenses = county.map((l) => {
         if (l.id === "rules") return lensOf("rules", rulesFor("municipality", m.id), lensBasis("rules", stateRules.basis, true).basis, lensBasis("rules", stateRules.basis, true).label);
+        if (reach === "not_reached") {
+          // review ruling 2: no county figure where the bill does not reach; Money and Builder keep the fallback label
+          const checks = l.checks.map((c) => ({ f5: { lens: c.lens, id: c.id, label: c.label, outcome: "not_used" as const, value: null, units: c.units, band: "", source: `app/public/bundles/pa/funnel_geo/municipality/${m.id}.json#/bills/${funnelBill}/settings/official/reach`, used: false, not_used_reason: NOT_REACHED_REASON }, share: 0 }));
+          const mb = l.id === "money" || l.id === "builder";
+          return lensOf(l.id, checks, "limited", mb ? FALLBACK_LABEL : NOT_REACHED_LABEL);
+        }
         const b = lensBasis(l.id, "full", true);
         const checks = l.checks.map((c) => ({ f5: { ...c, county_value: true }, share: 1 }));
         // severity of a county value is the county's own (a single place: the whole of it)
@@ -328,6 +427,7 @@ function sha256(p: string): string { return createHash("sha256").update(readFile
 export function buildF5(inp: F5Inputs, opts: { fragility?: boolean } = {}): F5Build {
   const pols = policies(inp.cfg);
   cfgBlocks = inp.cfg.states["42"]!.blocks;
+  mixedAt = inp.reg.rollup.mixed_marker.red_share_at_least;
   const plan = settingsPlan(inp.levers, pols);
   const byRun = new Map<string, typeof plan>();
   for (const x of plan) byRun.set(x.run, [...(byRun.get(x.run) ?? []), x]);
@@ -344,7 +444,7 @@ export function buildF5(inp: F5Inputs, opts: { fragility?: boolean } = {}): F5Bu
     const loaded = loadInputs({ run: file, lawReach: join(inp.root, inp.law.reach), lawLoopholes: join(inp.root, inp.law.loopholes), lawDurability: join(inp.root, inp.law.durability), root: inp.root });
     const run = loaded.run! as Doc;
     if (run["run_id"] !== meta["run_id"]) throw new Error(`${file}: run id ${run["run_id"]} differs from levers.json`);
-    lawDocs = { reach: loaded.law.reach as Doc | null, loopholes: loaded.law.loopholes as Doc | null };
+    lawDocs = { reach: loaded.law.reach as Doc | null, loopholes: loaded.law.loopholes as Doc | null, durability: loaded.law.durability as Doc | null };
     runsUsed.push({ id: runId, path: `${inp.runsRel}/${runId}/run_42.json`, run_id: meta["run_id"], sha256: hash, command: meta["command"] });
     const ctx: RunCtx = { id: runId, path: `${inp.runsRel}/${runId}/run_42.json`, run,
       idx: { vg: geoIndex(run["value_gap"]?.counties), da: geoIndex(run["demand_absorption"]?.counties), el: geoIndex(run["eligible_lots"]?.counties), hz: geoIndex(run["hazards"]?.counties), lr: geoIndex(run["long_range_context"]?.counties) },
@@ -401,7 +501,7 @@ export function buildF5(inp: F5Inputs, opts: { fragility?: boolean } = {}): F5Bu
   };
   const record = {
     kind: "glassbox.lens_f5_bundle", lenses_package_version: PACKAGE_VERSION, register: inp.reg.version, money_builder_basis: "fallback",
-    runs: runsUsed, funnel_index_sha256: createHash("sha256").update(JSON.stringify(inp.funnelIndex)).digest("hex"),
+    runs: runsUsed, funnel_index_sha256: sha256(join(inp.root, "app/public/bundles/pa/funnel_geo/index.json")),
     law: Object.fromEntries(Object.entries(inp.law).map(([k, v]) => [k, { path: v, sha256: sha256(join(inp.root, v)) }])),
     law_snapshot: existsSync(join(inp.root, "data/law/pa/latest.json")) ? JSON.parse(readFileSync(join(inp.root, "data/law/pa/latest.json"), "utf8")) : null,
     market_stock: { path: inp.stockPath, sha256: sha256(join(inp.root, inp.stockPath)) },
@@ -422,7 +522,8 @@ export function f5Inputs(root: string, runsDir: string, reg: Register, subsidies
     root, reg, cfg: J("packages/lenses/results.json"), levers: J("app/public/bundles/pa/levers.json"), runsDir, runsRel: rel,
     funnelIndex: J(`${fg}/index.json`), funnelArea: area,
     stock: J("validation/lenses/market_stock.json"), stockPath: "validation/lenses/market_stock.json", subsidies,
-    law: { reach: "outputs/law/reach/reach.json", loopholes: "outputs/law/loopholes/loopholes.json", durability: "docs/generated/runs/pa_durability.json" },
+    // committed copies of the law package's outputs (review ruling 5), made from the PA law snapshot named in the record
+    law: { reach: "validation/lenses/law/reach.json", loopholes: "validation/lenses/law/loopholes.json", durability: "docs/generated/runs/pa_durability.json" },
   };
 }
 

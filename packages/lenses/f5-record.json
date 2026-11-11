@@ -208,14 +208,14 @@
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.9"
   }
  ],
- "funnel_index_sha256": "76d2767cc50b3aa7ac4550900e8e823e371da292591cb52ce13ee8cef6211966",
+ "funnel_index_sha256": "02c168c1125e9e483f00420fa33ed1009165835f36bd257750b53d6598d1b339",
  "law": {
   "reach": {
-   "path": "outputs/law/reach/reach.json",
+   "path": "validation/lenses/law/reach.json",
    "sha256": "2d18252cece4ab36d546ea3c208e676b3fa78b49005f9b5b8bc30e65bbdf94a3"
   },
   "loopholes": {
-   "path": "outputs/law/loopholes/loopholes.json",
+   "path": "validation/lenses/law/loopholes.json",
    "sha256": "1ef10ad1ef0aa6c8fbc33e11dd16e8f367ddebd1b16acd6f9977e3eb11a1f7b8"
   },
   "durability": {
@@ -236,5 +236,5 @@
  "areas": 2893,
  "results": 26334,
  "files": 2894,
- "bytes": 204395201
+ "bytes": 209601484
 }

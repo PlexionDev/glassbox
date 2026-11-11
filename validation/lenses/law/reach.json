@@ -1,0 +1,950 @@
+{
+ "law_package_version": "0.10.0",
+ "snapshot_date": "2026-10-23",
+ "law_inputs": [
+  {
+   "jurisdiction": "PA",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "8eb847d9daba6471be4f1cca06f9cf2775e9519aa991c6c1b39eb2de0c47edb2"
+  },
+  {
+   "jurisdiction": "NH",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "0efe4221afdc760cc85ca58b60782821e799e7db800c2573223a15d3cb2f9eeb"
+  },
+  {
+   "jurisdiction": "AL",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "a3b76f2bf2722902fb847164560d4d8dadd9eb1a574f0725114e508653527a30"
+  },
+  {
+   "jurisdiction": "AK",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "f030d7902e4ae80995434f895f178a8173a598a103c695c3d60c41eb299c3da9"
+  },
+  {
+   "jurisdiction": "AR",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "b9898337e6100dd451db4b5f842ed4239aeee68fb35581f5abbcc3b54969db41"
+  },
+  {
+   "jurisdiction": "CA",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "9da79a017be540172e76437bc4344a053f4d28f9faad5fc8e8bd9bd5a3ab62e8"
+  },
+  {
+   "jurisdiction": "CO",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "19db8e796139fdcafc9e46c49adaad704c07f55ceb91f7a88074cbc74ac0c686"
+  },
+  {
+   "jurisdiction": "CT",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "b4d813ec1a8d4ddbee71fd26222b74717af18510c0c1462b269ece71b0545aa8"
+  },
+  {
+   "jurisdiction": "DE",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "6d1b079caf81008c462fd54805f5faa1b58a51969a450d9de49e12554e271ecc"
+  },
+  {
+   "jurisdiction": "DC",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "8956a9e28c433127390457ace8edfb71c8a1b322506107835f0eebfd65f37daa"
+  },
+  {
+   "jurisdiction": "FL",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "a2a8bfbaa668eba970b17a0d0099ef1b1eb62025a92e25015f7fa44eebc97cf7"
+  },
+  {
+   "jurisdiction": "GA",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "ad88f227363bcad6095515f3a390f06ec10fd438b232b54b4a1662cd42f7b9a4"
+  },
+  {
+   "jurisdiction": "HI",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "5f53beb675bbe2fc2fa72396ca47cc610705795f0b352d0255666b6e38d48065"
+  },
+  {
+   "jurisdiction": "ID",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "220b1840f1ce7469d989589b71165a480026287d10371cf7649f5228801d388d"
+  },
+  {
+   "jurisdiction": "IL",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "dd0c68e3b25a1dc28a4a127d2e3bc9adbc41e30443aa8a01eed09d080c9056be"
+  },
+  {
+   "jurisdiction": "IN",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "0181b522c593d179aedbc2460c5f89067838e3cad41849704f3d58bdb8c0aab6"
+  },
+  {
+   "jurisdiction": "IA",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "9d988bb4d2e1eafbe33b0407c6ba5b6bb78037b00e73710b507d1edc17499682"
+  },
+  {
+   "jurisdiction": "KS",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "c9f80e866b5e2db5cbf0313a9ad53fa6c9a07959c773eb4a5fa15913970112e2"
+  },
+  {
+   "jurisdiction": "KY",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "bec4b4f7d309f9d90ad7d8ef354974eab5694a8af3b45f6ee9207de34539e6a7"
+  },
+  {
+   "jurisdiction": "LA",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "2f4c5804fbb582a2efc6073d85e511b446125587e388e5b4fc834e2aedf3e97a"
+  },
+  {
+   "jurisdiction": "ME",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "4baaeadc1ce30a79b1ce04caf7f95f4bd7499adb39c53555d2302ccace7c505d"
+  },
+  {
+   "jurisdiction": "MD",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "8daa24e03e2bc5122a795f87e7b1717edd144459b43156b5e13b642094e2fade"
+  },
+  {
+   "jurisdiction": "MA",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "b68885a306e1a6c62619ad0fc14b2dc97881811cf03bdc3baf4f1fa4d14a37c0"
+  },
+  {
+   "jurisdiction": "MI",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "8992a0b62dd85d76860c4b13eb0f8142157df69f7a796c97d9e3178987377b72"
+  },
+  {
+   "jurisdiction": "MN",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "fc4ec3f22ca0521c2af928fe4a0a7496b7669b5761264e47a6c34eab66867023"
+  },
+  {
+   "jurisdiction": "MS",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "c489c96b9cd0e83cb0ae330e2153ca5d4da4487995aee3c82e730d78e8c97612"
+  },
+  {
+   "jurisdiction": "MO",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "587b4596b7623dbac4349a18dee65921d9a4479fe5dfee2f79e21c16f46d0241"
+  },
+  {
+   "jurisdiction": "MT",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "4b182cc72975278efd674bd6eabada395142d16d4351dcaf6242af170005974e"
+  },
+  {
+   "jurisdiction": "NV",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "ecd42476f319d772520fd8e4891fd3991d9ffe2532ed7ffffacc626a7f06eb91"
+  },
+  {
+   "jurisdiction": "NJ",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "99c9ca1d61ead28e10028c2ca89aad223666e8cc374a6b39686beb6bfe23e3d6"
+  },
+  {
+   "jurisdiction": "NM",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "50b66c59556abb62f5acc1d6e8a8fc079504a9973391e3cb11e1187bc76a1bf6"
+  },
+  {
+   "jurisdiction": "NY",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "897f9be594e729be328858c7fed77a892ca34de7c869e8ab347c99566b986f47"
+  },
+  {
+   "jurisdiction": "NC",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "4754612bde2fea28321bcd5d6b91f33956585b6a66e0872437920948ff7365e5"
+  },
+  {
+   "jurisdiction": "ND",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "73bc85c23b163c828285fc2d5a9a6a5087c5ab346d94a4f140230327ec9214b3"
+  },
+  {
+   "jurisdiction": "OH",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "6b39e339bcfd24e9650528f7929f843a23972239543ae749180f3f98ec2d133e"
+  },
+  {
+   "jurisdiction": "OK",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "0a428540cab49ddb99fa15d9e23d0b95656172f26b7e88228ab64f350b177d9e"
+  },
+  {
+   "jurisdiction": "OR",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "628cac4dbb6e18819ccb87734a686a02cf325d6051f6800fec0f7a569973b65b"
+  },
+  {
+   "jurisdiction": "RI",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "f99e7d6a1b4e0792881cadd1c4b1c08a3a35933498205844dbbdcbf018b3c191"
+  },
+  {
+   "jurisdiction": "SC",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "0ffdac95d64d32686a734a94f3b6f98b2473c1bd016c76b590e00aee42a66e7a"
+  },
+  {
+   "jurisdiction": "SD",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "ed47d87ada2e0678c9aca833ad710e259857aa76043422899c23e5ff910d1467"
+  },
+  {
+   "jurisdiction": "TN",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "37c7f68af7ab2d8f09fe645690d889685706022caa460cd69002fcbd887ad88e"
+  },
+  {
+   "jurisdiction": "TX",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "4e297e0c6c2befc5ba4d51a8234f988c34572fb250f18cb12983c37004483353"
+  },
+  {
+   "jurisdiction": "UT",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "b089c7b3a9a7f62894322d424d0ba4af41f5fa72c6cbbd61a055430c55409d8c"
+  },
+  {
+   "jurisdiction": "VT",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "1174507c2ebaf21466d9372af1ff9c69a07ea365f1b1554e378e7cbd8ec8f46a"
+  },
+  {
+   "jurisdiction": "VA",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "4f27912820d1241a5f9f5a13a3ef75e822089614c22ef06de36b41cd10d43fdd"
+  },
+  {
+   "jurisdiction": "WA",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "c215233f9db10c79fe6c7e45b9e6ab13c0aa3613dcb988876814ae638716b505"
+  },
+  {
+   "jurisdiction": "WV",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "3a82bfa60451244a7dd96893972ed122e8ca6e9142fa515a37cd72745daea6d3"
+  },
+  {
+   "jurisdiction": "WI",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "bdc99753f20e45d888346ab8af1fe1fdb2b0487aabb86c715ac7e9247a4f9d0b"
+  },
+  {
+   "jurisdiction": "WY",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "a2d9b8a0e032d7d60745535ddef529d8305f30006b163a9e64b658711bb549e6"
+  }
+ ],
+ "results": [
+  {
+   "target": "HB 2186 PN 3373",
+   "statute": "53 Pa.C.S. Chapter 63 as proposed by HB 2186 PN 3373",
+   "reading": "Title 53 definition, project reading (D-175), not a court decision",
+   "reach": {
+    "rows": [
+     {
+      "local_government_class": "city of the first class",
+      "covered": "uncertain",
+      "modeled_reading": "y",
+      "examples": [
+       "Philadelphia"
+      ],
+      "basis": "HB 2186 amends Title 53, not the MPC, and its \"Municipality\" lists every city (no class) and every home rule municipality (Title 53 reading).",
+      "caveat": "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)); whether a statute applying in every municipality with zoning meets that test is for counsel.",
+      "decision": "D-175",
+      "confidence": "project_reading",
+      "caveat_term": "(b) Applicable in every part of the Commonwealth."
+     },
+     {
+      "local_government_class": "city of the second class",
+      "covered": "uncertain",
+      "modeled_reading": "y",
+      "examples": [
+       "Pittsburgh"
+      ],
+      "basis": "HB 2186 amends Title 53, not the MPC, and its \"Municipality\" lists every city (no class) and every home rule municipality (Title 53 reading).",
+      "caveat": "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)); whether a statute applying in every municipality with zoning meets that test is for counsel.",
+      "decision": "D-175",
+      "confidence": "project_reading",
+      "caveat_term": "applicable in every part of this Commonwealth"
+     },
+     {
+      "local_government_class": "cities of other classes, boroughs, incorporated towns, townships, home rule municipalities",
+      "covered": "y",
+      "basis": "Listed in HB 2186's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "county",
+      "covered": "n",
+      "basis": "HB 2186's \"Municipality\" lists no county.",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "municipality without a zoning ordinance",
+      "covered": "n",
+      "basis": "Section 6302 makes the unit a permitted use 'in every municipality with zoning'; a municipality with no zoning ordinance has no zoning rule for the bill to change.",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "municipality with zoning",
+      "covered": "y",
+      "basis": "Section 6302 reaches every municipality with zoning, but only where a residential building is a permitted use.",
+      "conditional": "only on a lot or parcel where a residential building is a permitted use (section 6302)",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "optional plan municipality; optional charter municipality",
+      "covered": "y",
+      "basis": "Listed in HB 2186's \"Municipality\"; these classes exist only where a municipality has adopted an optional plan or charter.",
+      "optional": true,
+      "confidence": "derived_from_official_text"
+     }
+    ],
+    "excluded": [
+     "county",
+     "municipality without a zoning ordinance"
+    ],
+    "uncertain": [
+     "city of the first class (Philadelphia): uncertain; modeled as reached (project reading (D-175), not a court decision)",
+     "city of the second class (Pittsburgh): uncertain; modeled as reached (project reading (D-175), not a court decision)"
+    ],
+    "conditional": [
+     "municipality with zoning: only on a lot or parcel where a residential building is a permitted use (section 6302)"
+    ],
+    "counsel": [
+     "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)); whether a statute applying in every municipality with zoning meets that test is for counsel.",
+     "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)); whether a statute applying in every municipality with zoning meets that test is for counsel."
+    ],
+    "status": "flag"
+   },
+   "conflicts": [
+    {
+     "id": "mpc_land_development",
+     "topic": "Subdivision and land development review",
+     "statute": "MPC 107",
+     "quote": "a group of two or more residential or nonresidential buildings",
+     "explanation": "The MPC defines land development to include improving a lot for two or more residential buildings, so a detached accessory dwelling unit beside a house can fall under it. Section 503(1.1) lets a subdivision and land development ordinance exclude the addition of an accessory building subordinate to an existing principal building, and the bill calls a conforming unit an accessory use or building; where a municipality has not adopted that exclusion, land development plan review may still apply, which the bill's by-right and ministerial approval language does not mention. These MPC provisions apply only in municipalities the MPC governs; under its Title 53 reading this bill also reaches Philadelphia and Pittsburgh, where they do not apply.",
+     "confidence": "low",
+     "status": "flagged",
+     "qualifier": "MPC 503: \"the addition of an accessory building, including farm buildings, on a lot\""
+    },
+    {
+     "id": "mpc_zoning_purposes_parking",
+     "topic": "Parking",
+     "statute": "MPC 604",
+     "quote": "vehicle parking and loading space",
+     "explanation": "The MPC's zoning purposes include providing for vehicle parking. This is a general purpose, not a mandate; a later, specific limit on parking requirements would ordinarily control, but counsel may confirm. These MPC provisions apply only in municipalities the MPC governs; under its Title 53 reading this bill also reaches Philadelphia and Pittsburgh, where they do not apply.",
+     "confidence": "low",
+     "status": "context"
+    }
+   ],
+   "not_triggered": [
+    "mpc_plat_timeline",
+    "mpc_land_development_leasehold"
+   ],
+   "topics_without_rule": [
+    {
+     "topic": "Owner occupancy",
+     "finding": "No section of the MPC or of 53 Pa.C.S. in the snapshot keeps a contrary rule (searched; Philadelphia and Pittsburgh not checked: these cities zone under statutes not in the snapshot)."
+    },
+    {
+     "topic": "Familial relationship of occupants",
+     "finding": "No section of the MPC or of 53 Pa.C.S. in the snapshot keeps a contrary rule (searched; Philadelphia and Pittsburgh not checked: these cities zone under statutes not in the snapshot)."
+    }
+   ],
+   "not_checked": [
+    "city of the first class (Philadelphia): not checked: these cities zone under statutes not in the snapshot (the conflict rules and the search cover the MPC and 53 Pa.C.S. only)",
+    "city of the second class (Pittsburgh): not checked: these cities zone under statutes not in the snapshot (the conflict rules and the search cover the MPC and 53 Pa.C.S. only)"
+   ],
+   "preemption": {
+    "present": false,
+    "expected": true,
+    "status": "absent",
+    "confidence": "low",
+    "detail": "No express preemption of local ordinances (the bill's 'may not supersede' refers to deed restrictions and covenants). Title 53 places express preemption of local ordinances in Chapter 3 (Preemptions), whose sections state it in their own text (observed in sections 301, 304 and 305); HB 2186 neither amends Chapter 3 nor states preemption in its own chapter. Whether its by-right rule displaces contrary ordinances without such language is a question for counsel."
+   },
+   "notice": "Reach and conflict check generated by Glassbox. Not legal advice: each flag is a question for legislative counsel, with a confidence label."
+  },
+  {
+   "target": "SB 1346 PN 1747",
+   "statute": "MPC as amended by SB 1346 PN 1747",
+   "reading": "MPC definition, project reading (D-093), not a court decision",
+   "reach": {
+    "rows": [
+     {
+      "local_government_class": "city of the second class A",
+      "covered": "y",
+      "examples": [
+       "Scranton"
+      ],
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "city of the third class",
+      "covered": "y",
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "borough; incorporated town",
+      "covered": "y",
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "township of the first or second class",
+      "covered": "y",
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "county of the second through eighth class",
+      "covered": "y",
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "county of the first class",
+      "covered": "n",
+      "examples": [
+       "Philadelphia County (coterminous with the city)"
+      ],
+      "basis": "Section 107 names counties of the second through eighth class only.",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "home rule municipality (other than first- and second-class cities)",
+      "covered": "y",
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "city of the first class",
+      "covered": "uncertain",
+      "modeled_reading": "n",
+      "examples": [
+       "Philadelphia"
+      ],
+      "basis": "SB 1346 amends the MPC and names neither city, so it reaches only the municipalities the MPC governs; its title repeats the MPC's list.",
+      "caveat": "Home-rule question for counsel: section 107 lists \"home rule municipality\" and Philadelphia has a home rule charter.",
+      "decision": "D-093",
+      "confidence": "project_reading",
+      "caveat_term": "home rule municipality"
+     },
+     {
+      "local_government_class": "city of the second class",
+      "covered": "uncertain",
+      "modeled_reading": "n",
+      "examples": [
+       "Pittsburgh"
+      ],
+      "basis": "SB 1346 amends the MPC and names neither city, so it reaches only the municipalities the MPC governs; its title repeats the MPC's list.",
+      "caveat": "Home-rule question for counsel: section 107 lists \"home rule municipality\" and Pittsburgh has a home rule charter.",
+      "decision": "D-093",
+      "confidence": "project_reading",
+      "caveat_term": "home rule municipality"
+     }
+    ],
+    "excluded": [
+     "county of the first class (Philadelphia County (coterminous with the city))"
+    ],
+    "uncertain": [
+     "city of the first class (Philadelphia): uncertain; modeled as not reached (project reading (D-093), not a court decision)",
+     "city of the second class (Pittsburgh): uncertain; modeled as not reached (project reading (D-093), not a court decision)"
+    ],
+    "conditional": [],
+    "counsel": [
+     "Home-rule question for counsel: section 107 lists \"home rule municipality\" and Philadelphia has a home rule charter.",
+     "Home-rule question for counsel: section 107 lists \"home rule municipality\" and Pittsburgh has a home rule charter."
+    ],
+    "status": "flag"
+   },
+   "conflicts": [
+    {
+     "id": "mpc_land_development",
+     "topic": "Subdivision and land development review",
+     "statute": "MPC 107",
+     "quote": "a group of two or more residential or nonresidential buildings",
+     "explanation": "The MPC defines land development to include improving a lot for two or more residential buildings, so a detached accessory dwelling unit beside a house can fall under it. Section 503(1.1) lets a subdivision and land development ordinance exclude the addition of an accessory building subordinate to an existing principal building, and the bill calls a conforming unit an accessory use or building; where a municipality has not adopted that exclusion, land development plan review may still apply, which the bill's by-right and ministerial approval language does not mention.",
+     "confidence": "low",
+     "status": "flagged",
+     "qualifier": "MPC 503: \"the addition of an accessory building, including farm buildings, on a lot\""
+    },
+    {
+     "id": "mpc_plat_timeline",
+     "topic": "Decision deadlines",
+     "statute": "MPC 508",
+     "quote": "not later than 90 days following the date of the regular meeting",
+     "explanation": "Where a unit also needs plat or land development approval (see the land development flags), the MPC's 90-day period for plat decisions continues to run alongside the bill's shorter deadline.",
+     "confidence": "low",
+     "status": "flagged"
+    },
+    {
+     "id": "mpc_zoning_purposes_parking",
+     "topic": "Parking",
+     "statute": "MPC 604",
+     "quote": "vehicle parking and loading space",
+     "explanation": "The MPC's zoning purposes include providing for vehicle parking. This is a general purpose, not a mandate; a later, specific limit on parking requirements would ordinarily control, but counsel may confirm.",
+     "confidence": "low",
+     "status": "context"
+    }
+   ],
+   "not_triggered": [
+    "mpc_land_development_leasehold"
+   ],
+   "topics_without_rule": [
+    {
+     "topic": "Owner occupancy",
+     "finding": "No section of the MPC or of 53 Pa.C.S. in the snapshot keeps a contrary rule (searched)."
+    },
+    {
+     "topic": "Fees",
+     "finding": "Mentioned in MPC 502-A, MPC 503-A, MPC 504-A, MPC 505-A, MPC 506-A, MPC 508-A (not reviewed; low confidence)."
+    }
+   ],
+   "not_checked": [],
+   "preemption": {
+    "present": false,
+    "expected": false,
+    "status": "absent, not expected",
+    "confidence": "low",
+    "detail": "No express preemption language. Municipal zoning power is conferred by the MPC itself, and the enacted MPC amendments collected contain no express preemption language (checked), so none is expected of an MPC amendment by observed practice."
+   },
+   "notice": "Reach and conflict check generated by Glassbox. Not legal advice: each flag is a question for legislative counsel, with a confidence label."
+  },
+  {
+   "target": "HB 2185 PN 2841",
+   "statute": "53 Pa.C.S. Chapter 6 as proposed by HB 2185 PN 2841",
+   "reading": "Title 53 definition, project reading (D-228), not a court decision",
+   "reach": {
+    "rows": [
+     {
+      "local_government_class": "city of the first class",
+      "covered": "uncertain",
+      "modeled_reading": "y",
+      "examples": [
+       "Philadelphia"
+      ],
+      "basis": "HB 2185 amends Title 53, not the MPC, and its \"Municipality\" names every city (no class), borough, incorporated town and township (Title 53 reading).",
+      "caveat": "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)). HB 2185's two operative sections differ in scope: § 602 (the by-right permission) applies only to the building types and places that § 602(d)'s population or density thresholds name (5,000, 10,000 or 20,000 residents, or 300, 400 or 500 residents per square mile), while § 603's limits on local rules carry no threshold. Whether each section meets that test is a separate question for counsel.",
+      "decision": "D-228",
+      "confidence": "project_reading",
+      "caveat_term": "(b) Applicable in every part of the Commonwealth."
+     },
+     {
+      "local_government_class": "city of the second class",
+      "covered": "uncertain",
+      "modeled_reading": "y",
+      "examples": [
+       "Pittsburgh"
+      ],
+      "basis": "HB 2185 amends Title 53, not the MPC, and its \"Municipality\" names every city (no class), borough, incorporated town and township (Title 53 reading).",
+      "caveat": "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)). HB 2185's two operative sections differ in scope: § 602 (the by-right permission) applies only to the building types and places that § 602(d)'s population or density thresholds name (5,000, 10,000 or 20,000 residents, or 300, 400 or 500 residents per square mile), while § 603's limits on local rules carry no threshold. Whether each section meets that test is a separate question for counsel.",
+      "decision": "D-228",
+      "confidence": "project_reading",
+      "caveat_term": "applicable in every part of this Commonwealth"
+     },
+     {
+      "local_government_class": "cities of other classes, boroughs, incorporated towns, townships",
+      "covered": "y",
+      "basis": "Listed in HB 2185's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "home rule municipality",
+      "covered": "uncertain",
+      "modeled_reading": "y",
+      "basis": "Not named in HB 2185's \"Municipality\" (unlike HB 2186's), which names cities, boroughs, incorporated towns and townships: a home rule municipality is reached only if it still counts as the class it held before its charter, and the snapshot holds no source that settles this for any former class (city, borough, incorporated town or township alike). The run includes it (project reading); whether the bill reaches it is a question for counsel.",
+      "decision": "D-228",
+      "confidence": "project_reading"
+     },
+     {
+      "local_government_class": "optional plan municipality; optional charter municipality",
+      "covered": "uncertain",
+      "modeled_reading": "y",
+      "basis": "Not named in HB 2185's \"Municipality\"; one is reached only if it still counts as the class it held before adopting its plan or charter, and the snapshot holds no source that settles this for any former class. The run includes it (project reading); whether the bill reaches it is a question for counsel.",
+      "decision": "D-228",
+      "optional": true,
+      "confidence": "project_reading"
+     },
+     {
+      "local_government_class": "county",
+      "covered": "n",
+      "basis": "HB 2185's \"Municipality\" lists no county.",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "municipality without a zoning ordinance",
+      "covered": "uncertain",
+      "modeled_reading": "y",
+      "basis": "Section 602(a) binds 'A zoning ordinance of a municipality': where a municipality has no zoning ordinance, section 602 has no ordinance to change, while section 603's limits on zoning, subdivision and design regulations and on permitting and licensing are not tied to a zoning ordinance. The run applies the bill in every municipality (project reading); whether and how the bill reaches these places is a question for counsel.",
+      "decision": "D-274",
+      "confidence": "project_reading"
+     },
+     {
+      "local_government_class": "municipality zoned only by a county ordinance",
+      "covered": "uncertain",
+      "modeled_reading": "y",
+      "basis": "HB 2185's \"Municipality\" lists no county, and section 602(a) binds the zoning ordinance of a municipality, so where only a county zoning ordinance applies the bill may not reach the rules in force. The run applies the bill in every municipality (project reading); whether the bill reaches these places is a question for counsel.",
+      "decision": "D-274",
+      "confidence": "project_reading"
+     }
+    ],
+    "excluded": [
+     "county"
+    ],
+    "uncertain": [
+     "city of the first class (Philadelphia): uncertain; modeled as reached (project reading (D-228), not a court decision)",
+     "city of the second class (Pittsburgh): uncertain; modeled as reached (project reading (D-228), not a court decision)",
+     "home rule municipality: uncertain; modeled as reached (project reading (D-228), not a court decision)",
+     "optional plan municipality; optional charter municipality: uncertain; modeled as reached (project reading (D-228), not a court decision)",
+     "municipality without a zoning ordinance: uncertain; modeled as reached (project reading (D-274), not a court decision)",
+     "municipality zoned only by a county ordinance: uncertain; modeled as reached (project reading (D-274), not a court decision)"
+    ],
+    "conditional": [],
+    "counsel": [
+     "Philadelphia's charter may not act contrary to acts applicable in every part of the Commonwealth or to all cities (First Class City Home Rule Act § 18(b), (c)). HB 2185's two operative sections differ in scope: § 602 (the by-right permission) applies only to the building types and places that § 602(d)'s population or density thresholds name (5,000, 10,000 or 20,000 residents, or 300, 400 or 500 residents per square mile), while § 603's limits on local rules carry no threshold. Whether each section meets that test is a separate question for counsel.",
+     "Pittsburgh's charter may not exercise powers contrary to statutes applicable in every part of the Commonwealth (53 Pa.C.S. § 2962(c)(2), (e)). HB 2185's two operative sections differ in scope: § 602 (the by-right permission) applies only to the building types and places that § 602(d)'s population or density thresholds name (5,000, 10,000 or 20,000 residents, or 300, 400 or 500 residents per square mile), while § 603's limits on local rules carry no threshold. Whether each section meets that test is a separate question for counsel."
+    ],
+    "status": "flag"
+   },
+   "conflicts": [
+    {
+     "id": "mpc_plat_timeline",
+     "topic": "Decision deadlines",
+     "statute": "MPC 508",
+     "quote": "not later than 90 days following the date of the regular meeting",
+     "explanation": "Where a unit also needs plat or land development approval (see the land development flags), the MPC's 90-day period for plat decisions continues to run alongside the bill's shorter deadline. These MPC provisions apply only in municipalities the MPC governs; under its Title 53 reading this bill also reaches Philadelphia and Pittsburgh, where they do not apply.",
+     "confidence": "low",
+     "status": "flagged"
+    },
+    {
+     "id": "mpc_land_development_leasehold",
+     "topic": "Subdivision and land development review",
+     "statute": "MPC 107",
+     "quote": "between or among two or more existing or prospective occupants",
+     "explanation": "The MPC's land development definition also covers allocating space between two or more prospective occupants by leaseholds or condominiums, so a new duplex, triplex or quadplex divided that way may need land development approval. Section 503(1.1) lets an ordinance exclude only conversions of an existing single-family or semi-detached dwelling into not more than three units (not condominiums); the bill does not mention land development. These MPC provisions apply only in municipalities the MPC governs; under its Title 53 reading this bill also reaches Philadelphia and Pittsburgh, where they do not apply.",
+     "confidence": "low",
+     "status": "flagged",
+     "qualifier": "MPC 503: \"the conversion of an existing single-family detached dwelling\""
+    }
+   ],
+   "not_triggered": [
+    "mpc_land_development",
+    "mpc_zoning_purposes_parking"
+   ],
+   "topics_without_rule": [
+    {
+     "topic": "Fees",
+     "finding": "Mentioned in MPC 502-A, MPC 503-A, MPC 504-A, MPC 505-A, MPC 506-A, MPC 508-A (not reviewed; low confidence). For Philadelphia and Pittsburgh not checked: these cities zone under statutes not in the snapshot."
+    }
+   ],
+   "not_checked": [
+    "city of the first class (Philadelphia): not checked: these cities zone under statutes not in the snapshot (the conflict rules and the search cover the MPC and 53 Pa.C.S. only)",
+    "city of the second class (Pittsburgh): not checked: these cities zone under statutes not in the snapshot (the conflict rules and the search cover the MPC and 53 Pa.C.S. only)"
+   ],
+   "preemption": {
+    "present": false,
+    "expected": true,
+    "status": "absent",
+    "confidence": "low",
+    "detail": "No express preemption of local ordinances. Title 53 places express preemption of local ordinances in Chapter 3 (Preemptions), whose sections state it in their own text (observed in sections 301, 304 and 305); HB 2185 neither amends Chapter 3 nor states preemption in its own chapter. Whether its by-right rule displaces contrary ordinances without such language is a question for counsel."
+   },
+   "notice": "Reach and conflict check generated by Glassbox. Not legal advice: each flag is a question for legislative counsel, with a confidence label."
+  },
+  {
+   "target": "Starter bill: Accessory dwelling units",
+   "statute": "MPC (Act 247 of 1968)",
+   "reading": "MPC definition, project reading (D-093), not a court decision",
+   "reach": {
+    "rows": [
+     {
+      "local_government_class": "city of the first class",
+      "covered": "uncertain",
+      "modeled_reading": "n",
+      "examples": [
+       "Philadelphia"
+      ],
+      "basis": "Section 107's \"Municipality\" lists cities of the second class A and third class only; no first-class city is named, so the MPC does not govern zoning in Philadelphia.",
+      "caveat": "Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading.",
+      "decision": "D-093",
+      "confidence": "project_reading",
+      "caveat_term": "home rule municipality"
+     },
+     {
+      "local_government_class": "city of the second class",
+      "covered": "uncertain",
+      "modeled_reading": "n",
+      "examples": [
+       "Pittsburgh"
+      ],
+      "basis": "Section 107's \"Municipality\" lists cities of the second class A and third class only; no second-class city is named, so the MPC does not govern zoning in Pittsburgh.",
+      "caveat": "Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading.",
+      "decision": "D-093",
+      "confidence": "project_reading",
+      "caveat_term": "home rule municipality"
+     },
+     {
+      "local_government_class": "city of the second class A",
+      "covered": "y",
+      "examples": [
+       "Scranton"
+      ],
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "city of the third class",
+      "covered": "y",
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "borough; incorporated town",
+      "covered": "y",
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "township of the first or second class",
+      "covered": "y",
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "county of the second through eighth class",
+      "covered": "y",
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "county of the first class",
+      "covered": "n",
+      "examples": [
+       "Philadelphia County (coterminous with the city)"
+      ],
+      "basis": "Section 107 names counties of the second through eighth class only.",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "home rule municipality (other than first- and second-class cities)",
+      "covered": "y",
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     }
+    ],
+    "excluded": [
+     "county of the first class (Philadelphia County (coterminous with the city))"
+    ],
+    "uncertain": [
+     "city of the first class (Philadelphia): uncertain; modeled as not reached (project reading (D-093), not a court decision)",
+     "city of the second class (Pittsburgh): uncertain; modeled as not reached (project reading (D-093), not a court decision)"
+    ],
+    "conditional": [],
+    "counsel": [
+     "Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading.",
+     "Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading."
+    ],
+    "status": "flag"
+   },
+   "conflicts": [
+    {
+     "id": "mpc_land_development",
+     "topic": "Subdivision and land development review",
+     "statute": "MPC 107",
+     "quote": "a group of two or more residential or nonresidential buildings",
+     "explanation": "The MPC defines land development to include improving a lot for two or more residential buildings, so a detached accessory dwelling unit beside a house can fall under it. Section 503(1.1) lets a subdivision and land development ordinance exclude the addition of an accessory building subordinate to an existing principal building, and the bill calls a conforming unit an accessory use or building; where a municipality has not adopted that exclusion, land development plan review may still apply, which the bill's by-right and ministerial approval language does not mention.",
+     "confidence": "low",
+     "status": "flagged",
+     "qualifier": "MPC 503: \"the addition of an accessory building, including farm buildings, on a lot\""
+    },
+    {
+     "id": "mpc_plat_timeline",
+     "topic": "Decision deadlines",
+     "statute": "MPC 508",
+     "quote": "not later than 90 days following the date of the regular meeting",
+     "explanation": "Where a unit also needs plat or land development approval (see the land development flags), the MPC's 90-day period for plat decisions continues to run alongside the bill's shorter deadline.",
+     "confidence": "low",
+     "status": "flagged"
+    },
+    {
+     "id": "mpc_zoning_purposes_parking",
+     "topic": "Parking",
+     "statute": "MPC 604",
+     "quote": "vehicle parking and loading space",
+     "explanation": "The MPC's zoning purposes include providing for vehicle parking. This is a general purpose, not a mandate; a later, specific limit on parking requirements would ordinarily control, but counsel may confirm.",
+     "confidence": "low",
+     "status": "context"
+    }
+   ],
+   "not_triggered": [
+    "mpc_land_development_leasehold"
+   ],
+   "topics_without_rule": [
+    {
+     "topic": "Owner occupancy",
+     "finding": "No section of the MPC or of 53 Pa.C.S. in the snapshot keeps a contrary rule (searched)."
+    },
+    {
+     "topic": "Fees",
+     "finding": "Mentioned in MPC 502-A, MPC 503-A, MPC 504-A, MPC 505-A, MPC 506-A, MPC 508-A (not reviewed; low confidence)."
+    }
+   ],
+   "not_checked": [],
+   "preemption": {
+    "present": false,
+    "expected": false,
+    "status": "absent, not expected",
+    "confidence": "low",
+    "detail": "No express preemption language. Municipal zoning power is conferred by the MPC itself, and the enacted MPC amendments collected contain no express preemption language (checked), so none is expected of an MPC amendment by observed practice. The bill carries an express floor clause (its provisions are minimum standards; more permissive local rules are allowed; a more restrictive local provision is void to the extent of the conflict; template wording, D-276): whether it displaces conflicting local rules, including under home rule charters, is a question for counsel."
+   },
+   "notice": "Reach and conflict check generated by Glassbox. Not legal advice: each flag is a question for legislative counsel, with a confidence label."
+  },
+  {
+   "target": "Starter bill: Duplex, triplex and quadplex housing",
+   "statute": "MPC (Act 247 of 1968)",
+   "reading": "MPC definition, project reading (D-093), not a court decision",
+   "reach": {
+    "rows": [
+     {
+      "local_government_class": "city of the first class",
+      "covered": "uncertain",
+      "modeled_reading": "n",
+      "examples": [
+       "Philadelphia"
+      ],
+      "basis": "Section 107's \"Municipality\" lists cities of the second class A and third class only; no first-class city is named, so the MPC does not govern zoning in Philadelphia.",
+      "caveat": "Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading.",
+      "decision": "D-093",
+      "confidence": "project_reading",
+      "caveat_term": "home rule municipality"
+     },
+     {
+      "local_government_class": "city of the second class",
+      "covered": "uncertain",
+      "modeled_reading": "n",
+      "examples": [
+       "Pittsburgh"
+      ],
+      "basis": "Section 107's \"Municipality\" lists cities of the second class A and third class only; no second-class city is named, so the MPC does not govern zoning in Pittsburgh.",
+      "caveat": "Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading.",
+      "decision": "D-093",
+      "confidence": "project_reading",
+      "caveat_term": "home rule municipality"
+     },
+     {
+      "local_government_class": "city of the second class A",
+      "covered": "y",
+      "examples": [
+       "Scranton"
+      ],
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "city of the third class",
+      "covered": "y",
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "borough; incorporated town",
+      "covered": "y",
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "township of the first or second class",
+      "covered": "y",
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "county of the second through eighth class",
+      "covered": "y",
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "county of the first class",
+      "covered": "n",
+      "examples": [
+       "Philadelphia County (coterminous with the city)"
+      ],
+      "basis": "Section 107 names counties of the second through eighth class only.",
+      "confidence": "derived_from_official_text"
+     },
+     {
+      "local_government_class": "home rule municipality (other than first- and second-class cities)",
+      "covered": "y",
+      "basis": "Named in section 107's \"Municipality\".",
+      "confidence": "derived_from_official_text"
+     }
+    ],
+    "excluded": [
+     "county of the first class (Philadelphia County (coterminous with the city))"
+    ],
+    "uncertain": [
+     "city of the first class (Philadelphia): uncertain; modeled as not reached (project reading (D-093), not a court decision)",
+     "city of the second class (Pittsburgh): uncertain; modeled as not reached (project reading (D-093), not a court decision)"
+    ],
+    "conditional": [],
+    "counsel": [
+     "Section 107 also lists \"home rule municipality\" and Philadelphia has a home rule charter; whether that phrase brings a first-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading.",
+     "Pittsburgh has a home rule charter and section 107 lists \"home rule municipality\"; whether that brings a second-class city under the MPC is a question for counsel. The project reads it as not covered (D-092, D-093: a project reading, not a court decision); the model runs that reading."
+    ],
+    "status": "flag"
+   },
+   "conflicts": [
+    {
+     "id": "mpc_plat_timeline",
+     "topic": "Decision deadlines",
+     "statute": "MPC 508",
+     "quote": "not later than 90 days following the date of the regular meeting",
+     "explanation": "Where a unit also needs plat or land development approval (see the land development flags), the MPC's 90-day period for plat decisions continues to run alongside the bill's shorter deadline.",
+     "confidence": "low",
+     "status": "flagged"
+    },
+    {
+     "id": "mpc_land_development_leasehold",
+     "topic": "Subdivision and land development review",
+     "statute": "MPC 107",
+     "quote": "between or among two or more existing or prospective occupants",
+     "explanation": "The MPC's land development definition also covers allocating space between two or more prospective occupants by leaseholds or condominiums, so a new duplex, triplex or quadplex divided that way may need land development approval. Section 503(1.1) lets an ordinance exclude only conversions of an existing single-family or semi-detached dwelling into not more than three units (not condominiums); the bill does not mention land development.",
+     "confidence": "low",
+     "status": "flagged",
+     "qualifier": "MPC 503: \"the conversion of an existing single-family detached dwelling\""
+    }
+   ],
+   "not_triggered": [
+    "mpc_land_development",
+    "mpc_zoning_purposes_parking"
+   ],
+   "topics_without_rule": [],
+   "not_checked": [],
+   "preemption": {
+    "present": false,
+    "expected": false,
+    "status": "absent, not expected",
+    "confidence": "low",
+    "detail": "No express preemption language. Municipal zoning power is conferred by the MPC itself, and the enacted MPC amendments collected contain no express preemption language (checked), so none is expected of an MPC amendment by observed practice. The bill carries an express floor clause (its provisions are minimum standards; more permissive local rules are allowed; a more restrictive local provision is void to the extent of the conflict; template wording, D-276): whether it displaces conflicting local rules, including under home rule charters, is a question for counsel."
+   },
+   "notice": "Reach and conflict check generated by Glassbox. Not legal advice: each flag is a question for legislative counsel, with a confidence label."
+  }
+ ]
+}
