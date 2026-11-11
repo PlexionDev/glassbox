@@ -48,6 +48,9 @@ def test_every_input_is_labelled_and_sourced():
             assert q["label"] in LABELS, where
             assert str(q["source"]).strip(), where
             assert isinstance(q["verified"], bool), where
+            if q["label"] == "measured" and not q["verified"]:
+                assert q.get("status") == "to be measured, not yet read" and q["central"] is None, where
+                assert "to be measured, not yet read" in DOC, where
             if q["central"] is None:
                 assert q.get("range_note"), where
             else:

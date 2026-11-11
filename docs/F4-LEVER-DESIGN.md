@@ -8,7 +8,9 @@ Decision D-373 (revised after independent review). Machine-readable register: `l
 
 ## 1. Rules for every lever
 
-**Input labels.** **measured**: counted in an open dataset. **borrowed**: a figure from a published study, a statute or another place. **assumed**: no source read gives it; a judgment with the widest honest range. An input counts as read (`verified: true`) only when its value was read from the source, in the repository or through `pipeline/source_access.py`, and frozen in the register; anything not read is labelled assumed.
+**Input labels.** **measured**: counted in an open dataset. **borrowed**: a figure from a published study, a statute or another place. **assumed**: no source read gives it; a judgment with the widest honest range. An input counts as read (`verified: true`) only when its value was read from the source, in the repository or through `pipeline/source_access.py`, and frozen in the register; anything not read is labelled assumed. A measured input whose dataset is named but not yet read has the status **to be measured, not yet read** and no number.
+
+**Fetch rule (second review).** From now on F4 work makes no direct `register_gated` calls: a host is fetched only when `pipeline/sources.yaml` or `pipeline/access_extra.yaml` already records its terms basis.
 
 **Model parts.** Site inventory and eligibility (`eligibility.ts`, `siteInventory.ts`, `lotSizeCap.ts` channel 1, the TOD stop table); builder economics (`proforma.ts`, `approvalClock.ts`, `singleStair.ts`, `runFeeBenchmark`, `runParkingBenchmark`); uptake (`scenario.ts` `adoptionIncrement`, `runAduBenchmark`, `runMissingMiddleBenchmark`); reach (`exclusions.ts` `reformReach`, coverage shares).
 
@@ -28,19 +30,21 @@ Decision D-373 (revised after independent review). Machine-readable register: `l
 
 **Evidence label (coordinator ruling M11).** An on-screen label "assumption-driven: shows direction, not size" sits beside any result whose spread is driven by an input marked as such in the register: design_standards, by_right, opt_out, adu_per_lot's California second-unit share, owner_occupancy's blocked share, and the lot-shape inputs of setbacks and max_stories. The opt-out share, the hearing approval odds and the design premium are user settings, shown with their ranges.
 
-## 2. Sources read for this revision, and sources that stayed unreadable
+## 2. Sources read for this register, how each host was cleared, and what stayed unreadable
 
-Read through the guard (`pipeline/source_access.py`) and frozen in the register:
-- **Census SOC**, multifamily units completed by square feet (`mfu_squarefeet_cust.xls`, SHA-256 403be17c…1e17): United States 2021 to 2025, 46.9% under 1,000 sq ft and 28.1% at 1,000 to 1,199, median about 1,022 sq ft; Northeast 58.4% under 1,000.
-- **Census 2020 Gazetteer**, county subdivisions (SHA-256 2225787f…0c66): 2,573 Pennsylvania rows with land area; recorded as `census_gazetteer_cousubs` in `pipeline/sources.yaml`.
-- **City of Seattle OPCD, 2024 ADU Annual Report** (SHA-256 70915fa9…6289; terms basis recorded in `pipeline/access_extra.yaml`): Exhibit 4, 798 ADUs in Neighborhood Residential zones, 18 of them (2%) on lots that already had an ADU, 182 lots built two at once; Exhibit 5, 28 of 353 ADU-only sites built two.
-- **HB 2185 § 602(d)** (repository bill text): thresholds of 5,000, 10,000 and 20,000 residents, or density over 300, 400 and 500 per sq mi, using "the most recent Federal decennial census" and "the land area of the municipality as reported by the United States Census Bureau".
+Read and frozen in the register:
+- **Census SOC**, multifamily units completed by square feet (`mfu_squarefeet_cust.xls`, SHA-256 403be17c…1e17). Cleared at fetch time by the census.gov terms basis already in `pipeline/sources.yaml`. The area is **gross**: all floors on exterior dimensions divided by the units in the building, so common areas are included. Published median (sheet MFUMedAvgSqft), all units: United States 2021 1,046, 2022 1,017, 2023 1,006, 2024 1,006, 2025 1,004; Northeast 2021 1,039, 2022 989, 2023 942, 2024 857, 2025 864 sq ft.
+- **Census 2020 Gazetteer**, county subdivisions (SHA-256 2225787f…0c66). Cleared by the same recorded census terms basis; recorded afterwards as `census_gazetteer_cousubs`. 2,573 Pennsylvania rows, one of them Lake Erie water with no land (dropped): 2,572 county-subdivision rows forming 2,560 municipalities, 12 of them in more than one county.
+- **City of Seattle OPCD, 2024 ADU Annual Report** (SHA-256 70915fa9…6289). **Cleared by a direct `register_gated` call**, not by a recorded host row: the Terms of Use page and then the report were read under that basis, and the `seattle.gov` rows in `pipeline/access_extra.yaml` were written after the reads (robots checked by the guard). Exhibit 4: 798 ADUs in Neighborhood Residential zones, 18 (2%) on lots that already had one, 182 lots built two at once; Exhibit 5: 28 of 353 ADU-only sites built two.
+- **HB 2185 § 602(d)** (repository bill text, no fetch).
 
-Unreadable (final under the rules):
-- **HCD APR parcels, D-051 tuning split** (for California's second-unit share): data.ca.gov's robots file now disallows the datastore path for the project User-Agent.
-- **Connecticut opt-out record** (Public Act 21-29): no official URL found through the guard; the state site search works only through scripts.
-- **Manville, Monkkonen, Gray and Phillips (2023)**, hearing delay: eScholarship's robots file answers 403; the publisher has no recorded open terms basis, so it was not attempted.
-- **California SB 13 (2019), AB 976 (2023) and the 4-foot ADU setback cap**: leginfo answers automated requests with 403 (recorded in `pipeline/law/sources.json`).
+Probes that gave no value: **portal.ct.gov** (the state privacy page, twice, and a content search for the opt-out record) under a direct `register_gated` basis; portal.ct.gov has no recorded terms basis, the search was a content search, not terms reading, and nothing from it is used (the release-archive rows say so). Census index pages (to find the SOC table). eScholarship and data.ca.gov were refused by the guard before any request.
+
+Unreadable or closed:
+- **HCD APR parcels, D-051 tuning split** (California's second-unit share): data.ca.gov's robots file disallows the datastore path for the project User-Agent, and Paul declined a request to HCD (2026-11-10). The share stays assumed (0.1, range 0 to 0.3) under the assumption-driven label; no further HCD reads.
+- **Connecticut opt-out record** (Public Act 21-29): no official URL found.
+- **Manville, Monkkonen, Gray and Phillips (2023)**, hearing delay: eScholarship's robots file answers 403; the publisher has no recorded open terms basis.
+- **California SB 13 (2019), AB 976 (2023) and the 4-foot ADU setback cap**: leginfo answers automated requests with 403.
 
 ## 3. Summary
 
@@ -48,17 +52,17 @@ Unreadable (final under the rules):
 | --- | --- | --- | --- | --- | --- |
 | adu_per_lot | Site inventory (ledger), uptake | second-ADU rate (borrowed, Seattle); California second-unit share (assumed); unit cost and rent (borrowed) | 0 gives zero; 2 ≥ 1; rate 0 makes 2 equal 1 | yes | lot ledger (D-288, D-367); ADU types (D-175) |
 | owner_occupancy | Uptake, reach (ADU runs only) | renter share (measured); adopting share (borrowed, two readings); blocked share (assumed); owner-lot drag (assumed) | allowed ≤ barred; renter share 0 makes them equal | yes | ADU benchmark; local ADU law (D-109) |
-| max_stories | Site inventory, builder economics | lot bins (measured); floor area per home (measured); circulation, coverage, fourth-story premium (assumed); second stair (borrowed) | official through the same lot-fit, ratio 1; non-decreasing in stories | yes | setbacks (shared lot-fit); single_stair |
+| max_stories | Site inventory, builder economics | lot bins (measured); gross floor area per home (measured, SOC basis); coverage, fourth-story premium (assumed); second stair (borrowed) | official through the same lot-fit, ratio 1; non-decreasing in stories | yes | setbacks (shared lot-fit); single_stair |
 | min_lot_size | Site inventory, builder economics, uptake | lot-size lever file (borrowed; Houston-tuned); sewered and binding shares (assumed, existing) | smaller cap ≥ larger cap; existing variants identical | yes (variant table in model/src) | lot-size lever (D-114) |
-| setbacks | Site inventory | training-split lot bins (measured); ADU footprint and 4 ft cap (borrowed); house footprint, setbacks, lot shape, separation (assumed) | g = 1 at official; smaller setbacks never lower g | yes | max_stories (shared lot-fit); lot room (D-046), not refit |
+| setbacks | Site inventory | training-split lot bins (measured); ADU footprint and 4 ft cap (borrowed); within-bin shape, house footprint and shape, setbacks, lot shape, separation (assumed) | g = 1 at official; bill setting gives g = 1 at central values (house width binds); smaller setbacks never lower g | yes | max_stories (shared lot-fit); lot room (D-046), not refit |
 | single_stair | Builder economics, site inventory | single-stair lever file (borrowed, measured, some judgment) | channel A at 4 ≤ 5 ≤ 6 stories; existing variants identical | yes (variant table in model/src) | single-stair lever (D-122, D-126) |
 | parking_per_home | Builder economics | spaces required (assumed); share dropped (borrowed); cost per space (borrowed) | cap 0 is official; cap ≥ requirement gives zero; non-increasing in cap | yes | parking benchmark; HB 2185 market parking (D-093) |
 | fee_amount | Builder economics | fee level (borrowed); PA documented fees (measured); output response (borrowed) | $0 gives zero; non-decreasing in amount | no (run-time pin) | fee benchmark |
-| reach_population | Reach | 2020 population, land area, homes by municipality (measured); alternative-reading share (assumed) | non-increasing in threshold; municipal sums equal county | yes (exclusions.ts; tiers in benchmarks.ts) | place exclusions (D-093) |
+| reach_population | Reach | land area by municipality (measured); 2020 population and homes by municipality (measured: to be measured, not yet read); alternative-reading share (assumed) | non-increasing in threshold; municipal sums equal county | yes (exclusions.ts; tiers in benchmarks.ts) | place exclusions (D-093) |
 | tod_frequency | Site inventory (stops) | GTFS stops (measured); headway rule (borrowed); TOD rate (borrowed) | longer headway gives a superset of stops; rail-only labelled | no (adapter and flag) | TOD benchmark (D-050, D-239, D-247) |
 | opt_out | Reach | opt-out share, restrictive-town odds, floor credit (assumed) | share 1, floor 0 gives zero; monotone | yes | reach_population (same file) |
-| by_right | Builder economics, uptake | approval odds, extra months, deterrence, permit-risk share (assumed) | hearing ≤ by right; odds 1, months 0, deterrence 0 nests | yes | approval-clock lever (D-116); design_standards |
-| design_standards | Builder economics | design premium, review share, time share (assumed) | local review ≤ official (objective) | yes | by_right (shared terms) |
+| by_right | Builder economics, uptake | approval odds, extra months, deterrence, permit-risk share (assumed) | hearing ≤ by right; odds 1, months 0, deterrence 0 nests | yes | approval-clock lever (D-116); design_standards; starts after D-375 |
+| design_standards | Builder economics | design premium, review share, time share (assumed) | local review ≤ official (objective) | yes | by_right (shared terms); starts after D-375 |
 
 ## 4. The levers
 
@@ -72,7 +76,7 @@ Each section gives (1) what it changes and where, (2) inputs, (3) checks, (4) di
 | Input | Label | Source | Central | Range |
 | --- | --- | --- | --- | --- |
 | `f4_second_adu_relative_rate` | borrowed | Seattle 2024 ADU report: 28 of 353 ADU-only sites built two (central); 18 of 798 ADUs added to lots with one (low); 182 two-ADU lots of 598, redevelopment included (high) | 0.08 | 0.02 to 0.3 |
-| `f4_ca_second_unit_share` | assumed | Judgment; the HCD parcel source was refused by robots | 0.1 | 0 to 0.3 |
+| `f4_ca_second_unit_share` | assumed | Judgment; the HCD parcel source was refused by robots and Paul declined a request to HCD | 0.1 | 0 to 0.3 |
 | `adu_types_cost_ratio_attached` | borrowed | Existing `adu_types_*` ratios | per source | as recorded |
 
 3. **Checks.** Setting 1 is official (figures identical). Setting 0 gives zero ADU increment. Setting 2 ≥ setting 1 everywhere; with the rate at 0, or the California share at 1, they are equal. ADUs never exceed 2 × lots with room; lots are conserved. **Published comparison:** none available (Seattle sets the input, so comparing with it would be circular). **Error bar:** three full runs.
@@ -97,26 +101,25 @@ Each section gives (1) what it changes and where, (2) inputs, (3) checks, (4) di
 
 ### 4.3 max_stories: maximum stories
 
-1. **What it changes.** The height limit for 2 to 6 home buildings. Acts on the **site inventory** and **builder economics** through a new lot-fit function (`model/src/lotFit.ts`): f(stories, setbacks) = mean homes that fit per project over the lot-area bins, capped at homes per lot. Every setting, the official one included, goes through f, and the run uses homes per project × f(setting) ÷ f(official), so the official figures are unchanged. Above 3 stories a second stair and corridor are costed unless the single_stair setting covers that height.
+1. **What it changes.** The height limit for 2 to 6 home buildings. Acts on the **site inventory** and **builder economics** through a new lot-fit function (`model/src/lotFit.ts`): f(stories, setbacks) = mean homes that fit per project over the lot-area bins, capped at homes per lot, with homes sized at the published gross floor area (no separate circulation share, so nothing is counted twice). Every setting, the official one included, goes through f, and the run uses homes per project × f(setting) ÷ f(official), so the official figures are unchanged. Above 3 stories a second stair and corridor, and a fourth-story structural premium, are costed through `storyCostFactor` in `lotFit.ts` (group F); the integrator applies it to hard cost in `runMissingMiddleBenchmark`, so group E's `proforma.ts` is not touched. The second stair is skipped when the single_stair setting covers that height.
 2. **Inputs.**
 
 | Input | Label | Source | Central | Range |
 | --- | --- | --- | --- | --- |
 | `lot_area_bins` | measured | Training-split parcel bins (`validation/lot_size_cap_bins.json`); no refit on the D-046 truth counties | per source | per class |
-| `f4_net_sqft_per_home` | measured | Census SOC (read 2026-11-10): United States 2021 to 2025 median about 1,022 sq ft; Northeast 58% under 1,000; the low end is judgment | 1000 | 800 to 1400 |
-| `f4_circulation_share` | assumed | Judgment | 0.1 | 0.05 to 0.2 |
+| `f4_gross_sqft_per_home` | measured | Census SOC, sheet MFUMedAvgSqft: United States 2025 published median (gross); low end just under the Northeast 2024 median (857), high end just above the United States 2023 for-sale median (1,345); 1,400 closes the third bin (1,200 to 1,399) | 1004 | 850 to 1350 |
 | `f4_max_building_coverage` | assumed | Judgment; no Pennsylvania survey | 0.35 | 0.25 to 0.5 |
 | `f4_cost_premium_above_3_stories` | assumed | Judgment (structure, stairs excluded) | 0.03 | 0 to 0.1 |
 | `ss_cost_saving_share` | borrowed | Pew (2025) via the single-stair lever file: second stair and corridor | 0.095 | 0.06 to 0.13 |
 
 3. **Checks.** At 3 stories f(official) ÷ f(official) = 1, so figures are identical. Homes per project are non-decreasing in stories and never exceed homes per lot. Floor area never exceeds stories × lot area × coverage. At 4 stories the second-stair cost is charged unless single_stair is at 4 or more. **Published comparison:** none available. **Error bar:** one full run per setting.
-4. **Disclosure.** "Whether a building fits rests on an assumed coverage limit, circulation share and typical lot; Pennsylvania's local height and coverage rules were not surveyed. Results are relative to the 3-story official fit." **Bias: unknown.**
+4. **Disclosure.** "Whether a building fits rests on an assumed coverage limit and typical lot, with homes sized at the published gross floor area; Pennsylvania's local height and coverage rules were not surveyed. Results are relative to the 3-story official fit." **Bias: unknown.**
 5. **Dependencies.** setbacks (same function); single_stair (second-stair cost). Wave 1, group F.
 
 ### 4.4 min_lot_size: minimum lot size
 
 1. **What it changes.** A cap on the smallest lot towns may require (3,000, 5,000 or 10,000 sq ft). Acts on the **site inventory**, **builder economics** and **uptake** through `lotSizeCap.ts` `runLotSizeCap`. **Model change:** a Pennsylvania variant row in `LOT_SIZE_CAP_VARIANTS`, using the existing `lsc_` coverage and binding parameters; no new mechanism.
-2. **Inputs.** The split mechanism was tuned on the Houston T5 case (E-093, E-096, E-098; D-129). Six parameters come from the Houston retrocast overlay: `lsc_share_penciling_split`, `lsc_binding_share`, `lsc_ramp_years`, `lsc_substitution_share`, `lsc_rent_to_median_ratio` and `lsc_land_to_median_value`. They are carried unchanged, not re-chosen.
+2. **Inputs.** The split mechanism was tuned on the Houston T5 case (E-093, E-096, E-098; D-129). Six parameters come from the Houston retrocast overlay: `lsc_share_penciling_split`, `lsc_binding_share`, `lsc_ramp_years`, `lsc_substitution_share`, `lsc_rent_to_median_ratio` and `lsc_land_to_median_value`. They are carried unchanged, not re-chosen. The split-rate prior's similarity pooling (`lsc_sim_weight_value`, `lsc_sim_weight_density`, `lsc_sim_weight_land`, `lsc_sim_bandwidth` and the shared draw `lsc_split_rate_z`; E-099, E-102 to E-104) pools published split counts in which Houston's two areas are evidence places.
 
 | Input | Label | Source | Central | Range |
 | --- | --- | --- | --- | --- |
@@ -125,28 +128,36 @@ Each section gives (1) what it changes and where, (2) inputs, (3) checks, (4) di
 | `lsc_binding_share` | assumed | Existing judgment from the Houston overlay | 0.5 | 0.25 to 0.75 |
 
 3. **Checks.** "None" is official; the four existing variants are identical. A smaller cap never gives fewer homes. Splits never exceed lots at least twice the cap; homes per split lot stay within 2 to 4. Binding share 0 gives zero. **Published comparison:** none available (Houston is the tuning case, so a comparison would be circular). **Error bar:** one full run per cap.
-4. **Disclosure.** "No Pennsylvania bill sets a lot-size cap; the setting is a what-if. The split mechanism was tuned on one place, Houston (T5), and six of its parameters come from that case; Pennsylvania's sewer limits and subdivision review are carried only as assumed shares." **Bias: high.**
+4. **Disclosure.** "No Pennsylvania bill sets a lot-size cap; the setting is a what-if. The split mechanism was tuned on one place, Houston (T5), six of its parameters come from that case, and its split-rate prior (lsc_sim_weight_value, lsc_sim_weight_density, lsc_sim_weight_land, lsc_sim_bandwidth, lsc_split_rate_z) pools published counts that include Houston; Pennsylvania's sewer limits and subdivision review are carried only as assumed shares." **Bias: high.**
 5. **Dependencies.** Lot-size lever (D-114). Wave 1, group C.
 
 ### 4.5 setbacks: setbacks and lot coverage
 
-1. **What it changes.** How far buildings sit from lot lines. Acts on the **site inventory** as a factor on the fitted lot-room share (`eligibility.ts` `roomShareCentral` and its draws), not a refit: g = S(T(setting)) ÷ S(T(official)), where T is the smallest lot that holds the house and a detached ADU (front, side and rear setbacks, footprints, separation, lot shape; `lotFit.ts`) and S is the share of lots at least that large in the training-split bins of the county's density class. g = 1 at the official setting. **California's reference room share** is held at its official value: California already caps ADU side and rear setbacks at 4 feet, so its calibration reflects 4-foot rules (statute text unreadable; stated, not verified). The room model's 5,000 sq ft definition is documentation only; no code reads a threshold.
+1. **What it changes.** How far buildings sit from lot lines. Acts on the **site inventory** as a factor on the fitted lot-room share (`eligibility.ts` `roomShareCentral` and its draws), not a refit: g = S(T(setting)) ÷ S(T(official)), where S(T) is the share of lots at least T sq ft in the training-split bins of the county's density class. g = 1 at the official setting. **California's reference room share** is held at its official value: California already caps ADU side and rear setbacks at 4 feet, so its calibration reflects 4-foot rules (statute text unreadable; stated, not verified). The room model's 5,000 sq ft definition is documentation only; no code reads a threshold.
+
+   **Geometry of T** (`lotFit.ts`). Lot: a rectangle of width w and depth r w. House: a rectangle of footprint H with depth over width q (width sqrt(H ÷ q)), set back F from the street and s_h from each side line; no bill changes these. ADU: a square of footprint A (side sqrt(A)) in the rear yard, separation e behind the house, rear setback r_a, side setback s_a on both sides. The lot fits when w ≥ sqrt(H ÷ q) plus 2 s_h (house width), w ≥ sqrt(A) plus 2 s_a (ADU width) and r w ≥ F plus the house depth plus e plus sqrt(A) plus r_a (depth). T = r × (the largest of the three widths) squared. **The bills' 4-foot cap touches only s_a and r_a.**
+
+   **Evaluated now (2026-11-10), at central values:** the house width binds (51.0 ft, T about 6,498 sq ft) under local rules, the bill setting and no ADU setback alike, so **the bill setting leaves g = 1 at central values**. No effect is forced. Across the assumed ranges (triangular, 20,000 draws, seed 1) the house width binds in about 65% of draws, depth in about 35% and ADU width in about 0.5%; the cap lowers T only in the draws where depth binds (about 35%).
+
+   **Lot bins.** `validation/eligible_lots_truth.json`, counties with `room_split` = train (the locked D-057 test counties left out), through `pipeline/lot_size_cap_bins.py`. Bin edges in acres: under 0.115 (lowest lower edge set at 1,000 sq ft), 0.115 to 0.25, 0.25 to 1, 1 to 10, 10 or more. T near 6,500 sq ft falls inside the 0.115 to 0.25 acre bin, so S(T) depends on the assumed within-bin shape (log-uniform, as the pipeline already assumes).
 2. **Inputs.**
 
 | Input | Label | Source | Central | Range |
 | --- | --- | --- | --- | --- |
-| `lot_area_bins_training` | measured | Training-split parcel bins; new edges from the same counties | per source | per class |
+| `lot_area_bins_training` | measured | `eligible_lots_truth.json` training split; edges as above | per source | per class |
+| `f4_within_bin_shape` | assumed | Log-uniform within a bin, as the pipeline assumes | per source | a shape |
 | `f4_house_footprint_sqft` | assumed | Judgment; SOC covers new homes only | 1200 | 800 to 1800 |
+| `f4_house_aspect_ratio` | assumed | Judgment | 1.25 | 1 to 2 |
 | `f4_adu_footprint_sqft` | borrowed | Contest ADU definition, 600 sq ft on one floor (two floors halve it) | 600 | 300 to 600 |
 | `f4_front_setback_ft` | assumed | Judgment | 25 | 15 to 40 |
-| `f4_local_side_setback_ft` | assumed | Judgment | 10 | 5 to 15 |
+| `f4_local_side_setback_ft` | assumed | Judgment (house and, under local rules, ADU) | 10 | 5 to 15 |
 | `f4_local_rear_setback_ft` | assumed | Judgment | 10 | 4 to 35 |
 | `f4_bill_setback_cap_ft` | borrowed | HB 2186 § 6305(6), SB 1346 § 603.2(h) | 4 | 4 to 4 |
 | `f4_lot_depth_to_width` | assumed | Judgment | 2.5 | 1.5 to 4 |
 | `f4_building_separation_ft` | assumed | Judgment; code text not read | 10 | 6 to 20 |
 
-3. **Checks.** At "local rules" g = 1, so figures are identical. Smaller setbacks never lower g; g × room share never exceeds 1. T is never below the two footprints plus separation. California's reference room share is unchanged. **Published comparison:** none available. **Error bar:** one full run per setting.
-4. **Disclosure.** "Setbacks change the fitted share of lots with room by the ratio of lot-size shares above two smallest-usable-lot sizes; those sizes come from assumed house footprints, setbacks and lot shapes. California's reference keeps its official room share." **Bias: unknown.**
+3. **Checks.** At "local rules" g = 1, so figures are identical. The bill setting gives g = 1 exactly at central values (a build that gives another value fails). Across draws g at the bill setting is ≥ 1, and above 1 only where an ADU setback is the binding dimension. Smaller ADU setbacks never lower g; g × room share never exceeds 1. Regenerating `lot_size_cap_bins.json` with the new thresholds leaves the 6,000, 10,000 and 20,000 sq ft values identical. California's reference room share is unchanged. **Published comparison:** none available. **Error bar:** one full run per setting.
+4. **Disclosure.** "The bills' 4-foot cap on ADU side and rear setbacks opens a lot only where an ADU setback is the binding dimension; where the house's width and its own side setbacks bind, as at central values, the cap changes nothing. Smallest usable lot sizes come from assumed footprints, setbacks and lot shapes, and lot areas inside a size bin are assumed log-uniform. California's reference keeps its official room share." **Bias: unknown** (long, narrow lots make the cap matter; wide lots make it irrelevant).
 5. **Dependencies.** max_stories (same function); lot room (D-046), not refit. Wave 1, group F.
 
 ### 4.6 single_stair: single-stair buildings
@@ -194,14 +205,14 @@ Each section gives (1) what it changes and where, (2) inputs, (3) checks, (4) di
 
 ### 4.9 reach_population: only towns above a population, or chosen counties
 
-1. **What it changes.** Limits a policy to larger municipalities or chosen counties. **Model change:** `exclusions.ts` `ExcludedPlace` takes 10-digit county-subdivision codes; HB 2185's tiers cap homes per project by each municipality's tier in `runMissingMiddleBenchmark` (integrator). Following § 602(d) as written, a municipality qualifies for a building size if its 2020 decennial population meets the threshold or its density (that population over its Census land area) exceeds 300, 400 or 500 per sq mi.
+1. **What it changes.** Limits a policy to larger municipalities or chosen counties. **Model change:** `exclusions.ts` `ExcludedPlace` takes 10-digit county-subdivision codes; HB 2185's tiers cap homes per project by each municipality's tier in `runMissingMiddleBenchmark` (integrator). Following § 602(d) as written, a municipality qualifies for a building size if its 2020 decennial population meets the threshold or its density (that population over its Census land area) exceeds 300, 400 or 500 per sq mi. The test is applied to whole municipalities: the 12 municipalities that lie in more than one county have population and land summed across their parts first.
 2. **Inputs.**
 
 | Input | Label | Source | Central | Range |
 | --- | --- | --- | --- | --- |
-| `f4_municipal_population_2020` | measured | 2020 Census PL 94-171 P1, county subdivisions (the census the bill names); not yet read | per source | exact |
-| `f4_municipal_land_area` | measured | 2020 Gazetteer, county subdivisions (read; 2,573 PA rows) | per source | exact |
-| `f4_municipal_homes` | measured | ACS B25024, county subdivisions; not yet read | per source | ACS margins |
+| `f4_municipal_population_2020` | measured | 2020 Census PL 94-171 P1, county subdivisions (the census the bill names): to be measured, not yet read | per source | exact once read |
+| `f4_municipal_land_area` | measured | 2020 Gazetteer, county subdivisions (read): 2,572 rows after the Lake Erie water row, 2,560 municipalities | per source | exact |
+| `f4_municipal_homes` | measured | ACS B25024, county subdivisions: to be measured, not yet read | per source | ACS margins |
 | `f4_district_reading_share` | assumed | Alternative reading in which a district's own density counts (sensitivity only) | 0 | 0 to 0.5 |
 
 3. **Checks.** "Statewide" is official; the Philadelphia and Pittsburgh exclusion nests. A threshold above the largest municipality gives zero. Non-increasing in the threshold. Municipal homes and land areas sum to the county totals. **Published comparison:** none needed. **Error bar:** one full run per threshold.
@@ -252,7 +263,7 @@ Each section gives (1) what it changes and where, (2) inputs, (3) checks, (4) di
 
 3. **Checks.** "By right" is official. "Hearing" ≤ "by right". Odds 1, months 0 and deterrence 0 give the by-right figures. The approval-clock bounds hold. **Published comparison:** none available. **Error bar:** the odds are a user setting: full runs at 0.5, 0.7, 0.8 and 0.95, held-out at 0.6 and 0.875.
 4. **Disclosure.** "Approval odds (set by the user), delay and the share of owners a hearing deters are assumptions; no Pennsylvania hearing data were read." **Bias: unknown.**
-5. **Dependencies.** D-116; design_standards. Wave 1, group E.
+5. **Dependencies.** D-116; design_standards. Wave 1, group E, starting only after D-375 merges into f5/build.
 
 ### 4.13 design_standards: objective design standards
 
@@ -267,7 +278,7 @@ Each section gives (1) what it changes and where, (2) inputs, (3) checks, (4) di
 
 3. **Checks.** "Objective standards" is official. "Local review" ≤ official everywhere. Premium 0 and time share 0 make them equal. Non-increasing in the premium. **Published comparison:** none available. **Error bar:** the premium is a user setting: full runs at 0, 0.02, 0.05 and 0.08, held-out at 0.035.
 4. **Disclosure.** "The cost (set by the user) and delay of case-by-case design review are assumptions; no study measuring them was read. This is the lever with the least evidence." **Bias: unknown.**
-5. **Dependencies.** by_right. Wave 1, group E.
+5. **Dependencies.** by_right. Wave 1, group E, starting only after D-375 merges into f5/build.
 
 ## 5. Bills each lever would let us run fully
 
@@ -279,7 +290,7 @@ Each section gives (1) what it changes and where, (2) inputs, (3) checks, (4) di
 | owner_occupancy | HB 2186 § 6305(10), SB 1346 § 603.2(l) (already; ADU runs only) | SB 418 silent (partly) | none recorded |
 | max_stories | HB 2185 sets no height limit (partly) | none | none recorded |
 | min_lot_size | none | SB 418 New Sec. 3(a)(4) (already, variant ks_sb418) | none recorded |
-| setbacks | **HB 2186 § 6305(6) and SB 1346 § 603.2(h): yes** (HB 2186 § 6305(4) impervious cover stays not modeled) | SB 418 New Sec. 3(a)(4), Sec. 5(c), no number (partly) | none recorded |
+| setbacks | **HB 2186 § 6305(6) and SB 1346 § 603.2(h): modelled, with a limit** (the cap binds only where an ADU setback is the binding dimension; at central values it does not); HB 2186 § 6305(4) impervious cover stays not modeled | SB 418 New Sec. 3(a)(4), Sec. 5(c), no number (partly) | none recorded |
 | single_stair | none | none | none recorded |
 | parking_per_home | HB 2155 § 511 (already) | SB 418 New Sec. 3(a)(2) single-car garages (partly) | none recorded |
 | fee_amount | HB 2185 § 603(f) park fees (partly) | none | none recorded |
@@ -289,7 +300,7 @@ Each section gives (1) what it changes and where, (2) inputs, (3) checks, (4) di
 | by_right | HB 2186, SB 1346, HB 2185 (already) | SB 418 New Sec. 1(c)(1) (partly) | none recorded |
 | design_standards | **HB 2186 § 6305(7): yes; HB 2185 § 602(a): yes with lot-fit** (SB 1346 has no design clause) | SB 418 New Sec. 3(a)(3) one-side finish (partly) | none recorded |
 
-**Net effect.** HB 2186 becomes complete on setbacks (§ 6305(6)) and design (§ 6305(7)); its impervious-cover clause (§ 6305(4)) stays not modeled. SB 1346 becomes complete on setbacks (§ 603.2(h)). HB 2185 becomes complete on its thresholds (§ 602(d)), objective standards (§ 602(a)) and height (with lot-fit), leaving infrastructure review, concurrency, permitting parity and its 60-day deadline. Kansas SB 418 gains its garage, finish and by-right clauses in part.
+**Net effect.** HB 2186's setbacks clause (§ 6305(6)) becomes modelled with the stated limit and its design clause (§ 6305(7)) complete; its impervious-cover clause (§ 6305(4)) stays not modeled. SB 1346's setbacks clause (§ 603.2(h)) becomes modelled with the same limit. HB 2185 becomes complete on its thresholds (§ 602(d)), objective standards (§ 602(a)) and height (with lot-fit), leaving infrastructure review, concurrency, permitting parity and its 60-day deadline. Kansas SB 418 gains its garage, finish and by-right clauses in part.
 
 **Indiana.** No Indiana bill text is in the repository, the statute register or `bills/definitions`; no Indiana bill is listed until its text is read through the registered fetch path.
 
@@ -303,8 +314,8 @@ One integrator owns `cli/run.ts`, `app/scripts/lever-grid.ts`, `app/lib/levers.t
 | 1 | B | single_stair | `singleStair.ts`, `assumptions/levers/single_stair.yaml` |
 | 1 | C | min_lot_size | `lotSizeCap.ts`, `assumptions/levers/lot_size_caps.yaml` |
 | 1 | D | reach_population | `exclusions.ts`, new `adapters/national/census_cousub_reach.py`, `pipeline/sources.yaml` |
-| 1 | E | by_right, design_standards | `approvalClock.ts`, `scenario.ts`, `proforma.ts`, new `assumptions/levers/approval_process.yaml` |
-| 1 | F | setbacks, max_stories | new `lotFit.ts`, `eligibility.ts`, `pipeline/lot_size_cap_bins.py`, new `assumptions/levers/lot_fit.yaml` |
+| 1 | E | by_right, design_standards | `approvalClock.ts`, `scenario.ts`, `proforma.ts`, new `assumptions/levers/approval_process.yaml`; **starts only after D-375 (stageF4/ks-hb2088) merges into f5/build**, and its identical-figures baseline is the post-D-375 published set |
+| 1 | F | setbacks, max_stories | new `lotFit.ts` (f and `storyCostFactor` for the second stair and fourth story), `eligibility.ts`, `pipeline/lot_size_cap_bins.py`, new `assumptions/levers/lot_fit.yaml` |
 | 1 | G | parking_per_home | new `parkingCap.ts`, new `assumptions/levers/parking_cap.yaml` |
 | 1 | H | adu_per_lot, owner_occupancy | `siteInventory.ts`, new `aduRules.ts`, new `assumptions/levers/adu_rules.yaml` |
 | 1 | integrator | fee_amount | `app/scripts/lever-grid.ts` |
@@ -318,8 +329,8 @@ One integrator owns `cli/run.ts`, `app/scripts/lever-grid.ts`, `app/lib/levers.t
 2. **by_right**: odds, delay and deterrence are assumed; the delay study was unreadable.
 3. **opt_out**: the share drives the result almost one for one; the Connecticut record could not be located.
 4. **owner_occupancy**: two adopting readings differ by more than double; the blocked share is a judgment.
-5. **setbacks and max_stories**: house footprint, setbacks, coverage and lot shape are assumed for Pennsylvania.
+5. **setbacks and max_stories**: house footprint and shape, setbacks, coverage, lot shape and the within-bin spread are assumed; at central values the bills' setback cap changes nothing.
 6. **adu_per_lot**: the second-unit rate is now read (Seattle 2024) but comes from one strong market; California's second-unit share stayed unreadable.
 7. **min_lot_size**: the mechanism rests on one tuning place (Houston).
 
-Strongest: fee_amount, reach_population (the bill's own formula with census data) and tod_frequency, though the TOD rate itself is borrowed and wide.
+Strongest: fee_amount, reach_population (the bill's own formula with census data, once the population and homes are read) and tod_frequency, though the TOD rate itself is borrowed and wide.
