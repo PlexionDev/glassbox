@@ -829,7 +829,7 @@ levers:
         verified: true
     checks:
       invariants:
-        - "15 minutes (official): stop table hash and every published figure identical in value."
+        - "15 minutes (official): stop table rows identical at 15 minutes (hash re-recorded at freeze-5) and every published figure identical in value."
         - "A longer headway gives a superset of stops, so station-area homes and output never fall."
         - "'Rail only' carries its own label and equals the run with no bus stops."
         - "Station-area homes never exceed county homes."
@@ -839,6 +839,7 @@ levers:
     user_settings: []
     disclosure:
       limit: "Looser frequency rules add bus stops whose areas take a rate measured mostly around rail and citywide upzonings; Los Angeles's bus-defined incentive areas showed no permitted-home effect."
+      pennsylvania: "SEPTA and Pittsburgh Regional Transit bus feeds are excluded under their terms; in Pennsylvania rail only, 10 and 15 minutes give the same result, and looser settings add stops in smaller systems only."
       bias: over
       bias_reason: "Bus-only station areas likely respond less than the rail-based rate."
     depends_on: ["TOD benchmark (D-050, D-053, D-239, D-247)"]

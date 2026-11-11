@@ -55,6 +55,7 @@ Every published run and figure: `docs/generated/runs/*.json` (all states), the w
 6. Station-area homes never exceed county homes, at every setting.
 7. Published comparison (`pipeline/evidence.py` consistency rule): implied five-year added homes as a share of station-area stock at each setting against K10 (0 to 4.5%, median 2.4%, IQR 0 to 4.1%, n 5). A failure is an on-screen label and a limits line, never a re-tune.
 8. Disclosure on every non-official setting: "Looser frequency rules add bus stops whose areas take a rate measured mostly around rail and citywide upzonings; Los Angeles's bus-defined incentive areas showed no permitted-home effect." Bias: over.
+9. Pennsylvania line (register `disclosure.pennsylvania`, exported as `PENNSYLVANIA_NOTE`), shown on screen at every setting other than 15 minutes in Pennsylvania runs: "SEPTA and Pittsburgh Regional Transit bus feeds are excluded under their terms; in Pennsylvania rail only, 10 and 15 minutes give the same result, and looser settings add stops in smaller systems only."
 
 ## Limit found while building (for the integrator and the coordinator)
 

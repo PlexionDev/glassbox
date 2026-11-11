@@ -196,3 +196,50 @@ def test_rebuild_at_15_reproduces_the_pinned_table(tmp_path):
     rec20 = G.rebuild(20, tmp_path / "h20.parquet")
     b = pl.read_parquet(tmp_path / "h20.parquet")
     assert rec20["rows"] >= rec["rows"] and _cells(a) <= _cells(b)
+
+
+def test_undated_copies_use_their_archive_time(tmp_path):
+    """An undated copy is dated by archived_at: archived after the fetch time, it is refused (not the official copy)."""
+    arch, rel, basis, _ = _archive(tmp_path)
+    (arch / "late").mkdir()
+    (arch / "late/a_undated.zip").write_bytes(b"A-undated")
+    rel.append({"file": "a_undated.zip", "url": "https://a.example/g.zip", "downloaded_at": None, "archived_at": "2026-01-05T00:00:00+00:00",
+                "sha256": hashlib.sha256(b"A-undated").hexdigest(), "archive_path": "late/a_undated.zip"})
+    sel, files = G.cached_feeds("2026-01-03T00:00:00+00:00", basis, rel, arch)
+    assert files[G.feed_id("https://a.example/g.zip")].read_bytes() == b"A-new"
+    sel, files = G.cached_feeds("2026-01-06T00:00:00+00:00", basis, rel, arch)  # after its archive time it counts, dated by it
+    assert files[G.feed_id("https://a.example/g.zip")].read_bytes() == b"A-undated"
+    rel.append({**rel[-1], "archived_at": None})  # neither date: refused outright
+    with pytest.raises(ValueError, match="neither"):
+        G.cached_feeds("2026-01-06T00:00:00+00:00", basis, rel, arch)
+
+
+def test_tied_copies_with_different_bytes_raise(tmp_path):
+    arch, rel, basis, _ = _archive(tmp_path)
+    a_new = next(r for r in rel if r["archive_path"].endswith("a_new.zip"))
+    (arch / "2026-01-02/a_twin.zip").write_bytes(b"A-twin")
+    rel.append({**a_new, "archive_path": "2026-01-02/a_twin.zip", "sha256": hashlib.sha256(b"A-twin").hexdigest()})
+    with pytest.raises(ValueError, match="different bytes"):
+        G.cached_feeds("2026-01-03T00:00:00+00:00", basis, rel, arch)
+    rel[-1] = {**a_new, "archive_path": "2026-01-02/a_new.zip"}  # the same bytes recorded twice is not a conflict
+    _, files = G.cached_feeds("2026-01-03T00:00:00+00:00", basis, rel, arch)
+    assert files[G.feed_id("https://a.example/g.zip")].read_bytes() == b"A-new"
+
+
+def test_rebuild_refuses_the_official_path(tmp_path):
+    with pytest.raises(ValueError, match="official"):
+        G.rebuild(15, ROOT / G.OFFICIAL_TABLE)
+    link = tmp_path / "alias.parquet"  # another name for the official file is refused too
+    link.symlink_to(ROOT / G.OFFICIAL_TABLE)
+    with pytest.raises(ValueError, match="official"):
+        G.rebuild(20, link)
+    with pytest.raises(SystemExit):
+        G.main(["--headway", "20", "--out", str(ROOT / G.OFFICIAL_TABLE)])
+
+
+def test_pennsylvania_line_matches_the_register():
+    r = _register()
+    assert r["disclosure"]["pennsylvania"] == G.PENNSYLVANIA_NOTE
+    assert any("rows identical at 15 minutes" in s and "freeze-5" in s for s in r["checks"]["invariants"])
+    page = (ROOT / "docs/F4-LEVER-DESIGN.md").read_text()
+    assert G.PENNSYLVANIA_NOTE in page and "rows identical at 15 minutes; hash re-recorded at freeze-5" in page

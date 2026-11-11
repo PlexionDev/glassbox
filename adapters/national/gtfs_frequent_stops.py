@@ -74,6 +74,8 @@ MIN_DEPARTURES = 8  # 2 hours / 15 minutes
 OFFICIAL_HEADWAY = 15
 HEADWAYS = (10, 15, 20, 30)
 RAIL_ONLY = "rail"
+PENNSYLVANIA_NOTE = ("SEPTA and Pittsburgh Regional Transit bus feeds are excluded under their terms; in Pennsylvania rail only, "
+                      "10 and 15 minutes give the same result, and looser settings add stops in smaller systems only.")
 RAIL_ONLY_LABEL = ("TOD counts rail stations only (lever tod_frequency, setting 'rail only'): no bus stop counts. "
                    "A user setting, not the D-247 fallback for a missing bus table (--allow-rail-only-tod).")
 BUS = lambda t: t == 3 or 700 <= t <= 799  # noqa: E731
@@ -631,10 +633,25 @@ def cached_feeds(fetched_at: str, basis: list[dict], releases: list[dict], archi
     for each feed the newest archived copy fetched at or before `fetched_at` (or the archived copy the record names)
     whose bytes still match their SHA-256. A kept feed with no such copy raises (the rebuild would not be the same
     feed set)."""
+    def when(r: dict) -> str:
+        """A copy's date: when it was downloaded, else (undated) when it was archived; a row with neither is refused."""
+        d = r.get("downloaded_at") or r.get("archived_at")
+        if not d:
+            raise ValueError(f"archived copy {r.get('archive_path')} of {r.get('url')} has neither downloaded_at nor archived_at")
+        return d
+
     def newest(url: str, sha: str | None = None) -> dict | None:
         rows = [r for r in releases if r.get("url") == url and r.get("archive_path") and r.get("sha256")
-                and (r.get("downloaded_at") or "") <= fetched_at and (sha is None or r["sha256"] == sha)]
-        return max(rows, key=lambda r: r.get("downloaded_at") or "", default=None)
+                and (sha is None or r["sha256"] == sha)]
+        rows = [r for r in rows if when(r) <= fetched_at]
+        if not rows:
+            return None
+        key = lambda r: (when(r), r.get("archived_at") or "", r["sha256"])  # noqa: E731
+        best = max(rows, key=key)
+        tie = {r["sha256"] for r in rows if key(r)[:2] == key(best)[:2]}
+        if len(tie) > 1:
+            raise ValueError(f"two archived copies of {url} share the newest date and archive time with different bytes: {sorted(tie)}")
+        return best
     web = newest(next(r["url"] for r in releases if r.get("file") == WEBLINKS))
     if web is None:
         raise FileNotFoundError(f"no archived {WEBLINKS} fetched at or before {fetched_at}")
@@ -670,6 +687,8 @@ def rebuild(headway_minutes: int, out: Path, archive: Path | None = None, manife
     from pipeline import release_archive
     from pipeline.pii import drop_pii_columns
     need = min_departures(headway_minutes)
+    if out.resolve() == (ROOT / OFFICIAL_TABLE).resolve():
+        raise ValueError(f"refusing to overwrite the official table {OFFICIAL_TABLE}")
     pin = official_pin()
     selected, files = cached_feeds(pin["provenance"]["fetched_at"], json.loads(FEED_BASIS.read_text()),
                                    _archived_releases(manifest), archive or release_archive.archive_dir())
@@ -700,6 +719,8 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if a.out is None and a.headway == OFFICIAL_HEADWAY:
         ap.error("the official table is not overwritten: give --out to check the 15-minute rebuild")
+    if (a.out or table_path(a.headway)).resolve() == (ROOT / OFFICIAL_TABLE).resolve():
+        ap.error(f"the official table is not overwritten: {OFFICIAL_TABLE}")
     rec = rebuild(a.headway, a.out or table_path(a.headway))
     print(json.dumps(rec, indent=1))
     return 0 if rec.get("matches_official", True) else 1

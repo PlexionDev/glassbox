@@ -230,8 +230,8 @@ Each section gives (1) what it changes and where, (2) inputs, (3) checks, (4) di
 | `f4_headway_threshold` | borrowed | California PRC 21155(b), today's rule | 15 | 10 to 30 |
 | `tod_five_year_share_of_stock` | borrowed | K10 | 0.033 | 0 to 0.05 |
 
-3. **Checks.** 15 minutes is official (stop table hash and figures identical). A longer headway gives a superset of stops. "Rail only" carries its own label. Station-area homes never exceed county homes. **Published comparison:** implied five-year share of station-area stock against K10 (0 to 4.5%, median 2.4%, n 5) under the comparison rule. **Error bar:** one full run per setting.
-4. **Disclosure.** "Looser frequency rules add bus stops whose areas take a rate measured mostly around rail and citywide upzonings; Los Angeles's bus-defined incentive areas showed no permitted-home effect." **Bias: high.**
+3. **Checks.** 15 minutes is official (rows identical at 15 minutes; hash re-recorded at freeze-5; figures identical). A longer headway gives a superset of stops. "Rail only" carries its own label. Station-area homes never exceed county homes. **Published comparison:** implied five-year share of station-area stock against K10 (0 to 4.5%, median 2.4%, n 5) under the comparison rule. **Error bar:** one full run per setting.
+4. **Disclosure.** "Looser frequency rules add bus stops whose areas take a rate measured mostly around rail and citywide upzonings; Los Angeles's bus-defined incentive areas showed no permitted-home effect." Pennsylvania, shown on screen at settings other than 15 minutes: "SEPTA and Pittsburgh Regional Transit bus feeds are excluded under their terms; in Pennsylvania rail only, 10 and 15 minutes give the same result, and looser settings add stops in smaller systems only." **Bias: high.**
 5. **Dependencies.** D-050, D-239, D-247. Wave 1, group A.
 
 ### 4.11 opt_out: local opt-out and the floor clause
