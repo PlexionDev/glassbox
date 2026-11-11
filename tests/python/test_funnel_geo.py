@@ -594,3 +594,32 @@ def test_b6_tod_homes_per_lot_within_the_median_station_lot():
             bad.append(f"{kind} {aid}: {homes / lots:.1f} > {bound}")
     print(f"B6: {len(bad)} of {n} TOD areas above the median-station-lot bound")
     assert n > 0 and bad == []
+
+
+
+@needs_inputs
+def test_b6b_tod_median_homes_per_lot_within_the_median_station_lot():
+    """B6b (D-391; restated after B6 failed, because B6 compared a mean to a median lot): in every TOD area the
+    median Fits homes per lot over its station lots of at least 0.115 acre is at most the 4-story homes on the area's
+    median station lot; the mean (Fits homes over Fits lots at P50) is printed beside it."""
+    from pipeline import funnel_geo
+    base = funnel_geo.Base()
+    med_lot = base.tod_median_station_lot()
+    med_homes = base.tod_median_homes_per_lot()
+    d = ROOT / "app/public/bundles/pa/funnel_geo"
+    bad, n, rows = [], 0, []
+    for key, sqft in med_lot.items():
+        kind, aid = key
+        blk = json.loads((d / kind / f"{aid}.json").read_text())["bills"]["tod"]["settings"]["official"]
+        lots = blk["fits"]["lots"]["p50"]
+        if lots <= 0:
+            continue
+        n += 1
+        bound = funnel_geo.homes_on_lot_central(sqft)
+        mean = blk["fits"]["homes_gross"]["p50"] / lots
+        rows.append((kind, aid, med_homes[key], bound, round(mean, 1)))
+        if med_homes[key] > bound:
+            bad.append(f"{kind} {aid}: median {med_homes[key]} > {bound}")
+    st = next(r for r in rows if r[0] == "state")
+    print(f"B6b: {len(bad)} of {n} TOD areas fail; state median {st[2]}, bound {st[3]}, mean {st[4]}")
+    assert n > 0 and bad == []

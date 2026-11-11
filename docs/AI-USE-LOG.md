@@ -1565,3 +1565,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391: TOD rulings applied: assumed-form label, per-lot homes distribution reported, B5 cap of shown Likely built at Fits (draw by draw where draws exist, by quantile elsewhere) with the run figure and reason beside it; bundle regenerated | funnel tests (16 and the U5 record) |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391: TOD station-area lot bin method and check B6 recorded before computing | none run |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391: TOD station-area lot bins (county level, room from the same bins), bundle regenerated; B6 failed as first run (187 of 228), recorded as strict xfail | funnel tests |
+| 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391: B6 kept on record (mis-specified), TOD non-residential block rule, B6b and the TOD disclosure written before the rerun | none run |
