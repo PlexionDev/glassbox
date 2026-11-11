@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 604,
+  "inputs_registered": 607,
   "inputs_used_by_tests": 396,
   "used_dated": 396,
   "used_undated": 0,
-  "registered_dated": 604,
+  "registered_dated": 607,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -10801,6 +10801,17 @@
    "release_date": "2026-11-10",
    "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
   },
+  "param:f4_floor_credit": {
+   "id": "param:f4_floor_credit",
+   "kind": "parameter",
+   "file": "assumptions/levers/opt_out.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-11-10",
+   "archive": "assumptions/levers/opt_out.yaml (git history)",
+   "release_date": "2026-11-10",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
   "param:f4_front_setback_ft": {
    "id": "param:f4_front_setback_ft",
    "kind": "parameter",
@@ -10900,6 +10911,27 @@
    "archive": "assumptions/levers/lot_fit.yaml (git history)",
    "release_date": "2026-11-10",
    "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:f4_opt_out_restrictive_weight": {
+   "id": "param:f4_opt_out_restrictive_weight",
+   "kind": "parameter",
+   "file": "assumptions/levers/opt_out.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-11-10",
+   "archive": "assumptions/levers/opt_out.yaml (git history)",
+   "release_date": "2026-11-10",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:f4_opt_out_share": {
+   "id": "param:f4_opt_out_share",
+   "kind": "setting",
+   "file": "assumptions/levers/opt_out.yaml",
+   "evidence_grade": "setting",
+   "url": null,
+   "set_in_repository": "2026-11-10",
+   "archive": "assumptions/levers/opt_out.yaml (git history)",
+   "release_rule": "no information content (a run setting)"
   },
   "param:f4_owner_rule_adopting_share": {
    "id": "param:f4_owner_rule_adopting_share",

@@ -33,7 +33,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "hyparquet";
-import { makeRng, range, streamSeed, type Rng } from "../model/index.ts";
+import { makeRng, range, streamSeed, type ExcludedPlace, type Rng } from "../model/index.ts";
 import { componentSplit, type Grid } from "./district-split-e181.ts";
 
 /** Gamma(shape, 1) draw (Marsaglia and Tsang; shape < 1 by the boost U^(1/shape)). */
@@ -140,8 +140,12 @@ async function blockCousubs(path: string, counties: string[]): Promise<Map<strin
 /** Per county holding one of the places, and chamber: district -> share of the county's 2020 population outside the
  *  places (outside) and inside them (inside). A place is a 7-digit place code (2020 blocks' place) or, D-381, a 10-digit
  *  county subdivision code (state + county + county subdivision; the blocks' county subdivision from BLOCK_COUSUB_FILE).
- *  With 7-digit places only, the map is not read and the shares are computed exactly as before. */
-export async function placeSplitShares(dir: string, exclude: { place: string; county: string }[], blockCousubFile = BLOCK_COUSUB_FILE): Promise<{ outside: PlaceShares; inside: PlaceShares }> {
+ *  With 7-digit places only, the map is not read and the shares are computed exactly as before.
+ *  D-388 (lever opt_out, floor clause): a 10-digit code may carry `weight` in (0, 1], the share of its population that
+ *  is excluded (1 minus the floor); its blocks count weight x pop inside and (1 minus weight) x pop outside, so an
+ *  opted-out town keeps the floor share of its districts' allocation. Weight 1 (the default) is the full exclusion,
+ *  computed exactly as before. */
+export async function placeSplitShares(dir: string, exclude: { place: string; county: string; weight?: number }[], blockCousubFile = BLOCK_COUSUB_FILE): Promise<{ outside: PlaceShares; inside: PlaceShares }> {
   const out: PlaceShares = { upper: new Map(), lower: new Map() };
   const ins: PlaceShares = { upper: new Map(), lower: new Map() };
   if (!exclude.length) return { outside: out, inside: ins };
@@ -153,6 +157,14 @@ export async function placeSplitShares(dir: string, exclude: { place: string; co
   }
   const places = new Set(exclude.filter((e) => e.place.length === 7).map((e) => e.place));
   const parts = new Set(exclude.filter((e) => e.place.length === 10).map((e) => e.place));
+  const partWeight = new Map<string, number>();
+  for (const e of exclude) {
+    if (e.weight === undefined) continue;
+    if (e.place.length !== 10) throw new Error(`district allocation: ${e.place}:${e.county}: a partial exclusion weight is for 10-digit county subdivision codes only`);
+    if (!(e.weight > 0 && e.weight <= 1)) throw new Error(`district allocation: ${e.place}:${e.county}: weight must lie in (0, 1]`);
+    if (partWeight.has(e.place) && partWeight.get(e.place) !== e.weight) throw new Error(`district allocation: ${e.place} is given two different weights`);
+    partWeight.set(e.place, e.weight);
+  }
   const cousubOf = parts.size ? await blockCousubs(blockCousubFile, counties.filter((c) => [...parts].some((p) => p.startsWith(c)))) : undefined;
   const file = await asyncBufferFromFile(`${dir}/districts/sld_block_assignment.parquet`);
   const meta = await parquetMetadataAsync(file);
@@ -171,13 +183,22 @@ export async function placeSplitShares(dir: string, exclude: { place: string; co
   }
   for (const c of counties) {
     for (const [target, keep] of [[out, false], [ins, true]] as const) {
-      const inside = (r: Row) => places.has(String(r.place ?? "")) || (cousubOf !== undefined && parts.has(`${r.county}${cousubOf.get(r.block) ?? ""}`));
+      // excluded share of a block: 1 in a place or a fully excluded part, the part's weight if partial, else 0
+      const excl = (r: Row): number => {
+        if (places.has(String(r.place ?? ""))) return 1;
+        if (cousubOf === undefined) return 0;
+        const code = `${r.county}${cousubOf.get(r.block) ?? ""}`;
+        return parts.has(code) ? (partWeight.get(code) ?? 1) : 0;
+      };
       if (cousubOf) for (const r of rows) if (r.county === c && [...parts].some((p) => p.startsWith(c)) && !cousubOf.has(r.block)) throw new Error(`district allocation: block ${r.block} is not in ${blockCousubFile}`);
-      const sel = rows.filter((r) => r.county === c && inside(r) === keep);
-      const tot = sel.reduce((a, r) => a + Number(r.pop), 0);
+      // population counted on this side: the whole block when it lies wholly on it (as before), the weighted part if partial
+      const side = (r: Row): number => { const w = excl(r); return keep ? w : 1 - w; };
+      const sel = rows.filter((r) => r.county === c && side(r) > 0);
+      const popOf = (r: Row): number => { const f = side(r); return f === 1 ? Number(r.pop) : Number(r.pop) * f; };
+      const tot = sel.reduce((a, r) => a + popOf(r), 0);
       for (const [ch, col] of [["upper", "sldu_district"], ["lower", "sldl_district"]] as const) {
         const m = new Map<string, number>();
-        for (const r of sel) { const d = r[col]; if (d && d !== "ZZZ") m.set(d, (m.get(d) ?? 0) + Number(r.pop)); }
+        for (const r of sel) { const d = r[col]; if (d && d !== "ZZZ") m.set(d, (m.get(d) ?? 0) + popOf(r)); }
         for (const [d, p] of m) m.set(d, tot > 0 ? p / tot : 0);
         target[ch].set(c, m);
       }
@@ -194,6 +215,29 @@ export const REACH_BASIS: Record<string, "lots" | "units"> = {
   single_stair_scenario: "units", manufactured_housing_scenario: "units",
 };
 
+/** D-388 (lever opt_out): the towns a run's opt-out leaves out, for the district split. `rows` are optOutExclusions's rows
+ *  (10-digit county subdivision codes; counts already times the excluded share, 1 minus the floor); `basisPlaces` the
+ *  7-digit basis places this run reaches (split by D-229), so their opted-out homes are taken from the inside component;
+ *  `outside` from optOutOutsideShares. */
+export interface OptOutAllocation { rows: ExcludedPlace[]; floor: number; basisPlaces: string[]; outside: PlaceShares }
+
+/** D-388: per county holding an opted-out town, and chamber: district -> share of the county's 2020 population outside
+ *  the places the run leaves out in full (`fullyOut`: its --exclude-places, reach_population rows and the basis places it
+ *  reaches) with the opted-out towns' blocks counted at the floor share. Opted-out parts are listed with weight 1 minus
+ *  the floor, so floor 0 is the full exclusion. */
+export async function optOutOutsideShares(dir: string, rows: { place: string; county: string }[], floor: number,
+  fullyOut: { place: string; county: string }[], blockCousubFile = BLOCK_COUSUB_FILE): Promise<PlaceShares> {
+  if (!(floor >= 0 && floor < 1)) throw new Error("district allocation: opt-out floor must lie in [0, 1)");
+  const counties = new Set(rows.map((r) => r.county));
+  const full = fullyOut.filter((e) => counties.has(e.county));
+  const { outside } = await placeSplitShares(dir, [...full, ...rows.map((r) => ({ place: r.place, county: r.county, weight: 1 - floor }))], blockCousubFile);
+  for (const ch of ["upper", "lower"] as const) for (const c of [...outside[ch].keys()]) if (!counties.has(c)) outside[ch].delete(c);
+  return outside;
+}
+
+/** D-388: the allocation note in an opt-out run with E-181 adopted. */
+export const E181_OPT_OUT_NOTE = "E-181 spread not applied in counties with towns that opt out (what-if setting)";
+
 /** `exclusionApplies`: the run's --exclude-places reach this scenario's county increment (all but TOD, D-093). */
 export interface ScenarioDraws { id: string; counties: { geoid: string }[]; countyYearDraws: Float64Array[][]; exclusionApplies: boolean }
 
@@ -207,10 +251,40 @@ export function districtIncrements(a: {
   /** Optional: receives each district's five-year draws (after the split; not rounded) for paired comparisons across
    *  runs on the same draws (build-bundles, D-271). Read only; never changes a figure. */
   drawsSink?: (ch: Chamber, scenario: string, district: string, v: Float64Array) => void;
+  /** D-388: the run's opt-out (absent: none). In counties with an opted-out town, the scenarios the exclusions reach are
+   *  shared by `optOut.outside` (opted-out towns at the floor share) instead of the ACS or outside-place shares; in a
+   *  county that also holds a reached basis place, the inside component keeps the basis places' own shares and the two
+   *  components' masses are the reached homes outside and inside after the opt-out. E-181's spread is not applied in
+   *  these counties (fixed block shares). */
+  optOut?: OptOutAllocation;
 }): Record<string, unknown> {
   const excludedCounties = new Set(a.exclude.map((e) => e.county));
   const splitCounties = new Set([...(a.split?.reach.keys() ?? [])]);
   for (const c of splitCounties) if (excludedCounties.has(c)) throw new Error(`district allocation: county ${c} has both excluded and reached basis places`);
+  // D-388: counties holding an opted-out town; each needs its opt-out shares
+  const optCounties = new Set(a.optOut?.rows.map((r) => r.county) ?? []);
+  for (const c of optCounties) for (const ch of ["upper", "lower"] as const) {
+    if (a.shares[ch].length && !a.optOut!.outside[ch].has(c)) throw new Error(`district allocation: no opt-out shares for county ${c} (optOutOutsideShares)`);
+  }
+  const optBasis = new Set(a.optOut?.basisPlaces ?? []);
+  /** outside shares of a county: the opt-out shares where a town opts out, else the run's outside-place shares */
+  const outsideOf = (ch: Chamber, c: string) => (optCounties.has(c) ? a.optOut!.outside[ch].get(c) : a.outside[ch].get(c));
+  /** mass of the outside component in a reached basis county: D-229's reach share, or after an opt-out the reached homes
+   *  outside the basis places over all reached homes (opted-out homes taken from the component that holds the town) */
+  const splitMass = (c: string, basis: "lots" | "units", o?: Map<string, number>, i?: Map<string, number>): number => {
+    if (!o?.size) return 0;
+    if (!i?.size) return 1;
+    const f = a.split!.reach.get(c)![basis];
+    if (!optCounties.has(c)) return f;
+    let eo = 0, ei = 0;
+    for (const r of a.optOut!.rows) {
+      if (r.county !== c) continue;
+      const x = basis === "lots" ? r.placeSfDetached / r.countySfDetached : r.placeHousingUnits / r.countyHousingUnits;
+      if (optBasis.has(r.place.slice(0, 2) + r.place.slice(5, 10))) ei += x; else eo += x;
+    }
+    const out = Math.max(0, f - eo), ins = Math.max(0, 1 - f - ei);
+    return out + ins > 0 ? out / (out + ins) : f;
+  };
   const checks: Record<string, unknown> = { districts_sum_to_state_per_draw: {} as Record<string, boolean>, districts_not_reached: {} as Record<string, string[]>,
     share_of_districts_with_relative_range_at_least_0_9_of_state: {} as Record<string, number>,
     median_district_relative_width_over_state: {} as Record<string, number>,
@@ -248,17 +322,22 @@ export function districtIncrements(a: {
       const x = a.shares[ch][dIdx]!;
       const extra = countyless.map((g) => ({ county: g, share: distPop[dIdx]! / statePop }));
       if (!applies) return [...x.parts, ...extra];
-      const ps = x.parts.filter((p) => !excludedCounties.has(p.county) && !splitCounties.has(p.county));
+      const ps = x.parts.filter((p) => !excludedCounties.has(p.county) && !splitCounties.has(p.county) && !optCounties.has(p.county));
       for (const c of excludedCounties) {
-        const w = a.outside[ch].get(c)?.get(x.district);
+        const w = outsideOf(ch, c)?.get(x.district);
+        if (w !== undefined && w > 0) ps.push({ county: c, share: w });
+      }
+      for (const c of optCounties) {
+        if (excludedCounties.has(c) || splitCounties.has(c)) continue;
+        const w = a.optOut!.outside[ch].get(c)?.get(x.district);
         if (w !== undefined && w > 0) ps.push({ county: c, share: w });
       }
       for (const c of splitCounties) {
-        const o = a.outside[ch].get(c), i = a.split!.inside[ch].get(c);
+        const o = outsideOf(ch, c), i = a.split!.inside[ch].get(c);
         const basis = scenario === undefined ? "units" : REACH_BASIS[scenario];
         if (!basis) throw new Error(`district allocation: no reach basis (lots or units) for scenario ${scenario} (cli/district-increments.ts REACH_BASIS, D-229)`);
         // the reach share; a county with no population outside (or inside) the places puts everything on the other side
-        const f = !o?.size ? 0 : !i?.size ? 1 : a.split!.reach.get(c)![basis];
+        const f = splitMass(c, basis, o, i);
         const w = f * (o?.get(x.district) ?? 0) + (1 - f) * (i?.get(x.district) ?? 0);
         if (w > 0) ps.push({ county: c, share: w });
       }
@@ -281,6 +360,8 @@ export function districtIncrements(a: {
       for (const [county, ps] of parts) {
         const tot = totals[k]!.get(county);
         if (!tot) continue;
+        // D-388: E-181's spread is not applied in counties with towns that opt out (fixed block-weighted shares)
+        if (s.exclusionApplies && optCounties.has(county)) continue;
         const S = ps.reduce((t, p) => t + p.share, 0);
         const fixed = new Map(ps.map((p) => [p.di, p.share]));
         const cu = e.counties.get(county);
@@ -376,16 +457,16 @@ export function districtIncrements(a: {
           for (let d = 0; d < a.draws; d++) cur[d]! += f * w[d]!;
           weights.set(di, cur);
         };
-        if (s.exclusionApplies && excludedCounties.has(county)) {
-          // the run leaves the places out: split over the outside component only
-          const op = fromMap(a.outside[ch].get(county));
+        if (s.exclusionApplies && (excludedCounties.has(county) || (optCounties.has(county) && !splitCounties.has(county)))) {
+          // the run leaves the places out (or towns opt out, D-388): split over the outside component only
+          const op = fromMap(outsideOf(ch, county));
           splitGroup(county, "out", op, (d) => tot[d]!).forEach((w, j) => add(op[j]!.di, w, 1));
         } else if (s.exclusionApplies && splitCounties.has(county)) {
           // D-229 basis: outside and inside components split separately, then combined by the reach share, so a run that
           // excludes the places (outside component alone) never shows more homes in a district than one that reaches them
-          const o = a.outside[ch].get(county), i = a.split!.inside[ch].get(county);
+          const o = outsideOf(ch, county), i = a.split!.inside[ch].get(county);
           const basis = REACH_BASIS[s.id] ?? "units";
-          const f = !o?.size ? 0 : !i?.size ? 1 : a.split!.reach.get(county)![basis];
+          const f = splitMass(county, basis, o, i);
           const op = fromMap(o), ip = fromMap(i);
           if (f > 0) splitGroup(county, "out", op, (d) => f * tot[d]!).forEach((w, j) => add(op[j]!.di, w, f));
           if (f < 1) splitGroup(county, "in", ip, (d) => (1 - f) * tot[d]!).forEach((w, j) => add(ip[j]!.di, w, 1 - f));
@@ -429,7 +510,7 @@ export function districtIncrements(a: {
         // Draw d of the balance and draw d of the increment share the baseline draw (both index baseline.countyYearDraws).
         if (base) bal[s.id] = r0(range(Float64Array.from(base, (b, d) => b + v[d]!)));
       });
-      return { district: x.district, parts: ps.map((p) => ({ geoid: p.county, share: Number(p.share.toFixed(4)), basis: countyless.includes(p.county) ? "county with no district part (e.g. a BPS pseudo-county): district's share of the state's population (D-239)" : excludedCounties.has(p.county) ? "2020 blocks outside excluded places" : splitCounties.has(p.county) ? "2020 blocks, outside and inside the basis places by the reach share (homes for this listing)" : "ACS 2020-2024 population" })),
+      return { district: x.district, parts: ps.map((p) => ({ geoid: p.county, share: Number(p.share.toFixed(4)), basis: countyless.includes(p.county) ? "county with no district part (e.g. a BPS pseudo-county): district's share of the state's population (D-239)" : optCounties.has(p.county) && !splitCounties.has(p.county) ? "2020 blocks outside excluded places, towns that opt out counted at the floor share (D-388)" : excludedCounties.has(p.county) ? "2020 blocks outside excluded places" : splitCounties.has(p.county) ? "2020 blocks, outside and inside the basis places by the reach share (homes for this listing)" : "ACS 2020-2024 population" })),
         ...(excludedCounties.size ? { parts_for_scenarios_the_exclusions_do_not_reach: x.parts.map((p) => ({ geoid: p.county, share: Number(p.share.toFixed(4)) })) } : {}),
         ...(splitCounties.size ? { parts_for_scenarios_not_split_by_place: x.parts.map((p) => ({ geoid: p.county, share: Number(p.share.toFixed(4)) })) } : {}),
         homes_added_five_year: sc, ...(base ? { balance_2027_2031: bal } : {}) };
@@ -473,12 +554,15 @@ export function districtIncrements(a: {
     ...(Object.keys(byStatePop).length ? { counties_shared_by_state_population: byStatePop } : {}),
     ...(a.allocation?.e181 ? { allocation_uncertainty: { experiment: "E-181", decision: "D-269",
       method: "each county's five-year draws split over its district parts by componentSplit (cli/district-split-e181.ts, the function E-181 scored): each part's mean share from where homes were built (Census BPS place files, 2021-2025 with a 2016-2025 prior; each place's share spread over the district parts of its 2020 blocks by population, townships and county permit offices by the population outside the placed places), its expected homes moved by an allocation error drawn from the errors measured one window earlier (2021-2025 against the rule at 2020), by county density class and expected-homes band, then rescaled to the county draw; in a county holding a place some bill excludes (D-229), the outside and inside parts are split separately with the run's reach share as their masses; common random numbers per chamber, county, component, district and draw, shared by every scenario and bill of a run; a county with no place rows splits its district parts' fixed shares the same way (validation/district_allocation_e181/<state>.json). Parts add to the county draw by draw (checks.districts_sum_to_county_per_draw), so county and state figures are unchanged",
-      districts_sum_to_county_per_draw: countySumOk } }
+      districts_sum_to_county_per_draw: countySumOk,
+      ...(optCounties.size ? { not_applied: E181_OPT_OUT_NOTE, not_applied_counties: [...optCounties].sort() } : {}) } }
     : a.allocation?.zeroLogit ? { allocation_uncertainty: { experiment: a.allocation.experiment ?? "E-176", decision: "D-241",
       method: "each county's five-year draws split over its district parts by a hurdle: a part gets none of the county's homes with a probability that falls with its expected count (logistic on the log of share x the county draw), the rest split by Dirichlet weights over the parts that get some (mean their renormalised shares, concentration by county density class), and the fixed population shares when every part draws zero (validation/district_allocation_e176.json, Census BPS place files 2010-2019, start-year population shares); parts add to the county draw by draw (checks.districts_sum_to_county_per_draw), so county and state figures are unchanged. Common random numbers per district part, shared by every scenario and bill of a run; in a county holding a place some bill excludes (D-229), the outside and inside components are split separately and combined by the reach share (E-177's registered method; E-176 scored the single split)",
       districts_sum_to_county_per_draw: countySumOk } }
       : a.allocation ? { allocation_uncertainty: { experiment: "E-172", decision: "D-241",
       method: "each county's five-year draws split over its district parts by Dirichlet weights with mean equal to the parts' shares and concentration kappa by county density class (validation/district_allocation.json: method of moments on where permits fell among each county's permit-issuing places, Census BPS place files 2010-2019); parts still add to the county draw by draw, so county and state figures are unchanged" } } : {}),
+    ...(a.optOut ? { opt_out: { decision: "D-388", floor: a.optOut.floor, counties: [...optCounties].sort(), municipalities_parts: a.optOut.rows.length,
+      method: "in counties with towns that opt out, the scenarios the exclusions reach are shared by 2020 block population outside the places the run leaves out, the opted-out towns' blocks counted at the floor share; in a county that also holds a reached basis place, the inside part keeps the basis places' own shares and the parts' masses are the reached homes outside and inside after the opt-out" } } : {}),
     scenarios: a.scenarios.map((s) => s.id), excluded_places: a.exclude.map((e) => `${e.place}:${e.county}`), checks, lower: out.lower, upper: out.upper,
   };
 }

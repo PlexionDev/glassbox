@@ -1,0 +1,88 @@
+version: lever-opt-out-v1
+# F4 lever opt_out: local opt-out and the floor clause (wave 2, group I; D-373 register levers/f4/levers_f4.yaml,
+# design docs/F4-LEVER-DESIGN.md section 4.11; built under D-388). Read ONLY when a run sets the lever away from its
+# official setting ("no opt-out"); this sub-folder is not loaded with assumptions/*.yaml, so no other run changes.
+# Mechanics in model/src/exclusions.ts (optOutExclusions, restrictiveTowns): whole municipalities from the frozen
+# county-subdivision table (data/frozen/census_cousub_reach, D-381) opt out in a seeded order weighted toward towns whose
+# current ADU rules restrict the use (assumptions/local_implementation/42.json, D-109), until the share is reached; an
+# opted-out town keeps the floor share of the reform.
+# Values come from the register (judgment, every one); none was chosen from a retrocast, an E-series result, a blind
+# test or any other scored validation result. No bill in the library has an opt-out; the Connecticut record (Public Act
+# 21-29) could not be read, and nothing from portal.ct.gov is used (it has no recorded terms basis).
+# Not drawn: one set of opted-out municipalities per run (the run's own seeded stream), so the municipalities that opt
+# out are the same in every draw, the county reach stays one number per county (as D-381's reach does) and the district
+# split gives the districts inside them only the floor share (coordinator rulings on D-388: per-run selection
+# accepted; the floor's homes stay with the opted-out towns' districts). The share is a user setting shown with its range
+# (ruling M11); the odds and the floor are fixed at the register's centrals and their ranges are run as full-run
+# sensitivities. Every result away from "no opt-out" carries the evidence label below.
+evidence_label: "assumption-driven: shows direction, not size"
+# Disclosure (register opt_out.disclosure.limit, extended by the coordinator's ruling on D-388): shown on screen and in
+# the limits beside every result away from "no opt-out", with the spread across the three selection seeds.
+disclosure: >-
+  How many towns opt out, and which, is assumed and set by the user; the result moves almost one for one with that
+  share. The range shown does not include which towns opt out: the towns are one seeded choice, and the spread across
+  three such choices is shown beside the result.
+selection_seeds: [f4_opt_out, f4_opt_out_2, f4_opt_out_3]
+# Bias (register opt_out.disclosure): shown with the disclosure.
+bias: unknown
+bias_reason: "If large suburban towns opt out first, the result runs high; if small towns do, low."
+settings:
+  official: none
+  values: [none, opt_out_no_floor, opt_out_with_floor]
+  labels: {none: "no opt-out", opt_out_no_floor: "opt-out, no floor", opt_out_with_floor: "opt-out with a floor"}
+  user_settings: [{id: f4_opt_out_share, central: 0.25, range: [0.0, 0.7]}]
+  sensitivities:
+    - {id: f4_opt_out_restrictive_weight, central: 2.0, range: [1.0, 4.0]}
+    - {id: f4_floor_credit, central: 0.2, range: [0.0, 0.5]}
+parameters:
+  - id: f4_opt_out_share
+    label: "Share of reached single-family lots in towns that opt out (user setting)"
+    value: 0.25
+    distribution: { type: fixed }
+    units: share of lots
+    source: Judgment and user setting (assumption-driven label)
+    citation: >-
+      Register levers/f4/levers_f4.yaml, opt_out: central 0.25, range 0 to 0.7; the Connecticut opt-out record (Public
+      Act 21-29) could not be located through the guard (docs/F4-LEVER-DESIGN.md section 2). Full runs at 0, 0.25, 0.5
+      and 0.7, held-out runs at 0.125 and 0.375 (register emulator rule).
+    rationale: >-
+      The share of the single-family detached homes the bill reaches (ACS B25024_002 by county subdivision, after any
+      place or population exclusion) that lie in towns that opt out. Whole municipalities opt out, so the share taken
+      runs at or just above the setting (by at most the last town's homes). Not drawn: the user picks it, so the result
+      shows the reach at the share the user believes; it moves almost one for one with the share.
+    evidence: setting
+    last_reviewed: 2026-11-10
+
+  - id: f4_opt_out_restrictive_weight
+    label: "Odds that a town restricting ADUs today opts out, relative to other towns"
+    value: 2.0
+    distribution: { type: fixed }
+    units: odds ratio
+    source: Judgment (assumption-driven label); restrictive status measured for tracked towns
+    citation: >-
+      Register levers/f4/levers_f4.yaml, opt_out: central 2, range 1 to 4. Restrictive status from the Pennsylvania
+      tracker (assumptions/local_implementation/42.json, D-109): ADU status not_adopted or partial, 33 of 73 tracked
+      municipalities; adopted (4) and unknown (36) and every untracked town take weight 1.
+    rationale: >-
+      A town that bars or limits ADUs today is assumed more likely to use an opt-out. Fixed at the central for the one
+      selection a run makes; full runs at 1 and 4 show its effect. Only 73 of about 2,560 municipalities are tracked, so
+      the weight reaches about 12% of the state's single-family detached homes; elsewhere towns opt out at equal odds.
+      The ADU rule is also the proxy for scenarios other than ADUs (the tracker's duplex coding is not used by the model).
+    evidence: judgment
+    last_reviewed: 2026-11-10
+
+  - id: f4_floor_credit
+    label: "Share of the reform an opted-out town still allows under the floor clause"
+    value: 0.2
+    distribution: { type: fixed }
+    units: share
+    source: Judgment (assumption-driven label); set from a bill's floor text when it has one
+    citation: >-
+      Register levers/f4/levers_f4.yaml, opt_out: central 0.2, range 0 to 0.5. No library bill has an opt-out or a
+      floor (register bills_note).
+    rationale: >-
+      Used only under "opt-out with a floor": an opted-out town's homes enter the reach at this share, so its lots
+      count at the floor share. "Opt-out, no floor" uses 0. Fixed at the central; full runs at 0 and 0.5 show its
+      effect.
+    evidence: judgment
+    last_reviewed: 2026-11-10
