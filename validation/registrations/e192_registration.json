@@ -1,5 +1,5 @@
 {
- "status": "DRAFT (R20 scope), not registered (coordinator ruling (a), 2026-11-11): after the ADU range was given the within-bin split's uncertainty, the G-E development reading at the ADU threshold still fails the 0.6 coverage bar (0.448), so E-192 is not registered. Nothing read or scored; no scoring unlock exists",
+ "status": "DRAFT (R20 scope) 2026-11-11: coordinator ruling: the ADU range's width is calibrated on development data (k, test_set.adu_range_amendment.width_calibration), then tested on the fresh Minnesota counties. Rule written before anything is computed. Nothing read or scored; no scoring unlock exists",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.4",
  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
@@ -251,6 +251,14 @@
     "rule": "per draw, the ratio S(T_adu) / S(0.115 acre) is drawn uniformly between its value under the uniform-within-bin form and its value under the log-uniform-within-bin form (the two forms lotFit.ts already offers as its shape option), for the county's density class bins; the ADU share is that ratio times the room draw, capped at 1; central_adu stays at the log-uniform value",
     "reason": "the within-bin split is a named assumption of the model with two forms it already offers; the ADU range must carry that assumption's uncertainty. It adds no parameter estimated from development data and is not fitted to the development reading",
     "implementation": "lane U/F, tools/f2_model_ranges.ts (registered and development modes), both range files regenerated, with a test; G-E is then retaken by the fixed rule. If ADU coverage in development stays below 0.6, E-192 is not registered"
+   },
+   "width_calibration": {
+    "decision": "coordinator ruling, 2026-11-11, written before anything is computed",
+    "rule": "one width factor k for the ADU range only. For a county with central_adu c and ADU range P10, P90, the widened band is [c x (P10 / c)^k, min(1, c x (P90 / c)^k)] (symmetric in log terms around central_adu). k is the smallest value on the grid 0.01, 0.02, ... at which the widened band contains the development measured share S(>= T_adu) (guards.G-E.development_reading_rule) in at least 0.80 of the 221 development counties pooled, urban counties included. k is then applied unchanged to the 37 Minnesota counties and to the funnel's ADU Fits range",
+    "not_changed": "the 0.115-acre range (development coverage 0.796); the pass rule; the class reading stays reported, not gating",
+    "data": "development counties only (the D-042/D-046 truth counties, already seen); no evidence-county value exists or is read",
+    "guard": "k is searched on the grid up to the cap of G-D (5.00); if no k up to the cap reaches 0.80, E-192 is not registered",
+    "history": "per-draw T: development ADU coverage 0.828; fixed T_adu: 0.385; fixed T_adu with the within-bin split: 0.448; then this calibration (D-394)"
    }
   },
   "model_ranges_input": "validation/accuracy/e192/model_ranges.json is a committed input built on f5 (branch f5/funnel-uf, commit 89e80b24cc8434c19da384ff127eba7ad688e2b7) by tools/f2_model_ranges.ts from the f5 lever code (model/src/lotFit.ts, model/src/eligibility.ts), SHA-256 4b5fbbc54a04bbdaeedbd760ff19a40ab4df2bfde8c124df9a8e2502157470eb; the scoring branch carries it as an input and does not rebuild it. E-192's Fits room claim applies to that lever code as merged into the production build; if that code changes before it is merged, the claim does not carry over without a new check"
@@ -365,8 +373,22 @@
    "fallback_effect": "the Fits room step keeps the freeze-3.3 room share at official settings (validated on the D-042/D-046 counties only), labelled 'not confirmed on fresh counties (E-192)'; the setback lever's room effect is not shown as checked; the fail path above applies"
   },
   "G-D": {
-   "coefficients": [],
-   "none_reason": "E-192 estimates no coefficient. The ADU range is the share of lots at or above a fixed T_adu = 0.14918 acre in every draw: the room share times S(T_adu) / S(0.115 acre) from the density class's lot-size bins (log-uniform within a bin), capped at 1; the 0.115-acre range is the room share. The room model's coefficients and the class bins are freeze-3.3's (estimated on the D-042/D-046 truth set, refitted under D-363) (test_set.adu_range_amendment)"
+   "coefficients": [
+    {
+     "name": "k_adu_width",
+     "what": "the ADU range's width factor (test_set.adu_range_amendment.width_calibration)",
+     "source": "estimated_capped",
+     "cap": 5.0,
+     "estimated_on": "the 221 development counties (D-042/D-046 truth counties), development data only",
+     "horizons": [
+      "cross_section"
+     ],
+     "tested_horizons": [
+      "cross_section"
+     ]
+    }
+   ],
+   "note": "the ADU range is the share of lots at or above a fixed T_adu = 0.14918 acre in every draw (room share times the within-bin split ratio drawn per draw between its uniform and log-uniform forms), widened by k around central_adu; the 0.115-acre range is the room share. The room model's coefficients and the class bins are freeze-3.3's"
   },
   "G-E": {
    "component_audit": [
