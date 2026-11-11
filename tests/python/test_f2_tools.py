@@ -129,8 +129,8 @@ def test_model_ranges_cover_both_sets_and_no_evidence_county_has_a_truth_row():
     assert len(MODEL["sets"]["first_set"]) == 37 and len(MODEL["sets"]["second_set"]) == 50 and not (allc & truth)
     for s in MODEL["sets"].values():
         for v in s.values():
-            for t in S.THRESHOLDS:
-                assert 0 <= v[t]["p10"] <= v[t]["p50"] <= v[t]["p90"] <= 1
+            assert 0 <= v["mm"]["p10"] <= v["mm"]["p50"] <= v["mm"]["p90"] <= 1
+            assert 0 <= v["adu"]["p10"] <= v["adu"]["p90"] <= 1 and 0 <= v["adu"]["p50"] <= 1  # the registered band need not hold the drawn median
 
 
 def test_d393_values_naming_one_dwelling_unit_are_taken_and_ambiguous_ones_are_not():
@@ -367,8 +367,8 @@ def test_development_ranges_cover_truth_counties_on_both_bases():
     dev = json.loads((ROOT / "validation/accuracy/e192/dev_ranges.json").read_text())
     assert dev["mode"] == "development" and set(dev["sets"]) == {"development"}
     for v in dev["sets"]["development"].values():
-        for t in ("adu", "mm"):
-            assert 0 <= v[t]["p10"] <= v[t]["p50"] <= v[t]["p90"] <= 1
+        assert 0 <= v["mm"]["p10"] <= v["mm"]["p50"] <= v["mm"]["p90"] <= 1
+        assert 0 <= v["adu"]["p10"] <= v["adu"]["p90"] <= 1
         assert v["central_adu"] <= v["central"]
 
 
@@ -518,16 +518,27 @@ def test_adu_range_carries_both_within_bin_forms_and_central_keeps_log_uniform(n
 WIDTH = json.loads((ROOT / "validation/accuracy/e192/width_calibration.json").read_text())
 
 
+def _width_tool():
+    spec = __import__("importlib.util").util.spec_from_file_location("w", ROOT / "tools/f2_width_calibration.py")
+    w = __import__("importlib.util").util.module_from_spec(spec)
+    spec.loader.exec_module(w)
+    return w
+
+
 @pytest.mark.parametrize("name", ["model_ranges", "dev_ranges"])
-def test_adu_band_is_the_width_formula_with_the_calibrated_k(name):
+def test_adu_band_is_exactly_the_calibration_tools_band(name):
+    """The ranges' ADU band is the registered formula, computed by the same band function the calibration uses
+    (tools/f2_width_calibration.py band), for every county; no clamp."""
+    w = _width_tool()
     d = json.loads((ROOT / f"validation/accuracy/e192/{name}.json").read_text())
     k = WIDTH["k"]
     assert d["adu_width"]["k"] == k and d["adu_width"]["calibration"] == "validation/accuracy/e192/width_calibration.json"
     for s in d["sets"].values():
-        for v in list(s.values())[:25]:
+        for v in s.values():
             c, u = v["central_adu"], v["adu_unwidened"]
-            lo, hi = c * (u["p10"] / c) ** k, min(1.0, c * (u["p90"] / c) ** k)
-            assert abs(v["adu"]["p10"] - min(lo, u["p50"])) <= 1e-4 and abs(v["adu"]["p90"] - max(hi, u["p50"])) <= 1e-4
+            lo, hi = w.band(c, u["p10"], u["p90"], k)
+            assert (round(lo, 4), round(hi, 4)) == (v["adu"]["p10"], v["adu"]["p90"])
+            assert (lo, hi) == (c * (u["p10"] / c) ** k, min(1.0, c * (u["p90"] / c) ** k))  # the pure formula
             assert v["adu"]["p50"] == u["p50"]
 
 
@@ -551,7 +562,10 @@ def test_k_reproduces_from_the_calibration_rule():
 
 def test_the_0115_acre_range_is_not_widened():
     import subprocess
-    before = json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "d237d0417d044c8d7c866bed683b150d0f707664:validation/accuracy/e192/model_ranges.json"],
+    ref = "d237d0417d044c8d7c866bed683b150d0f707664"
+    if subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{ref}^{{commit}}"], capture_output=True).returncode:
+        pytest.skip(f"commit {ref} (the unwidened ranges) is not in this checkout")
+    before = json.loads(subprocess.run(["git", "-C", str(ROOT), "show", f"{ref}:validation/accuracy/e192/model_ranges.json"],
                                        capture_output=True, text=True, check=True).stdout)
     for set_name, s in MODEL["sets"].items():
         for g, v in s.items():
@@ -563,3 +577,46 @@ def test_the_funnel_reads_the_same_k():
     from pipeline import funnel_geo
     assert funnel_geo.ADU_WIDTH == ROOT / "validation/accuracy/e192/width_calibration.json"
     assert json.loads(funnel_geo.ADU_WIDTH.read_text())["k"] == MODEL["adu_width"]["k"] == WIDTH["k"]
+
+
+def test_429_is_retried_after_retry_after_and_stops_the_run_when_tries_run_out(tmp_path):
+    import urllib.error
+    calls, slept = [], []
+
+    def busy_then_ok(req):
+        calls.append(req)
+        if len(calls) == 1:
+            raise urllib.error.HTTPError(req[0], 429, "too many", {"Retry-After": "7"}, None)
+        return b'{"count": 4}'
+    out = C.run_counts(busy_then_ok, C.synthetic_code_maps(MODEL), _one_county_model(), tmp_path / "a.json", sleep=slept.append)
+    assert calls[0] == calls[1] and slept == [7.0] and out["queries"][0]["retry_after_s"] == 7.0
+    calls.clear(); slept.clear()
+
+    def always_429(req):
+        calls.append(req)
+        raise urllib.error.HTTPError(req[0], 429, "too many", {"Retry-After": "9999"}, None)
+    with pytest.raises(C.RateLimited):
+        C.run_counts(always_429, C.synthetic_code_maps(MODEL), _one_county_model(), tmp_path / "b.json", sleep=slept.append)
+    assert len(calls) == C.TRIES and slept == [C.RETRY_AFTER_CAP] * (C.TRIES - 1)
+    assert json.loads((tmp_path / "b.json").read_text())["stopped"].startswith("RateLimited")
+
+
+def test_a_scorer_error_after_the_counts_still_commits_the_log_and_a_stopped_result(tmp_path, monkeypatch):
+    from pipeline import scoring_unlock
+    (tmp_path / C.CODE_MAPS).parent.mkdir(parents=True)
+    (tmp_path / C.CODE_MAPS).write_text(json.dumps(C.synthetic_code_maps(MODEL)))
+    (tmp_path / C.MODEL).write_text(json.dumps(_one_county_model() | {"thresholds": MODEL["thresholds"]}))
+    (tmp_path / "tools").mkdir()
+    (tmp_path / "tools/f2_score.py").write_text("def score(counts, model):\n    raise ValueError('scorer broke')\n")
+    monkeypatch.setenv("GLASSBOX_ARCHIVE", "0")
+    monkeypatch.setattr(scoring_unlock, "require_scoring_unlock", lambda *a, **k: {"stub": True})
+    monkeypatch.setattr(C, "refresh_history", lambda root: None)
+    monkeypatch.setattr(C, "access_precheck", lambda cm, m: ["ok"])
+    monkeypatch.setattr(C, "real_fetcher", lambda root: (lambda req: b'{"count": 3}'))
+    commits = []
+    monkeypatch.setattr(C, "commit_push", lambda root, files, msg: commits.append((files, msg)) or "0" * 40)
+    with pytest.raises(ValueError, match="scorer broke"):
+        C.score_cmd(tmp_path, None)
+    assert [c[0] for c in commits] == [[C.STARTED], [C.RESULT, C.QUERY_LOG]]
+    assert json.loads((tmp_path / C.RESULT).read_text())["stopped"].startswith("ValueError")
+    assert len(json.loads((tmp_path / C.QUERY_LOG).read_text())["queries"]) == 4

@@ -7,7 +7,7 @@
  "adu_width": {
   "k": 2.04,
   "calibration": "validation/accuracy/e192/width_calibration.json",
-  "rule": "adu = [c (P10 / c)^k, min(1, c (P90 / c)^k)] around c = central_adu from adu_unwidened (P50 unchanged); the 0.115-acre range (mm) unchanged"
+  "rule": "adu p10 and p90 = [c (P10 / c)^k, min(1, c (P90 / c)^k)] around c = central_adu from adu_unwidened, exactly the calibration tool's band; adu p50 = the drawn median; the 0.115-acre range (mm) unchanged"
  },
  "thresholds": {
   "adu": {
@@ -45,7 +45,7 @@
     "central": 0.913,
     "central_adu": 0.8274,
     "adu": {
-     "p10": 0.8598,
+     "p10": 0.8769,
      "p50": 0.8598,
      "p90": 0.9134
     },
@@ -405,7 +405,7 @@
     "central": 0.9543,
     "central_adu": 0.8648,
     "adu": {
-     "p10": 0.8977,
+     "p10": 0.9143,
      "p50": 0.8977,
      "p90": 0.9526
     },
@@ -429,7 +429,7 @@
     "central": 0.9545,
     "central_adu": 0.865,
     "adu": {
-     "p10": 0.8979,
+     "p10": 0.9145,
      "p50": 0.8979,
      "p90": 0.9526
     },
@@ -621,7 +621,7 @@
     "central": 0.903,
     "central_adu": 0.8183,
     "adu": {
-     "p10": 0.8507,
+     "p10": 0.8678,
      "p50": 0.8507,
      "p90": 0.9039
     },
@@ -669,7 +669,7 @@
     "central": 0.9374,
     "central_adu": 0.8495,
     "adu": {
-     "p10": 0.8822,
+     "p10": 0.8992,
      "p50": 0.8822,
      "p90": 0.9365
     },
@@ -717,7 +717,7 @@
     "central": 0.9423,
     "central_adu": 0.8539,
     "adu": {
-     "p10": 0.8867,
+     "p10": 0.9036,
      "p50": 0.8867,
      "p90": 0.9411
     },
@@ -789,7 +789,7 @@
     "central": 0.9227,
     "central_adu": 0.8361,
     "adu": {
-     "p10": 0.8687,
+     "p10": 0.8856,
      "p50": 0.8687,
      "p90": 0.9227
     },
@@ -837,7 +837,7 @@
     "central": 0.9141,
     "central_adu": 0.8284,
     "adu": {
-     "p10": 0.8607,
+     "p10": 0.8777,
      "p50": 0.8607,
      "p90": 0.9144
     },
@@ -909,7 +909,7 @@
     "central": 0.9482,
     "central_adu": 0.8593,
     "adu": {
-     "p10": 0.8922,
+     "p10": 0.909,
      "p50": 0.8922,
      "p90": 0.9467
     },
@@ -1005,7 +1005,7 @@
     "central": 0.9303,
     "central_adu": 0.8431,
     "adu": {
-     "p10": 0.8757,
+     "p10": 0.8928,
      "p50": 0.8757,
      "p90": 0.9297
     },
@@ -1101,7 +1101,7 @@
     "central": 0.9311,
     "central_adu": 0.8438,
     "adu": {
-     "p10": 0.8764,
+     "p10": 0.8933,
      "p50": 0.8764,
      "p90": 0.9306
     },
@@ -1893,7 +1893,7 @@
     "central": 0.9324,
     "central_adu": 0.845,
     "adu": {
-     "p10": 0.8776,
+     "p10": 0.8943,
      "p50": 0.8776,
      "p90": 0.9318
     },
@@ -4365,7 +4365,7 @@
     "central": 0.9274,
     "central_adu": 0.8404,
     "adu": {
-     "p10": 0.873,
+     "p10": 0.8899,
      "p50": 0.873,
      "p90": 0.927
     },
@@ -5157,7 +5157,7 @@
     "central": 0.9364,
     "central_adu": 0.8486,
     "adu": {
-     "p10": 0.8813,
+     "p10": 0.8979,
      "p50": 0.8813,
      "p90": 0.9354
     },

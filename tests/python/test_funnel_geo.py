@@ -474,3 +474,24 @@ def test_bundle_likely_built_basis_strings_are_pinned():
                     assert blk["likely_built"]["basis"] == want, (kind, f.name)
                     seen.add(blk["likely_built"]["basis"])
     assert seen == {"run", "shared_from_county_by_fits"}
+
+
+def test_adu_width_does_not_move_county_medians():
+    """D-391 (coordinator ruling): the ADU range width widens each county's Fits around its own median, so every
+    county's Fits P50 equals the unwidened bundle's (d237d041); the state's P50 is a sum of widened counties and moves
+    by under 1%."""
+    import subprocess
+    d = ROOT / "app/public/bundles/pa/funnel_geo"
+    if not (d / "index.json").exists():
+        pytest.skip("bundle not built")
+    old = lambda p: json.loads(subprocess.run(["git", "-C", str(ROOT), "show", f"d237d0417d044c8d7c866bed683b150d0f707664:app/public/bundles/pa/funnel_geo/{p}"],
+                                              capture_output=True, text=True, check=True).stdout)
+    for f in sorted((d / "county").glob("*.json")):
+        new, before = json.loads(f.read_text()), old(f"county/{f.name}")
+        for b in ("hb2186", "sb1346", "hb2185"):
+            for key in ("lots", "homes"):
+                assert new["bills"][b]["settings"]["official"]["fits"][key]["p50"] == before["bills"][b]["settings"]["official"]["fits"][key]["p50"], (f.name, b, key)
+    new, before = json.loads((d / "state/42.json").read_text()), old("state/42.json")
+    for b in ("hb2186", "sb1346"):
+        a, c = new["bills"][b]["settings"]["official"]["fits"]["lots"], before["bills"][b]["settings"]["official"]["fits"]["lots"]
+        assert abs(a["p50"] - c["p50"]) <= 0.01 * c["p50"] and a["p10"] < c["p10"] and a["p90"] > c["p90"]

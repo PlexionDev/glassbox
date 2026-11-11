@@ -440,17 +440,13 @@ def county_steps(base: Base, county: str, bill: str, settings: dict) -> dict[str
             # detached ADU need T_adu (smallestLotForAdu, 6,498 sq ft at central geometry); the ADU room is the share
             # at or above T_adu at the setting: room x S(T(setting)) / S(0.115 acre), capped at 1
             room = (room * pl.Series(lf["adu_ratio"][c["density_class"]][sb], dtype=pl.Float64)).clip(upper_bound=1.0)
-            # ADU range width (D-391, coordinator ruling): k estimated on development data only
-            # (validation/accuracy/e192/width_calibration.json), applied per draw around the county's central ADU room c:
-            # x -> min(1, c (x / c)^k); c = the central room share (the measured share where the county's parcels are
-            # used) times the central ratio S(T_adu) / S(0.115 acre)
+            # ADU range width (D-391, coordinator rulings): k calibrated on development data only
+            # (validation/accuracy/e192/width_calibration.json), applied per draw around the county's ADU room median m:
+            # x -> min(1, m (x / m)^k), so the median stays and only the spread widens
             k = base.adu_width_k()
-            if k != 1:
-                rs = c["room_share"]
-                r0 = rs[0] if min(rs) == max(rs) else room_central(c["density"], c["pre1940"])
-                cc = min(1.0, r0 * lf["adu_ratio_central"][c["density_class"]][sb])
-                room = pl.Series([min(1.0, cc * (x / cc) ** k) for x in room.to_list()], dtype=pl.Float64)
-    fs = base.flood[county]["share"]
+            if k != 1 and not settings.get("adu_unwidened"):
+                room = widened_room(base, county, bill, settings, room, k)
+    fs = base.flood[county]["share"]  # (q4 below)
     q4 = zero if "q4" in off else pl.Series([min(1.0, fs * a) for a in lf["flood_avoid"]], dtype=pl.Float64)
     if "q5" in off:
         q5 = zero
@@ -460,6 +456,40 @@ def county_steps(base: Base, county: str, bill: str, settings: dict) -> dict[str
     q7 = pl.Series(q7c, dtype=pl.Float64) if (bill == "HB 2185" and q7c is not None) else zero
     q8 = zero if "q8" in off else pl.Series(base.judgment_draws("protected_share"), dtype=pl.Float64)
     return {"q2": q2, "room": room, "q4": q4, "q5": q5, "q7": q7, "q8": q8}
+
+
+def widened_room(base: Base, county: str, bill: str, settings: dict, room: pl.Series, k: float) -> pl.Series:
+    """The ADU range width (D-391; k calibrated on development data, coordinator rulings): the county's Fits lots per
+    draw, F = E x (its reached share of detached homes) x (the other steps' kept share) x room, are widened around their
+    own median M, F' = M (F / M)^k, by setting room' = F' / (E x reached x others), capped at 1. The county's P50 stays
+    exactly; only the spread widens; every sum stays exact because the widening is a per-draw room share."""
+    D = base.draws
+    c = base.l0["counties"][county]
+    e = pl.Series([float(x) for x in c["l0"]], dtype=pl.Float64)
+    noise = settings.get("noise", True)
+    reading = settings.get("_reading", "run")
+    reached = pl.Series([0.0] * D)
+    for p in base.by_county[county]:
+        r = base.reach["municipalities"][p["muni"]][bill]
+        if reading == "all" or r[reading]["reached"]:
+            reached = reached + base.w(p["geoid"], noise)
+    st = {"q2": base.q2(county, bill)}
+    lf = base.lotfit()
+    off = set(settings.get("steps_off", ()))
+    zero = pl.Series([0.0] * D)
+    q4 = zero if "q4" in off else pl.Series([min(1.0, base.flood[county]["share"] * a) for a in lf["flood_avoid"]], dtype=pl.Float64)
+    q5 = zero if "q5" in off else pl.Series([h * (1 - o) for h, o in zip(base.judgment_draws("historic_share"), base.judgment_draws("omega5"))], dtype=pl.Float64)
+    q8 = zero if "q8" in off else pl.Series(base.judgment_draws("protected_share"), dtype=pl.Float64)
+    others = (1 - st["q2"]) * (1 - q4) * (1 - q5) * (1 - q8)  # the ADU bills keep q7 lots
+    base_f = e * reached * others
+    f = base_f * room
+    m = q3(f)[1]
+    if not m > 0:
+        return room
+    fw = f.to_list()
+    bw = base_f.to_list()
+    rl = room.to_list()
+    return pl.Series([min(1.0, (m * (x / m) ** k) / b) if b > 0 and x > 0 else r for x, b, r in zip(fw, bw, rl)], dtype=pl.Float64)
 
 
 def keep_chain(st: dict[str, pl.Series]) -> list[pl.Series]:
