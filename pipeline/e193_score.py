@@ -172,7 +172,7 @@ def fit(rows: list[dict], arm: str, variant: str = "full", ykey: str = "y") -> d
     return {"arm": arm, "variant": variant, "coef": b, "mu": mu, "sd": sd, "capped": [abs(v) >= CAP - 1e-9 for v in b[1:]], "rows": len(rows)}
 
 
-def predict(m: dict, rows: list[dict]) -> list[float]:
+def prob_of(m: dict, rows: list[dict]) -> list[float]:
     X = features(rows, m["arm"], m["variant"])
     out = []
     for x in X:
