@@ -1,0 +1,24 @@
+{
+ "experiment": "E-194",
+ "unlock": {
+  "experiment": "E-194",
+  "decision": "D-397",
+  "scoring_commit": "8fec6f99f99ebae07d12a27749b831fe2a7231f9",
+  "dry_run_commit": "a5fefd48b80ed60118206b8b05a8b6f3f28c2c9e",
+  "registration": "validation/registrations/e194_registration.json",
+  "registration_sha256": "cb1aab232d2214246174975765dce9dc2b3912f77c2289ae125d8bbb9e1cb3ac",
+  "review_record": "validation/reviews/8fec6f99f99ebae07d12a27749b831fe2a7231f9.json",
+  "head": "a5ab2c1738e434710d168e820bd30dd9b73f6996"
+ },
+ "started_utc": "2026-11-11T11:40:01+00:00",
+ "pool_sha256": "d561ad837479dace39733b291e1e8a253fbb8c9fc7770c5888fd26a38115baf2",
+ "stub": false,
+ "preflight": [
+  "CPI file SHA-256 f3c22c8592d9, ratio 1.226992",
+  "market_stock.json Census 2000 rates for all eight bands",
+  "permits table opens with year, geoid, units_total (no evidence row read)",
+  "rent table SHA-256 registered; vintage 2024 holds one row per county (3222)",
+  "ACS 2015-2019 national rates read from the nation row; sequence lookups 2014 and 2019 read",
+  "source access and the bandwidth meter allow all 18 input URLs, and each answers HEAD with 200"
+ ]
+}
