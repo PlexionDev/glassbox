@@ -1,0 +1,39 @@
+{
+ "commit": "34d4f7e7232537af9473e67de1cbc4f2f6eeba49",
+ "reviewer": "independent reviewer (Claude, separate session), coordinator-commissioned",
+ "date": "2026-11-11",
+ "findings": [
+  {
+   "round": 1,
+   "reviewed": "a5f25b56 (f5/e192-register)",
+   "verdict": "not cleared",
+   "summary": "the ADU model range was a 0.115-acre share scaled by a setback factor while the measured share counts lots at or above T_adu (method error); the D-306 Minnesota and North Carolina Part C records needed disclosure and closing; the pool rule, G-D text, adequacy field, outside-tool code-map reads, threshold rounding and the scoring branch needed stating",
+   "fixes": "ADU range redefined at T_adu with a G-E development reading on the truth counties; D-394 disclosure and pipeline/e192_closed.py guard; scoring reads only live count endpoints; pool rule, G-D, rounding and outside-tool reads stated; adequacy kept with a note; e192/score cut from phase3/cross-validation with E-192 files only"
+  },
+  {
+   "round": 2,
+   "reviewed": "97f90867 (e192/score)",
+   "verdict": "not cleared",
+   "summary": "T_adu was redrawn per draw instead of fixed; run_counts error handling, bandwidth gate, fetch before the marker check, partial-log commit and dry-run realism; independence of one-state counties undisclosed; ledger hypothesis stale; E-185 test loosenings on the scoring branch",
+   "fixes": "fixed T_adu in every draw; within-bin split carried; ADU width calibrated on development data (k = 2.04) by a rule written first; G-E made the calibration record; independence note; ledger hypothesis; outputs filename scan; phase3's E-185 assertions restored on e192/score; count-tool hardening by lane U/F"
+  },
+  {
+   "round": 3,
+   "reviewed": "fa115a77",
+   "verdict": "not cleared (narrowly)",
+   "summary": "an unregistered P50 clamp on the band; post-count error path; 429 handling; a test skip; superseded stop sentence, width caveats, urban position, timing and free choices, branch file list, second-run refusal source; calibration input hashes",
+   "fixes": "exact registered band (e9c4ba6d); post-count errors commit the log; 429 retried then a hard stop; text rulings; calibration and dev reading regenerated with matching input hashes; dry run 12 of 12 on 764fd310; registered at 34d4f7e7"
+  },
+  {
+   "round": 4,
+   "reviewed": "34d4f7e7232537af9473e67de1cbc4f2f6eeba49",
+   "verdict": "cleared for scoring",
+   "summary": "narrow re-review of the third-round delta",
+   "non_blocking_notes": [
+    "test_set.adu_range_amendment.now names 3327b1df as the build of the ranges, while test_set.model_ranges_input correctly names e9c4ba6d (the commit that built the registered model_ranges.json)",
+    "test_set.adu_range_amendment.width_calibration.timing_and_free_choices says the rule was 'written down first and then run once', while git shows the rule was committed first (0b1ff93a) and the result 35 seconds later (a5f85af5)"
+   ]
+  }
+ ],
+ "verdict": "cleared for scoring"
+}

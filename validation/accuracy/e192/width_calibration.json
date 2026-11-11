@@ -1,0 +1,32 @@
+{
+ "what": "E-192 ADU width calibration on development data (registration test_set.adu_range_amendment.width_calibration)",
+ "target": 0.8,
+ "grid_step": 0.01,
+ "cap": 5.0,
+ "counties": 221,
+ "k": 2.04,
+ "coverage_at_1": 0.448,
+ "coverage_at_k": 0.8009,
+ "by_class": {
+  "rural": {
+   "n": 133,
+   "coverage_at_1": 0.4361,
+   "coverage_at_k": 0.8496
+  },
+  "suburban": {
+   "n": 74,
+   "coverage_at_1": 0.5541,
+   "coverage_at_k": 0.8649
+  },
+  "urban": {
+   "n": 14,
+   "coverage_at_1": 0.0,
+   "coverage_at_k": 0.0
+  }
+ },
+ "note": "by construction the calibrated band covers at least 0.80 of the development counties; the fresh test is the 37 Minnesota counties",
+ "inputs_sha256": {
+  "validation/accuracy/e192/dev_ranges.json": "8c47efd367e156519478311cca7d7698923c0045f34775162d1a2026aadee067",
+  "validation/accuracy/e192/dev_reading.json": "e1429e0f4aa16f3d35ff84ee0f660010dcc4668a1eac581c4d1656eefdd048b0"
+ }
+}

@@ -35,7 +35,8 @@ def test_registration_passes_protocol_v2():
     from pipeline import protocol_v2 as P
     assert P.check_registration(REG) == []
     assert REG["experiment"] == "E-189" and REG["gate"] == "report_only"
-    assert REG["protocol_sha256"] == hashlib.sha256((ROOT / U.PROTOCOL).read_bytes()).hexdigest()
+    cited = P.cited_protocol(REG)  # D-389: protocol 2.4 archives 2.3, the version E-189 was registered and scored under
+    assert cited is not None and cited[1] == REG["protocol_sha256"] and cited[0]["version"] == REG["protocol_version"] == "2.3"
 
 
 def test_guards_block_covers_g_a_to_g_g():

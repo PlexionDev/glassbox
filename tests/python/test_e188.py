@@ -171,10 +171,24 @@ def test_recorded_inputs_list_the_copied_e137_files():
 # ------------------------------------------------------------------------------------------- refusing reader
 
 
+def _copy_protocol_cited(root: Path) -> None:
+    """D-389: protocol 2.4 archives 2.3; E-188 was registered and scored under 2.3, so its unlock fixtures use the
+    protocol bytes the registration cites (the archived file when the current version differs)."""
+    from pipeline import protocol_v2 as P
+    reg = json.loads((ROOT / U.REGISTRATION).read_text())
+    src = ROOT / U.PROTOCOL
+    for f in sorted((ROOT / P.ARCHIVE_DIR).glob("*.json")):
+        if hashlib.sha256(f.read_bytes()).hexdigest() == reg.get("protocol_sha256"):
+            src = f
+    (root / U.PROTOCOL).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(src, root / U.PROTOCOL)
+
+
 def _unlock_root(tmp_path: Path, rec: dict | None) -> Path:
     for rel in (U.REGISTRATION, U.PROTOCOL):
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / rel, tmp_path / rel)
+    _copy_protocol_cited(tmp_path)
     if rec is not None:
         (tmp_path / U.UNLOCK).write_text(json.dumps(rec))
     return tmp_path
@@ -188,7 +202,7 @@ def _ts_problem(root: Path) -> str:
 def test_unlock_rules_agree_between_python_and_the_backtest(tmp_path):
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
     reg_sha = sha(ROOT / U.REGISTRATION)
-    prot_sha = sha(ROOT / U.PROTOCOL)
+    prot_sha = json.loads((ROOT / U.REGISTRATION).read_text())["protocol_sha256"]  # D-389: the cited (archived) 2.3 bytes
     cases = [None, {"experiment": "E-185"}, {"experiment": "E-188", "decision": "D-999", "merge_sha": "x"},
              {"experiment": "E-188", "decision": "D-999", "merge_sha": "a" * 40, "registration_sha256": "0" * 64, "protocol_sha256": prot_sha},
              {"experiment": "E-188", "decision": "D-999", "merge_sha": "a" * 40, "registration_sha256": reg_sha, "protocol_sha256": prot_sha}]
@@ -331,6 +345,7 @@ def _bound_root(tmp_path: Path) -> Path:
     for rel in (U.REGISTRATION, U.PROTOCOL, *U.amendment_files(ROOT), *U.code_files(ROOT), "validation/accuracy/e188_inputs.json"):
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / rel, root / rel)
+    _copy_protocol_cited(root)
     for rel in U.data_files(root):  # D-327: stand-ins for the input data (no permit data is copied)
         if not (root / rel).exists():
             (root / rel).parent.mkdir(parents=True, exist_ok=True)

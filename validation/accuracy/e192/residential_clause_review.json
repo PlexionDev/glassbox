@@ -1,0 +1,1213 @@
+{
+ "what": "E-192 residential clause amendment (coordinator ruling, 2026-11-11; D-393): every use value the codemap rules took, kept or excluded by the rule that placed it; decided from the layers' value lists alone, no count read",
+ "code_maps_before_sha256": "d0099188fda77e1e629f7a83e918b1b62fcafaf4fcfadb50f27a5cf4b90c27f3",
+ "rules": [
+  {
+   "id": "X1_multi_unit",
+   "excludes": "two or more units, multifamily, duplex, triplex, apartment",
+   "pattern": "\\b(mfr|multi|duplex|dup|triplex|quad|apart|apt|[2-9][ -]?(unit|family|fam)|two|three|four)\\w*"
+  },
+  {
+   "id": "X2_condominium_attached",
+   "excludes": "condominium, townhouse, attached or row housing",
+   "pattern": "\\b(cond|condo|condominium|twn|town ?h|townhome|attached|row ?house|patio home|zero lot)\\w*"
+  },
+  {
+   "id": "X3_commercial",
+   "excludes": "commercial, office, industrial, retail (RET), marina, restaurant",
+   "pattern": "\\b(comm\\b|comm land|comm/|com/|commercial|office|industrial|retail|marina|restaurant|business|ret\\()\\w*"
+  },
+  {
+   "id": "X4_institutional",
+   "excludes": "institutional, charitable, church, school, college, dormitory, cemetery, hospital, public or exempt",
+   "pattern": "\\b(institution|charitable|church|school|college|dormitory|cemetery|hospital|public|exempt|government)\\w*"
+  },
+  {
+   "id": "X5_seasonal_recreational",
+   "excludes": "seasonal, recreational, camping, cabin, resort, short-term rental",
+   "pattern": "\\b(seas|seasonal|rec|recreation|recreational|camping|camp|cabin|short term|resort)\\w*"
+  },
+  {
+   "id": "X6_manufactured_park",
+   "excludes": "mobile or manufactured home park, trailer",
+   "pattern": "\\b(mh park|mobile|manufactured|trailer)\\w*"
+  },
+  {
+   "id": "X8_vacant_land",
+   "excludes": "vacant or unimproved land, V Land, VAC",
+   "pattern": "\\b(vacant|vac|v land|unimproved|land only)\\b"
+  },
+  {
+   "id": "X7_mixed_other",
+   "excludes": "mixed or other non-single-dwelling use named with the dwelling (airport, utility, manure pits, converted, industrial land, boarding or rooming house, club or boat house, boat slips, common area, not livable, an unspecified other property class)",
+   "pattern": "\\b(mixed|airport|utility|manure|converted|indust|boarding|rooming|club ?house|boat ?house|boat slip|common|not livable|other propert)\\w*"
+  }
+ ],
+ "states": {
+  "MN": {
+   "included": [
+    {
+     "value": "100 Res 1 Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "100 Res 1 Unit/940 Wetlands",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "100 Res 1 Unit/949 Native Prairie",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "1a RES/AG SINGLE UNIT",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "1a RESIDENTIAL SINGLE UNIT",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "940 Wetlands/100 Res 1 Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Ag Non-Contiguous, Residential\\single Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Ag Non-Contiguous,residential\\single Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Ag Non-Contiguous,residential\\single Unit,wetlands",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Managed Forest Land, Residential\\single Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Non-Homestead Qualifying Single Res Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Res 1",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Res 1 Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Res X-Tra Full Homestead, Residential\\single Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Res X-Tra Full Homestead,residential\\single Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Residential 1 Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Residential\\single Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Residential\\single Unit, Sustainable Forest",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Residential\\single Unit, Wetlands",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Residential\\single Unit,wetlands",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    }
+   ],
+   "excluded": [
+    {
+     "value": "150 Res 1 Unit Short Term Rental",
+     "rule": "X5_seasonal_recreational"
+    },
+    {
+     "value": "Comm Land/Bld, Mh Park, Residential\\single Unit",
+     "rule": "X3_commercial"
+    },
+    {
+     "value": "Comm Land/Bld, Residential\\single Unit",
+     "rule": "X3_commercial"
+    },
+    {
+     "value": "Comm Land/Bld,residential\\single Unit",
+     "rule": "X3_commercial"
+    },
+    {
+     "value": "Educated Mh Park Owner, Residential\\single Unit",
+     "rule": "X6_manufactured_park"
+    },
+    {
+     "value": "Indust Land/Building, Residential\\single Unit",
+     "rule": "X7_mixed_other"
+    },
+    {
+     "value": "Indust Land/Building,residential\\single Unit",
+     "rule": "X7_mixed_other"
+    },
+    {
+     "value": "Marina, Residential\\single Unit, Seas Restaurant-Lake",
+     "rule": "X3_commercial"
+    },
+    {
+     "value": "Mh Park, Residential\\single Unit",
+     "rule": "X6_manufactured_park"
+    },
+    {
+     "value": "Other Properties, Residential\\single Unit",
+     "rule": "X7_mixed_other"
+    },
+    {
+     "value": "Residential\\single Unit, Short Term Rental",
+     "rule": "X5_seasonal_recreational"
+    }
+   ],
+   "not_taken_by_codemap": {
+    "count": 1493,
+    "rule": "codemap rules (D-391 as tightened by lane U/F): not single-family residential; listed in code_maps.json other_values"
+   }
+  },
+  "NC": {
+   "included": [
+    {
+     "value": " SINGLE FAMILY RESIDENTIAL -  SINGE FAMILY RESIDENTIAL",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "01 - SINGLE FAMILY RESIDENTIAL",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "1.01-SFD Dwelling",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "50 - RURAL SINGLE FAMILY RESIDENCE",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "A1 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "A1 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "A1 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "AG/ 1-FAMILY",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "AR 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "AR 01-SFR-CONST(07-SFRS/L)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "AR 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "AR 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "B1 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "B1 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "B1 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "B2 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "B2 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "B6 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "CB 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "CBD 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "CD 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "CDF 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "CG 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "CG 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "CH 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "CH 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "CN 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "CN 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "CON 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "DOWNTOWN ROW DETACHED",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "GAR 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "GAR 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "GB 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "GB 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "GBD 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "GC 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "GC 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "GI 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "GI 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "HB 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "HB 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "HBD 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "HBD 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "HC 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "I 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "I 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "I1 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "ID 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "ID 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "IU 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "IU 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "LAR 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "LAR 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "LAR 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "LI 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "LI 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "MCH 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "MF 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "MFR 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "MHZ 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "MHZ 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "MO 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "MO 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "MR 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "MR 01-SFR-CONST(05-PATIOHM)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "MR 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "MRS 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "MRS 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "NB 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "NBD 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "NMX 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "NR 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "NR 01-SFR-CONST(07-SFRS/L)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "NR 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "NRMH 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "O 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "O 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "OI 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "OI 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "OR 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "OR 01-SFR-CONST(05-PATIOHM)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "OR 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "PUD 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "PUD 01-SFR-CONST(05-PATIOHM)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R-6 SF 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R10 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R10 01-SFR-CONST(07-SFRS/L)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R10 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R10 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R10CUD 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R12 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R12 01-SFR-CONST(07-SFRS/L)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R12 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R12 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R12.5 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R12.5CUD 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R14 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R14 01-SFR-CONST(07-SFRS/L)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R14 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R14 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R15 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R15 01-SFR-CONST(07-SFRS/L)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R15 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R15 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R15CUD 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R15S 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R15S 01-SFR-CONST(05-PATIOHM)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R15S 01-SFR-CONST(07-SFRS/L)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R15S 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R20 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R20 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R40 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R40 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R40 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R5 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R6 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R6 01-SFR-CONST(05-PATIOHM)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R6 01-SFR-CONST(07-SFRS/L)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R6 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R6 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R6 SF 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R6A 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R6A 01-SFR-CONST(05-PATIOHM)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R6MH 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R6MH 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R6S 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R6S 01-SFR-CONST(05-PATIOHM)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R6S 01-SFR-CONST(07-SFRS/L)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R6S 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R6S 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R75 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R75 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R8 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R8 01-SFR-CONST(05-PATIOHM)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R8 01-SFR-CONST(07-SFRS/L)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R8 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R8 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R9 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R9 01-SFR-CONST(05-PATIOHM)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R9 01-SFR-CONST(07-SFRS/L)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R9 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R9S 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R9S 01-SFR-CONST(05-PATIOHM)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R9S 01-SFR-CONST(07-SFRS/L)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R9S 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "R9S 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RA 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RA 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RA 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RA20 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RA20 01-SFR-CONST(07-SFRS/L)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RA20 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RA20 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RA20A 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RA20A 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RA20A 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RA20MH 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RA20MH 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RA20MH 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RAR 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RAR 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RAR 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RES-SINGLE FAMILY",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RES/ 1-FAMILY",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RES/ 1-FAMILY S42",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RESIDENTIAL - ONE FAMILY UNIT",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RESIDENTIAL 1 FAMILY",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RMF 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RMHA 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RMX 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RR 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RR 01-SFR-CONST(07-SFRS/L)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RR 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "RR 01-SFR-CONST(95-SFR/MOD)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Residential 1 Family",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR BEACH",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR CA",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR CANAL",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR CONCNL",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR ESTATE",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR GC EST",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR GOLF",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR MARSH",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR NATURE",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR OC VW",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR OCEAN",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR RIPARN",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR RIVER",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR SOUND",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR WAT VW",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR WATERW",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR WF ESR",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFR WTR FR",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFRA RIVER",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SFRA WTRWY",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SINGLE FAMILY",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SINGLE FAMILY RES",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENCE",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENCE-50%,AUXILIARY IMPROVEMENT-50%",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENTIAL",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENTIAL - ACREAGE",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENTIAL - GOLF",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENTIAL - RIVER",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENTIAL - WATER VIEW",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENTIAL - WATERFRONT",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENTIAL GATED COMMUNITY",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENTIAL GOLF COURSE FRONTAGE",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENTIAL MOUNTAIN VIEW",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENTIAL POND",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENTIAL RURAL ACREAGE",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENTIAL WATER ACCESS",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENTIAL WATER FRONTAGE",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Single Family",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Single Family Residential",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "SingleFamily",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "ZZZ 01-SFR-CONST(01-SFR)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "ZZZ 01-SFR-CONST(50-RURALHMST)",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "single family residential",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    }
+   ],
+   "excluded": [
+    {
+     "value": " SINGLE FAMILY RESIDENTIAL -  OFFICE CONSTRUCTION",
+     "rule": "X3_commercial"
+    },
+    {
+     "value": "AR 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "CD 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "CDF 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "MR 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "NR 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "OFFICES-50%,SINGLE FAMILY RESIDENCE-50%",
+     "rule": "X3_commercial"
+    },
+    {
+     "value": "OI 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "OR 01-SFR-CONST(51-TWNHSE)",
+     "rule": "X2_condominium_attached"
+    },
+    {
+     "value": "OR 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "PUD 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "R5 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "R6 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "R6A 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "R6ARU 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "R6S 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "R8 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "R8 CUD 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "R9 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "RA20 01-SFR-CONST(51-TWNHSE)",
+     "rule": "X2_condominium_attached"
+    },
+    {
+     "value": "RA20 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "RETAIL-50%,SINGLE FAMILY RESIDENCE-50%",
+     "rule": "X3_commercial"
+    },
+    {
+     "value": "RR 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    },
+    {
+     "value": "SFR MARINA",
+     "rule": "X3_commercial"
+    },
+    {
+     "value": "SINGLE FAMILY ON COMM LD",
+     "rule": "X3_commercial"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENTIAL - COMMON",
+     "rule": "X7_mixed_other"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENTIAL BOAT SLIPS",
+     "rule": "X7_mixed_other"
+    },
+    {
+     "value": "SINGLE FAMILY RESIDENTIAL COMMON AREA",
+     "rule": "X7_mixed_other"
+    },
+    {
+     "value": "SMALL DETACHED RET(UNDER",
+     "rule": "X3_commercial"
+    },
+    {
+     "value": "Single Family Resort",
+     "rule": "X5_seasonal_recreational"
+    },
+    {
+     "value": "ZZZ 03-MFR-CONST(04-COND/TWN/DUP-SFR)",
+     "rule": "X1_multi_unit"
+    }
+   ],
+   "not_taken_by_codemap": {
+    "count": 3825,
+    "rule": "codemap rules (D-391 as tightened by lane U/F): not single-family residential; listed in code_maps.json other_values"
+   }
+  }
+ },
+ "code_maps_after_sha256": "57c6c68056817272dd6d28c62a9512f9684c3917a5a783844d2d6fdd06a4c62f"
+}

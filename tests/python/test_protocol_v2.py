@@ -27,8 +27,8 @@ def q(p10, p25, p50, p75, p90):
 
 
 def test_protocol_file_declares_the_approved_thresholds():
-    assert PROTO["version"] == "2.3" and PROTO["decision"] == "D-260" and PROTO["amended_by"].startswith("D-294")
-    assert "D-303" in PROTO["amended_by"]
+    assert PROTO["version"] == "2.4" and PROTO["decision"] == "D-260" and PROTO["amended_by"].startswith("D-294")
+    assert "D-303" in PROTO["amended_by"] and "D-389" in PROTO["amended_by"] and PROTO["cross_section"]["decision"].startswith("D-389")
     assert "D-297" in PROTO["amended_by"] and PROTO["eligible_lot_test"]["decision"].startswith("D-297")
     assert PROTO["calibration"]["target_80"] == [0.75, 0.85]
     assert PROTO["response_gate"]["min_gain"] == 0.05
@@ -587,3 +587,64 @@ def test_e185_amendment_1_is_pre_score_and_touches_judgment_values_only():
     assert moved == {c["id"] for c in am["changed"]}
     for k in am["kept_with_label"]:
         assert new[k["id"]]["basis"].startswith("convention (±40%, D-299), no published range found")
+
+
+# --------------------------------------------------------------------------- version 2.4: one-period cross-section (D-389)
+
+
+def cs_reg(a_states=12, b_states=12, urban_clusters=10) -> dict:
+    """A one-period cross-section registration with two state tranches (synthetic counts only)."""
+    sts = [f"{i:02d}" for i in range(1, 57) if f"{i:02d}" not in {"42"}][: a_states + b_states]
+    grp = lambda n: {"rural": {"rows": 300, "clusters": n}, "urban": {"rows": 150, "clusters": urban_clusters}}
+    reg = good_reg() | {
+        "gate": "cross_section", "label": "historical_forecast", "supplied_paths": [], "noninferiority": [], "margins": {},
+        "holdout": {"unit": "state", "episodes": [], "states": []}, "development": {"episodes": [], "states": []},
+        "test_set": {"design": P.CROSS_SECTION, "outcome": "synthetic", "origins": [2025], "horizon_years": 1,
+                     "last_outcome_year": 2026, "rows": 2000, "state_fips": sts, "groups": {},
+                     "tranches": {"A": {"state_fips": sts[:a_states], "rows": 1000, "groups": grp(a_states)},
+                                  "B": {"state_fips": sts[a_states:], "rows": 1000, "groups": grp(b_states)}}},
+        "cross_section_test": {"components": [{"id": "skill", "metric": "brier_skill", "gating": True, "rule": ">= 0.02"}]},
+    }
+    reg.pop("adequacy")
+    reg["adequacy"] = P.adequacy(reg)
+    return reg
+
+
+def test_cross_section_registration_passes_with_adequate_tranches():
+    reg = cs_reg()
+    assert reg["adequacy"]["pass_possible"] is True
+    names = [c["component"] for c in reg["adequacy"]["components"]]
+    assert "cross_section:A" in names and "cross_section:B:urban" in names
+    assert not any(c["component"] == "time_series" for c in reg["adequacy"]["components"])  # no 4-period rule
+    assert P.check_registration(reg) == []
+
+
+def test_cross_section_thin_tranche_or_group_makes_a_pass_impossible():
+    for reg in (cs_reg(b_states=9), cs_reg(urban_clusters=9)):
+        assert reg["adequacy"]["pass_possible"] is False
+        assert any("PASS is impossible" in e for e in P.check_registration(reg))
+
+
+def test_cross_section_fields_are_required():
+    reg = cs_reg()
+    for mut, needle in ((lambda r: r["test_set"].pop("design"), "design"),
+                        (lambda r: r["test_set"].update(origins=[2024, 2025]), "one origin"),
+                        (lambda r: r["cross_section_test"]["components"][0].update(gating=False), "gating component"),
+                        (lambda r: r.pop("cross_section_test"), "components"),
+                        (lambda r: r["test_set"]["tranches"]["B"]["state_fips"].append(r["test_set"]["tranches"]["A"]["state_fips"][0]), "in tranches")):
+        r = copy.deepcopy(reg)
+        mut(r)
+        assert any(needle in e for e in P.check_cross_section(r, PROTO)), needle
+    old = json.loads((P.ROOT / "validation/protocol_archive/protocol_v2_2.3_38356196.json").read_text())
+    assert any("2.4" in e for e in P.check_cross_section(reg, old))
+
+
+def test_version_2_3_is_archived_and_its_registrations_still_verify():
+    """D-389: version 2.4 archives 2.3 byte for byte; E-189 (2.3) verifies against it."""
+    arch = P.ROOT / "validation/protocol_archive/protocol_v2_2.3_38356196.json"
+    sha = hashlib.sha256(arch.read_bytes()).hexdigest()
+    assert sha == "383561961faa1376d35610ca6eee51dd9023fdad13f0df8fde75a316dc99f002"
+    old = json.loads(arch.read_text())
+    assert old["version"] == "2.3" and "cross_section" not in old
+    reg = json.loads((P.ROOT / "validation/registrations/e189_registration.json").read_text())
+    assert reg["protocol_version"] == "2.3" and P.check_registration(reg) == []

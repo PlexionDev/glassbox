@@ -455,6 +455,28 @@ def _ts_component(name: str, origins: list[int], h: int, last: int, rows: int, s
 
 
 TS_SUBSETS = ("all_years", "building_type")
+CROSS_SECTION = "cross_section_state_clusters"  # version 2.4 (D-389)
+
+
+def cross_section_components(ts: dict, p: dict) -> list[dict]:
+    """Version 2.4 (D-389): one-period cross-section with state clusters. Per tranche (test_set.tranches; the whole
+    test set when none is listed): states and rows, then each group's rows and clusters (states). Counts only."""
+    if "cross_section" not in p.get("minimum_counts", {}):
+        return [_component("cross_section", {"protocol_version_2_4": (0, 1)}, ["the cited protocol has no cross_section rule"])]
+    m = p["minimum_counts"]["cross_section"]
+    tranches = ts.get("tranches") if isinstance(ts.get("tranches"), dict) and ts.get("tranches") else \
+        {"all": {"state_fips": ts.get("state_fips"), "rows": ts.get("rows", 0), "groups": ts.get("groups") or {}}}
+    out = []
+    for name, t in tranches.items():
+        t = t if isinstance(t, dict) else {}
+        out.append(_component(f"cross_section:{name}", {"states": (len(_states(t.get("state_fips"))), m["states"]),
+                                                        "rows": (int(t.get("rows", 0)), m["rows"])}))
+        for g, gv in sorted((t.get("groups") or {}).items()):
+            gv = gv if isinstance(gv, dict) else {}
+            out.append(_component(f"cross_section:{name}:{g}", {"rows": (int(gv.get("rows", 0)), m["group_rows"]),
+                                                                 "clusters": (int(gv.get("clusters", 0)), m["group_clusters"])}))
+    return out
+
 
 
 def adequacy(reg: dict, protocol: dict | None = None, sha: str | None = None) -> dict:
@@ -513,7 +535,7 @@ def adequacy(reg: dict, protocol: dict | None = None, sha: str | None = None) ->
             c["can_meet_minimums"] = False
             c["notes"].append("a macro episode touches every episode's post window: leave-one-macro-episode-out impossible")
         comps.append(c)
-    if gate == "response_layer" or reg.get("calibration_gating"):
+    if (gate == "response_layer" or reg.get("calibration_gating")) and ts.get("design") != CROSS_SECTION:  # 2.4: groups counted per tranche
         m = mins["calibration_group"]
         pooled = _component("calibration_pooled", {"rows": (int(ts.get("rows", 0)), m["rows"]),
                                                    "clusters": (len(_states(ts.get("state_fips"))), m["clusters"]),
@@ -528,6 +550,8 @@ def adequacy(reg: dict, protocol: dict | None = None, sha: str | None = None) ->
         pooled["groups_supported"] = groups
         pooled["notes"].append("groups below the minimum report INSUFFICIENT EVIDENCE and do not count toward the gate")
         comps.append(pooled)
+    if ts.get("design") == CROSS_SECTION or gate == "cross_section":
+        comps += cross_section_components(ts, p)
     if "B" in (reg.get("gating") or []):
         m = mins["scoreboard_b"]
         est = [e for e in reg.get("scoreboard_b_estimates", []) if isinstance(e, dict)]
@@ -747,6 +771,8 @@ def check_registration(reg: dict, protocol: dict | None = None, root: Path = ROO
             errs.append(f"non-inferiority {n.get('id')}: `level` county, state or retrocast (no coverage cap for retrocasts)")
         elif _num(mg.get("value")) and mg["value"] > caps[cap] and not (mg.get("justification") and mg.get("approved_by")):
             errs.append(f"margin {n['margin']}: above the D-211 cap {cap} = {caps[cap]} without justification and approved_by")
+    if gate == "cross_section" or ts.get("design") == CROSS_SECTION:
+        errs += check_cross_section(reg, p)
     if "eligible_lot_test" in reg:
         errs += check_eligible_lot_test(reg, p)
     if "adequacy" in reg:
@@ -763,6 +789,44 @@ def check_registration(reg: dict, protocol: dict | None = None, root: Path = ROO
                 bad = [c["component"] for c in fresh["components"] if not c["can_meet_minimums"]]
                 errs.append(f"adequacy: a PASS is impossible ({', '.join(bad)} below the minimum counts); "
                             "this test could only end INSUFFICIENT EVIDENCE")
+    return errs
+
+
+def check_cross_section(reg: dict, p: dict) -> list[str]:
+    """Version 2.4 (D-389): the fields a one-period cross-section with state clusters must declare."""
+    if "cross_section" not in p:
+        return ["gate cross_section needs protocol version 2.4 or later"]
+    errs = []
+    ts = reg.get("test_set") if isinstance(reg.get("test_set"), dict) else {}
+    if ts.get("design") != CROSS_SECTION:
+        errs.append(f"cross_section: test_set.design must be {CROSS_SECTION!r}")
+    if reg.get("gate") != "cross_section":
+        errs.append("cross_section: the gate is \"cross_section\"")
+    if len(ts.get("origins") or []) != 1 or ts.get("horizon_years") != 1:
+        errs.append("cross_section: one origin and horizon_years 1 (one outcome period)")
+    tr = ts.get("tranches")
+    if tr is not None:
+        if not isinstance(tr, dict) or not tr:
+            errs.append("cross_section: test_set.tranches maps each tranche to its states, rows and groups")
+        else:
+            seen: dict[str, str] = {}
+            for k, t in tr.items():
+                if not isinstance(t, dict) or not isinstance(t.get("state_fips"), list) or "rows" not in t:
+                    errs.append(f"cross_section: tranche {k} lists state_fips and rows")
+                    continue
+                for st in _states(t["state_fips"]):
+                    if st in seen:
+                        errs.append(f"cross_section: state {st} is in tranches {seen[st]} and {k}")
+                    seen[st] = k
+    comps = (reg.get("cross_section_test") or {}).get("components") if isinstance(reg.get("cross_section_test"), dict) else None
+    if not isinstance(comps, list) or not comps:
+        errs.append("cross_section: cross_section_test.components lists the test's components")
+    else:
+        for c in comps:
+            if not isinstance(c, dict) or not all(k in c for k in ("id", "metric", "gating", "rule")) or not isinstance(c.get("gating"), bool):
+                errs.append(f"cross_section: component {c if not isinstance(c, dict) else c.get('id')} needs id, metric, gating (true or false) and rule")
+        if not any(isinstance(c, dict) and c.get("gating") is True for c in comps):
+            errs.append("cross_section: at least one gating component")
     return errs
 
 

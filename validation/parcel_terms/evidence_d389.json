@@ -1,0 +1,91 @@
+{
+ "what": "D389 reads (pipeline/terms_hunt.py); bodies in outputs/parcel_terms_d389/raw/<sha256>.bin",
+ "reads": {
+  "E192-MN": [
+   {
+    "url": "https://mn.gov/mngeo/gis-data-and-maps/disclaimer.jsp",
+    "accessed_utc": "2026-11-11T04:34:42Z",
+    "verdict": "read",
+    "bytes": 42338,
+    "sha256": "b6b5181b15034621f0caa28a4b2226922d1226732d2a13ee7484e0bf107174a6"
+   },
+   {
+    "url": "https://gis.data.mn.gov/dataset/plan-parcels-open",
+    "accessed_utc": "2026-11-11T04:34:43Z",
+    "verdict": "read",
+    "bytes": 59263,
+    "sha256": "72e6e00521d9afc79f0c130b6625f17c12669848b9b9c8d903986b850f595ec5"
+   },
+   {
+    "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1?f=json",
+    "accessed_utc": "2026-11-11T04:34:45Z",
+    "verdict": "read",
+    "bytes": 22819,
+    "sha256": "00860a8ed84d09a01301c2ba3d25f9a6d22d4307fa6ca202abd622ca04e1c0b0"
+   }
+  ],
+  "E192-NE": [
+   {
+    "url": "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0?f=json",
+    "accessed_utc": "2026-11-11T04:34:46Z",
+    "verdict": "read",
+    "bytes": 15910,
+    "sha256": "4196a4192ec2a20849dc42c181ec51f613c3dab2a0a0eddffd115f6059d5b437"
+   },
+   {
+    "url": "https://gis.ne.gov/portal/sharing/rest/content/items/7075c70fd53449d58f26642852234b2d?f=json",
+    "accessed_utc": "2026-11-11T04:34:48Z",
+    "verdict": "read",
+    "bytes": 2165,
+    "sha256": "d071545f5517b04d1303099bb12271697936382c7bd6ae4ebeaec80ab1b88f79"
+   }
+  ],
+  "E192-NC": [
+   {
+    "url": "https://www.nconemap.gov/pages/parcels",
+    "accessed_utc": "2026-11-11T04:34:49Z",
+    "verdict": "read",
+    "bytes": 82726,
+    "sha256": "00c83c7e55f4eedad68bb1fae26570c9e27eb833392787d06d0468b7c9c4a84f"
+   },
+   {
+    "url": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1?f=json",
+    "accessed_utc": "2026-11-11T04:34:51Z",
+    "verdict": "read",
+    "bytes": 12387,
+    "sha256": "56ccc00d331c835c3ce13f700c9b29e4d6aaf7af715dc2c8172b9c67d2a77e63"
+   },
+   {
+    "url": "https://www.nconemap.gov/pages/terms",
+    "accessed_utc": "2026-11-11T04:35:40Z",
+    "verdict": "read",
+    "bytes": 82583,
+    "sha256": "b3eb9619adaec5f42249b418381a79b88ce9a10bb29242cad54589de6d3d0e88"
+   },
+   {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/e60514c3b78542ef9902e3d7f7a671c1/data?f=json",
+    "accessed_utc": "2026-11-11T04:36:16Z",
+    "verdict": "read",
+    "bytes": 2632,
+    "sha256": "76adcb93414bd60c14bf77cabcd6ff095d66130162cce1c5db636d74ab1ca020"
+   }
+  ],
+  "E192-robots": [
+   {
+    "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=1%3D1&returnCountOnly=true&f=json",
+    "accessed_utc": "2026-11-11T04:36:28Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+    "accessed_utc": "2026-11-11T04:36:29Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json",
+    "accessed_utc": "2026-11-11T04:36:30Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   }
+  ]
+ }
+}

@@ -12,7 +12,14 @@ SAVED = json.loads((ROOT / "validation/accuracy/e185_split_check.json").read_tex
 
 
 def test_saved_matches_fresh_build():
-    assert SAVED == S.build()
+    fresh = S.build()
+    saved_proto = SAVED["inputs"]["protocol"]
+    if fresh["inputs"]["protocol"]["version"] != saved_proto["version"]:  # D-389: built under 2.3, archived byte for byte
+        import hashlib
+        arch = ROOT / "validation/protocol_archive" / f"protocol_v2_{saved_proto['version']}_{saved_proto['sha256'][:8]}.json"
+        assert hashlib.sha256(arch.read_bytes()).hexdigest() == saved_proto["sha256"]
+        fresh["inputs"]["protocol"] = saved_proto
+    assert SAVED == fresh
 
 
 def test_split_covers_usable_list_once():
