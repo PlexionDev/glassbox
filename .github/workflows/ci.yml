@@ -14,7 +14,7 @@ name: CI
 
 on:
   push:
-    branches: ["phase3/cross-validation"]
+    branches: ["phase3/cross-validation", "f5/build"]
   pull_request:
   workflow_dispatch:
 

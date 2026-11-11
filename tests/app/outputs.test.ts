@@ -261,32 +261,74 @@ test("HB 2186 and SB 1346 documents carry the stored reach notes; SB 1346 places
   }
 });
 
+const flatText = (html: string) => html.replace(/<style>[\s\S]*?<\/style>/, "").replace(/<head>[\s\S]*?<\/head>/, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+
 test("the briefing memo keeps the answer, baseline, leans, limits and runs, and every part it moves is in the district report it names (D-371)", () => {
-  for (const geo of GEOS) for (const policy of ["hb2186", "hb2185", "sb1346"] as PolicyId[]) {
+  for (const geo of GEOS) for (const policy of ["hb2186", "hb2185", "sb1346", "middle"] as PolicyId[]) {
     const memo = build(geo, policy, "memo");
     const report = build(geo, policy, "report");
     assert.deepEqual(checkDoc(memo.d, memo.c.r, { yours: false }), []);
-    const flat = (html: string) => html.replace(/<style>[\s\S]*?<\/style>/, "").replace(/<head>[\s\S]*?<\/head>/, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
-    const m = flat(docHtml(memo.d, CSS));
-    const r = flat(docHtml(report.d, CSS));
+    const m = flatText(docHtml(memo.d, CSS));
+    const r = flatText(docHtml(report.d, CSS));
     const tag = `${policy} ${geo.kind}`;
+    const mm = memo.c.choice?.mechanism === "missing_middle";
     // kept: the answer with its range, the current-law baseline, the short caveat, the policy's own limits, the runs
     const answer = segsText(answerSegs(memo.c));
     const paras = (d: typeof memo.d) => d.blocks.filter((b): b is { b: "p"; segs: Seg[] } => b.b === "p").map((b) => segsText(b.segs));
     assert.ok(paras(memo.d).includes(answer) && paras(report.d).includes(answer), `${tag}: the memo's answer, as in the report`);
     assert.match(m, /If nothing changes \(current law\): .* homes \(80% range .* to .*\) over five years/, tag);
-    const set = caveatSet(memo.c.choice, "typical", memo.c.choice?.mechanism === "missing_middle" ? [E191_NOTE] : []);
+    assert.match(m, /Homes are Census building permits/, tag);
+    const set = caveatSet(memo.c.choice, "typical", mm ? [E191_NOTE] : []);
     if (set) assert.ok(m.includes(set.short.replace(/\s+/g, " ")), `${tag}: short caveat`);
     for (const lim of memo.c.choice?.limits ?? []) assert.ok(m.includes(lim.replace(/\s+/g, " ")), `${tag}: limit kept`);
-    for (const k of Object.keys(memo.c.b.ws.runs).filter((k) => k === "current" || k === memo.c.choice?.run)) assert.ok(m.includes(memo.c.b.ws.runs[k]!.run_id), `${tag}: run ${k}`);
+    const runs = Object.keys(memo.c.b.ws.runs).filter((k) => k === "current" || k === memo.c.choice?.run);
+    assert.ok(runs.length >= (memo.c.choice && memo.c.choice.run !== "current" ? 2 : 1), `${tag}: runs to check`);
+    for (const k of runs) assert.ok(m.includes(memo.c.b.ws.runs[k]!.run_id), `${tag}: run ${k}`);
+    // missing middle keeps the caveats that size its upward lean (D-287 sensitivity, Portland, held estimate, reach share)
+    const caveatList = (d: typeof memo.d) => {
+      const i = d.blocks.findIndex((b) => b.b === "h" && segsText(b.segs) === "Caveats in full");
+      const l = i >= 0 ? d.blocks[i + 1] : undefined;
+      return l && l.b === "list" ? l.items.map((x) => segsText(x)) : [];
+    };
+    if (mm) {
+      const full = caveatList(report.d);
+      assert.ok(full.length >= 4, `${tag}: report caveats`);
+      assert.deepEqual(caveatList(memo.d), full, `${tag}: every caveat in full on the memo`);
+      for (const k of ["headline_caution", "sensitivity_note", "alternative_estimate", "reach_note"] as const) if (memo.c.choice![k]) assert.ok(full.some((x) => x.includes(segsText([memo.c.r.q("ans", `/choices/${memo.c.ci}/${k}`)]))), `${tag}: ${k}`);
+    } else assert.doesNotMatch(m, /Caveats in full/, tag);
     // the pointer names the report, which carries each moved part
     const name = segsText(report.d.title);
     assert.ok(m.includes(`(${name}):`), `${tag}: pointer names ${name}`);
-    assert.doesNotMatch(m, /Caveats in full|Public budgets|From unlocked to likely built|How the numbers were made/, tag);
+    assert.doesNotMatch(m, /Public budgets|From unlocked to likely built|How the numbers were made/, tag);
+    if (memo.c.district) assert.match(m, /public budgets \(county documents\)/, tag);
     for (const h of ["Public budgets", "From unlocked to likely built", "Limits", "Main drivers", "How the numbers were made"]) assert.ok(r.includes(h), `${tag}: report has ${h}`);
     if (/the caveats in full/.test(m)) assert.ok(r.includes("Caveats in full"), tag);
     if (/other chamber's bill/.test(m)) assert.ok(r.includes("Compared with the other chamber's bill"), tag);
     if (/what a district document has/.test(m)) assert.ok(r.includes("What a district document has"), tag);
-    for (const s of ["multiplier effects", "never added across levels", "not tested intervals"]) if (!/not available for districts/.test(r)) assert.ok(r.includes(s) || r.toLowerCase().includes(s), `${tag}: report fiscal ${s}`);
+    for (const s of ["multiplier effects", "never added across levels", "not tested intervals"]) if (!/not available for districts/.test(r)) assert.ok(r.toLowerCase().includes(s), `${tag}: report fiscal ${s}`);
+  }
+});
+
+test("the HB 2185 memo states the D-287 Census-basis sensitivity (D-371 review)", () => {
+  for (const geo of GEOS) {
+    const { c, d } = build(geo, "hb2185", "memo");
+    const m = flatText(docHtml(d, CSS));
+    assert.match(m, /Sensitivity \(D-287\)/, geo.kind);
+    assert.ok(d.blocks.some((b) => b.b === "list" && b.items.some((x) => segsText(x).includes(segsText([c.r.q("ans", `/choices/${c.ci}/sensitivity_note`)])))), geo.kind);
+  }
+});
+
+// The printed memo's two-page limit is checked by R16 on the PDFs (make briefs-pdf; D-371). CI does not print, and no
+// reliable text-length proxy exists: on 2026-11-10, 88 memos (11 policies x 8 places) printed at one or two pages with
+// at most 5,721 characters by this measure (SB 1346, page two nearly full), while a pre-cut memo with 5,752 printed at
+// three (tables and lists fill a page differently from prose). So this is a tripwire at the measured maximum, not a
+// proof: a memo that grows past it must be reprinted and its pages counted before the budget is raised.
+const MEMO_CHAR_BUDGET = 5725;
+test("every memo kind stays within the two-page text budget (tripwire for R16, D-371)", () => {
+  const geos: Geo[] = [...GEOS, { kind: "county", id: "42101" }, { kind: "county", id: "42001" }, { kind: "house", id: "180" }, { kind: "senate", id: "003" }];
+  const pols: PolicyId[] = ["hb2186", "sb1346", "hb2185", "hb2155", "adu", "middle", "parking", "tod", "fees", "fees_documented", "current"];
+  for (const geo of geos) for (const policy of pols) {
+    const n = flatText(docHtml(build(geo, policy, "memo").d, CSS)).length;
+    assert.ok(n <= MEMO_CHAR_BUDGET, `${policy} ${geo.kind} ${geo.id ?? ""}: ${n} characters`);
   }
 });

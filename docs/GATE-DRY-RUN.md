@@ -40,7 +40,7 @@ Nothing on this list needs money if the scans wait for the public release. The o
 
 ## Re-check, 2026-11-10 (D-371)
 
-Repeated for the gates the repository itself can meet, on the integration tip e289b538 (the default branch, `main`, now points at the same commit). No setting, visibility or paid item was changed.
+Repeated for the gates the repository itself can meet. The fresh-clone setup, test and SBOM runs (gates 1, 2 and 7) and the GitHub reads (gates 3b to 5) are of the integration tip e289b538 (the default branch, `main`, pointed at the same commit). The Rules Gate run with every PDF (gate 8) is of branch `stageF4/gates`: commits 482cf46b (every PDF printed), 81b74b94 (memo cut to two pages) and the review fixes after them (D-371). No setting, visibility or paid item was changed.
 
 | # | Gate | Result now | Evidence |
 | --- | --- | --- | --- |
