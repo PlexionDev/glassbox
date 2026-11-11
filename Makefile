@@ -71,7 +71,7 @@
 #                     (D-362); make test checks it
 # No API keys are needed for any target.
 
-.PHONY: dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom fiscal-data fiscal
+.PHONY: lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom fiscal-data fiscal
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -518,6 +518,23 @@ sbom:
 	npx --yes @cyclonedx/cyclonedx-npm@6.0.1 --output-file outputs/sbom/npm.cdx.json
 	cd app && npx --yes @cyclonedx/cyclonedx-npm@6.0.1 --output-file ../outputs/sbom/app-npm.cdx.json
 	uv run --frozen python tools/sbom_check.py
+
+# Five Lenses freeze-5 bundle (D-397). lenses-runs rebuilds the 29 stored lever runs the bundle reads from their recorded
+# commands, in LENS_RUNS_REPO (a checkout whose model/src hashes to levers.json model_code_sha256, with data/processed
+# and the sensitivity caches its runs name), into outputs/lenses/levers, and checks each SHA-256 against levers.json
+# (record: packages/lenses/lever-runs-record.json). lenses-f5 writes app/public/bundles/pa/lenses/. lenses-release-check
+# fails (never skips) when any stored run is absent or changed, or when the bundle does not recompute identically.
+LENS_RUNS_OUT ?= outputs/lenses/levers
+lenses-runs:
+	@test -n "$(LENS_RUNS_REPO)" || { echo "lenses-runs: set LENS_RUNS_REPO to a checkout at the stored runs' model code"; exit 2; }
+	node packages/lenses/tools/lever-runs.ts --repo $(LENS_RUNS_REPO) --out $(LENS_RUNS_OUT) $(if $(LEVER_JOBS),--jobs $(LEVER_JOBS),)
+
+lenses-f5:
+	node packages/lenses/src/cli.ts f5-bundle
+
+lenses-release-check:
+	node packages/lenses/tools/lever-runs.ts --check-only
+	node packages/lenses/src/cli.ts f5-bundle --check
 
 rules-check:
 	uv run --frozen python tools/rules_check.py

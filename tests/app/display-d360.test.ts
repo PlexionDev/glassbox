@@ -9,7 +9,7 @@ import { test } from "node:test";
 import { dataGrade, parseAnswers, type DisplayRules } from "../../app/lib/answers.ts";
 import {
   APPROVAL_NOTE, LENS_READS, MEDIANS_NOTE, MIDDLE_SHORT, MIDDLE_WHY_NOTE, OUTSIDE_RANGE, REACH_SHORT, TEARDOWN_NOTE, TOD_NOTE, TOD_SHORT, UNIFORM_NOTE,
-  answerLine, caveatSet, lensItems, workspaceCaveats,
+  answerLine, caveatSet, workspaceCaveats,
 } from "../../app/lib/results.ts";
 import { REACH_READINGS, reachOf, uncertainReachText } from "../../app/lib/scope.ts";
 import { COST_RESPONSE_NOTE, LEVER_GROUPS } from "../../app/lib/levers.ts";
@@ -81,8 +81,6 @@ test("workspace caveats: approval, teardowns, transit lean and reach beside the 
 
 test("the missing-middle why line matches the limit that no small multi-home building pays off (the legacy Pencils line is removed, D-395)", () => {
   assert.match(MIDDLE_WHY_NOTE, /does not mean that such buildings pay off/);
-  const lens = lensItems(choice("hb2185"))!;
-  assert.equal(lens.lenses.find((l) => l.name === "Site")!.reads, LENS_READS.Site);
   assert.match(LENS_READS.Market!, /no test of price against cost/);
 });
 

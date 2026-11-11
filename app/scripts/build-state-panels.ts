@@ -149,7 +149,7 @@ export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], regist
       available: feesMissing ? "No documented local fee schedules in the repository for this state's towns." : "Documented local fee schedules.",
       used: "The contest fee benchmark ($50,000 per home cut by half) needs no local data; the documented-fee companion " + (feesMissing ? "is not estimated." : "is estimated."),
       missing: feesMissing ? "Documented local fees." : "None.", filled: feesMissing ? "not filled" : "measured",
-      how: feesMissing ? "Not filled: the documented-fee companion reads not available; the fee level in the cost of a home uses the pooled fee prior (fee rows from other states, by county density class)." : "Measured." },
+      how: feesMissing ? "No documented local fee data for this state; the fee benchmark uses the contest's $50,000 per home, and the cost of a home uses the pooled fee prior (fee rows from other states, by county density class)." : "Measured." },
     { id: "parking", input: "Local parking minimums (spaces zoning requires per home)",
       available: "No compilation of local parking minimums for this state's towns.",
       used: `One judgment range for the spaces zoning typically requires per home, set for Pennsylvania${def.abbr === "PA" ? "" : ` and used unchanged for ${def.name}`}.`,

@@ -3,6 +3,31 @@ import type { AnswersFile, Choice, Economy, MathStep, Part, Quant } from "../../
 import { ECONOMY_LABEL, answerParts, confidenceSentence, oddsSentences, reproduceLine, whyLine } from "../../lib/answers.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { RangesNote } from "./RangesNote.tsx";
+import { plainCodes } from "../../lib/plain.ts";
+import { useEffect, useState } from "react";
+import { fetchReader } from "../../lib/loader.ts";
+import { lensView, type LensArea, type LensIndex, type LensPick } from "../../lib/funnel.ts";
+import type { PolicyId } from "../../lib/workspace.ts";
+
+/**
+ * Lane L item 2 (D-397): the guided answer's Five Lenses read the state's lens file (bundles/pa/lenses/state/42.json,
+ * official settings), the same file and wording as the workspace; the old answers.json strip is no longer shown, and
+ * where no lens file holds the policy nothing is shown.
+ */
+function StateLenses({ state, policy }: { state: string; policy: string }) {
+  const [pick, setPick] = useState<LensPick | null>(null);
+  useEffect(() => {
+    if (state !== "PA") { setPick(null); return; }
+    let live = true;
+    const r = fetchReader(`${import.meta.env.BASE_URL}bundles/pa`);
+    Promise.all([r.json("lenses/index.json"), r.json("lenses/state/42.json")])
+      .then(([li, la]) => { if (live) setPick(lensView({ area: la as LensArea, index: li as LensIndex, policy: policy as PolicyId, settingKey: "official", path: "bundles/pa/lenses/state/42.json" })); })
+      .catch(() => { if (live) setPick(null); });
+    return () => { live = false; };
+  }, [state, policy]);
+  if (!pick?.ok) return null;
+  return <p className="answer-line" data-lenses="bundle">Five lenses (is it allowed, can the site handle it, does the market want it, can it be funded, will anyone build it): {pick.lenses.map((l) => `${l.name}: ${l.text}`).join("; ")}. {pick.bottleneck}</p>;
+}
 
 export type OpenMath = (choice: Choice, label: string, value: string, extra?: { title: string; steps: MathStep[] }) => void;
 
@@ -56,12 +81,12 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         {choice.back_tested === false && <p className="answer-line text-small">No odds are given for this result: its method has not been back-tested on past reforms, so only the range is shown.</p>}
         <RangesNote ranges={answers.ranges} />
         <p className="answer-line">{confidenceSentence(answers, choice, economy)} <a href="#about-labels" className="text-small" onClick={openAboutLabels}>About these labels</a></p>
-        {choice.lenses && <p className="answer-line">Five lenses (is it allowed, can the site handle it, does the market want it, can it be funded, will anyone build it): {choice.lenses.strip}. {choice.lenses.bottleneck}</p>}
+        <StateLenses state={answers.state_abbr} policy={choice.id} />
       </div>
-      {r.stress_label && <p className="text-note">Under {ECONOMY_LABEL[economy].toLowerCase()} conditions: {r.stress_label} (E-135).</p>}
+      {r.stress_label && <p className="text-note">Under {ECONOMY_LABEL[economy].toLowerCase()} conditions: {plainCodes(r.stress_label)}.</p>}
       {typicalOnly && (r.same_as_typical
         ? <p className="text-note">This reform's added homes do not depend on current-law homes, so its range is the same under every economy; only the current-law comparison and the meaningful threshold{o ? " (and so its chance)" : ""} move. The year-by-year path, counties, assumptions panel, separate lines and literature benchmark below are from the typical economy.</p>
-        : <p className="text-note">Under {ECONOMY_LABEL[economy].toLowerCase()} conditions the five-year statewide range, the current-law comparison,{o ? " the odds" : ""} and the confidence label change; the year-by-year path, counties, assumptions panel, separate lines and literature benchmark below are from the typical economy. Statewide ranges under expansion and downturn were not checked against the back-test and are likely too narrow (E-134).</p>)}
+        : <p className="text-note">Under {ECONOMY_LABEL[economy].toLowerCase()} conditions the five-year statewide range, the current-law comparison,{o ? " the odds" : ""} and the confidence label change; the year-by-year path, counties, assumptions panel, separate lines and literature benchmark below are from the typical economy. Statewide ranges under expansion and downturn were not checked against the back-test and are likely too narrow.</p>)}
       {why && <p className="answer-why">{why}</p>}
       {choice.cost_only && <p className="text-note">Cost-only headline: counts homes that pencil because of the cost saving; the site-feasibility effect is reported on its own line below and not added.</p>}
 

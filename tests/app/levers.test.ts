@@ -7,11 +7,11 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { parseAnswers } from "../../app/lib/answers.ts";
 import {
-  LEVER_GROUPS, OPTIONS, POLICY_LEVERS, interpolate, ledger, leversQuery, overlayWorkspace, parseLevers, resolveLevers, resultLabel,
+  LEVER_GROUPS, POLICY_LEVERS, interpolate, ledger, leversQuery, overlayWorkspace, parseLevers, resolveLevers, resultLabel,
   type LeversFile, type Q,
 } from "../../app/lib/levers.ts";
 import { accuracyFor, MECHANISM, type AccuracyFile } from "../../app/lib/accuracy.ts";
-import { caveats, lensItems } from "../../app/lib/results.ts";
+import { caveats } from "../../app/lib/results.ts";
 import { hasCode, plainCodes } from "../../app/lib/plain.ts";
 import { E191_NOTE } from "../../app/lib/scope.ts";
 import { forecastFor, triple, type WorkspaceFile } from "../../app/lib/workspace.ts";
@@ -114,10 +114,14 @@ test("every lever in the spec is listed; unmodeled ones are marked coming later 
       assert.ok(d.why && typeof d.modelChange === "boolean", `${d.id}: says why and whether it needs a model change`);
     }
   }
-  for (const o of OPTIONS) { assert.equal(o.status, "not yet available"); assert.equal(o.cost, "not yet available"); assert.equal(o.evidence, "not yet available"); }
+  // coordinator ruling after D-396: every lever is live and the panel says so; the four options are candidate levers in
+  // docs/CANDIDATE-LEVERS.md, not on screen
+  assert.ok(LEVER_GROUPS.every((d) => d.status === "live"));
   const ui = readFileSync(join(ROOT, "app/src/components/workspace/LeverPanel.tsx"), "utf8");
-  assert.match(ui, /coming later/);
-  assert.match(ui, /not yet available/);
+  assert.match(ui, /All \$\{LEVER_GROUPS\.length\} levers live/);
+  assert.doesNotMatch(ui, /not yet available|OPTIONS/);
+  const doc = readFileSync(join(ROOT, "docs/CANDIDATE-LEVERS.md"), "utf8");
+  for (const x of ["ADU grants", "Tax abatements", "residential code", "Pre-approved plans"]) assert.match(doc, new RegExp(x, "i"));
 });
 
 test("sources: every panel keeps its sources behind a toggle, hidden not removed; figures carry their source on hover", () => {
@@ -137,7 +141,6 @@ test("plain words on screen: bundle sentences shown in the workspace carry no in
   for (const c of pa.choices) {
     texts.push(...caveats(c, "typical"), ...caveats(c, "downturn"), c.description);
     texts.push(...c.math.steps.flatMap((s) => [s.label, s.value]), ...c.assumptions.map((a) => a.label), ...(c.sensitivity_basis ? [c.sensitivity_basis] : []));
-    const l = lensItems(c); if (l) texts.push(l.bottleneck, ...l.lenses.map((x) => x.plain));
   }
   for (const it of acc.items) for (const v of Object.values(it.value)) if (typeof v === "string") texts.push(v);
   for (const t of texts) { const p = plainCodes(t); assert.equal(hasCode(p), false, `${t} -> ${p}`); assert.doesNotMatch(p, /[\u2013\u2014]/); }
@@ -169,11 +172,23 @@ test("accuracy record (D-362): tuning cases apart from confirmatory ones, every 
   assert.match(all.record.find((r) => r.id === "E-189")?.benchmark ?? "", /no simple-benchmark arm/);
 });
 
-// D-396 (lane L): on only when outputs/levers holds every run of the current lever grid (the F5 grid included), not
-// whenever it holds some runs, so an environment with an older stored grid skips instead of failing.
-const { ALL_RUNS } = await import("../../app/scripts/lever-grid.ts");
-const fullGrid = ALL_RUNS.every((r) => existsSync(join(ROOT, "outputs", "levers", r.id, "run_42.json")));
-test("lever extract equals a rebuild from the stored runs (when outputs/levers holds the whole current grid)", { skip: fullGrid ? false : "the current lever grid (F5 runs included) is not all in outputs/levers (app/scripts/lever-grid.ts)" }, async () => {
+// D-396 (lane L items 2 and 3): the F5 grid's run files are recorded byte for byte (validation/d387/grid_record.json,
+// tools/f5_grid_record.ts). The record always lists the whole current grid at one model code hash; when outputs/levers
+// holds the grid, every run file equals its record and the lever file builds from them with every guard but the
+// published-hash ones (the F5 lever file replaces levers.json at the freeze-5 regeneration, when those guards apply).
+const { ALL_RUNS, CHECK_RUNS } = await import("../../app/scripts/lever-grid.ts");
+const { RECORD, check } = await import("../../tools/f5_grid_record.ts");
+const record = JSON.parse(readFileSync(RECORD, "utf8")) as { model_code_sha256: string; runs: { id: string; model_code_sha256: string; sha256: string }[] };
+// the F5 grid is kept in outputs/levers_f5 until the freeze-5 regeneration (outputs/levers holds the published lever runs)
+const F5_RUNS = join(ROOT, "outputs", "levers_f5");
+const fullGrid = ALL_RUNS.every((r) => existsSync(join(F5_RUNS, "levers", r.id, "run_42.json")));
+test("the F5 grid record lists every run of the current grid at one model code hash", () => {
+  assert.deepEqual(record.runs.map((r) => r.id).sort(), [...ALL_RUNS, ...CHECK_RUNS].map((r) => r.id).sort());
+  assert.ok(record.runs.every((r) => r.model_code_sha256 === record.model_code_sha256 && /^[0-9a-f]{64}$/.test(r.sha256)));
+});
+test("stored grid: every run file equals its record and the F5 lever file builds from them (when outputs/levers_f5 holds the whole grid)", { skip: fullGrid ? false : "the current lever grid (F5 runs included) is not all in outputs/levers_f5 (tools/f5_grid_record.ts --rebuild)" }, async () => {
+  assert.deepEqual(check(F5_RUNS, record as never).filter((x) => ALL_RUNS.some((r) => x.startsWith(`${r.id}:`))), []);
   const { buildLevers } = await import("../../app/scripts/build-levers.ts");
-  assert.deepEqual(JSON.parse(JSON.stringify(buildLevers(join(ROOT, "outputs")))), lv);
+  const f = buildLevers(F5_RUNS, { checkPublished: false });
+  assert.equal(Object.keys(f.runs).length, ALL_RUNS.length);
 });

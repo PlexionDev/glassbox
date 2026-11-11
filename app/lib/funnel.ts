@@ -113,8 +113,8 @@ export const OBSERVED_PLAIN = "Building permits for small buildings of two to fo
 /** Why the observed count stands in: the registration id is read from the Pencils index, never written here. */
 export function observedWhy(p: PencilsIndex): string {
   return pencilsPassed(p)
-    ? `The model's test of whether buildings pay (${p.registration}) passed, but this area and setting have no modelled figure for this stage in the bundle; this observed count stands in its place.`
-    : `The model's own test of whether buildings pay (${p.registration}) has not passed, so its figure for this stage is not shown; this observed count stands in its place.`;
+    ? `The model's test of whether buildings pay (the builder test) passed, but this area and setting have no modelled figure for this stage in the bundle; this observed count stands in its place.`
+    : `The model's own test of whether buildings pay (the builder test) has not passed, so its figure for this stage is not shown; this observed count stands in its place.`;
 }
 export const BUILT_SHARED = "Shared from the county by homes that fit.";
 /** D-398: the room step's fresh-evidence check, word for word, under Fits for every area (the urban caveat stays in the
@@ -257,7 +257,7 @@ export function funnelView(o: {
     id: "pencils", ...STAGE_TEXT.pencils, homes: pm.homes, observed: false, rows: [], src: `${o.paths.pencils}#/modelled/bills/${bill}/settings/${key} (${pm.source})`,
     headline: notReached ? NOT_REACHED : homesText(pm.homes),
     detail: notReached ? null : `${lotsText(pm.lots)}; ${pct(pm.share.p50)} of the lots that fit (${pct(pm.share.p10)} to ${pct(pm.share.p90)}), at today's costs and rents`,
-    notes: [{ text: `Passed its registered test (${o.pIndex.registration}, tranche ${o.pIndex.tranche}).`, src: `${o.pIndex.pass_record!.path} (SHA-256 ${o.pIndex.pass_record!.sha256})` }],
+    notes: [{ text: `Passed its registered test (the builder test, tranche ${o.pIndex.tranche}).`, src: `${o.pIndex.pass_record!.path} (SHA-256 ${o.pIndex.pass_record!.sha256})` }],
   } : {
     id: "pencils", label: OBSERVED_LABEL, plain: OBSERVED_PLAIN, homes: null, observed: true, rows: [], src: `${o.paths.pencils}#/observed (${obs.source})`,
     // D-395: an area with no municipality in the BPS is not an observed zero
@@ -308,7 +308,7 @@ export const LENS_READS_F5: Partial<Record<LensId, string>> = {
   market: "reads demand (absorption, vacancy, homes against households); it has no test of price against cost",
 };
 export interface LensCheckView { id: string; label: string; value: string; band: string; word: string; outcome: string; used: boolean; reason: string | null; src: string; countyValue: boolean }
-export interface LensView { id: LensId; name: string; outcome: string; word: string; basis: string | null; reads: string | null; fragile: boolean; checks: LensCheckView[] }
+export interface LensView { id: LensId; name: string; outcome: string; word: string; basis: string | null; /** the strip text, once: "limited: does not test whether the building pays", never "limited (limited: ...)" */ text: string; reads: string | null; fragile: boolean; checks: LensCheckView[] }
 export type LensPick = { ok: true; lenses: LensView[]; bottleneck: string; setting: string; fixture: boolean; sources: string[] } | { ok: false; message: string };
 
 function checkValue(c: LensCheck): string {
@@ -327,14 +327,18 @@ export function lensView(o: { area: LensArea; index: LensIndex; policy: PolicyId
   const key = byP.settings[o.settingKey] ? o.settingKey : "official";
   const r = byP.settings[key]!;
   const ptr = `${o.path}#/results/${o.policy}/settings/${key}`;
-  const lenses = r.strip.map((s): LensView => ({
-    id: s.lens, name: LENS_NAMES[s.lens], outcome: s.outcome, word: OUTCOME_WORDS[s.outcome] ?? s.outcome,
-    basis: s.basis === "full" ? null : s.basis_label ?? (s.basis === "county_value" ? "county value" : "limited"),
+  const lenses = r.strip.map((s): LensView => {
+    const word = OUTCOME_WORDS[s.outcome] ?? s.outcome;
+    const basis = s.basis === "full" ? null : s.basis_label ?? (s.basis === "county_value" ? "county value" : "limited");
+    return {
+    id: s.lens, name: LENS_NAMES[s.lens], outcome: s.outcome, word, basis,
+    text: word === "limited" && basis?.startsWith("limited") ? basis : `${word}${basis ? ` (${basis})` : ""}`,
     reads: LENS_READS_F5[s.lens] ?? null, fragile: s.fragile,
     checks: r.checks.map((c, i) => ({ c, i })).filter(({ c }) => c.lens === s.lens).map(({ c, i }) => ({
       id: c.id, label: c.label, value: checkValue(c), band: c.band, word: OUTCOME_WORDS[c.outcome] ?? c.outcome, outcome: c.outcome, used: c.used,
       reason: c.used ? null : c.not_used_reason ?? "", src: `${ptr}/checks/${i} (${c.source})`, countyValue: !!c.county_value,
     })),
-  }));
+  };
+  });
   return { ok: true, lenses, bottleneck: r.bottleneck.text, setting: key, fixture: o.index.fixture, sources: [`Five Lenses: bundles/pa/${o.path.replace(/^.*lenses/, "lenses")}, ${o.policy}, ${key} (register ${o.index.register}, package ${o.index.package_version}; Money and Builder basis: ${o.index.money_builder_basis})`] };
 }

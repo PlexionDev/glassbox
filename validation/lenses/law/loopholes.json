@@ -1,0 +1,1306 @@
+{
+ "law_package_version": "0.10.0",
+ "snapshot_date": "2026-10-23",
+ "law_inputs": [
+  {
+   "jurisdiction": "PA",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "8eb847d9daba6471be4f1cca06f9cf2775e9519aa991c6c1b39eb2de0c47edb2"
+  },
+  {
+   "jurisdiction": "NH",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "0efe4221afdc760cc85ca58b60782821e799e7db800c2573223a15d3cb2f9eeb"
+  },
+  {
+   "jurisdiction": "AL",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "a3b76f2bf2722902fb847164560d4d8dadd9eb1a574f0725114e508653527a30"
+  },
+  {
+   "jurisdiction": "AK",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "f030d7902e4ae80995434f895f178a8173a598a103c695c3d60c41eb299c3da9"
+  },
+  {
+   "jurisdiction": "AR",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "b9898337e6100dd451db4b5f842ed4239aeee68fb35581f5abbcc3b54969db41"
+  },
+  {
+   "jurisdiction": "CA",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "9da79a017be540172e76437bc4344a053f4d28f9faad5fc8e8bd9bd5a3ab62e8"
+  },
+  {
+   "jurisdiction": "CO",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "19db8e796139fdcafc9e46c49adaad704c07f55ceb91f7a88074cbc74ac0c686"
+  },
+  {
+   "jurisdiction": "CT",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "b4d813ec1a8d4ddbee71fd26222b74717af18510c0c1462b269ece71b0545aa8"
+  },
+  {
+   "jurisdiction": "DE",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "6d1b079caf81008c462fd54805f5faa1b58a51969a450d9de49e12554e271ecc"
+  },
+  {
+   "jurisdiction": "DC",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "8956a9e28c433127390457ace8edfb71c8a1b322506107835f0eebfd65f37daa"
+  },
+  {
+   "jurisdiction": "FL",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "a2a8bfbaa668eba970b17a0d0099ef1b1eb62025a92e25015f7fa44eebc97cf7"
+  },
+  {
+   "jurisdiction": "GA",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "ad88f227363bcad6095515f3a390f06ec10fd438b232b54b4a1662cd42f7b9a4"
+  },
+  {
+   "jurisdiction": "HI",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "5f53beb675bbe2fc2fa72396ca47cc610705795f0b352d0255666b6e38d48065"
+  },
+  {
+   "jurisdiction": "ID",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "220b1840f1ce7469d989589b71165a480026287d10371cf7649f5228801d388d"
+  },
+  {
+   "jurisdiction": "IL",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "dd0c68e3b25a1dc28a4a127d2e3bc9adbc41e30443aa8a01eed09d080c9056be"
+  },
+  {
+   "jurisdiction": "IN",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "0181b522c593d179aedbc2460c5f89067838e3cad41849704f3d58bdb8c0aab6"
+  },
+  {
+   "jurisdiction": "IA",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "9d988bb4d2e1eafbe33b0407c6ba5b6bb78037b00e73710b507d1edc17499682"
+  },
+  {
+   "jurisdiction": "KS",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "c9f80e866b5e2db5cbf0313a9ad53fa6c9a07959c773eb4a5fa15913970112e2"
+  },
+  {
+   "jurisdiction": "KY",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "bec4b4f7d309f9d90ad7d8ef354974eab5694a8af3b45f6ee9207de34539e6a7"
+  },
+  {
+   "jurisdiction": "LA",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "2f4c5804fbb582a2efc6073d85e511b446125587e388e5b4fc834e2aedf3e97a"
+  },
+  {
+   "jurisdiction": "ME",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "4baaeadc1ce30a79b1ce04caf7f95f4bd7499adb39c53555d2302ccace7c505d"
+  },
+  {
+   "jurisdiction": "MD",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "8daa24e03e2bc5122a795f87e7b1717edd144459b43156b5e13b642094e2fade"
+  },
+  {
+   "jurisdiction": "MA",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "b68885a306e1a6c62619ad0fc14b2dc97881811cf03bdc3baf4f1fa4d14a37c0"
+  },
+  {
+   "jurisdiction": "MI",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "8992a0b62dd85d76860c4b13eb0f8142157df69f7a796c97d9e3178987377b72"
+  },
+  {
+   "jurisdiction": "MN",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "fc4ec3f22ca0521c2af928fe4a0a7496b7669b5761264e47a6c34eab66867023"
+  },
+  {
+   "jurisdiction": "MS",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "c489c96b9cd0e83cb0ae330e2153ca5d4da4487995aee3c82e730d78e8c97612"
+  },
+  {
+   "jurisdiction": "MO",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "587b4596b7623dbac4349a18dee65921d9a4479fe5dfee2f79e21c16f46d0241"
+  },
+  {
+   "jurisdiction": "MT",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "4b182cc72975278efd674bd6eabada395142d16d4351dcaf6242af170005974e"
+  },
+  {
+   "jurisdiction": "NV",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "ecd42476f319d772520fd8e4891fd3991d9ffe2532ed7ffffacc626a7f06eb91"
+  },
+  {
+   "jurisdiction": "NJ",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "99c9ca1d61ead28e10028c2ca89aad223666e8cc374a6b39686beb6bfe23e3d6"
+  },
+  {
+   "jurisdiction": "NM",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "50b66c59556abb62f5acc1d6e8a8fc079504a9973391e3cb11e1187bc76a1bf6"
+  },
+  {
+   "jurisdiction": "NY",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "897f9be594e729be328858c7fed77a892ca34de7c869e8ab347c99566b986f47"
+  },
+  {
+   "jurisdiction": "NC",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "4754612bde2fea28321bcd5d6b91f33956585b6a66e0872437920948ff7365e5"
+  },
+  {
+   "jurisdiction": "ND",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "73bc85c23b163c828285fc2d5a9a6a5087c5ab346d94a4f140230327ec9214b3"
+  },
+  {
+   "jurisdiction": "OH",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "6b39e339bcfd24e9650528f7929f843a23972239543ae749180f3f98ec2d133e"
+  },
+  {
+   "jurisdiction": "OK",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "0a428540cab49ddb99fa15d9e23d0b95656172f26b7e88228ab64f350b177d9e"
+  },
+  {
+   "jurisdiction": "OR",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "628cac4dbb6e18819ccb87734a686a02cf325d6051f6800fec0f7a569973b65b"
+  },
+  {
+   "jurisdiction": "RI",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "f99e7d6a1b4e0792881cadd1c4b1c08a3a35933498205844dbbdcbf018b3c191"
+  },
+  {
+   "jurisdiction": "SC",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "0ffdac95d64d32686a734a94f3b6f98b2473c1bd016c76b590e00aee42a66e7a"
+  },
+  {
+   "jurisdiction": "SD",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "ed47d87ada2e0678c9aca833ad710e259857aa76043422899c23e5ff910d1467"
+  },
+  {
+   "jurisdiction": "TN",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "37c7f68af7ab2d8f09fe645690d889685706022caa460cd69002fcbd887ad88e"
+  },
+  {
+   "jurisdiction": "TX",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "4e297e0c6c2befc5ba4d51a8234f988c34572fb250f18cb12983c37004483353"
+  },
+  {
+   "jurisdiction": "UT",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "b089c7b3a9a7f62894322d424d0ba4af41f5fa72c6cbbd61a055430c55409d8c"
+  },
+  {
+   "jurisdiction": "VT",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "1174507c2ebaf21466d9372af1ff9c69a07ea365f1b1554e378e7cbd8ec8f46a"
+  },
+  {
+   "jurisdiction": "VA",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "4f27912820d1241a5f9f5a13a3ef75e822089614c22ef06de36b41cd10d43fdd"
+  },
+  {
+   "jurisdiction": "WA",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "c215233f9db10c79fe6c7e45b9e6ab13c0aa3613dcb988876814ae638716b505"
+  },
+  {
+   "jurisdiction": "WV",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "3a82bfa60451244a7dd96893972ed122e8ca6e9142fa515a37cd72745daea6d3"
+  },
+  {
+   "jurisdiction": "WI",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "bdc99753f20e45d888346ab8af1fe1fdb2b0487aabb86c715ac7e9247a4f9d0b"
+  },
+  {
+   "jurisdiction": "WY",
+   "snapshot_date": "2026-10-23",
+   "snapshot_sha256": "a2d9b8a0e032d7d60745535ddef529d8305f30006b163a9e64b658711bb549e6"
+  }
+ ],
+ "library": [
+  {
+   "id": "fees",
+   "label": "Fees set high enough to stop projects",
+   "tactic": "A town charges impact, permit or connection fees on an accessory dwelling unit high enough that the unit no longer pays for itself.",
+   "mechanism": "Raises the cost of each unit (mechanism M2, cost).",
+   "levers": [
+    "impact_fees"
+   ],
+   "grade": "limited",
+   "grade_reason": "Enacted prohibitions in other states are official records that legislatures acted against the practice; they do not show how often towns used it.",
+   "cases": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+     "quote": "assess impact fees on the construction of an accessory dwelling unit",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a ban on impact fees for ADUs"
+    },
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (4)",
+     "quote": "The one-time application fee may be up to $250",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a cap of $250 on the one-time review fee; usual building fees still allowed"
+    },
+    {
+     "state": "WA",
+     "year": 2023,
+     "source": "WA:2023:HB1337:Sec. 4(1)",
+     "quote": "greater than 50 percent of the impact fees that would be imposed",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a cap: impact fees on an ADU at most half of those on the principal unit"
+    }
+   ],
+   "closing": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+     "quote": "assess impact fees on the construction of an accessory dwelling unit",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a ban on impact fees for ADUs"
+    },
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (4)",
+     "quote": "The one-time application fee may be up to $250",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a cap of $250 on the one-time review fee; usual building fees still allowed"
+    },
+    {
+     "state": "WA",
+     "year": 2023,
+     "source": "WA:2023:HB1337:Sec. 4(1)",
+     "quote": "greater than 50 percent of the impact fees that would be imposed",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a cap: impact fees on an ADU at most half of those on the principal unit"
+    }
+   ],
+   "model": null,
+   "bias": "over",
+   "bias_reason": "The model's ADU cost is an all-in survey cost that includes typical fees; fees set above typical levels are not priced, so the bill's estimate overstates where towns raise them."
+  },
+  {
+   "id": "design_size",
+   "label": "Design, size, setback or lot-coverage rules that negate the permission",
+   "tactic": "A town allows the unit but sets design, size, height, setback or lot-coverage rules that few lots can meet.",
+   "mechanism": "Removes eligible lots (mechanism M1, where homes are allowed).",
+   "levers": [
+    "adu_by_right"
+   ],
+   "grade": "limited",
+   "grade_reason": "Enacted prohibitions in other states are official records that legislatures acted against the practice; they do not show how often towns used it.",
+   "cases": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+     "quote": "match the exterior design, roof pitch, or finishing materials",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a ban on requiring the ADU to match the house's design, roof pitch or materials"
+    },
+    {
+     "state": "WA",
+     "year": 2023,
+     "source": "WA:2023:HB1337:Sec. 4(1)",
+     "quote": "that are more restrictive than those for principal units",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a parity rule: setbacks, yard coverage, aesthetic and design-review rules no stricter than for the principal unit"
+    },
+    {
+     "state": "NH",
+     "year": 2026,
+     "source": "NH:RSA:674:72:RSA 674:72 VII",
+     "quote": "may apply aesthetic standards to accessory dwelling units only if",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a parity rule for aesthetic standards; year is the section's latest amendment"
+    }
+   ],
+   "closing": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+     "quote": "match the exterior design, roof pitch, or finishing materials",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a ban on requiring the ADU to match the house's design, roof pitch or materials"
+    },
+    {
+     "state": "WA",
+     "year": 2023,
+     "source": "WA:2023:HB1337:Sec. 4(1)",
+     "quote": "that are more restrictive than those for principal units",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a parity rule: setbacks, yard coverage, aesthetic and design-review rules no stricter than for the principal unit"
+    },
+    {
+     "state": "NH",
+     "year": 2026,
+     "source": "NH:RSA:674:72:RSA 674:72 VII",
+     "quote": "may apply aesthetic standards to accessory dwelling units only if",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a parity rule for aesthetic standards; year is the section's latest amendment"
+    }
+   ],
+   "model": null,
+   "bias": "over",
+   "bias_reason": "Local design and size rules are not model inputs; lots they rule out are still counted, so the estimate overstates where towns use them.",
+   "prevalence_pa": {
+    "with": 10,
+    "known": 73,
+    "tracked": 73,
+    "what": "set a maximum ADU size (others unknown or none)",
+    "source": "assumptions/local_implementation/42.json (local implementation tracker, D-109)"
+   }
+  },
+  {
+   "id": "owner_occupancy",
+   "label": "Owner-occupancy requirements",
+   "tactic": "A town requires the owner to live in the house or the unit, which rules out rentals and most investor-built units.",
+   "mechanism": "Lowers uptake (mechanism M5).",
+   "levers": [
+    "adu_by_right"
+   ],
+   "grade": "limited",
+   "grade_reason": "Enacted prohibitions in other states are official records that legislatures acted against the practice; they do not show how often towns used it.",
+   "cases": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+     "quote": "accessory dwelling unit be occupied by the owner",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a ban"
+    },
+    {
+     "state": "WA",
+     "year": 2023,
+     "source": "WA:2023:HB1337:Sec. 4(1)",
+     "quote": "to reside in or occupy the accessory dwelling unit",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a ban"
+    },
+    {
+     "state": "ME",
+     "year": 2025,
+     "source": "ME:2025:LD1829:Sec. 17",
+     "quote": "does not reside in a dwelling unit on that lot",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a ban"
+    }
+   ],
+   "closing": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+     "quote": "accessory dwelling unit be occupied by the owner",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a ban"
+    },
+    {
+     "state": "WA",
+     "year": 2023,
+     "source": "WA:2023:HB1337:Sec. 4(1)",
+     "quote": "to reside in or occupy the accessory dwelling unit",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a ban"
+    },
+    {
+     "state": "ME",
+     "year": 2025,
+     "source": "ME:2025:LD1829:Sec. 17",
+     "quote": "does not reside in a dwelling unit on that lot",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a ban"
+    }
+   ],
+   "model": null,
+   "bias": "over",
+   "bias_reason": "Owner-occupancy rules are not a model input; where towns keep them, uptake is lower than the estimate.",
+   "prevalence_pa": {
+    "with": 19,
+    "known": 20,
+    "tracked": 73,
+    "what": "require owner occupancy or limit occupants to family",
+    "source": "assumptions/local_implementation/42.json (local implementation tracker, D-109)"
+   }
+  },
+  {
+   "id": "parking",
+   "label": "Parking requirements left in place",
+   "tactic": "A town requires an added off-street space for the unit, or replacement of a garage space it converts.",
+   "mechanism": "Raises cost and uses lot area (mechanisms M1 and M2).",
+   "levers": [
+    "parking_minimums"
+   ],
+   "grade": "limited",
+   "grade_reason": "Enacted prohibitions in other states are official records that legislatures acted against the practice; they do not show how often towns used it.",
+   "cases": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+     "quote": "have additional parking to accommodate an accessory dwelling unit",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a ban on requiring added parking"
+    },
+    {
+     "state": "WA",
+     "year": 2023,
+     "source": "WA:2023:HB1337:Sec. 4(2)",
+     "quote": "accessory dwelling units within one-half mile walking distance of a major transit stop",
+     "enacted": true,
+     "kind": "clause",
+     "note": "may not require off-street parking within half a mile of a major transit stop; at most one or two spaces elsewhere"
+    }
+   ],
+   "closing": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+     "quote": "have additional parking to accommodate an accessory dwelling unit",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a ban on requiring added parking"
+    },
+    {
+     "state": "WA",
+     "year": 2023,
+     "source": "WA:2023:HB1337:Sec. 4(2)",
+     "quote": "accessory dwelling units within one-half mile walking distance of a major transit stop",
+     "enacted": true,
+     "kind": "clause",
+     "note": "may not require off-street parking within half a mile of a major transit stop; at most one or two spaces elsewhere"
+    }
+   ],
+   "model": null,
+   "bias": "over",
+   "bias_reason": "The ADU benchmark prices no added parking; where towns require it, the estimate overstates.",
+   "prevalence_pa": {
+    "with": 11,
+    "known": 12,
+    "tracked": 73,
+    "what": "require at least one added parking space",
+    "source": "assumptions/local_implementation/42.json (local implementation tracker, D-109)"
+   }
+  },
+  {
+   "id": "review_type",
+   "label": "Discretionary review or hearings",
+   "tactic": "A town keeps a hearing or a discretionary approval step (special exception, conditional use, a land-development or site-plan approval) for the unit, so applications can be refused or delayed.",
+   "mechanism": "Adds approval risk and time (mechanism M4).",
+   "levers": [
+    "permit_shot_clocks"
+   ],
+   "grade": "limited",
+   "grade_reason": "Enacted prohibitions in other states are official records that legislatures acted against the practice; they do not show how often towns used it.",
+   "cases": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (9)",
+     "quote": "means the ability to be approved without requiring",
+     "enacted": true,
+     "kind": "clause",
+     "note": "by right: no public hearing or discretionary zoning action for ADUs"
+    }
+   ],
+   "closing": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (9)",
+     "quote": "means the ability to be approved without requiring",
+     "enacted": true,
+     "kind": "clause"
+    }
+   ],
+   "model": null,
+   "bias": "over",
+   "bias_reason": "Discretionary steps and hearings are not model inputs; where towns keep them, fewer units are approved than the estimate counts.",
+   "prevalence_pa": {
+    "with": 12,
+    "known": 27,
+    "tracked": 73,
+    "what": "require a special exception or conditional use (a hearing)",
+    "source": "assumptions/local_implementation/42.json (local implementation tracker, D-109)"
+   }
+  },
+  {
+   "id": "decision_deadline",
+   "label": "No decision deadline (slow review)",
+   "tactic": "A town leaves no time limit on its decision, or a deadline only some applications get, so applications wait.",
+   "mechanism": "Adds approval time (mechanism M4).",
+   "levers": [
+    "permit_shot_clocks"
+   ],
+   "grade": "limited",
+   "grade_reason": "Enacted prohibitions in other states are official records that legislatures acted against the practice; they do not show how often towns used it.",
+   "cases": [
+    {
+     "state": "OR",
+     "year": 2017,
+     "source": "OR:2017:SB1051:Section 11(1)",
+     "quote": "shall take final action on an application for a permit",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a general 120-day final-action rule for city permits (ORS 227.178, as amended in 2017); not ADU-specific"
+    }
+   ],
+   "closing": [
+    {
+     "state": "OR",
+     "year": 2017,
+     "source": "OR:2017:SB1051:Section 11(1)",
+     "quote": "shall take final action on an application for a permit",
+     "enacted": true,
+     "kind": "clause"
+    }
+   ],
+   "model": {
+    "kind": "approval_clock",
+    "variant": "pa_sb1346",
+    "value_source": "the 14-day deemed approval in SB 1346 PN 1747 (Pennsylvania, introduced; the model's ADU approval-clock variant); enacted deadlines elsewhere are listed as closing clauses"
+   }
+  },
+  {
+   "id": "utility",
+   "label": "Utility hookup charges or infrastructure moratoria",
+   "tactic": "A utility or town treats the unit as a new connection with full hookup charges, or stops new connections.",
+   "mechanism": "Raises cost or blocks permits (mechanisms M2 and M1).",
+   "levers": [
+    "infrastructure_funds"
+   ],
+   "grade": null,
+   "grade_reason": "",
+   "cases": [],
+   "closing": [],
+   "no_case": "No documented case found in the collected official texts: none of the enacted reforms collected (WA, OR, MT, ME, NH) limits hookup charges for these units, and California's statute is not acquired (California is limited).",
+   "model": null,
+   "bias": "over",
+   "bias_reason": "Hookup charges and moratoria are not model inputs (the ADU cost is all-in); where they apply, the estimate overstates."
+  },
+  {
+   "id": "str_deed",
+   "label": "Short-term-rental or deed-restriction workarounds",
+   "tactic": "A town conditions the permit on recording a deed restriction or covenant (for example on occupancy or rental), which lenders and buyers then price in.",
+   "mechanism": "Lowers value and uptake (mechanisms M3 and M5).",
+   "levers": [
+    "adu_by_right",
+    "short_term_rental_limits"
+   ],
+   "grade": "limited",
+   "grade_reason": "Enacted prohibitions in other states are official records that legislatures acted against the practice; they do not show how often towns used it.",
+   "cases": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+     "quote": "require a restrictive covenant concerning an accessory dwelling unit",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a ban on municipalities requiring a restrictive covenant; private covenants untouched"
+    }
+   ],
+   "closing": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+     "quote": "require a restrictive covenant concerning an accessory dwelling unit",
+     "enacted": true,
+     "kind": "clause",
+     "note": "a ban on municipalities requiring a restrictive covenant; private covenants untouched"
+    }
+   ],
+   "model": null,
+   "bias": "over",
+   "bias_reason": "Recorded restrictions are not model inputs; where towns require them, the estimate overstates."
+  },
+  {
+   "id": "reclassification",
+   "label": "Reclassification (zoning land out of the districts the permission reaches)",
+   "tactic": "A town rezones land out of the districts where single-family homes are allowed, or reclassifies lots, so the permission no longer applies to them.",
+   "mechanism": "Removes eligible lots (mechanism M1).",
+   "levers": [
+    "adu_by_right"
+   ],
+   "grade": null,
+   "grade_reason": "",
+   "cases": [],
+   "closing": [],
+   "no_case": "No documented case found in the collected official texts: none of the enacted reforms collected bars a town from rezoning or reclassifying land to avoid the permission.",
+   "model": null,
+   "bias": "over",
+   "bias_reason": "Zoning-map changes are not model inputs; lots a town moves out of single-family districts are still counted, so the estimate overstates where towns do this."
+  },
+  {
+   "id": "non_adoption",
+   "label": "Non-adoption (no ordinance, no default)",
+   "tactic": "A town does not adopt the ordinance the law requires, or keeps a conflicting one, and the law says nothing about what applies meanwhile.",
+   "mechanism": "Delays or removes the permission (mechanisms M1 and M4).",
+   "levers": [
+    "adu_by_right"
+   ],
+   "grade": "limited",
+   "grade_reason": "Enacted prohibitions in other states are official records that legislatures acted against the practice; they do not show how often towns used it.",
+   "cases": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (5)",
+     "quote": "A municipality that has not adopted or amended regulations",
+     "enacted": true,
+     "kind": "clause",
+     "note": "an adoption default: until the town adopts rules, it reviews and permits ADUs under the statute; non-complying rules are void"
+    }
+   ],
+   "closing": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (5)",
+     "quote": "A municipality that has not adopted or amended regulations",
+     "enacted": true,
+     "kind": "clause"
+    }
+   ],
+   "model": null,
+   "bias": "over",
+   "bias_reason": "The run applies the permission everywhere at once; where towns do not adopt or keep conflicting rules, the estimate overstates.",
+   "prevalence_pa": {
+    "with": 12,
+    "known": 37,
+    "tracked": 73,
+    "what": "allow no ADU in the single-family districts",
+    "source": "assumptions/local_implementation/42.json (local implementation tracker, D-109)"
+   }
+  },
+  {
+   "id": "reasonable_regulation",
+   "label": "Open-ended 'reasonable regulation'",
+   "tactic": "The law leaves the permission 'subject to reasonable regulation', and a town uses that allowance to add rules the law does not list.",
+   "mechanism": "Adds rules that remove lots or raise costs (mechanisms M1 and M2).",
+   "levers": [
+    "adu_by_right"
+   ],
+   "grade": null,
+   "grade_reason": "",
+   "cases": [],
+   "closing": [],
+   "no_case": "No documented case found in the collected official texts: none of the enacted reforms collected limits a 'reasonable regulation' allowance by name.",
+   "model": null,
+   "bias": "over",
+   "bias_reason": "Rules adopted under an open allowance are not model inputs; where towns use it, the estimate overstates."
+  },
+  {
+   "id": "coverage",
+   "label": "Partial-coverage gaps (classes of municipalities not reached)",
+   "tactic": "The amended statute does not govern some classes of municipality, so the permission never reaches them.",
+   "mechanism": "Removes the places not reached (mechanism M1).",
+   "levers": [
+    "adu_by_right"
+   ],
+   "grade": "limited",
+   "grade_reason": "The MPC's definition names no city of the first or second class, but it also lists 'home rule municipality' and both cities have home rule charters; the exclusion is the reading recorded in D-093, with the home-rule question for counsel.",
+   "cases": [
+    {
+     "state": "PA",
+     "year": 1968,
+     "source": "PA:MPC:107",
+     "quote": "any city of the second class A or third",
+     "enacted": true,
+     "kind": "statute",
+     "note": "Pennsylvania's own statute; the reading is D-093's"
+    }
+   ],
+   "closing": [],
+   "no_closing": "No enacted closing clause in the collected texts. HB 2186 (introduced, not enacted) reaches every city through a Title 53 definition (D-175).",
+   "model": {
+    "kind": "exclusion",
+    "value_source": "the MPC's definition of municipality (section 107) as read in D-093: the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel"
+   }
+  }
+ ],
+ "records": [
+  {
+   "id": "loophole:fees",
+   "tactic": "Fees set high enough to stop projects: A town charges impact, permit or connection fees on an accessory dwelling unit high enough that the unit no longer pays for itself.",
+   "evidence": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (2)"
+    },
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (4)"
+    },
+    {
+     "state": "WA",
+     "year": 2023,
+     "source": "WA:2023:HB1337:Sec. 4(1)"
+    }
+   ],
+   "levers": [
+    "impact_fees"
+   ],
+   "mechanism": "Raises the cost of each unit (mechanism M2, cost).",
+   "closing_clauses": [
+    "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+    "MT:MCA:76-2-345:MCA 76-2-345 (4)",
+    "WA:2023:HB1337:Sec. 4(1)"
+   ],
+   "provenance": {
+    "snapshot_date": "2026-10-23",
+    "source_id": "palegis",
+    "source_url": "https://www.palegis.us",
+    "terms_ref": "pipeline/law/sources.json#palegis",
+    "confidence": "judgment",
+    "confidence_note": "curated in packages/law/data/loopholes.json; every case and closing clause is checked verbatim against the snapshots; evidence grade limited"
+   }
+  },
+  {
+   "id": "loophole:design_size",
+   "tactic": "Design, size, setback or lot-coverage rules that negate the permission: A town allows the unit but sets design, size, height, setback or lot-coverage rules that few lots can meet.",
+   "evidence": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (2)"
+    },
+    {
+     "state": "WA",
+     "year": 2023,
+     "source": "WA:2023:HB1337:Sec. 4(1)"
+    },
+    {
+     "state": "NH",
+     "year": 2026,
+     "source": "NH:RSA:674:72:RSA 674:72 VII"
+    }
+   ],
+   "levers": [
+    "adu_by_right"
+   ],
+   "mechanism": "Removes eligible lots (mechanism M1, where homes are allowed).",
+   "closing_clauses": [
+    "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+    "WA:2023:HB1337:Sec. 4(1)",
+    "NH:RSA:674:72:RSA 674:72 VII"
+   ],
+   "provenance": {
+    "snapshot_date": "2026-10-23",
+    "source_id": "palegis",
+    "source_url": "https://www.palegis.us",
+    "terms_ref": "pipeline/law/sources.json#palegis",
+    "confidence": "judgment",
+    "confidence_note": "curated in packages/law/data/loopholes.json; every case and closing clause is checked verbatim against the snapshots; evidence grade limited"
+   }
+  },
+  {
+   "id": "loophole:owner_occupancy",
+   "tactic": "Owner-occupancy requirements: A town requires the owner to live in the house or the unit, which rules out rentals and most investor-built units.",
+   "evidence": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (2)"
+    },
+    {
+     "state": "WA",
+     "year": 2023,
+     "source": "WA:2023:HB1337:Sec. 4(1)"
+    },
+    {
+     "state": "ME",
+     "year": 2025,
+     "source": "ME:2025:LD1829:Sec. 17"
+    }
+   ],
+   "levers": [
+    "adu_by_right"
+   ],
+   "mechanism": "Lowers uptake (mechanism M5).",
+   "closing_clauses": [
+    "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+    "WA:2023:HB1337:Sec. 4(1)",
+    "ME:2025:LD1829:Sec. 17"
+   ],
+   "provenance": {
+    "snapshot_date": "2026-10-23",
+    "source_id": "palegis",
+    "source_url": "https://www.palegis.us",
+    "terms_ref": "pipeline/law/sources.json#palegis",
+    "confidence": "judgment",
+    "confidence_note": "curated in packages/law/data/loopholes.json; every case and closing clause is checked verbatim against the snapshots; evidence grade limited"
+   }
+  },
+  {
+   "id": "loophole:parking",
+   "tactic": "Parking requirements left in place: A town requires an added off-street space for the unit, or replacement of a garage space it converts.",
+   "evidence": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (2)"
+    },
+    {
+     "state": "WA",
+     "year": 2023,
+     "source": "WA:2023:HB1337:Sec. 4(2)"
+    }
+   ],
+   "levers": [
+    "parking_minimums"
+   ],
+   "mechanism": "Raises cost and uses lot area (mechanisms M1 and M2).",
+   "closing_clauses": [
+    "MT:MCA:76-2-345:MCA 76-2-345 (2)",
+    "WA:2023:HB1337:Sec. 4(2)"
+   ],
+   "provenance": {
+    "snapshot_date": "2026-10-23",
+    "source_id": "palegis",
+    "source_url": "https://www.palegis.us",
+    "terms_ref": "pipeline/law/sources.json#palegis",
+    "confidence": "judgment",
+    "confidence_note": "curated in packages/law/data/loopholes.json; every case and closing clause is checked verbatim against the snapshots; evidence grade limited"
+   }
+  },
+  {
+   "id": "loophole:review_type",
+   "tactic": "Discretionary review or hearings: A town keeps a hearing or a discretionary approval step (special exception, conditional use, a land-development or site-plan approval) for the unit, so applications can be refused or delayed.",
+   "evidence": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (9)"
+    }
+   ],
+   "levers": [
+    "permit_shot_clocks"
+   ],
+   "mechanism": "Adds approval risk and time (mechanism M4).",
+   "closing_clauses": [
+    "MT:MCA:76-2-345:MCA 76-2-345 (9)"
+   ],
+   "provenance": {
+    "snapshot_date": "2026-10-23",
+    "source_id": "palegis",
+    "source_url": "https://www.palegis.us",
+    "terms_ref": "pipeline/law/sources.json#palegis",
+    "confidence": "judgment",
+    "confidence_note": "curated in packages/law/data/loopholes.json; every case and closing clause is checked verbatim against the snapshots; evidence grade limited"
+   }
+  },
+  {
+   "id": "loophole:decision_deadline",
+   "tactic": "No decision deadline (slow review): A town leaves no time limit on its decision, or a deadline only some applications get, so applications wait.",
+   "evidence": [
+    {
+     "state": "OR",
+     "year": 2017,
+     "source": "OR:2017:SB1051:Section 11(1)"
+    }
+   ],
+   "levers": [
+    "permit_shot_clocks"
+   ],
+   "mechanism": "Adds approval time (mechanism M4).",
+   "closing_clauses": [
+    "OR:2017:SB1051:Section 11(1)"
+   ],
+   "provenance": {
+    "snapshot_date": "2026-10-23",
+    "source_id": "palegis",
+    "source_url": "https://www.palegis.us",
+    "terms_ref": "pipeline/law/sources.json#palegis",
+    "confidence": "judgment",
+    "confidence_note": "curated in packages/law/data/loopholes.json; every case and closing clause is checked verbatim against the snapshots; evidence grade limited"
+   }
+  },
+  {
+   "id": "loophole:str_deed",
+   "tactic": "Short-term-rental or deed-restriction workarounds: A town conditions the permit on recording a deed restriction or covenant (for example on occupancy or rental), which lenders and buyers then price in.",
+   "evidence": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (2)"
+    }
+   ],
+   "levers": [
+    "adu_by_right",
+    "short_term_rental_limits"
+   ],
+   "mechanism": "Lowers value and uptake (mechanisms M3 and M5).",
+   "closing_clauses": [
+    "MT:MCA:76-2-345:MCA 76-2-345 (2)"
+   ],
+   "provenance": {
+    "snapshot_date": "2026-10-23",
+    "source_id": "palegis",
+    "source_url": "https://www.palegis.us",
+    "terms_ref": "pipeline/law/sources.json#palegis",
+    "confidence": "judgment",
+    "confidence_note": "curated in packages/law/data/loopholes.json; every case and closing clause is checked verbatim against the snapshots; evidence grade limited"
+   }
+  },
+  {
+   "id": "loophole:non_adoption",
+   "tactic": "Non-adoption (no ordinance, no default): A town does not adopt the ordinance the law requires, or keeps a conflicting one, and the law says nothing about what applies meanwhile.",
+   "evidence": [
+    {
+     "state": "MT",
+     "year": 2023,
+     "source": "MT:MCA:76-2-345:MCA 76-2-345 (5)"
+    }
+   ],
+   "levers": [
+    "adu_by_right"
+   ],
+   "mechanism": "Delays or removes the permission (mechanisms M1 and M4).",
+   "closing_clauses": [
+    "MT:MCA:76-2-345:MCA 76-2-345 (5)"
+   ],
+   "provenance": {
+    "snapshot_date": "2026-10-23",
+    "source_id": "palegis",
+    "source_url": "https://www.palegis.us",
+    "terms_ref": "pipeline/law/sources.json#palegis",
+    "confidence": "judgment",
+    "confidence_note": "curated in packages/law/data/loopholes.json; every case and closing clause is checked verbatim against the snapshots; evidence grade limited"
+   }
+  },
+  {
+   "id": "loophole:coverage",
+   "tactic": "Partial-coverage gaps (classes of municipalities not reached): The amended statute does not govern some classes of municipality, so the permission never reaches them.",
+   "evidence": [
+    {
+     "state": "PA",
+     "year": 1968,
+     "source": "PA:MPC:107"
+    }
+   ],
+   "levers": [
+    "adu_by_right"
+   ],
+   "mechanism": "Removes the places not reached (mechanism M1).",
+   "closing_clauses": [],
+   "provenance": {
+    "snapshot_date": "2026-10-23",
+    "source_id": "palegis",
+    "source_url": "https://www.palegis.us",
+    "terms_ref": "pipeline/law/sources.json#palegis",
+    "confidence": "judgment",
+    "confidence_note": "curated in packages/law/data/loopholes.json; every case and closing clause is checked verbatim against the snapshots; evidence grade limited"
+   }
+  }
+ ],
+ "findings": {
+  "HB 2186": [
+   {
+    "category": "fees",
+    "status": "open",
+    "bill_clause": null,
+    "detail": "Not addressed in the bill's text."
+   },
+   {
+    "category": "design_size",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:HB2186:PN 3373 § 6305(7)",
+    "section": "§ 6305(7)",
+    "detail": "Partly addressed: design rules limited by PN 3373 § 6305(7); size, height and setback caps are allowed within the bill's limits (PN 3373 § 6305(1))."
+   },
+   {
+    "category": "owner_occupancy",
+    "status": "closed",
+    "bill_clause": "PA:2025-2026:HB2186:PN 3373 § 6305(10)",
+    "section": "§ 6305(10)",
+    "detail": "Addressed by PN 3373 § 6305(10)."
+   },
+   {
+    "category": "parking",
+    "status": "closed",
+    "bill_clause": "PA:2025-2026:HB2186:PN 3373 § 6305(13)",
+    "section": "§ 6305(13)",
+    "detail": "Addressed by PN 3373 § 6305(13)."
+   },
+   {
+    "category": "review_type",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:HB2186:PN 3373 § 6302",
+    "section": "§ 6302",
+    "detail": "Partly addressed by PN 3373 § 6302: a use permitted by right avoids zoning hearings, but the text does not make permit review ministerial. Partly open while the reach check flags a separate approval path the bill does not address: Subdivision and land development review (MPC 107)."
+   },
+   {
+    "category": "decision_deadline",
+    "status": "open",
+    "bill_clause": null,
+    "detail": "Not addressed in the bill's text."
+   },
+   {
+    "category": "utility",
+    "status": "open",
+    "bill_clause": null,
+    "detail": "Not addressed in the bill's text."
+   },
+   {
+    "category": "str_deed",
+    "status": "open",
+    "bill_clause": null,
+    "detail": "Not addressed in the bill's text. The bill keeps private deed restrictions and covenants in force (the permission may not supersede them)."
+   },
+   {
+    "category": "reclassification",
+    "status": "open",
+    "bill_clause": null,
+    "detail": "Not addressed in the bill's text."
+   },
+   {
+    "category": "non_adoption",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:HB2186:PN 3373 § 6302",
+    "section": "§ 6302",
+    "detail": "Partly addressed by PN 3373 § 6302: the permission is stated directly (a permitted use by right), but nothing says what becomes of a local rule that conflicts or of a town that does not act."
+   },
+   {
+    "category": "reasonable_regulation",
+    "status": "closed",
+    "bill_clause": null,
+    "detail": "Closed: no open-ended allowance for local regulation in the text."
+   },
+   {
+    "category": "coverage",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:HB2186:PN 3373 § 6301",
+    "section": "§ 6301 (definition of municipality)",
+    "detail": "Reaches every city class in the project reading (D-175), not a court decision; home-rule question for counsel. Not reached: county; municipality without a zoning ordinance. Reached only on a condition: municipality with zoning, only on a lot or parcel where a residential building is a permitted use (section 6302)."
+   }
+  ],
+  "SB 1346": [
+   {
+    "category": "fees",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "section": "Section 603.2(b)",
+    "detail": "Partly addressed by PN 1747 Section 603.2(b): connection fees or review-fee limits addressed; impact fees not capped."
+   },
+   {
+    "category": "design_size",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "section": "Section 603.2(e)",
+    "detail": "Partly addressed by PN 1747 Section 603.2(e): size, height and setback caps are allowed within the bill's limits."
+   },
+   {
+    "category": "owner_occupancy",
+    "status": "closed",
+    "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "section": "Section 603.2(l)",
+    "detail": "Addressed by PN 1747 Section 603.2(l)."
+   },
+   {
+    "category": "parking",
+    "status": "closed",
+    "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "section": "Section 603.2(n)",
+    "detail": "Addressed by PN 1747 Section 603.2(n)."
+   },
+   {
+    "category": "review_type",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "section": "Section 603.2(b)",
+    "detail": "Addressed by PN 1747 Section 603.2(b). Partly open while the reach check flags a separate approval path the bill does not address: Subdivision and land development review (MPC 107)."
+   },
+   {
+    "category": "decision_deadline",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "section": "Section 603.2(b)",
+    "detail": "Partly addressed: a decision deadline with deemed approval by PN 1747 Section 603.2(b); the deadline applies only where a house already exists on the lot (an application filed with a new house may wait for the house's permit) (PN 1747 Section 603.2(b)). Partly open while the reach check flags a separate approval path the bill does not address: Subdivision and land development review (MPC 107)."
+   },
+   {
+    "category": "utility",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "section": "Section 603.2(k)",
+    "detail": "Partly addressed by PN 1747 Section 603.2(k): connection fees and capacity charges addressed; moratoria not."
+   },
+   {
+    "category": "str_deed",
+    "status": "open",
+    "bill_clause": null,
+    "detail": "Not addressed in the bill's text. The bill keeps private deed restrictions and covenants in force (the permission may not supersede them)."
+   },
+   {
+    "category": "reclassification",
+    "status": "open",
+    "bill_clause": null,
+    "detail": "Not addressed in the bill's text."
+   },
+   {
+    "category": "non_adoption",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603",
+    "section": "Section 603(m)",
+    "detail": "Partly addressed by PN 1747 Section 603(m): the permission is stated directly (a permitted use by right), but nothing says what becomes of a local rule that conflicts or of a town that does not act."
+   },
+   {
+    "category": "reasonable_regulation",
+    "status": "open",
+    "bill_clause": "PA:2025-2026:SB1346:PN 1747 Section 603.2",
+    "section": "Section 603.2",
+    "detail": "Open: the permission is subject to reasonable regulation, an allowance the text does not bound (PN 1747 Section 603.2)."
+   },
+   {
+    "category": "coverage",
+    "status": "open",
+    "bill_clause": null,
+    "detail": "Not reached in the project reading (D-093), not a court decision: city of the first class (Philadelphia); city of the second class (Pittsburgh); home-rule question for counsel."
+   }
+  ],
+  "HB 2185": [
+   {
+    "category": "fees",
+    "status": "closed",
+    "bill_clause": "PA:2025-2026:HB2185:PN 2841 § 603",
+    "section": "§ 603(4)",
+    "detail": "Addressed by PN 2841 § 603(4)."
+   },
+   {
+    "category": "design_size",
+    "status": "closed",
+    "bill_clause": "PA:2025-2026:HB2185:PN 2841 § 602",
+    "section": "§ 602(a)",
+    "detail": "Addressed by PN 2841 § 602(a)."
+   },
+   {
+    "category": "owner_occupancy",
+    "status": "closed",
+    "bill_clause": "PA:2025-2026:HB2185:PN 2841 § 603",
+    "section": "§ 603(6)",
+    "detail": "Addressed by PN 2841 § 603(6)."
+   },
+   {
+    "category": "parking",
+    "status": "closed",
+    "bill_clause": "PA:2025-2026:HB2185:PN 2841 § 603",
+    "section": "§ 603(7)",
+    "detail": "Addressed by PN 2841 § 603(7)."
+   },
+   {
+    "category": "review_type",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:HB2185:PN 2841 § 603",
+    "section": "§ 603(d)",
+    "detail": "Addressed by PN 2841 § 603(d). Partly open while the reach check flags a separate approval path the bill does not address: Subdivision and land development review (MPC 107)."
+   },
+   {
+    "category": "decision_deadline",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:HB2185:PN 2841 § 603",
+    "section": "§ 603(e)",
+    "detail": "Addressed by PN 2841 § 603(e). Partly open while the reach check flags a separate approval path the bill does not address: Subdivision and land development review (MPC 107)."
+   },
+   {
+    "category": "utility",
+    "status": "open",
+    "bill_clause": null,
+    "detail": "Not addressed in the bill's text."
+   },
+   {
+    "category": "str_deed",
+    "status": "open",
+    "bill_clause": null,
+    "detail": "Not addressed in the bill's text."
+   },
+   {
+    "category": "reclassification",
+    "status": "open",
+    "bill_clause": null,
+    "detail": "Not addressed in the bill's text."
+   },
+   {
+    "category": "non_adoption",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:HB2185:PN 2841 § 602",
+    "section": "§ 602(a)",
+    "detail": "Partly addressed by PN 2841 § 602(a): the permission is stated directly (a permitted use by right), but nothing says what becomes of a local rule that conflicts or of a town that does not act."
+   },
+   {
+    "category": "reasonable_regulation",
+    "status": "closed",
+    "bill_clause": null,
+    "detail": "Closed: no open-ended allowance for local regulation in the text."
+   },
+   {
+    "category": "coverage",
+    "status": "partly open",
+    "bill_clause": "PA:2025-2026:HB2185:PN 2841 § 601",
+    "section": "§ 601 (definition of municipality)",
+    "detail": "Reaches every city class in the project reading (D-228), not a court decision; home-rule question for counsel. Not reached: county."
+   }
+  ]
+ },
+ "estimates": []
+}

@@ -44,7 +44,7 @@ export function HowDialog({ open, onClose, answers, choice, economy, areas, full
               ))}
             </dl>
             <h3>Where the map's figures come from</h3>
-            <p>{areas?.source ? plain(areas.source) : "No area figures are drawn for this choice."} {areas?.level !== "counties" && areas?.source ? "District figures share each county's homes out to its districts by population (E-181)." : ""}</p>
+            <p>{areas?.source ? plain(areas.source) : "No area figures are drawn for this choice."} {areas?.level !== "counties" && areas?.source ? "District figures share each county's homes out to its districts by population." : ""}</p>
             {economy !== "typical" && <p>Economy: {economy}. {plain(answers.economy_limits[0] ?? "")}</p>}
             <h3>Reproduce</h3>
             <dl>

@@ -471,7 +471,7 @@ export function Workspace() {
         <section className="ws-card ws-outputs" aria-labelledby="ws-out-title">
           <h2 id="ws-out-title" className="ws-h2">Outputs for {name}</h2>
           <ul className="ws-out-list">
-            <li><button type="button" className="ws-more" onClick={() => download(fileName, areaCsv(name, csvRows))}>Download this area's figures (CSV){yoursTag}</button> <span className="ws-note">P10, P50 and P90 with each figure's source; blank where not available.</span></li>
+            <li><button type="button" className="ws-more" onClick={() => download(fileName, areaCsv(name, csvRows))}>Download this area's figures (CSV){yoursTag}</button> <span className="ws-note">P10, P50 and P90 with each figure's source; where the area has no such figure the cells are blank and the note says why.</span></li>
             {placeFile && <li><a href={placeFile}>Place data for {name}</a> <span className="ws-note">(Census figures for this area, JSON)</span></li>}
             {st === "PA" ? DOC_KINDS.map((d) => (
               <li key={d.id}><a href={`${BASE}outputs/${viewQuery(view, lastYear)}${yours && leversQuery(view.policy, user) ? `&${leversQuery(view.policy, user)}` : ""}&doc=${d.id}`} data-output={d.id}>{d.label} for {name}{yoursTag}</a> <span className="ws-note">{d.plain}. Print to PDF from the page.</span></li>

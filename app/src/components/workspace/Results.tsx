@@ -9,7 +9,7 @@
 import { ECONOMY_LABEL, type AnswersFile, type Choice, type Economy } from "../../../lib/answers.ts";
 import { MECHANISM, MECHANISM_LABEL, ROLE_LABEL, accuracyFor, caseName, type AccuracyFile, type AccuracyRow } from "../../../lib/accuracy.ts";
 import { plainCodes } from "../../../lib/plain.ts";
-import { MIDDLE_WHY_NOTE, lensItems, storyLines, type ResultKind } from "../../../lib/results.ts";
+import { MIDDLE_WHY_NOTE, storyLines, type ResultKind } from "../../../lib/results.ts";
 import { formatCount } from "../../../lib/stats.ts";
 import { citeSource, series, triple, type ForecastSeries, type Q, type WorkspaceFile } from "../../../lib/workspace.ts";
 import { BandChart, RangeRows, Tornado } from "./Charts.tsx";
@@ -34,11 +34,10 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
   const src = (c: Parameters<typeof citeSource>[1]) => (w && c ? citeSource(w, c) : "");
   const added = triple(forecast?.addedFive ?? null);
   const allowed = f5?.funnel.ok ? f5.funnel.view.stages[0]! : null;
-  const story = storyLines({ policy: policyLabel, allowed: allowed ? `${allowed.headline} ${allowed.detail ?? ""}`.trim() : null, lotsText: lots.text ?? (lots.q ? `about ${formatCount(lots.q[1])} eligible single-family lots (${formatCount(lots.q[0])} to ${formatCount(lots.q[2])})` : null), built: added, area, kind });
+  const story = storyLines({ policy: policyLabel, allowed: allowed ? `${allowed.headline} ${allowed.detail ?? ""}`.trim() : null, lotsText: lots.text ?? (lots.q ? `about ${formatCount(lots.q[1])} eligible single-family lots (${formatCount(lots.q[0])} to ${formatCount(lots.q[2])})` : null), built: added, area, kind, mechanism: choice?.mechanism ?? null });
   const addY = series(forecast?.addedByYear ?? null);
   const curY = series(forecast?.currentByYear ?? null);
   const polY = series(forecast?.withPolicyByYear ?? null);
-  const lens = lensItems(choice);
   const mech = choice ? MECHANISM[choice.scenario] ?? null : null;
   const acc = accuracyFor(accuracy, mech);
   const types = choice?.separate_lines.filter((s) => s.in_headline) ?? [];
@@ -118,11 +117,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
 
       <section className="ws-res-block" aria-labelledby="ws-rl">
         <h3 id="ws-rl" className="ws-h3">Five Lenses</h3>
-        {f5?.lens ? <LensStrip pick={f5.lens} detail /> : lens ? <>
-          <ul className="ws-lenses">{lens.lenses.map((l) => <li key={l.name} className={`ws-lens ws-lens-${l.outcome.split(" ")[0]}`}><strong>{l.name}</strong>: {l.plain}{l.reads ? <span className="ws-note"> ({l.reads})</span> : null}</li>)}</ul>
-          <p>{lens.bottleneck}</p>
-          <p className="ws-note">Statewide, official settings. Money and Builder lenses are interim and not graded yet.</p>
-        </> : <p className="ws-na">Coming later: no lens result is stored for this policy.</p>}
+        {f5?.lens ? <LensStrip pick={f5.lens} detail /> : <p className="ws-note">The Five Lenses are built for Pennsylvania areas.</p>}
       </section>
 
       <section className="ws-res-block" aria-labelledby="ws-ra">

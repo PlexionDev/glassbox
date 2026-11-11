@@ -114,7 +114,7 @@ export function LensStrip({ pick, detail }: { pick: LensPick; detail: boolean })
     <div data-f5="lenses">
       {pick.fixture && <p className="ws-caveat" data-f5="fixture">Test fixture: these lens results are synthetic and stand in for the lens bundle.</p>}
       <ul className="ws-lenses">
-        {pick.lenses.map((l) => <li key={l.id} className={`ws-lens ws-lens-${l.outcome}`}><strong>{l.name}</strong>: {l.word}{l.basis ? ` (${l.basis})` : ""}{l.fragile ? ", close to a band edge" : ""}</li>)}
+        {pick.lenses.map((l) => <li key={l.id} className={`ws-lens ws-lens-${l.outcome}`}><strong>{l.name}</strong>: {l.text}{l.fragile ? ", close to a band edge" : ""}</li>)}
       </ul>
       <p>{pick.bottleneck}</p>
       {detail && pick.lenses.map((l) => (

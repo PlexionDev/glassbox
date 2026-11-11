@@ -48,7 +48,7 @@ export function ShowMath({ answers, focus, onClose }: { answers: AnswersFile; fo
             <button type="button" className="button" onClick={onClose} autoFocus>Close</button>
           </div>
           <p className="math-focus">You opened <strong>{focus.value}</strong>, the {focus.label}, {answers.state}, run {run.run_id}{focus.economy && focus.economy !== "typical" ? `, ${focus.economy} economy` : ""}.</p>
-          {focus.economy && focus.economy !== "typical" && <p className="notice">Under the {focus.economy} economy the current-law comparison{c.conditions[focus.economy]?.same_as_typical ? "" : " and the five-year statewide range"} come from the run's economy_conditions block (E-134){c.conditions[focus.economy]?.same_as_typical ? "; this reform's added homes do not move with the economy" : ""}; the calculation chain, by-year path and counties below are the typical economy's.</p>}
+          {focus.economy && focus.economy !== "typical" && <p className="notice">Under the {focus.economy} economy the current-law comparison{c.conditions[focus.economy]?.same_as_typical ? "" : " and the five-year statewide range"} come from the run's economy_conditions block{c.conditions[focus.economy]?.same_as_typical ? "; this reform's added homes do not move with the economy" : ""}; the calculation chain, by-year path and counties below are the typical economy's.</p>}
           {c.stand_in && <p className="notice">{c.label}: {c.stand_in}. The chain below is the stand-in scenario's.</p>}
           {focus.extra && (
             <>

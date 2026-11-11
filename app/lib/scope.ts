@@ -90,6 +90,8 @@ export interface AreaRow {
   note: string | null;
   /** District and bill: false where the bill reaches no home in the district (0 in every draw). */
   reached: boolean | null;
+  /** Shown in place of a figure where none is asked for (current law chosen: "no bill chosen"), not "not available". */
+  label?: string;
   /** "uncertain" where the bill's reading leaves the place out (a question for counsel): no figure is shaded or ranked. */
   reach?: Reach;
 }
@@ -129,7 +131,7 @@ export function paAreaRows(w: WorkspaceFile, names: Record<string, string>, leve
     const p = policy === "current" ? null : u.policy[policy] ?? null;
     const reach = p ? reachOf(policy, { reached: p.reached ?? null, county: level === "county" ? id : null, q: triple(p.added_five_year[economy] ?? null) }) : null;
     const added = policy === "current"
-      ? na(id, name, "choose a bill to see added homes")
+      ? { ...na(id, name, "choose a bill to see added homes"), label: "no bill chosen" }
       : !p ? na(id, name, "not available: no run of this bill for this area")
       : reach === "uncertain" ? { ...na(id, name, uncertainReachText(policy), `${PA_WS}${base}/policy/${policy}/added_five_year/${economy}`), reach }
       : fromCite(id, name, p.added_five_year[economy], `${PA_WS}${base}/policy/${policy}/added_five_year/${economy}`,
@@ -146,7 +148,7 @@ export function nhAreaRows(b: Bundle, chamber: Chamber, policy: PolicyId, econom
     const name = b.districts.find((d) => d.chamber === chamber && d.district === id)?.name ?? `${chamber} district ${id}`;
     const src = `bundles/nh/districts/draws.json#/districts/${chamber}/${id}`;
     if (measure !== "added") return na(id, name, "not available: the New Hampshire district bundle carries added homes only, no current path by district", src);
-    if (policy === "current") return na(id, name, "choose a benchmark to see added homes", src);
+    if (policy === "current") return { ...na(id, name, "choose a benchmark to see added homes", src), label: "no benchmark chosen" };
     if (!scen.includes(policy)) return na(id, name, "not available: the New Hampshire district bundle covers the ADU and missing-middle benchmarks only", src);
     if (economy !== "typical") return na(id, name, "not available: New Hampshire district figures are for the typical economy only", src);
     const s = statFor(b, chamber, id, policy);

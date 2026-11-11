@@ -1,0 +1,241 @@
+{
+ "kind": "glassbox.lens_lever_runs",
+ "model_code_sha256": "0cee953560435be1",
+ "levers_json_sha256": "c0786aafc3b2a5d5809ebf1b460a4438a31db74d1c0c73855e14c40ec869d371",
+ "data_dir": "data/processed",
+ "all_reproduced": true,
+ "runs": [
+  {
+   "id": "official_current",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical",
+   "recorded_sha256": "2ac5981e238899968ed041e90f3c4353b8e717efeab90034b3bef0ec1918f927",
+   "rebuilt_sha256": "2ac5981e238899968ed041e90f3c4353b8e717efeab90034b3bef0ec1918f927",
+   "match": true,
+   "seconds": 62
+  },
+  {
+   "id": "official_hb2186",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types",
+   "recorded_sha256": "9e4db22fed5e24a6ad30e6981627a61ea39a63e89fd46fc2c329761d0ad3b060",
+   "rebuilt_sha256": "9e4db22fed5e24a6ad30e6981627a61ea39a63e89fd46fc2c329761d0ad3b060",
+   "match": true,
+   "seconds": 84
+  },
+  {
+   "id": "official_sb1346",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
+   "recorded_sha256": "14b68c4ca7a3046336ade2b2615d747fecdf7fd0889701b426c8307ddbed3a37",
+   "rebuilt_sha256": "14b68c4ca7a3046336ade2b2615d747fecdf7fd0889701b426c8307ddbed3a37",
+   "match": true,
+   "seconds": 90
+  },
+  {
+   "id": "official_hb2185",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market",
+   "recorded_sha256": "a7a35e97d8bb097c334b070cf3c0ac8c65237308e5f82d1848662f1beee0153c",
+   "rebuilt_sha256": "a7a35e97d8bb097c334b070cf3c0ac8c65237308e5f82d1848662f1beee0153c",
+   "match": true,
+   "seconds": 61
+  },
+  {
+   "id": "mm_u2_required",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=2",
+   "recorded_sha256": "f2d3a662bfe53bc1666509f0e75f201a394526cdd417f4048f7207d2ad05eb2a",
+   "rebuilt_sha256": "f2d3a662bfe53bc1666509f0e75f201a394526cdd417f4048f7207d2ad05eb2a",
+   "match": true,
+   "seconds": 63
+  },
+  {
+   "id": "mm_u3_required",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=3",
+   "recorded_sha256": "d1b06a919a915e6bbea52dba31642d3f0b7242af024e8c7d2a5a9cd57b9778a4",
+   "rebuilt_sha256": "d1b06a919a915e6bbea52dba31642d3f0b7242af024e8c7d2a5a9cd57b9778a4",
+   "match": true,
+   "seconds": 63
+  },
+  {
+   "id": "mm_u4_required",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4",
+   "recorded_sha256": "add2b3898e108cc6fdede447384481ba4aae10713dd1bf771df34562f8a1837e",
+   "rebuilt_sha256": "add2b3898e108cc6fdede447384481ba4aae10713dd1bf771df34562f8a1837e",
+   "match": true,
+   "seconds": 62
+  },
+  {
+   "id": "mm_u5_required",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=5",
+   "recorded_sha256": "ed6dda4ff9ad855ccea758175dfe174062a019d7e411452d5c05d8ab3caca457",
+   "rebuilt_sha256": "ed6dda4ff9ad855ccea758175dfe174062a019d7e411452d5c05d8ab3caca457",
+   "match": true,
+   "seconds": 61
+  },
+  {
+   "id": "mm_u2_market",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=2 --middle-parking market",
+   "recorded_sha256": "90e2a6ed36ada14ce7f8da9066797a621ab6d4968689b6246833fa3f558e4278",
+   "rebuilt_sha256": "90e2a6ed36ada14ce7f8da9066797a621ab6d4968689b6246833fa3f558e4278",
+   "match": true,
+   "seconds": 59
+  },
+  {
+   "id": "mm_u3_market",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=3 --middle-parking market",
+   "recorded_sha256": "9b33df75d2a04b1edb82e14f3cd5a5278fad1aa79d9904d18860f7b5ab999b11",
+   "rebuilt_sha256": "9b33df75d2a04b1edb82e14f3cd5a5278fad1aa79d9904d18860f7b5ab999b11",
+   "match": true,
+   "seconds": 60
+  },
+  {
+   "id": "mm_u5_market",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=5 --middle-parking market",
+   "recorded_sha256": "85099828a1c10bba15e2bdb1c5b66c8ddd3f9966db53e73dafe5c580a1e59e22",
+   "rebuilt_sha256": "85099828a1c10bba15e2bdb1c5b66c8ddd3f9966db53e73dafe5c580a1e59e22",
+   "match": true,
+   "seconds": 60
+  },
+  {
+   "id": "mm_u6_market",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=6 --middle-parking market",
+   "recorded_sha256": "34cfc7f0ec3d7bb1205c804f78e515842c02a91780ed31d5d126b08ec3a5f95c",
+   "rebuilt_sha256": "34cfc7f0ec3d7bb1205c804f78e515842c02a91780ed31d5d126b08ec3a5f95c",
+   "match": true,
+   "seconds": 60
+  },
+  {
+   "id": "fee_cut_10",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.1",
+   "recorded_sha256": "db066bce07421757a4dcc00e3def732334d8f39a067529989772fdcef25cd4ab",
+   "rebuilt_sha256": "db066bce07421757a4dcc00e3def732334d8f39a067529989772fdcef25cd4ab",
+   "match": true,
+   "seconds": 59
+  },
+  {
+   "id": "fee_cut_25",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.25",
+   "recorded_sha256": "155bd19a180af672914aad20b0a3f312cda9c14fb1b87b1a95078b27693c0099",
+   "rebuilt_sha256": "155bd19a180af672914aad20b0a3f312cda9c14fb1b87b1a95078b27693c0099",
+   "match": true,
+   "seconds": 59
+  },
+  {
+   "id": "fee_cut_75",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.75",
+   "recorded_sha256": "61866519f1fb2e9cf4c0755968a5cf6cff28b5301d3a9986e0bcf52e7b2fe0b6",
+   "rebuilt_sha256": "61866519f1fb2e9cf4c0755968a5cf6cff28b5301d3a9986e0bcf52e7b2fe0b6",
+   "match": true,
+   "seconds": 59
+  },
+  {
+   "id": "fee_cut_100",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=1",
+   "recorded_sha256": "5f9cb3e3719d2e80fb202105e0140346973cfe03637dcb3b0260660af2306e04",
+   "rebuilt_sha256": "5f9cb3e3719d2e80fb202105e0140346973cfe03637dcb3b0260660af2306e04",
+   "match": true,
+   "seconds": 60
+  },
+  {
+   "id": "tod_r25",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.25",
+   "recorded_sha256": "ad1c654c42a4d6861c96c7f83ca54bb10dd7bb44644831ce8ef4bdecb477020f",
+   "rebuilt_sha256": "ad1c654c42a4d6861c96c7f83ca54bb10dd7bb44644831ce8ef4bdecb477020f",
+   "match": true,
+   "seconds": 59
+  },
+  {
+   "id": "tod_r75",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.75",
+   "recorded_sha256": "e0948bbe0811d5a361ce6e758d4dae5591fe68ecc5866325aa1ef93bbc4c01ee",
+   "rebuilt_sha256": "e0948bbe0811d5a361ce6e758d4dae5591fe68ecc5866325aa1ef93bbc4c01ee",
+   "match": true,
+   "seconds": 59
+  },
+  {
+   "id": "adu_min_400",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=400",
+   "recorded_sha256": "450a3f124354c04831cdbd773842a6b64a999f928820fd87128d0c58952eb26d",
+   "rebuilt_sha256": "450a3f124354c04831cdbd773842a6b64a999f928820fd87128d0c58952eb26d",
+   "match": true,
+   "seconds": 80
+  },
+  {
+   "id": "adu_min_800",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=800",
+   "recorded_sha256": "43635b226e154fe1bae926ebcd1014b025b44baf7563c8ceb6e263a8c6cccaa7",
+   "rebuilt_sha256": "43635b226e154fe1bae926ebcd1014b025b44baf7563c8ceb6e263a8c6cccaa7",
+   "match": true,
+   "seconds": 87
+  },
+  {
+   "id": "adu_min_1000",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=1000",
+   "recorded_sha256": "0c7983b1df0b471dd134cdfb9c1b8399eb67353e8f231eae8330b454173c29b6",
+   "rebuilt_sha256": "0c7983b1df0b471dd134cdfb9c1b8399eb67353e8f231eae8330b454173c29b6",
+   "match": true,
+   "seconds": 81
+  },
+  {
+   "id": "adu_reach_out_noclock",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --adu-headline all_types",
+   "recorded_sha256": "7881a62bf3697b278124928520b7075caafb0028fadb090c724576cd8b344fe0",
+   "rebuilt_sha256": "7881a62bf3697b278124928520b7075caafb0028fadb090c724576cd8b344fe0",
+   "match": true,
+   "seconds": 79
+  },
+  {
+   "id": "fee_cut_40",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.4",
+   "recorded_sha256": "771d8f37b20761572d88fdfc3bc63dd62f698fae3cdefa7d783d3e6d42fc1969",
+   "rebuilt_sha256": "771d8f37b20761572d88fdfc3bc63dd62f698fae3cdefa7d783d3e6d42fc1969",
+   "match": true,
+   "seconds": 60
+  },
+  {
+   "id": "fee_cut_60",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.6",
+   "recorded_sha256": "28238863e7e06dc2b5c2c36cae1bf14288f9825a527264a98f509767b737aa14",
+   "rebuilt_sha256": "28238863e7e06dc2b5c2c36cae1bf14288f9825a527264a98f509767b737aa14",
+   "match": true,
+   "seconds": 60
+  },
+  {
+   "id": "fee_cut_90",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.9",
+   "recorded_sha256": "31be4b9d597924d9ab3b75e98e03db5ba537a933a611a3fac1a39a2a0c8caf6d",
+   "rebuilt_sha256": "31be4b9d597924d9ab3b75e98e03db5ba537a933a611a3fac1a39a2a0c8caf6d",
+   "match": true,
+   "seconds": 61
+  },
+  {
+   "id": "tod_r35",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.35",
+   "recorded_sha256": "ba142167923ef1a598953293a10969faf91e94200014bc4127d9acb3f53a9782",
+   "rebuilt_sha256": "ba142167923ef1a598953293a10969faf91e94200014bc4127d9acb3f53a9782",
+   "match": true,
+   "seconds": 60
+  },
+  {
+   "id": "tod_r65",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.65",
+   "recorded_sha256": "2b26bc7053333b8ccc5746f4711c4305c82ef20b2131e5fb98ab990c0eda4196",
+   "rebuilt_sha256": "2b26bc7053333b8ccc5746f4711c4305c82ef20b2131e5fb98ab990c0eda4196",
+   "match": true,
+   "seconds": 60
+  },
+  {
+   "id": "adu_min_500",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=500",
+   "recorded_sha256": "cefe7c39a4479856dc1e699256a8c9a5726002e4afd1029f0f61c13b09c7a4cd",
+   "rebuilt_sha256": "cefe7c39a4479856dc1e699256a8c9a5726002e4afd1029f0f61c13b09c7a4cd",
+   "match": true,
+   "seconds": 79
+  },
+  {
+   "id": "adu_min_900",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=900",
+   "recorded_sha256": "c1fc486176b7c32e71a6fea9aed14c6586bb78b805a2e6648db8fe6b7547cbd2",
+   "rebuilt_sha256": "c1fc486176b7c32e71a6fea9aed14c6586bb78b805a2e6648db8fe6b7547cbd2",
+   "match": true,
+   "seconds": 77
+  }
+ ]
+}

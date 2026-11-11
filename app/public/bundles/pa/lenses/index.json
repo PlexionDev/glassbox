@@ -1,0 +1,107 @@
+{
+ "schema_version": "f5-lenses-1",
+ "fixture": false,
+ "register": "lenses-thresholds-v1",
+ "package_version": "0.6.0",
+ "money_builder_basis": "fallback",
+ "results": {
+  "hb2186": {
+   "label": "HB 2186",
+   "settings": [
+    "official",
+    "official_sb1346",
+    "adu_min_400",
+    "adu_min_800",
+    "adu_min_1000",
+    "adu_reach_out_noclock",
+    "adu_min_500",
+    "adu_min_900"
+   ]
+  },
+  "sb1346": {
+   "label": "SB 1346",
+   "settings": [
+    "official",
+    "official_hb2186",
+    "adu_min_400",
+    "adu_min_800",
+    "adu_min_1000",
+    "adu_reach_out_noclock",
+    "adu_min_500",
+    "adu_min_900"
+   ]
+  },
+  "hb2185": {
+   "label": "HB 2185",
+   "settings": [
+    "official",
+    "official_current",
+    "mm_u2_required",
+    "mm_u3_required",
+    "mm_u4_required",
+    "mm_u5_required",
+    "mm_u2_market",
+    "mm_u3_market",
+    "mm_u5_market",
+    "mm_u6_market"
+   ]
+  },
+  "hb2155": {
+   "label": "HB 2155",
+   "settings": [
+    "official"
+   ]
+  },
+  "middle": {
+   "label": "Missing-middle benchmark",
+   "settings": [
+    "official",
+    "official_hb2185",
+    "mm_u2_required",
+    "mm_u3_required",
+    "mm_u4_required",
+    "mm_u5_required",
+    "mm_u2_market",
+    "mm_u3_market",
+    "mm_u5_market",
+    "mm_u6_market"
+   ]
+  },
+  "tod": {
+   "label": "Transit-area benchmark",
+   "settings": [
+    "official",
+    "tod_r25",
+    "tod_r75",
+    "tod_r35",
+    "tod_r65"
+   ]
+  },
+  "fees": {
+   "label": "Fee benchmark",
+   "settings": [
+    "official",
+    "fee_cut_10",
+    "fee_cut_25",
+    "fee_cut_75",
+    "fee_cut_100",
+    "fee_cut_40",
+    "fee_cut_60",
+    "fee_cut_90"
+   ]
+  },
+  "fees_documented": {
+   "label": "Documented-fee companion",
+   "settings": [
+    "official",
+    "fee_cut_10",
+    "fee_cut_25",
+    "fee_cut_75",
+    "fee_cut_100",
+    "fee_cut_40",
+    "fee_cut_60",
+    "fee_cut_90"
+   ]
+  }
+ }
+}

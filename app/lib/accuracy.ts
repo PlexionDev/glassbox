@@ -112,6 +112,9 @@ export function caseName(id: string): string {
     raleigh_missing_middle_2021: "Raleigh missing middle, 2021", grand_rapids_housing_now_2018: "Grand Rapids Housing NOW!, 2018",
     dc_zr16_adu_2016: "Washington, DC ADUs, 2016", vt_act179_2020: "Vermont Act 179, 2020", ut_hb82_2021: "Utah HB 82, 2021",
     tucson_casitas_2022: "Tucson casitas, 2022", saint_paul_parking_2021: "Saint Paul parking, 2021", fl_impact_fee_caps_2021: "Florida impact fee caps, 2021",
+    // coordinator ruling after D-396: no experiment codes on screen; plain names (the codes stay in the sources view)
+    "E-188": "the county baseline range check", "E-189": "the 2026 county permit check", "E-191": "the missing-middle uptake refit",
+    "E-192": "the lot room check", "E-193": "the builder test",
   };
   return m[id] ?? id.replace(/_/g, " ");
 }

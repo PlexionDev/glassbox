@@ -1,4 +1,4 @@
-// D-396 (coordinator): no decision code (a D-number) is shown to staff anywhere on screen; the sources view keeps them.
+// D-396 (coordinator): no decision or experiment code (a D- or E-number) is shown to staff anywhere on screen; the sources view keeps them.
 // Checked here on every string the screens build from the shipped bundles and the libraries (the funnel for every
 // county, district and the state, a sample of municipalities, every bill; the levers; the shared notes; the bundle
 // sentences the chamber, map, states and compare pages show through plainCodes), and on the text written into the
@@ -8,6 +8,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { CYCLE_BIAS, ECONOMY_FRAMING } from "../../app/lib/answers.ts";
+import { caseName } from "../../app/lib/accuracy.ts";
 import { areaPath, funnelView, type AreaKind, type FunnelArea, type FunnelIndex, type PencilsArea, type PencilsIndex } from "../../app/lib/funnel.ts";
 import { LEVER_GROUPS, OPT_DISTRICT_NOTE, OPT_SHARE_DEFINITION } from "../../app/lib/levers.ts";
 import { SAME_AS_TYPICAL_NOTE } from "../../app/lib/market.ts";
@@ -18,7 +19,8 @@ import type { PolicyId } from "../../app/lib/workspace.ts";
 const ROOT = join(import.meta.dirname, "..", "..");
 const PUB = join(ROOT, "app", "public", "bundles");
 const J = (p: string) => JSON.parse(readFileSync(p, "utf8")) as unknown;
-const D = /\bD-\d{2,4}[a-z]?\b/;
+// coordinator ruling after D-396: no D- or E- code on screen at all
+const D = /\b[DE]-\d{2,4}[a-z]?\b/;
 const clean = (where: string, s: string | null | undefined) => { if (s) assert.doesNotMatch(s, D, `${where}: ${s}`); };
 
 test("the funnel for every county, district and the state (and a sample of municipalities) shows no decision code", () => {
@@ -49,6 +51,7 @@ test("the funnel for every county, district and the state (and a sample of munic
 
 test("levers, shared notes and the bundle sentences the pages show carry no decision code", () => {
   for (const d of LEVER_GROUPS) for (const x of [d.label, d.plain, d.caveat, d.source, d.evidence, (d as { why?: string }).why]) clean(`lever ${d.id}`, x);
+  for (const id of ["E-188", "E-189", "E-191", "E-192", "E-193"]) clean("accuracy row", caseName(id));
   for (const x of [OPT_SHARE_DEFINITION, OPT_DISTRICT_NOTE, SAME_AS_TYPICAL_NOTE, CYCLE_BIAS, ECONOMY_FRAMING, plainCodes(E191_NOTE)]) clean("note", x);
   for (const st of ["pa", "nh", "ks", "ok", "in"]) {
     const m = J(join(PUB, st, "districts/manifest.json")) as { note?: string; ranges?: { label: string; sum_note?: string }; not_assessed?: { measure: string; reason: string }[]; differences?: { method: string }[] };

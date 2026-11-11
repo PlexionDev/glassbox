@@ -1,8 +1,8 @@
 /**
  * The policy panel's levers (docs/GLASSBOX-DASHBOARD-SPEC.md Sections 7 and 12; Phase F). For the policy in the question
  * bar: its live levers (sliders and choices) with the official setting and its source; every other lever in the spec,
- * marked "coming later" with the reason and whether it needs a model change; the options shown to increase likely homes,
- * each "not yet available". A changed setting is "your assumptions": the panel lists each change (from, to), offers one
+ * with its status (all live). The former options to increase likely homes are candidate future levers
+ * (docs/CANDIDATE-LEVERS.md), not shown. A changed setting is "your assumptions": the panel lists each change (from, to), offers one
  * click back to official, and says how the figure was made: a stored full model run at exactly these settings, or, between
  * two stored runs, a straight-line estimate labelled approximate with its error measured against held-out full runs.
  * "Run full model" gives the exact command for any setting and the nearest stored full runs (this static site has no
@@ -10,7 +10,7 @@
  */
 import { formatCount } from "../../../lib/stats.ts";
 import {
-  LEVER_GROUPS, OPTIONS, OPT_DISTRICT_NOTE, OPT_SHARE_DEFINITION, POLICY_LEVERS, SEPARATE_LINES, commandFor, effectiveSettings, ledger, optOutShareExample, optOutView, separateLines, settingText,
+  LEVER_GROUPS, OPT_DISTRICT_NOTE, OPT_SHARE_DEFINITION, POLICY_LEVERS, SEPARATE_LINES, commandFor, effectiveSettings, ledger, optOutShareExample, optOutView, separateLines, settingText,
   type LeverId, type LeversFile, type Resolved, type Settings,
 } from "../../../lib/levers.ts";
 import type { Geo, PolicyId } from "../../../lib/workspace.ts";
@@ -125,7 +125,7 @@ export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, re
         </fieldset>
       )}
       <details className="ws-table ws-lever-all">
-        <summary>All levers ({LEVER_GROUPS.filter((d) => d.status === "live").length} live, {LEVER_GROUPS.filter((d) => d.status !== "live").length} coming later)</summary>
+        <summary>{LEVER_GROUPS.every((d) => d.status === "live") ? `All ${LEVER_GROUPS.length} levers live` : `All levers (${LEVER_GROUPS.filter((d) => d.status === "live").length} live)`}</summary>
         {(["What's allowed", "Costs and requirements", "Where it applies", "Process"] as const).map((g) => (
           <div key={g}>
             <h4 className="ws-h4">{g}</h4>
@@ -139,12 +139,6 @@ export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, re
             </ul>
           </div>
         ))}
-      </details>
-      <details className="ws-table ws-options">
-        <summary>Options shown to increase likely homes ({OPTIONS.length}, not yet available)</summary>
-        <ul className="ws-lever-list">
-          {OPTIONS.map((o) => <li key={o.id} data-option-status={o.status}><strong>{o.label}</strong> <span className="ws-chip ws-chip-later">not yet available</span><span className="ws-note"> {o.plain} Evidence: {o.evidence}. Cost: {o.cost}. {o.why}</span></li>)}
-        </ul>
       </details>
       <PanelSources panel="levers" lines={[
         `Levers: app/lib/levers.ts; stored runs: bundles/pa/levers.json (${Object.keys(f.runs).length} full runs on the live path at ${f.draws} draws; ${f.held_out.length} held out to measure the straight-line error)`,

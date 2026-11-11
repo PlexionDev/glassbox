@@ -121,7 +121,7 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
                   <tr key={r.id} className={r.id === selId ? "ws-rank-sel" : undefined} aria-current={r.id === selId ? "true" : undefined}>
                     <td>{r.value === null ? "" : i + 1}</td>
                     <th scope="row"><button type="button" className="ws-linkish" onClick={() => onPickArea(r.id)}>{r.name}</button></th>
-                    <td title={r.src}>{r.reach === "uncertain" ? <span className="ws-na" data-reach="uncertain">{UNCERTAIN_REACH}</span> : r.value === null ? <span className="ws-na">{NOT_AVAILABLE}</span> : r.reached === false ? "0 (not reached)" : fmt(r.value)}</td>
+                    <td title={r.src}>{r.reach === "uncertain" ? <span className="ws-na" data-reach="uncertain">{UNCERTAIN_REACH}</span> : r.value === null ? <span className="ws-na">{r.label ?? NOT_AVAILABLE}</span> : r.reached === false ? "0 (not reached)" : fmt(r.value)}</td>
                     <td title={r.note ?? r.cite}>{r.q ? `${formatCount(r.q[0])} to ${formatCount(r.q[2])}` : <span className="ws-na">{r.value === null ? r.note ?? NOT_AVAILABLE : "no range"}</span>}</td>
                   </tr>
                 ))}

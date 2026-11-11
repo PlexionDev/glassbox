@@ -288,7 +288,8 @@ test("ruling 4: unless the Pencils test passed with its record, the observed mea
         assert.ok(!JSON.stringify(st).includes(STAGE_TEXT.pencils.label), "the modelled label shows");
         assert.ok(!/80% range/.test(st.headline), "a modelled range shows");
         assert.match(st.headline, new RegExp(`${s.pi.observed.first_year} to ${s.pi.observed.last_year}`));
-        assert.ok(st.notes.some((n) => n.text.includes(`(${s.pi.registration}) has not passed`)), "the registration id is read from the index");
+        // coordinator ruling after D-396: the test is named in plain words on screen ("the builder test"); its code stays in the sources view
+        assert.ok(st.notes.some((n) => n.text.includes("(the builder test)") && !/\bE-\d/.test(n.text) && /#\/registration$/.test(n.src ?? "")), "the registration is named in plain words, its pointer kept");
       }
       if (pa.modelled?.bills.hb2186) {
         const st = view(passed(s.pi));
@@ -355,6 +356,9 @@ test("the lenses: five per result, each coloured or limited with its named basis
           if (l.outcome === "limited") assert.ok(l.basis);
           for (const c of l.checks) if (!c.used) assert.ok(c.reason && c.reason.length > 10, `${c.id}: no reason`);
         }
+        // lane L item 1: the label renders once, never "limited (limited: ...)"
+        for (const l of v.lenses) assert.doesNotMatch(l.text, /limited \(limited/, l.name);
+        if (s.li.money_builder_basis === "fallback") for (const l of v.lenses.filter((x) => x.id === "money" || x.id === "builder")) if (l.outcome === "limited") assert.equal(l.text, "limited: does not test whether the building pays");
         if (s.li.money_builder_basis === "fallback") for (const l of v.lenses.filter((x) => x.id === "money" || x.id === "builder")) assert.equal(l.basis, "limited: does not test whether the building pays");
       }
     }

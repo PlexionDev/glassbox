@@ -4,9 +4,9 @@
  *
  * What: LEVER_GROUPS lists every lever the spec names, each with what it does in plain words, its official setting and
  *       source, how well tested it is, and its status: "live" (stored full runs exist, app/public/bundles/pa/levers.json),
- *       or "coming later" with the reason and whether it needs a model change. OPTIONS lists the "options shown to
- *       increase likely homes"; none has a response estimate from published evidence in the model yet, so each reads
- *       "not yet available". resolveLevers turns a policy and the user's settings into:
+ *       or "coming later" with the reason and whether it needs a model change (every lever is now live). The former
+ *       "options shown to increase likely homes" are candidate future levers (docs/CANDIDATE-LEVERS.md), not on screen.
+ *       resolveLevers turns a policy and the user's settings into:
  *         - official: nothing changed; the published figures (workspace.json) stand;
  *         - exact: a stored full run at exactly these settings (your assumptions);
  *         - approximate: a setting between two stored full runs; the straight line between them for the five-year
@@ -301,15 +301,9 @@ export const LEVER_GROUPS: LeverDef[] = [
     source: "A user setting (register range 0 to 8%, central 2%)", evidence: `${ASSUMPTION_DRIVEN}` },
 ];
 
-export interface OptionDef { id: string; label: string; plain: string; status: "not yet available"; why: string; evidence: string; cost: string }
-const NO_ESTIMATE = "No response estimate from published evidence and no real program cost are in the model yet.";
-/** Options shown to increase likely homes (spec Section 7): none is estimated yet. */
-export const OPTIONS: OptionDef[] = [
-  { id: "adu_grants", label: "Homeowner ADU grants or low-interest loans", plain: "Public money that lowers what an owner pays to build an ADU.", status: "not yet available", why: NO_ESTIMATE, evidence: "not yet available", cost: "not yet available" },
-  { id: "tax_abatement", label: "Tax abatements", plain: "Lower property taxes on new homes for a set period (for example LERTA in Pennsylvania).", status: "not yet available", why: NO_ESTIMATE, evidence: "not yet available", cost: "not yet available" },
-  { id: "residential_code", label: "3 and 4 unit buildings under the residential code", plain: "Build small multi-home buildings under the house code instead of the commercial code.", status: "not yet available", why: NO_ESTIMATE, evidence: "not yet available", cost: "not yet available" },
-  { id: "preapproved_plans", label: "Pre-approved plans", plain: "Ready-made building plans a town approves in advance.", status: "not yet available", why: NO_ESTIMATE, evidence: "not yet available", cost: "not yet available" },
-];
+/* Coordinator ruling after D-396: the four options once listed as "not yet available" (ADU grants or loans, tax
+   abatements, 3 and 4 unit buildings under the residential code, pre-approved plans) are not on screen; they are recorded
+   as candidate future levers, with what each would need, in docs/CANDIDATE-LEVERS.md. */
 
 // ---------------------------------------------------------------- settings, the address and the ledger
 

@@ -5,8 +5,8 @@
  * What: sentences assembled from stored figures only (each P10, P50, P90 as read; formatCount adds the thousands
  *       separator). Where the freeze-5 funnel and lens bundles are in the build (D-392), the workspace shows their
  *       stages and lenses (lib/funnel.ts funnelView, lensView) and the story's first line reads the homes the bill
- *       allows (D-395: the legacy funnel stages are removed); lensItems below is the lens fallback used only while
- *       the lens bundles are absent. A stage or part the model does not output says "not available"; an option with no evidence-based
+ *       allows (D-395: the legacy funnel stages are removed; D-397: the legacy lens strip is removed, the lenses read
+ *       bundles/pa/lenses). A stage or part the model does not output says "not available"; an option with no evidence-based
  *       estimate says "not yet available". Neutral wording: results describe likely homes, never a vote.
  * Inputs/outputs: plain values; no I/O.
  */
@@ -108,9 +108,12 @@ export const UNIFORM_NOTE = "Places differ here because of their lots, size and 
 export const MIDDLE_WHY_NOTE = "For missing middle, the share of projects that pay is used only relative to Portland: the figure is Portland's observed rate, scaled by each county's share of projects that pay compared with Portland's. On their own, no small multi-home building (two to four homes) clears the return hurdle in any Pennsylvania county, so the figure does not mean that such buildings pay off there.";
 
 /** The three-part story (Section 8.3): only figures that exist; the rest is marked. */
-export function storyLines(o: { policy: string | null; lotsText: string | null; built: Q | null; area: string; kind: ResultKind; allowed?: string | null }): string[] {
+export function storyLines(o: { policy: string | null; lotsText: string | null; built: Q | null; area: string; kind: ResultKind; allowed?: string | null; mechanism?: string | null }): string[] {
   if (!o.policy) return ["Choose a policy to see its story."];
-  const one = o.allowed ? `Homes ${o.policy} allows in ${o.area}: ${o.allowed}.` : o.lotsText
+  // inventory item 7: a fee or parking policy changes costs, not which lots allow homes
+  const one = o.allowed ? `Homes ${o.policy} allows in ${o.area}: ${o.allowed}.`
+    : o.mechanism === "fees" || o.mechanism === "parking" ? `${o.policy} changes what a home costs to build, not which lots allow homes, so it unlocks no lots of its own in ${o.area}.`
+    : o.lotsText
     ? `${o.policy} applies to ${o.lotsText} in ${o.area}. How many homes the law allows on them is not a separate output of the model.`
     : `${o.policy}: the lots it unlocks in ${o.area} are not available as a separate figure.`;
   const two = o.built
@@ -128,14 +131,3 @@ export const LENS_READS: Record<string, string> = {
   Site: "its land test reads lot size only; slope, wetland and flood are not tested for whether a lot can be built on",
   Market: "reads demand (absorption, vacancy, homes against households); it has no test of price against cost",
 };
-export function lensItems(c: Choice | null): { lenses: Lens[]; bottleneck: string } | null {
-  if (!c?.lenses) return null;
-  const lenses = c.lenses.strip.split(/\s*·\s*/).map((part) => {
-    const [name, ...rest] = part.trim().split(" ");
-    const outcome = rest.join(" ");
-    const col = Object.keys(COLOR).find((k) => outcome.startsWith(k));
-    const plain = col ? `${COLOR[col]}${/\((.+)\)/.test(outcome) ? ` (${/\((.+)\)/.exec(outcome)![1]})` : ""}` : /uncolored/.test(outcome) ? "not graded yet (interim)" : outcome;
-    return { name: name!, outcome, plain, ...(LENS_READS[name!] ? { reads: LENS_READS[name!] } : {}) };
-  });
-  return { lenses, bottleneck: plainCodes(c.lenses.bottleneck) };
-}

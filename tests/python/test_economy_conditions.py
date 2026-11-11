@@ -94,8 +94,13 @@ def test_stress_label_is_the_same_everywhere():
     label = E.STRESS_LABEL
     assert label in E.INCREMENTS
     assert json.loads((ROOT / "validation/economy_conditions.json").read_text())["increments"] == E.INCREMENTS
-    for doc in ("cli/run.ts", "docs/DECISIONS.md", "docs/MODEL_AND_ASSUMPTIONS.md", "app/src/components/GuidedAnswer.tsx", "CLAUDE.md"):
+    for doc in ("cli/run.ts", "docs/DECISIONS.md", "docs/MODEL_AND_ASSUMPTIONS.md", "CLAUDE.md"):
         assert label in (ROOT / doc).read_text() or label[0].upper() + label[1:] in (ROOT / doc).read_text(), doc
+    # coordinator ruling after D-396: on screen the label carries no experiment code (the sources view keeps E-043)
+    import re
+    shown = re.sub(r" \((?:E|D)-\d{3}[a-z]?\)", "", label)
+    ui = (ROOT / "app/src/components/GuidedAnswer.tsx").read_text()
+    assert shown in ui or shown[0].upper() + shown[1:] in ui
 
 
 def test_e135_runs_record_masks_the_no_inspection_states():
