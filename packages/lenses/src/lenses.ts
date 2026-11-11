@@ -16,10 +16,20 @@
 
 import type { Check, Color, Register } from "./thresholds.ts";
 
-export type View = "colored" | "interim_likely_understated" | "interim_uncolored" | "not_assessed" | "not_colored" | "no_input" | "not_applicable";
+export type View = "colored" | "interim_likely_understated" | "interim_uncolored" | "not_assessed" | "not_colored" | "no_input" | "not_applicable" | "not_used";
 export const INTERIM_LABEL = "interim, likely understated";
 /** A check in a lens on interim basis (Money, Builder until the developer-choice layer is adopted): never colored. */
 export const INTERIM_UNCOLORED = "interim, uncolored";
+/**
+ * The pre-declared fallback for Money and Builder (F5-FUNNEL-PLAN.md section 3.4, fixed before the building-economics
+ * layer was tested): when the layer has not passed, the two lenses are colored only from the checks that do not need
+ * it, and read "limited" with this label. The other checks of the two lenses are listed as not used, with the reason.
+ */
+export const FALLBACK_LABEL = "limited: does not test whether the building pays";
+export const FALLBACK_CHECKS: ReadonlySet<string> = new Set(["money.buyer_affordability", "money.subsidy_layers", "builder.value_gap", "builder.capacity"]);
+export const LAYER_REASON = "Needs the building-economics layer (the building's own rent, cost and loan terms), which has not passed its registered test, so it does not set the colour.";
+/** Money and Builder basis: "interim" (the package's default since D-237) or "fallback" (plan section 3.4). */
+export interface ReviewOptions { moneyBuilder?: "interim" | "fallback" }
 export interface Product { label: string; homes_per_building: number; replaces_a_home: boolean; residential_code: boolean; lot_reference: string }
 export interface Block { id: string; run: string; block: string; kind: "scenario" | "bill" | "lever"; label: string; product: string; bill?: string;
   /** The scenario's own parking requirement where it sets one (results.json); otherwise rules.parking reads current law. */
@@ -231,6 +241,12 @@ function uncolor(e: Entry): Entry {
   return { ...rest, view: "interim_uncolored", color: null, reason: `${INTERIM_UNCOLORED}: interim basis until the developer-choice layer is adopted${v}` };
 }
 
+/** Fallback basis (plan section 3.4): a Money or Builder check that needs the building-economics layer sets no color. */
+function notUsed(e: Entry): Entry {
+  const { rollup: _r, ...rest } = e;
+  return { ...rest, view: "not_used", color: null, reason: LAYER_REASON };
+}
+
 function lensStatus(entries: Entry[]): LensResult["status"] {
   const colored = entries.filter((e) => e.view === "colored" && e.color);
   if (colored.length) return colored.reduce((w, e) => (RANK[e.color!] > RANK[w] ? e.color! : w), "green" as Color);
@@ -243,7 +259,8 @@ const applies = (c: Check, kinds: string[]) => c.applies_to.some((k) => kinds.in
 const unassessed = (c: Check) => c.rule.kind === "not_assessed" || c.inputs.every((i) => i.startsWith("turbo:"));
 
 /** Every result for one block: the state, each county, each district (lower and upper chambers). */
-export function reviewLenses(run: Doc, law: LawDocs, reg: Register, block: Block, products: Record<string, Product>, subsidies: Subsidy[] = [], stock: Doc | null = null): Result[] {
+export function reviewLenses(run: Doc, law: LawDocs, reg: Register, block: Block, products: Record<string, Product>, subsidies: Subsidy[] = [], stock: Doc | null = null, opts: ReviewOptions = {}): Result[] {
+  const fallback = opts.moneyBuilder === "fallback";
   const P = params(reg);
   const prod = products[block.product];
   if (!prod) throw new Error(`${block.id}: unknown product ${block.product}`);
@@ -259,7 +276,7 @@ export function reviewLenses(run: Doc, law: LawDocs, reg: Register, block: Block
   const lrCovers = [...idx["lr"]!.values()].some((x) => x && typeof x === "object" && block.block in x);
   const noLR = (c: Check) => entry(c, null, {}, " (the run's long-range block does not cover this block)");
   const lawLimited = !law.reach && !law.loopholes;
-  const basis = (lensId: string) => lensId === "money" || lensId === "builder" ? "interim basis"
+  const basis = (lensId: string) => lensId === "money" || lensId === "builder" ? (fallback ? "limited" : "interim basis")
     : lensId === "rules" && (lawLimited || (block.bill && !law.loopholes?.findings?.[block.bill])) ? "limited" : lensId === "market" && !lrCovers ? "limited" : "full";
   const perCounty = new Map<string, Map<string, Entry>>(); // check id -> geoid -> entry
   for (const lens of reg.lenses) for (const c of lens.checks) if (c.level === "county" && !unassessed(c)) {
@@ -270,7 +287,8 @@ export function reviewLenses(run: Doc, law: LawDocs, reg: Register, block: Block
   const build = (kinds: string[], countyEntry: (c: Check) => Entry, resultLevel: (c: Check) => Entry) =>
     reg.lenses.map((lens) => {
       const raw = lens.checks.map((c) => !applies(c, kinds) ? NOT_APPLICABLE(c) : unassessed(c) ? NOT_ASSESSED(c) : LR_CHECKS.has(c.id) && !lrCovers ? noLR(c) : c.level === "county" ? countyEntry(c) : resultLevel(c));
-      const checks = basis(lens.id) === "interim basis" ? raw.map(uncolor) : raw;
+      const checks = basis(lens.id) === "interim basis" ? raw.map(uncolor)
+        : fallback && (lens.id === "money" || lens.id === "builder") ? raw.map((e) => (FALLBACK_CHECKS.has(e.id) || e.view === "not_applicable" ? e : notUsed(e))) : raw;
       return { id: lens.id, name: lens.name, status: lensStatus(checks), basis: basis(lens.id), checks };
     });
   const stateKinds = block.kind === "scenario" ? ["state", "scenario"] : [block.kind];

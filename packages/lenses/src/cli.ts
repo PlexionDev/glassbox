@@ -6,6 +6,9 @@
  *         node packages/lenses/src/cli.ts thresholds-check     checks thresholds.yaml (exit 1 on any problem)
  *         node packages/lenses/src/cli.ts thresholds-md [--out <file>]   writes the readable register (default docs/LENSES-THRESHOLDS.md)
  *         node packages/lenses/src/cli.ts status               package version and whether the model and law package are present
+ *         node packages/lenses/src/cli.ts f5-bundle [--runs-dir outputs/levers] [--out-dir app/public/bundles/pa/lenses] [--check]
+ *           the freeze-5 lens bundle (src/f5.ts) from the stored lever runs; --check recomputes and compares with the
+ *           files on disk, writing nothing (exit 1 on any difference)
  *         node packages/lenses/src/cli.ts compute [--state 42|33] [--out-dir outputs/lenses]
  *           all five lenses for every result block in results.json (the state, each county and district), from the
  *           published full runs and law outputs it names -> outputs/lenses/<abbr>.json
@@ -13,7 +16,7 @@
  */
 
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -24,6 +27,7 @@ import { INTERIM_LABEL, INTERIM_UNCOLORED, marketDiagnostic, reviewLenses, type 
 import { findBottleneck, reviewBottleneck, type Bottleneck, type ChangesMap, type Lever } from "./bottleneck.ts";
 import { publicImpact, validateNumbers, type Impact } from "./impact.ts";
 import { consistency, fragility, sensitivity, validationMarkdown } from "./validate.ts";
+import { buildF5, f5Inputs, serialize } from "./f5.ts";
 
 const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(PKG, "../..");
@@ -144,7 +148,7 @@ export function loadMarketStock(root: string, rel: string | undefined): { doc: R
 
 export function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
-  const { values } = parseArgs({ args: rest, options: { run: { type: "string" }, "law-reach": { type: "string" }, "law-loopholes": { type: "string" }, "law-durability": { type: "string" }, out: { type: "string" }, root: { type: "string" }, state: { type: "string" }, "out-dir": { type: "string" }, results: { type: "string" }, publish: { type: "boolean" }, "runs-dir": { type: "string" }, "run-market-rule": { type: "boolean" } } });
+  const { values } = parseArgs({ args: rest, options: { run: { type: "string" }, "law-reach": { type: "string" }, "law-loopholes": { type: "string" }, "law-durability": { type: "string" }, out: { type: "string" }, root: { type: "string" }, state: { type: "string" }, "out-dir": { type: "string" }, results: { type: "string" }, publish: { type: "boolean" }, "runs-dir": { type: "string" }, "run-market-rule": { type: "boolean" }, check: { type: "boolean" } } });
   const root = resolve(values.root ?? ROOT);
   if (cmd === "inputs") {
     if (!values.run) { console.error("inputs: --run <run file> is required"); return 2; }
@@ -328,6 +332,29 @@ export function main(argv: string[]): number {
     writeFileSync(join(outDir, "validation.json"), JSON.stringify(report, null, 1) + "\n");
     writeFileSync(resolve(values.out ?? join(root, "docs/LENSES-VALIDATION.md")), validationMarkdown(report));
     console.log(`validation: ${base.length} results; recompute identical: ${recompute_identical}; green with a red check: ${cons.green_with_red_check.length}; Money green with interim coverage below 1: ${cons.money_green_dscr_below_1.length}; Builder green with interim margin below 0: ${cons.builder_green_margin_below_0.length}; sanity ${sanity.map((s) => s.outcome).join(", ")}; ${sens.variants.length} sensitivity variants`);
+    return 0;
+  }
+  if (cmd === "f5-bundle") {
+    const runsDir = resolve(values["runs-dir"] ?? join(root, "outputs/levers"));
+    const outDir = resolve(values["out-dir"] ?? join(root, "app/public/bundles/pa/lenses"));
+    const t0 = Date.now();
+    const b = buildF5(f5Inputs(root, runsDir, loadRegister(), leverSubsidies(root)));
+    const files = serialize(b);
+    if (values.check) {
+      const bad = [...files].filter(([k, v]) => !existsSync(join(outDir, k)) || readFileSync(join(outDir, k), "utf8") !== v).map(([k]) => k);
+      console.log(bad.length ? `f5-bundle: ${bad.length} of ${files.size} files differ (first: ${bad.slice(0, 5).join(", ")})` : `f5-bundle: all ${files.size} files recompute identically`);
+      return bad.length ? 1 : 0;
+    }
+    for (const k of ["state", "county", "house", "senate", "municipality"]) rmSync(join(outDir, k), { recursive: true, force: true });
+    let bytes = 0;
+    for (const [k, v] of files) { mkdirSync(dirname(join(outDir, k)), { recursive: true }); writeFileSync(join(outDir, k), v); bytes += Buffer.byteLength(v); }
+    writeFileSync(join(PKG, "f5-record.json"), JSON.stringify({ ...b.record, files: files.size, bytes }, null, 1) + "\n");
+    console.log(`f5-bundle: ${files.size} files, ${(bytes / 1e6).toFixed(1)} MB, ${b.record.results} results, ${b.record.fragility_variants} fragility variants, ${((Date.now() - t0) / 1000).toFixed(0)} s -> ${outDir}`);
+    const st = b.files.get("state/42.json")!;
+    for (const [pid, r] of Object.entries(st.results as Record<string, { settings: Record<string, { strip: { lens: string; outcome: string; fragile: boolean }[]; bottleneck: { text: string } }> }>)) {
+      const o = r.settings["official"]!;
+      console.log(`  ${pid}: ${o.strip.map((x) => `${x.lens} ${x.outcome}${x.fragile ? " (fragile)" : ""}`).join(", ")}. ${o.bottleneck.text}`);
+    }
     return 0;
   }
   if (cmd === "unmasked-states") {

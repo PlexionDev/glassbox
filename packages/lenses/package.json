@@ -1,6 +1,6 @@
 {
   "name": "glassbox-lenses",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "Glassbox Five Lenses review (LENSES-MOTOR-BUILD.md): Rules, Site, Market, Money and Builder checks over published model and law-package outputs. Separate from the forecasting model and the law package; reads only their published outputs through documented schemas and never changes a model number.",
   "license": "Apache-2.0",

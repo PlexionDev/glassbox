@@ -2,6 +2,19 @@
 
 The lenses package has its own version, independent of the forecasting model and the law package (LENSES-MOTOR-BUILD.md §4).
 
+## 0.6.0 (2026-11-11): the freeze-5 lens bundle (F5-FUNNEL-PLAN.md section 3; lane L)
+
+No threshold, line, parameter or band of the register changed (lenses-thresholds-v1).
+
+- **Checks, written before any result (tests/f5.test.ts):**
+  - L1: the bundle recomputes identically from the same stored runs (`f5-bundle --check`, and the test when outputs/levers holds the runs).
+  - L2: no lens green with a red check; Money never green with a used debt coverage below 1; Builder never green with a used margin below 0; on the fallback basis neither figure is used.
+  - L3: every area of the funnel index has a file; every state, county and district file holds every policy and setting of the index, every municipal file each bill at its official setting; five lenses per result, each colored or "limited" with its named basis; no shipped lens file holds "interim", "uncolored" or "not assessed" (nor another screen-banned phrase, a dash, a banned word or a decision code).
+  - L4: every figure is anchored: its source names the file and JSON Pointers it was read from, every pointer resolves, and the anchor gives the figure.
+- **Fallback for Money and Builder (plan 3.4, coordinator ruling: the Pencils test did not pass):** `reviewLenses(..., { moneyBuilder: "fallback" })` colors the two lenses only from `money.buyer_affordability`, `money.subsidy_layers` (context, no color in the register), `builder.value_gap` and `builder.capacity`, basis "limited: does not test whether the building pays"; the layer checks are listed as not used, with the reason. The default stays the interim basis, so the published state documents are unchanged.
+- **`market.five_year_balance`:** shown as not used with its named basis and reason; the Market lens reads "limited". A stock-plus-flow rebuild (plan 3.3 item 5) needs a sanity rule registered on counties none of whose outcomes was read: the 92 counties held out of the diagnosis are the counties the registered rule was run on (their outcomes were read), and the diagnosis read every other development county by rental vacancy decile, so no such county remains; the rebuild was not made.
+- **`src/f5.ts`, `f5-bundle`:** lenses/index.json and one file per area for every policy and stored setting (see the module header).
+
 ## 0.5.0 addendum — 2026-10-21 (D-256)
 
 - Citation wording only; no threshold or value changed: `lender_spread` (2.0, judgment) now cites, for scale, the model's mortgage spread re-derived from FHFA's National Mortgage Database (2.0 points; D-256). The D-250 note below that no allowed second source was found for it is superseded.
