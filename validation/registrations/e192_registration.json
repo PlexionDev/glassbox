@@ -1,5 +1,5 @@
 {
- "status": "REGISTERED 2026-11-11 on e192/score (D-389, D-390, D-391, D-393, D-394; coordinator rulings of 2026-11-10 and 2026-11-11, after a G-G review that returned NOT CLEARED). Every rule was fixed before any lot-area count of an evidence county was read; nothing scored. The ADU range is on the T_adu basis (test_set.adu_range_amendment); G-E holds the development reading on the truth counties; the code maps (D-393 residential clause) and thresholds are fixed; scoring reads only the live count endpoints and the D-306 Part C copies stay closed (D-394); G-F is the dry run on b56ccb36 (pass, 12 of 12). Scored once, only through pipeline/scoring_unlock.py after a new independent G-G review of the scoring commit; no scoring unlock exists",
+ "status": "DRAFT (R20 scope) 2026-11-11: the second G-G review (of 97f90867) returned NOT CLEARED; lane U/F's code fixes (fixed T_adu in every draw, run_counts errors, bandwidth gate, fetch before the marker check, partial-log commit, dry-run realism) and the registration fixes are being applied; then G-E is retaken, e192/score rebuilt, the dry run rerun on its head and the status set to REGISTERED for a third review. Nothing read or scored; no scoring unlock exists",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.4",
  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
@@ -290,7 +290,8 @@
    }
   ],
   "combine": "protocol v2 combine rule over the gating components and thresholds",
-  "scorer": "tools/f2_score.py (pure function score(); the constants MIN_COUNTIES 10, MIN_PARCELS 100, COVERAGE_MIN 0.6, LOG_RATIO_MAX 0.15, CLASS_MARGIN 0.2, ZERO_FLOOR 1e-6 are this registration's rules)"
+  "scorer": "tools/f2_score.py (pure function score(); the constants MIN_COUNTIES 10, MIN_PARCELS 100, COVERAGE_MIN 0.6, LOG_RATIO_MAX 0.15, CLASS_MARGIN 0.2, ZERO_FLOOR 1e-6 are this registration's rules)",
+  "independence_note": "all 37 first-set counties are in one state, read from one statewide layer (MnGeo plan_parcels_open) at one vintage, so their measurement and coding errors are correlated; the 0.6 coverage bar's reading (a lower coverage has under 4% chance at n = 10 if the true rate is 0.8) assumes independent counties and is weaker here. Disclosed with the result; the bar is not changed (second G-G review, 2026-11-11)"
  },
  "fail_path": "if F2 fails: the Fits room step is not shown as checked on fresh evidence; it is rebuilt only for reasons from data or published evidence (a lot-area source, a documented method error), never from the first set's counts, which are not inspected beyond the registered report; the rebuilt step is registered fresh and checked once on the second set (North Carolina, 50 counties, fixed now; Nebraska removed on its terms); a host refusal or unclear terms is handled by test_set.host_refusal_rule (final for that state)",
  "reader": {

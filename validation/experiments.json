@@ -6908,7 +6908,7 @@
    "date": "2026-11-10",
    "stage": "F5 funnel: Fits lot room on fresh counties (F2; D-389, D-390; coordinator 2026-11-10)",
    "title": "F2: the Fits stage's lot-room share against measured parcel lot areas in counties never used for lot room",
-   "hypothesis": "The Fits room step (the freeze-3.3 lot-room share with the bill thresholds and setback factor g, official settings) covers the measured share of single-family parcels at or above each bill's room threshold in counties whose lot areas have never been read (first set: the 37 Minnesota counties of the unseen pool, chosen by seeded state hash).",
+   "hypothesis": "The Fits room step covers the measured share of single-family parcels at or above each bill's room threshold in counties whose lot areas have never been read: the ADU range is the share of lots at or above a fixed T_adu = 0.14918 acre in every draw, the HB 2185 range the share at or above 0.115 acre, both from the freeze-3.3 room model and class lot-size bins at official settings (validation/accuracy/e192/model_ranges.json, a committed input built on f5). First set: the 37 Minnesota counties of the unseen pool (one state, one layer, one vintage), chosen by seeded state hash; North Carolina for the fail path.",
    "role": "test",
    "change": "",
    "decisions": "D-389, D-390, D-391, D-393, D-394",
@@ -6918,7 +6918,7 @@
    "protocol": "validation/protocol_v2.json",
    "registration": "validation/registrations/e192_registration.json",
    "decision": "pending",
-   "registration_sha256": "5a732e9fc186f15363b35c604c4c5984a293b5c40d3c4468262fecd5eabe8fe6"
+   "registration_sha256": "c5af0e0ba8bbc8e798533d672e11bbbdb48d739e82a5f256e532299c39f7b631"
   },
   {
    "id": "E-193",
