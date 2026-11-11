@@ -12,7 +12,14 @@ SAVED = json.loads((ROOT / "validation/accuracy/e185_split_check.json").read_tex
 
 
 def test_saved_matches_fresh_build():
-    assert SAVED == S.build()
+    fresh = S.build()
+    saved_proto = SAVED["inputs"]["protocol"]
+    if fresh["inputs"]["protocol"]["version"] != saved_proto["version"]:  # D-389: built under 2.3, archived byte for byte
+        import hashlib
+        arch = ROOT / "validation/protocol_archive" / f"protocol_v2_{saved_proto['version']}_{saved_proto['sha256'][:8]}.json"
+        assert hashlib.sha256(arch.read_bytes()).hexdigest() == saved_proto["sha256"]
+        fresh["inputs"]["protocol"] = saved_proto
+    assert SAVED == fresh
 
 
 def test_split_covers_usable_list_once():
@@ -63,7 +70,7 @@ def test_amendment_2_is_pre_score_linked_and_registration_checks_pass():
     assert link["file"] == "validation/accuracy/e185_amendment_2.json"
     assert link["sha256"] == hashlib.sha256(am_path.read_bytes()).hexdigest()
     assert am["registration_sha256"] == hashlib.sha256(reg_path.read_bytes()).hexdigest()
-    assert am["nothing_scored"] and not am["gating_thresholds_changed"] and entry["decision"] == "pending"
+    assert am["nothing_scored"] and not am["gating_thresholds_changed"] and entry["decision"] in ("pending", "closed unscored")  # D-390: closed, never scored
     amended = {**reg, "holdout": am["holdout_as_amended"]}
     proto = P.load_protocol()
     assert P.check_registration(reg) == [] and P.check_registration(amended) == []

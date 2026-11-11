@@ -1,0 +1,883 @@
+{
+ "status": "DRAFT (R20 scope) 2026-11-10, D-389: every rule below is fixed and committed before any 2026 place permit value was read and before any 2026 place file was fetched; nothing scored. Fields added later, each from data other than the 2026 outcome: guards.G-D builder judgment values (from the frozen terms file turbo/assumptions/rebuild_r2r3_v2.yaml), guards.G-E development readings (fit window 2010 to 2024), guards.G-F.dry_run_commit (after the dry run). Only then does status change to REGISTERED; the scoring unlock refuses a draft",
+ "protocol": "validation/protocol_v2.json",
+ "protocol_version": "2.4",
+ "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
+ "experiment": "E-193",
+ "registered": "2026-11-10",
+ "decision": "D-389",
+ "ruling": {
+  "by": "coordinator (lead developer)",
+  "date": "2026-11-10",
+  "text": "Pencils: reroute. Primary evidence becomes the Census BPS monthly place files for January to September 2026 (unseen); origin 2025, inputs published by the end of 2025 only; tranches A and B by seeded hash of state FIPS (seed 20261110) on the same 2026 rows, B opened only if A fails; no third tranche, so if B fails, ruling 4 applies."
+ },
+ "memo": "docs/F5-FUNNEL-PLAN.md section 2.4 (where the plan and this file differ, this file governs)",
+ "title": "Pencils: does the rebuilt builder layer's pencil share add information about where 2 to 4 unit buildings are permitted, January to September 2026",
+ "label": "historical_forecast",
+ "supplied_paths": [],
+ "vintage_label": "strict",
+ "vintage_note": "origin 2025, information date 31 December 2025: permit history from BPS annual place files for 2024 and earlier (2024 posted in 2025); the 2025 annual place files (posted 2026-05-14) are not an input, although the D-389 ruling allows them as already-seen inputs, so that no input is dated after the information date; ACS: the latest 5-year release published by 31 December 2025; BPS county valuation, Treasury and FHFA at their 2025 vintage. The 2025 annual files' identifier fields (state, FIPS place, population) define the universe only; no value column of them is read by this test",
+ "gate": "cross_section",
+ "gate_note": "protocol v2.4 section 6a (D-389): one outcome period, states as clusters; the gating components are cross_section_test.components with gating true, combined by the protocol's combine rule",
+ "scoreboards": [
+  "A"
+ ],
+ "gating": [
+  "A"
+ ],
+ "calibration_gating": true,
+ "candidate": "rebuilt: benchmark plus b4 x logit(S), S the rebuilt layer's pencil share for 2 to 4 unit buildings by place (docs/F5-FUNNEL-PLAN.md section 2.2 item 5), frozen before the unlock",
+ "benchmark": "incumbent: logit P = a + b1 x past share (share of the five years y-6 to y-2 in which the place authorized a 2 to 4 unit building) + b2 x log population growth over the latest five years between ACS releases + b3 x log housing units (place size, D-389 ruling 5)",
+ "test_set": {
+  "design": "cross_section_state_clusters",
+  "outcome": "Census BPS September 2026 year-to-date place files (four regions, {ne,mw,so,we}2609y.txt under https://www2.census.gov/econ/bps/Place/): built = 1 if the place authorized at least one building with 2 units or with 3 to 4 units in January to September 2026; buildings column; imputed block where the file carries one, otherwise the reported block (fixed from Documentation before the marker, recorded in the dry run)",
+  "unit": "place (BPS permit-issuing place with a FIPS place code), one outcome period",
+  "universe": "places with a FIPS place code and population of 5,000 or more in the identifier fields of the 2025 annual place files (identifiers only, read 2026-11-10), present in the September 2026 year-to-date place file (monthly sample; counted at parse from identifiers before any value column)",
+  "exclusions": "Pennsylvania (P1 and G0, seen); counties 27053, 48453, 41051, 48201 (tuning retrocasts), 37183, 37063 (Raleigh case), 26081 (Grand Rapids case) whole; sealed county-years, sealed places, sealed states and masked states dropped unread on identifiers through pipeline/sealed.py and pipeline/district_allocation.py _sealed_places (Spokane County, Montana); dropped before any value column is parsed",
+  "excluded_counties": [
+   "26081",
+   "27053",
+   "37063",
+   "37183",
+   "41051",
+   "48201",
+   "48453"
+  ],
+  "origins": [
+   2025
+  ],
+  "horizon_years": 1,
+  "last_outcome_year": 2026,
+  "rows": 4123,
+  "rows_note": "upper bound from the 2025 identifier fields (4,123 places in 48 states); places absent from the 2026 monthly files are dropped at parse and counted",
+  "state_fips": [
+   "01",
+   "02",
+   "04",
+   "05",
+   "06",
+   "08",
+   "09",
+   "10",
+   "11",
+   "12",
+   "13",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51",
+   "53",
+   "54",
+   "55",
+   "56"
+  ],
+  "groups": {
+   "rural": {
+    "rows": 1462,
+    "clusters": 44
+   },
+   "suburban": {
+    "rows": 1910,
+    "clusters": 44
+   },
+   "urban": {
+    "rows": 751,
+    "clusters": 22
+   }
+  },
+  "tranches": {
+   "A": {
+    "state_fips": [
+     "02",
+     "10",
+     "11",
+     "12",
+     "13",
+     "16",
+     "18",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "25",
+     "26",
+     "32",
+     "33",
+     "35",
+     "37",
+     "38",
+     "40",
+     "41",
+     "47",
+     "48",
+     "49",
+     "50",
+     "53",
+     "54",
+     "55"
+    ],
+    "rows": 1953,
+    "groups": {
+     "rural": {
+      "rows": 726,
+      "clusters": 26
+     },
+     "suburban": {
+      "rows": 1041,
+      "clusters": 25
+     },
+     "urban": {
+      "rows": 186,
+      "clusters": 11
+     },
+     "type_2_unit": {
+      "rows": 1953,
+      "clusters": 28
+     },
+     "type_3_4_unit": {
+      "rows": 1953,
+      "clusters": 28
+     }
+    }
+   },
+   "B": {
+    "state_fips": [
+     "01",
+     "04",
+     "05",
+     "06",
+     "08",
+     "09",
+     "17",
+     "19",
+     "27",
+     "28",
+     "29",
+     "31",
+     "34",
+     "36",
+     "39",
+     "44",
+     "45",
+     "46",
+     "51",
+     "56"
+    ],
+    "rows": 2170,
+    "groups": {
+     "rural": {
+      "rows": 736,
+      "clusters": 18
+     },
+     "suburban": {
+      "rows": 869,
+      "clusters": 19
+     },
+     "urban": {
+      "rows": 565,
+      "clusters": 11
+     },
+     "type_2_unit": {
+      "rows": 2170,
+      "clusters": 20
+     },
+     "type_3_4_unit": {
+      "rows": 2170,
+      "clusters": 20
+     }
+    }
+   }
+  },
+  "tranche_rule": {
+   "hash": "u = int(sha256('<seed>|<state fips>')[:12], 16) / 16^12; u < 0.5 is tranche A, otherwise tranche B",
+   "seed_ruled": 20261110,
+   "redraw": "seed 20261110 gave half B 7 urban clusters, under the minimum of 10 (counts: A 27 states, 2,560 places, urban 411 places in 15 states; B 21 states, 1,563 places, urban 340 places in 7 states). Under the plan's adequacy rule (section 2.4: redraw with the next seed before any value is read) the split was redrawn once with seed 20261111, which meets every minimum in both halves. Counted from identifiers only; no value read",
+   "seed_used": 20261111,
+   "counts_seed_20261110": {
+    "A": {
+     "state_fips": [
+      "02",
+      "05",
+      "08",
+      "09",
+      "10",
+      "12",
+      "13",
+      "17",
+      "18",
+      "20",
+      "21",
+      "22",
+      "24",
+      "25",
+      "26",
+      "28",
+      "29",
+      "32",
+      "39",
+      "40",
+      "45",
+      "47",
+      "48",
+      "50",
+      "53",
+      "54",
+      "55"
+     ],
+     "rows": 2560,
+     "groups": {
+      "rural": {
+       "rows": 887,
+       "clusters": 26
+      },
+      "suburban": {
+       "rows": 1262,
+       "clusters": 26
+      },
+      "urban": {
+       "rows": 411,
+       "clusters": 15
+      },
+      "type_2_unit": {
+       "rows": 2560,
+       "clusters": 27
+      },
+      "type_3_4_unit": {
+       "rows": 2560,
+       "clusters": 27
+      }
+     }
+    },
+    "B": {
+     "state_fips": [
+      "01",
+      "04",
+      "06",
+      "11",
+      "16",
+      "19",
+      "23",
+      "27",
+      "31",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "41",
+      "44",
+      "46",
+      "49",
+      "51",
+      "56"
+     ],
+     "rows": 1563,
+     "groups": {
+      "rural": {
+       "rows": 575,
+       "clusters": 18
+      },
+      "suburban": {
+       "rows": 648,
+       "clusters": 18
+      },
+      "urban": {
+       "rows": 340,
+       "clusters": 7
+      },
+      "type_2_unit": {
+       "rows": 1563,
+       "clusters": 21
+      },
+      "type_3_4_unit": {
+       "rows": 1563,
+       "clusters": 21
+      }
+     }
+    }
+   },
+   "order": "tranche A is scored first; tranche B is opened only if tranche A's result is FAIL or INSUFFICIENT EVIDENCE, under a fresh registration pushed before it is opened; tranche B's rows are refused by the reader until then. No third tranche: if tranche B fails, ruling 4 applies",
+   "single_tranche_rule": "at scoring, before any value column is parsed, the reader counts places present in the September 2026 files per tranche (identifiers only); if either half falls below the protocol v2.4 minimums (10 states, 200 places; each gating group 100 places in 10 states), one tranche with every eligible state is used and the result says so; it is then the only tranche. If that also falls short, the result is INSUFFICIENT EVIDENCE and ruling 4 applies"
+  }
+ },
+ "holdout": {
+  "unit": "origin_block",
+  "episodes": [],
+  "states": [],
+  "rule": "the outcome period January to September 2026 is held out: the fit window is outcome years 2010 to 2024, and no 2026 place row is fetched or read before the single registered score"
+ },
+ "margins": {},
+ "noninferiority": [],
+ "seed": 20261110,
+ "development": {
+  "episodes": [
+   "mpls_2040_2019",
+   "austin_home_2023",
+   "portland_rip_2020",
+   "houston_lot_size_2013"
+  ],
+  "states": [
+   "42"
+  ],
+  "note": "development: outcome years 2010 to 2024 (seen by E-181, acceptable for fitting); PA and the four tuning retrocasts' places are outside the test set; the Raleigh and Grand Rapids sealed cases are never development"
+ },
+ "place_specific_exceptions": [],
+ "fit": {
+  "outcome_years": [
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "lag": "for outcome year y: permit rows through y-2, other inputs published by 31 December of y-1 (the test's lag: origin 2025, outcome 2026)",
+  "outcome_product": "the September year-to-date place file of year y where it exists (the test's product); a year without one is left out and recorded before fitting",
+  "note": "no economics parameter is set from any permit outcome"
+ },
+ "cross_section_test": {
+  "uncertainty": "state-cluster bootstrap, 2,000 draws, seed 20261110, one-sided 95% bounds",
+  "components": [
+   {
+    "id": "P1_brier_skill",
+    "metric": "brier_skill",
+    "gating": true,
+    "rule": "Brier skill of rebuilt over incumbent >= 0.02 and its one-sided 95% lower bound > 0 (the D-295 S3 bar)"
+   },
+   {
+    "id": "P2_auc_gain",
+    "metric": "auc_gain_within_state",
+    "gating": true,
+    "rule": "mean within-state AUC gain of rebuilt over incumbent: one-sided 95% lower bound > 0"
+   },
+   {
+    "id": "P3_calibration",
+    "metric": "observed_over_estimated",
+    "gating": true,
+    "rule": "C1 in [0.90, 1.11] pooled and in [0.80, 1.25] in each supported group (rural, suburban, urban county class; 2 unit and 3 to 4 unit); a group below 100 places or 10 states is INSUFFICIENT EVIDENCE"
+   },
+   {
+    "id": "P4_slope",
+    "metric": "c2_slope",
+    "gating": true,
+    "rule": "slope of log((2 to 4 unit buildings + 0.5) per 1,000 ACS single-family detached homes) on log S in [0.67, 1.5] with one-sided 95% lower bound > 0"
+   },
+   {
+    "id": "P5_regions",
+    "metric": "regional_brier_skill_and_auc_gain",
+    "gating": true,
+    "rule": "no Census region with Brier skill below -0.01 or AUC gain below -0.02 (point readings; the G-A rule made gating)"
+   },
+   {
+    "id": "P6_soc_component",
+    "metric": "new_single_family_value_ratio",
+    "gating": true,
+    "rule": "the layer's new single-family value within a factor of 1.25 of the Survey of Construction public use file median sale price of new single-family houses sold in 2025 in at least 7 of the 9 Census divisions (gate for R2 fix C3)"
+   },
+   {
+    "id": "P7_no_exception",
+    "metric": "place_specific_exceptions",
+    "gating": true,
+    "rule": "no place-specific exception (D-136): place_specific_exceptions stays empty"
+   },
+   {
+    "id": "R1_without_wa_nc_mi_mt",
+    "metric": "brier_skill",
+    "gating": false,
+    "rule": "P1 to P4 reported again without WA, NC, MI and MT"
+   },
+   {
+    "id": "L5_builder_margin",
+    "metric": "share_built_green_minus_red",
+    "gating": false,
+    "rule": "reported for the stage; gating only for colouring the Builder lens from the layer (plan 3.4): share of test places that built a 2 to 4 unit building where builder.margin grades green minus where it grades red, one-sided 95% lower bound > 0"
+   }
+  ]
+ },
+ "evidence_status": {
+  "outcome": "unseen: no BPS monthly place file appears in the release archive or on disk, and no ledger entry names one (validation/f5_ledger_check.json)",
+  "soc_public_use_file": "unseen: never fetched; only its documentation was consulted (D-311)",
+  "terms_and_robots": "checked through the guard on 2026-11-11T03:33:54Z (pipeline/source_access.check, robots.txt the only fetch, 383 bytes, release archive off): the four region folders and ne2609y.txt allowed on sources.yaml:census_bps_county (U.S. Government work, 17 U.S.C. 105; https://www.census.gov/about/policies/open-gov/open-data.html); no AI-agent refusal; no crawl delay",
+  "disclosed_overlap": "E-189 read the 2026 county and state year-to-date totals through September (county sums of this outcome are seen; the place rows are not); no input of either model reads a 2026 county or state total. The 2025 annual place rows were read by the E-181 split (not an input here)"
+ },
+ "reader": {
+  "module": "pipeline/e193_place_reader.py (lane P, modelled on pipeline/e184_place_reader.py)",
+  "rule": "refuses every 2026 permit value until the scoring unlock holds; refuses tranche B values until a fresh tranche B registration is pushed and its unlock holds; drops excluded and sealed rows on identifiers before any value column is parsed; the September 2026 files are downloaded only after the start marker, with the release archive off and each file's URL, UTC time, bytes and SHA-256 in the result (as E-189 amendment 1)"
+ },
+ "scoring": {
+  "unlock": "validation/accuracy/e193_scoring_unlock.json",
+  "call": "pipeline.scoring_unlock.require_scoring_unlock('validation/accuracy/e193_scoring_unlock.json', experiment='E-193', allowed_after=('validation/accuracy/e193_scoring_started.json',))",
+  "requires": "a decision D-nnn; the scoring commit with its review record (G-G); the dry-run commit equal to guards.G-F; this registration and its SHA-256, not a draft and passing the R20 lint; the branch tracking phase3/cross-validation; a clean tree; HEAD equal to or descending from the scoring commit with only the review record, the unlock, the start marker and appended AI-USE-LOG rows changed",
+  "after_pass": "the one module permitted to import turbo/src/rebuild/ after a pass is the bundle script that writes the Pencils stage (app/scripts/pencils-stage.ts); the isolation test stays until then"
+ },
+ "guards": {
+  "G-A": {
+   "per_phase": {
+    "metrics": [
+     "brier_skill",
+     "auc_gain"
+    ],
+    "unit": "period",
+    "units": [
+     "2026-01..2026-09"
+    ],
+    "phases": {
+     "high_rate_expansion_origin_2025": [
+      "2026-01..2026-09"
+     ]
+    },
+    "margins": {
+     "brier_skill": 0.01,
+     "auc_gain": 0.02
+    }
+   },
+   "regions": {
+    "unit": "Census region",
+    "units": [
+     "Northeast",
+     "Midwest",
+     "South",
+     "West"
+    ],
+    "rule": "each gating metric reported per region; a region below -0.01 Brier skill or -0.02 AUC gain fails P5 (gating)"
+   },
+   "note": "one outcome period, so the single cycle phase is named now: January to September 2026, origin 2025, high-rate expansion"
+  },
+  "G-B": {
+   "arms": [
+    {
+     "id": "incumbent",
+     "changes": []
+    },
+    {
+     "id": "rebuilt",
+     "changes": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10"
+     ]
+    }
+   ],
+   "change_gates": {
+    "C1": "R2 fix 1: one return and hurdle basis, financing charged once: its unit test in tests/model/rebuild-*.test.ts and its G-E development reading on the fit window; no single-change arm is scored",
+    "C2": "R2 fix 2: costs and revenues drawn jointly: its unit test in tests/model/rebuild-*.test.ts and its G-E development reading on the fit window; no single-change arm is scored",
+    "C3": "R2 fix 3: new-unit rents and values in place of existing-stock values: its unit test in tests/model/rebuild-*.test.ts and its G-E development reading on the fit window; no single-change arm is scored",
+    "C4": "R2 fix 4: land priced by case: its unit test in tests/model/rebuild-*.test.ts and its G-E development reading on the fit window; no single-change arm is scored",
+    "C5": "R2 fix 5: owner-occupant and for-sale paths: its unit test in tests/model/rebuild-*.test.ts and its G-E development reading on the fit window; no single-change arm is scored",
+    "C6": "R2 fix 6: builder mix by place: its unit test in tests/model/rebuild-*.test.ts and its G-E development reading on the fit window; no single-change arm is scored",
+    "C7": "R3: six builder types: its unit test in tests/model/rebuild-*.test.ts and its G-E development reading on the fit window; no single-change arm is scored",
+    "C8": "D-314 rule 1: no rent aging on the yield basis: its unit test in tests/model/rebuild-*.test.ts and its G-E development reading on the fit window; no single-change arm is scored",
+    "C9": "D-314 rule 2: owner-occupant shares counted by buildings: its unit test in tests/model/rebuild-*.test.ts and its G-E development reading on the fit window; no single-change arm is scored",
+    "C10": "lever cost terms at the chosen settings (identical at official settings): its unit test in tests/model/rebuild-*.test.ts and its G-E development reading on the fit window; no single-change arm is scored"
+   }
+  },
+  "G-C": {
+   "primary_arm": "rebuilt",
+   "fallback_arm": "incumbent",
+   "fallback_effect": "Pencils is not shown as working; the funnel shows the pre-declared observed measure labelled 'Where small buildings were permitted in the last five years (observed, not a model estimate)' in place of the modelled stage (ruling 4); the neutral shared-lot rule is kept; Money and Builder use the checks that do not need the layer, labelled 'limited: does not test whether the building pays' (plan 3.4)"
+  },
+  "G-D": {
+   "coefficients": [
+    {
+     "name": "b1",
+     "what": "past share",
+     "source": "estimated_capped",
+     "cap": 3,
+     "cap_note": "|b| at most 3 per unit of each standardized input",
+     "horizons": [
+      "1"
+     ],
+     "tested_horizons": [
+      "1"
+     ]
+    },
+    {
+     "name": "b2",
+     "what": "log population growth",
+     "source": "estimated_capped",
+     "cap": 3,
+     "cap_note": "|b| at most 3 per unit of each standardized input",
+     "horizons": [
+      "1"
+     ],
+     "tested_horizons": [
+      "1"
+     ]
+    },
+    {
+     "name": "b3",
+     "what": "log housing units",
+     "source": "estimated_capped",
+     "cap": 3,
+     "cap_note": "|b| at most 3 per unit of each standardized input",
+     "horizons": [
+      "1"
+     ],
+     "tested_horizons": [
+      "1"
+     ]
+    },
+    {
+     "name": "b4",
+     "what": "logit(S), candidate only",
+     "source": "estimated_capped",
+     "cap": 3,
+     "cap_note": "|b| at most 3 per unit of each standardized input",
+     "horizons": [
+      "1"
+     ],
+     "tested_horizons": [
+      "1"
+     ]
+    }
+   ],
+   "builder_judgments": "pending: every builder judgment in turbo/assumptions/rebuild_r2r3_v2.yaml (premiums, hold, selling cost, transfer factors) entered here as reasoned_with_sensitivity with its value, reason and registered range before the status turns REGISTERED; none is set from a permit outcome"
+  },
+  "G-E": {
+   "component_audit": [
+    {
+     "component": "C1",
+     "phase": "high_rate_expansion_origin_2025",
+     "readings": {
+      "brier_skill": "pending: development reading on the fit window 2010 to 2024",
+      "auc_gain": "pending: development reading on the fit window 2010 to 2024"
+     },
+     "by_region": "pending"
+    },
+    {
+     "component": "C2",
+     "phase": "high_rate_expansion_origin_2025",
+     "readings": {
+      "brier_skill": "pending: development reading on the fit window 2010 to 2024",
+      "auc_gain": "pending: development reading on the fit window 2010 to 2024"
+     },
+     "by_region": "pending"
+    },
+    {
+     "component": "C3",
+     "phase": "high_rate_expansion_origin_2025",
+     "readings": {
+      "brier_skill": "pending: development reading on the fit window 2010 to 2024",
+      "auc_gain": "pending: development reading on the fit window 2010 to 2024"
+     },
+     "by_region": "pending"
+    },
+    {
+     "component": "C4",
+     "phase": "high_rate_expansion_origin_2025",
+     "readings": {
+      "brier_skill": "pending: development reading on the fit window 2010 to 2024",
+      "auc_gain": "pending: development reading on the fit window 2010 to 2024"
+     },
+     "by_region": "pending"
+    },
+    {
+     "component": "C5",
+     "phase": "high_rate_expansion_origin_2025",
+     "readings": {
+      "brier_skill": "pending: development reading on the fit window 2010 to 2024",
+      "auc_gain": "pending: development reading on the fit window 2010 to 2024"
+     },
+     "by_region": "pending"
+    },
+    {
+     "component": "C6",
+     "phase": "high_rate_expansion_origin_2025",
+     "readings": {
+      "brier_skill": "pending: development reading on the fit window 2010 to 2024",
+      "auc_gain": "pending: development reading on the fit window 2010 to 2024"
+     },
+     "by_region": "pending"
+    },
+    {
+     "component": "C7",
+     "phase": "high_rate_expansion_origin_2025",
+     "readings": {
+      "brier_skill": "pending: development reading on the fit window 2010 to 2024",
+      "auc_gain": "pending: development reading on the fit window 2010 to 2024"
+     },
+     "by_region": "pending"
+    },
+    {
+     "component": "C8",
+     "phase": "high_rate_expansion_origin_2025",
+     "readings": {
+      "brier_skill": "pending: development reading on the fit window 2010 to 2024",
+      "auc_gain": "pending: development reading on the fit window 2010 to 2024"
+     },
+     "by_region": "pending"
+    },
+    {
+     "component": "C9",
+     "phase": "high_rate_expansion_origin_2025",
+     "readings": {
+      "brier_skill": "pending: development reading on the fit window 2010 to 2024",
+      "auc_gain": "pending: development reading on the fit window 2010 to 2024"
+     },
+     "by_region": "pending"
+    },
+    {
+     "component": "C10",
+     "phase": "high_rate_expansion_origin_2025",
+     "readings": {
+      "brier_skill": "pending: development reading on the fit window 2010 to 2024",
+      "auc_gain": "pending: development reading on the fit window 2010 to 2024"
+     },
+     "by_region": "pending"
+    }
+   ]
+  },
+  "G-F": {
+   "dry_run_commit": "pending: set after the dry run, to the commit it ran on",
+   "dataset": "synthetic September year-to-date place files in the BPS place layout for the four regions (identifiers from the 2025 annual files, values drawn from a fixed synthetic rule, seed 193), with a dummy frozen layer",
+   "steps": [
+    "commit",
+    "push",
+    "gitleaks",
+    "branch_tracking",
+    "unlock"
+   ]
+  },
+  "G-G": {
+   "review_record": "validation/reviews/<commit>.json",
+   "required": true
+  }
+ },
+ "adequacy": {
+  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
+  "independent_periods": 1,
+  "macro_episodes_touched": [
+   "M2022"
+  ],
+  "components": [
+   {
+    "component": "cross_section:A",
+    "can_meet_minimums": true,
+    "counts": {
+     "states": {
+      "have": 28,
+      "need": 10
+     },
+     "rows": {
+      "have": 1953,
+      "need": 200
+     }
+    },
+    "notes": []
+   },
+   {
+    "component": "cross_section:A:rural",
+    "can_meet_minimums": true,
+    "counts": {
+     "rows": {
+      "have": 726,
+      "need": 100
+     },
+     "clusters": {
+      "have": 26,
+      "need": 10
+     }
+    },
+    "notes": []
+   },
+   {
+    "component": "cross_section:A:suburban",
+    "can_meet_minimums": true,
+    "counts": {
+     "rows": {
+      "have": 1041,
+      "need": 100
+     },
+     "clusters": {
+      "have": 25,
+      "need": 10
+     }
+    },
+    "notes": []
+   },
+   {
+    "component": "cross_section:A:type_2_unit",
+    "can_meet_minimums": true,
+    "counts": {
+     "rows": {
+      "have": 1953,
+      "need": 100
+     },
+     "clusters": {
+      "have": 28,
+      "need": 10
+     }
+    },
+    "notes": []
+   },
+   {
+    "component": "cross_section:A:type_3_4_unit",
+    "can_meet_minimums": true,
+    "counts": {
+     "rows": {
+      "have": 1953,
+      "need": 100
+     },
+     "clusters": {
+      "have": 28,
+      "need": 10
+     }
+    },
+    "notes": []
+   },
+   {
+    "component": "cross_section:A:urban",
+    "can_meet_minimums": true,
+    "counts": {
+     "rows": {
+      "have": 186,
+      "need": 100
+     },
+     "clusters": {
+      "have": 11,
+      "need": 10
+     }
+    },
+    "notes": []
+   },
+   {
+    "component": "cross_section:B",
+    "can_meet_minimums": true,
+    "counts": {
+     "states": {
+      "have": 20,
+      "need": 10
+     },
+     "rows": {
+      "have": 2170,
+      "need": 200
+     }
+    },
+    "notes": []
+   },
+   {
+    "component": "cross_section:B:rural",
+    "can_meet_minimums": true,
+    "counts": {
+     "rows": {
+      "have": 736,
+      "need": 100
+     },
+     "clusters": {
+      "have": 18,
+      "need": 10
+     }
+    },
+    "notes": []
+   },
+   {
+    "component": "cross_section:B:suburban",
+    "can_meet_minimums": true,
+    "counts": {
+     "rows": {
+      "have": 869,
+      "need": 100
+     },
+     "clusters": {
+      "have": 19,
+      "need": 10
+     }
+    },
+    "notes": []
+   },
+   {
+    "component": "cross_section:B:type_2_unit",
+    "can_meet_minimums": true,
+    "counts": {
+     "rows": {
+      "have": 2170,
+      "need": 100
+     },
+     "clusters": {
+      "have": 20,
+      "need": 10
+     }
+    },
+    "notes": []
+   },
+   {
+    "component": "cross_section:B:type_3_4_unit",
+    "can_meet_minimums": true,
+    "counts": {
+     "rows": {
+      "have": 2170,
+      "need": 100
+     },
+     "clusters": {
+      "have": 20,
+      "need": 10
+     }
+    },
+    "notes": []
+   },
+   {
+    "component": "cross_section:B:urban",
+    "can_meet_minimums": true,
+    "counts": {
+     "rows": {
+      "have": 565,
+      "need": 100
+     },
+     "clusters": {
+      "have": 11,
+      "need": 10
+     }
+    },
+    "notes": []
+   }
+  ],
+  "pass_possible": true
+ }
+}

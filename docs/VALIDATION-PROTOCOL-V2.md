@@ -1,6 +1,6 @@
 # VALIDATION-PROTOCOL-V2.md: how experiments registered from now on are judged
 
-**Status (2026-10-21, D-260): in force. Version 2.3 (2026-10-26, D-303)** applies the D-294 back-test rule to the seven remaining held-out candidates, labels all seven `seen` and sets the eligible held-out count to 0 (§11). **Version 2.2 (2026-10-25, D-297)** adds the eligible-lot count-accuracy components (§11). **Version 2.1 (2026-10-25, D-294)** empties the masked-state list, seals the Raleigh and Grand Rapids case counties for development and testing, adds the `seen` episode status, and checks each registration against the version it cites (§11). This is P7 of docs/MODEL-V2-SPEC.md, written in full before any P5 or P6 score (D-259). Paul approved its thresholds in D-243. It applies to every experiment registered after D-243, from E-179 on.
+**Status (2026-10-21, D-260): in force. Version 2.4 (2026-11-10, D-389)** adds a one-period cross-section design with states as the independent clusters (section 6a), recorded before any outcome value of the tests that use it (E-193) was read. **Version 2.3 (2026-10-26, D-303)** applies the D-294 back-test rule to the seven remaining held-out candidates, labels all seven `seen` and sets the eligible held-out count to 0 (§11). **Version 2.2 (2026-10-25, D-297)** adds the eligible-lot count-accuracy components (§11). **Version 2.1 (2026-10-25, D-294)** empties the masked-state list, seals the Raleigh and Grand Rapids case counties for development and testing, adds the `seen` episode status, and checks each registration against the version it cites (§11). This is P7 of docs/MODEL-V2-SPEC.md, written in full before any P5 or P6 score (D-259). Paul approved its thresholds in D-243. It applies to every experiment registered after D-243, from E-179 on.
 
 **What stays the same.**
 - Nothing here reinterprets a past experiment.
@@ -190,6 +190,18 @@ Why these numbers. They were fixed from sampling arguments before any v2 score, 
 - At 80% coverage, the binomial standard error is about 4 points at 100 independent rows. So a 75-85% band cannot be judged from fewer rows, and the rows must be spread over at least 10 clusters.
 - Cluster bootstraps and cluster standard errors are unreliable below about 8-10 clusters.
 - A block bootstrap needs at least 4 non-overlapping periods to say anything about dependence over time.
+
+## 6a. One-period cross-section with state clusters (version 2.4, D-389)
+
+Some tests have only one outcome period: one origin, horizon 1, with places or counties as rows. They cannot meet the 4 independent periods of section 6, so under version 2.3 they could only report INSUFFICIENT EVIDENCE. Version 2.4 gives them their own rule, written before any value of such a test is read (the coordinator's ruling as lead developer, D-389).
+
+- **Design.** The registration sets `test_set.design` to `cross_section_state_clusters` and the gate to `cross_section`. It has one origin and horizon 1.
+- **Independence.** Rows in one state form one cluster, and states are taken as independent. Uncertainty comes from a state-cluster bootstrap: states are drawn with replacement and carry every row they hold, 2,000 draws, one-sided 95% bounds.
+- **Minimum counts.** Each tranche needs at least 10 states and 200 rows. Each gating group needs at least 100 rows in at least 10 states. A group below that reports INSUFFICIENT EVIDENCE, and if it gates, the test cannot PASS.
+- **One period.** The registration names the period's macro episode and cycle phase (guard G-A). Leave-one-macro-episode-out does not apply, and the result is stated as holding for that period only.
+- **Tranches.** The eligible states may be split by a seeded hash of state FIPS, fixed before any value is read: u = int(sha256("<seed>|<state fips>")[:12], 16) / 16^12. Each tranche is listed with its states, rows and groups and is checked on its own. A later tranche is opened only under the registration's fail rule and is never pooled with an earlier one.
+- **Components.** `cross_section_test.components` lists each component with its id, metric, whether it gates, and its rule. The combine rule of section 1 applies to the gating components.
+- **Adequacy.** The check counts states and rows per tranche, and rows and clusters per gating group. It reads counts and state codes only. A PASS is possible only if every listed tranche meets every minimum.
 
 ## 7. Non-inferiority
 
