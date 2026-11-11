@@ -21,7 +21,7 @@ export const ECONOMIES: readonly Economy[] = ["typical", "expansion", "downturn"
 export const ECONOMY_LABEL: Record<Economy, string> = { typical: "Typical", expansion: "Expansion", downturn: "Downturn" };
 export const ECONOMY_FRAMING = "Compares policies under a chosen economy; it does not forecast the cycle.";
 /** The plain cycle-bias disclosure shown next to the economy choice (CLAUDE.md §7 item 2, D-168). */
-export const CYCLE_BIAS = "The baseline ran high in the 2005 to 2009 bust and low in the 2010s expansion (D-168).";
+export const CYCLE_BIAS = "The baseline ran high in the 2005 to 2009 bust and low in the 2010s expansion.";
 
 export interface Quant {
   p10: number;

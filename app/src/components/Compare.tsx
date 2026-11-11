@@ -1,6 +1,7 @@
 /** Scenario comparison: two to four bills or reforms side by side, each a range relative to current law. */
 import { useEffect, useMemo, useState } from "react";
 import { CYCLE_BIAS, ECONOMIES, ECONOMY_FRAMING, ECONOMY_LABEL, confidenceLabel, formatChance, odds, periodLabel, showsOdds, reproduceLine, whyLine, type Choice, type Economy } from "../../lib/answers.ts";
+import { plainCodes } from "../../lib/plain.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { AboutLabels } from "./AboutLabels.tsx";
 import { RangeText, openAboutLabels } from "./AnswerCard.tsx";
@@ -56,7 +57,7 @@ export function Compare() {
           </select>
         </label>
       </div>
-      <p className="text-note">{ECONOMY_FRAMING} {CYCLE_BIAS}{answers ? ` ${answers.economy_note}` : ""}{econ !== "typical" ? " Under expansion and downturn the current-law comparison moves for every card; ranges that do not depend on it (ADU, missing middle and transit-oriented today) stay as under typical, and the others move with it (statewide ranges under these economies were not checked against the back-test and are likely too narrow). Separate lines and the sensitivity panel are from the typical economy." : ""}</p>
+      <p className="text-note">{ECONOMY_FRAMING} {CYCLE_BIAS}{answers ? ` ${plainCodes(answers.economy_note)}` : ""}{econ !== "typical" ? " Under expansion and downturn the current-law comparison moves for every card; ranges that do not depend on it (ADU, missing middle and transit-oriented today) stay as under typical, and the others move with it (statewide ranges under these economies were not checked against the back-test and are likely too narrow). Separate lines and the sensitivity panel are from the typical economy." : ""}</p>
       {error && <p role="alert" className="panel panel-error">{error}</p>}
       {unknownState && <p role="alert" className="panel panel-error">No results for state "{stateAbbr}" in this build. Pick a state above.</p>}
       {answers && (
@@ -91,7 +92,7 @@ export function Compare() {
                   {c.reach_note && <p className="text-small">{c.reach_note}</p>}
                   {c.alternative_estimate && <p className="text-small">{c.alternative_estimate}</p>}
                   {c.sensitivity_note && <p className="text-small answer-caution">{c.sensitivity_note}</p>}
-                  {c.back_tested === false && <p className="text-small">No odds: this result's method has not been back-tested on past reforms (D-271).</p>}
+                  {c.back_tested === false && <p className="text-small">No odds: this result's method has not been back-tested on past reforms.</p>}
                   {showsOdds(c) && <p className="text-small">Chance it adds any homes: {formatChance(o.any)}. Chance it clears the meaningful threshold (at least {formatCount(o.threshold)} homes, {pct}% of the {formatCount(o.baseline_median)} likely under current law): {formatChance(o.meaningful)}.</p>}
                   <p className="text-small">Confidence: {k.level} (lowest of range width {k.inputs[0]!.grade}, data tier {k.inputs[1]!.grade}, checks against past reforms {k.inputs[2]!.grade}). <a href="#about-labels" onClick={openAboutLabels}>About these labels</a></p>
                   {c.separate_lines.map((l) => <p key={l.id} className="text-small separate-line">{l.in_headline ? (econ !== "typical" ? "Part of the typical-economy figure" : "Included") : "Separate line, not added"}: {l.label}: <RangeText q={l.five_year} choice={c} what={l.label} onShowMath={openMath} steps={l.steps} /> added homes, relative to current law.</p>)}

@@ -8,6 +8,7 @@ import { plainText } from "../../lib/workspace.ts";
 import { DISTRICT_CAVEAT } from "../../lib/select.ts";
 import type { DistrictDetail, Summary } from "../../lib/contract.ts";
 import { formatCount } from "../../lib/stats.ts";
+import { plainCodes } from "../../lib/plain.ts";
 
 function Num({ v, path, run }: { v: number; path?: string; run?: string }) {
   return <span className="num" data-path={path} data-run={run}>{formatCount(v)}</span>;
@@ -22,7 +23,7 @@ const rowOf = (source: string) => source.replace(/\/homes_added_five_year\/[^/]+
 
 /** D-246, D-271: each measure the bundle marks not assessed, by name, with its reason (no value). */
 export function NotAssessedLines({ items }: { items?: { measure: string; reason: string }[] }) {
-  return <>{(items ?? []).map((x) => <p key={x.measure} className="text-small">{plainText(x.measure)}: not assessed. {plainText(x.reason.replace(/^Not assessed: /, ""))}</p>)}</>;
+  return <>{(items ?? []).map((x) => <p key={x.measure} className="text-small">{plainCodes(x.measure)}: not assessed. {plainCodes(x.reason.replace(/^Not assessed: /, ""))}</p>)}</>;
 }
 
 export function DistrictDetailLines({ d, runId, caveat = true }: { d: DistrictDetail; runId?: string; caveat?: boolean }) {

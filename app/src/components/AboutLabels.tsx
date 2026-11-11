@@ -18,7 +18,7 @@ export function AboutLabels({ answers, choice, economy }: { answers: AnswersFile
         <dt>{r.odds.any.label}</dt><dd>{capitalise(r.odds.any.plain)}.</dd>
         <dt>{r.odds.meaningful.label}</dt><dd>The chance of {r.odds.meaningful.plain}.{t && <> For this result: {t}.</>} {r.odds.meaningful.why}</dd>
       </dl>
-      <p className="text-note">{r.odds.reading} Odds are shown only for results whose method was back-tested on past reforms; other results show their range alone (D-271).</p>
+      <p className="text-note">{r.odds.reading} Odds are shown only for results whose method was back-tested on past reforms; other results show their range alone.</p>
       <h3>Confidence: high, medium or low</h3>
       <p>{c.combine_plain}</p>
       <div className="table-wrap">

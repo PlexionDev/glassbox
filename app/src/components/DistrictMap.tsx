@@ -15,6 +15,7 @@ import { DistrictDetailLines, NotAssessedLines, RangeText } from "./DistrictFigu
 import { RangesNote } from "./RangesNote.tsx";
 import { REACH_READINGS, uncertainReachText } from "../../lib/scope.ts";
 import { UNIFORM_NOTE } from "../../lib/results.ts";
+import { plainCodes } from "../../lib/plain.ts";
 
 /** D-360: where a bill's reading leaves places out and that reading is a question for counsel, its unreached districts read "uncertain reach". */
 const isUncertain = (scenario: string) => REACH_READINGS[scenario as keyof typeof REACH_READINGS]?.modelled === "excluded";
@@ -181,7 +182,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
               {notReached.size > 0 && <><span className="map-not-reached" /><span className="text-small">{unsure ? "uncertain reach: a question for counsel (no homes counted under the reading Glassbox uses)" : "0 homes (not reached by the bill)"}</span></>}
             </div>
             <p className="text-small">{diff
-              ? `Colour scale for this difference only (its lowest to its highest district value); it is not comparable with the bill views. ${diff.method}`
+              ? `Colour scale for this difference only (its lowest to its highest district value); it is not comparable with the bill views. ${plainCodes(diff.method)}`
               : `One colour scale for every bill and every measure in the ${chamber === "house" ? "House" : "Senate"}: ${formatCount(lo)} to ${formatCount(hi)} ${unit}, so the same shade means the same number across views.`}</p>
             <p className="text-small" data-uniform="district-map">{UNIFORM_NOTE}</p>
             {showDistrictCaveat(bundle.manifest) && <p className="text-small"><strong>{DISTRICT_CAVEAT}</strong>: each county's homes are shared out to its districts by population, with no allowance for where in the county they are built.</p>}
@@ -254,7 +255,7 @@ export function DistrictMap({ bundle }: { bundle: Bundle }) {
       {bundle.manifest.fixture && <p className="text-note">Shapes are invented rectangles in a fixture bundle. Real boundaries (Census state legislative districts, public domain) come from the districts build.</p>}
       {sc?.stand_in && <p className="text-note">{sc.bill}: {sc.stand_in}.</p>}
       <RangesNote ranges={bundle.manifest.ranges} />
-      {bundle.manifest.note && <p className="text-note">{bundle.manifest.note}</p>}
+      {bundle.manifest.note && <p className="text-note">{plainCodes(bundle.manifest.note)}</p>}
     </>
   );
 }

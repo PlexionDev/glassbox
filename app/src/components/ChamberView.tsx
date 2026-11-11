@@ -10,6 +10,7 @@ import { RangeBar } from "./RangeBar.tsx";
 import { NotAssessedLines } from "./DistrictFigure.tsx";
 import { RangesNote } from "./RangesNote.tsx";
 import { REACH_READINGS } from "../../lib/scope.ts";
+import { plainCodes } from "../../lib/plain.ts";
 
 const CHAMBER_LABEL: Record<Chamber, string> = { house: "House", senate: "Senate" };
 
@@ -133,8 +134,8 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
         </table>
       </div>
       <RangesNote ranges={bundle.manifest.ranges} />
-      {bundle.manifest.note && <p className="text-note">{bundle.manifest.note}</p>}
-      {diffs.map((x) => <p className="text-note" key={x.id}>{x.label}: {x.method} Runs {x.run_ids.join(" and ")}.</p>)}
+      {bundle.manifest.note && <p className="text-note">{plainCodes(bundle.manifest.note)}</p>}
+      {diffs.map((x) => <p className="text-note" key={x.id}>{x.label}: {plainCodes(x.method)} Runs {x.run_ids.join(" and ")}.</p>)}
       <NotAssessedLines items={bundle.manifest.not_assessed} />
       <p className="text-note">Medians of different districts do not add to the state median. Select a district on the map page for the detached ADUs alone. Homes likely permitted are shown by district, not by party or vote; how county figures are shared out to districts is in the note above.</p>
     </>

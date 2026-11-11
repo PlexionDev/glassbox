@@ -516,6 +516,8 @@ export function resolveLevers(f: LeversFile, policy: PolicyId, user: Settings): 
  * The example: at a 25% share, how far the statewide median falls under each, across both opt-out forms and the three
  * choices of towns (stored runs on the current-law base). Null when the runs are not in the file.
  */
+/** D-396 M4: shown with any opt-out result in a district view (in plain words: the E-181 spread is not applied there). */
+export const OPT_DISTRICT_NOTE = "District ranges are narrower here because the spread for where homes are built is not applied in counties with towns that opt out (what-if setting).";
 export const OPT_SHARE_DEFINITION = "The opt-out share is the share of single-family detached lots in towns that opt out, the same measure in every policy. Fee and parking results fall faster than that share, because large cities hold far more of all homes than of detached lots.";
 export function optOutShareExample(f: Pick<LeversFile, "blocks">): { scenario: "fee_benchmark" | "parking_benchmark"; low: number; high: number }[] | null {
   const out: { scenario: "fee_benchmark" | "parking_benchmark"; low: number; high: number }[] = [];

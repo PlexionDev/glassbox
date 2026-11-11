@@ -17,6 +17,7 @@ import { FiscalPanel } from "./FiscalPanel.tsx";
 import { FISCAL_STATES, parseFiscal, scenarioFor, type FiscalBundle } from "../../lib/fiscal.ts";
 import { bustCoverage, parseDisplayFigures, type DisplayFiguresFile } from "../../lib/displayFigures.ts";
 import { BustCoverage } from "./workspace/RangeContext.tsx";
+import { plainCodes } from "../../lib/plain.ts";
 
 /** The public-budget scenarios a state page offers (current law and the five benchmarks). */
 const FISCAL_CHOICES: { id: string; label: string }[] = [
@@ -143,11 +144,11 @@ export function StatePanels() {
             <thead><tr><th scope="col">Input</th><th scope="col">Available</th><th scope="col">Used</th><th scope="col">Missing</th><th scope="col">How the gap was filled</th></tr></thead>
             <tbody>{p.data_panel.map((r) => <tr key={r.id} data-row={r.id}>
               <th scope="row">{r.input}</th><td data-label="Available">{r.available}</td><td data-label="Used">{r.used}</td><td data-label="Missing">{r.missing}</td>
-              <td data-label="How the gap was filled"><span className={`filled filled-${filledClass(r.filled)}`}>{r.filled}</span>. {r.how}</td>
+              <td data-label="How the gap was filled"><span className={`filled filled-${filledClass(r.filled)}`}>{r.filled}</span>. {plainCodes(r.how)}</td>
             </tr>)}</tbody>
           </table></div>
           {p.zoning_note && <p className="step-note" data-zoning-note="1"><strong>Zoning share:</strong> {p.zoning_note}</p>}
-          <p className="step-note">{p.ranges_note}</p>
+          <p className="step-note">{plainCodes(p.ranges_note)}</p>
         </section>
 
         <section aria-labelledby="map-title">

@@ -31,7 +31,7 @@ export interface TurnRow { economy: Economy; chosen: boolean; current: TurnCell;
  * (only the downturn has one). The note is driven by the family, never by comparing numbers.
  */
 export const SAME_AS_TYPICAL_FAMILIES = ["adu", "missing_middle", "tod"] as const;
-export const SAME_AS_TYPICAL_NOTE = "Same as typical: ADU, missing-middle and transit-area effects do not depend on the baseline, and only the downturn has its own stress path (D-173).";
+export const SAME_AS_TYPICAL_NOTE = "Same as typical: ADU, missing-middle and transit-area effects do not depend on the baseline, and only the downturn has its own stress path.";
 export const sameAsTypical = (mechanism: string | null | undefined): boolean => (SAME_AS_TYPICAL_FAMILIES as readonly string[]).includes(mechanism ?? "");
 const noteFor = (e: Economy, mechanism: string | null | undefined, added: TurnCell | null): string | null =>
   e === "expansion" && added?.q && !added.zero && sameAsTypical(mechanism) ? SAME_AS_TYPICAL_NOTE : null;

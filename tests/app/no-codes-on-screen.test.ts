@@ -1,0 +1,82 @@
+// D-396 (coordinator): no decision code (a D-number) is shown to staff anywhere on screen; the sources view keeps them.
+// Checked here on every string the screens build from the shipped bundles and the libraries (the funnel for every
+// county, district and the state, a sample of municipalities, every bill; the levers; the shared notes; the bundle
+// sentences the chamber, map, states and compare pages show through plainCodes), and on the text written into the
+// components themselves (JSX text and visible string props; comments, codes lists and source lines excluded).
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { CYCLE_BIAS, ECONOMY_FRAMING } from "../../app/lib/answers.ts";
+import { areaPath, funnelView, type AreaKind, type FunnelArea, type FunnelIndex, type PencilsArea, type PencilsIndex } from "../../app/lib/funnel.ts";
+import { LEVER_GROUPS, OPT_DISTRICT_NOTE, OPT_SHARE_DEFINITION } from "../../app/lib/levers.ts";
+import { SAME_AS_TYPICAL_NOTE } from "../../app/lib/market.ts";
+import { plainCodes } from "../../app/lib/plain.ts";
+import { E191_NOTE } from "../../app/lib/scope.ts";
+import type { PolicyId } from "../../app/lib/workspace.ts";
+
+const ROOT = join(import.meta.dirname, "..", "..");
+const PUB = join(ROOT, "app", "public", "bundles");
+const J = (p: string) => JSON.parse(readFileSync(p, "utf8")) as unknown;
+const D = /\bD-\d{2,4}[a-z]?\b/;
+const clean = (where: string, s: string | null | undefined) => { if (s) assert.doesNotMatch(s, D, `${where}: ${s}`); };
+
+test("the funnel for every county, district and the state (and a sample of municipalities) shows no decision code", () => {
+  const fi = J(join(PUB, "pa/funnel_geo/index.json")) as FunnelIndex;
+  const pi = J(join(PUB, "pa/pencils/index.json")) as PencilsIndex;
+  const areas: { kind: AreaKind; id: string | null }[] = [{ kind: "state", id: null }];
+  for (const k of ["county", "house", "senate"] as const) for (const a of fi.areas[k] as { id: string }[]) areas.push({ kind: k, id: a.id });
+  fi.areas.municipality.filter((_, i) => i % 10 === 0).forEach((m) => areas.push({ kind: "municipality", id: m.id }));
+  let n = 0;
+  for (const a of areas) {
+    const fa = J(join(PUB, "pa/funnel_geo", `${areaPath(a)}.json`)) as FunnelArea;
+    const pa = J(join(PUB, "pa/pencils", `${areaPath(a)}.json`)) as PencilsArea;
+    for (const policy of Object.keys(fa.bills) as PolicyId[]) {
+      const p = funnelView({ index: fi, area: fa, pIndex: pi, pArea: pa, policy, settingKey: "official", paths: { funnel: "F", pencils: "P" } });
+      if (!p.ok) { clean(`${areaPath(a)} ${policy}`, p.message); continue; }
+      const w = `${areaPath(a)} ${policy}`;
+      for (const nt of p.view.notes) clean(w, nt.text);
+      for (const s of p.view.stages) {
+        for (const x of [s.label, s.plain, s.headline, s.detail]) clean(w, x);
+        for (const nt of s.notes) clean(w, nt.text);
+        for (const r of s.rows) { clean(w, r.name); clean(w, r.text); clean(w, r.basis); }
+      }
+      n++;
+    }
+  }
+  assert.ok(n > 1000, `funnel views checked: ${n}`);
+});
+
+test("levers, shared notes and the bundle sentences the pages show carry no decision code", () => {
+  for (const d of LEVER_GROUPS) for (const x of [d.label, d.plain, d.caveat, d.source, d.evidence, (d as { why?: string }).why]) clean(`lever ${d.id}`, x);
+  for (const x of [OPT_SHARE_DEFINITION, OPT_DISTRICT_NOTE, SAME_AS_TYPICAL_NOTE, CYCLE_BIAS, ECONOMY_FRAMING, plainCodes(E191_NOTE)]) clean("note", x);
+  for (const st of ["pa", "nh", "ks", "ok", "in"]) {
+    const m = J(join(PUB, st, "districts/manifest.json")) as { note?: string; ranges?: { label: string; sum_note?: string }; not_assessed?: { measure: string; reason: string }[]; differences?: { method: string }[] };
+    clean(`${st} manifest note`, m.note && plainCodes(m.note));
+    clean(`${st} ranges`, m.ranges && plainCodes(m.ranges.label));
+    clean(`${st} ranges sum`, m.ranges?.sum_note && plainCodes(m.ranges.sum_note));
+    for (const x of m.not_assessed ?? []) clean(`${st} not assessed`, plainCodes(x.reason));
+    for (const x of m.differences ?? []) clean(`${st} difference`, plainCodes(x.method));
+    const a = J(join(PUB, st, "answers.json")) as { economy_note?: string };
+    clean(`${st} economy note`, a.economy_note && plainCodes(a.economy_note));
+    if (st !== "pa") {
+      const sp = J(join(PUB, st, "state_panel.json")) as { ranges_note?: string; data_panel?: { how?: string }[] };
+      clean(`${st} ranges note`, sp.ranges_note && plainCodes(sp.ranges_note));
+      for (const r of sp.data_panel ?? []) clean(`${st} data panel`, r.how && plainCodes(r.how));
+    }
+  }
+});
+
+test("component text: no decision code in JSX text or visible string props (sources lines and codes lists aside)", () => {
+  const files: string[] = [];
+  const walk = (d: string) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (p.endsWith(".tsx")) files.push(p); } };
+  walk(join(ROOT, "app", "src"));
+  for (const f of files) {
+    const src = readFileSync(f, "utf8")
+      .replace(/\/\*[\s\S]*?\*\//g, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/^\s*\/\/.*$/gm, "")
+      // the sources view: PanelSources lines and codes, and title or data-src attributes, keep the codes on purpose
+      .replace(/<PanelSources[\s\S]*?\/>/g, "").replace(/codes=\{\[[^\]]*\]\}/g, "").replace(/\b(?:title|data-src)=\{[^}]*\}/g, "");
+    for (const m of src.matchAll(/>([^<>{}]+)</g)) clean(`${f} JSX text`, m[1]);
+    for (const m of src.matchAll(/className="[^"]*(?:note|caveat|small|step-note)[^"]*"[^>]*>([^<]*)/g)) clean(`${f} note text`, m[1]);
+  }
+});

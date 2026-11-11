@@ -149,8 +149,9 @@ test("expansion equal to typical is explained by the policy family (D-173), neve
   const nhAdu = nh.choices.find((c) => c.id === "adu")!;
   assert.equal(nhTurnRows(nh, { districts: [], draws: { districts: {} } } as never, STATE, nhAdu, "typical")[1]!.note, SAME_AS_TYPICAL_NOTE);
   // the note's only figure is its decision reference, which the R14 literal list allows; plain, no dashes
-  assert.deepEqual(SAME_AS_TYPICAL_NOTE.match(/\d+/g), ["173"]);
-  assert.match(SAME_AS_TYPICAL_NOTE, /\(D-173\)\.$/);
+  // D-396: no decision code on screen (the sources view keeps D-173)
+  assert.equal(SAME_AS_TYPICAL_NOTE.match(/\d+/g), null);
+  assert.match(SAME_AS_TYPICAL_NOTE, /own stress path\.$/);
   assert.doesNotMatch(SAME_AS_TYPICAL_NOTE, /[\u2013\u2014]/);
   assert.ok(CODE_GLOSSARY["D-173"] && CODE_GLOSSARY["D-359"]);
 });

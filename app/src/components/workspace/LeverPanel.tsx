@@ -10,7 +10,7 @@
  */
 import { formatCount } from "../../../lib/stats.ts";
 import {
-  LEVER_GROUPS, OPTIONS, OPT_SHARE_DEFINITION, POLICY_LEVERS, SEPARATE_LINES, commandFor, effectiveSettings, ledger, optOutShareExample, optOutView, separateLines, settingText,
+  LEVER_GROUPS, OPTIONS, OPT_DISTRICT_NOTE, OPT_SHARE_DEFINITION, POLICY_LEVERS, SEPARATE_LINES, commandFor, effectiveSettings, ledger, optOutShareExample, optOutView, separateLines, settingText,
   type LeverId, type LeversFile, type Resolved, type Settings,
 } from "../../../lib/levers.ts";
 import type { Geo, PolicyId } from "../../../lib/workspace.ts";
@@ -18,9 +18,6 @@ import { useState } from "react";
 import { PanelSources } from "./Sources.tsx";
 
 const pct1 = (x: number) => `${(Math.abs(x) * 100).toFixed(1)}%`;
-
-/** D-396 M4: shown with any opt-out result in a district view. */
-export const OPT_DISTRICT_NOTE = "District ranges are narrower here because the E-181 spread is not applied in counties with towns that opt out (what-if setting).";
 
 export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, resolved, areaName, available, geo }: {
   f: LeversFile; policy: PolicyId; policyLabel: string | null; user: Settings; onChange: (s: Settings) => void; onReset: () => void;
