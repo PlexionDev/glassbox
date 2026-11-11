@@ -117,6 +117,9 @@ export function observedWhy(p: PencilsIndex): string {
     : `The model's own test of whether buildings pay (${p.registration}) has not passed, so its figure for this stage is not shown; this observed count stands in its place.`;
 }
 export const BUILT_SHARED = "Shared from the county by homes that fit.";
+/** D-398: the room step's fresh-evidence check, word for word, under Fits for every area (the urban caveat stays in the
+ *  step's source in the sources view). */
+export const ROOM_CHECK = "Room on the lot: checked on fresh Minnesota counties (10 rural and suburban counties; passed); not checked in dense urban counties";
 export const STEP_WORDS: Record<StepId, string> = { q2: "deed rules", room: "room on the lot", q4: "flood zone", q5: "historic district review", q7: "sewer", q8: "protected land" };
 export const BASIS_WORDS: Record<Basis, string> = {
   measured: "measured from county parcel records",
@@ -244,7 +247,8 @@ export function funnelView(o: {
   });
   const fits: StageView = {
     id: "fits", ...STAGE_TEXT.fits, homes: b.fits.homes, observed: false, rows, src: `${f("/fits")} (${b.fits.source})`,
-    headline: notReached ? NOT_REACHED : headlineOf(b.fits), detail: notReached ? null : `${lotsText(b.fits.lots)}${grossOf(b.fits)}`, notes: [],
+    headline: notReached ? NOT_REACHED : headlineOf(b.fits), detail: notReached ? null : `${lotsText(b.fits.lots)}${grossOf(b.fits)}`,
+    notes: [{ text: `${ROOM_CHECK}.`, src: `${f("/fits/steps/room")} (${b.fits.steps.room.source})` }],
   };
   const pm = pencilsPassed(o.pIndex) ? o.pArea.modelled?.bills[bill]?.settings[key] ?? null : null;
   const obs = o.pArea.observed;

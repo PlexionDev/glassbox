@@ -151,6 +151,7 @@ export const LITERALS: Record<string, Set<string> | RegExp> = {
   bill: new Set(["HB 2186", "SB 1346", "HB 2185", "HB 2155"]),
   ref: new Set(["E-191", "D-347", "D-287", "D-276", "D-258", "D-174", "E-181", "D-318", "D-352", "Title 53"]),
   e191: new Set(["freeze-3"]),
+  e192: new Set(["10 rural and suburban counties"]),
   /** A lever value the user set (your-assumptions documents only; never in a committed sample). */
   setting: /^[\d.,]+(?: sq ft| mile| homes?|%)?$/,
 };

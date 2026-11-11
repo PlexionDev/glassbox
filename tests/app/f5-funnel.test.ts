@@ -535,3 +535,24 @@ test("D-396 M6: the generated report uses the screen's headline, gross detail an
   assert.match(adams, /not in the Building Permits Survey 2021 to 2025 ?, so there is no count for this area/);
   assert.doesNotMatch(adams, /0 buildings with two to four homes/);
 });
+
+test("D-398: the room step's check is worded exactly under Fits, for every area (fixtures and the shipped bundle) and in the report", async () => {
+  const { ROOM_CHECK } = await import("../../app/lib/funnel.ts");
+  assert.equal(ROOM_CHECK, "Room on the lot: checked on fresh Minnesota counties (10 rural and suburban counties; passed); not checked in dense urban counties");
+  for (const s of sets()) {
+    let n = 0;
+    for (const a of areasOf(s.fi)) {
+      const fa = J(fileOf(s.dir, "funnel_geo", a)) as FunnelArea;
+      for (const policy of Object.keys(fa.bills) as PolicyId[]) {
+        const p = funnelView({ index: s.fi, area: fa, pIndex: s.pi, pArea: J(fileOf(s.dir, "pencils", a)) as PencilsArea, policy, settingKey: "official", paths: { funnel: "F", pencils: "P" } });
+        if (!p.ok) continue;
+        assert.ok(p.view.stages[1]!.notes.some((x) => x.text === `${ROOM_CHECK}.` && /fits\/steps\/room/.test(x.src ?? "")), `${s.name} ${areaPath(a)} ${policy}`);
+        n++;
+      }
+    }
+    assert.ok(n > 0, s.name);
+  }
+  const { render } = await import("../../app/scripts/build-outputs.ts");
+  const t = render({ geo: { kind: "county", id: "42003" }, policy: "hb2186", economy: "typical", user: {} } as never, "report").html.replace(/<[^>]+>/g, "");
+  assert.ok(t.includes(ROOM_CHECK), "report carries the room check");
+});

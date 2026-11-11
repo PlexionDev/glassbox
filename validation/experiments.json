@@ -6908,17 +6908,17 @@
    "date": "2026-11-10",
    "stage": "F5 funnel: Fits lot room on fresh counties (F2; D-389, D-390; coordinator 2026-11-10)",
    "title": "F2: the Fits stage's lot-room share against measured parcel lot areas in counties never used for lot room",
-   "hypothesis": "The Fits room step (the freeze-3.3 lot-room share with the bill thresholds and setback factor g, official settings) covers the measured share of single-family parcels at or above each bill's room threshold in counties whose lot areas have never been read (first set: the 37 Minnesota counties of the unseen pool, chosen by seeded state hash).",
+   "hypothesis": "The Fits room step covers the measured share of single-family parcels at or above each bill's room threshold in counties whose lot areas have never been read: the ADU range is the share of lots at or above a fixed T_adu = 0.14918 acre in every draw, carrying the within-bin split and widened by a factor k = 2.04 calibrated on development counties, the HB 2185 range the share at or above 0.115 acre, both from the freeze-3.3 room model and class lot-size bins at official settings (validation/accuracy/e192/model_ranges.json, a committed input built on f5). First set: the 37 Minnesota counties of the unseen pool (one state, one layer, one vintage), chosen by seeded state hash; North Carolina for the fail path.",
    "role": "test",
    "change": "",
-   "decisions": "D-389, D-390",
-   "expected": "At least 10 evidence counties; per threshold, 80% range coverage at least 0.6 and median log ratio within 0.15; reported by density class. Draft under R20 until the G-E readings and the dry run; nothing read before scoring.",
-   "rule": "Pass only if every gating component passes for every threshold (F2_n, F2_coverage, F2_log_ratio); protocol combine rule; fewer than 10 counties is INSUFFICIENT EVIDENCE (not passed). Fail path: rebuild the room step for reasons from data or published evidence only and check once on the second set (Nebraska, North Carolina).",
+   "decisions": "D-389, D-390, D-391, D-393, D-394",
+   "expected": "At least 10 evidence counties; per threshold, 80% range coverage at least 0.6 and median log ratio within 0.15; reported by density class. Registered 2026-11-11 on e192/score (ADU range at T_adu; G-E development reading; code maps under the D-393 clause; G-F dry run on b56ccb36); nothing read before scoring.",
+   "rule": "Pass only if every gating component passes for every threshold (F2_n, F2_coverage, F2_log_ratio); protocol combine rule; fewer than 10 counties is INSUFFICIENT EVIDENCE (not passed). Fail path: rebuild the room step for reasons from data or published evidence only and check once on the second set (North Carolina; Nebraska removed on its terms).",
    "registered": "2026-11-10",
    "protocol": "validation/protocol_v2.json",
    "registration": "validation/registrations/e192_registration.json",
    "decision": "pending",
-   "registration_sha256": "ef0538d1a1e50f8228c2a2402b6bf2d0c18f47f65da18ee55b6ef528b8009655"
+   "registration_sha256": "2211fa00b6b235690be312f16700d37b83708f490f465db523e739c5f970edca"
   },
   {
    "id": "E-193",

@@ -1,0 +1,1190 @@
+{
+ "experiment": "E-192",
+ "stopped": null,
+ "queries": [
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727001%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:49:45+00:00",
+   "try": 1,
+   "response": "{\"count\":6690}",
+   "sha256": "c3a616603784e5666aeeb0108540859a23ff0f9fd2ba8beaae1d0c3d6c8d3188"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727001%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:49:47+00:00",
+   "try": 1,
+   "response": "{\"count\":6273}",
+   "sha256": "ab544ce39046b1fc0561172989c4138b0e974607e495f36734c7ce3c602f73a4"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727001%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:49:49+00:00",
+   "try": 1,
+   "response": "{\"count\":6690}",
+   "sha256": "c3a616603784e5666aeeb0108540859a23ff0f9fd2ba8beaae1d0c3d6c8d3188"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727001%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:49:50+00:00",
+   "try": 1,
+   "response": "{\"count\":6371}",
+   "sha256": "3d8af6a698a42b0d28158a24e6113ac15ddce96938c71a8cd19c976f487d7990"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727003%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:49:52+00:00",
+   "try": 1,
+   "response": "{\"count\":120989}",
+   "sha256": "57a0f8f74b0f34ddbd70fbf1894ca2db064ba95dc8aab65d491b8c691e76d705"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727003%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:49:54+00:00",
+   "try": 1,
+   "response": "{\"count\":98516}",
+   "sha256": "197b61d4c8b9ef08582502b07bb6629ad39484386dca745bf35ef427c223c120"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727003%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:49:56+00:00",
+   "try": 1,
+   "response": "{\"count\":120989}",
+   "sha256": "57a0f8f74b0f34ddbd70fbf1894ca2db064ba95dc8aab65d491b8c691e76d705"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727003%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:49:58+00:00",
+   "try": 1,
+   "response": "{\"count\":102538}",
+   "sha256": "cf54d4d13ceeebc353924996ff9561a3300a6cd6315451ba771a9e0b6ddb1004"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727019%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:00+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727019%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:02+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727019%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:04+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727019%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:06+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727021%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:07+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727021%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:09+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727021%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:10+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727021%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:12+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727025%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:14+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727025%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:15+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727025%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:17+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727025%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:19+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727027%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:21+00:00",
+   "try": 1,
+   "response": "{\"count\":18465}",
+   "sha256": "c6e7107802e3e8a8e11e2c3d25510657ec7e75f5d603195cb1cb20f154ed089f"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727027%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:23+00:00",
+   "try": 1,
+   "response": "{\"count\":15305}",
+   "sha256": "25291160c4d68b083c111cb80b1fef337467bec1b56071b5b8cb666220d39ae3"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727027%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:25+00:00",
+   "try": 1,
+   "response": "{\"count\":18465}",
+   "sha256": "c6e7107802e3e8a8e11e2c3d25510657ec7e75f5d603195cb1cb20f154ed089f"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727027%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:26+00:00",
+   "try": 1,
+   "response": "{\"count\":16882}",
+   "sha256": "bf2886543eb985245c281da801d871dc2e0c2f72f287af0e69a04073dfb2f387"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727029%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:28+00:00",
+   "try": 1,
+   "response": "{\"count\":2000}",
+   "sha256": "fd8e4c5de68d2e6fd7e111046cbbef11ec3af638df6b485ccd01d4fd69798656"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727029%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:30+00:00",
+   "try": 1,
+   "response": "{\"count\":1996}",
+   "sha256": "fec21738b3845716bad1a60504902267d783c0ed31c498398007bf45cf0257c3"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727029%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:32+00:00",
+   "try": 1,
+   "response": "{\"count\":2000}",
+   "sha256": "fd8e4c5de68d2e6fd7e111046cbbef11ec3af638df6b485ccd01d4fd69798656"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727029%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:34+00:00",
+   "try": 1,
+   "response": "{\"count\":1997}",
+   "sha256": "3e2e68ed941a8222c60803efe2cf92b6c0bac370517bbd5c762c916a8c9b0774"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727031%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:36+00:00",
+   "try": 1,
+   "response": "{\"count\":2034}",
+   "sha256": "2b248497b19d0a990a57593a3e775f02e5507eb91e76e111ef494c097aaee5e4"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727031%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:38+00:00",
+   "try": 1,
+   "response": "{\"count\":1941}",
+   "sha256": "6a5dbd1ee5406671abdb6eca3b07076ed3d4cf6faf5263b8138d83875113f006"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727031%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:40+00:00",
+   "try": 1,
+   "response": "{\"count\":2034}",
+   "sha256": "2b248497b19d0a990a57593a3e775f02e5507eb91e76e111ef494c097aaee5e4"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727031%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:41+00:00",
+   "try": 1,
+   "response": "{\"count\":1971}",
+   "sha256": "dcad2d280949dd1a96864f033670df096916a6045876643fcc135d2477847fa7"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727035%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:43+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727035%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:45+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727035%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:47+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727035%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:49+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727037%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:51+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727037%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:53+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727037%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:55+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727037%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:56+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727045%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:50:58+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727045%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:01+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727045%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:03+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727045%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:05+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727055%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:07+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727055%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:09+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727055%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:11+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727055%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:13+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727059%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:14+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727059%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:16+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727059%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:18+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727059%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:20+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727061%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:22+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727061%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:24+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727061%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:26+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727061%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:27+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727063%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:29+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727063%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:31+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727063%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:33+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727063%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:35+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727071%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:37+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727071%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:38+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727071%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:40+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727071%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:42+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727075%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:44+00:00",
+   "try": 1,
+   "response": "{\"count\":4584}",
+   "sha256": "68df103100756d872323e95631ea7c42647f12b205e028f0dc67eefe97dc2308"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727075%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:45+00:00",
+   "try": 1,
+   "response": "{\"count\":4212}",
+   "sha256": "8743ce2837f7e76cbb115ed883ec35a05640fd1743b87bd8728a8f11ccbb44e1"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727075%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:47+00:00",
+   "try": 1,
+   "response": "{\"count\":4584}",
+   "sha256": "68df103100756d872323e95631ea7c42647f12b205e028f0dc67eefe97dc2308"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727075%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:49+00:00",
+   "try": 1,
+   "response": "{\"count\":4299}",
+   "sha256": "1c2ea1536e86b413ee02f83a716381d514cb78c8dcacdb96cd02991dbf05129e"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727077%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:50+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727077%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:52+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727077%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:54+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727077%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:55+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727085%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:51:58+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727085%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:00+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727085%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:02+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727085%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:04+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727095%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:05+00:00",
+   "try": 1,
+   "response": "{\"count\":8078}",
+   "sha256": "75384d8666e19d5fef903e339a6d3aabafc35ee6869762d3e3be73cdb775b0a7"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727095%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:07+00:00",
+   "try": 1,
+   "response": "{\"count\":7621}",
+   "sha256": "ff0ac9a757cb2dad0c4b71e1133b6fb3ae35f40d194e18e5a4a8f3451afdb6eb"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727095%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:09+00:00",
+   "try": 1,
+   "response": "{\"count\":8078}",
+   "sha256": "75384d8666e19d5fef903e339a6d3aabafc35ee6869762d3e3be73cdb775b0a7"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727095%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:11+00:00",
+   "try": 1,
+   "response": "{\"count\":7741}",
+   "sha256": "f97f77dc51b6e0d2925d47b47fce8e71622bd0d62a03f89f977c3b6ea510a9d2"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727097%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:14+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727097%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:16+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727097%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:18+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727097%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:20+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727099%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:22+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727099%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:24+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727099%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:26+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727099%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:28+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727109%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:30+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727109%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:32+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727109%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:34+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727109%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:36+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727111%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:38+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727111%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:40+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727111%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:42+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727111%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:44+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727117%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:46+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727117%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:48+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727117%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:50+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727117%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:52+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727123%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:54+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727123%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:56+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727123%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:52:59+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727123%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:01+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727131%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:03+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727131%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:05+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727131%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:07+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727131%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:09+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727137%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:12+00:00",
+   "try": 1,
+   "response": "{\"count\":77968}",
+   "sha256": "e8286477ac48cce609cd6d06bd54babefc17fa4afd0682056fce4f45f91b689b"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727137%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:15+00:00",
+   "try": 1,
+   "response": "{\"count\":57098}",
+   "sha256": "df0122fd9dedb1eed59fa91f8969a16afec60f35a3c6f9cbdd1a3df16c0bfd52"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727137%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:17+00:00",
+   "try": 1,
+   "response": "{\"count\":77968}",
+   "sha256": "e8286477ac48cce609cd6d06bd54babefc17fa4afd0682056fce4f45f91b689b"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727137%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:19+00:00",
+   "try": 1,
+   "response": "{\"count\":64148}",
+   "sha256": "3e7c405e455474102e079ca6490ed6eb62ee5067ce604e13437228bc75364fbd"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727139%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:21+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727139%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:23+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727139%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:26+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727139%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:28+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727141%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:30+00:00",
+   "try": 1,
+   "response": "{\"count\":32298}",
+   "sha256": "cf7eaff5152121db96a97802599c13c5576f75a16cb9ec05644630136eab3b5d"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727141%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:32+00:00",
+   "try": 1,
+   "response": "{\"count\":29291}",
+   "sha256": "56a3eb8c5b257941b3e34576e3da58906fe4a9710a88d8a812b058233d4a5ada"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727141%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:35+00:00",
+   "try": 1,
+   "response": "{\"count\":32298}",
+   "sha256": "cf7eaff5152121db96a97802599c13c5576f75a16cb9ec05644630136eab3b5d"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727141%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:37+00:00",
+   "try": 1,
+   "response": "{\"count\":29648}",
+   "sha256": "dcf5ca7991fbcb1af9301afc95ff1c1cf9175bc80b629efa387edcc04b9385a9"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727145%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:39+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727145%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:41+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727145%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:43+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727145%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:45+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727147%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:47+00:00",
+   "try": 1,
+   "response": "{\"count\":11816}",
+   "sha256": "d1fac79e50da2aba13277ff562ee997f01157b0d9d0590c1202847ba48c79bc8"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727147%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:49+00:00",
+   "try": 1,
+   "response": "{\"count\":10985}",
+   "sha256": "fc6c9eaaa7b43b73a11a87b4d183c3ba3f3be63723d0d6a94116705650211be0"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727147%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:52+00:00",
+   "try": 1,
+   "response": "{\"count\":11816}",
+   "sha256": "d1fac79e50da2aba13277ff562ee997f01157b0d9d0590c1202847ba48c79bc8"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727147%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:54+00:00",
+   "try": 1,
+   "response": "{\"count\":11225}",
+   "sha256": "3f7b8d2c1bf4178298cfb7a31978c2e0c8c8262210f652fac10a5eb12b994e0a"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727157%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:56+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727157%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:53:58+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727157%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:00+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727157%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:02+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727161%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:04+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727161%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:06+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727161%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:08+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727161%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:10+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727163%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:12+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727163%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:14+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727163%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:16+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727163%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:19+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727169%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:21+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727169%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:23+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727169%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:25+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727169%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:27+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727171%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:29+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727171%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.14918&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:31+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727171%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:34+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  },
+  {
+   "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+%3D+%2727171%27+AND+useclass1+IN+%28%27100+Res+1+Unit%27%2C+%27100+Res+1+Unit%2F940+Wetlands%27%2C+%27100+Res+1+Unit%2F949+Native+Prairie%27%2C+%271a+RES%2FAG+SINGLE+UNIT%27%2C+%271a+RESIDENTIAL+SINGLE+UNIT%27%2C+%27940+Wetlands%2F100+Res+1+Unit%27%2C+%27Ag+Non-Contiguous%2C+Residential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%27%2C+%27Ag+Non-Contiguous%2Cresidential%5Csingle+Unit%2Cwetlands%27%2C+%27Managed+Forest+Land%2C+Residential%5Csingle+Unit%27%2C+%27Non-Homestead+Qualifying+Single+Res+Unit%27%2C+%27Res+1%27%2C+%27Res+1+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2C+Residential%5Csingle+Unit%27%2C+%27Res+X-Tra+Full+Homestead%2Cresidential%5Csingle+Unit%27%2C+%27Residential+1+Unit%27%2C+%27Residential%5Csingle+Unit%27%2C+%27Residential%5Csingle+Unit%2C+Sustainable+Forest%27%2C+%27Residential%5Csingle+Unit%2C+Wetlands%27%2C+%27Residential%5Csingle+Unit%2Cwetlands%27%29+AND+acres_poly+%3E+0+AND+acres_poly+%3E%3D+0.11500&returnCountOnly=true&f=json",
+   "method": "GET",
+   "utc": "2026-11-11T08:54:36+00:00",
+   "try": 1,
+   "response": "{\"count\":0}",
+   "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c"
+  }
+ ]
+}

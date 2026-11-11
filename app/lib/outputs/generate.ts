@@ -23,7 +23,7 @@ import { effectiveSettings, evidenceLabels, ledger, overlayWorkspace, POLICY_LEV
 import { caveatSet, confidencePlain } from "../results.ts";
 import { E191_NOTE, REACH_READINGS, reachOf, uncertainReachText } from "../scope.ts";
 import { forecastFor, type Cite, type Geo, type HistoryFile, type PolicyId, type WorkspaceFile } from "../workspace.ts";
-import { BASIS_WORDS, OBSERVED_LABEL, STAGE_TEXT, STEP_IDS, STEP_WORDS, pencilsPassed, unlockedNote, LENS_NAMES, OUTCOME_WORDS, type BillId, type FunnelArea, type FunnelIndex, type LotsHomes, type LensArea, type LensIndex, type PencilsArea, type PencilsIndex } from "../funnel.ts";
+import { BASIS_WORDS, OBSERVED_LABEL, STAGE_TEXT, STEP_IDS, STEP_WORDS, pencilsPassed, ROOM_CHECK, unlockedNote, LENS_NAMES, OUTCOME_WORDS, type BillId, type FunnelArea, type FunnelIndex, type LotsHomes, type LensArea, type LensIndex, type PencilsArea, type PencilsIndex } from "../funnel.ts";
 import { chartImage, chartPlace, chartSvg, Hh, MB, ML, MR, MT, W, type ChartSpec, type Palette, type Q } from "./chart.ts";
 import { bills, esc, I80, lit, prefix, Reader, year, type Block, type ChartKeyItem, type ChartLabel, type Doc, type N, type Seg } from "./doc.ts";
 import { FISCAL_TEXT, LEVELS, SENSITIVITIES, closureRows, fiscalView, isMiddle, marketValueSchool, signRows, signSentence, type Cell, type FCite, type FiscalBundle, type FiscalView, type Reading } from "../fiscal.ts";
@@ -389,6 +389,8 @@ function todayTable(c: Ctx, name: string): Block {
  * step rows under Fits and, unless the modelled stage has passed (ruling 4), the observed stand-in under its label.
  * Official settings (the stored lever runs' funnel blocks are shown in the workspace).
  */
+/** D-398: the room check as on screen, its county count a registered literal (R14 kind e192). */
+const roomCheckSegs = (): Seg[] => { const [a, b] = ROOM_CHECK.split("10 rural and suburban counties"); return [a!, lit("e192", "10 rural and suburban counties"), `${b}.`]; };
 function funnelBlocksF5(c: Ctx, f: F5Docs): Block[] {
   const bill = c.v.policy as BillId;
   const byBill = f.fa.bills[bill];
@@ -428,7 +430,7 @@ function funnelBlocksF5(c: Ctx, f: F5Docs): Block[] {
     stage(STAGE_TEXT.fits.label, `${base}/fits`, b.fits),
     pencils,
     builtSegs,
-  ] }, ...(c.yours ? [p("The first three stages are at the bill's official settings.")] : []), p("What stands between allowed and fits, step by step:"), { b: "list", items: steps }];
+  ] }, ...(c.yours ? [p("The first three stages are at the bill's official settings.")] : []), p("What stands between allowed and fits, step by step:"), { b: "list", items: steps }, p(...roomCheckSegs())];
 }
 
 function funnelBlocks(c: Ctx): Block[] {

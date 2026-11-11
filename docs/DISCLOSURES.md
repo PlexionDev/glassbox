@@ -328,6 +328,21 @@ A baseline correction: an enacted Kansas law was missing. HB 2088 (2025, the fas
 
 These figures are republished in the freeze-5 regeneration.
 
+# Lot Room Checked on Fresh Minnesota Counties: E-192 PASS, With Limits (D-398)
+
+E-192 tested the Fits stage's room on the lot against parcel lot areas in Minnesota counties whose lot areas the project had never read, counted from the state's live parcel service (count queries only). It was pre-registered, reviewed independently four times and scored once (result: `validation/accuracy/e192/result.json`, commit 43290d63).
+
+- **Result as scored: PASS.** ADU threshold (0.14918 acre): 10 counties; 0.8 of measured shares inside the model's 80% range; median log ratio of measured to modelled 0.0485. The 0.115-acre threshold: 10 counties; coverage 0.8; median log ratio -0.0248. The bars were at least 10 counties, coverage at least 0.6 and a median log ratio within 0.15, at each threshold.
+- **Only 10 of 37 counties had usable parcels,** the minimum the rule allows. The other 27 were dropped under the registered rule because no parcel matched the registered single-family clause, most likely because those counties code land use differently. The clause was fixed from the layer's value lists before any count and is not changed now.
+- **Urban room is untested on fresh evidence.** The 10 scored counties are 8 rural and 2 suburban. Ramsey County (27123), the one urban county in the set, dropped. In development the model sits above measured urban room shares, so the room step stays unconfirmed in dense urban counties.
+- **Suburban flag.** At 0.115 acre the suburban class covered 0.5 of its 2 counties and raised its flag (reported, not gating).
+- **One state, one layer, one vintage.** All counties come from one statewide layer at one date, so the coverage bar is weaker than it would be for independent counties.
+- **The ADU range's width was calibrated** on the counties the model was built from (k = 2.04) before this test; the test is its first check on fresh counties.
+
+The funnel says exactly: "Room on the lot: checked on fresh Minnesota counties (10 rural and suburban counties; passed); not checked in dense urban counties".
+
+**Known errata (non-blocking; the scored registration is not edited):** the registration's ADU amendment names commit 3327b1df as the build of the model ranges, while its model-ranges entry correctly names e9c4ba6d; its timing note says the width rule was "written down first and then run once", while git shows the rule committed first (0b1ff93a) and the result 35 seconds later (a5f85af5).
+
 # Dependency Licenses
 
 All dependencies are checked automatically by `make rules-check` (R2) against an allowlist of permissive licenses (MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, Python-2.0, Zlib). The SBOM is the source of truth; CI produces CycloneDX SBOMs on every push. The table below lists the main direct dependencies only; the SBOM lists every package with its license.

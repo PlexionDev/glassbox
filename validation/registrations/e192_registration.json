@@ -1,5 +1,5 @@
 {
- "status": "DRAFT (R20 scope) 2026-11-10, D-389 and D-390: every rule below is fixed and committed before any lot-area count of an evidence county was read; nothing scored. Fields added later, each from data other than the evidence counties: guards.G-E development readings (on the D-042/D-046 truth counties with lot-size bins), guards.G-F.dry_run_commit (after the dry run). Only then does status change to REGISTERED; the scoring unlock refuses a draft",
+ "status": "REGISTERED 2026-11-11 on e192/score (D-389, D-390, D-391, D-393, D-394; coordinator rulings of 2026-11-10 and 2026-11-11, after three G-G reviews that returned NOT CLEARED). Every rule was fixed before any lot-area count of an evidence county was read; nothing scored. The ADU range is at a fixed T_adu with the within-bin split carried and its width calibrated on development data (k = 2.04, the exact registered band; test_set.adu_range_amendment); G-E is the calibration record (0.80 by construction); the code maps (D-393 clause) and thresholds are fixed; one state, one layer, one vintage (f2_test.independence_note); scoring reads only the live count endpoints and the D-306 Part C copies stay closed (D-394); G-F is the dry run on 764fd310 (pass, 12 of 12). Scored once, only through pipeline/scoring_unlock.py after an independent G-G review of the scoring commit; no scoring unlock exists",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.4",
  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
@@ -25,13 +25,13 @@
  "gating": [
   "A"
  ],
- "candidate": "fits_room: the Fits stage's room share per county, roomShareWithSetbacks(room, g) (model/src/eligibility.ts) with setbackRoomFactorDraws (model/src/lotFit.ts, D-382), at official lever settings and each bill's central setbacks",
+ "candidate": "fits_room: the Fits stage's room share per county at official lever settings: for the ADU bills (HB 2186, SB 1346) the share of lots at or above a fixed T_adu = 0.14918 acre in every draw, min(1, room x S(T_adu) / S(0.115 acre)) with the within-bin split ratio drawn per draw between its uniform and log-uniform forms, the band widened by k = 2.04 around central_adu; for HB 2185 the room share at 0.115 acre (model/src/eligibility.ts, model/src/lotFit.ts on f5)",
  "benchmark": "the measured share in each evidence county (count queries only)",
  "test_set": {
   "outcome": "for each evidence county and each threshold T: single-family residential parcels with lot area at least T divided by single-family residential parcels with a usable lot area; count queries only (returnCountOnly), no record, geometry, owner or address field downloaded",
   "unit": "county",
-  "thresholds": "one component per distinct threshold: T_adu for HB 2186 and for SB 1346 (smallestLotForAdu at each bill's central setbacks, official settings; if equal, one component) and 0.115 acre for HB 2185 (as Part A uses); the values are read from the model at the scoring commit and recorded in the dry run before any count",
-  "code_maps": "the residential clause (single-family detached use codes) and the lot-area field of each state's layer are fixed from the layer metadata and recorded in the dry run before any count is read (MN: the statewide layer's use and area fields; NE and NC likewise for the second set)",
+  "thresholds": "two components: T_adu = 0.14918 acre (smallestLotForAdu at the ADU bills' setbacks, 4 ft side and rear, at central geometry; HB 2186 and SB 1346 give the same value), fixed in every draw, and 0.115 acre for HB 2185 (as Part A uses); both written to 5 decimals in every query",
+  "code_maps": "the residential clause (single-family detached use codes) and the lot-area field of each state's layer are fixed from the layer metadata and recorded in the dry run before any count is read (MN: the statewide layer's use and area fields; NC likewise for the second set)",
   "origins": [
    2026
   ],
@@ -57,7 +57,7 @@
    }
   },
   "pool_rule": "counties of the states the Part C multistate survey (validation/accuracy/partC_multistate_survey.json, D-306) found qualifying, at tier P1 or P2 and not sanity-flagged, plus the PA Part C usable counties, with every county removed that: is listed in validation/eligible_lots_validation.json (D-042, D-046 fit and test counties); has a row in validation/eligible_lots_truth.json (measured lot-size bins already read); is a D-057 locked unit in the eligible_lots or lot_room family (the guard's membership call, pipeline/crossval.locked); is an E-185 development county (Bedford, Forest, Montgomery) or a removed input (Philadelphia, D-342); is a sealed, tuning or case county (Wake, Durham, Kent, Hennepin, Travis, Multnomah, Harris; pipeline/sealed.is_sealed). Computed 2026-11-10 from identifiers, audit tiers and the guards' calls only",
-  "pool_result": "no county on the three hosts the plan named (PASDA, gis.ccpa.net, gisservices.its.ny.gov) remains: every remaining PA and NY candidate, and every WI and NJ candidate, has measured lot-size bins in the truth file. The unseen pool is Minnesota (37), Nebraska (76) and North Carolina (50)",
+  "pool_result": "no county on the three hosts the plan named (PASDA, gis.ccpa.net, gisservices.its.ny.gov) remains: every remaining PA and NY candidate, and every WI and NJ candidate, has measured lot-size bins in the truth file. The unseen pool was Minnesota (37), Nebraska (76) and North Carolina (50); Nebraska was removed on its terms (removed_states), leaving Minnesota and North Carolina",
   "e185_counties": "Adams (42001), Bradford (42015), Cumberland (42041) and Venango (42121) are not spent: each has measured lot-size bins in validation/eligible_lots_truth.json since 2026-10-14; Cumberland is also a D-042/D-046 lot-room county, Venango a D-057 locked lot-room unit and Bradford a D-057 locked eligible-lots unit (D-390)",
   "first_set_rule": "states of the unseen pool in ascending order of u = int(sha256('20261110|<state fips>')[:12], 16) / 16^12, whole states, until the set holds at least 20 counties; the remaining states form the second set",
   "first_set": {
@@ -119,92 +119,6 @@
   },
   "second_set": {
    "states": {
-    "NE": {
-     "state_fips": "31",
-     "u": 0.66348,
-     "host": "gis.ne.gov",
-     "terms_class": "disclaimer-only",
-     "lot_area_field": "GIS_Acres",
-     "use_field": "Property_Parcel_Type",
-     "counties": [
-      "31001",
-      "31003",
-      "31011",
-      "31013",
-      "31015",
-      "31017",
-      "31019",
-      "31021",
-      "31023",
-      "31025",
-      "31027",
-      "31029",
-      "31033",
-      "31035",
-      "31037",
-      "31039",
-      "31041",
-      "31043",
-      "31045",
-      "31047",
-      "31049",
-      "31051",
-      "31053",
-      "31055",
-      "31057",
-      "31059",
-      "31061",
-      "31065",
-      "31067",
-      "31069",
-      "31071",
-      "31077",
-      "31079",
-      "31081",
-      "31083",
-      "31087",
-      "31089",
-      "31091",
-      "31093",
-      "31095",
-      "31097",
-      "31099",
-      "31101",
-      "31105",
-      "31111",
-      "31115",
-      "31119",
-      "31121",
-      "31123",
-      "31125",
-      "31127",
-      "31129",
-      "31131",
-      "31133",
-      "31135",
-      "31137",
-      "31139",
-      "31141",
-      "31143",
-      "31145",
-      "31147",
-      "31149",
-      "31151",
-      "31153",
-      "31155",
-      "31157",
-      "31159",
-      "31161",
-      "31167",
-      "31169",
-      "31171",
-      "31175",
-      "31177",
-      "31179",
-      "31181",
-      "31185"
-     ]
-    },
     "NC": {
      "state_fips": "37",
      "u": 0.679598,
@@ -266,16 +180,132 @@
      ]
     }
    },
-   "counties": 126,
+   "counties": 50,
    "by_class": {
-    "rural": 98,
-    "suburban": 26,
-    "urban": 2
+    "rural": 24,
+    "suburban": 25,
+    "urban": 1
    },
    "use": "the fail path's evidence: read only after the first result is recorded and a rebuilt room step is registered fresh; never pooled with the first set"
   },
-  "host_prerequisite": "done 2026-11-11 (coordinator ruling after D-389): each host's terms and metadata pages were read and its count-query URL passed robots and the AI-agent rule through the guard, with no data read (pipeline/terms_hunt.py --run d389; validation/parcel_terms/evidence_d389.json); all three cleared and are recorded in pipeline/access_extra.yaml hosts: enterprise.gisdata.mn.gov (MnGeo: right to use for any purpose), gis.ne.gov (layer licenceInfo: general use and analysis, no restriction stated), services.nconemap.gov (NC OneMap: free and unrestricted use policy)",
-  "host_refusal_rule": "a guard refusal or unclear terms for a state's host, at any later check (the dry run or the scoring run, before any count), is final for that state: the state is removed and never re-admitted for E-192. If it is a first-set state, the first set is recomputed by first_set_rule from the remaining unseen-pool states (in hash order) before any count is read, and the recomputation is recorded; the second set is then the states left over. If fewer than 10 evidence counties remain in the first set, F2 is INSUFFICIENT EVIDENCE (not passed) and the G-C fallback applies. A second-set state refused is dropped from the fail path the same way"
+  "host_prerequisite": "done 2026-11-11 (coordinator ruling after D-389): each host's terms and metadata pages were read and its count-query URL passed robots and the AI-agent rule through the guard, with no data read (pipeline/terms_hunt.py --run d389; validation/parcel_terms/evidence_d389.json). Recorded in pipeline/access_extra.yaml hosts: enterprise.gisdata.mn.gov (MnGeo: right to use for any purpose) and services.nconemap.gov (NC OneMap: free and unrestricted use policy). Nebraska (gis.ne.gov) not recorded: terms not clearly open (test_set.removed_states)",
+  "host_refusal_rule": "a guard refusal or unclear terms for a state's host, at any later check (the dry run or the scoring run, before any count), is final for that state: the state is removed and never re-admitted for E-192. If it is a first-set state, the first set is recomputed by first_set_rule from the remaining unseen-pool states (in hash order) before any count is read, and the recomputation is recorded; the second set is then the states left over. If fewer than 10 evidence counties remain in the first set, F2 is INSUFFICIENT EVIDENCE (not passed) and the G-C fallback applies. A second-set state refused is dropped from the fail path the same way",
+  "removed_states": {
+   "NE": {
+    "state_fips": "31",
+    "counties": 76,
+    "why": "host gis.ne.gov terms read 2026-11-11 through the guard: the layer licence says 'for general use and analysis' with authority left to the counties; not clearly open, and unclear terms stay out (coordinator ruling after D-389, 2026-11-10). Final for E-192 under host_refusal_rule; never re-admitted"
+   }
+  },
+  "thresholds_fixed": {
+   "adu": {
+    "sqft": 6498.39,
+    "acres": 0.14918,
+    "binding": "house width",
+    "setting": "4 ft side and rear for ADUs (HB 2186, SB 1346)",
+    "stage": "min(1, room x r), r = S(T_adu) / S(0.115 acre) from the class bins drawn uniformly between its log-uniform and uniform within-bin values, T_adu fixed in every draw (D-391)",
+    "ratio_by_form": {
+     "rural": {
+      "log-uniform": 0.914696,
+      "uniform": 0.93555
+     },
+     "suburban": {
+      "log-uniform": 0.902583,
+      "uniform": 0.926398
+     },
+     "urban": {
+      "log-uniform": 0.906237,
+      "uniform": 0.929158
+     }
+    }
+   },
+   "mm": {
+    "sqft": 5009.4,
+    "acres": 0.115,
+    "stage": "room share"
+   },
+   "source": "validation/accuracy/e192/model_ranges.json (T_adu fixed at 0.14918 acre in every draw; 0.115 acre), read from the model before any count",
+   "query_rounding": "each count query's where clause states T in acres rounded to 5 decimals (0.14918 and 0.11500), as tools/f2_room_counts.py queries() formats it; the stub and synthetic keys use the same rounding, so a query, its record and its score use one value"
+  },
+  "code_maps_fixed": {
+   "file": "validation/accuracy/e192/code_maps.json",
+   "sha256": "57c6c68056817272dd6d28c62a9512f9684c3917a5a783844d2d6fdd06a4c62f",
+   "inputs": "validation/accuracy/e192/codemap_inputs/ (layer metadata, distinct use values, MN county codes; read 2026-11-11 through the guard, no count; validation/accuracy/e192/codemap_reads.json)",
+   "residential_values": {
+    "MN": 20,
+    "NC": 224
+   },
+   "county_field_note": "the Minnesota layer's co_code holds the 5-digit FIPS; tools/f2_room_counts.py county_value accepts that form (commit ebbd217d, kept through the merge of 11060e8e)",
+   "amendment": "D-393 residential clause amendment (coordinator ruling, 2026-11-11), from the value lists alone, no count: codemap rerun under lane U/F's tightened rule (11060e8e), then tools/f2_clause_review.py excludes every taken value naming a multi-unit (X1), condominium or attached (X2), commercial (X3), institutional (X4), seasonal or recreational (X5), manufactured-home park (X6), mixed or other non-single-dwelling (X7) or vacant-land (X8) use; every value included or excluded, with its rule, is in validation/accuracy/e192/residential_clause_review.json; D-393 second ruling (coordinator, 2026-11-11): codemap also takes values naming exactly one dwelling unit in other words ('single unit', 'single res unit') with their land-cover combinations, and never values naming no unit count; then X1 to X8 apply",
+   "reads_outside_tool_check": {
+    "note": "the code-map inputs were read by a one-off script through pipeline.source_access.check and pipeline.http.fetch_bytes (release archive off), not through tools/f2_room_counts.py's own pre-check; every read with its URL, UTC time, bytes and SHA-256 is in validation/accuracy/e192/codemap_reads.json. An earlier attempt at about 05:25Z read the MN layer metadata and one statewide distinct useclass1 query that timed out (HTTP 503); its log was not written because the script stopped first, and its metadata bytes were replaced by the identical later read",
+    "urls": [
+     "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1?f=json",
+     "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=1%3D1&outFields=useclass1&returnDistinctValues=true&returnGeometry=false&f=json",
+     "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=1%3D1&outFields=co_code%2Cco_name&returnDistinctValues=true&returnGeometry=false&f=json",
+     "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+IN+%28%271%27%2C+%2701%27%2C+%27001%27%29&outFields=co_code%2Cco_name&returnDistinctValues=true&returnGeometry=false&f=json",
+     "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+IN+%28%272%27%2C+%2702%27%2C+%27002%27%29&outFields=co_code%2Cco_name&returnDistinctValues=true&returnGeometry=false&f=json",
+     "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=1%3D1&outFields=co_code%2Cco_name&returnDistinctValues=true&returnGeometry=false&f=json",
+     "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1?f=json",
+     "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1/query?where=1%3D1&outFields=parusedesc&returnDistinctValues=true&returnGeometry=false&f=json"
+    ]
+   }
+  },
+  "scoring_reads": "live count endpoints only: tools/f2_room_counts.py score sends count queries (where, returnCountOnly, f) to the recorded layer URLs through pipeline.http. It never reads the Part C copies of the Minnesota or North Carolina records downloaded in D-306 (data/partc_parcels/27*/, 37*/) or their archived page bytes; pipeline/e192_closed.py refuses those paths in every pipeline reader until E-192 and its fail path are closed (D-394)",
+  "pool_rule_registered": "all 37 registered first-set counties stay in the evidence set; none is added or removed after this registration. A county whose use field holds only numeric codes or values the residential clause does not take ends with fewer than 100 usable single-family parcels and is dropped and counted under the registered drop rule (F2_n), not removed by hand",
+  "adu_range_amendment": {
+   "decision": "D-393 follow-up after the G-G review (coordinator, 2026-11-11), before any count",
+   "now": "the ADU model range is the share of lots at or above a fixed T_adu = 0.14918 acre in every draw: the room draw times the within-bin split ratio S(T_adu) / S(0.115 acre), drawn per draw between its uniform-within-bin and log-uniform-within-bin values, capped at 1; central_adu at the log-uniform value; the band then widened by k = 2.04 in log terms around central_adu, [c x (P10/c)^k, min(1, c x (P90/c)^k)] (width_calibration). Built by lane U/F's 3327b1df. The measured side is unchanged: the share of single-family parcels at or above T_adu",
+   "superseded": "roomShareWithSetbacks(room, g) with g from setbackRoomFactorDraws at the ADU bills' setbacks, centred on the 0.115-acre central value (model_ranges.json SHA-256 aa5218dbc5c5550a0936dfde74aed404ed6d37acef44fa7cc03484d1339d42c2, registered on a5f25b56)",
+   "reason": "a method error found from the definitions by the G-G review, not from any result: the superseded range was a share of lots at or above 0.115 acre scaled by a setback factor, while the measured share counts lots at or above T_adu, so the two did not measure the same thing. No count or measured share of an evidence county existed when it was found",
+   "model_ranges_sha256": "ff961a2cf7574e1a429ca278996138129207b540770eee0f060522797b78a140",
+   "superseded_second": "11010b49's version, in which T(setting, d) was redrawn with the setback draws inside the ADU range (model_ranges.json SHA-256 9a60232a9e3d7f741777dfb3ae9e13c756725249f82331229ab9e96aa66afe76, registered on 97f90867); replaced after the second G-G review because the measured threshold is a fixed 0.14918 acre, so the model range must be at that same threshold in every draw (a definition fix, not from any result)",
+   "split_uncertainty": {
+    "decision": "coordinator ruling (a), 2026-11-11, fixed in writing before G-E is retaken",
+    "rule": "per draw, the ratio S(T_adu) / S(0.115 acre) is drawn uniformly between its value under the uniform-within-bin form and its value under the log-uniform-within-bin form (the two forms lotFit.ts already offers as its shape option), for the county's density class bins; the ADU share is that ratio times the room draw, capped at 1; central_adu stays at the log-uniform value",
+    "reason": "the within-bin split is a named assumption of the model with two forms it already offers; the ADU range must carry that assumption's uncertainty. It adds no parameter estimated from development data and is not fitted to the development reading",
+    "implementation": "lane U/F, tools/f2_model_ranges.ts (registered and development modes), both range files regenerated, with a test; G-E is then retaken by the fixed rule. If ADU coverage in development stays below 0.6, E-192 is not registered",
+    "superseded_note": "2026-11-11 (third G-G review): the sentence 'If ADU coverage in development stays below 0.6, E-192 is not registered' was superseded by the coordinator's width-calibration ruling (rule committed in 0b1ff93a) after the retaken reading of 0.448. From then on G-E stopped being an independent development check of the ADU range and became the fitting target of k"
+   },
+   "width_calibration": {
+    "decision": "coordinator ruling, 2026-11-11, written before anything is computed",
+    "rule": "one width factor k for the ADU range only. For a county with central_adu c and ADU range P10, P90, the widened band is [c x (P10 / c)^k, min(1, c x (P90 / c)^k)] (symmetric in log terms around central_adu). k is the smallest value on the grid 0.01, 0.02, ... at which the widened band contains the development measured share S(>= T_adu) (guards.G-E.development_reading_rule) in at least 0.80 of the 221 development counties pooled, urban counties included. k is then applied unchanged to the 37 Minnesota counties and to the funnel's ADU Fits range",
+    "not_changed": "the 0.115-acre range (development coverage 0.796); the pass rule; the class reading stays reported, not gating",
+    "data": "development counties only (the D-042/D-046 truth counties, already seen); no evidence-county value exists or is read",
+    "guard": "k is searched on the grid up to the cap of G-D (5.00); if no k up to the cap reaches 0.80, E-192 is not registered",
+    "history": "per-draw T: development ADU coverage 0.828; fixed T_adu: 0.385; fixed T_adu with the within-bin split: 0.448; then this calibration (D-394)",
+    "result": {
+     "k": 2.04,
+     "coverage_at_1": 0.448,
+     "coverage_at_k": 0.8009,
+     "by_class": {
+      "rural": {
+       "n": 133,
+       "coverage_at_1": 0.4361,
+       "coverage_at_k": 0.8496
+      },
+      "suburban": {
+       "n": 74,
+       "coverage_at_1": 0.5541,
+       "coverage_at_k": 0.8649
+      },
+      "urban": {
+       "n": 14,
+       "coverage_at_1": 0.0,
+       "coverage_at_k": 0.0
+      }
+     },
+     "record": "validation/accuracy/e192/width_calibration.json",
+     "sha256": "c996e8e798967318d12ec8e15b7b50309d8b2b605aad0bd6ac0a498b546e0c54",
+     "tool": "tools/f2_width_calibration.py",
+     "note": "estimated on development data only; covers 0.80 of the development counties by construction; urban counties stay uncovered at k (0.0 of 14), disclosed"
+    },
+    "caveats": "(1) k is fitted to in-sample residuals: the development counties are the counties the room model and its class bins were fit on, so fresh counties will usually sit further from the model and k is likely too small for them. (2) The development measured ADU share is log-uniform interpolated within the 0.115 to 0.25 acre bin, the same assumption central_adu uses, while Minnesota's counts at T_adu are exact, so the development fit can understate the gap the fresh test shows. (3) Urban counties: in all 14 development urban counties central_adu lies below the band (the unwidened P10 is above central_adu, because the room draws sit above the central room share there), and the measured share lies below central_adu (median log ratio -0.340). With P10 above central_adu, raising P10 / central_adu to the power k > 1 moves the lower edge further up, so widening moves the urban band away from the measured share and no k covers them (urban coverage 0.0 at k = 2.04). Reported, not gating",
+    "timing_and_free_choices": "the rule was committed in 0b1ff93a at 2026-11-11T02:56:59-05:00 and the result in a5f85af5 at 02:57:34-05:00, 35 seconds apart: the rule was written down first and then run once. Its only free choices are the 0.80 target, the 0.01 grid and the log-symmetric form of the widening; each was set by the coordinator's ruling before the calculation, and k follows from them and the development data",
+    "band_exact": "the band is exactly the registered formula [c x (P10/c)^k, min(1, c x (P90/c)^k)] with no clamp (lane U/F's e9c4ba6d). Where central_adu c lies outside the unwidened P10 to P90 range, the band does not contain c and the drawn P50 can lie outside the band: 2 of the 87 evidence counties and 14 of the 221 development counties. The scorer reads only P10, P90 and central (the log ratio uses central_adu); the drawn P50 enters no gate"
+   }
+  },
+  "model_ranges_input": "validation/accuracy/e192/model_ranges.json is a committed input built on f5 (branch f5/funnel-uf, commit e9c4ba6d07ee34920609515e7d85169b9e6fd7ed) by tools/f2_model_ranges.ts from the f5 lever code (model/src/lotFit.ts, model/src/eligibility.ts) with k = 2.04, SHA-256 ff961a2cf7574e1a429ca278996138129207b540770eee0f060522797b78a140; the scoring branch carries it as an input and does not rebuild it. E-192's Fits room claim applies to that lever code, and to the funnel's ADU Fits range with the same k, as merged into the production build; if that code changes before it is merged, the claim does not carry over without a new check"
  },
  "holdout": {
   "unit": "market",
@@ -298,7 +328,7 @@
     "id": "F2_n",
     "metric": "evidence_counties",
     "gating": true,
-    "rule": "at least 10 evidence counties with a measured share for the threshold; fewer is INSUFFICIENT EVIDENCE (not passed)"
+    "rule": "at least 10 evidence counties with a measured share for the threshold; fewer is INSUFFICIENT EVIDENCE (not passed). A county is dropped for a threshold, and counted with its reason, if: a query failed; it has under 100 usable single-family parcels; or its count at or above the threshold is outside [0, usable] (more parcels at or above the threshold than usable parcels, or a negative count)"
    },
    {
     "id": "F2_coverage",
@@ -310,7 +340,7 @@
     "id": "F2_log_ratio",
     "metric": "median_log_ratio",
     "gating": true,
-    "rule": "median over evidence counties of ln(measured / central) within [-0.15, 0.15], for each threshold"
+    "rule": "median over evidence counties of ln(measured / central) within [-0.15, 0.15], for each threshold. A measured share of 0 has no log ratio: it is kept for F2_coverage and given ln(1e-6 / central) for the median, which counts it as far below"
    },
    {
     "id": "F2_by_class",
@@ -319,9 +349,11 @@
     "rule": "coverage and median log ratio reported per density class (rural, suburban, urban); a class more than 0.2 below the pooled coverage raises the G-A flag, answered in writing"
    }
   ],
-  "combine": "protocol v2 combine rule over the gating components and thresholds"
+  "combine": "protocol v2 combine rule over the gating components and thresholds",
+  "scorer": "tools/f2_score.py (pure function score(); the constants MIN_COUNTIES 10, MIN_PARCELS 100, COVERAGE_MIN 0.6, LOG_RATIO_MAX 0.15, CLASS_MARGIN 0.2, ZERO_FLOOR 1e-6 are this registration's rules)",
+  "independence_note": "all 37 first-set counties are in one state, read from one statewide layer (MnGeo plan_parcels_open) at one vintage, so their measurement and coding errors are correlated; the 0.6 coverage bar's reading (a lower coverage has under 4% chance at n = 10 if the true rate is 0.8) assumes independent counties and is weaker here. Disclosed with the result; the bar is not changed (second G-G review, 2026-11-11)"
  },
- "fail_path": "if F2 fails: the Fits room step is not shown as checked on fresh evidence; it is rebuilt only for reasons from data or published evidence (a lot-area source, a documented method error), never from the first set's counts, which are not inspected beyond the registered report; the rebuilt step is registered fresh and checked once on the second set (Nebraska and North Carolina, fixed now); a host refusal or unclear terms is handled by test_set.host_refusal_rule (final for that state)",
+ "fail_path": "if F2 fails: the Fits room step is not shown as checked on fresh evidence; it is rebuilt only for reasons from data or published evidence (a lot-area source, a documented method error), never from the first set's counts, which are not inspected beyond the registered report; the rebuilt step is registered fresh and checked once on the second set (North Carolina, 50 counties, fixed now; Nebraska removed on its terms); a host refusal or unclear terms is handled by test_set.host_refusal_rule (final for that state)",
  "reader": {
   "module": "tools/f2_room_counts.py (lane U/F)",
   "rule": "refuses every count query against an evidence county until the scoring unlock holds; count queries only; each query's URL, UTC time and response in the result; release archive off in the scoring run"
@@ -329,7 +361,9 @@
  "scoring": {
   "unlock": "validation/accuracy/e192_scoring_unlock.json",
   "call": "pipeline.scoring_unlock.require_scoring_unlock('validation/accuracy/e192_scoring_unlock.json', experiment='E-192', allowed_after=('validation/accuracy/e192_scoring_started.json',))",
-  "requires": "a decision D-nnn; the scoring commit with its review record (G-G); the dry-run commit equal to guards.G-F; this registration and its SHA-256, not a draft and passing the R20 lint; the branch tracking phase3/cross-validation; a clean tree; HEAD equal to or descending from the scoring commit with only the review record, the unlock, the start marker and appended AI-USE-LOG rows changed"
+  "requires": "a decision D-nnn; the scoring commit with its review record (G-G); the dry-run commit equal to guards.G-F; this registration and its SHA-256, not a draft and passing the R20 lint; the branch tracking phase3/cross-validation; a clean tree; HEAD equal to or descending from the scoring commit with only the review record, the unlock, the start marker and appended AI-USE-LOG rows changed",
+  "branch_plan": "approved and executed (D-394, 2026-11-11): e192/score is cut from origin/phase3/cross-validation (03cc144f) and carries only E-192's files, copied by path from f5/e192-register: tools/f2_room_counts.py, tools/f2_score.py, tools/f2_clause_review.py, tools/f2_dev_reading.py, tools/f2_width_calibration.py and tools/f2_model_ranges.ts (provenance of the committed ranges; not run there); pipeline/e192_closed.py with its hooks in pipeline/partc_parcels.py and pipeline/release_archive.py; protocol v2.4: pipeline/protocol_v2.py, validation/protocol_v2.json, validation/protocol_archive/protocol_v2_2.3_38356196.json, docs/VALIDATION-PROTOCOL-V2.md; pipeline/access_extra.yaml (the MN and NC host rows), pipeline/terms_hunt.py (run d389) and validation/parcel_terms/evidence_d389.json; validation/accuracy/e192/** and validation/registrations/e192_registration.json; tests: tests/python/test_f2_tools.py, test_e192_closed.py, and the protocol-2.4 changes to test_protocol_v2.py, test_e188.py, test_e189.py and test_e185_split_check.py, with phase3's E-185 assertions kept, and test_outbound_guard.py; records: the E-192 entry of validation/experiments.json (docs/EXPERIMENTS.md regenerated), the decision rows D-389, D-390, D-391, D-393 and D-394, and AI-use log rows. Branch-only edits: tests whose f5 code is absent there (tools/f2_model_ranges.ts, pipeline/funnel_geo.py) skip. No other f5 work enters phase3",
+  "branch": "e192/score, tracking origin/phase3/cross-validation (cut from 03cc144f); the scoring commit offered for the G-G review descends from 764fd310; no scoring unlock exists"
  },
  "guards": {
   "G-A": {
@@ -383,8 +417,24 @@
    "fallback_effect": "the Fits room step keeps the freeze-3.3 room share at official settings (validated on the D-042/D-046 counties only), labelled 'not confirmed on fresh counties (E-192)'; the setback lever's room effect is not shown as checked; the fail path above applies"
   },
   "G-D": {
-   "coefficients": [],
-   "none_reason": "E-192 estimates no coefficient: it scores at official lever settings, where the setback factor g is 1 (group F test), and the room model's coefficients are freeze-3.3's (estimated on the D-042/D-046 truth set, refitted under D-363)"
+   "coefficients": [
+    {
+     "name": "k_adu_width",
+     "what": "the ADU range's width factor (test_set.adu_range_amendment.width_calibration)",
+     "source": "estimated_capped",
+     "cap": 5.0,
+     "estimated_on": "the 221 development counties (D-042/D-046 truth counties), development data only",
+     "horizons": [
+      "cross_section"
+     ],
+     "tested_horizons": [
+      "cross_section"
+     ],
+     "value": 2.04,
+     "sensitivity_note": "k is fitted to development coverage; the fresh test on the 37 Minnesota counties is the check of k"
+    }
+   ],
+   "note": "the ADU range is the share of lots at or above a fixed T_adu = 0.14918 acre in every draw (room share times the within-bin split ratio drawn per draw between its uniform and log-uniform forms), widened by k around central_adu; the 0.115-acre range is the room share. The room model's coefficients and the class bins are freeze-3.3's"
   },
   "G-E": {
    "component_audit": [
@@ -392,23 +442,160 @@
      "component": "C1_bill_threshold_setbacks",
      "phase": "single_cross_section",
      "readings": {
-      "coverage80": "pending: hide-one-county reading on the truth counties with lot-size bins",
-      "median_log_ratio": "pending: the same rows"
+      "coverage80": 0.8009,
+      "median_log_ratio": 0.0076
      },
-     "by_class": "pending"
+     "readings_mm_threshold": {
+      "coverage80": 0.7964,
+      "median_log_ratio": 0.0011
+     },
+     "n": 221,
+     "by_class": {
+      "adu": {
+       "rural": {
+        "n": 133,
+        "coverage80": 0.8496,
+        "median_log_ratio": 0.0277,
+        "flag": false
+       },
+       "suburban": {
+        "n": 74,
+        "coverage80": 0.8649,
+        "median_log_ratio": -0.0232,
+        "flag": false
+       },
+       "urban": {
+        "n": 14,
+        "coverage80": 0.0,
+        "median_log_ratio": -0.3403,
+        "flag": true
+       }
+      },
+      "mm": {
+       "rural": {
+        "n": 133,
+        "coverage80": 0.8797,
+        "median_log_ratio": 0.007,
+        "flag": false
+       },
+       "suburban": {
+        "n": 74,
+        "coverage80": 0.7973,
+        "median_log_ratio": -0.0109,
+        "flag": false
+       },
+       "urban": {
+        "n": 14,
+        "coverage80": 0.0,
+        "median_log_ratio": -0.2319,
+        "flag": true
+       }
+      }
+     },
+     "what": "the ADU width calibration record: the development counties are the counties k was estimated on, so the ADU coverage here (0.801) meets 0.80 by construction and is not evidence about the evidence counties; the 0.115-acre reading (0.796) is unchanged by the calibration. Registered scorer tools/f2_score.py on the 221 truth counties against validation/accuracy/e192/dev_ranges.json (widened ADU band); tools/f2_dev_reading.py",
+     "dev_reading_sha256": "e1429e0f4aa16f3d35ff84ee0f660010dcc4668a1eac581c4d1656eefdd048b0",
+     "caveats": "in sample: the room model was fit on these counties, so the reading is optimistic; the log-uniform split shares the model's within-bin assumption, so it checks the base share and the bins more than the within-bin shape",
+     "observation": "ADU coverage 0.801 by construction (rural 0.850, suburban 0.865, urban 0.0 of 14), median log ratio 0.008; 0.115 acre coverage 0.796, median 0.001. The urban class stays uncovered at both thresholds: the model sits above measured urban room shares (G-A flag, disclosed; class readings are reported, not gating). In sample; the log-uniform split shares the model's within-bin assumption",
+     "superseded": {
+      "model_only_reading": {
+       "readings": {
+        "coverage80": 0.973,
+        "median_log_ratio": -0.0153
+       },
+       "readings_mm_threshold": {
+        "coverage80": 0.973,
+        "median_log_ratio": -0.0035
+       },
+       "what": "model-only development reading (coordinator ruling, 2026-11-11), from validation/accuracy/e192/model_ranges.json (tools/f2_model_ranges.ts; 5,000 draws, seed 20261014): over the 37 first-set counties, coverage80 is the share whose central room share (roomShareCentral) lies inside the stage's own P10 to P90, and median_log_ratio is the median of ln(central / P50). No parcel value enters it, so it checks the range's construction only, not its accuracy; the measured comparison is the score itself"
+      },
+      "second": {
+       "readings": {
+        "coverage80": 0.8281,
+        "median_log_ratio": 0.0076
+       },
+       "readings_mm_threshold": {
+        "coverage80": 0.7964,
+        "median_log_ratio": 0.0011
+       },
+       "dev_reading_sha256": "0e441d974d3ed12dd5deccee81dad7d7a62a1d61385e312c930bb67335af77fa",
+       "note": "on 11010b49's ranges (T redrawn per draw)"
+      },
+      "third": {
+       "readings": {
+        "coverage80": 0.3846,
+        "median_log_ratio": 0.0076
+       },
+       "readings_mm_threshold": {
+        "coverage80": 0.7964,
+        "median_log_ratio": 0.0011
+       },
+       "dev_reading_sha256": "3bb186b7c874598071688532842daff8baa39d77ca9aebf452637e9090c39b42",
+       "note": "on 89e80b24's ranges (fixed T_adu, no split uncertainty)"
+      },
+      "fourth": {
+       "readings": {
+        "coverage80": 0.448,
+        "median_log_ratio": 0.0076
+       },
+       "readings_mm_threshold": {
+        "coverage80": 0.7964,
+        "median_log_ratio": 0.0011
+       },
+       "dev_reading_sha256": "724ba8407bccf2fa4e6891fb9188d2ae6b43eb5f9ad49abe38f74730d9608998",
+       "note": "on d237d041's ranges (split carried, k = 1)"
+      }
+     },
+     "dev_ranges_sha256": "8c47efd367e156519478311cca7d7698923c0045f34775162d1a2026aadee067",
+     "calibration_record": {
+      "k": 2.04,
+      "coverage_at_1": 0.448,
+      "coverage_at_k": 0.8009,
+      "by_class": {
+       "rural": {
+        "n": 133,
+        "coverage_at_1": 0.4361,
+        "coverage_at_k": 0.8496
+       },
+       "suburban": {
+        "n": 74,
+        "coverage_at_1": 0.5541,
+        "coverage_at_k": 0.8649
+       },
+       "urban": {
+        "n": 14,
+        "coverage_at_1": 0.0,
+        "coverage_at_k": 0.0
+       }
+      },
+      "file": "validation/accuracy/e192/width_calibration.json",
+      "sha256": "c996e8e798967318d12ec8e15b7b50309d8b2b605aad0bd6ac0a498b546e0c54"
+     }
     }
-   ]
+   ],
+   "development_reading_rule": {
+    "decision": "coordinator ruling 2026-11-11 (D-394 follow-up), fixed before any truth-county share is computed",
+    "counties": "the D-042/D-046 truth counties with lot-size bins in validation/eligible_lots_truth.json (already seen; development use allowed), excluding none by outcome",
+    "measured": "S(>= 0.115) = (b0115_025 + b025_1 + b1_10 + ge_10) / (all bins, missing excluded), exact at the bin edge; S(>= 0.14918) = S(>= 0.25) + b0115_025 x ln(0.25 / 0.14918) / ln(0.25 / 0.115) / total: log-uniform lot area within the 0.115 to 0.25 acre bin. Approximate, labelled so, used for G-E only",
+    "model": "each county's ADU range (at the fixed T_adu = 0.14918 acre) and 0.115-acre range from the development mode of tools/f2_model_ranges.ts (validation/accuracy/e192/dev_ranges.json; it can never overwrite validation/accuracy/e192/model_ranges.json)",
+    "scorer": "the registered scorer tools/f2_score.py on these shares and ranges (same components and rules)",
+    "caveat": "the log-uniform split shares the model's own within-bin assumption, so this reading checks the base share and the bins more than the within-bin shape"
+   }
   },
   "G-F": {
-   "dry_run_commit": "pending: set after the dry run, to the commit it ran on",
-   "dataset": "a stubbed count service in the ArcGIS REST layout answering fixed synthetic counts for the first-set counties (seed 192)",
+   "dry_run_commit": "764fd310d624829c79f1517619365af9a84df9b3",
+   "dataset": "a stubbed count service in the ArcGIS REST layout answering fixed synthetic counts for the first-set counties (seed 192); the synthetic county file validation/accuracy/e192/dry_run/synthetic_counts.json and a synthetic code map, in a throwaway clone with a bare remote",
    "steps": [
     "commit",
     "push",
     "gitleaks",
     "branch_tracking",
     "unlock"
-   ]
+   ],
+   "record": "validation/accuracy/e192/dry_run.json",
+   "ran_utc": "2026-11-11T08:45:43+00:00",
+   "result": "pass, 12 of 12 steps (tools/f2_room_counts.py dry-run on the head of e192/score, tracking phase3/cross-validation; real 5-digit MN county codes; an end-to-end North Carolina POST request; the commit holds the real code map, the clone uses the synthetic one)",
+   "earlier_runs": "ebbd217d, a3c54551, b56ccb36, 34cc9629 and lane U/F's runs on 11060e8e, 142219b3, 11010b49, 89e80b24, d237d041, 3327b1df and e9c4ba6d are superseded",
+   "second_run_refusal": "in the dry run the second scoring run is refused by the scoring unlock (pipeline/scoring_unlock.py, the HEAD-descent check after the marker and result commits), before tools/f2_room_counts.py reaches its own scored-once marker check; that marker check (a start marker or result anywhere in history refuses) is covered by unit tests in tests/python/test_f2_tools.py, among them test_a_crashed_run_is_refused_by_the_marker_check"
   },
   "G-G": {
    "review_record": "validation/reviews/<commit>.json",
@@ -423,5 +610,6 @@
   ],
   "components": [],
   "pass_possible": null
- }
+ },
+ "adequacy_note": "protocol v2 requires an `adequacy` field in every registration and recomputes it in check_registration; for a report_only gate it carries no minimum (pass_possible null). F2's own minimum is F2_n (at least 10 counties). The G-G review asked to remove it as copied; it cannot be removed while the protocol requires it, so it is kept as the protocol computes it and marked here as not used by F2 Coordinator ruling (2026-11-11): kept with this note; no protocol amendment."
 }

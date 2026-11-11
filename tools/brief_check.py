@@ -144,6 +144,8 @@ LITERALS: dict[str, object] = {
     "e189": {"2026 county permits", "Freeze-3", "2026"},  # D-362: the year of the E-189 outcomes, in the range-reliability disclosure
     # D-347: the E-191 note's version label and the rate's unit
     "e191": {"freeze-3", "1,000 eligible lots"},
+    # D-398: the room step's fresh-evidence check, word for word (E-192's scored county count)
+    "e192": {"10 rural and suburban counties"},
     # D-332: E-188's registered gate and check ids and candidate components (docs/FREEZE-4-REGISTRATION.md sections 2 and 5)
     "check": re.compile(r"G1|C[1-5]|N(?:[1-9]|1[01])"),
     # D-352: bill numbers in the generated outputs' template text

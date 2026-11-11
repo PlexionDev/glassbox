@@ -88,12 +88,11 @@ hosts:
   # D-389 (coordinator, 2026-11-10): E-192 (F2) parcel hosts, recorded only after their terms and metadata pages were
   # read and their query URLs passed robots and the AI-agent rule through the guard (pipeline/terms_hunt.py --run d389;
   # validation/parcel_terms/evidence_d389.json; no data read). Count queries only (returnCountOnly), at scoring.
+  # Nebraska (gis.ne.gov) was read and not recorded: its layer licence ('for general use and analysis') is not
+  # clearly open, and unclear terms stay out (coordinator ruling after D-389, 2026-11-10); final for E-192.
   - host: enterprise.gisdata.mn.gov
     used_by: "E-192 first evidence set (Minnesota): count queries on us_mn_state_mngeo/plan_parcels_open/FeatureServer/1, at scoring only"
     terms_basis: "MnGeo disclaimer page (mn.gov/mngeo/gis-data-and-maps/disclaimer.jsp, read 2026-11-11): 'you and/or your organization have the right to use it for any purpose'; as-is disclaimer; robots checked by the guard 2026-11-11"
-  - host: gis.ne.gov
-    used_by: "E-192 second evidence set (Nebraska, fail path only): count queries on StatewideParcelsExternal/FeatureServer/0"
-    terms_basis: "layer item licenseInfo (portal item 7075c70fd53449d58f26642852234b2d, read 2026-11-11): 'for general use and analysis'; authority lies with the counties; no use restriction stated; only derived counts are published; robots checked by the guard 2026-11-11"
   - host: services.nconemap.gov
     used_by: "E-192 second evidence set (North Carolina, fail path only): count queries on NC1Map_Parcels/MapServer/1"
     terms_basis: "NC OneMap terms page (www.nconemap.gov/pages/terms, item e60514c3b78542ef9902e3d7f7a671c1, read 2026-11-11): 'free and unrestricted use policy'; no written release required; robots checked by the guard 2026-11-11"
