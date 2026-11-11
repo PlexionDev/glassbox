@@ -222,10 +222,9 @@ def score_cmd(root: Path, stub: str | None) -> dict:
         raise SystemExit("f2 score: refused: the release archive is not off")
     code_maps = json.loads((root / CODE_MAPS).read_text())
     model = json.loads((root / MODEL).read_text())
-    coauthor = "Co-Authored-By: Claude Opus 5.5 <" + "noreply" + "@" + "anthropic.com>"  # split: no address literal in code
     (root / STARTED).write_text(json.dumps({"experiment": EXPERIMENT, "unlock": info, "started_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
                                             "code_maps_sha256": sha(root / CODE_MAPS), "model_ranges_sha256": sha(root / MODEL), "stub": bool(stub)}, indent=1) + "\n")
-    marker = commit_push(root, [STARTED], f"E-192 start marker\n\n{coauthor}\n")
+    marker = commit_push(root, [STARTED], "E-192 start marker: the one scoring run has started (scored once; tools/f2_room_counts.py)")  # the operator's commit
     fetch = stub_fetch(json.loads(Path(stub).read_text())) if stub else real_fetch
     got = run_counts(fetch, code_maps, model)
     import importlib.util
@@ -237,7 +236,7 @@ def score_cmd(root: Path, stub: str | None) -> dict:
            "release_archive": "off (GLASSBOX_ARCHIVE=0, set and checked by the scorer)", **got, "readings": readings}
     (root / RESULT).parent.mkdir(parents=True, exist_ok=True)
     (root / RESULT).write_text(json.dumps(res, indent=1) + "\n")
-    commit_push(root, [RESULT], f"E-192 scored once{' (stub)' if stub else ''}: {readings['result']}\n\n{coauthor}\n")
+    commit_push(root, [RESULT], f"E-192 scored once{' (stub)' if stub else ''}: {readings['result']}")
     return res
 
 
