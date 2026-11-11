@@ -8,6 +8,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { districtIncrements, E181_OPT_OUT_NOTE, optOutOutsideShares, placeSplitShares, type PlaceShares, type Shares } from "../../cli/district-increments.ts";
+import * as DI from "../../cli/district-increments.ts";
+import { DIGESTS_PRE_I, incrementDigests, splitDigests } from "./opt-out-district-frozen.ts";
 import { makeRng, municipality, optOutExclusions, reformReach, type CountyHomes, type ExcludedPlace, type MunicipalPart } from "../../model/index.ts";
 
 const BLOCKS = "data/processed/districts/sld_block_assignment.parquet";
@@ -208,4 +210,9 @@ test("opt-out shares are refused at floor 1, and a county with opted-out towns b
   const { shares, sb } = await base();
   assert.throws(() => districtIncrements({ shares, outside: sb.outside, exclude: [], scenarios: scenarios(), draws: D,
     optOut: { rows, floor: 0, basisPlaces: [], outside: { lower: new Map(), upper: new Map() } } }), /no opt-out shares/);
+});
+
+test("no opt-out: placeSplitShares and districtIncrements reproduce the pre-group-I digests (six setups: no allocation, E-176, E-181; HB 2186- and SB 1346-style)", { skip }, async () => {
+  assert.deepEqual(await splitDigests(DI), DIGESTS_PRE_I.split);
+  assert.deepEqual(await incrementDigests(DI), DIGESTS_PRE_I.increments);
 });
