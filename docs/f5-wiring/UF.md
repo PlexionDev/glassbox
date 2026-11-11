@@ -72,3 +72,10 @@ The statewide base (P50 3,127,124) is 95% of ACS detached homes (3,287,467). So 
 ## U5 replaced (coordinator ruling, recorded in D-391)
 
 U5 as written stays in the tests as a strict xfail (its failure is the record). Its replacement: **U5a** ranges ordered in every area (pass); **U5b** Unlocked lots never above the lot base in any draw or area, both readings (pass); **U5c** each county's P50 lot base within the base method's own validated band around ACS detached homes (fails in 2 of 67, both parcel-count counties whose measured count over k lies below the band; strict xfail pending a ruling). The staff text "estimated from Census detached homes and county parcel records; the range reflects how well Census counts match parcel records (about 4% typical error)" is carried in each Unlocked `source` string, the only free text the area schema allows there. **Ask (app lane):** a `note` field on `lots_homes` would let the card show it under the number rather than on hover.
+
+## E-192 (F2) tooling
+
+- `tools/f2_model_ranges.ts`: the model side (no parcel value), written to `validation/accuracy/e192/model_ranges.json`, for G-E and the scorer.
+- `tools/f2_room_counts.py`: `codemap` (offline, from the metadata and the use field's value list), `score` (behind the shared scoring unlock; count-only queries), `dry-run` (G-F). `tools/f2_score.py`: the registered pass rule.
+- Before the real dry run that precedes scoring: read each layer's use-field value list (one distinct-values query per layer through the guard, no counts) and the MN county-code list, run `codemap` for MN, and commit `validation/accuracy/e192/code_maps.json`; then set the registration's G-F `dry_run_commit` to the dry run's commit (today's synthetic dry run ran on 9d82f260471448c99f72d3e55858da70fa24e129).
+- The registration lives on `f5/funnel-reg`; the dry run used its draft as a clone-only copy (dummy G-E readings, status REGISTERED only in the clone).

@@ -1,0 +1,77 @@
+{
+ "experiment": "E-192",
+ "result": "pass",
+ "commit": "9d82f260471448c99f72d3e55858da70fa24e129",
+ "ran_utc": "2026-11-11T05:09:55+00:00",
+ "what": "tools/f2_room_counts.py dry-run: the scoring path on the synthetic county file (seed 192) in a throwaway clone with a bare remote",
+ "registration_draft_sha256": "b4d79a13abb37038328cd2d18c9c6c398fdd3788bcb65fe537e5124d794eba8c",
+ "model_ranges_sha256": "aa5218dbc5c5550a0936dfde74aed404ed6d37acef44fa7cc03484d1339d42c2",
+ "synthetic_sha256": "45eebf16593b987320b703e07fcd720f38457e77d00887fcaa29d0ea498aff77",
+ "code_sha256": {
+  "tools/f2_room_counts.py": "6ab432d7b65c59da72d7bac9414426e116c32174dc49afcda860b3dff60edfc1",
+  "tools/f2_score.py": "53aec3f6145761bf45c47d7fd328c9e4da4a204bd79a11550cfbc41c60d0c9ac",
+  "tools/f2_model_ranges.ts": "6563335e46524abc00a49d55b4f70001262a2e0046dc41b229b0f00887233dbd"
+ },
+ "dummy_result": {
+  "queries": 148,
+  "result": "FAIL",
+  "n": {
+   "adu": 37,
+   "mm": 37
+  }
+ },
+ "steps": [
+  {
+   "step": "clone, bare remote, branch tracks origin/phase3/cross-validation",
+   "ok": true
+  },
+  {
+   "step": "commit through the hooks (Rules Gate with gitleaks and the R20 lint)",
+   "ok": true,
+   "detail": "Users/paulmartinez/Projects/permit-f5-UF/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-UF/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+  },
+  {
+   "step": "push to the bare remote",
+   "ok": true
+  },
+  {
+   "step": "unlock refused before the review record and unlock exist",
+   "ok": true,
+   "detail": "validation/accuracy/e192_scoring_unlock.json does not exist"
+  },
+  {
+   "step": "the count tool refuses to run without the scoring unlock",
+   "ok": true,
+   "detail": "root=root)  # refuses without it\n  File \"/private/var/folders/6w/2xxv160x367_t_wf_5sg1fzh0000gn/T/e192-dry-run-oswfq21v/clone/pipeline/scoring_unlock.py\", line 212, in require_scoring_unlock\n    raise ScoringRefused(f\"{experiment} scoring refused:\\n  \" + \"\\n  \".join(probs))\npipeline.scoring_unlock.ScoringRefused: E-192 scoring refused:\n  validation/accuracy/e192_scoring_unlock.json does not exist\n"
+  },
+  {
+   "step": "review and unlock commit through the hooks",
+   "ok": true,
+   "detail": "Users/paulmartinez/Projects/permit-f5-UF/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-UF/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+  },
+  {
+   "step": "the shared unlock accepts it",
+   "ok": true
+  },
+  {
+   "step": "score on the stubbed count service: marker commit and push, count-only queries, scorer, result commit and push",
+   "ok": true,
+   "detail": "E-192 FAIL (stub)\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-UF/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n"
+  },
+  {
+   "step": "every query count-only (where, returnCountOnly, f), with URL, UTC time and response; archive untouched; tree clean",
+   "ok": true,
+   "detail": "{\"queries\": 148, \"count_only\": true}"
+  },
+  {
+   "step": "marker and result are on the remote branch",
+   "ok": true,
+   "detail": "E-192 scored once (stub): FAIL\nE-192 start marker: the one scoring run has started (scored once; tools/f2_room_counts.py)\nE-192 dry run: review record and scoring unlock\nE-192 dry run: registration copy and code map\nD-391: E-192 dry-run county codes two digits without a value list\nD-391: E-192 scori"
+  },
+  {
+   "step": "a second run is refused (scored once)",
+   "ok": true,
+   "detail": "scoring_unlock.py\", line 212, in require_scoring_unlock\n    raise ScoringRefused(f\"{experiment} scoring refused:\\n  \" + \"\\n  \".join(probs))\npipeline.scoring_unlock.ScoringRefused: E-192 scoring refused:\n  files changed after the reviewed commit (unreviewed): ['validation/accuracy/e192/result.json']\n"
+  }
+ ]
+}
