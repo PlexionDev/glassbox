@@ -217,6 +217,13 @@ def real_fetcher(root: Path):
     return fetch
 
 
+RETRY_AFTER_CAP = 120.0  # seconds: the longest Retry-After the scorer honours before its next identical try
+
+
+class RateLimited(RuntimeError):
+    """HTTP 429 still answered after the last try: the run stops (a hard stop), never a dropped county."""
+
+
 class RetryableBody(RuntimeError):
     """A 200 answer that is not a count: a non-JSON body or an in-body error with code 500 or more."""
 
@@ -244,7 +251,7 @@ def _retryable(e: BaseException) -> bool:
     if isinstance(e, RetryableBody):
         return True
     if isinstance(e, urllib.error.HTTPError):
-        return e.code >= 500
+        return e.code >= 500 or e.code == 429
     if isinstance(e, (TimeoutError, ConnectionError)):  # socket.timeout is TimeoutError; resets are ConnectionError
         return True
     if any(c.__name__ in ("IncompleteRead", "RemoteDisconnected") for c in type(e).__mro__):  # http.client, by name
@@ -271,7 +278,7 @@ def _hard_stops() -> tuple[type, ...]:
     from pipeline.bandwidth import BandwidthStop
     from pipeline.scoring_unlock import ScoringRefused
     from pipeline.source_access import AccessRefused, RobotsUnavailable
-    return (AccessRefused, RobotsUnavailable, BandwidthStop, ScoringRefused)
+    return (AccessRefused, RobotsUnavailable, BandwidthStop, ScoringRefused, RateLimited)
 
 
 HARD_STOPS = _hard_stops()
@@ -312,11 +319,25 @@ def access_precheck(code_maps: dict, model: dict) -> list[str]:
     return out
 
 
-def run_counts(fetch, code_maps: dict, model: dict, log_path: Path | None = None) -> dict:
+def _retry_after(e: BaseException) -> float:
+    try:
+        return max(0.0, min(RETRY_AFTER_CAP, float((getattr(e, "headers", None) or {}).get("Retry-After", 1))))
+    except (TypeError, ValueError):
+        return 1.0
+
+
+def _is_429(e: BaseException) -> bool:
+    import urllib.error
+    return isinstance(e, urllib.error.HTTPError) and e.code == 429
+
+
+def run_counts(fetch, code_maps: dict, model: dict, log_path: Path | None = None, sleep=None) -> dict:
     """Two count requests per county and threshold; a 5xx or a timeout is retried with the identical request up to
     TRIES times, each try logged; a guard refusal or bandwidth stop ends the run (never a dropped county); any other
     failure drops the county for that threshold. The full query log is written to log_path in a finally block, so a
     stop leaves it behind."""
+    import time
+    sleep = sleep or time.sleep
     thr = {"adu": model["thresholds"]["adu"]["acres"], "mm": model["thresholds"]["mm"]["acres"]}
     counts, log, stopped = {}, [], None
     try:
@@ -338,10 +359,16 @@ def run_counts(fetch, code_maps: dict, model: dict, log_path: Path | None = None
                             log.append(entry | {"error": f"hard stop: {e}"[:300]})
                             raise
                         except Exception as e:
+                            wait = _retry_after(e) if _is_429(e) and attempt < TRIES else 0.0
                             log.append(entry | {"error": f"{type(e).__name__}: {e}"[:300], "retry": _retryable(e) and attempt < TRIES,
+                                                **({"retry_after_s": wait} if _is_429(e) else {}),
                                                 **({"response": body.decode("utf-8", "replace")[:300]} if body else {})})
                             if _retryable(e) and attempt < TRIES:
+                                if wait:
+                                    sleep(wait)  # the host's Retry-After, capped
                                 continue
+                            if _is_429(e):
+                                raise RateLimited(f"HTTP 429 after {TRIES} tries: {req[0][:200]}") from e
                             break
                         got[name] = n
                         log.append(entry | {"response": body.decode("utf-8", "replace")[:500], "sha256": hashlib.sha256(body).hexdigest()})
@@ -412,26 +439,28 @@ def score_cmd(root: Path, stub: str | None) -> dict:
     (root / STARTED).write_text(json.dumps({"experiment": EXPERIMENT, "unlock": info, "started_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
                                             "code_maps_sha256": sha(root / CODE_MAPS), "model_ranges_sha256": sha(root / MODEL), "stub": bool(stub), "access_check": access}, indent=1) + "\n")
     marker = commit_push(root, [STARTED], "E-192 start marker: the one scoring run has started (scored once; tools/f2_room_counts.py)")  # the operator's commit
-    fetch = stub_fetch(json.loads(Path(stub).read_text())) if stub else real_fetcher(root)
     try:
+        fetch = stub_fetch(json.loads(Path(stub).read_text())) if stub else real_fetcher(root)
         got = run_counts(fetch, code_maps, model, root / QUERY_LOG)
-    except BaseException as e:
-        # stopped after the marker: the partial log and a "stopped" result are committed and pushed, and the marker
-        # keeps any rerun refused (scored once)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("f2_score", root / "tools/f2_score.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        readings = mod.score(got["counts"], model)
+        res = {"experiment": EXPERIMENT, "stub": bool(stub), "start_marker": {"commit": marker}, "unlock": info,
+               "release_archive": "off (GLASSBOX_ARCHIVE=0, set and checked by the scorer)", **got, "readings": readings}
         (root / RESULT).parent.mkdir(parents=True, exist_ok=True)
+        (root / RESULT).write_text(json.dumps(res, indent=1) + "\n")
+    except BaseException as e:
+        # stopped after the marker (a guard stop, a scorer error, anything): the query log as far as it got and a
+        # "stopped" result are committed and pushed, and the marker keeps any rerun refused (scored once)
+        (root / RESULT).parent.mkdir(parents=True, exist_ok=True)
+        if not (root / QUERY_LOG).exists():
+            (root / QUERY_LOG).write_text(json.dumps({"experiment": EXPERIMENT, "stopped": f"{type(e).__name__}: {e}"[:500], "queries": []}, indent=1) + "\n")
         (root / RESULT).write_text(json.dumps({"experiment": EXPERIMENT, "stub": bool(stub), "start_marker": {"commit": marker}, "unlock": info,
                                                "stopped": f"{type(e).__name__}: {e}"[:500], "readings": None}, indent=1) + "\n")
         commit_push(root, [RESULT, QUERY_LOG], f"E-192 stopped after the start marker ({type(e).__name__}); scored once, not rerun")
         raise
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("f2_score", root / "tools/f2_score.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    readings = mod.score(got["counts"], model)
-    res = {"experiment": EXPERIMENT, "stub": bool(stub), "start_marker": {"commit": marker}, "unlock": info,
-           "release_archive": "off (GLASSBOX_ARCHIVE=0, set and checked by the scorer)", **got, "readings": readings}
-    (root / RESULT).parent.mkdir(parents=True, exist_ok=True)
-    (root / RESULT).write_text(json.dumps(res, indent=1) + "\n")
     commit_push(root, [RESULT, QUERY_LOG], f"E-192 scored once{' (stub)' if stub else ''}: {readings['result']}")
     return res
 

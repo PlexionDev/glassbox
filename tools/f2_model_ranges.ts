@@ -127,7 +127,7 @@ for (const [setName, counties] of Object.entries(sets)) {
     const ra = range(adu), rm = range(e.roomShare);
     const cR = r4(cAdu), [lo, hi] = band(cR, r4(ra.p10), r4(ra.p90));  // the band from the stored (rounded) values, as the calibration reads them
     out[setName][geoid] = { density_class: e.densityClass, central: r4(c0), central_adu: cR,
-      adu: { p10: r4(Math.min(lo, ra.p50)), p50: r4(ra.p50), p90: r4(Math.max(hi, ra.p50)) },
+      adu: { p10: r4(lo), p50: r4(ra.p50), p90: r4(hi) },  // exactly the registered band (tools/f2_width_calibration.py band); P50 reported as drawn
       adu_unwidened: { p10: r4(ra.p10), p50: r4(ra.p50), p90: r4(ra.p90) },
       adu_draw_bounds: { min: r4(Math.min(...adu)), max: r4(Math.max(...adu)) }, mm: { p10: r4(rm.p10), p50: r4(rm.p50), p90: r4(rm.p90) } };
   }
@@ -137,7 +137,7 @@ writeFileSync(OUT, JSON.stringify({
   what: DEV ? "E-192 (F2) development ranges (G-E): the Fits room share per D-042/D-046 truth county with lot-size bins (already seen; development use allowed), model only; never the evidence file (tools/f2_model_ranges.ts --dev, D-391)"
     : "E-192 (F2): the Fits stage's room share per evidence county, P10, P50, P90 over the run's draws, and the central value; model only, no parcel value (tools/f2_model_ranges.ts, D-391)",
   draws: DRAWS, seed, ...(DEV ? { mode: "development", skipped_no_acs_or_land: skipped } : { registration: REG }),
-  adu_width: { k: K, calibration: CALIB, rule: "adu = [c (P10 / c)^k, min(1, c (P90 / c)^k)] around c = central_adu from adu_unwidened (P50 unchanged); the 0.115-acre range (mm) unchanged" },
+  adu_width: { k: K, calibration: CALIB, rule: "adu p10 and p90 = [c (P10 / c)^k, min(1, c (P90 / c)^k)] around c = central_adu from adu_unwidened, exactly the calibration tool's band; adu p50 = the drawn median; the 0.115-acre range (mm) unchanged" },
   thresholds: { adu: { sqft: Number(tAdu.sqft.toFixed(2)), acres: Number((tAdu.sqft / SQFT_PER_ACRE).toFixed(5)), binding: tAdu.binding, setting: BILL_SETBACKS, stage: "min(1, room x r), r = S(T_adu) / S(0.115 acre) from the class bins drawn uniformly between its log-uniform and uniform within-bin values, T_adu fixed in every draw (D-391)",
     ratio_by_form: Object.fromEntries((["rural", "suburban", "urban"] as const).map((c) => [c, { "log-uniform": Number(centralRatio(c).toFixed(6)), uniform: Number(centralRatio(c, "uniform").toFixed(6)) }])) },
     mm: { sqft: Number((0.115 * SQFT_PER_ACRE).toFixed(2)), acres: 0.115, stage: "room share" } },
