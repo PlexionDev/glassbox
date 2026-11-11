@@ -6,7 +6,7 @@
  "adu_width": {
   "k": 2.04,
   "calibration": "validation/accuracy/e192/width_calibration.json",
-  "rule": "adu = [c (P10 / c)^k, min(1, c (P90 / c)^k)] around c = central_adu from adu_unwidened (P50 unchanged); the 0.115-acre range (mm) unchanged"
+  "rule": "adu p10 and p90 = [c (P10 / c)^k, min(1, c (P90 / c)^k)] around c = central_adu from adu_unwidened, exactly the calibration tool's band; adu p50 = the drawn median; the 0.115-acre range (mm) unchanged"
  },
  "thresholds": {
   "adu": {
@@ -644,7 +644,7 @@
     "central": 0.9304,
     "central_adu": 0.8432,
     "adu": {
-     "p10": 0.8758,
+     "p10": 0.8925,
      "p50": 0.8758,
      "p90": 0.9298
     },
@@ -1558,7 +1558,7 @@
     "central": 0.9551,
     "central_adu": 0.8655,
     "adu": {
-     "p10": 0.8985,
+     "p10": 0.9152,
      "p50": 0.8985,
      "p90": 0.9533
     },
