@@ -569,3 +569,27 @@ def test_b5_likely_built_never_above_fits_added_in_any_area():
                 if any(lb[q] > fit[q] for q in ("p10", "p50", "p90")):
                     bad.append(f"{kind}/{f.name} {b}")
     assert bad == []
+
+
+
+@needs_inputs
+def test_b6_tod_homes_per_lot_within_the_median_station_lot():
+    """B6 (D-391, written before computing): in every area TOD reaches, Fits homes per lot at P50 is at most the 4-story
+    homes on that area's median station lot (>= 0.115 acre), central values, mid-rise cap."""
+    from pipeline import funnel_geo
+    base = funnel_geo.Base()
+    med = base.tod_median_station_lot()  # {(kind, id): sqft}
+    d = ROOT / "app/public/bundles/pa/funnel_geo"
+    bad, n = [], 0
+    for (kind, aid), sqft in med.items():
+        f = d / kind / f"{aid}.json"
+        blk = json.loads(f.read_text())["bills"]["tod"]["settings"]["official"]
+        lots, homes = blk["fits"]["lots"]["p50"], blk["fits"]["homes_gross"]["p50"]
+        if lots <= 0:
+            continue
+        n += 1
+        bound = funnel_geo.homes_on_lot_central(sqft)
+        if homes / lots > bound + 1e-9:
+            bad.append(f"{kind} {aid}: {homes / lots:.1f} > {bound}")
+    print(f"B6: {len(bad)} of {n} TOD areas above the median-station-lot bound")
+    assert n > 0 and bad == []
