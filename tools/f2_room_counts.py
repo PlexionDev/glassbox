@@ -106,7 +106,7 @@ def county_value(state: str, geoid: str, county_values: list[str] | None = None)
         if len(hit) != 1:
             raise SystemExit(f"f2 codemap: county {geoid}: code {k} not found exactly once in the county field's values")
         return hit[0]
-    return cands[1]
+    return f"{k:02d}"  # without the value list (the dry run's synthetic map): two digits
 
 
 def codemap(state: str, metadata: dict, use_values: list[str], county_values: list[str] | None, counties: list[str]) -> dict:
