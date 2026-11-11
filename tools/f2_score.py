@@ -13,6 +13,8 @@ What:   Inputs: the count tool's result (tools/f2_room_counts.py: per evidence c
         Combine: pipeline.protocol_v2.combine over every gating component and threshold (FAIL if any fails, else
         INSUFFICIENT EVIDENCE if any lacks evidence, else PASS). A measured share of 0 has no log ratio; it is kept
         for coverage and given ln(1e-6 / central) for the median, which counts it as far below (stated, fixed now).
+        The gates read unrounded values; figures are rounded only in the report (D-391 revision). For the adu threshold
+        the central value is the model's central share at or above T_adu (central_adu).
 Pure:   no file or network access in score(); main() reads the two files named and prints the readings.
 Usage:  uv run --frozen python tools/f2_score.py RESULT_JSON [--model validation/accuracy/e192/model_ranges.json]
 """
@@ -60,11 +62,15 @@ def measured_shares(counts: dict) -> tuple[dict[str, dict[str, float]], dict[str
 
 
 def _readings(rows: list[dict]) -> dict:
+    """Unrounded readings (the gates read these); display() rounds for the report only."""
     n = len(rows)
     if n == 0:
         return {"n": 0, "coverage80": None, "median_log_ratio": None}
-    cov = sum(r["inside"] for r in rows) / n
-    return {"n": n, "coverage80": round(cov, 4), "median_log_ratio": round(median(r["log_ratio"] for r in rows), 4)}
+    return {"n": n, "coverage80": sum(r["inside"] for r in rows) / n, "median_log_ratio": median(r["log_ratio"] for r in rows)}
+
+
+def display(x):
+    return round(x, 4) if isinstance(x, float) else x
 
 
 def score(counts: dict, model: dict) -> dict:
@@ -80,23 +86,24 @@ def score(counts: dict, model: dict) -> dict:
             if t not in s:
                 continue
             m, rg = s[t], ranges[c]
-            rows.append({"county": c, "class": rg["density_class"], "measured": round(m, 6), "p10": rg[t]["p10"], "p90": rg[t]["p90"], "central": rg["central"],
-                         "inside": rg[t]["p10"] <= m <= rg[t]["p90"], "log_ratio": math.log(max(m, ZERO_FLOOR) / rg["central"])})
+            central = rg.get("central_adu", rg["central"]) if t == "adu" else rg["central"]
+            rows.append({"county": c, "class": rg["density_class"], "measured": m, "p10": rg[t]["p10"], "p90": rg[t]["p90"], "central": central,
+                         "inside": rg[t]["p10"] <= m <= rg[t]["p90"], "log_ratio": math.log(max(m, ZERO_FLOOR) / central)})
         pooled = _readings(rows)
         enough = pooled["n"] >= MIN_COUNTIES
         comp = {
             "F2_n": {"value": pooled["n"], "result": PASS if enough else INSUFFICIENT},
-            "F2_coverage": {"value": pooled["coverage80"], "result": INSUFFICIENT if not enough else (PASS if pooled["coverage80"] >= COVERAGE_MIN else FAIL)},
-            "F2_log_ratio": {"value": pooled["median_log_ratio"], "result": INSUFFICIENT if not enough else (PASS if abs(pooled["median_log_ratio"]) <= LOG_RATIO_MAX else FAIL)},
+            "F2_coverage": {"value": display(pooled["coverage80"]), "result": INSUFFICIENT if not enough else (PASS if pooled["coverage80"] >= COVERAGE_MIN else FAIL)},
+            "F2_log_ratio": {"value": display(pooled["median_log_ratio"]), "result": INSUFFICIENT if not enough else (PASS if abs(pooled["median_log_ratio"]) <= LOG_RATIO_MAX else FAIL)},
         }
         by_class = {}
         for cls in CLASSES:
             r = _readings([x for x in rows if x["class"] == cls])
             r["flag"] = r["coverage80"] is not None and pooled["coverage80"] is not None and r["coverage80"] < pooled["coverage80"] - CLASS_MARGIN
-            by_class[cls] = r
+            by_class[cls] = {k: display(v) for k, v in r.items()}
         comp["F2_by_class"] = {"value": by_class, "gating": False}
         verdicts += [comp[k]["result"] for k in ("F2_n", "F2_coverage", "F2_log_ratio")]
-        out["thresholds"][t] = {"components": comp, "rows": [{k: (round(v, 6) if isinstance(v, float) else v) for k, v in r.items()} for r in rows]}
+        out["thresholds"][t] = {"components": comp, "rows": [{k: (round(v, 6) if isinstance(v, float) else v) for k, v in r.items()} for r in rows]}  # rounded for display only
     out["result"] = combine(verdicts)
     out["rule"] = "registration f2_test: F2_n >= 10, F2_coverage >= 0.6, |F2_log_ratio| <= 0.15 per threshold; protocol v2 combine"
     return out
