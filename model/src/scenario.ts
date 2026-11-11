@@ -16,14 +16,15 @@
  * Inputs: numbers from proforma.ts, assumptions/*.yaml and pipeline tables.
  * Output: net new homes per reported year (array, one per horizon year).
  *         F4 by_right and design_standards (D-385; approvalClock.ts approvalProcessEffect), both off
- *         unless given: `approvalShare` (a hearing path: approval odds × (1 − deterrence)) scales the
- *         share of penciling lots that build each year; lots that are deterred or denied stay eligible.
+ *         unless given: under a hearing path, `deterrence` removes that share of eligible lots for good
+ *         (never proposed), and `approvalOdds` scales the share of penciling lots that build each year
+ *         (a denied owner may apply again in a later year).
  *         `localReview` gives the lots in towns with case-by-case design review their own P_pencil:
  *         increment = adoption(all lots) + adoption(reviewed lots, their P_pencil) − adoption(reviewed
  *         lots, the common P_pencil). Adoption is linear in eligible lots, so this equals the two lot
  *         groups run apart, and it is exactly the plain run when the two P_pencil are equal.
  * Invariants (tested): no eligible lots ⇒ no homes; projects never exceed
- *         eligible lots; a cost cut never reduces output; outputs ≥ 0; without `approvalShare` and
+ *         eligible lots; a cost cut never reduces output; outputs ≥ 0; without `approvalOdds`, `deterrence` and
  *         `localReview` the result is the one computed before D-385, bit for bit.
  */
 
@@ -45,10 +46,15 @@ export interface AdoptionInputs {
   /** Net new homes per project. */
   netNewUnits: number;
   /**
-   * F4 by_right (D-385): share of would-be projects that apply and are approved under a hearing path, approval odds ×
-   * (1 − deterrence), in [0, 1]. Omitted = by right (the published runs).
+   * F4 by_right (D-385): share of hearing applications approved, in [0, 1], on the yearly rate (a denied owner may
+   * apply again later). Omitted = by right (the published runs).
    */
-  approvalShare?: number;
+  approvalOdds?: number;
+  /**
+   * F4 by_right (D-385): share of eligible lots whose owners never propose a project because a hearing is required,
+   * in [0, 1], removed from eligibility for good. Omitted = by right (the published runs).
+   */
+  deterrence?: number;
   /**
    * F4 design_standards (D-385): lots in towns with case-by-case design review, as a share of the eligible lots, and
    * their own P_pencil (design cost premium and review time). Omitted = objective standards (the published runs).
@@ -82,12 +88,13 @@ function adoptionAllLots(inp: AdoptionInputs, years: number): number[] {
     share(inp.pPencil, "pPencil") *
     share(inp.demandAbsorption, "demandAbsorption") *
     share(inp.capacityLimiter, "capacityLimiter");
-  // D-385: a hearing path passes only approval odds × (1 − deterrence) of the projects; by right leaves `base` as is.
-  const perLot = inp.approvalShare === undefined ? base : base * share(inp.approvalShare, "approvalShare");
+  // D-385: under a hearing the approval odds act on the yearly rate; by right leaves `base` as is.
+  const perLot = inp.approvalOdds === undefined ? base : base * share(inp.approvalOdds, "approvalOdds");
   share(inp.matureAnnualUptake, "matureAnnualUptake");
   share(inp.substitutionShare, "substitutionShare");
   if (!(inp.eligibleLots >= 0)) throw new Error("eligibleLots must be ≥ 0");
-  let remaining = inp.eligibleLots;
+  // D-385: deterred owners never propose, so their lots leave the pool for good; by right the pool is as before.
+  let remaining = inp.deterrence === undefined ? inp.eligibleLots : inp.eligibleLots * (1 - share(inp.deterrence, "deterrence"));
   const out: number[] = [];
   for (let t = 1; t <= years; t++) {
     const projects = remaining * perLot * inp.matureAnnualUptake * ramp(t, inp.rampYears);

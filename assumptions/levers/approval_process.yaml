@@ -40,9 +40,11 @@ parameters:
       No Pennsylvania hearing board data were read (register levers/f4/levers_f4.yaml, by_right). The app offers 0.5 to
       0.95; full runs at 0.5, 0.7, 0.8 and 0.95, held-out runs at 0.6 and 0.875 (register emulator rule).
     rationale: >-
-      Used only under the "hearing" setting: a hearing passes this share of the projects that apply. Not drawn: the user
-      picks it, so the result shows the gap at the odds the user believes. Bias unknown: a lenient board makes the gap
-      small, a hostile one larger.
+      Used only under the "hearing" setting, on the yearly rate: a hearing passes this share of the projects that apply
+      each year, and a denied owner may apply again in a later year (the lot stays eligible). Not drawn: the user picks
+      it, so the result shows the gap at the odds the user believes. Bias of this reading: over on hearing output (under
+      on the gap), since denied owners are assumed to re-apply at the same rate; a lenient board makes the gap small,
+      a hostile one larger.
     evidence: setting
     last_reviewed: 2026-11-10
 
@@ -57,8 +59,13 @@ parameters:
       (eScholarship robots 403, final; docs/F4-LEVER-DESIGN.md section 2). Register central 3, range 1 to 9.
     rationale: >-
       Carried as the approval-clock terms in reverse: interest on land and predevelopment spending for these months,
-      and the timing part of the small builder's risk premium in proportion to them. Also the base of design review's
-      time (f4_design_time_share).
+      and the timing part of the small builder's risk premium as X / (M + X) of it (the register's bounded form; a strict
+      reverse, X / M capped at the timing part, is larger, so the risk channel likely runs low by about M / (M + X): at
+      the centrals, 0.14 points against 0.26 for reviewed lots under a hearing, X 3, and 0.12 against 0.22 for the
+      others, X 2.1). The register's X includes design review's share (f4_design_time_share): under a hearing, lots in
+      towns without case-by-case review wait X (1 - that share), reviewed lots X. M is ac_permit_months_now, the
+      single-family building-permit mean, for every prototype: likely overstates the hearing effect for missing middle
+      and understates it for ADUs.
     evidence: judgment
     last_reviewed: 2026-11-10
 
@@ -70,8 +77,8 @@ parameters:
     source: Judgment (assumption-driven label)
     citation: No published estimate read (register levers/f4/levers_f4.yaml, by_right). Register central 0.2, range 0 to 0.5.
     rationale: >-
-      Under the "hearing" setting the yearly take-up on eligible lots is scaled by approval odds x (1 - deterrence);
-      deterred and denied owners keep their lot eligible for later years.
+      Under the "hearing" setting this share of eligible lots leaves the pool for good (projects never proposed), as
+      the register words it; the approval odds act on the yearly rate of the rest.
     evidence: judgment
     last_reviewed: 2026-11-10
 
@@ -97,13 +104,15 @@ parameters:
     value: 0.3
     distribution: { type: two_piece_uniform, min: 0.05, median: 0.3, max: 0.7 }
     units: share of lots
-    source: Judgment by density class (assumption-driven label)
+    source: Judgment (one statewide share; the register gives no density-class values) (assumption-driven label)
     citation: >-
       The Pennsylvania tracker does not record design review (register levers/f4/levers_f4.yaml, design_standards).
       Register central 0.3, range 0.05 to 0.7; one statewide share, no density-class split was read.
     rationale: >-
       Under "local case-by-case review" these lots carry the design premium and design review's months; the other
-      lots keep the official figures.
+      lots keep the official figures (by right) or the hearing's months without design review (hearing). One statewide
+      share: likely understates the review loss, since case-by-case review is more common in the denser, higher-value
+      towns where more of these homes would be built.
     evidence: judgment
     last_reviewed: 2026-11-10
 
@@ -116,6 +125,7 @@ parameters:
     citation: No study measuring design review time was read (register levers/f4/levers_f4.yaml). Register central 0.3, range 0 to 0.6.
     rationale: >-
       Where approval is by right, reviewed lots wait this share of f4_relief_extra_months (and carry the matching timing
-      risk). Under a hearing the hearing's months already hold its design review, so nothing is added twice.
+      risk), the others nothing. Under a hearing the register's months hold design review's share: lots without
+      case-by-case review wait X (1 - this share) and reviewed lots X, so nothing is counted twice.
     evidence: judgment
     last_reviewed: 2026-11-10

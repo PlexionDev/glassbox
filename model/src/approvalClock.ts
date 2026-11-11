@@ -369,12 +369,17 @@ export function missingOwnStateExclusions(terms: ApprovalClockTerms, stateFips: 
 //         ac_permit_months_now (months by right today) and X extra months:
 //           cost ratio   = (1 + carry(M + X)) ÷ (1 + carry(M))                 (≥ 1; ADUs: predevelopment only)
 //           premium add  = risk_premium_small_builder × ac_permit_risk_share × X ÷ (M + X)    (≤ the timing part)
-//         Months per lot: a hearing adds X = f4_relief_extra_months on every lot; on the share
-//         f4_design_review_share of lots in towns with case-by-case review, review adds f4_design_time_share × X
-//         where approval is by right, and nothing more under a hearing (the hearing's months already hold its design
-//         review: the time share is a share of the hearing's time). Reviewed lots also carry the hard-cost premium
-//         f4_design_cost_premium (a user setting). A hearing passes approval odds × (1 − f4_relief_deterrence) of
-//         would-be projects (odds a user setting) on the yearly take-up (scenario.ts adoptionIncrement).
+//         The premium add is the register's bounded form; a strict reverse of the clock (X ÷ M, capped at the timing
+//         part) would be larger, so the risk channel likely runs low (by about M ÷ (M + X); disclosed).
+//         Months per lot, with X = f4_relief_extra_months and ts = f4_design_time_share (the share of a hearing's
+//         time caused by design review; the register's X includes it): under a hearing, lots in towns without
+//         case-by-case design review wait X × (1 − ts) and reviewed lots (the share f4_design_review_share, only
+//         with local review) wait X; by right, reviewed lots wait ts × X and the others nothing. Reviewed lots also
+//         carry the hard-cost premium f4_design_cost_premium (a user setting). A hearing removes the share
+//         f4_relief_deterrence of eligible lots for good (never proposed) and passes approval odds (a user setting)
+//         on the yearly rate, so a denied owner may apply again (scenario.ts adoptionIncrement).
+//         ADUs: a current law already allows some ADUs; the lever's whole loss is charged to the bill
+//         (approvalProcessAduBill), so current-law output stays at its by-right figure.
 // Invariants (tested): hearing ≤ by right and local review ≤ objective in every county, year and draw at the yearly
 //         take-up rates the benchmarks use; odds 1, months 0, deterrence 0 give the by-right figures exactly; premium
 //         0 and time share 0 give the objective figures exactly; non-increasing in the premium; cost ratio ≥ 1 and
@@ -427,12 +432,14 @@ export interface ApprovalProcessEffect {
   design: DesignStandardsSetting;
   /** True at both official settings: the published runs, nothing to apply. */
   official: boolean;
-  /** Lots without case-by-case design review (zero months by right, X under a hearing). */
+  /** Lots without case-by-case design review (zero months by right, X × (1 − ts) under a hearing). */
   plain: ProcessDelay;
-  /** Lots with review: f4_design_time_share × X by right, X under a hearing. Equal to `plain` with objective standards. */
+  /** Lots with review: ts × X by right, X under a hearing. Equal to `plain` with objective standards. */
   reviewed: ProcessDelay;
-  /** Hearing: approval odds × (1 − deterrence), per draw. Undefined by right. */
-  approvalShare?: Float64Array;
+  /** Hearing: share of applications approved (the user setting), on the yearly rate. Undefined by right. */
+  approvalOdds?: number;
+  /** Hearing: share of eligible lots never proposed (f4_relief_deterrence), per draw. Undefined by right. */
+  deterrence?: Float64Array;
   /** Local review: share of lots in towns with case-by-case review, per draw. Undefined with objective standards. */
   reviewShare?: Float64Array;
   /** Local review: hard-cost premium on reviewed lots (the user setting). Undefined with objective standards. */
@@ -459,22 +466,27 @@ export function approvalProcessEffect(args: {
   if (byRight !== "by_right" && byRight !== "hearing") throw new Error(`by_right: unknown setting '${byRight}'`);
   if (design !== "objective" && design !== "local_review") throw new Error(`design_standards: unknown setting '${design}'`);
   const hearing = byRight === "hearing", review = design === "local_review";
-  const zero = new Float64Array(D);
-  const X = hearing || review ? get(params, "f4_relief_extra_months") : zero;
-  const plainMonths = hearing ? X : zero;
-  const timeShare = review && !hearing ? get(params, "f4_design_time_share") : zero;
-  const reviewedMonths = hearing ? X : review ? X.map((x, d) => timeShare[d]! * x) : zero;
+  if (!hearing && !review) {
+    // Both official: no parameter is read (the lever files need not be loaded); nothing to apply.
+    const none: ProcessDelay = { extraMonths: new Float64Array(D), costRatio: new Float64Array(D).fill(1), aduCostRatio: new Float64Array(D).fill(1), premiumAdd: new Float64Array(D) };
+    return { byRight, design, official: true, plain: none, reviewed: none };
+  }
+  const X = get(params, "f4_relief_extra_months");
+  const ts = get(params, "f4_design_time_share");
+  for (let d = 0; d < D; d++) if (!(ts[d]! >= 0 && ts[d]! <= 1)) throw new Error(`design_standards: time share must lie in [0, 1] (got ${ts[d]})`);
+  // Hearing: X × (1 − ts) without case-by-case review, X with it. By right: 0 without, ts × X with it.
+  const plainMonths = hearing ? X.map((x, d) => x * (1 - ts[d]!)) : new Float64Array(D);
+  const reviewedMonths = hearing ? Float64Array.from(X) : X.map((x, d) => ts[d]! * x);
   const plain = processDelay(plainMonths, params, treasury10y, D);
-  const reviewed = review && !hearing ? processDelay(reviewedMonths, params, treasury10y, D) : plain;
-  const out: ApprovalProcessEffect = { byRight, design, official: !hearing && !review, plain, reviewed };
+  const reviewed = review ? processDelay(reviewedMonths, params, treasury10y, D) : plain;
+  const out: ApprovalProcessEffect = { byRight, design, official: false, plain, reviewed };
   if (hearing) {
     const odds = args.approvalOdds ?? RELIEF_APPROVAL_ODDS_SETTING.central;
     if (!(odds >= 0 && odds <= 1)) throw new Error(`by_right: approval odds must lie in [0, 1] (got ${odds})`);
     const det = get(params, "f4_relief_deterrence");
-    out.approvalShare = det.map((x) => {
-      if (!(x >= 0 && x <= 1)) throw new Error(`by_right: deterrence must lie in [0, 1] (got ${x})`);
-      return odds * (1 - x);
-    });
+    for (let d = 0; d < D; d++) if (!(det[d]! >= 0 && det[d]! <= 1)) throw new Error(`by_right: deterrence must lie in [0, 1] (got ${det[d]})`);
+    out.approvalOdds = odds;
+    out.deterrence = Float64Array.from(det);
   }
   if (review) {
     const prem = args.designCostPremium ?? DESIGN_COST_PREMIUM_SETTING.central;
@@ -497,8 +509,26 @@ export function approvalProcessAdoption(base: AdoptionInputs, e: ApprovalProcess
   return {
     ...base,
     pPencil: e.byRight === "hearing" ? pPencil.plain : base.pPencil,
-    ...(e.approvalShare ? { approvalShare: e.approvalShare[d]! } : {}),
+    ...(e.approvalOdds !== undefined ? { approvalOdds: e.approvalOdds } : {}),
+    ...(e.deterrence ? { deterrence: e.deterrence[d]! } : {}),
     ...(e.reviewShare ? { localReview: { lotShare: e.reviewShare[d]!, pPencil: pPencil.reviewed } } : {}),
+  };
+}
+
+/**
+ * ADU bills (D-385 ruling): a current law already allows some ADUs, and the benchmark splits each year's increment into
+ * current law (lawShare) and the bill (1 − lawShare). Current-law output stays at its by-right figure and the lever's
+ * whole loss is charged to the bill: bill_t = max(0, incByRight_t × (1 − lawShare) − (incByRight_t − incLever_t)),
+ * lawAlone_t = incByRight_t × lawShare, covered_t = incByRight_t (E-083 covered draws unchanged). `incLever` is the
+ * increment under the lever settings (hearing and/or local review) with the same inputs otherwise.
+ */
+export function approvalProcessAduBill(incByRight: readonly number[], incLever: readonly number[], lawShare: number): { bill: number[]; lawAlone: number[]; covered: number[] } {
+  if (incByRight.length !== incLever.length) throw new Error("approvalProcessAduBill: one value per year in each");
+  if (!(lawShare >= 0 && lawShare <= 1)) throw new Error(`approvalProcessAduBill: lawShare must lie in [0, 1] (got ${lawShare})`);
+  return {
+    bill: incByRight.map((x, t) => Math.max(0, x * (1 - lawShare) - (x - incLever[t]!))),
+    lawAlone: incByRight.map((x) => x * lawShare),
+    covered: incByRight.slice(),
   };
 }
 

@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 import {
-  APPROVAL_PROCESS_EVIDENCE_LABEL, APPROVAL_PROCESS_PARAMS, BY_RIGHT_OFFICIAL, DESIGN_COST_PREMIUM_SETTING, DESIGN_STANDARDS_OFFICIAL,
+  APPROVAL_PROCESS_EVIDENCE_LABEL, APPROVAL_PROCESS_PARAMS, approvalProcessAduBill, BY_RIGHT_OFFICIAL, DESIGN_COST_PREMIUM_SETTING, DESIGN_STANDARDS_OFFICIAL,
   RELIEF_APPROVAL_ODDS_SETTING, adoptionIncrement, approvalCarry, approvalProcessAdoption, approvalProcessEffect, drawApprovalProcessParameters,
   makeRng, proForma, sampleTwoPieceUniform, validateApprovalProcessFile,
   type AdoptionInputs, type ApprovalProcessEffect, type AssumptionFile, type ByRightSetting, type DesignStandardsSetting, type Draws,
@@ -86,9 +86,12 @@ test("official settings: every existing approval-clock variant, pro forma and ad
 
 test("official settings: approvalProcessEffect is official and returns the published adoption inputs unchanged", () => {
   const p = leverParams();
-  const e = approvalProcessEffect({ byRight: BY_RIGHT_OFFICIAL, design: DESIGN_STANDARDS_OFFICIAL, params: p, treasury10y: T10, draws: D });
+  // Both official: returns before reading any parameter (an empty parameter map is enough).
+  const e = approvalProcessEffect({ byRight: BY_RIGHT_OFFICIAL, design: DESIGN_STANDARDS_OFFICIAL, params: new Map(), treasury10y: T10, draws: D });
   assert.equal(e.official, true);
-  assert.equal(e.approvalShare, undefined);
+  assert.equal(e.approvalOdds, undefined);
+  assert.equal(e.deterrence, undefined);
+  assert.throws(() => approvalProcessEffect({ byRight: "hearing", design: DESIGN_STANDARDS_OFFICIAL, params: new Map(), treasury10y: T10, draws: D }), /no draws/);
   assert.equal(e.reviewShare, undefined);
   const base: AdoptionInputs = { eligibleLots: 100, pPencil: 0.4, matureAnnualUptake: 0.02, rampYears: 2, demandAbsorption: 0.8, capacityLimiter: 1, substitutionShare: 0.1, netNewUnits: 1 };
   assert.equal(approvalProcessAdoption(base, e, 0, { plain: 0.1, reviewed: 0.1 }), base);
@@ -138,14 +141,15 @@ test("design_standards: local review <= objective everywhere, and non-increasing
 });
 
 test("local review: the correction equals the reviewed and unreviewed lots run apart", () => {
-  const inp: AdoptionInputs = { eligibleLots: 50000, pPencil: 0.45, matureAnnualUptake: 0.05, rampYears: 2.5, demandAbsorption: 0.7, capacityLimiter: 1, substitutionShare: 0.15, netNewUnits: 3, approvalShare: 0.64 };
+  const inp: AdoptionInputs = { eligibleLots: 50000, pPencil: 0.45, matureAnnualUptake: 0.05, rampYears: 2.5, demandAbsorption: 0.7, capacityLimiter: 1, substitutionShare: 0.15, netNewUnits: 3, approvalOdds: 0.8, deterrence: 0.2 };
   const r = 0.3, pr = 0.31;
   const both = adoptionIncrement({ ...inp, localReview: { lotShare: r, pPencil: pr } }, 5);
   const plain = adoptionIncrement({ ...inp, eligibleLots: inp.eligibleLots * (1 - r) }, 5);
   const reviewed = adoptionIncrement({ ...inp, eligibleLots: inp.eligibleLots * r, pPencil: pr }, 5);
   both.forEach((x, t) => assert.ok(Math.abs(x - (plain[t]! + reviewed[t]!)) <= 1e-9 * x, `year ${t}`));
   assert.ok(both.reduce((a, b) => a + b) < adoptionIncrement(inp, 5).reduce((a, b) => a + b));
-  assert.throws(() => adoptionIncrement({ ...inp, approvalShare: 1.2 }, 5), /approvalShare/);
+  assert.throws(() => adoptionIncrement({ ...inp, approvalOdds: 1.2 }, 5), /approvalOdds/);
+  assert.throws(() => adoptionIncrement({ ...inp, deterrence: -0.1 }, 5), /deterrence/);
   assert.throws(() => adoptionIncrement({ ...inp, localReview: { lotShare: -0.1, pPencil: 0.3 } }, 5), /lotShare/);
 });
 
@@ -166,9 +170,13 @@ test("approval-clock bounds hold: cost ratio >= 1, premium add in [0, premium x 
   const e = approvalProcessEffect({ byRight: "hearing", design: "objective", params: p, treasury10y: T10, draws: D });
   const g = (id: string) => p.get(id)![3]!;
   const M = g("ac_permit_months_now"), X = g("f4_relief_extra_months"), r = T10 + g("construction_rate_spread");
-  assert.ok(Math.abs(e.plain.costRatio[3]! - (1 + approvalCarry(M + X, g("land_share_of_cost"), g("vg_predevelopment_share_of_direct"), r)) / (1 + approvalCarry(M, g("land_share_of_cost"), g("vg_predevelopment_share_of_direct"), r))) < 1e-15);
-  assert.ok(Math.abs(e.plain.premiumAdd[3]! - g("risk_premium_small_builder") * g("ac_permit_risk_share") * X / (M + X)) < 1e-15);
-  assert.ok(Math.abs(e.approvalShare![3]! - 0.8 * (1 - g("f4_relief_deterrence"))) < 1e-15);
+  const Xp = X * (1 - g("f4_design_time_share")); // a hearing without case-by-case review
+  assert.equal(e.plain.extraMonths[3], Xp);
+  assert.ok(Math.abs(e.plain.costRatio[3]! - (1 + approvalCarry(M + Xp, g("land_share_of_cost"), g("vg_predevelopment_share_of_direct"), r)) / (1 + approvalCarry(M, g("land_share_of_cost"), g("vg_predevelopment_share_of_direct"), r))) < 1e-15);
+  assert.ok(Math.abs(e.plain.premiumAdd[3]! - g("risk_premium_small_builder") * g("ac_permit_risk_share") * Xp / (M + Xp)) < 1e-15);
+  assert.ok(Math.abs(e.plain.aduCostRatio[3]! - (1 + approvalCarry(M + X * (1 - g("f4_design_time_share")), 0, g("vg_predevelopment_share_of_direct"), r)) / (1 + approvalCarry(M, 0, g("vg_predevelopment_share_of_direct"), r))) < 1e-15, "ADU cost ratio: land 0");
+  assert.equal(e.approvalOdds, 0.8);
+  assert.equal(e.deterrence![3], g("f4_relief_deterrence"));
   // By right with review: reviewed lots wait time share x X; plain lots wait nothing.
   const er = approvalProcessEffect({ byRight: "by_right", design: "local_review", params: p, treasury10y: T10, draws: D });
   assert.equal(er.plain.extraMonths[3], 0);
@@ -233,4 +241,56 @@ test("D-384 two-piece uniform: the definition, draws' median at the central, ran
   // Same seed, same draws; another seed, other draws.
   assert.deepEqual(drawApprovalProcessParameters(file, 50, 1), drawApprovalProcessParameters(file, 50, 1));
   assert.notDeepEqual(drawApprovalProcessParameters(file, 50, 1).get("f4_relief_extra_months"), drawApprovalProcessParameters(file, 50, 2).get("f4_relief_extra_months"));
+});
+
+test("hearing with local review: reviewed lots wait the plain lots' months plus the design split, at the drawn time shares", () => {
+  const p = leverParams();
+  const ts = p.get("f4_design_time_share")!, X = p.get("f4_relief_extra_months")!;
+  assert.ok(ts.some((x) => x > 0.05), "drawn time shares, not 0");
+  const e = approvalProcessEffect({ byRight: "hearing", design: "local_review", params: p, treasury10y: T10, draws: D });
+  for (let d = 0; d < D; d++) {
+    assert.ok(Math.abs(e.reviewed.extraMonths[d]! - X[d]!) < 1e-12, "reviewed lots wait X under a hearing (no double count)");
+    assert.ok(Math.abs(e.reviewed.extraMonths[d]! - (e.plain.extraMonths[d]! + ts[d]! * X[d]!)) < 1e-12, "reviewed = plain + ts x X");
+  }
+  const eo = approvalProcessEffect({ byRight: "hearing", design: "objective", params: p, treasury10y: T10, draws: D });
+  assert.deepEqual(eo.plain.extraMonths, e.plain.extraMonths, "objective standards: every lot waits X x (1 - ts)");
+  // At the drawn time shares the reviewed lots lose more (premium 0): local review below objective somewhere, never above.
+  leq(run("hearing", "local_review", p, { designCostPremium: 0 }), run("hearing", "objective", p), "hearing, review months only");
+  // Where the split is 0 the two settings are equal exactly.
+  const p0 = leverParams({ f4_design_time_share: 0 });
+  assert.deepEqual(run("hearing", "local_review", p0, { designCostPremium: 0 }), run("hearing", "objective", p0));
+});
+
+test("deterrence removes lots for good; approval odds act on the yearly rate", () => {
+  const base: AdoptionInputs = { eligibleLots: 40000, pPencil: 0.5, matureAnnualUptake: 0.08, rampYears: 1, demandAbsorption: 0.9, capacityLimiter: 1, substitutionShare: 0.1, netNewUnits: 1 };
+  const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
+  // Deterrence d is exactly the run on (1 - d) of the lots.
+  assert.deepEqual(adoptionIncrement({ ...base, deterrence: 0.25 }, 5), adoptionIncrement({ ...base, eligibleLots: 30000 }, 5));
+  // Odds a scale the yearly rate: year 1 by a, later years by less (denied owners apply again from a larger pool).
+  const a = 0.6, byOdds = adoptionIncrement({ ...base, approvalOdds: a }, 5), br = adoptionIncrement(base, 5);
+  assert.ok(Math.abs(byOdds[0]! - a * br[0]!) < 1e-9);
+  for (let t = 1; t < 5; t++) assert.ok(byOdds[t]! / br[t]! > a, `year ${t + 1}: re-application keeps the pool larger`);
+  assert.ok(sum(byOdds) < sum(br));
+});
+
+test("ADU bills: current law held at by right, the whole loss charged to the bill, floored at 0", () => {
+  const br = [100, 200, 300], lever = [70, 150, 240];
+  const r = approvalProcessAduBill(br, lever, 0.4);
+  assert.deepEqual(r.lawAlone, [40, 80, 120]);
+  assert.deepEqual(r.covered, br);
+  r.bill.forEach((x, t) => assert.ok(Math.abs(x - (br[t]! * 0.6 - (br[t]! - lever[t]!))) < 1e-12));
+  // Bill + current law + loss = by right; current law never moves with the lever.
+  r.bill.forEach((x, t) => assert.ok(Math.abs(x + r.lawAlone[t]! + (br[t]! - lever[t]!) - br[t]!) < 1e-9));
+  assert.deepEqual(approvalProcessAduBill(br, [10, 20, 30], 0.4).lawAlone, r.lawAlone);
+  assert.deepEqual(approvalProcessAduBill(br, [10, 20, 30], 0.4).bill, [0, 0, 0], "floored at 0");
+  // No loss: the published split (increment x (1 - lawShare)), bit for bit.
+  assert.deepEqual(approvalProcessAduBill(br, br, 0.4).bill, br.map((x) => x * (1 - 0.4)));
+  // Through the lever: hearing increments under the by-right ones keep current law fixed and the bill non-negative.
+  const p = leverParams();
+  const h = run("hearing", "local_review", p), o = official(p);
+  h.forEach((cd, i) => cd.forEach((yd, d) => {
+    const s = approvalProcessAduBill(o[i]![d]!, yd, 0.3);
+    s.bill.forEach((x, t) => assert.ok(x >= 0 && x <= o[i]![d]![t]! * 0.7 + 1e-9));
+    assert.deepEqual(s.lawAlone, o[i]![d]!.map((x) => x * 0.3));
+  }));
 });

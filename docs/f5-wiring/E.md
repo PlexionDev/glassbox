@@ -6,9 +6,9 @@ For the integrator (wave 2). Group E built the two levers' model functions, thei
 
 | File | What |
 | --- | --- |
-| `model/src/approvalClock.ts` | `approvalProcessEffect`, `processDelay`, `approvalProcessAdoption`; settings `BY_RIGHT_OFFICIAL` ("by_right"), `DESIGN_STANDARDS_OFFICIAL` ("objective"); user settings `RELIEF_APPROVAL_ODDS_SETTING` (0.8, range 0.5 to 0.95) and `DESIGN_COST_PREMIUM_SETTING` (0.02, range 0 to 0.08); `APPROVAL_PROCESS_EVIDENCE_LABEL`; `APPROVAL_PROCESS_PARAMS` (the lever file path); the D-384 local helpers `sampleTwoPieceUniform`, `validateApprovalProcessFile`, `drawApprovalProcessParameters`. Every existing variant and function unchanged. |
+| `model/src/approvalClock.ts` | `approvalProcessEffect`, `processDelay`, `approvalProcessAdoption`, `approvalProcessAduBill`; settings `BY_RIGHT_OFFICIAL` ("by_right"), `DESIGN_STANDARDS_OFFICIAL` ("objective"); user settings `RELIEF_APPROVAL_ODDS_SETTING` (0.8, range 0.5 to 0.95) and `DESIGN_COST_PREMIUM_SETTING` (0.02, range 0 to 0.08); `APPROVAL_PROCESS_EVIDENCE_LABEL`; `APPROVAL_PROCESS_PARAMS` (the lever file path); the D-384 local helpers `sampleTwoPieceUniform`, `validateApprovalProcessFile`, `drawApprovalProcessParameters`. Every existing variant and function unchanged. |
 | `model/src/proforma.ts` | Two optional `CostTerms` fields: `designCostPremium` (share of hard cost, at least 0) and `approvalCostFactor` (total cost times this, at least 1). Absent, the pro forma is the expression used before, bit for bit. |
-| `model/src/scenario.ts` | Two optional `AdoptionInputs` fields: `approvalShare` (in [0, 1]) and `localReview` ({ lotShare, pPencil }). Absent, `adoptionIncrement` is the code used before, bit for bit. |
+| `model/src/scenario.ts` | Three optional `AdoptionInputs` fields: `approvalOdds` (in [0, 1], on the yearly rate), `deterrence` (in [0, 1], lots removed from eligibility for good) and `localReview` ({ lotShare, pPencil }). Absent, `adoptionIncrement` is the code used before, bit for bit. |
 | `assumptions/levers/approval_process.yaml` | Six inputs: two user settings (fixed, `evidence: setting`) and four drawn inputs (two_piece_uniform, D-384); `settings` blocks for both levers (official, values, labels, user settings with ranges); `evidence_label`. |
 | `tests/model/approval-process.test.ts`, `tests/model/approval-process-frozen.ts` | The register checks (below) and bit-for-bit digests of every approval-clock variant, 400 pro formas and 400 adoption and cost-change increments, taken on 620a9152 before any change. |
 
@@ -17,9 +17,16 @@ For the integrator (wave 2). Group E built the two levers' model functions, thei
 With M = `ac_permit_months_now` (months by right today) and X extra months, the approval-clock terms run in reverse (time cut 1, certainty 1):
 
 - cost ratio = (1 + carry(M + X)) / (1 + carry(M)), at least 1 (new homes carry land and predevelopment; ADUs predevelopment only, `aduCostRatio`); carry is `approvalCarry` from commercialLand.ts at the 10-year Treasury plus `construction_rate_spread`.
-- premium add = `risk_premium_small_builder` x `ac_permit_risk_share` x X / (M + X), from 0 to the timing part.
+- premium add = `risk_premium_small_builder` x `ac_permit_risk_share` x X / (M + X), from 0 to the timing part (the spec's bounded form, kept by coordinator ruling; see the limits below).
 
-Months per lot: a hearing adds X = `f4_relief_extra_months` on every lot. Under local case-by-case review, the share `f4_design_review_share` of lots ("reviewed lots") waits `f4_design_time_share` x X where approval is by right, and nothing more under a hearing (the time share is a share of the hearing's time, so a hearing's months already hold its design review). Reviewed lots carry the hard-cost premium (the user setting) under either by_right setting. A hearing passes approval odds (user setting) x (1 minus `f4_relief_deterrence`) of the projects on the yearly take-up; deterred and denied lots stay eligible.
+Months per lot (X = `f4_relief_extra_months`, ts = `f4_design_time_share`; the register's X includes design review's share ts):
+
+| | lots without case-by-case review | reviewed lots (share `f4_design_review_share`, local review only) |
+| --- | --- | --- |
+| by right | 0 | ts x X |
+| hearing | X x (1 minus ts) | X |
+
+With objective standards every lot is a lot without case-by-case review. Reviewed lots carry the hard-cost premium (the user setting) under either by_right setting. A hearing removes the share `f4_relief_deterrence` of eligible lots for good (never proposed, as the register words it) and passes the approval odds (user setting) on the yearly rate of the rest, so a denied owner may apply again in a later year.
 
 `adoptionIncrement` with `localReview` returns adoption(all lots) + adoption(reviewed lots, their P_pencil) minus adoption(reviewed lots, the common P_pencil). Adoption is linear in eligible lots, so this equals the two lot groups run apart (tested), and it is exactly the plain run when the two P_pencil are equal.
 
@@ -31,7 +38,11 @@ Add to `model/index.ts`: nothing new is needed (the functions are in approvalClo
 
 ```ts
 const e = approvalProcessEffect({ byRight, design, params: q, treasury10y, draws: D, approvalOdds, designCostPremium });
-// e.official is true at by_right + objective: skip everything below, the published path runs unchanged.
+// e.official is true at by_right + objective, returned before any parameter is read (the lever files need not be
+// loaded): skip everything below, the published path runs unchanged.
+// Raised premiums, once per effect (not per county):
+const premPlain = premium.map((x, k) => x + e.plain.premiumAdd[k]!);
+const premRev = premium.map((x, k) => x + e.reviewed.premiumAdd[k]!);
 ```
 
 **runMissingMiddleBenchmark** (HB 2185 and the contest's missing middle). Add an optional argument `approvalProcess?: ApprovalProcessEffect`. When it is given and not official, per county and draw:
@@ -53,17 +64,20 @@ where `ai` is today's AdoptionInputs literal. The yield ratio carries the cost f
 
 ```ts
 const pPlain = e.byRight === "hearing"
-  ? pencil(d, rent, scaler * e.plain.aduCostRatio[d]!, 0, ins, treasury10y, premium.map((x, k) => x + e.plain.premiumAdd[k]!), cSpread, tax)
+  ? pencil(d, rent, scaler * e.plain.aduCostRatio[d]!, 0, ins, treasury10y, premPlain, cSpread, tax)
   : ai.pPencil;
 const pRev = e.reviewShare
-  ? pencil(d, rent, scaler * e.reviewed.aduCostRatio[d]! * (1 + e.designCostPremium!), 0, ins, treasury10y, premium.map((x, k) => x + e.reviewed.premiumAdd[k]!), cSpread, tax)
+  ? pencil(d, rent, scaler * e.reviewed.aduCostRatio[d]! * (1 + e.designCostPremium!), 0, ins, treasury10y, premRev, cSpread, tax)
   : pPlain;
-const inc = adoptionIncrement(approvalProcessAdoption(ai, e, d, { plain: pPlain, reviewed: pRev }), years.length);
+const incBr = adoptionIncrement(ai, years.length);                     // today's increment (by right, objective)
+const incLever = adoptionIncrement(approvalProcessAdoption(ai, e, d, { plain: pPlain, reviewed: pRev }), years.length);
+const { bill, lawAlone: law, covered: cov } = approvalProcessAduBill(incBr, incLever, lawShare);
+// yd[h][d] = bill[h]; lawAlone[d] += law[h]; covered[ci][h][d] = cov[h]; the gross lines follow yd as today.
 ```
 
-ADU survey costs are all-in, so the design premium multiplies the all-in cost per sq ft (the same as `designCostPremium` would on `hardCostPerSqft` with no soft cost); either form is fine, the test uses `CostTerms.designCostPremium`. Keep `lawShare` (the current-law share) as published: the lever changes the bill's approval path only. Do not route this through `countyApproval`: that hook also changes `lawShare`. With the SB 1346 clock (`countyApproval`) also on, multiply the cost factors and subtract `premiumCut` from the raised premium; this combination is not tested here.
+ADU survey costs are all-in, so the design premium multiplies the all-in cost per sq ft (the same as `designCostPremium` would on `hardCostPerSqft` with no soft cost); either form is fine, the test uses `CostTerms.designCostPremium`. **Current law (coordinator ruling).** A current law already allows some ADUs (lawShare). Current-law ADU output is held at its by-right figure, and the lever's whole loss is charged to the bill: bill = inc_br x (1 minus lawShare) minus (inc_br minus inc_lever), floored at 0, with lawAlone from inc_br (`approvalProcessAduBill`, tested). So `currentLawAlone` and the E-083 covered draws (`coveredCountyYearDraws`) do not move with the lever; only the bill's line does. The reason: the lever asks what the bill's by-right clause is worth, so its loss belongs to the bill's line; current-law ADUs are a separate published line that must not change with a bill setting. Do not route this through `countyApproval`: that hook recomputes `lawShare` and the covered draws with the changed pro forma. With the SB 1346 clock (`countyApproval`) also on, multiply the cost factors and subtract `premiumCut` from the raised premium; this combination is not tested here.
 
-**Lot ledger** (`captureLedgerInputs`, D-288 all-ADU-types headline, D-367 combined bills). `L.perLot` does not carry `approvalShare` or the review split. Until the ledger is extended, refuse `--by-right hearing` and `--design-standards local_review` with `--adu-all` and with the bill-package runs; the official settings need nothing.
+**Lot ledger** (`captureLedgerInputs`, D-288 all-ADU-types headline, D-367 combined bills). `L.perLot` does not carry the odds, the deterrence or the review split. Until the ledger is extended, refuse `--by-right hearing` and `--design-standards local_review` with `--adu-all` and with the bill-package runs; the official settings need nothing.
 
 ## Flags and defaults
 
@@ -88,8 +102,9 @@ Run IDs and the model code hash change; values do not. `tests/model/approval-pro
 2. `--by-right hearing --relief-odds 1 --set f4_relief_extra_months=0 --set f4_relief_deterrence=0` against by right: identical in value. Odds 1 is outside the app's range (0.5 to 0.95), so the CLI accepts it for this check run only; the same check is tested at function level in tests/model/approval-process.test.ts.
 3. `--design-standards local_review --design-premium 0 --set f4_design_time_share=0` against objective: identical in value.
 4. Hearing at most by right, and local review at most objective, in every county, year and draw; non-increasing in the premium across 0, 0.02, 0.035, 0.05, 0.08; non-decreasing in the odds across 0.5 to 0.95.
-5. Same seed gives identical results; P10 at most P50 at most P90; counties and districts sum to the state; output at least 0; other scenarios unchanged; `combos.json` unchanged at official.
-6. Emulator thresholds at the held-out settings (one tenth of the statewide P10 to P90 width; one fifth of each county's width where the county's P90 exceeds 10 homes).
+5. ADU runs with either lever away from official: `currentLawAlone` and the E-083 covered draws identical in value to the official run; the bill line at least 0 and at most its official value in every county, year and draw.
+6. Same seed gives identical results; P10 at most P50 at most P90; counties and districts sum to the state; output at least 0; other scenarios unchanged; `combos.json` unchanged at official.
+7. Emulator thresholds at the held-out settings (one tenth of the statewide P10 to P90 width; one fifth of each county's width where the county's P90 exceeds 10 homes).
 
 Per-year direction rests on the yearly take-up share staying small: a lower take-up leaves more lots for later years, so in principle a later year could rise if the share taken in earlier years were very large (not at the benchmarks' rates; five-year totals always move the stated way). Check 4 is per county, year and draw and would show it.
 
@@ -102,7 +117,12 @@ None available for either lever (register): no Pennsylvania hearing data and no 
 - by_right: "Approval odds (set by the user), delay and the share of owners a hearing deters are assumptions; no Pennsylvania hearing data were read." Bias: unknown (a lenient hearing board makes the gap small; a hostile one makes it larger).
 - design_standards: "The cost (set by the user) and delay of case-by-case design review are assumptions; no study measuring them was read. This is the lever with the least evidence." Bias: unknown (no evidence on size; the range is wide on purpose).
 
-Stated simplifications for the limits: one statewide review share (the register's "by density class" split was not read, so one share is used everywhere); M is the single-family building-permit mean, used for every prototype; deterred and denied owners keep their lot eligible for later years.
+Stated simplifications for the limits, with bias directions:
+- **Risk channel likely runs low.** The premium add is the register's bounded form, P x rs x X / (M + X). A strict reverse of the clock's formula (X / M, capped at the timing part P x rs) is larger, by about (M + X) / M before the cap: at the centrals (P 0.035, rs 0.075, M 2.5), 0.14 points against 0.26 for reviewed lots under a hearing (X 3), and 0.12 against 0.22 for lots without review under a hearing (X 2.1). Bias: under on the hearing's and review's loss through the risk channel.
+- **M is the single-family building-permit mean** (`ac_permit_months_now`) for every prototype: likely overstates the hearing effect for missing middle and understates it for ADUs.
+- **One statewide review share** (the register gives no density-class values): likely understates the review loss, since case-by-case review is more common in the denser, higher-value towns where more of these homes would be built.
+- **Approval odds on the yearly rate** (denied owners re-apply at the same rate; the lot stays eligible): leans over on hearing output, so under on the hearing's loss. Deterrence removes lots for good, as the register words it.
+- **ADUs:** the whole loss is charged to the bill line; current-law ADUs stay at their by-right figure.
 
 ## Expected failures on this branch
 
