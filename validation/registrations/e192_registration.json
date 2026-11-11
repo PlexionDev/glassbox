@@ -258,7 +258,7 @@
    "now": "the ADU model range is the share of lots at or above a fixed T_adu = 0.14918 acre in every draw: the room draw times the within-bin split ratio S(T_adu) / S(0.115 acre), drawn per draw between its uniform-within-bin and log-uniform-within-bin values, capped at 1; central_adu at the log-uniform value; the band then widened by k = 2.04 in log terms around central_adu, [c x (P10/c)^k, min(1, c x (P90/c)^k)] (width_calibration). Built by lane U/F's 3327b1df. The measured side is unchanged: the share of single-family parcels at or above T_adu",
    "superseded": "roomShareWithSetbacks(room, g) with g from setbackRoomFactorDraws at the ADU bills' setbacks, centred on the 0.115-acre central value (model_ranges.json SHA-256 aa5218dbc5c5550a0936dfde74aed404ed6d37acef44fa7cc03484d1339d42c2, registered on a5f25b56)",
    "reason": "a method error found from the definitions by the G-G review, not from any result: the superseded range was a share of lots at or above 0.115 acre scaled by a setback factor, while the measured share counts lots at or above T_adu, so the two did not measure the same thing. No count or measured share of an evidence county existed when it was found",
-   "model_ranges_sha256": "a76872dd8e95e6139ca556fa78acae711bda8dcdc7e823c1d92bf0ca79b89c5a",
+   "model_ranges_sha256": "ff961a2cf7574e1a429ca278996138129207b540770eee0f060522797b78a140",
    "superseded_second": "11010b49's version, in which T(setting, d) was redrawn with the setback draws inside the ADU range (model_ranges.json SHA-256 9a60232a9e3d7f741777dfb3ae9e13c756725249f82331229ab9e96aa66afe76, registered on 97f90867); replaced after the second G-G review because the measured threshold is a fixed 0.14918 acre, so the model range must be at that same threshold in every draw (a definition fix, not from any result)",
    "split_uncertainty": {
     "decision": "coordinator ruling (a), 2026-11-11, fixed in writing before G-E is retaken",
@@ -296,15 +296,16 @@
       }
      },
      "record": "validation/accuracy/e192/width_calibration.json",
-     "sha256": "d2cd34ea47d0fcf324488a07ff87c027ee72179e820e032e81cbde11008cbb25",
+     "sha256": "c996e8e798967318d12ec8e15b7b50309d8b2b605aad0bd6ac0a498b546e0c54",
      "tool": "tools/f2_width_calibration.py",
      "note": "estimated on development data only; covers 0.80 of the development counties by construction; urban counties stay uncovered at k (0.0 of 14), disclosed"
     },
     "caveats": "(1) k is fitted to in-sample residuals: the development counties are the counties the room model and its class bins were fit on, so fresh counties will usually sit further from the model and k is likely too small for them. (2) The development measured ADU share is log-uniform interpolated within the 0.115 to 0.25 acre bin, the same assumption central_adu uses, while Minnesota's counts at T_adu are exact, so the development fit can understate the gap the fresh test shows. (3) Urban counties: in all 14 development urban counties central_adu lies below the band (the unwidened P10 is above central_adu, because the room draws sit above the central room share there), and the measured share lies below central_adu (median log ratio -0.340). With P10 above central_adu, raising P10 / central_adu to the power k > 1 moves the lower edge further up, so widening moves the urban band away from the measured share and no k covers them (urban coverage 0.0 at k = 2.04). Reported, not gating",
-    "timing_and_free_choices": "the rule was committed in 0b1ff93a at 2026-11-11T02:56:59-05:00 and the result in a5f85af5 at 02:57:34-05:00, 35 seconds apart: the rule was written down first and then run once. Its only free choices are the 0.80 target, the 0.01 grid and the log-symmetric form of the widening; each was set by the coordinator's ruling before the calculation, and k follows from them and the development data"
+    "timing_and_free_choices": "the rule was committed in 0b1ff93a at 2026-11-11T02:56:59-05:00 and the result in a5f85af5 at 02:57:34-05:00, 35 seconds apart: the rule was written down first and then run once. Its only free choices are the 0.80 target, the 0.01 grid and the log-symmetric form of the widening; each was set by the coordinator's ruling before the calculation, and k follows from them and the development data",
+    "band_exact": "the band is exactly the registered formula [c x (P10/c)^k, min(1, c x (P90/c)^k)] with no clamp (lane U/F's e9c4ba6d). Where central_adu c lies outside the unwidened P10 to P90 range, the band does not contain c and the drawn P50 can lie outside the band: 2 of the 87 evidence counties and 14 of the 221 development counties. The scorer reads only P10, P90 and central (the log ratio uses central_adu); the drawn P50 enters no gate"
    }
   },
-  "model_ranges_input": "validation/accuracy/e192/model_ranges.json is a committed input built on f5 (branch f5/funnel-uf, commit 3327b1dff7e71c515033feccdb7c622d19fb0749) by tools/f2_model_ranges.ts from the f5 lever code (model/src/lotFit.ts, model/src/eligibility.ts) with k = 2.04, SHA-256 a76872dd8e95e6139ca556fa78acae711bda8dcdc7e823c1d92bf0ca79b89c5a; the scoring branch carries it as an input and does not rebuild it. E-192's Fits room claim applies to that lever code, and to the funnel's ADU Fits range with the same k, as merged into the production build; if that code changes before it is merged, the claim does not carry over without a new check"
+  "model_ranges_input": "validation/accuracy/e192/model_ranges.json is a committed input built on f5 (branch f5/funnel-uf, commit e9c4ba6d07ee34920609515e7d85169b9e6fd7ed) by tools/f2_model_ranges.ts from the f5 lever code (model/src/lotFit.ts, model/src/eligibility.ts) with k = 2.04, SHA-256 ff961a2cf7574e1a429ca278996138129207b540770eee0f060522797b78a140; the scoring branch carries it as an input and does not rebuild it. E-192's Fits room claim applies to that lever code, and to the funnel's ADU Fits range with the same k, as merged into the production build; if that code changes before it is merged, the claim does not carry over without a new check"
  },
  "holdout": {
   "unit": "market",
@@ -492,7 +493,7 @@
       }
      },
      "what": "the ADU width calibration record: the development counties are the counties k was estimated on, so the ADU coverage here (0.801) meets 0.80 by construction and is not evidence about the evidence counties; the 0.115-acre reading (0.796) is unchanged by the calibration. Registered scorer tools/f2_score.py on the 221 truth counties against validation/accuracy/e192/dev_ranges.json (widened ADU band); tools/f2_dev_reading.py",
-     "dev_reading_sha256": "01a8cf393ebd8fc061ffef56e1ee85adf9285cbaae869044a4ea6eb4b5fddcf9",
+     "dev_reading_sha256": "e1429e0f4aa16f3d35ff84ee0f660010dcc4668a1eac581c4d1656eefdd048b0",
      "caveats": "in sample: the room model was fit on these counties, so the reading is optimistic; the log-uniform split shares the model's within-bin assumption, so it checks the base share and the bins more than the within-bin shape",
      "observation": "ADU coverage 0.801 by construction (rural 0.850, suburban 0.865, urban 0.0 of 14), median log ratio 0.008; 0.115 acre coverage 0.796, median 0.001. The urban class stays uncovered at both thresholds: the model sits above measured urban room shares (G-A flag, disclosed; class readings are reported, not gating). In sample; the log-uniform split shares the model's within-bin assumption",
      "superseded": {
@@ -544,7 +545,7 @@
        "note": "on d237d041's ranges (split carried, k = 1)"
       }
      },
-     "dev_ranges_sha256": "006a3a6f7f96f23b0e23762af3c1e1e4e8a831147164e7ad7e87fbe2b93451c1",
+     "dev_ranges_sha256": "8c47efd367e156519478311cca7d7698923c0045f34775162d1a2026aadee067",
      "calibration_record": {
       "k": 2.04,
       "coverage_at_1": 0.448,
@@ -567,7 +568,7 @@
        }
       },
       "file": "validation/accuracy/e192/width_calibration.json",
-      "sha256": "d2cd34ea47d0fcf324488a07ff87c027ee72179e820e032e81cbde11008cbb25"
+      "sha256": "c996e8e798967318d12ec8e15b7b50309d8b2b605aad0bd6ac0a498b546e0c54"
      }
     }
    ],
