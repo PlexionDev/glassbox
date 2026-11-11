@@ -345,7 +345,7 @@ def cpi_ratio(path: Path, expect_sha: dict) -> dict:
     raise SystemExit(f"e194: no CPI series of {CPI_SERIES} with 2019 and 2024 annual averages in {path}")
 
 
-def real_inputs(root: Path, counties: list[str], reg: dict) -> dict:
+def real_inputs(root: Path, counties: list[str], reg: dict, states=None, cpi_path: Path | None = None) -> dict:
     """Every input through the guards: ACS sequence files over pipeline.http (www2.census.gov), the county permits
     through pipeline.sealed (sealed county-years dropped at load), ACS 2020-2024 rent from data/processed, the CPI file."""
     import polars as pl
@@ -361,7 +361,7 @@ def real_inputs(root: Path, counties: list[str], reg: dict) -> dict:
         return cache[url]
     cs = set(counties)
     acs = {v: {} for v in (2014, 2019)}
-    for s in STATES:
+    for s in (states or STATES):
         for v in (2014, 2019):
             acs[v].update(read_acs(fetch, s, v, cs))
     pm = sealed.read_county_permits(columns=["year", "geoid", "units_total"])
@@ -370,7 +370,7 @@ def real_inputs(root: Path, counties: list[str], reg: dict) -> dict:
     years = {g: n for g, n in pm.group_by("geoid").agg(pl.len()).iter_rows()}
     rent24 = {str(g): r for g, r in pl.scan_parquet(root / "data/processed/acs5_housing.parquet").select("geoid", "median_gross_rent_usd")
               .filter(pl.col("geoid").is_in(counties)).collect().iter_rows()}
-    cp = Path(reg["outcome"]["deflator"]["path"])
+    cp = cpi_path or Path(reg["outcome"]["deflator"]["path"])
     rates = {"acs_2015_2019": national_rates_2019(fetch), "census_2000": json.loads((root / STOCK).read_text())["national_rates"]["census_2000"]}
     cpi = cpi_ratio(cp if cp.is_absolute() else root / cp, set(reg["outcome"]["deflator"]["accepted_sha256"]))
     return {"acs": acs, "permits": permits, "permit_years": years, "rent24": rent24, "cpi": cpi, "rates": rates, "fetch_log": log}
@@ -580,11 +580,34 @@ def dry_run(root: Path, registration: Path, keep: bool = False) -> dict:
             shutil.rmtree(tmp, ignore_errors=True)
 
 
+DEVELOPMENT = "validation/accuracy/e194/development.json"
+
+
+def develop(root: Path, cpi_path: Path | None) -> dict:
+    """G-E: the registered measure and rule on the development counties (Pennsylvania and New Hampshire, never evidence
+    counties), sealed and locked counties dropped through the same guard calls. Not a scoring run: no unlock, no marker."""
+    import polars as pl
+    from pipeline import crossval, sealed
+    reg = json.loads((root / REGISTRATION).read_text())
+    ids = (pl.scan_parquet(root / "data/processed/acs5_housing.parquet").select("geoid", "state_fips", "summary_level")
+           .filter(pl.col("state_fips").is_in(list(DEV_STATES)) & (pl.col("summary_level") == "050")).collect())
+    allc = sorted(str(g) for g in ids["geoid"])
+    locked = {f: crossval.locked(f) for f in crossval.FAMILIES}
+    keep = [g for g in allc if not any(sealed.is_sealed(g, y) for y in GUARD_YEARS) and not any(g in locked[f] for f in crossval.FAMILIES)]
+    inputs = real_inputs(root, keep, reg, states=DEV_STATES, cpi_path=cpi_path)
+    out = compute(inputs, keep)
+    return {"experiment": EXPERIMENT, "what": "G-E development reading: the registered measure and rule on Pennsylvania and New Hampshire counties (development, never evidence)",
+            "registration_sha256": sha(root / REGISTRATION), "code_sha256": sha(Path(__file__)), "counties_in_states": len(allc), "kept": len(keep),
+            "cpi": inputs["cpi"], "fetch_log": inputs["fetch_log"], **out}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("pool")
     sub.add_parser("synthetic")
+    dv = sub.add_parser("develop")
+    dv.add_argument("--cpi", default=None, help="the CPI snapshot file, where it is kept (its SHA-256 is checked)")
     s = sub.add_parser("score")
     s.add_argument("--stub", default=None)
     d = sub.add_parser("dry-run")
@@ -600,6 +623,10 @@ def main() -> int:
         (ROOT / SYNTHETIC).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / SYNTHETIC).write_text(json.dumps(synthetic(json.loads((ROOT / POOL).read_text())["counties"]), indent=1) + "\n")
         print(SYNTHETIC)
+    elif a.cmd == "develop":
+        rec = develop(ROOT, Path(a.cpi) if a.cpi else None)
+        (ROOT / DEVELOPMENT).write_text(json.dumps(rec, indent=1) + "\n")
+        print(DEVELOPMENT, rec["readings"]["result"], json.dumps(rec["readings"]["mann_whitney"]))
     elif a.cmd == "score":
         res = score_cmd(ROOT, a.stub)
         print("E-194", res["readings"]["result"], "(stub)" if res["stub"] else "")

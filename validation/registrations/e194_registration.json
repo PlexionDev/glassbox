@@ -193,7 +193,29 @@
      "component": "C1_stock_plus_flow",
      "phase": "expansion_window_pandemic_outcome",
      "readings": {
-      "mann_whitney_p": "pending: the development reading on Pennsylvania and New Hampshire counties with the same reader and rule"
+      "mann_whitney_p": 0.000972
+     },
+     "detail": {
+      "record": "validation/accuracy/e194/development.json",
+      "counties": "Pennsylvania and New Hampshire, 49 of 77 after the same guard drops",
+      "result": "PASS",
+      "rank_biserial": 0.5316,
+      "n_shortage": 19,
+      "n_other": 30,
+      "spearman_balance_p50": 0.4303,
+      "per_state": {
+       "33": {
+        "n_shortage": 2,
+        "n_other": 4,
+        "rank_biserial": 1.0
+       },
+       "42": {
+        "n_shortage": 17,
+        "n_other": 26,
+        "rank_biserial": 0.5181
+       }
+      },
+      "note": "read once with the registered measure and rule; nothing in the measure changed after it"
      }
     }
    ]
