@@ -133,9 +133,11 @@ test("next-version funnel: copied from the Part A output; null steps stay null; 
   assert.ok("none" in r && /no effect in this build/.test(r.none));
   const rt = judgmentFor(f.judgment.find((j) => j.key === "r_t_adu")!, "hb2186");
   assert.ok(!("none" in rt) && typeof rt.central === "number");
-  // the screen never turns a missing count into 0 and shows the label as stored
-  const src = readFileSync(join(ROOT, "app", "src", "components", "workspace", "Funnel.tsx"), "utf8");
+  // the screen never turns a missing count into 0 and shows the label as stored (the legacy card since D-392; the
+  // freeze-5 card neither)
+  const src = readFileSync(join(ROOT, "app", "src", "components", "workspace", "FunnelLegacy.tsx"), "utf8");
   assert.doesNotMatch(src, /\?\?\s*0\b/, "no missing count falls back to 0");
+  assert.doesNotMatch(readFileSync(join(ROOT, "app", "src", "components", "workspace", "Funnel.tsx"), "utf8"), /\?\?\s*0\b/, "no missing count falls back to 0 (freeze-5 card)");
   assert.match(src, /not available/);
   assert.match(src, /f\.label/);
   assert.match(src, /These stay the official figures/);
@@ -179,7 +181,7 @@ test("D-320 follow-up: judgment sensitivity is statewide only, so a county label
   const central = judgmentFor(f.judgment.find((j) => j.key === "r_t_adu")!, "hb2186") as { central: number };
   assert.ok(Math.abs(central.central - stateL8) < Math.abs(central.central - countyL8));
   // the screen uses the scope's labels
-  const ui = readFileSync(join(ROOT, "app", "src", "components", "workspace", "Funnel.tsx"), "utf8");
+  const ui = readFileSync(join(ROOT, "app", "src", "components", "workspace", "FunnelLegacy.tsx"), "utf8");
   assert.match(ui, /judgmentScope\(f, geo\)/);
   assert.match(ui, /\{scope\.column\}/);
   assert.match(ui, /scope\.note/);

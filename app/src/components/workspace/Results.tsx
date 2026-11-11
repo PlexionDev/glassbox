@@ -14,23 +14,28 @@ import { formatCount } from "../../../lib/stats.ts";
 import { citeSource, series, triple, type ForecastSeries, type Q, type WorkspaceFile } from "../../../lib/workspace.ts";
 import { BandChart, RangeRows, Tornado } from "./Charts.tsx";
 import { PanelSources } from "./Sources.tsx";
+import { FunnelStages, LensStrip } from "./Funnel.tsx";
+import type { FunnelViewPick, LensPick } from "../../../lib/funnel.ts";
 
 export interface CompareSide { label: string; q: Q | null; src: string; kind: ResultKind; note?: string }
 
-export function Results({ answers, choice, policyLabel, kind, forecast, w, economy, area, years, lots, byEconomy, compare, compareOptions, compareId, onCompare, accuracy, district, scopeNote }: {
+export function Results({ answers, choice, policyLabel, kind, forecast, w, economy, area, years, lots, byEconomy, compare, compareOptions, compareId, onCompare, accuracy, district, scopeNote, f5 }: {
   answers: AnswersFile; choice: Choice | null; policyLabel: string | null; kind: ResultKind; forecast: ForecastSeries | null; w: WorkspaceFile | null;
   economy: Economy; area: string; years: number[];
   lots: { q: Q | null; text: string | null; src: string };
   byEconomy: { economy: Economy; q: Q | null; src: string; note?: string }[];
   compare: CompareSide[]; compareOptions: { id: string; label: string }[]; compareId: string; onCompare: (id: string) => void;
   accuracy: AccuracyFile; district: boolean; scopeNote: string | null;
+  /** The freeze-5 funnel and lenses for the area in scope (D-392); null while their bundles are absent from the build. */
+  f5?: { funnel: FunnelViewPick; lens: LensPick | null } | null;
 }) {
   const yours = kind !== "official";
   const tag = yours ? " (your assumptions)" : "";
   const src = (c: Parameters<typeof citeSource>[1]) => (w && c ? citeSource(w, c) : "");
   const added = triple(forecast?.addedFive ?? null);
   const stages = funnelStages({ lots, built: { q: added, src: src(forecast?.addedFive ?? null) }, policy: policyLabel, district, mechanism: choice?.mechanism ?? null });
-  const story = storyLines({ policy: policyLabel, lotsText: lots.text ?? (lots.q ? `about ${formatCount(lots.q[1])} eligible single-family lots (${formatCount(lots.q[0])} to ${formatCount(lots.q[2])})` : null), built: added, area, kind });
+  const allowed = f5?.funnel.ok ? f5.funnel.view.stages[0]! : null;
+  const story = storyLines({ policy: policyLabel, allowed: allowed ? `${allowed.headline} ${allowed.detail ?? ""}`.trim() : null, lotsText: lots.text ?? (lots.q ? `about ${formatCount(lots.q[1])} eligible single-family lots (${formatCount(lots.q[0])} to ${formatCount(lots.q[2])})` : null), built: added, area, kind });
   const addY = series(forecast?.addedByYear ?? null);
   const curY = series(forecast?.currentByYear ?? null);
   const polY = series(forecast?.withPolicyByYear ?? null);
@@ -43,7 +48,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
     <div className="ws-results">
       <section className="ws-res-block" aria-labelledby="ws-rf">
         <h3 id="ws-rf" className="ws-h3">From unlocked to likely built{tag}</h3>
-        <ol className="ws-funnel4">
+        {f5 ? <FunnelStages pick={f5.funnel} /> : <ol className="ws-funnel4">
           {stages.map((s) => (
             <li key={s.id} className={`ws-f4 ${s.q || s.value ? "" : "ws-f4-na"}`} data-stage={s.id}>
               <span className="ws-f4-label">{s.label}</span>
@@ -52,7 +57,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
               {s.why && <span className="ws-note">{s.why}</span>}
             </li>
           ))}
-        </ol>
+        </ol>}
       </section>
 
       <section className="ws-res-block" aria-labelledby="ws-rs">
@@ -123,7 +128,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
 
       <section className="ws-res-block" aria-labelledby="ws-rl">
         <h3 id="ws-rl" className="ws-h3">Five Lenses</h3>
-        {lens ? <>
+        {f5?.lens ? <LensStrip pick={f5.lens} detail /> : lens ? <>
           <ul className="ws-lenses">{lens.lenses.map((l) => <li key={l.name} className={`ws-lens ws-lens-${l.outcome.split(" ")[0]}`}><strong>{l.name}</strong>: {l.plain}{l.reads ? <span className="ws-note"> ({l.reads})</span> : null}</li>)}</ul>
           <p>{lens.bottleneck}</p>
           <p className="ws-note">Statewide, official settings. Money and Builder lenses are interim and not graded yet.</p>

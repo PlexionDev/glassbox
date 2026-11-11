@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lenses-index.schema.json",
+  "title": "app/public/bundles/pa/lenses/index.json (lane L)",
+  "type": "object",
+  "required": ["schema_version", "fixture", "register", "package_version", "money_builder_basis", "results"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "f5-lenses-1" },
+    "fixture": { "type": "boolean" },
+    "register": { "type": "string", "description": "Threshold register id, e.g. lenses-thresholds-v1." },
+    "package_version": { "type": "string" },
+    "money_builder_basis": { "enum": ["layer", "fallback"], "description": "layer: Pencils passed and L5 passed, Money and Builder coloured from the rebuilt layer. fallback: plan 3.4, coloured from the checks that do not need the layer, basis limited." },
+    "results": {
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/policy_id" },
+      "additionalProperties": {
+        "type": "object", "required": ["label", "settings"], "additionalProperties": false,
+        "properties": { "label": { "type": "string" }, "settings": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/setting_key" }, "minItems": 1 } }
+      }
+    }
+  }
+}

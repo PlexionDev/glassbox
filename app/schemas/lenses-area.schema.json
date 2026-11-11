@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lenses-area.schema.json",
+  "title": "app/public/bundles/pa/lenses/<kind>/<id>.json (lane L): the Five Lenses for one area, per policy and lever setting",
+  "description": "Plan section 3. Shape follows packages/lenses results (strip, bottleneck, checks) with three changes: no strip outcome is \"interim, uncolored\" or \"not assessed\" (L3); a lens may read \"limited\" only with its named basis; a check not used for the colour says why. Municipal results take county values where the plan says so, marked county_value.",
+  "allOf": [{ "$ref": "common.schema.json#/$defs/area_head" }],
+  "type": "object",
+  "required": ["schema_version", "kind", "id", "name", "results"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "f5-lenses-1" },
+    "kind": true, "id": true, "name": true,
+    "results": {
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/policy_id" },
+      "additionalProperties": {
+        "type": "object", "required": ["settings"], "additionalProperties": false,
+        "properties": {
+          "settings": {
+            "type": "object", "required": ["official"],
+            "propertyNames": { "$ref": "common.schema.json#/$defs/setting_key" },
+            "additionalProperties": { "$ref": "#/$defs/result" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "lens_id": { "enum": ["rules", "site", "market", "money", "builder"] },
+    "outcome": { "enum": ["green", "yellow", "red", "limited"] },
+    "result": {
+      "type": "object", "required": ["strip", "bottleneck", "checks"], "additionalProperties": false,
+      "properties": {
+        "strip": {
+          "type": "array", "minItems": 5, "maxItems": 5,
+          "items": {
+            "type": "object", "required": ["lens", "outcome", "basis", "fragile"], "additionalProperties": false,
+            "properties": {
+              "lens": { "$ref": "#/$defs/lens_id" },
+              "outcome": { "$ref": "#/$defs/outcome" },
+              "basis": { "enum": ["full", "limited", "county_value"], "description": "limited: some of the lens's checks are not used (Money and Builder on the fallback basis read \"limited: does not test whether the building pays\"); basis_label then names it." },
+              "basis_label": { "type": "string" },
+              "fragile": { "type": "boolean" }
+            }
+          }
+        },
+        "bottleneck": {
+          "type": "object", "required": ["lens", "text"], "additionalProperties": false,
+          "properties": { "lens": { "oneOf": [{ "$ref": "#/$defs/lens_id" }, { "type": "null" }] }, "text": { "type": "string", "minLength": 1 } }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["lens", "id", "label", "outcome", "value", "units", "band", "source", "used"], "additionalProperties": false,
+            "properties": {
+              "lens": { "$ref": "#/$defs/lens_id" },
+              "id": { "type": "string", "pattern": "^(rules|site|market|money|builder)\\.[a-z0-9_]+$" },
+              "label": { "type": "string" },
+              "outcome": { "enum": ["green", "yellow", "red", "not_used"] },
+              "value": { "type": ["number", "string", "null"] },
+              "units": { "type": "string" },
+              "band": { "type": "string", "description": "The documented band the value falls in (packages/lenses/thresholds.yaml)." },
+              "source": { "$ref": "common.schema.json#/$defs/source" },
+              "used": { "type": "boolean" },
+              "not_used_reason": { "type": "string", "description": "Required when used is false." },
+              "county_value": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

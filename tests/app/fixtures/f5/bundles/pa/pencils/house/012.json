@@ -1,0 +1,141 @@
+{
+ "schema_version": "f5-pencils-1",
+ "kind": "house",
+ "id": "012",
+ "name": "State House District 12",
+ "observed": {
+  "buildings": 3,
+  "homes": 9,
+  "places_with_any": 2,
+  "places_total": 6,
+  "source": "tests/app/fixtures/f5 (synthetic) pencils/house/012.json#/observed"
+ },
+ "modelled": {
+  "bills": {
+   "hb2186": {
+    "settings": {
+     "official": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 1050,
+       "p50": 1500,
+       "p90": 1950
+      },
+      "homes": {
+       "p10": 1260,
+       "p50": 1800,
+       "p90": 2340
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/house/012.json#/modelled/bills/hb2186/settings/official"
+     },
+     "adu_min_800": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 1050,
+       "p50": 1500,
+       "p90": 1950
+      },
+      "homes": {
+       "p10": 1260,
+       "p50": 1800,
+       "p90": 2340
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/house/012.json#/modelled/bills/hb2186/settings/adu_min_800"
+     }
+    }
+   },
+   "sb1346": {
+    "settings": {
+     "official": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 1050,
+       "p50": 1500,
+       "p90": 1950
+      },
+      "homes": {
+       "p10": 1260,
+       "p50": 1800,
+       "p90": 2340
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/house/012.json#/modelled/bills/sb1346/settings/official"
+     }
+    }
+   },
+   "hb2185": {
+    "settings": {
+     "official": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 1050,
+       "p50": 1500,
+       "p90": 1950
+      },
+      "homes": {
+       "p10": 1260,
+       "p50": 1800,
+       "p90": 2340
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/house/012.json#/modelled/bills/hb2185/settings/official"
+     },
+     "mm_u3_market": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 1050,
+       "p50": 1500,
+       "p90": 1950
+      },
+      "homes": {
+       "p10": 1260,
+       "p50": 1800,
+       "p90": 2340
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/house/012.json#/modelled/bills/hb2185/settings/mm_u3_market"
+     }
+    }
+   },
+   "hb2155": {
+    "settings": {
+     "official": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 1050,
+       "p50": 1500,
+       "p90": 1950
+      },
+      "homes": {
+       "p10": 1260,
+       "p50": 1800,
+       "p90": 2340
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/house/012.json#/modelled/bills/hb2155/settings/official"
+     }
+    }
+   }
+  }
+ }
+}

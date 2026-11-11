@@ -15,7 +15,7 @@ import type { Economy } from "../../../lib/answers.ts";
 import { fetchReader } from "../../../lib/loader.ts";
 import { parseLevers } from "../../../lib/levers.ts";
 import { checkDoc, bodyHtml, docCsvs, docHtml, figuresOf } from "../../../lib/outputs/doc.ts";
-import { chartImageFor, DOC_KINDS, generate, makeCtx, TRACKED_BILLS, type Bundles, type DocKind, type OutView } from "../../../lib/outputs/generate.ts";
+import { chartImageFor, DOC_KINDS, f5Paths, generate, makeCtx, TRACKED_BILLS, type Bundles, type DocKind, type F5Docs, type OutView } from "../../../lib/outputs/generate.ts";
 import type { Palette } from "../../../lib/outputs/chart.ts";
 import { parseView, type Geo, type PolicyId } from "../../../lib/workspace.ts";
 import docCss from "../../theme/outputs-doc.css?raw";
@@ -57,24 +57,30 @@ export function OutputsPage() {
   const [base, setBase] = useState<Base | null>(null);
   const [place, setPlace] = useState<unknown>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [f5, setF5] = useState<F5Docs | null | undefined>(undefined);
   useEffect(() => {
     const r = fetchReader(`${BASE}bundles`);
     const pa = (f: string) => r.json(`pa/${f}`);
     Promise.all([pa("workspace.json"), pa("history.json"), pa("answers.json"), r.json("accuracy.json"), pa("levers.json"), pa("bills.json"), pa("places/state/42.json"), pa("fiscal.json"), pa("districts/draws.json")])
       .then(([ws, hist, ans, acc, lv, bills, stplace, fiscal, pair]) => setBase({ ws, hist, ans, acc, lv, bills, stplace, fiscal, pair } as Base)).catch((e: unknown) => setErr(String(e)));
     pa(placeFile(view.geo)).then(setPlace).catch((e: unknown) => setErr(String(e)));
+    // D-392: the freeze-5 funnel files for the area, when they are in the build (absent: the legacy funnel lines)
+    const fp = f5Paths(view.geo);
+    const rel = (x: string) => x.replace(/^app\/public\/bundles\//, "");
+    Promise.all([fp.fi, fp.fa, fp.pi, fp.pa, fp.la!].map((x) => r.json(rel(x)).catch(() => null)))
+      .then(([fi, fa, pi, pa, la]) => setF5(fi && fa && pi && pa ? { fi, fa, pi, pa, la, paths: la ? fp : { fi: fp.fi, fa: fp.fa, pi: fp.pi, pa: fp.pa } } as F5Docs : null));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const built = useMemo(() => {
-    if (!base || !place || !docKind || wv.state !== "PA") return null;
-    const b: Bundles = { ...base, place, lit: lit as Bundles["lit"], traps: traps as Bundles["traps"] };
+    if (!base || !place || !docKind || wv.state !== "PA" || f5 === undefined) return null;
+    const b: Bundles = { ...base, place, lit: lit as Bundles["lit"], traps: traps as Bundles["traps"], ...(f5 ? { f5 } : {}) };
     try {
       const c = makeCtx(b, view);
       const d = generate(c, docKind);
       const problems = checkDoc(d, c.r, { yours: c.yours });
       return { d, c, problems, figures: figuresOf(d).length };
     } catch (e) { return { error: String(e) } as const; }
-  }, [base, place, docKind]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [base, place, docKind, f5]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const q = (over: Record<string, string | null>) => {
     const p = new URLSearchParams(search);

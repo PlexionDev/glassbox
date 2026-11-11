@@ -28,7 +28,7 @@ import {
   GEO_KINDS, POLICIES_BY_STATE, citeSource, forecastFor, geoName, historyFor, parseView, plainText, triple, viewQuery,
   type Cite, type Geo, type GeoKind, type HistoryFile, type PolicyId, type Q, type View, type WorkspaceFile,
 } from "../../../lib/workspace.ts";
-import { funnelFor, type NextFunnelFile } from "../../../lib/funnel.ts";
+import { funnelFor, settingFor, type NextFunnelFile } from "../../../lib/funnel.ts";
 import { leversQuery, overlayWorkspace, parseLevers, resolveLevers, resultLabel, type LeversFile, type Resolved, type Settings } from "../../../lib/levers.ts";
 import { MEDIANS_NOTE, answerLine, confidencePlain, workspaceCaveats } from "../../../lib/results.ts";
 import { bustCoverage, lowerEstimates, parseDisplayFigures, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
@@ -38,7 +38,7 @@ import { DOC_KINDS } from "../../../lib/outputs/generate.ts";
 import { plainCodes } from "../../../lib/plain.ts";
 import type { AccuracyFile } from "../../../lib/accuracy.ts";
 import { useAnswers } from "../useAnswers.ts";
-import { Funnel } from "./Funnel.tsx";
+import { Funnel, f5Views, useF5 } from "./Funnel.tsx";
 import { Timeline } from "./Timeline.tsx";
 import { ScopePanel } from "./ScopePanel.tsx";
 import { LeverPanel } from "./LeverPanel.tsx";
@@ -144,6 +144,9 @@ export function Workspace() {
     for (const f of nhB?.geometry?.features ?? []) out[f.properties.chamber].features.push({ type: "Feature", geometry: f.geometry, properties: { id: f.properties.district, name: districtNames[`nh-${f.properties.chamber}:${f.properties.district}`] ?? f.properties.district } });
     return out;
   }, [nhB, districtNames]);
+
+  // D-392: the freeze-5 funnel, Pencils and lens bundles for the area in scope (the legacy funnel shows while they are absent)
+  const f5 = useF5(rawView.state === "PA" ? rawView.geo : null);
 
   if (err) return <main className="ws"><p role="alert" className="ws-note">The workspace could not load its files: {err}</p></main>;
   if (!pa.answers || !nhA.answers || !answers || !hist || !ws || !geo || !nf || !hero || !nhB || !lv || !acc) return <main className="ws"><p aria-live="polite" className="ws-note">Loading the workspace.</p></main>;
@@ -268,6 +271,15 @@ export function Workspace() {
     if (view.geo.kind === "state") { const s = choice.math.steps.find((x) => /^eligible_lots\b/.test(x.source ?? "")); return { q: null, text: s ? `${s.value.split(";")[0]!.replace(/ across (\d+) counties$/, "")} eligible single-family lots (summed over the counties)` : null, src: s?.source ?? "" }; }
     return { q: null, text: null, src: "" };
   })();
+  const runKey = resolved.kind === "exact" ? resolved.run : null;
+  const f5r = st === "PA" && f5.state === "ready" ? (() => {
+    // likely built as the answer reads it (chosen economy), from the same settings the funnel shows
+    const official = settingFor(f5.files.fi, runKey) === "official";
+    const c = official ? forecastFor(ws, view.geo, view.policy, view.economy)?.addedFive ?? null : forecast?.addedFive ?? null;
+    const q = triple(c);
+    const v = f5Views(f5.files, view.policy, runKey, q ? { q, src: citeSource(official ? ws : wsE, c) } : null, yours);
+    return { funnel: v.funnel, lens: v.lens };
+  })() : null;
   const byEconomy = ECONOMIES.map((e) => {
     if (st === "NH") { const c = choice?.conditions[e]; return { economy: e, q: c && !district ? [c.five_year.p10, c.five_year.p50, c.five_year.p90] as Q : null, src: src.results, note: district ? "typical economy only for districts" : "not in the run" }; }
     const f = forecastFor(wsE, view.geo, view.policy, e);
@@ -426,7 +438,7 @@ export function Workspace() {
           {yours && badge}
           <Results answers={answers} choice={choice} policyLabel={policyLabel} kind={resolved.kind} forecast={forecast} w={st === "PA" ? wsE : null}
             economy={view.economy} area={name} years={fy} lots={lots} byEconomy={byEconomy} compare={compare} compareOptions={compareOptions} compareId={cmpId} onCompare={setCmp}
-            accuracy={acc} district={district} scopeNote={view.geo.kind === "state" ? null : "This area's figure is its share of the statewide run (by county; districts split by where homes were built)."} />
+            accuracy={acc} district={district} scopeNote={view.geo.kind === "state" ? null : "This area's figure is its share of the statewide run (by county; districts split by where homes were built)."} f5={f5r} />
         </section>
 
         <section className="ws-card ws-fiscal" id="ws-fiscal" aria-labelledby="ws-fiscal-title">
@@ -448,16 +460,16 @@ export function Workspace() {
         </section>
 
         <section className="ws-card ws-funnel" aria-labelledby="ws-fun-title">
-          <h2 id="ws-fun-title" className="ws-h2">Funnel: eligible lots to likely built</h2>
+          <h2 id="ws-fun-title" className="ws-h2">{f5.state === "ready" ? "Funnel: homes the bill allows to homes likely built" : "Funnel: eligible lots to likely built"}</h2>
           {st === "PA" ? <>
-            {yours && <p className="ws-caveat">The funnel below shows official figures; your assumptions are in the results above.</p>}
-            <Funnel f={nf} w={ws} geo={view.geo} policy={view.policy} policyLabel={policyLabel} areaName={name}
+            <Funnel f5={f5} f={nf} w={ws} wYours={wsE} runKey={runKey} yours={yours} geo={view.geo} policy={view.policy} policyLabel={policyLabel} areaName={name}
               eligibleLots={view.geo.kind === "county" && view.geo.id ? ws.counties[view.geo.id]?.eligible_lots ?? null : null}
               eligibleState={view.geo.kind === "state" ? (() => { const s = choice?.math.steps.find((x) => /^eligible_lots\b/.test(x.source ?? "")); return s ? { label: s.label, value: s.value, source: s.source ?? "" } : null; })() : null}
-              addedFive={forecastFor(ws, view.geo, view.policy, "typical")?.addedFive ?? null} />
+              addedFive={forecastFor(ws, view.geo, view.policy, "typical")?.addedFive ?? null}
+              addedFiveYours={runKey ? forecastFor(wsE, view.geo, view.policy, "typical")?.addedFive ?? null : null} />
             {view.economy !== "typical" && <p className="ws-note">The funnel is shown for the typical economy, whatever the economy chosen above.</p>}
           </> : <p className="ws-note">Funnel: {NOT_AVAILABLE} for New Hampshire (the eligible-lot stack is built for Pennsylvania only).</p>}
-          <PanelSources panel="funnel" lines={[read(src.funnel)]} codes={["D-319", "E-185"]} />
+          {f5.state !== "ready" && <PanelSources panel="funnel" lines={[read(src.funnel)]} codes={["D-319", "E-185"]} />}
         </section>
 
         <section className="ws-card ws-outputs" aria-labelledby="ws-out-title">

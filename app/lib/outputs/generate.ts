@@ -23,6 +23,7 @@ import { effectiveSettings, ledger, overlayWorkspace, POLICY_LEVERS, resolveLeve
 import { caveatSet, confidencePlain } from "../results.ts";
 import { E191_NOTE, REACH_READINGS, reachOf, uncertainReachText } from "../scope.ts";
 import { forecastFor, type Cite, type Geo, type HistoryFile, type PolicyId, type WorkspaceFile } from "../workspace.ts";
+import { BASIS_WORDS, OBSERVED_LABEL, STAGE_TEXT, STEP_IDS, STEP_WORDS, pencilsPassed, LENS_NAMES, OUTCOME_WORDS, type BillId, type FunnelArea, type FunnelIndex, type LensArea, type PencilsArea, type PencilsIndex } from "../funnel.ts";
 import { chartImage, chartPlace, chartSvg, Hh, MB, ML, MR, MT, W, type ChartSpec, type Palette, type Q } from "./chart.ts";
 import { bills, esc, I80, lit, prefix, Reader, year, type Block, type ChartKeyItem, type ChartLabel, type Doc, type N, type Seg } from "./doc.ts";
 import { FISCAL_TEXT, LEVELS, SENSITIVITIES, closureRows, fiscalView, isMiddle, marketValueSchool, signRows, signSentence, type Cell, type FCite, type FiscalBundle, type FiscalView, type Reading } from "../fiscal.ts";
@@ -46,6 +47,18 @@ export interface Bundles {
   fiscal: FiscalBundle;
   /** The district bundle's summaries (bundles/pa/districts/draws.json): the paired HB 2186 minus SB 1346 difference by district. */
   pair: { differences?: Record<string, Record<string, Record<string, { p10: number; p50: number; p90: number }>>>; detail?: Record<string, Record<string, Record<string, { reached: boolean }>>> };
+  /** The freeze-5 funnel and Pencils files for the area (D-392), with the repository paths they were read from; absent
+   *  while those bundles are not in the build (the legacy funnel lines are written then). */
+  f5?: F5Docs;
+}
+export interface F5Docs {
+  fi: FunnelIndex; fa: FunnelArea; pi: PencilsIndex; pa: PencilsArea; la?: LensArea | null;
+  paths: { fi: string; fa: string; pi: string; pa: string; la?: string };
+}
+/** Repository paths of the freeze-5 files for an area. */
+export function f5Paths(geo: Geo): F5Docs["paths"] {
+  const a = geo.kind === "state" || !geo.id ? "state/42" : `${geo.kind}/${geo.id}`;
+  return { fi: `${B}/pa/funnel_geo/index.json`, fa: `${B}/pa/funnel_geo/${a}.json`, pi: `${B}/pa/pencils/index.json`, pa: `${B}/pa/pencils/${a}.json`, la: `${B}/pa/lenses/${a}.json` };
 }
 export interface OutView { geo: Geo; policy: PolicyId; economy: Economy; user: Settings }
 export type DocKind = "report" | "memo" | "summary" | "paper" | "bill" | "data";
@@ -100,8 +113,10 @@ export interface Ctx {
 }
 
 export function makeCtx(b: Bundles, v: OutView): Ctx {
-  const paths = sourcePaths(v.geo);
-  const r = new Reader({ ws: b.ws, hist: b.hist, ans: b.ans, acc: b.acc, lv: b.lv, bills: b.bills, place: b.place, stplace: b.stplace, lit: b.lit, traps: b.traps, fiscal: b.fiscal, pair: b.pair }, paths);
+  const f5p = b.f5 ? { fi: b.f5.paths.fi, fa: b.f5.paths.fa, pi: b.f5.paths.pi, pa: b.f5.paths.pa, ...(b.f5.la && b.f5.paths.la ? { la: b.f5.paths.la } : {}) } : {};
+  const paths: Record<string, string> = { ...sourcePaths(v.geo), ...f5p };
+  const r = new Reader({ ws: b.ws, hist: b.hist, ans: b.ans, acc: b.acc, lv: b.lv, bills: b.bills, place: b.place, stplace: b.stplace, lit: b.lit, traps: b.traps, fiscal: b.fiscal, pair: b.pair,
+    ...(b.f5 ? { fi: b.f5.fi, fa: b.f5.fa, pi: b.f5.pi, pa: b.f5.pa, ...(b.f5.la ? { la: b.f5.la } : {}) } : {}) }, paths);
   const ci = b.ans.choices.findIndex((c) => c.id === v.policy);
   const choice = v.policy === "current" ? null : b.ans.choices[ci] ?? null;
   const resolved = resolveLevers(b.lv, v.policy, v.user);
@@ -367,8 +382,46 @@ function todayTable(c: Ctx, name: string): Block {
     head: state ? ["Measure", "Pennsylvania"] : ["Measure", "This area", "Pennsylvania", "Compared with the state"], rows };
 }
 
+/**
+ * The freeze-5 funnel lines (D-392): the four stages for the area, each figure anchored to its per-area file, with the
+ * step rows under Fits and, unless the modelled stage has passed (ruling 4), the observed stand-in under its label.
+ * Official settings (the stored lever runs' funnel blocks are shown in the workspace).
+ */
+function funnelBlocksF5(c: Ctx, f: F5Docs): Block[] {
+  const bill = c.v.policy as BillId;
+  const byBill = f.fa.bills[bill];
+  if (!byBill?.settings.official) return [h3("From homes allowed to homes likely built"), p("The funnel is computed bill by bill, for ", ...bills(Object.values(f.fi.bills).map((x) => x!.name).join(", ")), ".")];
+  const base = `/bills/${bill}/settings/official`;
+  const b = byBill.settings.official;
+  const tri = (ptr: string): Seg[] => [c.r.n("fa", `${ptr}/p50`), " (", I80, " range ", c.r.n("fa", `${ptr}/p10`), " to ", c.r.n("fa", `${ptr}/p90`), ")"];
+  const none = b.reach === "not_reached";
+  const stage = (label: string, ptr: string): Seg[] => none ? [`${label}: none; the bill does not reach this area.`]
+    : [`${label}: `, ...tri(`${ptr}/homes`), " homes on ", ...tri(`${ptr}/lots`), " lots."];
+  const steps: Seg[][] = STEP_IDS.map((id) => {
+    const s = b.fits.steps[id];
+    const sp = `${base}/fits/steps/${id}`;
+    return s.applies
+      ? [`${STEP_WORDS[id]}: removes `, ...tri(`${sp}/removed`), ` lots; ${BASIS_WORDS[s.basis]}${s.county_rate ? ", county rate" : ""}.`]
+      : [`${STEP_WORDS[id]}: does not apply to this bill.`];
+  });
+  const pm = pencilsPassed(f.pi) ? f.pa.modelled?.bills[bill]?.settings.official ?? null : null;
+  const pencils: Seg[] = pm
+    ? [`${STAGE_TEXT.pencils.label}: `, c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p50`), " (", I80, " range ", c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p10`), " to ", c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p90`), "), at today's costs and rents."]
+    : [`${OBSERVED_LABEL}: `, c.r.n("pa", "/observed/buildings"), " buildings with two to four homes (", c.r.n("pa", "/observed/homes"), " homes) permitted from ", year(c.r, "pi", "/observed/first_year"), " to ", year(c.r, "pi", "/observed/last_year"),
+      ". The model's own test of whether buildings pay has not passed (", c.r.q("pi", "/registration"), "), so its figure for this stage is not shown; this observed count stands in its place."];
+  const built = none ? null : c.fig(forecast(c)?.addedFive ?? null);
+  const builtSegs: Seg[] = none ? [`${STAGE_TEXT.built.label}: none.`] : built ? [`${STAGE_TEXT.built.label}: `, ...range(built), c.yours ? ", under your assumptions." : "."] : [`${STAGE_TEXT.built.label}: `, ...tri(`${base}/likely_built/homes`), " homes."];
+  return [h3("From homes allowed to homes likely built"), ...(f.fi.fixture || f.pi.fixture ? [p("Test fixture: these funnel figures are synthetic and stand in for the funnel bundle.")] : []), { b: "list", ordered: true, items: [
+    stage(STAGE_TEXT.unlocked.label, `${base}/unlocked`),
+    stage(STAGE_TEXT.fits.label, `${base}/fits`),
+    pencils,
+    builtSegs,
+  ] }, ...(c.yours ? [p("The first three stages are at the bill's official settings.")] : []), p("What stands between allowed and fits, step by step:"), { b: "list", items: steps }];
+}
+
 function funnelBlocks(c: Ctx): Block[] {
   if (!c.choice) return [];
+  if (c.b.f5) return funnelBlocksF5(c, c.b.f5);
   const f = forecast(c);
   const built = f?.reached === false ? null : c.fig(f?.addedFive ?? null);
   let lots: Seg[] = [NA];
@@ -389,7 +442,13 @@ function driversBlocks(c: Ctx): Block[] {
   const rows = c.choice.assumptions.map((a, j) => ({ a, j })).sort((x, y) => y.a.swing - x.a.swing).slice(0, 3);
   const out: Block[] = [p("The assumptions that move the statewide result most (the run's sensitivity panel: each assumption pinned at its low and high values while the others vary):"),
     { b: "list", items: rows.map(({ j }) => [c.r.q("ans", `${base}/assumptions/${j}/label`), ": from ", c.r.n("ans", `${base}/assumptions/${j}/result_at_low`), " to ", c.r.n("ans", `${base}/assumptions/${j}/result_at_high`), " homes statewide."]) }];
-  if (c.choice.lenses) out.push(p("Where the policy is held back (the Five Lenses, statewide): ", c.r.q("ans", `${base}/lenses/strip`), ". ", c.r.q("ans", `${base}/lenses/bottleneck`)));
+  const la = c.b.f5?.la?.results[c.v.policy]?.settings.official;
+  if (la) {
+    // D-392: the area's own Five Lenses (lane L's per-area bundle), official settings
+    const lp = `/results/${c.v.policy}/settings/official`;
+    const strip = la.strip.map((x) => `${LENS_NAMES[x.lens]} ${OUTCOME_WORDS[x.outcome] ?? x.outcome}${x.basis_label ? ` (${x.basis_label})` : ""}`).join("; ");
+    out.push(p("Where the policy is held back (the Five Lenses, this area): ", strip, ". ", c.r.q("la", `${lp}/bottleneck/text`)));
+  } else if (c.choice.lenses) out.push(p("Where the policy is held back (the Five Lenses, statewide): ", c.r.q("ans", `${base}/lenses/strip`), ". ", c.r.q("ans", `${base}/lenses/bottleneck`)));
   const f = forecast(c), s = forecast(c, { kind: "state", id: null });
   const a = c.fig(f?.addedFive ?? null), st = c.fig(s?.addedFive ?? null);
   if (c.v.geo.kind !== "state" && a && st && a[1].src === st[1].src && a[1].rule !== "lerp" && (c.r.get(st[1].src, st[1].ptr) as number) > 0) {
