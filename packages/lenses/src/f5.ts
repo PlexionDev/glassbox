@@ -6,8 +6,11 @@
  *         the four bills, the benchmarks, and each stored lever run of app/public/bundles/pa/levers.json whose
  *         settings belong to the policy's lever family. It returns lenses/index.json and one file per area.
  *         - Every result is the package's own review (reviewLenses) of a stored full run, with Money and Builder on
- *           the pre-declared fallback basis (plan 3.4): colored from the checks that do not need the
- *           building-economics layer, labelled FALLBACK_LABEL; the layer checks are listed as not used, with the reason.
+ *           the pre-declared fallback basis (plan 3.4): their checks that do not need the building-economics layer keep
+ *           their own colors, bands and values, but the two lenses read "limited" (FALLBACK_LABEL) and never take a
+ *           color (coordinator ruling 1, 2026-11-11); the layer checks are listed as not used, with the reason.
+ *         - A rolled-up check (state, district) states the share of homes behind each color and the color rule in
+ *           its band (coordinator ruling 2).
  *         - market.five_year_balance is listed as not used with its named basis and reason (FIVE_YEAR_REASON): the
  *           Market lens reads "limited" (MARKET_LABEL).
  *         - Counties and districts carry the bill's statewide Rules checks (the law's terms are the same in every
@@ -195,17 +198,31 @@ function toCheck(e: Entry, c: Check, lens: string, source: string, countyValue: 
   const colored = e.view === "colored" && !!e.color;
   const layer = e.view === "not_used" || e.view === "not_assessed";
   const value = layer ? null : typeof e.value === "number" ? r4(e.value) : e.value;
-  const band = colored ? nodash(c.bands[e.color!]) : c.rule.kind === "numeric" || c.rule.kind === "categorical" ? nodash(c.bands.green) : "";
+  let band = colored ? nodash(c.bands[e.color!]) : c.rule.kind === "numeric" || c.rule.kind === "categorical" ? nodash(c.bands.green) : "";
+  if (colored && e.rollup) band += ` ${rollupText(e.rollup.shares)}`;
   const out: F5Check = { lens, id: c.id, label: nodash(c.label), outcome: colored ? e.color! : "not_used", value, units: nodash(c.units), band, source, used: colored };
   if (!colored) out.not_used_reason = reasonOf(e, c);
   if (countyValue) out.county_value = true;
   return out;
 }
 
+/**
+ * Coordinator ruling 2 (2026-11-11): a rolled-up check (state, district) states the share of homes behind each color
+ * beside its homes-weighted value, and the color rule. Words as the app reads the colors.
+ */
+export function rollupText(sh: Record<Color, number>): string {
+  const word: Record<Color, string> = { red: "a barrier", yellow: "a partial barrier", green: "clear" };
+  const parts = (["red", "yellow", "green"] as Color[]).filter((k) => Math.round(100 * sh[k]) > 0).map((k) => `${Math.round(100 * sh[k])}% of homes ${word[k]}`);
+  return `Across the counties, homes-weighted: ${parts.join("; ")}. The value shown is the homes-weighted mean; the color is the one that holds the most homes.`;
+}
+
+/** Coordinator ruling 1 (2026-11-11): on the fallback basis Money and Builder never take a color; their checks keep theirs. */
+const NEVER_COLORED = new Set(["money", "builder"]);
+
 function lensOf(id: string, checks: { f5: F5Check; share: number }[], basis: F5Strip["basis"], label: string | undefined): Lens {
   const used = checks.filter((x) => x.f5.used);
   let outcome: Outcome = "limited";
-  if (used.length) outcome = used.reduce((w, x) => (RANK[x.f5.outcome as Color] > RANK[w] ? x.f5.outcome as Color : w), "green" as Color);
+  if (used.length && !NEVER_COLORED.has(id)) outcome = used.reduce((w, x) => (RANK[x.f5.outcome as Color] > RANK[w] ? x.f5.outcome as Color : w), "green" as Color);
   let b = basis, l = label;
   if (outcome === "limited" && b === "full") { b = "limited"; l = NO_INPUT_LABEL; }
   const severity = used.filter((x) => x.f5.outcome === "red").reduce((m, x) => Math.max(m, x.share), 0);

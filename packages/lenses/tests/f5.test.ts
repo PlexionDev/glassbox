@@ -148,21 +148,33 @@ test("no shipped lens file holds interim, uncolored, not assessed, another scree
 
 test("L2: no lens green with a red check; Money and Builder never green against a debt coverage below 1 or a margin below 0 they use", { skip: !SHIPPED && "no shipped lens bundle yet" }, () => {
   const RANK: Record<string, number> = { green: 0, yellow: 1, red: 2 };
+  const fallback = J(join(BUNDLE, "index.json")).money_builder_basis === "fallback";
+  let rolled = 0;
   for (const { area } of shipped()) for (const { policy, key, r } of results(area)) {
     const at = `${area.kind} ${area.id} ${policy} ${key}`;
     for (const s of r.strip) {
       const used = r.checks.filter((c) => c.lens === s.lens && c.used);
       if (s.outcome === "green") assert.ok(!used.some((c) => c.outcome !== "green"), `${at} ${s.lens}: green with a yellow or red check`);
-      if (used.length) assert.equal(s.outcome, used.reduce((w, c) => (RANK[c.outcome]! > RANK[w]! ? c.outcome : w), "green"), `${at} ${s.lens}: not its worst check`);
+      // ruling 1: on the fallback basis Money and Builder are limited, never colored; the money and margin clauses
+      // below are then moot (they could only bite on a colored lens)
+      if (fallback && (s.lens === "money" || s.lens === "builder")) assert.equal(s.outcome, "limited", `${at} ${s.lens}: colored on the fallback basis`);
+      else if (used.length) assert.equal(s.outcome, used.reduce((w, c) => (RANK[c.outcome]! > RANK[w]! ? c.outcome : w), "green"), `${at} ${s.lens}: not its worst check`);
       else assert.equal(s.outcome, "limited", `${at} ${s.lens}`);
     }
     const dscr = r.checks.find((c) => c.id === "money.dscr"), margin = r.checks.find((c) => c.id === "builder.margin");
     const money = r.strip.find((s) => s.lens === "money")!, builder = r.strip.find((s) => s.lens === "builder")!;
     if (dscr?.used && typeof dscr.value === "number" && dscr.value < 1) assert.notEqual(money.outcome, "green", `${at}: Money green with debt coverage below 1`);
     if (margin?.used && typeof margin.value === "number" && margin.value < 0) assert.notEqual(builder.outcome, "green", `${at}: Builder green with margin below 0`);
+    // ruling 2: a rolled-up check states the homes behind each color and the color rule
+    if (area.kind === "state" || area.kind === "house" || area.kind === "senate") for (const c of r.checks) if (c.used && /homes-weighted by/.test(c.source)) {
+      rolled++;
+      assert.match(c.band, /Across the counties, homes-weighted: \d+% of homes (clear|a partial barrier|a barrier)/, `${at} ${c.id}: no shares`);
+      assert.match(c.band, /the color is the one that holds the most homes/, `${at} ${c.id}: no color rule`);
+    }
     const red = r.strip.filter((s) => s.outcome === "red").map((s) => s.lens);
     assert.ok(red.length ? red.includes(r.bottleneck.lens!) : r.bottleneck.lens === null, `${at}: bottleneck ${r.bottleneck.lens}`);
   }
+  assert.ok(rolled > 1000, `only ${rolled} rolled-up checks`);
 });
 
 /** JSON Pointer with "*" for every array element (or object member); %20 in a token is a space. */
