@@ -6899,6 +6899,23 @@
    "decision": "stopped at development gate, not registered, not scored; Spokane not spent",
    "note": "Closed (D-347, Paul 2026-11-08: option 1, close). Stopped at the development gate written before any run; not registered, not scored; Spokane not spent and kept in reserve; freeze-3 rate kept. Readings (validation/accuracy/e191/dev_readings.json): full fit 0.3; leave-one-case-out mean 0.759 against freeze-3's 0.684 (WIS on log(units + 1)); one fold (Minneapolis) at the grid floor 0.05, so the rate is not identified. POST HOC (validation/accuracy/e191/posthoc.json; chosen after the result, decides nothing): without Portland the fit is 1.5, leave-one-case-out 0.261 against 0.271. Disclosed beside D-287 (Model and Assumptions limit 66).",
    "closed": "2026-11-08"
+  },
+  {
+   "id": "E-192",
+   "date": "2026-11-10",
+   "stage": "F5 funnel: Fits lot room on fresh counties (F2; D-389, D-390; coordinator 2026-11-10)",
+   "title": "F2: the Fits stage's lot-room share against measured parcel lot areas in counties never used for lot room",
+   "hypothesis": "The Fits room step (the freeze-3.3 lot-room share with the bill thresholds and setback factor g, official settings) covers the measured share of single-family parcels at or above each bill's room threshold in counties whose lot areas have never been read (first set: the 37 Minnesota counties of the unseen pool, chosen by seeded state hash).",
+   "role": "test",
+   "change": "",
+   "decisions": "D-389, D-390, D-391, D-393, D-394",
+   "expected": "At least 10 evidence counties; per threshold, 80% range coverage at least 0.6 and median log ratio within 0.15; reported by density class. Draft again after the G-G review (2026-11-11) (G-E model-only reading; code maps under the D-393 clause; G-F dry run on a3c54551); nothing read before scoring.",
+   "rule": "Pass only if every gating component passes for every threshold (F2_n, F2_coverage, F2_log_ratio); protocol combine rule; fewer than 10 counties is INSUFFICIENT EVIDENCE (not passed). Fail path: rebuild the room step for reasons from data or published evidence only and check once on the second set (North Carolina; Nebraska removed on its terms).",
+   "registered": "2026-11-10",
+   "protocol": "validation/protocol_v2.json",
+   "registration": "validation/registrations/e192_registration.json",
+   "decision": "pending",
+   "registration_sha256": "b3be1774c5823c286085eef544e40bbfcf369de74c1cc2b3444b51f8e391e8bc"
   }
  ]
 }

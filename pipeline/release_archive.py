@@ -658,10 +658,24 @@ def seed(checkouts: list[Path], dry_run: bool = False) -> dict:
     return stats
 
 
+def _e192_closed_sources() -> set[str]:
+    """D-394: archive folders verify() must not open until E-192 and its fail path are closed (the same rule as
+    pipeline/e192_closed.py, kept here without an import so the scored E-189 scorer's import closure is unchanged)."""
+    try:
+        log = json.loads((ROOT / "validation/experiments.json").read_text())
+        e = next((x for x in log.get("experiments", []) if x.get("id") == "E-192"), {})
+    except (OSError, ValueError):
+        e = {}
+    return set() if e.get("partc_records_released") else {"partc_parcels_mn", "partc_parcels_nc"}
+
+
 def verify(m: dict | None = None) -> list[str]:
     """Problems: an archived file missing, or whose bytes no longer match the manifest's SHA-256 and size."""
     bad, root = [], archive_dir()
+    closed = _e192_closed_sources()
     for r in (m or load())["releases"]:
+        if r["archive_path"].split("/")[0] in closed:
+            continue  # D-394: the MN and NC Part C page bytes are not opened or hashed until E-192 is closed
         p = root / r["archive_path"]
         if not p.exists():
             bad.append(f"missing: {r['archive_path']}")

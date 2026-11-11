@@ -8,6 +8,8 @@ What:   Reads terms, licence, disclaimer and metadata pages for the sources list
         (git-ignored) so the reading in docs/TERMS-HUNT-2026-11.md can be checked against them. Hosts are registered
         with register_gated() on the D-340 basis for the read only: terms, licence, disclaimer and metadata pages;
         no data query, count or download. A refusal or an HTTP 403 is recorded and never worked around.
+        D-389 (coordinator, 2026-11-10): --run d389 reads the terms and metadata pages of the E-192 parcel hosts
+        (Minnesota, Nebraska, North Carolina) into validation/parcel_terms/evidence_d389.json before any host is recorded.
         D-363 phase 1 (Paul, 2026-11-08; the parcel-truth copy search, docs/PARCEL-TERMS-2026-11.md): the same reads
         under --run d363, which records them in validation/parcel_terms/evidence.json (release archive source
         parcel_terms); --check runs only the guard (source_access.check(): terms basis, robots, AI-agent rule,
@@ -36,6 +38,8 @@ RUNS = {  # --run <name>: evidence file, raw folder, guard basis, release archiv
     "d340": (OUT, RAW, BASIS, SOURCE),
     "d363": (ROOT / "validation/parcel_terms/evidence.json", ROOT / "outputs/parcel_terms/raw",
              "D-363 phase 1 parcel copy search (Paul, 2026-11-08): terms, licence, disclaimer and metadata pages only", "parcel_terms"),
+    "d389": (ROOT / "validation/parcel_terms/evidence_d389.json", ROOT / "outputs/parcel_terms_d389/raw",
+             "D-389 E-192 host check (coordinator, 2026-11-10): terms, licence, disclaimer and metadata pages only", "parcel_terms"),
 }
 
 
