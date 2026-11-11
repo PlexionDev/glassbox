@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "funnel-geo-index.schema.json",
+  "title": "app/public/bundles/pa/funnel_geo/index.json (lane U/F)",
+  "description": "What the funnel bundle covers: the run its lots come from, the bills, the lever settings stored, the step order under Fits, and every area that has a file at funnel_geo/<kind>/<id>.json. Checked by tests/app/f5-funnel.test.ts (fixtures always; the shipped bundles once present).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "fixture",
+    "decision",
+    "draws",
+    "seed",
+    "run",
+    "bills",
+    "settings",
+    "steps",
+    "areas"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "f5-funnel-geo-1"
+    },
+    "fixture": {
+      "type": "boolean",
+      "description": "true only in test fixtures (tests/app/fixtures/f5); a shipped bundle has false."
+    },
+    "decision": {
+      "type": "string",
+      "pattern": "^D-[0-9]+$"
+    },
+    "draws": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "path",
+        "run_id",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "bills": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/bill_id"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "adu",
+              "middle"
+            ]
+          }
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "required": [
+        "official"
+      ],
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/setting_key"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "lever_run"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "lever_run": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "levers.json run id; null for official."
+          }
+        }
+      }
+    },
+    "steps": {
+      "const": [
+        "q2",
+        "room",
+        "q4",
+        "q5",
+        "q7",
+        "q8"
+      ]
+    },
+    "areas": {
+      "type": "object",
+      "required": [
+        "state",
+        "county",
+        "house",
+        "senate",
+        "municipality"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": [
+            "42"
+          ]
+        },
+        "county": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^42[0-9]{3}$"
+          }
+        },
+        "house": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{3}$"
+          }
+        },
+        "senate": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{3}$"
+          }
+        },
+        "municipality": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "county",
+              "house",
+              "senate"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^42[0-9]{8}$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "county": {
+                "type": "string",
+                "pattern": "^42[0-9]{3}$"
+              },
+              "house": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[0-9]{3}$"
+                }
+              },
+              "senate": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[0-9]{3}$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

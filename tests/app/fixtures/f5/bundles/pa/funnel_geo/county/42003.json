@@ -1,0 +1,868 @@
+{
+ "schema_version": "f5-funnel-geo-1",
+ "kind": "county",
+ "id": "42003",
+ "name": "Allegheny County",
+ "bills": {
+  "hb2186": {
+   "settings": {
+    "official": {
+     "reach": "reached",
+     "homes_per_lot": {
+      "min": 1,
+      "max": 1
+     },
+     "unlocked": {
+      "lots": {
+       "p10": 165144,
+       "p50": 179505,
+       "p90": 193865
+      },
+      "homes": {
+       "p10": 165144,
+       "p50": 179505,
+       "p90": 193865
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/official/unlocked"
+     },
+     "fits": {
+      "lots": {
+       "p10": 91944,
+       "p50": 122592,
+       "p90": 153239
+      },
+      "homes": {
+       "p10": 91944,
+       "p50": 122592,
+       "p90": 153239
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/official/fits",
+      "steps": {
+       "q2": {
+        "applies": true,
+        "share": {
+         "p10": 0.0226,
+         "p50": 0.0377,
+         "p90": 0.0528
+        },
+        "removed": {
+         "p10": 4738,
+         "p50": 6768,
+         "p90": 8799
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/official/fits/steps/q2"
+       },
+       "room": {
+        "applies": true,
+        "share": {
+         "p10": 0.1467,
+         "p50": 0.2445,
+         "p90": 0.3422
+        },
+        "removed": {
+         "p10": 29559,
+         "p50": 42227,
+         "p90": 54895
+        },
+        "basis": "modelled",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/official/fits/steps/room"
+       },
+       "q4": {
+        "applies": true,
+        "share": {
+         "p10": 0.0188,
+         "p50": 0.0313,
+         "p90": 0.0438
+        },
+        "removed": {
+         "p10": 2856,
+         "p50": 4080,
+         "p90": 5304
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/official/fits/steps/q4"
+       },
+       "q5": {
+        "applies": true,
+        "share": {
+         "p10": 0.0057,
+         "p50": 0.0095,
+         "p90": 0.0133
+        },
+        "removed": {
+         "p10": 840,
+         "p50": 1201,
+         "p90": 1561
+        },
+        "basis": "judgment",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/official/fits/steps/q5"
+       },
+       "q7": {
+        "applies": false,
+        "share": {
+         "p10": 0,
+         "p50": 0,
+         "p90": 0.0
+        },
+        "removed": {
+         "p10": 0,
+         "p50": 0,
+         "p90": 0
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/official/fits/steps/q7",
+        "why_not_applied": "Accessory homes use the house's own sewer or septic connection, so this step keeps every lot."
+       },
+       "q8": {
+        "applies": true,
+        "share": {
+         "p10": 0.0126,
+         "p50": 0.0211,
+         "p90": 0.0295
+        },
+        "removed": {
+         "p10": 1846,
+         "p50": 2637,
+         "p90": 3428
+        },
+        "basis": "judgment",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/official/fits/steps/q8"
+       }
+      }
+     },
+     "likely_built": {
+      "homes": {
+       "p10": 287,
+       "p50": 718,
+       "p90": 1149
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/official/likely_built",
+      "basis": "run"
+     }
+    },
+    "adu_min_800": {
+     "reach": "reached",
+     "homes_per_lot": {
+      "min": 1,
+      "max": 2
+     },
+     "unlocked": {
+      "lots": {
+       "p10": 165144,
+       "p50": 179505,
+       "p90": 193865
+      },
+      "homes": {
+       "p10": 247716,
+       "p50": 269257,
+       "p90": 290798
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/adu_min_800/unlocked"
+     },
+     "fits": {
+      "lots": {
+       "p10": 91944,
+       "p50": 122592,
+       "p90": 153239
+      },
+      "homes": {
+       "p10": 137915,
+       "p50": 183887,
+       "p90": 229859
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/adu_min_800/fits",
+      "steps": {
+       "q2": {
+        "applies": true,
+        "share": {
+         "p10": 0.0226,
+         "p50": 0.0377,
+         "p90": 0.0528
+        },
+        "removed": {
+         "p10": 4738,
+         "p50": 6768,
+         "p90": 8799
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/adu_min_800/fits/steps/q2"
+       },
+       "room": {
+        "applies": true,
+        "share": {
+         "p10": 0.1467,
+         "p50": 0.2445,
+         "p90": 0.3422
+        },
+        "removed": {
+         "p10": 29559,
+         "p50": 42227,
+         "p90": 54895
+        },
+        "basis": "modelled",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/adu_min_800/fits/steps/room"
+       },
+       "q4": {
+        "applies": true,
+        "share": {
+         "p10": 0.0188,
+         "p50": 0.0313,
+         "p90": 0.0438
+        },
+        "removed": {
+         "p10": 2856,
+         "p50": 4080,
+         "p90": 5304
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/adu_min_800/fits/steps/q4"
+       },
+       "q5": {
+        "applies": true,
+        "share": {
+         "p10": 0.0057,
+         "p50": 0.0095,
+         "p90": 0.0133
+        },
+        "removed": {
+         "p10": 840,
+         "p50": 1201,
+         "p90": 1561
+        },
+        "basis": "judgment",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/adu_min_800/fits/steps/q5"
+       },
+       "q7": {
+        "applies": false,
+        "share": {
+         "p10": 0,
+         "p50": 0,
+         "p90": 0.0
+        },
+        "removed": {
+         "p10": 0,
+         "p50": 0,
+         "p90": 0
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/adu_min_800/fits/steps/q7",
+        "why_not_applied": "Accessory homes use the house's own sewer or septic connection, so this step keeps every lot."
+       },
+       "q8": {
+        "applies": true,
+        "share": {
+         "p10": 0.0126,
+         "p50": 0.0211,
+         "p90": 0.0295
+        },
+        "removed": {
+         "p10": 1846,
+         "p50": 2637,
+         "p90": 3428
+        },
+        "basis": "judgment",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/adu_min_800/fits/steps/q8"
+       }
+      }
+     },
+     "likely_built": {
+      "homes": {
+       "p10": 287,
+       "p50": 718,
+       "p90": 1149
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2186/settings/adu_min_800/likely_built",
+      "basis": "run"
+     }
+    }
+   }
+  },
+  "sb1346": {
+   "settings": {
+    "official": {
+     "reach": "partly_reached",
+     "homes_per_lot": {
+      "min": 1,
+      "max": 1
+     },
+     "unlocked": {
+      "lots": {
+       "p10": 132613,
+       "p50": 144145,
+       "p90": 155677
+      },
+      "homes": {
+       "p10": 132613,
+       "p50": 144145,
+       "p90": 155677
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/sb1346/settings/official/unlocked"
+     },
+     "fits": {
+      "lots": {
+       "p10": 73832,
+       "p50": 98443,
+       "p90": 123054
+      },
+      "homes": {
+       "p10": 73832,
+       "p50": 98443,
+       "p90": 123054
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/sb1346/settings/official/fits",
+      "steps": {
+       "q2": {
+        "applies": true,
+        "share": {
+         "p10": 0.0226,
+         "p50": 0.0377,
+         "p90": 0.0528
+        },
+        "removed": {
+         "p10": 3805,
+         "p50": 5435,
+         "p90": 7066
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/sb1346/settings/official/fits/steps/q2"
+       },
+       "room": {
+        "applies": true,
+        "share": {
+         "p10": 0.1467,
+         "p50": 0.2445,
+         "p90": 0.3422
+        },
+        "removed": {
+         "p10": 23736,
+         "p50": 33909,
+         "p90": 44081
+        },
+        "basis": "modelled",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/sb1346/settings/official/fits/steps/room"
+       },
+       "q4": {
+        "applies": true,
+        "share": {
+         "p10": 0.0188,
+         "p50": 0.0313,
+         "p90": 0.0438
+        },
+        "removed": {
+         "p10": 2294,
+         "p50": 3276,
+         "p90": 4259
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/sb1346/settings/official/fits/steps/q4"
+       },
+       "q5": {
+        "applies": true,
+        "share": {
+         "p10": 0.0057,
+         "p50": 0.0095,
+         "p90": 0.0133
+        },
+        "removed": {
+         "p10": 675,
+         "p50": 964,
+         "p90": 1253
+        },
+        "basis": "judgment",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/sb1346/settings/official/fits/steps/q5"
+       },
+       "q7": {
+        "applies": false,
+        "share": {
+         "p10": 0,
+         "p50": 0,
+         "p90": 0.0
+        },
+        "removed": {
+         "p10": 0,
+         "p50": 0,
+         "p90": 0
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/sb1346/settings/official/fits/steps/q7",
+        "why_not_applied": "Accessory homes use the house's own sewer or septic connection, so this step keeps every lot."
+       },
+       "q8": {
+        "applies": true,
+        "share": {
+         "p10": 0.0126,
+         "p50": 0.0211,
+         "p90": 0.0295
+        },
+        "removed": {
+         "p10": 1482,
+         "p50": 2118,
+         "p90": 2753
+        },
+        "basis": "judgment",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/sb1346/settings/official/fits/steps/q8"
+       }
+      }
+     },
+     "likely_built": {
+      "homes": {
+       "p10": 231,
+       "p50": 577,
+       "p90": 923
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/sb1346/settings/official/likely_built",
+      "basis": "run"
+     }
+    }
+   }
+  },
+  "hb2185": {
+   "settings": {
+    "official": {
+     "reach": "reached",
+     "homes_per_lot": {
+      "min": 2,
+      "max": 4
+     },
+     "unlocked": {
+      "lots": {
+       "p10": 150162,
+       "p50": 163219,
+       "p90": 176277
+      },
+      "homes": {
+       "p10": 450485,
+       "p50": 489658,
+       "p90": 528831
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/official/unlocked"
+     },
+     "fits": {
+      "lots": {
+       "p10": 74906,
+       "p50": 99874,
+       "p90": 124843
+      },
+      "homes": {
+       "p10": 224717,
+       "p50": 299623,
+       "p90": 374528
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/official/fits",
+      "steps": {
+       "q2": {
+        "applies": true,
+        "share": {
+         "p10": 0.0226,
+         "p50": 0.0377,
+         "p90": 0.0528
+        },
+        "removed": {
+         "p10": 4308,
+         "p50": 6154,
+         "p90": 8000
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/official/fits/steps/q2"
+       },
+       "room": {
+        "applies": true,
+        "share": {
+         "p10": 0.1467,
+         "p50": 0.2445,
+         "p90": 0.3422
+        },
+        "removed": {
+         "p10": 26877,
+         "p50": 38396,
+         "p90": 49915
+        },
+        "basis": "modelled",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/official/fits/steps/room"
+       },
+       "q4": {
+        "applies": true,
+        "share": {
+         "p10": 0.0188,
+         "p50": 0.0313,
+         "p90": 0.0438
+        },
+        "removed": {
+         "p10": 2597,
+         "p50": 3710,
+         "p90": 4823
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/official/fits/steps/q4"
+       },
+       "q5": {
+        "applies": true,
+        "share": {
+         "p10": 0.0057,
+         "p50": 0.0095,
+         "p90": 0.0133
+        },
+        "removed": {
+         "p10": 764,
+         "p50": 1092,
+         "p90": 1419
+        },
+        "basis": "judgment",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/official/fits/steps/q5"
+       },
+       "q7": {
+        "applies": true,
+        "share": {
+         "p10": 0.0624,
+         "p50": 0.104,
+         "p90": 0.1456
+        },
+        "removed": {
+         "p10": 8291,
+         "p50": 11845,
+         "p90": 15398
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/official/fits/steps/q7"
+       },
+       "q8": {
+        "applies": true,
+        "share": {
+         "p10": 0.0126,
+         "p50": 0.0211,
+         "p90": 0.0295
+        },
+        "removed": {
+         "p10": 1504,
+         "p50": 2149,
+         "p90": 2793
+        },
+        "basis": "judgment",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/official/fits/steps/q8"
+       }
+      }
+     },
+     "likely_built": {
+      "homes": {
+       "p10": 261,
+       "p50": 653,
+       "p90": 1045
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/official/likely_built",
+      "basis": "run"
+     }
+    },
+    "mm_u3_market": {
+     "reach": "reached",
+     "homes_per_lot": {
+      "min": 2,
+      "max": 3
+     },
+     "unlocked": {
+      "lots": {
+       "p10": 150162,
+       "p50": 163219,
+       "p90": 176277
+      },
+      "homes": {
+       "p10": 375405,
+       "p50": 408048,
+       "p90": 440692
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/mm_u3_market/unlocked"
+     },
+     "fits": {
+      "lots": {
+       "p10": 74906,
+       "p50": 99874,
+       "p90": 124843
+      },
+      "homes": {
+       "p10": 187264,
+       "p50": 249685,
+       "p90": 312107
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/mm_u3_market/fits",
+      "steps": {
+       "q2": {
+        "applies": true,
+        "share": {
+         "p10": 0.0226,
+         "p50": 0.0377,
+         "p90": 0.0528
+        },
+        "removed": {
+         "p10": 4308,
+         "p50": 6154,
+         "p90": 8000
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/mm_u3_market/fits/steps/q2"
+       },
+       "room": {
+        "applies": true,
+        "share": {
+         "p10": 0.1467,
+         "p50": 0.2445,
+         "p90": 0.3422
+        },
+        "removed": {
+         "p10": 26877,
+         "p50": 38396,
+         "p90": 49915
+        },
+        "basis": "modelled",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/mm_u3_market/fits/steps/room"
+       },
+       "q4": {
+        "applies": true,
+        "share": {
+         "p10": 0.0188,
+         "p50": 0.0313,
+         "p90": 0.0438
+        },
+        "removed": {
+         "p10": 2597,
+         "p50": 3710,
+         "p90": 4823
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/mm_u3_market/fits/steps/q4"
+       },
+       "q5": {
+        "applies": true,
+        "share": {
+         "p10": 0.0057,
+         "p50": 0.0095,
+         "p90": 0.0133
+        },
+        "removed": {
+         "p10": 764,
+         "p50": 1092,
+         "p90": 1419
+        },
+        "basis": "judgment",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/mm_u3_market/fits/steps/q5"
+       },
+       "q7": {
+        "applies": true,
+        "share": {
+         "p10": 0.0624,
+         "p50": 0.104,
+         "p90": 0.1456
+        },
+        "removed": {
+         "p10": 8291,
+         "p50": 11845,
+         "p90": 15398
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/mm_u3_market/fits/steps/q7"
+       },
+       "q8": {
+        "applies": true,
+        "share": {
+         "p10": 0.0126,
+         "p50": 0.0211,
+         "p90": 0.0295
+        },
+        "removed": {
+         "p10": 1504,
+         "p50": 2149,
+         "p90": 2793
+        },
+        "basis": "judgment",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/mm_u3_market/fits/steps/q8"
+       }
+      }
+     },
+     "likely_built": {
+      "homes": {
+       "p10": 261,
+       "p50": 653,
+       "p90": 1045
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2185/settings/mm_u3_market/likely_built",
+      "basis": "run"
+     }
+    }
+   }
+  },
+  "hb2155": {
+   "settings": {
+    "official": {
+     "reach": "reached",
+     "homes_per_lot": {
+      "min": 1,
+      "max": 1
+     },
+     "unlocked": {
+      "lots": {
+       "p10": 131775,
+       "p50": 143234,
+       "p90": 154692
+      },
+      "homes": {
+       "p10": 131775,
+       "p50": 143234,
+       "p90": 154692
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2155/settings/official/unlocked"
+     },
+     "fits": {
+      "lots": {
+       "p10": 73365,
+       "p50": 97820,
+       "p90": 122276
+      },
+      "homes": {
+       "p10": 73365,
+       "p50": 97820,
+       "p90": 122276
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2155/settings/official/fits",
+      "steps": {
+       "q2": {
+        "applies": true,
+        "share": {
+         "p10": 0.0226,
+         "p50": 0.0377,
+         "p90": 0.0528
+        },
+        "removed": {
+         "p10": 3780,
+         "p50": 5401,
+         "p90": 7021
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2155/settings/official/fits/steps/q2"
+       },
+       "room": {
+        "applies": true,
+        "share": {
+         "p10": 0.1467,
+         "p50": 0.2445,
+         "p90": 0.3422
+        },
+        "removed": {
+         "p10": 23586,
+         "p50": 33694,
+         "p90": 43803
+        },
+        "basis": "modelled",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2155/settings/official/fits/steps/room"
+       },
+       "q4": {
+        "applies": true,
+        "share": {
+         "p10": 0.0188,
+         "p50": 0.0313,
+         "p90": 0.0438
+        },
+        "removed": {
+         "p10": 2279,
+         "p50": 3256,
+         "p90": 4233
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2155/settings/official/fits/steps/q4"
+       },
+       "q5": {
+        "applies": true,
+        "share": {
+         "p10": 0.0057,
+         "p50": 0.0095,
+         "p90": 0.0133
+        },
+        "removed": {
+         "p10": 671,
+         "p50": 958,
+         "p90": 1245
+        },
+        "basis": "judgment",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2155/settings/official/fits/steps/q5"
+       },
+       "q7": {
+        "applies": false,
+        "share": {
+         "p10": 0,
+         "p50": 0,
+         "p90": 0.0
+        },
+        "removed": {
+         "p10": 0,
+         "p50": 0,
+         "p90": 0
+        },
+        "basis": "proxy",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2155/settings/official/fits/steps/q7",
+        "why_not_applied": "Accessory homes use the house's own sewer or septic connection, so this step keeps every lot."
+       },
+       "q8": {
+        "applies": true,
+        "share": {
+         "p10": 0.0126,
+         "p50": 0.0211,
+         "p90": 0.0295
+        },
+        "removed": {
+         "p10": 1473,
+         "p50": 2104,
+         "p90": 2736
+        },
+        "basis": "judgment",
+        "county_rate": false,
+        "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2155/settings/official/fits/steps/q8"
+       }
+      }
+     },
+     "likely_built": {
+      "homes": {
+       "p10": 229,
+       "p50": 573,
+       "p90": 917
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/county/42003.json#/bills/hb2155/settings/official/likely_built",
+      "basis": "run"
+     }
+    }
+   }
+  }
+ }
+}

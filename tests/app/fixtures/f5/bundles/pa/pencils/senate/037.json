@@ -1,0 +1,141 @@
+{
+ "schema_version": "f5-pencils-1",
+ "kind": "senate",
+ "id": "037",
+ "name": "State Senate District 37",
+ "observed": {
+  "buildings": 27,
+  "homes": 75,
+  "places_with_any": 7,
+  "places_total": 18,
+  "source": "tests/app/fixtures/f5 (synthetic) pencils/senate/037.json#/observed"
+ },
+ "modelled": {
+  "bills": {
+   "hb2186": {
+    "settings": {
+     "official": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 4200,
+       "p50": 6000,
+       "p90": 7800
+      },
+      "homes": {
+       "p10": 5040,
+       "p50": 7200,
+       "p90": 9360
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/senate/037.json#/modelled/bills/hb2186/settings/official"
+     },
+     "adu_min_800": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 4200,
+       "p50": 6000,
+       "p90": 7800
+      },
+      "homes": {
+       "p10": 5040,
+       "p50": 7200,
+       "p90": 9360
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/senate/037.json#/modelled/bills/hb2186/settings/adu_min_800"
+     }
+    }
+   },
+   "sb1346": {
+    "settings": {
+     "official": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 4200,
+       "p50": 6000,
+       "p90": 7800
+      },
+      "homes": {
+       "p10": 5040,
+       "p50": 7200,
+       "p90": 9360
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/senate/037.json#/modelled/bills/sb1346/settings/official"
+     }
+    }
+   },
+   "hb2185": {
+    "settings": {
+     "official": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 4200,
+       "p50": 6000,
+       "p90": 7800
+      },
+      "homes": {
+       "p10": 5040,
+       "p50": 7200,
+       "p90": 9360
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/senate/037.json#/modelled/bills/hb2185/settings/official"
+     },
+     "mm_u3_market": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 4200,
+       "p50": 6000,
+       "p90": 7800
+      },
+      "homes": {
+       "p10": 5040,
+       "p50": 7200,
+       "p90": 9360
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/senate/037.json#/modelled/bills/hb2185/settings/mm_u3_market"
+     }
+    }
+   },
+   "hb2155": {
+    "settings": {
+     "official": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 4200,
+       "p50": 6000,
+       "p90": 7800
+      },
+      "homes": {
+       "p10": 5040,
+       "p50": 7200,
+       "p90": 9360
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/senate/037.json#/modelled/bills/hb2155/settings/official"
+     }
+    }
+   }
+  }
+ }
+}

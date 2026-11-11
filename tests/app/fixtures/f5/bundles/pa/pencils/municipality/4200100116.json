@@ -1,0 +1,141 @@
+{
+ "schema_version": "f5-pencils-1",
+ "kind": "municipality",
+ "id": "4200100116",
+ "name": "Abbottstown borough",
+ "observed": {
+  "buildings": 1,
+  "homes": 3,
+  "places_with_any": 1,
+  "places_total": 1,
+  "source": "tests/app/fixtures/f5 (synthetic) pencils/municipality/4200100116.json#/observed"
+ },
+ "modelled": {
+  "bills": {
+   "hb2186": {
+    "settings": {
+     "official": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 210,
+       "p50": 300,
+       "p90": 390
+      },
+      "homes": {
+       "p10": 252,
+       "p50": 360,
+       "p90": 468
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/municipality/4200100116.json#/modelled/bills/hb2186/settings/official"
+     },
+     "adu_min_800": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 210,
+       "p50": 300,
+       "p90": 390
+      },
+      "homes": {
+       "p10": 252,
+       "p50": 360,
+       "p90": 468
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/municipality/4200100116.json#/modelled/bills/hb2186/settings/adu_min_800"
+     }
+    }
+   },
+   "sb1346": {
+    "settings": {
+     "official": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 210,
+       "p50": 300,
+       "p90": 390
+      },
+      "homes": {
+       "p10": 252,
+       "p50": 360,
+       "p90": 468
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/municipality/4200100116.json#/modelled/bills/sb1346/settings/official"
+     }
+    }
+   },
+   "hb2185": {
+    "settings": {
+     "official": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 210,
+       "p50": 300,
+       "p90": 390
+      },
+      "homes": {
+       "p10": 252,
+       "p50": 360,
+       "p90": 468
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/municipality/4200100116.json#/modelled/bills/hb2185/settings/official"
+     },
+     "mm_u3_market": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 210,
+       "p50": 300,
+       "p90": 390
+      },
+      "homes": {
+       "p10": 252,
+       "p50": 360,
+       "p90": 468
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/municipality/4200100116.json#/modelled/bills/hb2185/settings/mm_u3_market"
+     }
+    }
+   },
+   "hb2155": {
+    "settings": {
+     "official": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 210,
+       "p50": 300,
+       "p90": 390
+      },
+      "homes": {
+       "p10": 252,
+       "p50": 360,
+       "p90": 468
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/municipality/4200100116.json#/modelled/bills/hb2155/settings/official"
+     }
+    }
+   }
+  }
+ }
+}

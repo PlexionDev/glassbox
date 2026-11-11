@@ -304,3 +304,25 @@ html { scroll-padding-top: 150px; }
   .ws-turn-table th, .ws-turn-table td { padding: 6px 4px; }
 }
 .ws-turn-note { display: block; margin-top: 3px; font-size: 12.5px; color: var(--hero-muted); line-height: 1.4; }
+
+/* ---- Freeze-5 funnel: four stages per area, step rows, observed stand-in, municipality pick (D-392) */
+.ws-f5-stages { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+.ws-f5-stage { display: grid; gap: 4px; border: 1px solid var(--hero-line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.ws-f5-observed { background: var(--ws-gap); border-style: dashed; }
+.ws-f5-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; align-items: baseline; }
+.ws-f5-label { font-weight: 700; color: var(--hero-ink); }
+.ws-f5-num { overflow-wrap: anywhere; }
+.ws-f5-detail { font-size: 13.5px; color: var(--hero-ink-soft); overflow-wrap: anywhere; }
+.ws-f5-plain { font-size: 13px; color: var(--hero-muted); line-height: 1.45; }
+.ws-f5-track { display: block; height: 8px; border-radius: 999px; background: var(--ws-gap); overflow: hidden; }
+.ws-f5-steps { font-size: 13px; color: var(--hero-ink-soft); margin-top: 4px; }
+.ws-f5-steps summary { cursor: pointer; }
+.ws-f5-steps ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.ws-f5-steps li { overflow-wrap: anywhere; }
+.ws-f5-basis { color: var(--hero-muted); }
+.ws-f5-muni { margin-top: 14px; border-top: 1px solid var(--hero-line); padding-top: 10px; }
+.ws-lens-limited { background: var(--ws-gap); font-style: italic; }
+@media (max-width: 980px) {
+  .ws-f5-head { flex-direction: column; }
+  .ws-f5-muni .ws-field select { width: 100%; min-width: 0; }
+}

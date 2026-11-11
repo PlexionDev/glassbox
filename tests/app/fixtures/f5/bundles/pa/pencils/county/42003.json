@@ -1,0 +1,141 @@
+{
+ "schema_version": "f5-pencils-1",
+ "kind": "county",
+ "id": "42003",
+ "name": "Allegheny County",
+ "observed": {
+  "buildings": 116,
+  "homes": 319,
+  "places_with_any": 52,
+  "places_total": 130,
+  "source": "tests/app/fixtures/f5 (synthetic) pencils/county/42003.json#/observed"
+ },
+ "modelled": {
+  "bills": {
+   "hb2186": {
+    "settings": {
+     "official": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 17500,
+       "p50": 25000,
+       "p90": 32500
+      },
+      "homes": {
+       "p10": 21000,
+       "p50": 30000,
+       "p90": 39000
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/county/42003.json#/modelled/bills/hb2186/settings/official"
+     },
+     "adu_min_800": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 17500,
+       "p50": 25000,
+       "p90": 32500
+      },
+      "homes": {
+       "p10": 21000,
+       "p50": 30000,
+       "p90": 39000
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/county/42003.json#/modelled/bills/hb2186/settings/adu_min_800"
+     }
+    }
+   },
+   "sb1346": {
+    "settings": {
+     "official": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 17500,
+       "p50": 25000,
+       "p90": 32500
+      },
+      "homes": {
+       "p10": 21000,
+       "p50": 30000,
+       "p90": 39000
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/county/42003.json#/modelled/bills/sb1346/settings/official"
+     }
+    }
+   },
+   "hb2185": {
+    "settings": {
+     "official": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 17500,
+       "p50": 25000,
+       "p90": 32500
+      },
+      "homes": {
+       "p10": 21000,
+       "p50": 30000,
+       "p90": 39000
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/county/42003.json#/modelled/bills/hb2185/settings/official"
+     },
+     "mm_u3_market": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 17500,
+       "p50": 25000,
+       "p90": 32500
+      },
+      "homes": {
+       "p10": 21000,
+       "p50": 30000,
+       "p90": 39000
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/county/42003.json#/modelled/bills/hb2185/settings/mm_u3_market"
+     }
+    }
+   },
+   "hb2155": {
+    "settings": {
+     "official": {
+      "share": {
+       "p10": 0.12,
+       "p50": 0.2,
+       "p90": 0.28
+      },
+      "lots": {
+       "p10": 17500,
+       "p50": 25000,
+       "p90": 32500
+      },
+      "homes": {
+       "p10": 21000,
+       "p50": 30000,
+       "p90": 39000
+      },
+      "source": "tests/app/fixtures/f5 (synthetic) pencils/county/42003.json#/modelled/bills/hb2155/settings/official"
+     }
+    }
+   }
+  }
+ }
+}

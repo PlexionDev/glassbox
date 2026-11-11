@@ -1,0 +1,766 @@
+{
+ "schema_version": "f5-lenses-1",
+ "kind": "house",
+ "id": "012",
+ "name": "State House District 12",
+ "results": {
+  "hb2186": {
+   "settings": {
+    "official": {
+     "strip": [
+      {
+       "lens": "rules",
+       "outcome": "green",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "site",
+       "outcome": "yellow",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "market",
+       "outcome": "red",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "money",
+       "outcome": "red",
+       "basis": "limited",
+       "basis_label": "limited: does not test whether the building pays",
+       "fragile": false
+      },
+      {
+       "lens": "builder",
+       "outcome": "red",
+       "basis": "limited",
+       "basis_label": "limited: does not test whether the building pays",
+       "fragile": false
+      }
+     ],
+     "bottleneck": {
+      "lens": "market",
+      "text": "Bottleneck: Market, the earliest lens that reads as a barrier."
+     },
+     "checks": [
+      {
+       "lens": "rules",
+       "id": "rules.parking",
+       "label": "Parking required per home",
+       "outcome": "green",
+       "value": 0.5,
+       "units": "spaces per home",
+       "band": "Half a space per home or less.",
+       "source": "packages/lenses/thresholds.yaml rules.parking",
+       "used": true
+      },
+      {
+       "lens": "site",
+       "id": "site.lot_fit",
+       "label": "Lots with room for the building type",
+       "outcome": "yellow",
+       "value": 0.83,
+       "units": "share",
+       "band": "At least 80% of the reference place's lot room.",
+       "source": "packages/lenses/thresholds.yaml site.lot_fit",
+       "used": true,
+       "county_value": false
+      },
+      {
+       "lens": "market",
+       "id": "market.absorption",
+       "label": "Share of added homes the market absorbs",
+       "outcome": "red",
+       "value": 0.94,
+       "units": "share",
+       "band": "92% or more absorbed.",
+       "source": "packages/lenses/thresholds.yaml market.absorption",
+       "used": true,
+       "county_value": false
+      },
+      {
+       "lens": "money",
+       "id": "money.buyer_affordability",
+       "label": "Buyers who can afford the new home",
+       "outcome": "red",
+       "value": 0.31,
+       "units": "share of households",
+       "band": "A quarter of households or more.",
+       "source": "packages/lenses/thresholds.yaml money.buyer_affordability",
+       "used": true
+      },
+      {
+       "lens": "money",
+       "id": "money.dscr",
+       "label": "Rent covers the loan payments",
+       "outcome": "not_used",
+       "value": null,
+       "units": "ratio",
+       "band": "Debt coverage of 1.25 or more.",
+       "source": "packages/lenses/thresholds.yaml money.dscr",
+       "used": false,
+       "not_used_reason": "Needs the building-economics layer, which has not passed its registered test (E-193)."
+      },
+      {
+       "lens": "builder",
+       "id": "builder.value_gap",
+       "label": "Value of a new home against its cost",
+       "outcome": "red",
+       "value": 1.08,
+       "units": "ratio",
+       "band": "Value at least 1.05 times cost.",
+       "source": "packages/lenses/thresholds.yaml builder.value_gap",
+       "used": true
+      },
+      {
+       "lens": "builder",
+       "id": "builder.margin",
+       "label": "Builder margin over the hurdle",
+       "outcome": "not_used",
+       "value": null,
+       "units": "share",
+       "band": "Margin above zero.",
+       "source": "packages/lenses/thresholds.yaml builder.margin",
+       "used": false,
+       "not_used_reason": "Needs the building-economics layer, which has not passed its registered test (E-193)."
+      }
+     ]
+    },
+    "adu_min_800": {
+     "strip": [
+      {
+       "lens": "rules",
+       "outcome": "red",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "site",
+       "outcome": "yellow",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "market",
+       "outcome": "green",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "money",
+       "outcome": "red",
+       "basis": "limited",
+       "basis_label": "limited: does not test whether the building pays",
+       "fragile": false
+      },
+      {
+       "lens": "builder",
+       "outcome": "yellow",
+       "basis": "limited",
+       "basis_label": "limited: does not test whether the building pays",
+       "fragile": false
+      }
+     ],
+     "bottleneck": {
+      "lens": "rules",
+      "text": "Bottleneck: Rules, the earliest lens that reads as a barrier."
+     },
+     "checks": [
+      {
+       "lens": "rules",
+       "id": "rules.parking",
+       "label": "Parking required per home",
+       "outcome": "red",
+       "value": 0.5,
+       "units": "spaces per home",
+       "band": "Half a space per home or less.",
+       "source": "packages/lenses/thresholds.yaml rules.parking",
+       "used": true
+      },
+      {
+       "lens": "site",
+       "id": "site.lot_fit",
+       "label": "Lots with room for the building type",
+       "outcome": "yellow",
+       "value": 0.83,
+       "units": "share",
+       "band": "At least 80% of the reference place's lot room.",
+       "source": "packages/lenses/thresholds.yaml site.lot_fit",
+       "used": true,
+       "county_value": false
+      },
+      {
+       "lens": "market",
+       "id": "market.absorption",
+       "label": "Share of added homes the market absorbs",
+       "outcome": "green",
+       "value": 0.94,
+       "units": "share",
+       "band": "92% or more absorbed.",
+       "source": "packages/lenses/thresholds.yaml market.absorption",
+       "used": true,
+       "county_value": false
+      },
+      {
+       "lens": "money",
+       "id": "money.buyer_affordability",
+       "label": "Buyers who can afford the new home",
+       "outcome": "red",
+       "value": 0.31,
+       "units": "share of households",
+       "band": "A quarter of households or more.",
+       "source": "packages/lenses/thresholds.yaml money.buyer_affordability",
+       "used": true
+      },
+      {
+       "lens": "money",
+       "id": "money.dscr",
+       "label": "Rent covers the loan payments",
+       "outcome": "not_used",
+       "value": null,
+       "units": "ratio",
+       "band": "Debt coverage of 1.25 or more.",
+       "source": "packages/lenses/thresholds.yaml money.dscr",
+       "used": false,
+       "not_used_reason": "Needs the building-economics layer, which has not passed its registered test (E-193)."
+      },
+      {
+       "lens": "builder",
+       "id": "builder.value_gap",
+       "label": "Value of a new home against its cost",
+       "outcome": "yellow",
+       "value": 1.08,
+       "units": "ratio",
+       "band": "Value at least 1.05 times cost.",
+       "source": "packages/lenses/thresholds.yaml builder.value_gap",
+       "used": true
+      },
+      {
+       "lens": "builder",
+       "id": "builder.margin",
+       "label": "Builder margin over the hurdle",
+       "outcome": "not_used",
+       "value": null,
+       "units": "share",
+       "band": "Margin above zero.",
+       "source": "packages/lenses/thresholds.yaml builder.margin",
+       "used": false,
+       "not_used_reason": "Needs the building-economics layer, which has not passed its registered test (E-193)."
+      }
+     ]
+    }
+   }
+  },
+  "sb1346": {
+   "settings": {
+    "official": {
+     "strip": [
+      {
+       "lens": "rules",
+       "outcome": "yellow",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "site",
+       "outcome": "yellow",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "market",
+       "outcome": "green",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "money",
+       "outcome": "green",
+       "basis": "limited",
+       "basis_label": "limited: does not test whether the building pays",
+       "fragile": false
+      },
+      {
+       "lens": "builder",
+       "outcome": "green",
+       "basis": "limited",
+       "basis_label": "limited: does not test whether the building pays",
+       "fragile": false
+      }
+     ],
+     "bottleneck": {
+      "lens": null,
+      "text": "No lens reads as a barrier here."
+     },
+     "checks": [
+      {
+       "lens": "rules",
+       "id": "rules.parking",
+       "label": "Parking required per home",
+       "outcome": "yellow",
+       "value": 0.5,
+       "units": "spaces per home",
+       "band": "Half a space per home or less.",
+       "source": "packages/lenses/thresholds.yaml rules.parking",
+       "used": true
+      },
+      {
+       "lens": "site",
+       "id": "site.lot_fit",
+       "label": "Lots with room for the building type",
+       "outcome": "yellow",
+       "value": 0.83,
+       "units": "share",
+       "band": "At least 80% of the reference place's lot room.",
+       "source": "packages/lenses/thresholds.yaml site.lot_fit",
+       "used": true,
+       "county_value": false
+      },
+      {
+       "lens": "market",
+       "id": "market.absorption",
+       "label": "Share of added homes the market absorbs",
+       "outcome": "green",
+       "value": 0.94,
+       "units": "share",
+       "band": "92% or more absorbed.",
+       "source": "packages/lenses/thresholds.yaml market.absorption",
+       "used": true,
+       "county_value": false
+      },
+      {
+       "lens": "money",
+       "id": "money.buyer_affordability",
+       "label": "Buyers who can afford the new home",
+       "outcome": "green",
+       "value": 0.31,
+       "units": "share of households",
+       "band": "A quarter of households or more.",
+       "source": "packages/lenses/thresholds.yaml money.buyer_affordability",
+       "used": true
+      },
+      {
+       "lens": "money",
+       "id": "money.dscr",
+       "label": "Rent covers the loan payments",
+       "outcome": "not_used",
+       "value": null,
+       "units": "ratio",
+       "band": "Debt coverage of 1.25 or more.",
+       "source": "packages/lenses/thresholds.yaml money.dscr",
+       "used": false,
+       "not_used_reason": "Needs the building-economics layer, which has not passed its registered test (E-193)."
+      },
+      {
+       "lens": "builder",
+       "id": "builder.value_gap",
+       "label": "Value of a new home against its cost",
+       "outcome": "green",
+       "value": 1.08,
+       "units": "ratio",
+       "band": "Value at least 1.05 times cost.",
+       "source": "packages/lenses/thresholds.yaml builder.value_gap",
+       "used": true
+      },
+      {
+       "lens": "builder",
+       "id": "builder.margin",
+       "label": "Builder margin over the hurdle",
+       "outcome": "not_used",
+       "value": null,
+       "units": "share",
+       "band": "Margin above zero.",
+       "source": "packages/lenses/thresholds.yaml builder.margin",
+       "used": false,
+       "not_used_reason": "Needs the building-economics layer, which has not passed its registered test (E-193)."
+      }
+     ]
+    }
+   }
+  },
+  "hb2185": {
+   "settings": {
+    "official": {
+     "strip": [
+      {
+       "lens": "rules",
+       "outcome": "yellow",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "site",
+       "outcome": "red",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "market",
+       "outcome": "red",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "money",
+       "outcome": "yellow",
+       "basis": "limited",
+       "basis_label": "limited: does not test whether the building pays",
+       "fragile": false
+      },
+      {
+       "lens": "builder",
+       "outcome": "green",
+       "basis": "limited",
+       "basis_label": "limited: does not test whether the building pays",
+       "fragile": false
+      }
+     ],
+     "bottleneck": {
+      "lens": "site",
+      "text": "Bottleneck: Site, the earliest lens that reads as a barrier."
+     },
+     "checks": [
+      {
+       "lens": "rules",
+       "id": "rules.parking",
+       "label": "Parking required per home",
+       "outcome": "yellow",
+       "value": 0.5,
+       "units": "spaces per home",
+       "band": "Half a space per home or less.",
+       "source": "packages/lenses/thresholds.yaml rules.parking",
+       "used": true
+      },
+      {
+       "lens": "site",
+       "id": "site.lot_fit",
+       "label": "Lots with room for the building type",
+       "outcome": "red",
+       "value": 0.83,
+       "units": "share",
+       "band": "At least 80% of the reference place's lot room.",
+       "source": "packages/lenses/thresholds.yaml site.lot_fit",
+       "used": true,
+       "county_value": false
+      },
+      {
+       "lens": "market",
+       "id": "market.absorption",
+       "label": "Share of added homes the market absorbs",
+       "outcome": "red",
+       "value": 0.94,
+       "units": "share",
+       "band": "92% or more absorbed.",
+       "source": "packages/lenses/thresholds.yaml market.absorption",
+       "used": true,
+       "county_value": false
+      },
+      {
+       "lens": "money",
+       "id": "money.buyer_affordability",
+       "label": "Buyers who can afford the new home",
+       "outcome": "yellow",
+       "value": 0.31,
+       "units": "share of households",
+       "band": "A quarter of households or more.",
+       "source": "packages/lenses/thresholds.yaml money.buyer_affordability",
+       "used": true
+      },
+      {
+       "lens": "money",
+       "id": "money.dscr",
+       "label": "Rent covers the loan payments",
+       "outcome": "not_used",
+       "value": null,
+       "units": "ratio",
+       "band": "Debt coverage of 1.25 or more.",
+       "source": "packages/lenses/thresholds.yaml money.dscr",
+       "used": false,
+       "not_used_reason": "Needs the building-economics layer, which has not passed its registered test (E-193)."
+      },
+      {
+       "lens": "builder",
+       "id": "builder.value_gap",
+       "label": "Value of a new home against its cost",
+       "outcome": "green",
+       "value": 1.08,
+       "units": "ratio",
+       "band": "Value at least 1.05 times cost.",
+       "source": "packages/lenses/thresholds.yaml builder.value_gap",
+       "used": true
+      },
+      {
+       "lens": "builder",
+       "id": "builder.margin",
+       "label": "Builder margin over the hurdle",
+       "outcome": "not_used",
+       "value": null,
+       "units": "share",
+       "band": "Margin above zero.",
+       "source": "packages/lenses/thresholds.yaml builder.margin",
+       "used": false,
+       "not_used_reason": "Needs the building-economics layer, which has not passed its registered test (E-193)."
+      }
+     ]
+    }
+   }
+  },
+  "hb2155": {
+   "settings": {
+    "official": {
+     "strip": [
+      {
+       "lens": "rules",
+       "outcome": "red",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "site",
+       "outcome": "yellow",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "market",
+       "outcome": "yellow",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "money",
+       "outcome": "green",
+       "basis": "limited",
+       "basis_label": "limited: does not test whether the building pays",
+       "fragile": false
+      },
+      {
+       "lens": "builder",
+       "outcome": "red",
+       "basis": "limited",
+       "basis_label": "limited: does not test whether the building pays",
+       "fragile": false
+      }
+     ],
+     "bottleneck": {
+      "lens": "rules",
+      "text": "Bottleneck: Rules, the earliest lens that reads as a barrier."
+     },
+     "checks": [
+      {
+       "lens": "rules",
+       "id": "rules.parking",
+       "label": "Parking required per home",
+       "outcome": "red",
+       "value": 0.5,
+       "units": "spaces per home",
+       "band": "Half a space per home or less.",
+       "source": "packages/lenses/thresholds.yaml rules.parking",
+       "used": true
+      },
+      {
+       "lens": "site",
+       "id": "site.lot_fit",
+       "label": "Lots with room for the building type",
+       "outcome": "yellow",
+       "value": 0.83,
+       "units": "share",
+       "band": "At least 80% of the reference place's lot room.",
+       "source": "packages/lenses/thresholds.yaml site.lot_fit",
+       "used": true,
+       "county_value": false
+      },
+      {
+       "lens": "market",
+       "id": "market.absorption",
+       "label": "Share of added homes the market absorbs",
+       "outcome": "yellow",
+       "value": 0.94,
+       "units": "share",
+       "band": "92% or more absorbed.",
+       "source": "packages/lenses/thresholds.yaml market.absorption",
+       "used": true,
+       "county_value": false
+      },
+      {
+       "lens": "money",
+       "id": "money.buyer_affordability",
+       "label": "Buyers who can afford the new home",
+       "outcome": "green",
+       "value": 0.31,
+       "units": "share of households",
+       "band": "A quarter of households or more.",
+       "source": "packages/lenses/thresholds.yaml money.buyer_affordability",
+       "used": true
+      },
+      {
+       "lens": "money",
+       "id": "money.dscr",
+       "label": "Rent covers the loan payments",
+       "outcome": "not_used",
+       "value": null,
+       "units": "ratio",
+       "band": "Debt coverage of 1.25 or more.",
+       "source": "packages/lenses/thresholds.yaml money.dscr",
+       "used": false,
+       "not_used_reason": "Needs the building-economics layer, which has not passed its registered test (E-193)."
+      },
+      {
+       "lens": "builder",
+       "id": "builder.value_gap",
+       "label": "Value of a new home against its cost",
+       "outcome": "red",
+       "value": 1.08,
+       "units": "ratio",
+       "band": "Value at least 1.05 times cost.",
+       "source": "packages/lenses/thresholds.yaml builder.value_gap",
+       "used": true
+      },
+      {
+       "lens": "builder",
+       "id": "builder.margin",
+       "label": "Builder margin over the hurdle",
+       "outcome": "not_used",
+       "value": null,
+       "units": "share",
+       "band": "Margin above zero.",
+       "source": "packages/lenses/thresholds.yaml builder.margin",
+       "used": false,
+       "not_used_reason": "Needs the building-economics layer, which has not passed its registered test (E-193)."
+      }
+     ]
+    }
+   }
+  },
+  "middle": {
+   "settings": {
+    "official": {
+     "strip": [
+      {
+       "lens": "rules",
+       "outcome": "red",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "site",
+       "outcome": "yellow",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "market",
+       "outcome": "green",
+       "basis": "full",
+       "fragile": false
+      },
+      {
+       "lens": "money",
+       "outcome": "green",
+       "basis": "limited",
+       "basis_label": "limited: does not test whether the building pays",
+       "fragile": false
+      },
+      {
+       "lens": "builder",
+       "outcome": "red",
+       "basis": "limited",
+       "basis_label": "limited: does not test whether the building pays",
+       "fragile": false
+      }
+     ],
+     "bottleneck": {
+      "lens": "rules",
+      "text": "Bottleneck: Rules, the earliest lens that reads as a barrier."
+     },
+     "checks": [
+      {
+       "lens": "rules",
+       "id": "rules.parking",
+       "label": "Parking required per home",
+       "outcome": "red",
+       "value": 0.5,
+       "units": "spaces per home",
+       "band": "Half a space per home or less.",
+       "source": "packages/lenses/thresholds.yaml rules.parking",
+       "used": true
+      },
+      {
+       "lens": "site",
+       "id": "site.lot_fit",
+       "label": "Lots with room for the building type",
+       "outcome": "yellow",
+       "value": 0.83,
+       "units": "share",
+       "band": "At least 80% of the reference place's lot room.",
+       "source": "packages/lenses/thresholds.yaml site.lot_fit",
+       "used": true,
+       "county_value": false
+      },
+      {
+       "lens": "market",
+       "id": "market.absorption",
+       "label": "Share of added homes the market absorbs",
+       "outcome": "green",
+       "value": 0.94,
+       "units": "share",
+       "band": "92% or more absorbed.",
+       "source": "packages/lenses/thresholds.yaml market.absorption",
+       "used": true,
+       "county_value": false
+      },
+      {
+       "lens": "money",
+       "id": "money.buyer_affordability",
+       "label": "Buyers who can afford the new home",
+       "outcome": "green",
+       "value": 0.31,
+       "units": "share of households",
+       "band": "A quarter of households or more.",
+       "source": "packages/lenses/thresholds.yaml money.buyer_affordability",
+       "used": true
+      },
+      {
+       "lens": "money",
+       "id": "money.dscr",
+       "label": "Rent covers the loan payments",
+       "outcome": "not_used",
+       "value": null,
+       "units": "ratio",
+       "band": "Debt coverage of 1.25 or more.",
+       "source": "packages/lenses/thresholds.yaml money.dscr",
+       "used": false,
+       "not_used_reason": "Needs the building-economics layer, which has not passed its registered test (E-193)."
+      },
+      {
+       "lens": "builder",
+       "id": "builder.value_gap",
+       "label": "Value of a new home against its cost",
+       "outcome": "red",
+       "value": 1.08,
+       "units": "ratio",
+       "band": "Value at least 1.05 times cost.",
+       "source": "packages/lenses/thresholds.yaml builder.value_gap",
+       "used": true
+      },
+      {
+       "lens": "builder",
+       "id": "builder.margin",
+       "label": "Builder margin over the hurdle",
+       "outcome": "not_used",
+       "value": null,
+       "units": "share",
+       "band": "Margin above zero.",
+       "source": "packages/lenses/thresholds.yaml builder.margin",
+       "used": false,
+       "not_used_reason": "Needs the building-economics layer, which has not passed its registered test (E-193)."
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -3,7 +3,10 @@
  * words, the funnel stages the model outputs, the three-part story and the Five Lenses, for the area and policy in scope.
  *
  * What: sentences assembled from stored figures only (each P10, P50, P90 as read; formatCount adds the thousands
- *       separator). A stage or part the model does not output says "not available"; an option with no evidence-based
+ *       separator). Where the freeze-5 funnel and lens bundles are in the build (D-392), the workspace shows their
+ *       stages and lenses (lib/funnel.ts funnelView, lensView) and the story's first line reads the homes the bill
+ *       allows; funnelStages, pencilsWhy and lensItems below are the legacy fallback used only while those bundles
+ *       are absent. A stage or part the model does not output says "not available"; an option with no evidence-based
  *       estimate says "not yet available". Neutral wording: results describe likely homes, never a vote.
  * Inputs/outputs: plain values; no I/O.
  */
@@ -128,9 +131,9 @@ export function pencilsWhy(mechanism: string | null): string {
 export const MIDDLE_WHY_NOTE = "For missing middle, the share of projects that pay is used only relative to Portland: the figure is Portland's observed rate, scaled by each county's share of projects that pay compared with Portland's. On their own, no small multi-home building (two to four homes) clears the return hurdle in any Pennsylvania county, so the figure does not mean that such buildings pay off there.";
 
 /** The three-part story (Section 8.3): only figures that exist; the rest is marked. */
-export function storyLines(o: { policy: string | null; lotsText: string | null; built: Q | null; area: string; kind: ResultKind }): string[] {
+export function storyLines(o: { policy: string | null; lotsText: string | null; built: Q | null; area: string; kind: ResultKind; allowed?: string | null }): string[] {
   if (!o.policy) return ["Choose a policy to see its story."];
-  const one = o.lotsText
+  const one = o.allowed ? `Homes ${o.policy} allows in ${o.area}: ${o.allowed}.` : o.lotsText
     ? `${o.policy} applies to ${o.lotsText} in ${o.area}. How many homes the law allows on them is not a separate output of the model.`
     : `${o.policy}: the lots it unlocks in ${o.area} are not available as a separate figure.`;
   const two = o.built

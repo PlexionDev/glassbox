@@ -1,0 +1,14 @@
+{
+ "schema_version": "f5-pencils-1",
+ "fixture": true,
+ "status": "not_passed",
+ "registration": "E-193",
+ "tranche": null,
+ "pass_record": null,
+ "observed": {
+  "label": "Where small buildings were permitted in the last five years (observed, not a model estimate)",
+  "first_year": 2021,
+  "last_year": 2025,
+  "source": "tests/app/fixtures/f5 (synthetic) Census Building Permits Survey place files 2021 to 2025, 2-unit and 3-4-unit buildings"
+ }
+}

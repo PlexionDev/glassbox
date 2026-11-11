@@ -24,7 +24,7 @@ import type { Economy } from "../lib/answers.ts";
 import { parseLevers } from "../lib/levers.ts";
 import type { Geo, PolicyId } from "../lib/workspace.ts";
 import { checkDoc, docCsvs, docHtml } from "../lib/outputs/doc.ts";
-import { chartImageFor, DOC_KINDS, generate, makeCtx, placePath, TRACKED_BILLS, type Bundles, type DocKind, type OutView } from "../lib/outputs/generate.ts";
+import { chartImageFor, DOC_KINDS, f5Paths, generate, makeCtx, placePath, TRACKED_BILLS, type Bundles, type DocKind, type OutView } from "../lib/outputs/generate.ts";
 import type { Palette } from "../lib/outputs/chart.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -40,7 +40,16 @@ export function bundles(geo: Geo): Bundles {
     stplace: J("app/public/bundles/pa/places/state/42.json"), lit: J("knowledge/econ-style/sources.json"), traps: J("knowledge/traps/catalog.json"),
     fiscal: J("app/public/bundles/pa/fiscal.json"), pair: J("app/public/bundles/pa/districts/draws.json"),
   };
-  return { ...base, place: J(placePath(geo)) };
+  return { ...base, place: J(placePath(geo)), ...f5For(geo) };
+}
+
+/** D-392: the freeze-5 funnel files for the area when they are in the build (the funnel and Pencils files both, the lenses optional). */
+function f5For(geo: Geo): Pick<Bundles, "f5"> {
+  const p = f5Paths(geo);
+  if (![p.fi, p.fa, p.pi, p.pa].every((f) => existsSync(join(ROOT, f)))) return {};
+  const lens = p.la && p.li && existsSync(join(ROOT, p.la)) && existsSync(join(ROOT, p.li));
+  const la = lens ? J(p.la!) : null, li = lens ? J(p.li!) : null;
+  return { f5: { fi: J(p.fi), fa: J(p.fa), pi: J(p.pi), pa: J(p.pa), la, li, paths: lens ? { fi: p.fi, fa: p.fa, pi: p.pi, pa: p.pa, la: p.la } : { fi: p.fi, fa: p.fa, pi: p.pi, pa: p.pa } } };
 }
 
 export const SAMPLES: { slug: string; geo: Geo }[] = [

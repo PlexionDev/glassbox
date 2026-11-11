@@ -1,0 +1,40 @@
+{
+ "schema_version": "f5-lenses-1",
+ "fixture": true,
+ "register": "lenses-thresholds-v1",
+ "package_version": "fixture",
+ "money_builder_basis": "fallback",
+ "results": {
+  "hb2186": {
+   "label": "HB 2186",
+   "settings": [
+    "official",
+    "adu_min_800"
+   ]
+  },
+  "sb1346": {
+   "label": "SB 1346",
+   "settings": [
+    "official"
+   ]
+  },
+  "hb2185": {
+   "label": "HB 2185",
+   "settings": [
+    "official"
+   ]
+  },
+  "hb2155": {
+   "label": "HB 2155",
+   "settings": [
+    "official"
+   ]
+  },
+  "middle": {
+   "label": "Missing middle benchmark",
+   "settings": [
+    "official"
+   ]
+  }
+ }
+}

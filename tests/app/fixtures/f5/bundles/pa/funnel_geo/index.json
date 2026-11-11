@@ -1,0 +1,110 @@
+{
+ "schema_version": "f5-funnel-geo-1",
+ "fixture": true,
+ "decision": "D-392",
+ "draws": 5000,
+ "seed": 20261110,
+ "run": {
+  "path": "fixture/run_42.json",
+  "run_id": "fixture-run",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ "bills": {
+  "hb2186": {
+   "name": "HB 2186",
+   "kind": "adu"
+  },
+  "sb1346": {
+   "name": "SB 1346",
+   "kind": "adu"
+  },
+  "hb2185": {
+   "name": "HB 2185",
+   "kind": "middle"
+  },
+  "hb2155": {
+   "name": "HB 2155",
+   "kind": "adu"
+  }
+ },
+ "settings": {
+  "official": {
+   "lever_run": null
+  },
+  "adu_min_800": {
+   "lever_run": "adu_min_800"
+  },
+  "mm_u3_market": {
+   "lever_run": "mm_u3_market"
+  }
+ },
+ "steps": [
+  "q2",
+  "room",
+  "q4",
+  "q5",
+  "q7",
+  "q8"
+ ],
+ "areas": {
+  "state": [
+   "42"
+  ],
+  "county": [
+   "42003",
+   "42001"
+  ],
+  "house": [
+   "012"
+  ],
+  "senate": [
+   "037"
+  ],
+  "municipality": [
+   {
+    "id": "4200361000",
+    "name": "Pittsburgh city",
+    "county": "42003",
+    "house": [
+     "019"
+    ],
+    "senate": [
+     "042"
+    ]
+   },
+   {
+    "id": "4200300724",
+    "name": "Aleppo township",
+    "county": "42003",
+    "house": [
+     "012"
+    ],
+    "senate": [
+     "037"
+    ]
+   },
+   {
+    "id": "4200100116",
+    "name": "Abbottstown borough",
+    "county": "42001",
+    "house": [
+     "193"
+    ],
+    "senate": [
+     "033"
+    ]
+   },
+   {
+    "id": "4200102928",
+    "name": "Arendtsville borough",
+    "county": "42001",
+    "house": [
+     "193"
+    ],
+    "senate": [
+     "033"
+    ]
+   }
+  ]
+ }
+}
