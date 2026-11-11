@@ -2,7 +2,8 @@
  * Statewide minimum-lot-size caps / starter homes (P1 lever 2; E-079, D-114). Off by default.
  *
  * What:   Homes added when a state caps the minimum single-family lot size local rules may require, per county and
- *         reported year, for four statute variants (validation/statute_register.json, corrections applied).
+ *         reported year, for four statute variants (validation/statute_register.json, corrections applied) and the
+ *         F4 min_lot_size lever's three Pennsylvania what-if caps (D-373, D-380; no statute, same mechanism).
  * Why:    The lever acts on existing mechanisms (levers/min_lot_size_caps.yaml):
  *         Channel 1, lot splits (existing single-family lots), the E-071 Houston mechanism run unchanged
  *           (runMinLotSizeScenario, i.e. missing middle's adoption mechanism and pro forma):
@@ -41,7 +42,7 @@ import { proForma } from "./proforma.ts";
 import { ramp } from "./scenario.ts";
 import { range, type Range } from "./stats.ts";
 
-export type LotSizeCapVariant = "tx_sb15" | "me_ld1829" | "ks_sb418" | "id_s1352";
+export type LotSizeCapVariant = "tx_sb15" | "me_ld1829" | "ks_sb418" | "id_s1352" | "pa_cap_3000" | "pa_cap_5000" | "pa_cap_10000";
 /** Who a tier reaches: sewered lots (inside or outside a growth area), all sewered lots, listed cities, or Idaho's cities over 10,000. */
 export type Coverage = "sewered_growth" | "sewered_outside_growth" | "sewered" | "covered_places" | "id_cities";
 export interface CapTier { capSqft: number; coverage: Coverage }
@@ -77,7 +78,51 @@ export const LOT_SIZE_CAP_VARIANTS: Record<LotSizeCapVariant, LotSizeCapTerms> =
     label: "Idaho S 1352: lots up to 1,500 sq ft in starter-home subdivisions of 4+ acres, in cities over 10,000",
     register: ["ID-S1352-2026"], split: [], subdivision: [{ capSqft: 1500, coverage: "id_cities" }], smallHomesOnly: false,
   },
+  // F4 min_lot_size (D-373, D-380): Pennsylvania what-if rows, no statute (register empty). The same mechanism and the
+  // existing lsc_ parameters: coverage is the sewered share (the physical limit the Kansas row already uses), the
+  // split threshold is twice the cap, and the binding share applies to splits; no size condition.
+  pa_cap_3000: {
+    label: "Pennsylvania what-if (no bill): local rules may require no more than 3,000 sq ft per single-family lot, on sewered lots",
+    register: [], split: [{ capSqft: 3000, coverage: "sewered" }], subdivision: [{ capSqft: 3000, coverage: "sewered" }], smallHomesOnly: false,
+  },
+  pa_cap_5000: {
+    label: "Pennsylvania what-if (no bill): local rules may require no more than 5,000 sq ft per single-family lot, on sewered lots",
+    register: [], split: [{ capSqft: 5000, coverage: "sewered" }], subdivision: [{ capSqft: 5000, coverage: "sewered" }], smallHomesOnly: false,
+  },
+  pa_cap_10000: {
+    label: "Pennsylvania what-if (no bill): local rules may require no more than 10,000 sq ft per single-family lot, on sewered lots",
+    register: [], split: [{ capSqft: 10000, coverage: "sewered" }], subdivision: [{ capSqft: 10000, coverage: "sewered" }], smallHomesOnly: false,
+  },
 };
+
+/**
+ * F4 lever min_lot_size (levers/f4/levers_f4.yaml, docs/F4-LEVER-DESIGN.md 4.4; D-373, D-380). Settings "none"
+ * (official: current law, no cap, so no lever run and every published figure unchanged), 3,000, 5,000 or 10,000 sq ft.
+ * Each cap runs its Pennsylvania row through runLotSizeCap; the four statute rows are untouched.
+ */
+export type MinLotSizeSetting = "none" | 3000 | 5000 | 10000;
+export const MIN_LOT_SIZE_LEVER = {
+  settings: ["none", 3000, 5000, 10000] as MinLotSizeSetting[],
+  official: "none" as MinLotSizeSetting,
+  /** The six parameters carried from the Houston T5 retrocast overlay (E-093, E-096, E-098; D-129), unchanged. */
+  houstonOverlayParameters: ["lsc_share_penciling_split", "lsc_binding_share", "lsc_ramp_years", "lsc_substitution_share", "lsc_rent_to_median_ratio", "lsc_land_to_median_value"],
+  /** The split-rate prior's similarity pooling and shared draw (E-099, E-102 to E-104); Houston's two areas are evidence places. */
+  splitPriorParameters: ["lsc_sim_weight_value", "lsc_sim_weight_density", "lsc_sim_weight_land", "lsc_sim_bandwidth", "lsc_split_rate_z"],
+  disclosure: "No Pennsylvania bill sets a lot-size cap; the setting is a what-if. The split mechanism was tuned on one place, Houston (T5), six of its parameters come from that case, and its split-rate prior (lsc_sim_weight_value, lsc_sim_weight_density, lsc_sim_weight_land, lsc_sim_bandwidth, lsc_split_rate_z) pools published counts that include Houston; Pennsylvania's sewer limits and subdivision review are carried only as assumed shares.",
+  bias: "over" as const,
+  biasReason: "Houston's market and its lack of zoning favour splits more than most Pennsylvania places; sewer limits slow splits more than a share shows.",
+  comparison: "None available: Houston is the mechanism's tuning case, so a comparison with it would be circular.",
+};
+/** The variant a setting runs; null for "none" (official: no cap, nothing runs, current law). */
+export function minLotSizeVariant(setting: MinLotSizeSetting): LotSizeCapVariant | null {
+  switch (setting) {
+    case "none": return null;
+    case 3000: return "pa_cap_3000";
+    case 5000: return "pa_cap_5000";
+    case 10000: return "pa_cap_10000";
+  }
+  throw new Error(`min_lot_size: unknown setting '${String(setting)}' (none, 3000, 5000 or 10000)`);
+}
 
 /**
  * TX SB 15 coverage outside Texas (what-if runs): cities over 150,000 people in counties over 300,000 (2020 Census

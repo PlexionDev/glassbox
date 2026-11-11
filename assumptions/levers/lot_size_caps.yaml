@@ -1,12 +1,20 @@
 version: lever-lot-size-caps-v3
 # P1 lever 2, statewide minimum-lot-size caps / starter homes (E-079, D-114). Read ONLY when cli/run.ts gets
-# --lot-size-cap tx_sb15|me_ld1829|ks_sb418|id_s1352; this sub-folder is not loaded with assumptions/*.yaml, so no
+# --lot-size-cap tx_sb15|me_ld1829|ks_sb418|id_s1352 (or a pa_cap_* row below); this sub-folder is not loaded with assumptions/*.yaml, so no
 # other run changes. Statute terms (caps, coverage) come from validation/statute_register.json, verified or corrected
 # entries only, with the corrections applied; they are coded in model/src/lotSizeCap.ts, not here. UT HB 184 (not
 # enacted) is not encoded.
 # Two channels: (1) existing single-family lots split into small lots (the E-071 Houston mechanism, run with each
 # county as its own reference); (2) new subdivisions laid out on smaller lots (lower land cost per home).
 # Lot-size shares: validation/lot_size_cap_bins.json (pipeline/lot_size_cap_bins.py; parcel count bins, aggregates only).
+# F4 lever min_lot_size (D-373, D-380): the Pennsylvania what-if caps pa_cap_3000, pa_cap_5000 and pa_cap_10000 (model/src/
+# lotSizeCap.ts; setting "none" is official and runs nothing) read these same parameters; none is added or re-chosen.
+# No Pennsylvania bill sets a lot-size cap. Coverage is lsc_sewered_share_* (as the Kansas row) and the split channel
+# takes lsc_binding_share; the subdivision channel has no binding share (see lsc_lot_shrink_take). Carried unchanged from
+# the Houston T5 tuning case (E-093, E-096, E-098; D-129), and disclosed with the lever: six overlay parameters
+# (lsc_share_penciling_split, lsc_binding_share, lsc_ramp_years, lsc_substitution_share, lsc_rent_to_median_ratio,
+# lsc_land_to_median_value) and the split-rate prior's pooling over counts that include Houston (lsc_sim_weight_value,
+# lsc_sim_weight_density, lsc_sim_weight_land, lsc_sim_bandwidth, lsc_split_rate_z). Published comparison: none available.
 parameters:
   # ---------------------------------------------------------------- channel 1: lot splits (M1, M2, M5)
   - id: lsc_sim_weight_value
