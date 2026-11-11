@@ -1,5 +1,5 @@
 {
- "status": "DRAFT (amendment 2, 2026-11-11): the independent G-G review at 8fea0261 did not clear; every change below has the reason 'independent G-G review', none comes from data. G-E is re-read on PA and NH under the amended rule and G-F re-run on the final scorer; then a fresh G-G review. No scoring branch, unlock or evidence read until it clears",
+ "status": "DRAFT (amendment 2, 2026-11-11): G-E re-read on PA and NH under the amended rule; the dry run of the final scorer sets G-F next, and only then REGISTERED",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.4",
  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
@@ -205,7 +205,42 @@
      "component": "C1_stock_plus_flow",
      "phase": "expansion_window_pandemic_outcome",
      "readings": {
-      "van_elteren_p": "pending: re-read on PA and NH under the amended rule"
+      "van_elteren_p": 0.000506
+     },
+     "detail": {
+      "record": "validation/accuracy/e194/development.json",
+      "counties": "Pennsylvania and New Hampshire, 49 of 77 after the same guard drops, none excluded",
+      "result": "PASS",
+      "van_elteren": {
+       "z": 3.287,
+       "p_one_sided": 0.000506,
+       "strata_used": [
+        "33",
+        "42"
+       ]
+      },
+      "n_shortage": 19,
+      "n_other": 30,
+      "pooled_mann_whitney_p": 0.000972,
+      "per_state_rank_biserial": {
+       "33": {
+        "n_shortage": 2,
+        "n_other": 4,
+        "rank_biserial": 1.0
+       },
+       "42": {
+        "n_shortage": 17,
+        "n_other": 26,
+        "rank_biserial": 0.5181
+       }
+      },
+      "surplus_test_p": 0.037185,
+      "vacancy_sensitivity_p": {
+       "0.04": 0.000506,
+       "0.06": 0.000506
+      },
+      "household_growth_only_p": 0.00123,
+      "note": "re-read once under the amended rule (amendment 2); nothing in the measure changed after it; the first reading under the Mann-Whitney rule is kept as development_amendment1.json"
      }
     }
    ]

@@ -809,7 +809,7 @@ def main() -> int:
     elif a.cmd == "develop":
         rec = develop(ROOT, Path(a.cpi) if a.cpi else None)
         (ROOT / DEVELOPMENT).write_text(json.dumps(rec, indent=1) + "\n")
-        print(DEVELOPMENT, rec["readings"]["result"], json.dumps(rec["readings"]["mann_whitney"]))
+        print(DEVELOPMENT, rec["readings"]["result"], json.dumps(rec["readings"]["van_elteren"]))
     elif a.cmd == "score":
         res = score_cmd(ROOT, a.stub)
         print("E-194", res["readings"]["result"], "(stub)" if res["stub"] else "")
