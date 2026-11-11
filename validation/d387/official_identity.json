@@ -1,6 +1,6 @@
 {
  "decision": "D-387",
- "what": "official settings after the F5 wiring against the committed run files (tools/d387_compare.py; every value the published file holds must be equal)",
+ "what": "official settings after the F5 wiring, compared four ways (tools/d387_compare.py): (1) subset compare against the 55 committed pruned run files; (2) full compare of every field of eight runs (Pennsylvania current, current with the typical economy, HB 2185, HB 2186, SB 1346; New Hampshire current and SB 282; Kansas current) against the same runs made on a03347c4 before the wiring, sensitivity panel skipped in both; (3) cite comparisons of the committed bundles; (4) the lever pin panel and the HB 2185 reach-uncertain record remade and compared",
  "allowed": {
   "state runs": "reproduce.assumptions_versions eligibility-v4 to eligibility-v5 (D-363, before D-387; values equal)",
   "pa_levers": "D-380 lot-share moves exactly as D-380 states: me_ld1829 349 / 1,199 / 6,298 to 349 / 1,197 / 6,399; ks_sb418 447 / 1,502 / 8,589 to 448 / 1,504 / 8,558; lever-lot-size-caps-v3 to v4; D-375's two Kansas clock variants skipped as tools/d375_compare.py does",
@@ -340,6 +340,28 @@
  ],
  "bundles": [
   {
+   "bundle": "app/public/bundles/pa/workspace.json",
+   "cites_equal": 12649,
+   "unexpected": 0,
+   "against": "the lever grid's official runs (live path, 5,000 draws), as app/scripts/build-levers.ts checks"
+  },
+  {
+   "bundle": "app/public/bundles/pa/answers.json",
+   "five_year_figures_equal": 24,
+   "unexpected": 0,
+   "against": "the same official runs, every choice under every economy"
+  },
+  {
+   "bundle": "app/public/bundles/pa/combos.json",
+   "cites_equal": 3521,
+   "unexpected": 0,
+   "against": "make bill-combos rebuilt into a scratch folder (combo runs with ledger dumps; build-combos with its published-run-hash and lever-grid file guards off, since the runs carry the new code hash until the freeze-5 regeneration); the committed bundle was not changed"
+  },
+  {
+   "bundle": "app/public/bundles/pa/districts/*.json",
+   "note": "geometry and district metadata only, no run figures; district figures are cited in workspace.json (above)"
+  },
+  {
    "bundle": "app/public/bundles/ks/state_panel.json",
    "cites_equal": 1611,
    "unexpected": 0,
@@ -350,5 +372,79 @@
    "check": "single_stair choice (SB 282) five-year P10 / P50 / P90 and every quantile equal; other variants the five statute rows"
   }
  ],
- "pre_wiring": "official Pennsylvania run equal in value to the run made on a03347c4 before the wiring (full compare; only the two D-383 label fields added)"
+ "pre_wiring": "official Pennsylvania run equal in value to the run made on a03347c4 before the wiring (full compare; only the two D-383 label fields added)",
+ "full_compare_before_after": {
+  "rows": [
+   {
+    "run": "pa",
+    "unexpected": 0,
+    "allowed": 5,
+    "differences": []
+   },
+   {
+    "run": "pa_hb2185",
+    "unexpected": 0,
+    "allowed": 7,
+    "differences": []
+   },
+   {
+    "run": "pa_hb2186",
+    "unexpected": 0,
+    "allowed": 5,
+    "differences": []
+   },
+   {
+    "run": "pa_sb1346",
+    "unexpected": 2,
+    "allowed": 5,
+    "differences": [
+     "/approval_clock_scenario/label: \"PROPOSAL \\u2014 Pennsylvania SB 1346 (PN 1747, pending, not law), \\u00a7 603.2( -> \"PROPOSAL: Pennsylvania SB 1346 (PN 1747, pending, not law), \\u00a7 603.2(b): ",
+     "/approval_clock_scenario/notes/0: \"PROPOSAL \\u2014 Pennsylvania SB 1346 (PN 1747, pending, not law), \\u00a7 603.2( -> \"PROPOSAL: Pennsylvania SB 1346 (PN 1747, pending, not law), \\u00a7 603.2(b)"
+    ]
+   },
+   {
+    "run": "nh_current_econ",
+    "unexpected": 0,
+    "allowed": 5,
+    "differences": []
+   },
+   {
+    "run": "nh_sb282",
+    "unexpected": 4,
+    "allowed": 5,
+    "differences": [
+     "/single_stair_scenario/other_variants: length 8 -> 5",
+     "/single_stair_scenario/plausibility_checks_by_draw/mt_sb213_not_below_pa_whatif_4: missing in fresh run",
+     "/single_stair_scenario/plausibility_checks_by_draw/mt_sb213_not_below_pa_whatif_5: missing in fresh run",
+     "/single_stair_scenario/plausibility_checks_by_draw/mt_sb213_not_below_pa_whatif_6: missing in fresh run"
+    ]
+   },
+   {
+    "run": "ks_current_econ",
+    "unexpected": 0,
+    "allowed": 5,
+    "differences": []
+   },
+   {
+    "run": "pa_current_econ",
+    "unexpected": 0,
+    "allowed": 5,
+    "differences": []
+   }
+  ],
+  "explained": "allowed: the D-383 and D-387 labels and limits lines, and the lever_settings record (new fields, no value changed). pa_sb1346: the clock label and its note now read 'PROPOSAL:' instead of an em dash (coordinator ruling 10). nh_sb282: the pre-wiring code listed the three Pennsylvania what-if rows as other variants (B's item 1, fixed by the wiring); the wired run lists the five statute rows, as the published New Hampshire bundle does."
+ },
+ "remade_records": [
+  {
+   "record": "docs/generated/runs/lever_pins_42.json",
+   "equal": 410,
+   "unexpected": 0,
+   "not_remade": "the nine single lot-share pins (lsc_share_ge_*): D-380 refuses a pin that can break the nesting, so pipeline/brief_runs.py must pin a class's three shares together at one quantile at the freeze-5 regeneration (C.md)"
+  },
+  {
+   "record": "docs/generated/runs/pa_hb2185_reach_uncertain.json",
+   "unexpected": 0,
+   "differ": "run IDs and model code hashes only"
+  }
+ ]
 }

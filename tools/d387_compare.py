@@ -22,7 +22,7 @@ import sys
 IGNORED_TOP = {"run_id", "_extract"}
 # D-383 (coordinator ruling): the "disagrees with published evidence" label and its limits line are added to every result
 # read through parking_share_dropped; they are new fields, never a changed value.
-ADDED_LABELS = {"evidence_label", "evidence_limit"}  # _extract: the pruned file's own record of what it kept
+ADDED_LABELS = {"evidence_label", "evidence_limit", "lever_settings"}  # lever_settings: D-387 record of every lever setting (lane U/F)  # _extract: the pruned file's own record of what it kept
 
 
 def walk(a, b, path: str, out: list[str], full: bool) -> None:
@@ -51,7 +51,7 @@ def walk(a, b, path: str, out: list[str], full: bool) -> None:
             else:
                 walk(a[k], b[k], p, out, full)
     elif isinstance(a, list) and isinstance(b, list):
-        if path == "/approval_clock_scenario/other_variants":  # D-375 added two Kansas variants (tools/d375_compare.py)
+        if path == "/approval_clock_scenario/other_variants" and not any(isinstance(x, dict) and x.get("variant") == "ks_hb2088" for x in a):  # D-375 added two Kansas variants (tools/d375_compare.py)
             b = [x for x in b if not (isinstance(x, dict) and x.get("variant") in ("ks_hb2088", "ks_sb418_hb2088"))]
         # a pruned run keeps a list's first entries only (the pointers the briefs read), so in subset mode a longer
         # list in the fresh run is not a difference; every kept entry is compared
@@ -98,7 +98,8 @@ def cites(argv: list[str]) -> int:
         if c["run"] not in fresh:
             continue
         v = pointer(fresh[c["run"]], c["ptr"])
-        q = [v["p10"], v["p50"], v["p90"]] if isinstance(v, dict) and "p50" in v else v
+        tri = lambda x: [x["p10"], x["p50"], x["p90"]] if isinstance(x, dict) and "p50" in x else x  # noqa: E731
+        q = [tri(x) for x in v] if isinstance(v, list) else tri(v)
         if q == c["q"]:
             ok += 1
         elif c["ptr"] in allow:

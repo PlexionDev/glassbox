@@ -46,7 +46,7 @@ function scenariosOf(r: GridRun): string[] {
 }
 /** D-387: the scenarios each F5 lever run acts on (docs/f5-wiring/*.md). */
 function f5ScenariosOf(id: string): string[] {
-  if (/^f5_(adu_per_lot|owner|setbacks)_/.test(id) || /^f5_reach_\d+_hb2186$/.test(id)) return ["adu_all_types", "adu_benchmark"];
+  if (/^f5_(adu_per_lot|owner|setbacks)_/.test(id) || /^f5_reach_\d+_(hb2186|sb1346)$/.test(id)) return ["adu_all_types", "adu_benchmark"];
   if (id.startsWith("f5_max_stories_")) return ["missing_middle_benchmark"];
   if (id.startsWith("f5_parking_cap_")) return id.endsWith("_hb2185") ? ["missing_middle_benchmark", "parking_benchmark"] : ["parking_benchmark"];
   if (id.startsWith("f5_hearing_") || id.startsWith("f5_local_review_")) return ["adu_benchmark", "missing_middle_benchmark"];

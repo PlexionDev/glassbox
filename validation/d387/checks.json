@@ -1,8 +1,176 @@
 {
  "decision": "D-387",
+ "comparisons": [
+  {
+   "key": "K10",
+   "lever": "tod_frequency",
+   "run": "f5_tod_stops_rail",
+   "quantity": "five-year added homes, % of station-area homes",
+   "p10": 0.47691702173456807,
+   "p50": 1.3208266619876174,
+   "p90": 2.373257462494947,
+   "pass": false,
+   "reasons": [
+    "band 0.477 to 2.373 excludes the published centre 2.4",
+    "band width 1.896 narrower than the interquartile range 0 to 4.1"
+   ]
+  },
+  {
+   "key": "K10",
+   "lever": "tod_frequency",
+   "run": "f5_tod_stops_10",
+   "quantity": "five-year added homes, % of station-area homes",
+   "p10": 0.47691702173456807,
+   "p50": 1.3208266619876174,
+   "p90": 2.373257462494947,
+   "pass": false,
+   "reasons": [
+    "band 0.477 to 2.373 excludes the published centre 2.4",
+    "band width 1.896 narrower than the interquartile range 0 to 4.1"
+   ]
+  },
+  {
+   "key": "K10",
+   "lever": "tod_frequency",
+   "run": "official_current",
+   "quantity": "five-year added homes, % of station-area homes",
+   "p10": 0.47691702173456807,
+   "p50": 1.3208266619876174,
+   "p90": 2.373257462494947,
+   "pass": false,
+   "reasons": [
+    "band 0.477 to 2.373 excludes the published centre 2.4",
+    "band width 1.896 narrower than the interquartile range 0 to 4.1"
+   ]
+  },
+  {
+   "key": "K10",
+   "lever": "tod_frequency",
+   "run": "f5_tod_stops_20",
+   "quantity": "five-year added homes, % of station-area homes",
+   "p10": 0.47652554869007635,
+   "p50": 1.3201154829594484,
+   "p90": 2.372004930152711,
+   "pass": false,
+   "reasons": [
+    "band 0.477 to 2.372 excludes the published centre 2.4",
+    "band width 1.895 narrower than the interquartile range 0 to 4.1"
+   ]
+  },
+  {
+   "key": "K10",
+   "lever": "tod_frequency",
+   "run": "f5_tod_stops_30",
+   "quantity": "five-year added homes, % of station-area homes",
+   "p10": 0.453655529275355,
+   "p50": 1.2733158590216291,
+   "p90": 2.3190571953326997,
+   "pass": false,
+   "reasons": [
+    "band 0.454 to 2.319 excludes the published centre 2.4",
+    "band width 1.865 narrower than the interquartile range 0 to 4.1"
+   ]
+  },
+  {
+   "key": "K1",
+   "lever": "fee_amount",
+   "run": "f5_fee_amount_10000",
+   "quantity": "% more homes per 1% cut in development cost",
+   "central": 1.56,
+   "p10": 0.57,
+   "p50": 0.99,
+   "p90": 1.86,
+   "pass": true,
+   "reasons": []
+  },
+  {
+   "key": "K1",
+   "lever": "fee_amount",
+   "run": "f5_fee_amount_25000",
+   "quantity": "% more homes per 1% cut in development cost",
+   "central": 1.57,
+   "p10": 0.58,
+   "p50": 1,
+   "p90": 1.88,
+   "pass": true,
+   "reasons": []
+  },
+  {
+   "key": "K1",
+   "lever": "fee_amount",
+   "run": "f5_fee_amount_37500",
+   "quantity": "% more homes per 1% cut in development cost",
+   "central": 1.59,
+   "p10": 0.58,
+   "p50": 1.01,
+   "p90": 1.9,
+   "pass": true,
+   "reasons": []
+  },
+  {
+   "key": "K1",
+   "lever": "fee_amount",
+   "run": "official_current",
+   "quantity": "% more homes per 1% cut in development cost",
+   "central": 1.6,
+   "p10": 0.59,
+   "p50": 1.02,
+   "p90": 1.92,
+   "pass": true,
+   "reasons": []
+  },
+  {
+   "key": "K1",
+   "lever": "fee_amount",
+   "run": "f5_fee_amount_62500",
+   "quantity": "% more homes per 1% cut in development cost",
+   "central": 1.61,
+   "p10": 0.59,
+   "p50": 1.02,
+   "p90": 1.93,
+   "pass": true,
+   "reasons": []
+  },
+  {
+   "key": "K1",
+   "lever": "fee_amount",
+   "run": "f5_fee_amount_75000",
+   "quantity": "% more homes per 1% cut in development cost",
+   "central": 1.62,
+   "p10": 0.59,
+   "p50": 1.03,
+   "p90": 1.95,
+   "pass": true,
+   "reasons": []
+  },
+  {
+   "key": "K1",
+   "lever": "fee_amount",
+   "run": "f5_fee_amount_87500",
+   "quantity": "% more homes per 1% cut in development cost",
+   "central": 1.63,
+   "p10": 0.6,
+   "p50": 1.03,
+   "p90": 1.96,
+   "pass": true,
+   "reasons": []
+  },
+  {
+   "key": "K1",
+   "lever": "fee_amount",
+   "run": "f5_fee_amount_100000",
+   "quantity": "% more homes per 1% cut in development cost",
+   "central": 1.64,
+   "p10": 0.6,
+   "p50": 1.04,
+   "p90": 1.97,
+   "pass": true,
+   "reasons": []
+  }
+ ],
  "what": "full-run checks of the F5 levers, written before the lever results were read; a failure is reported, never tuned",
- "runs": "outputs/levers (lever grid, F5 rows) and extra check runs, live path, 5,000 draws; not committed",
- "checks": 577,
+ "runs": "lever grid (app/scripts/lever-grid.ts: OFFICIAL, GRID, HELD_OUT, F5_GRID, F5_HELD_OUT and CHECK_RUNS; 131 runs, live path, 5,000 draws, one model code hash d2dd05f29f5d0438, per-draw dumps); not committed",
+ "checks": 638,
  "failed": 0,
  "failures": [],
  "results": [
@@ -53,6 +221,18 @@
    "check": "official_hb2185: counties and districts sum to the state (run's yearly checks)",
    "pass": true,
    "detail": ""
+  },
+  {
+   "lever": "official",
+   "check": "explicit official flags give the official run ID",
+   "pass": true,
+   "detail": "b22d064b8f65 vs b22d064b8f65"
+  },
+  {
+   "lever": "official",
+   "check": "explicit official flags give every official value",
+   "pass": true,
+   "detail": "f5x_official_0_flags_current = official_current for adu_benchmark, missing_middle_benchmark, parking_benchmark, tod_benchmark, fee_benchmark, adu_all_types"
   },
   {
    "lever": "tod_frequency",
@@ -182,7 +362,7 @@
   },
   {
    "lever": "tod_frequency",
-   "check": "rail only carries its own label and never tod_rail_only",
+   "check": "rail only carries its own label and never the tod_rail_only field",
    "pass": true,
    "detail": "TOD counts rail stations only (lever tod_frequency, setting 'rail only'): no bus stop counts. A user setting, not the D-247 fallback for a missing bus table (--allow-rail-only-tod)."
   },
@@ -194,9 +374,15 @@
   },
   {
    "lever": "tod_frequency",
-   "check": "published comparison K10 (record only): implied share of station-area homes",
+   "check": "published comparison K10 (rule recorded; a failure means the label and limits line)",
    "pass": true,
-   "detail": "f5_tod_stops_rail P50 1.32% (P10 0.48%, P90 2.37%); f5_tod_stops_10 P50 1.32% (P10 0.48%, P90 2.37%); official_current P50 1.32% (P10 0.48%, P90 2.37%); f5_tod_stops_20 P50 1.32% (P10 0.48%, P90 2.37%); f5_tod_stops_30 P50 1.27% (P10 0.45%, P90 2.32%)"
+   "detail": "f5_tod_stops_rail fails: P10 0.48%, P50 1.32%, P90 2.37% (band 0.477 to 2.373 excludes the published centre 2.4; band width 1.896 narrower than the interquartile range 0 to 4.1) | f5_tod_stops_10 fails: P10 0.48%, P50 1.32%, P90 2.37% (band 0.477 to 2.373 excludes the published centre 2.4; band width 1.896 narrower than the interquartile range 0 to 4.1) | official_current fails: P10 0.48%, P50 1.32%, P90 2.37% (band 0.477 to 2.373 excludes the published centre 2.4; band width 1.896 narrower than the interquartile range 0 to 4.1) | f5_tod_stops_20 fails: P10 0.48%, P50 1.32%, P90 2.37% (band 0.477 to 2.372 excludes the published centre 2.4; band width 1.895 narrower than the interquartile range 0 to 4.1) | f5_tod_stops_30 fails: P10 0.45%, P50 1.27%, P90 2.32% (band 0.454 to 2.319 excludes the published centre 2.4; band width 1.865 narrower than the interquartile range 0 to 4.1)"
+  },
+  {
+   "lever": "tod_frequency",
+   "check": "K10 fails, so every TOD result carries the label and the limits line",
+   "pass": true,
+   "detail": ""
   },
   {
    "lever": "tod_frequency",
@@ -938,6 +1124,96 @@
   },
   {
    "lever": "reach_population",
+   "check": "f5_reach_5000_sb1346: P10 <= P50 <= P90",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_5000_sb1346: counties and districts sum to the state (run's yearly checks)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_5000_sb1346: adu_all_types >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_5000_sb1346: adu_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_10000_sb1346: P10 <= P50 <= P90",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_10000_sb1346: counties and districts sum to the state (run's yearly checks)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_10000_sb1346: adu_all_types >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_10000_sb1346: adu_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_20000_sb1346: P10 <= P50 <= P90",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_20000_sb1346: counties and districts sum to the state (run's yearly checks)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_20000_sb1346: adu_all_types >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_20000_sb1346: adu_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "reach_population",
+   "check": "sb1346: adu_all_types non-increasing from statewide to 5,000 to 10,000 to 20,000 (county, year, draw)",
+   "pass": true,
+   "detail": "official_sb1346 >= f5_reach_5000_sb1346 >= f5_reach_10000_sb1346 >= f5_reach_20000_sb1346: every county, year and draw"
+  },
+  {
+   "lever": "reach_population",
+   "check": "sb1346: adu_benchmark non-increasing from statewide to 5,000 to 10,000 to 20,000 (county, year, draw)",
+   "pass": true,
+   "detail": "official_sb1346 >= f5_reach_5000_sb1346 >= f5_reach_10000_sb1346 >= f5_reach_20000_sb1346: every county, year and draw"
+  },
+  {
+   "lever": "reach_population",
+   "check": "sb1346: TOD unchanged at 20,000 (not split by place)",
+   "pass": true,
+   "detail": "f5_reach_20000_sb1346 = official_sb1346 for tod_benchmark"
+  },
+  {
+   "lever": "reach_population",
    "check": "f5_reach_5000_hb2185: P10 <= P50 <= P90",
    "pass": true,
    "detail": ""
@@ -1064,55 +1340,109 @@
   },
   {
    "lever": "reach_population",
-   "check": "f5_reach_hb2185_ds0p5_hb2185: P10 <= P50 <= P90",
+   "check": "f5x_reach_hb2185_ds0p5_hb2185: P10 <= P50 <= P90",
    "pass": true,
    "detail": ""
   },
   {
    "lever": "reach_population",
-   "check": "f5_reach_hb2185_ds0p5_hb2185: counties and districts sum to the state (run's yearly checks)",
+   "check": "f5x_reach_hb2185_ds0p5_hb2185: counties and districts sum to the state (run's yearly checks)",
    "pass": true,
    "detail": ""
   },
   {
    "lever": "reach_population",
-   "check": "f5_reach_hb2185_ds0p5_hb2185: missing_middle_benchmark >= 0",
+   "check": "f5x_reach_hb2185_ds0p5_hb2185: missing_middle_benchmark >= 0",
    "pass": true,
    "detail": "smallest value 0.0000"
   },
   {
    "lever": "reach_population",
-   "check": "f5_reach_hb2185_ds0p5_hb2185: other scenarios unchanged (602(d) acts on missing middle only)",
+   "check": "f5x_reach_hb2185_ds0p5_hb2185: other scenarios unchanged (602(d) acts on missing middle only)",
    "pass": true,
-   "detail": "f5_reach_hb2185_ds0p5_hb2185 = official_hb2185 for adu_benchmark, parking_benchmark, tod_benchmark, fee_benchmark, adu_all_types"
+   "detail": "f5x_reach_hb2185_ds0p5_hb2185 = official_hb2185 for adu_benchmark, parking_benchmark, tod_benchmark, fee_benchmark, adu_all_types"
   },
   {
    "lever": "reach_population",
    "check": "hb2185: district share 0.5 never below share 0 (county, year, draw)",
    "pass": true,
-   "detail": "f5_reach_hb2185_ds0_hb2185 <= f5_reach_hb2185_ds0p5_hb2185: every county, year and draw"
+   "detail": "f5_reach_hb2185_ds0_hb2185 <= f5x_reach_hb2185_ds0p5_hb2185: every county, year and draw"
   },
   {
    "lever": "reach_population",
-   "check": "20,000: districts not reached show 0 homes",
+   "check": "f5_reach_20000_current: lower districts wholly in excluded municipalities = districts_not_reached, missing_middle_benchmark",
+   "pass": true,
+   "detail": "79 expected"
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_20000_current: upper districts wholly in excluded municipalities = districts_not_reached, missing_middle_benchmark",
+   "pass": true,
+   "detail": "6 expected"
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_20000_current: lower districts wholly in excluded municipalities = districts_not_reached, parking_benchmark",
+   "pass": true,
+   "detail": "79 expected"
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_20000_current: upper districts wholly in excluded municipalities = districts_not_reached, parking_benchmark",
+   "pass": true,
+   "detail": "6 expected"
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_20000_current: lower districts wholly in excluded municipalities = districts_not_reached, fee_benchmark",
+   "pass": true,
+   "detail": "79 expected"
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_20000_current: upper districts wholly in excluded municipalities = districts_not_reached, fee_benchmark",
+   "pass": true,
+   "detail": "6 expected"
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_20000_current: lower districts wholly in excluded municipalities = districts_not_reached, adu_benchmark",
+   "pass": true,
+   "detail": "79 expected"
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_20000_current: upper districts wholly in excluded municipalities = districts_not_reached, adu_benchmark",
+   "pass": true,
+   "detail": "6 expected"
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_hb2185_ds0_hb2185: lower districts wholly in excluded municipalities = districts_not_reached, missing_middle_benchmark",
+   "pass": true,
+   "detail": "0 expected"
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5_reach_hb2185_ds0_hb2185: upper districts wholly in excluded municipalities = districts_not_reached, missing_middle_benchmark",
+   "pass": true,
+   "detail": "0 expected"
+  },
+  {
+   "lever": "reach_population",
+   "check": "f5x_reach_counties_example_current: P10 <= P50 <= P90",
    "pass": true,
    "detail": ""
   },
   {
    "lever": "reach_population",
-   "check": "f5_reach_counties_example_current: P10 <= P50 <= P90",
+   "check": "f5x_reach_counties_example_current: counties and districts sum to the state (run's yearly checks)",
    "pass": true,
    "detail": ""
   },
   {
    "lever": "reach_population",
-   "check": "f5_reach_counties_example_current: counties and districts sum to the state (run's yearly checks)",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "reach_population",
-   "check": "f5_reach_counties_example_current: missing_middle_benchmark >= 0",
+   "check": "f5x_reach_counties_example_current: missing_middle_benchmark >= 0",
    "pass": true,
    "detail": "smallest value 0.0000"
   },
@@ -1574,6 +1904,12 @@
   },
   {
    "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p5_hb2185: adu_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
    "check": "f5_hearing_0p6_hb2185: P10 <= P50 <= P90",
    "pass": true,
    "detail": ""
@@ -1587,6 +1923,12 @@
   {
    "lever": "by_right / design_standards",
    "check": "f5_hearing_0p6_hb2185: missing_middle_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p6_hb2185: adu_benchmark >= 0",
    "pass": true,
    "detail": "smallest value 0.0000"
   },
@@ -1610,6 +1952,12 @@
   },
   {
    "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p7_hb2185: adu_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
    "check": "f5_hearing_0p8_hb2185: P10 <= P50 <= P90",
    "pass": true,
    "detail": ""
@@ -1623,6 +1971,12 @@
   {
    "lever": "by_right / design_standards",
    "check": "f5_hearing_0p8_hb2185: missing_middle_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p8_hb2185: adu_benchmark >= 0",
    "pass": true,
    "detail": "smallest value 0.0000"
   },
@@ -1646,6 +2000,12 @@
   },
   {
    "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p875_hb2185: adu_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
    "check": "f5_hearing_0p95_hb2185: P10 <= P50 <= P90",
    "pass": true,
    "detail": ""
@@ -1659,6 +2019,12 @@
   {
    "lever": "by_right / design_standards",
    "check": "f5_hearing_0p95_hb2185: missing_middle_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p95_hb2185: adu_benchmark >= 0",
    "pass": true,
    "detail": "smallest value 0.0000"
   },
@@ -1682,6 +2048,12 @@
   },
   {
    "lever": "by_right / design_standards",
+   "check": "f5_local_review_0_hb2185: adu_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
    "check": "f5_local_review_0p02_hb2185: P10 <= P50 <= P90",
    "pass": true,
    "detail": ""
@@ -1695,6 +2067,12 @@
   {
    "lever": "by_right / design_standards",
    "check": "f5_local_review_0p02_hb2185: missing_middle_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_local_review_0p02_hb2185: adu_benchmark >= 0",
    "pass": true,
    "detail": "smallest value 0.0000"
   },
@@ -1718,6 +2096,12 @@
   },
   {
    "lever": "by_right / design_standards",
+   "check": "f5_local_review_0p035_hb2185: adu_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
    "check": "f5_local_review_0p05_hb2185: P10 <= P50 <= P90",
    "pass": true,
    "detail": ""
@@ -1736,6 +2120,12 @@
   },
   {
    "lever": "by_right / design_standards",
+   "check": "f5_local_review_0p05_hb2185: adu_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
    "check": "f5_local_review_0p08_hb2185: P10 <= P50 <= P90",
    "pass": true,
    "detail": ""
@@ -1749,6 +2139,12 @@
   {
    "lever": "by_right / design_standards",
    "check": "f5_local_review_0p08_hb2185: missing_middle_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_local_review_0p08_hb2185: adu_benchmark >= 0",
    "pass": true,
    "detail": "smallest value 0.0000"
   },
@@ -1832,301 +2228,97 @@
   },
   {
    "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p5_hb2185: hearing <= by right, adu_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p6_hb2185: hearing <= by right, adu_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p7_hb2185: hearing <= by right, adu_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p8_hb2185: hearing <= by right, adu_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p875_hb2185: hearing <= by right, adu_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p95_hb2185: hearing <= by right, adu_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_local_review_0_hb2185: local review <= objective, adu_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_local_review_0p02_hb2185: local review <= objective, adu_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_local_review_0p035_hb2185: local review <= objective, adu_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_local_review_0p05_hb2185: local review <= objective, adu_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_local_review_0p08_hb2185: local review <= objective, adu_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "hb2185: non-decreasing in the odds 0.5 to 0.95, adu_benchmark",
+   "pass": true,
+   "detail": "f5_hearing_0p5_hb2185 <= f5_hearing_0p6_hb2185 <= f5_hearing_0p7_hb2185 <= f5_hearing_0p8_hb2185 <= f5_hearing_0p875_hb2185 <= f5_hearing_0p95_hb2185: every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "hb2185: non-increasing in the premium 0 to 0.08, adu_benchmark",
+   "pass": true,
+   "detail": "f5_local_review_0_hb2185 >= f5_local_review_0p02_hb2185 >= f5_local_review_0p035_hb2185 >= f5_local_review_0p05_hb2185 >= f5_local_review_0p08_hb2185: every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
    "check": "hb2185: other scenarios unchanged (hearing 0.8)",
    "pass": true,
    "detail": "f5_hearing_0p8_hb2185 = official_hb2185 for parking_benchmark, tod_benchmark, fee_benchmark"
   },
   {
    "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p5_hb2186_detached: P10 <= P50 <= P90",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p5_hb2186_detached: counties and districts sum to the state (run's yearly checks)",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p5_hb2186_detached: adu_benchmark >= 0",
-   "pass": true,
-   "detail": "smallest value 0.0000"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p6_hb2186_detached: P10 <= P50 <= P90",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p6_hb2186_detached: counties and districts sum to the state (run's yearly checks)",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p6_hb2186_detached: adu_benchmark >= 0",
-   "pass": true,
-   "detail": "smallest value 0.0000"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p7_hb2186_detached: P10 <= P50 <= P90",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p7_hb2186_detached: counties and districts sum to the state (run's yearly checks)",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p7_hb2186_detached: adu_benchmark >= 0",
-   "pass": true,
-   "detail": "smallest value 0.0000"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p8_hb2186_detached: P10 <= P50 <= P90",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p8_hb2186_detached: counties and districts sum to the state (run's yearly checks)",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p8_hb2186_detached: adu_benchmark >= 0",
-   "pass": true,
-   "detail": "smallest value 0.0000"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p875_hb2186_detached: P10 <= P50 <= P90",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p875_hb2186_detached: counties and districts sum to the state (run's yearly checks)",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p875_hb2186_detached: adu_benchmark >= 0",
-   "pass": true,
-   "detail": "smallest value 0.0000"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p95_hb2186_detached: P10 <= P50 <= P90",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p95_hb2186_detached: counties and districts sum to the state (run's yearly checks)",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p95_hb2186_detached: adu_benchmark >= 0",
-   "pass": true,
-   "detail": "smallest value 0.0000"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0_hb2186_detached: P10 <= P50 <= P90",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0_hb2186_detached: counties and districts sum to the state (run's yearly checks)",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0_hb2186_detached: adu_benchmark >= 0",
-   "pass": true,
-   "detail": "smallest value 0.0000"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0p02_hb2186_detached: P10 <= P50 <= P90",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0p02_hb2186_detached: counties and districts sum to the state (run's yearly checks)",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0p02_hb2186_detached: adu_benchmark >= 0",
-   "pass": true,
-   "detail": "smallest value 0.0000"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0p035_hb2186_detached: P10 <= P50 <= P90",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0p035_hb2186_detached: counties and districts sum to the state (run's yearly checks)",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0p035_hb2186_detached: adu_benchmark >= 0",
-   "pass": true,
-   "detail": "smallest value 0.0000"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0p05_hb2186_detached: P10 <= P50 <= P90",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0p05_hb2186_detached: counties and districts sum to the state (run's yearly checks)",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0p05_hb2186_detached: adu_benchmark >= 0",
-   "pass": true,
-   "detail": "smallest value 0.0000"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0p08_hb2186_detached: P10 <= P50 <= P90",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0p08_hb2186_detached: counties and districts sum to the state (run's yearly checks)",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0p08_hb2186_detached: adu_benchmark >= 0",
-   "pass": true,
-   "detail": "smallest value 0.0000"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p5_hb2186_detached: hearing <= by right, adu_benchmark",
-   "pass": true,
-   "detail": "every county, year and draw"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p6_hb2186_detached: hearing <= by right, adu_benchmark",
-   "pass": true,
-   "detail": "every county, year and draw"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p7_hb2186_detached: hearing <= by right, adu_benchmark",
-   "pass": true,
-   "detail": "every county, year and draw"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p8_hb2186_detached: hearing <= by right, adu_benchmark",
-   "pass": true,
-   "detail": "every county, year and draw"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p875_hb2186_detached: hearing <= by right, adu_benchmark",
-   "pass": true,
-   "detail": "every county, year and draw"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p95_hb2186_detached: hearing <= by right, adu_benchmark",
-   "pass": true,
-   "detail": "every county, year and draw"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0_hb2186_detached: local review <= objective, adu_benchmark",
-   "pass": true,
-   "detail": "every county, year and draw"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0p02_hb2186_detached: local review <= objective, adu_benchmark",
-   "pass": true,
-   "detail": "every county, year and draw"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0p035_hb2186_detached: local review <= objective, adu_benchmark",
-   "pass": true,
-   "detail": "every county, year and draw"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0p05_hb2186_detached: local review <= objective, adu_benchmark",
-   "pass": true,
-   "detail": "every county, year and draw"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_local_review_0p08_hb2186_detached: local review <= objective, adu_benchmark",
-   "pass": true,
-   "detail": "every county, year and draw"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "hb2186_detached: non-decreasing in the odds 0.5 to 0.95, adu_benchmark",
-   "pass": true,
-   "detail": "f5_hearing_0p5_hb2186_detached <= f5_hearing_0p6_hb2186_detached <= f5_hearing_0p7_hb2186_detached <= f5_hearing_0p8_hb2186_detached <= f5_hearing_0p875_hb2186_detached <= f5_hearing_0p95_hb2186_detached: every county, year and draw"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "hb2186_detached: non-increasing in the premium 0 to 0.08, adu_benchmark",
-   "pass": true,
-   "detail": "f5_local_review_0_hb2186_detached >= f5_local_review_0p02_hb2186_detached >= f5_local_review_0p035_hb2186_detached >= f5_local_review_0p05_hb2186_detached >= f5_local_review_0p08_hb2186_detached: every county, year and draw"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "hb2186_detached: other scenarios unchanged (hearing 0.8)",
-   "pass": true,
-   "detail": "f5_hearing_0p8_hb2186_detached = official_current for parking_benchmark, tod_benchmark, fee_benchmark"
-  },
-  {
-   "lever": "by_right / design_standards",
-   "check": "f5_hearing_0p8_hb2186_detached: current-law ADUs identical to the official run",
+   "check": "f5_hearing_0p8_hb2185: current-law ADUs identical to the official run",
    "pass": true,
    "detail": "{\"p10\":200,\"p50\":542,\"p90\":1229} vs {\"p10\":200,\"p50\":542,\"p90\":1229}"
   },
   {
    "lever": "by_right / design_standards",
-   "check": "f5_local_review_0p05_hb2186_detached: current-law ADUs identical to the official run",
+   "check": "f5_local_review_0p05_hb2185: current-law ADUs identical to the official run",
    "pass": true,
    "detail": "{\"p10\":200,\"p50\":542,\"p90\":1229} vs {\"p10\":200,\"p50\":542,\"p90\":1229}"
   },
@@ -2150,6 +2342,12 @@
   },
   {
    "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p5_sb1346_detached: missing_middle_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
    "check": "f5_hearing_0p6_sb1346_detached: P10 <= P50 <= P90",
    "pass": true,
    "detail": ""
@@ -2163,6 +2361,12 @@
   {
    "lever": "by_right / design_standards",
    "check": "f5_hearing_0p6_sb1346_detached: adu_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p6_sb1346_detached: missing_middle_benchmark >= 0",
    "pass": true,
    "detail": "smallest value 0.0000"
   },
@@ -2186,6 +2390,12 @@
   },
   {
    "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p7_sb1346_detached: missing_middle_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
    "check": "f5_hearing_0p8_sb1346_detached: P10 <= P50 <= P90",
    "pass": true,
    "detail": ""
@@ -2199,6 +2409,12 @@
   {
    "lever": "by_right / design_standards",
    "check": "f5_hearing_0p8_sb1346_detached: adu_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p8_sb1346_detached: missing_middle_benchmark >= 0",
    "pass": true,
    "detail": "smallest value 0.0000"
   },
@@ -2222,6 +2438,12 @@
   },
   {
    "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p875_sb1346_detached: missing_middle_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
    "check": "f5_hearing_0p95_sb1346_detached: P10 <= P50 <= P90",
    "pass": true,
    "detail": ""
@@ -2235,6 +2457,12 @@
   {
    "lever": "by_right / design_standards",
    "check": "f5_hearing_0p95_sb1346_detached: adu_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p95_sb1346_detached: missing_middle_benchmark >= 0",
    "pass": true,
    "detail": "smallest value 0.0000"
   },
@@ -2258,6 +2486,12 @@
   },
   {
    "lever": "by_right / design_standards",
+   "check": "f5_local_review_0_sb1346_detached: missing_middle_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
    "check": "f5_local_review_0p02_sb1346_detached: P10 <= P50 <= P90",
    "pass": true,
    "detail": ""
@@ -2271,6 +2505,12 @@
   {
    "lever": "by_right / design_standards",
    "check": "f5_local_review_0p02_sb1346_detached: adu_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_local_review_0p02_sb1346_detached: missing_middle_benchmark >= 0",
    "pass": true,
    "detail": "smallest value 0.0000"
   },
@@ -2294,6 +2534,12 @@
   },
   {
    "lever": "by_right / design_standards",
+   "check": "f5_local_review_0p035_sb1346_detached: missing_middle_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
    "check": "f5_local_review_0p05_sb1346_detached: P10 <= P50 <= P90",
    "pass": true,
    "detail": ""
@@ -2312,6 +2558,12 @@
   },
   {
    "lever": "by_right / design_standards",
+   "check": "f5_local_review_0p05_sb1346_detached: missing_middle_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
    "check": "f5_local_review_0p08_sb1346_detached: P10 <= P50 <= P90",
    "pass": true,
    "detail": ""
@@ -2325,6 +2577,12 @@
   {
    "lever": "by_right / design_standards",
    "check": "f5_local_review_0p08_sb1346_detached: adu_benchmark >= 0",
+   "pass": true,
+   "detail": "smallest value 0.0000"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_local_review_0p08_sb1346_detached: missing_middle_benchmark >= 0",
    "pass": true,
    "detail": "smallest value 0.0000"
   },
@@ -2408,6 +2666,84 @@
   },
   {
    "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p5_sb1346_detached: hearing <= by right, missing_middle_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p6_sb1346_detached: hearing <= by right, missing_middle_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p7_sb1346_detached: hearing <= by right, missing_middle_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p8_sb1346_detached: hearing <= by right, missing_middle_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p875_sb1346_detached: hearing <= by right, missing_middle_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p95_sb1346_detached: hearing <= by right, missing_middle_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_local_review_0_sb1346_detached: local review <= objective, missing_middle_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_local_review_0p02_sb1346_detached: local review <= objective, missing_middle_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_local_review_0p035_sb1346_detached: local review <= objective, missing_middle_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_local_review_0p05_sb1346_detached: local review <= objective, missing_middle_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_local_review_0p08_sb1346_detached: local review <= objective, missing_middle_benchmark",
+   "pass": true,
+   "detail": "every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "sb1346_detached: non-decreasing in the odds 0.5 to 0.95, missing_middle_benchmark",
+   "pass": true,
+   "detail": "f5_hearing_0p5_sb1346_detached <= f5_hearing_0p6_sb1346_detached <= f5_hearing_0p7_sb1346_detached <= f5_hearing_0p8_sb1346_detached <= f5_hearing_0p875_sb1346_detached <= f5_hearing_0p95_sb1346_detached: every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "sb1346_detached: non-increasing in the premium 0 to 0.08, missing_middle_benchmark",
+   "pass": true,
+   "detail": "f5_local_review_0_sb1346_detached >= f5_local_review_0p02_sb1346_detached >= f5_local_review_0p035_sb1346_detached >= f5_local_review_0p05_sb1346_detached >= f5_local_review_0p08_sb1346_detached: every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
    "check": "sb1346_detached: other scenarios unchanged (hearing 0.8)",
    "pass": true,
    "detail": "f5_hearing_0p8_sb1346_detached = official_sb1346 for parking_benchmark, tod_benchmark, fee_benchmark"
@@ -2447,6 +2783,18 @@
    "check": "local review with premium 0 and time share 0 equals objective (HB 2185)",
    "pass": true,
    "detail": "f5x_review_neutral_hb2185 = official_hb2185 for missing_middle_benchmark"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_hearing_0p8_sb1346_detached: E-083 covered ADU draws identical to the official run",
+   "pass": true,
+   "detail": "equal in every county, year and draw"
+  },
+  {
+   "lever": "by_right / design_standards",
+   "check": "f5_local_review_0p05_sb1346_detached: E-083 covered ADU draws identical to the official run",
+   "pass": true,
+   "detail": "equal in every county, year and draw"
   },
   {
    "lever": "by_right / design_standards",
@@ -2528,6 +2876,24 @@
   },
   {
    "lever": "setbacks",
+   "check": "hb2186: California's reference room share equal in every setting",
+   "pass": true,
+   "detail": "0.9606866063578587, 0.9606866063578587, 0.9606866063578587"
+  },
+  {
+   "lever": "setbacks",
+   "check": "f5_setbacks_bill_4ft_hb2186: room share x g never above 1",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "setbacks",
+   "check": "f5_setbacks_none_hb2186: room share x g never above 1",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "setbacks",
    "check": "f5_setbacks_bill_4ft_sb1346: P10 <= P50 <= P90",
    "pass": true,
    "detail": ""
@@ -2597,6 +2963,24 @@
    "check": "sb1346: local <= bill 4 ft <= none, adu_benchmark (county, year, draw)",
    "pass": true,
    "detail": "official_sb1346 <= f5_setbacks_bill_4ft_sb1346 <= f5_setbacks_none_sb1346: every county, year and draw"
+  },
+  {
+   "lever": "setbacks",
+   "check": "sb1346: California's reference room share equal in every setting",
+   "pass": true,
+   "detail": "0.9606866063578587, 0.9606866063578587, 0.9606866063578587"
+  },
+  {
+   "lever": "setbacks",
+   "check": "f5_setbacks_bill_4ft_sb1346: room share x g never above 1",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "setbacks",
+   "check": "f5_setbacks_none_sb1346: room share x g never above 1",
+   "pass": true,
+   "detail": "true"
   },
   {
    "lever": "max_stories",
@@ -2681,6 +3065,60 @@
    "check": "middle: taller form's cost factor above 1 and share of projects using the height in [0, 1]",
    "pass": true,
    "detail": "{\"p10\":1.087,\"p50\":1.132,\"p90\":1.186}"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_1_middle: taller_form_cost_factor_exact",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_1_middle: homes_per_project_at_most_max_units",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_1_middle: homes_per_project_non_decreasing_1_to_4",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_2_middle: taller_form_cost_factor_exact",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_2_middle: homes_per_project_at_most_max_units",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_2_middle: homes_per_project_non_decreasing_1_to_4",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_4_middle: taller_form_cost_factor_exact",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_4_middle: homes_per_project_at_most_max_units",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_4_middle: homes_per_project_non_decreasing_1_to_4",
+   "pass": true,
+   "detail": "true"
   },
   {
    "lever": "max_stories",
@@ -2771,6 +3209,60 @@
    "check": "hb2185: taller form's cost factor above 1 and share of projects using the height in [0, 1]",
    "pass": true,
    "detail": "{\"p10\":1.087,\"p50\":1.132,\"p90\":1.186}"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_1_hb2185: taller_form_cost_factor_exact",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_1_hb2185: homes_per_project_at_most_max_units",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_1_hb2185: homes_per_project_non_decreasing_1_to_4",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_2_hb2185: taller_form_cost_factor_exact",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_2_hb2185: homes_per_project_at_most_max_units",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_2_hb2185: homes_per_project_non_decreasing_1_to_4",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_4_hb2185: taller_form_cost_factor_exact",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_4_hb2185: homes_per_project_at_most_max_units",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "max_stories",
+   "check": "f5_max_stories_4_hb2185: homes_per_project_non_decreasing_1_to_4",
+   "pass": true,
+   "detail": "true"
   },
   {
    "lever": "max_stories",
@@ -3230,6 +3722,42 @@
   },
   {
    "lever": "adu_per_lot / owner_occupancy",
+   "check": "hb2186: detached_and_attached_at_most_2_x_lots_with_room",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "adu_per_lot / owner_occupancy",
+   "check": "hb2186: conversions_at_most_eligible_lots",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "adu_per_lot / owner_occupancy",
+   "check": "hb2186: setting 0 keeps current-law ADUs at setting 1's",
+   "pass": true,
+   "detail": "{\"p10\":200,\"p50\":542,\"p90\":1229} vs {\"p10\":200,\"p50\":542,\"p90\":1229}"
+  },
+  {
+   "lever": "adu_per_lot / owner_occupancy",
+   "check": "sb1346: detached_and_attached_at_most_2_x_lots_with_room",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "adu_per_lot / owner_occupancy",
+   "check": "sb1346: conversions_at_most_eligible_lots",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "lever": "adu_per_lot / owner_occupancy",
+   "check": "sb1346: setting 0 keeps current-law ADUs at setting 1's",
+   "pass": true,
+   "detail": "{\"p10\":188,\"p50\":523,\"p90\":1207} vs {\"p10\":188,\"p50\":523,\"p90\":1207}"
+  },
+  {
+   "lever": "adu_per_lot / owner_occupancy",
    "check": "setting 2 with second-unit rate 0 equals setting 1",
    "pass": true,
    "detail": "f5x_adu2_rate0_hb2186 = official_hb2186 for adu_all_types, adu_benchmark"
@@ -3443,6 +3971,12 @@
    "check": "$0 gives zero increment",
    "pass": true,
    "detail": "largest |value| 0.0000"
+  },
+  {
+   "lever": "fee_amount",
+   "check": "published comparison K1 at each grid setting (rule recorded; sets the lever's evidence label)",
+   "pass": true,
+   "detail": "f5_fee_amount_10000 passes: central 1.56, band 0.57 to 1.86 | f5_fee_amount_25000 passes: central 1.57, band 0.58 to 1.88 | f5_fee_amount_37500 passes: central 1.59, band 0.58 to 1.9 | official_current passes: central 1.6, band 0.59 to 1.92 | f5_fee_amount_62500 passes: central 1.61, band 0.59 to 1.93 | f5_fee_amount_75000 passes: central 1.62, band 0.59 to 1.95 | f5_fee_amount_87500 passes: central 1.63, band 0.6 to 1.96 | f5_fee_amount_100000 passes: central 1.64, band 0.6 to 1.97"
   },
   {
    "lever": "fee_amount",
@@ -3773,11 +4307,11 @@
   {
    "lever": "relief_odds",
    "scenario": "adu_benchmark",
-   "held_out": "f5_hearing_0p6_hb2186_detached",
+   "held_out": "f5_hearing_0p6_middle",
    "value": 0.6,
    "between": [
-    "f5_hearing_0p5_hb2186_detached",
-    "f5_hearing_0p7_hb2186_detached"
+    "f5_hearing_0p5_middle",
+    "f5_hearing_0p7_middle"
    ],
    "state_full": {
     "p10": 575,
@@ -3823,11 +4357,11 @@
   {
    "lever": "relief_odds",
    "scenario": "adu_benchmark",
-   "held_out": "f5_hearing_0p875_hb2186_detached",
+   "held_out": "f5_hearing_0p875_middle",
    "value": 0.875,
    "between": [
-    "f5_hearing_0p8_hb2186_detached",
-    "f5_hearing_0p95_hb2186_detached"
+    "f5_hearing_0p8_middle",
+    "f5_hearing_0p95_middle"
    ],
    "state_full": {
     "p10": 1057,
@@ -3873,11 +4407,11 @@
   {
    "lever": "design_premium",
    "scenario": "adu_benchmark",
-   "held_out": "f5_local_review_0p035_hb2186_detached",
+   "held_out": "f5_local_review_0p035_middle",
    "value": 0.035,
    "between": [
-    "f5_local_review_0p02_hb2186_detached",
-    "f5_local_review_0p05_hb2186_detached"
+    "f5_local_review_0p02_middle",
+    "f5_local_review_0p05_middle"
    ],
    "state_full": {
     "p10": 1961,
@@ -6368,6 +6902,134 @@
   },
   {
    "lever": "reach_population",
+   "setting": "statewide (sb1346, adu_all_types)",
+   "run": "official_sb1346",
+   "scenario": "adu_all_types",
+   "statewide_five_year": {
+    "p10": 4432,
+    "p50": 8004,
+    "p90": 13731,
+    "quantiles": {
+     "p05": 3736,
+     "p10": 4432,
+     "p15": 4977,
+     "p20": 5482,
+     "p25": 5928,
+     "p30": 6344,
+     "p35": 6764,
+     "p40": 7186,
+     "p45": 7567,
+     "p50": 8004,
+     "p55": 8462,
+     "p60": 8987,
+     "p65": 9458,
+     "p70": 10020,
+     "p75": 10745,
+     "p80": 11455,
+     "p85": 12400,
+     "p90": 13731,
+     "p95": 15644
+    }
+   }
+  },
+  {
+   "lever": "reach_population",
+   "setting": "5000 (sb1346, adu_all_types)",
+   "run": "f5_reach_5000_sb1346",
+   "scenario": "adu_all_types",
+   "statewide_five_year": {
+    "p10": 3577,
+    "p50": 6459,
+    "p90": 11222,
+    "quantiles": {
+     "p05": 3023,
+     "p10": 3577,
+     "p15": 3999,
+     "p20": 4395,
+     "p25": 4758,
+     "p30": 5104,
+     "p35": 5456,
+     "p40": 5789,
+     "p45": 6095,
+     "p50": 6459,
+     "p55": 6866,
+     "p60": 7263,
+     "p65": 7681,
+     "p70": 8124,
+     "p75": 8723,
+     "p80": 9328,
+     "p85": 10143,
+     "p90": 11222,
+     "p95": 12907
+    }
+   }
+  },
+  {
+   "lever": "reach_population",
+   "setting": "10000 (sb1346, adu_all_types)",
+   "run": "f5_reach_10000_sb1346",
+   "scenario": "adu_all_types",
+   "statewide_five_year": {
+    "p10": 2713,
+    "p50": 4955,
+    "p90": 8782,
+    "quantiles": {
+     "p05": 2270,
+     "p10": 2713,
+     "p15": 3050,
+     "p20": 3333,
+     "p25": 3618,
+     "p30": 3888,
+     "p35": 4159,
+     "p40": 4420,
+     "p45": 4681,
+     "p50": 4955,
+     "p55": 5252,
+     "p60": 5587,
+     "p65": 5934,
+     "p70": 6310,
+     "p75": 6730,
+     "p80": 7234,
+     "p85": 7843,
+     "p90": 8782,
+     "p95": 10149
+    }
+   }
+  },
+  {
+   "lever": "reach_population",
+   "setting": "20000 (sb1346, adu_all_types)",
+   "run": "f5_reach_20000_sb1346",
+   "scenario": "adu_all_types",
+   "statewide_five_year": {
+    "p10": 1565,
+    "p50": 2906,
+    "p90": 5193,
+    "quantiles": {
+     "p05": 1320,
+     "p10": 1565,
+     "p15": 1764,
+     "p20": 1938,
+     "p25": 2111,
+     "p30": 2258,
+     "p35": 2433,
+     "p40": 2589,
+     "p45": 2736,
+     "p50": 2906,
+     "p55": 3087,
+     "p60": 3282,
+     "p65": 3490,
+     "p70": 3703,
+     "p75": 3980,
+     "p80": 4278,
+     "p85": 4647,
+     "p90": 5193,
+     "p95": 6048
+    }
+   }
+  },
+  {
+   "lever": "reach_population",
    "setting": "statewide (hb2185, missing_middle_benchmark)",
    "run": "official_hb2185",
    "scenario": "missing_middle_benchmark",
@@ -6529,7 +7191,7 @@
   {
    "lever": "reach_population",
    "setting": "hb2185 tiers (district share 0.5, sensitivity)",
-   "run": "f5_reach_hb2185_ds0p5_hb2185",
+   "run": "f5x_reach_hb2185_ds0p5_hb2185",
    "scenario": "missing_middle_benchmark",
    "statewide_five_year": {
     "p10": 3023,
@@ -7552,7 +8214,7 @@
   },
   {
    "lever": "by_right",
-   "setting": "by right official (hb2186_detached)",
+   "setting": "by right official (middle)",
    "run": "official_current",
    "scenario": "adu_benchmark",
    "statewide_five_year": {
@@ -7584,8 +8246,8 @@
   },
   {
    "lever": "by_right",
-   "setting": "hearing, odds 0.5 (hb2186_detached)",
-   "run": "f5_hearing_0p5_hb2186_detached",
+   "setting": "hearing, odds 0.5 (middle)",
+   "run": "f5_hearing_0p5_middle",
    "scenario": "adu_benchmark",
    "statewide_five_year": {
     "p10": 397,
@@ -7616,8 +8278,8 @@
   },
   {
    "lever": "by_right",
-   "setting": "hearing, odds 0.6 (hb2186_detached)",
-   "run": "f5_hearing_0p6_hb2186_detached",
+   "setting": "hearing, odds 0.6 (middle)",
+   "run": "f5_hearing_0p6_middle",
    "scenario": "adu_benchmark",
    "statewide_five_year": {
     "p10": 575,
@@ -7648,8 +8310,8 @@
   },
   {
    "lever": "by_right",
-   "setting": "hearing, odds 0.7 (hb2186_detached)",
-   "run": "f5_hearing_0p7_hb2186_detached",
+   "setting": "hearing, odds 0.7 (middle)",
+   "run": "f5_hearing_0p7_middle",
    "scenario": "adu_benchmark",
    "statewide_five_year": {
     "p10": 750,
@@ -7680,8 +8342,8 @@
   },
   {
    "lever": "by_right",
-   "setting": "hearing, odds 0.8 (hb2186_detached)",
-   "run": "f5_hearing_0p8_hb2186_detached",
+   "setting": "hearing, odds 0.8 (middle)",
+   "run": "f5_hearing_0p8_middle",
    "scenario": "adu_benchmark",
    "statewide_five_year": {
     "p10": 928,
@@ -7712,8 +8374,8 @@
   },
   {
    "lever": "by_right",
-   "setting": "hearing, odds 0.875 (hb2186_detached)",
-   "run": "f5_hearing_0p875_hb2186_detached",
+   "setting": "hearing, odds 0.875 (middle)",
+   "run": "f5_hearing_0p875_middle",
    "scenario": "adu_benchmark",
    "statewide_five_year": {
     "p10": 1057,
@@ -7744,8 +8406,8 @@
   },
   {
    "lever": "by_right",
-   "setting": "hearing, odds 0.95 (hb2186_detached)",
-   "run": "f5_hearing_0p95_hb2186_detached",
+   "setting": "hearing, odds 0.95 (middle)",
+   "run": "f5_hearing_0p95_middle",
    "scenario": "adu_benchmark",
    "statewide_five_year": {
     "p10": 1189,
@@ -7776,7 +8438,7 @@
   },
   {
    "lever": "design_standards",
-   "setting": "objective official (hb2186_detached)",
+   "setting": "objective official (middle)",
    "run": "official_current",
    "scenario": "adu_benchmark",
    "statewide_five_year": {
@@ -7808,8 +8470,8 @@
   },
   {
    "lever": "design_standards",
-   "setting": "local review, premium 0 (hb2186_detached)",
-   "run": "f5_local_review_0_hb2186_detached",
+   "setting": "local review, premium 0 (middle)",
+   "run": "f5_local_review_0_middle",
    "scenario": "adu_benchmark",
    "statewide_five_year": {
     "p10": 2015,
@@ -7840,8 +8502,8 @@
   },
   {
    "lever": "design_standards",
-   "setting": "local review, premium 0.02 (hb2186_detached)",
-   "run": "f5_local_review_0p02_hb2186_detached",
+   "setting": "local review, premium 0.02 (middle)",
+   "run": "f5_local_review_0p02_middle",
    "scenario": "adu_benchmark",
    "statewide_five_year": {
     "p10": 1987,
@@ -7872,8 +8534,8 @@
   },
   {
    "lever": "design_standards",
-   "setting": "local review, premium 0.035 (hb2186_detached)",
-   "run": "f5_local_review_0p035_hb2186_detached",
+   "setting": "local review, premium 0.035 (middle)",
+   "run": "f5_local_review_0p035_middle",
    "scenario": "adu_benchmark",
    "statewide_five_year": {
     "p10": 1961,
@@ -7904,8 +8566,8 @@
   },
   {
    "lever": "design_standards",
-   "setting": "local review, premium 0.05 (hb2186_detached)",
-   "run": "f5_local_review_0p05_hb2186_detached",
+   "setting": "local review, premium 0.05 (middle)",
+   "run": "f5_local_review_0p05_middle",
    "scenario": "adu_benchmark",
    "statewide_five_year": {
     "p10": 1939,
@@ -7936,8 +8598,8 @@
   },
   {
    "lever": "design_standards",
-   "setting": "local review, premium 0.08 (hb2186_detached)",
-   "run": "f5_local_review_0p08_hb2186_detached",
+   "setting": "local review, premium 0.08 (middle)",
+   "run": "f5_local_review_0p08_middle",
    "scenario": "adu_benchmark",
    "statewide_five_year": {
     "p10": 1889,

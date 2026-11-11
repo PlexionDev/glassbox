@@ -80,6 +80,14 @@
         },
         "source": {
           "$ref": "common.schema.json#/$defs/source"
+        },
+        "homes_added": {
+          "$ref": "common.schema.json#/$defs/trio",
+          "description": "D-387 (queued for the app): homes the bill adds over five years in this area, the headline; homes above stays as the gross detail. Optional until the funnel writes it."
+        },
+        "note": {
+          "type": "string",
+          "description": "D-387: a plain note beside the figures (for example how added homes were shared to the area). Optional."
         }
       }
     },

@@ -223,8 +223,13 @@ export const LEVER_GROUPS: LeverDef[] = [
     control: { lever: "fee_cut", kind: "slider", min: 0.1, max: 1, step: 0.05, unit: "", format: pct },
     source: "Contest fee definition: 50% of $50,000 per home", evidence: "limited evidence: one past fee reform scored inside its range",
     caveat: COST_RESPONSE_NOTE },
-  { id: "fee_amount", group: "Costs and requirements", label: "Fees per home before the cut", plain: "The fee level the cut applies to.", status: "coming later", source: "Contest fee definition: $50,000 per home", evidence: "untested",
-    why: "Full runs at $0 to $100,000 exist (D-387); the lever goes live once its published comparison (K1) is run on the committed grid and its evidence label is set from that result.", modelChange: false },
+  { id: "fee_amount", group: "Costs and requirements", label: "Fees per home before the cut", plain: "The fee level the cut applies to.", status: "live",
+    control: { lever: "fee_amount", kind: "slider", min: 0, max: 100000, step: 2500, unit: "USD", format: (v) => `$${Math.round(v).toLocaleString("en-US")}` },
+    source: "Contest fee definition: $50,000 per home",
+    // D-387: the register's published comparison (K1, short run: 1.00 to 2.77, median 1.74, n 4) passed at every grid
+    // setting from $10,000 to $100,000 (validation/d387/checks.json); $0 has no cut to compare
+    evidence: "consistent with published evidence: the implied construction response per 1% cost cut (about 1.6, middle 80% about 0.6 to 2.0) agrees with four short-run studies (1.00 to 2.77) at every fee level",
+    caveat: "A higher fee level means a larger dollar cut at the same share. The response comes from the spread of project returns fitted across California counties; the full cut is assumed to reach builders. Part of a fee cut may go to land sellers over time, so the result likely runs high. Bias: over." },
   { id: "adu_clock", group: "Costs and requirements", label: "Approval deadline (14 days, deemed approved)", plain: "A town must decide an ADU permit within 14 days or it is approved. Shown as its own line, never added to the headline.", status: "live",
     control: { lever: "adu_clock", kind: "choice", options: [{ value: "off", label: "No deadline" }, { value: "on", label: "14-day deadline" }] },
     source: "SB 1346's 14-day clause", evidence: "untested: no past reform scored for approval deadlines" },
