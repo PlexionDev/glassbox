@@ -4,11 +4,11 @@ This checklist is advisory and is not a guarantee that a submission will be deem
 
 ## Eligibility gates
 
-- [x] Reproducible setup from documented commands: `make setup` (or `scripts/setup.sh`) from a clean checkout; rechecked from a fresh clone on 2026-11-10 (D-371; docs/GATE-DRY-RUN.md)
-- [x] Automated tests covering core logic, with a documented run command: `make test` (or `scripts/test.sh`); rechecked from a fresh clone on 2026-11-10 (D-371)
+- [x] Reproducible setup from documented commands: `make setup` (or `scripts/setup.sh`) from a clean checkout; rechecked from a fresh clone on 2026-11-10 (D-371; docs/GATE-DRY-RUN.md); re-run at the freeze-5 tag and at submission
+- [x] Automated tests covering core logic, with a documented run command: `make test` (or `scripts/test.sh`); rechecked from a fresh clone on 2026-11-10 (D-371); re-run at the freeze-5 tag and at submission
 - [ ] No committed secrets; secret scanning enabled, zero unresolved alerts. In the repository: gitleaks on every commit (pre-commit hook) and over the full history (`make rules-check`, CI), no leaks (SECURITY.md). At publication (W15), in GitHub settings: secret scanning and push protection on, then confirm zero alerts; private vulnerability reporting on
 - [ ] Dependabot alerts and CodeQL enabled; no unaddressed critical/high findings. In the repository: `.github/dependabot.yml` (Actions, uv, npm at `/` and `/app`), `.github/workflows/codeql.yml` (triggers off while private, D-120). At publication (W15), in GitHub settings: code scanning on (this workflow or default setup, not both), first run checked; the dependency graph's SPDX SBOM exported
-- [x] Approved OSI-compliant license (Apache-2.0 default; MIT/BSD-2/BSD-3 allowed): `LICENSE` and `NOTICE`; every dependency permissive (R2)
+- [x] Approved OSI-compliant license (Apache-2.0 default; MIT/BSD-2/BSD-3 allowed): `LICENSE` and `NOTICE`; every dependency permissive (R2); re-run at the freeze-5 tag and at submission
 
 See docs/REPO_SETUP_GUIDE.md for turning on the repository security settings.
 

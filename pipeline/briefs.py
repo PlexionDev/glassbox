@@ -2629,6 +2629,12 @@ def chromium() -> str | None:
     return None
 
 
+def pages_to_print(out: dict[str, str]) -> list[str]:
+    """Every HTML page the release build prints: the rendered briefs (out) and the committed output samples (D-371)."""
+    samples = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / OUTPUT_SAMPLES).rglob("*.html"))
+    return sorted(k for k in out if k.endswith(".html")) + samples
+
+
 def print_pdfs(paths: list[str]) -> list[str]:
     exe = chromium()
     if exe is None:
@@ -2730,11 +2736,9 @@ def main() -> int:
         p.write_text(text)
     print(f"briefs: {len(out)} files in {GEN}/")
     if not args.no_pdf:
-        # D-371: the release build prints every HTML page under docs/generated, so the committed dashboard output
-        # samples (docs/generated/outputs, written by app/scripts/build-outputs.ts --sample) are printed here too;
-        # R14 checks each PDF against its page and R16 its page limit.
-        samples = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / OUTPUT_SAMPLES).rglob("*.html"))
-        printed = print_pdfs(sorted(k for k in out if k.endswith(".html")) + samples)
+        # D-371: the release build prints every HTML page under docs/generated (pages_to_print); R14 checks each PDF
+        # against its page and R16 its page limit.
+        printed = print_pdfs(pages_to_print(out))
         print(f"PDF: {len(printed)} printed")
     return 0
 

@@ -22,8 +22,25 @@ CONFIG = yaml.safe_load((ROOT / "tools/rules/config.yaml").read_text())
 def test_ordered_list_markers_counted():
     html = ("<ol><li>a</li><li>b<ul><li>x</li></ul></li></ol><ul><li>y</li></ul>"
             '<ol start="9"><li>c</li><li>d</li></ol>')
-    assert bc.list_marker_digits(html) == ["1", "2", "9", "1", "0"]
-    assert bc.list_marker_digits("<ul><li>a</li></ul><p>12</p>") == []
+    assert bc.list_marker_digits(html) == (["1", "2", "9", "1", "0"], [])
+    assert bc.list_marker_digits("<ul><li>a</li></ul><p>12</p>") == ([], [])
+
+
+def test_unmodelled_list_numbering_fails_loudly(tmp_path):
+    for html, what in (('<ol type="a"><li>x</li></ol>', "type"), ("<ol reversed><li>x</li></ol>", "reversed"),
+                       ('<ol><li value="7">x</li></ol>', "value")):
+        assert any(what in u for u in bc.list_marker_digits(html)[1]), html
+        page = tmp_path / "docs/generated/x/memo.html"
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(html)
+        pdf = page.with_suffix(".pdf")
+        from pypdf import PdfWriter
+        w = PdfWriter()
+        w.add_blank_page(612, 792)
+        with pdf.open("wb") as fh:
+            w.write(fh)
+        probs = bc.check_pdf(tmp_path, pdf, {"docs/generated/x/memo.html": "x"}, {})
+        assert any("counts only plain" in p for p in probs), probs
 
 
 def test_every_output_sample_kind_has_a_limit_entry():
@@ -34,9 +51,12 @@ def test_every_output_sample_kind_has_a_limit_entry():
 
 
 def test_briefs_print_the_output_samples():
-    src = (ROOT / "pipeline/briefs.py").read_text()
-    assert 'OUTPUT_SAMPLES = f"{GEN}/outputs"' in src
-    assert "print_pdfs(sorted(k for k in out if k.endswith(\".html\")) + samples)" in src
+    sys.path.insert(0, str(ROOT))
+    from pipeline import briefs
+    pages = briefs.pages_to_print({"docs/generated/pa-adu/brief.html": "", "docs/generated/pa-adu/brief.md": ""})
+    samples = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "docs/generated/outputs").rglob("*.html"))
+    assert samples and set(samples) <= set(pages)
+    assert "docs/generated/pa-adu/brief.html" in pages and not any(p.endswith(".md") for p in pages)
 
 
 def _r16(tmp_path, monkeypatch, files: dict[str, int]):
