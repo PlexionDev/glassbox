@@ -250,11 +250,18 @@ export function restrictiveTowns(towns: ReadonlyArray<{ geoid: string; adu: { st
 
 /** The county parts that opt out under `setting`, for one seeded selection (`rng`, uniform on [0, 1)). `alreadyExcluded`
  *  are the municipalities a run already leaves out (the 7-digit places of --exclude-places, and the municipalities of
- *  reachExclusions rows): they cannot opt out again and are not in the base, so no place is counted twice. */
+ *  reachExclusions rows): they cannot opt out again and are not in the base, so no place is counted twice. `reach` is
+ *  the run's reach_population setting, passed so the combination with HB 2185's district reading is refused. */
 export function optOutExclusions(parts: MunicipalPart[], counties: CountyHomes, setting: OptOutSetting, rng: () => number,
-  alreadyExcluded: string[] = []): OptOutResult {
+  alreadyExcluded: string[] = [], reach: ReachSetting = "statewide"): OptOutResult {
   const none: OptOutResult = { rows: [], municipalities: [], reachedSfDetached: 0, targetSfDetached: 0, optedOutSfDetached: 0 };
   if (setting === "none") return none;
+  // Coordinator ruling (D-388): under HB 2185's district reading a non-qualifying municipality is only partly out, so it
+  // would be both partly reached and skipped by the opt-out (its reached share could never opt out, and its floor could
+  // not be told apart from the district share in the district split); the combination is refused.
+  if (typeof reach === "object" && "hb2185Homes" in reach && (reach.districtShare ?? 0) > 0) {
+    throw new Error("opt-out: not combined with HB 2185's district reading (districtShare above 0): its municipalities are only partly excluded, so they could neither opt out nor keep a floor without counting part of their lots twice, and the district split cannot hold two partial weights for one town");
+  }
   const { share, floor, restrictiveWeight: w, restrictive } = setting;
   if (!(share >= 0 && share <= 1)) throw new Error("opt-out: share must lie in [0, 1]");
   if (!(floor >= 0 && floor <= 1)) throw new Error("opt-out: floor must lie in [0, 1]");

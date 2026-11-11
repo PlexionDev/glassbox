@@ -11,10 +11,18 @@ version: lever-opt-out-v1
 # 21-29) could not be read, and nothing from portal.ct.gov is used (it has no recorded terms basis).
 # Not drawn: one set of opted-out municipalities per run (the run's own seeded stream), so the municipalities that opt
 # out are the same in every draw, the county reach stays one number per county (as D-381's reach does) and the district
-# split gives the districts inside them no share (coordinator ruling). The share is a user setting shown with its range
+# split gives the districts inside them only the floor share (coordinator rulings on D-388: per-run selection
+# accepted; the floor's homes stay with the opted-out towns' districts). The share is a user setting shown with its range
 # (ruling M11); the odds and the floor are fixed at the register's centrals and their ranges are run as full-run
 # sensitivities. Every result away from "no opt-out" carries the evidence label below.
 evidence_label: "assumption-driven: shows direction, not size"
+# Disclosure (register opt_out.disclosure.limit, extended by the coordinator's ruling on D-388): shown on screen and in
+# the limits beside every result away from "no opt-out", with the spread across the three selection seeds.
+disclosure: >-
+  How many towns opt out, and which, is assumed and set by the user; the result moves almost one for one with that
+  share. The range shown does not include which towns opt out: the towns are one seeded choice, and the spread across
+  three such choices is shown beside the result.
+selection_seeds: [f4_opt_out, f4_opt_out_2, f4_opt_out_3]
 settings:
   official: none
   values: [none, opt_out_no_floor, opt_out_with_floor]

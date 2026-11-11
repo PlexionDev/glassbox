@@ -140,8 +140,12 @@ async function blockCousubs(path: string, counties: string[]): Promise<Map<strin
 /** Per county holding one of the places, and chamber: district -> share of the county's 2020 population outside the
  *  places (outside) and inside them (inside). A place is a 7-digit place code (2020 blocks' place) or, D-381, a 10-digit
  *  county subdivision code (state + county + county subdivision; the blocks' county subdivision from BLOCK_COUSUB_FILE).
- *  With 7-digit places only, the map is not read and the shares are computed exactly as before. */
-export async function placeSplitShares(dir: string, exclude: { place: string; county: string }[], blockCousubFile = BLOCK_COUSUB_FILE): Promise<{ outside: PlaceShares; inside: PlaceShares }> {
+ *  With 7-digit places only, the map is not read and the shares are computed exactly as before.
+ *  D-388 (lever opt_out, floor clause): a 10-digit code may carry `weight` in (0, 1], the share of its population that
+ *  is excluded (1 minus the floor); its blocks count weight x pop inside and (1 minus weight) x pop outside, so an
+ *  opted-out town keeps the floor share of its districts' allocation. Weight 1 (the default) is the full exclusion,
+ *  computed exactly as before. */
+export async function placeSplitShares(dir: string, exclude: { place: string; county: string; weight?: number }[], blockCousubFile = BLOCK_COUSUB_FILE): Promise<{ outside: PlaceShares; inside: PlaceShares }> {
   const out: PlaceShares = { upper: new Map(), lower: new Map() };
   const ins: PlaceShares = { upper: new Map(), lower: new Map() };
   if (!exclude.length) return { outside: out, inside: ins };
@@ -153,6 +157,14 @@ export async function placeSplitShares(dir: string, exclude: { place: string; co
   }
   const places = new Set(exclude.filter((e) => e.place.length === 7).map((e) => e.place));
   const parts = new Set(exclude.filter((e) => e.place.length === 10).map((e) => e.place));
+  const partWeight = new Map<string, number>();
+  for (const e of exclude) {
+    if (e.weight === undefined) continue;
+    if (e.place.length !== 10) throw new Error(`district allocation: ${e.place}:${e.county}: a partial exclusion weight is for 10-digit county subdivision codes only`);
+    if (!(e.weight > 0 && e.weight <= 1)) throw new Error(`district allocation: ${e.place}:${e.county}: weight must lie in (0, 1]`);
+    if (partWeight.has(e.place) && partWeight.get(e.place) !== e.weight) throw new Error(`district allocation: ${e.place} is given two different weights`);
+    partWeight.set(e.place, e.weight);
+  }
   const cousubOf = parts.size ? await blockCousubs(blockCousubFile, counties.filter((c) => [...parts].some((p) => p.startsWith(c)))) : undefined;
   const file = await asyncBufferFromFile(`${dir}/districts/sld_block_assignment.parquet`);
   const meta = await parquetMetadataAsync(file);
@@ -171,13 +183,22 @@ export async function placeSplitShares(dir: string, exclude: { place: string; co
   }
   for (const c of counties) {
     for (const [target, keep] of [[out, false], [ins, true]] as const) {
-      const inside = (r: Row) => places.has(String(r.place ?? "")) || (cousubOf !== undefined && parts.has(`${r.county}${cousubOf.get(r.block) ?? ""}`));
+      // excluded share of a block: 1 in a place or a fully excluded part, the part's weight if partial, else 0
+      const excl = (r: Row): number => {
+        if (places.has(String(r.place ?? ""))) return 1;
+        if (cousubOf === undefined) return 0;
+        const code = `${r.county}${cousubOf.get(r.block) ?? ""}`;
+        return parts.has(code) ? (partWeight.get(code) ?? 1) : 0;
+      };
       if (cousubOf) for (const r of rows) if (r.county === c && [...parts].some((p) => p.startsWith(c)) && !cousubOf.has(r.block)) throw new Error(`district allocation: block ${r.block} is not in ${blockCousubFile}`);
-      const sel = rows.filter((r) => r.county === c && inside(r) === keep);
-      const tot = sel.reduce((a, r) => a + Number(r.pop), 0);
+      // population counted on this side: the whole block when it lies wholly on it (as before), the weighted part if partial
+      const side = (r: Row): number => { const w = excl(r); return keep ? w : 1 - w; };
+      const sel = rows.filter((r) => r.county === c && side(r) > 0);
+      const popOf = (r: Row): number => { const f = side(r); return f === 1 ? Number(r.pop) : Number(r.pop) * f; };
+      const tot = sel.reduce((a, r) => a + popOf(r), 0);
       for (const [ch, col] of [["upper", "sldu_district"], ["lower", "sldl_district"]] as const) {
         const m = new Map<string, number>();
-        for (const r of sel) { const d = r[col]; if (d && d !== "ZZZ") m.set(d, (m.get(d) ?? 0) + Number(r.pop)); }
+        for (const r of sel) { const d = r[col]; if (d && d !== "ZZZ") m.set(d, (m.get(d) ?? 0) + popOf(r)); }
         for (const [d, p] of m) m.set(d, tot > 0 ? p / tot : 0);
         target[ch].set(c, m);
       }

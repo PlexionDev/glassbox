@@ -202,13 +202,18 @@ test("bad settings are refused", () => {
 });
 
 test("assumptions/levers/opt_out.yaml validates and its values equal the register's centrals and ranges", () => {
+  const reg0 = (parse(readFileSync("levers/f4/levers_f4.yaml", "utf8")) as { levers: { id: string; disclosure: { limit: string }; inputs: { id: string; central: number; range: number[] }[]; user_settings: { id: string; range: number[] }[] }[] })
+    .levers.find((l) => l.id === "opt_out")!;
   const file = parse(readFileSync("assumptions/levers/opt_out.yaml", "utf8")) as AssumptionFile & {
     evidence_label: string; settings: { official: string; user_settings: { id: string; central: number; range: number[] }[]; sensitivities: { id: string; central: number; range: number[] }[] } };
   assert.deepEqual(validateAssumptions(file, "opt_out.yaml"), []);
   assert.equal(file.evidence_label, "assumption-driven: shows direction, not size");
+  const f2 = file as unknown as { disclosure: string; selection_seeds: string[] };
+  assert.ok(f2.disclosure.startsWith(reg0.disclosure.limit), "the register's disclosure comes first");
+  assert.ok(f2.disclosure.includes("does not include which towns opt out"));
+  assert.equal(f2.selection_seeds.length, 3);
   assert.equal(file.settings.official, "none");
-  const reg = (parse(readFileSync("levers/f4/levers_f4.yaml", "utf8")) as { levers: { id: string; inputs: { id: string; central: number; range: number[] }[]; user_settings: { id: string; range: number[] }[] }[] })
-    .levers.find((l) => l.id === "opt_out")!;
+  const reg = reg0;
   assert.deepEqual(file.parameters.map((p) => p.id).sort(), reg.inputs.map((i) => i.id).sort());
   const ranged = [...file.settings.user_settings, ...file.settings.sensitivities];
   for (const i of reg.inputs) {
@@ -236,4 +241,61 @@ test("district split: districts wholly inside opted-out municipalities get no sh
   const today = await placeSplitShares("data/processed", SB1346);
   assert.deepEqual(outside.lower.get("42003"), today.outside.lower.get("42003"));
   assert.deepEqual(outside.upper.get("42101"), today.outside.upper.get("42101"));
+});
+
+test("HB 2185's district reading (districtShare above 0) is refused with an opt-out; other reach settings are not", () => {
+  assert.throws(() => optOutExclusions(parts, counties, opt(0.25), makeRng(1), [], { hb2185Homes: 2, districtShare: 0.5 }), /district reading/);
+  assert.doesNotThrow(() => optOutExclusions(parts, counties, opt(0.25), makeRng(1), [], { hb2185Homes: 2, districtShare: 0 }));
+  assert.doesNotThrow(() => optOutExclusions(parts, counties, opt(0.25), makeRng(1), [], { minPopulation: 5000 }));
+  assert.deepEqual(optOutExclusions(parts, counties, "none", makeRng(1), [], { hb2185Homes: 2, districtShare: 0.5 }).rows, []);
+});
+
+test("district split with a floor: an opted-out town keeps the floor share of its districts' allocation (coordinator ruling 2)", { skip: !existsSync(BLOCKS) && "no block assignment" }, async () => {
+  const two = ["4201705616", "4201736192"]; // Bensalem township and Hulmeville borough, Bucks County; lower district 018 lies wholly in them
+  const at = (w?: number) => placeSplitShares("data/processed", [...SB1346, ...two.map((place) => ({ place, county: "42017", ...(w === undefined ? {} : { weight: w }) }))]);
+  // Floor 0 (weight 1) is today's full exclusion, bit for bit.
+  const full = await at();
+  assert.deepEqual(await at(1), full);
+  // No opt-out: a weight so small that 1 minus it is 1 in floating point leaves the county's whole-population shares.
+  const none = await at(Number.MIN_VALUE);
+  const sb = await placeSplitShares("data/processed", SB1346);
+  const outsideDistrict = [...none.outside.lower.get("42017")!.keys()].find((d) => d !== "018" && !(full.inside.lower.get("42017")!.get(d)! > 0))!;
+  assert.ok(outsideDistrict);
+  for (const f of [0.1, 0.2, 0.5]) {
+    const s = await at(1 - f);
+    const o = s.outside.lower.get("42017")!;
+    // Relative to a district wholly outside the towns, district 018 gets f times its share without opt-out.
+    const got = o.get("018")! / o.get(outsideDistrict)!;
+    const want = f * none.outside.lower.get("42017")!.get("018")! / none.outside.lower.get("42017")!.get(outsideDistrict)!;
+    assert.ok(Math.abs(got / want - 1) < 1e-12, `floor ${f}: ${got} against ${want}`);
+    const total = (m?: Map<string, number>) => [...(m?.values() ?? [])].reduce((a, b) => a + b, 0);
+    assert.ok(Math.abs(total(o) - 1) < 1e-9 && Math.abs(total(s.inside.lower.get("42017")) - 1) < 1e-9);
+    // Philadelphia's and Pittsburgh's shares are unchanged.
+    for (const ch of ["upper", "lower"] as const) for (const c of ["42003", "42101"]) {
+      assert.deepEqual(s.outside[ch].get(c), sb.outside[ch].get(c));
+      assert.deepEqual(s.inside[ch].get(c), sb.inside[ch].get(c));
+    }
+  }
+  assert.equal(full.outside.lower.get("42017")!.get("018") ?? 0, 0);
+  // Two weights in one county: the inside shares are the towns' own, weighted by weight x 2020 population.
+  const popOf = (g: string) => parts.find((p) => p.geoid === g)!.pop2020;
+  // Northampton and Middletown townships, Bucks County: both have population in lower district 142.
+  const [b, h] = ["4201754688", "4201749120"];
+  const inB = (await placeSplitShares("data/processed", [{ place: b!, county: "42017" }])).inside.lower.get("42017")!;
+  const inH = (await placeSplitShares("data/processed", [{ place: h!, county: "42017" }])).inside.lower.get("42017")!;
+  const [w1, w2] = [0.9, 0.3];
+  const mixed = (await placeSplitShares("data/processed", [{ place: b!, county: "42017", weight: w1 }, { place: h!, county: "42017", weight: w2 }])).inside.lower.get("42017")!;
+  const den = w1 * popOf(b!) + w2 * popOf(h!);
+  for (const d of new Set([...inB.keys(), ...inH.keys()])) {
+    const want = (w1 * popOf(b!) * (inB.get(d) ?? 0) + w2 * popOf(h!) * (inH.get(d) ?? 0)) / den;
+    assert.ok(Math.abs((mixed.get(d) ?? 0) - want) < 1e-12, `inside share of ${d}`);
+    assert.ok(want > 0);
+  }
+});
+
+test("partial district weights are refused on 7-digit places, outside (0, 1], or twice with different values", async () => {
+  await assert.rejects(placeSplitShares("data/processed", [{ place: "4260000", county: "42101", weight: 0.5 }]), /10-digit/);
+  await assert.rejects(placeSplitShares("data/processed", [{ place: "4201705616", county: "42017", weight: 0 }]), /\(0, 1\]/);
+  await assert.rejects(placeSplitShares("data/processed", [{ place: "4201705616", county: "42017", weight: 1.2 }]), /\(0, 1\]/);
+  await assert.rejects(placeSplitShares("data/processed", [{ place: "4201705616", county: "42017", weight: 0.5 }, { place: "4201705616", county: "42017", weight: 0.4 }]), /two different weights/);
 });
