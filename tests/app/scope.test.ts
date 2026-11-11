@@ -1,12 +1,11 @@
 // Map and scoping (docs/GLASSBOX-DASHBOARD-SPEC.md Section 4, Phase D): selecting a county or district changes every
 // panel's source; map, ranked and place rows are read as stored with their source; "not available" never becomes a number.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { parseAnswers } from "../../app/lib/answers.ts";
 import { loadBundle, type BundleReader } from "../../app/lib/loader.ts";
-import { funnelFor, type NextFunnelFile } from "../../app/lib/funnel.ts";
 import {
   areaCsv, classify, formatShare, nhAreaRows, paAreaRows, panelSources, rankRows, searchPlaces, stateRows, E191_NOTE,
   type HeroFile, type PanelSources, type Place,
@@ -24,7 +23,6 @@ const ROOT = join(import.meta.dirname, "..", "..");
 const PUB = join(ROOT, "app", "public");
 const read = (p: string) => JSON.parse(readFileSync(join(PUB, p), "utf8"));
 const w = read("bundles/pa/workspace.json") as WorkspaceFile;
-const nf = read("bundles/pa/next_funnel.json") as NextFunnelFile;
 const hero = read("bundles/hero.json") as HeroFile;
 const pa = parseAnswers(read("bundles/pa/answers.json"));
 const nh = parseAnswers(read("bundles/nh/answers.json"));
@@ -34,10 +32,7 @@ const fileReader = (dir: string): BundleReader => ({
 } as unknown as BundleReader);
 
 const PANELS: (keyof PanelSources)[] = ["timeline", "results", "funnel", "levers", "outputs", "map"];
-const srcFor = (geo: Geo, policy: "hb2186" | "current" = "hb2186") => {
-  const f = funnelFor(nf, geo, policy);
-  return panelSources("PA", geo, policy, "typical", { funnelPtr: f.ok ? f.block.ptr : null });
-};
+const srcFor = (geo: Geo, policy: "hb2186" | "current" = "hb2186") => panelSources("PA", geo, policy, "typical");
 
 test("selecting a county or district changes every panel's source path", () => {
   const state = srcFor({ kind: "state", id: null });
@@ -49,17 +44,19 @@ test("selecting a county or district changes every panel's source path", () => {
     const all = [state[p], county[p], house[p], senate[p], county2[p]];
     assert.equal(new Set(all).size, all.length, `${p}: every scope reads its own source (${all.join(" | ")})`);
   }
-  // every county panel names the county; every district panel names the district (the funnel says why it has none)
+  // every county panel names the county; every district panel names the district (D-395: the funnel reads the area's own files)
   for (const p of PANELS.filter((x) => x !== "map")) assert.match(county[p], /42003/, p);
   for (const p of PANELS.filter((x) => x !== "map")) assert.match(house[p], /house\/101|house 101/, p);
-  assert.match(house.funnel, /^not available/);
-  assert.match(county.funnel, /next_funnel\.json#\/results\/.+\/counties\/42003$/);
+  assert.equal(house.funnel, "bundles/pa/funnel_geo/house/101.json and bundles/pa/pencils/house/101.json");
+  assert.equal(county.funnel, "bundles/pa/funnel_geo/county/42003.json and bundles/pa/pencils/county/42003.json");
+  assert.equal(state.funnel, "bundles/pa/funnel_geo/state/42.json and bundles/pa/pencils/state/42.json");
+  for (const x of [state, county, house, senate, county2]) for (const f of x.funnel.split(" and ")) assert.ok(existsSync(join(ROOT, "app", "public", f)), f);
   // the result source points at a real cite holding the figure the panel shows
   const ptr = county.results.split("#")[1]!;
   assert.deepEqual(triple(pointerGet(w, ptr)), triple(w.counties["42003"]!.policy.hb2186!.added_five_year.typical!));
   // New Hampshire: a district changes every panel too
-  const nhState = panelSources("NH", { kind: "state", id: null }, "middle", "typical", { funnelPtr: null, nhChoiceIndex: 1 });
-  const nhHouse = panelSources("NH", { kind: "house", id: "101" }, "middle", "typical", { funnelPtr: null, nhChoiceIndex: 1 });
+  const nhState = panelSources("NH", { kind: "state", id: null }, "middle", "typical", { nhChoiceIndex: 1 });
+  const nhHouse = panelSources("NH", { kind: "house", id: "101" }, "middle", "typical", { nhChoiceIndex: 1 });
   for (const p of PANELS) assert.notEqual(nhState[p], nhHouse[p], p);
 });
 

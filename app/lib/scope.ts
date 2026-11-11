@@ -236,7 +236,7 @@ export function searchPlaces(all: Place[], query: string): Place[] {
  * scopes every panel). Shown on screen under each panel and tested (tests/app/scope.test.ts).
  */
 export interface PanelSources { timeline: string; results: string; funnel: string; levers: string; outputs: string; map: string }
-export function panelSources(state: StateAbbr, geo: Geo, policy: PolicyId, economy: Economy, opts: { funnelPtr: string | null; nhChoiceIndex?: number } = { funnelPtr: null }): PanelSources {
+export function panelSources(state: StateAbbr, geo: Geo, policy: PolicyId, economy: Economy, opts: { nhChoiceIndex?: number } = {}): PanelSources {
   if (state === "NH") {
     const ci = opts.nhChoiceIndex ?? -1;
     const district = geo.kind === "house" || geo.kind === "senate";
@@ -245,7 +245,7 @@ export function panelSources(state: StateAbbr, geo: Geo, policy: PolicyId, econo
     return {
       timeline: `${NOT_AVAILABLE}: no permit history extract or yearly fields are committed for New Hampshire (${district ? `${geo.kind} district ${geo.id}` : "state"})`,
       results,
-      funnel: `${NOT_AVAILABLE}: the eligible-lot stack is built for Pennsylvania only (${district ? `${geo.kind} district ${geo.id}` : "New Hampshire"})`,
+      funnel: `${NOT_AVAILABLE}: the funnel files are built for Pennsylvania only (${district ? `${geo.kind} district ${geo.id}` : "New Hampshire"})`,
       levers: policy === "current" ? `${base} (current law)` : results,
       outputs: `${results} (figures for download)`,
       map: district ? `bundles/nh/districts/draws.json#/districts/${geo.kind}, ${base} outlined` : "bundles/hero.json#/baselines (New Hampshire in scope)",
@@ -260,7 +260,7 @@ export function panelSources(state: StateAbbr, geo: Geo, policy: PolicyId, econo
   return {
     timeline: `bundles/pa/history.json#${hist} and ${PA_WS}${curPath}`,
     results,
-    funnel: opts.funnelPtr ? `bundles/pa/next_funnel.json#${opts.funnelPtr}` : `${NOT_AVAILABLE}: the eligible-lot stack has no figures for ${geo.kind === "state" ? "the state" : `${geo.kind} ${geo.id}`} under this choice`,
+    funnel: `bundles/pa/funnel_geo/${place}.json and bundles/pa/pencils/${place}.json`,
     levers: policy === "current" ? `${PA_WS}${base}/current` : `${PA_WS}${base}/policy/${ptrKey(policy)}`,
     outputs: `bundles/pa/places/${place}.json and ${results}`,
     map: geo.kind === "state" ? `${PA_WS}/counties (Pennsylvania in scope)` : `${PA_WS}${geo.kind === "county" ? "/counties" : `/districts/${geo.kind}`}, ${PA_WS}${base} outlined`,

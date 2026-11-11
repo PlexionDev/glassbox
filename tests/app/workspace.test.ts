@@ -8,7 +8,7 @@ import { parseAnswers } from "../../app/lib/answers.ts";
 import { forecastFor, historyFor, parseView, triple, viewQuery, yearTotal, type HistoryFile, type WorkspaceFile } from "../../app/lib/workspace.ts";
 import { createHash } from "node:crypto";
 import { yearlyText, type YearlyBlockFile } from "../../app/scripts/build-workspace.ts";
-import { funnelFor, judgmentFor, judgmentScope, stages, type NextFunnelFile } from "../../app/lib/funnel.ts";
+import type { NextFunnelFile } from "../../app/lib/funnel.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PA = join(ROOT, "app", "public", "bundles", "pa");
@@ -104,43 +104,17 @@ test("workspace extract equals what the builder writes from the published run fi
   assert.deepEqual(buildWorkspace(process.env.GLASSBOX_FREEZE3_OUTPUTS!), w);
 });
 
-test("next-version funnel: copied from the Part A output; null steps stay null; districts and current law say why", async () => {
+test("next-version funnel extract: copied from the Part A output; the screen reads the freeze-5 files only (D-395)", async () => {
   const { buildNextFunnel, NEXT_FUNNEL_LABEL } = await import("../../app/scripts/build-next-funnel.ts");
   const f = JSON.parse(readFileSync(join(PA, "next_funnel.json"), "utf8")) as NextFunnelFile;
   assert.deepEqual(buildNextFunnel(), f, "the committed extract equals a rebuild from validation/parta/next_version/funnel_pa.json");
   assert.equal(f.label, "next version, not validated (E-185 deferred: no independent reviewer; cannot pass by construction)");
   assert.equal(f.label, NEXT_FUNNEL_LABEL);
-  for (const id of ["hb2186", "sb1346", "hb2185"]) {
-    const pick = funnelFor(f, { kind: "state", id: null }, id as "hb2186");
-    assert.ok(pick.ok);
-    const st = stages(pick.block);
-    assert.deepEqual(st.map((s) => s.level), ["L0", "L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8"]);
-    for (const s of st) {
-      assert.ok(s.count && s.count.p10 <= s.count.p50 && s.count.p50 <= s.count.p90, `${id} ${s.level}`);
-      if (s.index > 0) { assert.ok(s.step, `${id} ${s.level} has its step`); assert.ok(s.step!.label && s.step!.source && s.step!.status); }
-    }
-    for (const k of [4, 5, 8]) {
-      const step = st[k]!.step!;
-      assert.equal(step.status, "not available");
-      assert.equal(step.removed, null, `${id} step ${k}: unknown, not zero`);
-      assert.equal(step.standalone, null);
-    }
-    assert.ok(funnelFor(f, { kind: "county", id: "42003" }, id as "hb2186").ok);
-  }
-  assert.equal(funnelFor(f, { kind: "house", id: "101" }, "hb2186").ok, false);
-  assert.equal(funnelFor(f, { kind: "state", id: null }, "current").ok, false);
-  const r = judgmentFor(f.judgment.find((j) => j.key === "yard_side_ft")!, "hb2186");
-  assert.ok("none" in r && /no effect in this build/.test(r.none));
-  const rt = judgmentFor(f.judgment.find((j) => j.key === "r_t_adu")!, "hb2186");
-  assert.ok(!("none" in rt) && typeof rt.central === "number");
-  // the screen never turns a missing count into 0 and shows the label as stored (the legacy card since D-392; the
-  // freeze-5 card neither)
-  const src = readFileSync(join(ROOT, "app", "src", "components", "workspace", "FunnelLegacy.tsx"), "utf8");
-  assert.doesNotMatch(src, /\?\?\s*0\b/, "no missing count falls back to 0");
-  assert.doesNotMatch(readFileSync(join(ROOT, "app", "src", "components", "workspace", "Funnel.tsx"), "utf8"), /\?\?\s*0\b/, "no missing count falls back to 0 (freeze-5 card)");
-  assert.match(src, /not available/);
-  assert.match(src, /f\.label/);
-  assert.match(src, /These stay the official figures/);
+  // D-395: the legacy card and the next_funnel.json load are gone; the freeze-5 card never turns a missing count into 0
+  const dir = join(ROOT, "app", "src", "components", "workspace");
+  assert.ok(!readdirSync(dir).includes("FunnelLegacy.tsx"));
+  for (const f of readdirSync(dir)) assert.doesNotMatch(readFileSync(join(dir, f), "utf8"), /next_funnel|FunnelLegacy|funnelFor/, f);
+  assert.doesNotMatch(readFileSync(join(dir, "Funnel.tsx"), "utf8"), /\?\?\s*0\b/, "no missing count falls back to 0 (freeze-5 card)");
 });
 
 test("workspace source: no en or em dashes, no banned words, no parcel layer, builder view hidden", () => {
@@ -156,33 +130,11 @@ test("workspace source: no en or em dashes, no banned words, no parcel layer, bu
   }
 });
 
-test("D-320 follow-up: judgment sensitivity is statewide only, so a county labels it statewide and never as the county's", () => {
+test("D-320 follow-up: the Part A output registers judgment sensitivity for the state only", () => {
   const src = JSON.parse(readFileSync(join(ROOT, "validation", "parta", "next_version", "funnel_pa.json"), "utf8")) as {
     s1: Record<string, Record<string, unknown>>; results: Record<string, { counties: Record<string, Record<string, unknown>> }>;
   };
-  // the Part A output registers S1 for the state only: no county block and no judgment value carries county results
+  // no county block and no judgment value carries county results (the legacy card that labelled them is removed, D-395)
   for (const r of Object.values(src.results)) for (const c of Object.values(r.counties)) assert.equal("s1" in c, false);
   for (const v of Object.values(src.s1)) assert.equal(Object.keys(v).some((k) => /count/i.test(k)), false);
-  const f = JSON.parse(readFileSync(join(PA, "next_funnel.json"), "utf8")) as NextFunnelFile;
-  assert.equal(judgmentScope(f, { kind: "state", id: null }).statewide, false);
-  const c = judgmentScope(f, { kind: "county", id: "42003" });
-  assert.equal(c.statewide, true);
-  // Phase F (D-350): the same labels in plain words (the stack's L8 is "the last step"; the code stays in the sources view)
-  assert.match(c.heading, /^statewide sensitivity \(lots left after the last step, for Pennsylvania\)$/);
-  assert.match(c.column, /Statewide median of lots left after the last step, for Pennsylvania/);
-  assert.match(c.note ?? "", /not comparable with the county's lots left after the last step/);
-  // the figures in the table are the state's, of another size than the county's own L8
-  const l8 = (geo: { kind: "county" | "state"; id: string | null }) => {
-    const p = funnelFor(f, geo, "hb2186");
-    assert.ok(p.ok);
-    return stages(p.block).at(-1)!.count!.p50;
-  };
-  const countyL8 = l8({ kind: "county", id: "42003" }), stateL8 = l8({ kind: "state", id: null });
-  const central = judgmentFor(f.judgment.find((j) => j.key === "r_t_adu")!, "hb2186") as { central: number };
-  assert.ok(Math.abs(central.central - stateL8) < Math.abs(central.central - countyL8));
-  // the screen uses the scope's labels
-  const ui = readFileSync(join(ROOT, "app", "src", "components", "workspace", "FunnelLegacy.tsx"), "utf8");
-  assert.match(ui, /judgmentScope\(f, geo\)/);
-  assert.match(ui, /\{scope\.column\}/);
-  assert.match(ui, /scope\.note/);
 });

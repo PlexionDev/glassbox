@@ -92,31 +92,14 @@ html { scroll-padding-top: 150px; }
 .ws-table th, .ws-table td { border-bottom: 1px solid var(--hero-line); padding: 3px 8px; text-align: right; }
 .ws-table th[scope="row"] { text-align: left; }
 
-/* Funnel: official figures beside the next-version eligible-lot stack */
+/* Funnel headings and shared figure styles */
 .ws-h3 { font-size: 15px; margin: 0 0 6px; }
-.ws-funnel-cols { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2.2fr); gap: 16px; margin-top: 8px; }
-.ws-funnel-col { border: 1px solid var(--hero-line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
-.ws-funnel-next { border-style: dashed; border-color: var(--ws-next-line); background: var(--ws-next-bg); }
 .ws-badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 3px 10px; margin: 0 0 10px; }
 .ws-badge-official { background: var(--hero-badge-high-bg); color: var(--hero-badge-high-fg); }
-.ws-badge-next { background: var(--hero-badge-medium-bg); color: var(--hero-badge-medium-fg); }
 .ws-dl-tight { font-size: 13.5px; gap: 4px 10px; }
 .ws-range { color: var(--hero-muted); font-size: 0.92em; }
-.ws-stages { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
 .ws-stage { display: grid; gap: 4px; }
-.ws-stage-head { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; font-size: 14px; }
-.ws-stage-id { font-family: var(--hero-font-mono, monospace); font-size: 12px; font-weight: 700; color: var(--hero-ink-soft); }
-.ws-stage-name { color: var(--hero-ink); }
-.ws-stage-count { text-align: right; white-space: nowrap; }
-.ws-stage-track { display: block; height: 8px; border-radius: 999px; background: var(--ws-gap); margin-left: 42px; overflow: hidden; }
 .ws-stage-bar { display: block; height: 100%; border-radius: 999px; background: var(--ws-next-bar); }
-.ws-st-na .ws-stage-bar { background: var(--ws-next-bar-na); }
-.ws-st-na .ws-stage-name::after { content: " (not available)"; color: var(--hero-muted); font-style: italic; }
-.ws-st-part .ws-stage-name::after { content: " (partial)"; color: var(--hero-muted); }
-.ws-stage-more { margin-left: 42px; font-size: 12.5px; color: var(--hero-ink-soft); }
-.ws-stage-more summary { cursor: pointer; }
-.ws-stage-more .ws-dl { margin-top: 6px; }
-.ws-judgment td, .ws-judgment th { text-align: left; vertical-align: top; }
 .mono { font-family: var(--hero-font-mono, monospace); font-size: 12px; }
 
 /* Map, place list and ranked list (Phase D) */
@@ -175,12 +158,8 @@ html { scroll-padding-top: 150px; }
   .ws-map { height: 320px; }
   .ws-card { padding: 14px 12px; }
   .ws-rank-wrap { max-height: 420px; }
-  .ws-funnel-cols { grid-template-columns: minmax(0, 1fr); }
-  .ws-funnel-col table { display: block; max-width: 100%; overflow-x: auto; }
   .ws-dl { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); }
   .ws-dl dd, .ws-dl dt { min-width: 0; overflow-wrap: anywhere; }
-  .ws-stage-head { grid-template-columns: 34px minmax(0, 1fr); }
-  .ws-stage-count { grid-column: 2; text-align: left; white-space: normal; }
   .ws-field, .ws-field select, .ws-field-wide select { min-width: 0; width: 100%; }
   .ws-field { flex: 1 1 140px; }
 }
@@ -225,12 +204,6 @@ html { scroll-padding-top: 150px; }
 .ws-chip-later { background: var(--hero-badge-medium-bg); color: var(--hero-badge-medium-fg); }
 .ws-results { display: grid; gap: 14px; }
 .ws-res-block { border-top: 1px solid var(--hero-line); padding-top: 10px; }
-.ws-funnel4 { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
-.ws-f4 { display: grid; gap: 3px; border: 1px solid var(--hero-line); border-radius: 12px; padding: 10px; }
-.ws-f4-na { background: var(--ws-gap); }
-.ws-f4-label { font-weight: 700; }
-.ws-f4-plain { font-size: 13px; color: var(--hero-muted); }
-.ws-f4-num { font-size: 15px; }
 .ws-story { margin: 0; padding-left: 20px; line-height: 1.5; }
 .ws-chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .ws-chart { margin: 0; }

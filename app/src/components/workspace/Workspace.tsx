@@ -8,7 +8,7 @@
  * carries its exact source on hover. Internal codes are put in plain words on screen and kept in the sources view.
  * The whole view, lever settings included, is kept in the address (shareable).
  * Pennsylvania: every figure comes from app/public/bundles/pa (answers.json through the app's reader; history.json,
- * workspace.json, next_funnel.json and levers.json, checked by the Rules Gate's number check). A changed lever is "your
+ * workspace.json, funnel_geo, pencils and levers.json, checked by the Rules Gate's number check). A changed lever is "your
  * assumptions" everywhere it shows, with one click back to official (lib/levers.ts). New Hampshire, where its outputs
  * exist: the state's figures from its answer bundle (parseAnswers) and its districts' from its district bundle
  * (loadBundle); the rest reads "not available". The national view reads app/public/bundles/hero.json. Accuracy rows
@@ -28,7 +28,6 @@ import {
   GEO_KINDS, POLICIES_BY_STATE, citeSource, forecastFor, geoName, historyFor, parseView, plainText, triple, viewQuery,
   type Cite, type Geo, type GeoKind, type HistoryFile, type PolicyId, type Q, type View, type WorkspaceFile,
 } from "../../../lib/workspace.ts";
-import { funnelFor, type NextFunnelFile } from "../../../lib/funnel.ts";
 import { leversQuery, overlayWorkspace, parseLevers, resolveLevers, resultLabel, type LeversFile, type Resolved, type Settings } from "../../../lib/levers.ts";
 import { MEDIANS_NOTE, answerLine, confidencePlain, workspaceCaveats } from "../../../lib/results.ts";
 import { bustCoverage, lowerEstimates, parseDisplayFigures, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
@@ -81,7 +80,6 @@ export function Workspace() {
   const nhA = useAnswers("nh");
   const [hist, setHist] = useState<HistoryFile | null>(null);
   const [ws, setWs] = useState<WorkspaceFile | null>(null);
-  const [nf, setNf] = useState<NextFunnelFile | null>(null);
   const [lv, setLv] = useState<LeversFile | null>(null);
   const [acc, setAcc] = useState<AccuracyFile | null>(null);
   const [geo, setGeo] = useState<WsGeo | null>(null);
@@ -99,7 +97,6 @@ export function Workspace() {
     const fail = (e: unknown) => setErr(String(e));
     r.json("history.json").then((x) => setHist(x as HistoryFile)).catch(fail);
     r.json("workspace.json").then((x) => setWs(x as WorkspaceFile)).catch(fail);
-    r.json("next_funnel.json").then((x) => setNf(x as NextFunnelFile)).catch(fail);
     r.json("levers.json").then((x) => setLv(x as LeversFile)).catch(fail);
     fetchReader(`${BASE}bundles`).json("accuracy.json").then((x) => setAcc(x as AccuracyFile)).catch(fail);
     fetchReader(`${BASE}bundles`).json("hero.json").then((x) => setHero(x as HeroFile)).catch(fail);
@@ -149,7 +146,7 @@ export function Workspace() {
   const f5 = useF5(rawView.state === "PA" ? rawView.geo : null);
 
   if (err) return <main className="ws"><p role="alert" className="ws-note">The workspace could not load its files: {err}</p></main>;
-  if (!pa.answers || !nhA.answers || !answers || !hist || !ws || !geo || !nf || !hero || !nhB || !lv || !acc) return <main className="ws"><p aria-live="polite" className="ws-note">Loading the workspace.</p></main>;
+  if (!pa.answers || !nhA.answers || !answers || !hist || !ws || !geo || !hero || !nhB || !lv || !acc) return <main className="ws"><p aria-live="polite" className="ws-note">Loading the workspace.</p></main>;
 
   const nh = nhA.answers;
   const places: Place[] = [{ kind: "state", id: null, name: st === "PA" ? "Pennsylvania" : "New Hampshire", kindLabel: "State" }];
@@ -172,8 +169,7 @@ export function Workspace() {
     : view.geo.kind === "state" ? "New Hampshire" : districtNames[`nh-${view.geo.kind}:${view.geo.id}`] ?? `District ${view.geo.id}`;
   const kindLabel = GEO_KINDS.find((g) => g.id === view.geo.kind)!;
   const nhChoiceIndex = choice ? nh.choices.findIndex((c) => c.id === choice.id) : -1;
-  const funnelPick = st === "PA" ? funnelFor(nf, view.geo, view.policy) : null;
-  const src = panelSources(st, view.geo, view.policy, view.economy, { funnelPtr: funnelPick?.ok ? funnelPick.block.ptr : null, nhChoiceIndex });
+  const src = panelSources(st, view.geo, view.policy, view.economy, { nhChoiceIndex });
 
   // ------------------------------------------------ levers (Phase F): official, or your assumptions
   const resolved: Resolved = st === "PA" ? resolveLevers(lv, view.policy, user) : { kind: "official" };
@@ -461,16 +457,14 @@ export function Workspace() {
         </section>
 
         <section className="ws-card ws-funnel" aria-labelledby="ws-fun-title">
-          <h2 id="ws-fun-title" className="ws-h2">{f5.state === "ready" ? "Funnel: homes the bill allows to homes likely built" : "Funnel: eligible lots to likely built"}</h2>
+          <h2 id="ws-fun-title" className="ws-h2">Funnel: homes the bill allows to homes likely built</h2>
           {st === "PA" ? <>
-            <Funnel f5={f5} f={nf} w={ws} wYours={wsE} runKey={runKey} yours={yours} geo={view.geo} policy={view.policy} policyLabel={policyLabel} areaName={name}
-              eligibleLots={view.geo.kind === "county" && view.geo.id ? ws.counties[view.geo.id]?.eligible_lots ?? null : null}
-              eligibleState={view.geo.kind === "state" ? (() => { const s = choice?.math.steps.find((x) => /^eligible_lots\b/.test(x.source ?? "")); return s ? { label: s.label, value: s.value, source: s.source ?? "" } : null; })() : null}
+            <Funnel f5={f5} w={ws} wYours={wsE} runKey={runKey} yours={yours} geo={view.geo} policy={view.policy} areaName={name}
               addedFive={forecastFor(ws, view.geo, view.policy, "typical")?.addedFive ?? null}
               addedFiveYours={runKey ? forecastFor(wsE, view.geo, view.policy, "typical")?.addedFive ?? null : null} />
             {view.economy !== "typical" && <p className="ws-note">The funnel is shown for the typical economy, whatever the economy chosen above.</p>}
-          </> : <p className="ws-note">Funnel: {NOT_AVAILABLE} for New Hampshire (the eligible-lot stack is built for Pennsylvania only).</p>}
-          {f5.state !== "ready" && <PanelSources panel="funnel" lines={[read(src.funnel)]} codes={["D-319", "E-185"]} />}
+          </> : <p className="ws-note">Funnel: {NOT_AVAILABLE} for New Hampshire (the funnel files are built for Pennsylvania only).</p>}
+          <PanelSources panel="funnel" lines={[read(src.funnel)]} />
         </section>
 
         <section className="ws-card ws-outputs" aria-labelledby="ws-out-title">

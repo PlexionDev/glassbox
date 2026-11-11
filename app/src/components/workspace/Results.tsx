@@ -9,7 +9,7 @@
 import { ECONOMY_LABEL, type AnswersFile, type Choice, type Economy } from "../../../lib/answers.ts";
 import { MECHANISM, MECHANISM_LABEL, ROLE_LABEL, accuracyFor, caseName, type AccuracyFile, type AccuracyRow } from "../../../lib/accuracy.ts";
 import { plainCodes } from "../../../lib/plain.ts";
-import { MIDDLE_WHY_NOTE, funnelStages, lensItems, storyLines, type ResultKind } from "../../../lib/results.ts";
+import { MIDDLE_WHY_NOTE, lensItems, storyLines, type ResultKind } from "../../../lib/results.ts";
 import { formatCount } from "../../../lib/stats.ts";
 import { citeSource, series, triple, type ForecastSeries, type Q, type WorkspaceFile } from "../../../lib/workspace.ts";
 import { BandChart, RangeRows, Tornado } from "./Charts.tsx";
@@ -26,14 +26,13 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
   byEconomy: { economy: Economy; q: Q | null; src: string; note?: string }[];
   compare: CompareSide[]; compareOptions: { id: string; label: string }[]; compareId: string; onCompare: (id: string) => void;
   accuracy: AccuracyFile; district: boolean; scopeNote: string | null;
-  /** The freeze-5 funnel and lenses for the area in scope (D-392); null while their bundles are absent from the build. */
+  /** The freeze-5 funnel and lenses for the area in scope (D-392); null outside Pennsylvania or while the area's files load. */
   f5?: { funnel: FunnelViewPick; lens: LensPick | null } | null;
 }) {
   const yours = kind !== "official";
   const tag = yours ? " (your assumptions)" : "";
   const src = (c: Parameters<typeof citeSource>[1]) => (w && c ? citeSource(w, c) : "");
   const added = triple(forecast?.addedFive ?? null);
-  const stages = funnelStages({ lots, built: { q: added, src: src(forecast?.addedFive ?? null) }, policy: policyLabel, district, mechanism: choice?.mechanism ?? null });
   const allowed = f5?.funnel.ok ? f5.funnel.view.stages[0]! : null;
   const story = storyLines({ policy: policyLabel, allowed: allowed ? `${allowed.headline} ${allowed.detail ?? ""}`.trim() : null, lotsText: lots.text ?? (lots.q ? `about ${formatCount(lots.q[1])} eligible single-family lots (${formatCount(lots.q[0])} to ${formatCount(lots.q[2])})` : null), built: added, area, kind });
   const addY = series(forecast?.addedByYear ?? null);
@@ -46,19 +45,10 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
   const steps = choice?.math.steps.filter((s) => !/\[object Object\]/.test(s.value)) ?? [];
   return (
     <div className="ws-results">
-      <section className="ws-res-block" aria-labelledby="ws-rf">
+      {f5 && <section className="ws-res-block" aria-labelledby="ws-rf">
         <h3 id="ws-rf" className="ws-h3">From unlocked to likely built{tag}</h3>
-        {f5 ? <FunnelStages pick={f5.funnel} /> : <ol className="ws-funnel4">
-          {stages.map((s) => (
-            <li key={s.id} className={`ws-f4 ${s.q || s.value ? "" : "ws-f4-na"}`} data-stage={s.id}>
-              <span className="ws-f4-label">{s.label}</span>
-              <span className="ws-f4-plain">{s.plain}</span>
-              <span className="ws-f4-num" title={s.src}>{s.q ? <><strong>{formatCount(s.q[1])}</strong> ({formatCount(s.q[0])} to {formatCount(s.q[2])})</> : s.value ? <strong>{s.value}</strong> : <span className="ws-na">not available</span>}</span>
-              {s.why && <span className="ws-note">{s.why}</span>}
-            </li>
-          ))}
-        </ol>}
-      </section>
+        <FunnelStages pick={f5.funnel} />
+      </section>}
 
       <section className="ws-res-block" aria-labelledby="ws-rs">
         <h3 id="ws-rs" className="ws-h3">The story in three parts</h3>

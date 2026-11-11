@@ -299,9 +299,10 @@ test("the briefing memo keeps the answer, baseline, leans, limits and runs, and 
     // the pointer names the report, which carries each moved part
     const name = segsText(report.d.title);
     assert.ok(m.includes(`(${name}):`), `${tag}: pointer names ${name}`);
-    assert.doesNotMatch(m, /Public budgets|From unlocked to likely built|How the numbers were made/, tag);
+    assert.doesNotMatch(m, /Public budgets|From unlocked to likely built|From homes allowed to homes likely built|How the numbers were made/, tag);
     if (memo.c.district) assert.match(m, /public budgets \(county documents\)/, tag);
-    for (const h of ["Public budgets", "From unlocked to likely built", "Limits", "Main drivers", "How the numbers were made"]) assert.ok(r.includes(h), `${tag}: report has ${h}`);
+    // D-395: with the funnel bundles in the build, the report carries the freeze-5 funnel section
+    for (const h of ["Public budgets", "From homes allowed to homes likely built", "Limits", "Main drivers", "How the numbers were made"]) assert.ok(r.includes(h), `${tag}: report has ${h}`);
     if (/the caveats in full/.test(m)) assert.ok(r.includes("Caveats in full"), tag);
     if (/other chamber's bill/.test(m)) assert.ok(r.includes("Compared with the other chamber's bill"), tag);
     if (/what a district document has/.test(m)) assert.ok(r.includes("What a district document has"), tag);

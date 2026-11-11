@@ -1,12 +1,12 @@
 /**
  * Results in words (docs/GLASSBOX-DASHBOARD-SPEC.md Section 8; Phase F): the answer sentence, confidence in plain
- * words, the funnel stages the model outputs, the three-part story and the Five Lenses, for the area and policy in scope.
+ * words, the three-part story and the Five Lenses, for the area and policy in scope.
  *
  * What: sentences assembled from stored figures only (each P10, P50, P90 as read; formatCount adds the thousands
  *       separator). Where the freeze-5 funnel and lens bundles are in the build (D-392), the workspace shows their
  *       stages and lenses (lib/funnel.ts funnelView, lensView) and the story's first line reads the homes the bill
- *       allows; funnelStages, pencilsWhy and lensItems below are the legacy fallback used only while those bundles
- *       are absent. A stage or part the model does not output says "not available"; an option with no evidence-based
+ *       allows (D-395: the legacy funnel stages are removed); lensItems below is the lens fallback used only while
+ *       the lens bundles are absent. A stage or part the model does not output says "not available"; an option with no evidence-based
  *       estimate says "not yet available". Neutral wording: results describe likely homes, never a vote.
  * Inputs/outputs: plain values; no I/O.
  */
@@ -104,29 +104,6 @@ export const MEDIANS_NOTE = "Medians do not subtract: the added-homes median is 
 /** The reform response is nearly the same everywhere: said beside rankings and maps of added homes. */
 export const UNIFORM_NOTE = "Places differ here because of their lots, size and past building. The model gives the reform nearly the same response everywhere, so the order and the shades do not show which places would respond more readily.";
 
-export interface Stage { id: "unlocked" | "fits" | "pencils" | "built"; label: string; plain: string; value: string | null; q: Q | null; src: string; why: string | null }
-/**
- * The funnel (Section 8.2) wired to what the published model outputs: the eligible lots the policy reaches (the first
- * stage; homes allowed on them are not a separate output) and likely built (the five-year added homes). Fits and pencils
- * are not separate outputs of the published model, so they say "not available"; the next-version eligible-lot study
- * (not validated) is shown below them in the funnel card.
- */
-export function funnelStages(o: { lots: { q: Q | null; text: string | null; src: string }; built: { q: Q | null; src: string }; policy: string | null; district: boolean; mechanism?: string | null }): Stage[] {
-  const na = "not available";
-  return [
-    { id: "unlocked", label: "Unlocked", plain: "Lots where the policy allows new homes", value: o.lots.text, q: o.lots.q, src: o.lots.src,
-      why: o.lots.q || o.lots.text ? "Eligible single-family lots. Homes allowed on them are not a separate output of the model." : o.district ? `${na} for districts (lots are counted by county)` : na },
-    { id: "fits", label: "Fits", plain: "Lots where the homes physically fit", value: null, q: null, src: "", why: `${na}: the published model does not report this stage on its own. The eligible-lot study below has a next-version estimate, not validated.` },
-    { id: "pencils", label: "Pencils", plain: "Where the homes make financial sense", value: null, q: null, src: "", why: pencilsWhy(o.mechanism ?? null) },
-    { id: "built", label: "Likely built", plain: "Homes likely to be permitted over five years", value: null, q: o.built.q, src: o.built.src, why: o.policy ? (o.built.q ? null : na) : "choose a policy" },
-  ];
-}
-/** What the "Pencils" stage is for the policy's kind of reform: the published model never tests each lot for whether a building pays. */
-export function pencilsWhy(mechanism: string | null): string {
-  const head = "not available: the published model does not test each lot for whether a building pays off.";
-  if (mechanism === "missing_middle") return `${head} For missing middle it applies Portland's observed rate, scaled by each county's share of projects that pay relative to Portland's, so the absolute return levels largely cancel. Tested on their own, no small multi-home building (two to four homes) clears the return hurdle in any Pennsylvania county, which is why that layer is not used.`;
-  return `${head} A share of projects that pay enters inside its single calculation, and this stage is not reported on its own.`;
-}
 /** Under the "Why this number" chain for missing middle: what the "projects that pay" term means there. */
 export const MIDDLE_WHY_NOTE = "For missing middle, the share of projects that pay is used only relative to Portland: the figure is Portland's observed rate, scaled by each county's share of projects that pay compared with Portland's. On their own, no small multi-home building (two to four homes) clears the return hurdle in any Pennsylvania county, so the figure does not mean that such buildings pay off there.";
 

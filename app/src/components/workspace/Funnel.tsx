@@ -5,18 +5,16 @@
  * stand-in under coordinator ruling 4) and Homes likely to be built in five years, each with its median and 80% range
  * and its exact source on hover and in the sources view, then the area's Five Lenses strip.
  * Every string shown comes from lib/funnel.ts funnelView and lensView; every number is read from the per-area bundles
- * (bundles/pa/funnel_geo, pencils, lenses) or the workspace extract. While the freeze-5 funnel bundles are absent from
- * the build, the legacy card (FunnelLegacy.tsx) shows instead. Bar widths are geometry only; their look is in
- * theme/workspace.css.
+ * (bundles/pa/funnel_geo, pencils, lenses) or the workspace extract. The legacy card is removed (D-395); an area whose
+ * files are missing says so. Bar widths are geometry only; their look is in theme/workspace.css.
  */
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../../lib/loader.ts";
 import {
   areaPath, commonSetting, funnelView, lensView, municipalitiesFor, settingFor,
-  type Area, type Note, type FunnelArea, type FunnelIndex, type FunnelViewPick, type LensArea, type LensIndex, type LensPick, type NextFunnelFile, type PencilsArea, type PencilsIndex,
+  type Area, type Note, type FunnelArea, type FunnelIndex, type FunnelViewPick, type LensArea, type LensIndex, type LensPick, type PencilsArea, type PencilsIndex,
 } from "../../../lib/funnel.ts";
 import { citeSource, triple, type Cite, type Geo, type PolicyId, type WorkspaceFile } from "../../../lib/workspace.ts";
-import { FunnelLegacy } from "./FunnelLegacy.tsx";
 import { PanelSources } from "./Sources.tsx";
 
 const BASE = import.meta.env.BASE_URL;
@@ -131,9 +129,8 @@ export function LensStrip({ pick, detail }: { pick: LensPick; detail: boolean })
   );
 }
 
-export function Funnel({ f5, f, w, wYours, geo, policy, policyLabel, eligibleLots, eligibleState, addedFive, addedFiveYours, runKey, yours, areaName }: {
-  f5: F5State; f: NextFunnelFile | null; w: WorkspaceFile; wYours: WorkspaceFile; geo: Geo; policy: PolicyId; policyLabel: string | null; areaName: string;
-  eligibleLots: Cite | null; eligibleState: { label: string; value: string; source: string } | null;
+export function Funnel({ f5, w, wYours, geo, policy, addedFive, addedFiveYours, runKey, yours, areaName }: {
+  f5: F5State; w: WorkspaceFile; wYours: WorkspaceFile; geo: Geo; policy: PolicyId; areaName: string;
   /** Five-year added homes, typical economy: official, and under a stored lever run when the settings are one. */
   addedFive: Cite | null; addedFiveYours: Cite | null; runKey: string | null; yours: boolean;
 }) {
@@ -141,12 +138,7 @@ export function Funnel({ f5, f, w, wYours, geo, policy, policyLabel, eligibleLot
   useEffect(() => setMuni(""), [geo.kind, geo.id]);
   const mf = useF5(muni ? { kind: "municipality", id: muni } : null);
   if (f5.state === "loading") return <p className="ws-note" aria-live="polite">Loading the funnel.</p>;
-  if (f5.state === "absent") {
-    return <>
-      {yours && <p className="ws-caveat">The funnel below shows official figures; your assumptions are in the results above.</p>}
-      {f ? <FunnelLegacy f={f} w={w} geo={geo} policy={policy} policyLabel={policyLabel} areaName={areaName} eligibleLots={eligibleLots} eligibleState={eligibleState} addedFive={addedFive} /> : null}
-    </>;
-  }
+  if (f5.state === "absent") return <p className="ws-note">The funnel files for this area are missing from this build.</p>;
   const files = f5.files;
   const setting = f5Setting(policy, runKey, [files, ...(muni && mf.state === "ready" ? [mf.files] : [])]);
   const cite = setting === "official" ? addedFive : addedFiveYours;

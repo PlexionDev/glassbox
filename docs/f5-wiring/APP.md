@@ -48,7 +48,7 @@ No string in these bundles may contain "not available", "not yet available", "in
 
 ## Until the bundles exist
 
-The app shows the legacy funnel card (`app/src/components/workspace/FunnelLegacy.tsx`, the next-version Part A stack) and the legacy lens strip from `answers.json` while `funnel_geo` and `pencils` (and, for the lenses, `lenses`) are absent from the build. At fold-in (plan step 5), once the bundles are in `app/public`, the legacy card, `funnelStages`, `pencilsWhy` and `lensItems` in `app/lib/results.ts`, and the `next_funnel.json` load in `Workspace.tsx` can be removed.
+Fold-in done for the funnel (D-395): with `funnel_geo` and `pencils` in `app/public`, the legacy funnel card (`FunnelLegacy.tsx`, the next-version Part A stack), `funnelStages` and `pencilsWhy` in `app/lib/results.ts`, the old helpers in `app/lib/funnel.ts` (`funnelFor`, `stages`, `judgmentFor`, `judgmentScope`) and the `next_funnel.json` load in `Workspace.tsx` are removed; `next_funnel.json` and its builder stay as a record. The legacy lens strip from `answers.json` (`lensItems`) stays while `lenses` is absent from the build, and goes when that bundle lands.
 
 ## Checking a bundle
 

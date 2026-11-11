@@ -12,9 +12,8 @@
  *       The schemas are app/schemas/*.schema.json; the wiring note for the lanes is docs/f5-wiring/APP.md. funnelView and
  *       lensView turn the stored figures into every string the funnel and lens panels show (tests/app/f5-funnel.test.ts
  *       checks that text). Nothing is computed beyond display rounding and a share shown as a percent.
- * Legacy (until the freeze-5 bundles are in the build): the next-version Part A stack (next_funnel.json, D-319), laid
- *       out as stages L0 to L8 with removed and stand-alone counts, as before. The panel uses it only when the freeze-5
- *       funnel bundle is absent from the build.
+ * Legacy: the next-version Part A stack (next_funnel.json, D-319) is no longer shown (D-395: the legacy card and its
+ *       helpers are removed); its file types stay below for app/scripts/build-next-funnel.ts.
  * Inputs/outputs: plain JSON values; no I/O.
  */
 import type { Geo, GeoKind, PolicyId, Q } from "./workspace.ts";
@@ -39,55 +38,6 @@ export interface NextFunnelFile {
   bills: Record<string, { name: string; housing_type: string }>;
   results: Record<string, { state: FunnelBlock; counties: Record<string, FunnelBlock> }>;
   judgment: Judgment[];
-}
-
-export interface Stage { level: string; index: number; count: Trio | null; step: FunnelStep | null }
-
-export type FunnelPick = { ok: true; block: FunnelBlock; bill: string } | { ok: false; reason: string };
-
-export function funnelFor(f: NextFunnelFile, geo: Geo, policy: PolicyId): FunnelPick {
-  if (policy === "current") return { ok: false, reason: "Choose a bill in the question bar to see its funnel." };
-  const r = f.results[policy];
-  const bill = f.bills[policy]?.name ?? policy;
-  if (!r) return { ok: false, reason: `Not available: the next-version stack has no figures for ${bill}.` };
-  if (geo.kind === "state") return { ok: true, block: r.state, bill };
-  if (geo.kind === "county") {
-    const b = geo.id ? r.counties[geo.id] : undefined;
-    return b ? { ok: true, block: b, bill } : { ok: false, reason: "Not available for this county." };
-  }
-  return { ok: false, reason: "Not available for districts: the next-version stack is built for the state and its counties only." };
-}
-
-/** L0 to L8 in order; stage k > 0 carries step k, the step that leads to it. */
-export function stages(b: FunnelBlock): Stage[] {
-  return Object.keys(b.levels)
-    .map((level) => ({ level, index: Number(level.replace(/^L/, "")) }))
-    .filter((s) => Number.isInteger(s.index))
-    .sort((x, y) => x.index - y.index)
-    .map(({ level, index }) => ({ level, index, count: b.levels[level] ?? null, step: index > 0 ? b.steps[String(index)] ?? null : null }));
-}
-
-/** A judgment value's sensitivity results for one bill, or why it has none in this build. */
-export function judgmentFor(j: Judgment, policy: PolicyId): { low: number | null; central: number | null; high: number | null } | { none: string } {
-  if (!j.settings) return { none: j.why ? `no effect in this build: ${j.why}` : "no effect in this build" };
-  const v = (s: string) => j.settings?.[s]?.[policy]?.L8_p50 ?? null;
-  return { low: v("low"), central: v("central"), high: v("high") };
-}
-
-/**
- * Which area the judgment values' sensitivity results describe. The Part A output (funnel_pa.json "s1") registers them
- * for the state only (tests/app/workspace.test.ts fails if county results appear, so the screen is then changed to
- * show them), so under a county they are labelled statewide and never set beside the county's own L8 as if comparable.
- */
-export interface JudgmentScope { statewide: boolean; heading: string; column: string; note: string | null }
-export function judgmentScope(f: NextFunnelFile, geo: Geo): JudgmentScope {
-  if (geo.kind !== "county") return { statewide: false, heading: "", column: "Median of lots left after the last step (low, central, high)", note: null };
-  return {
-    statewide: true,
-    heading: "statewide sensitivity (lots left after the last step, for Pennsylvania)",
-    column: "Statewide median of lots left after the last step, for Pennsylvania (low, central, high)",
-    note: "These are statewide results for Pennsylvania, not this county's: they are not comparable with the county's lots left after the last step above. County-level sensitivity results are not available.",
-  };
 }
 
 // ================================================================ freeze-5 funnel and lenses (D-392)

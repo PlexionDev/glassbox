@@ -9,7 +9,7 @@ import { test } from "node:test";
 import { dataGrade, parseAnswers, type DisplayRules } from "../../app/lib/answers.ts";
 import {
   APPROVAL_NOTE, LENS_READS, MEDIANS_NOTE, MIDDLE_SHORT, MIDDLE_WHY_NOTE, OUTSIDE_RANGE, REACH_SHORT, TEARDOWN_NOTE, TOD_NOTE, TOD_SHORT, UNIFORM_NOTE,
-  answerLine, caveatSet, funnelStages, lensItems, pencilsWhy, workspaceCaveats,
+  answerLine, caveatSet, lensItems, workspaceCaveats,
 } from "../../app/lib/results.ts";
 import { REACH_READINGS, reachOf, uncertainReachText } from "../../app/lib/scope.ts";
 import { COST_RESPONSE_NOTE, LEVER_GROUPS } from "../../app/lib/levers.ts";
@@ -79,12 +79,7 @@ test("workspace caveats: approval, teardowns, transit lean and reach beside the 
   assert.equal(caveatSet(choice("tod"), "typical"), null);
 });
 
-test("funnel Pencils and the missing-middle why line match the limit that no small multi-home building pays off", () => {
-  assert.match(pencilsWhy("missing_middle"), /Portland's observed rate/);
-  assert.match(pencilsWhy("missing_middle"), /no small multi-home building .* clears the return hurdle/);
-  assert.doesNotMatch(pencilsWhy("adu"), /weighs costs and returns/);
-  const st = funnelStages({ lots: { q: null, text: null, src: "" }, built: { q: null, src: "" }, policy: "HB 2185", district: false, mechanism: "missing_middle" });
-  assert.equal(st.find((s) => s.id === "pencils")!.why, pencilsWhy("missing_middle"));
+test("the missing-middle why line matches the limit that no small multi-home building pays off (the legacy Pencils line is removed, D-395)", () => {
   assert.match(MIDDLE_WHY_NOTE, /does not mean that such buildings pay off/);
   const lens = lensItems(choice("hb2185"))!;
   assert.equal(lens.lenses.find((l) => l.name === "Site")!.reads, LENS_READS.Site);
@@ -163,7 +158,7 @@ test("data grade: assumed zoning lowers the missing-middle grade; the committed 
 });
 
 test("new on-screen sentences: no dashes, no banned words", () => {
-  const texts = [APPROVAL_NOTE, TEARDOWN_NOTE, TOD_NOTE, TOD_SHORT, REACH_SHORT, MEDIANS_NOTE, UNIFORM_NOTE, MIDDLE_WHY_NOTE, pencilsWhy("missing_middle"), pencilsWhy(null),
+  const texts = [APPROVAL_NOTE, TEARDOWN_NOTE, TOD_NOTE, TOD_SHORT, REACH_SHORT, MEDIANS_NOTE, UNIFORM_NOTE, MIDDLE_WHY_NOTE,
     COST_RESPONSE_NOTE, ...Object.values(LENS_READS), ...Object.values(REACH_READINGS).map((r) => r!.note), uncertainReachText("sb1346"), ...Object.values(REACH_NOTES),
     LEVER_GROUPS.find((d) => d.id === "homes_per_lot")!.caveat!, bustCoverage(figs)!.text, ...lowerEstimates(figs, "PA", "hb2185")!.flatMap((r) => [r.label, r.note]),
     zoningNote({ own: 0, sibling: 0, assumed: 1, of: 2 }, "Z"), zoningNote({ own: 0, sibling: 2, assumed: 0, of: 2 }, "Z")];
