@@ -36,6 +36,10 @@
  *   Repealing minimums saves the spaces developers would no longer build
  *   (`parking_share_dropped`, from Buffalo and Seattle); the spaces they
  *   build anyway — required × (1 − share dropped) — are reported.
+ *   With a cap c on spaces per home (lever parking_per_home, D-383;
+ *   model/src/parkingCap.ts) the saving is the spaces between the requirement
+ *   and the larger of the cap and builders' own choice; at c = 0 it is the
+ *   repeal above, bit for bit.
  *
  * Fee method: baseline production scales with the share of projects that
  *   pencil. Cutting fees lowers total development cost by a known ratio, which
@@ -53,6 +57,11 @@ import { taxCapitalisationFactor } from "./localCosts.ts";
 import { adoptionIncrement, ramp, type AdoptionInputs } from "./scenario.ts";
 import { makeRng, sample } from "./rng.ts";
 import { range, type Range } from "./stats.ts";
+import { parkingSavedShare, parkingSpacesBuilt } from "./parkingCap.ts";
+import { chooseStoryForm, homesPerProject } from "./lotFit.ts";
+import { aduPerLotIncrement, type AduPerLot } from "./aduRules.ts";
+import { approvalProcessAdoption, approvalProcessAduBill, type ApprovalProcessEffect, type ProcessDelay } from "./approvalClock.ts";
+import type { CostTerms } from "./proforma.ts";
 
 const STD_NORMAL = { type: "normal" as const, mean: 0, sd: 1 };
 /** FNV-1a 32-bit string hash (as model/src/params.ts), for per-county random streams. */
@@ -351,6 +360,15 @@ export function runAduBenchmark(args: {
    *  share, so a package of ADU types can share one lot ledger (model/src/siteInventory.ts). Omitted = not computed;
    *  the results are the same either way. */
   captureLedgerInputs?: boolean;
+  /** D-384 lever adu_per_lot (omitted = 1, official): setting 0 adds none; 2 adds a second unit on lots that can repeat
+   *  (detached and attached), at secondUnitFactor per draw (aduRules.ts secondUnitFactorDraws). */
+  aduPerLot?: AduPerLot;
+  secondUnitFactor?: Float64Array;
+  /** D-384 lever owner_occupancy: [county][draw] factor on the bill's increment (aduRules.ts ownerRuleFactors); omitted = 1. */
+  ownerFactor?: Float64Array[];
+  /** D-385 levers by_right and design_standards (approvalClock.ts approvalProcessEffect): county rows only; current-law
+   *  ADUs stay at their by-right figure and the lever's whole loss is charged to the bill (approvalProcessAduBill). */
+  approvalProcess?: ApprovalProcessEffect;
 }): ScenarioResult & { ledgerInputs?: AduLedgerInputs[]; currentLawAlone?: Range; uptakeLevels: Record<string, Range>; grossStateYearDraws: Float64Array[]; grossBeforeAbsorptionStateYearDraws: Float64Array[]; grossWeightedYearDraws?: Float64Array[]; coveredCountyYearDraws?: Float64Array[][] } {
   const { counties, reference, treasury10y, years, draws: D, params, currentLaw: law, localLaw: local } = args;
   if (law && local) throw new Error("runAduBenchmark: a state ADU law and local ADU rules are not combined");
@@ -379,7 +397,12 @@ export function runAduBenchmark(args: {
 
   // County rows only: with a permit clock (E-080), costs scaled and the premium cut; without one, `pencil` unchanged.
   const ca = args.countyApproval;
+  const apA = args.approvalProcess && !args.approvalProcess.official ? args.approvalProcess : undefined;
+  if (apA && (args.aduPerLot !== undefined && args.aduPerLot !== 1 || args.ownerFactor)) throw new Error("runAduBenchmark: the approval-process levers and the ADU-rules levers are not combined (untested)");
   const countyPremium = ca ? premium.map((x, d) => x - ca.premiumCut[d]!) : premium;
+  // D-385: raised premiums once per run (the clock's cut, if any, is applied first, as on the county rows).
+  const premPlainA = apA ? countyPremium.map((x, k) => x + apA.plain.premiumAdd[k]!) : undefined;
+  const premRevA = apA ? countyPremium.map((x, k) => x + apA.reviewed.premiumAdd[k]!) : undefined;
   const pencilC = (d: number, rent: number, scaler: number, parkingCost = 0, insurance = 0, taxExcess = 0) =>
     ca ? pencil(d, rent, scaler * ca.costFactor[d]!, parkingCost, insurance, treasury10y, countyPremium, cSpread, taxExcess) : pencil(d, rent, scaler, parkingCost, insurance, treasury10y, premium, cSpread, taxExcess);
 
@@ -526,7 +549,25 @@ export function runAduBenchmark(args: {
         substitutionShare: subst[d]!,
         netNewUnits: protoFor(d).netNewUnits,
       };
-      const inc = adoptionIncrement(ai, years.length);
+      // D-384 adu_per_lot: a conversion (variant with needsYardRoom false) cannot repeat on one lot, so at setting 2 it
+      // keeps setting 1's increment.
+      const repeats = !v || v.needsYardRoom;
+      const sf = args.secondUnitFactor?.[d];
+      if (args.aduPerLot === 2 && repeats && sf === undefined) throw new Error("runAduBenchmark: two ADUs per lot needs secondUnitFactor (no silent zero)");
+      const inc = args.aduPerLot === undefined || args.aduPerLot === 1 || (args.aduPerLot === 2 && !repeats)
+        ? adoptionIncrement(ai, years.length)
+        : aduPerLotIncrement(ai, years.length, args.aduPerLot, sf);
+      const of = args.ownerFactor?.[ci]?.[d];
+      // D-385: the bill's increment under a hearing or local review; current law held at its by-right figure.
+      let billInc: number[] | undefined;
+      if (apA) {
+        const ca2 = args.countyApproval;
+        const scal = scalerOf(c, d) * (ca2 ? ca2.costFactor[d]! : 1);
+        const pPlain = apA.byRight === "hearing" ? pencil(d, c.medianGrossRent, scal * apA.plain.aduCostRatio[d]!, 0, insOf(c, d), treasury10y, premPlainA!, cSpread, c.propertyTaxExcess ?? 0) : ai.pPencil;
+        const pRev = apA.reviewShare ? pencil(d, c.medianGrossRent, scal * apA.reviewed.aduCostRatio[d]! * (1 + apA.designCostPremium!), 0, insOf(c, d), treasury10y, premRevA!, cSpread, c.propertyTaxExcess ?? 0) : pPlain;
+        const incLever = adoptionIncrement(approvalProcessAdoption(ai, apA, d, { plain: pPlain, reviewed: pRev }), years.length);
+        billInc = approvalProcessAduBill(inc, incLever, lawShare).bill;
+      }
       if (ledger) {
         const L = ledger[ci]!;
         L.base[d] = ai.eligibleLots; L.core[d] = (v && !v.needsYardRoom ? c.eligibleLotsDraws?.[d] ?? c.sfDetached : lotsWithRoom(c, reference, d)) * (c.reformReach?.lots ?? 1); L.lotShare[d] = v ? v.lotShare[d]! : 1; L.perLot[d] = ai.pPencil * ai.demandAbsorption * ai.capacityLimiter; L.uptake[d] = ai.matureAnnualUptake;
@@ -534,7 +575,7 @@ export function runAduBenchmark(args: {
       }
       for (let h = 0; h < years.length; h++) {
         lawAlone[d]! += inc[h]! * lawShare;
-        yd[h]![d] = inc[h]! * (1 - lawShare);
+        yd[h]![d] = billInc ? billInc[h]! : of === undefined ? inc[h]! * (1 - lawShare) : inc[h]! * (1 - lawShare) * of;
         if (covered) covered[ci]![h]![d] = inc[h]!;
         const g = subst[d]! < 1 ? yd[h]![d]! / (1 - subst[d]!) : 0, a = c.absorptionDraws?.[d] ?? 1;
         grossStateYear[h]![d]! += g;
@@ -645,7 +686,19 @@ export function runMissingMiddleBenchmark(args: {
    * requirement. Default false = today's minimums.
    */
   marketParking?: boolean;
-}): ScenarioResult & { grossCountyTotalDraws: Float64Array[]; grossNetOfSubstitutionCountyTotalDraws: Float64Array[]; countyYearDraws: Float64Array[][] } {
+  /** D-383 lever parking_per_home: with marketParking, builders provide max(min(c, R), R(1 − s)) spaces; omitted = 0. */
+  parkingCap?: number;
+  /** D-382 lever max_stories: the story limit (omitted = 3, official), f(setting) / f(official) per county and draw
+   *  (lotFit.ts storiesFactorDraws) and the taller form's hard-cost factor per draw (lotFit.ts storyCostFactor). */
+  stories?: number;
+  storiesFactor?: Float64Array[];
+  storyCostFactor?: Float64Array;
+  /** D-385 levers by_right and design_standards (approvalClock.ts approvalProcessEffect); omitted or official = none. */
+  approvalProcess?: ApprovalProcessEffect;
+  /** D-381 lever reach_population at the HB 2185 setting: per county, the tiers of section 602(d) as (homes allowed,
+   *  share of the county's lots in that tier); replaces the single maxUnits run and c.reformReach for this scenario. */
+  reachTiers?: { maxUnits: number; lots: number }[][];
+}): ScenarioResult & { grossCountyTotalDraws: Float64Array[]; grossNetOfSubstitutionCountyTotalDraws: Float64Array[]; countyYearDraws: Float64Array[][]; storyHeightUsedShare?: number } {
   const { counties, reference, treasury10y, years, draws: D, params } = args;
   const rate = get(params, "mm_portland_rate_per_1000");
   const units = get(params, "mm_units_per_project");
@@ -670,13 +723,15 @@ export function runMissingMiddleBenchmark(args: {
   const anchor = get(params, "mm_share_penciling_portland");
   // Spaces per home in the county pro forma: the requirement, or what builders provide without one (parking scenario).
   const dropped = args.marketParking ? get(params, "parking_share_dropped") : undefined;
-  const spacesPerHome = (d: number) => (dropped ? reqSpaces[d]! * (1 - dropped[d]!) : reqSpaces[d]!);
-  const yieldOf = (d: number, rent: number, scaler: number, value: number, parkingPerUnit: number, fees: number, insurance = 0, taxExcess = 0) => {
-    const u = Math.min(args.maxUnits, Math.max(args.minUnits, Math.round(units[d]!)));
+  const spacesPerHome = (d: number) => (dropped ? parkingSpacesBuilt(reqSpaces[d]!, dropped[d]!, args.parkingCap ?? 0) : reqSpaces[d]!);
+  const ap = args.approvalProcess && !args.approvalProcess.official ? args.approvalProcess : undefined;
+  if (ap && (args.storiesFactor || args.storyCostFactor)) throw new Error("missing middle: the story limit and the approval-process levers are not combined (untested)");
+  const yieldOf = (d: number, rent: number, scaler: number, value: number, parkingPerUnit: number, fees: number, insurance = 0, taxExcess = 0, maxUnits = args.maxUnits, extra: Partial<CostTerms> = {}) => {
+    const u = Math.min(maxUnits, Math.max(args.minUnits, Math.round(units[d]!)));
     return proForma(
       { id: "middle", unitsPerProject: u, netNewUnits: u - 1, sqftPerUnit: 0, parkingSpaces: Math.round(parkingPerUnit * u), needsLand: true, investor: "small_local" },
       { rentPerUnitMonthly: rent * rentRatio[d]!, hardCostPerSqft: 0, hardCostPerUnit: hard[d]! * scaler, landCostPerProject: value * landFactor[d]! },
-      { softCostShare: soft[d]!, feesPerUnit: fees, costPerParkingSpace: spaceCost[d]!, opexAndVacancyShare: opex[d]!, extraInsurancePerUnit: insurance, propertyTaxExcess: taxExcess },
+      { softCostShare: soft[d]!, feesPerUnit: fees, costPerParkingSpace: spaceCost[d]!, opexAndVacancyShare: opex[d]!, extraInsurancePerUnit: insurance, propertyTaxExcess: taxExcess, ...extra },
       { treasury10y, riskPremium: premium[d]!, constructionRate: treasury10y + cSpread[d]!, constructionMonths: months[d]!, yieldDispersion: sigma[d]! },
     ).yieldOnCost;
   };
@@ -690,34 +745,65 @@ export function runMissingMiddleBenchmark(args: {
   // The same without the projects that would have been built anyway (substitution): those are already in a baseline
   // fitted on actual permits, so a with-reform total adds projects × u × (1 − substitution) = increment × u ÷ (u − 1).
   const grossNetSubCountyTotal = counties.map(() => new Float64Array(D));
+  let heightUsed = 0, heightCells = 0;
   const countyYear = counties.map((c, ci) => {
     const yd = years.map(() => new Float64Array(D));
+    // D-381: HB 2185 section 602(d) tiers (homes allowed, share of lots); otherwise one tier, the run's own.
+    const tiers = args.reachTiers?.[ci] ?? [{ maxUnits: args.maxUnits, lots: c.reformReach?.lots ?? 1 }];
+    if (args.reachTiers && args.reachTiers.length !== counties.length) throw new Error("missing middle: reachTiers needs one list per county");
     for (let d = 0; d < D; d++) {
-      const u = Math.min(args.maxUnits, Math.max(args.minUnits, Math.round(units[d]!)));
-      // Portland's rate counts homes; projects per lot = homes per lot ÷ homes per project.
-      const uptake = Math.min(1, rate[d]! / 1000 / u / anchor[d]!);
-      const yC = c.medianValue > 0
-        ? yieldOf(d, c.medianGrossRent, (c.costScaler / refScaler) * (c.hazard?.costMultiplier.middle[d] ?? 1), c.medianValue, spacesPerHome(d), args.feesPerHome[ci]![d]!, c.hazard?.insurancePerHome.middle[d] ?? 0, c.propertyTaxExcess ?? 0)
-        : 0;
-      // E-045: the reference's own share that pencils moves with the required return and costs (absolute levels), so a
-      // rate or cost change no longer cancels in the place-to-reference ratio; identical at today's rate and costs.
-      const ps = args.premiumShift ?? 0;
-      const anchorNow = shiftForConditions(anchor[d]!, treasury10y - (args.rateShift ?? 0), (args.rateShift ?? 0) + ps, premium[d]! - ps, args.costFactor ?? 1, sigma[d]!);
-      const pCounty = yC > 0 && yRef[d]! > 0 ? pencilAfterCostRatio(anchorNow, yC / yRef[d]!, sigma[d]!) : 0;
-      const inc = adoptionIncrement({
-        // Missing middle targets lots now restricted to one home: Portland's rate
-        // is per single-dwelling-zoned lot, so the base is lots in single-family-only zones.
-        eligibleLots: lotsWithRoom(c, reference, d) * (c.sfOnlyShareDraws?.[d] ?? 1) * (c.reformReach?.lots ?? 1), pPencil: pCounty, matureAnnualUptake: uptake, rampYears: rampY[d]!,
-        demandAbsorption: c.absorptionDraws?.[d] ?? 1, capacityLimiter: 1, substitutionShare: subst[d]!, netNewUnits: u - 1,
-      }, years.length);
-      for (let h = 0; h < years.length; h++) yd[h]![d] = inc[h]!;
-      const net = inc.reduce((a, b) => a + b, 0);
-      grossCountyTotal[ci]![d] = u > 1 && subst[d]! < 1 ? (net * u) / ((u - 1) * (1 - subst[d]!)) : 0;
-      grossNetSubCountyTotal[ci]![d] = u > 1 ? (net * u) / (u - 1) : 0;
+      let gross = 0, grossNetSub = 0;
+      for (let ti = 0; ti < tiers.length; ti++) {
+        const { maxUnits, lots: reachLots } = tiers[ti]!;
+        const u = Math.min(maxUnits, Math.max(args.minUnits, Math.round(units[d]!)));
+        // Portland's rate counts homes; projects per lot = homes per lot ÷ homes per project.
+        const uptake = Math.min(1, rate[d]! / 1000 / u / anchor[d]!);
+        const scalerC = (c.costScaler / refScaler) * (c.hazard?.costMultiplier.middle[d] ?? 1);
+        const yAt = (scaler: number, extra: Partial<CostTerms> = {}) => c.medianValue > 0
+          ? yieldOf(d, c.medianGrossRent, scaler, c.medianValue, spacesPerHome(d), args.feesPerHome[ci]![d]!, c.hazard?.insurancePerHome.middle[d] ?? 0, c.propertyTaxExcess ?? 0, maxUnits, extra)
+          : 0;
+        const yC = yAt(scalerC);
+        // E-045: the reference's own share that pencils moves with the required return and costs (absolute levels), so a
+        // rate or cost change no longer cancels in the place-to-reference ratio; identical at today's rate and costs.
+        const ps = args.premiumShift ?? 0;
+        const anchorNow = shiftForConditions(anchor[d]!, treasury10y - (args.rateShift ?? 0), (args.rateShift ?? 0) + ps, premium[d]! - ps, args.costFactor ?? 1, sigma[d]!);
+        const pOf = (y: number) => (y > 0 && yRef[d]! > 0 ? pencilAfterCostRatio(anchorNow, y / yRef[d]!, sigma[d]!) : 0);
+        const pCounty = pOf(yC);
+        // D-382 max_stories: the better of the 3-story form and the setting's form (a height permission never lowers homes).
+        let pPencil = pCounty, uEff = u;
+        if (args.storiesFactor || args.storyCostFactor) {
+          const sc = args.storyCostFactor?.[d] ?? 1;
+          const pSet = sc === 1 ? pCounty : pOf(yAt(scalerC * sc));
+          const form = chooseStoryForm(args.stories ?? 3, { pencil: pCounty, homesPerProject: u }, { pencil: pSet, homesPerProject: homesPerProject(u, args.storiesFactor?.[ci]?.[d] ?? 1, maxUnits) });
+          pPencil = form.pencil; uEff = form.homesPerProject;
+          heightCells++; if (form.usesHeight) heightUsed++;
+        }
+        let ai: AdoptionInputs = {
+          // Missing middle targets lots now restricted to one home: Portland's rate
+          // is per single-dwelling-zoned lot, so the base is lots in single-family-only zones.
+          eligibleLots: lotsWithRoom(c, reference, d) * (c.sfOnlyShareDraws?.[d] ?? 1) * reachLots, pPencil, matureAnnualUptake: uptake, rampYears: rampY[d]!,
+          demandAbsorption: c.absorptionDraws?.[d] ?? 1, capacityLimiter: 1, substitutionShare: subst[d]!, netNewUnits: uEff === u ? u - 1 : Math.max(0, uEff - 1),
+        };
+        // D-385 by_right and design_standards: plain and reviewed lots on the county pro forma (never Portland's reference).
+        if (ap) {
+          const ret = (x: ProcessDelay) => (treasury10y + premium[d]!) / (treasury10y + premium[d]! + x.premiumAdd[d]!);
+          const pAfter = (y: number, x: ProcessDelay) => (y > 0 && yRef[d]! > 0 ? pencilAfterCostRatio(anchorNow, (y / yRef[d]!) * ret(x), sigma[d]!) : 0);
+          const pPlain = ap.byRight === "hearing" ? pAfter(yAt(scalerC, { approvalCostFactor: ap.plain.costRatio[d]! }), ap.plain) : pCounty;
+          const pRev = ap.reviewShare ? pAfter(yAt(scalerC, { approvalCostFactor: ap.reviewed.costRatio[d]!, designCostPremium: ap.designCostPremium! }), ap.reviewed) : pPlain;
+          ai = approvalProcessAdoption(ai, ap, d, { plain: pPlain, reviewed: pRev });
+        }
+        const inc = adoptionIncrement(ai, years.length);
+        for (let h = 0; h < years.length; h++) yd[h]![d] = ti === 0 ? inc[h]! : yd[h]![d]! + inc[h]!;
+        const net = inc.reduce((a, b) => a + b, 0);
+        gross += uEff > 1 && subst[d]! < 1 ? (net * uEff) / ((uEff - 1) * (1 - subst[d]!)) : 0;
+        grossNetSub += uEff > 1 ? (net * uEff) / (uEff - 1) : 0;
+      }
+      grossCountyTotal[ci]![d] = gross;
+      grossNetSubCountyTotal[ci]![d] = grossNetSub;
     }
     return yd;
   });
-  return { ...summarize("missing_middle_benchmark", years, counties, countyYear, D), grossCountyTotalDraws: grossCountyTotal, grossNetOfSubstitutionCountyTotalDraws: grossNetSubCountyTotal, countyYearDraws: countyYear };
+  return { ...summarize("missing_middle_benchmark", years, counties, countyYear, D), grossCountyTotalDraws: grossCountyTotal, grossNetOfSubstitutionCountyTotalDraws: grossNetSubCountyTotal, countyYearDraws: countyYear, ...(heightCells ? { storyHeightUsedShare: heightUsed / heightCells } : {}) };
 }
 
 export function runParkingBenchmark(args: {
@@ -728,6 +814,8 @@ export function runParkingBenchmark(args: {
   params: Draws;
   /** Fees per new home in each county, per draw (E-101: the pooled-then-local fee level, model/src/fees.ts). */
   feesPerHome: Float64Array[];
+  /** D-383 lever parking_per_home: a cap on spaces a town may require per home; omitted = 0 = no minimum (official). */
+  parkingCap?: number;
 }): ScenarioResult & { spacesBuiltAnywayPerUnit: Range; spacesRequiredPerUnit: Range } {
   const { counties, baselineCountyYear, years, draws: D, params } = args;
   const soft = get(params, "soft_cost_share");
@@ -747,7 +835,7 @@ export function runParkingBenchmark(args: {
       // the parking part is capped at half the valuation as a sanity bound.
       const parkingCost = Math.min(req[d]! * spaceCost[d]!, 0.5 * c.valuationMultiPerUnit);
       const before = (c.valuationMultiPerUnit * (c.hazard?.costMultiplier.own[d] ?? 1) * (1 + soft[d]!) + args.feesPerHome[i]![d]!) / (1 - land[d]!);
-      const saving = parkingCost * dropped[d]! * (1 + soft[d]!);
+      const saving = parkingCost * parkingSavedShare(req[d]!, dropped[d]!, args.parkingCap ?? 0) * (1 + soft[d]!);
       const pAfter = pencilAfterCostRatio(pBefore[d]!, before / (before - saving), sigma[d]!);
       const uplift = pAfter / pBefore[d]! - 1;
       for (let h = 0; h < years.length; h++) {
@@ -756,7 +844,7 @@ export function runParkingBenchmark(args: {
     }
     return yd;
   });
-  const built = new Float64Array(D).map((_, d) => req[d]! * (1 - dropped[d]!));
+  const built = new Float64Array(D).map((_, d) => parkingSpacesBuilt(req[d]!, dropped[d]!, args.parkingCap ?? 0));
   return {
     ...summarize("parking_benchmark", years, counties, countyYear, D),
     spacesBuiltAnywayPerUnit: range(built),

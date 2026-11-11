@@ -202,6 +202,44 @@ import {
   type FeePool,
   aduTypesOnOneLedger,
   checkAduLedgerOnRealInputs,
+  // F5 levers (D-387)
+  type AduPerLot,
+  type OwnerOccupancy,
+  ADU_RULES_PARAMS,
+  ADU_RULES_DISCLOSURE,
+  ADU_RULES_LIMITS,
+  OWNER_RULE_READINGS,
+  ASSUMPTION_DRIVEN_LABEL,
+  aduRulesEvidenceLabel,
+  secondUnitFactorDraws,
+  ownerRuleFactors,
+  type SetbackSetting,
+  SETBACK_SETTINGS,
+  OFFICIAL_SETBACKS,
+  OFFICIAL_STORIES,
+  setbackRoomFactorDraws,
+  storiesFactorDraws,
+  storyCostFactor,
+  storyCostShareDraws,
+  roomShareWithSetbacks,
+  PARKING_CAP_SETTINGS,
+  approvalProcessEffect,
+  type ApprovalProcessEffect,
+  APPROVAL_PROCESS_PARAMS,
+  APPROVAL_PROCESS_EVIDENCE_LABEL,
+  RELIEF_APPROVAL_ODDS_SETTING,
+  DESIGN_COST_PREMIUM_SETTING,
+  SINGLE_STAIR_STATUTE_VARIANTS,
+  SINGLE_STAIR_LEVER_DISCLOSURE,
+  MIN_LOT_SIZE_LEVER,
+  drawNestedLotShares,
+  reachExclusions,
+  HB2185_TIERS,
+  type MunicipalPart,
+  type CountyHomes,
+  type ExcludedPlace,
+  type ReachSetting,
+  municipality,
 } from "../model/index.ts";
 import { leverRentPrice, leversInRun as leversInRunOf, type LeverEvidence } from "./rent-price-levers.ts";
 
@@ -377,8 +415,41 @@ const { values } = parseArgs({ options: {
   // E-092 (D-128): subsidy layers for --office-conversion: none (default), all, or a comma list of fed_htc, pa_htc,
   // lihtc, lerta (federal and Pennsylvania historic credits, 4% LIHTC on a 40% set-aside, Pittsburgh's Downtown LERTA).
   "office-conversion-layers": { type: "string" },
+  // F5 levers (D-387; docs/f5-wiring/*.md). None has a default: absent = the official setting, and an explicit official
+  // setting is the same run (normalised away below), so no published run, panel key or run ID changes.
+  // D-384: ADUs per lot (0, 1 official, 2) and owner occupancy (barred official, may-require); assumptions/levers/adu_rules.yaml.
+  "adu-per-lot": { type: "string" },
+  "owner-occupancy": { type: "string" },
+  // D-382: ADU setbacks (local official, bill-4ft, none) and the missing-middle story limit (1, 2, 3 official, 4);
+  // assumptions/levers/lot_fit.yaml.
+  setbacks: { type: "string" },
+  "max-stories": { type: "string" },
+  // D-383: cap on parking spaces a town may require per home (0 official, 0.5, 1, 2); assumptions/levers/parking_cap.yaml.
+  "parking-cap": { type: "string" },
+  // D-385: by right (official) or a hearing, with the approval odds (0.5 to 0.95, default 0.8); objective design
+  // standards (official) or local review, with the design cost premium (0 to 0.08, default 0.02);
+  // assumptions/levers/approval_process.yaml.
+  "by-right": { type: "string" },
+  "relief-odds": { type: "string" },
+  "design-standards": { type: "string" },
+  "design-premium": { type: "string" },
+  // D-381: where the reform applies: statewide (official), a municipal population (5000, 10000, 20000, or another whole
+  // number), hb2185 (HB 2185 section 602(d), missing middle only) or counties:<5-digit>,...; Pennsylvania only.
+  "reach-population": { type: "string" },
+  "reach-district-share": { type: "string" },
+  // D-378: frequent bus stops that count for TOD: rail (rail only), 10, 15 (official), 20 or 30 minutes peak headway.
+  "tod-stops": { type: "string" },
 } });
 const stateFips = values.state!.padStart(2, "0");
+// D-387: an explicit official F5 lever setting is the run without the flag (same figures, same run ID, same panel key).
+const F5_OFFICIAL: Record<string, string[]> = {
+  "adu-per-lot": ["1"], "owner-occupancy": ["barred"], setbacks: ["local"], "max-stories": ["3"], "parking-cap": ["0"],
+  "by-right": ["by_right"], "design-standards": ["objective"], "reach-population": ["statewide"], "tod-stops": ["15"],
+};
+for (const [k, off] of Object.entries(F5_OFFICIAL)) {
+  const x = (values as Record<string, unknown>)[k];
+  if (typeof x === "string" && off.includes(x.trim())) delete (values as Record<string, unknown>)[k];
+}
 const REFERENCE_FIPS = "06"; // California: sibling evidence for the ADU scenario
 const ADU_TRANSFER_CELLS = "validation/adu_transfer.json"; // E-100: out-of-state ADU evidence cells (aggregates)
 const MM_REFERENCE_GEOID = "41051"; // Multnomah County, OR (Portland): sibling for missing middle
@@ -394,6 +465,30 @@ const SLK_PARAMS = "assumptions/reporting/stress_lockin.yaml"; // D-165 high loc
 const FMR_CROSSCHECK = "validation/w6/hud_fmr_county.json"; // HUD FMR at county internal points (cross-check only)
 const ACL_PARAMS = "assumptions/levers/approval_clocks.yaml"; // P1 lever 3 (E-080): read only with --approval-clock
 const SST_PARAMS = "assumptions/levers/single_stair.yaml"; // P1 lever 4 (E-086): read only with --single-stair
+const LF_PARAMS = "assumptions/levers/lot_fit.yaml"; // D-382 setbacks and max_stories: read only away from official
+const LF_BINS = "validation/lot_size_cap_bins.json"; // D-382: the lot bins lot_fit.yaml's shares come from (run ID)
+const PC_PARAMS = "assumptions/levers/parking_cap.yaml"; // D-383 parking_per_home: settings only (no draws)
+const REACH_PARTS = "data/frozen/census_cousub_reach/cousub_reach_pa.csv"; // D-381 reach_population
+const REACH_COUNTIES = "data/frozen/census_cousub_reach/cousub_reach_county_pa.csv";
+// D-378 tod_frequency texts (adapters/national/gtfs_frequent_stops.py RAIL_ONLY_LABEL and PENNSYLVANIA_NOTE; the register's disclosure).
+const TOD_RAIL_ONLY_LABEL = "TOD counts rail stations only (lever tod_frequency, setting 'rail only'): no bus stop counts. A user setting, not the D-247 fallback for a missing bus table (--allow-rail-only-tod).";
+const TOD_PENNSYLVANIA_NOTE = "SEPTA and Pittsburgh Regional Transit bus feeds are excluded under their terms; in Pennsylvania rail only, 10 and 15 minutes give the same result, and looser settings add stops in smaller systems only.";
+// D-383 (coordinator ruling, 2026-11-10): every result read through parking_share_dropped carries this label and limits line.
+const PARKING_EVIDENCE = {
+  evidence_label: "disagrees with published evidence: see limits",
+  evidence_limit: "Two checks give different answers on the share of required parking spaces builders drop when a minimum is removed. The earlier evidence check (docs/EVIDENCE-BASE.md) compared the full assumed range, 0.21 to 0.40, with the published range and called it consistent. The lever check (docs/F4-LEVER-DESIGN.md) compares the model's middle 80% of draws, 0.229 to 0.381, with the published centre, 0.400, and spread (Buffalo 0.205, Seattle 0.400, Champaign 0.540); that band leaves out the centre and is narrower than the published spread. So the model likely assumes builders drop fewer spaces than the evidence suggests, and the parking results likely run low. The assumption is not re-tuned; every result read through this share carries the label \"disagrees with published evidence\".",
+};
+const PARKING_CAP_DISCLOSURE = "A partial cap saves only the spaces between the cap and what builders would build anyway. One representative project per county and draw gives a kink where the cap meets builders' own choice.";
+/** D-387: a lever's disclosure and bias from the register (levers/f4/levers_f4.yaml), read only when the lever is set. */
+const registerDisclosure = (id: string): { limit: string; bias: string } => {
+  const reg = parseYaml(readFileSync("levers/f4/levers_f4.yaml", "utf8")) as { levers: { id: string; disclosure: { limit: string; bias: string } }[] };
+  const l = reg.levers.find((x) => x.id === id);
+  if (!l) throw new Error(`lever register: no entry ${id}`);
+  return { limit: l.disclosure.limit, bias: l.disclosure.bias };
+};
+const TOD_FREQUENCY_DISCLOSURE = "Looser frequency rules add bus stops whose areas take a rate measured mostly around rail and citywide upzonings; Los Angeles's bus-defined incentive areas showed no permitted-home effect.";
+// D-381: the register's disclosure (levers/f4/levers_f4.yaml reach_population.disclosure.limit), bias under.
+const REACH_DISCLOSURE = "HB 2185's thresholds are applied with 2020 census population and Census land area by municipality, as the bill reads; if a zoning district's own density were meant instead, more lots would qualify (shown as a sensitivity up to half of the excluded lots).";
 const SINGLE_STAIR_STATE_FIPS: Record<string, string> = { MT: "30", NH: "33", CO: "08", TN: "47", TX: "48", ID: "16" }; // register id prefix → state
 const MHL_PARAMS = "assumptions/levers/manufactured_housing.yaml"; // P1 lever 5 (E-087): read only with --manufactured
 const MH_SHIPMENTS = "validation/manufactured_shipments.json"; // Census MHS shipments to states (pipeline/mh_shipments.py)
@@ -571,6 +666,48 @@ if (values["approval-clock"] !== undefined) {
 }
 if (values["single-stair"] !== undefined && !Object.keys(SINGLE_STAIR_VARIANTS).includes(values["single-stair"])) throw new Error(`--single-stair ${values["single-stair"]}: ${Object.keys(SINGLE_STAIR_VARIANTS).join(", ")}`);
 if (values["single-stair"] !== undefined && (values.place || values["as-of"])) throw new Error("--single-stair: county and state results only (not with --place or --as-of)");
+// D-387 F5 levers: settings and the combinations each wiring note refuses (docs/f5-wiring/*.md).
+if (values["single-stair"]?.startsWith("pa_whatif_") && stateFips !== "42") throw new Error(`--single-stair ${values["single-stair"]}: a Pennsylvania what-if row (--state 42 only)`);
+if (values["lot-size-cap"]?.startsWith("pa_cap_") && stateFips !== "42") throw new Error(`--lot-size-cap ${values["lot-size-cap"]}: a Pennsylvania what-if row (--state 42 only)`);
+const F5_ADU_PER_LOT = values["adu-per-lot"] === undefined ? undefined : Number(values["adu-per-lot"]) as AduPerLot;
+if (F5_ADU_PER_LOT !== undefined && ![0, 2].includes(F5_ADU_PER_LOT)) throw new Error(`--adu-per-lot ${values["adu-per-lot"]}: 0, 1 (official) or 2`);
+const F5_OWNER: OwnerOccupancy | undefined = values["owner-occupancy"] === undefined ? undefined : values["owner-occupancy"] === "may-require" ? "towns may require" : (() => { throw new Error(`--owner-occupancy ${values["owner-occupancy"]}: barred (official) or may-require`); })();
+const F5_SETBACKS: SetbackSetting | undefined = values.setbacks === undefined ? undefined
+  : ({ "bill-4ft": SETBACK_SETTINGS[1], none: SETBACK_SETTINGS[2] } as Record<string, SetbackSetting>)[values.setbacks] ?? (() => { throw new Error(`--setbacks ${values.setbacks}: local (official), bill-4ft or none`); })();
+const F5_STORIES = values["max-stories"] === undefined ? undefined : Number(values["max-stories"]);
+if (F5_STORIES !== undefined && ![1, 2, 4].includes(F5_STORIES)) throw new Error(`--max-stories ${values["max-stories"]}: 1, 2, 3 (official) or 4`);
+const F5_PARKING_CAP = values["parking-cap"] === undefined ? undefined : Number(values["parking-cap"]);
+if (F5_PARKING_CAP !== undefined && !(PARKING_CAP_SETTINGS as readonly number[]).includes(F5_PARKING_CAP)) throw new Error(`--parking-cap ${values["parking-cap"]}: ${PARKING_CAP_SETTINGS.join(", ")} (0 official)`);
+const F5_HEARING = values["by-right"] === undefined ? false : values["by-right"] === "hearing" ? true : (() => { throw new Error(`--by-right ${values["by-right"]}: by_right (official) or hearing`); })();
+const F5_REVIEW = values["design-standards"] === undefined ? false : values["design-standards"] === "local_review" ? true : (() => { throw new Error(`--design-standards ${values["design-standards"]}: objective (official) or local_review`); })();
+if (values["relief-odds"] !== undefined && !F5_HEARING) throw new Error("--relief-odds: only with --by-right hearing");
+if (values["design-premium"] !== undefined && !F5_REVIEW) throw new Error("--design-premium: only with --design-standards local_review");
+const F5_ODDS = values["relief-odds"] === undefined ? undefined : Number(values["relief-odds"]);
+// Odds 1 is the neutral check run of docs/f5-wiring/E.md (check 2), outside the app's range; the run file says so.
+if (F5_ODDS !== undefined && !((F5_ODDS >= RELIEF_APPROVAL_ODDS_SETTING.range[0] && F5_ODDS <= RELIEF_APPROVAL_ODDS_SETTING.range[1]) || F5_ODDS === 1)) throw new Error(`--relief-odds ${values["relief-odds"]}: ${RELIEF_APPROVAL_ODDS_SETTING.range.join(" to ")} (1 only for the neutral check run)`);
+const F5_PREMIUM = values["design-premium"] === undefined ? undefined : Number(values["design-premium"]);
+if (F5_PREMIUM !== undefined && !(F5_PREMIUM >= DESIGN_COST_PREMIUM_SETTING.range[0] && F5_PREMIUM <= DESIGN_COST_PREMIUM_SETTING.range[1])) throw new Error(`--design-premium ${values["design-premium"]}: ${DESIGN_COST_PREMIUM_SETTING.range.join(" to ")}`);
+const F5_APPROVAL = F5_HEARING || F5_REVIEW;
+const F5_ADU_RULES = F5_ADU_PER_LOT !== undefined || F5_OWNER !== undefined;
+const F5_LOT_FIT = F5_SETBACKS !== undefined || F5_STORIES !== undefined;
+const F5_REACH = values["reach-population"];
+const F5_TOD = values["tod-stops"];
+if (F5_OWNER && ADU_CURRENT_LAW[stateFips]) throw new Error(`--owner-occupancy may-require: not in a state with a current-law ADU path (${ADU_CURRENT_LAW[stateFips]!.label}); the register keeps that path unchanged`);
+if (F5_TOD !== undefined && !["rail", "10", "20", "30"].includes(F5_TOD)) throw new Error(`--tod-stops ${F5_TOD}: rail, 10, 15 (official), 20 or 30`);
+if (F5_TOD !== undefined && values["as-of"]) throw new Error("--tod-stops: an as-of run reads no bus table (today's feeds postdate every cutoff); only the official 15 minutes");
+if (values["reach-district-share"] !== undefined && F5_REACH !== "hb2185") throw new Error("--reach-district-share: only with --reach-population hb2185");
+const F5_DISTRICT_SHARE = values["reach-district-share"] === undefined ? 0 : Number(values["reach-district-share"]);
+if (!(F5_DISTRICT_SHARE >= 0 && F5_DISTRICT_SHARE <= 0.5)) throw new Error(`--reach-district-share ${values["reach-district-share"]}: 0 to 0.5`);
+if (F5_REACH !== undefined && stateFips !== "42") throw new Error("--reach-population: Pennsylvania only (the county-subdivision table is frozen for Pennsylvania only)");
+for (const [on, flag] of [[F5_ADU_RULES, "--adu-per-lot / --owner-occupancy"], [F5_LOT_FIT, "--setbacks / --max-stories"], [F5_PARKING_CAP !== undefined, "--parking-cap"], [F5_APPROVAL, "--by-right / --design-standards"], [F5_REACH !== undefined, "--reach-population"]] as const) {
+  if (on && (values.place || values["as-of"])) throw new Error(`${flag}: county and state results only (not with --place or --as-of)`);
+}
+// Combined bills (cli/bill-package.ts) build official ADU actions only, so lever settings are not put on the ledger.
+if ((F5_ADU_RULES || F5_APPROVAL || F5_SETBACKS) && values["ledger-dump"]) throw new Error("--adu-per-lot, --owner-occupancy, --setbacks, --by-right and --design-standards: not with --ledger-dump (combined bills stay at official settings)");
+// D-385: the lot ledger (all ADU types on one ledger, D-288) carries no odds, deterrence or review split.
+if (F5_APPROVAL && values["adu-headline"]) throw new Error("--by-right hearing and --design-standards local_review: not with --adu-headline all_types (the shared lot ledger carries no approval odds, deterrence or review split); use the detached ADU benchmark");
+if (F5_APPROVAL && F5_ADU_RULES) throw new Error("--by-right / --design-standards with --adu-per-lot / --owner-occupancy: not combined (untested)");
+if (F5_APPROVAL && F5_STORIES !== undefined) throw new Error("--by-right / --design-standards with --max-stories: not combined (untested)");
 if (values.manufactured !== undefined && !Object.keys(MANUFACTURED_VARIANTS).includes(values.manufactured)) throw new Error(`--manufactured ${values.manufactured}: ${Object.keys(MANUFACTURED_VARIANTS).join(", ")}`);
 if (values.manufactured !== undefined && (values.place || values["as-of"])) throw new Error("--manufactured: county and state results only (not with --place or --as-of)");
 // In its own state a variant would add a law the baseline history already reflects (Utah's code since 2024-05-01; Idaho's
@@ -923,7 +1060,46 @@ async function main(): Promise<void> {
     if (errors.length) throw new Error(errors.join("\n"));
     return f;
   })() : undefined;
-  for (const [id] of pins) if (!known(id)) throw new Error(`--set ${id}: unknown assumption`);
+  // D-387 F5 levers: each lever file is loaded, validated and drawn only away from its official setting, on per-id
+  // streams (params.ts), so no other parameter's draws move; at official settings nothing here is read.
+  const loadLever = (path: string): AssumptionFile => {
+    const f = parseYaml(readFileSync(path, "utf8")) as AssumptionFile;
+    const errors = validateAssumptions(f, path);
+    if (errors.length) throw new Error(errors.join("\n"));
+    return f;
+  };
+  const aduRulesFile = F5_ADU_RULES ? loadLever(ADU_RULES_PARAMS) : undefined;
+  const lotFitFile = F5_LOT_FIT ? loadLever(LF_PARAMS) : undefined;
+  const apFile = F5_APPROVAL ? loadLever(APPROVAL_PROCESS_PARAMS) : undefined;
+  const apClockFile = F5_APPROVAL ? (aclFile ?? loadLever(ACL_PARAMS)) : undefined;
+  const stairFile = F5_STORIES !== undefined && F5_STORIES > OFFICIAL_STORIES ? (sstFile ?? loadLever(SST_PARAMS)) : undefined;
+  const pcFile = F5_PARKING_CAP !== undefined ? (() => {
+    const f = loadLever(PC_PARAMS) as AssumptionFile & { settings: { official: number; values: number[] } };
+    if (!f.settings.values.includes(F5_PARKING_CAP)) throw new Error(`--parking-cap ${F5_PARKING_CAP}: ${PC_PARAMS} allows ${f.settings.values.join(", ")}`);
+    return f;
+  })() : undefined;
+  if (F5_REACH === "hb2185" && v(bench, "middle_max_units") !== 4) throw new Error("--reach-population hb2185: HB 2185's own missing-middle run only (--set middle_max_units=4 --middle-parking market); section 602(d) is that bill's clause");
+  const f5Sources: [AssumptionFile, string[]][] = [
+    ...(aduRulesFile ? [[aduRulesFile, aduRulesFile.parameters.map((q) => q.id)] as [AssumptionFile, string[]]] : []),
+    ...(lotFitFile ? [[lotFitFile, lotFitFile.parameters.map((q) => q.id)] as [AssumptionFile, string[]]] : []),
+    ...(apFile ? [[apFile, apFile.parameters.map((q) => q.id)] as [AssumptionFile, string[]], [apClockFile!, ["ac_permit_months_now", "ac_permit_risk_share"]] as [AssumptionFile, string[]]] : []),
+    ...(stairFile ? [[stairFile, ["ss_cost_saving_share"]] as [AssumptionFile, string[]]] : []),
+  ];
+  const f5Cache = new Map<number, Draws>();
+  // The lever files' own draws at D draws (the first D of each per-id stream), pins applied.
+  const f5Draws = (D: number): Draws => {
+    let x = f5Cache.get(D);
+    if (!x) { x = new Map(f5Sources.flatMap(([f, ids]) => [...drawParameters([f], ids, D, seed)])); for (const [id, val] of pins) if (x.has(id)) x.set(id, new Float64Array(D).fill(val)); f5Cache.set(D, x); }
+    return x;
+  };
+  /** A scenario's draws plus the F5 lever files' (keeps a traced map traced: the lever ids are added to a copy). */
+  const withF5 = (q: Draws, D: number): Draws => {
+    if (!f5Sources.length) return q;
+    const out: Draws = new (q.constructor as new (x: Draws) => Draws)(q);
+    for (const [id, x] of f5Draws(D)) if (!out.has(id)) out.set(id, x);
+    return out;
+  };
+  for (const [id] of pins) if (!known(id) && !f5Sources.some(([f]) => f.parameters.some((q) => q.id === id))) throw new Error(`--set ${id}: unknown assumption`);
   const applyPins = (p: Draws) => { for (const [id, x] of pins) if (p.has(id)) p.set(id, new Float64Array(p.get(id)!.length).fill(x)); return p; };
   const params = applyPins(drawParameters(files, ids, draws, seed));
 
@@ -1254,27 +1430,81 @@ async function main(): Promise<void> {
   const EXCLUSION_NOT_APPLIED: Record<string, string> = { tod_benchmark: "station-area homes are not split by place", value_gap: "describes counties, not a reform",
     office_conversion_scenario: "the downtown office market is estimated as it is; the exclusion does not change it" };
   let exclusionOut: Record<string, unknown> | undefined;
-  if (EXCLUDE.length) {
+  // D-381 reach_population: the county-subdivision table (SHA-256 checked against data/frozen/manifest.json), read only
+  // away from the official setting ("statewide"). Population and county settings act through c.reformReach (the same
+  // scope as --exclude-places, D-205); hb2185 acts on missing middle only, as tiers (REACH_TIERS).
+  let reachRows: ExcludedPlace[] = [];
+  let REACH_TIERS: { maxUnits: number; lots: number }[][] | undefined;
+  let reachOut: Record<string, unknown> | undefined;
+  const reachParts: MunicipalPart[] = [];
+  const reachCounty: CountyHomes = new Map();
+  if (F5_REACH !== undefined) {
+    const manifest = JSON.parse(readFileSync("data/frozen/manifest.json", "utf8")) as { files: { file: string; sha256: string }[] };
+    const csv = (path: string) => {
+      const want = manifest.files.find((f) => f.file === path)?.sha256;
+      const got = createHash("sha256").update(readFileSync(path)).digest("hex");
+      if (!want || want !== got) throw new Error(`--reach-population: ${path} does not match its SHA-256 in data/frozen/manifest.json`);
+      const [head, ...lines] = readFileSync(path, "utf8").trim().split("\n");
+      const cols = head!.split(",");
+      return lines.map((l) => { const x = l.split(","); return Object.fromEntries(cols.map((c, i) => [c, x[i]!])) as Record<string, string>; });
+    };
+    for (const r of csv(REACH_PARTS)) if (r.geoid!.startsWith(stateFips)) reachParts.push({ geoid: r.geoid!, pop2020: +r.pop_2020!, landSqM: +r.aland_m2!, sfDetached: +r.sf_detached!, housingUnits: +r.homes_all! });
+    for (const r of csv(REACH_COUNTIES)) reachCounty.set(r.county!, { sfDetached: +r.sf_detached!, housingUnits: +r.homes_all! });
+    const x = F5_REACH;
+    const setting: ReachSetting = x === "hb2185" ? "statewide"
+      : x.startsWith("counties:") ? { counties: x.slice("counties:".length).split(",").filter(Boolean) }
+      : /^\d+$/.test(x) ? { minPopulation: Number(x) }
+      : (() => { throw new Error(`--reach-population ${x}: statewide, a whole number, hb2185 or counties:<5-digit>,...`); })();
+    if (typeof setting === "object" && "counties" in setting) for (const g of setting.counties) if (!contexts.some((c) => c.geoid === g)) throw new Error(`--reach-population: county ${g} is not a county of this run`);
+    reachRows = reachExclusions(reachParts, reachCounty, setting, EXCLUDE.map((e) => e.place));
+    reachOut = { setting: x, ...(x === "hb2185" ? { district_reading_share: F5_DISTRICT_SHARE } : {}), parts_excluded: reachRows.length,
+      municipalities_excluded: new Set(reachRows.map((r) => municipality(r.place))).size,
+      source: `${REACH_PARTS} and ${REACH_COUNTIES} (2020 census population and land area, ACS B25024 homes; D-381)`,
+      disclosure: REACH_DISCLOSURE, bias: "under" };
+  }
+  if (EXCLUDE.length || reachRows.length) {
     const rows = new Map((await read<{ geoid: string; units_1_detached: number | null; units_in_structure_total: number | null; vintage: number }>("acs5_place_housing", ["geoid", "units_1_detached", "units_in_structure_total", "vintage"])).map((r) => [r.geoid, r]));
     const need = (g: string) => {
       const r = rows.get(g);
       if (r?.units_1_detached == null || r.units_in_structure_total == null) throw new Error(`--exclude-places: ACS counts missing for ${g} in ${DATA}/acs5_place_housing.parquet`);
       return r;
     };
-    const reach = reformReach(EXCLUDE.map(({ place, county }) => {
+    const reach = reformReach([...EXCLUDE.map(({ place, county }) => {
       if (county.slice(0, 2) !== stateFips) throw new Error(`--exclude-places: county ${county} is not in state ${stateFips}`);
       if (!contexts.some((c) => c.geoid === county)) throw new Error(`--exclude-places: county ${county} is not a county of this run`);
       const p = need(place), c = need(county);
       return { place, county, placeSfDetached: p.units_1_detached!, countySfDetached: c.units_1_detached!, placeHousingUnits: p.units_in_structure_total!, countyHousingUnits: c.units_in_structure_total! };
-    }));
+    }), ...reachRows]);
     for (const c of contexts) { const r = reach.get(c.geoid); if (r) c.reformReach = { lots: r.lots, units: r.units }; }
+    // D-381: with a reach setting a county may list hundreds of county subdivisions, so their count is written instead.
+    const placesOf = (ps: string[]) => (reachRows.length ? { places: ps.filter((x) => x.length === 7), county_subdivisions_excluded: ps.filter((x) => x.length === 10).length } : { places: ps });
     exclusionOut = {
       places: EXCLUDE.map((e) => `${e.place}:${e.county}`),
-      counties: Object.fromEntries([...reach].map(([g, r]) => [g, { places: r.places, lots_reached: Number(r.lots.toFixed(4)), homes_reached: Number(r.units.toFixed(4)) }])),
+      ...(reachOut ? { reach_population: reachOut } : {}),
+      counties: Object.fromEntries([...reach].map(([g, r]) => [g, { ...placesOf(r.places), lots_reached: Number(r.lots.toFixed(4)), homes_reached: Number(r.units.toFixed(4)) }])),
       applies_to: [] as string[], // filled once the scenarios are built: every scenario of the run not in not_applied (D-205)
       not_applied: EXCLUSION_NOT_APPLIED,
-      method: `Each county's increment × the share of its single-family detached homes (lot-based scenarios) or of all its homes (parking, fees) outside the excluded places; ACS ${Number(rows.get(EXCLUDE[0]!.county)!.vintage) - 4}–${rows.get(EXCLUDE[0]!.county)!.vintage} 5-year B25024, places and counties of the same release. In a state with an ADU law in force, its 'current law alone' note covers the reformed area only.`,
+      method: !EXCLUDE.length ? "D-381: each county's increment × the share of its single-family detached homes (lot-based scenarios) or of all its homes (parking, fees) in the municipalities the setting reaches; ACS 2020-2024 5-year B25024 county subdivisions and counties of the same release (data/frozen/census_cousub_reach)."
+        : `Each county's increment × the share of its single-family detached homes (lot-based scenarios) or of all its homes (parking, fees) outside the excluded places; ACS ${Number(rows.get(EXCLUDE[0]!.county)!.vintage) - 4}–${rows.get(EXCLUDE[0]!.county)!.vintage} 5-year B25024, places and counties of the same release. In a state with an ADU law in force, its 'current law alone' note covers the reformed area only.`,
     };
+  }
+
+  // D-381 HB 2185 section 602(d) tiers for missing middle: r_k, the share of a county's lots in municipalities allowing
+  // k homes or more (with any place exclusion nested); increment = MM(4) r4 + MM(3)(r3 - r4) + MM(2)(r2 - r3).
+  if (F5_REACH === "hb2185") {
+    const placeRows: ExcludedPlace[] = [];
+    if (EXCLUDE.length) throw new Error("--reach-population hb2185: HB 2185's own run carries no place exclusion");
+    const r = (k: 2 | 3 | 4) => reformReach([...placeRows, ...reachExclusions(reachParts, reachCounty, { hb2185Homes: k, districtShare: F5_DISTRICT_SHARE }, [])]);
+    const [r2, r3, r4] = [r(2), r(3), r(4)];
+    const at = (m: Map<string, { lots: number }>, g: string) => m.get(g)?.lots ?? 1;
+    REACH_TIERS = contexts.map((c) => {
+      const a4 = at(r4, c.geoid), a3 = at(r3, c.geoid), a2 = at(r2, c.geoid);
+      if (!(a4 <= a3 + 1e-12 && a3 <= a2 + 1e-12)) throw new Error(`--reach-population hb2185: tiers not nested in ${c.geoid}`);
+      return [{ maxUnits: 4, lots: a4 }, { maxUnits: 3, lots: a3 - a4 }, { maxUnits: 2, lots: a2 - a3 }];
+    });
+    reachOut = { ...reachOut, applies_to: ["missing_middle_benchmark"], tiers: HB2185_TIERS.map(([homes, pop, dens]) => ({ homes, population_at_least: pop, density_above_per_sq_mi: dens })),
+      counties: Object.fromEntries(contexts.map((c, i) => [c.geoid, { lots_reached_4: Number(REACH_TIERS![i]![0]!.lots.toFixed(4)), lots_reached_3_or_more: Number(at(r3, c.geoid).toFixed(4)), lots_reached_2_or_more: Number(at(r2, c.geoid).toFixed(4)) }])) };
+    exclusionOut = { reach_population: reachOut, places: [], counties: {}, applies_to: ["missing_middle_benchmark"], not_applied: {}, method: "D-381: HB 2185 section 602(d) tiers on missing middle only; every other scenario reaches statewide." };
   }
 
   // --- eligible lots and lot room (D-042, D-046): parcel counts where usable, else validated national estimates
@@ -1436,20 +1666,27 @@ async function main(): Promise<void> {
   // D-239 (Paul 2026-10-20): major stops also include stops a bus route (BRT included) serves every 15 minutes or
   // better in both weekday peaks, from the GTFS feeds NTD reporters submit to FTA (D-241; table frequent_bus_stops, adapter
   // adapters/national/gtfs_frequent_stops.py; PRC 21155(b) service interval). Optional table: absent = rail only.
-  const FREQ_TABLE = `${DATA}/frequent_bus_stops.parquet`;
+  // D-378 tod_frequency (--tod-stops): 10, 20 or 30 minutes read frequent_bus_stops_h<h>.parquet (built from the archived
+  // feeds by adapters/national/gtfs_frequent_stops.py --headway <h>; never the official table as a fallback); "rail" reads
+  // no bus table and carries its own label, separate from D-247's tod_rail_only.
+  const TOD_RAIL = F5_TOD === "rail";
+  const FREQ_TABLE_NAME = F5_TOD && !TOD_RAIL ? `frequent_bus_stops_h${F5_TOD}` : "frequent_bus_stops";
+  const FREQ_TABLE = `${DATA}/${FREQ_TABLE_NAME}.parquet`;
+  if (F5_TOD && !TOD_RAIL && !existsSync(FREQ_TABLE)) throw new Error(`--tod-stops ${F5_TOD}: ${FREQ_TABLE} is missing; build it with uv run --frozen python -m adapters.national.gtfs_frequent_stops --headway ${F5_TOD} (no fallback to the official table)`);
   // D-247 (disclosed bug fix): the table was optional and a missing table silently gave rail-only TOD, with nothing in the
   // run file to show it. Now its SHA-256 (or its absence) is recorded in reproduce.optional_tables, and a production run
   // without it stops unless --allow-rail-only-tod is given (the run is then labelled tod_rail_only and never published).
   // As-of runs never read it (today's GTFS feeds postdate every cutoff).
-  const freqPresent = existsSync(FREQ_TABLE);
-  const RAIL_ONLY_TOD = !asOf && !freqPresent;
+  const freqPresent = !TOD_RAIL && existsSync(FREQ_TABLE);
+  const RAIL_ONLY_TOD = !asOf && !TOD_RAIL && !freqPresent;
   if (RAIL_ONLY_TOD && !values["allow-rail-only-tod"])
     throw new Error(`${FREQ_TABLE} is missing: TOD would count rail stations only (D-239 includes frequent bus stops). Build it (adapters/national/gtfs_frequent_stops.py, make data) or pass --allow-rail-only-tod for a labelled, unpublished run (D-247)`);
   const freqTableRecord = asOf ? { present: false, read: false, reason: "not read in as-of runs: today's GTFS feeds postdate the cutoff" }
+    : TOD_RAIL ? { present: false, read: false, reason: "tod_frequency setting rail only (D-378): no bus table read" }
     : freqPresent ? { present: true, read: true, sha256: createHash("sha256").update(readFileSync(FREQ_TABLE)).digest("hex") }
     : { present: false, read: false, reason: "missing; run with --allow-rail-only-tod (rail stations only)" };
   const freqBusStops = !asOf && freqPresent
-    ? (await read<{ lat: number; lon: number; feed_id: number | bigint; provider: string }>("frequent_bus_stops", ["lat", "lon", "feed_id", "provider"])) : [];
+    ? (await read<{ lat: number; lon: number; feed_id: number | bigint; provider: string }>(FREQ_TABLE_NAME, ["lat", "lon", "feed_id", "provider"])) : [];
   const majorStops = allRailStops.filter((s) => !s.street_running);
   const busStops = freqBusStops.map((b) => ({ lat: b.lat, lon: b.lon })); // union of circles, model/src/tod.ts (D-239)
   const todMaxDensity = param(scen, "tod_exclude_tract_density_from").value;
@@ -1684,12 +1921,59 @@ async function main(): Promise<void> {
     contexts.forEach((c, i) => { c.absorptionDraws = env.absorption[i]; });
     try { return f(); } finally { contexts.forEach((c, i) => { c.absorptionDraws = keep[i]; }); }
   };
+  // --- D-387 F5 lever arguments for one scenario call (q: that call's draws, D: its draw count). At official settings
+  // each helper returns {} (or the contexts themselves), so the published calls are unchanged.
+  const approvalFor = (x: Draws, D: number, treasury: number): ApprovalProcessEffect => approvalProcessEffect({
+    byRight: F5_HEARING ? "hearing" : "by_right", design: F5_REVIEW ? "local_review" : "objective", params: x, treasury10y: treasury, draws: D,
+    ...(F5_ODDS !== undefined ? { approvalOdds: F5_ODDS } : {}), ...(F5_PREMIUM !== undefined ? { designCostPremium: F5_PREMIUM } : {}) });
+  const f5Adu = (q: Draws, D: number, treasury: number) => {
+    if (!F5_ADU_RULES && !F5_APPROVAL) return {};
+    const x = withF5(q, D);
+    return {
+      ...(F5_ADU_PER_LOT !== undefined ? { aduPerLot: F5_ADU_PER_LOT, ...(F5_ADU_PER_LOT === 2 ? { secondUnitFactor: secondUnitFactorDraws(x) } : {}) } : {}),
+      ...(F5_OWNER ? { ownerFactor: ownerRuleFactors(F5_OWNER, contexts, x, D) } : {}),
+      ...(F5_APPROVAL ? { approvalProcess: approvalFor(x, D, treasury) } : {}),
+    };
+  };
+  // D-382 setbacks: g per density class (the main draws), applied to every county's room share for ADU runs only
+  // (never to California's reference room share, its calibration rows or any other scenario).
+  let gByClass: Map<string, Float64Array> | undefined;
+  const aduCounties = (): CountyContext[] => {
+    if (!F5_SETBACKS) return contexts;
+    gByClass ??= new Map((["rural", "suburban", "urban"] as const).map((k) => [k, setbackRoomFactorDraws(withF5(params, draws), k, F5_SETBACKS, draws)]));
+    return contexts.map((c) => ({ ...c, roomShareDraws: c.roomShareDraws && roomShareWithSetbacks(c.roomShareDraws, gByClass!.get(c.densityClass!)!) }));
+  };
+  // D-382 max_stories: f(setting) / f(official) per density class and draw, and the taller form's cost factor.
+  const SINGLE_STAIR_STORIES = values["single-stair"]?.startsWith("pa_whatif_") ? SINGLE_STAIR_VARIANTS[values["single-stair"] as SingleStairVariant].maxStories : null;
+  const storiesCache = new WeakMap<Float64Array, { storiesFactor: Float64Array[]; storyCostFactor?: Float64Array; shareByClass: Map<string, Float64Array> }>();
+  const storiesArgs = (q: Draws, D: number) => {
+    const key = get(q, "mm_units_per_project");
+    let a = storiesCache.get(key);
+    if (!a) {
+      const lf = withF5(q, D), st = F5_STORIES!;
+      const units = get(lf, "mm_units_per_project"), maxU = v(bench, "middle_max_units"), minU = v(bench, "middle_min_units");
+      const homesPerLot = Float64Array.from({ length: D }, (_, d) => Math.min(maxU, Math.max(minU, Math.round(units[d]!))));
+      const byClass = new Map((["rural", "suburban", "urban"] as const).map((k) => [k, storiesFactorDraws(lf, k, st, homesPerLot, D)]));
+      const premium = st > OFFICIAL_STORIES ? get(lf, "f4_cost_premium_above_3_stories") : undefined, stair = st > OFFICIAL_STORIES ? get(lf, "ss_cost_saving_share") : undefined;
+      a = { storiesFactor: contexts.map((c) => byClass.get(c.densityClass!)!),
+        ...(premium ? { storyCostFactor: Float64Array.from({ length: D }, (_, d) => storyCostFactor(st, SINGLE_STAIR_STORIES, premium[d]!, stair![d]!, 1)) } : {}),
+        shareByClass: new Map((["rural", "suburban", "urban"] as const).map((k) => [k, storyCostShareDraws(lf, k, st, homesPerLot, D)])) };
+      storiesCache.set(key, a);
+    }
+    return { stories: F5_STORIES!, storiesFactor: a.storiesFactor, ...(a.storyCostFactor ? { storyCostFactor: a.storyCostFactor } : {}) };
+  };
+  const f5Middle = (q: Draws, D: number, market: boolean, treasury: number) => ({
+    ...(F5_PARKING_CAP !== undefined && market ? { parkingCap: F5_PARKING_CAP } : {}),
+    ...(F5_STORIES !== undefined ? storiesArgs(q, D) : {}),
+    ...(F5_APPROVAL ? { approvalProcess: approvalFor(withF5(q, D), D, treasury) } : {}),
+    ...(REACH_TIERS ? { reachTiers: REACH_TIERS } : {}),
+  });
   const aduCredit = (p: Draws, D: number, env?: ScenEnv) => env ? { riskPremium: get(p, "risk_premium_small_builder"), constructionSpread: get(p, "construction_rate_spread") } : calibrationCreditFor(D);
   // env (E-135): the downturn stress for ADU, missing middle and TOD; parking and fees never take it (baseline homes).
   const scenarios = (p0: Draws, D: number, baseCY: Float64Array[][], env?: ScenEnv) => { const p = p0; let q0: Draws | undefined; const qOf = () => (q0 ??= env ? env.credit(p0) : p0); return {
-    adu: (extra: { countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array }; reportCovered?: boolean } = {}) => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "adu"), runAduBenchmark({ counties: contexts, reference: aduRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws: D, params: q, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(q), localLaw: localAduLaw(q), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(q), calibrationCredit: aduCredit(p0, D, env), priorRate: usePrior ? { urban: get(q, priorIds.urban), "not urban": get(q, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(q), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}), ...(ADU_ALL ? { captureLedgerInputs: true } : {}), ...extra })); }),
-    middle: (o: { marketParking?: boolean } = {}) => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws: D, params: q, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), feesPerHome: countyFees(q), rateShift: env?.rateShift ?? shift0 / 100, costFactor: env?.costFactor ?? costFactorMid, premiumShift: env?.premiumShift ?? premiumShift, ...(MARKET_PARKING || o.marketParking ? { marketParking: true } : {}) })); }),
-    parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feesPerHome: countyFees(p) })),
+    adu: (extra: { countyApproval?: { costFactor: Float64Array; premiumCut: Float64Array }; reportCovered?: boolean } = {}) => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "adu"), runAduBenchmark({ counties: aduCounties(), reference: aduRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws: D, params: q, ...f5Adu(q, D, env?.treasuryForProjects ?? treasuryForProjects), minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(q), localLaw: localAduLaw(q), calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(q), calibrationCredit: aduCredit(p0, D, env), priorRate: usePrior ? { urban: get(q, priorIds.urban), "not urban": get(q, priorIds["not urban"]) } : undefined, calibrationShare: detachedShareFor(q), seed, ...(SCORE_WEIGHTS ? { countyWeights: SCORE_WEIGHTS } : {}), ...(ADU_ALL ? { captureLedgerInputs: true } : {}), ...extra })); }),
+    middle: (o: { marketParking?: boolean } = {}) => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "middle"), runMissingMiddleBenchmark({ counties: contexts, reference: mmRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws: D, params: q, minUnits: v(bench, "middle_min_units"), maxUnits: v(bench, "middle_max_units"), feesPerHome: countyFees(q), rateShift: env?.rateShift ?? shift0 / 100, costFactor: env?.costFactor ?? costFactorMid, premiumShift: env?.premiumShift ?? premiumShift, ...(MARKET_PARKING || o.marketParking ? { marketParking: true } : {}), ...f5Middle(q, D, MARKET_PARKING || !!o.marketParking, env?.treasuryForProjects ?? treasuryForProjects) })); }),
+    parking: () => (ensureHazards(p, D, "own"), runParkingBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feesPerHome: countyFees(p), ...(F5_PARKING_CAP !== undefined ? { parkingCap: F5_PARKING_CAP } : {}) })),
     tod: (homes = todHomes, market = true) => withEnv(env, () => { const q = qOf(); return (ensureHazards(q, D, "midrise"), runTodBenchmark({ counties: contexts, stationAreaHomes: homes, years, draws: D, params: q, anchor: market ? todAnchor : undefined, treasury10y, rateShift: env?.rateShift ?? shift0 / 100, costFactor: env?.costFactor ?? costFactorMid, premiumShift: env?.premiumShift ?? premiumShift })); }),
     fees: () => (ensureHazards(p, D, "own"), runFeeBenchmark({ counties: contexts, baselineCountyYear: baseCY, years, draws: D, params: p, feeBeforePerUnit: feeBefore, cutShare: cut })),
     // Companion (D-054, E-101): the same cut applied to each county's pooled-then-local fee level; run wherever the
@@ -1912,7 +2196,8 @@ async function main(): Promise<void> {
   // subdivisions on smaller lots (a land-cost cut on new 1-unit homes); statute variants from the register.
   const placeRows = LSC && TX_SB15_COVERED_PLACES[stateFips] ? await read<{ geoid: string; units_1_detached: number | null }>("acs5_place_housing", ["geoid", "units_1_detached"]) : [];
   const runLotSizeCapLever = (variant: LotSizeCapVariant) => {
-    const lp: Draws = applyPins(new Map([...params, ...drawParameters([lscFile!], lscFile!.parameters.map((q) => q.id), draws, seed)]));
+    // D-380 edit 0: the nine lot shares drawn nested within each density class (one shared uniform per class and draw).
+    const lp: Draws = applyPins(new Map([...params, ...drawParameters([lscFile!], lscFile!.parameters.map((q) => q.id), draws, seed), ...drawNestedLotShares(lscFile!, draws, seed)]));
     const terms = LOT_SIZE_CAP_VARIANTS[variant];
     const lscFees = countyFees(lp); // E-101: the same pooled-then-local fees as every scenario
     const usesPlaces = (t: typeof terms) => [...t.split, ...t.subdivision].some((x) => x.coverage === "covered_places");
@@ -1969,8 +2254,18 @@ async function main(): Promise<void> {
       non_negative: r.countyYearDraws!.every((cy) => cy.every((yd) => yd.every((u) => u >= 0))),
       m2_direction: contexts.every((c, i) => !(c.medianValue > 0) || !(c.medianGrossRent > 0) || every((d) => { const f = r.m2FactorDraws[i]![d]!; return rh(uV[d]!) > rh(uH[d]!) ? f >= 1 - 1e-12 : rh(uV[d]!) < rh(uH[d]!) ? f <= 1 + 1e-12 : Math.abs(f - 1) < 1e-12; })),
       smaller_cap_not_lower: every((d) => smaller.subdivision.stateTotalDraws[d]! >= r.subdivision.stateTotalDraws[d]! - 1e-9),
+      // D-380 (coordinator ruling): on a Pennsylvania cap, the three caps on the same draws; a smaller cap never gives
+      // fewer homes in any county, year and draw, for each channel and the total.
+      ...(variant.startsWith("pa_cap_") ? (() => {
+        const rows = (["pa_cap_3000", "pa_cap_5000", "pa_cap_10000"] as LotSizeCapVariant[]).map((x) => (x === variant ? r : run(x)));
+        const ge = (a: Float64Array[][], b: Float64Array[][]) => a.every((cy, ci) => cy.every((yd, h) => yd.every((u, d) => u >= b[ci]![h]![d]! - 1e-9)));
+        const ordered = (f: (x: typeof r) => Float64Array[][]) => ge(f(rows[0]!), f(rows[1]!)) && ge(f(rows[1]!), f(rows[2]!));
+        return { pa_smaller_cap_not_fewer_total: ordered((x) => x.countyYearDraws!), pa_smaller_cap_not_fewer_splits: ordered((x) => x.split.countyYearDraws!),
+          pa_smaller_cap_not_fewer_subdivisions: ordered((x) => x.subdivision.countyYearDraws!) };
+      })() : {}),
     };
-    const others = (Object.keys(LOT_SIZE_CAP_VARIANTS) as LotSizeCapVariant[]).filter((x) => x !== variant && (!usesPlaces(LOT_SIZE_CAP_VARIANTS[x]) || list))
+    // D-380: other variants are the statute rows only (the Pennsylvania what-if caps never join a statute run's list).
+    const others = (Object.keys(LOT_SIZE_CAP_VARIANTS) as LotSizeCapVariant[]).filter((x) => LOT_SIZE_CAP_VARIANTS[x].register.length > 0 && x !== variant && (!usesPlaces(LOT_SIZE_CAP_VARIANTS[x]) || list))
       .map((x) => ({ variant: x, five_year_total: roundRange(run(x).state.total) }));
     return { ...r, variant, checks, covered, others, splitPriorMean };
   };
@@ -2052,15 +2347,26 @@ async function main(): Promise<void> {
       no_saving_no_homes: every((d) => Math.abs(zero.stateTotalDraws[d]!) < 1e-9),
       within_ranges: every((d) => r.effect.costCut[d]! >= 0 && r.effect.costCut[d]! <= sv[d]! + 1e-15 && r.effect.uplift[d]! >= 0),
     };
-    const others = (Object.keys(SINGLE_STAIR_VARIANTS) as SingleStairVariant[]).filter((x) => x !== variant)
+    // D-379: other variants and the ordering checks are the six statute rows only (the Pennsylvania what-if rows never
+    // join a statute run's lists, so published runs keep their blocks).
+    const others = (SINGLE_STAIR_STATUTE_VARIANTS as readonly SingleStairVariant[]).filter((x) => x !== variant)
       .map((x) => { const o = run(SINGLE_STAIR_VARIANTS[x], sp, x);
         // D-126: the headline is the cost channel; the small-lot channel is reported apart as a possible additional effect.
         return { variant: x, five_year_total: roundRange(o.costChannel.state.total), possible_additional_small_lots: roundRange(o.smallLotChannel.state.total) }; });
     // Ordering checks against the statewide 6-story variant (same draws): local options and lower limits never exceed it.
     const mt = variant === "mt_sb213" ? r : run(SINGLE_STAIR_VARIANTS.mt_sb213, sp, "mt_sb213");
-    const ordering = Object.fromEntries((Object.keys(SINGLE_STAIR_VARIANTS) as SingleStairVariant[]).filter((x) => x !== "mt_sb213")
+    const ordering = Object.fromEntries((SINGLE_STAIR_STATUTE_VARIANTS as readonly SingleStairVariant[]).filter((x) => x !== "mt_sb213")
       .map((x) => { const o = x === variant ? r : run(SINGLE_STAIR_VARIANTS[x], sp, x); return [`mt_sb213_not_below_${x}`, every((d) => o.stateTotalDraws[d]! <= mt.stateTotalDraws[d]! + 1e-9)]; }));
-    return { ...r, variant, checks: { ...checks, ...ordering }, others };
+    // D-379 lever direction (register): on a Pennsylvania row, the three rows on the same draws, channel A at 4 <= 5 <= 6 in
+    // every county, year and draw; pa_whatif_6 equals mt_sb213 and pa_whatif_4 equals nh_sb282 (same terms, statewide).
+    const pa = variant.startsWith("pa_whatif_") ? (() => {
+      const rows = (["pa_whatif_4", "pa_whatif_5", "pa_whatif_6"] as SingleStairVariant[]).map((x) => (x === variant ? r : run(SINGLE_STAIR_VARIANTS[x], sp, x)).costChannel.countyYearDraws!);
+      const le = (a: Float64Array[][], b: Float64Array[][]) => a.every((cy, ci) => cy.every((yd, h) => yd.every((u, d) => u <= b[ci]![h]![d]! + 1e-9)));
+      const eq = (a: Float64Array[][], b: Float64Array[][]) => a.every((cy, ci) => cy.every((yd, h) => yd.every((u, d) => Math.abs(u - b[ci]![h]![d]!) <= 1e-9)));
+      return { channel_a_4_le_5_le_6: le(rows[0]!, rows[1]!) && le(rows[1]!, rows[2]!), pa_whatif_6_equals_mt_sb213: eq(rows[2]!, mt.costChannel.countyYearDraws!),
+        pa_whatif_4_equals_nh_sb282: eq(rows[0]!, run(SINGLE_STAIR_VARIANTS.nh_sb282, sp, "nh_sb282").costChannel.countyYearDraws!) };
+    })() : {};
+    return { ...r, variant, checks: { ...checks, ...ordering, ...pa }, others };
   };
   // E-135: a downturn run's own ADU, missing-middle and TOD results carry the stress path (the block's entry equals them).
   const SC_ENV = ECONOMY === "downturn" ? downturnEnv : undefined;
@@ -2075,7 +2381,7 @@ async function main(): Promise<void> {
   const runTypes = (env: ScenEnv | undefined) => {
     const typesParams = env ? env.credit(params) : params; // E-135: the same mechanism as the benchmark, so the same stress
     return withEnv(env, () => (Object.keys(TYPE_NAMES) as (keyof typeof TYPE_NAMES)[]).map((k) => runAduBenchmark({
-      counties: contexts, reference: aduRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws, params: typesParams, minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(typesParams), localLaw: localAduLaw(typesParams),
+      counties: aduCounties(), reference: aduRef, treasury10y: env?.treasuryForProjects ?? treasuryForProjects, years, draws, params: typesParams, ...f5Adu(typesParams, draws, env?.treasuryForProjects ?? treasuryForProjects), minSqft: v(bench, "adu_min_size_sqft"), currentLaw: aduLaw(typesParams), localLaw: localAduLaw(typesParams),
       calibration: aduCalibration, outsideCalibrationState: stateFips !== REFERENCE_FIPS, transferByType: transferByTypeFor(typesParams), calibrationCredit: aduCredit(params, draws, env), seed,
       priorRate: usePrior ? { urban: get(typesParams, priorIds.urban), "not urban": get(typesParams, priorIds["not urban"]) } : undefined,
       variant: { name: TYPE_NAMES[k], sqft: get(params, `adu_types_sqft_${k}`), costRatio: get(params, `adu_types_cost_ratio_${k}`), rentRatio: get(params, `adu_types_rent_ratio_${k}`),
@@ -2091,7 +2397,10 @@ async function main(): Promise<void> {
   const sumAllTypes = (det: ReturnType<typeof main.adu>, types: typeof aduTypes) => {
     const parts = [{ name: "detached", r: det }, ...types.map((r) => ({ name: r.scenario, r }))];
     if (parts.some((p) => !p.r.ledgerInputs)) throw new Error("--adu-headline all_types: ledger inputs missing (captureLedgerInputs)");
-    const shared = aduTypesOnOneLedger(parts.map((p) => ({ name: p.name, inputs: p.r.ledgerInputs! })), years.length, draws);
+    // D-384: the ADU-rules settings on the shared ledger (undefined at official settings: the published path, unchanged).
+    const rules = F5_ADU_RULES ? (() => { const x = withF5(params, draws); return { aduPerLot: F5_ADU_PER_LOT ?? 1, ...(F5_ADU_PER_LOT === 2 ? { secondUnitFactor: secondUnitFactorDraws(x) } : {}),
+      ...(F5_OWNER ? { ownerFactor: ownerRuleFactors(F5_OWNER, contexts, x, draws) } : {}) }; })() : undefined;
+    const shared = aduTypesOnOneLedger(parts.map((p) => ({ name: p.name, inputs: p.r.ledgerInputs! })), years.length, draws, rules);
     // D-288 check on the run's real inputs (off unless GLASSBOX_PHASEB_CHECK names an output file): P2.1 properties per county on the first 200 draws.
     const checkOut = process.env.GLASSBOX_PHASEB_CHECK;
     if (checkOut && !phaseBChecked) {
@@ -3066,10 +3375,19 @@ async function main(): Promise<void> {
     sources: { id: string; version: string; fetched_at: string; output_sha256: string }[];
   };
   // Non-default draw counts change the numbers, so they are part of the command and the run ID.
-  const drawFlags = (NO_ADU.on ? " --fresh-without-adu" : "") + (values["shared-lots-diagnostic"] ? " --shared-lots-diagnostic" : "") + (ECON ? ` --economy ${ECONOMY}` : "") + (SLK ? ` --stress-lockin ${SLK.level}` : "") + (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
+  const drawFlags0 = (NO_ADU.on ? " --fresh-without-adu" : "") + (values["shared-lots-diagnostic"] ? " --shared-lots-diagnostic" : "") + (ECON ? ` --economy ${ECONOMY}` : "") + (SLK ? ` --stress-lockin ${SLK.level}` : "") + (values.draws ? ` --draws ${draws}` : "") + (values["sensitivity-draws"] ? ` --sensitivity-draws ${SENSITIVITY_DRAWS}` : "") + pins.map(([id, x]) => ` --set ${id}=${x}`).join("") + (values["demand-shock"] ? ` --demand-shock ${values["demand-shock"]}` : "") + (values["credit-shock"] ? ` --credit-shock ${values["credit-shock"]}` : "")
     + (asOf ? ` --as-of ${asOf.as_of_date} --data-dir ${relative(process.cwd(), resolve(DATA))} --refit ${relative(process.cwd(), resolve(REFIT!))}` : REFIT ? ` --refit ${relative(process.cwd(), resolve(REFIT))}` : "") + (values.place ? ` --place ${values.place} --place-county ${values["place-county"]}` : "") + (PLACE_OTHER_COUNTIES.length ? ` --place-other-counties ${PLACE_OTHER_COUNTIES.join(",")} --place-primary-share ${values["place-primary-share"]}` : "")
     + (values["place-structure"] ? ` --place-structure ${values["place-structure"]}` : "") + (values["place-components"] !== "missing_middle,parking" ? ` --place-components ${values["place-components"]}` : "") + (values["score-years"] ? ` --score-years ${values["score-years"]}` : "") + (values["score-weights"] ? ` --score-weights ${values["score-weights"]}` : "") + (values.overlay !== "overlay.yaml" ? ` --overlay ${values.overlay}` : "")
     + (values["lot-size"] ? ` --lot-size ${values["lot-size"]}` : "") + (EXCLUDE.length ? ` --exclude-places ${EXCLUDE.map((e) => `${e.place}:${e.county}`).join(",")}` : "") + (MARKET_PARKING ? " --middle-parking market" : "") + (CBR ? ` --commercial-by-right ${CBR}` : "") + (LSC ? ` --lot-size-cap ${LSC}` : "") + (ACL ? ` --approval-clock ${ACL}` : "") + (ADU_ALL ? " --adu-headline all_types" : "") + (SST ? ` --single-stair ${SST}` : "") + (MHL ? ` --manufactured ${MHL}` : "") + (values["without-placements-line"] ? " --without-placements-line" : "") + (LIHTC_ON ? ` --lihtc-line${values["lihtc-line-file"] ? ` --lihtc-line-file ${values["lihtc-line-file"]}` : ""}` : "") + (OCV ? ` --office-conversion ${OCV}` : "") + (OCV && OCL.length ? ` --office-conversion-layers ${OCL.join(",")}` : "") + (values["baseline-anchor"] ? ` --baseline-anchor ${values["baseline-anchor"]}` : "") + (values["baseline-centre"] ? ` --baseline-centre ${values["baseline-centre"]}` : "") + (values["lot-state-pooling"] ? ` --lot-state-pooling ${values["lot-state-pooling"]}` : "") + (values["baseline-cycle-drift"] ? ` --baseline-cycle-drift ${values["baseline-cycle-drift"]}` : "") + (values["baseline-metro"] ? ` --baseline-metro ${values["baseline-metro"]}` : "") + (values["baseline-split"] ? ` --baseline-split ${values["baseline-split"]}` : "") + (values["baseline-e188"] ? ` --baseline-e188 ${values["baseline-e188"]}` : "") + (values["baseline-ranges"] ? ` --baseline-ranges ${values["baseline-ranges"]}` : "") + (E191_RATE !== undefined ? ` --e191-mm-rate ${values["e191-mm-rate"]}` : "");
+  // D-387: F5 lever flags (absent at official settings, so the published commands and run IDs are unchanged).
+  const drawFlags = drawFlags0 + ["adu-per-lot", "owner-occupancy", "setbacks", "max-stories", "parking-cap", "by-right", "relief-odds", "design-standards", "design-premium", "reach-population", "reach-district-share", "tod-stops"]
+    .filter((k) => (values as Record<string, unknown>)[k] !== undefined).map((k) => ` --${k} ${(values as Record<string, unknown>)[k]}`).join("");
+  if (aduRulesFile) runId.update(readFileSync(ADU_RULES_PARAMS));
+  if (lotFitFile) runId.update(readFileSync(LF_PARAMS)).update(readFileSync(LF_BINS));
+  if (apFile) runId.update(readFileSync(APPROVAL_PROCESS_PARAMS)).update(readFileSync(ACL_PARAMS));
+  if (stairFile && !SST) runId.update(readFileSync(SST_PARAMS));
+  if (pcFile) runId.update(readFileSync(PC_PARAMS));
+  if (F5_REACH !== undefined) runId.update(readFileSync(REACH_PARTS)).update(readFileSync(REACH_COUNTIES));
   runId.update(drawFlags);
   const ovFlag = SETTINGS.status === OVERRIDE_LABEL ? ` --override-settings ${JSON.stringify(SETTINGS.reason)}` : ""; // D-252
   const command = asOf
@@ -3080,7 +3398,7 @@ async function main(): Promise<void> {
   // As of a past date the demographic tables are not built (asof_manifest.json says so).
   for (const t of TABLES) if (!missingHazardTables.includes(t) && (!asOf || existsSync(`${DATA}/${t}.parquet`))) runId.update(readFileSync(`${DATA}/${t}.parquet`));
   if (asOf) for (const t of ASOF_TABLES) if (existsSync(`${DATA}/${t}.parquet`)) runId.update(`${t}:`).update(readFileSync(`${DATA}/${t}.parquet`));
-  if (!asOf && existsSync(`${DATA}/frequent_bus_stops.parquet`)) runId.update("frequent_bus_stops:").update(readFileSync(`${DATA}/frequent_bus_stops.parquet`)); // D-239
+  if (!asOf && !TOD_RAIL && existsSync(FREQ_TABLE)) runId.update("frequent_bus_stops:").update(readFileSync(FREQ_TABLE)); // D-239; D-378: the table actually read
   if (existsSync(RANGE_ERRORS_PATH)) runId.update(readFileSync(RANGE_ERRORS_PATH)); // shapes the baseline ranges (E-036)
   if (D336_ON) runId.update("d336:").update(readFileSync(D336_PATH)); // D-336 range layer (default for current county panels)
   if (values["baseline-anchor"]) runId.update(readFileSync(values["baseline-anchor"])); // E-105 what-if anchor settings
@@ -3099,7 +3417,7 @@ async function main(): Promise<void> {
   const id = runId.digest("hex").slice(0, 12);
 
   // The exclusion's scope, from the scenarios this run built (every one reads c.reformReach except EXCLUSION_NOT_APPLIED).
-  if (exclusionOut) exclusionOut.applies_to = [adu, middle, parking, tod, fees, ...(feesLocal ? [feesLocal] : [])].map((r) => r.scenario)
+  if (exclusionOut && F5_REACH !== "hb2185") exclusionOut.applies_to = [adu, middle, parking, tod, fees, ...(feesLocal ? [feesLocal] : [])].map((r) => r.scenario)
     .concat(...[[aduAll, "adu_all_types"], [lotSize, "min_lot_size_scenario"], [commercial, "commercial_by_right_scenario"], [lotCap, "lot_size_cap_scenario"],
       [clock, "approval_clock_scenario"], [stair, "single_stair_scenario"], [mfd, "manufactured_housing_scenario"], [officeConv, "office_conversion_scenario"]]
       .filter(([r]) => r).map(([, id]) => id as string))
@@ -3122,14 +3440,18 @@ async function main(): Promise<void> {
     if (!shares.upper.length && !shares.lower.length) return undefined;
     // D-229: one allocation basis for every run of the state: the places any bill run excludes (bills/definitions).
     const basis = DISTRICT_BASIS;
-    const excludedKeys = new Set(EXCLUDE.map((e) => `${e.place}:${e.county}`));
+    // D-381: a basis place whose municipality a reach setting leaves out counts as excluded (its blocks are then inside
+    // the exclusion through the county-subdivision rows below).
+    const reachMunis = new Set(reachRows.map((r) => municipality(r.place)));
+    const excludedKeys = new Set([...EXCLUDE.map((e) => `${e.place}:${e.county}`), ...basis.filter((b) => reachMunis.has(b.place)).map((b) => `${b.place}:${b.county}`)]);
     // Fixture data directories carry no 2020 block assignment; there the basis cannot be applied and the run says so.
     const haveBlocks = existsSync(`${DATA}/districts/sld_block_assignment.parquet`);
     for (const b of basis) if (EXCLUDE.some((e) => e.county === b.county) && !excludedKeys.has(`${b.place}:${b.county}`))
       throw new Error(`district allocation: county ${b.county} has a basis place this run excludes and one it reaches (${b.place}); not supported (D-229)`);
     const basisInRun = basis.filter((b) => contexts.some((c) => c.geoid === b.county) && !excludedKeys.has(`${b.place}:${b.county}`));
     const reached = !haveBlocks ? [] : basis.filter((b) => !excludedKeys.has(`${b.place}:${b.county}`) && !EXCLUDE.some((e) => e.county === b.county) && contexts.some((c) => c.geoid === b.county));
-    const { outside, inside } = await placeSplitShares(DATA, [...EXCLUDE, ...reached]);
+    const reachForDistricts = reachRows.map((e) => ({ place: e.place, county: e.county })); // D-381: 10-digit county subdivisions
+    const { outside, inside } = await placeSplitShares(DATA, [...EXCLUDE, ...reachForDistricts, ...reached]);
     const split = reached.length ? await (async () => {
       const rows = new Map((await read<{ geoid: string; units_1_detached: number | null; units_in_structure_total: number | null }>("acs5_place_housing", ["geoid", "units_1_detached", "units_in_structure_total"])).map((r) => [r.geoid, r]));
       const need = (g: string) => { const r = rows.get(g); if (r?.units_1_detached == null || r.units_in_structure_total == null) throw new Error(`district basis: ACS counts missing for ${g}`); return r; };
@@ -3289,6 +3611,47 @@ async function main(): Promise<void> {
       checks: { pass: checks.state_counties_economies.pass && (!districtChecks || districtChecks.pass), ...checks },
     };
   });
+  // --- D-387 F5 lever records: settings, labels, disclosures and limits, written only away from official settings.
+  const rangeOf = (x: Float64Array) => roundTo3(range(x));
+  const approvalJson = F5_APPROVAL ? (() => {
+    const e = approvalFor(withF5(params, draws), draws, treasuryForProjects);
+    return { by_right: e.byRight, design_standards: e.design, ...(e.approvalOdds !== undefined ? { approval_odds: e.approvalOdds, ...(e.approvalOdds === 1 ? { note: "odds 1: the neutral check run of docs/f5-wiring/E.md, outside the app's range 0.5 to 0.95" } : {}) } : {}),
+      ...(e.designCostPremium !== undefined ? { design_cost_premium: e.designCostPremium } : {}),
+      extra_months_plain_lots: rangeOf(e.plain.extraMonths), extra_months_reviewed_lots: rangeOf(e.reviewed.extraMonths),
+      cost_ratio_plain_lots: rangeOf(e.plain.costRatio), premium_add_plain_lots: rangeOf(e.plain.premiumAdd),
+      ...(e.deterrence ? { deterrence: rangeOf(e.deterrence) } : {}), ...(e.reviewShare ? { review_share: rangeOf(e.reviewShare) } : {}),
+      label: APPROVAL_PROCESS_EVIDENCE_LABEL,
+      disclosure: { ...(F5_HEARING ? { by_right: registerDisclosure("by_right") } : {}), ...(F5_REVIEW ? { design_standards: registerDisclosure("design_standards") } : {}) },
+      limits: ["Risk channel likely runs low: the premium add is the register's bounded form; a strict reverse of the approval clock is larger. Bias: under on the loss.",
+        "Months now are the single-family building-permit mean for every prototype: likely overstates the hearing effect for missing middle and understates it for ADUs.",
+        "One statewide review share: likely understates the review loss, since case-by-case review is more common in denser, higher-value towns.",
+        "Approval odds act on the yearly rate (denied owners apply again): leans over on hearing output, so under on the hearing's loss.",
+        "ADUs: the whole loss is charged to the bill line; current-law ADUs stay at their by-right figure."],
+      published_comparison: "none available" };
+  })() : undefined;
+  const f5AduJson = {
+    ...(F5_ADU_RULES ? { adu_rules: { adu_per_lot: F5_ADU_PER_LOT ?? 1, owner_occupancy: F5_OWNER ?? "barred",
+      labels: [aduRulesEvidenceLabel("adu_per_lot", F5_ADU_PER_LOT ?? 1), aduRulesEvidenceLabel("owner_occupancy", F5_OWNER ?? "barred")].filter((x): x is string => !!x),
+      disclosure: { ...(F5_ADU_PER_LOT !== undefined ? { adu_per_lot: ADU_RULES_DISCLOSURE.adu_per_lot } : {}), ...(F5_OWNER ? { owner_occupancy: ADU_RULES_DISCLOSURE.owner_occupancy } : {}) },
+      ...(F5_ADU_PER_LOT === 2 ? { limits: ADU_RULES_LIMITS.adu_per_lot } : {}),
+      ...(F5_OWNER ? { owner_rule_readings: OWNER_RULE_READINGS, family_only_rules: "the 12 Pennsylvania towns that allow family occupancy only fall under HB 2186 section 6305(11), a separate clause this lever leaves alone" } : {}) } } : {}),
+    ...(F5_SETBACKS ? { setbacks: { setting: F5_SETBACKS, room_factor_by_density_class: Object.fromEntries([...(gByClass ?? new Map<string, Float64Array>())].map(([k, g]) => [k, rangeOf(g)])),
+      applies_to: "ADU runs only (lots with room for a detached or attached ADU); California's reference room share and every other scenario unchanged",
+      label: ASSUMPTION_DRIVEN_LABEL, disclosure: registerDisclosure("setbacks") } } : {}),
+    ...(approvalJson ? { approval_process: approvalJson } : {}),
+  };
+  const f5MiddleJson = {
+    ...(F5_STORIES !== undefined ? (() => {
+      const a = storiesCache.get(get(params, "mm_units_per_project"));
+      return { max_stories: { stories: F5_STORIES, homes_per_project_factor_by_density_class: a ? Object.fromEntries(contexts.map((c, i) => [c.densityClass!, rangeOf(a.storiesFactor[i]!)])) : {},
+        ...(a?.storyCostFactor ? { taller_form_cost_factor: rangeOf(a.storyCostFactor), share_of_projects_using_the_extra_height_by_density_class: Object.fromEntries([...a.shareByClass].map(([k, x]) => [k, rangeOf(x)])),
+          share_of_county_draws_taking_the_taller_form: middle.storyHeightUsedShare !== undefined ? Number(middle.storyHeightUsedShare.toFixed(4)) : null, single_stair_stories: SINGLE_STAIR_STORIES } : {}),
+        rule: "a height permission never lowers homes: above 3 stories each county and draw takes the better of the 3-story form and the taller form (D-382)",
+        label: ASSUMPTION_DRIVEN_LABEL, disclosure: registerDisclosure("max_stories") } };
+    })() : {}),
+    ...(approvalJson ? { approval_process: approvalJson } : {}),
+    ...(F5_REACH === "hb2185" ? { reach_population: reachOut } : {}),
+  };
   const out = {
     run_id: id,
     reproduce: {
@@ -3371,7 +3734,8 @@ async function main(): Promise<void> {
       other_variants: lotCap.others, plausibility_checks_by_draw: lotCap.checks,
       checks_note: "consistency checks: true by construction of the formulas (regression guards), not evidence of plausibility; the E-079 magnitude band is the substantive check",
       ...(asOf ? { as_of_note: "the lever's split rates are pooled from Houston's 2007-2020 split counts and California SB 9 counts for 2022 (E-099), so an as-of run with this flag uses post-cutoff information (an in-sample check, not a retrocast)" } : {}),
-      what_if: "a what-if run: the variant's terms are applied to this state; Texas, Maine, Kansas and Idaho law is not this state's law (UT HB 184 did not pass and is not encoded)",
+      what_if: LOT_SIZE_CAP_VARIANTS[lotCap.variant].register.length === 0 ? MIN_LOT_SIZE_LEVER.disclosure // D-380: a Pennsylvania what-if cap, no statute
+        : "a what-if run: the variant's terms are applied to this state; Texas, Maine, Kansas and Idaho law is not this state's law (UT HB 184 did not pass and is not encoded)",
       anchor: "E-099 (D-135): split rates partially pooled across places with published split counts (Houston's inner Loop and beyond the Inner Loop, Wegmann, Baqai and Conrad 2023, the latter T5's count, a TUNING input; 13 California cities' SB 9 first-year applications); since E-102/E-103 (D-139, D-140) a county's prior pools those places' shrunk rates on the log scale with similarity weights (home value, density and, since E-104, FHFA land price) and no exposure weight",
       method: "E-079 (off by default; levers/min_lot_size_caps.yaml): channel 1, lot splits — the E-071 scenario (missing middle's adoption mechanism and split pro forma) with each county as its own reference; M1 eligible lots × share of lots at least twice the cap (parcel lot-size bins by density class) × coverage (sewered; Maine growth areas) × share where the cap binds; M5 the partially pooled split rate (E-099: splits per 1,000 eligible lot-years, similarity-weighted by home value, density and land price with per-place shrunk rates (E-102 to E-104), x Houston's homes per split), ramped; M2 the county's split yield at this cap's homes per lot vs Houston's shifts the share that pencils (σ). Channel 2, new subdivisions — M2 land cost per home cut by land share × take × (1 − cap ÷ today's new lot), the share of new 1-unit homes that pencil rises (as the parking benchmark), on baseline 1-unit permits × share in new subdivisions × coverage (listed cities for TX; cities over 10,000 for ID; KS homes under 2,500 sq ft only); both ramped and × demand absorption.",
       limits: "Not modeled: within-county land-price gradients (county FHFA land values; 781 counties without one, incl. Puerto Rico and Connecticut's planning regions, borrow from similar counties); counties far from the evidence places' range borrow broadly (priors near the log-mean of all 15 places, E-103); local minimum lot sizes (a binding-share judgment; no zoning-district data); deed restrictions and HOA covenants (in the binding share); Maine's 4 homes per sewered or growth-area lot (the missing-middle lever) and its unsewered growth-area 20,000 sq ft cap; TX SB 15's small-lot setback, parking and open-space caps and its airport and base exclusions; Idaho's infrastructure carve-outs; KS SB 418's deemed-approval clock; Maine's shoreland, Lewiston-Auburn watershed and coastal/flood-zone exceptions and its municipal application dates (July 2026 / 2027); a binding share for new subdivisions; lot size and sewer service treated as independent; place-level (city) results." } } : {}),
@@ -3429,7 +3793,8 @@ async function main(): Promise<void> {
         five_year: roundRange(stair.costChannel.counties[i]!.total) })),
       other_variants: stair.others, plausibility_checks_by_draw: stair.checks,
       checks_note: "consistency checks: true by construction of the formulas (regression guards), not evidence of plausibility",
-      what_if: SINGLE_STAIR_STATE_FIPS[SINGLE_STAIR_VARIANTS[stair.variant].register[0]!.slice(0, 2)] === stateFips
+      what_if: SINGLE_STAIR_VARIANTS[stair.variant].register.length === 0 ? SINGLE_STAIR_LEVER_DISCLOSURE // D-379: a Pennsylvania what-if row, no statute
+        : SINGLE_STAIR_STATE_FIPS[SINGLE_STAIR_VARIANTS[stair.variant].register[0]!.slice(0, 2)] === stateFips
         ? `this state's own law (${SINGLE_STAIR_VARIANTS[stair.variant].register[0]}): an increment over a baseline fitted to permits through the last data year, in which the law could barely show; conditions left to rule-making (e.g. NH's review board) are not encoded, and whether they are adopted is not checked`
         : `a what-if run: the ${SINGLE_STAIR_VARIANTS[stair.variant].register[0]!.slice(0, 2)} statute's terms are applied to this state; this state's own single-stair law, if any, is not applied`,
       method: "E-086 (off by default; levers/single_stair.yaml): flow = baseline × share in 2+ unit buildings × ss_small_building_share (10-29 homes, Census SOC) × coverage (statewide 1; local option ss_local_option_adoption_share; CO ss_co_scope_share_<density class> × ss_noncombustible_share). Channel A (M2): cost cut = ss_cost_saving_share (Pew 2025: 6-13% of construction) × (1 − land_share_of_cost); share_penciling_now shifted by 1 ÷ (1 − cut) (σ), uplift × ss_midrise_share × the story limit's reach (ss_share_4_stories, ss_share_5_stories). Channel B (M1): ss_small_lot_gain × (stories − 3) ÷ 3. Both ramped over ss_ramp_years, × demand absorption.",
@@ -3512,7 +3877,8 @@ async function main(): Promise<void> {
       checks_note: "consistency checks: true by construction of the formulas (regression guards), not evidence of plausibility; the E-087 magnitude band is the substantive check",
       method: "E-087 (off by default; levers/manufactured_housing.yaml, levers/modular_building_code.yaml). Parity (va_hb655, id_h800): M2 — per county, a manufactured home of the same floor area costs the value-gap lens's structure price × (Census price-per-sq-ft ratio + site work [+ Idaho placement standards]); lot, fees and carry unchanged; value × (1 − discount); pencil ratio R = (1 − discount) × floor ÷ manufactured floor shifts share_penciling_now (σ), uplift = P(R) ÷ P − 1; M1 — on baseline 1-unit permits × share of single-family lots that bar manufactured homes today (density class) × (1 − historic districts) × take-up share (density class), ramped over mh_ramp_years, × demand absorption. Chassis (road301): cost ratio = home price ÷ (home price − saving) on the state's manufactured-home placements per year (the placements line's draws: 2021–2025 mean shipments × the region's placements ÷ shipments; E-090) split by each county's share of mobile homes (ACS), × the share of shipments that take the chassis-free option (mh_chassis_adoption_share) × the buyer-response factor (mh_buyer_response_factor; E-089), starting after HUD's standards (mh_chassis_delay_years), ramped, × absorption. Modular (ut_sb168): structure saving × structure ÷ floor on baseline 1-unit permits × the modular share of new single-family homes (Census CHARS, Northeast or other), ramped, × absorption.",
       limits: "Not modeled: current state manufactured-home law in the run's state (PA MPC 604(4) and NH RSA 674:32 are in the statute register but not encoded: neither bounds the share of single-family lots that bar manufactured homes, so the barred share carries them); restrictive covenants and HOA rules (both laws keep them); manufactured-home communities and land-lease placements (parity covers individual lots); Idaho's lower minimum sizes (400 / 800 sq ft) and multisection homes in multifamily zones; Virginia's 5-year-age and real-property conditions beyond the foundation in site work; chassis-free homes' effect on financing, titling or appraisal; Sec. 302 (Modular Housing Production Act, not reviewed); a switch from site-built to modular under Utah's code; substitution of manufactured homes for site-built homes that already pencil (they would lower permit counts); a response conditioned on the value gap (deferred); predevelopment carry that would fall with the cheaper structure (held fixed: a small bias under). The chassis channel borrows the builders' pencil distribution (share_penciling_now, σ) as a stand-in for how manufactured-home buyers respond to price, scaled by a judgment buyer-response factor (0.25–1), and applies the saving only to an adopting share of shipments (judgment 0.05–0.6, anchored on MHS foundation and titling shares; E-089); its base is the placements line's per-year draws (E-090; it was shipments, which run above current-survey placements), so it carries that line's ratio range and state-split error. The barred and take-up shares, site work, value discount, chassis saving and its timing, and the modular saving are judgment." } } : {}),
-    ...(MARKET_PARKING ? { middle_parking: "market: parking minimums removed for missing-middle buildings; builders provide required × (1 − parking_share_dropped) spaces" } : {}),
+    ...(MARKET_PARKING ? { middle_parking: F5_PARKING_CAP === undefined ? "market: parking minimums removed for missing-middle buildings; builders provide required × (1 − parking_share_dropped) spaces"
+      : `market with a cap (D-383): towns may require at most ${F5_PARKING_CAP} spaces per home; builders provide max(min(cap, required), required × (1 − parking_share_dropped)) spaces` } : {}),
     outcome: "housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not",
     history_years: [input.years[0], lastYear],
     forecast_years: baseline.years,
@@ -3557,7 +3923,7 @@ async function main(): Promise<void> {
       } : undefined, // D-345: freeze-3 ranges everywhere (one range model), so no ranges label or sum note
     },
     scenarios: [
-      { ...scenarioJson(adu), ...(aduTransfer ? { decisive_assumption: aduTransfer } : {}),
+      { ...scenarioJson(adu), ...(aduTransfer ? { decisive_assumption: aduTransfer } : {}), ...f5AduJson,
         // Shown side by side (D-076, E-054): the contest benchmark counts detached ADUs only; all types adds conversions,
         // attached ADUs and junior ADUs from the other-types variant (summed draw by draw).
         ...(aduTypes.length ? { side_by_side: {
@@ -3565,15 +3931,20 @@ async function main(): Promise<void> {
           all_adu_types_five_year_total: roundRange(range(allTypesDraws)),
           explanation: "The benchmark counts new detached ADUs only; all ADU types adds garage and interior conversions, junior ADUs and attached additions, which most permit counts include.",
         } } : {}) },
-      scenarioJson(middle),
-      { ...scenarioJson(parking), decisive_assumption: parkingSigma, spaces_required_per_home: roundTo2(parking.spacesRequiredPerUnit), spaces_built_anyway_per_home: roundTo2(parking.spacesBuiltAnywayPerUnit) },
+      { ...scenarioJson(middle), ...(MARKET_PARKING ? PARKING_EVIDENCE : {}), ...f5MiddleJson },
+      { ...scenarioJson(parking), decisive_assumption: parkingSigma, spaces_required_per_home: roundTo2(parking.spacesRequiredPerUnit), spaces_built_anyway_per_home: roundTo2(parking.spacesBuiltAnywayPerUnit), ...PARKING_EVIDENCE,
+        ...(F5_PARKING_CAP !== undefined ? { parking_cap: { spaces_per_home: F5_PARKING_CAP, saving: "the spaces between the requirement and the larger of the cap and builders' own choice, max(cap, required × (1 − parking_share_dropped)) (D-383)",
+          disclosure: PARKING_CAP_DISCLOSURE, bias: "under" } } : {}) },
       {
         ...scenarioJson(tod),
-        major_transit_stop: freqBusStops.length || existsSync(FREQ_TABLE)
-          ? "D-239: a rail (subway, commuter rail) or light-rail station (California PRC 21064.3; street-running trolley stops excluded), or a stop served by a bus route (BRT included) with a headway of 15 minutes or less in both weekday peaks (07:00-09:00 and 16:00-18:00; California PRC 21155(b) service interval), from the GTFS feeds NTD reporters submit to FTA (public domain under FTA's NTD requirement; only the weblinks FTA publishes, D-241; skipped links are listed by the adapter). Stations: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US); bus: adapters/national/gtfs_frequent_stops.py"
+        major_transit_stop: (freqBusStops.length || existsSync(FREQ_TABLE)) && !TOD_RAIL
+          ? (F5_TOD && !TOD_RAIL ? "D-378 (tod_frequency): " : "") + "D-239: a rail (subway, commuter rail) or light-rail station (California PRC 21064.3; street-running trolley stops excluded), or a stop served by a bus route (BRT included) with a headway of " + (F5_TOD && !TOD_RAIL ? F5_TOD : "15") + " minutes or less in both weekday peaks (07:00-09:00 and 16:00-18:00; California PRC 21155(b) service interval), from the GTFS feeds NTD reporters submit to FTA (public domain under FTA's NTD requirement; only the weblinks FTA publishes, D-241; skipped links are listed by the adapter). Stations: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US); bus: adapters/national/gtfs_frequent_stops.py"
           : "California PRC 21064.3 style: rail (subway, commuter rail) and light-rail stations; street-running trolley stops and intersections of 15-minute bus routes qualify only by the frequency test, which awaits schedule data (excluded here). Stops: U.S. DOT/BTS National Transit Map (CC-BY 3.0 US)",
-        ...(existsSync(FREQ_TABLE) && !asOf ? { frequent_bus_stops: { in_table: freqBusStops.length,
-          feeds: [...new Set(freqBusStops.map((b) => `${b.feed_id}`))].length, table: "frequent_bus_stops (D-239)" } } : {}),
+        ...(existsSync(FREQ_TABLE) && !asOf && !TOD_RAIL ? { frequent_bus_stops: { in_table: freqBusStops.length,
+          feeds: [...new Set(freqBusStops.map((b) => `${b.feed_id}`))].length, table: F5_TOD ? `${FREQ_TABLE_NAME} (D-378)` : "frequent_bus_stops (D-239)" } } : {}),
+        // D-378: the lever setting, its label and disclosure, away from the official 15 minutes only.
+        ...(F5_TOD ? { tod_stops: { setting: TOD_RAIL ? "rail only" : `${F5_TOD} minutes`, ...(TOD_RAIL ? { label: TOD_RAIL_ONLY_LABEL } : { headway_minutes: Number(F5_TOD), departures_per_two_hour_peak: Math.ceil(120 / Number(F5_TOD)) }),
+          table: TOD_RAIL ? null : FREQ_TABLE_NAME, disclosure: TOD_FREQUENCY_DISCLOSURE, bias: "over", ...(stateFips === "42" ? { pennsylvania: TOD_PENNSYLVANIA_NOTE } : {}) } } : {}),
         street_running_station_area_homes_excluded: Math.round(stationHomes(todRadius, allRailStops).reduce((a, b) => a + b, 0) - todHomes.reduce((a, b) => a + b, 0)),
         radius_miles: todRadius,
         excluded_tracts_at_or_above_homes_per_sqmi: todMaxDensity,
@@ -3724,6 +4095,30 @@ async function main(): Promise<void> {
     for (const x of districtDraws) ((series[x.ch] ??= {})[x.id] ??= {})[x.d] = Array.from(x.v, (y) => Math.round(y * 1000) / 1000);
     writeFileSync(`${OUT_DIR}/district_draws_${stateFips}.json`, JSON.stringify({ run_id: id, draws, scenarios: [...DISTRICT_DRAWS], series }) + "\n");
   }
+  // D-387: GLASSBOX_SCENARIO_DRAWS=1 writes each scenario's county, year and draw values (Float32, county-major) and the
+  // TOD station-area homes by tract beside the run file (scenario_draws_<fips>/), so the lever checks can compare two
+  // runs draw by draw. Reading only, like D-271's district draws: no figure, run ID or panel key changes.
+  if (process.env.GLASSBOX_SCENARIO_DRAWS) {
+    const dir = `${OUT_DIR}/scenario_draws_${stateFips}`;
+    mkdirSync(dir, { recursive: true });
+    const series: [string, Float64Array[][] | undefined][] = [["adu_benchmark", adu.countyYearDraws], ["missing_middle_benchmark", middle.countyYearDraws], ["parking_benchmark", parking.countyYearDraws],
+      ["tod_benchmark", tod.countyYearDraws], ["fee_benchmark", fees.countyYearDraws], ["adu_all_types", aduAll?.countyYearDraws],
+      ["lot_size_cap_total", lotCap?.countyYearDraws], ["lot_size_cap_splits", lotCap?.split.countyYearDraws], ["lot_size_cap_subdivisions", lotCap?.subdivision.countyYearDraws],
+      ["single_stair_cost_channel", stair?.costChannel.countyYearDraws]];
+    const index: Record<string, unknown> = { run_id: id, draws, years: years.length, counties: contexts.map((c) => c.geoid), files: [] as string[] };
+    for (const [name, cy] of series) {
+      if (!cy) continue;
+      const buf = new Float32Array(contexts.length * years.length * draws);
+      cy.forEach((yd, ci) => yd.forEach((x, h) => buf.set(x.subarray(0, draws), (ci * years.length + h) * draws)));
+      writeFileSync(`${dir}/${name}.f32`, Buffer.from(buf.buffer));
+      (index.files as string[]).push(name);
+    }
+    const tracts = stationAreas(tractRows.map((t) => ({ ...t, geoid: t.tract })), majorStops, todRadius, todMaxDensity, busStops);
+    index.tod_station_area_homes_by_tract = Object.fromEntries([...tracts].map(([k, a]) => [k, a.housingUnits]));
+    index.tod_station_area_homes_by_county = Object.fromEntries(contexts.map((c, i) => [c.geoid, todHomes[i]]));
+    index.county_homes_from_tracts = Object.fromEntries(contexts.map((c) => [c.geoid, tractRows.filter((t) => t.geoid === c.geoid).reduce((x, t) => x + t.housingUnits, 0)]));
+    writeFileSync(`${dir}/index.json`, JSON.stringify(index) + "\n");
+  }
   mark("assemble and write output");
   writeFileSync(`${OUT_DIR}/profile_${stateFips}.json`, JSON.stringify({
     state_fips: stateFips, run_id: id, draws, sensitivity_draws: SENSITIVITY_DRAWS,
@@ -3762,10 +4157,11 @@ async function main(): Promise<void> {
   if (aduTransfer) console.log(`  decisive assumption — transfer from California (${UNDER}): ${transferPins.map((v) => `factor ${v} → ${fmt(aduTransfer.five_year_total_p50_at[`factor_${v}`]!)}`).join(", ")}`);
   console.log(`Missing-middle benchmark (${v(bench, "middle_min_units")}–${v(bench, "middle_max_units")} homes on single-family lots, ≤${v(bench, "middle_max_stories")} stories; current parking rules):`);
   console.log(`  about ${fmtRange(middle.state.total)} additional homes ${UNDER} (${pct(middle.state.total)} of baseline).`);
-  console.log(`Parking benchmark (minimums removed for 2+ home buildings):`);
+  console.log(F5_PARKING_CAP === undefined ? `Parking benchmark (minimums removed for 2+ home buildings):` : `Parking benchmark (minimums capped at ${F5_PARKING_CAP} spaces per home for 2+ home buildings; the saving is the spaces between the requirement and the larger of the cap and builders' own choice, D-383):`);
   console.log(`  about ${fmtRange(parking.state.total)} additional homes ${UNDER} (${pct(parking.state.total)} of baseline);`);
   console.log(`  decisive assumption σ (${UNDER}): ${sigmaPins.map((v) => `σ ${v} → ${fmt(parkingSigma.five_year_total_p50_at[`sigma_${v}`]!)}`).join(", ")}`);
   console.log(`  developers still build about ${parking.spacesBuiltAnywayPerUnit.p50.toFixed(1)} of ${parking.spacesRequiredPerUnit.p50.toFixed(1)} required spaces per home.`);
+  console.log(`  ${PARKING_EVIDENCE.evidence_label}.`);
   console.log(`TOD benchmark (higher density within ${todRadius} mi of major transit stops; ${fmt(todHomes.reduce((a, b) => a + b, 0))} homes there today outside already-dense tracts):`);
   console.log(`  about ${fmtRange(tod.state.total)} additional homes ${UNDER} (${pct(tod.state.total)} of baseline).`);
   if (commercial) {
