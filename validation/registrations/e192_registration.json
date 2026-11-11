@@ -1,5 +1,5 @@
 {
- "status": "REGISTERED 2026-11-11 (D-389, D-390, D-391, D-393; coordinator rulings of 2026-11-10 and 2026-11-11). Every rule was fixed before any lot-area count of an evidence county was read; nothing scored. G-E holds the model-only development reading (model_ranges.json); the code maps (D-393 residential clause) and thresholds are fixed; G-F is the dry run on a3c54551 (pass, 11 of 11). Scored once, only through pipeline/scoring_unlock.py after an independent G-G review of the scoring commit; no scoring unlock exists yet",
+ "status": "DRAFT (R20 scope) 2026-11-11: the G-G review of the registration returned NOT CLEARED (no score, no unlock). Rulings being applied (D-393 follow-up, D-394): the ADU model range redefined at T_adu by lane U/F, with a development reading on the D-042/D-046 truth counties in G-E; the D-306 record disclosure; the pool rule; G-D text; the scoring branch. Then a new G-F dry run on the final commit, status REGISTERED and a new G-G review. Nothing read or scored; no scoring unlock exists",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.4",
  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
@@ -210,7 +210,8 @@
     "acres": 0.115,
     "stage": "room share"
    },
-   "source": "validation/accuracy/e192/model_ranges.json (smallestLotForAdu at the bills' setbacks; 0.115 acre), read from the model before any count"
+   "source": "validation/accuracy/e192/model_ranges.json (smallestLotForAdu at the bills' setbacks; 0.115 acre), read from the model before any count",
+   "query_rounding": "each count query's where clause states T in acres rounded to 5 decimals (0.14918 and 0.11500), as tools/f2_room_counts.py queries() formats it; the stub and synthetic keys use the same rounding, so a query, its record and its score use one value"
   },
   "code_maps_fixed": {
    "file": "validation/accuracy/e192/code_maps.json",
@@ -221,8 +222,23 @@
     "NC": 224
    },
    "county_field_note": "the Minnesota layer's co_code holds the 5-digit FIPS; tools/f2_room_counts.py county_value accepts that form (commit ebbd217d, kept through the merge of 11060e8e)",
-   "amendment": "D-393 residential clause amendment (coordinator ruling, 2026-11-11), from the value lists alone, no count: codemap rerun under lane U/F's tightened rule (11060e8e), then tools/f2_clause_review.py excludes every taken value naming a multi-unit (X1), condominium or attached (X2), commercial (X3), institutional (X4), seasonal or recreational (X5), manufactured-home park (X6), mixed or other non-single-dwelling (X7) or vacant-land (X8) use; every value included or excluded, with its rule, is in validation/accuracy/e192/residential_clause_review.json; D-393 second ruling (coordinator, 2026-11-11): codemap also takes values naming exactly one dwelling unit in other words ('single unit', 'single res unit') with their land-cover combinations, and never values naming no unit count; then X1 to X8 apply"
-  }
+   "amendment": "D-393 residential clause amendment (coordinator ruling, 2026-11-11), from the value lists alone, no count: codemap rerun under lane U/F's tightened rule (11060e8e), then tools/f2_clause_review.py excludes every taken value naming a multi-unit (X1), condominium or attached (X2), commercial (X3), institutional (X4), seasonal or recreational (X5), manufactured-home park (X6), mixed or other non-single-dwelling (X7) or vacant-land (X8) use; every value included or excluded, with its rule, is in validation/accuracy/e192/residential_clause_review.json; D-393 second ruling (coordinator, 2026-11-11): codemap also takes values naming exactly one dwelling unit in other words ('single unit', 'single res unit') with their land-cover combinations, and never values naming no unit count; then X1 to X8 apply",
+   "reads_outside_tool_check": {
+    "note": "the code-map inputs were read by a one-off script through pipeline.source_access.check and pipeline.http.fetch_bytes (release archive off), not through tools/f2_room_counts.py's own pre-check; every read with its URL, UTC time, bytes and SHA-256 is in validation/accuracy/e192/codemap_reads.json. An earlier attempt at about 05:25Z read the MN layer metadata and one statewide distinct useclass1 query that timed out (HTTP 503); its log was not written because the script stopped first, and its metadata bytes were replaced by the identical later read",
+    "urls": [
+     "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1?f=json",
+     "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=1%3D1&outFields=useclass1&returnDistinctValues=true&returnGeometry=false&f=json",
+     "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=1%3D1&outFields=co_code%2Cco_name&returnDistinctValues=true&returnGeometry=false&f=json",
+     "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+IN+%28%271%27%2C+%2701%27%2C+%27001%27%29&outFields=co_code%2Cco_name&returnDistinctValues=true&returnGeometry=false&f=json",
+     "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=co_code+IN+%28%272%27%2C+%2702%27%2C+%27002%27%29&outFields=co_code%2Cco_name&returnDistinctValues=true&returnGeometry=false&f=json",
+     "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1/query?where=1%3D1&outFields=co_code%2Cco_name&returnDistinctValues=true&returnGeometry=false&f=json",
+     "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1?f=json",
+     "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1/query?where=1%3D1&outFields=parusedesc&returnDistinctValues=true&returnGeometry=false&f=json"
+    ]
+   }
+  },
+  "scoring_reads": "live count endpoints only: tools/f2_room_counts.py score sends count queries (where, returnCountOnly, f) to the recorded layer URLs through pipeline.http. It never reads the Part C copies of the Minnesota or North Carolina records downloaded in D-306 (data/partc_parcels/27*/, 37*/) or their archived page bytes; pipeline/e192_closed.py refuses those paths in every pipeline reader until E-192 and its fail path are closed (D-394)",
+  "pool_rule_registered": "all 37 registered first-set counties stay in the evidence set; none is added or removed after this registration. A county whose use field holds only numeric codes or values the residential clause does not take ends with fewer than 100 usable single-family parcels and is dropped and counted under the registered drop rule (F2_n), not removed by hand"
  },
  "holdout": {
   "unit": "market",
@@ -277,7 +293,8 @@
  "scoring": {
   "unlock": "validation/accuracy/e192_scoring_unlock.json",
   "call": "pipeline.scoring_unlock.require_scoring_unlock('validation/accuracy/e192_scoring_unlock.json', experiment='E-192', allowed_after=('validation/accuracy/e192_scoring_started.json',))",
-  "requires": "a decision D-nnn; the scoring commit with its review record (G-G); the dry-run commit equal to guards.G-F; this registration and its SHA-256, not a draft and passing the R20 lint; the branch tracking phase3/cross-validation; a clean tree; HEAD equal to or descending from the scoring commit with only the review record, the unlock, the start marker and appended AI-USE-LOG rows changed"
+  "requires": "a decision D-nnn; the scoring commit with its review record (G-G); the dry-run commit equal to guards.G-F; this registration and its SHA-256, not a draft and passing the R20 lint; the branch tracking phase3/cross-validation; a clean tree; HEAD equal to or descending from the scoring commit with only the review record, the unlock, the start marker and appended AI-USE-LOG rows changed",
+  "branch_plan": "proposed (D-394): the scoring branch is cut from origin/phase3/cross-validation as e192/score and carries only E-192's files, copied by path from f5/e192-register: tools/f2_room_counts.py, tools/f2_score.py, tools/f2_clause_review.py, pipeline/e192_closed.py with its reader hooks in pipeline/partc_parcels.py and pipeline/release_archive.py, validation/accuracy/e192/**, this registration, protocol v2.4 (validation/protocol_v2.json, its 2.3 archive, pipeline/protocol_v2.py and its tests), the MN and NC host rows of pipeline/access_extra.yaml, the E-192 ledger entry and its decision and AI-use rows, and tests/python/test_f2_tools.py and test_e192_closed.py. No other f5 work enters phase3. The branch tracks origin/phase3/cross-validation as pipeline/scoring_unlock.py requires; the full test suite and Rules Gate run on it, the final G-F dry run runs on its head, and that head is the commit offered for the G-G review. f5/build keeps the same files by its normal merge"
  },
  "guards": {
   "G-A": {
@@ -332,7 +349,7 @@
   },
   "G-D": {
    "coefficients": [],
-   "none_reason": "E-192 estimates no coefficient: it scores at official lever settings, where the setback factor g is 1 (group F test), and the room model's coefficients are freeze-3.3's (estimated on the D-042/D-046 truth set, refitted under D-363)"
+   "none_reason": "E-192 estimates no coefficient. The ADU range is the room share with the setback factor g drawn at the ADU bills' setbacks (4 ft side and rear; roomShareWithSetbacks with setbackRoomFactorDraws, D-382), not g = 1; the 0.115-acre range is the room share without g. The room model's coefficients are freeze-3.3's (estimated on the D-042/D-046 truth set, refitted under D-363). Text corrected after the G-G review; lane U/F's redefinition of the ADU range at T_adu (D-393 follow-up) will replace this sentence before registration"
   },
   "G-E": {
    "component_audit": [
@@ -416,5 +433,6 @@
   ],
   "components": [],
   "pass_possible": null
- }
+ },
+ "adequacy_note": "protocol v2 requires an `adequacy` field in every registration and recomputes it in check_registration; for a report_only gate it carries no minimum (pass_possible null). F2's own minimum is F2_n (at least 10 counties). The G-G review asked to remove it as copied; it cannot be removed while the protocol requires it, so it is kept as the protocol computes it and marked here as not used by F2"
 }

@@ -660,8 +660,11 @@ def seed(checkouts: list[Path], dry_run: bool = False) -> dict:
 
 def verify(m: dict | None = None) -> list[str]:
     """Problems: an archived file missing, or whose bytes no longer match the manifest's SHA-256 and size."""
+    from pipeline import e192_closed
     bad, root = [], archive_dir()
     for r in (m or load())["releases"]:
+        if e192_closed.is_closed_path(r["archive_path"]) and not e192_closed.released():
+            continue  # D-394: the MN and NC Part C page bytes are not opened or hashed until E-192 is closed
         p = root / r["archive_path"]
         if not p.exists():
             bad.append(f"missing: {r['archive_path']}")

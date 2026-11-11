@@ -45,6 +45,8 @@ import urllib.error
 import urllib.parse
 from pathlib import Path
 
+from pipeline import e192_closed  # D-394
+
 ROOT = Path(__file__).resolve().parent.parent
 DRAFT = ROOT / "validation/registrations/e186_registration.json"  # the draft, registered as E-186 by D-305
 REGISTERED = ROOT / "validation/registrations/e186_registration.json"  # exists only once E-186 is registered
@@ -156,6 +158,8 @@ def read_year_built(geoid: str, path: Path | None = None) -> dict[str, int | Non
     """Year built by parcel key. Before the scoring commit, a year at or after WINDOW_START comes back as None, the same
     as a missing year, and nothing reports how many were withheld (plan section 7.3, rule 1)."""
     p = path or GATED / f"{geoid}_year_built.csv.gz"
+    e192_closed.refuse_geoid(geoid, "read_year_built")  # D-394: MN and NC records stay unread
+    e192_closed.refuse_path(p, "read_year_built")
     open_all = scoring_commit(geoid) is not None
     out: dict[str, int | None] = {}
     with gzip.open(p, "rt", newline="") as f:
@@ -465,6 +469,7 @@ def acquire_state(state: str, fetched_before: int = 0, prev: dict | None = None)
     rerun keeps the counties already complete (file present with the recorded SHA-256 and the survey's row count) and
     records the earlier stop under `earlier_stops`."""
     from pipeline import source_access
+    e192_closed.refuse_state(state, "acquire_state")  # D-394: no re-acquisition either
     a = ms_plan()[state]
     src = f"{SOURCE}_{state.lower()}"
     rec: dict = {"state": state, "service": a["service"], "started_at": _now(), "source_label": src, "counties": {},
@@ -574,6 +579,7 @@ def _record_rule(rule: dict):
 
 def _publishes(geoid: str, field: str, share: float = 0.01) -> bool:
     """E-187 amendment 2: the county's layer publishes building values when at least 1% of its records carry one above 0."""
+    e192_closed.refuse_geoid(geoid, "_publishes")  # D-394
     n = k = 0
     with gzip.open(DATA / geoid / "parcels.csv.gz", "rt", newline="") as f:
         for row in csv.DictReader(f):
@@ -586,6 +592,7 @@ def _publishes(geoid: str, field: str, share: float = 0.01) -> bool:
 def sanity_state(state: str) -> dict:
     """D-042 by county on the records: residential parcels against ACS 1-unit homes x k, within 25%."""
     import polars as pl
+    e192_closed.refuse_state(state, "sanity_state")  # D-394: refused before any record is opened
     m = json.loads(MS_MANIFEST.read_text())["states"][state]
     acs = pl.read_parquet(ROOT / "data/processed/acs5_housing.parquet")
     acs = {g: (d, t) for g, d, t in zip(acs["geoid"], acs["units_1_detached"], acs["units_1_attached"])}
@@ -621,6 +628,7 @@ def sanity_state(state: str) -> dict:
 
 def sanity(geoid: str) -> dict:
     """Residential parcels by the audit's clause against ACS homes x k (D-042), within 25% (plan section 10)."""
+    e192_closed.refuse_geoid(geoid, "sanity")  # D-394
     audit = {r["geoid"]: r for r in json.loads(AUDIT.read_text())["counties"]}[geoid]
     c = audit["candidates"][audit["chosen"]]
     ok = clause_fn(c["residential_clause"]["where"])
