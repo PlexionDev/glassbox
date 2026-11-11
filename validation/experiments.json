@@ -6912,13 +6912,13 @@
    "role": "test",
    "change": "",
    "decisions": "D-389, D-390, D-391, D-393, D-394",
-   "expected": "At least 10 evidence counties; per threshold, 80% range coverage at least 0.6 and median log ratio within 0.15; reported by density class. Draft again after the G-G review (2026-11-11) (G-E model-only reading; code maps under the D-393 clause; G-F dry run on a3c54551); nothing read before scoring.",
+   "expected": "At least 10 evidence counties; per threshold, 80% range coverage at least 0.6 and median log ratio within 0.15; reported by density class. Registered 2026-11-11 on e192/score (ADU range at T_adu; G-E development reading; code maps under the D-393 clause; G-F dry run on b56ccb36); nothing read before scoring.",
    "rule": "Pass only if every gating component passes for every threshold (F2_n, F2_coverage, F2_log_ratio); protocol combine rule; fewer than 10 counties is INSUFFICIENT EVIDENCE (not passed). Fail path: rebuild the room step for reasons from data or published evidence only and check once on the second set (North Carolina; Nebraska removed on its terms).",
    "registered": "2026-11-10",
    "protocol": "validation/protocol_v2.json",
    "registration": "validation/registrations/e192_registration.json",
    "decision": "pending",
-   "registration_sha256": "b3be1774c5823c286085eef544e40bbfcf369de74c1cc2b3444b51f8e391e8bc"
+   "registration_sha256": "5a732e9fc186f15363b35c604c4c5984a293b5c40d3c4468262fecd5eabe8fe6"
   },
   {
    "id": "E-193",
