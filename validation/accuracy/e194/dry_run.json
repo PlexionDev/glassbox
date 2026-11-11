@@ -1,0 +1,71 @@
+{
+ "experiment": "E-194",
+ "result": "pass",
+ "commit": "56c2e2f87e4016aea59883c33c4c8e8785c693fa",
+ "ran_utc": "2026-11-11T11:05:26+00:00",
+ "what": "tools/e194_market_balance.py dry-run: the scoring path on the synthetic inputs (seed 194) in a throwaway clone with a bare remote",
+ "registration_draft_sha256": "0202a6a724b13dfc3115f4432fd1c370cafc7df7f6cf2eec3a16c5544f6bdf58",
+ "pool_sha256": "d561ad837479dace39733b291e1e8a253fbb8c9fc7770c5888fd26a38115baf2",
+ "synthetic_sha256": "b01413a3fc0c7597ad46d056816e5c31831eff4093fa588ff56dc9c0c2e53944",
+ "code_sha256": {
+  "tools/e194_market_balance.py": "13efaf65fa99d2210f9481c1270012f17a0b142c9a2f00130c55b195467c6ebc"
+ },
+ "dummy_result": {
+  "result": "FAIL",
+  "counties_scored": 160
+ },
+ "steps": [
+  {
+   "step": "clone, bare remote, branch tracks origin/phase3/cross-validation",
+   "ok": true
+  },
+  {
+   "step": "commit through the hooks (Rules Gate with gitleaks and the R20 lint)",
+   "ok": true,
+   "detail": "=/Users/paulmartinez/Projects/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+  },
+  {
+   "step": "push to the bare remote",
+   "ok": true
+  },
+  {
+   "step": "unlock refused before the review record and unlock exist",
+   "ok": true,
+   "detail": "validation/accuracy/e194_scoring_unlock.json does not exist"
+  },
+  {
+   "step": "the scorer refuses to run without the scoring unlock",
+   "ok": true,
+   "detail": "wed_after=(STARTED,), root=root)\n  File \"/private/var/folders/6w/2xxv160x367_t_wf_5sg1fzh0000gn/T/e194-dry-run-9seuaemh/clone/pipeline/scoring_unlock.py\", line 212, in require_scoring_unlock\n    raise ScoringRefused(f\"{experiment} scoring refused:\\n  \" + \"\\n  \".join(probs))\npipeline.scoring_unlock.ScoringRefused: E-194 scoring refused:\n  validation/accuracy/e194_scoring_unlock.json does not exist\n"
+  },
+  {
+   "step": "review and unlock commit through the hooks",
+   "ok": true,
+   "detail": "=/Users/paulmartinez/Projects/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+  },
+  {
+   "step": "the shared unlock accepts it",
+   "ok": true
+  },
+  {
+   "step": "score on the synthetic inputs: marker commit and push, measure, test, result commit and push",
+   "ok": true,
+   "detail": "E-194 FAIL (stub)\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n"
+  },
+  {
+   "step": "the result holds every pool county and a reading; tree clean",
+   "ok": true,
+   "detail": "FAIL"
+  },
+  {
+   "step": "marker and result are on the remote branch",
+   "ok": true,
+   "detail": "E-194 scored once (stub): FAIL\nE-194 start marker: the one scoring run has started (scored once; tools/e194_market_balance.py)\nE-194 dry run: review record and scoring unlock\nE-194 dry run: registration copy\nD-397: E-194 registered as a draft: the five-year balance as a stock-plus-flow measure again"
+  },
+  {
+   "step": "a second run is refused (scored once)",
+   "ok": true,
+   "detail": "scoring_unlock.py\", line 212, in require_scoring_unlock\n    raise ScoringRefused(f\"{experiment} scoring refused:\\n  \" + \"\\n  \".join(probs))\npipeline.scoring_unlock.ScoringRefused: E-194 scoring refused:\n  files changed after the reviewed commit (unreviewed): ['validation/accuracy/e194/result.json']\n"
+  }
+ ]
+}
