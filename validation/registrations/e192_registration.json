@@ -294,7 +294,7 @@
   "unlock": "validation/accuracy/e192_scoring_unlock.json",
   "call": "pipeline.scoring_unlock.require_scoring_unlock('validation/accuracy/e192_scoring_unlock.json', experiment='E-192', allowed_after=('validation/accuracy/e192_scoring_started.json',))",
   "requires": "a decision D-nnn; the scoring commit with its review record (G-G); the dry-run commit equal to guards.G-F; this registration and its SHA-256, not a draft and passing the R20 lint; the branch tracking phase3/cross-validation; a clean tree; HEAD equal to or descending from the scoring commit with only the review record, the unlock, the start marker and appended AI-USE-LOG rows changed",
-  "branch_plan": "proposed (D-394): the scoring branch is cut from origin/phase3/cross-validation as e192/score and carries only E-192's files, copied by path from f5/e192-register: tools/f2_room_counts.py, tools/f2_score.py, tools/f2_clause_review.py, pipeline/e192_closed.py with its reader hooks in pipeline/partc_parcels.py and pipeline/release_archive.py, validation/accuracy/e192/**, this registration, protocol v2.4 (validation/protocol_v2.json, its 2.3 archive, pipeline/protocol_v2.py and its tests), the MN and NC host rows of pipeline/access_extra.yaml, the E-192 ledger entry and its decision and AI-use rows, and tests/python/test_f2_tools.py and test_e192_closed.py. No other f5 work enters phase3. The branch tracks origin/phase3/cross-validation as pipeline/scoring_unlock.py requires; the full test suite and Rules Gate run on it, the final G-F dry run runs on its head, and that head is the commit offered for the G-G review. f5/build keeps the same files by its normal merge"
+  "branch_plan": "approved by the coordinator (2026-11-11), to be executed once the final code lands (D-394): the scoring branch is cut from origin/phase3/cross-validation as e192/score and carries only E-192's files, copied by path from f5/e192-register: tools/f2_room_counts.py, tools/f2_score.py, tools/f2_clause_review.py, pipeline/e192_closed.py with its reader hooks in pipeline/partc_parcels.py and pipeline/release_archive.py, validation/accuracy/e192/**, this registration, protocol v2.4 (validation/protocol_v2.json, its 2.3 archive, pipeline/protocol_v2.py and its tests), the MN and NC host rows of pipeline/access_extra.yaml, the E-192 ledger entry and its decision and AI-use rows, and tests/python/test_f2_tools.py and test_e192_closed.py. No other f5 work enters phase3. The branch tracks origin/phase3/cross-validation as pipeline/scoring_unlock.py requires; the full test suite and Rules Gate run on it, the final G-F dry run runs on its head, and that head is the commit offered for the G-G review. f5/build keeps the same files by its normal merge"
  },
  "guards": {
   "G-A": {
@@ -403,7 +403,15 @@
      "model_ranges_sha256": "aa5218dbc5c5550a0936dfde74aed404ed6d37acef44fa7cc03484d1339d42c2",
      "observation": "the ranges are narrow (median P90 minus P10 about 0.10) and their P90 sits at 1 in most counties; the single urban county's central lies outside its range"
     }
-   ]
+   ],
+   "development_reading_rule": {
+    "decision": "coordinator ruling 2026-11-11 (D-394 follow-up), fixed before any truth-county share is computed",
+    "counties": "the D-042/D-046 truth counties with lot-size bins in validation/eligible_lots_truth.json (already seen; development use allowed), excluding none by outcome",
+    "measured": "S(>= 0.115) = (b0115_025 + b025_1 + b1_10 + ge_10) / (all bins, missing excluded), exact at the bin edge; S(>= 0.14918) = S(>= 0.25) + b0115_025 x ln(0.25 / 0.14918) / ln(0.25 / 0.115) / total: log-uniform lot area within the 0.115 to 0.25 acre bin. Approximate, labelled so, used for G-E only",
+    "model": "each county's ADU range (at T_adu) and 0.115-acre range from the development mode of tools/f2_model_ranges.ts (a separate output file; it can never overwrite validation/accuracy/e192/model_ranges.json)",
+    "scorer": "the registered scorer tools/f2_score.py on these shares and ranges (same components and rules)",
+    "caveat": "the log-uniform split shares the model's own within-bin assumption, so this reading checks the base share and the bins more than the within-bin shape"
+   }
   },
   "G-F": {
    "dry_run_commit": "a3c54551bb84eca8c33a4b241addc51eecdd0760",
@@ -434,5 +442,5 @@
   "components": [],
   "pass_possible": null
  },
- "adequacy_note": "protocol v2 requires an `adequacy` field in every registration and recomputes it in check_registration; for a report_only gate it carries no minimum (pass_possible null). F2's own minimum is F2_n (at least 10 counties). The G-G review asked to remove it as copied; it cannot be removed while the protocol requires it, so it is kept as the protocol computes it and marked here as not used by F2"
+ "adequacy_note": "protocol v2 requires an `adequacy` field in every registration and recomputes it in check_registration; for a report_only gate it carries no minimum (pass_possible null). F2's own minimum is F2_n (at least 10 counties). The G-G review asked to remove it as copied; it cannot be removed while the protocol requires it, so it is kept as the protocol computes it and marked here as not used by F2 Coordinator ruling (2026-11-11): kept with this note; no protocol amendment."
 }
