@@ -16,7 +16,10 @@ Linking: each BPS row goes to the places-list municipality (10-digit state, coun
 Shares: buildings are shared first (largest remainder); the homes of each share are the municipality's homes per
         building times its buildings, held to 2 x buildings <= homes <= 4 x buildings, again by largest remainder, so
         every area's pair is possible and the parts add to the whole.
-Coverage: a municipality with no BPS row in 2021 to 2025 is not an observed zero: its file says "not in the Building
+Coverage: a municipality with no row of its own in a county with a county permit office row is reported by that office:
+        where the office reported no 2-4 unit building in the five years, the municipality is an observed zero; otherwise
+        its file says the permits are in the county total, not by municipality, and it is left out of places_total. A
+        municipality with no row and no county office is not an observed zero: its file says "not in the Building
         Permits Survey 2021 to 2025" and it is left out of places_total of every larger area.
 Checks (asserted on every build): every county equals the BPS county table for 2021 to 2025 (pipeline/sealed
         read_county_permits), the state equals its sum, House and Senate districts add to the state, every area's homes
@@ -92,12 +95,16 @@ def link(rows: list[dict], munis: dict[str, str]) -> tuple[dict, dict, dict]:
         by_code[g[5:]].append(g)
         by_name[(g[:5], _norm(nm))] = g
     out: dict = defaultdict(lambda: {"b": 0, "h": 0, "rows": 0})
-    unin: dict = defaultdict(lambda: {"b": 0, "h": 0})
+    unin: dict = defaultdict(lambda: {"b": 0, "h": 0, "rows": 0, "names": set()})
     stats = {"rows": len(rows), "by_id": 0, "by_code": 0, "by_name": 0, "unincorporated_rows": 0, "unlinked": []}
     for r in rows:
-        if "unincorporated" in r["name"].lower():
+        nm = r["name"].lower()
+        if "unincorporated" in nm or (r["mcd"] is None and nm.endswith(" county") and r["id6"] not in by_id6):
+            # a county permit office row ("Adams County", "Indiana County Part Unincorporated Area"): no municipality
             unin[r["county"]]["b"] += r["b"]
             unin[r["county"]]["h"] += r["h"]
+            unin[r["county"]]["rows"] += 1
+            unin[r["county"]]["names"].add(r["name"])
             stats["unincorporated_rows"] += 1
             continue
         g = by_id6.get(r["id6"])
@@ -175,6 +182,11 @@ def build_areas(rows: list[dict], munis: dict[str, str], county_names: dict[str,
         part[g] = (part[g][0] + v["b"], part[g][1] + v["h"])  # the county part the permit office reports in (as the BPS county table)
         covered[g] = True
         anyb[g] = anyb[g] or v["b"] > 0
+    # a municipality with no row of its own in a county with a county permit office row is reported by that office
+    by_office = {m for m in munis if not covered[m] and m[:5] in unin}
+    for m in by_office:
+        if unin[m[:5]]["b"] == 0:
+            covered[m] = True  # the office reported no 2-4 unit building in the county: an observed zero
     areas: dict = {}
 
     def put(kind, aid, nm, b, h, anyn, tot, note=""):
@@ -182,12 +194,20 @@ def build_areas(rows: list[dict], munis: dict[str, str], county_names: dict[str,
                               "observed": {"buildings": b, "homes": h, "places_with_any": anyn, "places_total": max(1, tot),
                                            "source": f"pencils/{kind}/{aid}.json#/observed: {SRC}{note}"}}
     for m in munis:
-        put("municipality", m, munis[m], part[m][0], part[m][1], int(anyb[m]), 1, "" if covered[m] else f"; {NOT_COVERED}")
+        if m in by_office:
+            u = unin[m[:5]]
+            note = ("; reported by the county permit office (no municipal row), which reported no building with 2 to 4 homes" if u["b"] == 0 else
+                    f"; reported by the county permit office within its county total ({u['b']} buildings), not by municipality")
+        else:
+            note = "" if covered[m] else f"; {NOT_COVERED}"
+        put("municipality", m, munis[m], part[m][0], part[m][1], int(anyb[m]), 1, note)
     counties = sorted({m[:5] for m in munis})
     for c in counties:
         ms = [m for m in munis if m[:5] == c]
         u = unin.get(c, {"b": 0, "h": 0})
-        note = f"; includes {u['b']} buildings in the county's unincorporated area (no municipality)" if u["b"] else ""
+        served = sum(1 for m in by_office if m[:5] == c)
+        note = (f"; {served} municipalities reported by the county permit office ({u['b']} buildings, {u['h']} homes, included here)" if served
+                else f"; includes {u['b']} buildings reported by the county permit office" if u["b"] else "")
         put("county", c, county_names[c], sum(part[m][0] for m in ms) + u["b"], sum(part[m][1] for m in ms) + u["h"],
             sum(anyb[m] for m in ms), sum(covered[m] for m in ms), note)
     for kind, n in (("house", 203), ("senate", 50)):
@@ -203,7 +223,14 @@ def build_areas(rows: list[dict], munis: dict[str, str], county_names: dict[str,
                     tot[d][1] += h
         for c, u in unin.items():
             if u["b"]:
-                sh = {d: float(x) for (k, d), x in chu[c].items() if k == kind and x > 0}
+                served = [m for m in by_office if m[:5] == c]  # shared by the housing units of the municipalities the office serves
+                sh = defaultdict(float)
+                for m in served:
+                    for (k, d), x in hu.get(m, {}).items():
+                        if k == kind and x > 0:
+                            sh[d] += x
+                if not sh:
+                    sh = {d: float(x) for (k, d), x in chu[c].items() if k == kind and x > 0}
                 for d, (b, h) in share_pair(u["b"], u["h"], sh).items():
                     tot[d][0] += b
                     tot[d][1] += h
@@ -211,12 +238,12 @@ def build_areas(rows: list[dict], munis: dict[str, str], county_names: dict[str,
             d = f"{i:03d}"
             put(kind, d, f"State {'House' if kind == 'house' else 'Senate'} District {i}", tot[d][0], tot[d][1],
                 sum(anyb[m] for m in members[d]), sum(covered[m] for m in members[d] if covered[m]),
-                f"; {DISTRICT_NOTE}; county unincorporated areas shared by the county's 2020 block housing units")
+                f"; {DISTRICT_NOTE}; county permit office totals shared by the 2020 block housing units of the municipalities they serve")
     ub = sum(u["b"] for u in unin.values())
     uh = sum(u["h"] for u in unin.values())
     put("state", "42", "Pennsylvania", sum(p[0] for p in part.values()) + ub, sum(p[1] for p in part.values()) + uh,
         sum(anyb.values()), sum(covered.values()))
-    info = {"covered": covered, "unincorporated": unin, "stats": stats, "counties": counties}
+    info = {"covered": covered, "unincorporated": unin, "stats": stats, "counties": counties, "by_office": by_office}
     return areas, info
 
 
@@ -266,7 +293,7 @@ def write_observed_bundles(dest: Path = PENCILS_DIR) -> dict:
         raise SystemExit("pencils observed measure: checks failed:\n  " + "\n  ".join(probs[:20]))
     index = {"schema_version": "f5-pencils-1", "fixture": False, "status": "not_passed", "registration": "E-193", "tranche": None, "pass_record": None,
              "observed": {"label": OBS_LABEL, "first_year": OBS_YEARS[0], "last_year": OBS_YEARS[-1],
-                          "source": f"pencils/index.json#/observed: {SRC}; districts: {DISTRICT_NOTE}; county unincorporated areas credited to the county; built by pipeline/pencils_observed.py"}}
+                          "source": f"pencils/index.json#/observed: {SRC}; districts: {DISTRICT_NOTE}; county permit office rows credited to the county; built by pipeline/pencils_observed.py"}}
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "index.json").write_text(json.dumps(index, indent=1) + "\n")
     for (kind, aid), rec in areas.items():
@@ -275,7 +302,8 @@ def write_observed_bundles(dest: Path = PENCILS_DIR) -> dict:
     st = areas[("state", "42")]["observed"]
     summary = {"years": list(OBS_YEARS), "state": st, "areas": {k: sum(1 for a in areas if a[0] == k) for k in ("state", "county", "house", "senate", "municipality")},
                "municipalities_not_covered": sorted(m for m, c in info["covered"].items() if not c),
-               "unincorporated_by_county": {c: u for c, u in info["unincorporated"].items() if u["b"]},
+               "county_office_rows": {c: {"buildings": u["b"], "homes": u["h"], "rows": u["rows"], "names": sorted(u["names"]),
+                                          "municipalities_served": sum(1 for m in info["by_office"] if m[:5] == c)} for c, u in sorted(info["unincorporated"].items())},
                "link_stats": {k: v for k, v in info["stats"].items() if k != "unlinked"},
                "checks": "asserted: every county equals the BPS county table 2021 to 2025; the state equals its sum; House and Senate districts add to the state; every area 2b <= homes <= 4b; no row with permits unlinked"}
     (ROOT / "validation/builder_econ/e193/observed_measure_pa.json").write_text(json.dumps(summary, indent=1) + "\n")
