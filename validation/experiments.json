@@ -6911,14 +6911,14 @@
    "hypothesis": "The Fits room step (the freeze-3.3 lot-room share with the bill thresholds and setback factor g, official settings) covers the measured share of single-family parcels at or above each bill's room threshold in counties whose lot areas have never been read (first set: the 37 Minnesota counties of the unseen pool, chosen by seeded state hash).",
    "role": "test",
    "change": "",
-   "decisions": "D-389, D-390",
-   "expected": "At least 10 evidence counties; per threshold, 80% range coverage at least 0.6 and median log ratio within 0.15; reported by density class. Draft under R20 until the G-E readings and the dry run; nothing read before scoring.",
+   "decisions": "D-389, D-390, D-391, D-393",
+   "expected": "At least 10 evidence counties; per threshold, 80% range coverage at least 0.6 and median log ratio within 0.15; reported by density class. Draft at a hold point (2026-11-11): G-E model-only reading and code maps fixed; G-F to be rerun after lane U/F's stub-path fix; nothing read before scoring.",
    "rule": "Pass only if every gating component passes for every threshold (F2_n, F2_coverage, F2_log_ratio); protocol combine rule; fewer than 10 counties is INSUFFICIENT EVIDENCE (not passed). Fail path: rebuild the room step for reasons from data or published evidence only and check once on the second set (North Carolina; Nebraska removed on its terms).",
    "registered": "2026-11-10",
    "protocol": "validation/protocol_v2.json",
    "registration": "validation/registrations/e192_registration.json",
    "decision": "pending",
-   "registration_sha256": "b4d79a13abb37038328cd2d18c9c6c398fdd3788bcb65fe537e5124d794eba8c"
+   "registration_sha256": "58632c13910ee3e4396391348cb317e356dc3375445d7324b853cbed322e5e28"
   },
   {
    "id": "E-193",

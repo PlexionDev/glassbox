@@ -1,5 +1,5 @@
 {
- "status": "DRAFT (R20 scope) 2026-11-10, D-389 and D-390: every rule below is fixed and committed before any lot-area count of an evidence county was read; nothing scored. Fields added later, each from data other than the evidence counties: guards.G-E development readings (on the D-042/D-046 truth counties with lot-size bins), guards.G-F.dry_run_commit (after the dry run). Only then does status change to REGISTERED; the scoring unlock refuses a draft",
+ "status": "DRAFT (R20 scope), hold point 2026-11-11 (coordinator): every rule is fixed and nothing is read or scored; G-E holds the model-only development reading and the code maps and thresholds are fixed. Not REGISTERED until lane U/F's fix to the stub path of tools/f2_room_counts.py score (and tests/python/test_f2_tools.py) lands and is verified, and G-F is rerun on that commit. No scoring unlock file may be committed on any branch before then",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.4",
  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
@@ -196,6 +196,31 @@
     "counties": 76,
     "why": "host gis.ne.gov terms read 2026-11-11 through the guard: the layer licence says 'for general use and analysis' with authority left to the counties; not clearly open, and unclear terms stay out (coordinator ruling after D-389, 2026-11-10). Final for E-192 under host_refusal_rule; never re-admitted"
    }
+  },
+  "thresholds_fixed": {
+   "adu": {
+    "sqft": 6498.39,
+    "acres": 0.14918,
+    "binding": "house width",
+    "setting": "4 ft side and rear for ADUs (HB 2186, SB 1346)",
+    "stage": "roomShareWithSetbacks(room, g)"
+   },
+   "mm": {
+    "sqft": 5009.4,
+    "acres": 0.115,
+    "stage": "room share"
+   },
+   "source": "validation/accuracy/e192/model_ranges.json (smallestLotForAdu at the bills' setbacks; 0.115 acre), read from the model before any count"
+  },
+  "code_maps_fixed": {
+   "file": "validation/accuracy/e192/code_maps.json",
+   "sha256": "9d2572aac6da33008a1222e93d18c869e72a12c04340597f00b5111527e077f9",
+   "inputs": "validation/accuracy/e192/codemap_inputs/ (layer metadata, distinct use values, MN county codes; read 2026-11-11 through the guard, no count; validation/accuracy/e192/codemap_reads.json)",
+   "residential_values": {
+    "NC": 329,
+    "MN": 53
+   },
+   "county_field_note": "the Minnesota layer's co_code holds the 5-digit FIPS; tools/f2_room_counts.py county_value accepts that form (commit ebbd217d)"
   }
  },
  "holdout": {
@@ -219,7 +244,7 @@
     "id": "F2_n",
     "metric": "evidence_counties",
     "gating": true,
-    "rule": "at least 10 evidence counties with a measured share for the threshold; fewer is INSUFFICIENT EVIDENCE (not passed)"
+    "rule": "at least 10 evidence counties with a measured share for the threshold; fewer is INSUFFICIENT EVIDENCE (not passed). A county is dropped for a threshold, and counted with its reason, if: a query failed; it has under 100 usable single-family parcels; or its count at or above the threshold is outside [0, usable] (more parcels at or above the threshold than usable parcels, or a negative count)"
    },
    {
     "id": "F2_coverage",
@@ -231,7 +256,7 @@
     "id": "F2_log_ratio",
     "metric": "median_log_ratio",
     "gating": true,
-    "rule": "median over evidence counties of ln(measured / central) within [-0.15, 0.15], for each threshold"
+    "rule": "median over evidence counties of ln(measured / central) within [-0.15, 0.15], for each threshold. A measured share of 0 has no log ratio: it is kept for F2_coverage and given ln(1e-6 / central) for the median, which counts it as far below"
    },
    {
     "id": "F2_by_class",
@@ -240,7 +265,8 @@
     "rule": "coverage and median log ratio reported per density class (rural, suburban, urban); a class more than 0.2 below the pooled coverage raises the G-A flag, answered in writing"
    }
   ],
-  "combine": "protocol v2 combine rule over the gating components and thresholds"
+  "combine": "protocol v2 combine rule over the gating components and thresholds",
+  "scorer": "tools/f2_score.py (pure function score(); the constants MIN_COUNTIES 10, MIN_PARCELS 100, COVERAGE_MIN 0.6, LOG_RATIO_MAX 0.15, CLASS_MARGIN 0.2, ZERO_FLOOR 1e-6 are this registration's rules)"
  },
  "fail_path": "if F2 fails: the Fits room step is not shown as checked on fresh evidence; it is rebuilt only for reasons from data or published evidence (a lot-area source, a documented method error), never from the first set's counts, which are not inspected beyond the registered report; the rebuilt step is registered fresh and checked once on the second set (North Carolina, 50 counties, fixed now; Nebraska removed on its terms); a host refusal or unclear terms is handled by test_set.host_refusal_rule (final for that state)",
  "reader": {
@@ -313,23 +339,68 @@
      "component": "C1_bill_threshold_setbacks",
      "phase": "single_cross_section",
      "readings": {
-      "coverage80": "pending: hide-one-county reading on the truth counties with lot-size bins",
-      "median_log_ratio": "pending: the same rows"
+      "coverage80": 0.973,
+      "median_log_ratio": -0.0153
      },
-     "by_class": "pending"
+     "readings_mm_threshold": {
+      "coverage80": 0.973,
+      "median_log_ratio": -0.0035
+     },
+     "by_class": {
+      "rural": {
+       "n": 28,
+       "adu": {
+        "coverage80": 1.0,
+        "median_log_ratio": -0.0157
+       },
+       "mm": {
+        "coverage80": 1.0,
+        "median_log_ratio": -0.0035
+       }
+      },
+      "suburban": {
+       "n": 8,
+       "adu": {
+        "coverage80": 1.0,
+        "median_log_ratio": -0.0107
+       },
+       "mm": {
+        "coverage80": 1.0,
+        "median_log_ratio": -0.0009
+       }
+      },
+      "urban": {
+       "n": 1,
+       "adu": {
+        "coverage80": 0.0,
+        "median_log_ratio": -0.0262
+       },
+       "mm": {
+        "coverage80": 0.0,
+        "median_log_ratio": -0.0256
+       }
+      }
+     },
+     "what": "model-only development reading (coordinator ruling, 2026-11-11), from validation/accuracy/e192/model_ranges.json (tools/f2_model_ranges.ts; 5,000 draws, seed 20261014): over the 37 first-set counties, coverage80 is the share whose central room share (roomShareCentral) lies inside the stage's own P10 to P90, and median_log_ratio is the median of ln(central / P50). No parcel value enters it, so it checks the range's construction only, not its accuracy; the measured comparison is the score itself",
+     "model_ranges_sha256": "aa5218dbc5c5550a0936dfde74aed404ed6d37acef44fa7cc03484d1339d42c2",
+     "observation": "the ranges are narrow (median P90 minus P10 about 0.10) and their P90 sits at 1 in most counties; the single urban county's central lies outside its range"
     }
    ]
   },
   "G-F": {
-   "dry_run_commit": "pending: set after the dry run, to the commit it ran on",
-   "dataset": "a stubbed count service in the ArcGIS REST layout answering fixed synthetic counts for the first-set counties (seed 192)",
+   "dry_run_commit": "ebbd217d989edb3ba29881c10289032f93965608",
+   "dataset": "a stubbed count service in the ArcGIS REST layout answering fixed synthetic counts for the first-set counties (seed 192); the synthetic county file validation/accuracy/e192/dry_run/synthetic_counts.json and a synthetic code map, in a throwaway clone with a bare remote",
    "steps": [
     "commit",
     "push",
     "gitleaks",
     "branch_tracking",
     "unlock"
-   ]
+   ],
+   "record": "validation/accuracy/e192/dry_run.json",
+   "ran_utc": "2026-11-11T05:36:49+00:00",
+   "result": "pass, 11 of 11 steps (tools/f2_room_counts.py dry-run; the clone's code map is synthetic, the commit holds the real one)",
+   "rerun_required": "the dry run on ebbd217d passed (11 of 11) but predates lane U/F's fix to the stub path; G-F.dry_run_commit is replaced by a fresh dry run on the commit holding the fix before the status turns REGISTERED"
   },
   "G-G": {
    "review_record": "validation/reviews/<commit>.json",
