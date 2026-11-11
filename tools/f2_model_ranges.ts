@@ -10,8 +10,8 @@
  *         thresholds, as the registration fixes them:
  *           adu    T = smallestLotForAdu at the bills' setbacks and central geometry (HB 2186 and SB 1346 give the same
  *                  T, so one component); the stage's share is the share of lots at or above T_adu at the bills'
- *                  setting, min(1, room x S(T(setting, d)) / S(0.115 acre)) from the class lot bins (log-uniform within
- *                  bins, model/src/lotFit.ts shareAtLeast), as pipeline/funnel_geo.py (D-391 revision);
+ *                  setting, min(1, room x S(T_adu) / S(0.115 acre)) with T_adu fixed at central geometry in every draw (the
+ *                  measurement's threshold), from the class lot bins (log-uniform within bins, shareAtLeast; D-391);
  *           mm     0.115 acre (HB 2185, as Part A uses); the stage's share is the room share.
  *         Writes P10, P50, P90 and the central values (mm: the room model without error; adu: that times S(T_adu) / S(0.115 acre))
  *         per county and threshold, with the density class.
@@ -77,11 +77,13 @@ const lf = parseYaml(readFileSync("assumptions/levers/lot_fit.yaml", "utf8")) as
 const lp = drawParameters([lf], lf.parameters.map((q) => q.id), DRAWS, seed);
 const central = new Map(lf.parameters.map((q) => [q.id, Float64Array.of(q.value as number)]));
 const tAdu = smallestLotForAdu(BILL_SETBACKS, geometryAt(central, 0));
-// D-391 revision (G-G review): the ADU room is the share of lots at or above T_adu, room x S(T(setting, d)) / S(0.115 acre)
-// from the class bins (log-uniform within bins), capped at 1, the same construct as pipeline/funnel_geo.py
+// D-391 (second G-G review): E-192's ADU range uses a fixed T_adu (0.14918 acre, smallestLotForAdu at central geometry)
+// in every draw, the threshold the measurement uses: room x S(T_adu) / S(0.115 acre) from the class bins (log-uniform
+// within bins), capped at 1. The funnel's own ADU stage keeps T per draw (the model's geometry uncertainty); a per-draw
+// T here added uncertainty the measured side does not have and widened the ADU range about 2.6 times.
 const ratio = (cls: DensityClass) => Float64Array.from({ length: DRAWS }, (_, d) => {
   const b = binsForClass(lp, cls, d);
-  return shareAtLeast(b, smallestLotForAdu(BILL_SETBACKS, geometryAt(lp, d)).sqft) / shareAtLeast(b, 0.115 * SQFT_PER_ACRE);
+  return shareAtLeast(b, tAdu.sqft) / shareAtLeast(b, 0.115 * SQFT_PER_ACRE);
 });
 const g = { rural: ratio("rural"), suburban: ratio("suburban"), urban: ratio("urban") };
 const centralRatio = (cls: DensityClass) => { const b = binsForClass(central, cls, 0); return shareAtLeast(b, tAdu.sqft) / shareAtLeast(b, 0.115 * SQFT_PER_ACRE); };
@@ -109,7 +111,7 @@ writeFileSync(OUT, JSON.stringify({
   what: DEV ? "E-192 (F2) development ranges (G-E): the Fits room share per D-042/D-046 truth county with lot-size bins (already seen; development use allowed), model only; never the evidence file (tools/f2_model_ranges.ts --dev, D-391)"
     : "E-192 (F2): the Fits stage's room share per evidence county, P10, P50, P90 over the run's draws, and the central value; model only, no parcel value (tools/f2_model_ranges.ts, D-391)",
   draws: DRAWS, seed, ...(DEV ? { mode: "development", skipped_no_acs_or_land: skipped } : { registration: REG }),
-  thresholds: { adu: { sqft: Number(tAdu.sqft.toFixed(2)), acres: Number((tAdu.sqft / SQFT_PER_ACRE).toFixed(5)), binding: tAdu.binding, setting: BILL_SETBACKS, stage: "min(1, room x S(T(setting, d)) / S(0.115 acre)), class bins log-uniform (D-391 revision)" },
+  thresholds: { adu: { sqft: Number(tAdu.sqft.toFixed(2)), acres: Number((tAdu.sqft / SQFT_PER_ACRE).toFixed(5)), binding: tAdu.binding, setting: BILL_SETBACKS, stage: "min(1, room x S(T_adu) / S(0.115 acre)), T_adu fixed in every draw, class bins log-uniform (D-391)" },
     mm: { sqft: Number((0.115 * SQFT_PER_ACRE).toFixed(2)), acres: 0.115, stage: "room share" } },
   central_rule: "mm: the room model without error (roomShareCentral); adu: that times S(T_adu) / S(0.115 acre) from the class bins at central values, capped at 1",
   sets: out,

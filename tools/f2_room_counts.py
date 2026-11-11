@@ -107,7 +107,7 @@ def county_value(state: str, geoid: str, county_values: list[str] | None = None)
     if form == "fips5":
         return geoid
     k = (int(geoid[2:]) + 1) // 2
-    cands = list(dict.fromkeys([f"{k}", f"{k:02d}", f"{k:03d}"]))
+    cands = list(dict.fromkeys([f"{k}", f"{k:02d}", f"{k:03d}", geoid]))
     if county_values is not None:
         hit = [c for c in cands if c in county_values]
         if len(hit) != 1:
@@ -211,13 +211,39 @@ def real_fetcher(root: Path):
     return fetch
 
 
-def _retryable(e: Exception) -> bool:
+class RetryableBody(RuntimeError):
+    """A 200 answer that is not a count: a non-JSON body or an in-body error with code 500 or more."""
+
+
+class FailedBody(RuntimeError):
+    """A 200 answer with an in-body error below 500: not retried; the county is dropped for that threshold."""
+
+
+def parse_count(body: bytes) -> int | None:
+    try:
+        doc = json.loads(body)
+    except ValueError as e:
+        raise RetryableBody(f"not JSON: {body[:120]!r}") from e
+    if isinstance(doc, dict) and isinstance(doc.get("error"), dict):
+        code = doc["error"].get("code")
+        if isinstance(code, int) and code >= 500:
+            raise RetryableBody(f"in-body error {code}")
+        raise FailedBody(f"in-body error {code}")
+    n = doc.get("count") if isinstance(doc, dict) else None
+    return n if isinstance(n, int) else None
+
+
+def _retryable(e: BaseException) -> bool:
     import urllib.error
+    if isinstance(e, RetryableBody):
+        return True
     if isinstance(e, urllib.error.HTTPError):
         return e.code >= 500
-    if isinstance(e, TimeoutError):  # socket.timeout is TimeoutError
+    if isinstance(e, (TimeoutError, ConnectionError)):  # socket.timeout is TimeoutError; resets are ConnectionError
         return True
-    return isinstance(e, urllib.error.URLError) and isinstance(e.reason, TimeoutError)
+    if any(c.__name__ in ("IncompleteRead", "RemoteDisconnected") for c in type(e).__mro__):  # http.client, by name
+        return True
+    return isinstance(e, urllib.error.URLError) and isinstance(e.reason, (TimeoutError, ConnectionError))
 
 
 def stub_fetch(synthetic: dict):
@@ -237,8 +263,9 @@ def stub_fetch(synthetic: dict):
 
 def _hard_stops() -> tuple[type, ...]:
     from pipeline.bandwidth import BandwidthStop
+    from pipeline.scoring_unlock import ScoringRefused
     from pipeline.source_access import AccessRefused, RobotsUnavailable
-    return (AccessRefused, RobotsUnavailable, BandwidthStop)
+    return (AccessRefused, RobotsUnavailable, BandwidthStop, ScoringRefused)
 
 
 HARD_STOPS = _hard_stops()
@@ -263,7 +290,7 @@ def stub_origin_problem(root: Path) -> str | None:
 def access_precheck(code_maps: dict, model: dict) -> list[str]:
     """Before the start marker: every first-set county's count URLs (both thresholds) through source_access.check (terms
     basis, robots, the AI-agent rule). Any refusal stops the run before anything is written."""
-    from pipeline import source_access
+    from pipeline import bandwidth, source_access
     thr = (model["thresholds"]["adu"]["acres"], model["thresholds"]["mm"]["acres"])
     out, seen = [], set()
     for county in sorted(model["sets"]["first_set"]):
@@ -273,7 +300,9 @@ def access_precheck(code_maps: dict, model: dict) -> list[str]:
                 key = f"{url} {(body or b'').decode()}"
                 if key not in seen:  # the usable-parcel query is shared by both thresholds
                     seen.add(key)
-                    out.append(f"{key}: {source_access.check(url)}")
+                    basis = source_access.check(url)
+                    bandwidth.meter().gate(url, bandwidth.current_source())  # schedule, budget and caps, before anything is written
+                    out.append(f"{key}: {basis}")
     return out
 
 
@@ -295,18 +324,20 @@ def run_counts(fetch, code_maps: dict, model: dict, log_path: Path | None = None
                     for attempt in range(1, TRIES + 1):
                         entry = {"url": req[0], "method": "POST" if req[1] is not None else "GET", **({"body": req[1].decode()} if req[1] is not None else {}),
                                  "utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"), "try": attempt}
+                        body = b""
                         try:
                             body = fetch(req)
+                            n = parse_count(body)
                         except HARD_STOPS as e:
                             log.append(entry | {"error": f"hard stop: {e}"[:300]})
                             raise
                         except Exception as e:
-                            log.append(entry | {"error": str(e)[:300], "retry": _retryable(e) and attempt < TRIES})
+                            log.append(entry | {"error": f"{type(e).__name__}: {e}"[:300], "retry": _retryable(e) and attempt < TRIES,
+                                                **({"response": body.decode("utf-8", "replace")[:300]} if body else {})})
                             if _retryable(e) and attempt < TRIES:
                                 continue
                             break
-                        n = json.loads(body).get("count")
-                        got[name] = n if isinstance(n, int) else None
+                        got[name] = n
                         log.append(entry | {"response": body.decode("utf-8", "replace")[:500], "sha256": hashlib.sha256(body).hexdigest()})
                         break
                 counts[county][t] = got
@@ -321,6 +352,13 @@ def run_counts(fetch, code_maps: dict, model: dict, log_path: Path | None = None
 
 
 # --------------------------------------------------------------------------------------------- score
+
+
+def refresh_history(root: Path) -> None:
+    """git fetch origin first, so a marker or result pushed from another checkout is seen; a failed fetch refuses."""
+    f = _git(root, "fetch", "-q", "origin")
+    if f.returncode:
+        raise SystemExit(f"f2 score: refused: git fetch origin failed, so the scored-once check cannot be trusted\n{f.stderr[-500:]}")
 
 
 def marker_in_history(root: Path) -> bool:
@@ -349,6 +387,7 @@ def score_cmd(root: Path, stub: str | None) -> dict:
     if stub and (why := stub_origin_problem(root)):
         raise SystemExit(f"f2 score: refused: --stub runs only inside the dry run's throwaway clone ({why})")
     info = scoring_unlock.require_scoring_unlock(UNLOCK, experiment=EXPERIMENT, allowed_after=(STARTED,), root=root)  # refuses without it
+    refresh_history(root)
     if marker_in_history(root):
         raise SystemExit("f2 score: refused: E-192 has a start marker or result in history (scored once)")
     os.environ["GLASSBOX_ARCHIVE"] = "0"  # the scoring run never writes the release archive
@@ -368,7 +407,16 @@ def score_cmd(root: Path, stub: str | None) -> dict:
                                             "code_maps_sha256": sha(root / CODE_MAPS), "model_ranges_sha256": sha(root / MODEL), "stub": bool(stub), "access_check": access}, indent=1) + "\n")
     marker = commit_push(root, [STARTED], "E-192 start marker: the one scoring run has started (scored once; tools/f2_room_counts.py)")  # the operator's commit
     fetch = stub_fetch(json.loads(Path(stub).read_text())) if stub else real_fetcher(root)
-    got = run_counts(fetch, code_maps, model, root / QUERY_LOG)
+    try:
+        got = run_counts(fetch, code_maps, model, root / QUERY_LOG)
+    except BaseException as e:
+        # stopped after the marker: the partial log and a "stopped" result are committed and pushed, and the marker
+        # keeps any rerun refused (scored once)
+        (root / RESULT).parent.mkdir(parents=True, exist_ok=True)
+        (root / RESULT).write_text(json.dumps({"experiment": EXPERIMENT, "stub": bool(stub), "start_marker": {"commit": marker}, "unlock": info,
+                                               "stopped": f"{type(e).__name__}: {e}"[:500], "readings": None}, indent=1) + "\n")
+        commit_push(root, [RESULT, QUERY_LOG], f"E-192 stopped after the start marker ({type(e).__name__}); scored once, not rerun")
+        raise
     import importlib.util
     spec = importlib.util.spec_from_file_location("f2_score", root / "tools/f2_score.py")
     mod = importlib.util.module_from_spec(spec)
@@ -396,7 +444,7 @@ def synthetic(model: dict, seed: int = 192) -> dict:
         s_mm = r.uniform(0.7, 1.0)
         s_adu = s_mm * r.uniform(0.85, 1.0)
         out[c] = {"usable": usable, "at_least": {f"{thr[0]:.5f}": round(usable * s_adu), f"{thr[1]:.5f}": round(usable * s_mm)}}
-        by[county_value("MN", c)] = c
+        by[county_value("MN", c, sorted(model["sets"]["first_set"]))] = c  # the layer's real 5-digit county codes
     nc = sorted(model["sets"]["second_set"])[0]  # one North Carolina county: the long clause's POST path (fail-path layer)
     out[nc] = {"usable": 1000, "at_least": {f"{thr[0]:.5f}": 800, f"{thr[1]:.5f}": 900}}
     by[nc] = nc
@@ -420,8 +468,46 @@ def synthetic_code_maps(model: dict) -> dict:
     """The dry run's code map: the MN rules applied to synthetic metadata and a synthetic value list."""
     meta = {"fields": [{"name": "acres_poly", "type": "esriFieldTypeDouble"}, {"name": "useclass1", "type": "esriFieldTypeString"}, {"name": "co_code", "type": "esriFieldTypeString"}]}
     values = ["Res 1 unit", "Residential", "Res 2-3 units", "Apartment", "Commercial", "Seasonal Res Rec", "Farm", "Vacant Land"]
-    cm = codemap("MN", meta, values, None, sorted(model["sets"]["first_set"]))
+    cm = codemap("MN", meta, values, sorted(model["sets"]["first_set"]), sorted(model["sets"]["first_set"]))  # 5-digit co_code, as the layer reads
     return {"what": "SYNTHETIC code map for the E-192 dry run: the fixed rules on a synthetic value list", "states": {"MN": cm}}
+
+
+def post_through_open_url(reqs, synthetic: dict) -> tuple[list[int | None], list[bytes]]:
+    """The dry run's end-to-end POST check: a local count service on localhost (an RFC 2606 test host the guard admits)
+    answers ArcGIS-style count POSTs from the synthetic file; each request goes through pipeline.http.open_url(data=...)
+    exactly as the scoring run sends it, with only the scheme and host swapped for the local service."""
+    import threading
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    from pipeline import http
+    answer = stub_fetch(synthetic)
+    posted: list[bytes] = []
+
+    class H(BaseHTTPRequestHandler):
+        def do_POST(self):  # noqa: N802 (http.server's name)
+            body = self.rfile.read(int(self.headers["Content-Length"]))
+            posted.append(body)
+            out = answer((f"https://stub{self.path}", body))
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(out)))
+            self.end_headers()
+            self.wfile.write(out)
+
+        def log_message(self, *a):
+            pass
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), H)
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    counts = []
+    try:
+        for url, body in reqs:
+            local = f"http://localhost:{srv.server_address[1]}{urlsplit(url).path}"
+            with http.open_url(local, timeout=30, data=body, extra_headers={"Content-Type": "application/x-www-form-urlencoded"}) as r:
+                counts.append(parse_count(r.read()))
+    finally:
+        srv.shutdown()
+        srv.server_close()
+    return counts, posted
 
 
 def dry_run(root: Path, registration: Path, keep: bool = False) -> dict:
@@ -505,11 +591,11 @@ def dry_run(root: Path, registration: Path, keep: bool = False) -> dict:
              json.dumps({"queries": len(res["queries"]), "count_only": count_only})[:300])
         nc_cm = synthetic_nc_code_map(json.loads((clone / MODEL).read_text()))
         nc = next(iter(nc_cm["county_values"]))
-        stub = stub_fetch(json.loads((clone / SYNTHETIC).read_text()))
         reqs = queries(nc_cm, nc, json.loads((clone / MODEL).read_text())["thresholds"]["mm"]["acres"])
-        nc_counts = [json.loads(stub(r))["count"] for r in reqs]
-        step("a North Carolina count query with a long clause goes as a POST form to the query endpoint and the stub answers it",
-             all(r[1] is not None and "?" not in r[0] for r in reqs) and nc_counts == [1000, 900], json.dumps({"lengths": [len(r[1]) for r in reqs], "counts": nc_counts}))
+        nc_counts, posted = post_through_open_url(reqs, json.loads((clone / SYNTHETIC).read_text()))
+        step("a North Carolina count query with a long clause goes as a POST form through pipeline.http.open_url(data=...) to a local "
+             "count service (localhost) and is answered", all(r[1] is not None and "?" not in r[0] for r in reqs) and nc_counts == [1000, 900] and posted == [r[1] for r in reqs],
+             json.dumps({"lengths": [len(r[1]) for r in reqs], "counts": nc_counts}))
         remote = _git(bare, "log", "--format=%s", branch).stdout
         step("marker and result are on the remote branch", "E-192 start marker" in remote and "E-192 scored once" in remote, remote[:300])
         s2 = subprocess.run(["uv", "run", "--frozen", "python", "tools/f2_room_counts.py", "score", "--stub", str(clone / SYNTHETIC)], cwd=clone, capture_output=True, text=True, env=env)
