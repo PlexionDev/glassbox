@@ -71,6 +71,12 @@ class _Called(Exception):
     pass
 
 
+def _marker_and_result() -> tuple:
+    """The real start marker and result as they are now (bytes, or None when absent): before E-192 was scored both were
+    absent; after it (D-398) both exist, and no test may write or change them."""
+    return tuple((ROOT / p).read_bytes() if (ROOT / p).exists() else None for p in (C.STARTED, C.RESULT))
+
+
 def test_score_calls_the_scoring_unlock_first_and_writes_nothing(monkeypatch):
     """No test runs E-192 scoring against the real checkout: the unlock call is replaced by one that records the call
     and stops, so nothing after it can run."""
@@ -81,18 +87,20 @@ def test_score_calls_the_scoring_unlock_first_and_writes_nothing(monkeypatch):
         calls.append(k.get("experiment"))
         raise _Called()
     monkeypatch.setattr(scoring_unlock, "require_scoring_unlock", stop)
+    before = _marker_and_result()  # D-398: E-192 has been scored, so the real marker and result exist; the call must not touch them
     with pytest.raises(_Called):
         C.score_cmd(ROOT, None)
-    assert calls == ["E-192"] and not (ROOT / C.STARTED).exists() and not (ROOT / C.RESULT).exists()
+    assert calls == ["E-192"] and _marker_and_result() == before
 
 
 def test_the_real_checkout_refuses_stub_before_the_unlock(monkeypatch):
     from pipeline import scoring_unlock
     calls = []
     monkeypatch.setattr(scoring_unlock, "require_scoring_unlock", lambda *a, **k: calls.append(1))
+    before = _marker_and_result()
     with pytest.raises(SystemExit, match="--stub runs only inside the dry run's throwaway clone"):
         C.score_cmd(ROOT, str(ROOT / C.SYNTHETIC))
-    assert calls == [] and not (ROOT / C.STARTED).exists()
+    assert calls == [] and _marker_and_result() == before
 
 
 def test_guard_refusals_are_hard_stops_not_dropped_counties():
