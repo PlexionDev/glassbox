@@ -104,3 +104,7 @@ U5 as written stays in the tests as a strict xfail (its failure is the record). 
   - App lane (schema, routed by the coordinator): allow `middle` and `tod` as keys under `bills` in `funnel-geo-area.schema.json` (today `bill_id` lists the four bills only) and `kind: "tod"` in the index's `bills` (today `adu` or `middle`). Until then these two blocks fail the schema; nothing else does except `homes_gross`.
   - Integrator: write the TOD county-year draws in the ledger dump (`cli/bill-package.ts` `LedgerDump.economy`, beside `middle`), so municipal TOD Likely built can be shared draw by draw like the others; until then each county quantile is shared by the part's share of Fits added homes at P50, labelled.
 - **Disclosure:** TOD Likely built sits above the Fits homes on single-family lots in many dense House districts, because the benchmark adds homes over all station-area homes (row houses and apartments included) while the funnel counts single-family lots; each such area says so.
+
+## After the freeze (candidates)
+
+- Station-area parcel areas from a cleared parcel source, to replace census land per home in the TOD lot bins (D-391: the typical station lot holds about 15 homes at 4 stories, while the average used for the totals is about 26).

@@ -1064,6 +1064,19 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
         q = cite["q"]
         return {"homes": {"p10": q[0], "p50": q[1], "p90": q[2]}, "source": f"{ptr} (run {cite['run']}, {cite['ptr']})", "basis": "run"}
 
+    tod_med = base.tod_median_homes_per_lot()
+
+    def tod_disclosure(level: str, aid: str, r: dict) -> str:
+        """The coordinator's TOD disclosure with this area's own median (homes on its median station lot) and mean
+        (Fits homes over Fits lots at P50)."""
+        lots = r["fits"]["lots"]["p50"]
+        med = tod_med.get((level, aid))
+        if not lots or med is None:
+            return "Lot sizes near stations are estimated from census land per home, which includes streets and other land."
+        mean = round(r["fits"]["homes_gross"]["p50"] / lots)
+        return (f"Lot sizes near stations are estimated from census land per home, which includes streets and other land. The typical station lot "
+                f"here holds about {med} homes at 4 stories, but the average used for the totals is about {mean}, so the room-to-build figures likely run high.")
+
     def block(level: str, aid: str, bill: str) -> dict:
         r = run[level][aid][bill]
         ids = parts_of[level][aid]
@@ -1103,7 +1116,7 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
                 row["applies"] = False
                 row["why_not_applied"] = WHY_NOT["q7"]
             steps[st] = row
-        lot_src = ptrs(counties, f"outputs/funnel_geo/runs/hb2186/run_42.json#/eligible_lots/counties/{{i}} (run {lot_run['run_id']})") + " x data/frozen/census_cousub_reach/cousub_reach_pa.csv x outputs/funnel_geo/reach_muni.json" + ("; x the single-family-only zoned share" if bill in ("HB 2185", "middle") else "") + ("; x the station-area share (outputs/funnel_geo/tod_shares.json, model/src/tod.ts stationAreas); assumed: 4 stories near transit; the benchmark names no height; homes per lot on station-area lot bins (land per home in the in-radius blocks, blocks above the county's 95th-percentile parcel lot left out as non-residential); Lot sizes near stations are estimated from census land per home, which includes streets and other land, so lots may read larger than they are and this figure may run high" + ("; lot bins: the urban class's (fewer than 20 station blocks with housing in the county)" if any(base.part_station_bins().get(c, {}).get("fallback") for c in counties) else "") if bill == "tod" else "")
+        lot_src = ptrs(counties, f"outputs/funnel_geo/runs/hb2186/run_42.json#/eligible_lots/counties/{{i}} (run {lot_run['run_id']})") + " x data/frozen/census_cousub_reach/cousub_reach_pa.csv x outputs/funnel_geo/reach_muni.json" + ("; x the single-family-only zoned share" if bill in ("HB 2185", "middle") else "") + ("; x the station-area share (outputs/funnel_geo/tod_shares.json, model/src/tod.ts stationAreas); assumed: 4 stories near transit; the benchmark names no height; homes per lot on station-area lot bins (land per home in the in-radius blocks, blocks above the county's 95th-percentile parcel lot left out as non-residential); " + tod_disclosure(level, aid, r) + ("; lot bins: the urban class's (fewer than 20 station blocks with housing in the county)" if any(base.part_station_bins().get(c, {}).get("fallback") for c in counties) else "") if bill == "tod" else "")
         out["unlocked"] = lh(r["unlocked"], f"{lot_src}; homes added (homes_gross includes the existing house); lots {LOTS_NOTE}")
         out["fits"] = {**lh(r["fits"], f"{lot_src}; then the six steps below, county rates; homes added (homes_gross includes the existing house)"), "steps": steps}
         lbk = likely(level, aid, bill, r)
