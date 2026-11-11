@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 566,
+  "inputs_registered": 570,
   "inputs_used_by_tests": 396,
   "used_dated": 396,
   "used_undated": 0,
-  "registered_dated": 566,
+  "registered_dated": 570,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -10713,6 +10713,52 @@
    "archive": "assumptions/eligibility.yaml (git history)",
    "release_date": "2026-10-15",
    "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:f4_ca_second_unit_share": {
+   "id": "param:f4_ca_second_unit_share",
+   "kind": "parameter",
+   "file": "assumptions/levers/adu_rules.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-11-10",
+   "archive": "assumptions/levers/adu_rules.yaml (git history)",
+   "release_date": "2026-11-10",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:f4_owner_rule_adopting_share": {
+   "id": "param:f4_owner_rule_adopting_share",
+   "kind": "parameter",
+   "file": "assumptions/levers/adu_rules.yaml",
+   "evidence_grade": "derived",
+   "url": null,
+   "set_in_repository": "2026-11-10",
+   "archive": "assumptions/levers/adu_rules.yaml (git history)",
+   "cited_year_without_url": 2024,
+   "release_date": "2026-11-10",
+   "release_basis": "value set in this repository (last_reviewed); its citation names 2024 but gives no URL"
+  },
+  "param:f4_owner_rule_owner_lot_drag": {
+   "id": "param:f4_owner_rule_owner_lot_drag",
+   "kind": "parameter",
+   "file": "assumptions/levers/adu_rules.yaml",
+   "evidence_grade": "judgment",
+   "url": null,
+   "set_in_repository": "2026-11-10",
+   "archive": "assumptions/levers/adu_rules.yaml (git history)",
+   "release_date": "2026-11-10",
+   "release_basis": "value set in this repository (last_reviewed); judgment or no dated source"
+  },
+  "param:f4_second_adu_relative_rate": {
+   "id": "param:f4_second_adu_relative_rate",
+   "kind": "parameter",
+   "file": "assumptions/levers/adu_rules.yaml",
+   "evidence_grade": "derived",
+   "url": null,
+   "set_in_repository": "2026-11-10",
+   "archive": "assumptions/levers/adu_rules.yaml (git history)",
+   "cited_year_without_url": 2026,
+   "release_date": "2026-11-10",
+   "release_basis": "value set in this repository (last_reviewed); its citation names 2026 but gives no URL"
   },
   "param:fee_baseline_per_unit_usd": {
    "id": "param:fee_baseline_per_unit_usd",

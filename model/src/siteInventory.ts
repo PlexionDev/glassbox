@@ -8,7 +8,8 @@
  *         missing middle, lot splits), plus the composition rule for levers that change the cost of baseline
  *         projects (parking, single-stair, new subdivisions). A package is a set of levers run together:
  *           - lots sit in cells (attributes such as "room", "sf_only", "split"); each cell counts its lots by
- *             status: U untouched house, A house + ADU, S split, SA split + no-yard ADU, M middle housing;
+ *             status: U untouched house, A house + ADU, S split, SA split + no-yard ADU, M middle housing, AA house +
+ *             two ADUs (only when a package allows two ADUs per lot, F4 lever adu_per_lot, model/src/aduRules.ts);
  *           - each year every active lot action takes remaining × its own yearly hazard from the lots in a status
  *             and cell it may use; when several actions share lots their hazards add, scaled down in proportion
  *             only if they would take more than every lot (design J3);
@@ -24,9 +25,12 @@
 
 import { pencilAfterCostRatio, type AduLedgerInputs } from "./benchmarks.ts";
 import { ramp } from "./scenario.ts";
+import { secondAduAction, ADU_PER_LOT_VALUES, type AduPerLot } from "./aduRules.ts";
 
-export type LotStatus = "U" | "A" | "S" | "SA" | "M";
-export const LOT_STATUSES: readonly LotStatus[] = ["U", "A", "S", "SA", "M"];
+/** AA (house + two ADUs) is reached only by a second-ADU action (aduRules.ts secondAduAction); with none, it stays 0
+ *  and every other status, project and home is the same as before it existed (tests/model/adu-rules.test.ts). */
+export type LotStatus = "U" | "A" | "S" | "SA" | "M" | "AA";
+export const LOT_STATUSES: readonly LotStatus[] = ["U", "A", "S", "SA", "M", "AA"];
 
 export interface LotCell {
   id: string;
@@ -96,7 +100,7 @@ export function runLedger(cells: readonly LotCell[], actions: readonly LotAction
   const projects = new Map(acts.map((a) => [a.lever, new Array<number>(years).fill(0)]));
   const status = cells.map((c) => {
     if (!(c.lots >= 0)) throw new Error(`site inventory: cell ${c.id} lots must be ≥ 0`);
-    const now: Record<LotStatus, number> = { U: c.lots, A: 0, S: 0, SA: 0, M: 0 };
+    const now: Record<LotStatus, number> = { U: c.lots, A: 0, S: 0, SA: 0, M: 0, AA: 0 };
     const users = acts.filter((a) => a.requires.every((r) => c.attrs.includes(r)));
     const byYear: Record<LotStatus, number>[] = [];
     for (let t = 1; t <= years; t++) {
@@ -180,8 +184,22 @@ export function composedPencil(pBefore: number, costRatios: readonly number[], s
   return pencilAfterCostRatio(pBefore, r, sigma);
 }
 
+/**
+ * ADUs-per-lot rule for the all-ADU-types ledger (F4 lever adu_per_lot, aduRules.ts). Omitted, or setting 1, is
+ * production: one ADU per lot (design J2). Setting 0: no ADU action. Setting 2: each type also takes lots that hold one
+ * ADU (A → AA) at its own hazard × the draw's second-unit factor (aduRules.ts secondUnitFactorDraws); only types
+ * that add a unit (detached and attached, needsYardRoom) do, since a conversion cannot repeat on one lot.
+ */
+export interface AduLotRules {
+  aduPerLot: AduPerLot;
+  /** Second-unit factor per draw; needed for setting 2. */
+  secondUnitFactor?: Float64Array;
+  /** Owner factor [county][draw] (aduRules.ts ownerRuleFactors); omitted = 1 (owner rules barred, official). */
+  ownerFactor?: Float64Array[];
+}
+
 /** One county and draw of the all-ADU-types package: its lot cells and one action per type (see aduTypesOnOneLedger). */
-export function aduLedgerCase(parts: { name: string; inputs: AduLedgerInputs[] }[], i: number, d: number): { cells: LotCell[]; actions: LotAction[] } {
+export function aduLedgerCase(parts: { name: string; inputs: AduLedgerInputs[] }[], i: number, d: number, rules?: AduLotRules): { cells: LotCell[]; actions: LotAction[] } {
   const yard = parts.filter((p) => p.inputs[i]!.needsYardRoom), open = parts.filter((p) => !p.inputs[i]!.needsYardRoom);
   const room = yard.length ? yard[0]!.inputs[i]!.core[d]! : open[0]!.inputs[i]!.core[d]!;
   for (const p of yard) if (Math.abs(p.inputs[i]!.core[d]! - room) > 1e-9 * Math.max(1, room)) throw new Error(`site inventory: ${p.name} has a different room base`);
@@ -202,7 +220,14 @@ export function aduLedgerCase(parts: { name: string; inputs: AduLedgerInputs[] }
     return { lever: p.name, transitions: { U: "A" }, requires: [x.needsYardRoom ? "room" : "lot", ...(x.lotShare[d]! < 1 ? [`has:${p.name}`] : [])],
       perLot: x.perLot[d]!, matureAnnualUptake: x.uptake[d]!, rampYears: x.rampYears[d]!, netNewUnits: x.netNewUnits[d]!, substitutionShare: x.substitution[d]! };
   });
-  return { cells, actions };
+  if (!rules || rules.aduPerLot === 1) return { cells, actions };
+  if (!ADU_PER_LOT_VALUES.includes(rules.aduPerLot)) throw new Error(`site inventory: ADUs per lot must be 0, 1 or 2 (got ${rules.aduPerLot})`);
+  if (rules.aduPerLot === 0) return { cells, actions: [] };
+  const f = rules.secondUnitFactor?.[d];
+  if (f === undefined) throw new Error("site inventory: two ADUs per lot needs the second-unit factor per draw");
+  // D-384 review H2: only types that add a unit (detached, attached: needsYardRoom) take a second; conversions cannot repeat.
+  const repeat = actions.filter((_, k) => parts[k]!.inputs[i]!.needsYardRoom);
+  return { cells, actions: [...actions, ...repeat.map((a) => secondAduAction(a, f))] };
 }
 
 /**
@@ -213,23 +238,28 @@ export function aduLedgerCase(parts: { name: string; inputs: AduLedgerInputs[] }
  * room base carrying the room attribute only; each type possible on only a share of lots (garage and interior
  * conversions) gets an attribute of that share, independent of room and of each other. Each type's homes are then its
  * increment over current law, × (1 − its current-law share), as runAduBenchmark reports them.
- * Returns per type [county][year][draw] increments; their sum is the package.
+ * Returns per type [county][year][draw] increments; their sum is the package. `rules` (F4 levers adu_per_lot and
+ * owner_occupancy, aduRules.ts): omitted, or one ADU per lot with no owner factor, is the code path above unchanged; with
+ * two per lot a type's homes are its first and second units; the owner factor multiplies each type's increment.
  */
-export function aduTypesOnOneLedger(parts: { name: string; inputs: AduLedgerInputs[] }[], years: number, draws: number): Map<string, Float64Array[][]> {
+export function aduTypesOnOneLedger(parts: { name: string; inputs: AduLedgerInputs[] }[], years: number, draws: number, rules?: AduLotRules): Map<string, Float64Array[][]> {
   if (!parts.length) throw new Error("site inventory: no ADU types");
   const nC = parts[0]!.inputs.length;
   if (parts.some((p) => p.inputs.length !== nC)) throw new Error("site inventory: ADU types cover different counties");
   if (new Set(parts.map((p) => p.name)).size !== parts.length) throw new Error("site inventory: duplicate ADU type names");
+  if (rules?.ownerFactor && rules.ownerFactor.length !== nC) throw new Error("site inventory: owner factors cover different counties");
   const out = new Map(parts.map((p) => [p.name, Array.from({ length: nC }, () => Array.from({ length: years }, () => new Float64Array(draws)))]));
   for (let i = 0; i < nC; i++) {
     for (let d = 0; d < draws; d++) {
-      const { cells, actions } = aduLedgerCase(parts, i, d);
+      const { cells, actions } = aduLedgerCase(parts, i, d, rules);
       const r = runLedger(cells, actions, years);
+      const of = rules?.ownerFactor?.[i]?.[d];
       for (const p of parts) {
-        const keep = 1 - p.inputs[i]!.lawShare[d]!;
-        const h = r.homes.get(p.name)!;
+        const keep = of === undefined ? 1 - p.inputs[i]!.lawShare[d]! : (1 - p.inputs[i]!.lawShare[d]!) * of;
+        const h = r.homes.get(p.name), h2 = r.homes.get(`${p.name}#second`);
         const o = out.get(p.name)![i]!;
-        for (let t = 0; t < years; t++) o[t]![d] = h[t]! * keep;
+        if (!h) { for (let t = 0; t < years; t++) o[t]![d] = 0; continue; } // ADUs per lot 0: no action
+        for (let t = 0; t < years; t++) o[t]![d] = (h2 ? h[t]! + h2[t]! : h[t]!) * keep;
       }
     }
   }

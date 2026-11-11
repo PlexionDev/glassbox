@@ -24,6 +24,12 @@ export function cdf(dist: Distribution, value: number, x: number): number {
     }
     case "normal": return normalCdf((x - dist.mean) / dist.sd);
     case "lognormal": return x <= 0 ? 0 : normalCdf(Math.log(x / dist.median) / dist.sdlog);
+    case "two_piece_uniform": { // D-384: half the mass on each side of the median
+      const { min: a, median: m, max: b } = dist;
+      if (x < a) return 0;
+      if (x >= b) return 1;
+      return x < m ? 0.5 * (x - a) / (m - a) : 0.5 + 0.5 * (x - m) / (b - m);
+    }
   }
 }
 
@@ -39,6 +45,7 @@ export function inv(dist: Distribution, value: number, u: number): number {
     }
     case "normal": return dist.mean + dist.sd * normalInv(u);
     case "lognormal": return dist.median * Math.exp(dist.sdlog * normalInv(u));
+    case "two_piece_uniform": return u < 0.5 ? dist.min + (dist.median - dist.min) * (2 * u) : dist.median + (dist.max - dist.median) * (2 * u - 1);
   }
 }
 

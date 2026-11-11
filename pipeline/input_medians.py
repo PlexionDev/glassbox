@@ -38,7 +38,7 @@ def draw_median(d: dict, value: float) -> float:
         return a + math.sqrt((b - a) * (c - a) / 2) if (c - a) / (b - a) >= 0.5 else b - math.sqrt((b - a) * (b - c) / 2)
     if t == "normal":
         return d["mean"]
-    if t == "lognormal":
+    if t in ("lognormal", "two_piece_uniform"):  # D-384: half the mass on each side of the median
         return d["median"]
     raise ValueError(t)
 
@@ -46,7 +46,7 @@ def draw_median(d: dict, value: float) -> float:
 def dist_centre(d: dict, value: float) -> float:
     t = d["type"]
     return {"fixed": value, "uniform": (d.get("min", value) + d.get("max", value)) / 2, "triangular": d.get("mode", value),
-            "normal": d.get("mean", value), "lognormal": d.get("median", value)}[t]
+            "normal": d.get("mean", value), "lognormal": d.get("median", value), "two_piece_uniform": d.get("median", value)}[t]
 
 
 def build() -> dict:

@@ -1,0 +1,80 @@
+version: lever-adu-rules-v1
+# F4 levers adu_per_lot and owner_occupancy (wave 1, group H; D-373 register levers/f4/levers_f4.yaml, design
+# docs/F4-LEVER-DESIGN.md sections 4.1 and 4.2; built under D-384). Read ONLY when a run sets one of these levers away
+# from its official setting (one ADU per lot; owner rules barred); this sub-folder is not loaded with
+# assumptions/*.yaml, so no other run changes. Mechanics in model/src/aduRules.ts.
+# Values come from the register (Seattle's 2024 ADU report, the Pennsylvania tracker, the New Hampshire survey, and
+# judgment); none was chosen from a retrocast, an E-series result, a blind test or any other scored validation result.
+# Distribution rule (D-384, coordinator): for F4 inputs the frozen central is the median of the draws. Each input is a
+# two-piece uniform: half the mass uniform from the low end to the central, half from the central to the high end, so
+# the draws' median is exactly the register's central and the range is the register's.
+# The blocked share (adu_owner_rule_blocks_share) and each county's renter share are read from assumptions/scenarios.yaml
+# and the county tables, not repeated here.
+parameters:
+  # ---------------------------------------------------------------- adu_per_lot
+  - id: f4_second_adu_relative_rate
+    label: "Second ADUs per first ADU, on lots that may hold two"
+    value: 0.08
+    distribution: { type: two_piece_uniform, min: 0.02, median: 0.08, max: 0.30 }
+    units: second ADUs per first ADU
+    source: >-
+      City of Seattle OPCD, 2024 ADU Annual Report (seattle.gov/documents/Departments/OPCD/OngoingInitiatives/
+      EncouragingBackyardCottages/OPCD-ADUAnnualReport2024.pdf, SHA-256 70915fa9...6289, read 2026-11-10; terms basis
+      in pipeline/access_extra.yaml). Public report; published counts only.
+    citation: >-
+      Neighborhood Residential zones, 2024. Exhibit 5: of 353 ADU-only sites, 28 built two ADUs (27 AADU plus DADU, 1
+      with more than one DADU): 0.079. Exhibit 4: 18 of 798 ADUs were added to lots that already had one (0.023); 182
+      two-ADU lots of the 598 lots without a pre-existing ADU, redevelopment with a new house included (0.304).
+    rationale: >-
+      Median at the ADU-only share (a second ADU without rebuilding the house, the case a PA ADU bill reaches). Low end:
+      second ADUs added later to a lot with one. High end: every two-ADU lot, redevelopment included. Applied as a
+      multiple of the first-ADU hazard on lots that hold one ADU. Bias over: Seattle is a strong market.
+    evidence: derived
+    last_reviewed: 2026-11-10
+
+  - id: f4_ca_second_unit_share
+    label: "Share of California's per-lot ADU rate already coming from a second unit on the same lot"
+    value: 0.1
+    distribution: { type: two_piece_uniform, min: 0.0, median: 0.1, max: 0.3 }
+    units: share
+    source: Judgment (assumption-driven label)
+    citation: >-
+      The measuring source (HCD Annual Progress Report parcels, D-051 tuning split) was refused by data.ca.gov robots
+      on 2026-11-10 and Paul declined a request to HCD (2026-11-10); no further HCD reads.
+    rationale: >-
+      California's ADU rate was fitted on all ADU permits, some of which are a second unit (an ADU plus a junior ADU)
+      on one lot. That share is removed from the second-unit increment only, so the one-ADU setting is unchanged.
+    evidence: judgment
+    last_reviewed: 2026-11-10
+
+  # ---------------------------------------------------------------- owner_occupancy
+  - id: f4_owner_rule_adopting_share
+    label: "Share of single-family lots in towns that would require the owner on site if an ADU bill let them"
+    value: 0.55
+    distribution: { type: two_piece_uniform, min: 0.3, median: 0.55, max: 0.85 }
+    units: share of single-family lots
+    source: >-
+      Two readings that disagree: Pennsylvania tracker (assumptions/local_implementation/42.json; D-109), owner-only
+      rules in 7 of the 20 tracked towns that allow ADUs and record an occupancy rule (0.35); New Hampshire OPD 2024
+      survey, 179 of 227 zoning jurisdictions (0.79; nh_adu_owner_occupancy_share).
+    citation: >-
+      The 12 Pennsylvania towns with family-only rules are left out: family occupancy is HB 2186 section 6305(11), a
+      separate clause this lever does not change.
+    rationale: >-
+      Centre between the two readings, range from just below the Pennsylvania count to just above New Hampshire's
+      (register values). Town counts stand in for lots. Both readings are reported separately beside the result.
+    evidence: derived
+    last_reviewed: 2026-11-10
+
+  - id: f4_owner_rule_owner_lot_drag
+    label: "Fall in ADU uptake on owner-occupied lots when an owner rule binds future owners"
+    value: 0.0
+    distribution: { type: two_piece_uniform, min: 0.0, median: 0.0, max: 0.15 }
+    units: share
+    source: Judgment; no published estimate read
+    citation: judgment
+    rationale: >-
+      An owner rule can lower resale and lending value for the house and its ADU even where the owner lives there.
+      No estimate was read, so the centre is 0 (leans high) with a range up to 0.15.
+    evidence: judgment
+    last_reviewed: 2026-11-10

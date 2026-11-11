@@ -6,7 +6,8 @@
  * Why:    Same seed ⇒ identical results (economic invariant, CLAUDE.md §4.6),
  *         in the browser and in Node, with no dependency.
  * Method: mulberry32 (Tommy Ettinger, public-domain method); inverse-CDF
- *         sampling for triangular; Box–Muller for normal.
+ *         sampling for triangular; Box–Muller for normal; two-piece uniform (D-384) by one uniform: below 0.5 it
+ *         maps onto [min, median], from 0.5 onto [median, max], so the draws' median is exactly `median`.
  */
 
 export type Distribution =
@@ -15,7 +16,10 @@ export type Distribution =
   | { type: "triangular"; min: number; mode: number; max: number }
   | { type: "normal"; mean: number; sd: number }
   /** D-224 (E-166): median × exp(sdlog × z), z standard normal (Box–Muller, as normal: two uniforms per draw). */
-  | { type: "lognormal"; median: number; sdlog: number };
+  | { type: "lognormal"; median: number; sdlog: number }
+  /** D-384 (F4 inputs: the frozen central is the median of the draws): half the mass uniform on [min, median], half
+   *  uniform on [median, max]. min = median puts the lower half exactly at min. */
+  | { type: "two_piece_uniform"; min: number; median: number; max: number };
 
 export type Rng = () => number; // uniform on [0, 1)
 
@@ -59,6 +63,10 @@ export function sample(dist: Distribution, value: number, rng: Rng): number {
       const u1 = 1 - rng(); // (0, 1]
       const u2 = rng();
       return dist.median * Math.exp(dist.sdlog * Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2));
+    }
+    case "two_piece_uniform": {
+      const u = rng();
+      return u < 0.5 ? dist.min + (dist.median - dist.min) * (2 * u) : dist.median + (dist.max - dist.median) * (2 * u - 1);
     }
   }
 }
