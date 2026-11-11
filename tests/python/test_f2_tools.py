@@ -129,3 +129,17 @@ def test_model_ranges_cover_both_sets_and_no_evidence_county_has_a_truth_row():
         for v in s.values():
             for t in S.THRESHOLDS:
                 assert 0 <= v[t]["p10"] <= v[t]["p50"] <= v[t]["p90"] <= 1
+
+
+def test_d393_values_naming_one_dwelling_unit_are_taken_and_ambiguous_ones_are_not():
+    """D-393 (coordinator, 2026-11-11): the MN values that name exactly one dwelling unit in other words are taken with
+    their land-cover combinations; values naming no unit count stay out, decided from value text alone."""
+    mn = ["100 Res 1 Unit", "Residential\\single Unit", "Residential\\single Unit,wetlands", "Residential\\single Unit, Sustainable Forest",
+          "Ag Non-Contiguous,residential\\single Unit", "100 Res 1 Unit/949 Native Prairie", "Non-Homestead Qualifying Single Res Unit",
+          "Res X-Tra Full Homestead", "Residential Lake Shore", "Resid On Leased Land", "Residential", "Homestead",
+          "Res 2-3 Units", "1 To 3 Unit Dwelling", "Res V Land"]
+    take, rest = C.residential_values(mn)
+    assert set(take) == {"100 Res 1 Unit", "Residential\\single Unit", "Residential\\single Unit,wetlands", "Residential\\single Unit, Sustainable Forest",
+                         "Ag Non-Contiguous,residential\\single Unit", "100 Res 1 Unit/949 Native Prairie", "Non-Homestead Qualifying Single Res Unit"}
+    assert {"Res X-Tra Full Homestead", "Residential Lake Shore", "Resid On Leased Land", "Residential", "Homestead", "Res 2-3 Units",
+            "1 To 3 Unit Dwelling", "Res V Land"} <= set(rest)

@@ -214,14 +214,14 @@
   },
   "code_maps_fixed": {
    "file": "validation/accuracy/e192/code_maps.json",
-   "sha256": "46239c8db9829736e1275fa5eda4f28726a0652a18dc33cf62043ddf9aaba3b0",
+   "sha256": "57c6c68056817272dd6d28c62a9512f9684c3917a5a783844d2d6fdd06a4c62f",
    "inputs": "validation/accuracy/e192/codemap_inputs/ (layer metadata, distinct use values, MN county codes; read 2026-11-11 through the guard, no count; validation/accuracy/e192/codemap_reads.json)",
    "residential_values": {
-    "MN": 7,
+    "MN": 20,
     "NC": 224
    },
    "county_field_note": "the Minnesota layer's co_code holds the 5-digit FIPS; tools/f2_room_counts.py county_value accepts that form (commit ebbd217d, kept through the merge of 11060e8e)",
-   "amendment": "D-393 residential clause amendment (coordinator ruling, 2026-11-11), from the value lists alone, no count: codemap rerun under lane U/F's tightened rule (11060e8e), then tools/f2_clause_review.py excludes every taken value naming a multi-unit (X1), condominium or attached (X2), commercial (X3), institutional (X4), seasonal or recreational (X5), manufactured-home park (X6), mixed or other non-single-dwelling (X7) or vacant-land (X8) use; every value included or excluded, with its rule, is in validation/accuracy/e192/residential_clause_review.json"
+   "amendment": "D-393 residential clause amendment (coordinator ruling, 2026-11-11), from the value lists alone, no count: codemap rerun under lane U/F's tightened rule (11060e8e), then tools/f2_clause_review.py excludes every taken value naming a multi-unit (X1), condominium or attached (X2), commercial (X3), institutional (X4), seasonal or recreational (X5), manufactured-home park (X6), mixed or other non-single-dwelling (X7) or vacant-land (X8) use; every value included or excluded, with its rule, is in validation/accuracy/e192/residential_clause_review.json; D-393 second ruling (coordinator, 2026-11-11): codemap also takes values naming exactly one dwelling unit in other words ('single unit', 'single res unit') with their land-cover combinations, and never values naming no unit count; then X1 to X8 apply"
   }
  },
  "holdout": {

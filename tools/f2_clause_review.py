@@ -17,7 +17,7 @@ RULES = [  # (rule id, what it names, pattern); applied to values the D-391 rule
  ("X5_seasonal_recreational", "seasonal, recreational, camping, cabin, resort, short-term rental", r"\b(seas|seasonal|rec|recreation|recreational|camping|camp|cabin|short term|resort)\w*"),
  ("X6_manufactured_park", "mobile or manufactured home park, trailer", r"\b(mh park|mobile|manufactured|trailer)\w*"),
  ("X8_vacant_land", "vacant or unimproved land, V Land, VAC", r"\b(vacant|vac|v land|unimproved|land only)\b"),
- ("X7_mixed_other", "mixed or other non-single-dwelling use named with the dwelling (airport, utility, manure pits, converted, industrial land, boarding or rooming house, club or boat house, boat slips, common area, not livable)", r"\b(mixed|airport|utility|manure|converted|indust|boarding|rooming|club ?house|boat ?house|boat slip|common|not livable)\w*"),
+ ("X7_mixed_other", "mixed or other non-single-dwelling use named with the dwelling (airport, utility, manure pits, converted, industrial land, boarding or rooming house, club or boat house, boat slips, common area, not livable, an unspecified other property class)", r"\b(mixed|airport|utility|manure|converted|indust|boarding|rooming|club ?house|boat ?house|boat slip|common|not livable|other propert)\w*"),
 ]
 
 ZONE_PREFIX = re.compile(r"^\S+(?: \S+)? (?=\d\d-[A-Z]+-CONST\()")  # NC: '<zoning district> 01-SFR-CONST(...)': the zone is not the use

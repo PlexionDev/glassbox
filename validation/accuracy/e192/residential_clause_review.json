@@ -1,6 +1,6 @@
 {
  "what": "E-192 residential clause amendment (coordinator ruling, 2026-11-11; D-393): every use value the codemap rules took, kept or excluded by the rule that placed it; decided from the layers' value lists alone, no count read",
- "code_maps_before_sha256": "34c35c4095dc93b2168c37839acec53171126a0bc77d07c1e3a631944edfd0c8",
+ "code_maps_before_sha256": "d0099188fda77e1e629f7a83e918b1b62fcafaf4fcfadb50f27a5cf4b90c27f3",
  "rules": [
   {
    "id": "X1_multi_unit",
@@ -39,8 +39,8 @@
   },
   {
    "id": "X7_mixed_other",
-   "excludes": "mixed or other non-single-dwelling use named with the dwelling (airport, utility, manure pits, converted, industrial land, boarding or rooming house, club or boat house, boat slips, common area, not livable)",
-   "pattern": "\\b(mixed|airport|utility|manure|converted|indust|boarding|rooming|club ?house|boat ?house|boat slip|common|not livable)\\w*"
+   "excludes": "mixed or other non-single-dwelling use named with the dwelling (airport, utility, manure pits, converted, industrial land, boarding or rooming house, club or boat house, boat slips, common area, not livable, an unspecified other property class)",
+   "pattern": "\\b(mixed|airport|utility|manure|converted|indust|boarding|rooming|club ?house|boat ?house|boat slip|common|not livable|other propert)\\w*"
   }
  ],
  "states": {
@@ -59,7 +59,35 @@
      "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
     },
     {
+     "value": "1a RES/AG SINGLE UNIT",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "1a RESIDENTIAL SINGLE UNIT",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
      "value": "940 Wetlands/100 Res 1 Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Ag Non-Contiguous, Residential\\single Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Ag Non-Contiguous,residential\\single Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Ag Non-Contiguous,residential\\single Unit,wetlands",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Managed Forest Land, Residential\\single Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Non-Homestead Qualifying Single Res Unit",
      "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
     },
     {
@@ -71,7 +99,31 @@
      "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
     },
     {
+     "value": "Res X-Tra Full Homestead, Residential\\single Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Res X-Tra Full Homestead,residential\\single Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
      "value": "Residential 1 Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Residential\\single Unit",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Residential\\single Unit, Sustainable Forest",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Residential\\single Unit, Wetlands",
+     "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
+    },
+    {
+     "value": "Residential\\single Unit,wetlands",
      "rule": "K1_single_dwelling: taken by the codemap rules and names no excluded use"
     }
    ],
@@ -79,10 +131,50 @@
     {
      "value": "150 Res 1 Unit Short Term Rental",
      "rule": "X5_seasonal_recreational"
+    },
+    {
+     "value": "Comm Land/Bld, Mh Park, Residential\\single Unit",
+     "rule": "X3_commercial"
+    },
+    {
+     "value": "Comm Land/Bld, Residential\\single Unit",
+     "rule": "X3_commercial"
+    },
+    {
+     "value": "Comm Land/Bld,residential\\single Unit",
+     "rule": "X3_commercial"
+    },
+    {
+     "value": "Educated Mh Park Owner, Residential\\single Unit",
+     "rule": "X6_manufactured_park"
+    },
+    {
+     "value": "Indust Land/Building, Residential\\single Unit",
+     "rule": "X7_mixed_other"
+    },
+    {
+     "value": "Indust Land/Building,residential\\single Unit",
+     "rule": "X7_mixed_other"
+    },
+    {
+     "value": "Marina, Residential\\single Unit, Seas Restaurant-Lake",
+     "rule": "X3_commercial"
+    },
+    {
+     "value": "Mh Park, Residential\\single Unit",
+     "rule": "X6_manufactured_park"
+    },
+    {
+     "value": "Other Properties, Residential\\single Unit",
+     "rule": "X7_mixed_other"
+    },
+    {
+     "value": "Residential\\single Unit, Short Term Rental",
+     "rule": "X5_seasonal_recreational"
     }
    ],
    "not_taken_by_codemap": {
-    "count": 1516,
+    "count": 1493,
     "rule": "codemap rules (D-391 as tightened by lane U/F): not single-family residential; listed in code_maps.json other_values"
    }
   },
@@ -1117,5 +1209,5 @@
    }
   }
  },
- "code_maps_after_sha256": "46239c8db9829736e1275fa5eda4f28726a0652a18dc33cf62043ddf9aaba3b0"
+ "code_maps_after_sha256": "57c6c68056817272dd6d28c62a9512f9684c3917a5a783844d2d6fdd06a4c62f"
 }

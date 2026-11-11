@@ -23,7 +23,9 @@ Rules (fixed before any count, D-391): the residential clause is the use field's
         for one dwelling (single family, one unit, a detached house) and none that name two or more units, apartments,
         condominiums, townhouses or townhomes, attached homes, mobile or manufactured homes or trailers, seasonal or
         recreational use, vacant land (V Land) or unimproved land, farms, or commercial, industrial, exempt or public use;
-        a bare "Residential" or "Homestead" value counts only where the layer has no value naming a unit count. MN: area acres_poly, use useclass1, county co_code
+        a bare "Residential" or "Homestead" value counts only where the layer has no value naming a unit count; a value naming exactly one dwelling
+        unit in other words ("single unit", "single res unit", "1 unit", "Res 1") is taken with its land-cover
+        combinations, and a value naming no unit count ("Res X-Tra Full Homestead") is not (D-393). MN: area acres_poly, use useclass1, county co_code
         (MN county code k is FIPS 27 + (2k - 1), the state's alphabetical numbering, or the 5-digit FIPS where the
         field's value list holds that form; the distinct-values read of 2026-11-11 holds the 5-digit FIPS); NC: area gisacres, use parusedesc,
         county stcntyfips. The use field's value list is the one input still to read (one distinct-values query per
@@ -69,7 +71,9 @@ LAYERS = {
     "NC": {"fips": "37", "url": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1",
            "area": "gisacres", "use": "parusedesc", "county": "stcntyfips", "county_form": "fips5"},
 }
-SINGLE = re.compile(r"\b(single[ -]?family|one[ -]family|1[ -]?(unit|family|fam)|sfr|sfd|detached|res(idential)?\s*1\b)", re.I)
+SINGLE = re.compile(r"\b(single[ -]?family|one[ -]family|1[ -]?(unit|family|fam)|single[ -]?(res(id(ential)?)?[ -]?)?unit|sfr|sfd|detached|res(idential)?\s*1\b)", re.I)
+# D-393 (coordinator, 2026-11-11): a value naming exactly one dwelling unit in other words ("single unit", "single res unit")
+# is taken with its land-cover combinations; a value that names no unit count ("Res X-Tra Full Homestead") is not.
 UNIT_COUNT = re.compile(r"\b\d+\s*(-\s*\d+\s*)?(unit|family|fam)s?\b|\bsingle[ -]?family\b|\bone[ -]family\b|\bmulti\w*|\bduplex|\btriplex", re.I)
 BARE = re.compile(r"^\s*(res(idential)?|homestead)\s*$", re.I)
 NOT_SINGLE = re.compile(r"\b(2|3|4|two|three|four|multi|duplex|triplex|quad|apart|apt|condo|town ?house|town ?home|row ?house|attached|"
