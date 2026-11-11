@@ -18,8 +18,11 @@
  *         k ÷ (k + Δτ) for a local property-tax rate Δτ above the operating
  *         share's average, charged on the capitalised value at k = the required
  *         return (E-136, localCosts.ts).
- *         Monotone by construction: higher cost, fees, parking, local tax or
- *         Treasury yields never raise P_pencil; higher rents never lower it.
+ *         F4 (D-385), both off unless given: a design-review premium on hard
+ *         cost, and an approval cost factor on total cost (extra approval months).
+ *         Monotone by construction: higher cost, fees, parking, local tax,
+ *         design premium, approval months or Treasury yields never raise
+ *         P_pencil; higher rents never lower it.
  */
 
 import { normalCdf } from "./normal.ts";
@@ -64,6 +67,12 @@ export interface CostTerms {
   /** County effective property-tax rate minus the reference rate the operating share covers (E-136; localCosts.ts), charged
    *  on the capitalised value at the required return; default 0. */
   propertyTaxExcess?: number;
+  /** F4 design_standards (D-385): hard-cost premium from case-by-case design review, as a share of hard cost (≥ 0).
+   *  Omitted = objective standards, no premium (the published runs). */
+  designCostPremium?: number;
+  /** F4 by_right and design_standards (D-385): total development cost × this factor (≥ 1), the interest carried on
+   *  land and predevelopment spending over extra approval months (approvalClock.ts processDelay). Omitted = none. */
+  approvalCostFactor?: number;
 }
 
 export interface FinanceTerms {
@@ -95,14 +104,19 @@ export interface ProForma {
 
 export function proForma(p: Prototype, m: CountyMarket, c: CostTerms, f: FinanceTerms): ProForma {
   if (!(f.yieldDispersion > 0)) throw new Error("yieldDispersion must be > 0");
-  const hardCost = (m.hardCostPerUnit ?? m.hardCostPerSqft * p.sqftPerUnit) * p.unitsPerProject;
+  if (c.designCostPremium !== undefined && !(c.designCostPremium >= 0)) throw new Error(`designCostPremium must be ≥ 0 (got ${c.designCostPremium})`);
+  if (c.approvalCostFactor !== undefined && !(c.approvalCostFactor >= 1)) throw new Error(`approvalCostFactor must be ≥ 1 (got ${c.approvalCostFactor})`);
+  const hardBase = (m.hardCostPerUnit ?? m.hardCostPerSqft * p.sqftPerUnit) * p.unitsPerProject;
+  // D-385: without a design premium the hard cost is the expression used before, bit for bit.
+  const hardCost = c.designCostPremium === undefined ? hardBase : hardBase * (1 + c.designCostPremium);
   const parkingCost = c.costPerParkingSpace * p.parkingSpaces;
   const softCost = c.softCostShare * (hardCost + parkingCost);
   const fees = c.feesPerUnit * p.unitsPerProject;
   const land = p.needsLand ? m.landCostPerProject : 0;
   // Interest on a loan drawn evenly over construction: average balance ≈ half the cost.
   const financing = 0.5 * (hardCost + parkingCost + softCost + fees) * f.constructionRate * (f.constructionMonths / 12);
-  const totalCost = hardCost + parkingCost + softCost + fees + land + financing;
+  const costBeforeApproval = hardCost + parkingCost + softCost + fees + land + financing;
+  const totalCost = c.approvalCostFactor === undefined ? costBeforeApproval : costBeforeApproval * c.approvalCostFactor;
   const requiredReturn = f.treasury10y + f.riskPremium;
   // E-136: local property tax above the operating share's average, on the capitalised value NOI ÷ required return.
   const noiBeforeTax = (m.rentPerUnitMonthly * 12 * (1 - c.opexAndVacancyShare) - (c.extraInsurancePerUnit ?? 0)) * p.unitsPerProject;

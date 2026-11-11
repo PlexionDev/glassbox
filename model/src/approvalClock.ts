@@ -35,12 +35,17 @@
  *         land bought) and the premium cut; the increment is the ADU run with the clock minus the ADU run without, over
  *         every ADU the clause covers on the reached lots (E-083: current-law ADUs included; E-080 counted only the
  *         ADUs the bill newly allows).
+ *         F4 by_right and design_standards (D-385; docs/F4-LEVER-DESIGN.md 4.12 and 4.13; assumptions/levers/
+ *         approval_process.yaml): the same terms run in reverse, see approvalProcessEffect below.
  * Invariants (tested): outputs ≥ 0; with a fallback, no reach by the own clause gives the fallback clause alone; no coverage or a zero time cut and certainty ⇒ no homes; a later clock never
  *         raises homes; months saved ≤ excess ≤ M; premium cut ≤ premium × permit-risk share.
  */
 
 import type { Draws } from "./params.ts";
-import { get } from "./params.ts";
+import { drawParameters, get, streamSeed } from "./params.ts";
+import { makeRng, type Rng } from "./rng.ts";
+import { validateAssumptions, type AssumptionFile } from "./assumptions.ts";
+import type { AdoptionInputs } from "./scenario.ts";
 import { normalCdf } from "./normal.ts";
 import { pencilAfterCostRatio, summarize, type CountyContext, type ScenarioResult } from "./benchmarks.ts";
 import { approvalCarry } from "./commercialLand.ts";
@@ -347,4 +352,226 @@ export function missingOwnStateExclusions(terms: ApprovalClockTerms, stateFips: 
   const x = terms.ownStateExclusions;
   if (!x || x.stateFips !== stateFips) return [];
   return x.places.filter((p) => !excluded.includes(p));
+}
+
+// ------------------------------------------------------------------------------------------------------------------
+// F4 levers by_right and design_standards (D-385; register levers/f4/levers_f4.yaml, D-373 rulings M4 and M11).
+//
+// What:   A hearing path (special exception or conditional use) instead of approval by right, and case-by-case design
+//         review instead of objective standards, for the adoption benchmarks (ADU, missing middle). Both off unless the
+//         integrator passes a setting; the official settings ("by right", "objective standards, no premium") return
+//         `official: true` and leave every input of the published runs untouched.
+// Why:    HB 2186 and SB 1346 (ADUs) and HB 2185 (missing middle) approve by right; HB 2186 6305(7) and HB 2185 602(a)
+//         require objective design standards. The levers show what those clauses are worth: the approval-clock terms
+//         (M4, E-080, D-116) run in reverse, plus approval odds and deterrence on the yearly take-up.
+// Method: The clock's formulas with "before" the slower path and "after" the published one, the time cut and the
+//         certainty both 1 (by right removes the extra months entirely, and with them their timing risk). With M =
+//         ac_permit_months_now (months by right today) and X extra months:
+//           cost ratio   = (1 + carry(M + X)) ÷ (1 + carry(M))                 (≥ 1; ADUs: predevelopment only)
+//           premium add  = risk_premium_small_builder × ac_permit_risk_share × X ÷ (M + X)    (≤ the timing part)
+//         The premium add is the register's bounded form; a strict reverse of the clock (X ÷ M, capped at the timing
+//         part) would be larger, so the risk channel likely runs low (by about M ÷ (M + X); disclosed).
+//         Months per lot, with X = f4_relief_extra_months and ts = f4_design_time_share (the share of a hearing's
+//         time caused by design review; the register's X includes it): under a hearing, lots in towns without
+//         case-by-case design review wait X × (1 − ts) and reviewed lots (the share f4_design_review_share, only
+//         with local review) wait X; by right, reviewed lots wait ts × X and the others nothing. Reviewed lots also
+//         carry the hard-cost premium f4_design_cost_premium (a user setting). A hearing removes the share
+//         f4_relief_deterrence of eligible lots for good (never proposed) and passes approval odds (a user setting)
+//         on the yearly rate, so a denied owner may apply again (scenario.ts adoptionIncrement).
+//         ADUs: a current law already allows some ADUs; the lever's whole loss is charged to the bill
+//         (approvalProcessAduBill), so current-law output stays at its by-right figure.
+// Invariants (tested): hearing ≤ by right and local review ≤ objective in every county, year and draw at the yearly
+//         take-up rates the benchmarks use; odds 1, months 0, deterrence 0 give the by-right figures exactly; premium
+//         0 and time share 0 give the objective figures exactly; non-increasing in the premium; cost ratio ≥ 1 and
+//         premium add ≤ premium × permit-risk share.
+// ------------------------------------------------------------------------------------------------------------------
+
+export type ByRightSetting = "by_right" | "hearing";
+export type DesignStandardsSetting = "objective" | "local_review";
+/** Official settings (register; coordinator rulings): approval by right; objective standards with no premium. */
+export const BY_RIGHT_OFFICIAL: ByRightSetting = "by_right";
+export const DESIGN_STANDARDS_OFFICIAL: DesignStandardsSetting = "objective";
+/** On-screen label for every result these levers move away from official (D-373 ruling M11). */
+export const APPROVAL_PROCESS_EVIDENCE_LABEL = "assumption-driven: shows direction, not size";
+/** User settings, shown with their ranges (register user_settings; assumptions/levers/approval_process.yaml). */
+export const RELIEF_APPROVAL_ODDS_SETTING = { id: "f4_relief_approval_odds", central: 0.8, range: [0.5, 0.95] } as const;
+export const DESIGN_COST_PREMIUM_SETTING = { id: "f4_design_cost_premium", central: 0.02, range: [0, 0.08] } as const;
+/** Lever file (read only when one of the two levers is set away from official). */
+export const APPROVAL_PROCESS_PARAMS = "assumptions/levers/approval_process.yaml";
+
+/** Extra approval months on a group of lots and their effect on cost and the required return, per draw. */
+export interface ProcessDelay {
+  extraMonths: Float64Array;
+  /** Total cost after ÷ before (≥ 1): new homes carry land and predevelopment, ADUs predevelopment only. */
+  costRatio: Float64Array; aduCostRatio: Float64Array;
+  /** Added required return (decimal), at most risk_premium_small_builder × ac_permit_risk_share. */
+  premiumAdd: Float64Array;
+}
+
+/** The approval-clock terms in reverse for X extra months per draw (time cut 1, certainty 1; see the block above). */
+export function processDelay(extraMonths: Float64Array, params: Draws, treasury10y: number, D: number): ProcessDelay {
+  const g = (id: string) => get(params, id);
+  const monthsNow = g("ac_permit_months_now"), riskShare = g("ac_permit_risk_share");
+  const premium = g("risk_premium_small_builder"), cSpread = g("construction_rate_spread");
+  const land = g("land_share_of_cost"), predev = g("vg_predevelopment_share_of_direct");
+  const out: ProcessDelay = { extraMonths: new Float64Array(D), costRatio: new Float64Array(D), aduCostRatio: new Float64Array(D), premiumAdd: new Float64Array(D) };
+  for (let d = 0; d < D; d++) {
+    const M = monthsNow[d]!, X = extraMonths[d]!;
+    if (!(X >= 0)) throw new Error(`approval process: extra months must be ≥ 0 (got ${X})`);
+    const r = treasury10y + cSpread[d]!;
+    out.extraMonths[d] = X;
+    out.costRatio[d] = (1 + approvalCarry(M + X, land[d]!, predev[d]!, r)) / (1 + approvalCarry(M, land[d]!, predev[d]!, r));
+    out.aduCostRatio[d] = (1 + approvalCarry(M + X, 0, predev[d]!, r)) / (1 + approvalCarry(M, 0, predev[d]!, r));
+    out.premiumAdd[d] = M + X > 0 ? premium[d]! * Math.max(0, riskShare[d]!) * (X / (M + X)) : 0;
+  }
+  return out;
+}
+
+export interface ApprovalProcessEffect {
+  byRight: ByRightSetting;
+  design: DesignStandardsSetting;
+  /** True at both official settings: the published runs, nothing to apply. */
+  official: boolean;
+  /** Lots without case-by-case design review (zero months by right, X × (1 − ts) under a hearing). */
+  plain: ProcessDelay;
+  /** Lots with review: ts × X by right, X under a hearing. Equal to `plain` with objective standards. */
+  reviewed: ProcessDelay;
+  /** Hearing: share of applications approved (the user setting), on the yearly rate. Undefined by right. */
+  approvalOdds?: number;
+  /** Hearing: share of eligible lots never proposed (f4_relief_deterrence), per draw. Undefined by right. */
+  deterrence?: Float64Array;
+  /** Local review: share of lots in towns with case-by-case review, per draw. Undefined with objective standards. */
+  reviewShare?: Float64Array;
+  /** Local review: hard-cost premium on reviewed lots (the user setting). Undefined with objective standards. */
+  designCostPremium?: number;
+}
+
+/**
+ * The two levers' effect per draw. `params` holds the production draws, assumptions/levers/approval_clocks.yaml (for
+ * ac_permit_months_now and ac_permit_risk_share) and assumptions/levers/approval_process.yaml. The user settings are
+ * passed as numbers (defaults: the register's centrals); they are read only away from the official settings.
+ */
+export function approvalProcessEffect(args: {
+  byRight: ByRightSetting;
+  design: DesignStandardsSetting;
+  params: Draws;
+  treasury10y: number;
+  draws: number;
+  /** Share of hearing applications approved, in [0, 1]; the app offers 0.5 to 0.95. Default 0.8. */
+  approvalOdds?: number;
+  /** Hard-cost premium of case-by-case review, ≥ 0; the app offers 0 to 0.08. Default 0.02. */
+  designCostPremium?: number;
+}): ApprovalProcessEffect {
+  const { byRight, design, params, treasury10y, draws: D } = args;
+  if (byRight !== "by_right" && byRight !== "hearing") throw new Error(`by_right: unknown setting '${byRight}'`);
+  if (design !== "objective" && design !== "local_review") throw new Error(`design_standards: unknown setting '${design}'`);
+  const hearing = byRight === "hearing", review = design === "local_review";
+  if (!hearing && !review) {
+    // Both official: no parameter is read (the lever files need not be loaded); nothing to apply.
+    const none: ProcessDelay = { extraMonths: new Float64Array(D), costRatio: new Float64Array(D).fill(1), aduCostRatio: new Float64Array(D).fill(1), premiumAdd: new Float64Array(D) };
+    return { byRight, design, official: true, plain: none, reviewed: none };
+  }
+  const X = get(params, "f4_relief_extra_months");
+  const ts = get(params, "f4_design_time_share");
+  for (let d = 0; d < D; d++) if (!(ts[d]! >= 0 && ts[d]! <= 1)) throw new Error(`design_standards: time share must lie in [0, 1] (got ${ts[d]})`);
+  // Hearing: X × (1 − ts) without case-by-case review, X with it. By right: 0 without, ts × X with it.
+  const plainMonths = hearing ? X.map((x, d) => x * (1 - ts[d]!)) : new Float64Array(D);
+  const reviewedMonths = hearing ? Float64Array.from(X) : X.map((x, d) => ts[d]! * x);
+  const plain = processDelay(plainMonths, params, treasury10y, D);
+  const reviewed = review ? processDelay(reviewedMonths, params, treasury10y, D) : plain;
+  const out: ApprovalProcessEffect = { byRight, design, official: false, plain, reviewed };
+  if (hearing) {
+    const odds = args.approvalOdds ?? RELIEF_APPROVAL_ODDS_SETTING.central;
+    if (!(odds >= 0 && odds <= 1)) throw new Error(`by_right: approval odds must lie in [0, 1] (got ${odds})`);
+    const det = get(params, "f4_relief_deterrence");
+    for (let d = 0; d < D; d++) if (!(det[d]! >= 0 && det[d]! <= 1)) throw new Error(`by_right: deterrence must lie in [0, 1] (got ${det[d]})`);
+    out.approvalOdds = odds;
+    out.deterrence = Float64Array.from(det);
+  }
+  if (review) {
+    const prem = args.designCostPremium ?? DESIGN_COST_PREMIUM_SETTING.central;
+    if (!(prem >= 0)) throw new Error(`design_standards: the premium must be ≥ 0 (got ${prem})`);
+    out.reviewShare = Float64Array.from(get(params, "f4_design_review_share"));
+    out.designCostPremium = prem;
+  }
+  return out;
+}
+
+/**
+ * Adoption inputs for one county and draw under the two levers. `base` is the published run's AdoptionInputs (its
+ * pPencil the published one); `pPencil` gives the share that pencils on plain lots and on reviewed lots, computed by
+ * the benchmark's own pro forma with the delay's cost ratio (CostTerms.approvalCostFactor or the ADU cost factor), its
+ * premium add on the risk premium, and on reviewed lots CostTerms.designCostPremium. At the official settings `base`
+ * itself is returned (same object), so nothing changes.
+ */
+export function approvalProcessAdoption(base: AdoptionInputs, e: ApprovalProcessEffect, d: number, pPencil: { plain: number; reviewed: number }): AdoptionInputs {
+  if (e.official) return base;
+  return {
+    ...base,
+    pPencil: e.byRight === "hearing" ? pPencil.plain : base.pPencil,
+    ...(e.approvalOdds !== undefined ? { approvalOdds: e.approvalOdds } : {}),
+    ...(e.deterrence ? { deterrence: e.deterrence[d]! } : {}),
+    ...(e.reviewShare ? { localReview: { lotShare: e.reviewShare[d]!, pPencil: pPencil.reviewed } } : {}),
+  };
+}
+
+/**
+ * ADU bills (D-385 ruling): a current law already allows some ADUs, and the benchmark splits each year's increment into
+ * current law (lawShare) and the bill (1 − lawShare). Current-law output stays at its by-right figure and the lever's
+ * whole loss is charged to the bill: bill_t = max(0, incByRight_t × (1 − lawShare) − (incByRight_t − incLever_t)),
+ * lawAlone_t = incByRight_t × lawShare, covered_t = incByRight_t (E-083 covered draws unchanged). `incLever` is the
+ * increment under the lever settings (hearing and/or local review) with the same inputs otherwise.
+ */
+export function approvalProcessAduBill(incByRight: readonly number[], incLever: readonly number[], lawShare: number): { bill: number[]; lawAlone: number[]; covered: number[] } {
+  if (incByRight.length !== incLever.length) throw new Error("approvalProcessAduBill: one value per year in each");
+  if (!(lawShare >= 0 && lawShare <= 1)) throw new Error(`approvalProcessAduBill: lawShare must lie in [0, 1] (got ${lawShare})`);
+  return {
+    bill: incByRight.map((x, t) => Math.max(0, x * (1 - lawShare) - (x - incLever[t]!))),
+    lawAlone: incByRight.map((x) => x * lawShare),
+    covered: incByRight.slice(),
+  };
+}
+
+// D-384 distribution rule, local copy. Group H adds the type `two_piece_uniform` to model/src/rng.ts, the validator,
+// Sobol and the other samplers; until that merges into f5/build this file carries the identical definition so the
+// lever file can be validated and drawn here. The integrator replaces both helpers with rng.ts's `sample` and the
+// shared validator (docs/f5-wiring/E.md); draws are identical (same per-parameter stream, same inverse CDF).
+
+/** D-384: half the mass uniform on [min, median], half on [median, max], by one uniform; the draws' median is `median`. */
+export function sampleTwoPieceUniform(min: number, median: number, max: number, rng: Rng): number {
+  const u = rng();
+  return u < 0.5 ? min + (median - min) * (2 * u) : median + (max - median) * (2 * u - 1);
+}
+
+type TwoPiece = { type: "two_piece_uniform"; min: number; median: number; max: number };
+const isTwoPiece = (dist: unknown): dist is TwoPiece => (dist as { type?: string } | null)?.type === "two_piece_uniform";
+
+/** The shared validator, with two_piece_uniform checked as D-384 states (min ≤ median ≤ max, min < max, value = median). */
+export function validateApprovalProcessFile(file: unknown, name = "approval_process.yaml"): string[] {
+  const f = file as AssumptionFile | null;
+  if (!f || !Array.isArray(f.parameters)) return validateAssumptions(file, name);
+  const errors = validateAssumptions({ ...f, parameters: f.parameters.map((p) => (isTwoPiece(p.distribution) ? { ...p, distribution: { type: "fixed" } } : p)) }, name);
+  for (const p of f.parameters) {
+    const dist = p.distribution as unknown;
+    if (!isTwoPiece(dist)) continue;
+    const where = `${name}:${p.id}`;
+    if (!(dist.min <= dist.median && dist.median <= dist.max && dist.min < dist.max)) errors.push(`${where}: two_piece_uniform needs min ≤ median ≤ max and min < max`);
+    if (p.value !== dist.median) errors.push(`${where}: value ${p.value} must equal the two_piece_uniform median ${dist.median}`);
+  }
+  return errors;
+}
+
+/** Draws of the lever file's parameters: each on its own stream (as drawParameters), two_piece_uniform by the helper. */
+export function drawApprovalProcessParameters(file: AssumptionFile, draws: number, seed: number): Draws {
+  const out: Draws = new Map();
+  for (const p of file.parameters) {
+    const dist = p.distribution as unknown;
+    if (!isTwoPiece(dist)) {
+      out.set(p.id, drawParameters([file], [p.id], draws, seed).get(p.id)!);
+      continue;
+    }
+    const rng = makeRng(streamSeed(seed, p.id));
+    out.set(p.id, Float64Array.from({ length: draws }, () => sampleTwoPieceUniform(dist.min, dist.median, dist.max, rng)));
+  }
+  return out;
 }
