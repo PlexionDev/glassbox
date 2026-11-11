@@ -86,7 +86,9 @@ def score(counts: dict, model: dict) -> dict:
             if t not in s:
                 continue
             m, rg = s[t], ranges[c]
-            central = rg.get("central_adu", rg["central"]) if t == "adu" else rg["central"]
+            if t == "adu" and "central_adu" not in rg:
+                raise ValueError(f"f2 score: model range for {c} has no central_adu (the ADU central share at or above T_adu)")
+            central = rg["central_adu"] if t == "adu" else rg["central"]
             rows.append({"county": c, "class": rg["density_class"], "measured": m, "p10": rg[t]["p10"], "p90": rg[t]["p90"], "central": central,
                          "inside": rg[t]["p10"] <= m <= rg[t]["p90"], "log_ratio": math.log(max(m, ZERO_FLOOR) / central)})
         pooled = _readings(rows)

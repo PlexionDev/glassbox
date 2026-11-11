@@ -158,6 +158,7 @@ def test_guard_refusal_before_the_marker_stops_the_run(stop, tmp_path, monkeypat
     (tmp_path / C.MODEL).write_text(json.dumps(MODEL))
     monkeypatch.setenv("GLASSBOX_ARCHIVE", "0")
     monkeypatch.setattr(scoring_unlock, "require_scoring_unlock", lambda *a, **k: {"stub": True})
+    monkeypatch.setattr(C, "refresh_history", lambda root: None)
     seen = []
 
     def check(url):
@@ -369,3 +370,126 @@ def test_development_ranges_cover_truth_counties_on_both_bases():
         for t in ("adu", "mm"):
             assert 0 <= v[t]["p10"] <= v[t]["p50"] <= v[t]["p90"] <= 1
         assert v["central_adu"] <= v["central"]
+
+
+
+def _one_county_model():
+    return {"thresholds": MODEL["thresholds"], "sets": {"first_set": {k: v for k, v in list(MODEL["sets"]["first_set"].items())[:1]}}}
+
+
+@pytest.mark.parametrize("first", ["not json", "error500", "reset", "incomplete"])
+def test_retryable_answers_are_retried_with_the_identical_request(first, tmp_path):
+    class IncompleteRead(Exception):  # stands for http.client.IncompleteRead (matched by name)
+        pass
+    calls = []
+
+    def fetch(req):
+        calls.append(req)
+        if len(calls) == 1:
+            if first == "not json":
+                return b"<html>busy</html>"
+            if first == "error500":
+                return b'{"error": {"code": 500, "message": "busy"}}'
+            if first == "reset":
+                raise ConnectionResetError("reset by peer")
+            raise IncompleteRead("short read")
+        return b'{"count": 9}'
+    out = C.run_counts(fetch, C.synthetic_code_maps(MODEL), _one_county_model(), tmp_path / "log.json")
+    assert calls[0] == calls[1] and list(out["counts"].values())[0]["adu"]["usable"] == 9
+    assert out["queries"][0]["retry"] is True and out["queries"][1]["try"] == 2
+
+
+def test_in_body_error_below_500_is_not_retried(tmp_path):
+    calls = []
+
+    def fetch(req):
+        calls.append(req)
+        return b'{"error": {"code": 400, "message": "bad where"}}'
+    out = C.run_counts(fetch, C.synthetic_code_maps(MODEL), _one_county_model(), tmp_path / "log.json")
+    assert len(calls) == 4 and list(out["counts"].values())[0]["adu"]["usable"] is None
+
+
+def test_scoring_refused_mid_run_is_a_hard_stop(tmp_path):
+    from pipeline.scoring_unlock import ScoringRefused
+
+    def fetch(req):
+        raise ScoringRefused("unlock no longer valid")
+    with pytest.raises(ScoringRefused):
+        C.run_counts(fetch, C.synthetic_code_maps(MODEL), _one_county_model(), tmp_path / "log.json")
+    assert json.loads((tmp_path / "log.json").read_text())["stopped"].startswith("ScoringRefused")
+
+
+def test_a_stop_after_the_marker_commits_the_partial_log_and_a_stopped_result(tmp_path, monkeypatch):
+    from pipeline import scoring_unlock
+    from pipeline.bandwidth import BandwidthStop
+    (tmp_path / C.CODE_MAPS).parent.mkdir(parents=True)
+    (tmp_path / C.CODE_MAPS).write_text(json.dumps(C.synthetic_code_maps(MODEL)))
+    (tmp_path / C.MODEL).write_text(json.dumps(MODEL))
+    monkeypatch.setenv("GLASSBOX_ARCHIVE", "0")
+    monkeypatch.setattr(scoring_unlock, "require_scoring_unlock", lambda *a, **k: {"stub": True})
+    monkeypatch.setattr(C, "refresh_history", lambda root: None)
+    monkeypatch.setattr(C, "access_precheck", lambda cm, m: ["ok"])
+    commits = []
+    monkeypatch.setattr(C, "commit_push", lambda root, files, msg: commits.append((files, msg)) or "0" * 40)
+    n = []
+
+    def fetch(req):
+        n.append(1)
+        if len(n) == 2:
+            raise BandwidthStop("per-run cap")
+        return b'{"count": 3}'
+    monkeypatch.setattr(C, "real_fetcher", lambda root: fetch)
+    with pytest.raises(BandwidthStop):
+        C.score_cmd(tmp_path, None)
+    assert [c[0] for c in commits] == [[C.STARTED], [C.RESULT, C.QUERY_LOG]] and "stopped after the start marker" in commits[1][1]
+    res = json.loads((tmp_path / C.RESULT).read_text())
+    log = json.loads((tmp_path / C.QUERY_LOG).read_text())
+    assert res["stopped"].startswith("BandwidthStop") and res["readings"] is None and len(log["queries"]) == 2
+
+
+def test_a_crashed_run_is_refused_by_the_marker_check(tmp_path, monkeypatch):
+    import subprocess
+    from pipeline import scoring_unlock
+    bare, work = tmp_path / "remote.git", tmp_path / "work"
+    subprocess.run(["git", "init", "-q", "--bare", str(bare)], check=True)
+    subprocess.run(["git", "init", "-q", str(work)], check=True)
+    for k, v in (("user.name", "t"), ("user.email", "t" + "@" + "example.org"), ("core.hooksPath", "/dev/null")):
+        subprocess.run(["git", "-C", str(work), "config", k, v], check=True)
+    (work / C.STARTED).parent.mkdir(parents=True)
+    (work / C.STARTED).write_text("{}")
+    subprocess.run(["git", "-C", str(work), "add", "-A"], check=True)
+    subprocess.run(["git", "-C", str(work), "commit", "-q", "-m", "crashed run: marker only"], check=True)
+    subprocess.run(["git", "-C", str(work), "remote", "add", "origin", str(bare)], check=True)
+    monkeypatch.setattr(scoring_unlock, "require_scoring_unlock", lambda *a, **k: {"stub": True})
+    with pytest.raises(SystemExit, match="scored once"):
+        C.score_cmd(work, None)
+
+
+def test_precheck_runs_the_bandwidth_gate_before_anything_is_written(monkeypatch):
+    from pipeline import bandwidth, source_access
+    gated = []
+
+    class M:
+        def gate(self, url, src):
+            gated.append(url)
+            raise bandwidth.BandwidthStop("budget")
+    monkeypatch.setattr(source_access, "check", lambda url: "basis")
+    monkeypatch.setattr(bandwidth, "meter", lambda: M())
+    with pytest.raises(bandwidth.BandwidthStop):
+        C.access_precheck(C.synthetic_code_maps(MODEL), MODEL)
+    assert len(gated) == 1
+
+
+def test_scorer_refuses_a_model_range_without_central_adu():
+    m = _model()
+    for v in m["sets"]["first_set"].values():
+        del v["central_adu"]
+    with pytest.raises(ValueError, match="central_adu"):
+        S.score(_rows(m, [0.5] * 10), m)
+
+
+def test_stub_requests_use_the_layers_five_digit_county_codes():
+    cm = C.synthetic_code_maps(MODEL)["states"]["MN"]
+    syn = json.loads((ROOT / C.SYNTHETIC).read_text())
+    assert all(v == k and len(v) == 5 for k, v in cm["county_values"].items())
+    assert all(len(k) == 5 for k in syn["by_county_value"])

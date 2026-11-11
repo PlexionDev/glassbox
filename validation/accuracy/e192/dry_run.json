@@ -1,16 +1,16 @@
 {
  "experiment": "E-192",
  "result": "pass",
- "commit": "b56ccb361a881629501e894f92c97ca8c2c36d26",
- "ran_utc": "2026-11-11T07:36:06+00:00",
+ "commit": "89e80b24cc8434c19da384ff127eba7ad688e2b7",
+ "ran_utc": "2026-11-11T07:50:29+00:00",
  "what": "tools/f2_room_counts.py dry-run: the scoring path on the synthetic county file (seed 192) in a throwaway clone with a bare remote",
- "registration_draft_sha256": "b3be1774c5823c286085eef544e40bbfcf369de74c1cc2b3444b51f8e391e8bc",
- "model_ranges_sha256": "9a60232a9e3d7f741777dfb3ae9e13c756725249f82331229ab9e96aa66afe76",
- "synthetic_sha256": "7f8ed32ba61e6d5785416cebf77d423638dde66c99543eedb9b16f70eb224c2f",
+ "registration_draft_sha256": "b4d79a13abb37038328cd2d18c9c6c398fdd3788bcb65fe537e5124d794eba8c",
+ "model_ranges_sha256": "4b5fbbc54a04bbdaeedbd760ff19a40ab4df2bfde8c124df9a8e2502157470eb",
+ "synthetic_sha256": "fc2af49ed904c46395ddf1ef245dd8ca8685872276025a5d7a00dac6e8d57a94",
  "code_sha256": {
-  "tools/f2_room_counts.py": "7a71cc0cfcf72fbff1b6a59b6784f809292ae73c1ac2d517ca2a76cd520f26e7",
-  "tools/f2_score.py": "52ce5b8c2e1a898cb04f0ffa07662dd84f713daa1bf259d0a00422612c14b932",
-  "tools/f2_model_ranges.ts": "91342aa1df5f38f54b5e093b3a9636ea39968b33f4923c46e5fe562b437eb167"
+  "tools/f2_room_counts.py": "c4cc044c206e794d347d502ceb0479eccc5fbccbd256bf681df27aaa01dca9fc",
+  "tools/f2_score.py": "24ce9cb104e9f60282cfcf22278916f2cdd7510c061899e90f0db8005e94e32c",
+  "tools/f2_model_ranges.ts": "c529f8c0ab53d7fc7d04a8e84dde40e358e86ccfd2cf4f9dd97ce231d10788ff"
  },
  "dummy_result": {
   "queries": 148,
@@ -28,7 +28,7 @@
   {
    "step": "commit through the hooks (Rules Gate with gitleaks and the R20 lint)",
    "ok": true,
-   "detail": "martinez/Projects/permit-e192-score/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-e192-score/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   "detail": "Users/paulmartinez/Projects/permit-f5-UF/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-UF/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
   },
   {
    "step": "push to the bare remote",
@@ -42,12 +42,12 @@
   {
    "step": "the count tool refuses to run without the scoring unlock",
    "ok": true,
-   "detail": "root=root)  # refuses without it\n  File \"/private/var/folders/6w/2xxv160x367_t_wf_5sg1fzh0000gn/T/e192-dry-run-zkmsuow3/clone/pipeline/scoring_unlock.py\", line 212, in require_scoring_unlock\n    raise ScoringRefused(f\"{experiment} scoring refused:\\n  \" + \"\\n  \".join(probs))\npipeline.scoring_unlock.ScoringRefused: E-192 scoring refused:\n  validation/accuracy/e192_scoring_unlock.json does not exist\n"
+   "detail": "root=root)  # refuses without it\n  File \"/private/var/folders/6w/2xxv160x367_t_wf_5sg1fzh0000gn/T/e192-dry-run-omg3j7l4/clone/pipeline/scoring_unlock.py\", line 212, in require_scoring_unlock\n    raise ScoringRefused(f\"{experiment} scoring refused:\\n  \" + \"\\n  \".join(probs))\npipeline.scoring_unlock.ScoringRefused: E-192 scoring refused:\n  validation/accuracy/e192_scoring_unlock.json does not exist\n"
   },
   {
    "step": "review and unlock commit through the hooks",
    "ok": true,
-   "detail": "martinez/Projects/permit-e192-score/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-e192-score/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   "detail": "Users/paulmartinez/Projects/permit-f5-UF/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-UF/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
   },
   {
    "step": "the shared unlock accepts it",
@@ -56,7 +56,7 @@
   {
    "step": "score on the stubbed count service: marker commit and push, count-only queries, scorer, result commit and push",
    "ok": true,
-   "detail": "E-192 FAIL (stub)\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-e192-score/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n"
+   "detail": "E-192 FAIL (stub)\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-UF/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n"
   },
   {
    "step": "every query count-only (where, returnCountOnly, f), with URL, UTC time and response; archive untouched; tree clean",
@@ -64,14 +64,14 @@
    "detail": "{\"queries\": 148, \"count_only\": true}"
   },
   {
-   "step": "a North Carolina count query with a long clause goes as a POST form to the query endpoint and the stub answers it",
+   "step": "a North Carolina count query with a long clause goes as a POST form through pipeline.http.open_url(data=...) to a local count service (localhost) and is answered",
    "ok": true,
    "detail": "{\"lengths\": [3474, 3502], \"counts\": [1000, 900]}"
   },
   {
    "step": "marker and result are on the remote branch",
    "ok": true,
-   "detail": "E-192 scored once (stub): FAIL\nE-192 start marker: the one scoring run has started (scored once; tools/f2_room_counts.py)\nE-192 dry run: review record and scoring unlock\nE-192 dry run: registration copy and code map\nD-394: scoring branch e192/score: E-192's files only, from f5/e192-register, on phas"
+   "detail": "E-192 scored once (stub): FAIL\nE-192 start marker: the one scoring run has started (scored once; tools/f2_room_counts.py)\nE-192 dry run: review record and scoring unlock\nE-192 dry run: registration copy and code map\nD-391 revision after E-192 second G-G review: fixed T_adu for the E-192 ADU range; r"
   },
   {
    "step": "a second run is refused (scored once)",
