@@ -37,10 +37,26 @@ def test_queries_are_count_only_and_anything_else_is_refused():
 
 
 def test_residential_clause_rules():
-    take, rest = C.residential_values(["Res 1 unit", "Residential", "Single Family", "Res 2-3 units", "Apartment", "Condominium",
-                                       "Seasonal Res Rec", "Mobile Home", "Vacant Land", "Farm Homestead", "Commercial"])
-    assert take == ["Res 1 unit", "Residential", "Single Family"]
-    assert "Res 2-3 units" in rest and "Farm Homestead" in rest
+    vals = ["Res 1 unit", "Residential", "Single Family", "Res 2-3 units", "Apartment", "Condominium", "Townhome", "Res Attached",
+            "Seasonal Res Rec", "Mobile Home", "Trailer", "Vacant Land", "V Land", "Farm Homestead", "Commercial", "Homestead"]
+    take, rest = C.residential_values(vals)
+    assert take == ["Res 1 unit", "Single Family"]  # the layer names unit counts, so bare Residential and Homestead are out
+    assert {"Residential", "Homestead", "Townhome", "Res Attached", "Trailer", "V Land"} <= set(rest)
+    take2, _ = C.residential_values(["Residential", "Homestead", "Commercial", "Townhome", "V Land", "Res Attached"])
+    assert take2 == ["Homestead", "Residential"]  # no unit-count value in the layer: the bare values stand for one dwelling
+
+
+def test_distinct_values_query_is_one_code_field_only():
+    url = C.values_url("MN", "useclass1")
+    C.assert_values_only(url, "MN")
+    assert "returnDistinctValues=true" in url and "returnGeometry=false" in url and "outFields=useclass1" in url
+    for field in ("acres_poly", "owner_name"):
+        with pytest.raises(SystemExit):
+            C.values_url("MN", field)
+    with pytest.raises(SystemExit):
+        C.assert_values_only(url.replace("outFields=useclass1", "outFields=owner_name"), "MN")
+    with pytest.raises(SystemExit):
+        C.assert_count_only(url)  # a values query is never accepted as a count query, nor the reverse
 
 
 def test_mn_county_code_is_the_alphabetical_number():
@@ -49,11 +65,41 @@ def test_mn_county_code_is_the_alphabetical_number():
     assert C.county_value("MN", "27001", ["27001", "27003"]) == "27001"  # the layer's value list holds the 5-digit FIPS (read 2026-11-11)
 
 
-def test_score_refuses_without_the_scoring_unlock(tmp_path):
-    from pipeline.scoring_unlock import ScoringRefused
-    with pytest.raises(ScoringRefused):
+class _Called(Exception):
+    pass
+
+
+def test_score_calls_the_scoring_unlock_first_and_writes_nothing(monkeypatch):
+    """No test runs E-192 scoring against the real checkout: the unlock call is replaced by one that records the call
+    and stops, so nothing after it can run."""
+    from pipeline import scoring_unlock
+    calls = []
+
+    def stop(*a, **k):
+        calls.append(k.get("experiment"))
+        raise _Called()
+    monkeypatch.setattr(scoring_unlock, "require_scoring_unlock", stop)
+    with pytest.raises(_Called):
+        C.score_cmd(ROOT, None)
+    assert calls == ["E-192"] and not (ROOT / C.STARTED).exists() and not (ROOT / C.RESULT).exists()
+
+
+def test_the_real_checkout_refuses_stub_before_the_unlock(monkeypatch):
+    from pipeline import scoring_unlock
+    calls = []
+    monkeypatch.setattr(scoring_unlock, "require_scoring_unlock", lambda *a, **k: calls.append(1))
+    with pytest.raises(SystemExit, match="--stub runs only inside the dry run's throwaway clone"):
         C.score_cmd(ROOT, str(ROOT / C.SYNTHETIC))
-    assert not (ROOT / C.STARTED).exists() and not (ROOT / C.RESULT).exists()
+    assert calls == [] and not (ROOT / C.STARTED).exists()
+
+
+def test_guard_refusals_are_hard_stops_not_dropped_counties():
+    from pipeline.source_access import AccessRefused
+
+    def refuse(url):
+        raise AccessRefused("refused")
+    with pytest.raises(AccessRefused):
+        C.run_counts(refuse, C.synthetic_code_maps(MODEL), MODEL)
 
 
 def _counts(share_of):

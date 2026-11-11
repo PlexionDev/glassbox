@@ -21,14 +21,16 @@ What:   Three commands.
         (the model's smallestLotForAdu at the bills' setbacks, and 0.115 acre).
 Rules (fixed before any count, D-391): the residential clause is the use field's values that name residential use
         for one dwelling (single family, one unit, a detached house) and none that name two or more units, apartments,
-        condominiums, townhouses, mobile or manufactured homes, seasonal or recreational use, vacant or unimproved land,
-        farms, or commercial, industrial, exempt or public use. MN: area acres_poly, use useclass1, county co_code
+        condominiums, townhouses or townhomes, attached homes, mobile or manufactured homes or trailers, seasonal or
+        recreational use, vacant land (V Land) or unimproved land, farms, or commercial, industrial, exempt or public use;
+        a bare "Residential" or "Homestead" value counts only where the layer has no value naming a unit count. MN: area acres_poly, use useclass1, county co_code
         (MN county code k is FIPS 27 + (2k - 1), the state's alphabetical numbering, or the 5-digit FIPS where the
         field's value list holds that form; the distinct-values read of 2026-11-11 holds the 5-digit FIPS); NC: area gisacres, use parusedesc,
         county stcntyfips. The use field's value list is the one input still to read (one distinct-values query per
         layer, through the guard, no counts, recorded before the dry run that precedes scoring).
 Usage:  uv run --frozen python tools/f2_room_counts.py codemap --state MN --metadata META.json --values VALUES.json
-        uv run --frozen python tools/f2_room_counts.py score [--stub SYNTHETIC.json]
+        uv run --frozen python tools/f2_room_counts.py values --state MN --field useclass1   (metadata stage, no count)
+        uv run --frozen python tools/f2_room_counts.py score [--stub SYNTHETIC.json]   (--stub: the dry run's clone only)
         uv run --frozen python tools/f2_room_counts.py dry-run --registration DRAFT.json [--keep]
 """
 
@@ -68,10 +70,11 @@ LAYERS = {
            "area": "gisacres", "use": "parusedesc", "county": "stcntyfips", "county_form": "fips5"},
 }
 SINGLE = re.compile(r"\b(single[ -]?family|one[ -]family|1[ -]?(unit|family|fam)|sfr|sfd|detached|res(idential)?\s*1\b)", re.I)
-RESIDENTIAL = re.compile(r"\bres(idential|id)?\b|\bhomestead\b|\bdwelling\b|\bhouse\b", re.I)
-NOT_SINGLE = re.compile(r"\b(2|3|4|two|three|four|multi|duplex|triplex|quad|apart|apt|condo|town ?house|row ?house|mobile|manufactured|"
-                        r"seasonal|recreation|cabin|vacant|unimproved|land only|farm|agric|commercial|industrial|exempt|public|"
-                        r"church|school|utility|mixed)\w*", re.I)
+UNIT_COUNT = re.compile(r"\b\d+\s*(-\s*\d+\s*)?(unit|family|fam)s?\b|\bsingle[ -]?family\b|\bone[ -]family\b|\bmulti\w*|\bduplex|\btriplex", re.I)
+BARE = re.compile(r"^\s*(res(idential)?|homestead)\s*$", re.I)
+NOT_SINGLE = re.compile(r"\b(2|3|4|two|three|four|multi|duplex|triplex|quad|apart|apt|condo|town ?house|town ?home|row ?house|attached|"
+                        r"mobile|manufactured|trailer|seasonal|recreation|cabin|vacant|v land|unimproved|land only|farm|agric|"
+                        r"commercial|industrial|exempt|public|church|school|utility|mixed)\w*", re.I)
 CODE_ONLY_PARAMS = {"where", "returnCountOnly", "f"}
 
 
@@ -91,7 +94,8 @@ def _git(root: Path, *a: str, check: bool = False) -> subprocess.CompletedProces
 
 def residential_values(values: list[str]) -> tuple[list[str], list[str]]:
     """The use-field values the residential clause takes (rules above), and the rest."""
-    take = [v for v in values if v and (SINGLE.search(v) or (RESIDENTIAL.search(v) and not re.search(r"\d", v))) and not NOT_SINGLE.search(v)]
+    has_units = any(UNIT_COUNT.search(v or "") for v in values)
+    take = [v for v in values if v and not NOT_SINGLE.search(v) and (SINGLE.search(v) or (not has_units and BARE.match(v)))]
     return sorted(set(take)), sorted(set(values) - set(take))
 
 
@@ -141,6 +145,41 @@ def assert_count_only(url: str) -> None:
         raise SystemExit(f"f2 counts: refused: not a count-only query: {url}")
 
 
+VALUES_PARAMS = {"where", "outFields", "returnDistinctValues", "returnGeometry", "f"}
+
+
+def values_url(state: str, field: str) -> str:
+    """One distinct-values query for a code field (no count, no record, no geometry): the use field or the county field."""
+    lay = LAYERS[state]
+    if field not in (lay["use"], lay["county"]):
+        raise SystemExit(f"f2 values: refused: {field} is not {state}'s use or county field")
+    url = f"{lay['url']}/query?" + urlencode({"where": "1=1", "outFields": field, "returnDistinctValues": "true", "returnGeometry": "false", "f": "json"})
+    assert_values_only(url, state)
+    return url
+
+
+def assert_values_only(url: str, state: str) -> None:
+    lay = LAYERS[state]
+    qs = parse_qs(urlsplit(url).query)
+    if (set(qs) != VALUES_PARAMS or qs["returnDistinctValues"] != ["true"] or qs["returnGeometry"] != ["false"] or qs["f"] != ["json"]
+            or qs["where"] != ["1=1"] or qs["outFields"][0] not in (lay["use"], lay["county"]) or not url.startswith(lay["url"] + "/query?")):
+        raise SystemExit(f"f2 values: refused: not a single code field's distinct values: {url}")
+
+
+def fetch_values(state: str, field: str, out_dir: Path) -> Path:
+    """Reads one code field's distinct values through the guard and records the query (metadata stage; no count)."""
+    from pipeline import http, source_access
+    url = values_url(state, field)
+    source_access.check(url)
+    utc = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+    with http.open_url(url, timeout=300) as r:
+        body = r.read()
+    vals = sorted({str(f["attributes"][field]) for f in json.loads(body).get("features", []) if f.get("attributes", {}).get(field) is not None})
+    out = out_dir / f"values_{state}_{field}.json"
+    out.write_text(json.dumps({"state": state, "field": field, "url": url, "utc": utc, "sha256": hashlib.sha256(body).hexdigest(), "values": vals}, indent=1) + "\n")
+    return out
+
+
 def queries(cm: dict, county: str, acres: float) -> tuple[str, str]:
     base = f"{cm['county_field']} = '{cm['county_values'][county]}' AND {cm['residential_clause']} AND {cm['area_field']} > 0"
     return count_url(cm["layer"], base), count_url(cm["layer"], f"{base} AND {cm['area_field']} >= {acres:.5f}")
@@ -167,6 +206,44 @@ def stub_fetch(synthetic: dict):
     return fetch
 
 
+def _hard_stops() -> tuple[type, ...]:
+    from pipeline.bandwidth import BandwidthStop
+    from pipeline.source_access import AccessRefused, RobotsUnavailable
+    return (AccessRefused, RobotsUnavailable, BandwidthStop)
+
+
+HARD_STOPS = _hard_stops()
+
+
+def stub_origin_problem(root: Path) -> str | None:
+    """None when origin is the dry run's local bare repository (a folder named remote.git inside a temporary folder
+    named e192-dry-run-*); else why --stub is refused here."""
+    o = _git(root, "remote", "get-url", "origin").stdout.strip()
+    p = Path(o)
+    tmp = Path(tempfile.gettempdir()).resolve()
+    if not o or "://" in o or ":" in o.split("/")[0] or not p.is_dir():
+        return f"origin {o!r} is not a local folder"
+    p = p.resolve()
+    if p.name != "remote.git" or not p.parent.name.startswith("e192-dry-run-") or tmp not in p.parents:
+        return f"origin {p} is not the dry run's bare repository under {tmp}/e192-dry-run-*"
+    if _git(p, "rev-parse", "--is-bare-repository").stdout.strip() != "true":
+        return f"origin {p} is not a bare repository"
+    return None
+
+
+def access_precheck(code_maps: dict, model: dict) -> list[str]:
+    """Before the start marker: each first-set state's count URL through source_access.check (terms basis, robots, the
+    AI-agent rule). Any refusal stops the run before anything is written."""
+    out = []
+    for st, cm in code_maps["states"].items():
+        if not any(c in cm["county_values"] for c in model["sets"]["first_set"]):
+            continue
+        from pipeline import source_access
+        url = count_url(cm["layer"], "1=1")
+        out.append(f"{url}: {source_access.check(url)}")
+    return out
+
+
 def run_counts(fetch, code_maps: dict, model: dict) -> dict:
     thr = {"adu": model["thresholds"]["adu"]["acres"], "mm": model["thresholds"]["mm"]["acres"]}
     counts, log = {}, []
@@ -182,6 +259,8 @@ def run_counts(fetch, code_maps: dict, model: dict) -> dict:
                     n = json.loads(body).get("count")
                     got[name] = n if isinstance(n, int) else None
                     log.append({"url": url, "utc": utc, "response": body.decode("utf-8", "replace")[:500], "sha256": hashlib.sha256(body).hexdigest()})
+                except HARD_STOPS:
+                    raise  # a guard refusal or bandwidth stop ends the run; it is never a dropped county
                 except Exception as e:  # a failed query drops the county for this threshold (registration rows_note)
                     got[name] = None
                     log.append({"url": url, "utc": utc, "error": str(e)[:300]})
@@ -214,8 +293,10 @@ def commit_push(root: Path, files: list[str], msg: str) -> str:
 
 
 def score_cmd(root: Path, stub: str | None) -> dict:
-    from pipeline.scoring_unlock import require_scoring_unlock
-    info = require_scoring_unlock(UNLOCK, experiment=EXPERIMENT, allowed_after=(STARTED,), root=root)  # refuses without it
+    from pipeline import scoring_unlock
+    if stub and (why := stub_origin_problem(root)):
+        raise SystemExit(f"f2 score: refused: --stub runs only inside the dry run's throwaway clone ({why})")
+    info = scoring_unlock.require_scoring_unlock(UNLOCK, experiment=EXPERIMENT, allowed_after=(STARTED,), root=root)  # refuses without it
     if marker_in_history(root):
         raise SystemExit("f2 score: refused: E-192 has a start marker or result in history (scored once)")
     os.environ["GLASSBOX_ARCHIVE"] = "0"  # the scoring run never writes the release archive
@@ -224,8 +305,15 @@ def score_cmd(root: Path, stub: str | None) -> dict:
         raise SystemExit("f2 score: refused: the release archive is not off")
     code_maps = json.loads((root / CODE_MAPS).read_text())
     model = json.loads((root / MODEL).read_text())
+    if stub:
+        access = ["stub: no request leaves the process (dry run)"]
+    else:
+        try:
+            access = access_precheck(code_maps, model)
+        except HARD_STOPS as e:
+            raise SystemExit(f"f2 score: refused before the start marker: {e}") from e
     (root / STARTED).write_text(json.dumps({"experiment": EXPERIMENT, "unlock": info, "started_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
-                                            "code_maps_sha256": sha(root / CODE_MAPS), "model_ranges_sha256": sha(root / MODEL), "stub": bool(stub)}, indent=1) + "\n")
+                                            "code_maps_sha256": sha(root / CODE_MAPS), "model_ranges_sha256": sha(root / MODEL), "stub": bool(stub), "access_check": access}, indent=1) + "\n")
     marker = commit_push(root, [STARTED], "E-192 start marker: the one scoring run has started (scored once; tools/f2_room_counts.py)")  # the operator's commit
     fetch = stub_fetch(json.loads(Path(stub).read_text())) if stub else real_fetch
     got = run_counts(fetch, code_maps, model)
@@ -367,6 +455,9 @@ def main() -> int:
     c.add_argument("--county-values", default=None, help="JSON list of the county field's values (MN)")
     s = sub.add_parser("score")
     s.add_argument("--stub", default=None, help="dry run only: answer from a synthetic county file")
+    vv = sub.add_parser("values", help="metadata stage: one code field's distinct values through the guard (no count)")
+    vv.add_argument("--state", choices=sorted(LAYERS), required=True)
+    vv.add_argument("--field", required=True)
     sy = sub.add_parser("synthetic")
     d = sub.add_parser("dry-run")
     d.add_argument("--registration", required=True)
@@ -384,6 +475,9 @@ def main() -> int:
     elif a.cmd == "score":
         res = score_cmd(ROOT, a.stub)
         print("E-192", res["readings"]["result"], "(stub)" if res["stub"] else "")
+    elif a.cmd == "values":
+        (ROOT / "validation/accuracy/e192").mkdir(parents=True, exist_ok=True)
+        print(fetch_values(a.state, a.field, ROOT / "validation/accuracy/e192"))
     elif a.cmd == "synthetic":
         (ROOT / SYNTHETIC).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / SYNTHETIC).write_text(json.dumps(synthetic(json.loads((ROOT / MODEL).read_text())), indent=1) + "\n")
