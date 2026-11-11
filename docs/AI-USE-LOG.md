@@ -1542,3 +1542,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: E-193 dry run tolerates release-archive records touched by a running download | dry run rerun |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: E-193 dry run commits and pushes the start marker before the reader opens the synthetic 2026 files | dry run rerun |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: observed measure moved to pipeline/pencils_observed.py; place inputs for origins 2015 to 2025; frozen layer record; G-E development audit; G-D judgment list; outbound-guard allow-list rows and vintage register refresh | make test suites (pytest, npm test), dry run pass, Rules Gate |
+| 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: G-F dry run rerun on the final scorer (commit a5dd754b) | 10 of 10 steps pass |
