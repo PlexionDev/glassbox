@@ -1,13 +1,14 @@
 {
  "experiment": "E-193",
  "result": "pass",
- "commit": "12dc4f7ea241773870ab5ba88398ca603e845542",
+ "commit": "f96f66bdb3433f9a966b17f227cd0e74ab694c4a",
  "branch": "f5/pencils",
- "ran_utc": "2026-11-11T07:20:33+00:00",
- "what": "pipeline/e193_score.py dry-run: commit, push, gitleaks, branch tracking and unlock in a throwaway clone with a bare remote; reader and evaluate on synthetic September 2026 files (seed 193) with a dummy layer",
+ "ran_utc": "2026-11-11T07:41:43+00:00",
+ "what": "pipeline/e193_score.py dry-run: commit, push, gitleaks, branch tracking and unlock in a throwaway clone with a bare remote; then score() itself (mode dry_run: marker committed and pushed before any fetch, gated fetches served by the stub, parse, P6, evaluate, result committed and pushed, second run refused) on synthetic September 2026 files and a synthetic SOC file (seed 193) with a dummy layer",
  "dataset": {
   "synthetic_rows": 20070,
   "seed": 193,
+  "layer": "dummy frozen layer (S uniform, seed 193)",
   "rule": "2-unit building with probability 0.3, 3-4 unit with 0.15; identifiers of the 2025 annual files"
  },
  "outcome_block": "imputed block (the first of the two value blocks: Bldgs, Units, Value for 1, 2, 3-4, 5+), as the BPS place file layout carries it; the reported block is the second",
@@ -25,7 +26,7 @@
   {
    "step": "gitleaks: no leak in the dry-run commits",
    "ok": true,
-   "detail": "\u001b[90m2:20AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mUnknown SCM platform. Use --platform to include links in findings.\u001b[0m \u001b[36mhost=\u001b[0m\n\u001b[90m2:20AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1m1 commits scanned.\u001b[0m\n\u001b[90m2:20AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mscanned ~1368 bytes (1.37 KB) in 99.1ms\u001b[0m\n\u001b[90m2:20AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mno leaks found\u001b[0m\n"
+   "detail": "\u001b[90m2:40AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mUnknown SCM platform. Use --platform to include links in findings.\u001b[0m \u001b[36mhost=\u001b[0m\n\u001b[90m2:40AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1m1 commits scanned.\u001b[0m\n\u001b[90m2:40AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mscanned ~1368 bytes (1.37 KB) in 112ms\u001b[0m\n\u001b[90m2:40AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mno leaks found\u001b[0m\n"
   },
   {
    "step": "push: through the pre-push hook to the bare remote",
@@ -42,29 +43,32 @@
    "detail": "warning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-P/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R1   No secrets (gitleaks)                     \n            staged changes\nPASS  R3   Our license is Apache-2.0                 \nPASS  R4   No large or raw data in repo              \nPASS  R5   No personal data                          \nPASS  R6   Data provenance complete                  \n    "
   },
   {
-   "step": "start marker committed through the hooks and pushed before any 2026 file is read",
-   "ok": true,
-   "detail": "=/Users/paulmartinez/Projects/permit-f5-P/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-P/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   "step": "refusal: the 2026 files are refused outside an unlocked checkout",
+   "ok": true
   },
   {
-   "step": "reader: synthetic 2026 rows of tranche A parsed only after the unlock and marker; tranche B refused",
+   "step": "refusal: the SOC file are refused outside an unlocked checkout",
+   "ok": true
+  },
+  {
+   "step": "score(): the start marker committed through the hooks and pushed before any fetch; the 2026 files and the SOC file through the gated reader; tranche A parsed; P6 and every gating component computed; the result committed and pushed",
    "ok": true,
-   "detail": "1642 tranche A places of 20070 synthetic rows"
+   "detail": "{\"rows\": 1611, \"readings\": {\"brier_skill\": -0.0024528557431355846, \"auc_gain\": -0.000849866010628729, \"rows\": 1611, \"states\": 27, \"built_share\": 0.3960273122284296}, \"p6_within\": 4}"
+  },
+  {
+   "step": "archive off and tree clean through download and parse",
+   "ok": true,
+   "detail": "archive entries 36210 -> 36210"
+  },
+  {
+   "step": "a second run is refused (marker in the history)",
+   "ok": true,
+   "detail": "E-193 scoring refused:\n  files changed after the reviewed commit (unreviewed): ['validation/builder_econ/e193/e193_result_tranche_A.json']"
   },
   {
    "step": "reader: tranche B refused without its fresh registration",
    "ok": true,
-   "detail": "E-193 2026 place values are refused until the scoring unlock holds:\n  tranche B is closed: validation/registrations/e193b_registration.json (a fresh registration pushed before it opens) does not exist"
-  },
-  {
-   "step": "P6: SOC file fetched only through the gated path (refused before the unlock, served by the stub after), division medians and the 7 of 9 rule computed",
-   "ok": true,
-   "detail": "4"
-  },
-  {
-   "step": "evaluate: both arms fit, every gating component computed on the dummy rows",
-   "ok": true,
-   "detail": "{\"brier_skill\": 0.00022570109140507277, \"auc_gain\": -0.027113382060832577, \"rows\": 1611, \"states\": 27, \"built_share\": 0.3960273122284296}"
+   "detail": "E-193 2026 place values are refused until the scoring unlock holds:\n  files changed after the reviewed commit (unreviewed): ['validation/builder_econ/e193/e193_result_tranche_A.json']\n  tranche B is c"
   }
  ]
 }

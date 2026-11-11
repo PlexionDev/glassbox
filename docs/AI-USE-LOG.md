@@ -1550,3 +1550,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: G-F dry run with the P6 step recorded on commit 12dc4f7e | 11 of 11 steps pass |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P review round: observed measure relinked and reconciled (possible pairs, unincorporated rows, coverage, district wording); score() marker order and dry run through score(); within-year development readings and rate-level record (pipeline/e193_dev_round.py); P6 notes; reader and observed-measure tests | asserted county and state reconciliation, pytest, dry run |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: the dry run counts the unlock refusal of a second score() as a refusal | dry run |
+| 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: G-F dry run through score() recorded on commit f96f66bd | 12 of 12 steps pass |
