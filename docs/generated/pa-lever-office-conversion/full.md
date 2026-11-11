@@ -59,7 +59,7 @@ The lever input that moves the high end of the range most when pinned at its low
 | <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/label" data-rule="str">Downtown Pittsburgh: monthly gross rent of a converted home (new-construction downtown rents)</span> at its high setting (<span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/high_value" data-rule="sig2">2,300</span>) | <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/pins/0/result_at_high" data-rule="sig2">210</span> |
 | all settings varying (reference) | <span class="n" data-src="pins" data-path="/levers/office_conversion_scenario/reference/value" data-rule="sig2">70</span> |
 
-Its stated central value is <span class="n" data-src="med" data-path="/parameters/144/stated_central" data-rule="sig2">2,200</span>; the median of its draws, which the headline reflects, is <span class="n" data-src="med" data-path="/parameters/144/draw_median" data-rule="sig2">2,100</span>.
+Its stated central value is <span class="n" data-src="med" data-path="/parameters/155/stated_central" data-rule="sig2">2,200</span>; the median of its draws, which the headline reflects, is <span class="n" data-src="med" data-path="/parameters/155/draw_median" data-rule="sig2">2,100</span>.
 
 ### Largest swings among the lever's inputs (pinned reruns)
 

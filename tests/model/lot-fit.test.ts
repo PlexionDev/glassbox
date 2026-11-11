@@ -1,0 +1,188 @@
+/**
+ * Lot fit for the F4 levers setbacks and max_stories (D-382; D-373 register, docs/F4-LEVER-DESIGN.md 4.3 and 4.5).
+ * Each test names the wrong result it would catch.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { parse } from "yaml";
+import { drawParameters, validateAssumptions, type AssumptionFile, type Draws } from "../../model/index.ts";
+import { roomShareWithSetbacks } from "../../model/src/eligibility.ts";
+import {
+  LOT_BINS_ACRES, OFFICIAL_SETBACKS, OFFICIAL_STORIES, SETBACK_SETTINGS, aduSetbacks, binsForClass, buildingFitAt, geometryAt, homesOnLot,
+  homesThatFit, setbackRoomFactor, setbackRoomFactorDraws, shareAtLeast, smallestLotForAdu, storiesFactor, storiesFactorDraws, storyCostFactor,
+  type LotGeometry,
+} from "../../model/src/lotFit.ts";
+
+const FILE = parse(readFileSync("assumptions/levers/lot_fit.yaml", "utf8")) as AssumptionFile;
+const IDS = FILE.parameters.map((p) => p.id);
+const CENTRAL: Draws = new Map(FILE.parameters.map((p) => [p.id, Float64Array.of(p.value)]));
+const N = 2000;
+const DRAWS = drawParameters([FILE], IDS, N, 1);
+const CLASSES = ["rural", "suburban", "urban"] as const;
+const BILL = "4 ft side and rear for ADUs (HB 2186, SB 1346)" as const;
+const NONE = "no side or rear setback for the ADU" as const;
+
+test("lot_fit.yaml validates and matches the D-373 register's central values and ranges (catches a drifted input)", () => {
+  assert.deepEqual(validateAssumptions(FILE, "lot_fit.yaml"), []);
+  const reg = parse(readFileSync("levers/f4/levers_f4.yaml", "utf8")) as { levers: { id: string; inputs: { id: string; central: number | null; range: [number, number] | null }[] }[] };
+  const inputs = reg.levers.filter((l) => l.id === "setbacks" || l.id === "max_stories").flatMap((l) => l.inputs).filter((i) => typeof i.central === "number");
+  const byId = new Map(FILE.parameters.map((p) => [p.id, p]));
+  let n = 0;
+  for (const i of inputs) {
+    if (i.id === "ss_cost_saving_share") continue; // read from assumptions/levers/single_stair.yaml, checked below
+    const p = byId.get(i.id);
+    assert.ok(p, `${i.id} missing from lot_fit.yaml`);
+    assert.equal(p.value, i.central, i.id);
+    const d = p.distribution as { type: string; min?: number; max?: number };
+    if (i.range![0] === i.range![1]) assert.equal(d.type, "fixed", i.id);
+    else assert.deepEqual([d.min, d.max], i.range, i.id);
+    n++;
+  }
+  assert.equal(n, 12);
+  const ss = parse(readFileSync("assumptions/levers/single_stair.yaml", "utf8")) as AssumptionFile;
+  const stair = ss.parameters.find((p) => p.id === "ss_cost_saving_share")!;
+  assert.equal(stair.value, 0.095);
+  assert.deepEqual([(stair.distribution as { min: number }).min, (stair.distribution as { max: number }).max], [0.06, 0.13]);
+  assert.ok(!IDS.includes("ss_cost_saving_share"), "the second-stair share is read from single_stair.yaml, not repeated");
+});
+
+test("shareAtLeast mirrors pipeline/lot_size_cap_bins.py share_at_least (catches a TS and Python split)", () => {
+  // Values printed by the Python function for the same bins (the 'missing' key is ignored by both).
+  const bins = { lt_0115: 10, b0115_025: 30, b025_1: 25, b1_10: 20, ge_10: 5, missing: 99 };
+  const want: [number, number][] = [[3000, 0.9242432763627878], [5009, 0.8888943952964248], [6000, 0.8114316526076681],
+    [6498.3866769659335, 0.7771790168602678], [10000, 0.5921542604174111], [20000, 0.4337505491742805], [50000, 0.26447063705504864], [1e6, 0.035504881726874306]];
+  for (const [t, s] of want) assert.ok(Math.abs(shareAtLeast(bins, t) - s) < 1e-12, `${t}: ${shareAtLeast(bins, t)} vs ${s}`);
+  assert.equal(LOT_BINS_ACRES.length, 5);
+  // The uniform sensitivity shape gives a different share inside a bin and the same share at an edge.
+  assert.notEqual(shareAtLeast(bins, 6000, "uniform"), shareAtLeast(bins, 6000));
+  assert.ok(Math.abs(shareAtLeast(bins, 0.25 * 43560, "uniform") - shareAtLeast(bins, 0.25 * 43560)) < 1e-12);
+});
+
+test("geometry of T: closed form at central values (house width binds, 51.0 ft, about 6,498 sq ft) and for a depth-bound lot", () => {
+  const g = geometryAt(CENTRAL, 0);
+  const t = smallestLotForAdu(OFFICIAL_SETBACKS, g);
+  assert.equal(t.binding, "house width");
+  const w = Math.sqrt(1200 / 1.25) + 20;
+  assert.ok(Math.abs(t.widthFt - w) < 1e-9 && Math.abs(t.sqft - 2.5 * w * w) < 1e-6);
+  assert.equal(Math.round(t.sqft), 6498);
+  // A long, narrow lot with a small house: depth binds; T = r ((F + q sqrt(H/q) + e + sqrt(A) + r_a) / r)^2.
+  const deep: LotGeometry = { ...g, houseFootprint: 800, houseAspect: 2, localSideSetback: 5, localRearSetback: 30, lotDepthToWidth: 1.5, frontSetback: 40 };
+  const depth = (rear: number) => 40 + 2 * Math.sqrt(400) + 10 + Math.sqrt(600) + rear;
+  const tl = smallestLotForAdu(OFFICIAL_SETBACKS, deep), tb = smallestLotForAdu(BILL, deep), tn = smallestLotForAdu(NONE, deep);
+  assert.equal(tl.binding, "depth");
+  assert.ok(Math.abs(tl.sqft - 1.5 * (depth(30) / 1.5) ** 2) < 1e-6);
+  assert.ok(Math.abs(tb.sqft - 1.5 * (depth(4) / 1.5) ** 2) < 1e-6, "the cap lowers only the ADU rear setback");
+  assert.ok(Math.abs(tn.sqft - 1.5 * (depth(0) / 1.5) ** 2) < 1e-6);
+  // The cap never raises a local setback below the cap, and touches only the ADU.
+  assert.deepEqual(aduSetbacks(BILL, { ...g, localSideSetback: 3, localRearSetback: 2 }), { side: 3, rear: 2 });
+  assert.deepEqual(aduSetbacks(BILL, g), { side: 4, rear: 4 });
+});
+
+test("setbacks: official g = 1; the bill setting gives g = 1 exactly at central values (a build giving another value fails)", () => {
+  for (const cls of CLASSES) {
+    const bins = binsForClass(CENTRAL, cls, 0), g = geometryAt(CENTRAL, 0);
+    assert.equal(setbackRoomFactor(bins, OFFICIAL_SETBACKS, g), 1);
+    assert.equal(setbackRoomFactor(bins, BILL, g), 1);
+    assert.equal(setbackRoomFactor(bins, NONE, g), 1, "house width binds even with no ADU setback");
+    for (const v of setbackRoomFactorDraws(DRAWS, cls, OFFICIAL_SETBACKS, N)) assert.equal(v, 1);
+  }
+});
+
+test("setbacks across draws: g(bill) >= 1, above 1 only where an ADU setback binds; smaller setbacks never lower g", () => {
+  let above = 0;
+  for (const cls of CLASSES) {
+    const gb = setbackRoomFactorDraws(DRAWS, cls, BILL, N), gn = setbackRoomFactorDraws(DRAWS, cls, NONE, N);
+    for (let d = 0; d < N; d++) {
+      const binding = smallestLotForAdu(OFFICIAL_SETBACKS, geometryAt(DRAWS, d)).binding;
+      assert.ok(gb[d]! >= 1, `draw ${d}`);
+      if (gb[d]! > 1) { above++; assert.notEqual(binding, "house width", `draw ${d}: g > 1 while the house width binds`); }
+      if (binding === "house width") assert.equal(gb[d], 1);
+      assert.ok(gn[d]! >= gb[d]!, `draw ${d}: no setback below the 4 ft cap`);
+    }
+  }
+  assert.ok(above > 0, "the cap opens lots in some draws (depth-bound lots)");
+  // A sweep of the cap from 15 ft down to 0: T never rises.
+  for (let d = 0; d < 200; d++) {
+    const g = geometryAt(DRAWS, d);
+    let prev = Infinity;
+    for (let cap = 15; cap >= 0; cap -= 0.5) {
+      const t = smallestLotForAdu(BILL, { ...g, billSetbackCap: cap }).sqft;
+      assert.ok(t <= prev + 1e-9, `draw ${d} cap ${cap}`);
+      prev = t;
+    }
+  }
+});
+
+test("eligibility: official setting leaves every room-share draw identical; g x room never exceeds 1; input unchanged", () => {
+  const room = Float64Array.from({ length: N }, (_, d) => (d % 97) / 96);
+  const before = Float64Array.from(room);
+  const same = roomShareWithSetbacks(room, setbackRoomFactorDraws(DRAWS, "suburban", OFFICIAL_SETBACKS, N));
+  for (let d = 0; d < N; d++) assert.ok(Object.is(same[d], room[d]), `draw ${d}`);
+  const out = roomShareWithSetbacks(room, setbackRoomFactorDraws(DRAWS, "suburban", NONE, N));
+  for (let d = 0; d < N; d++) assert.ok(out[d]! <= 1 && out[d]! >= room[d]!, `draw ${d}`);
+  assert.deepEqual(room, before);
+  assert.throws(() => roomShareWithSetbacks(room, new Float64Array(3)));
+});
+
+test("max_stories: homes per lot non-decreasing in stories, never above homes per lot; floor area <= stories x lot x coverage", () => {
+  for (let d = 0; d < 300; d++) {
+    for (const u of [2, 4, 6]) {
+      const b = buildingFitAt(DRAWS, d, u);
+      for (let i = 0; i <= 60; i++) {
+        const lot = 1000 * Math.exp((i / 60) * Math.log(4356)); // 1,000 sq ft to 100 acres
+        let prev = -1;
+        for (const s of [1, 2, 3, 4, 5, 6]) {
+          const h = homesOnLot(lot, s, b);
+          assert.ok(h.homes >= prev && h.homes <= u && Number.isInteger(h.homes), `draw ${d} lot ${lot} stories ${s}`);
+          assert.ok(h.floorArea <= s * lot * b.coverage + 1e-9, `draw ${d} lot ${lot} stories ${s}: floor area`);
+          prev = h.homes;
+        }
+      }
+      const bins = binsForClass(DRAWS, "rural", d);
+      const f = [1, 2, 3, 4].map((s) => homesThatFit(bins, s, b, 50));
+      for (let k = 1; k < f.length; k++) assert.ok(f[k]! >= f[k - 1]! && f[k]! <= u, `draw ${d}: f ${f}`);
+    }
+  }
+});
+
+test("max_stories: official factor is exactly 1 in every draw; 4 stories >= 1 >= 1 story; a tiny lot fits nothing", () => {
+  const units = new Float64Array(N).fill(4);
+  for (const cls of CLASSES) {
+    for (const v of storiesFactorDraws(DRAWS, cls, OFFICIAL_STORIES, units, N)) assert.equal(v, 1);
+    const bins = binsForClass(CENTRAL, cls, 0), b = buildingFitAt(CENTRAL, 0, 4);
+    assert.equal(storiesFactor(bins, 3, b), 1);
+    assert.ok(storiesFactor(bins, 4, b) >= 1 && storiesFactor(bins, 1, b) < 1 && storiesFactor(bins, 2, b) <= 1);
+  }
+  // Central values. A 1,000 sq ft lot is 20 ft by 50 ft: two 10 ft side setbacks leave no width, so nothing fits.
+  const b = buildingFitAt(CENTRAL, 0, 4);
+  assert.deepEqual(homesOnLot(1000, 3, b), { homes: 0, footprint: 0, floorArea: 0 });
+  // A 10,000 sq ft lot is 63.2 ft by 158.1 ft; the envelope (43.2 x 123.1 = 5,325 sq ft) exceeds coverage (3,500 sq ft),
+  // so 1 story holds floor(3,500 / 1,004) = 3 homes and 3 stories hold min(4, 10) = 4.
+  assert.equal(homesOnLot(10000, 1, b).footprint, 0.35 * 10000);
+  assert.equal(homesOnLot(10000, 1, b).homes, 3);
+  assert.equal(homesOnLot(10000, 3, b).homes, 4);
+  // A 4,000 sq ft lot is 40 ft by 100 ft: envelope 20 x 65 = 1,300 sq ft below coverage 1,400, so 2 stories hold 2 homes.
+  assert.ok(Math.abs(homesOnLot(4000, 2, b).footprint - 1300) < 1e-9);
+  assert.equal(homesOnLot(4000, 2, b).homes, 2);
+});
+
+test("storyCostFactor: 1 up to 3 stories; above 3 the premium plus the second stair unless single_stair covers the height", () => {
+  for (const s of [1, 2, 3]) assert.equal(storyCostFactor(s, null, 0.03, 0.095), 1);
+  assert.equal(storyCostFactor(4, null, 0.03, 0.095), 1 + 0.03 + 0.095);
+  assert.equal(storyCostFactor(4, 4, 0.03, 0.095), 1 + 0.03);
+  assert.equal(storyCostFactor(4, 6, 0.03, 0.095), 1 + 0.03);
+  assert.equal(storyCostFactor(5, 4, 0.03, 0.095), 1 + 0.03 + 0.095, "a 4-story single-stair rule does not cover 5 stories");
+  assert.ok(storyCostFactor(4, null, 0.03, 0.095) > storyCostFactor(4, 4, 0.03, 0.095));
+});
+
+test("every setbacks setting is handled; settings and official values are the register's", () => {
+  const reg = parse(readFileSync("levers/f4/levers_f4.yaml", "utf8")) as { levers: { id: string; settings: { official: unknown; values: unknown[] } }[] };
+  const sb = reg.levers.find((l) => l.id === "setbacks")!.settings, ms = reg.levers.find((l) => l.id === "max_stories")!.settings;
+  assert.deepEqual([...SETBACK_SETTINGS], sb.values);
+  assert.equal(OFFICIAL_SETBACKS, sb.official);
+  assert.equal(OFFICIAL_STORIES, ms.official);
+  const g = geometryAt(CENTRAL, 0);
+  for (const s of SETBACK_SETTINGS) assert.ok(smallestLotForAdu(s, g).sqft > 0);
+  assert.throws(() => aduSetbacks("other" as never, g));
+});

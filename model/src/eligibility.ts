@@ -122,6 +122,17 @@ export function roomShareCentral(density: number, pre1940: number, b: [number, n
   return 1 / (1 + Math.exp(-z));
 }
 
+/**
+ * D-382 (F4 setbacks lever): the lot-room share per draw times g = S(T(setting)) / S(T(official)) from
+ * model/src/lotFit.ts setbackRoomFactorDraws, capped at 1. A factor, not a refit: the room model and its truth counties
+ * are untouched, and at the official setting (g = 1 in every draw) the result equals the input in every draw. A new
+ * array; the input is not changed (the reference room share is never passed here).
+ */
+export function roomShareWithSetbacks(room: Float64Array, g: Float64Array): Float64Array {
+  if (g.length !== room.length) throw new Error("setbacks: one factor per room-share draw");
+  return room.map((r, d) => (g[d] === 1 ? r : Math.min(1, r * g[d]!)));
+}
+
 export function eligibleLots(inp: EligibilityInput, s: EligibilitySettings, draws: number, seed: number): EligibleLots {
   const cls = densityClass(inp.density, s);
   const rng = makeRng(seed);
