@@ -77,7 +77,7 @@ U5 as written stays in the tests as a strict xfail (its failure is the record). 
 
 - `tools/f2_model_ranges.ts`: the model side (no parcel value), written to `validation/accuracy/e192/model_ranges.json`, for G-E and the scorer.
 - `tools/f2_room_counts.py`: `codemap` (offline, from the metadata and the use field's value list), `score` (behind the shared scoring unlock; count-only queries), `dry-run` (G-F). `tools/f2_score.py`: the registered pass rule.
-- Before the real dry run that precedes scoring: read each layer's use-field value list (one distinct-values query per layer through the guard, no counts) and the MN county-code list, run `codemap` for MN, and commit `validation/accuracy/e192/code_maps.json`; then set the registration's G-F `dry_run_commit` to the dry run's commit (today's synthetic dry run ran on 9d82f260471448c99f72d3e55858da70fa24e129).
+- Before the real dry run that precedes scoring: read each layer's use-field value list (one distinct-values query per layer through the guard, no counts) and the MN county-code list, run `codemap` for MN, and commit `validation/accuracy/e192/code_maps.json`; then set the registration's G-F `dry_run_commit` to the dry run's commit (the latest synthetic dry run ran on ba387f239468d2290522b8beb6bbd81d1f92abce).
 - The registration lives on `f5/funnel-reg`; the dry run used its draft as a clone-only copy (dummy G-E readings, status REGISTERED only in the clone).
 
 ## Revision after independent review (D-391)
