@@ -305,7 +305,7 @@ def _run_all_checks() -> dict[str, list]:
                     for c, lb in by_c.items():
                         a = col.areas[("county", c, bill)]
                         fadd = a["f_homes"] - a["f_lots"] if bill == "HB 2185" else a["f_homes"]
-                        if (lb - fadd).max() > TOL:
+                        if (lb - fadd).max() > TOL:  # the run's own figure; the shown one is capped (B5)
                             v["LB likely built above Fits added (county draws)"].append(f"county {c} {bill.replace(' ', '').lower()} in {int(((lb - fadd) > TOL).sum())} draws")
     # U5c: each county's P50 lot base within the base method's own validated error band around ACS detached homes
     for c, lo, hi, ratio in _u5c_bands(base):
@@ -544,3 +544,22 @@ def test_benchmark_funnels_middle_and_tod(checks):
     outside every station area; B4 missing-middle Likely built <= Fits added homes in every county draw; and U2, F1 for
     both (collected with the bills)."""
     assert _bad(checks, "B") == {}
+
+
+
+def test_b5_likely_built_never_above_fits_added_in_any_area():
+    """B5 (D-391, written before the new results): in every area and bill, the shown Likely built is at or below Fits
+    added homes at P10, P50 and P90 (draw-level for counties and parts is checked in the run checks); where the run's
+    figure was above, the source gives the uncapped run figure."""
+    d = ROOT / "app/public/bundles/pa/funnel_geo"
+    if not (d / "index.json").exists():
+        pytest.skip("bundle not built")
+    bad = []
+    for kind in ("state", "county", "house", "senate", "municipality"):
+        for f in sorted((d / kind).glob("*.json")):
+            for b, x in json.loads(f.read_text())["bills"].items():
+                blk = x["settings"]["official"]
+                lb, fit = blk["likely_built"]["homes"], blk["fits"]["homes"]
+                if any(lb[q] > fit[q] for q in ("p10", "p50", "p90")):
+                    bad.append(f"{kind}/{f.name} {b}")
+    assert bad == []
