@@ -15,8 +15,16 @@
  *         stack consistently.
  * Inputs: numbers from proforma.ts, assumptions/*.yaml and pipeline tables.
  * Output: net new homes per reported year (array, one per horizon year).
+ *         F4 by_right and design_standards (D-385; approvalClock.ts approvalProcessEffect), both off
+ *         unless given: `approvalShare` (a hearing path: approval odds × (1 − deterrence)) scales the
+ *         share of penciling lots that build each year; lots that are deterred or denied stay eligible.
+ *         `localReview` gives the lots in towns with case-by-case design review their own P_pencil:
+ *         increment = adoption(all lots) + adoption(reviewed lots, their P_pencil) − adoption(reviewed
+ *         lots, the common P_pencil). Adoption is linear in eligible lots, so this equals the two lot
+ *         groups run apart, and it is exactly the plain run when the two P_pencil are equal.
  * Invariants (tested): no eligible lots ⇒ no homes; projects never exceed
- *         eligible lots; a cost cut never reduces output; outputs ≥ 0.
+ *         eligible lots; a cost cut never reduces output; outputs ≥ 0; without `approvalShare` and
+ *         `localReview` the result is the one computed before D-385, bit for bit.
  */
 
 export interface AdoptionInputs {
@@ -36,6 +44,16 @@ export interface AdoptionInputs {
   substitutionShare: number;
   /** Net new homes per project. */
   netNewUnits: number;
+  /**
+   * F4 by_right (D-385): share of would-be projects that apply and are approved under a hearing path, approval odds ×
+   * (1 − deterrence), in [0, 1]. Omitted = by right (the published runs).
+   */
+  approvalShare?: number;
+  /**
+   * F4 design_standards (D-385): lots in towns with case-by-case design review, as a share of the eligible lots, and
+   * their own P_pencil (design cost premium and review time). Omitted = objective standards (the published runs).
+   */
+  localReview?: { lotShare: number; pPencil: number };
 }
 
 /** Linear ramp: year t (1-based) of a reform reaches t / rampYears of mature uptake. */
@@ -49,10 +67,23 @@ function share(x: number, name: string): number {
 }
 
 export function adoptionIncrement(inp: AdoptionInputs, years: number): number[] {
-  const perLot =
+  const out = adoptionAllLots(inp, years);
+  const rv = inp.localReview;
+  if (!rv) return out;
+  // D-385: the reviewed lots' own P_pencil replaces the common one on their share of the lots (exact when equal).
+  const reviewed: AdoptionInputs = { ...inp, eligibleLots: inp.eligibleLots * share(rv.lotShare, "localReview.lotShare"), localReview: undefined };
+  const withReview = adoptionAllLots({ ...reviewed, pPencil: rv.pPencil }, years);
+  const without = adoptionAllLots(reviewed, years);
+  return out.map((x, t) => x + (withReview[t]! - without[t]!));
+}
+
+function adoptionAllLots(inp: AdoptionInputs, years: number): number[] {
+  const base =
     share(inp.pPencil, "pPencil") *
     share(inp.demandAbsorption, "demandAbsorption") *
     share(inp.capacityLimiter, "capacityLimiter");
+  // D-385: a hearing path passes only approval odds × (1 − deterrence) of the projects; by right leaves `base` as is.
+  const perLot = inp.approvalShare === undefined ? base : base * share(inp.approvalShare, "approvalShare");
   share(inp.matureAnnualUptake, "matureAnnualUptake");
   share(inp.substitutionShare, "substitutionShare");
   if (!(inp.eligibleLots >= 0)) throw new Error("eligibleLots must be ≥ 0");
