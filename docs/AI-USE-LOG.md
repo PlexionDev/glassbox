@@ -1559,3 +1559,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391: E-192 dry run record on 3327b1df (12 of 12 steps) | dry_run.json |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391: funnel ADU width centred on each county Fits median (county P50s unchanged; state +0.9%); bundle regenerated; test | funnel tests |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391 revision after E-192 third G-G review: band exactly the calibrated formula (no clamp; ranges regenerated), stop handler covers the scorer and result write, 429 bounded retries with Retry-After then a hard stop, skip when the reference commit is absent; tests | F2 tool and outbound-guard tests (61); dry run rerun |
+| 2026-11-11 | Claude Code / Claude Opus 5.5 | D-391: E-192 dry run record on e9c4ba6d (12 of 12 steps) | dry_run.json |
