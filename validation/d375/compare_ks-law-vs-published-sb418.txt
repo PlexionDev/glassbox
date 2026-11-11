@@ -1,0 +1,21 @@
+moved (allowed): /approval_clock_scenario/clauses: 324 values
+moved (allowed): /approval_clock_scenario/counties: 131 values
+moved (allowed): /approval_clock_scenario/effect_note: 1 values
+moved (allowed): /approval_clock_scenario/increment_over_prior_law: 1 values
+moved (allowed): /approval_clock_scenario/increment_vs_baseline: 37 values
+moved (allowed): /approval_clock_scenario/label: 1 values
+moved (allowed): /approval_clock_scenario/notes: 1 values
+moved (allowed): /approval_clock_scenario/other_variants: 1 values
+moved (allowed): /approval_clock_scenario/prior_law_alone: 1 values
+moved (allowed): /approval_clock_scenario/register_ids: 1 values
+moved (allowed): /approval_clock_scenario/scenario: 1 values
+moved (allowed): /approval_clock_scenario/variant: 1 values
+moved (allowed): /district_increments/checks: 2 values
+moved (allowed): /district_increments/lower: 593 values
+moved (allowed): /district_increments/upper: 227 values
+moved (allowed): /reproduce/command: 1 values
+moved (allowed): /reproduce/panel_flags: 1 values
+moved (allowed): /sensitivity/computed_for: 1 values
+moved (allowed): /yearly_outputs/checks: 1 values
+moved (allowed): /yearly_outputs/districts: 3101 values
+outputs/app-runs/ks-law/run_20.json: 0 unexpected differences, 4428 allowed

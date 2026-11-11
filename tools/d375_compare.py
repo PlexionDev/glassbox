@@ -4,7 +4,7 @@ What:   Compares two run JSON files value by value and lists every path that dif
         change must move: the run ID, the code hash and the reproduce block's hashes, and (in an approval clock run)
         the two Kansas variants D-375 adds to approval_clock_scenario.other_variants (every other entry must be equal).
         Exit 1 when anything else differs, so "identical in value" is a test, not a reading.
-Usage:  uv run python tools/d375_compare.py <before/run_XX.json> <after/run_XX.json> [--allow <path prefix> ...]
+Usage:  uv run python tools/d375_compare.py <before/run_XX.json> <after/run_XX.json> [--allow <path prefix> ...] [--summary]
         --allow lists paths expected to move (the Kansas law line); each moved path under them is printed, not failed.
 """
 
@@ -55,13 +55,19 @@ def compare(before: dict, after: dict) -> list[str]:
 
 def main(argv: list[str]) -> int:
     allow = [argv[i + 1] for i, x in enumerate(argv) if x == "--allow"]
-    files = [x for i, x in enumerate(argv) if x != "--allow" and (i == 0 or argv[i - 1] != "--allow")]
+    files = [x for i, x in enumerate(argv) if x not in ("--allow", "--summary") and (i == 0 or argv[i - 1] != "--allow")]
     before, after = (json.load(open(f)) for f in files[:2])
     diffs = compare(before, after)
     moved = [d for d in diffs if any(d.startswith(a) for a in allow)]
     bad = [d for d in diffs if d not in moved]
-    for d in moved:
-        print("moved (allowed):", d)
+    if "--summary" in argv:  # allowed moves counted by their first two path parts (the committed summaries)
+        from collections import Counter
+        groups = Counter("/".join(d.split(":")[0].split("/")[:3]) for d in moved)
+        for g, n in sorted(groups.items()):
+            print(f"moved (allowed): {g}: {n} values")
+    else:
+        for d in moved:
+            print("moved (allowed):", d)
     for d in bad:
         print("DIFFERS:", d)
     print(f"{files[1]}: {len(bad)} unexpected differences, {len(moved)} allowed")

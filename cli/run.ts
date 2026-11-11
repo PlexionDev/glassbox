@@ -3387,10 +3387,19 @@ async function main(): Promise<void> {
         return [
           { clause: t.clause, remedy: t.remedy, five_year_total: roundRange(range(clock.ownStateTotalDraws!)), effect: eff(clock.effect), coverage_by_county: contexts.map((c, i) => ({ geoid: c.geoid, coverage: roundTo2(clock.coverage[i]!) })) },
           ...fs.map((f, k) => ({ clause: t.fallbacks![k]!.clause, remedy: t.fallbacks![k]!.remedy, five_year_total: roundRange(range(f.stateTotalDraws)), effect: eff(f.effect), coverage_of_the_rest_by_county: contexts.map((c, i) => ({ geoid: c.geoid, coverage: roundTo2(f.coverage[i]!) })),
-            note: k === 0 ? "reaches its share of the homes the first clause does not reach (reach taken as independent); clause totals are p10/p50/p90 of each part, not additive"
-              : "reaches its share of the homes no earlier clause reaches (reach taken as independent; where two clauses reach a permit the earlier, shorter clock is taken); clause totals are p10/p50/p90 of each part, not additive" })),
+            note: t.combine === "larger_uplift" ? "the homes credited to this clause: it reaches its own share independently, and a home several clauses reach is credited the largest uplift among them (D-375); clause totals are p10/p50/p90 of each part, not additive"
+              : k === 0 ? "reaches its share of the homes the first clause does not reach (reach taken as independent); clause totals are p10/p50/p90 of each part, not additive"
+              : "reaches its share of the homes no earlier clause reaches (reach taken as independent); clause totals are p10/p50/p90 of each part, not additive" })),
         ];
       })() } : {}),
+      // D-375 (review): a law line measured against a prior law: that law alone, and the line's increment over it (draw by draw).
+      ...("priorLawStateTotalDraws" in clock && clock.priorLawStateTotalDraws ? (() => {
+        const t = APPROVAL_CLOCK_VARIANTS[clock.variant], k = t.fallbacks!.findIndex((f) => f.priorLaw), pl = clock.priorLawStateTotalDraws!;
+        return {
+          prior_law_alone: { clause: t.fallbacks![k]!.clause, five_year_total: roundRange(range(pl)), note: "the prior-law clause alone on the same draws (every home it reaches credited its uplift)" },
+          increment_over_prior_law: { five_year_total: roundRange(range(Float64Array.from(clock.stateTotalDraws, (x, d) => x - pl[d]!))), note: "the line minus the prior law alone, draw by draw: what the later clauses add" },
+        };
+      })() : {}),
       ...("upliftDraws" in clock ? { by_county: contexts.map((c, i) => ({ geoid: c.geoid, name: c.name, density_class: c.densityClass, coverage: roundTo2(clock.coverage[i]!), pencil_uplift: roundTo3(clock.uplift[i]!) })) } : {}),
       ...("aduWith" in clock ? { adu_benchmark_five_year: { without_clock: roundRange(clock.aduWithout), with_clock: roundRange(clock.aduWith) },
         adu_covered_five_year: { without_clock: roundRange(clock.aduCoveredWithout), with_clock: roundRange(clock.aduCoveredWith),

@@ -25,8 +25,11 @@
  *         draw: the variant's own clause reaches a share c1 with uplift u1; of the rest, the first fallback reaches c2
  *         with uplift u2; of what is still left, the next reaches c3 with u3 (reach taken as independent; a home two
  *         clauses reach takes the earlier one only): homes = baseline × 1-unit share × (c1 u1 + (1 − c1) c2 u2
- *         + (1 − c1)(1 − c2) c3 u3 + ...) × ramp × absorption × reach. Kansas's law line (ks_sb418_hb2088) orders the
- *         clauses by clock length, so the shorter clock is the one taken where two reach a permit.
+ *         + (1 − c1)(1 − c2) c3 u3 + ...) × ramp × absorption × reach. Kansas's law line (ks_sb418_hb2088, D-375 review)
+ *         combines "larger_uplift" instead: each clause reaches its own share independently, and a home several clauses
+ *         reach is credited the largest of their uplifts (clauses sorted by uplift u(1) ≥ u(2) ≥ ...: homes = baseline ×
+ *         1-unit share × Σ_k c(k) u(k) Π_{j<k} (1 − c(j)) × ramp × absorption × reach), so the line is at least each clause
+ *         alone; the prior-law clause's alone total is reported beside it.
  *         ADUs (SB 1346): the ADU benchmark's own pro forma, county rows only (California's calibration rows keep their
  *         conditions), with costs × (1 + carry(M − saved)) ÷ (1 + carry(M)) on predevelopment only (owner's lot, no
  *         land bought) and the premium cut; the increment is the ADU run with the clock minus the ADU run without, over
@@ -82,6 +85,16 @@ export interface ApprovalClockTerms {
    * no fallbacks of its own (the list is flat), so each home takes at most one clause and the shares sum to at most 1.
    */
   fallbacks?: ApprovalClockTerms[];
+  /**
+   * D-375 (review): how the variant's own clause and its fallbacks combine. "ordered" (default): each fallback acts on
+   * the homes the earlier clauses leave (E-084). "larger_uplift": every clause reaches its own share of homes
+   * independently, and a home that several clauses reach is credited the largest uplift among them, draw by draw
+   * (E[max] over independent reach: clauses sorted by uplift, clause k credited c_k × Π(1 − c_j) over the clauses with a
+   * larger uplift). No home is counted twice; the total is at least each clause alone.
+   */
+  combine?: "ordered" | "larger_uplift";
+  /** D-375 (review): this clause is the prior law the others are measured against (its alone total is reported). */
+  priorLaw?: boolean;
 }
 
 /** Days per month (365.25 / 12). */
@@ -123,16 +136,18 @@ export const APPROVAL_CLOCK_VARIANTS: Record<ApprovalClockVariant, ApprovalClock
   // single-family residential improvement (Sec. 2(c)) is deemed approved if no written decision comes within 60 days;
   // statewide. Alone, a what-if of the 2025 law before SB 418; Kansas's law line is ks_sb418_hb2088.
   ks_hb2088: KS_HB2088,
-  // D-375: Kansas's two clock laws as one line, without double counting: SB 418's 30-day by-right deemed approval on its
-  // share; of the rest, SB 418 New Sec. 2's opt-in review (30 + 15 days) on the opt-in share; of what is left, HB 2088's
-  // 60-day deemed approval. Where two clauses reach a permit the shorter clock is the one modelled (which governs is a
-  // question for counsel). With HB 2088 removed this is ks_sb418 exactly.
+  // D-375 (review reading of the two acts): HB 2088 (2025, prior law) gives every single-family building permit a 60-day
+  // deemed approval; SB 418 adds a 30-day deemed approval for by-right applications on its share; SB 418 New Sec. 2 is a
+  // reviewer-substitution option in subdivisions that opt in, not a decision clock, so it takes no homes from HB 2088.
+  // Each clause reaches its own share independently and a home several reach is credited the larger uplift, draw by draw.
+  // Which act governs a permit both reach is a question for counsel.
   ks_sb418_hb2088: {
-    label: "Kansas SB 418 (2026) and HB 2088 (2025): SB 418 New Sec. 1(c)(2) 30-day deemed approval of by-right applications; on the rest, SB 418 New Sec. 2 opt-in third-party review (30 + 15 days); on what is left, HB 2088's 60-day deemed approval of single-family building permits; the shorter clock where two reach a permit",
+    label: "Kansas HB 2088 (2025) and SB 418 (2026): HB 2088's 60-day deemed approval of every single-family building permit; SB 418 New Sec. 1(c)(2)'s 30-day deemed approval of by-right applications on its share; SB 418 New Sec. 2's opt-in third-party review where a subdivision opts in; each home credited the larger uplift of the clauses that reach it",
     register: ["KS-SB418-2026", "KS-HB2088-2025"], proposal: false, remedy: "deemed_approval", stage: "building_permit",
     clockDays: 30, addThirdPartyMonths: false, coverage: "ks_by_right",
     clause: "SB 418 New Sec. 1(c)(2) deemed approval (by-right applications, 30 days)",
-    fallbacks: [KS_SB418_SEC2, { ...KS_HB2088, clause: "HB 2088 Sec. 3(b) deemed approval (single-family building permits, 60 days)" }],
+    combine: "larger_uplift",
+    fallbacks: [{ ...KS_HB2088, clause: "HB 2088 Sec. 3(b) deemed approval (single-family building permits, 60 days; prior law)", priorLaw: true }, KS_SB418_SEC2],
   },
   ga_sb447: {
     label: "Georgia SB 447 (2026): land-disturbance permits decided within 45 days or the fee is refunded (plus mandamus); no deemed approval; the 2-business-day private-provider inspection rule is not encoded",
@@ -240,6 +255,8 @@ export function runApprovalClock(args: {
    *  state-total draws, in order, and the own clause's state-total draws. */
   fallbacks?: { effect: ClockEffect; uplift: Range[]; coverage: Range[]; stateTotalDraws: Float64Array }[];
   ownStateTotalDraws?: Float64Array;
+  /** combine "larger_uplift" with a priorLaw clause (D-375): that clause alone, state-total draws (its coverage × uplift). */
+  priorLawStateTotalDraws?: Float64Array;
 } {
   const { counties, years, draws: D, params } = args;
   const terms = args.terms ?? APPROVAL_CLOCK_VARIANTS[args.variant];
@@ -262,6 +279,12 @@ export function runApprovalClock(args: {
   const coverF = fbs.map(() => counties.map(() => new Float64Array(D)));
   const ownTotal = new Float64Array(D), fbTotal = fbs.map(() => new Float64Array(D));
   const part = new Float64Array(fbs.length);
+  const maxMode = terms.combine === "larger_uplift";
+  if (maxMode && !fbs.length) throw new Error("approval clock: larger_uplift needs at least two clauses");
+  const priorK = fbs.findIndex((f) => f.priorLaw);
+  const priorTotal = new Float64Array(D);
+  const cs = new Float64Array(fbs.length + 1), us = new Float64Array(fbs.length + 1), credited = new Float64Array(fbs.length + 1);
+  const order = Array.from({ length: fbs.length + 1 }, (_, k) => k);
   const countyYear = counties.map((c, i) => {
     const yd = years.map(() => new Float64Array(D));
     for (let d = 0; d < D; d++) {
@@ -269,14 +292,29 @@ export function runApprovalClock(args: {
       cover[i]![d] = Math.min(1, Math.max(0, clockCoverage(terms, c, params, d)));
       // E-084, D-375: each fallback reaches its share of the homes the own clause and the earlier fallbacks leave
       // (independent reach): part k = left × c_k × u_k, then left × (1 − c_k) is left for the next.
-      const own = cover[i]![d]! * uplift[i]![d]!;
+      let own = cover[i]![d]! * uplift[i]![d]!;
       let left = 1 - cover[i]![d]!, other = 0;
-      for (let k = 0; k < fbs.length; k++) {
-        upliftF[k]![i]![d] = upliftOf(effF[k]!, d);
-        coverF[k]![i]![d] = Math.min(1, Math.max(0, clockCoverage(fbs[k]!, c, params, d)));
-        part[k] = left * coverF[k]![i]![d]! * upliftF[k]![i]![d]!;
-        other = k === 0 ? part[k]! : other + part[k]!;
-        left = left * (1 - coverF[k]![i]![d]!);
+      if (!maxMode) {
+        for (let k = 0; k < fbs.length; k++) {
+          upliftF[k]![i]![d] = upliftOf(effF[k]!, d);
+          coverF[k]![i]![d] = Math.min(1, Math.max(0, clockCoverage(fbs[k]!, c, params, d)));
+          part[k] = left * coverF[k]![i]![d]! * upliftF[k]![i]![d]!;
+          other = k === 0 ? part[k]! : other + part[k]!;
+          left = left * (1 - coverF[k]![i]![d]!);
+        }
+      } else {
+        // D-375 (review): independent reach, each home credited the largest uplift among the clauses reaching it.
+        cs[0] = cover[i]![d]!; us[0] = uplift[i]![d]!;
+        for (let k = 0; k < fbs.length; k++) {
+          upliftF[k]![i]![d] = upliftOf(effF[k]!, d);
+          coverF[k]![i]![d] = Math.min(1, Math.max(0, clockCoverage(fbs[k]!, c, params, d)));
+          cs[k + 1] = coverF[k]![i]![d]!; us[k + 1] = upliftF[k]![i]![d]!;
+        }
+        order.sort((a, b) => us[b]! - us[a]! || a - b);
+        let none = 1;
+        for (const k of order) { credited[k] = none * cs[k]! * us[k]!; none = none * (1 - cs[k]!); }
+        own = credited[0]!;
+        for (let k = 0; k < fbs.length; k++) { part[k] = credited[k + 1]!; other = k === 0 ? part[k]! : other + part[k]!; }
       }
       for (let h = 0; h < years.length; h++) {
         if (!fbs.length) {
@@ -289,6 +327,7 @@ export function runApprovalClock(args: {
         yd[h]![d] = common * (own + other);
         ownTotal[d] = ownTotal[d]! + common * own;
         for (let k = 0; k < fbs.length; k++) fbTotal[k]![d] = fbTotal[k]![d]! + common * part[k]!;
+        if (maxMode && priorK >= 0) priorTotal[d] = priorTotal[d]! + common * coverF[priorK]![i]![d]! * upliftF[priorK]![i]![d]!;
       }
     }
     return yd;
@@ -297,6 +336,7 @@ export function runApprovalClock(args: {
   return {
     ...summarize(`approval_clock_${args.variant}`, years, counties, countyYear, D, notes), effect: eff, uplift: uplift.map(range), upliftDraws: uplift, coverage: cover.map(range),
     ...(fbs.length ? { fallbacks: fbs.map((_, k) => ({ effect: effF[k]!, uplift: upliftF[k]!.map(range), coverage: coverF[k]!.map(range), stateTotalDraws: fbTotal[k]! })), ownStateTotalDraws: ownTotal } : {}),
+    ...(maxMode && priorK >= 0 ? { priorLawStateTotalDraws: priorTotal } : {}),
   };
 }
 

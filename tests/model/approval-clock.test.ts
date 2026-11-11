@@ -201,38 +201,56 @@ test("KS SB 418 (E-084): deemed approval on the by-right, permit-stage share; op
   for (const id of ["ac_ks_by_right_excluded_share", "ac_ks_deemed_permit_stage_share"]) assert.equal(file.parameters.find((q) => q.id === id)?.evidence, "judgment");
 });
 
-test("D-375 KS HB 2088 and the Kansas law line: ordered clauses, shares bounded, no double counting, HB 2088 off gives SB 418 exactly", () => {
-  const h = APPROVAL_CLOCK_VARIANTS.ks_hb2088, k = APPROVAL_CLOCK_VARIANTS.ks_sb418_hb2088, s = APPROVAL_CLOCK_VARIANTS.ks_sb418;
+test("D-375 KS HB 2088 and the Kansas law line: larger uplift per home, at least each act alone, parts add up, varied inputs", () => {
+  const h = APPROVAL_CLOCK_VARIANTS.ks_hb2088, k = APPROVAL_CLOCK_VARIANTS.ks_sb418_hb2088;
   assert.deepEqual([h.remedy, h.clockDays, h.coverage, h.stage], ["deemed_approval", 60, "ks_single_family_permits", "building_permit"]);
   assert.deepEqual(h.register, ["KS-HB2088-2025"]);
   assert.deepEqual(k.register, ["KS-SB418-2026", "KS-HB2088-2025"]);
-  // Clauses in order of clock length (the shorter clock is taken where two reach a permit): 30, 45, 60 days.
-  assert.deepEqual([k.clockDays, ...k.fallbacks!.map((f) => f.clockDays)], [30, 45, 60]);
-  assert.deepEqual([k.coverage, ...k.fallbacks!.map((f) => f.coverage)], ["ks_by_right", "ks_opt_in", "ks_single_family_permits"]);
-  const p = params(), c = county(), g = (id: string, d: number) => p.get(id)![d]!;
-  const r = run("ks_sb418_hb2088", [c], p), r0 = run("ks_sb418", [c], p);
-  for (let d = 0; d < D; d++) {
-    // Shares: own c1, then (1 − c1) c2, then (1 − c1)(1 − c2) c3; each in [0, 1] and summing to at most 1.
-    const c1 = (1 - g("ac_ks_by_right_excluded_share", d)) * g("ac_ks_deemed_permit_stage_share", d), c2 = 0.2, c3 = 1;
-    const shares = [c1, (1 - c1) * c2, (1 - c1) * (1 - c2) * c3];
-    assert.ok(shares.every((x) => x >= 0 && x <= 1) && shares.reduce((a, b) => a + b, 0) <= 1 + 1e-12, `draw ${d}`);
-    // No double counting: the parts add to the total, draw by draw.
-    const parts = r.ownStateTotalDraws![d]! + r.fallbacks!.reduce((a, f) => a + f.stateTotalDraws[d]!, 0);
-    assert.ok(Math.abs(parts - r.stateTotalDraws[d]!) <= 1e-9 * Math.max(1, r.stateTotalDraws[d]!));
-    // SB 418's own and New Sec. 2 parts are exactly the ks_sb418 run's; HB 2088 only adds (raises or holds), never lowers.
-    assert.equal(r.ownStateTotalDraws![d]!, r0.ownStateTotalDraws![d]!);
-    assert.equal(r.fallbacks![0]!.stateTotalDraws[d]!, r0.fallbacks![0]!.stateTotalDraws[d]!);
-    assert.ok(r.fallbacks![1]!.stateTotalDraws[d]! >= 0 && r.stateTotalDraws[d]! >= r0.stateTotalDraws[d]!, `draw ${d}`);
-    // A combined line never exceeds every home taking the best clause's uplift (bounded by the 1-unit homes reached).
-    for (let y = 0; y < years.length; y++) assert.ok(r.countyYearDraws![0]![y]![d]! <= 1000 * (1 - c.shareMultiUnit) * Math.max(r.uplift[0]!.p90, ...r.fallbacks!.map((f) => f.uplift[0]!.p90)) + 1e-9);
+  assert.equal(k.combine, "larger_uplift");
+  assert.deepEqual([k.coverage, ...k.fallbacks!.map((f) => f.coverage)], ["ks_by_right", "ks_single_family_permits", "ks_opt_in"]);
+  assert.deepEqual(k.fallbacks!.map((f) => !!f.priorLaw), [true, false]);
+  // Varied inputs: a seeded generator draws every share, cut, certainty, duration and spread anew in each trial.
+  let seed = 375;
+  const rnd = (lo: number, hi: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return lo + (hi - lo) * (seed / 2147483648); };
+  const vec = (lo: number, hi: number) => Array.from({ length: D }, () => rnd(lo, hi));
+  for (let trial = 0; trial < 25; trial++) {
+    const p = params({ ac_ks_by_right_excluded_share: vec(0, 1), ac_ks_deemed_permit_stage_share: vec(0, 1), ac_ks_opt_in_share: vec(0, 1),
+      ac_time_cut_deemed: vec(0, 1), ac_time_cut_third_party: vec(0, 1), ac_certainty_deemed: vec(0, 1), ac_certainty_third_party: vec(0, 1),
+      ac_permit_months_now: vec(0.5, 8), ac_permit_months_log_sd: vec(0.3, 2.5), ac_permit_risk_share: vec(0, 0.2), ac_third_party_review_months: vec(0, 2),
+      yield_dispersion: vec(0.3, 2), share_penciling_now: vec(0.1, 0.9) });
+    const c = county({ shareMultiUnit: rnd(0, 0.6) });
+    const r = run("ks_sb418_hb2088", [c], p), s418 = run("ks_sb418", [c], p), hb = run("ks_hb2088", [c], p);
+    // Independent brute force: every subset of the three clauses that can reach a home, its probability, and the largest
+    // uplift in it, from each clause's own one-clause run (coverage × uplift; coverage from the parameters).
+    const one = (t: typeof h) => run("ks_hb2088", [c], p, { ...t, fallbacks: undefined, combine: undefined, coverage: "ks_single_family_permits" });
+    const uOwn = one(k), uHb = one(k.fallbacks![0]!), uSec2 = one(k.fallbacks![1]!);
+    const g = (id: string, d: number) => p.get(id)![d]!;
+    for (let d = 0; d < D; d++) {
+      const cs = [(1 - g("ac_ks_by_right_excluded_share", d)) * g("ac_ks_deemed_permit_stage_share", d), 1, g("ac_ks_opt_in_share", d)];
+      const base = (x: typeof r) => x.stateTotalDraws[d]!;  // with coverage 1, a one-clause run's total is the clause's uplift on every home
+      const us = [base(uOwn), base(uHb), base(uSec2)];
+      let want = 0, shareSum = 0;
+      for (let m = 1; m < 8; m++) {
+        let pr = 1, best = 0;
+        for (let j = 0; j < 3; j++) { const inS = (m >> j) & 1; pr *= inS ? cs[j]! : 1 - cs[j]!; if (inS) best = Math.max(best, us[j]!); }
+        want += pr * best; shareSum += pr;
+      }
+      assert.ok(shareSum >= 0 && shareSum <= 1 + 1e-12, `trial ${trial} draw ${d}: shares ${shareSum}`);
+      const tol = 1e-9 * Math.max(1, want);
+      assert.ok(Math.abs(r.stateTotalDraws[d]! - want) <= tol, `trial ${trial} draw ${d}: ${r.stateTotalDraws[d]} vs brute force ${want}`);
+      // At least each act alone, draw by draw.
+      assert.ok(r.stateTotalDraws[d]! >= Math.max(s418.stateTotalDraws[d]!, hb.stateTotalDraws[d]!) - tol, `trial ${trial} draw ${d}: below an act alone`);
+      // Parts (homes credited to each clause) add to the total; HB 2088's credited part is at most HB 2088 alone.
+      const parts = r.ownStateTotalDraws![d]! + r.fallbacks!.reduce((a, f) => a + f.stateTotalDraws[d]!, 0);
+      assert.ok(Math.abs(parts - r.stateTotalDraws[d]!) <= tol, `trial ${trial} draw ${d}: parts`);
+      assert.ok(r.fallbacks![0]!.stateTotalDraws[d]! <= hb.stateTotalDraws[d]! + tol, `trial ${trial} draw ${d}: HB 2088 part above HB 2088 alone`);
+      // The prior-law total reported beside the line is HB 2088 alone.
+      assert.ok(Math.abs(r.priorLawStateTotalDraws![d]! - hb.stateTotalDraws[d]!) <= tol, `trial ${trial} draw ${d}: prior law`);
+      assert.ok(r.ownStateTotalDraws![d]! >= 0 && r.fallbacks!.every((f) => f.stateTotalDraws[d]! >= 0));
+    }
   }
-  // HB 2088 switched off (its clause removed) reproduces ks_sb418 bit for bit, every county, year and draw.
-  const off = run("ks_sb418_hb2088", [c], p, { ...k, fallbacks: k.fallbacks!.slice(0, 1) });
-  assert.deepEqual(off.countyYearDraws, r0.countyYearDraws);
-  assert.deepEqual(s.fallbacks, off.fallbacks ? [k.fallbacks![0]] : undefined);
-  // HB 2088 alone reaches every single-family building permit (coverage 1); the combined line reaches no fewer homes.
-  const alone = run("ks_hb2088", [c], p);
-  assert.equal(alone.coverage[0]!.p50, 1);
-  // A fallback with fallbacks of its own is refused (the list is flat and ordered).
-  assert.throws(() => run("ks_sb418_hb2088", [c], p, { ...k, fallbacks: [{ ...h, fallbacks: [h] }] }), /no fallbacks of its own/);
+  // HB 2088 alone reaches every single-family building permit (coverage 1).
+  assert.equal(run("ks_hb2088", [county()]).coverage[0]!.p50, 1);
+  // A fallback with fallbacks of its own is refused (the list is flat).
+  assert.throws(() => run("ks_sb418_hb2088", [county()], params(), { ...k, fallbacks: [{ ...h, fallbacks: [h] }] }), /no fallbacks of its own/);
 });

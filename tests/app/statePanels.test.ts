@@ -78,15 +78,17 @@ test("every data panel row says what is available, used, missing and how it was 
 
 test("laws: Kansas SB 418 and HB 2088 (D-375) as their own lines, never added to the path; states without a law say not available", () => {
   const ks = panel("KS");
-  assert.equal(ks.laws.length, 3);
+  assert.equal(ks.laws.length, 4);
   for (const l of ks.laws) { assert.equal(l.effect?.run, "law"); assert.match(l.in_trend, /never added to the path/); }
   assert.ok(ks.runs.law, "the law run is recorded");
   assert.match(String(ks.runs.law.command), /--approval-clock ks_sb418_hb2088/);
-  // HB 2088's line is its part of the permit clock line (clause 3 of 3), never more than the whole line.
-  const hb = ks.laws.find((l) => l.law.startsWith("HB 2088 "))!, clocks = ks.laws[1]!;
-  assert.equal(hb.effect!.ptr, "/approval_clock_scenario/clauses/2/five_year_total");
-  assert.ok(hb.effect!.q[1] <= clocks.effect!.q[1]);
-  assert.match(hb.in_trend, /question for counsel/);
+  // The clocks line names both acts; HB 2088 alone (prior law) and SB 418's increment over it are parts, each at most the line.
+  const both = ks.laws[1]!, hb = ks.laws.find((l) => l.law.startsWith("HB 2088 ("))!, inc = ks.laws[3]!;
+  assert.match(both.law, /HB 2088 .* and SB 418/);
+  assert.match(both.in_trend, /HB 2088/); assert.match(both.in_trend, /SB 418/); assert.match(both.in_trend, /date not retrieved/);
+  assert.equal(hb.effect!.ptr, "/approval_clock_scenario/prior_law_alone/five_year_total");
+  assert.equal(inc.effect!.ptr, "/approval_clock_scenario/increment_over_prior_law/five_year_total");
+  assert.ok(hb.effect!.q[1] <= both.effect!.q[1] && inc.effect!.q[1] <= both.effect!.q[1] && inc.effect!.q[0] >= 0);
   for (const s of ["IN", "OK"]) { assert.equal(panel(s).laws.length, 0); assert.match(panel(s).laws_note, /not available/); }
   const nh = panel("NH");
   assert.ok(nh.laws.some((l) => l.effect === null && /not available/.test(l.in_trend)), "a register law with no stored run reads not available");
