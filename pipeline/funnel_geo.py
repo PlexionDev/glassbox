@@ -477,8 +477,37 @@ class Base:
         the tract's in-radius share)."""
         if not hasattr(self, "_sl"):
             b = self._block_station().filter((pl.col("station") > 0) & (pl.col("hu") > 0))
-            self._sl = b.with_columns((pl.col("aland_m2") * 10.7639104 / pl.col("hu")).alias("lot_sqft"), (pl.col("hu") * pl.col("station")).alias("wt"))
+            b = b.with_columns((pl.col("aland_m2") * 10.7639104 / pl.col("hu")).alias("lot_sqft"), (pl.col("hu") * pl.col("station")).alias("wt"))
+            # D-391 rule (reason: station blocks' land per home includes non-residential land): a block above the 95th
+            # percentile of its county's parcel-based single-family lot sizes (its density class's parcel lot-size bins)
+            # is non-residential-dominated and leaves the TOD lot bins; its homes stay in station-area homes (B1)
+            p95 = {c: class_lot_p95_sqft(v["density_class"]) for c, v in self.l0["counties"].items()}
+            b = b.with_columns(pl.col("county").replace_strict(p95, return_dtype=pl.Float64).alias("p95_sqft"))
+            self._sl_all = b
+            self._sl = b.filter(pl.col("lot_sqft") <= pl.col("p95_sqft"))
         return self._sl
+
+    def tod_dropped_blocks(self) -> dict[str, dict]:
+        self._station_lots()
+        d = self._sl_all.filter(pl.col("lot_sqft") > pl.col("p95_sqft")).group_by("county").agg(pl.len().alias("blocks"), pl.col("hu").sum().alias("homes"), (pl.col("hu") * pl.col("station")).sum().alias("station_homes"))
+        t = self._sl_all.group_by("county").agg(pl.len().alias("blocks_all"), (pl.col("hu") * pl.col("station")).sum().alias("station_homes_all"))
+        tot = {r["county"]: r for r in t.iter_rows(named=True)}
+        return {r["county"]: {"blocks": r["blocks"], "of_blocks": tot[r["county"]]["blocks_all"], "station_homes": round(r["station_homes"]), "of_station_homes": round(tot[r["county"]]["station_homes_all"]),
+                              "p95_sqft": round(self._sl_all.filter(pl.col("county") == r["county"])["p95_sqft"][0])} for r in d.iter_rows(named=True)}
+
+    def tod_median_homes_per_lot(self) -> dict[tuple[str, str], int]:
+        """B6b: each area's weighted median of 4-story homes per lot over its kept station lots of at least 0.115 acre."""
+        sl = self._station_lots().filter(pl.col("lot_sqft") >= 0.115 * 43560.0)
+        sl = sl.with_columns(pl.Series([homes_on_lot_central(x) for x in sl["lot_sqft"].to_list()]).alias("homes"))
+        def wmed(df):
+            d = df.sort("homes")
+            c = d["wt"].cum_sum()
+            return int(d["homes"][int((c >= c[-1] / 2).arg_max())])
+        out = {("state", "42"): wmed(sl)}
+        for kind, col in (("county", "county"), ("municipality", "geoid"), ("house", "sldl_district"), ("senate", "sldu_district")):
+            for (k,), grp in sl.group_by([col]):
+                out[(kind, k)] = wmed(grp)
+        return out
 
     def part_station_bins(self) -> dict[str, dict]:
         """Each county's station-area lot bins (class-bin edges) from its in-radius blocks, or the urban class bins where
@@ -599,6 +628,22 @@ def room_central(density: float, pre1940: float) -> float:
     b = (list(_ROOM_COEF) + [0.0, 0.0])[:3]
     z = b[0] + b[1] * math.log(max(density, 1e-6)) + b[2] * pre1940
     return 1 / (1 + math.exp(-z))
+
+
+def class_lot_p95_sqft(cls: str) -> float:
+    """The 95th percentile lot size of a density class's parcel lot-size bins (lot_fit.yaml lf_bin_share_<class>),
+    log-uniform within the bin (the smallest bin from 1,000 sq ft, the largest to 100 acres, as lotFit.ts)."""
+    import yaml
+    v = {q["id"]: q["value"] for q in yaml.safe_load((ROOT / "assumptions/levers/lot_fit.yaml").read_text())["parameters"]}
+    edges = [("lt_0115", 1000 / 43560, 0.115), ("b0115_025", 0.115, 0.25), ("b025_1", 0.25, 1.0), ("b1_10", 1.0, 10.0), ("ge_10", 10.0, 100.0)]
+    sh = [v[f"lf_bin_share_{cls}_{k}"] for k, _, _ in edges]
+    tot, cum = sum(sh), 0.0
+    for (k, lo, hi), x in zip(edges, sh):
+        if cum + x >= 0.95 * tot:
+            f = (0.95 * tot - cum) / x
+            return math.exp(math.log(lo) + f * (math.log(hi) - math.log(lo))) * 43560
+        cum += x
+    return 100 * 43560.0
 
 
 @__import__("functools").lru_cache(maxsize=1)
@@ -1058,7 +1103,7 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
                 row["applies"] = False
                 row["why_not_applied"] = WHY_NOT["q7"]
             steps[st] = row
-        lot_src = ptrs(counties, f"outputs/funnel_geo/runs/hb2186/run_42.json#/eligible_lots/counties/{{i}} (run {lot_run['run_id']})") + " x data/frozen/census_cousub_reach/cousub_reach_pa.csv x outputs/funnel_geo/reach_muni.json" + ("; x the single-family-only zoned share" if bill in ("HB 2185", "middle") else "") + ("; x the station-area share (outputs/funnel_geo/tod_shares.json, model/src/tod.ts stationAreas); assumed: 4 stories near transit; the benchmark names no height; homes per lot on station-area lot bins (land per home in the in-radius blocks)" + ("; lot bins: the urban class's (fewer than 20 station blocks with housing in the county)" if any(base.part_station_bins().get(c, {}).get("fallback") for c in counties) else "") if bill == "tod" else "")
+        lot_src = ptrs(counties, f"outputs/funnel_geo/runs/hb2186/run_42.json#/eligible_lots/counties/{{i}} (run {lot_run['run_id']})") + " x data/frozen/census_cousub_reach/cousub_reach_pa.csv x outputs/funnel_geo/reach_muni.json" + ("; x the single-family-only zoned share" if bill in ("HB 2185", "middle") else "") + ("; x the station-area share (outputs/funnel_geo/tod_shares.json, model/src/tod.ts stationAreas); assumed: 4 stories near transit; the benchmark names no height; homes per lot on station-area lot bins (land per home in the in-radius blocks, blocks above the county's 95th-percentile parcel lot left out as non-residential); Lot sizes near stations are estimated from census land per home, which includes streets and other land, so lots may read larger than they are and this figure may run high" + ("; lot bins: the urban class's (fewer than 20 station blocks with housing in the county)" if any(base.part_station_bins().get(c, {}).get("fallback") for c in counties) else "") if bill == "tod" else "")
         out["unlocked"] = lh(r["unlocked"], f"{lot_src}; homes added (homes_gross includes the existing house); lots {LOTS_NOTE}")
         out["fits"] = {**lh(r["fits"], f"{lot_src}; then the six steps below, county rates; homes added (homes_gross includes the existing house)"), "steps": steps}
         lbk = likely(level, aid, bill, r)
@@ -1135,6 +1180,7 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
     }
     meta["likely_built_above_fits"] = lb_above
     psb = base.part_station_bins()
+    meta["tod_blocks_dropped"] = base.tod_dropped_blocks()
     meta["tod_lot_bins"] = {"counties_with_station_area": len(psb), "fallback_to_urban_class": sum(1 for v in psb.values() if v["fallback"]), "min_blocks": TOD_MIN_BLOCKS}
     meta["runs_read"] = {"lot_base_and_hb2186": lot_run["run_id"], **{BILL_ID[b]: bill_runs[b] for b in BILLS}, "workspace_cites": {k: ws["runs"][k]["run_id"] for k in ("hb2186", "sb1346", "hb2185")}}
     (OUT_DIR / "funnel_geo_meta.json").write_text(json.dumps(meta, indent=1) + "\n")
