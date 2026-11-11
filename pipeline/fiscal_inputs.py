@@ -161,6 +161,30 @@ def acs_county(fips: str) -> tuple[dict, list[dict]]:
     return dict(out), recs
 
 
+def income_basis(fips: str) -> tuple[dict, list[dict]]:
+    """After D-402: each county's median household income (B19013) and married-couple share of households (B11001), the
+    household an income tax with brackets is worked out for (pipeline/fiscal.py)."""
+    out: dict[str, dict] = defaultdict(dict)
+    recs = []
+    for t, cols in (("b19013", ("B19013_E001",)), ("b11001", ("B11001_E001", "B11001_E003"))):
+        name = f"acsdt5y2024-{t}.dat"
+        recs.append(file_record("fiscal_acs5_values", name))
+        with (RAW / "fiscal_acs5_values" / name).open() as f:
+            r = csv.reader(f, delimiter="|")
+            head = next(r)
+            idx = [head.index(c) for c in cols]
+            for row in r:
+                if row[0].startswith(f"0500000US{fips}"):
+                    v = [row[i] for i in idx]
+                    if any(x in ("", "null") or x.startswith("-") for x in v):
+                        continue
+                    if t == "b19013":
+                        out[row[0][-5:]]["median_household_income"] = float(v[0])
+                    elif float(v[0]) > 0:
+                        out[row[0][-5:]]["married_couple_share"] = round(float(v[1]) / float(v[0]), 4)
+    return {"source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)", "counties": dict(out)}, recs
+
+
 # ------------------------------------------------------------------------------------------------------------ BPS
 BPS_GROUPS = {"sf": (6, 7, 8), "u2": (9, 10, 11), "u34": (12, 13, 14), "u5": (15, 16, 17)}  # (bldgs, units, value) columns
 
@@ -413,9 +437,10 @@ def rates(fips: str) -> tuple[dict | None, list[dict]]:
         return texts[page]
     out = {"rates": {}, "local_sales_tax": {}, "local_transfer_tax_split": spec.get("local_transfer_tax_split")}
     for k, r in spec["rates"].items():
-        if r["must_contain"] not in text(r["page"]):
-            raise InputError(f"{k}: page {r['page']} no longer says {r['must_contain']!r}")
-        out["rates"][k] = {x: r[x] for x in ("value", "label", "source", "citation") if x in r} | ({"note": r["note"]} if r.get("note") else {})
+        for mc in (r["must_contain"] if isinstance(r["must_contain"], list) else [r["must_contain"]]):
+            if mc not in text(r["page"]):
+                raise InputError(f"{k}: page {r['page']} no longer says {mc!r}")
+        out["rates"][k] = {x: r[x] for x in ("value", "label", "source", "citation", "brackets", "standard_deduction", "exemption", "income_basis", "why_estimated") if x in r} | ({"note": r["note"]} if r.get("note") else {})
     for g, r in (spec.get("local_sales_tax") or {}).items():
         if r["must_contain"] not in text(spec["local_sales_tax_page"]):
             raise InputError(f"local sales tax {g}: page no longer says {r['must_contain']!r}")
@@ -525,6 +550,10 @@ def main() -> int:
             print(f"fiscal inputs: {e}", file=sys.stderr)
             return 1
         out["rates"] = rt
+        if rt and any("brackets" in r for r in rt["rates"].values()):
+            ib, ib_recs = income_basis(a.state)
+            out["income_basis"] = ib
+            rt_recs = rt_recs + ib_recs
         out["rates_not_available"] = None if rt else "not available: no published rates recorded for this state in pipeline/fiscal_rates.yaml"
         src = {r.get("source") for r in rt_recs}
         out["files"] = [f for f in out.get("files", []) if f.get("source") not in src] + rt_recs

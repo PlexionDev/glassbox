@@ -298,6 +298,31 @@ class Inputs:
         r = self.rates.get(k)
         return r["value"] if r else None
 
+    def pit(self, g: str) -> float | None:
+        """The income tax rate on construction wages in county g: the flat rate, or, for a tax with brackets (Kansas,
+        after D-402), the effective rate of the county's median household: married couples filing jointly at the
+        married-couple share, other households singly, standard deduction and exemption allowance, no dependents."""
+        r = self.rates.get("personal_income_tax")
+        if not r:
+            return None
+        if "brackets" not in r:
+            return r["value"]
+        c = ((self.d.get("income_basis") or {}).get("counties") or {}).get(g) or {}
+        y, m = c.get("median_household_income"), c.get("married_couple_share")
+        if not y or m is None:
+            return None
+
+        def eff(status: str) -> float:
+            taxable = max(0.0, y - r["standard_deduction"][status] - r["exemption"][status])
+            tax, lo = 0.0, 0.0
+            for hi, rate in r["brackets"][status]:
+                top = taxable if hi is None else min(taxable, hi)
+                if top > lo:
+                    tax += (top - lo) * rate
+                lo = hi if hi is not None else lo
+            return tax / y
+        return m * eff("joint") + (1 - m) * eff("single")
+
 
 def load_assumptions(root: Path = ROOT) -> dict:
     return yaml.safe_load((root / "pipeline/fiscal_assumptions.yaml").read_text())
@@ -441,7 +466,7 @@ def per_home(inp: Inputs, g: str, p: dict, mix: dict, fee_mode: str, fee_cut: di
     o = {**MAIN, **(opts or {})}
     out = zero()
     pums, econ = inp.pums or {}, inp.econ or {}
-    sales, pit = inp.rate("sales_use_tax_state"), inp.rate("personal_income_tax")
+    sales, pit = inp.rate("sales_use_tax_state"), inp.pit(g)
     rtt_s, rtt_l = inp.rate("realty_transfer_tax_state"), inp.rate("realty_transfer_tax_local")
     local = inp.local_sales.get(g)
 
@@ -800,7 +825,9 @@ def parameter_table(inp: Inputs) -> list[dict]:
     d = inp.d
     rows = []
     for k, r in (inp.rates or {}).items():
-        rows.append({"id": k, "label": r["label"], "value": r["value"], "source": r["source"], "citation": r.get("citation"), **({"note": r["note"]} if r.get("note") else {})})
+        rows.append({"id": k, "label": r["label"], "value": r["value"] if r.get("value") is not None else {x: r[x] for x in ("brackets", "standard_deduction", "exemption") if x in r},
+                     "source": r["source"], "citation": r.get("citation"), **({"note": r["note"]} if r.get("note") else {}),
+                     **({"why": r["why_estimated"]} if r.get("why_estimated") else {}), **({"income_basis": r["income_basis"]} if r.get("income_basis") else {})})
     for g, r in inp.local_sales.items():
         rows.append({"id": f"local_sales_tax_{g}", "label": r["label"], "value": r["value"], "level": r["level"], "source": r["source"]})
     if inp.rtt_split:

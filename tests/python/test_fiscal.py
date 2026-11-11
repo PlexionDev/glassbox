@@ -345,7 +345,7 @@ def _numbers_sha(out: dict) -> str:
 OLD_NUMBERS_SHA = {
     "42": "9e5ac7f3cf056f3127fc3ef1cbb471a20e46c97c45dc458514a9223b2a357a41",
     "18": "a49feab281f14210f1f0ea04c1cd77d56c13389a1bb4412febf32c9c7cbe57b5",
-    "20": "eb8a9c65a77d176e4e2ac615f723cb896a11b739275eb3dc6a32fecc6f3623d6",  # item 15 after D-396: Kansas sales and income tax rates recorded (was bda89351...),
+    "20": "77e930d804573a4edc74d1fa48ad095c99f4de548f61c8bcbfa875fa65ef9691",  # item 15 after D-396 and the bracket follow-up: Kansas rates recorded (was bda89351...)
 }
 
 
@@ -377,7 +377,7 @@ NUMBERS_SHA_C66453E4 = {  # Pennsylvania re-pinned at the D-363 regeneration (it
     # sales and income tax rates (item 15: was d12dbd82...)
     "42": "ac87d5ce350f8f7a720594cec2705e70fee2840b0b9bccbc0faed303eb0b55e3",  # district blocks in their own files (validation/fiscal/districts_42)
     "18": "a2262c39868ba5c396cbb8b8bd22d273084e282d594561623702bf5ad3ba3910",
-    "20": "4601c9218e5a8c288f16fa3e573ea8fb4916a98074805ff66134a263043b9273",
+    "20": "72be821e065ef7164a785b16d4323a0785d7cdb1c10808469f30c40b975d52ed",  # Kansas income tax by both brackets (after D-402; was 4601c921...)
 }
 
 

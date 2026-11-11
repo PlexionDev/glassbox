@@ -55,13 +55,21 @@ states:
     # Kansas levies no state real estate transfer tax, and local sales tax rates are not read, so those lines are left out
     rates:
       personal_income_tax:
-        value: 0.0558
+        # both statutory brackets (after D-402, coordinator): the effective rate for each county is worked out in
+        # pipeline/fiscal.py from the county's median household income (ACS B19013) and married-couple share (B11001)
+        value: null
         label: estimated
-        source: fiscal_ks_tax_rates (Kansas Department of Revenue, 2025 Individual Income Tax booklet, Tax Computation Worksheet)
+        why_estimated: The brackets, standard deductions and exemptions are statutory; the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages.
+        source: fiscal_ks_tax_rates (Kansas Department of Revenue, 2025 Individual Income Tax booklet, Tax Computation Worksheet, standard deduction and exemption allowance)
         page: ip25.pdf
-        must_contain: "$23,001 and over $ 5.58% (.0558)"
-        citation: K.S.A. 79-32,110
-        note: Kansas taxes income at 5.2 percent up to $23,000 of taxable income (single filers; $46,000 joint) and 5.58 percent above; the upper rate is used for construction wages, so the line leans high for workers below the threshold.
+        must_contain: ["$23,001 and over $ 5.58% (.0558)", "$46,001 and over $ 5.58% (.0558)", "$ 5.2% (.052)", "Single........................................... $3,605", "Married Filing Joint ...................... $8,240", "the exemption allowance is $18,320", "the exemption allowance is $9,160"]
+        citation: K.S.A. 79-32,110 (rates and brackets); standard deduction and exemption allowance as stated in the 2025 Kansas Individual Income Tax booklet (ip25)
+        brackets:
+          single: [[23000, 0.052], [null, 0.0558]]
+          joint: [[46000, 0.052], [null, 0.0558]]
+        standard_deduction: {single: 3605, joint: 8240}
+        exemption: {single: 9160, joint: 18320}
+        income_basis: ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county
       sales_use_tax_state:
         value: 0.065
         label: measured

@@ -30,6 +30,7 @@ ACS = f"{W2}/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/
 PUMS = f"{W2}/programs-surveys/acs/data/pums/2024/5-Year/"
 PAGOV = "https://www.pa.gov"
 BPS_YEARS = (2020, 2021, 2022, 2023, 2024)
+INCOME_BASIS_STATES = {"20"}  # states whose income tax has brackets: the county income basis is read for them
 USPS = {"42": "pa", "33": "nh", "44": "ri", "09": "ct", "18": "in", "20": "ks", "40": "ok"}
 
 # State-specific files: (source id, url, file name).
@@ -62,6 +63,8 @@ def planned(state: str) -> list[tuple[str, str, str]]:
            ("fiscal_cbp_jobs", f"{W2}/programs-surveys/cbp/datasets/2023/cbp23co.zip", "cbp23co.zip"),
            ("census_econ_census_construction", f"{W2}/programs-surveys/economic-census/data/2022/sector23/EC2223BASIC.zip", "EC2223BASIC.zip")]
     out += [("fiscal_acs5_values", f"{ACS}acsdt5y2024-{t}.dat", f"acsdt5y2024-{t}.dat") for t in ("b25077", "b25103", "b25107")]
+    if state in INCOME_BASIS_STATES:  # Kansas income tax brackets (after D-402): median household income and household type
+        out += [("fiscal_acs5_values", f"{ACS}acsdt5y2024-{t}.dat", f"acsdt5y2024-{t}.dat") for t in ("b19013", "b11001")]
     out += [("fiscal_bps_valuation", f"{W2}/econ/bps/County/co{y}a.txt", f"co{y}a.txt") for y in BPS_YEARS]
     out += [("fiscal_bps_valuation", f"{W2}/econ/bps/State/st{y}a.txt", f"st{y}a.txt") for y in BPS_YEARS]
     if st := USPS.get(state):
