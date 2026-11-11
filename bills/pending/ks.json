@@ -4,46 +4,46 @@
  "state_fips": "20",
  "as_of": "2026-11-10",
  "records": "Kansas Legislature, kslegislature.gov: the Legislature's documented read-only REST API (bill_status list and detail, biennia, committees) and each bill's printed text (PDF). Nothing from any other site.",
- "pending_summary": "Nothing is pending. The 2025-2026 Kansas Legislature has adjourned and its biennium has ended; every bill that did not pass is marked dead in the official record, none carries into 2027, and no 2027 bill or interim housing study is in the record as of 2026-11-10. Listed instead: the most recent session's bills that bear on the model's levers, with their final status.",
- "app_label": "No pending housing bills in Kansas: the 2025-2026 Legislature has adjourned. Shown: its housing bills with their final status (enacted, or did not pass). New bills can be filed for the 2027 session.",
+ "pending_summary": "Nothing is pending. The 2025-2026 Kansas Legislature has adjourned and its biennium has ended; every bill that did not pass is marked dead in the official record, none carries into 2027, and no 2027 bill is in the record as of 2026-11-10. Listed instead: the most recent session's bills bearing on the model's supply levers, with their final status.",
+ "app_label": "No pending housing bills in Kansas: the 2025-2026 Legislature has adjourned. Shown: its bills bearing on the model's supply levers, with their final status (enacted, or did not pass). New bills can be filed for the 2027 session.",
  "access": {
   "robots": {
    "host": "www.kslegislature.gov",
    "robots_url": "https://www.kslegislature.gov/robots.txt",
-   "checked_utc": "2026-11-10T22:37:42Z",
+   "checked_utc": "2026-11-10T23:51:06Z",
    "verdict": "robots read",
    "root_allowed": true
   },
   "terms_checked": [
    {
     "url": "https://www.kslegislature.gov/",
-    "accessed_utc": "2026-11-10T22:37:42Z",
+    "accessed_utc": "2026-11-10T23:51:06Z",
     "verdict": "read",
-    "sha256": "0e5e8cde733ae149ac78fb3d49b0fbb507b6487a704258b67067b398bc1a2954"
+    "sha256": "9570910b909e5c3da1e53b8b3ee866dc245e4dfe85937319030d1c9c89d9795a"
    },
    {
     "url": "https://www.kslegislature.gov/b2025_26/resources/",
-    "accessed_utc": "2026-11-10T22:37:46Z",
+    "accessed_utc": "2026-11-10T23:51:10Z",
     "verdict": "read",
-    "sha256": "6cbb6299503957bc2e032a779aa4e686b4d8eebb206800a4bd8e2607ab5a94b6"
+    "sha256": "3cae18663153e5d3f17c3bc8f304127ed64c560a0e08f494d3e94867155ef00c"
    },
    {
     "url": "https://www.kslegislature.gov/b2025_26/api/docs/",
-    "accessed_utc": "2026-11-10T22:37:49Z",
+    "accessed_utc": "2026-11-10T23:51:13Z",
     "verdict": "read",
-    "sha256": "47f320cfb308f629dea12baff76c500410ebc6ac4ee6ed74c7d7aa0645a43a98"
+    "sha256": "46827b92de2a093e49cc1d7faf2a3220f0fa8a7063eb2b17626707c9e124c5a1"
    },
    {
     "url": "https://portal.kansas.gov/portal-policies/",
-    "accessed_utc": "2026-11-10T22:37:52Z",
+    "accessed_utc": "2026-11-10T23:51:16Z",
     "verdict": "read",
-    "sha256": "0b85b6d8c1bfcad6e22248cf5563aad472694f12165c61554a23ede5979aa124"
+    "sha256": "21ad862d126e7d642c437b633002b62dfe802406bd43bf737bbb3c0577861d90"
    },
    {
     "url": "https://portal.kansas.gov/portal-policies/terms-of-use-agreement/",
-    "accessed_utc": "2026-11-10T22:37:58Z",
+    "accessed_utc": "2026-11-10T23:51:21Z",
     "verdict": "read",
-    "sha256": "81285e8cd694571f642d71154c5308cd55368592209bee549019a4a733263017"
+    "sha256": "d6cd9ddce7331de143824529492e480d909422503a0b05ac540ef52980ee8788"
    }
   ],
   "terms_reading": "kslegislature.gov has no terms-of-use page of its own: its footer links Accessibility, Contact and a Privacy Policy that points to the Kansas.gov portal's policy page, and carries a copyright line. Its API documentation offers read-only access to legislative data for researchers and downstream tools, without a key, at 30 requests a minute (requests here were 2.5 s apart). The Kansas.gov portal's Terms of Use Agreement (portal.kansas.gov, read 2026-11-10) governs the Kansas.gov website, which Information Network of Kansas owns; it grants a personal-use licence except where law allows more (it names the Kansas Open Records Act). Read here as governing portal.kansas.gov, not the Legislature's own site and API; bill text is official legislative text, quoted under 15 words with citation. Accepted by the coordinator's ruling (2026-11-10, D-372): the Legislature publishes its read-only API for researchers and downstream tools on its own pages, the portal terms cover the Kansas.gov portal, and bill text is official legislative text.",
@@ -67,60 +67,86 @@
     "HCR5037": []
    },
    "title_screen": {
-    "pattern": "zoning|planning|subdivision|building permit|accessory dwelling|lot size|setback|parking|impact fee|by-right|single-family|duplex|townhouse|multifamily|density|land use|concerning housing|housing code|regulatory taking|property rights",
+    "pattern": "zoning|planning|subdivision|building permit|accessory dwelling|lot size|setback|parking|impact fee|by-right|single-family|duplex|townhouse|multifamily|density|land use|concerning housing|housing code|regulatory taking|property rights|affordable housing|manufactured|modular|dwelling|housing tax credit|housing investor|tax credit housing|source of income|housing choice voucher|housing assistance|financial assistance from or through|starter home|homebuild|home builder|residential construction|new housing|housing development|housing trust|land bank|infill|tiny home|mobile home|rural housing|workforce housing",
     "matches": {
      "HB2025": "Dead / Failed",
      "HB2043": "Vetoed",
      "HB2075": "Approved by Governor",
      "HB2079": "Dead / Failed",
      "HB2088": "Approved by Governor",
+     "HB2096": "Dead / Failed",
+     "HB2119": "Dead / Failed",
      "HB2125": "Approved by Governor",
      "HB2172": "Approved by Governor",
      "HB2204": "Dead / Failed",
+     "HB2225": "Dead / Failed",
      "HB2228": "Vetoed",
      "HB2282": "Dead / Failed",
+     "HB2289": "Approved by Governor",
      "HB2345": "Dead / Failed",
      "HB2357": "Approved by Governor",
      "HB2363": "Dead / Failed",
+     "HB2378": "Approved by Governor",
      "HB2383": "Dead / Failed",
+     "HB2394": "Dead / Failed",
      "HB2504": "Dead / Failed",
      "HB2593": "Vetoes Overridden",
+     "HB2596": "Approved by Governor",
+     "HB2619": "Dead / Failed",
+     "HB2621": "Dead / Failed",
      "HB2634": "Dead / Failed",
      "HB2636": "Dead / Failed",
      "HB2641": "Dead / Failed",
+     "HB2644": "Approved by Governor",
+     "HB2667": "Dead / Failed",
      "HB2682": "Dead / Failed",
      "HB2693": "Dead / Failed",
      "HB2701": "Dead / Failed",
+     "HB2714": "Dead / Failed",
      "HB2734": "Dead / Failed",
      "HB2739": "Approved by Governor",
      "HB2745": "Vetoed",
      "HB2780": "Dead / Failed",
+     "HCR5008": "Dead / Failed",
+     "HCR5011": "Dead / Failed",
+     "HCR5025": "Dead / Failed",
      "SB100": "Dead / Failed",
      "SB112": "Dead / Failed",
+     "SB169": "Dead / Failed",
      "SB194": "Approved by Governor",
      "SB207": "Dead / Failed",
      "SB242": "Dead / Failed",
+     "SB283": "Dead / Failed",
      "SB343": "Dead / Failed",
      "SB37": "Dead / Failed",
+     "SB371": "Dead / Failed",
+     "SB391": "Vetoes Overridden",
+     "SB415": "Dead / Failed",
      "SB417": "Dead / Failed",
      "SB418": "Approved by Governor",
      "SB462": "Vetoes Overridden",
      "SB466": "Dead / Failed",
+     "SB482": "Dead / Failed",
      "SB485": "Dead / Failed",
      "SB488": "Dead / Failed",
      "SB51": "Approved by Governor",
      "SB526": "Dead / Failed",
      "SB57": "Dead / Failed",
      "SB66": "Dead / Failed",
+     "SB72": "Dead / Failed",
      "SB73": "Dead / Failed",
      "SB83": "Dead / Failed",
+     "SB9": "Approved by Governor",
+     "SCR1603": "Dead / Failed",
+     "SCR1616": "Dead / Failed",
+     "SCR1619": "Dead / Failed",
      "SCR1621": "Dead / Failed"
     }
    },
    "record_reads": {
     "biennia": {
      "url": "https://www.kslegislature.gov/api/v1/biennia/",
-     "accessed_utc": "2026-11-10T22:38:33Z",
+     "accessed_utc": "2026-11-10T23:51:55Z",
      "sha256": "7ddfb13de4ba331069462fa4580252165c136e86b3cfb905060b490e353ddcb6",
      "summary": {
       "active": "b2025_26",
@@ -131,7 +157,7 @@
     },
     "committees": {
      "url": "https://www.kslegislature.gov/api/v1/committees/?page_size=500",
-     "accessed_utc": "2026-11-10T22:38:36Z",
+     "accessed_utc": "2026-11-10T23:51:58Z",
      "sha256": "4b04c17f79406be1b4aed215d9485c6edd391fb5ad6b0bd50dba0c3e9b8a2774",
      "summary": {
       "active_special_or_joint": [
@@ -170,9 +196,18 @@
        "Legislative Post Audit Committee"
       ]
      }
+    },
+    "interim_schedule": {
+     "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/recent_docs/interim_schedule_11052026.pdf",
+     "accessed_utc": "2026-11-10T23:52:01Z",
+     "sha256": "58b317e010c557a62bb0d582b07fd26d492d600fe09c6ebc9ac7a597ee4b4cf4",
+     "summary": {
+      "covers": "November 9, 2026, through November 27, 2026",
+      "housing_or_zoning_committee_listed": false
+     }
     }
    },
-   "reading": "Every measure of the 2025-2026 biennium was read from the API's bill_status list. The record marks every unpassed bill dead (most entries: died in committee, session date 2026-04-10). The two not marked dead or enacted are not pending: HB 2758's own history ends with a death in Senate committee, and HCR 5037 is the sine die resolution, never introduced. The API lists only the b2025_26 and b2023_24 biennia, so no 2027-2028 bill is in the record yet, and no 2026 special or joint committee studies housing or zoning (the nearest is the 2026 Special Committee on the State Fire Code). The title screen's other matches were read by title and set aside: property tax, eviction, tenant screening, energy siting, data centers, conservation easements, child welfare planning, election and public-nuisance bills change no housing supply lever."
+   "reading": "Every measure of the 2025-2026 biennium was read from the API's bill_status list. The record marks every unpassed bill dead (most entries: died in committee, session date 2026-04-10). The two not marked dead or enacted are not pending: HB 2758's own history ends with a death in Senate committee, and HCR 5037 is the sine die resolution, never introduced. The API lists only the b2025_26 and b2023_24 biennia, so no 2027-2028 bill is in the record yet. No active special or joint committee in the API's committee list has housing or zoning in its name (the nearest is the 2026 Special Committee on the State Fire Code), and the Legislative Research Department's interim meeting notice of 2026-11-05 (November 9 to 27, 2026) lists no committee with housing or zoning in its name. The title screen (widened in the D-372 review to housing finance, factory-built homes and tenant-screening rules) gave 72 matches; those not listed below were read by title and set aside: property tax valuation and relief, eviction and other landlord-tenant rules, squatters, mobile home park services, energy siting, data centers, conservation easements, child welfare planning, election, public-nuisance and beverage tax bills change no housing supply lever."
   }
  },
  "bills": [
@@ -676,6 +711,436 @@
     "reason": "Died in committee; changes no model lever."
    },
    "app_label": "Most recent session, did not pass"
+  },
+  {
+   "bill": "HB 2289",
+   "title": "Limiting and discontinuing the Kansas affordable housing tax credit and expanding transferability of Kansas housing investor tax credits.",
+   "session": "2025-2026 Legislature, 2025 session",
+   "chamber": "House",
+   "prime_sponsor": "House Committee on Transportation",
+   "status": {
+    "label": "Approved by Governor",
+    "measure_state": "enacted",
+    "pending": false,
+    "last_action": "Approved by Governor on Thursday, April 24, 2025",
+    "last_action_date": "2025-04-11",
+    "last_action_recorded": "2025-04-25T11:37:30",
+    "last_action_chamber": "House",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2289/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "Enrolled",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2289/hb2289_enrolled.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "090f9e0b959738d5b59c0498dbb702a7b5324d39d5471241b69c64045457c6f3",
+    "text_path": "bills/sources/KS_HB2289_enrolled.txt",
+    "text_sha256": "850b64b9a6bc400ff28319daea238977a79aec662cb26bd014f48ee4520d3fa0"
+   },
+   "levers": [
+    {
+     "library_lever": "lihtc_expansion",
+     "model_status": "not modelled",
+     "section": "Title; Sec. 1, K.S.A. 79-32,306",
+     "reading": "The state credit stops for 4% federal credit developments, is capped, then ends after 2028.",
+     "citation": {
+      "page": 1,
+      "line": 3,
+      "page_end": 1,
+      "line_end": 3,
+      "quote": "discontinuing such credit for qualified developments receiving a 4% federal tax"
+     }
+    }
+   ],
+   "lever_reading": "Enacted (approved by the Governor 2025-04-24): stops the Kansas affordable housing tax credit for developments receiving a 4% federal credit, caps the credit's total for the 2026 to 2028 allocation plans and ends it after the 2028 plan; lets housing investor tax credits be transferred from the year issued. A subsidy for income- restricted homes: it needs the LIHTC lever (levers/lihtc_expansion.yaml), which is not modelled, so the Kansas path carries none of it.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Enacted; the LIHTC lever it needs is not modelled."
+   },
+   "app_label": "Enacted 2025; LIHTC lever not modelled"
+  },
+  {
+   "bill": "HB 2596",
+   "title": "Permitting the secretary of corrections to enter into certain contracts for the production of manufactured or modular homes for a pilot program at the Hutchinson correctional facility under the prison-made goods act.",
+   "session": "2025-2026 Legislature, 2026 session",
+   "chamber": "House",
+   "prime_sponsor": "Representative Sweely",
+   "status": {
+    "label": "Approved by Governor",
+    "measure_state": "enacted",
+    "pending": false,
+    "last_action": "Approved by Governor on Thursday, April 9, 2026",
+    "last_action_date": "2026-04-09",
+    "last_action_recorded": "2026-04-09T17:55:47",
+    "last_action_chamber": "House",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2596/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "Enrolled",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2596/hb2596_enrolled.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "a1c7e963974bab309f6f5163bb3bb512d27bcbca47dec4e0f6e4ccb9d220ba93",
+    "text_path": "bills/sources/KS_HB2596_enrolled.txt",
+    "text_sha256": "72419b614281776e8c0acc7b5e31e98f2bdee268186a76bae1dfef731957918a"
+   },
+   "levers": [
+    {
+     "library_lever": "manufactured_housing",
+     "model_status": "not modelled",
+     "section": "Title; Sec. 1, K.S.A. 75-5275a",
+     "reading": "A prison production pilot for manufactured or modular homes.",
+     "citation": {
+      "page": 1,
+      "line": 3,
+      "page_end": 1,
+      "line_end": 3,
+      "quote": "contracts for the production of manufactured or modular"
+     }
+    }
+   ],
+   "lever_reading": "Enacted (approved by the Governor 2026-04-09): lets the secretary of corrections contract with private firms to build manufactured or modular homes at the Hutchinson correctional facility, a pilot program. A production program, not a zoning or cost rule for builders; the manufactured housing lever models zoning parity and the chassis rule, not state-sponsored production, so it would need a factory-built supply input the model lacks.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Enacted; no modelled lever expresses a state production pilot."
+   },
+   "app_label": "Enacted 2026; not modelled"
+  },
+  {
+   "bill": "SB 391",
+   "title": "Prohibiting cities and counties from adopting or enforcing any ordinance or resolution that requires landlords to lease housing to tenants receiving financial assistance from or through the housing choice voucher program or any other housing assistance program or that otherwise restricts a landlord's ability to consider the income source of a prospective tenant.",
+   "session": "2025-2026 Legislature, 2026 session",
+   "chamber": "Senate",
+   "prime_sponsor": "Senate Committee on Federal and State Affairs",
+   "status": {
+    "label": "Vetoes Overridden",
+    "measure_state": "enacted",
+    "pending": false,
+    "last_action": "Motion to override veto prevailed",
+    "last_action_date": "2026-04-10",
+    "last_action_recorded": "2026-04-10T16:45:13",
+    "last_action_chamber": "House",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB391/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "Enrolled",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_391/sb391_enrolled.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "25afd026d39bc4519ff8e03bc6e11eadf1f73f54cc62fd928bbb64899cda50dd",
+    "text_path": "bills/sources/KS_SB391_enrolled.txt",
+    "text_sha256": "c89436166ecdd090310da1521929a380d6dcabd7fa3972e313e285a03b80d48c"
+   },
+   "levers": [
+    {
+     "model_status": "none",
+     "section": "Sec. 1(a)",
+     "reading": "Local source-of-income rules for landlords are preempted.",
+     "citation": {
+      "page": 1,
+      "line": 8,
+      "page_end": 1,
+      "line_end": 8,
+      "quote": "No city or county shall adopt or enforce any"
+     }
+    }
+   ],
+   "lever_reading": "Enacted over the Governor's veto: bars cities and counties from requiring landlords to accept tenants who pay rent with housing choice vouchers or other assistance (source of income rules). A tenant-screening rule, not a supply lever; no model lever expresses it.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Enacted; changes no model lever."
+   },
+   "app_label": "Enacted 2026; no model lever"
+  },
+  {
+   "bill": "HB 2504",
+   "title": "Prohibiting cities and counties from restricting the discretion of landlords not to rent residential or commercial property on grounds including prospective tenants receipt of housing assistance or eviction or criminal history, and permitting cities and counties to prohibit discrimination by landlords on the basis of receipt of veterans benefits.",
+   "session": "2025-2026 Legislature, 2026 session",
+   "chamber": "House",
+   "prime_sponsor": "House Committee on Commerce, Labor and Economic Development",
+   "status": {
+    "label": "Dead / Failed",
+    "measure_state": "dead",
+    "pending": false,
+    "last_action": "Died in Senate Committee",
+    "last_action_date": "2026-04-10",
+    "last_action_recorded": "2026-04-27T09:51:19",
+    "last_action_chamber": "Senate",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2504/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "As introduced",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2504/hb2504_00_0000.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "c3ff09b27c05d4ae6816a157c3d0334e707b7eb770a2e759252e176d40855b2a",
+    "text_path": "bills/sources/KS_HB2504_introduced.txt",
+    "text_sha256": "47d4ae32f7de4f4feade127e3d27d6e6063aedf82cab2048d52cd4d4b90c0424"
+   },
+   "levers": [
+    {
+     "model_status": "none",
+     "section": "Sec. 1(a)",
+     "reading": "Local rules barring landlords from refusing voucher holders would be preempted.",
+     "citation": {
+      "page": 1,
+      "line": 18,
+      "page_end": 1,
+      "line_end": 18,
+      "quote": "No city or county shall adopt, maintain or enforce any"
+     }
+    }
+   ],
+   "lever_reading": "The House bill on the same subject as SB 391 (local source-of-income rules preempted); died in Senate committee. No model lever expresses it.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Died in committee; changes no model lever."
+   },
+   "app_label": "Most recent session, did not pass"
+  },
+  {
+   "bill": "HB 2096",
+   "title": "Providing for transferability of Kansas housing investor tax credits from the year that the credit was originally issued.",
+   "session": "2025-2026 Legislature, 2025 session",
+   "chamber": "House",
+   "prime_sponsor": "House Committee on Taxation",
+   "status": {
+    "label": "Dead / Failed",
+    "measure_state": "dead",
+    "pending": false,
+    "last_action": "Died in Senate Committee",
+    "last_action_date": "2026-04-10",
+    "last_action_recorded": "2026-04-27T09:18:20",
+    "last_action_chamber": "Senate",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2096/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "As introduced",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2096/hb2096_00_0000.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "8974f503d3710f9c895bf9c38353de31cf2f64bb2f82e777e6b313fdc49d4475",
+    "text_path": "bills/sources/KS_HB2096_introduced.txt",
+    "text_sha256": "ed6af2cde1bc92f20d966c0460db04d6f0796c5c8f599af226fca6624cbe4bbf"
+   },
+   "levers": [
+    {
+     "library_lever": "lihtc_expansion",
+     "model_status": "not modelled",
+     "section": "Title",
+     "reading": "Housing investor tax credits transferable from the year issued.",
+     "citation": {
+      "page": 1,
+      "line": 7,
+      "page_end": 1,
+      "line_end": 7,
+      "quote": "providing for transferability of credits from the year"
+     }
+    }
+   ],
+   "lever_reading": "Would have let Kansas housing investor tax credits be transferred from the year issued; died in Senate committee. Enacted instead in HB 2289. A housing subsidy: it needs the LIHTC lever, not modelled.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Died in committee; the lever it needs is not modelled."
+   },
+   "app_label": "Most recent session, did not pass"
+  },
+  {
+   "bill": "SB 72",
+   "title": "Providing for transferability of Kansas housing investor tax credits from the year that the credit was originally issued.",
+   "session": "2025-2026 Legislature, 2025 session",
+   "chamber": "Senate",
+   "prime_sponsor": "Senate Committee on Assessment and Taxation",
+   "status": {
+    "label": "Dead / Failed",
+    "measure_state": "dead",
+    "pending": false,
+    "last_action": "Died in Committee",
+    "last_action_date": "2026-04-10",
+    "last_action_recorded": "2026-04-29T11:13:29",
+    "last_action_chamber": "Senate",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB72/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "As introduced",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_72/sb72_00_0000.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "f8f80acbb6fe7deb3893acd5f1443dcc80db02f7e020e645d35d786907bad51e",
+    "text_path": "bills/sources/KS_SB72_introduced.txt",
+    "text_sha256": "c5b11562b6b9d76608b1c2dc3db7ed99b340ba9cee05925e44e8be0810f863e0"
+   },
+   "levers": [
+    {
+     "library_lever": "lihtc_expansion",
+     "model_status": "not modelled",
+     "section": "Title",
+     "reading": "Housing investor tax credits transferable from the year issued.",
+     "citation": {
+      "page": 1,
+      "line": 6,
+      "page_end": 1,
+      "line_end": 6,
+      "quote": "providing for transferability of credits from the year"
+     }
+    }
+   ],
+   "lever_reading": "The Senate twin of HB 2096, same reading; died in committee.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Died in committee; the lever it needs is not modelled."
+   },
+   "app_label": "Most recent session, did not pass"
+  },
+  {
+   "bill": "HB 2119",
+   "title": "Discontinuing the Kansas affordable housing tax credit for qualified developments receiving a 4% federal tax credit.",
+   "session": "2025-2026 Legislature, 2025 session",
+   "chamber": "House",
+   "prime_sponsor": "House Committee on Commerce, Labor and Economic Development",
+   "status": {
+    "label": "Dead / Failed",
+    "measure_state": "dead",
+    "pending": false,
+    "last_action": "Died in Senate Committee",
+    "last_action_date": "2026-04-10",
+    "last_action_recorded": "2026-04-27T09:18:32",
+    "last_action_chamber": "Senate",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2119/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "As Amended by Senate Committee on Commerce",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2119/hb2119_02_0000.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "f610c03aa3ca0cba06320030edba10dccc86830a917dbae7017ee43d43ff7700",
+    "text_path": "bills/sources/KS_HB2119_senate_commerce.txt",
+    "text_sha256": "99b91eb3dd389eaabadecca8c6c9bf70b98ff131252a553c1ce00bcf3e47f7f8"
+   },
+   "levers": [
+    {
+     "library_lever": "lihtc_expansion",
+     "model_status": "not modelled",
+     "section": "Title; Sec. 1, K.S.A. 79-32,306",
+     "reading": "The state credit would stop for 4% federal credit developments.",
+     "citation": {
+      "page": 1,
+      "line": 9,
+      "page_end": 1,
+      "line_end": 9,
+      "quote": "discontinuing such credit effective July 1, 2025 for"
+     }
+    }
+   ],
+   "lever_reading": "Would have ended the Kansas affordable housing tax credit for developments receiving a 4% federal credit from July 1, 2025; died in Senate committee (HB 2289 enacted a version of it). Read from its last printed version. It needs the LIHTC lever, not modelled.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Died in committee; the lever it needs is not modelled."
+   },
+   "app_label": "Most recent session, did not pass"
+  },
+  {
+   "bill": "SB 283",
+   "title": "Decreasing individual income tax rates, discontinuing tax credits of the high performance incentive program and the Kansas affordable housing tax credit act, discontinuing payroll withholding tax benefits of the promoting employment across Kansas act, discontinuing the crediting of certain amounts to the job creation program fund and repealing certain tax credits.",
+   "session": "2025-2026 Legislature, 2025 session",
+   "chamber": "Senate",
+   "prime_sponsor": "Senate Committee on Assessment and Taxation",
+   "status": {
+    "label": "Dead / Failed",
+    "measure_state": "dead",
+    "pending": false,
+    "last_action": "Died in Committee",
+    "last_action_date": "2026-04-10",
+    "last_action_recorded": "2026-04-29T14:14:47",
+    "last_action_chamber": "Senate",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB283/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "As introduced",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_283/sb283_00_0000.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "1d7d43d1ebc12bd49c89a041f2545ced0be1673175aa1686b7769b745d7c942e",
+    "text_path": "bills/sources/KS_SB283_introduced.txt",
+    "text_sha256": "873456a139468139063644163d387c39a8a4a3acc718617acf3614f56445bc28"
+   },
+   "levers": [
+    {
+     "library_lever": "lihtc_expansion",
+     "model_status": "not modelled",
+     "section": "Title",
+     "reading": "The Kansas affordable housing tax credit would be discontinued.",
+     "citation": {
+      "page": 1,
+      "line": 8,
+      "page_end": 1,
+      "line_end": 8,
+      "quote": "affordable housing tax credit act; repealing tax credits relating to"
+     }
+    }
+   ],
+   "lever_reading": "A broad tax bill that would have cut income tax rates and discontinued several credits, the Kansas affordable housing tax credit among them; died in committee. Only that part bears on housing supply; it needs the LIHTC lever, not modelled.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Died in committee; the lever it needs is not modelled."
+   },
+   "app_label": "Most recent session, did not pass"
+  },
+  {
+   "bill": "HB 2621",
+   "title": "Providing a property tax exemption for real property owned by a not-for-profit organization and used to provide affordable housing.",
+   "session": "2025-2026 Legislature, 2026 session",
+   "chamber": "House",
+   "prime_sponsor": "House Committee on Taxation",
+   "status": {
+    "label": "Dead / Failed",
+    "measure_state": "dead",
+    "pending": false,
+    "last_action": "Died in Committee",
+    "last_action_date": "2026-04-10",
+    "last_action_recorded": "2026-05-05T10:37:20",
+    "last_action_chamber": "House",
+    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2621/",
+    "as_of": "2026-11-10"
+   },
+   "text": {
+    "version": "As introduced",
+    "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2621/hb2621_00_0000.pdf",
+    "retrieved": "2026-11-10",
+    "pdf_sha256": "abfd3d5d3d1f24c0f8bf97df34101f04336b12627836a4d1e9f9f4b23bab7331",
+    "text_path": "bills/sources/KS_HB2621_introduced.txt",
+    "text_sha256": "0754f5339742e976c4dd2b1b86068b72bffe4ec1d9a4e04323aa39bf7d4f03ed"
+   },
+   "levers": [
+    {
+     "library_lever": "property_tax_exemptions",
+     "model_status": "not modelled",
+     "section": "Title; Sec. 1",
+     "reading": "Property tax exemption for nonprofit-owned affordable housing.",
+     "citation": {
+      "page": 1,
+      "line": 6,
+      "page_end": 1,
+      "line_end": 7,
+      "quote": "providing a property tax exemption for real property owned by certain"
+     }
+    }
+   ],
+   "lever_reading": "Would have exempted from property tax real property owned by certain not-for-profit organizations and used to provide affordable housing; died in committee. It needs the property-tax exemption lever (levers/property_tax_exemptions.yaml), not modelled.",
+   "definition": {
+    "written": false,
+    "path": null,
+    "reason": "Died in committee; the lever it needs is not modelled."
+   },
+   "app_label": "Most recent session (2026), did not pass"
   }
  ]
 }

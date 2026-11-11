@@ -20,19 +20,22 @@ scan_reading: >-
   Every measure of the 2025-2026 biennium was read from the API's bill_status list. The record marks every unpassed
   bill dead (most entries: died in committee, session date 2026-04-10). The two not marked dead or enacted are not
   pending: HB 2758's own history ends with a death in Senate committee, and HCR 5037 is the sine die resolution,
-  never introduced. The API lists only the b2025_26 and b2023_24 biennia, so no 2027-2028 bill is in the record yet,
-  and no 2026 special or joint committee studies housing or zoning (the nearest is the 2026 Special Committee on the
-  State Fire Code). The title screen's other matches were read by title and set aside: property tax, eviction,
-  tenant screening, energy siting, data centers, conservation easements, child welfare planning, election and
-  public-nuisance bills change no housing supply lever.
+  never introduced. The API lists only the b2025_26 and b2023_24 biennia, so no 2027-2028 bill is in the record yet.
+  No active special or joint committee in the API's committee list has housing or zoning in its name (the nearest is
+  the 2026 Special Committee on the State Fire Code), and the Legislative Research Department's interim meeting notice
+  of 2026-11-05 (November 9 to 27, 2026) lists no committee with housing or zoning in its name. The title screen
+  (widened in the D-372 review to housing finance, factory-built homes and tenant-screening rules) gave 72 matches;
+  those not listed below were read by title and set aside: property tax valuation and relief, eviction and other
+  landlord-tenant rules, squatters, mobile home park services, energy siting, data centers, conservation easements,
+  child welfare planning, election, public-nuisance and beverage tax bills change no housing supply lever.
 pending_summary: >-
   Nothing is pending. The 2025-2026 Kansas Legislature has adjourned and its biennium has ended; every bill that did
-  not pass is marked dead in the official record, none carries into 2027, and no 2027 bill or interim housing study
-  is in the record as of 2026-11-10. Listed instead: the most recent session's bills that bear on the model's
-  levers, with their final status.
+  not pass is marked dead in the official record, none carries into 2027, and no 2027 bill is in the record as of
+  2026-11-10. Listed instead: the most recent session's bills bearing on the model's
+  supply levers, with their final status.
 app_label: >-
-  No pending housing bills in Kansas: the 2025-2026 Legislature has adjourned. Shown: its housing bills with their
-  final status (enacted, or did not pass). New bills can be filed for the 2027 session.
+  No pending housing bills in Kansas: the 2025-2026 Legislature has adjourned. Shown: its bills bearing on the
+  model's supply levers, with their final status (enacted, or did not pass). New bills can be filed for the 2027 session.
 bills:
   - bill: SB 418
     text_version: Enrolled
@@ -225,3 +228,162 @@ bills:
         reading: Covenants of this kind on state university land would be void.
     definition: {written: false, path: null, reason: Died in committee; changes no model lever.}
     app_label: Most recent session, did not pass
+  - bill: HB 2289
+    text_version: Enrolled
+    text_version_slug: enrolled
+    session: 2025-2026 Legislature, 2025 session
+    chamber: House
+    pending: false
+    lever_reading: >-
+      Enacted (approved by the Governor 2025-04-24): stops the Kansas affordable housing tax credit for developments
+      receiving a 4% federal credit, caps the credit's total for the 2026 to 2028 allocation plans and ends it after
+      the 2028 plan; lets housing investor tax credits be transferred from the year issued. A subsidy for income-
+      restricted homes: it needs the LIHTC lever (levers/lihtc_expansion.yaml), which is not modelled, so the Kansas
+      path carries none of it.
+    levers:
+      - library_lever: lihtc_expansion
+        model_status: not modelled
+        section: Title; Sec. 1, K.S.A. 79-32,306
+        quote: discontinuing such credit for qualified developments receiving a 4% federal tax
+        reading: The state credit stops for 4% federal credit developments, is capped, then ends after 2028.
+    definition: {written: false, path: null, reason: "Enacted; the LIHTC lever it needs is not modelled."}
+    app_label: Enacted 2025; LIHTC lever not modelled
+  - bill: HB 2596
+    text_version: Enrolled
+    text_version_slug: enrolled
+    session: 2025-2026 Legislature, 2026 session
+    chamber: House
+    pending: false
+    lever_reading: >-
+      Enacted (approved by the Governor 2026-04-09): lets the secretary of corrections contract with private firms to
+      build manufactured or modular homes at the Hutchinson correctional facility, a pilot program. A production
+      program, not a zoning or cost rule for builders; the manufactured housing lever models zoning parity and the
+      chassis rule, not state-sponsored production, so it would need a factory-built supply input the model lacks.
+    levers:
+      - library_lever: manufactured_housing
+        model_status: not modelled
+        section: Title; Sec. 1, K.S.A. 75-5275a
+        quote: contracts for the production of manufactured or modular
+        reading: A prison production pilot for manufactured or modular homes.
+    definition: {written: false, path: null, reason: "Enacted; no modelled lever expresses a state production pilot."}
+    app_label: Enacted 2026; not modelled
+  - bill: SB 391
+    text_version: Enrolled
+    text_version_slug: enrolled
+    session: 2025-2026 Legislature, 2026 session
+    chamber: Senate
+    pending: false
+    lever_reading: >-
+      Enacted over the Governor's veto: bars cities and counties from requiring landlords to accept tenants who pay
+      rent with housing choice vouchers or other assistance (source of income rules). A tenant-screening rule, not a
+      supply lever; no model lever expresses it.
+    levers:
+      - model_status: none
+        section: Sec. 1(a)
+        quote: No city or county shall adopt or enforce any
+        reading: Local source-of-income rules for landlords are preempted.
+    definition: {written: false, path: null, reason: "Enacted; changes no model lever."}
+    app_label: Enacted 2026; no model lever
+  - bill: HB 2504
+    text_version: As introduced
+    text_version_slug: introduced
+    session: 2025-2026 Legislature, 2026 session
+    chamber: House
+    pending: false
+    lever_reading: >-
+      The House bill on the same subject as SB 391 (local source-of-income rules preempted); died in Senate committee.
+      No model lever expresses it.
+    levers:
+      - model_status: none
+        section: Sec. 1(a)
+        quote: No city or county shall adopt, maintain or enforce any
+        reading: Local rules barring landlords from refusing voucher holders would be preempted.
+    definition: {written: false, path: null, reason: "Died in committee; changes no model lever."}
+    app_label: Most recent session, did not pass
+  - bill: HB 2096
+    text_version: As introduced
+    text_version_slug: introduced
+    session: 2025-2026 Legislature, 2025 session
+    chamber: House
+    pending: false
+    lever_reading: >-
+      Would have let Kansas housing investor tax credits be transferred from the year issued; died in Senate
+      committee. Enacted instead in HB 2289. A housing subsidy: it needs the LIHTC lever, not modelled.
+    levers:
+      - library_lever: lihtc_expansion
+        model_status: not modelled
+        section: Title
+        quote: providing for transferability of credits from the year
+        reading: Housing investor tax credits transferable from the year issued.
+    definition: {written: false, path: null, reason: "Died in committee; the lever it needs is not modelled."}
+    app_label: Most recent session, did not pass
+  - bill: SB 72
+    text_version: As introduced
+    text_version_slug: introduced
+    session: 2025-2026 Legislature, 2025 session
+    chamber: Senate
+    pending: false
+    lever_reading: >-
+      The Senate twin of HB 2096, same reading; died in committee.
+    levers:
+      - library_lever: lihtc_expansion
+        model_status: not modelled
+        section: Title
+        quote: providing for transferability of credits from the year
+        reading: Housing investor tax credits transferable from the year issued.
+    definition: {written: false, path: null, reason: "Died in committee; the lever it needs is not modelled."}
+    app_label: Most recent session, did not pass
+  - bill: HB 2119
+    text_version: As Amended by Senate Committee on Commerce
+    text_version_slug: senate_commerce
+    session: 2025-2026 Legislature, 2025 session
+    chamber: House
+    pending: false
+    lever_reading: >-
+      Would have ended the Kansas affordable housing tax credit for developments receiving a 4% federal credit from
+      July 1, 2025; died in Senate committee (HB 2289 enacted a version of it). Read from its last printed version. It
+      needs the LIHTC lever, not modelled.
+    levers:
+      - library_lever: lihtc_expansion
+        model_status: not modelled
+        section: Title; Sec. 1, K.S.A. 79-32,306
+        quote: discontinuing such credit effective July 1, 2025 for
+        reading: The state credit would stop for 4% federal credit developments.
+    definition: {written: false, path: null, reason: "Died in committee; the lever it needs is not modelled."}
+    app_label: Most recent session, did not pass
+  - bill: SB 283
+    text_version: As introduced
+    text_version_slug: introduced
+    session: 2025-2026 Legislature, 2025 session
+    chamber: Senate
+    pending: false
+    lever_reading: >-
+      A broad tax bill that would have cut income tax rates and discontinued several credits, the Kansas affordable
+      housing tax credit among them; died in committee. Only that part bears on housing supply; it needs the LIHTC
+      lever, not modelled.
+    levers:
+      - library_lever: lihtc_expansion
+        model_status: not modelled
+        section: Title
+        quote: affordable housing tax credit act; repealing tax credits relating to
+        reading: The Kansas affordable housing tax credit would be discontinued.
+    definition: {written: false, path: null, reason: "Died in committee; the lever it needs is not modelled."}
+    app_label: Most recent session, did not pass
+  - bill: HB 2621
+    text_version: As introduced
+    text_version_slug: introduced
+    session: 2025-2026 Legislature, 2026 session
+    chamber: House
+    pending: false
+    lever_reading: >-
+      Would have exempted from property tax real property owned by certain not-for-profit organizations and used to
+      provide affordable housing; died in committee. It needs the property-tax exemption lever
+      (levers/property_tax_exemptions.yaml), not modelled.
+    levers:
+      - library_lever: property_tax_exemptions
+        model_status: not modelled
+        section: Title; Sec. 1
+        quote: providing a property tax exemption for real property owned by certain
+        reading: Property tax exemption for nonprofit-owned affordable housing.
+    definition: {written: false, path: null, reason: "Died in committee; the lever it needs is not modelled."}
+    app_label: Most recent session (2026), did not pass

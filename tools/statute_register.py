@@ -131,7 +131,14 @@ def check(entries: list[dict], root: Path = ROOT) -> list[str]:
 
 
 def md_escape(s: object) -> str:
-    return str(s if s is not None else "—").replace("|", "\\|").replace("\n", " ")
+    return str(s if s is not None else "not recorded").replace("|", "\\|").replace("\n", " ")
+
+
+def plain(text: str) -> str:
+    """The table as plain text (D-372 review): no em or en dashes. A figure range reads "X to Y"; any other dash
+    becomes a comma (the register's own verdict for secondary-only claims, written with an em dash, reads "unverified, secondary only")."""
+    text = re.sub(r"(\d)\s*[\u2013\u2014]\s*(\d)", r"\1 to \2", text)
+    return re.sub(r"\s*[\u2013\u2014]\s*", ", ", text)
 
 
 def render(reg: dict) -> str:
@@ -183,7 +190,7 @@ def render(reg: dict) -> str:
             src = "<br>".join(f"[{md_escape(s.get('kind') or 'source')}]({s['url']})"
                               + (f" ({md_escape(s['member'])})" if s.get("member") else "")
                               for s in e.get("sources", []) if s.get("url"))
-            bill = md_escape(e.get("bill")) + (f" — {md_escape(e['act_name'])}" if e.get("act_name") else "")
+            bill = md_escape(e.get("bill")) + (f": {md_escape(e['act_name'])}" if e.get("act_name") else "")
             for k, c in enumerate(e["claims"]):
                 q = "<br>".join(f"“{md_escape(x['text'])}” ({md_escape(x['section'])})" for x in c.get("quotes", []))
                 cell = f"{md_escape(c['claim'])} → {md_escape(c['primary_text_says'])}"
@@ -192,11 +199,11 @@ def render(reg: dict) -> str:
                 if c.get("clarification"):
                     cell += f" *Scope:* {md_escape(c['clarification'])}"
                 head = (md_escape(e["id"]), bill, md_escape(e.get("session")), status) if k == 0 else ("", "", "", "")
-                lines.append(f"| {' | '.join(head)} | {cell} | {q or '—'} | {c['verdict']} | {src if k == 0 else ''} |")
+                lines.append(f"| {' | '.join(head)} | {cell} | {q or 'none'} | {c['verdict']} | {src if k == 0 else ''} |")
             if e.get("notes"):
                 lines.append(f"| | | | | *Notes:* {md_escape(e['notes'])} | | | |")
     lines.append("")
-    return "\n".join(lines)
+    return plain("\n".join(lines))
 
 
 def main(argv: list[str]) -> int:

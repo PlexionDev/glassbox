@@ -55,7 +55,7 @@
     "census_tracts_2010": {"shards":["release_archive/census_tracts_2010.json"],"releases":1,"files":1,"stored_bytes":2475122,"undated":0,"first":"2026-10-16","last":"2026-10-16"},
     "cfpb_hmda_public": {"shards":["release_archive/cfpb_hmda_public.json"],"releases":7,"files":7,"stored_bytes":26024519,"undated":0,"first":"2026-10-26","last":"2026-10-26"},
     "co_leg": {"shards":["release_archive/co_leg.json"],"releases":1,"files":1,"stored_bytes":3544152,"undated":0,"first":"2026-10-18","last":"2026-10-18"},
-    "d372_bills": {"shards":["release_archive/d372_bills.json"],"releases":55,"files":40,"stored_bytes":11342203,"undated":0,"first":"2026-11-10","last":"2026-11-10"},
+    "d372_bills": {"shards":["release_archive/d372_bills.json"],"releases":80,"files":60,"stored_bytes":13115264,"undated":0,"first":"2026-11-10","last":"2026-11-10"},
     "de_leg": {"shards":["release_archive/de_leg.json"],"releases":2,"files":2,"stored_bytes":57968,"undated":0,"first":"2026-10-18","last":"2026-10-18"},
     "donor_exclusion_sources": {"shards":["release_archive/donor_exclusion_sources.json"],"releases":19,"files":18,"stored_bytes":4552417,"undated":0,"first":"2026-10-22","last":"2026-10-22"},
     "dot_ntd_agency_service": {"shards":["release_archive/dot_ntd_agency_service.json"],"releases":2,"files":1,"stored_bytes":2532669,"undated":0,"first":"2026-10-16","last":"2026-10-16"},

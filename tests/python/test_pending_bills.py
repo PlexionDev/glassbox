@@ -127,6 +127,8 @@ def test_citations_and_lever_ids(abbr):
                     assert APP_LEVERS[lv["app_lever"]] == "coming later"
             if lv["model_status"] == "none":
                 assert "library_lever" not in lv and "app_lever" not in lv
+            if lv["model_status"] == "not modelled":  # names the library lever it would need
+                assert "library_lever" in lv
 
 
 @pytest.mark.parametrize("abbr", STATES)
@@ -158,6 +160,34 @@ def test_kansas_nothing_pending_and_scan_complete():
     listed = {b["bill"].replace(" ", "") for b in d["bills"]}
     assert listed <= set(scan["title_screen"]["matches"])
     assert set(scan["not_dead_or_enacted"]) == {"HB2758", "HCR5037"}  # read in scan_reading: neither is pending
+
+
+def test_fetch_gate_and_refetch_recorded():
+    """D-372 review: no data read without a recorded terms basis; the re-fetch matched every data read."""
+    man = json.loads(pr.MANIFEST.read_text())
+    ks = man["states"]["ks"]
+    assert ks["terms_basis"] == pr.STATES["ks"]["terms_basis"] and "23:09Z" in ks["terms_basis"]
+    rc = ks["refetch_check"]
+    terms = set(pr.STATES["ks"]["terms_pages"])
+    assert rc["rows"] and all(r["same"] for r in rc["rows"] if r["url"] not in terms)
+    assert {r["url"] for r in rc["rows"] if not r["same"]} <= terms and rc["terms_pages_note"]
+    assert any("22:28:54Z" in r["utc"] for r in man["read_log"]["rows"]) and any("23:09Z" == r["utc"] for r in man["read_log"]["rows"])
+    # the gate refuses before any data read when no terms basis is recorded
+    import pytest as _pt
+    saved = dict(pr.STATES["ks"])
+    try:
+        pr.STATES["ks"].pop("terms_basis")
+        reads = []
+        pr._read = lambda u: reads.append(u) or {"url": u, "accessed_utc": "", "verdict": "read", "bytes": 1, "sha256": "0" * 64}
+        pr.robots_verdict = lambda h: {"host": h, "robots_url": "", "checked_utc": "", "verdict": "robots read"}
+        pr.MANIFEST, real = Path("/nonexistent/manifest.json"), pr.MANIFEST
+        with _pt.raises(SystemExit, match="no recorded terms basis"):
+            pr.fetch(["ks"])
+        assert set(reads) <= terms  # only terms pages were read
+    finally:
+        pr.STATES["ks"].clear(); pr.STATES["ks"].update(saved)
+        pr.MANIFEST = real
+        import importlib; importlib.reload(pr)
 
 
 def test_manifest_terms_pages_recorded():

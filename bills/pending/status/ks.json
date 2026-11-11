@@ -195,7 +195,7 @@
    ],
    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB418/",
    "read": {
-    "accessed_utc": "2026-11-10T22:38:39Z",
+    "accessed_utc": "2026-11-10T23:52:04Z",
     "bytes": 9511,
     "sha256": "1968bde848d0b4687defc99bb65f0f87426bfd8397eded0304d671d71e43de1e"
    }
@@ -416,7 +416,7 @@
    ],
    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2088/",
    "read": {
-    "accessed_utc": "2026-11-10T22:38:45Z",
+    "accessed_utc": "2026-11-10T23:52:11Z",
     "bytes": 10159,
     "sha256": "4e35c38e431e4fc16ee35d9f8da877c885d01d219b6b9e95861f634cce399a6b"
    }
@@ -459,7 +459,7 @@
    ],
    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2701/",
    "read": {
-    "accessed_utc": "2026-11-10T22:38:51Z",
+    "accessed_utc": "2026-11-10T23:52:17Z",
     "bytes": 1778,
     "sha256": "483231c85003309cf931a725c9467aa23be31b2066009f19e39561967264e31f"
    }
@@ -502,7 +502,7 @@
    ],
    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB112/",
    "read": {
-    "accessed_utc": "2026-11-10T22:38:57Z",
+    "accessed_utc": "2026-11-10T23:52:23Z",
     "bytes": 1868,
     "sha256": "8005c4c862919128b036deb2b8c1b335e39aa480bc370fee9cd90fa522a8ba91"
    }
@@ -551,7 +551,7 @@
    ],
    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2025/",
    "read": {
-    "accessed_utc": "2026-11-10T22:39:04Z",
+    "accessed_utc": "2026-11-10T23:52:29Z",
     "bytes": 2018,
     "sha256": "adb05cf15c5be8e3839d8cdfefc02f1beb96f7b40bcf3ebc456e2202f8a4348a"
    }
@@ -606,7 +606,7 @@
    ],
    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB37/",
    "read": {
-    "accessed_utc": "2026-11-10T22:39:10Z",
+    "accessed_utc": "2026-11-10T23:52:35Z",
     "bytes": 2245,
     "sha256": "49f8faf08b4e391d2aa10a37d47beeeb923aada20c8514e8c5f184a4fd81c997"
    }
@@ -821,7 +821,7 @@
    ],
    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2739/",
    "read": {
-    "accessed_utc": "2026-11-10T22:39:16Z",
+    "accessed_utc": "2026-11-10T23:52:41Z",
     "bytes": 10010,
     "sha256": "4ab6d9c0e84b8d2d25917c113416fbfb2b33c02422f48f109d843b07caf18190"
    }
@@ -864,7 +864,7 @@
    ],
    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2641/",
    "read": {
-    "accessed_utc": "2026-11-10T22:39:22Z",
+    "accessed_utc": "2026-11-10T23:52:47Z",
     "bytes": 1908,
     "sha256": "4f281bb071bb32249f155c3538957a8c7e448be7484d49bcc3ef99acd9ea1d4f"
    }
@@ -1017,7 +1017,7 @@
    ],
    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB194/",
    "read": {
-    "accessed_utc": "2026-11-10T22:39:28Z",
+    "accessed_utc": "2026-11-10T23:52:53Z",
     "bytes": 6673,
     "sha256": "82b934a105322d303cce74901401fb05ef4320216b5d88b725528113937967f4"
    }
@@ -1066,9 +1066,1102 @@
    ],
    "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2282/",
    "read": {
-    "accessed_utc": "2026-11-10T22:39:34Z",
+    "accessed_utc": "2026-11-10T23:52:59Z",
     "bytes": 2366,
     "sha256": "b53e6bf40ba191f4d66a8023b41896b6fce7441846be5eda6a629a58b2e6b303"
+   }
+  },
+  "HB 2289": {
+   "bill_no": "HB2289",
+   "name": "HB 2289",
+   "short_title": "Limiting and discontinuing the Kansas affordable housing tax credit and expanding transferability of Kansas housing investor tax credits.",
+   "status": "Approved by Governor",
+   "measure_state": "enacted",
+   "original_sponsor": [
+    "House Committee on Transportation"
+   ],
+   "effective_date": "This act shall take effect and be in force from and after its publication in the statute book.",
+   "versions": [
+    {
+     "version": "Enrolled",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2289/hb2289_enrolled.pdf"
+    },
+    {
+     "version": "As Amended by Senate Committee on Transportation",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2289/hb2289_01_0000.pdf"
+    },
+    {
+     "version": "As introduced",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2289/hb2289_00_0000.pdf"
+    }
+   ],
+   "history": [
+    {
+     "session_date": "2025-04-11",
+     "occurred": "2025-04-25T11:37:30",
+     "chamber": "House",
+     "status": "Approved by Governor on Thursday, April 24, 2025"
+    },
+    {
+     "session_date": "2025-04-11",
+     "occurred": "2025-04-18T09:57:08",
+     "chamber": "House",
+     "status": "Enrolled and presented to Governor on Friday, April 18, 2025"
+    },
+    {
+     "session_date": "2025-04-11",
+     "occurred": "2025-04-14T12:30:29",
+     "chamber": "House",
+     "status": "Engrossed on Monday, April 14, 2025"
+    },
+    {
+     "session_date": "2025-04-11",
+     "occurred": "2025-04-11T16:16:37",
+     "chamber": "House",
+     "status": "Conference Committee Report was adopted"
+    },
+    {
+     "session_date": "2025-04-11",
+     "occurred": "2025-04-11T15:28:57",
+     "chamber": "House",
+     "status": "Motion to suspend Joint Rule 4 (k) to allow consideration adopted"
+    },
+    {
+     "session_date": "2025-04-11",
+     "occurred": "2025-04-11T13:58:22",
+     "chamber": "Senate",
+     "status": "Conference Committee Report was adopted"
+    },
+    {
+     "session_date": "2025-04-11",
+     "occurred": "2025-04-11T12:39:39",
+     "chamber": "Senate",
+     "status": "Conference committee report now available"
+    },
+    {
+     "session_date": "2025-04-10",
+     "occurred": "2025-04-10T12:30:47",
+     "chamber": "Senate",
+     "status": "Motion to suspend Joint Rule 4 (k) to allow consideration adopted"
+    },
+    {
+     "session_date": "2025-03-26",
+     "occurred": "2025-03-26T14:59:41",
+     "chamber": "Senate",
+     "status": "Senator Alley, Senator Owens, and Senator Ware are appointed to replace Senator Petersen, Senator Kloos, and Senator Corson on the Conference Committee"
+    },
+    {
+     "session_date": "2025-03-25",
+     "occurred": "2025-03-25T17:09:13",
+     "chamber": "House",
+     "status": "Representative Tarwater, Representative Turk, and Representative Sawyer Clayton are appointed to replace Representative Francis, Representative Essex, and Representative Helgerson on the Conference Committee"
+    },
+    {
+     "session_date": "2025-03-24",
+     "occurred": "2025-03-24T10:33:50",
+     "chamber": "Senate",
+     "status": "Motion to accede adopted; Senator Petersen, Senator Kloos, Senator Corson, , appointed as conferees"
+    },
+    {
+     "session_date": "2025-03-20",
+     "occurred": "2025-03-20T17:50:37",
+     "chamber": "House",
+     "status": "Nonconcurred with amendments; Conference Committee requested; appointed , and"
+    },
+    {
+     "session_date": "2025-03-19",
+     "occurred": "2025-03-19T17:48:48",
+     "chamber": "Senate",
+     "status": "Emergency Final Action - Passed as amended"
+    },
+    {
+     "session_date": "2025-03-19",
+     "occurred": "2025-03-19T15:47:25",
+     "chamber": "Senate",
+     "status": "fa_fabc_912"
+    },
+    {
+     "session_date": "2025-03-19",
+     "occurred": "2025-03-19T14:34:44",
+     "chamber": "Senate",
+     "status": "Committee of the Whole - Be passed as amended"
+    },
+    {
+     "session_date": "2025-03-19",
+     "occurred": "2025-03-19T14:34:13",
+     "chamber": "Senate",
+     "status": "Committee of the Whole - Committee Report be adopted"
+    },
+    {
+     "session_date": "2025-03-19",
+     "occurred": "2025-03-19T14:33:51",
+     "chamber": "Senate",
+     "status": "Committee of the Whole - Now working on"
+    },
+    {
+     "session_date": "2025-03-05",
+     "occurred": "2025-03-05T14:51:18",
+     "chamber": "Senate",
+     "status": "Committee Report recommending bill be passed as amended by"
+    },
+    {
+     "session_date": "2025-03-03",
+     "occurred": "2025-02-26T11:54:44",
+     "chamber": "Senate",
+     "status": "Hearing: Monday, March 3, 2025, 8:30 AM \u2014 Room 546-S"
+    },
+    {
+     "session_date": "2025-02-26",
+     "occurred": "2025-02-26T08:15:34",
+     "chamber": "Senate",
+     "status": "Referred to Senate Committee on Transportation"
+    },
+    {
+     "session_date": "2025-02-25",
+     "occurred": "2025-02-25T13:09:26",
+     "chamber": "Senate",
+     "status": "Received and Introduced"
+    },
+    {
+     "session_date": "2025-02-20",
+     "occurred": "2025-02-20T10:19:18",
+     "chamber": "House",
+     "status": "Final Action - Passed"
+    },
+    {
+     "session_date": "2025-02-19",
+     "occurred": "2025-02-19T14:17:19",
+     "chamber": "House",
+     "status": "Committee of the Whole - Be passed"
+    },
+    {
+     "session_date": "2025-02-19",
+     "occurred": "2025-02-19T14:13:56",
+     "chamber": "House",
+     "status": "Committee of the Whole - Now working on"
+    },
+    {
+     "session_date": "2025-02-14",
+     "occurred": "2025-02-14T12:25:30",
+     "chamber": "House",
+     "status": "Committee Report recommending bill be passed by"
+    },
+    {
+     "session_date": "2025-02-13",
+     "occurred": "2025-02-11T16:18:27",
+     "chamber": "House",
+     "status": "Hearing: Thursday, February 13, 2025, 1:30 PM \u2014 Room 582-N"
+    },
+    {
+     "session_date": "2025-02-05",
+     "occurred": "2025-02-06T10:06:24",
+     "chamber": "House",
+     "status": "Referred to House Committee on Transportation"
+    },
+    {
+     "session_date": "2025-02-05",
+     "occurred": "2025-02-05T12:35:34",
+     "chamber": "House",
+     "status": "Introduced"
+    }
+   ],
+   "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2289/",
+   "read": {
+    "accessed_utc": "2026-11-10T23:53:05Z",
+    "bytes": 8850,
+    "sha256": "b289c6528db27226aa716d75cb6d2eaba16e1f292482870ce73820ed80ee5529"
+   }
+  },
+  "HB 2596": {
+   "bill_no": "HB2596",
+   "name": "HB 2596",
+   "short_title": "Permitting the secretary of corrections to enter into certain contracts for the production of manufactured or modular homes for a pilot program at the Hutchinson correctional facility under the prison-made goods act.",
+   "status": "Approved by Governor",
+   "measure_state": "enacted",
+   "original_sponsor": [
+    "Representative Sweely"
+   ],
+   "effective_date": "This act shall take effect and be in force from and after its publication in the Kansas register.",
+   "versions": [
+    {
+     "version": "Enrolled",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2596/hb2596_enrolled.pdf"
+    },
+    {
+     "version": "{As Amended by Senate Committee of the Whole}",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2596/hb2596_03_0000.pdf"
+    },
+    {
+     "version": "As Amended by Senate Committee on Commerce",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2596/hb2596_02_0000.pdf"
+    },
+    {
+     "version": "As Amended by House Committee on Commerce, Labor and Economic Development",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2596/hb2596_01_0000.pdf"
+    },
+    {
+     "version": "As introduced",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2596/hb2596_00_0000.pdf"
+    }
+   ],
+   "history": [
+    {
+     "session_date": "2026-04-09",
+     "occurred": "2026-04-09T17:55:47",
+     "chamber": "House",
+     "status": "Approved by Governor on Thursday, April 9, 2026"
+    },
+    {
+     "session_date": "2026-04-09",
+     "occurred": "2026-04-03T10:47:12",
+     "chamber": "House",
+     "status": "Enrolled and presented to Governor on Friday, April 3, 2026"
+    },
+    {
+     "session_date": "2026-04-09",
+     "occurred": "2026-03-31T11:23:55",
+     "chamber": "House",
+     "status": "Reengrossed on Monday, March 30, 2026"
+    },
+    {
+     "session_date": "2026-03-26",
+     "occurred": "2026-03-26T21:29:17",
+     "chamber": "House",
+     "status": "Conference Committee Report was adopted"
+    },
+    {
+     "session_date": "2026-03-26",
+     "occurred": "2026-03-26T15:33:30",
+     "chamber": "Senate",
+     "status": "Conference Committee Report was adopted"
+    },
+    {
+     "session_date": "2026-03-26",
+     "occurred": "2026-03-26T13:44:52",
+     "chamber": "Senate",
+     "status": "Conference committee report now available"
+    },
+    {
+     "session_date": "2026-03-25",
+     "occurred": "2026-03-25T11:08:28",
+     "chamber": "Senate",
+     "status": "Senator Miller is appointed to replace Senator Faust Goudeau on the Conference Committee"
+    },
+    {
+     "session_date": "2026-03-24",
+     "occurred": "2026-03-24T11:55:52",
+     "chamber": "Senate",
+     "status": "Motion to accede adopted; Senator Alley, Senator Owens, Senator Faust Goudeau, , appointed as conferees"
+    },
+    {
+     "session_date": "2026-03-23",
+     "occurred": "2026-03-23T15:25:48",
+     "chamber": "House",
+     "status": "Nonconcurred with amendments; Conference Committee requested; appointed , and"
+    },
+    {
+     "session_date": "2026-03-19",
+     "occurred": "2026-03-19T19:55:01",
+     "chamber": "Senate",
+     "status": "Emergency Final Action - Passed as amended"
+    },
+    {
+     "session_date": "2026-03-19",
+     "occurred": "2026-03-19T19:03:08",
+     "chamber": "Senate",
+     "status": "fa_fabc_912"
+    },
+    {
+     "session_date": "2026-03-19",
+     "occurred": "2026-03-19T14:49:56",
+     "chamber": "Senate",
+     "status": "Committee of the Whole - Be passed as further amended"
+    },
+    {
+     "session_date": "2026-03-19",
+     "occurred": "2026-03-19T14:31:19",
+     "chamber": "Senate",
+     "status": "Committee of the Whole - Amendment by was adopted"
+    },
+    {
+     "session_date": "2026-03-19",
+     "occurred": "2026-03-19T14:27:54",
+     "chamber": "Senate",
+     "status": "Committee of the Whole - Motion to Amend - Offered by"
+    },
+    {
+     "session_date": "2026-03-19",
+     "occurred": "2026-03-19T14:25:16",
+     "chamber": "Senate",
+     "status": "Committee of the Whole - Committee Report be adopted"
+    },
+    {
+     "session_date": "2026-03-19",
+     "occurred": "2026-03-19T14:25:03",
+     "chamber": "Senate",
+     "status": "Committee of the Whole - Now working on"
+    },
+    {
+     "session_date": "2026-03-18",
+     "occurred": "2026-03-18T13:14:29",
+     "chamber": "Senate",
+     "status": "Committee Report recommending bill be passed as amended by"
+    },
+    {
+     "session_date": "2026-03-11",
+     "occurred": "2026-03-09T14:40:45",
+     "chamber": "Senate",
+     "status": "Hearing: Wednesday, March 11, 2026, 1:30 PM \u2014 Room 159-S"
+    },
+    {
+     "session_date": "2026-02-26",
+     "occurred": "2026-02-26T08:03:56",
+     "chamber": "Senate",
+     "status": "Referred to Senate Committee on Commerce"
+    },
+    {
+     "session_date": "2026-02-25",
+     "occurred": "2026-02-25T12:27:01",
+     "chamber": "Senate",
+     "status": "Received and Introduced"
+    },
+    {
+     "session_date": "2026-02-25",
+     "occurred": "2026-02-25T11:50:14",
+     "chamber": "House",
+     "status": "Engrossed on Monday, February 23, 2026"
+    },
+    {
+     "session_date": "2026-02-19",
+     "occurred": "2026-02-19T08:53:54",
+     "chamber": "House",
+     "status": "Final Action - Passed as amended"
+    },
+    {
+     "session_date": "2026-02-18",
+     "occurred": "2026-02-18T21:33:49",
+     "chamber": "House",
+     "status": "Committee of the Whole - Be passed as amended"
+    },
+    {
+     "session_date": "2026-02-18",
+     "occurred": "2026-02-18T21:27:21",
+     "chamber": "House",
+     "status": "Representative Sweely raised a question of germaneness. The amendment was ruled not germane"
+    },
+    {
+     "session_date": "2026-02-18",
+     "occurred": "2026-02-18T21:22:59",
+     "chamber": "House",
+     "status": "Committee of the Whole - Motion to Amend - Offered by"
+    },
+    {
+     "session_date": "2026-02-18",
+     "occurred": "2026-02-18T21:15:57",
+     "chamber": "House",
+     "status": "Committee of the Whole - Committee Report be adopted"
+    },
+    {
+     "session_date": "2026-02-18",
+     "occurred": "2026-02-18T21:15:47",
+     "chamber": "House",
+     "status": "Committee of the Whole - Now working on"
+    },
+    {
+     "session_date": "2026-02-17",
+     "occurred": "2026-02-17T12:40:43",
+     "chamber": "House",
+     "status": "Committee Report recommending bill be passed as amended by"
+    },
+    {
+     "session_date": "2026-02-13",
+     "occurred": "2026-02-09T13:22:49",
+     "chamber": "House",
+     "status": "Hearing: Friday, February 13, 2026, 1:30 PM \u2014 Room 346-S"
+    },
+    {
+     "session_date": "2026-01-29",
+     "occurred": "2026-01-30T08:31:44",
+     "chamber": "House",
+     "status": "Referred to House Committee on Commerce, Labor and Economic Development"
+    },
+    {
+     "session_date": "2026-01-29",
+     "occurred": "2026-01-29T12:19:25",
+     "chamber": "House",
+     "status": "Introduced"
+    }
+   ],
+   "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2596/",
+   "read": {
+    "accessed_utc": "2026-11-10T23:53:11Z",
+    "bytes": 10230,
+    "sha256": "cd396778d69dcb80894c79e3c38237b5c28fb4ec2e4d265094d47f99d9dd4a08"
+   }
+  },
+  "SB 391": {
+   "bill_no": "SB391",
+   "name": "SB 391",
+   "short_title": "Prohibiting cities and counties from adopting or enforcing any ordinance or resolution that requires landlords to lease housing to tenants receiving financial assistance from or through the housing choice voucher program or any other housing assistance program or that otherwise restricts a landlord's ability to consider the income source of a prospective tenant.",
+   "status": "Vetoes Overridden",
+   "measure_state": "enacted",
+   "original_sponsor": [
+    "Senate Committee on Federal and State Affairs"
+   ],
+   "effective_date": "This act shall take effect and be in force from and after its publication in the statute book.",
+   "versions": [
+    {
+     "version": "Enrolled",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_391/sb391_enrolled.pdf"
+    },
+    {
+     "version": "As Amended by House Committee on Federal and State Affairs",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/sb391_01_0000.pdf"
+    },
+    {
+     "version": "As introduced",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_391/sb391_00_0000.pdf"
+    }
+   ],
+   "history": [
+    {
+     "session_date": "2026-04-10",
+     "occurred": "2026-04-10T16:45:13",
+     "chamber": "House",
+     "status": "Motion to override veto prevailed"
+    },
+    {
+     "session_date": "2026-04-09",
+     "occurred": "2026-04-09T14:59:33",
+     "chamber": "Senate",
+     "status": "Motion to override veto prevailed"
+    },
+    {
+     "session_date": "2026-04-09",
+     "occurred": "2026-04-08T16:31:05",
+     "chamber": "Senate",
+     "status": "Vetoed by Governor; Returned to on Wednesday, April 8, 2026"
+    },
+    {
+     "session_date": "2026-04-09",
+     "occurred": "2026-03-30T16:24:33",
+     "chamber": "Senate",
+     "status": "Enrolled and presented to Governor on Monday, March 30, 2026"
+    },
+    {
+     "session_date": "2026-03-27",
+     "occurred": "2026-03-27T19:32:57",
+     "chamber": "Senate",
+     "status": "Conference Committee Report was adopted"
+    },
+    {
+     "session_date": "2026-03-25",
+     "occurred": "2026-03-25T16:48:08",
+     "chamber": "House",
+     "status": "Conference Committee Report was adopted"
+    },
+    {
+     "session_date": "2026-03-25",
+     "occurred": "2026-03-25T12:41:14",
+     "chamber": "House",
+     "status": "Conference committee report now available"
+    },
+    {
+     "session_date": "2026-03-25",
+     "occurred": "2026-03-25T10:23:12",
+     "chamber": "Senate",
+     "status": "Conference Committee Report agree to disagree adopted; Senator Thompson, Senator Blew, Senator Faust Goudeau, , appointed as second conferees"
+    },
+    {
+     "session_date": "2026-03-24",
+     "occurred": "2026-03-24T16:07:42",
+     "chamber": "House",
+     "status": "Conference Committee Report agree to disagree adopted; Representative Kessler, Representative Schmoe, Representative Meyer, , appointed as second conferees"
+    },
+    {
+     "session_date": "2026-03-24",
+     "occurred": "2026-03-24T15:15:08",
+     "chamber": "House",
+     "status": "Conference committee report now available"
+    },
+    {
+     "session_date": "2026-03-23",
+     "occurred": "2026-03-23T14:26:31",
+     "chamber": "House",
+     "status": "Motion to accede adopted; Representative Kessler, Representative Schmoe, Representative Meyer, , appointed as conferees"
+    },
+    {
+     "session_date": "2026-03-23",
+     "occurred": "2026-03-23T10:53:03",
+     "chamber": "Senate",
+     "status": "Nonconcurred with amendments; Conference Committee requested; appointed , and"
+    },
+    {
+     "session_date": "2026-03-18",
+     "occurred": "2026-03-18T16:00:26",
+     "chamber": "House",
+     "status": "Emergency Final Action - Passed as amended"
+    },
+    {
+     "session_date": "2026-03-18",
+     "occurred": "2026-03-18T15:44:07",
+     "chamber": "House",
+     "status": "Motion to advance to Emergency Final Action adopted"
+    },
+    {
+     "session_date": "2026-03-18",
+     "occurred": "2026-03-18T11:27:37",
+     "chamber": "House",
+     "status": "Committee of the Whole - Be passed as amended"
+    },
+    {
+     "session_date": "2026-03-18",
+     "occurred": "2026-03-18T10:56:46",
+     "chamber": "House",
+     "status": "Committee of the Whole - Committee Report be adopted"
+    },
+    {
+     "session_date": "2026-03-18",
+     "occurred": "2026-03-18T10:56:26",
+     "chamber": "House",
+     "status": "Committee of the Whole - Now working on"
+    },
+    {
+     "session_date": "2026-03-11",
+     "occurred": "2026-03-11T12:34:38",
+     "chamber": "House",
+     "status": "Committee Report recommending bill be passed as amended by"
+    },
+    {
+     "session_date": "2026-03-05",
+     "occurred": "2026-02-27T11:45:48",
+     "chamber": "House",
+     "status": "Hearing: Thursday, March 5, 2026, 9:00 AM \u2014 Room 346-S"
+    },
+    {
+     "session_date": "2026-02-18",
+     "occurred": "2026-02-19T07:36:11",
+     "chamber": "House",
+     "status": "Referred to House Committee on Federal and State Affairs"
+    },
+    {
+     "session_date": "2026-02-18",
+     "occurred": "2026-02-18T14:39:11",
+     "chamber": "House",
+     "status": "Received and Introduced"
+    },
+    {
+     "session_date": "2026-02-18",
+     "occurred": "2026-02-18T11:10:15",
+     "chamber": "Senate",
+     "status": "Final Action - Passed"
+    },
+    {
+     "session_date": "2026-02-17",
+     "occurred": "2026-02-17T16:55:00",
+     "chamber": "Senate",
+     "status": "Committee of the Whole - Be passed"
+    },
+    {
+     "session_date": "2026-02-17",
+     "occurred": "2026-02-17T16:45:05",
+     "chamber": "Senate",
+     "status": "Committee of the Whole - Now working on"
+    },
+    {
+     "session_date": "2026-02-11",
+     "occurred": "2026-02-11T15:47:24",
+     "chamber": "Senate",
+     "status": "Committee Report recommending bill be passed by"
+    },
+    {
+     "session_date": "2026-02-05",
+     "occurred": "2026-02-02T11:48:51",
+     "chamber": "Senate",
+     "status": "Hearing: Thursday, February 5, 2026, 10:30 AM \u2014 Room 144-S"
+    },
+    {
+     "session_date": "2026-01-28",
+     "occurred": "2026-01-28T07:52:05",
+     "chamber": "Senate",
+     "status": "Referred to Senate Committee on Federal and State Affairs"
+    },
+    {
+     "session_date": "2026-01-27",
+     "occurred": "2026-01-27T15:43:32",
+     "chamber": "Senate",
+     "status": "Introduced"
+    }
+   ],
+   "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB391/",
+   "read": {
+    "accessed_utc": "2026-11-10T23:53:17Z",
+    "bytes": 8982,
+    "sha256": "d9ba8da255c9f1201e084ab32133bf18e0c44a054aa05bf8f3db37495fb1a5ca"
+   }
+  },
+  "HB 2504": {
+   "bill_no": "HB2504",
+   "name": "HB 2504",
+   "short_title": "Prohibiting cities and counties from restricting the discretion of landlords not to rent residential or commercial property on grounds including prospective tenants receipt of housing assistance or eviction or criminal history, and permitting cities and counties to prohibit discrimination by landlords on the basis of receipt of veterans benefits.",
+   "status": "Dead / Failed",
+   "measure_state": "dead",
+   "original_sponsor": [
+    "House Committee on Commerce, Labor and Economic Development"
+   ],
+   "effective_date": "This act shall take effect and be in force from and after its publication in the statute book.",
+   "versions": [
+    {
+     "version": "As introduced",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2504/hb2504_00_0000.pdf"
+    }
+   ],
+   "history": [
+    {
+     "session_date": "2026-04-10",
+     "occurred": "2026-04-27T09:51:19",
+     "chamber": "Senate",
+     "status": "Died in Senate Committee"
+    },
+    {
+     "session_date": "2026-03-11",
+     "occurred": "2026-03-04T16:05:47",
+     "chamber": "Senate",
+     "status": "Hearing: Wednesday, March 11, 2026, 1:30 PM \u2014 Room 159-S"
+    },
+    {
+     "session_date": "2026-02-19",
+     "occurred": "2026-02-19T08:29:23",
+     "chamber": "Senate",
+     "status": "Referred to Senate Committee on Commerce"
+    },
+    {
+     "session_date": "2026-02-18",
+     "occurred": "2026-02-18T14:18:37",
+     "chamber": "Senate",
+     "status": "Received and Introduced"
+    },
+    {
+     "session_date": "2026-02-18",
+     "occurred": "2026-02-18T10:31:35",
+     "chamber": "House",
+     "status": "Final Action - Passed"
+    },
+    {
+     "session_date": "2026-02-17",
+     "occurred": "2026-02-17T16:31:51",
+     "chamber": "House",
+     "status": "Committee of the Whole - Be passed"
+    },
+    {
+     "session_date": "2026-02-17",
+     "occurred": "2026-02-17T16:18:29",
+     "chamber": "House",
+     "status": "Committee of the Whole - Now working on"
+    },
+    {
+     "session_date": "2026-02-16",
+     "occurred": "2026-02-16T12:59:52",
+     "chamber": "House",
+     "status": "Committee Report recommending bill be passed by"
+    },
+    {
+     "session_date": "2026-02-05",
+     "occurred": "2026-01-28T12:39:01",
+     "chamber": "House",
+     "status": "Hearing: Thursday, February 5, 2026, 9:00 AM \u2014 Room 346-S"
+    },
+    {
+     "session_date": "2026-01-21",
+     "occurred": "2026-01-22T09:35:40",
+     "chamber": "House",
+     "status": "Referred to House Committee on Federal and State Affairs"
+    },
+    {
+     "session_date": "2026-01-21",
+     "occurred": "2026-01-21T12:02:51",
+     "chamber": "House",
+     "status": "Introduced"
+    }
+   ],
+   "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2504/",
+   "read": {
+    "accessed_utc": "2026-11-10T23:53:23Z",
+    "bytes": 4431,
+    "sha256": "8bb545f0f63599db4dee0d8adbe0d75efbab1331f4fa201cdcd34b582b11ce52"
+   }
+  },
+  "HB 2096": {
+   "bill_no": "HB2096",
+   "name": "HB 2096",
+   "short_title": "Providing for transferability of Kansas housing investor tax credits from the year that the credit was originally issued.",
+   "status": "Dead / Failed",
+   "measure_state": "dead",
+   "original_sponsor": [
+    "House Committee on Taxation"
+   ],
+   "effective_date": "This act shall take effect and be in force from and after its publication in the statute book.",
+   "versions": [
+    {
+     "version": "As introduced",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2096/hb2096_00_0000.pdf"
+    }
+   ],
+   "history": [
+    {
+     "session_date": "2026-04-10",
+     "occurred": "2026-04-27T09:18:20",
+     "chamber": "Senate",
+     "status": "Died in Senate Committee"
+    },
+    {
+     "session_date": "2025-03-11",
+     "occurred": "2025-03-05T16:23:28",
+     "chamber": "Senate",
+     "status": "Hearing: Tuesday, March 11, 2025, 9:30 AM \u2014 Room 548-S"
+    },
+    {
+     "session_date": "2025-02-27",
+     "occurred": "2025-02-27T08:32:05",
+     "chamber": "Senate",
+     "status": "Referred to Senate Committee on Assessment and Taxation"
+    },
+    {
+     "session_date": "2025-02-26",
+     "occurred": "2025-02-26T12:49:50",
+     "chamber": "Senate",
+     "status": "Received and Introduced"
+    },
+    {
+     "session_date": "2025-02-26",
+     "occurred": "2025-02-26T11:36:41",
+     "chamber": "House",
+     "status": "Final Action - Passed"
+    },
+    {
+     "session_date": "2025-02-25",
+     "occurred": "2025-02-25T11:12:40",
+     "chamber": "House",
+     "status": "Committee of the Whole - Be passed"
+    },
+    {
+     "session_date": "2025-02-25",
+     "occurred": "2025-02-25T11:11:40",
+     "chamber": "House",
+     "status": "Committee of the Whole - Now working on"
+    },
+    {
+     "session_date": "2025-02-18",
+     "occurred": "2025-02-18T12:11:53",
+     "chamber": "House",
+     "status": "Committee Report recommending bill be passed by"
+    },
+    {
+     "session_date": "2025-02-03",
+     "occurred": "2025-01-29T12:05:39",
+     "chamber": "House",
+     "status": "Hearing: Monday, February 3, 2025, 3:30 PM \u2014 Room 346-S"
+    },
+    {
+     "session_date": "2025-01-27",
+     "occurred": "2025-01-28T09:31:01",
+     "chamber": "House",
+     "status": "Referred to House Committee on Taxation"
+    },
+    {
+     "session_date": "2025-01-27",
+     "occurred": "2025-01-27T11:00:39",
+     "chamber": "House",
+     "status": "Introduced"
+    }
+   ],
+   "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2096/",
+   "read": {
+    "accessed_utc": "2026-11-10T23:53:29Z",
+    "bytes": 3620,
+    "sha256": "fbe32c3e5ed7571f47a67fa84677b1c86661df4effe847fecf307c401be37743"
+   }
+  },
+  "SB 72": {
+   "bill_no": "SB72",
+   "name": "SB 72",
+   "short_title": "Providing for transferability of Kansas housing investor tax credits from the year that the credit was originally issued.",
+   "status": "Dead / Failed",
+   "measure_state": "dead",
+   "original_sponsor": [
+    "Senate Committee on Assessment and Taxation"
+   ],
+   "effective_date": "This act shall take effect and be in force from and after its publication in the statute book.",
+   "versions": [
+    {
+     "version": "As introduced",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_72/sb72_00_0000.pdf"
+    }
+   ],
+   "history": [
+    {
+     "session_date": "2026-04-10",
+     "occurred": "2026-04-29T11:13:29",
+     "chamber": "Senate",
+     "status": "Died in Committee"
+    },
+    {
+     "session_date": "2025-01-24",
+     "occurred": "2025-01-24T07:29:21",
+     "chamber": "Senate",
+     "status": "Referred to Senate Committee on Assessment and Taxation"
+    },
+    {
+     "session_date": "2025-01-23",
+     "occurred": "2025-01-23T14:57:51",
+     "chamber": "Senate",
+     "status": "Introduced"
+    }
+   ],
+   "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB72/",
+   "read": {
+    "accessed_utc": "2026-11-10T23:53:35Z",
+    "bytes": 1702,
+    "sha256": "81783291c50f68c14b47448d9f94c6e9df1280f88ef54fbcd7e7a0738a0f78be"
+   }
+  },
+  "HB 2119": {
+   "bill_no": "HB2119",
+   "name": "HB 2119",
+   "short_title": "Discontinuing the Kansas affordable housing tax credit for qualified developments receiving a 4% federal tax credit.",
+   "status": "Dead / Failed",
+   "measure_state": "dead",
+   "original_sponsor": [
+    "House Committee on Commerce, Labor and Economic Development"
+   ],
+   "effective_date": "This act shall take effect and be in force from and after its publication in the statute book.",
+   "versions": [
+    {
+     "version": "As Amended by Senate Committee on Commerce",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2119/hb2119_02_0000.pdf"
+    },
+    {
+     "version": "As Amended by House Committee on Commerce, Labor and Economic Development",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2119/hb2119_01_0000.pdf"
+    },
+    {
+     "version": "As introduced",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2119/hb2119_00_0000.pdf"
+    }
+   ],
+   "history": [
+    {
+     "session_date": "2026-04-10",
+     "occurred": "2026-04-27T09:18:32",
+     "chamber": "Senate",
+     "status": "Died in Senate Committee"
+    },
+    {
+     "session_date": "2026-01-12",
+     "occurred": "2026-01-12T10:25:44",
+     "chamber": "Senate",
+     "status": "Withdrawn from Calendar, Rereferred to Senate Committee on Commerce"
+    },
+    {
+     "session_date": "2025-03-24",
+     "occurred": "2025-03-24T10:53:05",
+     "chamber": "Senate",
+     "status": "Withdrawn from and referred to Committee of the Whole"
+    },
+    {
+     "session_date": "2025-03-21",
+     "occurred": "2025-03-21T08:43:48",
+     "chamber": "Senate",
+     "status": "Withdrawn from Calendar; Referred to Senate Committee on Federal and State Affairs"
+    },
+    {
+     "session_date": "2025-03-18",
+     "occurred": "2025-03-18T15:34:36",
+     "chamber": "Senate",
+     "status": "Committee Report recommending bill be passed as amended by"
+    },
+    {
+     "session_date": "2025-03-06",
+     "occurred": "2025-03-04T14:48:24",
+     "chamber": "Senate",
+     "status": "Hearing: Thursday, March 6, 2025, 1:30 PM \u2014 Room 159-S"
+    },
+    {
+     "session_date": "2025-02-26",
+     "occurred": "2025-02-26T08:10:34",
+     "chamber": "Senate",
+     "status": "Referred to Senate Committee on Commerce"
+    },
+    {
+     "session_date": "2025-02-25",
+     "occurred": "2025-02-25T13:08:42",
+     "chamber": "Senate",
+     "status": "Received and Introduced"
+    },
+    {
+     "session_date": "2025-02-20",
+     "occurred": "2025-02-20T13:14:12",
+     "chamber": "House",
+     "status": "Engrossed on Thursday, February 20, 2025"
+    },
+    {
+     "session_date": "2025-02-20",
+     "occurred": "2025-02-20T10:00:39",
+     "chamber": "House",
+     "status": "Final Action - Passed as amended"
+    },
+    {
+     "session_date": "2025-02-19",
+     "occurred": "2025-02-19T16:35:48",
+     "chamber": "House",
+     "status": "Committee of the Whole - Be passed as amended"
+    },
+    {
+     "session_date": "2025-02-19",
+     "occurred": "2025-02-19T16:23:50",
+     "chamber": "House",
+     "status": "Committee of the Whole - Committee Report be adopted"
+    },
+    {
+     "session_date": "2025-02-19",
+     "occurred": "2025-02-19T16:23:31",
+     "chamber": "House",
+     "status": "Committee of the Whole - Now working on"
+    },
+    {
+     "session_date": "2025-02-18",
+     "occurred": "2025-02-18T12:04:46",
+     "chamber": "House",
+     "status": "Committee Report recommending bill be passed as amended by"
+    },
+    {
+     "session_date": "2025-02-06",
+     "occurred": "2025-01-30T16:28:59",
+     "chamber": "House",
+     "status": "Hearing: Thursday, February 6, 2025, 1:30 PM \u2014 Room 346-S"
+    },
+    {
+     "session_date": "2025-01-28",
+     "occurred": "2025-01-29T10:01:49",
+     "chamber": "House",
+     "status": "Referred to House Committee on Commerce, Labor and Economic Development"
+    },
+    {
+     "session_date": "2025-01-28",
+     "occurred": "2025-01-28T11:20:56",
+     "chamber": "House",
+     "status": "Introduced"
+    }
+   ],
+   "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2119/",
+   "read": {
+    "accessed_utc": "2026-11-10T23:53:41Z",
+    "bytes": 6013,
+    "sha256": "4be536aa45ff23316ef75d267a7af6f537ec0e2a8ce80cf4128f8c819aa887a2"
+   }
+  },
+  "SB 283": {
+   "bill_no": "SB283",
+   "name": "SB 283",
+   "short_title": "Decreasing individual income tax rates, discontinuing tax credits of the high performance incentive program and the Kansas affordable housing tax credit act, discontinuing payroll withholding tax benefits of the promoting employment across Kansas act, discontinuing the crediting of certain amounts to the job creation program fund and repealing certain tax credits.",
+   "status": "Dead / Failed",
+   "measure_state": "dead",
+   "original_sponsor": [
+    "Senate Committee on Assessment and Taxation"
+   ],
+   "effective_date": "This act shall take effect and be in force from and after its publication in the Kansas register.",
+   "versions": [
+    {
+     "version": "As introduced",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_283/sb283_00_0000.pdf"
+    }
+   ],
+   "history": [
+    {
+     "session_date": "2026-04-10",
+     "occurred": "2026-04-29T14:14:47",
+     "chamber": "Senate",
+     "status": "Died in Committee"
+    },
+    {
+     "session_date": "2025-03-06",
+     "occurred": "2025-03-05T12:17:08",
+     "chamber": "Senate",
+     "status": "Hearing continuation: Thursday, March 6, 2025, 9:30 AM \u2014 Room 548-S"
+    },
+    {
+     "session_date": "2025-03-05",
+     "occurred": "2025-03-05T12:17:08",
+     "chamber": "Senate",
+     "status": "Hearing: Wednesday, March 5, 2025, 9:30 AM \u2014 Room 548-S"
+    },
+    {
+     "session_date": "2025-03-04",
+     "occurred": "2025-03-04T08:08:34",
+     "chamber": "Senate",
+     "status": "Referred to Senate Committee on Assessment and Taxation"
+    },
+    {
+     "session_date": "2025-03-03",
+     "occurred": "2025-03-03T14:41:49",
+     "chamber": "Senate",
+     "status": "Introduced"
+    }
+   ],
+   "source_url": "https://www.kslegislature.gov/api/v1/bill_status/SB283/",
+   "read": {
+    "accessed_utc": "2026-11-10T23:53:47Z",
+    "bytes": 3218,
+    "sha256": "2f8d42626c492e4aa684a8405024bdd8cf5597b815998644a5c95918bbfb5eef"
+   }
+  },
+  "HB 2621": {
+   "bill_no": "HB2621",
+   "name": "HB 2621",
+   "short_title": "Providing a property tax exemption for real property owned by a not-for-profit organization and used to provide affordable housing.",
+   "status": "Dead / Failed",
+   "measure_state": "dead",
+   "original_sponsor": [
+    "House Committee on Taxation"
+   ],
+   "effective_date": "This act shall take effect and be in force from and after its publication in the statute book.",
+   "versions": [
+    {
+     "version": "As introduced",
+     "document": "/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2621/hb2621_00_0000.pdf"
+    }
+   ],
+   "history": [
+    {
+     "session_date": "2026-04-10",
+     "occurred": "2026-05-05T10:37:20",
+     "chamber": "House",
+     "status": "Died in Committee"
+    },
+    {
+     "session_date": "2026-02-24",
+     "occurred": "2026-02-18T10:37:42",
+     "chamber": "House",
+     "status": "Hearing: Tuesday, February 24, 2026, 3:30 PM \u2014 Room 346-S"
+    },
+    {
+     "session_date": "2026-02-02",
+     "occurred": "2026-02-03T09:58:07",
+     "chamber": "House",
+     "status": "Referred to House Committee on Taxation"
+    },
+    {
+     "session_date": "2026-02-02",
+     "occurred": "2026-02-02T11:14:49",
+     "chamber": "House",
+     "status": "Introduced"
+    }
+   ],
+   "source_url": "https://www.kslegislature.gov/api/v1/bill_status/HB2621/",
+   "read": {
+    "accessed_utc": "2026-11-10T23:54:01Z",
+    "bytes": 1882,
+    "sha256": "4fbcfc2e735ac0d1552b2ebe09f88bd89c55d9ce15dd364fb552a031d70c3104"
    }
   }
  }
