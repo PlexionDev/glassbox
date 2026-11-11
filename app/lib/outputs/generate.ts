@@ -186,9 +186,9 @@ export function reachNoteBlocks(c: Ctx): Block[] {
   const segs: Seg[] = r.note.split(/(Title 53)/).filter(Boolean).flatMap((x): Seg[] => (x === "Title 53" ? [lit("ref", x)] : bills(x)));
   return [{ b: "p", cls: "caveat-line", segs }];
 }
-function caveatShort(c: Ctx): Block[] {
+function caveatShort(c: Ctx, more = " More: see Caveats in full."): Block[] {
   const set = caveatSet(c.choice, c.v.economy, c.choice?.mechanism === "missing_middle" ? [E191_NOTE] : []);
-  return set ? [{ b: "p", cls: "caveat-line", segs: [set.short, " More: see Caveats in full."] }] : [];
+  return set ? [{ b: "p", cls: "caveat-line", segs: [set.short, more] }] : [];
 }
 function e191Segs(): Seg[] {
   const out: Seg[] = [];
@@ -619,23 +619,50 @@ export function districtReport(c: Ctx): Doc {
 
 // ---------------------------------------------------------------- 2. briefing memo
 
+function policyDesc(c: Ctx): Block[] {
+  return c.choice ? [p("What it does: ", c.r.q("ans", `/choices/${c.ci}/description`))] : [];
+}
+
+function staffQuestions(): Block[] {
+  return [h2("Questions staff may hear"), { b: "list", items: [
+    ["Is this the number of homes the law allows? No. It is homes likely to be permitted over five years, relative to current law. The law allows far more than are likely built; the gap is costs, owners' choices, demand and time."],
+    ["Does it count homes that would have been built anyway? No. Those are in the current-law path and are subtracted, on the same simulated futures."],
+    ["How sure is it? The range is the answer. The confidence line above grades it, and the limits and caveats say where it may run high or low."],
+    ["Who benefits? The figures count homes, not who can afford them. Glassbox does not measure rents or prices."],
+  ] }];
+}
+
+/**
+ * The briefing memo is "One to two pages for staff" (DOC_KINDS; R16 limits its printed PDF to two pages, D-371). It
+ * keeps the answer with its 80% range, the short caveat (which way the figure likely leans), the reach note, the
+ * confidence line, the current-law baseline, the key figures, what the policy does, the policy's own limits (each says
+ * whether it understates or overstates), the questions staff may hear, for missing middle the caveats in full (they size
+ * the likely upward lean) and the runs it comes from; everything else is in the district report for
+ * the same place and policy, which the pointer line names (each moved part is checked there by tests/app/outputs.test.ts).
+ */
 export function briefingMemo(c: Ctx): Doc {
-  const desc = c.choice ? [p("What it does: ", c.r.q("ans", `/choices/${c.ci}/description`))] : [];
+  const f = forecast(c);
+  const moved: string[] = [];
+  if (PAIR[c.v.policy]) moved.push("the other chamber's bill side by side");
+  if (c.choice) moved.push("the steps from unlocked to likely built");
+  if (c.district) moved.push("what a district document has and does not have");
+  moved.push(c.district ? "public budgets (county documents)" : "public budgets");
+  // Missing middle keeps its caveats in full on the memo: they size the likely upward lean (D-371 review ruling).
+  const mm = c.choice?.mechanism === "missing_middle";
+  if (caveatsFull(c).length && !mm) moved.push("the caveats in full");
+  moved.push(c.choice?.limits.length ? "the other limits" : "the limits", "main drivers", "how the numbers were made");
+  const runs = howMadeBlocks(c, false).filter((b) => b.b === "list");
   return docOf(c, "memo", [
     p("To: members and staff. From: Glassbox (generated from the published runs). Subject: ", ...c.policy, " in ", ...c.name, "."),
-    h2("Bottom line"), p(...answerSegs(c)), ...caveatShort(c), ...reachNoteBlocks(c), ...confidenceBlock(c),
+    h2("Bottom line"), p(...answerSegs(c)), ...caveatShort(c, mm ? " More: see Caveats in full." : " More: the caveats in full are in the district report."), ...reachNoteBlocks(c), ...confidenceBlock(c),
+    ...(c.choice ? [p("If nothing changes (current law): ", ...range(c.fig(f?.currentFive ?? null)), " over five years (", ...c.period, ").")] : []),
     h2("Key figures"), fiveYearTable(c, "key-figures"),
-    ...pairBlocks(c),
-    h2("The policy"), ...desc, ...funnelBlocks(c),
-    ...districtScopeBlocks(c),
-    ...fiscalBlocks(c, "memo"),
-    h2("Questions staff may hear"), { b: "list", items: [
-      ["Is this the number of homes the law allows? No. It is homes likely to be permitted over five years, relative to current law. The law allows far more than are likely built; the gap is costs, owners' choices, demand and time."],
-      ["Does it count homes that would have been built anyway? No. Those are in the current-law path and are subtracted, on the same simulated futures."],
-      ["How sure is it? The range is the answer. The confidence line above grades it, and the limits and caveats say where it may run high or low."],
-      ["Who benefits? The figures count homes, not who can afford them. Glassbox does not measure rents or prices."],
-    ] },
-    ...caveatsFull(c), p("Limits, drivers and the full method are in the district report and the research paper for this area and policy."), ...howMadeBlocks(c, false).slice(0, 2),
+    ...(c.choice ? [h2("The policy"), ...policyDesc(c)] : []),
+    ...(c.choice?.limits.length ? [h2("Limits that change how to read it"), { b: "list", items: c.choice.limits.map((_, j): Seg[] => [c.r.q("ans", `/choices/${c.ci}/limits/${j}`)]) } as Block] : []),
+    ...staffQuestions(),
+    ...(mm ? caveatsFull(c) : []),
+    p("More in the district report for the same place and policy (", "District report: ", ...c.name, ", ", ...c.policy, "): ", `${moved.slice(0, -1).join(", ")} and ${moved.at(-1)}.`, " The research paper adds the method and the tests."),
+    h2("Sources"), p("Homes are Census building permits (units authorized), as in every Glassbox figure."), ...runs,
   ]);
 }
 
