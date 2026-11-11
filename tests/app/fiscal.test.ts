@@ -2,7 +2,8 @@
 // pointers; the panel model (lib/fiscal.ts) shows revenue and costs by level of government in both readings, never an
 // all-levels net, the state's costs as "not counted", lines without published rates as "not available", districts
 // and states without fiscal figures as "not available"; every figure it shows reads back from the bundle and from
-// validation/fiscal at the same pointer; and the district report, memo and research paper carry the section.
+// validation/fiscal at the same pointer; and the district report and research paper carry the section (the briefing memo
+// points to the district report for it, D-371).
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -159,8 +160,13 @@ const GEOS: Geo[] = [{ kind: "state", id: null }, { kind: "county", id: "42003" 
 const doc = (geo: Geo, policy: PolicyId, kind: DocKind, user = {}) => { const c = makeCtx(bundles(geo), { geo, policy, economy: "typical", user }); return { c, d: generate(c, kind) }; };
 const text = (html: string) => html.replace(/<style>[\s\S]*?<\/style>/, "").replace(/<head>[\s\S]*?<\/head>/, "").replace(/<[^>]+>/g, " ");
 
-test("the district report, memo and research paper include the Public budgets section under the same rules", () => {
-  for (const geo of GEOS) for (const policy of ["hb2186", "hb2185"] as PolicyId[]) for (const kind of ["report", "memo", "paper"] as DocKind[]) {
+test("the district report and research paper include the Public budgets section under the same rules; the memo points to the report (D-371)", () => {
+  for (const geo of GEOS) for (const policy of ["hb2186", "hb2185"] as PolicyId[]) {
+    const t = text(docHtml(doc(geo, policy, "memo").d, CSS));
+    assert.doesNotMatch(t, /Public budgets/);
+    assert.match(t, /More in the district report for the same place and policy \(District report: [^)]*\): [^.]*public budgets/);
+  }
+  for (const geo of GEOS) for (const policy of ["hb2186", "hb2185"] as PolicyId[]) for (const kind of ["report", "paper"] as DocKind[]) {
     const { c, d } = doc(geo, policy, kind);
     assert.deepEqual(checkDoc(d, c.r, { yours: false }), [], `${kind} ${geo.kind}`);
     const html = docHtml(d, CSS);
@@ -173,16 +179,8 @@ test("the district report, memo and research paper include the Public budgets se
     assert.match(t, /new residents only/i);
     assert.match(t, /every occupant counted/i);
     assert.match(t, /State government[^|]*?not counted/);
-    if (kind === "memo") {
-      // D-361: both readings with their own net, one short table each (a seven-column table does not fit a page)
-      const tables = d.blocks.filter((b) => b.b === "table" && b.name.startsWith("public-budgets")) as Extract<(typeof d.blocks)[number], { b: "table" }>[];
-      assert.deepEqual(tables.map((x) => x.name), ["public-budgets-net-new", "public-budgets-gross"], "memo: one table per reading");
-      for (const x of tables) assert.ok(x.head.includes("Net for this level"), `${x.name}: has its net`);
-      assert.match(t, new RegExp(FISCAL_TEXT.memoLine.slice(0, 60).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-    } else {
-      assert.match(t, /consistency check, not validation/i);
-      assert.match(t, /Which way the remaining biases lean/);
-    }
+    assert.match(t, /consistency check, not validation/i);
+    assert.match(t, /Which way the remaining biases lean/);
     if (kind === "paper") {
       for (const s of ["Marginal cost", "Average aid", "Market value", "Occupancy", "Renter turnover"]) assert.match(t, new RegExp(s));
       assert.match(t, /Formulas/);
@@ -201,7 +199,7 @@ test("fiscal ranges are labelled ranges under the stated assumptions, never 80% 
   const panel = readFileSync(join(ROOT, "app/src/components/FiscalPanel.tsx"), "utf8");
   for (const line of panel.split("\n").filter((l) => /<caption>|<summary>/.test(l))) assert.doesNotMatch(line, /80% range/, line.trim().slice(0, 80));
   assert.match(FISCAL_TEXT.range, /range under the stated assumptions/);
-  for (const geo of [{ kind: "state", id: null }, { kind: "county", id: "42003" }] as Geo[]) for (const kind of ["report", "memo", "paper"] as DocKind[]) {
+  for (const geo of [{ kind: "state", id: null }, { kind: "county", id: "42003" }] as Geo[]) for (const kind of ["report", "paper"] as DocKind[]) {
     const { d } = doc(geo, "hb2185", kind);
     const caps = d.blocks.filter((b) => b.b === "table" && b.name.startsWith("public-budgets")).map((b) => segsText((b as { caption: Seg[] }).caption));
     assert.ok(caps.length > 0);
@@ -243,8 +241,8 @@ test("missing-middle scenarios carry the likely-high caveat into the dollars; th
   const b = parseFiscal(JSON.parse(readFileSync(join(ROOT, "app/public/bundles/pa/fiscal.json"), "utf8")));
   assert.ok(isMiddle(b, "hb2185") && isMiddle(b, "missing_middle_benchmark"));
   assert.ok(!isMiddle(b, "hb2186") && !isMiddle(b, "current_law"));
-  assert.match(text(docHtml(doc({ kind: "county", id: "42003" }, "hb2185", "memo").d, CSS)), /Missing-middle home counts likely run high/);
-  assert.doesNotMatch(text(docHtml(doc({ kind: "county", id: "42003" }, "hb2186", "memo").d, CSS)), /Missing-middle home counts likely run high/);
+  assert.match(text(docHtml(doc({ kind: "county", id: "42003" }, "hb2185", "report").d, CSS)), /Missing-middle home counts likely run high/);
+  assert.doesNotMatch(text(docHtml(doc({ kind: "county", id: "42003" }, "hb2186", "report").d, CSS)), /Missing-middle home counts likely run high/);
   assert.match(FISCAL_TEXT.valuation, /opposite of the supply model's own condition/);
   const v = fiscalView(b, "hb2185", { kind: "state", id: null }, "Pennsylvania") as FiscalView;
   const mv = marketValueSchool(b, v)!;

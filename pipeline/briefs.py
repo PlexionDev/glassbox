@@ -18,6 +18,8 @@ Method: Text is assembled from fixed sentence patterns in this file; numbers are
         renders are identical. Without `--extract` it renders from the committed files only.
 Inputs: docs/generated/runs/*.json (committed run extracts and the lever pin panel), bills/definitions/*.json.
 Output: docs/generated/<brief>/{brief,full}.{md,html}[,pdf], docs/generated/README.md, docs/generated/pdf_sources.json.
+        With PDFs on, the committed dashboard output samples (docs/generated/outputs/*/*.html, make outputs-samples)
+        are printed too, so a release build has a PDF for every HTML page under docs/generated (D-371).
 No-inspection rule (D-157): briefs for Washington, North Carolina, Michigan and Montana are refused until masking is
         lifted; the check runs before any run file for the state is opened.
 Usage:  uv run python -m pipeline.briefs              (render from the committed run files; make briefs)
@@ -122,6 +124,7 @@ MA_DOC = ROOT / "docs/MODEL_AND_ASSUMPTIONS.md"
 BIAS_EXP, BIAS_FULL, BIAS_BUST = "/windows/e058_existing", "/windows/full_cycle", "/windows/bust"
 BIAS_V = "/overall/median_signed_log_error"
 PDF_SOURCES = f"{GEN}/pdf_sources.json"
+OUTPUT_SAMPLES = f"{GEN}/outputs"  # dashboard output samples (make outputs-samples), printed with the briefs (D-371)
 STATE_NAMES = {"42": "Pennsylvania", "33": "New Hampshire"}
 
 # Style-guide words that never appear in template text (BRIEF standard §10; R19's list is checked by the Rules Gate).
@@ -2626,6 +2629,12 @@ def chromium() -> str | None:
     return None
 
 
+def pages_to_print(out: dict[str, str]) -> list[str]:
+    """Every HTML page the release build prints: the rendered briefs (out) and the committed output samples (D-371)."""
+    samples = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / OUTPUT_SAMPLES).rglob("*.html"))
+    return sorted(k for k in out if k.endswith(".html")) + samples
+
+
 def print_pdfs(paths: list[str]) -> list[str]:
     exe = chromium()
     if exe is None:
@@ -2727,7 +2736,9 @@ def main() -> int:
         p.write_text(text)
     print(f"briefs: {len(out)} files in {GEN}/")
     if not args.no_pdf:
-        printed = print_pdfs(sorted(k for k in out if k.endswith(".html")))
+        # D-371: the release build prints every HTML page under docs/generated (pages_to_print); R14 checks each PDF
+        # against its page and R16 its page limit.
+        printed = print_pdfs(pages_to_print(out))
         print(f"PDF: {len(printed)} printed")
     return 0
 

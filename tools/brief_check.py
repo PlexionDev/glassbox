@@ -501,6 +501,42 @@ def check_text_file(root: Path, path: Path, cache: dict, anchors_only: bool = Fa
     return problems, checked, norm(" ".join(scan.visible))
 
 
+class _ListMarkers(HTMLParser):
+    """The numbers a browser draws for ordered-list items (1., 2., ...): printed in the PDF, absent from the HTML text."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack: list[int | None] = []
+        self.markers: list[str] = []
+        self.unsupported: list[str] = []  # numbering this count does not model (letters, roman, reversed, set values)
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "ol":
+            if "type" in a or "reversed" in a:
+                self.unsupported.append("<ol> with " + " and ".join(k for k in ("type", "reversed") if k in a))
+            self.stack.append(int(a.get("start") or 1) - 1)
+        elif tag == "ul":
+            self.stack.append(None)
+        elif tag == "li" and self.stack and self.stack[-1] is not None:
+            if "value" in a:
+                self.unsupported.append("<li value> in an ordered list")
+            self.stack[-1] += 1
+            self.markers.append(str(self.stack[-1]))
+
+    def handle_endtag(self, tag):
+        if tag in ("ol", "ul") and self.stack:
+            self.stack.pop()
+
+
+def list_marker_digits(html_text: str) -> tuple[list[str], list[str]]:
+    """The digits of the ordered-list numbers a browser prints, and any list numbering this count does not model."""
+    scan = _ListMarkers()
+    scan.feed(html_text)
+    scan.close()
+    return re.findall(r"\d", "".join(scan.markers)), scan.unsupported
+
+
 def check_pdf(root: Path, pdf: Path, html_visible: dict[str, str], recorded: dict) -> list[str]:
     rel = pdf.relative_to(root).as_posix()
     html_rel = rel[:-4] + ".html"
@@ -515,7 +551,12 @@ def check_pdf(root: Path, pdf: Path, html_visible: dict[str, str], recorded: dic
     text = " ".join(page.extract_text() or "" for page in PdfReader(str(pdf)).pages)
     # The same digits, counted (text extraction may read table cells out of order, and wrapping can split a token;
     # neither changes the count of each digit). The recorded hash above ties the PDF to the exact HTML.
-    if sorted(re.findall(r"\d", text)) != sorted(re.findall(r"\d", html_visible.get(html_rel, ""))):
+    # Ordered-list item numbers are drawn by the browser, so they appear in the PDF but not in the HTML text (D-371).
+    markers, unsupported = list_marker_digits(html_path.read_text())
+    for what in sorted(set(unsupported)):
+        problems.append(f"{rel}: {html_rel} has {what}; the PDF digit check counts only plain 1, 2, 3 numbering")
+    shown = re.findall(r"\d", html_visible.get(html_rel, "")) + markers
+    if sorted(re.findall(r"\d", text)) != sorted(shown):
         problems.append(f"{rel}: the digits in the PDF differ from those in {html_rel}")
     return problems
 
