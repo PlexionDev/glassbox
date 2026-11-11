@@ -1,9 +1,9 @@
 {
  "experiment": "E-193",
  "result": "pass",
- "commit": "a5dd754bceddc0016b1fa01c017bd8baec18f375",
+ "commit": "82733931c66f4e386ed310ecf7b4ca9066a6e6d8",
  "branch": "f5/pencils",
- "ran_utc": "2026-11-11T07:12:06+00:00",
+ "ran_utc": "2026-11-11T07:13:44+00:00",
  "what": "pipeline/e193_score.py dry-run: commit, push, gitleaks, branch tracking and unlock in a throwaway clone with a bare remote; reader and evaluate on synthetic September 2026 files (seed 193) with a dummy layer",
  "dataset": {
   "synthetic_rows": 20070,
@@ -25,7 +25,7 @@
   {
    "step": "gitleaks: no leak in the dry-run commits",
    "ok": true,
-   "detail": "\u001b[90m2:11AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mUnknown SCM platform. Use --platform to include links in findings.\u001b[0m \u001b[36mhost=\u001b[0m\n\u001b[90m2:11AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1m1 commits scanned.\u001b[0m\n\u001b[90m2:11AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mscanned ~1368 bytes (1.37 KB) in 79.1ms\u001b[0m\n\u001b[90m2:11AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mno leaks found\u001b[0m\n"
+   "detail": "\u001b[90m2:13AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mUnknown SCM platform. Use --platform to include links in findings.\u001b[0m \u001b[36mhost=\u001b[0m\n\u001b[90m2:13AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1m1 commits scanned.\u001b[0m\n\u001b[90m2:13AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mscanned ~1368 bytes (1.37 KB) in 65.1ms\u001b[0m\n\u001b[90m2:13AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mno leaks found\u001b[0m\n"
   },
   {
    "step": "push: through the pre-push hook to the bare remote",

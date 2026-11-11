@@ -1545,3 +1545,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: G-F dry run rerun on the final scorer (commit a5dd754b) | 10 of 10 steps pass |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: scorer helper renamed to avoid a banned word | import check |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: scorer call sites follow the rename | dry run rerun |
+| 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: G-F dry run recorded on commit 82733931 | 10 of 10 steps pass |
