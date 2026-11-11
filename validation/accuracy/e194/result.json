@@ -1,0 +1,3695 @@
+{
+ "experiment": "E-194",
+ "stub": false,
+ "start_marker": {
+  "commit": "d25eca8dca619e8d0fa9e7216aaa7f26151b56cd"
+ },
+ "unlock": {
+  "experiment": "E-194",
+  "decision": "D-397",
+  "scoring_commit": "8fec6f99f99ebae07d12a27749b831fe2a7231f9",
+  "dry_run_commit": "a5fefd48b80ed60118206b8b05a8b6f3f28c2c9e",
+  "registration": "validation/registrations/e194_registration.json",
+  "registration_sha256": "cb1aab232d2214246174975765dce9dc2b3912f77c2289ae125d8bbb9e1cb3ac",
+  "review_record": "validation/reviews/8fec6f99f99ebae07d12a27749b831fe2a7231f9.json",
+  "head": "a5ab2c1738e434710d168e820bd30dd9b73f6996"
+ },
+ "release_archive": "off",
+ "preflight": [
+  "CPI file SHA-256 f3c22c8592d9, ratio 1.226992",
+  "market_stock.json Census 2000 rates for all eight bands",
+  "permits table opens with year, geoid, units_total (no evidence row read)",
+  "rent table SHA-256 registered; vintage 2024 holds one row per county (3222)",
+  "ACS 2015-2019 national rates read from the nation row; sequence lookups 2014 and 2019 read",
+  "source access and the bandwidth meter allow all 18 input URLs, and each answers HEAD with 200"
+ ],
+ "cpi": {
+  "series": "CUUR0000SA0",
+  "file_sha256": "f3c22c8592d9134fa5ab305fa2df6e37dfd2388f10168985fdbc84082deb4ff0",
+  "y2019": 255.657,
+  "y2024": 313.689,
+  "ratio": 1.2269916333212076
+ },
+ "rent_parquet_sha256": "c0cff9663fb5d48040566ccc7261c5c97ef58c1e0a7befe481030c0c52d00321",
+ "permits_table_sha256": "94ed0d88d2034f8b03e625432ce63dc7a48e2c6e0e80206a10c48f87d98439ce",
+ "fetch_log": [
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt",
+   "utc": "2026-11-11T11:39:38+00:00",
+   "bytes": 1621211,
+   "sha256": "19687946ed8c7bf8405d613b746de8c9da2ff1909a3b8a730a19d241d1b3ff2b"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/UnitedStates/All_Geographies_Not_Tracts_Block_Groups/g20195us.csv",
+   "utc": "2026-11-11T11:39:39+00:00",
+   "bytes": 5049221,
+   "sha256": "01eeda6d0032605471e2a0afbfe4275687a52890288774ea64331790de902e07"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/UnitedStates/All_Geographies_Not_Tracts_Block_Groups/20195us0001000.zip",
+   "utc": "2026-11-11T11:39:40+00:00",
+   "bytes": 14617368,
+   "sha256": "e8846201427a7311b767f83ea580630fdcee6319feaa68bca1130cdc4826dcc7"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/UnitedStates/All_Geographies_Not_Tracts_Block_Groups/20195us0111000.zip",
+   "utc": "2026-11-11T11:39:42+00:00",
+   "bytes": 22502622,
+   "sha256": "aed3ec1e1b12265d9ada38866826ea7b6bd6f87b819ff75c09f82fb3f189923c"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2014/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt",
+   "utc": "2026-11-11T11:39:44+00:00",
+   "bytes": 1420081,
+   "sha256": "e56b9463facb38c73de8b565922e6e6ed5c33baf56da560f236f0d9e8c7cfb18"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2014/data/5_year_seq_by_state/Washington/All_Geographies_Not_Tracts_Block_Groups/g20145wa.csv",
+   "utc": "2026-11-11T11:40:12+00:00",
+   "bytes": 1610004,
+   "sha256": "2ac87311cf71df83b29e8115a3d16d926043e5b4adb6fd9ae465eacdc96c3141"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2014/data/5_year_seq_by_state/Washington/All_Geographies_Not_Tracts_Block_Groups/20145wa0102000.zip",
+   "utc": "2026-11-11T11:40:13+00:00",
+   "bytes": 1715305,
+   "sha256": "9b467e9fda571918742b0f60068121076f284e4f26ad2804d1af5898904aaa6f"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Washington/All_Geographies_Not_Tracts_Block_Groups/g20195wa.csv",
+   "utc": "2026-11-11T11:40:14+00:00",
+   "bytes": 1615250,
+   "sha256": "e81bfd01dec4337ae1c20353336fa4bdbd788ada05d899adb796c97a1f2d7ee6"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Washington/All_Geographies_Not_Tracts_Block_Groups/20195wa0001000.zip",
+   "utc": "2026-11-11T11:40:15+00:00",
+   "bytes": 1326504,
+   "sha256": "529070917ea6a1b945cbe54aa146508d208aa1c78a3b212481187fa0f01cae93"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Washington/All_Geographies_Not_Tracts_Block_Groups/20195wa0111000.zip",
+   "utc": "2026-11-11T11:40:16+00:00",
+   "bytes": 1731514,
+   "sha256": "db4041365210f0f715c75193b54e6e628fe8bb59ff88459aca01b9e9d22be212"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Washington/All_Geographies_Not_Tracts_Block_Groups/20195wa0114000.zip",
+   "utc": "2026-11-11T11:40:17+00:00",
+   "bytes": 1360201,
+   "sha256": "efe9dbdc77df6c2f7657fdb5fe517a66c1d169c6d665e6e467c58cb0a43ba096"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2014/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/g20145nc.csv",
+   "utc": "2026-11-11T11:40:18+00:00",
+   "bytes": 2460139,
+   "sha256": "626e5d6d2a874ebc99ebb2c23bf51909b44a6fb25603afe15160b36ecf195b5d"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2014/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20145nc0102000.zip",
+   "utc": "2026-11-11T11:40:19+00:00",
+   "bytes": 2695200,
+   "sha256": "eb2386052dc096c64a8a04700bedd6fc1c8d0db56456df1bee183ed287e055f1"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/g20195nc.csv",
+   "utc": "2026-11-11T11:40:20+00:00",
+   "bytes": 2511259,
+   "sha256": "492239590e535e14569ac8eebf2606059ca80b3069646ce1dde5c3034633b10c"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20195nc0001000.zip",
+   "utc": "2026-11-11T11:40:21+00:00",
+   "bytes": 2110191,
+   "sha256": "87bb0a67e566cdf4918a267eabb06074457d2e35025cb6d3a059154c6d2b6395"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20195nc0111000.zip",
+   "utc": "2026-11-11T11:40:22+00:00",
+   "bytes": 2692682,
+   "sha256": "8f64317c2b81aa6340b8b097f0383a03ed46689b2473c504f1ec3c78e3afb659"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/NorthCarolina/All_Geographies_Not_Tracts_Block_Groups/20195nc0114000.zip",
+   "utc": "2026-11-11T11:40:23+00:00",
+   "bytes": 2160709,
+   "sha256": "ed5f47c5595eddb44ee747ad06601e494e4b91636f8df33785b52de69f8eb392"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2014/data/5_year_seq_by_state/Michigan/All_Geographies_Not_Tracts_Block_Groups/g20145mi.csv",
+   "utc": "2026-11-11T11:40:24+00:00",
+   "bytes": 2822937,
+   "sha256": "163e23641a20ce2dc9e659bcf5c9e99604db6aebba7370fb3be1ae31fc6707cf"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2014/data/5_year_seq_by_state/Michigan/All_Geographies_Not_Tracts_Block_Groups/20145mi0102000.zip",
+   "utc": "2026-11-11T11:40:25+00:00",
+   "bytes": 2832313,
+   "sha256": "e90d9a8f2dff1b836645597efc6f9c947d12a41ae441e761124dc6311fcaad8e"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Michigan/All_Geographies_Not_Tracts_Block_Groups/g20195mi.csv",
+   "utc": "2026-11-11T11:40:26+00:00",
+   "bytes": 2823692,
+   "sha256": "c451cd22ec78e26a0ef613d1aecd05ad856194facb93506e3b348667dc204a55"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Michigan/All_Geographies_Not_Tracts_Block_Groups/20195mi0001000.zip",
+   "utc": "2026-11-11T11:40:27+00:00",
+   "bytes": 2045787,
+   "sha256": "7c0c3ac1548e5965c3b7d6901b2182a00a2dbbb277f3a34db26b4ba68dd5c44e"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Michigan/All_Geographies_Not_Tracts_Block_Groups/20195mi0111000.zip",
+   "utc": "2026-11-11T11:40:28+00:00",
+   "bytes": 2829294,
+   "sha256": "db748883f249c61bad80ea5044cea645e8d4a6b314b49a20931644fa2bc35639"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/data/5_year_seq_by_state/Michigan/All_Geographies_Not_Tracts_Block_Groups/20195mi0114000.zip",
+   "utc": "2026-11-11T11:40:29+00:00",
+   "bytes": 2265568,
+   "sha256": "6f073a2630249f05646c9f738318b0b6e0c1d82b992432c6e76af068905dfad1"
+  }
+ ],
+ "national_rates": {
+  "acs_2015_2019": {
+   "15_24": 0.102554,
+   "25_34": 0.408552,
+   "35_44": 0.504049,
+   "45_54": 0.538017,
+   "55_64": 0.565898,
+   "65_74": 0.601336,
+   "75_84": 0.624227,
+   "85_plus": 0.621151
+  },
+  "census_2000": {
+   "15_24": 0.141222,
+   "25_34": 0.458687,
+   "35_44": 0.530875,
+   "45_54": 0.565122,
+   "55_64": 0.58691,
+   "65_74": 0.625718,
+   "75_84": 0.66381,
+   "85_plus": 0.572629
+  }
+ },
+ "counties": [
+  {
+   "geoid": "26001",
+   "p10": -251.1,
+   "p50": -81.2,
+   "p90": 111.0,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 6.9,
+    "vacancy": 0.0,
+    "flow": -133.9
+   },
+   "permits": 116.0,
+   "units": 11188.0,
+   "rent_growth": 0.126964
+  },
+  {
+   "geoid": "26003",
+   "p10": 41.2,
+   "p50": 315.7,
+   "p90": 593.0,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 1015.7,
+    "vacancy": 0.0,
+    "flow": -701.0
+   },
+   "permits": 106.0,
+   "units": 6691.0,
+   "rent_growth": -0.104752
+  },
+  {
+   "geoid": "26005",
+   "p10": 45.8,
+   "p50": 1377.5,
+   "p90": 2921.6,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 1334.7,
+    "vacancy": 140.6,
+    "flow": -119.6
+   },
+   "permits": 1766.0,
+   "units": 51177.0,
+   "rent_growth": 0.101353
+  },
+  {
+   "geoid": "26007",
+   "p10": -491.5,
+   "p50": -211.3,
+   "p90": 81.3,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -229.8
+   },
+   "permits": 122.0,
+   "units": 16056.0,
+   "rent_growth": -0.079705
+  },
+  {
+   "geoid": "26009",
+   "p10": -68.7,
+   "p50": 326.4,
+   "p90": 759.7,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 240.7,
+    "vacancy": 0.0,
+    "flow": 54.9
+   },
+   "permits": 253.0,
+   "units": 18069.0,
+   "rent_growth": -0.022432
+  },
+  {
+   "geoid": "26011",
+   "p10": -21.5,
+   "p50": 191.1,
+   "p90": 424.9,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 23.5,
+    "flow": 109.6
+   },
+   "permits": 57.0,
+   "units": 9836.0,
+   "rent_growth": 0.026848
+  },
+  {
+   "geoid": "26013",
+   "p10": 102.5,
+   "p50": 454.8,
+   "p90": 807.8,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 456.7,
+    "vacancy": 0.0,
+    "flow": -4.5
+   },
+   "permits": 53.0,
+   "units": 5301.0,
+   "rent_growth": -0.049165
+  },
+  {
+   "geoid": "26015",
+   "p10": 630.6,
+   "p50": 1162.9,
+   "p90": 1847.2,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 129.2,
+    "flow": 875.1
+   },
+   "permits": 732.0,
+   "units": 27586.0,
+   "rent_growth": -0.088399
+  },
+  {
+   "geoid": "26017",
+   "p10": -285.6,
+   "p50": 284.9,
+   "p90": 834.0,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 1.2,
+    "flow": 216.3
+   },
+   "permits": 411.0,
+   "units": 48289.0,
+   "rent_growth": 0.057166
+  },
+  {
+   "geoid": "26019",
+   "p10": -382.4,
+   "p50": -27.7,
+   "p90": 324.6,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 877.4,
+    "vacancy": 0.0,
+    "flow": -906.1
+   },
+   "permits": 305.0,
+   "units": 12524.0,
+   "rent_growth": 0.191156
+  },
+  {
+   "geoid": "26021",
+   "p10": 1557.7,
+   "p50": 2297.5,
+   "p90": 3042.8,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 19.1,
+    "flow": 2203.3
+   },
+   "permits": 1132.0,
+   "units": 77514.0,
+   "rent_growth": 0.033286
+  },
+  {
+   "geoid": "26025",
+   "p10": 175.8,
+   "p50": 882.6,
+   "p90": 1576.2,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": 860.0
+   },
+   "permits": 290.0,
+   "units": 60889.0,
+   "rent_growth": 0.050495
+  },
+  {
+   "geoid": "26027",
+   "p10": 465.5,
+   "p50": 987.3,
+   "p90": 1714.2,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 123.4,
+    "vacancy": 21.4,
+    "flow": 707.7
+   },
+   "permits": 499.0,
+   "units": 26295.0,
+   "rent_growth": 0.011574
+  },
+  {
+   "geoid": "26031",
+   "p10": -601.8,
+   "p50": -223.8,
+   "p90": 237.7,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 86.7,
+    "vacancy": 0.0,
+    "flow": -378.8
+   },
+   "permits": 326.0,
+   "units": 18512.0,
+   "rent_growth": -0.098718
+  },
+  {
+   "geoid": "26033",
+   "p10": -380.0,
+   "p50": 368.7,
+   "p90": 1098.8,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 951.1,
+    "vacancy": 0.0,
+    "flow": -602.0
+   },
+   "permits": 224.0,
+   "units": 21443.0,
+   "rent_growth": -0.036267
+  },
+  {
+   "geoid": "26037",
+   "p10": 103.0,
+   "p50": 1024.4,
+   "p90": 2075.2,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 970.3,
+    "vacancy": 0.0,
+    "flow": 42.4
+   },
+   "permits": 1119.0,
+   "units": 31736.0,
+   "rent_growth": 0.060765
+  },
+  {
+   "geoid": "26039",
+   "p10": 45.5,
+   "p50": 315.4,
+   "p90": 619.1,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": 267.2
+   },
+   "permits": 95.0,
+   "units": 11193.0,
+   "rent_growth": -0.044175
+  },
+  {
+   "geoid": "26041",
+   "p10": 134.3,
+   "p50": 468.5,
+   "p90": 798.9,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 155.3,
+    "flow": 312.6
+   },
+   "permits": 227.0,
+   "units": 20367.0,
+   "rent_growth": -0.034279
+  },
+  {
+   "geoid": "26043",
+   "p10": -493.4,
+   "p50": -171.6,
+   "p90": 137.6,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -183.6
+   },
+   "permits": 157.0,
+   "units": 14070.0,
+   "rent_growth": -0.023224
+  },
+  {
+   "geoid": "26045",
+   "p10": -111.7,
+   "p50": 419.3,
+   "p90": 1076.8,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": 315.7
+   },
+   "permits": 613.0,
+   "units": 47558.0,
+   "rent_growth": 0.037275
+  },
+  {
+   "geoid": "26047",
+   "p10": 64.2,
+   "p50": 423.3,
+   "p90": 765.6,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": 401.7
+   },
+   "permits": 455.0,
+   "units": 21678.0,
+   "rent_growth": 0.107924
+  },
+  {
+   "geoid": "26049",
+   "p10": -1048.7,
+   "p50": 147.9,
+   "p90": 1309.7,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": 143.6
+   },
+   "permits": 1791.0,
+   "units": 192290.0,
+   "rent_growth": 0.050895
+  },
+  {
+   "geoid": "26053",
+   "p10": -576.8,
+   "p50": -206.8,
+   "p90": 172.3,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -256.2
+   },
+   "permits": 83.0,
+   "units": 10781.0,
+   "rent_growth": -0.002464
+  },
+  {
+   "geoid": "26055",
+   "p10": -380.1,
+   "p50": 606.6,
+   "p90": 1923.4,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 409.6,
+    "vacancy": 0.0,
+    "flow": 76.8
+   },
+   "permits": 2404.0,
+   "units": 43942.0,
+   "rent_growth": 0.103809
+  },
+  {
+   "geoid": "26059",
+   "p10": -28.1,
+   "p50": 364.2,
+   "p90": 889.0,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 142.1,
+    "flow": 96.7
+   },
+   "permits": 378.0,
+   "units": 21960.0,
+   "rent_growth": -0.035446
+  },
+  {
+   "geoid": "26061",
+   "p10": -1241.9,
+   "p50": -908.0,
+   "p90": -566.6,
+   "shortage": false,
+   "surplus": true,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -917.2
+   },
+   "permits": 368.0,
+   "units": 18798.0,
+   "rent_growth": 0.069689
+  },
+  {
+   "geoid": "26063",
+   "p10": -605.4,
+   "p50": -299.1,
+   "p90": 9.1,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -306.3
+   },
+   "permits": 189.0,
+   "units": 21281.0,
+   "rent_growth": 0.05455
+  },
+  {
+   "geoid": "26065",
+   "p10": -930.8,
+   "p50": -7.5,
+   "p90": 930.4,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 81.9,
+    "flow": -150.5
+   },
+   "permits": 3194.0,
+   "units": 123570.0,
+   "rent_growth": 0.007368
+  },
+  {
+   "geoid": "26067",
+   "p10": 1343.9,
+   "p50": 2320.3,
+   "p90": 3333.9,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 1762.7,
+    "vacancy": 76.8,
+    "flow": 488.4
+   },
+   "permits": 330.0,
+   "units": 24967.0,
+   "rent_growth": -0.061899
+  },
+  {
+   "geoid": "26069",
+   "p10": -214.9,
+   "p50": 135.9,
+   "p90": 495.9,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": 105.2
+   },
+   "permits": 201.0,
+   "units": 20558.0,
+   "rent_growth": -0.101248
+  },
+  {
+   "geoid": "26071",
+   "p10": -484.5,
+   "p50": -290.3,
+   "p90": -86.8,
+   "shortage": false,
+   "surplus": true,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 13.3,
+    "flow": -321.4
+   },
+   "permits": 131.0,
+   "units": 9325.0,
+   "rent_growth": 0.137507
+  },
+  {
+   "geoid": "26073",
+   "p10": -1306.9,
+   "p50": -818.1,
+   "p90": -338.9,
+   "shortage": false,
+   "surplus": true,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -826.6
+   },
+   "permits": 801.0,
+   "units": 29154.0,
+   "rent_growth": 0.011
+  },
+  {
+   "geoid": "26075",
+   "p10": 304.9,
+   "p50": 1626.1,
+   "p90": 3565.4,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 889.9,
+    "vacancy": 0.0,
+    "flow": 641.3
+   },
+   "permits": 680.0,
+   "units": 69580.0,
+   "rent_growth": 0.026568
+  },
+  {
+   "geoid": "26079",
+   "p10": -303.8,
+   "p50": -13.6,
+   "p90": 327.1,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 92.8,
+    "vacancy": 0.0,
+    "flow": -157.0
+   },
+   "permits": 174.0,
+   "units": 12370.0,
+   "rent_growth": -0.009692
+  },
+  {
+   "geoid": "26083",
+   "p10": -62.1,
+   "p50": 17.3,
+   "p90": 96.9,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": 14.8
+   },
+   "permits": 47.0,
+   "units": 2483.0,
+   "rent_growth": 0.06804
+  },
+  {
+   "geoid": "26085",
+   "p10": 467.0,
+   "p50": 729.0,
+   "p90": 988.5,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 683.7,
+    "vacancy": 0.0,
+    "flow": 42.3
+   },
+   "permits": 277.0,
+   "units": 15347.0,
+   "rent_growth": 0.210741
+  },
+  {
+   "geoid": "26089",
+   "p10": -535.1,
+   "p50": -99.5,
+   "p90": 344.9,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 608.6,
+    "vacancy": 0.0,
+    "flow": -708.7
+   },
+   "permits": 700.0,
+   "units": 15638.0,
+   "rent_growth": 0.04361
+  },
+  {
+   "geoid": "26093",
+   "p10": 2192.1,
+   "p50": 4338.2,
+   "p90": 6424.7,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 4093.6,
+    "vacancy": 94.4,
+    "flow": 154.2
+   },
+   "permits": 3572.0,
+   "units": 76321.0,
+   "rent_growth": -0.003887
+  },
+  {
+   "geoid": "26095",
+   "p10": 116.5,
+   "p50": 349.1,
+   "p90": 577.1,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 490.9,
+    "vacancy": 0.0,
+    "flow": -148.0
+   },
+   "permits": 33.0,
+   "units": 4373.0,
+   "rent_growth": -0.232739
+  },
+  {
+   "geoid": "26097",
+   "p10": -284.8,
+   "p50": -40.9,
+   "p90": 206.8,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -43.8
+   },
+   "permits": 253.0,
+   "units": 11168.0,
+   "rent_growth": 0.028906
+  },
+  {
+   "geoid": "26099",
+   "p10": 1399.8,
+   "p50": 4025.4,
+   "p90": 12258.1,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 451.0,
+    "vacancy": 402.0,
+    "flow": 2037.3
+   },
+   "permits": 9861.0,
+   "units": 366016.0,
+   "rent_growth": 0.025953
+  },
+  {
+   "geoid": "26101",
+   "p10": -439.2,
+   "p50": 34.2,
+   "p90": 498.1,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 1177.4,
+    "vacancy": 0.0,
+    "flow": -1143.9
+   },
+   "permits": 118.0,
+   "units": 15848.0,
+   "rent_growth": -0.041576
+  },
+  {
+   "geoid": "26103",
+   "p10": -1209.1,
+   "p50": -638.1,
+   "p90": -28.8,
+   "shortage": false,
+   "surplus": true,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -691.6
+   },
+   "permits": 556.0,
+   "units": 34850.0,
+   "rent_growth": 0.048017
+  },
+  {
+   "geoid": "26107",
+   "p10": -373.4,
+   "p50": 184.4,
+   "p90": 900.6,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 249.7,
+    "vacancy": 0.0,
+    "flow": -141.2
+   },
+   "permits": 418.0,
+   "units": 21539.0,
+   "rent_growth": 0.069117
+  },
+  {
+   "geoid": "26109",
+   "p10": -451.4,
+   "p50": -196.7,
+   "p90": 70.2,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 14.5,
+    "flow": -218.2
+   },
+   "permits": 174.0,
+   "units": 14342.0,
+   "rent_growth": -0.024254
+  },
+  {
+   "geoid": "26111",
+   "p10": -823.9,
+   "p50": -363.4,
+   "p90": 135.4,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 9.6,
+    "flow": -440.7
+   },
+   "permits": 935.0,
+   "units": 36973.0,
+   "rent_growth": 0.06569
+  },
+  {
+   "geoid": "26113",
+   "p10": -110.6,
+   "p50": 78.5,
+   "p90": 289.8,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": 33.8
+   },
+   "permits": 99.0,
+   "units": 9227.0,
+   "rent_growth": -0.013361
+  },
+  {
+   "geoid": "26115",
+   "p10": -412.8,
+   "p50": 386.4,
+   "p90": 1977.8,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 69.9,
+    "vacancy": 89.1,
+    "flow": -92.5
+   },
+   "permits": 1691.0,
+   "units": 64370.0,
+   "rent_growth": 0.034876
+  },
+  {
+   "geoid": "26119",
+   "p10": 296.2,
+   "p50": 493.1,
+   "p90": 698.7,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 19.2,
+    "flow": 455.6
+   },
+   "permits": 12.0,
+   "units": 9615.0,
+   "rent_growth": -0.163037
+  },
+  {
+   "geoid": "26123",
+   "p10": 496.3,
+   "p50": 928.7,
+   "p90": 1548.2,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 134.0,
+    "vacancy": 91.8,
+    "flow": 621.9
+   },
+   "permits": 390.0,
+   "units": 25529.0,
+   "rent_growth": 0.046536
+  },
+  {
+   "geoid": "26125",
+   "p10": -1558.6,
+   "p50": 1122.1,
+   "p90": 8626.1,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": 100.1
+   },
+   "permits": 14711.0,
+   "units": 539742.0,
+   "rent_growth": 0.038372
+  },
+  {
+   "geoid": "26127",
+   "p10": 400.3,
+   "p50": 778.5,
+   "p90": 1211.1,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 309.4,
+    "vacancy": 5.4,
+    "flow": 455.6
+   },
+   "permits": 30.0,
+   "units": 16157.0,
+   "rent_growth": -0.151459
+  },
+  {
+   "geoid": "26129",
+   "p10": -607.2,
+   "p50": -315.6,
+   "p90": -7.2,
+   "shortage": false,
+   "surplus": true,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 24.5,
+    "flow": -383.9
+   },
+   "permits": 170.0,
+   "units": 16192.0,
+   "rent_growth": -0.043158
+  },
+  {
+   "geoid": "26131",
+   "p10": -523.5,
+   "p50": -378.7,
+   "p90": -207.0,
+   "shortage": false,
+   "surplus": true,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 65.4,
+    "vacancy": 0.0,
+    "flow": -455.5
+   },
+   "permits": 48.0,
+   "units": 5688.0,
+   "rent_growth": -0.158507
+  },
+  {
+   "geoid": "26133",
+   "p10": 149.6,
+   "p50": 432.4,
+   "p90": 783.0,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 197.4,
+    "vacancy": 16.0,
+    "flow": 209.8
+   },
+   "permits": 123.0,
+   "units": 13784.0,
+   "rent_growth": 0.011856
+  },
+  {
+   "geoid": "26135",
+   "p10": -198.2,
+   "p50": -10.9,
+   "p90": 178.9,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -18.6
+   },
+   "permits": 85.0,
+   "units": 9226.0,
+   "rent_growth": -0.259979
+  },
+  {
+   "geoid": "26137",
+   "p10": -145.6,
+   "p50": 231.6,
+   "p90": 694.6,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 49.0,
+    "vacancy": 35.2,
+    "flow": 49.7
+   },
+   "permits": 83.0,
+   "units": 14899.0,
+   "rent_growth": 0.069689
+  },
+  {
+   "geoid": "26141",
+   "p10": -477.4,
+   "p50": -293.6,
+   "p90": -76.2,
+   "shortage": false,
+   "surplus": true,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 5.1,
+    "vacancy": 0.0,
+    "flow": -354.4
+   },
+   "permits": 62.0,
+   "units": 10474.0,
+   "rent_growth": 0.027022
+  },
+  {
+   "geoid": "26143",
+   "p10": -1162.0,
+   "p50": -755.2,
+   "p90": -311.2,
+   "shortage": false,
+   "surplus": true,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -834.9
+   },
+   "permits": 176.0,
+   "units": 24538.0,
+   "rent_growth": -0.027718
+  },
+  {
+   "geoid": "26145",
+   "p10": -769.7,
+   "p50": -70.1,
+   "p90": 630.8,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -76.1
+   },
+   "permits": 1423.0,
+   "units": 87665.0,
+   "rent_growth": -0.010505
+  },
+  {
+   "geoid": "26147",
+   "p10": -413.8,
+   "p50": 292.2,
+   "p90": 1611.9,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 237.0,
+    "flow": -200.0
+   },
+   "permits": 862.0,
+   "units": 72179.0,
+   "rent_growth": 0.030266
+  },
+  {
+   "geoid": "26149",
+   "p10": 703.0,
+   "p50": 1111.8,
+   "p90": 1519.7,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 63.0,
+    "flow": 1024.0
+   },
+   "permits": 276.0,
+   "units": 27920.0,
+   "rent_growth": -0.04164
+  },
+  {
+   "geoid": "26151",
+   "p10": 861.4,
+   "p50": 1165.0,
+   "p90": 1479.7,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 28.0,
+    "flow": 1121.6
+   },
+   "permits": 200.0,
+   "units": 23086.0,
+   "rent_growth": -0.029932
+  },
+  {
+   "geoid": "26153",
+   "p10": -168.0,
+   "p50": 38.7,
+   "p90": 286.5,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 104.3,
+    "vacancy": 0.0,
+    "flow": -85.7
+   },
+   "permits": 59.0,
+   "units": 6385.0,
+   "rent_growth": 0.006263
+  },
+  {
+   "geoid": "26155",
+   "p10": -224.6,
+   "p50": 144.1,
+   "p90": 815.9,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": 8.6
+   },
+   "permits": 154.0,
+   "units": 30224.0,
+   "rent_growth": 0.000938
+  },
+  {
+   "geoid": "26157",
+   "p10": 25.6,
+   "p50": 453.2,
+   "p90": 1029.0,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 4.9,
+    "flow": 279.0
+   },
+   "permits": 176.0,
+   "units": 24447.0,
+   "rent_growth": -0.066453
+  },
+  {
+   "geoid": "26159",
+   "p10": 281.9,
+   "p50": 1012.9,
+   "p90": 1978.8,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 127.4,
+    "vacancy": 0.0,
+    "flow": 710.6
+   },
+   "permits": 539.0,
+   "units": 37255.0,
+   "rent_growth": 0.005747
+  },
+  {
+   "geoid": "26161",
+   "p10": 1954.8,
+   "p50": 2946.1,
+   "p90": 3974.4,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 1039.0,
+    "flow": 1914.1
+   },
+   "permits": 2843.0,
+   "units": 151023.0,
+   "rent_growth": 0.07033
+  },
+  {
+   "geoid": "26163",
+   "p10": 4221.9,
+   "p50": 7071.4,
+   "p90": 11050.4,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": 6590.5
+   },
+   "permits": 8058.0,
+   "units": 815102.0,
+   "rent_growth": 0.054379
+  },
+  {
+   "geoid": "26165",
+   "p10": -98.2,
+   "p50": 360.2,
+   "p90": 927.4,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 178.8,
+    "vacancy": 0.0,
+    "flow": 108.1
+   },
+   "permits": 193.0,
+   "units": 16960.0,
+   "rent_growth": 0.035491
+  },
+  {
+   "geoid": "37001",
+   "p10": -1972.0,
+   "p50": -1252.1,
+   "p90": -426.3,
+   "shortage": false,
+   "surplus": true,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -1391.3
+   },
+   "permits": 4775.0,
+   "units": 70644.0,
+   "rent_growth": 0.066619
+  },
+  {
+   "geoid": "37003",
+   "p10": 418.9,
+   "p50": 1264.7,
+   "p90": 2111.2,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 1113.4,
+    "vacancy": 0.0,
+    "flow": 154.8
+   },
+   "permits": 300.0,
+   "units": 16465.0,
+   "rent_growth": -0.047919
+  },
+  {
+   "geoid": "37005",
+   "p10": -194.9,
+   "p50": 119.2,
+   "p90": 467.1,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": 50.9
+   },
+   "permits": 116.0,
+   "units": 8180.0,
+   "rent_growth": -0.115553
+  },
+  {
+   "geoid": "37007",
+   "p10": -217.4,
+   "p50": 466.7,
+   "p90": 1197.2,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 651.1,
+    "vacancy": 13.7,
+    "flow": -217.8
+   },
+   "permits": 187.0,
+   "units": 11622.0,
+   "rent_growth": -0.120144
+  },
+  {
+   "geoid": "37009",
+   "p10": -655.0,
+   "p50": -143.2,
+   "p90": 406.8,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -229.7
+   },
+   "permits": 419.0,
+   "units": 17738.0,
+   "rent_growth": 0.104237
+  },
+  {
+   "geoid": "37011",
+   "p10": -545.5,
+   "p50": 64.5,
+   "p90": 675.7,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 1038.0,
+    "vacancy": 0.0,
+    "flow": -983.0
+   },
+   "permits": 346.0,
+   "units": 14225.0,
+   "rent_growth": -0.189194
+  },
+  {
+   "geoid": "37013",
+   "p10": -490.6,
+   "p50": 134.9,
+   "p90": 954.8,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -68.9
+   },
+   "permits": 878.0,
+   "units": 26081.0,
+   "rent_growth": -0.040721
+  },
+  {
+   "geoid": "37015",
+   "p10": -9.2,
+   "p50": 527.4,
+   "p90": 1118.4,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 314.5,
+    "vacancy": 5.5,
+    "flow": 165.9
+   },
+   "permits": 89.0,
+   "units": 9812.0,
+   "rent_growth": 0.071765
+  },
+  {
+   "geoid": "37019",
+   "p10": -2020.7,
+   "p50": 15.8,
+   "p90": 1984.3,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 4116.3,
+    "vacancy": 0.0,
+    "flow": -4104.9
+   },
+   "permits": 11833.0,
+   "units": 89368.0,
+   "rent_growth": 0.146945
+  },
+  {
+   "geoid": "37023",
+   "p10": 465.9,
+   "p50": 1919.1,
+   "p90": 3406.1,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 2138.0,
+    "vacancy": 0.0,
+    "flow": -218.6
+   },
+   "permits": 793.0,
+   "units": 41253.0,
+   "rent_growth": 0.111823
+  },
+  {
+   "geoid": "37025",
+   "p10": 504.2,
+   "p50": 3098.4,
+   "p90": 5508.1,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 4890.3,
+    "vacancy": 0.0,
+    "flow": -1801.7
+   },
+   "permits": 8334.0,
+   "units": 79437.0,
+   "rent_growth": 0.245851
+  },
+  {
+   "geoid": "37031",
+   "p10": -1747.3,
+   "p50": -1021.3,
+   "p90": -10.4,
+   "shortage": false,
+   "surplus": true,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 260.5,
+    "vacancy": 0.0,
+    "flow": -1393.6
+   },
+   "permits": 1793.0,
+   "units": 50219.0,
+   "rent_growth": 0.001133
+  },
+  {
+   "geoid": "37041",
+   "p10": -165.3,
+   "p50": 168.1,
+   "p90": 589.8,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 68.6,
+    "flow": 18.7
+   },
+   "permits": 79.0,
+   "units": 7304.0,
+   "rent_growth": -0.304491
+  },
+  {
+   "geoid": "37043",
+   "p10": 191.0,
+   "p50": 552.5,
+   "p90": 941.0,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 6.3,
+    "flow": 472.3
+   },
+   "permits": 171.0,
+   "units": 7351.0,
+   "rent_growth": -0.109699
+  },
+  {
+   "geoid": "37045",
+   "p10": -1169.7,
+   "p50": 338.9,
+   "p90": 1837.1,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 2689.8,
+    "vacancy": 0.0,
+    "flow": -2356.8
+   },
+   "permits": 586.0,
+   "units": 43614.0,
+   "rent_growth": 0.070275
+  },
+  {
+   "geoid": "37051",
+   "p10": -2622.0,
+   "p50": -1578.3,
+   "p90": -578.2,
+   "shortage": false,
+   "surplus": true,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -1578.3
+   },
+   "permits": 4751.0,
+   "units": 146328.0,
+   "rent_growth": 0.058376
+  },
+  {
+   "geoid": "37053",
+   "p10": -135.9,
+   "p50": 234.7,
+   "p90": 755.4,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 103.4,
+    "vacancy": 0.0,
+    "flow": 60.1
+   },
+   "permits": 1343.0,
+   "units": 15806.0,
+   "rent_growth": -0.17721
+  },
+  {
+   "geoid": "37055",
+   "p10": -1260.2,
+   "p50": -514.4,
+   "p90": 297.6,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -670.0
+   },
+   "permits": 1334.0,
+   "units": 34745.0,
+   "rent_growth": 0.00659
+  },
+  {
+   "geoid": "37059",
+   "p10": -246.6,
+   "p50": 591.0,
+   "p90": 1462.9,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 951.5,
+    "vacancy": 18.3,
+    "flow": -405.8
+   },
+   "permits": 684.0,
+   "units": 18753.0,
+   "rent_growth": -0.045127
+  },
+  {
+   "geoid": "37061",
+   "p10": -508.7,
+   "p50": 616.7,
+   "p90": 1759.0,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 1334.8,
+    "vacancy": 78.6,
+    "flow": -800.3
+   },
+   "permits": 236.0,
+   "units": 25958.0,
+   "rent_growth": 0.060115
+  },
+  {
+   "geoid": "37065",
+   "p10": -468.1,
+   "p50": 22.3,
+   "p90": 621.5,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 1.7,
+    "flow": -120.8
+   },
+   "permits": 280.0,
+   "units": 24990.0,
+   "rent_growth": 0.006146
+  },
+  {
+   "geoid": "37067",
+   "p10": -4781.7,
+   "p50": -3461.3,
+   "p90": -2077.3,
+   "shortage": false,
+   "surplus": true,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -3560.1
+   },
+   "permits": 8494.0,
+   "units": 164902.0,
+   "rent_growth": 0.102059
+  },
+  {
+   "geoid": "37069",
+   "p10": 130.6,
+   "p50": 1141.4,
+   "p90": 2308.8,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 871.0,
+    "vacancy": 159.1,
+    "flow": 100.5
+   },
+   "permits": 1896.0,
+   "units": 28507.0,
+   "rent_growth": 0.064712
+  },
+  {
+   "geoid": "37073",
+   "p10": -141.8,
+   "p50": 149.8,
+   "p90": 523.4,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 149.6,
+    "vacancy": 49.6,
+    "flow": -76.3
+   },
+   "permits": 205.0,
+   "units": 5380.0,
+   "rent_growth": 0.083194
+  },
+  {
+   "geoid": "37075",
+   "p10": -255.2,
+   "p50": 45.7,
+   "p90": 404.4,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 121.0,
+    "vacancy": 0.0,
+    "flow": -98.2
+   },
+   "permits": 103.0,
+   "units": 6050.0,
+   "rent_growth": 0.10409
+  },
+  {
+   "geoid": "37083",
+   "p10": -1337.5,
+   "p50": -741.6,
+   "p90": -61.9,
+   "shortage": false,
+   "surplus": true,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -874.0
+   },
+   "permits": 329.0,
+   "units": 25939.0,
+   "rent_growth": -0.075877
+  },
+  {
+   "geoid": "37087",
+   "p10": -749.5,
+   "p50": -118.1,
+   "p90": 648.4,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 67.9,
+    "flow": -317.5
+   },
+   "permits": 691.0,
+   "units": 35514.0,
+   "rent_growth": 0.107779
+  },
+  {
+   "geoid": "37091",
+   "p10": 192.2,
+   "p50": 808.2,
+   "p90": 1396.0,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 786.7,
+    "vacancy": 0.0,
+    "flow": 21.1
+   },
+   "permits": 128.0,
+   "units": 10660.0,
+   "rent_growth": -0.090131
+  },
+  {
+   "geoid": "37093",
+   "p10": 51.9,
+   "p50": 946.3,
+   "p90": 1896.2,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 1202.8,
+    "vacancy": 0.0,
+    "flow": -245.5
+   },
+   "permits": 1502.0,
+   "units": 20880.0,
+   "rent_growth": -0.044632
+  },
+  {
+   "geoid": "37095",
+   "p10": -297.3,
+   "p50": -7.6,
+   "p90": 356.0,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 203.7,
+    "vacancy": 0.0,
+    "flow": -219.8
+   },
+   "permits": 55.0,
+   "units": 3353.0,
+   "rent_growth": 0.32819
+  },
+  {
+   "geoid": "37097",
+   "p10": 80.9,
+   "p50": 2073.3,
+   "p90": 4261.0,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 2107.4,
+    "vacancy": 0.0,
+    "flow": -84.8
+   },
+   "permits": 6171.0,
+   "units": 74184.0,
+   "rent_growth": 0.175555
+  },
+  {
+   "geoid": "37099",
+   "p10": -1046.7,
+   "p50": -274.7,
+   "p90": 557.0,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -378.6
+   },
+   "permits": 1267.0,
+   "units": 27297.0,
+   "rent_growth": -0.003029
+  },
+  {
+   "geoid": "37105",
+   "p10": 432.2,
+   "p50": 1404.1,
+   "p90": 2402.8,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 1193.0,
+    "vacancy": 35.8,
+    "flow": 144.1
+   },
+   "permits": 510.0,
+   "units": 24509.0,
+   "rent_growth": 0.069492
+  },
+  {
+   "geoid": "37107",
+   "p10": -1143.5,
+   "p50": -611.4,
+   "p90": -4.2,
+   "shortage": false,
+   "surplus": true,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -690.1
+   },
+   "permits": 278.0,
+   "units": 27607.0,
+   "rent_growth": -0.021316
+  },
+  {
+   "geoid": "37109",
+   "p10": -344.9,
+   "p50": 569.5,
+   "p90": 1874.5,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 672.9,
+    "vacancy": 85.7,
+    "flow": -237.2
+   },
+   "permits": 3009.0,
+   "units": 35916.0,
+   "rent_growth": 0.137863
+  },
+  {
+   "geoid": "37111",
+   "p10": 283.2,
+   "p50": 1006.1,
+   "p90": 1951.3,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 478.3,
+    "vacancy": 0.0,
+    "flow": 500.2
+   },
+   "permits": 551.0,
+   "units": 21403.0,
+   "rent_growth": 0.018436
+  },
+  {
+   "geoid": "37115",
+   "p10": -260.1,
+   "p50": 248.8,
+   "p90": 819.3,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 489.5,
+    "vacancy": 87.4,
+    "flow": -319.6
+   },
+   "permits": 371.0,
+   "units": 10972.0,
+   "rent_growth": -0.076016
+  },
+  {
+   "geoid": "37117",
+   "p10": -330.2,
+   "p50": 81.1,
+   "p90": 632.1,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 111.7,
+    "vacancy": 0.0,
+    "flow": -109.8
+   },
+   "permits": 19.0,
+   "units": 11584.0,
+   "rent_growth": -0.069622
+  },
+  {
+   "geoid": "37119",
+   "p10": -10634.6,
+   "p50": -8681.8,
+   "p90": -6602.8,
+   "shortage": false,
+   "surplus": true,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -8783.2
+   },
+   "permits": 47929.0,
+   "units": 445287.0,
+   "rent_growth": 0.157075
+  },
+  {
+   "geoid": "37121",
+   "p10": -436.1,
+   "p50": -73.6,
+   "p90": 355.0,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 35.3,
+    "vacancy": 0.0,
+    "flow": -193.9
+   },
+   "permits": 137.0,
+   "units": 8831.0,
+   "rent_growth": 0.084446
+  },
+  {
+   "geoid": "37123",
+   "p10": -667.4,
+   "p50": 13.1,
+   "p90": 764.3,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 695.7,
+    "vacancy": 0.0,
+    "flow": -687.9
+   },
+   "permits": 260.0,
+   "units": 16258.0,
+   "rent_growth": 0.083839
+  },
+  {
+   "geoid": "37125",
+   "p10": -777.4,
+   "p50": 192.5,
+   "p90": 1641.8,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 307.5,
+    "vacancy": 0.0,
+    "flow": -301.6
+   },
+   "permits": 3161.0,
+   "units": 47273.0,
+   "rent_growth": 0.162698
+  },
+  {
+   "geoid": "37127",
+   "p10": -1599.0,
+   "p50": -734.6,
+   "p90": 490.0,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 82.8,
+    "vacancy": 0.0,
+    "flow": -1119.8
+   },
+   "permits": 980.0,
+   "units": 43045.0,
+   "rent_growth": -0.027914
+  },
+  {
+   "geoid": "37129",
+   "p10": -2599.0,
+   "p50": -1582.1,
+   "p90": -527.1,
+   "shortage": false,
+   "surplus": true,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -1618.9
+   },
+   "permits": 10095.0,
+   "units": 111031.0,
+   "rent_growth": 0.120133
+  },
+  {
+   "geoid": "37131",
+   "p10": -368.2,
+   "p50": 87.1,
+   "p90": 625.6,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 88.1,
+    "vacancy": 37.1,
+    "flow": -136.6
+   },
+   "permits": 113.0,
+   "units": 11666.0,
+   "rent_growth": -0.138395
+  },
+  {
+   "geoid": "37135",
+   "p10": -1458.8,
+   "p50": -516.6,
+   "p90": 631.5,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 157.6,
+    "flow": -886.7
+   },
+   "permits": 2824.0,
+   "units": 58256.0,
+   "rent_growth": 0.115501
+  },
+  {
+   "geoid": "37137",
+   "p10": 55.5,
+   "p50": 425.1,
+   "p90": 832.6,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 336.8,
+    "vacancy": 0.0,
+    "flow": 82.3
+   },
+   "permits": 188.0,
+   "units": 7734.0,
+   "rent_growth": -0.200937
+  },
+  {
+   "geoid": "37139",
+   "p10": -438.6,
+   "p50": 212.7,
+   "p90": 1013.5,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 552.3,
+    "vacancy": 0.0,
+    "flow": -349.8
+   },
+   "permits": 441.0,
+   "units": 17157.0,
+   "rent_growth": 0.049012
+  },
+  {
+   "geoid": "37141",
+   "p10": 537.5,
+   "p50": 1606.1,
+   "p90": 2676.6,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 2485.3,
+    "vacancy": 0.0,
+    "flow": -872.6
+   },
+   "permits": 2472.0,
+   "units": 29030.0,
+   "rent_growth": -0.01916
+  },
+  {
+   "geoid": "37143",
+   "p10": 106.9,
+   "p50": 410.0,
+   "p90": 755.0,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 43.9,
+    "flow": 303.3
+   },
+   "permits": 155.0,
+   "units": 7155.0,
+   "rent_growth": -0.10118
+  },
+  {
+   "geoid": "37147",
+   "p10": -1549.5,
+   "p50": -611.8,
+   "p90": 340.3,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -631.3
+   },
+   "permits": 3999.0,
+   "units": 79384.0,
+   "rent_growth": 0.019265
+  },
+  {
+   "geoid": "37151",
+   "p10": 796.1,
+   "p50": 1691.7,
+   "p90": 3231.1,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 222.0,
+    "flow": 1080.5
+   },
+   "permits": 1201.0,
+   "units": 62411.0,
+   "rent_growth": 0.028316
+  },
+  {
+   "geoid": "37153",
+   "p10": -1248.4,
+   "p50": -807.2,
+   "p90": -364.0,
+   "shortage": false,
+   "surplus": true,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.1,
+    "flow": -868.4
+   },
+   "permits": 978.0,
+   "units": 21585.0,
+   "rent_growth": -0.111354
+  },
+  {
+   "geoid": "37155",
+   "p10": 1307.1,
+   "p50": 2882.4,
+   "p90": 4521.3,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 2848.5,
+    "vacancy": 112.8,
+    "flow": -57.2
+   },
+   "permits": 555.0,
+   "units": 53210.0,
+   "rent_growth": 0.017172
+  },
+  {
+   "geoid": "37157",
+   "p10": -1746.5,
+   "p50": -892.4,
+   "p90": 339.0,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 60.1,
+    "vacancy": 0.0,
+    "flow": -1253.8
+   },
+   "permits": 945.0,
+   "units": 44113.0,
+   "rent_growth": -0.017632
+  },
+  {
+   "geoid": "37159",
+   "p10": -272.5,
+   "p50": 1572.2,
+   "p90": 3574.0,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 2206.3,
+    "vacancy": 20.3,
+    "flow": -696.9
+   },
+   "permits": 1545.0,
+   "units": 61642.0,
+   "rent_growth": 0.069426
+  },
+  {
+   "geoid": "37161",
+   "p10": -996.8,
+   "p50": 55.4,
+   "p90": 1320.0,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 768.1,
+    "vacancy": 0.0,
+    "flow": -745.6
+   },
+   "permits": 652.0,
+   "units": 34401.0,
+   "rent_growth": 0.003374
+  },
+  {
+   "geoid": "37163",
+   "p10": -496.7,
+   "p50": 490.1,
+   "p90": 1679.2,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 916.9,
+    "vacancy": 0.0,
+    "flow": -439.7
+   },
+   "permits": 438.0,
+   "units": 27726.0,
+   "rent_growth": 0.048937
+  },
+  {
+   "geoid": "37165",
+   "p10": -22.6,
+   "p50": 563.2,
+   "p90": 1235.9,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": true
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 554.2,
+    "vacancy": 119.5,
+    "flow": -110.1
+   },
+   "permits": 94.0,
+   "units": 15312.0,
+   "rent_growth": -0.059242
+  },
+  {
+   "geoid": "37167",
+   "p10": -532.2,
+   "p50": 449.8,
+   "p90": 1433.3,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 1258.3,
+    "vacancy": 88.6,
+    "flow": -905.3
+   },
+   "permits": 749.0,
+   "units": 27805.0,
+   "rent_growth": -0.008875
+  },
+  {
+   "geoid": "37169",
+   "p10": -53.0,
+   "p50": 455.8,
+   "p90": 1064.6,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 7.9,
+    "flow": 306.3
+   },
+   "permits": 418.0,
+   "units": 22245.0,
+   "rent_growth": -0.080602
+  },
+  {
+   "geoid": "37171",
+   "p10": -1190.3,
+   "p50": -604.3,
+   "p90": 303.4,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 46.1,
+    "vacancy": 0.0,
+    "flow": -849.7
+   },
+   "permits": 630.0,
+   "units": 34160.0,
+   "rent_growth": -0.012395
+  },
+  {
+   "geoid": "37173",
+   "p10": -273.5,
+   "p50": 67.5,
+   "p90": 469.3,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -21.6
+   },
+   "permits": 290.0,
+   "units": 9022.0,
+   "rent_growth": -0.058051
+  },
+  {
+   "geoid": "37175",
+   "p10": 211.2,
+   "p50": 897.3,
+   "p90": 1758.5,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 365.5,
+    "vacancy": 136.3,
+    "flow": 359.7
+   },
+   "permits": 462.0,
+   "units": 19645.0,
+   "rent_growth": 0.042469
+  },
+  {
+   "geoid": "37177",
+   "p10": 20.0,
+   "p50": 315.5,
+   "p90": 637.6,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 176.8,
+    "vacancy": 4.2,
+    "flow": 122.5
+   },
+   "permits": 18.0,
+   "units": 2119.0,
+   "rent_growth": -0.309393
+  },
+  {
+   "geoid": "37179",
+   "p10": 4773.5,
+   "p50": 7335.1,
+   "p90": 9949.8,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 7920.2,
+    "vacancy": 238.6,
+    "flow": -812.2
+   },
+   "permits": 7703.0,
+   "units": 81056.0,
+   "rent_growth": 0.18373
+  },
+  {
+   "geoid": "37181",
+   "p10": -15.3,
+   "p50": 630.3,
+   "p90": 1525.7,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": true
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 313.2,
+    "vacancy": 254.1,
+    "flow": -9.5
+   },
+   "permits": 225.0,
+   "units": 20139.0,
+   "rent_growth": 0.029537
+  },
+  {
+   "geoid": "37185",
+   "p10": -127.5,
+   "p50": 406.5,
+   "p90": 968.6,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 647.6,
+    "vacancy": 24.9,
+    "flow": -270.4
+   },
+   "permits": 189.0,
+   "units": 12002.0,
+   "rent_growth": 0.040147
+  },
+  {
+   "geoid": "37187",
+   "p10": -438.8,
+   "p50": -120.7,
+   "p90": 261.1,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -189.9
+   },
+   "permits": 38.0,
+   "units": 6458.0,
+   "rent_growth": -0.002395
+  },
+  {
+   "geoid": "37191",
+   "p10": -1002.1,
+   "p50": -255.9,
+   "p90": 534.2,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 133.7,
+    "flow": -454.5
+   },
+   "permits": 1331.0,
+   "units": 54291.0,
+   "rent_growth": 0.012196
+  },
+  {
+   "geoid": "37193",
+   "p10": 188.2,
+   "p50": 849.0,
+   "p90": 1606.5,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": 723.0
+   },
+   "permits": 675.0,
+   "units": 33587.0,
+   "rent_growth": -0.067649
+  },
+  {
+   "geoid": "37195",
+   "p10": -1197.4,
+   "p50": -560.4,
+   "p90": 264.4,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 129.2,
+    "flow": -866.9
+   },
+   "permits": 866.0,
+   "units": 36146.0,
+   "rent_growth": 0.031469
+  },
+  {
+   "geoid": "37197",
+   "p10": -142.7,
+   "p50": 309.5,
+   "p90": 895.8,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": 159.8
+   },
+   "permits": 90.0,
+   "units": 17432.0,
+   "rent_growth": -0.016864
+  },
+  {
+   "geoid": "37199",
+   "p10": -143.8,
+   "p50": 254.1,
+   "p90": 720.7,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 112.7,
+    "vacancy": 0.0,
+    "flow": 72.1
+   },
+   "permits": 213.0,
+   "units": 11271.0,
+   "rent_growth": 0.133803
+  },
+  {
+   "geoid": "53003",
+   "p10": -516.2,
+   "p50": -181.5,
+   "p90": 333.6,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 198.4,
+    "vacancy": 54.9,
+    "flow": -457.6
+   },
+   "permits": 155.0,
+   "units": 10043.0,
+   "rent_growth": 0.066558
+  },
+  {
+   "geoid": "53005",
+   "p10": -284.6,
+   "p50": 633.7,
+   "p90": 2678.5,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 100.5,
+    "vacancy": 0.0,
+    "flow": 91.6
+   },
+   "permits": 5408.0,
+   "units": 76241.0,
+   "rent_growth": 0.092805
+  },
+  {
+   "geoid": "53011",
+   "p10": 495.0,
+   "p50": 5397.7,
+   "p90": 10399.9,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 5835.0,
+    "vacancy": 1154.5,
+    "flow": -1592.1
+   },
+   "permits": 15751.0,
+   "units": 182742.0,
+   "rent_growth": 0.129756
+  },
+  {
+   "geoid": "53013",
+   "p10": -11.5,
+   "p50": 110.5,
+   "p90": 260.2,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 26.6,
+    "flow": 59.7
+   },
+   "permits": 30.0,
+   "units": 2168.0,
+   "rent_growth": 0.052132
+  },
+  {
+   "geoid": "53027",
+   "p10": 728.6,
+   "p50": 1986.0,
+   "p90": 3296.0,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 1306.9,
+    "vacancy": 158.1,
+    "flow": 521.0
+   },
+   "permits": 900.0,
+   "units": 36273.0,
+   "rent_growth": 0.116815
+  },
+  {
+   "geoid": "53029",
+   "p10": -76.4,
+   "p50": 649.2,
+   "p90": 1592.1,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": 430.0
+   },
+   "permits": 1535.0,
+   "units": 41902.0,
+   "rent_growth": 0.112096
+  },
+  {
+   "geoid": "53033",
+   "p10": -4336.2,
+   "p50": -1174.8,
+   "p90": 3524.4,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 6912.4,
+    "flow": -8539.3
+   },
+   "permits": 81857.0,
+   "units": 935471.0,
+   "rent_growth": 0.061633
+  },
+  {
+   "geoid": "53037",
+   "p10": -621.6,
+   "p50": -160.2,
+   "p90": 292.0,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 0.0,
+    "flow": -179.0
+   },
+   "permits": 1776.0,
+   "units": 23801.0,
+   "rent_growth": 0.088563
+  },
+  {
+   "geoid": "53039",
+   "p10": 320.2,
+   "p50": 818.8,
+   "p90": 1456.5,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 389.7,
+    "vacancy": 33.6,
+    "flow": 382.9
+   },
+   "permits": 535.0,
+   "units": 10424.0,
+   "rent_growth": 0.063255
+  },
+  {
+   "geoid": "53047",
+   "p10": 137.4,
+   "p50": 623.4,
+   "p90": 1171.0,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 66.6,
+    "flow": 531.6
+   },
+   "permits": 738.0,
+   "units": 23208.0,
+   "rent_growth": 0.016746
+  },
+  {
+   "geoid": "53051",
+   "p10": -221.3,
+   "p50": 96.8,
+   "p90": 461.9,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": false,
+   "parts_p50": {
+    "headship": 75.9,
+    "vacancy": 0.0,
+    "flow": -33.5
+   },
+   "permits": 226.0,
+   "units": 8260.0,
+   "rent_growth": -0.07949
+  },
+  {
+   "geoid": "53053",
+   "p10": 4936.2,
+   "p50": 11862.7,
+   "p90": 21144.2,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 6533.1,
+    "vacancy": 1750.0,
+    "flow": 3558.2
+   },
+   "permits": 18399.0,
+   "units": 347022.0,
+   "rent_growth": 0.177514
+  },
+  {
+   "geoid": "53057",
+   "p10": 1661.6,
+   "p50": 3162.4,
+   "p90": 4849.9,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 1743.6,
+    "vacancy": 420.7,
+    "flow": 1024.8
+   },
+   "permits": 2163.0,
+   "units": 53893.0,
+   "rent_growth": 0.135973
+  },
+  {
+   "geoid": "53071",
+   "p10": -300.7,
+   "p50": 324.3,
+   "p90": 1301.6,
+   "shortage": false,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": false,
+    "0.06": false
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 294.0,
+    "vacancy": 0.0,
+    "flow": -64.7
+   },
+   "permits": 1014.0,
+   "units": 24745.0,
+   "rent_growth": 0.072
+  },
+  {
+   "geoid": "53073",
+   "p10": 1166.0,
+   "p50": 2161.0,
+   "p90": 3275.1,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 0.0,
+    "vacancy": 960.5,
+    "flow": 1104.2
+   },
+   "permits": 5589.0,
+   "units": 96690.0,
+   "rent_growth": 0.195592
+  },
+  {
+   "geoid": "53077",
+   "p10": 2290.5,
+   "p50": 4954.8,
+   "p90": 7656.3,
+   "shortage": true,
+   "surplus": false,
+   "sensitivity_shortage": {
+    "0.04": true,
+    "0.06": true
+   },
+   "household_growth_only_shortage": true,
+   "parts_p50": {
+    "headship": 2962.5,
+    "vacancy": 703.5,
+    "flow": 1273.9
+   },
+   "permits": 2051.0,
+   "units": 88698.0,
+   "rent_growth": 0.09556
+  }
+ ],
+ "readings": {
+  "result": "FAIL",
+  "rule": "shortage counties (P10 > 0) show higher real rent growth than the others: van Elteren test stratified by state, one-sided, p < 0.05; each group at least 10 counties pooled, else INSUFFICIENT EVIDENCE (not passed)",
+  "van_elteren": {
+   "z": -0.4952,
+   "p_one_sided": 0.689757,
+   "strata_used": [
+    "26",
+    "37",
+    "53"
+   ]
+  },
+  "n_shortage": 54,
+  "n_other": 106,
+  "in_strata_used": {
+   "n_shortage": 54,
+   "n_other": 106
+  },
+  "counties_scored": 160,
+  "excluded": {},
+  "app_sentence": "In one past window (2012 to 2017, with rents from 2017 to 2022, including the pandemic years), counties this check marked short on homes in three other states saw faster rent growth afterwards. Counties picked by household growth alone showed nearly the same pattern, so this test does not show that the housing-gap part of the check adds anything beyond household growth. This shows a pattern, not cause.",
+  "reported_not_gating": {
+   "pooled_mann_whitney": {
+    "u": 2760.0,
+    "z": -0.3699,
+    "p_one_sided": 0.644261,
+    "rank_biserial": -0.0356,
+    "n_shortage": 54,
+    "n_other": 106
+   },
+   "per_state_rank_biserial": {
+    "26": {
+     "n_shortage": 27,
+     "n_other": 43,
+     "rank_biserial": -0.1645
+    },
+    "37": {
+     "n_shortage": 19,
+     "n_other": 55,
+     "rank_biserial": -0.0871
+    },
+    "53": {
+     "n_shortage": 8,
+     "n_other": 8,
+     "rank_biserial": 0.5938
+    }
+   },
+   "median_growth": {
+    "shortage": 0.0178,
+    "other": 0.028
+   },
+   "sign_at_median": {
+    "positive": 111,
+    "not_positive": 49
+   },
+   "spearman": {
+    "balance_p50": 0.0927,
+    "balance_p50_per_1000_homes": -0.0871
+   },
+   "surplus_test": {
+    "rule": "P90 < 0 counties show lower real rent growth than the rest: one-sided Mann-Whitney",
+    "n_surplus": 17,
+    "n_rest": 143,
+    "mann_whitney": {
+     "u": 1163.5,
+     "z": -0.2907,
+     "p_one_sided": 0.61436,
+     "rank_biserial": -0.0428,
+     "n_shortage": 143,
+     "n_other": 17
+    }
+   },
+   "vacancy_sensitivity": {
+    "0.04": {
+     "n_flagged": 52,
+     "n_other": 108,
+     "share_flagged": 0.325,
+     "van_elteren": {
+      "z": -0.8945,
+      "p_one_sided": 0.81448,
+      "strata_used": [
+       "26",
+       "37",
+       "53"
+      ]
+     }
+    },
+    "0.06": {
+     "n_flagged": 57,
+     "n_other": 103,
+     "share_flagged": 0.3563,
+     "van_elteren": {
+      "z": -0.7398,
+      "p_one_sided": 0.770291,
+      "strata_used": [
+       "26",
+       "37",
+       "53"
+      ]
+     }
+    }
+   },
+   "household_growth_only_classifier": {
+    "n_flagged": 80,
+    "n_other": 80,
+    "share_flagged": 0.5,
+    "van_elteren": {
+     "z": 2.3413,
+     "p_one_sided": 0.009608,
+     "strata_used": [
+      "26",
+      "37",
+      "53"
+     ]
+    }
+   },
+   "classifier_agreement": {
+    "share": 0.75,
+    "agree": 120,
+    "disagree": 40
+   },
+   "disagreement_test": {
+    "rule": "counties where the two classifiers disagree: balance-only shortage counties against household-growth-only shortage counties, van Elteren stratified by state, one-sided (balance-only higher)",
+    "n_balance_only": 7,
+    "n_household_growth_only": 33,
+    "van_elteren": {
+     "z": -2.8399,
+     "p_one_sided": 0.997743,
+     "strata_used": [
+      "26",
+      "37"
+     ]
+    }
+   }
+  }
+ }
+}
