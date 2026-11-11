@@ -50,5 +50,5 @@ def test_overall_verdict_is_worst_claim():
     e = {"id": "W", "lever": "lihtc", "overall_verdict": "verified", "sources": [],
          "claims": [{"verdict": "verified", "quotes": []},
                     {"verdict": "not enacted", "quotes": []},
-                    {"verdict": "unverified — secondary only", "estimate": True, "quotes": []}]}
+                    {"verdict": "unverified, secondary only", "estimate": True, "quotes": []}]}
     assert any("worst claim verdict 'not enacted'" in x for x in sr.validate([e]))

@@ -1,0 +1,901 @@
+{
+ "what": "D-372 reads (bills/pending_records.py fetch)",
+ "states": {
+  "in": {
+   "robots": {
+    "host": "iga.in.gov",
+    "robots_url": "https://iga.in.gov/robots.txt",
+    "checked_utc": "2026-11-11T00:48:27Z",
+    "verdict": "refused",
+    "reason": "AccessRefused: https://iga.in.gov/robots.txt: robots unreadable (an HTML page)"
+   },
+   "terms_reads": [],
+   "api_robots": [
+    {
+     "host": "api.iga.in.gov",
+     "robots_url": "https://api.iga.in.gov/robots.txt",
+     "checked_utc": "2026-11-11T00:48:27Z",
+     "verdict": "refused",
+     "reason": "AccessRefused: https://api.iga.in.gov/robots.txt: robots unreadable (HTTP 403)"
+    },
+    {
+     "host": "docs.api.iga.in.gov",
+     "robots_url": "https://docs.api.iga.in.gov/robots.txt",
+     "checked_utc": "2026-11-11T00:48:28Z",
+     "verdict": "refused",
+     "reason": "AccessRefused: https://docs.api.iga.in.gov/robots.txt: robots unreadable (HTTP 403)"
+    }
+   ]
+  },
+  "ks": {
+   "robots": {
+    "host": "www.kslegislature.gov",
+    "robots_url": "https://www.kslegislature.gov/robots.txt",
+    "checked_utc": "2026-11-11T00:48:28Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   },
+   "terms_reads": [
+    {
+     "url": "https://www.kslegislature.gov/",
+     "accessed_utc": "2026-11-11T00:48:28Z",
+     "verdict": "read",
+     "bytes": 51286,
+     "sha256": "3a1f9ff82724fc6b4c0a5e5f65a226960966906e640a756a8f1fca00d51ca9a7"
+    },
+    {
+     "url": "https://www.kslegislature.gov/b2025_26/resources/",
+     "accessed_utc": "2026-11-11T00:48:32Z",
+     "verdict": "read",
+     "bytes": 46185,
+     "sha256": "9f41dc9b33a2d7c33b5610fc2c5c509b503a4aed9552cec73aedddd2ef7abc01"
+    },
+    {
+     "url": "https://www.kslegislature.gov/b2025_26/api/docs/",
+     "accessed_utc": "2026-11-11T00:48:35Z",
+     "verdict": "read",
+     "bytes": 113795,
+     "sha256": "cc54d608558a60a1caf85b73c41c1e65d864d374f53f843a3d33e8a18774b2d1"
+    },
+    {
+     "url": "https://portal.kansas.gov/portal-policies/",
+     "accessed_utc": "2026-11-11T00:48:38Z",
+     "verdict": "read",
+     "bytes": 183519,
+     "sha256": "aeb6c8d4a13ce91f8cf88f0a9844260b67a590ef90a9214499a74d28572f3e0f"
+    },
+    {
+     "url": "https://portal.kansas.gov/portal-policies/terms-of-use-agreement/",
+     "accessed_utc": "2026-11-11T00:48:44Z",
+     "verdict": "read",
+     "bytes": 205526,
+     "sha256": "4fbddeb658efa327255b11c987f8274dc6a62155d028dfb3c7dd5e3cb6a54ca0"
+    }
+   ],
+   "biennium_scan": {
+    "biennium": "b2025_26",
+    "pages": [
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=0",
+      "accessed_utc": "2026-11-11T00:48:47Z",
+      "verdict": "read",
+      "bytes": 958633,
+      "sha256": "b4adcebf1afc592ce2fc09933f1c2ccfcb93c1b1b662311bca52e40b4e9ac0be"
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=200",
+      "accessed_utc": "2026-11-11T00:48:51Z",
+      "verdict": "read",
+      "bytes": 856954,
+      "sha256": "355e5e34cda707c8d0e3a38f808f122bce335fad48ee49f48dc1f0a801c397c1"
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=400",
+      "accessed_utc": "2026-11-11T00:48:55Z",
+      "verdict": "read",
+      "bytes": 891006,
+      "sha256": "74b2fa1d53cf60112e4f2014e87329e68f2b48e192ada1f5ece9b2fc3cd80222"
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=600",
+      "accessed_utc": "2026-11-11T00:48:59Z",
+      "verdict": "read",
+      "bytes": 687492,
+      "sha256": "601a1eb0b1fab7d070fc6811d65e2355085fdac04c3b8b26e0a0f207d1c22c01"
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=800",
+      "accessed_utc": "2026-11-11T00:49:02Z",
+      "verdict": "read",
+      "bytes": 668316,
+      "sha256": "d0074396399ca95e82cc3ef45d6ba4fb07a22b2b72ca79982f0ed0b8c00d7d74"
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=1000",
+      "accessed_utc": "2026-11-11T00:49:07Z",
+      "verdict": "read",
+      "bytes": 789714,
+      "sha256": "149d55b760ef01ef46841836464f6915020dc6799459811e666a4eb05489df41"
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=1200",
+      "accessed_utc": "2026-11-11T00:49:10Z",
+      "verdict": "read",
+      "bytes": 782057,
+      "sha256": "89b5d688c00a5ea1cfeeffd0685a83c8c6d485e0fad64591028469ad7c0c0130"
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=1400",
+      "accessed_utc": "2026-11-11T00:49:15Z",
+      "verdict": "read",
+      "bytes": 257356,
+      "sha256": "770c4970bccff4fada375b5ca6bc888c196c4a955f7a2e59e6dd13d2a09e46f9"
+     }
+    ],
+    "measures": 1484,
+    "by_measure_state": {
+     "dead": 1100,
+     "enacted": 382,
+     "introduced": 2
+    },
+    "not_dead_or_enacted": {
+     "HB2758": [
+      {
+       "session_date": "2026-04-10",
+       "occurred": "2026-04-27T09:52:08",
+       "chamber": "Senate",
+       "status": "Died in Senate Committee"
+      }
+     ],
+     "HCR5037": []
+    },
+    "title_screen": {
+     "pattern": "zoning|planning|subdivision|building permit|accessory dwelling|lot size|setback|parking|impact fee|by-right|single-family|duplex|townhouse|multifamily|density|land use|concerning housing|housing code|regulatory taking|property rights|affordable housing|manufactured|modular|dwelling|housing tax credit|housing investor|tax credit housing|source of income|housing choice voucher|housing assistance|financial assistance from or through|starter home|homebuild|home builder|residential construction|new housing|housing development|housing trust|land bank|infill|tiny home|mobile home|rural housing|workforce housing",
+     "matches": {
+      "HB2025": "Dead / Failed",
+      "HB2043": "Vetoed",
+      "HB2075": "Approved by Governor",
+      "HB2079": "Dead / Failed",
+      "HB2088": "Approved by Governor",
+      "HB2096": "Dead / Failed",
+      "HB2119": "Dead / Failed",
+      "HB2125": "Approved by Governor",
+      "HB2172": "Approved by Governor",
+      "HB2204": "Dead / Failed",
+      "HB2225": "Dead / Failed",
+      "HB2228": "Vetoed",
+      "HB2282": "Dead / Failed",
+      "HB2289": "Approved by Governor",
+      "HB2345": "Dead / Failed",
+      "HB2357": "Approved by Governor",
+      "HB2363": "Dead / Failed",
+      "HB2378": "Approved by Governor",
+      "HB2383": "Dead / Failed",
+      "HB2394": "Dead / Failed",
+      "HB2504": "Dead / Failed",
+      "HB2593": "Vetoes Overridden",
+      "HB2596": "Approved by Governor",
+      "HB2619": "Dead / Failed",
+      "HB2621": "Dead / Failed",
+      "HB2634": "Dead / Failed",
+      "HB2636": "Dead / Failed",
+      "HB2641": "Dead / Failed",
+      "HB2644": "Approved by Governor",
+      "HB2667": "Dead / Failed",
+      "HB2682": "Dead / Failed",
+      "HB2693": "Dead / Failed",
+      "HB2701": "Dead / Failed",
+      "HB2714": "Dead / Failed",
+      "HB2734": "Dead / Failed",
+      "HB2739": "Approved by Governor",
+      "HB2745": "Vetoed",
+      "HB2780": "Dead / Failed",
+      "HCR5008": "Dead / Failed",
+      "HCR5011": "Dead / Failed",
+      "HCR5025": "Dead / Failed",
+      "SB100": "Dead / Failed",
+      "SB112": "Dead / Failed",
+      "SB169": "Dead / Failed",
+      "SB194": "Approved by Governor",
+      "SB207": "Dead / Failed",
+      "SB242": "Dead / Failed",
+      "SB283": "Dead / Failed",
+      "SB343": "Dead / Failed",
+      "SB37": "Dead / Failed",
+      "SB371": "Dead / Failed",
+      "SB391": "Vetoes Overridden",
+      "SB415": "Dead / Failed",
+      "SB417": "Dead / Failed",
+      "SB418": "Approved by Governor",
+      "SB462": "Vetoes Overridden",
+      "SB466": "Dead / Failed",
+      "SB482": "Dead / Failed",
+      "SB485": "Dead / Failed",
+      "SB488": "Dead / Failed",
+      "SB51": "Approved by Governor",
+      "SB526": "Dead / Failed",
+      "SB57": "Dead / Failed",
+      "SB66": "Dead / Failed",
+      "SB72": "Dead / Failed",
+      "SB73": "Dead / Failed",
+      "SB83": "Dead / Failed",
+      "SB9": "Approved by Governor",
+      "SCR1603": "Dead / Failed",
+      "SCR1616": "Dead / Failed",
+      "SCR1619": "Dead / Failed",
+      "SCR1621": "Dead / Failed"
+     }
+    }
+   },
+   "texts": {
+    "SB 418": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_418/sb418_enrolled.pdf",
+     "version": "Enrolled",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "b864360449aee557635fb1a10db7559ad136b5c15ee23dfaea2845ecfcd45a50",
+     "pdf_bytes": 124783,
+     "text_path": "bills/sources/KS_SB418_enrolled.txt",
+     "text_sha256": "917a21e16554f269e6a1d8901a0f0fecd97a92670ec93c0f95791816e97b578f",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "HB 2088": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2088/hb2088_enrolled.pdf",
+     "version": "Enrolled",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "e8946d91bf4b6f9820709b67e21e5b132c08fefdf16a2c4ef30ddc1d7bc89984",
+     "pdf_bytes": 90720,
+     "text_path": "bills/sources/KS_HB2088_enrolled.txt",
+     "text_sha256": "845ac3006c17c6b48900f6bc7371a225f200c0d1534049caf8b0733180252561",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "HB 2701": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2701/hb2701_00_0000.pdf",
+     "version": "As introduced",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "bb363449293e67c710eb381991db41c19643b78eaedbfc737469c30683c2c236",
+     "pdf_bytes": 85448,
+     "text_path": "bills/sources/KS_HB2701_introduced.txt",
+     "text_sha256": "dfae708cfd77ff073c7f1996cce0aa7d0e93a78e6b4a81f9296e06e5a3cc6a45",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "SB 112": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_112/sb112_00_0000.pdf",
+     "version": "As introduced",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "e4ed580bda9dfe5f23ebcb634c7661c9f1ccea7c2b1379a9b61b86648144dd13",
+     "pdf_bytes": 71886,
+     "text_path": "bills/sources/KS_SB112_introduced.txt",
+     "text_sha256": "61ecf69d96f71228b8885f7afb51bd35bec20441e95e91bdf4e00857d6a05590",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "HB 2025": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2025/hb2025_00_0000.pdf",
+     "version": "As introduced",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "0305775bdc01f7e113c4fc880f0ee2cc91debf8b3ca5dd28409e6897aa16917a",
+     "pdf_bytes": 81774,
+     "text_path": "bills/sources/KS_HB2025_introduced.txt",
+     "text_sha256": "00b59c048102bcbcc463a724dc2cacc37629d4aa8842c407ebf6c1b4c17e99c0",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "SB 37": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_37/sb37_00_0000.pdf",
+     "version": "As introduced",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "56c530378819cce55a059fd1c75c248eb3920337bddf66bfcf8e81d389281ce9",
+     "pdf_bytes": 70563,
+     "text_path": "bills/sources/KS_SB37_introduced.txt",
+     "text_sha256": "705a389f6216394dc0216af297d99efe59d9466b5247f4a48a3cabc38e316605",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "HB 2739": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2739/hb2739_enrolled.pdf",
+     "version": "Enrolled",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "21b5f2e2e22507041789712ac30676497ac6d7d0a6639e69b383cbf6ea2ca226",
+     "pdf_bytes": 86065,
+     "text_path": "bills/sources/KS_HB2739_enrolled.txt",
+     "text_sha256": "d4f05afd1a4a81da08f1ce3a64902beb850e9641059e8d3a962c632cd94fa33a",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "HB 2641": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2641/hb2641_00_0000.pdf",
+     "version": "As introduced",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "c0469737668acb831d2e46b18db7ce14ab2406ceb468d9fcca463f1d7704a115",
+     "pdf_bytes": 87429,
+     "text_path": "bills/sources/KS_HB2641_introduced.txt",
+     "text_sha256": "86689253221da55d5e8bf9d4ceb77f77bdcff210e76ba6731bf2edadeaccfa49",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "SB 194": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_194/sb194_enrolled.pdf",
+     "version": "Enrolled",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "978203e68f104d2e7e9ddcfea6d0fd2692a0bd6011c35d04b2b52e8830fa6301",
+     "pdf_bytes": 67547,
+     "text_path": "bills/sources/KS_SB194_enrolled.txt",
+     "text_sha256": "15a111f1186d884686ff03956e25da07d1e5edd27d97d8c216bbeeca5159e744",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "HB 2282": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2282/hb2282_00_0000.pdf",
+     "version": "As introduced",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "baf0bce49e59d26226f2a4c906632d16e681c84ec136970fb9e033961e3da1a4",
+     "pdf_bytes": 73786,
+     "text_path": "bills/sources/KS_HB2282_introduced.txt",
+     "text_sha256": "3a9cf02f9a57a124d62b3daf3973e69b0ff2f2738094dba608a2d0eb8856839c",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "HB 2289": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2289/hb2289_enrolled.pdf",
+     "version": "Enrolled",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "090f9e0b959738d5b59c0498dbb702a7b5324d39d5471241b69c64045457c6f3",
+     "pdf_bytes": 91305,
+     "text_path": "bills/sources/KS_HB2289_enrolled.txt",
+     "text_sha256": "850b64b9a6bc400ff28319daea238977a79aec662cb26bd014f48ee4520d3fa0",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "HB 2596": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2596/hb2596_enrolled.pdf",
+     "version": "Enrolled",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "a1c7e963974bab309f6f5163bb3bb512d27bcbca47dec4e0f6e4ccb9d220ba93",
+     "pdf_bytes": 77606,
+     "text_path": "bills/sources/KS_HB2596_enrolled.txt",
+     "text_sha256": "72419b614281776e8c0acc7b5e31e98f2bdee268186a76bae1dfef731957918a",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "SB 391": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_391/sb391_enrolled.pdf",
+     "version": "Enrolled",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "25afd026d39bc4519ff8e03bc6e11eadf1f73f54cc62fd928bbb64899cda50dd",
+     "pdf_bytes": 80703,
+     "text_path": "bills/sources/KS_SB391_enrolled.txt",
+     "text_sha256": "c89436166ecdd090310da1521929a380d6dcabd7fa3972e313e285a03b80d48c",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "HB 2504": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2504/hb2504_00_0000.pdf",
+     "version": "As introduced",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "c3ff09b27c05d4ae6816a157c3d0334e707b7eb770a2e759252e176d40855b2a",
+     "pdf_bytes": 77549,
+     "text_path": "bills/sources/KS_HB2504_introduced.txt",
+     "text_sha256": "47d4ae32f7de4f4feade127e3d27d6e6063aedf82cab2048d52cd4d4b90c0424",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "HB 2096": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2096/hb2096_00_0000.pdf",
+     "version": "As introduced",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "8974f503d3710f9c895bf9c38353de31cf2f64bb2f82e777e6b313fdc49d4475",
+     "pdf_bytes": 79397,
+     "text_path": "bills/sources/KS_HB2096_introduced.txt",
+     "text_sha256": "ed6af2cde1bc92f20d966c0460db04d6f0796c5c8f599af226fca6624cbe4bbf",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "SB 72": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_72/sb72_00_0000.pdf",
+     "version": "As introduced",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "f8f80acbb6fe7deb3893acd5f1443dcc80db02f7e020e645d35d786907bad51e",
+     "pdf_bytes": 76791,
+     "text_path": "bills/sources/KS_SB72_introduced.txt",
+     "text_sha256": "c5b11562b6b9d76608b1c2dc3db7ed99b340ba9cee05925e44e8be0810f863e0",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "HB 2119": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2119/hb2119_02_0000.pdf",
+     "version": "As Amended by Senate Committee on Commerce",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "f610c03aa3ca0cba06320030edba10dccc86830a917dbae7017ee43d43ff7700",
+     "pdf_bytes": 130436,
+     "text_path": "bills/sources/KS_HB2119_senate_commerce.txt",
+     "text_sha256": "99b91eb3dd389eaabadecca8c6c9bf70b98ff131252a553c1ce00bcf3e47f7f8",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "SB 283": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_283/sb283_00_0000.pdf",
+     "version": "As introduced",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "1d7d43d1ebc12bd49c89a041f2545ced0be1673175aa1686b7769b745d7c942e",
+     "pdf_bytes": 146400,
+     "text_path": "bills/sources/KS_SB283_introduced.txt",
+     "text_sha256": "873456a139468139063644163d387c39a8a4a3acc718617acf3614f56445bc28",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    },
+    "HB 2619": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2619/hb2619_00_0000.pdf",
+     "version": "As introduced",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "62c7450252c82aa24514d29a1dff158060b1f89630fae6ffa5174712061d6b18",
+     "pdf_bytes": 268052,
+     "text_path": null,
+     "text_sha256": "de3e85ad11002a98c79f2722d63f7583b60800d3ce2256ff95a75f859c3c0b0b",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed",
+     "not_committed": "The printed text is read and hashed but not committed: it contains a word the Rules Gate's strategy screen (R13) refuses in any committed file (an ordinary word in the bill's list of exempt sales, not strategy content). The lever reading cites the official long title in the bill status record."
+    },
+    "HB 2621": {
+     "pdf_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2621/hb2621_00_0000.pdf",
+     "version": "As introduced",
+     "retrieved": "2026-11-11",
+     "pdf_sha256": "abfd3d5d3d1f24c0f8bf97df34101f04336b12627836a4d1e9f9f4b23bab7331",
+     "pdf_bytes": 93387,
+     "text_path": "bills/sources/KS_HB2621_introduced.txt",
+     "text_sha256": "0754f5339742e976c4dd2b1b86068b72bffe4ec1d9a4e04323aa39bf7d4f03ed",
+     "extraction": "pypdf extract_text; lines counted from the top of each page as 'p<page> l<line>: text'; bare margin line numbers dropped; whitespace collapsed"
+    }
+   },
+   "record_reads": {
+    "biennia": {
+     "url": "https://www.kslegislature.gov/api/v1/biennia/",
+     "accessed_utc": "2026-11-11T00:49:21Z",
+     "verdict": "read",
+     "bytes": 267,
+     "sha256": "7ddfb13de4ba331069462fa4580252165c136e86b3cfb905060b490e353ddcb6",
+     "summary": {
+      "active": "b2025_26",
+      "archived": [
+       "b2023_24"
+      ]
+     }
+    },
+    "committees": {
+     "url": "https://www.kslegislature.gov/api/v1/committees/?page_size=500",
+     "accessed_utc": "2026-11-11T00:49:24Z",
+     "verdict": "read",
+     "bytes": 54545,
+     "sha256": "4b04c17f79406be1b4aed215d9485c6edd391fb5ad6b0bd50dba0c3e9b8a2774",
+     "summary": {
+      "active_special_or_joint": [
+       "2025 Special Committee on Campaign Contributions and Transparency",
+       "2025 Special Committee on Commerce",
+       "2025 Special Committee on Federal and State Affairs",
+       "2025 Special Committee on Health and Social Services",
+       "2025 Special Committee on Pharmaceutical Studies",
+       "2025 Special Committee on Taxation",
+       "2025 Special Committee on Telecommunications",
+       "2025 Special Committee on the State Budget",
+       "2026 Special Committee on Application and Eligibility for Public Assistance Programs",
+       "2026 Special Committee on Energy, Utilities, and Telecommunications",
+       "2026 Special Committee on Protecting Children from Online Harm",
+       "2026 Special Committee on Sexually Violent Predator Treatment Program Reform",
+       "2026 Special Committee on Statewide Trade Licensing",
+       "2026 Special Committee on the 340B Program",
+       "2026 Special Committee on the Kansas Board of Emergency Medical Services",
+       "2026 Special Committee on the State Budget",
+       "2026 Special Committee on the State Fire Code",
+       "Education Funding Task Force",
+       "House Select Committee on Government Oversight",
+       "House Select Investigating Committee",
+       "J. Russell (Russ) Jennings Joint Committee on Corrections and Juvenile Justice Oversight",
+       "Joint Committee on Administrative Rules and Regulations",
+       "Joint Committee on Child Welfare System Oversight",
+       "Joint Committee on Fiduciary Financial Institutions Oversight",
+       "Joint Committee on Information Technology",
+       "Joint Committee on Kansas Security",
+       "Joint Committee on Pensions, Investments and Benefits",
+       "Joint Committee on Special Claims Against the State",
+       "Joint Committee on State -Tribal Relations",
+       "Joint Committee on State Building Construction",
+       "Legislative Budget Committee",
+       "Legislative Coordinating Council",
+       "Legislative Post Audit Committee"
+      ]
+     }
+    },
+    "interim_schedule": {
+     "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/recent_docs/interim_schedule_11052026.pdf",
+     "accessed_utc": "2026-11-11T00:49:27Z",
+     "verdict": "read",
+     "bytes": 146440,
+     "sha256": "58b317e010c557a62bb0d582b07fd26d492d600fe09c6ebc9ac7a597ee4b4cf4",
+     "summary": {
+      "covers": "November 9, 2026, through November 27, 2026",
+      "housing_or_zoning_committee_listed": false
+     }
+    }
+   },
+   "terms_basis": "Coordinator ruling (lead developer, 2026-11-10T23:09Z, D-372): the Legislature publishes its read-only API for researchers and downstream tools on its own pages; the portal terms cover the Kansas.gov portal; bill text is official legislative text; quotes under 15 words with citation",
+   "refetch_check": {
+    "checked_utc": "2026-11-11T00:51:49Z",
+    "rows": [
+     {
+      "url": "https://portal.kansas.gov/portal-policies/",
+      "previous": "21ad862d126e7d642c437b633002b62dfe802406bd43bf737bbb3c0577861d90",
+      "now": "aeb6c8d4a13ce91f8cf88f0a9844260b67a590ef90a9214499a74d28572f3e0f",
+      "same": false
+     },
+     {
+      "url": "https://portal.kansas.gov/portal-policies/terms-of-use-agreement/",
+      "previous": "d6cd9ddce7331de143824529492e480d909422503a0b05ac540ef52980ee8788",
+      "now": "4fbddeb658efa327255b11c987f8274dc6a62155d028dfb3c7dd5e3cb6a54ca0",
+      "same": false
+     },
+     {
+      "url": "https://www.kslegislature.gov/",
+      "previous": "9570910b909e5c3da1e53b8b3ee866dc245e4dfe85937319030d1c9c89d9795a",
+      "now": "3a1f9ff82724fc6b4c0a5e5f65a226960966906e640a756a8f1fca00d51ca9a7",
+      "same": false
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/biennia/",
+      "previous": "7ddfb13de4ba331069462fa4580252165c136e86b3cfb905060b490e353ddcb6",
+      "now": "7ddfb13de4ba331069462fa4580252165c136e86b3cfb905060b490e353ddcb6",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=0",
+      "previous": "b4adcebf1afc592ce2fc09933f1c2ccfcb93c1b1b662311bca52e40b4e9ac0be",
+      "now": "b4adcebf1afc592ce2fc09933f1c2ccfcb93c1b1b662311bca52e40b4e9ac0be",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=1000",
+      "previous": "149d55b760ef01ef46841836464f6915020dc6799459811e666a4eb05489df41",
+      "now": "149d55b760ef01ef46841836464f6915020dc6799459811e666a4eb05489df41",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=1200",
+      "previous": "89b5d688c00a5ea1cfeeffd0685a83c8c6d485e0fad64591028469ad7c0c0130",
+      "now": "89b5d688c00a5ea1cfeeffd0685a83c8c6d485e0fad64591028469ad7c0c0130",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=1400",
+      "previous": "770c4970bccff4fada375b5ca6bc888c196c4a955f7a2e59e6dd13d2a09e46f9",
+      "now": "770c4970bccff4fada375b5ca6bc888c196c4a955f7a2e59e6dd13d2a09e46f9",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=200",
+      "previous": "355e5e34cda707c8d0e3a38f808f122bce335fad48ee49f48dc1f0a801c397c1",
+      "now": "355e5e34cda707c8d0e3a38f808f122bce335fad48ee49f48dc1f0a801c397c1",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=400",
+      "previous": "74b2fa1d53cf60112e4f2014e87329e68f2b48e192ada1f5ece9b2fc3cd80222",
+      "now": "74b2fa1d53cf60112e4f2014e87329e68f2b48e192ada1f5ece9b2fc3cd80222",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=600",
+      "previous": "601a1eb0b1fab7d070fc6811d65e2355085fdac04c3b8b26e0a0f207d1c22c01",
+      "now": "601a1eb0b1fab7d070fc6811d65e2355085fdac04c3b8b26e0a0f207d1c22c01",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/?biennium=b2025_26&limit=200&offset=800",
+      "previous": "d0074396399ca95e82cc3ef45d6ba4fb07a22b2b72ca79982f0ed0b8c00d7d74",
+      "now": "d0074396399ca95e82cc3ef45d6ba4fb07a22b2b72ca79982f0ed0b8c00d7d74",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/HB2025/",
+      "previous": "adb05cf15c5be8e3839d8cdfefc02f1beb96f7b40bcf3ebc456e2202f8a4348a",
+      "now": "adb05cf15c5be8e3839d8cdfefc02f1beb96f7b40bcf3ebc456e2202f8a4348a",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/HB2088/",
+      "previous": "4e35c38e431e4fc16ee35d9f8da877c885d01d219b6b9e95861f634cce399a6b",
+      "now": "4e35c38e431e4fc16ee35d9f8da877c885d01d219b6b9e95861f634cce399a6b",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/HB2096/",
+      "previous": "fbe32c3e5ed7571f47a67fa84677b1c86661df4effe847fecf307c401be37743",
+      "now": "fbe32c3e5ed7571f47a67fa84677b1c86661df4effe847fecf307c401be37743",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/HB2119/",
+      "previous": "4be536aa45ff23316ef75d267a7af6f537ec0e2a8ce80cf4128f8c819aa887a2",
+      "now": "4be536aa45ff23316ef75d267a7af6f537ec0e2a8ce80cf4128f8c819aa887a2",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/HB2282/",
+      "previous": "b53e6bf40ba191f4d66a8023b41896b6fce7441846be5eda6a629a58b2e6b303",
+      "now": "b53e6bf40ba191f4d66a8023b41896b6fce7441846be5eda6a629a58b2e6b303",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/HB2289/",
+      "previous": "b289c6528db27226aa716d75cb6d2eaba16e1f292482870ce73820ed80ee5529",
+      "now": "b289c6528db27226aa716d75cb6d2eaba16e1f292482870ce73820ed80ee5529",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/HB2504/",
+      "previous": "8bb545f0f63599db4dee0d8adbe0d75efbab1331f4fa201cdcd34b582b11ce52",
+      "now": "8bb545f0f63599db4dee0d8adbe0d75efbab1331f4fa201cdcd34b582b11ce52",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/HB2596/",
+      "previous": "cd396778d69dcb80894c79e3c38237b5c28fb4ec2e4d265094d47f99d9dd4a08",
+      "now": "cd396778d69dcb80894c79e3c38237b5c28fb4ec2e4d265094d47f99d9dd4a08",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/HB2621/",
+      "previous": "4fbcfc2e735ac0d1552b2ebe09f88bd89c55d9ce15dd364fb552a031d70c3104",
+      "now": "4fbcfc2e735ac0d1552b2ebe09f88bd89c55d9ce15dd364fb552a031d70c3104",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/HB2641/",
+      "previous": "4f281bb071bb32249f155c3538957a8c7e448be7484d49bcc3ef99acd9ea1d4f",
+      "now": "4f281bb071bb32249f155c3538957a8c7e448be7484d49bcc3ef99acd9ea1d4f",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/HB2701/",
+      "previous": "483231c85003309cf931a725c9467aa23be31b2066009f19e39561967264e31f",
+      "now": "483231c85003309cf931a725c9467aa23be31b2066009f19e39561967264e31f",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/HB2739/",
+      "previous": "4ab6d9c0e84b8d2d25917c113416fbfb2b33c02422f48f109d843b07caf18190",
+      "now": "4ab6d9c0e84b8d2d25917c113416fbfb2b33c02422f48f109d843b07caf18190",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/SB112/",
+      "previous": "8005c4c862919128b036deb2b8c1b335e39aa480bc370fee9cd90fa522a8ba91",
+      "now": "8005c4c862919128b036deb2b8c1b335e39aa480bc370fee9cd90fa522a8ba91",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/SB194/",
+      "previous": "82b934a105322d303cce74901401fb05ef4320216b5d88b725528113937967f4",
+      "now": "82b934a105322d303cce74901401fb05ef4320216b5d88b725528113937967f4",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/SB283/",
+      "previous": "2f8d42626c492e4aa684a8405024bdd8cf5597b815998644a5c95918bbfb5eef",
+      "now": "2f8d42626c492e4aa684a8405024bdd8cf5597b815998644a5c95918bbfb5eef",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/SB37/",
+      "previous": "49f8faf08b4e391d2aa10a37d47beeeb923aada20c8514e8c5f184a4fd81c997",
+      "now": "49f8faf08b4e391d2aa10a37d47beeeb923aada20c8514e8c5f184a4fd81c997",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/SB391/",
+      "previous": "d9ba8da255c9f1201e084ab32133bf18e0c44a054aa05bf8f3db37495fb1a5ca",
+      "now": "d9ba8da255c9f1201e084ab32133bf18e0c44a054aa05bf8f3db37495fb1a5ca",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/SB418/",
+      "previous": "1968bde848d0b4687defc99bb65f0f87426bfd8397eded0304d671d71e43de1e",
+      "now": "1968bde848d0b4687defc99bb65f0f87426bfd8397eded0304d671d71e43de1e",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/bill_status/SB72/",
+      "previous": "81783291c50f68c14b47448d9f94c6e9df1280f88ef54fbcd7e7a0738a0f78be",
+      "now": "81783291c50f68c14b47448d9f94c6e9df1280f88ef54fbcd7e7a0738a0f78be",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/api/v1/committees/?page_size=500",
+      "previous": "4b04c17f79406be1b4aed215d9485c6edd391fb5ad6b0bd50dba0c3e9b8a2774",
+      "now": "4b04c17f79406be1b4aed215d9485c6edd391fb5ad6b0bd50dba0c3e9b8a2774",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/api/docs/",
+      "previous": "46827b92de2a093e49cc1d7faf2a3220f0fa8a7063eb2b17626707c9e124c5a1",
+      "now": "cc54d608558a60a1caf85b73c41c1e65d864d374f53f843a3d33e8a18774b2d1",
+      "same": false
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/recent_docs/interim_schedule_11052026.pdf",
+      "previous": "58b317e010c557a62bb0d582b07fd26d492d600fe09c6ebc9ac7a597ee4b4cf4",
+      "now": "58b317e010c557a62bb0d582b07fd26d492d600fe09c6ebc9ac7a597ee4b4cf4",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2025/hb2025_00_0000.pdf",
+      "previous": "0305775bdc01f7e113c4fc880f0ee2cc91debf8b3ca5dd28409e6897aa16917a",
+      "now": "0305775bdc01f7e113c4fc880f0ee2cc91debf8b3ca5dd28409e6897aa16917a",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2088/hb2088_enrolled.pdf",
+      "previous": "e8946d91bf4b6f9820709b67e21e5b132c08fefdf16a2c4ef30ddc1d7bc89984",
+      "now": "e8946d91bf4b6f9820709b67e21e5b132c08fefdf16a2c4ef30ddc1d7bc89984",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2096/hb2096_00_0000.pdf",
+      "previous": "8974f503d3710f9c895bf9c38353de31cf2f64bb2f82e777e6b313fdc49d4475",
+      "now": "8974f503d3710f9c895bf9c38353de31cf2f64bb2f82e777e6b313fdc49d4475",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2119/hb2119_02_0000.pdf",
+      "previous": "f610c03aa3ca0cba06320030edba10dccc86830a917dbae7017ee43d43ff7700",
+      "now": "f610c03aa3ca0cba06320030edba10dccc86830a917dbae7017ee43d43ff7700",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2282/hb2282_00_0000.pdf",
+      "previous": "baf0bce49e59d26226f2a4c906632d16e681c84ec136970fb9e033961e3da1a4",
+      "now": "baf0bce49e59d26226f2a4c906632d16e681c84ec136970fb9e033961e3da1a4",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2289/hb2289_enrolled.pdf",
+      "previous": "090f9e0b959738d5b59c0498dbb702a7b5324d39d5471241b69c64045457c6f3",
+      "now": "090f9e0b959738d5b59c0498dbb702a7b5324d39d5471241b69c64045457c6f3",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2504/hb2504_00_0000.pdf",
+      "previous": "c3ff09b27c05d4ae6816a157c3d0334e707b7eb770a2e759252e176d40855b2a",
+      "now": "c3ff09b27c05d4ae6816a157c3d0334e707b7eb770a2e759252e176d40855b2a",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2596/hb2596_enrolled.pdf",
+      "previous": "a1c7e963974bab309f6f5163bb3bb512d27bcbca47dec4e0f6e4ccb9d220ba93",
+      "now": "a1c7e963974bab309f6f5163bb3bb512d27bcbca47dec4e0f6e4ccb9d220ba93",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2621/hb2621_00_0000.pdf",
+      "previous": "abfd3d5d3d1f24c0f8bf97df34101f04336b12627836a4d1e9f9f4b23bab7331",
+      "now": "abfd3d5d3d1f24c0f8bf97df34101f04336b12627836a4d1e9f9f4b23bab7331",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2641/hb2641_00_0000.pdf",
+      "previous": "c0469737668acb831d2e46b18db7ce14ab2406ceb468d9fcca463f1d7704a115",
+      "now": "c0469737668acb831d2e46b18db7ce14ab2406ceb468d9fcca463f1d7704a115",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2701/hb2701_00_0000.pdf",
+      "previous": "bb363449293e67c710eb381991db41c19643b78eaedbfc737469c30683c2c236",
+      "now": "bb363449293e67c710eb381991db41c19643b78eaedbfc737469c30683c2c236",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2739/hb2739_enrolled.pdf",
+      "previous": "21b5f2e2e22507041789712ac30676497ac6d7d0a6639e69b383cbf6ea2ca226",
+      "now": "21b5f2e2e22507041789712ac30676497ac6d7d0a6639e69b383cbf6ea2ca226",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_112/sb112_00_0000.pdf",
+      "previous": "e4ed580bda9dfe5f23ebcb634c7661c9f1ccea7c2b1379a9b61b86648144dd13",
+      "now": "e4ed580bda9dfe5f23ebcb634c7661c9f1ccea7c2b1379a9b61b86648144dd13",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_194/sb194_enrolled.pdf",
+      "previous": "978203e68f104d2e7e9ddcfea6d0fd2692a0bd6011c35d04b2b52e8830fa6301",
+      "now": "978203e68f104d2e7e9ddcfea6d0fd2692a0bd6011c35d04b2b52e8830fa6301",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_283/sb283_00_0000.pdf",
+      "previous": "1d7d43d1ebc12bd49c89a041f2545ced0be1673175aa1686b7769b745d7c942e",
+      "now": "1d7d43d1ebc12bd49c89a041f2545ced0be1673175aa1686b7769b745d7c942e",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_37/sb37_00_0000.pdf",
+      "previous": "56c530378819cce55a059fd1c75c248eb3920337bddf66bfcf8e81d389281ce9",
+      "now": "56c530378819cce55a059fd1c75c248eb3920337bddf66bfcf8e81d389281ce9",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_391/sb391_enrolled.pdf",
+      "previous": "25afd026d39bc4519ff8e03bc6e11eadf1f73f54cc62fd928bbb64899cda50dd",
+      "now": "25afd026d39bc4519ff8e03bc6e11eadf1f73f54cc62fd928bbb64899cda50dd",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_418/sb418_enrolled.pdf",
+      "previous": "b864360449aee557635fb1a10db7559ad136b5c15ee23dfaea2845ecfcd45a50",
+      "now": "b864360449aee557635fb1a10db7559ad136b5c15ee23dfaea2845ecfcd45a50",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_72/sb72_00_0000.pdf",
+      "previous": "f8f80acbb6fe7deb3893acd5f1443dcc80db02f7e020e645d35d786907bad51e",
+      "now": "f8f80acbb6fe7deb3893acd5f1443dcc80db02f7e020e645d35d786907bad51e",
+      "same": true
+     },
+     {
+      "url": "https://www.kslegislature.gov/b2025_26/resources/",
+      "previous": "3cae18663153e5d3f17c3bc8f304127ed64c560a0e08f494d3e94867155ef00c",
+      "now": "9f41dc9b33a2d7c33b5610fc2c5c509b503a4aed9552cec73aedddd2ef7abc01",
+      "same": false
+     }
+    ],
+    "new": [
+     "https://www.kslegislature.gov/api/v1/bill_status/HB2619/",
+     "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2619/hb2619_00_0000.pdf"
+    ],
+    "not_reread": [],
+    "terms_pages_note": "https://www.kslegislature.gov/: bytes differ, visible text differs only in '5:50' to '6:48' | https://www.kslegislature.gov/b2025_26/resources/: bytes differ, visible text differs only in '5:50' to '6:48' | https://www.kslegislature.gov/b2025_26/api/docs/: bytes differ, visible text differs only in '5:50' to '6:48' | https://portal.kansas.gov/portal-policies/: bytes differ, visible text identical | https://portal.kansas.gov/portal-policies/terms-of-use-agreement/: bytes differ, visible text identical"
+   }
+  }
+ },
+ "read_log": {
+  "what": "Every read made for D-372 on 2026-11-10 (UTC), in order, including the reads made before the terms ruling and the ones that are not part of the committed record. The coordinator's terms ruling came at 23:09Z; the coordinator ratified the earlier reads (D-372 review). Times from the release archive (validation/release_archive/d372_bills.json, which keeps one copy of identical bytes) and the run logs; times marked about are from the session's order of commands.",
+  "rows": [
+   {
+    "utc": "about 22:27Z",
+    "what": "robots.txt only, through the guard: iga.in.gov (refused: an HTML page), www.in.gov (read; nothing else on it was read), kslegislature.gov and www.kslegislature.gov (read, empty rules)",
+    "committed_record": false
+   },
+   {
+    "utc": "22:27:52Z to 22:28:33Z",
+    "what": "terms and policy pages: www.kslegislature.gov home, /b2025_26/resources/, /b2025_26/api/docs/, portal.kansas.gov/portal-policies/ and its terms-of-use-agreement page",
+    "committed_record": false
+   },
+   {
+    "utc": "22:28:54Z to 22:31:13Z",
+    "what": "exploratory data reads: /api/v1/biennia/; /api/v1/bill_status/?search=housing (the parameter is ignored: it returns the first page of all bills); bill_status?biennium=b2025_26&limit=1000 at offsets 0 and 1000 (the API caps a page at 200 rows); limit=200 at offsets 200, 400, 600, 800, 1200 and 1400; interim_schedule_11052026.pdf; the PDFs of HB 2701 and SB 112 (as introduced), HB 2088 (enrolled) and HB 2025 (as introduced); /api/v1/committees/?page_size=500",
+    "committed_record": false
+   },
+   {
+    "utc": "22:33:42Z to 22:34:30Z",
+    "what": "first pending_records fetch: robots, the five terms pages, the eight bill_status pages, SB 418's status record; stopped on a parsing error (the detail endpoint wraps its record in results); SB 418's status record read once more by hand to see its shape",
+    "committed_record": false
+   },
+   {
+    "utc": "22:34:48Z to 22:36:34Z",
+    "what": "second fetch, complete: robots, terms pages, the eight bill_status pages, ten status records and ten bill PDFs",
+    "committed_record": false
+   },
+   {
+    "utc": "22:37:42Z to about 22:39Z",
+    "what": "third fetch, complete, adding biennia and committees: committed in 26104d89, replaced by the later fetches",
+    "committed_record": false
+   },
+   {
+    "utc": "about 22:40Z to 22:41:21Z",
+    "what": "bill page format check: /b2025_26/measures/sb418/ (HTTP 404) and /b2025_26/measures/ (HTML page; no bill links in it)",
+    "committed_record": false
+   },
+   {
+    "utc": "about 22:57Z",
+    "what": "robots.txt only: api.iga.in.gov and docs.api.iga.in.gov (both refused, HTTP 403), by hand and by fetch --state in; iga.in.gov robots again (refused)",
+    "committed_record": true
+   },
+   {
+    "utc": "23:09Z",
+    "what": "coordinator's written terms ruling (D-372)",
+    "committed_record": null
+   },
+   {
+    "utc": "23:51:06Z to 23:54:04Z",
+    "what": "re-fetch through the gate after the terms ruling (D-372 review): robots, the five terms pages, the eight bill_status pages, biennia, committees, the interim notice, and the status records and printed texts of 20 bills, ten of them new (HB 2289, HB 2596, SB 391, HB 2504, HB 2096, SB 72, HB 2119, SB 283, HB 2619, HB 2621)",
+    "committed_record": false
+   },
+   {
+    "utc": "2026-11-11 00:48:28Z to 00:51:43Z (UTC, the next day)",
+    "what": "third fetch (D-372 second review): the same reads; HB 2619's printed text read and hashed but not committed; terms note written by fetch itself; every data read equal to the 23:51Z to 23:54Z reads",
+    "committed_record": true
+   }
+  ]
+ }
+}
