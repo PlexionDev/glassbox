@@ -94,3 +94,17 @@ U5 as written stays in the tests as a strict xfail (its failure is the record). 
 - The funnel's ADU room is the share of lots at or above T_adu (room x S(T(setting)) / S(0.115 acre)); `tools/f2_model_ranges.ts` uses the same basis for E-192. HB 2185 stays at 0.115 acre. The published model's ADU uptake path is not changed.
 - `node tools/f2_model_ranges.ts --dev` writes the development ranges for G-E (D-042/D-046 truth counties with bins) to `validation/accuracy/e192/dev_ranges.json` only.
 - Count queries longer than 1,800 characters go as POST forms; retries, the query log and the per-request unlock check are in `tools/f2_room_counts.py`.
+
+## Benchmark funnels: missing middle and transit-oriented density (D-391)
+
+- **Missing middle** (`middle`): every municipality (statewide), lots zoned single-family only (the D-045 share), 2 to 6 homes per lot (assumptions/benchmarks.yaml), room at 0.115 acre, the sewer step over every block group, Fits homes by homesThatFit at 6 homes and the story setting (3 official). Likely built: the run's five-year added homes (workspace cites, run `current`); municipal parts shared by Fits added homes from the county draws of the run's ledger dump (scenario `middle`; equal to the current run's cites in 67 of 67 counties).
+- **TOD** (`tod`): eligible single-family lots in station areas, each county part's station-area share from its 2020 blocks weighted by their tract's share of land within 0.5 mile of a major stop (model/src/tod.ts stationAreas, called as cli/run.ts calls it: rail without street-running stops, frequent bus stops, dense tracts excluded; station-area homes 865,140 statewide, equal to the run's). Room at 0.115 acre; sewer over block groups by station share; no single-family-only share (the upzoning applies near stations whatever the zone). Homes per lot: the benchmark names no height or unit count, so the form here is **4 stories with at most the model's mid-rise building per lot** (midrise_units_per_building, assumptions/hazards.yaml, drawn with the run's seed): a stated assumption, labelled.
+- **Fees and parking** unlock no lots, so they have no funnel (the integrator rewords the workspace line).
+- **Asks:**
+  - App lane (schema, routed by the coordinator): allow `middle` and `tod` as keys under `bills` in `funnel-geo-area.schema.json` (today `bill_id` lists the four bills only) and `kind: "tod"` in the index's `bills` (today `adu` or `middle`). Until then these two blocks fail the schema; nothing else does except `homes_gross`.
+  - Integrator: write the TOD county-year draws in the ledger dump (`cli/bill-package.ts` `LedgerDump.economy`, beside `middle`), so municipal TOD Likely built can be shared draw by draw like the others; until then each county quantile is shared by the part's share of Fits added homes at P50, labelled.
+- **Disclosure:** TOD Likely built sits above the Fits homes on single-family lots in many dense House districts, because the benchmark adds homes over all station-area homes (row houses and apartments included) while the funnel counts single-family lots; each such area says so.
+
+## After the freeze (candidates)
+
+- Station-area parcel areas from a cleared parcel source, to replace census land per home in the TOD lot bins (D-391: the typical station lot holds about 15 homes at 4 stories, while the average used for the totals is about 26).

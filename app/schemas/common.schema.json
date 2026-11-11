@@ -117,6 +117,17 @@
           "minLength": 1
         }
       }
+    },
+    "funnel_id": {
+      "description": "D-391 and the coordinator after D-396: the funnel's bills and the two benchmarks it runs (missing middle and transit-oriented density)",
+      "enum": [
+        "hb2186",
+        "sb1346",
+        "hb2185",
+        "hb2155",
+        "middle",
+        "tod"
+      ]
     }
   }
 }

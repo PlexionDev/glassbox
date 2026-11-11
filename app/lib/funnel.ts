@@ -209,6 +209,8 @@ export function funnelView(o: {
   const bills = Object.keys(o.index.bills) as BillId[];
   const names = bills.map((b) => o.index.bills[b]!.name).join(", ");
   if (o.policy === "current") return { ok: false, message: `Choose a bill in the question bar to see its funnel (${names}).` };
+  // coordinator ruling (lane U/F ask 8): fee and parking policies unlock no lots, so they get no funnel
+  if ((o.policy === "fees" || o.policy === "fees_documented" || o.policy === "hb2155") && !o.index.bills[o.policy as BillId]) return { ok: false, message: "This policy changes what a home costs to build, not which lots allow homes: it unlocks no lots, so it gets no funnel. Its likely homes are in the results above." };
   const bill = o.policy as BillId;
   const meta = o.index.bills[bill];
   const byBill = o.area.bills[bill];

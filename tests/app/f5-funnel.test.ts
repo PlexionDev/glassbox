@@ -593,3 +593,19 @@ test("D-401: county permit office rows: 19 municipalities not in the survey, 65 
     assert.ok(p.view.stages[2]!.notes.some((n) => n.text === `${pa.observed.office_note}.`), a.id);
   }
 });
+
+test("fee and parking policies: no funnel, said plainly (they unlock no lots); the benchmarks have their own funnel blocks", () => {
+  const s = sets().find((x) => x.name === "shipped");
+  if (!s) return;
+  const a = { kind: "county" as AreaKind, id: "42003" };
+  const fa = J(fileOf(SHIP, "funnel_geo", a)) as FunnelArea;
+  const pa = J(fileOf(SHIP, "pencils", a)) as PencilsArea;
+  for (const policy of ["fees", "fees_documented", "hb2155"] as PolicyId[]) {
+    const p = funnelView({ index: s.fi, area: fa, pIndex: s.pi, pArea: pa, policy, settingKey: "official", paths: { funnel: "F", pencils: "P" } });
+    assert.ok(!p.ok && /unlocks no lots, so it gets no funnel/.test(p.message), policy);
+  }
+  for (const policy of ["middle", "tod"] as PolicyId[]) {
+    const p = funnelView({ index: s.fi, area: fa, pIndex: s.pi, pArea: pa, policy, settingKey: "official", paths: { funnel: "F", pencils: "P" } });
+    assert.ok(p.ok, policy);
+  }
+});

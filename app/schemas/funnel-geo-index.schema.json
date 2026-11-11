@@ -61,7 +61,7 @@
       "type": "object",
       "minProperties": 1,
       "propertyNames": {
-        "$ref": "common.schema.json#/$defs/bill_id"
+        "$ref": "common.schema.json#/$defs/funnel_id"
       },
       "additionalProperties": {
         "type": "object",
@@ -77,7 +77,8 @@
           "kind": {
             "enum": [
               "adu",
-              "middle"
+              "middle",
+              "tod"
             ]
           }
         }

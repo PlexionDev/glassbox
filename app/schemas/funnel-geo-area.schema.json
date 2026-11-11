@@ -37,7 +37,7 @@
     "bills": {
       "type": "object",
       "propertyNames": {
-        "$ref": "common.schema.json#/$defs/bill_id"
+        "$ref": "common.schema.json#/$defs/funnel_id"
       },
       "additionalProperties": {
         "type": "object",
