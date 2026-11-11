@@ -47,9 +47,14 @@ BASIS = "D-372 pending-bill records (Paul's W7 / N2 brief, 2026-11-10): terms pa
 SOURCE = "d372_bills"
 API_GAP_S = 2.5  # the Kansas API allows 30 anonymous requests a minute
 # The title screen over every measure of the biennium (short and long titles): the candidates read by hand.
+# D-372 review (coordinator, 2026-11-10): widened to housing finance, factory-built homes and tenant-screening rules.
 TITLE_SCREEN = re.compile(r"zoning|planning|subdivision|building permit|accessory dwelling|lot size|setback|parking|"
                           r"impact fee|by-right|single-family|duplex|townhouse|multifamily|density|land use|"
-                          r"concerning housing|housing code|regulatory taking|property rights", re.I)
+                          r"concerning housing|housing code|regulatory taking|property rights|affordable housing|"
+                          r"manufactured|modular|dwelling|housing tax credit|housing investor|tax credit housing|"
+                          r"source of income|housing choice voucher|housing assistance|financial assistance from or through|"
+                          r"starter home|homebuild|home builder|residential construction|new housing|housing development|"
+                          r"housing trust|land bank|infill|tiny home|mobile home|rural housing|workforce housing", re.I)
 
 KS = "https://www.kslegislature.gov"
 STATES = {
@@ -63,6 +68,11 @@ STATES = {
             "https://portal.kansas.gov/portal-policies/terms-of-use-agreement/",  # the Kansas.gov portal's terms
         ],
         "biennium": "b2025_26",
+        # The recorded terms basis every data read depends on (fetch refuses to read data without it, D-372 review).
+        "terms_basis": "Coordinator ruling (lead developer, 2026-11-10T23:09Z, D-372): the Legislature publishes its read-only API "
+                       "for researchers and downstream tools on its own pages; the portal terms cover the Kansas.gov portal; bill "
+                       "text is official legislative text; quotes under 15 words with citation",
+        "interim_schedule": f"{KS}/b2025_26/bills/download/?apn=b2025_26/recent_docs/interim_schedule_11052026.pdf",
     },
     "in": {
         "fips": "18", "name": "Indiana", "host": "iga.in.gov",
@@ -140,17 +150,32 @@ def status_extract(rec: dict, url: str) -> dict:
     }
 
 
+def previous_hashes(rec: dict, status_file: Path) -> dict[str, str]:
+    """URL -> SHA-256 of every read the last fetch recorded for a state (to compare a re-fetch with)."""
+    out = {r["url"]: r["sha256"] for r in rec.get("terms_reads", []) if r.get("sha256")}
+    out |= {r["url"]: r["sha256"] for r in rec.get("biennium_scan", {}).get("pages", []) if r.get("sha256")}
+    out |= {r["url"]: r["sha256"] for r in rec.get("record_reads", {}).values() if r.get("sha256")}
+    out |= {t["pdf_url"]: t["pdf_sha256"] for t in rec.get("texts", {}).values()}
+    if status_file.exists():
+        out |= {b["source_url"]: b["read"]["sha256"] for b in json.loads(status_file.read_text())["bills"].values()}
+    return out
+
+
 def fetch(states: list[str]) -> None:
     man = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {"what": "D-372 reads (bills/pending_records.py fetch)", "states": {}}
     for abbr in states:
         st = STATES[abbr]
         rec = man["states"].setdefault(abbr, {})
+        prev = previous_hashes(rec, STATUS / f"{abbr}.json")
+        now: dict[str, str] = {}
         rec["robots"] = robots_verdict(st["host"])
         rec["terms_reads"] = []
         for u in st["terms_pages"]:
             r = _read(u)
             r.pop("_body", None)
             rec["terms_reads"].append(r)
+            if r.get("sha256"):
+                now[u] = r["sha256"]
         if st.get("api_hosts"):
             rec["api_robots"] = [robots_verdict(h) for h in st["api_hosts"]]
             for r in rec["api_robots"]:
@@ -158,6 +183,12 @@ def fetch(states: list[str]) -> None:
         if abbr == "in":
             print(abbr, rec["robots"]["verdict"], rec["robots"].get("reason", ""), flush=True)
             continue
+        # Gate (D-372 review): no data read before the terms pages are read and a recorded terms basis exists.
+        if not st.get("terms_basis"):
+            raise SystemExit(f"{abbr}: no recorded terms basis; no data is read")
+        if rec["robots"]["verdict"] != "robots read" or not st["terms_pages"] or any(r["verdict"] != "read" for r in rec["terms_reads"]):
+            raise SystemExit(f"{abbr}: robots or a terms page was not read; no data is read")
+        rec["terms_basis"] = st["terms_basis"]
         rules = yaml.safe_load((RULES / f"{abbr}.yaml").read_text())
         # the whole biennium's bill list, to establish what is pending (the API caps a page at 200 rows)
         rows, pages, url = [], [], f"{KS}/api/v1/bill_status/?biennium={st['biennium']}&limit=200&offset=0"
@@ -167,6 +198,7 @@ def fetch(states: list[str]) -> None:
             pages.append(r)
             if body is None:
                 raise SystemExit(f"{url}: {r.get('reason')}")
+            now[url] = r["sha256"]
             d = json.loads(body)
             rows += d["results"]
             url = d.get("next")
@@ -194,6 +226,22 @@ def fetch(states: list[str]) -> None:
                 r["summary"] = {"active_special_or_joint": sorted(c["title"] for c in d["results"] if c.get("status") == "Active"
                                                                   and c.get("committee_type") in ("Special", "Joint", "Task Force"))}
             extra[key] = r
+            now[u] = r["sha256"]
+        # The Legislative Research Department's interim meeting notice (the committees that plan to meet in its window).
+        r = _read(st["interim_schedule"])
+        body = r.pop("_body", None)
+        if body is None:
+            raise SystemExit(f"{st['interim_schedule']}: {r.get('reason')}")
+        RAW.mkdir(parents=True, exist_ok=True)
+        (RAW / "interim_schedule.pdf").write_bytes(body)
+        import pypdf
+        text = " ".join((pg.extract_text() or "") for pg in pypdf.PdfReader(str(RAW / "interim_schedule.pdf")).pages)
+        text = re.sub(r"\s+", " ", text)
+        window = re.search(r"This notice covers ,? ?(.+?\d{4}, through .+?\d{4})", text)
+        r["summary"] = {"covers": window.group(1) if window else None,
+                        "housing_or_zoning_committee_listed": bool(re.search(r"housing|zoning|land use", text, re.I))}
+        extra["interim_schedule"] = r
+        now[st["interim_schedule"]] = r["sha256"]
         rec["record_reads"] = extra
         RAW.mkdir(parents=True, exist_ok=True)
         (RAW / f"{abbr}_bill_status_{st['biennium']}.json").write_text(json.dumps(rows))
@@ -209,6 +257,7 @@ def fetch(states: list[str]) -> None:
             d = d.get("results", d) if isinstance(d, dict) else d
             d = d[0] if isinstance(d, list) else d
             extracts[b["bill"]] = status_extract(d, u) | {"read": {k: r[k] for k in ("accessed_utc", "bytes", "sha256")}}
+            now[u] = r["sha256"]
             doc = next((v["document"] for v in extracts[b["bill"]]["versions"] if v["version"] == b["text_version"]), None)
             if not doc:
                 raise SystemExit(f"{b['bill']}: version {b['text_version']!r} not in the status record")
@@ -217,6 +266,7 @@ def fetch(states: list[str]) -> None:
             body = r.pop("_body", None)
             if body is None:
                 raise SystemExit(f"{pu}: {r.get('reason')}")
+            now[pu] = r["sha256"]
             pdf = RAW / f"{no}_{b['text_version_slug']}.pdf"
             pdf.write_bytes(body)
             lines = pdf_lines(pdf)
@@ -228,6 +278,10 @@ def fetch(states: list[str]) -> None:
                                               "bare margin line numbers dropped; whitespace collapsed"}
             print(abbr, b["bill"], extracts[b["bill"]]["status"], r["sha256"][:12], flush=True)
         rec["texts"] = texts
+        # A re-fetch against the last record: each URL read both times, with whether its bytes are the same.
+        rec["refetch_check"] = {"checked_utc": _now(), "rows": [
+            {"url": u, "previous": prev[u], "now": now[u], "same": prev[u] == now[u]} for u in sorted(set(prev) & set(now))],
+            "new": sorted(set(now) - set(prev)), "not_reread": sorted(set(prev) - set(now))}
         STATUS.mkdir(parents=True, exist_ok=True)
         (STATUS / f"{abbr}.json").write_text(json.dumps({"state": st["name"], "as_of": _now()[:10], "bills": extracts}, indent=1) + "\n")
     MANIFEST.write_text(json.dumps(man, indent=1) + "\n")
