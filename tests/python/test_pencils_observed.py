@@ -65,7 +65,8 @@ def test_shipped_bundles_hold_the_bounds_and_add_up():
     for kind, n in (("house", 203), ("senate", 50)):
         assert sum(obs(kind, f"{i:03d}")["buildings"] for i in range(1, n + 1)) == st["buildings"]
         assert sum(obs(kind, f"{i:03d}")["homes"] for i in range(1, n + 1)) == st["homes"]
-        assert "not where the permits were issued" in obs(kind, "001")["source"]
+        for i in range(1, n + 1):
+            assert "not where the permits were issued" in obs(kind, f"{i:03d}")["source"], (kind, i)
     counties = [f.stem for f in (SHIP / "county").glob("*.json")]
     assert sum(obs("county", c)["buildings"] for c in counties) == st["buildings"]
     import polars as pl

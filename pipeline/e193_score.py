@@ -529,7 +529,21 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
     tmp = Path(tempfile.mkdtemp(prefix="e193-dry-run-"))
     steps: list[dict] = []
 
+    def clean(text: str) -> str:
+        """Repo-relative text for the committed record: no local path, user name or environment warning."""
+        import os
+        import re
+        out = []
+        for ln in text.splitlines():
+            if "VIRTUAL_ENV" in ln or "--active" in ln:
+                continue
+            for base, label in ((str(tmp), "<dry-run tmp>"), (str(root), "<repo>"), (os.path.expanduser("~"), "<home>")):
+                ln = ln.replace(base, label)
+            out.append(re.sub(r"/(Users|home)/[^/\s]+", "<home>", re.sub(r"\x1b\[[0-9;]*m", "", ln)))
+        return "\n".join(out).strip()
+
     def step(name: str, ok: bool, detail: str = "") -> None:
+        detail = clean(detail)
         steps.append({"step": name, "ok": bool(ok), **({"detail": detail[-500:]} if detail else {})})
     try:
         bare, clone = tmp / "remote.git", tmp / "clone"

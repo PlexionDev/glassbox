@@ -21,12 +21,12 @@
   {
    "step": "commit: through the repository hooks (Rules Gate, R20 lint, gitleaks in pre-commit)",
    "ok": true,
-   "detail": "=/Users/paulmartinez/Projects/permit-f5-P/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nno-inspection rule lifted (D-284): nothing to scan\nwarning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-P/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+   "detail": "no-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed"
   },
   {
    "step": "gitleaks: no leak in the dry-run commits",
    "ok": true,
-   "detail": "\u001b[90m2:40AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mUnknown SCM platform. Use --platform to include links in findings.\u001b[0m \u001b[36mhost=\u001b[0m\n\u001b[90m2:40AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1m1 commits scanned.\u001b[0m\n\u001b[90m2:40AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mscanned ~1368 bytes (1.37 KB) in 112ms\u001b[0m\n\u001b[90m2:40AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mno leaks found\u001b[0m\n"
+   "detail": "2:40AM INF Unknown SCM platform. Use --platform to include links in findings. host=\n2:40AM INF 1 commits scanned.\n2:40AM INF scanned ~1368 bytes (1.37 KB) in 112ms\n2:40AM INF no leaks found"
   },
   {
    "step": "push: through the pre-push hook to the bare remote",
@@ -40,7 +40,7 @@
   {
    "step": "unlock: the shared unlock accepts the dummy review and unlock in the clone",
    "ok": true,
-   "detail": "warning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-P/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nPASS  R1   No secrets (gitleaks)                     \n            staged changes\nPASS  R3   Our license is Apache-2.0                 \nPASS  R4   No large or raw data in repo              \nPASS  R5   No personal data                          \nPASS  R6   Data provenance complete                  \n    "
+   "detail": "PASS  R1   No secrets (gitleaks)                     \n            staged changes\nPASS  R3   Our license is Apache-2.0                 \nPASS  R4   No large or raw data in repo              \nPASS  R5   No personal data                          \nPASS  R6   Data provenance complete"
   },
   {
    "step": "refusal: the 2026 files are refused outside an unlocked checkout",
