@@ -56,11 +56,12 @@ def test_archive_verify_skips_the_closed_sources(monkeypatch, tmp_path):
 
 
 def test_no_other_code_names_the_closed_records():
-    """Only the guard names the closed sources; no pipeline, tools or cli file builds a path to them by hand."""
+    """Only the guard (and release_archive.verify's skip list, D-394) names the closed sources; no other pipeline, tools or
+    cli file builds a path to them by hand."""
     pat = re.compile(r"partc_parcels_(mn|nc)\b|partc_parcels/(gated/)?(27|37)\d{3}", re.I)
     hits = []
     for d in ("pipeline", "tools", "cli"):
         for f in (ROOT / d).rglob("*"):
-            if f.suffix in (".py", ".ts") and f.name != "e192_closed.py" and pat.search(f.read_text(errors="ignore")):
+            if f.suffix in (".py", ".ts") and f.name not in ("e192_closed.py", "release_archive.py") and pat.search(f.read_text(errors="ignore")):
                 hits.append(f.relative_to(ROOT).as_posix())
     assert hits == []
