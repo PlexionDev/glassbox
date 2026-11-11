@@ -23,6 +23,9 @@ disclosure: >-
   share. The range shown does not include which towns opt out: the towns are one seeded choice, and the spread across
   three such choices is shown beside the result.
 selection_seeds: [f4_opt_out, f4_opt_out_2, f4_opt_out_3]
+# Bias (register opt_out.disclosure): shown with the disclosure.
+bias: unknown
+bias_reason: "If large suburban towns opt out first, the result runs high; if small towns do, low."
 settings:
   official: none
   values: [none, opt_out_no_floor, opt_out_with_floor]

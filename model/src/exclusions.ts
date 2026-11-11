@@ -221,7 +221,7 @@ export function reachExclusions(parts: MunicipalPart[], counties: CountyHomes, s
 // Output: the rows, the opted-out municipalities and the homes behind the target.
 
 /** "none" (official: no opt-out), or an opt-out: the share of reached single-family detached homes in towns that opt
- *  out (0 to 1), the floor share of the reform an opted-out town still allows (0 to 1), the odds that a restrictive town
+ *  out (0 to 1), the floor share of the reform an opted-out town still allows (0 up to, not including, 1), the odds that a restrictive town
  *  opts out relative to others (> 0), and the restrictive municipalities (state + county subdivision codes). */
 export type OptOutSetting =
   | "none"
@@ -264,7 +264,8 @@ export function optOutExclusions(parts: MunicipalPart[], counties: CountyHomes, 
   }
   const { share, floor, restrictiveWeight: w, restrictive } = setting;
   if (!(share >= 0 && share <= 1)) throw new Error("opt-out: share must lie in [0, 1]");
-  if (!(floor >= 0 && floor <= 1)) throw new Error("opt-out: floor must lie in [0, 1]");
+  // Floor 1 would be an opt-out that keeps the whole reform, so nothing opts out: refused up front (coordinator, D-388).
+  if (!(floor >= 0 && floor < 1)) throw new Error("opt-out: floor must lie in [0, 1); a floor of 1 keeps the whole reform, which is 'no opt-out'");
   if (!(w > 0 && Number.isFinite(w))) throw new Error("opt-out: restrictiveWeight must be a positive number");
   const whole = wholeMunicipalities(parts);
   for (const r of restrictive) if (!whole.has(r)) throw new Error(`opt-out: restrictive town ${r} is not a municipality of the given county subdivisions`);

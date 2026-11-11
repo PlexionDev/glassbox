@@ -8,7 +8,12 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
 import {
+  drawParameters,
   makeRng,
+  runAduBenchmark,
+  runMissingMiddleBenchmark,
+  type CountyContext,
+  type LocalAduLaw,
   municipality,
   optOutExclusions,
   reachExclusions,
@@ -111,7 +116,7 @@ test("reach is non-increasing in the share (the opted-out set only grows) and no
       }
     }
     let prevF: Map<string, Reach> | undefined;
-    for (const f of [0, 0.1, 0.2, 0.35, 0.5, 1]) {
+    for (const f of [0, 0.1, 0.2, 0.35, 0.5, 0.9]) {
       const reach = reformReach(optOutExclusions(parts, counties, opt(0.4, f), makeRng(seed)).rows);
       if (prevF) for (const c of COUNTIES) assert.ok(reachOf(reach, c).lots >= reachOf(prevF, c).lots - 1e-15, `${c} fell at floor ${f}`);
       prevF = reach;
@@ -195,6 +200,7 @@ test("bad settings are refused", () => {
   assert.throws(() => optOutExclusions(parts, counties, opt(1.2), rng), /share/);
   assert.throws(() => optOutExclusions(parts, counties, opt(-0.1), rng), /share/);
   assert.throws(() => optOutExclusions(parts, counties, opt(0.2, 1.5), rng), /floor/);
+  assert.throws(() => optOutExclusions(parts, counties, opt(0.2, 1), rng), /floor of 1/);
   assert.throws(() => optOutExclusions(parts, counties, opt(0.2, 0, 0), rng), /restrictiveWeight/);
   assert.throws(() => optOutExclusions(parts, counties, opt(0.2, 0, 2, new Set(["4299999"])), rng), /not a municipality/);
   assert.throws(() => optOutExclusions(parts, counties, opt(0.2), rng, ["4200361000"]), /not a municipality/);
@@ -202,7 +208,7 @@ test("bad settings are refused", () => {
 });
 
 test("assumptions/levers/opt_out.yaml validates and its values equal the register's centrals and ranges", () => {
-  const reg0 = (parse(readFileSync("levers/f4/levers_f4.yaml", "utf8")) as { levers: { id: string; disclosure: { limit: string }; inputs: { id: string; central: number; range: number[] }[]; user_settings: { id: string; range: number[] }[] }[] })
+  const reg0 = (parse(readFileSync("levers/f4/levers_f4.yaml", "utf8")) as { levers: { id: string; disclosure: { limit: string; bias: string; bias_reason: string }; inputs: { id: string; central: number; range: number[] }[]; user_settings: { id: string; range: number[] }[] }[] })
     .levers.find((l) => l.id === "opt_out")!;
   const file = parse(readFileSync("assumptions/levers/opt_out.yaml", "utf8")) as AssumptionFile & {
     evidence_label: string; settings: { official: string; user_settings: { id: string; central: number; range: number[] }[]; sensitivities: { id: string; central: number; range: number[] }[] } };
@@ -212,6 +218,8 @@ test("assumptions/levers/opt_out.yaml validates and its values equal the registe
   assert.ok(f2.disclosure.startsWith(reg0.disclosure.limit), "the register's disclosure comes first");
   assert.ok(f2.disclosure.includes("does not include which towns opt out"));
   assert.equal(f2.selection_seeds.length, 3);
+  const f3 = file as unknown as { bias: string; bias_reason: string };
+  assert.deepEqual([f3.bias, f3.bias_reason], [reg0.disclosure.bias, reg0.disclosure.bias_reason]);
   assert.equal(file.settings.official, "none");
   const reg = reg0;
   assert.deepEqual(file.parameters.map((p) => p.id).sort(), reg.inputs.map((i) => i.id).sort());
@@ -298,4 +306,48 @@ test("partial district weights are refused on 7-digit places, outside (0, 1], or
   await assert.rejects(placeSplitShares("data/processed", [{ place: "4201705616", county: "42017", weight: 0 }]), /\(0, 1\]/);
   await assert.rejects(placeSplitShares("data/processed", [{ place: "4201705616", county: "42017", weight: 1.2 }]), /\(0, 1\]/);
   await assert.rejects(placeSplitShares("data/processed", [{ place: "4201705616", county: "42017", weight: 0.5 }, { place: "4201705616", county: "42017", weight: 0.4 }]), /two different weights/);
+});
+
+// Coordinator minor (D-388): is ADU and missing-middle output linear in reached lots, so that counting an opted-out
+// town's lots at the floor share equals the register's floor (a share of the reform's output the town still allows)?
+const scenYaml = parse(readFileSync("assumptions/scenarios.yaml", "utf8")) as AssumptionFile;
+const LD = 200;
+const YEARS = [2027, 2028, 2029, 2030, 2031];
+const P = drawParameters([scenYaml], scenYaml.parameters.map((q) => q.id), LD, 11);
+const cal = (["rural", "suburban", "urban"] as const).map((t) => ({ densityClass: t, permits: 300, sfDetached: 100000, medianGrossRent: 2000, medianValue: 250000, costScaler: 1, treasury10y: 0.043 }));
+const ctx = (lots: number): CountyContext => ({ geoid: "42003", name: "C", sfDetached: 100000, medianGrossRent: 1500, costScaler: 1, valuationPerUnit: 300000,
+  medianValue: 400000, valuationMultiPerUnit: 200000, shareMultiUnit: 0.3, densityClass: "suburban", reformReach: { lots, units: lots } });
+const county5 = (r: { countyYearDraws?: Float64Array[][] }) => { const t = new Float64Array(LD); for (const y of r.countyYearDraws![0]!) for (let d = 0; d < LD; d++) t[d]! += y[d]!; return t; };
+const adu = (lots: number, localLaw?: LocalAduLaw) => county5(runAduBenchmark({ counties: [ctx(lots)], reference: { name: "R", medianGrossRent: 2000 }, treasury10y: 0.043, years: YEARS, draws: LD, params: P, minSqft: 600, calibration: cal, ...(localLaw ? { localLaw } : {}) }));
+const middle = (lots: number) => county5(runMissingMiddleBenchmark({ counties: [ctx(lots)], reference: { name: "Ref", medianGrossRent: 1500, medianValue: 400000, costScaler: 1 }, treasury10y: 0.043, years: YEARS, draws: LD, params: P, minUnits: 2, maxUnits: 4, feesPerHome: [P.get("fees_per_unit_pa_now")!] }));
+const near = (a: number, b: number) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+
+test("ADU and missing-middle county output is linear in reached lots (no local rules): the lots floor is the output floor", () => {
+  const a1 = adu(1), m1 = middle(1);
+  for (const r of [0, 0.2, 0.37, 0.8]) {
+    const a = adu(r), m = middle(r);
+    for (let d = 0; d < LD; d++) {
+      assert.ok(near(a[d]!, r * a1[d]!), `ADU at reach ${r}, draw ${d}`);
+      assert.ok(near(m[d]!, r * m1[d]!), `missing middle at reach ${r}, draw ${d}`);
+    }
+  }
+});
+
+test("with Pennsylvania-style local ADU rules, an opted-out tracked town keeps exactly the floor share of its output when its mix weight is scaled by the floor", () => {
+  const law = (towns: { weight: number; status: "adopted" | "partial" | "not_adopted" }[]): LocalAduLaw => ({ label: "t",
+    towns: new Map([["42003", towns.map((t) => ({ ...t, ownerRequired: false, parkingSpaces: 0, renterShareDetached: 0.1 }))]]),
+    partialCredit: new Float64Array(LD).fill(0.4), unknownInForce: new Float64Array(LD).fill(0.05),
+    ownerRuleBlocks: new Float64Array(LD).fill(0.5), parkingSpaceCost: new Float64Array(LD).fill(5000) });
+  // Town T (20% of the county's lots, partial) opts out at floor f; town U (10%, adopted) stays. As cli/run.ts builds the
+  // mix, each tracked town's weight is its lots over the reached lots; T's lots are counted at f.
+  const at = (f: number) => { const r = 1 - 0.2 * (1 - f); return adu(r, law([{ weight: (0.2 * f) / r, status: "partial" }, { weight: 0.1 / r, status: "adopted" }])); };
+  const full = at(1), gone = at(0);
+  for (const f of [0.1, 0.2, 0.5]) {
+    const v = at(f);
+    for (let d = 0; d < LD; d++) assert.ok(near(v[d]!, f * full[d]! + (1 - f) * gone[d]!), `floor ${f}, draw ${d}`);
+  }
+  // Leaving T in the mix at its full weight instead overstates current law and breaks the identity (the wiring rule matters).
+  const wrong = adu(0.9, law([{ weight: 0.2 / 0.9, status: "partial" }, { weight: 0.1 / 0.9, status: "adopted" }]));
+  const right = at(0.5);
+  assert.ok([...wrong].some((x, d) => !near(x, right[d]!)));
 });
