@@ -132,7 +132,24 @@ const homesText = (t: Trio) => `${formatCount(t.p50)} homes (${range(t)})`;
 const headlineOf = (x: LotsHomes) => `${homesText(x.homes)} added`;
 const grossOf = (x: LotsHomes) => (x.homes_gross && JSON.stringify(x.homes_gross) !== JSON.stringify(x.homes) ? `; ${homesText(x.homes_gross)} in all, including the existing house` : "");
 /** The note under Unlocked: the area's own note, else the lots note lane U/F writes into the source. */
+export const unlockedNote = (x: LotsHomes): string | null => noteOf(x);
 const noteOf = (x: LotsHomes) => x.note ?? (/lots (estimated from [^;]+)/.exec(x.source)?.[1] ? `Lots ${/lots (estimated from [^;]+)/.exec(x.source)![1]}.` : null);
+/** Pennsylvania's city classes by name (Philadelphia the first class, Pittsburgh the second). */
+const CITY_CLASS: Record<string, string> = { "city of the first class": "Philadelphia", "city of the second class": "Pittsburgh" };
+/**
+ * D-396: the funnel lane's other-reading label ("Reach is a question for counsel. city of the first class: run reading
+ * reached (D-228); other reading not reached; ...") as a plain lead-in with no decision codes ("Under the other reading,
+ * which does not reach Philadelphia or Pittsburgh"). Any other label loses its codes and its closing stop.
+ */
+export function otherReadingText(label: string): string {
+  const parts = [...label.matchAll(/(city of the [a-z]+ class): run reading (?:reached|not reached)[^;]*; other reading (reached|not reached)/g)];
+  if (parts.length) {
+    const name = (m: RegExpMatchArray) => CITY_CLASS[m[1]!] ?? m[1]!;
+    const yes = parts.filter((m) => m[2] === "reached").map(name), no = parts.filter((m) => m[2] === "not reached").map(name);
+    return `Under the other reading, which ${[yes.length ? `reaches ${yes.join(" and ")}` : "", no.length ? `does not reach ${no.join(" or ")}` : ""].filter(Boolean).join(" but ")}`;
+  }
+  return label.replace(/\s*\((?:[A-Z]{1,2}-\d+[a-z]?(?:,\s*)?)+\)/g, "").replace(/^Reach is a question for counsel\.\s*/, "").replace(/[.\s]+$/, "") || "Under the other reading";
+}
 const lotsText = (t: Trio) => `on ${formatCount(t.p50)} lots (${range(t)})`;
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
@@ -203,7 +220,8 @@ export function funnelView(o: {
   if (b.reach === "partly_reached") say(`${meta.name} reaches part of ${o.area.name}; every stage counts only the municipalities it reaches.`, f("/reach"));
   if (b.reach === "uncertain") {
     say("Reach here is a question for counsel. The figures follow the run's reading.", f("/reach"));
-    if (b.other_reading) say(`${b.other_reading.label}: ${homesText(b.other_reading.unlocked.homes)} allowed, ${homesText(b.other_reading.fits.homes)} fit.`, `${f("/other_reading")} (${b.other_reading.unlocked.source}; ${b.other_reading.fits.source})`);
+    // D-396: the other reading in plain words (the bundle's label keeps its decision codes for the sources view)
+    if (b.other_reading) say(`${otherReadingText(b.other_reading.label)}: homes the bill allows, ${headlineOf(b.other_reading.unlocked)}; homes that fit, ${headlineOf(b.other_reading.fits)}.`, `${f("/other_reading")} (${b.other_reading.label} ${b.other_reading.unlocked.source}; ${b.other_reading.fits.source})`);
   }
   if (o.area.split_municipalities) say(`${o.area.split_municipalities} municipalities lie partly in this district; their lots are split by 2020 block housing units.`, `${o.paths.funnel}#/split_municipalities`);
   if (o.area.kind === "municipality" || o.area.kind === "house" || o.area.kind === "senate") say("Steps under Fits use the county's rate (marked county rate); Unlocked is counted municipality by municipality.");

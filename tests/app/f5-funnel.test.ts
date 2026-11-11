@@ -404,7 +404,8 @@ test("notes carry their figures' sources; municipal likely built is labelled sha
     assert.ok(p.ok); return p.view;
   };
   const pit = view({ kind: "municipality", id: "4200361000" }, "hb2185");
-  const other = pit.notes.find((n) => /question for counsel/.test(n.text) && /\d/.test(n.text));
+  const other = pit.notes.find((n) => /\/other_reading/.test(n.src ?? "") && /\d/.test(n.text));
+  assert.doesNotMatch(other?.text ?? "", /\.:|\b[DE]-\d/, "D-396: no stray punctuation or decision codes in the reach line");
   assert.ok(other?.src && /#\/bills\/hb2185\/settings\/official\/other_reading/.test(other.src), "other reading has its source");
   assert.equal(pit.stages[3]!.notes[0]!.text, BUILT_SHARED);
   assert.equal(BUILT_SHARED, "Shared from the county by homes that fit.");
@@ -503,4 +504,34 @@ test("a fixture lens index puts the fixture marker on the lens strip (data-f5=fi
   const strip = src.slice(src.indexOf("export function LensStrip"), src.indexOf("export function Funnel("));
   assert.ok(strip.length > 100, "LensStrip not found");
   assert.match(strip, /\{pick\.fixture && <p className="ws-caveat" data-f5="fixture">Test fixture: these lens results are synthetic/);
+});
+
+test("D-396 M6: homes added are the headline, the gross count the detail, and the note sits under Unlocked (fixture)", () => {
+  const s = sets().find((x) => x.name === "fixtures")!;
+  const a = { kind: "county" as AreaKind, id: "42003" };
+  const fa = J(fileOf(FIX, "funnel_geo", a)) as FunnelArea;
+  const b = fa.bills.hb2186!.settings.official!;
+  const gross = { p10: b.unlocked.homes.p10 + 10, p50: b.unlocked.homes.p50 + 20, p90: b.unlocked.homes.p90 + 30 };
+  const area = { ...fa, bills: { ...fa.bills, hb2186: { settings: { ...fa.bills.hb2186!.settings, official: { ...b, unlocked: { ...b.unlocked, homes_gross: gross, note: "Lots estimated from a fixture note." }, fits: { ...b.fits, homes_gross: b.fits.homes } } } } } } as FunnelArea;
+  const p = funnelView({ index: s.fi, area, pIndex: s.pi, pArea: J(fileOf(FIX, "pencils", a)) as PencilsArea, policy: "hb2186", settingKey: "official", paths: { funnel: "F", pencils: "P" } });
+  assert.ok(p.ok);
+  const [u, f] = p.view.stages;
+  const fc = (n: number) => n.toLocaleString("en-US");
+  assert.equal(u!.headline, `${fc(b.unlocked.homes.p50)} homes (80% range ${fc(b.unlocked.homes.p10)} to ${fc(b.unlocked.homes.p90)}) added`);
+  assert.match(u!.detail ?? "", new RegExp(`; ${fc(gross.p50)} homes \\(80% range ${fc(gross.p10)} to ${fc(gross.p90)}\\) in all, including the existing house$`));
+  assert.deepEqual(u!.notes.map((n) => n.text), ["Lots estimated from a fixture note."]);
+  assert.match(f!.headline, / added$/);
+  assert.doesNotMatch(f!.detail ?? "", /in all/, "a gross count equal to the added count is not repeated");
+});
+
+test("D-396 M6: the generated report uses the screen's headline, gross detail and note, and says when an area is not in the permits survey", async () => {
+  const { render } = await import("../../app/scripts/build-outputs.ts");
+  const text = (geo: { kind: "county" | "house"; id: string }) => render({ geo, policy: "hb2185", economy: "typical", user: {} } as never, "report").html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const t = text({ kind: "county", id: "42003" });
+  assert.match(t, /Homes the bill allows: [\d,]+ homes \( ?80% range [\d,]+ to [\d,]+ ?\) added, on /);
+  assert.match(t, /homes \( ?80% range [\d,]+ to [\d,]+ ?\) in all, including the existing house/);
+  assert.match(t, /Lots estimated from /);
+  const adams = text({ kind: "county", id: "42001" });
+  assert.match(adams, /not in the Building Permits Survey 2021 to 2025 ?, so there is no count for this area/);
+  assert.doesNotMatch(adams, /0 buildings with two to four homes/);
 });
