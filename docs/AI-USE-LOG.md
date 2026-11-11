@@ -1552,3 +1552,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: the dry run counts the unlock refusal of a second score() as a refusal | dry run |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: G-F dry run through score() recorded on commit f96f66bd | 12 of 12 steps pass |
 | 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: dry-run record scrubbed of local paths and environment warnings, the dry run writes repo-relative details; district-note test loops over every House and Senate file | pytest, dry run |
+| 2026-11-11 | Claude Code / Claude Opus 5.5 | D-393 lane P: G-F dry run re-recorded on commit 33b65219 with repo-relative details | 12 of 12 steps pass |
