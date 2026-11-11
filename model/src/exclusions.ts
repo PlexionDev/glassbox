@@ -197,3 +197,101 @@ export function reachExclusions(parts: MunicipalPart[], counties: CountyHomes, s
   }
   return out;
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Local opt-out and the floor clause (lever opt_out, D-373 section 4.11, D-388).
+//
+// What:   Which whole municipalities opt out of a reform when a bill lets towns opt out, as ExcludedPlace rows keyed by
+//         10-digit county subdivision codes (the same rows reachExclusions gives), so reformReach turns them into county
+//         reach and the district split (cli/district-increments.ts placeSplitShares, D-381) gives the districts inside
+//         them no share. Municipalities opt out in a seeded random order weighted toward towns that restrict the use
+//         today (odds `restrictiveWeight` against 1), until the opted-out single-family detached homes reach `share` of
+//         those the bill reaches; an opted-out town still allows `floor` of the reform (the floor clause), so its counts
+//         enter the rows times (1 minus floor).
+// Why:    No bill in the library has an opt-out (levers/f4/levers_f4.yaml, opt_out.bills_note), so the share, the odds
+//         and the floor are assumed (assumptions/levers/opt_out.yaml); the share is a user setting shown with its range
+//         (ruling M11). A municipality decides for all of its territory, so its county parts opt out together.
+//         Restrictive status is the Pennsylvania tracker's (assumptions/local_implementation/42.json, D-109):
+//         `not_adopted` or `partial` restricts the use; `adopted` and `unknown` take weight 1.
+// Method: one uniform per municipality, drawn in code order before anything else, so the order does not depend on the
+//         share, the floor or the places already excluded; key ln(u) / weight, highest first (weighted sampling without
+//         replacement, Efraimidis and Spirakis 2006). A municipality is taken while the homes taken before it are below
+//         the target, so a larger share takes a longer prefix of the same order (output non-increasing in the share),
+//         share 0 takes none and share 1 takes all.
+// Output: the rows, the opted-out municipalities and the homes behind the target.
+
+/** "none" (official: no opt-out), or an opt-out: the share of reached single-family detached homes in towns that opt
+ *  out (0 to 1), the floor share of the reform an opted-out town still allows (0 to 1), the odds that a restrictive town
+ *  opts out relative to others (> 0), and the restrictive municipalities (state + county subdivision codes). */
+export type OptOutSetting =
+  | "none"
+  | { share: number; floor: number; restrictiveWeight: number; restrictive: ReadonlySet<string> };
+
+export interface OptOutResult {
+  rows: ExcludedPlace[];
+  /** Opted-out municipalities (state + county subdivision codes), in the order they opted out. */
+  municipalities: string[];
+  /** Single-family detached homes the bill reaches before the opt-out, the target (share of them) and those opted out. */
+  reachedSfDetached: number;
+  targetSfDetached: number;
+  optedOutSfDetached: number;
+}
+
+/** Municipalities whose current ADU rules restrict the use (tracker status `not_adopted` or `partial`), keyed as
+ *  `municipality(geoid)`. */
+export function restrictiveTowns(towns: ReadonlyArray<{ geoid: string; adu: { status: string } }>): Set<string> {
+  const out = new Set<string>();
+  for (const t of towns) {
+    if (!/^\d{10}$/.test(t.geoid)) throw new Error(`opt-out: tracker town ${t.geoid} is not a 10-digit county subdivision code`);
+    if (t.adu.status === "not_adopted" || t.adu.status === "partial") out.add(municipality(t.geoid));
+  }
+  return out;
+}
+
+/** The county parts that opt out under `setting`, for one seeded selection (`rng`, uniform on [0, 1)). `alreadyExcluded`
+ *  are the municipalities a run already leaves out (the 7-digit places of --exclude-places, and the municipalities of
+ *  reachExclusions rows): they cannot opt out again and are not in the base, so no place is counted twice. */
+export function optOutExclusions(parts: MunicipalPart[], counties: CountyHomes, setting: OptOutSetting, rng: () => number,
+  alreadyExcluded: string[] = []): OptOutResult {
+  const none: OptOutResult = { rows: [], municipalities: [], reachedSfDetached: 0, targetSfDetached: 0, optedOutSfDetached: 0 };
+  if (setting === "none") return none;
+  const { share, floor, restrictiveWeight: w, restrictive } = setting;
+  if (!(share >= 0 && share <= 1)) throw new Error("opt-out: share must lie in [0, 1]");
+  if (!(floor >= 0 && floor <= 1)) throw new Error("opt-out: floor must lie in [0, 1]");
+  if (!(w > 0 && Number.isFinite(w))) throw new Error("opt-out: restrictiveWeight must be a positive number");
+  const whole = wholeMunicipalities(parts);
+  for (const r of restrictive) if (!whole.has(r)) throw new Error(`opt-out: restrictive town ${r} is not a municipality of the given county subdivisions`);
+  const skip = new Set(alreadyExcluded);
+  for (const a of skip) {
+    if (!whole.has(a)) throw new Error(`opt-out: already-excluded place ${a} is not a municipality (state + county subdivision code) of the given county subdivisions, so the exclusions cannot nest`);
+  }
+  const sf = new Map<string, number>();
+  for (const p of parts) sf.set(municipality(p.geoid), (sf.get(municipality(p.geoid)) ?? 0) + p.sfDetached);
+  // One uniform per municipality in code order, whatever the setting, so every setting reads the same order.
+  const order = [...whole.keys()].sort().map((m) => ({ m, key: Math.log(rng()) / (restrictive.has(m) ? w : 1) }))
+    .sort((a, b) => b.key - a.key || (a.m < b.m ? -1 : 1))
+    .filter((x) => !skip.has(x.m));
+  const reached = order.reduce((t, x) => t + sf.get(x.m)!, 0);
+  const target = share * reached;
+  const taken = new Set<string>();
+  const municipalities: string[] = [];
+  let cum = 0;
+  for (const { m } of order) {
+    if (!(share === 1 || cum < target)) break;
+    taken.add(m);
+    municipalities.push(m);
+    cum += sf.get(m)!;
+  }
+  if (!taken.size) return { ...none, reachedSfDetached: reached, targetSfDetached: target };
+  const rows: ExcludedPlace[] = [];
+  const kept = 1 - floor;
+  for (const p of parts) {
+    if (!taken.has(municipality(p.geoid))) continue;
+    const county = p.geoid.slice(0, 5);
+    const c = counties.get(county);
+    if (!c) throw new Error(`opt-out: no county totals for ${county}`);
+    rows.push({ place: p.geoid, county, placeSfDetached: p.sfDetached * kept, countySfDetached: c.sfDetached,
+      placeHousingUnits: p.housingUnits * kept, countyHousingUnits: c.housingUnits });
+  }
+  return { rows, municipalities, reachedSfDetached: reached, targetSfDetached: target, optedOutSfDetached: cum };
+}
