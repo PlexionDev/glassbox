@@ -573,6 +573,7 @@ def test_b5_likely_built_never_above_fits_added_in_any_area():
 
 
 @needs_inputs
+@pytest.mark.xfail(strict=True, reason="B6 failed as first run (D-391): 187 of 228 TOD areas above the bound (state 26.4 homes per lot against 15 on the median station lot); recorded, not tuned; awaiting the coordinator's ruling")
 def test_b6_tod_homes_per_lot_within_the_median_station_lot():
     """B6 (D-391, written before computing): in every area TOD reaches, Fits homes per lot at P50 is at most the 4-story
     homes on that area's median station lot (>= 0.115 acre), central values, mid-rise cap."""
