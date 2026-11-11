@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 563,
+  "inputs_registered": 564,
   "inputs_used_by_tests": 396,
   "used_dated": 396,
   "used_undated": 0,
-  "registered_dated": 563,
+  "registered_dated": 564,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -14973,6 +14973,18 @@
    "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
    "release_earliest": "2024-01-01",
    "release_latest": "2026-10-15",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
+  },
+  "source:census_gazetteer_cousubs": {
+   "id": "source:census_gazetteer_cousubs",
+   "kind": "time_series",
+   "class": "single_release",
+   "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_cousubs_national.zip",
+   "version": "2020 Gazetteer (2020 Census boundaries); zip SHA-256 2225787f98a05729614a0827c805c19e2a3a79b69d62bd94ea1e07a6d4530c66, 1,496,760 bytes",
+   "access_date": "2026-11-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2020-01-01",
+   "release_latest": "2026-11-10",
    "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
   "source:census_hvs_state_rvr_1995_2004_e137": {

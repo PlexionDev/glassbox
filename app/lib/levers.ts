@@ -120,7 +120,7 @@ export const LEVER_GROUPS: LeverDef[] = [
     source: "Contest ADU definition: at least 600 sq ft", evidence: "untested away from 600 sq ft" },
   { id: "adu_per_lot", group: "What's allowed", label: "ADUs per lot (0, 1 or 2)", plain: "How many ADUs one lot may have.", status: "coming later", source: "Contest ADU definition: one per lot", evidence: "untested",
     why: "The model counts one ADU per lot. A second ADU per lot needs a model change.", modelChange: true },
-  { id: "owner_occupancy", group: "What's allowed", label: "Owner must live on site", plain: "Whether the owner must live in the house or the ADU.", status: "coming later", source: "Not in HB 2186 or SB 1346 as read", evidence: "untested",
+  { id: "owner_occupancy", group: "What's allowed", label: "Owner must live on site", plain: "Whether the owner must live in the house or the ADU.", status: "coming later", source: "HB 2186 and SB 1346 bar towns from requiring it (ADU bills)", evidence: "untested",
     why: "The model applies owner-occupancy rules to current local ADU law only; a switch for a bill needs a model change.", modelChange: true },
   { id: "homes_per_lot", group: "What's allowed", label: "Homes allowed per lot", plain: "How many homes a single-family lot may hold (2 to 6).", status: "live",
     control: { lever: "homes_per_lot", kind: "slider", min: 2, max: 6, step: 1, unit: "homes", format: (v) => `${v} homes` },

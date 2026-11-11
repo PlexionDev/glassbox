@@ -1,0 +1,1048 @@
+# F4 lever evidence register (D-373, revised after independent review). Design only: no model run reads this file.
+# Companion text: docs/F4-LEVER-DESIGN.md. Checked by tests/python/test_levers_f4.py.
+#
+# Why here and not assumptions/levers_f4.yaml: every assumptions/*.yaml file is loaded by every run (cli/run.ts,
+# parta/l0.ts) and validated as a model parameter file, and assumptions/levers/*.yaml must pass the same validator.
+# levers/ is the existing documentation register (D-103); levers/validate.py reads levers/*.yaml only.
+#
+# Input labels: measured = counted in an open dataset; borrowed = a figure from a published study, statute or another
+# place; assumed = no source read gives it, a judgment with the widest honest range. `verified: true` means the value
+# was read from its source (in this repository or through pipeline/source_access.py) and is frozen here; a value not
+# read is labelled assumed, whatever source might later give it. A measured input whose dataset is named but not yet
+# read carries `status: to be measured, not yet read` and no number.
+#
+# Fetch rule (D-373, second review): from now on no direct register_gated calls in F4 work; a host is fetched only
+# when pipeline/sources.yaml or pipeline/access_extra.yaml already records its terms basis.
+#
+# Values rule (all levers): every central value, range and check threshold below comes from the sources listed with
+# it, or is labelled assumed. None was chosen, moved or narrowed after looking at a retrocast, an E-series result, a
+# blind test or any other scored validation result. Exception stated openly: the lot-size lever's existing parameters
+# were tuned on the Houston T5 case (E-093, E-096, E-098; D-129); they are carried, not re-chosen, and disclosed.
+schema_version: 2
+decision: D-373
+as_of: "2026-11-10"
+values_from_validation: false
+stages:
+  site_inventory: "Site inventory and eligibility: which lots or stops a rule reaches (model/src/eligibility.ts, siteInventory.ts, lotSizeCap.ts channel 1, the TOD stop table)"
+  builder_economics: "Builder economics: the pro forma and the share of projects that pencil (model/src/proforma.ts, approvalClock.ts, singleStair.ts, benchmarks.ts runFeeBenchmark and runParkingBenchmark)"
+  uptake: "Uptake: how many penciling lots build each year (model/src/scenario.ts adoptionIncrement, benchmarks.ts runAduBenchmark and runMissingMiddleBenchmark)"
+  reach: "Reach: which places a rule covers (model/src/exclusions.ts reformReach; coverage shares in singleStair.ts and approvalClock.ts)"
+
+official_settings_rule: >-
+  Model code changes are allowed (D-370 lifted the freeze; freeze 4 is a full re-freeze). At official settings every
+  published figure must be identical in value: workspace and answer bundles, district figures and every combos.json
+  cite's value. Run IDs and the model code hash change. Freeze 4 then republishes every run, bundle, combos.json cite,
+  law-package pin and golden under one decision row.
+common_checks:
+  - "At official settings every published figure is identical in value (run IDs and the model code hash change)."
+  - "Other scenarios unchanged: a lever's run changes only the scenario it acts on (place exclusion excepted, as today)."
+  - "combos.json unchanged at official settings: every combined-bills cite has the same value."
+  - "Same seed gives identical results; P10 <= P50 <= P90 in every county and year; counties and districts sum to the state."
+  - "Output >= 0; homes added never exceed the lots or homes the setting reaches."
+  - "Every new parameter has a source or a judgment label and passes the assumptions validator."
+
+emulator_rule: >-
+  Every discrete setting is a stored full run (no straight line). A continuous setting gets a grid of full runs plus
+  held-out full runs; the straight-line estimate between stored runs is shown only where, at every held-out setting,
+  (1) the error of the statewide five-year median is at most one tenth of the P10 to P90 width of the full run at that
+  setting, and (2) every county whose full-run P90 exceeds 10 homes has an error of at most one fifth of its own P10 to
+  P90 width. Otherwise grid points are added until both hold, or the lever shows full runs only.
+emulator_threshold_note: >-
+  The live levers' measured straight-line errors (D-350: at most 0.3% fee cut, 7.1% transit distance, 1.0% ADU size,
+  of the statewide median) were visible to the author when the one-tenth rule was written. The rule is set from one
+  principle (approximation error small next to the stated uncertainty) and is recorded together with that fact.
+
+comparison_rule: >-
+  The EVIDENCE-BASE consistency rule, applied to the quantity the lever implies: a comparison fails if the lever's
+  central value lies outside the published range (or new-setting interval), or its P10 to P90 band excludes the
+  published centre, or, with three or more estimates, its band is narrower than their interquartile range. Written now,
+  before any lever run.
+comparison_failure: >-
+  A failure puts an on-screen label beside the lever's result ("disagrees with published evidence: see limits") and a
+  line in the limits. It never triggers a re-tune of any value in this register.
+
+evidence_label_rule: >-
+  Approved by the coordinator (M11): an on-screen evidence label "assumption-driven: shows direction, not size" sits
+  beside any result whose spread is driven by an input marked `label_assumption_driven: true` below (design_standards,
+  by_right, opt_out, adu_per_lot's California second-unit share, owner_occupancy's blocked share, and the lot-shape
+  inputs of setbacks and max_stories). The opt-out share, the hearing approval odds and the design premium are also user
+  settings, shown with their ranges.
+
+sources_read:
+  - source: "U.S. Census Bureau, Survey of Construction, Number of Multifamily Units Completed by Square Feet per Unit (www.census.gov/construction/chars/xls/mfu_squarefeet_cust.xls), sheet MFUMedAvgSqft"
+    sha256: 403be17c65f6b55767b145aa10025312cb6dab636d5911a0b759e927889e1d17
+    read: "2026-11-10 through the guard; cleared by the census.gov terms basis already recorded in pipeline/sources.yaml (the guard reported sources.yaml:census_bps_county); bytes in the release archive"
+    frozen: "Gross floor area: total square feet of all floors on exterior dimensions divided by the units in the building (sheet footnote 1), so common areas are included. Published median, all units: United States 2021 1,046; 2022 1,017; 2023 1,006; 2024 1,006; 2025 1,004; Northeast 2021 1,039; 2022 989; 2023 942; 2024 857; 2025 864. Median for sale, United States 2023: 1,345. Bins (sheet MFUSqFtAll): under 1,000; 1,000 to 1,199; 1,200 to 1,399; 1,400 to 1,799; 1,800 or more."
+  - source: "U.S. Census Bureau, 2020 Gazetteer, county subdivisions (2020_Gaz_cousubs_national.zip)"
+    sha256: 2225787f98a05729614a0827c805c19e2a3a79b69d62bd94ea1e07a6d4530c66
+    read: "2026-11-10 through the guard; cleared by the www2.census.gov terms basis already recorded in pipeline/sources.yaml (census open-data terms); recorded afterwards as census_gazetteer_cousubs"
+    frozen: "Pennsylvania: 2,573 rows, of which one is Lake Erie water ('County subdivisions not defined', 4204900000, no land) and is dropped: 2,572 county-subdivision rows with ALAND_SQMI, forming 2,560 municipalities (12 lie in more than one county; their parts are summed for the 602(d) test)."
+  - source: "City of Seattle OPCD, 2024 ADU Annual Report (seattle.gov/documents/Departments/OPCD/OngoingInitiatives/EncouragingBackyardCottages/OPCD-ADUAnnualReport2024.pdf)"
+    sha256: 70915fa99e4799e55ab861fc3dcb3cd9afe65d8680d238b6dcff49d012d06289
+    read: "2026-11-10. Cleared by a direct register_gated call in a scratch helper, not by a recorded host row: the Terms of Use page (www.seattle.gov) and then the report (seattle.gov) were read under that basis, and the seattle.gov and www.seattle.gov rows in pipeline/access_extra.yaml were written after the reads. robots.txt was checked by the guard for both hosts."
+    frozen: "Neighborhood Residential zones, 2024. Exhibit 4: 798 ADUs; 780 on lots without a pre-existing ADU (167 one AADU, 249 one DADU, 32 ADUs as two AADUs, 330 as AADU plus DADU, 2 as more than one DADU); 18 (2%) on lots that already had one. Exhibit 5: 353 ADU-only sites, of which 27 AADU plus DADU and 1 with more than one DADU."
+  - source: "HB 2185 PN 2841 section 602(d) (bills/sources/HB2185_PN2841.txt, p3 l26 to p4 l19)"
+    sha256: null
+    read: "2026-11-10 from the repository's bill text (no fetch)"
+    frozen: "Duplex from 5,000 residents or density over 300 per sq mi; triplex from 10,000 or over 400; quadplex from 20,000 or over 500; population 'as of the most recent Federal decennial census', density = that population divided by 'the land area of the municipality as reported by the United States Census Bureau'."
+probes:
+  - host: portal.ct.gov
+    what: "The state privacy policy page (twice) and a content search, search-results?SearchKeyword=accessory+dwelling+opt+out, both under a direct register_gated basis"
+    status: "portal.ct.gov has no recorded terms basis in pipeline/sources.yaml or pipeline/access_extra.yaml. The search was a content search, not terms reading. Nothing from either page is used; the release-archive rows carry this note."
+  - host: www.census.gov
+    what: "construction/chars index.html and current.html, to find the SOC table (an earlier try at mfu.html returned 404)"
+    status: "Cleared by the recorded census terms basis; used only to locate the table."
+  - host: escholarship.org
+    what: "A content search and the terms page, attempted under a direct register_gated basis"
+    status: "Refused by the guard before any request (robots.txt answers HTTP 403); nothing fetched."
+  - host: data.ca.gov
+    what: "A datastore query for county names (to apply the D-051 tuning split)"
+    status: "Refused by the guard (robots.txt disallows the path for the project User-Agent); nothing fetched."
+sources_unreadable:
+  - source: "California HCD Annual Progress Report Table A2 by parcel (data.ca.gov datastore), D-051 tuning split only"
+    why: "data.ca.gov robots.txt now disallows the datastore SQL path for the project User-Agent (refused by the guard 2026-11-10); final. Paul declined a direct request to HCD (2026-11-10: 'No'); no further HCD reads."
+  - source: "Connecticut record of towns that opted out of Public Act 21-29's ADU provisions"
+    why: "No official URL found on portal.ct.gov through the guard; the site search returns results only through scripts. Not read."
+  - source: "Manville, Monkkonen, Gray and Phillips (2023), Does Discretion Delay Development?, JAPA 89(3)"
+    why: "escholarship.org robots.txt answers HTTP 403 (refused, final); the publisher's site has no recorded open terms basis, so it was not attempted."
+  - source: "California SB 13 (2019) and AB 976 (2023) owner-occupancy text; California's 4-foot ADU setback cap"
+    why: "leginfo.legislature.ca.gov answers automated requests with HTTP 403 (Cloudflare challenge), recorded in pipeline/law/sources.json ca_leginfo; final."
+
+build_waves:
+  integrator_owns: ["cli/run.ts", "app/scripts/lever-grid.ts", "app/lib/levers.ts", "model/index.ts", "model/src/benchmarks.ts"]
+  waves:
+    - wave: 1
+      groups:
+        - {group: A, levers: [tod_frequency], files: ["adapters/national/gtfs_frequent_stops.py"]}
+        - {group: B, levers: [single_stair], files: ["model/src/singleStair.ts", "assumptions/levers/single_stair.yaml"]}
+        - {group: C, levers: [min_lot_size], files: ["model/src/lotSizeCap.ts", "assumptions/levers/lot_size_caps.yaml"]}
+        - {group: D, levers: [reach_population], files: ["model/src/exclusions.ts", "adapters/national/census_cousub_reach.py (new)", "pipeline/sources.yaml"]}
+        - {group: E, levers: [by_right, design_standards], files: ["model/src/approvalClock.ts", "model/src/scenario.ts", "model/src/proforma.ts", "assumptions/levers/approval_process.yaml (new)"], starts_after: "D-375 (stageF4/ks-hb2088) merged into f5/build; its identical-figures baseline is the post-D-375 published set"}
+        - {group: F, levers: [setbacks, max_stories], files: ["model/src/lotFit.ts (new)", "model/src/eligibility.ts", "pipeline/lot_size_cap_bins.py", "assumptions/levers/lot_fit.yaml (new)"]}
+        - {group: G, levers: [parking_per_home], files: ["model/src/parkingCap.ts (new)", "assumptions/levers/parking_cap.yaml (new)"]}
+        - {group: H, levers: [adu_per_lot, owner_occupancy], files: ["model/src/siteInventory.ts", "model/src/aduRules.ts (new)", "assumptions/levers/adu_rules.yaml (new)"]}
+        - {group: integrator, levers: [fee_amount], files: ["app/scripts/lever-grid.ts"]}
+    - wave: 2
+      groups:
+        - {group: I, levers: [opt_out], files: ["model/src/exclusions.ts", "assumptions/levers/opt_out.yaml (new)"]}
+        - {group: integrator, levers: ["every lever: wiring"], files: ["model/src/benchmarks.ts", "cli/run.ts", "model/index.ts", "app/scripts/lever-grid.ts", "app/lib/levers.ts"]}
+    - wave: 3
+      groups:
+        - {group: integrator, levers: ["freeze 4 republish"], files: ["every run, bundle, combos.json cite, law-package pin and golden, under one decision row"]}
+
+levers:
+  # ------------------------------------------------------------------------------------------------ 1
+  - id: adu_per_lot
+    label: "ADUs per lot (0, 1 or 2)"
+    plain: "How many ADUs one lot may have. 0 = the bill allows none; 1 = the bills and the contest definition; 2 = a second ADU on the same lot."
+    settings: {official: 1, values: [0, 1, 2], kind: discrete}
+    model_part:
+      stages: [site_inventory, uptake]
+      functions: ["model/src/siteInventory.ts runLedger and aduLedgerCase (a lot status for a house with two ADUs)", "model/src/aduRules.ts (new): the second-unit hazard", "model/src/benchmarks.ts runAduBenchmark (integrator wiring)"]
+    model_change: true
+    change: "Setting 1 is today's run. Setting 2 adds a second-unit increment on lots that hold one ADU: first-ADU hazard x second-unit relative rate x (1 minus California second-unit share). The California removal applies only to this second-unit increment, so setting 1's figures are unchanged. Setting 0 returns zero ADU increment."
+    inputs:
+      - id: f4_second_adu_relative_rate
+        what: "Second ADUs per first ADU on ADU-only sites"
+        label: borrowed
+        source: "City of Seattle OPCD, 2024 ADU Annual Report, Exhibit 5: of 353 ADU-only sites, 28 built two ADUs (27 AADU plus DADU, 1 with two DADUs), 0.079. Low end: Exhibit 4, 18 of 798 ADUs added to lots that already had one (0.023). High end: Exhibit 4, 182 two-ADU lots of 598 lots without a pre-existing ADU, redevelopment with a new house included (0.304)."
+        licence: "City of Seattle public report (terms basis in pipeline/access_extra.yaml)"
+        central: 0.08
+        range: [0.02, 0.30]
+        units: "second ADUs per first ADU"
+        verified: true
+      - id: f4_ca_second_unit_share
+        what: "Share of California's per-lot ADU rate that already comes from a second unit on the same lot (an ADU plus a junior ADU)"
+        label: assumed
+        source: "Judgment; removes a double count because California's rate was fitted on all ADU permits. The measuring source (HCD APR parcels, tuning split) was refused by data.ca.gov robots on 2026-11-10, and Paul declined a request to HCD (2026-11-10); no further HCD reads."
+        licence: n/a
+        central: 0.1
+        range: [0.0, 0.3]
+        units: share
+        verified: false
+        label_assumption_driven: true
+      - id: adu_types_cost_ratio_attached
+        what: "Cost, size and rent of the second unit: the ADU types' existing ratios"
+        label: borrowed
+        source: "assumptions/scenarios.yaml adu_types_* (sources recorded there)"
+        licence: "as recorded there"
+        central: null
+        range: null
+        range_note: "Each existing parameter keeps its own distribution."
+        units: "as recorded"
+        verified: true
+    checks:
+      invariants:
+        - "Setting 1 (official): every published figure identical in value."
+        - "Setting 0 gives zero ADU increment in every county, year and draw."
+        - "Setting 2 >= setting 1 in every county, year and draw."
+        - "With f4_second_adu_relative_rate = 0, or California share = 1, setting 2 equals setting 1."
+        - "ADUs added never exceed 2 x lots with room; the ledger conserves lots every year."
+      published_comparison: "None available: Seattle's report sets the input, so comparing with it would be circular."
+      emulator: "Discrete: three full runs, no straight line."
+    values_from: "Seattle's 2024 report and judgment; not from any validation result."
+    user_settings: []
+    disclosure:
+      limit: "A second ADU per lot uses Seattle's 2024 share of ADU-only sites that built two (8%). California's reference rate already includes some second units; an assumed share (0 to 30%) is removed from the second-unit increment only."
+      bias: over
+      bias_reason: "Seattle is a strong market where most two-ADU lots come with full redevelopment; even its ADU-only share likely runs high for Pennsylvania."
+    depends_on: ["Phase B lot ledger (D-288) and the combined-bills ledger (D-367)", "ADU types variant (D-175)"]
+    files: ["model/src/siteInventory.ts", "model/src/aduRules.ts (new)", "assumptions/levers/adu_rules.yaml (new)", "model/src/benchmarks.ts (integrator)"]
+    build_wave: 1
+    bills:
+      - {state: PA, bill: "SB 1346", clause: "603.2(a) at least one ADU per single-family home", run_fully: partly, why: "Official reading is one; the lever shows a town choosing two."}
+      - {state: PA, bill: "HB 2186", clause: "6302 one ADU per lot", run_fully: "already", why: "Setting 1 is the bill."}
+
+  # ------------------------------------------------------------------------------------------------ 2
+  - id: owner_occupancy
+    label: "Owner must live on site"
+    plain: "Whether an ADU bill lets towns require the owner to live in the house or the ADU."
+    settings: {official: "barred", values: ["barred", "towns may require"], kind: discrete}
+    official_note: "HB 2186 6305(10) and SB 1346 603.2(l) bar the requirement. The lever acts on ADU runs only (HB 2185's own owner bar, 603(a)(6), is not touched). Family-only occupancy rules are a separate clause (HB 2186 6305(11), familial relationship) and are not part of this lever. app/lib/levers.ts source line corrected in this branch."
+    model_part:
+      stages: [uptake, reach]
+      functions: ["model/src/aduRules.ts (new): owner factor 1 minus renter share x blocked share x adopting share, the terms localLawShare and AduCurrentLaw use for current law", "model/src/benchmarks.ts runAduBenchmark (integrator wiring)"]
+    model_change: true
+    change: "A bill-level switch on ADU runs; today the owner factor reaches only current law."
+    inputs:
+      - id: renter_share_detached
+        what: "Renter-occupied share of occupied single-family detached homes, by county"
+        label: measured
+        source: "ACS 5-year B25032 (already used by the local ADU law path)"
+        licence: "Public domain (Census)"
+        central: null
+        range: null
+        range_note: "County value; ACS margins not drawn today."
+        units: share
+        verified: true
+      - id: f4_owner_rule_adopting_share
+        what: "Share of single-family lots in towns that would impose an owner-only rule if a bill let them"
+        label: borrowed
+        source: "Two readings that disagree: New Hampshire OPD 2024 survey, 179 of 227 zoning jurisdictions (0.79; nh_adu_owner_occupancy_share); Pennsylvania tracker, owner-only rules in 7 of the 20 tracked towns that allow ADUs and record an occupancy rule (0.35; assumptions/local_implementation/42.json; 12 more have family-only rules, counted under the separate clause). Central at the midpoint; range from just below the Pennsylvania count to just above New Hampshire's."
+        licence: "NH OPD public report; tracker from municipal ordinances (D-109)"
+        central: 0.55
+        range: [0.3, 0.85]
+        units: share of lots
+        verified: true
+      - id: adu_owner_rule_blocks_share
+        what: "Share of renter-occupied lots where an owner rule stops an ADU"
+        label: assumed
+        source: "assumptions/scenarios.yaml (judgment)"
+        licence: n/a
+        central: 0.75
+        range: [0.5, 1.0]
+        units: share
+        verified: true
+        label_assumption_driven: true
+      - id: f4_owner_rule_owner_lot_drag
+        what: "Fall in uptake on owner-occupied lots from lower resale and lending value when the rule binds future owners"
+        label: assumed
+        source: "Judgment; no published estimate read."
+        licence: n/a
+        central: 0.0
+        range: [0.0, 0.15]
+        units: share
+        verified: false
+    checks:
+      invariants:
+        - "'barred' (official): every published figure identical in value."
+        - "'towns may require' <= 'barred' in every county, year and draw."
+        - "With renter share 0 and drag 0, the two settings are equal."
+        - "With adopting share 1, blocked share 1 and drag 0, renter-occupied lots add nothing."
+        - "The New Hampshire current-law path and every non-ADU scenario are unchanged."
+      published_comparison: "None available. California removed owner rules for ADUs (SB 13, 2019, through 2024; made permanent by AB 976, 2023), but no study isolating the effect was found, and the statute text could not be read (leginfo refuses automated requests)."
+      emulator: "Discrete: two full runs per ADU bill."
+    values_from: "NH survey, PA tracker counts and existing judgment parameters; not from any validation result."
+    user_settings: []
+    disclosure:
+      limit: "Where an ADU bill would let towns require owners to live on site, the model removes ADUs on rented houses by an assumed blocked share and an adopting share between Pennsylvania's tracked towns (35%) and New Hampshire's survey (79%)."
+      bias: unknown
+      bias_reason: "The two adopting readings differ by more than double and the blocked share is a judgment; the zero central owner-lot drag leans high."
+    depends_on: ["ADU benchmark (runAduBenchmark)", "local ADU law path (D-109)"]
+    files: ["model/src/aduRules.ts (new)", "assumptions/levers/adu_rules.yaml (new)", "model/src/benchmarks.ts (integrator)"]
+    build_wave: 1
+    bills:
+      - {state: PA, bill: "HB 2186, SB 1346", clause: "owner-occupancy bar (6305(10); 603.2(l))", run_fully: "already", why: "Official setting is the bar; the lever shows the clause's own effect."}
+      - {state: KS, bill: "SB 418", clause: "silent; local rules stand", run_fully: partly, why: "Needs a Kansas adopting share (none recorded)."}
+
+  # ------------------------------------------------------------------------------------------------ 3
+  - id: max_stories
+    label: "Maximum stories"
+    plain: "The height limit for 2 to 6 home buildings."
+    settings: {official: 3, values: [1, 2, 3, 4], kind: discrete}
+    model_part:
+      stages: [site_inventory, builder_economics]
+      functions: ["model/src/lotFit.ts (new): f(stories, setbacks) = mean homes that fit per project, min(homes per lot, floor(stories x buildable footprint / gross floor area per home)) over the lot-area bins; storyCostFactor(stories, single_stair setting) = 1 + fourth-story premium + second-stair share when stories exceed 3 and single_stair does not cover them", "model/src/benchmarks.ts runMissingMiddleBenchmark (integrator wiring: homes per project x f(setting) / f(official); hard cost x storyCostFactor, applied by the integrator so group E's proforma.ts is not touched)"]
+    model_change: true
+    change: "Every setting, official included, goes through the same lot-fit function; effects are reported relative to f(official), so the official run's figures are unchanged. Above 3 stories a second stair is costed unless the single_stair setting covers that height."
+    inputs:
+      - id: lot_area_bins
+        what: "Lot-area distribution of single-family lots by density class"
+        label: measured
+        source: "validation/lot_size_cap_bins.json (pipeline/lot_size_cap_bins.py; parcel aggregates, training-split counties only; no refit on the D-046 truth counties)"
+        licence: "Parcel licences as recorded per county in pipeline/sources.yaml"
+        central: null
+        range: null
+        range_note: "Bins per class; new bin edges come from the same training-split counties."
+        units: lots by area bin
+        verified: true
+      - id: f4_gross_sqft_per_home
+        what: "Gross floor area per home (exterior dimensions, all floors, common areas included), the SOC basis; no separate circulation share is added"
+        label: measured
+        source: "Census SOC mfu_squarefeet_cust.xls, sheet MFUMedAvgSqft (read 2026-11-10): published median, all units, United States 2025 = 1,004 sq ft (central); low end 850, just under the Northeast 2024 median of 857; high end 1,350, just above the United States for-sale median of 2023 (1,345). 1,400 closes the third bin (1,200 to 1,399) of sheet MFUSqFtAll."
+        licence: "Public domain (17 U.S.C. 105)"
+        central: 1004
+        range: [850, 1350]
+        units: gross sq ft per home
+        verified: true
+      - id: f4_max_building_coverage
+        what: "Largest share of a lot a building may cover in Pennsylvania single-family districts"
+        label: assumed
+        source: "Judgment; no statewide survey of Pennsylvania coverage limits was found."
+        licence: n/a
+        central: 0.35
+        range: [0.25, 0.5]
+        units: share of lot area
+        verified: false
+        label_assumption_driven: true
+      - id: f4_cost_premium_above_3_stories
+        what: "Structural hard-cost premium per home for a fourth story, stairs excluded"
+        label: assumed
+        source: "Judgment"
+        licence: n/a
+        central: 0.03
+        range: [0.0, 0.1]
+        units: share of hard cost
+        verified: false
+      - id: ss_cost_saving_share
+        what: "Cost of a second stair and corridor above 3 stories (charged unless single_stair covers the height)"
+        label: borrowed
+        source: "assumptions/levers/single_stair.yaml: The Pew Charitable Trusts (2025), 6% to 13% of construction"
+        licence: "Pew public report (published figures only)"
+        central: 0.095
+        range: [0.06, 0.13]
+        units: share of construction cost
+        verified: true
+    checks:
+      invariants:
+        - "3 stories (official): f(official) / f(official) = 1, so every published figure is identical in value."
+        - "Homes per project are non-decreasing in stories and never exceed homes per lot."
+        - "Floor area built never exceeds stories x lot area x coverage."
+        - "At 4 stories with single_stair at 4 or more, the second-stair cost is not charged; with it off, it is."
+      published_comparison: "None available: no study of story limits and middle-housing output was found."
+      emulator: "Discrete: one full run per setting."
+    values_from: "Census and parcel aggregates, Pew, and judgment; not from any validation result."
+    user_settings: []
+    disclosure:
+      limit: "Whether a building fits rests on an assumed coverage limit and typical lot, with homes sized at the published gross floor area; Pennsylvania's local height and coverage rules were not surveyed. Results are relative to the 3-story official fit."
+      bias: unknown
+      bias_reason: "Coverage may bind too often or too rarely; the second-stair charge above 3 stories is sourced."
+    depends_on: ["setbacks (same lot-fit function)", "single_stair (second-stair cost interaction)", "homes_per_lot (its caveat is fixed by the same change)"]
+    files: ["model/src/lotFit.ts (new; f and storyCostFactor)", "model/src/eligibility.ts", "pipeline/lot_size_cap_bins.py", "assumptions/levers/lot_fit.yaml (new)", "model/src/benchmarks.ts (integrator)"]
+    build_wave: 1
+    bills:
+      - {state: PA, bill: "HB 2185", clause: "no height limit set; local limits stand", run_fully: partly, why: "Runs the bill as written once a local height limit is drawn (assumed)."}
+
+  # ------------------------------------------------------------------------------------------------ 4
+  - id: min_lot_size
+    label: "Minimum lot size"
+    plain: "A cap on the smallest lot size towns may require for a home."
+    settings: {official: "none", values: ["none", 3000, 5000, 10000], kind: discrete, units: sq ft}
+    model_part:
+      stages: [site_inventory, builder_economics, uptake]
+      functions: ["model/src/lotSizeCap.ts runLotSizeCap (channel 1 lot splits through benchmarks.ts runMinLotSizeScenario; channel 2 new subdivisions)"]
+    model_change: true
+    change: "A Pennsylvania variant row in LOT_SIZE_CAP_VARIANTS (model/src/lotSizeCap.ts) at each cap, using the existing lsc_ coverage and binding parameters; no new mechanism."
+    inputs:
+      - id: lot_size_caps_yaml
+        what: "Every channel parameter in assumptions/levers/lot_size_caps.yaml"
+        label: borrowed
+        source: "assumptions/levers/lot_size_caps.yaml: Wegmann, Baqai and Conrad (2023), Cityscape 25(2); published SB 9 split counts; ACS; FHFA land prices; lot-size bins. The split mechanism was tuned on the Houston T5 case (E-093, E-096, E-098; D-129). Six parameters come from the Houston retrocast overlay: lsc_share_penciling_split, lsc_binding_share, lsc_ramp_years, lsc_substitution_share, lsc_rent_to_median_ratio, lsc_land_to_median_value. They are carried unchanged, not re-chosen. The split-rate prior's similarity pooling (lsc_sim_weight_value, lsc_sim_weight_density, lsc_sim_weight_land, lsc_sim_bandwidth and the shared draw lsc_split_rate_z; E-099, E-102 to E-104) pools published split counts in which Houston's two areas are evidence places."
+        licence: "as recorded in that file"
+        central: null
+        range: null
+        range_note: "Each parameter keeps its own distribution."
+        units: various
+        verified: true
+      - id: lsc_sewered_share_suburban
+        what: "Share of lots on public sewer and water (lsc_sewered_share_urban, _suburban, _rural)"
+        label: assumed
+        source: "assumptions/levers/lot_size_caps.yaml (judgment); suburban shown"
+        licence: n/a
+        central: 0.7
+        range: [0.5, 0.9]
+        units: share of lots
+        verified: true
+      - id: lsc_binding_share
+        what: "Share of large-enough sewered lots where the cap newly allows a split (Houston overlay)"
+        label: assumed
+        source: "assumptions/levers/lot_size_caps.yaml (judgment, from the Houston overlay)"
+        licence: n/a
+        central: 0.5
+        range: [0.25, 0.75]
+        units: share
+        verified: true
+    checks:
+      invariants:
+        - "'none' (official): every published figure identical in value; the four existing variants (TX, ME, KS, ID) identical in value."
+        - "A smaller cap never gives fewer homes than a larger one."
+        - "Split lots never exceed lots at least twice the cap; homes per split lot within [2, 4]."
+        - "Binding share 0 gives zero."
+      published_comparison: "None available: Houston is the mechanism's tuning case, so a comparison with it would be circular."
+      emulator: "Discrete: one full run per cap."
+    values_from: "The existing lever file; nothing is re-chosen here."
+    values_exception: "The split mechanism was tuned on the Houston T5 case (E-093, E-096, E-098; D-129) and six parameters come from its overlay; carried unchanged and disclosed."
+    user_settings: []
+    disclosure:
+      limit: "No Pennsylvania bill sets a lot-size cap; the setting is a what-if. The split mechanism was tuned on one place, Houston (T5), six of its parameters come from that case, and its split-rate prior (lsc_sim_weight_value, lsc_sim_weight_density, lsc_sim_weight_land, lsc_sim_bandwidth, lsc_split_rate_z) pools published counts that include Houston; Pennsylvania's sewer limits and subdivision review are carried only as assumed shares."
+      bias: over
+      bias_reason: "Houston's market and its lack of zoning favour splits more than most Pennsylvania places; sewer limits slow splits more than a share shows."
+    depends_on: ["lot-size cap lever (E-079, D-114; tuned E-093, E-096, E-098)"]
+    files: ["model/src/lotSizeCap.ts", "assumptions/levers/lot_size_caps.yaml"]
+    build_wave: 1
+    bills:
+      - {state: KS, bill: "SB 418", clause: "New Sec. 3(a)(4) 3,000 sq ft minimum lot for homes under 2,500 sq ft", run_fully: "already", why: "Run today as variant ks_sb418 (the Kansas law run)."}
+
+  # ------------------------------------------------------------------------------------------------ 5
+  - id: setbacks
+    label: "Setbacks and lot coverage"
+    plain: "How far buildings must sit from lot lines and how much of the lot they may cover."
+    settings: {official: "local rules", values: ["local rules", "4 ft side and rear for ADUs (HB 2186, SB 1346)", "no side or rear setback for the ADU"], kind: discrete}
+    model_part:
+      stages: [site_inventory]
+      functions: ["model/src/lotFit.ts (new): T(setting), the smallest lot that holds the house and a detached ADU", "model/src/eligibility.ts: the fitted room share times g = S(T(setting)) / S(T(official))"]
+    model_change: true
+    geometry: >-
+      Lot: a rectangle of width w and depth r w (r = lot depth over width), area r w squared. House: a rectangle of
+      footprint H with depth over width q, so width sqrt(H / q) and depth q sqrt(H / q), set back F from the street and
+      s_h from each side line (the house's own setbacks, which no bill changes). ADU: a square of footprint A (side
+      sqrt(A)) in the rear yard, behind the house at separation e, at rear setback r_a and side setback s_a from the
+      nearer side line, with s_a also kept on the far side. The lot fits when w >= sqrt(H / q) + 2 s_h (house width),
+      w >= sqrt(A) + 2 s_a (ADU width) and r w >= F + q sqrt(H / q) + e + sqrt(A) + r_a (depth). T = r w_min squared,
+      w_min the largest of the three. The bills' 4 ft cap touches only s_a and r_a (HB 2186 6305(6), SB 1346 603.2(h));
+      F, s_h and e are unchanged. Evaluated at central values on 2026-11-10: house width binds (w_min 51.0 ft, T about
+      6,498 sq ft) under local rules, the bill setting and no ADU setback alike, so g = 1 at the bill setting. Across the
+      assumed ranges (triangular, 20,000 draws, seed 1) the house width binds in about 65% of draws, depth in about 35%
+      and ADU width in about 0.5%; the cap lowers T in about 35% of draws, those where depth binds.
+    change: "A factor on the fitted lot-room share (eligibility.ts roomShareCentral and its draws), not a refit: the room model and the truth counties of validation/eligible_lots_truth.json are untouched. g = 1 at the official setting. The California reference room share is held at its official value: California already caps ADU side and rear setbacks at 4 feet, so its calibration reflects 4-foot rules (statute text unreadable; stated, not verified). The room model's 5,000 sq ft definition is documentation only; no code reads a threshold. No effect is forced: where the house width binds, the cap changes nothing."
+    inputs:
+      - id: lot_area_bins_training
+        what: "Lot counts per acreage bin, training split only"
+        label: measured
+        source: "validation/eligible_lots_truth.json, counties with room_split = train (the lot-room training split; the locked D-057 test counties are left out), through pipeline/lot_size_cap_bins.py. Bin edges in acres: under 0.115 (the lowest bin's lower edge set at 1,000 sq ft for interpolation), 0.115 to 0.25, 0.25 to 1, 1 to 10, 10 or more (about 5,009, 10,890 and 43,560 sq ft at the first three edges)."
+        licence: "Parcel licences as recorded per county in pipeline/sources.yaml"
+        central: null
+        range: null
+        range_note: "Per density class; T values near 6,500 sq ft fall inside the 0.115 to 0.25 acre bin."
+        units: lots per bin
+        verified: true
+      - id: f4_within_bin_shape
+        what: "How lot areas spread inside a bin when S(T) is read between edges"
+        label: assumed
+        source: "Log-uniform between the bin's edges, as pipeline/lot_size_cap_bins.py already assumes; no source gives the shape."
+        licence: n/a
+        central: null
+        range: null
+        range_note: "A shape, not a number; alternative shapes are a sensitivity."
+        units: n/a
+        verified: false
+        label_assumption_driven: true
+      - id: f4_house_footprint_sqft
+        what: "Footprint of the existing house (H)"
+        label: assumed
+        source: "Judgment; no open table of existing-house footprints was read (SOC covers new homes only)."
+        licence: n/a
+        central: 1200
+        range: [800, 1800]
+        units: sq ft
+        verified: false
+        label_assumption_driven: true
+      - id: f4_house_aspect_ratio
+        what: "House depth over width (q)"
+        label: assumed
+        source: "Judgment"
+        licence: n/a
+        central: 1.25
+        range: [1.0, 2.0]
+        units: ratio
+        verified: false
+        label_assumption_driven: true
+      - id: f4_adu_footprint_sqft
+        what: "Footprint of the detached ADU (A)"
+        label: borrowed
+        source: "Contest ADU definition, at least 600 sq ft (assumptions/benchmarks.yaml adu_min_size_sqft), built on one floor; a two-floor ADU halves it"
+        licence: n/a
+        central: 600
+        range: [300, 600]
+        units: sq ft
+        verified: true
+      - id: f4_front_setback_ft
+        what: "Typical front setback (F)"
+        label: assumed
+        source: "Judgment; no statewide survey."
+        licence: n/a
+        central: 25
+        range: [15, 40]
+        units: feet
+        verified: false
+        label_assumption_driven: true
+      - id: f4_local_side_setback_ft
+        what: "Typical side setback, used for the house (s_h) and, under local rules, for the ADU (s_a)"
+        label: assumed
+        source: "Judgment; no statewide survey."
+        licence: n/a
+        central: 10
+        range: [5, 15]
+        units: feet
+        verified: false
+        label_assumption_driven: true
+      - id: f4_local_rear_setback_ft
+        what: "Typical rear setback for an accessory building under local rules (r_a)"
+        label: assumed
+        source: "Judgment; no statewide survey."
+        licence: n/a
+        central: 10
+        range: [4, 35]
+        units: feet
+        verified: false
+        label_assumption_driven: true
+      - id: f4_bill_setback_cap_ft
+        what: "Largest ADU side and rear setback a town may require under the bills"
+        label: borrowed
+        source: "HB 2186 6305(6) and SB 1346 603.2(h) (bills/sources): at most 4 feet for new ADUs; none for conversions"
+        licence: "Public bill text"
+        central: 4
+        range: [4, 4]
+        units: feet
+        verified: true
+      - id: f4_lot_depth_to_width
+        what: "Lot depth over width (r)"
+        label: assumed
+        source: "Judgment; parcel shapes are not in the model."
+        licence: n/a
+        central: 2.5
+        range: [1.5, 4.0]
+        units: ratio
+        verified: false
+        label_assumption_driven: true
+      - id: f4_building_separation_ft
+        what: "Distance kept between the house and a detached ADU (e)"
+        label: assumed
+        source: "Judgment; fire-separation code text not read here."
+        licence: n/a
+        central: 10
+        range: [6, 20]
+        units: feet
+        verified: false
+        label_assumption_driven: true
+    checks:
+      invariants:
+        - "'local rules' (official): g = 1, so every published figure is identical in value."
+        - "The bill setting at central values gives g = 1 exactly (house width binds, as evaluated on 2026-11-10); a build that gives another value fails."
+        - "Across draws g at the bill setting is >= 1, and > 1 only in draws where an ADU side or rear setback, through depth or ADU width, is the binding dimension."
+        - "Smaller ADU setbacks never lower g; g x room share never exceeds 1; lots with room never exceed eligible lots."
+        - "Regenerating validation/lot_size_cap_bins.json with the new thresholds leaves the 6,000, 10,000 and 20,000 sq ft values identical."
+        - "California's reference room share is unchanged in every setting."
+      published_comparison: "None available."
+      emulator: "Discrete: one full run per setting."
+    values_from: "Bill text, the contest definition, training-split parcel bins and judgment; not from any validation result."
+    user_settings: []
+    disclosure:
+      limit: "The bills' 4-foot cap on ADU side and rear setbacks opens a lot only where an ADU setback is the binding dimension; where the house's width and its own side setbacks bind, as at central values, the cap changes nothing. Smallest usable lot sizes come from assumed footprints, setbacks and lot shapes, and lot areas inside a size bin are assumed log-uniform. California's reference keeps its official room share."
+      bias: unknown
+      bias_reason: "Depends on the assumed lot shape: long, narrow lots make depth bind and the cap matter; wide lots make it irrelevant."
+    depends_on: ["max_stories (shared lot-fit function)", "eligibility lot room (D-046), not refit"]
+    files: ["model/src/lotFit.ts (new)", "model/src/eligibility.ts", "pipeline/lot_size_cap_bins.py", "assumptions/levers/lot_fit.yaml (new)"]
+    build_wave: 1
+    bills:
+      - {state: PA, bill: "HB 2186", clause: "6305(6) setbacks", run_fully: "modelled, with a limit", why: "The cap binds only on lots where the ADU's side or rear setback is the binding dimension. 6305(4) impervious cover stays not modeled (no ADU impervious-cover input)."}
+      - {state: PA, bill: "SB 1346", clause: "603.2(h) setbacks", run_fully: "modelled, with a limit", why: "As HB 2186."}
+      - {state: KS, bill: "SB 418", clause: "New Sec. 3(a)(4) reasonable setbacks; Sec. 5(c)", run_fully: partly, why: "No number in the text; local rules stay."}
+
+  # ------------------------------------------------------------------------------------------------ 6
+  - id: single_stair
+    label: "Single-stair buildings"
+    plain: "Small apartment buildings above three stories with one stairway."
+    settings: {official: "off (3 stories)", values: ["off", 4, 5, 6], kind: discrete, units: stories}
+    model_part:
+      stages: [builder_economics, site_inventory]
+      functions: ["model/src/singleStair.ts runSingleStair: channel A (cost, the headline per D-126); channel B (small lots) reported apart as 'possible additional effect, evidence limited'"]
+    model_change: true
+    change: "A Pennsylvania statewide variant row in SINGLE_STAIR_VARIANTS (model/src/singleStair.ts) at each story limit; no new mechanism."
+    inputs:
+      - id: single_stair_yaml
+        what: "Every parameter in assumptions/levers/single_stair.yaml"
+        label: borrowed
+        source: "assumptions/levers/single_stair.yaml: Pew (2025) stair and corridor cost 6% to 13% (sourced); Census SOC 10 to 29 unit share (measured); midrise share, story split, small-lot gain, ramp (judgment)"
+        licence: "Pew public report; Census public domain"
+        central: null
+        range: null
+        range_note: "Each parameter keeps its own distribution."
+        units: various
+        verified: true
+    checks:
+      invariants:
+        - "'off' (official): every published figure identical in value; the six existing variants identical in value."
+        - "Channel A at 4 <= 5 <= 6 stories in every county and draw; channel B never added to the headline."
+        - "Homes added never exceed the small-apartment flow times the largest uplift."
+      published_comparison: "None available: Pew's cost range is an input; no published output response was found."
+      emulator: "Discrete: one full run per setting."
+    values_from: "The existing lever file's sources; not from any validation result."
+    user_settings: []
+    disclosure:
+      limit: "Pennsylvania has no single-stair bill in the library; the setting is a what-if. The headline is the cost channel only (D-126); the small-lot channel is shown apart as a possible additional effect with limited evidence."
+      bias: unknown
+      bias_reason: "Fire review and lenders may slow uptake (high); small lots may add more (shown apart)."
+    depends_on: ["single-stair lever (E-086, D-122, D-126)", "max_stories (second-stair cost)"]
+    files: ["model/src/singleStair.ts", "assumptions/levers/single_stair.yaml"]
+    build_wave: 1
+    bills: []
+
+  # ------------------------------------------------------------------------------------------------ 7
+  - id: parking_per_home
+    label: "Parking per home (0, 0.5, 1 or 2)"
+    plain: "A cap on how many spaces a town may require per home."
+    settings: {official: 0, values: [0, 0.5, 1, 2], kind: discrete, units: spaces per home}
+    model_part:
+      stages: [builder_economics]
+      functions: ["model/src/parkingCap.ts (new): spaces saved per home", "model/src/benchmarks.ts runParkingBenchmark and runMissingMiddleBenchmark spacesPerHome (integrator wiring)"]
+    model_change: true
+    change: "Spaces saved per home = clamp(R minus max(c, R(1 minus s)), 0, R s), with R the spaces required today, s the share builders drop without a minimum and c the cap. At c = 0 this is today's R s."
+    inputs:
+      - id: parking_spaces_required_per_unit
+        what: "Spaces required per multi-home unit today (R)"
+        label: assumed
+        source: "assumptions/scenarios.yaml (judgment; consistent with K3 code reviews, 1.0 to 2.0)"
+        licence: n/a
+        central: 1.5
+        range: [1.0, 2.0]
+        units: spaces per home
+        verified: true
+      - id: parking_share_dropped
+        what: "Share of required spaces builders do not build without a minimum (s)"
+        label: borrowed
+        source: "Hess and Rehler 2021 (JAPA 87(3), Buffalo); Gabbe, Pierce and Clowers 2020 (Land Use Policy 91, Seattle); K3"
+        licence: "Published studies, figures cited"
+        central: 0.3
+        range: [0.21, 0.4]
+        units: share
+        verified: true
+      - id: parking_cost_per_space
+        what: "Cost per space"
+        label: borrowed
+        source: "K2 (Shoup 2014; Litman 2026; WGI 2024; Schwartz 2026; BAE 2024)"
+        licence: "Published studies, figures cited"
+        central: 10000
+        range: [5000, 52000]
+        units: USD per space
+        verified: true
+    checks:
+      invariants:
+        - "c = 0 (official): every published figure identical in value, including the HB 2185 market-parking run."
+        - "c >= R gives zero saving (current law)."
+        - "Output is non-increasing in c."
+        - "Spaces saved per home lie in [0, R s]."
+      published_comparison: "At c = 0, the implied share of spaces dropped against K3 (0.205 to 0.540, median 0.400, n 3) under the comparison rule. For 0 < c < R: none available (London's maximums, Guo and Ren 2013, are a different policy)."
+      emulator: "Discrete: one full run per setting."
+    values_from: "K2 and K3 studies and existing judgment; not from any validation result."
+    user_settings: []
+    disclosure:
+      limit: "A partial cap saves only the spaces between the cap and what builders would build anyway. One representative project per county and draw gives a kink where the cap meets builders' own choice."
+      bias: under
+      bias_reason: "Projects vary in the spaces they want; a cap near the typical choice still binds some of them."
+    depends_on: ["parking benchmark (D-026, D-086)", "HB 2185 market parking (D-093)"]
+    files: ["model/src/parkingCap.ts (new)", "assumptions/levers/parking_cap.yaml (new)", "model/src/benchmarks.ts (integrator)"]
+    build_wave: 1
+    bills:
+      - {state: PA, bill: "HB 2155", clause: "511 no minimum", run_fully: "already", why: "Setting 0."}
+      - {state: KS, bill: "SB 418", clause: "New Sec. 3(a)(2) single-car garages for homes under 2,500 sq ft", run_fully: partly, why: "Needs the cap to reach new one-home permits; the parking benchmark scales multi-home permits only."}
+
+  # ------------------------------------------------------------------------------------------------ 8
+  - id: fee_amount
+    label: "Fees per home before the cut"
+    plain: "The fee level the cut applies to."
+    settings: {official: 50000, values: [0, 10000, 25000, 50000, 75000, 100000], kind: continuous, units: USD per home}
+    model_part:
+      stages: [builder_economics]
+      functions: ["model/src/benchmarks.ts runFeeBenchmark (fee_baseline_per_unit_usd)"]
+    model_change: false
+    change: "A run-time pin (--set fee_baseline_per_unit_usd=X); assumptions/benchmarks.yaml keeps $50,000 (manual check M6). Grid rows only."
+    inputs:
+      - id: fee_baseline_per_unit_usd
+        what: "Fee level per home"
+        label: borrowed
+        source: "Contest definition, $50,000 (docs/CHALLENGE_SPEC.md); other settings are the user's"
+        licence: n/a
+        central: 50000
+        range: [0, 100000]
+        units: USD per home
+        verified: true
+      - id: fees_pooled
+        what: "Documented Pennsylvania fees, to mark the typical setting"
+        label: measured
+        source: "assumptions/fees_pooled.json (pipeline/fee_pool.py, E-101)"
+        licence: "as recorded in pipeline/sources.yaml and the fee sample"
+        central: null
+        range: null
+        range_note: "Per class prior and local towns."
+        units: USD per home
+        verified: true
+      - id: yield_dispersion
+        what: "Output response to a cost cut (with share_penciling_now)"
+        label: borrowed
+        source: "K1 (Topel and Rosen 1988 and others; D-106, D-113)"
+        licence: "Published studies"
+        central: null
+        range: null
+        range_note: "Existing distributions in assumptions/scenarios.yaml."
+        units: log spread
+        verified: true
+    checks:
+      invariants:
+        - "$50,000 (official): every published figure identical in value."
+        - "$0 gives zero increment."
+        - "Output is non-decreasing in the fee level at a fixed cut share."
+      published_comparison: "Implied output response per 1% cost cut at each grid setting against K1 short run (1.00 to 2.77, median 1.74, n 4) under the comparison rule."
+      emulator: "Continuous: full runs at $0, $10,000, $25,000, $50,000, $75,000 and $100,000; held-out full runs at $37,500, $62,500 and $87,500; both emulator thresholds apply."
+    values_from: "Contest definition, fee data and K1; not from any validation result."
+    user_settings: []
+    disclosure:
+      limit: "A higher fee level means a larger dollar cut at the same share. The response comes from the spread of project returns fitted across California counties; the full cut is assumed to reach builders."
+      bias: over
+      bias_reason: "Part of a fee cut may go to land sellers over time (K7: $0.16 to $1.00 per $1)."
+    depends_on: ["fee benchmark"]
+    files: ["app/scripts/lever-grid.ts (integrator)"]
+    build_wave: 1
+    bills:
+      - {state: PA, bill: "HB 2185", clause: "603(f) no park fees, limits on impact fees", run_fully: partly, why: "Needs a park-fee share of total fees; fees_pooled holds totals only."}
+
+  # ------------------------------------------------------------------------------------------------ 9
+  - id: reach_population
+    label: "Only towns above a population, or chosen counties"
+    plain: "Limit the policy to larger towns or to some counties."
+    settings: {official: "statewide", values: ["statewide", 5000, 10000, 20000, "HB 2185 tiers", "chosen counties"], kind: discrete, units: residents}
+    model_part:
+      stages: [reach]
+      functions: ["model/src/exclusions.ts reformReach (county subdivisions as well as places)", "HB 2185 tiers: model/src/benchmarks.ts runMissingMiddleBenchmark (integrator wiring: homes per project capped by each municipality's tier)"]
+    model_change: true
+    change: "ExcludedPlace takes 10-digit county-subdivision codes; a tier table gives each municipality its largest allowed building (2, 3 or 4 homes, or none). The 602(d) test is applied to whole municipalities: population and land area are summed over a municipality's county parts before the thresholds are compared, then the result applies to every part."
+    inputs:
+      - id: f4_municipal_population_2020
+        what: "Population of each municipality, as of the most recent decennial census (the census HB 2185 602(d) names)"
+        label: measured
+        source: "2020 Census, PL 94-171 table P1, county subdivisions (registered Census PL source family); whole municipalities are formed by summing their county parts"
+        licence: "Public domain (17 U.S.C. 105)"
+        status: "to be measured, not yet read"
+        central: null
+        range: null
+        range_note: "Exact census count once read."
+        units: residents
+        verified: false
+      - id: f4_municipal_land_area
+        what: "Land area of each municipality (the divisor HB 2185 602(d) names)"
+        label: measured
+        source: "Census 2020 Gazetteer, county subdivisions (pipeline/sources.yaml census_gazetteer_cousubs; read 2026-11-10): 2,572 Pennsylvania county-subdivision rows after the Lake Erie water row is dropped, 2,560 municipalities; the 12 municipalities in more than one county have their land summed across parts"
+        licence: "Public domain"
+        central: null
+        range: null
+        range_note: "Exact."
+        units: sq mi
+        verified: true
+      - id: f4_municipal_homes
+        what: "Single-family detached and all homes by municipality"
+        label: measured
+        source: "ACS 5-year B25024, county subdivisions, same release as the county table"
+        licence: "Public domain"
+        status: "to be measured, not yet read"
+        central: null
+        range: null
+        range_note: "ACS margins; small townships are noisy."
+        units: homes
+        verified: false
+      - id: f4_district_reading_share
+        what: "Under an alternative reading in which a zoning district's own density counts, the share of lots in non-qualifying municipalities that sit in qualifying districts"
+        label: assumed
+        source: "Judgment. The bill computes density as municipal population over municipal land area, so the primary reading needs no district data (share 0); the alternative reading is shown as a sensitivity."
+        licence: n/a
+        central: 0.0
+        range: [0.0, 0.5]
+        units: share
+        verified: false
+    checks:
+      invariants:
+        - "'statewide' (official): every published figure identical in value; the Philadelphia and Pittsburgh exclusion nests."
+        - "A threshold above the largest municipality gives zero."
+        - "Output is non-increasing in the population threshold."
+        - "Municipal homes sum to the county's ACS total within published rounding; municipal land areas sum to the county's Gazetteer land area."
+      published_comparison: "None needed (measured coverage); totals are checked against Census."
+      emulator: "Discrete thresholds: one full run each."
+    values_from: "Census counts and statute thresholds; not from any validation result."
+    user_settings: []
+    disclosure:
+      limit: "HB 2185's thresholds are applied with 2020 census population and Census land area by municipality, as the bill reads; if a zoning district's own density were meant instead, more lots would qualify (shown as a sensitivity up to half of the excluded lots)."
+      bias: under
+      bias_reason: "Only the alternative reading adds lots; the primary reading follows the bill's own formula."
+    depends_on: ["place exclusions (D-093)"]
+    files: ["model/src/exclusions.ts", "adapters/national/census_cousub_reach.py (new)", "pipeline/sources.yaml", "model/src/benchmarks.ts (integrator)"]
+    build_wave: 1
+    bills:
+      - {state: PA, bill: "HB 2185", clause: "602(d)(1) to (3) population and density thresholds", run_fully: "yes, with this lever", why: "All three clauses are not_modeled today."}
+
+  # ------------------------------------------------------------------------------------------------ 10
+  - id: tod_frequency
+    label: "Transit frequency that counts"
+    plain: "How often buses must run for a stop to count."
+    settings: {official: 15, values: ["rail only", 10, 15, 20, 30], kind: discrete, units: minutes peak headway}
+    model_part:
+      stages: [site_inventory]
+      functions: ["adapters/national/gtfs_frequent_stops.py (departures per two-hour peak), rebuilt from the cached feeds", "model/src/benchmarks.ts runTodBenchmark reads the rebuilt stop table unchanged"]
+    model_change: false
+    change: "Rebuild the stop table at each headway from the feeds already cached (no refetch). 'Rail only' is a separate labelled flag (for example --tod-stops rail), not --allow-rail-only-tod, which stays the D-247 fallback for a missing bus table. model/src unchanged; the flag is the integrator's."
+    inputs:
+      - id: gtfs_frequent_stops
+        what: "Bus and BRT stops with their peak departures"
+        label: measured
+        source: "FTA NTD GTFS weblinks and the feeds they name (D-239, D-241)"
+        licence: "Public domain (FTA requirement); restricted feeds skipped (D-272, D-278)"
+        central: null
+        range: null
+        range_note: "Scheduled service on one weekday."
+        units: stops
+        verified: true
+      - id: f4_headway_threshold
+        what: "Peak headway that makes a stop count"
+        label: borrowed
+        source: "California Public Resources Code 21155(b), 15 minutes (today's rule, D-239); other settings are the user's"
+        licence: "Public statute text"
+        central: 15
+        range: [10, 30]
+        units: minutes
+        verified: true
+      - id: tod_five_year_share_of_stock
+        what: "Added homes in five years as a share of station-area stock"
+        label: borrowed
+        source: "K10: Greenaway-McGrevy and Phillips 2023 (JUE 136); Kestelman 2025; Liao; Peng; Buchler and Lutz 2024"
+        licence: "Published studies"
+        central: 0.033
+        range: [0.0, 0.05]
+        units: share
+        verified: true
+    checks:
+      invariants:
+        - "15 minutes (official): stop table hash and every published figure identical in value."
+        - "A longer headway gives a superset of stops, so station-area homes and output never fall."
+        - "'Rail only' carries its own label and equals the run with no bus stops."
+        - "Station-area homes never exceed county homes."
+      published_comparison: "Implied five-year added homes as a share of station-area stock at each setting against K10 (0 to 4.5%, median 2.4%, n 5) under the comparison rule."
+      emulator: "Discrete: one full run per setting."
+    values_from: "GTFS counts, statute text and K10; not from any validation result."
+    user_settings: []
+    disclosure:
+      limit: "Looser frequency rules add bus stops whose areas take a rate measured mostly around rail and citywide upzonings; Los Angeles's bus-defined incentive areas showed no permitted-home effect."
+      bias: over
+      bias_reason: "Bus-only station areas likely respond less than the rail-based rate."
+    depends_on: ["TOD benchmark (D-050, D-053, D-239, D-247)"]
+    files: ["adapters/national/gtfs_frequent_stops.py", "cli/run.ts flag (integrator)"]
+    build_wave: 1
+    bills: []
+
+  # ------------------------------------------------------------------------------------------------ 11
+  - id: opt_out
+    label: "Local opt-out and the floor clause"
+    plain: "Whether towns may opt out, and the minimum they must still allow."
+    settings: {official: "no opt-out", values: ["no opt-out", "opt-out, no floor", "opt-out with a floor"], kind: discrete}
+    model_part:
+      stages: [reach]
+      functions: ["model/src/exclusions.ts reformReach (a per-draw opted-out share of each county's lots)", "model/src/benchmarks.ts (integrator wiring: floor credit on opted-out lots, the localLawShare pattern)"]
+    model_change: true
+    change: "Reach becomes a draw: a share of lots opts out, weighted toward towns whose current rules restrict the use; opted-out lots keep a floor credit."
+    inputs:
+      - id: f4_opt_out_share
+        what: "Share of single-family lots in towns that opt out"
+        label: assumed
+        source: "Judgment; also a user setting. The Connecticut record (Public Act 21-29) could not be located through the guard."
+        licence: n/a
+        central: 0.25
+        range: [0.0, 0.7]
+        units: share of lots
+        verified: false
+        label_assumption_driven: true
+      - id: f4_opt_out_restrictive_weight
+        what: "Odds that a town restricting the use today opts out, relative to others"
+        label: assumed
+        source: "Judgment; restrictive status measured for tracked towns (assumptions/local_implementation/42.json)"
+        licence: n/a
+        central: 2.0
+        range: [1.0, 4.0]
+        units: odds ratio
+        verified: false
+        label_assumption_driven: true
+      - id: f4_floor_credit
+        what: "Share of the reform's output an opted-out town still allows under the floor clause"
+        label: assumed
+        source: "Judgment; set from the floor text when a bill has one."
+        licence: n/a
+        central: 0.2
+        range: [0.0, 0.5]
+        units: share
+        verified: false
+        label_assumption_driven: true
+    checks:
+      invariants:
+        - "'no opt-out' (official): every published figure identical in value."
+        - "Opt-out share 0 equals 'no opt-out'; share 1 with floor 0 gives zero."
+        - "Output is non-increasing in the opt-out share and non-decreasing in the floor credit."
+        - "Excluded places are never counted twice."
+      published_comparison: "None available (the Connecticut record was not readable)."
+      emulator: "Discrete settings; the opt-out share is a user setting run as full runs at 0, 0.25, 0.5 and 0.7 with held-out runs at 0.125 and 0.375 under both emulator thresholds."
+    values_from: "Judgment and tracker counts; not from any validation result."
+    user_settings: [{id: f4_opt_out_share, range: [0.0, 0.7]}]
+    disclosure:
+      limit: "How many towns opt out, and which, is assumed and set by the user; the result moves almost one for one with that share."
+      bias: unknown
+      bias_reason: "If large suburban towns opt out first, the result runs high; if small towns do, low."
+    depends_on: ["reach_population (same file, built first)", "local ADU law (D-109)"]
+    files: ["model/src/exclusions.ts", "assumptions/levers/opt_out.yaml (new)", "model/src/benchmarks.ts (integrator)"]
+    build_wave: 2
+    bills: []
+    bills_note: "Kansas SB 418 New Sec. 2 is an opt-in third-party review (ac_ks_opt_in_share, approval-clock lever), not an opt-out; no library bill has an opt-out."
+
+  # ------------------------------------------------------------------------------------------------ 12
+  - id: by_right
+    label: "By right or a relief path"
+    plain: "Whether approval is automatic or needs a hearing, with approval odds."
+    settings: {official: "by right", values: ["by right", "hearing (special exception or conditional use)"], kind: discrete}
+    model_part:
+      stages: [builder_economics, uptake]
+      functions: ["model/src/approvalClock.ts clockEffect terms (carry cost of extra months; timing part of the risk premium)", "model/src/scenario.ts adoptionIncrement (approval odds and deterrence on eligible lots)"]
+    model_change: true
+    change: "A hearing path adds months and risk (the approval-clock terms in reverse) and passes only a share of applications; some owners never apply."
+    inputs:
+      - id: f4_relief_approval_odds
+        what: "Share of hearing applications approved"
+        label: assumed
+        source: "Judgment; also a user setting. No Pennsylvania hearing board data were read."
+        licence: n/a
+        central: 0.8
+        range: [0.5, 0.95]
+        units: share
+        verified: false
+        label_assumption_driven: true
+      - id: f4_relief_extra_months
+        what: "Months a hearing adds before a permit"
+        label: assumed
+        source: "Judgment. The candidate study (Manville, Monkkonen, Gray and Phillips 2023) could not be read through the guard."
+        licence: n/a
+        central: 3
+        range: [1, 9]
+        units: months
+        verified: false
+        label_assumption_driven: true
+      - id: f4_relief_deterrence
+        what: "Share of would-be projects never proposed because a hearing is required"
+        label: assumed
+        source: "Judgment; no published estimate read."
+        licence: n/a
+        central: 0.2
+        range: [0.0, 0.5]
+        units: share
+        verified: false
+        label_assumption_driven: true
+      - id: ac_permit_risk_share
+        what: "Part of the small builder's risk premium due to approval timing"
+        label: assumed
+        source: "assumptions/levers/approval_clocks.yaml (judgment)"
+        licence: n/a
+        central: 0.075
+        range: [0.0, 0.15]
+        units: share of premium
+        verified: true
+    checks:
+      invariants:
+        - "'by right' (official): every published figure identical in value."
+        - "'hearing' <= 'by right' in every county, year and draw."
+        - "Odds 1, extra months 0 and deterrence 0 give exactly the by-right figures."
+        - "The approval-clock bounds hold (cost ratio >= 1; premium cut <= the timing part)."
+      published_comparison: "None available (the candidate study was not readable)."
+      emulator: "Discrete settings; the approval odds are a user setting run as full runs at 0.5, 0.7, 0.8 and 0.95 with held-out runs at 0.6 and 0.875 under both emulator thresholds."
+    values_from: "Judgment and the approval-clock lever's existing parameters; not from any validation result."
+    user_settings: [{id: f4_relief_approval_odds, range: [0.5, 0.95]}]
+    disclosure:
+      limit: "Approval odds (set by the user), delay and the share of owners a hearing deters are assumptions; no Pennsylvania hearing data were read."
+      bias: unknown
+      bias_reason: "A lenient hearing board makes the gap small; a hostile one makes it larger."
+    depends_on: ["approval-clock lever (E-080, D-116)", "design_standards (shared time and risk terms)"]
+    files: ["model/src/approvalClock.ts", "model/src/scenario.ts", "assumptions/levers/approval_process.yaml (new)"]
+    build_wave: 1
+    bills:
+      - {state: PA, bill: "HB 2186, SB 1346, HB 2185", clause: "by right / ministerial / administrative approval", run_fully: "already", why: "Official setting; the lever shows the clause's own effect."}
+      - {state: KS, bill: "SB 418", clause: "New Sec. 1(c)(1) by-right approval of conforming developments", run_fully: partly, why: "Needs the share of Kansas approvals that are discretionary today (assumed)."}
+
+  # ------------------------------------------------------------------------------------------------ 13
+  - id: design_standards
+    label: "Objective design standards"
+    plain: "Clear, written design rules instead of case-by-case review."
+    settings: {official: "objective standards (no premium)", values: ["objective standards (no premium)", "local case-by-case review"], kind: discrete}
+    official_note: "Official = objective standards with no premium: the published runs carry no design cost, which matches HB 2186 6305(7) and HB 2185 602(a). SB 1346 has no design clause; its official run also carries none."
+    model_part:
+      stages: [builder_economics]
+      functions: ["model/src/proforma.ts CostTerms (a design cost premium)", "model/src/approvalClock.ts terms (review time and risk, shared with by_right)"]
+    model_change: true
+    change: "'Local case-by-case review' adds a cost premium and part of the hearing path's time and risk on lots in towns with such review."
+    inputs:
+      - id: f4_design_cost_premium
+        what: "Hard-cost premium from case-by-case design requirements"
+        label: assumed
+        source: "Judgment; also a user setting. No convertible published estimate found."
+        licence: n/a
+        central: 0.02
+        range: [0.0, 0.08]
+        units: share of hard cost
+        verified: false
+        label_assumption_driven: true
+      - id: f4_design_review_share
+        what: "Share of lots in towns with case-by-case design review for these homes"
+        label: assumed
+        source: "Judgment by density class; the tracker does not record design review."
+        licence: n/a
+        central: 0.3
+        range: [0.05, 0.7]
+        units: share of lots
+        verified: false
+        label_assumption_driven: true
+      - id: f4_design_time_share
+        what: "Share of by_right's extra time and risk caused by design review"
+        label: assumed
+        source: "Judgment"
+        licence: n/a
+        central: 0.3
+        range: [0.0, 0.6]
+        units: share
+        verified: false
+        label_assumption_driven: true
+    checks:
+      invariants:
+        - "'objective standards' (official): every published figure identical in value."
+        - "'local review' <= official in every county and draw."
+        - "Premium 0 and time share 0 make the two settings equal."
+        - "Output is non-increasing in the premium."
+      published_comparison: "None available."
+      emulator: "Discrete settings; the premium is a user setting run as full runs at 0, 0.02, 0.05 and 0.08 with a held-out run at 0.035 under both emulator thresholds."
+    values_from: "Judgment only; not from any validation result."
+    user_settings: [{id: f4_design_cost_premium, range: [0.0, 0.08]}]
+    disclosure:
+      limit: "The cost (set by the user) and delay of case-by-case design review are assumptions; no study measuring them was read. This is the lever with the least evidence."
+      bias: unknown
+      bias_reason: "No evidence on size; the range is wide on purpose."
+    depends_on: ["by_right (shared terms)"]
+    files: ["model/src/proforma.ts", "model/src/approvalClock.ts", "assumptions/levers/approval_process.yaml (new)"]
+    build_wave: 1
+    bills:
+      - {state: PA, bill: "HB 2186", clause: "6305(7) design no stricter than the house", run_fully: "yes, with this lever", why: "The clause's own effect becomes visible (official = objective)."}
+      - {state: PA, bill: "HB 2185", clause: "602(a) objective standards, regulatory parity", run_fully: "yes, with this lever and lot-fit", why: "Parity is assumed today."}
+      - {state: KS, bill: "SB 418", clause: "New Sec. 3(a)(3) one side of architectural finish", run_fully: partly, why: "Needs a finish cost share for one-home permits."}
+
+indiana_note: >-
+  No Indiana bill text is in the repository, the statute register or bills/definitions; Indiana runs today are the
+  benchmark scenarios only. No Indiana bill is listed for any lever until its text is read through the registered fetch
+  path (pipeline/source_access.py) and recorded in the statute register.

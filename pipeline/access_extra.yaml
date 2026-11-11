@@ -76,9 +76,19 @@ hosts:
     used_by: "D-363 phase 2 (pipeline/parcel_truth_files.py): NYC truth count query on the original NYC Open Data PLUTO dataset (64uk-42ks)"
     terms_basis: "NYC Open Data FAQ: 'There are no restrictions on the use of Open Data.' (www.nyc.gov/opendata/get-started/FAQs, read 2026-11-08); robots checked by the guard (unavailable on 2026-11-08, URLError; no read until it answers)"
 
+  # D-373 (2026-11-10): F4 lever evidence register. These rows were written after the Seattle reads, which were cleared at
+  # fetch time by a direct register_gated call; from now on F4 work fetches only hosts recorded here first.
+  - host: seattle.gov
+    used_by: "levers/f4/levers_f4.yaml adu_per_lot (City of Seattle OPCD, 2024 ADU Annual Report, Exhibits 4 and 5; read 2026-11-10)"
+    terms_basis: "City of Seattle public report; the City's Terms of Use page (www.seattle.gov/terms-of-use, read 2026-11-10 under a direct register_gated basis, robots checked by the guard) covers posted comments, translation and links and restricts no reading or reuse of public documents; robots checked by the guard"
+  - host: www.seattle.gov
+    used_by: "D-373: the City of Seattle Terms of Use page itself (terms reading only)"
+    terms_basis: "as seattle.gov above"
+
 # Per-dataset terms rows (Part C parcel coverage audit, D-290 decision 3, approved D-297). Config only: the guard
 # reads the hosts list above, never this list, so a dataset row does not clear a host and a host basis does not
 # clear a dataset. Quotes are 15 words or fewer; staff names, emails and phone numbers on the pages are never copied.
+
 datasets:
   - dataset: PA-parcels-montgomery
     county_geoid: "42091"
