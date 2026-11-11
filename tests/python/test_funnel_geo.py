@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import os
 import re
 import subprocess
@@ -221,6 +222,39 @@ class Collector:
         return self
 
 
+def _u5c_bands(base) -> list[tuple[str, float, float, float]]:
+    """Per county: the 10th and 90th percentiles of the base method's validated ratio to ACS detached homes, and the
+    county's P50 lot base over ACS detached homes. Ordinary counties (national estimate or parcel count): exp(shift +
+    sqrt(variance) z + w), Pennsylvania's E-119 pooled shift and variance and the class's within-state errors
+    (validation/eligible_lots_validation.json, as parta/l0.ts and cli/run.ts read them); rowhouse-dominant and dense-core
+    counties: the special-case factor's uniform range (assumptions/eligibility.yaml)."""
+    import random
+
+    import yaml
+    val = json.loads((ROOT / "validation/eligible_lots_validation.json").read_text())["lot_count"]["state_pooling"]
+    own = next((x for x in val["states"].values() if x["fips"] == "42"), None)
+    shift = own["shift"] if own else 0.0
+    var = own["variance"] if own else val["between_state_variance"]
+    within = defaultdict(list)
+    for e in val["within_errors"]:
+        within[e["class"]].append(e["error"])
+    rnd = random.Random(20261110)
+    band = {}
+    for cls, ws in within.items():
+        xs = sorted(math.exp(shift + math.sqrt(var) * rnd.gauss(0, 1) + rnd.choice(ws)) for _ in range(100_000))
+        band[cls] = (xs[int(0.1 * len(xs))], xs[int(0.9 * len(xs))])
+    elig = yaml.safe_load((ROOT / "assumptions/eligibility.yaml").read_text())
+    sp = next(q for q in elig["parameters"] if q["id"] == "eligible_special_case_factor")["distribution"]
+    out = []
+    for c, v in sorted(base.l0["counties"].items()):
+        s = sorted(v["l0"])
+        h = (len(s) - 1) * 0.5
+        p50 = s[math.floor(h)] + (h - math.floor(h)) * (s[min(math.floor(h) + 1, len(s) - 1)] - s[math.floor(h)])
+        lo, hi = ((sp["min"] + 0.1 * (sp["max"] - sp["min"]), sp["min"] + 0.9 * (sp["max"] - sp["min"])) if "rowhouse" in v["basis"] else band[v["density_class"]])
+        out.append((c, lo, hi, p50 / v["acs_detached"]))
+    return out
+
+
 def _run_all_checks() -> dict[str, list]:
     """Every build check, in one process; returns violations by check (empty lists pass)."""
     from pipeline import funnel_geo
@@ -228,13 +262,24 @@ def _run_all_checks() -> dict[str, list]:
     v: dict[str, list] = defaultdict(list)
     base = funnel_geo.Base()
     likely = funnel_geo.likely_county_draws(base) if (funnel_geo.RUNS_DIR / "hb2186/ledger/typical.json").exists() else None
+    # the lot base per area: every municipality reached (lots do not depend on the bill there)
+    lot_base: dict = {}
+
+    def base_hook(ev):
+        if ev["bill"] == "HB 2186":
+            lot_base[(ev["kind"], ev["id"])] = (ev["whole"] if ev["kind"] == "municipality" else ev["metrics"])["u_lots"]
+    funnel_geo.compute(base, funnel_geo.OFFICIAL, reading="all", on_area=base_hook)
     # official settings, both readings (U2, U4, U5, F1) and the municipal likely-built rule
     for reading in ("run", "alternative"):
         col = Collector()
         lb_sum: dict = {}
 
-        def hook(ev, col=col, lb_sum=lb_sum):
+        def hook(ev, col=col, lb_sum=lb_sum, reading=reading):
             col(ev)
+            u = (ev["whole"] if ev["kind"] == "municipality" else ev["metrics"])["u_lots"]
+            lb = lot_base.get((ev["kind"], ev["id"]))
+            if lb is None or (u - lb).max() > TOL:
+                v[f"U5b Unlocked above the lot base [{reading}]"].append(f"{ev['kind']} {ev['id']} {ev['bill']}")
             if ev["kind"] == "municipality" and "likely_built" in ev["whole"]:
                 k = (ev["bill"], ev["id"][:5])
                 lb_sum[k] = ev["whole"]["likely_built"] if k not in lb_sum else lb_sum[k] + ev["whole"]["likely_built"]
@@ -255,6 +300,10 @@ def _run_all_checks() -> dict[str, list]:
                         got = lb_sum.get((bill, c))
                         if got is None or Collector.differ(got, lb, 1e-6):
                             v["likely built shared parts to county"].append(f"{bill} {c}")
+    # U5c: each county's P50 lot base within the base method's own validated error band around ACS detached homes
+    for c, lo, hi, ratio in _u5c_bands(base):
+        if not (lo <= ratio <= hi):
+            v["U5c county P50 outside the method band"].append(f"{c} {ratio:.3f} not in [{lo:.3f}, {hi:.3f}]")
     # U3: every municipality reached, county parts add to the run's eligible lots draw by draw
     col = Collector()
     funnel_geo.compute(base, funnel_geo.OFFICIAL, reading="all", on_area=col, levels=("municipality", "county"))
@@ -326,9 +375,25 @@ def test_u4_not_reached_is_zero_and_labelled(checks):
 
 
 @needs_inputs
-@pytest.mark.xfail(strict=True, reason="U5 failed as written (D-391): the run's eligible-lot base (D-042, D-046) puts P90 above ACS detached homes plus their 90% margin in most counties and the districts and municipalities inside them; the base is not re-tuned here, and the bound is not changed after its result was seen")
-def test_u5_ranges_ordered_and_within_acs_plus_margin(checks):
-    assert _bad(checks, "U5") == {}
+@pytest.mark.xfail(strict=True, reason="U5 as written, kept on the record (D-391): it failed (P90 above ACS detached homes plus their 90% margin in 58 of 67 counties for HB 2186) because it compared the lot base's method-error range with ACS's sampling margin; replaced by U5a to U5c (coordinator ruling)")
+def test_u5_as_written_within_acs_plus_margin(checks):
+    assert _bad(checks, "U5 above ACS") == {}
+
+
+@needs_inputs
+def test_u5a_ranges_ordered(checks):
+    assert _bad(checks, "U5 order") == {} and _bad(checks, "U5 negative") == {}
+
+
+@needs_inputs
+def test_u5b_unlocked_never_above_the_lot_base_in_any_draw_or_area(checks):
+    assert _bad(checks, "U5b") == {}
+
+
+@needs_inputs
+@pytest.mark.xfail(strict=True, reason="U5c failed when first run (D-391): 2 of the 4 parcel-count counties (a measured count over k, no range) lie below the band; the 62 national-estimate and 1 special-case counties are inside; awaiting the coordinator's ruling")
+def test_u5c_county_median_within_the_base_methods_validated_band(checks):
+    assert _bad(checks, "U5c") == {}
 
 
 @needs_inputs

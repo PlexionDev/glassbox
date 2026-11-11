@@ -574,6 +574,7 @@ SCHEMA_VERSION = "f5-funnel-geo-1"
 LEDGER_SCENARIO = {"HB 2186": "adu_all", "SB 1346": "adu_all", "HB 2185": "middle"}
 RUNS_DIR = OUT_DIR / "runs"
 SHARED_LABEL = "shared from the county by homes that fit"
+LOTS_NOTE = "estimated from Census detached homes and county parcel records; the range reflects how well Census counts match parcel records (about 4% typical error)"
 WHY_NOT = {"q7": "HB 2186 and SB 1346 do not require a sewer connection test for an accessory dwelling unit here: lots without public sewer are counted and kept (Part A decision 5)"}
 
 
@@ -676,7 +677,7 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
                 row["applies"] = False
                 row["why_not_applied"] = WHY_NOT["q7"]
             steps[st] = row
-        out["unlocked"] = lh(r["unlocked"], src_base)
+        out["unlocked"] = lh(r["unlocked"], f"{src_base}; lots {LOTS_NOTE}")
         out["fits"] = {**lh(r["fits"], src_base), "steps": steps}
         out["likely_built"] = likely(level, aid, bill, r)
         if status == "uncertain":
