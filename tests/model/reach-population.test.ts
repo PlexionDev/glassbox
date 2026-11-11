@@ -159,3 +159,10 @@ test("bad input is refused: a part code outside its county, a part listed twice,
   assert.throws(() => reformReach([{ ...p, place: "4200361000", county: "42003" }, { ...p, place: "4200302928", county: "42003", countySfDetached: 11 }]), /different county totals/);
   assert.throws(() => wholeMunicipalities([...parts, parts[0]!]), /listed twice/);
 });
+
+test("alreadyExcluded must name a Pennsylvania county-subdivision municipality; anything else is refused", () => {
+  assert.doesNotThrow(() => reachExclusions(parts, counties, { minPopulation: 5000 }, ["4260000", "4261000"]));
+  for (const bad of ["4299999", "3651000", "426100", "4200361000"]) {
+    assert.throws(() => reachExclusions(parts, counties, { minPopulation: 5000 }, [bad]), /not a municipality/, bad);
+  }
+});

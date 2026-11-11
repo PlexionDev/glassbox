@@ -186,7 +186,7 @@ Each section gives (1) what it changes and where, (2) inputs, (3) checks, (4) di
 | `parking_cost_per_space` | borrowed | K2 studies | 10000 | 5000 to 52000 |
 
 3. **Checks.** c = 0 is official (figures identical, the HB 2185 market-parking run included). c ≥ R gives zero. Non-increasing in c. Spaces saved lie in [0, R s]. **Published comparison:** at c = 0, the implied share dropped against K3 (0.205 to 0.540, median 0.400, n 3) under the comparison rule; for partial caps none available. **Error bar:** one full run per setting.
-4. **Disclosure.** "A partial cap saves only the spaces between the cap and what builders would build anyway. One representative project per county and draw gives a kink where the cap meets builders' own choice." **Bias: low.**
+4. **Disclosure.** "A partial cap saves only the spaces between the cap and what builders would build anyway. One representative project per county and draw gives a kink where the cap meets builders' own choice." **Bias: under.**
 5. **Dependencies.** Parking benchmark; D-093. Wave 1, group G.
 
 ### 4.8 fee_amount: fees per home before the cut
@@ -217,7 +217,7 @@ Each section gives (1) what it changes and where, (2) inputs, (3) checks, (4) di
 | `f4_district_reading_share` | assumed | Alternative reading in which a district's own density counts (sensitivity only) | 0 | 0 to 0.5 |
 
 3. **Checks.** "Statewide" is official; the Philadelphia and Pittsburgh exclusion nests. A threshold above the largest municipality gives zero. Non-increasing in the threshold. Municipal homes and land areas sum to the county totals. **Published comparison:** none needed. **Error bar:** one full run per threshold.
-4. **Disclosure.** "HB 2185's thresholds are applied with 2020 census population and Census land area by municipality, as the bill reads; if a zoning district's own density were meant instead, more lots would qualify (shown as a sensitivity up to half of the excluded lots)." **Bias: low** (only the alternative reading adds lots).
+4. **Disclosure.** "HB 2185's thresholds are applied with 2020 census population and Census land area by municipality, as the bill reads; if a zoning district's own density were meant instead, more lots would qualify (shown as a sensitivity up to half of the excluded lots)." **Bias: under** (only the alternative reading adds lots).
 5. **Dependencies.** D-093. Wave 1, group D.
 
 ### 4.10 tod_frequency: transit frequency that counts

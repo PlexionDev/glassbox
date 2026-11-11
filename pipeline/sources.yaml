@@ -1766,7 +1766,9 @@ sources:
       Pennsylvania) are dropped. A municipality is the state code plus the 5-digit county subdivision code; its parts in
       different counties are summed before HB 2185's population and density tests, and the result applies to every
       part. Checked at build: the parts' population and land equal each county's 2020 PL 94-171 totals (POP100,
-      AREALAND); the parts' homes equal the county's B25024 totals.
+      AREALAND); the parts' homes equal the county's B25024 totals. A block to county subdivision map (summary level
+      750 GEOCODE and COUSUB) is built offline from the same zip for the district allocation; the blocks' population
+      by county subdivision equals the table's.
     limitations: >-
       2020 boundaries. ACS homes are survey estimates; small townships carry wide margins. The density test uses whole
       municipal land, as section 602(d) reads; a zoning district's own density is not available.

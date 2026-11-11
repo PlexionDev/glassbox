@@ -25,6 +25,13 @@ Note:   A municipality is the state code plus the 5-digit county subdivision cod
         one county has one row per county part with the same `muni`. Geographic headers are decoded as latin-1.
 Source: https://www2.census.gov/ (U.S. Census Bureau; public domain, 17 U.S.C. 105).
 Run:    python -m adapters.national.census_cousub_reach freeze   (network, through pipeline.http and the source guard)
+        python -m adapters.national.census_cousub_reach blocks   (offline: the block to county subdivision map, below)
+Blocks: `blocks` writes data/frozen/census_cousub_reach/block_cousub_<st>.parquet (block, cousub) from the PL 94-171 zip
+        already fetched (its SHA-256 must equal PL_SHA256, the archived file; no new fetch). Summary level 750 records
+        carry the block (GEOCODE) and its county subdivision (COUSUB). Checked: the blocks' population summed by county
+        subdivision equals pop_2020 of every row of the frozen county-subdivision table, and every block of the state
+        is listed once. The district allocation (cli/district-increments.ts placeSplitShares, D-381) uses it to leave
+        districts inside excluded municipalities out.
 """
 
 from __future__ import annotations
@@ -50,6 +57,8 @@ SQ_M_PER_SQ_MI = 2589988.110336  # 1 international mile = 1,609.344 m
 GEO_FIELDS = 97
 G_SUMLEV, G_GEOCOMP, G_LOGRECNO, G_GEOCODE = 2, 4, 7, 9
 G_AREALAND, G_NAME, G_POP100 = 84, 87, 90
+G_COUSUB = 17
+PL_SHA256 = {"PA": "2d33a7dab29c8dd5692bbde203d253e06eebbc44fcbaa96b1caa958d454026ae"}  # read 2026-11-10 (D-381)
 
 FROZEN_DIR = Path(__file__).resolve().parents[2] / "data/frozen/census_cousub_reach"
 
@@ -216,6 +225,42 @@ def freeze(raw_dir: Path, source: dict, out_dir: Path = FROZEN_DIR) -> dict:
             "multi_county_municipalities": parts.group_by("muni").len().filter(pl.col("len") > 1).height}
 
 
+def freeze_blocks(raw_dir: Path, source: dict, out_dir: Path = FROZEN_DIR) -> dict:
+    """Block to county subdivision map from the fetched PL 94-171 zip (no network), checked against the frozen table."""
+    from pipeline.http import sha256_of
+
+    out = []
+    for st in _states(source):
+        z_path = raw_dir / f"{st.lower()}2020.pl.zip"
+        if sha256_of(z_path) != PL_SHA256[st]:
+            raise ValueError(f"{z_path}: SHA-256 differs from the file read on 2026-11-10; refusing to build from other bytes")
+        blocks, cousubs, pops = [], [], []
+        with zipfile.ZipFile(z_path) as z, io.TextIOWrapper(z.open(f"{st.lower()}geo2020.pl"), encoding="latin-1", newline="") as f:
+            for line in f:
+                p = line.rstrip("\r\n").split("|")
+                if len(p) != GEO_FIELDS:
+                    raise ValueError(f"{z_path.name}: geographic header has {len(p)} fields, expected {GEO_FIELDS}")
+                if p[G_SUMLEV] == "750":
+                    blocks.append(p[G_GEOCODE])
+                    cousubs.append(p[G_COUSUB])
+                    pops.append(int(p[G_POP100]))
+        df = pl.DataFrame({"block": blocks, "cousub": cousubs, "pop": pops}).sort("block")
+        if df["block"].is_duplicated().any() or (df["block"].str.len_chars() != 15).any() or (df["cousub"].str.len_chars() != 5).any():
+            raise ValueError(f"{st}: block records malformed or duplicated")
+        frozen = pl.read_csv(out_dir / f"cousub_reach_{st.lower()}.csv", infer_schema=False).with_columns(pl.col("pop_2020").cast(pl.Int64))
+        sums = df.group_by(geoid=pl.col("block").str.slice(0, 5) + pl.col("cousub")).agg(pl.col("pop").sum())
+        chk = frozen.join(sums, on="geoid", how="left")
+        if chk["pop"].null_count() or (chk["pop"] != chk["pop_2020"]).any():
+            raise ValueError(f"{st}: block population by county subdivision differs from the frozen table")
+        if sums.join(frozen, on="geoid", how="anti").filter(pl.col("pop") > 0).height:
+            raise ValueError(f"{st}: blocks with residents lie in a county subdivision missing from the frozen table")
+        path = out_dir / f"block_cousub_{st.lower()}.parquet"
+        df.select("block", "cousub").write_parquet(path, compression="snappy")  # snappy: readable by hyparquet
+        out.append({"file": str(path.relative_to(out_dir.parents[2])), "rows": df.height, "bytes": path.stat().st_size,
+                    "sha256": sha256_of(path)})
+    return {"tables": out}
+
+
 def main() -> int:
     import json
 
@@ -223,10 +268,11 @@ def main() -> int:
 
     root = Path(__file__).resolve().parents[2]
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["freeze"])
-    ap.parse_args()
+    ap.add_argument("command", choices=["freeze", "blocks"])
+    cmd = ap.parse_args().command
     source = next(s for s in yaml.safe_load((root / "pipeline/sources.yaml").read_text())["sources"] if s["id"] == SOURCE_ID)
-    print(json.dumps(freeze(root / "data/raw" / SOURCE_ID, source), indent=1))
+    run = freeze if cmd == "freeze" else freeze_blocks
+    print(json.dumps(run(root / "data/raw" / SOURCE_ID, source), indent=1))
     return 0
 
 

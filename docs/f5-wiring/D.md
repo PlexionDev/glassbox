@@ -10,6 +10,8 @@ Decision D-381. Spec: docs/F4-LEVER-DESIGN.md section 4.9 and levers/f4/levers_f
   - `reformReach(excluded)` accepts 10-digit county-subdivision codes as `place` (first 5 digits must equal `county`), and sums a county's excluded counts before one division. With one place per county this is bit-for-bit the previous arithmetic (tested on the SB 1346 pair); parts that make up a whole county give exactly 0.
   - `reachExclusions(parts, counties, setting, alreadyExcluded)` returns `ExcludedPlace[]` for the county parts a setting does not reach. `setting` is `"statewide"` (returns `[]`), `{ minPopulation }`, `{ hb2185Homes: 2 | 3 | 4, districtShare? }` or `{ counties: [...] }`. Parts of a municipality already excluded as a 7-digit place are skipped, so the SB 1346 exclusion nests.
   - `hb2185MaxHomes(parts)`, `wholeMunicipalities(parts)`, `municipality(geoid)`, `HB2185_TIERS` (equal to `bills/definitions/hb2185.json` threshold values; tested).
+  - `reachExclusions` throws when `alreadyExcluded` holds a code that is not a municipality of the given county subdivisions (a CDP or another state's place cannot be nested).
+- **District allocation** (`cli/district-increments.ts`, not integrator-owned, edited by D): `placeSplitShares(dir, exclude, blockCousubFile?)` accepts 10-digit county-subdivision codes as `place`. It then reads `data/frozen/census_cousub_reach/block_cousub_pa.parquet` (2020 block to county subdivision, built offline from the archived `pa2020.pl.zip`, SHA-256 checked against `data/frozen/manifest.json`) and puts a block inside the exclusion when its county subdivision is excluded. With 7-digit places only, the map is never read and the shares are deep-equal to the previous code's.
 
 ## Exact call (cli/run.ts, inside the existing municipal-exclusions block near the `reformReach(EXCLUDE.map(...))` call)
 
@@ -24,6 +26,15 @@ const reachRows = reachExclusions(parts, countyHomes, REACH_SETTING, EXCLUDE.map
 const reach = reformReach([...placeRows, ...reachRows]);
 for (const c of contexts) { const r = reach.get(c.geoid); if (r) c.reformReach = { lots: r.lots, units: r.units }; }
 ```
+
+**District split.** Pass the same county-subdivision rows to the district allocation, so districts inside excluded municipalities get no share (the call at `cli/run.ts` `placeSplitShares(DATA, [...EXCLUDE, ...reached])`):
+
+```ts
+const reachForDistricts = reachRows.map((e) => ({ place: e.place, county: e.county })); // 10-digit codes
+const { outside, inside } = await placeSplitShares(DATA, [...EXCLUDE, ...reachForDistricts, ...reached]);
+```
+
+For `hb2185` with a district share above 0, the excluded parts are only partly out: the district split should use the 0-share rows for `outside` and scale by reach as the D-229 split does; state this in the run's allocation note.
 
 When `REACH_SETTING` is `"statewide"` and no `--exclude-places` is given, skip the block entirely (as today), so no run file gains a field.
 
@@ -59,4 +70,5 @@ Run IDs and the model code hash change (exclusions.ts changed); values do not.
 3. Counties and districts sum to the state in every run; same seed gives identical results; P10 ≤ P50 ≤ P90.
 4. With `--exclude-places` added to any setting, each county's reach is at most the place-only reach (nesting), and the run does not throw "larger than its county".
 5. `hb2185` at district share 0.5: each county's excluded lot share is half that at 0.
-6. The on-screen disclosure from the register (`reach_population.disclosure.limit`), bias "under".
+6. District allocation: with `--reach-population 20000`, every district whose 2020 populated blocks all lie in municipalities under 20,000 shows 0 homes for every scenario the reach applies to (`checks.districts_not_reached` lists it), districts still sum to the state draw by draw, and with only `--exclude-places 4260000:42101,4261000:42003` the district file is identical in value to today's.
+7. The on-screen disclosure from the register (`reach_population.disclosure.limit`), bias "under".

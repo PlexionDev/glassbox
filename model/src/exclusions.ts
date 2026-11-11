@@ -164,7 +164,9 @@ export function hb2185MaxHomes(parts: MunicipalPart[]): Map<string, 0 | 2 | 3 | 
 
 /** The county parts a setting does not reach, as ExcludedPlace rows for reformReach. `alreadyExcluded` are the
  *  7-digit places a run already excludes (e.g. SB 1346's Philadelphia and Pittsburgh): a part of the same
- *  municipality is left out of the result so the two exclusions nest instead of counting it twice. */
+ *  municipality is left out of the result so the two exclusions nest instead of counting it twice. Each must be a
+ *  municipality of `parts` (in Pennsylvania a city, borough or town's place code is its county subdivision code); any
+ *  other code is refused, since nesting could not be checked. */
 export function reachExclusions(parts: MunicipalPart[], counties: CountyHomes, setting: ReachSetting, alreadyExcluded: string[] = []): ExcludedPlace[] {
   if (setting === "statewide") return [];
   const whole = wholeMunicipalities(parts);
@@ -176,6 +178,9 @@ export function reachExclusions(parts: MunicipalPart[], counties: CountyHomes, s
   if (!(district >= 0 && district <= 1)) throw new Error("reach: districtShare must lie in [0, 1]");
   if (chosen) for (const c of chosen) if (!/^\d{5}$/.test(c)) throw new Error(`reach: chosen county ${c} is not a 5-digit code`);
   const skip = new Set(alreadyExcluded);
+  for (const a of skip) {
+    if (!whole.has(a)) throw new Error(`reach: already-excluded place ${a} is not a municipality (state + county subdivision code) of the given county subdivisions, so the two exclusions cannot nest`);
+  }
   const out: ExcludedPlace[] = [];
   for (const p of parts) {
     const muni = municipality(p.geoid);

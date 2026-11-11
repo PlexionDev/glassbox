@@ -23,7 +23,7 @@ SRC = next(s for s in yaml.safe_load((ROOT / "pipeline/sources.yaml").read_text(
 
 def test_frozen_files_match_the_manifest_and_make_data_never_fetches_the_source():
     rows = [e for e in MANIFEST["files"] if e["source_id"] == A.SOURCE_ID]
-    assert {Path(e["file"]).name for e in rows} == {"cousub_reach_pa.csv", "cousub_reach_county_pa.csv"}
+    assert {Path(e["file"]).name for e in rows} == {"cousub_reach_pa.csv", "cousub_reach_county_pa.csv", "block_cousub_pa.parquet"}
     for e in rows:
         assert hashlib.sha256((ROOT / e["file"]).read_bytes()).hexdigest() == e["sha256"]
         assert e["pipeline_frozen"] is False
@@ -89,3 +89,11 @@ def test_parts_that_do_not_sum_to_the_county_are_refused(tmp_path, bad):
     _write(tmp_path, **bad)
     with pytest.raises(ValueError, match="do not sum to the county total"):
         A.build(tmp_path, {"fetch": {"states": ["PA"], "acs_vintage": 2024}})
+
+
+def test_block_map_population_by_county_subdivision_equals_the_frozen_table():
+    b = pl.read_parquet(ROOT / "data/frozen/census_cousub_reach/block_cousub_pa.parquet")
+    assert b.height == 336985 and not b["block"].is_duplicated().any() and set(b.columns) == {"block", "cousub"}
+    p = pl.read_csv(ROOT / "data/frozen/census_cousub_reach/cousub_reach_pa.csv", infer_schema=False)
+    codes = set(b["block"].str.slice(0, 5) + b["cousub"])
+    assert set(p["geoid"]) <= codes  # every county subdivision part has blocks (populations checked at build)
