@@ -66,7 +66,7 @@ All dependencies are permissively licensed (checked by `make rules-check`, R2). 
 | ---- | ------------------------------- | ------- |
 | `make setup` | 1–2 min | < 1 GB |
 | `make data` (offline extracts, default) | 1–2 min | < 100 MB |
-| `make test` | about 5 min (pytest about 4.5 min; measured on a clean checkout on 2026-11-07, D-331, before the dashboard and fiscal work of D-349 to D-359, which added tests; not re-measured) | none |
+| `make test` | about 8 min (pytest about 7 min; measured on a clean checkout on 2026-11-10, D-371) | none |
 | `make lever-grid` (29 stored lever runs, live path, 5,000 draws; needs `make data-live`) | about 30 min (about 1 min a run) | < 1 GB in `outputs/levers/` |
 | `make bill-combos` (8 bill runs, live path, 5,000 draws, with and without the ledger dump; needs `make data-live`) | about 6 min (about 3 min combining) | about 1.5 GB in `outputs/combos/` |
 | `make hero-baselines` (every state's published current-law run; prerequisite of `make fiscal-data` for Indiana and Kansas) | about 1 h | < 1 GB |

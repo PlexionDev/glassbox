@@ -30,13 +30,29 @@ A private dry run of every contest eligibility gate (docs/CHALLENGE_SPEC.md, "El
 | 4 | Code scanning on: either the default CodeQL setup, or re-enable the disabled CodeQL workflow and restore its push, pull request and weekly triggers (a file change in `.github/workflows/codeql.yml`, then a confirmed run). Not both. | Settings, Code security, Code scanning; Actions, CodeQL | Free once public (public repositories also get hosted runner minutes free); while private it needs a paid GitHub Code Security licence, and the CodeQL CLI terms do not allow running it on the private code |
 | 5 | Private vulnerability reporting on | Settings, Code security | Free; public repositories only |
 | 6 | Dependabot alerts: already on. Dependabot security updates: optional | Settings, Code security | Free |
-| 7 | Bring integration onto the default branch so Dependabot, the dependency graph and the SPDX SBOM export see the real manifests (main is 1,403 commits behind and lacks the app and pypdf) | Merge to `main`, or Settings, General, Default branch | Free |
-| 8 | Close or redo the five open Dependabot version pull requests #6 to #10 (against `main`) | Pull requests | Free |
+| 7 | Bring integration onto the default branch so Dependabot, the dependency graph and the SPDX SBOM export see the real manifests (main is 1,403 commits behind and lacks the app and pypdf). **Done by 2026-11-10:** `main` points at the integration tip e289b538 (D-371 re-check) | Merge to `main`, or Settings, General, Default branch | Free |
+| 8 | Close or redo the open Dependabot version pull requests against `main`: #6 to #10, and since `main` carries the app lockfile, #11 to #13 (maplibre-gl, vite 8, @types/node in `/app`); version updates, not security alerts | Pull requests | Free |
 | 9 | Dependency graph on and the SPDX SBOM exported | Insights, Dependency graph | Free; on by default for public repositories |
 | 10 | Data ruling: submit without the 15 unclear-terms truth rows and the WPRDC-read counts, or clear them (gate 9). **Ruled (D-334, 2026-11-07): dropped**; see docs/DISCLOSURES.md and limits 60, 67 and 68 | Decision | None |
 | 11 | Confirm the Anthropic plan whose terms cover the AI-assisted work (gate 10). **Ruled (D-334, 2026-11-07): Paul's individual Claude Max plan, so the consumer terms, under which the user owns the outputs**; see docs/DISCLOSURES.md | Decision | None |
 
 Nothing on this list needs money if the scans wait for the public release. The only paid route to run them earlier would be moving the repository into a GitHub organization on a paid plan with GitHub Secret Protection and GitHub Code Security; it is not recommended and not needed for the gates.
+
+## Re-check, 2026-11-10 (D-371)
+
+Repeated for the gates the repository itself can meet. The fresh-clone setup, test and SBOM runs (gates 1, 2 and 7) and the GitHub reads (gates 3b to 5) are of the integration tip e289b538 (the default branch, `main`, pointed at the same commit). The Rules Gate run with every PDF (gate 8) is of branch `stageF4/gates`: commits 482cf46b (every PDF printed), 81b74b94 (memo cut to two pages) and the review fixes after them (D-371). No setting, visibility or paid item was changed.
+
+| # | Gate | Result now | Evidence |
+| --- | --- | --- | --- |
+| 1 | Reproducible setup from a clean checkout | **Pass** | Fresh `git clone` into an empty scratch folder; `env -i PATH=... HOME=... bash scripts/setup.sh` exit 0. |
+| 2 | Tests from one documented command | **Pass** | Same clone, empty environment: `bash scripts/test.sh` (`make test`) exit 0 in 481 s: Python 1,795 passed, 25 skipped; model and app 687 passed, 6 skipped; law package 136 passed, 13 skipped; lens package 66 passed, 2 skipped. README's test time updated. |
+| 3a | No committed secrets | **Pass** | `make rules-check` R1: gitleaks over every commit on every ref, no leaks. |
+| 3b | Secret scanning on, zero alerts | **Blocked** (setting) | Still `security_and_analysis: null`. SECURITY.md said secret scanning, push protection and private vulnerability reporting were already on; corrected to describe what runs now (gitleaks in the commit hook, `make rules-check` and CI) and what is switched on at publication. |
+| 4 | Dependabot alerts, no critical or high | **Pass** for alerts; settings item open | 0 open Dependabot alerts. `main` now carries the integration manifests, so Dependabot reads both npm lockfiles and `uv.lock`; `npm audit` 0 for both lockfiles and pip-audit 2.9.0 no known vulnerabilities in `uv.lock`. Eight open Dependabot version pull requests against `main` (#6 to #13; version updates, not security alerts). |
+| 5 | CodeQL | **Blocked** (licence terms and setting) | Unchanged: code scanning not enabled (403); `.github/workflows/codeql.yml` in place with its triggers off; its header comment, which said the analysis runs on every push, now matches the file. |
+| 6 | Licence | **Pass** | `LICENSE` Apache-2.0, `NOTICE`; R2 and R3 pass. |
+| 7 | SBOM | **Pass** | `make sbom` in the clean clone: CycloneDX for Python, root npm and app npm; `SBOM check: PASS`. GitHub's SPDX export waits for the dependency graph on the public repository. |
+| 8 | Dry run of the full gate checklist | **Pass** | `make rules-check` with every PDF printed (`make briefs-pdf`, which now prints the dashboard output samples too, D-371): R14 passes on all 81 PDFs; R16 passes after the briefing memo was cut to its stated two pages (coordinator ruling, D-371; it had printed at three). |
 
 ## Commands to repeat this dry run
 
@@ -68,12 +84,12 @@ uv export --frozen --all-groups --no-hashes -o req.txt && uvx --from pip-audit==
 | npm | `app/package-lock.json` | @maplibre/geojson-vt | 6.3.0 | runtime | ISC |
 | npm | `app/package-lock.json` | @maplibre/maplibre-gl-style-spec | 26.4.4 | runtime | ISC |
 | npm | `app/package-lock.json` | @maplibre/mlt | 1.3.0 | runtime | (MIT OR Apache-2.0) |
-| npm | `app/package-lock.json` | @maplibre/vt-pbf | 4.3.2 | runtime | MIT |
+| npm | `app/package-lock.json` | @maplibre/vt-pbf | 4.3.3 (was 4.3.2, with maplibre-gl 6.16.0; D-376) | runtime | MIT |
 | npm | `app/package-lock.json` | @napi-rs/lzma-linux-x64-gnu | 1.5.1 | dev | MIT |
 | npm | `app/package-lock.json` | @rollup/rollup-* (25 platform packages) | 4.64.7 | dev, one per platform; only the local one installs | MIT |
 | npm | `app/package-lock.json` | @types/estree | 1.0.9 | dev | MIT |
 | npm | `app/package-lock.json` | @types/geojson | 7946.0.16 | runtime | MIT |
-| npm | `app/package-lock.json` | @types/node | 26.6.5 | dev | MIT |
+| npm | `app/package-lock.json` | @types/node | 26.6.6 (was 26.6.5; D-376) | dev | MIT |
 | npm | `app/package-lock.json` | @types/react | 19.3.0 | dev | MIT |
 | npm | `app/package-lock.json` | @types/react-dom | 19.3.0 | dev | MIT |
 | npm | `app/package-lock.json` | @typescript/typescript-* (20 platform packages) | 7.0.2 | dev, one per platform; only the local one installs | Apache-2.0 |
@@ -86,7 +102,7 @@ uv export --frozen --all-groups --no-hashes -o req.txt && uvx --from pip-audit==
 | npm | `app/package-lock.json` | gl-matrix | 3.4.4 | runtime | MIT |
 | npm | `app/package-lock.json` | json-stringify-pretty-compact | 4.0.0 | runtime | MIT |
 | npm | `app/package-lock.json` | kdbush | 4.1.0 | runtime | ISC |
-| npm | `app/package-lock.json` | maplibre-gl | 6.14.0 | runtime | BSD-3-Clause |
+| npm | `app/package-lock.json` | maplibre-gl | 6.16.0 (was 6.14.0; D-376) | runtime | BSD-3-Clause |
 | npm | `app/package-lock.json` | minimist | 1.2.8 | runtime | MIT |
 | npm | `app/package-lock.json` | murmurhash-js | 1.0.0 | runtime | MIT |
 | npm | `app/package-lock.json` | nanoid | 3.3.20 | dev | MIT |
@@ -108,10 +124,10 @@ uv export --frozen --all-groups --no-hashes -o req.txt && uvx --from pip-audit==
 | npm | `app/package-lock.json` | tinyqueue | 3.0.0 | runtime | ISC |
 | npm | `app/package-lock.json` | typescript | 7.0.2 | dev | Apache-2.0 |
 | npm | `app/package-lock.json` | undici-types | 8.9.0 | dev | MIT |
-| npm | `app/package-lock.json` | vite | 7.3.7 | dev | MIT |
-| npm | `package-lock.json` | @types/node | 26.6.5 | dev | MIT |
+| npm | `app/package-lock.json` | vite | 7.3.7 (kept: vite 8 needs lightningcss, MPL-2.0; D-376) | dev | MIT |
+| npm | `package-lock.json` | @types/node | 26.6.6 (was 26.6.5; D-376) | dev | MIT |
 | npm | `package-lock.json` | @typescript/typescript-* (20 platform packages) | 7.0.2 | dev, one per platform; only the local one installs | Apache-2.0 |
-| npm | `package-lock.json` | hyparquet | 1.31.4 | runtime | MIT |
+| npm | `package-lock.json` | hyparquet | 1.32.0 (was 1.31.4; D-376) | runtime | MIT |
 | npm | `package-lock.json` | typescript | 7.0.2 | dev | Apache-2.0 |
 | npm | `package-lock.json` | undici-types | 8.9.0 | dev | MIT |
 | npm | `package-lock.json` | yaml | 2.9.1 | runtime | ISC |
@@ -122,13 +138,13 @@ uv export --frozen --all-groups --no-hashes -o req.txt && uvx --from pip-audit==
 | python | `uv.lock` | packaging | 26.3 | dev (tests, license check) | Apache-2.0 OR BSD-2-Clause |
 | python | `uv.lock` | pip-licenses | 5.5.5 | dev (tests, license check) | MIT |
 | python | `uv.lock` | pluggy | 1.6.0 | dev (tests, license check) | MIT License |
-| python | `uv.lock` | polars | 2.0.0 | runtime (pipeline) | MIT License |
-| python | `uv.lock` | polars-runtime-32 | 2.0.0 | runtime (pipeline) | MIT License |
+| python | `uv.lock` | polars | 2.1.0 (was 2.0.0; D-376) | runtime (pipeline) | MIT License |
+| python | `uv.lock` | polars-runtime-32 | 2.1.0 (was 2.0.0; D-376) | runtime (pipeline) | MIT License |
 | python | `uv.lock` | prettytable | 3.18.0 | dev (tests, license check) | BSD-3-Clause |
 | python | `uv.lock` | pygments | 2.21.0 | dev (tests, license check) | BSD-2-Clause |
 | python | `uv.lock` | pypdf | 6.21.4 (was 6.20.1; D-331) | runtime (pipeline) | BSD-3-Clause |
 | python | `uv.lock` | pyshp | 3.1.6 | runtime (pipeline) | MIT |
-| python | `uv.lock` | pytest | 9.1.1 | dev (tests, license check) | MIT |
+| python | `uv.lock` | pytest | 9.2.0 (was 9.1.1; D-376) | dev (tests, license check) | MIT |
 | python | `uv.lock` | pytest-socket | 0.8.1 | dev (tests, license check) | MIT |
 | python | `uv.lock` | pyyaml | 6.0.3 | runtime (pipeline) | MIT License |
 | python | `uv.lock` | wcwidth | 0.9.2 | dev (tests, license check) | MIT License |

@@ -746,18 +746,28 @@ def r16_limits() -> Result:
         r.details.append("no exported PDFs yet")
         return r
     if generated:
-        limits = CONFIG.get("generated_pdf_page_limits", {})
+        brief_limits = CONFIG.get("generated_pdf_page_limits", {})
+        # D-371: the dashboard output samples (docs/generated/outputs/<area>/<kind>.pdf) have their own table; a kind
+        # whose length the outputs page does not state is listed with null (page count reported, no limit).
+        output_limits = CONFIG.get("generated_outputs_pdf_page_limits", {})
+        outputs_dir = ROOT / "docs/generated/outputs"
         pages = _brief_check().pdf_pages
+        unlimited: dict[str, list[int]] = {}
         for pdf in generated:
-            limit = limits.get(pdf.name)
-            if limit is None:
+            limits = output_limits if outputs_dir in pdf.parents else brief_limits
+            if pdf.name not in limits:
                 r.fail(f"{pdf.relative_to(ROOT)}: no page limit configured for '{pdf.name}' (tools/rules/config.yaml)")
                 continue
             n = pages(pdf)
-            if n > limit:
+            limit = limits[pdf.name]
+            if limit is None:
+                unlimited.setdefault(pdf.name, []).append(n)
+            elif n > limit:
                 r.fail(f"{pdf.relative_to(ROOT)}: {n} pages > {limit}")
         if r.status == "PASS":
             r.details.append(f"{len(generated)} generated PDFs within their page limits")
+        for name, counts in sorted(unlimited.items()):
+            r.details.append(f"{name}: no stated length, {min(counts)} to {max(counts)} pages")
     if deliverables:
         r.details.append(f"{len(deliverables)} deliverable PDFs: limits checked at submission (SUBMISSION_CHECKLIST)")
     return r

@@ -31,7 +31,7 @@
 #   make lenses-all-states  five lenses for every state and DC except the no-inspection states (D-237)
 #   make test-lenses  the Five Lenses package alone (packages/lenses: typecheck, tests, rules; part of make test; D-237)
 #   make briefs       one-page and full briefs (PA reforms, bills, levers; NH) from the committed run files -> docs/generated/ (D-170)
-#   make briefs-pdf   print the briefs to PDF with a local Chromium (release build; PDFs are not committed)
+#   make briefs-pdf   print the briefs and the output samples to PDF with a local Chromium (release build; PDFs are not committed)
 #   make briefs-runs  remake the runs behind the briefs (about 15 min) and refresh docs/generated/runs/, then make briefs
 #   make scoring-v4   D-324 rolling-origin back-test, origins 2005-2020, horizon years 1-5 and 2-6 -> validation/scoring_v4/ (about 4 min)
 #   make humming      the eight "humming" criteria from committed validation outputs -> validation/humming.json, docs/HUMMING.md (D-143)
@@ -454,7 +454,8 @@ briefs:
 	uv run --frozen python -m pipeline.briefs --no-pdf
 	uv run --frozen python tools/brief_check.py
 
-# PDFs of the briefs (release build; git-ignored): needs a local permissive Chromium; R14 and R16 then check them.
+# PDFs of the briefs and of the committed dashboard output samples (release build; git-ignored; D-371): needs a local
+# permissive Chromium; R14 and R16 then check them. Run after make outputs-samples, so every page is printed current.
 briefs-pdf:
 	uv run --frozen python -m pipeline.briefs
 	uv run --frozen python tools/brief_check.py

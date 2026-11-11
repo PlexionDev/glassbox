@@ -9,9 +9,11 @@
 # `language` matrix to your language(s).
 #
 # Glassbox: the repository stays private until publication, and code scanning
-# results cannot be uploaded to a private repo on the free plan. The analysis
-# still runs on every push; the upload is skipped while the repo is private and
-# switches on automatically once it is public (docs/DECISIONS.md D-004).
+# results cannot be uploaded to a private repo on the free plan, and the CodeQL
+# terms do not cover analysis of private code (D-331). The triggers are therefore
+# off while the repo is private (D-120, below); once it is public, restore them,
+# and the upload switches on automatically (docs/DECISIONS.md D-004). Choose
+# either this workflow or GitHub's default setup, not both (docs/GATE-DRY-RUN.md).
 #
 # CodeQL supports: c-cpp, csharp, go, java-kotlin, javascript-typescript,
 # python, ruby, swift (and others in preview). If your language is NOT
