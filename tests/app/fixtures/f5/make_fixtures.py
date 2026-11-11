@@ -54,7 +54,7 @@ def block(kind, aid, base, bill, key):
     b = {"reach": reach, "homes_per_lot": hpl,
          "unlocked": {"lots": trio(lots, 0.08), "homes": trio(lots * hp, 0.08), "source": ptr + "/unlocked"},
          "fits": {"lots": trio(lots_left, 0.25), "homes": trio(lots_left * hp, 0.25), "source": ptr + "/fits", "steps": steps},
-         "likely_built": {"homes": trio(0 if reach == "not_reached" else lots * 0.004, 0.6), "source": ptr + "/likely_built", "basis": "shared_from_county" if kind == "municipality" else "run"}}
+         "likely_built": {"homes": trio(0 if reach == "not_reached" else lots * 0.004, 0.6), "source": ptr + "/likely_built", "basis": "shared_from_county_by_fits" if kind == "municipality" else "run"}}
     if reach == "uncertain":
         b["other_reading"] = {"label": "If the bill does not reach this city (a question for counsel)", "unlocked": {"lots": trio(0), "homes": trio(0), "source": ptr + "/other_reading/unlocked"}, "fits": {"lots": trio(0), "homes": trio(0), "source": ptr + "/other_reading/fits"}}
     return b
@@ -97,7 +97,13 @@ for kind, aid, name, base in AREAS:
     w(f"lenses/{kind}/{aid}.json", {"schema_version": "f5-lenses-1", "kind": kind, "id": aid, "name": name,
         "results": {p: {"settings": {k: result(p, k) for k in ks}} for p, ks in LP.items()}})
 w("pencils/index.json", {"schema_version": "f5-pencils-1", "fixture": True, "status": "not_passed", "registration": "E-193", "tranche": None, "pass_record": None,
-    "observed": {"first_year": 2021, "last_year": 2025, "source": f"{FIX} Census Building Permits Survey place files 2021 to 2025, 2-unit and 3-4-unit buildings"}})
+    "observed": {"label": "Where small buildings were permitted in the last five years (observed, not a model estimate)", "first_year": 2021, "last_year": 2025, "source": f"{FIX} Census Building Permits Survey place files 2021 to 2025, 2-unit and 3-4-unit buildings"}})
 w("lenses/index.json", {"schema_version": "f5-lenses-1", "fixture": True, "register": "lenses-thresholds-v1", "package_version": "fixture", "money_builder_basis": "fallback",
     "results": {"hb2186": {"label": "HB 2186", "settings": ["official", "adu_min_800"]}, "sb1346": {"label": "SB 1346", "settings": ["official"]}, "hb2185": {"label": "HB 2185", "settings": ["official"]},
                 "hb2155": {"label": "HB 2155", "settings": ["official"]}, "middle": {"label": "Missing middle benchmark", "settings": ["official"]}}})
+
+# A pass record for the tests of the pass gate (a test builds a "passed" index pointing at it; the shipped fixture index
+# above stays not_passed). Resolved against tests/app/fixtures/f5, the fixture repository root.
+rec = os.path.join(OUT, "..", "..", "validation", "builder_econ", "fixture", "pass_A.json")
+os.makedirs(os.path.dirname(rec), exist_ok=True)
+with open(rec, "w") as f: json.dump({"registration": "E-193", "tranche": "A", "pass": True, "fixture": True}, f, indent=1); f.write("\n")

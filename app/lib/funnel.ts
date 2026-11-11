@@ -118,7 +118,7 @@ export interface F5Block {
   homes_per_lot?: { min: number; max: number };
   unlocked: LotsHomes;
   fits: LotsHomes & { steps: Record<StepId, F5Step> };
-  likely_built: { homes: Trio; source: string; basis: "run" | "shared_from_county" };
+  likely_built: { homes: Trio; source: string; basis: "run" | "shared_from_county_by_fits" };
   other_reading?: { label: string; unlocked: LotsHomes; fits: LotsHomes };
 }
 export interface FunnelArea {
@@ -127,8 +127,10 @@ export interface FunnelArea {
 }
 export interface PencilsIndex {
   schema_version: string; fixture: boolean; status: "passed" | "not_passed"; registration: string; tranche: "A" | "B" | "C" | null;
-  pass_record: string | null; observed: { first_year: number; last_year: number; source: string };
+  pass_record: PassRecord | null; observed: { label: string; first_year: number; last_year: number; source: string };
 }
+/** The scored result that records the Pencils pass (coordinator review ruling 1): path, registration, tranche, SHA-256. */
+export interface PassRecord { path: string; registration: string; tranche: "A" | "B" | "C"; sha256: string }
 export interface PencilsModelled { share: Trio; lots: Trio; homes: Trio; source: string }
 export interface PencilsArea {
   schema_version: string; kind: AreaKind; id: string; name: string;
@@ -157,7 +159,13 @@ export const STAGE_TEXT = {
 /** Coordinator ruling 4: the one label the observed stand-in carries (the only allow-listed disclaimer, tests/app/f5-funnel.test.ts). */
 export const OBSERVED_LABEL = "Where small buildings were permitted in the last five years (observed, not a model estimate)";
 export const OBSERVED_PLAIN = "Building permits for small buildings of two to four homes: where such buildings already get built. It is a count of what happened, not an estimate of what the bill would do.";
-export const OBSERVED_WHY = "The model's own test of whether buildings pay (E-193) has not passed, so its figure for this stage is not shown; this observed count stands in its place.";
+/** Why the observed count stands in: the registration id is read from the Pencils index, never written here. */
+export function observedWhy(p: PencilsIndex): string {
+  return pencilsPassed(p)
+    ? `The model's test of whether buildings pay (${p.registration}) passed, but this area and setting have no modelled figure for this stage in the bundle; this observed count stands in its place.`
+    : `The model's own test of whether buildings pay (${p.registration}) has not passed, so its figure for this stage is not shown; this observed count stands in its place.`;
+}
+export const BUILT_SHARED = "Shared from the county by homes that fit.";
 export const STEP_WORDS: Record<StepId, string> = { q2: "deed rules", room: "room on the lot", q4: "flood zone", q5: "historic district review", q7: "sewer", q8: "protected land" };
 export const BASIS_WORDS: Record<Basis, string> = {
   measured: "measured from county parcel records",
@@ -165,8 +173,7 @@ export const BASIS_WORDS: Record<Basis, string> = {
   proxy: "estimated from a related measure, with range",
   judgment: "estimated (no measured source)",
 };
-const basisText = (step: StepId, s: F5Step) =>
-  `${step === "q4" && s.basis === "proxy" ? "estimated from the share of land in the flood zone, not of homes, with range" : BASIS_WORDS[s.basis]}${s.county_rate ? "; county rate" : ""}`;
+const basisText = (s: F5Step) => `${BASIS_WORDS[s.basis]}${s.county_rate ? "; county rate" : ""}`;
 
 const range = (t: Trio) => `80% range ${formatCount(t.p10)} to ${formatCount(t.p90)}`;
 const homesText = (t: Trio) => `${formatCount(t.p50)} homes (${range(t)})`;
@@ -176,13 +183,37 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
 export interface StepRow { id: StepId; name: string; text: string; basis: string; src: string; applies: boolean }
 export interface StageView {
   id: "unlocked" | "fits" | "pencils" | "built"; label: string; plain: string;
-  headline: string; detail: string | null; src: string; homes: Trio | null; observed: boolean; rows: StepRow[]; notes: string[];
+  headline: string; detail: string | null; src: string; homes: Trio | null; observed: boolean; rows: StepRow[]; notes: Note[];
 }
-export interface FunnelView { area: string; bill: string; setting: string; fixture: boolean; stages: StageView[]; notes: string[]; sources: string[] }
+/** A sentence under a stage or the funnel, with the file and pointer of any figure it carries (null: no figure). */
+export interface Note { text: string; src: string | null }
+export interface FunnelView { area: string; bill: string; setting: string; fixture: boolean; stages: StageView[]; notes: Note[]; sources: string[] }
 export type FunnelViewPick = { ok: true; view: FunnelView } | { ok: false; message: string };
 
 /** Whether the modelled Pencils stage may show: a recorded pass with its pass record (ruling 4); never otherwise. */
-export const pencilsPassed = (p: PencilsIndex): boolean => p.status === "passed" && !!p.pass_record && !!p.tranche;
+export function pencilsPassed(p: PencilsIndex): boolean {
+  const r = p.pass_record;
+  return p.status === "passed" && !!p.tranche && !!r && typeof r === "object" && /^validation\/builder_econ\//.test(r.path)
+    && r.registration === p.registration && r.tranche === p.tranche && /^[0-9a-f]{64}$/.test(r.sha256);
+}
+
+/**
+ * The one setting a funnel shows (review ruling 4): the stored run the user's settings resolve to, if every file the
+ * funnel reads holds it (the funnel file for the bill, the modelled Pencils block once passed, the lens result);
+ * otherwise official everywhere, so settings never mix within a funnel.
+ */
+export function commonSetting(want: string, policy: PolicyId, files: { fa: FunnelArea; pi: PencilsIndex; pa: PencilsArea; la?: LensArea | null }[]): string {
+  if (want === "official") return want;
+  const bill = policy as BillId;
+  const ok = files.every(({ fa, pi, pa, la }) => {
+    if (!fa.bills[bill]?.settings[want]) return false;
+    const m = pencilsPassed(pi) ? pa.modelled?.bills[bill] : undefined;
+    if (m && !m.settings[want]) return false;
+    const l = la?.results[policy];
+    return !l || !!l.settings[want];
+  });
+  return ok ? want : "official";
+}
 
 /** The setting to show: the stored lever run when the area file has it, else the bill's official settings. */
 export function settingFor(index: FunnelIndex, runKey: string | null): string {
@@ -208,53 +239,58 @@ export function funnelView(o: {
   if (!meta || !byBill) return { ok: false, message: `The funnel is computed bill by bill. Choose one of ${names} in the question bar to see it for ${o.area.name}.` };
   const key = byBill.settings[o.settingKey] ? o.settingKey : "official";
   const b = byBill.settings[key]!;
-  const notes: string[] = [];
-  if (key === "official" && (o.changed || o.settingKey !== key)) notes.push("This funnel shows the bill's official settings; your changed settings are in the results above.");
-  if (key !== "official") notes.push("Your assumptions: a full model run at your settings (untested combination).");
-  if (b.reach === "partly_reached") notes.push(`${meta.name} reaches part of ${o.area.name}; every stage counts only the municipalities it reaches.`);
-  if (b.reach === "uncertain") notes.push(`Reach here is a question for counsel. The figures follow the run's reading; ${b.other_reading ? `${b.other_reading.label}: ${homesText(b.other_reading.unlocked.homes)} allowed, ${homesText(b.other_reading.fits.homes)} fit.` : "the other reading is in the sources."}`);
-  if (o.area.split_municipalities) notes.push(`${o.area.split_municipalities} municipalities lie partly in this district; their lots are split by 2020 block housing units.`);
-  if (o.area.kind === "municipality" || o.area.kind === "house" || o.area.kind === "senate") notes.push("Steps under Fits use the county's rate (marked county rate); Unlocked is counted municipality by municipality.");
-  const notReached = b.reach === "not_reached";
+  const notes: Note[] = [];
   const f = (p: string) => `${o.paths.funnel}#/bills/${bill}/settings/${key}${p}`;
+  const say = (text: string, src: string | null = null) => notes.push({ text, src });
+  if (key === "official" && (o.changed || o.settingKey !== key)) say("This funnel shows the bill's official settings; your changed settings are in the results above.");
+  if (key !== "official") say("Your assumptions: a full model run at your settings (untested combination).");
+  if (b.reach === "partly_reached") say(`${meta.name} reaches part of ${o.area.name}; every stage counts only the municipalities it reaches.`, f("/reach"));
+  if (b.reach === "uncertain") {
+    say("Reach here is a question for counsel. The figures follow the run's reading.", f("/reach"));
+    if (b.other_reading) say(`${b.other_reading.label}: ${homesText(b.other_reading.unlocked.homes)} allowed, ${homesText(b.other_reading.fits.homes)} fit.`, `${f("/other_reading")} (${b.other_reading.unlocked.source}; ${b.other_reading.fits.source})`);
+  }
+  if (o.area.split_municipalities) say(`${o.area.split_municipalities} municipalities lie partly in this district; their lots are split by 2020 block housing units.`, `${o.paths.funnel}#/split_municipalities`);
+  if (o.area.kind === "municipality" || o.area.kind === "house" || o.area.kind === "senate") say("Steps under Fits use the county's rate (marked county rate); Unlocked is counted municipality by municipality.");
+  const notReached = b.reach === "not_reached";
+  const NOT_REACHED = `0 homes: ${meta.name} does not reach ${o.area.name}`;
   const hpl = b.homes_per_lot ? (b.homes_per_lot.min === b.homes_per_lot.max ? `${b.homes_per_lot.min} per lot` : `${b.homes_per_lot.min} to ${b.homes_per_lot.max} per lot`) : null;
   const unlocked: StageView = {
     id: "unlocked", ...STAGE_TEXT.unlocked, homes: b.unlocked.homes, observed: false, rows: [], src: `${f("/unlocked")} (${b.unlocked.source})`,
-    headline: notReached ? "0 homes" : homesText(b.unlocked.homes),
-    detail: notReached ? `Not reached by the bill: ${meta.name} does not apply in ${o.area.name}.` : `${lotsText(b.unlocked.lots)}${hpl ? `; homes ${hpl}` : ""}`,
+    headline: notReached ? NOT_REACHED : homesText(b.unlocked.homes),
+    detail: notReached ? null : `${lotsText(b.unlocked.lots)}${hpl ? `; homes ${hpl}` : ""}`,
     notes: [],
   };
   const rows: StepRow[] = STEP_IDS.map((id) => {
     const s = b.fits.steps[id];
     return {
-      id, name: STEP_WORDS[id], applies: s.applies, basis: s.applies ? basisText(id, s) : "", src: `${f(`/fits/steps/${id}`)} (${s.source})`,
+      id, name: STEP_WORDS[id], applies: s.applies, basis: s.applies ? basisText(s) : "", src: `${f(`/fits/steps/${id}`)} (${s.source})`,
       text: s.applies ? `removes ${formatCount(s.removed.p50)} lots (${range(s.removed)}), ${pct(s.share.p50)} of the lots reaching this step (${pct(s.share.p10)} to ${pct(s.share.p90)})`
         : `does not apply to this bill${s.why_not_applied ? `: ${s.why_not_applied}` : ""}`,
     };
   });
   const fits: StageView = {
     id: "fits", ...STAGE_TEXT.fits, homes: b.fits.homes, observed: false, rows, src: `${f("/fits")} (${b.fits.source})`,
-    headline: notReached ? "0 homes" : homesText(b.fits.homes), detail: notReached ? "Not reached by the bill." : lotsText(b.fits.lots), notes: [],
+    headline: notReached ? NOT_REACHED : homesText(b.fits.homes), detail: notReached ? null : lotsText(b.fits.lots), notes: [],
   };
   const pm = pencilsPassed(o.pIndex) ? o.pArea.modelled?.bills[bill]?.settings[key] ?? null : null;
   const obs = o.pArea.observed;
   const yrs = `${o.pIndex.observed.first_year} to ${o.pIndex.observed.last_year}`;
   const pencils: StageView = pm ? {
     id: "pencils", ...STAGE_TEXT.pencils, homes: pm.homes, observed: false, rows: [], src: `${o.paths.pencils}#/modelled/bills/${bill}/settings/${key} (${pm.source})`,
-    headline: notReached ? "0 homes" : homesText(pm.homes),
-    detail: `${lotsText(pm.lots)}; ${pct(pm.share.p50)} of the lots that fit (${pct(pm.share.p10)} to ${pct(pm.share.p90)}), at today's costs and rents`,
-    notes: [`Passed its registered test (${o.pIndex.registration}, tranche ${o.pIndex.tranche}).`],
+    headline: notReached ? NOT_REACHED : homesText(pm.homes),
+    detail: notReached ? null : `${lotsText(pm.lots)}; ${pct(pm.share.p50)} of the lots that fit (${pct(pm.share.p10)} to ${pct(pm.share.p90)}), at today's costs and rents`,
+    notes: [{ text: `Passed its registered test (${o.pIndex.registration}, tranche ${o.pIndex.tranche}).`, src: `${o.pIndex.pass_record!.path} (SHA-256 ${o.pIndex.pass_record!.sha256})` }],
   } : {
     id: "pencils", label: OBSERVED_LABEL, plain: OBSERVED_PLAIN, homes: null, observed: true, rows: [], src: `${o.paths.pencils}#/observed (${obs.source})`,
     headline: obs.buildings === 0 ? `No building with two to four homes, ${yrs}` : `${formatCount(obs.buildings)} ${obs.buildings === 1 ? "building" : "buildings"} with two to four homes (${formatCount(obs.homes)} homes), ${yrs}`,
     detail: o.area.kind === "municipality" ? null : `${formatCount(obs.places_with_any)} of ${formatCount(obs.places_total)} municipalities permitted at least one.`,
-    notes: [OBSERVED_WHY],
+    notes: [{ text: observedWhy(o.pIndex), src: `${o.paths.pencils.replace(/pencils\/.*$/, "pencils/index.json")}#/registration` }],
   };
   const bq: Trio | null = o.built ? { p10: o.built.q[0], p50: o.built.q[1], p90: o.built.q[2] } : b.likely_built.homes;
   const built: StageView = {
     id: "built", ...STAGE_TEXT.built, homes: bq, observed: false, rows: [], src: o.built ? o.built.src : `${f("/likely_built")} (${b.likely_built.source})`,
-    headline: notReached ? "0 homes" : homesText(bq), detail: null,
-    notes: !o.built && b.likely_built.basis === "shared_from_county" ? ["The county's five-year figure shared out to this municipality."] : [],
+    headline: notReached ? NOT_REACHED : homesText(bq), detail: null,
+    notes: !o.built && b.likely_built.basis === "shared_from_county_by_fits" ? [{ text: BUILT_SHARED, src: `${f("/likely_built/basis")}` }] : [],
   };
   return {
     ok: true,
@@ -262,8 +298,8 @@ export function funnelView(o: {
       area: o.area.name, bill: meta.name, setting: key, fixture: o.index.fixture || o.pIndex.fixture, stages: [unlocked, fits, pencils, built], notes,
       sources: [
         `Unlocked, Fits and its steps: bundles/pa/${o.paths.funnel.replace(/^.*funnel_geo/, "funnel_geo")} (run ${o.index.run.run_id}, ${o.index.run.path}, SHA-256 ${o.index.run.sha256}; ${formatCount(o.index.draws)} draws, seed ${o.index.seed}; ${o.index.decision})`,
-        pm ? `Pencils: bundles/pa/${o.paths.pencils.replace(/^.*pencils/, "pencils")}, modelled (${o.pIndex.registration}, pass record ${o.pIndex.pass_record})`
-          : `Pencils stand-in: bundles/pa/${o.paths.pencils.replace(/^.*pencils/, "pencils")}, observed (${o.pIndex.observed.source}); the modelled figures are not read (${o.pIndex.registration} not passed)`,
+        pm ? `Pencils: bundles/pa/${o.paths.pencils.replace(/^.*pencils/, "pencils")}, modelled (${o.pIndex.registration}, tranche ${o.pIndex.tranche}; pass record ${o.pIndex.pass_record!.path}, SHA-256 ${o.pIndex.pass_record!.sha256})`
+          : `Pencils stand-in: bundles/pa/${o.paths.pencils.replace(/^.*pencils/, "pencils")}, observed (${o.pIndex.observed.source}); the modelled figures are not read (${o.pIndex.registration}: ${pencilsPassed(o.pIndex) ? "no modelled block for this area and setting" : "not passed"})`,
         `Likely built: ${built.src}`,
       ],
     },
@@ -292,7 +328,7 @@ export const LENS_READS_F5: Partial<Record<LensId, string>> = {
 };
 export interface LensCheckView { id: string; label: string; value: string; band: string; word: string; outcome: string; used: boolean; reason: string | null; src: string; countyValue: boolean }
 export interface LensView { id: LensId; name: string; outcome: string; word: string; basis: string | null; reads: string | null; fragile: boolean; checks: LensCheckView[] }
-export type LensPick = { ok: true; lenses: LensView[]; bottleneck: string; setting: string; sources: string[] } | { ok: false; message: string };
+export type LensPick = { ok: true; lenses: LensView[]; bottleneck: string; setting: string; fixture: boolean; sources: string[] } | { ok: false; message: string };
 
 function checkValue(c: LensCheck): string {
   const v = c.value;
@@ -319,5 +355,5 @@ export function lensView(o: { area: LensArea; index: LensIndex; policy: PolicyId
       reason: c.used ? null : c.not_used_reason ?? "", src: `${ptr}/checks/${i} (${c.source})`, countyValue: !!c.county_value,
     })),
   }));
-  return { ok: true, lenses, bottleneck: r.bottleneck.text, setting: key, sources: [`Five Lenses: bundles/pa/${o.path.replace(/^.*lenses/, "lenses")}, ${o.policy}, ${key} (register ${o.index.register}, package ${o.index.package_version}; Money and Builder basis: ${o.index.money_builder_basis})`] };
+  return { ok: true, lenses, bottleneck: r.bottleneck.text, setting: key, fixture: o.index.fixture, sources: [`Five Lenses: bundles/pa/${o.path.replace(/^.*lenses/, "lenses")}, ${o.policy}, ${key} (register ${o.index.register}, package ${o.index.package_version}; Money and Builder basis: ${o.index.money_builder_basis})`] };
 }

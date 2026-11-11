@@ -2,25 +2,154 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pencils-index.schema.json",
   "title": "app/public/bundles/pa/pencils/index.json (lane P): whether the modelled Pencils stage passed its registered test, and the observed measure's definition",
-  "description": "Coordinator ruling 4 (plan section 6, decision 4): unless status is \"passed\" with a pass record, the app never shows the modelled stage and shows the observed measure in its place, labelled \"Where small buildings were permitted in the last five years (observed, not a model estimate)\". The app reads modelled figures only when status is passed and pass_record names the scored result.",
+  "description": "Coordinator ruling 4 (plan section 6, decision 4): unless status is \"passed\" with a pass record, the app never shows the modelled stage and shows the observed measure in its place, labelled \"Where small buildings were permitted in the last five years (observed, not a model estimate)\". The app reads modelled figures only when status is passed and pass_record carries the path, the same registration and tranche as the index, and a SHA-256.",
   "type": "object",
-  "required": ["schema_version", "fixture", "status", "registration", "tranche", "pass_record", "observed"],
+  "required": [
+    "schema_version",
+    "fixture",
+    "status",
+    "registration",
+    "tranche",
+    "pass_record",
+    "observed"
+  ],
   "additionalProperties": false,
   "properties": {
-    "schema_version": { "const": "f5-pencils-1" },
-    "fixture": { "type": "boolean" },
-    "status": { "enum": ["passed", "not_passed"] },
-    "registration": { "type": "string", "pattern": "^E-[0-9]+$" },
-    "tranche": { "enum": ["A", "B", "C", null], "description": "The tranche that passed; null when none has." },
-    "pass_record": { "type": ["string", "null"], "description": "Path of the scored result that records the pass (validation/builder_econ/e193/...); null when not passed." },
+    "schema_version": {
+      "const": "f5-pencils-1"
+    },
+    "fixture": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "passed",
+        "not_passed"
+      ]
+    },
+    "registration": {
+      "type": "string",
+      "pattern": "^E-[0-9]+$"
+    },
+    "tranche": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        null
+      ],
+      "description": "The tranche that passed; null when none has."
+    },
+    "pass_record": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "path",
+            "registration",
+            "tranche",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^validation/builder_econ/[A-Za-z0-9_./-]+\\.json$"
+            },
+            "registration": {
+              "type": "string",
+              "pattern": "^E-[0-9]+$"
+            },
+            "tranche": {
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      ],
+      "description": "The scored result that records the pass: its repository path, the registered experiment id and tranche, and the file's SHA-256. null when not passed. The file itself must be JSON with top-level registration, tranche and pass (true); tests/app/f5-funnel.test.ts resolves it, checks the hash and those three fields for every shipped index whose status is passed."
+    },
     "observed": {
-      "type": "object", "required": ["first_year", "last_year", "source"], "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "label",
+        "first_year",
+        "last_year",
+        "source"
+      ],
+      "additionalProperties": false,
       "description": "Pre-declared observed measure: buildings with 2 to 4 homes authorized by permit (Census Building Permits Survey, 2-unit and 3-4-unit columns) in the five years first_year to last_year.",
       "properties": {
-        "first_year": { "type": "integer", "minimum": 2015 },
-        "last_year": { "type": "integer", "minimum": 2019 },
-        "source": { "$ref": "common.schema.json#/$defs/source" }
+        "label": {
+          "const": "Where small buildings were permitted in the last five years (observed, not a model estimate)",
+          "description": "The pre-declared label (coordinator ruling 4); the only field allowed to carry this disclaimer."
+        },
+        "first_year": {
+          "type": "integer",
+          "minimum": 2015
+        },
+        "last_year": {
+          "type": "integer",
+          "minimum": 2019
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/source"
+        }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "passed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "tranche": {
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "pass_record": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "not_passed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "tranche": {
+            "const": null
+          },
+          "pass_record": {
+            "const": null
+          }
+        }
+      }
+    }
+  ]
 }

@@ -2,33 +2,120 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "common.schema.json",
   "title": "Shared definitions for the freeze-5 funnel, Pencils and lens bundles (app/public/bundles/pa/funnel_geo, pencils, lenses)",
-  "description": "Every count is a whole number. A trio is the median and 80% range across the run's draws (p10 <= p50 <= p90; checked in tests/app/f5-bundles.test.ts, not expressible here). Strings shown on screen hold no en or em dash and none of the screen-banned phrases listed in docs/f5-wiring/APP.md.",
+  "description": "Every count is a whole number (trio is integer; share_trio holds shares in [0, 1]). A trio is the median and 80% range across the run's draws (p10 <= p50 <= p90; checked in tests/app/f5-funnel.test.ts, not expressible here). Strings shown on screen hold no en or em dash and none of the screen-banned phrases listed in docs/f5-wiring/APP.md.",
   "$defs": {
     "trio": {
       "type": "object",
-      "required": ["p10", "p50", "p90"],
+      "required": [
+        "p10",
+        "p50",
+        "p90"
+      ],
       "additionalProperties": false,
-      "properties": { "p10": { "type": "number", "minimum": 0 }, "p50": { "type": "number", "minimum": 0 }, "p90": { "type": "number", "minimum": 0 } }
+      "properties": {
+        "p10": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "p50": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "p90": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
     },
     "share_trio": {
       "type": "object",
-      "required": ["p10", "p50", "p90"],
+      "required": [
+        "p10",
+        "p50",
+        "p90"
+      ],
       "additionalProperties": false,
-      "properties": { "p10": { "type": "number", "minimum": 0, "maximum": 1 }, "p50": { "type": "number", "minimum": 0, "maximum": 1 }, "p90": { "type": "number", "minimum": 0, "maximum": 1 } }
+      "properties": {
+        "p10": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "p50": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "p90": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
     },
-    "area_kind": { "enum": ["state", "county", "house", "senate", "municipality"] },
-    "bill_id": { "enum": ["hb2186", "sb1346", "hb2185", "hb2155"] },
-    "policy_id": { "enum": ["hb2186", "sb1346", "hb2185", "hb2155", "middle", "tod", "fees", "fees_documented"] },
-    "setting_key": { "type": "string", "pattern": "^(official|[a-z0-9_]+)$", "description": "\"official\", or a stored lever run id from app/public/bundles/pa/levers.json runs (app/lib/levers.ts LEVER_RUN_SETTINGS)." },
-    "source": { "type": "string", "minLength": 3, "description": "File and JSON Pointer (or run id and pointer) the figure was read from; shown on hover and in the sources view." },
+    "area_kind": {
+      "enum": [
+        "state",
+        "county",
+        "house",
+        "senate",
+        "municipality"
+      ]
+    },
+    "bill_id": {
+      "enum": [
+        "hb2186",
+        "sb1346",
+        "hb2185",
+        "hb2155"
+      ]
+    },
+    "policy_id": {
+      "enum": [
+        "hb2186",
+        "sb1346",
+        "hb2185",
+        "hb2155",
+        "middle",
+        "tod",
+        "fees",
+        "fees_documented"
+      ]
+    },
+    "setting_key": {
+      "type": "string",
+      "pattern": "^(official|[a-z0-9_]+)$",
+      "description": "\"official\", or a stored lever run id from app/public/bundles/pa/levers.json runs (app/lib/levers.ts LEVER_RUN_SETTINGS)."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 3,
+      "description": "File and JSON Pointer (or run id and pointer) the figure was read from; shown on hover and in the sources view."
+    },
     "area_head": {
       "type": "object",
-      "required": ["schema_version", "kind", "id", "name"],
+      "required": [
+        "schema_version",
+        "kind",
+        "id",
+        "name"
+      ],
       "properties": {
-        "schema_version": { "type": "string" },
-        "kind": { "$ref": "#/$defs/area_kind" },
-        "id": { "type": "string", "pattern": "^(42|42[0-9]{3}|[0-9]{3}|42[0-9]{8})$", "description": "state 42; county 5-digit FIPS; House and Senate 3-digit district (zero padded); municipality 10-digit state+county+county subdivision code (as app/public/bundles/pa/places/municipality)." },
-        "name": { "type": "string", "minLength": 1 }
+        "schema_version": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/area_kind"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^(42|42[0-9]{3}|[0-9]{3}|42[0-9]{8})$",
+          "description": "state 42; county 5-digit FIPS; House and Senate 3-digit district (zero padded); municipality 10-digit state+county+county subdivision code (as app/public/bundles/pa/places/municipality)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     }
   }

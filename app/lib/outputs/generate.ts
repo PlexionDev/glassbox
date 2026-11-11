@@ -23,7 +23,7 @@ import { effectiveSettings, ledger, overlayWorkspace, POLICY_LEVERS, resolveLeve
 import { caveatSet, confidencePlain } from "../results.ts";
 import { E191_NOTE, REACH_READINGS, reachOf, uncertainReachText } from "../scope.ts";
 import { forecastFor, type Cite, type Geo, type HistoryFile, type PolicyId, type WorkspaceFile } from "../workspace.ts";
-import { BASIS_WORDS, OBSERVED_LABEL, STAGE_TEXT, STEP_IDS, STEP_WORDS, pencilsPassed, LENS_NAMES, OUTCOME_WORDS, type BillId, type FunnelArea, type FunnelIndex, type LensArea, type PencilsArea, type PencilsIndex } from "../funnel.ts";
+import { BASIS_WORDS, OBSERVED_LABEL, STAGE_TEXT, STEP_IDS, STEP_WORDS, pencilsPassed, LENS_NAMES, OUTCOME_WORDS, type BillId, type FunnelArea, type FunnelIndex, type LensArea, type LensIndex, type PencilsArea, type PencilsIndex } from "../funnel.ts";
 import { chartImage, chartPlace, chartSvg, Hh, MB, ML, MR, MT, W, type ChartSpec, type Palette, type Q } from "./chart.ts";
 import { bills, esc, I80, lit, prefix, Reader, year, type Block, type ChartKeyItem, type ChartLabel, type Doc, type N, type Seg } from "./doc.ts";
 import { FISCAL_TEXT, LEVELS, SENSITIVITIES, closureRows, fiscalView, isMiddle, marketValueSchool, signRows, signSentence, type Cell, type FCite, type FiscalBundle, type FiscalView, type Reading } from "../fiscal.ts";
@@ -52,13 +52,13 @@ export interface Bundles {
   f5?: F5Docs;
 }
 export interface F5Docs {
-  fi: FunnelIndex; fa: FunnelArea; pi: PencilsIndex; pa: PencilsArea; la?: LensArea | null;
-  paths: { fi: string; fa: string; pi: string; pa: string; la?: string };
+  fi: FunnelIndex; fa: FunnelArea; pi: PencilsIndex; pa: PencilsArea; li?: LensIndex | null; la?: LensArea | null;
+  paths: { fi: string; fa: string; pi: string; pa: string; la?: string; li?: string };
 }
 /** Repository paths of the freeze-5 files for an area. */
 export function f5Paths(geo: Geo): F5Docs["paths"] {
   const a = geo.kind === "state" || !geo.id ? "state/42" : `${geo.kind}/${geo.id}`;
-  return { fi: `${B}/pa/funnel_geo/index.json`, fa: `${B}/pa/funnel_geo/${a}.json`, pi: `${B}/pa/pencils/index.json`, pa: `${B}/pa/pencils/${a}.json`, la: `${B}/pa/lenses/${a}.json` };
+  return { fi: `${B}/pa/funnel_geo/index.json`, fa: `${B}/pa/funnel_geo/${a}.json`, pi: `${B}/pa/pencils/index.json`, pa: `${B}/pa/pencils/${a}.json`, la: `${B}/pa/lenses/${a}.json`, li: `${B}/pa/lenses/index.json` };
 }
 export interface OutView { geo: Geo; policy: PolicyId; economy: Economy; user: Settings }
 export type DocKind = "report" | "memo" | "summary" | "paper" | "bill" | "data";
@@ -405,13 +405,15 @@ function funnelBlocksF5(c: Ctx, f: F5Docs): Block[] {
       : [`${STEP_WORDS[id]}: does not apply to this bill.`];
   });
   const pm = pencilsPassed(f.pi) ? f.pa.modelled?.bills[bill]?.settings.official ?? null : null;
-  const pencils: Seg[] = pm
+  const gate = pencilsPassed(f.pi);
+  const pencils: Seg[] = none && pm ? [`${STAGE_TEXT.pencils.label}: none; the bill does not reach this area.`] : pm
     ? [`${STAGE_TEXT.pencils.label}: `, c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p50`), " (", I80, " range ", c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p10`), " to ", c.r.n("pa", `/modelled/bills/${bill}/settings/official/homes/p90`), "), at today's costs and rents."]
     : [`${OBSERVED_LABEL}: `, c.r.n("pa", "/observed/buildings"), " buildings with two to four homes (", c.r.n("pa", "/observed/homes"), " homes) permitted from ", year(c.r, "pi", "/observed/first_year"), " to ", year(c.r, "pi", "/observed/last_year"),
-      ". The model's own test of whether buildings pay has not passed (", c.r.q("pi", "/registration"), "), so its figure for this stage is not shown; this observed count stands in its place."];
+      ...(gate ? [". The model's test of whether buildings pay passed (", c.r.q("pi", "/registration"), "), but this area has no modelled figure for this stage in the bundle; this observed count stands in its place."] as Seg[]
+        : [". The model's own test of whether buildings pay has not passed (", c.r.q("pi", "/registration"), "), so its figure for this stage is not shown; this observed count stands in its place."] as Seg[])];
   const built = none ? null : c.fig(forecast(c)?.addedFive ?? null);
   const builtSegs: Seg[] = none ? [`${STAGE_TEXT.built.label}: none.`] : built ? [`${STAGE_TEXT.built.label}: `, ...range(built), c.yours ? ", under your assumptions." : "."] : [`${STAGE_TEXT.built.label}: `, ...tri(`${base}/likely_built/homes`), " homes."];
-  return [h3("From homes allowed to homes likely built"), ...(f.fi.fixture || f.pi.fixture ? [p("Test fixture: these funnel figures are synthetic and stand in for the funnel bundle.")] : []), { b: "list", ordered: true, items: [
+  return [h3("From homes allowed to homes likely built"), ...(f.fi.fixture || f.pi.fixture || !!f.li?.fixture ? [p("Test fixture: these funnel and lens figures are synthetic and stand in for the funnel bundle.")] : []), { b: "list", ordered: true, items: [
     stage(STAGE_TEXT.unlocked.label, `${base}/unlocked`),
     stage(STAGE_TEXT.fits.label, `${base}/fits`),
     pencils,

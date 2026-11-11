@@ -171,10 +171,15 @@ QUOTE_FIELDS = {
     # a pruned copy of validation/fiscal/fiscal_42.json checked by fiscal_bundle_problems): stored cautions, the list of
     # what is not available, each parameter's reason, citation and range text, and the rebuild command
     "cautions", "not_available", "why", "citation", "range", "built_by",
+    # D-392: the freeze-5 Pencils index's registered experiment id ("E-193"), quoted as an identifier
+    "registration",
 }
 # D-357: the fiscal bundle's formulas (/formulas/<name>, plain-words method text) and parameter ids (/parameters/<i>/id,
 # some carry a county code) are quoted verbatim; the field is the formula's name, so these are matched by pointer.
 FISCAL_QUOTE_POINTERS = re.compile(r"/formulas/[a-z_]+|/parameters/\d+/id")
+# D-392: a per-area lens result's bottleneck sentence (app/public/bundles/pa/lenses/<kind>/<id>.json), quoted verbatim;
+# its field is the generic "text", so it is matched by pointer.
+LENS_QUOTE_POINTERS = re.compile(r"/results/[a-z0-9_]+/settings/[a-z0-9_]+/bottleneck/text")
 PREFIX_FIELDS = {"model_code_sha256", "table_sha256", "fetched_at", "sha256", "run_json_sha256"}  # D-352: run-file records in the app bundles
 
 NUMBER_TEXT = re.compile(r"^[−+-]?\$?\d[\d,]*(?:\.\d+)?(?:%|×)?$")
@@ -253,7 +258,7 @@ def check_rule(rule: str, text: str, value, value2=None, pointer: str = "", dp: 
                 return f"text {text!r} != value {value!r} (dashes in words)"
             # D-352: a starter bill's provision ids (bills.json lever_settings), quoted as identifiers
             provision_id = field == "id" and re.fullmatch(r"/variants/[a-z0-9_]+/lever_settings/\d+/id", pointer) is not None
-            fiscal_quote = FISCAL_QUOTE_POINTERS.fullmatch(pointer) is not None
+            fiscal_quote = FISCAL_QUOTE_POINTERS.fullmatch(pointer) is not None or LENS_QUOTE_POINTERS.fullmatch(pointer) is not None
             if re.search(r"\d", text) and field not in QUOTE_FIELDS and not provision_id and not fiscal_quote:
                 return f"string field {field!r} carries digits but is not a listed quote field"
             return None

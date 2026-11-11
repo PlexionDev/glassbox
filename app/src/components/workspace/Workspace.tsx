@@ -28,7 +28,7 @@ import {
   GEO_KINDS, POLICIES_BY_STATE, citeSource, forecastFor, geoName, historyFor, parseView, plainText, triple, viewQuery,
   type Cite, type Geo, type GeoKind, type HistoryFile, type PolicyId, type Q, type View, type WorkspaceFile,
 } from "../../../lib/workspace.ts";
-import { funnelFor, settingFor, type NextFunnelFile } from "../../../lib/funnel.ts";
+import { funnelFor, type NextFunnelFile } from "../../../lib/funnel.ts";
 import { leversQuery, overlayWorkspace, parseLevers, resolveLevers, resultLabel, type LeversFile, type Resolved, type Settings } from "../../../lib/levers.ts";
 import { MEDIANS_NOTE, answerLine, confidencePlain, workspaceCaveats } from "../../../lib/results.ts";
 import { bustCoverage, lowerEstimates, parseDisplayFigures, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
@@ -38,7 +38,7 @@ import { DOC_KINDS } from "../../../lib/outputs/generate.ts";
 import { plainCodes } from "../../../lib/plain.ts";
 import type { AccuracyFile } from "../../../lib/accuracy.ts";
 import { useAnswers } from "../useAnswers.ts";
-import { Funnel, f5Views, useF5 } from "./Funnel.tsx";
+import { Funnel, f5Setting, f5Views, useF5 } from "./Funnel.tsx";
 import { Timeline } from "./Timeline.tsx";
 import { ScopePanel } from "./ScopePanel.tsx";
 import { LeverPanel } from "./LeverPanel.tsx";
@@ -274,10 +274,11 @@ export function Workspace() {
   const runKey = resolved.kind === "exact" ? resolved.run : null;
   const f5r = st === "PA" && f5.state === "ready" ? (() => {
     // likely built as the answer reads it (chosen economy), from the same settings the funnel shows
-    const official = settingFor(f5.files.fi, runKey) === "official";
+    const setting = f5Setting(view.policy, runKey, [f5.files]);
+    const official = setting === "official";
     const c = official ? forecastFor(ws, view.geo, view.policy, view.economy)?.addedFive ?? null : forecast?.addedFive ?? null;
     const q = triple(c);
-    const v = f5Views(f5.files, view.policy, runKey, q ? { q, src: citeSource(official ? ws : wsE, c) } : null, yours);
+    const v = f5Views(f5.files, view.policy, setting, q ? { q, src: citeSource(official ? ws : wsE, c) } : null, yours);
     return { funnel: v.funnel, lens: v.lens };
   })() : null;
   const byEconomy = ECONOMIES.map((e) => {

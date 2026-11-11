@@ -12,8 +12,8 @@
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../../lib/loader.ts";
 import {
-  areaPath, funnelView, lensView, municipalitiesFor, settingFor,
-  type Area, type FunnelArea, type FunnelIndex, type FunnelViewPick, type LensArea, type LensIndex, type LensPick, type NextFunnelFile, type PencilsArea, type PencilsIndex,
+  areaPath, commonSetting, funnelView, lensView, municipalitiesFor, settingFor,
+  type Area, type Note, type FunnelArea, type FunnelIndex, type FunnelViewPick, type LensArea, type LensIndex, type LensPick, type NextFunnelFile, type PencilsArea, type PencilsIndex,
 } from "../../../lib/funnel.ts";
 import { citeSource, triple, type Cite, type Geo, type PolicyId, type WorkspaceFile } from "../../../lib/workspace.ts";
 import { FunnelLegacy } from "./FunnelLegacy.tsx";
@@ -54,9 +54,14 @@ export function useF5(area: Area | null): F5State {
   return st;
 }
 
-/** Both views for one area, policy and stored run (null run: official). */
-export function f5Views(files: F5Files, policy: PolicyId, runKey: string | null, built: { q: [number, number, number]; src: string } | null, changed: boolean): { funnel: FunnelViewPick; lens: LensPick | null; setting: string } {
-  const setting = settingFor(files.fi, runKey);
+/** The setting every file in view holds (the area's, and a picked municipality's), else official. */
+export function f5Setting(policy: PolicyId, runKey: string | null, all: F5Files[]): string {
+  if (!all.length) return "official";
+  return commonSetting(settingFor(all[0]!.fi, runKey), policy, all.map((x) => ({ fa: x.fa, pi: x.pi, pa: x.pa, la: x.la })));
+}
+
+/** Both views for one area, policy and setting (from f5Setting, so settings never mix). */
+export function f5Views(files: F5Files, policy: PolicyId, setting: string, built: { q: [number, number, number]; src: string } | null, changed: boolean): { funnel: FunnelViewPick; lens: LensPick | null; setting: string } {
   return {
     setting,
     funnel: funnelView({ index: files.fi, area: files.fa, pIndex: files.pi, pArea: files.pa, policy, settingKey: setting, built, changed, paths: files.paths }),
@@ -67,6 +72,11 @@ export function f5Views(files: F5Files, policy: PolicyId, runKey: string | null,
 /** Sets a bar's width as a share of the first stage (geometry only). */
 const barWidth = (share: number) => (node: HTMLSpanElement | null) => { if (node) node.style.width = `${Math.max(0, Math.min(1, share)) * 100}%`; };
 
+function NoteLine({ n, block }: { n: Note; block: boolean }) {
+  const p = n.src ? { title: n.src, "data-src": n.src } : {};
+  return block ? <p className="ws-note" {...p}>{n.text}</p> : <span className="ws-note" {...p}>{n.text}</span>;
+}
+
 export function FunnelStages({ pick }: { pick: FunnelViewPick }) {
   if (!pick.ok) return <p className="ws-note" data-f5="message">{pick.message}</p>;
   const v = pick.view;
@@ -75,7 +85,7 @@ export function FunnelStages({ pick }: { pick: FunnelViewPick }) {
     <div className="ws-f5" data-f5="funnel">
       {v.fixture && <p className="ws-caveat" data-f5="fixture">Test fixture: these figures are synthetic and stand in for the funnel bundle.</p>}
       <p className="ws-sub">{v.area}, {v.bill}. Median and 80% range over the run's simulated draws.</p>
-      {v.notes.map((n) => <p key={n} className="ws-note">{n}</p>)}
+      {v.notes.map((n) => <NoteLine key={n.text} n={n} block />)}
       <ol className="ws-f5-stages">
         {v.stages.map((s) => (
           <li key={s.id} className={`ws-f5-stage${s.observed ? " ws-f5-observed" : ""}`} data-stage={s.id}>
@@ -92,7 +102,7 @@ export function FunnelStages({ pick }: { pick: FunnelViewPick }) {
                 {s.rows.map((r) => <li key={r.id} title={r.src} data-src={r.src} data-step={r.id}><strong>{r.name}</strong>: {r.text}{r.basis ? <span className="ws-f5-basis">; {r.basis}</span> : null}</li>)}
               </ul>
             </details>}
-            {s.notes.map((n) => <span key={n} className="ws-note">{n}</span>)}
+            {s.notes.map((n) => <NoteLine key={n.text} n={n} block={false} />)}
           </li>
         ))}
       </ol>
@@ -104,6 +114,7 @@ export function LensStrip({ pick, detail }: { pick: LensPick; detail: boolean })
   if (!pick.ok) return <p className="ws-note" data-f5="lens-message">{pick.message}</p>;
   return (
     <div data-f5="lenses">
+      {pick.fixture && <p className="ws-caveat" data-f5="fixture">Test fixture: these lens results are synthetic and stand in for the lens bundle.</p>}
       <ul className="ws-lenses">
         {pick.lenses.map((l) => <li key={l.id} className={`ws-lens ws-lens-${l.outcome}`}><strong>{l.name}</strong>: {l.word}{l.basis ? ` (${l.basis})` : ""}{l.fragile ? ", close to a band edge" : ""}</li>)}
       </ul>
@@ -137,12 +148,12 @@ export function Funnel({ f5, f, w, wYours, geo, policy, policyLabel, eligibleLot
     </>;
   }
   const files = f5.files;
-  const setting = settingFor(files.fi, runKey);
+  const setting = f5Setting(policy, runKey, [files, ...(muni && mf.state === "ready" ? [mf.files] : [])]);
   const cite = setting === "official" ? addedFive : addedFiveYours;
   const q = triple(cite);
-  const own = f5Views(files, policy, runKey, q ? { q, src: citeSource(setting === "official" ? w : wYours, cite) } : null, yours);
+  const own = f5Views(files, policy, setting, q ? { q, src: citeSource(setting === "official" ? w : wYours, cite) } : null, yours);
   const munis = municipalitiesFor(files.fi, geo);
-  const m = muni && mf.state === "ready" ? f5Views(mf.files, policy, runKey, null, yours) : null;
+  const m = muni && mf.state === "ready" ? f5Views(mf.files, policy, setting, null, yours) : null;
   return (
     <div className="ws-f5-card">
       <FunnelStages pick={own.funnel} />

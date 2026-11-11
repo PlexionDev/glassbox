@@ -47,8 +47,9 @@ export function bundles(geo: Geo): Bundles {
 function f5For(geo: Geo): Pick<Bundles, "f5"> {
   const p = f5Paths(geo);
   if (![p.fi, p.fa, p.pi, p.pa].every((f) => existsSync(join(ROOT, f)))) return {};
-  const la = p.la && existsSync(join(ROOT, p.la)) ? J(p.la) : null;
-  return { f5: { fi: J(p.fi), fa: J(p.fa), pi: J(p.pi), pa: J(p.pa), la, paths: la ? p : { fi: p.fi, fa: p.fa, pi: p.pi, pa: p.pa } } };
+  const lens = p.la && p.li && existsSync(join(ROOT, p.la)) && existsSync(join(ROOT, p.li));
+  const la = lens ? J(p.la!) : null, li = lens ? J(p.li!) : null;
+  return { f5: { fi: J(p.fi), fa: J(p.fa), pi: J(p.pi), pa: J(p.pa), la, li, paths: lens ? { fi: p.fi, fa: p.fa, pi: p.pi, pa: p.pa, la: p.la } : { fi: p.fi, fa: p.fa, pi: p.pi, pa: p.pa } } };
 }
 
 export const SAMPLES: { slug: string; geo: Geo }[] = [

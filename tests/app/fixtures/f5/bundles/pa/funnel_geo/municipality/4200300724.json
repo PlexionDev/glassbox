@@ -145,7 +145,7 @@
        "p90": 12
       },
       "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/municipality/4200300724.json#/bills/hb2186/settings/official/likely_built",
-      "basis": "shared_from_county"
+      "basis": "shared_from_county_by_fits"
      }
     },
     "adu_min_800": {
@@ -286,7 +286,7 @@
        "p90": 12
       },
       "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/municipality/4200300724.json#/bills/hb2186/settings/adu_min_800/likely_built",
-      "basis": "shared_from_county"
+      "basis": "shared_from_county_by_fits"
      }
     }
    }
@@ -431,7 +431,7 @@
        "p90": 11
       },
       "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/municipality/4200300724.json#/bills/sb1346/settings/official/likely_built",
-      "basis": "shared_from_county"
+      "basis": "shared_from_county_by_fits"
      }
     }
    }
@@ -575,7 +575,7 @@
        "p90": 12
       },
       "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/municipality/4200300724.json#/bills/hb2185/settings/official/likely_built",
-      "basis": "shared_from_county"
+      "basis": "shared_from_county_by_fits"
      }
     },
     "mm_u3_market": {
@@ -715,7 +715,7 @@
        "p90": 12
       },
       "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/municipality/4200300724.json#/bills/hb2185/settings/mm_u3_market/likely_built",
-      "basis": "shared_from_county"
+      "basis": "shared_from_county_by_fits"
      }
     }
    }
@@ -860,7 +860,7 @@
        "p90": 11
       },
       "source": "tests/app/fixtures/f5 (synthetic) funnel_geo/municipality/4200300724.json#/bills/hb2155/settings/official/likely_built",
-      "basis": "shared_from_county"
+      "basis": "shared_from_county_by_fits"
      }
     }
    }

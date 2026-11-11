@@ -67,8 +67,11 @@ export function OutputsPage() {
     // D-392: the freeze-5 funnel files for the area, when they are in the build (absent: the legacy funnel lines)
     const fp = f5Paths(view.geo);
     const rel = (x: string) => x.replace(/^app\/public\/bundles\//, "");
-    Promise.all([fp.fi, fp.fa, fp.pi, fp.pa, fp.la!].map((x) => r.json(rel(x)).catch(() => null)))
-      .then(([fi, fa, pi, pa, la]) => setF5(fi && fa && pi && pa ? { fi, fa, pi, pa, la, paths: la ? fp : { fi: fp.fi, fa: fp.fa, pi: fp.pi, pa: fp.pa } } as F5Docs : null));
+    Promise.all([fp.fi, fp.fa, fp.pi, fp.pa, fp.la!, fp.li!].map((x) => r.json(rel(x)).catch(() => null)))
+      .then(([fi, fa, pi, pa, la, li]) => {
+        const lens = !!(la && li);
+        setF5(fi && fa && pi && pa ? { fi, fa, pi, pa, la: lens ? la : null, li: lens ? li : null, paths: lens ? { fi: fp.fi, fa: fp.fa, pi: fp.pi, pa: fp.pa, la: fp.la } : { fi: fp.fi, fa: fp.fa, pi: fp.pi, pa: fp.pa } } as F5Docs : null);
+      });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const built = useMemo(() => {
