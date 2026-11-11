@@ -609,7 +609,7 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
             try:
                 score(clone, mode="dry_run", branch=branch)
                 step("a second run is refused (marker in the history)", False)
-            except SystemExit as e:
+            except (SystemExit, PermissionError) as e:  # the unlock refuses first (the result commit is unreviewed), then the scored-once check
                 step("a second run is refused (marker in the history)", "refused" in str(e), str(e)[:200])
             try:
                 RD.read_rows("sep_ytd", [2026], raw=clone / "data/raw_asof/e193", root=clone, tranches=("A", "B"))
