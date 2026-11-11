@@ -342,6 +342,96 @@
    ],
    "pipeline_frozen": false,
    "consumer": "economic study constant dollars (D-291) and builder economics R1 item 12; not copied by make data"
+  },
+  {
+   "source_id": "census_cousub_reach",
+   "table": "cousub_reach",
+   "file": "data/frozen/census_cousub_reach/cousub_reach_pa.csv",
+   "bytes": 244170,
+   "sha256": "7238589d6170128e1c0b76ef223dcb45ea04375f9365d9540d5df8426ea2a1e0",
+   "fetched_at": "2026-11-11T00:30:57+00:00",
+   "version": "Pennsylvania county subdivisions (2,572 rows after the Lake Erie water row; 2,560 municipalities, 12 in more than one county): 2020 PL 94-171 P1 population, 2020 Gazetteer land, ACS 2020-2024 B25024 homes",
+   "fetched_from": [
+    "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Pennsylvania/pa2020.pl.zip",
+    "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_cousubs_national.zip",
+    "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25024.dat"
+   ],
+   "raw_files": [
+    {
+     "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Pennsylvania/pa2020.pl.zip",
+     "sha256": "2d33a7dab29c8dd5692bbde203d253e06eebbc44fcbaa96b1caa958d454026ae",
+     "bytes": 57240396
+    },
+    {
+     "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_cousubs_national.zip",
+     "sha256": "2225787f98a05729614a0827c805c19e2a3a79b69d62bd94ea1e07a6d4530c66",
+     "bytes": 1496760
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25024.dat",
+     "sha256": "26ff26c645d1abc55c3b47998931cea45af40600a6e8d36228d3ed7493add2ef",
+     "bytes": 47866463
+    }
+   ],
+   "note": "D-381: HB 2185 section 602(d) inputs (reach_population, F4 wave 1 group D). Fetched through pipeline.http and the source guard (census terms basis in pipeline/sources.yaml) by python -m adapters.national.census_cousub_reach freeze; build checks: P1 equals POP100, parts sum exactly to each county's population, land and ACS homes.",
+   "pipeline_frozen": false,
+   "consumer": "reach_population lever (model/src/exclusions.ts, wired by the integrator); not copied by make data"
+  },
+  {
+   "source_id": "census_cousub_reach",
+   "table": "cousub_reach_county",
+   "file": "data/frozen/census_cousub_reach/cousub_reach_county_pa.csv",
+   "bytes": 3803,
+   "sha256": "ba41962ee5146d5f5745bddadc22031bd2e7f53a51b35b5991837b59a84f85ad",
+   "fetched_at": "2026-11-11T00:30:57+00:00",
+   "version": "Pennsylvania counties (67) from the same three files, for the sum checks",
+   "fetched_from": [
+    "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Pennsylvania/pa2020.pl.zip",
+    "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_cousubs_national.zip",
+    "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25024.dat"
+   ],
+   "raw_files": [
+    {
+     "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Pennsylvania/pa2020.pl.zip",
+     "sha256": "2d33a7dab29c8dd5692bbde203d253e06eebbc44fcbaa96b1caa958d454026ae",
+     "bytes": 57240396
+    },
+    {
+     "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_cousubs_national.zip",
+     "sha256": "2225787f98a05729614a0827c805c19e2a3a79b69d62bd94ea1e07a6d4530c66",
+     "bytes": 1496760
+    },
+    {
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25024.dat",
+     "sha256": "26ff26c645d1abc55c3b47998931cea45af40600a6e8d36228d3ed7493add2ef",
+     "bytes": 47866463
+    }
+   ],
+   "note": "D-381: HB 2185 section 602(d) inputs (reach_population, F4 wave 1 group D). Fetched through pipeline.http and the source guard (census terms basis in pipeline/sources.yaml) by python -m adapters.national.census_cousub_reach freeze; build checks: P1 equals POP100, parts sum exactly to each county's population, land and ACS homes.",
+   "pipeline_frozen": false,
+   "consumer": "reach_population lever (model/src/exclusions.ts, wired by the integrator); not copied by make data"
+  },
+  {
+   "source_id": "census_cousub_reach",
+   "table": "block_cousub",
+   "file": "data/frozen/census_cousub_reach/block_cousub_pa.parquet",
+   "bytes": 1493064,
+   "sha256": "41987b3e07ba74d886d1e640accbc6a76fbaf9115ff4ba42cbb6cec4749e2977",
+   "fetched_at": "2026-11-11T00:30:57+00:00",
+   "version": "Pennsylvania 2020 census blocks (336,985) with their county subdivision code, from PL 94-171 summary level 750",
+   "fetched_from": [
+    "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Pennsylvania/pa2020.pl.zip"
+   ],
+   "raw_files": [
+    {
+     "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Pennsylvania/pa2020.pl.zip",
+     "sha256": "2d33a7dab29c8dd5692bbde203d253e06eebbc44fcbaa96b1caa958d454026ae",
+     "bytes": 57240396
+    }
+   ],
+   "note": "D-381 (coordinator ruling 1): built offline by python -m adapters.national.census_cousub_reach blocks from the already-archived zip (SHA-256 checked, no new fetch); block population summed by county subdivision equals pop_2020 of every row of cousub_reach_pa.csv.",
+   "pipeline_frozen": false,
+   "consumer": "district allocation for county-subdivision exclusions (cli/district-increments.ts placeSplitShares); not copied by make data"
   }
  ]
 }

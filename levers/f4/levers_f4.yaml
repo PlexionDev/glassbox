@@ -81,6 +81,14 @@ sources_read:
     sha256: 70915fa99e4799e55ab861fc3dcb3cd9afe65d8680d238b6dcff49d012d06289
     read: "2026-11-10. Cleared by a direct register_gated call in a scratch helper, not by a recorded host row: the Terms of Use page (www.seattle.gov) and then the report (seattle.gov) were read under that basis, and the seattle.gov and www.seattle.gov rows in pipeline/access_extra.yaml were written after the reads. robots.txt was checked by the guard for both hosts."
     frozen: "Neighborhood Residential zones, 2024. Exhibit 4: 798 ADUs; 780 on lots without a pre-existing ADU (167 one AADU, 249 one DADU, 32 ADUs as two AADUs, 330 as AADU plus DADU, 2 as more than one DADU); 18 (2%) on lots that already had one. Exhibit 5: 353 ADU-only sites, of which 27 AADU plus DADU and 1 with more than one DADU."
+  - source: "U.S. Census Bureau, 2020 Census Redistricting Data (PL 94-171), Pennsylvania (pa2020.pl.zip): table P1 cell 1 and AREALAND, summary levels 060 and 050"
+    sha256: 2d33a7dab29c8dd5692bbde203d253e06eebbc44fcbaa96b1caa958d454026ae
+    read: "2026-11-10 (U.S. local date; 2026-11-11 UTC) by python -m adapters.national.census_cousub_reach freeze through pipeline.http and the guard; cleared by the www2.census.gov terms basis already recorded in pipeline/sources.yaml (census open-data terms); recorded as census_cousub_reach (D-381). Same bytes as the census_pl_occupancy file of 2026-10-16."
+    frozen: "data/frozen/census_cousub_reach/cousub_reach_pa.csv (pop_2020): Pennsylvania 13,002,700 residents in 2,572 county-subdivision parts; P1_001N equals POP100 in every row; parts sum exactly to each county's 2020 population and AREALAND. Largest municipality: Philadelphia city 1,603,797. Municipalities at or above 5,000: 570; 10,000: 263; 20,000: 97. HB 2185 602(d) on whole municipalities, largest building allowed: four homes in 1,102, three in 108, two in 158, none in 1,192 (of 2,560)."
+  - source: "U.S. Census Bureau, ACS 2020-2024 5-year Summary File, table B25024 (acsdt5y2024-b25024.dat), summary levels 060 and 050"
+    sha256: 26ff26c645d1abc55c3b47998931cea45af40600a6e8d36228d3ed7493add2ef
+    read: "2026-11-10 (U.S. local date; 2026-11-11 UTC), same run, guard and terms basis"
+    frozen: "data/frozen/census_cousub_reach/cousub_reach_pa.csv (homes_all, sf_detached and 90% margins): Pennsylvania 5,806,452 homes, 3,287,467 single-family detached; county-subdivision parts sum exactly to each county's B25024 totals. Philadelphia city and Pittsburgh city equal the place counts the SB 1346 runs exclude (748,270 and 63,292; 161,908 and 70,572)."
   - source: "HB 2185 PN 2841 section 602(d) (bills/sources/HB2185_PN2841.txt, p3 l26 to p4 l19)"
     sha256: null
     read: "2026-11-10 from the repository's bill text (no fetch)"
@@ -732,14 +740,13 @@ levers:
       - id: f4_municipal_population_2020
         what: "Population of each municipality, as of the most recent decennial census (the census HB 2185 602(d) names)"
         label: measured
-        source: "2020 Census, PL 94-171 table P1, county subdivisions (registered Census PL source family); whole municipalities are formed by summing their county parts"
+        source: "2020 Census, PL 94-171 table P1, county subdivisions (pipeline/sources.yaml census_cousub_reach; pa2020.pl.zip SHA-256 2d33a7da...26ae; read 2026-11-10, D-381), frozen in data/frozen/census_cousub_reach/cousub_reach_pa.csv; whole municipalities are formed by summing their county parts"
         licence: "Public domain (17 U.S.C. 105)"
-        status: "to be measured, not yet read"
         central: null
         range: null
-        range_note: "Exact census count once read."
+        range_note: "Exact census count, one per county part (2,572 parts, 13,002,700 residents)."
         units: residents
-        verified: false
+        verified: true
       - id: f4_municipal_land_area
         what: "Land area of each municipality (the divisor HB 2185 602(d) names)"
         label: measured
@@ -753,14 +760,13 @@ levers:
       - id: f4_municipal_homes
         what: "Single-family detached and all homes by municipality"
         label: measured
-        source: "ACS 5-year B25024, county subdivisions, same release as the county table"
+        source: "ACS 2020-2024 5-year B25024, county subdivisions, same release as the county table (pipeline/sources.yaml census_cousub_reach; acsdt5y2024-b25024.dat SHA-256 26ff26c6...d2ef; read 2026-11-10, D-381), frozen in data/frozen/census_cousub_reach/cousub_reach_pa.csv"
         licence: "Public domain"
-        status: "to be measured, not yet read"
         central: null
         range: null
-        range_note: "ACS margins; small townships are noisy."
+        range_note: "ACS 90% margins kept per part; small townships are noisy. Parts sum exactly to the county totals."
         units: homes
-        verified: false
+        verified: true
       - id: f4_district_reading_share
         what: "Under an alternative reading in which a zoning district's own density counts, the share of lots in non-qualifying municipalities that sit in qualifying districts"
         label: assumed

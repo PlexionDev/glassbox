@@ -30,6 +30,7 @@
  *           are the current plans (TIGER 2026, D-081); city (--place) results are not split by district.
  */
 
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "hyparquet";
 import { makeRng, range, streamSeed, type Rng } from "../model/index.ts";
@@ -122,14 +123,37 @@ export async function outsidePlaceShares(dir: string, exclude: { place: string; 
   return (await placeSplitShares(dir, exclude)).outside;
 }
 
+/** D-381: the frozen 2020 block to county subdivision map (adapters/national/census_cousub_reach.py `blocks`), read only
+ *  when an exclusion names a 10-digit county subdivision code; its SHA-256 must match data/frozen/manifest.json. */
+export const BLOCK_COUSUB_FILE = "data/frozen/census_cousub_reach/block_cousub_pa.parquet";
+
+async function blockCousubs(path: string, counties: string[]): Promise<Map<string, string>> {
+  const entry = (JSON.parse(readFileSync("data/frozen/manifest.json", "utf8")) as { files: { file: string; sha256: string }[] }).files.find((f) => f.file === path);
+  if (!entry) throw new Error(`district allocation: ${path} is not listed in data/frozen/manifest.json`);
+  if (createHash("sha256").update(readFileSync(path)).digest("hex") !== entry.sha256) throw new Error(`district allocation: ${path} does not match its SHA-256 in data/frozen/manifest.json`);
+  const rows = (await parquetReadObjects({ file: await asyncBufferFromFile(path), columns: ["block", "cousub"] })) as unknown as { block: string; cousub: string }[];
+  const out = new Map<string, string>();
+  for (const r of rows) if (counties.includes(r.block.slice(0, 5))) out.set(r.block, r.cousub);
+  return out;
+}
+
 /** Per county holding one of the places, and chamber: district -> share of the county's 2020 population outside the
- *  places (outside) and inside them (inside). */
-export async function placeSplitShares(dir: string, exclude: { place: string; county: string }[]): Promise<{ outside: PlaceShares; inside: PlaceShares }> {
+ *  places (outside) and inside them (inside). A place is a 7-digit place code (2020 blocks' place) or, D-381, a 10-digit
+ *  county subdivision code (state + county + county subdivision; the blocks' county subdivision from BLOCK_COUSUB_FILE).
+ *  With 7-digit places only, the map is not read and the shares are computed exactly as before. */
+export async function placeSplitShares(dir: string, exclude: { place: string; county: string }[], blockCousubFile = BLOCK_COUSUB_FILE): Promise<{ outside: PlaceShares; inside: PlaceShares }> {
   const out: PlaceShares = { upper: new Map(), lower: new Map() };
   const ins: PlaceShares = { upper: new Map(), lower: new Map() };
   if (!exclude.length) return { outside: out, inside: ins };
   const counties = [...new Set(exclude.map((e) => e.county))].sort();
-  const places = new Set(exclude.map((e) => e.place));
+  for (const e of exclude) {
+    if (!(/^\d{7}$/.test(e.place) || (/^\d{10}$/.test(e.place) && e.place.slice(0, 5) === e.county))) {
+      throw new Error(`district allocation: ${e.place}:${e.county} is neither a 7-digit place nor a 10-digit county subdivision of that county`);
+    }
+  }
+  const places = new Set(exclude.filter((e) => e.place.length === 7).map((e) => e.place));
+  const parts = new Set(exclude.filter((e) => e.place.length === 10).map((e) => e.place));
+  const cousubOf = parts.size ? await blockCousubs(blockCousubFile, counties.filter((c) => [...parts].some((p) => p.startsWith(c)))) : undefined;
   const file = await asyncBufferFromFile(`${dir}/districts/sld_block_assignment.parquet`);
   const meta = await parquetMetadataAsync(file);
   const bi = meta.schema.slice(1).findIndex((s) => s.name === "block");
@@ -147,7 +171,9 @@ export async function placeSplitShares(dir: string, exclude: { place: string; co
   }
   for (const c of counties) {
     for (const [target, keep] of [[out, false], [ins, true]] as const) {
-      const sel = rows.filter((r) => r.county === c && places.has(String(r.place ?? "")) === keep);
+      const inside = (r: Row) => places.has(String(r.place ?? "")) || (cousubOf !== undefined && parts.has(`${r.county}${cousubOf.get(r.block) ?? ""}`));
+      if (cousubOf) for (const r of rows) if (r.county === c && [...parts].some((p) => p.startsWith(c)) && !cousubOf.has(r.block)) throw new Error(`district allocation: block ${r.block} is not in ${blockCousubFile}`);
+      const sel = rows.filter((r) => r.county === c && inside(r) === keep);
       const tot = sel.reduce((a, r) => a + Number(r.pop), 0);
       for (const [ch, col] of [["upper", "sldu_district"], ["lower", "sldl_district"]] as const) {
         const m = new Map<string, number>();

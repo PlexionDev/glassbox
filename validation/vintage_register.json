@@ -20,11 +20,11 @@
   "verdicts": "labels only: no registered verdict, score or output changes"
  },
  "summary": {
-  "inputs_registered": 565,
+  "inputs_registered": 566,
   "inputs_used_by_tests": 396,
   "used_dated": 396,
   "used_undated": 0,
-  "registered_dated": 565,
+  "registered_dated": 566,
   "registered_undated": 0,
   "origins_and_cases": 60,
   "relabelled": 60,
@@ -14950,6 +14950,18 @@
    "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
    "release_date": "2012-12-31",
    "release_basis": "stated in the version string (pipeline/sources.yaml)"
+  },
+  "source:census_cousub_reach": {
+   "id": "source:census_cousub_reach",
+   "kind": "time_series",
+   "class": "single_release",
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/",
+   "version": "2020 Census Redistricting Data (PL 94-171) table P1 cell 1, summary levels 060 and 050; 2020 Gazetteer county subdivisions; ACS 2020-2024 5-year B25024, summary levels 060 and 050",
+   "access_date": "2026-11-10",
+   "archive": "fetched copy with SHA-256 in data/processed/provenance.json (raw files git-ignored; the publisher keeps no earlier vintage unless stated)",
+   "release_earliest": "2025-01-01",
+   "release_latest": "2026-11-10",
+   "release_basis": "earliest possible release: the day after the data period in the version string ends (the exact release date is not recorded in the repository)"
   },
   "source:census_decennial_tenure_age": {
    "id": "source:census_decennial_tenure_age",
