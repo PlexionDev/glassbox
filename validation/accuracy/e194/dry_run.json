@@ -1,14 +1,14 @@
 {
  "experiment": "E-194",
  "result": "pass",
- "commit": "e369ddd8ef5e288b9e43100356407cb9fa44d0de",
- "ran_utc": "2026-11-11T11:24:29+00:00",
+ "commit": "a5fefd48b80ed60118206b8b05a8b6f3f28c2c9e",
+ "ran_utc": "2026-11-11T11:32:01+00:00",
  "what": "tools/e194_market_balance.py dry-run: the scoring path on the synthetic inputs (seed 194) in a throwaway clone with a bare remote",
- "registration_draft_sha256": "c8f054f807c5e3011b72f28de16d6a82a608b1dd738bdcc5ed1da024c138d3a3",
+ "registration_draft_sha256": "92644dfa4f33e85c50cfa825fef2525479425614c8004fe98630435c9dcfdb66",
  "pool_sha256": "d561ad837479dace39733b291e1e8a253fbb8c9fc7770c5888fd26a38115baf2",
  "synthetic_sha256": "40730e719a45f570d5ddde5be5a0e734979727c1eec5a39f6a74002afe7d0a26",
  "code_sha256": {
-  "tools/e194_market_balance.py": "f9e28262e4c6735d08c0f01b5f4b182ec335510325a5a56eb7f4f1331029fc4a"
+  "tools/e194_market_balance.py": "61bf55e6773a2052ae6aa6dea7eebda26e7bec3001298186039597b2a517ee34"
  },
  "dummy_result": {
   "result": "FAIL",
@@ -41,7 +41,7 @@
   {
    "step": "the scorer refuses to run without the scoring unlock",
    "ok": true,
-   "detail": "wed_after=(STARTED,), root=root)\n  File \"/private/var/folders/6w/2xxv160x367_t_wf_5sg1fzh0000gn/T/e194-dry-run-nexhd7_g/clone/pipeline/scoring_unlock.py\", line 212, in require_scoring_unlock\n    raise ScoringRefused(f\"{experiment} scoring refused:\\n  \" + \"\\n  \".join(probs))\npipeline.scoring_unlock.ScoringRefused: E-194 scoring refused:\n  validation/accuracy/e194_scoring_unlock.json does not exist\n"
+   "detail": "wed_after=(STARTED,), root=root)\n  File \"/private/var/folders/6w/2xxv160x367_t_wf_5sg1fzh0000gn/T/e194-dry-run-u546_u_8/clone/pipeline/scoring_unlock.py\", line 212, in require_scoring_unlock\n    raise ScoringRefused(f\"{experiment} scoring refused:\\n  \" + \"\\n  \".join(probs))\npipeline.scoring_unlock.ScoringRefused: E-194 scoring refused:\n  validation/accuracy/e194_scoring_unlock.json does not exist\n"
   },
   {
    "step": "review and unlock commit through the hooks",
@@ -55,7 +55,7 @@
   {
    "step": "a real run with the CPI file absent is refused by the preflight before any marker (amendment 2)",
    "ok": true,
-   "detail": "warning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\ne194 preflight: refused: the CPI file /private/var/folders/6w/2xxv160x367_t_wf_5sg1fzh0000gn/T/e194-dry-run-nexhd7_g/clone/data/archive/bls_cpi_ppi_snapshot/2026-10-25/cu.data.1.AllItems is missing\n"
+   "detail": "warning: `VIRTUAL_ENV=/Users/paulmartinez/Projects/permit-f5-L/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\ne194 preflight: refused: the CPI file /private/var/folders/6w/2xxv160x367_t_wf_5sg1fzh0000gn/T/e194-dry-run-u546_u_8/clone/data/archive/bls_cpi_ppi_snapshot/2026-10-25/cu.data.1.AllItems is missing\n"
   },
   {
    "step": "score on the synthetic inputs: marker commit and push, measure, test, result commit and push",
@@ -70,7 +70,7 @@
   {
    "step": "marker and result are on the remote branch",
    "ok": true,
-   "detail": "E-194 scored once (stub): FAIL\nE-194 start marker: the one scoring run has started (scored once; tools/e194_market_balance.py)\nE-194 dry run: review record and scoring unlock\nE-194 dry run: registration copy\nD-397: E-194 G-E re-read on PA and NH under amendment 2 (pass)\nD-397: E-194 amendment 2 (ind"
+   "detail": "E-194 scored once (stub): FAIL\nE-194 start marker: the one scoring run has started (scored once; tools/e194_market_balance.py)\nE-194 dry run: review record and scoring unlock\nE-194 dry run: registration copy\nD-397: E-194 preflight exercise recorded in the release archive manifest\nD-397: E-194 amendm"
   },
   {
    "step": "a second run is refused (scored once)",

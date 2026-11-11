@@ -1,5 +1,5 @@
 {
- "status": "DRAFT (amendment 3, 2026-11-11): the fresh G-G review at d31bdc2a found no blocker and returned NOT CLEAR on one wording gap; every change below has the reason 'independent G-G review'. G-F is re-run on the final scorer; then a confirm-only review. No scoring branch, unlock or evidence read until it clears",
+ "status": "REGISTERED 2026-11-11, D-397, amendment 3 (independent G-G review): every rule fixed before any evidence-county value was read; G-E as read under amendment 2 (the measure and gate unchanged since; amendment 3 adds report-only readings and wording); G-F dry run on the final scorer (a5fefd48, 12 steps). Awaiting the confirm-only G-G review; no scoring branch, unlock or evidence read until it clears",
  "protocol": "validation/protocol_v2.json",
  "protocol_version": "2.4",
  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
@@ -252,7 +252,7 @@
    ]
   },
   "G-F": {
-   "dry_run_commit": "pending: set after the dry run of the amended scorer",
+   "dry_run_commit": "a5fefd48b80ed60118206b8b05a8b6f3f28c2c9e",
    "dataset": "synthetic ACS cells, permits, rents and CPI ratio for the pool counties (seed 194), validation/accuracy/e194/dry_run/synthetic_inputs.json",
    "steps": [
     "commit",
@@ -260,7 +260,8 @@
     "gitleaks",
     "branch_tracking",
     "unlock"
-   ]
+   ],
+   "record": "validation/accuracy/e194/dry_run.json"
   },
   "G-G": {
    "review_record": "validation/reviews/<commit>.json",
