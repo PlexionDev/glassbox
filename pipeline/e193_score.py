@@ -469,6 +469,11 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
         n = synthetic_files(fx)
         marker = clone / "validation/accuracy/e193_scoring_started.json"
         marker.write_text(json.dumps({"experiment": "E-193", "dry_run": True}) + "\n")
+        log.write_text(log.read_text() + f"| {dt.date.today().isoformat()} | Claude Code / Claude Opus 5.5 | E-193 dry run: start marker (throwaway clone) | dummy; never in the repository |\n")
+        _git(clone, "add", "-A", check=True)
+        c3 = subprocess.run(["git", "-C", str(clone), "-c", "user.email=" + "paul" + "@" + "plexion.com", "commit", "-q", "-m", f"E-193 dry run: start marker\n\n{coauthor}\n"], capture_output=True, text=True)
+        p3 = _git(clone, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
+        step("start marker committed through the hooks and pushed before any 2026 file is read", c3.returncode == 0 and p3.returncode == 0, c3.stdout + c3.stderr + p3.stderr)
         from pipeline import e193_place_reader as RD
         u = universe(2026, raw=fx, root=clone, tranches=("A",))
         step("reader: synthetic 2026 rows of tranche A parsed only after the unlock and marker; tranche B refused", bool(u), f"{len(u)} tranche A places of {n} synthetic rows")
