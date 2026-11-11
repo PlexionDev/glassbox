@@ -24,11 +24,60 @@ def test_ranks_and_mann_whitney():
     assert m.quantile([1, 2, 3, 4, 5], 0.1) == 1.4
 
 
-def test_evaluate_rule_and_adequacy():
-    rows = [{"geoid": f"53{i:03d}", "shortage": i < 12, "p50": 1 if i < 12 else -1, "units": 1000, "rent_growth": (0.2 if i < 12 else 0.0) + i / 1000} for i in range(24)]
-    assert m.evaluate(rows)["result"] == "PASS"
+def _row(i, short, growth, state="53"):
+    return {"geoid": f"{state}{i:03d}", "shortage": short, "surplus": not short, "p50": 1 if short else -1, "units": 1000, "rent_growth": growth,
+            "sensitivity_shortage": {"0.04": short, "0.06": short}, "household_growth_only_shortage": short}
+
+
+def test_van_elteren_and_rule():
+    rows = [_row(i, i < 12, (0.2 if i < 12 else 0.0) + i / 1000) for i in range(24)]
+    ev = m.evaluate(rows)
+    assert ev["result"] == "PASS" and ev["van_elteren"]["strata_used"] == ["53"]
+    # one stratum: van Elteren equals the rank-sum test without the continuity correction
+    mw = m.mann_whitney_greater([r["rent_growth"] for r in rows if r["shortage"]], [r["rent_growth"] for r in rows if not r["shortage"]])
+    assert abs(ev["van_elteren"]["z"] - (mw["u"] - 72) / ((144 / 12 * 25) ** 0.5)) < 1e-3
     assert m.evaluate([dict(r, rent_growth=-r["rent_growth"]) for r in rows])["result"] == "FAIL"
     assert m.evaluate(rows[:15])["result"] == "INSUFFICIENT EVIDENCE"  # only 3 other counties
+    # a stratum with one group adds nothing; the pooled minimum still counts every county
+    two = rows + [_row(i, True, 0.5, "37") for i in range(5)]
+    assert m.evaluate(two)["van_elteren"]["strata_used"] == ["53"]
+    rep = ev["reported_not_gating"]
+    assert set(rep) >= {"pooled_mann_whitney", "per_state_rank_biserial", "surplus_test", "vacancy_sensitivity", "household_growth_only_classifier"}
+
+
+def test_retry_backs_off_then_raises():
+    import urllib.error
+    calls, sleeps = [], []
+    m.SLEEP = sleeps.append
+    def get(url):
+        calls.append(url)
+        if len(calls) < 3:
+            raise urllib.error.HTTPError(url, 503, "busy", None, None)
+        return b"ok"
+    assert m.fetch_with_retry(get, "https://x.test/a") == b"ok" and sleeps == [2, 4]
+    def bad(url):
+        raise urllib.error.HTTPError(url, 404, "no", None, None)
+    try:
+        m.fetch_with_retry(bad, "https://x.test/b")
+        raise AssertionError("a 404 is not retried")
+    except urllib.error.HTTPError as e:
+        assert e.code == 404
+
+
+def test_marker_in_history(tmp_path):
+    import subprocess
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    for k, v in (("user.email", "tester"), ("user.name", "t"), ("commit.gpgsign", "false"), ("core.hooksPath", "/dev/null")):
+        subprocess.run(["git", "-C", str(tmp_path), "config", k, v], check=True)
+    (tmp_path / "a").write_text("x")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "a"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-q", "-m", "a"], check=True)
+    assert not m.marker_in_history(tmp_path)
+    (tmp_path / m.STARTED).parent.mkdir(parents=True)
+    (tmp_path / m.STARTED).write_text("{}")
+    subprocess.run(["git", "-C", str(tmp_path), "add", m.STARTED], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-q", "-m", "marker"], check=True)
+    assert m.marker_in_history(tmp_path)
 
 
 def test_sequence_file_reading():
@@ -55,9 +104,13 @@ def test_measure_is_seeded_and_signed():
     rates = {"acs_2015_2019": {b: 0.5 for b in m.BANDS}, "census_2000": json.loads((ROOT / m.STOCK).read_text())["national_rates"]["census_2000"]}
     a = m.measure("53001", c19, {"B25003_001": (900.0, 0.0)}, 50.0, rates)
     b = m.measure("53001", c19, {"B25003_001": (900.0, 0.0)}, 50.0, rates)
-    assert a == b and a["shortage"] and a["parts_p50"]["flow"] == 50.0
+    assert a == b and a["shortage"] and a["parts_p50"]["flow"] == 50.0 and set(a["sensitivity_shortage"]) == {"0.04", "0.06"}
     assert a["parts_p50"]["vacancy"] == round(0.05 * 410 - 5, 1)
     assert not m.measure("53001", c19, {"B25003_001": (900.0, 0.0)}, 1e7, rates)["shortage"]
+    gap = dict(c19)
+    del gap["B25007_005"]
+    assert m.measure("53001", gap, {"B25003_001": (900.0, 0.0)}, 50.0, rates)["missing"] == "input cell B25007_005"
+    assert m.measure("53001", c19 | {"B25004_002": (None, 0.0)}, {"B25003_001": (900.0, 0.0)}, 50.0, rates)["missing"] == "input cell B25004_002"
 
 
 def test_national_rates_from_the_nation_row():
@@ -90,3 +143,10 @@ def test_registration_and_pool_agree():
     assert hashlib.sha256(",".join(pool["counties"]).encode()).hexdigest() == reg["test_set"]["counties_sha256"] == pool["counties_sha256"]
     assert reg["measure"]["vintages"]["permits"].startswith("data/processed/permits_county_annual.parquet")
     assert reg["test"]["alpha"] == m.ALPHA and reg["seed"] == m.SEED
+    assert m.DRAWS == 5000 and "5,000 draws" in reg["measure"]["range"]
+    assert m.MIN_GROUP == 10 and "at least 10 counties" in reg["test"]["adequacy"]
+    assert m.NATURAL_RENTAL_VACANCY == 0.05 and "0.05 x renter_units" in reg["measure"]["rental_vacancy_gap"]
+    assert list(m.PERMIT_YEARS) == [2013, 2014, 2015, 2016, 2017] and "2013 to 2017" in reg["measure"]["flow"]
+    assert "van Elteren" in reg["test"]["rule"] and "never red" in reg["pass_effect"]
+    assert reg["outcome"]["rent_parquet_sha256"] == m.sha(ROOT / m.RENT)
+    assert "appended AI-USE-LOG rows" in reg["scoring"]["requires"]

@@ -49,6 +49,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 from pathlib import Path
 
@@ -228,21 +229,37 @@ def quantile(xs: list[float], q: float) -> float:
     return s[lo] + (s[min(lo + 1, len(s) - 1)] - s[lo]) * (h - lo)
 
 
+VACANCY_SENSITIVITY = (0.04, 0.06)  # G-D, reported only (amendment 2)
+
+
+def required_cells() -> list[str]:
+    """Every ACS 2015-2019 cell the measure reads: a missing one makes the county missing input (amendment 2), never 0."""
+    pop = [f"B01001_{l:03d}" for b in BANDS for l in POP_LINES[b] + [x + 24 for x in POP_LINES[b]]]
+    hh = [f"B25007_{l:03d}" for b in BANDS for l in HH_LINES[b] + [x + 10 for x in HH_LINES[b]]]
+    return pop + hh + ["B25003_001", "B25003_003", "B25004_002", "B25004_003"]
+
+
 def measure(geoid: str, c19: dict, c14: dict, permits: float, rates: dict) -> dict:
-    """The balance's draws for one county (registration measure); returns P10, P50, P90 and the parts' medians."""
+    """The balance's draws for one county (registration measure); P10, P50, P90, the shortage and surplus flags, and,
+    from the same draws, the report-only readings: the vacancy rate at 0.04 and 0.06 and the household-growth-only
+    classifier."""
+    for k in required_cells():
+        if c19.get(k, (None, 0))[0] is None:
+            return {"geoid": geoid, "missing": f"input cell {k}"}
+    if c14.get("B25003_001", (None, 0))[0] is None:
+        return {"geoid": geoid, "missing": "input cell B25003_001 (2010-2014)"}
     cells = {}
     for b in BANDS:
         cells[f"pop_{b}"] = _band(c19, "B01001", POP_LINES[b] + [l + 24 for l in POP_LINES[b]])
         cells[f"hh_{b}"] = _band(c19, "B25007", HH_LINES[b] + [l + 10 for l in HH_LINES[b]])
     ru = ("B25003_003", "B25004_003", "B25004_002")  # renter occupied, rented not occupied, for rent
-    cells["renter_units"] = (sum((c19.get(k, (0.0, 0.0))[0] or 0.0) for k in ru), math.sqrt(sum((c19.get(k, (0.0, 0.0))[1] or 0.0) ** 2 for k in ru)))
-    cells["for_rent"] = c19.get("B25004_002", (0.0, 0.0))
-    cells["hh19"], cells["hh14"] = c19.get("B25003_001", (None, 0.0)), c14.get("B25003_001", (None, 0.0))
-    if cells["hh19"][0] is None or cells["hh14"][0] is None:
-        return {"geoid": geoid, "missing": "households"}
+    cells["renter_units"] = (sum(c19[k][0] for k in ru), math.sqrt(sum((c19[k][1] or 0.0) ** 2 for k in ru)))
+    cells["for_rent"] = c19["B25004_002"]
+    cells["hh19"], cells["hh14"] = c19["B25003_001"], c14["B25003_001"]
     r = random.Random(f"{SEED}:{geoid}")
     keys = sorted(cells)
-    out, parts = [], {"headship": [], "vacancy": [], "flow": []}
+    out, sens, growth = [], {v: [] for v in VACANCY_SENSITIVITY}, []
+    parts = {"headship": [], "vacancy": [], "flow": []}
     now, r2000 = rates["acs_2015_2019"], rates["census_2000"]
     for _ in range(DRAWS):
         v = {k: max(0.0, r.gauss(cells[k][0] or 0.0, (cells[k][1] or 0.0) / 1.645)) for k in keys}
@@ -251,11 +268,17 @@ def measure(geoid: str, c19: dict, c14: dict, permits: float, rates: dict) -> di
         vg = max(0.0, NATURAL_RENTAL_VACANCY * v["renter_units"] - v["for_rent"])
         fl = (v["hh19"] - v["hh14"]) - permits
         out.append(hg + vg + fl)
+        for rate in VACANCY_SENSITIVITY:
+            sens[rate].append(hg + max(0.0, rate * v["renter_units"] - v["for_rent"]) + fl)
+        growth.append(v["hh19"] - v["hh14"])
         parts["headship"].append(hg)
         parts["vacancy"].append(vg)
         parts["flow"].append(fl)
     q = {k: round(quantile(out, p), 1) for k, p in (("p10", 0.1), ("p50", 0.5), ("p90", 0.9))}
-    return {"geoid": geoid, **q, "shortage": q["p10"] > 0, "parts_p50": {k: round(quantile(x, 0.5), 1) for k, x in parts.items()}, "permits": permits}
+    return {"geoid": geoid, **q, "shortage": q["p10"] > 0, "surplus": q["p90"] < 0,
+            "sensitivity_shortage": {f"{k:.2f}": quantile(x, 0.1) > 0 for k, x in sens.items()},
+            "household_growth_only_shortage": quantile(growth, 0.1) > 0,
+            "parts_p50": {k: round(quantile(x, 0.5), 1) for k, x in parts.items()}, "permits": permits}
 
 
 # --------------------------------------------------------------------------------------------- the test
@@ -302,27 +325,74 @@ def spearman(x: list[float], y: list[float]) -> float | None:
     return round(sxy / (sx * sy), 4) if sx and sy else None
 
 
+def van_elteren_greater(rows: list[tuple[str, float, bool]]) -> dict:
+    """Van Elteren test (Wilcoxon rank sums stratified, each stratum weighted 1/(N_s + 1)), one-sided: the flagged group
+    higher. rows: (stratum, value, flagged). Normal approximation with the tie correction; a stratum holding one group
+    only adds nothing."""
+    t = var = 0.0
+    used = []
+    for s in sorted({x[0] for x in rows}):
+        a = [x[1] for x in rows if x[0] == s and x[2]]
+        b = [x[1] for x in rows if x[0] == s and not x[2]]
+        if not a or not b:
+            continue
+        n = len(a) + len(b)
+        rk = ranks(a + b)
+        counts: dict[float, int] = {}
+        for x in a + b:
+            counts[x] = counts.get(x, 0) + 1
+        tie = sum(c ** 3 - c for c in counts.values())
+        t += (sum(rk[:len(a)]) - len(a) * (n + 1) / 2) / (n + 1)
+        var += len(a) * len(b) / 12 * ((n + 1) - tie / (n * (n - 1))) / (n + 1) ** 2
+        used.append(s)
+    z = t / math.sqrt(var) if var > 0 else 0.0
+    return {"z": round(z, 4), "p_one_sided": round(0.5 * math.erfc(z / math.sqrt(2)), 6), "strata_used": used}
+
+
+def _test(ok: list[dict], flag) -> dict:
+    a = [r for r in ok if flag(r)]
+    b = [r for r in ok if not flag(r)]
+    ve = van_elteren_greater([(r["geoid"][:2], r["rent_growth"], bool(flag(r))) for r in ok])
+    return {"n_flagged": len(a), "n_other": len(b), "share_flagged": round(len(a) / len(ok), 4) if ok else None, "van_elteren": ve}
+
+
 def evaluate(rows: list[dict]) -> dict:
-    """The registered rule on the scored rows (each with shortage, p50, units and real rent growth)."""
+    """The registered rule (amendment 2): the van Elteren test stratified by state, one-sided, alpha 0.05, each group at
+    least 10 counties pooled; the pooled Mann-Whitney, the per-state rank-biserials and every other reading reported only."""
     ok = [r for r in rows if r.get("rent_growth") is not None and "missing" not in r]
     a = [r["rent_growth"] for r in ok if r["shortage"]]
     b = [r["rent_growth"] for r in ok if not r["shortage"]]
     adequate = len(a) >= MIN_GROUP and len(b) >= MIN_GROUP
-    mw = mann_whitney_greater(a, b) if a and b else None
-    result = "INSUFFICIENT EVIDENCE" if not adequate else "PASS" if mw and mw["p_one_sided"] < ALPHA else "FAIL"
+    ve = van_elteren_greater([(r["geoid"][:2], r["rent_growth"], r["shortage"]) for r in ok])
+    result = "INSUFFICIENT EVIDENCE" if not adequate else "PASS" if ve["p_one_sided"] < ALPHA else "FAIL"
     per_state = {}
     for s in sorted({r["geoid"][:2] for r in ok}):
         sa = [r["rent_growth"] for r in ok if r["geoid"].startswith(s) and r["shortage"]]
         sb = [r["rent_growth"] for r in ok if r["geoid"].startswith(s) and not r["shortage"]]
         per_state[s] = {"n_shortage": len(sa), "n_other": len(sb), **({"rank_biserial": mann_whitney_greater(sa, sb)["rank_biserial"]} if sa and sb else {})}
-    return {"result": result, "rule": f"shortage counties (P10 > 0) show higher real rent growth than the others: one-sided Mann-Whitney p < {ALPHA}; "
-            f"each group at least {MIN_GROUP} counties, else INSUFFICIENT EVIDENCE (not passed)",
-            "mann_whitney": mw, "counties_scored": len(ok), "counties_without_outcome_or_input": len(rows) - len(ok),
-            "median_growth": {"shortage": round(quantile(a, 0.5), 4) if a else None, "other": round(quantile(b, 0.5), 4) if b else None},
-            "sign_at_median": {"positive": sum(1 for r in ok if r["p50"] > 0), "not_positive": sum(1 for r in ok if r["p50"] <= 0)},
-            "spearman_reported_not_a_gate": {"balance_p50": spearman([r["p50"] for r in ok], [r["rent_growth"] for r in ok]),
-                                             "balance_p50_per_1000_homes": spearman([1000 * r["p50"] / r["units"] for r in ok if r.get("units")], [r["rent_growth"] for r in ok if r.get("units")])},
-            "per_state_reported": per_state}
+    rest = [r["rent_growth"] for r in ok if not r["surplus"]]
+    sur = [r["rent_growth"] for r in ok if r["surplus"]]
+    missing: dict[str, int] = {}
+    for r in rows:
+        if "missing" in r:
+            k = r["missing"].split(" (")[0] if not r["missing"].startswith("input cell") else "input cell"
+            missing[k] = missing.get(k, 0) + 1
+        elif r.get("rent_growth") is None:
+            missing["outcome"] = missing.get("outcome", 0) + 1
+    return {"result": result, "rule": f"shortage counties (P10 > 0) show higher real rent growth than the others: van Elteren test stratified by state, "
+            f"one-sided, p < {ALPHA}; each group at least {MIN_GROUP} counties pooled, else INSUFFICIENT EVIDENCE (not passed)",
+            "van_elteren": ve, "n_shortage": len(a), "n_other": len(b), "counties_scored": len(ok), "excluded": missing,
+            "reported_not_gating": {
+                "pooled_mann_whitney": mann_whitney_greater(a, b) if a and b else None,
+                "per_state_rank_biserial": per_state,
+                "median_growth": {"shortage": round(quantile(a, 0.5), 4) if a else None, "other": round(quantile(b, 0.5), 4) if b else None},
+                "sign_at_median": {"positive": sum(1 for r in ok if r["p50"] > 0), "not_positive": sum(1 for r in ok if r["p50"] <= 0)},
+                "spearman": {"balance_p50": spearman([r["p50"] for r in ok], [r["rent_growth"] for r in ok]),
+                             "balance_p50_per_1000_homes": spearman([1000 * r["p50"] / r["units"] for r in ok if r.get("units")], [r["rent_growth"] for r in ok if r.get("units")])},
+                "surplus_test": {"rule": "P90 < 0 counties show lower real rent growth than the rest: one-sided Mann-Whitney", "n_surplus": len(sur), "n_rest": len(rest),
+                                 "mann_whitney": mann_whitney_greater(rest, sur) if rest and sur else None},
+                "vacancy_sensitivity": {k: _test(ok, lambda r, k=k: r["sensitivity_shortage"][k]) for k in (f"{v:.2f}" for v in VACANCY_SENSITIVITY)},
+                "household_growth_only_classifier": _test(ok, lambda r: r["household_growth_only_shortage"])}}
 
 
 # --------------------------------------------------------------------------------------------- inputs (real or stub)
@@ -345,42 +415,136 @@ def cpi_ratio(path: Path, expect_sha: dict) -> dict:
     raise SystemExit(f"e194: no CPI series of {CPI_SERIES} with 2019 and 2024 annual averages in {path}")
 
 
-def real_inputs(root: Path, counties: list[str], reg: dict, states=None, cpi_path: Path | None = None) -> dict:
-    """Every input through the guards: ACS sequence files over pipeline.http (www2.census.gov), the county permits
-    through pipeline.sealed (sealed county-years dropped at load), ACS 2020-2024 rent from data/processed, the CPI file."""
-    import polars as pl
-    from pipeline import http, sealed
+RENT = "data/processed/acs5_housing.parquet"
+PERMITS_TABLE = "data/processed/permits_county_annual.parquet"
+RETRY_CODES = (429, 500, 502, 503, 504)
+SLEEP = time.sleep
+FETCH_BOUND_BYTES = 600 * 2**20  # the evidence fetch's upper bound against the month's budget (preflight)
+
+
+def fetch_with_retry(get, url: str, retries: int = 4) -> bytes:
+    """get(url) with the back-off pipeline.http.download uses: HTTP 429 and 5xx, timeouts and dropped connections are
+    retried after 2, 4, 8 and 16 seconds; anything else, or the last failure, is raised (amendment 2)."""
+    import http.client
+    import socket
+    import urllib.error
+    for attempt in range(retries + 1):
+        try:
+            return get(url)
+        except urllib.error.HTTPError as e:
+            if e.code in RETRY_CODES and attempt < retries:
+                SLEEP(2 ** attempt * 2)
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError, socket.timeout, http.client.IncompleteRead, ConnectionResetError):
+            if attempt < retries:
+                SLEEP(2 ** attempt * 2)
+                continue
+            raise
+    raise RuntimeError(f"{url}: no response after {retries + 1} attempts")
+
+
+def make_fetch(log: list[dict]):
+    from pipeline import http
     cache: dict[str, bytes] = {}
-    log: list[dict] = []
 
     def fetch(url: str) -> bytes:
         if url not in cache:
-            b = http.fetch_bytes(url, timeout=300)
+            b = fetch_with_retry(lambda u: http.fetch_bytes(u, timeout=300), url)
             cache[url] = b
             log.append({"url": url, "utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"), "bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()})
         return cache[url]
+    return fetch
+
+
+def evidence_urls(look: dict[int, dict], states) -> list[str]:
+    out = []
+    for st in states:
+        abbr, folder = STATES.get(st) or DEV_STATES[st]
+        for v in (2014, 2019):
+            d = f"{BASE.format(v=v)}/data/5_year_seq_by_state/{folder}/All_Geographies_Not_Tracts_Block_Groups"
+            out.append(f"{d}/g{v}5{abbr}.csv")
+            out += sorted({f"{d}/{v}5{abbr}{spec['seq']:04d}000.zip" for spec in look[v].values()})
+    return out
+
+
+def preflight(root: Path, reg: dict, states, cpi_path: Path | None, fetch, stub: bool = False) -> dict:
+    """Before the start marker (amendment 2): every input that can be checked without reading an evidence county's value.
+    Any failure refuses the run with no marker written. Stub: the local checks only (no network, the stub's CPI)."""
+    import polars as pl
+    from pipeline import bandwidth, source_access
+    checks: list[str] = []
+    out: dict = {}
+    if not stub:
+        cp = cpi_path or Path(reg["outcome"]["deflator"]["path"])
+        cp = cp if cp.is_absolute() else root / cp
+        if not cp.exists():
+            raise SystemExit(f"e194 preflight: refused: the CPI file {cp} is missing")
+        out["cpi"] = cpi_ratio(cp, set(reg["outcome"]["deflator"]["accepted_sha256"]))
+        checks.append(f"CPI file SHA-256 {out['cpi']['file_sha256'][:12]}, ratio {out['cpi']['ratio']:.6f}")
+    stock = json.loads((root / STOCK).read_text())
+    r2000 = stock["national_rates"]["census_2000"]
+    if not all(isinstance(r2000.get(b), (int, float)) and r2000[b] > 0 for b in BANDS):
+        raise SystemExit("e194 preflight: refused: market_stock.json lacks a Census 2000 national rate")
+    checks.append("market_stock.json Census 2000 rates for all eight bands")
+    want = {"year", "geoid", "units_total"}
+    if not want <= set(pl.read_parquet_schema(root / PERMITS_TABLE)):
+        raise SystemExit("e194 preflight: refused: the permits table lacks year, geoid or units_total")
+    checks.append("permits table opens with year, geoid, units_total (no evidence row read)")
+    rent_sha = sha(root / RENT)
+    if rent_sha != reg["outcome"]["rent_parquet_sha256"]:
+        raise SystemExit(f"e194 preflight: refused: {RENT} SHA-256 {rent_sha} is not the registered one")
+    rs = pl.scan_parquet(root / RENT).filter((pl.col("vintage") == 2024) & (pl.col("summary_level") == "050")).select("geoid")
+    n, u = rs.select(pl.len()).collect().item(), rs.select(pl.col("geoid").n_unique()).collect().item()
+    if not n or n != u:
+        raise SystemExit(f"e194 preflight: refused: the rent table's vintage 2024 county rows are not one per county ({n} rows, {u} counties)")
+    checks.append(f"rent table SHA-256 registered; vintage 2024 holds one row per county ({n})")
+    if stub:
+        return {"checks": checks, **out}
+    out["rates_2019"] = national_rates_2019(fetch)
+    look = {v: lookup_positions(fetch(f"{BASE.format(v=v)}/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt").decode("latin-1"), TABLES[v]) for v in (2014, 2019)}
+    checks.append("ACS 2015-2019 national rates read from the nation row; sequence lookups 2014 and 2019 read")
+    urls = evidence_urls(look, states)
+    meter = bandwidth.meter()
+    for u in urls:
+        source_access.check(u)
+        meter.gate(u, "e194_market_balance")
+    budget = meter.cfg["monthly_budget_bytes"]
+    if budget is not None and meter.month_used() + FETCH_BOUND_BYTES > budget:
+        raise SystemExit("e194 preflight: refused: the month's bandwidth budget cannot hold the evidence fetch")
+    checks.append(f"source access and the bandwidth meter allow all {len(urls)} input URLs")
+    return {"checks": checks, "evidence_urls": urls, **out}
+
+
+def real_inputs(root: Path, counties: list[str], states, fetch, pre: dict) -> dict:
+    """After the marker: the ACS sequence files (through the fetch preflight used), the county permits through
+    pipeline.sealed (sealed county-years dropped at load), the pinned 2020-2024 rents."""
+    import polars as pl
+    from pipeline import sealed
     cs = set(counties)
     acs = {v: {} for v in (2014, 2019)}
-    for s in (states or STATES):
+    for s in states:
         for v in (2014, 2019):
             acs[v].update(read_acs(fetch, s, v, cs))
     pm = sealed.read_county_permits(columns=["year", "geoid", "units_total"])
     pm = pm.filter(pl.col("geoid").is_in(counties) & pl.col("year").is_in(list(PERMIT_YEARS)))
     permits = {g: float(t) for g, t in pm.group_by("geoid").agg(pl.col("units_total").sum()).iter_rows()}
-    years = {g: n for g, n in pm.group_by("geoid").agg(pl.len()).iter_rows()}
-    rent24 = {str(g): r for g, r in pl.scan_parquet(root / "data/processed/acs5_housing.parquet").select("geoid", "median_gross_rent_usd")
-              .filter(pl.col("geoid").is_in(counties)).collect().iter_rows()}
-    cp = cpi_path or Path(reg["outcome"]["deflator"]["path"])
-    rates = {"acs_2015_2019": national_rates_2019(fetch), "census_2000": json.loads((root / STOCK).read_text())["national_rates"]["census_2000"]}
-    cpi = cpi_ratio(cp if cp.is_absolute() else root / cp, set(reg["outcome"]["deflator"]["accepted_sha256"]))
-    return {"acs": acs, "permits": permits, "permit_years": years, "rent24": rent24, "cpi": cpi, "rates": rates, "fetch_log": log}
+    years = {g: n for g, n in pm.group_by("geoid").agg(pl.col("year").n_unique()).iter_rows()}
+    rows = (pl.scan_parquet(root / RENT).filter((pl.col("vintage") == 2024) & (pl.col("summary_level") == "050") & pl.col("geoid").is_in(counties))
+            .select("geoid", "median_gross_rent_usd").collect())
+    if rows["geoid"].n_unique() != rows.height:
+        raise SystemExit("e194: more than one 2024 rent row for a county")
+    rent24 = {str(g): r for g, r in rows.iter_rows()}
+    rates = {"acs_2015_2019": pre["rates_2019"], "census_2000": json.loads((root / STOCK).read_text())["national_rates"]["census_2000"]}
+    return {"acs": acs, "permits": permits, "permit_years": years, "rent24": rent24, "cpi": pre["cpi"], "rates": rates,
+            "rent_parquet_sha256": sha(root / RENT)}
 
 
 def stub_inputs(path: Path) -> dict:
     d = json.loads(path.read_text())
     tup = lambda m: {k: tuple(v) for k, v in m.items()}  # noqa: E731
     return {"acs": {int(v): {g: tup(c) for g, c in x.items()} for v, x in d["acs"].items()}, "permits": d["permits"],
-            "permit_years": {g: 5 for g in d["permits"]}, "rent24": d["rent24"], "cpi": d["cpi"], "rates": d["rates"], "fetch_log": [{"stub": "no request leaves the process"}]}
+            "permit_years": {g: 5 for g in d["permits"]}, "rent24": d["rent24"], "cpi": d["cpi"], "rates": d["rates"]}
 
 
 def compute(inputs: dict, counties: list[str]) -> dict:
@@ -388,10 +552,16 @@ def compute(inputs: dict, counties: list[str]) -> dict:
     rows = []
     for g in counties:
         c19, c14 = inputs["acs"][2019].get(g), inputs["acs"][2014].get(g)
-        if not c19 or not c14 or g not in inputs["permits"] or inputs["permit_years"].get(g, 0) != len(PERMIT_YEARS):
-            rows.append({"geoid": g, "missing": "inputs"})
+        if not c19 or not c14:
+            rows.append({"geoid": g, "missing": "ACS rows"})
+            continue
+        if g not in inputs["permits"] or inputs["permit_years"].get(g, 0) != len(PERMIT_YEARS):
+            rows.append({"geoid": g, "missing": "permit years (a year of 2013 to 2017 absent)"})
             continue
         m = measure(g, c19, c14, inputs["permits"][g], rates)
+        if "missing" in m:
+            rows.append(m)
+            continue
         r19, r24 = c19.get("B25064_001", (None, 0))[0], inputs["rent24"].get(g)
         m["units"] = c19.get("B25001_001", (None, 0))[0]
         m["rent_growth"] = round((r24 / r19) / inputs["cpi"]["ratio"] - 1, 6) if r19 and r24 else None
@@ -448,11 +618,15 @@ def score_cmd(root: Path, stub: str | None) -> dict:
     pl_ = json.loads((root / POOL).read_text())
     if hashlib.sha256(",".join(pl_["counties"]).encode()).hexdigest() != reg["test_set"]["counties_sha256"]:
         raise SystemExit("e194 score: refused: the pool is not the registered county set")
+    log: list[dict] = []
+    fetch = make_fetch(log)
+    pre = preflight(root, reg, list(STATES), None, fetch, stub=bool(stub))  # refuses before any marker
     (root / STARTED).write_text(json.dumps({"experiment": EXPERIMENT, "unlock": info, "started_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
-                                            "pool_sha256": sha(root / POOL), "stub": bool(stub)}, indent=1) + "\n")
+                                            "pool_sha256": sha(root / POOL), "stub": bool(stub), "preflight": pre["checks"]}, indent=1) + "\n")
     marker = commit_push(root, [STARTED], "E-194 start marker: the one scoring run has started (scored once; tools/e194_market_balance.py)")
     try:
-        inputs = stub_inputs(Path(stub)) if stub else real_inputs(root, pl_["counties"], reg)
+        inputs = stub_inputs(Path(stub)) if stub else real_inputs(root, pl_["counties"], list(STATES), fetch, pre)
+        inputs["fetch_log"] = log if not stub else [{"stub": "no request leaves the process"}]
         out = compute(inputs, pl_["counties"])
     except BaseException as e:
         (root / RESULT).parent.mkdir(parents=True, exist_ok=True)
@@ -461,7 +635,7 @@ def score_cmd(root: Path, stub: str | None) -> dict:
         commit_push(root, [RESULT], f"E-194 stopped after the start marker ({type(e).__name__}); scored once, not rerun")
         raise
     res = {"experiment": EXPERIMENT, "stub": bool(stub), "start_marker": {"commit": marker}, "unlock": info, "release_archive": "off",
-           "cpi": inputs["cpi"], "fetch_log": inputs["fetch_log"], **out}
+           "preflight": pre["checks"], "cpi": inputs["cpi"], "rent_parquet_sha256": inputs.get("rent_parquet_sha256"), "fetch_log": inputs["fetch_log"], **out}
     (root / RESULT).parent.mkdir(parents=True, exist_ok=True)
     (root / RESULT).write_text(json.dumps(res, indent=1) + "\n")
     commit_push(root, [RESULT], f"E-194 scored once{' (stub)' if stub else ''}: {out['readings']['result']}")
@@ -561,6 +735,11 @@ def dry_run(root: Path, registration: Path, keep: bool = False) -> dict:
         after = unlock_problems(UNLOCK, experiment=EXPERIMENT, allowed_after=(STARTED,), root=clone)
         step("the shared unlock accepts it", p.returncode == 0 and not after, "; ".join(after)[:400])
         env = {k: v for k, v in os.environ.items() if k != "GLASSBOX_ARCHIVE"}
+        pf = subprocess.run(["uv", "run", "--frozen", "python", "tools/e194_market_balance.py", "score"], cwd=clone, capture_output=True, text=True, env=env)
+        _git(clone, "fetch", "-q", "origin")
+        step("a real run with the CPI file absent is refused by the preflight before any marker (amendment 2)",
+             pf.returncode != 0 and "preflight: refused" in (pf.stdout + pf.stderr) and not marker_in_history(clone) and not _git(clone, "status", "--porcelain").stdout.strip(),
+             (pf.stdout + pf.stderr)[-400:])
         s = subprocess.run(["uv", "run", "--frozen", "python", "tools/e194_market_balance.py", "score", "--stub", str(clone / SYNTHETIC)], cwd=clone, capture_output=True, text=True, env=env)
         step("score on the synthetic inputs: marker commit and push, measure, test, result commit and push", s.returncode == 0, s.stdout + s.stderr)
         res = json.loads((clone / RESULT).read_text())
@@ -574,7 +753,7 @@ def dry_run(root: Path, registration: Path, keep: bool = False) -> dict:
                 "what": "tools/e194_market_balance.py dry-run: the scoring path on the synthetic inputs (seed 194) in a throwaway clone with a bare remote",
                 "registration_draft_sha256": sha(registration), "pool_sha256": sha(root / POOL), "synthetic_sha256": sha(root / SYNTHETIC),
                 "code_sha256": {"tools/e194_market_balance.py": sha(root / "tools/e194_market_balance.py")},
-                "dummy_result": {"result": res["readings"]["result"], "counties_scored": res["readings"]["counties_scored"]}, "steps": steps}
+                "dummy_result": {"result": res["readings"]["result"], "counties_scored": res["readings"]["counties_scored"], "preflight": res["preflight"]}, "steps": steps}
     finally:
         if not keep:
             shutil.rmtree(tmp, ignore_errors=True)
@@ -594,11 +773,15 @@ def develop(root: Path, cpi_path: Path | None) -> dict:
     allc = sorted(str(g) for g in ids["geoid"])
     locked = {f: crossval.locked(f) for f in crossval.FAMILIES}
     keep = [g for g in allc if not any(sealed.is_sealed(g, y) for y in GUARD_YEARS) and not any(g in locked[f] for f in crossval.FAMILIES)]
-    inputs = real_inputs(root, keep, reg, states=DEV_STATES, cpi_path=cpi_path)
+    log: list[dict] = []
+    fetch = make_fetch(log)
+    pre = preflight(root, reg, list(DEV_STATES), cpi_path, fetch)
+    inputs = real_inputs(root, keep, list(DEV_STATES), fetch, pre)
+    inputs["fetch_log"] = log
     out = compute(inputs, keep)
     return {"experiment": EXPERIMENT, "what": "G-E development reading: the registered measure and rule on Pennsylvania and New Hampshire counties (development, never evidence)",
             "registration_sha256": sha(root / REGISTRATION), "code_sha256": sha(Path(__file__)), "counties_in_states": len(allc), "kept": len(keep),
-            "cpi": inputs["cpi"], "fetch_log": inputs["fetch_log"], **out}
+            "preflight": pre["checks"], "cpi": inputs["cpi"], "rent_parquet_sha256": inputs["rent_parquet_sha256"], "fetch_log": inputs["fetch_log"], **out}
 
 
 def main() -> int:
