@@ -649,3 +649,26 @@ def test_version_2_3_is_archived_and_its_registrations_still_verify():
     assert old["version"] == "2.3" and "cross_section" not in old
     reg = json.loads((P.ROOT / "validation/registrations/e189_registration.json").read_text())
     assert reg["protocol_version"] == "2.3" and P.check_registration(reg) == []
+
+
+def test_evidence_checks_meet_their_own_rules_and_the_e194_pool_holds_no_sealed_county():
+    """D-409: evidence-check registrations (P.EVIDENCE_CHECKS) are checked against their own rules, not the forecast
+    schema; E-194's pool is built through the guard calls and holds no county sealed in any year 2010 to 2025."""
+    from pipeline import sealed
+    rel = "validation/registrations/e194_registration.json"
+    assert rel in P.EVIDENCE_CHECKS
+    reg = json.loads((P.ROOT / rel).read_text())
+    assert P.check_evidence_registration(reg) == []
+    assert P.check_registration(reg, None, P.ROOT)  # the forecast schema would refuse it: the kind matters
+    pool = json.loads((P.ROOT / reg["test_set"]["pool_file"]).read_text())
+    assert pool["kept"] == len(pool["counties"]) == 160 and pool["dropped"] == {"sealed": 4, "locked": 58}
+    assert not [c for c in pool["counties"] for y in range(2010, 2026) if sealed.is_sealed(c, y)]
+    # a pool with a sealed county fails the evidence rules
+    tmp = dict(reg)
+    bad = {**pool, "counties": pool["counties"][:-1] + ["37183"]}
+    import tempfile
+    from pathlib import Path
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / reg["test_set"]["pool_file"]).parent.mkdir(parents=True)
+        (Path(d) / reg["test_set"]["pool_file"]).write_text(json.dumps(bad))
+        assert any("sealed counties in the pool" in e for e in P.check_evidence_registration(tmp, Path(d)))

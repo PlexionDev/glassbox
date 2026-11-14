@@ -961,6 +961,50 @@ def registration_of(doc):
     return doc[NESTED_KEY] if isinstance(doc, dict) and isinstance(doc.get(NESTED_KEY), dict) else doc
 
 
+# D-409: registrations by kind. Protocol v2's schema is for forecast pre-registrations (a candidate against a benchmark
+# over origins). A one-time evidence check, scored once, has no candidate or benchmark; it is checked against its own
+# rules instead (check_evidence_registration). Each one is listed by path with the reason; every other registration is
+# a forecast pre-registration and meets the full schema.
+EVIDENCE_CHECKS = {
+    "validation/registrations/e194_registration.json": "E-194: the Market lens's five-year balance against later real rent growth on fresh counties, scored once (D-397)",
+}
+
+
+def check_evidence_registration(reg: dict, root: Path = ROOT) -> list[str]:
+    """An evidence check's own rules: it names its experiment, the protocol file and its SHA-256; its test set is a
+    county pool built through the guard calls (pipeline.sealed.is_sealed in any year 2010 to 2025 and
+    pipeline.crossval.locked), with the dropped counts recorded and equal to the pool file's; and no county of the
+    pool is sealed in any of those years (checked here through pipeline.sealed.is_sealed)."""
+    from pipeline import sealed
+    errs = []
+    if not re.fullmatch(r"E-\d+", str(reg.get("experiment", ""))):
+        errs.append("missing `experiment`")
+    if reg.get("protocol") != PROTOCOL_PATH or not re.fullmatch(r"[0-9a-f]{64}", str(reg.get("protocol_sha256", ""))):
+        errs.append(f"`protocol` must be {PROTOCOL_PATH} with its `protocol_sha256`")
+    for k in ("measure", "outcome", "test", "holdout", "guards", "scoring"):
+        if k not in reg:
+            errs.append(f"missing `{k}`")
+    ts = reg.get("test_set") or {}
+    rule = str(ts.get("pool_rule", ""))
+    if "pipeline.sealed.is_sealed" not in rule or "pipeline.crossval.locked" not in rule:
+        errs.append("test_set: `pool_rule` must drop counties through pipeline.sealed.is_sealed and pipeline.crossval.locked")
+    pool_rel = ts.get("pool_file")
+    if not pool_rel or not (root / pool_rel).is_file():
+        return errs + ["test_set: `pool_file` missing or not found"]
+    pool = json.loads((root / pool_rel).read_text())
+    if pool.get("experiment") != reg.get("experiment"):
+        errs.append(f"test_set: {pool_rel} is for {pool.get('experiment')}")
+    if ts.get("dropped") != pool.get("dropped") or not {"sealed", "locked"} <= set(pool.get("dropped") or {}):
+        errs.append("test_set: the dropped counts (sealed, locked) must be recorded and equal the pool file's")
+    counties = [str(c) for c in pool.get("counties", [])]
+    if ts.get("rows") != len(counties) or pool.get("kept") != len(counties):
+        errs.append("test_set: `rows` must equal the pool's county count")
+    bad = sorted({c for c in counties for y in range(2010, 2026) if sealed.is_sealed(c, y)})
+    if bad:
+        errs.append(f"test_set: sealed counties in the pool: {bad}")
+    return errs
+
+
 def scan(root: Path = ROOT) -> list[str]:
     """Errors across the repository: every covered registration file and every v2 experiment entry."""
     p = load_protocol(root)
@@ -971,7 +1015,8 @@ def scan(root: Path = ROOT) -> list[str]:
         except json.JSONDecodeError:
             errs.append(f"{rel}: not valid JSON")
             continue
-        errs += [f"{rel}: {e}" for e in check_registration(reg, None, root)]
+        check = (lambda r, _rel=rel: check_evidence_registration(r, root)) if rel in EVIDENCE_CHECKS else (lambda r: check_registration(r, None, root))
+        errs += [f"{rel}: {e}" for e in check(reg)]
     first = int(p["first_v2_experiment"][2:])
     log = json.loads((root / "validation/experiments.json").read_text())
     for e in log["experiments"]:

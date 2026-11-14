@@ -85,6 +85,25 @@ def _code(text: str, py: bool) -> list[str]:
     return [re.sub(r"\s#\s.*$|^\s*#.*$", "", l) if py else re.sub(r"\s//\s.*$|^\s*//.*$", "", l) for l in text.splitlines()]
 
 
+# D-409: a line that only defines the county permit table's path, in a file whose every use of that name hashes the file
+# or reads its schema (no row is read), and whose rows are read through the seal helper. Each entry names the file and
+# the exact line; the rule stays strict for every other line.
+PATH_ONLY = {
+    # E-194's scorer (scored once, bytes final): the path constant feeds sha() and read_parquet_schema() in the preflight;
+    # its evidence rows come from sealed.read_county_permits
+    ("tools/e194_market_balance.py", 'PERMITS_TABLE = "data/processed/permits_county_annual.parquet"'),
+}
+PATH_USES = ("sha(root / PERMITS_TABLE)", "pl.read_parquet_schema(root / PERMITS_TABLE)", "{PERMITS_TABLE}")
+
+
+def _assert_path_only(rel: str, lines: list[str], define: str) -> None:
+    name = define.split("=")[0].strip()
+    uses = [ln.strip() for ln in lines if name in ln and ln.strip() != define]
+    bad = [u for u in uses if not any(p in u for p in PATH_USES)]
+    assert not bad, f"{rel}: {name} is used other than to hash the file or read its schema: {bad[:3]}"
+    assert any("read_county_permits" in ln for ln in lines), f"{rel}: no read through sealed.read_county_permits"
+
+
 def test_every_read_of_the_county_permit_table_drops_sealed_rows():
     """Each statement that names the county permit table, outside docstrings and comments, in files that are not
     exempt, must call a seal helper on that line or within the next three (one read, one seal)."""
@@ -100,6 +119,9 @@ def test_every_read_of_the_county_permit_table_drops_sealed_rows():
             if "permits_county_annual" not in line:
                 continue
             checked += 1
+            if (rel, line.strip()) in PATH_ONLY:
+                _assert_path_only(rel, lines, line.strip())
+                continue
             assert SEAL_CALLS.search(" ".join(lines[i:i + 4])), f"{rel}:{i + 1} reads the county permit table without dropping sealed county-years (D-087)"
     assert checked >= 5  # three Python fits, cost calibration, effect estimation
     bt = (ROOT / "cli/baseline-backtest.ts").read_text()
