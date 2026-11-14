@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "lenses-area.schema.json",
   "title": "app/public/bundles/pa/lenses/<kind>/<id>.json (lane L): the Five Lenses for one area, per policy and lever setting",
-  "description": "Plan section 3. Shape follows packages/lenses results (strip, bottleneck, checks) with three changes: no strip outcome is \"interim, uncolored\" or \"not assessed\" (L3); a lens may read \"limited\" only with its named basis; a check not used for the colour says why. Municipal results take county values where the plan says so, marked county_value. Checked by tests/app/f5-funnel.test.ts (fixtures always; the shipped bundles once present).",
+  "description": "Plan section 3. Shape follows packages/lenses results (strip, bottleneck, checks) with three changes: no strip outcome is \"interim, uncolored\" or \"not assessed\" (L3); a lens may read \"limited\" only with its named basis; a check not used for the colour says why. Municipal results take county values where the plan says so, marked county_value. Checked by tests/app/f5-funnel.test.ts (fixtures always; the shipped bundles once present). This is the decoded document: the shipped files are packed (format f5-lenses-2, D-408) and read through app/lib/lensFormat.ts decodeLensArea.",
   "allOf": [
     {
       "$ref": "common.schema.json#/$defs/area_head"

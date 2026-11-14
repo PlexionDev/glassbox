@@ -30,6 +30,8 @@ import { loadRegister } from "../src/thresholds.ts";
 import { bottleneckOf, buildF5, COLOR_WORD, f5Inputs, FIVE_YEAR_REASON, MARKET_LABEL, NOT_REACHED_LABEL, nodash, percents, plainValue, r4, serialize } from "../src/f5.ts";
 import type { Check, Color } from "../src/thresholds.ts";
 import { leverSubsidies } from "../src/cli.ts";
+import { decodeLensArea } from "../src/lensFormat.ts";
+import { pack, PACKED_SCHEMA } from "../src/f5pack.ts";
 
 const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(PKG, "../..");
@@ -59,7 +61,8 @@ function areas(): { kind: string; id: string }[] {
   return [{ kind: "state", id: "42" }, ...fi.county.map((id: string) => ({ kind: "county", id })), ...fi.house.map((id: string) => ({ kind: "house", id })),
     ...fi.senate.map((id: string) => ({ kind: "senate", id })), ...fi.municipality.map((m: { id: string }) => ({ kind: "municipality", id: m.id }))];
 }
-function* shipped(): Generator<{ path: string; area: Area }> { for (const a of areas()) { const p = join(BUNDLE, a.kind, `${a.id}.json`); yield { path: p, area: J(p) as Area }; } }
+// the shipped files are packed (D-408); every check below reads them through the app's own reader
+function* shipped(): Generator<{ path: string; area: Area }> { for (const a of areas()) { const p = join(BUNDLE, a.kind, `${a.id}.json`); yield { path: p, area: decodeLensArea<Area>(J(p)) }; } }
 function* results(area: Area): Generator<{ policy: string; key: string; r: Res }> { for (const [policy, x] of Object.entries(area.results)) for (const [key, r] of Object.entries(x.settings)) yield { policy, key, r }; }
 function walk(dir: string, out: string[] = []): string[] {
   for (const n of readdirSync(dir)) { const p = join(dir, n); if (statSync(p).isDirectory()) walk(p, out); else if (n.endsWith(".json")) out.push(p); }
@@ -341,10 +344,62 @@ test("L4: every figure is anchored to the file and JSON Pointers it was read fro
   if (skipped) console.log(`L4: ${skipped} anchors into git-ignored outputs not checked here (files absent)`);
 });
 
-test("L1: the bundle recomputes identically from the same stored runs", { skip: (!SHIPPED && "no shipped lens bundle yet") || (!existsSync(join(RUNS, "official_current/run_42.json")) && "stored lever runs absent (outputs/levers or outputs/lenses/levers)"), timeout: 1_800_000 }, () => {
-  const files = serialize(buildF5(f5Inputs(ROOT, RUNS, reg, leverSubsidies(ROOT))));
+// one build from the stored runs, shared by L1 and the packed-format decode check (D-408)
+let BUILT: ReturnType<typeof buildF5> | null = null;
+const built = () => (BUILT ??= buildF5(f5Inputs(ROOT, RUNS, reg, leverSubsidies(ROOT))));
+const NO_RUNS = !existsSync(join(RUNS, "official_current/run_42.json")) && "stored lever runs absent (outputs/levers or outputs/lenses/levers)";
+
+test("L1: the bundle recomputes identically from the same stored runs", { skip: (!SHIPPED && "no shipped lens bundle yet") || NO_RUNS, timeout: 1_800_000 }, () => {
+  const files = serialize(built());
   const disk = walk(BUNDLE).map((f) => f.slice(BUNDLE.length + 1)).sort();
   assert.deepEqual(disk, [...files.keys()].sort(), "the files on disk are not the files the build writes");
   const differ = [...files].filter(([k, v]) => readFileSync(join(BUNDLE, k), "utf8") !== v).map(([k]) => k);
   assert.deepEqual(differ.slice(0, 5), [], `${differ.length} files differ`);
+});
+
+// ---------------------------------------------------------------- the packed format (D-408)
+
+/** The plain (f5-lenses-1) serialization the builder wrote before packing: the reference every decode must give. */
+const plainText = (doc: unknown) => JSON.stringify(doc) + "\n";
+
+test("packed format: the app's lens reader is this package's decoder, byte for byte (the two share no code)", () => {
+  assert.equal(readFileSync(join(ROOT, "app/lib/lensFormat.ts"), "utf8"), readFileSync(join(PKG, "src/lensFormat.ts"), "utf8"), "app/lib/lensFormat.ts and src/lensFormat.ts differ: copy one onto the other");
+});
+
+test("packed format: pack then decode gives the plain file byte for byte (a synthetic area with lever settings); fields out of the builder's order are refused", () => {
+  const docs: Record<string, any>[] = [];
+  // a synthetic area: every check field form (number, string and null values; reason and county marks present and
+  // absent), a source naming its run, and a second setting that repeats the first's checks
+  const chk = (v: number | string | null, extra: Record<string, unknown>) => ({ lens: "site", id: "site.lot_fit", label: "Room on the lot.", outcome: v === null ? "not_used" : "green", value: v, units: "share", band: "b",
+    source: "outputs/levers/adu_min_800/run_42.json#/eligible_lots/counties/3/lot_room_share/p50", used: v !== null, ...extra });
+  const res = (checks: unknown[]) => ({ strip: LENSES.map((lens) => ({ lens, outcome: "limited", basis: "limited", basis_label: "x", fragile: false })), bottleneck: { lens: null, text: "t" }, checks });
+  docs.push({ schema_version: "f5-lenses-1", kind: "county", id: "42999", name: "Synthetic", results: { hb2186: { settings: {
+    official: res([chk(0.1234, {})]), adu_min_800: res([chk(0.5, {}), chk("adds to a lot", { county_value: true }), chk(null, { not_used_reason: "No input here: none." }), chk(-0.0001, { county_value: false })]),
+    adu_min_400: res([chk(0.5, {})]) } } } });
+  for (const d of docs) {
+    const packed = JSON.parse(JSON.stringify(pack(d)));
+    assert.equal(plainText(decodeLensArea(packed)), plainText(d), `${d.kind} ${d.id}`);
+  }
+  assert.throws(() => decodeLensArea({ schema_version: "f5-lenses-9" }), /unknown schema/);
+  // a field order the decoder could not give back is refused (the hand-written fixtures put fragile before basis_label)
+  const odd = JSON.parse(JSON.stringify(docs[0]));
+  odd.results.hb2186.settings.adu_min_800.strip[0] = { lens: "rules", outcome: "limited", basis: "limited", fragile: false, basis_label: "x" };
+  assert.throws(() => pack(odd), /unexpected strip fields/);
+});
+
+test("packed format: every shipped area file decodes to exactly the builder's values, for every area and run", { skip: (!SHIPPED && "no shipped lens bundle yet") || NO_RUNS, timeout: 1_800_000 }, () => {
+  const b = built();
+  let areasN = 0, results = 0, checks = 0;
+  const bad: string[] = [];
+  for (const [k, doc] of b.files) {
+    const disk = J(join(BUNDLE, k));
+    assert.equal(disk.schema_version, PACKED_SCHEMA, k);
+    // byte for byte: so every figure, band and rounding on screen is the builder's own
+    if (plainText(decodeLensArea(disk)) !== plainText(doc)) bad.push(k);
+    areasN++;
+    for (const x of Object.values(doc["results"] as Record<string, { settings: Record<string, { checks: unknown[] }> }>)) for (const r of Object.values(x.settings)) { results++; checks += r.checks.length; }
+  }
+  assert.deepEqual(bad.slice(0, 5), [], `${bad.length} area files decode differently from the build`);
+  assert.equal(areasN, areas().length);
+  console.log(`packed format: ${areasN} areas, ${results} results, ${checks} checks decode exactly to the build`);
 });

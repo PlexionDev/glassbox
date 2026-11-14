@@ -13,7 +13,7 @@ The app reads bundles only. This note is the contract for lanes U/F (funnel_geo)
 | P | `pencils/index.json` | `app/schemas/pencils-index.schema.json` |
 | P | `pencils/<kind>/<id>.json` for every area in `funnel_geo/index.json` | `app/schemas/pencils-area.schema.json` |
 | L | `lenses/index.json` | `app/schemas/lenses-index.schema.json` |
-| L | `lenses/<kind>/<id>.json` for every area in `funnel_geo/index.json` | `app/schemas/lenses-area.schema.json` |
+| L | `lenses/<kind>/<id>.json` for every area in `funnel_geo/index.json` (packed, format `f5-lenses-2`; decoded, `app/schemas/lenses-area.schema.json`) | `app/schemas/lenses-area.schema.json` |
 
 Shared definitions (trio, share trio, ids, setting keys) are in `app/schemas/common.schema.json`.
 
@@ -23,6 +23,15 @@ Shared definitions (trio, share trio, ids, setting keys) are in `app/schemas/com
 - Setting keys: `official`, or a stored lever run id from `levers.json` `runs` (as `app/lib/levers.ts` `LEVER_RUN_SETTINGS` names them, for example `adu_min_800`, `mm_u3_market`). `funnel_geo/index.json` `settings` maps each key to its `lever_run`. When the user's settings resolve to an exact stored run that the area file holds, the funnel shows that block; anything else shows `official` with a note.
 - Every trio is `{p10, p50, p90}`, the area's own median and 80% range over the run's draws (medians do not add). Counts are whole numbers. Shares are in [0, 1].
 - `fixture` is `true` only in `tests/app/fixtures/f5/`; a shipped bundle has `false` (tested). The fixtures are synthetic and never copied into `app/public`.
+
+## The lens area files are packed (D-408)
+
+The lens bundle covers every stored lever run (265 at freeze-5), so a plain file per area would come to 1.6 GB. The shipped area files use format `f5-lenses-2`, written by `packages/lenses/src/f5pack.ts` and read by `app/lib/lensFormat.ts` `decodeLensArea`:
+
+- `results.<policy>.settings.official` is plain, exactly the `f5-lenses-1` result, so every document anchor (`/results/<policy>/settings/official/...`, R14) resolves in the file itself and the headline result can be read by hand.
+- Every other setting is in `packed`: `strings` (each distinct string once), `checks` (each distinct check as a row of string numbers, its value as built: a number, `null`, or `[string number]`; then `used`, the reason and the county mark, `-1` where absent), `results` (strip rows, the bottleneck, and the check rows in order), and `settings.<policy>.<key>`, the result a stored setting reads. A packed source names its run as `outputs/levers/{run}/`; the run is the setting key.
+- Nothing is rounded or recomputed: `decodeLensArea` gives the builder's `f5-lenses-1` document byte for byte (key order included). `packages/lenses/tests/f5.test.ts` checks that for every area and run against a fresh build, and on the fixtures and a synthetic area always. A plain `f5-lenses-1` file (the synthetic fixtures) is read as it is.
+- Every reader goes through `decodeLensArea`: the workspace (`Funnel.tsx`), the guided answer (`AnswerCard.tsx`), the document samples (`app/scripts/build-outputs.ts`), the answer bundles' lens lines (`app/scripts/build-bundles.ts` `lensesFor`) and the tests. The JSON Schema describes the decoded document.
 
 ## What the app shows for every area
 
