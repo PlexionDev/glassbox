@@ -2,7 +2,7 @@
   "what": "Release archive manifest (Paul, 2026-10-21): every raw file as fetched; bytes under data/archive/ (git-ignored). docs/RELEASE-ARCHIVE.md.",
   "release_fields": "source_id, file, url, downloaded_at (UTC; null when unknown), download_date, date_basis, archived_at, sha256, bytes, archive_path (under data/archive/), release_label (sources.yaml version), publisher_last_modified, terms_basis, checks (later dates the same bytes were fetched again: unchanged since download_date), note",
   "sources": {
-    "__main__": {"shards":["release_archive/__main__.json"],"releases":60,"files":53,"stored_bytes":31485084,"undated":0,"first":"2026-10-25","last":"2026-11-10"},
+    "__main__": {"shards":["release_archive/__main__.json"],"releases":77,"files":70,"stored_bytes":103931235,"undated":0,"first":"2026-10-25","last":"2026-11-11"},
     "acs_pums_1yr_insp": {"shards":["release_archive/acs_pums_1yr_insp.json"],"releases":3,"files":3,"stored_bytes":499519584,"undated":3,"first":"2026-10-21","last":"2026-10-21"},
     "ak_leg": {"shards":["release_archive/ak_leg.json"],"releases":1,"files":1,"stored_bytes":18525,"undated":0,"first":"2026-10-18","last":"2026-10-18"},
     "az_leg": {"shards":["release_archive/az_leg.json"],"releases":6,"files":6,"stored_bytes":32806,"undated":0,"first":"2026-10-18","last":"2026-10-18"},
@@ -62,6 +62,7 @@
     "de_leg": {"shards":["release_archive/de_leg.json"],"releases":2,"files":2,"stored_bytes":57968,"undated":0,"first":"2026-10-18","last":"2026-10-18"},
     "donor_exclusion_sources": {"shards":["release_archive/donor_exclusion_sources.json"],"releases":19,"files":18,"stored_bytes":4552417,"undated":0,"first":"2026-10-22","last":"2026-10-22"},
     "dot_ntd_agency_service": {"shards":["release_archive/dot_ntd_agency_service.json"],"releases":2,"files":1,"stored_bytes":2532669,"undated":0,"first":"2026-10-16","last":"2026-10-16"},
+    "e": {"shards":["release_archive/e.json"],"releases":5,"files":5,"stored_bytes":45210503,"undated":0,"first":"2026-11-11","last":"2026-11-11"},
     "e106_sources": {"shards":["release_archive/e106_sources.json"],"releases":2,"files":2,"stored_bytes":184902,"undated":0,"first":"2026-10-24","last":"2026-10-24"},
     "e126": {"shards":["release_archive/e126.json"],"releases":97,"files":97,"stored_bytes":13488938,"undated":97,"first":"2026-10-21","last":"2026-10-21"},
     "e137": {"shards":["release_archive/e137.json"],"releases":163,"files":163,"stored_bytes":10494489,"undated":127,"first":"2026-10-16","last":"2026-10-21"},

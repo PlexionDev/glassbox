@@ -73,9 +73,9 @@ def headers(extra: dict[str, str] | None = None) -> dict[str, str]:
     return out
 
 
-def request(url: str, *, extra_headers: dict[str, str] | None = None, data: bytes | None = None) -> urllib.request.Request:
-    """A urllib Request carrying headers(extra_headers)."""
-    return urllib.request.Request(url, data=data, headers=headers(extra_headers))
+def request(url: str, *, extra_headers: dict[str, str] | None = None, data: bytes | None = None, method: str | None = None) -> urllib.request.Request:
+    """A urllib Request carrying headers(extra_headers); method: e.g. "HEAD" (D-397, E-194 preflight), else urllib's default."""
+    return urllib.request.Request(url, data=data, headers=headers(extra_headers), method=method)
 
 
 class _CheckedRedirect(urllib.request.HTTPRedirectHandler):
@@ -100,14 +100,14 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def open_url(url: str, *, timeout: float, extra_headers: dict[str, str] | None = None, data: bytes | None = None,
-             follow_redirects: bool = True, context: ssl.SSLContext | None = None):
+             follow_redirects: bool = True, context: ssl.SSLContext | None = None, method: str | None = None):
     """Open `url` with the project headers; returns the response (use as a context manager). With
     follow_redirects=False a redirect raises urllib.error.HTTPError, whose headers carry its Location.
     Bandwidth protection applies to every call (module docstring); a refusal raises bandwidth.BandwidthStop."""
     from pipeline import source_access
     if not source_access.is_robots_fetch(url):
         source_access.check(url)  # terms basis, BLS documented products only, robots (D-217): every fetch, no bypass
-    req = request(url, extra_headers=extra_headers, data=data)
+    req = request(url, extra_headers=extra_headers, data=data, method=method)
     if not follow_redirects and context is not None:
         raise ValueError("open_url: context is only supported with follow_redirects=True")
     meter, src = bandwidth.meter(), bandwidth.current_source()

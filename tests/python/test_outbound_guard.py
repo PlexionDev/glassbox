@@ -65,6 +65,8 @@ GIT_REMOTE_ALLOW = {
                                           "of a local path, no remote reached)",
     ("pipeline/e193_score.py", "clone"): "dry run only (D-399): clones this checkout into a throwaway local folder (git clone of a "
                                          "local path, no remote reached)",
+    ("tools/e194_market_balance.py", "clone"): "E-194 dry run only (D-397): clones this checkout into a throwaway local folder (git "
+                                               "clone of a local path, no remote reached)",
 }
 # Process calls whose command is built in a variable: each file and what the variable holds (checked by hand, 2026-10-18).
 VARIABLE_CMD = {
