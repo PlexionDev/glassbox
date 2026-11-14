@@ -2,8 +2,9 @@
 
 - The bold headline says passing HB 2186 and SB 1346 together adds little beyond either one.
 - A "Passing bills together" subsection carries the combined range and central for hb2186+sb1346, anchored to
-  validation/combos/checks.json at the entry with that id, beside limit 84 and D-367.
-- "What the Tool Cannot Say" points to limits 33, 3, 4, 5 and 46 instead of restating them (D-271 precedent).
+  validation/combos/checks.json at the entry with that id, beside limit 84 (freeze-5: no decision or experiment
+  code appears in the comparison's text).
+- "What the Tool Cannot Say" points to limits 13, 33, 3, 4, 5 and 46 instead of restating them (D-271 precedent).
 - Entries are looked up by id, never by position.
 - The comparison's print line spacing (1.38) is scoped to it by a body class (four-page limit, R16).
 No network; reads committed files only.
@@ -37,7 +38,7 @@ def test_comparison_carries_the_combined_bills_subsection():
     base = f"/combinations/{_index('hb2186+sb1346')}/typical/combined"
     for q in ("p10", "p50", "p90"):
         assert f'data-src="combos" data-path="{base}/{q}"' in part, q
-    assert 'data-lit="ref">limit 84<' in part and 'data-lit="ref">D-367<' in part
+    assert 'data-lit="ref">limit 84<' in part
     assert "cannot be added" in part
     clock = f"/combinations/{_index('hb2186+sb1346')}/typical/clock"
     for q in ("p10", "p50", "p90"):
@@ -47,8 +48,8 @@ def test_comparison_carries_the_combined_bills_subsection():
     assert "Combined figures for bills generally likely run high" in plain
     assert "so that lean adds nothing here" in plain and "it likely runs low because" in plain
     cannot = md.split("## What the Tool Cannot Say", 1)[1]
-    assert "stated in the missing-middle full brief and the Model and Assumptions Overview" in cannot
-    for lim in ("limit 33", "limit 3", "limit 4", "limit 5", "limit 46"):
+    assert "are in its full brief and the Overview" in cannot
+    for lim in ("limit 13", "limit 33", "limit 3", "limit 4", "limit 5", "limit 46"):
         assert f'data-lit="ref">{lim}<' in cannot, lim
 
 
@@ -100,3 +101,21 @@ def test_comparison_print_spacing_is_scoped_to_it():
             continue
         text = other.read_text()
         assert "body.comparison" not in text and 'class="full comparison"' not in text, other
+
+
+def test_comparison_text_carries_no_decision_or_experiment_codes():
+    """freeze-5 documents rule: no D- or E- code in the comparison's shown text (the generator drops them)."""
+    text = re.sub(r"<[^>]+>", "", re.sub(r"<!--.*?-->", "", PSC.read_text(), flags=re.S))
+    assert not re.search(r"\b[DE]-\d+", text)
+    html = (ROOT / "docs/generated/policy-scenario-comparison/comparison.html").read_text()
+    assert not re.search(r"\b[DE]-\d+", re.sub(r"<[^>]+>", "", html.split("<body", 1)[1]))
+
+
+def test_code_filter_tidies_the_punctuation_it_leaves():
+    L = briefs.Lit
+    f = lambda segs: "".join(s if isinstance(s, str) else s.text for s in briefs.psc_without_codes(segs))
+    assert f(["Sensitivity (", L("ref", "D-287"), "): blind"]) == "Sensitivity: blind"
+    assert f(["Refit (", L("ref", "E-191"), ", ", L("ref", "D-347"), "; stopped): x"]) == "Refit (stopped): x"
+    assert f(["(Model and Assumptions ", L("ref", "limit 84"), ", ", L("ref", "D-367"), ")."]) == "(Model and Assumptions limit 84)."
+    assert f(["the ", L("ref", "E-058"), " back-test's)"]) == "the back-test's)"
+    assert f(["(file.json, ", L("ref", "E-108b"), ")"]) == "(file.json)"

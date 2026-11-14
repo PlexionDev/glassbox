@@ -944,8 +944,14 @@ def overview_fiscal(c: Ctx) -> str:
                "the school districts and the state, as ranges from the run's homes under stated inputs. The state line is revenue only, so no state net is "
                "shown, and no net across levels is made. The default reading counts residents of reform-added homes at an assumed share new to the county, "
                "uses average cost and leaves out aid the state treats as fixed; the every-occupant reading and labelled sensitivities (marginal cost, market "
-               "value) sit beside it. These ranges come from assumed inputs and have not been tested against actual budgets; the consistency check is not "
-               "validation. Capital costs of schools, roads and water or sewer capacity, and legislative-district amounts, are not estimated. Homes stay the "
+               "value) sit beside it. House and Senate districts are budgeted draw by draw: each district's homes from each county part, in each draw, "
+               "times that county's per-home revenue and cost in the same draw, so a district's range is a joint one, labelled \"shared from the county "
+               "by the district's share of added homes\"; district medians do not add up to the county median. The fee benchmark is also budgeted on "
+               "documented local fees, and Kansas uses its published statutory tax rates. New Hampshire's inputs are staged from Census sources (school "
+               "spending per pupil from the Census school finance survey; an effective property tax rate from ACS medians, not the statutory rate), "
+               "because the state's revenue and education sites refuse automated access; its budget figures come with the regenerated New Hampshire run. "
+               "These ranges come from assumed inputs and have not been tested against actual budgets; the consistency check is not "
+               "validation. Capital costs of schools, roads and water or sewer capacity are not estimated. Homes stay the "
                "headline (docs/WEAKNESSES.md, ", Lit("ref", "W12"), ")."])
 
 

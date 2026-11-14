@@ -1,6 +1,6 @@
 # F5 wiring note, documents lane: the submission documents for the freeze-5 build
 
-Lane: documents (branch f5/docs, cut from f5/build at 47dae1a4). It writes prose and structure only. It changes no run, bundle, generated output, model, CLI or pipeline run code; the integrator regenerates every run and bundle on f5/build, and the figures arrive through the existing anchors.
+Lane: documents (branch f5/docs, cut from f5/build at 47dae1a4; D-405). It writes prose and structure only. It changes no run, bundle, model, CLI or pipeline run code; the integrator regenerates every run and bundle on f5/build, and the figures arrive through the existing anchors. Two document generators are edited, for text only: `pipeline/briefs.py` (the comparison) and `pipeline/doc_blocks.py` (the Overview's Public budgets block); the comparison's Markdown and HTML are regenerated from today's runs, and no other generated file changes.
 
 ## How figures are handled
 
@@ -52,3 +52,10 @@ Built by `pipeline/briefs.py build_comparison`, printed with its comparison-only
 - New Hampshire's public budgets: the Overview and DISCLOSURES say they come with the regenerated New Hampshire run; a sentence with anchored figures is added once validation/fiscal holds New Hampshire's result.
 - The "[as of model-freeze-3]" tags in the Overview become freeze-5 tags with the regeneration's record (a prose edit after the runs exist).
 - Page counts: the comparison is reprinted; its length can move by a line or two with new figures.
+
+## Done in this lane (status)
+
+- **Overview:** 11,187 plain words (test limit 11,250); printed at the briefs' style, 14 pages (limit 25). New 4.8 (levers), 4.10 (funnel), 4.11 (lenses), 4.12 (New Hampshire), 7.7 (fresh checks); the limits table cut to 26 rows that point to the register.
+- **Comparison:** 4 pages printed (R16 limit 4), with under a line to spare on page four, so a regeneration that lengthens a figure can push it to five; recheck after `make briefs-pdf`. No D- or E- codes in its text (a filter in build_comparison; tests/python/test_psc_combined.py checks it).
+- **Model and Assumptions:** limits 85 to 97 added; limit 12 updated (the by-right lever); the fiscal bullet updated; dashes replaced outside generated blocks, except inside three sentences other generators write word for word (the economy framing sentence, the D-168 cycle disclosure and the cycle statement), which tests require to match their sources.
+- **Typed figures that may move at regeneration** (no field holds them as numbers; recheck by hand): the TOD funnel's "about 15" and "about 26" homes per station lot (Overview 4.10, Model and Assumptions limit 91, DISCLOSURES).

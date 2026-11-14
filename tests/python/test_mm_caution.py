@@ -86,7 +86,7 @@ def test_missing_middle_briefs_drop_the_odds_and_show_the_alternative():
             assert "Odds:" not in text, f"{spec}/{stem} still has an odds line"
     rows = [ln for ln in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text()).splitlines() if ln.startswith("|")]
     for ln in [x for x in rows if ("Missing-middle benchmark" in x and "of current law" in x) or x.startswith("| HB 2185 |")]:
-        assert ALT in ln
+        assert ALT.replace("E-074, ", "") in ln  # freeze-5: the comparison's text carries no decision or experiment codes
         if "Missing-middle benchmark" in ln:  # D-228 review: the row shows both states, so both alternatives
             assert "(New Hampshire: about " in ln, ln
 
@@ -144,9 +144,10 @@ def test_sensitivity_note_is_beside_every_missing_middle_and_hb2185_result():
     for spec, near in (("pa-current-law", "PA missing middle near 2,100 and HB 2185 near 1,300"), ("nh-current-law", "New Hampshire missing middle near 270")):
         text = plain((GEN / spec / "brief.md").read_text())
         assert "Sensitivity (D-287): blind tests show these estimates likely run high" in text and near in text and SENS_TAIL in text, spec
-    assert note in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
+    # freeze-5: the comparison's text carries no decision or experiment codes, so its note reads "Sensitivity:"
+    assert note.replace(" (D-287)", "") in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text())
     hb = [ln for ln in plain((ROOT / "docs/POLICY_SCENARIO_COMPARISON.md").read_text()).splitlines() if ln.startswith("| HB 2185 |")]
-    assert hb and all("Sensitivity (D-287): near 1,300" in ln for ln in hb)
+    assert hb and all("Sensitivity: near 1,300" in ln for ln in hb)
     assert note in plain((ROOT / "docs/MODEL_ASSUMPTIONS_OVERVIEW.md").read_text())
     assert SENS[0].upper() + SENS[1:] in (ROOT / "docs/MODEL_AND_ASSUMPTIONS.md").read_text()
     rules = json.loads((ROOT / "app/display_rules.json").read_text())["confidence"]["validation"]["mechanisms"]
