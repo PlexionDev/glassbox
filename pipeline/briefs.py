@@ -2134,7 +2134,7 @@ PSC_NOTES = {
     "adu_benchmark": "Uptake outside California is the least certain input.",
     "missing_middle_benchmark": "Ran high in the city retrocasts, so it likely leans over.",
     # freeze-5 (D-383, D-387): every parking and TOD result carries the label "disagrees with published evidence"
-    "tod_benchmark": "Disagrees with published evidence: likely low against five upzoning studies, though its Auckland basis leans high. No back-test of its own; no frequent-bus stops in Pennsylvania (SEPTA and Pittsburgh Regional Transit feeds not openly licensed).",
+    "tod_benchmark": "Disagrees with published evidence: likely low against five upzoning studies; the Auckland evidence it rests on leans high. No back-test of its own; no frequent-bus stops in Pennsylvania (SEPTA and Pittsburgh Regional Transit feeds not openly licensed).",
     "parking_benchmark": "Disagrees with published evidence (builders likely drop more spaces: likely low); inherits the baseline's bias (note below).",
     "fee_benchmark": "Likely understated in an expansion and overstated in a downturn: it inherits the baseline's bias (note below).",
 }

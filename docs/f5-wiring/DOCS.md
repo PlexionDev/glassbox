@@ -28,7 +28,7 @@ Budget: the length test (tests/python/test_overview_length.py) allows 11,250 pla
 Built by `pipeline/briefs.py build_comparison`, printed with its comparison-only line height 1.38; R16 needs the PDFs (`make briefs-pdf`) before it runs.
 
 - **Change** generated text only: no D- or E- codes. A filter in build_comparison drops decision and experiment codes from the comparison's text (Model and Assumptions limit numbers stay, as plain pointers). The shared helpers are untouched, so every brief is byte-identical.
-- **Change** the parking, transit-oriented, HB 2185 and HB 2155 rows: the label "disagrees with published evidence" and its plain direction (parking likely low; TOD likely low against the five studies, high against the Auckland basis, so net unknown).
+- **Change** the parking, transit-oriented, HB 2185 and HB 2155 rows: the label "disagrees with published evidence" and its plain direction (parking likely low; TOD likely low against five upzoning studies, while the Auckland evidence it rests on leans high).
 - **Keep** the combined-bills finding (headline sentence and the "Passing bills together" subsection, with the combined range and the leans) and the required wording (parking and fee understatement with both bias figures; SB 1346 and HB 2186 readings with counsel caveats; supply alone is not an affordability policy).
 - **Add** one line: what the funnel and lenses add per area, pointing to the app (no figures).
 - **Cut** to hold four pages: shorter notes where the label replaces words. Page count checked on the printed PDF.
