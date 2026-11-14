@@ -122,7 +122,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
                 })}
                 {diffs.map((x) => {
                   const st = differenceFor(bundle, x.id, chamber, r.id);
-                  return <td className="num" key={x.id}>{st ? <>{formatCount(st.p10)} to {formatCount(st.p90)} ({formatCount(st.p50)})</> : "not available"}</td>;
+                  return <td className="num" key={x.id}>{st ? <>{formatCount(st.p10)} to {formatCount(st.p90)} ({formatCount(st.p50)})</> : "no figure"}</td>;
                 })}
                 {medianDiff && (() => {
                   const d = r.stats[scenarios[1]!.id]!.p50 - r.stats[scenarios[0]!.id]!.p50;

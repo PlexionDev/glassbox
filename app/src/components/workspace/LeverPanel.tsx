@@ -35,7 +35,7 @@ export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, re
   const example = p && (p.family === "fee" || p.family === "parking") ? optOutShareExample(f) : null;
   return (
     <div className="ws-levers">
-      {!available ? <p className="ws-note">Live levers: not available for New Hampshire yet (stored full runs exist for Pennsylvania only).</p>
+      {!available ? <p className="ws-note">Live levers: the stored full runs behind them are made for Pennsylvania only, so New Hampshire shows its published figures.</p>
         : !p || !p.family ? <p className="ws-note">{policy === "current" ? "Current law is chosen. Choose a bill or a contest preset in the question bar to move its levers." : `${policyLabel ?? "This policy"} has no live lever yet; its figures are official.`}</p>
         : <>
           <p className={`ws-badge ${changes.length ? "ws-badge-yours" : "ws-badge-official"}`} data-yours={changes.length ? "true" : "false"}>
@@ -132,8 +132,8 @@ export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, re
             <ul className="ws-lever-list">
               {LEVER_GROUPS.filter((d) => d.group === g).map((d) => (
                 <li key={d.id} data-lever-status={d.status}>
-                  <strong>{d.label}</strong> <span className={`ws-chip ${d.status === "live" ? "ws-chip-live" : "ws-chip-later"}`}>{d.status === "live" ? `live${d.control && !own.has(d.control.lever) ? " for other policies" : ""}` : "coming later"}</span>
-                  <span className="ws-note"> {d.plain} Official: {d.source}. Evidence: {d.evidence}.{d.why ? ` Why not yet: ${d.why}` : ""}</span>
+                  <strong>{d.label}</strong> <span className={`ws-chip ${d.status === "live" ? "ws-chip-live" : "ws-chip-later"}`}>{d.status === "live" ? `live${d.control && !own.has(d.control.lever) ? " for other policies" : ""}` : "planned"}</span>
+                  <span className="ws-note"> {d.plain} Official: {d.source}. Evidence: {d.evidence}.{d.why ? ` Why it is not live: ${d.why}` : ""}</span>
                 </li>
               ))}
             </ul>

@@ -97,7 +97,7 @@ FORMULAS = {
     "transfer_tax": "Realty transfer tax per year = value times the yearly share of homes that sell (ACS owner turnover) times the rate: the state rate to the state; the municipality's half of the local rate to the municipality. The school district's half is part of its other taxes and is counted in its other revenue per pupil, so it has no line of its own (no double counting).",
     "sales_tax_materials": "Sales and use tax on materials (one-time) = construction value times the materials share of construction value (Economic Census 2022, the general contractor's materials at the low end, plus its trade subcontractors' at the high end) times the state rate; a local rate where one applies, to its level.",
     "income_tax_wages": "Income tax on construction wages (one-time) = construction value times the construction workers' wage share of construction value (Economic Census 2022: the general contractor's own construction workers at the low end, plus its trade subcontractors' at the high end) times the state income tax rate. Direct construction labour only: no multiplier and no spending by the workers.",
-    "fees": "Permit, connection and impact fees (one-time, municipality and its authorities) = the run's fee per new home in the county (the same figure the model uses), for single-family and multi-home buildings; ADU fees are not available and are left at zero.",
+    "fees": "Permit, connection and impact fees (one-time, municipality and its authorities) = the run's fee per new home in the county (the same figure the model uses), for single-family and multi-home buildings; no ADU fee sample is recorded, so ADU fees are left at zero.",
     "fee_benchmark": "Fee benchmark only: the homes the cut adds pay the benchmark's fee after the cut (the benchmark's fee per home times one minus the cut share), and the fees given up on current-law homes = the cut per home times the current-law homes (drawn at the same point of their range), shown as a negative one-time amount to the municipality. These replace the fee line above, so fees are counted once.",
     "service_costs": "Service costs per year for the county and the municipality = residents of the homes (ACS persons per home of the type, built 2010 or later; for ADUs, homes of one bedroom or fewer in buildings of 1 to 4 homes), counted at the assumed share new to the county for reform-added homes (all of them for current-law homes and in the gross reading), times that level's cost per resident: the residential share times general spending less net new borrowing less intergovernmental aid, divided by residents (2022 Census of Governments). Aid and the spending it pays for are both left out. The residential share is residents over residents plus jobs.",
     "school_costs": "School costs per year = public-school pupils of the homes (ACS pupils enrolled in public kindergarten to grade 12 per home of the type; the same new-resident rule) times the full district cost per pupil: general spending less net new borrowing, divided by pupils (Census of Governments spending; FY 2023 school finance pupils). No residential share is applied: every pupil lives in a home.",
@@ -882,7 +882,7 @@ def parameter_table(inp: Inputs) -> list[dict]:
          "source": "the run's value_gap/counties/*/market_value_new_home; fiscal_acs5_values"},
         {"id": "county_construction_value_per_home", "label": "measured", "range": f"uniform between the lowest and highest year 2020-2024 with at least {MIN_UNITS} homes; the state's years otherwise", "source": "fiscal_bps_valuation"},
         {"id": "county_fee_per_home", "label": "estimated", "range": "the run's P10, P50 and P90", "source": "the run's fee_companion_documented_fees/fee_level_by_county (E-101 pooled fee prior)"},
-        {"id": "adu_fee_per_home", "label": "not available", "value": 0, "why": "no Pennsylvania ADU fee sample; left at zero, so fee revenue leans low for ADU scenarios"},
+        {"id": "adu_fee_per_home", "label": "assumed", "value": 0, "why": "no Pennsylvania ADU fee sample; left at zero, so fee revenue leans low for ADU scenarios"},
         {"id": "county_property_tax_shares_by_level", "label": "measured", "source": "fiscal_cog_finance_2022 (item T01 by type of government)"},
         {"id": "state_yearly_costs", "label": "assumed", "value": 0, "why": "the state's school appropriation is fixed and its other services are paid by fuel taxes, registrations and residents' income and sales taxes, which are left out together (D-355)"},
         {"id": "homes_added", "label": "estimated", "source": "the published run (homes_source of each scenario)"},
@@ -895,7 +895,7 @@ def not_available(inp: Inputs, has_parts: bool = False) -> list[str]:
     if not inp.rates:
         out.append("published tax rates (pipeline/fiscal_rates.yaml has no entry): sales, income and transfer tax lines left out")
     if not inp.pums:
-        out.append(inp.d["state"].get("pums_not_available") or "ACS PUMS: residents, pupils and turnover not available; service, school and transfer tax lines left out")
+        out.append(inp.d["state"].get("pums_not_available") or "ACS PUMS: no residents, pupils or turnover figures for this state; service, school and transfer tax lines left out")
     if not inp.econ:
         out.append("Economic Census shares: materials and wage lines left out")
     no_school = sorted(g for g, c in inp.d["counties"].items() if not c.get("school"))
@@ -906,7 +906,7 @@ def not_available(inp: Inputs, has_parts: bool = False) -> list[str]:
         out.append(f"Census of Governments missing for counties {', '.join(no_cog)}: property tax and service lines left out there")
     out += [
         "ADU fees: no open fee sample for ADUs (left at zero)",
-        *(["Local realty transfer tax above 1 percent (home rule places): not available by place; the 1 percent default is used. Local earned income and services taxes enter only at the county average per resident, not at each place's rate"] if inp.d.get("state_fips") == "42" else []),
+        *(["Local realty transfer tax above 1 percent (home rule places): no rate by place is recorded; the 1 percent default is used. Local earned income and services taxes enter only at the county average per resident, not at each place's rate"] if inp.d.get("state_fips") == "42" else []),
         "Residents' state income, sales and fuel taxes and the state's yearly costs for them: left out together (D-355)",
         "First sale of a new home: its transfer tax is not counted (resales only)",
         "Capital costs of new school buildings, roads and water or sewer capacity beyond yearly spending: not counted",
@@ -965,7 +965,7 @@ def closure(inp: Inputs) -> dict:
     rtt_l = inp.rate("realty_transfer_tax_local")
     out = {"what": "consistency check of the average existing home (not validation)", "method": " ".join(closure.__doc__.split()), "tolerance_all_revenue_form": tol, "levels": {}}
     if not allh:
-        out["not_available"] = "ACS PUMS not available for this state"
+        out["not_available"] = "ACS PUMS has no file for this state"
         return out
     rows: dict = {lv: [] for lv in LOCAL}
     for g, c in sorted(inp.d["counties"].items()):

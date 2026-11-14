@@ -164,7 +164,7 @@ export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], regist
       used: [...(aduLaw ? ["the state ADU law in force, in the ADU benchmark's comparison point"] : []), ...laws.filter((r) => usedLaws.has(r.id)).map((r) => `${r.bill}, run as its own line`)].join("; ") || "None.",
       missing: laws.filter((r) => !usedLaws.has(r.id)).map((r) => `${r.bill}: no stored run`).join("; ") || (laws.length ? "None." : "A law ledger for the state (not built)."),
       filled: laws.length || aduLaw ? "measured" : "not filled",
-      how: laws.length || aduLaw ? "Each law's effect comes from its own stored run, on the same simulated futures as the path; a law with no stored run reads not available." : "Not filled: the path is the state's permit trend through 2025 and carries the laws in force in those years only implicitly." },
+      how: laws.length || aduLaw ? "Each law's effect comes from its own stored run, on the same simulated futures as the path; a law with no stored run shows no effect figure." : "Not filled: the path is the state's permit trend through 2025 and carries the laws in force in those years only implicitly." },
     { id: "demand", input: "Demand (jobs, labour force, vacancy, households)", available: "BLS QCEW and LAUS, Census ACS and population estimates (public domain), every county.",
       used: `${demand} counties.`, missing: "None.", filled: "measured", how: "Measured for every county the run fits." },
     { id: "prices", input: "Home values, rents, property tax and insurance", available: "FHFA house price index, Census ACS values, rents and taxes paid, Treasury FIO insurance (public domain).",
@@ -226,7 +226,7 @@ function lawLines(def: StateDef, runs: Record<string, { doc: J }>, answers: J, r
   }
   for (const r of register.filter((x) => x.jurisdiction === def.abbr && !out.some((o) => o.law.startsWith(`${x.bill} `)) && !(adu >= 0 && /674:7[1-3]/.test(String(x.codified_at)))))
     out.push({ law: `${r.bill} (${r.session})`, citation: plain(String(r.codified_at)), status: `${r.status}; effective ${plain(String(r.effective_date))}`, effect_label: "Effect", effect: null,
-      in_trend: "No stored run for this law: not available." });
+      in_trend: "No stored run for this law, so no effect figure is shown." });
   return out;
 }
 
@@ -251,7 +251,7 @@ export function buildPanel(def: StateDef, runs: Record<string, { doc: J; path: s
     zoning_note: plain(zoningNote(z, def.name)),
     baseline: baselinePanel(current, "current"),
     laws: laws.length ? laws : [],
-    laws_note: laws.length ? "Laws enacted before the last permit year are already in the permit history the path is fitted to; later laws are their own lines." : `No state housing law for ${def.name} is in the statute register, so no law line is shown: not available. The path is the state's permit trend through 2025 and carries the laws in force in those years only implicitly.`,
+    laws_note: laws.length ? "Laws enacted before the last permit year are already in the permit history the path is fitted to; later laws are their own lines." : `No state housing law for ${def.name} is in the statute register, so no law line is shown. The path is the state's permit trend through 2025 and carries the laws in force in those years only implicitly.`,
     data_panel: dataPanel(current, def, ledger, catalog, register),
     ranges_note: `Thin-data mode widens ranges only through the model's existing mechanisms: borrowed eligible lots carry the observed errors of the national estimate (wider than a measured count), and ${zoningAssumed ? "assumed zoning (the share set to one) carries no error at all, so it adds no width; borrowed zoning, where used, carries the borrowing errors" : "borrowed zoning carries the borrowing errors"}. The current-law path's range comes from the same back-test errors in every state; data thinness does not widen it (that would be a model change, not made: the model is frozen, D-348).`,
   };

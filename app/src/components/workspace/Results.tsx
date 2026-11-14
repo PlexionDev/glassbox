@@ -60,17 +60,17 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
           <div>
             <h4 className="ws-h4">Added homes by year, with the 80% range{tag}</h4>
             {addY ? <BandChart title="Added homes by year" years={years} lines={[{ label: `Added homes${policyLabel ? `, ${policyLabel}` : ""}`, q: addY, cls: "ws-c-pol", src: src(forecast?.addedByYear ?? null) }]} />
-              : <p className="ws-na">{policyLabel ? `Not available${yours ? " year by year for changed settings in this area (five-year figures are above)" : " for this area and economy"}.` : "Choose a policy."}</p>}
+              : <p className="ws-na">{policyLabel ? `${yours ? "Stored year by year for the state only under changed settings; the five-year figures are above" : "The runs report no figure for this area and economy"}.` : "Choose a policy."}</p>}
           </div>
           <div>
             <h4 className="ws-h4">With the policy against the current path{tag}</h4>
             {curY && polY ? <BandChart title="With the policy against the current path" years={years} lines={[{ label: "If nothing changes", q: curY, cls: "ws-c-cur", src: src(forecast?.currentByYear ?? null) }, { label: `With ${policyLabel}${tag}`, q: polY, cls: "ws-c-pol", src: src(forecast?.withPolicyByYear ?? null) }]} />
-              : <p className="ws-na">{policyLabel ? "Not available year by year for this area and setting; the timeline shows the five-year figures." : "Choose a policy."}</p>}
+              : <p className="ws-na">{policyLabel ? "The runs report five-year totals only for this area and setting; the timeline shows them." : "Choose a policy."}</p>}
           </div>
           <div>
             <h4 className="ws-h4">Homes by building type</h4>
             {types.length && !yours ? <RangeRows title="Homes by building type" rows={types.map((t) => ({ label: plainCodes(t.label), q: [t.five_year.p10, t.five_year.p50, t.five_year.p90], src: `bundles/${answers.state_abbr.toLowerCase()}/answers.json, ${choice!.id} separate line ${t.id}` }))} />
-              : <p className="ws-na">{yours ? "Shown for official settings only (not yet for changed settings)." : choice ? "Not available: the run does not split this policy's homes by building type. Permits by building type over time are in the timeline." : "Choose a policy."}</p>}
+              : <p className="ws-na">{yours ? "Shown for official settings only: the lever runs do not split homes by building type." : choice ? "The run does not split this policy's homes by building type. Permits by building type over time are in the timeline." : "Choose a policy."}</p>}
             {types.length > 0 && !yours && <p className="ws-note">Statewide. Each kind is its own line; together they make the headline.</p>}
           </div>
           <div>
@@ -78,7 +78,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
             {choice && choice.assumptions.length && !yours ? <>
               <Tornado title="Sensitivity" median={null} rows={[...choice.assumptions].sort((a, b) => b.swing - a.swing).slice(0, 6).map((r) => ({ label: plainCodes(r.label), low: r.result_at_low, high: r.result_at_high, evidence: r.evidence }))} />
               <p className="ws-note">Statewide median with one assumption at the low or high end of its range, the others varying.{choice.sensitivity_basis ? ` ${plainCodes(choice.sensitivity_basis)}` : ""}</p>
-            </> : <p className="ws-na">{yours ? "Shown for official settings only." : choice ? "Not available: the run has no sensitivity panel for this policy." : "Choose a policy."}</p>}
+            </> : <p className="ws-na">{yours ? "Shown for official settings only." : choice ? "The run has no sensitivity panel for this policy." : "Choose a policy."}</p>}
           </div>
           <div>
             <h4 className="ws-h4">Economy scenarios{tag}</h4>

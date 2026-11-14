@@ -61,7 +61,7 @@ export function RangeRows({ title, rows, ownScale = false }: { title: string; ro
               ) : null}
             </span>
             <span role="cell" className="ws-row-num" title={r.src}>
-              {r.q ? <><strong>{formatCount(r.q[1])}</strong> ({formatCount(r.q[0])} to {formatCount(r.q[2])})</> : <span className="ws-na">{r.note ?? "not available"}</span>}
+              {r.q ? <><strong>{formatCount(r.q[1])}</strong> ({formatCount(r.q[0])} to {formatCount(r.q[2])})</> : <span className="ws-na">{r.note ?? "no figure in the runs"}</span>}
               {r.mark !== undefined && r.mark !== null && <> · {r.markLabel ?? "actual"} <strong>{formatCount(r.mark)}</strong></>}
             </span>
           </div>

@@ -281,7 +281,7 @@ export function Workspace() {
   const byEconomy = ECONOMIES.map((e) => {
     if (st === "NH") { const c = choice?.conditions[e]; return { economy: e, q: c && !district ? [c.five_year.p10, c.five_year.p50, c.five_year.p90] as Q : null, src: src.results, note: district ? "typical economy only for districts" : "not in the run" }; }
     const f = forecastFor(wsE, view.geo, view.policy, e);
-    return { economy: e, q: triple(f?.addedFive ?? null), src: citeSource(wsE, f?.addedFive ?? null), note: yours && e !== "typical" && resolved.kind === "approximate" ? "not available for in-between settings" : e === "downturn" && view.geo.kind !== "state" ? "not in the runs for this area" : "not available" };
+    return { economy: e, q: triple(f?.addedFive ?? null), src: citeSource(wsE, f?.addedFive ?? null), note: yours && e !== "typical" && resolved.kind === "approximate" ? "no stored run between settings for this economy" : e === "downturn" && view.geo.kind !== "state" ? "not in the runs for this area" : "not available" };
   });
   const compareOptions = POLICIES_BY_STATE[st]!.filter((p) => p !== "current" && p !== view.policy).map((p) => ({ id: p, label: plainText(billShort(answers.choices.find((c) => c.id === p)?.label ?? p)) }));
   const cmpId = compareOptions.some((o) => o.id === cmp) ? cmp : compareOptions[0]?.id ?? "";
@@ -371,8 +371,8 @@ export function Workspace() {
           <h2 id="ws-tl-title" className="ws-h1">{name}: homes permitted per year</h2>
           {st === "PA" ? (() => {
             const history = historyFor(hist, view.geo);
-            const economyNote = view.economy !== "typical" && view.geo.kind !== "state" ? `Year by year under ${view.economy === "expansion" ? "an expansion" : "a downturn"}: not available for counties and districts (the runs carry their figures for the typical economy only; year-by-year paths under each economy are statewide).`
-              : yours && !forecast?.withPolicyByYear && choice ? "Year by year under your assumptions: not available here (stored for the state only, and only at stored settings); the five-year figures are in the box." : null;
+            const economyNote = view.economy !== "typical" && view.geo.kind !== "state" ? `Year by year under ${view.economy === "expansion" ? "an expansion" : "a downturn"}: no year-by-year figures for counties and districts (the runs carry their figures for the typical economy only; year-by-year paths under each economy are statewide).`
+              : yours && !forecast?.withPolicyByYear && choice ? "Year by year under your assumptions: stored for the state only, and only at stored settings; the five-year figures are in the box." : null;
             return <>
               <p className="ws-sub">History: Census building permits, {hist.years[0]} to {hist.years[hist.years.length - 1]}, by building type{view.geo.kind === "state" ? " (sum of the county files)" : view.geo.kind === "county" ? "" : " (place files allocated to districts by where homes were built)"}. Path: {period}, if nothing changes{policyLabel ? (forecast?.withPolicyByYear ? `, and with ${policyLabel}${yoursTag} (each line with its own 80% range from the simulated futures)` : `, and added homes under ${policyLabel}${yoursTag} over five years`) : ""}; {ECONOMY_LABEL[view.economy].toLowerCase()} economy. ADUs: {hist.adu}.</p>
               {yours && badge}
@@ -394,7 +394,7 @@ export function Workspace() {
             <dl className="ws-dl">
               <dt>If nothing changes</dt><dd>{fig(forecast?.currentFive ?? null, "current law, five years")}</dd>
               {choice && <>
-                <dt>With {policyLabel}{yoursTag}</dt><dd>{forecast?.withPolicyFive ? fig(forecast.withPolicyFive, `with ${policyLabel}, five years`) : <span className="ws-na">not available for this area{yours ? " under your assumptions" : " and economy"}</span>}</dd>
+                <dt>With {policyLabel}{yoursTag}</dt><dd>{forecast?.withPolicyFive ? fig(forecast.withPolicyFive, `with ${policyLabel}, five years`) : <span className="ws-na">no figure in the runs for this area{yours ? " under your assumptions" : " and economy"}</span>}</dd>
                 <dt>Added homes under {policyLabel}{yoursTag}</dt>
                 <dd>{reach ? unreached(policyLabel ?? "the bill") : fig(forecast?.addedFive ?? null, `added homes under ${policyLabel}, five years`)}</dd>
               </>}

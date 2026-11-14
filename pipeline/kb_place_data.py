@@ -288,7 +288,7 @@ def acs_fact(spec, rows: dict[str, dict[str, dict[str, str]]], geo: str) -> dict
         if bad:
             st = "not_available"
             return {**base, "v": None, "moe": None, "cv": None, "rel": "not_rated", "status": st,
-                    "reason": "a component Census publishes is not available or has no margin"}
+                    "reason": "Census publishes no value or no margin for a component"}
         x = sum(c[0] for c in comps)
         mx = rss([(c[0], c[1]) for c in comps])
         y = sum(s * c[0] for s, c in dcomps)
@@ -539,7 +539,7 @@ def build() -> tuple[dict, dict[str, dict]]:
         if kind in ("house", "senate"):
             return f"{'House' if kind == 'house' else 'Senate'} District {int(code[2:])}"
         r = d20.get(("050:" if kind == "county" else "060:") + code)
-        return r["name"] if r else "name not available"
+        return r["name"] if r else "name not in the Census file"
 
     def decennial(kind: str, code: str) -> list[dict]:
         out = []
@@ -567,7 +567,7 @@ def build() -> tuple[dict, dict[str, dict]]:
         if a["v"] and b["v"] is not None:
             out.append({**ch, "v": round((b["v"] - a["v"]) / a["v"], 4), "status": "ok"})
         else:
-            out.append({**ch, "v": None, "status": "not_available", "reason": "one of the two counts is not available"})
+            out.append({**ch, "v": None, "status": "not_available", "reason": "Census publishes no value for one of the two counts"})
         return out
 
     acs_munis = {g.split("US")[1] for g in geos["municipality"]}
@@ -667,7 +667,7 @@ def build() -> tuple[dict, dict[str, dict]]:
                 if hh.get("incomplete_years") and any(y >= 2021 for y in hh["incomplete_years"]):
                     bfact["note"] = "some permit offices in this county could not be placed in these years"
             else:
-                bfact.update({"v": None, "status": "not_available", "reason": "permit history or housing units not available"})
+                bfact.update({"v": None, "status": "not_available", "reason": "no permit history or housing-unit count for this area"})
             sec["building_history"] = [bfact]
             files[f"{kind}/{code if kind in ('state', 'county', 'municipality') else code[2:]}"] = {
                 "geo": {"id": g, "kind": kind, "name": name_of(kind, g), "code": code},
@@ -677,7 +677,7 @@ def build() -> tuple[dict, dict[str, dict]]:
             }
     index = {
         "about": "Place data knowledge base (D-291; pipeline/kb_place_data.py). Values as Census publishes them; "
-                 "not available where Census publishes none. ACS margins are 90% margins of error.",
+                 "left blank where Census publishes none. ACS margins are 90% margins of error.",
         "state": STATE,
         "built_by": "uv run --frozen python -m pipeline.kb_place_data build",
         "years": YEARS,
@@ -838,7 +838,7 @@ def reconcile(index: dict, files: dict[str, dict]) -> dict:
         vals = [fact(d, key) for d in parts]
         sf = fact(state, key)
         if any(v["v"] is None for v in vals):
-            return {"parts": len(parts), "status": "a part is not available"}
+            return {"parts": len(parts), "status": "Census publishes no value for a part"}
         s = sum(v["v"] for v in vals)
         m = math.sqrt(sum((v.get("moe") or 0) ** 2 for v in vals) + (sf.get("moe") or 0) ** 2)
         return {"parts": len(parts), "sum": s, "state": sf["v"], "difference": s - sf["v"],

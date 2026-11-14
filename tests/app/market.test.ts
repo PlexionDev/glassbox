@@ -48,16 +48,16 @@ test("Pennsylvania counties and districts: what is not stored reads \"not availa
     assert.ok(typ!.current.q && typ!.added!.q, `${geo.kind}: typical is stored`);
     for (const r of [exp!, down!]) {
       assert.equal(r.current.q, null);
-      assert.match(r.current.why!, /^not available: the runs store the current-law path for (counties|districts) under the typical economy only$/);
+      assert.match(r.current.why!, /^no figure: the runs store the current-law path for (counties|districts) under the typical economy only$/);
     }
     assert.ok(exp!.added!.q, `${geo.kind}: the bill's expansion run is stored`);
     assert.equal(down!.added!.q, null);
-    assert.match(down!.added!.why!, /^not available: no stored run for this bill in (counties|districts) under this economy$/);
+    assert.match(down!.added!.why!, /^no figure: no stored run for this bill in (counties|districts) under this economy$/);
   }
   // a bill with no stored expansion run by county
   const fees = paTurnRows(w, { kind: "county", id: "42003" }, "fees", "typical", "fees");
   assert.equal(fees[1]!.added!.q, null);
-  assert.match(fees[1]!.added!.why!, /^not available/);
+  assert.match(fees[1]!.added!.why!, /^no figure/);
 });
 
 test("New Hampshire: the state from its answer bundle under each economy; districts typical only, no current-law path", async () => {
@@ -70,11 +70,11 @@ test("New Hampshire: the state from its answer bundle under each economy; distri
     assert.ok(r.current.q);
   }
   const single = nh.choices.find((c) => c.id === "single_stair");
-  if (single) assert.match(nhTurnRows(nh, b, STATE, single, "typical")[2]!.added!.why!, /^not available: not in the run for this economy$/);
+  if (single) assert.match(nhTurnRows(nh, b, STATE, single, "typical")[2]!.added!.why!, /^no figure: not in the run for this economy$/);
   const id = Object.keys((read("bundles/nh/districts/draws.json") as { districts: { house: Record<string, unknown> } }).districts.house)[0]!;
   const d = nhTurnRows(nh, b, { kind: "house", id }, adu, "typical");
   assert.ok(d[0]!.added!.q);
-  assert.ok(d.every((r) => r.current.q === null && /^not available: the New Hampshire district bundle has no current-law path by district$/.test(r.current.why!)));
+  assert.ok(d.every((r) => r.current.q === null && /^no figure: the New Hampshire district bundle has no current-law path by district$/.test(r.current.why!)));
   assert.ok(d.slice(1).every((r) => r.added!.q === null && /typical economy only/.test(r.added!.why!)));
 });
 

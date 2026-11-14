@@ -161,7 +161,7 @@ export function makeCtx(b: Bundles, v: OutView): Ctx {
 
 // ---------------------------------------------------------------- shared pieces
 
-const NA = "not available";
+const NA = "no figure";
 const p = (...segs: Seg[]): Block => ({ b: "p", segs });
 const h2 = (...segs: Seg[]): Block => ({ b: "h", level: 2, segs });
 const h3 = (...segs: Seg[]): Block => ({ b: "h", level: 3, segs });

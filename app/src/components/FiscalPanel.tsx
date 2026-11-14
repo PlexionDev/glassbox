@@ -70,7 +70,7 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
   if (!v.ok || !b) return (
     <div className="fiscal-panel" data-fiscal="na">
       <p className="fiscal-lead">{FISCAL_TEXT.headline}</p>
-      <p className="fiscal-na" data-fiscal-na="true">Public budgets: {v.ok ? "not available" : v.why}.</p>
+      <p className="fiscal-na" data-fiscal-na="true">Public budgets: {v.ok ? "none worked out for this view" : v.why}.</p>
     </div>
   );
   const closure = closureRows(b);
@@ -140,7 +140,7 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
       <h3>What is counted and what is not</h3>
       <p>{FISCAL_TEXT.counted}</p>
       <p>{FISCAL_TEXT.notCounted}</p>
-      {v.ratesMissing && <p className="fiscal-flag" data-fiscal-rates="missing">No published state tax rates are recorded for {stateName}, so its sales, income and transfer tax lines read not available.</p>}
+      {v.ratesMissing && <p className="fiscal-flag" data-fiscal-rates="missing">No published state tax rates are recorded for {stateName}, so its sales, income and transfer tax lines are left out.</p>}
       <h3>Which way the remaining biases lean</h3>
       <p className="fiscal-reading-head">Leaning toward a higher local net (in the policy's favour)</p>
       <ul className="fiscal-list" data-fiscal-bias="high">{FISCAL_TEXT.biasesHigh.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -175,7 +175,7 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
             <td>{[p.source, p.citation, p.why ?? p.note].filter(Boolean).map((x) => words(String(x))).join("; ")}</td>
           </tr>)}</tbody>
         </table></div>
-        <h4>Not available, and left out</h4>
+        <h4>Left out, and why</h4>
         <ul className="fiscal-list">{b.not_available.map((x) => <li key={x}>{words(x)}</li>)}</ul>
         <h4>Cautions as stored</h4>
         <ul className="fiscal-list">{b.cautions.map((x) => <li key={x}>{words(x)}</li>)}</ul>

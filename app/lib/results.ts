@@ -29,12 +29,12 @@ export function answerLine(o: { policy: string | null; based?: string | null; q:
   if (!o.policy) {
     return o.current
       ? `If nothing changes, about ${formatCount(o.current[1])} homes are likely to be permitted in ${o.area} over five years (${o.period})${econ}, ${rangePhrase(o.current)}.`
-      : `If nothing changes: the five-year path for ${o.area} is not available.`;
+      : `If nothing changes: the runs report no five-year path for ${o.area}.`;
   }
   const who = o.kind === "official" ? o.policy : `Your policy, based on ${o.based ?? o.policy},`;
   if (o.reach === "uncertain") return `${o.policy} in ${o.area}: uncertain reach. Glassbox reads the bill as not reaching ${o.uncertainWhere ?? "this place"}, so it counts no added homes here; whether the bill reaches them is a question for counsel.`;
   if (o.reach === "not_reached") return `${o.policy} does not reach ${o.area}: no added homes in any simulated future, so there is no range.`;
-  if (!o.q) return `${who} added homes in ${o.area}: not available${o.reason ? ` (${o.reason})` : ""}.`;
+  if (!o.q) return `${who} added homes in ${o.area}: no figure${o.reason ? ` (${o.reason})` : " in the runs for this area"}.`;
   const about = o.kind === "approximate" ? "approximately" : "about";
   return `${who} would likely add ${about} ${formatCount(o.q[1])} homes in ${o.area} over five years (${o.period}), relative to current law${econ}, ${rangePhrase(o.q)}.`;
 }
@@ -45,7 +45,7 @@ export function confidencePlain(a: AnswersFile, c: Choice | null, e: Economy, o:
   if (o.kind !== "official") return "Confidence: not graded. Your settings are an untested combination.";
   if (!o.state) return "Confidence is graded for the statewide result; this area's figure is a share of it.";
   const k = confidenceLabel(a, c, e);
-  if (!k) return "Confidence: not available for this economy.";
+  if (!k) return "Confidence: not rated for this economy (the confidence inputs are for the typical economy).";
   const weakest = k.inputs.filter((x) => x.grade === k.level).map((x) => PLAIN_INPUT[x.input]);
   return `Confidence: ${k.level}. It is the lowest of three checks (how wide the range is, how good the data are, and how past reforms came out); ${weakest.join(" and ")} ${weakest.length > 1 ? "set" : "sets"} it.`;
 }
@@ -115,11 +115,11 @@ export function storyLines(o: { policy: string | null; lotsText: string | null; 
     : o.mechanism === "fees" || o.mechanism === "parking" ? `${o.policy} changes what a home costs to build, not which lots allow homes, so it unlocks no lots of its own in ${o.area}.`
     : o.lotsText
     ? `${o.policy} applies to ${o.lotsText} in ${o.area}. How many homes the law allows on them is not a separate output of the model.`
-    : `${o.policy}: the lots it unlocks in ${o.area} are not available as a separate figure.`;
+    : `${o.policy}: the run counts added homes only, not the lots it unlocks in ${o.area} as a separate figure.`;
   const two = o.built
     ? `Factoring in adoption, costs and past reforms, about ${formatCount(o.built[1])} are likely to be built (${formatCount(o.built[0])} to ${formatCount(o.built[2])})${o.kind === "official" ? "" : ", under your assumptions"}.`
-    : "The likely number built is not available for this area and setting.";
-  const three = "Options shown to increase this (grants, tax abatements, the residential code, pre-approved plans): not yet available, because no option has a response estimate from published evidence and a real program cost in the model yet.";
+    : "The run reports no likely number built for this area and setting.";
+  const three = "Options to increase this (grants, tax abatements, the residential code, pre-approved plans) are listed without a figure: none has a response estimate from published evidence and a program cost in the model.";
   return [one, two, three];
 }
 

@@ -74,6 +74,7 @@ Paul, 2026-10-17: Grand Rapids and Raleigh stay fresh cases, with the national-t
 **Two folder listings showing a sealed folder's name (2026-11-11, D-397).** While setting up the lens lane, two `ls` commands on whole `data/` folders (`~/Projects/permit-cv/data` and `~/Projects/permit-f5-UF/data`) printed the folder names there, among them the sealed `asof` folder. Nothing inside it was listed, opened, hashed or read, and no file name under it was shown. Every later listing and search used a pathspec that excludes the sealed and locked paths.
 
 **E-194 failed: the Market lens's five-year balance is not checked on fresh counties (2026-11-11, D-397).** The stock-plus-flow balance was registered (amendments 1 to 3, each reviewed) and scored once on 160 fresh counties in Washington, North Carolina and Michigan against the real change in median gross rent from ACS 2015-2019 to 2020-2024. The registered gate, a one-sided van Elteren test stratified by state, did not pass: p 0.69 (54 counties marked short, 106 others; none excluded). Reported only: the pooled Mann-Whitney p 0.64 (rank-biserial -0.04); median real rent growth 1.8% in the counties marked short against 2.8% in the others; per state, Michigan -0.16, North Carolina -0.09, Washington 0.59 (8 and 8 counties); Spearman 0.09; the surplus test p 0.61; vacancy at 0.04 and 0.06, p 0.81 and 0.77. Household growth alone did separate later rent growth (p 0.0096, 80 counties against 80), and on the 40 counties where the two classifiers disagree the balance did worse (p 0.998), so the housing-gap terms added nothing here. The development reading on Pennsylvania and New Hampshire had passed (p 0.00051); it did not carry to the fresh states. As registered, Market's basis stays limited and the five-year balance does not set the color; nothing is retuned on this result, and any rebuild will be registered fresh on fresh evidence. Records: validation/accuracy/e194/result.json, validation/registrations/e194_registration.json.
+**Two blocked searches, nothing read (2026-11-14, D-407).** While preparing the freeze-5 documents, two searches were written without the sealed-path exclusions: a recursive `grep` from the repository root and an `rg` naming `validation/*.json`. The permission check blocked both before they ran, so no sealed, locked or retrocast file was opened, listed or read. Every later search named the documents to search or excluded the sealed paths.
 
 # No-Inspection Rule: Washington, North Carolina, Michigan, Montana (D-157)
 
@@ -85,7 +86,7 @@ Paul, 2026-10-17: Grand Rapids and Raleigh stay fresh cases, with the national-t
 
 # FEMA Data Terms (OpenFEMA and National Risk Index)
 
-This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA (NFIP policies, https://www.fema.gov/api/open/v3/NfipPolicies, v3). This product uses the Federal Emergency Management Agency's National Risk Index dataset API or downloadable datasets but is not endorsed by FEMA (NRI v1.20, county table, bulk download). FEMA's NRI terms say users "agree not to reverse engineer, decompile, or attempt to access or derive the underlying datasets, structures, or information from these datasets" and "will cease using the data and destroy any copy you may have if requested by FEMA"; OpenFEMA's terms ask users not to re-identify individuals or publish facts that could identify them (https://www.fema.gov/about/openfema/terms-conditions). How Glassbox complies (D-055):
+This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA (NFIP policies, https://www.fema.gov/api/open/v3/NfipPolicies, v3). This product uses the Federal Emergency Management Agency's National Risk Index dataset API or downloadable datasets but is not endorsed by FEMA (NRI v1.20, county table, bulk download). FEMA's terms bar attempts to reconstruct or copy the underlying service, and users "will cease using the data and destroy any copy you may have if requested by FEMA"; OpenFEMA's terms ask users not to re-identify individuals or publish facts that could identify them (https://www.fema.gov/about/openfema/terms-conditions). How Glassbox complies (D-055):
 
 - **Fetched at run time, never committed:** raw FEMA files and API pages live only in `data/raw/` (git-ignored). Committed test fixtures hold only county-level aggregates or published county values.
 - **County aggregates only:** NFIP results are published by county × occupancy × flood-zone group, with cells under 10 policies suppressed. Only published NRI county values are used; nothing is backed out.
@@ -346,6 +347,38 @@ E-192 tested the Fits stage's room on the lot against parcel lot areas in Minnes
 The funnel says exactly: "Room on the lot: checked on fresh Minnesota counties (10 rural and suburban counties; passed); not checked in dense urban counties".
 
 **Known errata (non-blocking; the scored registration is not edited):** the registration's ADU amendment names commit 3327b1df as the build of the model ranges, while its model-ranges entry correctly names e9c4ba6d; its timing note says the width rule was "written down first and then run once", while git shows the rule committed first (0b1ff93a) and the result 35 seconds later (a5f85af5).
+
+# Freeze-5 Levers: All 24 Live, With Their Labels (D-387, D-396, D-400)
+
+Every lever in the app's library is live, opt-out included. What a reader should know:
+
+- **Official settings change nothing.** At its official setting each lever's run equals the published run in every value (checked on a fresh grid at one model code hash).
+- **In-between settings are estimates, with their error.** A setting between two stored runs is estimated from those two runs; the error measured against full runs held out of the grid is shown beside it (Model and Assumptions limit 85). The opt-out share is not estimated between runs; it snaps to stored shares, each run at three seeds, and the three seeds' central estimates are shown side by side, because the opted-out towns are one seeded selection per run, a stated departure from the register's per-draw wording (limit 87).
+- **Labels.** Settings that rest on judgment inputs carry "assumption-driven: shows direction, not size" (limit 86). Every result read through the share of parking spaces builders drop, and every transit-oriented result, carries "disagrees with published evidence": the lever checks against the published parking (K3) and transit-oriented (K10) evidence fail, and neither assumption is re-tuned (limit 88).
+- **What-if lines.** Minimum lot size and single-stair buildings have no Pennsylvania bill behind them; each is a what-if line of its own and is never added to a headline.
+
+# The Funnel: Observed Pencils, Not a Model Estimate (D-389, D-391, D-395, D-399, D-401)
+
+For every Pennsylvania area the funnel shows homes the bill allows, homes that fit on the land, Pencils and homes likely built in five years. What a reader should know:
+
+- **Pencils is an observed record.** The modelled stage (E-193) did not pass its development readings and was not scored; it stays a registered draft. In its place the funnel shows the pre-declared measure "Where small buildings were permitted in the last five years (observed, not a model estimate)": Building Permits Survey buildings of two to four homes, 2021 to 2025, imputed estimates included (limit 92).
+- **County permit offices.** Where a county permit office reports for municipalities without their own row, an office that reported none gives each an observed zero with a note; an office that reported some leaves them inside its county total, shown with that note and never as a zero (limit 93).
+- **Room on the lot** carries its fresh-test result and its urban caveat (limit 90; E-192 entry above). **Fits steps** are partly proxies and judgment at county rates (limit 89).
+- **Benchmark funnels.** The transit-oriented funnel assumes 4 stories, because the benchmark names no height, and its room to build likely runs high: the typical station lot holds about 15 homes at 4 stories, against an average of about 26 used for the totals (limit 91).
+
+# The Five Lenses for Every Area (D-397)
+
+The lens results and their limited Money and Builder basis are described in the Overview's lens section; the Market lens's failed five-year balance check is disclosed in the E-194 entry above (D-397).
+
+# Public Budgets: Districts, Documented Fees, Kansas Rates, New Hampshire Inputs (D-402, D-404)
+
+- **Districts.** House and Senate districts are budgeted draw by draw: each district's homes from each county part, in each draw, times that county's per-home revenue and cost draws, paired by draw index. The figures are labelled "shared from the county by the district's share of added homes", and district medians do not add up to the county median (limit 95).
+- **Documented fees and Kansas.** The fee cut is also budgeted on documented local fees; Kansas reads its published statutory tax rates, cited, after its Department of Revenue's terms were read through the guard.
+- **New Hampshire.** The state's revenue and education sites answer automated access with HTTP 403 to robots.txt, so the guard refuses them; the refusal is recorded and was not worked around (validation/fiscal/nh_fiscal_terms_evidence.json). Inputs are staged from Census sources instead: per-pupil spending from the Census school finance survey, and an effective property tax rate from ACS medians, labelled "not the statutory rate" (limit 96). New Hampshire's budgets are computed from these inputs at the freeze-5 regeneration (D-406), for the state and its counties; its state tax lines are left out, since no published rate is recorded for it.
+
+# New Hampshire: Observed Pencils With Floterial Districts (D-403)
+
+New Hampshire shows the observed Pencils measure for the state, its counties, towns and House and Senate districts. Floterial House districts overlay base districts: a town's permits count in its base district and also in its floterial district, so floterial districts are never added into a total across districts. The funnel's other stages and the Five Lenses are built for Pennsylvania areas only (limit 97).
 
 # Dependency Licenses
 

@@ -198,7 +198,7 @@ export const POLICY_LEVERS: Partial<Record<PolicyId, PolicyLevers>> = {
 
 // ---------------------------------------------------------------- the lever list (spec Section 7)
 
-export type LeverStatus = "live" | "coming later";
+export type LeverStatus = "live" | "planned";
 export interface LeverDef {
   id: string;
   group: "What's allowed" | "Costs and requirements" | "Where it applies" | "Process";
@@ -620,7 +620,7 @@ export function resultLabel(r: Resolved): string {
   if (r.kind === "official") return "Official figures: published runs, no assumption changed";
   if (r.kind === "exact") return "Your assumptions: a full model run at your settings (untested combination)";
   if (r.kind === "approximate") return "Your assumptions: approximate, a straight line between two full model runs (untested combination)";
-  return "Your assumptions: not available for this combination";
+  return "Your assumptions: no stored full run for this combination of changes";
 }
 
 /** The exact command that runs the full model at these settings (the Phase G live path at the production draw count). */

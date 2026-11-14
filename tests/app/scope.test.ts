@@ -108,7 +108,7 @@ test("Pennsylvania rows: every figure equals its workspace cite; current paths a
   assert.equal(r.q, null);
   assert.equal(r.value, w.counties["42003"]!.policy.hb2185!.added_five_year.typical!.q[1] as number / (w.counties["42003"]!.current.five_year!.q[1] as number));
   assert.match(r.note!, /no range/);
-  assert.equal(formatShare(null), "not available");
+  assert.equal(formatShare(null), "no figure");
 });
 
 test("national view: current path from each published state run; added homes only in the state in scope", () => {
@@ -120,7 +120,7 @@ test("national view: current path from each published state run; added homes onl
   assert.deepEqual(nhRow.q, [nh.context.baseline_five_year.p10, nh.context.baseline_five_year.p50, nh.context.baseline_five_year.p90]);
   const add = stateRows(hero, w, nh, "PA", "hb2186", "typical", "added");
   assert.deepEqual(add.filter((r) => r.value !== null).map((r) => r.id), ["PA"]);
-  assert.ok(add.filter((r) => r.id !== "PA").every((r) => r.q === null && /not available/.test(r.note!)));
+  assert.ok(add.filter((r) => r.id !== "PA").every((r) => r.q === null && /no figure/.test(r.note!)));
   const nhAdd = stateRows(hero, w, nh, "NH", "adu", "typical", "added").find((r) => r.id === "NH")!;
   const c = nh.choices.find((x) => x.id === "adu")!.conditions.typical!.five_year;
   assert.deepEqual(nhAdd.q, [c.p10, c.p50, c.p90]);

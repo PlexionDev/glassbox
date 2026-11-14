@@ -28,7 +28,7 @@ export interface StatePanelFile {
   zoning_note?: string;
 }
 
-export const NOT_AVAILABLE = "not available";
+export const NOT_AVAILABLE = "no figure";
 /** The states the state page lists: those whose bundle folder has a state panel (D-353). */
 export const PANEL_STATES = ["IN", "KS", "OK", "NH"] as const;
 

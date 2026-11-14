@@ -1702,7 +1702,7 @@
  ],
  "rates": null,
  "rates_built_by": "uv run --frozen python -m pipeline.fiscal_inputs --state 33 --rates-only",
- "rates_not_available": "not available: no published rates recorded for this state in pipeline/fiscal_rates.yaml",
+ "rates_not_available": "no published tax rates are recorded for this state in pipeline/fiscal_rates.yaml",
  "run": {
   "extract": "docs/generated/runs/nh.json",
   "full_run_sha256": "127ffb1929083b4368e5089fc84d1226a8bfdfc845285c2ac6209e208974f387",

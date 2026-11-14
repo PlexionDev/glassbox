@@ -131,18 +131,18 @@ test("Indiana: lines without published rates read not available; Kansas reads it
     assert.ok(v.ratesMissing);
     for (const key of ["sales_use_tax_on_materials", "income_tax_on_construction_wages", "realty_transfer_tax_on_resales"]) {
       const l = v.lines.find((x) => x.level === "state" && x.label.toLowerCase().startsWith(key.split("_")[0]!));
-      assert.ok(l && "text" in l.cell && /^not available/.test(l.cell.text), `${abbr} ${key}`);
+      assert.ok(l && "text" in l.cell && /^not worked out/.test(l.cell.text), `${abbr} ${key}`);
     }
     const st = v.readings.find((r) => r.isDefault)!.rows.find((x) => x.level === "state")!;
-    assert.ok("text" in st.revenue && /^not available/.test(st.revenue.text), `${abbr}: state revenue is not shown as zero`);
+    assert.ok("text" in st.revenue && /^not worked out/.test(st.revenue.text), `${abbr}: state revenue is not shown as zero`);
     const ot = v.oneTime.find((o) => o.level === "state")!;
-    assert.ok("text" in ot.cell && /^not available/.test(ot.cell.text));
+    assert.ok("text" in ot.cell && /^not worked out/.test(ot.cell.text));
     const mt = v.lines.find((x) => x.level === "municipality" && /transfer/.test(x.label))!;
-    assert.ok("text" in mt.cell && /^not available/.test(mt.cell.text));
+    assert.ok("text" in mt.cell && /^not worked out/.test(mt.cell.text));
   }
-  for (const name of ["Oklahoma", "New Hampshire"]) {
+  for (const name of ["Oklahoma"]) { // D-406: New Hampshire has budgets from Census and ACS inputs
     const v = fiscalView(null, "current", STATE, name);
-    assert.ok(!v.ok && v.why === `not available for ${name} (no fiscal figures are built for it)`);
+    assert.ok(!v.ok && v.why === `not worked out for ${name}: no public budget inputs are built for it`);
   }
   for (const kind of ["house", "senate"]) {
     assert.equal((fiscalView(bundle("pa"), "hb2186", { kind, id: "012" }, "Pennsylvania") as { why?: string }).why, "the district figures are loading");

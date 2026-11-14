@@ -132,13 +132,13 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
         return (
           <div className={`ws-fivebox${cur ? " ws-fivebox-top" : ""}`} ref={placeBox(x(a) - bw / 2, x(b) - x(a) + bw)}>
             <strong>{fy[0]} to {fy[fy.length - 1]}, five-year totals</strong>
-            <small>{economyNote ?? "Year by year: not available here."}</small>
-            {!cur && <span>If nothing changes: {five ? `${formatCount(five[1])} (80% range ${formatCount(five[0])} to ${formatCount(five[2])})` : "not available"}</span>}
-            {policyLabel && <span>Added under {policyLabel}: {unsure ? `${UNCERTAIN_REACH} (a question for counsel)` : forecast?.reached === false ? "0 (not reached)" : added ? `${formatCount(added[1])} (${formatCount(added[0])} to ${formatCount(added[2])})` : "not available"}</span>}
+            <small>{economyNote ?? "Year by year: the runs report five-year totals only here."}</small>
+            {!cur && <span>If nothing changes: {five ? `${formatCount(five[1])} (80% range ${formatCount(five[0])} to ${formatCount(five[2])})` : "no figure in the runs"}</span>}
+            {policyLabel && <span>Added under {policyLabel}: {unsure ? `${UNCERTAIN_REACH} (a question for counsel)` : forecast?.reached === false ? "0 (not reached)" : added ? `${formatCount(added[1])} (${formatCount(added[0])} to ${formatCount(added[2])})` : "no figure in the runs"}</span>}
           </div>
         );
       })()}
-      {!cur && fy.some(inRange) && <p className="ws-note ws-chart-note">{economyNote ?? "Year by year: not available for this area (the five-year totals are in the box)."}</p>}
+      {!cur && fy.some(inRange) && <p className="ws-note ws-chart-note">{economyNote ?? "Year by year: the runs report five-year totals only for this area (they are in the box)."}</p>}
       {tipYear !== null && (
         <div className="ws-tip" role="status">
           <strong>{tipYear}</strong>
@@ -148,7 +148,7 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
             {history.unplaced && history.unplaced[hi]! > 0 && <span>Homes in this district's counties that could not be placed: {formatCount(history.unplaced[hi]!)}</span>}
             <small>{history.source(tipYear)}</small>
           </> : null}
-          {hi < 0 && fi < 0 && <span>Not available: the runs simulate {tipYear} but do not report it.</span>}
+          {hi < 0 && fi < 0 && <span>No figure: the runs simulate {tipYear} but do not report it.</span>}
           {fi >= 0 && cur && <>
             <span>If nothing changes: median {formatCount(cur[fi]![1])}, 80% range {formatCount(cur[fi]![0])} to {formatCount(cur[fi]![2])}</span>
             <small>{citeSource(w, forecast!.currentByYear)}/{fi}</small>
@@ -163,7 +163,7 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
           </>}
           {fi >= 0 && policyLabel && unsure && <span>{policyLabel}: {UNCERTAIN_REACH}. Glassbox reads the bill as not reaching {uncertainWhere ?? "this place"}; whether it does is a question for counsel.</span>}
           {fi >= 0 && policyLabel && !unsure && forecast?.reached === false && <span>{policyLabel} does not reach this district: 0 added homes.</span>}
-          {fi >= 0 && !cur && <span>Year by year: not available here.</span>}
+          {fi >= 0 && !cur && <span>Year by year: the runs report five-year totals only here.</span>}
         </div>
       )}
       <details className="ws-table">
@@ -173,7 +173,7 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
           <thead><tr><th scope="col">Year</th>{Object.values(typeLabels).map((l) => <th key={l} scope="col">{l}</th>)}<th scope="col">If nothing changes (P10, P50, P90)</th>{policyLabel && <th scope="col">With {policyLabel} (P10, P50, P90)</th>}{policyLabel && <th scope="col">Added homes (P10, P50, P90)</th>}</tr></thead>
           <tbody>
             {history?.years.filter(inRange).map((yr) => { const i = history.years.indexOf(yr); return <tr key={yr}><th scope="row">{yr}</th>{Object.keys(typeLabels).map((t) => <td key={t}>{fmt(history.byType[t]?.[i])}</td>)}<td>not applicable</td>{policyLabel && <td>not applicable</td>}{policyLabel && <td>not applicable</td>}</tr>; })}
-            {fy.filter(inRange).map((yr) => { const i = fy.indexOf(yr); return <tr key={yr}><th scope="row">{yr}</th>{Object.keys(typeLabels).map((t) => <td key={t}>not applicable</td>)}<td>{cur ? cur[i]!.map(formatCount).join(", ") : "not available"}</td>{policyLabel && <td>{pol ? pol[i]!.map(formatCount).join(", ") : "not available"}</td>}{policyLabel && <td>{unsure ? UNCERTAIN_REACH : add ? add[i]!.map(formatCount).join(", ") : "not available"}</td>}</tr>; })}
+            {fy.filter(inRange).map((yr) => { const i = fy.indexOf(yr); return <tr key={yr}><th scope="row">{yr}</th>{Object.keys(typeLabels).map((t) => <td key={t}>not applicable</td>)}<td>{cur ? cur[i]!.map(formatCount).join(", ") : "no figure"}</td>{policyLabel && <td>{pol ? pol[i]!.map(formatCount).join(", ") : "no figure"}</td>}{policyLabel && <td>{unsure ? UNCERTAIN_REACH : add ? add[i]!.map(formatCount).join(", ") : "no figure"}</td>}</tr>; })}
           </tbody>
         </table>
       </details>
@@ -182,7 +182,7 @@ export function Timeline({ history, forecast, w, from, to, onZoom, policyLabel, 
 }
 
 function fmt(v: number | null | undefined): string {
-  return v === null || v === undefined ? "not available" : formatCount(v);
+  return v === null || v === undefined ? "no figure" : formatCount(v);
 }
 function niceMax(m: number): number {
   const p = 10 ** Math.floor(Math.log10(m));

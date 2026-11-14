@@ -301,7 +301,7 @@
   "assessed_value": "Value on the tax roll = for a single-family home, the run's value of a new home in the county (ACS median value of homes built 2020 or later), drawn within its ACS margin; for other types, the construction value (the cost approach assessors use for new buildings).",
   "construction_value": "Construction value per home = for single-family, 2 to 4 and 5 or more home buildings, the county's building permit valuation per home in one of the years 2020 to 2024 (drawn evenly between the lowest and highest year with enough homes; the state's when the county has too few); for a detached ADU, the model's California ADU cost per square foot times the benchmark's minimum ADU size times the county's single-family permit valuation per home divided by California's; other ADU types are the detached ADU cost times the model's cost ratio for the type.",
   "fee_benchmark": "Fee benchmark only: the homes the cut adds pay the benchmark's fee after the cut (the benchmark's fee per home times one minus the cut share), and the fees given up on current-law homes = the cut per home times the current-law homes (drawn at the same point of their range), shown as a negative one-time amount to the municipality. These replace the fee line above, so fees are counted once.",
-  "fees": "Permit, connection and impact fees (one-time, municipality and its authorities) = the run's fee per new home in the county (the same figure the model uses), for single-family and multi-home buildings; ADU fees are not available and are left at zero.",
+  "fees": "Permit, connection and impact fees (one-time, municipality and its authorities) = the run's fee per new home in the county (the same figure the model uses), for single-family and multi-home buildings; no ADU fee sample is recorded, so ADU fees are left at zero.",
   "homes_by_type": "Homes of each type in an area = the area's homes added over five years (one draw from the run's stored range) times the type's share of the scenario's homes.",
   "income_tax_wages": "Income tax on construction wages (one-time) = construction value times the construction workers' wage share of construction value (Economic Census 2022: the general contractor's own construction workers at the low end, plus its trade subcontractors' at the high end) times the state income tax rate. Direct construction labour only: no multiplier and no spending by the workers.",
   "net": "Net per year for a local level = its yearly revenue minus its yearly costs, level by level only. No state net is shown (state costs are not counted) and no net across levels is made; the stored sum across levels is labelled as not a budget result. One-time amounts are shown separately and are not added.",
@@ -739,7 +739,7 @@
   },
   {
    "id": "adu_fee_per_home",
-   "label": "not available",
+   "label": "assumed",
    "value": 0,
    "why": "no Pennsylvania ADU fee sample; left at zero, so fee revenue leans low for ADU scenarios"
   },

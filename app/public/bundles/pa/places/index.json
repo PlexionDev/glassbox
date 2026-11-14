@@ -1,5 +1,5 @@
 {
- "about": "Place data knowledge base (D-291; pipeline/kb_place_data.py). Values as Census publishes them; not available where Census publishes none. ACS margins are 90% margins of error.",
+ "about": "Place data knowledge base (D-291; pipeline/kb_place_data.py). Values as Census publishes them; left blank where Census publishes none. ACS margins are 90% margins of error.",
  "state": "42",
  "built_by": "uv run --frozen python -m pipeline.kb_place_data build",
  "years": [

@@ -115,7 +115,7 @@ export function MarketPanel({ rows, policyLabel, area, period, market, marketErr
       <p className="ws-note">You chose the {chosenLabel.toLowerCase()} economy above. Each row reads a stored run for that economy; Glassbox compares policies under an economy you choose and does not forecast which one comes.{yours ? " These are the official figures; your assumptions are in the results below." : ""}</p>
       <SideBySide rows={rows} policyLabel={policyLabel} area={area} period={period} />
       <h3 className="ws-h3">Market conditions now</h3>
-      {market ? <MarketNow m={market} /> : <p className="ws-na">Market conditions: {marketError ? `not available (the file could not be read: ${marketError})` : "loading"}.</p>}
+      {market ? <MarketNow m={market} /> : <p className="ws-na">Market conditions: {marketError ? `the file could not be read (${marketError})` : "loading"}.</p>}
       <PanelSources panel="market" lines={[
         `Side by side: ${[...new Set(rows.flatMap((r) => [r.current.src, r.added?.src ?? ""]).filter(Boolean))].join("; ")}`,
         market ? `Signals: bundles/market.json, built by ${market._bundle.built_by} from ${Object.values(market._bundle.extracts).map((e) => `${e.path} (SHA-256 ${e.sha256})`).join(" and ")}` : null,

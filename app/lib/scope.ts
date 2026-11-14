@@ -44,7 +44,7 @@ export const WORKSPACE_STATES: { abbr: StateAbbr; name: string; fips: string; le
 ];
 /** The levels a state's workspace can scope to (New Hampshire has no county outputs in the committed bundles). */
 export const levelsFor = (s: StateAbbr): MapLevel[] => WORKSPACE_STATES.find((x) => x.abbr === s)!.levels;
-export const NOT_AVAILABLE = "not available";
+export const NOT_AVAILABLE = "no figure";
 /** E-191 (D-347): shown beside every missing-middle figure with the D-287 note; no figure in it, so nothing to anchor. */
 export const E191_NOTE = "Refit (E-191, D-347; stopped): freeze-3's missing-middle uptake rate stays; held out, a refit did not beat it. Minneapolis and Austin point to a lower rate; Portland's starting forecast alone runs above its actual.";
 
@@ -127,15 +127,15 @@ export function paAreaRows(w: WorkspaceFile, names: Record<string, string>, leve
   return units.map(([id, u, name, base]) => {
     const current = typical
       ? fromCite(id, name, u.current.five_year, `${PA_WS}${base}/current/five_year`, NOT_AVAILABLE)
-      : na(id, name, `not available under ${economy === "expansion" ? "an expansion" : "a downturn"}: the runs carry county and district current paths for the typical economy only`, `${PA_WS}${base}/current/five_year`);
+      : na(id, name, `no figure under ${economy === "expansion" ? "an expansion" : "a downturn"}: the runs carry county and district current paths for the typical economy only`, `${PA_WS}${base}/current/five_year`);
     const p = policy === "current" ? null : u.policy[policy] ?? null;
     const reach = p ? reachOf(policy, { reached: p.reached ?? null, county: level === "county" ? id : null, q: triple(p.added_five_year[economy] ?? null) }) : null;
     const added = policy === "current"
       ? { ...na(id, name, "choose a bill to see added homes"), label: "no bill chosen" }
-      : !p ? na(id, name, "not available: no run of this bill for this area")
+      : !p ? na(id, name, "no figure: no run of this bill covers this area")
       : reach === "uncertain" ? { ...na(id, name, uncertainReachText(policy), `${PA_WS}${base}/policy/${policy}/added_five_year/${economy}`), reach }
       : fromCite(id, name, p.added_five_year[economy], `${PA_WS}${base}/policy/${policy}/added_five_year/${economy}`,
-        `not available under ${economy === "expansion" ? "an expansion" : economy === "downturn" ? "a downturn" : "this economy"} for this area`, p.reached ?? null);
+        `no figure under ${economy === "expansion" ? "an expansion" : economy === "downturn" ? "a downturn" : "this economy"} for this area: the runs carry it for the typical economy`, p.reached ?? null);
     return measure === "current" ? current : measure === "added" ? added : shareRow(added, typical ? current : na(id, name, current.note ?? NOT_AVAILABLE));
   });
 }
@@ -147,10 +147,10 @@ export function nhAreaRows(b: Bundle, chamber: Chamber, policy: PolicyId, econom
   return ids.map((id) => {
     const name = b.districts.find((d) => d.chamber === chamber && d.district === id)?.name ?? `${chamber} district ${id}`;
     const src = `bundles/nh/districts/draws.json#/districts/${chamber}/${id}`;
-    if (measure !== "added") return na(id, name, "not available: the New Hampshire district bundle carries added homes only, no current path by district", src);
+    if (measure !== "added") return na(id, name, "no figure: the New Hampshire district bundle carries added homes only, no current path by district", src);
     if (policy === "current") return { ...na(id, name, "choose a benchmark to see added homes", src), label: "no benchmark chosen" };
-    if (!scen.includes(policy)) return na(id, name, "not available: the New Hampshire district bundle covers the ADU and missing-middle benchmarks only", src);
-    if (economy !== "typical") return na(id, name, "not available: New Hampshire district figures are for the typical economy only", src);
+    if (!scen.includes(policy)) return na(id, name, "no figure: the New Hampshire district bundle covers the ADU and missing-middle benchmarks only", src);
+    if (economy !== "typical") return na(id, name, "no figure: New Hampshire district figures are for the typical economy only", src);
     const s = statFor(b, chamber, id, policy);
     return fromQ(id, name, [s.p10, s.p50, s.p90], `${src}/${policy}`, `run ${b.manifest.run_id}`);
   });
@@ -177,11 +177,11 @@ export function stateRows(hero: HeroFile, paWs: WorkspaceFile, nh: AnswersFile, 
         const w = anyWith(nh, economy);
         return w ? fromQ("NH", b.name, qOf(w[0].conditions[economy]!.baseline_five_year), `bundles/nh/answers.json#/choices/${w[1]}/conditions/${economy}/baseline_five_year`) : na("NH", b.name, NOT_AVAILABLE);
       }
-      return na(b.abbr, b.name, "not available: the published state runs are for the typical economy only");
+      return na(b.abbr, b.name, "no figure: the published state runs are for the typical economy only");
     })();
     const added = (() => {
       if (policy === "current") return na(b.abbr, b.name, "choose a bill or benchmark to see added homes");
-      if (b.abbr !== scope) return na(b.abbr, b.name, `not available: no run of this ${scope === "PA" ? "Pennsylvania bill" : "New Hampshire benchmark"} for ${b.name}`);
+      if (b.abbr !== scope) return na(b.abbr, b.name, `no figure: no run of this ${scope === "PA" ? "Pennsylvania bill" : "New Hampshire benchmark"} for ${b.name}`);
       if (scope === "PA") {
         const p = paWs.state.policy[policy];
         return p ? fromCite("PA", b.name, p.added_five_year[economy], `${PA_WS}/state/policy/${policy}/added_five_year/${economy}`, NOT_AVAILABLE) : na("PA", b.name, NOT_AVAILABLE);

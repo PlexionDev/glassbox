@@ -321,7 +321,7 @@ def pums(fips: str) -> tuple[dict | None, list[dict], str | None]:
     st = USPS.get(fips)
     hz, pz = RAW / "fiscal_acs_pums" / f"csv_h{st}.zip", RAW / "fiscal_acs_pums" / f"csv_p{st}.zip"
     if not st or not hz.is_file() or not pz.is_file():
-        return None, [], "not available: no ACS PUMS files fetched for this state"
+        return None, [], "no ACS PUMS files are fetched for this state"
     reps = [f"WGTP{i}" for i in range(1, 81)]
     preps = [f"PWGTP{i}" for i in range(1, 81)]
     with zipfile.ZipFile(hz) as z:
@@ -520,7 +520,7 @@ def build(fips: str, full_dir: Path) -> dict:
         "run": run_ref, "bps_years": list(years), "run_scenarios": run_scenarios(run),
         "counties": counties,
         "state": {"bps": bps_s.get(fips), "bps_california": ca, "cog": cog_s, "pums": pm, "pums_not_available": pm_why, "econ_census": ec},
-        "rates": rt, "rates_not_available": None if rt else "not available: no published rates recorded for this state in pipeline/fiscal_rates.yaml",
+        "rates": rt, "rates_not_available": None if rt else "no published tax rates are recorded for this state in pipeline/fiscal_rates.yaml",
         "adu_cost": adu_params(),
         "crosscheck_school_millage": school_millage_check(fips, {g: c["name"] for g, c in rc.items()}),
         "files": acs_recs + bps_recs + cog_recs + sch_recs + jb_recs + pm_recs + ec_recs + rt_recs,
@@ -554,7 +554,7 @@ def main() -> int:
             ib, ib_recs = income_basis(a.state)
             out["income_basis"] = ib
             rt_recs = rt_recs + ib_recs
-        out["rates_not_available"] = None if rt else "not available: no published rates recorded for this state in pipeline/fiscal_rates.yaml"
+        out["rates_not_available"] = None if rt else "no published tax rates are recorded for this state in pipeline/fiscal_rates.yaml"
         src = {r.get("source") for r in rt_recs}
         out["files"] = [f for f in out.get("files", []) if f.get("source") not in src] + rt_recs
         out["rates_built_by"] = f"uv run --frozen python -m pipeline.fiscal_inputs --state {a.state} --rates-only"

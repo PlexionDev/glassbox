@@ -39,7 +39,7 @@ export interface FiscalBundle {
   scenarios: Record<string, { key: string; label: string; homes_source: Record<string, string>; home_mix?: { rule?: string; statewide?: Record<string, number> }; state: Record<string, unknown>; counties: Record<string, Record<string, unknown>> }>;
 }
 
-export const NA = "not available";
+export const NA = "not worked out";
 /** The states with fiscal outputs (pipeline/fiscal.py runs): the rest read "not available". */
 export const FISCAL_STATES: Record<string, string> = { PA: "pa", NH: "nh", IN: "in", KS: "ks" }; // freeze-5: New Hampshire from Census and ACS inputs (D-404)
 
@@ -177,7 +177,7 @@ export const ratesMissing = (b: FiscalBundle): string | null => b.not_available.
 
 export const districtFile = (abbr: string, key: string) => `app/public/bundles/${abbr}/fiscal_districts/${key}.json`;
 export function fiscalView(b: FiscalBundle | null, policy: string, geo: { kind: string; id: string | null }, stateName: string, areaName?: string, districts?: unknown): FiscalPick {
-  if (!b) return { ok: false, why: `${NA} for ${stateName} (no fiscal figures are built for it)` };
+  if (!b) return { ok: false, why: `not worked out for ${stateName}: no public budget inputs are built for it` };
   const pick = scenarioFor(b, policy);
   if (!pick) return { ok: false, why: unavailableWhy(policy) };
   const s = b.scenarios[pick.key]!;

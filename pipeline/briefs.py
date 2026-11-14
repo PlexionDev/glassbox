@@ -1362,7 +1362,7 @@ def districts_blocks(c: Ctx, r: str, scenario: str | None, all_types: bool = Fal
     if scenario is not None and not have_inc and c.s[r].has(f"{di}/not_split/{escape_token(scenario)}"):
         return [("p", ["District results are not split for this lever: ", c.text(r, f"{di}/not_split/{escape_token(scenario)}"), "."])]
     if scenario is not None and not have_inc:  # D-271: no district split, no district section (the balance counts are not assessed)
-        return [("p", ["District results are not available for this lever: the run's district results cover the benchmark "
+        return [("p", ["District results are not split for this lever: the run's district results cover the benchmark "
                        "scenarios, the ADU bills and the levers the run splits by district (district_increments)."])]
     if have_inc:
         scen_ids = c.s[r].v(f"{di}/scenarios")
@@ -2133,10 +2133,60 @@ ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth"]
 PSC_NOTES = {
     "adu_benchmark": "Uptake outside California is the least certain input.",
     "missing_middle_benchmark": "Ran high in the city retrocasts, so it likely leans over.",
-    "tod_benchmark": "No back-test of its own; counts rail and light-rail stations and frequent-bus stops, but frequent-bus stops are not included for Pennsylvania (SEPTA and Pittsburgh Regional Transit feeds unavailable under an open licence). Its rate rests mainly on Auckland, so it likely leans high.",
-    "parking_benchmark": "Likely understated in an expansion and overstated in a downturn: it inherits the baseline's bias (note below).",
+    # freeze-5 (D-383, D-387): every parking and TOD result carries the label "disagrees with published evidence"
+    "tod_benchmark": "Disagrees with published evidence: likely low against five upzoning studies; the Auckland evidence it rests on leans high. No back-test of its own; no frequent-bus stops in Pennsylvania (SEPTA and Pittsburgh Regional Transit feeds not openly licensed).",
+    "parking_benchmark": "Disagrees with published evidence (builders likely drop more spaces: likely low); inherits the baseline's bias (note below).",
     "fee_benchmark": "Likely understated in an expansion and overstated in a downturn: it inherits the baseline's bias (note below).",
 }
+# The comparison's generated text carries no decision or experiment codes (freeze-5 documents rule); Model and
+# Assumptions limit numbers stay as plain pointers. The codes are dropped here, so the shared helpers and every brief
+# are unchanged.
+PSC_CODE = re.compile(r"[DE]-\d+[a-z]?")
+_GONE = "\x00"
+_GONE_RUNS = [
+    (re.compile(r"\s*\(\s*\x00(?:\s*,\s*\x00)*\s*\)"), ""),             # a parenthesis holding only codes
+    (re.compile(r"\(\s*\x00(?:\s*,\s*\x00)*\s*[,;]\s*"), "("),           # codes opening a parenthesis
+    (re.compile(r"\s*[,;]\s*\x00(?:\s*,\s*\x00)*(?=\s*\))"), ""),       # codes closing a parenthesis
+    (re.compile(r"\s*\x00(?:\s*,)?(?=\s)"), ""),                         # any code left in running text, one space kept
+    (re.compile(r"\s*\x00\s*,?"), ""),
+    (re.compile(r"  +"), " "),
+]
+
+
+def psc_without_codes(segs: list[Seg]) -> list[Seg]:
+    """The segments with every decision or experiment reference literal removed and the punctuation it leaves tidied."""
+    merged: list[Seg] = []
+    for s in segs:
+        if isinstance(s, Lit) and s.kind == "ref" and PSC_CODE.fullmatch(s.text):
+            s = _GONE
+        if isinstance(s, str) and merged and isinstance(merged[-1], str):
+            merged[-1] += s
+        else:
+            merged.append(s)
+    out: list[Seg] = []
+    for s in merged:
+        if isinstance(s, str) and _GONE in s:
+            for rx, sub in _GONE_RUNS:
+                s = rx.sub(sub, s)
+        if s != "":
+            out.append(s)
+    return out
+
+
+def psc_strip_codes(doc: Doc) -> Doc:
+    blocks = []
+    for b in doc.blocks:
+        kind = b[0]
+        if kind == "ul":
+            b = (kind, [psc_without_codes(i) for i in b[1]], *b[2:])
+        elif kind == "table":
+            b = (kind, [psc_without_codes(h) for h in b[1]], [[psc_without_codes(cell) for cell in row] for row in b[2]], *b[3:])
+        else:
+            b = (kind, psc_without_codes(b[1]), *b[2:])
+        blocks.append(b)
+    doc.blocks = blocks
+    doc.title = psc_without_codes(doc.title)
+    return doc
 
 
 def confidence(c: Ctx, r: str, base: str, scenario: str) -> str:
@@ -2269,17 +2319,20 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
     clock = "/approval_clock_scenario/increment_vs_baseline/five_year_total"
     bill_rows = [
         [[c.text("bill_hb2186", "/bill")], ["ADU by right in every municipality with zoning, every ADU type it allows; covers Philadelphia "
-                                             "and Pittsburgh (", Lit("ref", "Title 53"), " reading)"],
+                                             "and Pittsburgh (", Lit("ref", "Title 53"), " reading, not a court decision; whether the cities' charters "
+                                             "yield is a question for counsel)"],
          [*c.rng("hb2186", adu), " (", c.n("hb2186", adu + "/p50"), ")"]],
         [[c.text("bill_sb1346", "/bill")], ["ADU by right, every ADU type it allows; leaves out Philadelphia and Pittsburgh (",
                                              c.text("dur", sb1346_reading(c, "dur")), "); its deemed-approval clause adds a "
                                              "separate ", *c.rng("sb1346", clock), " (", c.n("sb1346", clock + "/p50"), ")"],
          [*c.rng("sb1346", adu), " (", c.n("sb1346", adu + "/p50"), ")"]],
         [[c.text("bill_hb2185", "/bill")], ["Duplexes to quadplexes by right on single-family lots, with no parking minimums for them; "
-                                             "applied in every municipality, so it overstates in small, sparse ones. ", *mm_sensitivity_cell(c)],
+                                             "applied in every municipality, so it overstates in small, sparse ones; its parking disagrees with "
+                                             "published evidence. ", *mm_sensitivity_cell(c)],
          [*c.rng("hb2185", mm), " (", c.n("hb2185", mm + "/p50"), "). ", *reach_uncertain_share(c, short=True), " ", *mm_caution(c), " ", *mm_alternative_cell(c)]],
         [[c.text("bill_hb2155", "/bill")], ["No municipal parking minimums; runs as the parking benchmark, which counts buildings of two "
-                                             "or more homes only; the bill also covers houses and other uses, so the run likely understates it"],
+                                             "or more homes only; the bill also covers houses and other uses, so the run likely understates it; "
+                                             "disagrees with published evidence"],
          [*c.rng("run", inc["parking_benchmark"]), " (", c.n("run", inc["parking_benchmark"] + "/p50"), ")"]],
     ]
     doc.add("table", [["Bill"], ["What the run is"], ["Added homes, ", Lit("interval", "80%"), " range (central)"]], bill_rows)
@@ -2332,17 +2385,20 @@ def build_comparison(sources: dict[str, Src]) -> Doc:
         # full briefs that show those results (TOD and ADU), so the comparison points to them instead of repeating them
         ["How the literature compares, and ADU county detail: stated in the transit-oriented and ADU full briefs."],
         ["Where homes move from: building is counted where it happens and is not netted against places that do not reform; "
-         "fiscal effects, displacement and who lives in the new homes are not estimated."],
+         "displacement and who lives in the new homes are not estimated, and public budget amounts are accounting from stated "
+         "inputs, not tested against budgets."],
+        ["Each Pennsylvania county, district and municipality: the app shows the steps from homes a bill allows to homes "
+         "likely built, and the Five Lenses; not repeated here."],
         # D-271 (A5): the table's caution already states the Portland figures; D-369 (D-271 precedent): limits 33, 3, 4, 5
         # and 46 are a pointer here, stated in full in the missing-middle full brief and the Model and Assumptions Overview
-        mm_limits_note(c, True, portland=False)[0],
-        ["Portland's negative measured change (inconclusive; Model and Assumptions ", Lit("ref", "limit 33"),
-         ") and the missing-middle simplifications (", Lit("ref", "limit 3"), ", ", Lit("ref", "limit 4"), ", ", Lit("ref", "limit 5"), " and ", Lit("ref", "limit 46"),
-         "): stated in the missing-middle full brief and the Model and Assumptions Overview."],
+        # freeze-5 (R16): limit 13 joins the same pointer; the ranking table's missing-middle row states the lean and Portland
+        ["Missing middle: its rate comes from Portland as a package (", Lit("ref", "limit 13"), "); Portland's negative measured "
+         "change, inconclusive (", Lit("ref", "limit 33"), "), and the simplifications (", Lit("ref", "limit 3"), ", ",
+         Lit("ref", "limit 4"), ", ", Lit("ref", "limit 5"), " and ", Lit("ref", "limit 46"), ") are in its full brief and the Overview."],
         ["Votes: results describe places, never a member's position or record."],
     ])
     # D-271 (A5): the reproduce commands are in each full brief and the header names the runs, so no closing line here
-    return doc
+    return psc_strip_codes(doc)
 
 
 # --------------------------------------------------------------------------- Five Lenses (D-237, V6)
