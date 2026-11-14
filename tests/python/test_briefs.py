@@ -344,8 +344,9 @@ def test_d271_interim_lenses_never_read_no_bottleneck():
              {"lens": "money", "label": "Money", "outcome": "interim, uncolored", "basis": "interim basis"}]
     doc = {"results": [{"strip": strip, "bottleneck": {"lens": None, "label": None, "lens_band": None}}]}
     c = briefs.Ctx({"lens": briefs.Src("lens", "docs/generated/runs/x_lenses.json", doc)})
-    assert briefs.lens_bottleneck(c, 0) == ["Bottleneck: not assessed (interim lenses)."]
-    assert briefs.no_bottleneck(c, 0) == "not assessed (interim lenses)"
+    # D-411: with no red lens and a limited lens, the line says why no bottleneck can be named (never "none")
+    assert briefs.lens_bottleneck(c, 0) == [briefs.NO_RED_LENS]
+    assert briefs.no_bottleneck(c, 0) == "not named (no colored lens reads as a barrier; Money and Builder are limited)"
     doc["results"][0]["strip"] = strip[:1]
     c = briefs.Ctx({"lens": briefs.Src("lens", "docs/generated/runs/x_lenses.json", doc)})
     assert briefs.lens_bottleneck(c, 0) == ["Bottleneck: none (no lens is red)."]

@@ -111,6 +111,13 @@ def sigma_middle(c: Ctx) -> list[Seg]:
 # checks with the threshold register's own text, options and their paired-run effects), read here as data like the
 # durability comparison; remade by make lenses-publish.
 LENS_DOCS = {"42": f"{RUNS}/pa_lenses.json", "33": f"{RUNS}/nh_lenses.json"}
+# freeze-5 (D-411): the freeze-5 lens bundle's statewide file, whose official settings are stored unpacked; a lens result
+# with no red lens takes that bundle's bottleneck sentence for the same policy
+LENS_F5 = {"42": "app/public/bundles/pa/lenses/state/42.json"}
+LENS_F5_POLICY = {"parking_benchmark": "hb2155", "missing_middle_benchmark": "middle", "tod_benchmark": "tod", "fee_benchmark": "fees",
+                  "fee_companion_documented_fees": "fees_documented"}
+NO_RED_LENS = ("No colored lens reads as a barrier. Money and Builder are limited (they do not test whether the building pays), "
+               "so a bottleneck there cannot be named.")
 MED = "validation/input_medians.json"  # D-230: stated central values beside the medians of their draws
 K1 = "validation/evidence/k01_output_response.json"  # D-224: the long-run literature note beside fee and parking results
 # D-222 (freeze audit item 7): the missing-middle limits, from the Model and Assumptions limits text, with the Portland
@@ -2435,7 +2442,7 @@ def lens_strip(c: Ctx, i: int) -> list[Seg]:
         out += ([" · "] if k else []) + [c.text("lens", b + "/label"), " ", c.text("lens", b + "/outcome")]
         basis = c.s["lens"].v(b + "/basis")
         if basis != "full" and not c.s["lens"].v(b + "/outcome").startswith("interim"):
-            out += [" (interim)"] if basis == "interim basis" else [" (", c.text("lens", b + "/basis"), ")"]
+            out += [" (limited)"] if basis == "interim basis" else [" (", c.text("lens", b + "/basis"), ")"]
         if c.s["lens"].data["results"][i]["strip"][k].get("fragile"):
             out += [" (fragile)"]
     return out
@@ -2448,13 +2455,19 @@ def lenses_interim(c: Ctx, i: int) -> bool:
 
 
 def no_bottleneck(c: Ctx, i: int) -> str:
-    return "not assessed (interim lenses)" if lenses_interim(c, i) else "none"
+    return "not named (no colored lens reads as a barrier; Money and Builder are limited)" if lenses_interim(c, i) else "none"
 
 
 def lens_bottleneck(c: Ctx, i: int, band: bool = True) -> list[Seg]:
     b = f"/results/{i}/bottleneck"
     if c.s["lens"].v(b + "/lens") is None:
-        return ["Bottleneck: not assessed (interim lenses)."] if lenses_interim(c, i) else ["Bottleneck: none (no lens is red)."]
+        if not lenses_interim(c, i):
+            return ["Bottleneck: none (no lens is red)."]
+        r = c.s["lens"].data["results"][i]
+        pol = LENS_F5_POLICY.get(r.get("block")) if r.get("kind") == "scenario" else None
+        if pol and "lf5" in c.s:  # the freeze-5 lens bundle's own sentence for this policy (D-411)
+            return [c.text("lf5", f"/results/{pol}/settings/official/bottleneck/text")]
+        return [NO_RED_LENS]
     out: list[Seg] = ["Bottleneck: ", c.text("lens", b + "/label")]
     if not band:
         return out + ["."]
@@ -2480,8 +2493,8 @@ def lens_brief_line(c: Ctx, spec: Spec, short: bool = False) -> list[Seg]:
 LENS_INTRO = ("Each result is reviewed through the five tests a housing project has to pass, in order: is it allowed (Rules), can "
               "the site handle it (Site), does the market want it (Market), can it be funded (Money), and will anyone choose to "
               "build it (Builder). Each check is calculated from published model and law outputs against a documented "
-              "threshold; none is a forecast or a recommendation. Money and Builder are on interim basis until the "
-              "developer-choice layer is adopted. The Site test reads lot size only: slope, wetlands and other terrain limits are not "
+              "threshold; none is a forecast or a recommendation. Money and Builder are limited: they do not test whether the "
+              "building pays until the developer-choice layer is adopted. The Site test reads lot size only: slope, wetlands and other terrain limits are not "
               "assessed. The bottleneck is the earliest red lens, or the most severe where several are red.")
 
 
@@ -2550,7 +2563,7 @@ def lens_blocks(c: Ctx, spec: Spec) -> list[tuple]:
                               *join([c.text("lens", f"/results/{i}/options/{k}/label") for k in rest], "; "), "."]))
     d = f"/results/{i}/district_bottlenecks"
     lens_names = (("rules", "Rules"), ("site", "Site"), ("market", "Market"), ("money", "Money"), ("builder", "Builder"),
-                  ("none", "no red lens, bottleneck not assessed (interim lenses)" if lenses_interim(c, i) else "no bottleneck"))
+                  ("none", "no red lens (Money and Builder are limited)" if lenses_interim(c, i) else "no bottleneck"))
     # D-270 (R16): both chambers in one paragraph (it was one per chamber), same figures
     segs: list[Seg] = []
     for ch, name in (("lower", "House"), ("upper", "Senate")):
@@ -2584,6 +2597,8 @@ def source_rels(spec: Spec) -> dict[str, str]:
         rels["rev1"] = REV1  # D-287: the missing-middle pointer line
     if spec.state in LENS_DOCS:
         rels["lens"] = LENS_DOCS[spec.state]
+    if spec.state in LENS_F5:
+        rels["lf5"] = LENS_F5[spec.state]
     if spec.kind == "lever":
         rels["pins"] = f"{RUNS}/{PINS}.json"
     if spec.kind != "state":

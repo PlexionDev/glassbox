@@ -32,7 +32,7 @@ h3 { margin: var(--space-3) 0 var(--space-1); font-size: 1rem; }
 .text-small { font-size: var(--font-size-small); color: var(--color-muted); }
 .text-note { font-size: var(--font-size-note); color: var(--color-muted); }
 .figure-big { font-size: var(--font-size-big); margin: 0; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.visually-hidden { position: absolute; left: 0; top: 0; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .mono { font-family: var(--font-mono); font-size: var(--font-size-small); word-break: break-all; }
 
 /* Landing */
@@ -79,7 +79,9 @@ h3 { margin: var(--space-3) 0 var(--space-1); font-size: 1rem; }
 .math-equation { font-family: var(--font-mono); font-size: var(--font-size-small); background: var(--color-surface); padding: var(--space-2); border-radius: var(--radius); }
 .math-steps { padding-left: var(--space-5); }
 .math-step-source { display: block; font-size: var(--font-size-small); color: var(--color-muted); }
-.def-list { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); }
+.def-list { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: var(--space-1) var(--space-4); }
+/* freeze-5 (375 px): a long label no longer widens the page; on a narrow screen each term sits above its definition */
+@media (max-width: 480px) { .def-list { grid-template-columns: minmax(0, 1fr); } .def-list dd { margin-bottom: var(--space-2); } }
 .def-list dt { font-weight: 600; }
 .def-list dd { margin: 0; }
 
