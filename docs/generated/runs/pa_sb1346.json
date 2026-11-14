@@ -581,9 +581,9 @@
     "geoid": "42129",
     "name": "Westmoreland County",
     "five_year_total": {
-     "p10": 16,
-     "p50": 52,
-     "p90": 150
+     "p10": 21,
+     "p50": 62,
+     "p90": 172
     }
    },
    {
@@ -609,67 +609,67 @@
    "by_year": [
     {
      "p10": 316,
-     "p50": 606,
-     "p90": 1164
+     "p50": 607,
+     "p90": 1165
     },
     {
-     "p10": 631,
-     "p50": 1211,
-     "p90": 2324
+     "p10": 632,
+     "p50": 1213,
+     "p90": 2327
     },
     {
-     "p10": 937,
-     "p50": 1748,
-     "p90": 3149
+     "p10": 938,
+     "p50": 1750,
+     "p90": 3152
     },
     {
-     "p10": 1175,
-     "p50": 2102,
-     "p90": 3535
+     "p10": 1177,
+     "p50": 2105,
+     "p90": 3537
     },
     {
-     "p10": 1313,
-     "p50": 2293,
-     "p90": 3722
+     "p10": 1317,
+     "p50": 2296,
+     "p90": 3727
     }
    ],
    "five_year_total": {
-    "p10": 4432,
-    "p50": 8004,
-    "p90": 13731,
+    "p10": 4444,
+    "p50": 8013,
+    "p90": 13751,
     "quantiles": {
-     "p05": 3736,
-     "p95": 15644
+     "p05": 3739,
+     "p95": 15651
     }
    }
   },
   "parts_on_shared_lots": {
    "attached_addition": {
     "five_year_total": {
-     "p10": 491,
-     "p50": 970,
-     "p90": 1812
+     "p10": 493,
+     "p50": 972,
+     "p90": 1814
     }
    },
    "detached": {
     "five_year_total": {
-     "p10": 1967,
-     "p50": 3793,
-     "p90": 6736
+     "p10": 1972,
+     "p50": 3800,
+     "p90": 6745
     }
    },
    "garage_conversion": {
     "five_year_total": {
-     "p10": 1214,
-     "p50": 2232,
-     "p90": 3926
+     "p10": 1216,
+     "p50": 2235,
+     "p90": 3930
     }
    },
    "interior_conversion_or_junior_adu": {
     "five_year_total": {
-     "p10": 486,
-     "p50": 906,
-     "p90": 1631
+     "p10": 487,
+     "p50": 907,
+     "p90": 1632
     }
    }
   }
@@ -679,7 +679,7 @@
    "five_year_total": {
     "p10": 22,
     "p50": 94,
-    "p90": 253
+    "p90": 254
    }
   }
  },
@@ -1276,7 +1276,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 6
+       "p50": 7
       },
       "reached": true
      }
@@ -1286,7 +1286,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 6
+       "p50": 7
       },
       "reached": true
      }
@@ -1296,7 +1296,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 6
+       "p50": 8
       },
       "reached": true
      }
@@ -1306,7 +1306,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 6
+       "p50": 7
       },
       "reached": true
      }
@@ -1316,7 +1316,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 6
+       "p50": 8
       },
       "reached": true
      }
@@ -1326,7 +1326,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 6
+       "p50": 7
       },
       "reached": true
      }
@@ -3237,7 +3237,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 31
+       "p50": 38
       },
       "reached": true
      }
@@ -3257,7 +3257,7 @@
     "homes_added_five_year": {
      "adu_all_types": {
       "homes_added_five_year": {
-       "p50": 31
+       "p50": 34
       },
       "reached": true
      }
@@ -3379,7 +3379,7 @@
   },
   "command": "make setup && make data-live && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
   "panel_flags": "[[\"adu-headline\",\"all_types\"],[\"allow-rail-only-tod\",false],[\"approval-clock\",\"pa_sb1346\"],[\"exclude-places\",\"4260000:42101,4261000:42003\"],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"42\"],[\"without-placements-line\",false]]",
-  "model_code_sha256": "0cee953560435be1",
+  "model_code_sha256": "641528e1316813cf",
   "district_basis_places": [
    "4260000:42101",
    "4261000:42003"
@@ -3579,20 +3579,20 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "b29649fc8020",
+ "run_id": "f48523315384",
  "scenarios": [
   {
    "current_law_alone_five_year": {
     "p10": 188,
     "p50": 523,
-    "p90": 1207
+    "p90": 1209
    },
    "decisive_assumption": {
     "assumption": "adu_transfer_factor_outside_ca: the prior of ADU uptake here relative to California's per-type levels; since E-100 each state's factor by county type is partially pooled from it and the out-of-state evidence",
     "five_year_total_p50_at": {
-     "factor_0.3": 1688,
-     "factor_0.65": 3655,
-     "factor_1": 5617
+     "factor_0.3": 1691,
+     "factor_0.65": 3661,
+     "factor_1": 5628
     },
     "transfer_by_type": {
      "not urban": {
@@ -3619,15 +3619,15 @@
    "scenario": "adu_benchmark",
    "side_by_side": {
     "all_adu_types_five_year_total": {
-     "p10": 4437,
-     "p50": 8023,
-     "p90": 13791
+     "p10": 4448,
+     "p50": 8032,
+     "p90": 13810
     }
    }
   }
  ],
  "sensitivity": {
-  "cache": "outputs/cache/sensitivity_42_c6c2633cc5300611.json",
+  "cache": "outputs/cache/sensitivity_42_5049fafc17b70668.json",
   "computed_for": "[[\"adu-headline\",\"all_types\"],[\"allow-rail-only-tod\",false],[\"approval-clock\",\"pa_sb1346\"],[\"exclude-places\",\"4260000:42101,4261000:42003\"],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"42\"],[\"without-placements-line\",false]]",
   "scenarios": {
    "adu": {
@@ -3638,9 +3638,9 @@
       "evidence": "judgment",
       "low_value": 0.45225658642468236,
       "high_value": 0.957448820246833,
-      "result_at_low": 2579,
-      "result_at_high": 5454,
-      "swing": 2875
+      "result_at_low": 2583,
+      "result_at_high": 5461,
+      "swing": 2878
      },
      {
       "id": "yield_dispersion",
@@ -3648,8 +3648,8 @@
       "evidence": "derived",
       "low_value": 0.5046280612662988,
       "high_value": 1.4966991727168157,
-      "result_at_low": 2747,
-      "result_at_high": 4913,
+      "result_at_low": 2753,
+      "result_at_high": 4919,
       "swing": 2166
      },
      {
@@ -3658,9 +3658,9 @@
       "evidence": "derived",
       "low_value": 2.418629761878401,
       "high_value": 5.590620043501258,
-      "result_at_low": 4798,
-      "result_at_high": 3039,
-      "swing": 1759
+      "result_at_low": 4807,
+      "result_at_high": 3044,
+      "swing": 1762
      },
      {
       "id": "local_adu_unknown_in_force",
@@ -3668,9 +3668,9 @@
       "evidence": "judgment",
       "low_value": 0.016909494896903843,
       "high_value": 0.2033860380239134,
-      "result_at_low": 4175,
-      "result_at_high": 3473,
-      "swing": 702
+      "result_at_low": 4179,
+      "result_at_high": 3484,
+      "swing": 695
      },
      {
       "id": "adu_types_share_garage",
@@ -3678,9 +3678,9 @@
       "evidence": "derived",
       "low_value": 0.17427009502043067,
       "high_value": 0.32602468300277726,
-      "result_at_low": 4133,
-      "result_at_high": 3544,
-      "swing": 589
+      "result_at_low": 4134,
+      "result_at_high": 3550,
+      "swing": 584
      },
      {
       "id": "adu_uptake_home_value_elasticity",
@@ -3688,9 +3688,9 @@
       "evidence": "derived",
       "low_value": 1.0738779137720769,
       "high_value": 2.0209281505042824,
-      "result_at_low": 3585,
-      "result_at_high": 4115,
-      "swing": 530
+      "result_at_low": 3588,
+      "result_at_high": 4126,
+      "swing": 538
      },
      {
       "id": "adu_detached_share_ca",
@@ -3698,9 +3698,9 @@
       "evidence": "derived",
       "low_value": 0.4621763808913514,
       "high_value": 0.5991802498078499,
-      "result_at_low": 3594,
-      "result_at_high": 4070,
-      "swing": 476
+      "result_at_low": 3604,
+      "result_at_high": 4077,
+      "swing": 473
      },
      {
       "id": "adu_rent_to_median_ratio",
@@ -3708,9 +3708,9 @@
       "evidence": "judgment",
       "low_value": 0.7750206462224014,
       "high_value": 0.976267813029699,
-      "result_at_low": 3618,
-      "result_at_high": 4015,
-      "swing": 397
+      "result_at_low": 3620,
+      "result_at_high": 4022,
+      "swing": 401
      },
      {
       "id": "adu_types_share_attached",
@@ -3718,9 +3718,9 @@
       "evidence": "derived",
       "low_value": 0.09888297345643947,
       "high_value": 0.17147162540574382,
-      "result_at_low": 3927,
-      "result_at_high": 3645,
-      "swing": 282
+      "result_at_low": 3931,
+      "result_at_high": 3651,
+      "swing": 280
      },
      {
       "id": "opex_vacancy_share",
@@ -3728,9 +3728,9 @@
       "evidence": "judgment",
       "low_value": 0.2656680017488543,
       "high_value": 0.38668706885306164,
-      "result_at_low": 3920,
-      "result_at_high": 3640,
-      "swing": 280
+      "result_at_low": 3928,
+      "result_at_high": 3650,
+      "swing": 278
      },
      {
       "id": "adu_all_in_cost_per_sqft_ca",
@@ -3738,9 +3738,9 @@
       "evidence": "sourced",
       "low_value": 270.3411368192629,
       "high_value": 316.66427081638255,
-      "result_at_low": 3946,
-      "result_at_high": 3701,
-      "swing": 246
+      "result_at_low": 3950,
+      "result_at_high": 3708,
+      "swing": 242
      },
      {
       "id": "adu_types_share_interior",
@@ -3748,9 +3748,9 @@
       "evidence": "derived",
       "low_value": 0.0704744000983028,
       "high_value": 0.12448051118854135,
-      "result_at_low": 3920,
-      "result_at_high": 3699,
-      "swing": 222
+      "result_at_low": 3924,
+      "result_at_high": 3703,
+      "swing": 221
      },
      {
       "id": "local_adu_partial_credit",
@@ -3758,9 +3758,9 @@
       "evidence": "judgment",
       "low_value": 0.14440491964342073,
       "high_value": 0.5495104748522862,
-      "result_at_low": 3901,
-      "result_at_high": 3736,
-      "swing": 165
+      "result_at_low": 3902,
+      "result_at_high": 3741,
+      "swing": 161
      },
      {
       "id": "risk_premium_small_builder",
@@ -3768,9 +3768,9 @@
       "evidence": "judgment",
       "low_value": 0.03091361971083097,
       "high_value": 0.038813888689037415,
-      "result_at_low": 3852,
-      "result_at_high": 3761,
-      "swing": 90
+      "result_at_low": 3860,
+      "result_at_high": 3766,
+      "swing": 94
      },
      {
       "id": "ins_per_unit_1unit",
@@ -3778,9 +3778,9 @@
       "evidence": "sourced",
       "low_value": 1032.9875716945767,
       "high_value": 1856.82053107397,
-      "result_at_low": 3781,
-      "result_at_high": 3847,
-      "swing": 67
+      "result_at_low": 3789,
+      "result_at_high": 3850,
+      "swing": 61
      },
      {
       "id": "adu_substitution_share",
@@ -3788,8 +3788,8 @@
       "evidence": "derived",
       "low_value": 0.04109923300566152,
       "high_value": 0.048844834867166356,
-      "result_at_low": 3825,
-      "result_at_high": 3794,
+      "result_at_low": 3828,
+      "result_at_high": 3797,
       "swing": 31
      },
      {
@@ -3798,9 +3798,9 @@
       "evidence": "judgment",
       "low_value": 0.4028832360799351,
       "high_value": 0.5358511519421384,
-      "result_at_low": 3805,
-      "result_at_high": 3836,
-      "swing": 31
+      "result_at_low": 3811,
+      "result_at_high": 3839,
+      "swing": 28
      },
      {
       "id": "hz_cost_in_valuation_share",
@@ -3808,8 +3808,8 @@
       "evidence": "judgment",
       "low_value": 0.2981965804938227,
       "high_value": 0.7006560558453202,
-      "result_at_low": 3832,
-      "result_at_high": 3806,
+      "result_at_low": 3836,
+      "result_at_high": 3810,
       "swing": 26
      },
      {
@@ -3818,39 +3818,9 @@
       "evidence": "judgment",
       "low_value": 6.591539938934147,
       "high_value": 11.389344507968053,
-      "result_at_low": 3818,
-      "result_at_high": 3806,
-      "swing": 13
-     },
-     {
-      "id": "hz_flood_new_building_share",
-      "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
-      "evidence": "judgment",
-      "low_value": 0.3659942632913589,
-      "high_value": 0.9228922014869748,
-      "result_at_low": 3817,
-      "result_at_high": 3812,
-      "swing": 5
-     },
-     {
-      "id": "hz_seismic_e_adu",
-      "label": "Seismic: Seismic Design Category E — ADU",
-      "evidence": "judgment",
-      "low_value": 0.02010000234267592,
-      "high_value": 0.03362859588731666,
-      "result_at_low": 3811,
-      "result_at_high": 3816,
-      "swing": 5
-     },
-     {
-      "id": "construction_rate_spread",
-      "label": "Construction-loan rate above the 10-year Treasury",
-      "evidence": "judgment",
-      "low_value": 0.021692230564076456,
-      "high_value": 0.03809074067883193,
-      "result_at_low": 3815,
-      "result_at_high": 3811,
-      "swing": 4
+      "result_at_low": 3823,
+      "result_at_high": 3808,
+      "swing": 15
      },
      {
       "id": "adu_owner_rule_blocks_share",
@@ -3858,8 +3828,8 @@
       "evidence": "judgment",
       "low_value": 0.5530087775783613,
       "high_value": 0.9503494529286399,
-      "result_at_low": 3813,
-      "result_at_high": 3818,
+      "result_at_low": 3815,
+      "result_at_high": 3820,
       "swing": 4
      },
      {
@@ -3868,8 +3838,38 @@
       "evidence": "sourced",
       "low_value": 0.007715566567358712,
       "high_value": 0.01573500622181345,
-      "result_at_low": 3814,
-      "result_at_high": 3817,
+      "result_at_low": 3816,
+      "result_at_high": 3820,
+      "swing": 4
+     },
+     {
+      "id": "hz_seismic_e_adu",
+      "label": "Seismic: Seismic Design Category E — ADU",
+      "evidence": "judgment",
+      "low_value": 0.02010000234267592,
+      "high_value": 0.03362859588731666,
+      "result_at_low": 3815,
+      "result_at_high": 3818,
+      "swing": 3
+     },
+     {
+      "id": "hz_flood_new_building_share",
+      "label": "New buildings in mapped flood zones relative to the zone's share of mapped land",
+      "evidence": "judgment",
+      "low_value": 0.3659942632913589,
+      "high_value": 0.9228922014869748,
+      "result_at_low": 3818,
+      "result_at_high": 3815,
+      "swing": 3
+     },
+     {
+      "id": "construction_rate_spread",
+      "label": "Construction-loan rate above the 10-year Treasury",
+      "evidence": "judgment",
+      "low_value": 0.021692230564076456,
+      "high_value": 0.03809074067883193,
+      "result_at_low": 3818,
+      "result_at_high": 3815,
       "swing": 3
      },
      {
@@ -3878,8 +3878,8 @@
       "evidence": "derived",
       "low_value": 3827.6788544394612,
       "high_value": 8041.046241208226,
-      "result_at_low": 3815,
-      "result_at_high": 3818,
+      "result_at_low": 3817,
+      "result_at_high": 3819,
       "swing": 3
      },
      {
@@ -3888,9 +3888,9 @@
       "evidence": "judgment",
       "low_value": 0.6885751087969242,
       "high_value": 0.9192712829712072,
-      "result_at_low": 3815,
-      "result_at_high": 3813,
-      "swing": 2
+      "result_at_low": 3817,
+      "result_at_high": 3816,
+      "swing": 1
      },
      {
       "id": "hz_wildfire_high_adu",
@@ -3898,8 +3898,8 @@
       "evidence": "derived",
       "low_value": 0.012858258916684236,
       "high_value": 0.038736133742047235,
-      "result_at_low": 3815,
-      "result_at_high": 3816,
+      "result_at_low": 3817,
+      "result_at_high": 3818,
       "swing": 1
      },
      {
@@ -3908,8 +3908,8 @@
       "evidence": "derived",
       "low_value": 0.004475908334275987,
       "high_value": 0.008283014109871636,
-      "result_at_low": 3815,
-      "result_at_high": 3814,
+      "result_at_low": 3817,
+      "result_at_high": 3816,
       "swing": 1
      },
      {
@@ -3918,8 +3918,8 @@
       "evidence": "derived",
       "low_value": -1.2651101313653497,
       "high_value": 1.312716628662791,
-      "result_at_low": 3815,
-      "result_at_high": 3814,
+      "result_at_low": 3817,
+      "result_at_high": 3816,
       "swing": 1
      },
      {
@@ -3928,8 +3928,8 @@
       "evidence": "derived",
       "low_value": 0.0341771974047769,
       "high_value": 0.05977912684982121,
-      "result_at_low": 3815,
-      "result_at_high": 3815,
+      "result_at_low": 3817,
+      "result_at_high": 3817,
       "swing": 0
      },
      {
@@ -3938,8 +3938,8 @@
       "evidence": "derived",
       "low_value": 0.004662072842112604,
       "high_value": 0.01866644305418798,
-      "result_at_low": 3815,
-      "result_at_high": 3815,
+      "result_at_low": 3817,
+      "result_at_high": 3817,
       "swing": 0
      },
      {
@@ -3948,8 +3948,8 @@
       "evidence": "judgment",
       "low_value": 0.08985293463441069,
       "high_value": 0.1661553769461694,
-      "result_at_low": 3815,
-      "result_at_high": 3815,
+      "result_at_low": 3817,
+      "result_at_high": 3817,
       "swing": 0
      },
      {
@@ -3958,8 +3958,8 @@
       "evidence": "derived",
       "low_value": 0.014289871152667095,
       "high_value": 0.03632212637740592,
-      "result_at_low": 3815,
-      "result_at_high": 3815,
+      "result_at_low": 3817,
+      "result_at_high": 3817,
       "swing": 0
      }
     ]
@@ -3973,8 +3973,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 13789652,
-  "full_run_sha256": "3bd6e645c4df5c20b0f563671b4e7ed7915677540c05ae165620c7f3df0223cd",
+  "full_run_bytes": 13792525,
+  "full_run_sha256": "8a282904bf7b998d40f3f6625d291a3e81512532cae7dc7999eb4ea297027c05",
   "remake": "make briefs-runs"
  }
 }

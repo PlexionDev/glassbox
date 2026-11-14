@@ -395,3 +395,5 @@ Considered and **not** used because a transitive dependency failed the allowlist
 
 - **Challenge starter template** (`theturnout/housing-challenge-starter-template`, Apache-2.0): this repository was created from it. Retained: `.github/` workflows and templates, `docs/` deliverable templates, `examples/command-contract/`, `.env.example`, `.gitignore`, `LICENSE`, `SECURITY.md`, `SUBMISSION_CHECKLIST.md`, `data/README.md`, `data/DATA_SOURCES.md`. Our modifications are visible in git history after the organizers' commits.
 - No other code has been copied or adapted.
+
+**The opt-out straight-line check misses on HB 2185's section 602(d) reading (2026-11-14, D-406).** Between the stored opt-out shares 0 and 25%, a straight line misses the full run at 12.5% in one to three counties by more than the check allows; nothing on screen depends on it, because the opt-out slider moves only between stored full runs and never shows a straight-line estimate.

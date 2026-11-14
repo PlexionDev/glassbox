@@ -1,13 +1,13 @@
 {
  "kind": "glassbox.lens_brief",
  "schema_version": 1,
- "lenses_package_version": "0.5.0",
+ "lenses_package_version": "0.6.0",
  "register": "lenses-thresholds-v1",
  "state_fips": "33",
  "runs": [
   {
    "key": "nh",
-   "run_id": "8640cd9a96b2"
+   "run_id": "03a33854dbee"
   }
  ],
  "note": "Calculated checks with documented thresholds over the model's and the law package's published outputs; Money and Builder on interim basis until the developer-choice layer is adopted; never a recommendation.",

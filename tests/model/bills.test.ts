@@ -44,7 +44,8 @@ test("every bill names a scenario the model reports", () => {
 
 test("overlay pins and scenario inputs per bill", () => {
   const by = Object.fromEntries(bills.map((d) => [d.bill, { set: d.overlay.set, flags: d.overlay.flags }]));
-  assert.deepEqual(by["HB 2185"], { set: { middle_max_units: 4 }, flags: { "middle-parking": "market" } });
+  // freeze-5 (D-405): HB 2185 runs on its own section 602(d) reach
+  assert.deepEqual(by["HB 2185"], { set: { middle_max_units: 4 }, flags: { "reach-population": "hb2185", "middle-parking": "market" } });
   // D-175 (Paul, 2026-10-18): both ADU bills are headlined on all ADU types.
   assert.deepEqual(by["HB 2186"], { set: {}, flags: { "adu-headline": "all_types" } });
   assert.deepEqual(by["SB 1346"], { set: {}, flags: { "exclude-places": "4260000:42101,4261000:42003", "approval-clock": "pa_sb1346", "adu-headline": "all_types" } }); // E-080: 14-day clause, a proposal

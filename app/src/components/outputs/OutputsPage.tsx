@@ -14,7 +14,7 @@ import { useEffect, useMemo, useState, type ReactElement } from "react";
 import type { Economy } from "../../../lib/answers.ts";
 import { fetchReader } from "../../../lib/loader.ts";
 import { scenarioFor } from "../../../lib/fiscal.ts";
-import { parseLevers } from "../../../lib/levers.ts";
+import { loadLevers, parseLevers } from "../../../lib/levers.ts";
 import { checkDoc, bodyHtml, docCsvs, docHtml, figuresOf } from "../../../lib/outputs/doc.ts";
 import { chartImageFor, DOC_KINDS, f5Paths, generate, makeCtx, TRACKED_BILLS, type Bundles, type DocKind, type F5Docs, type OutView } from "../../../lib/outputs/generate.ts";
 import type { Palette } from "../../../lib/outputs/chart.ts";
@@ -64,7 +64,7 @@ export function OutputsPage() {
   useEffect(() => {
     const r = fetchReader(`${BASE}bundles`);
     const pa = (f: string) => r.json(`pa/${f}`);
-    Promise.all([pa("workspace.json"), pa("history.json"), pa("answers.json"), r.json("accuracy.json"), pa("levers.json"), pa("bills.json"), pa("places/state/42.json"), pa("fiscal.json"), pa("districts/draws.json")])
+    Promise.all([pa("workspace.json"), pa("history.json"), pa("answers.json"), r.json("accuracy.json"), loadLevers(pa), pa("bills.json"), pa("places/state/42.json"), pa("fiscal.json"), pa("districts/draws.json")])
       .then(([ws, hist, ans, acc, lv, bills, stplace, fiscal, pair]) => {
         setBase({ ws, hist, ans, acc, lv, bills, stplace, fiscal, pair } as Base);
         const key = view.geo.kind === "house" || view.geo.kind === "senate" ? scenarioFor(fiscal as never, view.policy)?.key : null;

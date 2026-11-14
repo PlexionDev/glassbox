@@ -78,6 +78,7 @@
           "additionalProperties": false,
           "properties": {
             "exclude-places": {"type": "string", "pattern": "^\\d{7}:\\d{5}(,\\d{7}:\\d{5})*$"},
+            "reach-population": {"enum": ["hb2185"]},
             "middle-parking": {"enum": ["required", "market"]},
             "approval-clock": {"type": "string", "pattern": "^[a-z0-9_]+$"},
             "adu-headline": {"enum": ["all_types"]},

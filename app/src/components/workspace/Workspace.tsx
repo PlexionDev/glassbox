@@ -28,7 +28,7 @@ import {
   GEO_KINDS, POLICIES_BY_STATE, citeSource, forecastFor, geoName, historyFor, parseView, plainText, triple, viewQuery,
   type Cite, type Geo, type GeoKind, type HistoryFile, type PolicyId, type Q, type View, type WorkspaceFile,
 } from "../../../lib/workspace.ts";
-import { evidenceLabels, leversQuery, overlayWorkspace, parseLevers, resolveLevers, resultLabel, type LeversFile, type Resolved, type Settings } from "../../../lib/levers.ts";
+import { evidenceLabels, leversQuery, loadLevers, overlayWorkspace, parseLevers, resolveLevers, resultLabel, type LeversFile, type Resolved, type Settings } from "../../../lib/levers.ts";
 import { MEDIANS_NOTE, answerLine, confidencePlain, workspaceCaveats } from "../../../lib/results.ts";
 import { bustCoverage, lowerEstimates, parseDisplayFigures, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
 import { BustCoverage, LowerEstimates } from "./RangeContext.tsx";
@@ -98,7 +98,7 @@ export function Workspace() {
     const fail = (e: unknown) => setErr(String(e));
     r.json("history.json").then((x) => setHist(x as HistoryFile)).catch(fail);
     r.json("workspace.json").then((x) => setWs(x as WorkspaceFile)).catch(fail);
-    r.json("levers.json").then((x) => setLv(x as LeversFile)).catch(fail);
+    loadLevers((p) => r.json(p)).then(setLv).catch(fail);
     fetchReader(`${BASE}bundles`).json("accuracy.json").then((x) => setAcc(x as AccuracyFile)).catch(fail);
     fetchReader(`${BASE}bundles`).json("hero.json").then((x) => setHero(x as HeroFile)).catch(fail);
     fetchReader(`${BASE}hero`).json("geo.json").then((x) => setGeo(x as WsGeo)).catch(fail);

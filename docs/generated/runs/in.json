@@ -1,8 +1,8 @@
 {
  "_extract": {
   "what": "current-law baseline of the published production run for the hero prototype's national view (pipeline/hero_baselines.py, Paul 2026-10-25); same JSON Pointers as the full run",
-  "full_run_bytes": 8759076,
-  "full_run_sha256": "7aa90c14089bbb1b7a23cbb854aa6438c784c37974e9054e483b79213e027f29",
+  "full_run_bytes": 8763904,
+  "full_run_sha256": "4696f0380d0094e45c91f76b703629f757c3c01753ae79a4f6fcc84289bc4f78",
   "remake": "node cli/run.ts --state 18 --sensitivity skip (model-freeze-3 medians and ranges; D-345)"
  },
  "baseline": {
@@ -29,12 +29,12 @@
   },
   "command": "make setup && make data-live && node cli/run.ts --state 18",
   "panel_flags": "[[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"18\"],[\"without-placements-line\",false]]",
-  "model_code_sha256": "0cee953560435be1",
+  "model_code_sha256": "641528e1316813cf",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
    "demographics-v2",
-   "eligibility-v4",
+   "eligibility-v5",
    "hazards-v1",
    "scenarios-v1",
    "value-gap-v1"
@@ -225,6 +225,6 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "e8425bfd991a",
+ "run_id": "3950e33cb557",
  "state_fips": "18"
 }

@@ -1,1570 +1,1755 @@
 {
- "what": "the F5 lever grid (app/scripts/lever-grid.ts ALL_RUNS and CHECK_RUNS) at one model code hash: each run's command and the SHA-256 of its run file; rebuilt with tools/f5_grid_record.ts --rebuild",
+ "what": "the F5 lever grid (app/scripts/lever-grid.ts ALL_RUNS and CHECK_RUNS) at one model code hash: each run's command and the SHA-256 of its run file; rebuilt with tools/f5_grid_record.ts --rebuild, with no Pennsylvania sensitivity panel in outputs/cache (the live path reads the cache only, and the grid was made without one; D-406)",
  "decision": "D-396",
- "model_code_sha256": "56b4e8d4edb9db01",
- "commit": "0984c4cb9ecdc6b10b75f998dff2c9113e234b84",
+ "model_code_sha256": "641528e1316813cf",
+ "commit": "1f6e5e69db4b9dd2e05f93f31756a572c401fadc",
  "data_dir": "data/processed",
  "runs": [
   {
    "id": "official_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "04b4ede072ecb3e9a033b210607d7b52c20d39bdafc4f8e5c553edf1891f5bff"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0911956aa78d88ac5e977f06f278e655abea6dc34298a37d3bc0e3dc2a4dd1e0"
   },
   {
    "id": "official_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "a1b197d299c276ef95be6cd1112dc0d290c82934a00b531d3077253b94643a8c"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "fc6b9bc0775a540791b08f2dce6ec7ddae2a8b090233872cc0511ee33f3bb570"
   },
   {
    "id": "official_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "e0a629e4196ccc884a1c0bb44c40f877f9fd121c50f8b00ba1b8d288f775a5b5"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "2b01d7f725ca2105ee374acc2fe16998bd6e41691391f3fd73668f029537618c"
   },
   {
    "id": "official_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "16272cccc86b61b8d98295e29b00d4c36fb8553a2943fa2a08cbaf60fc83b246"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "80a4d665e0a25425d6e7efae28f51c3ec1460253ba98f6e7e39f728bdbb94287"
   },
   {
    "id": "mm_u2_required",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "fd3c35c4bcf9456a03baadde79a27f1346fb8e53a84cca60abddba76aa8c32e5"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "41a747f0300a551b43efa65b82144a94f1852731c62817adfbacb59bb89bf915"
   },
   {
    "id": "mm_u3_required",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "b922ac2ed39a661179660b5cf1f9e5005b3ee5d3cf2137dc96146f8d01321a33"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "3e22f0aecde3dbac46f4234a5aca7dffbfc1026d05ec0cc69ced8531b8a068ee"
   },
   {
    "id": "mm_u4_required",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "e2ca20b1dae370e313af54c2911bbe22483e0ec9fc90ffcc92ff346c708d8aec"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "87284080af2df7526d973feb48b2f643808813a325397c717ed97795d9054841"
   },
   {
    "id": "mm_u5_required",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=5",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "1dcbe971347e874ae3ea3bde56da3f6bf6b8bcf55e6bda4147baa6ac71f77e62"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "1c4eb544bdcf48580862ef84a1934dd6b09f5ac91065841a210c0293a7457635"
   },
   {
    "id": "mm_u2_market",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=2 --middle-parking market",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "57168208fbaffc4a0b5f5693d558d9bee244bfcfedb72790008d0e7421ce9337"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "afc4c72619242d50c1c9c7e6a5408e198a3b57023854d772ff837fce4b640db4"
   },
   {
    "id": "mm_u3_market",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=3 --middle-parking market",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "64853c4aead6c8f867d69b18271833246315423dc3d82387785d070cdc82356c"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "9f21d8ecd3df02cd106bddab5dcf279e2b9c192fa0507b152342aa5d9ef7174d"
   },
   {
    "id": "mm_u5_market",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=5 --middle-parking market",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "e76f2a3b970c0f743fc52b395b44390bc698f74f67a8b2e60ee51963f637b644"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "89832a61882597b00caa464e50845417e0c0a60e8c034f239ce38e641da2cb94"
   },
   {
    "id": "mm_u6_market",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=6 --middle-parking market",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "57bdf373a7fee81ad718c5dbf1aaafeea24282f42c494c395031f4960a6e703a"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "8225d9c3f7f37c06ddb7bae1cfa6ef15b5f4a25c853ec43fb47924984daf44e3"
   },
   {
    "id": "fee_cut_10",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "6ca86534e1c30d7c59a01a431692dd3b232b4f8dd07d84718282d3b2d1d2ea34"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "ad16af7691ba2c55ebaa26662e2a461b13a45235a0e64cbce1336f0c99410261"
   },
   {
    "id": "fee_cut_25",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.25",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "ad3dd8556318c3439afd012c0f4c556c202743b0565923c0700d083b3a6d9136"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0384332b88a8c777ee418fcd24417ed9ba56eb8ff627687d7ddf7a7c892e9cca"
   },
   {
    "id": "fee_cut_75",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.75",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "18cfb2b5a7a3af75eedc382e69082338651f89b13fc160f47ba196706298e4a2"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "5697cb93132ab26eaee2e7d0822fae67bd14f6d1cc6570ebe3c7e895d06e3503"
   },
   {
    "id": "fee_cut_100",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "19e9915454f258fcb31c8abb2abdb5896b74ea87616aa6021c527c144463a604"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "ee020c8c9865d8b69396b2f11f6027225592ba6e0d3cf9f3e1ade7b1dd5dcb55"
   },
   {
    "id": "tod_r25",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.25",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "39c9197dd7321055a7e23c8fc2bbc7a5278077a80fbb48bdc5fc3f442125b12a"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "98713e268edcbe059996a3b0d6da044cbecfeb4b68cb8b031c2c1bdd5c8cc3d8"
   },
   {
    "id": "tod_r75",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.75",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "a22720b1aad894a588934e126de3ee5767abf09fb46524afd11c8d1816b78c00"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "ee4fb976aa130c753a26f5e6ed6447d711a7f185c071ddf26ab505b86d14ccc8"
   },
   {
    "id": "adu_min_400",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=400",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "49aeab945dca76244dc499d7ef60b8e4314133774310c990e99985fbf4fb9fad"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "2fdd2e237f02fe1b028b77c66f578f4a3599c08ccdfea6913465e5f3b194c5a4"
   },
   {
    "id": "adu_min_800",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=800",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "876eef666a27670eb27704bd00096dbeb2d7c45122d806c5a0729e0e8d75cd30"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "e5222505fa5b38287eb7c246563b5a972bb555e695f5d98d3faf8b26bdd019b5"
   },
   {
    "id": "adu_min_1000",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=1000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "40ed355dc4bb55a93a42274e4105bb33af990c972fc1f58fbf90dac9f938f5d5"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "22ab6b832e4eefe66eed47734b6597abaf37ab3f46d94fa7832d1c584925dfc3"
   },
   {
    "id": "adu_reach_out_noclock",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --adu-headline all_types",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "47ad1566acd30178dc285ad1fc62a6cb2a834fe80d4a7afdb89b4f3e5dcf70ef"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "a8ab6cf6b2ae576f81c857b3555256f2612329d402d7a2df4751d9adf9bee4eb"
   },
   {
    "id": "fee_cut_40",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.4",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "48b4dfe2276d2e784edfacabcf25a7be5021f52c20bfb54d31d54ed76c2e7447"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "904fdd77699e83b99fd36512afb0e35a347a7d0c78401f0154ce21dbb2113d77"
   },
   {
    "id": "fee_cut_60",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.6",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "084162d56a04ef6ff6375753f42b22d669ecf7c93bec400c3c30b3c55c572ba9"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "9347579c297111f2bea6466cdc68ee3d44f3854ea497bb386d2d0418de44ad69"
   },
   {
    "id": "fee_cut_90",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.9",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "1419668227e6d39cc5beb2c3e673e42ba05e4b3d5ef2c676c46a5e2f30fc03d6"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "51d25f7aab9ffc0b77a5ee013c7c903a0ea28d706f91e994a605387d37b493b0"
   },
   {
    "id": "tod_r35",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.35",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "3f999849d71b88dc6cb69981dcf25bf64a77b8d5a4d11e80973aaaf435803daf"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "69458a9884646342c14662a4a9c20d1aaf3db0fa9cc0c31fd6a9999592aba98c"
   },
   {
    "id": "tod_r65",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.65",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "66784e5864346d029656b17231756227ac0524c0705a9676745cfb476c87f247"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "067e2624d35f6a62c95a097f482c216bb74bf8c99aa54fce32bb50561b4b30c1"
   },
   {
    "id": "adu_min_500",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=500",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "72720b02985ef311c46500603139dc770bdcb1ac22202579ebbf3f3dd38dff54"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "6517e4d58b65d7379228c0696579d76af7672d67eae39fabf990024816470ac5"
   },
   {
    "id": "adu_min_900",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=900",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "81a075ef3a1cbb5bdad790a0805831ff6dd468985380209618f1309b92826f87"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0888b88272cd8345f19cd60644a23acc72c4627ea2e7ac8daa37bead3a4fe51b"
   },
   {
    "id": "f5_adu_per_lot_0_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --adu-per-lot 0",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "7a67d3c1165b3a94f20fd554a101934e8b29e16fcbc11a1377217baade49dd11"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "279db752a3ef84e4cf97a2e4a7a3d0984dd80e9e81eda4a81898e24189310b05"
   },
   {
    "id": "f5_adu_per_lot_2_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --adu-per-lot 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "236bc75557b9394dad580935c3ba8d98cece1967ae3cd5dbeb058fe930afe3b4"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "3670231bd8609519523eb596b4bccde57ebf3bd790af6e4678e7f66ffc93c44b"
   },
   {
    "id": "f5_adu_per_lot_0_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --adu-per-lot 0",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "24ab621fc11e3f9b4f5139f684550a476ab5b708ecfd8b3908b2d8ea78b83fc1"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "7252b91871c1376ef01198ea8feefe2daadeba4f931a8fa11ff5987539eedf40"
   },
   {
    "id": "f5_adu_per_lot_2_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --adu-per-lot 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "859bad8caa62929e4d6892f9f554b350becb44023beb7da5428d93a4a147f9b2"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "94edd42bf24412e4a1701c893a6ff7a6ca07affb5525fa5ccb17f4455a717503"
   },
   {
    "id": "f5_owner_may_require_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --owner-occupancy may-require",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "cd57c350731217362b0606559a86406db372d39fd438a522fc670c1391c9c762"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "1f183618d410d37458761363b156a45cc9c6714b6a247a75942bae2a77280e47"
   },
   {
    "id": "f5_owner_may_require_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --owner-occupancy may-require",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "48adc54b26f9ba5bf4b51802161760683160db4bf8f91b209a6b9fe2563b1ed2"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "28f71ffd98c9763c04c2a37c5e936f8e55b55679d82d18fb883b4fde9843d9fe"
   },
   {
    "id": "f5_setbacks_bill_4ft_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --setbacks bill-4ft",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "742a752b6199403f38bd72b905b4b9dd36ddf4507373654c26e8ed258bb316e2"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "e0bcd928a47c7414c3b40ed5733c7f697039d1e7475698f7bdf0b5176ab0734b"
   },
   {
    "id": "f5_setbacks_none_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --setbacks none",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "19e01fd570759f53d388ee438e8db10662c19fb59097495b20687f4ad063e87e"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "1def3ed602bb547f3df8ab9d2f421fe4ec53ab851128e7bc5af2480309d5919d"
   },
   {
    "id": "f5_setbacks_bill_4ft_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --setbacks bill-4ft",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "88b3ff22b224c2af00577b2d9ed8123ec0579d392ed455e86f07a5be378e063c"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "7293f3bd3c37ac459e78d858bb12902d220b3e06c3ecc1d448475e6950d5eada"
   },
   {
    "id": "f5_setbacks_none_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --setbacks none",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "a28d8ed96b9d88ce9d1a737ad55f9d83401ccf499b47196a91d021d1e9d1fd3a"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "e4a32b989125a8f2944b7944b0f055ead55ad0ab3096798f920026bf7a301523"
   },
   {
    "id": "f5_max_stories_1_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --max-stories 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "56ca9353da61fc47ee2b717edbfd80fad05a740a89a3147148209671721b6070"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "3a05dbb02bab3590247c9b57c181c81d4985cfc3bb135dba64aaf4828f77d387"
   },
   {
    "id": "f5_max_stories_2_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --max-stories 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "de5db1d4e00ed1cd6455cd0a15ceea608c4a63a9cad81af48b789c4d623e5586"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "5c730dcfc5123601c192f97ed87c66f783b68cc1e5714feee2807315a9b77bf7"
   },
   {
    "id": "f5_max_stories_4_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --max-stories 4",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "13100b4e220e8f66b38542c3b32b98572bc0d4928ca2c1e2e47dcc0144256a94"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "5d9c241a6b943011423cc60182cf9cd9f26e9125cea7101993787ea78041db2d"
   },
   {
    "id": "f5_max_stories_1_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --max-stories 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "598e07c252ec775f4d5637a5e53a3fd3c402e46c7c28691f0fd86265bb42cb15"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --max-stories 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "570a8bb81c14b8e081da42d8d63a41513eab60b351adc01c2d7453b149f97d0e"
   },
   {
    "id": "f5_max_stories_2_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --max-stories 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "2d280d46e2b7aad268ba83faecb47bbb43ed0e1983ab15d65039f7f05c0cb9b6"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --max-stories 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "9a09d5a5833a6b43c6ab83fccd31218c99d42a1c93d3229cc3b89781245f9c44"
   },
   {
    "id": "f5_max_stories_4_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --max-stories 4",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "44b730be2474572e345fc2b750b46833a9ecfaf5a58460183c75468aeb694dd9"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --max-stories 4",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "c4d5bcff0f1777a18ab8499212e83b7fee8c6429d551fbf11f7a7e34b8c80fb1"
   },
   {
    "id": "f5_parking_cap_0p5_parking",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --parking-cap 0.5",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "8e9bf0a5733d66b77a6716e2191fe81b9a3016319485a3421e210a272aa0190b"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "28267333b352e6cc6514f337ff455fc59adf9881fa6fc6089455618a628f45d7"
   },
   {
    "id": "f5_parking_cap_0p5_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --parking-cap 0.5",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "67b15a42b6762f02d607f11f852e7300a13f1fdbf93d200ba192f61289c46287"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --parking-cap 0.5",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "1917f9aec06df384c90bb6f65008a02a49ecff4d69851187cc9d83066b6e7714"
   },
   {
    "id": "f5_parking_cap_1_parking",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --parking-cap 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "c3c609c3057609419cca957dbb295db3d597b7b7038d5711779f174b25ecc92b"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "9db0ee8d90767439698399a9055a0922dbb44e6a8f750509b00140e2634f76ad"
   },
   {
    "id": "f5_parking_cap_1_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --parking-cap 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "80ad3174420111af99f1e20ad55b08855421cc4dcf117f0fabf829c04b62b3e4"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --parking-cap 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "a51186bf5d9dd676508d3d962ab0fcf214359c0205a482499d4ebe4f04be2dda"
   },
   {
    "id": "f5_parking_cap_2_parking",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --parking-cap 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "bd0b428d9b93a386006602179ea6f88425c3eea131fd39743c454dee55ffe22d"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f760c8ed1be840c1073ad8fb0861cbbb70e378b04b8fefde59c07532eec31748"
   },
   {
    "id": "f5_parking_cap_2_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --parking-cap 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "890a98a7911575e8a279d1fd8698ac1902db1862d40b398f63fc7e0d812e54c4"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --parking-cap 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "cc0abe03e56e31e9333441549c25f601636bfcc9fa24a8465d72500ffc1566a8"
   },
   {
    "id": "f5_hearing_0p5_sb1346_detached",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --by-right hearing --relief-odds 0.5",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "599de5f71d599a93d22fa95fdbbf7cf15b3a18d7c71ea7b333b5602070d8d282"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "be5ac8044a86ee2882d9100a49a82d6f76a8f9d7b021fbbac67d3b5368342e4a"
   },
   {
    "id": "f5_hearing_0p7_sb1346_detached",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --by-right hearing --relief-odds 0.7",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "4ae449d1b0126e610fa6db06e755968093b98b4c243998146260b0ba52dae143"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "3f8fbdd2e2306cd50119b802cb45ebef22052afd97358b80772dad55b284906d"
   },
   {
    "id": "f5_hearing_0p8_sb1346_detached",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --by-right hearing --relief-odds 0.8",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "63cb2f2be176530e7c40fc43c5293ddc6d2cff9adb7378689028dc47b9768aef"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "618db7212061e2db42f71d2fc5df711a8200424a7ebab52cdc749e075cc07e79"
   },
   {
    "id": "f5_hearing_0p95_sb1346_detached",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --by-right hearing --relief-odds 0.95",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "4085fb129810daed3f70fb84edf6b874bd03c6daa109d3aeca3c08393f1be77b"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "d2d25a33fd983c1966254ed1d2b5f0e09b22b7123e4e7a8b3a0c4675398cd5eb"
   },
   {
    "id": "f5_hearing_0p5_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --by-right hearing --relief-odds 0.5",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "8d5085e8682a299a8719d168d4300e5b6ffd34e0d6a7ed2f5e8c08e025dea347"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "e99b7f19ca38b82fba932b809c32c4d5c1f1f6c3f57e72b141c4f9707a06c176"
   },
   {
    "id": "f5_hearing_0p7_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --by-right hearing --relief-odds 0.7",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "e435fe7efc04e76ee2c420f66f8a65a29df4960a6347fd76d05b6f2ecb5e7ae7"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "3dd3694e73de6f2cb2433aabcb6ae83299bf4a3ad997d9871a30fa3766f1dbdf"
   },
   {
    "id": "f5_hearing_0p8_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --by-right hearing --relief-odds 0.8",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "6f2718e5d16ac6965d77a65ea83e1c0f2fcaae93b35e34b42079e456981f9c66"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "38ede55fc134c8d2aaf92f1666b747c370dfe7456268feeec7fc5b726dca25fa"
   },
   {
    "id": "f5_hearing_0p95_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --by-right hearing --relief-odds 0.95",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "0c7dc00b5c317890675eb96341ed2b325602c6ea6f0cad558acf8f12955d2232"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "5962f2bf6b510afb7686c69f2a0a6d56ffd8ab4d1d29bc3c885eb02825f90de3"
   },
   {
    "id": "f5_hearing_0p5_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --by-right hearing --relief-odds 0.5",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "63d34ada04f70995468e40cfc6033378ee927b85a1c10616909046d2f6652f32"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --by-right hearing --relief-odds 0.5",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "5958a53463eb1419d9dddf50ae7e477ae3081e7268ff27716cbcb7bbade943ec"
   },
   {
    "id": "f5_hearing_0p7_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --by-right hearing --relief-odds 0.7",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "d94ddfc2de0f90e3f6b1f37523f33bac84ed9795fd9fd51b733f3a64ed967fb3"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --by-right hearing --relief-odds 0.7",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "517012b6ae8d666b16165a005f059c2c083b4edd3fa8b0849d8c2e9078b4396d"
   },
   {
    "id": "f5_hearing_0p8_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --by-right hearing --relief-odds 0.8",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "bb030009d7992da0d936f87964bb852260295c29ebe27adde0df1de5b124f9ef"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --by-right hearing --relief-odds 0.8",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "9995320e63ae4b1c56cef65c9f2680d66d9c044bfa3d875b49e0de78337cf21c"
   },
   {
    "id": "f5_hearing_0p95_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --by-right hearing --relief-odds 0.95",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "37451aba2416310fa3552d7dd2369892c5d46617a1ffb85ac25011a227335fed"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --by-right hearing --relief-odds 0.95",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "c6c6fb971c22b75cc1ba2d23504db4470273073d2a8876852f950f2b266541b3"
   },
   {
    "id": "f5_local_review_0_sb1346_detached",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --design-standards local_review --design-premium 0",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "a2d454bb3202c4256aecd1eb9c5eb7a07da18faff4e06df27b33063a9a5c9262"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "3a4b719b40130bc3f3997546696131edccaee89d9e613f19d92e5f5df0ab98fe"
   },
   {
    "id": "f5_local_review_0p02_sb1346_detached",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --design-standards local_review --design-premium 0.02",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "136f00ad6340aea628bf1af1303c6124bab47d3ffdda82d4e464613e13c314f8"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "d014cd774a15d22f46abe0a137043179f8c4b4730b385d30251aad9c496c5104"
   },
   {
    "id": "f5_local_review_0p05_sb1346_detached",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --design-standards local_review --design-premium 0.05",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "72d6e68ab9712323fb4dec4e75200faa547a018ba618d5aae2d69b01cbe3d10b"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0f053276f0faa588633b982dcbcd7e3fb208732f9586dd3a7ccfd2e882be6ed2"
   },
   {
    "id": "f5_local_review_0p08_sb1346_detached",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --design-standards local_review --design-premium 0.08",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "7a3f394e05b78d0bbf0a43c85e0f4d5157673357440b1c9c12c5899b803eae79"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "b3ba0dfd880dafdf29e0b233ee5b05a97c4f50f4773a6a929894602a14691e27"
   },
   {
    "id": "f5_local_review_0_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --design-standards local_review --design-premium 0",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "af6d9b1d0c0a92b3a4b6ed104f0c1f48570c16b04b5bf3bd4e87585c0367c5e7"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "588e6f8ee556c73b3f3284daff58e00c8f1ad83ddcaf7918421302a6269c779c"
   },
   {
    "id": "f5_local_review_0p02_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --design-standards local_review --design-premium 0.02",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "61540e8a75d503c75a21ac0a0df8baf2da035b7c64f78cec3a7d7c02efb72918"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "5c3ea6b73552eb27caca18932de0a9820261af51609d57441a1edc6552c9eede"
   },
   {
    "id": "f5_local_review_0p05_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --design-standards local_review --design-premium 0.05",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "8dcd5710566192f7b7ea4d655be7bb4e7edd634e43c13a7cef00efe5a13518ca"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "7df72bb5a07ab1dd39578a850280cf8f27c83634776fe903bd438e06b4663721"
   },
   {
    "id": "f5_local_review_0p08_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --design-standards local_review --design-premium 0.08",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "72243debcf640c72422deaba63f68daad73ba65a0e6b23e7e29967a70f1eea97"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "4af0523e52bae59274ed51e646a648910b47dfd877a7e294e9042d853c25e0d6"
   },
   {
    "id": "f5_local_review_0_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --design-standards local_review --design-premium 0",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "bc6cd95dba2a0bf32735f7a09e380fe23bfb5b25ed69b43e03512454c3355f0a"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --design-standards local_review --design-premium 0",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "503dafe10651c5608785fdb5fc86e3a7d622bb0d424efbf8e6d9928401ec536a"
   },
   {
    "id": "f5_local_review_0p02_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --design-standards local_review --design-premium 0.02",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "bcabf3852ba2f20119ea232fc1e2c70c9a573a2706f0b453e16a2aaa27158f83"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --design-standards local_review --design-premium 0.02",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0a25e5215e191cc0cf0445bcd90834b4d2e2935401f4dc9b60657bdf358f38be"
   },
   {
    "id": "f5_local_review_0p05_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --design-standards local_review --design-premium 0.05",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "8d4ba9d6d5a647756dfcd1a0a1d8bdcb5c74754b4e57a3b578594837b4d0b539"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --design-standards local_review --design-premium 0.05",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "2e798f68fa5e2bc3aab22b77a8c9f88997a36e44027136dd3b8c4bb2ae25adb0"
   },
   {
    "id": "f5_local_review_0p08_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --design-standards local_review --design-premium 0.08",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "634b0480db666f22e1c6011d773c773deae06953008400b6812574e7bfde3927"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --design-standards local_review --design-premium 0.08",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "141180192d5d72235a4c2962d8f79f88d5b6866b2724101894dc577502b483e9"
   },
   {
    "id": "f5_reach_5000_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --reach-population 5000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "60e6afbbab06fec7c6e1600c88db0aabb9c3cacfae0f1ecd7fdf34fceb18b9e4"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "a9ccfa4b395add8876c3fd343f2a604bec97d2d472885d06e812924d9d3ee1eb"
   },
   {
    "id": "f5_reach_10000_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --reach-population 10000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "5852d048b4f329f0be76bb8ee145f7e8dfd92e2a1b8cddcfa2aa4e8f8872b8ef"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f17cdf9d7646fe860752b7853d579e93203704cd75df78eed15cf12ba95772c3"
   },
   {
    "id": "f5_reach_20000_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --reach-population 20000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "5d0b03b6113933fe3c4d6eb5e86be0bf73b4c3e99f3e12d0d7987e015915dea6"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f0e875166cdab361750c5c0640e05cca9443693d416eecc9209bd4248ce9f427"
   },
   {
    "id": "f5_reach_5000_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --reach-population 5000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "85d30eab8c5152f235ce08f49cb730123c6bb84579fe47b6f0f530d9925e7203"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "30c825a9f4176f46491e5acc26d0cf68e295f7d10b1de66544269801ddc0d0b2"
   },
   {
    "id": "f5_reach_10000_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --reach-population 10000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "35bcc6a94d11a35fcc50e5d4a74503a491b20da78aee8901fc42ea21158b6fd8"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "e10616865c14d239f5e6fd1557631913d8c339d04439db19852b0bbfe588ae25"
   },
   {
    "id": "f5_reach_20000_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --reach-population 20000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "322cb75ae90a6ae9403d3849b2843eb99fda9b7e202e9c95242c0926daf2bc68"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "82f8c1eac40a80e757699eab04db3b6301cce1183fea0d88f7f956094c866410"
   },
   {
    "id": "f5_reach_5000_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --reach-population 5000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "29220ae3cdc3b30900e5f4aa940837f44e72a9f12900312c98b864bac15c387d"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f066f28bc14b7f41c6acd0fd239522acdd2338f3871e5568b77d2af95ed6191b"
   },
   {
    "id": "f5_reach_10000_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --reach-population 10000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "d592bd1aee3310b77640d1f804f7bb50ce435b0eb143082dc4e17a02750c5e52"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "ed674c52cd258fcf4d788fef385957a4968dc0ea25a0991b14f57fd084c9173d"
   },
   {
    "id": "f5_reach_20000_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --reach-population 20000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "53fbb88efa82c2fd9647ee92843a80e506c008117486fac82e77dd2f6721764f"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "b6f782de43453e8e780e6e5491bbcb5099fee796a52ec5857e508e351b71c304"
   },
   {
    "id": "f5_reach_5000_hb2185",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --reach-population 5000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "26366cfe7d26585fbe3c16862e157e0a5c6a52c54617ab81e936e1cff778bd4d"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "e1a48dde819838191c720c046694375d768f831284725b9fbf097affc4801d88"
   },
   {
    "id": "f5_reach_10000_hb2185",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --reach-population 10000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "904e247a15fb5a882ef2c43d164dc390ef6c09f8a469a3839f4c162f9e42a681"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "c9e53ad5ce5fa8ebc6ece40f8acfeddc0f51dec3f55d8f8194b8bfc621174c9f"
   },
   {
    "id": "f5_reach_20000_hb2185",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --reach-population 20000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "08a754b2e9348f77e73e7f10022a03707e7badf19af20ce5b527be53dff3ad06"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "864bd742939c04c62dd7f81102f654bb3b9572824365d2694cbfa78c3b6c08d2"
   },
   {
-   "id": "f5_reach_hb2185_ds0_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --reach-population hb2185",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "58fb0ba2e098c71c425c7e1ccad1eff3e852f1fa8f63f3222fcf971dae6086a2"
+   "id": "f5_reach_statewide_hb2185",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f2ee54e5d50613661f155ff02911611dc838fc63c6bf1c3a0cdd17baeb7be658"
   },
   {
    "id": "f5_min_lot_size_3000",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --lot-size-cap pa_cap_3000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "80656f79d1d3272f13a5fcd52a61013519b871a93913eda7525885bee6c34869"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "420e71001833ace16f14db57de9e6aa539e4a22479fd841619569e3702133ff1"
   },
   {
    "id": "f5_min_lot_size_5000",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --lot-size-cap pa_cap_5000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "f2d2cb6bf89fdd73db6209fdcdd8245079faac3d1a71886eca89a215063d6784"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "936b6ad6e073f677d7ae1133126a4de73f89fdc735ff12e033699cde9130956b"
   },
   {
    "id": "f5_min_lot_size_10000",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --lot-size-cap pa_cap_10000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "6f117f12f4606a0a7a80b81a2144d399d7e261fdf7fb98fb84c47f338fcff546"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "2dec0e0116bea4c6ed324f96018535feb80185195a121fa359cbf246a671386d"
   },
   {
    "id": "f5_single_stair_4",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --single-stair pa_whatif_4",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "81a653f2131578ff6a0ac3bab499d3aead70d5cb25dc48476fbbc88b089c2ff8"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "bdf7e9869d4abedbfb86d84652a983c062ebde7db669b4f7bc1cdebb942e7660"
   },
   {
    "id": "f5_single_stair_5",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --single-stair pa_whatif_5",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "054daa9ab5b0d23b22536586230caee90ee0a5b42829a26330c979e7cbafdaf3"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f5f3cacd7ebab0e222be79559ee58f8004a744de55cd2da5c0a6e07bcbcf309f"
   },
   {
    "id": "f5_single_stair_6",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --single-stair pa_whatif_6",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "9b0ec0f2afd0f1d169d1d0cc832bc2d623f2c55a71cd97c775a783fd015587bd"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "5024a0f426135867f67f2ad6b9cab6e2127f342e06a9eb549a102822d4a5d0a2"
   },
   {
    "id": "f5_tod_stops_rail",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --tod-stops rail",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "79638a3ebe76230ac44325388fb6ae8fe4d2d3cb73a6975b4cd3a24d67da0d7c"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "2bbf048373b1507249a79bcf2e05bc0c5c293c085761fb4f0052c9e8269644ee"
   },
   {
    "id": "f5_tod_stops_10",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --tod-stops 10",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "436e52a04dc8d122761483949296ae116c78cd416b993a8efaa27a459cbf740b"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "2bdd8947b0148649905ea66f9d24dbfa1fa989467e0c15d02b4e2357ba14b4ab"
   },
   {
    "id": "f5_tod_stops_20",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --tod-stops 20",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "e14fdb9d6a1f86125e2c4f218c959aaf582b1619cfc14ac236b3375c84adda7a"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "33fe0d9e0526ee474eeaa300abc2378e3a0ba52feeb3373fcd8268c083fbf867"
   },
   {
    "id": "f5_tod_stops_30",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --tod-stops 30",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "aa05f742a24339a53699bf539bf890a5022e2554d02c076b54d1446c3798f3e1"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0a5057b778266593a185714dee5cc769b29802440f90ffc94c14e99ccf090fd2"
   },
   {
    "id": "f5_fee_amount_0",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_baseline_per_unit_usd=0",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "e3dea25d730c217ca2c08e8467c6f29aa2c74b228f2c6b1edabb086dd3e45d1a"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "c717b6ab98332d1069c5f94cf1480eaaccaceb294a463133ad09af5806eab4be"
   },
   {
    "id": "f5_fee_amount_10000",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_baseline_per_unit_usd=10000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "6fc4d132bdeb299f0b96cca5ef940334572c0288185ee3027cc675741dffd5f2"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "e16fab48145cf7b5dc5393e31687612558051386098ae5b881c468527bb96877"
   },
   {
    "id": "f5_fee_amount_25000",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_baseline_per_unit_usd=25000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "ba9264247e44762377149106fdea86d158e429911aaa9b627fbaa3884dc0c59c"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "ce79fc59094adb711c7a0a8e32ed9056af72728dbcfc56d359cc76d5704922b4"
   },
   {
    "id": "f5_fee_amount_75000",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_baseline_per_unit_usd=75000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "c0c733d063354540cb81ccf1e2f5bca8e48b00ae367ac7754c8853ffb186aef8"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f5d01074eb238994e2a450a7a834c0274d57b292a8d43f38d7ff9ea935b95340"
   },
   {
    "id": "f5_fee_amount_100000",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_baseline_per_unit_usd=100000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "9113d255094d533768fd0ac61bc1a83426719ead81b7720465a0bf931bdebae7"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "32f0c22bd576bd36a4d5effbc25798f8e147c54d2d6590ba45a5944b8d823096"
   },
   {
    "id": "f5_opt_no_floor_0p125_s1_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "8dd182dc96e3fc5d44f6d2f7e9d4d6bed66d468bec43be11d95fbfc085b518ee"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "6cbe4db4fd2684b6a5d71fd30f6bf47e8b45fe554c921e02491d2e9af2fcde77"
   },
   {
    "id": "f5_opt_no_floor_0p125_s2_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "d35d44fc310e8729f638315a0088e6cee31f184faae45954c163219052e0da71"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "66591306b68c29ae5eeb0bfb82b63cfd074c2ed5949c51cdc3f9616d0362d2ca"
   },
   {
    "id": "f5_opt_no_floor_0p125_s3_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "74ccb139caee3b44cb82a0e85ea79b33c9bf79f052693c96cd770f6b3efd5599"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "e230a226a8b1fd059b3f77094b32c0ec1224fe9ffa002c3f7230c1954b7157a6"
   },
   {
    "id": "f5_opt_no_floor_0p25_s1_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "15980dd9b2ef2b99ba5df4c4a24f52f0eba0dcd166bd683fb72383e64872ba77"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0f3d1e83fb96867df7b1e0ef5213cf76ef6ec4675d0a986bc3ec1b965f9d14a9"
   },
   {
    "id": "f5_opt_no_floor_0p25_s2_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "84baaac47f5080144e03f0b715e2c1a3c23601a383a64e999ae530e7c4735b78"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "70a753e28a4f980acb34c21e47457dcb9549911ac53566f066eb6418788c778c"
   },
   {
    "id": "f5_opt_no_floor_0p25_s3_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "878ec4c9a7b3229a27d39d460acecb3a6015035bd403501d2be34ef4dd48172f"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "201fc629bdc507502dcac7ab75be44af1b473fd4216c22a47b6f081b3cf90de9"
   },
   {
    "id": "f5_opt_no_floor_0p375_s1_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "975982db7b18aac8cf43ba5c6caa779e3f0addb2ad6d62d8384bc367df6cf447"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "5cdcd29d60bc55d44bb0b96d4b5acf9da7c8e92f5304072bd26a6957e9a58f48"
   },
   {
    "id": "f5_opt_no_floor_0p375_s2_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "5863022cd40500c3203fc7ace776b0114a175e4a9bc99822a837bfda55e264bc"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "bf8e03941661904aa66c8b32bbc753f403b96d0de5070d7539e90bb89c272e04"
   },
   {
    "id": "f5_opt_no_floor_0p375_s3_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "4d7cb0ae9b517ad1ae1fcfde4621e3c15afff3cf5ddbb72d5ce500dc5250b1cc"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f03df0beffce534f4e38f7c0ca595a5b3884e84fe792f3a6aeae4a68fe44ec25"
   },
   {
    "id": "f5_opt_no_floor_0p5_s1_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "e2c92d3a6d561d1632848d2a3b0a5c1b0f735fd0bea1e32f9042bda59ac25b5d"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "ef9e7db87e707cc08c9bf6eff1e8cae777fa223be9322ba0ebff3e0d05377680"
   },
   {
    "id": "f5_opt_no_floor_0p5_s2_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "76205703d1db7e3d8df438afb77a8935f996e757baec416b6542860a96eeb248"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f2d1d6ee242346138921a24ca95ddf916cdc99b643287b2805dff18da54b3c88"
   },
   {
    "id": "f5_opt_no_floor_0p5_s3_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "5df8299fa93770d2c26df794c0313c7d415bc814e056529eb45998871735598a"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "1449e2d1aaa2923bd87adec8869a996f653c9e373b5cabf90037fdd4e34dc2c6"
   },
   {
    "id": "f5_opt_no_floor_0p7_s1_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "9de20fc7f1be0f41429aafc97a75ad6c52403bbdc302a0d27de9d48372ed0eaf"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "99104a4a36767761d65b392b2ce170cc3c40ed88d96d3e2feaab2efad8882479"
   },
   {
    "id": "f5_opt_no_floor_0p7_s2_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "f4e39dd40aaaf85a48001d3ce4aa94fd8e563645a4632ce52e1a2f2af9426ddb"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "13a0a858268c96bef9275724fd3b64d0c7f7f740ef4e23a226c9781804c78769"
   },
   {
    "id": "f5_opt_no_floor_0p7_s3_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "2e2f7dff938c3bca2f0acdc5b56ec3c1d99003772f262aaccca073976aef2e45"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "9307ac4f10fcbbbad2d027c9686e09c4c1d353d68d4a8fa1a90da2bc2ea8916a"
   },
   {
    "id": "f5_opt_floor_0p125_s1_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.125 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "0da6a48784bcb2b168af562e38c4e5c8e9eafabb00f7335049ae16c7e0d5859c"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "10a0f2916a90081b2a74b0bb3e2ec44a61e72caca2b7f3fedd2ae7394d3ec54e"
   },
   {
    "id": "f5_opt_floor_0p125_s2_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.125 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "b02be0bd116960cde67450bd3bc4bffdb6d490c4bbe6daaeca8f124096e1eee7"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "13e352085dfdcb76e900cf0b3a076589c5c0427969e69d1d4dd44c27cb591062"
   },
   {
    "id": "f5_opt_floor_0p125_s3_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.125 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "7e9114b1c77a9fc80098bd8522a280dc78b3cbadb58fd11bda3cfc92273acd3d"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "81179f44439084230617c73582dc290e173f2d6e8be10538b04acefe66c9530e"
   },
   {
    "id": "f5_opt_floor_0p25_s1_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.25 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "9322023d9e5fc1fb02c42cc7f7132b46bc9f8628c708b8ebec5daccb5b6a7a5a"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0b47f4127388a0c3dad5d647391bc9f426e0fe9e5608ccd70789d6135d245ab6"
   },
   {
    "id": "f5_opt_floor_0p25_s2_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.25 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "54de4120ec42cac6765a9dabd3fd13e1db4e91f86608b6134d782741662231b3"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f5b5682c2d63f226b66e0066f0a4ef4823cb34e4cb4a72058f0cd7f43096d81d"
   },
   {
    "id": "f5_opt_floor_0p25_s3_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.25 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "8af35a86255ed78a4d78c991c46a1bd1e506236f813cd3ef112d8033339cfcae"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "09f4431f07e89a4c66d72592aee31d93c39b6da8b8a6fff80655164d2679c6fc"
   },
   {
    "id": "f5_opt_floor_0p375_s1_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.375 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "228f4bc41f7da14fcf61c4e04f9395be58568a34c38f9ff52fd0ebd417397779"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "13844080259a26a5268a6ec94ae655a77b9c861f3bd24108757faffa6f717195"
   },
   {
    "id": "f5_opt_floor_0p375_s2_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.375 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "afba62d3d4ae00c7a63ddb613ca0a3f47b5aabfb63f994a32278860f39f6a07a"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0ef76d48f86b71a1c85cd1201f4793fe9cfa77c39a14498303d6421ba09cf599"
   },
   {
    "id": "f5_opt_floor_0p375_s3_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.375 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "08febb8fd3a445e9b9c926e7d4f46ad4962d74f8ca056705d80815374142fb76"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "cafa3992d5078857c1499e8fbb1c21b681aaef546bdbd32acb07c1cc9350e2b9"
   },
   {
    "id": "f5_opt_floor_0p5_s1_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.5 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "9ea1634440fdecc09f17649b1016e1ed30d6e7de4873bf45e4466108a4380656"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "e084cc87c7a182b3ba31ced6bd450e316eab99942df09b2aa81034f519d7f745"
   },
   {
    "id": "f5_opt_floor_0p5_s2_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.5 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "7f55f96f88628d1344346a778589149bb587ac95b55264211efc84a2655b2b09"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "473e11a5bf5d72606d678baceecee55779e0a1787c3e77c2ae066638a6144e9f"
   },
   {
    "id": "f5_opt_floor_0p5_s3_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.5 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "e17bb0d18c0eac0c991359ca0700fdbca3634fdc7b1f49d62b7c7de1c8452ac8"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "51981b288d7ddb90689f5fa8589f2c89bf7e9b0e7d448736d51745f509575b7e"
   },
   {
    "id": "f5_opt_floor_0p7_s1_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.7 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "ad6d87c3878020e31241ddcc5462252e77942518cfa6d4d62fd7174aa6b1e4c9"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "11cf147189edb3cada440175d589543904e73a06b113c645658d13a3bee7a60a"
   },
   {
    "id": "f5_opt_floor_0p7_s2_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.7 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "bdaa3cce973608f14e6b86ee6936ae0e593b9b94b59db009b7cdc0ea17e62d1b"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "84feea8f25bf5e555b2718f3b83b18566d057a6681308b17f5cc6994ea1d2a05"
   },
   {
    "id": "f5_opt_floor_0p7_s3_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.7 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "7757be788eed87d9526d7ba870c228d399ab32e9dc9f87d4ca5f41ed561c50ae"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "82f9d6592d0c5dcda617471b26abefda2c0b0af2ad2cb5a83a1240591b297c55"
   },
   {
    "id": "f5_opt_no_floor_0p125_s1_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "37805d7c973dc2501453402adc0f45cb531ca9cbed6e247b7c8027ac15c3530c"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "977b2bf7715455697932cbf7d87c91783adae7064df23ae47ad14e646b8d6792"
   },
   {
    "id": "f5_opt_no_floor_0p125_s2_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "b9ce2bfa7abfb52257924e060314bf0c31eeff0653654b3b34462c0c325218af"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f134392d806029c11ee4f936ee7cb39886f2d883e111ae04ee20402ec0d0b4ae"
   },
   {
    "id": "f5_opt_no_floor_0p125_s3_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "f23856c28ddab98bbb63f491d9c9589c2d3208ff236033479eeb262f65cac5d4"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "1e83db3109ad4079292158a32f377de42bc2327948c6acf73fcb57390be70fd1"
   },
   {
    "id": "f5_opt_no_floor_0p25_s1_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "a3d44b84abeea8c1b8b56981872172ce1c3271b7cea2591ceeb2046b56169945"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "d8e60a4924924b914bbc86b0f904c0bba86c7ecab89a967e5bff81e0e45f3e05"
   },
   {
    "id": "f5_opt_no_floor_0p25_s2_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "6fa76d4b0f19e6be31173bfca5f3f254a662bd8d79aa3da36799df73dac6eeed"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "9193a28929ba261e9d75db62f16a4daa22f9202a014a882da850c0e273807c7b"
   },
   {
    "id": "f5_opt_no_floor_0p25_s3_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "cb48c534001c1834077dd0fb6ee894a17d88302b339a524b42350addb673266f"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f2226da94e542f0c0117532690d554bb2a42afb78f2fa1634b704bdbb0879a5a"
   },
   {
    "id": "f5_opt_no_floor_0p375_s1_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "c9943c251f4eeffb2fe65844cd74ee9f2323cad3845d7ffa8d5ed820b4ddbc15"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "ea278762c999ec2b974d2cf0f97325790287273e61cf89ee597e184d62c71616"
   },
   {
    "id": "f5_opt_no_floor_0p375_s2_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "1ff35c61a5e1316df974a141bc534a0b7dcc49e4ff5be75d68f5e196194d51b3"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "c8ecfa269789c92f72d45fd80616759a09aff218c41d5947b5fac60cc511292a"
   },
   {
    "id": "f5_opt_no_floor_0p375_s3_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "b499ca45c8b694b2de073f1e75d52520c0c5574561d88d71f622ea3aa6ab9d87"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "033040d127a964bd44fb851aa626abd3f958d8e1e2fd9f602b63fe58e6c37804"
   },
   {
    "id": "f5_opt_no_floor_0p5_s1_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "e7d306fd02a8d4e3768212d1d8df8c8a42c66eb588df5abd343d62f42ade2b9b"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f85e3496a994716857c1a2f3059b27ad21cf601198f279ac1ed23422d68221fc"
   },
   {
    "id": "f5_opt_no_floor_0p5_s2_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "6fb28726a6f6321d60deb95c1971bb22e708e31df28ac579a1dcf4ec7b32ad05"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "4c5df07f819ed9cfbc670ca41f9de3e88715984ff81f6407daa6a8dea0834cab"
   },
   {
    "id": "f5_opt_no_floor_0p5_s3_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "a4bf40ed8f197b3ca51821ccc41b07c4ed4d8472e829382a90a9385e1e8d46da"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "dd216e68dc0663f5230b2ee68af02087b770fbb8171ea308b0b664a54eba036d"
   },
   {
    "id": "f5_opt_no_floor_0p7_s1_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "d8d651d418b817264b9a7874c7f0637f1f8a2a5bb9e7e9066d3758f5b676a955"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "8426f8eea16e6cb94a34e711bf33ec99cea4bf49f3b58d9ca73ccf6112e705cc"
   },
   {
    "id": "f5_opt_no_floor_0p7_s2_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "41a6a22411a3e9835b8973d072d0c4911b78dcd9c986619ec54c4b8bed5f9ca5"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "9edcd35b532df8c23a7bf18538331ea2c8f88963384810b369521d9e9494f1bc"
   },
   {
    "id": "f5_opt_no_floor_0p7_s3_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "6c9104b5c678fc6b828ad5e0c9ea905c1f694e4ebf3b7e75543afb3ec5036cfc"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "4ba60480e9c886e43608181eb904524d5d0b690f4b806d48736b45a990d37cc2"
   },
   {
    "id": "f5_opt_floor_0p125_s1_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.125 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "6fd417fc941fb9026bba9627a18ce6407109c81a5b4f74f0827f561639afcbcc"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "eac6ae6122cbaf80704e320b8737806b0f00f76599f9b697f438f333d963397b"
   },
   {
    "id": "f5_opt_floor_0p125_s2_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.125 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "000c61a7c3578cacc02431a18d37987235e9d786fba621c1f5defff90400aba4"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "3b80114890bdbe8b6c7fbc326519d39a64e349b9bb11932ed26c782e945049a1"
   },
   {
    "id": "f5_opt_floor_0p125_s3_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.125 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "6fbf01b51faebd75906ca594e94dda0d67751186f946ae351648fb1342e760e7"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "94e377ab2162db9b4cffe98abd3c7d59d82abd1a2688d620dc851fddcf491e0b"
   },
   {
    "id": "f5_opt_floor_0p25_s1_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.25 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "a21389f46b82c7d9081d060b1bd22dc11a048893a27edc75edd5fa30cc310624"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "3ead9e98b6764ae4f37621922e4219cff5f4f9bff890ed2ba9ea14c1830acd6f"
   },
   {
    "id": "f5_opt_floor_0p25_s2_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.25 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "c98604194a4665146341ddca269c7c83a99878731105bec54c6697b3aacd966d"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f00d131ceae94e302bc23d4d77d274cd9e148e9337c279f83002b871e086db13"
   },
   {
    "id": "f5_opt_floor_0p25_s3_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.25 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "78e590ed8ff76006a291a2a239e252abe83f4ca6304b580bbb430ff0a9828c19"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "fc4d627640ed7a3d0d3b7758933a3182482f653f899b0d9901030a7271daebdc"
   },
   {
    "id": "f5_opt_floor_0p375_s1_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.375 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "d97227475e061b19798e6146ad7e1cbd227dca5f3ebe5349910e654c40f153cc"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "2a7d0206aa0fe6785f33ad1f1009c5304cfd6f10de6ad9c9596006bdfd81883e"
   },
   {
    "id": "f5_opt_floor_0p375_s2_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.375 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "a5f9a7d881d20d667d40b61e22be03e9584a300ceebaf7fd6cb890dfce98c40a"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "910d2ee71cb666110d81d145c311f531fb59ba6e8cf4dbc95627711ce6bebec3"
   },
   {
    "id": "f5_opt_floor_0p375_s3_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.375 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "1f14743bea606b15789d65dbb64c23f7e54ae8d130b8b0eabb1f28feb2bb688f"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "710f971c36d5bcfab0cc41d2438b3f32343e94e2af865a0d12502b53bc5fc4b2"
   },
   {
    "id": "f5_opt_floor_0p5_s1_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.5 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "ca489a7d17ebbfe142bc688cecbafe6afde773cb92ce1f2c3d00821a002cb8f7"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "4aae4bd7d0e75ce3c405dbd42394279e7596543f5c1bdea4c6181e2d195182d4"
   },
   {
    "id": "f5_opt_floor_0p5_s2_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.5 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "fe845ddc6aca77f1cba2b3763b841382c2bbae11282e5915459e62be5d568e41"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "32a8d362e35e9128d89a0be37e165458f8903c610bb99fc5b59a8fa9f80919ec"
   },
   {
    "id": "f5_opt_floor_0p5_s3_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.5 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "1b2b1c246f092ec1d22ba520a8cca16b5fbec6d7d9040344bf650824ba5c4603"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "be52155d8345a848e5391084ebece631c531593b86f173343ac6ffbbe50f417a"
   },
   {
    "id": "f5_opt_floor_0p7_s1_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.7 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "aa094fa11e9cf6dd599ad3360abf768a87b1cb3c5a94018cd233743881f6daa2"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "7056f69b6426673d899fad07b465533dc5e2a3db37de97ae2d2ef4157e90f2a8"
   },
   {
    "id": "f5_opt_floor_0p7_s2_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.7 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "038724e6ac3e24697b76309f61cc4d31255265f3ce70d15abf0dc95e7d8c9b7c"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "69396ce323c76177a2eba2bcf0893911f7ed4b4db0cafff39cf95935682cc25c"
   },
   {
    "id": "f5_opt_floor_0p7_s3_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.7 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "3ba5a4fc8074466a3618bc1bb56197acecf0462b7b79dbb2f9b60609ea25eb26"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "5204489ddad0e2b4eb966c88ff26bec46cdbccea9840edb6ca59a3cb16871850"
   },
   {
    "id": "f5_opt_no_floor_0p125_s1_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "7855bc83c4582f6692a2de9a1f5d595321444ef8fda92d0de09dfdbb0e493f53"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "a8f9b31cb9c7bada0a05feeddf75a38f66bf2fbd1fe62fc7207c3fdcbcd814f6"
   },
   {
    "id": "f5_opt_no_floor_0p125_s2_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "61901366403e8650ca7fb344029077fe2ad436530c0829b6877e7d33961d1118"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "55eb34fcc75d158b99080a0d198a6179d245a69df18403badda39cd6924a77d7"
   },
   {
    "id": "f5_opt_no_floor_0p125_s3_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "7abb76b93aa3b68d4b2c374220a6ae91ee7c3385381ed800395600dd76053edf"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "4df5dd419201c5f22763d868a31a622212ec9e900c960c0e2370484bc9a6f7ff"
   },
   {
    "id": "f5_opt_no_floor_0p25_s1_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "c9dd7fecc5783b0ee687e7ca9d90dc411ec2566f18d20f233983532321f949ba"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "5e5eac7928b52a4ecad28b0fffb56d71d011503a9342e707998cc8af5224701d"
   },
   {
    "id": "f5_opt_no_floor_0p25_s2_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "1560ee07c14a0b208c863728b8b0c901502b2d1ad4eefd594bdf2bccbebd01f8"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "1fc87d9a7e9def1aa1f511b0c72bf96ce06ec228a4d4d01e6938003d06ff4477"
   },
   {
    "id": "f5_opt_no_floor_0p25_s3_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "d452532c66f7145338660cdeeb113c8fb896e2cb0d8851b94f79b713f155da2c"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "7a1f28ea89ecd78579891dda0b8be52f4599f0e4554cd9451570503768a7d1ae"
   },
   {
    "id": "f5_opt_no_floor_0p375_s1_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "ce90e7923f60971bca726ff776a0ac79854b019a2dfc0524429dacda4eb2da67"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "67995f08a46f95ea3156760eb2a88331a512ae5539118e3c749604f8ef105c61"
   },
   {
    "id": "f5_opt_no_floor_0p375_s2_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "f752938e4e84898ff6062f7e45a40761c3f3eac244b67f324672b7f4779c31dc"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "a3bfa33dfae19843def88f72bcff86b384740cb05265050466379ba62d007618"
   },
   {
    "id": "f5_opt_no_floor_0p375_s3_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "2d8fa2269fcea113a94d53dcb5cee6b911e00235fe0a20cd4ce0fb9c27eacdee"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "072412f5a3d1db9ea6067fe570eae26b1f1d4101fd4d7ed5613c8432a62c3823"
   },
   {
    "id": "f5_opt_no_floor_0p5_s1_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "c24623178c4f8dc13be3f3604f3e768165bb9cfc540372ad03067a8d4a3e780d"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "6e23b7796457a48a7a61e068747c0335186377e4246d92eff95a4309b22ce47f"
   },
   {
    "id": "f5_opt_no_floor_0p5_s2_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "92cc9562a29dce76a2fc3b63f48ddda824f88b6392e7b76b2e2ba88a39ee907b"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "093866cdfcfc8a5d3c861252a918336a8ed3c3f1273769a8d7f218b80e53d8bb"
   },
   {
    "id": "f5_opt_no_floor_0p5_s3_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "23facd66cf0e70f72b3c6d1510fb8454e79dde9aea24842882bb6bdc49a33e00"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "a79daaa5403142eb9aedc1b76f479a0ede74694ab1559985f9d84cf971c1622d"
   },
   {
    "id": "f5_opt_no_floor_0p7_s1_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "2b94758db7676ff62097c86e3322fbc3df4e5acaf06fdda3d52421cf12c18579"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "47f90f1b02bda58ebed5aa891232795d79c4cc506194edf3de2d47aaf8509f2a"
   },
   {
    "id": "f5_opt_no_floor_0p7_s2_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "8e969f08956ecf2d7f3faaefa9fd1967a1cf695d20f12a350e94645f64f08cbe"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "147aef74025e2946b6cedece3fc75c67217ee2c7a33da31d5753987cbd3b5532"
   },
   {
    "id": "f5_opt_no_floor_0p7_s3_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "60e3968017de38644cf55d81782dd7d7aa17963729928215170d550bfcde4c40"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "2235499607206be17bc37476edaae0a827d4c15d35c2b65f3aafd91c8e6626ec"
   },
   {
    "id": "f5_opt_floor_0p125_s1_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.125 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "63cbe91408b9603db0f7bc7fcbb922da5eb2160a3d15f81d69eaa2cafd46163e"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "cf1678ac3bc5c7e607db42601a5c0a67885c6cbce228be41d32a27f7e4d471d2"
   },
   {
    "id": "f5_opt_floor_0p125_s2_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.125 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "e1fa0860914d3a11287bb318ebafb4a51c890641ee2a9846db77e1f7eb199fab"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "db987208755d6a7d8cbbb87d1efcd489aecae17dee37b08e1af0e9e51e0ea72a"
   },
   {
    "id": "f5_opt_floor_0p125_s3_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.125 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "c24ba734128fc7ba89d2b37bddf9707fbbdb2deccb80c1d2e11bb9c275a429bc"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "5e40ff13f463d6e97f6fd106135853d4d871df03d61632240084de89bac07827"
   },
   {
    "id": "f5_opt_floor_0p25_s1_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.25 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "82f88b8c5d057763a6961caa36f98dcf79bae5d717b379b8951ef3b043fd4e47"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "4adb46e552a5ca3b9be3f7bb043a669d1865472bc4152f65adf12e8c7f7d889f"
   },
   {
    "id": "f5_opt_floor_0p25_s2_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.25 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "ee94cd78acff2d25c5a9d44015db9a0102bc2d437dd8e91f233c98c6a32972b9"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "88b1d7cacf9d74bf236b3b81936c353d15d7ccc2380cf9d52253e331c59f2ffa"
   },
   {
    "id": "f5_opt_floor_0p25_s3_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.25 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "c5009e2b718d6767c5064633fba2da0c075068d3196caf442aacca7d998220f4"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "3909972979cdb8190e8fdb82e8b87846d47cf99275b88b8f94cf2b108fdac11f"
   },
   {
    "id": "f5_opt_floor_0p375_s1_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.375 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "cbcffd9fd3b8d0a709e33c3580cd8e40fe2a7b29d0daecd287dc1a6255e02b13"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "e5c6df6f33026ce7d4e05405978d2a7fe03c1e111db8a8a3df0e5d661063aa47"
   },
   {
    "id": "f5_opt_floor_0p375_s2_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.375 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "7974a3de87cae3920c77f3e38e7f2bd1dcf61ebb69ad897ef41cd249b4d077eb"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "b0ebefd6401d729d53b5b1121452906f7b261428cfd0258b70cc7d1b87f913dd"
   },
   {
    "id": "f5_opt_floor_0p375_s3_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.375 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "bd0dce0d64406260da59968d436e6b73effa10f877ebbf8bd6790ee757bccfa8"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f431f3148006731cda1412e54f14614b1927be640615561fdb3a49c48a9d36d6"
   },
   {
    "id": "f5_opt_floor_0p5_s1_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.5 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "9f88aa9a71575b85a7bb6f51f09ef7c72b9b85563e494181efd6ed7d6ebd7166"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "064b0198dcef3b430b57edafb99295e5cfb9ec66b8bbea7f8101bc3449e5ad95"
   },
   {
    "id": "f5_opt_floor_0p5_s2_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.5 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "49d5398973f7fc6958f29f9d2db46220bdbc9346e5ecba3ca0c9fdea4967b508"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "1e835e28a047064006109b01dcdddcebcdbec32f4e24a7164cf665a61ee5439d"
   },
   {
    "id": "f5_opt_floor_0p5_s3_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.5 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "e400e77736dc60d39c48ba7b2eab35e86b2cea1d86e1e2ff24b4b5b93af02879"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0c0a1a910f75e8621fb8488dd98e322e3b2eeea84bb728e0452a67fdaee6ee04"
   },
   {
    "id": "f5_opt_floor_0p7_s1_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.7 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "fc6442b063644f2aad2cf189cc122966240b0abafce455c26379d8325ef9b899"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "53ed4472b4040742cf37bcd40b21e362e72dacf47ab134a65e69325e7abefffa"
   },
   {
    "id": "f5_opt_floor_0p7_s2_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.7 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "fc15f089fcf58cbddeaf5fca7ae3a35817236a9eee349961f0f8fdaa99d7d482"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "7350be87364a3b4200ea00fef12939f3454674a582bb9e0a665328835daa94b0"
   },
   {
    "id": "f5_opt_floor_0p7_s3_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.7 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "99b760fd3a408ddf5cee1d9f2c9291d344ff138b9ca719614ddbbcf3af15bd6c"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f475235304aa43eba0f9d5d4021e0a27bb837c308abfa3b4c467b19cb05774cd"
   },
   {
    "id": "f5_opt_no_floor_0p125_s1_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "7261384888f6ffe07c9acb0be19f8c566ad3aee4ddc3ddb72330ecdd422829e5"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "a0c429aa6845d08535b03834aec2d2ba9a67830c10234b16a99c490b2d005857"
   },
   {
    "id": "f5_opt_no_floor_0p125_s2_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "32beefe805af4c351ffb86c5e250ae3c79ef62fc0972f129e2405ab2c3940ec6"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "124b55f77d1006ac2f943edc3053daf8eab74461f23fb5f5e9399a9ad3e3b260"
   },
   {
    "id": "f5_opt_no_floor_0p125_s3_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "fdb66550e65ebec12425ca3e6c1cffcddb5585371fd2fec8e61c2b6ee1f15895"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "94d9434e36ec163cf490dbb92f0b17411c5f38b4b288a7e245b1f7e4c46ba61c"
   },
   {
    "id": "f5_opt_no_floor_0p25_s1_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "53b70da67a6fd4c68b0d44d81e022570ebe0f73ad779fce668254bd151522956"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "05c4438817231085942799803b3ef0e7efffdaa2a9441d264b8378669efff031"
   },
   {
    "id": "f5_opt_no_floor_0p25_s2_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "cd8cd71706de6093c0971c9f37cb070d80796115fdc098e935aa14d0da89dcff"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "56c2b0f6e0285eedb6ab27a104ca782d448ed6f1da2e955e43fb7a83b471f992"
   },
   {
    "id": "f5_opt_no_floor_0p25_s3_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "d63cf73f911c095f5ea3b0bee6a1decf194f278ad6d0435e9ed0f471d77d420f"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "47012922d29260c00d04a8d30f421a8500933619dc9716d357b61e6f5be3ee48"
   },
   {
    "id": "f5_opt_no_floor_0p375_s1_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "eafb2e9803381589f5b24ab8b270df93a15c7e79ede1a819a8a8c181cf56d541"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "5bed471352c975f79f24d038f2b71b53776d954d2c05580404085b8efc5c6c21"
   },
   {
    "id": "f5_opt_no_floor_0p375_s2_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "a119282e33c9542f439fbe7ee60a53ce65be11269a8c669227126b963419c3be"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "22cc2f4005c362b51325ba32df6c194d5f19970ca511ddc201e30cc80c36ea26"
   },
   {
    "id": "f5_opt_no_floor_0p375_s3_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "12b0e7d68c5821972ed99d06a3393e423ea4ccc2c518af72f13735ae9a91c666"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "32d7ffa3ff0ddf69e74863fdb8591d5ae876d07ac5575fb733c56217f0b17950"
   },
   {
    "id": "f5_opt_no_floor_0p5_s1_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "4b62842d92ee917fbb27f5d5ca85654db220c4826141bd0b4ee7a550173d16ed"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "6fcf4504930b099355f5b9ed37e9f4030690c757ce061ffddb5103fc444ea7fb"
   },
   {
    "id": "f5_opt_no_floor_0p5_s2_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "e19e181c61446b261b2b0c521c0760d47ae4181be4df9df031376b05acb8aab7"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "85641ed8c2b9cd3c55a0fbc60790c1af8e75d66e74230a4d4212f7ff464f5954"
   },
   {
    "id": "f5_opt_no_floor_0p5_s3_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "6f1786a06467910172ebb4fb4a9f7580cc32e4807bb07bd6bf751ce3d1557189"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "20ffb20b841c4194006cabfd2d60af823bd7b769aa86d38482f163f1a620fc0e"
   },
   {
    "id": "f5_opt_no_floor_0p7_s1_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "b41515bc032fda1407151b78f4363a31051bd972d988a04649ea477f42f1118b"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "af19d8ae8701890738a815133bfe20ff0d93a67c894467e549e9d016589c189a"
   },
   {
    "id": "f5_opt_no_floor_0p7_s2_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "2ed7e3c83dc4478b9f7d5c6ab77ce014a6c7f7031b02d34eaf2bb5cf60d847e4"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "c30b4763f9b4cb5923fea4e749ce446adcee579ecf49909412ef906b6db49648"
   },
   {
    "id": "f5_opt_no_floor_0p7_s3_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "2608f92d3021205b5f41cd4341f1da8cf0ded4c03d358e05d29594ecef3d0c40"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "1bf95eba7161306efde59e75cfa5a132c527e061c4271221edd8863b8c6ed474"
   },
   {
    "id": "f5_opt_floor_0p125_s1_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.125 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "0c844cb78368103ce44309206dcc6fccc7d1c027296aa7dafa18118f68805d32"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.125 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "8b2e280529e736acdeb9f4941d746a7d9d2c91e3f7122ae11f78e378a2934a8d"
   },
   {
    "id": "f5_opt_floor_0p125_s2_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.125 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "b7d3e105d4a1b308cbaf577b4c0c505ad2852266b1ef84ff197381b72e5ce6b9"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.125 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "9306d3ba2b41f7e9fe56de62dec7bef795212e6d7a0411f9216546f964fb8d06"
   },
   {
    "id": "f5_opt_floor_0p125_s3_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.125 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "fa17a26230e002012a5e8be9b8f0a6155688a9f6dad71e0f1c5f4bb9fb43a70a"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.125 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "af2f05625a25a8fbcf806798e39957ae86d2483b6dac2a6b4f6c5893405410d8"
   },
   {
    "id": "f5_opt_floor_0p25_s1_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.25 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "8ebc7a07cfeb4168192907715896213175b1c5d4a44ea45a00aaee2f8671ada9"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.25 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "be704668a86fd275e46b2c71839b0d8aaf9df68a919c1472f4c491b84ede96f5"
   },
   {
    "id": "f5_opt_floor_0p25_s2_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.25 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "2d3f3edc193829e63861dbc961844fa2be2288b81ce304b0441698a80ace4a37"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.25 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "aeea6e3cb1876b1bb0f271ec44df69e7e10c61981bb2568f335e9d672c5dad23"
   },
   {
    "id": "f5_opt_floor_0p25_s3_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.25 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "f96cf3b7784d8e9e34c63af8c1fe3ff150f617d98fa044f83253a1c488d2db06"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.25 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "c87ae0c233e52ab6ecb13542d3e5454812ced688b7464bda17fdc33f99e2be18"
   },
   {
    "id": "f5_opt_floor_0p375_s1_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.375 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "7c069b23c25e04bd89e63712f64ca51b481e0727fe0a9efe093599d824a60141"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.375 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "303203e7c273795e79eb4652e8123a406b2f8c78bc43905c3323fa725c4f1b33"
   },
   {
    "id": "f5_opt_floor_0p375_s2_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.375 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "0bce0f94e4f083bc39f1e458e74d91c688e766741734b4374468af8fc888a6fa"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.375 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "1aa26842d0f04efd6432cf3860c3ba8598d99568152257eb7de9c26a8b1074a2"
   },
   {
    "id": "f5_opt_floor_0p375_s3_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.375 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "dfe55acf9253c1b4395a4c2fdfde5ce4953f780b0859a926bf37e7459fec2829"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.375 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f3edf1e641895df9c54eaa8a7b6b1848041a0cc4bb0af32fba93b62e13fa462b"
   },
   {
    "id": "f5_opt_floor_0p5_s1_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.5 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "b1fa225e84c8caa05d858114f8f570309ce372a4a103ce3b7271c960e933536a"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.5 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "821e6d475d8238871a58f7a9e78966fea2b571a83e58dea42cd545c657565caa"
   },
   {
    "id": "f5_opt_floor_0p5_s2_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.5 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "d04284846526914892065d4b7fbf3a63adf9fb3b4668437e3424373b9b31b7cf"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.5 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "1f995ca2501dd37c69c8a19a662c7d7841bd986243e25c1c42a7de523123371b"
   },
   {
    "id": "f5_opt_floor_0p5_s3_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.5 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "ee1fbdf694fb67a01f17e419fe3a4fa8f83b4ab79ef61bbeda24e97031f3829c"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.5 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "4f8b565cb738e3ca4ea4e067fd1a3137c860031a3af422560e86db74496341b1"
   },
   {
    "id": "f5_opt_floor_0p7_s1_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.7 --opt-out-seed 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "6600d905ce2c252906d6b777a54fcb06dd7433925abb5b71107af45879164304"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.7 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "572c29080e152d95ba0845527c12021f83d9c669f4ab9a79cb5e4d56e0f24b69"
   },
   {
    "id": "f5_opt_floor_0p7_s2_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.7 --opt-out-seed 2",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "81cd1329e666050800594d3df68826f64d673151e959be1d77541654182b2f4e"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.7 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "637738a36af6b03b4684721c61cf9eacecd289c89a4ed154df4cef943447c4b3"
   },
   {
    "id": "f5_opt_floor_0p7_s3_hb2185",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.7 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0798ead69188788cfc5e58165e74980326abf24a5eabebee203ba381631d3e33"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s1_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "9beca69129af38a19e0bcb7b66cc17260f056412bdc412182a121c4cb39bd02e"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s2_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "e6fce953856ff4afd3766875317f01e8104b022afa2fddc75dbc14512bf6266b"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s3_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "36e631a67c905e2257c44c11783ecc3c1a97cba86524ae5721c6a1ef85514bec"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s1_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "ad65ff6f0245219702a7322c798f158031b670b0528c46836e25e2148611d537"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s2_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "71de999d3c2df97e66617316f49c0b0c66095e75003c23a22bd4b0c930781312"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s3_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "9df89829011e2633481f1b49eec5177a48ccffedea333c206f68be6e22d473fe"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s1_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0f2a28931bf7572bdd63a89afef7e2ce8c77bf0199d0674eeff7cb01072341f6"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s2_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "95884ca6c4fa992b5e1c4ddc1061c117cb134a7da99937af7469d9fdc70152e7"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s3_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f695f6e4106a9cd751767809283563eeb691d1140ae1511ff5f9736616c9b004"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s1_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "00f5129effa1faa92aa41f0d4ca3912e2984c293deb26d8f1043c43301cd5c9f"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s2_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "6e211511d93e58caa3e4d479aad75bc79318eb175f51b8115175146cf6745674"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s3_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f8a4f478c10b27f89908eef334a4d4a7e45c1d32d47ed3468c7565a3e792ece5"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s1_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0340b651b0f7600965767fab746210a3dba6004d71a0887f13b5c21531cd5f34"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s2_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "e3b6a9df717a869b77c72e7af60a293e8368d00fd7a77ada14c0dc36d8f5d6ee"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s3_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "95d0ecc0505ea73c13f4f023b8745176556a7e5c75d1afffa1731089bc8ca6cd"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s1_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.125 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "143031e9281c58ff1fc3c98bba64a0b5b8a752bc9564aadc7d45071cc8c38a55"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s2_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.125 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0eaf592044290131492f8b23ddbf52ff121559ac2223c7979be9cd8dc78dc7a8"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s3_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.125 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "ccd44843a56d542cd9c1b329a4b780501268608cc4e8cf6b4138a669fb5061d7"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s1_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.25 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "33694de02ac3575b05ef64c54a47e7d306fade6df9fd307b340836bfa782c585"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s2_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.25 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f48d4e4671fa6eb1e6b436c27520ee56afd43c425e54488c5320583672cca770"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s3_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.25 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "3a691eed9c1229bf66c925a1ca251b1fc5c76ecb5aa29e0dddf703a87d1c37e9"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s1_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.375 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "10c21b646264035bdb3e3b5769ac8d2c7105cadfb57d0cc189e778e5b969450a"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s2_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.375 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "a9db945da71d956f4a3eb4ea69fb462a8f0decbde8192f64d5d0e7fdace45f2b"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s3_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.375 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "9cea820003d88f7fde1c35c65cbcd79fe246826773f177074099d6ea5cde1944"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s1_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.5 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "1bad51d3852860cc4fff85ad0d19d9c36e0ac70201e380da66acee860cbd8de6"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s2_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.5 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f710ff319c022736084cf0d64c7edc485b18a6f413f24e4d4a478dddba2123c1"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s3_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.5 --opt-out-seed 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "207284d1e63b6466859077cdc25828929bbf9ff55b80a7131d0663253a10f38e"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s1_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.7 --opt-out-seed 1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "4059395f1feaeaa064a854291f9a6444fe31145a019b16e94ef74f620fc5cb3a"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s2_hb2185sw",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.7 --opt-out-seed 2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "d8911d4fb9f496ca49c39f186b72458a6978559e071bce83573d05bccef5dff9"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s3_hb2185sw",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.7 --opt-out-seed 3",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "d222f748092c5d5c10f9e39e1c79895217f12a0fa3dc76bb9ae04932d5cded22"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "4501f2066cc340af84ca8cbe243f79e076eab3e780331bd442319990068656ed"
   },
   {
    "id": "f5_hearing_0p6_sb1346_detached",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --by-right hearing --relief-odds 0.6",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "797fb0a586d4422d5b4eb5ed169e712e77f420da0061e58a62f6383d288a5b76"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "fec683138aa47ca4119f09c6e54172d5e6acb170ec02465eac94c6b3057ce8eb"
   },
   {
    "id": "f5_hearing_0p875_sb1346_detached",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --by-right hearing --relief-odds 0.875",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "b2d975cecaa9d742ab23cbaed9db5838fbc9e5f5f21955ed7292166181aa4ebf"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "a8c6b1e68f1725413b945288cff516e88874a894a858cd07a53c444c21ec1b7d"
   },
   {
    "id": "f5_hearing_0p6_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --by-right hearing --relief-odds 0.6",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "a60b6a6328ea1850672e10a5b038aae83e5a9e75be1801fcd0dd74511c5b185f"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "64deb4284e47b36e2b05641ce46d63e85ddf1ff76636e03ce648d79d3327c9a5"
   },
   {
    "id": "f5_hearing_0p875_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --by-right hearing --relief-odds 0.875",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "adc778aeffbf526d2f0ab37fe063f69693d187557c5200dd5f54cf7b89482781"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "4959c5e62bb213458173e6d68611952bcaffa34e44bf4b768ba0ba2a828e9b76"
   },
   {
    "id": "f5_hearing_0p6_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --by-right hearing --relief-odds 0.6",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "8ecff324eb084817dfc96d80e1eaa0a16a13815c73e5e0c7a3b7b293415c8e99"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --by-right hearing --relief-odds 0.6",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "376047ba3c82dd305338c1ba4d0d6f982b619e8ed14ad67b2106945175b84aae"
   },
   {
    "id": "f5_hearing_0p875_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --by-right hearing --relief-odds 0.875",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "1d4f4393e7c688e633b433d71273c36cfdffa56b2143a80177b799b9e25d0b96"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --by-right hearing --relief-odds 0.875",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "a8feb3b88175e4aa423ae3a32fa3b254bd3d2a22501a00128f83d177356bed06"
   },
   {
    "id": "f5_local_review_0p035_sb1346_detached",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --design-standards local_review --design-premium 0.035",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "6e2a343cd4172bf23c54cbdbbd428d0b7b5d134c55bb3aada4e4ece5e38c2d4c"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f163234a34a7d09dc57f6dc8863ad513dec080303db21d911e387fd24a42dd39"
   },
   {
    "id": "f5_local_review_0p035_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --design-standards local_review --design-premium 0.035",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "45eb121e18dbd8a74f8c6ea16d17737d954aa0379865ee8ad8d06c38a00ce1dc"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "ceec3729889d2fa40b18fa5f4d69ebf450e09f8f3735b3a563b6ce010d006db3"
   },
   {
    "id": "f5_local_review_0p035_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --design-standards local_review --design-premium 0.035",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "72ab5522021c8f66444b78922f67ba70ce78706daba236056c81e28dfe8cfbb9"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --design-standards local_review --design-premium 0.035",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0e9ae366ea0b6157ab7004261876be980329526ffadbd0ff14c1fe363c9aee91"
   },
   {
    "id": "f5_fee_amount_37500",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_baseline_per_unit_usd=37500",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "da2a20e2663e1331a8adea71e7e093bd54378017ab1c990b04f220e8539079f8"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "00da8e02fc61df709ae7f473a6ece78d450009e5f14787e278d1bd9c9ec44dd2"
   },
   {
    "id": "f5_fee_amount_62500",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_baseline_per_unit_usd=62500",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "1687c4ba12bd79ca00fcb1f95c7b1a51c3ed58acc848062f88b031461e15fdd5"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "b92604f83d10e440f7c07c1d8c8bf82db53c47d4d5fcf9705fe0c7208953f23c"
   },
   {
    "id": "f5_fee_amount_87500",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_baseline_per_unit_usd=87500",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "061a7c6263c3672f8f78af556e87c8b33731c7ab26920a9881cfb2f66e4f3120"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "ab2d7685640045325a69106ad79265a10b2c5423f197de0d3580ae3d5989f577"
   },
   {
    "id": "f5x_reach_hb2185_ds0p5_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --reach-population hb2185 --reach-district-share 0.5",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "543d7e531685e87aafa5be1279ed016b214e30f36545ee8b614a7db9fcad91ee"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --reach-district-share 0.5",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "9811a14d498eedc764e6b41161ad89f67b6bfea639bdb5b1b6dd5ec9eae6a55c"
   },
   {
    "id": "f5x_reach_counties_example_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --reach-population counties:42003,42101",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "c40e40e264819eee930553a007d3cb0e794af82ea3e8e333f28e3f8e3a2e3097"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "306c0c1c067aa0b20747e71175a0a8bfbef9b812211e4c1dd18469fc1a558cc9"
   },
   {
    "id": "f5x_lsc_binding0",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --lot-size-cap pa_cap_5000 --set lsc_binding_share=0",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "d74f39fdfd073b5c73109602562c57bc32c3f1ca266fd77d052a18859d5bd858"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "1bffd520f35fa8c35a2352a262e541da330dbfb8701a61a1a8e6432b6d890506"
   },
   {
    "id": "f5x_reach_2000000_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --reach-population 2000000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "3c586bf5dbb2088e5e2bbb1f9d609c18f097c5e68ecbba23bbfb408cdde0e217"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "6d64660ca3bf1c68dd8afe3bddb8b4aeef433ed63f5495bc20230781c47a3bfa"
   },
   {
    "id": "f5x_reach_10000_sb1346",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --reach-population 10000",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "1a5bea4f17b561d3764f6fdc54790a41e292aa09c5960f5e866622de64e3ac9a"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "1e67d53ac5a729a84855004276b3eefaf15e3df58649c50dde16172d1bcea74e"
   },
   {
    "id": "f5x_hearing_neutral_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --by-right hearing --relief-odds 1 --set f4_relief_extra_months=0 --set f4_relief_deterrence=0",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "84456ba645af871eb788b2dd38fec8c0512e32700c9f25e5453d95ba6c7e671d"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "25cfbb2c358eca6239d3b6761c5f49109d2e524e3a8742072038328996b79f59"
   },
   {
    "id": "f5x_hearing_neutral_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --by-right hearing --relief-odds 1 --set f4_relief_extra_months=0 --set f4_relief_deterrence=0",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "6cf429e04c2519a18802f69a853f53e11e2e91ce7688f5bf3cc97b9b94d69253"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --by-right hearing --relief-odds 1 --set f4_relief_extra_months=0 --set f4_relief_deterrence=0",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "a92a23bdce689ec194133033cc55255b6a61e2b355b8a5c46adabe56d4fd0436"
   },
   {
    "id": "f5x_review_neutral_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --design-standards local_review --design-premium 0 --set f4_design_time_share=0",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "4a5950975a9da3f6fb42c1cf106ddbec69d7768c6601872692c2b483160e28ad"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "e0528e679353120cb9a4644c682d24f96f8c401b103e5383f827585715106186"
   },
   {
    "id": "f5x_review_neutral_hb2185",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --design-standards local_review --design-premium 0 --set f4_design_time_share=0",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "9f264955b05f7617188c780550979a2c78c4120c6d6091bd74113454579c6357"
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --design-standards local_review --design-premium 0 --set f4_design_time_share=0",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f92d32d010187bf57af32cb5b022daa582cdb304d7658364d2d102e1b2ce96da"
   },
   {
    "id": "f5x_adu2_rate0_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --adu-per-lot 2 --set f4_second_adu_relative_rate=0",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "70335740fe12f56aae3bc3ba0868faef5f1d2467af90e60bfd02fdcc78d44265"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "8df395f97e45fdadfa96e6da3e87c04b9c87912504782f428ab40335d995cb47"
   },
   {
    "id": "f5x_adu2_ca1_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --adu-per-lot 2 --set f4_ca_second_unit_share=1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "f3705b53d214cfd404377a8852ff1fa2b417d94172312b7e197b151b1bbe5ae3"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "14ef906109edac52e9dacf175a7ee7f6b1ffe667732f977be65174e8da715b5a"
   },
   {
    "id": "f5x_owner_adopt0_hb2186",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --owner-occupancy may-require --set f4_owner_rule_adopting_share=0",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "b2568e0c94a51fbbe0a801d4115add31b496bb4058bd176317ce42a95fd1c8f1"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "cdd60b38971df6aac4db5c49a181423a5eac69082ae282e12c8e3020fa84a1b9"
   },
   {
    "id": "f5x_repeat_max_stories_4_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --max-stories 4",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "e8166c5bf9af159b59a3d06147053f346e50c091a755c2c79f0ab2314ea1cd6a"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "71641361a7ac5959dc5c88139c0a25a7914dbda36a40b72a70b9e6424ffdf5fe"
   },
   {
    "id": "f5x_repeat_hearing_0p7_middle",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --by-right hearing --relief-odds 0.7",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "bdd8e6affe4faa0198237cce38a1f0d2d36aa99231b6318f9f26989b4b7ed079"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "b47e2f0f8f95e20a776f7e4306b481246b0e309ebfb115cb76dd9142b612bab7"
   },
   {
    "id": "f5x_repeat_tod_stops_30",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --tod-stops 30",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "15e4cc5ec86b165704d6dc91f6af3968e7f25fe80ee1c9f6492c099dea16c20c"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "356040b41e9e2bb7b77bc57e880d0c6f797a407eb8f9698a478844ab4c4486cd"
   },
   {
    "id": "f5x_opt_floor_0_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "54a2cf21ff08316d4aea161842bae4ab9b0fcdc89df10cd2214a36f83afb6d8a"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0106fc0f0712cd2555c1f4b888a7d97b0052da9a3429c0d538af961655985881"
   },
   {
    "id": "f5x_opt_no_floor_1_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "5792abdc6e4a72d2884504cf5c22268aaf8d04b0b30ef073726190b710502971"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f0b4a3b9243080dbf57c9a3044541098dc665be1aff3fba14f1d9e3b5559473c"
   },
   {
    "id": "f5x_opt_weight1_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-weight 1",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "40e4d57f3c179b160de5386dbef5a1be0d2585494e4ede8ac9991dcb2fb430fb"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "d216cb42d45177b42d570ebb4a4b0df803ebb46ba9c2dd248a9723a4010130f8"
   },
   {
    "id": "f5x_opt_weight4_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-weight 4",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "7db92db1373ea37b6f48d0e0a21bafab65debd82a89e2beb741612ef139620dd"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "d953aeff2433e9598755cacb9f6bef5080657a006d680c3c52938347e15d6aa9"
   },
   {
    "id": "f5x_opt_floor0_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --floor-credit 0",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "5fa59108dd77f3f8b3631404d991b6b77d9fb3ccbd8f027c4ecde0599f0c54cc"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "d1ce33dbd4f8dc395af835e08f2386472a86324c091fca411984ab4866cee276"
   },
   {
    "id": "f5x_opt_floor0p5_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --floor-credit 0.5",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "cb7c0d2efc59393a434354dca04891991ab1c70f839f95853e7446f55ff9698e"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "d0e434817b74c231e338f312b870c1826bbbe0cb15864102d7f914e7a7e2a76e"
   },
   {
    "id": "f5x_opt_reach10000_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --reach-population 10000 --opt-out floor",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "9a74bb8bd6cf02b7bc336b174debe2b8e08481ccbeaba2f4c2e2469fd09bfa0c"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "98d77d982c5b54e2b903fa0dffd08902e39e2fde4ad2fc11e8a08797497d6693"
   },
   {
    "id": "f5x_official_0_flags_current",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --parking-cap 0.0 --max-stories 3 --by-right by_right --tod-stops 15",
-   "model_code_sha256": "56b4e8d4edb9db01",
-   "sha256": "7524a4ae6e564fa9cee497bcaec405fd347cf70c7d5681f0e8a555eb1501c65d"
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "c8692e8c79e790f093f70c260ee77a3aa317a8c6f8078a628f54928316e78227"
+  },
+  {
+   "id": "f5x_opt_floor_0_hb2185",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "e689d396d72e80e099820dfbc5bcd53542cbdd65927846e528157240ad27948a"
+  },
+  {
+   "id": "f5x_max_stories_3_hb2185",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --max-stories 3",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "8b41381dfd3c7db6efa463084df69bbc070a146cc99e0328eef4958c796082f0"
+  },
+  {
+   "id": "f5x_hb2185_required_tiers",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "5b27e9837ba6ab2da3dc704413579d99858881162e5b797e1dc63ca98160a9d8"
   }
- ],
- "rebuilt": {
-  "commit": "0984c4cb9ecdc6b10b75f998dff2c9113e234b84",
-  "ids": [
-   "official_current",
-   "f5_reach_20000_current",
-   "f5_opt_floor_0p5_s1_current",
-   "fee_cut_75",
-   "f5_hearing_0p6_middle"
-  ],
-  "all_match": true,
-  "mismatches": [],
-  "note": "a sample of five runs made again in a separate folder with tools/f5_grid_record.ts --rebuild; each run file equals its recorded SHA-256 byte for byte"
- }
+ ]
 }

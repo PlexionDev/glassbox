@@ -6,6 +6,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { parseAnswers } from "../../app/lib/answers.ts";
+import { readLeversSync } from "../../app/scripts/levers-read.ts";
 import {
   LEVER_GROUPS, POLICY_LEVERS, interpolate, ledger, leversQuery, overlayWorkspace, parseLevers, resolveLevers, resultLabel,
   type LeversFile, type Q,
@@ -19,7 +20,7 @@ import { forecastFor, triple, type WorkspaceFile } from "../../app/lib/workspace
 const ROOT = join(import.meta.dirname, "..", "..");
 const PUB = join(ROOT, "app", "public", "bundles");
 const read = (p: string) => JSON.parse(readFileSync(join(PUB, p), "utf8"));
-const lv = read("pa/levers.json") as LeversFile;
+const lv = readLeversSync(join(PUB, "pa/levers.json"));
 const ws = read("pa/workspace.json") as WorkspaceFile;
 const acc = read("accuracy.json") as AccuracyFile;
 const pa = parseAnswers(read("pa/answers.json"));
@@ -179,8 +180,8 @@ test("accuracy record (D-362): tuning cases apart from confirmatory ones, every 
 const { ALL_RUNS, CHECK_RUNS } = await import("../../app/scripts/lever-grid.ts");
 const { RECORD, check, modelHash } = await import("../../tools/f5_grid_record.ts");
 const record = JSON.parse(readFileSync(RECORD, "utf8")) as { model_code_sha256: string; runs: { id: string; model_code_sha256: string; sha256: string }[] };
-// the F5 grid is kept in outputs/levers_f5 until the freeze-5 regeneration (outputs/levers holds the published lever runs)
-const F5_RUNS = join(ROOT, "outputs", "levers_f5");
+// the F5 grid is in outputs/levers with the published lever runs since the freeze-5 regeneration (D-405)
+const F5_RUNS = join(ROOT, "outputs");
 const fullGrid = ALL_RUNS.every((r) => existsSync(join(F5_RUNS, "levers", r.id, "run_42.json")));
 // D-405: between a model change and the grid made again at that code (freeze-5 step 2) the record is of the earlier code,
 // so the run list is compared only when the record is of this checkout's model code
@@ -189,7 +190,7 @@ test("the F5 grid record lists every run of the current grid at one model code h
   assert.deepEqual(record.runs.map((r) => r.id).sort(), [...ALL_RUNS, ...CHECK_RUNS].map((r) => r.id).sort());
   assert.ok(record.runs.every((r) => r.model_code_sha256 === record.model_code_sha256 && /^[0-9a-f]{64}$/.test(r.sha256)));
 });
-test("stored grid: every run file equals its record and the F5 lever file builds from them (when outputs/levers_f5 holds the whole grid)", { skip: fullGrid ? false : "the current lever grid (F5 runs included) is not all in outputs/levers_f5 (tools/f5_grid_record.ts --rebuild)" }, async () => {
+test("stored grid: every run file equals its record and the F5 lever file builds from them (when outputs/levers holds the whole grid)", { skip: fullGrid ? false : "the current lever grid (F5 runs included) is not all in outputs/levers (tools/f5_grid_record.ts --rebuild)" }, async () => {
   assert.deepEqual(check(F5_RUNS, record as never).filter((x) => ALL_RUNS.some((r) => x.startsWith(`${r.id}:`))), []);
   const { buildLevers } = await import("../../app/scripts/build-levers.ts");
   const f = buildLevers(F5_RUNS, { checkPublished: false });

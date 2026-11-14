@@ -91,6 +91,18 @@ export interface EmulatorCheck {
   full_state: Q; estimate_state: Q; rel_error_state: Q;
   county_p50_median_abs_error: number; county_p50_max_abs_error: number;
 }
+/** freeze-5 (R4: no committed file over 5 MB): the lever file's per-run blocks are written in shards
+ *  (levers_blocks/<n>.json, each { blocks }) named by `block_files`; readers join them before use. */
+export function joinLevers(head: LeversFile & { block_files?: string[] }, shards: { blocks: LeversFile["blocks"] }[]): LeversFile {
+  if (!head.block_files) return head;
+  if (shards.length !== head.block_files.length) throw new Error("lever file: shard count differs from block_files");
+  return { ...head, blocks: Object.assign({}, head.blocks ?? {}, ...shards.map((s) => s.blocks)) };
+}
+/** Loads levers.json and its shards through a JSON getter (relative to bundles/pa). */
+export async function loadLevers(get: (path: string) => Promise<unknown>): Promise<LeversFile> {
+  const head = (await get("levers.json")) as LeversFile & { block_files?: string[] };
+  return joinLevers(head, (await Promise.all((head.block_files ?? []).map(get))) as { blocks: LeversFile["blocks"] }[]);
+}
 export interface LeversFile {
   schema_version: string; about: string; decision: string; model_code_sha256: string; draws: number;
   grid: string[]; held_out: string[]; official: string[];

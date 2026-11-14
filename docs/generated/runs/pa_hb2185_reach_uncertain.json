@@ -17,46 +17,46 @@
  ],
  "not_separated": "Home rule, optional plan and optional charter municipalities that are not cities or boroughs are not named by HB 2185 either; --exclude-places takes Census places only (townships are county subdivisions) and the repository holds no official list of municipal forms, so they are not separated here.",
  "scenario": "missing_middle_benchmark",
- "headline_run_id": "6c605f808c06",
+ "headline_run_id": "62c91a1f003a",
  "runs": {
   "full": {
-   "run_id": "6c605f808c06",
-   "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market",
-   "model_code_sha256": "0cee953560435be1",
+   "run_id": "62c91a1f003a",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market --reach-population hb2185",
+   "model_code_sha256": "641528e1316813cf",
    "pointer": "/scenarios/1/increment_vs_baseline/five_year_total"
   },
   "excluded": {
-   "run_id": "018c801a9743",
-   "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --exclude-places 4260000:42101,4261000:42003 --middle-parking market",
-   "model_code_sha256": "0cee953560435be1",
+   "run_id": "04bb16d5e9c4",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --exclude-places 4260000:42101,4261000:42003 --middle-parking market --reach-population hb2185",
+   "model_code_sha256": "641528e1316813cf",
    "pointer": "/scenarios/1/increment_vs_baseline/five_year_total"
   }
  },
  "five_year_total": {
   "full": {
-   "p10": 3359,
-   "p50": 6043,
-   "p90": 9876
+   "p10": 2698,
+   "p50": 4758,
+   "p90": 7694
   },
   "without_the_two_cities": {
-   "p10": 3220,
-   "p50": 5824,
-   "p90": 9515
+   "p10": 2568,
+   "p50": 4535,
+   "p90": 7349
   }
  },
  "from_uncertain": {
-  "p10": 139,
-  "p50": 219,
-  "p90": 361
+  "p10": 130,
+  "p50": 223,
+  "p90": 345
  },
  "share_of_statewide": {
-  "p10": 0.041381,
-  "p50": 0.03624,
-  "p90": 0.036553
+  "p10": 0.048184,
+  "p50": 0.046868,
+  "p90": 0.04484
  },
  "share_range": {
-  "low": 0.03624,
-  "high": 0.041381
+  "low": 0.04484,
+  "high": 0.048184
  },
  "method": "Full run minus the paired run without the two cities (--exclude-places), same draws (baselines match; the full run reproduces the committed headline). The run files hold percentiles, not draws, so the share is taken at the 10th, 50th and 90th percentiles of the two runs; the range is the lowest and highest of the three.",
  "district_basis": "Share of each district's 2020 census population inside Philadelphia or Pittsburgh (2020 blocks; D-081 crosswalk, the basis the district increments use for excluded places).",
@@ -81,7 +81,7 @@
     "homes_added_five_year": {
      "p10": 0,
      "p50": 6,
-     "p90": 49
+     "p90": 48
     }
    },
    "020": {
@@ -91,7 +91,7 @@
     "homes_added_five_year": {
      "p10": 1,
      "p50": 13,
-     "p90": 87
+     "p90": 86
     }
    },
    "021": {
@@ -101,7 +101,7 @@
     "homes_added_five_year": {
      "p10": 1,
      "p50": 15,
-     "p90": 93
+     "p90": 91
     }
    },
    "023": {
@@ -111,7 +111,7 @@
     "homes_added_five_year": {
      "p10": 0,
      "p50": 6,
-     "p90": 46
+     "p90": 45
     }
    },
    "024": {
@@ -131,7 +131,7 @@
     "homes_added_five_year": {
      "p10": 1,
      "p50": 12,
-     "p90": 75
+     "p90": 74
     }
    },
    "034": {
@@ -140,8 +140,8 @@
     "reach_uncertain": false,
     "homes_added_five_year": {
      "p10": 1,
-     "p50": 10,
-     "p90": 66
+     "p50": 9,
+     "p90": 65
     }
    },
    "036": {
@@ -151,7 +151,7 @@
     "homes_added_five_year": {
      "p10": 0,
      "p50": 7,
-     "p90": 58
+     "p90": 57
     }
    },
    "038": {
@@ -451,9 +451,9 @@
     "share_of_people_in_the_two_cities": 0.5359,
     "reach_uncertain": true,
     "homes_added_five_year": {
-     "p10": 23,
-     "p50": 95,
-     "p90": 255
+     "p10": 62,
+     "p50": 102,
+     "p90": 168
     }
    },
    "005": {
@@ -471,9 +471,9 @@
     "share_of_people_in_the_two_cities": 0.8896,
     "reach_uncertain": true,
     "homes_added_five_year": {
-     "p10": 10,
-     "p50": 40,
-     "p90": 136
+     "p10": 16,
+     "p50": 30,
+     "p90": 77
     }
    },
    "008": {
@@ -491,9 +491,9 @@
     "share_of_people_in_the_two_cities": 0.1221,
     "reach_uncertain": false,
     "homes_added_five_year": {
-     "p10": 10,
-     "p50": 87,
-     "p90": 339
+     "p10": 9,
+     "p50": 85,
+     "p90": 334
     }
    },
    "042": {
@@ -501,9 +501,9 @@
     "share_of_people_in_the_two_cities": 0.4847,
     "reach_uncertain": false,
     "homes_added_five_year": {
-     "p10": 8,
-     "p50": 66,
-     "p90": 264
+     "p10": 7,
+     "p50": 65,
+     "p90": 261
     }
    },
    "043": {
@@ -511,9 +511,9 @@
     "share_of_people_in_the_two_cities": 0.6014,
     "reach_uncertain": true,
     "homes_added_five_year": {
-     "p10": 9,
-     "p50": 69,
-     "p90": 256
+     "p10": 8,
+     "p50": 67,
+     "p90": 251
     }
    }
   }
@@ -522,5 +522,5 @@
   "lower": 30,
   "upper": 8
  },
- "app_text": "From municipalities where reach is uncertain: about 3.6% of the statewide estimate (central 220 homes; 3.6% to 4.1% when the two runs are compared at matching percentiles, not draw by draw), from Philadelphia and Pittsburgh, by a paired run without them on the same draws. Home rule, optional plan and optional charter municipalities that are not cities or boroughs are not separated in this figure."
+ "app_text": "From municipalities where reach is uncertain: about 4.7% of the statewide estimate (central 220 homes; 4.5% to 4.8% when the two runs are compared at matching percentiles, not draw by draw), from Philadelphia and Pittsburgh, by a paired run without them on the same draws. Home rule, optional plan and optional charter municipalities that are not cities or boroughs are not separated in this figure."
 }

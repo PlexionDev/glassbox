@@ -463,7 +463,7 @@ briefs-pdf:
 # Fiscal effects by level of government (W8a, D-354): fiscal-data downloads the open inputs through the source guard and
 # builds validation/fiscal/inputs_<fips>.json from them and the published full runs (make briefs-runs; other states'
 # runs in outputs/hero_baselines/); fiscal reruns the calculation from the committed inputs (offline, seeded).
-FISCAL_STATES ?= 42 18 20
+FISCAL_STATES ?= 42 33 18 20
 fiscal-data:
 	for s in $(FISCAL_STATES); do uv run --frozen python -m pipeline.fiscal_fetch --state $$s || exit 1; uv run --frozen python -m pipeline.fiscal_inputs --state $$s || exit 1; done
 

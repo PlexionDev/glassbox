@@ -1,0 +1,569 @@
+{
+ "what": "every run the freeze-5 regeneration made outside the lever grid (brief runs and the lever pin panel, app runs of every configured state, combined-bills runs with and without the ledger dump), each with its reproduce command and the SHA-256 of its run file, at one model code hash; the lever grid has its own record (validation/d387/grid_record.json)",
+ "decision": "D-405",
+ "model_code_sha256": "641528e1316813cf",
+ "commit": "1f6e5e69db4b9dd2e05f93f31756a572c401fadc",
+ "grid_record_sha256": "afe81f5fbdf1ff7148b85063aeac235a7836d933de6e086d22a7aa5791978a36",
+ "runs": [
+  {
+   "path": "outputs/briefs/runs/lever_pins_42.json",
+   "command": null,
+   "run_id": null,
+   "model_code_sha256": null,
+   "sha256": "be8b8e4bf7b2e515a4699148ef1cde7a961575f9d1c583c80432a98ce69ef865"
+  },
+  {
+   "path": "outputs/briefs/runs/nh/run_33.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 33",
+   "run_id": "03a33854dbee",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "127ffb1929083b4368e5089fc84d1226a8bfdfc845285c2ac6209e208974f387"
+  },
+  {
+   "path": "outputs/briefs/runs/pa/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42",
+   "run_id": "cefc59635355",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "8694bacc7cf9ff561e6a381f786051058cf3636cf5e09d2c7a9f0160e5964623"
+  },
+  {
+   "path": "outputs/briefs/runs/pa_hb2185/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market --reach-population hb2185",
+   "run_id": "62c91a1f003a",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "61629fc9f71e97bc825a020bfd0f9ed275f828a18ae81a3f19d1832cc398d18a"
+  },
+  {
+   "path": "outputs/briefs/runs/pa_hb2185_reach_excluded/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --exclude-places 4260000:42101,4261000:42003 --middle-parking market --reach-population hb2185",
+   "run_id": "04bb16d5e9c4",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "f6bc7548bf7073e0e824cb0a4f2c93c2d0169438e09e086b21bf8690116e6f05"
+  },
+  {
+   "path": "outputs/briefs/runs/pa_hb2186/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --adu-headline all_types",
+   "run_id": "6d90385a85d8",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "7e341504ebd0c13bd6085dcb2ab97e9124c6fce809a33b9793bfff9fbc98544e"
+  },
+  {
+   "path": "outputs/briefs/runs/pa_levers/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --commercial-by-right tx --lot-size-cap tx_sb15 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp",
+   "run_id": "5f106fb9ffac",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "3c622ac751fc1b282cc5d1e0f89dd5923909177e09beeb355e3ba5bcdd8be985"
+  },
+  {
+   "path": "outputs/briefs/runs/pa_sb1346/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
+   "run_id": "f48523315384",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "8a282904bf7b998d40f3f6625d291a3e81512532cae7dc7999eb4ea297027c05"
+  },
+  {
+   "path": "outputs/app-runs/in-current/run_18.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 18 --economy typical",
+   "run_id": "aa2b4a77051b",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "570659e94df4798defd5b63641f2ce33c8252faeeac77e9087dbfb718d0bf578"
+  },
+  {
+   "path": "outputs/app-runs/ks-current/run_20.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 20 --economy typical",
+   "run_id": "0c57447f4f47",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "a2aad06073e0d4574b84c467e391871d48ed3b6c1febaf7f525ecc79f2e89eb5"
+  },
+  {
+   "path": "outputs/app-runs/ks-law/run_20.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 20 --economy typical --lot-size-cap ks_sb418 --approval-clock ks_sb418_hb2088",
+   "run_id": "5577141c9224",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "1918cd194f420bcc77924d3c8ae17a9455b09e3ecc647992882486d3c4cd8f0a"
+  },
+  {
+   "path": "outputs/app-runs/nh-current/run_33.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 33 --economy typical",
+   "run_id": "d9385341aafc",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "03426971a2d5676ab597163b2612770983431722552467497d19adc29368c049"
+  },
+  {
+   "path": "outputs/app-runs/nh-sb282/run_33.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 33 --economy typical --single-stair nh_sb282",
+   "run_id": "a2cb6dcb7796",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "7b915d9c8f0d9f2242b092f5fa4faad5c5926a43c40bbdc6271ae372892ae883"
+  },
+  {
+   "path": "outputs/app-runs/ok-current/run_40.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 40 --economy typical",
+   "run_id": "dc5654ee174c",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "7a27c79c5206e5c2d24efe9c57c4c8a2d68fed79b66402cec855569033d22739"
+  },
+  {
+   "path": "outputs/app-runs/pa-current/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical",
+   "run_id": "f56090eff06b",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "279e54b775608440c097158a28dd67834b9827a882e6eb30cdde31eba3294d67"
+  },
+  {
+   "path": "outputs/app-runs/pa-hb2185/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --set middle_max_units=4 --middle-parking market --reach-population hb2185",
+   "run_id": "b80b163b89dd",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "91dae26ed178b7c967af110b5140ee2ab71a46f4d98504e1caaa2f1e1b84fd40"
+  },
+  {
+   "path": "outputs/app-runs/pa-hb2186/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --adu-headline all_types",
+   "run_id": "fb48d51c9c37",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0e690d9b7c1813c738ea70e8ae3448edcd8967cb9f65227f568e9937b6cf6375"
+  },
+  {
+   "path": "outputs/app-runs/pa-sb1346/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
+   "run_id": "406d71bc291c",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "9c60afc36beb6a639366ce67e5cedcb8fb43f6a2fda8ef093662ab26462d4f34"
+  },
+  {
+   "path": "outputs/combos/runs/current/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --draws 5000",
+   "run_id": "ffd6f3e53bac",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0911956aa78d88ac5e977f06f278e655abea6dc34298a37d3bc0e3dc2a4dd1e0"
+  },
+  {
+   "path": "outputs/combos/runs/hb2185/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --draws 5000 --set middle_max_units=4 --middle-parking market --reach-population hb2185",
+   "run_id": "ae1a67948f75",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "80a4d665e0a25425d6e7efae28f51c3ec1460253ba98f6e7e39f728bdbb94287"
+  },
+  {
+   "path": "outputs/combos/runs/hb2186/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --draws 5000 --adu-headline all_types",
+   "run_id": "31ce7d33cf8e",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "fc6b9bc0775a540791b08f2dce6ec7ddae2a8b090233872cc0511ee33f3bb570"
+  },
+  {
+   "path": "outputs/combos/runs/sb1346/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --draws 5000 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
+   "run_id": "0e3f94c740e2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "2b01d7f725ca2105ee374acc2fe16998bd6e41691391f3fd73668f029537618c"
+  },
+  {
+   "path": "outputs/combos/off/current/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --draws 5000",
+   "run_id": "ffd6f3e53bac",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0911956aa78d88ac5e977f06f278e655abea6dc34298a37d3bc0e3dc2a4dd1e0"
+  },
+  {
+   "path": "outputs/combos/off/hb2185/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --draws 5000 --set middle_max_units=4 --middle-parking market --reach-population hb2185",
+   "run_id": "ae1a67948f75",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "80a4d665e0a25425d6e7efae28f51c3ec1460253ba98f6e7e39f728bdbb94287"
+  },
+  {
+   "path": "outputs/combos/off/hb2186/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --draws 5000 --adu-headline all_types",
+   "run_id": "31ce7d33cf8e",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "fc6b9bc0775a540791b08f2dce6ec7ddae2a8b090233872cc0511ee33f3bb570"
+  },
+  {
+   "path": "outputs/combos/off/sb1346/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --draws 5000 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
+   "run_id": "0e3f94c740e2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "2b01d7f725ca2105ee374acc2fe16998bd6e41691391f3fd73668f029537618c"
+  },
+  {
+   "path": "outputs/hero_baselines/run_01.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 01",
+   "run_id": "b07452036a5c",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "52a85613c310f257a4c97fa375a4b321bda93002e6e895b65ac13b53db9c25b8"
+  },
+  {
+   "path": "outputs/hero_baselines/run_02.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 02",
+   "run_id": "4272261aa367",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "40301b38e652053b7da41cfa50e6ac557d83fad438254efdde9bc04bb67289ec"
+  },
+  {
+   "path": "outputs/hero_baselines/run_04.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 04",
+   "run_id": "82769bea6daf",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "78d59ebf2b227eb58ff300c4c786db2f3d4a9b387950eacb4cc415a2b00fea04"
+  },
+  {
+   "path": "outputs/hero_baselines/run_05.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 05",
+   "run_id": "faa8852abae1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "77d4853c55a6d69250d11b32c1b3c47591aa89ccc6a4f5f596de0587b9d6a290"
+  },
+  {
+   "path": "outputs/hero_baselines/run_06.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 06",
+   "run_id": "62233d80030f",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "6a7cad7fcbe376ccdbfae66464facb67c182b8449e039b10cd2b2daa9f96f5b1"
+  },
+  {
+   "path": "outputs/hero_baselines/run_08.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 08",
+   "run_id": "c76389dd521a",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "e7612155784d33bf13333973c64fcd9721a6db4a86a2ab50d5103085defe8eb1"
+  },
+  {
+   "path": "outputs/hero_baselines/run_09.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 09",
+   "run_id": "4f1b6503b8ae",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "b8d2bfdded6ec210215e7519e023d243cc3caaad60199e5e9011ee322c13ecdc"
+  },
+  {
+   "path": "outputs/hero_baselines/run_10.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 10",
+   "run_id": "9fc35ec72c54",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "5da8b1f90e2927b06c92b936fc28d264bbead5e87f2b6fe181345db7b88d1665"
+  },
+  {
+   "path": "outputs/hero_baselines/run_11.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 11",
+   "run_id": "2ffcde1c05d0",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "78f69cd23206c18fb0f08c72eb715a8a3127c86ef9667a6318defe38f93baad0"
+  },
+  {
+   "path": "outputs/hero_baselines/run_12.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 12",
+   "run_id": "e9eb195327d9",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "e7eaf963ca8cd441f05f2af0a4e3b2f8f0dc8429c307417984951b81fd8d18f5"
+  },
+  {
+   "path": "outputs/hero_baselines/run_13.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 13",
+   "run_id": "6e6ea4e33a3a",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "d0af7de4a8e11cf7e14339fbeca64c71d9b73d4f90a6f1033e69bef5f0889ee2"
+  },
+  {
+   "path": "outputs/hero_baselines/run_15.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 15",
+   "run_id": "8bd4efb8000d",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "87016e246c094bbab62d8f118525072b5ebdaad305f96a66584e7671508fe701"
+  },
+  {
+   "path": "outputs/hero_baselines/run_16.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 16",
+   "run_id": "ac19abee09f9",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "838406fe1ea37f53600926d86e66bb5fd099dbd11cb6f712594eb37fa59e08b5"
+  },
+  {
+   "path": "outputs/hero_baselines/run_17.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 17",
+   "run_id": "75f0a1aaf111",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "95e627400e5bb005335fb02f851807ddd4949f7d1d4527015e4492f995b4b124"
+  },
+  {
+   "path": "outputs/hero_baselines/run_18.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 18",
+   "run_id": "3950e33cb557",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "4696f0380d0094e45c91f76b703629f757c3c01753ae79a4f6fcc84289bc4f78"
+  },
+  {
+   "path": "outputs/hero_baselines/run_19.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 19",
+   "run_id": "f5afdd6fcac1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "2b44d529928ffb0460e07708f6a2a8ca1234ee0dbeb011c7c48aa8231ae871f5"
+  },
+  {
+   "path": "outputs/hero_baselines/run_20.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 20",
+   "run_id": "74660b7bb314",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "2d8e163b7ac32a55d41b73d211a45c8cfacd14bcd073b365247578031092f003"
+  },
+  {
+   "path": "outputs/hero_baselines/run_21.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 21",
+   "run_id": "53bdec5e9316",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "9cddd9bf84de36a5570f333a328fbf237417d74f3f4fe356fcf79e2587353ff8"
+  },
+  {
+   "path": "outputs/hero_baselines/run_22.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 22",
+   "run_id": "2b3dd05a6e2d",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "9d064936d83f0f2032688ff9a827f2c478175328d8a878bb4307237ded31bc7a"
+  },
+  {
+   "path": "outputs/hero_baselines/run_23.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 23",
+   "run_id": "5afb4b8f3193",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "dc5f4dcf87cb79a8cc8c9119b2d74f8cfd19882f006c24333458098731b3c20b"
+  },
+  {
+   "path": "outputs/hero_baselines/run_24.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 24",
+   "run_id": "731fea6810f0",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "079e7e48c1322d88407a2606eadbb507145badf64e7252192cdc4f1ae1283b94"
+  },
+  {
+   "path": "outputs/hero_baselines/run_25.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 25",
+   "run_id": "83a27e1bae0e",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "3312a5d2ee1a8c81cc71df8aef23b8ced61d6875f51ca3d10ed538170b967c1b"
+  },
+  {
+   "path": "outputs/hero_baselines/run_26.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 26",
+   "run_id": "f61f60ee624a",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "0f33349abe21c5ab58c57bb8f43d27f46d077e03785f8b1c0e2b5adf84e13b48"
+  },
+  {
+   "path": "outputs/hero_baselines/run_27.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 27",
+   "run_id": "50a8494edd2e",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "aabb738d84a5adf4a03a3f17418149c9745182597196f1f2ab586c4c0d40188b"
+  },
+  {
+   "path": "outputs/hero_baselines/run_28.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 28",
+   "run_id": "e2d4a507dec5",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "8edd944eab778c2352d15de86f9e5248fecebc36bccef8d2a13c6773d3c71069"
+  },
+  {
+   "path": "outputs/hero_baselines/run_29.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 29",
+   "run_id": "222b99b1dcc2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "9726bb682c64946b91b447ccce0c8bce91f3c5f31aac68692a50980c5730a2cd"
+  },
+  {
+   "path": "outputs/hero_baselines/run_30.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 30",
+   "run_id": "6f2e26ceaec7",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "397f706568f1cbb44c9ed2a3076fd0b1ddbee169e3aa62530124cb17054c2656"
+  },
+  {
+   "path": "outputs/hero_baselines/run_31.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 31",
+   "run_id": "a92247b4f662",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "c04863a63cc01f93b53a799a8dc864c4262e782b76a3e08086903a9d70de0b19"
+  },
+  {
+   "path": "outputs/hero_baselines/run_32.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 32",
+   "run_id": "cff83972ff6a",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "faa632700ed09aef359a3856bc40cf94599d3af8f31b622fd29db8e265081100"
+  },
+  {
+   "path": "outputs/hero_baselines/run_33.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 33",
+   "run_id": "03a33854dbee",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "1906c8340e2253ed2f987516dc2eeb520d8b16458aca38a59efd451ad8d763a5"
+  },
+  {
+   "path": "outputs/hero_baselines/run_34.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 34",
+   "run_id": "0463fa7cc400",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "a0d5cb56cd4f72691f94dc016978918a2b8a310d0030a9c6d51a3ebbaea668f4"
+  },
+  {
+   "path": "outputs/hero_baselines/run_35.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 35",
+   "run_id": "778c4189161d",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "90c99d54df6bea5f7b574de8f163ea61a4bdd35cc3b69cd6a445233e98a3c120"
+  },
+  {
+   "path": "outputs/hero_baselines/run_36.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 36",
+   "run_id": "cff2585e5adc",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "ab05507b96508b9ef36f728b763ba49cb1484d4ff0e4aba301f104a63df105ad"
+  },
+  {
+   "path": "outputs/hero_baselines/run_37.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 37",
+   "run_id": "4a2bef60c164",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "92ac393b5d244a5500476593608e0c0e17b468ae20ea7b8a11e1638f531f73c4"
+  },
+  {
+   "path": "outputs/hero_baselines/run_38.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 38",
+   "run_id": "c47eb875f5d2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "c6cda4b92b069b546b5a8e847823ccfd9cf53b7f2c40400f71c19fa1efd84e15"
+  },
+  {
+   "path": "outputs/hero_baselines/run_39.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 39",
+   "run_id": "07bc5f26ecf1",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "20f0f4cb6facc250718ee3580f00f782dad956ab37f1797cd45147fc4d698b7b"
+  },
+  {
+   "path": "outputs/hero_baselines/run_40.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 40",
+   "run_id": "81e953c4d444",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "5cbdf9cb6c4cb37ce1b776b728dcdb537f980efcd540831d867eafeeb48f47df"
+  },
+  {
+   "path": "outputs/hero_baselines/run_41.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 41",
+   "run_id": "aafba283c5a0",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "47dc0eaef6b783b9cb5790ef7a8c0876a4ce663997aa66b858d1567948392c1a"
+  },
+  {
+   "path": "outputs/hero_baselines/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42",
+   "run_id": "cefc59635355",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "6b23145d1cdc8c2853639d7d26eec1d73dafde3ccc00d0decdafb1ef66a42707"
+  },
+  {
+   "path": "outputs/hero_baselines/run_44.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 44",
+   "run_id": "1027e6fb62d2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "b6678e10fac6a34719beac26c484599f01a44fd8a1433912615229b14417974b"
+  },
+  {
+   "path": "outputs/hero_baselines/run_45.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 45",
+   "run_id": "2b2ef7de4f00",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "226a3d0f2ed987f94f44857e10414b30d59836a0b90604376c52f655d7e0713f"
+  },
+  {
+   "path": "outputs/hero_baselines/run_46.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 46",
+   "run_id": "6f40bd54714d",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "c4a24eae708eee24dc057dd566654c36252f6179d7b45047558e9656918f4c70"
+  },
+  {
+   "path": "outputs/hero_baselines/run_47.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 47",
+   "run_id": "86c6d5c192ae",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "722f283126650d7bdf817079297b71e9ab468724d915207aa9a6fe33c436d408"
+  },
+  {
+   "path": "outputs/hero_baselines/run_48.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 48",
+   "run_id": "be76087a97d8",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "4fdf41c98ac243b811d15ba03d627ba0d93354a2853bc73cad94bca1e5ec11ff"
+  },
+  {
+   "path": "outputs/hero_baselines/run_49.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 49",
+   "run_id": "91004912dfcc",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "5ba02d489cff38e8a5d892275dac17ca738fae970ce74c754847ccf7db54c1cc"
+  },
+  {
+   "path": "outputs/hero_baselines/run_50.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 50",
+   "run_id": "4b7771076962",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "39b6212c806fa3fbbc069061b8a92381b5d29f171471ba7eb07604f85a9fd982"
+  },
+  {
+   "path": "outputs/hero_baselines/run_51.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 51",
+   "run_id": "a76cea497e5d",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "3160fa93efa14f7c4313250ee6ea574d7dc0ac121b067b2576c72b9e854dac12"
+  },
+  {
+   "path": "outputs/hero_baselines/run_53.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 53",
+   "run_id": "7a236eae9281",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "15a2ffeb1f28ab4dcd937be6e42b0bd402c979efeec93b9832b8f2de9d4701a9"
+  },
+  {
+   "path": "outputs/hero_baselines/run_54.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 54",
+   "run_id": "27cb3e6e623f",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "b25fb93f69205fe9339dec3cf2d4f069e153b99b7b685bf538b5e67e19c465d4"
+  },
+  {
+   "path": "outputs/hero_baselines/run_55.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 55",
+   "run_id": "480eec8e1565",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "a45852ce4457fdf27581cea7925e14a2dda6232f15a861e22a7c06afb4de80a3"
+  },
+  {
+   "path": "outputs/hero_baselines/run_56.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 56",
+   "run_id": "1c85e161c774",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "c2bc4822c7f219538337a867b33abe3c1d48f2238d4c9c10102b62e788e551c0"
+  },
+  {
+   "path": "outputs/funnel_geo/runs/hb2185/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --draws 5000 --set middle_max_units=4 --middle-parking market --reach-population hb2185",
+   "run_id": "ae1a67948f75",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "80a4d665e0a25425d6e7efae28f51c3ec1460253ba98f6e7e39f728bdbb94287"
+  },
+  {
+   "path": "outputs/funnel_geo/runs/hb2186/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --draws 5000 --adu-headline all_types",
+   "run_id": "31ce7d33cf8e",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "fc6b9bc0775a540791b08f2dce6ec7ddae2a8b090233872cc0511ee33f3bb570"
+  },
+  {
+   "path": "outputs/funnel_geo/runs/sb1346/run_42.json",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --draws 5000 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
+   "run_id": "0e3f94c740e2",
+   "model_code_sha256": "641528e1316813cf",
+   "sha256": "2b01d7f725ca2105ee374acc2fe16998bd6e41691391f3fd73668f029537618c"
+  }
+ ]
+}

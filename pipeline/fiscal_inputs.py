@@ -80,7 +80,7 @@ def file_record(sid: str, name: str) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------- full model runs
-RUN_FILES = {"42": ("pa", "briefs/runs/pa/run_42.json")}  # extract key and full-run path under outputs/ (others: hero_baselines)
+RUN_FILES = {"42": ("pa", "briefs/runs/pa/run_42.json"), "33": ("nh", "briefs/runs/nh/run_33.json")}  # extract key and full-run path under outputs/ (others: hero_baselines)
 
 
 def run_paths(fips: str, outputs: Path) -> tuple[str, Path]:

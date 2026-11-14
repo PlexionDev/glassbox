@@ -441,7 +441,8 @@ def load_sources(root: Path, rel: str, spec: str | None, cache: dict) -> tuple[d
             errs.append(f"{rel}: source {name} -> {path} does not exist")
             continue
         if path not in cache:
-            cache[path] = json.loads(p.read_text())
+            # freeze-5: the lever file's blocks sit in shards (R4); a cite into it reads the joined document
+            cache[path] = load_levers(root) if path == LEVERS else json.loads(p.read_text())
         out[name] = cache[path]
     return out, errs
 
@@ -1457,6 +1458,15 @@ def workspace_problems(root: Path) -> tuple[list[str], int]:
 
 # --------------------------------------------------------------------------- live levers and accuracy (R14, Phase F, D-350)
 LEVERS = "app/public/bundles/pa/levers.json"
+
+
+def load_levers(root: Path) -> dict:
+    """The lever file with its block shards joined (freeze-5, R4: levers_blocks/<n>.json named by block_files)."""
+    path = root / LEVERS
+    doc = json.loads(path.read_text())
+    for f in doc.get("block_files", []):
+        doc.setdefault("blocks", {}).update(json.loads((path.parent / f).read_text())["blocks"])
+    return doc
 COMBOS = "app/public/bundles/pa/combos.json"
 COMBOS_CHECKS = "validation/combos/checks.json"
 ACCURACY = "app/public/bundles/accuracy.json"
@@ -1491,7 +1501,7 @@ def combos_problems(root: Path) -> tuple[list[str], int]:
     doc = json.loads(path.read_text())
     rec = json.loads((root / COMBOS_CHECKS).read_text())
     pa = json.loads((root / "app/public/bundles/pa/answers.json").read_text())
-    lev = json.loads((root / LEVERS).read_text())
+    lev = load_levers(root)
     probs: list[str] = []
     n = 0
     if doc.get("model_code_sha256") != pa["runs"]["current"]["model_code_sha256"]:
@@ -1590,7 +1600,7 @@ def levers_problems(root: Path) -> tuple[list[str], int]:
     path = root / LEVERS
     if not path.is_file():
         return [], 0
-    doc = json.loads(path.read_text())
+    doc = load_levers(root)
     probs: list[str] = []
     n = 0
     pa = json.loads((root / "app/public/bundles/pa/answers.json").read_text())

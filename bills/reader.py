@@ -71,7 +71,7 @@ RAW = ROOT / "data" / "raw" / "bills"  # PDFs are not committed (git-ignored dat
 
 KINDS = ("set", "default", "structural", "flag", "not_modeled")
 # Scenario inputs a clause may map to (cli/run.ts options; D-093), with the values each accepts.
-FLAGS = {"exclude-places": re.compile(r"^\d{7}:\d{5}(,\d{7}:\d{5})*$"), "middle-parking": re.compile(r"^market$"),
+FLAGS = {"exclude-places": re.compile(r"^\d{7}:\d{5}(,\d{7}:\d{5})*$"), "middle-parking": re.compile(r"^market$"), "reach-population": re.compile(r"^hb2185$"),
          "approval-clock": re.compile(r"^pa_sb1346$"), "adu-headline": re.compile(r"^all_types$")}
 MAX_QUOTE_WORDS = 14  # "under 15 words"
 WORD_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}

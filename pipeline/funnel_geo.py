@@ -1,5 +1,5 @@
 """Funnel stages Unlocked and Fits for Pennsylvania's counties, municipalities, House and Senate districts and the state,
-per draw with 80% ranges (F5 funnel plan section 1; D-391).
+per draw with 80% ranges (F5 funnel plan section 1).
 
 What:   For HB 2186, SB 1346 and HB 2185, at a lever setting, per draw d:
           Unlocked lots  U(m) = E_c x w_m x R_m        (each municipality county part m of county c)
@@ -64,6 +64,7 @@ from pipeline.parta import reach_muni  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "outputs/funnel_geo"
 L0 = OUT_DIR / "l0_draws.json"
+RUNS_DIR_ELIG = OUT_DIR / "runs" / "hb2186"
 LOTFIT_CACHE = OUT_DIR / "lotfit_draws.json"
 DRAWS_CACHE = OUT_DIR / "draws_cache.parquet"  # municipal detached-home draws, step 2 and step 7 shares (slow to draw)
 CACHE_VERSION = 3
@@ -294,9 +295,24 @@ class Base:
     def __init__(self, l0_path: Path = L0):
         self.l0_path = l0_path
         self.l0 = json.loads(l0_path.read_text())
+        # freeze-5 (D-405): the eligible-lot draws unrounded, from the HB 2186 run's own eligibility dump (cli/run.ts
+        # GLASSBOX_ELIGIBILITY_DUMP), so county quantiles equal the run's; parta/l0.ts rounds each draw to a whole lot
+        dump = RUNS_DIR_ELIG / "eligibility_42.json"
+        if l0_path == L0 and dump.exists():
+            el = json.loads(dump.read_text())
+            if el["draws"] != self.l0["draws"] or set(el["counties"]) != set(self.l0["counties"]):
+                raise SystemExit("funnel_geo: the run's eligibility dump does not match the lot draws' counties and draw count")
+            for c, v in el["counties"].items():
+                if any(abs(x - y) > 0.5 for x, y in zip(v["l0"], self.l0["counties"][c]["l0"])):
+                    raise SystemExit(f"funnel_geo: county {c}: the run's eligible lots differ from parta/l0.ts beyond rounding")
+                self.l0["counties"][c]["l0"] = v["l0"]
+            self.l0["l0_source"] = f"{dump.relative_to(ROOT)} (unrounded; run {el['run_id']})"
         self.draws = self.l0["draws"]
         self.seed = self.l0["seed"]
         self.parta = parta.Inputs(l0_path)
+        if "l0_source" in self.l0:  # the same unrounded lots for the Part A comparison (freeze-5)
+            for c, v in self.l0["counties"].items():
+                self.parta.l0["counties"][c]["l0"] = v["l0"]
         self.parts = reach_muni.parts()
         self.reach = reach_muni.reach()
         self.by_county: dict[str, list[dict]] = defaultdict(list)
@@ -945,7 +961,7 @@ def names(base: Base) -> dict:
 
 
 def reading_note(base: Base, bill: str) -> str:
-    bits = [f"{cls}: run reading {'reached' if v['run'] == 'y' else 'not reached'} ({v['decision']}); other reading {'reached' if v['alternative'] == 'y' else 'not reached'}"
+    bits = [f"{cls}: run reading {'reached' if v['run'] == 'y' else 'not reached'}; other reading {'reached' if v['alternative'] == 'y' else 'not reached'}"
             for cls, v in base.reach["readings"][bill].items() if v["uncertain"]]
     return "Reach is a question for counsel. " + "; ".join(bits) + "."
 
@@ -953,28 +969,29 @@ def reading_note(base: Base, bill: str) -> str:
 BILL_ID = {"HB 2186": "hb2186", "SB 1346": "sb1346", "HB 2185": "hb2185", "middle": "middle", "tod": "tod"}
 WORKSPACE = ROOT / "app/public/bundles/pa/workspace.json"
 SCHEMA_VERSION = "f5-funnel-geo-1"
-LEDGER_SCENARIO = {"HB 2186": "adu_all", "SB 1346": "adu_all", "HB 2185": "middle", "middle": "middle"}
-LEDGER_RUN = {"HB 2186": "hb2186", "SB 1346": "sb1346", "HB 2185": "hb2185", "middle": "hb2186"}  # the benchmark is the same in every PA run (checked: county ranges equal the current run's cites)
+LEDGER_SCENARIO = {"HB 2186": "adu_all", "SB 1346": "adu_all", "HB 2185": "middle", "middle": "middle", "tod": "tod"}
+# freeze-5: the TOD benchmark's county-year draws are in every run's ledger dump (the same in every PA run, as middle)
+LEDGER_RUN = {"HB 2186": "hb2186", "SB 1346": "sb1346", "HB 2185": "hb2185", "middle": "hb2186", "tod": "hb2186"}  # the benchmark is the same in every PA run (checked: county ranges equal the current run's cites)
 RUNS_DIR = OUT_DIR / "runs"
 SHARED_LABEL = "shared from the county by homes that fit"
-URBAN_ROOM_NOTE = ("room on the lot likely runs high in dense urban counties: in E-192's development reading on the 221 truth "
-                   "counties (validation/accuracy/e192/dev_reading.json, f5/e192-register; D-391) the model's room share sat above "
+URBAN_ROOM_NOTE = ("room on the lot likely runs high in dense urban counties: in the development reading of the room-on-the-lot test on the 221 truth "
+                   "counties (validation/accuracy/e192/dev_reading.json) the model's room share sat above "
                    "measured shares in the 14 urban counties (ADU threshold: 80% range coverage 0.357, median log ratio -0.340; "
                    "0.115 acre: coverage 0.0, median log ratio -0.232); development data, so no value is changed")
 LB_ABOVE_FITS_TOD = ("the TOD benchmark adds homes over all station-area homes, row houses and apartments included, which sit on "
                      "lots the funnel's single-family lot base cannot see")
 LB_ABOVE_FITS_OTHER = "the run's homes exceed the homes that fit on the lots the funnel counts here"
-LB_ABOVE_FITS = ("the published HB 2185 run applies the bill in every municipality, while Unlocked and Fits apply section 602(d); "
-                 "freeze-5 runs HB 2185 with its 602(d) reach")
+LB_ABOVE_FITS = ("the HB 2185 run's homes exceed the homes that fit on the lots the funnel counts here (both apply section 602(d) "
+                 "by whole municipality)")
 LOTS_NOTE = "estimated from Census detached homes and county parcel records; the range reflects how well Census counts match parcel records (about 4% typical error)"
-WHY_NOT = {"q7": "HB 2186 and SB 1346 do not require a sewer connection test for an accessory dwelling unit here: lots without public sewer are counted and kept (Part A decision 5)"}
+WHY_NOT = {"q7": "HB 2186 and SB 1346 do not require a sewer connection test for an accessory dwelling unit here: lots without public sewer are counted and kept"}
 
 
 def likely_county_draws(base: Base) -> dict[str, dict[str, pl.Series]]:
     """Each bill run's five-year added homes per county and draw (typical economy), from its ledger dump
     (cli/run.ts --ledger-dump; cli/bill-package.ts writes county-year draws per scenario)."""
     out = {}
-    for bill in BILLS + ("middle",):
+    for bill in BILLS + ("middle", "tod"):
         d = RUNS_DIR / LEDGER_RUN[bill] / "ledger"
         geo = json.loads((d / "geo.json").read_text())
         head = json.loads((d / "typical.json").read_text())
@@ -1040,20 +1057,10 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
 
     def likely(level: str, aid: str, bill: str, r: dict) -> dict:
         b = BILL_ID[bill]
-        if level == "municipality" and bill == "tod":
-            # no county TOD draws are dumped by the run (cli/run.ts --ledger-dump writes ADU, middle, parking and clock),
-            # so each of the county's P10, P50 and P90 is shared by the part's share of the county's Fits added homes
-            # at P50; labelled; the draw-by-draw rule waits for the dump (docs/f5-wiring/UF.md)
-            cq = ws["counties"][aid[:5]]["policy"]["tod"]["added_five_year"]["typical"]["q"]
-            cf = run["county"][aid[:5]]["tod"]["fits"]["homes"]["p50"]
-            sh = (r["fits"]["homes"]["p50"] / cf) if cf > 0 else 0.0
-            return {"homes": {k: round(x * sh) for k, x in zip(("p10", "p50", "p90"), cq)},
-                    "source": f"workspace.json#/counties/{aid[:5]}/policy/tod/added_five_year/typical, each quantile x the part's share of the county's Fits added homes at P50 ({SHARED_LABEL}; ranges, not draws, D-391)",
-                    "basis": "shared_from_county_by_fits"}
         if level == "municipality":
             i = lot_idx[aid[:5]]
-            rid = bill_runs[bill] if bill in bill_runs else bill_runs["HB 2186"]  # the middle benchmark's draws come from the HB 2186 run's dump
-            return {"homes": r["likely_built"], "source": f"outputs/funnel_geo/runs/{LEDGER_RUN[bill]}/ledger/typical.json#/index (keys {LEDGER_SCENARIO[bill]}/{i}/0 to 4, run {rid}, county {aid[:5]} draws), {SHARED_LABEL} (D-391)", "basis": "shared_from_county_by_fits"}
+            rid = bill_runs[bill] if bill in bill_runs else bill_runs["HB 2186"]  # the benchmarks' draws come from the HB 2186 run's dump
+            return {"homes": r["likely_built"], "source": f"outputs/funnel_geo/runs/{LEDGER_RUN[bill]}/ledger/typical.json#/index (keys {LEDGER_SCENARIO[bill]}/{i}/0 to 4, run {rid}, county {aid[:5]} draws), {SHARED_LABEL}", "basis": "shared_from_county_by_fits"}
         if level == "state":
             cite, ptr = ws["state"]["policy"][b]["added_five_year"]["typical"], f"workspace.json#/state/policy/{b}/added_five_year/typical"
         elif level == "county":
@@ -1065,6 +1072,15 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
         return {"homes": {"p10": q[0], "p50": q[1], "p90": q[2]}, "source": f"{ptr} (run {cite['run']}, {cite['ptr']})", "basis": "run"}
 
     tod_med = base.tod_median_homes_per_lot()
+
+    def tod_per_lot(level: str, aid: str, r: dict) -> dict | None:
+        """The typical (weighted median station lot) and average (Fits homes over Fits lots at P50) homes per station lot
+        at 4 stories, as numbers, so documents anchor them (freeze-5)."""
+        lots = r["fits"]["lots"]["p50"]
+        med = tod_med.get((level, aid))
+        if not lots or med is None:
+            return None
+        return {"typical": med, "average": round(r["fits"]["homes_gross"]["p50"] / lots)}
 
     def tod_disclosure(level: str, aid: str, r: dict) -> str:
         """The coordinator's TOD disclosure with this area's own median (homes on its median station lot) and mean
@@ -1099,7 +1115,7 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
         counties = sorted({g[:5] for g in ids})
         step_src = {
             "q2": lambda: "outputs/parta/proxy_inputs.json#/step2 with pipeline/parta/funnel.py q2_draws (AHS association share x r_t x (1 - o_b))",
-            "room": lambda: "the share of station-area lots of at least 0.115 acre, from the county's station-area lot bins (in-radius 2020 blocks, land per home; D-391)" if bill == "tod" else (URBAN_ROOM_NOTE + "; " if any(base.l0["counties"][c]["density_class"] == "urban" for c in counties) else "") + ptrs(counties, "outputs/funnel_geo/l0_draws.json#/counties/{c}/room_share") + ("; x S(T_adu) / S(0.115 acre), model/src/lotFit.ts shareAtLeast and smallestLotForAdu" if bill in ADU_BILLS else ""),
+            "room": lambda: "the share of station-area lots of at least 0.115 acre, from the county's station-area lot bins (in-radius 2020 blocks, land per home)" if bill == "tod" else (URBAN_ROOM_NOTE + "; " if any(base.l0["counties"][c]["density_class"] == "urban" for c in counties) else "") + ptrs(counties, "outputs/funnel_geo/l0_draws.json#/counties/{c}/room_share") + ("; x S(T_adu) / S(0.115 acre), model/src/lotFit.ts shareAtLeast and smallestLotForAdu" if bill in ADU_BILLS else ""),
             "q4": lambda: "; ".join(f"data/processed/hazard_flood_county.parquet#geoid={c} ({base.flood[c]['basis']})" for c in counties[:3]) + (f" and {len(counties) - 3} more counties" if len(counties) > 3 else "") + " x assumptions/hazards.yaml#hz_flood_new_building_share",
             "q5": lambda: "pipeline/funnel_geo.py#JUDGMENT/historic_share and #JUDGMENT/omega5 (estimated, no measured source)",
             "q7": lambda: {"HB 2185": "outputs/parta/proxy_inputs.json#/step7 (1990 sewer fit on the block groups section 602(d) reaches)",
@@ -1128,7 +1144,7 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
                 lbk["homes"] = r["likely_built"]
                 lbk["source"] += f"; capped at the homes that fit here draw by draw: the run's own figure is {run_q['p50']:,} (80% range {run_q['p10']:,} to {run_q['p90']:,}), because " + why
                 lb_above.append(f"{level} {aid} {b}")
-        elif level == "municipality" and bill != "tod":
+        elif level == "municipality":
             cr = run["county"][aid[:5]][bill]
             if cr.get("likely_built_run") is not None and cr["likely_built"] != cr["likely_built_run"]:
                 lbk["source"] += "; its county's run figure is capped at the homes that fit, draw by draw, before sharing, because " + why
@@ -1141,6 +1157,8 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
                 lbk["source"] += f"; capped at the homes that fit here: the run's own figure is {run_q['p50']:,} (80% range {run_q['p10']:,} to {run_q['p90']:,}), because " + why
                 lb_above.append(f"{level} {aid} {b}")
         out["likely_built"] = lbk
+        if bill == "tod" and (tpl := tod_per_lot(level, aid, r)) is not None:
+            out["homes_per_station_lot"] = tpl
         if status == "uncertain":
             a = alt[level][aid][bill]
             out["other_reading"] = {"label": reading_note(base, bill), "unlocked": lh(a["unlocked"], lot_src + "; other reading"),
@@ -1181,7 +1199,7 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
     (BUNDLE / "index.json").write_text(json.dumps(index, indent=1) + "\n")
     # what the schema has no room for: definitions, bases, judgment values and inputs, beside the bundle
     meta = {
-        "what": "Unlocked and Fits by county, municipality county part, House and Senate district and state (F5 funnel plan section 1; D-391)",
+        "what": "Unlocked and Fits by county, municipality county part, House and Senate district and state (F5 funnel plan section 1)",
         "labels": LABELS, "step_words": STEP_WORDS, "step_basis": {b: step_basis(b) for b in BILLS},
         "homes": "homes is homes added for every bill (HB 2186 and SB 1346: one ADU per lot; HB 2185: the building section 602(d) allows less the existing house); homes_gross is the HB 2185 building's homes including the existing house (equal to homes for the ADU bills)",
         "likely_built_municipal_rule": "each county's five-year added homes from the bill's run, shared among its municipality county parts in proportion to their Fits homes for the same bill and setting, draw by draw, so parts add to the county in every draw (" + SHARED_LABEL + ")",
@@ -1189,9 +1207,16 @@ def write_bundle(base: Base, run: dict, alt: dict) -> None:
         "judgment": JUDGMENT, "flood": {c: base.flood[c] for c in sorted(base.flood)},
         "inputs": {"lot_base": {"file": str(base.l0_path.relative_to(ROOT)), "sha256": sha(base.l0_path)}, "group_d": base.reach["group_d"],
                    "flood": {"file": str(FLOOD.relative_to(ROOT)), "sha256": sha(FLOOD)}, "proxies": {"file": str(PROXY.relative_to(ROOT)), "sha256": sha(PROXY)}},
-        "bias": "Fits runs high where steps rest on judgment or proxy: flood is a share of land, historic review and protected land are judgment ranges, deed restrictions outside associations are not estimated, sewer capacity is not modelled, and every municipality is treated as zoned. The HB 2185 sewer share is taken over the block groups section 602(d) reaches (denser, older places, more often sewered); before D-391's revision it was the whole county's, which overstated the no-sewer share and so understated Fits; the 1990 fit itself is uncalibrated, direction unknown",
+        "bias": "Fits runs high where steps rest on judgment or proxy: flood is a share of land, historic review and protected land are judgment ranges, deed restrictions outside associations are not estimated, sewer capacity is not modelled, and every municipality is treated as zoned. The HB 2185 sewer share is taken over the block groups section 602(d) reaches (denser, older places, more often sewered); before the funnel's review revision it was the whole county's, which overstated the no-sewer share and so understated Fits; the 1990 fit itself is uncalibrated, direction unknown",
     }
     meta["likely_built_above_fits"] = lb_above
+    # freeze-5: the HB 2185 run's own county parts outside every 602(d) tier (its run file lists them) must be the
+    # funnel's not-reached parts under the run reading, where Unlocked, Fits and Likely built are 0
+    hb_run = json.loads((RUNS_DIR / "hb2185" / "run_42.json").read_text())
+    run_out = set(((hb_run.get("excluded_places") or {}).get("reach_population") or {}).get("excluded_county_subdivisions_by_tier", {}).get("2", []))
+    funnel_out = {p["geoid"] for p in base.parts if not rm[p["muni"]]["HB 2185"]["run"]["reached"]}
+    meta["hb2185_run_parts_outside_602d"] = {"run": len(run_out), "funnel": len(funnel_out), "same": run_out == funnel_out,
+                                             "only_in_run": sorted(run_out - funnel_out)[:20], "only_in_funnel": sorted(funnel_out - run_out)[:20]}
     psb = base.part_station_bins()
     meta["tod_blocks_dropped"] = base.tod_dropped_blocks()
     meta["tod_lot_bins"] = {"counties_with_station_area": len(psb), "fallback_to_urban_class": sum(1 for v in psb.values() if v["fallback"]), "min_blocks": TOD_MIN_BLOCKS}

@@ -22,6 +22,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import type { Economy } from "../lib/answers.ts";
 import { parseLevers } from "../lib/levers.ts";
+import { readLeversSync } from "./levers-read.ts";
 import type { Geo, PolicyId } from "../lib/workspace.ts";
 import { checkDoc, docCsvs, docHtml } from "../lib/outputs/doc.ts";
 import { chartImageFor, DOC_KINDS, f5Paths, generate, makeCtx, placePath, TRACKED_BILLS, type Bundles, type DocKind, type OutView } from "../lib/outputs/generate.ts";
@@ -36,7 +37,7 @@ let base: Omit<Bundles, "place"> | null = null;
 export function bundles(geo: Geo): Bundles {
   base ??= {
     ws: J("app/public/bundles/pa/workspace.json"), hist: J("app/public/bundles/pa/history.json"), ans: J("app/public/bundles/pa/answers.json"),
-    acc: J("app/public/bundles/accuracy.json"), lv: J("app/public/bundles/pa/levers.json"), bills: J("app/public/bundles/pa/bills.json"),
+    acc: J("app/public/bundles/accuracy.json"), lv: readLeversSync(join(ROOT, "app/public/bundles/pa/levers.json")) as never, bills: J("app/public/bundles/pa/bills.json"),
     stplace: J("app/public/bundles/pa/places/state/42.json"), lit: J("knowledge/econ-style/sources.json"), traps: J("knowledge/traps/catalog.json"),
     fiscal: J("app/public/bundles/pa/fiscal.json"), pair: J("app/public/bundles/pa/districts/draws.json"),
   };

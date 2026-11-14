@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const FISCAL_BUNDLES: { fips: string; abbr: string }[] = [
   { fips: "42", abbr: "pa" },
+  { fips: "33", abbr: "nh" }, // freeze-5 (D-404): New Hampshire from Census and ACS inputs
   { fips: "18", abbr: "in" },
   { fips: "20", abbr: "ks" },
 ];

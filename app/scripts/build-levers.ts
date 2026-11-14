@@ -20,8 +20,8 @@
  * Run:  node app/scripts/build-levers.ts [--outputs outputs]
  */
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseAnswers, type Economy } from "../lib/answers.ts";
 import { ALL_RUNS, F5_GRID, F5_HELD_OUT, GRID, HELD_OUT, OFFICIAL, ROOT, commandOf, runFile, type GridRun } from "./lever-grid.ts";
@@ -53,7 +53,7 @@ function f5ScenariosOf(id: string): string[] {
   if (id.startsWith("f5_parking_cap_")) return id.endsWith("_hb2185") ? ["missing_middle_benchmark", "parking_benchmark"] : ["parking_benchmark"];
   if (id.startsWith("f5_hearing_") || id.startsWith("f5_local_review_")) return ["adu_benchmark", "missing_middle_benchmark"];
   if (/^f5_reach_\d+_current$/.test(id) || id === "f5_reach_counties_example_current") return ["missing_middle_benchmark", "fee_benchmark", "parking_benchmark", "adu_benchmark"];
-  if (id.startsWith("f5_opt_")) return id.endsWith("_current") ? ["missing_middle_benchmark", "fee_benchmark", "parking_benchmark", "adu_benchmark"] : id.endsWith("_hb2185") ? ["missing_middle_benchmark"] : ["adu_all_types", "adu_benchmark"];
+  if (id.startsWith("f5_opt_")) return id.endsWith("_current") ? ["missing_middle_benchmark", "fee_benchmark", "parking_benchmark", "adu_benchmark"] : /_hb2185(sw)?$/.test(id) ? ["missing_middle_benchmark"] : ["adu_all_types", "adu_benchmark"];
   if (/_hb2185$/.test(id)) return ["missing_middle_benchmark"];
   if (id.startsWith("f5_tod_stops_")) return ["tod_benchmark"];
   if (id.startsWith("f5_fee_amount_")) return ["fee_benchmark"];
@@ -68,6 +68,7 @@ function officialOf(r: GridRun): string {
     if (r.id.endsWith("_hb2186")) return "official_hb2186";
     if (r.id.endsWith("_sb1346") || r.id.endsWith("_sb1346_detached")) return "official_sb1346";
     if (r.id.endsWith("_hb2185")) return "official_hb2185";
+    if (r.id.endsWith("_hb2185sw")) return "f5_reach_statewide_hb2185"; // freeze-5: the statewide what-if base
     return "official_current";
   }
   if (r.id.startsWith("adu_")) return "official_hb2186";
@@ -116,7 +117,9 @@ export function buildLevers(outputsDir: string, opts: { checkPublished?: boolean
       if (OWN_LINE.has(s)) {
         const state: LeverBlock["state"] = { added_by_year: {}, with_policy_by_year: {}, added_five_year: { typical: cite(r.id, `${sp}/increment_vs_baseline/five_year_total`) }, with_policy_five_year: {} };
         const counties: Record<string, LeverCite> = {};
-        (pointer(doc, `${sp}/counties`) as Json[]).forEach((c, i) => { counties[String(c.geoid)] = cite(r.id, `${sp}/counties/${i}/five_year_total`)!; });
+        const cs = pointer(doc, `${sp}/counties`) as Json[] | undefined;
+      if (!Array.isArray(cs)) throw new Error(`${r.id} ${s}: the run has no county list at ${sp}/counties`);
+      cs.forEach((c, i) => { counties[String(c.geoid)] = cite(r.id, `${sp}/counties/${i}/five_year_total`)!; });
         const districts: LeverBlock["districts"] = { house: {}, senate: {} };
         for (const [ch, side] of [["house", "lower"], ["senate", "upper"]] as const) ((doc.district_increments as Json)[side] as Json[]).forEach((d, i) => {
           const h = (d.homes_added_five_year as Json)?.[s] as { reached: boolean } | undefined;
@@ -138,7 +141,9 @@ export function buildLevers(outputsDir: string, opts: { checkPublished?: boolean
       const t = cite(r.id, `${sp}/increment_vs_baseline/five_year_total`);
       if (JSON.stringify(t?.q) !== JSON.stringify(state.added_five_year.typical?.q)) throw new Error(`${r.id} ${s}: typical economy differs from the main result`);
       const counties: Record<string, LeverCite> = {};
-      (pointer(doc, `${sp}/counties`) as Json[]).forEach((c, i) => { counties[String(c.geoid)] = cite(r.id, `${sp}/counties/${i}/five_year_total`)!; });
+      const cs = pointer(doc, `${sp}/counties`) as Json[] | undefined;
+      if (!Array.isArray(cs)) throw new Error(`${r.id} ${s}: the run has no county list at ${sp}/counties`);
+      cs.forEach((c, i) => { counties[String(c.geoid)] = cite(r.id, `${sp}/counties/${i}/five_year_total`)!; });
       const districts: LeverBlock["districts"] = { house: {}, senate: {} };
       for (const [ch, side] of [["house", "lower"], ["senate", "upper"]] as const) {
         ((doc.district_increments as Json)[side] as Json[]).forEach((d, i) => {
@@ -159,7 +164,7 @@ export function buildLevers(outputsDir: string, opts: { checkPublished?: boolean
     if (o === r.id) continue;
     const d = docs[r.id]!, od = docs[o]!;
     // leaving places out applies to every lot- and cost-based scenario of the run (its excluded_places.applies_to)
-    const own = new Set([...scenariosOf(r), ...(r.id === "adu_reach_out_noclock" || r.id.startsWith("f5_reach_") || r.id.startsWith("f5_opt_") ? ((d.excluded_places as Json).applies_to as string[]) : [])]);
+    const own = new Set([...scenariosOf(r), ...(r.id === "adu_reach_out_noclock" || r.id.startsWith("f5_reach_") || r.id.startsWith("f5_opt_") ? (((d.excluded_places as Json | undefined)?.applies_to as string[] | undefined) ?? []) : [])]);
     for (const s of (d.scenarios as Json[]).map((x) => String(x.scenario))) {
       if (own.has(s)) continue;
       const x = pointer(d, `${scenPtr(d, s)}/increment_vs_baseline/five_year_total`);
@@ -284,7 +289,17 @@ export function emulatorError(f: Pick<LeversFile, "runs" | "blocks" | "held_out"
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const i = process.argv.indexOf("--outputs");
   const doc = buildLevers(i > 0 ? process.argv[i + 1]! : join(ROOT, "outputs"));
-  writeFileSync(OUT, JSON.stringify(doc) + "\n");
+  // freeze-5 (R4: no committed file over 5 MB): the per-run blocks go in shards of at most about 4.5 MB
+  const shardDir = join(dirname(OUT), "levers_blocks");
+  rmSync(shardDir, { recursive: true, force: true });
+  mkdirSync(shardDir, { recursive: true });
+  const files: string[] = [];
+  let cur: Record<string, unknown> = {}, size = 0;
+  const flush = () => { if (!Object.keys(cur).length) return; const f = `levers_blocks/${String(files.length).padStart(2, "0")}.json`; writeFileSync(join(dirname(OUT), f), JSON.stringify({ blocks: cur }) + "\n"); files.push(f); cur = {}; size = 0; };
+  for (const [id, b] of Object.entries(doc.blocks)) { const n = JSON.stringify(b).length; if (size + n > 4_500_000) flush(); cur[id] = b; size += n; }
+  flush();
+  const { blocks: _blocks, ...head } = doc;
+  writeFileSync(OUT, JSON.stringify({ ...head, block_files: files }) + "\n");
   assertNoMaskedBundles(join(ROOT, "app", "public"), join(ROOT, "validation", "no_inspection.json"));
   console.log(`wrote app/public/bundles/pa/levers.json: ${Object.keys(doc.runs).length} runs; emulator ${Object.values(doc.emulator).map((e) => `${e.lever} max |error| P50 ${(e.max_abs_rel_error_state[1] * 100).toFixed(1)}%`).join(", ")}`);
 }

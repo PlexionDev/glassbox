@@ -41,7 +41,7 @@ export interface FiscalBundle {
 
 export const NA = "not available";
 /** The states with fiscal outputs (pipeline/fiscal.py runs): the rest read "not available". */
-export const FISCAL_STATES: Record<string, string> = { PA: "pa", IN: "in", KS: "ks" };
+export const FISCAL_STATES: Record<string, string> = { PA: "pa", NH: "nh", IN: "in", KS: "ks" }; // freeze-5: New Hampshire from Census and ACS inputs (D-404)
 
 /** Plain-words framing for a legislative staffer (template text, no figures, so nothing in it needs an anchor). */
 export const FISCAL_TEXT = {

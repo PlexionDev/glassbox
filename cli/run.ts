@@ -1494,6 +1494,7 @@ async function main(): Promise<void> {
   const reachParts: MunicipalPart[] = [];
   const reachCounty: CountyHomes = new Map();
   let optRows: ExcludedPlace[] = [];
+  let excludedPlaceRows: ExcludedPlace[] = []; // the --exclude-places rows, nested in HB 2185's 602(d) tiers (freeze-5)
   let optOut: Record<string, unknown> | undefined;
   let optFloor = 0;
   const optWeight = new Map<string, number>(); // D-388: opted-out municipality -> floor share it keeps
@@ -1561,12 +1562,13 @@ async function main(): Promise<void> {
       if (r?.units_1_detached == null || r.units_in_structure_total == null) throw new Error(`--exclude-places: ACS counts missing for ${g} in ${DATA}/acs5_place_housing.parquet`);
       return r;
     };
-    const reach = reformReach([...EXCLUDE.map(({ place, county }) => {
+    excludedPlaceRows = EXCLUDE.map(({ place, county }) => {
       if (county.slice(0, 2) !== stateFips) throw new Error(`--exclude-places: county ${county} is not in state ${stateFips}`);
       if (!contexts.some((c) => c.geoid === county)) throw new Error(`--exclude-places: county ${county} is not a county of this run`);
       const p = need(place), c = need(county);
       return { place, county, placeSfDetached: p.units_1_detached!, countySfDetached: c.units_1_detached!, placeHousingUnits: p.units_in_structure_total!, countyHousingUnits: c.units_in_structure_total! };
-    }), ...reachRows, ...optRows]);
+    });
+    const reach = reformReach([...excludedPlaceRows, ...reachRows, ...optRows]);
     for (const c of contexts) { const r = reach.get(c.geoid); if (r) c.reformReach = { lots: r.lots, units: r.units }; }
     // D-381: with a reach setting a county may list hundreds of county subdivisions, so their count is written instead.
     const placesOf = (ps: string[]) => (reachRows.length || optRows.length ? { places: ps.filter((x) => x.length === 7), county_subdivisions_excluded: ps.filter((x) => x.length === 10).length } : { places: ps });
@@ -1585,13 +1587,14 @@ async function main(): Promise<void> {
   // D-381 HB 2185 section 602(d) tiers for missing middle: r_k, the share of a county's lots in municipalities allowing
   // k homes or more (with any place exclusion nested); increment = MM(4) r4 + MM(3)(r3 - r4) + MM(2)(r2 - r3).
   if (F5_REACH === "hb2185") {
-    const placeRows: ExcludedPlace[] = [];
-    if (EXCLUDE.length) throw new Error("--reach-population hb2185: HB 2185's own run carries no place exclusion");
+    // freeze-5: a place exclusion (the reach-uncertain run leaves out Philadelphia and Pittsburgh) is nested in every tier:
+    // the places' own county parts are skipped by the tiers and the places counted once
+    const placeRows: ExcludedPlace[] = excludedPlaceRows;
     // freeze-5 (D-396 Minor 1, step 1): the opt-out rows nested in each tier: rows of towns the tier already leaves out
     // are dropped, the rest kept at their floor weight (optOutExclusions), so 4 stays inside 3 inside 2.
     const tierRows = new Map<2 | 3 | 4, ExcludedPlace[]>();
     const r = (k: 2 | 3 | 4) => {
-      const t = reachExclusions(reachParts, reachCounty, { hb2185Homes: k, districtShare: F5_DISTRICT_SHARE }, []);
+      const t = reachExclusions(reachParts, reachCounty, { hb2185Homes: k, districtShare: F5_DISTRICT_SHARE }, EXCLUDE.map((e) => e.place));
       tierRows.set(k, t);
       const out = new Set(t.map((e) => municipality(e.place)));
       return reformReach([...placeRows, ...t, ...optRows.filter((o) => !out.has(municipality(o.place)))]);
@@ -1608,10 +1611,14 @@ async function main(): Promise<void> {
       // can set them to 0; at a district share above 0 they are only partly out (the share kept is in the county figures)
       excluded_county_subdivisions_by_tier: Object.fromEntries(([4, 3, 2] as const).map((k) => [String(k), tierRows.get(k)!.map((e) => e.place)])),
       counties: Object.fromEntries(contexts.map((c, i) => [c.geoid, { lots_reached_4: Number(REACH_TIERS![i]![0]!.lots.toFixed(4)), lots_reached_3_or_more: Number(at(r3, c.geoid).toFixed(4)), lots_reached_2_or_more: Number(at(r2, c.geoid).toFixed(4)) }])) };
+    // an opt-out that takes no town (share 0) leaves no exclusion rows, so there is no earlier record to extend
     exclusionOut = optOut
-      ? { ...exclusionOut!, reach_population: reachOut, opt_out: optOut, places: [],
-        method: "D-381 and D-388 (freeze-5): HB 2185 section 602(d) tiers on missing middle, each tier with the opted-out towns nested in it (towns the tier already leaves out are not counted twice); the opt-out reaches every other scenario, as on any other run. " + String(exclusionOut!.method) }
-      : { reach_population: reachOut, places: [], counties: {}, applies_to: ["missing_middle_benchmark"], not_applied: {}, method: "D-381: HB 2185 section 602(d) tiers on missing middle only; every other scenario reaches statewide." };
+      ? { ...(exclusionOut ?? { places: [], counties: {}, applies_to: [] as string[], not_applied: EXCLUSION_NOT_APPLIED }), reach_population: reachOut, opt_out: optOut, places: [],
+        method: "D-381 and D-388 (freeze-5): HB 2185 section 602(d) tiers on missing middle, each tier with the opted-out towns nested in it (towns the tier already leaves out are not counted twice); the opt-out reaches every other scenario, as on any other run." + (exclusionOut ? " " + String(exclusionOut.method) : "") }
+      : EXCLUDE.length
+        // freeze-5: a place exclusion on the 602(d) reading reaches every scenario; the tiers nest it for missing middle
+        ? { ...exclusionOut!, reach_population: reachOut, method: "D-381 (freeze-5): HB 2185 section 602(d) tiers on missing middle with the excluded places nested in every tier; the place exclusion reaches every other scenario. " + String(exclusionOut!.method) }
+        : { reach_population: reachOut, places: [], counties: {}, applies_to: ["missing_middle_benchmark"], not_applied: {}, method: "D-381: HB 2185 section 602(d) tiers on missing middle only; every other scenario reaches statewide." };
   }
 
   // --- eligible lots and lot room (D-042, D-046): parcel counts where usable, else validated national estimates
@@ -2607,7 +2614,7 @@ async function main(): Promise<void> {
     };
     return {
       experiment: ECON.f.experiment, decision: ECON.f.decision, chosen: ECONOMY, framing: ECON.f.framing,
-      cycle_bias_disclosure: "The baseline ran high in the 2005–2009 bust and low in the 2010s expansion; see D-168.",
+      cycle_bias_disclosure: "The baseline ran high in the 2005 to 2009 bust and low in the 2010s expansion.",
       transformation: ECON.f.transformation, increments: ECON.f.increments,
       increment_reads_baseline: { adu_benchmark: false, missing_middle_benchmark: false, parking_benchmark: true, tod_benchmark: false, fee_benchmark: true, ...(feesLocal ? { fee_companion_documented_fees: true } : {}), ...(aduAll ? { adu_all_types: false } : {}) },
       downturn_stress_path: {
@@ -3542,7 +3549,7 @@ async function main(): Promise<void> {
   const id = runId.digest("hex").slice(0, 12);
 
   // The exclusion's scope, from the scenarios this run built (every one reads c.reformReach except EXCLUSION_NOT_APPLIED).
-  if (exclusionOut && (F5_REACH !== "hb2185" || optOut)) exclusionOut.applies_to = [adu, middle, parking, tod, fees, ...(feesLocal ? [feesLocal] : [])].map((r) => r.scenario)
+  if (exclusionOut && (F5_REACH !== "hb2185" || optOut || EXCLUDE.length)) exclusionOut.applies_to = [adu, middle, parking, tod, fees, ...(feesLocal ? [feesLocal] : [])].map((r) => r.scenario)
     .concat(...[[aduAll, "adu_all_types"], [lotSize, "min_lot_size_scenario"], [commercial, "commercial_by_right_scenario"], [lotCap, "lot_size_cap_scenario"],
       [clock, "approval_clock_scenario"], [stair, "single_stair_scenario"], [mfd, "manufactured_housing_scenario"], [officeConv, "office_conversion_scenario"]]
       .filter(([r]) => r).map(([, id]) => id as string))
@@ -3636,8 +3643,9 @@ async function main(): Promise<void> {
     const MMID = "missing_middle_benchmark";
     const tierSetup = REACH_TIERS && haveBlocks ? await (async () => {
       const basisCounties = new Set(reached.map((b) => b.county));
-      const all = reachExclusions(reachParts, reachCounty, { hb2185Homes: 2 }, []);
-      const rows = all.filter((r) => !basisCounties.has(r.county)).map((r) => ({ place: r.place, county: r.county }));
+      const all = reachExclusions(reachParts, reachCounty, { hb2185Homes: 2 }, EXCLUDE.map((e) => e.place));
+      // freeze-5: any --exclude-places place is out of every tier too (its blocks get no share)
+      const rows = [...EXCLUDE.map((e) => ({ place: e.place, county: e.county })), ...all.filter((r) => !basisCounties.has(r.county)).map((r) => ({ place: r.place, county: r.county }))];
       const sh = await placeSplitShares(DATA, [...rows, ...reached]);
       // freeze-5 (D-396 Minor 1, step 3): the opt-out against the tier exclusions plus the reached basis places; opt-out
       // rows inside towns outside every tier are dropped (those towns get no missing-middle share at all)
@@ -4384,7 +4392,7 @@ async function main(): Promise<void> {
   if (excluded.length) console.log(`Excluded ${excluded.length} geographies without a full permit record (listed in the JSON).`);
   console.log(`Eligible single-family lots by confidence: ${byConfidence} (high = county parcel counts; medium = rural/suburban national estimate, typical held-out error 3–4%; low = urban, rowhouse or dense core).`);
   console.log(`Economic conditions: ${ECONOMY}${ECON ? "" : " (default; --economy expansion or downturn to compare)"}. ${ECON?.f.framing ?? "Glassbox compares policies under a chosen economy (typical, expansion or downturn, built from historical periods); it does not forecast the housing cycle."}`);
-  console.log(`  The baseline ran high in the 2005–2009 bust and low in the 2010s expansion; see D-168.`);
+  console.log(`  The baseline ran high in the 2005 to 2009 bust and low in the 2010s expansion.`);
   if (ECONOMY === "downturn") console.log(`  Note: ${DOWNTURN_STRESS_LABEL} (ADU, missing-middle and TOD results, and lever blocks marked stress_path; D-173).`);
   console.log(`\nUnder current law, ${UNDER}, about ${fmtRange(baseline.state.total)} homes are likely to be permitted ${y0}–${y1},`);
   console.log(`compared with ${fmt(baseline.state.recentAnnualMean)} a year recently.`);

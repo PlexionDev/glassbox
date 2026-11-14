@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RECORD = "validation/regeneration_record.json"
 RUNS = "docs/generated/runs"
 BUNDLES = "app/public/bundles"
-TAG = "freeze-3.3"
+TAG = "freeze-5"  # D-405: the freeze-5 regeneration; the coordinator cuts the tag after review (pending until then)
 
 
 def _git(root: Path, *args: str) -> str | None:

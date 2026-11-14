@@ -20,7 +20,7 @@
         "current": [],
         "hb2186": ["--adu-headline", "all_types"],
         "sb1346": ["--exclude-places", "4260000:42101,4261000:42003", "--approval-clock", "pa_sb1346", "--adu-headline", "all_types"],
-        "hb2185": ["--set", "middle_max_units=4", "--middle-parking", "market"]
+        "hb2185": ["--set", "middle_max_units=4", "--reach-population", "hb2185", "--middle-parking", "market"]
       },
       "choices": [
         { "id": "hb2186", "kind": "bill", "label": "HB 2186 (House ADU bill)", "description": "One ADU per residential lot by right, in every municipality with zoning; covers Philadelphia and Pittsburgh (Title 53 reading). Detached and attached ADUs and conversions (Inglis; passed the House, in the Senate). Headline: all ADU types the bill allows, with detached ADUs and each other type shown as its own line.", "run": "hb2186", "bill": "hb2186", "scenario": "adu_all_types", "sensitivity": "adu", "separate_lines": ["adu_detached", "adu_garage_conversion", "adu_interior_conversion", "adu_attached_addition"], "sensitivity_basis": "This panel is the detached ADU benchmark's (one assumption pinned at a time); no panel is computed for the all-types total." },

@@ -24,7 +24,7 @@ import { modelHash, RECORD as GRID_RECORD, type GridRecord } from "./f5_grid_rec
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const REGEN_RECORD = join(ROOT, "validation/freeze5/run_record.json");
 /** Where the regeneration writes its runs (relative to the repository root). */
-export const RUN_DIRS = ["outputs/briefs/runs", "outputs/app-runs", "outputs/combos/runs", "outputs/combos/off"];
+export const RUN_DIRS = ["outputs/briefs/runs", "outputs/app-runs", "outputs/combos/runs", "outputs/combos/off", "outputs/hero_baselines", "outputs/funnel_geo/runs"];
 const sha = (p: string) => createHash("sha256").update(readFileSync(p)).digest("hex");
 
 function runFiles(dir: string): string[] {

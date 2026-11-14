@@ -342,10 +342,12 @@ def _numbers_sha(out: dict) -> str:
 # D-363: Pennsylvania's reform homes moved (the eligible-lot refit on the remaining parcel-truth rows), so its fiscal
 # amounts moved with them; the method is unchanged and Indiana's and Kansas's pins (whose fiscal runs did not change)
 # still hold. Pennsylvania re-pinned at the D-363 regeneration.
-OLD_NUMBERS_SHA = {
-    "42": "9e5ac7f3cf056f3127fc3ef1cbb471a20e46c97c45dc458514a9223b2a357a41",
-    "18": "a49feab281f14210f1f0ea04c1cd77d56c13389a1bb4412febf32c9c7cbe57b5",
-    "20": "77e930d804573a4edc74d1fa48ad095c99f4de548f61c8bcbfa875fa65ef9691",  # item 15 after D-396 and the bracket follow-up: Kansas rates recorded (was bda89351...)
+OLD_NUMBERS_SHA = {  # D-406 (freeze-5 regeneration): re-pinned; the budgets read the regenerated runs (HB 2185 on its 602(d)
+    # reading and Westmoreland's flood share in Pennsylvania; Indiana and Kansas now read the run their answer bundles show,
+    # where freeze-3.3's budget inputs still held the freeze-3 run's scenario figures). Was 9e5ac7f3..., a49feab2..., 77e930d8...
+    "42": "127de54e9e1ff9248e3fa7cae5ebb23c8b3fb1ba0a95d2a41de9d8c88ee393e9",
+    "18": "677939f5413f3fb0bbc1a87e2d356bb11be7615f31fc4b93548cfc432bd4db81",
+    "20": "2c230deb55f1c15242ef44dd51da74d6ce7903a498cc9256f2368657efaab42e",
 }
 
 
@@ -371,13 +373,13 @@ def test_existing_values_unchanged_by_gross_net(st):
 # D-361: the cautions (pipeline/fiscal.py CAUTIONS) and the assumption wording (pipeline/fiscal_assumptions.yaml) changed;
 # every calculated number is byte-identical. Pinned: every value that is not text, with its pointer, in
 # validation/fiscal/fiscal_<fips>.json as committed at c66453e4 (before the wording change).
-NUMBERS_SHA_C66453E4 = {  # Pennsylvania re-pinned at the D-363 regeneration (its homes moved; see OLD_NUMBERS_SHA)
+NUMBERS_SHA_C66453E4 = {  # D-406: re-pinned with OLD_NUMBERS_SHA at the freeze-5 regeneration  # Pennsylvania re-pinned at the D-363 regeneration (its homes moved; see OLD_NUMBERS_SHA)
     # D-402 (after D-396): Pennsylvania gains the district blocks and the documented-fee scenario (every earlier number
     # unchanged, checked against the committed file before the rebuild: was 5050ec33...); Kansas gains its published
     # sales and income tax rates (item 15: was d12dbd82...)
-    "42": "ac87d5ce350f8f7a720594cec2705e70fee2840b0b9bccbc0faed303eb0b55e3",  # district blocks in their own files (validation/fiscal/districts_42)
-    "18": "a2262c39868ba5c396cbb8b8bd22d273084e282d594561623702bf5ad3ba3910",
-    "20": "72be821e065ef7164a785b16d4323a0785d7cdb1c10808469f30c40b975d52ed",  # Kansas income tax by both brackets (after D-402; was 4601c921...)
+    "42": "3f95f89afe5c218df555dba94a97a4d64282dbccb3b15fb160e28294d160c008",  # district blocks in their own files (validation/fiscal/districts_42)
+    "18": "7b93b11fb51744b6be9d4b059e6343d9530b52b00095e66a3590bd085a896e9f",
+    "20": "8c1d9c85f74802525ad1366b8eb0f1e4527c43d970f237ca1244f7209d34cf65",  # Kansas income tax by both brackets (after D-402; was 4601c921...)
 }
 
 

@@ -82,7 +82,7 @@
   },
   "command": "make setup && make data-live && node cli/run.ts --state 33",
   "panel_flags": "[[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"33\"],[\"without-placements-line\",false]]",
-  "model_code_sha256": "0cee953560435be1",
+  "model_code_sha256": "641528e1316813cf",
   "assumptions_versions": [
    "baseline-v1",
    "benchmarks-v0",
@@ -278,7 +278,7 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "8640cd9a96b2",
+ "run_id": "03a33854dbee",
  "scenarios": [
   {
    "increment_vs_baseline": {
@@ -378,7 +378,7 @@
     "p50": 26633
    }
   ],
-  "cache": "outputs/cache/sensitivity_33_914b66ba3a34f1f5.json",
+  "cache": "outputs/cache/sensitivity_33_d99bad788ece1daa.json",
   "computed_for": "[[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"33\"],[\"without-placements-line\",false]]"
  },
  "state_fips": "33",
@@ -412,8 +412,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 6625854,
-  "full_run_sha256": "7828967c52ac943c4d99fa75725bc7797f2d9fbcb1e1ca8d577a849ffb155ad2",
+  "full_run_bytes": 6628007,
+  "full_run_sha256": "127ffb1929083b4368e5089fc84d1226a8bfdfc845285c2ac6209e208974f387",
   "remake": "make briefs-runs"
  }
 }

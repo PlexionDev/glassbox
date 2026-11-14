@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { readLeversSync } from "../../app/scripts/levers-read.ts";
 import { dataGrade, parseAnswers, type DisplayRules } from "../../app/lib/answers.ts";
 import {
   APPROVAL_NOTE, LENS_READS, MEDIANS_NOTE, MIDDLE_SHORT, MIDDLE_WHY_NOTE, OUTSIDE_RANGE, REACH_SHORT, TEARDOWN_NOTE, TOD_NOTE, TOD_SHORT, UNIFORM_NOTE,
@@ -98,9 +99,9 @@ test("lower estimates and bust-window coverage come from the checked figures fil
 });
 
 test("levers: homes per lot says 4 to 6 barely move the result (true of the stored runs); cost levers name the California fit", () => {
-  const lv = read("app/public/bundles/pa/levers.json");
+  const lv = readLeversSync(join(ROOT, "app/public/bundles/pa/levers.json")) as any;
   const p50 = (run: string) => lv.blocks[run].missing_middle_benchmark.state.added_five_year.typical.q[1] as number;
-  for (const set of [["mm_u4_required", "mm_u5_required", "official_current"], ["official_hb2185", "mm_u5_market", "mm_u6_market"]]) {
+  for (const set of [["mm_u4_required", "mm_u5_required", "official_current"], ["f5_reach_statewide_hb2185", "mm_u5_market", "mm_u6_market"]]) {
     const v = set.map(p50);
     assert.ok((Math.max(...v) - Math.min(...v)) / Math.max(...v) < 0.01, set.join());
   }

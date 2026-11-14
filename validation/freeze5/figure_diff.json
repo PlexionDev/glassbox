@@ -1,0 +1,197 @@
+{
+ "decision": "D-405",
+ "what": "every published number changed from the freeze-3.3 tag, with its reason (tools/f5_figure_diff.py)",
+ "before": "freeze-3.3",
+ "before_commit": "381080cc8435da3ae4f4cb32173cffeabdf0572b",
+ "summary": [
+  {
+   "reason": "combos",
+   "decision_rows": "D-367, D-405, D-406",
+   "why": "Combined bills rebuilt (HB 2185 on its 602(d) tiers)",
+   "numbers_changed": 0,
+   "files": 1,
+   "files_added": 1,
+   "files_removed": 0
+  },
+  {
+   "reason": "f5_fiscal_district_files",
+   "decision_rows": "D-402",
+   "why": "District public budgets, one file per scenario",
+   "numbers_changed": 0,
+   "files": 10,
+   "files_added": 10,
+   "files_removed": 0
+  },
+  {
+   "reason": "f5_funnel_files",
+   "decision_rows": "D-391, D-405, D-406",
+   "why": "Funnel bundle (Unlocked, Fits, Likely built) added by lane U/F",
+   "numbers_changed": 0,
+   "files": 2894,
+   "files_added": 2894,
+   "files_removed": 0
+  },
+  {
+   "reason": "f5_lens_files",
+   "decision_rows": "D-397",
+   "why": "Five Lenses bundle added by lane L",
+   "numbers_changed": 0,
+   "files": 2894,
+   "files_added": 2894,
+   "files_removed": 0
+  },
+  {
+   "reason": "f5_lever_shards",
+   "decision_rows": "D-387, D-406",
+   "why": "The F5 lever file's per-run blocks, in shards under 5 MB",
+   "numbers_changed": 0,
+   "files": 7,
+   "files_added": 7,
+   "files_removed": 0
+  },
+  {
+   "reason": "f5_nh_fiscal",
+   "decision_rows": "D-404, D-406",
+   "why": "New Hampshire public budgets from Census and ACS inputs",
+   "numbers_changed": 0,
+   "files": 1,
+   "files_added": 1,
+   "files_removed": 0
+  },
+  {
+   "reason": "f5_pencils_files",
+   "decision_rows": "D-389, D-401, D-403",
+   "why": "Pencils observed-measure bundles added (Pennsylvania and New Hampshire)",
+   "numbers_changed": 0,
+   "files": 3394,
+   "files_added": 3394,
+   "files_removed": 0
+  },
+  {
+   "reason": "fiscal_in_ks",
+   "decision_rows": "D-402, D-406",
+   "why": "Indiana and Kansas budgets read the run their answers show",
+   "numbers_changed": 14045,
+   "files": 2,
+   "files_added": 0,
+   "files_removed": 0
+  },
+  {
+   "reason": "fiscal_pa",
+   "decision_rows": "D-402, D-405, D-406",
+   "why": "Pennsylvania budgets on the regenerated runs (Westmoreland flood share, HB 2185)",
+   "numbers_changed": 11662,
+   "files": 1,
+   "files_added": 0,
+   "files_removed": 0
+  },
+  {
+   "reason": "hb2185_602d",
+   "decision_rows": "D-405, D-406",
+   "why": "HB 2185 runs on its section 602(d) reading",
+   "numbers_changed": 15917,
+   "files": 4,
+   "files_added": 0,
+   "files_removed": 0
+  },
+  {
+   "reason": "hb2185_answer",
+   "decision_rows": "D-405, D-406",
+   "why": "HB 2185 runs on its section 602(d) reading (answer choice 2 is HB 2185)",
+   "numbers_changed": 233,
+   "files": 1,
+   "files_added": 0,
+   "files_removed": 0
+  },
+  {
+   "reason": "hb2185_files",
+   "decision_rows": "D-405, D-406",
+   "why": "HB 2185 runs on its section 602(d) reading",
+   "numbers_changed": 623,
+   "files": 3,
+   "files_added": 0,
+   "files_removed": 0
+  },
+  {
+   "reason": "ks_law_rows",
+   "decision_rows": "D-375",
+   "why": "Kansas law rows restructured: HB 2088's 60-day clock added, both acts' clocks together, and what SB 418's 30-day clock adds (D-375; New Sec. 2 dropped at its second review)",
+   "numbers_changed": 9,
+   "files": 1,
+   "files_added": 0,
+   "files_removed": 0
+  },
+  {
+   "reason": "ks_lot_size_cap",
+   "decision_rows": "D-380, D-375",
+   "why": "Kansas SB 418 lot-size cap effect on the nested lot-share draws (D-380; the panel was built before D-380 merged)",
+   "numbers_changed": 2,
+   "files": 1,
+   "files_added": 0,
+   "files_removed": 0
+  },
+  {
+   "reason": "levers",
+   "decision_rows": "D-387, D-400, D-405, D-406",
+   "why": "Lever file rebuilt on the 265-run F5 grid",
+   "numbers_changed": 49930,
+   "files": 1,
+   "files_added": 0,
+   "files_removed": 0
+  },
+  {
+   "reason": "pa_bundles",
+   "decision_rows": "D-405 (E-195), D-406",
+   "why": "Pennsylvania bundles regenerated (Westmoreland's flood share)",
+   "numbers_changed": 1768,
+   "files": 3,
+   "files_added": 0,
+   "files_removed": 0
+  },
+  {
+   "reason": "pa_runs",
+   "decision_rows": "D-405 (E-195), D-406",
+   "why": "Pennsylvania runs regenerated (Westmoreland's flood share moves statewide sums)",
+   "numbers_changed": 910,
+   "files": 6,
+   "files_added": 0,
+   "files_removed": 0
+  },
+  {
+   "reason": "pin_panel",
+   "decision_rows": "D-380, D-406",
+   "why": "Lever pin panel: nested lot shares pinned together",
+   "numbers_changed": 80,
+   "files": 1,
+   "files_added": 0,
+   "files_removed": 0
+  },
+  {
+   "reason": "westmoreland",
+   "decision_rows": "D-405 (E-195)",
+   "why": "Westmoreland's flood share over its land",
+   "numbers_changed": 130,
+   "files": 1,
+   "files_added": 0,
+   "files_removed": 0
+  },
+  {
+   "reason": "westmoreland_hero",
+   "decision_rows": "D-405 (E-195)",
+   "why": "Westmoreland's flood share over its land (row 64 is 42129)",
+   "numbers_changed": 12,
+   "files": 1,
+   "files_added": 0,
+   "files_removed": 0
+  }
+ ],
+ "no_recorded_reason": [],
+ "changes": {
+  "files": [
+   "figure_diff_changes_00.json",
+   "figure_diff_changes_01.json",
+   "figure_diff_changes_02.json"
+  ],
+  "rows": 95321
+ }
+}

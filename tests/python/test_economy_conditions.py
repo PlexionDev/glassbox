@@ -57,7 +57,7 @@ def test_framing_sentence_is_the_same_everywhere():
     assert card["text"] == f
     for doc in ("docs/MODEL_AND_ASSUMPTIONS.md", "CLAUDE.md"):
         assert f in (ROOT / doc).read_text(), doc
-    disclosure = "The baseline ran high in the 2005–2009 bust and low in the 2010s expansion; see D-168."
+    disclosure = "The baseline ran high in the 2005 to 2009 bust and low in the 2010s expansion."
     assert disclosure in card["cycle_bias_disclosure"] and disclosure in (ROOT / "docs/MODEL_AND_ASSUMPTIONS.md").read_text()
 
 

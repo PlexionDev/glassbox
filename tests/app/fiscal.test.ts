@@ -45,7 +45,7 @@ test("each fiscal bundle is current, records its source checksum, and keeps ever
     assert.deepEqual(b.cautions, src.cautions);
     assert.deepEqual(b.scenarios, src.scenarios);
   }
-  assert.deepEqual(Object.keys(FISCAL_STATES).sort(), ["IN", "KS", "PA"]);
+  assert.deepEqual(Object.keys(FISCAL_STATES).sort(), ["IN", "KS", "NH", "PA"]); // D-406: New Hampshire added
 });
 
 test("every figure the panel shows reads back from the bundle and from validation/fiscal at the same pointer", () => {
@@ -237,7 +237,9 @@ test("the sign table: each local net in both stored readings, and the flip named
   // stored values: the county net is wholly positive in the default reading and wholly negative in the gross reading
   const county = rows.find((r) => r.level === "county")!;
   assert.equal(county.defSign, "positive"); assert.equal(county.grossSign, "negative"); assert.ok(county.flips);
-  assert.match(signSentence(rows), /sign changes with the share for county government and municipalities/);
+  // D-406: on HB 2185's 602(d) reading the municipal net's default range crosses zero, so only the county flips outright
+  assert.match(signSentence(rows), /sign changes with the share for county government:/);
+  assert.match(signSentence(rows), /For municipalities, the net's range crosses zero in the default reading/);
   // current law counts every home in full: no sign table, and a sentence that says why
   const cur = fiscalView(b, "current", { kind: "state", id: null }, "Pennsylvania") as FiscalView;
   assert.deepEqual(signRows(cur), []);

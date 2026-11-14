@@ -487,20 +487,20 @@ if __name__ == "__main__":  # the checks fixture runs this file in its own proce
 
 @needs_inputs
 def test_likely_built_not_above_fits_added_except_the_labelled_hb2185_areas(checks):
-    """Likely built <= Fits added homes in every county draw (bills and missing middle). Expected exceptions until the
-    HB 2185 run uses the bill's section 602(d) reach (freeze-5): Forest County, labelled. TOD has no county draws in the
-    run's dump; its areas above Fits by P50 are labelled (the benchmark builds on all station-area homes)."""
+    """Likely built <= Fits added homes in every county draw (bills and missing middle). Since freeze-5 (D-406) the HB 2185
+    run uses the bill's section 602(d) reach, so no HB 2185 area is above Fits; the TOD benchmark's county draws are in
+    the run's dump, and its counties above Fits in some draws are labelled (the benchmark builds on all station-area
+    homes, row houses and apartments included)."""
     bad = checks.get("LB likely built above Fits added (county draws)", [])
     print(f"Likely built above Fits added: {bad}")
-    assert all(x.startswith("county 42053 hb2185") for x in bad), bad
+    assert all(" tod " in f" {x} " for x in bad), bad
     meta = json.loads((ROOT / "outputs/funnel_geo/funnel_geo_meta.json").read_text())
     for x in meta["likely_built_above_fits"]:
         kind, aid, bill = x.split()
         doc = json.loads((ROOT / f"app/public/bundles/pa/funnel_geo/{kind}/{aid}.json").read_text())
         src = doc["bills"][bill]["settings"]["official"]["likely_built"]["source"]
         assert "capped at the homes that fit" in src or "capped at the homes that fit, draw by draw" in src
-        if bill == "hb2185":
-            assert "freeze-5 runs HB 2185 with its 602(d) reach" in src
+        assert bill != "hb2185", x
         if bill == "tod":
             assert "the TOD benchmark adds homes over all station-area homes" in src
 
@@ -535,7 +535,9 @@ def test_adu_width_does_not_move_county_medians():
         new, before = json.loads(f.read_text()), old(f"county/{f.name}")
         for b in ("hb2186", "sb1346", "hb2185"):
             for key in ("lots", "homes"):
-                assert new["bills"][b]["settings"]["official"]["fits"][key]["p50"] == before["bills"][b]["settings"]["official"]["fits"][key]["p50"], (f.name, b, key)
+                # D-406: the funnel reads the run's unrounded eligible lots (the run's eligibility dump), so a county
+                # median can differ from the rounded-lot bundle by one lot; any larger move fails
+                assert abs(new["bills"][b]["settings"]["official"]["fits"][key]["p50"] - before["bills"][b]["settings"]["official"]["fits"][key]["p50"]) <= 1, (f.name, b, key)
     new, before = json.loads((d / "state/42.json").read_text()), old("state/42.json")
     for b in ("hb2186", "sb1346"):
         a, c = new["bills"][b]["settings"]["official"]["fits"]["lots"], before["bills"][b]["settings"]["official"]["fits"]["lots"]

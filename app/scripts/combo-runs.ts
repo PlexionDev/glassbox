@@ -54,7 +54,7 @@ async function main() {
         ...(t.dump ? ["--ledger-dump", dumpDir(out, t.run)] : [])];
       if (t.dump) rmSync(dumpDir(out, t.run), { recursive: true, force: true }); // never keep a dump from another run
       const t0 = Date.now();
-      const code = await new Promise<number>((res) => { const p = spawn(process.execPath, args, { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] }); p.on("close", (c) => res(c ?? 1)); });
+      const code = await new Promise<number>((res) => { const p = spawn(process.execPath, args, { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"], env: { ...process.env, GLASSBOX_GRID_KEY: COMBO_RUNS[t.run]! } }); p.on("close", (c) => res(c ?? 1)); });
       console.log(`${t.run}${t.dump ? " (with dump)" : ""}: ${code === 0 ? "done" : `failed (${code})`} in ${Math.round((Date.now() - t0) / 1000)} s`);
       if (code !== 0) process.exitCode = 1;
       else if (t.dump) stampDump(out, t.run);

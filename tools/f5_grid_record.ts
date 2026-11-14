@@ -8,8 +8,8 @@
  *         --rebuild --out <dir> [--only <id,...>] [--jobs n]: makes the runs again with lever-grid.ts at this checkout
  *         (same flags, GLASSBOX_GRID_KEY, the per-draw dumps on) and compares each run file's SHA-256 with the record;
  *         writes the result under rebuilt in the record and exits 1 on any mismatch.
- *         --check-only [--runs <dir>] (default outputs/levers_f5, where the grid is kept until the freeze-5 regeneration
- *         moves it to outputs/levers): the release check: every recorded run present and equal to
+ *         --check-only [--runs <dir>] (default outputs, the grid in outputs/levers since the freeze-5 regeneration, D-405):
+ *         the release check: every recorded run present and equal to
  *         its recorded SHA-256; fails, never skips, when one is absent.
  * Why:    The run files are git-ignored (12 GB with their per-draw dumps), so the F5 lever file, the full-run checks
  *         (tools/d387-checks.ts) and the lens bundle can only be trusted if the grid can be made again byte for byte.
@@ -68,7 +68,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     });
     const hashes = [...new Set(runs.map((r) => r.model_code_sha256))];
     if (hashes.length !== 1) throw new Error(`the grid carries more than one model code hash: ${hashes.join(", ")}`);
-    const rec: GridRecord = { what: "the F5 lever grid (app/scripts/lever-grid.ts ALL_RUNS and CHECK_RUNS) at one model code hash: each run's command and the SHA-256 of its run file; rebuilt with tools/f5_grid_record.ts --rebuild", decision: "D-396",
+    const rec: GridRecord = { what: "the F5 lever grid (app/scripts/lever-grid.ts ALL_RUNS and CHECK_RUNS) at one model code hash: each run's command and the SHA-256 of its run file; rebuilt with tools/f5_grid_record.ts --rebuild, with no Pennsylvania sensitivity panel in outputs/cache (the live path reads the cache only, and the grid was made without one; D-406)", decision: "D-396",
       model_code_sha256: hashes[0]!, commit, data_dir: values["data-dir"]!, runs };
     writeFileSync(RECORD, JSON.stringify(rec, null, 1) + "\n");
     console.log(`grid record: ${runs.length} runs, model code ${hashes[0]}`);
@@ -86,7 +86,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (mismatches.length) process.exit(1);
   } else if (values["check-only"]) {
     const rec = JSON.parse(readFileSync(RECORD, "utf8")) as GridRecord;
-    const bad = check(resolve(values.runs ?? join(ROOT, "outputs", "levers_f5")), rec);
+    const bad = check(resolve(values.runs ?? join(ROOT, "outputs")), rec);
     console.log(bad.length ? `grid check: ${bad.length} of ${rec.runs.length} fail: ${bad.slice(0, 10).join("; ")}` : `grid check: ${rec.runs.length} runs equal their record`);
     if (bad.length) process.exit(1);
   } else throw new Error("--record, --rebuild or --check-only");

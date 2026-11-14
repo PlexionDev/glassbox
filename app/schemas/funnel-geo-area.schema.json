@@ -185,6 +185,25 @@
             }
           }
         },
+        "homes_per_station_lot": {
+          "type": "object",
+          "description": "TOD only (freeze-5): homes at 4 stories on the area's typical (weighted median) station lot of at least 0.115 acre, and the average used for the totals (Fits homes over Fits lots at P50), as numbers so documents can anchor them.",
+          "required": [
+            "typical",
+            "average"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "typical": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "average": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
         "unlocked": {
           "$ref": "#/$defs/lots_homes"
         },

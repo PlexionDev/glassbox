@@ -19,6 +19,9 @@ def _tree(tmp_path: Path) -> Path:
     for f in FILES:
         (tmp_path / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / f, tmp_path / f)
+    shards = ROOT / "app/public/bundles/pa/levers_blocks"  # freeze-5: the lever file's block shards (R4)
+    if shards.is_dir():
+        shutil.copytree(shards, tmp_path / "app/public/bundles/pa/levers_blocks")
     return tmp_path
 
 

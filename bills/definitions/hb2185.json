@@ -31,10 +31,11 @@
       "middle_max_units": 4
     },
     "flags": {
+      "reach-population": "hb2185",
       "middle-parking": "market"
     },
-    "command": "node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market",
-    "note": "HB 2185 runs as the missing-middle benchmark capped at four homes per building (--set middle_max_units=4; the benchmark allows up to six), with parking minimums removed (--middle-parking market). The bill's population and density thresholds — duplexes from 5,000 residents, triplexes from 10,000, quadplexes from 20,000 (or denser zoning districts) — have no model parameter, so the run applies the bill in every municipality and overstates it in small, sparse ones."
+    "command": "node cli/run.ts --state 42 --set middle_max_units=4 --reach-population hb2185 --middle-parking market",
+    "note": "HB 2185 runs as the missing-middle benchmark capped at four homes per building (--set middle_max_units=4; the benchmark allows up to six), with parking minimums removed (--middle-parking market), on its own section 602(d) reach (--reach-population hb2185, freeze-5): duplexes from 5,000 residents, triplexes from 10,000 and quadplexes from 20,000, or a density above 300, 400 or 500 residents per square mile, read by whole municipality from 2020 census population and Census land area. A zoning district denser than its municipality is not seen, so the run reads low where such districts exist (shown as a sensitivity up to half of the excluded lots)."
   },
   "clauses": [
     {
@@ -222,8 +223,10 @@
         }
       },
       "model": {
-        "kind": "not_modeled",
-        "reason": "The model is county-level with no municipal population or density parameter; the run applies the bill everywhere, so it overstates the bill in small towns. Follow-up: Census county-subdivision population and land area (bulk files, no key) for Pennsylvania townships and boroughs."
+        "kind": "flag",
+        "flag": "reach-population",
+        "value": "hb2185",
+        "note": "Section 602(d)'s three tiers by whole municipality (cli/run.ts, model/src/exclusions.ts reachExclusions with 2020 census population and Census land area): missing middle reaches each county's lots in municipalities that allow 4, 3 or 2 homes, at that many homes per building. The bill's official run from freeze-5."
       }
     },
     {
@@ -252,8 +255,12 @@
         }
       },
       "model": {
-        "kind": "not_modeled",
-        "reason": "No municipal population or density parameter (see threshold_duplex)."
+        "kind": "structural",
+        "model_element": {
+          "file": "cli/run.ts",
+          "contains": "D-381 HB 2185 section 602(d) tiers for missing middle"
+        },
+        "note": "Applied with the duplex threshold as one setting (--reach-population hb2185), one tier per homes allowed."
       }
     },
     {
@@ -282,8 +289,12 @@
         }
       },
       "model": {
-        "kind": "not_modeled",
-        "reason": "No municipal population or density parameter; the run lets the project size (mm_units_per_project, capped at 4) apply in every municipality."
+        "kind": "structural",
+        "model_element": {
+          "file": "cli/run.ts",
+          "contains": "D-381 HB 2185 section 602(d) tiers for missing middle"
+        },
+        "note": "Applied with the duplex threshold as one setting (--reach-population hb2185), one tier per homes allowed."
       }
     },
     {
@@ -543,11 +554,11 @@
   ],
   "summary": {
     "clauses": 21,
-    "encoded": 9,
+    "encoded": 12,
     "set": 1,
     "default": 1,
-    "structural": 6,
-    "flag": 1,
-    "not_modeled": 12
+    "structural": 8,
+    "flag": 2,
+    "not_modeled": 9
   }
 }

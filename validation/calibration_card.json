@@ -44,11 +44,11 @@
  ],
  "economy_conditions": {
   "text": "Glassbox compares policies under a chosen economy (typical, expansion or downturn, built from historical periods); it does not forecast the housing cycle.",
-  "cycle_bias_disclosure": "The baseline ran high in the 2005–2009 bust and low in the 2010s expansion; see D-168.",
+  "cycle_bias_disclosure": "The baseline ran high in the 2005 to 2009 bust and low in the 2010s expansion.",
   "conditions": {
    "typical": "today's production baseline, unchanged",
    "expansion": "the baseline carried through its held-out errors from the 2010–2019 start years (median shift by county type rural +0.164, suburban +0.248, urban +0.260); there is no expansion stress path, so ADU, missing-middle and TOD increments equal typical's",
-   "downturn": "the same from the 2005–2009 bust start years (rural −0.558, suburban −0.669, urban −0.525); downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship, for the ADU, missing-middle and TOD increments (E-135, D-173)"
+   "downturn": "the same from the 2005 to 2009 bust start years (rural −0.558, suburban −0.669, urban −0.525); downturn includes the recession stress path (E-043), a stress assumption, not a fitted relationship, for the ADU, missing-middle and TOD increments (E-135, D-173)"
   },
   "check": {
    "what": "county 80% ranges under each condition, leave-one-state-out on the back-test rows of that phase (tuning data; a check of the pooling, not an independent test)",

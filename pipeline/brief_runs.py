@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shlex
 import shutil
 import subprocess
@@ -133,8 +134,21 @@ def lever_pins(state: str, jobs: int) -> dict:
     for block, (flag, variant, params_file) in LEVER_FLAGS.items():
         params = yaml.safe_load((ROOT / params_file).read_text())["parameters"]
         tasks.append((block, None, None, None))
+        # D-380: the lot-size cap's shares of lots at or above 6,000, 10,000 and 20,000 sq ft are drawn together from one
+        # quantile per draw so they stay nested; pinning one alone breaks the nesting (cli/run.ts refuses it), so each
+        # density class's three shares are pinned together at the same percentile (freeze-5, D-405)
+        nested = {}
         for p in params:
-            if p["distribution"]["type"] == "fixed":
+            m = re.fullmatch(r"lsc_share_ge_(\d+)_(rural|suburban|urban)", p["id"])
+            if m:
+                nested.setdefault(m.group(2), []).append(p)
+        for cls, ps in sorted(nested.items()):
+            grp = {"id": f"lsc_share_ge_all_{cls}", "label": f"Share of lots of at least 6,000 sq ft, {cls} counties (with the 10,000 and 20,000 sq ft shares at the same percentile, so they stay nested)",
+                   "evidence": ps[0]["evidence"], "pins": ps}
+            for side, u in (("low", 0.1), ("high", 0.9)):
+                tasks.append((block, grp, side, {q["id"]: quantile(q["distribution"], u) for q in ps}))
+        for p in params:
+            if p["distribution"]["type"] == "fixed" or re.fullmatch(r"lsc_share_ge_\d+_(rural|suburban|urban)", p["id"]):
                 continue
             lo, hi = quantile(p["distribution"], 0.1), quantile(p["distribution"], 0.9)
             tasks += [(block, p, "low", lo), (block, p, "high", hi)]
@@ -146,7 +160,8 @@ def lever_pins(state: str, jobs: int) -> dict:
         out = FULL_DIR / "pins" / block / key
         extra = ["--draws", str(PIN_DRAWS), "--sensitivity", "skip"]
         if p is not None:
-            extra += ["--set", f"{p['id']}={value:.6g}"]
+            for k, v in (value.items() if isinstance(value, dict) else [(p["id"], value)]):
+                extra += ["--set", f"{k}={v:.6g}"]
         run = node_run(state, [flag, variant], out, extra)
         pointer, stat = lever_headline(block)
         result = {"run_id": run["run_id"], "command": run["reproduce"]["command"], "value": get(run, pointer)[stat]}
@@ -166,7 +181,11 @@ def lever_pins(state: str, jobs: int) -> dict:
             lv["reference"] = result
             continue
         row = lv["pins"].setdefault(p["id"], {"id": p["id"], "label": p["label"], "evidence": p["evidence"]})
-        row[f"{side}_value"] = float(f"{value:.6g}")
+        if isinstance(value, dict):  # the nested lot shares: the 6,000 sq ft share stands for the group; all three recorded
+            row[f"{side}_value"] = float(f"{next(v for k, v in value.items() if '_6000_' in k):.6g}")
+            row[f"{side}_values"] = {k: float(f"{v:.6g}") for k, v in value.items()}
+        else:
+            row[f"{side}_value"] = float(f"{value:.6g}")
         row[f"result_at_{side}"] = result["value"]
         row[f"run_id_{side}"] = result["run_id"]
     for lv in levers.values():
