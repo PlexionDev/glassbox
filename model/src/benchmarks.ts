@@ -700,7 +700,7 @@ export function runMissingMiddleBenchmark(args: {
   /** D-381 lever reach_population at the HB 2185 setting: per county, the tiers of section 602(d) as (homes allowed,
    *  share of the county's lots in that tier); replaces the single maxUnits run and c.reformReach for this scenario. */
   reachTiers?: { maxUnits: number; lots: number }[][];
-}): ScenarioResult & { grossCountyTotalDraws: Float64Array[]; grossNetOfSubstitutionCountyTotalDraws: Float64Array[]; countyYearDraws: Float64Array[][]; storyHeightUsedShare?: number } {
+}): ScenarioResult & { grossCountyTotalDraws: Float64Array[]; grossNetOfSubstitutionCountyTotalDraws: Float64Array[]; countyYearDraws: Float64Array[][]; storyHeightUsedShare?: number; tierFirstYearDraws?: Float64Array[][] } {
   const { counties, reference, treasury10y, years, draws: D, params } = args;
   const rate = get(params, "mm_portland_rate_per_1000");
   const units = get(params, "mm_units_per_project");
@@ -748,6 +748,9 @@ export function runMissingMiddleBenchmark(args: {
   // fitted on actual permits, so a with-reform total adds projects × u × (1 − substitution) = increment × u ÷ (u − 1).
   const grossNetSubCountyTotal = counties.map(() => new Float64Array(D));
   let heightUsed = 0, heightCells = 0;
+  // freeze-5: with the 602(d) tiers, each tier's first-year increment per county and draw (read by the combined-bills lot
+  // ledger, cli/bill-package.ts, to give each tier its own rate per lot); changes no figure.
+  const tierFirstYear: Float64Array[][] | undefined = args.reachTiers ? counties.map(() => []) : undefined;
   const countyYear = counties.map((c, ci) => {
     const yd = years.map(() => new Float64Array(D));
     // D-381: HB 2185 section 602(d) tiers (homes allowed, share of lots); otherwise one tier, the run's own.
@@ -796,6 +799,7 @@ export function runMissingMiddleBenchmark(args: {
         }
         const inc = adoptionIncrement(ai, years.length);
         for (let h = 0; h < years.length; h++) yd[h]![d] = ti === 0 ? inc[h]! : yd[h]![d]! + inc[h]!;
+        if (tierFirstYear) (tierFirstYear[ci]![ti] ??= new Float64Array(D))[d] = inc[0]!;
         const net = inc.reduce((a, b) => a + b, 0);
         gross += uEff > 1 && subst[d]! < 1 ? (net * uEff) / ((uEff - 1) * (1 - subst[d]!)) : 0;
         grossNetSub += uEff > 1 ? (net * uEff) / (uEff - 1) : 0;
@@ -805,7 +809,7 @@ export function runMissingMiddleBenchmark(args: {
     }
     return yd;
   });
-  return { ...summarize("missing_middle_benchmark", years, counties, countyYear, D), grossCountyTotalDraws: grossCountyTotal, grossNetOfSubstitutionCountyTotalDraws: grossNetSubCountyTotal, countyYearDraws: countyYear, ...(heightCells ? { storyHeightUsedShare: heightUsed / heightCells } : {}) };
+  return { ...summarize("missing_middle_benchmark", years, counties, countyYear, D), grossCountyTotalDraws: grossCountyTotal, grossNetOfSubstitutionCountyTotalDraws: grossNetSubCountyTotal, countyYearDraws: countyYear, ...(heightCells ? { storyHeightUsedShare: heightUsed / heightCells } : {}), ...(tierFirstYear ? { tierFirstYearDraws: tierFirstYear } : {}) };
 }
 
 export function runParkingBenchmark(args: {

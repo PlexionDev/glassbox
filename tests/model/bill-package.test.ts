@@ -155,3 +155,36 @@ test("M3: HB 2186's modelled reach holds SB 1346's (reach share and ADUs in ever
   const bad = aduNesting({ ...dumps, hb2186: dumps.sb1346!, sb1346: dumps.hb2186! });
   assert.ok(bad.reach_max_excess > 0 && bad.adu_max_excess > 0, JSON.stringify(bad));
 });
+
+test("freeze-5: HB 2185's 602(d) tiers on the ledger; alone it reproduces its own tiered run, and with HB 2186 combined <= sum", () => {
+  const troot = mkdtempSync(join(tmpdir(), "bill-package-tiers-"));
+  try {
+    const cs = counties([1, 1]);
+    const tiers = [[{ maxUnits: 4, lots: 0.5 }, { maxUnits: 3, lots: 0.2 }, { maxUnits: 2, lots: 0.1 }], [{ maxUnits: 4, lots: 0 }, { maxUnits: 3, lots: 0.3 }, { maxUnits: 2, lots: 0.4 }]];
+    const tierMiddle = () => {
+      const first: Float64Array[][] = cs.map(() => []);
+      const cy = cs.map((c, i) => {
+        const yd = years.map(() => new Float64Array(D));
+        tiers[i]!.forEach((t, k) => {
+          first[i]![k] = new Float64Array(D);
+          for (let d = 0; d < D; d++) {
+            const u = Math.min(t.maxUnits, Math.max(2, Math.round(3.2)));
+            const inc = adoptionIncrement({ eligibleLots: room(c, MM_REF, d) * c.sfOnlyShareDraws![d]! * t.lots, pPencil: 0.3 + 0.05 * k, matureAnnualUptake: 0.02 + 0.0005 * d, rampYears: params.get("mm_ramp_years")![d]!,
+              demandAbsorption: 0.9, capacityLimiter: 1, substitutionShare: 0.1, netNewUnits: u - 1 }, Y);
+            inc.forEach((x, h) => (yd[h]![d]! += x));
+            first[i]![k]![d] = inc[0]!;
+          }
+        });
+        return yd;
+      });
+      return { ...scen("missing_middle_benchmark", cs, cy), tierFirstYearDraws: first };
+    };
+    const dump = new LedgerDump(join(troot, "hb2185"), { state: "99", draws: D, years, mmMinUnits: 2, mmMaxUnits: 4, params, aduRoomShare: ADU_REF, mmRoomShare: MM_REF, counties: cs, mmTiers: tiers });
+    for (const c of ["typical", "expansion", "downturn"] as Econ[]) dump.economy(c, { baseline, middle: tierMiddle(), parking: parking(cs) });
+    const tiered = { ...dumps, hb2185: new Dump(join(troot, "hb2185")) };
+    for (const c of ["typical", "downturn"] as Econ[]) assert.ok(nullRecovery(c, tiered).hb2185_middle_alone! <= 1e-12, c);
+    const r = combine(["hb2186", "hb2185"], "typical", tiered);
+    for (let d = 0; d < D; d++) assert.ok(r.combined[d]! <= r.alone.hb2186![d]! + r.alone.hb2185![d]! + 1e-9);
+    assert.throws(() => packageCells({ lots: 10, roomMm: 10, reachMm: 1, sfOnly: 1, mmTierShares: [0.5, 0.2] }), /tier shares add to/);
+  } finally { rmSync(troot, { recursive: true, force: true }); }
+});

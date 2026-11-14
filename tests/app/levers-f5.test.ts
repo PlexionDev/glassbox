@@ -9,7 +9,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { F5_OFFICIAL, LEVER_RUN_SETTINGS, POLICY_LEVERS, PROCESS_DETACHED, commandFor, effectiveSettings, resolveLevers, separateLines, type LeversFile, type Q, type Settings } from "../../app/lib/levers.ts";
+import { F5_OFFICIAL, LEVER_RUN_SETTINGS, POLICY_LEVERS, PROCESS_DETACHED, TIERS_HOMES, commandFor, effectiveSettings, resolveLevers, separateLines, type LeversFile, type Q, type Settings } from "../../app/lib/levers.ts";
 import { ALL_RUNS, CHECK_RUNS, F5_GRID, F5_HELD_OUT } from "../../app/scripts/lever-grid.ts";
 
 const RUNS = process.env.GLASSBOX_LEVER_RUNS;
@@ -41,7 +41,10 @@ test("each discrete setting resolves to its stored run, whose state figure is th
     ["hb2185", { max_stories: "1" }, "f5_max_stories_1_hb2185", "missing_middle_benchmark"], ["hb2155", { parking_per_home: "1" }, "f5_parking_cap_1_parking", "parking_benchmark"],
     ["hb2185", { parking_per_home: "2" }, "f5_parking_cap_2_hb2185", "missing_middle_benchmark"], ["tod", { tod_frequency: "30" }, "f5_tod_stops_30", "tod_benchmark"],
     ["middle", { reach_population: "10000" }, "f5_reach_10000_current", "missing_middle_benchmark"], ["hb2155", { reach_population: "5000" }, "f5_reach_5000_current", "parking_benchmark"],
-    ["sb1346", { reach_population: "20000" }, "f5_reach_20000_sb1346", "adu_all_types"], ["hb2185", { reach_population: "hb2185" }, "f5_reach_hb2185_ds0_hb2185", "missing_middle_benchmark"],
+    ["sb1346", { reach_population: "20000" }, "f5_reach_20000_sb1346", "adu_all_types"], ["hb2185", { reach_population: "statewide" }, "f5_reach_statewide_hb2185", "missing_middle_benchmark"],
+    ["hb2185", { opt_out: "floor", opt_out_share: 0.5 }, "f5_opt_floor_0p5_s1_hb2185", "missing_middle_benchmark"],
+    ["hb2185", { reach_population: "statewide", opt_out: "no_floor", opt_out_share: 0.25 }, "f5_opt_no_floor_0p25_s1_hb2185sw", "missing_middle_benchmark"],
+    ["hb2185", { reach_population: "statewide", homes_per_lot: 3 }, "mm_u3_market", "missing_middle_benchmark"],
     ["middle", { by_right: "hearing", relief_odds: 0.7 }, "f5_hearing_0p7_middle", "missing_middle_benchmark"],
     ["hb2186", { by_right: "hearing", relief_odds: 0.7, adu_types: "detached" }, "f5_hearing_0p7_middle", "adu_benchmark"],
     ["sb1346", { design_standards: "local_review", design_premium: 0.05, adu_types: "detached" }, "f5_local_review_0p05_sb1346_detached", "adu_benchmark"],
@@ -60,6 +63,8 @@ test("a hearing on every ADU type is refused; the tiers apply to HB 2185 only; a
   const f = await lv();
   assert.deepEqual(resolveLevers(f, "hb2186", { by_right: "hearing", relief_odds: 0.7 }), { kind: "none", reason: PROCESS_DETACHED });
   assert.equal(resolveLevers(f, "middle", { reach_population: "hb2185" }).kind, "none");
+  // freeze-5: under the 602(d) reading the homes per lot are set by town size
+  assert.deepEqual(resolveLevers(f, "hb2185", { homes_per_lot: 3 }), { kind: "none", reason: TIERS_HOMES });
   const pass = (f.emulator.fee_amount as { thresholds_pass?: boolean } | undefined)?.thresholds_pass === true;
   assert.equal(resolveLevers(f, "fees", { fee_amount: 60000 }).kind, pass ? "approximate" : "none");
 });
@@ -80,7 +85,10 @@ test("the what-if lines of their own read their stored runs; an opt-out shows th
 });
 
 test("the reproduce command carries each lever's flag only away from official", () => {
-  assert.doesNotMatch(commandFor("hb2185", {})!, /--max-stories|--parking-cap|--reach-population|--by-right/);
+  // freeze-5: HB 2185's official command is its 602(d) reading, the bill file's own overlay command
+  assert.doesNotMatch(commandFor("hb2185", {})!, /--max-stories|--parking-cap|--by-right/);
+  assert.match(commandFor("hb2185", {})!, /--middle-parking market/); assert.match(commandFor("hb2185", {})!, /--reach-population hb2185/);
+  assert.doesNotMatch(commandFor("hb2185", { reach_population: "statewide" })!, /--reach-population/);
   assert.match(commandFor("hb2185", { max_stories: "4" })!, /--max-stories 4/);
   assert.match(commandFor("hb2185", { parking_per_home: "0.5" })!, /--parking-cap 0.5/);
   assert.match(commandFor("hb2186", { owner_occupancy: "may_require" })!, /--owner-occupancy may-require/);

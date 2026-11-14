@@ -13,6 +13,7 @@
  * Inputs/outputs: plain values; no I/O.
  */
 import { formatCount } from "../stats.ts";
+import { LEVER_GROUPS } from "../levers.ts";
 
 export type SrcName = string;
 export interface N { t: "n"; src: SrcName; ptr: string; rule: Rule; text: string; dp?: number; ptr2?: string; lerp?: number }
@@ -154,6 +155,9 @@ export const LITERALS: Record<string, Set<string> | RegExp> = {
   e192: new Set(["10 rural and suburban counties"]),
   /** A lever value the user set (your-assumptions documents only; never in a committed sample). */
   setting: /^[\d.,]+(?: sq ft| mile| homes?|%)?$/,
+  /** D-405: a choice lever's own option text that holds a number (e.g. towns of 5,000 or more, HB 2185's tiers), from
+   *  the lever list itself (your-assumptions documents only). */
+  setting_text: new Set(LEVER_GROUPS.flatMap((g) => (g.control?.kind === "choice" ? g.control.options.map((o) => o.label) : [])).filter((x) => /\d/.test(x))),
 };
 
 /** Template text with bill numbers as literals (the template itself holds no other digit). */
@@ -269,7 +273,7 @@ export function checkDoc(d: Doc, r: Reader, opts: { yours: boolean }): string[] 
     if (s.t === "l") {
       const a = LITERALS[s.kind];
       const ok = a instanceof Set ? a.has(s.text) : !!a && a.test(s.text);
-      if (!ok || (s.kind === "setting" && !opts.yours)) probs.push(`literal ${s.text} is not an allowed ${s.kind}`);
+      if (!ok || ((s.kind === "setting" || s.kind === "setting_text") && !opts.yours)) probs.push(`literal ${s.text} is not an allowed ${s.kind}`);
       continue;
     }
     figures++;

@@ -45,6 +45,10 @@ export interface HazardProfile {
   /** Share of mapped land in A zones and in V zones (FEMA NFHL); null = no digital map. */
   aShare: number | null;
   vShare: number | null;
+  /** freeze-5: where the county's digital flood map covers only part of its land (Westmoreland, 42129: about 2%), the
+   *  mapped share of its land; the flood shares above are then of the mapped part only, so the add-on takes them over the
+   *  county's land (flood land counted only where mapped, reads low), as the funnel does. Absent = fully mapped. */
+  floodMapCoverage?: number;
   seismic: "none" | "D" | "E" | null;
   /** HUD roof-load zone: Middle = moderate, North = heavy. */
   snow: "none" | "moderate" | "heavy" | null;
@@ -82,8 +86,9 @@ export function hazardAddOns(h: HazardProfile, proto: HazardPrototype, p: Draws,
   const structural = Math.max(wind, seismic);
   if (withLines && (wind && seismic)) lines.push({ hazard: "wind/seismic overlap", tier: "larger of the two applies", addOn: structural - wind - seismic });
   const avoid = get(p, "hz_flood_new_building_share")[d]!;
-  const flood = Math.min(1, (h.aShare ?? 0) * avoid) * v("flood_a") + Math.min(1, (h.vShare ?? 0) * avoid) * v("flood_v");
-  if (withLines && (flood)) lines.push({ hazard: "flood", tier: `A ${pct(h.aShare)}, V ${pct(h.vShare)} of mapped land`, addOn: flood });
+  const cov = h.floodMapCoverage ?? 1;
+  const flood = Math.min(1, (h.aShare ?? 0) * cov * avoid) * v("flood_a") + Math.min(1, (h.vShare ?? 0) * cov * avoid) * v("flood_v");
+  if (withLines && (flood)) lines.push({ hazard: "flood", tier: cov < 1 ? `A ${pct(h.aShare == null ? null : h.aShare * cov)}, V ${pct(h.vShare == null ? null : h.vShare * cov)} of the county's land (digital flood map covers ${pct(cov)} of it)` : `A ${pct(h.aShare)}, V ${pct(h.vShare)} of mapped land`, addOn: flood });
   const snow = h.snow === "heavy" ? v("snow_heavy") : h.snow === "moderate" ? v("snow_moderate") : 0;
   if (withLines && (snow)) lines.push({ hazard: "snow", tier: h.snow!, addOn: snow });
   const cz = h.climateZone ?? 0;
@@ -125,9 +130,10 @@ export function extraInsurancePerHome(h: HazardProfile, proto: HazardPrototype, 
     : (large ?? sf * r5) / Math.max(1, get(p, "midrise_units_per_building")[d]!);
   const f = h.flood;
   const sfA = f.sfA ?? fallbackA;
+  const cov = h.floodMapCoverage ?? 1; // freeze-5: the same share of the county's land as the add-on
   const flood =
-    Math.min(1, (h.aShare ?? 0) * avoid) * perHome(sfA, f.twoToFourA, f.fivePlusA) +
-    Math.min(1, (h.vShare ?? 0) * avoid) * perHome(f.sfV ?? sfA * vToA, f.twoToFourV, f.fivePlusV);
+    Math.min(1, (h.aShare ?? 0) * cov * avoid) * perHome(sfA, f.twoToFourA, f.fivePlusA) +
+    Math.min(1, (h.vShare ?? 0) * cov * avoid) * perHome(f.sfV ?? sfA * vToA, f.twoToFourV, f.fivePlusV);
   return { total: base + flood, base, flood };
 }
 

@@ -36,11 +36,14 @@ export type Econ = (typeof ECONOMIES)[number];
 // ---------------------------------------------------------------- part 1: the dump written by cli/run.ts
 
 type Arr = Float64Array;
-interface DumpMeta { state: string; draws: number; years: number[]; mmMinUnits: number; mmMaxUnits: number; params: Draws; aduRoomShare?: number; mmRoomShare?: number; counties: CountyContext[] }
+interface DumpMeta { state: string; draws: number; years: number[]; mmMinUnits: number; mmMaxUnits: number; params: Draws; aduRoomShare?: number; mmRoomShare?: number; counties: CountyContext[];
+  /** freeze-5: HB 2185's 602(d) tiers (cli/run.ts REACH_TIERS): per county, each tier's homes allowed and share of lots */
+  mmTiers?: { maxUnits: number; lots: number }[][] }
 interface EconInput {
   baseline: { stateTotalDraws: Float64Array };
-  middle: ScenarioResult;
+  middle: ScenarioResult & { tierFirstYearDraws?: Float64Array[][] };
   parking: ScenarioResult;
+  tod?: ScenarioResult;
   adu?: { parts: { name: string; r: ScenarioResult & { ledgerInputs?: AduLedgerInputs[] } }[]; all: ScenarioResult };
   clock?: ScenarioResult;
 }
@@ -82,7 +85,9 @@ export class LedgerDump {
       w.put(`sf_only/${i}`, Float64Array.from({ length: draws }, (_, d) => c.sfOnlyShareDraws?.[d] ?? 1));
     });
     w.write(dir, "geo", { state: meta.state, draws, years: meta.years, counties: counties.map((c) => c.geoid), names: counties.map((c) => c.name),
-      reach_lots: counties.map((c) => c.reformReach?.lots ?? 1) });
+      reach_lots: counties.map((c) => c.reformReach?.lots ?? 1),
+      // freeze-5: with the 602(d) tiers, missing middle's reach is each tier's share of lots (disjoint: 4, 3 only, 2 only)
+      ...(meta.mmTiers ? { mm_tiers: meta.mmTiers[0]!.map((t) => t.maxUnits), mm_tier_lots: meta.mmTiers.map((ts) => ts.map((t) => t.lots)) } : {}) });
   }
 
   economy(c: Econ, x: EconInput) {
@@ -92,12 +97,28 @@ export class LedgerDump {
     const cy = (key: string, r: ScenarioResult) => { if (!r.countyYearDraws) throw new Error(`ledger dump: ${r.scenario} has no county-year draws`); r.countyYearDraws.forEach((yd, i) => yd.forEach((v, h) => w.put(`${key}/${i}/${h}`, v))); };
     cy("parking", x.parking);
     cy("middle", x.middle);
+    // freeze-5 (docs/f5-wiring/UF.md): the TOD benchmark's county-year draws, so municipal TOD Likely built is shared draw by draw
+    if (x.tod) cy("tod", x.tod);
     // missing middle's per-lot inputs (runMissingMiddleBenchmark): homes per project, ramp and substitution from the draws;
     // the yearly rate per lot (P_pencil x absorption x uptake) from the first year's increment over its lot base.
     const units = get(params, "mm_units_per_project"), rampY = get(params, "mm_ramp_years"), subst = get(params, "mm_substitution_share");
     const uOf = (d: number) => Math.min(this.meta.mmMaxUnits, Math.max(this.meta.mmMinUnits, Math.round(units[d]!)));
     w.put("middle_param/ramp", rampY); w.put("middle_param/net_new", Float64Array.from({ length: draws }, (_, d) => uOf(d) - 1)); w.put("middle_param/subst", subst);
-    counties.forEach((ctx, i) => {
+    const tiers = this.meta.mmTiers;
+    if (tiers && !x.middle.tierFirstYearDraws) throw new Error("ledger dump: missing middle ran with the 602(d) tiers but carries no tier increments");
+    if (tiers) tiers[0]!.forEach((t, k) => {
+      if (tiers.some((ts) => ts[k]!.maxUnits !== t.maxUnits)) throw new Error("ledger dump: 602(d) tiers differ between counties");
+      const uK = (d: number) => Math.min(t.maxUnits, Math.max(this.meta.mmMinUnits, Math.round(units[d]!)));
+      w.put(`middle_tier/${k}/net_new`, Float64Array.from({ length: draws }, (_, d) => uK(d) - 1));
+      counties.forEach((ctx, i) => {
+        const lotsK = tiers[i]![k]!.lots, first = x.middle.tierFirstYearDraws![i]![k]!;
+        w.put(`middle_tier/${k}/rate/${i}`, Float64Array.from({ length: draws }, (_, d) => {
+          const den = roomOf(ctx, this.meta.mmRoomShare, d) * (ctx.sfOnlyShareDraws?.[d] ?? 1) * lotsK * ramp(1, rampY[d]!) * (uK(d) - 1) * (1 - subst[d]!);
+          return den > 0 ? first[d]! / den : 0;
+        }));
+      });
+    });
+    else counties.forEach((ctx, i) => {
       const base = Float64Array.from({ length: draws }, (_, d) => roomOf(ctx, this.meta.mmRoomShare, d) * (ctx.sfOnlyShareDraws?.[d] ?? 1) * (ctx.reformReach?.lots ?? 1));
       const first = x.middle.countyYearDraws![i]![0]!;
       w.put(`middle_rate/${i}`, Float64Array.from({ length: draws }, (_, d) => {
@@ -117,14 +138,15 @@ export class LedgerDump {
       }
     }
     if (x.clock) cy("clock", x.clock);
-    w.write(this.dir, c, { condition: c, years, draws, adu_parts: x.adu ? x.adu.parts.map((p) => ({ name: p.name, needs_yard_room: p.r.ledgerInputs![0]!.needsYardRoom })) : null, clock: !!x.clock });
+    w.write(this.dir, c, { condition: c, years, draws, adu_parts: x.adu ? x.adu.parts.map((p) => ({ name: p.name, needs_yard_room: p.r.ledgerInputs![0]!.needsYardRoom })) : null, clock: !!x.clock, tod: !!x.tod });
   }
 }
 
 // ---------------------------------------------------------------- part 2: reading dumps and combining
 
 export class Dump {
-  readonly geo: { state: string; draws: number; years: number[]; counties: string[]; names: string[]; reach_lots: number[]; index: Record<string, [number, number]>; run_id?: string; run_sha256?: string };
+  readonly geo: { state: string; draws: number; years: number[]; counties: string[]; names: string[]; reach_lots: number[]; index: Record<string, [number, number]>; run_id?: string; run_sha256?: string;
+    mm_tiers?: number[]; mm_tier_lots?: number[][] };
   private geoBin: Float64Array;
   private econCache = new Map<Econ, { head: { adu_parts: { name: string; needs_yard_room: boolean }[] | null; clock: boolean; index: Record<string, [number, number]> }; bin: Float64Array }>();
   readonly dir: string;
@@ -158,7 +180,7 @@ function slice(bin: Float64Array, index: Record<string, [number, number]>, key: 
 }
 
 /** Lot cells of one county and draw (see the header): sizes ordered, then reach, single-family-only and ADU-type shares. */
-export function packageCells(x: { lots: number; roomAdu?: number; roomMm?: number; reachAdu?: number; reachMm?: number; sfOnly?: number; typeShares?: Record<string, number> }): LotCell[] {
+export function packageCells(x: { lots: number; roomAdu?: number; roomMm?: number; reachAdu?: number; reachMm?: number; sfOnly?: number; typeShares?: Record<string, number>; mmTierShares?: number[] }): LotCell[] {
   const pts = [0, x.lots, ...(x.roomAdu !== undefined ? [x.roomAdu] : []), ...(x.roomMm !== undefined ? [x.roomMm] : [])].sort((a, b) => a - b);
   let cells: LotCell[] = [];
   for (let k = 1; k < pts.length; k++) {
@@ -183,6 +205,12 @@ export function packageCells(x: { lots: number; roomAdu?: number; roomMm?: numbe
     void small;
   } else if (ra !== undefined) split(ra, "reach_adu");
   else if (rm !== undefined) split(rm, "reach_mm");
+  // freeze-5: HB 2185's 602(d) tiers split the missing-middle reach into disjoint parts (shares of the reach, adding to 1)
+  if (x.mmTierShares) {
+    const tot = x.mmTierShares.reduce((t, v) => t + v, 0);
+    if (Math.abs(tot - 1) > 1e-9 && tot > 0) throw new Error(`lot cells: 602(d) tier shares add to ${tot}, not 1`);
+    cells = cells.flatMap((c) => (c.attrs.includes("reach_mm") ? x.mmTierShares!.map((sh, k) => ({ id: `${c.id}|tier${k}`, lots: c.lots * sh, attrs: [...c.attrs, `mm_tier:${k}`] })) : [c]));
+  }
   if (x.sfOnly !== undefined) split(x.sfOnly, "sf_only");
   for (const [name, sh] of Object.entries(x.typeShares ?? {})) split(sh, `has:${name}`);
   return cells.filter((c) => c.lots > 0);
@@ -202,23 +230,28 @@ export function ledgerPackage(c: Econ, adu: Dump | undefined, mm: Dump | undefin
   const mR = mm ? mm.e(c, "middle_param/ramp") : undefined, mN = mm ? mm.e(c, "middle_param/net_new") : undefined, mS = mm ? mm.e(c, "middle_param/subst") : undefined;
   for (let i = 0; i < nC; i++) {
     const lots = ref.g(`lots/${i}`);
-    const rA = adu?.geo.reach_lots[i], rM = mm?.geo.reach_lots[i];
+    const tierLots = mm?.geo.mm_tier_lots?.[i];
+    const rA = adu?.geo.reach_lots[i], rM = tierLots ? Math.min(1, tierLots.reduce((t, x) => t + x, 0)) : mm?.geo.reach_lots[i];
     const roomA = adu?.g(`room_adu/${i}`), roomM = mm?.g(`room_mm/${i}`), sf = mm?.g(`sf_only/${i}`);
     const P = parts.map((p) => ({ ...p, f: Object.fromEntries((["core", "lotShare", "rampYears", "substitution", "netNewUnits", "lawShare", "rate"] as const).map((k) => [k, adu!.e(c, `adu/${p.name}/${k}/${i}`)])) as Record<string, Arr> }));
-    const mRate = mm?.e(c, `middle_rate/${i}`);
+    const mRate = mm && !tierLots ? mm.e(c, `middle_rate/${i}`) : undefined;
+    const tierIn = tierLots ? tierLots.map((_, k) => ({ k, share: rM! > 0 ? tierLots[k]! / rM! : 0, rate: mm!.e(c, `middle_tier/${k}/rate/${i}`), net: mm!.e(c, `middle_tier/${k}/net_new`) })) : undefined;
     for (let d = 0; d < D; d++) {
       const typeShares: Record<string, number> = {};
       for (const p of P) if (p.f.lotShare![d]! < 1) typeShares[p.name] = p.f.lotShare![d]!;
-      const cells = packageCells({ lots: lots[d]!, ...(adu ? { roomAdu: roomA![d]!, reachAdu: rA! } : {}), ...(mm ? { roomMm: roomM![d]!, reachMm: rM!, sfOnly: sf![d]! } : {}), typeShares });
+      const cells = packageCells({ lots: lots[d]!, ...(adu ? { roomAdu: roomA![d]!, reachAdu: rA! } : {}), ...(mm ? { roomMm: roomM![d]!, reachMm: rM!, sfOnly: sf![d]! } : {}), typeShares, ...(tierIn ? { mmTierShares: tierIn.map((t) => t.share) } : {}) });
       const actions: LotAction[] = [];
       for (const p of P) actions.push({ lever: `adu:${p.name}`, transitions: { U: "A" }, requires: [p.needs_yard_room ? "room_adu" : "lot", "reach_adu", ...(p.f.lotShare![d]! < 1 ? [`has:${p.name}`] : [])],
         perLot: p.f.rate![d]!, matureAnnualUptake: 1, rampYears: p.f.rampYears![d]!, netNewUnits: p.f.netNewUnits![d]!, substitutionShare: p.f.substitution![d]! });
-      if (mm) actions.push({ lever: "mm", transitions: { U: "M" }, requires: ["room_mm", "sf_only", "reach_mm"], perLot: mRate![d]!, matureAnnualUptake: 1, rampYears: mR![d]!, netNewUnits: mN![d]!, substitutionShare: mS![d]! });
+      if (mm && !tierIn) actions.push({ lever: "mm", transitions: { U: "M" }, requires: ["room_mm", "sf_only", "reach_mm"], perLot: mRate![d]!, matureAnnualUptake: 1, rampYears: mR![d]!, netNewUnits: mN![d]!, substitutionShare: mS![d]! });
+      // freeze-5: HB 2185's 602(d) tiers, each its own missing-middle action on its own (disjoint) share of the reach
+      if (tierIn) for (const t of tierIn) actions.push({ lever: `mm:${t.k}`, transitions: { U: "M" }, requires: ["room_mm", "sf_only", "reach_mm", `mm_tier:${t.k}`], perLot: t.rate[d]!, matureAnnualUptake: 1, rampYears: mR![d]!, netNewUnits: t.net[d]!, substitutionShare: mS![d]! });
       const r = runLedger(cells, actions, Y);
       for (const p of P) { const h = r.homes.get(`adu:${p.name}`)!, keep = 1 - p.f.lawShare![d]!; for (let t = 0; t < Y; t++) outA![i]![t]![d]! += h[t]! * keep; }
-      if (mm) { const h = r.homes.get("mm")!; for (let t = 0; t < Y; t++) outM![i]![t]![d] = h[t]!; }
+      if (mm && !tierIn) { const h = r.homes.get("mm")!; for (let t = 0; t < Y; t++) outM![i]![t]![d] = h[t]!; }
+      if (tierIn) for (const tt of tierIn) { const h = r.homes.get(`mm:${tt.k}`)!; for (let t = 0; t < Y; t++) outM![i]![t]![d] = (tt.k === 0 ? 0 : outM![i]![t]![d]!) + h[t]!; }
       // the lots both levers may use (overlapping lots): every cell whose attributes satisfy an ADU type and missing middle
-      if (adu && mm) overlapLots[i]![d] = cells.filter((cl) => actions.some((a) => a.lever !== "mm" && a.requires.every((q) => cl.attrs.includes(q))) && ["room_mm", "sf_only", "reach_mm"].every((q) => cl.attrs.includes(q))).reduce((t, cl) => t + cl.lots, 0);
+      if (adu && mm) overlapLots[i]![d] = cells.filter((cl) => actions.some((a) => !a.lever.startsWith("mm") && a.requires.every((q) => cl.attrs.includes(q))) && ["room_mm", "sf_only", "reach_mm"].every((q) => cl.attrs.includes(q))).reduce((t, cl) => t + cl.lots, 0);
     }
   }
   return { ...(outA ? { adu: outA } : {}), ...(outM ? { mm: outM } : {}), overlapLots };

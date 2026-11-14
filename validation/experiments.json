@@ -6936,6 +6936,19 @@
    "registration": "validation/registrations/e193_registration.json",
    "decision": "pending",
    "registration_sha256": "33330fe814059cd6ce7b20cf9571235f8762af75ed89e7f9cfcc39bbb0bab2a9"
+  },
+  {
+   "id": "E-195",
+   "date": "2026-11-14",
+   "stage": "Freeze-5: Westmoreland partial-map flood share (D-405)",
+   "role": "correction",
+   "title": "Westmoreland's hazard add-on and flood insurance take the flood share over the county's land",
+   "hypothesis": "Not a test: an input correction. Westmoreland's digital flood map covers about 2.2% of its land, so the share of the mapped part (0.895) is not the county's share; the funnel already takes mapped share times coverage.",
+   "change": "cli/hazard-profiles.ts PARTIAL_FLOOD_MAPS (42129: coverage 0.021897, the funnel's measure); model/src/hazards.ts applies coverage in the add-on and flood insurance.",
+   "decisions": "D-405",
+   "decision": "accepted: golden fixtures move only in the Pennsylvania fixture's report-only figures (ADU 3,756 to 3,760; missing middle 5,654 to 5,658; parking 2,305 to 2,306; fees 7,333 to 7,334; documented-fee companion 1,594 to 1,595); with the list emptied the fixtures match except the model code hash.",
+   "note": "Not tuned to any validation result; disclosed in the run's hazard method and notes.",
+   "closed": "2026-11-14"
   }
  ]
 }

@@ -735,7 +735,8 @@ const F5_OPT_SEED = values["opt-out-seed"] === undefined ? 1 : Number(values["op
 if (![1, 2, 3].includes(F5_OPT_SEED)) throw new Error(`--opt-out-seed ${values["opt-out-seed"]}: 1, 2 or 3`);
 if (F5_OPT && (values.place || values["as-of"])) throw new Error("--opt-out: county and state results only (not with --place or --as-of; the town tracker is not read as of a date)");
 if (F5_OPT && stateFips !== "42") throw new Error("--opt-out: Pennsylvania only (the county-subdivision table and the town tracker are frozen for Pennsylvania only)");
-if (F5_OPT && values["reach-population"] === "hb2185") throw new Error("--opt-out with --reach-population hb2185: not combined (coordinator ruling 3, D-388: under the district reading a non-qualifying town is only partly out; and the 602(d) tiers and an opt-out on one run are untested)");
+// freeze-5 (D-396 Minor 1): an opt-out on HB 2185's own 602(d) reading is nested in each tier; the district reading
+// (--reach-district-share above 0) stays refused in model/src/exclusions.ts optOutExclusions (coordinator ruling 3, D-388).
 if (F5_OPT && values["ledger-dump"]) throw new Error("--opt-out: not with --ledger-dump (combined bills stay at official settings)");
 const F5_ADU_RULES = F5_ADU_PER_LOT !== undefined || F5_OWNER !== undefined;
 const F5_LOT_FIT = F5_SETBACKS !== undefined || F5_STORIES !== undefined;
@@ -757,8 +758,11 @@ if ((F5_ADU_RULES || F5_APPROVAL || F5_SETBACKS) && values["ledger-dump"]) throw
 if (F5_APPROVAL && values["adu-headline"]) throw new Error("--by-right hearing and --design-standards local_review: not with --adu-headline all_types (the shared lot ledger carries no approval odds, deterrence or review split); use the detached ADU benchmark");
 if (F5_APPROVAL && F5_ADU_RULES) throw new Error("--by-right / --design-standards with --adu-per-lot / --owner-occupancy: not combined (untested)");
 if (F5_APPROVAL && F5_STORIES !== undefined) throw new Error("--by-right / --design-standards with --max-stories: not combined (untested)");
-if (F5_STORIES !== undefined && F5_REACH === "hb2185") throw new Error("--max-stories with --reach-population hb2185: not combined (the 602(d) tiers fix homes per building by tier)");
-if ((F5_STORIES !== undefined || F5_PARKING_CAP !== undefined || F5_REACH !== undefined || F5_TOD !== undefined) && values["ledger-dump"]) throw new Error("--max-stories, --parking-cap, --reach-population and --tod-stops: not with --ledger-dump (combined bills stay at official settings)");
+// freeze-5 (HB 2185's official run is its 602(d) reading): --max-stories with the tiers is allowed; model/src/benchmarks.ts
+// chooses the story form inside each tier at that tier's homes allowed (a height permission never lowers homes), and
+// the setting 3 equals the tiers alone (checked in tools/d387-checks.ts).
+// freeze-5: HB 2185's own 602(d) reading is its official run, so its tiers go on the ledger (cli/bill-package.ts).
+if ((F5_STORIES !== undefined || F5_PARKING_CAP !== undefined || (F5_REACH !== undefined && F5_REACH !== "hb2185") || F5_DISTRICT_SHARE > 0 || F5_TOD !== undefined) && values["ledger-dump"]) throw new Error("--max-stories, --parking-cap, --reach-population (other than hb2185 at district share 0) and --tod-stops: not with --ledger-dump (combined bills stay at official settings)");
 if (values.manufactured !== undefined && !Object.keys(MANUFACTURED_VARIANTS).includes(values.manufactured)) throw new Error(`--manufactured ${values.manufactured}: ${Object.keys(MANUFACTURED_VARIANTS).join(", ")}`);
 if (values.manufactured !== undefined && (values.place || values["as-of"])) throw new Error("--manufactured: county and state results only (not with --place or --as-of)");
 // In its own state a variant would add a law the baseline history already reflects (Utah's code since 2024-05-01; Idaho's
@@ -1531,7 +1535,7 @@ async function main(): Promise<void> {
       restrictiveWeight: F5_OPT_WEIGHT ?? param(optFile, "f4_opt_out_restrictive_weight").value, restrictive: restrictiveTowns(TRACKER.municipalities as { geoid: string; adu: { status: string } }[]) };
     const stream = optFile.selection_seeds[F5_OPT_SEED - 1]!;
     const already = [...EXCLUDE.map((e) => e.place), ...new Set(reachRows.map((e) => municipality(e.place)))];
-    const opt = optOutExclusions(reachParts, reachCounty, setting, makeRng(streamSeed(seed, stream)), already, "statewide");
+    const opt = optOutExclusions(reachParts, reachCounty, setting, makeRng(streamSeed(seed, stream)), already, F5_REACH === "hb2185" ? { hb2185Homes: 2, districtShare: F5_DISTRICT_SHARE } : "statewide");
     optRows = opt.rows;
     for (const m of opt.municipalities) optWeight.set(m, optFloor);
     optOut = { setting: F5_OPT === "no-floor" ? "opt-out, no floor" : "opt-out with a floor", share_setting: setting.share, floor_credit: optFloor, restrictive_weight: setting.restrictiveWeight,
@@ -1539,6 +1543,16 @@ async function main(): Promise<void> {
       share_taken: opt.reachedSfDetached > 0 ? Number((opt.optedOutSfDetached / opt.reachedSfDetached).toFixed(4)) : 0,
       opted_out_municipalities: opt.municipalities, label: optFile.evidence_label, disclosure: optFile.disclosure, bias: optFile.bias, bias_reason: optFile.bias_reason,
       seeds_note: "one seeded choice of towns per run; the spread across the three selection seeds is shown beside the result (D-388 ruling 1)" };
+    // freeze-5 (D-396 Minor 1, step 4): under HB 2185's 602(d) reading the choice stays the one statewide seeded choice
+    // (the same definition as every other run), so part of the opted-out share can fall on towns missing middle does not
+    // reach anyway; that part is measured and disclosed.
+    if (F5_REACH === "hb2185") {
+      const outside = new Set(reachExclusions(reachParts, reachCounty, { hb2185Homes: 2 }, []).map((r) => municipality(r.place)));
+      const sfOf = new Map<string, number>(); for (const p of reachParts) sfOf.set(municipality(p.geoid), (sfOf.get(municipality(p.geoid)) ?? 0) + p.sfDetached);
+      const inOutside = opt.municipalities.filter((m) => outside.has(m)).reduce((t, m) => t + sfOf.get(m)!, 0);
+      optOut.hb2185_602d = { opted_out_share_in_towns_outside_every_tier: opt.optedOutSfDetached > 0 ? Number((inOutside / opt.optedOutSfDetached).toFixed(4)) : 0,
+        disclosure: "The towns that opt out are one statewide seeded choice, the same choice as on every other run. Under HB 2185's section 602(d) reading missing middle does not reach the smallest towns at all, so the part of the opted-out share that falls on those towns removes no missing-middle homes; it still removes the other policies' homes there." };
+    }
   }
   if (EXCLUDE.length || reachRows.length || optRows.length) {
     const rows = new Map((await read<{ geoid: string; units_1_detached: number | null; units_in_structure_total: number | null; vintage: number }>("acs5_place_housing", ["geoid", "units_1_detached", "units_in_structure_total", "vintage"])).map((r) => [r.geoid, r]));
@@ -1573,7 +1587,15 @@ async function main(): Promise<void> {
   if (F5_REACH === "hb2185") {
     const placeRows: ExcludedPlace[] = [];
     if (EXCLUDE.length) throw new Error("--reach-population hb2185: HB 2185's own run carries no place exclusion");
-    const r = (k: 2 | 3 | 4) => reformReach([...placeRows, ...reachExclusions(reachParts, reachCounty, { hb2185Homes: k, districtShare: F5_DISTRICT_SHARE }, [])]);
+    // freeze-5 (D-396 Minor 1, step 1): the opt-out rows nested in each tier: rows of towns the tier already leaves out
+    // are dropped, the rest kept at their floor weight (optOutExclusions), so 4 stays inside 3 inside 2.
+    const tierRows = new Map<2 | 3 | 4, ExcludedPlace[]>();
+    const r = (k: 2 | 3 | 4) => {
+      const t = reachExclusions(reachParts, reachCounty, { hb2185Homes: k, districtShare: F5_DISTRICT_SHARE }, []);
+      tierRows.set(k, t);
+      const out = new Set(t.map((e) => municipality(e.place)));
+      return reformReach([...placeRows, ...t, ...optRows.filter((o) => !out.has(municipality(o.place)))]);
+    };
     const [r2, r3, r4] = [r(2), r(3), r(4)];
     const at = (m: Map<string, { lots: number }>, g: string) => m.get(g)?.lots ?? 1;
     REACH_TIERS = contexts.map((c) => {
@@ -1582,8 +1604,14 @@ async function main(): Promise<void> {
       return [{ maxUnits: 4, lots: a4 }, { maxUnits: 3, lots: a3 - a4 }, { maxUnits: 2, lots: a2 - a3 }];
     });
     reachOut = { ...reachOut, applies_to: ["missing_middle_benchmark"], tiers: HB2185_TIERS.map(([homes, pop, dens]) => ({ homes, population_at_least: pop, density_above_per_sq_mi: dens })),
+      // freeze-5 (lane U/F): the exact county parts each tier leaves out (10-digit county subdivision codes), so the funnel
+      // can set them to 0; at a district share above 0 they are only partly out (the share kept is in the county figures)
+      excluded_county_subdivisions_by_tier: Object.fromEntries(([4, 3, 2] as const).map((k) => [String(k), tierRows.get(k)!.map((e) => e.place)])),
       counties: Object.fromEntries(contexts.map((c, i) => [c.geoid, { lots_reached_4: Number(REACH_TIERS![i]![0]!.lots.toFixed(4)), lots_reached_3_or_more: Number(at(r3, c.geoid).toFixed(4)), lots_reached_2_or_more: Number(at(r2, c.geoid).toFixed(4)) }])) };
-    exclusionOut = { reach_population: reachOut, places: [], counties: {}, applies_to: ["missing_middle_benchmark"], not_applied: {}, method: "D-381: HB 2185 section 602(d) tiers on missing middle only; every other scenario reaches statewide." };
+    exclusionOut = optOut
+      ? { ...exclusionOut!, reach_population: reachOut, opt_out: optOut, places: [],
+        method: "D-381 and D-388 (freeze-5): HB 2185 section 602(d) tiers on missing middle, each tier with the opted-out towns nested in it (towns the tier already leaves out are not counted twice); the opt-out reaches every other scenario, as on any other run. " + String(exclusionOut!.method) }
+      : { reach_population: reachOut, places: [], counties: {}, applies_to: ["missing_middle_benchmark"], not_applied: {}, method: "D-381: HB 2185 section 602(d) tiers on missing middle only; every other scenario reaches statewide." };
   }
 
   // --- eligible lots and lot room (D-042, D-046): parcel counts where usable, else validated national estimates
@@ -2541,7 +2569,7 @@ async function main(): Promise<void> {
   // D-367: the ledger dump for combined bills (cli/bill-package.ts); reads the results below and changes none of them.
   if (values["ledger-dump"] && !ECON) throw new Error("--ledger-dump needs --economy (the dump holds every economy condition)");
   const LEDGER = values["ledger-dump"] ? new LedgerDump(values["ledger-dump"], { state: stateFips, draws, years, mmMinUnits: v(bench, "middle_min_units"), mmMaxUnits: v(bench, "middle_max_units"), params,
-    aduRoomShare: aduRef.roomShare, mmRoomShare: mmRef.roomShare, counties: contexts }) : undefined;
+    aduRoomShare: aduRef.roomShare, mmRoomShare: mmRef.roomShare, counties: contexts, ...(REACH_TIERS ? { mmTiers: REACH_TIERS } : {}) }) : undefined;
   const economyOut = ECON ? timed("economy conditions", () => {
     const entry = (c: Economy) => {
       const b = c === ECONOMY ? baseline : runBase(input, draws, params, { economy: c });
@@ -2552,7 +2580,7 @@ async function main(): Promise<void> {
       const typesC = aduAll && st ? runTypes(stressed ? downturnEnv : undefined) : aduTypes;
       const all = aduAll ? (st ? sumAllTypes(r.adu, typesC) : aduAll) : undefined;
       // D-367: the lot inputs and increments of this condition, for combined bills (reading only)
-      LEDGER?.economy(c, { baseline: b, middle: r.middle, parking: r.parking, ...(all ? { adu: { parts: [{ name: "detached", r: r.adu }, ...typesC.map((t) => ({ name: t.scenario, r: t }))], all } } : {}),
+      LEDGER?.economy(c, { baseline: b, middle: r.middle, parking: r.parking, tod: r.tod, ...(all ? { adu: { parts: [{ name: "detached", r: r.adu }, ...typesC.map((t) => ({ name: t.scenario, r: t }))], all } } : {}),
         ...(c === "typical" && clock ? { clock } : {}) });
       const list = [r.adu, r.middle, r.parking, r.tod, r.fees, ...(r.feesLocal ? [r.feesLocal] : []), ...(all ? [all] : [])];
       // D-318: the same figures by year (the current path, each increment, and the bill line from per-draw sums)
@@ -2866,7 +2894,7 @@ async function main(): Promise<void> {
     };
     return {
       geoid: c.geoid, name: c.name,
-      hazards: { wind: h.wind, flood_a_share_of_mapped_land: h.aShare, flood_v_share: h.vShare, seismic: h.seismic, snow: h.snow, iecc_climate_zone: h.climateZone, wildfire: h.wildfire, wildfire_exposed_share: h.wildfireExposedShare, homeowners_premium_index: h.premiumIndex == null ? null : Number(h.premiumIndex.toFixed(3)) },
+      hazards: { wind: h.wind, flood_a_share_of_mapped_land: h.aShare, flood_v_share: h.vShare, ...(h.floodMapCoverage !== undefined ? { flood_map_coverage_of_land: h.floodMapCoverage } : {}), seismic: h.seismic, snow: h.snow, iecc_climate_zone: h.climateZone, wildfire: h.wildfire, wildfire_exposed_share: h.wildfireExposedShare, homeowners_premium_index: h.premiumIndex == null ? null : Number(h.premiumIndex.toFixed(3)) },
       unknown,
       notes: h.notes,
       adu: proto("adu"), middle: proto("middle", 4), midrise: proto("midrise"),
@@ -3514,7 +3542,7 @@ async function main(): Promise<void> {
   const id = runId.digest("hex").slice(0, 12);
 
   // The exclusion's scope, from the scenarios this run built (every one reads c.reformReach except EXCLUSION_NOT_APPLIED).
-  if (exclusionOut && F5_REACH !== "hb2185") exclusionOut.applies_to = [adu, middle, parking, tod, fees, ...(feesLocal ? [feesLocal] : [])].map((r) => r.scenario)
+  if (exclusionOut && (F5_REACH !== "hb2185" || optOut)) exclusionOut.applies_to = [adu, middle, parking, tod, fees, ...(feesLocal ? [feesLocal] : [])].map((r) => r.scenario)
     .concat(...[[aduAll, "adu_all_types"], [lotSize, "min_lot_size_scenario"], [commercial, "commercial_by_right_scenario"], [lotCap, "lot_size_cap_scenario"],
       [clock, "approval_clock_scenario"], [stair, "single_stair_scenario"], [mfd, "manufactured_housing_scenario"], [officeConv, "office_conversion_scenario"]]
       .filter(([r]) => r).map(([, id]) => id as string))
@@ -3611,7 +3639,13 @@ async function main(): Promise<void> {
       const all = reachExclusions(reachParts, reachCounty, { hb2185Homes: 2 }, []);
       const rows = all.filter((r) => !basisCounties.has(r.county)).map((r) => ({ place: r.place, county: r.county }));
       const sh = await placeSplitShares(DATA, [...rows, ...reached]);
-      return { exclude: rows, outside: sh.outside, split: split ? { ...split, inside: sh.inside } : undefined,
+      // freeze-5 (D-396 Minor 1, step 3): the opt-out against the tier exclusions plus the reached basis places; opt-out
+      // rows inside towns outside every tier are dropped (those towns get no missing-middle share at all)
+      const outM = new Set(rows.map((x) => municipality(x.place)));
+      const optTierRows = optRows.filter((o) => !outM.has(municipality(o.place)));
+      const optOut = optOutArg && optTierRows.length ? { rows: optTierRows, floor: optFloor, basisPlaces: reached.map((b) => b.place),
+        outside: await optOutOutsideShares(DATA, optTierRows.map((x) => ({ place: x.place, county: x.county })), optFloor, [...rows, ...reached]) } : undefined;
+      return { exclude: rows, outside: sh.outside, split: split ? { ...split, inside: sh.inside } : undefined, optOut,
         note: `D-381: missing middle under HB 2185 section 602(d) is split over the municipalities in a tier; blocks in the ${new Set(rows.map((r) => municipality(r.place))).size} municipalities outside every tier get no share${F5_DISTRICT_SHARE > 0 ? " (the district-reading share is a county-level sensitivity; districts keep the bill reading's split)" : ""}.${[...new Set(all.filter((r) => basisCounties.has(r.county)).map((r) => r.county))].length ? ` In ${[...new Set(all.filter((r) => basisCounties.has(r.county)).map((r) => r.county))].join(", ")} (a county with a D-229 basis place) the basis split is kept and the tier exclusion is not applied in the district split.` : ""}` };
     })() : undefined;
     const scenMain = tierSetup ? scen.filter((x) => x.id !== MMID) : scen;
@@ -3621,7 +3655,7 @@ async function main(): Promise<void> {
     // An accounting identity, not a test of the model: districts must add to the state draw by draw.
     if (tierSetup) {
       const mm = scen.filter((x) => x.id === MMID);
-      const o2 = districtIncrements({ shares, outside: tierSetup.outside, exclude: tierSetup.exclude, scenarios: mm, draws, baselineBalance2031: districtBaselineBalance2031, ...(tierSetup.split ? { split: tierSetup.split } : {}), ...(allocation ? { allocation } : {}),
+      const o2 = districtIncrements({ shares, outside: tierSetup.outside, exclude: tierSetup.exclude, scenarios: mm, draws, baselineBalance2031: districtBaselineBalance2031, ...(tierSetup.split ? { split: tierSetup.split } : {}), ...(allocation ? { allocation } : {}), ...(tierSetup.optOut ? { optOut: tierSetup.optOut } : {}),
         ...partSinkArg, drawsSink: (ch: "lower" | "upper", id: string, d: string, v: Float64Array) => { fiveDraws.set(`${ch}|${id}|${d}`, v); if (DISTRICT_DRAWS.has(id)) districtDraws.push({ ch, id, d, v: Float32Array.from(v) }); } });
       type DRow = { district: string; homes_added_five_year: Record<string, unknown>; balance_2027_2031?: Record<string, unknown> };
       for (const ch of ["lower", "upper"] as const) {
@@ -3667,7 +3701,7 @@ async function main(): Promise<void> {
         districtIncrements({ shares: sh, outside, exclude: DISTRICT_EXCLUDE, scenarios: sc, draws, ...(split ? { split } : {}), ...(allocation ? { allocation } : {}), ...(optOutArg ? { optOut: optOutArg } : {}), drawsSink: sink });
       };
       const allocateTier: Allocate = (sh, sc, sink) => {
-        districtIncrements({ shares: sh, outside: tierSetup!.outside, exclude: tierSetup!.exclude, scenarios: sc, draws, ...(tierSetup!.split ? { split: tierSetup!.split } : {}), ...(allocation ? { allocation } : {}), drawsSink: sink });
+        districtIncrements({ shares: sh, outside: tierSetup!.outside, exclude: tierSetup!.exclude, scenarios: sc, draws, ...(tierSetup!.split ? { split: tierSetup!.split } : {}), ...(allocation ? { allocation } : {}), ...(tierSetup!.optOut ? { optOut: tierSetup!.optOut } : {}), drawsSink: sink });
       };
       type Row = { district: string; homes_added_five_year: Record<string, { reached: boolean | null; homes_added_five_year: YR | null } | undefined>; baseline_homes_permitted_five_year?: YR | null };
       const rowsOf = (ch: "lower" | "upper") => new Map((out[ch] as Row[]).map((x) => [x.district, x]));
@@ -4252,7 +4286,7 @@ async function main(): Promise<void> {
       counties: demoCounties,
     },
     hazards: {
-      method: "Hazard construction add-ons (% of hard cost, assumptions/hazards.yaml) by tier: wind (HUD wind zones II–III; Florida HVHZ = Miami-Dade, Broward; Alaska special wind region, local determination), flood (FEMA NFHL A/V share of mapped land × new-building share), seismic (USGS ASCE 7-16 S_DS, Site Class D → 2018/2021 IRC category), snow (HUD roof-load zones), cold (PNNL IECC climate zone). Structural = max(wind, seismic); others add. Multiplier = ((1 + add-on) / (1 + add-on at the cost source))^(1 − share already in permit valuations). Insurance: national median per home × (county homeowners premium ÷ national − 1) × growth since 2022 (Treasury FIO 2022; RHFS 2024), plus expected flood insurance in A/V zones (OpenFEMA v3). Wildfire and NRI-based tiers wait for a terms check (D-055).",
+      method: "Hazard construction add-ons (% of hard cost, assumptions/hazards.yaml) by tier: wind (HUD wind zones II–III; Florida HVHZ = Miami-Dade, Broward; Alaska special wind region, local determination), flood (FEMA NFHL A/V share of mapped land × new-building share; where the digital map covers under 90% of a county's land, Westmoreland in Pennsylvania at about 2%, the share of the county's land instead, flood land counted only where mapped, which reads low; freeze-5), seismic (USGS ASCE 7-16 S_DS, Site Class D → 2018/2021 IRC category), snow (HUD roof-load zones), cold (PNNL IECC climate zone). Structural = max(wind, seismic); others add. Multiplier = ((1 + add-on) / (1 + add-on at the cost source))^(1 − share already in permit valuations). Insurance: national median per home × (county homeowners premium ÷ national − 1) × growth since 2022 (Treasury FIO 2022; RHFS 2024), plus expected flood insurance in A/V zones (OpenFEMA v3). Wildfire and NRI-based tiers wait for a terms check (D-055).",
       attribution: "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA.",
       missing_tables: missingHazardTables,
       counties: hazardMath,
@@ -4321,9 +4355,9 @@ async function main(): Promise<void> {
   // the run's lever settings (room share after the setbacks factor), in parta/l0.ts's shape. Reading only.
   if (process.env.GLASSBOX_ELIGIBILITY_DUMP) {
     const ac = aduCounties();
-    writeFileSync(process.env.GLASSBOX_ELIGIBILITY_DUMP, JSON.stringify({ what: "eligible lots (l0) and lot-room share per county and draw at the run's lever settings (D-387; docs/f5-wiring/UF.md)", run_id: id, draws, seed, lever_settings: leverSettings,
+    writeFileSync(process.env.GLASSBOX_ELIGIBILITY_DUMP, JSON.stringify({ what: "eligible lots (l0, unrounded) and lot-room share per county and draw at the run's lever settings (D-387; docs/f5-wiring/UF.md)", run_id: id, grid_key: process.env.GLASSBOX_GRID_KEY ?? null, draws, seed, lever_settings: leverSettings,
       counties: Object.fromEntries(contexts.map((c, i) => [c.geoid, { density_class: c.densityClass ?? null, basis: eligibility[i]?.basis ?? null,
-        l0: Array.from(c.eligibleLotsDraws ?? new Float64Array(draws).fill(c.sfDetached), (x) => Math.round(x)), room_share: ac[i]!.roomShareDraws ? Array.from(ac[i]!.roomShareDraws!, (x) => Number(x.toFixed(5))) : null }])) }) + "\n");
+        l0: Array.from(c.eligibleLotsDraws ?? new Float64Array(draws).fill(c.sfDetached)), room_share: ac[i]!.roomShareDraws ? Array.from(ac[i]!.roomShareDraws!, (x) => Number(x.toFixed(5))) : null }])) }) + "\n");
   }
   mark("assemble and write output");
   writeFileSync(`${OUT_DIR}/profile_${stateFips}.json`, JSON.stringify({

@@ -108,3 +108,7 @@ U5 as written stays in the tests as a strict xfail (its failure is the record). 
 ## After the freeze (candidates)
 
 - Station-area parcel areas from a cleared parcel source, to replace census land per home in the TOD lot bins (D-391: the typical station lot holds about 15 homes at 4 stories, while the average used for the totals is about 26).
+
+## Freeze-5, step 1 (D-405)
+
+- Done by the integrator: HB 2185 runs on its 602(d) reading (`--reach-population hb2185`); the eligibility dump writes unrounded draws with the grid key; the run file lists each tier's excluded county parts (`excluded_places.reach_population.excluded_county_subdivisions_by_tier`); the ledger dump writes the TOD county-year draws (`tod/<county>/<year>`); Westmoreland's add-on takes the partial-map flood share.

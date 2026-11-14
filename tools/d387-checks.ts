@@ -209,7 +209,8 @@ if (need("official", "explicit official flags", ["f5x_official_0_flags_current",
 {
   const L = "reach_population";
   for (const [base, names] of [["current", ["missing_middle_benchmark", "parking_benchmark", "fee_benchmark", "adu_benchmark"]], ["hb2186", ["adu_all_types", "adu_benchmark"]], ["sb1346", ["adu_all_types", "adu_benchmark"]], ["hb2185", ["missing_middle_benchmark"]]] as const) {
-    const off = base === "current" ? "official_current" : `official_${base}`;
+    // freeze-5: HB 2185's official run is its 602(d) reading, so its population chain starts at the statewide what-if run
+    const off = base === "current" ? "official_current" : base === "hb2185" ? "f5_reach_statewide_hb2185" : `official_${base}`;
     const ids = [off, `f5_reach_5000_${base}`, `f5_reach_10000_${base}`, `f5_reach_20000_${base}`];
     if (!need(L, `${base}: reach runs`, ids)) continue;
     for (const id of ids.slice(1)) generic(L, id, [...names]);
@@ -225,13 +226,20 @@ if (need("official", "explicit official flags", ["f5x_official_0_flags_current",
     const bad = Object.entries(b).filter(([g, x]) => (a[g]?.lots_reached ?? 1) > x.lots_reached + 1e-9).map(([g]) => g);
     record(L, "with --exclude-places, each county's reach is at most the place-only reach (nesting)", !bad.length, bad.join(", ") || `${Object.keys(b).length} counties with places`);
   }
-  if (need(L, "hb2185 district share", ["f5_reach_hb2185_ds0_hb2185", "f5x_reach_hb2185_ds0p5_hb2185"])) {
-    const t0 = run("f5_reach_hb2185_ds0_hb2185").excluded_places.reach_population.counties as Record<string, Json>;
+  if (need(L, "hb2185 district share", ["official_hb2185", "f5x_reach_hb2185_ds0p5_hb2185", "f5_reach_statewide_hb2185"])) {
+    const t0 = run("official_hb2185").excluded_places.reach_population.counties as Record<string, Json>;
     const t5 = run("f5x_reach_hb2185_ds0p5_hb2185").excluded_places.reach_population.counties as Record<string, Json>;
     const half = Object.entries(t0).filter(([g, x]) => Math.abs((1 - t5[g]!.lots_reached_2_or_more) - 0.5 * (1 - x.lots_reached_2_or_more)) > 2e-4).map(([g]) => g);
     record(L, "hb2185 at district share 0.5: each county's excluded lot share is half that at 0 (2-home tier, 4-decimal records)", !half.length, half.slice(0, 5).join(", "));
-    for (const id of ["f5_reach_hb2185_ds0_hb2185", "f5x_reach_hb2185_ds0p5_hb2185"]) { generic(L, id, ["missing_middle_benchmark"]); same(L, `${id}: other scenarios unchanged (602(d) acts on missing middle only)`, id, "official_hb2185", others(["missing_middle_benchmark"])); }
-    chain(L, "hb2185: district share 0.5 never below share 0 (county, year, draw)", ["f5_reach_hb2185_ds0_hb2185", "f5x_reach_hb2185_ds0p5_hb2185"], "missing_middle_benchmark", "le");
+    for (const id of ["official_hb2185", "f5x_reach_hb2185_ds0p5_hb2185"]) { generic(L, id, ["missing_middle_benchmark"]); same(L, `${id}: other scenarios unchanged (602(d) acts on missing middle only)`, id, "f5_reach_statewide_hb2185", others(["missing_middle_benchmark"])); }
+    generic(L, "f5_reach_statewide_hb2185", ["missing_middle_benchmark"]);
+    chain(L, "hb2185: district share 0.5 never below share 0 (county, year, draw)", ["official_hb2185", "f5x_reach_hb2185_ds0p5_hb2185"], "missing_middle_benchmark", "le");
+    chain(L, "hb2185: the 602(d) reading never above the statewide reading (county, year, draw)", ["official_hb2185", "f5_reach_statewide_hb2185"], "missing_middle_benchmark", "le");
+    // freeze-5: each tier's excluded county parts are recorded and nested (tier 4 leaves out the most)
+    const byTier = run("official_hb2185").excluded_places.reach_population.excluded_county_subdivisions_by_tier as Record<string, string[]> | undefined;
+    const sub = (a: string[], b: string[]) => { const B = new Set(b); return a.every((x) => B.has(x)); };
+    record(L, "hb2185: excluded county parts recorded for each tier, tier 2 inside tier 3 inside tier 4", !!byTier && sub(byTier["2"]!, byTier["3"]!) && sub(byTier["3"]!, byTier["4"]!) && byTier["4"]!.every((x) => /^\d{10}$/.test(x)),
+      byTier ? `tier 4 ${byTier["4"]!.length}, tier 3 ${byTier["3"]!.length}, tier 2 ${byTier["2"]!.length} county parts` : "not recorded");
   }
   // District check 6: the districts whose 2020 populated blocks all lie in excluded municipalities (from the frozen
   // block to county-subdivision map and the block assignment) must be exactly the run's districts_not_reached.
@@ -254,7 +262,7 @@ if (need("official", "explicit official flags", ["f5x_official_0_flags_current",
     return out;
   };
   for (const [id, scenarios, codesOf] of [["f5_reach_20000_current", ["missing_middle_benchmark", "parking_benchmark", "fee_benchmark", "adu_benchmark"], (d: Json) => d.excluded_places.reach_population.excluded_county_subdivisions as string[]],
-    ["f5_reach_hb2185_ds0_hb2185", ["missing_middle_benchmark"], (d: Json) => d.district_increments.hb2185_tiers_district_excluded_county_subdivisions as string[]]] as const) {
+    ["official_hb2185", ["missing_middle_benchmark"], (d: Json) => d.district_increments.hb2185_tiers_district_excluded_county_subdivisions as string[]]] as const) {
     if (!need(L, `${id}: districts wholly outside the reach`, [id])) continue;
     const d = run(id), codes = codesOf(d);
     if (!codes) { record(L, `${id}: districts wholly in excluded municipalities equal districts_not_reached`, false, "the run lists no excluded county subdivisions"); continue; }
@@ -269,8 +277,8 @@ if (need("official", "explicit official flags", ["f5x_official_0_flags_current",
   if (need(L, "counties example", ["f5x_reach_counties_example_current"])) generic(L, "f5x_reach_counties_example_current", ["missing_middle_benchmark"]);
 
   // ---------------------------------------------------------------------------------------------- D-388 opt_out (I.md)
-  const O = "opt_out", OPT_SC: Record<string, string[]> = { current: ["missing_middle_benchmark", "parking_benchmark", "fee_benchmark", "adu_benchmark"], hb2186: ["adu_all_types", "adu_benchmark"], sb1346: ["adu_all_types", "adu_benchmark"], hb2185: ["missing_middle_benchmark"] };
-  const offOf = (b: string) => (b === "current" ? "official_current" : `official_${b}`);
+  const O = "opt_out", OPT_SC: Record<string, string[]> = { current: ["missing_middle_benchmark", "parking_benchmark", "fee_benchmark", "adu_benchmark"], hb2186: ["adu_all_types", "adu_benchmark"], sb1346: ["adu_all_types", "adu_benchmark"], hb2185: ["missing_middle_benchmark"], hb2185sw: ["missing_middle_benchmark"] };
+  const offOf = (b: string) => (b === "current" ? "official_current" : b === "hb2185sw" ? "f5_reach_statewide_hb2185" : `official_${b}`);
   for (const [b, names] of Object.entries(OPT_SC)) for (const m of ["no_floor", "floor"]) for (const sd of [1, 2, 3]) {
     const ids = [offOf(b), ...["0p25", "0p5", "0p7"].map((x) => `f5_opt_${m}_${x}_s${sd}_${b}`)];
     if (!need(O, `${b} ${m} seed ${sd}: share runs`, ids)) continue;
@@ -287,6 +295,30 @@ if (need("official", "explicit official flags", ["f5x_official_0_flags_current",
     if (need(O, `${b} ${x}: floor pair`, [a, f])) for (const n of names) { const r = order(cube(a, n)!, cube(f, n)!, "le"); record(O, `${b} share ${x}: no floor <= floor, ${n}`, r.pass, r.detail); }
   }
   if (need(O, "share 0", ["f5x_opt_floor_0_current", "official_current"])) same(O, "share 0 equals no opt-out exactly", "f5x_opt_floor_0_current", "official_current", OTHERS_ALL);
+  // freeze-5 (D-396 Minor 1): the opt-out on HB 2185's 602(d) reading, four checks
+  if (need(O, "share 0 on the 602(d) reading", ["f5x_opt_floor_0_hb2185", "official_hb2185"])) same(O, "602(d) reading: share 0 equals no opt-out exactly", "f5x_opt_floor_0_hb2185", "official_hb2185", OTHERS_ALL);
+  {
+    const ids = ["no_floor", "floor"].flatMap((m) => ["0p125", "0p25", "0p375", "0p5", "0p7"].flatMap((x) => [1, 2, 3].map((sd) => `f5_opt_${m}_${x}_s${sd}_hb2185`)));
+    if (need(O, "602(d) reading: opt-out runs", ["official_hb2185", ...ids])) {
+      const t0 = run("official_hb2185").excluded_places.reach_population.counties as Record<string, Json>;
+      const nest: string[] = [], above: string[] = [], dist: string[] = [], rec: string[] = [];
+      for (const id of ids) {
+        const d = run(id), t = d.excluded_places.reach_population?.counties as Record<string, Json> | undefined;
+        if (!t || !d.excluded_places.opt_out?.hb2185_602d) { rec.push(id); continue; }
+        for (const [g, x] of Object.entries(t)) {
+          if (!(x.lots_reached_4 <= x.lots_reached_3_or_more + 1e-4 && x.lots_reached_3_or_more <= x.lots_reached_2_or_more + 1e-4)) nest.push(`${id} ${g}`);
+          for (const k of ["lots_reached_4", "lots_reached_3_or_more", "lots_reached_2_or_more"]) if (x[k] > t0[g]![k] + 1e-4) above.push(`${id} ${g} ${k}`);
+        }
+        const sums = d.district_increments.checks.districts_sum_to_state_per_draw as Record<string, boolean>;
+        const bad = Object.entries(sums).filter(([, ok]) => !ok).map(([k]) => k);
+        if (bad.length || !Object.keys(sums).some((k) => k.endsWith(":missing_middle_benchmark"))) dist.push(`${id}: ${bad.join(", ") || "no missing-middle district identity"}`);
+      }
+      record(O, "602(d) reading with an opt-out: the opt-out record and its 602(d) disclosure in every run", !rec.length, rec.slice(0, 5).join(", "));
+      record(O, "602(d) reading with an opt-out: tiers stay nested (4 inside 3 inside 2) in every county of every run", !nest.length, nest.slice(0, 5).join(", "));
+      record(O, "602(d) reading with an opt-out: no tier reaches more lots than the reading alone", !above.length, above.slice(0, 5).join(", "));
+      record(O, "602(d) reading with an opt-out: districts add to the state draw by draw in every scenario (missing middle's tier split included)", !dist.length, dist.slice(0, 5).join("; "));
+    }
+  }
   if (need(O, "floor credit 0", ["f5x_opt_floor0_current", "f5_opt_no_floor_0p25_s1_current"])) same(O, "a floor of 0 equals no floor (share 0.25, seed 1)", "f5x_opt_floor0_current", "f5_opt_no_floor_0p25_s1_current", OPT_SC.current!);
   if (need(O, "share 1", ["f5x_opt_no_floor_1_current"])) {
     for (const n of OPT_SC.current!) { const c = cube("f5x_opt_no_floor_1_current", n); const r = c ? allZero(c) : { pass: false, detail: "missing" }; record(O, `share 1 with no floor gives 0: ${n} (every county, year and draw)`, r.pass, r.detail); }
@@ -393,6 +425,7 @@ if (need("official", "explicit official flags", ["f5x_official_0_flags_current",
     const ms2 = scen(run(`f5_max_stories_2_${b}`), "missing_middle_benchmark")!.max_stories;
     record(M, `${b}: no cost factor or share at 3 stories or fewer`, !ms2?.taller_form_cost_factor, "");
   }
+  if (need(M, "3 stories with the 602(d) tiers", ["f5x_max_stories_3_hb2185", "official_hb2185"])) same(M, "602(d) tiers: 3 stories (official) equals the tiers alone", "f5x_max_stories_3_hb2185", "official_hb2185", OTHERS_ALL);
   if (need(M, "repeat run", ["f5x_repeat_max_stories_4_middle"])) same(M, "same seed gives identical results (4 stories, run twice)", "f5_max_stories_4_middle", "f5x_repeat_max_stories_4_middle", ["missing_middle_benchmark"]);
 }
 
@@ -405,7 +438,7 @@ if (need("official", "explicit official flags", ["f5x_official_0_flags_current",
   for (const id of h.slice(1)) { generic(L, id, ["missing_middle_benchmark"]); same(L, `${id}: other scenarios unchanged`, id, "official_hb2185", others(["missing_middle_benchmark", "parking_benchmark"])); }
   const z = allZero(cube("f5_parking_cap_2_parking", "parking_benchmark")!);
   record(L, "cap 2 gives 0 parking homes in every county, year and draw", z.pass, z.detail);
-  if (need(L, "minimums-kept run", ["mm_u4_required"])) same(L, "cap 2 on the HB 2185 market-parking run equals the minimums-kept run", "f5_parking_cap_2_hb2185", "mm_u4_required", ["missing_middle_benchmark"]);
+  if (need(L, "minimums-kept run", ["f5x_hb2185_required_tiers"])) same(L, "cap 2 on the HB 2185 market-parking run equals the minimums-kept run (602(d) reading)", "f5_parking_cap_2_hb2185", "f5x_hb2185_required_tiers", ["missing_middle_benchmark"]);
   chain(L, "parking homes non-increasing in the cap 0 >= 0.5 >= 1 >= 2 (county, year, draw)", p, "parking_benchmark", "ge");
   chain(L, "HB 2185 missing middle non-increasing in the cap (county, year, draw)", h, "missing_middle_benchmark", "ge");
   const sp = p.map((id) => { const s = scen(run(id), "parking_benchmark")!; return { id, built: s.spaces_built_anyway_per_home, req: s.spaces_required_per_home }; });
@@ -484,8 +517,8 @@ for (const [base, n] of [["middle", "missing_middle_benchmark"], ["hb2185", "mis
   emu("relief_odds", n, [`f5_hearing_0p8_${base}`, 0.8], [`f5_hearing_0p95_${base}`, 0.95], [`f5_hearing_0p875_${base}`, 0.875]);
   emu("design_premium", n, [`f5_local_review_0p02_${base}`, 0.02], [`f5_local_review_0p05_${base}`, 0.05], [`f5_local_review_0p035_${base}`, 0.035]);
 }
-for (const [b, n] of [["current", "missing_middle_benchmark"], ["hb2186", "adu_all_types"], ["sb1346", "adu_all_types"], ["hb2185", "missing_middle_benchmark"]] as const) for (const m of ["no_floor", "floor"]) {
-  emu("opt_out_share", n, [b === "current" ? "official_current" : `official_${b}`, 0], [`f5_opt_${m}_0p25_s1_${b}`, 0.25], [`f5_opt_${m}_0p125_s1_${b}`, 0.125]);
+for (const [b, n] of [["current", "missing_middle_benchmark"], ["hb2186", "adu_all_types"], ["sb1346", "adu_all_types"], ["hb2185", "missing_middle_benchmark"], ["hb2185sw", "missing_middle_benchmark"]] as const) for (const m of ["no_floor", "floor"]) {
+  emu("opt_out_share", n, [b === "current" ? "official_current" : b === "hb2185sw" ? "f5_reach_statewide_hb2185" : `official_${b}`, 0], [`f5_opt_${m}_0p25_s1_${b}`, 0.25], [`f5_opt_${m}_0p125_s1_${b}`, 0.125]);
   emu("opt_out_share", n, [`f5_opt_${m}_0p25_s1_${b}`, 0.25], [`f5_opt_${m}_0p5_s1_${b}`, 0.5], [`f5_opt_${m}_0p375_s1_${b}`, 0.375]);
 }
 emu("fee_amount", "fee_benchmark", ["f5_fee_amount_25000", 25000], ["official_current", 50000], ["f5_fee_amount_37500", 37500]);
@@ -508,8 +541,8 @@ for (const n of [4, 5, 6]) table.push({ lever: "single_stair", setting: `${n} st
 for (const n of [3000, 5000, 10000]) { const t = table.find((x) => x.run === `f5_min_lot_size_${n}`); if (!t) table.push({ lever: "min_lot_size", setting: `${n} sq ft`, run: `f5_min_lot_size_${n}`, scenario: "lot_size_cap_scenario", statewide_five_year: run(`f5_min_lot_size_${n}`).lot_size_cap_scenario.increment_vs_baseline.five_year_total }); }
 for (const c of ["0 official", "0p5", "1", "2"]) { row("parking_per_home", `${c.replace("p", ".")} (parking)`, c.startsWith("0 ") ? "official_current" : `f5_parking_cap_${c}_parking`, "parking_benchmark"); row("parking_per_home", `${c.replace("p", ".")} (HB 2185)`, c.startsWith("0 ") ? "official_hb2185" : `f5_parking_cap_${c}_hb2185`, "missing_middle_benchmark"); }
 for (const x of [0, 10000, 25000, 37500, 50000, 62500, 75000, 87500, 100000]) row("fee_amount", `$${x.toLocaleString("en-US")}${x === 50000 ? " official" : ""}`, x === 50000 ? "official_current" : `f5_fee_amount_${x}`, "fee_benchmark");
-for (const [b, names] of [["current", ["missing_middle_benchmark", "parking_benchmark", "fee_benchmark", "adu_benchmark"]], ["hb2186", ["adu_all_types"]], ["sb1346", ["adu_all_types"]], ["hb2185", ["missing_middle_benchmark"]]] as const) for (const n of names) for (const s of ["statewide", "5000", "10000", "20000"]) row("reach_population", `${s} (${b}, ${n})`, s === "statewide" ? (b === "current" ? "official_current" : `official_${b}`) : `f5_reach_${s}_${b}`, n);
-row("reach_population", "hb2185 tiers (district share 0)", "f5_reach_hb2185_ds0_hb2185", "missing_middle_benchmark"); row("reach_population", "hb2185 tiers (district share 0.5, sensitivity)", "f5x_reach_hb2185_ds0p5_hb2185", "missing_middle_benchmark");
+for (const [b, names] of [["current", ["missing_middle_benchmark", "parking_benchmark", "fee_benchmark", "adu_benchmark"]], ["hb2186", ["adu_all_types"]], ["sb1346", ["adu_all_types"]], ["hb2185", ["missing_middle_benchmark"]]] as const) for (const n of names) for (const s of ["statewide", "5000", "10000", "20000"]) row("reach_population", `${s} (${b}, ${n})`, s === "statewide" ? (b === "current" ? "official_current" : b === "hb2185" ? "f5_reach_statewide_hb2185" : `official_${b}`) : `f5_reach_${s}_${b}`, n);
+row("reach_population", "hb2185 tiers official (district share 0)", "official_hb2185", "missing_middle_benchmark"); row("reach_population", "hb2185 tiers (district share 0.5, sensitivity)", "f5x_reach_hb2185_ds0p5_hb2185", "missing_middle_benchmark");
 for (const x of ["rail", "10", "15", "20", "30"]) row("tod_frequency", x === "15" ? "15 minutes official" : x === "rail" ? "rail only" : `${x} minutes`, x === "15" ? "official_current" : `f5_tod_stops_${x}`, "tod_benchmark");
 for (const [base, off, n] of [["middle", "official_current", "missing_middle_benchmark"], ["hb2185", "official_hb2185", "missing_middle_benchmark"], ["middle", "official_current", "adu_benchmark"], ["sb1346_detached", "official_sb1346", "adu_benchmark"]] as const) {
   row("by_right", `by right official (${base})`, off, n);
@@ -518,7 +551,7 @@ for (const [base, off, n] of [["middle", "official_current", "missing_middle_ben
   for (const x of ["0", "0p02", "0p035", "0p05", "0p08"]) row("design_standards", `local review, premium ${x.replace("p", ".")} (${base})`, `f5_local_review_${x}_${base}`, n);
 }
 
-for (const [b, n] of [["current", "missing_middle_benchmark"], ["hb2186", "adu_all_types"], ["sb1346", "adu_all_types"], ["hb2185", "missing_middle_benchmark"]] as const) for (const m of ["no_floor", "floor"]) for (const x of ["0p25", "0p5", "0p7"]) {
+for (const [b, n] of [["current", "missing_middle_benchmark"], ["hb2186", "adu_all_types"], ["sb1346", "adu_all_types"], ["hb2185", "missing_middle_benchmark"], ["hb2185sw", "missing_middle_benchmark"]] as const) for (const m of ["no_floor", "floor"]) for (const x of ["0p25", "0p5", "0p7"]) {
   const ids = [1, 2, 3].map((sd) => `f5_opt_${m}_${x}_s${sd}_${b}`);
   if (ids.every(has)) table.push({ lever: "opt_out", setting: `${m.replace("_", " ")}, share ${x.replace("p", ".")} (${b}, ${n})`, run: ids[0], scenario: n, statewide_five_year: total(run(ids[0]!), n), seed_p50s: ids.map((id) => total(run(id), n).p50) });
 }

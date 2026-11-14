@@ -59,7 +59,7 @@ where `rk` is `reformReach(reachExclusions(parts, countyHomes, { hb2185Homes: k,
 
 - Every published run at the default (`statewide`, no new flag): all PA, NH and other-state runs, the workspace and answer bundles, district figures, every `combos.json` cite.
 - The SB 1346 runs (`--exclude-places 4260000:42101,4261000:42003`): `reformReach` with one place per county is unchanged bit for bit (tested: `Object.is` on both reaches).
-- The HB 2185 run (`--set middle_max_units=4 --middle-parking market`) and HB 2186 run: no exclusion, unchanged.
+- The HB 2185 run (`--set middle_max_units=4 --middle-parking market`) and HB 2186 run: no exclusion, unchanged. (Freeze-5, D-405: HB 2185's official run now adds `--reach-population hb2185`; the statewide reading is the stored what-if `f5_reach_statewide_hb2185`.)
 
 Run IDs and the model code hash change (exclusions.ts changed); values do not.
 

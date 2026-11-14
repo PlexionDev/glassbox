@@ -74,3 +74,13 @@ test("Alaska special wind region: wide range from no premium up to the HVHZ maxi
   const l = hazardAddOns({ ...none, wind: "special" }, "adu", p, 0, true).lines[0]!;
   assert.equal(l.tier, "special wind region, local determination");
 });
+
+test("freeze-5 partial flood map: shares are taken over the county's land (mapped share x coverage), add-on and insurance alike", () => {
+  const mapped = { ...none, aShare: 0.895 }, partial = { ...mapped, floodMapCoverage: 0.021897 }, same = { ...none, aShare: 0.895 * 0.021897 };
+  for (let d = 0; d < D; d++) for (const proto of ["adu", "middle", "midrise"] as const) {
+    assert.ok(Math.abs(hazardAddOns(partial, proto, p, d).total - hazardAddOns(same, proto, p, d).total) < 1e-12);
+    assert.ok(Math.abs(extraInsurancePerHome(partial, proto, p, d, 4).flood - extraInsurancePerHome(same, proto, p, d, 4).flood) < 1e-9);
+    assert.ok(hazardAddOns(partial, proto, p, d).total <= hazardAddOns(mapped, proto, p, d).total);
+  }
+  assert.equal(hazardAddOns({ ...mapped, floodMapCoverage: 1 }, "middle", p, 0).total, hazardAddOns(mapped, "middle", p, 0).total);
+});

@@ -114,7 +114,8 @@ export const LEVER_RUN_SETTINGS: Record<string, Settings> = {
   official_current: { ...MM(6, "required"), fee_cut: 0.5, tod_radius: 0.5, fee_amount: 50000 },
   official_hb2186: ADU(600, "covered", "off"),
   official_sb1346: ADU(600, "excluded", "on"),
-  official_hb2185: MM(4, "none"),
+  // freeze-5: HB 2185's official run is its own section 602(d) reading (tiers by town size)
+  official_hb2185: { ...MM(4, "none"), reach_population: "hb2185" },
   ...Object.fromEntries([2, 3, 4, 5].map((u) => [`mm_u${u}_required`, MM(u, "required")])),
   ...Object.fromEntries([2, 3, 5, 6].map((u) => [`mm_u${u}_market`, MM(u, "none")])),
   ...Object.fromEntries([0.1, 0.25, 0.4, 0.6, 0.75, 0.9, 1].map((s) => [`fee_cut_${Math.round(s * 100)}`, { fee_cut: s }])),
@@ -127,7 +128,7 @@ export const LEVER_RUN_SETTINGS: Record<string, Settings> = {
 function F5_RUN_SETTINGS(): Record<string, Settings> {
   const out: Record<string, Settings> = {};
   const adu = { hb2186: ADU(600, "covered", "off"), sb1346: ADU(600, "excluded", "on") } as const;
-  const mm = { middle: MM(6, "required"), hb2185: MM(4, "none") } as const;
+  const mm = { middle: MM(6, "required"), hb2185: { ...MM(4, "none"), reach_population: "hb2185" } as Settings } as const;
   const tag = (x: number | string) => String(x).replace(".", "p").replace("-", "_");
   for (const b of ["hb2186", "sb1346"] as const) {
     for (const n of ["0", "2"] as const) out[`f5_adu_per_lot_${n}_${b}`] = { ...adu[b], adu_per_lot: n };
@@ -147,14 +148,15 @@ function F5_RUN_SETTINGS(): Record<string, Settings> {
     out[`f5_reach_${n}_current`] = { ...MM(6, "required"), fee_cut: 0.5, tod_radius: 0.5, reach_population: n };
     out[`f5_reach_${n}_hb2186`] = { ...adu.hb2186, reach_population: n };
     out[`f5_reach_${n}_sb1346`] = { ...adu.sb1346, reach_population: n };
-    out[`f5_reach_${n}_hb2185`] = { ...mm.hb2185, reach_population: n };
+    out[`f5_reach_${n}_hb2185`] = { ...MM(4, "none"), reach_population: n };
   }
-  out.f5_reach_hb2185_ds0_hb2185 = { ...mm.hb2185, reach_population: "hb2185" };
+  // freeze-5: HB 2185 applied in every municipality (a what-if; the 602(d) reading is official)
+  out.f5_reach_statewide_hb2185 = { ...MM(4, "none"), reach_population: "statewide" };
   for (const n of ["3000", "5000", "10000"] as const) out[`f5_min_lot_size_${n}`] = { min_lot_size: n };
   for (const n of ["4", "5", "6"] as const) out[`f5_single_stair_${n}`] = { single_stair: n };
   for (const x of ["rail", "10", "20", "30"] as const) out[`f5_tod_stops_${x}`] = { tod_radius: 0.5, tod_frequency: x };
   for (const x of [0, 10000, 25000, 37500, 62500, 75000, 87500, 100000]) out[`f5_fee_amount_${x}`] = { fee_cut: 0.5, fee_amount: x };
-  const optBases: [string, Settings][] = [["current", { ...MM(6, "required"), fee_cut: 0.5, tod_radius: 0.5, fee_amount: 50000 }], ["hb2186", adu.hb2186], ["sb1346", adu.sb1346], ["hb2185", mm.hb2185]];
+  const optBases: [string, Settings][] = [["current", { ...MM(6, "required"), fee_cut: 0.5, tod_radius: 0.5, fee_amount: 50000 }], ["hb2186", adu.hb2186], ["sb1346", adu.sb1346], ["hb2185", mm.hb2185], ["hb2185sw", { ...MM(4, "none"), reach_population: "statewide" }]];
   for (const [base, st] of optBases) for (const m of ["no_floor", "floor"] as const) {
     // D-396 M2: every stored share at the three selection seeds (the slider snaps to these shares)
     for (const x of OPT_SHARES) for (const sd of [1, 2, 3]) out[`f5_opt_${m}_${tag(x)}_s${sd}_${base}`] = { ...st, opt_out: m, opt_out_share: x, opt_out_seed: sd };
@@ -171,7 +173,8 @@ const off = (ks: LeverId[]): Settings => Object.fromEntries(ks.map((k) => [k, F5
 export const POLICY_LEVERS: Partial<Record<PolicyId, PolicyLevers>> = {
   hb2186: { family: "adu", scenario: "adu_all_types", official: { ...ADU(600, "covered", "off"), adu_types: "all", ...off(F5_ADU) }, levers: ["adu_types", "adu_min_size", "adu_reach", "adu_clock", ...F5_ADU] },
   sb1346: { family: "adu", scenario: "adu_all_types", official: { ...ADU(600, "excluded", "on"), adu_types: "all", ...off(F5_ADU) }, levers: ["adu_types", "adu_min_size", "adu_reach", "adu_clock", ...F5_ADU] },
-  hb2185: { family: "mm", scenario: "missing_middle_benchmark", official: { ...MM(4, "none"), ...off([...F5_MM, "parking_per_home"]) }, levers: ["homes_per_lot", "mm_parking", ...F5_MM, "parking_per_home"] },
+  // freeze-5: HB 2185's official reach is its own section 602(d) reading
+  hb2185: { family: "mm", scenario: "missing_middle_benchmark", official: { ...MM(4, "none"), ...off([...F5_MM, "parking_per_home"]), reach_population: "hb2185" }, levers: ["homes_per_lot", "mm_parking", ...F5_MM, "parking_per_home"] },
   middle: { family: "mm", scenario: "missing_middle_benchmark", official: { ...MM(6, "required"), ...off(F5_MM) }, levers: ["homes_per_lot", "mm_parking", ...F5_MM] },
   fees: { family: "fee", scenario: "fee_benchmark", official: { fee_cut: 0.5, ...off(["fee_amount", "reach_population", "opt_out", "opt_out_share"]) }, levers: ["fee_cut", "fee_amount", "reach_population", "opt_out", "opt_out_share"] },
   fees_documented: { family: "fee", scenario: "fee_companion_documented_fees", official: { fee_cut: 0.5 }, levers: ["fee_cut"] },
@@ -269,8 +272,8 @@ export const LEVER_GROUPS: LeverDef[] = [
     source: "HB 2186 covers them; SB 1346 is read as not covering them (a question for counsel)", evidence: "rule: a reading of the bill text" },
   { id: "reach_population", group: "Where it applies", label: "Only towns above a population, or HB 2185's tiers", plain: "Limit the policy to towns of at least a given 2020 population, or apply HB 2185's own tiers (section 602(d)) to its missing-middle homes.", status: "live",
     control: { lever: "reach_population", kind: "choice", options: [{ value: "statewide", label: "Statewide" }, { value: "5000", label: "Towns of 5,000 or more (what-if)" }, { value: "10000", label: "Towns of 10,000 or more (what-if)" }, { value: "20000", label: "Towns of 20,000 or more (what-if)" }, { value: "hb2185", label: "HB 2185 section 602(d) tiers (the bill's own reading)", only: ["hb2185"] }] },
-    source: "Statewide in every library bill; HB 2185 § 602(d) by whole municipality (2020 census population and Census land area)", evidence: "rule: a reading of the bill text",
-    caveat: "Towns of 5,000, 10,000 or 20,000 people or more are what-if settings: no library bill limits its reach that way. HB 2185 section 602(d)'s tiers are the bill's own reading, applied to its missing-middle homes only. HB 2185's thresholds are applied with 2020 census population and Census land area by municipality, as the bill reads; if a zoning district's own density were meant instead, more lots would qualify (shown as a sensitivity up to half of the excluded lots). Bias: under." },
+    source: "Statewide in every library bill except HB 2185, whose official setting is its own section 602(d) tiers by whole municipality (2020 census population and Census land area)", evidence: "rule: a reading of the bill text",
+    caveat: "Towns of 5,000, 10,000 or 20,000 people or more are what-if settings: no library bill limits its reach that way. HB 2185 section 602(d)'s tiers are the bill's own reading and its official setting, applied to its missing-middle homes only; for HB 2185, Statewide applies its four homes per lot in every municipality, a what-if. HB 2185's thresholds are applied with 2020 census population and Census land area by municipality, as the bill reads; if a zoning district's own density were meant instead, more lots would qualify (shown as a sensitivity up to half of the excluded lots). Bias: under." },
   { id: "tod_radius", group: "Where it applies", label: "Distance from a major transit stop", plain: "How far from a rail stop or frequent bus stop the higher density applies.", status: "live",
     control: { lever: "tod_radius", kind: "slider", min: 0.25, max: 0.75, step: 0.05, unit: "mile", format: (v) => `${v.toFixed(2)} mile` },
     source: "Glassbox's definition: half a mile, the most common radius in state laws", evidence: `${DISAGREES_WITH_EVIDENCE}; limited evidence: no past transit-oriented reform scored` },
@@ -454,6 +457,8 @@ export function interpolate(f: Pick<LeversFile, "runs" | "blocks" | "grid">, lev
   return { between: [lo.id, hi.id], at: [lo.v, hi.v], state: lerp(q(A.state.added_five_year.typical)!, q(B.state.added_five_year.typical)!, t), counties, districts };
 }
 
+/** freeze-5: HB 2185's section 602(d) reading sets the homes allowed per lot by town size. */
+export const TIERS_HOMES = "Under HB 2185's section 602(d) reading, the homes allowed per lot are set by town size: 4, 3 or 2. Set \"Only towns above a population, or HB 2185's tiers\" to \"Statewide\" to change them.";
 /** D-385: cli/run.ts refuses a hearing or local review on the shared all-types lot ledger. */
 export const PROCESS_DETACHED = "A hearing or local design review is modelled on detached ADUs only: the shared lot ledger for every ADU type carries no approval odds, deterrence or review split. Set \"Kinds of ADU counted\" to detached ADUs only.";
 /** cli/run.ts refuses the clock with Philadelphia and Pittsburgh covered (bills/definitions/sb1346.json, clause jurisdiction). */
@@ -473,6 +478,9 @@ export function resolveLevers(f: LeversFile, policy: PolicyId, user: Settings): 
   const scenario = p.family === "adu" && s.adu_types === "detached" ? "adu_benchmark" : p.scenario;
   if (p.family === "adu" && s.adu_clock === "on" && s.adu_reach === "covered") return { kind: "none", reason: CLOCK_REACH };
   if (s.reach_population === "hb2185" && policy !== "hb2185") return { kind: "none", reason: "HB 2185 section 602(d)'s tiers are that bill's own reach; they apply to HB 2185 only." };
+  // freeze-5: under section 602(d) the homes allowed per lot are set by town size (4, 3 or 2), so that lever moves only
+  // with the bill applied in every municipality
+  if (policy === "hb2185" && s.reach_population === "hb2185" && s.homes_per_lot !== 4) return { kind: "none", reason: TIERS_HOMES };
   const run = findRun(f, p.family, s, { scenario });
   if (run && f.blocks[run]?.[scenario]) {
     const block = f.blocks[run]![scenario]!;

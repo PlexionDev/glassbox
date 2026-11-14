@@ -63,7 +63,7 @@ test("every number traces to its run: workspace anchors sit in a cite of a recor
 });
 
 test("your assumptions: every document says so at the top and on every printed page; figures are the lever runs' or a marked straight line", () => {
-  for (const [policy, user, kindWanted] of [["hb2185", { homes_per_lot: 3 }, "exact"], ["fees", { fee_cut: 0.3 }, "approximate"]] as const) {
+  for (const [policy, user, kindWanted] of [["hb2185", { reach_population: "statewide", homes_per_lot: 3 }, "exact"], ["fees", { fee_cut: 0.3 }, "approximate"]] as const) {
     for (const kind of KINDS) {
       const { c, d } = build(GEOS[1]!, policy, kind, user);
       assert.equal(c.resolved.kind, kindWanted);

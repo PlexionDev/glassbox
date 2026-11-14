@@ -25,7 +25,7 @@ import { E191_NOTE, REACH_READINGS, reachOf, uncertainReachText } from "../scope
 import { forecastFor, type Cite, type Geo, type HistoryFile, type PolicyId, type WorkspaceFile } from "../workspace.ts";
 import { BASIS_WORDS, OBSERVED_LABEL, STAGE_TEXT, STEP_IDS, STEP_WORDS, pencilsPassed, ROOM_CHECK, unlockedNote, LENS_NAMES, OUTCOME_WORDS, type BillId, type FunnelArea, type FunnelIndex, type LotsHomes, type LensArea, type LensIndex, type PencilsArea, type PencilsIndex } from "../funnel.ts";
 import { chartImage, chartPlace, chartSvg, Hh, MB, ML, MR, MT, W, type ChartSpec, type Palette, type Q } from "./chart.ts";
-import { bills, esc, I80, lit, prefix, Reader, year, type Block, type ChartKeyItem, type ChartLabel, type Doc, type N, type Seg } from "./doc.ts";
+import { bills, esc, I80, LITERALS, lit, prefix, Reader, year, type Block, type ChartKeyItem, type ChartLabel, type Doc, type N, type Seg } from "./doc.ts";
 import { FISCAL_TEXT, LEVELS, SENSITIVITIES, closureRows, districtFile, fiscalView, scenarioFor, isMiddle, marketValueSchool, signRows, signSentence, type Cell, type FCite, type FiscalBundle, type FiscalView, type Reading } from "../fiscal.ts";
 
 // ---------------------------------------------------------------- inputs
@@ -194,10 +194,10 @@ export function answerSegs(c: Ctx): Seg[] {
 function bannerSegs(c: Ctx): Seg[] | null {
   if (!c.yours) return null;
   const rows = ledger(c.v.policy, c.v.user);
-  const val = (s: string): Seg => (/\d/.test(s) ? lit("setting", s) : s);
+  const val = (s: string): Seg => (!/\d/.test(s) ? s : (LITERALS.setting_text as Set<string>).has(s) ? lit("setting_text", s) : lit("setting", s));
   // D-396 minor 7: the changed levers' evidence labels beside the result, as on screen
   const labels = evidenceLabels(c.v.policy, c.v.user);
-  return [`${resultLabel(c.resolved)}. Changed from official: `, ...rows.flatMap((x, i): Seg[] => [i ? "; " : "", `${x.label}, from `, val(x.from), " to ", val(x.to)]), ". ", ...(labels.length ? [`Evidence: ${labels.join("; ")}. `] : []), "Official figures are one click away in the workspace."];
+  return [`${resultLabel(c.resolved)}. Changed from official: `, ...rows.flatMap((x, i): Seg[] => [i ? "; " : "", ...bills(x.label), ", from ", val(x.from), " to ", val(x.to)]), ". ", ...(labels.length ? [`Evidence: ${labels.join("; ")}. `] : []), "Official figures are one click away in the workspace."];
 }
 
 /** Caveats: one short line (linked to the full list) and the full list, each read as stored. */
@@ -515,8 +515,8 @@ function howMadeBlocks(c: Ctx, full: boolean): Block[] {
 function ledgerBlocks(c: Ctx): Block[] {
   const rows = ledger(c.v.policy, c.v.user);
   if (!rows.length) return [h3("Assumption ledger"), p("No assumption changed: official figures from the published runs.")];
-  const val = (s: string): Seg => (/\d/.test(s) ? lit("setting", s) : s);
-  return [h3("Assumption ledger"), { b: "table", name: "assumption-ledger", caption: ["Every changed setting, from official to yours."], head: ["Setting", "Official", "Yours"], rows: rows.map((x) => [[x.label], [val(x.from)], [val(x.to)]]) }];
+  const val = (s: string): Seg => (!/\d/.test(s) ? s : (LITERALS.setting_text as Set<string>).has(s) ? lit("setting_text", s) : lit("setting", s));
+  return [h3("Assumption ledger"), { b: "table", name: "assumption-ledger", caption: ["Every changed setting, from official to yours."], head: ["Setting", "Official", "Yours"], rows: rows.map((x) => [bills(x.label), [val(x.from)], [val(x.to)]]) }];
 }
 
 function header(c: Ctx, kind: DocKind): { title: Seg[]; banner: Seg[] | null; lead: Block[] } {

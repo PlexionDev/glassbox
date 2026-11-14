@@ -61,6 +61,13 @@ const quantile = (xs: number[], q: number) => {
   return s.length ? s[Math.min(s.length - 1, Math.max(0, Math.round(q * (s.length - 1))))]! : Infinity;
 };
 
+/** freeze-5 (docs/f5-wiring/UF.md): counties whose digital flood map (FEMA NFHL, hazard_flood_county.mapped_area)
+ *  covers under 90% of their land, with that coverage: the funnel's measure (pipeline/funnel_geo.py _flood: mapped area
+ *  over the county's 2020 block land in the same square-degree units, FLOOD_FULL_COVERAGE 0.9). Pennsylvania has one,
+ *  Westmoreland; other states' counties are not measured (no block land table is built for them), so they keep the
+ *  share of mapped land. */
+export const PARTIAL_FLOOD_MAPS: Record<string, number> = { "42129": 0.021897 };
+
 export async function loadHazardProfiles(dir: string, settings: ProfileSettings, trend?: InsuranceTrend): Promise<ProfileMap> {
   const out: ProfileMap = new Map();
   const get = (g: string) => out.get(g) ?? out.set(g, unknownProfile(g)).get(g)!;
@@ -81,6 +88,11 @@ export async function loadHazardProfiles(dir: string, settings: ProfileSettings,
     const h = get(r.geoid);
     h.aShare = num(r.a_share);
     h.vShare = num(r.vzone_share);
+    const cov = PARTIAL_FLOOD_MAPS[r.geoid];
+    if (cov !== undefined) {
+      h.floodMapCoverage = cov;
+      h.notes.push(`flood: the digital flood map covers ${(100 * cov).toFixed(1)}% of the county's land, so the flood shares are taken over the county's land (flood land counted only where mapped; reads low)`);
+    }
   }
   for (const r of await read<{ geoid: string; irc_sdc: string | null }>(dir, "hazard_seismic_county")) {
     const sdc = r.irc_sdc ?? "";

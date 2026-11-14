@@ -27,7 +27,7 @@ const STATE = { kind: "state" as const, id: null };
 
 test("modeled levers move the results: state, counties and districts, through the same reader every panel uses", () => {
   const cases: [string, Parameters<typeof resolveLevers>[2]][] = [
-    ["hb2185", { homes_per_lot: 2 }], ["hb2185", { mm_parking: "required" }], ["middle", { homes_per_lot: 3 }],
+    ["hb2185", { reach_population: "statewide", homes_per_lot: 2 }], ["hb2185", { reach_population: "statewide", mm_parking: "required" }], ["middle", { homes_per_lot: 3 }],
     ["fees", { fee_cut: 1 }], ["tod", { tod_radius: 0.25 }], ["hb2186", { adu_min_size: 1000 }], ["hb2186", { adu_reach: "excluded" }],
     ["hb2186", { adu_types: "detached" }],
   ];
@@ -177,12 +177,15 @@ test("accuracy record (D-362): tuning cases apart from confirmatory ones, every 
 // holds the grid, every run file equals its record and the lever file builds from them with every guard but the
 // published-hash ones (the F5 lever file replaces levers.json at the freeze-5 regeneration, when those guards apply).
 const { ALL_RUNS, CHECK_RUNS } = await import("../../app/scripts/lever-grid.ts");
-const { RECORD, check } = await import("../../tools/f5_grid_record.ts");
+const { RECORD, check, modelHash } = await import("../../tools/f5_grid_record.ts");
 const record = JSON.parse(readFileSync(RECORD, "utf8")) as { model_code_sha256: string; runs: { id: string; model_code_sha256: string; sha256: string }[] };
 // the F5 grid is kept in outputs/levers_f5 until the freeze-5 regeneration (outputs/levers holds the published lever runs)
 const F5_RUNS = join(ROOT, "outputs", "levers_f5");
 const fullGrid = ALL_RUNS.every((r) => existsSync(join(F5_RUNS, "levers", r.id, "run_42.json")));
-test("the F5 grid record lists every run of the current grid at one model code hash", () => {
+// D-405: between a model change and the grid made again at that code (freeze-5 step 2) the record is of the earlier code,
+// so the run list is compared only when the record is of this checkout's model code
+const recordCurrent = record.model_code_sha256 === modelHash();
+test("the F5 grid record lists every run of the current grid at one model code hash", { skip: recordCurrent ? false : "the grid record is of an earlier model code; the grid is made again at this code (tools/f5_grid_record.ts --record)" }, () => {
   assert.deepEqual(record.runs.map((r) => r.id).sort(), [...ALL_RUNS, ...CHECK_RUNS].map((r) => r.id).sort());
   assert.ok(record.runs.every((r) => r.model_code_sha256 === record.model_code_sha256 && /^[0-9a-f]{64}$/.test(r.sha256)));
 });

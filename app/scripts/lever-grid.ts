@@ -24,8 +24,12 @@ export const COMMON = ["--state", "42", "--live", "--draws", "5000", "--economy"
 export const BASES: Record<string, string[]> = {
   current: [],
   hb2186: ["--adu-headline", "all_types"],
-  hb2185: ["--set", "middle_max_units=4", "--middle-parking", "market"],
+  // freeze-5: HB 2185's official run is its own section 602(d) reading (the tiers by town size; D-381, docs/f5-wiring/D.md)
+  hb2185: ["--set", "middle_max_units=4", "--reach-population", "hb2185", "--middle-parking", "market"], // bills/definitions/hb2185.json order
 };
+/** HB 2185's homes and parking applied in every municipality (its reach set to statewide): a what-if, no longer the
+ *  bill's own reading (freeze-5). */
+export const HB2185_STATEWIDE = ["--set", "middle_max_units=4", "--middle-parking", "market"];
 export const EXCLUDE_PHL_PGH = ["--exclude-places", "4260000:42101,4261000:42003"];
 export const CLOCK_SB1346 = ["--approval-clock", "pa_sb1346"];
 
@@ -80,7 +84,8 @@ export const ADU_DETACHED: Record<"hb2186" | "sb1346", string[]> = { hb2186: [],
 export const MM_BASES: Record<"middle" | "hb2185", string[]> = { middle: BASES.current!, hb2185: BASES.hb2185! };
 const tag = (x: number | string) => String(x).replace(".", "p").replace("-", "_");
 /** D-388: the bundle runs an opt-out acts on (every scenario that reads reach). */
-const OPT_BASES = [{ base: "current", flags: BASES.current! }, { base: "hb2186", flags: BASES.hb2186! }, { base: "sb1346", flags: [...EXCLUDE_PHL_PGH, ...CLOCK_SB1346, ...BASES.hb2186!] }, { base: "hb2185", flags: BASES.hb2185! }];
+// freeze-5 (D-396 Minor 1): HB 2185's opt-out on its own 602(d) reading (hb2185), and on the statewide what-if (hb2185sw)
+const OPT_BASES = [{ base: "current", flags: BASES.current! }, { base: "hb2186", flags: BASES.hb2186! }, { base: "sb1346", flags: [...EXCLUDE_PHL_PGH, ...CLOCK_SB1346, ...BASES.hb2186!] }, { base: "hb2185", flags: BASES.hb2185! }, { base: "hb2185sw", flags: HB2185_STATEWIDE }];
 const bills = ["hb2186", "sb1346"] as const, mms = ["middle", "hb2185"] as const;
 // The detached HB 2186 base has no flags of its own, so its runs are the middle runs (which carry every ADU and missing-
 // middle scenario); only SB 1346's detached base (its exclusions and clock) needs runs of its own.
@@ -93,8 +98,9 @@ export const F5_GRID: GridRun[] = [
   ...[0.5, 1, 2].flatMap((c) => [{ id: `f5_parking_cap_${tag(c)}_parking`, flags: ["--parking-cap", String(c)] }, { id: `f5_parking_cap_${tag(c)}_hb2185`, flags: [...BASES.hb2185!, "--parking-cap", String(c)] }]),
   ...process4.flatMap(({ base, flags }) => [0.5, 0.7, 0.8, 0.95].map((o) => ({ id: `f5_hearing_${tag(o)}_${base}`, flags: [...flags, "--by-right", "hearing", "--relief-odds", String(o)] }))),
   ...process4.flatMap(({ base, flags }) => [0, 0.02, 0.05, 0.08].map((x) => ({ id: `f5_local_review_${tag(x)}_${base}`, flags: [...flags, "--design-standards", "local_review", "--design-premium", String(x)] }))),
-  ...(["current", "hb2186", "sb1346", "hb2185"] as const).flatMap((b) => [5000, 10000, 20000].map((n) => ({ id: `f5_reach_${n}_${b}`, flags: [...(b === "hb2186" ? ADU_BILLS.hb2186 : b === "sb1346" ? ADU_BILLS.sb1346 : b === "hb2185" ? BASES.hb2185! : BASES.current!), "--reach-population", String(n)] }))),
-  { id: "f5_reach_hb2185_ds0_hb2185", flags: [...BASES.hb2185!, "--reach-population", "hb2185"] },
+  ...(["current", "hb2186", "sb1346", "hb2185"] as const).flatMap((b) => [5000, 10000, 20000].map((n) => ({ id: `f5_reach_${n}_${b}`, flags: [...(b === "hb2186" ? ADU_BILLS.hb2186 : b === "sb1346" ? ADU_BILLS.sb1346 : b === "hb2185" ? HB2185_STATEWIDE : BASES.current!), "--reach-population", String(n)] }))),
+  // freeze-5: the 602(d) reading is HB 2185's official run, so the stored reach setting is "statewide" (every municipality)
+  { id: "f5_reach_statewide_hb2185", flags: HB2185_STATEWIDE },
   ...[3000, 5000, 10000].map((n) => ({ id: `f5_min_lot_size_${n}`, flags: ["--lot-size-cap", `pa_cap_${n}`] })),
   ...[4, 5, 6].map((n) => ({ id: `f5_single_stair_${n}`, flags: ["--single-stair", `pa_whatif_${n}`] })),
   ...["rail", "10", "20", "30"].map((x) => ({ id: `f5_tod_stops_${x}`, flags: ["--tod-stops", x] })),
@@ -112,7 +118,7 @@ export const F5_HELD_OUT: GridRun[] = [
 ];
 /** D-387 check-only runs (tools/d387-checks.ts): not settings the app offers, so not in levers.json. */
 export const CHECK_RUNS: GridRun[] = [
-  { id: "f5x_reach_hb2185_ds0p5_hb2185", flags: [...BASES.hb2185!, "--reach-population", "hb2185", "--reach-district-share", "0.5"] },
+  { id: "f5x_reach_hb2185_ds0p5_hb2185", flags: [...BASES.hb2185!, "--reach-district-share", "0.5"] },
   { id: "f5x_reach_counties_example_current", flags: ["--reach-population", "counties:42003,42101"] },
   { id: "f5x_lsc_binding0", flags: ["--lot-size-cap", "pa_cap_5000", "--set", "lsc_binding_share=0"] },
   { id: "f5x_reach_2000000_current", flags: ["--reach-population", "2000000"] },
@@ -137,6 +143,12 @@ export const CHECK_RUNS: GridRun[] = [
   { id: "f5x_opt_floor0p5_current", flags: ["--opt-out", "floor", "--floor-credit", "0.5"] },
   { id: "f5x_opt_reach10000_current", flags: ["--reach-population", "10000", "--opt-out", "floor"] },
   { id: "f5x_official_0_flags_current", flags: ["--parking-cap", "0.0", "--max-stories", "3", "--by-right", "by_right", "--tod-stops", "15"] },
+  // freeze-5 (D-396 Minor 1): an opt-out share of 0 on HB 2185's 602(d) reading equals the reading alone; and the story
+  // setting 3 with the tiers equals the tiers alone (--max-stories is allowed with the tiers from freeze-5)
+  { id: "f5x_opt_floor_0_hb2185", flags: [...BASES.hb2185!, "--opt-out", "floor", "--opt-out-share", "0"] },
+  { id: "f5x_max_stories_3_hb2185", flags: [...BASES.hb2185!, "--max-stories", "3"] },
+  // the parking cap of 2 on HB 2185 equals keeping the minimums, checked on the 602(d) reading
+  { id: "f5x_hb2185_required_tiers", flags: ["--set", "middle_max_units=4", "--reach-population", "hb2185"] },
 ];
 export const ALL_RUNS = [...GRID, ...HELD_OUT, ...F5_GRID, ...F5_HELD_OUT];
 /** Every run the grid script can make: the app's runs and the check-only runs. */
