@@ -89,18 +89,25 @@ test("odds (Paul, 2026-10-22): no odds wording next to a result that is not back
   assert.match(readFileSync(join(ROOT, "app", "src", "components", "AnswerCard.tsx"), "utf8"), /const o = oddsSentences\(/);
 });
 
-test("H10: while lenses are interim, no red lens reads 'not assessed (interim lenses)', never 'none'", () => {
+// D-410: the answer bundles' lens lines no longer copy the interim strip; Pennsylvania reads the freeze-5 lens bundle,
+// other states show an interim lens as limited with its reason (app/scripts/build-bundles.ts lensesFor). The check on
+// the old wording ("not assessed (interim lenses)") became: no lens line says interim, and a line with no red lens
+// names the limited lenses, so "no red lens" still never reads as "no bottleneck".
+test("H10: no lens line says interim; with no red lens it names the limited lenses, never 'none'", () => {
   assert.equal(lensesInterim([{ outcome: "green", basis: "full" }, { outcome: "interim, uncolored", basis: "interim basis" }]), true);
   assert.equal(lensesInterim([{ outcome: "green", basis: "full" }]), false);
   for (const st of STATES) {
-    const lens = json(join(ROOT, "docs", "generated", "runs", `${st}_lenses.json`));
     const a = json(join(B, st, "answers.json"));
-    for (const c of a.choices) if (c.lenses) assert.notEqual(c.lenses.bottleneck, "No lens is red: no bottleneck.", `${st} ${c.id}`);
-    // D-270: every shown choice without a red lens uses the interim wording (the HB 2185 choice gained a bottleneck once
-    // the law corpus carried its reach rows, so no shown choice may need the wording at all)
-    const interim = lens.results.some((r: any) => !r.bottleneck.lens && lensesInterim(r.strip));
-    for (const c of a.choices) if (c.lenses && !/^Bottleneck: (Rules|Site|Market|Money|Builder) — /.test(c.lenses.bottleneck))
-      assert.equal(c.lenses.bottleneck, interim ? "Bottleneck: not assessed (interim lenses)." : c.lenses.bottleneck, `${st} ${c.id}: the interim wording is used`);
+    let n = 0;
+    for (const c of a.choices) if (c.lenses) {
+      n++;
+      const t = `${c.lenses.strip} ${c.lenses.bottleneck}`;
+      assert.doesNotMatch(t, /interim|uncolou?red|not assessed|[\u2013\u2014]/i, `${st} ${c.id}`);
+      assert.notEqual(c.lenses.bottleneck, "No lens is red: no bottleneck.", `${st} ${c.id}`);
+      if (!/^Bottleneck: (Rules|Site|Market|Money|Builder)\b/.test(c.lenses.bottleneck) && /limited/.test(c.lenses.strip))
+        assert.match(c.lenses.bottleneck, /(is|are) limited \(.+\), so a bottleneck there cannot be named/, `${st} ${c.id}: names the limited lenses`);
+    }
+    assert.ok(n > 0, `${st}: no lens line`);
   }
   for (const d of ["pa-hb2185", "pa-current-law", "nh-current-law", "pa-adu"]) for (const kind of ["brief.md", "full.md"]) {
     const t = readFileSync(join(ROOT, "docs", "generated", d, kind), "utf8");

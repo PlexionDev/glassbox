@@ -19,6 +19,7 @@ import type { PolicyId } from "../../app/lib/workspace.ts";
 import { BANNED as DOC_BANNED, checkDoc, docHtml, segsText, type Block } from "../../app/lib/outputs/doc.ts";
 import { f5Paths, generate, makeCtx, type Bundles } from "../../app/lib/outputs/generate.ts";
 import { bundles as realBundles } from "../../app/scripts/build-outputs.ts";
+import { decodeLensArea } from "../../app/lib/lensFormat.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const FIX_ROOT = join(ROOT, "tests/app/fixtures/f5");
@@ -140,7 +141,7 @@ test("the validator rejects what the schemas forbid", () => {
   bad.bills.hb2186.settings.official.reach = "interim";
   bad.bills.hb2186.settings.official.fits.steps.q2.basis = "guess";
   assert.equal(validate(bad, loadSchema("funnel-geo-area.schema.json"), "funnel-geo-area.schema.json").length, 2);
-  const lens = J(fileOf(FIX, "lenses", { kind: "state", id: "42" })) as { results: { hb2186: { settings: { official: { strip: { outcome: string }[] } } } } };
+  const lens = decodeLensArea(J(fileOf(FIX, "lenses", { kind: "state", id: "42" }))) as { results: { hb2186: { settings: { official: { strip: { outcome: string }[] } } } } };
   lens.results.hb2186.settings.official.strip[3]!.outcome = "interim, uncolored";
   assert.equal(validate(lens, loadSchema("lenses-area.schema.json"), "lenses-area.schema.json").length, 1);
 });
@@ -161,7 +162,7 @@ test("every bundle file validates against its schema, every listed area has its 
       v(fa, "funnel-geo-area.schema.json", areaPath(a));
       v(pa, "pencils-area.schema.json", `pencils ${areaPath(a)}`);
       assert.equal(fa.kind, a.kind); assert.equal(fa.id, a.id);
-      if (s.li) { const la = J(fileOf(s.dir, "lenses", a)); v(la, "lenses-area.schema.json", `lenses ${areaPath(a)}`); }
+      if (s.li) { const la = decodeLensArea(J(fileOf(s.dir, "lenses", a))); v(la, "lenses-area.schema.json", `lenses ${areaPath(a)}`); }
       // ruling 4 on shipped bundles: no modelled Pencils figure is shipped before a recorded pass
       if (s.shipped && !pencilsPassed(s.pi)) assert.equal(pa.modelled, undefined, `${areaPath(a)}: modelled Pencils figures shipped before a pass`);
       for (const [bill, bb] of Object.entries(fa.bills)) {
@@ -319,7 +320,7 @@ test("rendered funnel and lens text: no banned phrase (only the observed label a
     for (const a of areasOf(s.fi)) {
       const fa = J(fileOf(s.dir, "funnel_geo", a)) as FunnelArea;
       const pa = J(fileOf(s.dir, "pencils", a)) as PencilsArea;
-      const la = s.li ? J(fileOf(s.dir, "lenses", a)) as LensArea : null;
+      const la = s.li ? decodeLensArea(J(fileOf(s.dir, "lenses", a))) as LensArea : null;
       for (const pi of [s.pi, passed(s.pi)]) for (const policy of POLICIES) for (const key of ["official", ...Object.keys(s.fi.settings)]) for (const changed of [false, true]) {
         const f = funnelView({ index: s.fi, area: fa, pIndex: pi, pArea: pa, policy, settingKey: key, changed, paths: { funnel: "bundles/pa/funnel_geo/x.json", pencils: "bundles/pa/pencils/x.json" } });
         probs.push(...screenProblems(JSON.stringify(f), `${s.name} ${areaPath(a)} ${policy} ${key}`));
@@ -346,7 +347,7 @@ test("the lenses: five per result, each coloured or limited with its named basis
   for (const s of sets()) {
     if (!s.li) continue;
     for (const a of areasOf(s.fi)) {
-      const la = J(fileOf(s.dir, "lenses", a)) as LensArea;
+      const la = decodeLensArea(J(fileOf(s.dir, "lenses", a))) as LensArea;
       for (const [policy, r] of Object.entries(la.results)) for (const key of Object.keys(r!.settings)) {
         const v = lensView({ area: la, index: s.li, policy: policy as PolicyId, settingKey: key, path: "x" });
         assert.ok(v.ok);
@@ -387,7 +388,7 @@ test("settings never mix: a setting missing from any file in view sends the whol
   const a = { kind: "county" as const, id: "42003" };
   const fa = J(fileOf(FIX, "funnel_geo", a)) as FunnelArea;
   const pa = J(fileOf(FIX, "pencils", a)) as PencilsArea;
-  const la = J(fileOf(FIX, "lenses", a)) as LensArea;
+  const la = decodeLensArea(J(fileOf(FIX, "lenses", a))) as LensArea;
   const one = { fa, pi: s.pi, pa, la };
   assert.equal(commonSetting("adu_min_800", "hb2186", [one]), "adu_min_800");
   const noLens = { ...one, la: { ...la, results: { ...la.results, hb2186: { settings: { official: la.results.hb2186!.settings.official! } } } } };
@@ -446,7 +447,7 @@ test("generated documents: the funnel lines read the per-area files, pass the nu
   for (const geo of [{ kind: "county" as const, id: "42003" }, { kind: "house" as const, id: "012" }, { kind: "state" as const, id: null }]) {
     const a = { kind: geo.kind, id: geo.id ?? "42" };
     const f5: NonNullable<Bundles["f5"]> = {
-      fi: s.fi, fa: J(fileOf(FIX, "funnel_geo", a)) as FunnelArea, pi: s.pi, pa: J(fileOf(FIX, "pencils", a)) as PencilsArea, la: J(fileOf(FIX, "lenses", a)) as LensArea, li: s.li,
+      fi: s.fi, fa: J(fileOf(FIX, "funnel_geo", a)) as FunnelArea, pi: s.pi, pa: J(fileOf(FIX, "pencils", a)) as PencilsArea, la: decodeLensArea(J(fileOf(FIX, "lenses", a))) as LensArea, li: s.li,
       paths: (({ fi, fa, pi, pa, la }) => ({ fi, fa, pi, pa, la }))(f5Paths(geo)),
     };
     for (const policy of ["hb2186", "sb1346", "hb2185"] as PolicyId[]) {
@@ -499,7 +500,7 @@ test("the phrase check catches the legacy wording it exists to remove, and allow
 test("a fixture lens index puts the fixture marker on the lens strip (data-f5=fixture); a shipped one does not", () => {
   const s = sets().find((x) => x.name === "fixtures")!;
   assert.ok(s.li?.fixture);
-  const la = J(fileOf(FIX, "lenses", { kind: "county", id: "42003" })) as LensArea;
+  const la = decodeLensArea(J(fileOf(FIX, "lenses", { kind: "county", id: "42003" }))) as LensArea;
   const v = (fixture: boolean) => lensView({ area: la, index: { ...s.li!, fixture }, policy: "hb2186", settingKey: "official", path: "x" });
   const on = v(true), off = v(false);
   assert.ok(on.ok && on.fixture === true && off.ok && off.fixture === false);

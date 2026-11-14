@@ -17,7 +17,8 @@
  *       data-tier grade (ledger tier, eligible-lot confidence) and validation grade (humming report) are worked out here.
  * Shapes: where configured and built (districts.app_shapes), the simplified TIGER boundaries and district table are
  *       copied into the district bundle, and the run's ACS district shares are compared with the D-081 crosswalk.
- * Run:  node app/scripts/build-bundles.ts [--run] [--only PA,NH]
+ * Run:  node app/scripts/build-bundles.ts [--run] [--only PA,NH] [--lenses-only]
+ *       --lenses-only rewrites only each choice's Five Lenses line in the committed answers.json (D-410).
  *       --run first runs each missing run (node cli/run.ts --state <fips> <run_flags> <args> --out-dir <folder>; ~1 min each).
  */
 import { createHash } from "node:crypto";
@@ -31,6 +32,8 @@ import { type RunDistrict, type RunWithLongRange } from "./long-range-lib.ts";
 import { loadMaskedStates } from "./no-inspection-check.ts";
 import { CODE_PATHS, freezeTagAtHead, treeClean } from "../../cli/freeze-tag.ts";
 import { range } from "../../model/src/stats.ts";
+import { LENS_NAMES, OUTCOME_WORDS, type LensArea } from "../lib/funnel.ts";
+import { decodeLensArea } from "../lib/lensFormat.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -367,8 +370,24 @@ export function backTested(rules: DisplayRules, mechanism: string): boolean {
   return m.retrocasts.length > 0;
 }
 
-/** D-237 (V6): a choice's Five Lenses strip and bottleneck line, from the published lens results (read as data). */
+/**
+ * D-237 (V6), D-410: a choice's Five Lenses strip and bottleneck line. Pennsylvania reads the freeze-5 lens bundle's
+ * state result at the official setting (bundles/pa/lenses/state/42.json, the same result and words as the workspace);
+ * other states read the published lens results (docs/generated/runs/<abbr>_lenses.json), where a lens on the interim
+ * basis reads as limited with its reason, never "interim".
+ */
 export function lensesFor(abbr: string, c: ChoiceConfig): { strip: string; bottleneck: string } | null {
+  const f5 = join(ROOT, "app/public/bundles", abbr.toLowerCase(), "lenses/state/42.json");
+  if (abbr.toUpperCase() === "PA" && existsSync(f5)) {
+    const la = decodeLensArea<LensArea>(JSON.parse(readFileSync(f5, "utf8")));
+    const r = la.results[c.id as keyof LensArea["results"]]?.settings["official"];
+    if (!r) return null;
+    return { strip: r.strip.map((x) => {
+      const word = OUTCOME_WORDS[x.outcome] ?? x.outcome;
+      const basis = x.basis === "full" ? null : x.basis_label ?? null;
+      return `${LENS_NAMES[x.lens]} ${word === "limited" && basis?.startsWith("limited") ? basis : `${word}${basis ? ` (${basis})` : ""}`}${x.fragile ? ", close to a band edge" : ""}`;
+    }).join("; "), bottleneck: r.bottleneck.text };
+  }
   const f = join(ROOT, "docs/generated/runs", `${abbr.toLowerCase()}_lenses.json`);
   if (!existsSync(f)) return null;
   type LensDoc = { results: { id: string; kind: string; block: string; strip: { label: string; outcome: string; basis: string; fragile?: boolean }[]; bottleneck: { lens: string | null; label: string | null; lens_band: string | null } }[] };
@@ -377,9 +396,20 @@ export function lensesFor(abbr: string, c: ChoiceConfig): { strip: string; bottl
     : doc.results.find((x) => (x.kind === "scenario" || x.kind === "lever") && x.block === c.scenario);
   if (!r) return null;
   const b = r.bottleneck;
-  return { strip: r.strip.map((x) => `${x.label} ${x.outcome}${x.basis === "full" || x.outcome.startsWith("interim") ? "" : ` (${x.basis === "interim basis" ? "interim" : x.basis})`}${x.fragile ? " (fragile)" : ""}`).join(" · "),
-    bottleneck: b.lens ? `Bottleneck: ${b.label} — ${b.lens_band}` : lensesInterim(r.strip) ? "Bottleneck: not assessed (interim lenses)." : "No lens is red: no bottleneck." };
+  const interim = r.strip.filter((x) => x.outcome.startsWith("interim") || x.basis === "interim basis");
+  const names = interim.map((x) => x.label);
+  const nm = names.length === 1 ? names[0]! : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+  return { strip: r.strip.map((x) => {
+      if (interim.includes(x)) return `${x.label} ${INTERIM_AS_LIMITED}`;
+      const word = OUTCOME_WORDS[x.outcome] ?? x.outcome;
+      return `${x.label} ${word}${x.basis === "full" ? "" : ` (${x.basis})`}${x.fragile ? ", close to a band edge" : ""}`;
+    }).join("; "),
+    bottleneck: b.lens ? `Bottleneck: ${b.label} (${String(b.lens_band ?? "").replace(/\.$/, "")}).`
+      : interim.length ? `No colored lens reads as a barrier. ${nm} ${names.length === 1 ? "is" : "are"} limited (${names.length === 1 ? "it does" : "they do"} not test whether the building pays), so a bottleneck there cannot be named.`
+      : "No lens reads as a barrier, so there is no bottleneck." };
 }
+/** D-410: a lens the published results leave on the interim basis (the Money and Builder layer is not adopted). */
+export const INTERIM_AS_LIMITED = "limited: does not test whether the building pays";
 
 /** D-271: while any lens is on interim basis (or uncolored), "no red lens" does not mean "no bottleneck". */
 export function lensesInterim(strip: { outcome: string; basis: string }[]): boolean {
@@ -691,6 +721,20 @@ function main(): void {
   if (oi >= 0 && (!args[oi + 1] || args[oi + 1]!.startsWith("--"))) throw new Error("--only needs a list of state abbreviations, e.g. --only PA,NH");
   const only = oi >= 0 ? args[oi + 1]!.toUpperCase().split(",") : undefined;
   const states = planStates(cfg, loadMaskedStates(join(ROOT, "validation", "no_inspection.json")), only);
+  if (args.includes("--lenses-only")) {
+    // D-410: rewrite only each choice's Five Lenses line in the committed answers.json (the lens bundle changed, the
+    // runs did not); every other field is kept as it is
+    for (const s of states) {
+      const f = join(ROOT, cfg.out_dir, s.abbr.toLowerCase(), "answers.json");
+      if (!existsSync(f)) continue;
+      const a = JSON.parse(readFileSync(f, "utf8")) as AnswersFile;
+      const byId = new Map(choicesFor(cfg, s).map((c) => [c.id, c]));
+      for (const c of a.choices) { const cc = byId.get(c.id); if (!cc) throw new Error(`${s.abbr}: choice ${c.id} is not in the config`); c.lenses = lensesFor(s.abbr, cc); }
+      writeFileSync(f, JSON.stringify(a) + "\n");
+      console.log(`${s.abbr}: lens lines rewritten in ${f}`);
+    }
+    return;
+  }
   const created = new Date().toISOString().slice(0, 10);
   const outRoot = join(ROOT, cfg.out_dir);
   const index: StateIndex = { states: [] };

@@ -7,6 +7,7 @@ import { plainCodes } from "../../lib/plain.ts";
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { lensView, type LensArea, type LensIndex, type LensPick } from "../../lib/funnel.ts";
+import { decodeLensArea } from "../../lib/lensFormat.ts";
 import type { PolicyId } from "../../lib/workspace.ts";
 
 /**
@@ -21,7 +22,7 @@ function StateLenses({ state, policy }: { state: string; policy: string }) {
     let live = true;
     const r = fetchReader(`${import.meta.env.BASE_URL}bundles/pa`);
     Promise.all([r.json("lenses/index.json"), r.json("lenses/state/42.json")])
-      .then(([li, la]) => { if (live) setPick(lensView({ area: la as LensArea, index: li as LensIndex, policy: policy as PolicyId, settingKey: "official", path: "bundles/pa/lenses/state/42.json" })); })
+      .then(([li, la]) => { if (live) setPick(lensView({ area: decodeLensArea<LensArea>(la), index: li as LensIndex, policy: policy as PolicyId, settingKey: "official", path: "bundles/pa/lenses/state/42.json" })); })
       .catch(() => { if (live) setPick(null); });
     return () => { live = false; };
   }, [state, policy]);

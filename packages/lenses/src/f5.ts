@@ -40,6 +40,7 @@ import { loadInputs, PACKAGE_VERSION } from "./inputs.ts";
 import { FALLBACK_CHECKS, FALLBACK_LABEL, LAYER_REASON, reviewLenses, type Block, type Entry, type Product, type Result, type Subsidy } from "./lenses.ts";
 import type { Check, Color, Register } from "./thresholds.ts";
 import { variantRegisters } from "./validate.ts";
+import { pack } from "./f5pack.ts";
 
 type Doc = Record<string, any>;
 export type PolicyId = "hb2186" | "sb1346" | "hb2185" | "hb2155" | "middle" | "tod" | "fees" | "fees_documented";
@@ -421,6 +422,17 @@ function assembleBlock(inp: F5Inputs, ctx: RunCtx, lawLoaded: Doc, p: PolicyDef,
   return out;
 }
 
+/**
+ * The block a policy reads in one stored run (D-410). The ADU runs on detached ADUs only (the hearing and design-review
+ * settings, and the missing-middle runs that serve the detached ADU setting) carry no all-types ADU block: their ADU
+ * result, the one the app shows for that setting, is the detached ADU benchmark, so the lenses review that block.
+ */
+export function blockFor(p: PolicyDef, run: Doc): PolicyDef {
+  if (p.family !== "adu" || p.block !== "adu_all_types_scenario" || run[p.block]) return p;
+  if (!blockData(run, "adu_benchmark")) throw new Error(`${p.id}: the run has neither the all-types ADU block nor the detached ADU benchmark`);
+  return { ...p, block: "adu_benchmark" };
+}
+
 function sha256(p: string): string { return createHash("sha256").update(readFileSync(p)).digest("hex"); }
 
 /** The whole bundle: lenses/index.json and one file per area of the funnel index. */
@@ -449,7 +461,8 @@ export function buildF5(inp: F5Inputs, opts: { fragility?: boolean } = {}): F5Bu
     const ctx: RunCtx = { id: runId, path: `${inp.runsRel}/${runId}/run_42.json`, run,
       idx: { vg: geoIndex(run["value_gap"]?.counties), da: geoIndex(run["demand_absorption"]?.counties), el: geoIndex(run["eligible_lots"]?.counties), hz: geoIndex(run["hazards"]?.counties), lr: geoIndex(run["long_range_context"]?.counties) },
       stockIdx, stockPath: inp.stockPath };
-    for (const it of items) {
+    for (const item of items) {
+      const it = { ...item, policy: blockFor(item.policy, run) };
       const base = assembleBlock(inp, ctx, loaded.law, it.policy, it.key, meta["settings"], inp.reg);
       const fragile = new Map<string, Set<string>>();
       for (const v of variants) {
@@ -527,10 +540,13 @@ export function f5Inputs(root: string, runsDir: string, reg: Register, subsidies
   };
 }
 
-/** Serialized files, as written (compact area files, an indented index), keyed by path under lenses/. */
+/**
+ * Serialized files, as written (an indented index; compact area files in the packed form of f5pack.ts, D-410: each
+ * policy's official setting plain, the lever settings packed), keyed by path under lenses/.
+ */
 export function serialize(b: F5Build): Map<string, string> {
   const out = new Map<string, string>([["index.json", JSON.stringify(b.index, null, 1) + "\n"]]);
-  for (const [k, v] of b.files) out.set(k, JSON.stringify(v) + "\n");
+  for (const [k, v] of b.files) out.set(k, JSON.stringify(pack(v)) + "\n");
   return out;
 }
 

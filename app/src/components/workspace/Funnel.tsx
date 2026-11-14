@@ -10,6 +10,7 @@
  */
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../../lib/loader.ts";
+import { decodeLensArea } from "../../../lib/lensFormat.ts";
 import {
   areaPath, commonSetting, funnelView, lensView, municipalitiesFor, settingFor,
   type Area, type Note, type FunnelArea, type FunnelIndex, type FunnelViewPick, type LensArea, type LensIndex, type LensPick, type PencilsArea, type PencilsIndex,
@@ -41,7 +42,7 @@ export function useF5(area: Area | null): F5State {
     setSt({ state: "loading" });
     const paths = { funnel: `funnel_geo/${key}.json`, pencils: `pencils/${key}.json`, lenses: `lenses/${key}.json` };
     Promise.all([optional<FunnelIndex>("funnel_geo/index.json"), optional<FunnelArea>(paths.funnel), optional<PencilsIndex>("pencils/index.json"), optional<PencilsArea>(paths.pencils),
-      optional<LensIndex>("lenses/index.json"), optional<LensArea>(paths.lenses)])
+      optional<LensIndex>("lenses/index.json"), optional<unknown>(paths.lenses).then((x) => (x ? decodeLensArea<LensArea>(x) : null)).catch(() => null)])
       .then(([fi, fa, pi, pa, li, la]) => {
         if (!live) return;
         const lens = li && la ? { li, la } : { li: null, la: null };

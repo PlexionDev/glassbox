@@ -7,208 +7,1797 @@
   {
    "id": "official_hb2186",
    "path": "outputs/levers/official_hb2186/run_42.json",
-   "run_id": "9a816c880ad6",
-   "sha256": "9e4db22fed5e24a6ad30e6981627a61ea39a63e89fd46fc2c329761d0ad3b060",
+   "run_id": "31ce7d33cf8e",
+   "sha256": "fc6b9bc0775a540791b08f2dce6ec7ddae2a8b090233872cc0511ee33f3bb570",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types"
   },
   {
    "id": "official_sb1346",
    "path": "outputs/levers/official_sb1346/run_42.json",
-   "run_id": "e44ea3df7bd4",
-   "sha256": "14b68c4ca7a3046336ade2b2615d747fecdf7fd0889701b426c8307ddbed3a37",
+   "run_id": "0e3f94c740e2",
+   "sha256": "2b01d7f725ca2105ee374acc2fe16998bd6e41691391f3fd73668f029537618c",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types"
   },
   {
    "id": "adu_min_400",
    "path": "outputs/levers/adu_min_400/run_42.json",
-   "run_id": "a103849a416e",
-   "sha256": "450a3f124354c04831cdbd773842a6b64a999f928820fd87128d0c58952eb26d",
+   "run_id": "04884e4c73f0",
+   "sha256": "2fdd2e237f02fe1b028b77c66f578f4a3599c08ccdfea6913465e5f3b194c5a4",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=400"
   },
   {
    "id": "adu_min_800",
    "path": "outputs/levers/adu_min_800/run_42.json",
-   "run_id": "4c282a6a6a81",
-   "sha256": "43635b226e154fe1bae926ebcd1014b025b44baf7563c8ceb6e263a8c6cccaa7",
+   "run_id": "3a10ad722b15",
+   "sha256": "e5222505fa5b38287eb7c246563b5a972bb555e695f5d98d3faf8b26bdd019b5",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=800"
   },
   {
    "id": "adu_min_1000",
    "path": "outputs/levers/adu_min_1000/run_42.json",
-   "run_id": "50441fbeb6af",
-   "sha256": "0c7983b1df0b471dd134cdfb9c1b8399eb67353e8f231eae8330b454173c29b6",
+   "run_id": "7b1ccb35edae",
+   "sha256": "22ab6b832e4eefe66eed47734b6597abaf37ab3f46d94fa7832d1c584925dfc3",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=1000"
   },
   {
    "id": "adu_reach_out_noclock",
    "path": "outputs/levers/adu_reach_out_noclock/run_42.json",
-   "run_id": "b82e404467e3",
-   "sha256": "7881a62bf3697b278124928520b7075caafb0028fadb090c724576cd8b344fe0",
+   "run_id": "7f8ecad85f4d",
+   "sha256": "a8ab6cf6b2ae576f81c857b3555256f2612329d402d7a2df4751d9adf9bee4eb",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --adu-headline all_types"
   },
   {
    "id": "adu_min_500",
    "path": "outputs/levers/adu_min_500/run_42.json",
-   "run_id": "b874e47e08a0",
-   "sha256": "cefe7c39a4479856dc1e699256a8c9a5726002e4afd1029f0f61c13b09c7a4cd",
+   "run_id": "cde6a7ee1f88",
+   "sha256": "6517e4d58b65d7379228c0696579d76af7672d67eae39fabf990024816470ac5",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=500"
   },
   {
    "id": "adu_min_900",
    "path": "outputs/levers/adu_min_900/run_42.json",
-   "run_id": "4d1f53b0ee3f",
-   "sha256": "c1fc486176b7c32e71a6fea9aed14c6586bb78b805a2e6648db8fe6b7547cbd2",
+   "run_id": "90a2b06d7e3d",
+   "sha256": "0888b88272cd8345f19cd60644a23acc72c4627ea2e7ac8daa37bead3a4fe51b",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=900"
+  },
+  {
+   "id": "f5_adu_per_lot_0_hb2186",
+   "path": "outputs/levers/f5_adu_per_lot_0_hb2186/run_42.json",
+   "run_id": "e96fb7ec84de",
+   "sha256": "279db752a3ef84e4cf97a2e4a7a3d0984dd80e9e81eda4a81898e24189310b05",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --adu-per-lot 0"
+  },
+  {
+   "id": "f5_adu_per_lot_2_hb2186",
+   "path": "outputs/levers/f5_adu_per_lot_2_hb2186/run_42.json",
+   "run_id": "aec75b4f79c3",
+   "sha256": "3670231bd8609519523eb596b4bccde57ebf3bd790af6e4678e7f66ffc93c44b",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --adu-per-lot 2"
+  },
+  {
+   "id": "f5_adu_per_lot_0_sb1346",
+   "path": "outputs/levers/f5_adu_per_lot_0_sb1346/run_42.json",
+   "run_id": "3d51a13c3732",
+   "sha256": "7252b91871c1376ef01198ea8feefe2daadeba4f931a8fa11ff5987539eedf40",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --adu-per-lot 0"
+  },
+  {
+   "id": "f5_adu_per_lot_2_sb1346",
+   "path": "outputs/levers/f5_adu_per_lot_2_sb1346/run_42.json",
+   "run_id": "8b6ce3dc24a1",
+   "sha256": "94edd42bf24412e4a1701c893a6ff7a6ca07affb5525fa5ccb17f4455a717503",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --adu-per-lot 2"
+  },
+  {
+   "id": "f5_owner_may_require_hb2186",
+   "path": "outputs/levers/f5_owner_may_require_hb2186/run_42.json",
+   "run_id": "378ad68b45d7",
+   "sha256": "1f183618d410d37458761363b156a45cc9c6714b6a247a75942bae2a77280e47",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --owner-occupancy may-require"
+  },
+  {
+   "id": "f5_owner_may_require_sb1346",
+   "path": "outputs/levers/f5_owner_may_require_sb1346/run_42.json",
+   "run_id": "19dc6c9e6abc",
+   "sha256": "28f71ffd98c9763c04c2a37c5e936f8e55b55679d82d18fb883b4fde9843d9fe",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --owner-occupancy may-require"
+  },
+  {
+   "id": "f5_setbacks_bill_4ft_hb2186",
+   "path": "outputs/levers/f5_setbacks_bill_4ft_hb2186/run_42.json",
+   "run_id": "aec54692d4cf",
+   "sha256": "e0bcd928a47c7414c3b40ed5733c7f697039d1e7475698f7bdf0b5176ab0734b",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --setbacks bill-4ft"
+  },
+  {
+   "id": "f5_setbacks_none_hb2186",
+   "path": "outputs/levers/f5_setbacks_none_hb2186/run_42.json",
+   "run_id": "77c6d70bcc2f",
+   "sha256": "1def3ed602bb547f3df8ab9d2f421fe4ec53ab851128e7bc5af2480309d5919d",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --setbacks none"
+  },
+  {
+   "id": "f5_setbacks_bill_4ft_sb1346",
+   "path": "outputs/levers/f5_setbacks_bill_4ft_sb1346/run_42.json",
+   "run_id": "241ce3007641",
+   "sha256": "7293f3bd3c37ac459e78d858bb12902d220b3e06c3ecc1d448475e6950d5eada",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --setbacks bill-4ft"
+  },
+  {
+   "id": "f5_setbacks_none_sb1346",
+   "path": "outputs/levers/f5_setbacks_none_sb1346/run_42.json",
+   "run_id": "31ed434f1c4a",
+   "sha256": "e4a32b989125a8f2944b7944b0f055ead55ad0ab3096798f920026bf7a301523",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --setbacks none"
+  },
+  {
+   "id": "f5_hearing_0p5_sb1346_detached",
+   "path": "outputs/levers/f5_hearing_0p5_sb1346_detached/run_42.json",
+   "run_id": "1a9f05abe627",
+   "sha256": "be5ac8044a86ee2882d9100a49a82d6f76a8f9d7b021fbbac67d3b5368342e4a",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --by-right hearing --relief-odds 0.5"
+  },
+  {
+   "id": "f5_hearing_0p7_sb1346_detached",
+   "path": "outputs/levers/f5_hearing_0p7_sb1346_detached/run_42.json",
+   "run_id": "b4ce3fc7f5f3",
+   "sha256": "3f8fbdd2e2306cd50119b802cb45ebef22052afd97358b80772dad55b284906d",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --by-right hearing --relief-odds 0.7"
+  },
+  {
+   "id": "f5_hearing_0p8_sb1346_detached",
+   "path": "outputs/levers/f5_hearing_0p8_sb1346_detached/run_42.json",
+   "run_id": "a542863891b0",
+   "sha256": "618db7212061e2db42f71d2fc5df711a8200424a7ebab52cdc749e075cc07e79",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --by-right hearing --relief-odds 0.8"
+  },
+  {
+   "id": "f5_hearing_0p95_sb1346_detached",
+   "path": "outputs/levers/f5_hearing_0p95_sb1346_detached/run_42.json",
+   "run_id": "cde9e4d7a224",
+   "sha256": "d2d25a33fd983c1966254ed1d2b5f0e09b22b7123e4e7a8b3a0c4675398cd5eb",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --by-right hearing --relief-odds 0.95"
+  },
+  {
+   "id": "f5_hearing_0p5_middle",
+   "path": "outputs/levers/f5_hearing_0p5_middle/run_42.json",
+   "run_id": "b8571e26523a",
+   "sha256": "e99b7f19ca38b82fba932b809c32c4d5c1f1f6c3f57e72b141c4f9707a06c176",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --by-right hearing --relief-odds 0.5"
+  },
+  {
+   "id": "f5_hearing_0p7_middle",
+   "path": "outputs/levers/f5_hearing_0p7_middle/run_42.json",
+   "run_id": "a82862390919",
+   "sha256": "3dd3694e73de6f2cb2433aabcb6ae83299bf4a3ad997d9871a30fa3766f1dbdf",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --by-right hearing --relief-odds 0.7"
+  },
+  {
+   "id": "f5_hearing_0p8_middle",
+   "path": "outputs/levers/f5_hearing_0p8_middle/run_42.json",
+   "run_id": "0d0d8d41d933",
+   "sha256": "38ede55fc134c8d2aaf92f1666b747c370dfe7456268feeec7fc5b726dca25fa",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --by-right hearing --relief-odds 0.8"
+  },
+  {
+   "id": "f5_hearing_0p95_middle",
+   "path": "outputs/levers/f5_hearing_0p95_middle/run_42.json",
+   "run_id": "f40ef916c4cf",
+   "sha256": "5962f2bf6b510afb7686c69f2a0a6d56ffd8ab4d1d29bc3c885eb02825f90de3",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --by-right hearing --relief-odds 0.95"
+  },
+  {
+   "id": "f5_local_review_0_sb1346_detached",
+   "path": "outputs/levers/f5_local_review_0_sb1346_detached/run_42.json",
+   "run_id": "88fdceb036c5",
+   "sha256": "3a4b719b40130bc3f3997546696131edccaee89d9e613f19d92e5f5df0ab98fe",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --design-standards local_review --design-premium 0"
+  },
+  {
+   "id": "f5_local_review_0p02_sb1346_detached",
+   "path": "outputs/levers/f5_local_review_0p02_sb1346_detached/run_42.json",
+   "run_id": "3c69bbc6d94d",
+   "sha256": "d014cd774a15d22f46abe0a137043179f8c4b4730b385d30251aad9c496c5104",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --design-standards local_review --design-premium 0.02"
+  },
+  {
+   "id": "f5_local_review_0p05_sb1346_detached",
+   "path": "outputs/levers/f5_local_review_0p05_sb1346_detached/run_42.json",
+   "run_id": "20ac675d3429",
+   "sha256": "0f053276f0faa588633b982dcbcd7e3fb208732f9586dd3a7ccfd2e882be6ed2",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --design-standards local_review --design-premium 0.05"
+  },
+  {
+   "id": "f5_local_review_0p08_sb1346_detached",
+   "path": "outputs/levers/f5_local_review_0p08_sb1346_detached/run_42.json",
+   "run_id": "fd895b8f9c10",
+   "sha256": "b3ba0dfd880dafdf29e0b233ee5b05a97c4f50f4773a6a929894602a14691e27",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --design-standards local_review --design-premium 0.08"
+  },
+  {
+   "id": "f5_local_review_0_middle",
+   "path": "outputs/levers/f5_local_review_0_middle/run_42.json",
+   "run_id": "3f42f0ab65b0",
+   "sha256": "588e6f8ee556c73b3f3284daff58e00c8f1ad83ddcaf7918421302a6269c779c",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --design-standards local_review --design-premium 0"
+  },
+  {
+   "id": "f5_local_review_0p02_middle",
+   "path": "outputs/levers/f5_local_review_0p02_middle/run_42.json",
+   "run_id": "9cf41e68fabf",
+   "sha256": "5c3ea6b73552eb27caca18932de0a9820261af51609d57441a1edc6552c9eede",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --design-standards local_review --design-premium 0.02"
+  },
+  {
+   "id": "f5_local_review_0p05_middle",
+   "path": "outputs/levers/f5_local_review_0p05_middle/run_42.json",
+   "run_id": "f1bb844c582a",
+   "sha256": "7df72bb5a07ab1dd39578a850280cf8f27c83634776fe903bd438e06b4663721",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --design-standards local_review --design-premium 0.05"
+  },
+  {
+   "id": "f5_local_review_0p08_middle",
+   "path": "outputs/levers/f5_local_review_0p08_middle/run_42.json",
+   "run_id": "216dff098dde",
+   "sha256": "4af0523e52bae59274ed51e646a648910b47dfd877a7e294e9042d853c25e0d6",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --design-standards local_review --design-premium 0.08"
+  },
+  {
+   "id": "f5_reach_5000_hb2186",
+   "path": "outputs/levers/f5_reach_5000_hb2186/run_42.json",
+   "run_id": "b2571c896692",
+   "sha256": "30c825a9f4176f46491e5acc26d0cf68e295f7d10b1de66544269801ddc0d0b2",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --reach-population 5000"
+  },
+  {
+   "id": "f5_reach_10000_hb2186",
+   "path": "outputs/levers/f5_reach_10000_hb2186/run_42.json",
+   "run_id": "82f6e9b7808e",
+   "sha256": "e10616865c14d239f5e6fd1557631913d8c339d04439db19852b0bbfe588ae25",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --reach-population 10000"
+  },
+  {
+   "id": "f5_reach_20000_hb2186",
+   "path": "outputs/levers/f5_reach_20000_hb2186/run_42.json",
+   "run_id": "c47b0db2594d",
+   "sha256": "82f8c1eac40a80e757699eab04db3b6301cce1183fea0d88f7f956094c866410",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --reach-population 20000"
+  },
+  {
+   "id": "f5_reach_5000_sb1346",
+   "path": "outputs/levers/f5_reach_5000_sb1346/run_42.json",
+   "run_id": "889662561927",
+   "sha256": "f066f28bc14b7f41c6acd0fd239522acdd2338f3871e5568b77d2af95ed6191b",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --reach-population 5000"
+  },
+  {
+   "id": "f5_reach_10000_sb1346",
+   "path": "outputs/levers/f5_reach_10000_sb1346/run_42.json",
+   "run_id": "e16b5e44fc7f",
+   "sha256": "ed674c52cd258fcf4d788fef385957a4968dc0ea25a0991b14f57fd084c9173d",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --reach-population 10000"
+  },
+  {
+   "id": "f5_reach_20000_sb1346",
+   "path": "outputs/levers/f5_reach_20000_sb1346/run_42.json",
+   "run_id": "adffa38bac26",
+   "sha256": "b6f782de43453e8e780e6e5491bbcb5099fee796a52ec5857e508e351b71c304",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --reach-population 20000"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s1_hb2186",
+   "path": "outputs/levers/f5_opt_no_floor_0p125_s1_hb2186/run_42.json",
+   "run_id": "af08c5e6cb00",
+   "sha256": "977b2bf7715455697932cbf7d87c91783adae7064df23ae47ad14e646b8d6792",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s2_hb2186",
+   "path": "outputs/levers/f5_opt_no_floor_0p125_s2_hb2186/run_42.json",
+   "run_id": "0ef5927ae44b",
+   "sha256": "f134392d806029c11ee4f936ee7cb39886f2d883e111ae04ee20402ec0d0b4ae",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s3_hb2186",
+   "path": "outputs/levers/f5_opt_no_floor_0p125_s3_hb2186/run_42.json",
+   "run_id": "0d67d546533c",
+   "sha256": "1e83db3109ad4079292158a32f377de42bc2327948c6acf73fcb57390be70fd1",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s1_hb2186",
+   "path": "outputs/levers/f5_opt_no_floor_0p25_s1_hb2186/run_42.json",
+   "run_id": "65e9925bc3d5",
+   "sha256": "d8e60a4924924b914bbc86b0f904c0bba86c7ecab89a967e5bff81e0e45f3e05",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s2_hb2186",
+   "path": "outputs/levers/f5_opt_no_floor_0p25_s2_hb2186/run_42.json",
+   "run_id": "3c1172179991",
+   "sha256": "9193a28929ba261e9d75db62f16a4daa22f9202a014a882da850c0e273807c7b",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s3_hb2186",
+   "path": "outputs/levers/f5_opt_no_floor_0p25_s3_hb2186/run_42.json",
+   "run_id": "c0d3c386e74f",
+   "sha256": "f2226da94e542f0c0117532690d554bb2a42afb78f2fa1634b704bdbb0879a5a",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s1_hb2186",
+   "path": "outputs/levers/f5_opt_no_floor_0p375_s1_hb2186/run_42.json",
+   "run_id": "a9cfd405ce23",
+   "sha256": "ea278762c999ec2b974d2cf0f97325790287273e61cf89ee597e184d62c71616",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s2_hb2186",
+   "path": "outputs/levers/f5_opt_no_floor_0p375_s2_hb2186/run_42.json",
+   "run_id": "83054c002158",
+   "sha256": "c8ecfa269789c92f72d45fd80616759a09aff218c41d5947b5fac60cc511292a",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s3_hb2186",
+   "path": "outputs/levers/f5_opt_no_floor_0p375_s3_hb2186/run_42.json",
+   "run_id": "ace38a4838bf",
+   "sha256": "033040d127a964bd44fb851aa626abd3f958d8e1e2fd9f602b63fe58e6c37804",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s1_hb2186",
+   "path": "outputs/levers/f5_opt_no_floor_0p5_s1_hb2186/run_42.json",
+   "run_id": "723153a5d164",
+   "sha256": "f85e3496a994716857c1a2f3059b27ad21cf601198f279ac1ed23422d68221fc",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s2_hb2186",
+   "path": "outputs/levers/f5_opt_no_floor_0p5_s2_hb2186/run_42.json",
+   "run_id": "b0248a2654a1",
+   "sha256": "4c5df07f819ed9cfbc670ca41f9de3e88715984ff81f6407daa6a8dea0834cab",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s3_hb2186",
+   "path": "outputs/levers/f5_opt_no_floor_0p5_s3_hb2186/run_42.json",
+   "run_id": "be537f820e65",
+   "sha256": "dd216e68dc0663f5230b2ee68af02087b770fbb8171ea308b0b664a54eba036d",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s1_hb2186",
+   "path": "outputs/levers/f5_opt_no_floor_0p7_s1_hb2186/run_42.json",
+   "run_id": "dd014c078500",
+   "sha256": "8426f8eea16e6cb94a34e711bf33ec99cea4bf49f3b58d9ca73ccf6112e705cc",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s2_hb2186",
+   "path": "outputs/levers/f5_opt_no_floor_0p7_s2_hb2186/run_42.json",
+   "run_id": "75ab6836245a",
+   "sha256": "9edcd35b532df8c23a7bf18538331ea2c8f88963384810b369521d9e9494f1bc",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s3_hb2186",
+   "path": "outputs/levers/f5_opt_no_floor_0p7_s3_hb2186/run_42.json",
+   "run_id": "e1058b3da947",
+   "sha256": "4ba60480e9c886e43608181eb904524d5d0b690f4b806d48736b45a990d37cc2",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s1_hb2186",
+   "path": "outputs/levers/f5_opt_floor_0p125_s1_hb2186/run_42.json",
+   "run_id": "c96df422249e",
+   "sha256": "eac6ae6122cbaf80704e320b8737806b0f00f76599f9b697f438f333d963397b",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.125 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s2_hb2186",
+   "path": "outputs/levers/f5_opt_floor_0p125_s2_hb2186/run_42.json",
+   "run_id": "186f0fa463f5",
+   "sha256": "3b80114890bdbe8b6c7fbc326519d39a64e349b9bb11932ed26c782e945049a1",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.125 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s3_hb2186",
+   "path": "outputs/levers/f5_opt_floor_0p125_s3_hb2186/run_42.json",
+   "run_id": "ed0334c7001f",
+   "sha256": "94e377ab2162db9b4cffe98abd3c7d59d82abd1a2688d620dc851fddcf491e0b",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.125 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s1_hb2186",
+   "path": "outputs/levers/f5_opt_floor_0p25_s1_hb2186/run_42.json",
+   "run_id": "4030f87d6670",
+   "sha256": "3ead9e98b6764ae4f37621922e4219cff5f4f9bff890ed2ba9ea14c1830acd6f",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.25 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s2_hb2186",
+   "path": "outputs/levers/f5_opt_floor_0p25_s2_hb2186/run_42.json",
+   "run_id": "f1b1b80c3cca",
+   "sha256": "f00d131ceae94e302bc23d4d77d274cd9e148e9337c279f83002b871e086db13",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.25 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s3_hb2186",
+   "path": "outputs/levers/f5_opt_floor_0p25_s3_hb2186/run_42.json",
+   "run_id": "e5129abc939a",
+   "sha256": "fc4d627640ed7a3d0d3b7758933a3182482f653f899b0d9901030a7271daebdc",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.25 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s1_hb2186",
+   "path": "outputs/levers/f5_opt_floor_0p375_s1_hb2186/run_42.json",
+   "run_id": "b2e6c5264f6d",
+   "sha256": "2a7d0206aa0fe6785f33ad1f1009c5304cfd6f10de6ad9c9596006bdfd81883e",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.375 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s2_hb2186",
+   "path": "outputs/levers/f5_opt_floor_0p375_s2_hb2186/run_42.json",
+   "run_id": "a823e6fb8e13",
+   "sha256": "910d2ee71cb666110d81d145c311f531fb59ba6e8cf4dbc95627711ce6bebec3",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.375 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s3_hb2186",
+   "path": "outputs/levers/f5_opt_floor_0p375_s3_hb2186/run_42.json",
+   "run_id": "adc129ebfac5",
+   "sha256": "710f971c36d5bcfab0cc41d2438b3f32343e94e2af865a0d12502b53bc5fc4b2",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.375 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s1_hb2186",
+   "path": "outputs/levers/f5_opt_floor_0p5_s1_hb2186/run_42.json",
+   "run_id": "bd0a9a6e01c2",
+   "sha256": "4aae4bd7d0e75ce3c405dbd42394279e7596543f5c1bdea4c6181e2d195182d4",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.5 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s2_hb2186",
+   "path": "outputs/levers/f5_opt_floor_0p5_s2_hb2186/run_42.json",
+   "run_id": "2fcb87b63fdc",
+   "sha256": "32a8d362e35e9128d89a0be37e165458f8903c610bb99fc5b59a8fa9f80919ec",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.5 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s3_hb2186",
+   "path": "outputs/levers/f5_opt_floor_0p5_s3_hb2186/run_42.json",
+   "run_id": "a4a0b7183e02",
+   "sha256": "be52155d8345a848e5391084ebece631c531593b86f173343ac6ffbbe50f417a",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.5 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s1_hb2186",
+   "path": "outputs/levers/f5_opt_floor_0p7_s1_hb2186/run_42.json",
+   "run_id": "c12fb8806f85",
+   "sha256": "7056f69b6426673d899fad07b465533dc5e2a3db37de97ae2d2ef4157e90f2a8",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.7 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s2_hb2186",
+   "path": "outputs/levers/f5_opt_floor_0p7_s2_hb2186/run_42.json",
+   "run_id": "98e92d54aa11",
+   "sha256": "69396ce323c76177a2eba2bcf0893911f7ed4b4db0cafff39cf95935682cc25c",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.7 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s3_hb2186",
+   "path": "outputs/levers/f5_opt_floor_0p7_s3_hb2186/run_42.json",
+   "run_id": "80f2f11f225b",
+   "sha256": "5204489ddad0e2b4eb966c88ff26bec46cdbccea9840edb6ca59a3cb16871850",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --opt-out floor --opt-out-share 0.7 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s1_sb1346",
+   "path": "outputs/levers/f5_opt_no_floor_0p125_s1_sb1346/run_42.json",
+   "run_id": "b5365576f984",
+   "sha256": "a8f9b31cb9c7bada0a05feeddf75a38f66bf2fbd1fe62fc7207c3fdcbcd814f6",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s2_sb1346",
+   "path": "outputs/levers/f5_opt_no_floor_0p125_s2_sb1346/run_42.json",
+   "run_id": "197284bee107",
+   "sha256": "55eb34fcc75d158b99080a0d198a6179d245a69df18403badda39cd6924a77d7",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s3_sb1346",
+   "path": "outputs/levers/f5_opt_no_floor_0p125_s3_sb1346/run_42.json",
+   "run_id": "cb65506edd4f",
+   "sha256": "4df5dd419201c5f22763d868a31a622212ec9e900c960c0e2370484bc9a6f7ff",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s1_sb1346",
+   "path": "outputs/levers/f5_opt_no_floor_0p25_s1_sb1346/run_42.json",
+   "run_id": "8f634a281564",
+   "sha256": "5e5eac7928b52a4ecad28b0fffb56d71d011503a9342e707998cc8af5224701d",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s2_sb1346",
+   "path": "outputs/levers/f5_opt_no_floor_0p25_s2_sb1346/run_42.json",
+   "run_id": "b77d2218bd7c",
+   "sha256": "1fc87d9a7e9def1aa1f511b0c72bf96ce06ec228a4d4d01e6938003d06ff4477",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s3_sb1346",
+   "path": "outputs/levers/f5_opt_no_floor_0p25_s3_sb1346/run_42.json",
+   "run_id": "996203e6a92a",
+   "sha256": "7a1f28ea89ecd78579891dda0b8be52f4599f0e4554cd9451570503768a7d1ae",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s1_sb1346",
+   "path": "outputs/levers/f5_opt_no_floor_0p375_s1_sb1346/run_42.json",
+   "run_id": "a22d1098eca8",
+   "sha256": "67995f08a46f95ea3156760eb2a88331a512ae5539118e3c749604f8ef105c61",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s2_sb1346",
+   "path": "outputs/levers/f5_opt_no_floor_0p375_s2_sb1346/run_42.json",
+   "run_id": "aa88e216aa93",
+   "sha256": "a3bfa33dfae19843def88f72bcff86b384740cb05265050466379ba62d007618",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s3_sb1346",
+   "path": "outputs/levers/f5_opt_no_floor_0p375_s3_sb1346/run_42.json",
+   "run_id": "4029d0b61103",
+   "sha256": "072412f5a3d1db9ea6067fe570eae26b1f1d4101fd4d7ed5613c8432a62c3823",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s1_sb1346",
+   "path": "outputs/levers/f5_opt_no_floor_0p5_s1_sb1346/run_42.json",
+   "run_id": "c47a7bc06141",
+   "sha256": "6e23b7796457a48a7a61e068747c0335186377e4246d92eff95a4309b22ce47f",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s2_sb1346",
+   "path": "outputs/levers/f5_opt_no_floor_0p5_s2_sb1346/run_42.json",
+   "run_id": "a15e0e9ef020",
+   "sha256": "093866cdfcfc8a5d3c861252a918336a8ed3c3f1273769a8d7f218b80e53d8bb",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s3_sb1346",
+   "path": "outputs/levers/f5_opt_no_floor_0p5_s3_sb1346/run_42.json",
+   "run_id": "3ed7884e5ec0",
+   "sha256": "a79daaa5403142eb9aedc1b76f479a0ede74694ab1559985f9d84cf971c1622d",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s1_sb1346",
+   "path": "outputs/levers/f5_opt_no_floor_0p7_s1_sb1346/run_42.json",
+   "run_id": "cb833f4037ac",
+   "sha256": "47f90f1b02bda58ebed5aa891232795d79c4cc506194edf3de2d47aaf8509f2a",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s2_sb1346",
+   "path": "outputs/levers/f5_opt_no_floor_0p7_s2_sb1346/run_42.json",
+   "run_id": "5eb3e520a52b",
+   "sha256": "147aef74025e2946b6cedece3fc75c67217ee2c7a33da31d5753987cbd3b5532",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s3_sb1346",
+   "path": "outputs/levers/f5_opt_no_floor_0p7_s3_sb1346/run_42.json",
+   "run_id": "d35ca5c6dfb1",
+   "sha256": "2235499607206be17bc37476edaae0a827d4c15d35c2b65f3aafd91c8e6626ec",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s1_sb1346",
+   "path": "outputs/levers/f5_opt_floor_0p125_s1_sb1346/run_42.json",
+   "run_id": "7980ded0f5cb",
+   "sha256": "cf1678ac3bc5c7e607db42601a5c0a67885c6cbce228be41d32a27f7e4d471d2",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.125 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s2_sb1346",
+   "path": "outputs/levers/f5_opt_floor_0p125_s2_sb1346/run_42.json",
+   "run_id": "4a68077e38d6",
+   "sha256": "db987208755d6a7d8cbbb87d1efcd489aecae17dee37b08e1af0e9e51e0ea72a",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.125 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s3_sb1346",
+   "path": "outputs/levers/f5_opt_floor_0p125_s3_sb1346/run_42.json",
+   "run_id": "1d6a1816ccb0",
+   "sha256": "5e40ff13f463d6e97f6fd106135853d4d871df03d61632240084de89bac07827",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.125 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s1_sb1346",
+   "path": "outputs/levers/f5_opt_floor_0p25_s1_sb1346/run_42.json",
+   "run_id": "f162944620e8",
+   "sha256": "4adb46e552a5ca3b9be3f7bb043a669d1865472bc4152f65adf12e8c7f7d889f",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.25 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s2_sb1346",
+   "path": "outputs/levers/f5_opt_floor_0p25_s2_sb1346/run_42.json",
+   "run_id": "28c64f47c73a",
+   "sha256": "88b1d7cacf9d74bf236b3b81936c353d15d7ccc2380cf9d52253e331c59f2ffa",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.25 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s3_sb1346",
+   "path": "outputs/levers/f5_opt_floor_0p25_s3_sb1346/run_42.json",
+   "run_id": "75ab1c3af6c9",
+   "sha256": "3909972979cdb8190e8fdb82e8b87846d47cf99275b88b8f94cf2b108fdac11f",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.25 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s1_sb1346",
+   "path": "outputs/levers/f5_opt_floor_0p375_s1_sb1346/run_42.json",
+   "run_id": "ce7f02fba5a6",
+   "sha256": "e5c6df6f33026ce7d4e05405978d2a7fe03c1e111db8a8a3df0e5d661063aa47",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.375 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s2_sb1346",
+   "path": "outputs/levers/f5_opt_floor_0p375_s2_sb1346/run_42.json",
+   "run_id": "8f8d27c8e2c2",
+   "sha256": "b0ebefd6401d729d53b5b1121452906f7b261428cfd0258b70cc7d1b87f913dd",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.375 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s3_sb1346",
+   "path": "outputs/levers/f5_opt_floor_0p375_s3_sb1346/run_42.json",
+   "run_id": "670e313bd247",
+   "sha256": "f431f3148006731cda1412e54f14614b1927be640615561fdb3a49c48a9d36d6",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.375 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s1_sb1346",
+   "path": "outputs/levers/f5_opt_floor_0p5_s1_sb1346/run_42.json",
+   "run_id": "5a79a4b9cdbd",
+   "sha256": "064b0198dcef3b430b57edafb99295e5cfb9ec66b8bbea7f8101bc3449e5ad95",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.5 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s2_sb1346",
+   "path": "outputs/levers/f5_opt_floor_0p5_s2_sb1346/run_42.json",
+   "run_id": "0895d0d972ae",
+   "sha256": "1e835e28a047064006109b01dcdddcebcdbec32f4e24a7164cf665a61ee5439d",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.5 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s3_sb1346",
+   "path": "outputs/levers/f5_opt_floor_0p5_s3_sb1346/run_42.json",
+   "run_id": "beb6fd83264b",
+   "sha256": "0c0a1a910f75e8621fb8488dd98e322e3b2eeea84bb728e0452a67fdaee6ee04",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.5 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s1_sb1346",
+   "path": "outputs/levers/f5_opt_floor_0p7_s1_sb1346/run_42.json",
+   "run_id": "bb7a3d6ef56a",
+   "sha256": "53ed4472b4040742cf37bcd40b21e362e72dacf47ab134a65e69325e7abefffa",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.7 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s2_sb1346",
+   "path": "outputs/levers/f5_opt_floor_0p7_s2_sb1346/run_42.json",
+   "run_id": "4b14b0823f66",
+   "sha256": "7350be87364a3b4200ea00fef12939f3454674a582bb9e0a665328835daa94b0",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.7 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s3_sb1346",
+   "path": "outputs/levers/f5_opt_floor_0p7_s3_sb1346/run_42.json",
+   "run_id": "e3c5e5a80410",
+   "sha256": "f475235304aa43eba0f9d5d4021e0a27bb837c308abfa3b4c467b19cb05774cd",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --opt-out floor --opt-out-share 0.7 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_hearing_0p6_sb1346_detached",
+   "path": "outputs/levers/f5_hearing_0p6_sb1346_detached/run_42.json",
+   "run_id": "051b73f3c6b9",
+   "sha256": "fec683138aa47ca4119f09c6e54172d5e6acb170ec02465eac94c6b3057ce8eb",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --by-right hearing --relief-odds 0.6"
+  },
+  {
+   "id": "f5_hearing_0p875_sb1346_detached",
+   "path": "outputs/levers/f5_hearing_0p875_sb1346_detached/run_42.json",
+   "run_id": "229e83436d1b",
+   "sha256": "a8c6b1e68f1725413b945288cff516e88874a894a858cd07a53c444c21ec1b7d",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --by-right hearing --relief-odds 0.875"
+  },
+  {
+   "id": "f5_hearing_0p6_middle",
+   "path": "outputs/levers/f5_hearing_0p6_middle/run_42.json",
+   "run_id": "e7ddd285e393",
+   "sha256": "64deb4284e47b36e2b05641ce46d63e85ddf1ff76636e03ce648d79d3327c9a5",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --by-right hearing --relief-odds 0.6"
+  },
+  {
+   "id": "f5_hearing_0p875_middle",
+   "path": "outputs/levers/f5_hearing_0p875_middle/run_42.json",
+   "run_id": "96b1dad380bd",
+   "sha256": "4959c5e62bb213458173e6d68611952bcaffa34e44bf4b768ba0ba2a828e9b76",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --by-right hearing --relief-odds 0.875"
+  },
+  {
+   "id": "f5_local_review_0p035_sb1346_detached",
+   "path": "outputs/levers/f5_local_review_0p035_sb1346_detached/run_42.json",
+   "run_id": "f107c2406fea",
+   "sha256": "f163234a34a7d09dc57f6dc8863ad513dec080303db21d911e387fd24a42dd39",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --design-standards local_review --design-premium 0.035"
+  },
+  {
+   "id": "f5_local_review_0p035_middle",
+   "path": "outputs/levers/f5_local_review_0p035_middle/run_42.json",
+   "run_id": "4ce9204b8d6d",
+   "sha256": "ceec3729889d2fa40b18fa5f4d69ebf450e09f8f3735b3a563b6ce010d006db3",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --design-standards local_review --design-premium 0.035"
   },
   {
    "id": "official_hb2185",
    "path": "outputs/levers/official_hb2185/run_42.json",
-   "run_id": "8837aef5bbd4",
-   "sha256": "a7a35e97d8bb097c334b070cf3c0ac8c65237308e5f82d1848662f1beee0153c",
-   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market"
+   "run_id": "ae1a67948f75",
+   "sha256": "80a4d665e0a25425d6e7efae28f51c3ec1460253ba98f6e7e39f728bdbb94287",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market"
   },
   {
    "id": "official_current",
    "path": "outputs/levers/official_current/run_42.json",
-   "run_id": "cd8f06116289",
-   "sha256": "2ac5981e238899968ed041e90f3c4353b8e717efeab90034b3bef0ec1918f927",
+   "run_id": "ffd6f3e53bac",
+   "sha256": "0911956aa78d88ac5e977f06f278e655abea6dc34298a37d3bc0e3dc2a4dd1e0",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical"
   },
   {
    "id": "mm_u2_required",
    "path": "outputs/levers/mm_u2_required/run_42.json",
-   "run_id": "369f1994e8fb",
-   "sha256": "f2d3a662bfe53bc1666509f0e75f201a394526cdd417f4048f7207d2ad05eb2a",
+   "run_id": "7d8e328df310",
+   "sha256": "41a747f0300a551b43efa65b82144a94f1852731c62817adfbacb59bb89bf915",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=2"
   },
   {
    "id": "mm_u3_required",
    "path": "outputs/levers/mm_u3_required/run_42.json",
-   "run_id": "58317eb98dff",
-   "sha256": "d1b06a919a915e6bbea52dba31642d3f0b7242af024e8c7d2a5a9cd57b9778a4",
+   "run_id": "0cadac836b6b",
+   "sha256": "3e22f0aecde3dbac46f4234a5aca7dffbfc1026d05ec0cc69ced8531b8a068ee",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=3"
   },
   {
    "id": "mm_u4_required",
    "path": "outputs/levers/mm_u4_required/run_42.json",
-   "run_id": "bfd9e17c44fa",
-   "sha256": "add2b3898e108cc6fdede447384481ba4aae10713dd1bf771df34562f8a1837e",
+   "run_id": "644a9ada4c5a",
+   "sha256": "87284080af2df7526d973feb48b2f643808813a325397c717ed97795d9054841",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4"
   },
   {
    "id": "mm_u5_required",
    "path": "outputs/levers/mm_u5_required/run_42.json",
-   "run_id": "42f9e8238a17",
-   "sha256": "ed6dda4ff9ad855ccea758175dfe174062a019d7e411452d5c05d8ab3caca457",
+   "run_id": "0ac3fbed3d9e",
+   "sha256": "1c4eb544bdcf48580862ef84a1934dd6b09f5ac91065841a210c0293a7457635",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=5"
   },
   {
    "id": "mm_u2_market",
    "path": "outputs/levers/mm_u2_market/run_42.json",
-   "run_id": "b4ad6e03b1af",
-   "sha256": "90e2a6ed36ada14ce7f8da9066797a621ab6d4968689b6246833fa3f558e4278",
+   "run_id": "11b557c5b1e2",
+   "sha256": "afc4c72619242d50c1c9c7e6a5408e198a3b57023854d772ff837fce4b640db4",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=2 --middle-parking market"
   },
   {
    "id": "mm_u3_market",
    "path": "outputs/levers/mm_u3_market/run_42.json",
-   "run_id": "7e13fb1698c8",
-   "sha256": "9b33df75d2a04b1edb82e14f3cd5a5278fad1aa79d9904d18860f7b5ab999b11",
+   "run_id": "4f4d04f4f42a",
+   "sha256": "9f21d8ecd3df02cd106bddab5dcf279e2b9c192fa0507b152342aa5d9ef7174d",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=3 --middle-parking market"
   },
   {
    "id": "mm_u5_market",
    "path": "outputs/levers/mm_u5_market/run_42.json",
-   "run_id": "b63c7a063684",
-   "sha256": "85099828a1c10bba15e2bdb1c5b66c8ddd3f9966db53e73dafe5c580a1e59e22",
+   "run_id": "bd37cfde2c5a",
+   "sha256": "89832a61882597b00caa464e50845417e0c0a60e8c034f239ce38e641da2cb94",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=5 --middle-parking market"
   },
   {
    "id": "mm_u6_market",
    "path": "outputs/levers/mm_u6_market/run_42.json",
-   "run_id": "3d4d5d499ee3",
-   "sha256": "34cfc7f0ec3d7bb1205c804f78e515842c02a91780ed31d5d126b08ec3a5f95c",
+   "run_id": "96e2534442c2",
+   "sha256": "8225d9c3f7f37c06ddb7bae1cfa6ef15b5f4a25c853ec43fb47924984daf44e3",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=6 --middle-parking market"
+  },
+  {
+   "id": "f5_max_stories_1_middle",
+   "path": "outputs/levers/f5_max_stories_1_middle/run_42.json",
+   "run_id": "41d6588ee837",
+   "sha256": "3a05dbb02bab3590247c9b57c181c81d4985cfc3bb135dba64aaf4828f77d387",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --max-stories 1"
+  },
+  {
+   "id": "f5_max_stories_2_middle",
+   "path": "outputs/levers/f5_max_stories_2_middle/run_42.json",
+   "run_id": "e8ce9cbfe9d8",
+   "sha256": "5c730dcfc5123601c192f97ed87c66f783b68cc1e5714feee2807315a9b77bf7",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --max-stories 2"
+  },
+  {
+   "id": "f5_max_stories_4_middle",
+   "path": "outputs/levers/f5_max_stories_4_middle/run_42.json",
+   "run_id": "18ccfd5cd93c",
+   "sha256": "5d9c241a6b943011423cc60182cf9cd9f26e9125cea7101993787ea78041db2d",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --max-stories 4"
+  },
+  {
+   "id": "f5_max_stories_1_hb2185",
+   "path": "outputs/levers/f5_max_stories_1_hb2185/run_42.json",
+   "run_id": "0ed3dbcb0d34",
+   "sha256": "570a8bb81c14b8e081da42d8d63a41513eab60b351adc01c2d7453b149f97d0e",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --max-stories 1"
+  },
+  {
+   "id": "f5_max_stories_2_hb2185",
+   "path": "outputs/levers/f5_max_stories_2_hb2185/run_42.json",
+   "run_id": "9d58bfc9fc56",
+   "sha256": "9a09d5a5833a6b43c6ab83fccd31218c99d42a1c93d3229cc3b89781245f9c44",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --max-stories 2"
+  },
+  {
+   "id": "f5_max_stories_4_hb2185",
+   "path": "outputs/levers/f5_max_stories_4_hb2185/run_42.json",
+   "run_id": "c9efdd673c84",
+   "sha256": "c4d5bcff0f1777a18ab8499212e83b7fee8c6429d551fbf11f7a7e34b8c80fb1",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --max-stories 4"
+  },
+  {
+   "id": "f5_parking_cap_0p5_hb2185",
+   "path": "outputs/levers/f5_parking_cap_0p5_hb2185/run_42.json",
+   "run_id": "0f9329b6c0a7",
+   "sha256": "1917f9aec06df384c90bb6f65008a02a49ecff4d69851187cc9d83066b6e7714",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --parking-cap 0.5"
+  },
+  {
+   "id": "f5_parking_cap_1_hb2185",
+   "path": "outputs/levers/f5_parking_cap_1_hb2185/run_42.json",
+   "run_id": "94b81fe78e48",
+   "sha256": "a51186bf5d9dd676508d3d962ab0fcf214359c0205a482499d4ebe4f04be2dda",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --parking-cap 1"
+  },
+  {
+   "id": "f5_parking_cap_2_hb2185",
+   "path": "outputs/levers/f5_parking_cap_2_hb2185/run_42.json",
+   "run_id": "48304776a3e1",
+   "sha256": "cc0abe03e56e31e9333441549c25f601636bfcc9fa24a8465d72500ffc1566a8",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --parking-cap 2"
+  },
+  {
+   "id": "f5_hearing_0p5_hb2185",
+   "path": "outputs/levers/f5_hearing_0p5_hb2185/run_42.json",
+   "run_id": "52da2d5323e5",
+   "sha256": "5958a53463eb1419d9dddf50ae7e477ae3081e7268ff27716cbcb7bbade943ec",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --by-right hearing --relief-odds 0.5"
+  },
+  {
+   "id": "f5_hearing_0p7_hb2185",
+   "path": "outputs/levers/f5_hearing_0p7_hb2185/run_42.json",
+   "run_id": "aeccf7e8c0f6",
+   "sha256": "517012b6ae8d666b16165a005f059c2c083b4edd3fa8b0849d8c2e9078b4396d",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --by-right hearing --relief-odds 0.7"
+  },
+  {
+   "id": "f5_hearing_0p8_hb2185",
+   "path": "outputs/levers/f5_hearing_0p8_hb2185/run_42.json",
+   "run_id": "ed12f870d63b",
+   "sha256": "9995320e63ae4b1c56cef65c9f2680d66d9c044bfa3d875b49e0de78337cf21c",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --by-right hearing --relief-odds 0.8"
+  },
+  {
+   "id": "f5_hearing_0p95_hb2185",
+   "path": "outputs/levers/f5_hearing_0p95_hb2185/run_42.json",
+   "run_id": "4cccc639923a",
+   "sha256": "c6c6fb971c22b75cc1ba2d23504db4470273073d2a8876852f950f2b266541b3",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --by-right hearing --relief-odds 0.95"
+  },
+  {
+   "id": "f5_local_review_0_hb2185",
+   "path": "outputs/levers/f5_local_review_0_hb2185/run_42.json",
+   "run_id": "2c4473f8c09a",
+   "sha256": "503dafe10651c5608785fdb5fc86e3a7d622bb0d424efbf8e6d9928401ec536a",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --design-standards local_review --design-premium 0"
+  },
+  {
+   "id": "f5_local_review_0p02_hb2185",
+   "path": "outputs/levers/f5_local_review_0p02_hb2185/run_42.json",
+   "run_id": "f49e96db8337",
+   "sha256": "0a25e5215e191cc0cf0445bcd90834b4d2e2935401f4dc9b60657bdf358f38be",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --design-standards local_review --design-premium 0.02"
+  },
+  {
+   "id": "f5_local_review_0p05_hb2185",
+   "path": "outputs/levers/f5_local_review_0p05_hb2185/run_42.json",
+   "run_id": "9f59f450bf75",
+   "sha256": "2e798f68fa5e2bc3aab22b77a8c9f88997a36e44027136dd3b8c4bb2ae25adb0",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --design-standards local_review --design-premium 0.05"
+  },
+  {
+   "id": "f5_local_review_0p08_hb2185",
+   "path": "outputs/levers/f5_local_review_0p08_hb2185/run_42.json",
+   "run_id": "75891e5ec5d8",
+   "sha256": "141180192d5d72235a4c2962d8f79f88d5b6866b2724101894dc577502b483e9",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --design-standards local_review --design-premium 0.08"
+  },
+  {
+   "id": "f5_reach_5000_current",
+   "path": "outputs/levers/f5_reach_5000_current/run_42.json",
+   "run_id": "1fc976028353",
+   "sha256": "a9ccfa4b395add8876c3fd343f2a604bec97d2d472885d06e812924d9d3ee1eb",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --reach-population 5000"
+  },
+  {
+   "id": "f5_reach_10000_current",
+   "path": "outputs/levers/f5_reach_10000_current/run_42.json",
+   "run_id": "1b2465684759",
+   "sha256": "f17cdf9d7646fe860752b7853d579e93203704cd75df78eed15cf12ba95772c3",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --reach-population 10000"
+  },
+  {
+   "id": "f5_reach_20000_current",
+   "path": "outputs/levers/f5_reach_20000_current/run_42.json",
+   "run_id": "08479cc5b980",
+   "sha256": "f0e875166cdab361750c5c0640e05cca9443693d416eecc9209bd4248ce9f427",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --reach-population 20000"
+  },
+  {
+   "id": "f5_reach_5000_hb2185",
+   "path": "outputs/levers/f5_reach_5000_hb2185/run_42.json",
+   "run_id": "fc1b215c00f3",
+   "sha256": "e1a48dde819838191c720c046694375d768f831284725b9fbf097affc4801d88",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --reach-population 5000"
+  },
+  {
+   "id": "f5_reach_10000_hb2185",
+   "path": "outputs/levers/f5_reach_10000_hb2185/run_42.json",
+   "run_id": "6fdb8824a399",
+   "sha256": "c9e53ad5ce5fa8ebc6ece40f8acfeddc0f51dec3f55d8f8194b8bfc621174c9f",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --reach-population 10000"
+  },
+  {
+   "id": "f5_reach_20000_hb2185",
+   "path": "outputs/levers/f5_reach_20000_hb2185/run_42.json",
+   "run_id": "3d96e4beef4f",
+   "sha256": "864bd742939c04c62dd7f81102f654bb3b9572824365d2694cbfa78c3b6c08d2",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --reach-population 20000"
+  },
+  {
+   "id": "f5_reach_statewide_hb2185",
+   "path": "outputs/levers/f5_reach_statewide_hb2185/run_42.json",
+   "run_id": "c997c8bae8df",
+   "sha256": "f2ee54e5d50613661f155ff02911611dc838fc63c6bf1c3a0cdd17baeb7be658",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s1_current",
+   "path": "outputs/levers/f5_opt_no_floor_0p125_s1_current/run_42.json",
+   "run_id": "60437b3ac844",
+   "sha256": "6cbe4db4fd2684b6a5d71fd30f6bf47e8b45fe554c921e02491d2e9af2fcde77",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s2_current",
+   "path": "outputs/levers/f5_opt_no_floor_0p125_s2_current/run_42.json",
+   "run_id": "0152aa9d086b",
+   "sha256": "66591306b68c29ae5eeb0bfb82b63cfd074c2ed5949c51cdc3f9616d0362d2ca",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s3_current",
+   "path": "outputs/levers/f5_opt_no_floor_0p125_s3_current/run_42.json",
+   "run_id": "4e3283cc96fb",
+   "sha256": "e230a226a8b1fd059b3f77094b32c0ec1224fe9ffa002c3f7230c1954b7157a6",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s1_current",
+   "path": "outputs/levers/f5_opt_no_floor_0p25_s1_current/run_42.json",
+   "run_id": "2c2b25d9d575",
+   "sha256": "0f3d1e83fb96867df7b1e0ef5213cf76ef6ec4675d0a986bc3ec1b965f9d14a9",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s2_current",
+   "path": "outputs/levers/f5_opt_no_floor_0p25_s2_current/run_42.json",
+   "run_id": "d4611d5e4f02",
+   "sha256": "70a753e28a4f980acb34c21e47457dcb9549911ac53566f066eb6418788c778c",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s3_current",
+   "path": "outputs/levers/f5_opt_no_floor_0p25_s3_current/run_42.json",
+   "run_id": "3b9ebd788a01",
+   "sha256": "201fc629bdc507502dcac7ab75be44af1b473fd4216c22a47b6f081b3cf90de9",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s1_current",
+   "path": "outputs/levers/f5_opt_no_floor_0p375_s1_current/run_42.json",
+   "run_id": "fa52ad88e111",
+   "sha256": "5cdcd29d60bc55d44bb0b96d4b5acf9da7c8e92f5304072bd26a6957e9a58f48",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s2_current",
+   "path": "outputs/levers/f5_opt_no_floor_0p375_s2_current/run_42.json",
+   "run_id": "ea41f7b3da96",
+   "sha256": "bf8e03941661904aa66c8b32bbc753f403b96d0de5070d7539e90bb89c272e04",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s3_current",
+   "path": "outputs/levers/f5_opt_no_floor_0p375_s3_current/run_42.json",
+   "run_id": "0e616d707c39",
+   "sha256": "f03df0beffce534f4e38f7c0ca595a5b3884e84fe792f3a6aeae4a68fe44ec25",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s1_current",
+   "path": "outputs/levers/f5_opt_no_floor_0p5_s1_current/run_42.json",
+   "run_id": "4db6a827cbbf",
+   "sha256": "ef9e7db87e707cc08c9bf6eff1e8cae777fa223be9322ba0ebff3e0d05377680",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s2_current",
+   "path": "outputs/levers/f5_opt_no_floor_0p5_s2_current/run_42.json",
+   "run_id": "25b6c554ca2e",
+   "sha256": "f2d1d6ee242346138921a24ca95ddf916cdc99b643287b2805dff18da54b3c88",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s3_current",
+   "path": "outputs/levers/f5_opt_no_floor_0p5_s3_current/run_42.json",
+   "run_id": "2c9d53f60ea8",
+   "sha256": "1449e2d1aaa2923bd87adec8869a996f653c9e373b5cabf90037fdd4e34dc2c6",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s1_current",
+   "path": "outputs/levers/f5_opt_no_floor_0p7_s1_current/run_42.json",
+   "run_id": "a2bb5cb0eb34",
+   "sha256": "99104a4a36767761d65b392b2ce170cc3c40ed88d96d3e2feaab2efad8882479",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s2_current",
+   "path": "outputs/levers/f5_opt_no_floor_0p7_s2_current/run_42.json",
+   "run_id": "c9981a0b1329",
+   "sha256": "13a0a858268c96bef9275724fd3b64d0c7f7f740ef4e23a226c9781804c78769",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s3_current",
+   "path": "outputs/levers/f5_opt_no_floor_0p7_s3_current/run_42.json",
+   "run_id": "a01e0bc35e2e",
+   "sha256": "9307ac4f10fcbbbad2d027c9686e09c4c1d353d68d4a8fa1a90da2bc2ea8916a",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s1_current",
+   "path": "outputs/levers/f5_opt_floor_0p125_s1_current/run_42.json",
+   "run_id": "9cae27b588c7",
+   "sha256": "10a0f2916a90081b2a74b0bb3e2ec44a61e72caca2b7f3fedd2ae7394d3ec54e",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.125 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s2_current",
+   "path": "outputs/levers/f5_opt_floor_0p125_s2_current/run_42.json",
+   "run_id": "8687a822ab26",
+   "sha256": "13e352085dfdcb76e900cf0b3a076589c5c0427969e69d1d4dd44c27cb591062",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.125 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s3_current",
+   "path": "outputs/levers/f5_opt_floor_0p125_s3_current/run_42.json",
+   "run_id": "517a29f4ca27",
+   "sha256": "81179f44439084230617c73582dc290e173f2d6e8be10538b04acefe66c9530e",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.125 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s1_current",
+   "path": "outputs/levers/f5_opt_floor_0p25_s1_current/run_42.json",
+   "run_id": "a2d6afd977e0",
+   "sha256": "0b47f4127388a0c3dad5d647391bc9f426e0fe9e5608ccd70789d6135d245ab6",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.25 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s2_current",
+   "path": "outputs/levers/f5_opt_floor_0p25_s2_current/run_42.json",
+   "run_id": "05193e2a8bca",
+   "sha256": "f5b5682c2d63f226b66e0066f0a4ef4823cb34e4cb4a72058f0cd7f43096d81d",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.25 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s3_current",
+   "path": "outputs/levers/f5_opt_floor_0p25_s3_current/run_42.json",
+   "run_id": "cab5edba69ae",
+   "sha256": "09f4431f07e89a4c66d72592aee31d93c39b6da8b8a6fff80655164d2679c6fc",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.25 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s1_current",
+   "path": "outputs/levers/f5_opt_floor_0p375_s1_current/run_42.json",
+   "run_id": "c36ce0de95bb",
+   "sha256": "13844080259a26a5268a6ec94ae655a77b9c861f3bd24108757faffa6f717195",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.375 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s2_current",
+   "path": "outputs/levers/f5_opt_floor_0p375_s2_current/run_42.json",
+   "run_id": "49a56165262e",
+   "sha256": "0ef76d48f86b71a1c85cd1201f4793fe9cfa77c39a14498303d6421ba09cf599",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.375 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s3_current",
+   "path": "outputs/levers/f5_opt_floor_0p375_s3_current/run_42.json",
+   "run_id": "d66119b71c4a",
+   "sha256": "cafa3992d5078857c1499e8fbb1c21b681aaef546bdbd32acb07c1cc9350e2b9",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.375 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s1_current",
+   "path": "outputs/levers/f5_opt_floor_0p5_s1_current/run_42.json",
+   "run_id": "4e5029b80efa",
+   "sha256": "e084cc87c7a182b3ba31ced6bd450e316eab99942df09b2aa81034f519d7f745",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.5 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s2_current",
+   "path": "outputs/levers/f5_opt_floor_0p5_s2_current/run_42.json",
+   "run_id": "99c6eccb1c06",
+   "sha256": "473e11a5bf5d72606d678baceecee55779e0a1787c3e77c2ae066638a6144e9f",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.5 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s3_current",
+   "path": "outputs/levers/f5_opt_floor_0p5_s3_current/run_42.json",
+   "run_id": "a39758d8bfe7",
+   "sha256": "51981b288d7ddb90689f5fa8589f2c89bf7e9b0e7d448736d51745f509575b7e",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.5 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s1_current",
+   "path": "outputs/levers/f5_opt_floor_0p7_s1_current/run_42.json",
+   "run_id": "3d45629bc1dd",
+   "sha256": "11cf147189edb3cada440175d589543904e73a06b113c645658d13a3bee7a60a",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.7 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s2_current",
+   "path": "outputs/levers/f5_opt_floor_0p7_s2_current/run_42.json",
+   "run_id": "aef56f8b4959",
+   "sha256": "84feea8f25bf5e555b2718f3b83b18566d057a6681308b17f5cc6994ea1d2a05",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.7 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s3_current",
+   "path": "outputs/levers/f5_opt_floor_0p7_s3_current/run_42.json",
+   "run_id": "3856b9a8c5f3",
+   "sha256": "82f9d6592d0c5dcda617471b26abefda2c0b0af2ad2cb5a83a1240591b297c55",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --opt-out floor --opt-out-share 0.7 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s1_hb2185",
+   "path": "outputs/levers/f5_opt_no_floor_0p125_s1_hb2185/run_42.json",
+   "run_id": "404a6f31a423",
+   "sha256": "a0c429aa6845d08535b03834aec2d2ba9a67830c10234b16a99c490b2d005857",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s2_hb2185",
+   "path": "outputs/levers/f5_opt_no_floor_0p125_s2_hb2185/run_42.json",
+   "run_id": "7999d161a05a",
+   "sha256": "124b55f77d1006ac2f943edc3053daf8eab74461f23fb5f5e9399a9ad3e3b260",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s3_hb2185",
+   "path": "outputs/levers/f5_opt_no_floor_0p125_s3_hb2185/run_42.json",
+   "run_id": "46165af49763",
+   "sha256": "94d9434e36ec163cf490dbb92f0b17411c5f38b4b288a7e245b1f7e4c46ba61c",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s1_hb2185",
+   "path": "outputs/levers/f5_opt_no_floor_0p25_s1_hb2185/run_42.json",
+   "run_id": "47580fa746c0",
+   "sha256": "05c4438817231085942799803b3ef0e7efffdaa2a9441d264b8378669efff031",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s2_hb2185",
+   "path": "outputs/levers/f5_opt_no_floor_0p25_s2_hb2185/run_42.json",
+   "run_id": "7e3add3d6b66",
+   "sha256": "56c2b0f6e0285eedb6ab27a104ca782d448ed6f1da2e955e43fb7a83b471f992",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s3_hb2185",
+   "path": "outputs/levers/f5_opt_no_floor_0p25_s3_hb2185/run_42.json",
+   "run_id": "e37859e7a157",
+   "sha256": "47012922d29260c00d04a8d30f421a8500933619dc9716d357b61e6f5be3ee48",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s1_hb2185",
+   "path": "outputs/levers/f5_opt_no_floor_0p375_s1_hb2185/run_42.json",
+   "run_id": "9f321a397e82",
+   "sha256": "5bed471352c975f79f24d038f2b71b53776d954d2c05580404085b8efc5c6c21",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s2_hb2185",
+   "path": "outputs/levers/f5_opt_no_floor_0p375_s2_hb2185/run_42.json",
+   "run_id": "d131fe46f83a",
+   "sha256": "22cc2f4005c362b51325ba32df6c194d5f19970ca511ddc201e30cc80c36ea26",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s3_hb2185",
+   "path": "outputs/levers/f5_opt_no_floor_0p375_s3_hb2185/run_42.json",
+   "run_id": "2997ca68af05",
+   "sha256": "32d7ffa3ff0ddf69e74863fdb8591d5ae876d07ac5575fb733c56217f0b17950",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s1_hb2185",
+   "path": "outputs/levers/f5_opt_no_floor_0p5_s1_hb2185/run_42.json",
+   "run_id": "03a9b94638c4",
+   "sha256": "6fcf4504930b099355f5b9ed37e9f4030690c757ce061ffddb5103fc444ea7fb",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s2_hb2185",
+   "path": "outputs/levers/f5_opt_no_floor_0p5_s2_hb2185/run_42.json",
+   "run_id": "4c8b0db048d6",
+   "sha256": "85641ed8c2b9cd3c55a0fbc60790c1af8e75d66e74230a4d4212f7ff464f5954",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s3_hb2185",
+   "path": "outputs/levers/f5_opt_no_floor_0p5_s3_hb2185/run_42.json",
+   "run_id": "9d060906a26d",
+   "sha256": "20ffb20b841c4194006cabfd2d60af823bd7b769aa86d38482f163f1a620fc0e",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s1_hb2185",
+   "path": "outputs/levers/f5_opt_no_floor_0p7_s1_hb2185/run_42.json",
+   "run_id": "34ff767f5903",
+   "sha256": "af19d8ae8701890738a815133bfe20ff0d93a67c894467e549e9d016589c189a",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s2_hb2185",
+   "path": "outputs/levers/f5_opt_no_floor_0p7_s2_hb2185/run_42.json",
+   "run_id": "dc05f60cd9ce",
+   "sha256": "c30b4763f9b4cb5923fea4e749ce446adcee579ecf49909412ef906b6db49648",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s3_hb2185",
+   "path": "outputs/levers/f5_opt_no_floor_0p7_s3_hb2185/run_42.json",
+   "run_id": "cbd9ddaa922a",
+   "sha256": "1bf95eba7161306efde59e75cfa5a132c527e061c4271221edd8863b8c6ed474",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s1_hb2185",
+   "path": "outputs/levers/f5_opt_floor_0p125_s1_hb2185/run_42.json",
+   "run_id": "93bfd9189bbd",
+   "sha256": "8b2e280529e736acdeb9f4941d746a7d9d2c91e3f7122ae11f78e378a2934a8d",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.125 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s2_hb2185",
+   "path": "outputs/levers/f5_opt_floor_0p125_s2_hb2185/run_42.json",
+   "run_id": "bb41c8f070eb",
+   "sha256": "9306d3ba2b41f7e9fe56de62dec7bef795212e6d7a0411f9216546f964fb8d06",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.125 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s3_hb2185",
+   "path": "outputs/levers/f5_opt_floor_0p125_s3_hb2185/run_42.json",
+   "run_id": "eef3f2cd0826",
+   "sha256": "af2f05625a25a8fbcf806798e39957ae86d2483b6dac2a6b4f6c5893405410d8",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.125 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s1_hb2185",
+   "path": "outputs/levers/f5_opt_floor_0p25_s1_hb2185/run_42.json",
+   "run_id": "0d220d9bbaed",
+   "sha256": "be704668a86fd275e46b2c71839b0d8aaf9df68a919c1472f4c491b84ede96f5",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.25 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s2_hb2185",
+   "path": "outputs/levers/f5_opt_floor_0p25_s2_hb2185/run_42.json",
+   "run_id": "8978439e8830",
+   "sha256": "aeea6e3cb1876b1bb0f271ec44df69e7e10c61981bb2568f335e9d672c5dad23",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.25 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s3_hb2185",
+   "path": "outputs/levers/f5_opt_floor_0p25_s3_hb2185/run_42.json",
+   "run_id": "cbcef645909d",
+   "sha256": "c87ae0c233e52ab6ecb13542d3e5454812ced688b7464bda17fdc33f99e2be18",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.25 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s1_hb2185",
+   "path": "outputs/levers/f5_opt_floor_0p375_s1_hb2185/run_42.json",
+   "run_id": "b51c2899d37a",
+   "sha256": "303203e7c273795e79eb4652e8123a406b2f8c78bc43905c3323fa725c4f1b33",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.375 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s2_hb2185",
+   "path": "outputs/levers/f5_opt_floor_0p375_s2_hb2185/run_42.json",
+   "run_id": "6831d0ebc02e",
+   "sha256": "1aa26842d0f04efd6432cf3860c3ba8598d99568152257eb7de9c26a8b1074a2",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.375 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s3_hb2185",
+   "path": "outputs/levers/f5_opt_floor_0p375_s3_hb2185/run_42.json",
+   "run_id": "3532b4f82360",
+   "sha256": "f3edf1e641895df9c54eaa8a7b6b1848041a0cc4bb0af32fba93b62e13fa462b",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.375 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s1_hb2185",
+   "path": "outputs/levers/f5_opt_floor_0p5_s1_hb2185/run_42.json",
+   "run_id": "b466da8fe45b",
+   "sha256": "821e6d475d8238871a58f7a9e78966fea2b571a83e58dea42cd545c657565caa",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.5 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s2_hb2185",
+   "path": "outputs/levers/f5_opt_floor_0p5_s2_hb2185/run_42.json",
+   "run_id": "7e8626244bec",
+   "sha256": "1f995ca2501dd37c69c8a19a662c7d7841bd986243e25c1c42a7de523123371b",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.5 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s3_hb2185",
+   "path": "outputs/levers/f5_opt_floor_0p5_s3_hb2185/run_42.json",
+   "run_id": "2c9655d1e604",
+   "sha256": "4f8b565cb738e3ca4ea4e067fd1a3137c860031a3af422560e86db74496341b1",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.5 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s1_hb2185",
+   "path": "outputs/levers/f5_opt_floor_0p7_s1_hb2185/run_42.json",
+   "run_id": "34a967700288",
+   "sha256": "572c29080e152d95ba0845527c12021f83d9c669f4ab9a79cb5e4d56e0f24b69",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.7 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s2_hb2185",
+   "path": "outputs/levers/f5_opt_floor_0p7_s2_hb2185/run_42.json",
+   "run_id": "d0df3e5cc297",
+   "sha256": "637738a36af6b03b4684721c61cf9eacecd289c89a4ed154df4cef943447c4b3",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.7 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s3_hb2185",
+   "path": "outputs/levers/f5_opt_floor_0p7_s3_hb2185/run_42.json",
+   "run_id": "1741e517126f",
+   "sha256": "0798ead69188788cfc5e58165e74980326abf24a5eabebee203ba381631d3e33",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --opt-out floor --opt-out-share 0.7 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s1_hb2185sw",
+   "path": "outputs/levers/f5_opt_no_floor_0p125_s1_hb2185sw/run_42.json",
+   "run_id": "b02d558b4125",
+   "sha256": "9beca69129af38a19e0bcb7b66cc17260f056412bdc412182a121c4cb39bd02e",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s2_hb2185sw",
+   "path": "outputs/levers/f5_opt_no_floor_0p125_s2_hb2185sw/run_42.json",
+   "run_id": "46695c94dc9d",
+   "sha256": "e6fce953856ff4afd3766875317f01e8104b022afa2fddc75dbc14512bf6266b",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p125_s3_hb2185sw",
+   "path": "outputs/levers/f5_opt_no_floor_0p125_s3_hb2185sw/run_42.json",
+   "run_id": "f4fcb313975c",
+   "sha256": "36e631a67c905e2257c44c11783ecc3c1a97cba86524ae5721c6a1ef85514bec",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.125 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s1_hb2185sw",
+   "path": "outputs/levers/f5_opt_no_floor_0p25_s1_hb2185sw/run_42.json",
+   "run_id": "11e51ae2760a",
+   "sha256": "ad65ff6f0245219702a7322c798f158031b670b0528c46836e25e2148611d537",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s2_hb2185sw",
+   "path": "outputs/levers/f5_opt_no_floor_0p25_s2_hb2185sw/run_42.json",
+   "run_id": "cf514148b3be",
+   "sha256": "71de999d3c2df97e66617316f49c0b0c66095e75003c23a22bd4b0c930781312",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p25_s3_hb2185sw",
+   "path": "outputs/levers/f5_opt_no_floor_0p25_s3_hb2185sw/run_42.json",
+   "run_id": "b85d3b161b07",
+   "sha256": "9df89829011e2633481f1b49eec5177a48ccffedea333c206f68be6e22d473fe",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.25 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s1_hb2185sw",
+   "path": "outputs/levers/f5_opt_no_floor_0p375_s1_hb2185sw/run_42.json",
+   "run_id": "ad0e53b865cf",
+   "sha256": "0f2a28931bf7572bdd63a89afef7e2ce8c77bf0199d0674eeff7cb01072341f6",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s2_hb2185sw",
+   "path": "outputs/levers/f5_opt_no_floor_0p375_s2_hb2185sw/run_42.json",
+   "run_id": "010b28fd3742",
+   "sha256": "95884ca6c4fa992b5e1c4ddc1061c117cb134a7da99937af7469d9fdc70152e7",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p375_s3_hb2185sw",
+   "path": "outputs/levers/f5_opt_no_floor_0p375_s3_hb2185sw/run_42.json",
+   "run_id": "06dcb4154fbc",
+   "sha256": "f695f6e4106a9cd751767809283563eeb691d1140ae1511ff5f9736616c9b004",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.375 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s1_hb2185sw",
+   "path": "outputs/levers/f5_opt_no_floor_0p5_s1_hb2185sw/run_42.json",
+   "run_id": "2fc8faf14c8b",
+   "sha256": "00f5129effa1faa92aa41f0d4ca3912e2984c293deb26d8f1043c43301cd5c9f",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s2_hb2185sw",
+   "path": "outputs/levers/f5_opt_no_floor_0p5_s2_hb2185sw/run_42.json",
+   "run_id": "6d06b20438ac",
+   "sha256": "6e211511d93e58caa3e4d479aad75bc79318eb175f51b8115175146cf6745674",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p5_s3_hb2185sw",
+   "path": "outputs/levers/f5_opt_no_floor_0p5_s3_hb2185sw/run_42.json",
+   "run_id": "8ed184b0e95e",
+   "sha256": "f8a4f478c10b27f89908eef334a4d4a7e45c1d32d47ed3468c7565a3e792ece5",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.5 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s1_hb2185sw",
+   "path": "outputs/levers/f5_opt_no_floor_0p7_s1_hb2185sw/run_42.json",
+   "run_id": "4aaf1a5738cc",
+   "sha256": "0340b651b0f7600965767fab746210a3dba6004d71a0887f13b5c21531cd5f34",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s2_hb2185sw",
+   "path": "outputs/levers/f5_opt_no_floor_0p7_s2_hb2185sw/run_42.json",
+   "run_id": "326b618407fc",
+   "sha256": "e3b6a9df717a869b77c72e7af60a293e8368d00fd7a77ada14c0dc36d8f5d6ee",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_no_floor_0p7_s3_hb2185sw",
+   "path": "outputs/levers/f5_opt_no_floor_0p7_s3_hb2185sw/run_42.json",
+   "run_id": "5a9ec5a257a0",
+   "sha256": "95d0ecc0505ea73c13f4f023b8745176556a7e5c75d1afffa1731089bc8ca6cd",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out no-floor --opt-out-share 0.7 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s1_hb2185sw",
+   "path": "outputs/levers/f5_opt_floor_0p125_s1_hb2185sw/run_42.json",
+   "run_id": "95d69db7d9ca",
+   "sha256": "143031e9281c58ff1fc3c98bba64a0b5b8a752bc9564aadc7d45071cc8c38a55",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.125 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s2_hb2185sw",
+   "path": "outputs/levers/f5_opt_floor_0p125_s2_hb2185sw/run_42.json",
+   "run_id": "ac476dcc7542",
+   "sha256": "0eaf592044290131492f8b23ddbf52ff121559ac2223c7979be9cd8dc78dc7a8",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.125 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p125_s3_hb2185sw",
+   "path": "outputs/levers/f5_opt_floor_0p125_s3_hb2185sw/run_42.json",
+   "run_id": "5b16f4e9383b",
+   "sha256": "ccd44843a56d542cd9c1b329a4b780501268608cc4e8cf6b4138a669fb5061d7",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.125 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s1_hb2185sw",
+   "path": "outputs/levers/f5_opt_floor_0p25_s1_hb2185sw/run_42.json",
+   "run_id": "fdb3ba91e1fb",
+   "sha256": "33694de02ac3575b05ef64c54a47e7d306fade6df9fd307b340836bfa782c585",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.25 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s2_hb2185sw",
+   "path": "outputs/levers/f5_opt_floor_0p25_s2_hb2185sw/run_42.json",
+   "run_id": "ceab18255a52",
+   "sha256": "f48d4e4671fa6eb1e6b436c27520ee56afd43c425e54488c5320583672cca770",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.25 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p25_s3_hb2185sw",
+   "path": "outputs/levers/f5_opt_floor_0p25_s3_hb2185sw/run_42.json",
+   "run_id": "6bcea1a0af3e",
+   "sha256": "3a691eed9c1229bf66c925a1ca251b1fc5c76ecb5aa29e0dddf703a87d1c37e9",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.25 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s1_hb2185sw",
+   "path": "outputs/levers/f5_opt_floor_0p375_s1_hb2185sw/run_42.json",
+   "run_id": "09399d571d1b",
+   "sha256": "10c21b646264035bdb3e3b5769ac8d2c7105cadfb57d0cc189e778e5b969450a",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.375 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s2_hb2185sw",
+   "path": "outputs/levers/f5_opt_floor_0p375_s2_hb2185sw/run_42.json",
+   "run_id": "0ad8c8dec34b",
+   "sha256": "a9db945da71d956f4a3eb4ea69fb462a8f0decbde8192f64d5d0e7fdace45f2b",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.375 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p375_s3_hb2185sw",
+   "path": "outputs/levers/f5_opt_floor_0p375_s3_hb2185sw/run_42.json",
+   "run_id": "a1f144e6e677",
+   "sha256": "9cea820003d88f7fde1c35c65cbcd79fe246826773f177074099d6ea5cde1944",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.375 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s1_hb2185sw",
+   "path": "outputs/levers/f5_opt_floor_0p5_s1_hb2185sw/run_42.json",
+   "run_id": "eaf43a4a0de4",
+   "sha256": "1bad51d3852860cc4fff85ad0d19d9c36e0ac70201e380da66acee860cbd8de6",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.5 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s2_hb2185sw",
+   "path": "outputs/levers/f5_opt_floor_0p5_s2_hb2185sw/run_42.json",
+   "run_id": "8a4271fabf99",
+   "sha256": "f710ff319c022736084cf0d64c7edc485b18a6f413f24e4d4a478dddba2123c1",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.5 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p5_s3_hb2185sw",
+   "path": "outputs/levers/f5_opt_floor_0p5_s3_hb2185sw/run_42.json",
+   "run_id": "860ebf1f3c4e",
+   "sha256": "207284d1e63b6466859077cdc25828929bbf9ff55b80a7131d0663253a10f38e",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.5 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s1_hb2185sw",
+   "path": "outputs/levers/f5_opt_floor_0p7_s1_hb2185sw/run_42.json",
+   "run_id": "4f576f96fa92",
+   "sha256": "4059395f1feaeaa064a854291f9a6444fe31145a019b16e94ef74f620fc5cb3a",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.7 --opt-out-seed 1"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s2_hb2185sw",
+   "path": "outputs/levers/f5_opt_floor_0p7_s2_hb2185sw/run_42.json",
+   "run_id": "f047b2efe356",
+   "sha256": "d8911d4fb9f496ca49c39f186b72458a6978559e071bce83573d05bccef5dff9",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.7 --opt-out-seed 2"
+  },
+  {
+   "id": "f5_opt_floor_0p7_s3_hb2185sw",
+   "path": "outputs/levers/f5_opt_floor_0p7_s3_hb2185sw/run_42.json",
+   "run_id": "7b43969f1fdb",
+   "sha256": "4501f2066cc340af84ca8cbe243f79e076eab3e780331bd442319990068656ed",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --opt-out floor --opt-out-share 0.7 --opt-out-seed 3"
+  },
+  {
+   "id": "f5_hearing_0p6_hb2185",
+   "path": "outputs/levers/f5_hearing_0p6_hb2185/run_42.json",
+   "run_id": "176d82603f44",
+   "sha256": "376047ba3c82dd305338c1ba4d0d6f982b619e8ed14ad67b2106945175b84aae",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --by-right hearing --relief-odds 0.6"
+  },
+  {
+   "id": "f5_hearing_0p875_hb2185",
+   "path": "outputs/levers/f5_hearing_0p875_hb2185/run_42.json",
+   "run_id": "7996e3f833e8",
+   "sha256": "a8feb3b88175e4aa423ae3a32fa3b254bd3d2a22501a00128f83d177356bed06",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --by-right hearing --relief-odds 0.875"
+  },
+  {
+   "id": "f5_local_review_0p035_hb2185",
+   "path": "outputs/levers/f5_local_review_0p035_hb2185/run_42.json",
+   "run_id": "ced8813a9d3b",
+   "sha256": "0e9ae366ea0b6157ab7004261876be980329526ffadbd0ff14c1fe363c9aee91",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --design-standards local_review --design-premium 0.035"
   },
   {
    "id": "tod_r25",
    "path": "outputs/levers/tod_r25/run_42.json",
-   "run_id": "fdc70d81bd4f",
-   "sha256": "ad1c654c42a4d6861c96c7f83ca54bb10dd7bb44644831ce8ef4bdecb477020f",
+   "run_id": "61fb90eb580e",
+   "sha256": "98713e268edcbe059996a3b0d6da044cbecfeb4b68cb8b031c2c1bdd5c8cc3d8",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.25"
   },
   {
    "id": "tod_r75",
    "path": "outputs/levers/tod_r75/run_42.json",
-   "run_id": "c0bbb6ba3a39",
-   "sha256": "e0948bbe0811d5a361ce6e758d4dae5591fe68ecc5866325aa1ef93bbc4c01ee",
+   "run_id": "95945f7c5fc6",
+   "sha256": "ee4fb976aa130c753a26f5e6ed6447d711a7f185c071ddf26ab505b86d14ccc8",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.75"
   },
   {
    "id": "tod_r35",
    "path": "outputs/levers/tod_r35/run_42.json",
-   "run_id": "05a320ba1547",
-   "sha256": "ba142167923ef1a598953293a10969faf91e94200014bc4127d9acb3f53a9782",
+   "run_id": "2badf2b253cb",
+   "sha256": "69458a9884646342c14662a4a9c20d1aaf3db0fa9cc0c31fd6a9999592aba98c",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.35"
   },
   {
    "id": "tod_r65",
    "path": "outputs/levers/tod_r65/run_42.json",
-   "run_id": "19bb59089bfe",
-   "sha256": "2b26bc7053333b8ccc5746f4711c4305c82ef20b2131e5fb98ab990c0eda4196",
+   "run_id": "726347e19dba",
+   "sha256": "067e2624d35f6a62c95a097f482c216bb74bf8c99aa54fce32bb50561b4b30c1",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set tod_radius_miles=0.65"
+  },
+  {
+   "id": "f5_tod_stops_rail",
+   "path": "outputs/levers/f5_tod_stops_rail/run_42.json",
+   "run_id": "b8e508b30f5b",
+   "sha256": "2bbf048373b1507249a79bcf2e05bc0c5c293c085761fb4f0052c9e8269644ee",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --tod-stops rail"
+  },
+  {
+   "id": "f5_tod_stops_10",
+   "path": "outputs/levers/f5_tod_stops_10/run_42.json",
+   "run_id": "1e1b4d171c44",
+   "sha256": "2bdd8947b0148649905ea66f9d24dbfa1fa989467e0c15d02b4e2357ba14b4ab",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --tod-stops 10"
+  },
+  {
+   "id": "f5_tod_stops_20",
+   "path": "outputs/levers/f5_tod_stops_20/run_42.json",
+   "run_id": "142ff387ac69",
+   "sha256": "33fe0d9e0526ee474eeaa300abc2378e3a0ba52feeb3373fcd8268c083fbf867",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --tod-stops 20"
+  },
+  {
+   "id": "f5_tod_stops_30",
+   "path": "outputs/levers/f5_tod_stops_30/run_42.json",
+   "run_id": "b94ad2fd9b16",
+   "sha256": "0a5057b778266593a185714dee5cc769b29802440f90ffc94c14e99ccf090fd2",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --tod-stops 30"
   },
   {
    "id": "fee_cut_10",
    "path": "outputs/levers/fee_cut_10/run_42.json",
-   "run_id": "5623083a8326",
-   "sha256": "db066bce07421757a4dcc00e3def732334d8f39a067529989772fdcef25cd4ab",
+   "run_id": "7d02f2713b30",
+   "sha256": "ad16af7691ba2c55ebaa26662e2a461b13a45235a0e64cbce1336f0c99410261",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.1"
   },
   {
    "id": "fee_cut_25",
    "path": "outputs/levers/fee_cut_25/run_42.json",
-   "run_id": "63e3aeee0e69",
-   "sha256": "155bd19a180af672914aad20b0a3f312cda9c14fb1b87b1a95078b27693c0099",
+   "run_id": "6bacaf950162",
+   "sha256": "0384332b88a8c777ee418fcd24417ed9ba56eb8ff627687d7ddf7a7c892e9cca",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.25"
   },
   {
    "id": "fee_cut_75",
    "path": "outputs/levers/fee_cut_75/run_42.json",
-   "run_id": "fc06d6be7705",
-   "sha256": "61866519f1fb2e9cf4c0755968a5cf6cff28b5301d3a9986e0bcf52e7b2fe0b6",
+   "run_id": "95e8e3a70630",
+   "sha256": "5697cb93132ab26eaee2e7d0822fae67bd14f6d1cc6570ebe3c7e895d06e3503",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.75"
   },
   {
    "id": "fee_cut_100",
    "path": "outputs/levers/fee_cut_100/run_42.json",
-   "run_id": "3f3230778de0",
-   "sha256": "5f9cb3e3719d2e80fb202105e0140346973cfe03637dcb3b0260660af2306e04",
+   "run_id": "0c15c8aef60b",
+   "sha256": "ee020c8c9865d8b69396b2f11f6027225592ba6e0d3cf9f3e1ade7b1dd5dcb55",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=1"
   },
   {
    "id": "fee_cut_40",
    "path": "outputs/levers/fee_cut_40/run_42.json",
-   "run_id": "cb94289a5ece",
-   "sha256": "771d8f37b20761572d88fdfc3bc63dd62f698fae3cdefa7d783d3e6d42fc1969",
+   "run_id": "504480c71f6e",
+   "sha256": "904fdd77699e83b99fd36512afb0e35a347a7d0c78401f0154ce21dbb2113d77",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.4"
   },
   {
    "id": "fee_cut_60",
    "path": "outputs/levers/fee_cut_60/run_42.json",
-   "run_id": "f230b831fe90",
-   "sha256": "28238863e7e06dc2b5c2c36cae1bf14288f9825a527264a98f509767b737aa14",
+   "run_id": "ace714486066",
+   "sha256": "9347579c297111f2bea6466cdc68ee3d44f3854ea497bb386d2d0418de44ad69",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.6"
   },
   {
    "id": "fee_cut_90",
    "path": "outputs/levers/fee_cut_90/run_42.json",
-   "run_id": "3a0c7a0e3bb6",
-   "sha256": "31be4b9d597924d9ab3b75e98e03db5ba537a933a611a3fac1a39a2a0c8caf6d",
+   "run_id": "4cc09f363500",
+   "sha256": "51d25f7aab9ffc0b77a5ee013c7c903a0ea28d706f91e994a605387d37b493b0",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_cut_share=0.9"
+  },
+  {
+   "id": "f5_fee_amount_0",
+   "path": "outputs/levers/f5_fee_amount_0/run_42.json",
+   "run_id": "534e44c4c829",
+   "sha256": "c717b6ab98332d1069c5f94cf1480eaaccaceb294a463133ad09af5806eab4be",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_baseline_per_unit_usd=0"
+  },
+  {
+   "id": "f5_fee_amount_10000",
+   "path": "outputs/levers/f5_fee_amount_10000/run_42.json",
+   "run_id": "57056de183f7",
+   "sha256": "e16fab48145cf7b5dc5393e31687612558051386098ae5b881c468527bb96877",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_baseline_per_unit_usd=10000"
+  },
+  {
+   "id": "f5_fee_amount_25000",
+   "path": "outputs/levers/f5_fee_amount_25000/run_42.json",
+   "run_id": "18efda8396ca",
+   "sha256": "ce79fc59094adb711c7a0a8e32ed9056af72728dbcfc56d359cc76d5704922b4",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_baseline_per_unit_usd=25000"
+  },
+  {
+   "id": "f5_fee_amount_75000",
+   "path": "outputs/levers/f5_fee_amount_75000/run_42.json",
+   "run_id": "2e5852c44919",
+   "sha256": "f5d01074eb238994e2a450a7a834c0274d57b292a8d43f38d7ff9ea935b95340",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_baseline_per_unit_usd=75000"
+  },
+  {
+   "id": "f5_fee_amount_100000",
+   "path": "outputs/levers/f5_fee_amount_100000/run_42.json",
+   "run_id": "d6d38dd76716",
+   "sha256": "32f0c22bd576bd36a4d5effbc25798f8e147c54d2d6590ba45a5944b8d823096",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_baseline_per_unit_usd=100000"
+  },
+  {
+   "id": "f5_fee_amount_37500",
+   "path": "outputs/levers/f5_fee_amount_37500/run_42.json",
+   "run_id": "5218a97194ad",
+   "sha256": "00da8e02fc61df709ae7f473a6ece78d450009e5f14787e278d1bd9c9ec44dd2",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_baseline_per_unit_usd=37500"
+  },
+  {
+   "id": "f5_fee_amount_62500",
+   "path": "outputs/levers/f5_fee_amount_62500/run_42.json",
+   "run_id": "26bbe8b3549c",
+   "sha256": "b92604f83d10e440f7c07c1d8c8bf82db53c47d4d5fcf9705fe0c7208953f23c",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_baseline_per_unit_usd=62500"
+  },
+  {
+   "id": "f5_fee_amount_87500",
+   "path": "outputs/levers/f5_fee_amount_87500/run_42.json",
+   "run_id": "f2cec92d2fe4",
+   "sha256": "ab2d7685640045325a69106ad79265a10b2c5423f197de0d3580ae3d5989f577",
+   "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set fee_baseline_per_unit_usd=87500"
   }
  ],
- "funnel_index_sha256": "02c168c1125e9e483f00420fa33ed1009165835f36bd257750b53d6598d1b339",
+ "funnel_index_sha256": "75381872ff347871a028062a1db5cc42fc2eecd89760aa1c5bbe9cbebdae91fc",
  "law": {
   "reach": {
    "path": "validation/lenses/law/reach.json",
@@ -220,21 +1809,17 @@
   },
   "durability": {
    "path": "docs/generated/runs/pa_durability.json",
-   "sha256": "182f717dc7be324f2672db8c43ebba5335b4625281cb4cb847be2c7a752f30f3"
+   "sha256": "b4750fd4b3084f7dd86193b74ce8942cf1931cb90fe756452879df34e820be1b"
   }
  },
- "law_snapshot": {
-  "snapshot_date": "2026-10-23",
-  "snapshot": "2026-10-23/snapshot.json",
-  "snapshot_sha256": "25ab277a8555cdefb997cce3d46273c43ae92850c360905003891317e7476bb7"
- },
+ "law_snapshot": null,
  "market_stock": {
   "path": "validation/lenses/market_stock.json",
   "sha256": "da9a74b0009da5c912c98f90710fa6f4532946bc58dc008a9af5f027af81223f"
  },
  "fragility_variants": 65,
  "areas": 2893,
- "results": 26334,
+ "results": 209625,
  "files": 2894,
- "bytes": 209601484
+ "bytes": 114225352
 }
