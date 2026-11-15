@@ -58,7 +58,7 @@ STEPS = (
     [sys.executable, "-m", "pipeline.reach_uncertain", "--reuse", "--committed", "outputs/freeze_regenerate/previous/docs/generated/runs/pa_hb2185.json"],
     ["make", "law-loopholes"],
     ["make", "lenses-publish"],  # D-237 (V6): docs/generated/runs/<abbr>_lenses.json, from the full runs remade above
-    # D-422: the freeze-5 lens bundle (app/public/bundles/pa/lenses/, D-397) from the stored lever runs; the briefs read its
+    # D-424: the freeze-5 lens bundle (app/public/bundles/pa/lenses/, D-397) from the stored lever runs; the briefs read its
     # state file since D-411, and the published bundles were moved aside, so it is remade before the briefs and bundles
     ["make", "lenses-f5"],
     [sys.executable, "-m", "pipeline.briefs", "--extract"],

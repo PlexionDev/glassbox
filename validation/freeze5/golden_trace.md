@@ -1,10 +1,10 @@
-# Live goldens at freeze-5: every change traced, acceptance held (D-422)
+# Live goldens at freeze-5: every change traced, acceptance held (D-424)
 
 The seven live goldens (`make golden`, cli/golden.ts, 300 draws, seed fixed) were last accepted at D-363 (freeze-3.3)
 and not re-accepted after freeze-5's code changes, so all seven failed by run hash at the freeze-5 validation (V4).
 Every difference is traced below to its decision row. Nothing was tuned; no difference was left untraced.
 
-**Status: traced, not committed (held).** `make golden ACCEPT=D-422` was run and passed (then `make golden`: 7 of 7
+**Status: traced, not committed (held).** `make golden ACCEPT=D-424` was run and passed (then `make golden`: 7 of 7
 match), but accepting moves the stored golden medians that validation/external_benchmarks.json records at build time
 (tests/python/test_external_benchmarks.py, test_panel_is_current_with_the_golden_runs), so `make test` then needs
 `pipeline.external_benchmarks` rerun. That rewrites published figures in docs/EXTERNAL-BENCHMARKS.md, which still

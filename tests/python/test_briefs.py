@@ -380,7 +380,7 @@ def test_pa_frequent_bus_sentence_needs_both_agencies_skipped(monkeypatch, tmp_p
 
 
 def test_extract_resolves_every_source_of_every_brief():
-    """D-422: `briefs --extract` reads each brief source either as committed (read_as_is) or from a full run named by
+    """D-424: `briefs --extract` reads each brief source either as committed (read_as_is) or from a full run named by
     run_specs (or the lever pin panel). The freeze-5 lens bundle file added at D-411 was neither, so the freeze
     regeneration stopped with KeyError '42'; every source of every brief must resolve one way or the other."""
     keys = briefs.run_specs()
@@ -391,7 +391,7 @@ def test_extract_resolves_every_source_of_every_brief():
 
 
 def test_freeze_regeneration_remakes_the_lens_bundle_before_the_briefs():
-    """D-422: the published bundles are moved aside before the steps; the briefs (D-411) and the app bundles read the
+    """D-424: the published bundles are moved aside before the steps; the briefs (D-411) and the app bundles read the
     freeze-5 lens bundle, so `make lenses-f5` runs before both."""
     from pipeline import freeze_regenerate as FR
     steps = [" ".join(c) for c in FR.STEPS]

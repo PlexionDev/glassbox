@@ -2620,7 +2620,7 @@ def source_rels(spec: Spec) -> dict[str, str]:
 
 def read_as_is(rel: str) -> bool:
     """--extract: a source read as committed (bill files, validation records, the durability and reach files, both lens
-    files), not a full run in outputs/briefs/runs. D-422: the freeze-5 lens bundle file (LENS_F5, D-411) was missing here,
+    files), not a full run in outputs/briefs/runs. D-424: the freeze-5 lens bundle file (LENS_F5, D-411) was missing here,
     so the freeze regeneration stopped with KeyError '42' (its stem) at the briefs step."""
     return rel.startswith(("bills/", "validation/")) or rel in (DUR, REACH, *LENS_DOCS.values(), *LENS_F5.values())
 
