@@ -429,6 +429,8 @@ def dry_run(root: Path, registration: Path, keep: bool = False) -> dict:
             if (root / link).exists() and not ((clone / link).exists() or (clone / link).is_symlink()):
                 (clone / link).parent.mkdir(parents=True, exist_ok=True)
                 os.symlink((root / link).resolve(), clone / link)
+        with (clone / ".git/info/exclude").open("a") as f:  # a linked .venv is a symlink, which .gitignore's ".venv/" misses
+            f.write(".venv\n")
         _git(clone, "checkout", "-q", "-B", branch, head)
         _git(clone, "remote", "set-url", "origin", str(bare))
         _git(clone, "config", "core.hooksPath", ".githooks")
