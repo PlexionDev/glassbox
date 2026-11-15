@@ -1,0 +1,19 @@
+{
+ "what": "NH_RATES reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_nh_tax_rates": [
+   {
+    "url": "https://gc.nh.gov/rsa/html/V/78-B/78-B-1.htm",
+    "accessed_utc": "2026-11-15T03:46:11Z",
+    "guard_basis": "sources.yaml:nh_house_districts (Official statute text, a public record; ok; terms https://gc.nh.gov/)",
+    "verdict": "guard allows (check only; no data read)"
+   },
+   {
+    "url": "https://gc.nh.gov/rsa/html/NHTOC/NHTOC-V.htm",
+    "accessed_utc": "2026-11-15T03:46:12Z",
+    "guard_basis": "sources.yaml:nh_house_districts (Official statute text, a public record; ok; terms https://gc.nh.gov/)",
+    "verdict": "guard allows (check only; no data read)"
+   }
+  ]
+ }
+}

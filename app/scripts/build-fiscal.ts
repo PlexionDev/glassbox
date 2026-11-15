@@ -1,6 +1,6 @@
 /**
  * Builds the public-budgets bundles (win plan N7, W8a; D-357): app/public/bundles/<abbr>/fiscal.json for the states with
- * fiscal outputs (Pennsylvania, Indiana and Kansas), from validation/fiscal/fiscal_<fips>.json (pipeline/fiscal.py,
+ * fiscal outputs (Pennsylvania, New Hampshire, Indiana, Kansas and Oklahoma), from validation/fiscal/fiscal_<fips>.json (pipeline/fiscal.py,
  * D-354, D-355, D-356).
  *
  * What: a pruned copy of the fiscal output, at the same JSON Pointers: every kept value is copied as stored, nothing is
@@ -22,6 +22,7 @@ export const FISCAL_BUNDLES: { fips: string; abbr: string }[] = [
   { fips: "33", abbr: "nh" }, // freeze-5 (D-404): New Hampshire from Census and ACS inputs
   { fips: "18", abbr: "in" },
   { fips: "20", abbr: "ks" },
+  { fips: "40", abbr: "ok" }, // D-416: Oklahoma from Census and ACS inputs and its published run
 ];
 export const DROPPED = ["/crosscheck_school_millage", "/closure/levels/<level>/by_county"];
 type Json = Record<string, unknown>;

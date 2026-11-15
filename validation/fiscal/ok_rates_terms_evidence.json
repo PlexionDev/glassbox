@@ -1,0 +1,66 @@
+{
+ "what": "OK_RATES reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_ok_tax_rates": [
+   {
+    "url": "https://oklahoma.gov/tax.html",
+    "accessed_utc": "2026-11-15T03:44:38Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=92134",
+    "accessed_utc": "2026-11-15T03:44:38Z",
+    "verdict": "refused by guard",
+    "reason": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=92134: disallowed by https://www.oscn.net/robots.txt for the project User-Agent"
+   },
+   {
+    "url": "https://www.oklegislature.gov/",
+    "accessed_utc": "2026-11-15T03:44:39Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://www.oklegislature.gov/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "https://oklahoma.gov/tax.html",
+    "accessed_utc": "2026-11-15T03:44:48Z",
+    "verdict": "read",
+    "bytes": 34167,
+    "sha256": "a5c19564c28dd2f5950d3b9a60192917b0a72cdac9c57f757e76f353574222ce"
+   },
+   {
+    "url": "https://oklahoma.gov/policies.html",
+    "accessed_utc": "2026-11-15T03:44:50Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+   },
+   {
+    "url": "https://oklahoma.gov/tax/terms-of-use.html",
+    "accessed_utc": "2026-11-15T03:45:04Z",
+    "verdict": "read",
+    "bytes": 47294,
+    "sha256": "505a06208f2b9c2d497c6ee8a3d7aaf1b59820831a79a23519430d382cffd3f8"
+   },
+   {
+    "url": "https://www.oklegislature.gov/",
+    "accessed_utc": "2026-11-15T03:47:44Z",
+    "verdict": "error",
+    "reason": "RobotsUnavailable: https://www.oklegislature.gov/robots.txt: robots unavailable (URLError); try again later"
+   },
+   {
+    "url": "http://webserver1.lsb.state.ok.us/",
+    "accessed_utc": "2026-11-15T03:47:45Z",
+    "verdict": "refused by guard",
+    "reason": "http://webserver1.lsb.state.ok.us/: https only"
+   },
+   {
+    "url": "https://www.okhouse.gov/",
+    "accessed_utc": "2026-11-15T03:47:45Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://oksenate.gov/",
+    "accessed_utc": "2026-11-15T03:47:45Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   }
+  ]
+ }
+}

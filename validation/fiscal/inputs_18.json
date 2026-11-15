@@ -13793,9 +13793,20 @@
    "source": "census_econ_census_construction"
   }
  ],
- "rates": null,
+ "rates": {
+  "local_sales_tax": {},
+  "local_transfer_tax_split": null,
+  "not_read": {
+   "_all": "Indiana's tax rates are not read, because the Indiana Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access.",
+   "local_income_tax": "Indiana's county local income tax rates are published by the Department of Revenue, whose site's terms allow personal use only, so the county local income tax on construction wages is not counted.",
+   "personal_income_tax": "Indiana's income tax rate for the model's years is not read, because the Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access, so income tax on construction wages is not counted.",
+   "realty_transfer_tax_state": "Whether Indiana taxes real estate transfers is not read, because the Department of Revenue site's terms allow personal use only and the General Assembly's code site refuses automated access, so no transfer tax on resales is counted.",
+   "sales_use_tax_state": "Indiana's sales and use tax rate is not read, because the Department of Revenue site's terms allow personal use only, the General Assembly's code site refuses automated access, and the Streamlined Sales Tax Governing Board's site, which posts member rate files, states no terms of use beyond a copyright notice, so sales tax on materials is not counted."
+  },
+  "rates": {}
+ },
  "rates_built_by": "uv run --frozen python -m pipeline.fiscal_inputs --state 18 --rates-only",
- "rates_not_available": "no published tax rates are recorded for this state in pipeline/fiscal_rates.yaml",
+ "rates_not_available": null,
  "run": {
   "extract": "docs/generated/runs/in.json",
   "full_run_sha256": "4696f0380d0094e45c91f76b703629f757c3c01753ae79a4f6fcc84289bc4f78",

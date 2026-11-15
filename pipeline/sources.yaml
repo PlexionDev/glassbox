@@ -2233,7 +2233,53 @@ sources:
     cleaning: >-
       Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.yaml state 20).
     limitations: >-
-      Local sales tax rates and any local transfer charges are not read; Kansas levies no state real estate transfer tax.
+      City and special district sales tax rates and any local transfer charges are not read; county sales tax rates are
+      read from Publication KS-1700 (pub17001026.xlsx, D-416); Kansas levies no state real estate transfer tax.
+
+  - id: fiscal_nh_tax_rates
+    name: New Hampshire Revised Statutes Annotated, Title V (Taxation) table of contents, chapter 78-B (tax on transfer of real property) and the repealed chapters 77 and 77-B (taxation of incomes, commuters income tax), for the fiscal calculation
+    publisher: State of New Hampshire, General Court
+    fiscal_only: true
+    url: https://gc.nh.gov/rsa/html/V/78-B/78-B-mrg.htm
+    files: "Official RSA pages (HTML), as listed in pipeline/fiscal_fetch.py STATE_FILES 33 (SHA-256 of each in validation/fiscal/inputs_33.json files)"
+    license: Official statute text, a public record; statutory tax rates are facts of law (RSA 78-B:1), stated with citation
+    license_status: conditional-documented
+    conditions: >-
+      As reviewed for the law corpus (pipeline/law/sources.json nh_gc): no terms-of-use page on gc.nh.gov; official
+      statute text; one request per 11 seconds; recorded for gc.nh.gov in pipeline/access_extra.yaml.
+    terms_url: https://gc.nh.gov/
+    version: "Pages as read 2026-11-15"
+    access_date: 2026-11-15
+    access_method: http_download
+    cleaning: >-
+      The real estate transfer tax rate is read from RSA 78-B:1, I(b) and 78-B:4, III (the rate applies to both purchaser and seller) and checked in code against the statute text
+      (pipeline/fiscal_rates.yaml state 33); the Title V chapter list is checked for the taxes New Hampshire levies
+      none of (no general sales and use tax chapter; chapters 77 and 77-B, the taxes on incomes, repealed).
+    limitations: >-
+      The New Hampshire Department of Revenue Administration site refuses automated access (D-404), so its guidance is
+      not read; the rate is the statute's.
+
+  - id: fiscal_ok_tax_rates
+    name: Oklahoma Tax Commission tax pages and publications (state sales and use tax, individual income tax rates) for the fiscal calculation
+    publisher: State of Oklahoma, Oklahoma Tax Commission
+    fiscal_only: true
+    url: https://oklahoma.gov/tax.html
+    files: "Oklahoma Tax Commission pages and publications, as listed in pipeline/fiscal_fetch.py STATE_FILES 40 (SHA-256 of each in validation/fiscal/inputs_40.json files)"
+    license: Public government record; statutory tax rates are facts of law (68 O.S. 1354, 68 O.S. 2355), stated with citation
+    license_status: conditional-documented
+    conditions: >-
+      The Terms of Use page says the site's information is intended to allow immediate access to public information
+      and sets no restriction on reading or automated access; only the published statutory rates are used, each cited
+      to its page and statute (validation/fiscal/ok_rates_terms_evidence.json).
+    terms_url: https://oklahoma.gov/tax/terms-of-use.html
+    version: "Pages as read 2026-11-15"
+    access_date: 2026-11-15
+    access_method: http_download
+    cleaning: >-
+      Rates read from the pages and checked in code against the stated text (pipeline/fiscal_rates.yaml state 40).
+    limitations: >-
+      City sales tax rates are not read; county sales tax rates are read from the current rate table (Currentcsv.csv,
+      D-416).
 
   - id: nh_house_districts
     name: New Hampshire RSA 662:5, State Representative Districts (which towns and wards make up each base and floterial House district)

@@ -939,7 +939,7 @@ def ma_parking_restated(c: Ctx) -> str:
 
 def overview_fiscal(c: Ctx) -> str:
     """The Public budgets panel (D-354 to D-358), described once, so the Overview no longer says fiscal effects are not estimated."""
-    return md(["**Public budgets (supporting insight; ", Lit("ref", "D-354"), " to ", Lit("ref", "D-358"), ").** For Pennsylvania, Indiana and Kansas a Public budgets "
+    return md(["**Public budgets (supporting insight; ", Lit("ref", "D-354"), " to ", Lit("ref", "D-358"), ").** For Pennsylvania, New Hampshire, Indiana, Kansas and Oklahoma a Public budgets "
                "panel shows the yearly revenue and service costs the homes in each published run would bring, separately for the county, the municipalities, "
                "the school districts and the state, as ranges from the run's homes under stated inputs. The state line is revenue only, so no state net is "
                "shown, and no net across levels is made. The default reading counts residents of reform-added homes at an assumed share new to the county, "
@@ -947,9 +947,8 @@ def overview_fiscal(c: Ctx) -> str:
                "value) sit beside it. House and Senate districts are budgeted draw by draw: each district's homes from each county part, in each draw, "
                "times that county's per-home revenue and cost in the same draw, so a district's range is a joint one, labelled \"shared from the county "
                "by the district's share of added homes\"; district medians do not add up to the county median. The fee benchmark is also budgeted on "
-               "documented local fees, and Kansas uses its published statutory tax rates. New Hampshire's inputs are staged from Census sources (school "
-               "spending per pupil from the Census school finance survey; an effective property tax rate from ACS medians, not the statutory rate), "
-               "because the state's revenue and education sites refuse automated access; its budget figures come with the regenerated New Hampshire run. "
+               "documented local fees. Kansas and Oklahoma use published tax rates; New Hampshire's state line counts its statutory transfer tax and "
+               "says it levies no sales or wage tax; Indiana's rates are not read (its sites bar automated use), and each Indiana tax line says so. "
                "These ranges come from assumed inputs and have not been tested against actual budgets; the consistency check is not "
                "validation. Capital costs of schools, roads and water or sewer capacity are not estimated. Homes stay the "
                "headline (docs/WEAKNESSES.md, ", Lit("ref", "W12"), ")."])

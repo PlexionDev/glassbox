@@ -37,11 +37,18 @@ export interface FiscalBundle {
   kinds: Record<string, string>; levels: Record<string, string>;
   closure: { what: string; method: string; tolerance_all_revenue_form: number; levels: Record<string, { gap_over_all_revenue: Record<string, number | boolean>; gap_over_property_tax: Record<string, number | string> }> };
   scenarios: Record<string, { key: string; label: string; homes_source: Record<string, string>; home_mix?: { rule?: string; statewide?: Record<string, number> }; state: Record<string, unknown>; counties: Record<string, Record<string, unknown>> }>;
+  /** D-416: a tax line with no figure, by line key: the state levies none of it (from the statute
+   *  text) or its rate is not read, with the one-line reason, keyed "<level>/<line>". Absent for a state with neither
+   *  (Pennsylvania, Kansas). */
+  state_tax_lines?: Record<string, StateTaxLine>;
+  /** D-417: a plain note shown beside a counted tax line, keyed "<level>/<line>" (Oklahoma's income tax schedule) */
+  tax_line_notes?: Record<string, string>;
 }
+export interface StateTaxLine { label: string; level?: LevelId; status: "levies none" | "not worked out"; why: string; source?: string; citation?: string }
 
 export const NA = "not worked out";
 /** The states with fiscal outputs (pipeline/fiscal.py runs): the rest read "not available". */
-export const FISCAL_STATES: Record<string, string> = { PA: "pa", NH: "nh", IN: "in", KS: "ks" }; // freeze-5: New Hampshire from Census and ACS inputs (D-404)
+export const FISCAL_STATES: Record<string, string> = { PA: "pa", NH: "nh", IN: "in", KS: "ks", OK: "ok" }; // freeze-5: New Hampshire from Census and ACS inputs (D-404); Oklahoma the same way (D-416)
 
 /** Plain-words framing for a legislative staffer (template text, no figures, so nothing in it needs an anchor). */
 export const FISCAL_TEXT = {
@@ -160,12 +167,14 @@ export const unavailableWhy = (_policy: string): string => `${NA} for this polic
 export type Cell = { fig: FCite } | { text: string };
 export interface LevelRow { level: LevelId; label: string; revenue: Cell; costs: Cell; net: Cell }
 export interface Reading { id: "net_new" | "gross"; label: string; plain: string; isDefault: boolean; note: string | null; rows: LevelRow[] }
-export interface LineRow { level: LevelId; kind: "one_time" | "revenue" | "costs"; label: string; cell: Cell }
+export interface LineRow { level: LevelId; kind: "one_time" | "revenue" | "costs"; label: string; cell: Cell; note?: string }
 export interface SensRow { id: string; name: string; label: string; ptr: string; rows: { level: LevelId; label: string; revenue: Cell; costs: Cell }[] }
 export interface FiscalView {
   ok: true; scenario: string; scenarioLabel: string; area: "state" | "county" | "district"; name: string; base: string;
   homes: FCite | null; readings: Reading[]; oneTime: { level: LevelId; label: string; cell: Cell }[];
   lines: LineRow[]; sensitivities: SensRow[]; ratesMissing: string | null; countyRangesNote: string | null;
+  /** D-416: each tax line with no figure and why ("Label: reason"), as stored */
+  stateTaxNotes: string[];
   /** D-402: a district's figures: the label and why district medians do not add to the county median */
   districtNotes: string[] | null;
 }
@@ -203,7 +212,20 @@ export function fiscalView(b: FiscalBundle | null, policy: string, geo: { kind: 
   const name = county ? String(s.counties[county]!.name ?? county) : chamber ? areaName ?? `${geo.kind === "house" ? "State House" : "State Senate"} District ${Number(geo.id)}` : b.state_name;
   const noRates = ratesMissing(b);
   const statePresent = LINES.some((l) => l.level === "state" && has(b, `${sp}/state/${l.kind === "one_time" ? "one_time_five_year" : "annual_revenue_at_build_out"}/state/${l.key}`));
-  const stateRevenueCell = (ptr: string): Cell => (statePresent ? fig(C(ptr)) : { text: `${NA} (no published state tax rates recorded)` });
+  // D-416: a state block with no tax line of its kind says why instead of showing zero dollars:
+  // "levies none" (every such tax), "not worked out" (a rate not read), or "none counted" (no rate recorded)
+  const stl = b.state_tax_lines ?? {};
+  const taxText = (t: StateTaxLine): string => (t.status === "levies none" ? "levies none" : `${NA} (rate not read; reason below)`);
+  const stateKindText = (kind: "one_time" | "revenue"): string => {
+    const keys = LINES.filter((l) => l.level === "state" && l.kind === kind).map((l) => `state/${l.key}`);
+    const ts = keys.map((k) => stl[k]).filter((t): t is StateTaxLine => !!t);
+    if (ts.length && ts.length === keys.length && ts.every((t) => t.status === "levies none")) return "levies none";
+    if (ts.some((t) => t.status === "not worked out")) return `${NA} (${ts.filter((t) => t.status === "not worked out").length > 1 ? "rates" : "rate"} not read; reason below)`;
+    return !statePresent && noRates ? `${NA} (no published state tax rates recorded)` : "none counted";
+  };
+  const stateComps = (kind: "one_time" | "revenue"): boolean => Object.keys((get(b, `${sp}/state/${kind === "one_time" ? "one_time_five_year" : "annual_revenue_at_build_out"}/state`) ?? {}) as object).some((k) => k !== "total");
+  const stateCell = (ptr: string, kind: "one_time" | "revenue" = "revenue"): Cell => (stateComps(kind) ? fig(C(ptr)) : { text: stateKindText(kind) });
+  const stateRevenueCell = (ptr: string): Cell => stateCell(ptr, "revenue");
   const def = String(get(b, `${sp}/state/by_attribution/default`) ?? "net_new") as "net_new" | "gross";
   const netNew = get(b, `${sp}/state/by_attribution/net_new`);
   const netNewApplies = typeof netNew === "object" && netNew !== null;
@@ -234,7 +256,7 @@ export function fiscalView(b: FiscalBundle | null, policy: string, geo: { kind: 
   const oneTime = LEVELS.map(({ id: l }) => {
     const ptr = `${base}/one_time_five_year/${l}/total`;
     const comps = Object.keys((get(b, `${sp}/state/one_time_five_year/${l}`) ?? {}) as object).filter((k) => k !== "total");
-    const cell: Cell = l === "state" ? stateRevenueCell(ptr) : comps.length ? fig(C(ptr)) : { text: "none counted" };
+    const cell: Cell = l === "state" ? stateCell(ptr, "one_time") : comps.length ? fig(C(ptr)) : { text: "none counted" };
     return { level: l, label: lvLabel(l), cell };
   });
   const lines: LineRow[] = local ? [] : LINES.map((x) => {
@@ -243,9 +265,13 @@ export function fiscalView(b: FiscalBundle | null, policy: string, geo: { kind: 
     const optional = /fees_at_the_benchmark|fees_at_the_county_level|fees_given_up/.test(x.key);
     if (!c && optional) return null;
     if (!c && x.key === "permit_connection_and_impact_fees" && has(b, `${sp}/state/${block}/${x.level}/fees_given_up_on_current_law_homes`)) return null;
+    // D-416: a tax the state levies none of, or whose rate is not read, says so
+    const t = stl[`${x.level}/${x.key}`];
+    if (!c && t) return { level: x.level, kind: x.kind, label: x.label, cell: { text: taxText(t) } };
     if (!c && x.level === "county" && x.key === "local_sales_tax_on_materials" && !has(b, `${sp}/state/${block}/municipality/local_sales_tax_on_materials`)) return { level: x.level, kind: x.kind, label: x.label, cell: { text: `${NA} (no local sales tax rate recorded)` } };
     // item 15: a state with recorded rates but none for this tax (Kansas levies no real estate transfer tax read here)
-    return { level: x.level, kind: x.kind, label: x.label, cell: c ? { fig: c } : { text: x.rate && noRates ? `${NA} (no published tax rate recorded)` : x.rate ? "not counted (no rate is recorded for this tax in this state)" : NA } };
+    const note = b.tax_line_notes?.[`${x.level}/${x.key}`];
+    return { level: x.level, kind: x.kind, label: x.label, ...(c && note ? { note } : {}), cell: c ? { fig: c } : { text: x.rate && noRates ? `${NA} (no published tax rate recorded)` : x.rate ? "not counted (no rate is recorded for this tax in this state)" : NA } };
   }).filter((x): x is LineRow => !!x);
   const sensitivities: SensRow[] = SENSITIVITIES.filter((x) => has(b, `${sp}/state/sensitivities/${x.id}`)).map((x) => {
     const p = `${sp}/state/sensitivities/${x.id}`;
@@ -261,6 +287,7 @@ export function fiscalView(b: FiscalBundle | null, policy: string, geo: { kind: 
   return {
     ok: true, scenario: pick.key, scenarioLabel: s.label, area: county ? "county" : chamber ? "district" : "state", name, base,
     homes: C(`${base}/homes_five_year`), readings, oneTime, lines, sensitivities, ratesMissing: noRates,
+    stateTaxNotes: [...new Set(Object.values(stl).map((t) => `${t.label}: ${t.why}`))],
     districtNotes: chamber ? [`Figures ${String(get(b, `${sp}/districts/label`) ?? "")}, draw by draw, with each county's own revenue and cost rates.`, String(get(b, `${sp}/districts/medians_note`) ?? ""),
       "Line-by-line amounts and the sensitivities are computed statewide only."].filter((x) => x && !/Figures ,/.test(x)) : null,
     countyRangesNote: county ? "County ranges come from the county's own range of homes, so county ranges do not add up to the state range. Line-by-line amounts and the sensitivities are computed statewide only." : null,

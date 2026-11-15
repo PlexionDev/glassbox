@@ -15201,6 +15201,24 @@
  "decision": "D-354",
  "files": [
   {
+   "bytes": 18496426,
+   "file": "acsdt5y2024-b25077.dat",
+   "sha256": "89eb2153764a2330b23959d8bbc29b3a8f3016f087b990f2a8ea0d5096d9a816",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 15291783,
+   "file": "acsdt5y2024-b25103.dat",
+   "sha256": "ba3a7cd0955d1d94d8e34632ba9e5e41780a97d4820fa7c534d23da7dfe2e1c8",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 60658106,
+   "file": "acsdt5y2024-b25107.dat",
+   "sha256": "97e0ad8d74f9b825d72dc01c2c152791b526793ee94da67b1f9449908c9147e4",
+   "source": "fiscal_acs5_values"
+  },
+  {
    "bytes": 369908,
    "file": "co2020a.txt",
    "sha256": "04efba6d3ffecd19340dece9d76d01343f8b97647617c79422c04e227e2d7293",
@@ -15306,6 +15324,12 @@
    "bytes": 22712,
    "file": "bustaxtypessales.html",
    "sha256": "4b178bc59bbc47d790c96297e0e0a59fb39e3d32279f0a1b3e27c36c3614ea56",
+   "source": "fiscal_ks_tax_rates"
+  },
+  {
+   "bytes": 302019,
+   "file": "pub17001026.xlsx",
+   "sha256": "b7de4dad36d2aa3a820f40b44db8d698cbc40bd85e6b62508d9be5655c779837",
    "source": "fiscal_ks_tax_rates"
   },
   {
@@ -15747,8 +15771,635 @@
   "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
  },
  "rates": {
-  "local_sales_tax": {},
+  "local_sales_tax": {
+   "20001": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0125
+   },
+   "20003": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20005": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20007": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20009": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20011": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0165
+   },
+   "20013": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20015": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0
+   },
+   "20017": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20019": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20021": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.015
+   },
+   "20023": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.02
+   },
+   "20025": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0
+   },
+   "20027": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20029": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20031": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0
+   },
+   "20033": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0
+   },
+   "20035": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0
+   },
+   "20037": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20039": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20041": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0175
+   },
+   "20043": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.02
+   },
+   "20045": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0125
+   },
+   "20047": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01375
+   },
+   "20051": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.005
+   },
+   "20053": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20055": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.018
+   },
+   "20057": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20059": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.015
+   },
+   "20061": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0125
+   },
+   "20063": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.02
+   },
+   "20065": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20067": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0
+   },
+   "20069": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20071": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20073": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20075": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.015
+   },
+   "20077": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0
+   },
+   "20079": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.02
+   },
+   "20081": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.005
+   },
+   "20085": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0165
+   },
+   "20087": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20089": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20091": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01475
+   },
+   "20093": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20095": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.015
+   },
+   "20097": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20099": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0125
+   },
+   "20101": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20103": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20105": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20107": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20109": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.02
+   },
+   "20111": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20113": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.02
+   },
+   "20115": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20117": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.005
+   },
+   "20119": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20121": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.015
+   },
+   "20123": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20125": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0
+   },
+   "20127": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20129": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20131": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.015
+   },
+   "20133": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0175
+   },
+   "20135": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0
+   },
+   "20137": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0175
+   },
+   "20139": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20141": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.015
+   },
+   "20143": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20145": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.02
+   },
+   "20147": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.005
+   },
+   "20149": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20151": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0175
+   },
+   "20153": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.02
+   },
+   "20155": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20157": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.02
+   },
+   "20159": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20161": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.007
+   },
+   "20163": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.005
+   },
+   "20165": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0
+   },
+   "20167": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.02
+   },
+   "20169": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.015
+   },
+   "20171": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.02
+   },
+   "20173": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20175": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0125
+   },
+   "20177": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0135
+   },
+   "20181": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0225
+   },
+   "20183": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.02
+   },
+   "20185": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20187": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20189": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20191": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20193": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.0175
+   },
+   "20195": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20197": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.015
+   },
+   "20199": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20201": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20203": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.02
+   },
+   "20205": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20207": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   },
+   "20209": {
+    "label": "measured",
+    "level": "county",
+    "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+    "value": 0.01
+   }
+  },
+  "local_sales_tax_table": {
+   "counties_with_a_rate": 102,
+   "note": "The county's own sales tax rate in the booklet effective October 1, 2026; city and special district sales taxes are not added.",
+   "page": "pub17001026.xlsx",
+   "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Publication KS-1700, Sales and Use Tax Jurisdiction Codes, effective October 1, 2026, county rows)",
+   "table_counties_not_in_the_run": [
+    "elk",
+    "hodgeman",
+    "sheridan"
+   ]
+  },
   "local_transfer_tax_split": null,
+  "not_read": {
+   "local_sales_tax_city": "City and special district sales tax rates are published for each place, but the run does not say which city or district a new home is in, so city sales tax on materials is not counted; each county's own sales tax is."
+  },
   "rates": {
    "personal_income_tax": {
     "brackets": {
@@ -15791,7 +16442,7 @@
    "sales_use_tax_state": {
     "citation": "K.S.A. 79-3603",
     "label": "measured",
-    "note": "Applied to building materials as for the other states; Kansas guidance on how contractors are taxed on materials was not read, and local sales taxes are not added.",
+    "note": "Applied to building materials as for the other states; Kansas guidance on how contractors are taxed on materials was not read. County sales taxes are added from Publication KS-1700 (local_sales_tax_table); city and special district sales taxes are not.",
     "source": "fiscal_ks_tax_rates (Kansas Department of Revenue, Sales (Retailers) page)",
     "value": 0.065
    }

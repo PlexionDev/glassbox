@@ -34,6 +34,9 @@ hosts:
   - host: www.ksrevenue.gov
     used_by: pipeline/fiscal_fetch.py (item 15 after D-396; Kansas Department of Revenue tax rate pages for the fiscal calculation)
     terms_basis: "Kansas Department of Revenue Terms of Service page (www.ksrevenue.gov/termsofservice.html, read 2026-11-11 through the guard, validation/fiscal/ks_rates_terms_evidence.json): information is 'made available to provide immediate access for the convenience of interested persons'; no clause restricts reading or automated access; it notes some information 'may be protected by copyright', so only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
+  - host: oklahoma.gov
+    used_by: pipeline/fiscal_fetch.py (D-416; Oklahoma Tax Commission tax rate pages and publications under oklahoma.gov/tax for the fiscal calculation)
+    terms_basis: "Oklahoma Tax Commission Terms of Use page (oklahoma.gov/tax/terms-of-use.html, read 2026-11-15 through the guard, validation/fiscal/ok_rates_terms_evidence.json): information on the site 'is intended to allow immediate access to public information'; no clause restricts reading or automated access; only statutory tax rates (facts of law) are used, each cited to its page and statute; robots.txt checked by the guard"
   - host: gc.nh.gov
     used_by: pipeline/rules_register.py (P3, D-248; RSA 155-A:1 and 155-A:2)
     terms_basis: "as reviewed for the law corpus (pipeline/law/sources.json nh_gc, 2026-10-18): no terms-of-use page; official statute text, a public record; one request per 11 seconds"

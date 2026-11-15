@@ -207,11 +207,15 @@ def scenario_specs(fips: str, root: Path = ROOT, inputs: dict | None = None) -> 
     labels = {"adu_benchmark": "ADU benchmark", "missing_middle_benchmark": "Missing-middle benchmark", "parking_benchmark": "Parking benchmark",
               "tod_benchmark": "Transit-oriented benchmark", "fee_benchmark": "Fee benchmark"}
     order = list(mix_of)
-    if base.get("scenarios"):
-        found = [(s["scenario"], f"/scenarios/{i}", cl) for i, s in enumerate(base["scenarios"]) if s["scenario"] in mix_of and "counties" in s]
-    else:  # the extract keeps only the baseline: the benchmark homes copied into the inputs file from the verified full run
-        rs = (inputs or {}).get("run_scenarios") or {}
-        found = [(k, f"/run_scenarios/{k}", f"validation/fiscal/inputs_{fips}.json") for k in order if k in rs]
+    # each benchmark from the extract where it keeps the county ranges; otherwise (the extract keeps only the baseline,
+    # or its benchmarks without counties, as New Hampshire's: D-416) the benchmark homes copied into
+    # the inputs file from the verified full run
+    rs = (inputs or {}).get("run_scenarios") or {}
+    in_ext = {s["scenario"]: i for i, s in enumerate(base.get("scenarios") or []) if s["scenario"] in mix_of and "counties" in s}
+    found = [(k, f"/scenarios/{in_ext[k]}", cl) if k in in_ext else (k, f"/run_scenarios/{k}", f"validation/fiscal/inputs_{fips}.json")
+             for k in order if k in in_ext or k in rs]
+    if base.get("scenarios") and in_ext:  # keep the extract's own order where it supplies the benchmarks
+        found.sort(key=lambda x: in_ext.get(x[0], len(order) + order.index(x[0])))
     for name, ptr, src in found:
         inc = "/increment_vs_baseline/five_year_total" if src == cl else "/five_year_total"
         specs.append({"key": name, "label": labels[name] + ": homes added relative to current law", "extract": src, "current_law_extract": cl,
@@ -287,6 +291,8 @@ class Inputs:
         self.rates = (data.get("rates") or {}).get("rates") or {}
         self.local_sales = (data.get("rates") or {}).get("local_sales_tax") or {}
         self.rtt_split = (data.get("rates") or {}).get("local_transfer_tax_split")
+        self.levies_none = (data.get("rates") or {}).get("levies_none") or {}  # D-416
+        self.not_read = (data.get("rates") or {}).get("not_read") or {}
         self.state_cog = st.get("cog") or {}
         self.assumptions = load_assumptions()
         self.state_cost_years = {k: cost_years(st.get("bps"), k) for k in ("bps_sf", "bps_mm", "bps_mf")}
@@ -828,6 +834,8 @@ def parameter_table(inp: Inputs) -> list[dict]:
         rows.append({"id": k, "label": r["label"], "value": r["value"] if r.get("value") is not None else {x: r[x] for x in ("brackets", "standard_deduction", "exemption") if x in r},
                      "source": r["source"], "citation": r.get("citation"), **({"note": r["note"]} if r.get("note") else {}),
                      **({"why": r["why_estimated"]} if r.get("why_estimated") else {}), **({"income_basis": r["income_basis"]} if r.get("income_basis") else {})})
+    for k, r in inp.levies_none.items():  # D-416: a tax the state levies none of, from the statute text
+        rows.append({"id": k, "label": "measured", "value": "levies none", "source": r["source"], "citation": r["citation"], "why": r["why"]})
     for g, r in inp.local_sales.items():
         rows.append({"id": f"local_sales_tax_{g}", "label": r["label"], "value": r["value"], "level": r["level"], "source": r["source"]})
     if inp.rtt_split:
@@ -892,8 +900,15 @@ def parameter_table(inp: Inputs) -> list[dict]:
 
 def not_available(inp: Inputs, has_parts: bool = False) -> list[str]:
     out = []
-    if not inp.rates:
+    if inp.not_read.get("_all"):
+        out.append(f"State tax rates: {inp.not_read['_all']} Sales, income and transfer tax lines are left out.")
+    elif not inp.rates:
         out.append("published tax rates (pipeline/fiscal_rates.yaml has no entry): sales, income and transfer tax lines left out")
+    for k, r in inp.levies_none.items():
+        out.append(f"{STATE_TAX_LINES[k][2]}: {r['why']}")
+    for k, why in inp.not_read.items():
+        if k in LOCAL_TAX_LINES:
+            out.append(f"{LOCAL_TAX_LINES[k][2]}: {why}")
     if not inp.pums:
         out.append(inp.d["state"].get("pums_not_available") or "ACS PUMS: no residents, pupils or turnover figures for this state; service, school and transfer tax lines left out")
     if not inp.econ:
@@ -904,6 +919,12 @@ def not_available(inp: Inputs, has_parts: bool = False) -> list[str]:
     no_cog = sorted(g for g, c in inp.d["counties"].items() if not c.get("cog"))
     if no_cog:
         out.append(f"Census of Governments missing for counties {', '.join(no_cog)}: property tax and service lines left out there")
+    # D-416 (every state): a level with property tax but no recorded spending in the Census of
+    # Governments has no per-resident terms, so its costs and other revenue are left out there; said so, not hidden
+    for lv, name in (("county", "county government"), ("municipality", "municipal"), ("school_district", "school district")):
+        gap = sorted(g for g, c in inp.d["counties"].items() if (c.get("cog") or {}).get(f"{lv}_general_spending", 0) <= 0 < (c.get("cog") or {}).get(f"{lv}_property_tax", 0))
+        if gap:
+            out.append(f"Census of Governments records {name} property tax but no {name} spending for counties {', '.join(gap)}: {name} costs and other revenue per resident are left out there, so that net leans high there")
     out += [
         "ADU fees: no open fee sample for ADUs (left at zero)",
         *(["Local realty transfer tax above 1 percent (home rule places): no rate by place is recorded; the 1 percent default is used. Local earned income and services taxes enter only at the county average per resident, not at each place's rate"] if inp.d.get("state_fips") == "42" else []),
@@ -912,8 +933,38 @@ def not_available(inp: Inputs, has_parts: bool = False) -> list[str]:
         "Capital costs of new school buildings, roads and water or sewer capacity beyond yearly spending: not counted",
         *(["Legislative district amounts: the published runs keep only the median homes per district, so no district range is made"] if not has_parts else []),
     ]
-    if inp.rates and "realty_transfer_tax_state" not in inp.rates:
-        out.append("Real estate transfer tax: no rate is recorded for this state, so transfer tax on resales is not counted")
+    if inp.rates and "realty_transfer_tax_state" not in inp.rates and "realty_transfer_tax_state" not in inp.levies_none:
+        out.append(f"Real estate transfer tax: {inp.not_read['realty_transfer_tax_state']}" if "realty_transfer_tax_state" in inp.not_read
+                   else "Real estate transfer tax: no rate is recorded for this state, so transfer tax on resales is not counted")
+    return out
+
+
+# D-416: the tax lines that read a published rate (rate key: level, output line, plain label)
+STATE_TAX_LINES = {"sales_use_tax_state": ("state", "sales_use_tax_on_materials", "Sales and use tax on materials"),
+                   "personal_income_tax": ("state", "income_tax_on_construction_wages", "Income tax on construction wages"),
+                   "realty_transfer_tax_state": ("state", "realty_transfer_tax_on_resales", "Realty transfer tax on resales"),
+                   "realty_transfer_tax_local": ("municipality", "realty_transfer_tax_on_resales", "Local realty transfer tax on resales"),
+                   "local_income_tax": ("county", "local_income_tax_on_construction_wages", "County local income tax on construction wages"),
+                   "local_sales_tax": ("county", "local_sales_tax_on_materials", "Local sales tax on materials"),
+                   "local_sales_tax_city": ("municipality", "local_sales_tax_on_materials", "City sales tax on materials")}
+LOCAL_TAX_LINES = {k: v for k, v in STATE_TAX_LINES.items() if v[0] != "state"}
+ALSO_AT = {"local_sales_tax": ("municipality",)}  # a local sales tax line is shown for the county and the municipality
+
+
+def state_tax_lines(inp: Inputs) -> dict:
+    """For each tax line with no figure, keyed "<level>/<line>": "levies none" (the state levies no such tax, said so
+    from a checked statute page) or "not worked out" (its rate is not read, every rate of the state when "_all"), with
+    the one-line reason. Empty for a state with neither (Pennsylvania, Kansas)."""
+    out = {}
+    for k, (level, line, label) in STATE_TAX_LINES.items():
+        if k in inp.rates or (k == "local_sales_tax" and inp.local_sales):
+            continue
+        for lv in (level, *ALSO_AT.get(k, ())):
+            if k in inp.levies_none:
+                r = inp.levies_none[k]
+                out[f"{lv}/{line}"] = {"label": label, "level": lv, "status": "levies none", "why": r["why"], "source": r["source"], "citation": r["citation"]}
+            elif k in inp.not_read or "_all" in inp.not_read:
+                out[f"{lv}/{line}"] = {"label": label, "level": lv, "status": "not worked out", "why": inp.not_read.get(k) or inp.not_read["_all"]}
     return out
 
 
@@ -940,6 +991,8 @@ def build(fips: str, n: int = DRAWS, root: Path = ROOT, parts_dir: Path | None =
                   "sensitivities": "statewide revenue and costs under each labelled alternative reading",
                   "costs_range_across_attribution_and_cost_basis": "statewide costs by level under gross and net-new attribution and average and marginal cost"},
         "formulas": FORMULAS, "parameters": parameter_table(inp), "not_available": not_available(inp, parts is not None), "cautions": CAUTIONS,
+        **({"state_tax_lines": stl} if (stl := state_tax_lines(inp)) else {}),
+        **({"tax_line_notes": tln} if (tln := {f"{STATE_TAX_LINES[k][0]}/{STATE_TAX_LINES[k][1]}": r["screen_note"] for k, r in inp.rates.items() if r.get("screen_note") and k in STATE_TAX_LINES}) else {}),
         "crosscheck_school_millage": crosscheck(data),
         "closure": closure(inp),
         "default_reading": "net-new for reform-added homes (gross for current-law homes), average cost, aid not counted where the state treats it as fixed, full district cost per pupil; the gross reading is stored beside it (by_attribution, and gross_reading for each county)",

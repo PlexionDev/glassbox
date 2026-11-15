@@ -1,0 +1,97 @@
+{
+ "what": "IN_RATES reads (pipeline/terms_hunt.py); bodies in outputs/fiscal_terms/raw/<sha256>.bin",
+ "reads": {
+  "fiscal_in_tax_rates": [
+   {
+    "url": "https://www.in.gov/dor/",
+    "accessed_utc": "2026-11-15T03:44:31Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://iga.in.gov/laws/2025/ic/titles/6",
+    "accessed_utc": "2026-11-15T03:44:32Z",
+    "verdict": "refused by guard",
+    "reason": "https://iga.in.gov/robots.txt: robots unreadable (an HTML page)"
+   },
+   {
+    "url": "http://iga.in.gov/",
+    "accessed_utc": "2026-11-15T03:44:32Z",
+    "verdict": "refused by guard",
+    "reason": "http://iga.in.gov/: https only"
+   },
+   {
+    "url": "https://www.in.gov/core/policies/",
+    "accessed_utc": "2026-11-15T03:44:45Z",
+    "verdict": "error",
+    "reason": "HTTPError: HTTP Error 300: Multiple Choices"
+   },
+   {
+    "url": "https://www.in.gov/dor/",
+    "accessed_utc": "2026-11-15T03:44:47Z",
+    "verdict": "read",
+    "bytes": 216084,
+    "sha256": "d92eb74c6564556bcb9caf5942b39cdf70cd043d7eb664087a0fecd398a5a379"
+   },
+   {
+    "url": "https://www.in.gov/core/policies.html",
+    "accessed_utc": "2026-11-15T03:45:00Z",
+    "verdict": "read",
+    "bytes": 48741,
+    "sha256": "f645c4309a291daf5f710f0b9e4e915b5cf7e24e01ba0832fe1a797d42ece69b"
+   },
+   {
+    "url": "https://www.in.gov/dor/resources/legal",
+    "accessed_utc": "2026-11-15T03:45:02Z",
+    "verdict": "read",
+    "bytes": 223651,
+    "sha256": "7180a18fa936c9573cc60b4d63d8c4f438c1e3c284e1f51d5b9b6af06bc10c9f"
+   },
+   {
+    "url": "https://www.in.gov/core/terms_of_use.html",
+    "accessed_utc": "2026-11-15T03:45:35Z",
+    "verdict": "read",
+    "bytes": 66043,
+    "sha256": "d57244e8864f6b1d007c99d909c0097b594164f5912fad2a2ebfaf6b13cc630e"
+   },
+   {
+    "url": "https://www.streamlinedsalestax.org/",
+    "accessed_utc": "2026-11-15T05:25:54Z",
+    "verdict": "read",
+    "bytes": 50195,
+    "sha256": "61f74649c31005bf178d1b5de9de4cb4c9c3fd3c5c85321dc47de58e1e66c22f"
+   },
+   {
+    "url": "https://www.streamlinedsalestax.org/for-businesses/rate-and-boundary-files",
+    "accessed_utc": "2026-11-15T05:26:10Z",
+    "verdict": "read",
+    "bytes": 38382,
+    "sha256": "2a9315b85504405b74fda2df9d044a019ad018d1cd156259ae30e00f253d2ef9"
+   },
+   {
+    "url": "https://www.streamlinedsalestax.org/state-details/indiana",
+    "accessed_utc": "2026-11-15T05:26:12Z",
+    "verdict": "read",
+    "bytes": 45135,
+    "sha256": "d4606d1aa6cbb42a96d071c72002c720349438f4a8149139ef9a91d3834a1626"
+   },
+   {
+    "url": "https://www.streamlinedsalestax.org/for-businesses/rate-and-boundary-files/state's-rate-files",
+    "accessed_utc": "2026-11-15T05:26:20Z",
+    "verdict": "refused by guard",
+    "reason": "https://streamlinedsalestax.org/ratesandboundry/Rates/: host streamlinedsalestax.org has no recorded terms basis (pipeline/sources.yaml or pipeline/access_extra.yaml)"
+   },
+   {
+    "url": "https://streamlinedsalestax.org/ratesandboundry/Rates/",
+    "accessed_utc": "2026-11-15T05:26:32Z",
+    "verdict": "robots and AI-agent rule allow (check only; host has no recorded terms basis yet; no data read)"
+   },
+   {
+    "url": "https://www.mtc.gov/",
+    "accessed_utc": "2026-11-15T05:26:33Z",
+    "verdict": "read",
+    "bytes": 280184,
+    "sha256": "b2e90ee67da0c7635c4098a0a88170dfd2dcea5bb6973303753d92f9ae2ab90e"
+   }
+  ]
+ }
+}

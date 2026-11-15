@@ -347,7 +347,7 @@ OLD_NUMBERS_SHA = {  # D-406 (freeze-5 regeneration): re-pinned; the budgets rea
     # where freeze-3.3's budget inputs still held the freeze-3 run's scenario figures). Was 9e5ac7f3..., a49feab2..., 77e930d8...
     "42": "127de54e9e1ff9248e3fa7cae5ebb23c8b3fb1ba0a95d2a41de9d8c88ee393e9",
     "18": "677939f5413f3fb0bbc1a87e2d356bb11be7615f31fc4b93548cfc432bd4db81",
-    "20": "2c230deb55f1c15242ef44dd51da74d6ce7903a498cc9256f2368657efaab42e",
+    "20": "ffb6faaadea0c1630703ce1b6533c4ae8db9bbe889d544c26a05d350c1ec73a1",  # D-417: county sales tax from Publication KS-1700 (only county one-time amounts, their sums and parameter rows move; was 2c230deb...)
 }
 
 
@@ -379,7 +379,7 @@ NUMBERS_SHA_C66453E4 = {  # D-406: re-pinned with OLD_NUMBERS_SHA at the freeze-
     # sales and income tax rates (item 15: was d12dbd82...)
     "42": "3f95f89afe5c218df555dba94a97a4d64282dbccb3b15fb160e28294d160c008",  # district blocks in their own files (validation/fiscal/districts_42)
     "18": "7b93b11fb51744b6be9d4b059e6343d9530b52b00095e66a3590bd085a896e9f",
-    "20": "8c1d9c85f74802525ad1366b8eb0f1e4527c43d970f237ca1244f7209d34cf65",  # Kansas income tax by both brackets (after D-402; was 4601c921...)
+    "20": "d414adb151c257b7dd8fe4a18acc75d2a96dd7c4200baefb4869c2fc1fa567ea",  # D-417: county sales tax from Publication KS-1700 (was 8c1d9c85..., Kansas income tax by both brackets after D-402)
 }
 
 

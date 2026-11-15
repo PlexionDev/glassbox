@@ -120,7 +120,7 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
         <summary>Each revenue and cost line, statewide (default reading)</summary>
         <div className="fiscal-wrap"><table className="fiscal-table">
           <thead><tr><th scope="col">Level</th><th scope="col">Line</th><th scope="col">Kind</th><th scope="col" className="num">Dollars</th></tr></thead>
-          <tbody>{v.lines.map((l) => <tr key={`${l.level}-${l.kind}-${l.label}`} data-fiscal-level={l.level}><td>{LEVELS.find((x) => x.id === l.level)!.label}</td><td>{l.label}</td><td>{l.kind === "one_time" ? "one time, five years" : l.kind === "revenue" ? "revenue a year" : "costs a year"}</td><td className="num"><CellView c={l.cell} file={file} /></td></tr>)}</tbody>
+          <tbody>{v.lines.map((l) => <tr key={`${l.level}-${l.kind}-${l.label}`} data-fiscal-level={l.level}><td>{LEVELS.find((x) => x.id === l.level)!.label}</td><td>{l.label}</td><td>{l.kind === "one_time" ? "one time, five years" : l.kind === "revenue" ? "revenue a year" : "costs a year"}</td><td className="num"><CellView c={l.cell} file={file} />{l.note && <span className="fiscal-range" data-fiscal-line-note="true" title={`${file}#/tax_line_notes`}>{l.note}</span>}</td></tr>)}</tbody>
         </table></div>
       </details>}
 
@@ -140,7 +140,8 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
       <h3>What is counted and what is not</h3>
       <p>{FISCAL_TEXT.counted}</p>
       <p>{FISCAL_TEXT.notCounted}</p>
-      {v.ratesMissing && <p className="fiscal-flag" data-fiscal-rates="missing">No published state tax rates are recorded for {stateName}, so its sales, income and transfer tax lines are left out.</p>}
+      {v.stateTaxNotes.length > 0 ? <ul className="fiscal-list" data-fiscal-rates="notes">{v.stateTaxNotes.map((t, i) => <li key={i} title={`${file}#/state_tax_lines`}>{t}</li>)}</ul>
+        : v.ratesMissing && <p className="fiscal-flag" data-fiscal-rates="missing">No published state tax rates are recorded for {stateName}, so its sales, income and transfer tax lines are left out.</p>}
       <h3>Which way the remaining biases lean</h3>
       <p className="fiscal-reading-head">Leaning toward a higher local net (in the policy's favour)</p>
       <ul className="fiscal-list" data-fiscal-bias="high">{FISCAL_TEXT.biasesHigh.map((x) => <li key={x}>{x}</li>)}</ul>
