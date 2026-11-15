@@ -58,9 +58,24 @@ def test_verify_flags_stale_untagged_and_missing_files(tmp_path):
     assert G.verify("aaaa", tmp_path, tag="model-freeze-1", before=[])["pass"]
 
 
-def test_the_sensitivity_cache_is_rebuilt_first():
-    """Live runs read the sensitivity cache only; any assumptions-text edit changes its key (D-232)."""
-    assert G.STEPS[0] == ["make", "sensitivity"]
+def test_the_sensitivity_cache_is_rebuilt_after_the_live_path_runs_and_before_the_others():
+    """Live runs read the sensitivity cache only; any assumptions-text edit changes its key (D-232). D-424: the live-path
+    runs (lever grid, combined bills, district parts) are made with no panel in the cache (D-406 item 5), so they come
+    before `make sensitivity`; every run that reads the panel (brief runs and the rest) comes after it."""
+    flat = [" ".join(c) for c in G.STEPS]
+    sens = flat.index("make sensitivity")
+    live = [i for i, c in enumerate(flat) if "lever-grid.ts" in c or "combo-runs.ts" in c or ("cli/run.ts" in c and "--live" in c)]
+    assert live and max(live) < sens < next(i for i, c in enumerate(flat) if "pipeline.brief_runs" in c)
+
+
+def test_freeze_five_downstream_builds_run_in_d406_order():
+    """D-424: the lever file, combined bills, funnel, Pencils and public budgets, then the lens bundle, briefs and bundles."""
+    flat = [" ".join(c) for c in G.STEPS]
+    at = lambda s: next(i for i, c in enumerate(flat) if s in c)  # noqa: E731
+    order = [at("build-levers.ts"), at("build-combos.ts"), at("pack-funnel.ts"), at("pipeline.pencils_observed"), at("build-fiscal.ts"),
+             at("make lenses-f5"), at("pipeline.briefs --extract"), at("build-bundles.ts --run")]
+    assert order == sorted(order)
+    assert {"outputs/levers", "outputs/combos"} <= set(G.STALE)
 
 
 def test_steps_remake_everything_make_briefs_runs_writes():
@@ -123,6 +138,7 @@ def test_dry_run_rehearses_without_a_tag_and_never_writes_the_freeze_record(monk
     monkeypatch.setattr(F, "freeze_tag_at_head", lambda root=None: (_ for _ in ()).throw(AssertionError("tag looked up")))
     monkeypatch.setattr(G, "tree_clean", lambda root=None: True)
     monkeypatch.setattr(G, "ROOT", tmp_path)
+    monkeypatch.setattr(G, "PARTA_INPUTS", ())  # D-424: tested on its own
     monkeypatch.setattr(G, "PREVIOUS", tmp_path / "outputs/freeze_regenerate/previous")
     monkeypatch.setattr(G, "RECORD", tmp_path / "validation/freeze_regeneration.json")
     monkeypatch.setattr(G, "DRY_RECORD", tmp_path / "outputs/freeze_regenerate/dry_run.json")
@@ -159,7 +175,7 @@ def test_district_shapes_are_remade_before_the_bundles():
     i = G.STEPS.index(["node", "app/scripts/build-bundles.ts", "--run"])
     shapes = [k for k, c in enumerate(G.STEPS) if "districts.app_shapes" in c]
     states = {G.STEPS[k][G.STEPS[k].index("--state") + 1] for k in shapes}
-    assert shapes and max(shapes) < i and states == {"PA", "NH"}
+    assert shapes and max(shapes) < i and states == {"PA", "NH", "IN", "KS", "OK"}  # D-424: every state with district bundles
 
 
 def test_a_law_corpus_without_the_bills_reach_rows_refuses_before_anything_moves(monkeypatch, tmp_path):
@@ -167,6 +183,7 @@ def test_a_law_corpus_without_the_bills_reach_rows_refuses_before_anything_moves
     monkeypatch.setattr(G.freeze_manifest, "require", lambda *a, **k: None)  # D-280: tested on its own
     monkeypatch.setattr(G, "tree_clean", lambda root=None: True)
     monkeypatch.setattr(G, "ROOT", tmp_path)
+    monkeypatch.setattr(G, "PARTA_INPUTS", ())  # D-424: tested on its own
     monkeypatch.setattr(G, "PREVIOUS", tmp_path / "outputs/freeze_regenerate/previous")
 
     def fake_run(cmd, **k):
@@ -223,3 +240,21 @@ def test_hero_baselines_and_extract_are_remade_after_the_brief_extracts_and_befo
     assert names.index("pipeline.briefs") < hb < names.index("tools/brief_check.py")
     assert FR.STEPS[hb][-2:] == ["--run", "--write"]
     assert names.index("app/scripts/build-bundles.ts") < names.index("app/scripts/build-hero-bundles.ts")
+
+
+def test_missing_part_a_inputs_refuse_before_anything_moves(monkeypatch, tmp_path):
+    """D-424: the funnel step needs make parta's tables; a freeze never fetches, so it refuses before moving anything."""
+    monkeypatch.setattr(G.freeze_manifest, "require", lambda *a, **k: None)
+    monkeypatch.setattr(G, "tree_clean", lambda root=None: True)
+    monkeypatch.setattr(G, "ROOT", tmp_path)
+    monkeypatch.setattr(G, "PREVIOUS", tmp_path / "outputs/freeze_regenerate/previous")
+
+    def fake_run(cmd, **k):
+        if cmd[:2] == ["git", "rev-parse"]:
+            return subprocess.CompletedProcess(cmd, 0, "c0ffee\n", "")
+        if cmd == G.LAW_PREFLIGHT:
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        raise AssertionError(f"ran {cmd}")
+    with pytest.raises(SystemExit, match="Part A inputs are missing"):
+        G.main(run=fake_run, dry_run=True)
+    assert not (tmp_path / "outputs/freeze_regenerate/previous").exists()

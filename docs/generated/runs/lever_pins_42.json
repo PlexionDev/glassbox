@@ -109,7 +109,7 @@
    ],
    "reference": {
     "run_id": "a2a20d3158da",
-    "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --commercial-by-right tx",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --commercial-by-right tx --sensitivity skip",
     "value": 10599
    }
   },
@@ -429,7 +429,7 @@
    ],
    "reference": {
     "run_id": "3a6bcd0d34e8",
-    "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --lot-size-cap tx_sb15",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --lot-size-cap tx_sb15 --sensitivity skip",
     "value": 45
    }
   },
@@ -671,7 +671,7 @@
    ],
    "reference": {
     "run_id": "e2c0997e1c15",
-    "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --approval-clock wy_hb2",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --approval-clock wy_hb2 --sensitivity skip",
     "value": 979
    }
   },
@@ -817,7 +817,7 @@
    ],
    "reference": {
     "run_id": "49c6958095b5",
-    "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --single-stair mt_sb213",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --single-stair mt_sb213 --sensitivity skip",
     "value": 189
    }
   },
@@ -1071,7 +1071,7 @@
    ],
    "reference": {
     "run_id": "51857a55fa9c",
-    "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --manufactured road301",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --manufactured road301 --sensitivity skip",
     "value": 12
    }
   },
@@ -1361,7 +1361,7 @@
    ],
    "reference": {
     "run_id": "866dbc7f230a",
-    "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --office-conversion cap_pdcp",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --office-conversion cap_pdcp --sensitivity skip",
     "value": 70
    }
   }
