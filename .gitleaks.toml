@@ -24,3 +24,13 @@ targetRules = ["generic-api-key"]
 condition = "AND"
 paths = ['''^validation/accuracy/e189_scoring_(unlock|started)\.json$''', '''^validation/accuracy/e189/dry_run\.json$''', '''^validation/accuracy/e189_result\.json$''']
 regexes = ['''^[0-9a-f]{64}$''']
+
+# E-197 (freeze-5 validation, f5/validation): the same narrow exception for the E-197 scoring unlock, start marker, result
+# and dry-run record, which are manifests of SHA-256 values keyed by file path. Allowed only when BOTH the file is one of
+# those four records AND the matched value is a bare 64-hex SHA-256; every other rule, file and value is scanned.
+[[allowlists]]
+description = "E-197 scoring manifests, result and dry-run record: SHA-256 values only"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^validation/accuracy/e197_scoring_(unlock|started)\.json$''', '''^validation/accuracy/e197/dry_run\.json$''', '''^validation/accuracy/e197_result\.json$''']
+regexes = ['''^[0-9a-f]{64}$''']

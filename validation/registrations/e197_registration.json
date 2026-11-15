@@ -1,0 +1,263 @@
+{
+ "status": "DRAFT 2026-11-15: every rule fixed before any October 2026 value exists; awaiting the G-F dry run on the committed scorer, then REGISTERED with the dry-run commit",
+ "protocol": "validation/protocol_v2.json",
+ "protocol_version": "2.4",
+ "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
+ "experiment": "E-197",
+ "registered": "2026-11-15",
+ "decision": "the freeze-5 validation row of docs/DECISIONS.md (branch f5/validation; its number is the next free one at commit, named in the commit message and validation/experiments.json)",
+ "ruling": {
+  "by": "freeze-5 validation lane (f5/validation), under the coordinator's brief relaying Paul's instruction",
+  "verbatim": "When the build is complete, lock it as freeze 4, rerun the full validation (marking any sealed test already seen, and adding fresh held-out checks where possible)",
+  "note": "freeze-5 replaced freeze 4 (D-377). Paul gets a pre-registration email before anything is scored; nothing is scored by the lane that registered this check"
+ },
+ "title": "E-197: freeze-5's 2026 county and state forecasts against the October 2026 month of the Building Permits Survey",
+ "label": "historical_forecast",
+ "supplied_paths": [],
+ "vintage_label": "strict",
+ "vintage_note": "the forecast is issued from the inputs on disk at freeze-5 (BPS annual county files through 2025, ACS 2020-2024, Treasury annual through 2025); the October share comes from state files 2015-2024 already in the E-189 share file; no input is dated after its use",
+ "gate": "report_only",
+ "gate_note": "one month, one period: protocol v2 needs 4 independent periods for a time-series result and 3 for a calibration group, so the protocol result is INSUFFICIENT EVIDENCE by construction. The pass bar gives a reading of consistent or inconsistent with the registered band; never a protocol PASS. The October month follows January to September 2026, which E-189 scored on the same forecast, so the two are not independent",
+ "scoreboards": [
+  "A"
+ ],
+ "gating": [
+  "A"
+ ],
+ "calibration_gating": false,
+ "forecast": {
+  "what": "freeze-5 as locked: the production baseline with the production range layer and settings, 5,000 draws, seed 20261014, data through 2025, the window starting in 2026 (cli/run.ts --e189-forecast, no extra flag)",
+  "file": "validation/accuracy/e197/forecast_freeze5.json",
+  "sha256": "62d2e551f7df887759a0d13820b8e0e554d4d079fa2f4c139376afb8a79de2a3",
+  "ledger_run_id": "e197-freeze5-origin2025-years2026-2027",
+  "built_at_commit": "bc172f6a1ccaf5edcc319d8c317f069d3db48ebd",
+  "model_code_sha256": "641528e1316813cf0d41ddfe3860880ad00108dddf8a306f00d6e320f69466a6",
+  "counties": 2995,
+  "states": 51,
+  "equal_to_e189_freeze3_arm": "every county and state 2026 quantile equals validation/accuracy/e189/forecast_freeze3.json (checked 2026-11-15 on the forecast files only): freeze-5 did not change the baseline"
+ },
+ "shares": {
+  "file": "validation/accuracy/e189/shares.json",
+  "sha256": "8a95d290cb5f506eeca08acbb5a42f6b0489eb4b66b9f3f748206b0e1c9c7005",
+  "rule": "October share of state j: s_j(10) - s_j(9), the E-189 file's year-to-date shares (median over 2015-2024 of the state year-to-date file over the annual file). When either month is on the national basis in that file (fewer than 7 valid state years; Michigan, North Carolina and Washington), both months take the national shares. A share is clipped at 0.25 (G-D); a share at or below 0 drops the state and is counted. Counties take their state's share",
+  "sensitivity": "the same with the file's 2022-2024 shares (reported, never gating)"
+ },
+ "outcome_data": {
+  "product": "BPS County and State year-to-date files co2610y.txt, co2609y.txt, st2610y.txt and st2609y.txt (https://www2.census.gov/econ/bps/County/ and /State/; layout per https://www2.census.gov/econ/bps/Documentation/cntyasc.pdf and stateasc.pdf)",
+  "measure": "units authorized, all building sizes (1, 2, 3-4, 5+ summed), estimates with imputation",
+  "october": "October units = units in the January-October file less units in the January-September file, both as posted when the scorer runs; a negative difference (a downward revision larger than October's units) is floored at 0 and counted",
+  "why_this_product": "the year-to-date files carry late reports, as the E-189 shares do, so the outcome and the share are on the same footing",
+  "e189_september_county_sha256": "0f3a2be70348d2d2dcafcdc88559a0c2035aedd0677b6fce3584dfb7f6de5813",
+  "e189_september_state_sha256": "296987d586dc6a46d55a81709db21a437e14cb006c4dab07d2a4f8bca7d5945b",
+  "september_note": "the September files as fetched at scoring are recorded beside the SHA-256 E-189 recorded; a re-posted file is used as posted and the difference disclosed",
+  "posting_check": "the County and State listings read through pipeline.http on 2026-11-15 (names and posting times only, no value) showed the latest 2026 files to be co2609y.txt and st2609y.txt, posted 2026-10-27 07:45; no October 2026 file was posted"
+ },
+ "test_set": {
+  "unit": "state (primary) and county (reported) x October 2026",
+  "origins": [
+   2025
+  ],
+  "horizon": "October 2026, one month",
+  "rows_note": "states and counties in the frozen forecast and in both year-to-date files; sealed county-years and state-years holding a sealed county are dropped at parse (pipeline/g1_data.py, pipeline/sealed.py); any state pipeline/no_inspection.py masks at scoring is dropped; every drop is counted"
+ },
+ "holdout": {
+  "unit": "period",
+  "rule": "no October 2026 value is read by anyone before the scoring commit; the scorer reads none before a valid unlock (pipeline/e197_score.py refuse())"
+ },
+ "development": {
+  "uses_sealed_or_locked": false,
+  "note": "E-197 fits nothing. The forecast and the shares are frozen files; the nearest development reading is E-189's published January-September 2026 reading of the same forecast (guards.G-E), seen and not used to set any threshold"
+ },
+ "place_specific_exceptions": [
+  {
+   "category": "sealing",
+   "what": "sealed county-years and sealed state-years dropped through pipeline/sealed.py"
+  }
+ ],
+ "seed": 197,
+ "draws": 5000,
+ "metrics": {
+  "scale": "log(units + 1), as scoreboard A",
+  "list": [
+   "80% range coverage, state (primary) and county",
+   "50% range coverage, state and county",
+   "median bias: median of log((A + 1) / (F50 + 1))",
+   "WIS on log(x + 1) from the median and the nine central ranges p05-p95 to p45-p55",
+   "counties by as-of size band, county type and census region; counties with an as-of five-year total over 100 (2021-2025)",
+   "the 2022-2024 share sensitivity at state level",
+   "negative differences floored at 0, and every drop"
+  ],
+  "coverage_rule": "inside means q_lo <= A <= q_hi (ends included); the ranges are the 2026 annual quantiles times the October share",
+  "bootstrap": {
+   "draws": 2000,
+   "seed": 197,
+   "cluster": "state (each state is a cluster at state level; every county of a resampled state is carried at county level)",
+   "interval": "percentile 95%"
+  }
+ },
+ "pass_bar": {
+  "P1": "state 80% coverage of October 2026 units in 70% to 90%: consistent if the point estimate is in the band; inconsistent if it is outside and the state-clustered 95% interval lies wholly outside the band; inconclusive otherwise",
+  "P2_reported": "the same reading for counties with an as-of five-year total over 100; reported, never gating (one month of county permits is lumpy, so a county reading says more about monthly noise than about the annual ranges)",
+  "band": [
+   0.7,
+   0.9
+  ],
+  "primary_reading": "the P1 reading; 'consistent, flagged' if P1 is consistent and a census region is flagged (guard G-A)",
+  "insufficient": {
+   "state_rows": 40,
+   "county_rows": 100,
+   "county_states": 10,
+   "rule": "fewer than 40 states scored: the primary reading is INSUFFICIENT EVIDENCE"
+  },
+  "groups": {
+   "min_states": 5
+  },
+  "protocol_v2_rule": "protocol v2 result INSUFFICIENT EVIDENCE by construction: one origin and one month give 1 independent period, below the 4 a time-series result needs and the 3 a calibration group needs (minimum_counts); E-197 can only say consistent with or inconsistent with",
+  "effect": {
+   "consistent": "freeze-5 unchanged; the accuracy record may add 'consistent with October 2026 permits (E-197, one month)'",
+   "consistent, flagged": "freeze-5 unchanged; the flagged region is answered in writing before any wording changes",
+   "inconclusive": "freeze-5 unchanged; reported as inconclusive",
+   "inconsistent": "freeze-5 unchanged (nothing is retuned on this result); the failure is disclosed in the accuracy record and as a Model and Assumptions limit; any fix is registered fresh on fresh data",
+   "INSUFFICIENT EVIDENCE": "freeze-5 unchanged; reported as insufficient evidence"
+  }
+ },
+ "exclusions": {
+  "sealed": "pipeline/sealed.py at parse (county-years; state-years holding a sealed county)",
+  "no_inspection": "validation/no_inspection.json lists no masked state now (D-284); the scorer drops any state pipeline/no_inspection.py masks when it runs",
+  "reserve_seals": "the Spokane and Montana reserve seals stay closed; any county-year they cover is dropped by the guard; their contents are never opened",
+  "locked_set": "no locked family is a BPS series; the locked set is never read",
+  "unmatched": "counties or states not in the forecast or not in both year-to-date files are dropped and counted"
+ },
+ "scoring": {
+  "command": "uv run --frozen python -m pipeline.e197_score score",
+  "unlock": "validation/accuracy/e197_scoring_unlock.json, written only at the scoring commit: experiment, decision, scoring_commit (with its review record), dry_run_commit, registration, registration_sha256, mode, forecast_sha256, shares_sha256; checked by pipeline/scoring_unlock.py and pipeline/e197_score.py",
+  "once": "the scorer refuses if the result or the start marker exists or the marker is in any commit; the marker is committed and pushed before any October value is read",
+  "branch": "a named branch tracking origin/phase3/cross-validation; push with an explicit refspec; a dry-run push must succeed before the marker",
+  "result": "validation/accuracy/e197_result.json, committed and pushed by the scorer",
+  "before_scoring": "Paul receives the pre-registration email (commit, path, SHA-256, push time); the coordinator writes the G-G review record; nothing is scored before both"
+ },
+ "exposure_disclosure": {
+  "statement": "no October 2026 value existed when E-197 was registered (posting check above). While preparing it the registering lane read E-189's published January-September result (state 80% coverage 0.809 on 47 states, county 0.910) and the freeze-3 and freeze-5 forecast files; the state-level primary was chosen for the lumpiness of one month of county permits, before that result was read",
+  "effect": "the forecast and the shares are frozen files; nothing read can move them"
+ },
+ "prospective_ledger": {
+  "ledger": "validation/forecast_ledger.jsonl (append-only)",
+  "rows": [
+   "e197-freeze5-origin2025-years2026-2027"
+  ],
+  "note": "the 2027 rows are frozen too; a 2027 test needs its own registration"
+ },
+ "files": [
+  "validation/registrations/e197_registration.json",
+  "validation/accuracy/e197/forecast_freeze5.json",
+  "validation/accuracy/e197/dry_run.json",
+  "pipeline/e197_score.py",
+  "pipeline/e197_forecasts.py",
+  "tests/python/test_e197.py",
+  "validation/accuracy/e189/shares.json (read only)"
+ ],
+ "adequacy": {
+  "protocol_sha256": "6e9db91f369c2efc4aeeb0ccc21320462832d71636f646debb4d4002be4845d2",
+  "independent_periods": 1,
+  "macro_episodes_touched": [],
+  "components": [],
+  "pass_possible": null
+ },
+ "guards": {
+  "G-A": {
+   "per_phase": {
+    "metrics": [
+     "state_coverage80_distance_points"
+    ],
+    "unit": "period",
+    "units": [
+     "2026-10"
+    ],
+    "phases": {
+     "expansion": [
+      "2026-10"
+     ]
+    },
+    "margins": {
+     "state_coverage80_distance_points": 10
+    },
+    "metric_definitions": {
+     "state_coverage80_distance_points": "|80% state coverage of the October-share ranges - 80%| in points (higher is worse; margin 10 = the 70-90% band)"
+    },
+    "phase_rule": "the E-188 phase rule (bust if at least 3 window years lie in 1990-1991 or 2006-2011, expansion if none, turn otherwise) labels 2026 expansion; mechanical",
+    "groups": "one period, so the per-phase reading is made per census region (Northeast, Midwest, South, West) at state level: a region with at least 5 states whose reading is inconsistent raises the flag, answered in writing (validation/accuracy/e197_result_ga_response.json)"
+   }
+  },
+  "G-B": {
+   "arms": [
+    {
+     "id": "freeze5_as_locked",
+     "changes": []
+    },
+    {
+     "id": "freeze5_with_disclosed_limit",
+     "changes": []
+    }
+   ],
+   "change_gates": {},
+   "note": "a validation check, not an adoption test: no change is proposed. The primary arm is freeze-5 as locked; the fallback is the same model with the failure disclosed. Nothing is bundled"
+  },
+  "G-C": {
+   "primary_arm": "freeze5_as_locked",
+   "fallback_arm": "freeze5_with_disclosed_limit",
+   "note": "named in advance: on an inconsistent reading production stays freeze-5 and the failure is disclosed (pass_bar.effect); no other arm is chosen after the result"
+  },
+  "G-D": {
+   "coefficients": [
+    {
+     "name": "october_share_s_j(10)-s_j(9)",
+     "source": "estimated_capped",
+     "cap": 0.25,
+     "estimate": "the E-189 year-to-date shares, months 10 and 9 (median over 2015-2024 Octobers and Septembers of the state year-to-date file over the annual file; national below 7 valid years)",
+     "cap_rule": "the scorer clips a one-month share at 0.25 (every state's October share in the file lies between 0.055 and 0.152)",
+     "horizons": [
+      "month_10"
+     ],
+     "tested_horizons": [
+      "month_10"
+     ],
+     "sensitivity": "the 2022-2024 shares (shares.sensitivity), reported"
+    }
+   ]
+  },
+  "G-E": {
+   "component_audit": [
+    {
+     "component": "freeze5_baseline_ranges",
+     "phase": "expansion",
+     "arm": "freeze-5 as locked (its 2026 quantiles equal E-189's freeze-3 arm)",
+     "readings": {
+      "state_coverage80_distance_points": 0.85
+     },
+     "source": "validation/accuracy/e189_result.json state.arms.freeze3.coverage80 = 0.809 on 47 states (January-September 2026 year to date, share-scaled); seen, the nearest development reading, not used to set any threshold",
+     "beside_county": {
+      "county_coverage80": 0.91,
+      "rows": 2943
+     }
+    }
+   ]
+  },
+  "G-F": {
+   "dry_run_commit": "0000000000000000000000000000000000000000",
+   "dataset": "synthetic 2026 January-September and January-October county and state year-to-date files and directory listings in the BPS layout, made from the freeze-5 2026 medians x 0.7 (September) plus x 0.08 (October) x lognormal noise (seed 197); no real value. pipeline.http.open_url is stubbed to serve them and a permissive robots.txt",
+   "steps": [
+    "commit",
+    "push",
+    "gitleaks",
+    "branch_tracking",
+    "unlock"
+   ],
+   "record": "validation/accuracy/e197/dry_run.json"
+  },
+  "G-G": {
+   "review_record": "validation/reviews/<commit>.json",
+   "required": true,
+   "note": "the unlock's scoring_commit must have validation/reviews/<scoring_commit>.json, written by the coordinator after an independent review with the verdict 'cleared for scoring'"
+  }
+ }
+}
