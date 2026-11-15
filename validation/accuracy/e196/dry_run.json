@@ -1,16 +1,16 @@
 {
  "experiment": "E-196",
- "decision": "D-418, D-419",
+ "decision": "D-418, D-419, D-420",
  "result": "pass",
- "commit": "436df1f9d43c73deedfe9bc50ad9bc16778f2b2a",
- "ran_utc": "2026-11-15T09:19:54+00:00",
- "what": "pipeline/spokane_score.py dry-run: the scoring path in a sparse throwaway clone without the sealed paths, with a bare remote, f5/spokane tracking origin/f5/spokane (guard G-F); the real score refuses at its preflight; the stub run stops after the start marker and is resumed",
- "registration_draft_sha256": "c697c9bb3221b42b917b2e2a23ec30bf01245a5c29e09a4db21da96ce9f55a0b",
- "synthetic_sha256": "6afb444169cd7f452d096a26b310c3379dc6a12b3cb46698143e971faad0358c",
+ "commit": "80f33ad4753b2f9ef70654d13304beea2118e7b4",
+ "ran_utc": "2026-11-15T10:01:52+00:00",
+ "what": "pipeline/spokane_score.py dry-run: the scoring path in a sparse throwaway clone without the sealed paths, with a bare remote, f5/spokane tracking origin/f5/spokane (guard G-F); the real score refuses at its preflight; a cached download refuses before the marker; score --stop-after-marker then score --resume, with a gate refusal before the try in between",
+ "registration_draft_sha256": "f5e024e1664c76ee6b78197e1318b4b25ce64259ba2a8a83ea00c0b8915e23fd",
+ "synthetic_sha256": "29686793d1dd1f760c0e02e6b56380f3fb4e849b1aafa975ac061fcece4d8c05",
  "code_sha256": {
-  "pipeline/spokane_score.py": "18f0c1a52156f8257c0e09e9a4d2a65d5088776f197d700a2a57ca7f4403dfc2",
+  "pipeline/spokane_score.py": "f479916649b1173b0cb58a51cdbc4db0f8d293721443864237616b7531da57c5",
   "pipeline/retrocast_outcomes.py": "3475ef7ca224696ad53cb071cd848ef0fb15254316f2b9ad19e6097adf5317ce",
-  "pipeline/retrocast.py": "80eada5f2584305aac25cb6e1ce95bcdb3ae301b4af4dadcec9b7a2070d1ee8b",
+  "pipeline/retrocast.py": "c9ef821616aec5509c6ba46b188600a3beb666e4ac77faea04f4fa082773201f",
   "pipeline/scoring_unlock.py": "61b79aa13f4f52d1715eb0482fa0169531cc58c520b9f5072d90ebd005f145c4"
  },
  "dummy_result": {
@@ -65,12 +65,17 @@
   {
    "step": "the real score refuses at its preflight in the sparse clone (guard files absent; nothing read, nothing written)",
    "ok": true,
-   "detail": "ation/locked_test_set.json is not in place: the forecast path reads it, and without it a guard would read as empty; refusing\n  validation/sealed_county_years.json is not in place: the forecast path reads it, and without it a guard would read as empty; refusing\n  validation/retrocasts/fresh_cases.json is not in place: the forecast path reads it, and without it a guard would read as empty; refusing\n"
+   "detail": "t it a guard would read as empty; refusing\n  validation/retrocasts/fresh_cases.json is not in place: the forecast path reads it, and without it a guard would read as empty; refusing\n  installed packages differ from package-lock.json: node_modules/@types/node: installed 26.6.5, locked 26.6.6\n  installed packages differ from package-lock.json: node_modules/hyparquet: installed 1.31.4, locked 1.32.0\n"
   },
   {
-   "step": "stub score: the start marker (forecast record and refit files) commits through the hooks and pushes, then the run stops",
+   "step": "a download record reused from the cache refuses before the start marker; nothing written, tree clean",
    "ok": true,
-   "detail": "e196 score: stopped after the start marker (dry run rehearsal of the resume path)\n"
+   "detail": "e196 score: refused before the start marker (nothing read, case unspent):\n  https://www2.census.gov/synthetic/1.txt: reused from the cache, not downloaded in this run; refusing (D-420)\n"
+  },
+  {
+   "step": "step 1 of 2, score --stop-after-marker: the forecast record and refit files commit through the hooks and push; nothing read; tree clean",
+   "ok": true,
+   "detail": "E-196: stopped after the start marker (nothing read). Email Paul the forecast record's SHA-256 ca5034d42a82d03926f631e41dc1d544419ac7f8e692ebb67a681b65887f4c15 (validation/accuracy/e196/forecast.json); then run `score --resume`.\n"
   },
   {
    "step": "a fresh score is refused once the marker exists",
@@ -78,7 +83,12 @@
    "detail": "e196 score: refused:\n  validation/accuracy/e196/forecast.json exists or existed: E-196 is scored once and never again (a committed forecast with no result resumes with `score --resume`)\n"
   },
   {
-   "step": "resume: the outcome through the D-418 loader (its gate re-checked), the result commits through the hooks and pushes",
+   "step": "the outcome gate refuses before the try (an untracked file after the marker): no result written, nothing read, still resumable",
+   "ok": true,
+   "detail": "e196 score: refused before any outcome read; no result written; the case stays resumable (score --resume):\n  the tree is not clean (modified, staged or untracked files)\n"
+  },
+  {
+   "step": "step 2 of 2, score --resume: the outcome through the D-418 loader (its gate re-checked), the result commits through the hooks and pushes",
    "ok": true,
    "detail": "E-196 FAIL (stub)\n"
   },
@@ -90,7 +100,7 @@
   {
    "step": "start marker and result on origin/f5/spokane, the marker first; nothing on main or phase3/cross-validation",
    "ok": true,
-   "detail": "E-196 scored once (stub): FAIL (D-418)\nE-196 start marker: the freeze-5 forecast of spokane_boca_2022, pushed before any outcome is read (scored once, D-418)\nE-196 dry run: review record and scoring unlock\nE-196 dry run: registration copy\nD-419: E-196 dry run opens with the uncommitted-registration "
+   "detail": "E-196 scored once (stub): FAIL (D-418)\nE-196 start marker: the freeze-5 forecast of spokane_boca_2022, pushed before any outcome is read (scored once, D-418)\nE-196 dry run: review record and scoring unlock\nE-196 dry run: registration copy\nD-420: E-196 second-review fixes in the scorer (the new G-F d"
   },
   {
    "step": "a second run and a second resume are refused (scored once)",
