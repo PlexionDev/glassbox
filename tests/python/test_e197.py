@@ -268,6 +268,7 @@ def test_power_cutoffs_match_the_registered_bootstrap():
     assert all(got[k] == "consistent" for k in range(33, 43))
 
 
-def test_resume_refuses_without_a_marker(tmp_path):
+def test_resume_refuses_without_a_marker(tmp_path, monkeypatch):
+    monkeypatch.setenv("GLASSBOX_ARCHIVE", "1")  # recorded, so teardown restores what archive_off() changes
     with pytest.raises(SystemExit):
         S.resume(ROOT, "score", None)
