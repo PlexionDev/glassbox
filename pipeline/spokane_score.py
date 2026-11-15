@@ -305,15 +305,17 @@ def provenance_downloads(data: Path) -> list[dict]:
     return [f for src in prov.get("sources", []) for f in (src.get("files") or [])]
 
 
-def installed_lock_problems(root: Path) -> list[str]:
-    """D-420: the installed JavaScript packages (node_modules/.package-lock.json) are the ones package-lock.json pins:
-    every installed package at its locked version, and every locked package that is not optional installed."""
-    lock, inst = _read(root, "package-lock.json").get("packages") or {}, _read(root, "node_modules/.package-lock.json").get("packages") or {}
+def installed_lock_problems(root: Path, folder: str = "") -> list[str]:
+    """D-420, D-423: the installed JavaScript packages (<folder>node_modules/.package-lock.json) are the ones
+    <folder>package-lock.json pins: every installed package at its locked version, and every locked package that is not
+    optional installed. Checked for the repository root and for app/."""
+    lock = _read(root, f"{folder}package-lock.json").get("packages") or {}
+    inst = _read(root, f"{folder}node_modules/.package-lock.json").get("packages") or {}
     if not lock or not inst:
-        return ["package-lock.json or node_modules/.package-lock.json is missing"]
-    out = [f"{k}: installed {v.get('version')}, locked {(lock.get(k) or {}).get('version')}"
+        return [f"{folder}package-lock.json or {folder}node_modules/.package-lock.json is missing"]
+    out = [f"{folder}{k}: installed {v.get('version')}, locked {(lock.get(k) or {}).get('version')}"
            for k, v in sorted(inst.items()) if k.startswith("node_modules/") and v.get("version") != (lock.get(k) or {}).get("version")]
-    out += [f"{k}: locked {v.get('version')}, not installed" for k, v in sorted(lock.items())
+    out += [f"{folder}{k}: locked {v.get('version')}, not installed" for k, v in sorted(lock.items())
             if k.startswith("node_modules/") and not v.get("optional") and k not in inst]
     return out
 
@@ -322,7 +324,7 @@ def environment(root: Path) -> dict:
     """D-420: the Node and Python versions the forecast ran on, and the installed-package check."""
     node = subprocess.run(["node", "--version"], cwd=root, capture_output=True, text=True).stdout.strip()
     nvmrc = (root / ".nvmrc").read_text().strip() if (root / ".nvmrc").is_file() else ""
-    return {"node": node, "python": sys.version.split()[0], "nvmrc": nvmrc, "installed_packages_problems": installed_lock_problems(root)}
+    return {"node": node, "python": sys.version.split()[0], "nvmrc": nvmrc, "installed_packages_problems": installed_lock_problems(root) + installed_lock_problems(root, "app/")}
 
 
 def environment_problems(env: dict) -> list[str]:
