@@ -818,7 +818,8 @@ def dry_run(root: Path = ROOT, keep: bool = False) -> dict:
                                         f"    if git cat-file -e \"$ls:{STARTED}\" 2>/dev/null; then exit 1; fi\n"
                                         "  done || { echo 'dry run: marker push blocked' >&2; exit 1; }\n"
                                         "fi\n"
-                                        f"printf '%s\\n' \"$input\" | exec sh '{c2}/.githooks/pre-push' \"$@\"\n")
+                                        f"if [ -n \"$input\" ]; then printf '%s\\n' \"$input\" | exec sh '{c2}/.githooks/pre-push' \"$@\"; "
+                                        f"else exec sh '{c2}/.githooks/pre-push' \"$@\" < /dev/null; fi\n")
         (hooks / "pre-push").chmod(0o755)
         _git(c2, "config", "core.hooksPath", str(hooks), check=True)
         flag.write_text("block\n")
