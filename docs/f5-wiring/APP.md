@@ -35,7 +35,7 @@ The lens bundle covers every stored lever run (265 at freeze-5), so a plain file
 
 ## Lever settings (D-411)
 
-The workspace shows the stored lever run the user's levers resolve to in the funnel and the lenses too, at the state, counties and districts: the setting key is `app/lib/levers.ts` `f5SettingKey` (the run id, or `<run>__detached` for an all-types ADU run shown on its detached benchmark), the funnel index lists each key with its `lever_run` and `run_id`, and the lens bundle holds the same keys. A picked municipality reads official settings and says so in one line (`MUNI_OFFICIAL_NOTE`). How the funnel builds each setting and checks it against the run: `docs/f5-wiring/UF.md`, Lever settings.
+The workspace shows the stored lever run the user's levers resolve to in the funnel and the lenses too, at the state, counties and districts: the setting key is `app/lib/levers.ts` `f5SettingKey` (the run id, or `<run>__detached` for an all-types ADU run shown on its detached benchmark), the funnel index lists each key with its `lever_run` and `run_id`, and the lens bundle holds the same keys. Since D-413 every setting the workspace can show is stored, the levers that move reach, homes per lot or transit stops included. A picked municipality reads official settings and says so in one line (`MUNI_OFFICIAL_NOTE`). How the funnel builds each setting and checks it against the run: `docs/f5-wiring/UF.md`, Lever settings.
 
 ## What the app shows for every area
 

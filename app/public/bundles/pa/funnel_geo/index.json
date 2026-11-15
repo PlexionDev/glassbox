@@ -51,9 +51,45 @@
    "lever_run": "official_sb1346",
    "run_id": "0e3f94c740e2"
   },
+  "mm_u2_required": {
+   "lever_run": "mm_u2_required",
+   "run_id": "7d8e328df310"
+  },
+  "mm_u3_required": {
+   "lever_run": "mm_u3_required",
+   "run_id": "0cadac836b6b"
+  },
+  "mm_u4_required": {
+   "lever_run": "mm_u4_required",
+   "run_id": "644a9ada4c5a"
+  },
+  "mm_u5_required": {
+   "lever_run": "mm_u5_required",
+   "run_id": "0ac3fbed3d9e"
+  },
+  "mm_u2_market": {
+   "lever_run": "mm_u2_market",
+   "run_id": "11b557c5b1e2"
+  },
+  "mm_u3_market": {
+   "lever_run": "mm_u3_market",
+   "run_id": "4f4d04f4f42a"
+  },
+  "mm_u5_market": {
+   "lever_run": "mm_u5_market",
+   "run_id": "bd37cfde2c5a"
+  },
   "mm_u6_market": {
    "lever_run": "mm_u6_market",
    "run_id": "96e2534442c2"
+  },
+  "tod_r25": {
+   "lever_run": "tod_r25",
+   "run_id": "61fb90eb580e"
+  },
+  "tod_r75": {
+   "lever_run": "tod_r75",
+   "run_id": "95945f7c5fc6"
   },
   "adu_min_400": {
    "lever_run": "adu_min_400",
@@ -86,6 +122,14 @@
   "adu_reach_out_noclock__detached": {
    "lever_run": "adu_reach_out_noclock",
    "run_id": "7f8ecad85f4d"
+  },
+  "tod_r35": {
+   "lever_run": "tod_r35",
+   "run_id": "2badf2b253cb"
+  },
+  "tod_r65": {
+   "lever_run": "tod_r65",
+   "run_id": "726347e19dba"
   },
   "adu_min_500": {
    "lever_run": "adu_min_500",
@@ -314,6 +358,378 @@
   "f5_local_review_0p08_hb2185": {
    "lever_run": "f5_local_review_0p08_hb2185",
    "run_id": "75891e5ec5d8"
+  },
+  "f5_reach_5000_current": {
+   "lever_run": "f5_reach_5000_current",
+   "run_id": "1fc976028353"
+  },
+  "f5_reach_10000_current": {
+   "lever_run": "f5_reach_10000_current",
+   "run_id": "1b2465684759"
+  },
+  "f5_reach_20000_current": {
+   "lever_run": "f5_reach_20000_current",
+   "run_id": "08479cc5b980"
+  },
+  "f5_reach_5000_hb2186": {
+   "lever_run": "f5_reach_5000_hb2186",
+   "run_id": "b2571c896692"
+  },
+  "f5_reach_5000_hb2186__detached": {
+   "lever_run": "f5_reach_5000_hb2186",
+   "run_id": "b2571c896692"
+  },
+  "f5_reach_10000_hb2186": {
+   "lever_run": "f5_reach_10000_hb2186",
+   "run_id": "82f6e9b7808e"
+  },
+  "f5_reach_10000_hb2186__detached": {
+   "lever_run": "f5_reach_10000_hb2186",
+   "run_id": "82f6e9b7808e"
+  },
+  "f5_reach_20000_hb2186": {
+   "lever_run": "f5_reach_20000_hb2186",
+   "run_id": "c47b0db2594d"
+  },
+  "f5_reach_20000_hb2186__detached": {
+   "lever_run": "f5_reach_20000_hb2186",
+   "run_id": "c47b0db2594d"
+  },
+  "f5_reach_5000_sb1346": {
+   "lever_run": "f5_reach_5000_sb1346",
+   "run_id": "889662561927"
+  },
+  "f5_reach_5000_sb1346__detached": {
+   "lever_run": "f5_reach_5000_sb1346",
+   "run_id": "889662561927"
+  },
+  "f5_reach_10000_sb1346": {
+   "lever_run": "f5_reach_10000_sb1346",
+   "run_id": "e16b5e44fc7f"
+  },
+  "f5_reach_10000_sb1346__detached": {
+   "lever_run": "f5_reach_10000_sb1346",
+   "run_id": "e16b5e44fc7f"
+  },
+  "f5_reach_20000_sb1346": {
+   "lever_run": "f5_reach_20000_sb1346",
+   "run_id": "adffa38bac26"
+  },
+  "f5_reach_20000_sb1346__detached": {
+   "lever_run": "f5_reach_20000_sb1346",
+   "run_id": "adffa38bac26"
+  },
+  "f5_reach_5000_hb2185": {
+   "lever_run": "f5_reach_5000_hb2185",
+   "run_id": "fc1b215c00f3"
+  },
+  "f5_reach_10000_hb2185": {
+   "lever_run": "f5_reach_10000_hb2185",
+   "run_id": "6fdb8824a399"
+  },
+  "f5_reach_20000_hb2185": {
+   "lever_run": "f5_reach_20000_hb2185",
+   "run_id": "3d96e4beef4f"
+  },
+  "f5_reach_statewide_hb2185": {
+   "lever_run": "f5_reach_statewide_hb2185",
+   "run_id": "c997c8bae8df"
+  },
+  "f5_tod_stops_rail": {
+   "lever_run": "f5_tod_stops_rail",
+   "run_id": "b8e508b30f5b"
+  },
+  "f5_tod_stops_10": {
+   "lever_run": "f5_tod_stops_10",
+   "run_id": "1e1b4d171c44"
+  },
+  "f5_tod_stops_20": {
+   "lever_run": "f5_tod_stops_20",
+   "run_id": "142ff387ac69"
+  },
+  "f5_tod_stops_30": {
+   "lever_run": "f5_tod_stops_30",
+   "run_id": "b94ad2fd9b16"
+  },
+  "f5_opt_no_floor_0p125_s1_current": {
+   "lever_run": "f5_opt_no_floor_0p125_s1_current",
+   "run_id": "60437b3ac844"
+  },
+  "f5_opt_no_floor_0p25_s1_current": {
+   "lever_run": "f5_opt_no_floor_0p25_s1_current",
+   "run_id": "2c2b25d9d575"
+  },
+  "f5_opt_no_floor_0p375_s1_current": {
+   "lever_run": "f5_opt_no_floor_0p375_s1_current",
+   "run_id": "fa52ad88e111"
+  },
+  "f5_opt_no_floor_0p5_s1_current": {
+   "lever_run": "f5_opt_no_floor_0p5_s1_current",
+   "run_id": "4db6a827cbbf"
+  },
+  "f5_opt_no_floor_0p7_s1_current": {
+   "lever_run": "f5_opt_no_floor_0p7_s1_current",
+   "run_id": "a2bb5cb0eb34"
+  },
+  "f5_opt_floor_0p125_s1_current": {
+   "lever_run": "f5_opt_floor_0p125_s1_current",
+   "run_id": "9cae27b588c7"
+  },
+  "f5_opt_floor_0p25_s1_current": {
+   "lever_run": "f5_opt_floor_0p25_s1_current",
+   "run_id": "a2d6afd977e0"
+  },
+  "f5_opt_floor_0p375_s1_current": {
+   "lever_run": "f5_opt_floor_0p375_s1_current",
+   "run_id": "c36ce0de95bb"
+  },
+  "f5_opt_floor_0p5_s1_current": {
+   "lever_run": "f5_opt_floor_0p5_s1_current",
+   "run_id": "4e5029b80efa"
+  },
+  "f5_opt_floor_0p7_s1_current": {
+   "lever_run": "f5_opt_floor_0p7_s1_current",
+   "run_id": "3d45629bc1dd"
+  },
+  "f5_opt_no_floor_0p125_s1_hb2186": {
+   "lever_run": "f5_opt_no_floor_0p125_s1_hb2186",
+   "run_id": "af08c5e6cb00"
+  },
+  "f5_opt_no_floor_0p125_s1_hb2186__detached": {
+   "lever_run": "f5_opt_no_floor_0p125_s1_hb2186",
+   "run_id": "af08c5e6cb00"
+  },
+  "f5_opt_no_floor_0p25_s1_hb2186": {
+   "lever_run": "f5_opt_no_floor_0p25_s1_hb2186",
+   "run_id": "65e9925bc3d5"
+  },
+  "f5_opt_no_floor_0p25_s1_hb2186__detached": {
+   "lever_run": "f5_opt_no_floor_0p25_s1_hb2186",
+   "run_id": "65e9925bc3d5"
+  },
+  "f5_opt_no_floor_0p375_s1_hb2186": {
+   "lever_run": "f5_opt_no_floor_0p375_s1_hb2186",
+   "run_id": "a9cfd405ce23"
+  },
+  "f5_opt_no_floor_0p375_s1_hb2186__detached": {
+   "lever_run": "f5_opt_no_floor_0p375_s1_hb2186",
+   "run_id": "a9cfd405ce23"
+  },
+  "f5_opt_no_floor_0p5_s1_hb2186": {
+   "lever_run": "f5_opt_no_floor_0p5_s1_hb2186",
+   "run_id": "723153a5d164"
+  },
+  "f5_opt_no_floor_0p5_s1_hb2186__detached": {
+   "lever_run": "f5_opt_no_floor_0p5_s1_hb2186",
+   "run_id": "723153a5d164"
+  },
+  "f5_opt_no_floor_0p7_s1_hb2186": {
+   "lever_run": "f5_opt_no_floor_0p7_s1_hb2186",
+   "run_id": "dd014c078500"
+  },
+  "f5_opt_no_floor_0p7_s1_hb2186__detached": {
+   "lever_run": "f5_opt_no_floor_0p7_s1_hb2186",
+   "run_id": "dd014c078500"
+  },
+  "f5_opt_floor_0p125_s1_hb2186": {
+   "lever_run": "f5_opt_floor_0p125_s1_hb2186",
+   "run_id": "c96df422249e"
+  },
+  "f5_opt_floor_0p125_s1_hb2186__detached": {
+   "lever_run": "f5_opt_floor_0p125_s1_hb2186",
+   "run_id": "c96df422249e"
+  },
+  "f5_opt_floor_0p25_s1_hb2186": {
+   "lever_run": "f5_opt_floor_0p25_s1_hb2186",
+   "run_id": "4030f87d6670"
+  },
+  "f5_opt_floor_0p25_s1_hb2186__detached": {
+   "lever_run": "f5_opt_floor_0p25_s1_hb2186",
+   "run_id": "4030f87d6670"
+  },
+  "f5_opt_floor_0p375_s1_hb2186": {
+   "lever_run": "f5_opt_floor_0p375_s1_hb2186",
+   "run_id": "b2e6c5264f6d"
+  },
+  "f5_opt_floor_0p375_s1_hb2186__detached": {
+   "lever_run": "f5_opt_floor_0p375_s1_hb2186",
+   "run_id": "b2e6c5264f6d"
+  },
+  "f5_opt_floor_0p5_s1_hb2186": {
+   "lever_run": "f5_opt_floor_0p5_s1_hb2186",
+   "run_id": "bd0a9a6e01c2"
+  },
+  "f5_opt_floor_0p5_s1_hb2186__detached": {
+   "lever_run": "f5_opt_floor_0p5_s1_hb2186",
+   "run_id": "bd0a9a6e01c2"
+  },
+  "f5_opt_floor_0p7_s1_hb2186": {
+   "lever_run": "f5_opt_floor_0p7_s1_hb2186",
+   "run_id": "c12fb8806f85"
+  },
+  "f5_opt_floor_0p7_s1_hb2186__detached": {
+   "lever_run": "f5_opt_floor_0p7_s1_hb2186",
+   "run_id": "c12fb8806f85"
+  },
+  "f5_opt_no_floor_0p125_s1_sb1346": {
+   "lever_run": "f5_opt_no_floor_0p125_s1_sb1346",
+   "run_id": "b5365576f984"
+  },
+  "f5_opt_no_floor_0p125_s1_sb1346__detached": {
+   "lever_run": "f5_opt_no_floor_0p125_s1_sb1346",
+   "run_id": "b5365576f984"
+  },
+  "f5_opt_no_floor_0p25_s1_sb1346": {
+   "lever_run": "f5_opt_no_floor_0p25_s1_sb1346",
+   "run_id": "8f634a281564"
+  },
+  "f5_opt_no_floor_0p25_s1_sb1346__detached": {
+   "lever_run": "f5_opt_no_floor_0p25_s1_sb1346",
+   "run_id": "8f634a281564"
+  },
+  "f5_opt_no_floor_0p375_s1_sb1346": {
+   "lever_run": "f5_opt_no_floor_0p375_s1_sb1346",
+   "run_id": "a22d1098eca8"
+  },
+  "f5_opt_no_floor_0p375_s1_sb1346__detached": {
+   "lever_run": "f5_opt_no_floor_0p375_s1_sb1346",
+   "run_id": "a22d1098eca8"
+  },
+  "f5_opt_no_floor_0p5_s1_sb1346": {
+   "lever_run": "f5_opt_no_floor_0p5_s1_sb1346",
+   "run_id": "c47a7bc06141"
+  },
+  "f5_opt_no_floor_0p5_s1_sb1346__detached": {
+   "lever_run": "f5_opt_no_floor_0p5_s1_sb1346",
+   "run_id": "c47a7bc06141"
+  },
+  "f5_opt_no_floor_0p7_s1_sb1346": {
+   "lever_run": "f5_opt_no_floor_0p7_s1_sb1346",
+   "run_id": "cb833f4037ac"
+  },
+  "f5_opt_no_floor_0p7_s1_sb1346__detached": {
+   "lever_run": "f5_opt_no_floor_0p7_s1_sb1346",
+   "run_id": "cb833f4037ac"
+  },
+  "f5_opt_floor_0p125_s1_sb1346": {
+   "lever_run": "f5_opt_floor_0p125_s1_sb1346",
+   "run_id": "7980ded0f5cb"
+  },
+  "f5_opt_floor_0p125_s1_sb1346__detached": {
+   "lever_run": "f5_opt_floor_0p125_s1_sb1346",
+   "run_id": "7980ded0f5cb"
+  },
+  "f5_opt_floor_0p25_s1_sb1346": {
+   "lever_run": "f5_opt_floor_0p25_s1_sb1346",
+   "run_id": "f162944620e8"
+  },
+  "f5_opt_floor_0p25_s1_sb1346__detached": {
+   "lever_run": "f5_opt_floor_0p25_s1_sb1346",
+   "run_id": "f162944620e8"
+  },
+  "f5_opt_floor_0p375_s1_sb1346": {
+   "lever_run": "f5_opt_floor_0p375_s1_sb1346",
+   "run_id": "ce7f02fba5a6"
+  },
+  "f5_opt_floor_0p375_s1_sb1346__detached": {
+   "lever_run": "f5_opt_floor_0p375_s1_sb1346",
+   "run_id": "ce7f02fba5a6"
+  },
+  "f5_opt_floor_0p5_s1_sb1346": {
+   "lever_run": "f5_opt_floor_0p5_s1_sb1346",
+   "run_id": "5a79a4b9cdbd"
+  },
+  "f5_opt_floor_0p5_s1_sb1346__detached": {
+   "lever_run": "f5_opt_floor_0p5_s1_sb1346",
+   "run_id": "5a79a4b9cdbd"
+  },
+  "f5_opt_floor_0p7_s1_sb1346": {
+   "lever_run": "f5_opt_floor_0p7_s1_sb1346",
+   "run_id": "bb7a3d6ef56a"
+  },
+  "f5_opt_floor_0p7_s1_sb1346__detached": {
+   "lever_run": "f5_opt_floor_0p7_s1_sb1346",
+   "run_id": "bb7a3d6ef56a"
+  },
+  "f5_opt_no_floor_0p125_s1_hb2185": {
+   "lever_run": "f5_opt_no_floor_0p125_s1_hb2185",
+   "run_id": "404a6f31a423"
+  },
+  "f5_opt_no_floor_0p25_s1_hb2185": {
+   "lever_run": "f5_opt_no_floor_0p25_s1_hb2185",
+   "run_id": "47580fa746c0"
+  },
+  "f5_opt_no_floor_0p375_s1_hb2185": {
+   "lever_run": "f5_opt_no_floor_0p375_s1_hb2185",
+   "run_id": "9f321a397e82"
+  },
+  "f5_opt_no_floor_0p5_s1_hb2185": {
+   "lever_run": "f5_opt_no_floor_0p5_s1_hb2185",
+   "run_id": "03a9b94638c4"
+  },
+  "f5_opt_no_floor_0p7_s1_hb2185": {
+   "lever_run": "f5_opt_no_floor_0p7_s1_hb2185",
+   "run_id": "34ff767f5903"
+  },
+  "f5_opt_floor_0p125_s1_hb2185": {
+   "lever_run": "f5_opt_floor_0p125_s1_hb2185",
+   "run_id": "93bfd9189bbd"
+  },
+  "f5_opt_floor_0p25_s1_hb2185": {
+   "lever_run": "f5_opt_floor_0p25_s1_hb2185",
+   "run_id": "0d220d9bbaed"
+  },
+  "f5_opt_floor_0p375_s1_hb2185": {
+   "lever_run": "f5_opt_floor_0p375_s1_hb2185",
+   "run_id": "b51c2899d37a"
+  },
+  "f5_opt_floor_0p5_s1_hb2185": {
+   "lever_run": "f5_opt_floor_0p5_s1_hb2185",
+   "run_id": "b466da8fe45b"
+  },
+  "f5_opt_floor_0p7_s1_hb2185": {
+   "lever_run": "f5_opt_floor_0p7_s1_hb2185",
+   "run_id": "34a967700288"
+  },
+  "f5_opt_no_floor_0p125_s1_hb2185sw": {
+   "lever_run": "f5_opt_no_floor_0p125_s1_hb2185sw",
+   "run_id": "b02d558b4125"
+  },
+  "f5_opt_no_floor_0p25_s1_hb2185sw": {
+   "lever_run": "f5_opt_no_floor_0p25_s1_hb2185sw",
+   "run_id": "11e51ae2760a"
+  },
+  "f5_opt_no_floor_0p375_s1_hb2185sw": {
+   "lever_run": "f5_opt_no_floor_0p375_s1_hb2185sw",
+   "run_id": "ad0e53b865cf"
+  },
+  "f5_opt_no_floor_0p5_s1_hb2185sw": {
+   "lever_run": "f5_opt_no_floor_0p5_s1_hb2185sw",
+   "run_id": "2fc8faf14c8b"
+  },
+  "f5_opt_no_floor_0p7_s1_hb2185sw": {
+   "lever_run": "f5_opt_no_floor_0p7_s1_hb2185sw",
+   "run_id": "4aaf1a5738cc"
+  },
+  "f5_opt_floor_0p125_s1_hb2185sw": {
+   "lever_run": "f5_opt_floor_0p125_s1_hb2185sw",
+   "run_id": "95d69db7d9ca"
+  },
+  "f5_opt_floor_0p25_s1_hb2185sw": {
+   "lever_run": "f5_opt_floor_0p25_s1_hb2185sw",
+   "run_id": "fdb3ba91e1fb"
+  },
+  "f5_opt_floor_0p375_s1_hb2185sw": {
+   "lever_run": "f5_opt_floor_0p375_s1_hb2185sw",
+   "run_id": "09399d571d1b"
+  },
+  "f5_opt_floor_0p5_s1_hb2185sw": {
+   "lever_run": "f5_opt_floor_0p5_s1_hb2185sw",
+   "run_id": "eaf43a4a0de4"
+  },
+  "f5_opt_floor_0p7_s1_hb2185sw": {
+   "lever_run": "f5_opt_floor_0p7_s1_hb2185sw",
+   "run_id": "4f576f96fa92"
   },
   "f5_hearing_0p6_sb1346_detached": {
    "lever_run": "f5_hearing_0p6_sb1346_detached",

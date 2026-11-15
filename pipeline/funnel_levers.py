@@ -1,4 +1,4 @@
-"""The funnel at every stored lever setting the workspace shows (D-411; docs/f5-wiring/UF.md, APP.md).
+"""The funnel at every stored lever setting the workspace shows (D-411, D-413; docs/f5-wiring/UF.md, APP.md).
 
 What:   For each funnel policy and each stored lever run the app resolves it to (outputs/funnel_geo/lever_plan.json, from
         app/scripts/funnel-lever-plan.ts, which asks the app's own resolver), Unlocked and Fits are computed with
@@ -17,20 +17,35 @@ What:   For each funnel policy and each stored lever run the app resolves it to 
              times the setback factor model/src/lotFit.ts gives, capped at 1, to the dump's five decimals).
           B  Philadelphia and Pittsburgh covered or not (adu_reach): the bill reads the other ADU bill's reach rows;
              checked: the municipalities that reading leaves out are the places the run excludes.
+          C  (phase 2, D-413) levers that move reach, homes per lot or stops, each laid over the funnel's inputs as the
+             run reads them and checked against what the run records and against the model's own code
+             (tools/f5_lever_reach.ts calls model/src/exclusions.ts as cli/run.ts does):
+             - a population threshold, or HB 2185 in every municipality: the county parts the run leaves out
+               (reachExclusions gives the same list); HB 2185 off its tiers at the run's homes per lot;
+             - an opt-out: the municipalities the run's seeded choice took (optOutExclusions with the run's stream
+               gives the same list and share) keep the floor share of the reform; on HB 2185's tiers each tier's
+               excluded county parts equal the funnel's;
+             - every exclusion together: each county's share of single-family lots reached equals the run's record;
+             - missing-middle homes per lot: the run's (lot fit at 5 homes added to the lot-fit table);
+             - the transit radius and stops: model/src/tod.ts stationAreas at the run's radius and bus table; each
+               county's station-area homes equal the run's.
         Likely built, every run: the county five-year draws from the run's own dump, checked against the lever file's
         county cites (P10, P50, P90 within one home: the dump stores Float32).
 Inputs: outputs/funnel_geo/lever_plan.json; outputs/levers/<run>/ (run_42.json, eligibility_42.json,
         scenario_draws_42/); app/public/bundles/pa/levers.json and levers_blocks/; the funnel_geo inputs.
 Output: outputs/funnel_geo/plain/ (the area files, plain), outputs/funnel_geo/lever_checks.json; then
         node app/scripts/pack-funnel.ts writes app/public/bundles/pa/funnel_geo/.
-Usage:  uv run --frozen python -m pipeline.funnel_levers [--phase 1]
+Usage:  uv run --frozen python -m pipeline.funnel_levers [--phase 1|2] [--jobs N] (each setting in a spawned worker)
 """
 
 from __future__ import annotations
 
 import argparse
+import multiprocessing as mp
+from concurrent.futures import ProcessPoolExecutor
 import array
 import copy
+import csv
 import json
 import os
 import subprocess
@@ -202,6 +217,12 @@ FUNNEL_BILLS = {"hb2186": "HB 2186", "sb1346": "SB 1346", "hb2185": "HB 2185", "
 TOD_BUS = {"rail": None, "10": "frequent_bus_stops_h10", "20": "frequent_bus_stops_h20", "30": "frequent_bus_stops_h30", "15": "frequent_bus_stops"}
 
 
+def county_totals() -> dict[str, float]:
+    """ACS single-family detached homes per county, the frozen table cli/run.ts reads for reach (D-381)."""
+    with (ROOT / "data/frozen/census_cousub_reach/cousub_reach_county_pa.csv").open() as f:
+        return {r["county"]: float(r["sf_detached"]) for r in csv.DictReader(f)}
+
+
 def model_reach(jobs: list[dict]) -> dict:
     """The reach each run makes, rebuilt with the model's own code (tools/f5_lever_reach.ts)."""
     if not jobs:
@@ -284,6 +305,23 @@ def group_c_overlay(b: fg.Base, run: str, info: dict, rebuilt: dict) -> tuple[fg
                 if sorted(parts) != funnel:
                     raise CheckFailed(f"{run}: tier {t}: the run leaves out {len(parts)} county parts, the funnel {len(funnel)}")
             checks["tiers"] = "each 602(d) tier's excluded county parts equal the funnel's"
+    # every exclusion the run makes, against the county reach it records: 1 less the left-out single-family homes
+    # (opted-out towns less their floor) over the county's, from the frozen census table the run reads
+    if ep.get("counties") and (rp or oo):
+        fac: dict[str, float] = {(p["place"] if isinstance(p, dict) else str(p).split(":")[0]): 0.0 for p in (ep.get("places") or [])}
+        for g in (rp or {}).get("excluded_county_subdivisions") or []:
+            fac[g[:2] + g[5:]] = 0.0
+        for m in (oo or {}).get("opted_out_municipalities") or []:
+            fac[m] = min(fac.get(m, 1.0), float(oo["floor_credit"]))
+        left: dict[str, float] = {}
+        for part in reach_muni.parts():
+            if part["muni"] in fac:
+                left[part["county"]] = left.get(part["county"], 0.0) + part["sf_detached"] * (1 - fac[part["muni"]])
+        totals = county_totals()
+        worst = max(abs(round(1 - left.get(c, 0.0) / totals[c], 4) - v["lots_reached"]) for c, v in ep["counties"].items())
+        if worst > 0:
+            raise CheckFailed(f"{run}: county reach differs from the run's recorded lots reached by up to {worst}")
+        checks["county_reach"] = f"the share of each county's single-family lots reached equals the run's record in all {len(ep['counties'])} counties it lists"
     b.reach = {**b.reach, "municipalities": rm}
     if "homes_per_lot" in s and "middle" in bills:
         b.lever_homes["middle"] = int(s["homes_per_lot"])
@@ -306,7 +344,8 @@ def group_c_overlay(b: fg.Base, run: str, info: dict, rebuilt: dict) -> tuple[fg
     return b, checks
 
 
-def build_ctx(base: fg.Base, key: str, info: dict, official_dump: dict, levers: dict, rebuilt: dict | None = None) -> tuple[LeverCtx, dict]:
+def build_ctx(base: fg.Base, key: str, info: dict, official_dump: dict, levers: dict, rebuilt: dict | None = None, compute: bool = True) -> tuple[LeverCtx, dict]:
+    """One setting: every check against its run, the run's overlay of the funnel's inputs, and (compute) its figures."""
     run = info["run"]
     s = info["settings"]
     settings = funnel_settings(s)
@@ -327,9 +366,30 @@ def build_ctx(base: fg.Base, key: str, info: dict, official_dump: dict, levers: 
         cites[policy] = (sc, blk)
     L = LeverCtx(key=key, run_name=run, scenarios={p: sc for p, (sc, _) in cites.items()}, bills=set(info["policies"]), settings=settings, base=b,
                  run_id=levers["runs"][run]["run_id"], cites=cites)
-    L.run = fg.compute(b, settings, "run", levels=("county", "house", "senate", "state"), likely=likely)
-    L.alt = fg.compute(b, settings, "alternative", levels=("county", "house", "senate", "state"))
+    if compute:
+        L.run = fg.compute(b, settings, "run", levels=("county", "house", "senate", "state"), likely=likely)
+        L.alt = fg.compute(b, settings, "alternative", levels=("county", "house", "senate", "state"))
     return L, checks
+
+
+# ------------------------------------------------------------------ workers (spawned, one Base each)
+
+_W: dict = {}
+
+
+def _init_worker() -> None:
+    _W["base"] = fg.Base()
+    _W["levers"] = load_levers()
+    _W["dump"] = dump(OFFICIAL_RUN)
+
+
+def _work(job: tuple[str, dict, dict]) -> tuple[str, dict | None, dict | None, dict | str]:
+    key, info, rebuilt = job
+    try:
+        L, checks = build_ctx(_W["base"], key, info, _W["dump"], _W["levers"], rebuilt)
+    except CheckFailed as e:
+        return key, None, None, str(e)
+    return key, L.run, L.alt, checks
 
 
 def reach_check(run: str, base: fg.Base, adu_reach: str) -> dict:
@@ -346,7 +406,8 @@ def reach_check(run: str, base: fg.Base, adu_reach: str) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", type=int, default=1)
+    ap.add_argument("--phase", type=int, default=2)
+    ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     a = ap.parse_args()
     if not PLAN.exists():
         raise SystemExit("funnel_levers: run node app/scripts/funnel-lever-plan.ts first")
@@ -357,16 +418,23 @@ def main() -> None:
     need = sorted({v["run"] for v in runs.values() if v["levers"] & GROUP_C})
     rebuilt = model_reach([reach_job(r, json.loads((LEVERS_DIR / r / "run_42.json").read_text())) for r in need])
     ctxs, record, failed = [], {}, {}
-    for i, (key, info) in enumerate(sorted(runs.items())):
-        try:
-            L, checks = build_ctx(base, key, info, official_dump, levers, rebuilt)
-        except CheckFailed as e:
-            failed[key] = str(e)
-            print("CHECK FAILED", e, flush=True)
-            continue
-        ctxs.append(L)
-        record[key] = {"run": info["run"], "policies": sorted(info["policies"]), "levers": sorted(info["levers"]), "scenarios": info["scenarios"], "run_id": L.run_id, "checks": checks}
-        print(f"{i + 1}/{len(runs)} {key}", flush=True)
+    jobs = [(key, info, {info["run"]: rebuilt[info["run"]]} if info["run"] in rebuilt else {}) for key, info in sorted(runs.items())]
+    # each setting computed in a spawned worker with its own Base; the parent lays the same overlay again (no compute)
+    # for the bundle writer, so every check also runs in the parent
+    with ProcessPoolExecutor(max_workers=a.jobs, mp_context=mp.get_context("spawn"), initializer=_init_worker) as ex:
+        for i, (key, res_run, res_alt, checks) in enumerate(ex.map(_work, jobs)):
+            info = runs[key]
+            if isinstance(checks, str):
+                failed[key] = checks
+                print("CHECK FAILED", checks, flush=True)
+                continue
+            L, checks2 = build_ctx(base, key, info, official_dump, levers, rebuilt, compute=False)
+            if checks2 != checks:
+                raise SystemExit(f"funnel_levers: {key}: the parent's checks differ from the worker's")
+            L.run, L.alt = res_run, res_alt
+            ctxs.append(L)
+            record[key] = {"run": info["run"], "policies": sorted(info["policies"]), "levers": sorted(info["levers"]), "scenarios": info["scenarios"], "run_id": L.run_id, "checks": checks}
+            print(f"{i + 1}/{len(runs)} {key}", flush=True)
     if failed:
         CHECKS.write_text(json.dumps({"built": record, "failed": failed, "later": later}, indent=1) + "\n")
         raise SystemExit(f"funnel_levers: {len(failed)} runs failed their checks; nothing written (see {CHECKS.relative_to(ROOT)})")
@@ -376,7 +444,7 @@ def main() -> None:
     alt = fg.compute(base, fg.OFFICIAL, "alternative")
     fg.write_bundle(base, run, alt, levers=ctxs, out_dir=PLAIN)
     CHECKS.write_text(json.dumps({"built": record, "failed": failed, "later": later}, indent=1) + "\n")
-    print(f"funnel_levers: {len(ctxs)} lever runs -> {PLAIN.relative_to(ROOT)}; {len(later)} plan rows left for phase 2")
+    print(f"funnel_levers: {len(ctxs)} lever settings -> {PLAIN.relative_to(ROOT)}; {len(later)} plan rows not built")
 
 
 if __name__ == "__main__":

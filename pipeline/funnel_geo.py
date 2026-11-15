@@ -1078,6 +1078,7 @@ def write_bundle(base: Base, run: dict, alt: dict, levers: list | None = None, o
     part = {p["geoid"]: p for p in base.parts}
     rm = base.reach["municipalities"]
     lb_above: list[str] = []
+    lb_above_lever: list[str] = []  # D-413: the same, for the stored lever settings (kind id bill setting)
     lot_run = json.loads((RUNS_DIR / "hb2186" / "run_42.json").read_text())
     lot_idx = {c["geoid"]: i for i, c in enumerate(lot_run["eligible_lots"]["counties"])}
     bill_runs = {b: json.loads((RUNS_DIR / BILL_ID[b] / "run_42.json").read_text())["run_id"] for b in BILLS}
@@ -1194,19 +1195,19 @@ def write_bundle(base: Base, run: dict, alt: dict, levers: list | None = None, o
             if r["likely_built"] != run_q:  # capped draw by draw (B5)
                 lbk["homes"] = r["likely_built"]
                 lbk["source"] += f"; capped at the homes that fit here draw by draw: the run's own figure is {run_q['p50']:,} (80% range {run_q['p10']:,} to {run_q['p90']:,}), because " + why
-                lb_above.append(f"{level} {aid} {b}")
+                (lb_above if L is None else lb_above_lever).append(f"{level} {aid} {b}" + ("" if L is None else f" {L.key}"))
         elif level == "municipality":
             cr = run["county"][aid[:5]][bill]
             if cr.get("likely_built_run") is not None and cr["likely_built"] != cr["likely_built_run"]:
                 lbk["source"] += "; its county's run figure is capped at the homes that fit, draw by draw, before sharing, because " + why
-                lb_above.append(f"{level} {aid} {b}")
+                (lb_above if L is None else lb_above_lever).append(f"{level} {aid} {b}" + ("" if L is None else f" {L.key}"))
         else:  # only the run's range exists here: capped quantile by quantile (B5)
             capped = {q: min(lbk["homes"][q], fit_h[q]) for q in ("p10", "p50", "p90")}
             if capped != lbk["homes"]:
                 run_q = lbk["homes"]
                 lbk["homes"] = capped
                 lbk["source"] += f"; capped at the homes that fit here: the run's own figure is {run_q['p50']:,} (80% range {run_q['p10']:,} to {run_q['p90']:,}), because " + why
-                lb_above.append(f"{level} {aid} {b}")
+                (lb_above if L is None else lb_above_lever).append(f"{level} {aid} {b}" + ("" if L is None else f" {L.key}"))
         out["likely_built"] = lbk
         if bill == "tod" and (tpl := tod_per_lot(level, aid, r)) is not None:
             out["homes_per_station_lot"] = tpl
@@ -1266,6 +1267,7 @@ def write_bundle(base: Base, run: dict, alt: dict, levers: list | None = None, o
         "bias": "Fits runs high where steps rest on judgment or proxy: flood is a share of land, historic review and protected land are judgment ranges, deed restrictions outside associations are not estimated, sewer capacity is not modelled, and every municipality is treated as zoned. The HB 2185 sewer share is taken over the block groups section 602(d) reaches (denser, older places, more often sewered); before the funnel's review revision it was the whole county's, which overstated the no-sewer share and so understated Fits; the 1990 fit itself is uncalibrated, direction unknown",
     }
     meta["likely_built_above_fits"] = lb_above
+    meta["likely_built_above_fits_lever_settings"] = lb_above_lever
     # freeze-5: the HB 2185 run's own county parts outside every 602(d) tier (its run file lists them) must be the
     # funnel's not-reached parts under the run reading, where Unlocked, Fits and Likely built are 0
     hb_run = json.loads((RUNS_DIR / "hb2185" / "run_42.json").read_text())

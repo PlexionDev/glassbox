@@ -3,8 +3,8 @@
 // House and Senate district: the resolver returns the run; the setting key the workspace passes (f5SettingKey) is in
 // the funnel index with that run and run id; the area's funnel block cites that run for its lots and Likely built; the
 // area's lens result anchors every run figure in that run; and f5Setting, with the area's files, picks that key.
-// A picked municipality reads official settings (coordinator ruling 4). STORED lists the settings the funnel holds; a
-// resolvable setting outside it shows official everywhere (never mixed).
+// A picked municipality reads official settings (coordinator ruling 4). Since phase 2 (D-413) every resolvable setting
+// is stored.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -56,6 +56,8 @@ test("every resolvable lever setting: figures, funnel and lenses read one stored
     }
   }
   assert.ok(stored > 50, `only ${stored} settings stored`);
+  // D-413 (phase 2): every setting the workspace can show is stored; none falls back to official
+  assert.equal(fallback, 0, `${fallback} resolvable settings are not stored in the funnel`);
   assert.ok(checked > stored * 300, `only ${checked} area checks`);
   console.log(`lever settings: ${stored} stored and checked at ${AREAS.length} areas (${checked} checks); ${fallback} shown official (not stored yet)`);
 });
