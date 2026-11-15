@@ -599,8 +599,6 @@ def dry_run(root: Path, registration: Path, keep: bool = False) -> dict:
                                                            ("branch", "-q", f"--set-upstream-to=origin/{DRY_BRANCH}", DRY_BRANCH)))
         step("sparse clone without the sealed paths; bare remote; f5/spokane tracks origin/f5/spokane", ok and not any((clone / r).exists() for r in SEALED_PATHS)
              and not _git(clone, "status", "--porcelain").stdout.strip())
-        pre = run("check")
-        step("before the registration exists, check refuses", pre.returncode != 0 and "does not exist" in pre.stdout + pre.stderr, pre.stdout + pre.stderr)
         reg = json.loads(registration.read_text())
         reg["guards"]["G-F"]["dry_run_commit"] = head
         reg["freeze"]["model_code_sha256"] = "SYNTHETIC"  # the stub run's hash; the real run must give the registered one
@@ -610,6 +608,9 @@ def dry_run(root: Path, registration: Path, keep: bool = False) -> dict:
         syn = synthetic()
         (clone / SYNTHETIC).parent.mkdir(parents=True, exist_ok=True)
         (clone / SYNTHETIC).write_text(json.dumps({**syn, "stop_after_marker": True}, indent=1) + "\n")
+        pre = run("check")
+        step("an uncommitted registration (the copy over the clone's committed one) is refused", pre.returncode != 0
+             and "not committed, or differs from HEAD" in pre.stdout + pre.stderr, pre.stdout + pre.stderr)
         _ai_log_row(clone, f"{EXPERIMENT} dry run: registration copy and synthetic inputs (throwaway clone; never in the repository)")
         c = commit([REGISTRATION, REGISTRATION_SHA, SYNTHETIC, "docs/AI-USE-LOG.md"], f"{EXPERIMENT} dry run: registration copy")
         step("commit through the hooks (Rules Gate with gitleaks and the R20 lint) in the sparse clone", c.returncode == 0, c.stdout + c.stderr)
