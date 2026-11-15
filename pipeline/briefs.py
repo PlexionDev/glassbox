@@ -2618,6 +2618,13 @@ def source_rels(spec: Spec) -> dict[str, str]:
     return rels
 
 
+def read_as_is(rel: str) -> bool:
+    """--extract: a source read as committed (bill files, validation records, the durability and reach files, both lens
+    files), not a full run in outputs/briefs/runs. D-422: the freeze-5 lens bundle file (LENS_F5, D-411) was missing here,
+    so the freeze regeneration stopped with KeyError '42' (its stem) at the briefs step."""
+    return rel.startswith(("bills/", "validation/")) or rel in (DUR, REACH, *LENS_DOCS.values(), *LENS_F5.values())
+
+
 def load_json(path: Path) -> dict:
     return json.loads(path.read_text())
 
@@ -2762,7 +2769,7 @@ def main() -> int:
     if args.extract:
         def load_full(name, rel):
             stem = Path(rel).stem
-            if rel.startswith(("bills/", "validation/")) or rel in (DUR, REACH, *LENS_DOCS.values()):
+            if read_as_is(rel):
                 return load_json(ROOT / rel)
             if stem == PINS:
                 return load_json(ROOT / FULL_RUNS / f"{PINS}.json")
@@ -2771,7 +2778,7 @@ def main() -> int:
         (ROOT / RUNS).mkdir(parents=True, exist_ok=True)
         extracts: dict[str, str] = {}
         for rel, src in used.items():
-            if rel.startswith(("bills/", "validation/")) or rel in (DUR, REACH, *LENS_DOCS.values()):
+            if read_as_is(rel):
                 continue
             stem = Path(rel).stem
             if stem == PINS:

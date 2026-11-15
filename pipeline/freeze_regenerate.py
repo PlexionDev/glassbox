@@ -6,7 +6,8 @@ What:   Refuses until the freeze tag exists (an annotated model-freeze-<n> tag o
           1. the brief runs (pipeline.brief_runs: every run the briefs cite, and the lever pin panel), after removing
              the old full runs so none survives from an earlier commit, and the HB 2185 reach-uncertain file
              (pipeline.reach_uncertain --reuse; D-234: it was missing, so the published copy could not be remade);
-          2. the durability report the briefs read (make law-loopholes -> docs/generated/runs/pa_durability.json);
+          2. the durability report the briefs read (make law-loopholes -> docs/generated/runs/pa_durability.json), the
+             lens results and the freeze-5 lens bundle from the stored lever runs (make lenses-publish, make lenses-f5);
           3. the published run extracts and the briefs with their PDFs (pipeline.briefs --extract), the generated blocks of
              the hand-written documents, run IDs included (pipeline.doc_blocks; D-234), all checked by R14/R16
              (tools/brief_check.py), and the nested-reach test on the remade bill runs (it may not be skipped);
@@ -57,6 +58,9 @@ STEPS = (
     [sys.executable, "-m", "pipeline.reach_uncertain", "--reuse", "--committed", "outputs/freeze_regenerate/previous/docs/generated/runs/pa_hb2185.json"],
     ["make", "law-loopholes"],
     ["make", "lenses-publish"],  # D-237 (V6): docs/generated/runs/<abbr>_lenses.json, from the full runs remade above
+    # D-422: the freeze-5 lens bundle (app/public/bundles/pa/lenses/, D-397) from the stored lever runs; the briefs read its
+    # state file since D-411, and the published bundles were moved aside, so it is remade before the briefs and bundles
+    ["make", "lenses-f5"],
     [sys.executable, "-m", "pipeline.briefs", "--extract"],
     # Paul, 2026-10-25: the hero prototype's published current-law baselines for every state (docs/generated/runs/<abbr>.json,
     # 5,000 draws); after the brief extracts, so PA's and NH's must be reproduced exactly; before R14 checks them.
